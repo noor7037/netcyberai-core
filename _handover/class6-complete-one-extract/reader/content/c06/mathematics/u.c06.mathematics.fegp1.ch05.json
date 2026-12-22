@@ -1,0 +1,5686 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch05",
+ "class": 6,
+ "subject_id": "mathematics",
+ "book": "fegp1",
+ "number": 5,
+ "title": {
+  "en": "Prime Time",
+  "hi": "अभाज्य समय"
+ },
+ "big_idea": {
+  "en": "Every whole number is built out of prime numbers, the way a wall is built out of bricks. Multiples and factors read that building from two directions, divisibility tests read a small part of a number and still answer for the whole, and the same rules let you play number tricks that always land on the same answer.",
+  "hi": "हर पूर्ण संख्या अभाज्य संख्याओं से बनी है, जैसे दीवार ईंटों से बनती है। गुणज और गुणनखंड इस बनावट को दो दिशाओं से पढ़ते हैं, विभाज्यता की जाँच संख्या का एक छोटा हिस्सा देखकर पूरी संख्या का उत्तर दे देती है, और इन्हीं नियमों से ऐसे करतब बनते हैं जिनका उत्तर हमेशा एक ही आता है।"
+ },
+ "outcomes": [
+  {
+   "en": "I can find common multiples and common factors of two numbers.",
+   "hi": "मैं दो संख्याओं के साझा गुणज और साझा गुणनखंड निकाल सकता हूँ।"
+  },
+  {
+   "en": "I can tell prime numbers from composite ones and say why 1 is neither.",
+   "hi": "मैं अभाज्य और भाज्य संख्याओं में फ़र्क़ बता सकता हूँ और कह सकता हूँ कि 1 न यह है न वह।"
+  },
+  {
+   "en": "I can test whether two numbers are co-prime.",
+   "hi": "मैं जाँच सकता हूँ कि दो संख्याएँ सह-अभाज्य हैं या नहीं।"
+  },
+  {
+   "en": "I can break a number into prime factors and use them.",
+   "hi": "मैं संख्या को अभाज्य गुणनखंडों में तोड़कर उनका उपयोग कर सकता हूँ।"
+  },
+  {
+   "en": "I can check divisibility by 2, 3, 4, 5, 6, 8, 9 and 10 without dividing.",
+   "hi": "मैं बिना भाग किए 2, 3, 4, 5, 6, 8, 9 और 10 से विभाज्यता जाँच सकता हूँ।"
+  }
+ ],
+ "minutes": 75,
+ "hook": {
+  "scene": {
+   "en": "A friend asks you to think of any number, add 5, double it, halve it, and then take away the number you first thought of. She says the answer will be 5, and she is right, though she never heard your number.",
+   "hi": "एक दोस्त कहता है कि कोई भी संख्या सोचो, 5 जोड़ो, दुगना करो, आधा करो, और फिर पहले सोची संख्या घटाओ। वह कहता है उत्तर 5 होगा, और वह सही होता है, जबकि उसने तुम्हारी संख्या सुनी ही नहीं।"
+  },
+  "question": {
+   "en": "How can a trick give the same answer for every number anyone picks?",
+   "hi": "कोई करतब हर किसी की चुनी संख्या पर एक ही उत्तर कैसे दे सकता है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Common multiples and common factors",
+    "hi": "साझा गुणज और साझा गुणनखंड"
+   },
+   "short": {
+    "en": "Common multiples and factors",
+    "hi": "साझा गुणज और गुणनखंड"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can list multiples of a number and spot the ones two numbers share.",
+     "hi": "मैं किसी संख्या के गुणज लिखकर बता सकता हूँ कि दो संख्याओं में कौन-से साझा हैं।"
+    },
+    {
+     "en": "I can list factors of a number and find the biggest factor two numbers share.",
+     "hi": "मैं किसी संख्या के गुणनखंड लिखकर दो संख्याओं का सबसे बड़ा साझा गुणनखंड ढूँढ सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "5.1"
+   ],
+   "terms": [
+    {
+     "en": "multiple",
+     "hi": "गुणज",
+     "gloss": {
+      "en": "what you get when you multiply a number by 1, 2, 3, and so on",
+      "hi": "किसी संख्या को 1, 2, 3 से गुणा करने पर जो मिलता है"
+     }
+    },
+    {
+     "en": "factor",
+     "hi": "गुणनखंड",
+     "gloss": {
+      "en": "a number that divides another exactly, leaving no remainder",
+      "hi": "ऐसी संख्या जो दूसरी संख्या को बिना शेष के पूरा बाँट दे"
+     }
+    },
+    {
+     "en": "common multiple",
+     "hi": "साझा गुणज",
+     "gloss": {
+      "en": "a number that is a multiple of both numbers",
+      "hi": "ऐसी संख्या जो दोनों संख्याओं का गुणज हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Chapter 3, where we counted in equal jumps on a number line",
+      "hi": "चैप्टर 3, जहाँ हम संख्या रेखा पर बराबर छलाँगों में गिनते थे"
+     },
+     "item": {
+      "id": "t01-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Counting 5, 10, 15, 20 is the same as which table?",
+       "hi": "5, 10, 15, 20 गिनना किस पहाड़े के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "The table of 3",
+        "hi": "3 का पहाड़ा"
+       },
+       {
+        "en": "The table of 5",
+        "hi": "5 का पहाड़ा"
+       },
+       {
+        "en": "The table of 2",
+        "hi": "2 का पहाड़ा"
+       },
+       {
+        "en": "The table of 10",
+        "hi": "10 का पहाड़ा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The table of 3 gives 3, 6, 9.",
+        "hi": "3 के पहाड़े में 3, 6, 9 आते हैं।"
+       },
+       {
+        "en": "Each jump is 5, so these are the multiples of 5.",
+        "hi": "हर छलाँग 5 की है, इसलिए ये 5 के गुणज हैं।"
+       },
+       {
+        "en": "The table of 2 gives 2, 4, 6, 8.",
+        "hi": "2 के पहाड़े में 2, 4, 6, 8 आते हैं।"
+       },
+       {
+        "en": "The table of 10 gives 10, 20, 30.",
+        "hi": "10 के पहाड़े में 10, 20, 30 आते हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two friends play idli-vada. They say the numbers in order, but a multiple of 3 is called idli, a multiple of 5 is called vada, and a number that is both is called idli-vada. At 15 both children say idli-vada together.",
+      "hi": "दो दोस्त इडली-वड़ा खेलते हैं। वे बारी-बारी संख्याएँ बोलते हैं, पर 3 का गुणज इडली, 5 का गुणज वड़ा, और जो दोनों हो वह इडली-वड़ा। 15 पर दोनों साथ इडली-वड़ा बोलते हैं।"
+     },
+     "question": {
+      "en": "Why does the same double name come up again at 30, and at 45?",
+      "hi": "30 पर और 45 पर फिर वही दोहरा नाम क्यों आता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two lists, one shared number",
+      "hi": "दो सूचियाँ, एक साझा संख्या"
+     },
+     "plain": {
+      "en": "The multiples of a number are its table. Some numbers appear in two tables at once, and those shared numbers are the common multiples.",
+      "hi": "किसी संख्या के गुणज उसका पहाड़ा हैं। कुछ संख्याएँ दो पहाड़ों में एक साथ आती हैं, और वे साझा संख्याएँ साझा गुणज कहलाती हैं।"
+     },
+     "body": [
+      {
+       "en": "Multiples of 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30. Multiples of 5: 5, 10, 15, 20, 25, 30. The shared ones are 15, 30, 45, and they go on for ever.",
+       "hi": "3 के गुणज: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30। 5 के गुणज: 5, 10, 15, 20, 25, 30। साझा वाले 15, 30, 45 हैं, और ये आगे भी चलते रहते हैं।"
+      },
+      {
+       "en": "The smallest shared multiple is the least common multiple. For 3 and 5 it is 15, which is why the double name comes back every 15 numbers.",
+       "hi": "सबसे छोटा साझा गुणज लघुत्तम समापवर्त्य है। 3 और 5 के लिए वह 15 है, इसीलिए दोहरा नाम हर 15 संख्याओं पर लौटता है।"
+      },
+      {
+       "en": "Factors work the other way. The factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24 and the factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. The shared factors are 1, 2, 3, 4, 6, 12, and the biggest is 12.",
+       "hi": "गुणनखंड उलटी दिशा में चलते हैं। 24 के गुणनखंड 1, 2, 3, 4, 6, 8, 12, 24 हैं और 36 के 1, 2, 3, 4, 6, 9, 12, 18, 36। साझा गुणनखंड 1, 2, 3, 4, 6, 12 हैं, और सबसे बड़ा 12 है।"
+      }
+     ],
+     "board": {
+      "en": "multiples grow, factors stop | shared multiple = in both tables | shared factor = divides both",
+      "hi": "गुणज बढ़ते हैं, गुणनखंड रुक जाते हैं | साझा गुणज = दोनों पहाड़ों में | साझा गुणनखंड = दोनों को बाँटे"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "idli-vada on the number grid",
+      "hi": "संख्या-जाल पर इडली-वड़ा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 312\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"312\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"30\" y=\"40\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"53.0\" y=\"69.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">1</text><rect x=\"84\" y=\"40\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"107.0\" y=\"69.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">2</text><rect x=\"138\" y=\"40\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"69.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">3</text><rect x=\"192\" y=\"40\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"215.0\" y=\"69.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">4</text><rect x=\"246\" y=\"40\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#f6d9b0\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"269.0\" y=\"69.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">5</text><rect x=\"30\" y=\"94\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"53.0\" y=\"123.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">6</text><rect x=\"84\" y=\"94\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"107.0\" y=\"123.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">7</text><rect x=\"138\" y=\"94\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"123.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">8</text><rect x=\"192\" y=\"94\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"215.0\" y=\"123.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">9</text><rect x=\"246\" y=\"94\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#f6d9b0\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"269.0\" y=\"123.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">10</text><rect x=\"30\" y=\"148\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"53.0\" y=\"177.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">11</text><rect x=\"84\" y=\"148\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"107.0\" y=\"177.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">12</text><rect x=\"138\" y=\"148\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"177.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">13</text><rect x=\"192\" y=\"148\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"215.0\" y=\"177.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">14</text><rect x=\"246\" y=\"148\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#b9d6c8\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"269.0\" y=\"177.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">15</text><rect x=\"30\" y=\"202\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"53.0\" y=\"231.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">16</text><rect x=\"84\" y=\"202\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"107.0\" y=\"231.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">17</text><rect x=\"138\" y=\"202\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"161.0\" y=\"231.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">18</text><rect x=\"192\" y=\"202\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"215.0\" y=\"231.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">19</text><rect x=\"246\" y=\"202\" width=\"46\" height=\"46\" rx=\"8\" fill=\"#f6d9b0\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"269.0\" y=\"231.0\" font-size=\"17\" fill=\"#3a3226\" text-anchor=\"middle\">20</text><rect x=\"30\" y=\"260\" width=\"18\" height=\"14\" rx=\"4\" fill=\"#cfe6dc\" stroke=\"#c9bda6\"/><text data-t=\"k3\" x=\"54\" y=\"272\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"start\" font-weight=\"400\"></text><rect x=\"182\" y=\"260\" width=\"18\" height=\"14\" rx=\"4\" fill=\"#f6d9b0\" stroke=\"#c9bda6\"/><text data-t=\"k5\" x=\"206\" y=\"272\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"start\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"298\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "idli-vada: multiples of 3 and of 5",
+       "hi": "इडली-वड़ा: 3 और 5 के गुणज"
+      },
+      "k3": {
+       "en": "multiple of 3",
+       "hi": "3 का गुणज"
+      },
+      "k5": {
+       "en": "multiple of 5",
+       "hi": "5 का गुणज"
+      },
+      "terms": {
+       "en": "multiple, factor, common multiple",
+       "hi": "गुणज, गुणनखंड, साझा गुणज"
+      },
+      "note": {
+       "en": "15 is in both lists",
+       "hi": "15 दोनों सूचियों में है"
+      }
+     },
+     "caption": {
+      "en": "The numbers 1 to 20 with the multiples of 3 in one shade and the multiples of 5 in another. Only 15 carries both colours, and 15 is the smallest number that does.",
+      "hi": "1 से 20 तक की संख्याएँ, 3 के गुणज एक रंग में और 5 के गुणज दूसरे रंग में। सिर्फ़ 15 पर दोनों रंग हैं, और 15 ही सबसे छोटी ऐसी संख्या है।"
+     },
+     "alt": {
+      "en": "A grid of the numbers one to twenty; multiples of three and multiples of five are shaded differently and fifteen is shaded in both.",
+      "hi": "एक से बीस तक की संख्याओं का जाल; तीन के गुणज और पाँच के गुणज अलग-अलग रंगों में, और पंद्रह पर दोनों रंग।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch05-idli-vada",
+     "before": {
+      "en": "Predict which numbers between 1 and 20 will get the double name idli-vada.",
+      "hi": "अंदाज़ा लगाओ कि 1 से 20 के बीच किन संख्याओं को दोहरा नाम इडली-वड़ा मिलेगा।"
+     },
+     "after": {
+      "en": "Only 15 got both names below 20, and the next one is 30. The lab shows the same 15 coming back every fifteen steps.",
+      "hi": "20 से नीचे सिर्फ़ 15 को दोनों नाम मिले, और अगला 30 है। प्रयोग में वही 15 हर पंद्रह कदम पर लौटता दिखता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the least common multiple of 4 and 6.",
+      "hi": "4 और 6 का लघुत्तम समापवर्त्य निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Multiples of 4: 4, 8, 12, 16, 20, 24.",
+       "hi": "4 के गुणज: 4, 8, 12, 16, 20, 24।"
+      },
+      {
+       "en": "Multiples of 6: 6, 12, 18, 24.",
+       "hi": "6 के गुणज: 6, 12, 18, 24।"
+      },
+      {
+       "en": "The first number in both lists is 12.",
+       "hi": "दोनों सूचियों में पहली साझा संख्या 12 है।"
+      }
+     ],
+     "answer": {
+      "en": "12",
+      "hi": "12"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the least common multiple of 3 and 4.",
+       "hi": "3 और 4 का लघुत्तम समापवर्त्य निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Multiples of 3: 3, 6, 9, 12.",
+        "hi": "3 के गुणज: 3, 6, 9, 12।"
+       },
+       {
+        "en": "Multiples of 4: 4, 8, 12.",
+        "hi": "4 के गुणज: 4, 8, 12।"
+       }
+      ],
+      "item": {
+       "id": "t01-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which number comes first in both lists?",
+        "hi": "दोनों सूचियों में पहले कौन-सी संख्या आती है?"
+       },
+       "options": [
+        {
+         "en": "7",
+         "hi": "7"
+        },
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "12",
+         "hi": "12"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "7 is in neither list.",
+         "hi": "7 किसी सूची में नहीं है।"
+        },
+        {
+         "en": "24 is shared but comes later.",
+         "hi": "24 साझा है पर बाद में आता है।"
+        },
+        {
+         "en": "3 is only a multiple of 3.",
+         "hi": "3 सिर्फ़ 3 का गुणज है।"
+        },
+        {
+         "en": "12 is the first shared multiple.",
+         "hi": "12 पहला साझा गुणज है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Write both tables until the same number appears in each.",
+      "hi": "दोनों पहाड़े लिखो जब तक एक ही संख्या दोनों में न आ जाए।"
+     },
+     "item": {
+      "id": "t01-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a common factor of 18 and 24?",
+       "hi": "18 और 24 का साझा गुणनखंड कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 divides neither.",
+        "hi": "5 किसी को नहीं बाँटता।"
+       },
+       {
+        "en": "6 divides both 18 and 24.",
+        "hi": "6, 18 और 24 दोनों को बाँटता है।"
+       },
+       {
+        "en": "9 divides 18 but not 24.",
+        "hi": "9, 18 को बाँटता है पर 24 को नहीं।"
+       },
+       {
+        "en": "8 divides 24 but not 18.",
+        "hi": "8, 24 को बाँटता है पर 18 को नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The common multiples of two numbers are just the two numbers multiplied.",
+      "hi": "दो संख्याओं के साझा गुणज सिर्फ़ उन दोनों का गुणनफल होते हैं।"
+     },
+     "right": {
+      "en": "The product is one common multiple, but there can be a smaller one, and there are many.",
+      "hi": "गुणनफल एक साझा गुणज है, पर उससे छोटा भी हो सकता है, और ऐसे कई होते हैं।"
+     },
+     "why": {
+      "en": "For 4 and 6 the product is 24, yet 12 is already shared, so the smallest shared multiple is 12. Shared multiples never stop, so the useful one to name is the smallest.",
+      "hi": "4 और 6 का गुणनफल 24 है, पर 12 पहले ही साझा है, इसलिए सबसे छोटा साझा गुणज 12 है। साझा गुणज कभी ख़त्म नहीं होते, इसलिए सबसे छोटे का नाम लेना काम का है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Multiples of a number are its table and they go on for ever.",
+       "hi": "किसी संख्या के गुणज उसका पहाड़ा हैं और कभी ख़त्म नहीं होते।"
+      },
+      {
+       "en": "Factors of a number are the numbers that divide it exactly, and the list stops.",
+       "hi": "किसी संख्या के गुणनखंड उसे पूरा बाँटने वाली संख्याएँ हैं, और सूची रुक जाती है।"
+      },
+      {
+       "en": "A common multiple is in both tables; the smallest one is the least common multiple.",
+       "hi": "साझा गुणज दोनों पहाड़ों में होता है; सबसे छोटा लघुत्तम समापवर्त्य है।"
+      },
+      {
+       "en": "A common factor divides both numbers; the biggest one is the greatest common factor.",
+       "hi": "साझा गुणनखंड दोनों को बाँटता है; सबसे बड़ा महत्तम समापवर्तक है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "15 is the smallest number that is a multiple of both 3 and 5, so the double name repeats every 15 steps: 15, 30, 45. The shared multiples are the numbers both tables reach.",
+      "hi": "15 सबसे छोटी संख्या है जो 3 और 5 दोनों की गुणज है, इसलिए दोहरा नाम हर 15 कदम पर लौटता है: 15, 30, 45। साझा गुणज वे संख्याएँ हैं जहाँ दोनों पहाड़े पहुँचते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which number is a multiple of 6?",
+       "hi": "कौन-सी संख्या 6 की गुणज है?"
+      },
+      "options": [
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "26 is not in the table of 6.",
+        "hi": "26, 6 के पहाड़े में नहीं है।"
+       },
+       {
+        "en": "15 is in the table of 5, not 6.",
+        "hi": "15, 5 के पहाड़े में है, 6 के नहीं।"
+       },
+       {
+        "en": "6 × 4 = 24.",
+        "hi": "6 × 4 = 24।"
+       },
+       {
+        "en": "16 is not in the table of 6.",
+        "hi": "16, 6 के पहाड़े में नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the least common multiple of 2 and 3?",
+       "hi": "2 और 3 का लघुत्तम समापवर्त्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 is shared but not the smallest.",
+        "hi": "12 साझा है पर सबसे छोटा नहीं।"
+       },
+       {
+        "en": "1 is a factor, not a multiple.",
+        "hi": "1 गुणनखंड है, गुणज नहीं।"
+       },
+       {
+        "en": "6 is the first number in both tables.",
+        "hi": "6 दोनों पहाड़ों की पहली साझा संख्या है।"
+       },
+       {
+        "en": "5 is not a multiple of 2.",
+        "hi": "5, 2 का गुणज नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is a factor of 20?",
+       "hi": "इनमें से कौन 20 का गुणनखंड है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 ÷ 3 leaves a remainder.",
+        "hi": "20 ÷ 3 में शेष बचता है।"
+       },
+       {
+        "en": "20 ÷ 8 leaves a remainder.",
+        "hi": "20 ÷ 8 में शेष बचता है।"
+       },
+       {
+        "en": "20 ÷ 6 leaves a remainder.",
+        "hi": "20 ÷ 6 में शेष बचता है।"
+       },
+       {
+        "en": "20 ÷ 5 = 4 exactly.",
+        "hi": "20 ÷ 5 = 4 पूरा।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the greatest common factor of 12 and 18?",
+       "hi": "12 और 18 का महत्तम समापवर्तक क्या है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 divides both but is smaller than 6.",
+        "hi": "3 दोनों को बाँटता है पर 6 से छोटा है।"
+       },
+       {
+        "en": "2 divides both but is smaller.",
+        "hi": "2 दोनों को बाँटता है पर छोटा है।"
+       },
+       {
+        "en": "36 is a common multiple, not a factor.",
+        "hi": "36 साझा गुणज है, गुणनखंड नहीं।"
+       },
+       {
+        "en": "6 divides both and nothing bigger does.",
+        "hi": "6 दोनों को बाँटता है और इससे बड़ा कोई नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In idli-vada, a child says idli-vada at 15 and at 30. When is the next double name?",
+       "hi": "इडली-वड़ा में एक बच्चा 15 और 30 पर इडली-वड़ा बोलता है। अगला दोहरा नाम कब?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "40 is a multiple of 5 only.",
+        "hi": "40 सिर्फ़ 5 का गुणज है।"
+       },
+       {
+        "en": "35 is a multiple of 5 only.",
+        "hi": "35 सिर्फ़ 5 का गुणज है।"
+       },
+       {
+        "en": "60 is shared but comes after 45.",
+        "hi": "60 साझा है पर 45 के बाद आता है।"
+       },
+       {
+        "en": "The shared multiples go 15, 30, 45.",
+        "hi": "साझा गुणज 15, 30, 45 चलते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does a list of factors always stop?",
+       "hi": "गुणनखंडों की सूची हमेशा क्यों रुक जाती है?"
+      },
+      "options": [
+       {
+        "en": "Because factors are always even numbers, so the list runs out",
+        "hi": "क्योंकि गुणनखंड हमेशा सम संख्याएँ होते हैं, इसलिए सूची ख़त्म हो जाती है"
+       },
+       {
+        "en": "Because every number has ten factors and no more",
+        "hi": "क्योंकि हर संख्या के दस गुणनखंड होते हैं, उससे ज़्यादा नहीं"
+       },
+       {
+        "en": "Because factors are always prime numbers and primes stop the list",
+        "hi": "क्योंकि गुणनखंड हमेशा अभाज्य संख्याएँ होते हैं और अभाज्य सूची रोक देते हैं"
+       },
+       {
+        "en": "No factor can be bigger than the number itself",
+        "hi": "कोई गुणनखंड संख्या से बड़ा नहीं हो सकता"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Odd numbers have factors too.",
+        "hi": "विषम संख्याओं के भी गुणनखंड होते हैं।"
+       },
+       {
+        "en": "Numbers have different numbers of factors.",
+        "hi": "अलग-अलग संख्याओं के गुणनखंड अलग गिनती में होते हैं।"
+       },
+       {
+        "en": "Factors like 4 and 6 are not prime.",
+        "hi": "4 और 6 जैसे गुणनखंड अभाज्य नहीं हैं।"
+       },
+       {
+        "en": "A bigger number cannot divide a smaller one exactly.",
+        "hi": "बड़ी संख्या छोटी को पूरा नहीं बाँट सकती।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair has 1 as its only common factor?",
+       "hi": "किस जोड़े का साझा गुणनखंड सिर्फ़ 1 है?"
+      },
+      "options": [
+       {
+        "en": "8 and 12",
+        "hi": "8 और 12"
+       },
+       {
+        "en": "10 and 15",
+        "hi": "10 और 15"
+       },
+       {
+        "en": "4 and 9",
+        "hi": "4 और 9"
+       },
+       {
+        "en": "6 and 9",
+        "hi": "6 और 9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 and 12 share 4.",
+        "hi": "8 और 12 में 4 साझा है।"
+       },
+       {
+        "en": "10 and 15 share 5.",
+        "hi": "10 और 15 में 5 साझा है।"
+       },
+       {
+        "en": "4 and 9 share nothing but 1.",
+        "hi": "4 और 9 में 1 के सिवा कुछ साझा नहीं।"
+       },
+       {
+        "en": "6 and 9 share 3.",
+        "hi": "6 और 9 में 3 साझा है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A bell rings every 4 minutes and another every 6 minutes. They ring together, then again after how many minutes?",
+       "hi": "एक घंटी हर 4 मिनट पर और दूसरी हर 6 मिनट पर बजती है। वे साथ बजीं, फिर कितने मिनट बाद साथ बजेंगी?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 is in neither table.",
+        "hi": "10 किसी पहाड़े में नहीं है।"
+       },
+       {
+        "en": "24 is shared but not the first time.",
+        "hi": "24 साझा है पर पहली बार नहीं।"
+       },
+       {
+        "en": "6 is not a multiple of 4.",
+        "hi": "6, 4 का गुणज नहीं है।"
+       },
+       {
+        "en": "12 is the least common multiple of 4 and 6.",
+        "hi": "12, 4 और 6 का लघुत्तम समापवर्त्य है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Prime numbers",
+    "hi": "अभाज्य संख्याएँ"
+   },
+   "short": {
+    "en": "Prime numbers",
+    "hi": "अभाज्य संख्याएँ"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can say whether a number is prime, composite or neither.",
+     "hi": "मैं बता सकता हूँ कि कोई संख्या अभाज्य है, भाज्य है या न तो नहीं।"
+    },
+    {
+     "en": "I can find the primes up to 50 by crossing out multiples.",
+     "hi": "मैं गुणज काटकर 50 तक की अभाज्य संख्याएँ निकाल सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "5.2"
+   ],
+   "terms": [
+    {
+     "en": "prime number",
+     "hi": "अभाज्य संख्या",
+     "gloss": {
+      "en": "a number with exactly two factors, 1 and itself",
+      "hi": "ऐसी संख्या जिसके ठीक दो गुणनखंड हों, 1 और वह ख़ुद"
+     }
+    },
+    {
+     "en": "composite number",
+     "hi": "भाज्य संख्या",
+     "gloss": {
+      "en": "a number with more than two factors",
+      "hi": "ऐसी संख्या जिसके दो से ज़्यादा गुणनखंड हों"
+     }
+    },
+    {
+     "en": "sieve",
+     "hi": "चलनी",
+     "gloss": {
+      "en": "crossing out multiples to leave only the primes",
+      "hi": "गुणज काटते जाना ताकि सिर्फ़ अभाज्य संख्याएँ बचें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1, where the factors of a number were the numbers that divide it exactly",
+      "hi": "टॉपिक 1, जहाँ किसी संख्या के गुणनखंड उसे पूरा बाँटने वाली संख्याएँ थीं"
+     },
+     "item": {
+      "id": "t02-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which list gives all the factors of 8?",
+       "hi": "8 के सारे गुणनखंड किस सूची में हैं?"
+      },
+      "options": [
+       {
+        "en": "1, 2, 4, 8",
+        "hi": "1, 2, 4, 8"
+       },
+       {
+        "en": "2, 4, 8",
+        "hi": "2, 4, 8"
+       },
+       {
+        "en": "1, 2, 4",
+        "hi": "1, 2, 4"
+       },
+       {
+        "en": "1, 8",
+        "hi": "1, 8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Every one of these divides 8 exactly, and no other number does.",
+        "hi": "ये सब 8 को पूरा बाँटते हैं और कोई और नहीं।"
+       },
+       {
+        "en": "1 is left out, but 1 divides every number.",
+        "hi": "1 छूट गया, पर 1 हर संख्या को बाँटता है।"
+       },
+       {
+        "en": "8 is left out, but a number divides itself.",
+        "hi": "8 छूट गया, पर संख्या ख़ुद को बाँटती है।"
+       },
+       {
+        "en": "2 and 4 are missing.",
+        "hi": "2 और 4 छूट गए।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A teacher asks for the factors of every number from 2 to 12 and writes the answers in a row. Some numbers get exactly two factors, and one number gets only one.",
+      "hi": "शिक्षक 2 से 12 तक हर संख्या के गुणनखंड पूछते हैं और जवाब एक पंक्ति में लिखते हैं। कुछ संख्याओं के ठीक दो गुणनखंड आते हैं, और एक संख्या के सिर्फ़ एक।"
+     },
+     "question": {
+      "en": "The number 1 is left out of the two-factor list. Why does 1 not count as prime?",
+      "hi": "संख्या 1 दो-गुणनखंड वाली सूची से बाहर है। 1 को अभाज्य क्यों नहीं गिना जाता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two factors, no more, no fewer",
+      "hi": "दो गुणनखंड, न ज़्यादा न कम"
+     },
+     "plain": {
+      "en": "A prime number has exactly two factors: 1 and the number itself. A number with more factors is composite.",
+      "hi": "अभाज्य संख्या के ठीक दो गुणनखंड होते हैं: 1 और वह संख्या ख़ुद। जिसके ज़्यादा गुणनखंड हों वह भाज्य है।"
+     },
+     "body": [
+      {
+       "en": "7 divides only by 1 and 7, so 7 is prime. 12 divides by 1, 2, 3, 4, 6 and 12, so 12 is composite.",
+       "hi": "7 सिर्फ़ 1 और 7 से बँटता है, इसलिए 7 अभाज्य है। 12, 1, 2, 3, 4, 6 और 12 से बँटता है, इसलिए 12 भाज्य है।"
+      },
+      {
+       "en": "1 has only one factor, itself, so it is neither prime nor composite. It is left out of both lists.",
+       "hi": "1 का सिर्फ़ एक गुणनखंड है, वह ख़ुद, इसलिए वह न अभाज्य है न भाज्य। वह दोनों सूचियों से बाहर है।"
+      },
+      {
+       "en": "2 is the only even prime, because every other even number is also divisible by 2. The primes below 20 are 2, 3, 5, 7, 11, 13, 17 and 19.",
+       "hi": "2 अकेली सम अभाज्य संख्या है, क्योंकि बाक़ी हर सम संख्या 2 से भी बँटती है। 20 से नीचे अभाज्य हैं 2, 3, 5, 7, 11, 13, 17 और 19।"
+      }
+     ],
+     "board": {
+      "en": "prime = exactly two factors | composite = more than two | 1 is neither | 2 is the only even prime",
+      "hi": "अभाज्य = ठीक दो गुणनखंड | भाज्य = दो से ज़्यादा | 1 न यह न वह | 2 अकेली सम अभाज्य"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Seven dots, twelve dots",
+      "hi": "सात बिंदु, बारह बिंदु"
+     },
+     "svg": "<svg viewBox=\"0 0 360 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"236\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"p7\" x=\"96\" y=\"50\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"34\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"52\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"70\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"88\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"106\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"124\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"142\" cy=\"76\" r=\"7\" fill=\"#2f6b57\"/><text data-t=\"p7n\" x=\"96\" y=\"108\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"p12\" x=\"264\" y=\"50\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"237.0\" cy=\"66.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"255.0\" cy=\"66.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"273.0\" cy=\"66.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"291.0\" cy=\"66.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"237.0\" cy=\"84.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"255.0\" cy=\"84.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"273.0\" cy=\"84.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"291.0\" cy=\"84.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"237.0\" cy=\"102.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"255.0\" cy=\"102.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"273.0\" cy=\"102.0\" r=\"7\" fill=\"#3f6f5f\"/><circle cx=\"291.0\" cy=\"102.0\" r=\"7\" fill=\"#3f6f5f\"/><text data-t=\"p12n\" x=\"264\" y=\"140\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"line\" x=\"180\" y=\"172\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"line2\" x=\"180\" y=\"196\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"220\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "prime or composite?",
+       "hi": "अभाज्य या भाज्य?"
+      },
+      "p7": {
+       "en": "7 dots",
+       "hi": "7 बिंदु"
+      },
+      "p7n": {
+       "en": "only one row fits",
+       "hi": "सिर्फ़ एक पंक्ति बनती है"
+      },
+      "p12": {
+       "en": "12 dots",
+       "hi": "12 बिंदु"
+      },
+      "p12n": {
+       "en": "rows of 4 work",
+       "hi": "4-4 की पंक्तियाँ बनती हैं"
+      },
+      "line": {
+       "en": "7 has two factors, 12 has six",
+       "hi": "7 के दो गुणनखंड, 12 के छह"
+      },
+      "terms": {
+       "en": "prime number, composite number, sieve",
+       "hi": "अभाज्य संख्या, भाज्य संख्या, चलनी"
+      },
+      "line2": {
+       "en": "so 7 is prime and 12 is composite",
+       "hi": "इसलिए 7 अभाज्य है और 12 भाज्य"
+      }
+     },
+     "caption": {
+      "en": "Seven dots can only stand in one row, so 7 has no factors except 1 and 7. Twelve dots make three rows of four, so 12 has more factors and is composite.",
+      "hi": "सात बिंदु सिर्फ़ एक पंक्ति में खड़े हो सकते हैं, इसलिए 7 के 1 और 7 के सिवा कोई गुणनखंड नहीं। बारह बिंदुओं की चार-चार की तीन पंक्तियाँ बनती हैं, इसलिए 12 के ज़्यादा गुणनखंड हैं और वह भाज्य है।"
+     },
+     "alt": {
+      "en": "On the left seven dots in a single row; on the right twelve dots in three rows of four.",
+      "hi": "बाईं ओर एक पंक्ति में सात बिंदु; दाईं ओर चार-चार की तीन पंक्तियों में बारह बिंदु।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch05-is-prime",
+     "before": {
+      "en": "Predict whether 21 and 23 are prime before you test them.",
+      "hi": "21 और 23 को जाँचने से पहले अंदाज़ा लगाओ कि वे अभाज्य हैं या नहीं।"
+     },
+     "after": {
+      "en": "21 divides by 3, so it is composite, and 23 has no factor below 5, so it is prime. The lab tests a number by trying the primes below its square root.",
+      "hi": "21, 3 से बँटता है, इसलिए भाज्य है, और 23 का 5 से नीचे कोई गुणनखंड नहीं, इसलिए वह अभाज्य है। प्रयोग संख्या को उसके वर्गमूल से नीचे की अभाज्य संख्याओं से जाँचता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is 51 prime?",
+      "hi": "क्या 51 अभाज्य है?"
+     },
+     "steps": [
+      {
+       "en": "Test the primes below 8: 2, 3, 5, 7.",
+       "hi": "8 से नीचे की अभाज्य संख्याएँ जाँचो: 2, 3, 5, 7।"
+      },
+      {
+       "en": "51 is odd, so not divisible by 2. Its digits add to 6, so it divides by 3: 51 ÷ 3 = 17.",
+       "hi": "51 विषम है, इसलिए 2 से नहीं बँटता। अंकों का जोड़ 6 है, इसलिए 3 से बँटता है: 51 ÷ 3 = 17।"
+      },
+      {
+       "en": "A factor was found, so 51 is composite.",
+       "hi": "गुणनखंड मिल गया, इसलिए 51 भाज्य है।"
+      }
+     ],
+     "answer": {
+      "en": "Composite: 51 = 3 × 17",
+      "hi": "भाज्य: 51 = 3 × 17"
+     },
+     "faded": {
+      "problem": {
+       "en": "Is 91 prime?",
+       "hi": "क्या 91 अभाज्य है?"
+      },
+      "shown": [
+       {
+        "en": "91 is odd, so 2 does not divide it. Its digits add to 10, so 3 does not divide it.",
+        "hi": "91 विषम है, इसलिए 2 नहीं बाँटता। अंकों का जोड़ 10 है, इसलिए 3 नहीं बाँटता।"
+       },
+       {
+        "en": "Now try 7: 7 × 13 = 91.",
+        "hi": "अब 7 जाँचो: 7 × 13 = 91।"
+       }
+      ],
+      "item": {
+       "id": "t02-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 91?",
+        "hi": "तो 91 क्या है?"
+       },
+       "options": [
+        {
+         "en": "Prime, because it is an odd number",
+         "hi": "अभाज्य, क्योंकि यह विषम संख्या है"
+        },
+        {
+         "en": "Neither prime nor composite, because it is odd",
+         "hi": "न अभाज्य न भाज्य, क्योंकि यह विषम है"
+        },
+        {
+         "en": "Prime, because 2 and 3 do not divide it",
+         "hi": "अभाज्य, क्योंकि 2 और 3 नहीं बाँटते"
+        },
+        {
+         "en": "Composite, because 7 × 13 = 91",
+         "hi": "भाज्य, क्योंकि 7 × 13 = 91"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Many odd numbers are composite, such as 9.",
+         "hi": "कई विषम संख्याएँ भाज्य हैं, जैसे 9।"
+        },
+        {
+         "en": "Only 1 is neither.",
+         "hi": "सिर्फ़ 1 न यह है न वह।"
+        },
+        {
+         "en": "Testing two primes is not enough; 7 was the factor.",
+         "hi": "दो अभाज्य जाँचना काफ़ी नहीं; गुणनखंड 7 था।"
+        },
+        {
+         "en": "A factor was found, so it is composite.",
+         "hi": "गुणनखंड मिल गया, इसलिए यह भाज्य है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Try dividing by 2, then 3, then 5, then 7. Stop as soon as one divides exactly.",
+      "hi": "2, फिर 3, फिर 5, फिर 7 से बाँटकर देखो। जैसे ही कोई पूरा बाँटे, रुक जाओ।"
+     },
+     "item": {
+      "id": "t02-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is prime?",
+       "hi": "इनमें से कौन अभाज्य है?"
+      },
+      "options": [
+       {
+        "en": "29",
+        "hi": "29"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "33",
+        "hi": "33"
+       },
+       {
+        "en": "39",
+        "hi": "39"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "29 has no factor except 1 and 29.",
+        "hi": "29 का 1 और 29 के सिवा कोई गुणनखंड नहीं।"
+       },
+       {
+        "en": "27 = 3 × 9.",
+        "hi": "27 = 3 × 9।"
+       },
+       {
+        "en": "33 = 3 × 11.",
+        "hi": "33 = 3 × 11।"
+       },
+       {
+        "en": "39 = 3 × 13.",
+        "hi": "39 = 3 × 13।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "1 is a prime number because nothing divides it except itself.",
+      "hi": "1 अभाज्य संख्या है क्योंकि उसे ख़ुद के सिवा कुछ नहीं बाँटता।"
+     },
+     "right": {
+      "en": "A prime has exactly two factors, and 1 has only one factor, so 1 is neither prime nor composite.",
+      "hi": "अभाज्य के ठीक दो गुणनखंड होते हैं, और 1 का सिर्फ़ एक, इसलिए 1 न अभाज्य है न भाज्य।"
+     },
+     "why": {
+      "en": "Every whole number above 1 is built by multiplying primes, and that building only works if 1 is left out. 12 = 2 × 2 × 3, and no 1s are needed.",
+      "hi": "1 से बड़ी हर संख्या अभाज्य संख्याओं के गुणा से बनती है, और वह तभी काम करता है जब 1 बाहर रहे। 12 = 2 × 2 × 3, किसी 1 की ज़रूरत नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A prime number has exactly two factors: 1 and itself.",
+       "hi": "अभाज्य संख्या के ठीक दो गुणनखंड: 1 और वह ख़ुद।"
+      },
+      {
+       "en": "A composite number has more than two factors.",
+       "hi": "भाज्य संख्या के दो से ज़्यादा गुणनखंड होते हैं।"
+      },
+      {
+       "en": "1 is neither prime nor composite.",
+       "hi": "1 न अभाज्य है न भाज्य।"
+      },
+      {
+       "en": "2 is the only even prime; every other even number divides by 2.",
+       "hi": "2 अकेली सम अभाज्य है; बाक़ी हर सम संख्या 2 से बँटती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "1 has a single factor, itself, and a prime needs exactly two, so 1 is neither prime nor composite. It is the one number left out of both lists.",
+      "hi": "1 का गुणनखंड एक ही है, वह ख़ुद, और अभाज्य के ठीक दो चाहिए, इसलिए 1 न अभाज्य है न भाज्य। यही एक संख्या दोनों सूचियों से बाहर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many factors does a prime number have?",
+       "hi": "अभाज्य संख्या के कितने गुणनखंड होते हैं?"
+      },
+      "options": [
+       {
+        "en": "It depends on the number",
+        "hi": "संख्या पर निर्भर है"
+       },
+       {
+        "en": "Exactly two",
+        "hi": "ठीक दो"
+       },
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक"
+       },
+       {
+        "en": "More than two",
+        "hi": "दो से ज़्यादा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every prime has the same count.",
+        "hi": "हर अभाज्य के गुणनखंड एक ही गिनती में हैं।"
+       },
+       {
+        "en": "1 and the number itself.",
+        "hi": "1 और वह संख्या ख़ुद।"
+       },
+       {
+        "en": "Only 1 has one factor.",
+        "hi": "सिर्फ़ 1 का एक गुणनखंड है।"
+       },
+       {
+        "en": "That is a composite number.",
+        "hi": "वह भाज्य संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is composite?",
+       "hi": "इनमें से कौन भाज्य है?"
+      },
+      "options": [
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "41",
+        "hi": "41"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "49 = 7 × 7.",
+        "hi": "49 = 7 × 7।"
+       },
+       {
+        "en": "41 has no factor except 1 and 41.",
+        "hi": "41 का 1 और 41 के सिवा कोई गुणनखंड नहीं।"
+       },
+       {
+        "en": "31 has no factor except 1 and 31.",
+        "hi": "31 का 1 और 31 के सिवा कोई गुणनखंड नहीं।"
+       },
+       {
+        "en": "23 has no factor except 1 and 23.",
+        "hi": "23 का 1 और 23 के सिवा कोई गुणनखंड नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the only even prime number?",
+       "hi": "अकेली सम अभाज्य संख्या कौन है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 is neither prime nor composite.",
+        "hi": "1 न अभाज्य है न भाज्य।"
+       },
+       {
+        "en": "4 = 2 × 2, so it is composite.",
+        "hi": "4 = 2 × 2, इसलिए भाज्य है।"
+       },
+       {
+        "en": "0 is not a prime.",
+        "hi": "0 अभाज्य नहीं है।"
+       },
+       {
+        "en": "2 divides only by 1 and 2.",
+        "hi": "2 सिर्फ़ 1 और 2 से बँटता है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many prime numbers are there between 1 and 10?",
+       "hi": "1 और 10 के बीच कितनी अभाज्य संख्याएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 and 3 are prime, so more than three.",
+        "hi": "2 और 3 अभाज्य हैं, इसलिए तीन से ज़्यादा।"
+       },
+       {
+        "en": "4, 6, 8, 9 and 10 are composite.",
+        "hi": "4, 6, 8, 9 और 10 भाज्य हैं।"
+       },
+       {
+        "en": "2, 3, 5 and 7 make four.",
+        "hi": "2, 3, 5 और 7, कुल चार।"
+       },
+       {
+        "en": "1 is not prime, so not five.",
+        "hi": "1 अभाज्य नहीं, इसलिए पाँच नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number is odd and greater than 2. Can it be composite?",
+       "hi": "कोई संख्या विषम है और 2 से बड़ी। क्या वह भाज्य हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "Only if it ends in 5",
+        "hi": "सिर्फ़ तब जब 5 पर ख़त्म हो"
+       },
+       {
+        "en": "No, only even numbers are composite",
+        "hi": "नहीं, सिर्फ़ सम संख्याएँ भाज्य हैं"
+       },
+       {
+        "en": "Yes, for example 9",
+        "hi": "हाँ, जैसे 9"
+       },
+       {
+        "en": "No, all odd numbers are prime",
+        "hi": "नहीं, सभी विषम अभाज्य हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "21 and 27 are odd, composite, and do not end in 5.",
+        "hi": "21 और 27 विषम, भाज्य हैं और 5 पर ख़त्म नहीं होते।"
+       },
+       {
+        "en": "Odd composite numbers exist.",
+        "hi": "विषम भाज्य संख्याएँ होती हैं।"
+       },
+       {
+        "en": "9 = 3 × 3, odd and composite.",
+        "hi": "9 = 3 × 3, विषम और भाज्य।"
+       },
+       {
+        "en": "9 and 15 are odd and composite.",
+        "hi": "9 और 15 विषम और भाज्य हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is 1 not called prime?",
+       "hi": "1 को अभाज्य क्यों नहीं कहते?"
+      },
+      "options": [
+       {
+        "en": "It has only one factor",
+        "hi": "उसका गुणनखंड सिर्फ़ एक है"
+       },
+       {
+        "en": "It is too small",
+        "hi": "वह बहुत छोटा है"
+       },
+       {
+        "en": "It is an odd number",
+        "hi": "वह विषम संख्या है"
+       },
+       {
+        "en": "It is not used in tables",
+        "hi": "वह पहाड़ों में नहीं आता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A prime needs exactly two factors.",
+        "hi": "अभाज्य के ठीक दो गुणनखंड चाहिए।"
+       },
+       {
+        "en": "Size does not decide; 2 is prime.",
+        "hi": "आकार तय नहीं करता; 2 अभाज्य है।"
+       },
+       {
+        "en": "2 is even and prime, so oddness is not the reason.",
+        "hi": "2 सम और अभाज्य है, इसलिए विषमता कारण नहीं।"
+       },
+       {
+        "en": "Tables do not decide it either.",
+        "hi": "पहाड़े भी यह तय नहीं करते।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number has exactly two factors?",
+       "hi": "किस संख्या के ठीक दो गुणनखंड हैं?"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "13 divides only by 1 and 13.",
+        "hi": "13 सिर्फ़ 1 और 13 से बँटता है।"
+       },
+       {
+        "en": "15 = 3 × 5.",
+        "hi": "15 = 3 × 5।"
+       },
+       {
+        "en": "21 = 3 × 7.",
+        "hi": "21 = 3 × 7।"
+       },
+       {
+        "en": "25 = 5 × 5.",
+        "hi": "25 = 5 × 5।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Every even number greater than 2 is not prime. What is the reason?",
+       "hi": "2 से बड़ी हर सम संख्या अभाज्य नहीं है। कारण क्या है?"
+      },
+      "options": [
+       {
+        "en": "It is always divisible by 2",
+        "hi": "वह हमेशा 2 से बँटती है"
+       },
+       {
+        "en": "It is always divisible by 4",
+        "hi": "वह हमेशा 4 से बँटती है"
+       },
+       {
+        "en": "It always ends in 0, so it cannot be prime",
+        "hi": "वह हमेशा 0 पर ख़त्म होती है, इसलिए अभाज्य नहीं"
+       },
+       {
+        "en": "It always has 3 as a factor",
+        "hi": "उसका गुणनखंड हमेशा 3 होता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "An even number has 2 as a factor besides 1 and itself.",
+        "hi": "सम संख्या का 1 और ख़ुद के सिवा 2 भी गुणनखंड होता है।"
+       },
+       {
+        "en": "6 is even but not divisible by 4.",
+        "hi": "6 सम है पर 4 से नहीं बँटता।"
+       },
+       {
+        "en": "12 is even and ends in 2.",
+        "hi": "12 सम है और 2 पर ख़त्म होता है।"
+       },
+       {
+        "en": "8 has no factor 3.",
+        "hi": "8 का गुणनखंड 3 नहीं है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Co-prime numbers for safekeeping treasures",
+    "hi": "ख़ज़ाना सँभालने के लिए सह-अभाज्य संख्याएँ"
+   },
+   "short": {
+    "en": "Co-prime numbers",
+    "hi": "सह-अभाज्य संख्याएँ"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "I can test whether two numbers are co-prime.",
+     "hi": "मैं जाँच सकता हूँ कि दो संख्याएँ सह-अभाज्य हैं या नहीं।"
+    },
+    {
+     "en": "I can explain why two numbers sharing only 1 keep a treasure safe.",
+     "hi": "मैं बता सकता हूँ कि जिन दो संख्याओं में साझा सिर्फ़ 1 हो, वे ख़ज़ाना कैसे सुरक्षित रखती हैं।"
+    }
+   ],
+   "ncert": [
+    "5.3"
+   ],
+   "terms": [
+    {
+     "en": "co-prime",
+     "hi": "सह-अभाज्य",
+     "gloss": {
+      "en": "two numbers whose only common factor is 1",
+      "hi": "ऐसी दो संख्याएँ जिनका साझा गुणनखंड सिर्फ़ 1 हो"
+     }
+    },
+    {
+     "en": "greatest common factor",
+     "hi": "महत्तम समापवर्तक",
+     "gloss": {
+      "en": "the biggest number that divides both numbers exactly",
+      "hi": "सबसे बड़ी संख्या जो दोनों संख्याओं को पूरा बाँटे"
+     }
+    },
+    {
+     "en": "co-prime pair",
+     "hi": "सह-अभाज्य जोड़ा",
+     "gloss": {
+      "en": "a pair of numbers with no shared factor except 1",
+      "hi": "संख्याओं का जोड़ा जिनमें 1 के सिवा कोई साझा गुणनखंड न हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1, where a common factor divided both numbers",
+      "hi": "टॉपिक 1, जहाँ साझा गुणनखंड दोनों संख्याओं को बाँटता था"
+     },
+     "item": {
+      "id": "t03-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the greatest common factor of 12 and 18?",
+       "hi": "12 और 18 का महत्तम समापवर्तक क्या है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 is shared but smaller.",
+        "hi": "2 साझा है पर छोटा है।"
+       },
+       {
+        "en": "36 is a common multiple.",
+        "hi": "36 साझा गुणज है।"
+       },
+       {
+        "en": "6 divides both and nothing bigger does.",
+        "hi": "6 दोनों को बाँटता है और बड़ा कोई नहीं।"
+       },
+       {
+        "en": "3 is shared but smaller.",
+        "hi": "3 साझा है पर छोटा है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A trader keeps a box locked with two number dials. The lock opens only when both dials show numbers that share nothing except 1, like 8 and 15. Two dials set to 6 and 9 will not open it.",
+      "hi": "एक व्यापारी के पास दो संख्या-चक्रों वाला ताला है। ताला तभी खुलता है जब दोनों चक्रों पर ऐसी संख्याएँ हों जिनमें 1 के सिवा कुछ साझा न हो, जैसे 8 और 15। 6 और 9 पर ताला नहीं खुलेगा।"
+     },
+     "question": {
+      "en": "What does 6 and 9 give away that 8 and 15 do not?",
+      "hi": "6 और 9 में ऐसा क्या है जो 8 और 15 में नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Sharing nothing but 1",
+      "hi": "1 के सिवा कुछ साझा नहीं"
+     },
+     "plain": {
+      "en": "Two numbers are co-prime when 1 is their only common factor. Their greatest common factor is 1.",
+      "hi": "दो संख्याएँ सह-अभाज्य होती हैं जब 1 उनका एकमात्र साझा गुणनखंड हो। उनका महत्तम समापवर्तक 1 होता है।"
+     },
+     "body": [
+      {
+       "en": "Factors of 8 are 1, 2, 4, 8 and factors of 15 are 1, 3, 5, 15. The only number in both lists is 1, so 8 and 15 are co-prime.",
+       "hi": "8 के गुणनखंड 1, 2, 4, 8 हैं और 15 के 1, 3, 5, 15। दोनों सूचियों में सिर्फ़ 1 है, इसलिए 8 और 15 सह-अभाज्य हैं।"
+      },
+      {
+       "en": "Factors of 6 are 1, 2, 3, 6 and factors of 9 are 1, 3, 9. They share 3, so they are not co-prime.",
+       "hi": "6 के गुणनखंड 1, 2, 3, 6 हैं और 9 के 1, 3, 9। उनमें 3 साझा है, इसलिए वे सह-अभाज्य नहीं हैं।"
+      },
+      {
+       "en": "Co-prime numbers do not have to be prime themselves. 8 and 15 are both composite, yet they are co-prime. Two primes are always co-prime, and two numbers that differ by 1 are always co-prime.",
+       "hi": "सह-अभाज्य संख्याओं का अभाज्य होना ज़रूरी नहीं। 8 और 15 दोनों भाज्य हैं, फिर भी सह-अभाज्य। दो अभाज्य संख्याएँ हमेशा सह-अभाज्य होती हैं, और जिनमें 1 का अंतर हो वे भी हमेशा सह-अभाज्य होती हैं।"
+      }
+     ],
+     "board": {
+      "en": "co-prime = only common factor is 1 | both may be composite | consecutive numbers are co-prime",
+      "hi": "सह-अभाज्य = साझा गुणनखंड सिर्फ़ 1 | दोनों भाज्य हो सकती हैं | क्रमागत संख्याएँ सह-अभाज्य"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two factor lists, one shared number",
+      "hi": "दो गुणनखंड-सूचियाँ, एक साझा संख्या"
+     },
+     "svg": "<svg viewBox=\"0 0 360 224\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"224\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"a\" x=\"92\" y=\"58\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"af\" x=\"92\" y=\"84\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"b\" x=\"268\" y=\"58\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"bf\" x=\"268\" y=\"84\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><line x1=\"40\" y1=\"104\" x2=\"320\" y2=\"104\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"shared\" x=\"180\" y=\"130\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"180\" cy=\"150\" r=\"18\" fill=\"#cfe6dc\" stroke=\"#2f6b57\" stroke-width=\"2\"/><text x=\"180\" y=\"157\" font-size=\"16\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"700\">1</text><text data-t=\"note\" x=\"180\" y=\"190\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"214\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "co-prime: only 1 is shared",
+       "hi": "सह-अभाज्य: साझा सिर्फ़ 1"
+      },
+      "a": {
+       "en": "factors of 8",
+       "hi": "8 के गुणनखंड"
+      },
+      "af": {
+       "en": "1, 2, 4, 8",
+       "hi": "1, 2, 4, 8"
+      },
+      "b": {
+       "en": "factors of 15",
+       "hi": "15 के गुणनखंड"
+      },
+      "bf": {
+       "en": "1, 3, 5, 15",
+       "hi": "1, 3, 5, 15"
+      },
+      "shared": {
+       "en": "the only common factor",
+       "hi": "एकमात्र साझा गुणनखंड"
+      },
+      "terms": {
+       "en": "co-prime pair, greatest common factor",
+       "hi": "सह-अभाज्य जोड़ा, महत्तम समापवर्तक"
+      },
+      "note": {
+       "en": "so 8 and 15 are co-prime",
+       "hi": "इसलिए 8 और 15 सह-अभाज्य हैं"
+      }
+     },
+     "caption": {
+      "en": "The factors of 8 and of 15 are written side by side. The only factor in both lists is 1, and that is what makes the pair co-prime.",
+      "hi": "8 और 15 के गुणनखंड पास-पास लिखे हैं। दोनों सूचियों में सिर्फ़ 1 है, और इसी से यह जोड़ा सह-अभाज्य है।"
+     },
+     "alt": {
+      "en": "Two short factor lists, for 8 and for 15, with a single shared factor of 1 circled below them.",
+      "hi": "8 और 15 की दो छोटी गुणनखंड-सूचियाँ, और नीचे घेरे में एक ही साझा गुणनखंड 1।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch05-co-prime",
+     "before": {
+      "en": "Predict whether 9 and 10 are co-prime, and whether 10 and 15 are.",
+      "hi": "अंदाज़ा लगाओ कि 9 और 10 सह-अभाज्य हैं या नहीं, और 10 और 15।"
+     },
+     "after": {
+      "en": "9 and 10 share only 1, so they are co-prime. 10 and 15 share 5, so they are not. The lab shows that consecutive numbers never share a factor.",
+      "hi": "9 और 10 में सिर्फ़ 1 साझा है, इसलिए वे सह-अभाज्य हैं। 10 और 15 में 5 साझा है, इसलिए नहीं। प्रयोग दिखाता है कि क्रमागत संख्याओं में कभी साझा गुणनखंड नहीं होता।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Are 14 and 25 co-prime?",
+      "hi": "क्या 14 और 25 सह-अभाज्य हैं?"
+     },
+     "steps": [
+      {
+       "en": "Factors of 14: 1, 2, 7, 14.",
+       "hi": "14 के गुणनखंड: 1, 2, 7, 14।"
+      },
+      {
+       "en": "Factors of 25: 1, 5, 25.",
+       "hi": "25 के गुणनखंड: 1, 5, 25।"
+      },
+      {
+       "en": "The only shared factor is 1, so they are co-prime.",
+       "hi": "साझा गुणनखंड सिर्फ़ 1 है, इसलिए वे सह-अभाज्य हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, co-prime",
+      "hi": "हाँ, सह-अभाज्य"
+     },
+     "faded": {
+      "problem": {
+       "en": "Are 16 and 24 co-prime?",
+       "hi": "क्या 16 और 24 सह-अभाज्य हैं?"
+      },
+      "shown": [
+       {
+        "en": "Factors of 16: 1, 2, 4, 8, 16.",
+        "hi": "16 के गुणनखंड: 1, 2, 4, 8, 16।"
+       },
+       {
+        "en": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.",
+        "hi": "24 के गुणनखंड: 1, 2, 3, 4, 6, 8, 12, 24।"
+       }
+      ],
+      "item": {
+       "id": "t03-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What do you conclude?",
+        "hi": "तुम क्या निष्कर्ष निकालते हो?"
+       },
+       "options": [
+        {
+         "en": "Not co-prime, because both are composite",
+         "hi": "सह-अभाज्य नहीं, क्योंकि दोनों भाज्य हैं"
+        },
+        {
+         "en": "Co-prime, because neither is prime",
+         "hi": "सह-अभाज्य, क्योंकि कोई अभाज्य नहीं"
+        },
+        {
+         "en": "Not co-prime, because they share 8",
+         "hi": "सह-अभाज्य नहीं, क्योंकि 8 साझा है"
+        },
+        {
+         "en": "Co-prime, because both of them are even numbers",
+         "hi": "सह-अभाज्य, क्योंकि दोनों सम संख्याएँ हैं"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Composite numbers can still be co-prime, such as 8 and 15.",
+         "hi": "भाज्य संख्याएँ भी सह-अभाज्य हो सकती हैं, जैसे 8 और 15।"
+        },
+        {
+         "en": "Being non-prime does not make a pair co-prime.",
+         "hi": "अभाज्य न होना जोड़े को सह-अभाज्य नहीं बनाता।"
+        },
+        {
+         "en": "8 is in both lists, so 1 is not the only shared factor.",
+         "hi": "8 दोनों सूचियों में है, इसलिए 1 अकेला साझा गुणनखंड नहीं।"
+        },
+        {
+         "en": "Both being even means 2 is always shared.",
+         "hi": "दोनों सम होने का मतलब 2 हमेशा साझा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "List the factors of each number and look for any number above 1 in both lists.",
+      "hi": "दोनों संख्याओं के गुणनखंड लिखो और देखो कि 1 से बड़ा कोई गुणनखंड दोनों में है या नहीं।"
+     },
+     "item": {
+      "id": "t03-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair is co-prime?",
+       "hi": "कौन-सा जोड़ा सह-अभाज्य है?"
+      },
+      "options": [
+       {
+        "en": "9 and 12",
+        "hi": "9 और 12"
+       },
+       {
+        "en": "10 and 20",
+        "hi": "10 और 20"
+       },
+       {
+        "en": "7 and 12",
+        "hi": "7 और 12"
+       },
+       {
+        "en": "6 and 8",
+        "hi": "6 और 8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 and 12 share 3.",
+        "hi": "9 और 12 में 3 साझा है।"
+       },
+       {
+        "en": "10 and 20 share 10.",
+        "hi": "10 और 20 में 10 साझा है।"
+       },
+       {
+        "en": "7 and 12 share only 1.",
+        "hi": "7 और 12 में सिर्फ़ 1 साझा है।"
+       },
+       {
+        "en": "6 and 8 share 2.",
+        "hi": "6 और 8 में 2 साझा है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Only two prime numbers can be co-prime.",
+      "hi": "सिर्फ़ दो अभाज्य संख्याएँ ही सह-अभाज्य हो सकती हैं।"
+     },
+     "right": {
+      "en": "Any two numbers whose only common factor is 1 are co-prime, even when both are composite.",
+      "hi": "जिन दो संख्याओं का साझा गुणनखंड सिर्फ़ 1 हो, वे सह-अभाज्य हैं, चाहे दोनों भाज्य हों।"
+     },
+     "why": {
+      "en": "8 and 15 are both composite and share nothing but 1, so they are co-prime. What matters is the shared factor, not whether each number is prime.",
+      "hi": "8 और 15 दोनों भाज्य हैं और 1 के सिवा कुछ साझा नहीं, इसलिए वे सह-अभाज्य हैं। मायने साझा गुणनखंड का है, यह नहीं कि संख्या अभाज्य है या नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Two numbers are co-prime when 1 is their only common factor.",
+       "hi": "दो संख्याएँ सह-अभाज्य हैं जब 1 उनका एकमात्र साझा गुणनखंड हो।"
+      },
+      {
+       "en": "Co-prime numbers may both be composite, like 8 and 15.",
+       "hi": "सह-अभाज्य संख्याएँ दोनों भाज्य हो सकती हैं, जैसे 8 और 15।"
+      },
+      {
+       "en": "Two primes are always co-prime.",
+       "hi": "दो अभाज्य संख्याएँ हमेशा सह-अभाज्य होती हैं।"
+      },
+      {
+       "en": "Two numbers that differ by 1 are always co-prime.",
+       "hi": "जिन दो संख्याओं में 1 का अंतर हो, वे हमेशा सह-अभाज्य होती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "6 and 9 share the factor 3, so anyone who knows one dial gives away the other. 8 and 15 share only 1, so knowing one number says nothing about the other, and that is what keeps the box locked.",
+      "hi": "6 और 9 में गुणनखंड 3 साझा है, इसलिए जो एक चक्र जानता है उसे दूसरा भी मिल जाता है। 8 और 15 में सिर्फ़ 1 साझा है, इसलिए एक संख्या जानने से दूसरी का पता नहीं चलता, और इसी से बक्सा बंद रहता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Two numbers are co-prime when their only common factor is what?",
+       "hi": "दो संख्याएँ सह-अभाज्य तब होती हैं जब उनका एकमात्र साझा गुणनखंड क्या हो?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "Their product",
+        "hi": "उनका गुणनफल"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sharing 2 means they are not co-prime.",
+        "hi": "2 साझा होने का मतलब वे सह-अभाज्य नहीं।"
+       },
+       {
+        "en": "0 is not a factor of a counting number.",
+        "hi": "0 किसी गिनती-संख्या का गुणनखंड नहीं है।"
+       },
+       {
+        "en": "The product is a common multiple.",
+        "hi": "गुणनफल साझा गुणज है।"
+       },
+       {
+        "en": "That is the definition of co-prime.",
+        "hi": "यही सह-अभाज्य की परिभाषा है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A baker has 8 buns and 12 cakes and packs identical boxes using every item. What is the largest number of boxes?",
+       "hi": "एक बेकर के पास 8 बन और 12 केक हैं और वह सब सामान लगाकर एक जैसे डिब्बे भरता है। सबसे ज़्यादा कितने डिब्बे बनेंगे?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The number of boxes must divide both 8 and 12, and 4 is the largest such number.",
+        "hi": "डिब्बों की संख्या 8 और 12 दोनों को बाँटे, और 4 सबसे बड़ी ऐसी संख्या है।"
+       },
+       {
+        "en": "2 divides both but is not the largest.",
+        "hi": "2 दोनों को बाँटता है पर सबसे बड़ा नहीं।"
+       },
+       {
+        "en": "3 does not divide 8.",
+        "hi": "3, 8 को नहीं बाँटता।"
+       },
+       {
+        "en": "6 does not divide 8.",
+        "hi": "6, 8 को नहीं बाँटता।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Are two prime numbers always co-prime?",
+       "hi": "क्या दो अभाज्य संख्याएँ हमेशा सह-अभाज्य होती हैं?"
+      },
+      "options": [
+       {
+        "en": "No, they can share the factor 2 when one of them is 2",
+        "hi": "नहीं, वे 2 साझा कर सकती हैं जब एक 2 हो"
+       },
+       {
+        "en": "Only if both of the numbers are odd",
+        "hi": "सिर्फ़ तब जब दोनों संख्याएँ विषम हों"
+       },
+       {
+        "en": "Only if one of the two numbers is 2",
+        "hi": "सिर्फ़ तब जब उनमें से एक संख्या 2 हो"
+       },
+       {
+        "en": "Yes, their only common factor is 1",
+        "hi": "हाँ, उनका साझा गुणनखंड सिर्फ़ 1 है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Sharing 2 would mean both are even, and 2 is the only even prime.",
+        "hi": "2 साझा होने का मतलब दोनों सम, और 2 ही अकेली सम अभाज्य है।"
+       },
+       {
+        "en": "2 and 3 are prime, one even, and still co-prime.",
+        "hi": "2 और 3 अभाज्य हैं, एक सम, फिर भी सह-अभाज्य।"
+       },
+       {
+        "en": "Any two different primes work.",
+        "hi": "कोई भी दो अलग अभाज्य चलेंगी।"
+       },
+       {
+        "en": "Different primes cannot share a factor above 1.",
+        "hi": "अलग अभाज्य संख्याओं में 1 से बड़ा साझा गुणनखंड नहीं हो सकता।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the greatest common factor of 8 and 15?",
+       "hi": "8 और 15 का महत्तम समापवर्तक क्या है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1 is the only shared factor.",
+        "hi": "1 ही एकमात्र साझा गुणनखंड है।"
+       },
+       {
+        "en": "15 is odd, so 2 divides only 8.",
+        "hi": "15 विषम है, इसलिए 2 सिर्फ़ 8 को बाँटता है।"
+       },
+       {
+        "en": "3 divides 15 but not 8.",
+        "hi": "3, 15 को बाँटता है पर 8 को नहीं।"
+       },
+       {
+        "en": "5 divides 15 but not 8.",
+        "hi": "5, 15 को बाँटता है पर 8 को नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why are 9 and 10 always co-prime?",
+       "hi": "9 और 10 हमेशा सह-अभाज्य क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because 9 is a square number and 10 is not a square either",
+        "hi": "क्योंकि 9 एक वर्ग संख्या है और 10 भी वर्ग संख्या नहीं है"
+       },
+       {
+        "en": "Numbers that differ by 1 share no factor above 1",
+        "hi": "जिनमें 1 का अंतर हो उनमें 1 से बड़ा साझा गुणनखंड नहीं"
+       },
+       {
+        "en": "Because both of the numbers are composite and that always works",
+        "hi": "क्योंकि दोनों संख्याएँ भाज्य हैं और ऐसा हमेशा चलता है"
+       },
+       {
+        "en": "Because 10 is an even number and even numbers help",
+        "hi": "क्योंकि 10 एक सम संख्या है और सम संख्याएँ हमेशा मदद करती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Being a square is not the reason either.",
+        "hi": "वर्ग होना भी कारण नहीं।"
+       },
+       {
+        "en": "A shared factor would have to divide the difference, which is 1.",
+        "hi": "साझा गुणनखंड को अंतर 1 को भी बाँटना पड़ता, जो असंभव है।"
+       },
+       {
+        "en": "Composite numbers are often not co-prime, like 6 and 8.",
+        "hi": "भाज्य संख्याएँ अक्सर सह-अभाज्य नहीं होतीं, जैसे 6 और 8।"
+       },
+       {
+        "en": "Being even is not the reason; 10 and 15 are not co-prime.",
+        "hi": "सम होना कारण नहीं; 10 और 15 सह-अभाज्य नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Can two composite numbers be co-prime?",
+       "hi": "क्या दो भाज्य संख्याएँ सह-अभाज्य हो सकती हैं?"
+      },
+      "options": [
+       {
+        "en": "Only when both of the numbers are even",
+        "hi": "सिर्फ़ तब जब दोनों संख्याएँ सम हों"
+       },
+       {
+        "en": "Only when both of the numbers are odd",
+        "hi": "सिर्फ़ तब जब दोनों संख्याएँ विषम हों"
+       },
+       {
+        "en": "Yes, for example 8 and 15",
+        "hi": "हाँ, जैसे 8 और 15"
+       },
+       {
+        "en": "No, composite numbers always share a factor",
+        "hi": "नहीं, भाज्य संख्याओं में हमेशा साझा गुणनखंड होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two even numbers always share 2.",
+        "hi": "दो सम संख्याओं में 2 हमेशा साझा होता है।"
+       },
+       {
+        "en": "Two odd numbers can share a factor, like 9 and 15 sharing 3.",
+        "hi": "दो विषम में भी साझा हो सकता है, जैसे 9 और 15 में 3।"
+       },
+       {
+        "en": "They share only 1.",
+        "hi": "उनमें सिर्फ़ 1 साझा है।"
+       },
+       {
+        "en": "8 and 15 share nothing but 1.",
+        "hi": "8 और 15 में 1 के सिवा कुछ साझा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair is not co-prime?",
+       "hi": "कौन-सा जोड़ा सह-अभाज्य नहीं है?"
+      },
+      "options": [
+       {
+        "en": "11 and 13",
+        "hi": "11 और 13"
+       },
+       {
+        "en": "12 and 18",
+        "hi": "12 और 18"
+       },
+       {
+        "en": "5 and 7",
+        "hi": "5 और 7"
+       },
+       {
+        "en": "9 and 16",
+        "hi": "9 और 16"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two different primes.",
+        "hi": "दो अलग अभाज्य।"
+       },
+       {
+        "en": "They share 6.",
+        "hi": "उनमें 6 साझा है।"
+       },
+       {
+        "en": "Two different primes.",
+        "hi": "दो अलग अभाज्य।"
+       },
+       {
+        "en": "9 and 16 share only 1.",
+        "hi": "9 और 16 में सिर्फ़ 1 साझा है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A lock needs two co-prime numbers. Which pair would a thief find easiest to guess from one number?",
+       "hi": "ताले को दो सह-अभाज्य संख्याएँ चाहिए। एक संख्या जानने पर चोर को कौन-सा जोड़ा सबसे आसानी से मिल जाएगा?"
+      },
+      "options": [
+       {
+        "en": "9 and 10, because they differ by 1 and that is enough",
+        "hi": "9 और 10, क्योंकि अंतर 1 है और इतना काफ़ी है"
+       },
+       {
+        "en": "6 and 9, because 3 divides both",
+        "hi": "6 और 9, क्योंकि 3 दोनों को बाँटता है"
+       },
+       {
+        "en": "8 and 15, because both of them are composite numbers",
+        "hi": "8 और 15, क्योंकि दोनों भाज्य संख्याएँ हैं"
+       },
+       {
+        "en": "7 and 12, because 7 is a prime number",
+        "hi": "7 और 12, क्योंकि 7 एक अभाज्य संख्या है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Differing by 1 gives nothing away either.",
+        "hi": "1 का अंतर भी कुछ नहीं बताता।"
+       },
+       {
+        "en": "A shared factor links the two numbers, and 6 and 9 are not co-prime at all.",
+        "hi": "साझा गुणनखंड दोनों संख्याओं को जोड़ देता है, और 6 और 9 सह-अभाज्य ही नहीं हैं।"
+       },
+       {
+        "en": "Sharing nothing but 1 gives nothing away.",
+        "hi": "1 के सिवा कुछ साझा न होने से कुछ पता नहीं चलता।"
+       },
+       {
+        "en": "The prime 7 gives no link to 12.",
+        "hi": "अभाज्य 7 से 12 का कोई संबंध नहीं बनता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Prime factorisation",
+    "hi": "अभाज्य गुणनखंडन"
+   },
+   "short": {
+    "en": "Prime factorisation",
+    "hi": "अभाज्य गुणनखंडन"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can break a number into a product of primes.",
+     "hi": "मैं किसी संख्या को अभाज्य संख्याओं के गुणनफल में तोड़ सकता हूँ।"
+    },
+    {
+     "en": "I can use the prime factors to find the greatest common factor of two numbers.",
+     "hi": "मैं अभाज्य गुणनखंडों से दो संख्याओं का महत्तम समापवर्तक निकाल सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "5.4"
+   ],
+   "terms": [
+    {
+     "en": "prime factorisation",
+     "hi": "अभाज्य गुणनखंडन",
+     "gloss": {
+      "en": "writing a number as a product of prime numbers only",
+      "hi": "किसी संख्या को सिर्फ़ अभाज्य संख्याओं के गुणनफल के रूप में लिखना"
+     }
+    },
+    {
+     "en": "factor tree",
+     "hi": "गुणनखंड पेड़",
+     "gloss": {
+      "en": "a drawing that splits a number again and again until only primes are left",
+      "hi": "ऐसा चित्र जो संख्या को बार-बार बाँटता है जब तक सिर्फ़ अभाज्य बचें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 2, where a prime had exactly two factors",
+      "hi": "टॉपिक 2, जहाँ अभाज्य के ठीक दो गुणनखंड थे"
+     },
+     "item": {
+      "id": "t04-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these is a prime number?",
+       "hi": "इनमें से कौन अभाज्य संख्या है?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "15 = 3 × 5.",
+        "hi": "15 = 3 × 5।"
+       },
+       {
+        "en": "21 = 3 × 7.",
+        "hi": "21 = 3 × 7।"
+       },
+       {
+        "en": "11 divides only by 1 and 11.",
+        "hi": "11 सिर्फ़ 1 और 11 से बँटता है।"
+       },
+       {
+        "en": "9 = 3 × 3.",
+        "hi": "9 = 3 × 3।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two children break 36 apart. One writes 36 = 4 × 9 and stops. The other keeps going until only primes are left. Both get the same four numbers at the end.",
+      "hi": "दो बच्चे 36 को तोड़ते हैं। एक लिखता है 36 = 4 × 9 और रुक जाता है। दूसरा तब तक तोड़ता है जब सिर्फ़ अभाज्य बचें। अंत में दोनों को वही चार संख्याएँ मिलती हैं।"
+     },
+     "question": {
+      "en": "Why do both children end with the same primes, even though they split 36 differently?",
+      "hi": "दोनों बच्चे 36 को अलग तरीक़े से तोड़ते हैं, फिर भी अंत में वही अभाज्य क्यों मिलते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Break it until only primes are left",
+      "hi": "तोड़ो जब तक सिर्फ़ अभाज्य बचें"
+     },
+     "plain": {
+      "en": "Prime factorisation writes a number as a product of primes. However you start, the primes you end with are the same ones.",
+      "hi": "अभाज्य गुणनखंडन किसी संख्या को अभाज्य संख्याओं के गुणनफल के रूप में लिखता है। शुरू कैसे भी करो, अंत में वही अभाज्य मिलते हैं।"
+     },
+     "body": [
+      {
+       "en": "Split 36 as 4 × 9. Then 4 = 2 × 2 and 9 = 3 × 3, so 36 = 2 × 2 × 3 × 3. Split it as 6 × 6 instead and you still get 2 × 3 × 2 × 3.",
+       "hi": "36 को 4 × 9 की तरह तोड़ो। फिर 4 = 2 × 2 और 9 = 3 × 3, इसलिए 36 = 2 × 2 × 3 × 3। 6 × 6 से तोड़ो तो भी 2 × 3 × 2 × 3 ही मिलता है।"
+      },
+      {
+       "en": "Keep splitting any composite piece and stop only when every piece is prime. A factor tree is just this splitting drawn out.",
+       "hi": "जो भी भाज्य टुकड़ा हो उसे तोड़ते रहो और तभी रुको जब हर टुकड़ा अभाज्य हो। गुणनखंड पेड़ इसी तोड़ने का चित्र है।"
+      },
+      {
+       "en": "The prime factors also find the greatest common factor. For 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3, the shared primes are 2, 2 and 3, so the greatest common factor is 12.",
+       "hi": "अभाज्य गुणनखंडों से महत्तम समापवर्तक भी मिलता है। 24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3 में साझा अभाज्य 2, 2 और 3 हैं, इसलिए महत्तम समापवर्तक 12 है।"
+      }
+     ],
+     "board": {
+      "en": "split until only primes | the primes are the same whatever order you use | shared primes give the greatest common factor",
+      "hi": "तोड़ो जब तक सिर्फ़ अभाज्य बचें | किसी भी क्रम में वही अभाज्य | साझा अभाज्य से महत्तम समापवर्तक"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A factor tree for 36",
+      "hi": "36 का गुणनखंड पेड़"
+     },
+     "svg": "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"180\" y1=\"58\" x2=\"100\" y2=\"78\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><line x1=\"180\" y1=\"58\" x2=\"260\" y2=\"78\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><line x1=\"100\" y1=\"114\" x2=\"58\" y2=\"134\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><line x1=\"100\" y1=\"114\" x2=\"142\" y2=\"134\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><line x1=\"260\" y1=\"114\" x2=\"218\" y2=\"134\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><line x1=\"260\" y1=\"114\" x2=\"302\" y2=\"134\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><rect x=\"158.0\" y=\"22\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"r\" x=\"180\" y=\"46\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"78.0\" y=\"78\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"a\" x=\"100\" y=\"102\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"238.0\" y=\"78\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"b\" x=\"260\" y=\"102\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"36.0\" y=\"134\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"c\" x=\"58\" y=\"158\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"120.0\" y=\"134\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"d\" x=\"142\" y=\"158\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"196.0\" y=\"134\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"e\" x=\"218\" y=\"158\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"280.0\" y=\"134\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"f\" x=\"302\" y=\"158\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"note\" x=\"180\" y=\"196\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"220\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "prime factorisation as a factor tree for 36",
+       "hi": "36 का अभाज्य गुणनखंडन: गुणनखंड पेड़"
+      },
+      "r": {
+       "en": "36",
+       "hi": "36"
+      },
+      "a": {
+       "en": "4",
+       "hi": "4"
+      },
+      "b": {
+       "en": "9",
+       "hi": "9"
+      },
+      "c": {
+       "en": "2",
+       "hi": "2"
+      },
+      "d": {
+       "en": "2",
+       "hi": "2"
+      },
+      "e": {
+       "en": "3",
+       "hi": "3"
+      },
+      "f": {
+       "en": "3",
+       "hi": "3"
+      },
+      "terms": {
+       "en": "prime factorisation, factor tree",
+       "hi": "अभाज्य गुणनखंडन, गुणनखंड पेड़"
+      },
+      "note": {
+       "en": "36 = 2 × 2 × 3 × 3",
+       "hi": "36 = 2 × 2 × 3 × 3"
+      }
+     },
+     "caption": {
+      "en": "36 splits into 4 and 9, then 4 splits into 2 and 2 and 9 into 3 and 3. Every leaf of the tree is prime, and reading the leaves gives 36 = 2 × 2 × 3 × 3.",
+      "hi": "36, 4 और 9 में टूटता है, फिर 4, 2 और 2 में और 9, 3 और 3 में। पेड़ का हर पत्ता अभाज्य है, और पत्ते पढ़ने से 36 = 2 × 2 × 3 × 3 मिलता है।"
+     },
+     "alt": {
+      "en": "A tree with 36 at the top, 4 and 9 below it, and 2, 2 under 4 and 3, 3 under 9.",
+      "hi": "ऊपर 36, उसके नीचे 4 और 9, 4 के नीचे 2 और 2, और 9 के नीचे 3 और 3 वाला पेड़।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch05-factorise",
+     "before": {
+      "en": "Predict how many 2s will appear in the prime factorisation of 40.",
+      "hi": "अंदाज़ा लगाओ कि 40 के अभाज्य गुणनखंडन में कितने 2 आएँगे।"
+     },
+     "after": {
+      "en": "40 = 2 × 2 × 2 × 5, so three 2s. The lab splits numbers and shows the same primes coming out whatever order you choose.",
+      "hi": "40 = 2 × 2 × 2 × 5, इसलिए तीन 2। प्रयोग संख्याओं को तोड़ता है और दिखाता है कि किसी भी क्रम में वही अभाज्य निकलते हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write 60 as a product of primes.",
+      "hi": "60 को अभाज्य संख्याओं के गुणनफल के रूप में लिखो।"
+     },
+     "steps": [
+      {
+       "en": "60 is even, so take out 2: 60 = 2 × 30.",
+       "hi": "60 सम है, इसलिए 2 निकालो: 60 = 2 × 30।"
+      },
+      {
+       "en": "30 = 2 × 15, and 15 = 3 × 5.",
+       "hi": "30 = 2 × 15, और 15 = 3 × 5।"
+      },
+      {
+       "en": "So 60 = 2 × 2 × 3 × 5.",
+       "hi": "इसलिए 60 = 2 × 2 × 3 × 5।"
+      }
+     ],
+     "answer": {
+      "en": "60 = 2 × 2 × 3 × 5",
+      "hi": "60 = 2 × 2 × 3 × 5"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write 45 as a product of primes.",
+       "hi": "45 को अभाज्य संख्याओं के गुणनफल के रूप में लिखो।"
+      },
+      "shown": [
+       {
+        "en": "45 ends in 5, so take out 5: 45 = 5 × 9.",
+        "hi": "45, 5 पर ख़त्म होता है, इसलिए 5 निकालो: 45 = 5 × 9।"
+       },
+       {
+        "en": "9 = 3 × 3.",
+        "hi": "9 = 3 × 3।"
+       }
+      ],
+      "item": {
+       "id": "t04-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So 45 equals which product?",
+        "hi": "तो 45 किस गुणनफल के बराबर है?"
+       },
+       "options": [
+        {
+         "en": "5 × 5 × 3",
+         "hi": "5 × 5 × 3"
+        },
+        {
+         "en": "3 × 3 × 5",
+         "hi": "3 × 3 × 5"
+        },
+        {
+         "en": "5 × 9",
+         "hi": "5 × 9"
+        },
+        {
+         "en": "3 × 15",
+         "hi": "3 × 15"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "5 × 5 × 3 = 75, not 45.",
+         "hi": "5 × 5 × 3 = 75, 45 नहीं।"
+        },
+        {
+         "en": "All three factors are prime and multiply to 45.",
+         "hi": "तीनों गुणनखंड अभाज्य हैं और गुणा करने पर 45 देते हैं।"
+        },
+        {
+         "en": "9 is not prime, so the splitting is not finished.",
+         "hi": "9 अभाज्य नहीं है, इसलिए तोड़ना पूरा नहीं हुआ।"
+        },
+        {
+         "en": "15 is not prime either.",
+         "hi": "15 भी अभाज्य नहीं है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Divide by the smallest prime that fits, again and again, until 1 is left.",
+      "hi": "सबसे छोटी अभाज्य संख्या से बाँटो जो पूरी बँटे, बार-बार, जब तक 1 न बचे।"
+     },
+     "item": {
+      "id": "t04-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the prime factorisation of 24?",
+       "hi": "24 का अभाज्य गुणनखंडन क्या है?"
+      },
+      "options": [
+       {
+        "en": "2 × 2 × 6",
+        "hi": "2 × 2 × 6"
+       },
+       {
+        "en": "2 × 2 × 2 × 3",
+        "hi": "2 × 2 × 2 × 3"
+       },
+       {
+        "en": "2 × 12",
+        "hi": "2 × 12"
+       },
+       {
+        "en": "4 × 6",
+        "hi": "4 × 6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "6 is not prime.",
+        "hi": "6 अभाज्य नहीं है।"
+       },
+       {
+        "en": "Three 2s and a 3 make 24, and all are prime.",
+        "hi": "तीन 2 और एक 3 मिलकर 24, और सब अभाज्य हैं।"
+       },
+       {
+        "en": "12 is not prime.",
+        "hi": "12 अभाज्य नहीं है।"
+       },
+       {
+        "en": "4 and 6 are not prime.",
+        "hi": "4 और 6 अभाज्य नहीं हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Different ways of splitting a number give different prime factorisations.",
+      "hi": "संख्या को अलग-अलग तरीक़े से तोड़ने पर अलग अभाज्य गुणनखंडन मिलते हैं।"
+     },
+     "right": {
+      "en": "The set of prime factors is the same every time; only the order of writing changes.",
+      "hi": "हर बार अभाज्य गुणनखंडों का समूह वही रहता है; सिर्फ़ लिखने का क्रम बदलता है।"
+     },
+     "why": {
+      "en": "36 gives 2 × 2 × 3 × 3 whether you start from 4 × 9 or from 6 × 6. Splitting only makes the pieces smaller, so the same primes must appear.",
+      "hi": "36 से 2 × 2 × 3 × 3 मिलता है, चाहे 4 × 9 से शुरू करो या 6 × 6 से। तोड़ने से टुकड़े छोटे ही होते हैं, इसलिए वही अभाज्य आने ही हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Prime factorisation uses prime numbers only.",
+       "hi": "अभाज्य गुणनखंडन में सिर्फ़ अभाज्य संख्याएँ आती हैं।"
+      },
+      {
+       "en": "A factor tree keeps splitting until every leaf is prime.",
+       "hi": "गुणनखंड पेड़ तब तक तोड़ता है जब हर पत्ता अभाज्य हो।"
+      },
+      {
+       "en": "The primes you end with do not depend on how you started.",
+       "hi": "अंत में मिलने वाले अभाज्य इस पर निर्भर नहीं कि शुरू कैसे किया।"
+      },
+      {
+       "en": "Shared prime factors, multiplied, give the greatest common factor.",
+       "hi": "साझा अभाज्य गुणनखंडों का गुणनफल महत्तम समापवर्तक देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Splitting a number only makes its pieces smaller, so both children must end on primes, and no other primes can appear. 36 is 2 × 2 × 3 × 3 however you get there.",
+      "hi": "संख्या तोड़ने से उसके टुकड़े सिर्फ़ छोटे होते हैं, इसलिए दोनों बच्चों को अभाज्य पर ही रुकना पड़ता है, और कोई और अभाज्य नहीं आ सकता। 36 किसी भी रास्ते से 2 × 2 × 3 × 3 ही है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the prime factorisation of 18?",
+       "hi": "18 का अभाज्य गुणनखंडन क्या है?"
+      },
+      "options": [
+       {
+        "en": "3 × 6",
+        "hi": "3 × 6"
+       },
+       {
+        "en": "2 × 9",
+        "hi": "2 × 9"
+       },
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "2 × 3 × 3",
+        "hi": "2 × 3 × 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "6 is not prime.",
+        "hi": "6 अभाज्य नहीं है।"
+       },
+       {
+        "en": "9 is not prime.",
+        "hi": "9 अभाज्य नहीं है।"
+       },
+       {
+        "en": "2 × 3 = 6, not 18.",
+        "hi": "2 × 3 = 6, 18 नहीं।"
+       },
+       {
+        "en": "2 × 3 × 3 = 18 and all are prime.",
+        "hi": "2 × 3 × 3 = 18 और सब अभाज्य हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number has the prime factorisation 2 × 2 × 2 × 5?",
+       "hi": "किस संख्या का अभाज्य गुणनखंडन 2 × 2 × 2 × 5 है?"
+      },
+      "options": [
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "25 = 5 × 5.",
+        "hi": "25 = 5 × 5।"
+       },
+       {
+        "en": "8 × 5 = 40.",
+        "hi": "8 × 5 = 40।"
+       },
+       {
+        "en": "20 = 2 × 2 × 5.",
+        "hi": "20 = 2 × 2 × 5।"
+       },
+       {
+        "en": "80 = 2 × 2 × 2 × 2 × 5.",
+        "hi": "80 = 2 × 2 × 2 × 2 × 5।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does a factor tree stop at prime numbers?",
+       "hi": "गुणनखंड पेड़ अभाज्य संख्याओं पर क्यों रुक जाता है?"
+      },
+      "options": [
+       {
+        "en": "Primes cannot be split into smaller whole factors",
+        "hi": "अभाज्य को छोटे पूर्ण गुणनखंडों में नहीं तोड़ा जा सकता"
+       },
+       {
+        "en": "Because primes are small numbers that cannot be split",
+        "hi": "क्योंकि अभाज्य छोटी संख्याएँ हैं जो आगे और बँट नहीं सकतीं"
+       },
+       {
+        "en": "Because primes are odd numbers, so the tree stops there",
+        "hi": "क्योंकि अभाज्य विषम संख्याएँ हैं, इसलिए पेड़ वहीं रुकता है"
+       },
+       {
+        "en": "Because every number is a prime number at the very end",
+        "hi": "क्योंकि हर संख्या आख़िर में एक अभाज्य संख्या ही होती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A prime has no factor except 1 and itself, so splitting must stop.",
+        "hi": "अभाज्य का 1 और ख़ुद के सिवा कोई गुणनखंड नहीं, इसलिए तोड़ना रुकना ही है।"
+       },
+       {
+        "en": "Large numbers like 97 are prime.",
+        "hi": "97 जैसी बड़ी संख्याएँ अभाज्य हैं।"
+       },
+       {
+        "en": "2 is prime and even.",
+        "hi": "2 अभाज्य और सम है।"
+       },
+       {
+        "en": "Most numbers are composite.",
+        "hi": "ज़्यादातर संख्याएँ भाज्य हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Using prime factors, what is the greatest common factor of 24 and 36?",
+       "hi": "अभाज्य गुणनखंडों से 24 और 36 का महत्तम समापवर्तक क्या है?"
+      },
+      "options": [
+       {
+        "en": "72",
+        "hi": "72"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "72 is a common multiple.",
+        "hi": "72 साझा गुणज है।"
+       },
+       {
+        "en": "The shared primes 2, 2, 3 multiply to 12.",
+        "hi": "साझा अभाज्य 2, 2, 3 का गुणनफल 12 है।"
+       },
+       {
+        "en": "6 divides both but is not the biggest.",
+        "hi": "6 दोनों को बाँटता है पर सबसे बड़ा नहीं।"
+       },
+       {
+        "en": "4 divides both but is smaller.",
+        "hi": "4 दोनों को बाँटता है पर छोटा है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "60 = 2 × 2 × 3 × 5. What is 60 ÷ 12, using only prime factors?",
+       "hi": "60 = 2 × 2 × 3 × 5। सिर्फ़ अभाज्य गुणनखंडों से 60 ÷ 12 कितना?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 is used up inside 12.",
+        "hi": "3, 12 में लग जाता है।"
+       },
+       {
+        "en": "6 would need a spare 2.",
+        "hi": "6 के लिए एक और 2 चाहिए।"
+       },
+       {
+        "en": "12 is the divisor, not the answer.",
+        "hi": "12 भाजक है, उत्तर नहीं।"
+       },
+       {
+        "en": "12 = 2 × 2 × 3, and what is left is 5.",
+        "hi": "12 = 2 × 2 × 3, और बचता है 5।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does every composite number have in common?",
+       "hi": "हर भाज्य संख्या में क्या समान है?"
+      },
+      "options": [
+       {
+        "en": "It is even, so it must have a factor of 2",
+        "hi": "वह एक सम संख्या है, इसलिए उसका एक गुणनखंड 2 होना ही चाहिए"
+       },
+       {
+        "en": "It ends in 5, so it must have a factor of 5",
+        "hi": "वह 5 पर ख़त्म होती है, इसलिए उसका एक गुणनखंड 5 होना चाहिए"
+       },
+       {
+        "en": "It can be written as a product of primes",
+        "hi": "उसे अभाज्य संख्याओं के गुणनफल के रूप में लिखा जा सकता है"
+       },
+       {
+        "en": "It has exactly two factors, like a prime",
+        "hi": "उसके ठीक दो गुणनखंड होते हैं, बिलकुल एक अभाज्य संख्या की तरह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 is composite and odd.",
+        "hi": "9 भाज्य और विषम है।"
+       },
+       {
+        "en": "9 does not end in 5.",
+        "hi": "9, 5 पर ख़त्म नहीं होता।"
+       },
+       {
+        "en": "Splitting a composite ends in primes.",
+        "hi": "भाज्य को तोड़ने पर अभाज्य ही मिलते हैं।"
+       },
+       {
+        "en": "Exactly two factors is the definition of prime.",
+        "hi": "ठीक दो गुणनखंड अभाज्य की परिभाषा है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the prime factorisation of 50?",
+       "hi": "50 का अभाज्य गुणनखंडन क्या है?"
+      },
+      "options": [
+       {
+        "en": "2 × 25",
+        "hi": "2 × 25"
+       },
+       {
+        "en": "2 × 5",
+        "hi": "2 × 5"
+       },
+       {
+        "en": "2 × 5 × 5",
+        "hi": "2 × 5 × 5"
+       },
+       {
+        "en": "5 × 10",
+        "hi": "5 × 10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "25 is not prime.",
+        "hi": "25 अभाज्य नहीं है।"
+       },
+       {
+        "en": "2 × 5 = 10, not 50.",
+        "hi": "2 × 5 = 10, 50 नहीं।"
+       },
+       {
+        "en": "2 × 25 = 50 with 25 = 5 × 5.",
+        "hi": "2 × 25 = 50, और 25 = 5 × 5।"
+       },
+       {
+        "en": "10 is not prime.",
+        "hi": "10 अभाज्य नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two numbers have prime factorisations 2 × 3 and 2 × 3 × 5. What is their greatest common factor?",
+       "hi": "दो संख्याओं के अभाज्य गुणनखंडन 2 × 3 और 2 × 3 × 5 हैं। उनका महत्तम समापवर्तक क्या है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The shared primes 2 and 3 multiply to 6.",
+        "hi": "साझा अभाज्य 2 और 3 का गुणनफल 6 है।"
+       },
+       {
+        "en": "30 is the bigger number itself.",
+        "hi": "30 ख़ुद बड़ी संख्या है।"
+       },
+       {
+        "en": "5 is in only one of them.",
+        "hi": "5 सिर्फ़ एक में है।"
+       },
+       {
+        "en": "2 is shared but not all of it.",
+        "hi": "2 साझा है पर पूरा नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Divisibility tests",
+    "hi": "विभाज्यता की जाँच"
+   },
+   "short": {
+    "en": "Divisibility tests",
+    "hi": "विभाज्यता की जाँच"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can tell whether a number divides by 2, 3, 4, 5, 6, 8, 9 or 10 without long division.",
+     "hi": "मैं लंबा भाग किए बिना बता सकता हूँ कि कोई संख्या 2, 3, 4, 5, 6, 8, 9 या 10 से बँटती है या नहीं।"
+    },
+    {
+     "en": "I can use two tests together to check divisibility by 6.",
+     "hi": "मैं 6 की जाँच के लिए दो जाँचें साथ लगा सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "5.5"
+   ],
+   "terms": [
+    {
+     "en": "divisible",
+     "hi": "विभाज्य",
+     "gloss": {
+      "en": "divides exactly, with no remainder",
+      "hi": "बिना शेष के पूरा बँट जाना"
+     }
+    },
+    {
+     "en": "digit sum",
+     "hi": "अंकों का जोड़",
+     "gloss": {
+      "en": "the total when you add all the digits of a number",
+      "hi": "संख्या के सारे अंकों को जोड़ने पर मिलने वाला कुल"
+     }
+    },
+    {
+     "en": "divisibility test",
+     "hi": "विभाज्यता की जाँच",
+     "gloss": {
+      "en": "a quick rule that says whether a number divides by another without dividing",
+      "hi": "ऐसा तेज़ नियम जो बिना भाग किए बताए कि संख्या बँटती है या नहीं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 4, where a number was broken into prime factors",
+      "hi": "टॉपिक 4, जहाँ संख्या को अभाज्य गुणनखंडों में तोड़ा था"
+     },
+     "item": {
+      "id": "t05-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is the prime factorisation of 12?",
+       "hi": "12 का अभाज्य गुणनखंडन कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "2 × 6",
+        "hi": "2 × 6"
+       },
+       {
+        "en": "2 × 3",
+        "hi": "2 × 3"
+       },
+       {
+        "en": "2 × 2 × 3",
+        "hi": "2 × 2 × 3"
+       },
+       {
+        "en": "3 × 4",
+        "hi": "3 × 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is not prime.",
+        "hi": "6 अभाज्य नहीं है।"
+       },
+       {
+        "en": "2 × 3 = 6, not 12.",
+        "hi": "2 × 3 = 6, 12 नहीं।"
+       },
+       {
+        "en": "All factors are prime and multiply to 12.",
+        "hi": "सब गुणनखंड अभाज्य हैं और गुणा करने पर 12 देते हैं।"
+       },
+       {
+        "en": "4 is not prime.",
+        "hi": "4 अभाज्य नहीं है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper has 4824 stickers to pack into boxes of 8. She does not want to divide the whole number to find out whether it fits. She looks only at the last three digits, 824, and knows at once.",
+      "hi": "एक दुकानदार के पास 4824 स्टिकर हैं जिन्हें 8-8 के डिब्बों में भरना है। वह पूरी संख्या को बाँटकर देखना नहीं चाहती। वह सिर्फ़ अंतिम तीन अंक 824 देखती है और तुरंत जान जाती है।"
+     },
+     "question": {
+      "en": "Why can the last three digits decide a question about the whole number?",
+      "hi": "पूरी संख्या का सवाल अंतिम तीन अंक कैसे तय कर सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Look at part of the number, not all of it",
+      "hi": "पूरी संख्या नहीं, उसका हिस्सा देखो"
+     },
+     "plain": {
+      "en": "A divisibility test is a rule that checks one small part of a number. If that part divides, the whole number divides.",
+      "hi": "विभाज्यता की जाँच एक नियम है जो संख्या का एक छोटा हिस्सा देखता है। अगर वह हिस्सा बँटता है, तो पूरी संख्या बँटती है।"
+     },
+     "body": [
+      {
+       "en": "By 2: the number is even. By 5: it ends in 0 or 5. By 10: it ends in 0. By 4: the last two digits divide by 4. By 8: the last three digits divide by 8.",
+       "hi": "2 से: संख्या सम हो। 5 से: वह 0 या 5 पर ख़त्म हो। 10 से: वह 0 पर ख़त्म हो। 4 से: अंतिम दो अंक 4 से बँटें। 8 से: अंतिम तीन अंक 8 से बँटें।"
+      },
+      {
+       "en": "By 3: the digit sum divides by 3. By 9: the digit sum divides by 9. By 6: the number passes the test for 2 and the test for 3, both.",
+       "hi": "3 से: अंकों का जोड़ 3 से बँटे। 9 से: अंकों का जोड़ 9 से बँटे। 6 से: संख्या 2 की जाँच और 3 की जाँच, दोनों पास करे।"
+      },
+      {
+       "en": "4824 ends in 4, so it divides by 2. Its last two digits 24 divide by 4, so it divides by 4. Its last three digits 824 divide by 8, so it divides by 8. Its digit sum is 18, so it divides by 3 and by 9.",
+       "hi": "4824, 4 पर ख़त्म होता है, इसलिए 2 से बँटता है। अंतिम दो अंक 24, 4 से बँटते हैं, इसलिए 4 से बँटता है। अंतिम तीन अंक 824, 8 से बँटते हैं, इसलिए 8 से बँटता है। अंकों का जोड़ 18 है, इसलिए 3 और 9 से बँटता है।"
+      }
+     ],
+     "board": {
+      "en": "2 even | 5 ends 0 or 5 | 10 ends 0 | 4 last two | 8 last three | 3 and 9 digit sum | 6 needs 2 and 3",
+      "hi": "2 सम | 5 अंत 0 या 5 | 10 अंत 0 | 4 अंतिम दो | 8 अंतिम तीन | 3 और 9 अंकों का जोड़ | 6 के लिए 2 और 3"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Reading three tests off one number",
+      "hi": "एक संख्या से तीन जाँचें"
+     },
+     "svg": "<svg viewBox=\"0 0 360 198\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"198\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"96\" y=\"44\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#fdf1dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"116\" y=\"76\" font-size=\"22\" fill=\"#3a3226\" text-anchor=\"middle\">4</text><rect x=\"142\" y=\"44\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#f6d9b0\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"162\" y=\"76\" font-size=\"22\" fill=\"#3a3226\" text-anchor=\"middle\">8</text><rect x=\"188\" y=\"44\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"208\" y=\"76\" font-size=\"22\" fill=\"#3a3226\" text-anchor=\"middle\">2</text><rect x=\"234\" y=\"44\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#cfe6dc\" stroke=\"#c9bda6\" stroke-width=\"1.5\"/><text x=\"254\" y=\"76\" font-size=\"22\" fill=\"#3a3226\" text-anchor=\"middle\">4</text><text data-t=\"four\" x=\"180\" y=\"112\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"eight\" x=\"180\" y=\"136\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"sum\" x=\"180\" y=\"160\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"182\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "the number 4824",
+       "hi": "संख्या 4824"
+      },
+      "four": {
+       "en": "last two digits 24: divides by 4",
+       "hi": "अंतिम दो अंक 24: 4 से बँटता है"
+      },
+      "eight": {
+       "en": "last three digits 824: divides by 8",
+       "hi": "अंतिम तीन अंक 824: 8 से बँटता है"
+      },
+      "terms": {
+       "en": "divisible: divides exactly | divisibility test",
+       "hi": "विभाज्य: बिना शेष बँटे | विभाज्यता की जाँच"
+      },
+      "sum": {
+       "en": "digit sum 4+8+2+4 = 18: divides by 3 and by 9",
+       "hi": "अंकों का जोड़ 4+8+2+4 = 18: 3 और 9 दोनों से बँटता है"
+      }
+     },
+     "caption": {
+      "en": "The same number 4824 passes three different tests, and each test reads only the part it needs: the last two digits for 4, the last three for 8, and all the digits added for 3 and 9.",
+      "hi": "वही संख्या 4824 तीन अलग जाँचें पास करती है, और हर जाँच सिर्फ़ अपना हिस्सा देखती है: 4 के लिए अंतिम दो अंक, 8 के लिए अंतिम तीन, और 3 और 9 के लिए सारे अंकों का जोड़।"
+     },
+     "alt": {
+      "en": "The digits of 4824 in boxes, with the last two shaded and the last three marked, and the digit sum written below.",
+      "hi": "बक्सों में 4824 के अंक, अंतिम दो छायांकित और अंतिम तीन चिह्नित, और नीचे अंकों का जोड़।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch05-divisible-4",
+     "before": {
+      "en": "Predict whether 1532 and 2718 divide by 4, using only the last two digits.",
+      "hi": "सिर्फ़ अंतिम दो अंक देखकर अंदाज़ा लगाओ कि 1532 और 2718, 4 से बँटते हैं या नहीं।"
+     },
+     "after": {
+      "en": "32 divides by 4, so 1532 does, and 18 does not, so 2718 does not. The lab changes the last two digits and shows the test answering every time.",
+      "hi": "32, 4 से बँटता है, इसलिए 1532 भी। 18 नहीं बँटता, इसलिए 2718 भी नहीं। प्रयोग अंतिम दो अंक बदल-बदलकर दिखाता है कि जाँच हर बार सही उत्तर देती है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Does 3456 divide by 6?",
+      "hi": "क्या 3456, 6 से बँटता है?"
+     },
+     "steps": [
+      {
+       "en": "It ends in 6, which is even, so it passes the test for 2.",
+       "hi": "वह 6 पर ख़त्म होता है, जो सम है, इसलिए 2 की जाँच पास।"
+      },
+      {
+       "en": "Its digit sum is 3 + 4 + 5 + 6 = 18, and 18 divides by 3.",
+       "hi": "अंकों का जोड़ 3 + 4 + 5 + 6 = 18, और 18, 3 से बँटता है।"
+      },
+      {
+       "en": "Both tests pass, so the number divides by 6.",
+       "hi": "दोनों जाँचें पास, इसलिए संख्या 6 से बँटती है।"
+      }
+     ],
+     "answer": {
+      "en": "Yes: 3456 ÷ 6 = 576",
+      "hi": "हाँ: 3456 ÷ 6 = 576"
+     },
+     "faded": {
+      "problem": {
+       "en": "Does 4321 divide by 6?",
+       "hi": "क्या 4321, 6 से बँटता है?"
+      },
+      "shown": [
+       {
+        "en": "The digit sum is 4 + 3 + 2 + 1 = 10, and 10 does not divide by 3.",
+        "hi": "अंकों का जोड़ 4 + 3 + 2 + 1 = 10, और 10, 3 से नहीं बँटता।"
+       },
+       {
+        "en": "So the test for 3 already fails.",
+        "hi": "इसलिए 3 की जाँच पहले ही असफल है।"
+       }
+      ],
+      "item": {
+       "id": "t05-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What do you conclude about 4321?",
+        "hi": "4321 के बारे में क्या निष्कर्ष है?"
+       },
+       "options": [
+        {
+         "en": "It divides by 3 but not by 2",
+         "hi": "वह 3 से बँटता है पर 2 से नहीं"
+        },
+        {
+         "en": "It divides by 6 but not by 3",
+         "hi": "वह 6 से बँटता है पर 3 से नहीं"
+        },
+        {
+         "en": "It does not divide by 6",
+         "hi": "वह 6 से नहीं बँटता"
+        },
+        {
+         "en": "It divides by 6 because it is odd",
+         "hi": "वह 6 से बँटता है क्योंकि वह विषम है"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The digit sum 10 fails the test for 3.",
+         "hi": "अंकों का जोड़ 10, 3 की जाँच में असफल है।"
+        },
+        {
+         "en": "Divisibility by 6 needs both tests.",
+         "hi": "6 से विभाज्यता के लिए दोनों जाँचें चाहिए।"
+        },
+        {
+         "en": "Failing one of the two tests is enough to fail 6.",
+         "hi": "दो में से एक जाँच असफल होना 6 के लिए काफ़ी है।"
+        },
+        {
+         "en": "An odd number never divides by 6.",
+         "hi": "विषम संख्या 6 से कभी नहीं बँटती।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Use the digit sum for 3 and 9, and the last digits for 4 and 8.",
+      "hi": "3 और 9 के लिए अंकों का जोड़ लो, और 4 और 8 के लिए अंतिम अंक।"
+     },
+     "item": {
+      "id": "t05-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number divides by 9?",
+       "hi": "कौन-सी संख्या 9 से बँटती है?"
+      },
+      "options": [
+       {
+        "en": "235",
+        "hi": "235"
+       },
+       {
+        "en": "230",
+        "hi": "230"
+       },
+       {
+        "en": "234",
+        "hi": "234"
+       },
+       {
+        "en": "232",
+        "hi": "232"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 + 3 + 5 = 10.",
+        "hi": "2 + 3 + 5 = 10।"
+       },
+       {
+        "en": "2 + 3 + 0 = 5.",
+        "hi": "2 + 3 + 0 = 5।"
+       },
+       {
+        "en": "2 + 3 + 4 = 9, which divides by 9.",
+        "hi": "2 + 3 + 4 = 9, जो 9 से बँटता है।"
+       },
+       {
+        "en": "2 + 3 + 2 = 7.",
+        "hi": "2 + 3 + 2 = 7।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A number divides by 6 if it is even, because 6 is an even number.",
+      "hi": "संख्या 6 से बँटती है अगर वह सम हो, क्योंकि 6 सम संख्या है।"
+     },
+     "right": {
+      "en": "A number divides by 6 only when it passes the test for 2 and the test for 3 together.",
+      "hi": "संख्या 6 से तभी बँटती है जब वह 2 की जाँच और 3 की जाँच दोनों पास करे।"
+     },
+     "why": {
+      "en": "8 is even but 8 does not divide by 3, so 8 does not divide by 6. 6 = 2 × 3, and both factors have to fit.",
+      "hi": "8 सम है पर 3 से नहीं बँटता, इसलिए 8, 6 से नहीं बँटता। 6 = 2 × 3, और दोनों गुणनखंड पूरे चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "2, 5 and 10 look at the last digit.",
+       "hi": "2, 5 और 10 अंतिम अंक देखते हैं।"
+      },
+      {
+       "en": "4 looks at the last two digits and 8 at the last three.",
+       "hi": "4 अंतिम दो अंक देखता है और 8 अंतिम तीन।"
+      },
+      {
+       "en": "3 and 9 look at the digit sum.",
+       "hi": "3 और 9 अंकों का जोड़ देखते हैं।"
+      },
+      {
+       "en": "6 needs both the test for 2 and the test for 3.",
+       "hi": "6 के लिए 2 और 3 दोनों की जाँच चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "1000 divides by 8, so every thousand is already packed in eights. Only the last three digits can leave a remainder, which is why 824 decides the question for 4824.",
+      "hi": "1000, 8 से बँटता है, इसलिए हर हज़ार पहले से आठ-आठ में बँटा है। शेष सिर्फ़ अंतिम तीन अंकों से बच सकता है, इसीलिए 4824 का फ़ैसला 824 करता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A number divides by 5 when it ends in which digits?",
+       "hi": "संख्या 5 से तब बँटती है जब वह किन अंकों पर ख़त्म हो?"
+      },
+      "options": [
+       {
+        "en": "Only 5",
+        "hi": "सिर्फ़ 5"
+       },
+       {
+        "en": "Any odd digit",
+        "hi": "कोई भी विषम अंक"
+       },
+       {
+        "en": "0 only",
+        "hi": "सिर्फ़ 0"
+       },
+       {
+        "en": "0 or 5",
+        "hi": "0 या 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 ends in 0 and divides by 5.",
+        "hi": "10, 0 पर ख़त्म होता है और 5 से बँटता है।"
+       },
+       {
+        "en": "11 is odd but does not divide by 5.",
+        "hi": "11 विषम है पर 5 से नहीं बँटता।"
+       },
+       {
+        "en": "15 ends in 5 and divides by 5.",
+        "hi": "15, 5 पर ख़त्म होता है और 5 से बँटता है।"
+       },
+       {
+        "en": "10, 15, 20 all end in 0 or 5.",
+        "hi": "10, 15, 20 सब 0 या 5 पर ख़त्म होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number divides by 4?",
+       "hi": "कौन-सी संख्या 4 से बँटती है?"
+      },
+      "options": [
+       {
+        "en": "1214",
+        "hi": "1214"
+       },
+       {
+        "en": "1110",
+        "hi": "1110"
+       },
+       {
+        "en": "1018",
+        "hi": "1018"
+       },
+       {
+        "en": "1316",
+        "hi": "1316"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "14 does not divide by 4.",
+        "hi": "14, 4 से नहीं बँटता।"
+       },
+       {
+        "en": "10 does not divide by 4.",
+        "hi": "10, 4 से नहीं बँटता।"
+       },
+       {
+        "en": "18 does not divide by 4.",
+        "hi": "18, 4 से नहीं बँटता।"
+       },
+       {
+        "en": "The last two digits 16 divide by 4.",
+        "hi": "अंतिम दो अंक 16, 4 से बँटते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which part of a number does the test for 3 use?",
+       "hi": "3 की जाँच संख्या का कौन-सा हिस्सा देखती है?"
+      },
+      "options": [
+       {
+        "en": "The sum of all its digits",
+        "hi": "उसके सारे अंकों का जोड़"
+       },
+       {
+        "en": "Its last digit only, nothing else",
+        "hi": "सिर्फ़ उसका अंतिम अंक, और कुछ नहीं"
+       },
+       {
+        "en": "Its last two digits taken together",
+        "hi": "उसके अंतिम दो अंक मिलाकर"
+       },
+       {
+        "en": "Its first digit, written at the front",
+        "hi": "उसका पहला अंक, जो सबसे आगे लिखा हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The digit sum decides divisibility by 3.",
+        "hi": "अंकों का जोड़ 3 से विभाज्यता तय करता है।"
+       },
+       {
+        "en": "The last digit decides for 2, 5 and 10.",
+        "hi": "अंतिम अंक 2, 5 और 10 के लिए तय करता है।"
+       },
+       {
+        "en": "The last two digits are for 4.",
+        "hi": "अंतिम दो अंक 4 के लिए हैं।"
+       },
+       {
+        "en": "The first digit is not used in these tests.",
+        "hi": "पहला अंक इन जाँचों में नहीं आता।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Does 7254 divide by 9?",
+       "hi": "क्या 7254, 9 से बँटता है?"
+      },
+      "options": [
+       {
+        "en": "No, because it is an even number, and even numbers fail",
+        "hi": "नहीं, क्योंकि वह सम संख्या है और सम संख्याएँ असफल होती हैं"
+       },
+       {
+        "en": "Yes, because it ends in the digit 4",
+        "hi": "हाँ, क्योंकि वह अंक 4 पर ख़त्म होता है"
+       },
+       {
+        "en": "No, because the digit sum is 17, not 18",
+        "hi": "नहीं, क्योंकि अंकों का जोड़ 17 है, 18 नहीं"
+       },
+       {
+        "en": "Yes, because the digit sum is 18",
+        "hi": "हाँ, क्योंकि अंकों का जोड़ 18 है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Being even says nothing about 9.",
+        "hi": "सम होना 9 के बारे में कुछ नहीं बताता।"
+       },
+       {
+        "en": "The last digit does not decide for 9.",
+        "hi": "अंतिम अंक 9 के लिए तय नहीं करता।"
+       },
+       {
+        "en": "7 + 2 + 5 + 4 = 18, not 17.",
+        "hi": "7 + 2 + 5 + 4 = 18, 17 नहीं।"
+       },
+       {
+        "en": "18 divides by 9, so the number does.",
+        "hi": "18, 9 से बँटता है, इसलिए संख्या भी।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number is even but its digit sum is 7. Does it divide by 6?",
+       "hi": "कोई संख्या सम है पर उसके अंकों का जोड़ 7 है। क्या वह 6 से बँटती है?"
+      },
+      "options": [
+       {
+        "en": "No, because it fails the test for 3",
+        "hi": "नहीं, क्योंकि वह 3 की जाँच में असफल है"
+       },
+       {
+        "en": "Yes, because it is an even number, and even passes",
+        "hi": "हाँ, क्योंकि वह सम संख्या है और सम पास होती है"
+       },
+       {
+        "en": "Yes, because 7 is an odd number and odd passes",
+        "hi": "हाँ, क्योंकि 7 विषम संख्या है और विषम पास होती है"
+       },
+       {
+        "en": "Only if it ends in the digit 6 and nowhere else",
+        "hi": "सिर्फ़ तब जब वह 6 पर ख़त्म हो और कहीं नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 needs both tests, and 7 does not divide by 3.",
+        "hi": "6 के लिए दोनों जाँचें चाहिए, और 7, 3 से नहीं बँटता।"
+       },
+       {
+        "en": "Even alone is not enough for 6.",
+        "hi": "अकेला सम होना 6 के लिए काफ़ी नहीं।"
+       },
+       {
+        "en": "The digit sum must divide by 3, and 7 does not.",
+        "hi": "अंकों का जोड़ 3 से बँटना चाहिए, और 7 नहीं बँटता।"
+       },
+       {
+        "en": "Ending in 6 does not fix the test for 3.",
+        "hi": "6 पर ख़त्म होना 3 की जाँच नहीं सुधारता।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the test for 4 use only the last two digits?",
+       "hi": "4 की जाँच सिर्फ़ अंतिम दो अंक क्यों देखती है?"
+      },
+      "options": [
+       {
+        "en": "Because 4 is a small number that fits into the last two digits",
+        "hi": "क्योंकि 4 छोटी संख्या है जो आख़िरी दो अंकों में आ जाती है"
+       },
+       {
+        "en": "Because 4 is an even number, just like the last two digits are",
+        "hi": "क्योंकि 4 एक सम संख्या है, जैसे आख़िरी दो अंक भी होते हैं"
+       },
+       {
+        "en": "Because the last two digits are always even numbers in any number",
+        "hi": "क्योंकि आख़िरी दो अंक किसी भी संख्या में हमेशा सम होते हैं"
+       },
+       {
+        "en": "100 divides by 4, so the hundreds and above always divide",
+        "hi": "100, 4 से बँटता है, इसलिए सैकड़े और ऊपर हमेशा बँटते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size alone does not explain the rule.",
+        "hi": "सिर्फ़ आकार नियम नहीं समझाता।"
+       },
+       {
+        "en": "Being even is why 2 works, not why 4 does.",
+        "hi": "सम होना 2 का कारण है, 4 का नहीं।"
+       },
+       {
+        "en": "The last two digits can be odd, like 12 in 112.",
+        "hi": "अंतिम दो अंक विषम भी हो सकते हैं, जैसे 112 में 12।"
+       },
+       {
+        "en": "100 = 4 × 25, so only the last two digits can leave a remainder.",
+        "hi": "100 = 4 × 25, इसलिए शेष सिर्फ़ अंतिम दो अंकों से बच सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number divides by 8?",
+       "hi": "कौन-सी संख्या 8 से बँटती है?"
+      },
+      "options": [
+       {
+        "en": "3148",
+        "hi": "3148"
+       },
+       {
+        "en": "3140",
+        "hi": "3140"
+       },
+       {
+        "en": "3160",
+        "hi": "3160"
+       },
+       {
+        "en": "3156",
+        "hi": "3156"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "148 does not divide by 8.",
+        "hi": "148, 8 से नहीं बँटता।"
+       },
+       {
+        "en": "140 does not divide by 8.",
+        "hi": "140, 8 से नहीं बँटता।"
+       },
+       {
+        "en": "160 divides by 8.",
+        "hi": "160, 8 से बँटता है।"
+       },
+       {
+        "en": "156 does not divide by 8.",
+        "hi": "156, 8 से नहीं बँटता।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number divides by 3 and by 4. Does it divide by 12?",
+       "hi": "कोई संख्या 3 और 4 से बँटती है। क्या वह 12 से बँटती है?"
+      },
+      "options": [
+       {
+        "en": "Yes, because 3 and 4 are co-prime",
+        "hi": "हाँ, क्योंकि 3 और 4 सह-अभाज्य हैं"
+       },
+       {
+        "en": "No, never, because 12 needs a factor of 6",
+        "hi": "नहीं, कभी नहीं, क्योंकि 12 को 6 का गुणनखंड चाहिए"
+       },
+       {
+        "en": "Only if it is an even number and ends in 2",
+        "hi": "सिर्फ़ तब जब वह सम संख्या हो और 2 पर ख़त्म हो"
+       },
+       {
+        "en": "Only if it ends in the digit 2 and nowhere else",
+        "hi": "सिर्फ़ तब जब वह 2 पर ख़त्म हो और कहीं नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two co-prime factors that both divide force the product to divide.",
+        "hi": "दो सह-अभाज्य गुणनखंड जो दोनों बाँटें, उनका गुणनफल भी बाँटता है।"
+       },
+       {
+        "en": "24 divides by 3 and 4 and by 12.",
+        "hi": "24, 3 और 4 से बँटता है और 12 से भी।"
+       },
+       {
+        "en": "Dividing by 4 already makes it even.",
+        "hi": "4 से बँटना पहले ही सम बना देता है।"
+       },
+       {
+        "en": "12 divides 36, which does not end in 2.",
+        "hi": "12, 36 को बाँटता है, जो 2 पर ख़त्म नहीं होता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Fun with numbers",
+    "hi": "संख्याओं के साथ मज़ा"
+   },
+   "short": {
+    "en": "Fun with numbers",
+    "hi": "संख्याओं के साथ मज़ा"
+   },
+   "minutes": 11,
+   "why_no_lab": {
+    "en": "These are number puzzles to think about with a partner. The reader poses them and the reasoning is done in the head, so no lab adds anything.",
+    "hi": "ये संख्या के पहेलियाँ हैं जिन्हें साथी के साथ सोचा जाता है। पाठ इन्हें पूछता है और तर्क दिमाग़ में होता है, इसलिए कोई प्रयोग कुछ नहीं जोड़ता।"
+   },
+   "outcomes": [
+    {
+     "en": "I can follow a number trick and say why the answer is always the same.",
+     "hi": "मैं संख्या का करतब करके बता सकता हूँ कि उत्तर हमेशा एक ही क्यों आता है।"
+    },
+    {
+     "en": "I can find a missing digit using a divisibility test.",
+     "hi": "मैं विभाज्यता की जाँच से छूटा अंक ढूँढ सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "5.6"
+   ],
+   "terms": [
+    {
+     "en": "number trick",
+     "hi": "संख्या का करतब",
+     "gloss": {
+      "en": "a set of steps that always lands on the same answer",
+      "hi": "ऐसे कदम जो हमेशा एक ही उत्तर पर पहुँचते हैं"
+     }
+    },
+    {
+     "en": "missing digit",
+     "hi": "छूटा अंक",
+     "gloss": {
+      "en": "a digit of a number that has to be found from a rule",
+      "hi": "संख्या का वह अंक जो किसी नियम से निकालना होता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5, where the digit sum decided divisibility by 3 and 9",
+      "hi": "टॉपिक 5, जहाँ अंकों का जोड़ 3 और 9 से विभाज्यता तय करता था"
+     },
+     "item": {
+      "id": "t06-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A number divides by 9 when which of these divides by 9?",
+       "hi": "संख्या 9 से तब बँटती है जब इनमें से कौन 9 से बँटे?"
+      },
+      "options": [
+       {
+        "en": "Its first two digits",
+        "hi": "उसके पहले दो अंक"
+       },
+       {
+        "en": "The sum of its digits",
+        "hi": "उसके अंकों का जोड़"
+       },
+       {
+        "en": "Its last digit",
+        "hi": "उसका अंतिम अंक"
+       },
+       {
+        "en": "Its last two digits",
+        "hi": "उसके अंतिम दो अंक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The first digits are not used in this test.",
+        "hi": "पहले अंक इस जाँच में नहीं आते।"
+       },
+       {
+        "en": "The digit sum decides divisibility by 9.",
+        "hi": "अंकों का जोड़ 9 से विभाज्यता तय करता है।"
+       },
+       {
+        "en": "The last digit decides for 2, 5 and 10.",
+        "hi": "अंतिम अंक 2, 5 और 10 के लिए तय करता है।"
+       },
+       {
+        "en": "The last two digits are for 4.",
+        "hi": "अंतिम दो अंक 4 के लिए हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The number cancels itself",
+      "hi": "संख्या ख़ुद कट जाती है"
+     },
+     "plain": {
+      "en": "A number trick works because the steps undo each other. Whatever number you start with, the same thing happens to it, so the answer never depends on your number.",
+      "hi": "संख्या का करतब इसलिए चलता है क्योंकि कदम एक-दूसरे को उलट देते हैं। कोई भी संख्या से शुरू करो, उसके साथ वही होता है, इसलिए उत्तर तुम्हारी संख्या पर निर्भर नहीं करता।"
+     },
+     "body": [
+      {
+       "en": "Take the number 7. Add 5 gives 12, double it gives 24, halve it gives 12, take away 7 gives 5. Now take 20: 25, 50, 25, and 25 - 20 = 5.",
+       "hi": "7 लो। 5 जोड़ो, 12। दुगना, 24। आधा, 12। 7 घटाओ, 5। अब 20 लो: 25, 50, 25, और 25 - 20 = 5।"
+      },
+      {
+       "en": "Doubling and halving cancel each other, so only the 5 that was added is left. The number you chose was added once and taken away once.",
+       "hi": "दुगना करना और आधा करना एक-दूसरे को काट देते हैं, इसलिए सिर्फ़ जोड़ा गया 5 बचता है। तुम्हारी संख्या एक बार जुड़ी और एक बार घटी।"
+      },
+      {
+       "en": "The same idea solves digit puzzles. If a number is missing one digit and must divide by 9, the digit sum has to be a multiple of 9, and that pins the digit down.",
+       "hi": "इसी विचार से अंक-पहेलियाँ हल होती हैं। अगर किसी संख्या का एक अंक छूटा हो और वह 9 से बँटनी चाहिए, तो अंकों का जोड़ 9 का गुणज होना चाहिए, और इससे अंक तय हो जाता है।"
+      }
+     ],
+     "board": {
+      "en": "steps that undo each other cancel | the answer does not depend on your number | a rule on the digit sum finds a missing digit",
+      "hi": "एक-दूसरे को उलटने वाले कदम कट जाते हैं | उत्तर तुम्हारी संख्या पर निर्भर नहीं | अंकों के जोड़ का नियम छूटा अंक ढूँढता है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three steps, one answer",
+      "hi": "तीन कदम, एक उत्तर"
+     },
+     "svg": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"240\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"30.0\" y=\"30\" width=\"300\" height=\"40\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s1\" x=\"180\" y=\"55\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"180\" y1=\"70\" x2=\"180\" y2=\"92\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><rect x=\"30.0\" y=\"92\" width=\"300\" height=\"40\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s2\" x=\"180\" y=\"117\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"180\" y1=\"132\" x2=\"180\" y2=\"154\" stroke=\"#8a7a5f\" stroke-width=\"2\"/><rect x=\"30.0\" y=\"154\" width=\"300\" height=\"40\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s3\" x=\"180\" y=\"179\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"note\" x=\"180\" y=\"206\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"230\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "pick a number, hide it again",
+       "hi": "संख्या चुनो, फिर छिपा दो"
+      },
+      "s1": {
+       "en": "think of a number",
+       "hi": "एक संख्या सोचो"
+      },
+      "s2": {
+       "en": "add 5, double it",
+       "hi": "5 जोड़ो, दुगना करो"
+      },
+      "s3": {
+       "en": "halve it, take away your number",
+       "hi": "आधा करो, अपनी संख्या घटाओ"
+      },
+      "s2b": {
+       "en": "",
+       "hi": ""
+      },
+      "terms": {
+       "en": "number trick, missing digit",
+       "hi": "संख्या करतब, छूटा अंक"
+      },
+      "note": {
+       "en": "this number trick always gives 5",
+       "hi": "यह संख्या करतब हमेशा 5 देता है"
+      }
+     },
+     "caption": {
+      "en": "Add 5, double, then halve, then take away the number you started with. Doubling and halving cancel, so the 5 that was added is all that is left.",
+      "hi": "5 जोड़ो, दुगना करो, फिर आधा करो, फिर शुरू की संख्या घटाओ। दुगना और आधा कट जाते हैं, इसलिए सिर्फ़ जोड़ा गया 5 बचता है।"
+     },
+     "alt": {
+      "en": "Three stacked boxes showing the steps of a number trick, with a note that the answer is always five.",
+      "hi": "संख्या के करतब के तीन कदम दिखाते तीन बक्से, और नीचे टिप्पणी कि उत्तर हमेशा पाँच आता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The number 45_2 has a missing digit and divides by 9. What is the digit?",
+      "hi": "संख्या 45_2 का एक अंक छूटा है और वह 9 से बँटती है। अंक क्या है?"
+     },
+     "steps": [
+      {
+       "en": "The digits known are 4, 5 and 2, and 4 + 5 + 2 = 11.",
+       "hi": "ज्ञात अंक 4, 5 और 2 हैं, और 4 + 5 + 2 = 11।"
+      },
+      {
+       "en": "For 9 the digit sum must be a multiple of 9. The next multiple after 11 is 18.",
+       "hi": "9 के लिए अंकों का जोड़ 9 का गुणज होना चाहिए। 11 के बाद अगला गुणज 18 है।"
+      },
+      {
+       "en": "18 - 11 = 7, so the missing digit is 7.",
+       "hi": "18 - 11 = 7, इसलिए छूटा अंक 7 है।"
+      }
+     ],
+     "answer": {
+      "en": "7, giving 4572",
+      "hi": "7, यानी 4572"
+     },
+     "faded": {
+      "problem": {
+       "en": "The number 3_1 divides by 3. Which digit fits?",
+       "hi": "संख्या 3_1, 3 से बँटती है। कौन-सा अंक बैठता है?"
+      },
+      "shown": [
+       {
+        "en": "The known digits add to 3 + 1 = 4.",
+        "hi": "ज्ञात अंकों का जोड़ 3 + 1 = 4।"
+       },
+       {
+        "en": "The digit sum must be a multiple of 3, so it can be 6 or 9 or 12.",
+        "hi": "अंकों का जोड़ 3 का गुणज चाहिए, इसलिए 6 या 9 या 12 हो सकता है।"
+       }
+      ],
+      "item": {
+       "id": "t06-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which digit makes the digit sum 9?",
+        "hi": "कौन-सा अंक अंकों का जोड़ 9 बनाता है?"
+       },
+       "options": [
+        {
+         "en": "9",
+         "hi": "9"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "4 + 9 = 13, which does not divide by 3.",
+         "hi": "4 + 9 = 13, जो 3 से नहीं बँटता।"
+        },
+        {
+         "en": "4 + 5 = 9, so 351 divides by 3.",
+         "hi": "4 + 5 = 9, इसलिए 351, 3 से बँटता है।"
+        },
+        {
+         "en": "4 + 4 = 8, which does not divide by 3.",
+         "hi": "4 + 4 = 8, जो 3 से नहीं बँटता।"
+        },
+        {
+         "en": "4 + 6 = 10, which does not divide by 3.",
+         "hi": "4 + 6 = 10, जो 3 से नहीं बँटता।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Work out what is left after the steps that cancel, and ignore the number you started with.",
+      "hi": "जो कदम कट जाते हैं उनके बाद क्या बचता है वह निकालो, और शुरू की संख्या भूल जाओ।"
+     },
+     "item": {
+      "id": "t06-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Think of a number, add 3, then take away your number. What is left?",
+       "hi": "कोई संख्या सोचो, 3 जोड़ो, फिर अपनी संख्या घटाओ। क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "Your number",
+        "hi": "तुम्हारी संख्या"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "6 is double the 3 that was added.",
+        "hi": "6, जोड़े गए 3 का दुगना है।"
+       },
+       {
+        "en": "The number is added once and taken once, so only 3 is left.",
+        "hi": "संख्या एक बार जुड़ी और एक बार घटी, इसलिए सिर्फ़ 3 बचता है।"
+       },
+       {
+        "en": "Your number cancels itself out.",
+        "hi": "तुम्हारी संख्या ख़ुद कट जाती है।"
+       },
+       {
+        "en": "0 would need nothing added.",
+        "hi": "0 के लिए कुछ जोड़ा ही न जाए।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The trick works only for the number the friend chose, so a different number would give a different answer.",
+      "hi": "करतब सिर्फ़ दोस्त की चुनी संख्या पर चलता है, दूसरी संख्या पर उत्तर बदल जाएगा।"
+     },
+     "right": {
+      "en": "The answer is the same for every starting number, because the steps act on the number and then undo themselves.",
+      "hi": "हर शुरुआती संख्या पर उत्तर वही रहता है, क्योंकि कदम संख्या पर काम करके ख़ुद उलट जाते हैं।"
+     },
+     "why": {
+      "en": "Test it with 1, with 7 and with 100: every time the doubling and halving cancel, and the added 5 survives.",
+      "hi": "1, 7 और 100 से जाँचो: हर बार दुगना और आधा कट जाते हैं, और जोड़ा गया 5 बचा रहता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A number trick works because its steps cancel out.",
+       "hi": "संख्या का करतब इसलिए चलता है क्योंकि उसके कदम कट जाते हैं।"
+      },
+      {
+       "en": "The answer of such a trick does not depend on your number.",
+       "hi": "ऐसे करतब का उत्तर तुम्हारी संख्या पर निर्भर नहीं।"
+      },
+      {
+       "en": "A divisibility test can find a missing digit.",
+       "hi": "विभाज्यता की जाँच छूटा अंक ढूँढ सकती है।"
+      },
+      {
+       "en": "Try a puzzle with two different numbers before believing the rule.",
+       "hi": "नियम मानने से पहले पहेली को दो अलग संख्याओं से आज़माओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "She never needed your number. Doubling and halving cancel, and your number is added and taken away, so only the 5 that she asked you to add is left, every single time.",
+      "hi": "उसे तुम्हारी संख्या की ज़रूरत ही नहीं थी। दुगना और आधा कट जाते हैं, और तुम्हारी संख्या जोड़ी भी जाती है और घटाई भी, इसलिए हर बार सिर्फ़ वह 5 बचता है जो उसने जोड़ने को कहा।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Think of a number, add 4, take away your number. What is left?",
+       "hi": "कोई संख्या सोचो, 4 जोड़ो, अपनी संख्या घटाओ। क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "Your number",
+        "hi": "तुम्हारी संख्या"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 is double the added amount.",
+        "hi": "8, जोड़ी गई राशि का दुगना है।"
+       },
+       {
+        "en": "The number cancels itself.",
+        "hi": "संख्या ख़ुद कट जाती है।"
+       },
+       {
+        "en": "Only the 4 that was added survives.",
+        "hi": "सिर्फ़ जोड़ा गया 4 बचता है।"
+       },
+       {
+        "en": "0 would mean nothing was added.",
+        "hi": "0 का मतलब कुछ जोड़ा ही नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The number 51_ divides by 3. Which digit could be missing?",
+       "hi": "संख्या 51_, 3 से बँटती है। कौन-सा अंक छूटा हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 + 1 + 7 = 13, not a multiple of 3.",
+        "hi": "5 + 1 + 7 = 13, 3 का गुणज नहीं।"
+       },
+       {
+        "en": "5 + 1 + 3 = 9, a multiple of 3.",
+        "hi": "5 + 1 + 3 = 9, 3 का गुणज।"
+       },
+       {
+        "en": "5 + 1 + 1 = 7, not a multiple of 3.",
+        "hi": "5 + 1 + 1 = 7, 3 का गुणज नहीं।"
+       },
+       {
+        "en": "5 + 1 + 4 = 10, not a multiple of 3.",
+        "hi": "5 + 1 + 4 = 10, 3 का गुणज नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does doubling and then halving change nothing?",
+       "hi": "दुगना करके आधा करने से कुछ क्यों नहीं बदलता?"
+      },
+      "options": [
+       {
+        "en": "The two steps undo each other",
+        "hi": "दोनों कदम एक-दूसरे को उलट देते हैं"
+       },
+       {
+        "en": "Because the number you started with is even",
+        "hi": "क्योंकि जो संख्या तुमने शुरू में ली वह सम है"
+       },
+       {
+        "en": "Because halving is the same as adding a number",
+        "hi": "क्योंकि आधा करना कोई संख्या जोड़ना है"
+       },
+       {
+        "en": "Because doubling makes the number bigger",
+        "hi": "क्योंकि दुगना करने से संख्या बड़ी होती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Multiply by 2 and divide by 2 returns the same number.",
+        "hi": "2 से गुणा और 2 से भाग वही संख्या लौटाते हैं।"
+       },
+       {
+        "en": "It works for odd numbers too, like 7.",
+        "hi": "विषम संख्याओं पर भी चलता है, जैसे 7।"
+       },
+       {
+        "en": "Halving is dividing by 2, not adding.",
+        "hi": "आधा करना 2 से भाग है, जोड़ना नहीं।"
+       },
+       {
+        "en": "Getting bigger is not the same as staying the same.",
+        "hi": "बड़ा होना वही रहना नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A number 2_4 must divide by 9. What is the missing digit?",
+       "hi": "संख्या 2_4 को 9 से बँटना है। छूटा अंक क्या है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2 + 3 + 4 = 9.",
+        "hi": "2 + 3 + 4 = 9।"
+       },
+       {
+        "en": "2 + 2 + 4 = 8, not a multiple of 9.",
+        "hi": "2 + 2 + 4 = 8, 9 का गुणज नहीं।"
+       },
+       {
+        "en": "2 + 5 + 4 = 11, not a multiple of 9.",
+        "hi": "2 + 5 + 4 = 11, 9 का गुणज नहीं।"
+       },
+       {
+        "en": "2 + 6 + 4 = 12, not a multiple of 9.",
+        "hi": "2 + 6 + 4 = 12, 9 का गुणज नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A friend's trick gives the same answer for 2 and for 50. What does that tell you?",
+       "hi": "दोस्त का करतब 2 और 50 पर वही उत्तर देता है। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "The trick only works for even numbers, so it failed",
+        "hi": "करतब सिर्फ़ सम संख्याओं पर चलता है, इसलिए वह असफल हुआ"
+       },
+       {
+        "en": "The trick has a mistake in its second step somewhere",
+        "hi": "करतब में उसके दूसरे कदम पर कहीं ग़लती है"
+       },
+       {
+        "en": "The answer is always 2, whatever number you choose",
+        "hi": "उत्तर हमेशा 2 ही आता है, तुम जो भी संख्या चुनो"
+       },
+       {
+        "en": "The answer does not depend on the number chosen",
+        "hi": "उत्तर चुनी संख्या पर निर्भर नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Even numbers are not the reason here.",
+        "hi": "यहाँ सम होना कारण नहीं।"
+       },
+       {
+        "en": "The same answer is the sign of a correct trick, not a mistake.",
+        "hi": "वही उत्तर सही करतब का चिह्न है, ग़लती का नहीं।"
+       },
+       {
+        "en": "The answer could be any fixed number.",
+        "hi": "उत्तर कोई भी तय संख्या हो सकता है।"
+       },
+       {
+        "en": "Two very different starts give one answer, so the number cancels.",
+        "hi": "दो बहुत अलग शुरुआतें एक उत्तर देती हैं, इसलिए संख्या कट जाती है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must the digit sum be a multiple of 9 for a number to divide by 9?",
+       "hi": "संख्या को 9 से बँटने के लिए अंकों का जोड़ 9 का गुणज क्यों होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Because 9 is a single digit and it is easy to add up",
+        "hi": "क्योंकि 9 एक अंक है और उसे जोड़ना आसान है"
+       },
+       {
+        "en": "Because 9 is an odd number, just like the digit sum is",
+        "hi": "क्योंकि 9 एक विषम संख्या है, बिलकुल अंकों के जोड़ की तरह"
+       },
+       {
+        "en": "Because every number divides by 9 in the end, always",
+        "hi": "क्योंकि हर संख्या आख़िर में 9 से बँट जाती है, हमेशा"
+       },
+       {
+        "en": "Because the test for 9 is built on the digit sum",
+        "hi": "क्योंकि 9 की जाँच अंकों के जोड़ पर बनी है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Single digits like 7 are not divisible by 9.",
+        "hi": "7 जैसे एक अंक 9 से नहीं बँटते।"
+       },
+       {
+        "en": "Being odd does not decide divisibility by 9.",
+        "hi": "विषम होना 9 से विभाज्यता तय नहीं करता।"
+       },
+       {
+        "en": "Most numbers do not divide by 9.",
+        "hi": "ज़्यादातर संख्याएँ 9 से नहीं बँटतीं।"
+       },
+       {
+        "en": "That is the rule the test uses, and it holds for every number.",
+        "hi": "यही वह नियम है जो जाँच लगाती है, और यह हर संख्या पर लागू है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Think of a number, double it, add 6, halve it, take away your number. What is left?",
+       "hi": "कोई संख्या सोचो, दुगना करो, 6 जोड़ो, आधा करो, अपनी संख्या घटाओ। क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "Your number",
+        "hi": "तुम्हारी संख्या"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Doubling then halving leaves the number, and the 6 is halved with it, so 3 remains.",
+        "hi": "दुगना और आधा करने से संख्या बचती है, और 6 भी साथ आधा होता है, इसलिए 3 बचता है।"
+       },
+       {
+        "en": "6 would need the halving to come before the adding.",
+        "hi": "6 के लिए आधा करना जोड़ने से पहले चाहिए।"
+       },
+       {
+        "en": "0 would mean nothing was added.",
+        "hi": "0 का मतलब कुछ जोड़ा ही नहीं।"
+       },
+       {
+        "en": "The number itself cancels.",
+        "hi": "संख्या ख़ुद कट जाती है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number must divide by 3 and its digit sum is 12. Can it be 9 more than a multiple of 3?",
+       "hi": "किसी संख्या को 3 से बँटना है और उसके अंकों का जोड़ 12 है। क्या वह 3 के गुणज से 9 ज़्यादा हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "No, 12 is not a multiple of 3, so the number cannot pass the test at all",
+        "hi": "नहीं, 12, 3 का गुणज नहीं है, इसलिए यह संख्या जाँच में पास नहीं होगी"
+       },
+       {
+        "en": "Only if the number is even and also ends in the digit 2 at the very end",
+        "hi": "सिर्फ़ तब जब संख्या सम हो और उसके बिलकुल अंत में अंक 2 लिखा हुआ हो"
+       },
+       {
+        "en": "Only if it ends in the digit 2, and this number does not end in 2 at all",
+        "hi": "सिर्फ़ तब जब वह 2 पर ख़त्म हो, और यह संख्या 2 पर बिलकुल ख़त्म नहीं होती"
+       },
+       {
+        "en": "The digit sum 12 is already a multiple of 3, so the number divides by 3",
+        "hi": "अंकों का जोड़ 12 पहले ही 3 का गुणज है, इसलिए संख्या 3 से बँटती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "12 = 3 × 4, so it is a multiple.",
+        "hi": "12 = 3 × 4, इसलिए यह गुणज है।"
+       },
+       {
+        "en": "Evenness is not part of the test for 3.",
+        "hi": "सम होना 3 की जाँच का हिस्सा नहीं।"
+       },
+       {
+        "en": "The last digit does not decide for 3.",
+        "hi": "अंतिम अंक 3 के लिए तय नहीं करता।"
+       },
+       {
+        "en": "12 = 3 × 4, so the test passes.",
+        "hi": "12 = 3 × 4, इसलिए जाँच पास।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which number is a multiple of 4?",
+     "hi": "कौन-सी संख्या 4 की गुणज है?"
+    },
+    "options": [
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "28",
+      "hi": "28"
+     },
+     {
+      "en": "26",
+      "hi": "26"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "14 is not in the table of 4.",
+      "hi": "14, 4 के पहाड़े में नहीं है।"
+     },
+     {
+      "en": "4 × 7 = 28.",
+      "hi": "4 × 7 = 28।"
+     },
+     {
+      "en": "26 is not in the table of 4.",
+      "hi": "26, 4 के पहाड़े में नहीं है।"
+     },
+     {
+      "en": "18 is not in the table of 4.",
+      "hi": "18, 4 के पहाड़े में नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the least common multiple of 6 and 8?",
+     "hi": "6 और 8 का लघुत्तम समापवर्त्य क्या है?"
+    },
+    "options": [
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "48",
+      "hi": "48"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "14 is in neither table.",
+      "hi": "14 किसी पहाड़े में नहीं है।"
+     },
+     {
+      "en": "12 is not a multiple of 8.",
+      "hi": "12, 8 का गुणज नहीं है।"
+     },
+     {
+      "en": "24 is the first number in both tables.",
+      "hi": "24 दोनों पहाड़ों की पहली साझा संख्या है।"
+     },
+     {
+      "en": "48 is shared but comes later.",
+      "hi": "48 साझा है पर बाद में आता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the greatest common factor of 16 and 24?",
+     "hi": "16 और 24 का महत्तम समापवर्तक क्या है?"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "48",
+      "hi": "48"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "8 divides both and nothing bigger does.",
+      "hi": "8 दोनों को बाँटता है और बड़ा कोई नहीं।"
+     },
+     {
+      "en": "4 is shared but smaller.",
+      "hi": "4 साझा है पर छोटा है।"
+     },
+     {
+      "en": "2 is shared but smaller.",
+      "hi": "2 साझा है पर छोटा है।"
+     },
+     {
+      "en": "48 is a common multiple.",
+      "hi": "48 साझा गुणज है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which number is prime?",
+     "hi": "कौन-सी संख्या अभाज्य है?"
+    },
+    "options": [
+     {
+      "en": "39",
+      "hi": "39"
+     },
+     {
+      "en": "37",
+      "hi": "37"
+     },
+     {
+      "en": "33",
+      "hi": "33"
+     },
+     {
+      "en": "35",
+      "hi": "35"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "39 = 3 × 13.",
+      "hi": "39 = 3 × 13।"
+     },
+     {
+      "en": "37 has no factor except 1 and 37.",
+      "hi": "37 का 1 और 37 के सिवा कोई गुणनखंड नहीं।"
+     },
+     {
+      "en": "33 = 3 × 11.",
+      "hi": "33 = 3 × 11।"
+     },
+     {
+      "en": "35 = 5 × 7.",
+      "hi": "35 = 5 × 7।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is 1 neither prime nor composite?",
+     "hi": "1 न अभाज्य है न भाज्य, क्यों?"
+    },
+    "options": [
+     {
+      "en": "It cannot be multiplied",
+      "hi": "उसे गुणा नहीं किया जा सकता"
+     },
+     {
+      "en": "It has only one factor",
+      "hi": "उसका गुणनखंड सिर्फ़ एक है"
+     },
+     {
+      "en": "It is the smallest number",
+      "hi": "वह सबसे छोटी संख्या है"
+     },
+     {
+      "en": "It is odd",
+      "hi": "वह विषम है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "1 multiplies fine; the count of factors is the reason.",
+      "hi": "1 गुणा ठीक करता है; कारण गुणनखंडों की गिनती है।"
+     },
+     {
+      "en": "A prime needs two factors and a composite needs more.",
+      "hi": "अभाज्य को दो गुणनखंड चाहिए और भाज्य को ज़्यादा।"
+     },
+     {
+      "en": "Size does not decide.",
+      "hi": "आकार तय नहीं करता।"
+     },
+     {
+      "en": "3 is odd and prime.",
+      "hi": "3 विषम और अभाज्य है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A floor is 12 tiles wide and 25 tiles long. Square tiles of whole-tile size must fit exactly along both sides. What is the largest tile the floor takes?",
+     "hi": "एक फ़र्श 12 टाइल चौड़ा और 25 टाइल लंबा है। पूरी टाइल वाले वर्गाकार टाइल दोनों भुजाओं पर ठीक बैठने चाहिए। सबसे बड़ी टाइल कौन-सी है?"
+    },
+    "options": [
+     {
+      "en": "2 tiles",
+      "hi": "2 टाइल"
+     },
+     {
+      "en": "3 tiles",
+      "hi": "3 टाइल"
+     },
+     {
+      "en": "5 tiles",
+      "hi": "5 टाइल"
+     },
+     {
+      "en": "1 tile",
+      "hi": "1 टाइल"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "2 does not divide 25.",
+      "hi": "2, 25 को नहीं बाँटता।"
+     },
+     {
+      "en": "3 does not divide 25.",
+      "hi": "3, 25 को नहीं बाँटता।"
+     },
+     {
+      "en": "5 divides 25 but not 12.",
+      "hi": "5, 25 को बाँटता है पर 12 को नहीं।"
+     },
+     {
+      "en": "12 and 25 share no factor except 1, so only a 1-tile square fits both.",
+      "hi": "12 और 25 में 1 के अलावा कोई गुणनखंड साझा नहीं, इसलिए 1 टाइल वाला वर्ग ही दोनों पर बैठता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the prime factorisation of 45?",
+     "hi": "45 का अभाज्य गुणनखंडन क्या है?"
+    },
+    "options": [
+     {
+      "en": "3 × 15",
+      "hi": "3 × 15"
+     },
+     {
+      "en": "5 × 5 × 3",
+      "hi": "5 × 5 × 3"
+     },
+     {
+      "en": "3 × 3 × 5",
+      "hi": "3 × 3 × 5"
+     },
+     {
+      "en": "5 × 9",
+      "hi": "5 × 9"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "15 is not prime.",
+      "hi": "15 अभाज्य नहीं है।"
+     },
+     {
+      "en": "5 × 5 × 3 = 75.",
+      "hi": "5 × 5 × 3 = 75।"
+     },
+     {
+      "en": "All are prime and multiply to 45.",
+      "hi": "सब अभाज्य हैं और गुणा करने पर 45 देते हैं।"
+     },
+     {
+      "en": "9 is not prime.",
+      "hi": "9 अभाज्य नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A number ends in the digits 36. Which test settles at once whether it divides by 4?",
+     "hi": "एक संख्या 36 पर ख़त्म होती है। कौन-सी जाँच तुरंत तय करती है कि वह 4 से बँटेगी?"
+    },
+    "options": [
+     {
+      "en": "Halve the number twice and look at the answer",
+      "hi": "संख्या को दो बार आधा करके उत्तर देखो"
+     },
+     {
+      "en": "Look only at the last two digits",
+      "hi": "सिर्फ़ आख़िरी दो अंक देखो"
+     },
+     {
+      "en": "Add all the digits together and see the sum",
+      "hi": "सारे अंक जोड़कर उनका जोड़ देखो"
+     },
+     {
+      "en": "Look only at the last digit of the number",
+      "hi": "संख्या का सिर्फ़ आख़िरी अंक देखो"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Halving twice works but is slower and needs the whole number.",
+      "hi": "दो बार आधा करना काम करता है पर पूरी संख्या चाहिए और धीमा है।"
+     },
+     {
+      "en": "Divisibility by 4 depends only on the last two digits, and 36 divides by 4.",
+      "hi": "4 से बँटना सिर्फ़ आख़िरी दो अंकों पर निर्भर है, और 36, 4 से बँटता है।"
+     },
+     {
+      "en": "The digit sum tests 3 and 9, not 4.",
+      "hi": "अंकों का जोड़ 3 और 9 की जाँच है, 4 की नहीं।"
+     },
+     {
+      "en": "The last digit alone cannot settle 4.",
+      "hi": "सिर्फ़ आख़िरी अंक 4 तय नहीं कर सकता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which part of a number does the test for 8 use?",
+     "hi": "8 की जाँच संख्या का कौन-सा हिस्सा देखती है?"
+    },
+    "options": [
+     {
+      "en": "The digit sum",
+      "hi": "अंकों का जोड़"
+     },
+     {
+      "en": "The last three digits",
+      "hi": "अंतिम तीन अंक"
+     },
+     {
+      "en": "The last two digits",
+      "hi": "अंतिम दो अंक"
+     },
+     {
+      "en": "The last digit",
+      "hi": "अंतिम अंक"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The digit sum decides for 3 and 9.",
+      "hi": "अंकों का जोड़ 3 और 9 के लिए तय करता है।"
+     },
+     {
+      "en": "1000 divides by 8, so the last three digits decide.",
+      "hi": "1000, 8 से बँटता है, इसलिए अंतिम तीन अंक तय करते हैं।"
+     },
+     {
+      "en": "Two digits decide for 4.",
+      "hi": "दो अंक 4 के लिए तय करते हैं।"
+     },
+     {
+      "en": "One digit decides for 2, 5 and 10.",
+      "hi": "एक अंक 2, 5 और 10 के लिए तय करता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Does 2345 divide by 6?",
+     "hi": "क्या 2345, 6 से बँटता है?"
+    },
+    "options": [
+     {
+      "en": "Yes, its digit sum is 14",
+      "hi": "हाँ, अंकों का जोड़ 14 है"
+     },
+     {
+      "en": "Yes, it ends in 5",
+      "hi": "हाँ, वह 5 पर ख़त्म होता है"
+     },
+     {
+      "en": "No, it ends in 5",
+      "hi": "नहीं, वह 5 पर ख़त्म होता है"
+     },
+     {
+      "en": "No, it is not even",
+      "hi": "नहीं, वह सम नहीं है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "14 is not a multiple of 3.",
+      "hi": "14, 3 का गुणज नहीं।"
+     },
+     {
+      "en": "Ending in 5 helps with 5, not with 6.",
+      "hi": "5 पर ख़त्म होना 5 के लिए है, 6 के लिए नहीं।"
+     },
+     {
+      "en": "Ending in 5 is not the reason; being odd is.",
+      "hi": "5 पर ख़त्म होना कारण नहीं; विषम होना कारण है।"
+     },
+     {
+      "en": "Divisibility by 6 needs the test for 2, and 2345 is odd.",
+      "hi": "6 के लिए 2 की जाँच चाहिए, और 2345 विषम है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "In idli-vada, which number below 40 is called both idli and vada?",
+     "hi": "इडली-वड़ा में 40 से नीचे कौन-सी संख्या इडली और वड़ा दोनों कहलाती है?"
+    },
+    "options": [
+     {
+      "en": "40",
+      "hi": "40"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "25",
+      "hi": "25"
+     },
+     {
+      "en": "35",
+      "hi": "35"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "40 is a multiple of 5 only.",
+      "hi": "40 सिर्फ़ 5 का गुणज है।"
+     },
+     {
+      "en": "30 is a multiple of both 3 and 5.",
+      "hi": "30, 3 और 5 दोनों का गुणज है।"
+     },
+     {
+      "en": "25 is a multiple of 5 only.",
+      "hi": "25 सिर्फ़ 5 का गुणज है।"
+     },
+     {
+      "en": "35 is a multiple of 5 only.",
+      "hi": "35 सिर्फ़ 5 का गुणज है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A number's prime factors are 2, 3 and 7. What is the number?",
+     "hi": "किसी संख्या के अभाज्य गुणनखंड 2, 3 और 7 हैं। संख्या क्या है?"
+    },
+    "options": [
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "21",
+      "hi": "21"
+     },
+     {
+      "en": "237",
+      "hi": "237"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "2 × 3 × 7 = 42.",
+      "hi": "2 × 3 × 7 = 42।"
+     },
+     {
+      "en": "12 = 2 × 2 × 3.",
+      "hi": "12 = 2 × 2 × 3।"
+     },
+     {
+      "en": "21 = 3 × 7.",
+      "hi": "21 = 3 × 7।"
+     },
+     {
+      "en": "237 is the digits written side by side.",
+      "hi": "237 में अंक साथ लिख दिए।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Two numbers are co-prime and both are greater than 1. What is their greatest common factor?",
+     "hi": "दो संख्याएँ सह-अभाज्य हैं और दोनों 1 से बड़ी हैं। उनका महत्तम समापवर्तक क्या है?"
+    },
+    "options": [
+     {
+      "en": "Their product",
+      "hi": "उनका गुणनफल"
+     },
+     {
+      "en": "The smaller number",
+      "hi": "छोटी संख्या"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The product is a common multiple.",
+      "hi": "गुणनफल साझा गुणज है।"
+     },
+     {
+      "en": "The smaller number would have to divide the bigger.",
+      "hi": "छोटी संख्या को बड़ी को बाँटना पड़ता।"
+     },
+     {
+      "en": "Sharing only 1 is what co-prime means.",
+      "hi": "सिर्फ़ 1 साझा होना ही सह-अभाज्य होना है।"
+     },
+     {
+      "en": "Sharing 2 would stop them being co-prime.",
+      "hi": "2 साझा होने से वे सह-अभाज्य नहीं रहेंगी।"
+     }
+    ]
+   },
+   {
+    "id": "test-c1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop packs 288 pencils and 180 erasers into equal boxes so that every box has the same number of one item and no item is left over.",
+     "hi": "एक दुकान 288 पेंसिल और 180 रबड़ बराबर डिब्बों में भरती है, हर डिब्बे में एक चीज़ की बराबर संख्या और कुछ बचे नहीं।"
+    },
+    "parts": [
+     {
+      "id": "test-c1a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the greatest number of boxes that works for both?",
+       "hi": "दोनों के लिए सबसे ज़्यादा कितने डिब्बे बन सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "36 divides both 288 and 180, and nothing bigger does.",
+        "hi": "36, 288 और 180 दोनों को बाँटता है, बड़ा कोई नहीं।"
+       },
+       {
+        "en": "18 divides both but is smaller than 36.",
+        "hi": "18 दोनों को बाँटता है पर 36 से छोटा है।"
+       },
+       {
+        "en": "12 divides both but is smaller.",
+        "hi": "12 दोनों को बाँटता है पर छोटा है।"
+       },
+       {
+        "en": "72 does not divide 180.",
+        "hi": "72, 180 को नहीं बाँटता।"
+       }
+      ]
+     },
+     {
+      "id": "test-c1b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "With that many boxes, how many erasers are in each box?",
+       "hi": "इतने डिब्बों में हर डिब्बे में कितने रबड़ होंगे?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "180 ÷ 36 = 5.",
+        "hi": "180 ÷ 36 = 5।"
+       },
+       {
+        "en": "8 is the number of pencils per box.",
+        "hi": "8 पेंसिल प्रति डिब्बा है।"
+       },
+       {
+        "en": "6 would need 30 boxes.",
+        "hi": "6 के लिए 30 डिब्बे चाहिए।"
+       },
+       {
+        "en": "9 would need 20 boxes.",
+        "hi": "9 के लिए 20 डिब्बे चाहिए।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A number is written as 4_8. Its digits add up to a number that divides by 9.",
+     "hi": "एक संख्या 4_8 लिखी है। उसके अंकों का जोड़ 9 से बँटता है।"
+    },
+    "parts": [
+     {
+      "id": "test-c2a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the missing digit?",
+       "hi": "छूटा अंक क्या है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 + 4 + 8 = 16, not a multiple of 9.",
+        "hi": "4 + 4 + 8 = 16, 9 का गुणज नहीं।"
+       },
+       {
+        "en": "4 + 8 + 8 = 20, not a multiple of 9.",
+        "hi": "4 + 8 + 8 = 20, 9 का गुणज नहीं।"
+       },
+       {
+        "en": "4 + 2 + 8 = 14, not a multiple of 9.",
+        "hi": "4 + 2 + 8 = 14, 9 का गुणज नहीं।"
+       },
+       {
+        "en": "4 + 6 + 8 = 18, a multiple of 9.",
+        "hi": "4 + 6 + 8 = 18, 9 का गुणज।"
+       }
+      ]
+     },
+     {
+      "id": "test-c2b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "With that digit, does the number also divide by 3?",
+       "hi": "उस अंक के साथ क्या संख्या 3 से भी बँटती है?"
+      },
+      "options": [
+       {
+        "en": "Only if it ends in the digit 3",
+        "hi": "सिर्फ़ तब जब वह अंक 3 पर ख़त्म हो"
+       },
+       {
+        "en": "No, because 18 is too big a number",
+        "hi": "नहीं, क्योंकि 18 बहुत बड़ी संख्या है"
+       },
+       {
+        "en": "Yes, because 18 divides by 3",
+        "hi": "हाँ, क्योंकि 18, 3 से बँटता है"
+       },
+       {
+        "en": "No, because it is an odd number",
+        "hi": "नहीं, क्योंकि वह एक विषम संख्या है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The last digit does not decide for 3.",
+        "hi": "अंतिम अंक 3 के लिए तय नहीं करता।"
+       },
+       {
+        "en": "A bigger digit sum can still divide by 3.",
+        "hi": "बड़ा जोड़ भी 3 से बँट सकता है।"
+       },
+       {
+        "en": "Every multiple of 9 is also a multiple of 3.",
+        "hi": "9 का हर गुणज 3 का भी गुणज है।"
+       },
+       {
+        "en": "The number ends in 8, so it is even.",
+        "hi": "संख्या 8 पर ख़त्म होती है, इसलिए सम है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c3",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A child writes the prime factorisation of 72 as 2 × 2 × 2 × 3 × 3.",
+     "hi": "एक बच्चा 72 का अभाज्य गुणनखंडन 2 × 2 × 2 × 3 × 3 लिखता है।"
+    },
+    "parts": [
+     {
+      "id": "test-c3a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is the factorisation correct?",
+       "hi": "क्या गुणनखंडन सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, because the product is 72 and all are prime",
+        "hi": "हाँ, क्योंकि गुणनफल 72 है और सब अभाज्य हैं"
+       },
+       {
+        "en": "No, because 72 has more factors than the ones shown here",
+        "hi": "नहीं, क्योंकि 72 के यहाँ दिखाए गए से ज़्यादा गुणनखंड हैं"
+       },
+       {
+        "en": "No, because 3 appears twice in the list of factors",
+        "hi": "नहीं, क्योंकि गुणनखंडों की सूची में 3 दो बार आया है"
+       },
+       {
+        "en": "No, because 2 appears three times in the list of factors",
+        "hi": "नहीं, क्योंकि गुणनखंडों की सूची में 2 तीन बार आया है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 × 9 = 72 and every factor is prime.",
+        "hi": "8 × 9 = 72 और हर गुणनखंड अभाज्य है।"
+       },
+       {
+        "en": "Every factor is already listed.",
+        "hi": "सारे गुणनखंड पहले ही लिखे हैं।"
+       },
+       {
+        "en": "Repeating a prime is allowed.",
+        "hi": "अभाज्य का दोहराना ठीक है।"
+       },
+       {
+        "en": "Repeating 2 is allowed as well.",
+        "hi": "2 का दोहराना भी ठीक है।"
+       }
+      ]
+     },
+     {
+      "id": "test-c3b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Using those factors, what is the greatest common factor of 72 and 48, where 48 = 2 × 2 × 2 × 2 × 3?",
+       "hi": "इन गुणनखंडों से 72 और 48 का महत्तम समापवर्तक क्या है, जहाँ 48 = 2 × 2 × 2 × 2 × 3?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "144",
+        "hi": "144"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 leaves out the shared 3.",
+        "hi": "8 में साझा 3 छूट जाता है।"
+       },
+       {
+        "en": "144 is a common multiple, not a factor.",
+        "hi": "144 साझा गुणज है, गुणनखंड नहीं।"
+       },
+       {
+        "en": "The shared primes are 2, 2, 2 and 3, which multiply to 24.",
+        "hi": "साझा अभाज्य 2, 2, 2 और 3 हैं, जिनका गुणनफल 24 है।"
+       },
+       {
+        "en": "12 leaves out one shared 2.",
+        "hi": "12 में एक साझा 2 छूट जाता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c4",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A poster says a number divides by 6 because it is even. The number is 34.",
+     "hi": "एक पोस्टर कहता है कि संख्या सम है इसलिए 6 से बँटती है। संख्या 34 है।"
+    },
+    "parts": [
+     {
+      "id": "test-c4a",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Does 34 divide by 6?",
+       "hi": "क्या 34, 6 से बँटता है?"
+      },
+      "options": [
+       {
+        "en": "No, because its digit sum 7 does not divide by 3",
+        "hi": "नहीं, क्योंकि अंकों का जोड़ 7, 3 से नहीं बँटता"
+       },
+       {
+        "en": "Yes, because it is an even number and 6 is even too",
+        "hi": "हाँ, क्योंकि वह सम संख्या है और 6 भी सम संख्या है"
+       },
+       {
+        "en": "Yes, because 34 is close to 36 and 36 divides by 6",
+        "hi": "हाँ, क्योंकि 34, 36 के पास है और 36, 6 से बँटता है"
+       },
+       {
+        "en": "No, because it ends in the digit 4 and that is enough",
+        "hi": "नहीं, क्योंकि वह 4 पर ख़त्म होता है और इतना काफ़ी है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Divisibility by 6 needs both the test for 2 and the test for 3.",
+        "hi": "6 के लिए 2 और 3 दोनों की जाँच चाहिए।"
+       },
+       {
+        "en": "Even alone is not enough.",
+        "hi": "अकेला सम होना काफ़ी नहीं।"
+       },
+       {
+        "en": "Being near 36 says nothing.",
+        "hi": "36 के पास होना कुछ नहीं कहता।"
+       },
+       {
+        "en": "The last digit does not decide for 6.",
+        "hi": "अंतिम अंक 6 के लिए तय नहीं करता।"
+       }
+      ]
+     },
+     {
+      "id": "test-c4b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which of these does divide by 6?",
+       "hi": "इनमें से कौन 6 से बँटता है?"
+      },
+      "options": [
+       {
+        "en": "38",
+        "hi": "38"
+       },
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "44",
+        "hi": "44"
+       },
+       {
+        "en": "62",
+        "hi": "62"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "38 is even but 11 does not divide by 3.",
+        "hi": "38 सम है पर 11, 3 से नहीं बँटता।"
+       },
+       {
+        "en": "54 is even and 5 + 4 = 9 divides by 3.",
+        "hi": "54 सम है और 5 + 4 = 9, 3 से बँटता है।"
+       },
+       {
+        "en": "44 is even but 8 does not divide by 3.",
+        "hi": "44 सम है पर 8, 3 से नहीं बँटता।"
+       },
+       {
+        "en": "62 is even but 8 does not divide by 3.",
+        "hi": "62 सम है पर 8, 3 से नहीं बँटता।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Why is 2 the only even prime number?",
+     "hi": "2 ही अकेली सम अभाज्य संख्या क्यों है?"
+    },
+    "model": {
+     "en": "Every even number is divisible by 2. For 2 itself the factors are only 1 and 2, so it is prime. Any other even number is bigger than 2, so it has 1, 2 and itself as factors and is composite.",
+     "hi": "हर सम संख्या 2 से बँटती है। 2 के गुणनखंड सिर्फ़ 1 और 2 हैं, इसलिए वह अभाज्य है। बाक़ी हर सम संख्या 2 से बड़ी है, इसलिए उसके गुणनखंड 1, 2 और वह ख़ुद होते हैं और वह भाज्य है।"
+    },
+    "rubric": [
+     {
+      "en": "Says every even number divides by 2.",
+      "hi": "कहता है कि हर सम संख्या 2 से बँटती है।"
+     },
+     {
+      "en": "Says 2 itself has only the factors 1 and 2.",
+      "hi": "कहता है कि 2 के गुणनखंड सिर्फ़ 1 और 2 हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-s2",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 3,
+    "q": {
+     "en": "Show that 8 and 15 are co-prime, and say what that means for a lock that uses them.",
+     "hi": "दिखाओ कि 8 और 15 सह-अभाज्य हैं, और बताओ कि इसका ताले के लिए क्या मतलब है जो इन्हें इस्तेमाल करता है।"
+    },
+    "model": {
+     "en": "The factors of 8 are 1, 2, 4, 8 and the factors of 15 are 1, 3, 5, 15. The only common factor is 1, so they are co-prime. A lock built on them gives nothing away: knowing one number tells you no factor of the other, so the second number cannot be worked out.",
+     "hi": "8 के गुणनखंड 1, 2, 4, 8 हैं और 15 के 1, 3, 5, 15। साझा गुणनखंड सिर्फ़ 1 है, इसलिए वे सह-अभाज्य हैं। इन पर बना ताला कुछ नहीं बताता: एक संख्या जानने से दूसरी का कोई गुणनखंड नहीं मिलता, इसलिए दूसरी संख्या निकाली नहीं जा सकती।"
+    },
+    "rubric": [
+     {
+      "en": "Lists both factor sets correctly.",
+      "hi": "दोनों गुणनखंड-सूचियाँ सही लिखता है।"
+     },
+     {
+      "en": "Says 1 is the only common factor.",
+      "hi": "कहता है कि साझा गुणनखंड सिर्फ़ 1 है।"
+     },
+     {
+      "en": "Links that to one number giving nothing away about the other.",
+      "hi": "इसे इससे जोड़ता है कि एक संख्या दूसरी के बारे में कुछ नहीं बताती।"
+     }
+    ]
+   },
+   {
+    "id": "test-s3",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Test 4728 for divisibility by 2, 3, 4, 8 and 9, showing the part you used each time.",
+     "hi": "4728 की जाँच 2, 3, 4, 8 और 9 से करो, हर बार इस्तेमाल किया हिस्सा दिखाओ।"
+    },
+    "model": {
+     "en": "By 2: it ends in 8, so yes. By 4: the last two digits 28 divide by 4, so yes. By 8: the last three digits 728 divide by 8, so yes. By 3 and 9: the digit sum is 4 + 7 + 2 + 8 = 21, which divides by 3 but not by 9, so it divides by 3 and not by 9.",
+     "hi": "2 से: वह 8 पर ख़त्म होता है, इसलिए हाँ। 4 से: अंतिम दो अंक 28, 4 से बँटते हैं, इसलिए हाँ। 8 से: अंतिम तीन अंक 728, 8 से बँटते हैं, इसलिए हाँ। 3 और 9 से: अंकों का जोड़ 4 + 7 + 2 + 8 = 21 है, जो 3 से बँटता है पर 9 से नहीं, इसलिए वह 3 से बँटता है और 9 से नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Uses the last digit for 2 and the last two for 4.",
+      "hi": "2 के लिए अंतिम अंक और 4 के लिए अंतिम दो अंक लगाता है।"
+     },
+     {
+      "en": "Uses the last three digits for 8, and the digit sum 21 for 3 and 9, getting both answers right.",
+      "hi": "8 के लिए अंतिम तीन अंक और 3 व 9 के लिए जोड़ 21 लगाता है, और दोनों उत्तर सही देता है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "fegp105"
+ }
+}

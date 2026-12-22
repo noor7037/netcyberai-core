@@ -1,0 +1,3443 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch06",
+ "class": 6,
+ "subject_id": "mathematics",
+ "book": "fegp1",
+ "number": 6,
+ "title": {
+  "en": "Perimeter and Area",
+  "hi": "परिमाप और क्षेत्रफल"
+ },
+ "big_idea": {
+  "en": "Two different questions can be asked about the same shape. How far is it round the edge, and how much surface does it cover? Perimeter answers the first in centimetres, area answers the second in square centimetres, and a triangle answers the second with exactly half of the box drawn round it.",
+  "hi": "एक ही आकृति के बारे में दो अलग सवाल पूछे जा सकते हैं। किनारे के चारों ओर कितनी दूरी है, और वह कितनी सतह ढकती है? परिमाप पहले का उत्तर सेंटीमीटर में देता है, क्षेत्रफल दूसरे का वर्ग सेंटीमीटर में, और त्रिभुज दूसरे का उत्तर अपने चारों ओर बने बक्से के ठीक आधे से देता है।"
+ },
+ "outcomes": [
+  {
+   "en": "I can find the perimeter of a rectangle, a square and other shapes.",
+   "hi": "मैं आयत, वर्ग और दूसरी आकृतियों का परिमाप निकाल सकता हूँ।"
+  },
+  {
+   "en": "I can find an area by counting unit squares.",
+   "hi": "मैं इकाई वर्ग गिनकर क्षेत्रफल निकाल सकता हूँ।"
+  },
+  {
+   "en": "I can say why cutting and moving pieces keeps the area.",
+   "hi": "मैं बता सकता हूँ कि टुकड़े काटने-हिलाने से क्षेत्रफल क्यों वही रहता है।"
+  },
+  {
+   "en": "I can find the area of a triangle from its base and height.",
+   "hi": "मैं आधार और ऊँचाई से त्रिभुज का क्षेत्रफल निकाल सकता हूँ।"
+  }
+ ],
+ "minutes": 40,
+ "hook": {
+  "scene": {
+   "en": "A gardener has a bed 6 metres long and 4 metres wide. She buys 20 metres of wire to fence it and the wire fits exactly. Then she reads the seed packet, which says how many square metres it covers, and the number 20 is suddenly the wrong number.",
+   "hi": "एक माली के पास 6 मीटर लंबी और 4 मीटर चौड़ी क्यारी है। वह बाड़ के लिए 20 मीटर तार लाता है और तार बराबर बैठ जाता है। फिर वह बीज का पैकेट पढ़ता है, जिस पर लिखा है कि वह कितने वर्ग मीटर में लगेगा, और अचानक 20 ग़लत संख्या हो जाती है।"
+  },
+  "question": {
+   "en": "Why is 20 the right number for the wire but the wrong number for the seed?",
+   "hi": "तार के लिए 20 सही संख्या क्यों है और बीज के लिए ग़लत?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Perimeter of rectangles, squares and other shapes",
+    "hi": "आयत, वर्ग और दूसरी आकृतियों का परिमाप"
+   },
+   "short": {
+    "en": "Perimeter",
+    "hi": "परिमाप"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can find the perimeter of a shape by adding its sides.",
+     "hi": "मैं आकृति की भुजाएँ जोड़कर उसका परिमाप निकाल सकता हूँ।"
+    },
+    {
+     "en": "I can use the shortcuts for a rectangle and a square.",
+     "hi": "मैं आयत और वर्ग के छोटे नियम लगा सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "6.1"
+   ],
+   "terms": [
+    {
+     "en": "perimeter",
+     "hi": "परिमाप",
+     "gloss": {
+      "en": "the total length of the boundary of a shape",
+      "hi": "किसी आकृति की सीमा की कुल लंबाई"
+     }
+    },
+    {
+     "en": "rectangle",
+     "hi": "आयत",
+     "gloss": {
+      "en": "a shape with four straight sides and four square corners, where opposite sides are equal",
+      "hi": "चार सीधी भुजाओं और चार समकोण वाली आकृति, जिसमें आमने-सामने की भुजाएँ बराबर होती हैं"
+     }
+    },
+    {
+     "en": "square",
+     "hi": "वर्ग",
+     "gloss": {
+      "en": "a rectangle whose four sides are all equal",
+      "hi": "ऐसा आयत जिसकी चारों भुजाएँ बराबर हों"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Earlier classes, where a length was measured in centimetres and metres",
+      "hi": "पिछली कक्षाओं में, जहाँ लंबाई सेंटीमीटर और मीटर में नापी जाती थी"
+     },
+     "item": {
+      "id": "t01-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many centimetres are in one metre?",
+       "hi": "एक मीटर में कितने सेंटीमीटर होते हैं?"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1 m = 100 cm.",
+        "hi": "1 मी = 100 सेमी।"
+       },
+       {
+        "en": "10 cm is a hand span, not a metre.",
+        "hi": "10 सेमी एक बित्ता है, मीटर नहीं।"
+       },
+       {
+        "en": "1000 is the number of millimetres in a metre.",
+        "hi": "1000, एक मीटर में मिलीमीटर की संख्या है।"
+       },
+       {
+        "en": "60 is the number of minutes in an hour.",
+        "hi": "60, एक घंटे में मिनटों की संख्या है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A gardener wants to fence a rectangular bed 6 metres long and 4 metres wide. She counts 20 metres of wire and thinks it is enough, because 6 + 4 = 10.",
+      "hi": "एक माली 6 मीटर लंबी और 4 मीटर चौड़ी आयताकार क्यारी के चारों ओर बाड़ लगाना चाहता है। वह 20 मीटर तार गिनता है और सोचता है कि काफ़ी है, क्योंकि 6 + 4 = 10।"
+     },
+     "question": {
+      "en": "Is 20 metres of wire enough for the whole fence?",
+      "hi": "क्या पूरी बाड़ के लिए 20 मीटर तार काफ़ी है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Walk all the way round",
+      "hi": "चारों ओर चलो"
+     },
+     "plain": {
+      "en": "The perimeter is the distance all the way round a shape. You find it by adding the lengths of all the sides.",
+      "hi": "परिमाप आकृति के चारों ओर की दूरी है। इसे सारी भुजाओं की लंबाई जोड़कर निकालते हैं।"
+     },
+     "body": [
+      {
+       "en": "A rectangle has two long sides and two short sides, so its perimeter is 2 × (length + width). For 6 m by 4 m that is 2 × 10 = 20 m.",
+       "hi": "आयत की दो लंबी और दो छोटी भुजाएँ होती हैं, इसलिए उसका परिमाप 2 × (लंबाई + चौड़ाई) है। 6 मी × 4 मी के लिए वह 2 × 10 = 20 मी है।"
+      },
+      {
+       "en": "A square has four equal sides, so its perimeter is 4 × side. A square of side 5 cm has perimeter 20 cm.",
+       "hi": "वर्ग की चारों भुजाएँ बराबर होती हैं, इसलिए उसका परिमाप 4 × भुजा है। 5 सेमी भुजा वाले वर्ग का परिमाप 20 सेमी है।"
+      },
+      {
+       "en": "For any other shape, simply add every side once. A triangle with sides 3 cm, 4 cm and 5 cm has perimeter 12 cm. Perimeter is a length, so it is measured in cm or m, never in square units.",
+       "hi": "किसी भी दूसरी आकृति के लिए हर भुजा एक बार जोड़ दो। 3 सेमी, 4 सेमी और 5 सेमी भुजाओं वाले त्रिभुज का परिमाप 12 सेमी है। परिमाप लंबाई है, इसलिए वह सेमी या मी में नापा जाता है, वर्ग इकाइयों में कभी नहीं।"
+      }
+     ],
+     "board": {
+      "en": "perimeter = add every side once | rectangle 2 × (l + w) | square 4 × side | measured in cm or m",
+      "hi": "परिमाप = हर भुजा एक बार जोड़ो | आयत 2 × (लं + चौ) | वर्ग 4 × भुजा | सेमी या मी में"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two shortcuts on two shapes",
+      "hi": "दो आकृतियों पर दो नियम"
+     },
+     "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"210\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"56\" y=\"52\" width=\"150\" height=\"90\" rx=\"4\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><text data-t=\"l6\" x=\"131\" y=\"44\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l4\" x=\"46\" y=\"101\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"end\" font-weight=\"700\"></text><text data-t=\"p1\" x=\"131\" y=\"101\" font-size=\"11\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><rect x=\"246\" y=\"60\" width=\"82\" height=\"82\" rx=\"4\" fill=\"#fdf1dc\" stroke=\"#a8802a\" stroke-width=\"2.5\"/><text data-t=\"s5\" x=\"287\" y=\"52\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"p2\" x=\"287\" y=\"106\" font-size=\"11\" fill=\"#6b4f14\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"172\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"194\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "walking round the edge",
+       "hi": "किनारे के चारों ओर चलना"
+      },
+      "l6": {
+       "en": "6 cm",
+       "hi": "6 सेमी"
+      },
+      "l4": {
+       "en": "4 cm",
+       "hi": "4 सेमी"
+      },
+      "p1": {
+       "en": "6 + 4 + 6 + 4",
+       "hi": "6 + 4 + 6 + 4"
+      },
+      "s5": {
+       "en": "5 cm",
+       "hi": "5 सेमी"
+      },
+      "p2": {
+       "en": "4 × 5",
+       "hi": "4 × 5"
+      },
+      "note": {
+       "en": "perimeter = the length of the edge",
+       "hi": "परिमाप = किनारे की लंबाई"
+      },
+      "terms": {
+       "en": "perimeter, rectangle, square",
+       "hi": "परिमाप, आयत, वर्ग"
+      }
+     },
+     "caption": {
+      "en": "The 6 by 4 rectangle is walked round as 6 + 4 + 6 + 4, and the square of side 5 as 4 × 5. Both answers are lengths, so both are in centimetres.",
+      "hi": "6 गुणा 4 वाले आयत के चारों ओर 6 + 4 + 6 + 4 चलते हैं, और 5 भुजा वाले वर्ग पर 4 × 5। दोनों उत्तर लंबाई हैं, इसलिए दोनों सेंटीमीटर में।"
+     },
+     "alt": {
+      "en": "A rectangle six centimetres by four centimetres with its perimeter written inside, and a square of side five centimetres beside it.",
+      "hi": "छह सेंटीमीटर गुणा चार सेंटीमीटर का आयत जिसके अंदर परिमाप लिखा है, और उसके पास पाँच सेंटीमीटर भुजा वाला वर्ग।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch06-rect-perimeter",
+     "before": {
+      "en": "Predict the perimeter of a rectangle 8 cm long and 3 cm wide before you drag the sides.",
+      "hi": "भुजाएँ खींचने से पहले अंदाज़ा लगाओ कि 8 सेमी लंबे और 3 सेमी चौड़े आयत का परिमाप क्या होगा।"
+     },
+     "after": {
+      "en": "2 × (8 + 3) = 22 cm, and the lab showed the same total as the four sides were walked one by one. Changing the sides changed the perimeter by twice the change in one side.",
+      "hi": "2 × (8 + 3) = 22 सेमी, और प्रयोग ने चारों भुजाएँ एक-एक करके चलने पर वही कुल दिखाया। भुजा बदलने पर परिमाप उतना ही बदला जितना एक भुजा का बदलाव दुगना हो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch06-square-perimeter",
+     "before": {
+      "en": "Predict how the perimeter of a square changes when its side doubles.",
+      "hi": "अंदाज़ा लगाओ कि वर्ग की भुजा दुगनी करने पर उसका परिमाप क्या होगा।"
+     },
+     "after": {
+      "en": "The perimeter of a square is four times its side, so doubling the side doubles the perimeter: a 3 cm square has 12 cm round it and a 6 cm square has 24 cm.",
+      "hi": "वर्ग का परिमाप उसकी भुजा का चार गुना होता है, इसलिए भुजा दुगनी करने पर परिमाप भी दुगना होता है: 3 सेमी भुजा वाले वर्ग के चारों ओर 12 सेमी है और 6 सेमी भुजा वाले के चारों ओर 24 सेमी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the perimeter of a rectangle 9 cm long and 5 cm wide.",
+      "hi": "9 सेमी लंबे और 5 सेमी चौड़े आयत का परिमाप निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Length + width = 9 + 5 = 14 cm.",
+       "hi": "लंबाई + चौड़ाई = 9 + 5 = 14 सेमी।"
+      },
+      {
+       "en": "A rectangle has two of each side, so multiply by 2.",
+       "hi": "आयत में हर भुजा दो बार है, इसलिए 2 से गुणा करो।"
+      },
+      {
+       "en": "2 × 14 = 28 cm.",
+       "hi": "2 × 14 = 28 सेमी।"
+      }
+     ],
+     "answer": {
+      "en": "28 cm",
+      "hi": "28 सेमी"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the perimeter of a square of side 7 cm.",
+       "hi": "7 सेमी भुजा वाले वर्ग का परिमाप निकालो।"
+      },
+      "shown": [
+       {
+        "en": "A square has four equal sides.",
+        "hi": "वर्ग की चारों भुजाएँ बराबर होती हैं।"
+       },
+       {
+        "en": "So add the side four times, which is the same as multiplying by 4.",
+        "hi": "इसलिए भुजा चार बार जोड़ो, जो 4 से गुणा करने के बराबर है।"
+       }
+      ],
+      "item": {
+       "id": "t01-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 4 × 7?",
+        "hi": "4 × 7 कितना है?"
+       },
+       "options": [
+        {
+         "en": "21",
+         "hi": "21"
+        },
+        {
+         "en": "47",
+         "hi": "47"
+        },
+        {
+         "en": "28",
+         "hi": "28"
+        },
+        {
+         "en": "14",
+         "hi": "14"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "21 is three sides.",
+         "hi": "21 तीन भुजाएँ हैं।"
+        },
+        {
+         "en": "47 writes the digits side by side.",
+         "hi": "47 में अंक साथ लिख दिए।"
+        },
+        {
+         "en": "Four sevens are 28 cm.",
+         "hi": "चार सात 28 सेमी।"
+        },
+        {
+         "en": "14 is only two sides.",
+         "hi": "14 सिर्फ़ दो भुजाएँ हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Go round the shape and add each side once, in order.",
+      "hi": "आकृति के चारों ओर जाओ और हर भुजा एक बार, क्रम से जोड़ो।"
+     },
+     "item": {
+      "id": "t01-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has sides 6 cm, 7 cm and 8 cm. What is its perimeter?",
+       "hi": "त्रिभुज की भुजाएँ 6 सेमी, 7 सेमी और 8 सेमी हैं। उसका परिमाप कितना है?"
+      },
+      "options": [
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "13 cm",
+        "hi": "13 सेमी"
+       },
+       {
+        "en": "21 cm",
+        "hi": "21 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "14 leaves the third side out.",
+        "hi": "14 में तीसरी भुजा छूट गई।"
+       },
+       {
+        "en": "42 multiplies instead of adding.",
+        "hi": "42 में जोड़ने की जगह गुणा किया।"
+       },
+       {
+        "en": "13 adds only two sides.",
+        "hi": "13 में सिर्फ़ दो भुजाएँ जुड़ीं।"
+       },
+       {
+        "en": "6 + 7 + 8 = 21.",
+        "hi": "6 + 7 + 8 = 21।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A rectangle's perimeter is length + width, because those are its two measurements.",
+      "hi": "आयत का परिमाप लंबाई + चौड़ाई है, क्योंकि यही उसकी दो नापें हैं।"
+     },
+     "right": {
+      "en": "Length + width covers only two sides. Going all the way round adds each side twice, so the perimeter is 2 × (length + width).",
+      "hi": "लंबाई + चौड़ाई सिर्फ़ दो भुजाएँ हैं। चारों ओर चलने पर हर भुजा दो बार जुड़ती है, इसलिए परिमाप 2 × (लंबाई + चौड़ाई) है।"
+     },
+     "why": {
+      "en": "For 6 m by 4 m the two sides add to 10 m, but the fence has to run along all four sides, which is 20 m. Half the fence would be missing.",
+      "hi": "6 मी गुणा 4 मी की दो भुजाएँ 10 मी हैं, पर बाड़ चारों भुजाओं पर चलनी है, यानी 20 मी। आधी बाड़ छूट जाती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Perimeter is the length of the boundary.",
+       "hi": "परिमाप सीमा की लंबाई है।"
+      },
+      {
+       "en": "Add every side once to find it.",
+       "hi": "निकालने के लिए हर भुजा एक बार जोड़ो।"
+      },
+      {
+       "en": "Rectangle: 2 × (length + width). Square: 4 × side.",
+       "hi": "आयत: 2 × (लंबाई + चौड़ाई)। वर्ग: 4 × भुजा।"
+      },
+      {
+       "en": "Perimeter is a length, measured in cm or m.",
+       "hi": "परिमाप लंबाई है, सेमी या मी में नापी जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "20 metres is exactly right, but not because 6 + 4 = 10. The fence runs along all four sides, 6 + 4 + 6 + 4 = 20, so she has just enough and none to spare.",
+      "hi": "20 मीटर बिल्कुल ठीक है, पर इसलिए नहीं कि 6 + 4 = 10। बाड़ चारों भुजाओं पर चलती है, 6 + 4 + 6 + 4 = 20, इसलिए तार बराबर है, कुछ बचेगा नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the perimeter of a shape?",
+       "hi": "आकृति का परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "The number of corners the shape has",
+        "hi": "आकृति में कितने कोने हैं"
+       },
+       {
+        "en": "The length of its boundary",
+        "hi": "उसकी सीमा की लंबाई"
+       },
+       {
+        "en": "The space inside the shape",
+        "hi": "आकृति के अंदर की जगह"
+       },
+       {
+        "en": "The longest side of the shape",
+        "hi": "आकृति की सबसे लंबी भुजा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Corners are counted, not measured.",
+        "hi": "कोने गिने जाते हैं, नापे नहीं।"
+       },
+       {
+        "en": "Perimeter measures round the edge.",
+        "hi": "परिमाप किनारे के चारों ओर नापता है।"
+       },
+       {
+        "en": "The space inside is the area.",
+        "hi": "अंदर की जगह क्षेत्रफल है।"
+       },
+       {
+        "en": "One side is only part of the boundary.",
+        "hi": "एक भुजा सीमा का हिस्सा भर है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the perimeter of a rectangle 7 cm by 3 cm?",
+       "hi": "7 सेमी गुणा 3 सेमी आयत का परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "21 cm",
+        "hi": "21 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "14 is only the two long sides.",
+        "hi": "14 सिर्फ़ दो लंबी भुजाएँ हैं।"
+       },
+       {
+        "en": "2 × (7 + 3) = 20.",
+        "hi": "2 × (7 + 3) = 20।"
+       },
+       {
+        "en": "10 is only two sides.",
+        "hi": "10 सिर्फ़ दो भुजाएँ हैं।"
+       },
+       {
+        "en": "21 is the area, not the perimeter.",
+        "hi": "21 क्षेत्रफल है, परिमाप नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has side 9 m. What is its perimeter?",
+       "hi": "वर्ग की भुजा 9 मी है। उसका परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "81 m",
+        "hi": "81 मी"
+       },
+       {
+        "en": "9 m",
+        "hi": "9 मी"
+       },
+       {
+        "en": "36 m",
+        "hi": "36 मी"
+       },
+       {
+        "en": "18 m",
+        "hi": "18 मी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "81 is the area.",
+        "hi": "81 क्षेत्रफल है।"
+       },
+       {
+        "en": "9 is one side only.",
+        "hi": "9 सिर्फ़ एक भुजा है।"
+       },
+       {
+        "en": "4 × 9 = 36.",
+        "hi": "4 × 9 = 36।"
+       },
+       {
+        "en": "18 is two sides.",
+        "hi": "18 दो भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In what unit is a perimeter measured?",
+       "hi": "परिमाप किस इकाई में नापा जाता है?"
+      },
+      "options": [
+       {
+        "en": "Degrees",
+        "hi": "अंश"
+       },
+       {
+        "en": "Centimetres or metres",
+        "hi": "सेंटीमीटर या मीटर"
+       },
+       {
+        "en": "Square centimetres",
+        "hi": "वर्ग सेंटीमीटर"
+       },
+       {
+        "en": "Cubic metres",
+        "hi": "घन मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Degrees measure angles.",
+        "hi": "अंश कोण नापते हैं।"
+       },
+       {
+        "en": "Perimeter is a length.",
+        "hi": "परिमाप लंबाई है।"
+       },
+       {
+        "en": "Square units measure area.",
+        "hi": "वर्ग इकाइयाँ क्षेत्रफल नापती हैं।"
+       },
+       {
+        "en": "Cubic units measure volume.",
+        "hi": "घन इकाइयाँ आयतन नापती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two rectangles both have perimeter 20 cm. Must they be the same shape?",
+       "hi": "दो आयतों का परिमाप 20 सेमी है। क्या उनका आकार एक ही होगा?"
+      },
+      "options": [
+       {
+        "en": "Only if both of the rectangles are 5 by 5",
+        "hi": "सिर्फ़ तब जब दोनों आयत 5 गुणा 5 के ही बने हों"
+       },
+       {
+        "en": "No: 6 by 4 and 7 by 3 both give 20",
+        "hi": "नहीं: 6 गुणा 4 और 7 गुणा 3 दोनों 20 देते हैं"
+       },
+       {
+        "en": "Yes, the perimeter fixes the shape",
+        "hi": "हाँ, परिमाप आकार को पूरा-पूरा तय कर देता है, ऐसा मानो"
+       },
+       {
+        "en": "Only if both of the shapes are squares",
+        "hi": "सिर्फ़ तब जब दोनों आकृतियाँ वर्ग की ही बनी हों"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 by 5 is only one of them.",
+        "hi": "5 गुणा 5 उनमें से एक है।"
+       },
+       {
+        "en": "Different pairs of sides can give the same total.",
+        "hi": "अलग-अलग भुजाएँ वही कुल दे सकती हैं।"
+       },
+       {
+        "en": "Perimeter does not fix the sides.",
+        "hi": "परिमाप भुजाएँ तय नहीं करता।"
+       },
+       {
+        "en": "Many rectangles share one perimeter.",
+        "hi": "कई आयतों का परिमाप एक हो सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle has perimeter 30 cm and length 10 cm. What is its width?",
+       "hi": "आयत का परिमाप 30 सेमी और लंबाई 10 सेमी है। चौड़ाई क्या है?"
+      },
+      "options": [
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 is the two long sides together.",
+        "hi": "20 दोनों लंबी भुजाएँ मिलाकर हैं।"
+       },
+       {
+        "en": "10 would make it a square of perimeter 40.",
+        "hi": "10 रखने पर वर्ग बनता, परिमाप 40।"
+       },
+       {
+        "en": "3 does not give 30.",
+        "hi": "3 से 30 नहीं बनता।"
+       },
+       {
+        "en": "Half the perimeter is 15, and 15 - 10 = 5.",
+        "hi": "परिमाप का आधा 15, और 15 - 10 = 5।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A square and a rectangle both have perimeter 24 cm. Which has the longer single side?",
+       "hi": "एक वर्ग और एक आयत, दोनों का परिमाप 24 सेमी है। किसकी एक भुजा लंबी है?"
+      },
+      "options": [
+       {
+        "en": "They can be equal: the square's side is 6 cm, and a 8 by 4 rectangle has 8 cm sides",
+        "hi": "बराबर हो सकती है: वर्ग की भुजा 6 सेमी, और 8 गुणा 4 आयत की भुजा 8 सेमी"
+       },
+       {
+        "en": "The square always has the longer side of the two shapes that you have drawn right here",
+        "hi": "वर्ग की भुजा हमेशा दोनों आकृतियों में सबसे लंबी ही होती है, ऐसा ही मान लो"
+       },
+       {
+        "en": "The rectangle always has the longer side of the two shapes that you have drawn here",
+        "hi": "आयत की भुजा हमेशा दोनों आकृतियों में सबसे लंबी ही होती है, ऐसा ही मान लो"
+       },
+       {
+        "en": "Neither of the two shapes has any side at all, because sides cannot be measured here",
+        "hi": "दोनों में से किसी भी आकृति की यहाँ कोई भुजा ही नहीं है, ऐसा ही मान लो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A rectangle can have a longer side than the square with the same perimeter.",
+        "hi": "एक ही परिमाप वाले वर्ग से आयत की भुजा लंबी हो सकती है।"
+       },
+       {
+        "en": "The square's sides are all 6 cm, shorter than 8 cm.",
+        "hi": "वर्ग की सारी भुजाएँ 6 सेमी हैं, 8 सेमी से छोटी।"
+       },
+       {
+        "en": "A 5 by 7 rectangle has sides shorter than 6.",
+        "hi": "5 गुणा 7 आयत की भुजाएँ 6 से छोटी हैं।"
+       },
+       {
+        "en": "Both shapes have sides.",
+        "hi": "दोनों आकृतियों की भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square of wire is opened and bent into a rectangle 8 cm by 2 cm. What was the square's side?",
+       "hi": "तार का वर्ग खोलकर 8 सेमी गुणा 2 सेमी आयत बनाया गया। वर्ग की भुजा कितनी थी?"
+      },
+      "options": [
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "10 gives a perimeter of 40.",
+        "hi": "10 से परिमाप 40 बनता है।"
+       },
+       {
+        "en": "6 gives a perimeter of 24.",
+        "hi": "6 से परिमाप 24 बनता है।"
+       },
+       {
+        "en": "The wire is 20 cm, so the square's side is 20 ÷ 4 = 5.",
+        "hi": "तार 20 सेमी है, इसलिए वर्ग की भुजा 20 ÷ 4 = 5।"
+       },
+       {
+        "en": "4 gives a perimeter of 16.",
+        "hi": "4 से परिमाप 16 बनता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Area: comparing and measuring with unit squares and tangram pieces",
+    "hi": "क्षेत्रफल: इकाई वर्गों और टैन्ग्राम टुकड़ों से तुलना और नाप"
+   },
+   "short": {
+    "en": "Area with unit squares",
+    "hi": "इकाई वर्गों से क्षेत्रफल"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can find the area of a shape by counting unit squares.",
+     "hi": "मैं इकाई वर्ग गिनकर आकृति का क्षेत्रफल निकाल सकता हूँ।"
+    },
+    {
+     "en": "I can say why cutting and moving pieces does not change the area.",
+     "hi": "मैं बता सकता हूँ कि टुकड़े काटने और हिलाने से क्षेत्रफल क्यों नहीं बदलता।"
+    }
+   ],
+   "ncert": [
+    "6.2"
+   ],
+   "terms": [
+    {
+     "en": "area",
+     "hi": "क्षेत्रफल",
+     "gloss": {
+      "en": "the amount of surface a shape covers",
+      "hi": "आकृति जितनी सतह ढकती है"
+     }
+    },
+    {
+     "en": "unit square",
+     "hi": "इकाई वर्ग",
+     "gloss": {
+      "en": "a square one centimetre on each side, used to measure area",
+      "hi": "हर भुजा एक सेंटीमीटर वाला वर्ग, जिससे क्षेत्रफल नापते हैं"
+     }
+    },
+    {
+     "en": "tangram",
+     "hi": "टैन्ग्राम",
+     "gloss": {
+      "en": "a square cut into pieces that can be rearranged into other shapes",
+      "hi": "एक वर्ग जो टुकड़ों में कटा हो और उन्हें दूसरी आकृतियों में जमाया जा सके"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1, where the perimeter was the length round the edge",
+      "hi": "टॉपिक 1, जहाँ परिमाप किनारे के चारों ओर की लंबाई थी"
+     },
+     "item": {
+      "id": "t02-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does the perimeter of a shape measure?",
+       "hi": "आकृति का परिमाप क्या नापता है?"
+      },
+      "options": [
+       {
+        "en": "The length of its boundary",
+        "hi": "उसकी सीमा की लंबाई"
+       },
+       {
+        "en": "The surface that it covers",
+        "hi": "वह सतह जो वह ढकती है जी"
+       },
+       {
+        "en": "The number of corners it has",
+        "hi": "उसके कोनों की संख्या"
+       },
+       {
+        "en": "The longest side of the shape",
+        "hi": "उसकी सबसे लंबी भुजा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Perimeter goes round the edge.",
+        "hi": "परिमाप किनारे के चारों ओर चलता है।"
+       },
+       {
+        "en": "The surface covered is the area.",
+        "hi": "ढकी सतह क्षेत्रफल है।"
+       },
+       {
+        "en": "Corners are not measured.",
+        "hi": "कोने नापे नहीं जाते।"
+       },
+       {
+        "en": "One side is only part of the boundary.",
+        "hi": "एक भुजा सीमा का हिस्सा है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two children each cut a square of paper into tangram pieces. One lays the pieces out as a big triangle, the other as a long boat shape. They argue about which shape is bigger.",
+      "hi": "दो बच्चे काग़ज़ का एक वर्ग काटकर टैन्ग्राम टुकड़े बनाते हैं। एक टुकड़ों को बड़े त्रिभुज में जमाता है, दूसरा लंबी नाव के आकार में। दोनों में बहस है कि कौन-सी आकृति बड़ी है।"
+     },
+     "question": {
+      "en": "Both shapes use the same pieces. Can one of them really be bigger?",
+      "hi": "दोनों आकृतियों में वही टुकड़े हैं। क्या उनमें से कोई सचमुच बड़ी हो सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Same pieces, same surface",
+      "hi": "वही टुकड़े, वही सतह"
+     },
+     "plain": {
+      "en": "The area of a shape is the surface it covers, counted in unit squares. Cutting a shape into pieces and moving them around does not change the surface at all.",
+      "hi": "आकृति का क्षेत्रफल वह सतह है जो वह ढकती है, इकाई वर्गों में गिनकर। आकृति को काटकर टुकड़े इधर-उधर करने से सतह ज़रा भी नहीं बदलती।"
+     },
+     "body": [
+      {
+       "en": "Cover a rectangle 4 squares long and 3 squares wide and you count 12 unit squares, so its area is 12 square units. Multiplying 4 × 3 counts the rows quickly.",
+       "hi": "4 वर्ग लंबे और 3 वर्ग चौड़े आयत को ढको तो 12 इकाई वर्ग गिनते हैं, इसलिए उसका क्षेत्रफल 12 वर्ग इकाई है। 4 × 3 गुणा करना पंक्तियाँ जल्दी गिनता है।"
+      },
+      {
+       "en": "Area is measured in square units, written square centimetres or cm². Perimeter was in cm, area is in cm², and the little 2 is not decoration: it says two lengths were multiplied.",
+       "hi": "क्षेत्रफल वर्ग इकाइयों में नापा जाता है, वर्ग सेंटीमीटर या सेमी²। परिमाप सेमी में था, क्षेत्रफल सेमी² में है, और वह छोटा 2 सजावट नहीं: वह कहता है कि दो लंबाइयाँ गुणा हुईं।"
+      },
+      {
+       "en": "Two shapes can look very different and still have the same area. A square of side 4 has area 16, and a rectangle 8 by 2 also has area 16, even though their perimeters are 16 and 20.",
+       "hi": "दो आकृतियाँ बहुत अलग दिख सकती हैं और फिर भी क्षेत्रफल एक ही रख सकती हैं। 4 भुजा वाले वर्ग का क्षेत्रफल 16 है, और 8 गुणा 2 आयत का भी 16 है, जबकि उनके परिमाप 16 और 20 हैं।"
+      }
+     ],
+     "board": {
+      "en": "area = unit squares covered | rectangle area = length × width | square units, cm² | cutting and moving keeps area",
+      "hi": "क्षेत्रफल = ढके इकाई वर्ग | आयत का क्षेत्रफल = लंबाई × चौड़ाई | वर्ग इकाई, सेमी² | काटने-हिलाने से क्षेत्रफल वही"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting squares, and cutting a shape",
+      "hi": "वर्ग गिनना, और आकृति काटना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 244\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"244\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"52\" y=\"44\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"44\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"44\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"44\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"52\" y=\"78\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"78\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"78\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"78\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"52\" y=\"112\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"112\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"112\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"112\" width=\"34\" height=\"34\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"1.5\"/><text data-t=\"l4\" x=\"120\" y=\"38\" font-size=\"12\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"w3\" x=\"120\" y=\"184\" font-size=\"12\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"n12\" x=\"120\" y=\"162\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><polygon points=\"226,44 328,44 328,146 276,146\" fill=\"#fdf1dc\" stroke=\"#a8802a\" stroke-width=\"2\"/><text data-t=\"cut\" x=\"277\" y=\"162\" font-size=\"12\" fill=\"#6b4f14\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"208\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"228\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "count the unit squares",
+       "hi": "इकाई वर्ग गिनो"
+      },
+      "l4": {
+       "en": "4 squares",
+       "hi": "4 वर्ग"
+      },
+      "w3": {
+       "en": "3 rows",
+       "hi": "3 पंक्तियाँ"
+      },
+      "n12": {
+       "en": "12 squares",
+       "hi": "12 वर्ग"
+      },
+      "cut": {
+       "en": "cut and move",
+       "hi": "काटो और हिलाओ"
+      },
+      "note": {
+       "en": "cutting and moving keeps the area",
+       "hi": "काटने और हिलाने से क्षेत्रफल नहीं बदलता"
+      },
+      "terms": {
+       "en": "area, unit square, tangram",
+       "hi": "क्षेत्रफल, इकाई वर्ग, टैन्ग्राम"
+      }
+     },
+     "caption": {
+      "en": "The 4 by 3 rectangle holds 12 unit squares, so its area is 12 square units. The cut shape on the right covers the same surface as the pieces it was made from, whatever shape they are laid out in.",
+      "hi": "4 गुणा 3 आयत में 12 इकाई वर्ग हैं, इसलिए उसका क्षेत्रफल 12 वर्ग इकाई है। दाईं ओर की कटी आकृति उन्हीं टुकड़ों जितनी सतह ढकती है, चाहे उन्हें किसी भी आकार में जमाया जाए।"
+     },
+     "alt": {
+      "en": "A grid of four by three unit squares with the count twelve, and beside it a shape made of two pieces.",
+      "hi": "चार गुणा तीन इकाई वर्गों का जाल जिसमें बारह गिने हैं, और उसके पास दो टुकड़ों से बनी आकृति।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch06-tangram",
+     "before": {
+      "en": "Predict whether a big triangle and a long boat built from the same tangram pieces will have the same area.",
+      "hi": "अंदाज़ा लगाओ कि एक ही टैन्ग्राम टुकड़ों से बने बड़े त्रिभुज और लंबी नाव का क्षेत्रफल एक ही होगा या नहीं।"
+     },
+     "after": {
+      "en": "They do have the same area, because not one piece was added or lost. The lab counts the unit squares under each arrangement and both counts come out equal.",
+      "hi": "उनका क्षेत्रफल एक ही है, क्योंकि एक भी टुकड़ा जोड़ा या छोड़ा नहीं गया। प्रयोग हर जमावट के नीचे इकाई वर्ग गिनता है और दोनों गिनतियाँ बराबर आती हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rectangle is 7 cm long and 5 cm wide. What is its area?",
+      "hi": "आयत 7 सेमी लंबा और 5 सेमी चौड़ा है। उसका क्षेत्रफल क्या है?"
+     },
+     "steps": [
+      {
+       "en": "Each row of the rectangle holds 7 unit squares.",
+       "hi": "आयत की हर पंक्ति में 7 इकाई वर्ग हैं।"
+      },
+      {
+       "en": "There are 5 such rows.",
+       "hi": "ऐसी 5 पंक्तियाँ हैं।"
+      },
+      {
+       "en": "7 × 5 = 35, so the area is 35 square centimetres.",
+       "hi": "7 × 5 = 35, इसलिए क्षेत्रफल 35 वर्ग सेंटीमीटर है।"
+      }
+     ],
+     "answer": {
+      "en": "35 cm²",
+      "hi": "35 सेमी²"
+     },
+     "faded": {
+      "problem": {
+       "en": "A square has side 6 cm. What is its area?",
+       "hi": "वर्ग की भुजा 6 सेमी है। उसका क्षेत्रफल क्या है?"
+      },
+      "shown": [
+       {
+        "en": "A square of side 6 holds 6 squares in each row.",
+        "hi": "6 भुजा वाले वर्ग की हर पंक्ति में 6 वर्ग हैं।"
+       },
+       {
+        "en": "There are 6 rows, so multiply the side by itself.",
+        "hi": "6 पंक्तियाँ हैं, इसलिए भुजा को ख़ुद से गुणा करो।"
+       }
+      ],
+      "item": {
+       "id": "t02-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 6 × 6?",
+        "hi": "6 × 6 कितना है?"
+       },
+       "options": [
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "66",
+         "hi": "66"
+        },
+        {
+         "en": "36",
+         "hi": "36"
+        },
+        {
+         "en": "12",
+         "hi": "12"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "24 is 4 × 6, the perimeter of a square.",
+         "hi": "24 यानी 4 × 6, वर्ग का परिमाप।"
+        },
+        {
+         "en": "66 writes the digits side by side.",
+         "hi": "66 में अंक साथ लिख दिए।"
+        },
+        {
+         "en": "Six sixes are 36 square centimetres.",
+         "hi": "छह छक्के 36 वर्ग सेंटीमीटर।"
+        },
+        {
+         "en": "12 is the perimeter, not the area.",
+         "hi": "12 परिमाप है, क्षेत्रफल नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count the unit squares in one row, then count how many rows there are.",
+      "hi": "एक पंक्ति में इकाई वर्ग गिनो, फिर गिनो कि कितनी पंक्तियाँ हैं।"
+     },
+     "item": {
+      "id": "t02-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle is 9 cm by 4 cm. What is its area?",
+       "hi": "आयत 9 सेमी गुणा 4 सेमी है। उसका क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "18 cm²",
+        "hi": "18 सेमी²"
+       },
+       {
+        "en": "36 cm²",
+        "hi": "36 सेमी²"
+       },
+       {
+        "en": "13 cm²",
+        "hi": "13 सेमी²"
+       },
+       {
+        "en": "26 cm²",
+        "hi": "26 सेमी²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "18 is half of 36.",
+        "hi": "18, 36 का आधा है।"
+       },
+       {
+        "en": "9 × 4 = 36.",
+        "hi": "9 × 4 = 36।"
+       },
+       {
+        "en": "13 adds the sides instead of multiplying.",
+        "hi": "13 में गुणा की जगह जोड़ दिया।"
+       },
+       {
+        "en": "26 is the perimeter, not the area.",
+        "hi": "26 परिमाप है, क्षेत्रफल नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A shape with a longer boundary always covers more surface.",
+      "hi": "जिस आकृति की सीमा लंबी हो, वह हमेशा ज़्यादा सतह ढकती है।"
+     },
+     "right": {
+      "en": "Perimeter and area are different things. A 4 by 4 square has perimeter 16 and area 16, while an 8 by 2 rectangle has perimeter 20 but the same area 16.",
+      "hi": "परिमाप और क्षेत्रफल अलग चीज़ें हैं। 4 गुणा 4 वर्ग का परिमाप 16 और क्षेत्रफल 16 है, जबकि 8 गुणा 2 आयत का परिमाप 20 है पर क्षेत्रफल वही 16।"
+     },
+     "why": {
+      "en": "A long thin shape can have a long boundary and still cover little surface. Stretching a shape adds to the boundary without adding squares inside.",
+      "hi": "लंबी पतली आकृति की सीमा लंबी हो सकती है और सतह कम। आकृति खींचने से सीमा बढ़ती है, अंदर के वर्ग नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Area is the surface a shape covers.",
+       "hi": "क्षेत्रफल वह सतह है जो आकृति ढकती है।"
+      },
+      {
+       "en": "Count unit squares, or multiply length by width for a rectangle.",
+       "hi": "इकाई वर्ग गिनो, या आयत के लिए लंबाई × चौड़ाई करो।"
+      },
+      {
+       "en": "Area is in square units, written cm².",
+       "hi": "क्षेत्रफल वर्ग इकाइयों में, सेमी² लिखा जाता है।"
+      },
+      {
+       "en": "Cutting and rearranging pieces keeps the area the same.",
+       "hi": "टुकड़े काटने-जमाने से क्षेत्रफल वही रहता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Neither shape is bigger. Every piece of the square is used once in each arrangement, so both cover the same surface, and only the boundary changes.",
+      "hi": "कोई आकृति बड़ी नहीं है। वर्ग का हर टुकड़ा दोनों जमावटों में एक बार आता है, इसलिए दोनों उतनी ही सतह ढकते हैं, सिर्फ़ सीमा बदलती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In what unit is area measured?",
+       "hi": "क्षेत्रफल किस इकाई में नापा जाता है?"
+      },
+      "options": [
+       {
+        "en": "Degrees",
+        "hi": "अंश"
+       },
+       {
+        "en": "Grams",
+        "hi": "ग्राम"
+       },
+       {
+        "en": "Square centimetres",
+        "hi": "वर्ग सेंटीमीटर"
+       },
+       {
+        "en": "Centimetres",
+        "hi": "सेंटीमीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Degrees measure angles.",
+        "hi": "अंश कोण नापते हैं।"
+       },
+       {
+        "en": "Grams measure mass.",
+        "hi": "ग्राम भार नापता है।"
+       },
+       {
+        "en": "Area is counted in unit squares.",
+        "hi": "क्षेत्रफल इकाई वर्गों में गिना जाता है।"
+       },
+       {
+        "en": "Centimetres measure length.",
+        "hi": "सेंटीमीटर लंबाई नापता है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the area of a rectangle 8 cm by 3 cm?",
+       "hi": "8 सेमी गुणा 3 सेमी आयत का क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "12 cm²",
+        "hi": "12 सेमी²"
+       },
+       {
+        "en": "24 cm²",
+        "hi": "24 सेमी²"
+       },
+       {
+        "en": "11 cm²",
+        "hi": "11 सेमी²"
+       },
+       {
+        "en": "22 cm²",
+        "hi": "22 सेमी²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "12 is half of 24.",
+        "hi": "12, 24 का आधा है।"
+       },
+       {
+        "en": "8 × 3 = 24.",
+        "hi": "8 × 3 = 24।"
+       },
+       {
+        "en": "11 adds the sides.",
+        "hi": "11 में भुजाएँ जोड़ दी गईं।"
+       },
+       {
+        "en": "22 is the perimeter.",
+        "hi": "22 परिमाप है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has side 5 cm. What is its area?",
+       "hi": "वर्ग की भुजा 5 सेमी है। उसका क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "25 cm²",
+        "hi": "25 सेमी²"
+       },
+       {
+        "en": "20 cm²",
+        "hi": "20 सेमी²"
+       },
+       {
+        "en": "10 cm²",
+        "hi": "10 सेमी²"
+       },
+       {
+        "en": "5 cm²",
+        "hi": "5 सेमी²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 5 = 25.",
+        "hi": "5 × 5 = 25।"
+       },
+       {
+        "en": "20 is the perimeter.",
+        "hi": "20 परिमाप है।"
+       },
+       {
+        "en": "10 is two sides added.",
+        "hi": "10 दो भुजाएँ जोड़कर है।"
+       },
+       {
+        "en": "5 is one side only.",
+        "hi": "5 सिर्फ़ एक भुजा है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does cutting a shape into pieces and moving them keep the same area?",
+       "hi": "आकृति काटकर टुकड़े हिलाने से क्षेत्रफल वही क्यों रहता है?"
+      },
+      "options": [
+       {
+        "en": "Because the boundary stays the same",
+        "hi": "क्योंकि सीमा हर बार बिलकुल वही रहती है"
+       },
+       {
+        "en": "Because the pieces get bigger",
+        "hi": "क्योंकि टुकड़े बड़े हो जाते हैं"
+       },
+       {
+        "en": "Because the shape is a square",
+        "hi": "क्योंकि यह आकृति वर्गाकार ही है"
+       },
+       {
+        "en": "No piece is added or lost",
+        "hi": "कोई टुकड़ा जुड़ता या छूटता नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The boundary usually does change.",
+        "hi": "सीमा आमतौर पर बदल जाती है।"
+       },
+       {
+        "en": "Pieces do not change size when moved.",
+        "hi": "हिलाने से टुकड़े बड़े नहीं होते।"
+       },
+       {
+        "en": "Any shape can be cut and moved.",
+        "hi": "कोई भी आकृति काटी-हिलाई जा सकती है।"
+       },
+       {
+        "en": "The same surface is covered by the same pieces.",
+        "hi": "वही सतह वही टुकड़े ढकते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A square of side 4 and a rectangle 8 by 2. Which statement is true?",
+       "hi": "4 भुजा वाला वर्ग और 8 गुणा 2 आयत। कौन-सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "Same area and the same perimeter",
+        "hi": "क्षेत्रफल और परिमाप दोनों वही ही"
+       },
+       {
+        "en": "Different area and different perimeter",
+        "hi": "क्षेत्रफल और परिमाप दोनों अलग"
+       },
+       {
+        "en": "Same area, different perimeter",
+        "hi": "क्षेत्रफल वही, परिमाप अलग"
+       },
+       {
+        "en": "Same perimeter, different area",
+        "hi": "परिमाप वही, क्षेत्रफल अलग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The perimeters differ even though the areas match.",
+        "hi": "क्षेत्रफल बराबर हैं फिर भी परिमाप अलग।"
+       },
+       {
+        "en": "The areas are both 16.",
+        "hi": "दोनों के क्षेत्रफल 16 हैं।"
+       },
+       {
+        "en": "Both have area 16, but perimeters are 16 and 20.",
+        "hi": "दोनों का क्षेत्रफल 16 है, पर परिमाप 16 और 20 हैं।"
+       },
+       {
+        "en": "The perimeters differ.",
+        "hi": "परिमाप अलग हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle has area 36 cm² and width 4 cm. What is its length?",
+       "hi": "आयत का क्षेत्रफल 36 सेमी² और चौड़ाई 4 सेमी है। लंबाई क्या है?"
+      },
+      "options": [
+       {
+        "en": "18 cm",
+        "hi": "18 सेमी"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 is half of 36.",
+        "hi": "18, 36 का आधा है।"
+       },
+       {
+        "en": "6 × 4 = 24, not 36.",
+        "hi": "6 × 4 = 24, 36 नहीं।"
+       },
+       {
+        "en": "36 ÷ 4 = 9.",
+        "hi": "36 ÷ 4 = 9।"
+       },
+       {
+        "en": "32 subtracts instead of dividing.",
+        "hi": "32 में भाग की जगह घटाया।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A shape is covered by 15 whole unit squares and one half square. What is its area?",
+       "hi": "एक आकृति 15 पूरे इकाई वर्ग और एक आधे वर्ग से ढकी है। उसका क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "15 square units and no more",
+        "hi": "15 वर्ग इकाई ही बनती हैं"
+       },
+       {
+        "en": "30 square units, twice as many",
+        "hi": "30 वर्ग इकाई हो जाती हैं"
+       },
+       {
+        "en": "15 and a half square units",
+        "hi": "15 और आधा वर्ग इकाई"
+       },
+       {
+        "en": "16 square units, rounded up",
+        "hi": "16 वर्ग इकाई गिन लो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "15 leaves the half out.",
+        "hi": "15 में आधा छूट गया।"
+       },
+       {
+        "en": "30 would need two half squares for each whole.",
+        "hi": "30 के लिए हर पूरे के दो आधे चाहिए।"
+       },
+       {
+        "en": "The half square still covers surface.",
+        "hi": "आधा वर्ग भी सतह ढकता है।"
+       },
+       {
+        "en": "16 would need the half to be a whole square.",
+        "hi": "16 के लिए आधा पूरा वर्ग होना चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which has the greater area: a 6 by 4 rectangle or a square of side 5?",
+       "hi": "किसका क्षेत्रफल ज़्यादा है: 6 गुणा 4 आयत या 5 भुजा वाला वर्ग?"
+      },
+      "options": [
+       {
+        "en": "The rectangle, 24 against 20",
+        "hi": "आयत, 24 बनाम 20 ही"
+       },
+       {
+        "en": "Both of them are the same",
+        "hi": "दोनों बराबर ही हैं"
+       },
+       {
+        "en": "The rectangle, 10 against 25",
+        "hi": "आयत, 10 बनाम 25 ही"
+       },
+       {
+        "en": "The square, 25 against 24",
+        "hi": "वर्ग, 25 बनाम 24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The rectangle's area is 24, less than 25.",
+        "hi": "आयत का क्षेत्रफल 24 है, 25 से कम।"
+       },
+       {
+        "en": "24 and 25 are not equal.",
+        "hi": "24 और 25 बराबर नहीं।"
+       },
+       {
+        "en": "10 is the half-perimeter of the rectangle, not its area.",
+        "hi": "10 आयत का आधा परिमाप है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "25 is one more than 24.",
+        "hi": "25, 24 से एक ज़्यादा है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Area of a triangle",
+    "hi": "त्रिभुज का क्षेत्रफल"
+   },
+   "short": {
+    "en": "Area of a triangle",
+    "hi": "त्रिभुज का क्षेत्रफल"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "I can find the area of a triangle from its base and height.",
+     "hi": "मैं आधार और ऊँचाई से त्रिभुज का क्षेत्रफल निकाल सकता हूँ।"
+    },
+    {
+     "en": "I can say why a triangle is half of the rectangle around it.",
+     "hi": "मैं बता सकता हूँ कि त्रिभुज अपने चारों ओर के आयत का आधा क्यों होता है।"
+    }
+   ],
+   "ncert": [
+    "6.3"
+   ],
+   "terms": [
+    {
+     "en": "base",
+     "hi": "आधार",
+     "gloss": {
+      "en": "the side of a triangle you measure along, usually the bottom one",
+      "hi": "त्रिभुज की वह भुजा जिसके सहारे नापते हैं, आमतौर पर नीचे वाली"
+     }
+    },
+    {
+     "en": "height",
+     "hi": "ऊँचाई",
+     "gloss": {
+      "en": "the straight distance from the base up to the opposite corner, at right angles to the base",
+      "hi": "आधार से सामने के कोने तक सीधी दूरी, आधार पर समकोण बनाती हुई"
+     }
+    },
+    {
+     "en": "triangle area",
+     "hi": "त्रिभुज का क्षेत्रफल",
+     "gloss": {
+      "en": "half of base times height",
+      "hi": "आधार गुणा ऊँचाई का आधा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 2, where a rectangle's area was length × width",
+      "hi": "टॉपिक 2, जहाँ आयत का क्षेत्रफल लंबाई × चौड़ाई था"
+     },
+     "item": {
+      "id": "t03-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the area of a rectangle 6 cm by 5 cm?",
+       "hi": "6 सेमी गुणा 5 सेमी आयत का क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "30 cm²",
+        "hi": "30 सेमी²"
+       },
+       {
+        "en": "11 cm²",
+        "hi": "11 सेमी²"
+       },
+       {
+        "en": "22 cm²",
+        "hi": "22 सेमी²"
+       },
+       {
+        "en": "15 cm²",
+        "hi": "15 सेमी²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 × 5 = 30.",
+        "hi": "6 × 5 = 30।"
+       },
+       {
+        "en": "11 adds the sides.",
+        "hi": "11 में भुजाएँ जोड़ दी गईं।"
+       },
+       {
+        "en": "22 is the perimeter.",
+        "hi": "22 परिमाप है।"
+       },
+       {
+        "en": "15 is half of 30.",
+        "hi": "15, 30 का आधा है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A farmer has a triangular field with a 20 metre base and a 10 metre height. His friend says the field is 200 square metres, the same as a rectangle of that size.",
+      "hi": "एक किसान के पास त्रिभुजाकार खेत है जिसका आधार 20 मीटर और ऊँचाई 10 मीटर है। उसका दोस्त कहता है कि खेत 200 वर्ग मीटर है, उतना ही जितना उस नाप का आयत।"
+     },
+     "question": {
+      "en": "The field is a triangle, not a rectangle. Why would its area be less?",
+      "hi": "खेत त्रिभुज है, आयत नहीं। उसका क्षेत्रफल कम क्यों होगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Half of the box around it",
+      "hi": "अपने चारों ओर के बक्से का आधा"
+     },
+     "plain": {
+      "en": "A triangle is exactly half of the rectangle drawn round it on the same base and height. So its area is base × height ÷ 2.",
+      "hi": "त्रिभुज उसी आधार और ऊँचाई पर बने आयत का ठीक आधा होता है। इसलिए उसका क्षेत्रफल आधार × ऊँचाई ÷ 2 है।"
+     },
+     "body": [
+      {
+       "en": "Put a triangle with base 6 and height 4 inside a 6 by 4 rectangle. The triangle fills half the rectangle and the two corner pieces fill the other half, so the area is 24 ÷ 2 = 12 cm².",
+       "hi": "आधार 6 और ऊँचाई 4 वाले त्रिभुज को 6 गुणा 4 आयत में रखो। त्रिभुज आयत का आधा भरता है और दो कोने बाक़ी आधा, इसलिए क्षेत्रफल 24 ÷ 2 = 12 सेमी² है।"
+      },
+      {
+       "en": "The height must be measured at right angles to the base you chose, from the base up to the opposite corner. A slanted side is not the height.",
+       "hi": "ऊँचाई उसी आधार पर समकोण बनाते हुए, आधार से सामने के कोने तक नापनी चाहिए। तिरछी भुजा ऊँचाई नहीं होती।"
+      },
+      {
+       "en": "A triangle can be drawn in many shapes, but if the base and height match, the area is the same. Lean it over and the height stays the same, so the area does not change.",
+       "hi": "त्रिभुज कई आकारों में बन सकता है, पर आधार और ऊँचाई एक हों तो क्षेत्रफल एक ही रहता है। उसे झुका दो तो ऊँचाई वही रहती है, इसलिए क्षेत्रफल नहीं बदलता।"
+      }
+     ],
+     "board": {
+      "en": "triangle area = base × height ÷ 2 | height is at right angles to the base | half of the surrounding rectangle",
+      "hi": "त्रिभुज का क्षेत्रफल = आधार × ऊँचाई ÷ 2 | ऊँचाई आधार पर समकोण | चारों ओर के आयत का आधा"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A triangle inside its rectangle",
+      "hi": "अपने आयत के अंदर त्रिभुज"
+     },
+     "svg": "<svg viewBox=\"0 0 360 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"236\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"40\" y=\"48\" width=\"180\" height=\"108\" rx=\"3\" fill=\"#fbf7ef\" stroke=\"#b9a98d\" stroke-width=\"2\"/><polygon points=\"40,156 220,156 130,48\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><line x1=\"130\" y1=\"48\" x2=\"130\" y2=\"156\" stroke=\"#a8802a\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text data-t=\"base\" x=\"130\" y=\"176\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"ht\" x=\"104\" y=\"106\" font-size=\"12\" fill=\"#6b4f14\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"half\" x=\"180\" y=\"200\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"220\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "the triangle is half the rectangle",
+       "hi": "त्रिभुज आयत का आधा है"
+      },
+      "base": {
+       "en": "base 6 cm",
+       "hi": "आधार 6 सेमी"
+      },
+      "ht": {
+       "en": "4 cm",
+       "hi": "4 सेमी"
+      },
+      "half": {
+       "en": "area = 6 × 4 ÷ 2 = 12 cm²",
+       "hi": "क्षेत्रफल = 6 × 4 ÷ 2 = 12 सेमी²"
+      },
+      "terms": {
+       "en": "base, height, triangle area",
+       "hi": "आधार, ऊँचाई, त्रिभुज का क्षेत्रफल"
+      }
+     },
+     "caption": {
+      "en": "The triangle sits inside a 6 by 4 rectangle on the same base. It fills half of it, so its area is half of 24, which is 12 square centimetres.",
+      "hi": "त्रिभुज उसी आधार पर 6 गुणा 4 आयत के अंदर है। वह उसका आधा भरता है, इसलिए क्षेत्रफल 24 का आधा, यानी 12 वर्ग सेंटीमीटर है।"
+     },
+     "alt": {
+      "en": "A rectangle six centimetres wide and four centimetres high with a triangle drawn inside it on the same base, and a dashed height line down the middle.",
+      "hi": "छह सेंटीमीटर चौड़ा और चार सेंटीमीटर ऊँचा आयत, उसके अंदर उसी आधार पर त्रिभुज, और बीच में बिंदु-रेखा से ऊँचाई।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch06-triangle-area",
+     "before": {
+      "en": "Predict whether a triangle with base 10 and height 6 has the same area as one with base 6 and height 10.",
+      "hi": "अंदाज़ा लगाओ कि आधार 10 और ऊँचाई 6 वाले त्रिभुज का क्षेत्रफल आधार 6 और ऊँचाई 10 वाले के बराबर है या नहीं।"
+     },
+     "after": {
+      "en": "Both are 10 × 6 ÷ 2 = 30 square units, because multiplying the same two numbers in either order gives the same product. The lab slides the top corner and shows the area staying put while the base and height do not change.",
+      "hi": "दोनों 10 × 6 ÷ 2 = 30 वर्ग इकाई हैं, क्योंकि वही दो संख्याएँ किसी भी क्रम में गुणा करने पर वही गुणनफल देती हैं। प्रयोग ऊपरी कोना खिसकाकर दिखाता है कि आधार और ऊँचाई न बदलें तो क्षेत्रफल वही रहता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the area of a triangle with base 9 cm and height 4 cm.",
+      "hi": "आधार 9 सेमी और ऊँचाई 4 सेमी वाले त्रिभुज का क्षेत्रफल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Base × height = 9 × 4 = 36.",
+       "hi": "आधार × ऊँचाई = 9 × 4 = 36।"
+      },
+      {
+       "en": "A triangle is half of that rectangle, so divide by 2.",
+       "hi": "त्रिभुज उस आयत का आधा है, इसलिए 2 से भाग दो।"
+      },
+      {
+       "en": "36 ÷ 2 = 18, so the area is 18 cm².",
+       "hi": "36 ÷ 2 = 18, इसलिए क्षेत्रफल 18 सेमी² है।"
+      }
+     ],
+     "answer": {
+      "en": "18 cm²",
+      "hi": "18 सेमी²"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the area of a triangle with base 12 cm and height 5 cm.",
+       "hi": "आधार 12 सेमी और ऊँचाई 5 सेमी वाले त्रिभुज का क्षेत्रफल निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Base × height = 12 × 5 = 60.",
+        "hi": "आधार × ऊँचाई = 12 × 5 = 60।"
+       },
+       {
+        "en": "The triangle is half of that rectangle.",
+        "hi": "त्रिभुज उस आयत का आधा है।"
+       }
+      ],
+      "item": {
+       "id": "t03-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 60 ÷ 2?",
+        "hi": "60 ÷ 2 कितना है?"
+       },
+       "options": [
+        {
+         "en": "60",
+         "hi": "60"
+        },
+        {
+         "en": "120",
+         "hi": "120"
+        },
+        {
+         "en": "15",
+         "hi": "15"
+        },
+        {
+         "en": "30",
+         "hi": "30"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "60 is the whole rectangle.",
+         "hi": "60 पूरा आयत है।"
+        },
+        {
+         "en": "120 doubles instead of halving.",
+         "hi": "120 में आधा करने की जगह दुगना किया।"
+        },
+        {
+         "en": "15 is a quarter of 60.",
+         "hi": "15, 60 का चौथाई है।"
+        },
+        {
+         "en": "Half of 60 is 30 cm².",
+         "hi": "60 का आधा 30 सेमी²।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Multiply base by height first, then halve the answer.",
+      "hi": "पहले आधार को ऊँचाई से गुणा करो, फिर उत्तर का आधा करो।"
+     },
+     "item": {
+      "id": "t03-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has base 8 cm and height 7 cm. What is its area?",
+       "hi": "त्रिभुज का आधार 8 सेमी और ऊँचाई 7 सेमी है। उसका क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "28 cm²",
+        "hi": "28 सेमी²"
+       },
+       {
+        "en": "56 cm²",
+        "hi": "56 सेमी²"
+       },
+       {
+        "en": "15 cm²",
+        "hi": "15 सेमी²"
+       },
+       {
+        "en": "30 cm²",
+        "hi": "30 सेमी²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 × 7 ÷ 2 = 28.",
+        "hi": "8 × 7 ÷ 2 = 28।"
+       },
+       {
+        "en": "56 leaves out the halving.",
+        "hi": "56 में आधा करना छूट गया।"
+       },
+       {
+        "en": "15 adds the sides.",
+        "hi": "15 में भुजाएँ जोड़ दी गईं।"
+       },
+       {
+        "en": "30 is the perimeter of a 8-7-15 triangle.",
+        "hi": "30, 8-7-15 त्रिभुज का परिमाप है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The area of a triangle is base × height, the same as the rectangle.",
+      "hi": "त्रिभुज का क्षेत्रफल आधार × ऊँचाई है, आयत की तरह।"
+     },
+     "right": {
+      "en": "Base × height gives the rectangle round the triangle. The triangle fills only half of it, so the area is base × height ÷ 2.",
+      "hi": "आधार × ऊँचाई त्रिभुज के चारों ओर का आयत देता है। त्रिभुज उसका आधा भरता है, इसलिए क्षेत्रफल आधार × ऊँचाई ÷ 2 है।"
+     },
+     "why": {
+      "en": "With base 6 and height 4, the rectangle is 24 but the triangle is 12. The two corner pieces beside the triangle make up the other 12.",
+      "hi": "आधार 6 और ऊँचाई 4 पर आयत 24 है पर त्रिभुज 12। त्रिभुज के पास के दो कोने बाक़ी 12 बनाते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Triangle area = base × height ÷ 2.",
+       "hi": "त्रिभुज का क्षेत्रफल = आधार × ऊँचाई ÷ 2।"
+      },
+      {
+       "en": "The height is at right angles to the base.",
+       "hi": "ऊँचाई आधार पर समकोण होती है।"
+      },
+      {
+       "en": "A triangle is half of the rectangle on the same base and height.",
+       "hi": "त्रिभुज उसी आधार और ऊँचाई के आयत का आधा है।"
+      },
+      {
+       "en": "Same base and height means same area, however the triangle leans.",
+       "hi": "आधार और ऊँचाई एक हों तो त्रिभुज कैसे भी झुका हो, क्षेत्रफल एक ही।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The field is 20 × 10 ÷ 2 = 100 square metres, half of the 200 his friend said. The rectangle of that size would hold two such fields, one above the other.",
+      "hi": "खेत 20 × 10 ÷ 2 = 100 वर्ग मीटर है, दोस्त के कहे 200 का आधा। उस नाप का आयत ऐसे दो खेत रख लेता, एक के ऊपर एक।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The wire and the seed ask two different questions about the same bed. The wire runs round the edge, so 2 × (6 + 4) = 20 metres of it fits exactly. The seed covers the surface, so it needs 6 × 4 = 24 square metres. Perimeter is a length, area is a surface, and the triangle's half-box shows the difference: the same 20 does not answer both.",
+      "hi": "तार और बीज एक ही क्यारी के बारे में दो अलग सवाल पूछते हैं। तार किनारे के चारों ओर चलता है, इसलिए 2 × (6 + 4) = 20 मीटर बराबर बैठता है। बीज सतह ढकता है, इसलिए 6 × 4 = 24 वर्ग मीटर चाहिए। परिमाप लंबाई है, क्षेत्रफल सतह, और त्रिभुज का आधा बक्सा यही फ़र्क़ दिखाता है: वही 20 दोनों का उत्तर नहीं है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which formula gives the area of a triangle?",
+       "hi": "त्रिभुज का क्षेत्रफल कौन-सा सूत्र देता है?"
+      },
+      "options": [
+       {
+        "en": "2 × base × height",
+        "hi": "2 × आधार × ऊँचाई"
+       },
+       {
+        "en": "base × height ÷ 2",
+        "hi": "आधार × ऊँचाई ÷ 2"
+       },
+       {
+        "en": "base × height",
+        "hi": "आधार × ऊँचाई"
+       },
+       {
+        "en": "base + height",
+        "hi": "आधार + ऊँचाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That doubles the rectangle.",
+        "hi": "वह आयत का दुगना है।"
+       },
+       {
+        "en": "A triangle is half the rectangle.",
+        "hi": "त्रिभुज आयत का आधा है।"
+       },
+       {
+        "en": "That is the rectangle's area.",
+        "hi": "वह आयत का क्षेत्रफल है।"
+       },
+       {
+        "en": "Adding gives a length, not an area.",
+        "hi": "जोड़ने से लंबाई मिलती है, क्षेत्रफल नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has base 10 cm and height 6 cm. What is its area?",
+       "hi": "त्रिभुज का आधार 10 सेमी और ऊँचाई 6 सेमी है। क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "32 cm²",
+        "hi": "32 सेमी²"
+       },
+       {
+        "en": "30 cm²",
+        "hi": "30 सेमी²"
+       },
+       {
+        "en": "60 cm²",
+        "hi": "60 सेमी²"
+       },
+       {
+        "en": "16 cm²",
+        "hi": "16 सेमी²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "32 is the perimeter of a 10-6-16 triangle.",
+        "hi": "32, 10-6-16 त्रिभुज का परिमाप है।"
+       },
+       {
+        "en": "10 × 6 ÷ 2 = 30.",
+        "hi": "10 × 6 ÷ 2 = 30।"
+       },
+       {
+        "en": "60 leaves out the halving.",
+        "hi": "60 में आधा करना छूटा।"
+       },
+       {
+        "en": "16 adds the numbers.",
+        "hi": "16 में संख्याएँ जोड़ दी गईं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which line is the height of a triangle?",
+       "hi": "त्रिभुज की ऊँचाई कौन-सी रेखा है?"
+      },
+      "options": [
+       {
+        "en": "The longest side of the triangle, whichever one that may be here",
+        "hi": "पूरे त्रिभुज की जो भी सबसे लंबी भुजा होगी"
+       },
+       {
+        "en": "Any slanted side of the triangle, whichever one you like best",
+        "hi": "त्रिभुज की जो भी तिरछी भुजा होगी, उसे ही लो"
+       },
+       {
+        "en": "The line that runs along the bottom edge of the triangle here",
+        "hi": "नीचे के किनारे के साथ चलने वाली रेखा ही है"
+       },
+       {
+        "en": "The one at right angles from the base to the opposite corner",
+        "hi": "आधार से सामने के कोने तक समकोण बनाती रेखा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The longest side is a side, not a height.",
+        "hi": "सबसे लंबी भुजा भुजा है, ऊँचाई नहीं।"
+       },
+       {
+        "en": "A slanted side is longer than the height.",
+        "hi": "तिरछी भुजा ऊँचाई से लंबी होती है।"
+       },
+       {
+        "en": "The bottom line is the base.",
+        "hi": "नीचे की रेखा आधार है।"
+       },
+       {
+        "en": "Height is measured square to the base.",
+        "hi": "ऊँचाई आधार पर सीधी नापी जाती है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has area 24 cm² and base 8 cm. What is its height?",
+       "hi": "त्रिभुज का क्षेत्रफल 24 सेमी² और आधार 8 सेमी है। ऊँचाई क्या है?"
+      },
+      "options": [
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "24 × 2 = 48, and 48 ÷ 8 = 6.",
+        "hi": "24 × 2 = 48, और 48 ÷ 8 = 6।"
+       },
+       {
+        "en": "3 gives an area of 12.",
+        "hi": "3 से क्षेत्रफल 12 बनता है।"
+       },
+       {
+        "en": "12 gives an area of 48.",
+        "hi": "12 से क्षेत्रफल 48 बनता है।"
+       },
+       {
+        "en": "4 gives an area of 16.",
+        "hi": "4 से क्षेत्रफल 16 बनता है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two triangles have the same base and height but one leans over. What about their areas?",
+       "hi": "दो त्रिभुजों का आधार और ऊँचाई एक है पर एक झुका है। उनके क्षेत्रफल?"
+      },
+      "options": [
+       {
+        "en": "The upright one is smaller",
+        "hi": "सीधा छोटा है"
+       },
+       {
+        "en": "It cannot be decided",
+        "hi": "तय नहीं किया जा सकता"
+       },
+       {
+        "en": "They are equal",
+        "hi": "वे बराबर हैं"
+       },
+       {
+        "en": "The leaning one is smaller",
+        "hi": "झुका हुआ छोटा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both use the same base × height ÷ 2.",
+        "hi": "दोनों वही आधार × ऊँचाई ÷ 2 लेते हैं।"
+       },
+       {
+        "en": "Base and height are enough to decide.",
+        "hi": "आधार और ऊँचाई निर्णय के लिए काफ़ी हैं।"
+       },
+       {
+        "en": "Only base and height decide the area.",
+        "hi": "क्षेत्रफल सिर्फ़ आधार और ऊँचाई तय करते हैं।"
+       },
+       {
+        "en": "Leaning keeps the height the same.",
+        "hi": "झुकाने से ऊँचाई वही रहती है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A right triangle has legs 5 cm and 8 cm, one of them used as the base. What is its area?",
+       "hi": "समकोण त्रिभुज की भुजाएँ 5 सेमी और 8 सेमी हैं, एक को आधार लिया गया। क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "26 cm²",
+        "hi": "26 सेमी²"
+       },
+       {
+        "en": "20 cm²",
+        "hi": "20 सेमी²"
+       },
+       {
+        "en": "40 cm²",
+        "hi": "40 सेमी²"
+       },
+       {
+        "en": "13 cm²",
+        "hi": "13 सेमी²"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "26 is a perimeter guess.",
+        "hi": "26 परिमाप का अनुमान है।"
+       },
+       {
+        "en": "5 × 8 ÷ 2 = 20.",
+        "hi": "5 × 8 ÷ 2 = 20।"
+       },
+       {
+        "en": "40 leaves out the halving.",
+        "hi": "40 में आधा करना छूटा।"
+       },
+       {
+        "en": "13 adds the legs.",
+        "hi": "13 में भुजाएँ जोड़ दी गईं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A rectangle 10 cm by 6 cm is cut along a diagonal. What is the area of one piece?",
+       "hi": "10 सेमी गुणा 6 सेमी आयत को विकर्ण पर काटा गया। एक टुकड़े का क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "30 cm²",
+        "hi": "30 सेमी²"
+       },
+       {
+        "en": "60 cm²",
+        "hi": "60 सेमी²"
+       },
+       {
+        "en": "16 cm²",
+        "hi": "16 सेमी²"
+       },
+       {
+        "en": "15 cm²",
+        "hi": "15 सेमी²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each piece is half of 60.",
+        "hi": "हर टुकड़ा 60 का आधा है।"
+       },
+       {
+        "en": "60 is the whole rectangle.",
+        "hi": "60 पूरा आयत है।"
+       },
+       {
+        "en": "16 adds the sides.",
+        "hi": "16 में भुजाएँ जोड़ दी गईं।"
+       },
+       {
+        "en": "15 is a quarter of 60.",
+        "hi": "15, 60 का चौथाई है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A triangle has base 6 cm and height 10 cm. Another has base 10 cm and height 6 cm. How do their areas compare?",
+       "hi": "एक त्रिभुज का आधार 6 सेमी और ऊँचाई 10 सेमी है। दूसरे का आधार 10 सेमी और ऊँचाई 6 सेमी। उनके क्षेत्रफल?"
+      },
+      "options": [
+       {
+        "en": "Equal, both 30 cm²",
+        "hi": "बराबर, दोनों 30 सेमी²"
+       },
+       {
+        "en": "The first is bigger",
+        "hi": "पहला बड़ा है"
+       },
+       {
+        "en": "The second is bigger",
+        "hi": "दूसरा बड़ा है"
+       },
+       {
+        "en": "Both are 60 cm²",
+        "hi": "दोनों 60 सेमी² हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 × 10 ÷ 2 = 10 × 6 ÷ 2 = 30.",
+        "hi": "6 × 10 ÷ 2 = 10 × 6 ÷ 2 = 30।"
+       },
+       {
+        "en": "The same two numbers are multiplied.",
+        "hi": "वही दो संख्याएँ गुणा होती हैं।"
+       },
+       {
+        "en": "Order does not change the product.",
+        "hi": "क्रम गुणनफल नहीं बदलता।"
+       },
+       {
+        "en": "60 leaves out the halving.",
+        "hi": "60 में आधा करना छूटा।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A farmer puts a fence all the way round a field. What does the length of that fence measure?",
+     "hi": "एक किसान खेत के चारों ओर बाड़ लगाता है। उस बाड़ की लंबाई क्या नापती है?"
+    },
+    "options": [
+     {
+      "en": "The area of the whole field",
+      "hi": "खेत का पूरा क्षेत्रफल"
+     },
+     {
+      "en": "The width of the field only",
+      "hi": "खेत की चौड़ाई ही"
+     },
+     {
+      "en": "The number of sides the field has",
+      "hi": "खेत की भुजाओं की संख्या"
+     },
+     {
+      "en": "The perimeter of the field",
+      "hi": "खेत का परिमाप"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Area is the surface inside, not the edge.",
+      "hi": "क्षेत्रफल भीतर की सतह है, किनारा नहीं।"
+     },
+     {
+      "en": "Width is one side, not the whole way round.",
+      "hi": "चौड़ाई एक भुजा है, पूरा घेरा नहीं।"
+     },
+     {
+      "en": "Counting sides gives a number, not a length.",
+      "hi": "भुजाएँ गिनने से संख्या मिलती है, लंबाई नहीं।"
+     },
+     {
+      "en": "Fencing runs round the boundary, and the boundary's length is the perimeter.",
+      "hi": "बाड़ सीमा के चारों ओर जाती है, और सीमा की लंबाई परिमाप है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the perimeter of a rectangle 8 cm by 5 cm?",
+     "hi": "8 सेमी गुणा 5 सेमी आयत का परिमाप क्या है?"
+    },
+    "options": [
+     {
+      "en": "26 cm",
+      "hi": "26 सेमी"
+     },
+     {
+      "en": "13 cm",
+      "hi": "13 सेमी"
+     },
+     {
+      "en": "40 cm",
+      "hi": "40 सेमी"
+     },
+     {
+      "en": "16 cm",
+      "hi": "16 सेमी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "2 × (8 + 5) = 26.",
+      "hi": "2 × (8 + 5) = 26।"
+     },
+     {
+      "en": "13 is only two sides.",
+      "hi": "13 सिर्फ़ दो भुजाएँ हैं।"
+     },
+     {
+      "en": "40 is the area.",
+      "hi": "40 क्षेत्रफल है।"
+     },
+     {
+      "en": "16 is the two long sides.",
+      "hi": "16 दो लंबी भुजाएँ हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A square has side 12 m. What is its perimeter?",
+     "hi": "वर्ग की भुजा 12 मी है। परिमाप क्या है?"
+    },
+    "options": [
+     {
+      "en": "48 m",
+      "hi": "48 मी"
+     },
+     {
+      "en": "24 m",
+      "hi": "24 मी"
+     },
+     {
+      "en": "144 m",
+      "hi": "144 मी"
+     },
+     {
+      "en": "12 m",
+      "hi": "12 मी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "4 × 12 = 48.",
+      "hi": "4 × 12 = 48।"
+     },
+     {
+      "en": "24 is two sides.",
+      "hi": "24 दो भुजाएँ हैं।"
+     },
+     {
+      "en": "144 is the area.",
+      "hi": "144 क्षेत्रफल है।"
+     },
+     {
+      "en": "12 is one side.",
+      "hi": "12 एक भुजा है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the area of a rectangle 9 cm by 6 cm?",
+     "hi": "9 सेमी गुणा 6 सेमी आयत का क्षेत्रफल क्या है?"
+    },
+    "options": [
+     {
+      "en": "15 cm²",
+      "hi": "15 सेमी²"
+     },
+     {
+      "en": "45 cm²",
+      "hi": "45 सेमी²"
+     },
+     {
+      "en": "54 cm²",
+      "hi": "54 सेमी²"
+     },
+     {
+      "en": "30 cm²",
+      "hi": "30 सेमी²"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "15 adds the sides.",
+      "hi": "15 में भुजाएँ जोड़ दी गईं।"
+     },
+     {
+      "en": "45 is 9 × 5.",
+      "hi": "45 यानी 9 × 5।"
+     },
+     {
+      "en": "9 × 6 = 54.",
+      "hi": "9 × 6 = 54।"
+     },
+     {
+      "en": "30 is the perimeter.",
+      "hi": "30 परिमाप है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A triangle has base 14 cm and height 5 cm. What is its area?",
+     "hi": "त्रिभुज का आधार 14 सेमी और ऊँचाई 5 सेमी है। क्षेत्रफल क्या है?"
+    },
+    "options": [
+     {
+      "en": "19 cm²",
+      "hi": "19 सेमी²"
+     },
+     {
+      "en": "45 cm²",
+      "hi": "45 सेमी²"
+     },
+     {
+      "en": "35 cm²",
+      "hi": "35 सेमी²"
+     },
+     {
+      "en": "70 cm²",
+      "hi": "70 सेमी²"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "19 adds the numbers.",
+      "hi": "19 में संख्याएँ जोड़ दी गईं।"
+     },
+     {
+      "en": "45 does not come from these numbers.",
+      "hi": "45 इन संख्याओं से नहीं बनता।"
+     },
+     {
+      "en": "14 × 5 ÷ 2 = 35.",
+      "hi": "14 × 5 ÷ 2 = 35।"
+     },
+     {
+      "en": "70 leaves out the halving.",
+      "hi": "70 में आधा करना छूटा।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A floor is covered completely with square tiles of one size. Which measure tells you how many tiles it takes?",
+     "hi": "एक फ़र्श एक ही नाप की वर्गाकार टाइलों से पूरा भरा जाता है। कौन-सा नाप बताता है कि कितनी टाइलें लगेंगी?"
+    },
+    "options": [
+     {
+      "en": "The perimeter of the floor",
+      "hi": "फ़र्श का परिमाप"
+     },
+     {
+      "en": "The number of corners",
+      "hi": "कोनों की संख्या"
+     },
+     {
+      "en": "The length of the longest side",
+      "hi": "सबसे लंबी भुजा की लंबाई"
+     },
+     {
+      "en": "The area of the floor",
+      "hi": "फ़र्श का क्षेत्रफल"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Perimeter measures round the edge, not across the surface.",
+      "hi": "परिमाप किनारे के चारों ओर नापता है, सतह नहीं।"
+     },
+     {
+      "en": "Corners say nothing about how much surface there is.",
+      "hi": "कोने सतह के नाप के बारे में कुछ नहीं बताते।"
+     },
+     {
+      "en": "One side alone does not fix the surface.",
+      "hi": "अकेली एक भुजा सतह तय नहीं करती।"
+     },
+     {
+      "en": "Area counts the surface covered, which is how many tiles fit.",
+      "hi": "क्षेत्रफल ढकी सतह गिनता है, यानी कितनी टाइलें बैठेंगी।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is a triangle's area half of base × height?",
+     "hi": "त्रिभुज का क्षेत्रफल आधार × ऊँचाई का आधा क्यों है?"
+    },
+    "options": [
+     {
+      "en": "Because it has three sides and no more than three",
+      "hi": "क्योंकि उसकी सिर्फ़ तीन ही भुजाएँ होती हैं"
+     },
+     {
+      "en": "Because its height is small compared to the base",
+      "hi": "क्योंकि उसकी ऊँचाई आधार से छोटी होती है"
+     },
+     {
+      "en": "Because it has no right angles at all in it",
+      "hi": "क्योंकि उसमें कोई भी समकोण नहीं होता है जी"
+     },
+     {
+      "en": "It fills half of the rectangle round it",
+      "hi": "वह अपने चारों ओर के आयत का आधा भरता है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The number of sides does not halve anything.",
+      "hi": "भुजाओं की संख्या कुछ आधा नहीं करती।"
+     },
+     {
+      "en": "Height is used, not halved.",
+      "hi": "ऊँचाई लगती है, आधी नहीं होती।"
+     },
+     {
+      "en": "Right angles are not the reason.",
+      "hi": "समकोण कारण नहीं है।"
+     },
+     {
+      "en": "The other half is made by the two corner pieces.",
+      "hi": "बाक़ी आधा दो कोनों से बनता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rectangle has perimeter 36 cm and length 11 cm. What is its width?",
+     "hi": "आयत का परिमाप 36 सेमी और लंबाई 11 सेमी है। चौड़ाई क्या है?"
+    },
+    "options": [
+     {
+      "en": "25 cm",
+      "hi": "25 सेमी"
+     },
+     {
+      "en": "14 cm",
+      "hi": "14 सेमी"
+     },
+     {
+      "en": "9 cm",
+      "hi": "9 सेमी"
+     },
+     {
+      "en": "7 cm",
+      "hi": "7 सेमी"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "25 is 36 - 11.",
+      "hi": "25 यानी 36 - 11।"
+     },
+     {
+      "en": "14 is twice the width.",
+      "hi": "14 चौड़ाई का दुगना है।"
+     },
+     {
+      "en": "9 gives a perimeter of 40.",
+      "hi": "9 से परिमाप 40 बनता है।"
+     },
+     {
+      "en": "Half of 36 is 18, and 18 - 11 = 7.",
+      "hi": "36 का आधा 18, और 18 - 11 = 7।"
+     }
+    ]
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A square of side 6 and a rectangle 9 by 3. Which has the greater area?",
+     "hi": "6 भुजा वाला वर्ग और 9 गुणा 3 आयत। किसका क्षेत्रफल ज़्यादा?"
+    },
+    "options": [
+     {
+      "en": "The square, 36 against 27",
+      "hi": "वर्ग, 36 बनाम 27"
+     },
+     {
+      "en": "The rectangle, 27 against 24",
+      "hi": "आयत, 27 बनाम 24 ही"
+     },
+     {
+      "en": "Both of them are exactly the same",
+      "hi": "दोनों बराबर ही हैं"
+     },
+     {
+      "en": "The rectangle, 12 against 36",
+      "hi": "आयत, 12 बनाम 36 ही"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "36 is bigger than 27.",
+      "hi": "36, 27 से बड़ा है।"
+     },
+     {
+      "en": "The square's area is 36, not 24.",
+      "hi": "वर्ग का क्षेत्रफल 36 है, 24 नहीं।"
+     },
+     {
+      "en": "36 and 27 are different.",
+      "hi": "36 और 27 अलग हैं।"
+     },
+     {
+      "en": "12 is the rectangle's half-perimeter.",
+      "hi": "12 आयत का आधा परिमाप है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A triangle has base 8 cm and height 9 cm. A rectangle is 8 cm by 9 cm. How much bigger is the rectangle's area?",
+     "hi": "त्रिभुज का आधार 8 सेमी और ऊँचाई 9 सेमी है। आयत 8 सेमी गुणा 9 सेमी है। आयत का क्षेत्रफल कितना ज़्यादा है?"
+    },
+    "options": [
+     {
+      "en": "They are equal",
+      "hi": "वे बराबर हैं"
+     },
+     {
+      "en": "36 cm²",
+      "hi": "36 सेमी²"
+     },
+     {
+      "en": "72 cm²",
+      "hi": "72 सेमी²"
+     },
+     {
+      "en": "18 cm²",
+      "hi": "18 सेमी²"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The triangle is half, so they are not equal.",
+      "hi": "त्रिभुज आधा है, इसलिए बराबर नहीं।"
+     },
+     {
+      "en": "The rectangle is 72 and the triangle 36, so 36 more.",
+      "hi": "आयत 72 और त्रिभुज 36, इसलिए 36 ज़्यादा।"
+     },
+     {
+      "en": "72 is the whole rectangle, not the difference.",
+      "hi": "72 पूरा आयत है, अंतर नहीं।"
+     },
+     {
+      "en": "18 is a quarter of 72.",
+      "hi": "18, 72 का चौथाई है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A wire of length 24 cm is bent into a square, then into a rectangle 8 cm by 4 cm. What is true?",
+     "hi": "24 सेमी का तार पहले वर्ग, फिर 8 सेमी गुणा 4 सेमी आयत में मोड़ा गया। क्या सही है?"
+    },
+    "options": [
+     {
+      "en": "The perimeter changed but the area stayed the same",
+      "hi": "परिमाप बदल गया पर क्षेत्रफल वही रहा है"
+     },
+     {
+      "en": "The area stayed at 36 square cm the whole time here",
+      "hi": "क्षेत्रफल 36 वर्ग सेमी ही रहा पूरे समय"
+     },
+     {
+      "en": "Perimeter stayed 24, area changed from 36 to 32",
+      "hi": "परिमाप 24 रहा, क्षेत्रफल 36 से 32 हुआ"
+     },
+     {
+      "en": "Both the perimeter and the area stayed the same",
+      "hi": "परिमाप और क्षेत्रफल दोनों वही रहे हैं"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The wire fixes the perimeter.",
+      "hi": "तार परिमाप तय करता है।"
+     },
+     {
+      "en": "The rectangle's area is 32, not 36.",
+      "hi": "आयत का क्षेत्रफल 32 है, 36 नहीं।"
+     },
+     {
+      "en": "The wire is the same, so the boundary is 24; the square is 6 by 6 and the rectangle 8 by 4.",
+      "hi": "तार वही है, इसलिए सीमा 24; वर्ग 6 गुणा 6 और आयत 8 गुणा 4।"
+     },
+     {
+      "en": "The area changes when the shape changes.",
+      "hi": "आकार बदलने पर क्षेत्रफल बदलता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A square has area 49 cm². What is its perimeter?",
+     "hi": "वर्ग का क्षेत्रफल 49 सेमी² है। परिमाप क्या है?"
+    },
+    "options": [
+     {
+      "en": "14 cm",
+      "hi": "14 सेमी"
+     },
+     {
+      "en": "49 cm",
+      "hi": "49 सेमी"
+     },
+     {
+      "en": "7 cm",
+      "hi": "7 सेमी"
+     },
+     {
+      "en": "28 cm",
+      "hi": "28 सेमी"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "14 is two sides.",
+      "hi": "14 दो भुजाएँ हैं।"
+     },
+     {
+      "en": "49 is the area, not the perimeter.",
+      "hi": "49 क्षेत्रफल है, परिमाप नहीं।"
+     },
+     {
+      "en": "7 is one side only.",
+      "hi": "7 सिर्फ़ एक भुजा है।"
+     },
+     {
+      "en": "The side is 7, so the perimeter is 4 × 7 = 28.",
+      "hi": "भुजा 7 है, इसलिए परिमाप 4 × 7 = 28।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A shape is covered by 20 whole unit squares and two half squares. What is its area?",
+     "hi": "आकृति 20 पूरे इकाई वर्ग और दो आधे वर्गों से ढकी है। क्षेत्रफल क्या है?"
+    },
+    "options": [
+     {
+      "en": "22 square units",
+      "hi": "22 वर्ग इकाई"
+     },
+     {
+      "en": "20 square units",
+      "hi": "20 वर्ग इकाई"
+     },
+     {
+      "en": "40 square units",
+      "hi": "40 वर्ग इकाई"
+     },
+     {
+      "en": "21 square units",
+      "hi": "21 वर्ग इकाई"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "22 would need four halves.",
+      "hi": "22 के लिए चार आधे चाहिए।"
+     },
+     {
+      "en": "20 leaves the halves out.",
+      "hi": "20 में आधे छूट गए।"
+     },
+     {
+      "en": "40 doubles instead of adding.",
+      "hi": "40 में जोड़ने की जगह दुगना किया।"
+     },
+     {
+      "en": "Two halves make one whole square, so 20 + 1 = 21.",
+      "hi": "दो आधे मिलकर एक पूरा वर्ग, इसलिए 20 + 1 = 21।"
+     }
+    ]
+   },
+   {
+    "id": "test-c1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A rectangular garden is 15 m long and 8 m wide. A path runs right round its edge.",
+     "hi": "आयताकार बगीचा 15 मी लंबा और 8 मी चौड़ा है। उसके किनारे के चारों ओर एक पथ है।"
+    },
+    "parts": [
+     {
+      "id": "test-c1a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How long is the path?",
+       "hi": "पथ कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "46 m",
+        "hi": "46 मी"
+       },
+       {
+        "en": "23 m",
+        "hi": "23 मी"
+       },
+       {
+        "en": "120 m",
+        "hi": "120 मी"
+       },
+       {
+        "en": "30 m",
+        "hi": "30 मी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2 × (15 + 8) = 46.",
+        "hi": "2 × (15 + 8) = 46।"
+       },
+       {
+        "en": "23 is only two sides.",
+        "hi": "23 सिर्फ़ दो भुजाएँ हैं।"
+       },
+       {
+        "en": "120 is the area.",
+        "hi": "120 क्षेत्रफल है।"
+       },
+       {
+        "en": "30 is the two long sides.",
+        "hi": "30 दो लंबी भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "test-c1b",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How much grass covers the garden?",
+       "hi": "बगीचे में कितनी घास लगेगी?"
+      },
+      "options": [
+       {
+        "en": "46 m²",
+        "hi": "46 मी²"
+       },
+       {
+        "en": "23 m²",
+        "hi": "23 मी²"
+       },
+       {
+        "en": "60 m²",
+        "hi": "60 मी²"
+       },
+       {
+        "en": "120 m²",
+        "hi": "120 मी²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "46 is the perimeter.",
+        "hi": "46 परिमाप है।"
+       },
+       {
+        "en": "23 is half the perimeter.",
+        "hi": "23 आधा परिमाप है।"
+       },
+       {
+        "en": "60 is half the area.",
+        "hi": "60 आधा क्षेत्रफल है।"
+       },
+       {
+        "en": "15 × 8 = 120 square metres.",
+        "hi": "15 × 8 = 120 वर्ग मीटर।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A triangular flag has base 30 cm and height 20 cm.",
+     "hi": "त्रिभुजाकार झंडे का आधार 30 सेमी और ऊँचाई 20 सेमी है।"
+    },
+    "parts": [
+     {
+      "id": "test-c2a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the area of the flag?",
+       "hi": "झंडे का क्षेत्रफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "50 cm²",
+        "hi": "50 सेमी²"
+       },
+       {
+        "en": "150 cm²",
+        "hi": "150 सेमी²"
+       },
+       {
+        "en": "300 cm²",
+        "hi": "300 सेमी²"
+       },
+       {
+        "en": "600 cm²",
+        "hi": "600 सेमी²"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "50 adds the numbers.",
+        "hi": "50 में संख्याएँ जोड़ दी गईं।"
+       },
+       {
+        "en": "150 is a quarter of 600.",
+        "hi": "150, 600 का चौथाई है।"
+       },
+       {
+        "en": "30 × 20 ÷ 2 = 300.",
+        "hi": "30 × 20 ÷ 2 = 300।"
+       },
+       {
+        "en": "600 leaves out the halving.",
+        "hi": "600 में आधा करना छूटा।"
+       }
+      ]
+     },
+     {
+      "id": "test-c2b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The flag is cut from a cloth rectangle 30 cm by 20 cm. How much cloth is left over?",
+       "hi": "झंडा 30 सेमी गुणा 20 सेमी कपड़े के आयत से काटा गया। कितना कपड़ा बचेगा?"
+      },
+      "options": [
+       {
+        "en": "300 cm²",
+        "hi": "300 सेमी²"
+       },
+       {
+        "en": "600 cm²",
+        "hi": "600 सेमी²"
+       },
+       {
+        "en": "Nothing is left",
+        "hi": "कुछ नहीं बचेगा"
+       },
+       {
+        "en": "150 cm²",
+        "hi": "150 सेमी²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The rectangle is 600 and the flag 300, so half is left.",
+        "hi": "आयत 600 और झंडा 300, इसलिए आधा बचेगा।"
+       },
+       {
+        "en": "600 is the whole rectangle.",
+        "hi": "600 पूरा आयत है।"
+       },
+       {
+        "en": "The flag fills only half the rectangle.",
+        "hi": "झंडा आयत का सिर्फ़ आधा भरता है।"
+       },
+       {
+        "en": "150 is a quarter of the rectangle.",
+        "hi": "150 आयत का चौथाई है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c3",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A room is 4 m long and 3 m wide. Square tiles of side 1 m cover the floor.",
+     "hi": "एक कमरा 4 मी लंबा और 3 मी चौड़ा है। 1 मी भुजा वाली वर्ग टाइलें फ़र्श पर लगती हैं।"
+    },
+    "parts": [
+     {
+      "id": "test-c3a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many tiles are needed?",
+       "hi": "कितनी टाइलें चाहिए?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "14 is the perimeter.",
+        "hi": "14 परिमाप है।"
+       },
+       {
+        "en": "7 is half the perimeter.",
+        "hi": "7 आधा परिमाप है।"
+       },
+       {
+        "en": "24 doubles the count.",
+        "hi": "24 गिनती का दुगना है।"
+       },
+       {
+        "en": "4 × 3 = 12 tiles.",
+        "hi": "4 × 3 = 12 टाइलें।"
+       }
+      ]
+     },
+     {
+      "id": "test-c3b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If the room were 6 m by 2 m with the same tiles, how would the number of tiles change?",
+       "hi": "अगर कमरा 6 मी गुणा 2 मी हो और टाइलें वही हों, तो टाइलों की संख्या कैसे बदलेगी?"
+      },
+      "options": [
+       {
+        "en": "It would become 16",
+        "hi": "वह 16 हो जाएगी"
+       },
+       {
+        "en": "It would stay 12",
+        "hi": "वह 12 ही रहेगी"
+       },
+       {
+        "en": "It would double to 24",
+        "hi": "वह दुगनी होकर 24 हो जाएगी"
+       },
+       {
+        "en": "It would halve to 6",
+        "hi": "वह आधी होकर 6 रह जाएगी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "16 would need a 4 by 4 room.",
+        "hi": "16 के लिए 4 गुणा 4 कमरा चाहिए।"
+       },
+       {
+        "en": "6 × 2 = 12, the same area.",
+        "hi": "6 × 2 = 12, क्षेत्रफल वही।"
+       },
+       {
+        "en": "Doubling happens only if the area doubles.",
+        "hi": "दुगना तभी जब क्षेत्रफल दुगना हो।"
+       },
+       {
+        "en": "Halving happens only if the area halves.",
+        "hi": "आधा तभी जब क्षेत्रफल आधा हो।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c4",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Two shapes: a square of side 10 cm, and a rectangle 16 cm by 4 cm.",
+     "hi": "दो आकृतियाँ: 10 सेमी भुजा वाला वर्ग, और 16 सेमी गुणा 4 सेमी आयत।"
+    },
+    "parts": [
+     {
+      "id": "test-c4a",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which has the greater area?",
+       "hi": "किसका क्षेत्रफल ज़्यादा है?"
+      },
+      "options": [
+       {
+        "en": "The rectangle, 20 against 100",
+        "hi": "आयत, 20 बनाम 100 ही"
+       },
+       {
+        "en": "The square, 100 against 64",
+        "hi": "वर्ग, 100 बनाम 64"
+       },
+       {
+        "en": "The rectangle, 64 against 40",
+        "hi": "आयत, 64 बनाम 40 ही"
+       },
+       {
+        "en": "Both of them are the same in area",
+        "hi": "दोनों बराबर ही हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "20 is the square's half-perimeter.",
+        "hi": "20 वर्ग का आधा परिमाप है।"
+       },
+       {
+        "en": "100 is more than 64.",
+        "hi": "100, 64 से ज़्यादा है।"
+       },
+       {
+        "en": "The square's area is 100.",
+        "hi": "वर्ग का क्षेत्रफल 100 है।"
+       },
+       {
+        "en": "100 and 64 differ.",
+        "hi": "100 और 64 अलग हैं।"
+       }
+      ]
+     },
+     {
+      "id": "test-c4b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which needs the longer boundary?",
+       "hi": "किसकी सीमा लंबी है?"
+      },
+      "options": [
+       {
+        "en": "Neither of the two shapes has a boundary at all right here",
+        "hi": "दोनों में से किसी की भी सीमा ही नहीं है जी"
+       },
+       {
+        "en": "The rectangle, 40 cm against 40 cm, so they are equal",
+        "hi": "आयत, 40 सेमी बनाम 40 सेमी, इसलिए बराबर"
+       },
+       {
+        "en": "The square, 40 against 20 for the other shape right here",
+        "hi": "वर्ग, 40 बनाम 20 वाले दूसरे आयत के लिए ही"
+       },
+       {
+        "en": "The rectangle, 20 against 40 for the other shape here",
+        "hi": "आयत, 20 बनाम 40 वाले दूसरे वर्ग के लिए ही"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both shapes have boundaries.",
+        "hi": "दोनों आकृतियों की सीमा है।"
+       },
+       {
+        "en": "The square's perimeter is 40 and the rectangle's is 2 × (16 + 4) = 40.",
+        "hi": "वर्ग का परिमाप 40 और आयत का 2 × (16 + 4) = 40।"
+       },
+       {
+        "en": "Both perimeters are 40.",
+        "hi": "दोनों के परिमाप 40 हैं।"
+       },
+       {
+        "en": "20 is not a perimeter here.",
+        "hi": "यहाँ 20 परिमाप नहीं है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Why is a triangle's area half of base × height?",
+     "hi": "त्रिभुज का क्षेत्रफल आधार × ऊँचाई का आधा क्यों है?"
+    },
+    "model": {
+     "en": "A triangle on a given base and height fits inside the rectangle of that base and height, and it fills exactly half of it, with the two corner pieces making up the other half. So the area is base × height ÷ 2.",
+     "hi": "किसी आधार और ऊँचाई पर बना त्रिभुज उसी आधार और ऊँचाई के आयत के अंदर आता है और उसका ठीक आधा भरता है, बाक़ी आधा दो कोनों से बनता है। इसलिए क्षेत्रफल आधार × ऊँचाई ÷ 2 है।"
+    },
+    "rubric": [
+     {
+      "en": "Places the triangle inside the rectangle of the same base and height.",
+      "hi": "त्रिभुज को उसी आधार और ऊँचाई के आयत के अंदर रखता है।"
+     },
+     {
+      "en": "Says it fills half, so the halving is explained.",
+      "hi": "कहता है कि वह आधा भरता है, इसलिए आधा करना समझाता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-s2",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 3,
+    "q": {
+     "en": "A rectangle is 12 cm long and 5 cm wide. Find its perimeter and its area, and say why the two answers are in different units.",
+     "hi": "आयत 12 सेमी लंबा और 5 सेमी चौड़ा है। उसका परिमाप और क्षेत्रफल निकालो, और बताओ कि दोनों उत्तर अलग इकाइयों में क्यों हैं।"
+    },
+    "model": {
+     "en": "Perimeter = 2 × (12 + 5) = 34 cm. Area = 12 × 5 = 60 cm². The perimeter is a length, one distance round the edge, so it is in cm. The area multiplies two lengths, so it counts unit squares and is in square centimetres.",
+     "hi": "परिमाप = 2 × (12 + 5) = 34 सेमी। क्षेत्रफल = 12 × 5 = 60 सेमी²। परिमाप लंबाई है, किनारे के चारों ओर की एक दूरी, इसलिए सेमी में। क्षेत्रफल दो लंबाइयाँ गुणा करता है, इसलिए वह इकाई वर्ग गिनता है और वर्ग सेंटीमीटर में है।"
+    },
+    "rubric": [
+     {
+      "en": "Gets 34 cm for the perimeter.",
+      "hi": "परिमाप 34 सेमी निकालता है।"
+     },
+     {
+      "en": "Gets 60 cm² for the area.",
+      "hi": "क्षेत्रफल 60 सेमी² निकालता है।"
+     },
+     {
+      "en": "Says area multiplies two lengths, so it is in square units.",
+      "hi": "कहता है कि क्षेत्रफल दो लंबाइयाँ गुणा करता है, इसलिए वर्ग इकाई में।"
+     }
+    ]
+   },
+   {
+    "id": "test-s3",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A triangle has base 16 cm and height 9 cm. Find its area and say what rectangle it is half of.",
+     "hi": "त्रिभुज का आधार 16 सेमी और ऊँचाई 9 सेमी है। क्षेत्रफल निकालो और बताओ कि वह किस आयत का आधा है।"
+    },
+    "model": {
+     "en": "Area = 16 × 9 ÷ 2 = 144 ÷ 2 = 72 cm². It is half of the rectangle 16 cm by 9 cm, whose area is 144 cm².",
+     "hi": "क्षेत्रफल = 16 × 9 ÷ 2 = 144 ÷ 2 = 72 सेमी²। वह 16 सेमी गुणा 9 सेमी आयत का आधा है, जिसका क्षेत्रफल 144 सेमी² है।"
+    },
+    "rubric": [
+     {
+      "en": "Gets 72 cm².",
+      "hi": "72 सेमी² निकालता है।"
+     },
+     {
+      "en": "Names the 16 by 9 rectangle of area 144.",
+      "hi": "16 गुणा 9 आयत बताता है जिसका क्षेत्रफल 144 है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "fegp106"
+ }
+}

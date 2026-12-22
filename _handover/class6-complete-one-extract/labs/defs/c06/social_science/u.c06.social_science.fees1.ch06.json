@@ -1,0 +1,1442 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch06",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": {
+  "en": "The Beginnings of Indian Civilisation",
+  "hi": "भारतीय सभ्यता की शुरुआत"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fees106.pdf",
+ "topics": [
+  {
+   "n": "6.1",
+   "title": {
+    "en": "Characteristics of early civilisations",
+    "hi": "शुरुआती सभ्यताओं की पहचान"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch06-features"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.2",
+   "title": {
+    "en": "The Harappan Civilisation: where and when",
+    "hi": "हड़प्पा सभ्यता: कहाँ और कब"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch06-cities",
+    "c06-social_science-fees1-ch06-when"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.3",
+   "title": {
+    "en": "Harappan towns, trade and daily life",
+    "hi": "हड़प्पाई नगर, व्यापार और रोज़ का जीवन"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch06-evidence"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.4",
+   "title": {
+    "en": "Ways of knowing the past: interpretations and debate",
+    "hi": "अतीत को जानने के तरीक़े: अनुमान और बहस"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch06-detective"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch06-features",
+   "topic": "6.1",
+   "template": "sortbins",
+   "title": {
+    "en": "Marks of an early city",
+    "hi": "शुरुआती नगर की पहचान"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "city",
+      "label": {
+       "en": "Found in city",
+       "hi": "नगर में मिला"
+      }
+     },
+     {
+      "id": "not",
+      "label": {
+       "en": "Not found",
+       "hi": "नहीं मिला"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "streets",
+      "text": {
+       "en": "crossing streets",
+       "hi": "समकोण सड़कें"
+      },
+      "bin": "city"
+     },
+     {
+      "id": "drains",
+      "text": {
+       "en": "covered drains",
+       "hi": "ढकी नालियाँ"
+      },
+      "bin": "city"
+     },
+     {
+      "id": "bricks",
+      "text": {
+       "en": "baked bricks",
+       "hi": "पकी ईंटें"
+      },
+      "bin": "city"
+     },
+     {
+      "id": "citadel",
+      "text": {
+       "en": "walled high town",
+       "hi": "दीवार घिरा नगर"
+      },
+      "bin": "city"
+     },
+     {
+      "id": "coin",
+      "text": {
+       "en": "king face coin",
+       "hi": "राजा चेहरा सिक्का"
+      },
+      "bin": "not"
+     },
+     {
+      "id": "temple",
+      "text": {
+       "en": "one god temple",
+       "hi": "एक देवता का मंदिर"
+      },
+      "bin": "not"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:streets",
+     "then": "bin:city",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip describes the streets. Tap the bin it belongs in.",
+      "hi": "सबसे ऊपर की परची सड़कों के बारे में है। जिस टोकरी में यह जाती है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Do you expect a coin with a king's face to be found in a Harappan city?",
+      "hi": "क्या तुम्हें लगता है कि हड़प्पा के नगर में राजा का चेहरा लिए सिक्का मिलेगा?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, coins came later",
+       "hi": "नहीं, सिक्के बाद में आए"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, cities used coins",
+       "hi": "हाँ, नगरों में सिक्के चलते थे"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "slip:drains",
+     "then": "bin:city",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the drains.",
+      "hi": "नालियों को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:bricks",
+     "then": "bin:city",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the standard bricks.",
+      "hi": "एक नाप की ईंटों को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:citadel",
+     "then": "bin:city",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the walled citadel.",
+      "hi": "दीवार वाले दुर्ग को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:coin",
+     "then": "bin:not",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Now the coin. Sort it.",
+      "hi": "अब सिक्का। उसे छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:temple",
+     "then": "bin:not",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the temple.",
+      "hi": "और मंदिर।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An early civilisation has cities with planned streets, a system of writing, trade with distant lands and a way of counting and weighing. The Harappan cities show all of these: a grid of streets, covered drains, bricks of one standard size and a raised citadel. What they do not show is a coin or a temple we can name, so we do not invent them.",
+      "hi": "शुरुआती सभ्यता में नियोजित सड़कों वाले नगर, लेखन, दूर के देशों से व्यापार और तौलने-गिनने का तरीक़ा होता है। हड़प्पा के नगर यह सब दिखाते हैं: जाली जैसी सड़कें, ढकी नालियाँ, एक नाप की ईंटें और ऊँचा दुर्ग। जो नहीं दिखाते, वह सिक्का और नाम लायक मंदिर है, इसलिए हम उन्हें बना नहीं लेते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a mark of a Harappan city?",
+        "hi": "इनमें से कौन हड़प्पा के नगर की पहचान है?"
+       },
+       "options": [
+        {
+         "en": "Streets meeting at right angles",
+         "hi": "समकोण पर मिलती सड़कें"
+        },
+        {
+         "en": "A coin with a king's face",
+         "hi": "राजा का चेहरा लिए सिक्का"
+        },
+        {
+         "en": "A large stone temple",
+         "hi": "बड़ा पत्थर का मंदिर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The grid of streets is one of the clearest marks.",
+        "hi": "सही। सड़कों की जाली सबसे साफ़ पहचानों में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Harappan sites have no coins.",
+         "hi": "हड़प्पा की जगहों पर सिक्के नहीं मिले।"
+        },
+        {
+         "en": "No building there is shown to be a temple.",
+         "hi": "वहाँ कोई इमारत मंदिर साबित नहीं हुई।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do covered drains matter to a historian?",
+        "hi": "ढकी नालियाँ इतिहासकार के लिए क्यों मायने रखती हैं?"
+       },
+       "options": [
+        {
+         "en": "They show that it rained every day",
+         "hi": "वे दिखाती हैं कि रोज़ बारिश होती थी"
+        },
+        {
+         "en": "They show that the town was planned and kept clean",
+         "hi": "वे दिखाती हैं कि नगर नियोजित और साफ़ रखा जाता था"
+        },
+        {
+         "en": "They show that people had iron tools",
+         "hi": "वे दिखाती हैं कि लोगों के पास लोहे के औज़ार थे"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. A drain along every street means planning, not luck.",
+        "hi": "सही। हर सड़क के साथ नाली का मतलब नियोजन है, संयोग नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Drains tell us about planning, not about the weather.",
+         "hi": "नालियाँ नियोजन बताती हैं, मौसम नहीं।"
+        },
+        "",
+        {
+         "en": "Iron came into use much later.",
+         "hi": "लोहा बहुत बाद में चला।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Bricks of one standard size found far apart tell us what?",
+        "hi": "दूर-दूर एक ही नाप की ईंटें क्या बताती हैं?"
+       },
+       "options": [
+        {
+         "en": "That bricks were brought from one shop",
+         "hi": "कि ईंटें एक ही दुकान से आती थीं"
+        },
+        {
+         "en": "That nobody built with stone",
+         "hi": "कि कोई पत्थर से नहीं बनाता था"
+        },
+        {
+         "en": "That the cities shared one way of building",
+         "hi": "कि नगरों में बनाने का एक ही तरीक़ा था"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. One standard across many sites means a shared practice.",
+        "hi": "सही। कई जगहों पर एक नाप का मतलब साझा तरीक़ा है।"
+       },
+       "wrong": [
+        {
+         "en": "The sizes match; the shops did not.",
+         "hi": "नाप मिलती है; दुकानें नहीं।"
+        },
+        {
+         "en": "Some buildings did use stone, at Dholavira.",
+         "hi": "कुछ इमारतें पत्थर की भी थीं, धोलावीरा में।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every slip again and say which two things on the cards are the best evidence of planning.",
+      "hi": "सारी परचियाँ फिर छाँटो और बताओ कि कार्ड पर कौन-सी दो चीज़ें नियोजन का सबसे अच्छा सबूत हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch06-cities",
+   "topic": "6.2",
+   "template": "atlas",
+   "title": {
+    "en": "Where the cities were, and when",
+    "hi": "नगर कहाँ थे, और कब"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "base": "india",
+    "show": [
+     "harappa",
+     "mohenjo-daro",
+     "lothal",
+     "dholavira",
+     "rakhigarhi"
+    ],
+    "facts": {
+     "harappa": {
+      "en": "Harappa, on the Ravi, was the first site identified, in 1921. The great cities were built from about 2600 BCE.",
+      "hi": "रावी के किनारे हड़प्पा पहली पहचानी गई जगह थी, 1921 में। बड़े नगर लगभग 2600 ई.पू. से बने।"
+     },
+     "mohenjo-daro": {
+      "en": "Mohenjo-daro lies far down the Indus. It has the Great Bath, a brick tank in the citadel.",
+      "hi": "मोहनजोदड़ो सिंधु के काफ़ी नीचे है। वहाँ विशाल स्नानागार है, दुर्ग में ईंट का हौज़।"
+     },
+     "lothal": {
+      "en": "Lothal is on the Gujarat coast, far south east of the Indus, and had a dock for boats.",
+      "hi": "लोथल गुजरात के तट पर है, सिंधु से बहुत दक्षिण-पूर्व, और वहाँ नावों की गोदी थी।"
+     },
+     "dholavira": {
+      "en": "Dholavira is in Kutch, built of stone, with reservoirs that stored rain water.",
+      "hi": "धोलावीरा कच्छ में है, पत्थर से बना, और वहाँ बारिश का पानी रखने के हौज़ थे।"
+     },
+     "rakhigarhi": {
+      "en": "Rakhigarhi, in Haryana, is the largest site known, and it lies far east of the Indus.",
+      "hi": "हरियाणा में राखीगढ़ी सबसे बड़ी ज्ञात जगह है, और वह सिंधु से बहुत पूर्व में है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:harappa",
+     "expect": "read",
+     "say": {
+      "en": "Tap Harappa and read when it was identified.",
+      "hi": "हड़प्पा दबाओ और पढ़ो कि उसकी पहचान कब हुई।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Were the Harappan cities all on the Indus itself?",
+      "hi": "क्या हड़प्पाई नगर सब सिंधु पर ही थे?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, all along the Indus",
+       "hi": "हाँ, सब सिंधु के किनारे"
+      },
+      {
+       "id": "no",
+       "en": "No, some lay far from it",
+       "hi": "नहीं, कुछ उससे बहुत दूर थे"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "place:mohenjo-daro",
+     "expect": "read",
+     "say": {
+      "en": "Tap Mohenjo-daro, down the Indus.",
+      "hi": "सिंधु के नीचे मोहनजोदड़ो दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:lothal",
+     "expect": "read",
+     "say": {
+      "en": "Tap Lothal, on the Gujarat coast.",
+      "hi": "गुजरात के तट पर लोथल दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:rakhigarhi",
+     "expect": "read",
+     "say": {
+      "en": "And Rakhigarhi, far to the east.",
+      "hi": "और राखीगढ़ी, बहुत पूर्व में।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Harappan cities were not all on one river. They spread from the Indus and its tributaries east to Haryana and south to the Gujarat coast. Their story is long: farming villages stood in the north west by about 7000 BCE, towns grew from about 3300 BCE, the great cities were built from about 2600 BCE, and they faded after about 1900 BCE. The world only learned of them in 1921, when Harappa was identified.",
+      "hi": "हड़प्पाई नगर सब एक नदी पर नहीं थे। वे सिंधु और उसकी सहायक नदियों से पूर्व में हरियाणा तक और दक्षिण में गुजरात के तट तक फैले थे। कहानी लंबी है: लगभग 7000 ई.पू. तक उत्तर-पश्चिम में खेती के गाँव थे, लगभग 3300 ई.पू. से कस्बे बढ़े, लगभग 2600 ई.पू. से बड़े नगर बने, और लगभग 1900 ई.पू. के बाद वे ढल गए। दुनिया को इनका पता 1921 में चला, जब हड़प्पा की पहचान हुई।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where do the Harappan cities lie?",
+        "hi": "हड़प्पाई नगर कहाँ हैं?"
+       },
+       "options": [
+        {
+         "en": "From the Indus east to Haryana and south to the Gujarat coast",
+         "hi": "सिंधु से पूर्व में हरियाणा तक और दक्षिण में गुजरात के तट तक"
+        },
+        {
+         "en": "All in one line along the Ganga",
+         "hi": "सब गंगा के किनारे एक कतार में"
+        },
+        {
+         "en": "All in the far south",
+         "hi": "सब दक्षिण में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The sites spread far beyond the Indus.",
+        "hi": "सही। जगहें सिंधु से बहुत दूर तक फैली हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The Ganga plain has other sites, not these.",
+         "hi": "गंगा के मैदान में और जगहें हैं, ये नहीं।"
+        },
+        {
+         "en": "They are in the north west and west, not the far south.",
+         "hi": "वे उत्तर-पश्चिम और पश्चिम में हैं, दूर दक्षिण में नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "When were the great cities built?",
+        "hi": "बड़े नगर कब बने?"
+       },
+       "options": [
+        {
+         "en": "From about 7000 BCE",
+         "hi": "लगभग 7000 ई.पू. से"
+        },
+        {
+         "en": "From about 2600 BCE",
+         "hi": "लगभग 2600 ई.पू. से"
+        },
+        {
+         "en": "From about 1921 CE",
+         "hi": "लगभग 1921 ई. से"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The great cities are dated from about 2600 BCE.",
+        "hi": "सही। बड़े नगर लगभग 2600 ई.पू. से माने जाते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "7000 BCE is the age of the farming villages.",
+         "hi": "7000 ई.पू. खेती के गाँवों का समय है।"
+        },
+        "",
+        {
+         "en": "1921 is when Harappa was identified.",
+         "hi": "1921 में हड़प्पा की पहचान हुई।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is 1921 important in this story?",
+        "hi": "इस कहानी में 1921 क्यों ज़रूरी है?"
+       },
+       "options": [
+        {
+         "en": "The cities were first built",
+         "hi": "नगर पहली बार बने"
+        },
+        {
+         "en": "The cities were abandoned",
+         "hi": "नगर छोड़े गए"
+        },
+        {
+         "en": "Harappa was identified and the civilisation came to light",
+         "hi": "हड़प्पा की पहचान हुई और सभ्यता सामने आई"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. The ruins had been there all along; in 1921 they were recognised.",
+        "hi": "सही। खंडहर पहले से थे; 1921 में पहचाने गए।"
+       },
+       "wrong": [
+        {
+         "en": "The building was about 2600 BCE.",
+         "hi": "बनना लगभग 2600 ई.पू. में हुआ।"
+        },
+        {
+         "en": "They faded about 1900 BCE.",
+         "hi": "वे लगभग 1900 ई.पू. ढले।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every place again, then say which site is the furthest from the Indus and which had a dock.",
+      "hi": "हर जगह फिर दबाओ, फिर बताओ कि कौन-सी जगह सिंधु से सबसे दूर है और किसमें गोदी थी।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch06-when",
+   "topic": "6.2",
+   "template": "timeband",
+   "title": {
+    "en": "When the cities grew and faded",
+    "hi": "नगर कब बढ़े और कब ढले"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "from": -7100,
+    "to": 2000,
+    "events": [
+     {
+      "id": "villages",
+      "year": -7000,
+      "label": {
+       "en": "Farming villages",
+       "hi": "खेती के गाँव"
+      }
+     },
+     {
+      "id": "early",
+      "year": -3300,
+      "label": {
+       "en": "Early towns",
+       "hi": "शुरुआती कस्बे"
+      }
+     },
+     {
+      "id": "cities",
+      "year": -2600,
+      "label": {
+       "en": "The great cities",
+       "hi": "बड़े नगर"
+      }
+     },
+     {
+      "id": "decline",
+      "year": -1900,
+      "label": {
+       "en": "The cities fade",
+       "hi": "नगर ढलते हैं"
+      }
+     },
+     {
+      "id": "found",
+      "year": 1921,
+      "label": {
+       "en": "Harappa identified",
+       "hi": "हड़प्पा की पहचान"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:villages",
+     "expect": "placed:villages",
+     "say": {
+      "en": "Place the oldest event first: the farming villages.",
+      "hi": "सबसे पुरानी घटना पहले रखो: खेती के गाँव।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which came first, the great cities or the early towns?",
+      "hi": "पहले क्या आया, बड़े नगर या शुरुआती कस्बे?"
+     },
+     "options": [
+      {
+       "id": "early",
+       "en": "The early towns",
+       "hi": "शुरुआती कस्बे"
+      },
+      {
+       "id": "cities",
+       "en": "The great cities",
+       "hi": "बड़े नगर"
+      }
+     ],
+     "answer": "early"
+    },
+    {
+     "kind": "do",
+     "target": "slip:early",
+     "expect": "placed:early",
+     "say": {
+      "en": "Place the early towns on the band.",
+      "hi": "शुरुआती कस्बों को पट्टी पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:cities",
+     "expect": "placed:cities",
+     "say": {
+      "en": "Now the great cities. Read the year the plate gives.",
+      "hi": "अब बड़े नगर। पट्टी जो साल देती है, पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:decline",
+     "expect": "placed:decline",
+     "say": {
+      "en": "Place the fading of the cities.",
+      "hi": "नगरों के ढलने को रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:found",
+     "expect": "placed:found",
+     "say": {
+      "en": "And the year the world learned of Harappa.",
+      "hi": "और वह साल जब दुनिया को हड़प्पा का पता चला।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The story is long. Farming villages stood in the north west by about 7000 BCE. Towns grew from about 3300 BCE, and the great cities were built from about 2600 BCE. After about 1900 BCE the cities faded. The world only learned of them in 1921, when Harappa was identified: more than four thousand years after the cities were at their height.",
+      "hi": "कहानी लंबी है। लगभग 7000 ई.पू. तक उत्तर-पश्चिम में खेती के गाँव थे। लगभग 3300 ई.पू. से कस्बे बढ़े, और लगभग 2600 ई.पू. से बड़े नगर बने। लगभग 1900 ई.पू. के बाद नगर ढल गए। दुनिया को इनका पता 1921 में चला, जब हड़प्पा की पहचान हुई: नगरों के चरम के चार हज़ार साल से भी बाद।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "When were the great Harappan cities built?",
+        "hi": "बड़े हड़प्पाई नगर कब बने?"
+       },
+       "options": [
+        {
+         "en": "From about 2600 BCE",
+         "hi": "लगभग 2600 ई.पू. से"
+        },
+        {
+         "en": "From about 7000 BCE",
+         "hi": "लगभग 7000 ई.पू. से"
+        },
+        {
+         "en": "From about 1921 CE",
+         "hi": "लगभग 1921 ई. से"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The great cities are dated from about 2600 BCE.",
+        "hi": "सही। बड़े नगर लगभग 2600 ई.पू. से माने जाते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "7000 BCE is the age of the farming villages.",
+         "hi": "7000 ई.पू. खेती के गाँवों का समय है।"
+        },
+        {
+         "en": "1921 is when Harappa was identified, not built.",
+         "hi": "1921 में हड़प्पा की पहचान हुई, वह बना नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What happened to the cities after about 1900 BCE?",
+        "hi": "लगभग 1900 ई.पू. के बाद नगरों का क्या हुआ?"
+       },
+       "options": [
+        {
+         "en": "They grew larger",
+         "hi": "वे और बड़े हो गए"
+        },
+        {
+         "en": "They faded",
+         "hi": "वे ढल गए"
+        },
+        {
+         "en": "They were never lived in",
+         "hi": "वहाँ कभी लोग रहे ही नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The cities faded, though people did not vanish.",
+        "hi": "सही। नगर ढल गए, पर लोग ख़त्म नहीं हुए।"
+       },
+       "wrong": [
+        {
+         "en": "After that date the cities were no longer kept up.",
+         "hi": "उसके बाद नगर सँभाले नहीं गए।"
+        },
+        "",
+        {
+         "en": "People lived in them for many centuries.",
+         "hi": "सदियों तक वहाँ लोग रहे।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is 1921 important in this story?",
+        "hi": "इस कहानी में 1921 क्यों ज़रूरी है?"
+       },
+       "options": [
+        {
+         "en": "The cities were first built",
+         "hi": "नगर पहली बार बने"
+        },
+        {
+         "en": "The cities were abandoned",
+         "hi": "नगर छोड़े गए"
+        },
+        {
+         "en": "Harappa was identified and the civilisation came to light",
+         "hi": "हड़प्पा की पहचान हुई और सभ्यता सामने आई"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. The ruins had been there all along; in 1921 they were recognised.",
+        "hi": "सही। खंडहर पहले से थे; 1921 में पहचाने गए।"
+       },
+       "wrong": [
+        {
+         "en": "The building was about 2600 BCE.",
+         "hi": "बनना लगभग 2600 ई.पू. में हुआ।"
+        },
+        {
+         "en": "They faded about 1900 BCE.",
+         "hi": "वे लगभग 1900 ई.पू. ढले।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Place every slip and read the plate: which gap is longer, from the cities to their fading, or from their fading to 1921?",
+      "hi": "सारी परचियाँ रखो और पट्टी पढ़ो: कौन-सा अंतर लंबा है, नगरों से उनके ढलने तक, या ढलने से 1921 तक?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch06-evidence",
+   "topic": "6.3",
+   "template": "mapboard",
+   "title": {
+    "en": "The trench grid: what was found where",
+    "hi": "खाई का जाल: कहाँ क्या मिला"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "grid",
+    "title": {
+     "en": "A Harappan mound, dug in squares",
+     "hi": "हड़प्पाई टीला, खानों में खोदा"
+    },
+    "cells": [
+     {
+      "at": "A1",
+      "name": {
+       "en": "a lane of baked brick",
+       "hi": "पकी ईंट की गली"
+      }
+     },
+     {
+      "at": "B2",
+      "name": {
+       "en": "a covered drain",
+       "hi": "ढकी नाली"
+      }
+     },
+     {
+      "at": "C3",
+      "name": {
+       "en": "a seal with signs on it",
+       "hi": "चिह्नों वाली मुहर"
+      }
+     },
+     {
+      "at": "D2",
+      "name": {
+       "en": "a set of stone weights",
+       "hi": "पत्थर के बाटों का सेट"
+      }
+     },
+     {
+      "at": "B4",
+      "name": {
+       "en": "a house with a brick floor",
+       "hi": "ईंट के फ़र्श वाला घर"
+      }
+     },
+     {
+      "at": "C1",
+      "name": {
+       "en": "beads of carnelian",
+       "hi": "कार्नेलियन की मनियाँ"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "cell:B2",
+     "expect": "read",
+     "say": {
+      "en": "Tap the square B2 and read what was found in it.",
+      "hi": "खान B2 दबाओ और पढ़ो कि उसमें क्या मिला।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A seal and a set of weights in the same mound: what are they both for?",
+      "hi": "एक ही टीले में मुहर और बाट: दोनों किस काम के हैं?"
+     },
+     "options": [
+      {
+       "id": "prayer",
+       "en": "Praying",
+       "hi": "पूजा करना"
+      },
+      {
+       "id": "goods",
+       "en": "Marking and weighing goods",
+       "hi": "माल पर निशान लगाना और तौलना"
+      }
+     ],
+     "answer": "goods"
+    },
+    {
+     "kind": "do",
+     "target": "cell:C3",
+     "expect": "read",
+     "say": {
+      "en": "Tap C3, the seal.",
+      "hi": "C3 दबाओ, मुहर वाला खान।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:D2",
+     "expect": "read",
+     "say": {
+      "en": "Tap D2, the weights.",
+      "hi": "D2 दबाओ, बाट वाला खान।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:B4",
+     "expect": "read",
+     "say": {
+      "en": "Tap B4, the house.",
+      "hi": "B4 दबाओ, घर वाला खान।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:A1",
+     "expect": "read",
+     "say": {
+      "en": "And A1, the lane.",
+      "hi": "और A1, गली वाला खान।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A dig is recorded square by square, so every find keeps the place it came from. In one mound here are a brick lane, a covered drain, a house with a brick floor, a seal, a set of stone weights and carnelian beads. The lane and the drain speak of town planning. The seal and the weights speak of goods marked and measured, which means trade. The beads speak of craft. That is how a mound becomes a story about daily life.",
+      "hi": "खुदाई खाने-दर-खाने दर्ज होती है, ताकि हर चीज़ अपनी जगह के साथ रहे। एक ही टीले में ईंट की गली, ढकी नाली, ईंट के फ़र्श वाला घर, मुहर, पत्थर के बाट और कार्नेलियन की मनियाँ हैं। गली और नाली नगर-नियोजन बताते हैं। मुहर और बाट माल पर निशान और तौल बताते हैं, यानी व्यापार। मनियाँ कारीगरी बताती हैं। इस तरह टीला रोज़ के जीवन की कहानी बन जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which find speaks most directly of trade?",
+        "hi": "कौन-सी चीज़ व्यापार की सबसे सीधी बात कहती है?"
+       },
+       "options": [
+        {
+         "en": "A set of stone weights",
+         "hi": "पत्थर के बाटों का सेट"
+        },
+        {
+         "en": "A house with a brick floor",
+         "hi": "ईंट के फ़र्श वाला घर"
+        },
+        {
+         "en": "A covered drain",
+         "hi": "ढकी नाली"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. Standard weights exist to weigh goods for exchange.",
+        "hi": "सही। एक नाप के बाट माल तौलने के लिए होते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A floor tells us about building, not exchange.",
+         "hi": "फ़र्श बनावट बताता है, लेन-देन नहीं।"
+        },
+        {
+         "en": "A drain tells us about planning and health.",
+         "hi": "नाली नियोजन और सफ़ाई बताती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is a find recorded with its square?",
+        "hi": "किसी चीज़ को उसके खान के साथ क्यों दर्ज किया जाता है?"
+       },
+       "options": [
+        {
+         "en": "So the square can be filled in",
+         "hi": "ताकि खान भरा जा सके"
+        },
+        {
+         "en": "So we know where it lay and what it lay beside",
+         "hi": "ताकि पता रहे वह कहाँ पड़ी थी और किसके पास"
+        },
+        {
+         "en": "So it can be sold",
+         "hi": "ताकि उसे बेचा जा सके"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Position is part of the evidence.",
+        "hi": "सही। जगह भी सबूत का हिस्सा है।"
+       },
+       "wrong": [
+        {
+         "en": "Filling a square is the end of a dig, not the reason.",
+         "hi": "खान भरना खुदाई का अंत है, वजह नहीं।"
+        },
+        "",
+        {
+         "en": "Finds go to a museum or a store, not a sale.",
+         "hi": "मिली चीज़ें संग्रहालय या भंडार में जाती हैं, बिक्री में नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The lane and the drain together tell us what?",
+        "hi": "गली और नाली मिलकर क्या बताती हैं?"
+       },
+       "options": [
+        {
+         "en": "The town had no houses",
+         "hi": "नगर में घर नहीं थे"
+        },
+        {
+         "en": "The town was a village",
+         "hi": "वह नगर नहीं, गाँव था"
+        },
+        {
+         "en": "The town was laid out and kept clean",
+         "hi": "नगर बसाया हुआ और साफ़ रखा जाता था"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. A planned lane with a drain under it is town building.",
+        "hi": "सही। नीचे नाली वाली बनी गली नगर-निर्माण है।"
+       },
+       "wrong": [
+        {
+         "en": "There are houses with brick floors in the same mound.",
+         "hi": "उसी टीले में ईंट के फ़र्श वाले घर हैं।"
+        },
+        {
+         "en": "A village does not lay out lanes and drains like this.",
+         "hi": "गाँव ऐसी गलियाँ और नालियाँ नहीं बनाता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every square, then say which three finds you would put in a display about trade.",
+      "hi": "हर खान दबाओ, फिर बताओ कि व्यापार पर प्रदर्शनी के लिए कौन-सी तीन चीज़ें रखोगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch06-detective",
+   "topic": "6.4",
+   "template": "sortbins",
+   "title": {
+    "en": "Evidence or interpretation?",
+    "hi": "सबूत या अनुमान?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "found",
+      "label": {
+       "en": "Found in soil",
+       "hi": "ज़मीन से मिली"
+      }
+     },
+     {
+      "id": "idea",
+      "label": {
+       "en": "What it means",
+       "hi": "विचार करो"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "seal",
+      "text": {
+       "en": "unread seal",
+       "hi": "अनपढ़ी मुहर"
+      },
+      "bin": "found"
+     },
+     {
+      "id": "priest",
+      "text": {
+       "en": "priests ruled",
+       "hi": "पुजारी राज करते"
+      },
+      "bin": "idea"
+     },
+     {
+      "id": "weights",
+      "text": {
+       "en": "weights in a set",
+       "hi": "तय नाप के बाट"
+      },
+      "bin": "found"
+     },
+     {
+      "id": "trade",
+      "text": {
+       "en": "one ruler trade",
+       "hi": "एक राजा व्यापार"
+      },
+      "bin": "idea"
+     },
+     {
+      "id": "drain",
+      "text": {
+       "en": "brick drain",
+       "hi": "ईंट की नाली"
+      },
+      "bin": "found"
+     },
+     {
+      "id": "council",
+      "text": {
+       "en": "council planned",
+       "hi": "सभा ने बसाया"
+      },
+      "bin": "idea"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:seal",
+     "then": "bin:found",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is the seal. Sort it.",
+      "hi": "सबसे ऊपर की परची मुहर है। उसे छाँटो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Take the sentence that the city was ruled by priests: is that something found or something thought?",
+      "hi": "वाक्य 'नगर पर पुजारी राज करते थे' मिली चीज़ है या सोची बात?"
+     },
+     "options": [
+      {
+       "id": "idea",
+       "en": "An idea about it",
+       "hi": "इस पर एक विचार"
+      },
+      {
+       "id": "found",
+       "en": "Something found",
+       "hi": "मिली चीज़"
+      }
+     ],
+     "answer": "idea"
+    },
+    {
+     "kind": "do",
+     "target": "slip:priest",
+     "then": "bin:idea",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort that sentence.",
+      "hi": "उस वाक्य को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:weights",
+     "then": "bin:found",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the weights.",
+      "hi": "बाटों को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:trade",
+     "then": "bin:idea",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the sentence about who controlled trade.",
+      "hi": "व्यापार पर नियंत्रण वाले वाक्य को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:drain",
+     "then": "bin:found",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the drain.",
+      "hi": "नाली को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:council",
+     "then": "bin:idea",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the sentence about a council.",
+      "hi": "और सभा वाले वाक्य को।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "History is built from two different things. One is evidence: what was dug up, which anyone can go and measure. The other is interpretation: an idea about what the evidence means. Good historians keep the two apart, say which one they are giving, and change the interpretation when new evidence turns up. That is why the Harappans are still argued about.",
+      "hi": "इतिहास दो अलग चीज़ों से बनता है। एक सबूत: जो खोदकर मिला, जिसे कोई भी जाकर नाप सकता है। दूसरा अनुमान: सबूत का क्या मतलब है, इस पर विचार। अच्छे इतिहासकार दोनों को अलग रखते हैं, बताते हैं कि कौन-सी बात दे रहे हैं, और नया सबूत मिलने पर अनुमान बदल देते हैं। इसीलिए हड़प्पा पर बहस अब भी चलती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is evidence, not interpretation?",
+        "hi": "इनमें से कौन सबूत है, अनुमान नहीं?"
+       },
+       "options": [
+        {
+         "en": "A brick drain under a street",
+         "hi": "सड़क के नीचे ईंट की नाली"
+        },
+        {
+         "en": "The city was planned by a council",
+         "hi": "नगर एक सभा ने बसाया"
+        },
+        {
+         "en": "The ruler was a priest",
+         "hi": "राजा पुजारी था"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The drain can be seen and measured by anyone.",
+        "hi": "सही। नाली कोई भी देख और नाप सकता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Who planned it is not written anywhere we can read.",
+         "hi": "किसने बसाया, यह कहीं पढ़ने लायक लिखा नहीं है।"
+        },
+        {
+         "en": "That is one reading of the ruins, not a find.",
+         "hi": "वह खंडहरों का एक पाठ है, मिली चीज़ नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What should a historian do when new evidence disagrees with an old interpretation?",
+        "hi": "जब नया सबूत पुराने अनुमान से न मिले तो इतिहासकार को क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Ignore the new evidence",
+         "hi": "नए सबूत को अनदेखा करना"
+        },
+        {
+         "en": "Change the interpretation to fit the evidence",
+         "hi": "सबूत के हिसाब से अनुमान बदलना"
+        },
+        {
+         "en": "Keep both and stop asking",
+         "hi": "दोनों रखकर पूछना बंद करना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Evidence leads; interpretations follow it.",
+        "hi": "सही। सबूत आगे चलता है; अनुमान उसके पीछे।"
+       },
+       "wrong": [
+        {
+         "en": "Ignoring evidence is how a wrong story survives.",
+         "hi": "सबूत अनदेखा करने से ग़लत कहानी बची रहती है।"
+        },
+        "",
+        {
+         "en": "Keeping both without asking is not history.",
+         "hi": "बिना पूछे दोनों रखना इतिहास नहीं है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why can we not read Harappan writing?",
+        "hi": "हड़प्पा की लिपि हम क्यों नहीं पढ़ सकते?"
+       },
+       "options": [
+        {
+         "en": "The writing has worn away completely",
+         "hi": "लेखन पूरी तरह घिस गया"
+        },
+        {
+         "en": "They had no writing at all",
+         "hi": "उनके पास लेखन ही नहीं था"
+        },
+        {
+         "en": "The script is short and no one has found its key",
+         "hi": "लिपि छोटी है और उसकी कुंजी किसी को नहीं मिली"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. Seals are short, and there is no bilingual text to work from.",
+        "hi": "सही। मुहरें छोटी हैं, और दो भाषाओं वाला लेख नहीं मिला।"
+       },
+       "wrong": [
+        {
+         "en": "The signs survive; what is missing is the key.",
+         "hi": "चिह्न बचे हैं; कुंजी नहीं मिली।"
+        },
+        {
+         "en": "They did write: the seals carry signs.",
+         "hi": "वे लिखते थे: मुहरों पर चिह्न हैं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every slip again, then take one card from each bin and say how you would test the idea with a find.",
+      "hi": "सारी परचियाँ फिर छाँटो, फिर हर टोकरी से एक कार्ड लेकर बताओ कि उस विचार को किसी मिली चीज़ से कैसे जाँचोगे।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "6.2",
+   "use": "Opens the chapter",
+   "shows": "The ruins of Dholavira in Kutch at dawn: stone walls and steps of a planned city",
+   "view": "Wide, 16:9",
+   "right": "Real pale stone, desert light",
+   "avoid": "Tourists, signboards"
+  },
+  {
+   "n": 2,
+   "kind": "MAP",
+   "topic": "6.2",
+   "use": "Base for the Harappan map",
+   "shows": "Relief of north-west India and Pakistan with the Indus and its tributaries, no names or borders",
+   "view": "16:9",
+   "right": "Mountains, plains and rivers true to shape",
+   "avoid": "Modern borders and names"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "6.3",
+   "use": "Match card: a seal",
+   "shows": "A Harappan stone seal with a bull and signs, front and impression side, cut out",
+   "view": "Close-up, two views",
+   "right": "Square seal, clear impression",
+   "avoid": "Museum tags"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "6.3",
+   "use": "Match card: stone weights",
+   "shows": "A set of Harappan cube weights in graded sizes, cut out",
+   "view": "Three-quarter",
+   "right": "Cubes of matching proportions",
+   "avoid": "Labels"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "6.3",
+   "use": "Match card: beads",
+   "shows": "Strings of carnelian and agate beads, cut out",
+   "view": "Top view",
+   "right": "True red and banded colours",
+   "avoid": "Modern jewellery clasps"
+  },
+  {
+   "n": 6,
+   "kind": "3DM",
+   "topic": "6.3",
+   "use": "Turn a toy",
+   "shows": "A clay toy bullock cart from five fixed angles",
+   "view": "Same size and centre",
+   "right": "Spoked wheels, simple shape",
+   "avoid": "Colour not in the original clay"
+  },
+  {
+   "n": 7,
+   "kind": "SCN",
+   "topic": "6.3",
+   "use": "Shows the city layout",
+   "shows": "A model-style aerial view of a planned Harappan lane with brick houses and a drain",
+   "view": "High angle",
+   "right": "Straight lanes, brick, drains",
+   "avoid": "Cartoon style"
+  }
+ ]
+}

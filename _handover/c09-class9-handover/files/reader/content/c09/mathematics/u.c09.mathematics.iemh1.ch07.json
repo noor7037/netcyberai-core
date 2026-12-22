@@ -1,0 +1,6227 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh1.ch07",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh1",
+ "number": 7,
+ "title": {
+  "en": "The Mathematics of Maybe: Introduction to Probability",
+  "hi": "शायद की गणित: प्रायिकता का परिचय"
+ },
+ "big_idea": {
+  "en": "Probability puts a number between 0 and 1 on how likely something is. It can be measured from results or reasoned out by counting equally likely outcomes.",
+  "hi": "प्रायिकता किसी चीज़ के मुमकिन होने को 0 और 1 के बीच संख्या देती है। इसे नतीजों से नापा जा सकता है या बराबर मुमकिन नतीजे गिनकर निकाला जा सकता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Place an event on the 0 to 1 probability scale.",
+   "hi": "किसी घटना को 0 से 1 के प्रायिकता पैमाने पर रखो।"
+  },
+  {
+   "en": "Find experimental probability from trials and theoretical probability from counting.",
+   "hi": "कोशिशों से प्रायोगिक और गिनती से सैद्धांतिक प्रायिकता निकालो।"
+  },
+  {
+   "en": "Turn a table of counts into shares you can compare.",
+   "hi": "गिनती की तालिका को ऐसे हिस्सों में बदलो जिनकी तुलना हो सके।"
+  },
+  {
+   "en": "Write a sample space and pick out an event.",
+   "hi": "प्रतिदर्श समष्टि लिखो और घटना छाँटो।"
+  },
+  {
+   "en": "Use a tree diagram to lay out every path.",
+   "hi": "हर रास्ता दिखाने के लिए वृक्ष आरेख इस्तेमाल करो।"
+  }
+ ],
+ "minutes": 76,
+ "hook": {
+  "scene": {
+   "en": "You and a friend want to settle who pays for the snacks by tossing a coin. Your friend says heads, you say tails, and both of you feel the other has the better side.",
+   "hi": "तुम और तुम्हारा दोस्त सिक्का उछालकर तय करना चाहते हो कि स्नैक्स का पैसा कौन देगा। दोस्त चित कहता है, तुम पट, और दोनों को लगता है कि दूसरे का पलड़ा भारी है।"
+  },
+  "question": {
+   "en": "Is either side really better, and how would you prove it to a friend who does not believe you?",
+   "hi": "क्या सचमुच कोई पलड़ा भारी है, और जो दोस्त न माने उसे यह कैसे साबित करोगे?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Some things cannot be predicted",
+    "hi": "कुछ चीज़ें पहले से नहीं बताई जा सकतीं"
+   },
+   "short": {
+    "en": "Probability measures how likely an outcome is, on a scale from 0 to 1.",
+    "hi": "प्रायिकता बताती है कि कोई नतीजा कितना मुमकिन है, 0 से 1 के पैमाने पर।"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Tell a certain event, an impossible event and a chance event apart.",
+     "hi": "पक्की घटना, असंभव घटना और मुमकिन घटना में फ़र्क़ बताओ।"
+    },
+    {
+     "en": "Place an event on the 0 to 1 probability scale.",
+     "hi": "किसी घटना को 0 से 1 के प्रायिकता पैमाने पर रखो।"
+    },
+    {
+     "en": "Say why probability never goes below 0 or above 1.",
+     "hi": "बताओ कि प्रायिकता 0 से नीचे या 1 से ऊपर क्यों नहीं जाती।"
+    }
+   ],
+   "ncert": [
+    "7.1"
+   ],
+   "terms": [
+    {
+     "en": "probability",
+     "hi": "प्रायिकता",
+     "gloss": {
+      "en": "how likely an outcome is",
+      "hi": "नतीजा कितना मुमकिन है"
+     }
+    },
+    {
+     "en": "random",
+     "hi": "यादृच्छिक",
+     "gloss": {
+      "en": "no way to predict it",
+      "hi": "पहले से बता नहीं सकते"
+     }
+    },
+    {
+     "en": "certain",
+     "hi": "पक्का",
+     "gloss": {
+      "en": "it must happen",
+      "hi": "यह ज़रूर होगा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t01-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A bag holds 4 red and 6 blue balls. What is the total number of balls?",
+       "hi": "एक थैले में 4 लाल और 6 नीली गेंदें हैं। कुल कितनी गेंदें हैं?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 + 6 = 10 balls in all.",
+        "hi": "4 + 6 = 10 गेंदें कुल।"
+       },
+       {
+        "en": "9 drops one ball from the count.",
+        "hi": "9 में एक गेंद गिनती से छूट गई।"
+       },
+       {
+        "en": "24 multiplies the two counts.",
+        "hi": "24 दोनों गिनतियों को गुणा करता है।"
+       },
+       {
+        "en": "12 doubles the blue balls.",
+        "hi": "12 नीली गेंदों का दुगुना है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8: chance and data",
+      "hi": "कक्षा 8: संभावना और आँकड़े"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "You shake a sealed box with one marble inside and guess its colour without opening it. The marble is either red or blue and you cannot see it.",
+      "hi": "तुम एक बंद डिब्बा हिलाते हो जिसमें एक कंचा है और बिना खोले उसका रंग बताते हो। कंचा लाल या नीला है और तुम उसे देख नहीं सकते।"
+     },
+     "question": {
+      "en": "Is your guess a 0, a 1, or something in between, and can you ever be sure?",
+      "hi": "तुम्हारा अंदाज़ा 0 है, 1 है, या बीच में कुछ, और क्या तुम कभी पक्का हो सकते हो?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The scale from impossible to certain",
+      "hi": "असंभव से पक्के तक का पैमाना"
+     },
+     "plain": {
+      "en": "Probability puts a number on how likely an outcome is. An impossible outcome scores 0, a certain one scores 1, and everything in between is a fraction. A fair coin landing heads is 1/2: not certain, not impossible, exactly halfway.",
+      "hi": "प्रायिकता किसी नतीजे के मुमकिन होने को एक संख्या देती है। असंभव नतीजे का मान 0, पक्के का 1, और बीच का सब कुछ भिन्न। सिक्के का चित आना 1/2 है: न पक्का, न असंभव, ठीक बीच में।"
+     },
+     "body": [
+      {
+       "en": "A probability can never be negative, because an outcome cannot be less likely than impossible.",
+       "hi": "प्रायिकता कभी ऋणात्मक नहीं हो सकती, क्योंकि कोई नतीजा असंभव से कम मुमकिन नहीं हो सकता।"
+      },
+      {
+       "en": "A probability can never exceed 1, because nothing is more likely than certain.",
+       "hi": "प्रायिकता 1 से ज़्यादा नहीं हो सकती, क्योंकि पक्के से ज़्यादा मुमकिन कुछ नहीं।"
+      },
+      {
+       "en": "The probabilities of all the outcomes together add up to 1.",
+       "hi": "सारे नतीजों की प्रायिकताएँ मिलकर 1 होती हैं।"
+      }
+     ],
+     "board": {
+      "en": "0 = impossible, 1 = certain, 1/2 = even chance",
+      "hi": "0 = असंभव, 1 = पक्का, 1/2 = बराबर मौक़ा"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Where an event sits on the scale",
+      "hi": "घटना पैमाने पर कहाँ बैठती है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 465\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"339\" x2=\"24\" y2=\"348\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 344 L 24 349 L 28 344\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"350\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"365\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n4\" x=\"24\" y=\"369\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h4\" x=\"38\" y=\"369\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_0\" x=\"38\" y=\"389\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_1\" x=\"38\" y=\"408\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_2\" x=\"38\" y=\"427\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"453\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "Where an event sits on the scale",
+       "hi": "घटना पैमाने पर कहाँ बैठती है"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "Impossible is 0",
+       "hi": "असंभव 0 है"
+      },
+      "b0_0": {
+       "en": "Rolling a 7 on a normal die.",
+       "hi": "साधारण पासे पर 7 आना।"
+      },
+      "b0_1": {
+       "en": "It cannot happen at all.",
+       "hi": "यह हो ही नहीं सकता।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Even chance is 1/2",
+       "hi": "बराबर मौक़ा 1/2 है"
+      },
+      "b1_0": {
+       "en": "A fair coin landing heads.",
+       "hi": "सिक्के का चित आना।"
+      },
+      "b1_1": {
+       "en": "Two outcomes, both alike.",
+       "hi": "दो नतीजे, दोनों बराबर।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Certain is 1",
+       "hi": "पक्का 1 है"
+      },
+      "b2_0": {
+       "en": "Rolling a number below 7.",
+       "hi": "7 से छोटी संख्या आना।"
+      },
+      "b2_1": {
+       "en": "Every outcome gives it.",
+       "hi": "हर नतीजा यही देता है।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Everything else is between",
+       "hi": "बाकी सब बीच में"
+      },
+      "b3_0": {
+       "en": "A die showing an even number.",
+       "hi": "पासे पर सम संख्या आना।"
+      },
+      "b3_1": {
+       "en": "That is 3 of 6, so 1/2.",
+       "hi": "वह 6 में से 3, यानी 1/2।"
+      },
+      "n4": {
+       "en": "5",
+       "hi": "5"
+      },
+      "h4": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b4_0": {
+       "en": "probability: how likely an outcome is",
+       "hi": "प्रायिकता: नतीजा कितना मुमकिन है"
+      },
+      "b4_1": {
+       "en": "random: no way to predict it",
+       "hi": "यादृच्छिक: पहले से बता नहीं सकते"
+      },
+      "b4_2": {
+       "en": "certain: it must happen",
+       "hi": "पक्का: यह ज़रूर होगा"
+      },
+      "foot": {
+       "en": "The scale runs from impossible to certain.",
+       "hi": "पैमाना असंभव से पक्के तक चलता है।"
+      }
+     },
+     "caption": {
+      "en": "The scale runs from impossible to certain.",
+      "hi": "पैमाना असंभव से पक्के तक चलता है।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled Where an event sits on the scale, with these boxes: Impossible is 0; Even chance is 1/2; Certain is 1; Everything else is between.",
+      "hi": "एक क्रमवार चित्र, शीर्षक घटना पैमाने पर कहाँ बैठती है, इन डिब्बों के साथ: असंभव 0 है; बराबर मौक़ा 1/2 है; पक्का 1 है; बाकी सब बीच में।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-scale",
+     "before": {
+      "en": "Predict where each event belongs on the scale before you sort the cards.",
+      "hi": "कार्ड छाँटने से पहले अनुमान लगाओ कि हर घटना पैमाने पर कहाँ बैठेगी।"
+     },
+     "after": {
+      "en": "Impossible events sort to 0, certain ones to 1, and the rest sit between.",
+      "hi": "असंभव घटनाएँ 0 पर, पक्की 1 पर, और बाकी बीच में आती हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bag holds 3 red and 7 blue balls. What is the probability of drawing a red ball?",
+      "hi": "एक थैले में 3 लाल और 7 नीली गेंदें हैं। लाल गेंद निकलने की प्रायिकता क्या है?"
+     },
+     "steps": [
+      {
+       "en": "Count the balls: 3 + 7 = 10.",
+       "hi": "गेंदें गिनो: 3 + 7 = 10।"
+      },
+      {
+       "en": "Red balls are 3 of those 10.",
+       "hi": "उन 10 में लाल गेंदें 3 हैं।"
+      },
+      {
+       "en": "So the probability is 3/10.",
+       "hi": "इसलिए प्रायिकता 3/10 है।"
+      }
+     ],
+     "answer": {
+      "en": "3/10",
+      "hi": "3/10"
+     },
+     "faded": {
+      "problem": {
+       "en": "A fair die is rolled once. What is the probability of an even number?",
+       "hi": "एक साधारण पासा एक बार फेंका जाता है। सम संख्या आने की प्रायिकता क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Even faces are 2, 4 and 6.",
+        "hi": "सम फलक 2, 4 और 6 हैं।"
+       },
+       {
+        "en": "That is 3 of the 6 faces.",
+        "hi": "यह 6 फलकों में से 3 हैं।"
+       }
+      ],
+      "item": {
+       "id": "t01-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the probability of an even number?",
+        "hi": "सम संख्या आने की प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "3/3",
+         "hi": "3/3"
+        },
+        {
+         "en": "3/6",
+         "hi": "3/6"
+        },
+        {
+         "en": "1/6",
+         "hi": "1/6"
+        },
+        {
+         "en": "6/3",
+         "hi": "6/3"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "3/3 equals 1, which would mean a certain event.",
+         "hi": "3/3 यानी 1, जिसका मतलब पक्की घटना।"
+        },
+        {
+         "en": "3 even faces out of 6 gives 3/6.",
+         "hi": "6 में से 3 सम फलक, इसलिए 3/6।"
+        },
+        {
+         "en": "1/6 counts only one even face.",
+         "hi": "1/6 सिर्फ़ एक सम फलक गिनता है।"
+        },
+        {
+         "en": "6/3 is greater than 1, which no probability can be.",
+         "hi": "6/3, 1 से बड़ा है, जो कोई प्रायिकता नहीं हो सकती।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t01-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bag holds 5 green and 5 yellow balls. The probability of green is:",
+       "hi": "एक थैले में 5 हरी और 5 पीली गेंदें हैं। हरी की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/10",
+        "hi": "1/10"
+       },
+       {
+        "en": "10/10",
+        "hi": "10/10"
+       },
+       {
+        "en": "5/10",
+        "hi": "5/10"
+       },
+       {
+        "en": "10/5",
+        "hi": "10/5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "1/10 counts a single ball.",
+        "hi": "1/10 एक ही गेंद गिनता है।"
+       },
+       {
+        "en": "5/5 equals 1, which would be certain.",
+        "hi": "5/5 यानी 1, जो पक्का होता।"
+       },
+       {
+        "en": "5 green out of 10 gives 5/10, which equals 1/2.",
+        "hi": "10 में से 5 हरी, इसलिए 5/10, जो 1/2 है।"
+       },
+       {
+        "en": "10/5 is 2, and no probability exceeds 1.",
+        "hi": "10/5 यानी 2, और कोई प्रायिकता 1 से ऊपर नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The denominator counts every ball in the bag, not just the green ones.",
+      "hi": "हर में थैले की सारी गेंदें गिनी जाती हैं, सिर्फ़ हरी नहीं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "An event with probability 1/2 is bound to happen about half the time in a few tries.",
+      "hi": "जिस घटना की प्रायिकता 1/2 है, वह कुछ ही बार में लगभग आधी बार ज़रूर होगी।"
+     },
+     "right": {
+      "en": "1/2 describes the long run, not a promise about a handful of tries.",
+      "hi": "1/2 लंबी बारी के बारे में बताता है, कुछ गिनी हुई कोशिशों का वादा नहीं।"
+     },
+     "why": {
+      "en": "Ten tosses can easily give seven heads; the 1/2 shows up as the tosses pile up, not in every ten.",
+      "hi": "दस उछालों में सात चित आसानी से आ सकते हैं; 1/2 उछाल बढ़ने पर दिखता है, हर दस में नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Probability runs from 0, impossible, to 1, certain.",
+       "hi": "प्रायिकता 0 यानी असंभव से 1 यानी पक्के तक चलती है।"
+      },
+      {
+       "en": "All the outcomes together add up to 1.",
+       "hi": "सारे नतीजे मिलकर 1 होते हैं।"
+      },
+      {
+       "en": "A probability is never negative and never above 1.",
+       "hi": "प्रायिकता न ऋणात्मक होती है न 1 से ऊपर।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Your guess is 1/2, not 0 and not 1, because two colours are equally likely and you cannot see inside. You can never be certain, and that is exactly what 1/2 means.",
+      "hi": "तुम्हारा अंदाज़ा 1/2 है, न 0 न 1, क्योंकि दोनों रंग बराबर मुमकिन हैं और तुम अंदर देख नहीं सकते। तुम कभी पक्का नहीं हो सकते, और 1/2 का यही मतलब है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which probability describes a certain event?",
+       "hi": "कौन-सी प्रायिकता पक्की घटना बताती है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 is above 1, so it is not a probability.",
+        "hi": "3, 1 से ऊपर है, इसलिए यह प्रायिकता नहीं।"
+       },
+       {
+        "en": "0 marks an impossible event.",
+        "hi": "0 असंभव घटना का चिह्न है।"
+       },
+       {
+        "en": "2 is above 1, so it is not a probability.",
+        "hi": "2, 1 से ऊपर है, इसलिए यह प्रायिकता नहीं।"
+       },
+       {
+        "en": "A certain event has probability 1.",
+        "hi": "पक्की घटना की प्रायिकता 1 होती है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which probability describes an impossible event?",
+       "hi": "कौन-सी प्रायिकता असंभव घटना बताती है?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "An impossible event has probability 0.",
+        "hi": "असंभव घटना की प्रायिकता 0 होती है।"
+       },
+       {
+        "en": "1 marks a certain event.",
+        "hi": "1 पक्की घटना का चिह्न है।"
+       },
+       {
+        "en": "2 is above 1, so it is not a probability.",
+        "hi": "2, 1 से ऊपर है, इसलिए यह प्रायिकता नहीं।"
+       },
+       {
+        "en": "5 is above 1, so it is not a probability.",
+        "hi": "5, 1 से ऊपर है, इसलिए यह प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bag holds 2 red and 8 blue balls. The probability of red is:",
+       "hi": "एक थैले में 2 लाल और 8 नीली गेंदें हैं। लाल की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       },
+       {
+        "en": "2/10",
+        "hi": "2/10"
+       },
+       {
+        "en": "8/10",
+        "hi": "8/10"
+       },
+       {
+        "en": "10/2",
+        "hi": "10/2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2/8 divides by the blue count, not the total.",
+        "hi": "2/8 नीली गिनती से भाग देता है, कुल से नहीं।"
+       },
+       {
+        "en": "2 red out of 10 gives 2/10.",
+        "hi": "10 में से 2 लाल, इसलिए 2/10।"
+       },
+       {
+        "en": "8/10 is the probability of blue.",
+        "hi": "8/10 नीली की प्रायिकता है।"
+       },
+       {
+        "en": "10/2 is 5, and no probability exceeds 1.",
+        "hi": "10/2 यानी 5, और कोई प्रायिकता 1 से ऊपर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A fair coin is tossed 10 times and lands heads 7 times. The probability of heads from this data is:",
+       "hi": "एक सिक्का 10 बार उछाला गया और 7 बार चित आया। इस डेटा से चित की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "6/10",
+        "hi": "6/10"
+       },
+       {
+        "en": "3/10",
+        "hi": "3/10"
+       },
+       {
+        "en": "7/10",
+        "hi": "7/10"
+       },
+       {
+        "en": "10/7",
+        "hi": "10/7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "7/3 is above 1, so it is not a probability.",
+        "hi": "7/3, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "3/10 is the share of tails.",
+        "hi": "3/10 पट का हिस्सा है।"
+       },
+       {
+        "en": "7 heads out of 10 tosses gives 7/10.",
+        "hi": "10 उछालों में 7 चित, इसलिए 7/10।"
+       },
+       {
+        "en": "10/7 is above 1, so it is not a probability.",
+        "hi": "10/7, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The probabilities of all possible outcomes of an experiment add up to:",
+       "hi": "किसी प्रयोग के सारे मुमकिन नतीजों की प्रायिकताएँ मिलकर कितनी होती हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 is not a possible total.",
+        "hi": "4 मुमकिन जोड़ नहीं है।"
+       },
+       {
+        "en": "0 would mean nothing can happen.",
+        "hi": "0 का मतलब कुछ भी न हो सके।"
+       },
+       {
+        "en": "2 would double-count the certainty.",
+        "hi": "2 पक्केपन को दुगुना गिनता है।"
+       },
+       {
+        "en": "The outcomes together cover everything, so they sum to 1.",
+        "hi": "सारे नतीजे मिलकर सब कुछ ढक देते हैं, इसलिए जोड़ 1 होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A die is rolled. The probability of getting a number greater than 4 is:",
+       "hi": "एक पासा फेंका जाता है। 4 से बड़ी संख्या आने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "2/6",
+        "hi": "2/6"
+       },
+       {
+        "en": "4/6",
+        "hi": "4/6"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "6/2",
+        "hi": "6/2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only 5 and 6 are greater than 4, so 2 of 6.",
+        "hi": "सिर्फ़ 5 और 6, 4 से बड़े हैं, इसलिए 6 में से 2।"
+       },
+       {
+        "en": "4/6 counts 1, 2, 3 and 4, which are not greater than 4.",
+        "hi": "4/6 में 1, 2, 3, 4 गिने गए, जो 4 से बड़े नहीं।"
+       },
+       {
+        "en": "2/4 uses the wrong denominator.",
+        "hi": "2/4 ग़लत हर लेता है।"
+       },
+       {
+        "en": "6/2 is 3, and no probability exceeds 1.",
+        "hi": "6/2 यानी 3, और कोई प्रायिकता 1 से ऊपर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A bag holds only red balls. The probability of drawing a blue ball is:",
+       "hi": "एक थैले में सिर्फ़ लाल गेंदें हैं। नीली गेंद निकलने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1 would mean a blue ball is certain.",
+        "hi": "1 का मतलब नीली गेंद पक्की।"
+       },
+       {
+        "en": "There are no blue balls, so the event is impossible and its probability is 0.",
+        "hi": "कोई नीली गेंद नहीं है, इसलिए घटना असंभव है और प्रायिकता 0।"
+       },
+       {
+        "en": "2 is above 1, so it is not a probability.",
+        "hi": "2, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "5 is above 1, so it is not a probability.",
+        "hi": "5, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A probability of 1/2 means an outcome is:",
+       "hi": "1/2 की प्रायिकता का मतलब है कि नतीजा है:"
+      },
+      "options": [
+       {
+        "en": "beyond doubt",
+        "hi": "पूरा यकीन है"
+       },
+       {
+        "en": "impossible",
+        "hi": "असंभव ही है"
+       },
+       {
+        "en": "even chance",
+        "hi": "बराबर मौका है"
+       },
+       {
+        "en": "very likely",
+        "hi": "बहुत मुमकिन है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Certain is 1.",
+        "hi": "पक्का 1 है।"
+       },
+       {
+        "en": "Impossible is 0.",
+        "hi": "असंभव 0 है।"
+       },
+       {
+        "en": "1/2 sits exactly halfway between impossible and certain.",
+        "hi": "1/2 असंभव और पक्के के ठीक बीच है।"
+       },
+       {
+        "en": "Very likely sits above 1/2, nearer 1.",
+        "hi": "बहुत मुमकिन 1/2 से ऊपर, 1 के नज़दीक होता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Counting what actually happened",
+    "hi": "जो सचमुच हुआ उसे गिनना"
+   },
+   "short": {
+    "en": "Experimental probability is the number of times it happened divided by the number of tries.",
+    "hi": "प्रायोगिक प्रायिकता वह है जितनी बार हुआ बटा जितनी बार कोशिश की।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Find an experimental probability from a tally.",
+     "hi": "गिनती से प्रायोगिक प्रायिकता निकालो।"
+    },
+    {
+     "en": "Explain why more tries usually give a steadier answer.",
+     "hi": "बताओ कि ज़्यादा कोशिशों से जवाब ज़्यादा स्थिर क्यों होता है।"
+    },
+    {
+     "en": "Say why an experimental probability is not a guarantee.",
+     "hi": "बताओ कि प्रायोगिक प्रायिकता कोई गारंटी क्यों नहीं।"
+    }
+   ],
+   "ncert": [
+    "7.2"
+   ],
+   "terms": [
+    {
+     "en": "trial",
+     "hi": "कोशिश",
+     "gloss": {
+      "en": "one go at the experiment",
+      "hi": "प्रयोग की एक बारी"
+     }
+    },
+    {
+     "en": "frequency",
+     "hi": "बारंबारता",
+     "gloss": {
+      "en": "how many times it happened",
+      "hi": "कितनी बार हुआ"
+     }
+    },
+    {
+     "en": "experimental",
+     "hi": "प्रायोगिक",
+     "gloss": {
+      "en": "worked out from results",
+      "hi": "नतीजों से निकाला गया"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t02-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A die is rolled 20 times and 3 comes up 5 times. The frequency of 3 is:",
+       "hi": "एक पासा 20 बार फेंका गया और 3 पाँच बार आया। 3 की बारंबारता है:"
+      },
+      "options": [
+       {
+        "en": "25 times",
+        "hi": "25 बार"
+       },
+       {
+        "en": "4 times",
+        "hi": "4 बार"
+       },
+       {
+        "en": "15 times",
+        "hi": "15 बार"
+       },
+       {
+        "en": "5 times",
+        "hi": "5 बार"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "25 adds the rolls and the threes.",
+        "hi": "25 फेंकों और तीनों को जोड़ देता है।"
+       },
+       {
+        "en": "4 comes from 20 divided by 5, which is an average, not a count.",
+        "hi": "4, 20 को 5 से भाग देने से आया, वह औसत है, गिनती नहीं।"
+       },
+       {
+        "en": "15 is the number of rolls that were not 3.",
+        "hi": "15 उन फेंकों की संख्या है जो 3 नहीं थे।"
+       },
+       {
+        "en": "Frequency counts how many times it happened, which is 5.",
+        "hi": "बारंबारता बताती है कि कितनी बार हुआ, यानी 5।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Last topic: the probability scale",
+      "hi": "पिछला टॉपिक: प्रायिकता का पैमाना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A factory tests 200 bulbs and finds 6 that do not light. The manager wants to know what share of a big order will fail.",
+      "hi": "एक कारख़ाना 200 बल्ब जाँचता है और 6 जलते नहीं मिलते। मालिक जानना चाहता है कि बड़े ऑर्डर का कितना हिस्सा ख़राब होगा।"
+     },
+     "question": {
+      "en": "What number would you give the manager, and how much should she trust it?",
+      "hi": "तुम मालिक को कौन-सी संख्या दोगे, और उसे कितना भरोसा करना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Probability from results, not from theory",
+      "hi": "प्रायिकता नतीजों से, सिद्धांत से नहीं"
+     },
+     "plain": {
+      "en": "Experimental probability uses what actually happened: the number of successes divided by the number of trials. Six bad bulbs out of 200 gives 6/200 = 0.03. It is a measurement, so it wobbles: test another 200 and you may get 5 or 9.",
+      "hi": "प्रायोगिक प्रायिकता वही लेती है जो सचमुच हुआ: सफलताओं की संख्या बटा कुल कोशिशें। 200 में 6 ख़राब बल्ब से 6/200 = 0.03 मिलता है। यह एक माप है, इसलिए डगमगाता है: दूसरे 200 जाँचो तो 5 या 9 मिल सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "Experimental probability = successes ÷ trials.",
+       "hi": "प्रायोगिक प्रायिकता = सफलताएँ ÷ कोशिशें।"
+      },
+      {
+       "en": "More trials usually bring the answer closer to the theoretical value.",
+       "hi": "ज़्यादा कोशिशें जवाब को सैद्धांतिक मान के और पास लाती हैं।"
+      },
+      {
+       "en": "It is never a promise about the next single trial.",
+       "hi": "यह अगली एक कोशिश के बारे में कभी वादा नहीं है।"
+      }
+     ],
+     "board": {
+      "en": "experimental P = successes ÷ trials",
+      "hi": "प्रायोगिक P = सफलताएँ ÷ कोशिशें"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a tally to a probability",
+      "hi": "गिनती से प्रायिकता तक"
+     },
+     "svg": "<svg viewBox=\"0 0 360 465\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"339\" x2=\"24\" y2=\"348\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 344 L 24 349 L 28 344\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"350\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"365\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n4\" x=\"24\" y=\"369\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h4\" x=\"38\" y=\"369\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_0\" x=\"38\" y=\"389\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_1\" x=\"38\" y=\"408\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_2\" x=\"38\" y=\"427\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"453\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "From a tally to a probability",
+       "hi": "गिनती से प्रायिकता तक"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "Run the trials",
+       "hi": "कोशिशें करो"
+      },
+      "b0_0": {
+       "en": "Roll the die 20 times.",
+       "hi": "पासा 20 बार फेंको।"
+      },
+      "b0_1": {
+       "en": "Write down every result.",
+       "hi": "हर नतीजा लिखो।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Count the success",
+       "hi": "सफलता गिनो"
+      },
+      "b1_0": {
+       "en": "3 came up 5 times.",
+       "hi": "3 पाँच बार आया।"
+      },
+      "b1_1": {
+       "en": "That 5 is the frequency.",
+       "hi": "वही 5 बारंबारता है।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Divide by the trials",
+       "hi": "कोशिशों से भाग दो"
+      },
+      "b2_0": {
+       "en": "5 ÷ 20 = 0.25.",
+       "hi": "5 ÷ 20 = 0.25।"
+      },
+      "b2_1": {
+       "en": "That is the experimental value.",
+       "hi": "यही प्रायोगिक मान है।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Compare with theory",
+       "hi": "सिद्धांत से तुलना करो"
+      },
+      "b3_0": {
+       "en": "Theory says 1/6, about 0.17.",
+       "hi": "सिद्धांत 1/6 कहता है, लगभग 0.17।"
+      },
+      "b3_1": {
+       "en": "20 rolls is too few to agree closely.",
+       "hi": "20 फेंक इतने कम हैं कि मेल खा जाएँ।"
+      },
+      "n4": {
+       "en": "5",
+       "hi": "5"
+      },
+      "h4": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b4_0": {
+       "en": "trial: one go at the experiment",
+       "hi": "कोशिश: प्रयोग की एक बारी"
+      },
+      "b4_1": {
+       "en": "frequency: how many times it happened",
+       "hi": "बारंबारता: कितनी बार हुआ"
+      },
+      "b4_2": {
+       "en": "experimental: worked out from results",
+       "hi": "प्रायोगिक: नतीजों से निकाला गया"
+      },
+      "foot": {
+       "en": "Few trials wobble; many settle down.",
+       "hi": "कम कोशिशें डगमगाती हैं; ज़्यादा स्थिर।"
+      }
+     },
+     "caption": {
+      "en": "Few trials wobble; many settle down.",
+      "hi": "कम कोशिशें डगमगाती हैं; ज़्यादा स्थिर।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled From a tally to a probability, with these boxes: Run the trials; Count the success; Divide by the trials; Compare with theory.",
+      "hi": "एक क्रमवार चित्र, शीर्षक गिनती से प्रायिकता तक, इन डिब्बों के साथ: कोशिशें करो; सफलता गिनो; कोशिशों से भाग दो; सिद्धांत से तुलना करो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-coin",
+     "before": {
+      "en": "Predict how close 20 tosses will come to 1/2 before you run them.",
+      "hi": "चलाने से पहले अनुमान लगाओ कि 20 उछाल 1/2 के कितने पास आएँगे।"
+     },
+     "after": {
+      "en": "Small counts scatter widely; the value settles as the tosses pile up.",
+      "hi": "छोटी गिनती बहुत बिखरती है; उछाल बढ़ने पर मान स्थिर होता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A die is rolled 50 times and 6 comes up 9 times. Find the experimental probability of a 6.",
+      "hi": "एक पासा 50 बार फेंका गया और 6 नौ बार आया। 6 की प्रायोगिक प्रायिकता निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Successes = 9, trials = 50.",
+       "hi": "सफलताएँ = 9, कोशिशें = 50।"
+      },
+      {
+       "en": "Divide: 9 ÷ 50.",
+       "hi": "भाग दो: 9 ÷ 50।"
+      },
+      {
+       "en": "That gives 0.18.",
+       "hi": "इससे 0.18 मिलता है।"
+      }
+     ],
+     "answer": {
+      "en": "0.18",
+      "hi": "0.18"
+     },
+     "faded": {
+      "problem": {
+       "en": "A coin is tossed 40 times and lands heads 24 times. Find the experimental probability of heads.",
+       "hi": "एक सिक्का 40 बार उछाला गया और 24 बार चित आया। चित की प्रायोगिक प्रायिकता निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Successes are the heads.",
+        "hi": "सफलताएँ चित हैं।"
+       },
+       {
+        "en": "Divide by the number of tosses.",
+        "hi": "उछालों की संख्या से भाग दो।"
+       }
+      ],
+      "item": {
+       "id": "t02-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A coin is tossed 40 times and lands heads 24 times. What is the experimental probability of heads?",
+        "hi": "एक सिक्का 40 बार उछाला गया और 24 बार चित आया। चित की प्रायोगिक प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "0.60",
+         "hi": "0.60"
+        },
+        {
+         "en": "0.40",
+         "hi": "0.40"
+        },
+        {
+         "en": "1.60",
+         "hi": "1.60"
+        },
+        {
+         "en": "0.24",
+         "hi": "0.24"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "24 ÷ 40 = 0.60.",
+         "hi": "24 ÷ 40 = 0.60।"
+        },
+        {
+         "en": "0.40 is the share of tails.",
+         "hi": "0.40 पट का हिस्सा है।"
+        },
+        {
+         "en": "1.60 is above 1, so it is not a probability.",
+         "hi": "1.60, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+        },
+        {
+         "en": "0.24 divides by 100 instead of 40.",
+         "hi": "0.24, 40 की जगह 100 से भाग देता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t02-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A spinner is spun 25 times and lands on red 10 times. The experimental probability of red is:",
+       "hi": "एक स्पिनर 25 बार घुमाया गया और 10 बार लाल पर रुका। लाल की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.25",
+        "hi": "0.25"
+       },
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       },
+       {
+        "en": "2.50",
+        "hi": "2.50"
+       },
+       {
+        "en": "0.10",
+        "hi": "0.10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0.25 is 1 ÷ 4, which uses the wrong numbers.",
+        "hi": "0.25 यानी 1 ÷ 4, जो ग़लत संख्याएँ लेता है।"
+       },
+       {
+        "en": "10 ÷ 25 = 0.40.",
+        "hi": "10 ÷ 25 = 0.40।"
+       },
+       {
+        "en": "2.50 is above 1, so it is not a probability.",
+        "hi": "2.50, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.10 is 10 ÷ 100, not 10 ÷ 25.",
+        "hi": "0.10 यानी 10 ÷ 100, 10 ÷ 25 नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Divide the successes by the trials, not the other way round.",
+      "hi": "सफलताओं को कोशिशों से भाग दो, उलटा नहीं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Experimental probability gives the exact chance for the next try.",
+      "hi": "प्रायोगिक प्रायिकता अगली कोशिश का ठीक-ठीक मौक़ा बता देती है।"
+     },
+     "right": {
+      "en": "It estimates the long-run chance; the next single try can go either way.",
+      "hi": "यह लंबी बारी का अंदाज़ा देती है; अगली एक कोशिश किसी भी तरफ़ जा सकती है।"
+     },
+     "why": {
+      "en": "Nine sixes in fifty rolls does not mean the next roll cannot be a six, or must be one.",
+      "hi": "पचास में नौ छक्के का मतलब यह नहीं कि अगला छक्का नहीं आ सकता, या ज़रूर आएगा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Experimental probability = successes ÷ trials.",
+       "hi": "प्रायोगिक प्रायिकता = सफलताएँ ÷ कोशिशें।"
+      },
+      {
+       "en": "More trials usually give a steadier value.",
+       "hi": "ज़्यादा कोशिशें आमतौर पर ज़्यादा स्थिर मान देती हैं।"
+      },
+      {
+       "en": "It is a measurement, so it is never exact.",
+       "hi": "यह एक माप है, इसलिए कभी सटीक नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Six bad bulbs in 200 gives 6/200 = 0.03, about three in a hundred. The manager should treat it as an estimate, because a second batch of 200 could give two or five.",
+      "hi": "200 में 6 ख़राब बल्ब से 6/200 = 0.03, यानी सौ में लगभग तीन। मालिक को इसे अंदाज़ा मानना चाहिए, क्योंकि दूसरे 200 में दो या पाँच मिल सकते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A die is rolled 30 times and 4 comes up 6 times. The experimental probability of 4 is:",
+       "hi": "एक पासा 30 बार फेंका गया और 4 छह बार आया। 4 की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "5.00",
+        "hi": "5.00"
+       },
+       {
+        "en": "0.30",
+        "hi": "0.30"
+       },
+       {
+        "en": "0.20",
+        "hi": "0.20"
+       },
+       {
+        "en": "0.06",
+        "hi": "0.06"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5.00 is above 1, so it is not a probability.",
+        "hi": "5.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.30 is 9 ÷ 30, not 6 ÷ 30.",
+        "hi": "0.30 यानी 9 ÷ 30, 6 ÷ 30 नहीं।"
+       },
+       {
+        "en": "6 ÷ 30 = 0.20.",
+        "hi": "6 ÷ 30 = 0.20।"
+       },
+       {
+        "en": "0.06 is 6 ÷ 100, not 6 ÷ 30.",
+        "hi": "0.06 यानी 6 ÷ 100, 6 ÷ 30 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A coin lands heads 35 times in 50 tosses. The experimental probability of heads is:",
+       "hi": "एक सिक्का 50 उछालों में 35 बार चित आया। चित की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.50",
+        "hi": "0.50"
+       },
+       {
+        "en": "0.35",
+        "hi": "0.35"
+       },
+       {
+        "en": "1.40",
+        "hi": "1.40"
+       },
+       {
+        "en": "0.70",
+        "hi": "0.70"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.50 would need 25 heads, not 35.",
+        "hi": "0.50 के लिए 25 चित चाहिए, 35 नहीं।"
+       },
+       {
+        "en": "0.35 is 35 ÷ 100.",
+        "hi": "0.35 यानी 35 ÷ 100।"
+       },
+       {
+        "en": "1.40 is above 1, so it is not a probability.",
+        "hi": "1.40, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "35 ÷ 50 = 0.70.",
+        "hi": "35 ÷ 50 = 0.70।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which result would you trust more as an estimate of a coin's behaviour?",
+       "hi": "सिक्के के व्यवहार के अंदाज़े के तौर पर किस नतीजे पर ज़्यादा भरोसा करोगे?"
+      },
+      "options": [
+       {
+        "en": "heads in 500",
+        "hi": "500 बार चित"
+       },
+       {
+        "en": "heads in 15",
+        "hi": "15 बार चित"
+       },
+       {
+        "en": "heads in 10",
+        "hi": "10 बार चित"
+       },
+       {
+        "en": "heads in 150",
+        "hi": "150 बार चित"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "More trials give a steadier estimate, so 500 beats 50.",
+        "hi": "ज़्यादा कोशिशें ज़्यादा स्थिर अंदाज़ा देती हैं, इसलिए 500, 50 से बेहतर।"
+       },
+       {
+        "en": "5 trials is far too few to settle.",
+        "hi": "5 कोशिशें स्थिर होने के लिए बहुत कम हैं।"
+       },
+       {
+        "en": "10 trials is still very few.",
+        "hi": "10 कोशिशें भी बहुत कम हैं।"
+       },
+       {
+        "en": "50 is better than 10 but worse than 500.",
+        "hi": "50, 10 से बेहतर है पर 500 से ख़राब।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A bag has 5 red and 15 blue balls. The experimental probability of red from one draw is:",
+       "hi": "एक थैले में 5 लाल और 15 नीली गेंदें हैं। एक बार निकालने पर लाल की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.75",
+        "hi": "0.75"
+       },
+       {
+        "en": "0.25",
+        "hi": "0.25"
+       },
+       {
+        "en": "4.00",
+        "hi": "4.00"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0.75 is the share of blue.",
+        "hi": "0.75 नीली का हिस्सा है।"
+       },
+       {
+        "en": "5 out of 20 gives 5 ÷ 20 = 0.25.",
+        "hi": "20 में से 5, इसलिए 5 ÷ 20 = 0.25।"
+       },
+       {
+        "en": "4.00 is above 1, so it is not a probability.",
+        "hi": "4.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.05 divides by 100 instead of 20.",
+        "hi": "0.05, 20 की जगह 100 से भाग देता है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In 100 rolls a die shows 6 fifteen times. In another 100 rolls it shows 6 nineteen times. This shows that:",
+       "hi": "100 फेंकों में पासा 6 पंद्रह बार दिखाता है। दूसरे 100 में 6 उन्नीस बार। इससे पता चलता है कि:"
+      },
+      "options": [
+       {
+        "en": "six is impossible",
+        "hi": "छक्का असंभव है"
+       },
+       {
+        "en": "the dice unfair",
+        "hi": "पासे बेईमान हैं"
+       },
+       {
+        "en": "the results vary",
+        "hi": "नतीजे बदलते हैं"
+       },
+       {
+        "en": "the total is wrong",
+        "hi": "योग ग़लत निकला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Six appeared 34 times, so it is plainly possible.",
+        "hi": "6 कुल 34 बार आया, इसलिए वह साफ़ मुमकिन है।"
+       },
+       {
+        "en": "Variation alone does not show the die is unfair.",
+        "hi": "अकेला बदलाव पासे को अनुचित नहीं साबित करता।"
+       },
+       {
+        "en": "Two samples of the same experiment give different values; that is expected.",
+        "hi": "एक ही प्रयोग के दो नमूने अलग मान देते हैं; यह अपेक्षित है।"
+       },
+       {
+        "en": "Nothing here shows the total is wrong.",
+        "hi": "यहाँ कुछ भी कुल को ग़लत नहीं दिखाता।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A survey of 200 students finds 50 who walk to school. The experimental probability of walking is:",
+       "hi": "200 विद्यार्थियों के सर्वे में 50 पैदल आते हैं। पैदल आने की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       },
+       {
+        "en": "0.50",
+        "hi": "0.50"
+       },
+       {
+        "en": "4.00",
+        "hi": "4.00"
+       },
+       {
+        "en": "0.25",
+        "hi": "0.25"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.05 is 10 ÷ 200.",
+        "hi": "0.05 यानी 10 ÷ 200।"
+       },
+       {
+        "en": "0.50 would need 100 walkers.",
+        "hi": "0.50 के लिए 100 पैदल चाहिए।"
+       },
+       {
+        "en": "4.00 is above 1, so it is not a probability.",
+        "hi": "4.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "50 ÷ 200 = 0.25.",
+        "hi": "50 ÷ 200 = 0.25।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A trial in a probability experiment means:",
+       "hi": "प्रायिकता के प्रयोग में कोशिश का मतलब है:"
+      },
+      "options": [
+       {
+        "en": "in one go",
+        "hi": "एक बार में"
+       },
+       {
+        "en": "one result",
+        "hi": "एक नतीजा है"
+       },
+       {
+        "en": "one total",
+        "hi": "एक योग ही"
+       },
+       {
+        "en": "one share",
+        "hi": "एक हिस्सा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One trial is one go at the experiment.",
+        "hi": "एक कोशिश प्रयोग की एक बारी है।"
+       },
+       {
+        "en": "One result is what a trial produces, not the trial.",
+        "hi": "नतीजा कोशिश से मिलता है, कोशिश नहीं है।"
+       },
+       {
+        "en": "A total adds results together.",
+        "hi": "कुल नतीजों को जोड़ता है।"
+       },
+       {
+        "en": "A fraction is not a trial.",
+        "hi": "भिन्न कोशिश नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A spinner lands on blue 12 times in 60 spins. The experimental probability of blue is:",
+       "hi": "एक स्पिनर 60 बार घूमने में 12 बार नीले पर रुका। नीले की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.12",
+        "hi": "0.12"
+       },
+       {
+        "en": "0.20",
+        "hi": "0.20"
+       },
+       {
+        "en": "5.00",
+        "hi": "5.00"
+       },
+       {
+        "en": "0.60",
+        "hi": "0.60"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0.12 is 12 ÷ 100.",
+        "hi": "0.12 यानी 12 ÷ 100।"
+       },
+       {
+        "en": "12 ÷ 60 = 0.20.",
+        "hi": "12 ÷ 60 = 0.20।"
+       },
+       {
+        "en": "5.00 is above 1, so it is not a probability.",
+        "hi": "5.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.60 divides the wrong way.",
+        "hi": "0.60 उलटी तरफ़ भाग देता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Working out the chance without trying it",
+    "hi": "बिना आज़माए मौक़ा निकालना"
+   },
+   "short": {
+    "en": "Theoretical probability counts favourable outcomes over equally likely outcomes.",
+    "hi": "सैद्धांतिक प्रायिकता अनुकूल नतीजों को बराबर मुमकिन नतीजों से भाग देती है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Use favourable ÷ total for equally likely outcomes.",
+     "hi": "बराबर मुमकिन नतीजों के लिए अनुकूल ÷ कुल इस्तेमाल करो।"
+    },
+    {
+     "en": "List the outcomes of a die or a coin before counting.",
+     "hi": "गिनने से पहले पासे या सिक्के के नतीजे लिखो।"
+    },
+    {
+     "en": "Say when the formula does not apply.",
+     "hi": "बताओ कि सूत्र कब लागू नहीं होता।"
+    }
+   ],
+   "ncert": [
+    "7.2.2"
+   ],
+   "terms": [
+    {
+     "en": "theoretical",
+     "hi": "सैद्धांतिक",
+     "gloss": {
+      "en": "from reasoning, not results",
+      "hi": "तर्क से, नतीजों से नहीं"
+     }
+    },
+    {
+     "en": "favourable",
+     "hi": "अनुकूल",
+     "gloss": {
+      "en": "the outcomes you want",
+      "hi": "जो नतीजे तुम चाहते हो"
+     }
+    },
+    {
+     "en": "equally likely",
+     "hi": "बराबर मुमकिन",
+     "gloss": {
+      "en": "no outcome is favoured",
+      "hi": "कोई नतीजा पक्षपाती नहीं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t03-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A fair coin is tossed once. How many equally likely outcomes are there?",
+       "hi": "एक सिक्का एक बार उछाला जाता है। कितने बराबर मुमकिन नतीजे हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4 is the number for two coins, not one.",
+        "hi": "4 दो सिक्कों का है, एक का नहीं।"
+       },
+       {
+        "en": "1 would mean only one thing can happen.",
+        "hi": "1 का मतलब सिर्फ़ एक चीज़ हो सके।"
+       },
+       {
+        "en": "Heads and tails are the two outcomes.",
+        "hi": "चित और पट, ये दो नतीजे हैं।"
+       },
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे का है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Last topic: experimental probability",
+      "hi": "पिछला टॉपिक: प्रायोगिक प्रायिकता"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A bag has 3 red and 7 blue balls. You must say the chance of red before you draw, with no trial allowed.",
+      "hi": "एक थैले में 3 लाल और 7 नीली गेंदें हैं। निकालने से पहले, बिना कोई कोशिश किए, तुम्हें लाल का मौक़ा बताना है।"
+     },
+     "question": {
+      "en": "Can you get a number without running the experiment at all?",
+      "hi": "क्या बिना प्रयोग किए ही कोई संख्या मिल सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counting instead of trying",
+      "hi": "आज़माने की जगह गिनना"
+     },
+     "plain": {
+      "en": "When every outcome is equally likely you can count instead of experiment. Theoretical probability is the number of favourable outcomes divided by the number of all equally likely outcomes. Three red balls out of ten give 3/10 before a single draw.",
+      "hi": "जब हर नतीजा बराबर मुमकिन हो तो आज़माने की जगह गिन सकते हो। सैद्धांतिक प्रायिकता अनुकूल नतीजों की संख्या बटा सब बराबर मुमकिन नतीजों की संख्या है। दस में तीन लाल गेंदें, एक भी निकाले बिना 3/10 देती हैं।"
+     },
+     "body": [
+      {
+       "en": "A die has 6 equally likely faces, so a single face is 1/6.",
+       "hi": "पासे के 6 बराबर मुमकिन फलक हैं, इसलिए एक फलक 1/6 है।"
+      },
+      {
+       "en": "A coin has 2 equally likely faces, so heads is 1/2.",
+       "hi": "सिक्के के 2 बराबर मुमकिन फलक हैं, इसलिए चित 1/2 है।"
+      },
+      {
+       "en": "The formula needs equally likely outcomes; a bent coin or a loaded die breaks it.",
+       "hi": "सूत्र को बराबर मुमकिन नतीजे चाहिए; टेढ़ा सिक्का या भारी पासा इसे तोड़ देता है।"
+      }
+     ],
+     "board": {
+      "en": "theoretical P = favourable ÷ equally likely total",
+      "hi": "सैद्धांतिक P = अनुकूल ÷ बराबर मुमकिन कुल"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four steps to a theoretical probability",
+      "hi": "सैद्धांतिक प्रायिकता के चार क़दम"
+     },
+     "svg": "<svg viewBox=\"0 0 360 465\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"339\" x2=\"24\" y2=\"348\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 344 L 24 349 L 28 344\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"350\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"365\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n4\" x=\"24\" y=\"369\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h4\" x=\"38\" y=\"369\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_0\" x=\"38\" y=\"389\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_1\" x=\"38\" y=\"408\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b4_2\" x=\"38\" y=\"427\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"453\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "Four steps to a theoretical probability",
+       "hi": "सैद्धांतिक प्रायिकता के चार क़दम"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "List every outcome",
+       "hi": "हर नतीजा लिखो"
+      },
+      "b0_0": {
+       "en": "A die gives 1 to 6.",
+       "hi": "पासा 1 से 6 देता है।"
+      },
+      "b0_1": {
+       "en": "Six outcomes in all.",
+       "hi": "कुल छह नतीजे।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Mark the favourable ones",
+       "hi": "अनुकूल नतीजे छाँटो"
+      },
+      "b1_0": {
+       "en": "Even numbers are 2, 4, 6.",
+       "hi": "सम संख्याएँ 2, 4, 6 हैं।"
+      },
+      "b1_1": {
+       "en": "That is three outcomes.",
+       "hi": "यानी तीन नतीजे।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Divide",
+       "hi": "भाग दो"
+      },
+      "b2_0": {
+       "en": "3 ÷ 6 = 1/2.",
+       "hi": "3 ÷ 6 = 1/2।"
+      },
+      "b2_1": {
+       "en": "Write it in lowest terms.",
+       "hi": "सबसे छोटे रूप में लिखो।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Check the scale",
+       "hi": "पैमाना जाँचो"
+      },
+      "b3_0": {
+       "en": "The answer must lie from 0 to 1.",
+       "hi": "जवाब 0 से 1 के बीच होना चाहिए।"
+      },
+      "b3_1": {
+       "en": "1/2 passes that check.",
+       "hi": "1/2 यह जाँच पास करता है।"
+      },
+      "n4": {
+       "en": "5",
+       "hi": "5"
+      },
+      "h4": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b4_0": {
+       "en": "theoretical: from reasoning, not results",
+       "hi": "सैद्धांतिक: तर्क से, नतीजों से नहीं"
+      },
+      "b4_1": {
+       "en": "favourable: the outcomes you want",
+       "hi": "अनुकूल: जो नतीजे तुम चाहते हो"
+      },
+      "b4_2": {
+       "en": "equally likely: no outcome is favoured",
+       "hi": "बराबर मुमकिन: कोई नतीजा पक्षपाती नहीं"
+      },
+      "foot": {
+       "en": "Count first, divide second, simplify third.",
+       "hi": "पहले गिनो, फिर भाग दो, फिर छोटा करो।"
+      }
+     },
+     "caption": {
+      "en": "Count first, divide second, simplify third.",
+      "hi": "पहले गिनो, फिर भाग दो, फिर छोटा करो।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled Four steps to a theoretical probability, with these boxes: List every outcome; Mark the favourable ones; Divide; Check the scale.",
+      "hi": "एक क्रमवार चित्र, शीर्षक सैद्धांतिक प्रायिकता के चार क़दम, इन डिब्बों के साथ: हर नतीजा लिखो; अनुकूल नतीजे छाँटो; भाग दो; पैमाना जाँचो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-die",
+     "before": {
+      "en": "Predict the theoretical chance of an even number before you run the die.",
+      "hi": "पासा चलाने से पहले सम संख्या की सैद्धांतिक प्रायिकता का अनुमान लगाओ।"
+     },
+     "after": {
+      "en": "Three even faces out of six give 1/2, and the running value drifts towards it.",
+      "hi": "छह में तीन सम फलक 1/2 देते हैं, और चलता मान उसी की ओर खिसकता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bag holds 4 red and 6 blue balls. Find the theoretical probability of red.",
+      "hi": "एक थैले में 4 लाल और 6 नीली गेंदें हैं। लाल की सैद्धांतिक प्रायिकता निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total outcomes = 4 + 6 = 10.",
+       "hi": "कुल नतीजे = 4 + 6 = 10।"
+      },
+      {
+       "en": "Favourable = 4 red.",
+       "hi": "अनुकूल = 4 लाल।"
+      },
+      {
+       "en": "4 ÷ 10 = 2/5.",
+       "hi": "4 ÷ 10 = 2/5।"
+      }
+     ],
+     "answer": {
+      "en": "2/5",
+      "hi": "2/5"
+     },
+     "faded": {
+      "problem": {
+       "en": "A die is rolled once. Find the theoretical probability of a number below 3.",
+       "hi": "एक पासा एक बार फेंका जाता है। 3 से छोटी संख्या की सैद्धांतिक प्रायिकता निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Numbers below 3 are 1 and 2.",
+        "hi": "3 से छोटी संख्याएँ 1 और 2 हैं।"
+       },
+       {
+        "en": "So 2 outcomes out of 6.",
+        "hi": "इसलिए 6 में से 2 नतीजे।"
+       }
+      ],
+      "item": {
+       "id": "t03-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the probability of a number below 3?",
+        "hi": "3 से छोटी संख्या की प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "1/6",
+         "hi": "1/6"
+        },
+        {
+         "en": "2/3",
+         "hi": "2/3"
+        },
+        {
+         "en": "3/6",
+         "hi": "3/6"
+        },
+        {
+         "en": "2/6",
+         "hi": "2/6"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "1/6 counts only one number.",
+         "hi": "1/6 सिर्फ़ एक संख्या गिनता है।"
+        },
+        {
+         "en": "2/3 counts 1, 2, 3 and 4.",
+         "hi": "2/3 में 1, 2, 3, 4 गिने गए।"
+        },
+        {
+         "en": "3/6 would be numbers below 4.",
+         "hi": "3/6, 4 से छोटी संख्याएँ होती।"
+        },
+        {
+         "en": "2 favourable outcomes out of 6 gives 2/6.",
+         "hi": "6 में से 2 अनुकूल नतीजे, इसलिए 2/6।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t03-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bag holds 5 red, 3 green and 2 blue balls. The theoretical probability of green is:",
+       "hi": "एक थैले में 5 लाल, 3 हरी और 2 नीली गेंदें हैं। हरी की सैद्धांतिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "3/10",
+        "hi": "3/10"
+       },
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       },
+       {
+        "en": "7/10",
+        "hi": "7/10"
+       },
+       {
+        "en": "10/3",
+        "hi": "10/3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Total is 10 and green is 3, so 3/10.",
+        "hi": "कुल 10 और हरी 3, इसलिए 3/10।"
+       },
+       {
+        "en": "3/7 divides by the non-green balls.",
+        "hi": "3/7 गैर-हरी गेंदों से भाग देता है।"
+       },
+       {
+        "en": "7/10 is the probability of not green.",
+        "hi": "7/10 हरी न होने की प्रायिकता है।"
+       },
+       {
+        "en": "10/3 is above 1, so it is not a probability.",
+        "hi": "10/3, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Add all three colours for the denominator.",
+      "hi": "हर के लिए तीनों रंग जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Theoretical probability tells you what will happen in the next few tries.",
+      "hi": "सैद्धांतिक प्रायिकता बताती है कि अगली कुछ कोशिशों में क्या होगा।"
+     },
+     "right": {
+      "en": "It describes the long run; short runs scatter around it.",
+      "hi": "यह लंबी बारी बताती है; छोटी बारियाँ उसके आसपास बिखरती हैं।"
+     },
+     "why": {
+      "en": "A fair coin still gives five heads in a row sometimes; 1/2 is the balance over many tosses.",
+      "hi": "साधारण सिक्का कभी पाँच चित लगातार भी देता है; 1/2 कई उछालों का संतुलन है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Theoretical P = favourable ÷ all equally likely outcomes.",
+       "hi": "सैद्धांतिक P = अनुकूल ÷ सब बराबर मुमकिन नतीजे।"
+      },
+      {
+       "en": "A die gives six outcomes, a coin two.",
+       "hi": "पासा छह नतीजे देता है, सिक्का दो।"
+      },
+      {
+       "en": "The outcomes must be equally likely for the formula to hold.",
+       "hi": "सूत्र तभी चलता है जब नतीजे बराबर मुमकिन हों।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes: 3 red out of 10 balls gives 3/10 with no trial at all, because every ball is equally likely to be drawn.",
+      "hi": "हाँ: 10 गेंदों में 3 लाल, इसलिए बिना कोई कोशिश किए 3/10, क्योंकि हर गेंद के निकलने का मौक़ा बराबर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A die is rolled once. The theoretical probability of a 5 is:",
+       "hi": "एक पासा एक बार फेंका जाता है। 5 की सैद्धांतिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "5/6",
+        "hi": "5/6"
+       },
+       {
+        "en": "1/6",
+        "hi": "1/6"
+       },
+       {
+        "en": "1/5",
+        "hi": "1/5"
+       },
+       {
+        "en": "6/1",
+        "hi": "6/1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5/6 is the probability of not getting a 5.",
+        "hi": "5/6, 5 न आने की प्रायिकता है।"
+       },
+       {
+        "en": "One favourable face out of six gives 1/6.",
+        "hi": "छह में से एक अनुकूल फलक, इसलिए 1/6।"
+       },
+       {
+        "en": "1/5 uses the face value as the denominator.",
+        "hi": "1/5 फलक के अंक को हर बना देता है।"
+       },
+       {
+        "en": "6/1 is above 1, so it is not a probability.",
+        "hi": "6/1, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bag holds 7 red and 3 blue balls. The theoretical probability of blue is:",
+       "hi": "एक थैले में 7 लाल और 3 नीली गेंदें हैं। नीली की सैद्धांतिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       },
+       {
+        "en": "7/10",
+        "hi": "7/10"
+       },
+       {
+        "en": "3/10",
+        "hi": "3/10"
+       },
+       {
+        "en": "10/3",
+        "hi": "10/3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3/7 divides by the red count.",
+        "hi": "3/7 लाल गिनती से भाग देता है।"
+       },
+       {
+        "en": "7/10 is the probability of red.",
+        "hi": "7/10 लाल की प्रायिकता है।"
+       },
+       {
+        "en": "3 blue out of 10 gives 3/10.",
+        "hi": "10 में से 3 नीली, इसलिए 3/10।"
+       },
+       {
+        "en": "10/3 is above 1, so it is not a probability.",
+        "hi": "10/3, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two coins are tossed together. The theoretical probability of two heads is:",
+       "hi": "दो सिक्के एक साथ उछाले जाते हैं। दो चित की सैद्धांतिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "3/4",
+        "hi": "3/4"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3/4 is the chance of at least one head.",
+        "hi": "3/4 कम से कम एक चित की प्रायिकता है।"
+       },
+       {
+        "en": "1/2 ignores that there are four outcomes.",
+        "hi": "1/2 यह भूल जाता है कि चार नतीजे हैं।"
+       },
+       {
+        "en": "2/4 counts two outcomes as two heads.",
+        "hi": "2/4 दो नतीजों को दो चित गिनता है।"
+       },
+       {
+        "en": "The four outcomes are HH, HT, TH, TT, so one gives two heads.",
+        "hi": "चार नतीजे HH, HT, TH, TT हैं, इसलिए एक में दो चित।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The theoretical probability of an impossible event is:",
+       "hi": "असंभव घटना की सैद्धांतिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "No favourable outcomes out of any number gives 0.",
+        "hi": "कितने भी नतीजों में शून्य अनुकूल, इसलिए 0।"
+       },
+       {
+        "en": "1 marks a certain event.",
+        "hi": "1 पक्की घटना का चिह्न है।"
+       },
+       {
+        "en": "2 is above 1, so it is not a probability.",
+        "hi": "2, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "5 is above 1, so it is not a probability.",
+        "hi": "5, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A card is drawn from a pack of 52. The probability of a heart is:",
+       "hi": "52 पत्तों की गड्डी से एक पत्ता निकाला जाता है। पान की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/52",
+        "hi": "4/52"
+       },
+       {
+        "en": "13/52",
+        "hi": "13/52"
+       },
+       {
+        "en": "39/52",
+        "hi": "39/52"
+       },
+       {
+        "en": "52/13",
+        "hi": "52/13"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4/52 counts the four suits instead of the hearts.",
+        "hi": "4/52 हुकुमों की गिनती है, पान की नहीं।"
+       },
+       {
+        "en": "There are 13 hearts in 52 cards, so 13/52.",
+        "hi": "52 पत्तों में 13 पान हैं, इसलिए 13/52।"
+       },
+       {
+        "en": "39/52 is the probability of not a heart.",
+        "hi": "39/52 पान न होने की प्रायिकता है।"
+       },
+       {
+        "en": "52/13 is 4, and no probability exceeds 1.",
+        "hi": "52/13 यानी 4, और कोई प्रायिकता 1 से ऊपर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "When does the theoretical formula fail to give the right answer?",
+       "hi": "सैद्धांतिक सूत्र कब सही जवाब नहीं देता?"
+      },
+      "options": [
+       {
+        "en": "plain bags",
+        "hi": "साधारण थैले"
+       },
+       {
+        "en": "fair coins",
+        "hi": "साफ़ सिक्के"
+       },
+       {
+        "en": "loaded dice",
+        "hi": "भारी पासा है"
+       },
+       {
+        "en": "honest draws",
+        "hi": "ईमानदार ड्रॉ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A plain bag of identical balls fits.",
+        "hi": "एक जैसी गेंदों वाला साधारण थैला बैठता है।"
+       },
+       {
+        "en": "A fair coin has equally likely faces, so it fits.",
+        "hi": "साधारण सिक्के के फलक बराबर मुमकिन हैं, इसलिए वह बैठता है।"
+       },
+       {
+        "en": "The formula assumes equally likely outcomes, which a loaded die breaks.",
+        "hi": "सूत्र बराबर मुमकिन नतीजे मानता है, जिसे भारी पासा तोड़ देता है।"
+       },
+       {
+        "en": "An honest draw is exactly what the formula describes.",
+        "hi": "ईमानदार निकासी वही है जो सूत्र बताता है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A die is rolled once. The probability of a number greater than 2 is:",
+       "hi": "एक पासा एक बार फेंका जाता है। 2 से बड़ी संख्या की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "6/4",
+        "hi": "6/4"
+       },
+       {
+        "en": "2/6",
+        "hi": "2/6"
+       },
+       {
+        "en": "4/2",
+        "hi": "4/2"
+       },
+       {
+        "en": "4/6",
+        "hi": "4/6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "6/4 is above 1, so it is not a probability.",
+        "hi": "6/4, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "2/6 counts only 1 and 2.",
+        "hi": "2/6 सिर्फ़ 1 और 2 गिनता है।"
+       },
+       {
+        "en": "4/2 is above 1, so it is not a probability.",
+        "hi": "4/2, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "3, 4, 5 and 6 are greater than 2, so 4 of 6.",
+        "hi": "3, 4, 5, 6, 2 से बड़े हैं, इसलिए 6 में से 4।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A bag holds 6 red and 4 blue balls. The probability of red is:",
+       "hi": "एक थैले में 6 लाल और 4 नीली गेंदें हैं। लाल की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "6/10",
+        "hi": "6/10"
+       },
+       {
+        "en": "5/10",
+        "hi": "5/10"
+       },
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       },
+       {
+        "en": "10/6",
+        "hi": "10/6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 red out of 10 gives 6/10.",
+        "hi": "10 में से 6 लाल, इसलिए 6/10।"
+       },
+       {
+        "en": "6/4 is above 1, so it is not a probability.",
+        "hi": "6/4, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "4/10 is the probability of blue.",
+        "hi": "4/10 नीली की प्रायिकता है।"
+       },
+       {
+        "en": "10/6 is above 1, so it is not a probability.",
+        "hi": "10/6, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Reading data with probability",
+    "hi": "प्रायिकता से डेटा पढ़ना"
+   },
+   "short": {
+    "en": "Probability turns a table of counts into a share you can compare.",
+    "hi": "प्रायिकता गिनती की तालिका को ऐसे हिस्से में बदल देती है जिसकी तुलना हो सके।"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Turn a count in a table into a probability.",
+     "hi": "तालिका की गिनती को प्रायिकता में बदलो।"
+    },
+    {
+     "en": "Compare two groups of different sizes fairly.",
+     "hi": "अलग आकार के दो समूहों की ठीक तुलना करो।"
+    },
+    {
+     "en": "Say why raw counts can mislead.",
+     "hi": "बताओ कि कच्ची गिनती क्यों भटका सकती है।"
+    }
+   ],
+   "ncert": [
+    "7.2.3"
+   ],
+   "terms": [
+    {
+     "en": "share",
+     "hi": "हिस्सा",
+     "gloss": {
+      "en": "a part of the whole",
+      "hi": "पूरे का एक भाग"
+     }
+    },
+    {
+     "en": "compare",
+     "hi": "तुलना",
+     "gloss": {
+      "en": "set side by side",
+      "hi": "साथ रखकर देखो"
+     }
+    },
+    {
+     "en": "data",
+     "hi": "डेटा",
+     "gloss": {
+      "en": "counts you have collected",
+      "hi": "इकट्ठी की हुई गिनती"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t04-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A class has 20 girls and 20 boys. What share of the class are girls?",
+       "hi": "एक कक्षा में 20 लड़कियाँ और 20 लड़के हैं। कक्षा का कितना हिस्सा लड़कियाँ हैं?"
+      },
+      "options": [
+       {
+        "en": "20/20",
+        "hi": "20/20"
+       },
+       {
+        "en": "20/40",
+        "hi": "20/40"
+       },
+       {
+        "en": "40/20",
+        "hi": "40/20"
+       },
+       {
+        "en": "20/60",
+        "hi": "20/60"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "20/20 equals 1, which would be the whole class.",
+        "hi": "20/20 यानी 1, जो पूरी कक्षा होती।"
+       },
+       {
+        "en": "20 girls out of 40 students gives 20/40.",
+        "hi": "40 विद्यार्थियों में 20 लड़कियाँ, इसलिए 20/40।"
+       },
+       {
+        "en": "40/20 is above 1, so it is not a share.",
+        "hi": "40/20, 1 से ऊपर है, इसलिए हिस्सा नहीं।"
+       },
+       {
+        "en": "20/60 uses a total that does not exist.",
+        "hi": "20/60 ऐसा कुल लेता है जो नहीं है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Last topic: theoretical probability",
+      "hi": "पिछला टॉपिक: सैद्धांतिक प्रायिकता"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two schools report the same number of students who cycle: 40 in each. One school has 200 students, the other has 800.",
+      "hi": "दो स्कूल बताते हैं कि साइकिल चलाने वाले विद्यार्थी एक जैसे 40 हैं। एक स्कूल में 200 विद्यार्थी हैं, दूसरे में 800।"
+     },
+     "question": {
+      "en": "Are the two schools equally sporty, or is the same count telling two different stories?",
+      "hi": "क्या दोनों स्कूल बराबर खेलप्रिय हैं, या एक ही गिनती दो अलग कहानियाँ कह रही है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A count hides the size of the group",
+      "hi": "गिनती समूह का आकार छिपा देती है"
+     },
+     "plain": {
+      "en": "Forty cyclists means 40/200 = 0.20 in the first school and 40/800 = 0.05 in the second. Turning counts into probabilities puts both on the same scale so they can be compared.",
+      "hi": "चालीस साइकिल वाले पहले स्कूल में 40/200 = 0.20 और दूसरे में 40/800 = 0.05 हैं। गिनती को प्रायिकता में बदलने से दोनों एक ही पैमाने पर आ जाते हैं और तुलना हो सकती है।"
+     },
+     "body": [
+      {
+       "en": "Probability = the count you want ÷ the whole group.",
+       "hi": "प्रायिकता = चाही गिनती ÷ पूरा समूह।"
+      },
+      {
+       "en": "Always check the group size before comparing two counts.",
+       "hi": "दो गिनतियों की तुलना से पहले समूह का आकार देखो।"
+      },
+      {
+       "en": "A probability near 1 means the event is common in that group.",
+       "hi": "1 के पास प्रायिकता का मतलब उस समूह में घटना आम है।"
+      }
+     ],
+     "board": {
+      "en": "probability = count ÷ whole group",
+      "hi": "प्रायिकता = गिनती ÷ पूरा समूह"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counts to shares in three steps",
+      "hi": "गिनती से हिस्से, तीन क़दम"
+     },
+     "svg": "<svg viewBox=\"0 0 360 385\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_2\" x=\"38\" y=\"347\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"373\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "Counts to shares in three steps",
+       "hi": "गिनती से हिस्से, तीन क़दम"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "Find the whole group",
+       "hi": "पूरा समूह निकालो"
+      },
+      "b0_0": {
+       "en": "School A has 200 students.",
+       "hi": "स्कूल A में 200 विद्यार्थी हैं।"
+      },
+      "b0_1": {
+       "en": "School B has 800.",
+       "hi": "स्कूल B में 800 हैं।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Divide the count",
+       "hi": "गिनती को भाग दो"
+      },
+      "b1_0": {
+       "en": "40 ÷ 200 = 0.20.",
+       "hi": "40 ÷ 200 = 0.20।"
+      },
+      "b1_1": {
+       "en": "40 ÷ 800 = 0.05.",
+       "hi": "40 ÷ 800 = 0.05।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Compare the shares",
+       "hi": "हिस्सों की तुलना करो"
+      },
+      "b2_0": {
+       "en": "0.20 is four times 0.05.",
+       "hi": "0.20, 0.05 का चार गुना है।"
+      },
+      "b2_1": {
+       "en": "The same 40 means very different things.",
+       "hi": "वही 40 बहुत अलग मतलब रखता है।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b3_0": {
+       "en": "share: a part of the whole",
+       "hi": "हिस्सा: पूरे का एक भाग"
+      },
+      "b3_1": {
+       "en": "compare: set side by side",
+       "hi": "तुलना: साथ रखकर देखो"
+      },
+      "b3_2": {
+       "en": "data: counts you have collected",
+       "hi": "डेटा: इकट्ठी की हुई गिनती"
+      },
+      "foot": {
+       "en": "Compare shares, never raw counts.",
+       "hi": "कच्ची गिनती नहीं, हिस्सों की तुलना करो।"
+      }
+     },
+     "caption": {
+      "en": "Compare shares, never raw counts.",
+      "hi": "कच्ची गिनती नहीं, हिस्सों की तुलना करो।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled Counts to shares in three steps, with these boxes: Find the whole group; Divide the count; Compare the shares.",
+      "hi": "एक क्रमवार चित्र, शीर्षक गिनती से हिस्से, तीन क़दम, इन डिब्बों के साथ: पूरा समूह निकालो; गिनती को भाग दो; हिस्सों की तुलना करो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-from-data",
+     "before": {
+      "en": "Predict which school has the higher cycling share before you match the cards.",
+      "hi": "कार्ड मिलाने से पहले अनुमान लगाओ कि किस स्कूल में साइकिल चलाने का हिस्सा ज़्यादा है।"
+     },
+     "after": {
+      "en": "Equal counts over different group sizes give different shares.",
+      "hi": "अलग आकार के समूहों पर बराबर गिनती अलग हिस्से देती है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A survey of 50 students finds 15 who walk. Find the probability that a student walks.",
+      "hi": "50 विद्यार्थियों के सर्वे में 15 पैदल आते हैं। किसी विद्यार्थी के पैदल आने की प्रायिकता निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The whole group is 50.",
+       "hi": "पूरा समूह 50 है।"
+      },
+      {
+       "en": "The count wanted is 15.",
+       "hi": "चाही गिनती 15 है।"
+      },
+      {
+       "en": "15 ÷ 50 = 0.30.",
+       "hi": "15 ÷ 50 = 0.30।"
+      }
+     ],
+     "answer": {
+      "en": "0.30",
+      "hi": "0.30"
+     },
+     "faded": {
+      "problem": {
+       "en": "A survey of 80 students finds 20 who cycle. Find the probability that a student cycles.",
+       "hi": "80 विद्यार्थियों के सर्वे में 20 साइकिल चलाते हैं। किसी विद्यार्थी के साइकिल चलाने की प्रायिकता निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Divide the cyclists by the whole group.",
+        "hi": "साइकिल वालों को पूरे समूह से भाग दो।"
+       },
+       {
+        "en": "The whole group is 80.",
+        "hi": "पूरा समूह 80 है।"
+       }
+      ],
+      "item": {
+       "id": "t04-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A survey of 80 students finds 20 who come by cycle. What is the probability that a student cycles?",
+        "hi": "80 विद्यार्थियों के सर्वे में 20 साइकिल चलाते हैं। किसी विद्यार्थी के साइकिल चलाने की प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "4.00",
+         "hi": "4.00"
+        },
+        {
+         "en": "0.20",
+         "hi": "0.20"
+        },
+        {
+         "en": "0.25",
+         "hi": "0.25"
+        },
+        {
+         "en": "0.80",
+         "hi": "0.80"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "4.00 is above 1, so it is not a probability.",
+         "hi": "4.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+        },
+        {
+         "en": "0.20 is 20 ÷ 100.",
+         "hi": "0.20 यानी 20 ÷ 100।"
+        },
+        {
+         "en": "20 ÷ 80 = 0.25.",
+         "hi": "20 ÷ 80 = 0.25।"
+        },
+        {
+         "en": "0.80 is the share who do not cycle.",
+         "hi": "0.80 साइकिल न चलाने वालों का हिस्सा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t04-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Group A has 30 of 120 people who read daily. Group B has 20 of 50. Which group reads more, as a share?",
+       "hi": "समूह A में 120 में से 30 रोज़ पढ़ते हैं। समूह B में 50 में से 20। हिस्से के हिसाब से कौन ज़्यादा पढ़ता है?"
+      },
+      "options": [
+       {
+        "en": "0.20",
+        "hi": "0.20"
+       },
+       {
+        "en": "0.25",
+        "hi": "0.25"
+       },
+       {
+        "en": "0.30",
+        "hi": "0.30"
+       },
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.20 is B's count over 100, not over 50.",
+        "hi": "0.20 B की गिनती 50 पर नहीं, 100 पर है।"
+       },
+       {
+        "en": "0.25 is A's share, the smaller one.",
+        "hi": "0.25 A का हिस्सा है, जो छोटा है।"
+       },
+       {
+        "en": "0.30 is neither group's share.",
+        "hi": "0.30 किसी भी समूह का हिस्सा नहीं।"
+       },
+       {
+        "en": "B gives 20 ÷ 50 = 0.40, more than A's 30 ÷ 120 = 0.25.",
+        "hi": "B से 20 ÷ 50 = 0.40 मिलता है, A के 30 ÷ 120 = 0.25 से ज़्यादा।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Divide each count by its own group size before comparing.",
+      "hi": "तुलना से पहले हर गिनती को उसके समूह के आकार से भाग दो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The group with the bigger count has the bigger share.",
+      "hi": "जिस समूह की गिनती बड़ी, उसका हिस्सा भी बड़ा।"
+     },
+     "right": {
+      "en": "A share depends on the count and the group size together.",
+      "hi": "हिस्सा गिनती और समूह के आकार, दोनों पर निर्भर है।"
+     },
+     "why": {
+      "en": "Forty cyclists out of 800 is a smaller share than forty out of 200, though the counts match.",
+      "hi": "800 में चालीस साइकिल, 200 में चालीस से छोटा हिस्सा है, चाहे गिनती बराबर हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Probability = count ÷ whole group.",
+       "hi": "प्रायिकता = गिनती ÷ पूरा समूह।"
+      },
+      {
+       "en": "Compare shares, not raw counts.",
+       "hi": "कच्ची गिनती नहीं, हिस्सों की तुलना करो।"
+      },
+      {
+       "en": "The same count can mean different shares in different groups.",
+       "hi": "वही गिनती अलग समूहों में अलग हिस्सा बताती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The same 40 cyclists is 0.20 in the 200-student school and only 0.05 in the 800-student one. The count matches; the story does not.",
+      "hi": "वही 40 साइकिल 200 विद्यार्थियों वाले स्कूल में 0.20 हैं और 800 वाले में सिर्फ़ 0.05। गिनती बराबर है; कहानी नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Of 60 students, 24 take the bus. The probability that a student takes the bus is:",
+       "hi": "60 विद्यार्थियों में 24 बस लेते हैं। किसी विद्यार्थी के बस लेने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       },
+       {
+        "en": "0.24",
+        "hi": "0.24"
+       },
+       {
+        "en": "2.50",
+        "hi": "2.50"
+       },
+       {
+        "en": "0.60",
+        "hi": "0.60"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "24 ÷ 60 = 0.40.",
+        "hi": "24 ÷ 60 = 0.40।"
+       },
+       {
+        "en": "0.24 is 24 ÷ 100.",
+        "hi": "0.24 यानी 24 ÷ 100।"
+       },
+       {
+        "en": "2.50 is above 1, so it is not a probability.",
+        "hi": "2.50, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.60 is the share who do not take the bus.",
+        "hi": "0.60 बस न लेने वालों का हिस्सा है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Group A has 12 of 40; group B has 18 of 60. Which has the larger share?",
+       "hi": "समूह A में 40 में से 12; समूह B में 60 में से 18। किसका हिस्सा बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "A is larger",
+        "hi": "A ज़्यादा ही है"
+       },
+       {
+        "en": "they match up",
+        "hi": "दोनों बराबर ही"
+       },
+       {
+        "en": "B is larger",
+        "hi": "B ज़्यादा ही है"
+       },
+       {
+        "en": "cannot be told",
+        "hi": "पता नहीं चलेगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A is 0.30, which is not larger than B's 0.30.",
+        "hi": "A 0.30 है, जो B के 0.30 से बड़ा नहीं।"
+       },
+       {
+        "en": "Both are 0.30, so the shares match even though the counts differ.",
+        "hi": "दोनों 0.30 हैं, इसलिए गिनती अलग होने पर भी हिस्से बराबर।"
+       },
+       {
+        "en": "B is 0.30, which is not larger than A's 0.30.",
+        "hi": "B 0.30 है, जो A के 0.30 से बड़ा नहीं।"
+       },
+       {
+        "en": "Both shares are computable, so they can be told apart.",
+        "hi": "दोनों हिस्से निकाले जा सकते हैं, इसलिए तुलना हो सकती है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A probability of 0.05 in a group means the event is:",
+       "hi": "किसी समूह में 0.05 की प्रायिकता का मतलब है कि घटना है:"
+      },
+      "options": [
+       {
+        "en": "impossible there",
+        "hi": "वहाँ असंभव है"
+       },
+       {
+        "en": "certainly there",
+        "hi": "वहाँ पक्का है"
+       },
+       {
+        "en": "rarely in there",
+        "hi": "वहाँ कभी-कभी"
+       },
+       {
+        "en": "common in there",
+        "hi": "वहाँ आम बात"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Impossible would be 0.",
+        "hi": "असंभव 0 होता।"
+       },
+       {
+        "en": "Certain would be 1.",
+        "hi": "पक्का 1 होता।"
+       },
+       {
+        "en": "0.05 is a small share, so the event is rare in that group.",
+        "hi": "0.05 छोटा हिस्सा है, इसलिए उस समूह में घटना दुर्लभ है।"
+       },
+       {
+        "en": "Common would be nearer 1.",
+        "hi": "आम 1 के नज़दीक होता।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A hospital records 45 boys and 55 girls born. The probability of a boy is:",
+       "hi": "एक अस्पताल में 45 लड़के और 55 लड़कियाँ जन्मे। लड़के की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.50",
+        "hi": "0.50"
+       },
+       {
+        "en": "0.55",
+        "hi": "0.55"
+       },
+       {
+        "en": "1.22",
+        "hi": "1.22"
+       },
+       {
+        "en": "0.45",
+        "hi": "0.45"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.45/55 divides by the girls instead of the total.",
+        "hi": "0.45/55 लड़कियों से भाग देता है, कुल से नहीं।"
+       },
+       {
+        "en": "0.55 is the share of girls.",
+        "hi": "0.55 लड़कियों का हिस्सा है।"
+       },
+       {
+        "en": "1.22 is above 1, so it is not a probability.",
+        "hi": "1.22, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "45 out of 100 gives 0.45.",
+        "hi": "100 में से 45, इसलिए 0.45।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why turn counts into probabilities before comparing two groups?",
+       "hi": "दो समूहों की तुलना से पहले गिनती को प्रायिकता में क्यों बदलते हैं?"
+      },
+      "options": [
+       {
+        "en": "the sizes differ",
+        "hi": "आकार अलग होते"
+       },
+       {
+        "en": "counts are wrong",
+        "hi": "गिनती ग़लत है"
+       },
+       {
+        "en": "shares are bigger",
+        "hi": "हिस्से बड़े हैं"
+       },
+       {
+        "en": "totals are equal",
+        "hi": "योग बराबर हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Groups of different sizes cannot be compared by count alone.",
+        "hi": "अलग आकार के समूहों की तुलना सिर्फ़ गिनती से नहीं हो सकती।"
+       },
+       {
+        "en": "The counts here are correct; size is the problem.",
+        "hi": "यहाँ गिनतियाँ सही हैं; दिक्कत आकार की है।"
+       },
+       {
+        "en": "Shares are not bigger; they are on a common scale.",
+        "hi": "हिस्से बड़े नहीं होते; वे एक ही पैमाने पर आते हैं।"
+       },
+       {
+        "en": "Totals are precisely what differ.",
+        "hi": "कुल ही तो अलग हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Of 250 people, 50 wear glasses. The probability of wearing glasses is:",
+       "hi": "250 लोगों में 50 चश्मा पहनते हैं। चश्मा पहनने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.50",
+        "hi": "0.50"
+       },
+       {
+        "en": "0.20",
+        "hi": "0.20"
+       },
+       {
+        "en": "5.00",
+        "hi": "5.00"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0.50 would need 125 people.",
+        "hi": "0.50 के लिए 125 लोग चाहिए।"
+       },
+       {
+        "en": "50 ÷ 250 = 0.20.",
+        "hi": "50 ÷ 250 = 0.20।"
+       },
+       {
+        "en": "5.00 is above 1, so it is not a probability.",
+        "hi": "5.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.05 is 50 ÷ 1000.",
+        "hi": "0.05 यानी 50 ÷ 1000।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A probability of 1 in a group means the event is:",
+       "hi": "किसी समूह में प्रायिकता 1 का मतलब है कि घटना है:"
+      },
+      "options": [
+       {
+        "en": "impossible here",
+        "hi": "वहाँ असंभव है"
+       },
+       {
+        "en": "quite rare here",
+        "hi": "वहाँ काफ़ी कम"
+       },
+       {
+        "en": "certain there",
+        "hi": "वहाँ पक्का है"
+       },
+       {
+        "en": "unlikely here",
+        "hi": "वहाँ कम संभव"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Impossible would be 0.",
+        "hi": "असंभव 0 होता।"
+       },
+       {
+        "en": "Rare would be near 0.",
+        "hi": "दुर्लभ 0 के नज़दीक होता।"
+       },
+       {
+        "en": "A share of 1 means everyone in the group has it.",
+        "hi": "1 का हिस्सा मतलब समूह में सबके पास है।"
+       },
+       {
+        "en": "Unlikely would be below 1/2.",
+        "hi": "असंभव-सा 1/2 से नीचे होता।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Of 40 books, 8 are damaged. The probability that a book is damaged is:",
+       "hi": "40 किताबों में 8 ख़राब हैं। किसी किताब के ख़राब होने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       },
+       {
+        "en": "0.08",
+        "hi": "0.08"
+       },
+       {
+        "en": "5.00",
+        "hi": "5.00"
+       },
+       {
+        "en": "0.20",
+        "hi": "0.20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.40 divides the wrong way.",
+        "hi": "0.40 उलटी तरफ़ भाग देता है।"
+       },
+       {
+        "en": "0.08 is 8 ÷ 100.",
+        "hi": "0.08 यानी 8 ÷ 100।"
+       },
+       {
+        "en": "5.00 is above 1, so it is not a probability.",
+        "hi": "5.00, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "8 ÷ 40 = 0.20.",
+        "hi": "8 ÷ 40 = 0.20।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Listing everything that could happen",
+    "hi": "हर वह चीज़ लिखना जो हो सकती है"
+   },
+   "short": {
+    "en": "A sample space is the list of all possible outcomes; an event is a part of that list.",
+    "hi": "प्रतिदर्श समष्टि सब मुमकिन नतीजों की सूची है; घटना उस सूची का एक हिस्सा है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Write the sample space for one or two things happening together.",
+     "hi": "एक या दो चीज़ों के साथ होने पर प्रतिदर्श समष्टि लिखो।"
+    },
+    {
+     "en": "Pick out the outcomes that make an event.",
+     "hi": "घटना बनाने वाले नतीजे छाँटो।"
+    },
+    {
+     "en": "Count outcomes without missing any.",
+     "hi": "बिना कोई छोड़े नतीजे गिनो।"
+    }
+   ],
+   "ncert": [
+    "7.3"
+   ],
+   "terms": [
+    {
+     "en": "sample space",
+     "hi": "प्रतिदर्श समष्टि",
+     "gloss": {
+      "en": "all possible outcomes",
+      "hi": "सब मुमकिन नतीजे"
+     }
+    },
+    {
+     "en": "event",
+     "hi": "घटना",
+     "gloss": {
+      "en": "the outcomes you want",
+      "hi": "जो नतीजे तुम चाहते हो"
+     }
+    },
+    {
+     "en": "outcome",
+     "hi": "नतीजा",
+     "gloss": {
+      "en": "one possible result",
+      "hi": "एक मुमकिन परिणाम"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t05-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two coins are tossed. How many outcomes are there in all?",
+       "hi": "दो सिक्के उछाले जाते हैं। कुल कितने नतीजे हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "HH, HT, TH and TT give four outcomes.",
+        "hi": "HH, HT, TH और TT, यानी चार नतीजे।"
+       },
+       {
+        "en": "2 is the number for one coin.",
+        "hi": "2 एक सिक्के का है।"
+       },
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे का है।"
+       },
+       {
+        "en": "8 is the number for three coins.",
+        "hi": "8 तीन सिक्कों का है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Last topic: reading data",
+      "hi": "पिछला टॉपिक: डेटा पढ़ना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "You roll two dice and add them. Your friend says seven is the most likely total, but you think every total from 2 to 12 is equally likely.",
+      "hi": "तुम दो पासे फेंककर जोड़ते हो। तुम्हारा दोस्त कहता है सात सबसे मुमकिन है, पर तुम्हें लगता है 2 से 12 तक सब बराबर मुमकिन हैं।"
+     },
+     "question": {
+      "en": "Who is right, and how would you settle it without rolling a thousand times?",
+      "hi": "कौन सही है, और हज़ार बार फेंके बिना इसे कैसे तय करोगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Write the list, then count",
+      "hi": "सूची लिखो, फिर गिनो"
+     },
+     "plain": {
+      "en": "The sample space of two dice is every pair from (1,1) to (6,6): 36 pairs. Seven can be made in six ways, but two only in one, so seven is six times as likely. Writing the list settles an argument that guessing cannot.",
+      "hi": "दो पासों की प्रतिदर्श समष्टि (1,1) से (6,6) तक हर जोड़ा है: 36 जोड़े। सात छह तरह से बन सकता है, पर दो सिर्फ़ एक तरह से, इसलिए सात छह गुना ज़्यादा मुमकिन है। सूची लिखने से वह बहस तय हो जाती है जो अंदाज़े से नहीं होती।"
+     },
+     "body": [
+      {
+       "en": "The sample space lists every outcome once.",
+       "hi": "प्रतिदर्श समष्टि हर नतीजा एक बार लिखती है।"
+      },
+      {
+       "en": "An event is a subset of the sample space.",
+       "hi": "घटना प्रतिदर्श समष्टि का एक उपसमुच्चय है।"
+      },
+      {
+       "en": "For two things together, multiply the counts: 6 × 6 = 36.",
+       "hi": "दो चीज़ें साथ हों तो गिनतियाँ गुणा करो: 6 × 6 = 36।"
+      }
+     ],
+     "board": {
+      "en": "two dice: 6 × 6 = 36 outcomes",
+      "hi": "दो पासे: 6 × 6 = 36 नतीजे"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Building a sample space",
+      "hi": "प्रतिदर्श समष्टि बनाना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 385\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_2\" x=\"38\" y=\"347\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"373\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "Building a sample space",
+       "hi": "प्रतिदर्श समष्टि बनाना"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "List the first thing",
+       "hi": "पहली चीज़ लिखो"
+      },
+      "b0_0": {
+       "en": "A die gives 1 to 6.",
+       "hi": "पासा 1 से 6 देता है।"
+      },
+      "b0_1": {
+       "en": "Six outcomes for one die.",
+       "hi": "एक पासे के छह नतीजे।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Pair it with the second",
+       "hi": "दूसरी से जोड़ो"
+      },
+      "b1_0": {
+       "en": "Each face pairs with all six.",
+       "hi": "हर फलक सब छह से जुड़ता है।"
+      },
+      "b1_1": {
+       "en": "6 × 6 = 36 pairs.",
+       "hi": "6 × 6 = 36 जोड़े।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Pick the event",
+       "hi": "घटना चुनो"
+      },
+      "b2_0": {
+       "en": "Seven is (1,6) to (6,1).",
+       "hi": "सात (1,6) से (6,1) तक है।"
+      },
+      "b2_1": {
+       "en": "That is six of the 36.",
+       "hi": "यह 36 में से छह हैं।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b3_0": {
+       "en": "sample space: all possible outcomes",
+       "hi": "प्रतिदर्श समष्टि: सब मुमकिन नतीजे"
+      },
+      "b3_1": {
+       "en": "event: the outcomes you want",
+       "hi": "घटना: जो नतीजे तुम चाहते हो"
+      },
+      "b3_2": {
+       "en": "outcome: one possible result",
+       "hi": "नतीजा: एक मुमकिन परिणाम"
+      },
+      "foot": {
+       "en": "List first, count second, never guess.",
+       "hi": "पहले सूची, फिर गिनती, अंदाज़ा कभी नहीं।"
+      }
+     },
+     "caption": {
+      "en": "List first, count second, never guess.",
+      "hi": "पहले सूची, फिर गिनती, अंदाज़ा कभी नहीं।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled Building a sample space, with these boxes: List the first thing; Pair it with the second; Pick the event.",
+      "hi": "एक क्रमवार चित्र, शीर्षक प्रतिदर्श समष्टि बनाना, इन डिब्बों के साथ: पहली चीज़ लिखो; दूसरी से जोड़ो; घटना चुनो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-two-dice",
+     "before": {
+      "en": "Predict which total will appear most often before you roll the pair.",
+      "hi": "जोड़ा फेंकने से पहले अनुमान लगाओ कि कौन-सा योग सबसे ज़्यादा आएगा।"
+     },
+     "after": {
+      "en": "Seven has six ways and two has one, so seven dominates the totals.",
+      "hi": "सात के छह रास्ते हैं और दो का एक, इसलिए सात योगों पर हावी है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two dice are rolled. Find the probability that the total is 7.",
+      "hi": "दो पासे फेंके जाते हैं। योग 7 आने की प्रायिकता निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The sample space has 6 × 6 = 36 outcomes.",
+       "hi": "प्रतिअर्श समष्टि में 6 × 6 = 36 नतीजे हैं।"
+      },
+      {
+       "en": "Seven comes from (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): six ways.",
+       "hi": "सात (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) से आता है: छह रास्ते।"
+      },
+      {
+       "en": "6 ÷ 36 = 1/6.",
+       "hi": "6 ÷ 36 = 1/6।"
+      }
+     ],
+     "answer": {
+      "en": "1/6",
+      "hi": "1/6"
+     },
+     "faded": {
+      "problem": {
+       "en": "Two dice are rolled. Find the probability that the total is 2.",
+       "hi": "दो पासे फेंके जाते हैं। योग 2 आने की प्रायिकता निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Only (1,1) makes a total of 2.",
+        "hi": "सिर्फ़ (1,1) योग 2 बनाता है।"
+       },
+       {
+        "en": "So one way out of 36.",
+        "hi": "इसलिए 36 में से एक रास्ता।"
+       }
+      ],
+      "item": {
+       "id": "t05-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the probability of a total of 2?",
+        "hi": "योग 2 की प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "2/36",
+         "hi": "2/36"
+        },
+        {
+         "en": "1/36",
+         "hi": "1/36"
+        },
+        {
+         "en": "1/12",
+         "hi": "1/12"
+        },
+        {
+         "en": "36/1",
+         "hi": "36/1"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "2/36 counts two ways, but only (1,1) works.",
+         "hi": "2/36 दो रास्ते गिनता है, पर सिर्फ़ (1,1) बनता है।"
+        },
+        {
+         "en": "One way out of 36 gives 1/36.",
+         "hi": "36 में से एक रास्ता, इसलिए 1/36।"
+        },
+        {
+         "en": "1/12 is the same as 3/36, too many ways.",
+         "hi": "1/12 यानी 3/36, बहुत ज़्यादा रास्ते।"
+        },
+        {
+         "en": "36/1 is above 1, so it is not a probability.",
+         "hi": "36/1, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t05-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two coins are tossed. The probability of exactly one head is:",
+       "hi": "दो सिक्के उछाले जाते हैं। ठीक एक चित की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "3/4",
+        "hi": "3/4"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "4/4",
+        "hi": "4/4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3/4 is at least one head.",
+        "hi": "3/4 कम से कम एक चित है।"
+       },
+       {
+        "en": "1/4 would be two heads only.",
+        "hi": "1/4 सिर्फ़ दो चित होता।"
+       },
+       {
+        "en": "HT and TH give one head, so 2 of the 4 outcomes.",
+        "hi": "HT और TH में एक चित, इसलिए 4 में से 2 नतीजे।"
+       },
+       {
+        "en": "4/4 would mean one head every time.",
+        "hi": "4/4 का मतलब हर बार एक चित।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write HH, HT, TH, TT and count the ones with exactly one H.",
+      "hi": "HH, HT, TH, TT लिखो और ठीक एक H वाले गिनो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two dice have 11 possible totals, so each total has probability 1/11.",
+      "hi": "दो पासों के 11 मुमकिन योग हैं, इसलिए हर योग की प्रायिकता 1/11 है।"
+     },
+     "right": {
+      "en": "Totals are not equally likely; the 36 pairs are, and they cluster in the middle.",
+      "hi": "योग बराबर मुमकिन नहीं; 36 जोड़े बराबर हैं, और वे बीच में ज़्यादा आते हैं।"
+     },
+     "why": {
+      "en": "Seven has six of the 36 pairs while two has one, so 1/11 cannot be right for both.",
+      "hi": "सात के पास 36 में से छह जोड़े हैं और दो के पास एक, इसलिए दोनों के लिए 1/11 सही नहीं हो सकता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The sample space lists every outcome once.",
+       "hi": "प्रतिदर्श समष्टि हर नतीजा एक बार लिखती है।"
+      },
+      {
+       "en": "Two things together multiply: 6 × 6 = 36.",
+       "hi": "दो चीज़ें साथ हों तो गुणा: 6 × 6 = 36।"
+      },
+      {
+       "en": "An event is a part of the sample space.",
+       "hi": "घटना प्रतिदर्श समष्टि का एक हिस्सा है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Your friend is right. Seven has six of the 36 pairs and two has only one, so the totals are far from equally likely. Writing the list settles it without a single roll.",
+      "hi": "तुम्हारा दोस्त सही है। सात के पास 36 में से छह जोड़े हैं और दो के पास सिर्फ़ एक, इसलिए योग बराबर मुमकिन से बहुत दूर हैं। सूची लिखने से एक भी बार फेंके बिना बात तय हो जाती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Three coins are tossed. The number of outcomes in the sample space is:",
+       "hi": "तीन सिक्के उछाले जाते हैं। प्रतिदर्श समष्टि में नतीजों की संख्या है:"
+      },
+      "options": [
+       {
+        "en": "12 outcomes",
+        "hi": "12 नतीजे"
+       },
+       {
+        "en": "3 outcomes",
+        "hi": "3 नतीजे"
+       },
+       {
+        "en": "6 outcomes",
+        "hi": "6 नतीजे"
+       },
+       {
+        "en": "8 outcomes",
+        "hi": "8 नतीजे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "12 doubles the correct count.",
+        "hi": "12 सही गिनती को दोगुना कर देता है।"
+       },
+       {
+        "en": "3 is the number of coins.",
+        "hi": "3 सिक्कों की संख्या है।"
+       },
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे की संख्या है।"
+       },
+       {
+        "en": "2 × 2 × 2 = 8 outcomes.",
+        "hi": "2 × 2 × 2 = 8 नतीजे।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two dice are rolled. The probability that the total is 12 is:",
+       "hi": "दो पासे फेंके जाते हैं। योग 12 आने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/36",
+        "hi": "1/36"
+       },
+       {
+        "en": "2/36",
+        "hi": "2/36"
+       },
+       {
+        "en": "1/12",
+        "hi": "1/12"
+       },
+       {
+        "en": "6/36",
+        "hi": "6/36"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Only (6,6) makes 12, so 1 of 36.",
+        "hi": "सिर्फ़ (6,6) 12 बनाता है, इसलिए 36 में से 1।"
+       },
+       {
+        "en": "2/36 counts two ways, but only one works.",
+        "hi": "2/36 दो रास्ते गिनता है, पर एक ही बनता है।"
+       },
+       {
+        "en": "1/12 is 3/36, too many ways.",
+        "hi": "1/12 यानी 3/36, बहुत ज़्यादा रास्ते।"
+       },
+       {
+        "en": "6/36 is the chance of a total of 7.",
+        "hi": "6/36 योग 7 की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which total is most likely when two dice are rolled?",
+       "hi": "दो पासे फेंकने पर कौन-सा योग सबसे मुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "total 2",
+        "hi": "योग 2"
+       },
+       {
+        "en": "total 7",
+        "hi": "योग 7"
+       },
+       {
+        "en": "total 12",
+        "hi": "योग 12"
+       },
+       {
+        "en": "total 11",
+        "hi": "योग 11"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two has only one way.",
+        "hi": "दो का सिर्फ़ एक रास्ता है।"
+       },
+       {
+        "en": "Seven has six ways, more than any other total.",
+        "hi": "सात के छह रास्ते हैं, किसी भी और योग से ज़्यादा।"
+       },
+       {
+        "en": "Twelve has only one way.",
+        "hi": "बारह का सिर्फ़ एक रास्ता है।"
+       },
+       {
+        "en": "Eleven has only two ways.",
+        "hi": "ग्यारह के सिर्फ़ दो रास्ते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "An event in probability is:",
+       "hi": "प्रायिकता में घटना है:"
+      },
+      "options": [
+       {
+        "en": "a single outcome",
+        "hi": "एक नतीजा है"
+       },
+       {
+        "en": "the whole space",
+        "hi": "पूरी समष्टि है"
+       },
+       {
+        "en": "part of the space",
+        "hi": "समष्टि का भाग"
+       },
+       {
+        "en": "a single fraction",
+        "hi": "एक ही भिन्न है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One outcome is a simple event, a special case.",
+        "hi": "एक नतीजा सरल घटना है, ख़ास मामला।"
+       },
+       {
+        "en": "The whole space is a certain event, not any event.",
+        "hi": "पूरी समष्टि पक्की घटना है, कोई भी घटना नहीं।"
+       },
+       {
+        "en": "An event is a subset of the sample space.",
+        "hi": "घटना प्रतिदर्श समष्टि का उपसमुच्चय है।"
+       },
+       {
+        "en": "A fraction is the probability, not the event.",
+        "hi": "भिन्न प्रायिकता है, घटना नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A die and a coin are thrown together. The number of outcomes is:",
+       "hi": "एक पासा और एक सिक्का साथ फेंके जाते हैं। नतीजों की संख्या है:"
+      },
+      "options": [
+       {
+        "en": "2 outcomes",
+        "hi": "2 नतीजे"
+       },
+       {
+        "en": "8 outcomes",
+        "hi": "8 नतीजे"
+       },
+       {
+        "en": "24 outcomes",
+        "hi": "24 नतीजे"
+       },
+       {
+        "en": "12 outcomes",
+        "hi": "12 नतीजे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2 counts only the coin.",
+        "hi": "2 सिर्फ़ सिक्का गिनता है।"
+       },
+       {
+        "en": "2 × 2 × 2 = 8 outcomes.",
+        "hi": "2 × 2 × 2 = 8 नतीजे।"
+       },
+       {
+        "en": "6 counts only the die.",
+        "hi": "6 सिर्फ़ पासा गिनता है।"
+       },
+       {
+        "en": "12 doubles the correct count.",
+        "hi": "12 सही गिनती को दोगुना कर देता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two dice are rolled. The probability of a total of 1 is:",
+       "hi": "दो पासे फेंके जाते हैं। योग 1 की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0/36",
+        "hi": "0/36"
+       },
+       {
+        "en": "1/36",
+        "hi": "1/36"
+       },
+       {
+        "en": "2/36",
+        "hi": "2/36"
+       },
+       {
+        "en": "1/18",
+        "hi": "1/18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The smallest total is 2, so 1 is impossible.",
+        "hi": "सबसे छोटा योग 2 है, इसलिए 1 असंभव है।"
+       },
+       {
+        "en": "1/36 would need one way to make 1.",
+        "hi": "1/36 के लिए 1 बनाने का एक रास्ता चाहिए।"
+       },
+       {
+        "en": "2/36 would need two ways.",
+        "hi": "2/36 के लिए दो रास्ते चाहिए।"
+       },
+       {
+        "en": "1/6 is the chance of a total of 7.",
+        "hi": "1/6 योग 7 की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two coins are tossed. The probability of two tails is:",
+       "hi": "दो सिक्के उछाले जाते हैं। दो पट की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "3/4",
+        "hi": "3/4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1/2 ignores that there are four outcomes.",
+        "hi": "1/2 यह भूल जाता है कि चार नतीजे हैं।"
+       },
+       {
+        "en": "Only TT gives two tails, so 1 of 4.",
+        "hi": "सिर्फ़ TT दो पट देता है, इसलिए 4 में से 1।"
+       },
+       {
+        "en": "2/4 counts two outcomes as two tails.",
+        "hi": "2/4 दो नतीजों को दो पट गिनता है।"
+       },
+       {
+        "en": "3/4 is the chance of at least one tail.",
+        "hi": "3/4 कम से कम एक पट की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two dice are rolled. The number of outcomes in the sample space is:",
+       "hi": "दो पासे फेंके जाते हैं। प्रतिदर्श समष्टि में नतीजों की संख्या है:"
+      },
+      "options": [
+       {
+        "en": "6 outcomes",
+        "hi": "6 नतीजे"
+       },
+       {
+        "en": "12 outcomes",
+        "hi": "12 नतीजे"
+       },
+       {
+        "en": "36 outcomes",
+        "hi": "36 नतीजे"
+       },
+       {
+        "en": "11 outcomes",
+        "hi": "11 नतीजे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे की संख्या है।"
+       },
+       {
+        "en": "12 doubles the correct count.",
+        "hi": "12 सही गिनती को दोगुना कर देता है।"
+       },
+       {
+        "en": "6 × 6 = 36 pairs.",
+        "hi": "6 × 6 = 36 जोड़े।"
+       },
+       {
+        "en": "6 counts a single die.",
+        "hi": "6 एक पासा गिनता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Drawing the branches of what can happen",
+    "hi": "क्या हो सकता है, उसकी शाखाएँ बनाना"
+   },
+   "short": {
+    "en": "A tree diagram lays out every path, and multiplying along a branch gives its probability.",
+    "hi": "वृक्ष आरेख हर रास्ता दिखाता है, और शाखा के साथ गुणा करने से उसकी प्रायिकता मिलती है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Draw a tree for two things happening in turn.",
+     "hi": "बारी-बारी से दो चीज़ें होने का वृक्ष बनाओ।"
+    },
+    {
+     "en": "Multiply along a branch to get its probability.",
+     "hi": "शाखा की प्रायिकता के लिए गुणा करो।"
+    },
+    {
+     "en": "Count the ends of the tree to get the sample space.",
+     "hi": "वृक्ष के सिरे गिनकर प्रतिदर्श समष्टि निकालो।"
+    }
+   ],
+   "ncert": [
+    "7.4"
+   ],
+   "terms": [
+    {
+     "en": "tree diagram",
+     "hi": "वृक्ष आरेख",
+     "gloss": {
+      "en": "branches for each choice",
+      "hi": "हर चुनाव के लिए शाखा"
+     }
+    },
+    {
+     "en": "branch",
+     "hi": "शाखा",
+     "gloss": {
+      "en": "one path through the tree",
+      "hi": "वृक्ष से गुज़रता एक रास्ता"
+     }
+    },
+    {
+     "en": "multiply",
+     "hi": "गुणा",
+     "gloss": {
+      "en": "times along a path",
+      "hi": "रास्ते पर गुणा करो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t06-r1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A coin is tossed twice. How many outcomes does the tree have at its ends?",
+       "hi": "एक सिक्का दो बार उछाला जाता है। वृक्ष के सिरों पर कितने नतीजे हैं?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 would need three tosses.",
+        "hi": "8 के लिए तीन उछाल चाहिए।"
+       },
+       {
+        "en": "2 is the number for one toss.",
+        "hi": "2 एक उछाल का है।"
+       },
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे का है।"
+       },
+       {
+        "en": "Two branches, then two more, give 4 ends.",
+        "hi": "दो शाखाएँ, फिर दो और, कुल 4 सिरे।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Last topic: sample spaces",
+      "hi": "पिछला टॉपिक: प्रतिदर्श समष्टि"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shop has two phones and you call one, then if nobody answers you call the other. Each call either gets through or does not.",
+      "hi": "एक दुकान पर दो फ़ोन हैं, तुम एक पर कॉल करते हो, और अगर कोई नहीं उठाता तो दूसरे पर। हर कॉल या तो लगती है या नहीं।"
+     },
+     "question": {
+      "en": "How many different ways can the two calls go, and how would a picture keep you from missing one?",
+      "hi": "दो कॉल कितने तरीक़े से जा सकती हैं, और कोई तरीक़ा छूट न जाए यह कैसे पता चलेगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A branch for every choice",
+      "hi": "हर चुनाव के लिए एक शाखा"
+     },
+     "plain": {
+      "en": "A tree diagram starts at one point and draws a branch for every possibility at each stage. Two calls give a branch for answered and one for not, then the same again: four ends. Multiplying along a branch gives that path's probability, and the ends always make the full sample space.",
+      "hi": "वृक्ष आरेख एक बिंदु से शुरू होता है और हर चरण पर हर मुमकिनता के लिए शाखा खींचता है। दो कॉल पर उठने और न उठने की शाखा, फिर वही दोबारा: चार सिरे। शाखा के साथ गुणा करने से उस रास्ते की प्रायिकता मिलती है, और सिरे हमेशा पूरी प्रतिदर्श समष्टि बनाते हैं।"
+     },
+     "body": [
+      {
+       "en": "Multiply along a branch: 1/2 × 1/2 = 1/4.",
+       "hi": "शाखा के साथ गुणा: 1/2 × 1/2 = 1/4।"
+      },
+      {
+       "en": "Add across the ends that make your event.",
+       "hi": "अपनी घटना बनाने वाले सिरों को जोड़ो।"
+      },
+      {
+       "en": "The ends of the tree are the sample space.",
+       "hi": "वृक्ष के सिरे प्रतिदर्श समष्टि हैं।"
+      }
+     ],
+     "board": {
+      "en": "multiply along, add across",
+      "hi": "साथ गुणा करो, आड़े-तिरछे जोड़ो"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two calls, four paths",
+      "hi": "दो कॉल, चार रास्ते"
+     },
+     "svg": "<svg viewBox=\"0 0 360 385\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans Devanagari, sans-serif\"><text text-anchor=\"start\" data-t=\"title\" x=\"10\" y=\"23\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\"></text><rect x=\"8\" y=\"30\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"45\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n0\" x=\"24\" y=\"49\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h0\" x=\"38\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_0\" x=\"38\" y=\"69\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b0_1\" x=\"38\" y=\"88\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"99\" x2=\"24\" y2=\"108\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 104 L 24 109 L 28 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"110\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"125\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n1\" x=\"24\" y=\"129\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h1\" x=\"38\" y=\"129\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_0\" x=\"38\" y=\"149\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b1_1\" x=\"38\" y=\"168\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"179\" x2=\"24\" y2=\"188\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 184 L 24 189 L 28 184\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"190\" width=\"344\" height=\"68\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"205\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n2\" x=\"24\" y=\"209\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h2\" x=\"38\" y=\"209\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_0\" x=\"38\" y=\"229\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b2_1\" x=\"38\" y=\"248\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><line x1=\"24\" y1=\"259\" x2=\"24\" y2=\"268\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path d=\"M 20 264 L 24 269 L 28 264\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><rect x=\"8\" y=\"270\" width=\"344\" height=\"87\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><circle cx=\"24\" cy=\"285\" r=\"9\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.1\"/><text text-anchor=\"middle\" data-t=\"n3\" x=\"24\" y=\"289\" font-size=\"12\" font-weight=\"800\" fill=\"#0369A1\"></text><text text-anchor=\"start\" data-t=\"h3\" x=\"38\" y=\"289\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_0\" x=\"38\" y=\"309\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_1\" x=\"38\" y=\"328\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"b3_2\" x=\"38\" y=\"347\" font-size=\"13\" font-weight=\"600\" fill=\"#1C1B1A\"></text><text text-anchor=\"start\" data-t=\"foot\" x=\"10\" y=\"373\" font-size=\"12\" font-weight=\"700\" fill=\"#7A5A2A\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "Two calls, four paths",
+       "hi": "दो कॉल, चार रास्ते"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "h0": {
+       "en": "First call",
+       "hi": "पहली कॉल"
+      },
+      "b0_0": {
+       "en": "Answered or not.",
+       "hi": "उठी या नहीं।"
+      },
+      "b0_1": {
+       "en": "Two branches.",
+       "hi": "दो शाखाएँ।"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "h1": {
+       "en": "Second call",
+       "hi": "दूसरी कॉल"
+      },
+      "b1_0": {
+       "en": "Each branch splits again.",
+       "hi": "हर शाखा फिर बँटती है।"
+      },
+      "b1_1": {
+       "en": "Two times two is four.",
+       "hi": "दो गुणा दो, चार।"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "h2": {
+       "en": "Read the ends",
+       "hi": "सिरे पढ़ो"
+      },
+      "b2_0": {
+       "en": "Each end has probability 1/4.",
+       "hi": "हर सिरे की प्रायिकता 1/4।"
+      },
+      "b2_1": {
+       "en": "Together they add to 1.",
+       "hi": "मिलकर वे 1 होते हैं।"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "h3": {
+       "en": "Words to keep",
+       "hi": "याद रखने वाले शब्द"
+      },
+      "b3_0": {
+       "en": "tree diagram: branches for each choice",
+       "hi": "वृक्ष आरेख: हर चुनाव के लिए शाखा"
+      },
+      "b3_1": {
+       "en": "branch: one path through the tree",
+       "hi": "शाखा: वृक्ष से गुज़रता एक रास्ता"
+      },
+      "b3_2": {
+       "en": "multiply: times along a path",
+       "hi": "गुणा: रास्ते पर गुणा करो"
+      },
+      "foot": {
+       "en": "Multiply along a branch, add across the ends.",
+       "hi": "शाखा पर गुणा, सिरों पर जोड़।"
+      }
+     },
+     "caption": {
+      "en": "Multiply along a branch, add across the ends.",
+      "hi": "शाखा पर गुणा, सिरों पर जोड़।"
+     },
+     "alt": {
+      "en": "A numbered step diagram titled Two calls, four paths, with these boxes: First call; Second call; Read the ends.",
+      "hi": "एक क्रमवार चित्र, शीर्षक दो कॉल, चार रास्ते, इन डिब्बों के साथ: पहली कॉल; दूसरी कॉल; सिरे पढ़ो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch07-tree",
+     "before": {
+      "en": "Predict how many ends a three-stage tree will have before you build it.",
+      "hi": "बनाने से पहले अनुमान लगाओ कि तीन चरण वाले वृक्ष के कितने सिरे होंगे।"
+     },
+     "after": {
+      "en": "Each stage multiplies the ends by its number of branches, so three two-way stages give eight.",
+      "hi": "हर चरण सिरों को अपनी शाखाओं से गुणा करता है, इसलिए तीन दो-तरफ़ा चरण आठ देते हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two coins are tossed. Use a tree to find the probability of two heads.",
+      "hi": "दो सिक्के उछाले जाते हैं। वृक्ष से दो चित की प्रायिकता निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The first toss gives H and T, each 1/2.",
+       "hi": "पहली उछाल H और T देती है, हर एक 1/2।"
+      },
+      {
+       "en": "Each splits again into H and T.",
+       "hi": "हर एक फिर H और T में बँटती है।"
+      },
+      {
+       "en": "The HH branch is 1/2 × 1/2 = 1/4.",
+       "hi": "HH शाखा 1/2 × 1/2 = 1/4 है।"
+      }
+     ],
+     "answer": {
+      "en": "1/4",
+      "hi": "1/4"
+     },
+     "faded": {
+      "problem": {
+       "en": "A bag has 1 red and 1 blue ball. Two draws are made, replacing the ball each time. Find the probability of two reds.",
+       "hi": "एक थैले में 1 लाल और 1 नीली गेंद है। हर बार गेंद वापस रखकर दो बार निकाला जाता है। दो लाल की प्रायिकता निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Each draw gives red with probability 1/2.",
+        "hi": "हर निकासी में लाल की प्रायिकता 1/2 है।"
+       },
+       {
+        "en": "Multiply along the red branch.",
+        "hi": "लाल शाखा के साथ गुणा करो।"
+       }
+      ],
+      "item": {
+       "id": "t06-w1",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the probability of two reds?",
+        "hi": "दो लाल की प्रायिकता क्या है?"
+       },
+       "options": [
+        {
+         "en": "1/4",
+         "hi": "1/4"
+        },
+        {
+         "en": "1/2",
+         "hi": "1/2"
+        },
+        {
+         "en": "2/4",
+         "hi": "2/4"
+        },
+        {
+         "en": "1/8",
+         "hi": "1/8"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "1/2 × 1/2 = 1/4.",
+         "hi": "1/2 × 1/2 = 1/4।"
+        },
+        {
+         "en": "1/2 is the chance of one red, not two.",
+         "hi": "1/2 एक लाल की प्रायिकता है, दो की नहीं।"
+        },
+        {
+         "en": "2/4 is the same as 1/2, one red only.",
+         "hi": "2/4 यानी 1/2, सिर्फ़ एक लाल।"
+        },
+        {
+         "en": "1/8 is the chance for three draws, not two.",
+         "hi": "1/8 तीन निकासियों की प्रायिकता है, दो की नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t06-g1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A coin is tossed three times. The probability of three heads is:",
+       "hi": "एक सिक्का तीन बार उछाला जाता है। तीन चित की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "1/8",
+        "hi": "1/8"
+       },
+       {
+        "en": "3/8",
+        "hi": "3/8"
+       },
+       {
+        "en": "1/6",
+        "hi": "1/6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1/4 is the chance for two tosses.",
+        "hi": "1/4 दो उछालों की प्रायिकता है।"
+       },
+       {
+        "en": "1/2 × 1/2 × 1/2 = 1/8.",
+        "hi": "1/2 × 1/2 × 1/2 = 1/8।"
+       },
+       {
+        "en": "3/8 is the chance of exactly two heads.",
+        "hi": "3/8 ठीक दो चित की प्रायिकता है।"
+       },
+       {
+        "en": "1/6 does not come from the tree at all.",
+        "hi": "1/6 वृक्ष से आता ही नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Multiply along the branch once for each toss.",
+      "hi": "हर उछाल के लिए शाखा पर एक बार गुणा करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "You add along a branch to get its probability.",
+      "hi": "शाखा की प्रायिकता के लिए उसके साथ जोड़ते हैं।"
+     },
+     "right": {
+      "en": "You multiply along a branch and add across the ends that make your event.",
+      "hi": "शाखा के साथ गुणा करते हैं और अपनी घटना बनाने वाले सिरों को जोड़ते हैं।"
+     },
+     "why": {
+      "en": "Adding 1/2 + 1/2 would give 1, which would make two heads certain, and it plainly is not.",
+      "hi": "1/2 + 1/2 जोड़ने से 1 मिलता, जो दो चित को पक्का बना देता, और वह साफ़ नहीं है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A tree draws a branch for every possibility at each stage.",
+       "hi": "वृक्ष हर चरण पर हर मुमकिनता की शाखा खींचता है।"
+      },
+      {
+       "en": "Multiply along a branch, add across the ends.",
+       "hi": "शाखा पर गुणा, सिरों पर जोड़।"
+      },
+      {
+       "en": "The ends of the tree are the whole sample space.",
+       "hi": "वृक्ष के सिरे पूरी प्रतिदर्श समष्टि हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The two calls give four ways: answered then answered, answered then not, not then answered, not then not. The tree shows all four, and each has probability 1/4.",
+      "hi": "दो कॉल चार तरीक़े देती हैं: उठी फिर उठी, उठी फिर नहीं, नहीं फिर उठी, नहीं फिर नहीं। वृक्ष चारों दिखाता है, और हर एक की प्रायिकता 1/4 है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Probability puts a number between 0 and 1 on how likely something is. You can measure it from results, or reason it out by counting equally likely outcomes. A sample space lists everything that can happen, an event picks the part you want, and a tree lays the paths out so none is missed.",
+      "hi": "प्रायिकता किसी चीज़ के मुमकिन होने को 0 और 1 के बीच संख्या देती है। इसे नतीजों से नाप सकते हो, या बराबर मुमकिन नतीजे गिनकर निकाल सकते हो। प्रतिदर्श समष्टि सब कुछ लिखती है जो हो सकता है, घटना वह हिस्सा चुनती है जो तुम चाहते हो, और वृक्ष रास्ते ऐसे दिखाता है कि कोई छूटे नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A tree for two two-way choices has how many ends?",
+       "hi": "दो दो-तरफ़ा चुनावों वाले वृक्ष के कितने सिरे हैं?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is the number for a die.",
+        "hi": "6 पासे का है।"
+       },
+       {
+        "en": "2 is one stage only.",
+        "hi": "2 सिर्फ़ एक चरण है।"
+       },
+       {
+        "en": "2 × 2 = 4 ends.",
+        "hi": "2 × 2 = 4 सिरे।"
+       },
+       {
+        "en": "8 would need three stages.",
+        "hi": "8 के लिए तीन चरण चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A coin is tossed twice. The probability of two tails is:",
+       "hi": "एक सिक्का दो बार उछाला जाता है। दो पट की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "3/4",
+        "hi": "3/4"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3/4 is at least one tail.",
+        "hi": "3/4 कम से कम एक पट है।"
+       },
+       {
+        "en": "1/2 is one tail only.",
+        "hi": "1/2 सिर्फ़ एक पट।"
+       },
+       {
+        "en": "2/4 equals 1/2, one tail only.",
+        "hi": "2/4 यानी 1/2, सिर्फ़ एक पट।"
+       },
+       {
+        "en": "1/2 × 1/2 = 1/4.",
+        "hi": "1/2 × 1/2 = 1/4।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Along one branch of a tree you should:",
+       "hi": "वृक्ष की एक शाखा के साथ तुम्हें करना चाहिए:"
+      },
+      "options": [
+       {
+        "en": "multiply",
+        "hi": "गुणा करना"
+       },
+       {
+        "en": "add them",
+        "hi": "जोड़ करना"
+       },
+       {
+        "en": "subtract",
+        "hi": "घटा करना"
+       },
+       {
+        "en": "divide it",
+        "hi": "भाग करना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Branch probabilities multiply along the path.",
+        "hi": "शाखा की प्रायिकताएँ रास्ते पर गुणा होती हैं।"
+       },
+       {
+        "en": "Adding gives more than 1 for two stages.",
+        "hi": "जोड़ने से दो चरणों पर 1 से ज़्यादा मिलता है।"
+       },
+       {
+        "en": "Subtracting can give a negative value.",
+        "hi": "घटाने से ऋणात्मक मान मिल सकता है।"
+       },
+       {
+        "en": "Dividing shrinks a probability wrongly.",
+        "hi": "भाग देना प्रायिकता को ग़लत तरीक़े से छोटा करता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bag has 1 red and 1 blue ball, drawn twice with replacement. The probability of two blues is:",
+       "hi": "एक थैले में 1 लाल और 1 नीली गेंद है, वापस रखकर दो बार निकाला जाता है। दो नीली की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "1/8",
+        "hi": "1/8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1/2 is one blue only.",
+        "hi": "1/2 सिर्फ़ एक नीली।"
+       },
+       {
+        "en": "1/2 × 1/2 = 1/4.",
+        "hi": "1/2 × 1/2 = 1/4।"
+       },
+       {
+        "en": "2/4 equals 1/2, one blue only.",
+        "hi": "2/4 यानी 1/2, सिर्फ़ एक नीली।"
+       },
+       {
+        "en": "1/8 is the chance for three draws.",
+        "hi": "1/8 तीन निकासियों की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The ends of a tree diagram together give:",
+       "hi": "वृक्ष आरेख के सिरे मिलकर देते हैं:"
+      },
+      "options": [
+       {
+        "en": "a single outcome",
+        "hi": "एक ही नतीजा है"
+       },
+       {
+        "en": "a single event",
+        "hi": "एक ही घटना होगी"
+       },
+       {
+        "en": "the sample space",
+        "hi": "प्रतिदर्श समष्टि"
+       },
+       {
+        "en": "a single fraction",
+        "hi": "एक भिन्न हिस्सा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One outcome is a single end, not all of them.",
+        "hi": "एक नतीजा एक सिरा है, सब नहीं।"
+       },
+       {
+        "en": "An event is only part of the ends.",
+        "hi": "घटना सिरों का सिर्फ़ एक हिस्सा है।"
+       },
+       {
+        "en": "Every path ends at one outcome, so the ends are the sample space.",
+        "hi": "हर रास्ता एक नतीजे पर ख़त्म होता है, इसलिए सिरे प्रतिदर्श समष्टि हैं।"
+       },
+       {
+        "en": "A fraction is a probability, not the ends.",
+        "hi": "भिन्न प्रायिकता है, सिरे नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A three-stage tree where each stage has two branches has how many ends?",
+       "hi": "तीन चरण वाले वृक्ष, जिसके हर चरण में दो शाखाएँ हैं, के कितने सिरे हैं?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "9 would need three branches at each stage.",
+        "hi": "9 के लिए हर चरण में तीन शाखाएँ चाहिए।"
+       },
+       {
+        "en": "4 is two stages.",
+        "hi": "4 दो चरण हैं।"
+       },
+       {
+        "en": "6 is three times two, not two cubed.",
+        "hi": "6 तीन गुणा दो है, दो का घन नहीं।"
+       },
+       {
+        "en": "2 × 2 × 2 = 8 ends.",
+        "hi": "2 × 2 × 2 = 8 सिरे।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A die is rolled twice. The probability of two sixes is:",
+       "hi": "एक पासा दो बार फेंका जाता है। दो छक्के की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/36",
+        "hi": "1/36"
+       },
+       {
+        "en": "2/36",
+        "hi": "2/36"
+       },
+       {
+        "en": "1/12",
+        "hi": "1/12"
+       },
+       {
+        "en": "1/18",
+        "hi": "1/18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1/6 × 1/6 = 1/36.",
+        "hi": "1/6 × 1/6 = 1/36।"
+       },
+       {
+        "en": "2/36 adds the two sixths.",
+        "hi": "2/36 दो छठे जोड़ देता है।"
+       },
+       {
+        "en": "1/12 is 3/36, too large.",
+        "hi": "1/12 यानी 3/36, बहुत बड़ा।"
+       },
+       {
+        "en": "1/6 is the chance of one six.",
+        "hi": "1/6 एक छक्के की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Across the ends of a tree that make up one event you should:",
+       "hi": "एक घटना बनाने वाले वृक्ष के सिरों पर तुम्हें करना चाहिए:"
+      },
+      "options": [
+       {
+        "en": "multiply",
+        "hi": "गुणा करना"
+       },
+       {
+        "en": "add them",
+        "hi": "जोड़ करना"
+       },
+       {
+        "en": "subtract",
+        "hi": "घटा करना"
+       },
+       {
+        "en": "divide it",
+        "hi": "भाग करना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Multiplying is for along one path, not across paths.",
+        "hi": "गुणा एक रास्ते पर होता है, रास्तों के आड़े नहीं।"
+       },
+       {
+        "en": "Separate paths that all make the event have their probabilities added.",
+        "hi": "घटना बनाने वाले अलग-अलग रास्तों की प्रायिकताएँ जोड़ी जाती हैं।"
+       },
+       {
+        "en": "Subtracting would remove outcomes that do make the event.",
+        "hi": "घटाने से वे नतीजे हट जाते जो घटना बनाते हैं।"
+       },
+       {
+        "en": "Dividing shrinks the total wrongly.",
+        "hi": "भाग देना जोड़ को ग़लत तरीक़े से छोटा करता है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q01",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bag holds 4 red, 3 green and 3 blue balls. One ball is drawn without looking.",
+     "hi": "एक थैले में 4 लाल, 3 हरी और 3 नीली गेंदें हैं। बिना देखे एक गेंद निकाली जाती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many balls are in the bag?",
+       "hi": "थैले में कितनी गेंदें हैं?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 adds the colours as if there were more of each.",
+        "hi": "12 रंगों को ऐसे जोड़ता है जैसे हर एक की ज़्यादा हों।"
+       },
+       {
+        "en": "9 drops one ball.",
+        "hi": "9 में एक गेंद छूटी।"
+       },
+       {
+        "en": "4 + 3 + 3 = 10.",
+        "hi": "4 + 3 + 3 = 10।"
+       },
+       {
+        "en": "7 leaves out the red balls.",
+        "hi": "7 में लाल गेंदें छूटीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability of drawing red is:",
+       "hi": "लाल निकलने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "10/4",
+        "hi": "10/4"
+       },
+       {
+        "en": "4/16",
+        "hi": "4/16"
+       },
+       {
+        "en": "6/10",
+        "hi": "6/10"
+       },
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10/4 is above 1, so it is not a probability.",
+        "hi": "10/4, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "4/6 divides by the non-red balls.",
+        "hi": "4/6 गैर-लाल गेंदों से भाग देता है।"
+       },
+       {
+        "en": "6/10 is the probability of not red.",
+        "hi": "6/10 लाल न होने की प्रायिकता है।"
+       },
+       {
+        "en": "4 red out of 10 gives 4/10.",
+        "hi": "10 में से 4 लाल, इसलिए 4/10।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability of drawing green or blue is:",
+       "hi": "हरी या नीली निकलने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "6/10",
+        "hi": "6/10"
+       },
+       {
+        "en": "4/10",
+        "hi": "4/10"
+       },
+       {
+        "en": "3/10",
+        "hi": "3/10"
+       },
+       {
+        "en": "10/6",
+        "hi": "10/6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "3 green plus 3 blue is 6 of the 10 balls.",
+        "hi": "3 हरी और 3 नीली, 10 में से 6।"
+       },
+       {
+        "en": "4/10 is the probability of red.",
+        "hi": "4/10 लाल की प्रायिकता है।"
+       },
+       {
+        "en": "3/10 is one colour only, not both.",
+        "hi": "3/10 सिर्फ़ एक रंग है, दोनों नहीं।"
+       },
+       {
+        "en": "10/6 is above 1, so it is not a probability.",
+        "hi": "10/6, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q02",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A die is rolled 60 times and the results are recorded: 1 appears 8 times, 2 appears 11 times, 3 appears 9 times, 4 appears 12 times, 5 appears 10 times, 6 appears 10 times.",
+     "hi": "एक पासा 60 बार फेंका गया और नतीजे लिखे गए: 1 आठ बार, 2 ग्यारह बार, 3 नौ बार, 4 बारह बार, 5 दस बार, 6 दस बार।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The experimental probability of a 3 is:",
+       "hi": "3 की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "9/51",
+        "hi": "9/51"
+       },
+       {
+        "en": "9/60",
+        "hi": "9/60"
+       },
+       {
+        "en": "3/60",
+        "hi": "3/60"
+       },
+       {
+        "en": "60/9",
+        "hi": "60/9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9/51 divides by the rolls that were not 3.",
+        "hi": "9/51 उन फेंकों से भाग देता है जो 3 नहीं थे।"
+       },
+       {
+        "en": "3 appeared 9 times out of 60 rolls, so 9/60.",
+        "hi": "60 फेंकों में 3 नौ बार आया, इसलिए 9/60।"
+       },
+       {
+        "en": "3/60 uses the face value as the count.",
+        "hi": "3/60 फलक के अंक को गिनती बना देता है।"
+       },
+       {
+        "en": "60/9 is above 1, so it is not a probability.",
+        "hi": "60/9, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The experimental probability of a 4 is:",
+       "hi": "4 की प्रायोगिक प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/60",
+        "hi": "4/60"
+       },
+       {
+        "en": "12/48",
+        "hi": "12/48"
+       },
+       {
+        "en": "12/60",
+        "hi": "12/60"
+       },
+       {
+        "en": "48/60",
+        "hi": "48/60"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4/60 uses the face value as the count.",
+        "hi": "4/60 फलक के अंक को गिनती बना देता है।"
+       },
+       {
+        "en": "12/48 divides by the non-4 rolls.",
+        "hi": "12/48 गैर-4 फेंकों से भाग देता है।"
+       },
+       {
+        "en": "4 appeared 12 times out of 60, so 12/60.",
+        "hi": "60 में 4 बारह बार आया, इसलिए 12/60।"
+       },
+       {
+        "en": "48/60 is the probability of not a 4.",
+        "hi": "48/60, 4 न आने की प्रायिकता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which face had the highest experimental probability?",
+       "hi": "किस फलक की प्रायोगिक प्रायिकता सबसे ज़्यादा थी?"
+      },
+      "options": [
+       {
+        "en": "Face 5",
+        "hi": "फलक 5"
+       },
+       {
+        "en": "Face 2",
+        "hi": "फलक 2"
+       },
+       {
+        "en": "Face 3",
+        "hi": "फलक 3"
+       },
+       {
+        "en": "Face 4",
+        "hi": "फलक 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Faces 5 and 6 came up 10 times each, which is not the highest.",
+        "hi": "फलक 5 और 6 दस-दस बार आए, वह सबसे ज़्यादा नहीं है।"
+       },
+       {
+        "en": "Face 2 came up 11 times, which is not the highest.",
+        "hi": "फलक 2 ग्यारह बार आया, वह सबसे ज़्यादा नहीं है।"
+       },
+       {
+        "en": "Face 3 came up 9 times, which is not the highest.",
+        "hi": "फलक 3 नौ बार आया, वह सबसे ज़्यादा नहीं है।"
+       },
+       {
+        "en": "Face 4 came up 12 times, the highest count.",
+        "hi": "फलक 4 बारह बार आया, सबसे ज़्यादा गिनती।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q03",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Two coins are tossed together. A player wins if exactly one head appears.",
+     "hi": "दो सिक्के एक साथ उछाले जाते हैं। खिलाड़ी जीतता है अगर ठीक एक चित आए।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many outcomes are in the sample space?",
+       "hi": "प्रतिदर्श समष्टि में कितने नतीजे हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "HH, HT, TH and TT give four outcomes.",
+        "hi": "HH, HT, TH और TT, चार नतीजे।"
+       },
+       {
+        "en": "2 is one coin only.",
+        "hi": "2 सिर्फ़ एक सिक्का।"
+       },
+       {
+        "en": "6 is a die.",
+        "hi": "6 पासा है।"
+       },
+       {
+        "en": "8 would need three coins.",
+        "hi": "8 के लिए तीन सिक्के चाहिए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many outcomes make exactly one head?",
+       "hi": "ठीक एक चित कितने नतीजे बनाते हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "1 would be two heads or two tails.",
+        "hi": "1 दो चित या दो पट होता।"
+       },
+       {
+        "en": "HT and TH are the two ways to get exactly one head.",
+        "hi": "HT और TH, ठीक एक चित के दो रास्ते।"
+       },
+       {
+        "en": "3 is at least one head.",
+        "hi": "3 कम से कम एक चित है।"
+       },
+       {
+        "en": "4 is every outcome.",
+        "hi": "4 सारे नतीजे हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability of winning is:",
+       "hi": "जीतने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "3/4",
+        "hi": "3/4"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "4/4",
+        "hi": "4/4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3/4 is at least one head.",
+        "hi": "3/4 कम से कम एक चित।"
+       },
+       {
+        "en": "1/4 is two heads only.",
+        "hi": "1/4 सिर्फ़ दो चित।"
+       },
+       {
+        "en": "2 of the 4 outcomes give exactly one head.",
+        "hi": "4 में से 2 नतीजे ठीक एक चित देते हैं।"
+       },
+       {
+        "en": "4/4 would mean winning every time.",
+        "hi": "4/4 का मतलब हर बार जीत।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q04",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A spinner has four equal sections: red, blue, green and yellow. It is spun twice.",
+     "hi": "एक स्पिनर में चार बराबर भाग हैं: लाल, नीला, हरा और पीला। इसे दो बार घुमाया जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The probability of red on one spin is:",
+       "hi": "एक बार घुमाने पर लाल की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/1",
+        "hi": "4/1"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       },
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4/1 is above 1, so it is not a probability.",
+        "hi": "4/1, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "1/2 would need two red sections.",
+        "hi": "1/2 के लिए दो लाल भाग चाहिए।"
+       },
+       {
+        "en": "2/4 equals 1/2, also two red sections.",
+        "hi": "2/4 यानी 1/2, दो लाल भाग।"
+       },
+       {
+        "en": "One red section out of four equal sections gives 1/4.",
+        "hi": "चार बराबर भागों में एक लाल, इसलिए 1/4।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability of red both times is:",
+       "hi": "दोनों बार लाल की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "1/16",
+        "hi": "1/16"
+       },
+       {
+        "en": "2/16",
+        "hi": "2/16"
+       },
+       {
+        "en": "1/32",
+        "hi": "1/32"
+       },
+       {
+        "en": "1/64",
+        "hi": "1/64"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1/4 × 1/4 = 1/16.",
+        "hi": "1/4 × 1/4 = 1/16।"
+       },
+       {
+        "en": "2/4 adds instead of multiplying.",
+        "hi": "2/4 गुणा की जगह जोड़ता है।"
+       },
+       {
+        "en": "1/8 is the chance for three sections, not four.",
+        "hi": "1/8 तीन भागों की प्रायिकता है, चार की नहीं।"
+       },
+       {
+        "en": "1/4 is one spin only.",
+        "hi": "1/4 सिर्फ़ एक बार घुमाना है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability of two different colours is:",
+       "hi": "दो अलग रंगों की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "4/16",
+        "hi": "4/16"
+       },
+       {
+        "en": "12/16",
+        "hi": "12/16"
+       },
+       {
+        "en": "8/16",
+        "hi": "8/16"
+       },
+       {
+        "en": "16/16",
+        "hi": "16/16"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4/16 is the chance of the same colour twice.",
+        "hi": "4/16 दो बार एक ही रंग की प्रायिकता है।"
+       },
+       {
+        "en": "Only the four same-colour pairs fail, so 16 − 4 = 12 of the 16.",
+        "hi": "सिर्फ़ चार एक-रंग जोड़े बाहर हैं, इसलिए 16 में से 12।"
+       },
+       {
+        "en": "8/16 counts only two of the four colours.",
+        "hi": "8/16 चार में से सिर्फ़ दो रंग गिनता है।"
+       },
+       {
+        "en": "16/16 would mean different colours every time.",
+        "hi": "16/16 का मतलब हर बार अलग रंग।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q05",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A school has 300 students: 120 walk, 90 cycle and 90 come by bus. A student is chosen at random.",
+     "hi": "एक स्कूल में 300 विद्यार्थी हैं: 120 पैदल, 90 साइकिल से और 90 बस से आते हैं। एक विद्यार्थी यादृच्छिक रूप से चुना जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The probability that the student walks is:",
+       "hi": "विद्यार्थी के पैदल होने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "2.50",
+        "hi": "2.50"
+       },
+       {
+        "en": "0.30",
+        "hi": "0.30"
+       },
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       },
+       {
+        "en": "0.12",
+        "hi": "0.12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2.50 is above 1, so it is not a probability.",
+        "hi": "2.50, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "0.30 is the share who cycle or come by bus.",
+        "hi": "0.30 साइकिल या बस वालों का हिस्सा है।"
+       },
+       {
+        "en": "120 ÷ 300 = 0.40.",
+        "hi": "120 ÷ 300 = 0.40।"
+       },
+       {
+        "en": "0.12 is 120 ÷ 1000.",
+        "hi": "0.12 यानी 120 ÷ 1000।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The probability that the student does not walk is:",
+       "hi": "विद्यार्थी के पैदल न होने की प्रायिकता है:"
+      },
+      "options": [
+       {
+        "en": "0.90",
+        "hi": "0.90"
+       },
+       {
+        "en": "0.40",
+        "hi": "0.40"
+       },
+       {
+        "en": "1.60",
+        "hi": "1.60"
+       },
+       {
+        "en": "0.60",
+        "hi": "0.60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0.90 is the share who cycle or come by bus together.",
+        "hi": "0.90 साइकिल और बस वालों का कुल हिस्सा है।"
+       },
+       {
+        "en": "0.40 is the share who do walk.",
+        "hi": "0.40 पैदल वालों का हिस्सा है।"
+       },
+       {
+        "en": "1.60 is above 1, so it is not a probability.",
+        "hi": "1.60, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+       },
+       {
+        "en": "180 ÷ 300 = 0.60, and it is also 1 − 0.40.",
+        "hi": "180 ÷ 300 = 0.60, और यह 1 − 0.40 भी है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which pair of groups has equal shares?",
+       "hi": "किस जोड़ी समूहों के हिस्से बराबर हैं?"
+      },
+      "options": [
+       {
+        "en": "both 90",
+        "hi": "दोनों 90"
+       },
+       {
+        "en": "both 120",
+        "hi": "दोनों 120"
+       },
+       {
+        "en": "both 60",
+        "hi": "दोनों 60"
+       },
+       {
+        "en": "both 180",
+        "hi": "दोनों 180"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "90 cyclists and 90 bus users are equal counts in the same group.",
+        "hi": "90 साइकिल और 90 बस वाले एक ही समूह में बराबर गिनती हैं।"
+       },
+       {
+        "en": "120 and 90 differ by 30.",
+        "hi": "120 और 90 में 30 का फ़र्क़ है।"
+       },
+       {
+        "en": "300 and 120 are the whole and a part.",
+        "hi": "300 पूरा है और 120 एक हिस्सा।"
+       },
+       {
+        "en": "120 and 180 differ by 60.",
+        "hi": "120 और 180 में 60 का फ़र्क़ है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q06",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "The probability of a certain event is 1.",
+     "hi": "पक्की घटना की प्रायिकता 1 है।"
+    },
+    "reason": {
+     "en": "A certain event includes every outcome in the sample space.",
+     "hi": "पक्की घटना में प्रतिदर्श समष्टि का हर नतीजा शामिल है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true, and covering every outcome is exactly why the probability is 1.",
+      "hi": "दोनों सही हैं, और हर नतीजा शामिल होना ही 1 होने का कारण है।"
+     },
+     {
+      "en": "Both are true, but covering the space is the reason, not an unrelated fact.",
+      "hi": "दोनों सही हैं, पर स्थान ढकना ही कारण है, कोई अलग बात नहीं।"
+     },
+     {
+      "en": "The assertion is true, so this cannot be the answer.",
+      "hi": "कथन सही है, इसलिए यह जवाब नहीं हो सकता।"
+     },
+     {
+      "en": "The assertion is true, so this cannot be the answer.",
+      "hi": "कथन सही है, इसलिए यह जवाब नहीं हो सकता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q07",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Two dice are rolled. A total of 7 and a total of 8 are equally likely.",
+     "hi": "दो पासे फेंके जाते हैं। योग 7 और योग 8 बराबर मुमकिन हैं।"
+    },
+    "reason": {
+     "en": "Seven can be made in six ways and eight in five ways.",
+     "hi": "सात छह तरीक़े से और आठ पाँच तरीक़े से बनता है।"
+    },
+    "answer": 2,
+    "why": [
+     {
+      "en": "The assertion is false, and the reason gives the right counts.",
+      "hi": "कथन ग़लत है, और कारण सही गिनती देता है।"
+     },
+     {
+      "en": "The reason is true, but it does not make them equally likely.",
+      "hi": "कारण सही है, पर इससे वे बराबर मुमकिन नहीं हो जाते।"
+     },
+     {
+      "en": "Six ways against five means 7 is more likely, so only the reason is true.",
+      "hi": "छह बनाम पाँच का मतलब 7 ज़्यादा मुमकिन, इसलिए सिर्फ़ कारण सही है।"
+     },
+     {
+      "en": "The reason is true, so this cannot be the answer.",
+      "hi": "कारण सही है, इसलिए यह जवाब नहीं हो सकता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q08",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Experimental probability always equals theoretical probability.",
+     "hi": "प्रायोगिक प्रायिकता हमेशा सैद्धांतिक प्रायिकता के बराबर होती है।"
+    },
+    "reason": {
+     "en": "Experimental probability comes from trials and theoretical from counting outcomes.",
+     "hi": "प्रायोगिक प्रायिकता कोशिशों से और सैद्धांतिक नतीजे गिनने से आती है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false, and the reason explains why they differ.",
+      "hi": "कथन ग़लत है, और कारण बताता है कि वे अलग क्यों हैं।"
+     },
+     {
+      "en": "The reason is true, but it is not the explanation asked for.",
+      "hi": "कारण सही है, पर पूछी गई व्याख्या नहीं।"
+     },
+     {
+      "en": "The assertion is false, so this cannot be the answer.",
+      "hi": "कथन ग़लत है, इसलिए यह जवाब नहीं हो सकता।"
+     },
+     {
+      "en": "The assertion is false and the reason is true: trials scatter around the counted value.",
+      "hi": "कथन ग़लत है और कारण सही: कोशिशें गिने हुए मान के आसपास बिखरती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q09",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A table shows four groups and the number who wear glasses: A 20 of 100, B 30 of 200, C 15 of 50, D 40 of 400. Which group has the highest share?",
+     "hi": "एक तालिका चार समूह और चश्मा पहनने वालों की संख्या दिखाती है: A 100 में 20, B 200 में 30, C 50 में 15, D 400 में 40। किस समूह का हिस्सा सबसे ज़्यादा है?"
+    },
+    "options": [
+     {
+      "en": "0.20",
+      "hi": "0.20"
+     },
+     {
+      "en": "0.30",
+      "hi": "0.30"
+     },
+     {
+      "en": "0.15",
+      "hi": "0.15"
+     },
+     {
+      "en": "0.10",
+      "hi": "0.10"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "0.20 is A's share.",
+      "hi": "0.20 A का हिस्सा है।"
+     },
+     {
+      "en": "C gives 15 ÷ 50 = 0.30, the highest of the four.",
+      "hi": "C से 15 ÷ 50 = 0.30, चारों में सबसे ज़्यादा।"
+     },
+     {
+      "en": "0.15 is B's share.",
+      "hi": "0.15 B का हिस्सा है।"
+     },
+     {
+      "en": "0.10 is D's share.",
+      "hi": "0.10 D का हिस्सा है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A bag holds 3 red and 9 blue balls. The probability of red is:",
+     "hi": "एक थैले में 3 लाल और 9 नीली गेंदें हैं। लाल की प्रायिकता है:"
+    },
+    "options": [
+     {
+      "en": "9/12",
+      "hi": "9/12"
+     },
+     {
+      "en": "3/18",
+      "hi": "3/18"
+     },
+     {
+      "en": "3/12",
+      "hi": "3/12"
+     },
+     {
+      "en": "12/3",
+      "hi": "12/3"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "9/12 is the probability of blue.",
+      "hi": "9/12 नीली की प्रायिकता है।"
+     },
+     {
+      "en": "3/9 divides by the blue count.",
+      "hi": "3/9 नीली गिनती से भाग देता है।"
+     },
+     {
+      "en": "3 red out of 12 gives 3/12.",
+      "hi": "12 में से 3 लाल, इसलिए 3/12।"
+     },
+     {
+      "en": "12/3 is above 1, so it is not a probability.",
+      "hi": "12/3, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A die is rolled once. The probability of a 3 or a 4 is:",
+     "hi": "एक पासा एक बार फेंका जाता है। 3 या 4 आने की प्रायिकता है:"
+    },
+    "options": [
+     {
+      "en": "6/2",
+      "hi": "6/2"
+     },
+     {
+      "en": "1/6",
+      "hi": "1/6"
+     },
+     {
+      "en": "4/6",
+      "hi": "4/6"
+     },
+     {
+      "en": "2/6",
+      "hi": "2/6"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "6/2 is above 1, so it is not a probability.",
+      "hi": "6/2, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+     },
+     {
+      "en": "1/6 counts only one face.",
+      "hi": "1/6 सिर्फ़ एक फलक गिनता है।"
+     },
+     {
+      "en": "4/6 counts four faces.",
+      "hi": "4/6 चार फलक गिनता है।"
+     },
+     {
+      "en": "Two favourable faces out of six gives 2/6.",
+      "hi": "छह में से दो अनुकूल फलक, इसलिए 2/6।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Two dice are rolled. The number of ways to make a total of 7 is:",
+     "hi": "दो पासे फेंके जाते हैं। योग 7 बनाने के कितने तरीक़े हैं?"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1) give six ways.",
+      "hi": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1), छह तरीक़े।"
+     },
+     {
+      "en": "5 is the number of ways to make 8.",
+      "hi": "5 योग 8 बनाने के तरीक़े हैं।"
+     },
+     {
+      "en": "7 is the total itself, not the number of ways.",
+      "hi": "7 योग है, तरीक़ों की संख्या नहीं।"
+     },
+     {
+      "en": "12 is the largest total, not a count of ways.",
+      "hi": "12 सबसे बड़ा योग है, तरीक़ों की गिनती नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A survey of 400 people finds 60 who read daily. The probability of reading daily is:",
+     "hi": "400 लोगों के सर्वे में 60 रोज़ पढ़ते हैं। रोज़ पढ़ने की प्रायिकता है:"
+    },
+    "options": [
+     {
+      "en": "0.60",
+      "hi": "0.60"
+     },
+     {
+      "en": "0.15",
+      "hi": "0.15"
+     },
+     {
+      "en": "6.67",
+      "hi": "6.67"
+     },
+     {
+      "en": "0.06",
+      "hi": "0.06"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "0.60 is 60 ÷ 100.",
+      "hi": "0.60 यानी 60 ÷ 100।"
+     },
+     {
+      "en": "60 ÷ 400 = 0.15.",
+      "hi": "60 ÷ 400 = 0.15।"
+     },
+     {
+      "en": "6.67 is above 1, so it is not a probability.",
+      "hi": "6.67, 1 से ऊपर है, इसलिए प्रायिकता नहीं।"
+     },
+     {
+      "en": "0.06 is 60 ÷ 1000.",
+      "hi": "0.06 यानी 60 ÷ 1000।"
+     }
+    ]
+   },
+   {
+    "id": "test-q14",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A fair coin has landed heads five times in a row. The probability that the next toss is heads is:",
+     "hi": "एक साधारण सिक्का पाँच बार लगातार चित आया। अगली उछाल में चित की प्रायिकता है:"
+    },
+    "options": [
+     {
+      "en": "5/6",
+      "hi": "5/6"
+     },
+     {
+      "en": "1/6",
+      "hi": "1/6"
+     },
+     {
+      "en": "1/2",
+      "hi": "1/2"
+     },
+     {
+      "en": "1/1",
+      "hi": "1/1"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "5/6 treats past results as a debt.",
+      "hi": "5/6 पिछले नतीजों को क़र्ज़ मान लेता है।"
+     },
+     {
+      "en": "1/6 has no basis on a coin.",
+      "hi": "1/6 का सिक्के पर कोई आधार नहीं।"
+     },
+     {
+      "en": "A fair coin has no memory, so heads stays 1/2.",
+      "hi": "साधारण सिक्के को याद नहीं रहता, इसलिए चित 1/2 ही है।"
+     },
+     {
+      "en": "1/1 would make heads certain.",
+      "hi": "1/1 चित को पक्का बना देता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q15",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The probabilities of all the outcomes of an experiment add up to:",
+     "hi": "किसी प्रयोग के सारे नतीजों की प्रायिकताएँ मिलकर कितनी होती हैं?"
+    },
+    "options": [
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "3 is not a possible total.",
+      "hi": "3 मुमकिन जोड़ नहीं है।"
+     },
+     {
+      "en": "0 would mean nothing can happen.",
+      "hi": "0 का मतलब कुछ न हो सके।"
+     },
+     {
+      "en": "2 double-counts the certainty.",
+      "hi": "2 पक्केपन को दुगुना गिनता है।"
+     },
+     {
+      "en": "The outcomes cover everything, so they sum to 1.",
+      "hi": "नतीजे सब कुछ ढक देते हैं, इसलिए जोड़ 1।"
+     }
+    ]
+   },
+   {
+    "id": "test-q16",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A bag holds 6 red and 4 blue balls. Find the probability of red and the probability of blue, and say why they add to 1.",
+     "hi": "एक थैले में 6 लाल और 4 नीली गेंदें हैं। लाल और नीली की प्रायिकता निकालो, और बताओ कि वे 1 क्यों होती हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Red is 6/10 = 0.60 and blue is 4/10 = 0.40. They add to 1 because every draw is either red or blue, so the two outcomes cover the whole sample space.",
+     "hi": "लाल 6/10 = 0.60 और नीली 4/10 = 0.40 है। वे 1 होते हैं क्योंकि हर निकासी या लाल है या नीली, इसलिए दोनों नतीजे पूरी प्रतिदर्श समष्टि ढक देते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Gives 6/10 and 4/10.",
+      "hi": "6/10 और 4/10 देता है।"
+     },
+     {
+      "en": "Says the two outcomes cover every draw, so they sum to 1.",
+      "hi": "बताता है कि दोनों नतीजे हर निकासी ढकते हैं, इसलिए जोड़ 1।"
+     }
+    ]
+   },
+   {
+    "id": "test-q17",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "A die is rolled 40 times and 6 appears 8 times. Find the experimental probability of a 6 and say how it compares with the theoretical value.",
+     "hi": "एक पासा 40 बार फेंका गया और 6 आठ बार आया। 6 की प्रायोगिक प्रायिकता निकालो और बताओ वह सैद्धांतिक मान से कैसी है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Experimental is 8/40 = 0.20. Theoretical is 1/6 ≈ 0.167, so the experimental value is a little higher, which is ordinary variation in 40 rolls.",
+     "hi": "प्रायोगिक 8/40 = 0.20 है। सैद्धांतिक 1/6 ≈ 0.167 है, इसलिए प्रायोगिक मान थोड़ा ऊपर है, जो 40 फेंकों में सामान्य बदलाव है।"
+    },
+    "rubric": [
+     {
+      "en": "Finds 8/40 = 0.20.",
+      "hi": "8/40 = 0.20 निकालता है।"
+     },
+     {
+      "en": "Compares with 1/6 and calls the gap ordinary variation.",
+      "hi": "1/6 से तुलना करके अंतर को सामान्य बदलाव कहता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q18",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Two coins are tossed. Write the sample space and find the probability of at least one head.",
+     "hi": "दो सिक्के उछाले जाते हैं। प्रतिदर्श समष्टि लिखो और कम से कम एक चित की प्रायिकता निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The sample space is HH, HT, TH, TT. Three of the four have at least one head, so the probability is 3/4.",
+     "hi": "प्रतिदर्श समष्टि HH, HT, TH, TT है। चार में से तीन में कम से कम एक चित है, इसलिए प्रायिकता 3/4।"
+    },
+    "rubric": [
+     {
+      "en": "Lists all four outcomes.",
+      "hi": "चारों नतीजे लिखता है।"
+     },
+     {
+      "en": "Counts three favourable outcomes and gives 3/4.",
+      "hi": "तीन अनुकूल नतीजे गिनकर 3/4 देता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q19",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why a tree diagram helps with two things happening in turn, and give the number of ends for two coin tosses.",
+     "hi": "समझाओ कि बारी-बारी से दो चीज़ें होने में वृक्ष आरेख कैसे मदद करता है, और दो सिक्का उछालों के सिरों की संख्या बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The tree draws a branch for every possibility at each stage, so no path is missed. Two tosses give 2 × 2 = 4 ends: HH, HT, TH, TT.",
+     "hi": "वृक्ष हर चरण पर हर मुमकिनता की शाखा खींचता है, इसलिए कोई रास्ता नहीं छूटता। दो उछाल 2 × 2 = 4 सिरे देते हैं: HH, HT, TH, TT।"
+    },
+    "rubric": [
+     {
+      "en": "Says the tree shows every possibility at each stage.",
+      "hi": "बताता है कि वृक्ष हर चरण पर हर मुमकिनता दिखाता है।"
+     },
+     {
+      "en": "Gives four ends and lists them.",
+      "hi": "चार सिरे देता है और उन्हें लिखता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q20",
+    "type": "long",
+    "bloom": "create",
+    "q": {
+     "en": "Two dice are rolled together. Find the number of outcomes in the sample space, the probability of a total of 7, the probability of a total of 12, and the probability of a total of 2. Then say which of 7, 12 and 2 is most likely and why.",
+     "hi": "दो पासे एक साथ फेंके जाते हैं। प्रतिदर्श समष्टि में नतीजों की संख्या, योग 7 की प्रायिकता, योग 12 की प्रायिकता और योग 2 की प्रायिकता निकालो। फिर बताओ 7, 12 और 2 में कौन सबसे मुमकिन है और क्यों।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "The sample space has 6 × 6 = 36 outcomes. A total of 7 comes in six ways, so 6/36 = 1/6. A total of 12 comes only from (6,6), so 1/36. A total of 2 comes only from (1,1), so 1/36. Seven is the most likely of the three because it has six ways against one for each of the others.",
+     "hi": "प्रतिदर्श समष्टि में 6 × 6 = 36 नतीजे हैं। योग 7 छह तरीक़े से आता है, इसलिए 6/36 = 1/6। योग 12 सिर्फ़ (6,6) से, इसलिए 1/36। योग 2 सिर्फ़ (1,1) से, इसलिए 1/36। तीनों में सात सबसे मुमकिन है क्योंकि उसके छह रास्ते हैं जबकि बाक़ी दोनों का एक-एक।"
+    },
+    "rubric": [
+     {
+      "en": "Gives 36 outcomes in the sample space.",
+      "hi": "प्रतिदर्श समष्टि में 36 नतीजे बताता है।"
+     },
+     {
+      "en": "Finds 6/36 for a total of 7.",
+      "hi": "योग 7 के लिए 6/36 निकालता है।"
+     },
+     {
+      "en": "Finds 1/36 for a total of 12.",
+      "hi": "योग 12 के लिए 1/36 निकालता है।"
+     },
+     {
+      "en": "Finds 1/36 for a total of 2.",
+      "hi": "योग 2 के लिए 1/36 निकालता है।"
+     },
+     {
+      "en": "Says 7 is most likely because it has six ways against one.",
+      "hi": "कहता है 7 सबसे मुमकिन है क्योंकि उसके छह रास्ते हैं, बाक़ी के एक।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh107"
+ },
+ "status": "draft"
+}

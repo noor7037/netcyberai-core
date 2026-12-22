@@ -1,0 +1,1190 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch02",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": {
+  "en": "Oceans and Continents",
+  "hi": "महासागर और महाद्वीप"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fees102.pdf",
+ "topics": [
+  {
+   "n": "2.1",
+   "title": {
+    "en": "Land and water on the Earth: the oceans",
+    "hi": "पृथ्वी पर ज़मीन और पानी: महासागर"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch02-oceans"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.2",
+   "title": {
+    "en": "Continents",
+    "hi": "महाद्वीप"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch02-continents"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.3",
+   "title": {
+    "en": "Water: salty and fresh, and the water crisis",
+    "hi": "पानी: खारा और मीठा, और पानी का संकट"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch02-saltfresh"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4",
+   "title": {
+    "en": "Life in the oceans",
+    "hi": "महासागरों में जीवन"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch02-oceanfacts"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch02-oceans",
+   "topic": "2.1",
+   "template": "atlas",
+   "title": {
+    "en": "The five oceans",
+    "hi": "पाँच महासागर"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "base": "world",
+    "show": [
+     "pacific",
+     "atlantic",
+     "indian",
+     "arctic",
+     "southern"
+    ],
+    "facts": {
+     "pacific": {
+      "en": "The largest and deepest ocean. It is wider than all the land of the Earth put together.",
+      "hi": "सबसे बड़ा और सबसे गहरा महासागर। यह पृथ्वी की सारी ज़मीन को मिलाकर भी उससे चौड़ा है।"
+     },
+     "atlantic": {
+      "en": "The second largest. The Americas lie on one side of it, Europe and Africa on the other.",
+      "hi": "दूसरा सबसे बड़ा। एक तरफ़ अमेरिका महाद्वीप हैं, दूसरी तरफ़ यूरोप और अफ़्रीका।"
+     },
+     "indian": {
+      "en": "The only ocean named after a country. India's peninsula points into it.",
+      "hi": "यही एक महासागर है जिसका नाम किसी देश पर पड़ा है। भारत का प्रायद्वीप इसी में आगे बढ़ा हुआ है।"
+     },
+     "arctic": {
+      "en": "The smallest and shallowest ocean. It lies around the North Pole and stays covered with ice for much of the year.",
+      "hi": "सबसे छोटा और सबसे कम गहरा महासागर। यह उत्तरी ध्रुव के चारों ओर है और साल के ज़्यादातर समय बर्फ़ से ढका रहता है।"
+     },
+     "southern": {
+      "en": "The ring of water around Antarctica. It was given the name Southern Ocean only in the year 2000.",
+      "hi": "अंटार्कटिका के चारों ओर पानी का छल्ला। इसे दक्षिणी महासागर का नाम सन 2000 में ही मिला।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:indian",
+     "expect": "read",
+     "say": {
+      "en": "Tap the ocean that lies south of India and read its line.",
+      "hi": "उस महासागर को दबाओ जो भारत के दक्षिण में है और उसकी पंक्ति पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you tap it: which ocean do you think is the biggest?",
+      "hi": "दबाने से पहले सोचो: तुम्हें क्या लगता है, सबसे बड़ा महासागर कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "pacific",
+       "en": "Pacific Ocean",
+       "hi": "प्रशांत महासागर"
+      },
+      {
+       "id": "atlantic",
+       "en": "Atlantic Ocean",
+       "hi": "अटलांटिक महासागर"
+      },
+      {
+       "id": "arctic",
+       "en": "Arctic Ocean",
+       "hi": "आर्कटिक महासागर"
+      }
+     ],
+     "answer": "pacific"
+    },
+    {
+     "kind": "do",
+     "target": "place:pacific",
+     "expect": "read",
+     "say": {
+      "en": "Tap the Pacific Ocean. Look how much of the map it takes.",
+      "hi": "प्रशांत महासागर दबाओ। देखो यह नक्शे का कितना हिस्सा लेता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:arctic",
+     "expect": "read",
+     "say": {
+      "en": "Now tap the ocean at the top of the map, round the North Pole.",
+      "hi": "अब नक्शे के ऊपर वाला महासागर दबाओ, जो उत्तरी ध्रुव के चारों ओर है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:southern",
+     "expect": "read",
+     "say": {
+      "en": "Last, tap the ring of water round Antarctica at the bottom.",
+      "hi": "आख़िर में नीचे अंटार्कटिका के चारों ओर पानी का छल्ला दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Earth has five oceans: Pacific, Atlantic, Indian, Southern and Arctic. The Pacific is the largest and the deepest; the Arctic is the smallest and the shallowest. The Southern Ocean is the ring round Antarctica and got its name in 2000. The lines drawn between oceans are only a convention: water flows from one into the next, so all five are really one connected body of water.",
+      "hi": "पृथ्वी पर पाँच महासागर हैं: प्रशांत, अटलांटिक, हिंद, दक्षिणी और आर्कटिक। प्रशांत सबसे बड़ा और सबसे गहरा है; आर्कटिक सबसे छोटा और सबसे कम गहरा। दक्षिणी महासागर अंटार्कटिका के चारों ओर का छल्ला है और उसे यह नाम 2000 में मिला। महासागरों के बीच खींची रेखाएँ सिर्फ़ एक तयशुदा बात हैं: पानी एक से दूसरे में बहता रहता है, इसलिए पाँचों असल में जुड़ा हुआ एक ही जल है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the largest ocean?",
+        "hi": "सबसे बड़ा महासागर कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Pacific Ocean",
+         "hi": "प्रशांत महासागर"
+        },
+        {
+         "en": "Indian Ocean",
+         "hi": "हिंद महासागर"
+        },
+        {
+         "en": "Arctic Ocean",
+         "hi": "आर्कटिक महासागर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The Pacific is the largest. It is wider than all the land of the Earth put together.",
+        "hi": "प्रशांत सबसे बड़ा है। यह पृथ्वी की सारी ज़मीन को मिलाकर भी उससे चौड़ा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The Indian Ocean is big, but much smaller than the Pacific.",
+         "hi": "हिंद महासागर बड़ा है, पर प्रशांत से बहुत छोटा।"
+        },
+        {
+         "en": "The Arctic is the smallest ocean, round the North Pole.",
+         "hi": "आर्कटिक सबसे छोटा महासागर है, उत्तरी ध्रुव के चारों ओर।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which ocean lies south of India?",
+        "hi": "भारत के दक्षिण में कौन-सा महासागर है?"
+       },
+       "options": [
+        {
+         "en": "Atlantic Ocean",
+         "hi": "अटलांटिक महासागर"
+        },
+        {
+         "en": "Indian Ocean",
+         "hi": "हिंद महासागर"
+        },
+        {
+         "en": "Southern Ocean",
+         "hi": "दक्षिणी महासागर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The Indian Ocean touches India's south. The Arabian Sea and the Bay of Bengal are parts of it.",
+        "hi": "हिंद महासागर भारत के दक्षिण से लगता है। अरब सागर और बंगाल की खाड़ी इसी के हिस्से हैं।"
+       },
+       "wrong": [
+        {
+         "en": "The Atlantic lies between the Americas and Europe and Africa.",
+         "hi": "अटलांटिक अमेरिका और यूरोप-अफ़्रीका के बीच है।"
+        },
+        "",
+        {
+         "en": "The Southern Ocean is the ring round Antarctica, far to the south.",
+         "hi": "दक्षिणी महासागर अंटार्कटिका के चारों ओर है, बहुत दूर दक्षिण में।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A sailor sails right round Antarctica. Which ocean is she in?",
+        "hi": "एक नाविक अंटार्कटिका के चारों ओर जहाज़ चलाती है। वह किस महासागर में है?"
+       },
+       "options": [
+        {
+         "en": "Arctic Ocean",
+         "hi": "आर्कटिक महासागर"
+        },
+        {
+         "en": "Pacific Ocean",
+         "hi": "प्रशांत महासागर"
+        },
+        {
+         "en": "Southern Ocean",
+         "hi": "दक्षिणी महासागर"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The Southern Ocean is the ring of water round Antarctica.",
+        "hi": "दक्षिणी महासागर अंटार्कटिका के चारों ओर पानी का छल्ला है।"
+       },
+       "wrong": [
+        {
+         "en": "The Arctic is round the North Pole, at the other end of the Earth.",
+         "hi": "आर्कटिक उत्तरी ध्रुव के चारों ओर है, धरती के दूसरे सिरे पर।"
+        },
+        {
+         "en": "The Pacific touches Antarctica but does not ring it.",
+         "hi": "प्रशांत अंटार्कटिका को छूता है, पर उसके चारों ओर नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now tap all five oceans and read each line: the Atlantic lies between the Americas and Europe and Africa. Then find the two oceans that touch India.",
+      "hi": "अब पाँचों महासागर दबाओ और हर पंक्ति पढ़ो: अटलांटिक अमेरिका और यूरोप-अफ़्रीका के बीच है। फिर वे दो महासागर ढूँढ़ो जो भारत को छूते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch02-continents",
+   "topic": "2.2",
+   "template": "atlas",
+   "title": {
+    "en": "The seven continents",
+    "hi": "सात महाद्वीप"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "base": "world",
+    "show": [
+     "asia",
+     "africa",
+     "north-america",
+     "south-america",
+     "europe",
+     "australia",
+     "antarctica"
+    ],
+    "facts": {
+     "asia": {
+      "en": "The largest continent. More people live here than on all the other continents together.",
+      "hi": "सबसे बड़ा महाद्वीप। यहाँ बाक़ी सारे महाद्वीपों को मिलाकर भी उससे ज़्यादा लोग रहते हैं।"
+     },
+     "africa": {
+      "en": "The only continent that the Equator and both tropics cross. The Sahara, the world's largest hot desert, is here.",
+      "hi": "यही एक महाद्वीप है जिसे भूमध्य रेखा और दोनों उष्ण कटिबंध काटते हैं। दुनिया का सबसे बड़ा गर्म रेगिस्तान, सहारा, यहीं है।"
+     },
+     "north-america": {
+      "en": "The third largest continent. It lies wholly north of the Equator.",
+      "hi": "तीसरा सबसे बड़ा महाद्वीप। यह पूरा भूमध्य रेखा के उत्तर में है।"
+     },
+     "south-america": {
+      "en": "The fourth largest. The Amazon, the river with the most water in the world, runs through it.",
+      "hi": "चौथा सबसे बड़ा। दुनिया की सबसे ज़्यादा पानी वाली नदी, अमेज़न, इसी में बहती है।"
+     },
+     "europe": {
+      "en": "Small, and joined to Asia by land: the two together are one landmass called Eurasia.",
+      "hi": "छोटा, और ज़मीन से एशिया से जुड़ा: दोनों मिलकर एक ही भूभाग हैं, जिसे यूरेशिया कहते हैं।"
+     },
+     "australia": {
+      "en": "The smallest continent. It is also an island, and the only continent that is one country.",
+      "hi": "सबसे छोटा महाद्वीप। यह एक द्वीप भी है, और यही एक महाद्वीप है जो एक ही देश है।"
+     },
+     "antarctica": {
+      "en": "The coldest continent, covered with ice. No country owns it; many countries agreed to keep it for science.",
+      "hi": "सबसे ठंडा महाद्वीप, बर्फ़ से ढका। इसे कोई देश अपना नहीं कहता; कई देशों ने मिलकर इसे विज्ञान के लिए रखा है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:asia",
+     "expect": "read",
+     "say": {
+      "en": "Tap the continent India is part of.",
+      "hi": "उस महाद्वीप को दबाओ जिसका हिस्सा भारत है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which continent do you think is the smallest?",
+      "hi": "तुम्हें क्या लगता है, सबसे छोटा महाद्वीप कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "europe",
+       "en": "Europe",
+       "hi": "यूरोप"
+      },
+      {
+       "id": "australia",
+       "en": "Australia",
+       "hi": "ऑस्ट्रेलिया"
+      },
+      {
+       "id": "antarctica",
+       "en": "Antarctica",
+       "hi": "अंटार्कटिका"
+      }
+     ],
+     "answer": "australia"
+    },
+    {
+     "kind": "do",
+     "target": "place:australia",
+     "expect": "read",
+     "say": {
+      "en": "Tap Australia and read its line.",
+      "hi": "ऑस्ट्रेलिया दबाओ और उसकी पंक्ति पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:africa",
+     "expect": "read",
+     "say": {
+      "en": "Now tap the continent that the Equator cuts through the middle.",
+      "hi": "अब उस महाद्वीप को दबाओ जिसे भूमध्य रेखा बीच से काटती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:antarctica",
+     "expect": "read",
+     "say": {
+      "en": "Tap the white continent along the bottom of the map.",
+      "hi": "नक्शे के नीचे की तरफ़ सफ़ेद महाद्वीप दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The land of the Earth is divided into seven continents: Asia, Africa, North America, South America, Antarctica, Europe and Australia. Asia is the largest and Australia the smallest. Africa is the only one that the Equator and both tropics cross. Europe and Asia are joined by land, but they are counted as two continents. Antarctica is ice and belongs to no country.",
+      "hi": "पृथ्वी की ज़मीन सात महाद्वीपों में बाँटी गई है: एशिया, अफ़्रीका, उत्तरी अमेरिका, दक्षिणी अमेरिका, अंटार्कटिका, यूरोप और ऑस्ट्रेलिया। एशिया सबसे बड़ा और ऑस्ट्रेलिया सबसे छोटा है। अफ़्रीका अकेला ऐसा महाद्वीप है जिसे भूमध्य रेखा और दोनों उष्ण कटिबंध काटते हैं। यूरोप और एशिया ज़मीन से जुड़े हैं, पर गिने दो महाद्वीप जाते हैं। अंटार्कटिका बर्फ़ है और किसी देश का नहीं है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the largest continent?",
+        "hi": "सबसे बड़ा महाद्वीप कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Asia",
+         "hi": "एशिया"
+        },
+        {
+         "en": "Africa",
+         "hi": "अफ़्रीका"
+        },
+        {
+         "en": "North America",
+         "hi": "उत्तरी अमेरिका"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Asia is the largest continent, in both land and people.",
+        "hi": "एशिया ज़मीन और लोगों, दोनों से सबसे बड़ा महाद्वीप है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Africa is the second largest.",
+         "hi": "अफ़्रीका दूसरा सबसे बड़ा है।"
+        },
+        {
+         "en": "North America is the third largest.",
+         "hi": "उत्तरी अमेरिका तीसरा सबसे बड़ा है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which continent is also one single country?",
+        "hi": "कौन-सा महाद्वीप एक ही देश भी है?"
+       },
+       "options": [
+        {
+         "en": "Europe",
+         "hi": "यूरोप"
+        },
+        {
+         "en": "Australia",
+         "hi": "ऑस्ट्रेलिया"
+        },
+        {
+         "en": "Antarctica",
+         "hi": "अंटार्कटिका"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Australia is a continent and one country at the same time.",
+        "hi": "ऑस्ट्रेलिया एक साथ महाद्वीप भी है और एक देश भी।"
+       },
+       "wrong": [
+        {
+         "en": "Europe holds many countries.",
+         "hi": "यूरोप में कई देश हैं।"
+        },
+        "",
+        {
+         "en": "Antarctica is not a country at all; no country owns it.",
+         "hi": "अंटार्कटिका कोई देश नहीं है; इसे कोई देश अपना नहीं कहता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why are Europe and Asia counted as two continents although they are joined?",
+        "hi": "यूरोप और एशिया जुड़े होने पर भी दो महाद्वीप क्यों गिने जाते हैं?"
+       },
+       "options": [
+        {
+         "en": "Because a sea runs between them",
+         "hi": "क्योंकि उनके बीच समुद्र है"
+        },
+        {
+         "en": "Because they are the same size",
+         "hi": "क्योंकि दोनों एक ही आकार के हैं"
+        },
+        {
+         "en": "Because people long ago drew the line that way, by history and culture",
+         "hi": "क्योंकि बहुत पहले लोगों ने इतिहास और संस्कृति के आधार पर यह लकीर खींची"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The border is a convention drawn by people, not a wall of water.",
+        "hi": "यह सीमा लोगों ने खींची है, यह एक तयशुदा बात है, पानी की दीवार नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "There is no sea between Europe and Asia; they are joined by land.",
+         "hi": "यूरोप और एशिया के बीच समुद्र नहीं है; वे ज़मीन से जुड़े हैं।"
+        },
+        {
+         "en": "They are very different in size: Asia is far larger.",
+         "hi": "दोनों के आकार बहुत अलग हैं: एशिया कहीं ज़्यादा बड़ा है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now tap all seven continents, Europe and the two Americas as well, and read each line. Then count the continents that touch the Pacific Ocean.",
+      "hi": "अब सातों महाद्वीप दबाओ, यूरोप और दोनों अमेरिका भी, और हर पंक्ति पढ़ो। फिर गिनो कि कितने महाद्वीप प्रशांत महासागर को छूते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch02-saltfresh",
+   "topic": "2.3",
+   "template": "sortbins",
+   "title": {
+    "en": "Salty or fresh?",
+    "hi": "खारा या मीठा?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "salty",
+      "label": {
+       "en": "Salty water",
+       "hi": "खारा पानी"
+      }
+     },
+     {
+      "id": "fresh",
+      "label": {
+       "en": "Fresh water",
+       "hi": "मीठा पानी"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "sea",
+      "text": {
+       "en": "sea water",
+       "hi": "समुद्र का पानी"
+      },
+      "bin": "salty"
+     },
+     {
+      "id": "river",
+      "text": {
+       "en": "river water",
+       "hi": "नदी का पानी"
+      },
+      "bin": "fresh"
+     },
+     {
+      "id": "glacier",
+      "text": {
+       "en": "ice of a glacier",
+       "hi": "ग्लेशियर की बर्फ़"
+      },
+      "bin": "fresh"
+     },
+     {
+      "id": "dead-sea",
+      "text": {
+       "en": "Dead Sea water",
+       "hi": "मृत सागर पानी"
+      },
+      "bin": "salty"
+     },
+     {
+      "id": "rain",
+      "text": {
+       "en": "rain",
+       "hi": "बारिश"
+      },
+      "bin": "fresh"
+     },
+     {
+      "id": "well",
+      "text": {
+       "en": "deep well water",
+       "hi": "गहरा कुआँ"
+      },
+      "bin": "fresh"
+     },
+     {
+      "id": "himalayan-lake",
+      "text": {
+       "en": "mountain lake",
+       "hi": "पहाड़ी झील"
+      },
+      "bin": "fresh"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:sea",
+     "then": "bin:salty",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is sea water. Tap the bin it belongs in.",
+      "hi": "सबसे ऊपर वाली पर्ची समुद्र के पानी की है। जिस टोकरी में यह जाता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before the next slip: is the ice of a glacier salty or fresh?",
+      "hi": "अगली पर्ची से पहले सोचो: ग्लेशियर की बर्फ़ खारी है या मीठी?"
+     },
+     "options": [
+      {
+       "id": "fresh",
+       "en": "Fresh, because it is frozen fresh water",
+       "hi": "मीठी, क्योंकि वह जमा हुआ मीठा पानी है"
+      },
+      {
+       "id": "salty",
+       "en": "Salty, because it is old sea water",
+       "hi": "खारी, क्योंकि वह पुराना समुद्री पानी है"
+      }
+     ],
+     "answer": "fresh"
+    },
+    {
+     "kind": "do",
+     "target": "slip:river",
+     "then": "bin:fresh",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the river water.",
+      "hi": "नदी का पानी टोकरी में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:glacier",
+     "then": "bin:fresh",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Now the glacier ice. Read why it goes where it goes.",
+      "hi": "अब ग्लेशियर की बर्फ़। पढ़ो कि वह क्यों वहाँ जाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:dead-sea",
+     "then": "bin:salty",
+     "expect": "sorted:right",
+     "say": {
+      "en": "This slip is the water of the Dead Sea. It is a lake, so think before you tap.",
+      "hi": "यह पर्ची मृत सागर के पानी की है। यह एक झील है, इसलिए सोचकर दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:rain",
+     "then": "bin:fresh",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the rain water.",
+      "hi": "बारिश का पानी टोकरी में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:well",
+     "then": "bin:fresh",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Now the water from a deep well.",
+      "hi": "अब गहरे कुएँ का पानी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:himalayan-lake",
+     "then": "bin:fresh",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the last slip: water from a mountain lake.",
+      "hi": "और आख़िरी पर्ची: पहाड़ी झील का पानी।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Nearly all the water on the Earth is in the oceans, and it is salty. Only about three parts in a hundred are fresh, and most of that fresh water is frozen in glaciers and ice sheets. The water we can actually use, from rivers, lakes, wells and rain, is a very small share. That is why the water crisis matters: there is little usable water, and we pollute and overuse it.",
+      "hi": "पृथ्वी का लगभग सारा पानी महासागरों में है, और वह खारा है। सौ में से सिर्फ़ कोई तीन हिस्से मीठे हैं, और उनमें से भी ज़्यादातर ग्लेशियरों और बर्फ़ की चादरों में जमा है। जो पानी हम सचमुच इस्तेमाल कर सकते हैं, नदियों, झीलों, कुओं और बारिश से, वह बहुत छोटा हिस्सा है। इसीलिए पानी का संकट ज़रूरी है: इस्तेमाल लायक पानी कम है, और हम उसे गंदा भी करते हैं और ज़रूरत से ज़्यादा ख़र्च भी।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Most of the water on the Earth is where?",
+        "hi": "पृथ्वी का ज़्यादातर पानी कहाँ है?"
+       },
+       "options": [
+        {
+         "en": "In the oceans, and it is salty",
+         "hi": "महासागरों में, और वह खारा है"
+        },
+        {
+         "en": "In rivers and lakes",
+         "hi": "नदियों और झीलों में"
+        },
+        {
+         "en": "In the air as cloud",
+         "hi": "हवा में बादल बनकर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "About 97 parts in 100 of the Earth's water is in the oceans.",
+        "hi": "पृथ्वी का कोई 97 हिस्सा सौ में से महासागरों में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Rivers and lakes hold only a tiny share of the Earth's water.",
+         "hi": "नदियाँ और झीलें पृथ्वी के पानी का बहुत छोटा हिस्सा हैं।"
+        },
+        {
+         "en": "Water in the air is real but a very small share.",
+         "hi": "हवा में पानी होता है, पर बहुत कम हिस्सा।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Most of the Earth's fresh water is where?",
+        "hi": "पृथ्वी का ज़्यादातर मीठा पानी कहाँ है?"
+       },
+       "options": [
+        {
+         "en": "In the sea",
+         "hi": "समुद्र में"
+        },
+        {
+         "en": "Frozen in glaciers and ice sheets",
+         "hi": "ग्लेशियरों और बर्फ़ की चादरों में जमा"
+        },
+        {
+         "en": "In the clouds",
+         "hi": "बादलों में"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Most fresh water is ice. Only a small share is liquid and easy to reach.",
+        "hi": "ज़्यादातर मीठा पानी बर्फ़ है। सिर्फ़ थोड़ा हिस्सा तरल है और आसानी से मिलता है।"
+       },
+       "wrong": [
+        {
+         "en": "Sea water is salty, not fresh.",
+         "hi": "समुद्र का पानी खारा है, मीठा नहीं।"
+        },
+        "",
+        {
+         "en": "Clouds hold water only for a short while, and very little of it.",
+         "hi": "बादल थोड़ी देर पानी रखते हैं, और बहुत कम।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A village well dries up and the river is dirty. What does this show?",
+        "hi": "गाँव का कुआँ सूख जाता है और नदी गंदी है। यह क्या दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "That the Earth has no water left",
+         "hi": "कि पृथ्वी पर पानी बचा ही नहीं"
+        },
+        {
+         "en": "That the sea has become fresh",
+         "hi": "कि समुद्र मीठा हो गया है"
+        },
+        {
+         "en": "That the water crisis is about usable water, not about the sea",
+         "hi": "कि पानी का संकट इस्तेमाल लायक पानी का है, समुद्र का नहीं"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The Earth still has plenty of water; what runs short is the fresh water we can use.",
+        "hi": "पृथ्वी पर पानी अभी भी बहुत है; कमी उस मीठे पानी की है जो हम इस्तेमाल कर सकते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "There is plenty of water on the Earth; it is mostly salty.",
+         "hi": "पृथ्वी पर पानी बहुत है; वह ज़्यादातर खारा है।"
+        },
+        {
+         "en": "The sea is still salty; nothing has changed it.",
+         "hi": "समुद्र अभी भी खारा है; उसमें कुछ नहीं बदला।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every slip, then say one way your own home could use less water.",
+      "hi": "सारी पर्चियाँ डालो, फिर बताओ कि तुम्हारा घर पानी कम कैसे ख़र्च कर सकता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch02-oceanfacts",
+   "topic": "2.4",
+   "template": "sortbins",
+   "title": {
+    "en": "Who lives where in the sea",
+    "hi": "समुद्र में कौन कहाँ रहता है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "sunlit",
+      "label": {
+       "en": "Sunlit water",
+       "hi": "रोशनी वाला"
+      }
+     },
+     {
+      "id": "deep",
+      "label": {
+       "en": "Deep water",
+       "hi": "गहरा अँधेरा"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "coral",
+      "text": {
+       "en": "coral",
+       "hi": "मूँगा"
+      },
+      "bin": "sunlit"
+     },
+     {
+      "id": "anglerfish",
+      "text": {
+       "en": "anglerfish",
+       "hi": "एंगलरफ़िश"
+      },
+      "bin": "deep"
+     },
+     {
+      "id": "plankton",
+      "text": {
+       "en": "plankton",
+       "hi": "प्लवक"
+      },
+      "bin": "sunlit"
+     },
+     {
+      "id": "turtle",
+      "text": {
+       "en": "sea turtle",
+       "hi": "समुद्री कछुआ"
+      },
+      "bin": "sunlit"
+     },
+     {
+      "id": "squid",
+      "text": {
+       "en": "giant squid",
+       "hi": "विशाल स्क्विड"
+      },
+      "bin": "deep"
+     },
+     {
+      "id": "fish",
+      "text": {
+       "en": "most fish",
+       "hi": "ज़्यादातर मछलियाँ"
+      },
+      "bin": "sunlit"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:coral",
+     "then": "bin:sunlit",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is coral. Tap the water it grows in.",
+      "hi": "सबसे ऊपर वाली पर्ची मूँगे की है। जिस पानी में वह बढ़ता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does anything live in the deep, dark water where no sunlight reaches?",
+      "hi": "क्या ऐसे गहरे, अँधेरे पानी में भी कुछ रहता है जहाँ धूप नहीं पहुँचती?"
+     },
+     "options": [
+      {
+       "id": "nothing",
+       "en": "No, nothing can live without light",
+       "hi": "नहीं, रोशनी के बिना कुछ नहीं रह सकता"
+      },
+      {
+       "id": "some",
+       "en": "Yes, animals live there too",
+       "hi": "हाँ, वहाँ भी जानवर रहते हैं"
+      }
+     ],
+     "answer": "some"
+    },
+    {
+     "kind": "do",
+     "target": "slip:anglerfish",
+     "then": "bin:deep",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Here is the anglerfish. Sort it and see where it goes.",
+      "hi": "यह एंगलरफ़िश है। इसे टोकरी में डालो और देखो वह कहाँ जाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:plankton",
+     "then": "bin:sunlit",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort plankton. Read the line it gives you.",
+      "hi": "प्लवक को टोकरी में डालो। उसकी पंक्ति पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:turtle",
+     "then": "bin:sunlit",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Now the sea turtle.",
+      "hi": "अब समुद्री कछुआ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:squid",
+     "then": "bin:deep",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the giant squid.",
+      "hi": "और विशाल स्क्विड।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:fish",
+     "then": "bin:sunlit",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The last slip is most fish.",
+      "hi": "आख़िरी पर्ची ज़्यादातर मछलियों की है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Sunlight reaches only the top layer of the sea. Coral, plankton and most fish live in that sunlit water. Below it lies a cold, dark deep sea, and animals live there too: the anglerfish makes its own light, and the giant squid hunts in the dark. Plankton matters to us as well: it makes a large share of the oxygen we breathe.",
+      "hi": "धूप समुद्र की सिर्फ़ ऊपरी परत तक पहुँचती है। मूँगा, प्लवक और ज़्यादातर मछलियाँ उसी रोशनी वाले पानी में रहते हैं। उसके नीचे ठंडा, अँधेरा गहरा समुद्र है, और वहाँ भी जानवर रहते हैं: एंगलरफ़िश अपनी रोशनी बनाती है, और विशाल स्क्विड अँधेरे में शिकार करता है। प्लवक हमारे लिए भी ज़रूरी है: हम जो साँस लेते हैं, उसका एक बड़ा हिस्सा वही बनाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does coral grow only in shallow water?",
+        "hi": "मूँगा सिर्फ़ उथले पानी में क्यों बढ़ता है?"
+       },
+       "options": [
+        {
+         "en": "It needs sunlight",
+         "hi": "उसे धूप चाहिए"
+        },
+        {
+         "en": "It needs salt",
+         "hi": "उसे नमक चाहिए"
+        },
+        {
+         "en": "It needs waves",
+         "hi": "उसे लहरें चाहिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Tiny plants inside coral need light to make food, so coral stays where light reaches.",
+        "hi": "मूँगे के अंदर के छोटे पौधों को खाना बनाने के लिए रोशनी चाहिए, इसलिए मूँगा वहीं रहता है जहाँ रोशनी पहुँचती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "All sea water has salt, so salt cannot be the reason.",
+         "hi": "समुद्र के सारे पानी में नमक है, इसलिए नमक वजह नहीं हो सकता।"
+        },
+        {
+         "en": "Waves are everywhere on the sea, not only in shallow water.",
+         "hi": "लहरें सारे समुद्र में हैं, सिर्फ़ उथले पानी में नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How does the anglerfish live in the dark?",
+        "hi": "एंगलरफ़िश अँधेरे में कैसे रहती है?"
+       },
+       "options": [
+        {
+         "en": "It comes up for sunlight",
+         "hi": "वह धूप के लिए ऊपर आती है"
+        },
+        {
+         "en": "It makes its own light",
+         "hi": "वह अपनी रोशनी बनाती है"
+        },
+        {
+         "en": "It does not need food",
+         "hi": "उसे खाना नहीं चाहिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The anglerfish has a light on a stalk in front of it, to draw small animals near.",
+        "hi": "एंगलरफ़िश के सामने एक डंडी पर रोशनी होती है, जो छोटे जानवरों को पास खींचती है।"
+       },
+       "wrong": [
+        {
+         "en": "The deep sea is its home; it does not rise for sunlight.",
+         "hi": "गहरा समुद्र उसका घर है; वह धूप के लिए ऊपर नहीं आती।"
+        },
+        "",
+        {
+         "en": "Every animal needs food, and the anglerfish catches its own.",
+         "hi": "हर जानवर को खाना चाहिए, और एंगलरफ़िश अपना शिकार खुद पकड़ती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do people also care about plankton?",
+        "hi": "लोग प्लवक की चिंता क्यों करते हैं?"
+       },
+       "options": [
+        {
+         "en": "It is the largest animal in the sea",
+         "hi": "यह समुद्र का सबसे बड़ा जानवर है"
+        },
+        {
+         "en": "It is a kind of salt",
+         "hi": "यह एक तरह का नमक है"
+        },
+        {
+         "en": "It is a large share of the oxygen we breathe",
+         "hi": "हम जो साँस लेते हैं उसका एक बड़ा हिस्सा यही है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Plankton makes a large share of the oxygen in the air, so the sea helps us breathe.",
+        "hi": "हवा में जो ऑक्सीजन है उसका एक बड़ा हिस्सा प्लवक बनाता है, इसलिए समुद्र हमें साँस लेने में मदद करता है।"
+       },
+       "wrong": [
+        {
+         "en": "The largest animal is the blue whale, not plankton.",
+         "hi": "सबसे बड़ा जानवर नीली व्हेल है, प्लवक नहीं।"
+        },
+        {
+         "en": "Plankton is a living thing, not salt.",
+         "hi": "प्लवक एक जीव है, नमक नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all six slips. Then say one way the sea helps people who never go to it.",
+      "hi": "सारी छह पर्चियाँ डालो। फिर बताओ कि समुद्र उन लोगों की कैसे मदद करता है जो वहाँ कभी नहीं जाते।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "2.1",
+   "use": "Opens the chapter",
+   "shows": "The blue Earth seen from space centred on the Indian Ocean with clouds, no text",
+   "view": "Square crop, 16:9 version too",
+   "right": "True blue oceans, white clouds, brown-green land",
+   "avoid": "Texts, borders, satellite logos"
+  },
+  {
+   "n": 2,
+   "kind": "MAP",
+   "topic": "2.1",
+   "use": "Base for the oceans and continents labs",
+   "shows": "A world map, flat, relief shading, oceans in blue, no names, no borders",
+   "view": "16:9",
+   "right": "Land and sea in true shape; Antarctica at the bottom",
+   "avoid": "Country borders, names"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "2.4",
+   "use": "Shows ocean life",
+   "shows": "A coral reef with colourful fish and a sea turtle in clear water",
+   "view": "Underwater wide shot",
+   "right": "Real Indian Ocean species, true colours",
+   "avoid": "Divers' faces"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "2.4",
+   "use": "Shows a polar ocean",
+   "shows": "Emperor penguins on sea ice near open water, soft light",
+   "view": "Wide shot",
+   "right": "Real colours, ice and water together",
+   "avoid": "Cartoon look, text"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "2.3",
+   "use": "Sort card: a glacier",
+   "shows": "A snowy glacier tongue in a Himalayan valley, cut as a card picture",
+   "view": "Wide, 4:3",
+   "right": "Blue-white ice, rocky sides",
+   "avoid": "Skiers, buildings"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "2.3",
+   "use": "Sort card: a village hand pump",
+   "shows": "A girl's hands pumping water from a hand pump into a steel pot in a village",
+   "view": "Close-up, side view",
+   "right": "Water flowing clearly, Indian setting",
+   "avoid": "Face of the child"
+  }
+ ]
+}

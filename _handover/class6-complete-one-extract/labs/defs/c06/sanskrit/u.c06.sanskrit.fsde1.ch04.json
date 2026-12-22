@@ -1,0 +1,1275 @@
+{
+ "chapter_key": "u.c06.sanskrit.fsde1.ch04",
+ "class": 6,
+ "subject_id": "sanskrit",
+ "title": "अहं च त्वं च",
+ "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
+ "topics": [
+  {
+   "n": "4.1",
+   "title": "Self-introduction and jobs for him and her",
+   "labs": [
+    "c06-sanskrit-fsde1-ch04-intro",
+    "c06-sanskrit-fsde1-ch04-jobs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.2",
+   "title": "Pronouns for I, we, you",
+   "labs": [
+    "c06-sanskrit-fsde1-ch04-pronouns"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.3",
+   "title": "The verb \"to be\" with each pronoun",
+   "labs": [
+    "c06-sanskrit-fsde1-ch04-be"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.4",
+   "title": "Writing म् as ं",
+   "labs": [
+    "c06-sanskrit-fsde1-ch04-anusvara"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.5",
+   "title": "The song अहं पठामि and the chart project",
+   "labs": [],
+   "why_no_lab": "Singing the song and making the chart of pronoun forms are performance and handwork tasks."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-sanskrit-fsde1-ch04-intro",
+   "topic": "4.1",
+   "template": "grammar",
+   "title": {
+    "en": "Introduce yourself",
+    "hi": "अपना परिचय दो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "lang": "sa",
+    "items": [
+     {
+      "id": "i1",
+      "words": [
+       "मम",
+       "नाम",
+       "भरतः",
+       "अहं"
+      ],
+      "answer": "मम नाम भरतः",
+      "rule": {
+       "en": "मम नाम means my name.",
+       "hi": "मम नाम का अर्थ मेरा नाम है।"
+      }
+     },
+     {
+      "id": "i2",
+      "words": [
+       "अहं",
+       "छात्रः",
+       "छात्रा"
+      ],
+      "answer": "अहं छात्रः",
+      "rule": {
+       "en": "A boy says छात्रः.",
+       "hi": "लड़का छात्रः कहता है।"
+      }
+     },
+     {
+      "id": "i3",
+      "words": [
+       "अहं",
+       "चिकित्सिका",
+       "चिकित्सकः"
+      ],
+      "answer": "अहं चिकित्सिका",
+      "rule": {
+       "en": "A woman doctor says चिकित्सिका.",
+       "hi": "महिला चिकित्सक चिकित्सिका कहती है।"
+      }
+     },
+     {
+      "id": "i4",
+      "words": [
+       "मम",
+       "नाम",
+       "मेनका",
+       "अहं",
+       "छात्रा"
+      ],
+      "answer": "मम नाम मेनका",
+      "rule": {
+       "en": "Start by telling your name.",
+       "hi": "पहले अपना नाम बताओ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "भरतः says मम नाम भरतः। अहं छात्रः। मेनका says the same second sentence for herself. What changes in it?",
+      "hi": "भरतः कहता है मम नाम भरतः। अहं छात्रः। मेनका अपने लिए वही दूसरा वाक्य कहती है। उसमें क्या बदलेगा?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "The whole sentence",
+       "hi": "पूरा वाक्य"
+      },
+      {
+       "id": "1",
+       "en": "Only the last letter of the job word",
+       "hi": "सिर्फ़ पदनाम का आख़िरी अक्षर"
+      },
+      {
+       "id": "2",
+       "en": "Only the name",
+       "hi": "सिर्फ़ नाम"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "word:0",
+     "then": [
+      "word:1",
+      "word:2",
+      "answer"
+     ],
+     "expect": "built:i1",
+     "say": {
+      "en": "Tap the words in order, then Check.",
+      "hi": "शब्द क्रम से दबाओ, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "मम means my and नाम means name. So मम नाम भरतः is \"my name is Bharat\". Then we say what we are: अहं छात्रः (I am a student).",
+      "hi": "मम का अर्थ मेरा और नाम का अर्थ नाम है। इसलिए मम नाम भरतः यानी \"मेरा नाम भरत है\"। फिर बताते हैं कि हम क्या हैं: अहं छात्रः (मैं विद्यार्थी हूँ)।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "then": [
+      "word:0",
+      "word:1",
+      "answer"
+     ],
+     "expect": "built:i2",
+     "say": {
+      "en": "Tap the words in order, then Check.",
+      "hi": "शब्द क्रम से दबाओ, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "then": [
+      "word:0",
+      "word:1",
+      "answer"
+     ],
+     "expect": "built:i3",
+     "say": {
+      "en": "Tap the words in order, then Check.",
+      "hi": "शब्द क्रम से दबाओ, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "then": [
+      "word:0",
+      "word:1",
+      "word:2",
+      "answer"
+     ],
+     "expect": "built:i4",
+     "say": {
+      "en": "Tap the words in order, then Check.",
+      "hi": "शब्द क्रम से दबाओ, फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "मम means:",
+        "hi": "मम का अर्थ है:"
+       },
+       "options": [
+        "we",
+        "my",
+        "you"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "मम means my or mine.",
+        "hi": "मम का अर्थ मेरा है।"
+       },
+       "wrong": [
+        {
+         "en": "We is वयम् or आवाम्.",
+         "hi": "हम वयम् या आवाम् है।"
+        },
+        "",
+        {
+         "en": "You is त्वम्.",
+         "hi": "तुम त्वम् है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A girl called Radhika, a soldier, says:",
+        "hi": "राधिका नाम की एक सैनिक कहती है:"
+       },
+       "options": [
+        "मम नाम राधिका। अहं सैनिकी।",
+        "मम नाम राधिका। अहं सैनिकः।"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A woman soldier is सैनिकी.",
+        "hi": "महिला सैनिक सैनिकी है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "सैनिकः is for a man.",
+         "hi": "सैनिकः पुरुष के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Introduce yourself to a partner using these sentences.",
+      "hi": "इन वाक्यों से साथी को अपना परिचय दो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch04-jobs",
+   "topic": "4.1",
+   "template": "match",
+   "title": {
+    "en": "He and she at work",
+    "hi": "पुरुष और स्त्री के पदनाम"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "gay",
+      "left": {
+       "en": "गायकः",
+       "hi": "गायकः"
+      },
+      "right": {
+       "en": "गायिका",
+       "hi": "गायिका"
+      },
+      "why": {
+       "en": "A male singer and a female singer.",
+       "hi": "गायक और गायिका।"
+      }
+     },
+     {
+      "id": "pac",
+      "left": {
+       "en": "पाचकः",
+       "hi": "पाचकः"
+      },
+      "right": {
+       "en": "पाचिका",
+       "hi": "पाचिका"
+      },
+      "why": {
+       "en": "A male cook and a female cook.",
+       "hi": "रसोइया और रसोइन।"
+      }
+     },
+     {
+      "id": "chi",
+      "left": {
+       "en": "चिकित्सकः",
+       "hi": "चिकित्सकः"
+      },
+      "right": {
+       "en": "चिकित्सिका",
+       "hi": "चिकित्सिका"
+      },
+      "why": {
+       "en": "A male doctor and a female doctor.",
+       "hi": "चिकित्सक और महिला चिकित्सक।"
+      }
+     },
+     {
+      "id": "shi",
+      "left": {
+       "en": "शिक्षकः",
+       "hi": "शिक्षकः"
+      },
+      "right": {
+       "en": "शिक्षिका",
+       "hi": "शिक्षिका"
+      },
+      "why": {
+       "en": "A male teacher and a female teacher.",
+       "hi": "शिक्षक और शिक्षिका।"
+      }
+     },
+     {
+      "id": "cha",
+      "left": {
+       "en": "छात्रः",
+       "hi": "छात्रः"
+      },
+      "right": {
+       "en": "छात्रा",
+       "hi": "छात्रा"
+      },
+      "why": {
+       "en": "A boy student and a girl student.",
+       "hi": "छात्र और छात्रा।"
+      }
+     },
+     {
+      "id": "sai",
+      "left": {
+       "en": "सैनिकः",
+       "hi": "सैनिकः"
+      },
+      "right": {
+       "en": "सैनिकी",
+       "hi": "सैनिकी"
+      },
+      "why": {
+       "en": "A male soldier and a female soldier.",
+       "hi": "सैनिक और महिला सैनिक।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "गायकः is a man who sings. What will a woman who sings be called?",
+      "hi": "गायकः गाने वाला पुरुष है। गाने वाली स्त्री को क्या कहेंगे?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "गायिका",
+       "hi": "गायिका"
+      },
+      {
+       "id": "1",
+       "en": "गायकी",
+       "hi": "गायकी"
+      },
+      {
+       "id": "2",
+       "en": "गायकाः",
+       "hi": "गायकाः"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "left:gay",
+     "then": "right:gay",
+     "expect": "matched:gay",
+     "say": {
+      "en": "Tap गायकः, then the card that belongs with it.",
+      "hi": "गायकः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:pac",
+     "then": "right:pac",
+     "expect": "matched:pac",
+     "say": {
+      "en": "Tap पाचकः, then the card that belongs with it.",
+      "hi": "पाचकः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A job name for a man ends like छात्रः, a woman's like छात्रा, and some like नर्तकी. The pair names the same work done by a man or by a woman.",
+      "hi": "काम का नाम पुरुष के लिए छात्रः जैसा, स्त्री के लिए छात्रा जैसा, और कुछ नर्तकी जैसा ख़त्म होता है। जोड़ी वही काम बताती है, किसी पुरुष का या किसी स्त्री का।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:chi",
+     "then": "right:chi",
+     "expect": "matched:chi",
+     "say": {
+      "en": "Tap चिकित्सकः, then the card that belongs with it.",
+      "hi": "चिकित्सकः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:shi",
+     "then": "right:shi",
+     "expect": "matched:shi",
+     "say": {
+      "en": "Tap शिक्षकः, then the card that belongs with it.",
+      "hi": "शिक्षकः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:cha",
+     "then": "right:cha",
+     "expect": "matched:cha",
+     "say": {
+      "en": "Tap छात्रः, then the card that belongs with it.",
+      "hi": "छात्रः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:sai",
+     "then": "right:sai",
+     "expect": "matched:sai",
+     "say": {
+      "en": "Tap सैनिकः, then the card that belongs with it.",
+      "hi": "सैनिकः दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A woman soldier is:",
+        "hi": "महिला सैनिक है:"
+       },
+       "options": [
+        "सैनिकः",
+        "सैनिका",
+        "सैनिकी"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "सैनिकः becomes सैनिकी for a woman.",
+        "hi": "महिला के लिए सैनिकः का रूप सैनिकी हो जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "सैनिकः is the masculine word.",
+         "hi": "सैनिकः पुंलिङ्ग शब्द है।"
+        },
+        {
+         "en": "सैनिका is not the form used in the lesson.",
+         "hi": "सैनिका पाठ में प्रयुक्त रूप नहीं है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "A girl says about herself:",
+        "hi": "लड़की अपने बारे में कहती है:"
+       },
+       "options": [
+        "अहं छात्रः",
+        "अहं छात्रम्",
+        "अहं छात्रा"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A girl is छात्रा.",
+        "hi": "लड़की छात्रा होती है।"
+       },
+       "wrong": [
+        {
+         "en": "छात्रः is for a boy.",
+         "hi": "छात्रः लड़के के लिए है।"
+        },
+        {
+         "en": "छात्रम् is not a word we use here.",
+         "hi": "छात्रम् यहाँ प्रयुक्त शब्द नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and do the pairs in another order.",
+      "hi": "फिर से शुरू करके जोड़ियाँ दूसरे क्रम में करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch04-pronouns",
+   "topic": "4.2",
+   "template": "match",
+   "title": {
+    "en": "I, we, you",
+    "hi": "मैं, हम, तुम"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "aham",
+      "left": {
+       "en": "अहम्",
+       "hi": "अहम्"
+      },
+      "right": {
+       "en": "I (one person)",
+       "hi": "मैं (एक)"
+      }
+     },
+     {
+      "id": "avam",
+      "left": {
+       "en": "आवाम्",
+       "hi": "आवाम्"
+      },
+      "right": {
+       "en": "We two",
+       "hi": "हम दोनों"
+      }
+     },
+     {
+      "id": "vayam",
+      "left": {
+       "en": "वयम्",
+       "hi": "वयम्"
+      },
+      "right": {
+       "en": "We all",
+       "hi": "हम सब"
+      }
+     },
+     {
+      "id": "tvam",
+      "left": {
+       "en": "त्वम्",
+       "hi": "त्वम्"
+      },
+      "right": {
+       "en": "You (one person)",
+       "hi": "तुम (एक)"
+      }
+     },
+     {
+      "id": "yuvam",
+      "left": {
+       "en": "युवाम्",
+       "hi": "युवाम्"
+      },
+      "right": {
+       "en": "You two",
+       "hi": "तुम दोनों"
+      }
+     },
+     {
+      "id": "yuyam",
+      "left": {
+       "en": "यूयम्",
+       "hi": "यूयम्"
+      },
+      "right": {
+       "en": "You all",
+       "hi": "तुम सब"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which pronoun is for exactly two people?",
+      "hi": "कौन सर्वनाम ठीक दो लोगों के लिए है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "त्वम्",
+       "hi": "त्वम्"
+      },
+      {
+       "id": "1",
+       "en": "युवाम्",
+       "hi": "युवाम्"
+      },
+      {
+       "id": "2",
+       "en": "यूयम्",
+       "hi": "यूयम्"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "left:aham",
+     "then": "right:aham",
+     "expect": "matched:aham",
+     "say": {
+      "en": "Tap अहम्, then the card that belongs with it.",
+      "hi": "अहम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:avam",
+     "then": "right:avam",
+     "expect": "matched:avam",
+     "say": {
+      "en": "Tap आवाम्, then the card that belongs with it.",
+      "hi": "आवाम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The pronoun for I changes with the number: अहम् for one, आवाम् for two, वयम् for many. The pronoun for you changes the same way: त्वम्, युवाम्, यूयम्.",
+      "hi": "मैं का सर्वनाम वचन के साथ बदलता है: एक के लिए अहम्, दो के लिए आवाम्, अनेक के लिए वयम्। तुम का सर्वनाम भी वैसे ही बदलता है: त्वम्, युवाम्, यूयम्।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:vayam",
+     "then": "right:vayam",
+     "expect": "matched:vayam",
+     "say": {
+      "en": "Tap वयम्, then the card that belongs with it.",
+      "hi": "वयम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:tvam",
+     "then": "right:tvam",
+     "expect": "matched:tvam",
+     "say": {
+      "en": "Tap त्वम्, then the card that belongs with it.",
+      "hi": "त्वम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:yuvam",
+     "then": "right:yuvam",
+     "expect": "matched:yuvam",
+     "say": {
+      "en": "Tap युवाम्, then the card that belongs with it.",
+      "hi": "युवाम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:yuyam",
+     "then": "right:yuyam",
+     "expect": "matched:yuyam",
+     "say": {
+      "en": "Tap यूयम्, then the card that belongs with it.",
+      "hi": "यूयम् दबाओ, फिर वह कार्ड जो उसके साथ जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You speak to your whole class. Which word do you use?",
+        "hi": "तुम पूरी कक्षा से बोल रहे हो। कौन-सा शब्द प्रयोग करोगे?"
+       },
+       "options": [
+        "त्वम्",
+        "युवाम्",
+        "यूयम्"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "यूयम् means you all.",
+        "hi": "यूयम् का अर्थ तुम सब है।"
+       },
+       "wrong": [
+        {
+         "en": "त्वम् is for one person.",
+         "hi": "त्वम् एक व्यक्ति के लिए है।"
+        },
+        {
+         "en": "युवाम् is for two people.",
+         "hi": "युवाम् दो व्यक्तियों के लिए है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "You and your friend say \"we two\". You say:",
+        "hi": "तुम और तुम्हारा मित्र कहते हो \"हम दोनों\"। कहोगे:"
+       },
+       "options": [
+        "आवाम्",
+        "वयम्",
+        "अहम्"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "आवाम् means we two.",
+        "hi": "आवाम् का अर्थ हम दोनों है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "वयम् is for three or more.",
+         "hi": "वयम् तीन या अधिक के लिए है।"
+        },
+        {
+         "en": "अहम् is for one person.",
+         "hi": "अहम् एक व्यक्ति के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and do the pairs in another order.",
+      "hi": "फिर से शुरू करके जोड़ियाँ दूसरे क्रम में करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch04-anusvara",
+   "topic": "4.4",
+   "template": "sort",
+   "title": {
+    "en": "When म् becomes ं",
+    "hi": "म् कब ं बनता है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "anu",
+      "label": {
+       "en": "Write ं (anusvara)",
+       "hi": "अनुस्वार ं लिखो"
+      }
+     },
+     {
+      "id": "ma",
+      "label": {
+       "en": "Keep म्",
+       "hi": "म् ही रहने दो"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "त्वं कः",
+       "hi": "त्वं कः"
+      },
+      "bin": "anu",
+      "why": {
+       "en": "कः starts with a consonant, so म् becomes ं.",
+       "hi": "कः व्यञ्जन से शुरू होता है, इसलिए म् का ं हो जाता है।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "पुस्तकं नास्ति",
+       "hi": "पुस्तकं नास्ति"
+      },
+      "bin": "anu",
+      "why": {
+       "en": "नास्ति starts with a consonant.",
+       "hi": "नास्ति व्यञ्जन से शुरू होता है।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "त्वम् असि",
+       "hi": "त्वम् असि"
+      },
+      "bin": "ma",
+      "why": {
+       "en": "असि starts with a vowel.",
+       "hi": "असि स्वर से शुरू होता है।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "अहं छात्रः",
+       "hi": "अहं छात्रः"
+      },
+      "bin": "anu",
+      "why": {
+       "en": "छात्रः starts with a consonant, so म् becomes ं.",
+       "hi": "छात्रः व्यञ्जन से शुरू होता है, इसलिए म् का ं हो जाता है।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "अहम् अस्मि",
+       "hi": "अहम् अस्मि"
+      },
+      "bin": "ma",
+      "why": {
+       "en": "अस्मि starts with a vowel, so म् stays.",
+       "hi": "अस्मि स्वर से शुरू होता है, इसलिए म् बना रहता है।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "आवां स्वः",
+       "hi": "आवां स्वः"
+      },
+      "bin": "anu",
+      "why": {
+       "en": "स्वः starts with a consonant, so म् becomes ं.",
+       "hi": "स्वः व्यञ्जन से शुरू होता है, इसलिए म् का ं हो जाता है।"
+      }
+     },
+     {
+      "id": "c7",
+      "text": {
+       "en": "पुस्तकम् अस्ति",
+       "hi": "पुस्तकम् अस्ति"
+      },
+      "bin": "ma",
+      "why": {
+       "en": "अस्ति starts with a vowel, so म् stays.",
+       "hi": "अस्ति स्वर से शुरू होता है, इसलिए म् बना रहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The book writes पुस्तकं नास्ति but पुस्तकम् अस्ति. What decides whether the म् becomes a dot?",
+      "hi": "किताब में पुस्तकं नास्ति लिखा है और पुस्तकम् अस्ति। म् का ं बने या न बने, यह कौन तय करता है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "The word after it starts with a vowel",
+       "hi": "उसके बाद वाला शब्द स्वर से शुरू होता है"
+      },
+      {
+       "id": "1",
+       "en": "The word after it starts with a consonant",
+       "hi": "उसके बाद वाला शब्द व्यञ्जन से शुरू होता है"
+      },
+      {
+       "id": "2",
+       "en": "The word before it",
+       "hi": "उससे पहले वाला शब्द"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "card:c1",
+     "then": "bin:anu",
+     "expect": "correct:c1",
+     "say": {
+      "en": "Tap त्वं कः, then its bin.",
+      "hi": "त्वं कः दबाओ, फिर उसका खाना।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A word ending in म् writes it as ं when the next word starts with a consonant, and keeps म् when the next word starts with a vowel: पुस्तकं नास्ति, but पुस्तकम् अस्ति.",
+      "hi": "जिस शब्द के अंत में म् है, वह उसे ं लिखता है जब अगला शब्द व्यञ्जन से शुरू हो, और म् रखता है जब अगला शब्द स्वर से शुरू हो: पुस्तकं नास्ति, पर पुस्तकम् अस्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c3",
+     "then": "bin:anu",
+     "expect": "correct:c3",
+     "say": {
+      "en": "Tap पुस्तकं नास्ति, then its bin.",
+      "hi": "पुस्तकं नास्ति दबाओ, फिर उसका खाना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c6",
+     "then": "bin:ma",
+     "expect": "correct:c6",
+     "say": {
+      "en": "Tap त्वम् असि, then its bin.",
+      "hi": "त्वम् असि दबाओ, फिर उसका खाना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Now put every card in its bin.",
+      "hi": "अब हर कार्ड को उसके खाने में डालो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "पुस्तकम् अस्ति: does the म् stay?",
+        "hi": "पुस्तकम् अस्ति: क्या म् रहता है?"
+       },
+       "options": [
+        {
+         "en": "Yes, अ is a vowel",
+         "hi": "हाँ, अ स्वर है"
+        },
+        {
+         "en": "No, it becomes ं",
+         "hi": "नहीं, वह ं बन जाता है"
+        },
+        {
+         "en": "It becomes न्",
+         "hi": "वह न् बन जाता है"
+        },
+        {
+         "en": "It disappears",
+         "hi": "वह लुप्त हो जाता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Before a vowel the म् is kept.",
+        "hi": "स्वर से पहले म् रहता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "ं comes before a consonant.",
+         "hi": "ं व्यञ्जन से पहले आता है।"
+        },
+        {
+         "en": "Nothing becomes न् here.",
+         "hi": "यहाँ कुछ न् नहीं बनता।"
+        },
+        {
+         "en": "The म् is written.",
+         "hi": "म् लिखा जाता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do the four cards again in another order.",
+      "hi": "चारों कार्ड दूसरे क्रम में फिर करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch04-be",
+   "topic": "4.3",
+   "template": "kriya",
+   "title": {
+    "en": "The verb to be with each pronoun",
+    "hi": "हर सर्वनाम के साथ होना-क्रिया"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "verb": "अस्",
+    "gloss": {
+     "en": "to be",
+     "hi": "होना"
+    },
+    "grid": {
+     "1": [
+      "अस्मि",
+      "स्वः",
+      "स्मः"
+     ],
+     "2": [
+      "असि",
+      "स्थः",
+      "स्थ"
+     ],
+     "3": [
+      "अस्ति",
+      "स्तः",
+      "सन्ति"
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "सः is one person, third person. Which form of अस् will it take?",
+      "hi": "सः एक व्यक्ति है, प्रथम पुरुष नहीं। अस् का कौन रूप लेगा?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "असि",
+       "hi": "असि"
+      },
+      {
+       "id": "0",
+       "en": "अस्ति",
+       "hi": "अस्ति"
+      },
+      {
+       "id": "1",
+       "en": "अस्मि",
+       "hi": "अस्मि"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The verb अस् changes with the person as well as the number. Third person: सः अस्ति, तौ स्तः, ते सन्ति. Second: त्वम् असि, युवाम् स्थः, यूयम् स्थ. First: अहम् अस्मि, आवाम् स्वः, वयम् स्मः. The pronoun and the verb carry the same person and the same number.",
+      "hi": "क्रिया अस् व्यक्ति और वचन दोनों के साथ बदलती है। प्रथम पुरुष: सः अस्ति, तौ स्तः, ते सन्ति। द्वितीय: त्वम् असि, युवाम् स्थः, यूयम् स्थ। उत्तम: अहम् अस्मि, आवाम् स्वः, वयम् स्मः। सर्वनाम और क्रिया एक ही पुरुष और वही वचन लिए चलते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "right",
+     "say": {
+      "en": "Read the subject and tap the form that agrees with it.",
+      "hi": "कर्ता पढ़ो और वह रूप दबाओ जो उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which form goes with वयम्?",
+        "hi": "वयम् के साथ कौन रूप जाता है?"
+       },
+       "options": [
+        {
+         "en": "अस्मि",
+         "hi": "अस्मि"
+        },
+        {
+         "en": "स्वः",
+         "hi": "स्वः"
+        },
+        {
+         "en": "स्मः",
+         "hi": "स्मः"
+        },
+        {
+         "en": "स्थ",
+         "hi": "स्थ"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
+        {
+         "en": "अस्मि is for अहम्.",
+         "hi": "अस्मि अहम् के लिए है।"
+        },
+        {
+         "en": "स्वः is for आवाम्.",
+         "hi": "स्वः आवाम् के लिए है।"
+        },
+        "",
+        {
+         "en": "स्थ is for यूयम्.",
+         "hi": "स्थ यूयम् के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the whole table aloud, first person, second, third, one number at a time. Do the third person again with all three numbers.",
+      "hi": "पूरी तालिका ज़ोर से बोलो, उत्तम पुरुष, द्वितीय, प्रथम, एक-एक वचन। प्रथम पुरुष तीनों वचनों में फिर बोलो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "4.1",
+   "use": "Opens the chapter",
+   "shows": "A group of children in school uniform introducing themselves in a circle, seen from behind",
+   "view": "Wide 16:9",
+   "right": "Girls and boys equally",
+   "avoid": "Faces"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "4.1",
+   "use": "Job match cards",
+   "shows": "Cut-outs of work tools: stethoscope, chef hat, microphone, chalk, camera, pen and note pad",
+   "view": "Front view, one file each",
+   "right": "Real tools, Indian context",
+   "avoid": "Brand marks"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "4.2",
+   "use": "I, you, we",
+   "shows": "One child, two children and a class group each in a separate scene",
+   "view": "Same park background",
+   "right": "Counts are exact: one, two, many",
+   "avoid": "Faces"
+  },
+  {
+   "n": 4,
+   "kind": "DIA",
+   "topic": "4.3",
+   "use": "Pronoun chart base",
+   "shows": "A blank table frame, six cells, for the app to fill",
+   "view": "Flat, white",
+   "right": "Even grid",
+   "avoid": "Words"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "4.5",
+   "use": "Singing together",
+   "shows": "Children sitting in a circle clapping while singing",
+   "view": "Wide, from behind",
+   "right": "Joyful but calm",
+   "avoid": "Faces"
+  }
+ ]
+}

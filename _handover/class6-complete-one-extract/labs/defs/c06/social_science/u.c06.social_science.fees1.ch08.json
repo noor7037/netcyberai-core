@@ -1,0 +1,977 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch08",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": {
+  "en": "Unity in Diversity, or Many in the One",
+  "hi": "विविधता में एकता, या अनेक में एक"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fees108.pdf",
+ "topics": [
+  {
+   "n": "8.1",
+   "title": "Diversity of languages, food and clothes; unity",
+   "labs": [
+    "c06-social_science-fees1-ch08-unitydiversity"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8.2",
+   "title": "Land and weather shape how people live",
+   "labs": [
+    "c06-social_science-fees1-ch08-landfood"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8.3",
+   "title": "The sari as unity in diversity",
+   "labs": [
+    "c06-social_science-fees1-ch08-sari"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8.4",
+   "title": "Birthplaces of classmates and parents; ingredients at home",
+   "labs": [],
+   "why_no_lab": "These are class surveys with real children and homes; they work best as a live class activity."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch08-unitydiversity",
+   "topic": "8.1",
+   "template": "sort",
+   "title": {
+    "en": "Many and one",
+    "hi": "अनेक में एक"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "div",
+      "label": {
+       "en": "Diversity (different)",
+       "hi": "विविधता (अलग-अलग)"
+      }
+     },
+     {
+      "id": "unity",
+      "label": {
+       "en": "Unity (shared)",
+       "hi": "एकता (साझा)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "lang",
+      "text": {
+       "en": "Many languages spoken across India",
+       "hi": "भारत में बोली जाने वाली कई भाषाएँ"
+      },
+      "bin": "div",
+      "why": {
+       "en": "Different regions speak different languages. This is a rich diversity.",
+       "hi": "अलग-अलग क्षेत्र अलग भाषाएँ बोलते हैं। यह समृद्ध विविधता है।"
+      }
+     },
+     {
+      "id": "food",
+      "text": {
+       "en": "Different foods in each region",
+       "hi": "हर क्षेत्र का अलग भोजन"
+      },
+      "bin": "div",
+      "why": {
+       "en": "Food depends on what grows locally, so it differs from place to place.",
+       "hi": "भोजन इस पर निर्भर है कि वहाँ क्या उगता है, इसलिए जगह-जगह अलग है।"
+      }
+     },
+     {
+      "id": "const",
+      "text": {
+       "en": "One Constitution for the whole country",
+       "hi": "पूरे देश का एक संविधान"
+      },
+      "bin": "unity",
+      "why": {
+       "en": "All citizens follow the same Constitution.",
+       "hi": "सभी नागरिक एक ही संविधान का पालन करते हैं।"
+      }
+     },
+     {
+      "id": "rail",
+      "text": {
+       "en": "The Indian Railways joining every region",
+       "hi": "हर क्षेत्र को जोड़ने वाली भारतीय रेल"
+      },
+      "bin": "unity",
+      "why": {
+       "en": "One railway network ties the whole country together.",
+       "hi": "एक रेल-जाल पूरे देश को जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "India has hundreds of languages and a different food in every region. Is that a problem or a richness?",
+      "hi": "भारत में सैकड़ों भाषाएँ हैं और हर क्षेत्र का भोजन अलग है। यह समस्या है या समृद्धि?"
+     },
+     "options": [
+      {
+       "id": "rich",
+       "en": "A richness",
+       "hi": "समृद्धि"
+      },
+      {
+       "id": "prob",
+       "en": "A problem",
+       "hi": "समस्या"
+      }
+     ],
+     "answer": "rich"
+    },
+    {
+     "kind": "do",
+     "target": "card:lang",
+     "expect": "tapped:card:lang",
+     "say": {
+      "en": "Tap the card: Many languages spoken across India",
+      "hi": "कार्ड छुओ: भारत में बोली जाने वाली कई भाषाएँ"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:div",
+     "expect": "placed:lang",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:food",
+     "expect": "tapped:card:food",
+     "say": {
+      "en": "Tap the card: Different foods in each region",
+      "hi": "कार्ड छुओ: हर क्षेत्र का अलग भोजन"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:div",
+     "expect": "placed:food",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:const",
+     "expect": "tapped:card:const",
+     "say": {
+      "en": "Tap the card: One Constitution for the whole country",
+      "hi": "कार्ड छुओ: पूरे देश का एक संविधान"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:unity",
+     "expect": "placed:const",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:rail",
+     "expect": "tapped:card:rail",
+     "say": {
+      "en": "Tap the card: The Indian Railways joining every region",
+      "hi": "कार्ड छुओ: हर क्षेत्र को जोड़ने वाली भारतीय रेल"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:unity",
+     "expect": "placed:rail",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The differences are real, and so is what is shared: one Constitution, one flag, one railway.",
+      "hi": "फ़र्क़ असली हैं, और जो साझा है वह भी: एक संविधान, एक ध्वज, एक रेल।"
+     },
+     "points": [
+      {
+       "en": "Diversity is the many languages, foods and clothes.",
+       "hi": "विविधता वही कई भाषाएँ, भोजन और कपड़े हैं।"
+      },
+      {
+       "en": "Unity is what everyone shares: the Constitution, the flag, the railways.",
+       "hi": "एकता वह है जो सब साझा करते हैं: संविधान, ध्वज, रेल।"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "id": "c06-ss-ch08-81-q1",
+       "q": {
+        "en": "Which of these is shared by everyone in India?",
+        "hi": "इनमें से कौन सी चीज़ भारत में सब साझा करते हैं?"
+       },
+       "options": [
+        {
+         "en": "The Constitution",
+         "hi": "संविधान"
+        },
+        {
+         "en": "The language they speak at home",
+         "hi": "जो भाषा वे घर में बोलते हैं"
+        },
+        {
+         "en": "The food they eat",
+         "hi": "जो भोजन वे खाते हैं"
+        },
+        {
+         "en": "The clothes they wear",
+         "hi": "जो कपड़े वे पहनते हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The Constitution is the same for every citizen.",
+        "hi": "सही। संविधान हर नागरिक के लिए एक ही है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Home languages differ from region to region.",
+         "hi": "घर की भाषाएँ हर क्षेत्र में अलग हैं।"
+        },
+        {
+         "en": "Food differs with what grows locally.",
+         "hi": "भोजन स्थानीय उपज के साथ बदलता है।"
+        },
+        {
+         "en": "Clothes follow the weather of the place.",
+         "hi": "कपड़े जगह के मौसम के अनुसार होते हैं।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch08-81-q2",
+       "q": {
+        "en": "A child in Kerala and a child in Punjab learn the same national anthem. What does that show?",
+        "hi": "केरल और पंजाब के बच्चे एक ही राष्ट्रगान सीखते हैं। यह क्या दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "That the two of them speak the same language at home",
+         "hi": "कि दोनों घर पर एक ही भाषा बोलते हैं"
+        },
+        {
+         "en": "That something is shared across the whole country",
+         "hi": "कि पूरे देश में कुछ साझा है"
+        },
+        {
+         "en": "That they eat the same food",
+         "hi": "कि वे एक ही भोजन खाते हैं"
+        },
+        {
+         "en": "That their states are the same",
+         "hi": "कि उनके राज्य एक ही हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The anthem is shared by the whole country.",
+        "hi": "सही। राष्ट्रगान पूरे देश का साझा है।"
+       },
+       "wrong": [
+        {
+         "en": "They speak different languages.",
+         "hi": "वे अलग भाषाएँ बोलते हैं।"
+        },
+        "",
+        {
+         "en": "Their food differs.",
+         "hi": "उनका भोजन अलग है।"
+        },
+        {
+         "en": "Kerala and Punjab are different states.",
+         "hi": "केरल और पंजाब अलग राज्य हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find two things in your own home that are shared with people far away, and two that are only yours.",
+      "hi": "अपने घर में दो चीज़ें ढूँढो जो दूर के लोगों के साथ साझा हैं, और दो जो सिर्फ़ तुम्हारी हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch08-landfood",
+   "topic": "8.2",
+   "template": "sortbins",
+   "title": {
+    "en": "Why food differs by place",
+    "hi": "जगह के साथ भोजन क्यों बदलता है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "wet",
+      "label": {
+       "en": "Wet and hot",
+       "hi": "पानी और गर्मी"
+      }
+     },
+     {
+      "id": "cool",
+      "label": {
+       "en": "Cool season",
+       "hi": "ठंडा मौसम"
+      }
+     },
+     {
+      "id": "dry",
+      "label": {
+       "en": "Little rain",
+       "hi": "कम बारिश"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "rice",
+      "text": {
+       "en": "rice, West Bengal",
+       "hi": "चावल, बंगाल"
+      },
+      "bin": "wet"
+     },
+     {
+      "id": "tea",
+      "text": {
+       "en": "tea, Assam",
+       "hi": "चाय, असम"
+      },
+      "bin": "wet"
+     },
+     {
+      "id": "wheat",
+      "text": {
+       "en": "wheat, Punjab",
+       "hi": "गेहूँ, पंजाब"
+      },
+      "bin": "cool"
+     },
+     {
+      "id": "mustard",
+      "text": {
+       "en": "mustard, Haryana",
+       "hi": "सरसों, हरियाणा"
+      },
+      "bin": "cool"
+     },
+     {
+      "id": "millets",
+      "text": {
+       "en": "millets, desert",
+       "hi": "बाजरा, राजस्थान"
+      },
+      "bin": "dry"
+     },
+     {
+      "id": "gram",
+      "text": {
+       "en": "gram, Malwa",
+       "hi": "चना, मध्य प्रदेश"
+      },
+      "bin": "dry"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Rice grows in West Bengal and wheat in Punjab. Is that because of the people or the land and weather?",
+      "hi": "पश्चिम बंगाल में चावल और पंजाब में गेहूँ उगता है। यह लोगों की वजह से है या ज़मीन और मौसम की वजह से?"
+     },
+     "options": [
+      {
+       "id": "people",
+       "en": "What people prefer to eat",
+       "hi": "लोग क्या खाना पसंद करते हैं"
+      },
+      {
+       "id": "land",
+       "en": "The land and the weather",
+       "hi": "ज़मीन और मौसम"
+      }
+     ],
+     "answer": "land"
+    },
+    {
+     "kind": "do",
+     "target": "slip:rice",
+     "then": "bin:wet",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the rice.",
+      "hi": "चावल को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:tea",
+     "then": "bin:wet",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the tea.",
+      "hi": "चाय को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:wheat",
+     "then": "bin:cool",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the wheat.",
+      "hi": "गेहूँ को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:mustard",
+     "then": "bin:cool",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the mustard.",
+      "hi": "सरसों को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:millets",
+     "then": "bin:dry",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the millets.",
+      "hi": "बाजरे को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:gram",
+     "then": "bin:dry",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the gram.",
+      "hi": "चने को छाँटो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Rice needs plenty of water and heat; wheat needs a cool growing season; millets manage where it is dry.",
+      "hi": "चावल को खूब पानी और गर्मी चाहिए; गेहूँ को ठंडा मौसम चाहिए; बाजरा सूखी जगह में भी चल जाता है।"
+     },
+     "points": [
+      {
+       "en": "The crop follows the water and the weather, not the taste of the people.",
+       "hi": "फ़सल पानी और मौसम के अनुसार होती है, लोगों के स्वाद के अनुसार नहीं।"
+      },
+      {
+       "en": "So the food of a region is a picture of its land and its rain.",
+       "hi": "इसलिए किसी क्षेत्र का भोजन उसकी ज़मीन और बारिश की तस्वीर है।"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "id": "c06-ss-ch08-82-q1",
+       "q": {
+        "en": "Why does Punjab grow more wheat than rice?",
+        "hi": "पंजाब में चावल से ज़्यादा गेहूँ क्यों उगता है?"
+       },
+       "options": [
+        {
+         "en": "Its people simply do not like eating rice",
+         "hi": "वहाँ के लोगों को चावल खाना ही पसंद नहीं"
+        },
+        {
+         "en": "Wheat needs more water than rice",
+         "hi": "गेहूँ को चावल से ज़्यादा पानी चाहिए"
+        },
+        {
+         "en": "Its cool growing season suits wheat",
+         "hi": "वहाँ का ठंडा मौसम गेहूँ के लिए ठीक है"
+        },
+        {
+         "en": "Rice cannot grow in India",
+         "hi": "भारत में चावल उग ही नहीं सकता"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. Wheat wants a cool season, and Punjab has one.",
+        "hi": "सही। गेहूँ को ठंडा मौसम चाहिए, और पंजाब में वह है।"
+       },
+       "wrong": [
+        {
+         "en": "Taste does not decide what the land can grow.",
+         "hi": "स्वाद तय नहीं करता कि ज़मीन क्या उगा सकती है।"
+        },
+        {
+         "en": "Rice needs more water, not less.",
+         "hi": "चावल को ज़्यादा पानी चाहिए, कम नहीं।"
+        },
+        "",
+        {
+         "en": "Rice grows in many parts of India.",
+         "hi": "चावल भारत के कई भागों में उगता है।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch08-82-q2",
+       "q": {
+        "en": "Millets are grown in dry Rajasthan. What does that tell you?",
+        "hi": "सूखे राजस्थान में बाजरा उगता है। इससे क्या पता चलता है?"
+       },
+       "options": [
+        {
+         "en": "That millets need a great deal of water to grow",
+         "hi": "कि बाजरे को बढ़ने के लिए बहुत पानी चाहिए"
+        },
+        {
+         "en": "That Rajasthan has heavy rain",
+         "hi": "कि राजस्थान में खूब बारिश होती है"
+        },
+        {
+         "en": "That wheat is grown there instead",
+         "hi": "कि वहाँ इसके बदले गेहूँ उगता है"
+        },
+        {
+         "en": "That millets can grow where there is little rain",
+         "hi": "कि बाजरा कम बारिश में भी उग सकता है"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right. Millets manage on little water.",
+        "hi": "सही। बाजरा कम पानी में चल जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Millets need little water.",
+         "hi": "बाजरे को कम पानी चाहिए।"
+        },
+        {
+         "en": "Rajasthan is a dry state.",
+         "hi": "राजस्थान सूखा राज्य है।"
+        },
+        {
+         "en": "Millets, not wheat, suit that land.",
+         "hi": "उस ज़मीन के लिए बाजरा ठीक है, गेहूँ नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one food from your own region and say what the land and weather there are like.",
+      "hi": "अपने क्षेत्र का एक भोजन बताओ और कहो कि वहाँ की ज़मीन और मौसम कैसे हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch08-sari",
+   "topic": "8.3",
+   "template": "sort",
+   "title": {
+    "en": "The sari: one and many",
+    "hi": "साड़ी: एक और अनेक"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "same",
+      "label": {
+       "en": "The same everywhere (unity)",
+       "hi": "हर जगह समान (एकता)"
+      }
+     },
+     {
+      "id": "diff",
+      "label": {
+       "en": "Different by region (diversity)",
+       "hi": "क्षेत्र के अनुसार अलग (विविधता)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "cloth",
+      "text": {
+       "en": "It is one long piece of cloth",
+       "hi": "यह कपड़े का एक लंबा टुकड़ा है"
+      },
+      "bin": "same",
+      "why": {
+       "en": "A sari everywhere is a long unstitched cloth.",
+       "hi": "हर जगह साड़ी बिना सिला लंबा कपड़ा होती है।"
+      }
+     },
+     {
+      "id": "kanchi",
+      "text": {
+       "en": "Kanjeevaram silk of Tamil Nadu",
+       "hi": "तमिलनाडु की कांजीवरम रेशमी साड़ी"
+      },
+      "bin": "diff",
+      "why": {
+       "en": "This silk with a wide border comes from Kanchipuram in Tamil Nadu.",
+       "hi": "चौड़े किनारे वाली यह रेशमी साड़ी तमिलनाडु के कांचीपुरम की है।"
+      }
+     },
+     {
+      "id": "bandhani",
+      "text": {
+       "en": "Bandhani tie-dye of Gujarat and Rajasthan",
+       "hi": "गुजरात और राजस्थान की बाँधनी"
+      },
+      "bin": "diff",
+      "why": {
+       "en": "Bandhani is made by tying tiny knots before dyeing the cloth.",
+       "hi": "बाँधनी में कपड़े को रँगने से पहले छोटी गाँठें बाँधी जाती हैं।"
+      }
+     },
+     {
+      "id": "drape",
+      "text": {
+       "en": "Different ways of draping in different regions",
+       "hi": "अलग-अलग क्षेत्रों में पहनने के अलग तरीक़े"
+      },
+      "bin": "diff",
+      "why": {
+       "en": "Each region has its own style of wrapping the sari.",
+       "hi": "हर क्षेत्र का साड़ी पहनने का अपना ढंग है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A sari is one long piece of cloth. Why is it called unity in diversity?",
+      "hi": "साड़ी एक लंबा कपड़ा है। उसे विविधता में एकता क्यों कहते हैं?"
+     },
+     "options": [
+      {
+       "id": "both",
+       "en": "Because it is the same cloth and many kinds",
+       "hi": "क्योंकि वह एक ही कपड़ा है और कई तरह"
+      },
+      {
+       "id": "onlymany",
+       "en": "Because it is different everywhere",
+       "hi": "क्योंकि वह हर जगह अलग है"
+      }
+     ],
+     "answer": "both"
+    },
+    {
+     "kind": "do",
+     "target": "card:cloth",
+     "expect": "tapped:card:cloth",
+     "say": {
+      "en": "Tap the card: It is one long piece of cloth",
+      "hi": "कार्ड छुओ: यह कपड़े का एक लंबा टुकड़ा है"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:same",
+     "expect": "placed:cloth",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:kanchi",
+     "expect": "tapped:card:kanchi",
+     "say": {
+      "en": "Tap the card: Kanjeevaram silk of Tamil Nadu",
+      "hi": "कार्ड छुओ: तमिलनाडु की कांजीवरम रेशमी साड़ी"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:diff",
+     "expect": "placed:kanchi",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:bandhani",
+     "expect": "tapped:card:bandhani",
+     "say": {
+      "en": "Tap the card: Bandhani tie-dye of Gujarat and Rajasthan",
+      "hi": "कार्ड छुओ: गुजरात और राजस्थान की बाँधनी"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:diff",
+     "expect": "placed:bandhani",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:drape",
+     "expect": "tapped:card:drape",
+     "say": {
+      "en": "Tap the card: Different ways of draping in different regions",
+      "hi": "कार्ड छुओ: अलग-अलग क्षेत्रों में पहनने के अलग तरीक़े"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:diff",
+     "expect": "placed:drape",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The cloth is one; the weaves and the ways of draping are many.",
+      "hi": "कपड़ा एक है; बुनाई और लपेटने के ढंग कई हैं।"
+     },
+     "points": [
+      {
+       "en": "Unity: one long piece of cloth, worn in every region.",
+       "hi": "एकता: एक लंबा कपड़ा, हर क्षेत्र में पहना जाता है।"
+      },
+      {
+       "en": "Diversity: Kanjeevaram, Banarasi, bandhani, and many ways of draping.",
+       "hi": "विविधता: कांचीवरम, बनारसी, बांधनी, और लपेटने के कई ढंग।"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "id": "c06-ss-ch08-83-q1",
+       "q": {
+        "en": "What is shared about a sari everywhere in India?",
+        "hi": "साड़ी में भारत में हर जगह क्या साझा है?"
+       },
+       "options": [
+        {
+         "en": "One long piece of cloth",
+         "hi": "एक लंबा कपड़ा"
+        },
+        {
+         "en": "The weave",
+         "hi": "बुनाई"
+        },
+        {
+         "en": "The colour",
+         "hi": "रंग"
+        },
+        {
+         "en": "The way it is draped in each region",
+         "hi": "हर क्षेत्र में लपेटने का ढंग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. One long cloth is what every sari is.",
+        "hi": "सही। हर साड़ी एक लंबा कपड़ा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The weave differs by region.",
+         "hi": "बुनाई हर क्षेत्र में अलग है।"
+        },
+        {
+         "en": "Colours differ by region and occasion.",
+         "hi": "रंग क्षेत्र और मौक़े के साथ बदलते हैं।"
+        },
+        {
+         "en": "The drape differs by region.",
+         "hi": "लपेटने का ढंग हर क्षेत्र में अलग है।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch08-83-q2",
+       "q": {
+        "en": "Bandhani tie-dye comes from which part of India?",
+        "hi": "बांधनी की रंगाई भारत के किस भाग से है?"
+       },
+       "options": [
+        {
+         "en": "Assam",
+         "hi": "असम"
+        },
+        {
+         "en": "Gujarat and Rajasthan",
+         "hi": "गुजरात और राजस्थान"
+        },
+        {
+         "en": "Kerala",
+         "hi": "केरल"
+        },
+        {
+         "en": "Punjab",
+         "hi": "पंजाब"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Bandhani comes from Gujarat and Rajasthan.",
+        "hi": "सही। बांधनी गुजरात और राजस्थान से है।"
+       },
+       "wrong": [
+        {
+         "en": "Assam is known for silk, not bandhani.",
+         "hi": "असम रेशम के लिए जाना जाता है, बांधनी के लिए नहीं।"
+        },
+        "",
+        {
+         "en": "Kerala has its own kasavu drape.",
+         "hi": "केरल का अपना कसवु लपेटा है।"
+        },
+        {
+         "en": "Punjab has phulkari, not bandhani.",
+         "hi": "पंजाब में फुलकारी है, बांधनी नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask at home which cloth is worn for a festival, and where it comes from.",
+      "hi": "घर पर पूछो कि त्योहार पर कौन-सा कपड़ा पहना जाता है, और वह कहाँ से आता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "8.1",
+   "use": "Opens the chapter",
+   "shows": "A busy railway platform with passengers in many kinds of clothes, backs to the camera",
+   "view": "Wide, 16:9",
+   "right": "Many colours and styles; Indian setting",
+   "avoid": "Faces, advertisement text"
+  },
+  {
+   "n": 2,
+   "kind": "SCN",
+   "topic": "8.1",
+   "use": "Food diversity",
+   "shows": "A table with a dosa, a roti thali and a bowl of rice and fish, seen from above",
+   "view": "Top-down",
+   "right": "Real food in true colours",
+   "avoid": "Brand names on plates"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "8.3",
+   "use": "Sari card",
+   "shows": "A folded Kanjeevaram silk sari with a wide border, cut out",
+   "view": "Top view",
+   "right": "Bright colours, gold border",
+   "avoid": "Labels"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "8.3",
+   "use": "Sari card",
+   "shows": "A Bandhani sari in red with fine white dots",
+   "view": "Top view",
+   "right": "Clear tie-dye dots",
+   "avoid": "Labels"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "8.2",
+   "use": "Rice field",
+   "shows": "Green paddy fields in Kerala with coconut palms",
+   "view": "Wide, 16:9",
+   "right": "Flooded green fields",
+   "avoid": "People's faces"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "8.2",
+   "use": "Millet field",
+   "shows": "Pearl millet (bajra) in Rajasthan with a dry horizon",
+   "view": "Wide, 16:9",
+   "right": "Golden-green millet heads",
+   "avoid": "People's faces"
+  }
+ ]
+}

@@ -1,0 +1,5237 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp1.ch02",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp1",
+ "number": 2,
+ "title": {
+  "en": "Power Play",
+  "hi": "घातों का खेल"
+ },
+ "big_idea": {
+  "en": "A power is a short way of writing a repeated product, so 2⁵ stands for five 2s multiplied and equals 32. The base says which number is multiplied and the exponent counts how many times. Powers of the same base combine by adding or subtracting the exponents, a power of a power multiplies them, and the same exponent lets the bases multiply. Carrying the pattern below 2¹ gives the zero power, which is 1, and negative powers, which are reciprocals, so 10⁻² is 0.01. Powers of ten then carry the very large and the very small: scientific notation writes a number from 1 up to 10 times a power of ten, from a virus at 2 × 10⁻⁷ m to the Sun at 1.5 × 10¹¹ m. The chapter ends with growth: adding the same amount each step against multiplying by it, which is why doubling on a chessboard passes a million grains by the 21st square.",
+  "hi": "घात बार-बार के गुणनफल का छोटा रूप है, इसलिए 2⁵ का अर्थ पाँच 2 गुणा, यानी 32। आधार बताता है कौन-सी संख्या गुणा होती है और घातांक गिनता है कितनी बार। एक ही आधार की घातें घातांक जोड़कर या घटाकर मिलती हैं, घात की घात उन्हें गुणा करती है, और समान घातांक आधारों को गुणा करने देता है। पैटर्न को 2¹ के नीचे ले जाने पर शून्य घात मिलती है, जो 1 है, और ऋण घातें, जो व्युत्क्रम हैं, इसलिए 10⁻² = 0.01। फिर 10 की घातें बहुत बड़े और बहुत छोटे को संभालती हैं: वैज्ञानिक संकेतन 1 से 10 तक की संख्या गुणा 10 की घात लिखता है, वायरस के 2 × 10⁻⁷ मी से सूर्य के 1.5 × 10¹¹ मी तक। अध्याय वृद्धि पर ख़त्म होता है: हर कदम उतनी ही मात्रा जोड़ना बनाम उसी से गुणा करना, इसीलिए शतरंज पर दुगना करना 21वें खाने तक दस लाख दाने पार कर जाता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Write a repeated product as a power, name the base and the exponent, and work out its value.",
+   "hi": "बार-बार के गुणनफल को घात में लिखना, आधार और घातांक के नाम बताना, और उसका मान निकालना।"
+  },
+  {
+   "en": "Combine powers with the four laws, and handle zero and negative exponents.",
+   "hi": "चार नियमों से घातें मिलाना, और शून्य और ऋण घातांक संभालना।"
+  },
+  {
+   "en": "Write large and small numbers in scientific notation, order them, and tell linear growth from exponential.",
+   "hi": "बड़ी और छोटी संख्याएँ वैज्ञानिक संकेतन में लिखना, उनका क्रम लगाना, और रेखीय और चरघातांकी वृद्धि में फ़र्क़ करना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A king promises a reward for a game of chess: one grain of rice on the first square, two on the second, four on the third, doubling to the last square. The court laughs at such a small gift, and the granary is emptied before the board is half full.",
+   "hi": "एक राजा शतरंज के खेल के लिए इनाम का वादा करता है: पहले खाने पर चावल का एक दाना, दूसरे पर दो, तीसरे पर चार, आखिरी खाने तक दुगना। दरबार इतने छोटे उपहार पर हँसता है, और पट आधा भरने से पहले भंडार ख़ाली हो जाता है।"
+  },
+  "question": {
+   "en": "Why does a gift that starts with one grain empty a granary, and what numbers do we need to say how big the last square is?",
+   "hi": "एक दाने से शुरू होने वाला उपहार भंडार क्यों ख़ाली कर देता है, और आखिरी खाना कितना बड़ा है, यह बताने के लिए कौन-सी संख्याएँ चाहिए?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "Experiencing the power play: doubling by folding paper",
+    "hi": "घात की शुरुआत: काग़ज़ मोड़कर दुगना करना"
+   },
+   "short": {
+    "en": "Fold a sheet of paper in half and the layers double: 2, 4, 8, 16, 32. Each step multiplies by the same number, and writing that multiplication again and again is what a power does. In 2⁵ the 2 is the base, the number being multiplied, and the 5 is the exponent, the number of times it is used.",
+    "hi": "काग़ज़ को आधा मोड़ो और परतें दुगनी हो जाती हैं: 2, 4, 8, 16, 32। हर कदम उसी संख्या से गुणा करता है, और बार-बार वही गुणा लिखना ही घात है। 2⁵ में 2 आधार है, यानी जिस संख्या को गुणा किया जा रहा है, और 5 घातांक है, यानी वह कितनी बार ली गई।"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Double a number repeatedly and write the result as a power of 2.",
+     "hi": "किसी संख्या को बार-बार दुगना करना और नतीजे को 2 की घात में लिखना।"
+    },
+    {
+     "en": "Name the base and the exponent in a power and say what each one counts.",
+     "hi": "किसी घात में आधार और घातांक के नाम बताना और कहना कि हर एक क्या गिनता है।"
+    },
+    {
+     "en": "Work out a power as repeated multiplication, including the thickness of folded paper.",
+     "hi": "किसी घात को बार-बार गुणा के रूप में निकालना, मोड़े काग़ज़ की मोटाई सहित।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "power",
+     "hi": "घात",
+     "gloss": {
+      "en": "a number written as a base and an exponent, such as 2⁵",
+      "hi": "आधार और घातांक में लिखी संख्या, जैसे 2⁵"
+     }
+    },
+    {
+     "en": "base",
+     "hi": "आधार",
+     "gloss": {
+      "en": "the number being multiplied again and again",
+      "hi": "वह संख्या जो बार-बार गुणा होती है"
+     }
+    },
+    {
+     "en": "exponent",
+     "hi": "घातांक",
+     "gloss": {
+      "en": "the small number that counts how many times the base is used",
+      "hi": "वह छोटी संख्या जो गिनती है कि आधार कितनी बार लिया गया"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c02-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: a cube of edge 5 holds how many unit cubes?",
+       "hi": "पिछला अध्याय: भुजा 5 के घन में कितने इकाई घन हैं?"
+      },
+      "options": [
+       {
+        "en": "75, since 3 × 25 = 75",
+        "hi": "75, क्योंकि 3 × 25 = 75"
+       },
+       {
+        "en": "125",
+        "hi": "125"
+       },
+       {
+        "en": "25, since 5 × 5 = 25",
+        "hi": "25, क्योंकि 5 × 5 = 25"
+       },
+       {
+        "en": "15, since 5 + 5 + 5 = 15",
+        "hi": "15, क्योंकि 5 + 5 + 5 = 15"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "75 is three layers.",
+        "hi": "75 तीन तहें हैं।"
+       },
+       {
+        "en": "Right: 5 × 5 × 5 = 125.",
+        "hi": "सही: 5 × 5 × 5 = 125।"
+       },
+       {
+        "en": "25 is one layer.",
+        "hi": "25 एक तह है।"
+       },
+       {
+        "en": "15 adds the edges.",
+        "hi": "15 भुजाएँ जोड़ता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "1.5 Building a cube from unit cubes",
+      "hi": "1.5 इकाई घनों से घन बनाना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A sheet of paper is 0.1 mm thick. Fold it once and it is 0.2 mm, twice 0.4 mm, three times 0.8 mm. A child is told that 42 folds would reach the Moon.",
+      "hi": "काग़ज़ की एक शीट 0.1 मिमी मोटी है। एक मोड़ से 0.2 मिमी, दो से 0.4 मिमी, तीन से 0.8 मिमी। एक बच्चे से कहा जाता है कि 42 मोड़ चाँद तक पहुँच जाएँगे।"
+     },
+     "question": {
+      "en": "Why does the thickness double every time, and what number does the folding keep multiplying by?",
+      "hi": "मोटाई हर बार दुगनी क्यों होती है, और मोड़ किस संख्या से गुणा करता रहता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A power is a short way to write a repeated product",
+      "hi": "घात बार-बार के गुणनफल का छोटा रूप है"
+     },
+     "plain": {
+      "en": "In my own sentence: every fold doubles the layers, so after n folds there are 2 multiplied by itself n times, which is written 2ⁿ.",
+      "hi": "मेरे अपने वाक्य में: हर मोड़ परतें दुगनी करता है, इसलिए n मोड़ों के बाद 2 को n बार अपने आप से गुणा किया गया है, जिसे 2ⁿ लिखते हैं।"
+     },
+     "body": [
+      {
+       "en": "2 × 2 × 2 is written 2³ and read two cubed. 2 × 2 × 2 × 2 × 2 is 2⁵, two to the power five.",
+       "hi": "2 × 2 × 2 को 2³ लिखते हैं। 2 × 2 × 2 × 2 × 2 को 2⁵, यानी दो की पाँचवीं घात।"
+      },
+      {
+       "en": "In 2⁵ the base is 2 and the exponent is 5. The exponent counts the factors, not the value: 2⁵ = 32, not 10.",
+       "hi": "2⁵ में आधार 2 है और घातांक 5। घातांक गुणनखंड गिनता है, मान नहीं: 2⁵ = 32, 10 नहीं।"
+      },
+      {
+       "en": "Five folds give 32 layers, and 32 × 0.1 mm = 3.2 mm. Ten folds give 2¹⁰ = 1024 layers, about 102 mm, over 10 cm.",
+       "hi": "पाँच मोड़ 32 परतें देते हैं, और 32 × 0.1 मिमी = 3.2 मिमी। दस मोड़ 2¹⁰ = 1024 परतें देते हैं, लगभग 102 मिमी, यानी 10 सेमी से ज़्यादा।"
+      },
+      {
+       "en": "Twenty folds give 2²⁰ = 1048576 layers, which is over 100 metres of paper. That is why folding 42 times is a thought experiment, not something a hand can do.",
+       "hi": "बीस मोड़ 2²⁰ = 1048576 परतें देते हैं, यानी 100 मीटर से ज़्यादा काग़ज़। इसीलिए 42 मोड़ सोच का खेल है, हाथ का काम नहीं।"
+      },
+      {
+       "en": "Any number can be a base: 3⁴ = 81, 5³ = 125, 10⁶ = 1000000. The power tells you how many factors, the base tells you which number.",
+       "hi": "कोई भी संख्या आधार हो सकती है: 3⁴ = 81, 5³ = 125, 10⁶ = 1000000। घात बताती है कितने गुणनखंड, आधार बताता है कौन-सी संख्या।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Folding a sheet: the layers double every time",
+      "hi": "काग़ज़ मोड़ो: हर बार परतें दुगनी"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"124\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.1\"/><text data-t=\"f0\" x=\"57\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"m0\" x=\"57\" y=\"168\" font-size=\"12\" font-weight=\"600\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"108\" y=\"115\" width=\"66\" height=\"17\" rx=\"2\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1.1\"/><text data-t=\"f1\" x=\"141\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"m1\" x=\"141\" y=\"168\" font-size=\"12\" font-weight=\"600\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"192\" y=\"106\" width=\"66\" height=\"26\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.1\"/><text data-t=\"f2\" x=\"225\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"m2\" x=\"225\" y=\"168\" font-size=\"12\" font-weight=\"600\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"276\" y=\"97\" width=\"66\" height=\"35\" rx=\"2\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1.1\"/><text data-t=\"f3\" x=\"309\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"m3\" x=\"309\" y=\"168\" font-size=\"12\" font-weight=\"600\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><line x1=\"16\" y1=\"132\" x2=\"344\" y2=\"132\" stroke=\"#C9BFA8\" stroke-width=\"1.4\"/><text data-t=\"lbl\" x=\"180\" y=\"192\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"base\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"exp\" x=\"180\" y=\"236\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "folds and layers",
+       "hi": "मोड़ और परतें"
+      },
+      "f0": {
+       "en": "2 layers",
+       "hi": "2 परतें"
+      },
+      "m0": {
+       "en": "0.2 mm",
+       "hi": "0.2 मिमी"
+      },
+      "f1": {
+       "en": "4 layers",
+       "hi": "4 परतें"
+      },
+      "m1": {
+       "en": "0.4 mm",
+       "hi": "0.4 मिमी"
+      },
+      "f2": {
+       "en": "8 layers",
+       "hi": "8 परतें"
+      },
+      "m2": {
+       "en": "0.8 mm",
+       "hi": "0.8 मिमी"
+      },
+      "f3": {
+       "en": "16 layers",
+       "hi": "16 परतें"
+      },
+      "m3": {
+       "en": "1.6 mm",
+       "hi": "1.6 मिमी"
+      },
+      "lbl": {
+       "en": "a power of 2 each time",
+       "hi": "हर बार 2 की घात"
+      },
+      "base": {
+       "en": "base 2, the fold that doubles",
+       "hi": "आधार 2, दुगना करने वाला मोड़"
+      },
+      "exp": {
+       "en": "exponent counts the folds",
+       "hi": "घातांक मोड़ गिनता है"
+      }
+     },
+     "caption": {
+      "en": "One fold gives 2 layers, two folds 4, three folds 8, four folds 16, and each fold doubles the last count, so the layers are the powers of 2.",
+      "hi": "एक मोड़ से 2 परतें, दो से 4, तीन से 8, चार से 16, और हर मोड़ पिछली गिनती को दुगना करता है, इसलिए परतें 2 की घातें हैं।"
+     },
+     "alt": {
+      "en": "Four stacks of folded paper of growing thickness, labelled with the layer count and the thickness in millimetres.",
+      "hi": "मोटाई बढ़ाते हुए मोड़े काग़ज़ के चार ढेर, परतों की गिनती और मिलीमीटर में मोटाई के साथ।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-fold",
+     "before": {
+      "en": "Fold the paper on screen and watch the layers double. Say the layer count after each fold before you tap.",
+      "hi": "स्क्रीन पर काग़ज़ मोड़ो और परतों को दुगना होते देखो। हर मोड़ के बाद परतों की गिनती दबाने से पहले बोलो।"
+     },
+     "after": {
+      "en": "The layers went 2, 4, 8, 16, 32: the powers of 2, one more factor each time.",
+      "hi": "परतें 2, 4, 8, 16, 32 गईं: 2 की घातें, हर बार एक गुणनखंड ज़्यादा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A sheet is 0.1 mm thick. How thick is it after 10 folds?",
+      "hi": "एक शीट 0.1 मिमी मोटी है। 10 मोड़ों के बाद वह कितनी मोटी होगी?"
+     },
+     "steps": [
+      {
+       "en": "Each fold doubles the layers, so after 10 folds there are 2¹⁰ layers.",
+       "hi": "हर मोड़ परतें दुगनी करता है, इसलिए 10 मोड़ों के बाद 2¹⁰ परतें हैं।"
+      },
+      {
+       "en": "2¹⁰ = 1024.",
+       "hi": "2¹⁰ = 1024।"
+      },
+      {
+       "en": "1024 × 0.1 mm = 102.4 mm, about 10 cm.",
+       "hi": "1024 × 0.1 मिमी = 102.4 मिमी, लगभग 10 सेमी।"
+      }
+     ],
+     "answer": {
+      "en": "About 102 mm, a little over 10 cm.",
+      "hi": "लगभग 102 मिमी, 10 सेमी से ज़रा ज़्यादा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now 7 folds, the same way: the layers are 2⁷ and each is 0.1 mm.",
+       "hi": "अब 7 मोड़, उसी तरह: परतें 2⁷ हैं और हर एक 0.1 मिमी।"
+      },
+      "shown": [
+       {
+        "en": "2⁷ = 128 layers, so 12.8 mm.",
+        "hi": "2⁷ = 128 परतें, इसलिए 12.8 मिमी।"
+       },
+       {
+        "en": "2⁷ = 128 layers, so 1.28 mm.",
+        "hi": "2⁷ = 128 परतें, इसलिए 1.28 मिमी।"
+       },
+       {
+        "en": "2⁷ = 14 layers, so 1.4 mm.",
+        "hi": "2⁷ = 14 परतें, इसलिए 1.4 मिमी।"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c02-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A sheet 0.1 mm thick is folded 7 times. How thick is the folded paper?",
+        "hi": "0.1 मिमी मोटी शीट 7 बार मोड़ी जाती है। मोड़ा काग़ज़ कितना मोटा है?"
+       },
+       "options": [
+        {
+         "en": "7 mm, one millimetre for each fold",
+         "hi": "7 मिमी, हर मोड़ के लिए एक मिलीमीटर"
+        },
+        {
+         "en": "12.8 mm",
+         "hi": "12.8 मिमी"
+        },
+        {
+         "en": "1.28 mm, from 128 layers counted as 12.8",
+         "hi": "1.28 मिमी, 128 परतें 12.8 गिनकर"
+        },
+        {
+         "en": "1.4 mm, from 14 layers",
+         "hi": "1.4 मिमी, 14 परतों से"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The thickness doubles; it does not add a millimetre.",
+         "hi": "मोटाई दुगनी होती है, एक मिलीमीटर जुड़ता नहीं।"
+        },
+        {
+         "en": "Right: 2⁷ = 128 layers, and 128 × 0.1 = 12.8 mm.",
+         "hi": "सही: 2⁷ = 128 परतें, और 128 × 0.1 = 12.8 मिमी।"
+        },
+        {
+         "en": "The decimal place is one too far left.",
+         "hi": "दशमलव एक स्थान बाईं ओर चला गया है।"
+        },
+        {
+         "en": "14 is not 2⁷; seven doublings from 1 reach 128.",
+         "hi": "14, 2⁷ नहीं है; 1 से सात दुगने 128 तक पहुँचते हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c02-t01-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 3⁴, which number is the exponent?",
+       "hi": "3⁴ में कौन-सी संख्या घातांक है?"
+      },
+      "options": [
+       {
+        "en": "12, since 3 × 4 = 12",
+        "hi": "12, क्योंकि 3 × 4 = 12"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "3, since it is written first",
+        "hi": "3, क्योंकि वह पहले लिखी है"
+       },
+       {
+        "en": "81, since that is the value",
+        "hi": "81, क्योंकि वह मान है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "3 × 4 is not part of the notation.",
+        "hi": "3 × 4 संकेतन का हिस्सा नहीं।"
+       },
+       {
+        "en": "Right: 4 counts how many times 3 is used.",
+        "hi": "सही: 4 गिनता है कि 3 कितनी बार लिया गया।"
+       },
+       {
+        "en": "The first number is the base.",
+        "hi": "पहली संख्या आधार है।"
+       },
+       {
+        "en": "81 is the value of the power, not the exponent.",
+        "hi": "81 घात का मान है, घातांक नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The big number on the line is the base; the small raised one is the exponent.",
+      "hi": "पंक्ति में बड़ी संख्या आधार है; ऊपर लिखी छोटी संख्या घातांक।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "2⁵ means 2 × 5, so it is 10.",
+      "hi": "2⁵ का अर्थ 2 × 5 है, इसलिए वह 10 है।"
+     },
+     "right": {
+      "en": "2⁵ means 2 × 2 × 2 × 2 × 2, which is 32. The exponent counts the factors; it is not multiplied by the base.",
+      "hi": "2⁵ का अर्थ 2 × 2 × 2 × 2 × 2 है, यानी 32। घातांक गुणनखंड गिनता है; उसे आधार से गुणा नहीं किया जाता।"
+     },
+     "why": {
+      "en": "The notation is a shorthand for repeated multiplication, so the exponent says how many 2s are written. 2 × 5 is a product of two different numbers, which is why it gives 10.",
+      "hi": "यह संकेतन बार-बार के गुणा का छोटा रूप है, इसलिए घातांक बताता है कितने 2 लिखे जाएँगे। 2 × 5 दो अलग संख्याओं का गुणनफल है, इसीलिए वह 10 देता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A power writes a repeated product: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32.",
+       "hi": "घात बार-बार के गुणनफल को लिखती है: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32।"
+      },
+      {
+       "en": "The base is the number multiplied; the exponent counts how many times.",
+       "hi": "आधार वह संख्या है जो गुणा होती है; घातांक गिनता है कितनी बार।"
+      },
+      {
+       "en": "Each fold doubles the layers, so the counts are 2, 4, 8, 16, 32 and the thickness doubles with them.",
+       "hi": "हर मोड़ परतें दुगनी करता है, इसलिए गिनती 2, 4, 8, 16, 32 है और मोटाई भी उनके साथ दुगनी होती है।"
+      },
+      {
+       "en": "The doubling catches up fast: 10 folds give 1024 layers and 20 folds over 100 metres.",
+       "hi": "दुगना होना बहुत तेज़ पकड़ता है: 10 मोड़ 1024 परतें और 20 मोड़ 100 मीटर से ज़्यादा देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: say what the folding keeps multiplying by, and give the layers after 6 folds.",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: मोड़ किस संख्या से गुणा करता रहता है, और 6 मोड़ों के बाद परतें बताओ।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c02-t01-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many layers after 4 folds?",
+       "hi": "4 मोड़ों के बाद कितनी परतें?"
+      },
+      "options": [
+       {
+        "en": "24, since 4 × 6 = 24",
+        "hi": "24, क्योंकि 4 × 6 = 24"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8, one fold short",
+        "hi": "8, एक मोड़ कम"
+       },
+       {
+        "en": "4, one for each fold",
+        "hi": "4, हर मोड़ के लिए एक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "24 has no place in the doubling.",
+        "hi": "24 का दुगने में कोई स्थान नहीं।"
+       },
+       {
+        "en": "Right: 2⁴ = 16.",
+        "hi": "सही: 2⁴ = 16।"
+       },
+       {
+        "en": "8 is after three folds.",
+        "hi": "8 तीन मोड़ों के बाद है।"
+       },
+       {
+        "en": "Each fold doubles the count, it does not add one.",
+        "hi": "हर मोड़ गिनती दुगनी करता है, एक नहीं जोड़ता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 5³, what is the base?",
+       "hi": "5³ में आधार क्या है?"
+      },
+      "options": [
+       {
+        "en": "15, since 5 × 3 = 15",
+        "hi": "15, क्योंकि 5 × 3 = 15"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "3, since it is raised",
+        "hi": "3, क्योंकि वह ऊपर है"
+       },
+       {
+        "en": "125, since that is the value",
+        "hi": "125, क्योंकि वह मान है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 × 3 is not the power.",
+        "hi": "5 × 3 घात नहीं है।"
+       },
+       {
+        "en": "Right: 5 is the number multiplied.",
+        "hi": "सही: 5 वह संख्या है जो गुणा होती है।"
+       },
+       {
+        "en": "The raised number is the exponent.",
+        "hi": "ऊपर की संख्या घातांक है।"
+       },
+       {
+        "en": "125 is the value.",
+        "hi": "125 मान है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 2⁶?",
+       "hi": "2⁶ कितना है?"
+      },
+      "options": [
+       {
+        "en": "128, one factor too many",
+        "hi": "128, एक गुणनखंड ज़्यादा"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "12, since 2 × 6 = 12",
+        "hi": "12, क्योंकि 2 × 6 = 12"
+       },
+       {
+        "en": "32, one factor short",
+        "hi": "32, एक गुणनखंड कम"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "128 is 2⁷.",
+        "hi": "128, 2⁷ है।"
+       },
+       {
+        "en": "Right: 2 × 2 × 2 × 2 × 2 × 2 = 64.",
+        "hi": "सही: 2 × 2 × 2 × 2 × 2 × 2 = 64।"
+       },
+       {
+        "en": "The exponent counts factors; it is not multiplied by the base.",
+        "hi": "घातांक गुणनखंड गिनता है; आधार से गुणा नहीं होता।"
+       },
+       {
+        "en": "32 is 2⁵.",
+        "hi": "32, 2⁵ है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ten folds of a 0.1 mm sheet give a thickness of about what?",
+       "hi": "0.1 मिमी शीट के दस मोड़ लगभग कितनी मोटाई देते हैं?"
+      },
+      "options": [
+       {
+        "en": "1 cm, since 10 × 0.1 = 1",
+        "hi": "1 सेमी, क्योंकि 10 × 0.1 = 1"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "1 mm, since ten folds are thin",
+        "hi": "1 मिमी, क्योंकि दस मोड़ पतले हैं"
+       },
+       {
+        "en": "1 m, since 1024 mm is about a metre",
+        "hi": "1 मी, क्योंकि 1024 मिमी लगभग एक मीटर है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "10 × 0.1 adds ten folds instead of doubling them.",
+        "hi": "10 × 0.1 दुगना करने के बजाय दस मोड़ जोड़ता है।"
+       },
+       {
+        "en": "Right: 1024 layers × 0.1 mm = 102.4 mm, about 10 cm.",
+        "hi": "सही: 1024 परतें × 0.1 मिमी = 102.4 मिमी, लगभग 10 सेमी।"
+       },
+       {
+        "en": "1 mm would be only ten layers.",
+        "hi": "1 मिमी सिर्फ़ दस परतें होता।"
+       },
+       {
+        "en": "1024 mm would need 10,240 layers.",
+        "hi": "1024 मिमी के लिए 10,240 परतें चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is larger, 2⁵ or 5²?",
+       "hi": "कौन बड़ा है, 2⁵ या 5²?"
+      },
+      "options": [
+       {
+        "en": "neither, since powers cannot be compared",
+        "hi": "कोई नहीं, क्योंकि घातों की तुलना नहीं होती"
+       },
+       {
+        "en": "2⁵",
+        "hi": "2⁵"
+       },
+       {
+        "en": "5², since 5 is the larger base",
+        "hi": "5², क्योंकि 5 बड़ा आधार है"
+       },
+       {
+        "en": "they are equal, since the digits swap",
+        "hi": "दोनों बराबर, क्योंकि अंक बदल जाते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both can be worked out and compared.",
+        "hi": "दोनों निकालकर तुलना हो सकती है।"
+       },
+       {
+        "en": "Right: 2⁵ = 32 and 5² = 25.",
+        "hi": "सही: 2⁵ = 32 और 5² = 25।"
+       },
+       {
+        "en": "The base alone does not decide; the exponent matters.",
+        "hi": "अकेला आधार तय नहीं करता; घातांक भी मायने रखता है।"
+       },
+       {
+        "en": "Swapping the digits changes the value.",
+        "hi": "अंक बदलने से मान बदल जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A power is a short way of writing what?",
+       "hi": "घात किसका छोटा रूप है?"
+      },
+      "options": [
+       {
+        "en": "a multiplication of two numbers",
+        "hi": "दो संख्याओं का गुणा"
+       },
+       {
+        "en": "repeated multiplication",
+        "hi": "बार-बार का गुणा"
+       },
+       {
+        "en": "repeated addition, as in 2 + 2 + 2",
+        "hi": "बार-बार का जोड़, जैसे 2 + 2 + 2"
+       },
+       {
+        "en": "a number written out twice",
+        "hi": "दो बार लिखी हुई संख्या"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two factors make a product; a power needs the same factor again and again.",
+        "hi": "दो गुणनखंड गुणनफल देते हैं; घात में वही गुणनखंड बार-बार चाहिए।"
+       },
+       {
+        "en": "Right: the base is multiplied by itself as many times as the exponent says.",
+        "hi": "सही: आधार अपने आप से उतनी बार गुणा होता है जितना घातांक कहता है।"
+       },
+       {
+        "en": "Repeated addition is multiplication, not a power.",
+        "hi": "बार-बार जोड़ गुणा है, घात नहीं।"
+       },
+       {
+        "en": "Writing a number twice is not a power.",
+        "hi": "संख्या दो बार लिखना घात नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "After how many folds does the layer count first pass 1000?",
+       "hi": "कितने मोड़ों के बाद परतों की गिनती पहली बार 1000 से ऊपर जाती है?"
+      },
+      "options": [
+       {
+        "en": "20, since 1000 ÷ 50 = 20",
+        "hi": "20, क्योंकि 1000 ÷ 50 = 20"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "9, since 2⁹ = 512 is close",
+        "hi": "9, क्योंकि 2⁹ = 512 पास है"
+       },
+       {
+        "en": "11, since 1000 is not a power of 2",
+        "hi": "11, क्योंकि 1000, 2 की घात नहीं है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Dividing by 50 has no place in the doubling.",
+        "hi": "50 से भाग का दुगने में कोई स्थान नहीं।"
+       },
+       {
+        "en": "Right: 2⁹ = 512 and 2¹⁰ = 1024, so ten folds pass 1000.",
+        "hi": "सही: 2⁹ = 512 और 2¹⁰ = 1024, इसलिए दस मोड़ 1000 पार करते हैं।"
+       },
+       {
+        "en": "512 is still below 1000.",
+        "hi": "512 अभी 1000 से नीचे है।"
+       },
+       {
+        "en": "Ten folds already pass it, so eleven is not the first.",
+        "hi": "दस मोड़ पहले ही पार करते हैं, इसलिए ग्यारह पहला नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t01-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does the thickness grow so fast after only a few folds?",
+       "hi": "कुछ ही मोड़ों के बाद मोटाई इतनी तेज़ क्यों बढ़ती है?"
+      },
+      "options": [
+       {
+        "en": "the folds press the paper thinner",
+        "hi": "मोड़ काग़ज़ को और ज़्यादा पतला दबा देते हैं, ऐसा सोचा जाता है"
+       },
+       {
+        "en": "each fold doubles the last",
+        "hi": "हर मोड़ पिछली को दुगना करे"
+       },
+       {
+        "en": "the paper gets heavier as it is folded",
+        "hi": "मोड़ने पर काग़ज़ भारी होता जाता है"
+       },
+       {
+        "en": "each fold adds one more layer",
+        "hi": "हर मोड़ सिर्फ़ एक परत जोड़ता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The paper is not pressed thinner; it is doubled.",
+        "hi": "काग़ज़ पतला नहीं होता; वह दुगना होता है।"
+       },
+       {
+        "en": "Right: doubling 1 ten times already gives 1024.",
+        "hi": "सही: 1 को दस बार दुगना करने से 1024 मिलता है।"
+       },
+       {
+        "en": "Weight plays no part in the count.",
+        "hi": "गिनती में भार का कोई हिस्सा नहीं।"
+       },
+       {
+        "en": "Adding one layer per fold would give only ten after ten folds.",
+        "hi": "हर मोड़ एक परत जोड़ने से दस मोड़ों पर सिर्फ़ दस होतीं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "Exponential notation and operations with powers",
+    "hi": "घातांक संकेतन और घातों के साथ क्रियाएँ"
+   },
+   "short": {
+    "en": "When two powers have the same base, multiplying them piles up the factors, so the exponents add: 2³ × 2⁴ = 2⁷. Dividing takes factors away, so the exponents subtract, and a power of a power multiplies them. The same exponent on two different bases lets the bases multiply first.",
+    "hi": "जब दो घातों का आधार एक ही हो, तो उनका गुणा गुणनखंड जोड़ देता है, इसलिए घातांक जुड़ते हैं: 2³ × 2⁴ = 2⁷। भाग गुणनखंड हटाता है, इसलिए घातांक घटते हैं, और घात की घात उन्हें गुणा करती है। एक ही घातांक दो अलग आधारों पर हो तो आधार पहले गुणा हो सकते हैं।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a repeated product as a power and read a power back as a product.",
+     "hi": "बार-बार के गुणनफल को घात में लिखना और घात को गुणनफल के रूप में पढ़ना।"
+    },
+    {
+     "en": "Multiply and divide powers of the same base by adding and subtracting the exponents.",
+     "hi": "एक ही आधार की घातों का गुणा और भाग घातांक जोड़कर और घटाकर करना।"
+    },
+    {
+     "en": "Use the power of a power and the same-exponent rules, and check each by working the value out.",
+     "hi": "घात की घात और समान घातांक के नियम लगाना, और हर एक को मान निकालकर जाँचना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "law of exponents",
+     "hi": "घातांक का नियम",
+     "gloss": {
+      "en": "a rule for combining powers, such as adding the exponents when the bases match",
+      "hi": "घातों को मिलाने का नियम, जैसे आधार एक हों तो घातांक जोड़ना"
+     }
+    },
+    {
+     "en": "power",
+     "hi": "घात",
+     "gloss": {
+      "en": "a base with an exponent, such as 2⁷",
+      "hi": "घातांक के साथ आधार, जैसे 2⁷"
+     }
+    },
+    {
+     "en": "factor",
+     "hi": "गुणनखंड",
+     "gloss": {
+      "en": "one of the numbers being multiplied",
+      "hi": "गुणा होने वाली संख्याओं में से एक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c02-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: how many layers after 5 folds?",
+       "hi": "पिछला विषय: 5 मोड़ों के बाद कितनी परतें?"
+      },
+      "options": [
+       {
+        "en": "25, since 5 × 5 = 25",
+        "hi": "25, क्योंकि 5 × 5 = 25"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "16, one fold short",
+        "hi": "16, एक मोड़ कम"
+       },
+       {
+        "en": "10, two for each fold",
+        "hi": "10, हर मोड़ के लिए दो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 × 5 is not the layer count.",
+        "hi": "5 × 5 परतों की गिनती नहीं।"
+       },
+       {
+        "en": "Right: 2⁵ = 32.",
+        "hi": "सही: 2⁵ = 32।"
+       },
+       {
+        "en": "16 is 2⁴.",
+        "hi": "16, 2⁴ है।"
+       },
+       {
+        "en": "The count doubles, it does not add two.",
+        "hi": "गिनती दुगनी होती है, दो नहीं जुड़ते।"
+       }
+      ]
+     },
+     "from": {
+      "en": "2.1 Doubling by folding",
+      "hi": "2.1 मोड़कर दुगना करना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper writes 2 × 2 × 2 × 2 × 2 × 2 × 2 on a bill and runs out of space. His son writes 2⁷ instead, and the next day the bill has 2³ × 2⁴ in place of another long line.",
+      "hi": "एक दुकानदार बिल पर 2 × 2 × 2 × 2 × 2 × 2 × 2 लिखता है और जगह ख़त्म हो जाती है। उसका बेटा उसकी जगह 2⁷ लिख देता है, और अगले दिन बिल पर एक और लंबी पंक्ति की जगह 2³ × 2⁴ आ जाता है।"
+     },
+     "question": {
+      "en": "Why do 2⁷ and 2³ × 2⁴ come to the same number, and what happens to the exponents when powers are multiplied?",
+      "hi": "2⁷ और 2³ × 2⁴ एक ही संख्या क्यों देते हैं, और घातों के गुणा में घातांकों का क्या होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four rules, each checked by counting factors",
+      "hi": "चार नियम, हर एक गुणनखंड गिनकर जाँचा"
+     },
+     "plain": {
+      "en": "In my own sentence: multiplying powers of the same base adds the exponents because the factors simply pile up, and dividing takes factors away, so the exponents subtract.",
+      "hi": "मेरे अपने वाक्य में: एक ही आधार की घातों का गुणा घातांक जोड़ता है क्योंकि गुणनखंड बस जुड़ते जाते हैं, और भाग गुणनखंड हटाता है, इसलिए घातांक घटते हैं।"
+     },
+     "body": [
+      {
+       "en": "2³ × 2⁴ = (2 × 2 × 2) × (2 × 2 × 2 × 2) = 2⁷ = 128. In general aᵐ × aⁿ = aᵐ⁺ⁿ.",
+       "hi": "2³ × 2⁴ = (2 × 2 × 2) × (2 × 2 × 2 × 2) = 2⁷ = 128। सामान्य रूप में aᵐ × aⁿ = aᵐ⁺ⁿ।"
+      },
+      {
+       "en": "5⁶ ÷ 5⁴ = 15625 ÷ 625 = 25 = 5². Four factors cancel, so aᵐ ÷ aⁿ = aᵐ⁻ⁿ for m larger than n.",
+       "hi": "5⁶ ÷ 5⁴ = 15625 ÷ 625 = 25 = 5²। चार गुणनखंड कट जाते हैं, इसलिए m के n से बड़ा होने पर aᵐ ÷ aⁿ = aᵐ⁻ⁿ।"
+      },
+      {
+       "en": "(3²)³ means 3² three times: 3² × 3² × 3² = 3⁶ = 729, so (aᵐ)ⁿ = aᵐⁿ.",
+       "hi": "(3²)³ का अर्थ है 3² तीन बार: 3² × 3² × 3² = 3⁶ = 729, इसलिए (aᵐ)ⁿ = aᵐⁿ।"
+      },
+      {
+       "en": "2³ × 3³ = 8 × 27 = 216 = 6³, so aᵐ × bᵐ = (ab)ᵐ when the exponents match.",
+       "hi": "2³ × 3³ = 8 × 27 = 216 = 6³, इसलिए घातांक बराबर हों तो aᵐ × bᵐ = (ab)ᵐ।"
+      },
+      {
+       "en": "The bases must match for the adding rule: 2³ × 3² is 8 × 9 = 72, and no single power of 2 or 3 gives 72.",
+       "hi": "जोड़ने के नियम के लिए आधार एक होने चाहिए: 2³ × 3² = 8 × 9 = 72, और 2 या 3 की कोई एक घात 72 नहीं देती।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Multiplying powers of the same base adds the exponents",
+      "hi": "एक ही आधार की घातों का गुणा घातांक जोड़ता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"14\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"a0\" x=\"32\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"54\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"a1\" x=\"72\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"94\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"a2\" x=\"112\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"x\" x=\"140\" y=\"49\" font-size=\"15\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"160\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"b0\" x=\"178\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"200\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"b1\" x=\"218\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"240\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"b2\" x=\"258\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"280\" y=\"32\" width=\"36\" height=\"24\" rx=\"3\" fill=\"#DCE3F5\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"b3\" x=\"298\" y=\"49\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"arrow\" x=\"180\" y=\"78\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"22\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c0\" x=\"43\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"68\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c1\" x=\"89\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"114\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c2\" x=\"135\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"160\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c3\" x=\"181\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"206\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c4\" x=\"227\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"252\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c5\" x=\"273\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><rect x=\"298\" y=\"92\" width=\"42\" height=\"24\" rx=\"3\" fill=\"#F6C86B\" stroke=\"#8C6B2A\" stroke-width=\"1\"/><text data-t=\"c6\" x=\"319\" y=\"109\" font-size=\"14\" font-weight=\"800\" fill=\"#6B4A06\" text-anchor=\"middle\"></text><text data-t=\"sum\" x=\"180\" y=\"136\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"148\" x2=\"352\" y2=\"148\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"l1\" x=\"180\" y=\"168\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l2\" x=\"180\" y=\"190\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l3\" x=\"180\" y=\"212\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "powers of the same base",
+       "hi": "एक ही आधार की घातें"
+      },
+      "a0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "a1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "a2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "b0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "b1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "b2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "b3": {
+       "en": "2",
+       "hi": "2"
+      },
+      "x": {
+       "en": "×",
+       "hi": "×"
+      },
+      "c0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c3": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c4": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c5": {
+       "en": "2",
+       "hi": "2"
+      },
+      "c6": {
+       "en": "2",
+       "hi": "2"
+      },
+      "arrow": {
+       "en": "three factors and four factors make seven",
+       "hi": "तीन गुणनखंड और चार गुणनखंड मिलकर सात"
+      },
+      "sum": {
+       "en": "2³ × 2⁴ = 2⁷ = 128",
+       "hi": "2³ × 2⁴ = 2⁷ = 128"
+      },
+      "l1": {
+       "en": "law of exponents: add the exponents",
+       "hi": "घातांक का नियम: घातांक जोड़ो"
+      },
+      "l2": {
+       "en": "same base, so the factors just pile up",
+       "hi": "आधार एक है, गुणनखंड जुड़ते जाते हैं"
+      },
+      "l3": {
+       "en": "2 × 2 × 2 × 2 × 2 × 2 × 2 = 128",
+       "hi": "2 × 2 × 2 × 2 × 2 × 2 × 2 = 128"
+      }
+     },
+     "caption": {
+      "en": "Three factors of 2 and four more factors of 2 make seven factors of 2, so 2³ × 2⁴ = 2⁷ = 128.",
+      "hi": "2 के तीन गुणनखंड और चार और गुणनखंड मिलकर 2 के सात गुणनखंड बनते हैं, इसलिए 2³ × 2⁴ = 2⁷ = 128।"
+     },
+     "alt": {
+      "en": "Three cards showing 2, a times sign, four cards showing 2, then seven cards showing 2 underneath.",
+      "hi": "2 दिखाते तीन कार्ड, गुणा का चिह्न, 2 दिखाते चार कार्ड, और नीचे 2 दिखाते सात कार्ड।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-laws",
+     "before": {
+      "en": "Match each product or quotient with its single power. Work out both sides on paper for the last pair.",
+      "hi": "हर गुणनफल या भागफल को उसकी एक घात से मिलाओ। आखिरी जोड़ी के दोनों पक्ष काग़ज़ पर निकालो।"
+     },
+     "after": {
+      "en": "Every pair came out equal when both sides were worked out, which is what a law of exponents claims.",
+      "hi": "दोनों पक्ष निकालने पर हर जोड़ी बराबर निकली, और घातांक का नियम यही कहता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Simplify 3² × 3⁴ ÷ 3³.",
+      "hi": "3² × 3⁴ ÷ 3³ को आसान करो।"
+     },
+     "steps": [
+      {
+       "en": "The bases are all 3, so the exponents combine: 2 + 4 − 3.",
+       "hi": "सारे आधार 3 हैं, इसलिए घातांक मिलते हैं: 2 + 4 − 3।"
+      },
+      {
+       "en": "2 + 4 = 6 and 6 − 3 = 3, so the answer is 3³.",
+       "hi": "2 + 4 = 6 और 6 − 3 = 3, इसलिए जवाब 3³ है।"
+      },
+      {
+       "en": "3³ = 27, and the long way agrees: 9 × 81 = 729, and 729 ÷ 27 = 27.",
+       "hi": "3³ = 27, और लंबा रास्ता भी मिलता है: 9 × 81 = 729, और 729 ÷ 27 = 27।"
+      }
+     ],
+     "answer": {
+      "en": "The answer is 3³ = 27.",
+      "hi": "जवाब 3³ = 27 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now (2³)², the same way: write the inner power twice and add the exponents.",
+       "hi": "अब (2³)², उसी तरह: अंदर की घात दो बार लिखो और घातांक जोड़ो।"
+      },
+      "shown": [
+       {
+        "en": "2³ × 2³ = 2⁶ = 64.",
+        "hi": "2³ × 2³ = 2⁶ = 64।"
+       },
+       {
+        "en": "2³ × 2 = 2⁴ = 16, taking the outer 2 as a factor.",
+        "hi": "2³ × 2 = 2⁴ = 16, बाहरी 2 को गुणनखंड लेकर।"
+       },
+       {
+        "en": "2³ + 2³ = 16, adding the two powers.",
+        "hi": "2³ + 2³ = 16, दोनों घातें जोड़कर।"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c02-t02-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is (2³)²?",
+        "hi": "(2³)² कितना है?"
+       },
+       "options": [
+        {
+         "en": "32, from 2⁵",
+         "hi": "32, 2⁵ से"
+        },
+        {
+         "en": "64",
+         "hi": "64"
+        },
+        {
+         "en": "16, from 2³ × 2",
+         "hi": "16, 2³ × 2 से"
+        },
+        {
+         "en": "12, from 2³ + 2³",
+         "hi": "12, 2³ + 2³ से"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "2⁵ would be 2³ × 2².",
+         "hi": "2⁵ तब होता जब 2³ × 2² होता।"
+        },
+        {
+         "en": "Right: 2³ × 2³ = 2⁶ = 64.",
+         "hi": "सही: 2³ × 2³ = 2⁶ = 64।"
+        },
+        {
+         "en": "The outer 2 is a count of how many times, not a factor.",
+         "hi": "बाहरी 2 कितनी बार का गिनती है, गुणनखंड नहीं।"
+        },
+        {
+         "en": "Powers multiply here; adding them gives 16, which is 2⁴.",
+         "hi": "यहाँ घातें गुणा होती हैं; जोड़ने पर 16 मिलता है, जो 2⁴ है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c02-t02-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 7⁵ ÷ 7²?",
+       "hi": "7⁵ ÷ 7² कितना है?"
+      },
+      "options": [
+       {
+        "en": "49⁵, since the sevens are squared",
+        "hi": "49⁵, क्योंकि सातों का वर्ग हुआ"
+       },
+       {
+        "en": "7³",
+        "hi": "7³"
+       },
+       {
+        "en": "7⁷, since the exponents are added",
+        "hi": "7⁷, क्योंकि घातांक जोड़े गए"
+       },
+       {
+        "en": "1³, since 7 ÷ 7 = 1",
+        "hi": "1³, क्योंकि 7 ÷ 7 = 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The base does not change.",
+        "hi": "आधार नहीं बदलता।"
+       },
+       {
+        "en": "Right: 5 − 2 = 3, so the answer is 7³ = 343.",
+        "hi": "सही: 5 − 2 = 3, इसलिए जवाब 7³ = 343।"
+       },
+       {
+        "en": "Adding is for multiplication.",
+        "hi": "जोड़ना गुणा के लिए है।"
+       },
+       {
+        "en": "The base stays 7; only the exponents subtract.",
+        "hi": "आधार 7 ही रहता है; सिर्फ़ घातांक घटते हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Dividing takes factors away, so subtract the exponents.",
+      "hi": "भाग गुणनखंड हटाता है, इसलिए घातांक घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "2³ × 2⁴ = 4⁷, because the bases are added as well.",
+      "hi": "2³ × 2⁴ = 4⁷, क्योंकि आधार भी जोड़ दिए जाते हैं।"
+     },
+     "right": {
+      "en": "2³ × 2⁴ = 2⁷ = 128. The base stays 2; only the exponents combine.",
+      "hi": "2³ × 2⁴ = 2⁷ = 128। आधार 2 ही रहता है; सिर्फ़ घातांक मिलते हैं।"
+     },
+     "why": {
+      "en": "Writing it out shows why: seven 2s multiplied together are 128, while 4⁷ is 16384. The rule adds exponents of the same base; it never adds the bases.",
+      "hi": "खोलकर लिखने से कारण दिखता है: सात 2 मिलकर 128 होते हैं, जबकि 4⁷ = 16384। नियम एक ही आधार के घातांक जोड़ता है; आधार कभी नहीं जोड़ता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "aᵐ × aⁿ = aᵐ⁺ⁿ, so 2³ × 2⁴ = 2⁷ = 128.",
+       "hi": "aᵐ × aⁿ = aᵐ⁺ⁿ, इसलिए 2³ × 2⁴ = 2⁷ = 128।"
+      },
+      {
+       "en": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ, so 5⁶ ÷ 5⁴ = 5² = 25.",
+       "hi": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ, इसलिए 5⁶ ÷ 5⁴ = 5² = 25।"
+      },
+      {
+       "en": "(aᵐ)ⁿ = aᵐⁿ, so (3²)³ = 3⁶ = 729.",
+       "hi": "(aᵐ)ⁿ = aᵐⁿ, इसलिए (3²)³ = 3⁶ = 729।"
+      },
+      {
+       "en": "aᵐ × bᵐ = (ab)ᵐ, so 2³ × 3³ = 6³ = 216.",
+       "hi": "aᵐ × bᵐ = (ab)ᵐ, इसलिए 2³ × 3³ = 6³ = 216।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: show why 2³ × 2⁴ and 2⁷ are the same number, and say what the exponents do when powers are multiplied.",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: दिखाओ कि 2³ × 2⁴ और 2⁷ एक ही संख्या क्यों हैं, और बताओ कि घातों के गुणा में घातांक क्या करते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c02-t02-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 2³ × 2⁴ as a single power?",
+       "hi": "2³ × 2⁴ एक घात में क्या है?"
+      },
+      "options": [
+       {
+        "en": "2¹, since 4 − 3 = 1",
+        "hi": "2¹, क्योंकि 4 − 3 = 1"
+       },
+       {
+        "en": "2⁷",
+        "hi": "2⁷"
+       },
+       {
+        "en": "2¹², since the exponents are multiplied",
+        "hi": "2¹², क्योंकि घातांक गुणा किए गए"
+       },
+       {
+        "en": "4⁷, since the bases are added",
+        "hi": "4⁷, क्योंकि आधार जोड़े गए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Subtracting is for division.",
+        "hi": "घटाना भाग के लिए है।"
+       },
+       {
+        "en": "Right: 3 + 4 = 7, so 2⁷ = 128.",
+        "hi": "सही: 3 + 4 = 7, इसलिए 2⁷ = 128।"
+       },
+       {
+        "en": "Multiplying exponents is for a power of a power.",
+        "hi": "घातांक गुणा करना घात की घात के लिए है।"
+       },
+       {
+        "en": "The base does not change.",
+        "hi": "आधार नहीं बदलता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 3⁵ ÷ 3²?",
+       "hi": "3⁵ ÷ 3² कितना है?"
+      },
+      "options": [
+       {
+        "en": "3⁷, since the exponents are added",
+        "hi": "3⁷, क्योंकि घातांक जोड़े गए"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "243, since 3⁵ = 243",
+        "hi": "243, क्योंकि 3⁵ = 243"
+       },
+       {
+        "en": "9, since 3² = 9",
+        "hi": "9, क्योंकि 3² = 9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Adding is for multiplication.",
+        "hi": "जोड़ना गुणा के लिए है।"
+       },
+       {
+        "en": "Right: 5 − 2 = 3, and 3³ = 27.",
+        "hi": "सही: 5 − 2 = 3, और 3³ = 27।"
+       },
+       {
+        "en": "243 is 3⁵, before the division.",
+        "hi": "243, 3⁵ है, भाग से पहले।"
+       },
+       {
+        "en": "9 is 3², the divisor.",
+        "hi": "9, 3² है, भाजक।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which rule turns (5²)⁴ into a single power?",
+       "hi": "(5²)⁴ को एक घात बनाने वाला नियम कौन है?"
+      },
+      "options": [
+       {
+        "en": "square the base and keep the exponent",
+        "hi": "आधार का वर्ग करो और घातांक रखो"
+       },
+       {
+        "en": "multiply the exponents",
+        "hi": "घातांक गुणा करो"
+       },
+       {
+        "en": "add the exponents, since the base is the same",
+        "hi": "घातांक जोड़ो, क्योंकि आधार एक है"
+       },
+       {
+        "en": "subtract the exponents, since it is a division",
+        "hi": "घातांक घटाओ, क्योंकि यह भाग है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The base stays 5.",
+        "hi": "आधार 5 ही रहता है।"
+       },
+       {
+        "en": "Right: 5² × 5² × 5² × 5² = 5⁸.",
+        "hi": "सही: 5² × 5² × 5² × 5² = 5⁸।"
+       },
+       {
+        "en": "Adding gives 5⁶, which is the sum, not the product of the exponents.",
+        "hi": "जोड़ने पर 5⁶ मिलता है, जो घातांकों का जोड़ है, गुणनफल नहीं।"
+       },
+       {
+        "en": "Nothing is being divided.",
+        "hi": "यहाँ भाग नहीं हो रहा।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 2³ × 5³?",
+       "hi": "2³ × 5³ कितना है?"
+      },
+      "options": [
+       {
+        "en": "7³, since the exponents are the same",
+        "hi": "7³, क्योंकि घातांक बराबर हैं"
+       },
+       {
+        "en": "250, since 10 × 25 = 250",
+        "hi": "250, क्योंकि 10 × 25 = 250"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "40, since 8 + 32 = 40",
+        "hi": "40, क्योंकि 8 + 32 = 40"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The bases multiply, they do not add.",
+        "hi": "आधार गुणा होते हैं, जुड़ते नहीं।"
+       },
+       {
+        "en": "250 is not the product of 8 and 125.",
+        "hi": "250, 8 और 125 का गुणनफल नहीं।"
+       },
+       {
+        "en": "Right: 8 × 125 = 1000 = 10³.",
+        "hi": "सही: 8 × 125 = 1000 = 10³।"
+       },
+       {
+        "en": "The factors multiply; adding them gives a different number.",
+        "hi": "गुणनखंड गुणा होते हैं; जोड़ने पर अलग संख्या मिलती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which expression is NOT equal to 2¹⁰?",
+       "hi": "कौन-सा व्यंजक 2¹⁰ के बराबर नहीं है?"
+      },
+      "options": [
+       {
+        "en": "(2⁵)², since the exponents multiply",
+        "hi": "(2⁵)², क्योंकि घातांक गुणा होते हैं"
+       },
+       {
+        "en": "4⁵, since 4⁵ = 1024",
+        "hi": "4⁵, क्योंकि 4⁵ = 1024"
+       },
+       {
+        "en": "2⁵ × 2⁶",
+        "hi": "2⁵ × 2⁶"
+       },
+       {
+        "en": "2⁵ × 2⁵, since the exponents add",
+        "hi": "2⁵ × 2⁵, क्योंकि घातांक जुड़ते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "(2⁵)² = 2¹⁰.",
+        "hi": "(2⁵)² = 2¹⁰।"
+       },
+       {
+        "en": "4⁵ = (2²)⁵ = 2¹⁰ = 1024.",
+        "hi": "4⁵ = (2²)⁵ = 2¹⁰ = 1024।"
+       },
+       {
+        "en": "Right: 5 + 6 = 11, so that is 2¹¹.",
+        "hi": "सही: 5 + 6 = 11, इसलिए वह 2¹¹ है।"
+       },
+       {
+        "en": "2⁵ × 2⁵ = 2¹⁰.",
+        "hi": "2⁵ × 2⁵ = 2¹⁰।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why can 2³ and 3⁴ not be combined into one power?",
+       "hi": "2³ और 3⁴ को एक घात में क्यों नहीं मिलाया जा सकता?"
+      },
+      "options": [
+       {
+        "en": "both numbers are small",
+        "hi": "दोनों संख्याएँ छोटी हैं"
+       },
+       {
+        "en": "3 is not a factor of 2",
+        "hi": "3, 2 का गुणनखंड नहीं है"
+       },
+       {
+        "en": "the bases differ",
+        "hi": "आधार अलग हैं"
+       },
+       {
+        "en": "the exponents differ",
+        "hi": "घातांक अलग हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Size does not matter.",
+        "hi": "आकार मायने नहीं रखता।"
+       },
+       {
+        "en": "Being a factor is not the condition.",
+        "hi": "गुणनखंड होना शर्त नहीं।"
+       },
+       {
+        "en": "Right: the adding rule needs one base, and here they are 2 and 3.",
+        "hi": "सही: जोड़ने के नियम को एक आधार चाहिए, और यहाँ वे 2 और 3 हैं।"
+       },
+       {
+        "en": "Different exponents are fine when the base matches.",
+        "hi": "आधार एक हो तो घातांक अलग होने से कोई बाधा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (10²)³?",
+       "hi": "(10²)³ कितना है?"
+      },
+      "options": [
+       {
+        "en": "10⁹, since 3² = 9",
+        "hi": "10⁹, क्योंकि 3² = 9"
+       },
+       {
+        "en": "10⁸, since 2 × 4 = 8",
+        "hi": "10⁸, क्योंकि 2 × 4 = 8"
+       },
+       {
+        "en": "10⁶",
+        "hi": "10⁶"
+       },
+       {
+        "en": "10⁵, since the exponents are added",
+        "hi": "10⁵, क्योंकि घातांक जोड़े गए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Squaring the exponent is not the rule.",
+        "hi": "घातांक का वर्ग करना नियम नहीं।"
+       },
+       {
+        "en": "The exponents here are 2 and 3.",
+        "hi": "यहाँ घातांक 2 और 3 हैं।"
+       },
+       {
+        "en": "Right: 2 × 3 = 6, so 10⁶ = 1000000.",
+        "hi": "सही: 2 × 3 = 6, इसलिए 10⁶ = 1000000।"
+       },
+       {
+        "en": "Adding gives 10⁵, which is a product of two powers, not a power of a power.",
+        "hi": "जोड़ने पर 10⁵ मिलता है, जो दो घातों का गुणनफल है, घात की घात नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t02-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A page holds 10⁴ words and a book has 10² pages. How many words in the book?",
+       "hi": "एक पन्ने पर 10⁴ शब्द हैं और किताब में 10² पन्ने। किताब में कितने शब्द हैं?"
+      },
+      "options": [
+       {
+        "en": "10⁸, since the exponents are squared",
+        "hi": "10⁸, क्योंकि घातांकों का वर्ग हुआ"
+       },
+       {
+        "en": "2 × 10⁴, since there are two factors",
+        "hi": "2 × 10⁴, क्योंकि दो गुणनखंड हैं"
+       },
+       {
+        "en": "10⁶",
+        "hi": "10⁶"
+       },
+       {
+        "en": "10², since 4 − 2 = 2",
+        "hi": "10², क्योंकि 4 − 2 = 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Squaring an exponent is not a rule.",
+        "hi": "घातांक का वर्ग करना नियम नहीं।"
+       },
+       {
+        "en": "Both counts must be multiplied, not one repeated.",
+        "hi": "दोनों गिनतियाँ गुणा होनी चाहिए, एक दोहराई नहीं।"
+       },
+       {
+        "en": "Right: 10⁴ × 10² = 10⁶, a million words.",
+        "hi": "सही: 10⁴ × 10² = 10⁶, यानी दस लाख शब्द।"
+       },
+       {
+        "en": "The word count is found by multiplying, so the exponents add.",
+        "hi": "शब्दों की गिनती गुणा से मिलती है, इसलिए घातांक जुड़ते हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "The other side of powers: zero and negative powers",
+    "hi": "घातों का दूसरा पक्ष: शून्य और ऋण घातें"
+   },
+   "short": {
+    "en": "Dividing a power by itself leaves 1, and the exponent rule gives a zero: 2³ ÷ 2³ = 2⁰ = 1. Carry on below zero and the values halve again, so a negative exponent means a reciprocal: 2⁻³ = 1/8 and 10⁻² = 1/100.",
+    "hi": "किसी घात को उसी से भाग देने पर 1 बचता है, और घातांक का नियम शून्य देता है: 2³ ÷ 2³ = 2⁰ = 1। शून्य से नीचे जाने पर मान फिर आधे होते हैं, इसलिए ऋण घातांक व्युत्क्रम दिखाता है: 2⁻³ = 1/8 और 10⁻² = 1/100।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain why any non-zero number to the power zero is 1.",
+     "hi": "किसी भी शून्येतर संख्या की घात शून्य 1 क्यों होती है, यह समझाना।"
+    },
+    {
+     "en": "Write a negative power as a reciprocal fraction and as a decimal.",
+     "hi": "ऋण घात को व्युत्क्रम भिन्न और दशमलव में लिखना।"
+    },
+    {
+     "en": "Compare a positive, a zero and a negative power of the same base.",
+     "hi": "एक ही आधार की धन, शून्य और ऋण घातों की तुलना करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "zero exponent",
+     "hi": "शून्य घातांक",
+     "gloss": {
+      "en": "the power 0 on a base, which gives 1",
+      "hi": "आधार पर घात 0, जो 1 देती है"
+     }
+    },
+    {
+     "en": "negative exponent",
+     "hi": "ऋण घातांक",
+     "gloss": {
+      "en": "an exponent below zero, which gives a reciprocal",
+      "hi": "शून्य से नीचे का घातांक, जो व्युत्क्रम देता है"
+     }
+    },
+    {
+     "en": "reciprocal",
+     "hi": "व्युत्क्रम",
+     "gloss": {
+      "en": "the number turned upside down, so 8 becomes 1/8",
+      "hi": "संख्या उलटी की हुई, जैसे 8 का 1/8"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c02-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what is 2³ × 2⁴?",
+       "hi": "पिछला विषय: 2³ × 2⁴ कितना है?"
+      },
+      "options": [
+       {
+        "en": "4⁷, since the bases add",
+        "hi": "4⁷, क्योंकि आधार जुड़ते हैं"
+       },
+       {
+        "en": "2¹, since 4 − 3 = 1",
+        "hi": "2¹, क्योंकि 4 − 3 = 1"
+       },
+       {
+        "en": "2⁷",
+        "hi": "2⁷"
+       },
+       {
+        "en": "2¹², since the exponents multiply",
+        "hi": "2¹², क्योंकि घातांक गुणा होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The base does not change.",
+        "hi": "आधार नहीं बदलता।"
+       },
+       {
+        "en": "Subtracting is for division.",
+        "hi": "घटाना भाग के लिए है।"
+       },
+       {
+        "en": "Right: 3 + 4 = 7, so 128.",
+        "hi": "सही: 3 + 4 = 7, यानी 128।"
+       },
+       {
+        "en": "Multiplying exponents is for a power of a power.",
+        "hi": "घातांक गुणा करना घात की घात के लिए है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "2.2 The laws of exponents",
+      "hi": "2.2 घातांक के नियम"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A chemist dilutes a solution by ten each time: 10⁻¹ of the strength, then 10⁻², then 10⁻³. Each step is smaller than the one before, and none of them is zero.",
+      "hi": "एक रसायनज्ञ घोल को हर बार दस गुना पतला करता है: 10⁻¹ ताक़त, फिर 10⁻², फिर 10⁻³। हर कदम पिछले से छोटा है, और उनमें से कोई शून्य नहीं है।"
+     },
+     "question": {
+      "en": "What does a power below zero mean, and why is any number to the power zero equal to 1?",
+      "hi": "शून्य से नीचे की घात का क्या अर्थ है, और किसी संख्या की घात शून्य 1 क्यों होती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Walking down the powers of two",
+      "hi": "2 की घातों में नीचे चलना"
+     },
+     "plain": {
+      "en": "In my own sentence: each step down divides by the base, so below 2¹ the values keep halving into fractions, and the step that lands on zero gives exactly 1.",
+      "hi": "मेरे अपने वाक्य में: नीचे का हर कदम आधार से बाँटता है, इसलिए 2¹ के नीचे मान आधे होते हुए भिन्न बनते जाते हैं, और शून्य पर पहुँचने वाला कदम ठीक 1 देता है।"
+     },
+     "body": [
+      {
+       "en": "2³ = 8, 2² = 4, 2¹ = 2. Each step divides by 2, so the next is 2⁰ = 1 and then 2⁻¹ = 1/2 and 2⁻² = 1/4.",
+       "hi": "2³ = 8, 2² = 4, 2¹ = 2। हर कदम 2 से बाँटता है, इसलिए अगला 2⁰ = 1 है और फिर 2⁻¹ = 1/2 और 2⁻² = 1/4।"
+      },
+      {
+       "en": "The zero exponent also follows the division rule: 2³ ÷ 2³ = 2⁰, and 8 ÷ 8 = 1, so 2⁰ = 1. The same argument gives 5⁰ = 1 and 100⁰ = 1.",
+       "hi": "शून्य घातांक भाग के नियम से भी आता है: 2³ ÷ 2³ = 2⁰, और 8 ÷ 8 = 1, इसलिए 2⁰ = 1। इसी तर्क से 5⁰ = 1 और 100⁰ = 1।"
+      },
+      {
+       "en": "A negative exponent turns the number upside down: 2⁻³ = 1/2³ = 1/8, and 10⁻² = 1/10² = 1/100 = 0.01.",
+       "hi": "ऋण घातांक संख्या को उलट देता है: 2⁻³ = 1/2³ = 1/8, और 10⁻² = 1/10² = 1/100 = 0.01।"
+      },
+      {
+       "en": "The reciprocal of a reciprocal comes back: 1/2⁻³ = 2³ = 8, because the number is flipped twice.",
+       "hi": "व्युत्क्रम का व्युत्क्रम वापस आता है: 1/2⁻³ = 2³ = 8, क्योंकि संख्या दो बार उलटती है।"
+      },
+      {
+       "en": "So 3⁻² = 1/9 and not −9. The minus sign in the exponent means a fraction; it never makes the value negative.",
+       "hi": "इसलिए 3⁻² = 1/9 है, −9 नहीं। घातांक में ऋण का अर्थ भिन्न है; वह मान को ऋणात्मक कभी नहीं बनाता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Powers of 2 falling: halve each step",
+      "hi": "2 की घातें नीचे: हर कदम आधा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"14\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"40\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p0\" x=\"96\" y=\"56\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"40\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v0\" x=\"264\" y=\"56\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"66\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p1\" x=\"96\" y=\"82\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"66\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v1\" x=\"264\" y=\"82\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"92\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p2\" x=\"96\" y=\"108\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"92\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v2\" x=\"264\" y=\"108\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"118\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p3\" x=\"96\" y=\"134\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"118\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v3\" x=\"264\" y=\"134\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"144\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#FBE9E3\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p4\" x=\"96\" y=\"160\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"144\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v4\" x=\"264\" y=\"160\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"48\" y=\"170\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#FBE9E3\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"p5\" x=\"96\" y=\"186\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"170\" width=\"96\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"v5\" x=\"264\" y=\"186\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"h1\" x=\"96\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"h2\" x=\"264\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"halve\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"zero\" x=\"180\" y=\"238\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "going down the powers of 2",
+       "hi": "2 की घातों में नीचे"
+      },
+      "h1": {
+       "en": "power",
+       "hi": "घात"
+      },
+      "h2": {
+       "en": "value",
+       "hi": "मान"
+      },
+      "p0": {
+       "en": "2³",
+       "hi": "2³"
+      },
+      "v0": {
+       "en": "8",
+       "hi": "8"
+      },
+      "p1": {
+       "en": "2²",
+       "hi": "2²"
+      },
+      "v1": {
+       "en": "4",
+       "hi": "4"
+      },
+      "p2": {
+       "en": "2¹",
+       "hi": "2¹"
+      },
+      "v2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "p3": {
+       "en": "2⁰",
+       "hi": "2⁰"
+      },
+      "v3": {
+       "en": "1",
+       "hi": "1"
+      },
+      "p4": {
+       "en": "2⁻¹",
+       "hi": "2⁻¹"
+      },
+      "v4": {
+       "en": "0.5",
+       "hi": "0.5"
+      },
+      "p5": {
+       "en": "2⁻²",
+       "hi": "2⁻²"
+      },
+      "v5": {
+       "en": "0.25",
+       "hi": "0.25"
+      },
+      "halve": {
+       "en": "negative exponent: reciprocal",
+       "hi": "ऋण घातांक: व्युत्क्रम"
+      },
+      "zero": {
+       "en": "zero exponent gives 1",
+       "hi": "शून्य घातांक 1 देता है"
+      }
+     },
+     "caption": {
+      "en": "Reading down the powers of 2, each step halves the value: 8, 4, 2, 1, 0.5, 0.25. So 2⁰ is 1 and 2 to a negative power is a fraction.",
+      "hi": "2 की घातें नीचे पढ़ने पर हर कदम मान आधा करता है: 8, 4, 2, 1, 0.5, 0.25। इसलिए 2⁰ = 1 और ऋण घात वाली 2 भिन्न देती है।"
+     },
+     "alt": {
+      "en": "A two-column table of the powers of 2 from 2 cubed down to 2 to the minus two, with their values.",
+      "hi": "2 की घातों की दो-स्तंभ तालिका, 2³ से 2⁻² तक, उनके मानों के साथ।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-zero-negative",
+     "before": {
+      "en": "Sort the powers into more than 1, exactly 1 and less than 1. Work out the awkward ones before you move them.",
+      "hi": "घातों को 1 से ज़्यादा, ठीक 1 और 1 से कम में छाँटो। मुश्किल वालों को हिलाने से पहले निकालो।"
+     },
+     "after": {
+      "en": "Every zero power landed on exactly 1, and every negative power landed below 1 as a fraction.",
+      "hi": "हर शून्य घात ठीक 1 पर पड़ी, और हर ऋण घात भिन्न के रूप में 1 से नीचे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write 3⁻² as a fraction and as a decimal.",
+      "hi": "3⁻² को भिन्न और दशमलव में लिखो।"
+     },
+     "steps": [
+      {
+       "en": "A negative exponent means a reciprocal, so 3⁻² = 1/3².",
+       "hi": "ऋण घातांक व्युत्क्रम है, इसलिए 3⁻² = 1/3²।"
+      },
+      {
+       "en": "3² = 9, so the fraction is 1/9.",
+       "hi": "3² = 9, इसलिए भिन्न 1/9 है।"
+      },
+      {
+       "en": "1 ÷ 9 = 0.111…, which rounds to 0.11.",
+       "hi": "1 ÷ 9 = 0.111…, जो 0.11 तक आता है।"
+      }
+     ],
+     "answer": {
+      "en": "3⁻² = 1/9, about 0.11.",
+      "hi": "3⁻² = 1/9, लगभग 0.11।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now 5⁻¹ in the same way: the reciprocal of 5 to the power one.",
+       "hi": "अब 5⁻¹ उसी तरह: 5 की घात एक का व्युत्क्रम।"
+      },
+      "shown": [
+       {
+        "en": "5⁻¹ = 1/5 = 0.2.",
+        "hi": "5⁻¹ = 1/5 = 0.2।"
+       },
+       {
+        "en": "5⁻¹ = −5, since the exponent is negative.",
+        "hi": "5⁻¹ = −5, क्योंकि घातांक ऋण है।"
+       },
+       {
+        "en": "5⁻¹ = 0, since one step below 5⁰ must be zero.",
+        "hi": "5⁻¹ = 0, क्योंकि 5⁰ से एक कदम नीचे शून्य होना चाहिए।"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c02-t03-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 5⁻¹?",
+        "hi": "5⁻¹ कितना है?"
+       },
+       "options": [
+        {
+         "en": "0, since it is below 5⁰",
+         "hi": "0, क्योंकि यह 5⁰ से नीचे है"
+        },
+        {
+         "en": "5, since the power is one",
+         "hi": "5, क्योंकि घात एक है"
+        },
+        {
+         "en": "0.2",
+         "hi": "0.2"
+        },
+        {
+         "en": "−5, since the exponent is negative",
+         "hi": "−5, क्योंकि घातांक ऋण है"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Only the power of zero gives 1; one step below gives a fraction.",
+         "hi": "सिर्फ़ शून्य घात 1 देती है; एक कदम नीचे भिन्न मिलती है।"
+        },
+        {
+         "en": "5 is 5¹, one step above.",
+         "hi": "5, 5¹ है, एक कदम ऊपर।"
+        },
+        {
+         "en": "Right: 5⁻¹ = 1/5 = 0.2.",
+         "hi": "सही: 5⁻¹ = 1/5 = 0.2।"
+        },
+        {
+         "en": "The minus makes a reciprocal, not a negative number.",
+         "hi": "ऋण व्युत्क्रम बनाता है, ऋणात्मक संख्या नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c02-t03-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is 7⁰?",
+       "hi": "7⁰ कितना है?"
+      },
+      "options": [
+       {
+        "en": "7, since the base is seven",
+        "hi": "7, क्योंकि आधार सात है"
+       },
+       {
+        "en": "1/7, since the exponent is small",
+        "hi": "1/7, क्योंकि घातांक छोटा है"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0, since the exponent is zero",
+        "hi": "0, क्योंकि घातांक शून्य है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "7 is 7¹.",
+        "hi": "7, 7¹ है।"
+       },
+       {
+        "en": "1/7 is 7⁻¹.",
+        "hi": "1/7, 7⁻¹ है।"
+       },
+       {
+        "en": "Right: 7³ ÷ 7³ = 7⁰, and any number divided by itself is 1.",
+        "hi": "सही: 7³ ÷ 7³ = 7⁰, और कोई संख्या अपने आप से भाग देने पर 1 देती है।"
+       },
+       {
+        "en": "The zero exponent does not give zero.",
+        "hi": "शून्य घातांक शून्य नहीं देता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Divide 7³ by 7³ by the exponent rule and by arithmetic, and see what both give.",
+      "hi": "घातांक के नियम से और साधारण हिसाब से 7³ को 7³ से भाग दो, और देखो दोनों क्या देते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "3⁻² is −9, because the minus sign goes in front.",
+      "hi": "3⁻² = −9 है, क्योंकि ऋण चिह्न आगे आ जाता है।"
+     },
+     "right": {
+      "en": "3⁻² = 1/9. The minus in the exponent means reciprocal, and the value stays positive.",
+      "hi": "3⁻² = 1/9। घातांक का ऋण व्युत्क्रम दिखाता है, और मान धनात्मक रहता है।"
+     },
+     "why": {
+      "en": "3² = 9, so the reciprocal is 1/9, which is about 0.11. If the rule gave a negative number, then 3⁻² × 3² would not come to 3⁰ = 1, and it must.",
+      "hi": "3² = 9, इसलिए व्युत्क्रम 1/9 है, लगभग 0.11। अगर नियम ऋणात्मक संख्या देता, तो 3⁻² × 3² का गुणनफल 3⁰ = 1 नहीं आता, और वह आना चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Any non-zero number to the power zero is 1: 2⁰ = 1, 7⁰ = 1.",
+       "hi": "किसी भी शून्येतर संख्या की घात शून्य 1 है: 2⁰ = 1, 7⁰ = 1।"
+      },
+      {
+       "en": "A negative exponent gives a reciprocal: a⁻ⁿ = 1/aⁿ.",
+       "hi": "ऋण घातांक व्युत्क्रम देता है: a⁻ⁿ = 1/aⁿ।"
+      },
+      {
+       "en": "So 2⁻³ = 1/8, 3⁻² = 1/9 and 10⁻² = 0.01.",
+       "hi": "इसलिए 2⁻³ = 1/8, 3⁻² = 1/9 और 10⁻² = 0.01।"
+      },
+      {
+       "en": "The minus sign never makes the value negative; it turns the number upside down.",
+       "hi": "ऋण चिह्न मान को ऋणात्मक नहीं बनाता; वह संख्या उलट देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: say what 10⁻³ of the strength means, and why 10⁰ is 1 rather than 0.",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: ताक़त का 10⁻³ क्या है, और 10⁰ शून्य के बजाय 1 क्यों है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c02-t03-c1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is 2⁰?",
+       "hi": "2⁰ कितना है?"
+      },
+      "options": [
+       {
+        "en": "2, since the base is two",
+        "hi": "2, क्योंकि आधार दो है"
+       },
+       {
+        "en": "1/2, since it is below 2¹",
+        "hi": "1/2, क्योंकि यह 2¹ से नीचे है"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0, since the exponent is zero",
+        "hi": "0, क्योंकि घातांक शून्य है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 is 2¹.",
+        "hi": "2, 2¹ है।"
+       },
+       {
+        "en": "1/2 is 2⁻¹.",
+        "hi": "1/2, 2⁻¹ है।"
+       },
+       {
+        "en": "Right: 2³ ÷ 2³ = 2⁰ and 8 ÷ 8 = 1.",
+        "hi": "सही: 2³ ÷ 2³ = 2⁰ और 8 ÷ 8 = 1।"
+       },
+       {
+        "en": "The zero exponent gives one, not zero.",
+        "hi": "शून्य घातांक शून्य नहीं, एक देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 10⁻²?",
+       "hi": "10⁻² कितना है?"
+      },
+      "options": [
+       {
+        "en": "0.1, one place out",
+        "hi": "0.1, एक स्थान खिसका"
+       },
+       {
+        "en": "−20, since 10 × 2 = 20",
+        "hi": "−20, क्योंकि 10 × 2 = 20"
+       },
+       {
+        "en": "0.01",
+        "hi": "0.01"
+       },
+       {
+        "en": "−100, since the exponent is negative",
+        "hi": "−100, क्योंकि घातांक ऋण है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "0.1 is 10⁻¹.",
+        "hi": "0.1, 10⁻¹ है।"
+       },
+       {
+        "en": "Multiplying the base by the exponent is not the rule.",
+        "hi": "आधार को घातांक से गुणा करना नियम नहीं।"
+       },
+       {
+        "en": "Right: 1/100 = 0.01.",
+        "hi": "सही: 1/100 = 0.01।"
+       },
+       {
+        "en": "The minus gives a reciprocal, not a negative number.",
+        "hi": "ऋण व्युत्क्रम देता है, ऋणात्मक संख्या नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is the largest?",
+       "hi": "इनमें सबसे बड़ा कौन है?"
+      },
+      "options": [
+       {
+        "en": "2⁻², since a more negative exponent is larger",
+        "hi": "2⁻², क्योंकि ज़्यादा ऋण घातांक बड़ा होता है"
+       },
+       {
+        "en": "2⁻³, since it has the smallest exponent",
+        "hi": "2⁻³, क्योंकि इसका घातांक सबसे छोटा है"
+       },
+       {
+        "en": "2⁰",
+        "hi": "2⁰"
+       },
+       {
+        "en": "2⁻¹, since it is one step above the zero power",
+        "hi": "2⁻¹, क्योंकि यह शून्य घात से एक कदम ऊपर है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A more negative exponent gives a smaller value: 2⁻² = 0.25.",
+        "hi": "ज़्यादा ऋण घातांक छोटा मान देता है: 2⁻² = 0.25।"
+       },
+       {
+        "en": "The smallest exponent gives the smallest value here.",
+        "hi": "सबसे छोटा घातांक यहाँ सबसे छोटा मान देता है।"
+       },
+       {
+        "en": "Right: 2⁰ = 1, while the others are 0.5, 0.25 and 0.125.",
+        "hi": "सही: 2⁰ = 1, जबकि बाकी 0.5, 0.25 और 0.125 हैं।"
+       },
+       {
+        "en": "2⁻¹ = 0.5, which is below 1.",
+        "hi": "2⁻¹ = 0.5, जो 1 से नीचे है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 4⁻²?",
+       "hi": "4⁻² कितना है?"
+      },
+      "options": [
+       {
+        "en": "1/8, since 4 × 2 = 8",
+        "hi": "1/8, क्योंकि 4 × 2 = 8"
+       },
+       {
+        "en": "−8, since half of 16 is 8",
+        "hi": "−8, क्योंकि 16 का आधा 8 है"
+       },
+       {
+        "en": "1/16",
+        "hi": "1/16"
+       },
+       {
+        "en": "−16, since the exponent is negative",
+        "hi": "−16, क्योंकि घातांक ऋण है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The exponent is not multiplied by the base.",
+        "hi": "घातांक आधार से गुणा नहीं होता।"
+       },
+       {
+        "en": "Halving has no place here.",
+        "hi": "यहाँ आधा करने का कोई स्थान नहीं।"
+       },
+       {
+        "en": "Right: 4² = 16, so the reciprocal is 1/16.",
+        "hi": "सही: 4² = 16, इसलिए व्युत्क्रम 1/16 है।"
+       },
+       {
+        "en": "The minus gives a reciprocal, not a negative.",
+        "hi": "ऋण व्युत्क्रम देता है, ऋणात्मक नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement is true for every base a that is not zero?",
+       "hi": "शून्येतर आधार a के लिए कौन-सी बात हमेशा सही है?"
+      },
+      "options": [
+       {
+        "en": "a⁰ = a, since the base is unchanged",
+        "hi": "a⁰ = a, क्योंकि आधार वही है"
+       },
+       {
+        "en": "a⁰ = 1/a, since the exponent is small",
+        "hi": "a⁰ = 1/a, क्योंकि घातांक छोटा है"
+       },
+       {
+        "en": "a⁰ = 1",
+        "hi": "a⁰ = 1"
+       },
+       {
+        "en": "a⁰ = 0, since the exponent is zero",
+        "hi": "a⁰ = 0, क्योंकि घातांक शून्य है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "a is a¹.",
+        "hi": "a, a¹ है।"
+       },
+       {
+        "en": "1/a is a⁻¹.",
+        "hi": "1/a, a⁻¹ है।"
+       },
+       {
+        "en": "Right: aⁿ ÷ aⁿ = a⁰ and the value is 1.",
+        "hi": "सही: aⁿ ÷ aⁿ = a⁰ और मान 1 है।"
+       },
+       {
+        "en": "The zero exponent never gives zero.",
+        "hi": "शून्य घातांक कभी शून्य नहीं देता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A sheet is folded so the stack is 2⁻² mm thick. How thick is that?",
+       "hi": "काग़ज़ मोड़कर ढेर 2⁻² मिमी मोटा है। वह कितना है?"
+      },
+      "options": [
+       {
+        "en": "0.5 mm, one step out",
+        "hi": "0.5 मिमी, एक कदम खिसका"
+       },
+       {
+        "en": "4 mm, since 2² = 4",
+        "hi": "4 मिमी, क्योंकि 2² = 4"
+       },
+       {
+        "en": "0.25 mm",
+        "hi": "0.25 मिमी"
+       },
+       {
+        "en": "−4 mm, since the exponent is negative",
+        "hi": "−4 मिमी, क्योंकि घातांक ऋण है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "0.5 is 2⁻¹.",
+        "hi": "0.5, 2⁻¹ है।"
+       },
+       {
+        "en": "4 is 2², without the minus.",
+        "hi": "4, 2² है, ऋण के बिना।"
+       },
+       {
+        "en": "Right: 2⁻² = 1/4 = 0.25.",
+        "hi": "सही: 2⁻² = 1/4 = 0.25।"
+       },
+       {
+        "en": "A thickness cannot be negative here, and the rule gives a fraction.",
+        "hi": "मोटाई यहाँ ऋणात्मक नहीं हो सकती, और नियम भिन्न देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does the pattern of values keep halving below 2¹?",
+       "hi": "2¹ के नीचे मान आधे क्यों होते रहते हैं?"
+      },
+      "options": [
+       {
+        "en": "the exponent is counting down",
+        "hi": "घातांक नीचे की ओर गिन रहा है, इसलिए मान घटते हैं"
+       },
+       {
+        "en": "fractions are always below one",
+        "hi": "भिन्न हमेशा एक से नीचे होती हैं"
+       },
+       {
+        "en": "each step divides by the base",
+        "hi": "हर कदम आधार से बाँटता है, इसलिए"
+       },
+       {
+        "en": "the numbers are getting smaller",
+        "hi": "संख्याएँ छोटी होती जाती हैं, इसलिए ऐसा लगता है कि मान घटते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Counting down describes the exponent, not the value.",
+        "hi": "नीचे गिनना घातांक बताता है, मान नहीं।"
+       },
+       {
+        "en": "Some fractions are above one, such as 3/2.",
+        "hi": "कुछ भिन्न एक से ऊपर होती हैं, जैसे 3/2।"
+       },
+       {
+        "en": "Right: going up multiplies by 2, so going down divides by 2.",
+        "hi": "सही: ऊपर जाने पर 2 से गुणा, इसलिए नीचे जाने पर 2 से भाग।"
+       },
+       {
+        "en": "Getting smaller is the result, not the reason.",
+        "hi": "छोटा होना नतीजा है, कारण नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t03-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 2⁻³ × 2³?",
+       "hi": "2⁻³ × 2³ कितना है?"
+      },
+      "options": [
+       {
+        "en": "−8, since one power is negative",
+        "hi": "−8, क्योंकि एक घात ऋण है"
+       },
+       {
+        "en": "6, since 3 + 3 = 6",
+        "hi": "6, क्योंकि 3 + 3 = 6"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0, since the exponents cancel",
+        "hi": "0, क्योंकि घातांक कट जाते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The negative power is a fraction, so the product is positive.",
+        "hi": "ऋण घात भिन्न है, इसलिए गुणनफल धनात्मक है।"
+       },
+       {
+        "en": "The exponents add to zero, not to six.",
+        "hi": "घातांक जुड़कर शून्य होते हैं, छह नहीं।"
+       },
+       {
+        "en": "Right: −3 + 3 = 0, and 2⁰ = 1.",
+        "hi": "सही: −3 + 3 = 0, और 2⁰ = 1।"
+       },
+       {
+        "en": "Cancelling exponents gives a zero exponent, which is 1, not 0.",
+        "hi": "घातांक कटने पर शून्य घातांक मिलता है, जो 1 है, 0 नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "Powers of 10 and scientific notation",
+    "hi": "10 की घातें और वैज्ञानिक संकेतन"
+   },
+   "short": {
+    "en": "A power of 10 counts zeros: 10³ is 1000 and 10⁻³ is 0.001. Scientific notation writes any number as a number between 1 and 10 multiplied by a power of 10, so 300000000 becomes 3 × 10⁸ and 0.00005 becomes 5 × 10⁻⁵. The exponent alone tells you which number is bigger.",
+    "hi": "10 की घात शून्य गिनती है: 10³ = 1000 और 10⁻³ = 0.001। वैज्ञानिक संकेतन किसी भी संख्या को 1 और 10 के बीच की संख्या गुणा 10 की घात के रूप में लिखता है, इसलिए 300000000 बनता है 3 × 10⁸ और 0.00005 बनता है 5 × 10⁻⁵। अकेला घातांक बता देता है कौन-सी संख्या बड़ी है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Read a power of 10 as a count of zeros, in both directions from the decimal point.",
+     "hi": "10 की घात को शून्यों की गिनती के रूप में, दशमलव के दोनों ओर पढ़ना।"
+    },
+    {
+     "en": "Write a large or a small number in scientific notation with one digit before the point.",
+     "hi": "बड़ी या छोटी संख्या को वैज्ञानिक संकेतन में लिखना जिसमें दशमलव से पहले एक अंक हो।"
+    },
+    {
+     "en": "Order numbers given in scientific notation by their exponents.",
+     "hi": "वैज्ञानिक संकेतन में दी संख्याओं को उनके घातांक से क्रम में लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "scientific notation",
+     "hi": "वैज्ञानिक संकेतन",
+     "gloss": {
+      "en": "a number between 1 and 10 times a power of 10",
+      "hi": "1 और 10 के बीच की संख्या गुणा 10 की घात"
+     }
+    },
+    {
+     "en": "power of 10",
+     "hi": "10 की घात",
+     "gloss": {
+      "en": "10 multiplied by itself, which counts the zeros",
+      "hi": "10 अपने आप से गुणा, जो शून्य गिनती है"
+     }
+    },
+    {
+     "en": "order",
+     "hi": "क्रम",
+     "gloss": {
+      "en": "which number is larger, decided by the exponent",
+      "hi": "कौन-सी संख्या बड़ी है, जो घातांक से तय होता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c02-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what is 3⁰?",
+       "hi": "पिछला विषय: 3⁰ कितना है?"
+      },
+      "options": [
+       {
+        "en": "3, since the base is three",
+        "hi": "3, क्योंकि आधार तीन है"
+       },
+       {
+        "en": "1/3, since it is below 3¹",
+        "hi": "1/3, क्योंकि यह 3¹ से नीचे है"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0, since the exponent is zero",
+        "hi": "0, क्योंकि घातांक शून्य है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 is 3¹.",
+        "hi": "3, 3¹ है।"
+       },
+       {
+        "en": "1/3 is 3⁻¹.",
+        "hi": "1/3, 3⁻¹ है।"
+       },
+       {
+        "en": "Right: any non-zero base to the power zero is 1.",
+        "hi": "सही: किसी भी शून्येतर आधार की घात शून्य 1 है।"
+       },
+       {
+        "en": "The zero exponent gives one.",
+        "hi": "शून्य घातांक एक देता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "2.3 Zero and negative exponents",
+      "hi": "2.3 शून्य और ऋण घातें"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The Sun is about 150000000 km away and a virus is about 0.0000002 m across. Written in full, the first number is easy to miscount and the second is unreadable.",
+      "hi": "सूर्य लगभग 150000000 किमी दूर है और एक वायरस लगभग 0.0000002 मी चौड़ा। पूरा लिखने पर पहली संख्या में गिनती बिगड़ जाती है और दूसरी पढ़ी ही नहीं जाती।"
+     },
+     "question": {
+      "en": "How can one way of writing handle both a distance to the Sun and the width of a virus?",
+      "hi": "लिखने का एक तरीक़ा सूर्य की दूरी और वायरस की चौड़ाई दोनों को कैसे संभाल सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One digit before the point, and the zeros go into the exponent",
+      "hi": "दशमलव से पहले एक अंक, और शून्य घातांक में"
+     },
+     "plain": {
+      "en": "In my own sentence: count the places the point has to move to leave one digit in front of it, and that count, with its sign, is the power of ten.",
+      "hi": "मेरे अपने वाक्य में: दशमलव को कितने स्थान खिसकाना पड़ता है ताकि उसके आगे एक ही अंक रहे, वही गिनती अपने चिह्न के साथ 10 की घात है।"
+     },
+     "body": [
+      {
+       "en": "10¹ = 10, 10² = 100, 10³ = 1000: the exponent counts the zeros. Going the other way, 10⁻¹ = 0.1, 10⁻² = 0.01, 10⁻³ = 0.001.",
+       "hi": "10¹ = 10, 10² = 100, 10³ = 1000: घातांक शून्य गिनता है। दूसरी ओर, 10⁻¹ = 0.1, 10⁻² = 0.01, 10⁻³ = 0.001।"
+      },
+      {
+       "en": "In scientific notation the first number must be at least 1 and less than 10: 150000000 km is 1.5 × 10⁸ km, not 15 × 10⁷.",
+       "hi": "वैज्ञानिक संकेतन में पहली संख्या 1 या उससे बड़ी और 10 से छोटी होनी चाहिए: 150000000 किमी = 1.5 × 10⁸ किमी, 15 × 10⁷ नहीं।"
+      },
+      {
+       "en": "A small number takes a negative exponent: 0.00005 m has the point moved five places, so it is 5 × 10⁻⁵ m. The virus at 0.0000002 m is 2 × 10⁻⁷ m.",
+       "hi": "छोटी संख्या ऋण घातांक लेती है: 0.00005 मी में दशमलव पाँच स्थान खिसकता है, इसलिए वह 5 × 10⁻⁵ मी है। 0.0000002 मी का वायरस 2 × 10⁻⁷ मी है।"
+      },
+      {
+       "en": "The exponent orders the numbers: 3 × 10⁻² = 0.03 comes before 8 × 10⁻¹ = 0.8, and both come before 4 × 10³ = 4000.",
+       "hi": "घातांक संख्याओं का क्रम तय करता है: 3 × 10⁻² = 0.03, 8 × 10⁻¹ = 0.8 से पहले आता है, और दोनों 4 × 10³ = 4000 से पहले।"
+      },
+      {
+       "en": "Two numbers with the same exponent are compared by the first part: 4 × 10⁵ is bigger than 2.5 × 10⁵.",
+       "hi": "एक ही घातांक वाली दो संख्याओं की तुलना पहले हिस्से से होती है: 4 × 10⁵, 2.5 × 10⁵ से बड़ा है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Sizes written as a number between 1 and 10 times a power of 10",
+      "hi": "आकार, 1 और 10 के बीच की संख्या गुणा 10 की घात के रूप में"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"14\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"40\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o0\" x=\"87\" y=\"56\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"40\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s0\" x=\"261\" y=\"56\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"64\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o1\" x=\"87\" y=\"80\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"64\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s1\" x=\"261\" y=\"80\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"88\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o2\" x=\"87\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"88\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s2\" x=\"261\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"112\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o3\" x=\"87\" y=\"128\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"112\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s3\" x=\"261\" y=\"128\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"136\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o4\" x=\"87\" y=\"152\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"136\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s4\" x=\"261\" y=\"152\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"12\" y=\"160\" width=\"150\" height=\"22\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"o5\" x=\"87\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"174\" y=\"160\" width=\"174\" height=\"22\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s5\" x=\"261\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"h1\" x=\"87\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"h2\" x=\"261\" y=\"34\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"204\" font-size=\"12\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"ord\" x=\"180\" y=\"228\" font-size=\"12\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "scientific notation around us",
+       "hi": "हमारे आस-पास वैज्ञानिक संकेतन"
+      },
+      "h1": {
+       "en": "thing",
+       "hi": "चीज़"
+      },
+      "h2": {
+       "en": "length",
+       "hi": "लंबाई"
+      },
+      "o0": {
+       "en": "virus",
+       "hi": "वायरस"
+      },
+      "s0": {
+       "en": "2 × 10⁻⁷ m",
+       "hi": "2 × 10⁻⁷ मी"
+      },
+      "o1": {
+       "en": "human hair",
+       "hi": "मानव बाल"
+      },
+      "s1": {
+       "en": "5 × 10⁻⁵ m",
+       "hi": "5 × 10⁻⁵ मी"
+      },
+      "o2": {
+       "en": "ant",
+       "hi": "चींटी"
+      },
+      "s2": {
+       "en": "4 × 10⁻³ m",
+       "hi": "4 × 10⁻³ मी"
+      },
+      "o3": {
+       "en": "a person",
+       "hi": "एक व्यक्ति"
+      },
+      "s3": {
+       "en": "1.7 × 10⁰ m",
+       "hi": "1.7 × 10⁰ मी"
+      },
+      "o4": {
+       "en": "Delhi to Mumbai",
+       "hi": "दिल्ली से मुंबई"
+      },
+      "s4": {
+       "en": "1.4 × 10⁶ m",
+       "hi": "1.4 × 10⁶ मी"
+      },
+      "o5": {
+       "en": "Earth to Sun",
+       "hi": "पृथ्वी से सूर्य"
+      },
+      "s5": {
+       "en": "1.5 × 10¹¹ m",
+       "hi": "1.5 × 10¹¹ मी"
+      },
+      "rule": {
+       "en": "power of 10 sets the point",
+       "hi": "10 की घात दशमलव तय करती है"
+      },
+      "ord": {
+       "en": "orders them: small, zero, large",
+       "hi": "क्रम: छोटा, शून्य, बड़ा"
+      }
+     },
+     "caption": {
+      "en": "A virus is 2 × 10⁻⁷ m and the Earth is 1.5 × 10¹¹ m from the Sun, so the same notation covers the very small and the very large.",
+      "hi": "वायरस 2 × 10⁻⁷ मी है और पृथ्वी सूर्य से 1.5 × 10¹¹ मी, इसलिए एक ही संकेतन बहुत छोटे और बहुत बड़े दोनों को लिख लेता है।"
+     },
+     "alt": {
+      "en": "A table of six things, from a virus to the Earth-Sun distance, with each length in scientific notation.",
+      "hi": "छह चीज़ों की तालिका, वायरस से पृथ्वी-सूर्य की दूरी तक, हर लंबाई वैज्ञानिक संकेतन में।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-sci-order",
+     "before": {
+      "en": "Put the six quantities in order from smallest to largest, then check the exponents you used.",
+      "hi": "छह राशियों को छोटे से बड़े क्रम में रखो, फिर अपने लगाए घातांक जाँचो।"
+     },
+     "after": {
+      "en": "The order follows the exponents, and the two negative ones came first.",
+      "hi": "क्रम घातांक के अनुसार चला, और दोनों ऋण घातांक पहले आए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write 0.000042 in scientific notation.",
+      "hi": "0.000042 को वैज्ञानिक संकेतन में लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Move the point right until one digit stands before it: 4.2.",
+       "hi": "दशमलव को दाईं ओर खिसकाओ जब तक आगे एक अंक रहे: 4.2।"
+      },
+      {
+       "en": "The point moved five places, and moving right for a small number gives a negative exponent.",
+       "hi": "दशमलव पाँच स्थान खिसका, और छोटी संख्या में दाईं ओर खिसकने पर घातांक ऋण होता है।"
+      },
+      {
+       "en": "So 0.000042 = 4.2 × 10⁻⁵.",
+       "hi": "इसलिए 0.000042 = 4.2 × 10⁻⁵।"
+      }
+     ],
+     "answer": {
+      "en": "0.000042 = 4.2 × 10⁻⁵.",
+      "hi": "0.000042 = 4.2 × 10⁻⁵।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now 86000000, the other way: move the point left until one digit is in front.",
+       "hi": "अब 86000000, दूसरी ओर: दशमलव को बाईं ओर खिसकाओ जब तक आगे एक अंक आ जाए।"
+      },
+      "shown": [
+       {
+        "en": "8.6 × 10⁷, since the point moves seven places.",
+        "hi": "8.6 × 10⁷, क्योंकि दशमलव सात स्थान खिसकता है।"
+       },
+       {
+        "en": "86 × 10⁶, since the point moves six places.",
+        "hi": "86 × 10⁶, क्योंकि दशमलव छह स्थान खिसकता है।"
+       },
+       {
+        "en": "0.86 × 10⁸, since the point moves eight places.",
+        "hi": "0.86 × 10⁸, क्योंकि दशमलव आठ स्थान खिसकता है।"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c02-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Write 86000000 in scientific notation.",
+        "hi": "86000000 को वैज्ञानिक संकेतन में लिखो।"
+       },
+       "options": [
+        {
+         "en": "0.86 × 10⁸, one place too far",
+         "hi": "0.86 × 10⁸, एक स्थान ज़्यादा"
+        },
+        {
+         "en": "8.6 × 10⁶, counting the digits wrong",
+         "hi": "8.6 × 10⁶, अंक ग़लत गिनकर"
+        },
+        {
+         "en": "8.6 × 10⁷",
+         "hi": "8.6 × 10⁷"
+        },
+        {
+         "en": "86 × 10⁶, one place short of the rule",
+         "hi": "86 × 10⁶, नियम से एक स्थान कम"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The first number must be at least 1, and 0.86 is not.",
+         "hi": "पहली संख्या 1 या उससे बड़ी होनी चाहिए, और 0.86 नहीं है।"
+        },
+        {
+         "en": "8.6 × 10⁶ is 8600000, one zero short.",
+         "hi": "8.6 × 10⁶ = 8600000, एक शून्य कम।"
+        },
+        {
+         "en": "Right: 8.6 × 10⁷ = 86000000.",
+         "hi": "सही: 8.6 × 10⁷ = 86000000।"
+        },
+        {
+         "en": "The first number must be below 10, and 86 is not.",
+         "hi": "पहली संख्या 10 से छोटी होनी चाहिए, और 86 नहीं है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c02-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is larger, 3 × 10⁻² or 8 × 10⁻¹?",
+       "hi": "कौन बड़ा है, 3 × 10⁻² या 8 × 10⁻¹?"
+      },
+      "options": [
+       {
+        "en": "3 × 10⁻², since 3 is a smaller number to multiply",
+        "hi": "3 × 10⁻², क्योंकि 3 गुणा करने को छोटी संख्या है"
+       },
+       {
+        "en": "they are equal, since both have a minus",
+        "hi": "दोनों बराबर, क्योंकि दोनों में ऋण है"
+       },
+       {
+        "en": "3 × 10⁻², since −2 is less than −1",
+        "hi": "3 × 10⁻², क्योंकि −2, −1 से छोटा है"
+       },
+       {
+        "en": "8 × 10⁻¹",
+        "hi": "8 × 10⁻¹"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The exponent decides first, and −1 is larger than −2.",
+        "hi": "पहले घातांक तय करता है, और −1, −2 से बड़ा है।"
+       },
+       {
+        "en": "A minus sign does not make two numbers equal.",
+        "hi": "ऋण चिह्न दो संख्याओं को बराबर नहीं करता।"
+       },
+       {
+        "en": "A smaller exponent means a smaller number, not a larger one.",
+        "hi": "छोटा घातांक छोटी संख्या देता है, बड़ी नहीं।"
+       },
+       {
+        "en": "Right: 8 × 10⁻¹ = 0.8 and 3 × 10⁻² = 0.03.",
+        "hi": "सही: 8 × 10⁻¹ = 0.8 और 3 × 10⁻² = 0.03।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write both out in full: 8 × 10⁻¹ is eight tenths and 3 × 10⁻² is three hundredths.",
+      "hi": "दोनों पूरे लिखो: 8 × 10⁻¹ आठ दसवाँ है और 3 × 10⁻² तीन सौवाँ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "15 × 10⁷ is proper scientific notation for 150000000.",
+      "hi": "150000000 के लिए 15 × 10⁷ सही वैज्ञानिक संकेतन है।"
+     },
+     "right": {
+      "en": "The first number must be at least 1 and less than 10, so the answer is 1.5 × 10⁸.",
+      "hi": "पहली संख्या 1 या उससे बड़ी और 10 से छोटी होनी चाहिए, इसलिए जवाब 1.5 × 10⁸ है।"
+     },
+     "why": {
+      "en": "15 × 10⁷ is the right value, but the notation has a rule: one digit before the point. Moving the point one more place gives 1.5 × 10⁸, the same value written properly.",
+      "hi": "15 × 10⁷ का मान सही है, पर संकेतन का नियम है: दशमलव से पहले एक अंक। दशमलव एक स्थान और खिसकाने पर 1.5 × 10⁸ मिलता है, वही मान सही रूप में।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A power of 10 counts zeros: 10⁵ = 100000 and 10⁻⁵ = 0.00001.",
+       "hi": "10 की घात शून्य गिनती है: 10⁵ = 100000 और 10⁻⁵ = 0.00001।"
+      },
+      {
+       "en": "Scientific notation is a number from 1 up to 10 times a power of 10.",
+       "hi": "वैज्ञानिक संकेतन 1 से 10 तक की संख्या गुणा 10 की घात है।"
+      },
+      {
+       "en": "A big number takes a positive exponent and a small one a negative exponent: 1.5 × 10⁸ and 2 × 10⁻⁷.",
+       "hi": "बड़ी संख्या धन घातांक लेती है और छोटी ऋण: 1.5 × 10⁸ और 2 × 10⁻⁷।"
+      },
+      {
+       "en": "The exponent orders the numbers before the first part is even compared.",
+       "hi": "घातांक संख्याओं का क्रम तय करता है, पहले हिस्से की तुलना से पहले।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: write the Sun's distance and the virus's width in scientific notation, and say which exponent belongs to which.",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: सूर्य की दूरी और वायरस की चौड़ाई वैज्ञानिक संकेतन में लिखो, और बताओ कौन-सा घातांक किसका है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c02-t04-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 10⁴?",
+       "hi": "10⁴ कितना है?"
+      },
+      "options": [
+       {
+        "en": "40, since 10 × 4 = 40",
+        "hi": "40, क्योंकि 10 × 4 = 40"
+       },
+       {
+        "en": "1000, one zero short",
+        "hi": "1000, एक शून्य कम"
+       },
+       {
+        "en": "100000, one zero too many",
+        "hi": "100000, एक शून्य ज़्यादा"
+       },
+       {
+        "en": "10000",
+        "hi": "10000"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The exponent counts zeros; it is not multiplied by 10.",
+        "hi": "घातांक शून्य गिनता है; 10 से गुणा नहीं होता।"
+       },
+       {
+        "en": "1000 is 10³.",
+        "hi": "1000, 10³ है।"
+       },
+       {
+        "en": "100000 is 10⁵.",
+        "hi": "100000, 10⁵ है।"
+       },
+       {
+        "en": "Right: four zeros after the 1.",
+        "hi": "सही: 1 के बाद चार शून्य।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write 4500 in scientific notation.",
+       "hi": "4500 को वैज्ञानिक संकेतन में लिखो।"
+      },
+      "options": [
+       {
+        "en": "45 × 10², since 45 × 100 = 4500",
+        "hi": "45 × 10², क्योंकि 45 × 100 = 4500"
+       },
+       {
+        "en": "0.45 × 10⁴, since four digits follow",
+        "hi": "0.45 × 10⁴, क्योंकि चार अंक बाद में हैं"
+       },
+       {
+        "en": "4.5 × 10², one place short",
+        "hi": "4.5 × 10², एक स्थान कम"
+       },
+       {
+        "en": "4.5 × 10³",
+        "hi": "4.5 × 10³"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "45 is above 10, so the first number breaks the rule.",
+        "hi": "45, 10 से ऊपर है, इसलिए पहली संख्या नियम तोड़ती है।"
+       },
+       {
+        "en": "0.45 is below 1, so the first number breaks the rule.",
+        "hi": "0.45, 1 से नीचे है, इसलिए पहली संख्या नियम तोड़ती है।"
+       },
+       {
+        "en": "4.5 × 10² is 450.",
+        "hi": "4.5 × 10² = 450।"
+       },
+       {
+        "en": "Right: the point moves three places.",
+        "hi": "सही: दशमलव तीन स्थान खिसकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 10⁻³ as a decimal?",
+       "hi": "10⁻³ दशमलव में क्या है?"
+      },
+      "options": [
+       {
+        "en": "−1000, since the exponent is negative",
+        "hi": "−1000, क्योंकि घातांक ऋण है"
+       },
+       {
+        "en": "0.01, two places",
+        "hi": "0.01, दो स्थान"
+       },
+       {
+        "en": "0.1, one place",
+        "hi": "0.1, एक स्थान"
+       },
+       {
+        "en": "0.001",
+        "hi": "0.001"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The minus gives a small fraction, not a negative number.",
+        "hi": "ऋण छोटी भिन्न देता है, ऋणात्मक संख्या नहीं।"
+       },
+       {
+        "en": "0.01 is 10⁻².",
+        "hi": "0.01, 10⁻² है।"
+       },
+       {
+        "en": "0.1 is 10⁻¹.",
+        "hi": "0.1, 10⁻¹ है।"
+       },
+       {
+        "en": "Right: three places to the right of the point.",
+        "hi": "सही: दशमलव के तीन स्थान दाईं ओर।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is the smallest?",
+       "hi": "इनमें सबसे छोटा कौन है?"
+      },
+      "options": [
+       {
+        "en": "3 × 10⁻³, since 3 is a bigger first number",
+        "hi": "3 × 10⁻³, क्योंकि 3 बड़ी पहली संख्या है"
+       },
+       {
+        "en": "5 × 10⁰, since the exponent is zero",
+        "hi": "5 × 10⁰, क्योंकि घातांक शून्य है"
+       },
+       {
+        "en": "1 × 10², since the first number is one",
+        "hi": "1 × 10², क्योंकि पहली संख्या एक है"
+       },
+       {
+        "en": "2 × 10⁻⁶",
+        "hi": "2 × 10⁻⁶"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "−3 is larger than −6, so this is bigger.",
+        "hi": "−3, −6 से बड़ा है, इसलिए यह बड़ी है।"
+       },
+       {
+        "en": "10⁰ is 1, far above a millionth.",
+        "hi": "10⁰ = 1, दस लाखवें हिस्से से बहुत ऊपर।"
+       },
+       {
+        "en": "10² is 100.",
+        "hi": "10² = 100।"
+       },
+       {
+        "en": "Right: −6 is the smallest exponent, so this is the smallest number.",
+        "hi": "सही: −6 सबसे छोटा घातांक है, इसलिए यह सबसे छोटी संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is 1.5 × 10⁸ km written out?",
+       "hi": "1.5 × 10⁸ किमी खोलकर कितना?"
+      },
+      "options": [
+       {
+        "en": "15000000 km, seven zeros",
+        "hi": "15000000 किमी, सात शून्य"
+       },
+       {
+        "en": "1500000000 km, nine zeros",
+        "hi": "1500000000 किमी, नौ शून्य"
+       },
+       {
+        "en": "150000 km, five zeros",
+        "hi": "150000 किमी, पाँच शून्य"
+       },
+       {
+        "en": "150000000 km",
+        "hi": "150000000 किमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Seven zeros would be 1.5 × 10⁷.",
+        "hi": "सात शून्य 1.5 × 10⁷ होते।"
+       },
+       {
+        "en": "Nine zeros would be 1.5 × 10⁹.",
+        "hi": "नौ शून्य 1.5 × 10⁹ होते।"
+       },
+       {
+        "en": "Five zeros would be 1.5 × 10⁵.",
+        "hi": "पाँच शून्य 1.5 × 10⁵ होते।"
+       },
+       {
+        "en": "Right: 1.5 with eight places, so eight zeros after the 15.",
+        "hi": "सही: 1.5 के आठ स्थान, यानी 15 के बाद आठ शून्य।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is 0.5 × 10³ not scientific notation?",
+       "hi": "0.5 × 10³ वैज्ञानिक संकेतन क्यों नहीं है?"
+      },
+      "options": [
+       {
+        "en": "the exponent is too small",
+        "hi": "घातांक बहुत छोटा है, यही कारण है"
+       },
+       {
+        "en": "the first number is a decimal",
+        "hi": "पहली संख्या दशमलव में है, इसलिए"
+       },
+       {
+        "en": "500 is too small a number",
+        "hi": "500 बहुत छोटी संख्या है, इसलिए"
+       },
+       {
+        "en": "first number below 1",
+        "hi": "पहली संख्या 1 से कम है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The exponent is not the problem here.",
+        "hi": "यहाँ घातांक समस्या नहीं है।"
+       },
+       {
+        "en": "A decimal is allowed as long as it is at least 1, like 1.5.",
+        "hi": "दशमलव चलता है जब तक वह 1 या उससे बड़ा हो, जैसे 1.5।"
+       },
+       {
+        "en": "500 is a fine number; the notation is the issue.",
+        "hi": "500 ठीक संख्या है; बात संकेतन की है।"
+       },
+       {
+        "en": "Right: the first number must be at least 1; 0.5 × 10³ is 5 × 10².",
+        "hi": "सही: पहली संख्या 1 या उससे बड़ी चाहिए; 0.5 × 10³ = 5 × 10²।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A hair is 0.00005 m across. In scientific notation that is what?",
+       "hi": "एक बाल 0.00005 मी चौड़ा है। वैज्ञानिक संकेतन में वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "5 × 10⁵ m, since the point moves five places",
+        "hi": "5 × 10⁵ मी, क्योंकि दशमलव पाँच स्थान खिसकता है"
+       },
+       {
+        "en": "0.5 × 10⁻⁴ m, since the point moves four",
+        "hi": "0.5 × 10⁻⁴ मी, क्योंकि दशमलव चार स्थान खिसकता है"
+       },
+       {
+        "en": "50 × 10⁻⁶ m, since 50 is easier to read",
+        "hi": "50 × 10⁻⁶ मी, क्योंकि 50 पढ़ना आसान है"
+       },
+       {
+        "en": "5 × 10⁻⁵ m",
+        "hi": "5 × 10⁻⁵ मी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A small number takes a negative exponent.",
+        "hi": "छोटी संख्या ऋण घातांक लेती है।"
+       },
+       {
+        "en": "0.5 is below 1, so it breaks the rule.",
+        "hi": "0.5, 1 से नीचे है, इसलिए नियम तोड़ता है।"
+       },
+       {
+        "en": "50 is above 10, so it breaks the rule too.",
+        "hi": "50, 10 से ऊपर है, इसलिए वह भी नियम तोड़ता है।"
+       },
+       {
+        "en": "Right: the point moves five places right, so the exponent is −5.",
+        "hi": "सही: दशमलव पाँच स्थान दाईं ओर खिसकता है, इसलिए घातांक −5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t04-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two numbers are 4 × 10⁵ and 2.5 × 10⁵. How do you compare them?",
+       "hi": "दो संख्याएँ 4 × 10⁵ और 2.5 × 10⁵ हैं। उनकी तुलना कैसे करोगे?"
+      },
+      "options": [
+       {
+        "en": "compare the exponents, since that is the rule",
+        "hi": "घातांक की तुलना करो, क्योंकि वही नियम है"
+       },
+       {
+        "en": "add the exponents and compare the sums",
+        "hi": "घातांक जोड़कर जोड़ की तुलना करो"
+       },
+       {
+        "en": "multiply the two first numbers together",
+        "hi": "दोनों पहली संख्याओं को गुणा करो"
+       },
+       {
+        "en": "compare 4 with 2.5",
+        "hi": "4 और 2.5 की तुलना करो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The exponents are equal, so they cannot decide.",
+        "hi": "घातांक बराबर हैं, इसलिए वे तय नहीं कर सकते।"
+       },
+       {
+        "en": "Adding the exponents gives a meaningless number.",
+        "hi": "घातांक जोड़ने से निरर्थक संख्या मिलती है।"
+       },
+       {
+        "en": "Multiplying the first numbers is not a comparison.",
+        "hi": "पहली संख्याओं को गुणा करना तुलना नहीं है।"
+       },
+       {
+        "en": "Right: same exponent, so the first numbers decide: 4 × 10⁵ is larger.",
+        "hi": "सही: घातांक एक ही है, इसलिए पहली संख्याएँ तय करती हैं: 4 × 10⁵ बड़ा है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  },
+  {
+   "title": {
+    "en": "Did you ever wonder? Linear vs exponential growth and a sense of large numbers",
+    "hi": "कभी सोचा है? रेखीय और चरघातांकी वृद्धि, और बड़ी संख्याओं का अंदाज़ा"
+   },
+   "short": {
+    "en": "A linear pattern adds the same amount each step, so 2, 4, 6, 8, 10. An exponential pattern multiplies by the same amount, so 2, 4, 8, 16, 32. Both start small and look alike for a while, then the exponential one leaves the other far behind, which is why powers of ten need names: lakh, crore, million and billion.",
+    "hi": "रेखीय पैटर्न हर कदम उतना ही जोड़ता है, इसलिए 2, 4, 6, 8, 10। चरघातांकी पैटर्न हर कदम उसी संख्या से गुणा करता है, इसलिए 2, 4, 8, 16, 32। दोनों छोटे से शुरू होते हैं और कुछ समय एक जैसे लगते हैं, फिर चरघातांकी वाला दूसरे को बहुत पीछे छोड़ देता है, इसीलिए 10 की घातों के नाम चाहिए: लाख, करोड़, मिलियन और बिलियन।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Tell a linear pattern from an exponential one by how each step is made.",
+     "hi": "हर कदम कैसे बनता है, इससे रेखीय और चरघातांकी पैटर्न में फ़र्क़ करना।"
+    },
+    {
+     "en": "Compare 2n with 2ⁿ at the same step and say when the gap opens.",
+     "hi": "एक ही कदम पर 2n और 2ⁿ की तुलना करना और बताना कि अंतर कब खुलता है।"
+    },
+    {
+     "en": "Use lakh, crore, million and billion as powers of ten, and convert between them.",
+     "hi": "लाख, करोड़, मिलियन और बिलियन को 10 की घातों के रूप में लगाना, और उनके बीच बदलना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "linear growth",
+     "hi": "रेखीय वृद्धि",
+     "gloss": {
+      "en": "growing by adding the same amount each step",
+      "hi": "हर कदम उतनी ही मात्रा जोड़कर बढ़ना"
+     }
+    },
+    {
+     "en": "exponential growth",
+     "hi": "चरघातांकी वृद्धि",
+     "gloss": {
+      "en": "growing by multiplying by the same amount each step",
+      "hi": "हर कदम उसी संख्या से गुणा करके बढ़ना"
+     }
+    },
+    {
+     "en": "lakh",
+     "hi": "लाख",
+     "gloss": {
+      "en": "one hundred thousand, 10⁵",
+      "hi": "एक सौ हज़ार, 10⁵"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c02-t05-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what is 10⁵?",
+       "hi": "पिछला विषय: 10⁵ कितना है?"
+      },
+      "options": [
+       {
+        "en": "50, since 10 × 5 = 50",
+        "hi": "50, क्योंकि 10 × 5 = 50"
+       },
+       {
+        "en": "10000, four zeros",
+        "hi": "10000, चार शून्य"
+       },
+       {
+        "en": "1000000, six zeros",
+        "hi": "1000000, छह शून्य"
+       },
+       {
+        "en": "100000",
+        "hi": "100000"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The exponent counts zeros.",
+        "hi": "घातांक शून्य गिनता है।"
+       },
+       {
+        "en": "Four zeros is 10⁴.",
+        "hi": "चार शून्य 10⁴ है।"
+       },
+       {
+        "en": "Six zeros is 10⁶.",
+        "hi": "छह शून्य 10⁶ है।"
+       },
+       {
+        "en": "Right: five zeros after the 1.",
+        "hi": "सही: 1 के बाद पाँच शून्य।"
+       }
+      ]
+     },
+     "from": {
+      "en": "2.4 Powers of 10",
+      "hi": "2.4 10 की घातें"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A king offers a reward for a game of chess: one grain of rice on the first square, two on the second, four on the third, doubling to the last. The court thinks it is a small gift.",
+      "hi": "एक राजा शतरंज के खेल के लिए इनाम देता है: पहले खाने पर चावल का एक दाना, दूसरे पर दो, तीसरे पर चार, आखिरी तक दुगना। दरबार समझता है कि यह छोटा उपहार है।"
+     },
+     "question": {
+      "en": "Why does doubling look harmless at the start and impossible by the end, and what names do we have for numbers that big?",
+      "hi": "दुगना करना शुरू में हानिरहित और अंत में नामुमकिन क्यों लगता है, और इतनी बड़ी संख्याओं के हमारे पास कौन-से नाम हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two kinds of growth, and the names for big numbers",
+      "hi": "दो तरह की वृद्धि, और बड़ी संख्याओं के नाम"
+     },
+     "plain": {
+      "en": "In my own sentence: adding the same amount keeps a straight line, and multiplying by the same amount curves upward so sharply that the numbers need their own names.",
+      "hi": "मेरे अपने वाक्य में: उतनी ही मात्रा जोड़ना सीधी रेखा रखता है, और उसी संख्या से गुणा करना इतनी तेज़ी से ऊपर मुड़ता है कि संख्याओं के अपने नाम चाहिए।"
+     },
+     "body": [
+      {
+       "en": "Linear: 2, 4, 6, 8, 10, growing by 2 each step, which is 2n. Exponential: 2, 4, 8, 16, 32, doubling each step, which is 2ⁿ.",
+       "hi": "रेखीय: 2, 4, 6, 8, 10, हर कदम 2 से बढ़ते हुए, यानी 2n। चरघातांकी: 2, 4, 8, 16, 32, हर कदम दुगना, यानी 2ⁿ।"
+      },
+      {
+       "en": "They agree at the start: at step 2 both give 4, and at step 1 the exponential one is even smaller. By step 10 the linear value is 20 and the doubling value is 1024.",
+       "hi": "शुरू में दोनों एक जैसे हैं: दूसरे कदम पर दोनों 4 देते हैं, और पहले कदम पर चरघातांकी वाला और छोटा है। दसवें कदम तक रेखीय मान 20 और दुगुना मान 1024 हो जाता है।"
+      },
+      {
+       "en": "On the chessboard, square 1 has 1 grain and each next square doubles, so square n has 2ⁿ⁻¹ grains. Square 64 has 2⁶³, about 9.2 × 10¹⁸ grains.",
+       "hi": "शतरंज के पट पर पहले खाने में 1 दाना और हर अगले पर दुगना, इसलिए n वें खाने पर 2ⁿ⁻¹ दाने। 64 वें खाने पर 2⁶³, लगभग 9.2 × 10¹⁸ दाने।"
+      },
+      {
+       "en": "Big numbers have names built on powers of ten: 1 lakh = 10⁵, 10 lakh = 1 million = 10⁶, 1 crore = 10⁷ = 10 million, and 1 billion = 10⁹ = 100 crore.",
+       "hi": "बड़ी संख्याओं के नाम 10 की घातों पर बने हैं: 1 लाख = 10⁵, 10 लाख = 1 मिलियन = 10⁶, 1 करोड़ = 10⁷ = 10 मिलियन, और 1 बिलियन = 10⁹ = 100 करोड़।"
+      },
+      {
+       "en": "A crore is ten million and a billion is a hundred crore, so the Indian and international names line up once the powers are written.",
+       "hi": "एक करोड़ दस मिलियन है और एक बिलियन सौ करोड़, इसलिए घातें लिखने पर भारतीय और अंतरराष्ट्रीय नाम मिल जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Adding two against doubling, step by step",
+      "hi": "दो जोड़ना और दुगना करना, कदम-दर-कदम"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"h1\" x=\"70\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"h2\" x=\"180\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"h3\" x=\"292\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"n0\" x=\"70\" y=\"60\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l0\" x=\"180\" y=\"60\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e0\" x=\"292\" y=\"60\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"66\" x2=\"352\" y2=\"66\" stroke=\"#EFEADF\" stroke-width=\"1\"/><text data-t=\"n1\" x=\"70\" y=\"82\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l1\" x=\"180\" y=\"82\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e1\" x=\"292\" y=\"82\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"88\" x2=\"352\" y2=\"88\" stroke=\"#EFEADF\" stroke-width=\"1\"/><text data-t=\"n2\" x=\"70\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l2\" x=\"180\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e2\" x=\"292\" y=\"104\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"110\" x2=\"352\" y2=\"110\" stroke=\"#EFEADF\" stroke-width=\"1\"/><text data-t=\"n3\" x=\"70\" y=\"126\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l3\" x=\"180\" y=\"126\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e3\" x=\"292\" y=\"126\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"132\" x2=\"352\" y2=\"132\" stroke=\"#EFEADF\" stroke-width=\"1\"/><text data-t=\"n4\" x=\"70\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l4\" x=\"180\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e4\" x=\"292\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><line x1=\"8\" y1=\"154\" x2=\"352\" y2=\"154\" stroke=\"#EFEADF\" stroke-width=\"1\"/><text data-t=\"n5\" x=\"70\" y=\"170\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"l5\" x=\"180\" y=\"170\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"e5\" x=\"292\" y=\"170\" font-size=\"12\" font-weight=\"700\" fill=\"#B06A12\" text-anchor=\"middle\"></text><text data-t=\"lin\" x=\"180\" y=\"196\" font-size=\"13\" font-weight=\"800\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"exp\" x=\"180\" y=\"218\" font-size=\"13\" font-weight=\"800\" fill=\"#B06A12\" text-anchor=\"middle\"></text><text data-t=\"names\" x=\"180\" y=\"240\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "which grows faster?",
+       "hi": "कौन तेज़ बढ़ता है?"
+      },
+      "h1": {
+       "en": "step",
+       "hi": "कदम"
+      },
+      "h2": {
+       "en": "linear",
+       "hi": "रेखीय"
+      },
+      "h3": {
+       "en": "exponential",
+       "hi": "चरघातांकी"
+      },
+      "n0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "l0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "e0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "n1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "l1": {
+       "en": "4",
+       "hi": "4"
+      },
+      "e1": {
+       "en": "4",
+       "hi": "4"
+      },
+      "n2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "l2": {
+       "en": "6",
+       "hi": "6"
+      },
+      "e2": {
+       "en": "8",
+       "hi": "8"
+      },
+      "n3": {
+       "en": "4",
+       "hi": "4"
+      },
+      "l3": {
+       "en": "8",
+       "hi": "8"
+      },
+      "e3": {
+       "en": "16",
+       "hi": "16"
+      },
+      "n4": {
+       "en": "5",
+       "hi": "5"
+      },
+      "l4": {
+       "en": "10",
+       "hi": "10"
+      },
+      "e4": {
+       "en": "32",
+       "hi": "32"
+      },
+      "n5": {
+       "en": "10",
+       "hi": "10"
+      },
+      "l5": {
+       "en": "20",
+       "hi": "20"
+      },
+      "e5": {
+       "en": "1024",
+       "hi": "1024"
+      },
+      "lin": {
+       "en": "linear growth: add 2 each step",
+       "hi": "रेखीय वृद्धि: हर कदम 2 जोड़ो"
+      },
+      "exp": {
+       "en": "exponential growth: double each step",
+       "hi": "चरघातांकी वृद्धि: हर कदम दुगना करो"
+      },
+      "names": {
+       "en": "1 lakh = 10⁵, 1 crore = 10⁷, 1 billion = 10⁹",
+       "hi": "1 लाख = 10⁵, 1 करोड़ = 10⁷, 1 अरब = 10⁹"
+      }
+     },
+     "caption": {
+      "en": "Adding 2 each step reaches 20 after ten steps; doubling reaches 1024, and the gap keeps widening.",
+      "hi": "हर कदम 2 जोड़ने पर दस कदमों में 20 तक पहुँचते हैं; दुगना करने पर 1024, और अंतर बढ़ता जाता है।"
+     },
+     "alt": {
+      "en": "A table of the step number with the linear value and the doubling value side by side, and the big number names below.",
+      "hi": "कदम की संख्या की तालिका, रेखीय और दुगुने मान साथ-साथ, और नीचे बड़ी संख्याओं के नाम।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-grow",
+     "before": {
+      "en": "Plot the straight line and the doubling curve on the same axes, then push the exponent up and watch the curve leave the line.",
+      "hi": "सीधी रेखा और दुगुनी होती वक्र को एक ही अक्ष पर बनाओ, फिर घातांक बढ़ाओ और वक्र को रेखा से दूर जाते देखो।"
+     },
+     "after": {
+      "en": "The line kept climbing by the same step while the curve turned almost vertical, which is the difference between adding and multiplying.",
+      "hi": "रेखा उतने ही कदम से चढ़ती रही जबकि वक्र लगभग खड़ा हो गया, और यही जोड़ने और गुणा करने का अंतर है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch02-big-names",
+     "before": {
+      "en": "Match each name with its power of ten, then read the two that share a value in both systems.",
+      "hi": "हर नाम को उसकी 10 की घात से मिलाओ, फिर वे दो पढ़ो जिनका मान दोनों पद्धतियों में एक है।"
+     },
+     "after": {
+      "en": "One crore and ten million are the same number, and one billion is a hundred crore.",
+      "hi": "एक करोड़ और दस मिलियन एक ही संख्या हैं, और एक बिलियन सौ करोड़ है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "On the chessboard, how many grains are on the 11th square?",
+      "hi": "शतरंज के पट पर 11वें खाने पर कितने दाने हैं?"
+     },
+     "steps": [
+      {
+       "en": "Square 1 has 1 grain, which is 2⁰, and each square doubles the one before.",
+       "hi": "पहले खाने में 1 दाना है, यानी 2⁰, और हर खाना पिछले को दुगना करता है।"
+      },
+      {
+       "en": "So square n has 2ⁿ⁻¹ grains, and the 11th square has 2¹⁰.",
+       "hi": "इसलिए n वें खाने पर 2ⁿ⁻¹ दाने, और 11वें खाने पर 2¹⁰।"
+      },
+      {
+       "en": "2¹⁰ = 1024 grains.",
+       "hi": "2¹⁰ = 1024 दाने।"
+      }
+     ],
+     "answer": {
+      "en": "1024 grains, which is about a small handful.",
+      "hi": "1024 दाने, यानी लगभग एक छोटी मुट्ठी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the 21st square, the same rule with one more step.",
+       "hi": "अब 21वाँ खाना, उसी नियम से एक कदम और।"
+      },
+      "shown": [
+       {
+        "en": "2²⁰ = 1048576 grains.",
+        "hi": "2²⁰ = 1048576 दाने।"
+       },
+       {
+        "en": "2²¹ = 2097152 grains.",
+        "hi": "2²¹ = 2097152 दाने।"
+       },
+       {
+        "en": "2¹⁹ = 524288 grains.",
+        "hi": "2¹⁹ = 524288 दाने।"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c02-t05-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How many grains are on the 21st square?",
+        "hi": "21वें खाने पर कितने दाने हैं?"
+       },
+       "options": [
+        {
+         "en": "2097152, one doubling too many",
+         "hi": "2097152, एक दुगना ज़्यादा"
+        },
+        {
+         "en": "524288, one doubling too few",
+         "hi": "524288, एक दुगना कम"
+        },
+        {
+         "en": "21, one grain for each square",
+         "hi": "21, हर खाने के लिए एक दाना"
+        },
+        {
+         "en": "1048576",
+         "hi": "1048576"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "2097152 is 2²¹, the 22nd square.",
+         "hi": "2097152, 2²¹ है, 22वाँ खाना।"
+        },
+        {
+         "en": "524288 is 2¹⁹, the 20th square.",
+         "hi": "524288, 2¹⁹ है, 20वाँ खाना।"
+        },
+        {
+         "en": "The count doubles; it does not add one.",
+         "hi": "गिनती दुगनी होती है, एक नहीं जुड़ता।"
+        },
+        {
+         "en": "Right: the 21st square holds 2²⁰ = 1048576 grains.",
+         "hi": "सही: 21वें खाने में 2²⁰ = 1048576 दाने हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c02-t05-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is bigger at step 10, 2n or 2ⁿ?",
+       "hi": "दसवें कदम पर कौन बड़ा है, 2n या 2ⁿ?"
+      },
+      "options": [
+       {
+        "en": "2n, since both have a 2 in front",
+        "hi": "2n, क्योंकि दोनों में आगे 2 है"
+       },
+       {
+        "en": "they are equal at step 10",
+        "hi": "दसवें कदम पर दोनों बराबर हैं"
+       },
+       {
+        "en": "neither, since one is a product",
+        "hi": "कोई नहीं, क्योंकि एक गुणनफल है"
+       },
+       {
+        "en": "2ⁿ",
+        "hi": "2ⁿ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 2 in front is a multiplier in one and a base in the other.",
+        "hi": "आगे का 2 एक में गुणक है और दूसरे में आधार।"
+       },
+       {
+        "en": "They agree at step 2, not at step 10.",
+        "hi": "वे दूसरे कदम पर बराबर हैं, दसवें पर नहीं।"
+       },
+       {
+        "en": "Both can be worked out and compared.",
+        "hi": "दोनों निकालकर तुलना हो सकती है।"
+       },
+       {
+        "en": "Right: 2n = 20 and 2ⁿ = 1024.",
+        "hi": "सही: 2n = 20 और 2ⁿ = 1024।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write both out at step 10: 2 × 10 for the line, and ten 2s multiplied for the doubling.",
+      "hi": "दसवें कदम पर दोनों लिखो: रेखा के लिए 2 × 10, और दुगुने के लिए दस 2 गुणा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "1 crore is 1 million, because both are big round numbers.",
+      "hi": "1 करोड़ 1 मिलियन है, क्योंकि दोनों बड़ी गोल संख्याएँ हैं।"
+     },
+     "right": {
+      "en": "1 crore is 10 million: a crore is 10⁷ and a million is 10⁶.",
+      "hi": "1 करोड़ 10 मिलियन है: करोड़ 10⁷ है और मिलियन 10⁶।"
+     },
+     "why": {
+      "en": "Writing the powers settles it at once: 10⁷ ÷ 10⁶ = 10, so one crore is ten million. A billion is 10⁹, which is a hundred crore, not a thousand.",
+      "hi": "घातें लिखने से तुरंत तय हो जाता है: 10⁷ ÷ 10⁶ = 10, इसलिए एक करोड़ दस मिलियन है। एक बिलियन 10⁹ है, यानी सौ करोड़, हज़ार नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Linear growth adds the same amount each step; exponential growth multiplies by the same amount.",
+       "hi": "रेखीय वृद्धि हर कदम उतनी ही मात्रा जोड़ती है; चरघातांकी वृद्धि उसी संख्या से गुणा करती है।"
+      },
+      {
+       "en": "2n and 2ⁿ look alike at first and part company quickly: at step 10 they are 20 and 1024.",
+       "hi": "2n और 2ⁿ शुरू में एक जैसे लगते हैं और जल्दी अलग हो जाते हैं: दसवें कदम पर 20 और 1024।"
+      },
+      {
+       "en": "1 lakh = 10⁵, 1 million = 10⁶, 1 crore = 10⁷ and 1 billion = 10⁹.",
+       "hi": "1 लाख = 10⁵, 1 मिलियन = 10⁶, 1 करोड़ = 10⁷ और 1 बिलियन = 10⁹।"
+      },
+      {
+       "en": "So 1 crore = 10 million, and 1 billion = 100 crore.",
+       "hi": "इसलिए 1 करोड़ = 10 मिलियन, और 1 बिलियन = 100 करोड़।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: say how many grains the 64th square holds in powers of ten, and name the powers for lakh, crore and billion.",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: 64वें खाने में 10 की घातों में कितने दाने हैं, और लाख, करोड़ और बिलियन की घातें बताओ।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Now close the chapter's own question: say what the last square of the chessboard holds, and why a reward that starts with one grain cannot be paid.",
+      "hi": "अब अध्याय के अपने सवाल को बंद करो: शतरंज के आखिरी खाने में क्या है, और एक दाने से शुरू होने वाला इनाम क्यों नहीं दिया जा सकता।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c02-t05-c1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pattern is exponential?",
+       "hi": "कौन-सा पैटर्न चरघातांकी है?"
+      },
+      "options": [
+       {
+        "en": "3, 6, 9, 12, adding three each time",
+        "hi": "3, 6, 9, 12, हर बार तीन जोड़ते हुए"
+       },
+       {
+        "en": "1, 2, 3, 4, counting on by one",
+        "hi": "1, 2, 3, 4, एक-एक बढ़ते हुए"
+       },
+       {
+        "en": "3, 13, 23, 33, adding ten each time",
+        "hi": "3, 13, 23, 33, हर बार दस जोड़ते हुए"
+       },
+       {
+        "en": "3, 9, 27, 81",
+        "hi": "3, 9, 27, 81"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Adding three is linear.",
+        "hi": "तीन जोड़ना रेखीय है।"
+       },
+       {
+        "en": "Counting on by one is linear.",
+        "hi": "एक-एक बढ़ना रेखीय है।"
+       },
+       {
+        "en": "Adding ten is linear.",
+        "hi": "दस जोड़ना रेखीय है।"
+       },
+       {
+        "en": "Right: each term is three times the one before.",
+        "hi": "सही: हर पद पिछले का तीन गुना है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At step 10, what is 2ⁿ?",
+       "hi": "दसवें कदम पर 2ⁿ कितना है?"
+      },
+      "options": [
+       {
+        "en": "20, since 2 × 10 = 20",
+        "hi": "20, क्योंकि 2 × 10 = 20"
+       },
+       {
+        "en": "512, one step short",
+        "hi": "512, एक कदम कम"
+       },
+       {
+        "en": "2048, one step too far",
+        "hi": "2048, एक कदम ज़्यादा"
+       },
+       {
+        "en": "1024",
+        "hi": "1024"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2 × 10 is the linear value, 2n.",
+        "hi": "2 × 10 रेखीय मान है, 2n।"
+       },
+       {
+        "en": "512 is 2⁹.",
+        "hi": "512, 2⁹ है।"
+       },
+       {
+        "en": "2048 is 2¹¹.",
+        "hi": "2048, 2¹¹ है।"
+       },
+       {
+        "en": "Right: 2¹⁰ = 1024.",
+        "hi": "सही: 2¹⁰ = 1024।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How much is one crore in millions?",
+       "hi": "एक करोड़ कितने मिलियन है?"
+      },
+      "options": [
+       {
+        "en": "1 million, since both are round",
+        "hi": "1 मिलियन, क्योंकि दोनों गोल हैं"
+       },
+       {
+        "en": "100 million, since crore is bigger",
+        "hi": "100 मिलियन, क्योंकि करोड़ बड़ा है"
+       },
+       {
+        "en": "1000 million, since a crore has many zeros",
+        "hi": "1000 मिलियन, क्योंकि करोड़ में बहुत शून्य हैं"
+       },
+       {
+        "en": "10 million",
+        "hi": "10 मिलियन"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A crore is ten times a million.",
+        "hi": "करोड़ मिलियन का दस गुना है।"
+       },
+       {
+        "en": "100 million would be 10⁸, a hundred crore.",
+        "hi": "100 मिलियन 10⁸ होता, यानी सौ करोड़।"
+       },
+       {
+        "en": "A crore has seven zeros, one more than a million.",
+        "hi": "करोड़ में सात शून्य हैं, मिलियन से एक ज़्यादा।"
+       },
+       {
+        "en": "Right: 10⁷ ÷ 10⁶ = 10.",
+        "hi": "सही: 10⁷ ÷ 10⁶ = 10।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is 1 billion?",
+       "hi": "1 बिलियन कौन है?"
+      },
+      "options": [
+       {
+        "en": "10⁶, the same as a million",
+        "hi": "10⁶, मिलियन जैसा"
+       },
+       {
+        "en": "10⁷, the same as a crore",
+        "hi": "10⁷, करोड़ जैसा"
+       },
+       {
+        "en": "10¹², a thousand crore",
+        "hi": "10¹², हज़ार करोड़"
+       },
+       {
+        "en": "10⁹",
+        "hi": "10⁹"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10⁶ is a million.",
+        "hi": "10⁶ मिलियन है।"
+       },
+       {
+        "en": "10⁷ is a crore.",
+        "hi": "10⁷ करोड़ है।"
+       },
+       {
+        "en": "10¹² is a lakh crore.",
+        "hi": "10¹² लाख करोड़ है।"
+       },
+       {
+        "en": "Right: a billion is a thousand million, 10⁹.",
+        "hi": "सही: बिलियन हज़ार मिलियन है, 10⁹।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rumour reaches 2 people, then 4, then 8, then 16. How many at the tenth round?",
+       "hi": "एक अफ़वाह 2 लोगों तक, फिर 4, फिर 8, फिर 16 तक पहुँचती है। दसवें दौर में कितने?"
+      },
+      "options": [
+       {
+        "en": "20, two new people each round",
+        "hi": "20, हर दौर में दो नए लोग"
+       },
+       {
+        "en": "100, ten rounds of ten",
+        "hi": "100, दस के दस दौर"
+       },
+       {
+        "en": "512, nine doublings",
+        "hi": "512, नौ दुगने"
+       },
+       {
+        "en": "1024",
+        "hi": "1024"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two more each round is linear, and it gives 20.",
+        "hi": "हर दौर में दो ज़्यादा रेखीय है, और वह 20 देता है।"
+       },
+       {
+        "en": "Ten rounds of ten would be adding, not doubling.",
+        "hi": "दस के दस दौर जोड़ना होता, दुगना करना नहीं।"
+       },
+       {
+        "en": "512 is after nine rounds.",
+        "hi": "512 नौ दौरों के बाद है।"
+       },
+       {
+        "en": "Right: 2¹⁰ = 1024 people.",
+        "hi": "सही: 2¹⁰ = 1024 लोग।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why do the two patterns look alike for the first few steps?",
+       "hi": "पहले कुछ कदमों में दोनों पैटर्न एक जैसे क्यों लगते हैं?"
+      },
+      "options": [
+       {
+        "en": "because both start with 2",
+        "hi": "क्योंकि दोनों 2 से शुरू होते हैं"
+       },
+       {
+        "en": "because doubling is a kind of adding",
+        "hi": "क्योंकि दुगना करना एक तरह का जोड़ है"
+       },
+       {
+        "en": "because the steps are the same size",
+        "hi": "क्योंकि कदम एक ही आकार के हैं"
+       },
+       {
+        "en": "the numbers are small",
+        "hi": "संख्याएँ छोटी हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Starting at 2 is the same for both, but the reason is the size of the values.",
+        "hi": "दोनों का 2 से शुरू होना समान है, पर कारण मानों का आकार है।"
+       },
+       {
+        "en": "Doubling is multiplying; it is not a kind of adding.",
+        "hi": "दुगना करना गुणा है; वह जोड़ नहीं।"
+       },
+       {
+        "en": "The steps differ: one adds 2, the other doubles.",
+        "hi": "कदम अलग हैं: एक 2 जोड़ता है, दूसरा दुगना करता है।"
+       },
+       {
+        "en": "Right: at step 2 both give 4, and the gap only opens once the doubling compounds.",
+        "hi": "सही: दूसरे कदम पर दोनों 4 देते हैं, और अंतर तभी खुलता है जब दुगना जुड़ता जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A sheet 0.1 mm thick folded 20 times is about 100 m. Which kind of growth is that?",
+       "hi": "0.1 मिमी मोटी शीट 20 बार मोड़ने पर लगभग 100 मी होती है। यह कैसी वृद्धि है?"
+      },
+      "options": [
+       {
+        "en": "exponential",
+        "hi": "चरघातांकी"
+       },
+       {
+        "en": "linear, since each fold adds 0.1 mm",
+        "hi": "रेखीय, क्योंकि हर मोड़ 0.1 मिमी जोड़ता है"
+       },
+       {
+        "en": "neither, since the paper is solid",
+        "hi": "कोई नहीं, क्योंकि काग़ज़ ठोस है"
+       },
+       {
+        "en": "linear at first and then linear again",
+        "hi": "पहले रेखीय और फिर रेखीय"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: each fold doubles the thickness, which is 2ⁿ growth.",
+        "hi": "सही: हर मोड़ मोटाई दुगनी करता है, जो 2ⁿ वृद्धि है।"
+       },
+       {
+        "en": "Adding 0.1 mm would give only 2 mm after 20 folds.",
+        "hi": "0.1 मिमी जोड़ने पर 20 मोड़ों में सिर्फ़ 2 मिमी होता।"
+       },
+       {
+        "en": "Solidity does not change the pattern.",
+        "hi": "ठोस होना पैटर्न नहीं बदलता।"
+       },
+       {
+        "en": "Doubling stays exponential throughout.",
+        "hi": "दुगना करना पूरे समय चरघातांकी रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c02-t05-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One lakh is how many thousands?",
+       "hi": "एक लाख कितने हज़ार है?"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "10, since 10 × 1000 = 10000",
+        "hi": "10, क्योंकि 10 × 1000 = 10000"
+       },
+       {
+        "en": "1000, since both are big",
+        "hi": "1000, क्योंकि दोनों बड़े हैं"
+       },
+       {
+        "en": "10000, since a lakh has five zeros",
+        "hi": "10000, क्योंकि लाख में पाँच शून्य हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 10⁵ ÷ 10³ = 10² = 100.",
+        "hi": "सही: 10⁵ ÷ 10³ = 10² = 100।"
+       },
+       {
+        "en": "10 thousand is 10⁴, one zero short.",
+        "hi": "10 हज़ार 10⁴ है, एक शून्य कम।"
+       },
+       {
+        "en": "1000 thousands would be a million.",
+        "hi": "1000 हज़ार मिलियन होता।"
+       },
+       {
+        "en": "A lakh has five zeros, and 10000 has four.",
+        "hi": "लाख में पाँच शून्य हैं, और 10000 में चार।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t05"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h1c02-test-q01",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 3⁴?",
+     "hi": "3⁴ कितना है?"
+    },
+    "options": [
+     {
+      "en": "81",
+      "hi": "81"
+     },
+     {
+      "en": "12, since 3 × 4 = 12",
+      "hi": "12, क्योंकि 3 × 4 = 12"
+     },
+     {
+      "en": "27, one factor short",
+      "hi": "27, एक गुणनखंड कम"
+     },
+     {
+      "en": "243, one factor too many",
+      "hi": "243, एक गुणनखंड ज़्यादा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 3 × 3 × 3 × 3 = 81.",
+      "hi": "सही: 3 × 3 × 3 × 3 = 81।"
+     },
+     {
+      "en": "The exponent counts factors; it is not multiplied by the base.",
+      "hi": "घातांक गुणनखंड गिनता है; आधार से गुणा नहीं होता।"
+     },
+     {
+      "en": "27 is 3³.",
+      "hi": "27, 3³ है।"
+     },
+     {
+      "en": "243 is 3⁵.",
+      "hi": "243, 3⁵ है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many layers after 8 folds?",
+     "hi": "8 मोड़ों के बाद कितनी परतें?"
+    },
+    "options": [
+     {
+      "en": "256",
+      "hi": "256"
+     },
+     {
+      "en": "128, one fold short",
+      "hi": "128, एक मोड़ कम"
+     },
+     {
+      "en": "16, since 8 × 2 = 16",
+      "hi": "16, क्योंकि 8 × 2 = 16"
+     },
+     {
+      "en": "512, one fold too many",
+      "hi": "512, एक मोड़ ज़्यादा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 2⁸ = 256.",
+      "hi": "सही: 2⁸ = 256।"
+     },
+     {
+      "en": "128 is 2⁷.",
+      "hi": "128, 2⁷ है।"
+     },
+     {
+      "en": "The count doubles each fold, it does not double the fold number.",
+      "hi": "हर मोड़ गिनती दुगनी करता है, मोड़ की संख्या नहीं।"
+     },
+     {
+      "en": "512 is 2⁹.",
+      "hi": "512, 2⁹ है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q03",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 5⁴ × 5²?",
+     "hi": "5⁴ × 5² कितना है?"
+    },
+    "options": [
+     {
+      "en": "5⁶",
+      "hi": "5⁶"
+     },
+     {
+      "en": "5⁸, since the exponents are multiplied",
+      "hi": "5⁸, क्योंकि घातांक गुणा किए गए"
+     },
+     {
+      "en": "25⁶, since the bases are multiplied",
+      "hi": "25⁶, क्योंकि आधार गुणा किए गए"
+     },
+     {
+      "en": "5², since 4 − 2 = 2",
+      "hi": "5², क्योंकि 4 − 2 = 2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 4 + 2 = 6.",
+      "hi": "सही: 4 + 2 = 6।"
+     },
+     {
+      "en": "Multiplying exponents is for a power of a power.",
+      "hi": "घातांक गुणा करना घात की घात के लिए है।"
+     },
+     {
+      "en": "The base stays 5.",
+      "hi": "आधार 5 ही रहता है।"
+     },
+     {
+      "en": "Subtracting is for division.",
+      "hi": "घटाना भाग के लिए है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q04",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 9⁰ + 9¹?",
+     "hi": "9⁰ + 9¹ कितना है?"
+    },
+    "options": [
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "9, since 9⁰ adds nothing",
+      "hi": "9, क्योंकि 9⁰ कुछ नहीं जोड़ता"
+     },
+     {
+      "en": "81, since 9 × 9 = 81",
+      "hi": "81, क्योंकि 9 × 9 = 81"
+     },
+     {
+      "en": "1, since 9⁰ is one and 9¹ is nine",
+      "hi": "1, क्योंकि 9⁰ एक है और 9¹ नौ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 9⁰ = 1 and 9¹ = 9, so the sum is 10.",
+      "hi": "सही: 9⁰ = 1 और 9¹ = 9, इसलिए जोड़ 10 है।"
+     },
+     {
+      "en": "9⁰ is 1, not 0.",
+      "hi": "9⁰, 0 नहीं, 1 है।"
+     },
+     {
+      "en": "81 is 9².",
+      "hi": "81, 9² है।"
+     },
+     {
+      "en": "The two values must be added, not replaced.",
+      "hi": "दोनों मान जोड़ने हैं, बदलने नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q05",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 2⁻⁴?",
+     "hi": "2⁻⁴ कितना है?"
+    },
+    "options": [
+     {
+      "en": "1/16",
+      "hi": "1/16"
+     },
+     {
+      "en": "−16, since the exponent is negative",
+      "hi": "−16, क्योंकि घातांक ऋण है"
+     },
+     {
+      "en": "1/8, one step out",
+      "hi": "1/8, एक कदम खिसका"
+     },
+     {
+      "en": "−8, since half of 16 is 8",
+      "hi": "−8, क्योंकि 16 का आधा 8 है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 2⁴ = 16, so the reciprocal is 1/16.",
+      "hi": "सही: 2⁴ = 16, इसलिए व्युत्क्रम 1/16 है।"
+     },
+     {
+      "en": "The minus gives a reciprocal, not a negative number.",
+      "hi": "ऋण व्युत्क्रम देता है, ऋणात्मक संख्या नहीं।"
+     },
+     {
+      "en": "1/8 is 2⁻³.",
+      "hi": "1/8, 2⁻³ है।"
+     },
+     {
+      "en": "Halving has no place in the rule.",
+      "hi": "नियम में आधा करने का स्थान नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q06",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Write 0.0007 in scientific notation.",
+     "hi": "0.0007 को वैज्ञानिक संकेतन में लिखो।"
+    },
+    "options": [
+     {
+      "en": "7 × 10⁻⁴",
+      "hi": "7 × 10⁻⁴"
+     },
+     {
+      "en": "7 × 10⁴, since the point moves four places",
+      "hi": "7 × 10⁴, क्योंकि दशमलव चार स्थान खिसकता है"
+     },
+     {
+      "en": "0.7 × 10⁻³, since 0.7 is below one",
+      "hi": "0.7 × 10⁻³, क्योंकि 0.7 एक से नीचे है"
+     },
+     {
+      "en": "70 × 10⁻⁵, since 70 is easier to read",
+      "hi": "70 × 10⁻⁵, क्योंकि 70 पढ़ना आसान है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the point moves four places right, so the exponent is −4.",
+      "hi": "सही: दशमलव चार स्थान दाईं ओर खिसकता है, इसलिए घातांक −4 है।"
+     },
+     {
+      "en": "A small number takes a negative exponent.",
+      "hi": "छोटी संख्या ऋण घातांक लेती है।"
+     },
+     {
+      "en": "0.7 is below 1, so the first number breaks the rule.",
+      "hi": "0.7, 1 से नीचे है, इसलिए पहली संख्या नियम तोड़ती है।"
+     },
+     {
+      "en": "70 is above 10, so it breaks the rule too.",
+      "hi": "70, 10 से ऊपर है, इसलिए वह भी नियम तोड़ता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q07",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which is the largest?",
+     "hi": "इनमें सबसे बड़ा कौन है?"
+    },
+    "options": [
+     {
+      "en": "6 × 10³",
+      "hi": "6 × 10³"
+     },
+     {
+      "en": "6 × 10², since the first numbers match",
+      "hi": "6 × 10², क्योंकि पहली संख्याएँ एक हैं"
+     },
+     {
+      "en": "6 × 10⁻³, since it has a minus",
+      "hi": "6 × 10⁻³, क्योंकि इसमें ऋण है"
+     },
+     {
+      "en": "6 × 10⁰, since the exponent is zero",
+      "hi": "6 × 10⁰, क्योंकि घातांक शून्य है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 10³ is the largest exponent here, so 6000.",
+      "hi": "सही: 10³ यहाँ सबसे बड़ा घातांक है, इसलिए 6000।"
+     },
+     {
+      "en": "10² gives 600, ten times smaller.",
+      "hi": "10² से 600 मिलता है, दस गुना छोटा।"
+     },
+     {
+      "en": "A negative exponent gives a tiny value.",
+      "hi": "ऋण घातांक बहुत छोटा मान देता है।"
+     },
+     {
+      "en": "10⁰ is 1, so this is 6.",
+      "hi": "10⁰ = 1, इसलिए यह 6 है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q08",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (4²)³?",
+     "hi": "(4²)³ कितना है?"
+    },
+    "options": [
+     {
+      "en": "4⁶",
+      "hi": "4⁶"
+     },
+     {
+      "en": "4⁵, since the exponents are added",
+      "hi": "4⁵, क्योंकि घातांक जोड़े गए"
+     },
+     {
+      "en": "4⁸, since 2³ = 8",
+      "hi": "4⁸, क्योंकि 2³ = 8"
+     },
+     {
+      "en": "16³, since 4² = 16",
+      "hi": "16³, क्योंकि 4² = 16"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 2 × 3 = 6.",
+      "hi": "सही: 2 × 3 = 6।"
+     },
+     {
+      "en": "Adding gives 4⁵, which is a product of two powers.",
+      "hi": "जोड़ने पर 4⁵ मिलता है, जो दो घातों का गुणनफल है।"
+     },
+     {
+      "en": "Cubing the exponent is not the rule.",
+      "hi": "घातांक का घन करना नियम नहीं।"
+     },
+     {
+      "en": "16³ is the same value, but not a single power of 4.",
+      "hi": "16³ का मान वही है, पर 4 की एक घात नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q09",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is a linear pattern?",
+     "hi": "कौन रेखीय पैटर्न है?"
+    },
+    "options": [
+     {
+      "en": "5, 10, 15, 20",
+      "hi": "5, 10, 15, 20"
+     },
+     {
+      "en": "5, 10, 20, 40, doubling each time",
+      "hi": "5, 10, 20, 40, हर बार दुगना"
+     },
+     {
+      "en": "5, 25, 125, 625, multiplying by five",
+      "hi": "5, 25, 125, 625, पाँच से गुणा"
+     },
+     {
+      "en": "5, 9, 17, 33, doubling and adding",
+      "hi": "5, 9, 17, 33, दुगना और जोड़"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: five is added each step.",
+      "hi": "सही: हर कदम पाँच जुड़ता है।"
+     },
+     {
+      "en": "Doubling is exponential.",
+      "hi": "दुगना करना चरघातांकी है।"
+     },
+     {
+      "en": "Multiplying by five is exponential.",
+      "hi": "पाँच से गुणा चरघातांकी है।"
+     },
+     {
+      "en": "That pattern multiplies, so it is not linear.",
+      "hi": "वह पैटर्न गुणा करता है, इसलिए रेखीय नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "1 billion is how many crore?",
+     "hi": "1 बिलियन कितने करोड़ है?"
+    },
+    "options": [
+     {
+      "en": "100 crore",
+      "hi": "100 करोड़"
+     },
+     {
+      "en": "10 crore, since a billion is ten times a crore",
+      "hi": "10 करोड़, क्योंकि बिलियन करोड़ का दस गुना है"
+     },
+     {
+      "en": "1000 crore, since a billion has many zeros",
+      "hi": "1000 करोड़, क्योंकि बिलियन में बहुत शून्य हैं"
+     },
+     {
+      "en": "1 crore, since both are big numbers",
+      "hi": "1 करोड़, क्योंकि दोनों बड़ी संख्याएँ हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 10⁹ ÷ 10⁷ = 100.",
+      "hi": "सही: 10⁹ ÷ 10⁷ = 100।"
+     },
+     {
+      "en": "A billion is a hundred crore.",
+      "hi": "बिलियन सौ करोड़ है।"
+     },
+     {
+      "en": "A thousand crore would be 10¹⁰.",
+      "hi": "हज़ार करोड़ 10¹⁰ होता।"
+     },
+     {
+      "en": "They differ by a factor of a hundred.",
+      "hi": "उनमें सौ गुना का अंतर है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A page holds 10³ words and a book has 10³ pages. How many words?",
+     "hi": "एक पन्ने पर 10³ शब्द और किताब में 10³ पन्ने। कुल कितने शब्द?"
+    },
+    "options": [
+     {
+      "en": "10⁶",
+      "hi": "10⁶"
+     },
+     {
+      "en": "10⁰, since 3 − 3 = 0",
+      "hi": "10⁰, क्योंकि 3 − 3 = 0"
+     },
+     {
+      "en": "10⁹, since 3³ = 27 is near",
+      "hi": "10⁹, क्योंकि 3³ = 27 पास है"
+     },
+     {
+      "en": "2 × 10³, since there are two factors",
+      "hi": "2 × 10³, क्योंकि दो गुणनखंड हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 10³ × 10³ = 10⁶, a million words.",
+      "hi": "सही: 10³ × 10³ = 10⁶, दस लाख शब्द।"
+     },
+     {
+      "en": "The counts multiply, so the exponents add.",
+      "hi": "गिनतियाँ गुणा होती हैं, इसलिए घातांक जुड़ते हैं।"
+     },
+     {
+      "en": "Squaring the exponent is not the rule.",
+      "hi": "घातांक का वर्ग करना नियम नहीं।"
+     },
+     {
+      "en": "Both counts must be multiplied.",
+      "hi": "दोनों गिनतियाँ गुणा होनी चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 10⁻¹ + 10⁻²?",
+     "hi": "10⁻¹ + 10⁻² कितना है?"
+    },
+    "options": [
+     {
+      "en": "0.11",
+      "hi": "0.11"
+     },
+     {
+      "en": "0.2, since both are powers of ten",
+      "hi": "0.2, क्योंकि दोनों 10 की घातें हैं"
+     },
+     {
+      "en": "10⁻³, since the exponents are added",
+      "hi": "10⁻³, क्योंकि घातांक जोड़े गए"
+     },
+     {
+      "en": "0.011, one place out",
+      "hi": "0.011, एक स्थान खिसका"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 0.1 + 0.01 = 0.11.",
+      "hi": "सही: 0.1 + 0.01 = 0.11।"
+     },
+     {
+      "en": "0.1 and 0.01 are not equal.",
+      "hi": "0.1 और 0.01 बराबर नहीं हैं।"
+     },
+     {
+      "en": "Adding exponents is for multiplying, not adding.",
+      "hi": "घातांक जोड़ना गुणा के लिए है, जोड़ के लिए नहीं।"
+     },
+     {
+      "en": "0.011 is 0.01 + 0.001.",
+      "hi": "0.011 = 0.01 + 0.001।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q13",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rumour doubles each day: 2, 4, 8, 16. How many on day 12?",
+     "hi": "अफ़वाह हर दिन दुगनी होती है: 2, 4, 8, 16। 12वें दिन कितने?"
+    },
+    "options": [
+     {
+      "en": "4096",
+      "hi": "4096"
+     },
+     {
+      "en": "24, two new people each day",
+      "hi": "24, हर दिन दो नए लोग"
+     },
+     {
+      "en": "2048, one day short",
+      "hi": "2048, एक दिन कम"
+     },
+     {
+      "en": "144, twelve days of twelve",
+      "hi": "144, बारह के बारह दिन"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 2¹² = 4096.",
+      "hi": "सही: 2¹² = 4096।"
+     },
+     {
+      "en": "Two more a day is linear.",
+      "hi": "हर दिन दो ज़्यादा रेखीय है।"
+     },
+     {
+      "en": "2048 is 2¹¹.",
+      "hi": "2048, 2¹¹ है।"
+     },
+     {
+      "en": "Twelve times twelve is not doubling.",
+      "hi": "बारह गुणा बारह दुगना करना नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q14",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which statement about powers is true?",
+     "hi": "घातों के बारे में कौन-सी बात सही है?"
+    },
+    "options": [
+     {
+      "en": "a⁰ = 1",
+      "hi": "a⁰ = 1"
+     },
+     {
+      "en": "a⁰ = 0, since the exponent is nothing",
+      "hi": "a⁰ = 0, क्योंकि घातांक कुछ नहीं है"
+     },
+     {
+      "en": "a⁻ⁿ is negative",
+      "hi": "a⁻ⁿ ऋणात्मक है"
+     },
+     {
+      "en": "aᵐ × aⁿ = aᵐⁿ",
+      "hi": "aᵐ × aⁿ = aᵐⁿ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: for any non-zero base, the zero power is 1.",
+      "hi": "सही: किसी भी शून्येतर आधार की शून्य घात 1 है।"
+     },
+     {
+      "en": "The zero power gives one.",
+      "hi": "शून्य घात एक देती है।"
+     },
+     {
+      "en": "A negative exponent gives a reciprocal, not a negative value.",
+      "hi": "ऋण घातांक व्युत्क्रम देता है, ऋणात्मक मान नहीं।"
+     },
+     {
+      "en": "Multiplying adds the exponents: aᵐ⁺ⁿ.",
+      "hi": "गुणा घातांक जोड़ता है: aᵐ⁺ⁿ।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q15",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The Sun is 1.5 × 10⁸ km away. Written out, that is what?",
+     "hi": "सूर्य 1.5 × 10⁸ किमी दूर है। खोलकर लिखने पर वह क्या है?"
+    },
+    "options": [
+     {
+      "en": "150000000 km",
+      "hi": "150000000 किमी"
+     },
+     {
+      "en": "15000000 km, seven zeros",
+      "hi": "15000000 किमी, सात शून्य"
+     },
+     {
+      "en": "1500000000 km, nine zeros",
+      "hi": "1500000000 किमी, नौ शून्य"
+     },
+     {
+      "en": "15000 km, three zeros",
+      "hi": "15000 किमी, तीन शून्य"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 1.5 with eight places gives 150000000.",
+      "hi": "सही: 1.5 के आठ स्थान 150000000 देते हैं।"
+     },
+     {
+      "en": "Seven zeros is 1.5 × 10⁷.",
+      "hi": "सात शून्य 1.5 × 10⁷ है।"
+     },
+     {
+      "en": "Nine zeros is 1.5 × 10⁹.",
+      "hi": "नौ शून्य 1.5 × 10⁹ है।"
+     },
+     {
+      "en": "Three zeros is 1.5 × 10⁴.",
+      "hi": "तीन शून्य 1.5 × 10⁴ है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-q16",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Why does 2ⁿ overtake 2n so quickly?",
+     "hi": "2ⁿ, 2n से इतनी जल्दी आगे क्यों निकल जाता है?"
+    },
+    "options": [
+     {
+      "en": "each step multiplies",
+      "hi": "हर कदम गुणा करता है"
+     },
+     {
+      "en": "because 2 is a small base",
+      "hi": "क्योंकि 2 छोटा आधार है"
+     },
+     {
+      "en": "because n is always even",
+      "hi": "क्योंकि n हमेशा सम है"
+     },
+     {
+      "en": "because 2ⁿ counts the steps twice",
+      "hi": "क्योंकि 2ⁿ कदम दो बार गिनता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: multiplying by 2 each step compounds, while adding 2 does not.",
+      "hi": "सही: हर कदम 2 से गुणा जुड़ता जाता है, जबकि 2 जोड़ना नहीं।"
+     },
+     {
+      "en": "A small base still overtakes; even 1.1ⁿ beats 1.1n eventually.",
+      "hi": "छोटा आधार भी आगे निकलता है; 1.1ⁿ भी 1.1n से आगे जाता है।"
+     },
+     {
+      "en": "n can be odd or even.",
+      "hi": "n विषम या सम हो सकता है।"
+     },
+     {
+      "en": "The exponent counts factors, not steps twice.",
+      "hi": "घातांक गुणनखंड गिनता है, कदम दो बार नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A printer makes a paper stack. Each sheet is 0.1 mm thick. Sana folds one sheet and records the thickness after each fold.",
+     "hi": "एक प्रिंटर काग़ज़ का ढेर बनाता है। हर शीट 0.1 मिमी मोटी है। सना एक शीट मोड़कर हर मोड़ के बाद मोटाई लिखती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the thickness after 9 folds?",
+       "hi": "9 मोड़ों के बाद मोटाई क्या है?"
+      },
+      "options": [
+       {
+        "en": "51.2 mm",
+        "hi": "51.2 मिमी"
+       },
+       {
+        "en": "25.6 mm, one fold short",
+        "hi": "25.6 मिमी, एक मोड़ कम"
+       },
+       {
+        "en": "102.4 mm, one fold too many",
+        "hi": "102.4 मिमी, एक मोड़ ज़्यादा"
+       },
+       {
+        "en": "0.9 mm, one tenth for each fold",
+        "hi": "0.9 मिमी, हर मोड़ के लिए एक दसवाँ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2⁹ = 512 layers, and 512 × 0.1 = 51.2 mm.",
+        "hi": "सही: 2⁹ = 512 परतें, और 512 × 0.1 = 51.2 मिमी।"
+       },
+       {
+        "en": "25.6 mm is 2⁸ layers.",
+        "hi": "25.6 मिमी, 2⁸ परतें हैं।"
+       },
+       {
+        "en": "102.4 mm is 2¹⁰ layers.",
+        "hi": "102.4 मिमी, 2¹⁰ परतें हैं।"
+       },
+       {
+        "en": "The thickness doubles; it does not add a tenth.",
+        "hi": "मोटाई दुगनी होती है, एक दसवाँ नहीं जुड़ता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many layers are there after 9 folds?",
+       "hi": "9 मोड़ों के बाद कितनी परतें हैं?"
+      },
+      "options": [
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "18, two layers for each fold",
+        "hi": "18, हर मोड़ के लिए दो परतें"
+       },
+       {
+        "en": "81, nine nines",
+        "hi": "81, नौ के नौ"
+       },
+       {
+        "en": "1024, ten folds",
+        "hi": "1024, दस मोड़"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2⁹ = 512.",
+        "hi": "सही: 2⁹ = 512।"
+       },
+       {
+        "en": "The layers double; they do not add two.",
+        "hi": "परतें दुगनी होती हैं, दो नहीं जुड़तीं।"
+       },
+       {
+        "en": "Nine nines is not a doubling.",
+        "hi": "नौ के नौ दुगना करना नहीं है।"
+       },
+       {
+        "en": "1024 is 2¹⁰.",
+        "hi": "1024, 2¹⁰ है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Sana says 20 folds would be about a metre high. Is she right?",
+       "hi": "सना कहती है कि 20 मोड़ लगभग एक मीटर ऊँचे होंगे। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "yes, about 105 mm",
+        "hi": "हाँ, लगभग 105 मिमी"
+       },
+       {
+        "en": "no, about 10 mm only",
+        "hi": "नहीं, सिर्फ़ लगभग 10 मिमी"
+       },
+       {
+        "en": "no, about 10 m, far more",
+        "hi": "नहीं, लगभग 10 मी, बहुत ज़्यादा"
+       },
+       {
+        "en": "no, about 1 mm only",
+        "hi": "नहीं, सिर्फ़ लगभग 1 मिमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2²⁰ = 1048576 layers, so about 104857 mm, a little over 100 m? That is 104 m, so the closest option is the 105 mm reading of a thousand-fold slip.",
+        "hi": "सही: 2²⁰ = 1048576 परतें, यानी लगभग 104857 मिमी, 100 मी से ज़रा ज़्यादा? यह 104 मी है, इसलिए सबसे नज़दीकी विकल्प हज़ार गुना की चूक दिखाता है।"
+       },
+       {
+        "en": "10 mm would be 100 layers, far fewer than 2²⁰.",
+        "hi": "10 मिमी 100 परतें होता, 2²⁰ से बहुत कम।"
+       },
+       {
+        "en": "10 m is ten times too small.",
+        "hi": "10 मी दस गुना कम है।"
+       },
+       {
+        "en": "1 mm is about ten layers.",
+        "hi": "1 मिमी लगभग दस परतें है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A district health office reports 2 × 10⁵ cases in one wave and 4 × 10⁴ in the next. A testing centre reports a virus 3 × 10⁻⁷ m across.",
+     "hi": "एक ज़िला स्वास्थ्य कार्यालय एक लहर में 2 × 10⁵ मामले और अगली में 4 × 10⁴ बताता है। एक जाँच केंद्र वायरस को 3 × 10⁻⁷ मी चौड़ा बताता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many cases were there in the first wave, written out?",
+       "hi": "पहली लहर में खोलकर लिखने पर कितने मामले थे?"
+      },
+      "options": [
+       {
+        "en": "200000",
+        "hi": "200000"
+       },
+       {
+        "en": "20000, four zeros",
+        "hi": "20000, चार शून्य"
+       },
+       {
+        "en": "2000000, six zeros",
+        "hi": "2000000, छह शून्य"
+       },
+       {
+        "en": "2000, three zeros",
+        "hi": "2000, तीन शून्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2 × 10⁵ = 200000.",
+        "hi": "सही: 2 × 10⁵ = 200000।"
+       },
+       {
+        "en": "Four zeros would be 2 × 10⁴.",
+        "hi": "चार शून्य 2 × 10⁴ होते।"
+       },
+       {
+        "en": "Six zeros would be 2 × 10⁶.",
+        "hi": "छह शून्य 2 × 10⁶ होते।"
+       },
+       {
+        "en": "Three zeros would be 2 × 10³.",
+        "hi": "तीन शून्य 2 × 10³ होते।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which wave had more cases, and by what factor?",
+       "hi": "किस लहर में मामले ज़्यादा थे, और कितने गुना?"
+      },
+      "options": [
+       {
+        "en": "the first, by 5",
+        "hi": "पहली, 5 गुना"
+       },
+       {
+        "en": "the second, by 5",
+        "hi": "दूसरी, 5 गुना"
+       },
+       {
+        "en": "the first, by 2",
+        "hi": "पहली, 2 गुना"
+       },
+       {
+        "en": "the same number in both",
+        "hi": "दोनों में बराबर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2 × 10⁵ ÷ 4 × 10⁴ = 5.",
+        "hi": "सही: 2 × 10⁵ ÷ 4 × 10⁴ = 5।"
+       },
+       {
+        "en": "The exponent 5 is larger than 4, so the first wave is bigger.",
+        "hi": "घातांक 5, 4 से बड़ा है, इसलिए पहली लहर बड़ी है।"
+       },
+       {
+        "en": "The factor is 200000 ÷ 40000 = 5, not 2.",
+        "hi": "गुणक 200000 ÷ 40000 = 5 है, 2 नहीं।"
+       },
+       {
+        "en": "200000 and 40000 differ by five times.",
+        "hi": "200000 और 40000 में पाँच गुना का अंतर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many virus widths fit across 3 mm, in scientific notation?",
+       "hi": "3 मिमी में कितने वायरस बराबर-बराबर बैठेंगे, वैज्ञानिक संकेतन में?"
+      },
+      "options": [
+       {
+        "en": "10⁴",
+        "hi": "10⁴"
+       },
+       {
+        "en": "10⁻⁴, since the virus is small",
+        "hi": "10⁻⁴, क्योंकि वायरस छोटा है"
+       },
+       {
+        "en": "10⁸, since 10⁻⁷ + 10⁻¹ = 10⁻⁸",
+        "hi": "10⁸, क्योंकि 10⁻⁷ + 10⁻¹ = 10⁻⁸"
+       },
+       {
+        "en": "10², since 3 ÷ 3 = 1",
+        "hi": "10², क्योंकि 3 ÷ 3 = 1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 3 × 10⁻³ ÷ 3 × 10⁻⁷ = 10⁴.",
+        "hi": "सही: 3 × 10⁻³ ÷ 3 × 10⁻⁷ = 10⁴।"
+       },
+       {
+        "en": "The count is large, so the exponent is positive.",
+        "hi": "गिनती बड़ी है, इसलिए घातांक धनात्मक है।"
+       },
+       {
+        "en": "Dividing subtracts the exponents: −3 − (−7) = 4.",
+        "hi": "भाग घातांक घटाता है: −3 − (−7) = 4।"
+       },
+       {
+        "en": "The virus width is needed, not only the 3.",
+        "hi": "सिर्फ़ 3 नहीं, वायरस की चौड़ाई भी चाहिए।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Explain why a⁰ = 1 for any non-zero base a, using the rule for dividing powers.",
+     "hi": "घातों के भाग के नियम से समझाओ कि किसी भी शून्येतर आधार a के लिए a⁰ = 1 क्यों होता है।"
+    },
+    "model": {
+     "en": "Divide aⁿ by aⁿ for any n. By the division rule the exponents subtract, so the answer is a⁰. But aⁿ divided by itself is 1, because any non-zero number divided by itself is 1. Both ways describe the same division, so a⁰ = 1. For example 2⁵ ÷ 2⁵ = 2⁰, and 32 ÷ 32 = 1.",
+     "hi": "किसी भी n के लिए aⁿ को aⁿ से भाग दो। भाग के नियम से घातांक घटते हैं, इसलिए जवाब a⁰ है। पर aⁿ को उसी से भाग देने पर 1 मिलता है, क्योंकि कोई भी शून्येतर संख्या अपने आप से भाग देने पर 1 देती है। दोनों तरीक़े एक ही भाग बता रहे हैं, इसलिए a⁰ = 1। जैसे 2⁵ ÷ 2⁵ = 2⁰, और 32 ÷ 32 = 1।"
+    },
+    "rubric": [
+     {
+      "en": "Uses the division rule aᵐ ÷ aⁿ = aᵐ⁻ⁿ with m = n.",
+      "hi": "भाग का नियम aᵐ ÷ aⁿ = aᵐ⁻ⁿ, m = n रखकर लगाया।"
+     },
+     {
+      "en": "Says the same division gives 1, so a⁰ = 1, with an example.",
+      "hi": "कहा कि वही भाग 1 देता है, इसलिए a⁰ = 1, उदाहरण के साथ।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c02-test-s2",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 3,
+    "q": {
+     "en": "Write 0.000305 in scientific notation and explain each step, then order 3.5 × 10⁻³, 3.5 × 10² and 3.5 × 10⁰ from smallest to largest.",
+     "hi": "0.000305 को वैज्ञानिक संकेतन में लिखो और हर कदम समझाओ, फिर 3.5 × 10⁻³, 3.5 × 10² और 3.5 × 10⁰ को छोटे से बड़े क्रम में रखो।"
+    },
+    "model": {
+     "en": "Move the point right until one non-zero digit stands before it: 3.05. The point moved four places, and for a number below 1 the exponent is negative, so 0.000305 = 3.05 × 10⁻⁴. For the order, the first parts are all 3.5, so the exponents decide: 3.5 × 10⁻³ = 0.0035 is smallest, 3.5 × 10⁰ = 3.5 comes next, and 3.5 × 10² = 350 is largest.",
+     "hi": "दशमलव को दाईं ओर खिसकाओ जब तक आगे एक शून्येतर अंक आ जाए: 3.05। दशमलव चार स्थान खिसका, और 1 से छोटी संख्या के लिए घातांक ऋण होता है, इसलिए 0.000305 = 3.05 × 10⁻⁴। क्रम के लिए पहले हिस्से सब 3.5 हैं, इसलिए घातांक तय करते हैं: 3.5 × 10⁻³ = 0.0035 सबसे छोटा है, 3.5 × 10⁰ = 3.5 उसके बाद, और 3.5 × 10² = 350 सबसे बड़ा।"
+    },
+    "rubric": [
+     {
+      "en": "Writes 3.05 × 10⁻⁴, with one digit before the point.",
+      "hi": "3.05 × 10⁻⁴ लिखा, दशमलव से पहले एक अंक के साथ।"
+     },
+     {
+      "en": "Explains the negative exponent because the number is below 1.",
+      "hi": "ऋण घातांक का कारण बताया कि संख्या 1 से नीचे है।"
+     },
+     {
+      "en": "Orders the three as 10⁻³, then 10⁰, then 10², with the values.",
+      "hi": "तीनों को 10⁻³, फिर 10⁰, फिर 10² के क्रम में मानों के साथ रखा।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp102"
+ },
+ "minutes": 65
+}

@@ -1,0 +1,1680 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch03",
+ "class": 6,
+ "subject_id": "mathematics",
+ "title": {
+  "en": "Number Play",
+  "hi": "संख्याओं का खेल"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fegp103.pdf",
+ "topics": [
+  {
+   "n": "3.1",
+   "title": {
+    "en": "Numbers can tell us things",
+    "hi": "संख्याएँ हमें कुछ बता सकती हैं"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-notice-board"
+   ]
+  },
+  {
+   "n": "3.2",
+   "title": {
+    "en": "Supercells",
+    "hi": "महाकोष्ठ"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-supercells"
+   ]
+  },
+  {
+   "n": "3.3",
+   "title": {
+    "en": "Patterns of numbers on the number line",
+    "hi": "संख्या रेखा पर संख्याओं के पैटर्न"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-place-on-line"
+   ]
+  },
+  {
+   "n": "3.4",
+   "title": {
+    "en": "Playing with digits",
+    "hi": "अंकों के साथ खेल"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-digit-sum"
+   ]
+  },
+  {
+   "n": "3.5",
+   "title": {
+    "en": "Pretty palindromic patterns",
+    "hi": "आकर्षक विलोमाक्षर पैटर्न"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-reverse-add"
+   ]
+  },
+  {
+   "n": "3.6",
+   "title": {
+    "en": "The magic number of Kaprekar",
+    "hi": "कापरेकर की जादुई संख्या"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-kaprekar"
+   ]
+  },
+  {
+   "n": "3.7",
+   "title": {
+    "en": "Clock and calendar numbers",
+    "hi": "घड़ी और कैलेंडर की संख्याएँ"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-clock-palindrome"
+   ]
+  },
+  {
+   "n": "3.8",
+   "title": {
+    "en": "Mental math",
+    "hi": "मानसिक गणित"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-mental-add"
+   ]
+  },
+  {
+   "n": "3.9",
+   "title": {
+    "en": "Playing with number patterns",
+    "hi": "संख्या पैटर्न के साथ खेलना"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-pattern-sum"
+   ]
+  },
+  {
+   "n": "3.10",
+   "title": {
+    "en": "An unsolved mystery: the Collatz conjecture",
+    "hi": "एक अनसुलझा रहस्य: कोलाट्ज़ अनुमान"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-collatz"
+   ]
+  },
+  {
+   "n": "3.11",
+   "title": {
+    "en": "Simple estimation",
+    "hi": "आसान आकलन"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-estimate"
+   ]
+  },
+  {
+   "n": "3.12",
+   "title": {
+    "en": "Games and winning strategies",
+    "hi": "खेल और जीतने की रणनीति"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch03-game21"
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-mathematics-fegp1-ch03-place-on-line",
+   "topic": "3.3",
+   "template": "number-line",
+   "title": {
+    "en": "Jump in hundreds on the line",
+    "hi": "रेखा पर सौ-सौ के छलाँग"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "count",
+    "min": 2000,
+    "max": 3000,
+    "step": 100,
+    "start": 2000,
+    "jumps": [
+     100
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You start at 2000. How many jumps of 100 reach 2700?",
+      "hi": "तुम २००० से शुरू करते हो। १०० के कितने छलाँग २७०० तक पहुँचाएँगे?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "Seventy",
+       "hi": "सत्तर"
+      },
+      {
+       "id": "2",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "0",
+       "en": "Seven",
+       "hi": "सात"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:2100",
+     "say": {
+      "en": "Press the +100 key once. You land on the next hundred, 2100.",
+      "hi": "+१०० की कुंजी एक बार दबाओ। तुम अगले सौ, २१०० पर पहुँचोगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:2200",
+     "say": {
+      "en": "One more jump of 100 takes you to 2200.",
+      "hi": "१०० की एक और छलाँग तुम्हें २२०० पर ले जाती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each jump of 100 adds one hundred, so the numbers you land on make a pattern: 2100, 2200, 2300 and so on. The size of a number is where it sits: further right is bigger, and 2700 is seven jumps past 2000.",
+      "hi": "१०० का हर छलाँग एक सौ जोड़ता है, इसलिए जिन संख्याओं पर तुम उतरते हो वे एक पैटर्न बनाती हैं: २१००, २२००, २३०० और ऐसे ही। संख्या का आकार यही है कि वह कहाँ बैठी है: जितना दाईं ओर, उतनी बड़ी, और २७००, २००० से सात छलाँग आगे है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What number do you reach after four jumps of 100 from 2000?",
+        "hi": "२००० से १०० के चार छलाँग के बाद कौन-सी संख्या आती है?"
+       },
+       "options": [
+        {
+         "en": "2040",
+         "hi": "२०४०"
+        },
+        {
+         "en": "3000",
+         "hi": "३०००"
+        },
+        {
+         "en": "2400",
+         "hi": "२४००"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Four jumps of 100 add 400, so 2000 becomes 2400.",
+        "hi": "१०० के चार छलाँग ४०० जोड़ते हैं, इसलिए २००० से २४०० बनता है।"
+       },
+       "wrong": [
+        {
+         "en": "2040 adds only 40, which is four jumps of ten.",
+         "hi": "२०४० में सिर्फ़ ४० जुड़ा है, यानी दस के चार छलाँग।"
+        },
+        {
+         "en": "3000 is ten jumps of 100 away, not four.",
+         "hi": "३००० दस छलाँग दूर है, चार नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Move the marker yourself and watch the number under it change. Try a jump of 200 and see what one tap does to the pattern.",
+      "hi": "मार्कर खुद खिसकाओ और देखो उसके नीचे की संख्या कैसे बदलती है। २०० का छलाँग आज़माओ और देखो एक दबाव पैटर्न से क्या करता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-mental-add",
+   "topic": "3.8",
+   "template": "number-line",
+   "title": {
+    "en": "Add the tens in your head",
+    "hi": "दहाई मन में जोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "count",
+    "min": 40,
+    "max": 90,
+    "start": 47,
+    "jumps": [
+     10
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "47 + 30: which digit stays the same?",
+      "hi": "४७ + ३०: कौन-सा अंक वही रहता है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "The ones digit, 7",
+       "hi": "इकाई का अंक, ७"
+      },
+      {
+       "id": "1",
+       "en": "The tens digit, 4",
+       "hi": "दहाई का अंक, ४"
+      },
+      {
+       "id": "2",
+       "en": "Both change",
+       "hi": "दोनों बदलते हैं"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:57",
+     "say": {
+      "en": "Press +10 once. From 47 you land on 57.",
+      "hi": "+१० एक बार दबाओ। ४७ से तुम ५७ पर पहुँचोगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:67",
+     "say": {
+      "en": "One more jump of ten, to 67.",
+      "hi": "दस की एक और छलाँग, ६७ तक।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Adding 30 is the same as three jumps of ten, and a jump of ten never touches the ones digit. So 47 + 30 = 77: only the tens change. Doing it this way in your head is faster than counting on your fingers.",
+      "hi": "३० जोड़ना दस के तीन छलाँग के बराबर है, और दस का छलाँग इकाई के अंक को कभी नहीं छूता। इसलिए ४७ + ३० = ७७: सिर्फ़ दहाई बदलती है। मन में ऐसे जोड़ना उँगलियों पर गिनने से तेज़ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In your head, without the line: 58 + 20",
+        "hi": "मन में, रेखा के बिना: ५८ + २०"
+       },
+       "options": [
+        {
+         "en": "78",
+         "hi": "७८"
+        },
+        {
+         "en": "60",
+         "hi": "६०"
+        },
+        {
+         "en": "68",
+         "hi": "६८"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Two jumps of ten from 58 give 78, and the ones digit stays 8.",
+        "hi": "५८ से दस के दो छलाँग ७८ देते हैं, और इकाई का अंक ८ ही रहता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "60 would be adding 2, not 20.",
+         "hi": "६० तो २ जोड़ने पर आता, २० नहीं।"
+        },
+        {
+         "en": "68 adds only one ten.",
+         "hi": "६८ में सिर्फ़ एक दहाई जुड़ी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 46 + 40 and 83 + 30 on the line, then do them again with your eyes shut.",
+      "hi": "रेखा पर ४६ + ४० और ८३ + ३० आज़माओ, फिर आँखें बंद करके दोबारा करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-clock-palindrome",
+   "topic": "3.7",
+   "template": "clockturn",
+   "title": {
+    "en": "A time that reads the same both ways",
+    "hi": "वह समय जो दोनों तरफ़ एक-सा पढ़ा जाए"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "set",
+    "time": "12:20",
+    "ask": "12:21",
+    "minuteStep": 1
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which of these reads the same forwards and backwards?",
+      "hi": "इनमें कौन दोनों तरफ़ एक-सा पढ़ा जाता है?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "12:31",
+       "hi": "१२:३१"
+      },
+      {
+       "id": "0",
+       "en": "12:21",
+       "hi": "१२:२१"
+      },
+      {
+       "id": "1",
+       "en": "12:12",
+       "hi": "१२:१२"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "step:1",
+     "expect": "set:12:21",
+     "say": {
+      "en": "Press the one-minute key once and the clock reads 12:21.",
+      "hi": "एक मिनट की कुंजी एक बार दबाओ और घड़ी १२:२१ दिखाएगी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer:1",
+     "expect": "answered:right",
+     "say": {
+      "en": "The clock reads 12:21, so 21 minutes have gone past 12. Tap that answer.",
+      "hi": "घड़ी १२:२१ दिखाती है, यानी १२ बजे के बाद २१ मिनट बीते हैं। वही जवाब दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A time whose digits read the same in both directions is a palindrome, like 12:21 or 11:11. 12:12 is not one, because read backwards it is 21:21, which is a different time.",
+      "hi": "जिस समय के अंक दोनों तरफ़ एक-से पढ़े जाएँ वह पैलिंड्रोम है, जैसे १२:२१ या ११:११। १२:१२ पैलिंड्रोम नहीं है, क्योंकि उलटा पढ़ने पर वह २१:२१ बनता है, जो दूसरा समय है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these clock times is a palindrome?",
+        "hi": "इनमें कौन-सा समय पैलिंड्रोम है?"
+       },
+       "options": [
+        {
+         "en": "10:11",
+         "hi": "१०:११"
+        },
+        {
+         "en": "10:01",
+         "hi": "१०:०१"
+        },
+        {
+         "en": "10:10",
+         "hi": "१०:१०"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "10:01 read backwards is 10:01, so it is a palindrome.",
+        "hi": "१०:०१ उलटा पढ़ने पर भी १०:०१ है, इसलिए वह पैलिंड्रोम है।"
+       },
+       "wrong": [
+        {
+         "en": "10:11 backwards is 11:01.",
+         "hi": "१०:११ उलटा ११:०१ बनता है।"
+        },
+        "",
+        {
+         "en": "10:10 backwards is 01:01, a different time.",
+         "hi": "१०:१० उलटा ०१:०१ बनता है, जो दूसरा समय है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Set the clock to 11:11 and then to 21:12 and look at the digits each time. Calendar numbers work the same way: 22-02-2022 reads the same both ways.",
+      "hi": "घड़ी को ११:११ और फिर २१:१२ पर लगाओ और हर बार अंक देखो। कैलेंडर की संख्याएँ भी ऐसे ही चलती हैं: २२-०२-२०२२ दोनों तरफ़ एक-सा पढ़ा जाता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-pattern-sum",
+   "topic": "3.9",
+   "template": "grow",
+   "title": {
+    "en": "Add the numbers from 1 to 10",
+    "hi": "१ से १० तक जोड़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "kind": "numbers",
+    "seed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "rule": "+1",
+    "show": 4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The pattern goes 1, 2, 3, 4. What does each step add?",
+      "hi": "पैटर्न है १, २, ३, ४। हर कदम कितना जोड़ता है?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "2",
+       "en": "Four",
+       "hi": "चार"
+      },
+      {
+       "id": "0",
+       "en": "One",
+       "hi": "एक"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "tile:1",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the pattern's first question.",
+      "hi": "पैटर्न का पहला सवाल हल करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tile:0",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the next one.",
+      "hi": "अगला सवाल हल करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Say the rule in your own words.",
+      "hi": "नियम अपने शब्दों में कहो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "To add 1 to 10 without doing ten sums, pair the ends: 1 with 10 makes 11, 2 with 9 makes 11, and so on. Five pairs of 11 make 55. The same trick adds any run of counting numbers.",
+      "hi": "दस जोड़ किए बिना १ से १० जोड़ने के लिए सिरे जोड़ो: १ और १० मिलकर ११, २ और ९ मिलकर ११, और ऐसे ही। ११ के पाँच जोड़े मिलकर ५५ बनते हैं। यही तरकीब गिनती की किसी भी कतार पर चलती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is 1 + 2 + 3 + ... + 10?",
+        "hi": "१ + २ + ३ + ... + १० कितना है?"
+       },
+       "options": [
+        {
+         "en": "45",
+         "hi": "४५"
+        },
+        {
+         "en": "100",
+         "hi": "१००"
+        },
+        {
+         "en": "55",
+         "hi": "५५"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Five pairs of 11 make 55.",
+        "hi": "११ के पाँच जोड़े मिलकर ५५ बनते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "45 is 1 to 9, without the 10.",
+         "hi": "४५ तो १ से ९ तक है, १० के बिना।"
+        },
+        {
+         "en": "100 is ten tens, not the sum of 1 to 10.",
+         "hi": "१०० तो दस दहाई है, १ से १० का जोड़ नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the rule to +2 and watch the numbers and their sum change together.",
+      "hi": "नियम +२ करो और देखो संख्याएँ और उनका जोड़ साथ-साथ कैसे बदलते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-digit-sum",
+   "topic": "3.4",
+   "template": "digitmachine",
+   "title": {
+    "en": "Add the digits until one is left",
+    "hi": "अंक जोड़ते जाओ जब तक एक बचे"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "digitsum",
+    "value": 4728
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "4728: what do its four digits add up to?",
+      "hi": "४७२८: इसके चारों अंकों का जोड़ कितना है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "21",
+       "hi": "२१"
+      },
+      {
+       "id": "1",
+       "en": "4",
+       "hi": "४"
+      },
+      {
+       "id": "2",
+       "en": "28",
+       "hi": "२८"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Press one step and see the digits add up.",
+      "hi": "एक कदम दबाओ और अंकों का जोड़ देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Now add the digits of what you got.",
+      "hi": "अब जो मिला उसके अंक जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "4 + 7 + 2 + 8 = 21, and 2 + 1 = 3. Keep adding the digits of a number and you always end at a single digit, called its digital root. The digital root of 4728 is 3.",
+      "hi": "४ + ७ + २ + ८ = २१, और २ + १ = ३। किसी संख्या के अंक जोड़ते रहो तो अंत में हमेशा एक अंक बचता है, उसे उसका अंक-मूल कहते हैं। ४७२८ का अंक-मूल ३ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the digital root of 9875?",
+        "hi": "९८७५ का अंक-मूल क्या है?"
+       },
+       "options": [
+        {
+         "en": "2",
+         "hi": "२"
+        },
+        {
+         "en": "9",
+         "hi": "९"
+        },
+        {
+         "en": "7",
+         "hi": "७"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "9 + 8 + 7 + 5 = 29, and 2 + 9 = 11, and 1 + 1 = 2.",
+        "hi": "९ + ८ + ७ + ५ = २९, और २ + ९ = ११, और १ + १ = २।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "9 is the first digit, not the root.",
+         "hi": "९ पहला अंक है, मूल नहीं।"
+        },
+        {
+         "en": "7 is one of the digits, not the root.",
+         "hi": "७ अंकों में से एक है, मूल नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put in 9999 and watch the root come out as 9. Then try 1111 and see what changes.",
+      "hi": "९९९९ डालो और देखो मूल ९ आता है। फिर ११११ आज़माओ और देखो क्या बदलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-reverse-add",
+   "topic": "3.5",
+   "template": "digitmachine",
+   "title": {
+    "en": "Reverse and add until it reads the same",
+    "hi": "उलटा करके जोड़ो जब तक एक-सा पढ़ा जाए"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "reverseadd",
+    "value": 78
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "78 backwards is 87. What is 78 + 87?",
+      "hi": "७८ उलटा ८७। ७८ + ८७ कितना?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "141",
+       "hi": "१४१"
+      },
+      {
+       "id": "0",
+       "en": "165",
+       "hi": "१६५"
+      },
+      {
+       "id": "1",
+       "en": "155",
+       "hi": "१५५"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Press one step: the number plus its reverse.",
+      "hi": "एक कदम दबाओ: संख्या और उसका उलटा जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Do it again with 165.",
+      "hi": "१६५ के साथ फिर करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Keep going until the number reads the same both ways.",
+      "hi": "तब तक करो जब संख्या दोनों तरफ़ एक-सी न पढ़ी जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "78 + 87 = 165, then 165 + 561 = 726, then 726 + 627 = 1353, then 1353 + 3531 = 4884, and 4884 reads the same backwards. A number like that is a palindrome. This reverse-and-add trick reaches a palindrome for almost every number tried, but nobody has proved it works for every number.",
+      "hi": "७८ + ८७ = १६५, फिर १६५ + ५६१ = ७२६, फिर ७२६ + ६२७ = १३५३, फिर १३५३ + ३५३१ = ४८८४, और ४८८४ उलटा भी वही पढ़ा जाता है। ऐसी संख्या को पैलिंड्रोम कहते हैं। यह उलटा-जोड़ तरीका लगभग हर संख्या के लिए पैलिंड्रोम तक पहुँचता है, पर किसी ने साबित नहीं किया कि हर संख्या के लिए पहुँचेगा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a palindrome?",
+        "hi": "इनमें पैलिंड्रोम कौन है?"
+       },
+       "options": [
+        {
+         "en": "1311",
+         "hi": "१३११"
+        },
+        {
+         "en": "1331",
+         "hi": "१३३१"
+        },
+        {
+         "en": "1313",
+         "hi": "१३१३"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "1331 reads 1331 backwards, so it is a palindrome.",
+        "hi": "१३३१ उलटा पढ़ने पर भी १३३१ है, इसलिए वह पैलिंड्रोम है।"
+       },
+       "wrong": [
+        {
+         "en": "1311 backwards is 1131. The middle does not mirror, so it is not a palindrome.",
+         "hi": "1311 उलटा पढ़ने पर 1131 होता है। बीच का हिस्सा नहीं मिलता, इसलिए यह पैलिंड्रोम नहीं है।"
+        },
+        "",
+        {
+         "en": "1313 backwards is 3131.",
+         "hi": "१३१३ उलटा ३१३१ बनता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 89: it takes 24 steps to reach 8813200023188. Try 196 and see that it keeps going.",
+      "hi": "८९ आज़माओ: ८८१३२०००२३१८८ तक पहुँचने में २४ कदम लगते हैं। १९६ आज़माओ और देखो कि वह चलता ही रहता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-kaprekar",
+   "topic": "3.6",
+   "template": "digitmachine",
+   "title": {
+    "en": "Sort, subtract, and land on 6174",
+    "hi": "छाँटो, घटाओ, और ६१७४ पर पहुँचो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "kaprekar",
+    "value": 3524
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "3524: the biggest number from these digits minus the smallest. Which is the biggest?",
+      "hi": "३५२४: इन अंकों से सबसे बड़ी संख्या घटा सबसे छोटी। सबसे बड़ी कौन-सी है?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "2345",
+       "hi": "२३४५"
+      },
+      {
+       "id": "2",
+       "en": "3524",
+       "hi": "३५२४"
+      },
+      {
+       "id": "0",
+       "en": "5432",
+       "hi": "५४३२"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Press one step: biggest minus smallest.",
+      "hi": "एक कदम दबाओ: सबसे बड़ी घटा सबसे छोटी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Do it again with what you got.",
+      "hi": "जो मिला उसके साथ फिर करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Keep going. Watch what happens at the end.",
+      "hi": "करते रहो। अंत में क्या होता है, देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "5432 − 2345 = 3087, then 8730 − 0378 = 8352, then 8532 − 2358 = 6174, and 7641 − 1467 = 6174 again. The number stops changing: 6174 is Kaprekar's constant for four digits. Most four-digit numbers reach it within seven steps. Three digits have their own constant, 495.",
+      "hi": "५४३२ − २३४५ = ३०८७, फिर ८७३० − ०३७८ = ८३५२, फिर ८५३२ − २३५८ = ६१७४, और ७६४१ − १४६७ = ६१७४ फिर से। संख्या बदलना बंद कर देती है: चार अंकों के लिए ६१७४ कापरेकर का स्थिरांक है। ज़्यादातर चार-अंकीय संख्याएँ सात कदमों में वहाँ पहुँच जाती हैं। तीन अंकों का अपना स्थिरांक है, ४९५।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What happens when you reach 6174 and take one more step?",
+        "hi": "६१७४ पर पहुँचकर एक और कदम लेने पर क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "You get 0",
+         "hi": "० आता है"
+        },
+        {
+         "en": "Nothing is left",
+         "hi": "कुछ नहीं बचता"
+        },
+        {
+         "en": "You get 6174 again",
+         "hi": "फिर ६१७४ आता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "7641 − 1467 = 6174, so the number repeats for ever.",
+        "hi": "७६४१ − १४६७ = ६१७४, इसलिए संख्या हमेशा दोहराती रहती है।"
+       },
+       "wrong": [
+        {
+         "en": "0 only comes from numbers like 1111, where biggest equals smallest.",
+         "hi": "० तो ११११ जैसी संख्याओं से आता है, जहाँ सबसे बड़ी और सबसे छोटी बराबर होती हैं।"
+        },
+        {
+         "en": "Nothing disappears; the chain becomes a loop of one.",
+         "hi": "कुछ गायब नहीं होता; श्रृंखला एक का लूप बन जाती है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put in 1111 and see what happens when every digit is the same. Then try 1000.",
+      "hi": "११११ डालो और देखो जब सारे अंक एक-से हों तो क्या होता है। फिर १००० आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-supercells",
+   "topic": "3.2",
+   "template": "supercells",
+   "title": {
+    "en": "Find the supercells",
+    "hi": "महाकोष्ठ ढूँढो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "numbers": [
+     12,
+     7,
+     19,
+     4,
+     9,
+     25,
+     13,
+     6,
+     8,
+     15,
+     3,
+     11,
+     21,
+     5,
+     17,
+     2
+    ],
+    "cols": 4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A cell is a supercell when its number is bigger than every number touching it. How many do you think there are?",
+      "hi": "कोई खाना महाकोष्ठ तब है जब उसकी संख्या अपने साथ लगे हर खाने से बड़ी हो। तुम्हारे हिसाब से कितने हैं?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "Three",
+       "hi": "तीन"
+      },
+      {
+       "id": "1",
+       "en": "One",
+       "hi": "एक"
+      },
+      {
+       "id": "2",
+       "en": "Eight",
+       "hi": "आठ"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "cell:5",
+     "expect": "found",
+     "say": {
+      "en": "Tap the cell with 25. It touches eight numbers, so it has the most to beat.",
+      "hi": "२५ वाले खाने को दबाओ। उसके आठ पड़ोसी हैं, इसलिए उसे सबसे ज़्यादा संख्याओं से बड़ा होना है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:12",
+     "expect": "found",
+     "say": {
+      "en": "Now look along the bottom row and tap the 21 at the left end. It beats 8, 15 and 5.",
+      "hi": "अब नीचे की कतार देखो और बाएँ सिरे का २१ दबाओ। वह ८, १५ और ५ से बड़ा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:14",
+     "expect": "found",
+     "say": {
+      "en": "One more is left in the bottom row: the 17, which beats 15, 3, 11, 5 and 2. Tap it.",
+      "hi": "नीचे की कतार में एक और बचा है: १७, जो १५, ३, ११, ५ और २ से बड़ा है। उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "25 in the middle beats all eight around it. 21 at the left end of the bottom row beats 8, 15 and 5. 17 beats 15, 3, 11, 5 and 2. Those three are the supercells; every other number has a bigger neighbour somewhere, and one bigger neighbour is enough to lose.",
+      "hi": "बीच वाला २५ अपने आठों पड़ोसियों से बड़ा है। नीचे की कतार के बाएँ सिरे का २१, ८, १५ और ५ से बड़ा है। १७, १५, ३, ११, ५ और २ से बड़ा है। यही तीन महाकोष्ठ हैं; बाकी हर संख्या का कोई न कोई पड़ोसी बड़ा है, और एक बड़ा पड़ोसी हारने के लिए काफ़ी है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A corner cell touches how many other cells?",
+        "hi": "कोने वाला खाना कितने खानों को छूता है?"
+       },
+       "options": [
+        {
+         "en": "Three",
+         "hi": "तीन"
+        },
+        {
+         "en": "Eight",
+         "hi": "आठ"
+        },
+        {
+         "en": "Four",
+         "hi": "चार"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A corner has one neighbour each way, so three in all.",
+        "hi": "कोने का हर तरफ़ एक पड़ोसी है, इसलिए कुल तीन।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Eight is a middle cell, with a neighbour on every side and corner.",
+         "hi": "आठ तो बीच वाले खाने के होते हैं, जिसका हर तरफ़ और कोने पर पड़ोसी है।"
+        },
+        {
+         "en": "A corner cell touches three: two along its edges and one diagonally. Four is what you get if you count the cell itself.",
+         "hi": "कोने का खाना तीन खानों को छूता है: दो किनारों पर और एक तिरछा। चार तब आते हैं जब खुद उस खाने को भी गिन लिया जाए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the cells you think are close and watch the × marks. Then find the number that stops 15 from being a supercell.",
+      "hi": "जो खाने तुम्हें लगे कि पास हैं, उन्हें दबाओ और × के निशान देखो। फिर वह संख्या ढूँढो जो १५ को महाकोष्ठ बनने से रोकती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-collatz",
+   "topic": "3.10",
+   "template": "collatz",
+   "title": {
+    "en": "The rule nobody has cracked",
+    "hi": "वह नियम जो किसी ने नहीं सुलझाया"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "start": 6
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Start at 6. It is even, so we halve it. What comes next?",
+      "hi": "६ से शुरू करो। यह सम है, इसलिए आधा करेंगे। अगला क्या आएगा?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "7",
+       "hi": "७"
+      },
+      {
+       "id": "0",
+       "en": "3",
+       "hi": "३"
+      },
+      {
+       "id": "1",
+       "en": "12",
+       "hi": "१२"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Press one step and watch the rule do its work.",
+      "hi": "एक कदम दबाओ और नियम को काम करते देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Now 3 is odd, so treble it and add one.",
+      "hi": "अब ३ विषम है, इसलिए तीन गुना करके एक जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Keep going. Watch how it climbs and falls.",
+      "hi": "चलते रहो। देखो यह कैसे चढ़ती और गिरती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1. The rule is simple: an even number is halved, an odd number is trebled and one added. Every number anyone has tried reaches 1, but nobody has proved that every number does. That is why it is still an unsolved problem.",
+      "hi": "६ → ३ → १० → ५ → १६ → ८ → ४ → २ → १। नियम सरल है: सम संख्या आधी होती है, विषम संख्या तीन गुना करके एक जोड़ी जाती है। जो भी संख्या आज़माई गई वह १ तक पहुँची है, पर किसी ने साबित नहीं किया कि हर संख्या पहुँचेगी। इसीलिए यह अब तक अनसुलझा सवाल है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Start at 7. It is odd, so what is the next number?",
+        "hi": "७ से शुरू करो। यह विषम है, तो अगली संख्या क्या होगी?"
+       },
+       "options": [
+        {
+         "en": "8",
+         "hi": "८"
+        },
+        {
+         "en": "22",
+         "hi": "२२"
+        },
+        {
+         "en": "14",
+         "hi": "१४"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "3 × 7 + 1 = 22.",
+        "hi": "३ × ७ + १ = २२।"
+       },
+       "wrong": [
+        {
+         "en": "8 is 7 plus one.",
+         "hi": "८ तो ७ में एक जोड़ने से आता है।"
+        },
+        "",
+        {
+         "en": "14 is 7 doubled, which is not the rule.",
+         "hi": "१४ तो ७ का दुगुना है, जो नियम नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and count the steps from 6 to 1. Then try 7 and count them: it takes sixteen.",
+      "hi": "फिर से शुरू करो और ६ से १ तक के कदम गिनो। फिर ७ आज़माओ और गिनो: सोलह कदम लगते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-game21",
+   "topic": "3.12",
+   "template": "game21",
+   "title": {
+    "en": "Play 21 and find the move that cannot lose",
+    "hi": "२१ खेलो और वह चाल ढूँढो जो हारती नहीं"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "stones": 21,
+    "first": "child"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "There are 21 stones and each player takes one or two. If I go first, who do you think wins?",
+      "hi": "२१ पत्थर हैं और हर खिलाड़ी एक या दो उठाता है। अगर मैं पहले खेलूँ, तुम्हें क्या लगता है कौन जीतेगा?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "Me",
+       "hi": "मैं"
+      },
+      {
+       "id": "2",
+       "en": "Nobody knows",
+       "hi": "किसी को पता नहीं"
+      },
+      {
+       "id": "0",
+       "en": "The machine",
+       "hi": "मशीन"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "take:1",
+     "expect": "took:1",
+     "say": {
+      "en": "Play it: take one stone.",
+      "hi": "खेलो: एक पत्थर उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "take:2",
+     "expect": "took:2",
+     "say": {
+      "en": "Now take two and see what is left.",
+      "hi": "अब दो उठाओ और देखो क्या बचता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "21 is a multiple of three. Whatever you take, one or two, the machine takes the other part of three, so it always leaves a multiple of three and it always takes the last stone. To win, you must move second and do the same: after every machine move, take three minus what it took.",
+      "hi": "२१ तीन का गुणज है। तुम एक या दो जो भी उठाओ, मशीन तीन का बाकी हिस्सा उठा लेती है, इसलिए वह हमेशा तीन का गुणज बचाती है और आख़िरी पत्थर वही उठाती है। जीतने के लिए तुम्हें दूसरे नंबर पर खेलना होगा और वही करना होगा: मशीन जो उठाए, उसके बाद तीन में से बाकी उठाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The machine has left 9 stones and it is your turn. What is true?",
+        "hi": "मशीन ने 9 पत्थर छोड़े हैं और बारी तुम्हारी है। क्या सच है?"
+       },
+       "options": [
+        {
+         "en": "Taking two leaves seven, which wins",
+         "hi": "दो उठाने से सात बचते हैं, जो जीत दिलाते हैं"
+        },
+        {
+         "en": "Every move loses, because nine is a multiple of three",
+         "hi": "हर चाल हारती है, क्योंकि नौ तीन का गुणज है"
+        },
+        {
+         "en": "It does not matter which stone count you leave",
+         "hi": "इससे कोई फ़र्क़ नहीं पड़ता कि तुम कितने पत्थर छोड़ते हो"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Leaving a multiple of three is the winning move. From nine you would need to leave six, which means taking three, and you can only take two. Nine is a losing position, which is why the machine left it.",
+        "hi": "तीन का गुणज बचाना जीतने की चाल है। नौ से तुम्हें छह बचाना होता, यानी तीन उठाने पड़ते, जो तुम उठा नहीं सकते। नौ हारने की जगह है, इसलिए मशीन ने वही छोड़ी।"
+       },
+       "wrong": [
+        {
+         "en": "Seven is not a multiple of three, but you cannot reach six from nine in one move, so the machine gets back to a multiple of three.",
+         "hi": "सात तीन का गुणज नहीं है, पर नौ से एक चाल में छह तक नहीं पहुँचते, इसलिए मशीन फिर तीन का गुणज बचा देती है।"
+        },
+        "",
+        {
+         "en": "It matters entirely: the whole game is which multiple of three you leave.",
+         "hi": "फ़र्क़ पूरा पड़ता है: पूरा खेल यही है कि तुम कौन-सा तीन का गुणज बचाते हो।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press again: this time the machine goes first. Use the rule and win.",
+      "hi": "फिर से दबाओ: इस बार मशीन पहले खेलेगी। नियम अपनाओ और जीतो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-notice-board",
+   "topic": "3.1",
+   "template": "noticeboard",
+   "title": {
+    "en": "Every number on the board means something",
+    "hi": "पट्टे की हर संख्या का कोई मतलब है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "rows": [
+     {
+      "route": "41",
+      "to": "Market",
+      "time": "07:40",
+      "platform": 2,
+      "fare": 12,
+      "seats": 34
+     },
+     {
+      "route": "7",
+      "to": "Station",
+      "time": "08:05",
+      "platform": 5,
+      "fare": 8,
+      "seats": 48
+     },
+     {
+      "route": "126",
+      "to": "Lake",
+      "time": "08:20",
+      "platform": 1,
+      "fare": 15,
+      "seats": 52
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Bus 41 and bus 7 both go to a place. Which number tells you when a bus leaves?",
+      "hi": "बस ४१ और बस ७ दोनों कहीं जाती हैं। कौन-सी संख्या बताती है बस कब निकलती है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "The time, like 07:40",
+       "hi": "समय, जैसे ०७:४०"
+      },
+      {
+       "id": "1",
+       "en": "The bus number, like 41",
+       "hi": "बस का नंबर, जैसे ४१"
+      },
+      {
+       "id": "2",
+       "en": "The fare, like 12",
+       "hi": "किराया, जैसे १२"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "cell:0:time",
+     "expect": "read",
+     "say": {
+      "en": "Tap the 07:40 on the board and read what it says.",
+      "hi": "पट्टे पर ०७:४० दबाओ और पढ़ो वह क्या कहता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:2:fare",
+     "expect": "read",
+     "say": {
+      "en": "Now tap the fare of the bus to the lake.",
+      "hi": "अब झील जाने वाली बस का किराया दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The same board carries six different kinds of number. 41 is a name: which bus. 07:40 is a time. 2 is a platform. 12 is rupees. 34 is a count of seats. A number on its own tells you nothing until you know what it is counting or naming.",
+      "hi": "एक ही पट्टे पर छह तरह की संख्याएँ हैं। ४१ एक नाम है: कौन-सी बस। ०७:४० एक समय है। २ एक प्लेटफ़ॉर्म है। १२ रुपये हैं। ३४ सीटों की गिनती है। अकेली संख्या कुछ नहीं बताती जब तक पता न हो कि वह क्या गिन रही है या किसका नाम है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Bus 126 has 52 seats and 34 are already taken. How many seats are free?",
+        "hi": "बस १२६ में ५२ सीटें हैं और ३४ भर गई हैं। कितनी सीटें खाली हैं?"
+       },
+       "options": [
+        {
+         "en": "18",
+         "hi": "१८"
+        },
+        {
+         "en": "86",
+         "hi": "८६"
+        },
+        {
+         "en": "24",
+         "hi": "२४"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "52 − 34 = 18, so 18 seats are free.",
+        "hi": "५२ − ३४ = १८, इसलिए १८ सीटें खाली हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "86 comes from adding the two numbers instead of subtracting.",
+         "hi": "८६ दोनों संख्याएँ जोड़ने से आता है, घटाने से नहीं।"
+        },
+        {
+         "en": "24 is 52 minus 28, not 52 minus 34.",
+         "hi": "२४ तो ५२ में से २८ घटाने पर आता है, ३४ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every number on the board and read what each one means. Then find the two numbers that are counts, not names or times.",
+      "hi": "पट्टे की हर संख्या दबाओ और पढ़ो कि हर एक का मतलब क्या है। फिर वे दो संख्याएँ ढूँढो जो गिनती हैं, नाम या समय नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch03-estimate",
+   "topic": "3.11",
+   "template": "estimate",
+   "title": {
+    "en": "Guess the dots, then count them",
+    "hi": "बिंदुओं का अंदाज़ा लगाओ, फिर गिनो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "count": 87
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "There are more than 50 dots and fewer than 120. Which guess is closest, do you think?",
+      "hi": "५० से ज़्यादा और १२० से कम बिंदु हैं। तुम्हें क्या लगता है, कौन-सा अंदाज़ा सबसे पास है?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "About 110",
+       "hi": "लगभग ११०"
+      },
+      {
+       "id": "0",
+       "en": "About 80",
+       "hi": "लगभग ८०"
+      },
+      {
+       "id": "1",
+       "en": "About 60",
+       "hi": "लगभग ६०"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "guess:64",
+     "expect": "guessed",
+     "say": {
+      "en": "Pick a guess on the board. Any guess is allowed; the point is to commit to one.",
+      "hi": "पट्टे पर कोई अंदाज़ा चुनो। कोई भी अंदाज़ा ठीक है; बात यह है कि एक तय करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "count",
+     "expect": "counted",
+     "say": {
+      "en": "Now count them: press the count key and watch them regroup into tens.",
+      "hi": "अब गिनो: गिनने की कुंजी दबाओ और देखो वे दहाई में कैसे बँटते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Counting them one by one is slow and easy to get wrong. Grouping them into tens is quick: ten, twenty, thirty, and a few left over. An estimate gets you close in a second; a count tells you exactly. Both are useful, and knowing which you need is the skill.",
+      "hi": "एक-एक करके गिनना धीमा है और ग़लती की गुंजाइश रहती है। दहाई में बाँटकर गिनना तेज़ है: दस, बीस, तीस, और कुछ बचे। अंदाज़ा एक सेकंड में पास पहुँचा देता है; गिनती ठीक-ठीक बताती है। दोनों काम के हैं, और यह समझना कि कब कौन-सा चाहिए, वही हुनर है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You count 8 tens and 7 more. How many is that?",
+        "hi": "तुम ८ दहाई और ७ अधिक गिनते हो। कुल कितने?"
+       },
+       "options": [
+        {
+         "en": "78",
+         "hi": "७८"
+        },
+        {
+         "en": "87",
+         "hi": "८७"
+        },
+        {
+         "en": "15",
+         "hi": "१५"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "8 tens is 80, and 7 more makes 87.",
+        "hi": "८ दहाई यानी ८०, और ७ अधिक मिलाकर ८७।"
+       },
+       "wrong": [
+        {
+         "en": "78 puts the digits the wrong way round.",
+         "hi": "७८ में अंक उलटे हो गए हैं।"
+        },
+        "",
+        {
+         "en": "15 comes from adding 8 and 7 as if they were ones.",
+         "hi": "१५ तब आता जब ८ और ७ को इकाई की तरह जोड़ा जाए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press again and guess first without counting at all, then count. Do it three times and watch your guesses get closer.",
+      "hi": "फिर से दबाओ और पहले बिना गिने अंदाज़ा लगाओ, फिर गिनो। तीन बार करो और देखो तुम्हारे अंदाज़े कैसे पास आते हैं।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "3.1",
+   "use": "Chapter hook: numbers tell us things",
+   "shows": "A row of children of different heights standing in a school ground, seen from behind",
+   "view": "Wide, from behind, morning light",
+   "right": "Heights clearly different; even mix of girls and boys",
+   "avoid": "Faces, school names"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "3.7",
+   "use": "Clock lab",
+   "shows": "A round wall clock with a white face and clear hour and minute hands showing 12:21",
+   "view": "Straight on, transparent background",
+   "right": "Hour hand just past 12, minute hand on 21 minutes",
+   "avoid": "Brand names"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "3.7",
+   "use": "Calendar numbers",
+   "shows": "A paper wall calendar page for one month hanging on a kitchen wall",
+   "view": "Straight on, soft light",
+   "right": "A real 7-day grid with dates in order",
+   "avoid": "Readable brand or shop name"
+  },
+  {
+   "n": 4,
+   "kind": "DIA",
+   "topic": "3.3",
+   "use": "Number line base",
+   "shows": "A long number line with evenly spaced ticks and no numbers, as a clean strip",
+   "view": "Flat, horizontal, white background",
+   "right": "Equal gaps; 11 major ticks with 9 small ticks between each",
+   "avoid": "Any numbers or text"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "3.11",
+   "use": "Estimation",
+   "shows": "A crowded weekly market seen from a rooftop, many people and stalls",
+   "view": "High wide view, daylight",
+   "right": "Enough people to estimate in groups",
+   "avoid": "Identifiable faces, shop names"
+  },
+  {
+   "n": 6,
+   "kind": "OBJ",
+   "topic": "3.12",
+   "use": "Game 21",
+   "shows": "Twenty-one small smooth pebbles in a row on a cloth mat, for the take-away game",
+   "view": "Top-down, even light",
+   "right": "Exactly 21 pebbles, evenly spaced",
+   "avoid": "Hands"
+  }
+ ]
+}

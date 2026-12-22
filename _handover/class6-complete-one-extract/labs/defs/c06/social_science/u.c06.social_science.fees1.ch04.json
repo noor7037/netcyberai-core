@@ -1,0 +1,1246 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch04",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": {
+  "en": "Timeline and Sources of History",
+  "hi": "समयरेखा और इतिहास के स्रोत"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fees104.pdf",
+ "topics": [
+  {
+   "n": "4.1",
+   "title": {
+    "en": "Measuring time: BCE and CE, and timelines",
+    "hi": "समय नापना: ई.पू. और ई., और समयरेखाएँ"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch04-noyearzero",
+    "c06-social_science-fees1-ch04-timeline"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.2",
+   "title": {
+    "en": "Decades, centuries and millennia",
+    "hi": "दशक, शताब्दी और सहस्राब्द"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch04-centuries"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.3",
+   "title": {
+    "en": "Sources of history",
+    "hi": "इतिहास के स्रोत"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch04-sources"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.4",
+   "title": {
+    "en": "Tapestry of the past: life on Earth over time",
+    "hi": "अतीत का फैलाव: धरती पर जीवन का सफ़र"
+   },
+   "labs": [],
+   "why_no_lab": "A long chart over millions of years is best read as a poster with photographs of fossils and early tools."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch04-noyearzero",
+   "topic": "4.1",
+   "template": "timeband",
+   "title": {
+    "en": "Years either side of 1 CE",
+    "hi": "1 ई. के दोनों ओर के वर्ष"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "from": -3,
+    "to": 3,
+    "events": [
+     {
+      "id": "y3b",
+      "year": -3,
+      "label": {
+       "en": "3 BCE",
+       "hi": "3 ई.पू."
+      }
+     },
+     {
+      "id": "y2b",
+      "year": -2,
+      "label": {
+       "en": "2 BCE",
+       "hi": "2 ई.पू."
+      }
+     },
+     {
+      "id": "y1b",
+      "year": -1,
+      "label": {
+       "en": "1 BCE",
+       "hi": "1 ई.पू."
+      }
+     },
+     {
+      "id": "y1c",
+      "year": 1,
+      "label": {
+       "en": "1 CE",
+       "hi": "1 ई."
+      }
+     },
+     {
+      "id": "y2c",
+      "year": 2,
+      "label": {
+       "en": "2 CE",
+       "hi": "2 ई."
+      }
+     },
+     {
+      "id": "y3c",
+      "year": 3,
+      "label": {
+       "en": "3 CE",
+       "hi": "3 ई."
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:y3b",
+     "expect": "placed:y3b",
+     "say": {
+      "en": "Place 3 BCE on the band.",
+      "hi": "3 ई.पू. को पट्टी पर रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "After 1 BCE, which year comes next?",
+      "hi": "1 ई.पू. के बाद कौन-सा वर्ष आता है?"
+     },
+     "options": [
+      {
+       "id": "one-ce",
+       "en": "1 CE",
+       "hi": "1 ई."
+      },
+      {
+       "id": "zero",
+       "en": "The year 0",
+       "hi": "साल 0"
+      }
+     ],
+     "answer": "one-ce"
+    },
+    {
+     "kind": "do",
+     "target": "slip:y2b",
+     "expect": "placed:y2b",
+     "say": {
+      "en": "Place 2 BCE, then 1 BCE.",
+      "hi": "2 ई.पू. रखो, फिर 1 ई.पू.।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y1b",
+     "expect": "placed:y1b",
+     "say": {
+      "en": "Now 1 BCE, the last year before the Common Era begins.",
+      "hi": "अब 1 ई.पू., जो आम युग शुरू होने से पहला साल है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y1c",
+     "expect": "placed:y1c",
+     "say": {
+      "en": "Place 1 CE and read what the plate says about it.",
+      "hi": "1 ई. रखो और पढ़ो कि पट्टी उसके बारे में क्या कहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y2c",
+     "expect": "placed:y2c",
+     "say": {
+      "en": "Place 2 CE.",
+      "hi": "2 ई. रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y3c",
+     "expect": "placed:y3c",
+     "say": {
+      "en": "And 3 CE. Look where the two eras meet.",
+      "hi": "और 3 ई.। देखो दोनों युग कहाँ मिलते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Years before the Common Era are counted backwards: 3 BCE came before 2 BCE, and 1 BCE is the year just before 1 CE. There is no year 0. So from 1 BCE to 1 CE is one year, not two, and that is why a sum across the two eras is one year short of what it looks like.",
+      "hi": "आम युग से पहले के साल उलटे गिने जाते हैं: 3 ई.पू. 2 ई.पू. से पहले था, और 1 ई.पू. 1 ई. से ठीक पहले का साल है। साल 0 नहीं होता। इसलिए 1 ई.पू. से 1 ई. तक एक साल है, दो नहीं, और इसीलिए दोनों युगों के बीच जोड़ते समय एक साल कम आता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which year comes just after 1 BCE?",
+        "hi": "1 ई.पू. के ठीक बाद कौन-सा वर्ष है?"
+       },
+       "options": [
+        {
+         "en": "1 CE",
+         "hi": "1 ई."
+        },
+        {
+         "en": "The year 0",
+         "hi": "साल 0"
+        },
+        {
+         "en": "2 CE",
+         "hi": "2 ई."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. There is no year 0, so 1 CE follows 1 BCE.",
+        "hi": "सही। साल 0 नहीं होता, इसलिए 1 ई.पू. के बाद 1 ई. आता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "There is no year 0 in this counting.",
+         "hi": "इस गिनती में साल 0 नहीं होता।"
+        },
+        {
+         "en": "2 CE comes two years after 1 BCE.",
+         "hi": "2 ई. 1 ई.पू. के दो साल बाद है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many years from 1 BCE to 1 CE?",
+        "hi": "1 ई.पू. से 1 ई. तक कितने साल हैं?"
+       },
+       "options": [
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "Three",
+         "hi": "तीन"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. With no year 0 between them, the two are one year apart.",
+        "hi": "सही। बीच में साल 0 न होने से ये दोनों एक साल की दूरी पर हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Two would need a year 0 in between.",
+         "hi": "दो के लिए बीच में साल 0 चाहिए होता।"
+        },
+        "",
+        {
+         "en": "Three is further still.",
+         "hi": "तीन तो और भी ज़्यादा है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A king died in 4 BCE and his son died in 6 CE. How many years apart?",
+        "hi": "एक राजा 4 ई.पू. में मरा और उसका बेटा 6 ई. में। कितने साल का फ़र्क़?"
+       },
+       "options": [
+        {
+         "en": "10 years",
+         "hi": "10 साल"
+        },
+        {
+         "en": "2 years",
+         "hi": "2 साल"
+        },
+        {
+         "en": "9 years",
+         "hi": "9 साल"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: 4 + 6 = 10, minus the missing year 0, so 9 years.",
+        "hi": "सही: 4 + 6 = 10, और साल 0 न होने से एक कम, यानी 9 साल।"
+       },
+       "wrong": [
+        {
+         "en": "10 is the sum without taking off the missing year 0.",
+         "hi": "10 जोड़ है, साल 0 घटाए बिना।"
+        },
+        {
+         "en": "2 would be 6 minus 4, which crosses the era wrongly.",
+         "hi": "2 यानी 6 घटा 4, जो युग पार करने का हिसाब ग़लत करता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Place every slip, then read the plate for 1 CE and for 1 BCE and compare the two lines.",
+      "hi": "सारी परचियाँ रखो, फिर 1 ई. और 1 ई.पू. के लिए पट्टी पढ़ो और दोनों पंक्तियाँ मिलाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch04-timeline",
+   "topic": "4.1",
+   "template": "timeband",
+   "title": {
+    "en": "Put the events on the timeline",
+    "hi": "घटनाओं को समयरेखा पर रखो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "from": -500,
+    "to": 1600,
+    "events": [
+     {
+      "id": "ashoka",
+      "year": -260,
+      "label": {
+       "en": "Ashoka's inscriptions",
+       "hi": "अशोक के अभिलेख"
+      }
+     },
+     {
+      "id": "gupta",
+      "year": 320,
+      "label": {
+       "en": "Gupta rule begins",
+       "hi": "गुप्त राज शुरू"
+      }
+     },
+     {
+      "id": "harsha",
+      "year": 606,
+      "label": {
+       "en": "Harsha's reign",
+       "hi": "हर्ष का राज"
+      }
+     },
+     {
+      "id": "qutb",
+      "year": 1199,
+      "label": {
+       "en": "Qutb Minar begun",
+       "hi": "कुतुब मीनार शुरू"
+      }
+     },
+     {
+      "id": "akbar",
+      "year": 1556,
+      "label": {
+       "en": "Akbar's reign begins",
+       "hi": "अकबर का राज शुरू"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:ashoka",
+     "expect": "placed:ashoka",
+     "say": {
+      "en": "Place the oldest event first: Ashoka's inscriptions.",
+      "hi": "सबसे पुरानी घटना पहले रखो: अशोक के अभिलेख।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which came first, the Gupta rule or Harsha's reign?",
+      "hi": "पहले क्या हुआ, गुप्त राज या हर्ष का राज?"
+     },
+     "options": [
+      {
+       "id": "harsha",
+       "en": "Harsha's reign",
+       "hi": "हर्ष का राज"
+      },
+      {
+       "id": "gupta",
+       "en": "The Gupta rule",
+       "hi": "गुप्त राज"
+      }
+     ],
+     "answer": "gupta"
+    },
+    {
+     "kind": "do",
+     "target": "slip:gupta",
+     "expect": "placed:gupta",
+     "say": {
+      "en": "Place the Gupta rule on the band.",
+      "hi": "गुप्त राज को पट्टी पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:harsha",
+     "expect": "placed:harsha",
+     "say": {
+      "en": "Now Harsha's reign. Read the year the plate gives.",
+      "hi": "अब हर्ष का राज। पट्टी जो साल देती है, पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:qutb",
+     "expect": "placed:qutb",
+     "say": {
+      "en": "Place the beginning of the Qutb Minar.",
+      "hi": "कुतुब मीनार के शुरू होने को रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:akbar",
+     "expect": "placed:akbar",
+     "say": {
+      "en": "And the last one: Akbar's reign begins.",
+      "hi": "और आख़िरी: अकबर का राज शुरू।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A timeline puts events in the order they happened, with the oldest on the left. On this band the years run from 500 BCE to 1600 CE, so every event has one place and one place only. Reading a timeline from left to right is reading history forwards.",
+      "hi": "समयरेखा घटनाओं को उसी क्रम में रखती है जिसमें वे हुईं, सबसे पुरानी बाईं तरफ़। इस पट्टी पर साल 500 ई.पू. से 1600 ई. तक चलते हैं, इसलिए हर घटना की एक ही जगह है। समयरेखा को बाएँ से दाएँ पढ़ना इतिहास को आगे की तरफ़ पढ़ना है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "On a timeline, where is the oldest event?",
+        "hi": "समयरेखा पर सबसे पुरानी घटना कहाँ होती है?"
+       },
+       "options": [
+        {
+         "en": "On the left",
+         "hi": "बाईं तरफ़"
+        },
+        {
+         "en": "On the right",
+         "hi": "दाईं तरफ़"
+        },
+        {
+         "en": "In the middle",
+         "hi": "बीच में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. Time runs left to right, so the oldest is leftmost.",
+        "hi": "सही। समय बाएँ से दाएँ चलता है, इसलिए सबसे पुरानी सबसे बाईं तरफ़।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The right end is the latest event.",
+         "hi": "दायाँ सिरा सबसे नई घटना है।"
+        },
+        {
+         "en": "The middle is neither the oldest nor the newest.",
+         "hi": "बीच का न सबसे पुराना है न सबसे नया।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which of these happened first?",
+        "hi": "इनमें से पहले क्या हुआ?"
+       },
+       "options": [
+        {
+         "en": "Harsha's reign",
+         "hi": "हर्ष का राज"
+        },
+        {
+         "en": "Ashoka's inscriptions",
+         "hi": "अशोक के अभिलेख"
+        },
+        {
+         "en": "Akbar's reign",
+         "hi": "अकबर का राज"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Ashoka is about 260 BCE, long before Harsha and Akbar.",
+        "hi": "सही। अशोक लगभग 260 ई.पू. में, हर्ष और अकबर से बहुत पहले।"
+       },
+       "wrong": [
+        {
+         "en": "Harsha is about 606 CE, centuries later.",
+         "hi": "हर्ष लगभग 606 ई. में, सदियों बाद।"
+        },
+        "",
+        {
+         "en": "Akbar is 1556 CE, the latest of the three.",
+         "hi": "अकबर 1556 ई. में, तीनों में सबसे बाद।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many years from 500 BCE to 1600 CE?",
+        "hi": "500 ई.पू. से 1600 ई. तक कितने साल हैं?"
+       },
+       "options": [
+        {
+         "en": "1100",
+         "hi": "ग्यारह सौ"
+        },
+        {
+         "en": "2100",
+         "hi": "इक्कीस सौ"
+        },
+        {
+         "en": "2099",
+         "hi": "दो हज़ार निन्यानवे"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: 500 + 1600 = 2100, minus the missing year 0, so 2099.",
+        "hi": "सही: 500 + 1600 = 2100, और साल 0 न होने से एक कम, यानी 2099।"
+       },
+       "wrong": [
+        {
+         "en": "1100 is 1600 minus 500, which ignores the era change.",
+         "hi": "1100 यानी 1600 घटा 500, जो युग बदलना भूल जाता है।"
+        },
+        {
+         "en": "2100 forgets to take off the missing year 0.",
+         "hi": "2100 साल 0 घटाना भूल जाता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Place all five events, then read the band from left to right and say the order out loud.",
+      "hi": "पाँचों घटनाएँ रखो, फिर पट्टी को बाएँ से दाएँ पढ़ो और क्रम बोलकर बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch04-centuries",
+   "topic": "4.2",
+   "template": "sortbins",
+   "title": {
+    "en": "Which century is it?",
+    "hi": "यह कौन-सी शताब्दी है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "c19",
+      "label": {
+       "en": "19th century",
+       "hi": "19वीं शताब्दी"
+      }
+     },
+     {
+      "id": "c20",
+      "label": {
+       "en": "20th century",
+       "hi": "20वीं शताब्दी"
+      }
+     },
+     {
+      "id": "c21",
+      "label": {
+       "en": "21st century",
+       "hi": "21वीं शताब्दी"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "y1857",
+      "text": {
+       "en": "1857",
+       "hi": "1857"
+      },
+      "bin": "c19"
+     },
+     {
+      "id": "y1900",
+      "text": {
+       "en": "1900",
+       "hi": "1900"
+      },
+      "bin": "c19"
+     },
+     {
+      "id": "y1947",
+      "text": {
+       "en": "1947",
+       "hi": "1947"
+      },
+      "bin": "c20"
+     },
+     {
+      "id": "y2000",
+      "text": {
+       "en": "2000",
+       "hi": "2000"
+      },
+      "bin": "c20"
+     },
+     {
+      "id": "y2024",
+      "text": {
+       "en": "2024",
+       "hi": "2024"
+      },
+      "bin": "c21"
+     },
+     {
+      "id": "y1885",
+      "text": {
+       "en": "1885",
+       "hi": "1885"
+      },
+      "bin": "c19"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:y1857",
+     "then": "bin:c19",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is 1857. Tap the century it belongs to.",
+      "hi": "सबसे ऊपर 1857 है। जिस शताब्दी में यह जाता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which century does the year 2000 belong to?",
+      "hi": "वर्ष 2000 किस शताब्दी का है?"
+     },
+     "options": [
+      {
+       "id": "c20",
+       "en": "The 20th",
+       "hi": "20वीं"
+      },
+      {
+       "id": "c21",
+       "en": "The 21st",
+       "hi": "21वीं"
+      }
+     ],
+     "answer": "c20"
+    },
+    {
+     "kind": "do",
+     "target": "slip:y1900",
+     "then": "bin:c19",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort 1900 and read why it is not the 20th century.",
+      "hi": "1900 को छाँटो और पढ़ो कि वह 20वीं शताब्दी क्यों नहीं है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y1947",
+     "then": "bin:c20",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort 1947.",
+      "hi": "1947 को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y2000",
+     "then": "bin:c20",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort 2000.",
+      "hi": "2000 को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y2024",
+     "then": "bin:c21",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort 2024.",
+      "hi": "2024 को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:y1885",
+     "then": "bin:c19",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the last slip: 1885.",
+      "hi": "और आख़िरी पर्ची: 1885।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A century is a hundred years, and the first century began with the year 1, not 0. So the 1st century ran from 1 to 100, the 19th from 1801 to 1900, and the 21st began in 2001. That is why 1900 belongs to the 19th century and 2000 to the 20th.",
+      "hi": "शताब्दी सौ साल की होती है, और पहली शताब्दी साल 1 से शुरू हुई, 0 से नहीं। इसलिए पहली शताब्दी 1 से 100 तक, 19वीं 1801 से 1900 तक, और 21वीं 2001 में शुरू हुई। इसीलिए 1900 19वीं शताब्दी में है और 2000 20वीं में।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which century is the year 1900 in?",
+        "hi": "वर्ष 1900 किस शताब्दी में है?"
+       },
+       "options": [
+        {
+         "en": "The 19th",
+         "hi": "19वीं"
+        },
+        {
+         "en": "The 20th",
+         "hi": "20वीं"
+        },
+        {
+         "en": "The 21st",
+         "hi": "21वीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The 19th century runs from 1801 to 1900.",
+        "hi": "सही। 19वीं शताब्दी 1801 से 1900 तक चलती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The 20th began in 1901.",
+         "hi": "20वीं 1901 में शुरू हुई।"
+        },
+        {
+         "en": "The 21st began in 2001.",
+         "hi": "21वीं 2001 में शुरू हुई।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which century is the year 2024 in?",
+        "hi": "वर्ष 2024 किस शताब्दी में है?"
+       },
+       "options": [
+        {
+         "en": "The 20th",
+         "hi": "20वीं"
+        },
+        {
+         "en": "The 21st",
+         "hi": "21वीं"
+        },
+        {
+         "en": "The 22nd",
+         "hi": "22वीं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The 21st century runs from 2001 to 2100.",
+        "hi": "सही। 21वीं शताब्दी 2001 से 2100 तक चलती है।"
+       },
+       "wrong": [
+        {
+         "en": "The 20th ended in 2000.",
+         "hi": "20वीं 2000 में ख़त्म हुई।"
+        },
+        "",
+        {
+         "en": "The 22nd has not begun.",
+         "hi": "22वीं अभी शुरू नहीं हुई।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many years are in a century?",
+        "hi": "एक शताब्दी में कितने साल होते हैं?"
+       },
+       "options": [
+        {
+         "en": "10",
+         "hi": "दस साल"
+        },
+        {
+         "en": "1000",
+         "hi": "हज़ार साल"
+        },
+        {
+         "en": "100",
+         "hi": "सौ साल"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. A century is a hundred years; a thousand years is a millennium.",
+        "hi": "सही। शताब्दी सौ साल की है; हज़ार साल का सहस्राब्द होता है।"
+       },
+       "wrong": [
+        {
+         "en": "10 years is a decade.",
+         "hi": "दस साल का दशक होता है।"
+        },
+        {
+         "en": "1000 years is a millennium.",
+         "hi": "हज़ार साल का सहस्राब्द होता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every slip, then find the century of the year you were born and say it out loud.",
+      "hi": "सारी पर्चियाँ छाँटो, फिर जिस साल तुम पैदा हुए उसकी शताब्दी ढूँढ़ो और बोलकर बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch04-sources",
+   "topic": "4.3",
+   "template": "sortbins",
+   "title": {
+    "en": "Sources of history",
+    "hi": "इतिहास के स्रोत"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "dug",
+      "label": {
+       "en": "Dug up",
+       "hi": "खोदकर मिली"
+      }
+     },
+     {
+      "id": "written",
+      "label": {
+       "en": "Written",
+       "hi": "लिखी हुई"
+      }
+     },
+     {
+      "id": "spoken",
+      "label": {
+       "en": "Spoken",
+       "hi": "बोलकर चली"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "pottery",
+      "text": {
+       "en": "broken pottery",
+       "hi": "टूटे बर्तन"
+      },
+      "bin": "dug"
+     },
+     {
+      "id": "coin",
+      "text": {
+       "en": "an old coin",
+       "hi": "पुराना सिक्का"
+      },
+      "bin": "dug"
+     },
+     {
+      "id": "inscription",
+      "text": {
+       "en": "stone inscription",
+       "hi": "पत्थर का अभिलेख"
+      },
+      "bin": "written"
+     },
+     {
+      "id": "manuscript",
+      "text": {
+       "en": "an old manuscript",
+       "hi": "पुरानी पांडुलिपि"
+      },
+      "bin": "written"
+     },
+     {
+      "id": "song",
+      "text": {
+       "en": "a folk song",
+       "hi": "लोकगीत"
+      },
+      "bin": "spoken"
+     },
+     {
+      "id": "account",
+      "text": {
+       "en": "grandmother tells",
+       "hi": "नानी का क़िस्सा"
+      },
+      "bin": "spoken"
+     },
+     {
+      "id": "building",
+      "text": {
+       "en": "a ruined building",
+       "hi": "टूटी पुरानी इमारत"
+      },
+      "bin": "dug"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slip:pottery",
+     "then": "bin:dug",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is broken pottery. Tap where it belongs.",
+      "hi": "सबसे ऊपर टूटे बर्तन हैं। जहाँ ये जाते हैं, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is a stone inscription a thing dug up or a thing written?",
+      "hi": "पत्थर का अभिलेख खोदकर मिली चीज़ है या लिखी हुई?"
+     },
+     "options": [
+      {
+       "id": "dug",
+       "en": "A thing dug up",
+       "hi": "खोदकर मिली चीज़"
+      },
+      {
+       "id": "written",
+       "en": "A thing written",
+       "hi": "लिखी हुई चीज़"
+      }
+     ],
+     "answer": "written"
+    },
+    {
+     "kind": "do",
+     "target": "slip:coin",
+     "then": "bin:dug",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the old coin.",
+      "hi": "पुराने सिक्के को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:inscription",
+     "then": "bin:written",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the inscription.",
+      "hi": "अभिलेख को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:manuscript",
+     "then": "bin:written",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the manuscript.",
+      "hi": "पांडुलिपि को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:song",
+     "then": "bin:spoken",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the folk song.",
+      "hi": "लोकगीत को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:account",
+     "then": "bin:spoken",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort your grandmother's account.",
+      "hi": "नानी का सुनाया क़िस्सा छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:building",
+     "then": "bin:dug",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the last slip: a ruined building.",
+      "hi": "और आख़िरी पर्ची: टूटी पुरानी इमारत।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Historians read three kinds of source: things found by digging, such as pots, coins and ruins; things written, such as inscriptions and manuscripts; and things passed on by speaking, such as songs and remembered accounts. Each kind has its own strength, and together they give a fuller picture than any one of them alone.",
+      "hi": "इतिहासकार तीन तरह के स्रोत पढ़ते हैं: खोदकर मिली चीज़ें, जैसे बर्तन, सिक्के और खंडहर; लिखी हुई चीज़ें, जैसे अभिलेख और पांडुलिपियाँ; और बोलकर चली आई चीज़ें, जैसे गीत और याद किए क़िस्से। हर तरह की अपनी ताक़त है, और सब मिलकर किसी एक से ज़्यादा पूरी तस्वीर देते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a written source?",
+        "hi": "इनमें से लिखित स्रोत कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A stone inscription",
+         "hi": "पत्थर का अभिलेख"
+        },
+        {
+         "en": "A broken pot",
+         "hi": "टूटा बर्तन"
+        },
+        {
+         "en": "A folk song",
+         "hi": "लोकगीत"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. An inscription is words cut into stone.",
+        "hi": "सही। अभिलेख पत्थर पर खुदे शब्द हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A pot is found by digging.",
+         "hi": "बर्तन खोदकर मिलता है।"
+        },
+        {
+         "en": "A song is carried by speaking.",
+         "hi": "गीत बोलकर चलता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What can a coin tell a historian?",
+        "hi": "सिक्का इतिहासकार को क्या बता सकता है?"
+       },
+       "options": [
+        {
+         "en": "What people ate for dinner",
+         "hi": "लोग रात के खाने में क्या खाते थे"
+        },
+        {
+         "en": "Who ruled and roughly when it was made",
+         "hi": "किसका राज था और वह लगभग कब बना"
+        },
+        {
+         "en": "How tall people were",
+         "hi": "लोग कितने लंबे थे"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Coins carry a ruler's name and marks of the time.",
+        "hi": "सही। सिक्कों पर राजा का नाम और उस समय के चिह्न होते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A coin says nothing about a meal.",
+         "hi": "सिक्का खाने के बारे में कुछ नहीं बताता।"
+        },
+        "",
+        {
+         "en": "Height is not written on a coin.",
+         "hi": "सिक्के पर लंबाई नहीं लिखी होती।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do historians use more than one kind of source?",
+        "hi": "इतिहासकार एक से ज़्यादा तरह के स्रोत क्यों लेते हैं?"
+       },
+       "options": [
+        {
+         "en": "Because one kind is always wrong",
+         "hi": "क्योंकि एक तरह हमेशा ग़लत होती है"
+        },
+        {
+         "en": "Because writing had not been invented",
+         "hi": "क्योंकि लिखना ईजाद नहीं हुआ था"
+        },
+        {
+         "en": "Because each kind shows something the others do not",
+         "hi": "क्योंकि हर तरह कुछ ऐसा दिखाती है जो बाक़ी नहीं दिखातीं"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. Sources are checked against each other to get a fuller and safer picture.",
+        "hi": "सही। स्रोतों को एक-दूसरे से मिलाकर देखा जाता है ताकि तस्वीर पूरी और भरोसेमंद हो।"
+       },
+       "wrong": [
+        {
+         "en": "No kind is always wrong; each has its own limits.",
+         "hi": "कोई तरह हमेशा ग़लत नहीं होती; हर एक की अपनी सीमा है।"
+        },
+        {
+         "en": "Writing existed for much of the period historians study.",
+         "hi": "इतिहासकार जिस दौर को पढ़ते हैं, उसके बहुत समय तक लिखना था।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort every slip, then name one source of history you could find in your own home.",
+      "hi": "सारी पर्चियाँ छाँटो, फिर बताओ कि तुम्हारे घर में इतिहास का एक स्रोत क्या मिल सकता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "DIA",
+   "topic": "4.1",
+   "use": "Base for the timeline lab",
+   "shows": "A long clean timeline strip from 3000 BCE to 2000 CE with only tick marks, no numbers",
+   "view": "Wide, white or transparent",
+   "right": "Even spacing, a visible break between BCE and CE",
+   "avoid": "Printed years or captions"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "4.3",
+   "use": "Sort card: old pottery",
+   "shows": "A few pieces of old terracotta pottery with painted lines, cut out",
+   "view": "Three-quarter view",
+   "right": "Reddish clay, hand-painted black lines",
+   "avoid": "Museum labels"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "4.3",
+   "use": "Sort card: ancient coin",
+   "shows": "An old copper coin, both faces, cut out",
+   "view": "Front and back, close-up",
+   "right": "Worn metal, simple symbols",
+   "avoid": "Readable modern text"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "4.3",
+   "use": "Sort card: a manuscript",
+   "shows": "A palm-leaf manuscript with threaded cord and wooden covers",
+   "view": "Slight angle on a cloth",
+   "right": "Brown leaves, written lines in a blurred script",
+   "avoid": "Readable sentences, brand names"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "4.3",
+   "use": "Oral tradition",
+   "shows": "An elder telling a story to children sitting on a courtyard floor in the evening light",
+   "view": "Back view of children, side view of the elder",
+   "right": "Warm lamp light, Indian home",
+   "avoid": "Faces of identifiable children"
+  },
+  {
+   "n": 6,
+   "kind": "SEQ",
+   "topic": "4.1",
+   "use": "Shows long time",
+   "shows": "Five frames of one mountain valley from forest to farms to a small town, same camera",
+   "view": "Same camera and light",
+   "right": "Valley recognisably the same",
+   "avoid": "Brand names, text"
+  }
+ ]
+}

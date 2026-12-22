@@ -1,0 +1,294 @@
+/* Layout: a gallery of labs, and a lab player with the experiment on a stage and a guide panel beside it (below it
+   on a phone). Every lab uses one engine and one of four templates. Colours: NetCyberAI's logo tokens. */
+:root {
+  /* LOCKED (founder, 9 Nov 2026): the Family app's lesson colours (src/lib/design-tokens.ts lessonColors / lessonTints).
+     Warm paper, near-black ink, no dark blue; saffron acts with ink text on it, teal is progress and correct, plum is
+     the AI. The old names are kept so templates keep working; they now point at the Family palette. */
+  --bg: #FBF8F3; --surface: #FFFDF9; --sunk: #F4EFE7; --line: #E7E1D6; --ink: #1C1B1A; --ink-2: #4B5563;
+  --night: #1C1B1A; --night-2: #2B2926; --royal: #0F766E; --royal-t: #E4F3EA; --grape: #6D28D9; --grape-t: #EFE9FB;
+  --cyan: #0F766E; --action: #E8702A; --on-action: #1C1B1A; --good: #0F766E; --good-t: #E4F3EA; --bad: #B42318; --bad-t: #FBE6E3;
+  --sun: #E8702A; --sun-t: #FBF1D3; --stage: #FFFDF9;
+  --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
+sub { font-size: .72em; line-height: 0; }
+.muted { color: var(--ink-2); }
+.wrap { max-width: 1400px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--night); color: #F1F5FF; border-bottom: 1px solid rgba(255,255,255,.08); }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; background: none; border: 0; color: inherit; padding: 0; min-height: 44px; }
+.brand svg { width: 30px; height: 30px; }
+.brand small { font-family: var(--font-body); font-weight: 600; color: #9FB6FF; font-size: .8rem; letter-spacing: 1.4px; text-transform: uppercase; }
+.seg { margin-left: auto; display: inline-flex; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: #DCE5FF; border-radius: 9px; min-height: 38px; padding: 0 14px; font-weight: 700; }
+.seg button[aria-pressed="true"] { background: #F1F5FF; color: #061233; }
+
+/* gallery */
+.hero { background: radial-gradient(90% 120% at 85% -10%, #2A3FA8 0%, transparent 55%), radial-gradient(60% 90% at 10% 110%, #5B21B6 0%, transparent 60%), var(--night); color: #F1F5FF; overflow: hidden; position: relative; }
+.hero .wrap { padding-block: 40px 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.hero .eyebrow { color: #7FE6FF; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; font-size: .8rem; }
+.hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.8rem); font-weight: 800; margin-top: 6px; }
+.hero h1 span { background: linear-gradient(90deg, #7FE6FF, #FFD23F 60%, #FF9B57); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #C9D5F5; max-width: 56ch; font-size: 1.08rem; margin: 12px 0 0; }
+.loop { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.loop li { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: .92rem; }
+.loop b { font-family: var(--font-display); color: #FFD23F; }
+.orbit { position: relative; aspect-ratio: 1.2; max-width: 100%; }
+.orbit svg { width: 100%; height: 100%; }
+.orbit .spin { transform-origin: 250px 200px; animation: spin 24s linear infinite; }
+.orbit .spin2 { transform-origin: 250px 200px; animation: spin 40s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 22px 10px; }
+.filters .lbl { font-weight: 700; color: var(--ink-2); margin-right: 4px; }
+.chip { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; min-height: 40px; padding: 0 14px; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; padding-bottom: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(6,18,51,.14); }
+.card .art { aspect-ratio: 16 / 9; display: block; width: 100%; }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 1.2rem; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 700; background: var(--sunk); color: var(--ink-2); }
+.tag.t { color: #fff; }
+.card .fits { font-size: .88rem; color: var(--ink-2); margin: 0; }
+.card .go { margin-top: auto; font-weight: 700; color: var(--royal); display: flex; align-items: center; gap: 6px; padding-top: 6px; }
+.tpls { padding-block: 8px 48px; }
+.tpls h2 { font-size: 1.6rem; }
+.tpls > p { color: var(--ink-2); margin: 4px 0 14px; max-width: 70ch; }
+.tplrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tpl { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.tpl .sw { width: 36px; height: 6px; border-radius: 99px; }
+.tpl b { font-family: var(--font-display); font-size: 1.1rem; }
+.tpl small { color: var(--ink-2); }
+.tpl .uses { font-size: .85rem; font-weight: 600; }
+
+/* lab player */
+.labtop { padding-block: 18px 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.back { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; min-height: 44px; padding: 0 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.labtop h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+.labtop .sub2 { color: var(--ink-2); font-size: .92rem; }
+.labtop .right { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.mode { display: inline-flex; background: var(--sunk); border-radius: 12px; padding: 3px; }
+.mode button { border: 0; background: transparent; border-radius: 9px; min-height: 40px; padding: 0 14px; font-weight: 700; color: var(--ink-2); }
+.mode button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(6,18,51,.15); }
+.tutorbtn { border: 0; border-radius: 12px; min-height: 44px; padding: 0 16px; font-weight: 700; background: linear-gradient(90deg, #6D28D9, #1D4ED8); color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.player { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; padding-bottom: 40px; }
+.stagewrap { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 20px; padding: 14px; min-width: 0; }
+.cue { display: flex; align-items: center; gap: 10px; background: var(--night); color: #F1F5FF; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-weight: 600; }
+.cue .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 0 rgba(255,210,63,.7); animation: ping 1.4s infinite; flex: none; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,210,63,.7); } 70% { box-shadow: 0 0 0 10px rgba(255,210,63,0); } 100% { box-shadow: 0 0 0 0 rgba(255,210,63,0); } }
+.spot { position: absolute; pointer-events: none; border: 3px solid var(--sun); border-radius: 18px; box-shadow: 0 0 0 4px rgba(255,210,63,.25), 0 0 24px rgba(255,210,63,.55); animation: spot 1.4s ease-in-out infinite; transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease; z-index: 3; }
+@keyframes spot { 50% { box-shadow: 0 0 0 10px rgba(255,210,63,.12), 0 0 34px rgba(255,210,63,.75); } }
+.spot.loud { animation: loud .5s ease 3; }
+@keyframes loud { 50% { transform: scale(1.08); } }
+[data-glow] { filter: drop-shadow(0 0 8px rgba(255,190,30,.95)); }
+.nudge { margin: 0 0 8px; padding: 7px 10px; border-radius: 10px; background: var(--sunk); border-left: 4px solid var(--sun); color: var(--ink); font-weight: 700; font-size: .95rem; line-height: 1.35; }
+.toast { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 14px; font-weight: 600; z-index: 5; box-shadow: 0 8px 20px rgba(0,0,0,.2); max-width: calc(100% - 32px); text-align: center; animation: toast .25s ease; }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, -6px); } }
+.spark { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 6; animation: spark .9s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+
+.guide { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(72px + env(safe-area-inset-top, 0px)); }
+.stepper { display: flex; gap: 4px; }
+.stepper i { flex: 1; height: 8px; border-radius: 99px; background: var(--sunk); }
+.stepper i.done { background: var(--good); }
+.stepper i.now { background: var(--sun); }
+.kind { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; color: var(--ink-2); }
+.kind .k { border-radius: 999px; padding: 2px 10px; color: #fff; font-size: .8rem; letter-spacing: .4px; text-transform: uppercase; }
+.k.do { background: #1D4ED8; } .k.predict { background: #C2410C; } .k.explain { background: #0F766E; } .k.check { background: #6D28D9; } .k.explore { background: #061233; } .k.done { background: #0F766E; }
+:root[data-theme="dark"] .k.explore { background: #2A3FA8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .k.explore { background: #2A3FA8; } }
+.say { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.say[lang="hi"] { font-size: 1.2rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn-go, .btn { border: 0; border-radius: 12px; min-height: 48px; padding: 0 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.btn-go { background: var(--action); color: var(--on-action); }
+.btn { background: var(--sunk); color: var(--ink); }
+.ghost { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; min-height: 44px; padding: 0 14px; font-weight: 700; }
+.ghost.big { min-height: 52px; font-size: 1.1rem; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; min-height: 50px; padding: 10px 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.opt:hover:not(:disabled) { border-color: var(--royal); }
+.opt.picked { border-color: var(--action); background: var(--sun-t); }
+.opt.right { border-color: var(--good); background: var(--good-t); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-t); }
+.opt:disabled { cursor: default; }
+.fb { border-radius: 12px; padding: 10px 14px; }
+.fb.ok { background: var(--good-t); }
+.fb.no { background: var(--bad-t); }
+.fb b { display: block; }
+.fb.ok b { color: var(--good); }
+.fb.no b { color: var(--bad); }
+.guess { border-radius: 12px; padding: 10px 14px; background: var(--sun-t); }
+.knows { border-top: 1px solid var(--line); padding-top: 10px; font-size: .86rem; color: var(--ink-2); }
+.complete { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.complete .medal { width: 84px; height: 84px; }
+.complete h3 { font-size: 1.5rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.stats div { background: var(--sunk); border-radius: 12px; padding: 8px; font-variant-numeric: tabular-nums; }
+.stats b { display: block; font-family: var(--font-display); font-size: 1.5rem; }
+
+/* tutor drawer */
+.drawer { position: fixed; inset: 0; z-index: 20; display: flex; justify-content: flex-end; background: rgba(6,18,51,.45); }
+.drawer .pane { width: min(440px, 100%); height: 100%; background: var(--surface); padding: 20px; padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; animation: slide .25s ease; }
+@keyframes slide { from { transform: translateX(30px); opacity: .4; } }
+.drawer dl { margin: 0; display: grid; gap: 8px; }
+.drawer dt { font-weight: 700; font-size: .85rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: .8px; }
+.drawer dd { margin: 0; }
+.drawer ol { margin: 0; padding-left: 20px; }
+.drawer textarea { width: 100%; min-height: 80px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; background: var(--bg); color: var(--ink); }
+
+/* shared bits templates may use */
+.eq { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; overflow-x: auto; white-space: nowrap; color: var(--royal); }
+.eq-st { font-family: var(--font-body); font-size: .7em; color: var(--ink-2); font-weight: 500; }
+.eq-arrow { margin: 0 6px; display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.eq-arrow small { font-family: var(--font-body); font-size: .62rem; line-height: 1; color: var(--ink-2); }
+.more { display: flex; justify-content: center; padding-bottom: 28px; }
+.search { min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 220px; max-width: 420px; }
+.sel { min-height: 40px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; background: var(--surface); color: var(--ink); }
+.count { color: var(--ink-2); font-weight: 600; padding-bottom: 8px; }
+.err { background: var(--bad-t); border-radius: 12px; padding: 12px 14px; }
+
+@media (max-width: 1080px) {
+  .player { grid-template-columns: minmax(0, 1fr); }
+  .guide { position: static; }
+  .tplrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+  .orbit { max-width: 320px; }
+  .labtop .right { margin-left: 0; }
+}
+@media (max-width: 480px) { .tplrow { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Embed mode: a lab inside another page (the chapter reader). The host shows the title and the language switch. */
+html.embed header.top, html.embed .labtop .back, html.embed #another, html.embed #tochapter, html.embed #chapnote { display: none !important; }
+html.embed body { background: transparent; }
+html.embed .labtop { padding-top: 8px; }
+
+/* Family palette: paper header and hero, no gradients (locked, 9 Nov 2026). */
+.top { background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
+body::before { background: var(--bg); }
+.hero { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(28 27 26 / 0.05), 0 4px 12px -6px rgb(28 27 26 / 0.1); }
+.hero h1 span { background: none; color: #C2410C; -webkit-text-fill-color: currentColor; }
+.tutorbtn { background: #6D28D9; color: #fff; }
+.cue { background: var(--ink); color: var(--surface); }
+.seg { background: var(--surface); border-color: var(--line); }
+.seg button { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+.loop li { background: var(--sunk); border-color: var(--line); color: var(--ink); }
+.brand { color: var(--ink); }
+/* Real photos above a lab's stage (lab.photos → assets/manifest.json). Scrolls sideways inside its own strip on a phone. */
+.labphotos { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; scroll-snap-type: x mandatory; }
+.labphotos figure { margin: 0; flex: 0 0 min(240px, 70%); scroll-snap-align: start; background: var(--surface); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgb(28 27 26 / 0.05), 0 4px 12px -6px rgb(28 27 26 / 0.1); }
+.labphotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.labphotos figcaption { font-size: .85rem; padding: 6px 10px 8px; color: var(--ink-2); }
+
+/* Inside the chapter reader on a phone: one surface, no frame in a frame (founder, 26 Nov 2026). */
+@media (max-width: 760px) {
+  html.embed .wrap { padding-left: 0; padding-right: 0; }
+  html.embed .player { gap: 8px; padding-bottom: 8px; }
+  html.embed .stagewrap, html.embed .guide { border: 0; border-radius: 0; padding: 8px 10px; }
+  html.embed .labtop { padding: 6px 10px 4px; }
+  /* One window (founder, 17 Dec 2026): on a phone the lab is a single screen. The stage takes every pixel the guide
+     does not need, the guide sits under it inside the same window, and the page itself never scrolls. */
+  html.embed, html.embed body { height: 100%; overflow: hidden; }
+  html.embed body { margin: 0; }
+  html.embed .wrap { height: 100dvh; display: flex; flex-direction: column; min-height: 0; }
+  html.embed .labtop { padding: 4px 10px 2px; gap: 8px; }
+  html.embed .labtop h1 { font-size: 1.02rem; }
+  html.embed .labtop .sub2 { font-size: .76rem; }
+  html.embed .player { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; }
+  html.embed .stagewrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4px 10px 6px; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  html.embed #stage { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  /* A template's own root is often overflow:hidden, so at phone width its content is clipped and #stage has nothing to
+     scroll - the stage reports scrollHeight == clientHeight while the inner box holds more than it can show, and every
+     control past the fold is unreachable. Let the inner box scroll: the content is the same, it just becomes reachable
+     (found on a 370-wide sequence lab, 18 Dec 2026). */
+  html.embed #stage > div { flex: 1 1 auto; min-height: 0; height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  html.embed #stage svg { max-height: 100%; min-height: 0 !important; }
+  html.embed .cue { display: none; }
+  html.embed .guide { flex: 0 0 auto; max-height: 40%; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px 10px; }
+}
+
+/* Short box (370x421 and the like). The guide is capped at 40% of the player, which at 421 is 122px of a 305px player
+   and leaves the stage 167. Two changes, both in the shell, measured at 370x421 on the sort, match and grammar labs:
+   the cap drops to 34%, which is the lowest that still shows the step's question in the panel (at 30% match's say block
+   ends below the panel's bottom), and the tutor boilerplate goes - "The tutor sees which lab you are in, the step, your
+   guess and what you did" is 75px of a 122px panel that a child never needs to read. The guide keeps its own text: it
+   is where the question and the answer buttons live, which is why the guide is not the panel that gets compressed to a
+   bar. (18 Dec 2026) */
+@media (max-height: 560px) {
+  html.embed .guide { max-height: 34%; }
+  html.embed .guide .knows { display: none; }
+}
+/* The predict step's options at the short box. Three full-width rows are 166px, and the guide's window at 34% is 103.7,
+   so the question was visible and the thing the child taps to answer it was not - the one combination that makes a lab
+   unanswerable rather than scrollable. As chips in a row they are one line each: the options come up under the question
+   inside the same window, and the say line tightens so the question still fits whole. Nothing is deleted. (18 Dec 2026) */
+@media (max-height: 560px) {
+  html.embed .guide { gap: 4px; }
+  /* The dots are aria-hidden progress, and the kind row already says "Step 1 of 7" in words, so nothing a child reads
+     is lost by dropping them at this height. */
+  html.embed .guide .stepper { display: none; }
+  html.embed .guide .say { font-size: .86rem; line-height: 1.2; }
+  html.embed .guide .kind { font-size: .74rem; gap: 6px; }
+  html.embed .guide .kind .k { padding: 1px 8px; font-size: .72rem; }
+  html.embed .guide .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  html.embed .guide .opts .opt { flex: 1 1 auto; min-height: 34px; padding: 4px 10px; font-size: .84rem; }
+}
+/* Grammar's head row was 24px at EVERY height, not only at the short box, because a grid item with overflow:hidden has
+   an automatic minimum size of 0 and the row shrank to whatever was left. Two corrections, and the second is the one that
+   matters: a min-height on the item SETS the row, so a floor below the content clips just as surely as no floor - on
+   sanskrit's labs, whose how-line wraps to two lines in a 262px column, a 52px floor left the head's own 70px of content
+   spilling 9px each way, the title cut by the stage edge and the second how-line painted on the page background below the
+   band. The row has to be allowed to TAKE its content, not given a bigger number: grid-auto-rows:max-content sizes every
+   row to what it holds, and align-content:start keeps the column packed at the top so the paper follows the head instead
+   of overlapping it. Measured on a one-line-how lab at 370x421 and 370x700, both languages. (18 Dec 2026) */
+html.embed .gr { grid-auto-rows: max-content; align-content: start; }
+
+/* Grammar at the short box: the sentence to fix and the box the child types into were 8px apart at the near edge and
+   3.4 screens apart in fact - the task chip ended at 163.6 and the textarea started at 177.6 in a 185.4 box. The paper
+   and the textarea tighten here and nothing else does: the head keeps its own height because compressing it clipped its
+   title in a screenshot I read, and the step buttons keep the 34px floor. Measured on c05-english-eesa1-ch09-fix at
+   370x421: the sentence and all but the last 23px of the answer box are on one screen, down from 3.4 screens.
+   (18 Dec 2026) */
+@media (max-height: 560px) {
+  /* `.gr` is a grid with height:100% and default align-content, so its rows compressed to fit the box instead of taking
+     their content height - the head row came out 24px around a title, an icon and a how-line that need about 72, and the
+     title was clipped at the top edge at rest. align-content:start gives every row its own height and lets the column
+     scroll, the way .sh and .dt-wrap already do. Same class as the sort bins and the measure band: a row with no floor. */
+  html.embed .gr { gap: 8px; }
+  /* The head row was 24px around a 42.7px block of title and how-line, and the title was clipped at the top edge: an
+     item with overflow:hidden has an automatic minimum size of 0, so in a grid with a definite height its row shrinks to
+     whatever is left. A floor is what it needs, the same as the sort bins and the measure band. 52px is the icon (34)
+     plus the head's own padding, and the column scrolls for the rest. */
+  html.embed .gr-steps { gap: 6px; }
+  html.embed .gr-step { width: 34px; height: 34px; font-size: .9rem; }
+  html.embed .gr-paper { padding: 6px 8px 6px 14px; gap: 6px; }
+  html.embed .gr-task { padding: 3px 9px; font-size: .86rem; line-height: 1.25; }
+  html.embed .gr-ta { min-height: 66px; font-size: 1rem; padding: 6px 9px; line-height: 1.35; }
+  /* The band's how-line goes at this height. A title plus a two-line how-line is 72px of a 185px stage - 39% of the whole
+     stage given to the header, on the one lab type whose point is the box the child types into - and the line restates
+     what the guide's step and the task chip already say on the same screen. Hiding it returns the head to its content:
+     icon plus title. Measured on a one-line-how lab and to be measured on a two-line one. (18 Dec 2026) */
+  html.embed .gr-how { display: none; }
+  /* With the how-line gone the row is held open by the icon (48) plus the head's padding (24) - 72px for a title that
+     needs 20. Icon and padding come down with it, so the band is the title and nothing else. */
+  html.embed .gr-ico { width: 26px; height: 26px; border-radius: 8px; }
+  html.embed .gr-ico svg { width: 18px; height: 18px; }
+  html.embed .gr-head { padding: 4px 8px; gap: 8px; }
+  html.embed .gr-title { font-size: 1rem; }
+}

@@ -1,0 +1,802 @@
+{
+ "chapter_key": "u.c08.hindi.hhml1.ch04",
+ "class": 8,
+ "subject_id": "hindi",
+ "title": "हरिद्वार (पत्र)",
+ "source": "https://ncert.nic.in/textbook.php?hhml1=0-10",
+ "topics": [
+  {
+   "n": "1",
+   "title": "A letter from Haridwar: the journey and the city",
+   "minutes": 14,
+   "labs": [
+    "c08-hindi-hhml1-ch04-letter"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "The sights: the mountains, the Ganga, the ghat",
+   "minutes": 14,
+   "labs": [
+    "c08-hindi-hhml1-ch04-sights"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Old words of 1871 and the words we use today",
+   "minutes": 14,
+   "labs": [
+    "c08-hindi-hhml1-ch04-oldwords"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "The shape of a letter",
+   "minutes": 12,
+   "labs": [],
+   "why_no_lab": "The shape of a letter is seen best in the lesson's own letter and in the child's copy of it."
+  },
+  {
+   "n": "5",
+   "title": "If you were in Haridwar",
+   "minutes": 12,
+   "labs": [],
+   "why_no_lab": "Writing what you would do in Haridwar is a creative task for the child's own notebook."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c08-hindi-hhml1-ch04-letter",
+   "topic": "1",
+   "template": "writing",
+   "title": {
+    "en": "A letter about a journey",
+    "hi": "यात्रा के बारे में पत्र"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "informal-letter",
+    "lang": "hi",
+    "task": {
+     "en": "Aman has returned from Haridwar. Put the parts of his letter to his friend in the right places.",
+     "hi": "अमन हरिद्वार से लौटा है। उसके मित्र को लिखे पत्र के भाग सही जगह पर रखो।"
+    },
+    "parts": [
+     {
+      "id": "p1",
+      "slot": "sender",
+      "text": {
+       "en": "House 12, Station Road, Kanpur",
+       "hi": "मकान संख्या १२, स्टेशन रोड, कानपुर"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "date",
+      "text": {
+       "en": "20 October 2026",
+       "hi": "२० अक्तूबर, २०२६"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "salutation",
+      "text": {
+       "en": "Dear friend Rohan,",
+       "hi": "प्रिय मित्र रोहन,"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "body",
+      "text": {
+       "en": "Namaste! I hope you are well. I have just come back from Haridwar and I want to tell you all about it.",
+       "hi": "नमस्ते! आशा है तुम स्वस्थ होगे। मैं अभी हरिद्वार से लौटा हूँ और तुम्हें उसके बारे में सब बताना चाहता हूँ।"
+      }
+     },
+     {
+      "id": "p5",
+      "slot": "body",
+      "text": {
+       "en": "Hills surround the town on three sides and the Ganga flows with a gentle sound. In the evening, the lamps floating on the water looked beautiful.",
+       "hi": "तीन ओर से पहाड़ियाँ शहर को घेरे हुए हैं और गंगा मधुर आवाज़ के साथ बहती है। शाम को पानी पर तैरते दीपक बहुत सुंदर लगे।"
+      }
+     },
+     {
+      "id": "p6",
+      "slot": "body",
+      "text": {
+       "en": "Please come with me next time. We shall bathe at the ghats and buy sweets from the shops.",
+       "hi": "अगली बार तुम भी मेरे साथ चलना। हम घाट पर नहाएँगे और दुकानों से मिठाई खरीदेंगे।"
+      }
+     },
+     {
+      "id": "p7",
+      "slot": "close",
+      "text": {
+       "en": "Your friend,",
+       "hi": "तुम्हारा मित्र,"
+      }
+     },
+     {
+      "id": "p8",
+      "slot": "signature",
+      "text": {
+       "en": "Aman",
+       "hi": "अमन"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:p3",
+     "expect": "placed:p3",
+     "say": {
+      "en": "Tap 'Dear friend Rohan' and put it in the greeting place.",
+      "hi": "'प्रिय मित्र रोहन' को छुओ और संबोधन वाली जगह पर रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where does the writer's own address go in a letter to a friend?",
+      "hi": "मित्र को लिखे पत्र में लिखने वाले का अपना पता कहाँ आता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "At the top, on the right or left",
+       "hi": "सबसे ऊपर, दाईं या बाईं ओर"
+      },
+      {
+       "id": "b",
+       "en": "At the very end",
+       "hi": "बिल्कुल अंत में"
+      },
+      {
+       "id": "c",
+       "en": "In the middle",
+       "hi": "बीच में"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "part:p1",
+     "expect": "placed:p1",
+     "say": {
+      "en": "Put the sender's address in its place.",
+      "hi": "भेजने वाले का पता उसकी जगह पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "complete",
+     "say": {
+      "en": "Fill every place, then press Check.",
+      "hi": "सारी जगहें भरो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A letter to a friend has a fixed order: your address, the date, the greeting, the message in a few paragraphs, a closing and your name. Bharatendu Harishchandra also wrote about his trip as a letter, in the language of his time.",
+      "hi": "मित्र को लिखे पत्र का एक तय क्रम होता है: अपना पता, दिनांक, संबोधन, कुछ अनुच्छेदों में संदेश, समापन और तुम्हारा नाम। भारतेंदु हरिश्चंद्र ने भी अपनी यात्रा के बारे में पत्र लिखा था, अपने समय की भाषा में।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What comes just before the writer's name?",
+        "hi": "लेखक के नाम से ठीक पहले क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "The closing words, such as 'Your friend'",
+         "hi": "समापन के शब्द, जैसे 'तुम्हारा मित्र'"
+        },
+        {
+         "en": "The date",
+         "hi": "दिनांक"
+        },
+        {
+         "en": "The greeting",
+         "hi": "संबोधन"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The closing words come after the message and before the name.",
+        "hi": "समापन के शब्द संदेश के बाद और नाम से पहले आते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The date is at the top of the letter.",
+         "hi": "दिनांक पत्र के ऊपर लिखी जाती है।"
+        },
+        {
+         "en": "The greeting is at the start, before the message.",
+         "hi": "संबोधन आरंभ में, संदेश से पहले आता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is a greeting like 'प्रिय मित्र' used?",
+        "hi": "'प्रिय मित्र' जैसा संबोधन क्यों लिखा जाता है?"
+       },
+       "options": [
+        {
+         "en": "To start the letter politely and warmly",
+         "hi": "पत्र को शिष्टता और अपनेपन से शुरू करने के लिए"
+        },
+        {
+         "en": "To give the date",
+         "hi": "दिनांक बताने के लिए"
+        },
+        {
+         "en": "To end the letter",
+         "hi": "पत्र समाप्त करने के लिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A greeting shows how we regard the reader and opens the letter kindly.",
+        "hi": "संबोधन से पता चलता है कि हम पढ़ने वाले को कैसे मानते हैं, और वह पत्र को स्नेह से खोलता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The date has its own place and does not need a greeting.",
+         "hi": "दिनांक की अपनी जगह है, उसके लिए संबोधन नहीं चाहिए।"
+        },
+        {
+         "en": "Endings use closing words, not a greeting.",
+         "hi": "अंत में समापन के शब्द होते हैं, संबोधन नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write a letter to a friend about a place you have visited. Use all six parts in the right order.",
+      "hi": "अपने देखे किसी स्थान के बारे में मित्र को पत्र लिखो। छहों भाग सही क्रम में रखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-hindi-hhml1-ch04-sights",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "What a traveller sees",
+    "hi": "यात्री क्या देखता है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "nature",
+      "label": {
+       "en": "Made by nature",
+       "hi": "प्रकृति की देन"
+      }
+     },
+     {
+      "id": "made",
+      "label": {
+       "en": "Made by people",
+       "hi": "मनुष्य का बनाया"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "hill",
+      "text": {
+       "en": "Green hills",
+       "hi": "हरी-भरी पहाड़ियाँ"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "Hills are made by nature.",
+       "hi": "पहाड़ियाँ प्रकृति बनाती है।"
+      }
+     },
+     {
+      "id": "ganga",
+      "text": {
+       "en": "The flowing Ganga",
+       "hi": "कलकल बहती गंगा"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "A river is a natural water body.",
+       "hi": "नदी प्राकृतिक जलधारा है।"
+      }
+     },
+     {
+      "id": "tree",
+      "text": {
+       "en": "Tall trees",
+       "hi": "ऊँचे वृक्ष"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "Trees grow on their own in nature.",
+       "hi": "वृक्ष प्रकृति में अपने आप उगते हैं।"
+      }
+     },
+     {
+      "id": "bird",
+      "text": {
+       "en": "Birds on the branches",
+       "hi": "डालियों पर पक्षी"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "Birds are living creatures of nature.",
+       "hi": "पक्षी प्रकृति के जीव हैं।"
+      }
+     },
+     {
+      "id": "ghat",
+      "text": {
+       "en": "Steps at the river bank (ghat)",
+       "hi": "नदी किनारे के घाट"
+      },
+      "bin": "made",
+      "why": {
+       "en": "Ghats are built by people for bathing and prayer.",
+       "hi": "घाट लोगों ने नहाने और पूजा के लिए बनाए हैं।"
+      }
+     },
+     {
+      "id": "shop",
+      "text": {
+       "en": "Shops along the bank",
+       "hi": "किनारे की दुकानें"
+      },
+      "bin": "made",
+      "why": {
+       "en": "Shops are built by people for trade.",
+       "hi": "दुकानें लोगों ने व्यापार के लिए बनाई हैं।"
+      }
+     },
+     {
+      "id": "rail",
+      "text": {
+       "en": "The railway to the town",
+       "hi": "शहर तक जाती रेलवे लाइन"
+      },
+      "bin": "made",
+      "why": {
+       "en": "A railway is built by people.",
+       "hi": "रेलवे लाइन लोगों की बनाई होती है।"
+      }
+     },
+     {
+      "id": "bridge",
+      "text": {
+       "en": "A bridge over the stream",
+       "hi": "धारा पर बना पुल"
+      },
+      "bin": "made",
+      "why": {
+       "en": "A bridge is made by people.",
+       "hi": "पुल मनुष्य का बनाया हुआ होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:hill",
+     "expect": "placed:hill",
+     "say": {
+      "en": "Tap a card, then tap the group where it belongs.",
+      "hi": "कोई कार्ड छुओ, फिर वह समूह छुओ जिसमें वह आता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will the ghats go?",
+      "hi": "घाट किस समूह में जाएँगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Made by nature",
+       "hi": "प्रकृति की देन"
+      },
+      {
+       "id": "b",
+       "en": "Made by people",
+       "hi": "मनुष्य का बनाया"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:bridge",
+     "expect": "sorted",
+     "say": {
+      "en": "Put every card in a group, then press Check.",
+      "hi": "सारे कार्ड किसी समूह में रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A travel letter describes both what nature gives (hills, river, trees, birds) and what people have built (ghats, shops). Bharatendu Harishchandra loved travel and wrote about both in his letter on Haridwar.",
+      "hi": "यात्रा का पत्र प्रकृति की देन (पहाड़, नदी, पेड़, पक्षी) और मनुष्य के बनाए (घाट, दुकानें) दोनों का वर्णन करता है। भारतेंदु हरिश्चंद्र को यात्रा पसंद थी और उन्होंने हरिद्वार पर अपने पत्र में दोनों के बारे में लिखा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is made by people?",
+        "hi": "इनमें से कौन-सा मनुष्य का बनाया है?"
+       },
+       "options": [
+        {
+         "en": "Ghat",
+         "hi": "घाट"
+        },
+        {
+         "en": "Hill",
+         "hi": "पहाड़ी"
+        },
+        {
+         "en": "Bird",
+         "hi": "पक्षी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "People built ghats along the river for bathing and prayer.",
+        "hi": "लोगों ने नदी किनारे नहाने और पूजा के लिए घाट बनाए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Hills form without people.",
+         "hi": "पहाड़ियाँ बिना मनुष्य के बनती हैं।"
+        },
+        {
+         "en": "Birds are living beings, not built.",
+         "hi": "पक्षी जीव हैं, बनाए नहीं जाते।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look around your own town. List three things made by nature and three made by people.",
+      "hi": "अपने शहर के आसपास देखो। तीन चीज़ें प्रकृति की देन और तीन मनुष्य की बनाई लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-hindi-hhml1-ch04-oldwords",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Old words of 1871 and today's words",
+    "hi": "1871 के पुराने शब्द और आज के शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "chalke",
+      "left": {
+       "en": "छलके",
+       "hi": "छलके"
+      },
+      "right": {
+       "en": "पानी की बूँदें",
+       "hi": "पानी की बूँदें"
+      },
+      "why": {
+       "en": "छलकना is still ours: when a full glass spills, the water छलक गया. छलके are the drops that spill and jump up.",
+       "hi": "छलकना आज भी बोलते हैं: भरा गिलास छलके तो पानी छलक गया। छलके वे बूँदें हैं जो छलककर उछलती हैं।"
+      }
+     },
+     {
+      "id": "sajjan",
+      "left": {
+       "en": "सज्जन",
+       "hi": "सज्जन"
+      },
+      "right": {
+       "en": "अच्छे लोग",
+       "hi": "अच्छे लोग"
+      },
+      "why": {
+       "en": "Bharatendu gives the word to trees that give fruit even when you throw stones at them. Today we say अच्छे लोग, and we still open a letter with सज्जन.",
+       "hi": "भारतेंदु यह शब्द उन पेड़ों के लिए लिखते हैं जो पत्थर मारने पर भी फल देते हैं। आज हम अच्छे लोग कहते हैं, और पत्र आज भी सज्जन से शुरू होता है।"
+      }
+     },
+     {
+      "id": "vimukh",
+      "left": {
+       "en": "विमुख",
+       "hi": "विमुख"
+      },
+      "right": {
+       "en": "मुँह मोड़ने वाले",
+       "hi": "मुँह मोड़ने वाले"
+      },
+      "why": {
+       "en": "मुख means face, and वि- means away: people who turn their face away. Today we say मुँह मोड़ने वाले.",
+       "hi": "मुख का अर्थ मुँह है, और वि- का अर्थ दूर: जो मुँह फेर लें। आज हम मुँह मोड़ने वाले कहते हैं।"
+      }
+     },
+     {
+      "id": "tapasya",
+      "left": {
+       "en": "तपस्या",
+       "hi": "तपस्या"
+      },
+      "right": {
+       "en": "मुश्किल साधना",
+       "hi": "मुश्किल साधना"
+      },
+      "why": {
+       "en": "तपस्या is long, hard discipline done for a goal. In the letter it is the hard practice of a good life, and today we say मुश्किल साधना.",
+       "hi": "तपस्या किसी लक्ष्य के लिए लंबी, कठिन साधना है। पत्र में यह अच्छे जीवन की कठिन साधना है, और आज हम मुश्किल साधना कहते हैं।"
+      }
+     },
+     {
+      "id": "dhany",
+      "left": {
+       "en": "धन्य",
+       "hi": "धन्य"
+      },
+      "right": {
+       "en": "भाग्यशाली",
+       "hi": "भाग्यशाली"
+      },
+      "why": {
+       "en": "धन्य means blessed, fortunate. It has not gone: we still say धन्यवाद, and a lucky person is भाग्यशाली.",
+       "hi": "धन्य का अर्थ है कृतार्थ, भाग्य वाला। यह गया नहीं: हम आज भी धन्यवाद कहते हैं, और भाग्य वाले को भाग्यशाली।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:chalke",
+     "expect": "matched:chalke",
+     "say": {
+      "en": "Tap छलके on the left, then tap the word we would use today.",
+      "hi": "बाईं ओर छलके छुओ, फिर वह शब्द छुओ जो आज बोलते हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In 'जल के छलके पास ही ठंढे-ठंढे आते थे', what are the छलके?",
+      "hi": "'जल के छलके पास ही ठंढे-ठंढे आते थे' में छलके क्या हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Pots of water",
+       "hi": "पानी के बर्तन"
+      },
+      {
+       "id": "b",
+       "en": "Drops of water thrown up by the stream",
+       "hi": "धारा से उछलती पानी की बूँदें"
+      },
+      {
+       "id": "c",
+       "en": "Small fish",
+       "hi": "छोटी मछलियाँ"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "left:sajjan",
+     "expect": "matched:sajjan",
+     "say": {
+      "en": "Match सज्जन. It is the word the letter gives to trees.",
+      "hi": "सज्जन मिलाओ। पत्र यह शब्द पेड़ों के लिए लिखता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:dhany",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the last three pairs.",
+      "hi": "आखिरी तीन जोड़ियाँ मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "None of these words died. Everyday speech moved to shorter words, and the old ones stayed where they were needed: सज्जन in a formal letter, धन्य in धन्यवाद, छलकना in a full glass. You can work an old word out from the everyday word still inside it.",
+      "hi": "इनमें से कोई शब्द मरा नहीं। रोज़ की बोली छोटे शब्दों की तरफ़ चली गई, और पुराने शब्द वहीं रह गए जहाँ ज़रूरत थी: सज्जन औपचारिक पत्र में, धन्य धन्यवाद में, छलकना भरे गिलास में। पुराने शब्द का अर्थ उसके अंदर बचे रोज़ के शब्द से निकाला जा सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which everyday word hides inside छलके?",
+        "hi": "छलके के अंदर कौन-सा रोज़ का शब्द छिपा है?"
+       },
+       "options": [
+        {
+         "en": "छलकना",
+         "hi": "छलकना"
+        },
+        {
+         "en": "छल",
+         "hi": "छल"
+        },
+        {
+         "en": "छल्ला",
+         "hi": "छल्ला"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "छलकना gives you छलके: the drops that spill over.",
+        "hi": "छलकना से छलके बनता है: वे बूँदें जो छलक जाती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "छल means deceit, which has nothing to do with water.",
+         "hi": "छल का अर्थ धोखा है, पानी से कोई लेना-देना नहीं।"
+        },
+        {
+         "en": "छल्ला is a ring, not a drop.",
+         "hi": "छल्ला छल्ले को कहते हैं, बूँद को नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Where does the old word सज्जन still live today?",
+        "hi": "पुराना शब्द सज्जन आज कहाँ ज़िंदा है?"
+       },
+       "options": [
+        {
+         "en": "In the opening of a formal letter",
+         "hi": "औपचारिक पत्र की शुरुआत में"
+        },
+        {
+         "en": "In a shop's price list",
+         "hi": "दुकान की क़ीमत-सूची में"
+        },
+        {
+         "en": "In a train timetable",
+         "hi": "रेल की समय-सारिणी में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "सज्जन still opens a formal letter, as it did in 1871.",
+        "hi": "सज्जन आज भी औपचारिक पत्र खोलता है, जैसे 1871 में था।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A price list has numbers, not this word.",
+         "hi": "क़ीमत-सूची में आँकड़े होते हैं, यह शब्द नहीं।"
+        },
+        {
+         "en": "A timetable has times and station names.",
+         "hi": "समय-सारिणी में समय और स्टेशन के नाम होते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say each pair aloud, then make one sentence with the old word and one with today's word.",
+      "hi": "हर जोड़ी बोलकर पढ़ो, फिर पुराने शब्द से एक वाक्य और आज के शब्द से एक वाक्य बनाओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the letter",
+   "shows": "Ganga flowing past ghat steps with hills behind, morning mist; a few distant silhouettes",
+   "view": "Wide, from the opposite bank",
+   "right": "Steps, river, hills and temple spires correct for Haridwar region",
+   "avoid": "Visible faces, signboards"
+  },
+  {
+   "n": 2,
+   "kind": "MAP",
+   "topic": "1",
+   "use": "Where is Haridwar?",
+   "shows": "A terrain base of Uttarakhand foothills with the Ganga leaving the mountains, no names or borders",
+   "view": "Top-down, 16:9",
+   "right": "Real river path and foothill relief",
+   "avoid": "Place names, borders"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Letter parts",
+   "shows": "A sheet of plain letter paper with an inkpot and a fountain pen, cut-out",
+   "view": "Slight angle",
+   "right": "Blank paper, real pen",
+   "avoid": "Any writing"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Sort: ghat",
+   "shows": "Stone steps (ghat) going down to the river with diyas on the last step",
+   "view": "Low, side on",
+   "right": "Real ghat steps with moss, floating diyas",
+   "avoid": "Text, crowds"
+  },
+  {
+   "n": 5,
+   "kind": "SEQ",
+   "topic": "1",
+   "use": "Evening on the Ganga",
+   "shows": "Three frames of the same ghat: afternoon, sunset, lamps lit on the water",
+   "view": "Same camera, tripod",
+   "right": "Same framing across frames",
+   "avoid": "Different spots between frames"
+  },
+  {
+   "n": 6,
+   "kind": "MAC",
+   "topic": "1",
+   "use": "Words of old Hindi",
+   "shows": "A page of a hand-printed 19th-century journal showing columns of Devanagari print (public domain scan)",
+   "view": "Flat, square",
+   "right": "Authentic old print, legible texture",
+   "avoid": "Modern fonts"
+  }
+ ]
+}

@@ -1,0 +1,1401 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch01",
+ "class": 6,
+ "subject_id": "mathematics",
+ "title": {
+  "en": "Patterns in Mathematics",
+  "hi": "गणित में पैटर्न"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fegp101.pdf",
+ "topics": [
+  {
+   "n": "1.1",
+   "title": {
+    "en": "What is Mathematics? Finding and explaining patterns",
+    "hi": "गणित क्या है? पैटर्न ढूँढना और समझाना"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-pattern-hunt"
+   ]
+  },
+  {
+   "n": "1.2",
+   "title": {
+    "en": "Patterns in numbers: key number sequences",
+    "hi": "संख्याओं में पैटर्न: कुछ ख़ास क्रम"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-doubling",
+    "c06-mathematics-fegp1-ch01-virahanka"
+   ]
+  },
+  {
+   "n": "1.3",
+   "title": {
+    "en": "Visualising number sequences with dots and pictures",
+    "hi": "बिंदुओं और चित्रों से संख्या-क्रम देखना"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-triangular",
+    "c06-mathematics-fegp1-ch01-squares"
+   ]
+  },
+  {
+   "n": "1.4",
+   "title": {
+    "en": "Relations among number sequences",
+    "hi": "संख्या-क्रमों के बीच संबंध"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-odd-squares"
+   ]
+  },
+  {
+   "n": "1.5",
+   "title": {
+    "en": "Patterns in shapes: shape sequences",
+    "hi": "आकृतियों में पैटर्न: आकृति-क्रम"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-koch"
+   ]
+  },
+  {
+   "n": "1.6",
+   "title": {
+    "en": "Relation of shape sequences to number sequences",
+    "hi": "आकृति-क्रम और संख्या-क्रम का संबंध"
+   },
+   "labs": [
+    "c06-mathematics-fegp1-ch01-complete-graph"
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-mathematics-fegp1-ch01-pattern-hunt",
+   "topic": "1.1",
+   "template": "patternhunt",
+   "title": {
+    "en": "One piece does not fit",
+    "hi": "एक टुकड़ा बेमेल है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "beads",
+    "unit": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "show": 12,
+    "breaker": 6
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The beads repeat their colours, but one bead does not fit. Where is it?",
+      "hi": "मोतियों के रंग दोहराते हैं, पर एक मोती बेमेल है। वह कहाँ है?"
+     },
+     "options": [
+      {
+       "id": "end",
+       "en": "At the very end",
+       "hi": "सबसे अंत में"
+      },
+      {
+       "id": "start",
+       "en": "In the first three",
+       "hi": "पहले तीन में"
+      },
+      {
+       "id": "mid",
+       "en": "In the middle of the row",
+       "hi": "कतार के बीच में"
+      }
+     ],
+     "answer": "mid"
+    },
+    {
+     "kind": "do",
+     "target": "tile:6",
+     "expect": "found",
+     "say": {
+      "en": "Tap the bead that does not fit.",
+      "hi": "जो मोती बेमेल है उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Red, blue, green, red, blue, green: six beads are two rounds of the same three. The seventh should be red again, but it is yellow. Once you know the rule you can say what comes next, and you can spot the one piece that breaks it. Finding a rule and explaining it is what mathematics does with patterns.",
+      "hi": "लाल, नीला, हरा, लाल, नीला, हरा: छह मोती उन्हीं तीन रंगों के दो चक्कर हैं। सातवाँ फिर लाल होना चाहिए था, पर वह पीला है। जब नियम पता हो तो तुम बता सकते हो कि आगे क्या आएगा, और जो एक टुकड़ा नियम तोड़ता है उसे भी पकड़ सकते हो। नियम ढूँढना और समझाना ही गणित का काम है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The beads repeat red, blue, green. What colour is bead number 10?",
+        "hi": "मोती लाल, नीला, हरा दोहराते हैं। दसवाँ मोती किस रंग का होगा?"
+       },
+       "options": [
+        {
+         "en": "Blue",
+         "hi": "नीला"
+        },
+        {
+         "en": "Green",
+         "hi": "हरा"
+        },
+        {
+         "en": "Red",
+         "hi": "लाल"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Beads 1, 4, 7 and 10 each start a new round, so bead 10 is red.",
+        "hi": "मोती १, ४, ७ और १० हर बार नया चक्कर शुरू करते हैं, इसलिए दसवाँ मोती लाल है।"
+       },
+       "wrong": [
+        {
+         "en": "Blue comes after red, so blue is bead 11.",
+         "hi": "नीला लाल के बाद आता है, इसलिए नीला ग्यारहवाँ है।"
+        },
+        {
+         "en": "Green comes after blue, so green is bead 12.",
+         "hi": "हरा नीले के बाद आता है, इसलिए हरा बारहवाँ है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Which row follows one rule all the way to the end?",
+        "hi": "कौन-सी कतार अंत तक एक ही नियम चलती है?"
+       },
+       "options": [
+        {
+         "en": "2, 4, 6, 8, 9, 10",
+         "hi": "२, ४, ६, ८, ९, १०"
+        },
+        {
+         "en": "2, 4, 6, 9, 11, 13",
+         "hi": "२, ४, ६, ९, ११, १३"
+        },
+        {
+         "en": "2, 4, 6, 8, 10, 12",
+         "hi": "२, ४, ६, ८, १०, १२"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Every step is 2, from the first number to the last, so the rule holds all the way.",
+        "hi": "हर कदम २ का है, पहली संख्या से आख़िरी तक, इसलिए नियम अंत तक चलता है।"
+       },
+       "wrong": [
+        {
+         "en": "It goes up by 2 until 8 and then by 1, so the rule breaks at 9.",
+         "hi": "यह ८ तक २-२ बढ़ती है और फिर १, इसलिए ९ पर नियम टूट जाता है।"
+        },
+        {
+         "en": "The steps change after 6, so there is no single rule here.",
+         "hi": "६ के बाद कदम बदल जाते हैं, इसलिए यहाँ एक नियम नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap again and find the break once more without help. Then say out loud which colour bead 20 will be.",
+      "hi": "फिर से दबाओ और बिना मदद के बेमेल मोती एक बार और ढूँढो। फिर बोलकर बताओ कि बीसवाँ मोती किस रंग का होगा।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-doubling",
+   "topic": "1.2",
+   "template": "grow",
+   "title": {
+    "en": "Powers of 2: keep doubling",
+    "hi": "२ की घातें: दोगुना करते जाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "numbers",
+    "seed": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "show": 5
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "1, 2, 4, 8, 16. Each number is double the one before. What comes next?",
+      "hi": "१, २, ४, ८, १६। हर संख्या पिछली की दोगुनी है। आगे क्या आएगा?"
+     },
+     "options": [
+      {
+       "id": "32",
+       "en": "32",
+       "hi": "३२"
+      },
+      {
+       "id": "24",
+       "en": "24",
+       "hi": "२४"
+      },
+      {
+       "id": "20",
+       "en": "20",
+       "hi": "२०"
+      }
+     ],
+     "answer": "32"
+    },
+    {
+     "kind": "do",
+     "target": "tile:0",
+     "expect": "answered:right",
+     "say": {
+      "en": "Tap the number you think comes next.",
+      "hi": "जो संख्या तुम्हारे हिसाब से आगे आएगी उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Now tap the rule key and read what the row is doing.",
+      "hi": "अब नियम की कुंजी दबाओ और पढ़ो कि कतार क्या कर रही है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Double 16 is 32, so 32 is the next term. The step is not the same amount each time, it is the same jump: times 2. That is why the row grows so fast: ten doublings from 1 take you past a thousand.",
+      "hi": "१६ का दोगुना ३२ है, इसलिए अगला पद ३२ है। हर बार एक जैसा जोड़ नहीं जुड़ता, हर बार एक जैसी छलाँग है: २ से गुणा। इसीलिए कतार इतनी तेज़ बढ़ती है: १ से दस बार दोगुना करो तो हज़ार के पार पहुँच जाते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is double 32?",
+        "hi": "३२ का दोगुना कितना है?"
+       },
+       "options": [
+        {
+         "en": "62",
+         "hi": "६२"
+        },
+        {
+         "en": "64",
+         "hi": "६४"
+        },
+        {
+         "en": "34",
+         "hi": "३४"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "32 + 32 = 64, and 32 × 2 = 64.",
+        "hi": "३२ + ३२ = ६४, और ३२ × २ = ६४."
+       },
+       "wrong": [
+        {
+         "en": "62 comes from doubling 31, not 32.",
+         "hi": "६२ तो ३१ का दोगुना है, ३२ का नहीं।"
+        },
+        "",
+        {
+         "en": "34 comes from adding 2, not from doubling.",
+         "hi": "३४ में २ जोड़ा गया है, दोगुना नहीं किया गया।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which number does NOT belong in 1, 2, 4, 8, 16, ...?",
+        "hi": "कौन-सी संख्या १, २, ४, ८, १६, ... में नहीं आती?"
+       },
+       "options": [
+        {
+         "en": "64",
+         "hi": "६४"
+        },
+        {
+         "en": "48",
+         "hi": "४८"
+        },
+        {
+         "en": "32",
+         "hi": "३२"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Every term is a power of 2: 1, 2, 4, 8, 16, 32, 64. 48 sits between 32 and 64, so the row never lands on it.",
+        "hi": "हर पद २ की घात है: १, २, ४, ८, १६, ३२, ६४। ४८, ३२ और ६४ के बीच है, इसलिए कतार उस पर कभी नहीं पहुँचती।"
+       },
+       "wrong": [
+        {
+         "en": "64 is 32 doubled, so it does belong.",
+         "hi": "६४ तो ३२ का दोगुना है, इसलिए वह आता है।"
+        },
+        "",
+        {
+         "en": "32 is 16 doubled, so it does belong.",
+         "hi": "३२ तो १६ का दोगुना है, इसलिए वह आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the rail with more terms. Count how many doublings it takes to pass 100.",
+      "hi": "कतार में और पद भरो। गिनो कि १०० के पार जाने में कितनी बार दोगुना करना पड़ता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-virahanka",
+   "topic": "1.2",
+   "template": "grow",
+   "title": {
+    "en": "Virahanka numbers: add the last two",
+    "hi": "विरहांक संख्याएँ: पिछले दो जोड़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "kind": "numbers",
+    "seed": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "rule": "fib",
+    "show": 6
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "1, 2, 3, 5, 8. Look at how each number is made. What comes next?",
+      "hi": "१, २, ३, ५, ८। देखो हर संख्या कैसे बनती है। आगे क्या आएगा?"
+     },
+     "options": [
+      {
+       "id": "16",
+       "en": "16",
+       "hi": "१६"
+      },
+      {
+       "id": "13",
+       "en": "13",
+       "hi": "१३"
+      },
+      {
+       "id": "11",
+       "en": "11",
+       "hi": "११"
+      }
+     ],
+     "answer": "13"
+    },
+    {
+     "kind": "do",
+     "target": "tile:3",
+     "expect": "answered:right",
+     "say": {
+      "en": "Tap the number that comes next.",
+      "hi": "जो संख्या आगे आएगी उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Tap the rule key and see the rule in words.",
+      "hi": "नियम की कुंजी दबाओ और नियम शब्दों में देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8, so next is 5 + 8 = 13. Every number is the sum of the two before it. Poets in India counted the ways to string long and short syllables together, and got this same row; it is named after Virahanka.",
+      "hi": "१ + २ = ३, २ + ३ = ५, ३ + ५ = ८, इसलिए आगे ५ + ८ = १३ है। हर संख्या अपने पिछले दो का जोड़ है। भारत के कवियों ने लंबे और छोटे अक्षरों को जोड़ने के तरीके गिने और उन्हें यही कतार मिली; इसका नाम विरहांक पर पड़ा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What comes after 8 and 13 in this row?",
+        "hi": "इस कतार में ८ और १३ के बाद क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "21",
+         "hi": "२१"
+        },
+        {
+         "en": "20",
+         "hi": "२०"
+        },
+        {
+         "en": "23",
+         "hi": "२३"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "8 + 13 = 21, so the next number is 21.",
+        "hi": "८ + १३ = २१, इसलिए अगली संख्या २१ है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "20 comes from adding 7, not from adding the last two numbers.",
+         "hi": "२० में ७ जुड़ा है, पिछले दो संख्याएँ नहीं जुड़ीं।"
+        },
+        {
+         "en": "23 comes from adding 10, not from adding the last two numbers.",
+         "hi": "२३ में १० जुड़ा है, पिछले दो संख्याएँ नहीं जुड़ीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which rule makes 1, 2, 3, 5, 8?",
+        "hi": "१, २, ३, ५, ८ किस नियम से बनती है?"
+       },
+       "options": [
+        {
+         "en": "Add the last two numbers",
+         "hi": "पिछली दो संख्याएँ जोड़ो"
+        },
+        {
+         "en": "Add 2 each time",
+         "hi": "हर बार २ जोड़ो"
+        },
+        {
+         "en": "Double each time",
+         "hi": "हर बार दोगुना करो"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "1 + 2 = 3 and 2 + 3 = 5, so each number is the sum of the two before it.",
+        "hi": "१ + २ = ३ और २ + ३ = ५, इसलिए हर संख्या अपने पिछले दो का जोड़ है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Adding 2 would give 1, 3, 5, 7, which is not this row.",
+         "hi": "२ जोड़ने से १, ३, ५, ७ बनता, यह कतार वह नहीं है।"
+        },
+        {
+         "en": "Doubling would give 1, 2, 4, 8, which skips 3 and 5.",
+         "hi": "दोगुना करने से १, २, ४, ८ बनता, जिसमें ३ और ५ छूट जाते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Keep adding terms until the rail is full. Say where the row passes 100 before you tap.",
+      "hi": "कतार भरने तक पद जोड़ते रहो। दबाने से पहले बताओ कि कतार १०० के पास कहाँ पहुँचती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-triangular",
+   "topic": "1.3",
+   "template": "grow",
+   "title": {
+    "en": "Triangular numbers with dots",
+    "hi": "बिंदुओं से त्रिकोणीय संख्याएँ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "kind": "figurate",
+    "rule": "triangular",
+    "show": 4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each triangle gets one more dot in its bottom row than the row above. How many dots in the next triangle?",
+      "hi": "हर त्रिभुज की सबसे नीचे की कतार में ऊपर की कतार से एक बिंदु ज़्यादा है। अगले त्रिभुज में कितने बिंदु होंगे?"
+     },
+     "options": [
+      {
+       "id": "12",
+       "en": "12",
+       "hi": "१२"
+      },
+      {
+       "id": "18",
+       "en": "18",
+       "hi": "१८"
+      },
+      {
+       "id": "15",
+       "en": "15",
+       "hi": "१५"
+      }
+     ],
+     "answer": "15"
+    },
+    {
+     "kind": "do",
+     "target": "tile:1",
+     "expect": "answered:right",
+     "say": {
+      "en": "Tap the triangle that comes next.",
+      "hi": "जो त्रिभुज आगे आएगा उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Tap the rule key and read how the triangles grow.",
+      "hi": "नियम की कुंजी दबाओ और पढ़ो कि त्रिभुज कैसे बढ़ते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The triangles hold 1, 3, 6, 10 and then 15 dots. Each new triangle adds a bottom row one dot longer than the row above it, so the counts run 1, then 1 + 2, then 1 + 2 + 3, then 1 + 2 + 3 + 4, and so on.",
+      "hi": "त्रिभुजों में १, ३, ६, १० और फिर १५ बिंदु होते हैं। हर नया त्रिभुज नीचे एक कतार जोड़ता है जो ऊपर की कतार से एक बिंदु लंबी है, इसलिए गिनती चलती है १, फिर १ + २, फिर १ + २ + ३, फिर १ + २ + ३ + ४, और ऐसे ही।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a triangular number?",
+        "hi": "इनमें से कौन-सी संख्या त्रिकोणीय है?"
+       },
+       "options": [
+        {
+         "en": "18",
+         "hi": "१८"
+        },
+        {
+         "en": "20",
+         "hi": "२०"
+        },
+        {
+         "en": "15",
+         "hi": "१५"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The triangular numbers are 1, 3, 6, 10, 15, 21, so 15 is one of them.",
+        "hi": "त्रिकोणीय संख्याएँ १, ३, ६, १०, १५, २१ हैं, इसलिए १५ उनमें है।"
+       },
+       "wrong": [
+        {
+         "en": "18 would need a triangle with rows 1 to 5 and a bit, so it never lands there.",
+         "hi": "१८ के लिए १ से ५ तक की कतारें और कुछ और चाहिए, वहाँ त्रिभुज कभी नहीं पहुँचता।"
+        },
+        {
+         "en": "20 sits between 15 and 21, so no triangle holds 20 dots.",
+         "hi": "२०, १५ और २१ के बीच है, इसलिए किसी त्रिभुज में २० बिंदु नहीं होते।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "The triangle with 21 dots has how many rows?",
+        "hi": "जिस त्रिभुज में २१ बिंदु हैं, उसमें कितनी कतारें हैं?"
+       },
+       "options": [
+        {
+         "en": "5",
+         "hi": "५"
+        },
+        {
+         "en": "7",
+         "hi": "७"
+        },
+        {
+         "en": "6",
+         "hi": "६"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "1 + 2 + 3 + 4 + 5 + 6 = 21, so the triangle has 6 rows.",
+        "hi": "१ + २ + ३ + ४ + ५ + ६ = २१, इसलिए त्रिभुज में ६ कतारें हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Five rows give 1 + 2 + 3 + 4 + 5 = 15 dots.",
+         "hi": "पाँच कतारें १ + २ + ३ + ४ + ५ = १५ बिंदु देती हैं।"
+        },
+        {
+         "en": "Seven rows give 28 dots, seven too many.",
+         "hi": "सात कतारें २८ बिंदु देती हैं, सात ज़्यादा।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the rail. Before each tap, say how many dots the next triangle needs and how long its bottom row will be.",
+      "hi": "कतार भरो। हर बार दबाने से पहले बताओ कि अगले त्रिभुज में कितने बिंदु चाहिए और उसकी नीचे की कतार कितनी लंबी होगी।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-squares",
+   "topic": "1.3",
+   "template": "grow",
+   "title": {
+    "en": "Square numbers with dots",
+    "hi": "बिंदुओं से वर्ग संख्याएँ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "figurate",
+    "rule": "square",
+    "show": 3
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each square has one more dot in every row and one more row. How many dots in the next square?",
+      "hi": "हर वर्ग में हर कतार में एक बिंदु और एक कतार ज़्यादा है। अगले वर्ग में कितने बिंदु होंगे?"
+     },
+     "options": [
+      {
+       "id": "16",
+       "en": "16",
+       "hi": "१६"
+      },
+      {
+       "id": "12",
+       "en": "12",
+       "hi": "१२"
+      },
+      {
+       "id": "20",
+       "en": "20",
+       "hi": "२०"
+      }
+     ],
+     "answer": "16"
+    },
+    {
+     "kind": "do",
+     "target": "tile:0",
+     "expect": "answered:right",
+     "say": {
+      "en": "Tap the square that comes next.",
+      "hi": "जो वर्ग आगे आएगा उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Tap the rule key and read how the squares grow.",
+      "hi": "नियम की कुंजी दबाओ और पढ़ो कि वर्ग कैसे बढ़ते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "1, 4, 9, 16: the dots fill a square each time, so every number is its side multiplied by itself. After 3 rows of 3 comes 4 rows of 4, which is 16 dots.",
+      "hi": "१, ४, ९, १६: हर बार बिंदु एक वर्ग भर देते हैं, इसलिए हर संख्या अपनी भुजा को खुद से गुणा करने पर आती है। ३ की ३ कतारों के बाद ४ की ४ कतारें आती हैं, यानी १६ बिंदु।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a square number?",
+        "hi": "इनमें से कौन-सी संख्या वर्ग संख्या है?"
+       },
+       "options": [
+        {
+         "en": "24",
+         "hi": "२४"
+        },
+        {
+         "en": "25",
+         "hi": "२५"
+        },
+        {
+         "en": "20",
+         "hi": "२०"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "25 dots make 5 rows of 5, so 25 is a square number.",
+        "hi": "२५ बिंदु ५ की ५ कतारें बनाते हैं, इसलिए २५ वर्ग संख्या है।"
+       },
+       "wrong": [
+        {
+         "en": "24 dots make a 4 by 6 rectangle, not a square.",
+         "hi": "२४ बिंदु ४ गुणा ६ का आयत बनाते हैं, वर्ग नहीं।"
+        },
+        "",
+        {
+         "en": "20 dots make a 4 by 5 rectangle, not a square.",
+         "hi": "२० बिंदु ४ गुणा ५ का आयत बनाते हैं, वर्ग नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A square number is made of 36 dots. How many rows does it have?",
+        "hi": "एक वर्ग संख्या ३६ बिंदुओं से बनी है। उसमें कितनी कतारें हैं?"
+       },
+       "options": [
+        {
+         "en": "9",
+         "hi": "९"
+        },
+        {
+         "en": "6",
+         "hi": "६"
+        },
+        {
+         "en": "5",
+         "hi": "५"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "6 rows of 6 dots make 36, so the square has 6 rows.",
+        "hi": "६ की ६ कतारें ३६ बिंदु बनाती हैं, इसलिए वर्ग में ६ कतारें हैं।"
+       },
+       "wrong": [
+        {
+         "en": "9 rows of 9 make 81 dots, not 36.",
+         "hi": "९ की ९ कतारें ८१ बिंदु बनाती हैं, ३६ नहीं।"
+        },
+        "",
+        {
+         "en": "5 rows of 5 make 25 dots, not 36.",
+         "hi": "५ की ५ कतारें २५ बिंदु बनाती हैं, ३६ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill the rail and say each square as rows times rows. Then say which square comes after 16 without tapping.",
+      "hi": "कतार भरो और हर वर्ग को कतारें गुणा कतारें बोलकर कहो। फिर बिना दबाए बताओ कि १६ के बाद कौन-सा वर्ग आएगा।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-odd-squares",
+   "topic": "1.4",
+   "template": "layers",
+   "title": {
+    "en": "Adding odd numbers makes squares",
+    "hi": "विषम संख्याएँ जोड़ने से वर्ग बनते हैं"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "size": 5
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The dots make a 3 by 3 square. The next layer goes right round the edge. How many dots will it add?",
+      "hi": "बिंदु ३ गुणा ३ का वर्ग बनाते हैं। अगली परत किनारे के चारों ओर जाती है। वह कितने बिंदु जोड़ेगी?"
+     },
+     "options": [
+      {
+       "id": "9",
+       "en": "9",
+       "hi": "९"
+      },
+      {
+       "id": "7",
+       "en": "7",
+       "hi": "७"
+      },
+      {
+       "id": "6",
+       "en": "6",
+       "hi": "६"
+      }
+     ],
+     "answer": "7"
+    },
+    {
+     "kind": "do",
+     "target": "layer",
+     "expect": "added",
+     "say": {
+      "en": "Tap add a layer and watch where the new dots go.",
+      "hi": "परत जोड़ो दबाओ और देखो नए बिंदु कहाँ जाते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "layer",
+     "expect": "added",
+     "say": {
+      "en": "Add the next layer.",
+      "hi": "अगली परत जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "layer",
+     "expect": "added",
+     "say": {
+      "en": "One more layer, and watch the total.",
+      "hi": "एक और परत, और कुल जोड़ देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each layer is an L: down one side and along the bottom. The layers are 1, 3, 5, 7: the odd numbers, two more each time. Four layers give 1 + 3 + 5 + 7 = 16, and 16 dots make a 4 by 4 square. Add the odd numbers from 1 and you always land on a square number.",
+      "hi": "हर परत एक L है: एक किनारे से नीचे और नीचे की तरफ़। परतें हैं १, ३, ५, ७: विषम संख्याएँ, हर बार दो ज़्यादा। चार परतें १ + ३ + ५ + ७ = १६ देती हैं, और १६ बिंदु ४ गुणा ४ का वर्ग बनाते हैं। १ से शुरू करके विषम संख्याएँ जोड़ो और तुम हमेशा किसी वर्ग संख्या पर पहुँचोगे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "1 + 3 + 5 + 7 + 9 = ?",
+        "hi": "१ + ३ + ५ + ७ + ९ का जोड़ कितना है?"
+       },
+       "options": [
+        {
+         "en": "25",
+         "hi": "२५"
+        },
+        {
+         "en": "20",
+         "hi": "२०"
+        },
+        {
+         "en": "24",
+         "hi": "२४"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Five odd numbers added from 1 make 5 × 5 = 25.",
+        "hi": "१ से शुरू करके पाँच विषम संख्याएँ जोड़ने पर ५ × ५ = २५ बनता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "20 is not reached by adding odds from 1; five of them make 25.",
+         "hi": "१ से विषम संख्याएँ जोड़कर २० नहीं आता; पाँच विषम २५ बनाते हैं।"
+        },
+        {
+         "en": "24 is not a square number, so no run of odd numbers from 1 can land on it.",
+         "hi": "२४ वर्ग संख्या नहीं है, इसलिए १ से शुरू होने वाली विषम संख्याएँ उस पर नहीं पहुँचतीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which layer adds 11 dots?",
+        "hi": "कौन-सी परत ११ बिंदु जोड़ती है?"
+       },
+       "options": [
+        {
+         "en": "The sixth",
+         "hi": "छठी"
+        },
+        {
+         "en": "The fifth",
+         "hi": "पाँचवीं"
+        },
+        {
+         "en": "The eleventh",
+         "hi": "ग्यारहवीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Layer k adds 2k - 1 dots, and 2 × 6 - 1 = 11, so it is the sixth layer.",
+        "hi": "हर परत पिछली से दो ज़्यादा जोड़ती है, इसलिए छठी परत ११ बिंदु जोड़ती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The fifth layer adds 2 × 5 - 1 = 9 dots.",
+         "hi": "पाँचवीं परत २ × ५ - १ = ९ बिंदु जोड़ती है।"
+        },
+        {
+         "en": "The eleventh layer adds 21 dots, not 11.",
+         "hi": "ग्यारहवीं परत २१ बिंदु जोड़ती है, ११ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add layers until the square is full. Say the running total before each tap, then check it against the sum line.",
+      "hi": "वर्ग भरने तक परतें जोड़ो। हर बार दबाने से पहले कुल जोड़ बोलो, फिर उसे जोड़ की पंक्ति से मिलाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-koch",
+   "topic": "1.5",
+   "template": "snowflake",
+   "title": {
+    "en": "The Koch snowflake grows",
+    "hi": "कोच हिमकण का बढ़ना"
+   },
+   "minutes": 6,
+   "level": "stretch",
+   "config": {
+    "stages": 4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One rule: cut every edge in three and put a bump on the middle third. The triangle has 3 edges. How many edges after one step?",
+      "hi": "एक नियम: हर किनारे को तीन हिस्सों में काटो और बीच वाले हिस्से पर उभार बनाओ। त्रिभुज में ३ किनारे हैं। एक चरण के बाद कितने किनारे होंगे?"
+     },
+     "options": [
+      {
+       "id": "9",
+       "en": "9",
+       "hi": "९"
+      },
+      {
+       "id": "6",
+       "en": "6",
+       "hi": "६"
+      },
+      {
+       "id": "12",
+       "en": "12",
+       "hi": "१२"
+      }
+     ],
+     "answer": "12"
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "grown",
+     "say": {
+      "en": "Tap next stage and count the edges in the drawing.",
+      "hi": "अगला चरण दबाओ और चित्र में किनारे गिनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "grown",
+     "say": {
+      "en": "One more stage.",
+      "hi": "एक और चरण।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "grown",
+     "say": {
+      "en": "Third stage: the bumps get their own bumps. Count the edges now.",
+      "hi": "तीसरा चरण: उभारों पर भी उभार बनते हैं। अब किनारे गिनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "complete",
+     "say": {
+      "en": "The last stage the lab builds. Count the edges one final time.",
+      "hi": "यह आख़िरी चरण है जो यह लैब बनाती है। एक बार और किनारे गिनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every edge becomes four edges, so 3 edges become 12, then 48, then 192. It is the same rule at a smaller size, every time. The drawing always fits the same box, yet the perimeter keeps growing: 3, then 4, then 5.33, then 7.11.",
+      "hi": "हर किनारा चार किनारे बन जाता है, इसलिए ३ किनारे १२ बनते हैं, फिर ४८, फिर १९२। हर बार वही नियम, छोटे आकार में। चित्र हमेशा उसी डिब्बे में फ़िट रहता है, फिर भी परिमाप बढ़ता जाता है: ३, फिर ४, फिर ५.३३, फिर ७.११।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many edges does the curve have at stage 3?",
+        "hi": "चरण ३ पर वक्र में कितने किनारे हैं?"
+       },
+       "options": [
+        {
+         "en": "48",
+         "hi": "४८"
+        },
+        {
+         "en": "64",
+         "hi": "६४"
+        },
+        {
+         "en": "192",
+         "hi": "१९२"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Edges are 3 × 4 × 4 × 4 = 192 at stage 3.",
+        "hi": "चरण ३ पर किनारे ३ × ४ × ४ × ४ = १९२ हैं।"
+       },
+       "wrong": [
+        {
+         "en": "48 is stage 2, one step behind.",
+         "hi": "४८ चरण २ है, एक चरण पीछे।"
+        },
+        {
+         "en": "64 counts only one side of the triangle, not all three.",
+         "hi": "६४ सिर्फ़ त्रिभुज की एक भुजा गिनता है, तीनों नहीं।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "As the stages go up, what happens to the perimeter?",
+        "hi": "चरण बढ़ने पर परिमाप का क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "It stays the same",
+         "hi": "वह वैसा ही रहता है"
+        },
+        {
+         "en": "It gets shorter",
+         "hi": "वह छोटा होता जाता है"
+        },
+        {
+         "en": "It keeps growing",
+         "hi": "वह बढ़ता जाता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Each edge is a third as long, but there are four times as many, so the perimeter is multiplied by 4/3 every stage.",
+        "hi": "हर किनारा एक-तिहाई लंबा होता है, पर चार गुना ज़्यादा होते हैं, इसलिए हर चरण पर परिमाप ४/३ गुना हो जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "It only looks the same because the drawing is scaled down; the length keeps growing.",
+         "hi": "वह एक जैसा सिर्फ़ इसलिए लगता है कि चित्र छोटा कर दिया जाता है; लंबाई बढ़ती रहती है।"
+        },
+        {
+         "en": "Nothing in the rule takes length away, so it cannot get shorter.",
+         "hi": "नियम में कहीं लंबाई घटती नहीं, इसलिए वह छोटा नहीं हो सकता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go to the last stage. Count the edges along one side of the triangle: 4 × 4 × 4 × 4 = 256.",
+      "hi": "आख़िरी चरण तक जाओ। त्रिभुज की एक भुजा पर किनारे गिनो: ४ × ४ × ४ × ४ = २५६।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch01-complete-graph",
+   "topic": "1.6",
+   "template": "joinpoints",
+   "title": {
+    "en": "Join every pair: lines and triangular numbers",
+    "hi": "हर जोड़े को जोड़ो: रेखाएँ और त्रिकोणीय संख्याएँ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "points": 6
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Four points on the circle, and you join every pair. How many lines will there be?",
+      "hi": "वृत्त पर चार बिंदु हैं, और तुम हर जोड़े को जोड़ते हो। कितनी रेखाएँ बनेंगी?"
+     },
+     "options": [
+      {
+       "id": "6",
+       "en": "6",
+       "hi": "६"
+      },
+      {
+       "id": "4",
+       "en": "4",
+       "hi": "४"
+      },
+      {
+       "id": "8",
+       "en": "8",
+       "hi": "८"
+      }
+     ],
+     "answer": "6"
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "added",
+     "say": {
+      "en": "Tap add a point and count the orange lines it makes.",
+      "hi": "बिंदु जोड़ो दबाओ और गिनो कि वह कितनी नारंगी रेखाएँ बनाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "added",
+     "say": {
+      "en": "Add the next point.",
+      "hi": "अगला बिंदु जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "complete",
+     "say": {
+      "en": "Add the last point. The circle is full and every pair is joined.",
+      "hi": "आख़िरी बिंदु जोड़ो। वृत्त भर गया और हर जोड़ा जुड़ गया।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A new point joins every point already there. Three points give 3 lines; a fourth adds 3 more, so 6; a fifth adds 4 more, so 10; a sixth adds 5 more, so 15. The counts are 1 + 2 + 3 + 4 + 5: the triangular numbers you met with dots, now drawn as lines.",
+      "hi": "नया बिंदु पहले से मौजूद हर बिंदु से जुड़ता है। तीन बिंदु ३ रेखाएँ देते हैं; चौथा ३ और जोड़ता है, यानी ६; पाँचवाँ ४ और, यानी १०; छठा ५ और, यानी १५। गिनती है १ + २ + ३ + ४ + ५: वही त्रिकोणीय संख्याएँ जो बिंदुओं में मिली थीं, अब रेखाओं में।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many lines join every pair of 5 points?",
+        "hi": "५ बिंदुओं के हर जोड़े को जोड़ने पर कितनी रेखाएँ बनती हैं?"
+       },
+       "options": [
+        {
+         "en": "12",
+         "hi": "१२"
+        },
+        {
+         "en": "10",
+         "hi": "१०"
+        },
+        {
+         "en": "8",
+         "hi": "८"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "1 + 2 + 3 + 4 = 10, and 5 × 4 ÷ 2 = 10.",
+        "hi": "१ + २ + ३ + ४ = १०, और ५ × ४ ÷ २ = १०."
+       },
+       "wrong": [
+        {
+         "en": "12 would be 4 points counted with 6 lines twice over.",
+         "hi": "१२ में ४ बिंदुओं की ६ रेखाएँ दो बार गिनी गई हैं।"
+        },
+        "",
+        {
+         "en": "8 comes from adding 2 and 6, not the run 1 + 2 + 3 + 4.",
+         "hi": "८ में २ और ६ जुड़े हैं, १ + २ + ३ + ४ नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which sequence counts the lines as you add points?",
+        "hi": "बिंदु जोड़ते जाने पर रेखाओं की गिनती कौन-सी कतार बनाती है?"
+       },
+       "options": [
+        {
+         "en": "The powers of 2: 4, 8, 16, 32",
+         "hi": "२ की घातें: ४, ८, १६, ३२"
+        },
+        {
+         "en": "The triangular numbers: 3, 6, 10, 15",
+         "hi": "त्रिकोणीय संख्याएँ: ३, ६, १०, १५"
+        },
+        {
+         "en": "The square numbers: 4, 9, 16, 25",
+         "hi": "वर्ग संख्याएँ: ४, ९, १६, २५"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Each new point adds one more line than the point before, so the counts are 1 + 2 + 3 + 4 + 5, the triangular numbers.",
+        "hi": "हर नया बिंदु पिछले बिंदु से एक रेखा ज़्यादा जोड़ता है, इसलिए गिनती १ + २ + ३ + ४ + ५ बनती है, यानी त्रिकोणीय संख्याएँ।"
+       },
+       "wrong": [
+        {
+         "en": "Powers of 2 double, and the line counts never double.",
+         "hi": "२ की घातें दोगुनी होती हैं, रेखाओं की गिनती कभी दुगनी नहीं होती।"
+        },
+        "",
+        {
+         "en": "Square numbers grow by odd steps, and the line counts do not.",
+         "hi": "वर्ग संख्याएँ विषम कदमों से बढ़ती हैं, रेखाओं की गिनती नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add the last point and count the orange lines. Then say how many lines 7 points would need before you try it.",
+      "hi": "आख़िरी बिंदु जोड़ो और नारंगी रेखाएँ गिनो। फिर बताओ कि ७ बिंदुओं को कितनी रेखाएँ चाहिए, इससे पहले कि तुम आज़माओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1.1",
+   "use": "Chapter hook: patterns around us",
+   "shows": "A kolam drawn in white rice-flour on a swept doorstep in the early morning, with a repeating grid of loops and dots",
+   "view": "Top-down, the whole kolam in frame, soft morning light",
+   "right": "Lines even and continuous; the dot grid regular",
+   "avoid": "Feet, faces, house numbers"
+  },
+  {
+   "n": 2,
+   "kind": "SEQ",
+   "topic": "1.3",
+   "use": "Triangular numbers lab and reader",
+   "shows": "Tamarind seeds arranged as triangles of 1, 3, 6, 10 and 15 seeds on a dark slate, one triangle per frame",
+   "view": "Top-down, same camera height and light in every frame",
+   "right": "Rows grow by exactly one seed; triangles equal-sided; counts exact",
+   "avoid": "Loose extra seeds in the frame"
+  },
+  {
+   "n": 3,
+   "kind": "SEQ",
+   "topic": "1.3",
+   "use": "Square numbers lab",
+   "shows": "Laddoos in a square steel tray: 1, then 2 by 2, 3 by 3 and 4 by 4, one arrangement per frame",
+   "view": "Top-down, identical framing",
+   "right": "Rows and columns straight; counts 1, 4, 9, 16",
+   "avoid": "Brand names, hands"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1.2",
+   "use": "Virahanka numbers: rhythm",
+   "shows": "Two hands playing a tabla pair on a cotton durrie, one hand mid-stroke",
+   "view": "Close, three-quarter view from the player’s right, warm indoor light",
+   "right": "Real tabla (dayan and bayan); natural hand position",
+   "avoid": "Faces, logos"
+  },
+  {
+   "n": 5,
+   "kind": "SEQ",
+   "topic": "1.4",
+   "use": "Odd numbers build squares",
+   "shows": "Coloured floor tiles laid as a square that grows: 1 tile, then an L of 3 in a new colour, then an L of 5, then an L of 7",
+   "view": "Top-down, four frames, same position",
+   "right": "Each L a different colour and exactly the next odd number of tiles",
+   "avoid": "Grout lines that hide the tile count"
+  },
+  {
+   "n": 6,
+   "kind": "DIA",
+   "topic": "1.5",
+   "use": "Koch snowflake stages",
+   "shows": "The Koch snowflake at stages 0, 1, 2 and 3, drawn as clean dark lines on white, same size",
+   "view": "Flat, centred, one stage per panel",
+   "right": "Each side replaced by 4 sides of one third the length; sides 3, 12, 48, 192",
+   "avoid": "Any labels or numbers"
+  },
+  {
+   "n": 7,
+   "kind": "DIA",
+   "topic": "1.6",
+   "use": "Complete graphs",
+   "shows": "Regular polygons with 2 to 6 corners, every pair of corners joined by a straight line, clean coloured lines on white",
+   "view": "Flat, one figure per panel, same size",
+   "right": "All pairs joined, no line missing or doubled",
+   "avoid": "Labels, numbers"
+  }
+ ]
+}

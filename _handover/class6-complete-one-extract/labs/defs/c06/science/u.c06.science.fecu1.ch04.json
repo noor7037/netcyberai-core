@@ -1,0 +1,879 @@
+{
+  "chapter_key": "u.c06.science.fecu1.ch04",
+  "class": 6,
+  "subject_id": "science",
+  "title": "Exploring Magnets",
+  "source": "https://ncert.nic.in/textbook/pdf/fecu104.pdf",
+  "topics": [
+    {
+      "n": "4.1",
+      "title": "Magnetic and non-magnetic materials",
+      "labs": [
+        "c06-science-fecu1-ch04-attracts"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.2",
+      "title": "Poles of a magnet",
+      "labs": [
+        "c06-science-fecu1-ch04-poles"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.3",
+      "title": "Finding directions: a freely suspended magnet and the compass",
+      "labs": [
+        "c06-science-fecu1-ch04-compass"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.4",
+      "title": "Attraction and repulsion between magnets",
+      "labs": [
+        "c06-science-fecu1-ch04-pushpull"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.5",
+      "title": "Fun with magnets: making a magnet, keeping magnets safe",
+      "labs": [],
+      "why_no_lab": "Making a magnet by stroking an iron nail is best done for real; the photo sequence of the steps shows it."
+    }
+  ],
+  "labs": [
+    {
+      "id": "c06-science-fecu1-ch04-attracts",
+      "topic": "4.1",
+      "template": "sort",
+      "title": {
+        "en": "Does a magnet pull it?",
+        "hi": "क्या चुंबक इसे खींचता है?"
+      },
+      "minutes": 7,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "mag",
+            "label": {
+              "en": "Magnetic",
+              "hi": "चुंबकीय"
+            }
+          },
+          {
+            "id": "non",
+            "label": {
+              "en": "Non-magnetic",
+              "hi": "अचुंबकीय"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "nail",
+            "text": {
+              "en": "Iron nail",
+              "hi": "लोहे की कील"
+            },
+            "bin": "mag",
+            "why": {
+              "en": "A magnet attracts iron, so the iron nail sticks.",
+              "hi": "चुंबक लोहे को आकर्षित करता है, इसलिए लोहे की कील चिपक जाती है।"
+            }
+          },
+          {
+            "id": "pin",
+            "text": {
+              "en": "Iron safety pin",
+              "hi": "लोहे की सेफ़्टी पिन"
+            },
+            "bin": "mag",
+            "why": {
+              "en": "The pin is made of iron (steel), which a magnet attracts.",
+              "hi": "पिन लोहे (स्टील) की है, जिसे चुंबक आकर्षित करता है।"
+            }
+          },
+          {
+            "id": "filings",
+            "text": {
+              "en": "Iron filings",
+              "hi": "लोहे का बुरादा"
+            },
+            "bin": "mag",
+            "why": {
+              "en": "Tiny bits of iron are pulled to the magnet.",
+              "hi": "लोहे के छोटे कण चुंबक की ओर खिंच जाते हैं।"
+            }
+          },
+          {
+            "id": "nickel",
+            "text": {
+              "en": "Nickel strip",
+              "hi": "निकल की पट्टी"
+            },
+            "bin": "mag",
+            "why": {
+              "en": "Nickel and cobalt are also attracted by a magnet.",
+              "hi": "निकल और कोबाल्ट को भी चुंबक आकर्षित करता है।"
+            }
+          },
+          {
+            "id": "eraser",
+            "text": {
+              "en": "Rubber eraser",
+              "hi": "रबर"
+            },
+            "bin": "non",
+            "why": {
+              "en": "Rubber is not attracted by a magnet.",
+              "hi": "रबर चुंबक की ओर आकर्षित नहीं होता।"
+            }
+          },
+          {
+            "id": "foil",
+            "text": {
+              "en": "Aluminium foil",
+              "hi": "ऐलुमिनियम की पन्नी"
+            },
+            "bin": "non",
+            "why": {
+              "en": "Aluminium is a metal, but a magnet does not attract it.",
+              "hi": "ऐलुमिनियम धातु है, पर चुंबक इसे आकर्षित नहीं करता।"
+            }
+          },
+          {
+            "id": "copper",
+            "text": {
+              "en": "Copper wire",
+              "hi": "ताँबे का तार"
+            },
+            "bin": "non",
+            "why": {
+              "en": "Copper is a metal, but it is non-magnetic.",
+              "hi": "ताँबा धातु है, पर अचुंबकीय है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Four things lie on the table: an iron nail, an aluminium foil, a copper wire and a rubber eraser. A magnet is held over each one. Which one will jump up to the magnet?",
+            "hi": "मेज़ पर चार चीज़ें रखी हैं: लोहे की कील, ऐलुमिनियम की पन्नी, ताँबे का तार और रबर। हर एक के ऊपर चुंबक लाया जाता है। कौन-सी चीज़ चुंबक की ओर उछल जाएगी?"
+          },
+          "options": [
+            {
+              "id": "nail",
+              "en": "The iron nail",
+              "hi": "लोहे की कील"
+            },
+            {
+              "id": "foil",
+              "en": "The aluminium foil",
+              "hi": "ऐलुमिनियम की पन्नी"
+            },
+            {
+              "id": "copper",
+              "en": "The copper wire",
+              "hi": "ताँबे का तार"
+            },
+            {
+              "id": "eraser",
+              "en": "The rubber eraser",
+              "hi": "रबर"
+            }
+          ],
+          "answer": "nail"
+        },
+        {
+          "kind": "do",
+          "target": "card:nail",
+          "then": "bin:mag",
+          "expect": "placed:nail",
+          "say": {
+            "en": "Tap the Iron nail, then the group a magnet pulls it into.",
+            "hi": "लोहे की कील छुओ, फिर वह समूह जिसमें चुंबक उसे खींचता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:pin",
+          "then": "bin:mag",
+          "expect": "placed:pin",
+          "say": {
+            "en": "Now the Iron safety pin.",
+            "hi": "अब लोहे की सेफ़्टी पिन।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:filings",
+          "then": "bin:mag",
+          "expect": "placed:filings",
+          "say": {
+            "en": "Now the Iron filings. Watch how small bits of iron behave.",
+            "hi": "अब लोहे का बुरादा। देखो लोहे के छोटे कण कैसे बरतते हैं।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:nickel",
+          "then": "bin:mag",
+          "expect": "placed:nickel",
+          "say": {
+            "en": "Now the Nickel strip. Nickel is a metal that a magnet does pull.",
+            "hi": "अब निकल की पट्टी। निकल ऐसी धातु है जिसे चुंबक खींचता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:eraser",
+          "then": "bin:non",
+          "expect": "placed:eraser",
+          "say": {
+            "en": "Now the Rubber eraser.",
+            "hi": "अब रबर।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:foil",
+          "then": "bin:non",
+          "expect": "placed:foil",
+          "say": {
+            "en": "Now the Aluminium foil. It is a metal, so watch closely where it goes.",
+            "hi": "अब ऐलुमिनियम की पन्नी। यह धातु है, इसलिए ध्यान से देखो यह कहाँ जाती है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "card:copper",
+          "then": "bin:non",
+          "expect": "placed:copper",
+          "say": {
+            "en": "Now the Copper wire. It is a metal too.",
+            "hi": "अब ताँबे का तार। यह भी धातु है।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "A magnet pulls only some metals: iron, nickel and cobalt. Aluminium and copper are metals too, but a magnet does not pull them, so they are called non-magnetic. Rubber, wood and glass are not metals at all and are non-magnetic as well. Metal and magnetic are not the same word.",
+            "hi": "चुंबक सिर्फ़ कुछ धातुओं को खींचता है: लोहा, निकल और कोबाल्ट। ऐलुमिनियम और ताँबा भी धातु हैं, पर चुंबक उन्हें नहीं खींचता, इसलिए वे अचुंबकीय कहलाते हैं। रबर, लकड़ी और काँच धातु ही नहीं हैं और वे भी अचुंबकीय हैं। धातु और चुंबकीय एक ही बात नहीं है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "A magnet picks up a steel clip but not a copper coin. What does that tell you?",
+                "hi": "चुंबक स्टील के क्लिप को उठा लेता है, पर ताँबे के सिक्के को नहीं। इससे क्या पता चलता है?"
+              },
+              "options": [
+                {
+                  "en": "Only some metals are pulled by a magnet",
+                  "hi": "सिर्फ़ कुछ धातुएँ चुंबक से खिंचती हैं"
+                },
+                {
+                  "en": "Copper is not a metal",
+                  "hi": "ताँबा धातु नहीं है"
+                },
+                {
+                  "en": "The coin was too small to lift",
+                  "hi": "सिक्का उठाने के लिए बहुत छोटा था"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Steel contains iron, which a magnet pulls. Copper is a metal but a magnet does not pull it, so being a metal is not enough.",
+                "hi": "स्टील में लोहा है, जिसे चुंबक खींचता है। ताँबा धातु है पर चुंबक उसे नहीं खींचता, इसलिए धातु होना ही काफ़ी नहीं है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Copper is a metal; a magnet simply does not pull it.",
+                  "hi": "ताँबा धातु है; चुंबक उसे खींचता ही नहीं।"
+                },
+                {
+                  "en": "Size is not the reason. A big iron bar is pulled and a small copper coin is not.",
+                  "hi": "आकार कारण नहीं है। बड़ी लोहे की छड़ खिंचती है और छोटा ताँबे का सिक्का नहीं।"
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "A magnet is dipped into a box of iron filings mixed with sand. What comes out stuck to the magnet?",
+                "hi": "चुंबक को लोहे के बुरादे और रेत के मिश्रण में डुबोया जाता है। चुंबक से चिपककर क्या निकलता है?"
+              },
+              "options": [
+                {
+                  "en": "Only the iron filings",
+                  "hi": "सिर्फ़ लोहे का बुरादा"
+                },
+                {
+                  "en": "Iron filings and sand together",
+                  "hi": "लोहे का बुरादा और रेत, दोनों"
+                },
+                {
+                  "en": "Nothing, because the mix is too heavy",
+                  "hi": "कुछ नहीं, मिश्रण बहुत भारी है"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The magnet pulls the iron and leaves the sand behind, so a magnet can separate iron from a mixture.",
+                "hi": "चुंबक लोहे को खींच लेता है और रेत पीछे छूट जाती है, इसलिए चुंबक मिश्रण से लोहा अलग कर सकता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Sand is not attracted, so it stays in the box.",
+                  "hi": "रेत आकर्षित नहीं होती, इसलिए वह डिब्बे में ही रहती है।"
+                },
+                {
+                  "en": "Weight does not stop a magnet. The iron in the mix still comes to it.",
+                  "hi": "भार चुंबक को नहीं रोकता। मिश्रण का लोहा फिर भी उससे चिपकता है।"
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "Which list has only things a magnet will pull?",
+                "hi": "किस सूची में सिर्फ़ वे चीज़ें हैं जिन्हें चुंबक खींचेगा?"
+              },
+              "options": [
+                {
+                  "en": "Iron nail, nickel strip, iron filings",
+                  "hi": "लोहे की कील, निकल की पट्टी, लोहे का बुरादा"
+                },
+                {
+                  "en": "Iron nail, copper wire, nickel strip",
+                  "hi": "लोहे की कील, ताँबे का तार, निकल की पट्टी"
+                },
+                {
+                  "en": "Nickel strip, aluminium foil, iron filings",
+                  "hi": "निकल की पट्टी, ऐलुमिनियम की पन्नी, लोहे का बुरादा"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Iron, nickel and cobalt are the metals a magnet pulls. Copper and aluminium are metals that it does not pull.",
+                "hi": "लोहा, निकल और कोबाल्ट वे धातुएँ हैं जिन्हें चुंबक खींचता है। ताँबा और ऐलुमिनियम ऐसी धातुएँ हैं जिन्हें वह नहीं खींचता।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "Copper is in that list, and a magnet does not pull copper.",
+                  "hi": "उस सूची में ताँबा है, और चुंबक ताँबे को नहीं खींचता।"
+                },
+                {
+                  "en": "Aluminium is in that list, and a magnet does not pull aluminium.",
+                  "hi": "उस सूची में ऐलुमिनियम है, और चुंबक ऐलुमिनियम को नहीं खींचता।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "With an adult, bring a magnet near ten small things at home: a spoon, a coin, a key, a pencil, a steel glass, a plastic lid and anything else you find. Write two lists, magnetic and non-magnetic, and mark which of the magnetic ones are metals.",
+            "hi": "किसी बड़े के साथ घर की दस छोटी चीज़ों के पास चुंबक ले जाओ: चम्मच, सिक्का, चाबी, पेंसिल, स्टील का गिलास, प्लास्टिक का ढक्कन और जो और मिले। दो सूचियाँ बनाओ, चुंबकीय और अचुंबकीय, और लिखो कि चुंबकीय चीज़ों में कौन-कौन धातु हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06-science-fecu1-ch04-poles",
+      "topic": "4.2",
+      "template": "field",
+      "title": {
+        "en": "Where is a magnet strongest?",
+        "hi": "चुंबक सबसे प्रबल कहाँ है?"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "source": "bar-magnet",
+        "show": "compass"
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "view:lines",
+          "expect": "lines",
+          "say": {
+            "en": "Switch to the compass view, then turn the magnet and watch the needle. Show the field lines around the bar magnet.",
+            "hi": "कंपास दृश्य चुनो, फिर चुंबक घुमाओ और सुई को देखो। छड़ चुंबक के चारों ओर क्षेत्र रेखाएँ दिखाओ।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "sprinkle",
+          "expect": "lines",
+          "say": {
+            "en": "Sprinkle the iron filings and watch where they gather.",
+            "hi": "लोहे का बुरादा छिड़को और देखो कहाँ जमता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "magnet",
+          "expect": "rotated",
+          "say": {
+            "en": "Tap the magnet to turn it a quarter turn.",
+            "hi": "चुंबक को दबाकर चौथाई घुमाव दो।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "You will sprinkle iron filings around a bar magnet. Where will most of them gather?",
+            "hi": "तुम छड़ चुंबक के चारों ओर लोहे का बुरादा छिड़कोगे। ज़्यादातर बुरादा कहाँ इकट्ठा होगा?"
+          },
+          "options": [
+            {
+              "id": "ends",
+              "en": "At the two ends",
+              "hi": "दोनों सिरों पर"
+            },
+            {
+              "id": "middle",
+              "en": "In the middle",
+              "hi": "बीच में"
+            },
+            {
+              "id": "even",
+              "en": "Evenly all along it",
+              "hi": "पूरी लंबाई पर बराबर"
+            }
+          ],
+          "answer": "ends"
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Most filings crowd at the two ends of the magnet. These ends are its poles, where the magnet is strongest: the north pole (N) and the south pole (S). Very few filings stick to the middle.",
+            "hi": "ज़्यादातर बुरादा चुंबक के दोनों सिरों पर जमा होता है। ये सिरे उसके ध्रुव हैं, जहाँ चुंबक सबसे प्रबल होता है: उत्तरी ध्रुव (N) और दक्षिणी ध्रुव (S)। बीच में बहुत कम बुरादा चिपकता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "A magnet breaks into two pieces. How many poles does each piece have?",
+                "hi": "एक चुंबक के दो टुकड़े हो जाते हैं। हर टुकड़े में कितने ध्रुव होंगे?"
+              },
+              "options": [
+                {
+                  "en": "Two: a north and a south pole",
+                  "hi": "दो: एक उत्तरी और एक दक्षिणी ध्रुव"
+                },
+                {
+                  "en": "Only one",
+                  "hi": "सिर्फ़ एक"
+                },
+                {
+                  "en": "None",
+                  "hi": "कोई नहीं"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Every magnet, however small, has two poles. A broken piece becomes a new, smaller magnet.",
+                "hi": "हर चुंबक में, चाहे वह कितना भी छोटा हो, दो ध्रुव होते हैं। टूटा टुकड़ा एक नया, छोटा चुंबक बन जाता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "A pole never exists alone. Each piece gets a new pole at the broken end.",
+                  "hi": "ध्रुव कभी अकेला नहीं होता। हर टुकड़े के टूटे सिरे पर नया ध्रुव बन जाता है।"
+                },
+                {
+                  "en": "The pieces still attract iron, so they are still magnets with poles.",
+                  "hi": "टुकड़े अब भी लोहे को आकर्षित करते हैं, इसलिए वे अब भी ध्रुवों वाले चुंबक हैं।"
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "Where on a bar magnet do the fewest filings stick?",
+                "hi": "छड़ चुंबक पर सबसे कम बुरादा कहाँ चिपकता है?"
+              },
+              "options": [
+                {
+                  "en": "At the north end",
+                  "hi": "उत्तरी सिरे पर"
+                },
+                {
+                  "en": "In the middle",
+                  "hi": "बीच में"
+                },
+                {
+                  "en": "At the south end",
+                  "hi": "दक्षिणी सिरे पर"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "The pull is weakest in the middle, so few filings stay there.",
+                "hi": "बीच में खिंचाव सबसे कम होता है, इसलिए वहाँ कम बुरादा रुकता है।"
+              },
+              "wrong": [
+                {
+                  "en": "The north end is a pole, where many filings gather.",
+                  "hi": "उत्तरी सिरा ध्रुव है, जहाँ बहुत बुरादा जमा होता है।"
+                },
+                "",
+                {
+                  "en": "The south end is also a pole and holds many filings.",
+                  "hi": "दक्षिणी सिरा भी ध्रुव है और बहुत बुरादा पकड़ता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Move the compass slowly all round the magnet. Which way does its north end point near the N pole and near the S pole?",
+            "hi": "कंपास को धीरे-धीरे चुंबक के चारों ओर घुमाओ। N ध्रुव और S ध्रुव के पास उसका उत्तरी सिरा किस ओर इशारा करता है?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06-science-fecu1-ch04-compass",
+      "topic": "4.3",
+      "template": "field",
+      "title": {
+        "en": "A compass finds north",
+        "hi": "कंपास उत्तर दिशा बताता है"
+      },
+      "minutes": 4,
+      "level": "core",
+      "config": {
+        "source": "earth",
+        "show": "compass"
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "view:lines",
+          "expect": "lines",
+          "say": {
+            "en": "Now switch back to the compass and drag its needle away from north. Show the Earth's field lines around the compass.",
+            "hi": "अब कंपास दृश्य पर लौटो और उसकी सुई को उत्तर से खींचो। कंपास के चारों ओर पृथ्वी की क्षेत्र रेखाएँ दिखाओ।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "sprinkle",
+          "expect": "lines",
+          "say": {
+            "en": "Sprinkle the filings and see which way they line up.",
+            "hi": "बुरादा छिड़को और देखो वह किस ओर कतरता है।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "compass",
+          "drag": true,
+          "dx": 60,
+          "dy": 0,
+          "expect": "moved",
+          "say": {
+            "en": "Drag the needle to one side and let go.",
+            "hi": "सुई को एक ओर खींचो और छोड़ दो।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "A bar magnet hangs freely from a thread. When it stops turning, where does its north pole point?",
+            "hi": "एक छड़ चुंबक धागे से स्वतंत्र रूप से लटका है। रुकने पर उसका उत्तरी ध्रुव किस ओर होता है?"
+          },
+          "options": [
+            {
+              "id": "north",
+              "en": "Towards the north",
+              "hi": "उत्तर की ओर"
+            },
+            {
+              "id": "east",
+              "en": "Towards the east",
+              "hi": "पूर्व की ओर"
+            },
+            {
+              "id": "any",
+              "en": "Any way, by chance",
+              "hi": "संयोग से किसी भी ओर"
+            }
+          ],
+          "answer": "north"
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "A freely hanging magnet always comes to rest pointing north and south. A compass is a small magnetic needle that can turn freely. The Earth itself behaves like a huge magnet, so the north end of the needle points north wherever you are.",
+            "hi": "स्वतंत्र रूप से लटका चुंबक हमेशा उत्तर-दक्षिण दिशा में रुकता है। कंपास एक छोटी चुंबकीय सुई है जो आसानी से घूम सकती है। पृथ्वी खुद एक विशाल चुंबक की तरह है, इसलिए तुम कहीं भी हो, सुई का उत्तरी सिरा उत्तर की ओर इशारा करता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "You are lost in a forest with a compass. How does it help?",
+                "hi": "तुम कंपास के साथ जंगल में रास्ता भूल गए हो। यह कैसे मदद करता है?"
+              },
+              "options": [
+                {
+                  "en": "Its needle shows north, so you can find all directions",
+                  "hi": "इसकी सुई उत्तर दिखाती है, तो तुम सभी दिशाएँ जान सकते हो"
+                },
+                {
+                  "en": "It shows the way home on a map by itself",
+                  "hi": "यह अपने-आप नक़्शे पर घर का रास्ता दिखाता है"
+                },
+                {
+                  "en": "It points towards the nearest iron",
+                  "hi": "यह सबसे पास के लोहे की ओर इशारा करता है"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Once you know north, south is behind you, east is on your right and west on your left.",
+                "hi": "उत्तर पता हो तो दक्षिण पीछे, पूर्व दाईं ओर और पश्चिम बाईं ओर होता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "A compass shows only direction; it has no map inside.",
+                  "hi": "कंपास सिर्फ़ दिशा बताता है; उसके अंदर कोई नक़्शा नहीं होता।"
+                },
+                {
+                  "en": "Iron close by can disturb a compass, so we keep it away from iron when we use it.",
+                  "hi": "पास का लोहा कंपास को बिगाड़ सकता है, इसलिए उपयोग के समय उसे लोहे से दूर रखते हैं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Move the compass all round the Earth. Does the needle ever point the other way? Read what the app says about the Earth's magnet.",
+            "hi": "कंपास को पृथ्वी के चारों ओर घुमाओ। क्या सुई कभी उल्टी ओर इशारा करती है? पृथ्वी के चुंबक के बारे में ऐप क्या कहता है, पढ़ो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06-science-fecu1-ch04-pushpull",
+      "topic": "4.4",
+      "template": "field",
+      "title": {
+        "en": "Like poles, unlike poles",
+        "hi": "समान ध्रुव, असमान ध्रुव"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "source": "two-magnets",
+        "show": "lines"
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "magnet",
+          "drag": true,
+          "dx": -70,
+          "dy": 0,
+          "expect": "repel",
+          "say": {
+            "en": "Drag the loose magnet towards the other one and watch the two north poles push apart.",
+            "hi": "ढीले चुंबक को दूसरे की ओर खींचो और देखो दोनों उत्तरी ध्रुव कैसे दूर धकेलते हैं।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "reverse",
+          "expect": "reversed",
+          "say": {
+            "en": "Now flip one magnet so a north pole faces a south pole.",
+            "hi": "अब एक चुंबक पलटो ताकि उत्तरी ध्रुव दक्षिणी ध्रुव के सामने हो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "magnet",
+          "expect": "attract",
+          "say": {
+            "en": "Tap the loose magnet to bring it close and watch the unlike poles pull together.",
+            "hi": "ढीले चुंबक को दबाकर पास लाओ और देखो असमान ध्रुव एक-दूसरे को कैसे खींचते हैं।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "The two magnets face each other N to N. What will happen when you bring them close?",
+            "hi": "दोनों चुंबक N से N आमने-सामने हैं। पास लाने पर क्या होगा?"
+          },
+          "options": [
+            {
+              "id": "repel",
+              "en": "They push each other away",
+              "hi": "वे एक-दूसरे को दूर धकेलेंगे"
+            },
+            {
+              "id": "attract",
+              "en": "They pull together and stick",
+              "hi": "वे खिंचकर चिपक जाएँगे"
+            },
+            {
+              "id": "none",
+              "en": "Nothing",
+              "hi": "कुछ नहीं"
+            }
+          ],
+          "answer": "repel"
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Like poles (N and N, or S and S) repel each other. Unlike poles (N and S) attract each other. Repulsion is the sure test for a magnet: an iron bar is attracted by both poles, but only a magnet can push another magnet away.",
+            "hi": "समान ध्रुव (N और N, या S और S) एक-दूसरे को प्रतिकर्षित करते हैं। असमान ध्रुव (N और S) एक-दूसरे को आकर्षित करते हैं। प्रतिकर्षण चुंबक की पक्की पहचान है: लोहे की छड़ दोनों ध्रुवों से आकर्षित होती है, पर सिर्फ़ चुंबक ही दूसरे चुंबक को दूर धकेल सकता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "You have two identical bars. One end of bar A pushes bar B away. What can you say?",
+                "hi": "तुम्हारे पास दो एक जैसी छड़ें हैं। छड़ A का एक सिरा छड़ B को दूर धकेलता है। तुम क्या कह सकते हो?"
+              },
+              "options": [
+                {
+                  "en": "Both bars are magnets",
+                  "hi": "दोनों छड़ें चुंबक हैं"
+                },
+                {
+                  "en": "Only bar A is a magnet",
+                  "hi": "सिर्फ़ छड़ A चुंबक है"
+                },
+                {
+                  "en": "Neither is a magnet",
+                  "hi": "कोई भी चुंबक नहीं"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "Repulsion happens only between two magnets, so both must be magnets.",
+                "hi": "प्रतिकर्षण सिर्फ़ दो चुंबकों के बीच होता है, इसलिए दोनों चुंबक होंगी।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "A magnet only attracts plain iron. To push away, bar B must be a magnet too.",
+                  "hi": "चुंबक सादे लोहे को सिर्फ़ आकर्षित करता है। धकेलने के लिए छड़ B भी चुंबक होनी चाहिए।"
+                },
+                {
+                  "en": "Plain bars cannot push each other at all.",
+                  "hi": "सादी छड़ें एक-दूसरे को बिल्कुल नहीं धकेल सकतीं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Flip the magnet again and again and bring it close each time. Watch the field lines between the poles change.",
+            "hi": "चुंबक को बार-बार पलटो और हर बार पास लाओ। ध्रुवों के बीच क्षेत्र रेखाओं को बदलते देखो।"
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "n": 1,
+      "kind": "SCN",
+      "topic": "4.1",
+      "use": "Chapter opener",
+      "shows": "A fridge door in an Indian kitchen with fruit-shaped fridge magnets holding a timetable and a child's drawing",
+      "view": "Eye level, kitchen light",
+      "right": "Magnets holding paper; steel door",
+      "avoid": "Brand names, readable text on the papers"
+    },
+    {
+      "n": 2,
+      "kind": "OBJ",
+      "topic": "4.1",
+      "use": "Cards for the magnetic sort",
+      "shows": "Each a separate cut-out: iron nail, iron safety pin, a nickel strip, rubber eraser, wooden scale, crumpled aluminium foil, coil of copper wire, glass bangle, sheet of paper",
+      "view": "From above, soft shadow",
+      "right": "True metal colours: copper reddish, aluminium silver, iron grey",
+      "avoid": "Coins (some are magnetic, some not)"
+    },
+    {
+      "n": 3,
+      "kind": "MAC",
+      "topic": "4.2",
+      "use": "Poles of a magnet",
+      "shows": "A red-and-blue bar magnet lying in iron filings, with thick tufts at both ends and almost none in the middle",
+      "view": "From above, white sheet, square",
+      "right": "Filings bunched at the ends; middle nearly bare",
+      "avoid": "Painted N/S letters (the app adds them)"
+    },
+    {
+      "n": 4,
+      "kind": "SEQ",
+      "topic": "4.3",
+      "use": "Freely suspended magnet",
+      "shows": "A bar magnet hanging from a wooden stand by a thread, in three frames as it swings and comes to rest along the north-south line, a compass on the floor beside it",
+      "view": "Side view from slightly above, same framing",
+      "right": "The rest position matches the compass needle",
+      "avoid": "Iron objects nearby"
+    },
+    {
+      "n": 5,
+      "kind": "SCN",
+      "topic": "4.3",
+      "use": "Using a compass",
+      "shows": "A hand holding a magnetic compass on a hill trail in the Western Ghats at sunrise",
+      "view": "Close over-the-shoulder view, compass in focus",
+      "right": "Needle steady, north end marked red",
+      "avoid": "Faces, phone screens"
+    },
+    {
+      "n": 6,
+      "kind": "SEQ",
+      "topic": "4.5",
+      "use": "Making a magnet",
+      "shows": "Four frames: an iron nail on a table; one end of a bar magnet stroking the nail from head to tip; the magnet lifted high before the next stroke; the nail now picking up small pins",
+      "view": "Same framing, from the side, adult hands",
+      "right": "Stroke always in the same direction",
+      "avoid": "Rubbing back and forth"
+    },
+    {
+      "n": 7,
+      "kind": "OBJ",
+      "topic": "4.5",
+      "use": "Storing magnets",
+      "shows": "Two bar magnets in a box with unlike poles side by side and soft iron keepers across the ends",
+      "view": "From above",
+      "right": "Keepers across N and S ends; magnets parallel",
+      "avoid": "Labels"
+    }
+  ]
+}

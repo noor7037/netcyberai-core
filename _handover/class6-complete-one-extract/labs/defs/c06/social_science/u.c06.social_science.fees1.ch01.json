@@ -1,0 +1,901 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch01",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": {
+  "en": "Locating Places on the Earth",
+  "hi": "पृथ्वी पर जगहें ढूँढ़ना"
+ },
+ "source": "https://ncert.nic.in/textbook/pdf/fees101.pdf",
+ "topics": [
+  {
+   "n": "0",
+   "title": {
+    "en": "Why Social Science? (introduction)",
+    "hi": "सामाजिक विज्ञान क्यों? (शुरुआत)"
+   },
+   "labs": [],
+   "why_no_lab": {
+    "en": "A talk about the five themes of the book; the class discussion and the reader teach it better than a lab.",
+    "hi": "किताब की पाँच थीम पर बातचीत; क्लास में चर्चा और रीडर इसे लैब से बेहतर सिखाते हैं।"
+   }
+  },
+  {
+   "n": "1.1",
+   "title": {
+    "en": "Globe, latitudes and longitudes",
+    "hi": "ग्लोब, अक्षांश और देशांतर"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch01-grid"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": {
+    "en": "Map reading: parts of a map and scale",
+    "hi": "नक्शा पढ़ना: नक्शे के हिस्से और पैमाना"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch01-mapparts"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": {
+    "en": "Locating places and directions",
+    "hi": "जगहें ढूँढ़ना और दिशाएँ"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch01-directions"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": {
+    "en": "Maps of the school playground and the locality",
+    "hi": "स्कूल के मैदान और आस-पास का नक्शा"
+   },
+   "labs": [
+    "c06-social_science-fees1-ch01-drawmap"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch01-grid",
+   "topic": "1.1",
+   "template": "globegrid",
+   "title": {
+    "en": "Lines on the globe",
+    "hi": "ग्लोब पर रेखाएँ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "latlong",
+    "places": [
+     {
+      "id": "greenwich",
+      "name": {
+       "en": "Greenwich",
+       "hi": "ग्रीनविच"
+      },
+      "lat": 51.5,
+      "lon": 0
+     },
+     {
+      "id": "quito",
+      "name": {
+       "en": "Quito",
+       "hi": "क्विटो"
+      },
+      "lat": -0.2,
+      "lon": -78.5
+     },
+     {
+      "id": "kanyakumari",
+      "name": {
+       "en": "Kanyakumari",
+       "hi": "कन्याकुमारी"
+      },
+      "lat": 8.1,
+      "lon": 77.5
+     },
+     {
+      "id": "delhi",
+      "name": {
+       "en": "Delhi",
+       "hi": "दिल्ली"
+      },
+      "lat": 28.6,
+      "lon": 77.2
+     },
+     {
+      "id": "capetown",
+      "name": {
+       "en": "Cape Town",
+       "hi": "केप टाउन"
+      },
+      "lat": -33.9,
+      "lon": 18.4
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:greenwich",
+     "expect": "located",
+     "say": {
+      "en": "Tap Greenwich. The line through it is the one the world counts its longitudes from.",
+      "hi": "ग्रीनविच को दबाओ। इससे गुज़रने वाली रेखा वही है जिससे पूरी दुनिया देशांतर गिनती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Quito sits almost on the line that circles the middle of the Earth. What is its latitude?",
+      "hi": "क्विटो लगभग उसी रेखा पर है जो पृथ्वी के बीच से घूमती है। उसका अक्षांश क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "zero",
+       "en": "About 0°",
+       "hi": "लगभग ०°"
+      },
+      {
+       "id": "tropic",
+       "en": "About 23½° N",
+       "hi": "लगभग २३½° उ."
+      },
+      {
+       "id": "pole",
+       "en": "About 90° N",
+       "hi": "लगभग ९०° उ."
+      }
+     ],
+     "answer": "zero"
+    },
+    {
+     "kind": "do",
+     "target": "place:quito",
+     "expect": "located",
+     "say": {
+      "en": "Now tap Quito and read the plate under the globe.",
+      "hi": "अब क्विटो दबाओ और ग्लोब के नीचे की पट्टी पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:kanyakumari",
+     "expect": "located",
+     "say": {
+      "en": "Tap Kanyakumari, the southern tip of India. Read how far north of the Equator it is.",
+      "hi": "भारत की दक्षिणी नोक कन्याकुमारी दबाओ। पढ़ो कि वह भूमध्य रेखा से कितना उत्तर है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Latitudes are circles drawn round the Earth, parallel to the Equator, which is 0°. Longitudes run from pole to pole; the one through Greenwich is the Prime Meridian, 0°. Delhi is 28.6° N, 77.2° E. The two numbers together fix one place and no other.",
+      "hi": "अक्षांश पृथ्वी के चारों ओर खिंचे वृत्त हैं, भूमध्य रेखा के समानांतर, और भूमध्य रेखा ०° है। देशांतर ध्रुव से ध्रुव तक जाते हैं; ग्रीनविच से गुज़रने वाला प्रधान याम्योत्तर है, ०°। दिल्ली २८.६° उ. और ७७.२° पू. पर है। दोनों संख्याएँ मिलकर एक ही जगह तय करती हैं, कोई दूसरी नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which line divides the Earth into the Northern and Southern Hemispheres?",
+        "hi": "कौन-सी रेखा पृथ्वी को उत्तरी और दक्षिणी गोलार्ध में बाँटती है?"
+       },
+       "options": [
+        {
+         "en": "The Equator",
+         "hi": "भूमध्य रेखा"
+        },
+        {
+         "en": "The Prime Meridian",
+         "hi": "प्रधान याम्योत्तर"
+        },
+        {
+         "en": "The Tropic of Cancer",
+         "hi": "कर्क रेखा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The Equator is 0° latitude, the middle circle. North of it is the Northern Hemisphere.",
+        "hi": "भूमध्य रेखा ०° अक्षांश है, बीच का वृत्त। उसके उत्तर में उत्तरी गोलार्ध है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The Prime Meridian runs pole to pole and divides east from west, not north from south.",
+         "hi": "प्रधान याम्योत्तर ध्रुव से ध्रुव तक जाता है और पूर्व-पश्चिम बाँटता है, उत्तर-दक्षिण नहीं।"
+        },
+        {
+         "en": "The Tropic of Cancer is 23½° north of the middle, so it cannot be the middle.",
+         "hi": "कर्क रेखा बीच से २३½° उत्तर है, इसलिए वह बीच की रेखा नहीं हो सकती।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Delhi is at about 28° N and 77° E. What does the 77° E tell you?",
+        "hi": "दिल्ली लगभग २८° उ. और ७७° पू. पर है। ७७° पू. क्या बताता है?"
+       },
+       "options": [
+        {
+         "en": "How far north of the Equator Delhi is",
+         "hi": "दिल्ली भूमध्य रेखा से कितनी उत्तर है"
+        },
+        {
+         "en": "How far east of the Prime Meridian Delhi is",
+         "hi": "दिल्ली प्रधान याम्योत्तर से कितनी पूर्व है"
+        },
+        {
+         "en": "How high above the sea Delhi is",
+         "hi": "दिल्ली समुद्र से कितनी ऊँची है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Longitude is counted east or west from the Prime Meridian, so E means east of it.",
+        "hi": "देशांतर प्रधान याम्योत्तर से पूर्व या पश्चिम गिना जाता है, इसलिए पू. का मतलब उससे पूर्व।"
+       },
+       "wrong": [
+        {
+         "en": "Distance north of the Equator is the latitude, the 28° N part, not the 77°.",
+         "hi": "भूमध्य रेखा से उत्तर की दूरी अक्षांश है, यानी २८° उ. वाला भाग, ७७° नहीं।"
+        },
+        "",
+        {
+         "en": "Height above the sea is not written on a globe at all; it is a separate measurement.",
+         "hi": "समुद्र से ऊँचाई ग्लोब पर कहीं नहीं लिखी होती; वह अलग नाप है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every pin in turn. Say whether it is north or south of the Equator and east or west of the Prime Meridian before you read the plate.",
+      "hi": "हर पिन को बारी-बारी दबाओ। पट्टी पढ़ने से पहले बताओ कि वह भूमध्य रेखा से उत्तर है या दक्षिण, और प्रधान याम्योत्तर से पूर्व या पश्चिम।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch01-mapparts",
+   "topic": "1.2",
+   "template": "mapboard",
+   "title": {
+    "en": "Parts of a map",
+    "hi": "मानचित्र के भाग"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "title": {
+     "en": "Our playground",
+     "hi": "हमारा मैदान"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:title",
+     "expect": "read",
+     "say": {
+      "en": "Tap the title at the top of the map and read what it tells you.",
+      "hi": "नक्शे के ऊपर लिखे शीर्षक को दबाओ और पढ़ो कि वह क्या बताता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:key",
+     "expect": "read",
+     "say": {
+      "en": "Now tap the small box at the top left. That is the key.",
+      "hi": "अब ऊपर बाएँ वाले छोटे बक्से को दबाओ। वही संकेत है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One part of this map turns a length on the paper into a real distance on the ground. Which one?",
+      "hi": "इस नक्शे का एक हिस्सा काग़ज़ की लंबाई को ज़मीन की असली दूरी में बदलता है। कौन-सा?"
+     },
+     "options": [
+      {
+       "id": "north",
+       "en": "The north arrow",
+       "hi": "उत्तर दिशा का तीर"
+      },
+      {
+       "id": "scale",
+       "en": "The scale bar",
+       "hi": "पैमाना पट्टी"
+      },
+      {
+       "id": "title",
+       "en": "The title",
+       "hi": "शीर्षक"
+      }
+     ],
+     "answer": "scale"
+    },
+    {
+     "kind": "do",
+     "target": "part:scale",
+     "expect": "read",
+     "say": {
+      "en": "Tap the bar with 10 m written under it. That is the scale.",
+      "hi": "जिस पट्टी के नीचे १० मीटर लिखा है उसे दबाओ। वही पैमाना है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A map carries five parts. The title says what the map is of. The key says what each small sign means. The scale turns a length on the paper into a real distance. The north arrow fixes the directions. The grid lets you name a place like B3 instead of describing it.",
+      "hi": "नक्शे पर पाँच हिस्से होते हैं। शीर्षक बताता है नक्शा किस चीज़ का है। संकेत बताता है हर छोटा चिह्न किसके लिए है। पैमाना काग़ज़ की लंबाई को असली दूरी में बदलता है। उत्तर दिशा का तीर दिशाएँ तय करता है। ग्रिड से किसी जगह को बताने के बजाय B3 जैसा नाम दे सकते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A map has no title and no key. What can you still not tell?",
+        "hi": "किसी नक्शे पर शीर्षक और संकेत नहीं हैं। तुम क्या नहीं बता पाओगे?"
+       },
+       "options": [
+        {
+         "en": "Which way is north",
+         "hi": "उत्तर किस तरफ़ है"
+        },
+        {
+         "en": "How far one place is from another",
+         "hi": "एक जगह से दूसरी कितनी दूर है"
+        },
+        {
+         "en": "What the map is of and what its signs mean",
+         "hi": "नक्शा किस चीज़ का है और उसके चिह्नों का मतलब"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The title names the place and the key explains the signs, so without them the drawing cannot be read.",
+        "hi": "शीर्षक जगह का नाम बताता है और संकेत चिह्नों का मतलब, इसलिए इनके बिना चित्र पढ़ा नहीं जा सकता।"
+       },
+       "wrong": [
+        {
+         "en": "North comes from the north arrow, which this map may still have.",
+         "hi": "उत्तर दिशा उत्तर के तीर से आती है, जो इस नक्शे पर हो सकता है।"
+        },
+        {
+         "en": "Distance comes from the scale bar, which this map may still have.",
+         "hi": "दूरी पैमाने की पट्टी से आती है, जो इस नक्शे पर हो सकती है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "The scale says 10 m for this bar. Two gates are three bars apart on the map. How far apart are they on the ground?",
+        "hi": "पैमाना कहता है यह पट्टी १० मीटर की है। नक्शे पर दो गेट तीन पट्टियों के बराबर दूर हैं। ज़मीन पर वे कितने दूर हैं?"
+       },
+       "options": [
+        {
+         "en": "30 metres",
+         "hi": "३० मीटर"
+        },
+        {
+         "en": "13 metres",
+         "hi": "१३ मीटर"
+        },
+        {
+         "en": "3 metres",
+         "hi": "३ मीटर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Each bar is 10 metres, so three bars are 30 metres.",
+        "hi": "हर पट्टी १० मीटर की है, इसलिए तीन पट्टियाँ ३० मीटर हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "13 is the 10 and the 3 added; the 3 counts bars, not metres.",
+         "hi": "१३ में १० और ३ जोड़ दिए गए; ३ पट्टियाँ गिनता है, मीटर नहीं।"
+        },
+        {
+         "en": "3 counts the bars on the paper, not the metres on the ground.",
+         "hi": "३ काग़ज़ पर पट्टियाँ गिनता है, ज़मीन के मीटर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap each of the five parts again, and then say all five from memory before you look.",
+      "hi": "पाँचों हिस्सों को फिर से दबाओ, और फिर देखने से पहले पाँचों को याद से बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch01-directions",
+   "topic": "1.3",
+   "template": "globegrid",
+   "title": {
+    "en": "Which way from Delhi?",
+    "hi": "दिल्ली से किधर?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "directions",
+    "from": "delhi",
+    "places": [
+     {
+      "id": "delhi",
+      "name": {
+       "en": "Delhi",
+       "hi": "दिल्ली"
+      },
+      "lat": 28.6,
+      "lon": 77.2
+     },
+     {
+      "id": "chennai",
+      "name": {
+       "en": "Chennai",
+       "hi": "चेन्नई"
+      },
+      "lat": 13.1,
+      "lon": 80.3
+     },
+     {
+      "id": "kolkata",
+      "name": {
+       "en": "Kolkata",
+       "hi": "कोलकाता"
+      },
+      "lat": 22.6,
+      "lon": 88.4
+     },
+     {
+      "id": "mumbai",
+      "name": {
+       "en": "Mumbai",
+       "hi": "मुंबई"
+      },
+      "lat": 19.1,
+      "lon": 72.9
+     },
+     {
+      "id": "kanyakumari",
+      "name": {
+       "en": "Kanyakumari",
+       "hi": "कन्याकुमारी"
+      },
+      "lat": 8.1,
+      "lon": 77.5
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:chennai",
+     "expect": "chosen",
+     "say": {
+      "en": "Delhi stands in the middle of the rose. Tap Chennai and read which way it lies.",
+      "hi": "गुलाब के बीच दिल्ली खड़ी है। चेन्नई दबाओ और पढ़ो कि वह किस तरफ़ है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Chennai is on the east coast and far to the south of Delhi. Which direction from Delhi is it?",
+      "hi": "चेन्नई पूर्वी तट पर है और दिल्ली से बहुत दक्षिण में। दिल्ली से वह किस दिशा में है?"
+     },
+     "options": [
+      {
+       "id": "east",
+       "en": "East",
+       "hi": "पूर्व"
+      },
+      {
+       "id": "north",
+       "en": "North",
+       "hi": "उत्तर"
+      },
+      {
+       "id": "south",
+       "en": "South",
+       "hi": "दक्षिण"
+      }
+     ],
+     "answer": "south"
+    },
+    {
+     "kind": "do",
+     "target": "place:kolkata",
+     "expect": "chosen",
+     "say": {
+      "en": "Now tap Kolkata. It is on the same side of the country as Chennai but much further east.",
+      "hi": "अब कोलकाता दबाओ। वह चेन्नई की तरह देश के उसी हिस्से में है, पर बहुत ज़्यादा पूर्व में।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mumbai",
+     "expect": "chosen",
+     "say": {
+      "en": "Tap Mumbai and read its direction. Compare it with Chennai.",
+      "hi": "मुंबई दबाओ और उसकी दिशा पढ़ो। चेन्नई से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A compass rose has eight directions: north, south, east, west and the four between them. From Delhi, Kolkata lies east and Chennai lies south, while Mumbai lies south-west. The arrow on the rose is the true bearing between the two places, not a guess.",
+      "hi": "दिशा-गुलाब में आठ दिशाएँ होती हैं: उत्तर, दक्षिण, पूर्व, पश्चिम और उनके बीच की चार। दिल्ली से कोलकाता पूर्व में है और चेन्नई दक्षिण में, जबकि मुंबई दक्षिण-पश्चिम में। गुलाब का तीर दोनों जगहों के बीच की सही दिशा है, अंदाज़ा नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "On the rose, which direction lies exactly between north and east?",
+        "hi": "गुलाब पर उत्तर और पूर्व के ठीक बीच कौन-सी दिशा है?"
+       },
+       "options": [
+        {
+         "en": "South-east",
+         "hi": "दक्षिण-पूर्व"
+        },
+        {
+         "en": "North-east",
+         "hi": "उत्तर-पूर्व"
+        },
+        {
+         "en": "North-west",
+         "hi": "उत्तर-पश्चिम"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "North-east is halfway from north towards east, so it sits between the two.",
+        "hi": "उत्तर-पूर्व उत्तर से पूर्व की ओर आधे रास्ते पर है, इसलिए दोनों के बीच आता है।"
+       },
+       "wrong": [
+        {
+         "en": "South-east is between south and east, on the other side of the rose.",
+         "hi": "दक्षिण-पूर्व दक्षिण और पूर्व के बीच है, गुलाब के दूसरी तरफ़।"
+        },
+        "",
+        {
+         "en": "North-west is between north and west, the other way from east.",
+         "hi": "उत्तर-पश्चिम उत्तर और पश्चिम के बीच है, पूर्व से उलटी तरफ़।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Kanyakumari lies almost straight south of Delhi. Which two directions would be wrong for it?",
+        "hi": "कन्याकुमारी दिल्ली से लगभग सीधे दक्षिण में है। उसके लिए कौन-सी दो दिशाएँ ग़लत होंगी?"
+       },
+       "options": [
+        {
+         "en": "South and south-west",
+         "hi": "दक्षिण और दक्षिण-पश्चिम"
+        },
+        {
+         "en": "South and south-east",
+         "hi": "दक्षिण और दक्षिण-पूर्व"
+        },
+        {
+         "en": "North and east",
+         "hi": "उत्तर और पूर्व"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Kanyakumari is south of Delhi, so north and east both point away from it.",
+        "hi": "कन्याकुमारी दिल्ली के दक्षिण में है, इसलिए उत्तर और पूर्व दोनों उससे उलटी तरफ़ जाते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Both of those point southwards, which is the right side.",
+         "hi": "ये दोनों दक्षिण की ओर जाते हैं, जो सही तरफ़ है।"
+        },
+        {
+         "en": "Both of those point southwards, which is the right side.",
+         "hi": "ये दोनों दक्षिण की ओर जाते हैं, जो सही तरफ़ है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every city and name its direction before the plate does. Then say which city is the furthest from Delhi.",
+      "hi": "हर शहर दबाओ और पट्टी से पहले उसकी दिशा बताओ। फिर बताओ कौन-सा शहर दिल्ली से सबसे दूर है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch01-drawmap",
+   "topic": "1.4",
+   "template": "mapboard",
+   "title": {
+    "en": "Draw a playground map",
+    "hi": "मैदान का नक्शा बनाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "grid",
+    "title": {
+     "en": "Our playground",
+     "hi": "हमारा मैदान"
+    },
+    "cells": [
+     {
+      "at": "A1",
+      "name": {
+       "en": "gate",
+       "hi": "गेट"
+      }
+     },
+     {
+      "at": "B2",
+      "name": {
+       "en": "water tank",
+       "hi": "पानी की टंकी"
+      }
+     },
+     {
+      "at": "C3",
+      "name": {
+       "en": "neem tree",
+       "hi": "नीम का पेड़"
+      }
+     },
+     {
+      "at": "D4",
+      "name": {
+       "en": "slide",
+       "hi": "फिसलपट्टी"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "cell:B2",
+     "expect": "read",
+     "say": {
+      "en": "The key puts the water tank in B2. Tap the cell B2.",
+      "hi": "संकेत कहता है पानी की टंकी B2 में है। B2 खाने को दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The gate is the first thing you meet when you walk in. Which cell do you think holds it?",
+      "hi": "अंदर घुसते ही सबसे पहले गेट मिलता है। तुम्हें क्या लगता है, वह किस खाने में है?"
+     },
+     "options": [
+      {
+       "id": "a1",
+       "en": "A1",
+       "hi": "खाना A1"
+      },
+      {
+       "id": "c3",
+       "en": "C3",
+       "hi": "खाना C3"
+      },
+      {
+       "id": "d4",
+       "en": "D4",
+       "hi": "खाना D4"
+      }
+     ],
+     "answer": "a1"
+    },
+    {
+     "kind": "do",
+     "target": "cell:A1",
+     "expect": "read",
+     "say": {
+      "en": "Tap A1 and see what stands there.",
+      "hi": "A1 दबाओ और देखो वहाँ क्या है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:D4",
+     "expect": "read",
+     "say": {
+      "en": "Tap D4, the far corner of the ground.",
+      "hi": "मैदान के दूर वाले कोने D4 को दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A grid gives every part of the ground a short name: a letter for the column and a number for the row. B2 means column B, row 2, and it holds only one thing. With the grid and the key together, a map of your playground tells a friend exactly where the tank and the gate are without any long description.",
+      "hi": "ग्रिड ज़मीन के हर हिस्से को छोटा नाम देता है: स्तंभ के लिए अक्षर और कतार के लिए संख्या। B2 का मतलब स्तंभ B, कतार 2, और वहाँ एक ही चीज़ है। ग्रिड और संकेत मिलकर तुम्हारे मैदान का नक्शा दोस्त को बिना लंबे बखान के ठीक-ठीक बता देता है कि टंकी और गेट कहाँ हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The key says the neem tree is in C3. Where do you look on the map?",
+        "hi": "संकेत कहता है नीम का पेड़ C3 में है। नक्शे पर कहाँ देखोगे?"
+       },
+       "options": [
+        {
+         "en": "Column C, row 3",
+         "hi": "स्तंभ C, कतार ३"
+        },
+        {
+         "en": "Column 3, row C",
+         "hi": "स्तंभ ३, कतार C"
+        },
+        {
+         "en": "The third cell from the right",
+         "hi": "दाईं ओर से तीसरा खाना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A grid reference reads letter first, then number: column C, row 3.",
+        "hi": "ग्रिड का पता पहले अक्षर, फिर संख्या पढ़ा जाता है: स्तंभ C, कतार ३।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Letters name the columns and numbers the rows, so it cannot be the other way round.",
+         "hi": "अक्षर स्तंभ बताते हैं और संख्याएँ कतारें, इसलिए उलटा नहीं हो सकता।"
+        },
+        {
+         "en": "Counting from a side is not a grid reference; the letter and number name the cell itself.",
+         "hi": "किसी तरफ़ से गिनना ग्रिड का पता नहीं है; अक्षर और संख्या खाने का नाम बताते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does a map of the playground need a key?",
+        "hi": "मैदान के नक्शे को संकेत की ज़रूरत क्यों है?"
+       },
+       "options": [
+        {
+         "en": "Because the map has no grid",
+         "hi": "क्योंकि नक्शे में ग्रिड नहीं है"
+        },
+        {
+         "en": "Because small signs on a map must be explained in words",
+         "hi": "क्योंकि नक्शे के छोटे चिह्न शब्दों में समझाने पड़ते हैं"
+        },
+        {
+         "en": "Because the ground is too big to draw",
+         "hi": "क्योंकि ज़मीन इतनी बड़ी है कि बन नहीं सकती"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A key says what each sign stands for, so the drawing can be read by anyone.",
+        "hi": "संकेत बताता है हर चिह्न किसके लिए है, इसलिए चित्र कोई भी पढ़ सकता है।"
+       },
+       "wrong": [
+        {
+         "en": "The grid is a separate part of the map, and this one has it.",
+         "hi": "ग्रिड नक्शे का अलग हिस्सा है, और इस नक्शे में वह है।"
+        },
+        "",
+        {
+         "en": "A map is a small drawing of a big ground; that is exactly why it needs a key.",
+         "hi": "नक्शा बड़ी ज़मीन का छोटा चित्र होता है; इसी वजह से उसे संकेत चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every cell. Then draw your own playground on paper with a grid and a key, and give your friend the reference of the gate.",
+      "hi": "हर खाने को दबाओ। फिर काग़ज़ पर ग्रिड और संकेत के साथ अपना मैदान बनाओ, और दोस्त को गेट का पता बताओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "OBJ",
+   "topic": "1.1",
+   "use": "Opens the globe lab and the chapter",
+   "shows": "A tilted desk globe on a wooden stand, Africa and India visible, with no names printed",
+   "view": "Three-quarter view, slight top-left light",
+   "right": "True blue oceans, green and brown land, the tilted axis; blank of any printed labels",
+   "avoid": "Printed place names, brand names"
+  },
+  {
+   "n": 2,
+   "kind": "DIA",
+   "topic": "1.1",
+   "use": "Base for the latitude and longitude lab",
+   "shows": "A plain globe-style grid with the Equator, Prime Meridian and the circles drawn, no numbers",
+   "view": "Front view, white background",
+   "right": "Parallels as circles, meridians meeting at the poles",
+   "avoid": "Numbers or words; anything that looks like a textbook figure"
+  },
+  {
+   "n": 3,
+   "kind": "3DM",
+   "topic": "1.1",
+   "use": "Turn the globe to see each side",
+   "shows": "The same globe from 5 fixed angles: India, Africa, Americas, North Pole, South Pole",
+   "view": "Same size and centre in each file",
+   "right": "Axis tilt the same in all views",
+   "avoid": "Different globe in each view"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1.4",
+   "use": "Opens the playground mapping topic",
+   "shows": "A school playground seen from a rooftop in morning light, with swings, a gate, a tree and children far away",
+   "view": "High angle, 16:9",
+   "right": "Real Indian school ground, rectangular, with clear landmarks",
+   "avoid": "Close-up faces, school names"
+  },
+  {
+   "n": 5,
+   "kind": "MAP",
+   "topic": "1.4",
+   "use": "Base for the locality map",
+   "shows": "An aerial view of a small Indian neighbourhood with a lane, a temple, a shop and a school, no names",
+   "view": "Straight down, 16:9",
+   "right": "Clear roads and buildings of different sizes",
+   "avoid": "Text, signboards, logos"
+  },
+  {
+   "n": 6,
+   "kind": "OBJ",
+   "topic": "1.3",
+   "use": "Compass for the directions lab",
+   "shows": "A pocket magnetic compass lying open on a white sheet",
+   "view": "Top view, cut-out",
+   "right": "North needle in red, true N, E, S, W marks",
+   "avoid": "Brand names on the dial"
+  }
+ ]
+}

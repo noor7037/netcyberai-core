@@ -1,0 +1,1191 @@
+{
+ "chapter_key": "u.c09.english.grammar.ch07",
+ "class": 9,
+ "subject_id": "english",
+ "title": "Clauses - Noun Clause, Relative Clause",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+ "sources": {
+  "ncert": "iebe1",
+  "strand": "grammar"
+ },
+ "topics": [
+  {
+   "n": "1.1",
+   "title": {
+    "en": "A sentence inside a sentence",
+    "hi": "वाक्य के अंदर एक वाक्य"
+   },
+   "labs": [
+    "c9-english-grammar-ch07-noun"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.2",
+   "title": {
+    "en": "Who, which and that",
+    "hi": "who, which और that"
+   },
+   "labs": [
+    "c9-english-grammar-ch07-relative"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.3",
+   "title": {
+    "en": "Whose, where, when and the missing pronoun",
+    "hi": "whose, where, when और छूटा सर्वनाम"
+   },
+   "labs": [
+    "c9-english-grammar-ch07-pronoun"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.4",
+   "title": {
+    "en": "Commas, position and agreement",
+    "hi": "कॉमा, जगह और मेल"
+   },
+   "labs": [
+    "c9-english-grammar-ch07-place"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.5",
+   "title": {
+    "en": "Joining and repairing sentences",
+    "hi": "वाक्य जोड़ना और सुधारना"
+   },
+   "labs": [
+    "c9-english-grammar-ch07-repair"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  }
+ ],
+ "labs": [
+  {
+   "id": "c9-english-grammar-ch07-noun",
+   "topic": "1.1",
+   "template": "sort",
+   "title": {
+    "en": "Which job is the clause doing?",
+    "hi": "क्लॉज़ कौन-सा काम कर रहा है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "sub",
+      "label": {
+       "en": "Subject",
+       "hi": "कर्ता"
+      }
+     },
+     {
+      "id": "obj",
+      "label": {
+       "en": "Object",
+       "hi": "कर्म"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "that she sings",
+       "hi": "that she sings"
+      },
+      "bin": "obj",
+      "why": {
+       "en": "In I know that she sings it is the object of know.",
+       "hi": "I know that she sings में यह know का कर्म है।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "that the bus was late",
+       "hi": "that the bus was late"
+      },
+      "bin": "obj",
+      "why": {
+       "en": "In she said that the bus was late it is the object of said.",
+       "hi": "she said that the bus was late में यह said का कर्म है।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "what she said",
+       "hi": "what she said"
+      },
+      "bin": "sub",
+      "why": {
+       "en": "In what she said surprised us it is the subject of surprised.",
+       "hi": "what she said surprised us में यह surprised का कर्ता है।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "whether he will come",
+       "hi": "whether he will come"
+      },
+      "bin": "obj",
+      "why": {
+       "en": "In I wonder whether he will come it is the object of wonder.",
+       "hi": "I wonder whether he will come में यह wonder का कर्म है।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "that the plan works",
+       "hi": "that the plan works"
+      },
+      "bin": "sub",
+      "why": {
+       "en": "In that the plan works is clear it is the subject of is clear.",
+       "hi": "that the plan works is clear में यह is clear का कर्ता है।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "where he lives",
+       "hi": "where he lives"
+      },
+      "bin": "obj",
+      "why": {
+       "en": "In I know where he lives it is the object of know.",
+       "hi": "I know where he lives में यह know का कर्म है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: which clause stands as the subject of its sentence?",
+      "hi": "छाँटने से पहले: कौन-सा क्लॉज़ अपने वाक्य का कर्ता है?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "I know what she said just now",
+       "hi": "१: I know what she said just now"
+      },
+      {
+       "id": "c",
+       "en": "she said what she said to us",
+       "hi": "२: she said what she said to us"
+      },
+      {
+       "id": "d",
+       "en": "we heard what she said in class",
+       "hi": "३: we heard what she said in class"
+      },
+      {
+       "id": "a",
+       "en": "what she said surprised us all",
+       "hi": "४: what she said surprised us all"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:c1",
+     "expect": "placed:c1",
+     "say": {
+      "en": "Tap that she sings, then the box for its job.",
+      "hi": "that she sings छुओ, फिर उसके काम का डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c2",
+     "expect": "placed:c2",
+     "say": {
+      "en": "Tap that the bus was late, then its box.",
+      "hi": "that the bus was late छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c3",
+     "expect": "placed:c3",
+     "say": {
+      "en": "Tap what she said, then its box.",
+      "hi": "what she said छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c4",
+     "expect": "placed:c4",
+     "say": {
+      "en": "Tap whether he will come, then its box.",
+      "hi": "whether he will come छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c5",
+     "expect": "placed:c5",
+     "say": {
+      "en": "Tap that the plan works, then its box.",
+      "hi": "that the plan works छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c6",
+     "expect": "placed:c6",
+     "say": {
+      "en": "Tap where he lives, then its box.",
+      "hi": "where he lives छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A noun clause does a noun's work. It is the subject when it stands before the main verb, and the object when it follows the main verb.",
+      "hi": "नाउन क्लॉज़ संज्ञा का काम करता है। जब वह मुख्य क्रिया से पहले हो तो कर्ता है, और जब मुख्य क्रिया के बाद हो तो कर्म।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence keeps statement order in its clause?",
+        "hi": "कौन-सा वाक्य क्लॉज़ में कथन का क्रम रखता है?"
+       },
+       "options": [
+        {
+         "en": "I know what she does want.",
+         "hi": "१: I know what she does want."
+        },
+        {
+         "en": "I know what wants she.",
+         "hi": "२: I know what wants she."
+        },
+        {
+         "en": "I know what she wants.",
+         "hi": "३: I know what she wants."
+        },
+        {
+         "en": "I know what does she want.",
+         "hi": "४: I know what does she want."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: the clause keeps subject then verb.",
+        "hi": "सही: क्लॉज़ में कर्ता फिर क्रिया।"
+       },
+       "wrong": [
+        {
+         "en": "The extra does and it break the clause.",
+         "hi": "अतिरिक्त does और it क्लॉज़ तोड़ देते हैं।"
+        },
+        {
+         "en": "The verb has jumped in front of the subject.",
+         "hi": "क्रिया कर्ता से आगे कूद गई है।"
+        },
+        "",
+        {
+         "en": "does belongs to a direct question.",
+         "hi": "does सीधे सवाल का शब्द है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one sentence with a noun clause as the subject and one with it as the object.",
+      "hi": "एक वाक्य लिखो जिसमें नाउन क्लॉज़ कर्ता हो और एक जिसमें वह कर्म हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch07-relative",
+   "topic": "1.2",
+   "template": "sort",
+   "title": {
+    "en": "Person or thing?",
+    "hi": "व्यक्ति या चीज़?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "per",
+      "label": {
+       "en": "Takes who",
+       "hi": "who लेता है"
+      }
+     },
+     {
+      "id": "thi",
+      "label": {
+       "en": "Takes which",
+       "hi": "which लेता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "r1",
+      "text": {
+       "en": "the teacher",
+       "hi": "the teacher"
+      },
+      "bin": "per",
+      "why": {
+       "en": "A teacher is a person, so who.",
+       "hi": "शिक्षक व्यक्ति है, इसलिए who।"
+      }
+     },
+     {
+      "id": "r2",
+      "text": {
+       "en": "the bicycle",
+       "hi": "the bicycle"
+      },
+      "bin": "thi",
+      "why": {
+       "en": "A bicycle is a thing, so which.",
+       "hi": "साइकिल चीज़ है, इसलिए which।"
+      }
+     },
+     {
+      "id": "r3",
+      "text": {
+       "en": "the doctor",
+       "hi": "the doctor"
+      },
+      "bin": "per",
+      "why": {
+       "en": "A doctor is a person.",
+       "hi": "डॉक्टर व्यक्ति है।"
+      }
+     },
+     {
+      "id": "r4",
+      "text": {
+       "en": "the letter",
+       "hi": "the letter"
+      },
+      "bin": "thi",
+      "why": {
+       "en": "A letter is a thing.",
+       "hi": "चिट्ठी चीज़ है।"
+      }
+     },
+     {
+      "id": "r5",
+      "text": {
+       "en": "the neighbours",
+       "hi": "the neighbours"
+      },
+      "bin": "per",
+      "why": {
+       "en": "Neighbours are people, so who.",
+       "hi": "पड़ोसी लोग हैं, इसलिए who।"
+      }
+     },
+     {
+      "id": "r6",
+      "text": {
+       "en": "the windows",
+       "hi": "the windows"
+      },
+      "bin": "thi",
+      "why": {
+       "en": "Windows are things.",
+       "hi": "खिड़कियाँ चीज़ें हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: which one takes who?",
+      "hi": "छाँटने से पहले: किसके साथ who आता है?"
+     },
+     "options": [
+      {
+       "id": "d",
+       "en": "the letter on the desk",
+       "hi": "१: the letter on the desk"
+      },
+      {
+       "id": "a",
+       "en": "the teacher in the room",
+       "hi": "२: the teacher in the room"
+      },
+      {
+       "id": "b",
+       "en": "the bicycle in the shed",
+       "hi": "३: the bicycle in the shed"
+      },
+      {
+       "id": "c",
+       "en": "the window in the hall",
+       "hi": "४: the window in the hall"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:r1",
+     "expect": "placed:r1",
+     "say": {
+      "en": "Tap the teacher, then its box.",
+      "hi": "the teacher छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:r2",
+     "expect": "placed:r2",
+     "say": {
+      "en": "Tap the bicycle, then its box.",
+      "hi": "the bicycle छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:r3",
+     "expect": "placed:r3",
+     "say": {
+      "en": "Tap the doctor, then its box.",
+      "hi": "the doctor छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:r4",
+     "expect": "placed:r4",
+     "say": {
+      "en": "Tap the letter, then its box.",
+      "hi": "the letter छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:r5",
+     "expect": "placed:r5",
+     "say": {
+      "en": "Tap the neighbours, then its box.",
+      "hi": "the neighbours छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:r6",
+     "expect": "placed:r6",
+     "say": {
+      "en": "Tap the windows, then its box.",
+      "hi": "the windows छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The pronoun follows the noun it describes: who for a person, which for a thing, and that for either when the clause is needed.",
+      "hi": "सर्वनाम उसी संज्ञा के साथ चलता है जिसका वह ब्यौरा देता है: व्यक्ति के लिए who, चीज़ के लिए which, और ज़रूरी ब्यौरे में दोनों के लिए that।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence uses the right pronoun for a thing?",
+        "hi": "कौन-सा वाक्य चीज़ के लिए सही सर्वनाम लगाता है?"
+       },
+       "options": [
+        {
+         "en": "The book which fell is mine.",
+         "hi": "१: The book which fell is mine."
+        },
+        {
+         "en": "The book who fell is mine.",
+         "hi": "२: The book who fell is mine."
+        },
+        {
+         "en": "The book whose fell is mine.",
+         "hi": "३: The book whose fell is mine."
+        },
+        {
+         "en": "The book where fell is mine.",
+         "hi": "४: The book where fell is mine."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right: a book is a thing, so which.",
+        "hi": "सही: किताब चीज़ है, इसलिए which।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "who is for people.",
+         "hi": "who लोगों के लिए है।"
+        },
+        {
+         "en": "whose would say the book owns something.",
+         "hi": "whose कहता कि किताब का कुछ है।"
+        },
+        {
+         "en": "where is for places.",
+         "hi": "where जगहों के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look around the room and say five sentences with who or which about what you see.",
+      "hi": "कमरे में देखो और जो दिखे उसके बारे में who या which वाले पाँच वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch07-pronoun",
+   "topic": "1.3",
+   "template": "grammar",
+   "title": {
+    "en": "Repair the pronoun",
+    "hi": "सर्वनाम सुधारो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "fix",
+    "lang": "en",
+    "items": [
+     {
+      "id": "f1",
+      "sentence": "The friend which bag was stolen called.",
+      "answer": "The friend whose bag was stolen called.",
+      "rule": {
+       "en": "The bag belongs to the friend, so the pronoun is whose.",
+       "hi": "थैला दोस्त का है, इसलिए सर्वनाम whose है।"
+      }
+     },
+     {
+      "id": "f2",
+      "sentence": "This is the shop which I bought it.",
+      "answer": "This is the shop where I bought it.",
+      "rule": {
+       "en": "The gap stands for a place, so it takes where.",
+       "hi": "ख़ाली जगह जगह के लिए है, इसलिए where आता है।"
+      }
+     },
+     {
+      "id": "f3",
+      "sentence": "I recall the day which we met.",
+      "answer": "I recall the day when we met.",
+      "rule": {
+       "en": "The gap stands for a time, so it takes when.",
+       "hi": "ख़ाली जगह समय के लिए है, इसलिए when आता है।"
+      }
+     },
+     {
+      "id": "f4",
+      "sentence": "The man came to the door was my uncle.",
+      "answer": "The man who came to the door was my uncle.",
+      "rule": {
+       "en": "The clause needs its subject pronoun, so who stays.",
+       "hi": "क्लॉज़ को कर्ता का सर्वनाम चाहिए, इसलिए who रहता है।"
+      }
+     },
+     {
+      "id": "f5",
+      "sentence": "The song who she sang was short.",
+      "answer": "The song she sang was short.",
+      "rule": {
+       "en": "A song takes no who, and the object pronoun can be left out.",
+       "hi": "गाने के साथ who नहीं आता, और कर्म का सर्वनाम छूट सकता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you repair: which pronoun shows an owner?",
+      "hi": "सुधारने से पहले: कौन-सा सर्वनाम मालिक बताता है?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "who bag was stolen",
+       "hi": "१: who bag was stolen"
+      },
+      {
+       "id": "c",
+       "en": "which bag was stolen",
+       "hi": "२: which bag was stolen"
+      },
+      {
+       "id": "d",
+       "en": "where bag was stolen",
+       "hi": "३: where bag was stolen"
+      },
+      {
+       "id": "a",
+       "en": "whose bag was stolen",
+       "hi": "४: whose bag was stolen"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Repair the first sentence, then tap check.",
+      "hi": "पहला वाक्य सुधारो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Repair the second sentence, then tap check.",
+      "hi": "दूसरा वाक्य सुधारो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Repair the third sentence, then tap check.",
+      "hi": "तीसरा वाक्य सुधारो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Repair the fourth sentence, then tap check.",
+      "hi": "चौथा वाक्य सुधारो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Repair the last sentence, then tap check.",
+      "hi": "आख़िरी वाक्य सुधारो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "whose shows an owner, where a place and when a time. An object pronoun can be left out, and a subject pronoun cannot.",
+      "hi": "whose मालिक बताता है, where जगह और when समय। कर्म का सर्वनाम छूट सकता है, कर्ता का नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence keeps who as the subject of won?",
+        "hi": "कौन-सा वाक्य who को won का कर्ता बनाए रखता है?"
+       },
+       "options": [
+        {
+         "en": "The girl which won smiled.",
+         "hi": "१: The girl which won smiled."
+        },
+        {
+         "en": "The girl whose won smiled.",
+         "hi": "२: The girl whose won smiled."
+        },
+        {
+         "en": "The girl who won smiled.",
+         "hi": "३: The girl who won smiled."
+        },
+        {
+         "en": "The girl won smiled.",
+         "hi": "४: The girl won smiled."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: who is the subject of won, so it stays.",
+        "hi": "सही: who, won का कर्ता है, इसलिए रहता है।"
+       },
+       "wrong": [
+        {
+         "en": "which is for things.",
+         "hi": "which चीज़ों के लिए है।"
+        },
+        {
+         "en": "whose needs an owner after it.",
+         "hi": "whose के बाद मालिक चाहिए।"
+        },
+        "",
+        {
+         "en": "Without who the clause has no subject.",
+         "hi": "who के बिना क्लॉज़ का कर्ता नहीं रहता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write two clauses about a place and a time in your own week, using where and when.",
+      "hi": "अपने हफ़्ते की एक जगह और एक समय के बारे में where और when लगाकर दो क्लॉज़ लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch07-place",
+   "topic": "1.4",
+   "template": "grammar",
+   "title": {
+    "en": "Fence or no fence",
+    "hi": "बाड़ या बिना बाड़"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "fix",
+    "lang": "en",
+    "items": [
+     {
+      "id": "p1",
+      "sentence": "My aunt, who is a nurse called.",
+      "answer": "My aunt, who is a nurse, called.",
+      "rule": {
+       "en": "Extra information needs both commas.",
+       "hi": "अतिरिक्त जानकारी को दोनों कॉमा चाहिए।"
+      }
+     },
+     {
+      "id": "p2",
+      "sentence": "The boy who won, is my cousin.",
+      "answer": "The boy who won is my cousin.",
+      "rule": {
+       "en": "A defining clause takes no commas.",
+       "hi": "ज़रूरी ब्यौरे में कॉमा नहीं आता।"
+      }
+     },
+     {
+      "id": "p3",
+      "sentence": "My house, that is old, needs paint.",
+      "answer": "My house, which is old, needs paint.",
+      "rule": {
+       "en": "that cannot stand between commas.",
+       "hi": "that कॉमा के बीच नहीं आ सकता।"
+      }
+     },
+     {
+      "id": "p4",
+      "sentence": "One of the boys who plays here are absent.",
+      "answer": "One of the boys who play here is absent.",
+      "rule": {
+       "en": "who stands for the boys, and the main verb agrees with one.",
+       "hi": "who लड़कों के लिए है, और मुख्य क्रिया one से मिलती है।"
+      }
+     },
+     {
+      "id": "p5",
+      "sentence": "The letter is for you that arrived.",
+      "answer": "The letter that arrived is for you.",
+      "rule": {
+       "en": "The clause sits next to the noun it describes.",
+       "hi": "क्लॉज़ अपनी संज्ञा के पास बैठता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you fix: which sentence marks its clause as extra information?",
+      "hi": "ठीक करने से पहले: कौन-सा वाक्य अपने क्लॉज़ को अतिरिक्त जानकारी बताता है?"
+     },
+     "options": [
+      {
+       "id": "d",
+       "en": "An aunt who called is here today",
+       "hi": "१: An aunt who called is here today"
+      },
+      {
+       "id": "a",
+       "en": "My aunt, who called, is here",
+       "hi": "२: My aunt, who called, is here"
+      },
+      {
+       "id": "b",
+       "en": "My aunt who called is here",
+       "hi": "३: My aunt who called is here"
+      },
+      {
+       "id": "c",
+       "en": "The aunt who called is here",
+       "hi": "४: The aunt who called is here"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the first sentence, then tap check.",
+      "hi": "पहला वाक्य ठीक करो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the second sentence, then tap check.",
+      "hi": "दूसरा वाक्य ठीक करो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the third sentence, then tap check.",
+      "hi": "तीसरा वाक्य ठीक करो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the fourth sentence, then tap check.",
+      "hi": "चौथा वाक्य ठीक करो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "input",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the last sentence, then tap check.",
+      "hi": "आख़िरी वाक्य ठीक करो, फिर check छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A clause that tells you which one takes no commas. A clause that adds a fact you could drop sits between two commas, and that never takes commas.",
+      "hi": "जो क्लॉज़ बताता है कौन-सा, उसमें कॉमा नहीं। जो क्लॉज़ अतिरिक्त बात जोड़ता है वह दो कॉमा के बीच रहता है, और that के साथ कॉमा नहीं आता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence adds its fact as extra information?",
+        "hi": "कौन-सा वाक्य अपनी बात अतिरिक्त जानकारी की तरह जोड़ता है?"
+       },
+       "options": [
+        {
+         "en": "Our principal, who is new, spoke.",
+         "hi": "१: Our principal, who is new, spoke."
+        },
+        {
+         "en": "Our principal who is new spoke.",
+         "hi": "२: Our principal who is new spoke."
+        },
+        {
+         "en": "Our principal who new is spoke.",
+         "hi": "३: Our principal who new is spoke."
+        },
+        {
+         "en": "Our principal, that is new, spoke.",
+         "hi": "४: Our principal, that is new, spoke."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right: the pair of commas marks the fact as extra.",
+        "hi": "सही: कॉमा की जोड़ी बात को अतिरिक्त बताती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Without commas the clause claims to pick one out.",
+         "hi": "कॉमा के बिना क्लॉज़ एक चुनने का दावा करता है।"
+        },
+        {
+         "en": "The clause word order is broken.",
+         "hi": "क्लॉज़ का क्रम टूटा है।"
+        },
+        {
+         "en": "that cannot stand between commas.",
+         "hi": "that कॉमा के बीच नहीं आ सकता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one sentence about a relative with commas and one without, and say how the meaning changed.",
+      "hi": "किसी रिश्तेदार के बारे में एक वाक्य कॉमा के साथ और एक बिना लिखो, और बताओ मतलब कैसे बदला।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch07-repair",
+   "topic": "1.5",
+   "template": "match",
+   "title": {
+    "en": "Match the clause to its job",
+    "hi": "क्लॉज़ को उसके काम से मिलाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "m1",
+      "left": {
+       "en": "The boy who came is my cousin.",
+       "hi": "The boy who came is my cousin."
+      },
+      "right": {
+       "en": "a clause describing a noun",
+       "hi": "संज्ञा का ब्यौरा देने वाला क्लॉज़"
+      },
+      "why": {
+       "en": "who came tells you which boy.",
+       "hi": "who came बताता है कौन-सा लड़का।"
+      }
+     },
+     {
+      "id": "m2",
+      "left": {
+       "en": "I know that he came.",
+       "hi": "I know that he came."
+      },
+      "right": {
+       "en": "a clause doing a noun's work",
+       "hi": "संज्ञा का काम करने वाला क्लॉज़"
+      },
+      "why": {
+       "en": "that he came is the object of know.",
+       "hi": "that he came, know का कर्म है।"
+      }
+     },
+     {
+      "id": "m3",
+      "left": {
+       "en": "My aunt, who is a nurse, called.",
+       "hi": "My aunt, who is a nurse, called."
+      },
+      "right": {
+       "en": "a clause adding extra information",
+       "hi": "अतिरिक्त जानकारी जोड़ने वाला क्लॉज़"
+      },
+      "why": {
+       "en": "The commas say the fact could be dropped.",
+       "hi": "कॉमा कहते हैं बात छोड़ी जा सकती है।"
+      }
+     },
+     {
+      "id": "m4",
+      "left": {
+       "en": "The shop where I bought it shut.",
+       "hi": "The shop where I bought it shut."
+      },
+      "right": {
+       "en": "a clause describing a place",
+       "hi": "जगह का ब्यौरा देने वाला क्लॉज़"
+      },
+      "why": {
+       "en": "where stands for the shop, a place.",
+       "hi": "where दुकान के लिए है, जो जगह है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you match: which line reports an idea rather than describing a noun?",
+      "hi": "मिलाने से पहले: कौन-सी पंक्ति संज्ञा का ब्यौरा देने की जगह बात बताती है?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "The boy who came is here.",
+       "hi": "१: The boy who came is here."
+      },
+      {
+       "id": "c",
+       "en": "The shop where I buy pens.",
+       "hi": "२: The shop where I buy pens."
+      },
+      {
+       "id": "d",
+       "en": "The day when we met.",
+       "hi": "३: The day when we met."
+      },
+      {
+       "id": "a",
+       "en": "I know that he came.",
+       "hi": "४: I know that he came."
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "left:m1",
+     "expect": "matched:m1",
+     "say": {
+      "en": "Tap the line about the boy, then its job.",
+      "hi": "लड़के वाली पंक्ति छुओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:m2",
+     "expect": "matched:m2",
+     "say": {
+      "en": "Tap the line about knowing, then its job.",
+      "hi": "जानने वाली पंक्ति छुओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:m3",
+     "expect": "matched:m3",
+     "say": {
+      "en": "Tap the line about the aunt, then its job.",
+      "hi": "आंटी वाली पंक्ति छुओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:m4",
+     "expect": "matched:m4",
+     "say": {
+      "en": "Tap the line about the shop, then its job.",
+      "hi": "दुकान वाली पंक्ति छुओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A relative clause describes a noun and a noun clause fills a noun's place. The join must keep the meaning of both sentences.",
+      "hi": "रिलेटिव क्लॉज़ संज्ञा का ब्यौरा देता है और नाउन क्लॉज़ संज्ञा की जगह भरता है। जोड़ को दोनों वाक्यों का मतलब बचाना चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which join keeps the meaning of both sentences?",
+        "hi": "कौन-सा जोड़ दोनों वाक्यों का मतलब बचाता है?"
+       },
+       "options": [
+        {
+         "en": "I know which he was late today.",
+         "hi": "१: I know which he was late today."
+        },
+        {
+         "en": "I know he was late that today.",
+         "hi": "२: I know he was late that today."
+        },
+        {
+         "en": "I know that he was late today.",
+         "hi": "३: I know that he was late today."
+        },
+        {
+         "en": "I know who he was late today.",
+         "hi": "४: I know who he was late today."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: that opens the reported idea and nothing is lost.",
+        "hi": "सही: that बताई बात खोलता है और कुछ नहीं खोता।"
+       },
+       "wrong": [
+        {
+         "en": "which would ask which one.",
+         "hi": "which कौन-सा पूछता।"
+        },
+        {
+         "en": "that is in the wrong place here.",
+         "hi": "यहाँ that ग़लत जगह है।"
+        },
+        "",
+        {
+         "en": "who would ask which person, a different question.",
+         "hi": "who किस व्यक्ति को पूछता, जो अलग सवाल है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take two sentences from a textbook and join them with the right clause, then say which kind you used.",
+      "hi": "किताब से दो वाक्य लो और सही क्लॉज़ से जोड़ो, फिर बताओ कौन-सा प्रकार इस्तेमाल किया।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

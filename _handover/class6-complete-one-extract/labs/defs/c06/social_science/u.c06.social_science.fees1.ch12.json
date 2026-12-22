@@ -1,0 +1,926 @@
+{
+ "chapter_key": "u.c06.social_science.fees1.ch12",
+ "class": 6,
+ "subject_id": "social_science",
+ "title": "Grassroots Democracy — Part 3: Local Government in Urban Areas",
+ "source": "https://ncert.nic.in/textbook/pdf/fees112.pdf",
+ "topics": [
+  {
+   "n": "12.1",
+   "title": "Urban local bodies: Council and Corporation",
+   "labs": [
+    "c06-social_science-fees1-ch12-bodies",
+    "c06-social_science-fees1-ch12-villagecity"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "12.2",
+   "title": "Responsible citizens and city waste",
+   "labs": [
+    "c06-social_science-fees1-ch12-waste"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "12.3",
+   "title": "Governance in cities: Kolkata, Chennai, Mumbai",
+   "labs": [
+    "c06-social_science-fees1-ch12-cities"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-social_science-fees1-ch12-bodies",
+   "topic": "12.1",
+   "template": "sort",
+   "title": {
+    "en": "Council or Corporation?",
+    "hi": "नगरपरिषद या नगर निगम?"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "council",
+      "label": {
+       "en": "Municipal Council",
+       "hi": "नगरपरिषद"
+      }
+     },
+     {
+      "id": "corp",
+      "label": {
+       "en": "Municipal Corporation",
+       "hi": "नगर निगम"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "small",
+      "text": {
+       "en": "A small town",
+       "hi": "एक छोटा नगर"
+      },
+      "bin": "council",
+      "why": {
+       "en": "Smaller towns are looked after by a Municipal Council.",
+       "hi": "छोटे नगरों की देखभाल नगरपरिषद करती है।"
+      }
+     },
+     {
+      "id": "chair",
+      "text": {
+       "en": "Headed by a chairperson",
+       "hi": "अध्यक्ष इसके प्रमुख होते हैं"
+      },
+      "bin": "council",
+      "why": {
+       "en": "A Municipal Council has a chairperson as its head.",
+       "hi": "नगरपरिषद के प्रमुख अध्यक्ष होते हैं।"
+      }
+     },
+     {
+      "id": "big",
+      "text": {
+       "en": "A large city like Mumbai or Chennai",
+       "hi": "मुंबई या चेन्नई जैसा बड़ा शहर"
+      },
+      "bin": "corp",
+      "why": {
+       "en": "Large cities have a Municipal Corporation.",
+       "hi": "बड़े शहरों में नगर निगम होता है।"
+      }
+     },
+     {
+      "id": "mayor",
+      "text": {
+       "en": "Headed by a Mayor",
+       "hi": "महापौर (मेयर) इसके प्रमुख होते हैं"
+      },
+      "bin": "corp",
+      "why": {
+       "en": "The head of a Municipal Corporation is the Mayor.",
+       "hi": "नगर निगम के प्रमुख महापौर होते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is a town of fifty thousand run the same way as a city of twenty lakh?",
+      "hi": "क्या पचास हज़ार का क़स्बा और बीस लाख का शहर एक ही तरह चलते हैं?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, a big city needs a corporation",
+       "hi": "नहीं, बड़े शहर को निगम चाहिए"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, one body for both",
+       "hi": "हाँ, दोनों के लिए एक संस्था"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:small",
+     "expect": "tapped:card:small",
+     "say": {
+      "en": "Tap the card: A town of fifty thousand people",
+      "hi": "कार्ड छुओ: पचास हज़ार लोगों का क़स्बा"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:council",
+     "expect": "placed:small",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:chair",
+     "expect": "tapped:card:chair",
+     "say": {
+      "en": "Tap the card: Led by a chairperson",
+      "hi": "कार्ड छुओ: अध्यक्ष के नेतृत्व में"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:council",
+     "expect": "placed:chair",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:big",
+     "expect": "tapped:card:big",
+     "say": {
+      "en": "Tap the card: A city of several lakh people",
+      "hi": "कार्ड छुओ: कई लाख लोगों का शहर"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:corp",
+     "expect": "placed:big",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mayor",
+     "expect": "tapped:card:mayor",
+     "say": {
+      "en": "Tap the card: Led by a mayor",
+      "hi": "कार्ड छुओ: महापौर के नेतृत्व में"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:corp",
+     "expect": "placed:mayor",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Urban local bodies depend on size. A smaller town has a Municipal Council led by a chairperson; a big city has a Municipal Corporation led by a mayor.",
+      "hi": "शहरी स्थानीय संस्थाएँ आकार पर निर्भर हैं। छोटे क़स्बे में नगरपरिषद होती है जिसका नेतृत्व अध्यक्ष करता है; बड़े शहर में नगर निगम होता है जिसका नेतृत्व महापौर करता है।"
+     },
+     "points": [
+      {
+       "en": "Municipal Council: a smaller town, led by a chairperson.",
+       "hi": "नगरपरिषद: छोटा क़स्बा, अध्यक्ष के नेतृत्व में।"
+      },
+      {
+       "en": "Municipal Corporation: a big city, led by a mayor.",
+       "hi": "नगर निगम: बड़ा शहर, महापौर के नेतृत्व में।"
+      },
+      {
+       "en": "Both are elected bodies with wards.",
+       "hi": "दोनों चुनी हुई संस्थाएँ हैं जिनमें वार्ड होते हैं।"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "id": "c06-ss-ch12-121-q1",
+       "q": {
+        "en": "Who leads a Municipal Corporation?",
+        "hi": "नगर निगम का नेतृत्व कौन करता है?"
+       },
+       "options": [
+        {
+         "en": "A mayor",
+         "hi": "महापौर"
+        },
+        {
+         "en": "A chairperson",
+         "hi": "अध्यक्ष"
+        },
+        {
+         "en": "A sarpanch",
+         "hi": "सरपंच"
+        },
+        {
+         "en": "A district officer",
+         "hi": "ज़िला अधिकारी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. A corporation is led by a mayor.",
+        "hi": "सही। निगम का नेतृत्व महापौर करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A chairperson leads a council.",
+         "hi": "अध्यक्ष परिषद का नेतृत्व करता है।"
+        },
+        {
+         "en": "A sarpanch is for a village.",
+         "hi": "सरपंच गाँव के लिए है।"
+        },
+        {
+         "en": "An officer works with it, but does not lead it.",
+         "hi": "अधिकारी साथ काम करता है, नेतृत्व नहीं करता।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch12-121-q2",
+       "q": {
+        "en": "A town of fifty thousand people most likely has:",
+        "hi": "पचास हज़ार लोगों के क़स्बे में सबसे संभव है:"
+       },
+       "options": [
+        {
+         "en": "A Municipal Corporation",
+         "hi": "नगर निगम"
+        },
+        {
+         "en": "A Municipal Council",
+         "hi": "नगरपरिषद"
+        },
+        {
+         "en": "A Gram Panchayat",
+         "hi": "ग्राम पंचायत"
+        },
+        {
+         "en": "A Zila Parishad",
+         "hi": "ज़िला परिषद"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. A smaller town has a council.",
+        "hi": "सही। छोटे क़स्बे में परिषद होती है।"
+       },
+       "wrong": [
+        {
+         "en": "A corporation is for a big city.",
+         "hi": "निगम बड़े शहर के लिए है।"
+        },
+        "",
+        {
+         "en": "A Gram Panchayat is for a village.",
+         "hi": "ग्राम पंचायत गाँव के लिए है।"
+        },
+        {
+         "en": "A Zila Parishad is a district body.",
+         "hi": "ज़िला परिषद ज़िले की संस्था है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find out whether your own town or city has a council or a corporation, and who leads it.",
+      "hi": "पता करो कि तुम्हारे क़स्बे या शहर में परिषद है या निगम, और उसका नेतृत्व कौन करता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch12-villagecity",
+   "topic": "12.1",
+   "template": "sort",
+   "title": {
+    "en": "Village or city body?",
+    "hi": "गाँव या शहर की संस्था?"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "village",
+      "label": {
+       "en": "Village (Panchayat)",
+       "hi": "गाँव (पंचायत)"
+      }
+     },
+     {
+      "id": "city",
+      "label": {
+       "en": "City (Corporation)",
+       "hi": "शहर (निगम)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "sarpanch",
+      "text": {
+       "en": "Sarpanch",
+       "hi": "सरपंच"
+      },
+      "bin": "village",
+      "why": {
+       "en": "The Sarpanch heads the Gram Panchayat.",
+       "hi": "सरपंच ग्राम पंचायत का प्रमुख है।"
+      }
+     },
+     {
+      "id": "sabha",
+      "text": {
+       "en": "Gram Sabha meeting",
+       "hi": "ग्राम सभा की बैठक"
+      },
+      "bin": "village",
+      "why": {
+       "en": "The Gram Sabha is a village body.",
+       "hi": "ग्राम सभा गाँव की संस्था है।"
+      }
+     },
+     {
+      "id": "mayor",
+      "text": {
+       "en": "Mayor",
+       "hi": "महापौर"
+      },
+      "bin": "city",
+      "why": {
+       "en": "The Mayor heads a city Corporation.",
+       "hi": "महापौर शहर के निगम का प्रमुख है।"
+      }
+     },
+     {
+      "id": "councillor",
+      "text": {
+       "en": "Ward councillor",
+       "hi": "वार्ड पार्षद"
+      },
+      "bin": "city",
+      "why": {
+       "en": "Each city ward elects a councillor.",
+       "hi": "शहर का हर वार्ड एक पार्षद चुनता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Do a village and a city choose their local leaders in the same way?",
+      "hi": "क्या गाँव और शहर अपने स्थानीय नेता एक ही तरह चुनते हैं?"
+     },
+     "options": [
+      {
+       "id": "same",
+       "en": "Yes, exactly the same",
+       "hi": "हाँ, बिलकुल एक जैसे"
+      },
+      {
+       "id": "diff",
+       "en": "No, the bodies and the names differ",
+       "hi": "नहीं, संस्थाएँ और नाम अलग हैं"
+      }
+     ],
+     "answer": "diff"
+    },
+    {
+     "kind": "do",
+     "target": "card:sarpanch",
+     "expect": "tapped:card:sarpanch",
+     "say": {
+      "en": "Tap the card: Led by an elected sarpanch",
+      "hi": "कार्ड छुओ: चुने हुए सरपंच के नेतृत्व में"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:village",
+     "expect": "placed:sarpanch",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:sabha",
+     "expect": "tapped:card:sabha",
+     "say": {
+      "en": "Tap the card: All the voters meet in the Gram Sabha",
+      "hi": "कार्ड छुओ: सारे मतदाता ग्राम सभा में मिलते हैं"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:village",
+     "expect": "placed:sabha",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mayor",
+     "expect": "tapped:card:mayor",
+     "say": {
+      "en": "Tap the card: Led by a mayor",
+      "hi": "कार्ड छुओ: महापौर के नेतृत्व में"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:city",
+     "expect": "placed:mayor",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:councillor",
+     "expect": "tapped:card:councillor",
+     "say": {
+      "en": "Tap the card: Wards elect councillors",
+      "hi": "कार्ड छुओ: वार्ड पार्षद चुनते हैं"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:city",
+     "expect": "placed:councillor",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A village elects a Gram Panchayat with a sarpanch, and every voter is in the Gram Sabha. A city elects councillors ward by ward, and the body is led by a mayor. Both are elected, and the names and the size differ.",
+      "hi": "गाँव ग्राम पंचायत चुनता है जिसमें सरपंच होते हैं, और हर मतदाता ग्राम सभा में है। शहर वार्ड-वार पार्षद चुनता है, और संस्था का नेतृत्व महापौर करता है। दोनों चुनी हुई हैं, नाम और आकार अलग हैं।"
+     },
+     "points": [
+      {
+       "en": "Village: Gram Panchayat, sarpanch, Gram Sabha.",
+       "hi": "गाँव: ग्राम पंचायत, सरपंच, ग्राम सभा।"
+      },
+      {
+       "en": "City: wards, councillors, mayor.",
+       "hi": "शहर: वार्ड, पार्षद, महापौर।"
+      },
+      {
+       "en": "Both are elected by the people who live there.",
+       "hi": "दोनों वहाँ रहने वाले लोग चुनते हैं।"
+      }
+     ]
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "id": "c06-ss-ch12-121-q3",
+       "q": {
+        "en": "Who elects a city councillor?",
+        "hi": "शहर का पार्षद कौन चुनता है?"
+       },
+       "options": [
+        {
+         "en": "The mayor alone",
+         "hi": "सिर्फ़ महापौर"
+        },
+        {
+         "en": "The State Government",
+         "hi": "राज्य सरकार"
+        },
+        {
+         "en": "The voters of that ward",
+         "hi": "उस वार्ड के मतदाता"
+        },
+        {
+         "en": "The district officer",
+         "hi": "ज़िला अधिकारी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. Each ward elects its councillor.",
+        "hi": "सही। हर वार्ड अपना पार्षद चुनता है।"
+       },
+       "wrong": [
+        {
+         "en": "The mayor is elected by the councillors or the voters, but does not choose them.",
+         "hi": "महापौर पार्षदों या मतदाताओं से चुना जाता है, पार्षद नहीं चुनता।"
+        },
+        {
+         "en": "The State does not choose councillors.",
+         "hi": "राज्य पार्षद नहीं चुनती।"
+        },
+        "",
+        {
+         "en": "An officer does not choose them.",
+         "hi": "अधिकारी उन्हें नहीं चुनता।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch12-121-q4",
+       "q": {
+        "en": "Which of these is true of both a village and a city?",
+        "hi": "इनमें से क्या गाँव और शहर दोनों के लिए सच है?"
+       },
+       "options": [
+        {
+         "en": "They both have a sarpanch",
+         "hi": "दोनों में सरपंच होते हैं"
+        },
+        {
+         "en": "They both have a mayor",
+         "hi": "दोनों में महापौर होते हैं"
+        },
+        {
+         "en": "They both have a Gram Sabha",
+         "hi": "दोनों में ग्राम सभा होती है"
+        },
+        {
+         "en": "Their local body is elected by the people who live there",
+         "hi": "उनकी स्थानीय संस्था वहाँ रहने वाले लोग चुनते हैं"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right. Election is what both share.",
+        "hi": "सही। चुनाव दोनों में साझा है।"
+       },
+       "wrong": [
+        {
+         "en": "A sarpanch is for a village.",
+         "hi": "सरपंच गाँव के लिए है।"
+        },
+        {
+         "en": "A mayor is for a city.",
+         "hi": "महापौर शहर के लिए है।"
+        },
+        {
+         "en": "A Gram Sabha is for a village.",
+         "hi": "ग्राम सभा गाँव के लिए है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name the ward or the village you live in, and who represents it.",
+      "hi": "अपना वार्ड या गाँव बताओ, और बताओ उसका प्रतिनिधित्व कौन करता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch12-waste",
+   "topic": "12.2",
+   "template": "eco",
+   "title": {
+    "en": "Sort the city's waste",
+    "hi": "शहर का कचरा छाँटो"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "mode": "waste"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does a banana peel go into the same bin as a plastic wrapper?",
+      "hi": "क्या केले का छिलका उसी डिब्बे में जाता है जिसमें प्लास्टिक का लिफ़ाफ़ा?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, one rots and one does not",
+       "hi": "नहीं, एक सड़ता है और एक नहीं"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, all waste is the same",
+       "hi": "हाँ, सारा कचरा एक जैसा है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:banana",
+     "expect": "picked:banana",
+     "say": {
+      "en": "Tap the banana peel card.",
+      "hi": "केले के छिलके के कार्ड पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:green",
+     "expect": "sorted",
+     "say": {
+      "en": "Tap the bin where it belongs.",
+      "hi": "जिस डिब्बे में वह जाता है उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Municipal bodies collect and deal with the city's waste, but citizens help most by sorting at home. Wet waste like peels can become compost. Dry waste like paper, glass and cans can be recycled. A responsible citizen also keeps the street clean and saves water.",
+      "hi": "नगर संस्थाएँ शहर का कचरा इकट्ठा करती और निपटाती हैं, पर नागरिक घर पर छँटाई करके सबसे ज़्यादा मदद करते हैं। गीला कचरा, जैसे छिलके, खाद बन सकता है। सूखा कचरा, जैसे काग़ज़, काँच और डिब्बे, दोबारा इस्तेमाल हो सकता है। ज़िम्मेदार नागरिक सड़क साफ़ रखता है और पानी बचाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why should we sort waste at home?",
+        "hi": "हमें घर पर कचरा क्यों छाँटना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Wet waste can become compost and dry waste can be recycled",
+         "hi": "गीले कचरे से खाद बनती है और सूखा कचरा दोबारा काम आता है"
+        },
+        {
+         "en": "It makes no difference",
+         "hi": "कोई फ़र्क़ नहीं पड़ता"
+        },
+        {
+         "en": "It is only for the municipality",
+         "hi": "यह केवल नगर संस्था का काम है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Sorting makes both composting and recycling possible.",
+        "hi": "छँटाई से खाद बनाना और दोबारा उपयोग दोनों संभव होते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Sorted waste is far easier to reuse. It does make a difference.",
+         "hi": "छँटा कचरा दोबारा उपयोग करना बहुत आसान है। फ़र्क़ पड़ता है।"
+        },
+        {
+         "en": "Citizens and the municipality share the work.",
+         "hi": "नागरिक और नगर संस्था दोनों मिलकर काम करते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the other cards too. Which waste from your home goes to which bin?",
+      "hi": "बाक़ी कार्ड भी छाँटो। तुम्हारे घर का कौन-सा कचरा किस डिब्बे में जाएगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-social_science-fees1-ch12-cities",
+   "topic": "12.3",
+   "template": "map",
+   "title": {
+    "en": "Three great cities",
+    "hi": "तीन बड़े शहर"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "base": "india",
+    "layers": [
+     "ports"
+    ],
+    "task": "label",
+    "places": [
+     "kolkata",
+     "chennai",
+     "mumbai"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which of these three cities is on the western coast?",
+      "hi": "इन तीन शहरों में से कौन पश्चिमी तट पर है?"
+     },
+     "options": [
+      {
+       "id": "chennai",
+       "en": "Chennai",
+       "hi": "चेन्नई"
+      },
+      {
+       "id": "mumbai",
+       "en": "Mumbai",
+       "hi": "मुंबई"
+      }
+     ],
+     "answer": "mumbai"
+    },
+    {
+     "kind": "do",
+     "target": "label:mumbai",
+     "expect": "located:mumbai",
+     "say": {
+      "en": "Tap the name 'Mumbai', then tap its pin on the west coast.",
+      "hi": "'मुंबई' नाम पर टैप करो, फिर पश्चिमी तट पर उसके पिन पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "label:kolkata",
+     "expect": "located:kolkata",
+     "say": {
+      "en": "Label Kolkata.",
+      "hi": "कोलकाता का नाम लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "label:chennai",
+     "expect": "located:chennai",
+     "say": {
+      "en": "Label Chennai.",
+      "hi": "चेन्नई का नाम लगाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Mumbai, Kolkata and Chennai are big port cities, and each is governed by a Municipal Corporation. A city with millions of people needs a local body for roads, water, waste and markets. These three cities grew along the coast because ships could reach them.",
+      "hi": "मुंबई, कोलकाता और चेन्नई बड़े बंदरगाह शहर हैं और हर एक का शासन नगर निगम करता है। लाखों लोगों वाले शहर को सड़क, पानी, कचरे और बाज़ार के लिए स्थानीय संस्था चाहिए। ये तीनों शहर तट पर इसलिए बढ़े क्योंकि जहाज़ वहाँ पहुँच सकते थे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is on India's west coast?",
+        "hi": "इनमें से कौन-सा भारत के पश्चिमी तट पर है?"
+       },
+       "options": [
+        {
+         "en": "Kolkata",
+         "hi": "कोलकाता"
+        },
+        {
+         "en": "Mumbai",
+         "hi": "मुंबई"
+        },
+        {
+         "en": "Chennai",
+         "hi": "चेन्नई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Mumbai is on the Arabian Sea.",
+        "hi": "मुंबई अरब सागर पर है।"
+       },
+       "wrong": [
+        {
+         "en": "Kolkata is in the east, near the Bay of Bengal.",
+         "hi": "कोलकाता पूर्व में, बंगाल की खाड़ी के पास है।"
+        },
+        "",
+        {
+         "en": "Chennai is on the east coast too.",
+         "hi": "चेन्नई भी पूर्वी तट पर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a city of your own state. Which local body governs it?",
+      "hi": "अपने राज्य का कोई शहर चुनो। उसका शासन कौन-सी स्थानीय संस्था करती है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "12.1",
+   "use": "Opens the chapter",
+   "shows": "A busy Indian city street with a municipal truck cleaning the road in morning light",
+   "view": "Wide, 16:9",
+   "right": "Real traffic, clear truck",
+   "avoid": "Plates, signs"
+  },
+  {
+   "n": 2,
+   "kind": "SCN",
+   "topic": "12.1",
+   "use": "City ward",
+   "shows": "A narrow neighbourhood lane with street lights and a notice board, no readable text",
+   "view": "Wide",
+   "right": "Typical Indian ward",
+   "avoid": "Names"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "12.2",
+   "use": "Card: green bin",
+   "shows": "A green dustbin for wet waste, cut out",
+   "view": "Three-quarter",
+   "right": "Plain green bin",
+   "avoid": "Logos"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "12.2",
+   "use": "Card: blue bin",
+   "shows": "A blue dustbin for dry waste, cut out",
+   "view": "Three-quarter",
+   "right": "Plain blue bin",
+   "avoid": "Logos"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "12.3",
+   "use": "Port city",
+   "shows": "Mumbai sea front at dusk",
+   "view": "Wide",
+   "right": "True coast and skyline",
+   "avoid": "Ads"
+  },
+  {
+   "n": 6,
+   "kind": "MAP",
+   "topic": "12.3",
+   "use": "Coast map",
+   "shows": "India's coastline map showing only land and sea",
+   "view": "16:9",
+   "right": "Correct coastlines",
+   "avoid": "Names, borders"
+  }
+ ]
+}

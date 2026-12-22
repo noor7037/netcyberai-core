@@ -1,0 +1,958 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh1.ch01",
+ "class": 9,
+ "subject_id": "mathematics",
+ "title": "Orienting Yourself: The Use of Coordinates",
+ "source": "https://ncert.nic.in/textbook/pdf/iemh101.pdf",
+ "topics": [
+  {
+   "n": "1.1",
+   "title": "Describing where a thing is: two numbers name one place",
+   "labs": [],
+   "why_no_lab": "A first look at naming a place; the drawing and the talking carry it, and there is nothing yet to do with a tool."
+  },
+  {
+   "n": "1.2",
+   "title": "A room drawn to scale: plans, scale and proportion",
+   "labs": [
+    "c09-mathematics-iemh1-ch01-room-scale"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": "Two axes and four quadrants: the Cartesian system",
+   "labs": [
+    "c09-mathematics-iemh1-ch01-plot-points",
+    "c09-mathematics-iemh1-ch01-quadrant-sort"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "How far apart two points are: distance on the grid",
+   "labs": [
+    "c09-mathematics-iemh1-ch01-distance"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c09-mathematics-iemh1-ch01-room-scale",
+   "topic": "1.2",
+   "template": "match",
+   "title": {
+    "en": "Reading a plan with its scale",
+    "hi": "पैमाने से प्लान पढ़ना"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "pairs": [
+     {
+      "id": "a",
+      "left": {
+       "en": "4 squares on the plan",
+       "hi": "प्लान पर 4 ख़ाने"
+      },
+      "right": {
+       "en": "8 metres",
+       "hi": "8 मीटर"
+      },
+      "why": {
+       "en": "One square is 2 metres, so four squares are eight metres.",
+       "hi": "एक ख़ाना 2 मीटर है, इसलिए चार ख़ाने आठ मीटर।"
+      }
+     },
+     {
+      "id": "b",
+      "left": {
+       "en": "3 squares on the plan",
+       "hi": "प्लान पर 3 ख़ाने"
+      },
+      "right": {
+       "en": "6 metres",
+       "hi": "6 मीटर"
+      },
+      "why": {
+       "en": "Three squares at two metres each give six metres.",
+       "hi": "तीन ख़ाने, हर एक दो मीटर, छह मीटर।"
+      }
+     },
+     {
+      "id": "c",
+      "left": {
+       "en": "7 squares on the plan",
+       "hi": "प्लान पर 7 ख़ाने"
+      },
+      "right": {
+       "en": "14 metres",
+       "hi": "14 मीटर"
+      },
+      "why": {
+       "en": "Seven squares at two metres each give fourteen metres.",
+       "hi": "सात ख़ाने, हर एक दो मीटर, चौदह मीटर।"
+      }
+     },
+     {
+      "id": "d",
+      "left": {
+       "en": "1 square on the plan",
+       "hi": "प्लान पर 1 ख़ाना"
+      },
+      "right": {
+       "en": "2 metres",
+       "hi": "2 मीटर"
+      },
+      "why": {
+       "en": "One square is the scale itself: two metres.",
+       "hi": "एक ख़ाना पैमाना ही है: दो मीटर।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:a",
+     "expect": "matched:a",
+     "say": {
+      "en": "Tap \"4 squares on the plan\", then the real length it stands for.",
+      "hi": "\"प्लान पर 4 ख़ाने\" छुओ, फिर उसकी असली लंबाई छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which is longer on the page: 7 squares or the real corridor of 14 metres?",
+      "hi": "काग़ज़ पर कौन लंबा है: 7 ख़ाने या 14 मीटर का असली गलियारा?"
+     },
+     "options": [
+      {
+       "id": "p",
+       "en": "7 squares on the page",
+       "hi": "काग़ज़ पर 7 ख़ाने"
+      },
+      {
+       "id": "r",
+       "en": "The real corridor",
+       "hi": "असली गलियारा"
+      }
+     ],
+     "answer": "r"
+    },
+    {
+     "kind": "do",
+     "target": "left:c",
+     "expect": "matched:c",
+     "say": {
+      "en": "Match the card about seven squares.",
+      "hi": "सात ख़ानों वाला कार्ड मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and tap Check.",
+      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every length on the plan is shrunk by the same factor, two metres to a square, so any count of squares multiplies back to a real length.",
+      "hi": "प्लान की हर लंबाई एक ही गुणक से छोटी है, एक ख़ाना दो मीटर, इसलिए ख़ानों की गिनती गुणा करके असली लंबाई देती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "One square stands for 2 metres. How long is 5 squares?",
+        "hi": "एक ख़ाना 2 मीटर का है। 5 ख़ाने कितने लंबे हैं?"
+       },
+       "options": [
+        "10",
+        "07",
+        "08",
+        "12"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Five squares at two metres each give ten metres.",
+        "hi": "पाँच ख़ाने, हर एक दो मीटर, दस मीटर।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That adds two and five.",
+         "hi": "यह दो और पाँच जोड़ता है।"
+        },
+        {
+         "en": "That is four squares.",
+         "hi": "वह चार ख़ाने हैं।"
+        },
+        {
+         "en": "That is six squares at two metres.",
+         "hi": "वह दो मीटर के छह ख़ाने हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "One square stands for 3 metres. How long is 4 squares?",
+        "hi": "एक ख़ाना 3 मीटर का है। 4 ख़ाने कितने लंबे हैं?"
+       },
+       "options": [
+        "07",
+        "09",
+        "12"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Four squares at three metres each give twelve metres.",
+        "hi": "चार ख़ाने, हर एक तीन मीटर, बारह मीटर।"
+       },
+       "wrong": [
+        {
+         "en": "That adds three and four.",
+         "hi": "यह तीन और चार जोड़ता है।"
+        },
+        {
+         "en": "That is three squares.",
+         "hi": "वह तीन ख़ाने हैं।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "One square stands for 2 metres. How long is 9 squares?",
+        "hi": "एक ख़ाना 2 मीटर का है। 9 ख़ाने कितने लंबे हैं?"
+       },
+       "options": [
+        "16",
+        "18",
+        "11"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Nine squares at two metres each give eighteen metres.",
+        "hi": "नौ ख़ाने, हर एक दो मीटर, अठारह मीटर।"
+       },
+       "wrong": [
+        {
+         "en": "That is eight squares.",
+         "hi": "वह आठ ख़ाने हैं।"
+        },
+        "",
+        {
+         "en": "That adds two and nine.",
+         "hi": "यह दो और नौ जोड़ता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Draw your own room on a grid with one square for one metre, then read the length of your bed off the plan.",
+      "hi": "अपना कमरा जाली पर बनाओ, एक ख़ाना एक मीटर, फिर प्लान से अपने पलंग की लंबाई पढ़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-mathematics-iemh1-ch01-plot-points",
+   "topic": "1.3",
+   "template": "grapher",
+   "title": {
+    "en": "Plotting pairs on the grid",
+    "hi": "जाली पर जोड़ियाँ लगाना"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "points",
+    "points": [
+     [
+      3,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "point:add",
+     "expect": "plotted",
+     "say": {
+      "en": "Plot the pair (3, 2): three along x, two up y.",
+      "hi": "जोड़ी (3, 2) लगाओ: x पर तीन, y पर दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The pair (2, 3) is the same place as (3, 2).",
+      "hi": "जोड़ी (2, 3) वही जगह है जो (3, 2) है।"
+     },
+     "options": [
+      {
+       "id": "y",
+       "en": "True",
+       "hi": "सत्य"
+      },
+      {
+       "id": "n",
+       "en": "False",
+       "hi": "असत्य"
+      }
+     ],
+     "answer": "n"
+    },
+    {
+     "kind": "do",
+     "target": "point:add",
+     "expect": "plotted",
+     "say": {
+      "en": "Now plot (2, 3) and see how far it sits from (3, 2).",
+      "hi": "अब (2, 3) लगाओ और देखो वह (3, 2) से कितनी दूर है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Plot the last pair, then answer the question below.",
+      "hi": "आख़िरी जोड़ी लगाओ, फिर नीचे का प्रश्न हल करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The first number of a pair counts along the x axis and the second along the y axis, so swapping them moves the point to a different place.",
+      "hi": "जोड़ी का पहला अंक x अक्ष पर गिनता है और दूसरा y अक्ष पर, इसलिए उन्हें बदलने से बिंदु दूसरी जगह चला जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these pairs sits in the second quadrant?",
+        "hi": "इनमें से कौन-सी जोड़ी दूसरे चतुर्थांश में है?"
+       },
+       "options": [
+        "(+2, +3)",
+        "(-2, -3)",
+        "(+2, -3)",
+        "(-2, +3)"
+       ],
+       "answer": 3,
+       "why": {
+        "en": "A negative x and a positive y put the point left and up, in the second quadrant.",
+        "hi": "ऋणात्मक x और धनात्मक y बिंदु को बाएँ और ऊपर, दूसरे चतुर्थांश में रखते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Both positive is the first quadrant.",
+         "hi": "दोनों धनात्मक पहला चतुर्थांश है।"
+        },
+        {
+         "en": "Both negative is the third quadrant.",
+         "hi": "दोनों ऋणात्मक तीसरा चतुर्थांश है।"
+        },
+        {
+         "en": "That is right and down, the fourth quadrant.",
+         "hi": "वह दाएँ और नीचे, चौथा चतुर्थांश।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Where does the point (0, 5) lie?",
+        "hi": "बिंदु (0, 5) कहाँ है?"
+       },
+       "options": [
+        {
+         "en": "The x axis",
+         "hi": "x अक्ष"
+        },
+        {
+         "en": "On the y axis",
+         "hi": "y अक्ष पर"
+        },
+        {
+         "en": "At the origin",
+         "hi": "मूल बिंदु पर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The first coordinate is zero, so the point sits on the y axis.",
+        "hi": "पहला निर्देशांक शून्य है, इसलिए बिंदु y अक्ष पर है।"
+       },
+       "wrong": [
+        {
+         "en": "That needs the second coordinate to be zero.",
+         "hi": "उसके लिए दूसरा निर्देशांक शून्य होना चाहिए।"
+        },
+        "",
+        {
+         "en": "That needs both coordinates zero.",
+         "hi": "उसके लिए दोनों निर्देशांक शून्य होने चाहिए।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which pair sits in the fourth quadrant?",
+        "hi": "कौन-सी जोड़ी चौथे चतुर्थांश में है?"
+       },
+       "options": [
+        {
+         "en": "(-4, -1), both minus",
+         "hi": "(-4, -1), दोनों ऋण"
+        },
+        {
+         "en": "(4, -1), right and down",
+         "hi": "(4, -1), दाएँ और नीचे"
+        },
+        {
+         "en": "(-4, 1), left and then up",
+         "hi": "(-4, 1), बाएँ और फिर ऊपर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A positive x and a negative y put the point right and down, in the fourth quadrant.",
+        "hi": "धनात्मक x और ऋणात्मक y बिंदु को दाएँ और नीचे, चौथे चतुर्थांश में रखते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "That is left and down, the third quadrant.",
+         "hi": "वह बाएँ और नीचे, तीसरा चतुर्थांश।"
+        },
+        "",
+        {
+         "en": "That is left and up, the second quadrant.",
+         "hi": "वह बाएँ और ऊपर, दूसरा चतुर्थांश।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say to a friend why (2, 3) and (3, 2) are two different places even though they use the same two numbers.",
+      "hi": "दोस्त को बताओ कि (2, 3) और (3, 2) दो अलग जगहें क्यों हैं, जबकि दोनों में वही दो संख्याएँ हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-mathematics-iemh1-ch01-distance",
+   "topic": "1.4",
+   "template": "match",
+   "title": {
+    "en": "Distance between two points",
+    "hi": "दो बिंदुओं के बीच की दूरी"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "pairs": [
+     {
+      "id": "a",
+      "left": {
+       "en": "From (0, 0) to (3, 4)",
+       "hi": "(0, 0) से (3, 4) तक"
+      },
+      "right": {
+       "en": "5 metres",
+       "hi": "5 मीटर"
+      },
+      "why": {
+       "en": "Nine plus sixteen is twenty-five, and its root is five.",
+       "hi": "नौ और सोलह पच्चीस, और उसका मूल पाँच।"
+      }
+     },
+     {
+      "id": "b",
+      "left": {
+       "en": "From (0, 0) to (6, 8)",
+       "hi": "(0, 0) से (6, 8) तक"
+      },
+      "right": {
+       "en": "10 metres",
+       "hi": "10 मीटर"
+      },
+      "why": {
+       "en": "Thirty-six plus sixty-four is a hundred, and its root is ten.",
+       "hi": "छत्तीस और चौंसठ सौ, और उसका मूल दस।"
+      }
+     },
+     {
+      "id": "c",
+      "left": {
+       "en": "From (0, 0) to (9, 12)",
+       "hi": "(0, 0) से (9, 12) तक"
+      },
+      "right": {
+       "en": "15 metres",
+       "hi": "15 मीटर"
+      },
+      "why": {
+       "en": "Eighty-one plus a hundred and forty-four is two hundred and twenty-five, and its root is fifteen.",
+       "hi": "इक्यासी और एक सौ चवालीस मिलकर दो सौ पच्चीस, और उसका मूल पंद्रह।"
+      }
+     },
+     {
+      "id": "d",
+      "left": {
+       "en": "From (2, 3) to (2, 7)",
+       "hi": "(2, 3) से (2, 7) तक"
+      },
+      "right": {
+       "en": "4 metres",
+       "hi": "4 मीटर"
+      },
+      "why": {
+       "en": "The x difference is zero, so the distance is the y difference, four.",
+       "hi": "x का अंतर शून्य है, इसलिए दूरी y का अंतर, चार है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:a",
+     "expect": "matched:a",
+     "say": {
+      "en": "Tap the pair (0, 0) to (3, 4), then the distance it gives.",
+      "hi": "जोड़ी (0, 0) से (3, 4) छुओ, फिर उसकी दूरी छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is the distance from (0, 0) to (6, 8) more than 14?",
+      "hi": "(0, 0) से (6, 8) की दूरी 14 से ज़्यादा है?"
+     },
+     "options": [
+      {
+       "id": "y",
+       "en": "Yes",
+       "hi": "हाँ"
+      },
+      {
+       "id": "n",
+       "en": "No",
+       "hi": "नहीं"
+      }
+     ],
+     "answer": "n"
+    },
+    {
+     "kind": "do",
+     "target": "left:b",
+     "expect": "matched:b",
+     "say": {
+      "en": "Match the card about (6, 8).",
+      "hi": "(6, 8) वाला कार्ड मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and tap Check.",
+      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The across and up differences are the legs of a right triangle and the distance is its hypotenuse, so square both differences, add, and take the root.",
+      "hi": "आड़ा और सीधा अंतर समकोण त्रिभुज की भुजाएँ हैं और दूरी कर्ण है, इसलिए दोनों अंतरों का वर्ग करो, जोड़ो, और मूल लो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How far is (0, 0) from (5, 12)?",
+        "hi": "(0, 0) से (5, 12) कितनी दूर है?"
+       },
+       "options": [
+        "60",
+        "7",
+        "13",
+        "17"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Twenty-five plus a hundred and forty-four is a hundred and sixty-nine, and its root is thirteen.",
+        "hi": "पच्चीस और एक सौ चवालीस मिलकर एक सौ उनहत्तर, और उसका मूल तेरह।"
+       },
+       "wrong": [
+        {
+         "en": "That multiplies them.",
+         "hi": "यह उन्हें गुणा करता है।"
+        },
+        {
+         "en": "That is the difference of the two numbers.",
+         "hi": "वह दोनों संख्याओं का अंतर है।"
+        },
+        "",
+        {
+         "en": "That adds the two differences.",
+         "hi": "यह दोनों अंतर जोड़ता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How far is (2, 3) from (2, 7)?",
+        "hi": "(2, 3) से (2, 7) कितनी दूर है?"
+       },
+       "options": [
+        "6",
+        "10",
+        "4"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The x difference is zero, so the distance is the y difference, four.",
+        "hi": "x का अंतर शून्य है, इसलिए दूरी y का अंतर, चार है।"
+       },
+       "wrong": [
+        {
+         "en": "That adds the two y values.",
+         "hi": "यह दोनों y जोड़ता है।"
+        },
+        {
+         "en": "That adds the differences.",
+         "hi": "यह अंतर जोड़ता है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "How far is (0, 0) from (8, 6)?",
+        "hi": "(0, 0) से (8, 6) कितनी दूर है?"
+       },
+       "options": [
+        "12",
+        "10",
+        "14"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Sixty-four plus thirty-six is a hundred, and its root is ten.",
+        "hi": "चौंसठ और छत्तीस सौ, और उसका मूल दस।"
+       },
+       "wrong": [
+        {
+         "en": "That multiplies them.",
+         "hi": "यह उन्हें गुणा करता है।"
+        },
+        "",
+        {
+         "en": "That adds the differences.",
+         "hi": "यह अंतर जोड़ता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Measure two corners of your room with a tape, then work out the straight distance across the floor and check it against the tape.",
+      "hi": "अपने कमरे के दो कोनों को फ़ीते से नापो, फिर फ़र्श के आर-पार सीधी दूरी निकालो और फ़ीते से मिलाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-mathematics-iemh1-ch01-quadrant-sort",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Which quadrant? Sort the points",
+    "hi": "कौन-सा चतुर्थांश? बिंदुओं को छाँटो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "q1",
+      "label": {
+       "en": "Quadrant I (+, +)",
+       "hi": "पहला चतुर्थांश (+, +)"
+      }
+     },
+     {
+      "id": "q2",
+      "label": {
+       "en": "Quadrant II (−, +)",
+       "hi": "दूसरा चतुर्थांश (−, +)"
+      }
+     },
+     {
+      "id": "q3",
+      "label": {
+       "en": "Quadrant III (−, −)",
+       "hi": "तीसरा चतुर्थांश (−, −)"
+      }
+     },
+     {
+      "id": "q4",
+      "label": {
+       "en": "Quadrant IV (+, −)",
+       "hi": "चौथा चतुर्थांश (+, −)"
+      }
+     },
+     {
+      "id": "axis",
+      "label": {
+       "en": "On an axis",
+       "hi": "किसी अक्ष पर"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "(3, 5)",
+       "hi": "(3, 5)"
+      },
+      "bin": "q1",
+      "why": {
+       "en": "Both positive: right and up.",
+       "hi": "दोनों धनात्मक: दाएँ और ऊपर।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "(−4, 1)",
+       "hi": "(−4, 1)"
+      },
+      "bin": "q2",
+      "why": {
+       "en": "x negative, y positive: left and up.",
+       "hi": "x ऋणात्मक, y धनात्मक: बाएँ और ऊपर।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "(−2, −6)",
+       "hi": "(−2, −6)"
+      },
+      "bin": "q3",
+      "why": {
+       "en": "Both negative: left and down.",
+       "hi": "दोनों ऋणात्मक: बाएँ और नीचे।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "(7, −3)",
+       "hi": "(7, −3)"
+      },
+      "bin": "q4",
+      "why": {
+       "en": "x positive, y negative: right and down.",
+       "hi": "x धनात्मक, y ऋणात्मक: दाएँ और नीचे।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "(0, 4)",
+       "hi": "(0, 4)"
+      },
+      "bin": "axis",
+      "why": {
+       "en": "x is 0, so it lies on the y-axis.",
+       "hi": "x = 0 है, इसलिए यह y-अक्ष पर है।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "(−5, 0)",
+       "hi": "(−5, 0)"
+      },
+      "bin": "axis",
+      "why": {
+       "en": "y is 0, so it lies on the x-axis.",
+       "hi": "y = 0 है, इसलिए यह x-अक्ष पर है।"
+      }
+     },
+     {
+      "id": "g",
+      "text": {
+       "en": "(1.5, 2.5)",
+       "hi": "(1.5, 2.5)"
+      },
+      "bin": "q1",
+      "why": {
+       "en": "Decimals work too: both are positive.",
+       "hi": "दशमलव भी चलते हैं: दोनों धनात्मक हैं।"
+      }
+     },
+     {
+      "id": "h",
+      "text": {
+       "en": "(−0.5, −1)",
+       "hi": "(−0.5, −1)"
+      },
+      "bin": "q3",
+      "why": {
+       "en": "Both negative, even if small.",
+       "hi": "दोनों ऋणात्मक हैं, भले छोटे हों।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the card (3, 5), then tap the quadrant it belongs to.",
+      "hi": "कार्ड (3, 5) छुओ, फिर उसका चतुर्थांश छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where does (0, 4) go?",
+      "hi": "(0, 4) कहाँ जाएगा?"
+     },
+     "options": [
+      {
+       "id": "axis",
+       "en": "on an axis line",
+       "hi": "किसी अक्ष पर ही"
+      },
+      {
+       "id": "q1",
+       "en": "in quadrant one",
+       "hi": "प्रथम चतुर्थांश"
+      },
+      {
+       "id": "q2",
+       "en": "in quadrant two",
+       "hi": "द्वितीय चतुर्थांश"
+      }
+     ],
+     "answer": "axis"
+    },
+    {
+     "kind": "do",
+     "target": "card:e",
+     "expect": "correct:e",
+     "say": {
+      "en": "Now place the card (0, 4).",
+      "hi": "अब कार्ड (0, 4) रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the other cards, then tap Check.",
+      "hi": "बाक़ी सभी कार्ड छाँटो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Only the signs of x and y decide the quadrant. If either number is 0, the point is not in any quadrant: it lies on an axis.",
+      "hi": "चतुर्थांश केवल x और y के चिह्न तय करते हैं। अगर कोई एक संख्या 0 हो, तो बिंदु किसी चतुर्थांश में नहीं, बल्कि अक्ष पर होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A point has x < 0 and y < 0. Where is it?",
+        "hi": "किसी बिंदु का x < 0 और y < 0 है। वह कहाँ है?"
+       },
+       "options": [
+        {
+         "en": "the third quadrant",
+         "hi": "तृतीय चतुर्थांश"
+        },
+        {
+         "en": "first quadrant",
+         "hi": "प्रथम चतुर्थांश"
+        },
+        {
+         "en": "the fourth quadrant",
+         "hi": "चतुर्थ चतुर्थांश ही"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Left of O and below O is the bottom-left region, quadrant III.",
+        "hi": "O के बाएँ और नीचे का भाग नीचे-बायाँ हिस्सा है, यानी तीसरा चतुर्थांश।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Quadrant I needs both numbers positive.",
+         "hi": "पहले चतुर्थांश में दोनों संख्याएँ धनात्मक होती हैं।"
+        },
+        {
+         "en": "Quadrant IV has x positive; here x is negative.",
+         "hi": "चौथे चतुर्थांश में x धनात्मक होता है; यहाँ x ऋणात्मक है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make your own point for each bin. Can you find a point that is on both axes at once?",
+      "hi": "हर डिब्बे के लिए अपना एक बिंदु सोचो। क्या कोई बिंदु एक साथ दोनों अक्षों पर हो सकता है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
