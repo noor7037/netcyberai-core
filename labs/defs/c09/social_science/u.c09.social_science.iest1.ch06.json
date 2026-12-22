@@ -31,8 +31,10 @@
   {
    "n": "6.4",
    "title": "Accountability, media and types of democracy",
-   "labs": [],
-   "why_no_lab": "Best taught by discussion of news and the reader; the types are definitions with examples."
+   "labs": [
+    "c09-social_science-iest1-ch06-accountability"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.5",
@@ -608,6 +610,292 @@
      "say": {
       "en": "Think of a rule in your school. Which of these four principles does it use?",
       "hi": "अपने स्कूल का कोई नियम सोचो। वह इन चार सिद्धांतों में से किसे अपनाता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-social_science-iest1-ch06-accountability",
+   "topic": "6.4",
+   "template": "sort",
+   "title": {
+    "en": "Who holds the government to account?",
+    "hi": "सरकार से जवाब कौन माँगता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "leg",
+      "label": {
+       "en": "Legislature",
+       "hi": "विधायिका"
+      }
+     },
+     {
+      "id": "jud",
+      "label": {
+       "en": "Courts",
+       "hi": "अदालतें"
+      }
+     },
+     {
+      "id": "med",
+      "label": {
+       "en": "Media",
+       "hi": "मीडिया"
+      }
+     },
+     {
+      "id": "cit",
+      "label": {
+       "en": "Citizens",
+       "hi": "नागरिक"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "question",
+      "bin": "leg",
+      "text": {
+       "en": "MPs question ministers in Question Hour",
+       "hi": "सांसद प्रश्नकाल में मंत्रियों से सवाल पूछते हैं"
+      },
+      "why": {
+       "en": "Ministers must answer to the House for their work.",
+       "hi": "मंत्रियों को अपने काम का जवाब सदन को देना होता है।"
+      }
+     },
+     {
+      "id": "noconf",
+      "bin": "leg",
+      "text": {
+       "en": "The Lok Sabha can pass a no-confidence motion",
+       "hi": "लोकसभा अविश्वास प्रस्ताव पास कर सकती है"
+      },
+      "why": {
+       "en": "A government that loses the House's support must resign.",
+       "hi": "सदन का समर्थन खोने वाली सरकार को इस्तीफ़ा देना पड़ता है।"
+      }
+     },
+     {
+      "id": "strike",
+      "bin": "jud",
+      "text": {
+       "en": "A court cancels an order that breaks the Constitution",
+       "hi": "अदालत संविधान तोड़ने वाला आदेश रद्द करती है"
+      },
+      "why": {
+       "en": "Judicial review keeps the government within the law.",
+       "hi": "न्यायिक समीक्षा सरकार को क़ानून के दायरे में रखती है।"
+      }
+     },
+     {
+      "id": "pil",
+      "bin": "jud",
+      "text": {
+       "en": "A public interest case on river pollution",
+       "hi": "नदी प्रदूषण पर जनहित याचिका"
+      },
+      "why": {
+       "en": "Courts can order the government to do its duty.",
+       "hi": "अदालतें सरकार को अपना कर्तव्य निभाने का आदेश दे सकती हैं।"
+      }
+     },
+     {
+      "id": "report",
+      "bin": "med",
+      "text": {
+       "en": "A newspaper reports a broken bridge and officials respond",
+       "hi": "अख़बार टूटे पुल की ख़बर देता है और अफ़सर जवाब देते हैं"
+      },
+      "why": {
+       "en": "Reporting brings problems to public notice.",
+       "hi": "ख़बरें समस्याओं को लोगों की नज़र में लाती हैं।"
+      }
+     },
+     {
+      "id": "check",
+      "bin": "med",
+      "text": {
+       "en": "A news channel checks whether a scheme reached villages",
+       "hi": "एक न्यूज़ चैनल जाँचता है कि योजना गाँवों तक पहुँची या नहीं"
+      },
+      "why": {
+       "en": "The media checks claims against facts on the ground.",
+       "hi": "मीडिया दावों को ज़मीनी तथ्यों से जाँचता है।"
+      }
+     },
+     {
+      "id": "rti",
+      "bin": "cit",
+      "text": {
+       "en": "A citizen files an RTI application for road accounts",
+       "hi": "एक नागरिक सड़क के हिसाब के लिए RTI अर्ज़ी देता है"
+      },
+      "why": {
+       "en": "The Right to Information Act, 2005, lets citizens see government records.",
+       "hi": "सूचना का अधिकार क़ानून, 2005, नागरिकों को सरकारी रिकॉर्ड देखने देता है।"
+      }
+     },
+     {
+      "id": "vote",
+      "bin": "cit",
+      "text": {
+       "en": "Voters choose a new government at the next election",
+       "hi": "मतदाता अगले चुनाव में नई सरकार चुनते हैं"
+      },
+      "why": {
+       "en": "Elections let the people renew or change those in power.",
+       "hi": "चुनाव लोगों को सत्ता वालों को दोबारा चुनने या बदलने देते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:question",
+     "expect": "placed:question",
+     "say": {
+      "en": "Pick the card about Question Hour and put it with the body that does this.",
+      "hi": "प्रश्नकाल वाला कार्ड उठाओ और उसे उस संस्था के साथ रखो जो यह करती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A citizen asks the government for the accounts of a new road under a 2005 law. Who is holding the government to account here?",
+      "hi": "एक नागरिक 2005 के एक क़ानून के तहत सरकार से नई सड़क का हिसाब माँगता है। यहाँ सरकार से जवाब कौन माँग रहा है?"
+     },
+     "options": [
+      {
+       "id": "cit",
+       "en": "Citizens",
+       "hi": "नागरिक"
+      },
+      {
+       "id": "jud",
+       "en": "Courts",
+       "hi": "अदालतें"
+      },
+      {
+       "id": "leg",
+       "en": "Legislature",
+       "hi": "विधायिका"
+      }
+     ],
+     "answer": "cit"
+    },
+    {
+     "kind": "do",
+     "target": "card:rti",
+     "expect": "placed:rti",
+     "say": {
+      "en": "Place the RTI card.",
+      "hi": "RTI वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Place every card, then press Check.",
+      "hi": "सब कार्ड रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In a democracy those in power must answer for what they do. The legislature questions ministers and can remove a government, courts keep it within the Constitution, the media reports and checks, and citizens ask for information and vote. Each check works alongside the others.",
+      "hi": "लोकतंत्र में सत्ता वालों को अपने काम का जवाब देना होता है। विधायिका मंत्रियों से सवाल पूछती और सरकार हटा सकती है, अदालतें उसे संविधान के दायरे में रखती हैं, मीडिया ख़बर देता और जाँचता है, और नागरिक जानकारी माँगते और वोट देते हैं। हर जाँच दूसरों के साथ काम करती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A minister must answer MPs' questions in the House. What is this an example of?",
+        "hi": "मंत्री को सदन में सांसदों के सवालों का जवाब देना होता है। यह किसका उदाहरण है?"
+       },
+       "options": [
+        {
+         "en": "Accountability to the legislature",
+         "hi": "विधायिका के प्रति जवाबदेही"
+        },
+        {
+         "en": "A court order",
+         "hi": "अदालत का आदेश"
+        },
+        {
+         "en": "A news report",
+         "hi": "एक ख़बर"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Courts are a different check.",
+         "hi": "अदालतें अलग जाँच हैं।"
+        },
+        {
+         "en": "The media is a different check.",
+         "hi": "मीडिया अलग जाँच है।"
+        }
+       ],
+       "why": {
+        "en": "In a parliamentary democracy the executive answers to the legislature.",
+        "hi": "संसदीय लोकतंत्र में कार्यपालिका विधायिका को जवाब देती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why is a free media important for accountability?",
+        "hi": "जवाबदेही के लिए आज़ाद मीडिया क्यों ज़रूरी है?"
+       },
+       "options": [
+        {
+         "en": "It brings facts about the government to the public",
+         "hi": "यह सरकार के बारे में तथ्य लोगों तक लाता है"
+        },
+        {
+         "en": "It makes the laws",
+         "hi": "यह क़ानून बनाता है"
+        },
+        {
+         "en": "It runs the courts",
+         "hi": "यह अदालतें चलाता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Laws are made by the legislature.",
+         "hi": "क़ानून विधायिका बनाती है।"
+        },
+        {
+         "en": "Courts are separate from the media.",
+         "hi": "अदालतें मीडिया से अलग हैं।"
+        }
+       ],
+       "why": {
+        "en": "People can judge the government only if they know what it is doing.",
+        "hi": "लोग सरकार को तभी परख सकते हैं जब उन्हें पता हो वह क्या कर रही है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of one problem in your area. Which of the four checks would you use first to get it fixed, and why?",
+      "hi": "अपने इलाक़े की एक समस्या सोचो। उसे ठीक कराने के लिए चार में से कौन-सी जाँच पहले इस्तेमाल करोगे, और क्यों?"
      }
     }
    ]

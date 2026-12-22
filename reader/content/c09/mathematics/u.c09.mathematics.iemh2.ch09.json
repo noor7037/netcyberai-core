@@ -1,0 +1,4333 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh2.ch09",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh2",
+ "number": 9,
+ "title": {
+  "en": "Propositions and their Converses",
+  "hi": "कथन और उनके विलोम"
+ },
+ "big_idea": {
+  "en": "A mathematical statement is true only when it holds in every case; one counterexample breaks it, and a converse is a new statement that needs its own proof.",
+  "hi": "गणित का कोई कथन तभी सही है जब वह हर केस में चले; एक प्रति-उदाहरण उसे तोड़ देता है, और विलोम एक नया कथन है जिसे अपना प्रमाण चाहिए।"
+ },
+ "outcomes": [
+  {
+   "en": "Identify propositions, their hypothesis and conclusion, and write their converses.",
+   "hi": "कथन, उनकी परिकल्पना और निष्कर्ष पहचानना, और उनके विलोम लिखना।"
+  },
+  {
+   "en": "Disprove a general statement with a counterexample, and explain why examples do not prove.",
+   "hi": "प्रति-उदाहरण से व्यापक कथन को गलत दिखाना, और समझाना कि उदाहरण साबित क्यों नहीं करते।"
+  },
+  {
+   "en": "Prove that a number has an odd number of factors if and only if it is a perfect square.",
+   "hi": "साबित करना कि किसी संख्या के गुणनखंड विषम गिनती में तभी और सिर्फ़ तभी होते हैं जब वह पूर्ण वर्ग हो।"
+  },
+  {
+   "en": "Prove and use the converse of the Baudhāyana–Pythagoras theorem, and judge other geometric converses.",
+   "hi": "बौधायन–पाइथागोरस प्रमेय का विलोम साबित करना और इस्तेमाल करना, और दूसरे ज्यामितीय विलोम परखना।"
+  }
+ ],
+ "minutes": 58,
+ "hook": {
+  "scene": {
+   "en": "Mira's teacher writes on the board: \"If a number is divisible by 4, it is even.\" Mira says, \"So every even number is divisible by 4.\"",
+   "hi": "मीरा की टीचर बोर्ड पर लिखती हैं: \"अगर कोई संख्या 4 से भाज्य है, तो वह सम है।\" मीरा कहती है, \"तो हर सम संख्या 4 से भाज्य है।\""
+  },
+  "question": {
+   "en": "Is Mira right, and how can anyone settle such a claim for good?",
+   "hi": "क्या मीरा सही है, और ऐसे दावे को हमेशा के लिए कैसे तय किया जाए?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Propositions and their converses",
+    "hi": "कथन और उनके विलोम"
+   },
+   "short": {
+    "en": "A proposition is a statement that is either true or false. Swapping the \"if\" and \"then\" parts of \"if P then Q\" gives its converse, which may or may not be true.",
+    "hi": "कथन (प्रतिज्ञप्ति) ऐसा वाक्य है जो या तो सही हो या गलत। \"अगर P तो Q\" के \"अगर\" और \"तो\" वाले हिस्से बदलने पर उसका विलोम मिलता है, जो सही भी हो सकता है और गलत भी।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "9.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Tell a proposition from a sentence that is not one, and split \"if P then Q\" into hypothesis and conclusion.",
+     "hi": "कथन और ग़ैर-कथन वाक्य में फ़र्क करना, और \"अगर P तो Q\" को परिकल्पना और निष्कर्ष में बाँटना।"
+    },
+    {
+     "en": "Write the converse of a proposition and judge whether it is true.",
+     "hi": "किसी कथन का विलोम लिखना और परखना कि वह सही है या नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "proposition",
+     "hi": "कथन (प्रतिज्ञप्ति)",
+     "gloss": {
+      "en": "a statement that is either true or false",
+      "hi": "ऐसा वाक्य जो या सही हो या गलत"
+     }
+    },
+    {
+     "en": "hypothesis",
+     "hi": "परिकल्पना",
+     "gloss": {
+      "en": "the \"if\" part, P",
+      "hi": "\"अगर\" वाला हिस्सा, P"
+     }
+    },
+    {
+     "en": "conclusion",
+     "hi": "निष्कर्ष",
+     "gloss": {
+      "en": "the \"then\" part, Q",
+      "hi": "\"तो\" वाला हिस्सा, Q"
+     }
+    },
+    {
+     "en": "converse",
+     "hi": "विलोम",
+     "gloss": {
+      "en": "\"if Q then P\", made by swapping",
+      "hi": "अदला-बदली से बना \"अगर Q तो P\""
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these numbers is a multiple of both 2 and 3?",
+       "hi": "इनमें से कौन-सी संख्या 2 और 3 दोनों की गुणज है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 18 = 2 × 9 = 3 × 6.",
+        "hi": "सही: 18 = 2 × 9 = 3 × 6।"
+       },
+       {
+        "en": "9 is odd, so not a multiple of 2.",
+        "hi": "9 विषम है, इसलिए 2 का गुणज नहीं।"
+       },
+       {
+        "en": "8 ÷ 3 is not whole.",
+        "hi": "8 ÷ 3 पूर्ण नहीं।"
+       },
+       {
+        "en": "14 ÷ 3 is not whole.",
+        "hi": "14 ÷ 3 पूर्ण नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: factors and multiples",
+      "hi": "Class 6: गुणनखंड और गुणज"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shop sign says: \"If you pay by UPI, you get a free pen.\" Ishaan sees Tara holding a free pen and says, \"So she must have paid by UPI.\"",
+      "hi": "एक दुकान पर लिखा है: \"अगर तुम UPI से पैसे दो, तो एक पेन मुफ़्त मिलेगा।\" इशान तारा के हाथ में मुफ़्त पेन देखकर कहता है, \"तो उसने ज़रूर UPI से पैसे दिए होंगे।\""
+     },
+     "question": {
+      "en": "Does the sign really tell Ishaan that?",
+      "hi": "क्या दुकान का बोर्ड सच में इशान को यह बताता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "If P then Q, and the swap",
+      "hi": "अगर P तो Q, और अदला-बदली"
+     },
+     "plain": {
+      "en": "A proposition is a statement that is either true or false, like \"7 is prime\" (true) or \"every even number is divisible by 4\" (false). A question or an order is not a proposition.",
+      "hi": "कथन ऐसा वाक्य है जो या तो सही हो या गलत, जैसे \"7 अभाज्य है\" (सही) या \"हर सम संख्या 4 से भाज्य है\" (गलत)। सवाल या आदेश कथन नहीं होता।"
+     },
+     "body": [
+      {
+       "en": "Many propositions have the form \"if P then Q\", written P ⇒ Q. P is the hypothesis and Q is the conclusion.",
+       "hi": "बहुत से कथन \"अगर P तो Q\" के रूप में होते हैं, जिसे P ⇒ Q लिखते हैं। P परिकल्पना है और Q निष्कर्ष।"
+      },
+      {
+       "en": "Swap them to get the converse, Q ⇒ P. \"If a number is a multiple of 6, it is a multiple of 3\" is true. Its converse \"If a number is a multiple of 3, it is a multiple of 6\" is false: 9.",
+       "hi": "दोनों बदलो तो विलोम मिलता है, Q ⇒ P। \"अगर कोई संख्या 6 की गुणज है, तो वह 3 की गुणज है\" सही है। इसका विलोम \"अगर कोई संख्या 3 की गुणज है, तो वह 6 की गुणज है\" गलत है: 9।"
+      },
+      {
+       "en": "Some converses are true too. \"If a triangle is equilateral, its angles are all 60°\" and its converse are both true. Then we write P ⇔ Q, \"P if and only if Q\".",
+       "hi": "कुछ विलोम भी सही होते हैं। \"अगर त्रिभुज समबाहु है, तो उसके सारे कोण 60° हैं\" और इसका विलोम दोनों सही हैं। तब P ⇔ Q लिखते हैं, \"P तभी और सिर्फ़ तभी जब Q\"।"
+      },
+      {
+       "en": "So a true proposition does not make its converse true. Each needs its own proof or its own counterexample.",
+       "hi": "इसलिए सही कथन से उसका विलोम अपने-आप सही नहीं होता। हर एक को अपना प्रमाण या अपना प्रति-उदाहरण चाहिए।"
+      }
+     ],
+     "board": {
+      "en": "The converse of the proposition \"if P, then Q\" is \"if Q, then P\". A proposition may be true while its converse is false.",
+      "hi": "कथन \"यदि P, तो Q\" का विलोम \"यदि Q, तो P\" है। कोई कथन सही हो सकता है जबकि उसका विलोम गलत हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A proposition and its converse",
+      "hi": "कथन और उसका विलोम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 491\"><style>.c1a{animation:c1d 1.2s linear infinite}@keyframes c1d{to{stroke-dashoffset:-14}}.c1p{animation:c1pu 2.4s ease-in-out infinite}@keyframes c1pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"491\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><defs><marker id=\"c1m\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#1C1B1A\"/></marker><marker id=\"c1n\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#6D28D9\"/></marker></defs><rect x=\"20\" y=\"44\" width=\"90\" height=\"40\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><rect x=\"250\" y=\"44\" width=\"90\" height=\"40\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"65\" y=\"70\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0F766E\">P</text><text x=\"295\" y=\"70\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0369A1\">Q</text><line x1=\"114\" y1=\"64\" x2=\"244\" y2=\"64\" stroke=\"#1C1B1A\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\" class=\"c1a\" marker-end=\"url(#c1m)\"/><text data-t=\"pr\" x=\"180\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"hy\" x=\"65\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"co\" x=\"295\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369A1\"/><rect x=\"20\" y=\"112\" width=\"90\" height=\"40\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><rect x=\"250\" y=\"112\" width=\"90\" height=\"40\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"65\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0369A1\">Q</text><text x=\"295\" y=\"138\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0F766E\">P</text><line x1=\"114\" y1=\"132\" x2=\"244\" y2=\"132\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\" class=\"c1a\" marker-end=\"url(#c1n)\"/><text data-t=\"cv\" x=\"180\" y=\"124\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><ellipse cx=\"180\" cy=\"244\" rx=\"160\" ry=\"66\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><circle cx=\"122\" cy=\"248\" r=\"50\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text data-t=\"m3\" x=\"262\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\"/><text data-t=\"m6\" x=\"122\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text x=\"104\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">6</text><text x=\"142\" y=\"272\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">12</text><text x=\"122\" y=\"290\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">18</text><circle cx=\"250\" cy=\"258\" r=\"14\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2.5\" class=\"c1p\"/><text x=\"250\" y=\"263\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">9</text><text x=\"296\" y=\"270\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">15</text><text x=\"214\" y=\"286\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">3</text><text data-t=\"ce\" x=\"180\" y=\"330\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\"/><rect x=\"8\" y=\"344\" width=\"344\" height=\"135\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"364\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"385\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k0b\" x=\"36\" y=\"406\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"427\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"448\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k3\" x=\"20\" y=\"469\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "A proposition and its converse",
+       "hi": "कथन और उसका विलोम"
+      },
+      "pr": {
+       "en": "proposition",
+       "hi": "कथन"
+      },
+      "cv": {
+       "en": "converse",
+       "hi": "विलोम"
+      },
+      "hy": {
+       "en": "hypothesis",
+       "hi": "परिकल्पना"
+      },
+      "co": {
+       "en": "conclusion",
+       "hi": "निष्कर्ष"
+      },
+      "m3": {
+       "en": "multiples of 3",
+       "hi": "3 के गुणज"
+      },
+      "m6": {
+       "en": "multiples of 6",
+       "hi": "6 के गुणज"
+      },
+      "ce": {
+       "en": "9 is a multiple of 3 but not of 6",
+       "hi": "9, 3 का गुणज है पर 6 का नहीं"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "proposition:",
+       "hi": "कथन (प्रतिज्ञप्ति):"
+      },
+      "k0b": {
+       "en": "a statement that is either true or false",
+       "hi": "ऐसा कथन जो या सही हो या गलत"
+      },
+      "k1": {
+       "en": "hypothesis: the \"if\" part, P",
+       "hi": "परिकल्पना: \"अगर\" वाला हिस्सा, P"
+      },
+      "k2": {
+       "en": "conclusion: the \"then\" part, Q",
+       "hi": "निष्कर्ष: \"तो\" वाला हिस्सा, Q"
+      },
+      "k3": {
+       "en": "converse: swap them: if Q then P",
+       "hi": "विलोम: दोनों बदलो: अगर Q तो P"
+      }
+     },
+     "caption": {
+      "en": "Top: box P with an arrow to box Q, labelled proposition; below it Q points to P, labelled converse. Bottom: the multiples of 6 sit inside the multiples of 3, and 9 is circled outside the inner ring.",
+      "hi": "ऊपर: बॉक्स P से तीर बॉक्स Q तक, जिस पर कथन लिखा है; उसके नीचे Q से P तक, जिस पर विलोम लिखा है। नीचे: 6 के गुणज 3 के गुणजों के अंदर हैं, और 9 भीतरी घेरे के बाहर घिरा है।"
+     },
+     "alt": {
+      "en": "The parts of an if-then proposition, its converse, a nested picture showing why the converse can fail, and a key-terms box.",
+      "hi": "अगर-तो कथन के हिस्से, उसका विलोम, एक-के-अंदर-एक चित्र जो दिखाता है कि विलोम क्यों गलत हो सकता है, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "Inside the green ring means inside the orange one, but not the other way.",
+       "hi": "हरे घेरे के अंदर होना मतलब नारंगी के अंदर होना, पर उल्टा नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch09-converse",
+     "before": {
+      "en": "Swap the two parts of each card in your head and sort it: is the converse true or false? Predict the multiples-of-6 card first.",
+      "hi": "हर कार्ड के दोनों हिस्से मन में बदलो और छाँटो: विलोम सही है या गलत? पहले 6 के गुणज वाले कार्ड का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Some converses held, like the isosceles and the right-angle cards, and some failed, like the multiples-of-6 card.",
+      "hi": "कुछ विलोम सही निकले, जैसे समद्विबाहु और समकोण वाले कार्ड, और कुछ गलत, जैसे 6 के गुणज वाला कार्ड।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the converse of \"If a number ends in 0, it is divisible by 5\", and decide whether each is true.",
+      "hi": "\"अगर कोई संख्या 0 पर ख़त्म होती है, तो वह 5 से भाज्य है\" का विलोम लिखो, और बताओ कि हर एक सही है या नहीं।"
+     },
+     "steps": [
+      {
+       "en": "P: the number ends in 0. Q: the number is divisible by 5.",
+       "hi": "P: संख्या 0 पर ख़त्म होती है। Q: संख्या 5 से भाज्य है।"
+      },
+      {
+       "en": "The proposition is true: a number ending in 0 is 10 × something, and 10 = 2 × 5.",
+       "hi": "कथन सही है: 0 पर ख़त्म होने वाली संख्या 10 × कुछ है, और 10 = 2 × 5।"
+      },
+      {
+       "en": "Converse (Q ⇒ P): \"If a number is divisible by 5, it ends in 0.\"",
+       "hi": "विलोम (Q ⇒ P): \"अगर कोई संख्या 5 से भाज्य है, तो वह 0 पर ख़त्म होती है।\""
+      },
+      {
+       "en": "15 is divisible by 5 but ends in 5, so the converse is false.",
+       "hi": "15, 5 से भाज्य है पर 5 पर ख़त्म होती है, इसलिए विलोम गलत है।"
+      }
+     ],
+     "answer": {
+      "en": "The proposition is true; its converse is false (15).",
+      "hi": "कथन सही है; उसका विलोम गलत है (15)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "\"If a triangle has two equal sides, the angles opposite them are equal.\"",
+       "hi": "\"अगर त्रिभुज की दो भुजाएँ बराबर हैं, तो उनके सामने के कोण बराबर हैं।\""
+      },
+      "shown": [
+       {
+        "en": "Hypothesis: two equal sides. Conclusion: two equal angles.",
+        "hi": "परिकल्पना: दो बराबर भुजाएँ। निष्कर्ष: दो बराबर कोण।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch09-q002",
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "What is its converse?",
+        "hi": "इसका विलोम क्या है?"
+       },
+       "options": [
+        {
+         "en": "If two sides are not equal, the angles are not equal",
+         "hi": "अगर दो भुजाएँ बराबर नहीं, तो कोण बराबर नहीं"
+        },
+        {
+         "en": "If two angles of a triangle are equal, the sides opposite them are equal",
+         "hi": "अगर त्रिभुज के दो कोण बराबर हैं, तो उनके सामने की भुजाएँ बराबर हैं"
+        },
+        {
+         "en": "If a triangle has two equal sides, it is equilateral",
+         "hi": "अगर दो भुजाएँ बराबर हैं, तो त्रिभुज समबाहु है"
+        },
+        {
+         "en": "A triangle has two equal sides",
+         "hi": "त्रिभुज की दो भुजाएँ बराबर हैं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That denies both parts; it is not the swap.",
+         "hi": "यह दोनों हिस्सों को नकारता है; यह अदला-बदली नहीं।"
+        },
+        {
+         "en": "Right: conclusion and hypothesis swapped. It is also true.",
+         "hi": "सही: निष्कर्ष और परिकल्पना बदले गए। यह भी सही है।"
+        },
+        {
+         "en": "That changes the conclusion to something new.",
+         "hi": "यह निष्कर्ष को कुछ नया बना देता है।"
+        },
+        {
+         "en": "That is only the hypothesis.",
+         "hi": "यह सिर्फ़ परिकल्पना है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is a proposition?",
+       "hi": "इनमें से कौन-सा कथन (प्रतिज्ञप्ति) है?"
+      },
+      "options": [
+       {
+        "en": "Is 91 prime?",
+        "hi": "क्या 91 अभाज्य है?"
+       },
+       {
+        "en": "Draw a circle.",
+        "hi": "एक वृत्त बनाओ।"
+       },
+       {
+        "en": "Every square is a rectangle.",
+        "hi": "हर वर्ग एक आयत है।"
+       },
+       {
+        "en": "What a lovely pattern!",
+        "hi": "कितना सुंदर पैटर्न!"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A question is neither true nor false.",
+        "hi": "सवाल न सही होता है न गलत।"
+       },
+       {
+        "en": "An order is neither true nor false.",
+        "hi": "आदेश न सही होता है न गलत।"
+       },
+       {
+        "en": "Right: it is a statement that is true.",
+        "hi": "सही: यह एक वाक्य है जो सही है।"
+       },
+       {
+        "en": "A feeling is not true or false.",
+        "hi": "भावना सही या गलत नहीं होती।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Ask: can this sentence be true or false?",
+      "hi": "पूछो: क्या यह वाक्य सही या गलत हो सकता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If a proposition is true, its converse must be true too.",
+      "hi": "अगर कोई कथन सही है, तो उसका विलोम भी ज़रूर सही होगा।"
+     },
+     "right": {
+      "en": "A converse is a new proposition and must be checked on its own.",
+      "hi": "विलोम एक नया कथन है और उसे अलग से जाँचना पड़ता है।"
+     },
+     "why": {
+      "en": "\"Multiple of 6 ⇒ multiple of 3\" is true, but 9 shows that \"multiple of 3 ⇒ multiple of 6\" is false.",
+      "hi": "\"6 का गुणज ⇒ 3 का गुणज\" सही है, पर 9 दिखाता है कि \"3 का गुणज ⇒ 6 का गुणज\" गलत है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A proposition is either true or false.",
+       "hi": "कथन या तो सही होता है या गलत।"
+      },
+      {
+       "en": "In P ⇒ Q, P is the hypothesis and Q the conclusion.",
+       "hi": "P ⇒ Q में P परिकल्पना है और Q निष्कर्ष।"
+      },
+      {
+       "en": "The converse of P ⇒ Q is Q ⇒ P.",
+       "hi": "P ⇒ Q का विलोम Q ⇒ P है।"
+      },
+      {
+       "en": "If both are true we write P ⇔ Q.",
+       "hi": "दोनों सही हों तो P ⇔ Q लिखते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. The sign says UPI ⇒ free pen. Ishaan used the converse, free pen ⇒ UPI, which the sign never promised: Tara may have won her pen some other way.",
+      "hi": "नहीं। बोर्ड कहता है UPI ⇒ मुफ़्त पेन। इशान ने विलोम इस्तेमाल किया, मुफ़्त पेन ⇒ UPI, जिसका बोर्ड ने कभी वादा नहीं किया: हो सकता है तारा को पेन किसी और तरीक़े से मिला हो।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch09-q004",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the converse of \"If it rains, the road is wet\"?",
+       "hi": "\"अगर बारिश होती है, तो सड़क गीली होती है\" का विलोम क्या है?"
+      },
+      "options": [
+       {
+        "en": "If it does not rain, the road is dry",
+        "hi": "अगर बारिश नहीं होती, तो सड़क सूखी है"
+       },
+       {
+        "en": "It rains and the road is wet",
+        "hi": "बारिश होती है और सड़क गीली है"
+       },
+       {
+        "en": "If it rains, the road is dry",
+        "hi": "अगर बारिश होती है, तो सड़क सूखी है"
+       },
+       {
+        "en": "If the road is wet, it rains",
+        "hi": "अगर सड़क गीली है, तो बारिश होती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That denies both parts.",
+        "hi": "यह दोनों हिस्सों को नकारता है।"
+       },
+       {
+        "en": "That joins them with \"and\".",
+        "hi": "यह उन्हें \"और\" से जोड़ता है।"
+       },
+       {
+        "en": "That changes the conclusion.",
+        "hi": "यह निष्कर्ष बदल देता है।"
+       },
+       {
+        "en": "Right: the two parts are swapped.",
+        "hi": "सही: दोनों हिस्से बदले गए।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In \"If a number is even, its square is even\", what is the hypothesis?",
+       "hi": "\"अगर कोई संख्या सम है, तो उसका वर्ग सम है\" में परिकल्पना क्या है?"
+      },
+      "options": [
+       {
+        "en": "The number is even",
+        "hi": "संख्या सम है"
+       },
+       {
+        "en": "Its square is even",
+        "hi": "उसका वर्ग सम है"
+       },
+       {
+        "en": "The number is odd",
+        "hi": "संख्या विषम है"
+       },
+       {
+        "en": "The whole sentence",
+        "hi": "पूरा वाक्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: it is the \"if\" part.",
+        "hi": "सही: यह \"अगर\" वाला हिस्सा है।"
+       },
+       {
+        "en": "That is the conclusion.",
+        "hi": "यह निष्कर्ष है।"
+       },
+       {
+        "en": "That is not in the sentence.",
+        "hi": "यह वाक्य में है ही नहीं।"
+       },
+       {
+        "en": "The hypothesis is only one part.",
+        "hi": "परिकल्पना सिर्फ़ एक हिस्सा है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q006",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which proposition has a FALSE converse?",
+       "hi": "किस कथन का विलोम गलत है?"
+      },
+      "options": [
+       {
+        "en": "If a triangle is equilateral, all its angles are 60°",
+        "hi": "अगर त्रिभुज समबाहु है, तो उसके सारे कोण 60° हैं"
+       },
+       {
+        "en": "If a number is a multiple of 4, it is even",
+        "hi": "अगर संख्या 4 की गुणज है, तो वह सम है"
+       },
+       {
+        "en": "If a number is even, it ends in 0, 2, 4, 6 or 8",
+        "hi": "अगर संख्या सम है, तो वह 0, 2, 4, 6 या 8 पर ख़त्म होती है"
+       },
+       {
+        "en": "If two angles of a triangle are equal, the opposite sides are equal",
+        "hi": "अगर त्रिभुज के दो कोण बराबर हैं, तो सामने की भुजाएँ बराबर हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Its converse is true too.",
+        "hi": "इसका विलोम भी सही है।"
+       },
+       {
+        "en": "Right: 6 is even but not a multiple of 4.",
+        "hi": "सही: 6 सम है पर 4 का गुणज नहीं।"
+       },
+       {
+        "en": "Its converse is true too.",
+        "hi": "इसका विलोम भी सही है।"
+       },
+       {
+        "en": "Its converse is true too.",
+        "hi": "इसका विलोम भी सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A proposition and its converse are both true. How do we write it?",
+       "hi": "कोई कथन और उसका विलोम दोनों सही हैं। इसे कैसे लिखते हैं?"
+      },
+      "options": [
+       {
+        "en": "P ⇒ Q only",
+        "hi": "सिर्फ़ P ⇒ Q"
+       },
+       {
+        "en": "Q ⇒ P only",
+        "hi": "सिर्फ़ Q ⇒ P"
+       },
+       {
+        "en": "P ⇔ Q",
+        "hi": "P ⇔ Q"
+       },
+       {
+        "en": "P = Q",
+        "hi": "P = Q"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That shows one direction.",
+        "hi": "यह एक ही दिशा दिखाता है।"
+       },
+       {
+        "en": "That shows one direction.",
+        "hi": "यह एक ही दिशा दिखाता है।"
+       },
+       {
+        "en": "Right: \"P if and only if Q\".",
+        "hi": "सही: \"P तभी और सिर्फ़ तभी जब Q\"।"
+       },
+       {
+        "en": "Propositions are not numbers to equate.",
+        "hi": "कथन बराबर करने वाली संख्याएँ नहीं हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q008",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "\"If ABCD is a square, its diagonals are equal.\" Which shape shows the converse is false?",
+       "hi": "\"अगर ABCD वर्ग है, तो उसके विकर्ण बराबर हैं।\" कौन-सी आकृति दिखाती है कि विलोम गलत है?"
+      },
+      "options": [
+       {
+        "en": "A square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "A rhombus that is not a square",
+        "hi": "ऐसा समचतुर्भुज जो वर्ग नहीं"
+       },
+       {
+        "en": "A triangle",
+        "hi": "त्रिभुज"
+       },
+       {
+        "en": "A rectangle that is not a square",
+        "hi": "ऐसा आयत जो वर्ग नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A square fits both parts.",
+        "hi": "वर्ग दोनों हिस्सों में फ़िट है।"
+       },
+       {
+        "en": "Its diagonals are unequal, so it does not test the converse.",
+        "hi": "इसके विकर्ण बराबर नहीं, इसलिए यह विलोम को नहीं परखता।"
+       },
+       {
+        "en": "A triangle has no diagonals.",
+        "hi": "त्रिभुज के विकर्ण नहीं होते।"
+       },
+       {
+        "en": "Right: its diagonals are equal but it is not a square.",
+        "hi": "सही: इसके विकर्ण बराबर हैं पर यह वर्ग नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which sentence is NOT a proposition?",
+       "hi": "कौन-सा वाक्य कथन नहीं है?"
+      },
+      "options": [
+       {
+        "en": "Please close the door.",
+        "hi": "कृपया दरवाज़ा बंद करो।"
+       },
+       {
+        "en": "2 + 2 = 5.",
+        "hi": "2 + 2 = 5।"
+       },
+       {
+        "en": "Every prime is odd.",
+        "hi": "हर अभाज्य संख्या विषम है।"
+       },
+       {
+        "en": "A square has four sides.",
+        "hi": "वर्ग की चार भुजाएँ होती हैं।"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: an order is neither true nor false.",
+        "hi": "सही: आदेश न सही होता है न गलत।"
+       },
+       {
+        "en": "It is false, and that still makes it a proposition.",
+        "hi": "यह गलत है, और फिर भी यह कथन है।"
+       },
+       {
+        "en": "It is false (2), so it is a proposition.",
+        "hi": "यह गलत है (2), इसलिए यह कथन है।"
+       },
+       {
+        "en": "It is true, so it is a proposition.",
+        "hi": "यह सही है, इसलिए यह कथन है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a010",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "\"If a number is a multiple of 6, it is a multiple of 3\" is true, but its converse is false.",
+       "hi": "\"अगर कोई संख्या 6 की गुणज है, तो वह 3 की गुणज है\" सही है, पर इसका विलोम गलत है।"
+      },
+      "reason": {
+       "en": "9 is a multiple of 3 but not a multiple of 6.",
+       "hi": "9, 3 का गुणज है पर 6 का गुणज नहीं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and 9 is exactly what breaks the converse.",
+        "hi": "दोनों सही, और 9 ही विलोम को तोड़ता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a011",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The converse of a true proposition is always true.",
+       "hi": "किसी सही कथन का विलोम हमेशा सही होता है।"
+      },
+      "reason": {
+       "en": "The converse of P ⇒ Q is Q ⇒ P.",
+       "hi": "P ⇒ Q का विलोम Q ⇒ P है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, as multiples of 6 and 3 show; the reason is true.",
+        "hi": "दावा गलत है, जैसा 6 और 3 के गुणज दिखाते हैं; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Counterexamples",
+    "hi": "प्रति-उदाहरण"
+   },
+   "short": {
+    "en": "A claim about every case is disproved by one case where it fails, a counterexample; but no number of cases where it works can prove it.",
+    "hi": "हर केस के बारे में किया दावा सिर्फ़ एक ऐसे केस से गलत हो जाता है जहाँ वह न चले, यानी प्रति-उदाहरण से; पर जितने भी केस चल जाएँ, वे उसे साबित नहीं करते।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "9.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find a counterexample to a false general statement.",
+     "hi": "गलत व्यापक कथन का प्रति-उदाहरण ढूँढना।"
+    },
+    {
+     "en": "Explain why examples cannot prove a general statement.",
+     "hi": "समझाना कि उदाहरण किसी व्यापक कथन को साबित क्यों नहीं कर सकते।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "counterexample",
+     "hi": "प्रति-उदाहरण",
+     "gloss": {
+      "en": "one case where a claim fails",
+      "hi": "एक केस जहाँ दावा गलत निकले"
+     }
+    },
+    {
+     "en": "general statement",
+     "hi": "व्यापक कथन",
+     "gloss": {
+      "en": "a claim about every case",
+      "hi": "हर केस के बारे में दावा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q012",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the converse of \"If a number is a multiple of 10, it is even\"?",
+       "hi": "\"अगर संख्या 10 की गुणज है, तो वह सम है\" का विलोम क्या है?"
+      },
+      "options": [
+       {
+        "en": "If a number is odd, it is not a multiple of 10",
+        "hi": "अगर संख्या विषम है, तो वह 10 की गुणज नहीं"
+       },
+       {
+        "en": "If a number is even, it is a multiple of 10",
+        "hi": "अगर संख्या सम है, तो वह 10 की गुणज है"
+       },
+       {
+        "en": "Every multiple of 10 is even",
+        "hi": "10 का हर गुणज सम है"
+       },
+       {
+        "en": "Some even numbers are multiples of 10",
+        "hi": "कुछ सम संख्याएँ 10 की गुणज हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That denies both parts.",
+        "hi": "यह दोनों हिस्से नकारता है।"
+       },
+       {
+        "en": "Right: swap the two parts.",
+        "hi": "सही: दोनों हिस्से बदलो।"
+       },
+       {
+        "en": "That repeats the proposition.",
+        "hi": "यह कथन को ही दोहराता है।"
+       },
+       {
+        "en": "That is a weaker claim, not the swap.",
+        "hi": "यह कमज़ोर दावा है, अदला-बदली नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: converses",
+      "hi": "टॉपिक 1: विलोम"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Dev tries the formula n² + n + 41 for n = 0, 1, 2, 3, … and gets 41, 43, 47, 53, … all prime. After forty tries he says it always gives a prime.",
+      "hi": "देव सूत्र n² + n + 41 को n = 0, 1, 2, 3, … के लिए आज़माता है और 41, 43, 47, 53, … पाता है, सब अभाज्य। चालीस बार के बाद वह कहता है कि यह हमेशा अभाज्य देता है।"
+     },
+     "question": {
+      "en": "Have forty yeses proved that it is always prime?",
+      "hi": "क्या चालीस बार हाँ से यह साबित हो गया कि यह हमेशा अभाज्य देता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One no beats any number of yeses",
+      "hi": "एक ना किसी भी गिनती की हाँ पर भारी"
+     },
+     "plain": {
+      "en": "A general statement claims something for every case: \"every prime is odd\", \"n² + n + 41 is always prime\". To show it is false, one case where it fails is enough. That case is a counterexample.",
+      "hi": "व्यापक कथन हर केस के लिए कुछ दावा करता है: \"हर अभाज्य विषम है\", \"n² + n + 41 हमेशा अभाज्य है\"। इसे गलत दिखाने के लिए एक ऐसा केस काफ़ी है जहाँ यह न चले। वह केस प्रति-उदाहरण है।"
+     },
+     "body": [
+      {
+       "en": "\"Every prime is odd\": 2 is prime and even, so the claim is false.",
+       "hi": "\"हर अभाज्य विषम है\": 2 अभाज्य है और सम, इसलिए दावा गलत है।"
+      },
+      {
+       "en": "n² + n + 41 is prime for n = 0 to 39, but at n = 40 it is 1600 + 40 + 41 = 1681 = 41 × 41.",
+       "hi": "n² + n + 41, n = 0 से 39 तक अभाज्य है, पर n = 40 पर यह 1600 + 40 + 41 = 1681 = 41 × 41 है।"
+      },
+      {
+       "en": "Fermat guessed that 2^(2ⁿ) + 1 is always prime. It is for n = 0 to 4: 3, 5, 17, 257, 65537. Euler found that n = 5 gives 4294967297 = 641 × 6700417.",
+       "hi": "फ़र्मा ने अंदाज़ा लगाया था कि 2^(2ⁿ) + 1 हमेशा अभाज्य है। n = 0 से 4 तक यह है: 3, 5, 17, 257, 65537। ऑयलर ने पाया कि n = 5 पर 4294967297 = 641 × 6700417।"
+      },
+      {
+       "en": "So examples can make a claim believable, but only a proof covers every case.",
+       "hi": "इसलिए उदाहरण किसी दावे पर भरोसा बढ़ा सकते हैं, पर हर केस को सिर्फ़ प्रमाण ही ढकता है।"
+      }
+     ],
+     "board": {
+      "en": "A general statement is disproved by a single counterexample; it is proved only by a valid argument covering all cases.",
+      "hi": "व्यापक कथन एक ही प्रति-उदाहरण से असत्य सिद्ध हो जाता है; यह तभी सिद्ध होता है जब तर्क सभी स्थितियों को ढके।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Forty yeses, then one no",
+      "hi": "चालीस बार हाँ, फिर एक बार ना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 336\"><style>.c2p{animation:c2pu 2.4s ease-in-out infinite}@keyframes c2pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"336\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><circle cx=\"40\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"58\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"76\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"94\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"130\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"166\" cy=\"56\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"40\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"58\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"76\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"94\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"130\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"166\" cy=\"74\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"40\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"58\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"76\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"94\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"130\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"166\" cy=\"92\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"40\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"58\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"76\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"94\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"130\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"166\" cy=\"110\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"40\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"58\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"76\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"94\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"130\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"166\" cy=\"128\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"40\" cy=\"146\" r=\"7\" fill=\"#B42318\" class=\"c2p\"/><text x=\"40\" y=\"46\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">0</text><text x=\"166\" y=\"148\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">39</text><text x=\"58\" y=\"151\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">40</text><text x=\"262\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\">n² + n + 41</text><text data-t=\"c1\" x=\"262\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"c2\" x=\"262\" y=\"112\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"c3\" x=\"262\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\"/><text x=\"262\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">1681 = 41 × 41</text><text data-t=\"c4\" x=\"180\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\"/><text data-t=\"c5\" x=\"180\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"252\" width=\"344\" height=\"72\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"272\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"293\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"314\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Forty yeses, then one no",
+       "hi": "चालीस बार हाँ, फिर एक बार ना"
+      },
+      "c1": {
+       "en": "green: prime",
+       "hi": "हरा: अभाज्य"
+      },
+      "c2": {
+       "en": "for n = 0 to 39",
+       "hi": "n = 0 से 39 तक"
+      },
+      "c3": {
+       "en": "red: n = 40",
+       "hi": "लाल: n = 40"
+      },
+      "c4": {
+       "en": "one counterexample disproves the claim",
+       "hi": "एक प्रति-उदाहरण दावे को गलत कर देता है"
+      },
+      "c5": {
+       "en": "40 good cases still do not prove it",
+       "hi": "40 सही केस भी इसे साबित नहीं करते"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "counterexample: one case where a claim fails",
+       "hi": "प्रति-उदाहरण: एक केस जहाँ दावा गलत निकले"
+      },
+      "k1": {
+       "en": "general statement: a claim about every case",
+       "hi": "व्यापक कथन: हर केस के बारे में दावा"
+      }
+     },
+     "caption": {
+      "en": "Forty green dots for n = 0 to 39 where n² + n + 41 is prime, and one pulsing red dot for n = 40, where it equals 41 × 41.",
+      "hi": "n = 0 से 39 के लिए चालीस हरे बिंदु जहाँ n² + n + 41 अभाज्य है, और n = 40 के लिए एक लाल चमकता बिंदु, जहाँ यह 41 × 41 है।"
+     },
+     "alt": {
+      "en": "Many cases that work and one counterexample, with two lessons on proof, and a key-terms box.",
+      "hi": "बहुत से चलने वाले केस और एक प्रति-उदाहरण, प्रमाण की दो सीख, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "A single red dot is enough to make the claim false.",
+       "hi": "दावा गलत करने के लिए एक लाल बिंदु काफ़ी है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch09-counterexample",
+     "before": {
+      "en": "Match each false claim with the one case that breaks it. Predict first: what do you need to show \"if x² = 9 then x = 3\" is false?",
+      "hi": "हर गलत दावे को उस एक केस से मिलाओ जो उसे तोड़ता है। पहले अंदाज़ा लगाओ: \"अगर x² = 9 तो x = 3\" को गलत दिखाने के लिए क्या चाहिए?"
+     },
+     "after": {
+      "en": "Each claim fell to one case: 9 for the multiples claim, 2 for the primes, −3 for x² = 9.",
+      "hi": "हर दावा एक केस से गिरा: गुणज वाले के लिए 9, अभाज्य वाले के लिए 2, x² = 9 के लिए −3।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Ravi claims: \"n² − n + 11 is prime for every counting number n.\" Test it.",
+      "hi": "रवि दावा करता है: \"हर गिनती की संख्या n के लिए n² − n + 11 अभाज्य है।\" इसे परखो।"
+     },
+     "steps": [
+      {
+       "en": "n = 1 to 10 give 11, 13, 17, 23, 31, 41, 53, 67, 83, 101, all prime.",
+       "hi": "n = 1 से 10 पर 11, 13, 17, 23, 31, 41, 53, 67, 83, 101 मिलते हैं, सब अभाज्य।"
+      },
+      {
+       "en": "Look for a case that is sure to fail: at n = 11 every term is a multiple of 11.",
+       "hi": "ऐसा केस ढूँढो जो ज़रूर फ़ेल हो: n = 11 पर हर हिस्सा 11 का गुणज है।"
+      },
+      {
+       "en": "11² − 11 + 11 = 121 = 11 × 11, which is not prime.",
+       "hi": "11² − 11 + 11 = 121 = 11 × 11, जो अभाज्य नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "n = 11 is a counterexample, so the claim is false.",
+      "hi": "n = 11 एक प्रति-उदाहरण है, इसलिए दावा गलत है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Claim: \"The square of any number is bigger than the number.\"",
+       "hi": "दावा: \"किसी भी संख्या का वर्ग उस संख्या से बड़ा होता है।\""
+      },
+      "shown": [
+       {
+        "en": "Try numbers between 0 and 1, and try 1 itself.",
+        "hi": "0 और 1 के बीच की संख्याएँ आज़माओ, और ख़ुद 1 भी।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch09-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which number is a counterexample?",
+        "hi": "कौन-सी संख्या प्रति-उदाहरण है?"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "½",
+         "hi": "½"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "9 is bigger than 3, so it fits the claim.",
+         "hi": "9, 3 से बड़ा है, इसलिए यह दावे में फ़िट है।"
+        },
+        {
+         "en": "100 is bigger, so it fits.",
+         "hi": "100 बड़ा है, इसलिए फ़िट है।"
+        },
+        {
+         "en": "Right: (½)² = ¼, which is smaller than ½.",
+         "hi": "सही: (½)² = ¼, जो ½ से छोटा है।"
+        },
+        {
+         "en": "4 is bigger, so it fits.",
+         "hi": "4 बड़ा है, इसलिए फ़िट है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Claim: \"The sum of two odd numbers is odd.\" Which is a counterexample?",
+       "hi": "दावा: \"दो विषम संख्याओं का योग विषम होता है।\" कौन-सा प्रति-उदाहरण है?"
+      },
+      "options": [
+       {
+        "en": "2 + 4 = 6",
+        "hi": "2 + 4 = 6"
+       },
+       {
+        "en": "3 + 4 = 7",
+        "hi": "3 + 4 = 7"
+       },
+       {
+        "en": "1 + 2 = 3",
+        "hi": "1 + 2 = 3"
+       },
+       {
+        "en": "3 + 5 = 8",
+        "hi": "3 + 5 = 8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "These are even, so they do not test the claim.",
+        "hi": "ये सम हैं, इसलिए दावे को नहीं परखते।"
+       },
+       {
+        "en": "4 is even, so it does not test the claim.",
+        "hi": "4 सम है, इसलिए दावे को नहीं परखता।"
+       },
+       {
+        "en": "2 is even.",
+        "hi": "2 सम है।"
+       },
+       {
+        "en": "Right: both are odd and the sum is even.",
+        "hi": "सही: दोनों विषम हैं और योग सम है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A counterexample must fit the hypothesis (two odd numbers) and break the conclusion.",
+      "hi": "प्रति-उदाहरण परिकल्पना (दो विषम संख्याएँ) में फ़िट हो और निष्कर्ष को तोड़े।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If a rule works for many examples, it is proved.",
+      "hi": "अगर नियम बहुत से उदाहरणों में चल जाए, तो वह साबित हो गया।"
+     },
+     "right": {
+      "en": "Examples, however many, never prove a claim about every case; a proof is needed.",
+      "hi": "उदाहरण, कितने भी हों, हर केस वाले दावे को कभी साबित नहीं करते; प्रमाण चाहिए।"
+     },
+     "why": {
+      "en": "n² + n + 41 works forty times in a row and still fails at n = 40.",
+      "hi": "n² + n + 41 लगातार चालीस बार चलता है और फिर भी n = 40 पर फ़ेल होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One counterexample disproves a general statement.",
+       "hi": "एक प्रति-उदाहरण व्यापक कथन को गलत कर देता है।"
+      },
+      {
+       "en": "A counterexample must satisfy the hypothesis and fail the conclusion.",
+       "hi": "प्रति-उदाहरण परिकल्पना माने और निष्कर्ष में फ़ेल हो।"
+      },
+      {
+       "en": "Many examples do not make a proof.",
+       "hi": "बहुत से उदाहरण प्रमाण नहीं बनाते।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. At n = 40 the formula gives 1681 = 41 × 41, which is not prime. One counterexample outweighs all forty yeses.",
+      "hi": "नहीं। n = 40 पर सूत्र 1681 = 41 × 41 देता है, जो अभाज्य नहीं। एक प्रति-उदाहरण सारी चालीस हाँ पर भारी है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch09-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a counterexample to \"every prime number is odd\"?",
+       "hi": "\"हर अभाज्य संख्या विषम है\" का प्रति-उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: prime and even.",
+        "hi": "सही: अभाज्य और सम।"
+       },
+       {
+        "en": "9 is not prime.",
+        "hi": "9 अभाज्य नहीं।"
+       },
+       {
+        "en": "7 is prime and odd, so it fits the claim.",
+        "hi": "7 अभाज्य और विषम है, इसलिए दावे में फ़िट है।"
+       },
+       {
+        "en": "1 is not prime.",
+        "hi": "1 अभाज्य नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a counterexample to \"if x² = 9, then x = 3\"?",
+       "hi": "\"अगर x² = 9, तो x = 3\" का प्रति-उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "x = 3",
+        "hi": "x = 3"
+       },
+       {
+        "en": "x = −3",
+        "hi": "x = −3"
+       },
+       {
+        "en": "x = 9",
+        "hi": "x = 9"
+       },
+       {
+        "en": "x = 0",
+        "hi": "x = 0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That fits the claim.",
+        "hi": "यह दावे में फ़िट है।"
+       },
+       {
+        "en": "Right: (−3)² = 9 but x is not 3.",
+        "hi": "सही: (−3)² = 9 पर x, 3 नहीं।"
+       },
+       {
+        "en": "9² = 81, so it does not fit the hypothesis.",
+        "hi": "9² = 81, इसलिए परिकल्पना में फ़िट नहीं।"
+       },
+       {
+        "en": "0² = 0, not 9.",
+        "hi": "0² = 0 है, 9 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 40² + 40 + 41?",
+       "hi": "40² + 40 + 41 कितना है?"
+      },
+      "options": [
+       {
+        "en": "1641",
+        "hi": "1641"
+       },
+       {
+        "en": "121",
+        "hi": "121"
+       },
+       {
+        "en": "1681",
+        "hi": "1681"
+       },
+       {
+        "en": "1721",
+        "hi": "1721"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That forgets the 40.",
+        "hi": "यह 40 भूल गया।"
+       },
+       {
+        "en": "That squares 11.",
+        "hi": "यह 11 का वर्ग है।"
+       },
+       {
+        "en": "Right: 1600 + 40 + 41, which is 41 × 41.",
+        "hi": "सही: 1600 + 40 + 41, जो 41 × 41 है।"
+       },
+       {
+        "en": "That adds 40 twice.",
+        "hi": "यह 40 दो बार जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many counterexamples are needed to show a general statement is false?",
+       "hi": "व्यापक कथन को गलत दिखाने के लिए कितने प्रति-उदाहरण चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Ten",
+        "hi": "दस"
+       },
+       {
+        "en": "As many as the examples that work",
+        "hi": "जितने चलने वाले उदाहरण, उतने"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "One",
+        "hi": "एक"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One is already enough.",
+        "hi": "एक ही काफ़ी है।"
+       },
+       {
+        "en": "There is no matching needed.",
+        "hi": "बराबर गिनती की ज़रूरत नहीं।"
+       },
+       {
+        "en": "One case breaks \"every case\".",
+        "hi": "एक केस \"हर केस\" को तोड़ देता है।"
+       },
+       {
+        "en": "Right: a single failure is enough.",
+        "hi": "सही: एक बार फ़ेल होना काफ़ी है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a counterexample to \"two triangles with equal areas are congruent\"?",
+       "hi": "\"बराबर क्षेत्रफल वाले दो त्रिभुज सर्वांगसम होते हैं\" का प्रति-उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "Right triangles with legs 6 and 2, and 4 and 3",
+        "hi": "भुजाओं 6, 2 और 4, 3 वाले समकोण त्रिभुज"
+       },
+       {
+        "en": "Two copies of the same triangle",
+        "hi": "एक ही त्रिभुज की दो कॉपियाँ"
+       },
+       {
+        "en": "Triangles of areas 6 and 8",
+        "hi": "6 और 8 क्षेत्रफल वाले त्रिभुज"
+       },
+       {
+        "en": "An equilateral triangle",
+        "hi": "एक समबाहु त्रिभुज"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: both have area 6 but different shapes.",
+        "hi": "सही: दोनों का क्षेत्रफल 6 है पर आकार अलग।"
+       },
+       {
+        "en": "Those are congruent.",
+        "hi": "वे सर्वांगसम हैं।"
+       },
+       {
+        "en": "Their areas are not equal.",
+        "hi": "उनके क्षेत्रफल बराबर नहीं।"
+       },
+       {
+        "en": "One triangle cannot test a claim about two.",
+        "hi": "एक त्रिभुज दो वाले दावे को नहीं परख सकता।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q020",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Fermat checked 2^(2ⁿ) + 1 for n = 0 to 4 and all were prime. What did Euler's factor 641 for n = 5 show?",
+       "hi": "फ़र्मा ने 2^(2ⁿ) + 1 को n = 0 से 4 तक जाँचा और सब अभाज्य थे। n = 5 के लिए ऑयलर के गुणनखंड 641 ने क्या दिखाया?"
+      },
+      "options": [
+       {
+        "en": "The claim is true for n up to 5",
+        "hi": "दावा n = 5 तक सही है"
+       },
+       {
+        "en": "The general claim is false",
+        "hi": "व्यापक दावा गलत है"
+       },
+       {
+        "en": "Five examples were not enough, so try six",
+        "hi": "पाँच उदाहरण काफ़ी नहीं थे, छह आज़माओ"
+       },
+       {
+        "en": "641 is not prime",
+        "hi": "641 अभाज्य नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It fails at n = 5.",
+        "hi": "यह n = 5 पर फ़ेल होता है।"
+       },
+       {
+        "en": "Right: one counterexample settles it.",
+        "hi": "सही: एक प्रति-उदाहरण इसे तय कर देता है।"
+       },
+       {
+        "en": "More examples would still not prove it.",
+        "hi": "और उदाहरण भी इसे साबित नहीं करते।"
+       },
+       {
+        "en": "641 is prime; the point is that it divides the number.",
+        "hi": "641 अभाज्य है; बात यह है कि यह उस संख्या को बाँटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a021",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The statement \"every odd number is prime\" is false.",
+       "hi": "\"हर विषम संख्या अभाज्य है\" कथन गलत है।"
+      },
+      "reason": {
+       "en": "9 is odd and 9 = 3 × 3.",
+       "hi": "9 विषम है और 9 = 3 × 3।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and 9 is the counterexample that makes it false.",
+        "hi": "दोनों सही, और 9 ही वह प्रति-उदाहरण है जो इसे गलत बनाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a022",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "n² + n + 41 is prime for every whole number n.",
+       "hi": "हर पूर्ण संख्या n के लिए n² + n + 41 अभाज्य है।"
+      },
+      "reason": {
+       "en": "n² + n + 41 is prime for n = 0, 1, 2, …, 39.",
+       "hi": "n = 0, 1, 2, …, 39 के लिए n² + n + 41 अभाज्य है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false (n = 40 gives 41 × 41); the reason is true.",
+        "hi": "दावा गलत है (n = 40 पर 41 × 41); कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Proving a proposition and its converse: perfect squares",
+    "hi": "कथन और उसके विलोम का प्रमाण: पूर्ण वर्ग"
+   },
+   "short": {
+    "en": "Factors pair up as d and n ÷ d. Only a perfect square has a factor that pairs with itself, so a number has an odd number of factors exactly when it is a perfect square.",
+    "hi": "गुणनखंड d और n ÷ d की जोड़ियों में आते हैं। सिर्फ़ पूर्ण वर्ग में ऐसा गुणनखंड होता है जो ख़ुद से जोड़ी बनाए, इसलिए किसी संख्या के गुणनखंड ठीक तभी विषम गिनती में होते हैं जब वह पूर्ण वर्ग हो।"
+   },
+   "minutes": 15,
+   "ncert": [
+    "9.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Count the factors of a number by pairing them.",
+     "hi": "जोड़ियाँ बनाकर किसी संख्या के गुणनखंड गिनना।"
+    },
+    {
+     "en": "Prove both a proposition and its converse, and write the result with ⇔.",
+     "hi": "कथन और उसका विलोम दोनों साबित करना, और नतीजा ⇔ से लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "factor",
+     "hi": "गुणनखंड",
+     "gloss": {
+      "en": "a number that divides n exactly",
+      "hi": "वह संख्या जो n को पूरा बाँटे"
+     }
+    },
+    {
+     "en": "factor pair",
+     "hi": "गुणनखंड जोड़ी",
+     "gloss": {
+      "en": "two factors whose product is n",
+      "hi": "दो गुणनखंड जिनका गुणनफल n हो"
+     }
+    },
+    {
+     "en": "perfect square",
+     "hi": "पूर्ण वर्ग",
+     "gloss": {
+      "en": "a whole number times itself",
+      "hi": "किसी पूर्ण संख्या का ख़ुद से गुणा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a counterexample to \"every number with 4 factors is a cube\"?",
+       "hi": "\"4 गुणनखंड वाली हर संख्या घन है\" का प्रति-उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 = 2³ is a cube, so it fits.",
+        "hi": "8 = 2³ घन है, इसलिए फ़िट है।"
+       },
+       {
+        "en": "9 has 3 factors, so it does not test the claim.",
+        "hi": "9 के 3 गुणनखंड हैं, इसलिए यह दावे को नहीं परखता।"
+       },
+       {
+        "en": "Right: 6 has factors 1, 2, 3, 6 and is not a cube.",
+        "hi": "सही: 6 के गुणनखंड 1, 2, 3, 6 हैं और यह घन नहीं।"
+       },
+       {
+        "en": "1 has one factor.",
+        "hi": "1 का एक गुणनखंड है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2: counterexamples",
+      "hi": "टॉपिक 2: प्रति-उदाहरण"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A school corridor has 100 closed lockers. Student 1 opens every locker; student 2 flips every 2nd; student 3 flips every 3rd; and so on up to student 100.",
+      "hi": "स्कूल के गलियारे में 100 बंद लॉकर हैं। छात्र 1 हर लॉकर खोलता है; छात्र 2 हर दूसरे को पलटता है; छात्र 3 हर तीसरे को; ऐसे ही छात्र 100 तक।"
+     },
+     "question": {
+      "en": "Which lockers are open at the end?",
+      "hi": "आख़िर में कौन-से लॉकर खुले हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Pair every factor with its partner",
+      "hi": "हर गुणनखंड को उसके साथी से जोड़ो"
+     },
+     "plain": {
+      "en": "If d is a factor of n, so is n ÷ d, and d × (n ÷ d) = n. So the factors of n come in pairs. For 12: (1, 12), (2, 6), (3, 4), six factors.",
+      "hi": "अगर d, n का गुणनखंड है, तो n ÷ d भी है, और d × (n ÷ d) = n। इसलिए n के गुणनखंड जोड़ियों में आते हैं। 12 के लिए: (1, 12), (2, 6), (3, 4), छह गुणनखंड।"
+     },
+     "body": [
+      {
+       "en": "A pair has one number only when d = n ÷ d, that is d × d = n. That happens exactly when n is a perfect square. For 36: (1, 36), (2, 18), (3, 12), (4, 9) and 6 alone, nine factors.",
+       "hi": "जोड़ी में एक ही संख्या तभी होती है जब d = n ÷ d, यानी d × d = n। ऐसा ठीक तभी होता है जब n पूर्ण वर्ग हो। 36 के लिए: (1, 36), (2, 18), (3, 12), (4, 9) और अकेला 6, नौ गुणनखंड।"
+      },
+      {
+       "en": "Proposition: if n is a perfect square, n has an odd number of factors. Proof: every factor except √n has a different partner, giving an even count, and √n adds one more. Even + 1 is odd.",
+       "hi": "कथन: अगर n पूर्ण वर्ग है, तो n के गुणनखंडों की गिनती विषम है। प्रमाण: √n के अलावा हर गुणनखंड का अलग साथी है, जो सम गिनती देता है, और √n एक और जोड़ता है। सम + 1 विषम है।"
+      },
+      {
+       "en": "Converse: if n has an odd number of factors, n is a perfect square. Proof: if n were not a square, every factor would have a different partner, and the count would be even. So some factor pairs with itself, and n = d × d.",
+       "hi": "विलोम: अगर n के गुणनखंडों की गिनती विषम है, तो n पूर्ण वर्ग है। प्रमाण: अगर n वर्ग न होता, तो हर गुणनखंड का अलग साथी होता, और गिनती सम होती। इसलिए कोई गुणनखंड ख़ुद से जोड़ी बनाता है, और n = d × d।"
+      },
+      {
+       "en": "Both directions are proved, so: n is a perfect square ⇔ n has an odd number of factors.",
+       "hi": "दोनों दिशाएँ साबित हुईं, इसलिए: n पूर्ण वर्ग है ⇔ n के गुणनखंड विषम गिनती में हैं।"
+      }
+     ],
+     "board": {
+      "en": "A natural number has an odd number of factors if and only if it is a perfect square.",
+      "hi": "किसी प्राकृत संख्या के गुणनखंडों की गिनती विषम होती है तभी और सिर्फ़ तभी जब वह पूर्ण वर्ग हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Factors come in pairs",
+      "hi": "गुणनखंड जोड़ियों में आते हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 377\"><style>.c3p{animation:c3pu 2.4s ease-in-out infinite}@keyframes c3pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"377\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><path d=\"M24 100 A156.0 40 0 0 1 336 100\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\"/><path d=\"M63 100 A117.0 32 0 0 1 297 100\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\"/><path d=\"M102 100 A78.0 24 0 0 1 258 100\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\"/><path d=\"M141 100 A39.0 16 0 0 1 219 100\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"96\" r=\"6\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2.5\" class=\"c3p\"/><text x=\"24\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">1</text><text x=\"63\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">2</text><text x=\"102\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">3</text><text x=\"141\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">4</text><text x=\"180\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">6</text><text x=\"219\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9</text><text x=\"258\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">12</text><text x=\"297\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">18</text><text x=\"336\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">36</text><path d=\"M24 190 A155.0 30 0 0 1 334 190\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\"/><path d=\"M86 190 A93.0 22 0 0 1 272 190\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\"/><path d=\"M148 190 A31.0 14 0 0 1 210 190\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"24\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">1</text><text x=\"86\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">2</text><text x=\"148\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">3</text><text x=\"210\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">4</text><text x=\"272\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">6</text><text x=\"334\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">12</text><text data-t=\"f1\" x=\"180\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\"/><text data-t=\"f2\" x=\"180\" y=\"232\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369A1\"/><text data-t=\"f3\" x=\"180\" y=\"256\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"272\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"292\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"313\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"334\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"355\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Factors come in pairs",
+       "hi": "गुणनखंड जोड़ियों में आते हैं"
+      },
+      "f1": {
+       "en": "36 = 6 × 6: nine factors, 6 has no partner",
+       "hi": "36 = 6 × 6: नौ गुणनखंड, 6 अकेला है"
+      },
+      "f2": {
+       "en": "12: six factors, all in pairs",
+       "hi": "12: छह गुणनखंड, सब जोड़ियों में"
+      },
+      "f3": {
+       "en": "odd count only when a factor pairs with itself",
+       "hi": "गिनती विषम तभी, जब कोई ख़ुद से जोड़ी बनाए"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "factor: a number that divides n exactly",
+       "hi": "गुणनखंड: वह संख्या जो n को पूरा बाँटे"
+      },
+      "k1": {
+       "en": "factor pair: two factors that multiply to n",
+       "hi": "गुणनखंड जोड़ी: दो गुणनखंड जिनका गुणा n हो"
+      },
+      "k2": {
+       "en": "perfect square: a number like 36 = 6 × 6",
+       "hi": "पूर्ण वर्ग: 36 = 6 × 6 जैसी संख्या"
+      }
+     },
+     "caption": {
+      "en": "The nine factors of 36 in a row, joined in pairs by green arcs, with 6 circled on its own; below, the six factors of 12 joined in three blue pairs.",
+      "hi": "36 के नौ गुणनखंड एक पंक्ति में, हरे चापों से जोड़ियों में जुड़े, और 6 अकेला घिरा हुआ; नीचे 12 के छह गुणनखंड तीन नीली जोड़ियों में।"
+     },
+     "alt": {
+      "en": "Factor pairs of a square and of a non-square, the odd-count rule, and a key-terms box.",
+      "hi": "एक वर्ग और एक ग़ैर-वर्ग की गुणनखंड जोड़ियाँ, विषम गिनती का नियम, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "Only the square has a factor left without a partner.",
+       "hi": "सिर्फ़ वर्ग में कोई गुणनखंड बिना साथी के बचता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch09-factor-count",
+     "before": {
+      "en": "Step through the flowchart, then run it to count the factors of 36. Predict the count first.",
+      "hi": "फ़्लोचार्ट को स्टेप-दर-स्टेप चलाओ, फिर \"चलाओ\" से 36 के गुणनखंड गिनो। पहले गिनती का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The program counted 9 factors of 36: four pairs and one 6, an odd count for a perfect square.",
+      "hi": "प्रोग्राम ने 36 के 9 गुणनखंड गिने: चार जोड़ियाँ और एक 6, यानी पूर्ण वर्ग के लिए विषम गिनती।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Count the factors of 48 and of 100 by pairing. Which is a perfect square?",
+      "hi": "जोड़ियाँ बनाकर 48 और 100 के गुणनखंड गिनो। कौन-सा पूर्ण वर्ग है?"
+     },
+     "steps": [
+      {
+       "en": "48: (1, 48), (2, 24), (3, 16), (4, 12), (6, 8). Five pairs, 10 factors.",
+       "hi": "48: (1, 48), (2, 24), (3, 16), (4, 12), (6, 8)। पाँच जोड़ियाँ, 10 गुणनखंड।"
+      },
+      {
+       "en": "100: (1, 100), (2, 50), (4, 25), (5, 20) and 10 alone. Four pairs and one, 9 factors.",
+       "hi": "100: (1, 100), (2, 50), (4, 25), (5, 20) और अकेला 10। चार जोड़ियाँ और एक, 9 गुणनखंड।"
+      },
+      {
+       "en": "10 is even and 9 is odd, so only 100 can be a square, and indeed 100 = 10 × 10.",
+       "hi": "10 सम है और 9 विषम, इसलिए सिर्फ़ 100 वर्ग हो सकता है, और सच में 100 = 10 × 10।"
+      }
+     ],
+     "answer": {
+      "en": "48 has 10 factors; 100 has 9 factors and is the perfect square.",
+      "hi": "48 के 10 गुणनखंड; 100 के 9 गुणनखंड और वही पूर्ण वर्ग है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Count the factors of 64.",
+       "hi": "64 के गुणनखंड गिनो।"
+      },
+      "shown": [
+       {
+        "en": "Pairs: (1, 64), (2, 32), (4, 16), and 8 alone.",
+        "hi": "जोड़ियाँ: (1, 64), (2, 32), (4, 16), और अकेला 8।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch09-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How many factors does 64 have?",
+        "hi": "64 के कितने गुणनखंड हैं?"
+       },
+       "options": [
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "7",
+         "hi": "7"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That forgets the 8 on its own.",
+         "hi": "यह अकेला 8 भूल गया।"
+        },
+        {
+         "en": "That counts 8 twice.",
+         "hi": "यह 8 को दो बार गिनता है।"
+        },
+        {
+         "en": "That counts only pairs.",
+         "hi": "यह सिर्फ़ जोड़ियाँ गिनता है।"
+        },
+        {
+         "en": "Right: three pairs and one, an odd count, as a square should have.",
+         "hi": "सही: तीन जोड़ियाँ और एक, विषम गिनती, जैसी वर्ग की होनी चाहिए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Without listing them all, does 24 have an odd or even number of factors?",
+       "hi": "सब लिखे बिना बताओ, 24 के गुणनखंडों की गिनती विषम है या सम?"
+      },
+      "options": [
+       {
+        "en": "Even, because 24 is not a perfect square",
+        "hi": "सम, क्योंकि 24 पूर्ण वर्ग नहीं"
+       },
+       {
+        "en": "Odd, because 24 is even",
+        "hi": "विषम, क्योंकि 24 सम है"
+       },
+       {
+        "en": "Odd, because 4 × 6 = 24",
+        "hi": "विषम, क्योंकि 4 × 6 = 24"
+       },
+       {
+        "en": "Cannot tell without listing",
+        "hi": "लिखे बिना नहीं बता सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: every factor of 24 has a different partner; in fact it has 8.",
+        "hi": "सही: 24 के हर गुणनखंड का अलग साथी है; असल में 8 हैं।"
+       },
+       {
+        "en": "Being even has nothing to do with it.",
+        "hi": "सम होने से इसका कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "4 and 6 are a pair, not one number.",
+        "hi": "4 और 6 एक जोड़ी हैं, एक संख्या नहीं।"
+       },
+       {
+        "en": "The theorem tells us at once.",
+        "hi": "प्रमेय तुरंत बता देता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Is 24 a perfect square? Use the ⇔ result.",
+      "hi": "क्या 24 पूर्ण वर्ग है? ⇔ वाला नतीजा इस्तेमाल करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Proving a proposition also proves its converse.",
+      "hi": "किसी कथन को साबित करने से उसका विलोम भी साबित हो जाता है।"
+     },
+     "right": {
+      "en": "A proposition and its converse need separate proofs; only then can we write ⇔.",
+      "hi": "कथन और उसके विलोम के अलग-अलग प्रमाण चाहिए; तभी ⇔ लिख सकते हैं।"
+     },
+     "why": {
+      "en": "Here both happen to be true, but each direction used its own argument.",
+      "hi": "यहाँ दोनों सही निकले, पर हर दिशा ने अपना अलग तर्क इस्तेमाल किया।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Factors of n pair up as d and n ÷ d.",
+       "hi": "n के गुणनखंड d और n ÷ d की जोड़ियों में आते हैं।"
+      },
+      {
+       "en": "Only a perfect square has a factor paired with itself.",
+       "hi": "सिर्फ़ पूर्ण वर्ग में कोई गुणनखंड ख़ुद से जोड़ी बनाता है।"
+      },
+      {
+       "en": "n is a perfect square ⇔ n has an odd number of factors.",
+       "hi": "n पूर्ण वर्ग है ⇔ n के गुणनखंड विषम गिनती में हैं।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "For an \"if and only if\" proof, write two headings: \"If\" and \"Only if\". Prove each direction under its own heading.",
+      "hi": "\"तभी और सिर्फ़ तभी\" वाले प्रमाण में दो शीर्षक लिखो: \"अगर\" और \"सिर्फ़ तभी\"। हर दिशा अपने शीर्षक के नीचे साबित करो।"
+     },
+     "marks": {
+      "en": "Marks are split between the two directions",
+      "hi": "मार्क्स दोनों दिशाओं में बँटते हैं"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Locker n is flipped once for each factor of n. It ends open only after an odd number of flips, so only perfect squares stay open: 1, 4, 9, …, 100, ten lockers.",
+      "hi": "लॉकर n हर गुणनखंड पर एक बार पलटता है। यह विषम बार पलटने पर ही खुला रहता है, इसलिए सिर्फ़ पूर्ण वर्ग खुले रहते हैं: 1, 4, 9, …, 100, दस लॉकर।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch09-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many factors does 36 have?",
+       "hi": "36 के कितने गुणनखंड हैं?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That forgets 6.",
+        "hi": "यह 6 भूल गया।"
+       },
+       {
+        "en": "Right: four pairs and 6 alone.",
+        "hi": "सही: चार जोड़ियाँ और अकेला 6।"
+       },
+       {
+        "en": "That counts 6 twice.",
+        "hi": "यह 6 को दो बार गिनता है।"
+       },
+       {
+        "en": "That counts only up to 6.",
+        "hi": "यह सिर्फ़ 6 तक गिनता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q027",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which number has an odd number of factors?",
+       "hi": "किस संख्या के गुणनखंड विषम गिनती में हैं?"
+      },
+      "options": [
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "48 is not a square.",
+        "hi": "48 वर्ग नहीं।"
+       },
+       {
+        "en": "50 is not a square.",
+        "hi": "50 वर्ग नहीं।"
+       },
+       {
+        "en": "Right: 49 = 7 × 7 has 1, 7, 49.",
+        "hi": "सही: 49 = 7 × 7 के 1, 7, 49 हैं।"
+       },
+       {
+        "en": "18 is not a square.",
+        "hi": "18 वर्ग नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many lockers stay open out of 100 in the locker puzzle?",
+       "hi": "लॉकर पहेली में 100 में से कितने लॉकर खुले रहते हैं?"
+      },
+      "options": [
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the even numbers.",
+        "hi": "यह सम संख्याएँ हैं।"
+       },
+       {
+        "en": "That is the primes below 100.",
+        "hi": "यह 100 से कम अभाज्य हैं।"
+       },
+       {
+        "en": "That forgets 100 = 10 × 10.",
+        "hi": "यह 100 = 10 × 10 भूल गया।"
+       },
+       {
+        "en": "Right: the squares 1, 4, …, 100.",
+        "hi": "सही: वर्ग 1, 4, …, 100।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the proof, why does a non-square have an even number of factors?",
+       "hi": "प्रमाण में ग़ैर-वर्ग के गुणनखंड सम गिनती में क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Every factor has a different partner",
+        "hi": "हर गुणनखंड का अलग साथी है"
+       },
+       {
+        "en": "It is even itself",
+        "hi": "वह ख़ुद सम है"
+       },
+       {
+        "en": "It has no factors",
+        "hi": "उसके गुणनखंड नहीं"
+       },
+       {
+        "en": "Its factors are all even",
+        "hi": "उसके सारे गुणनखंड सम हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the factors split into pairs.",
+        "hi": "सही: गुणनखंड जोड़ियों में बँट जाते हैं।"
+       },
+       {
+        "en": "15 is odd and still has 4 factors.",
+        "hi": "15 विषम है फिर भी उसके 4 गुणनखंड हैं।"
+       },
+       {
+        "en": "Every number has at least 1 and itself.",
+        "hi": "हर संख्या के कम-से-कम 1 और वह ख़ुद होते हैं।"
+       },
+       {
+        "en": "1 is always a factor and is odd.",
+        "hi": "1 हमेशा गुणनखंड है और विषम है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a locker puzzle with 50 lockers, how many times is locker 36 flipped?",
+       "hi": "50 लॉकर वाली पहेली में लॉकर 36 कितनी बार पलटता है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only students whose number divides 36 flip it.",
+        "hi": "सिर्फ़ वे छात्र पलटते हैं जिनकी संख्या 36 को बाँटे।"
+       },
+       {
+        "en": "Right: once for each of its 9 factors.",
+        "hi": "सही: इसके 9 गुणनखंडों में से हर एक पर एक बार।"
+       },
+       {
+        "en": "That is √36, not the factor count.",
+        "hi": "यह √36 है, गुणनखंडों की गिनती नहीं।"
+       },
+       {
+        "en": "Not every student touches locker 36.",
+        "hi": "हर छात्र लॉकर 36 को नहीं छूता।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q031",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number has exactly 3 factors. What must be true?",
+       "hi": "किसी संख्या के ठीक 3 गुणनखंड हैं। क्या ज़रूर सही है?"
+      },
+      "options": [
+       {
+        "en": "It is prime",
+        "hi": "वह अभाज्य है"
+       },
+       {
+        "en": "It is odd",
+        "hi": "वह विषम है"
+       },
+       {
+        "en": "It is a perfect square",
+        "hi": "वह पूर्ण वर्ग है"
+       },
+       {
+        "en": "It is a cube",
+        "hi": "वह घन है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A prime has exactly 2 factors.",
+        "hi": "अभाज्य के ठीक 2 गुणनखंड होते हैं।"
+       },
+       {
+        "en": "4 has 3 factors and is even.",
+        "hi": "4 के 3 गुणनखंड हैं और वह सम है।"
+       },
+       {
+        "en": "Right: an odd count means a square (like 4, 9, 25).",
+        "hi": "सही: विषम गिनती मतलब वर्ग (जैसे 4, 9, 25)।"
+       },
+       {
+        "en": "9 has 3 factors and is not a cube.",
+        "hi": "9 के 3 गुणनखंड हैं और वह घन नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a032",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "Every perfect square has an odd number of factors.",
+       "hi": "हर पूर्ण वर्ग के गुणनखंड विषम गिनती में होते हैं।"
+      },
+      "reason": {
+       "en": "In a perfect square, √n is the one factor whose partner is itself.",
+       "hi": "पूर्ण वर्ग में √n वह अकेला गुणनखंड है जिसका साथी वह ख़ुद है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and the lone √n is why the count is odd.",
+        "hi": "दोनों सही, और अकेला √n ही गिनती विषम होने की वजह है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a033",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Proving \"if P then Q\" also proves \"if Q then P\".",
+       "hi": "\"अगर P तो Q\" साबित करने से \"अगर Q तो P\" भी साबित हो जाता है।"
+      },
+      "reason": {
+       "en": "For perfect squares, both the proposition and its converse are true.",
+       "hi": "पूर्ण वर्गों के लिए कथन और उसका विलोम दोनों सही हैं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false; each direction needs its own proof. The reason is true.",
+        "hi": "दावा गलत है; हर दिशा को अपना प्रमाण चाहिए। कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Converses in geometry",
+    "hi": "ज्यामिति में विलोम"
+   },
+   "short": {
+    "en": "Many geometry theorems have true converses, like the Baudhāyana–Pythagoras theorem and the isosceles triangle theorem, and some do not, like vertically opposite angles; each must be proved or disproved.",
+    "hi": "ज्यामिति के बहुत से प्रमेयों के विलोम सही हैं, जैसे बौधायन–पाइथागोरस प्रमेय और समद्विबाहु त्रिभुज प्रमेय, और कुछ के नहीं, जैसे शीर्षाभिमुख कोण; हर एक को साबित या ग़लत दिखाना पड़ता है।"
+   },
+   "minutes": 15,
+   "ncert": [
+    "9.4"
+   ],
+   "outcomes": [
+    {
+     "en": "State and prove the converse of the Baudhāyana–Pythagoras theorem.",
+     "hi": "बौधायन–पाइथागोरस प्रमेय का विलोम लिखना और साबित करना।"
+    },
+    {
+     "en": "Test whether a triangle is right-angled from its sides, and judge other geometric converses.",
+     "hi": "भुजाओं से परखना कि त्रिभुज समकोण है या नहीं, और दूसरे ज्यामितीय विलोम परखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "theorem",
+     "hi": "प्रमेय",
+     "gloss": {
+      "en": "a proposition that has been proved",
+      "hi": "ऐसा कथन जो साबित हो चुका"
+     }
+    },
+    {
+     "en": "right angle",
+     "hi": "समकोण",
+     "gloss": {
+      "en": "an angle of exactly 90°",
+      "hi": "ठीक 90° का कोण"
+     }
+    },
+    {
+     "en": "isosceles",
+     "hi": "समद्विबाहु",
+     "gloss": {
+      "en": "having two equal sides",
+      "hi": "दो बराबर भुजाओं वाला"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q034",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A number has 10 factors. Is it a perfect square?",
+       "hi": "एक संख्या के 10 गुणनखंड हैं। क्या वह पूर्ण वर्ग है?"
+      },
+      "options": [
+       {
+        "en": "Yes, 10 is even",
+        "hi": "हाँ, 10 सम है"
+       },
+       {
+        "en": "Yes, always",
+        "hi": "हाँ, हमेशा"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       },
+       {
+        "en": "No, a square has an odd count",
+        "hi": "नहीं, वर्ग की गिनती विषम होती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "An even count means not a square.",
+        "hi": "सम गिनती मतलब वर्ग नहीं।"
+       },
+       {
+        "en": "48 has 10 factors and is not a square.",
+        "hi": "48 के 10 गुणनखंड हैं और वह वर्ग नहीं।"
+       },
+       {
+        "en": "The ⇔ result decides it.",
+        "hi": "⇔ वाला नतीजा इसे तय करता है।"
+       },
+       {
+        "en": "Right: 10 is even.",
+        "hi": "सही: 10 सम है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3: perfect squares and factors",
+      "hi": "टॉपिक 3: पूर्ण वर्ग और गुणनखंड"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Kabir's uncle, a mason, ties a rope with 12 equal knotted parts into a triangle with sides 3, 4 and 5 parts, and uses its corner to set a wall exactly square.",
+      "hi": "कबीर के चाचा, जो मिस्त्री हैं, 12 बराबर गाँठ-हिस्सों वाली रस्सी को 3, 4 और 5 हिस्सों की भुजाओं वाले त्रिभुज में बाँधते हैं, और उसके कोने से दीवार ठीक समकोण पर लगाते हैं।"
+     },
+     "question": {
+      "en": "Why must the corner between the 3 and 4 sides be exactly 90°?",
+      "hi": "3 और 4 वाली भुजाओं के बीच का कोना ठीक 90° क्यों होगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "From the sides back to the angle",
+      "hi": "भुजाओं से वापस कोण तक"
+     },
+     "plain": {
+      "en": "The Baudhāyana–Pythagoras theorem says: if a triangle has a right angle, then a² + b² = c², where c is the side opposite the right angle. Its converse says: if a² + b² = c², the angle opposite c is a right angle.",
+      "hi": "बौधायन–पाइथागोरस प्रमेय कहता है: अगर त्रिभुज में समकोण है, तो a² + b² = c², जहाँ c समकोण के सामने की भुजा है। इसका विलोम कहता है: अगर a² + b² = c², तो c के सामने का कोण समकोण है।"
+     },
+     "body": [
+      {
+       "en": "Proof of the converse: draw a new triangle with legs a and b at a right angle. By the theorem, its third side is √(a² + b²) = c.",
+       "hi": "विलोम का प्रमाण: एक नया त्रिभुज बनाओ जिसकी भुजाएँ a और b समकोण पर हों। प्रमेय से उसकी तीसरी भुजा √(a² + b²) = c है।"
+      },
+      {
+       "en": "Both triangles have sides a, b and c, so they are congruent (SSS). So the angle between a and b in the first triangle is also 90°.",
+       "hi": "दोनों त्रिभुजों की भुजाएँ a, b और c हैं, इसलिए वे सर्वांगसम हैं (SSS)। इसलिए पहले त्रिभुज में a और b के बीच का कोण भी 90° है।"
+      },
+      {
+       "en": "If a² + b² is more than c², the angle is acute; if less, it is obtuse. 3, 4, 6: 9 + 16 = 25 is less than 36, so the angle is obtuse.",
+       "hi": "अगर a² + b², c² से ज़्यादा है, तो कोण न्यून है; कम है, तो अधिककोण। 3, 4, 6: 9 + 16 = 25, 36 से कम है, इसलिए कोण अधिककोण है।"
+      },
+      {
+       "en": "Isosceles theorem: equal sides ⇒ equal opposite angles, and its converse is true too. But \"vertically opposite angles are equal\" has a false converse: two equal angles need not be vertically opposite.",
+       "hi": "समद्विबाहु प्रमेय: बराबर भुजाएँ ⇒ सामने के बराबर कोण, और इसका विलोम भी सही है। पर \"शीर्षाभिमुख कोण बराबर होते हैं\" का विलोम गलत है: दो बराबर कोण शीर्षाभिमुख हों, यह ज़रूरी नहीं।"
+      }
+     ],
+     "board": {
+      "en": "In a triangle, if the square of one side equals the sum of the squares of the other two sides, the angle opposite the first side is a right angle.",
+      "hi": "किसी त्रिभुज में, यदि एक भुजा का वर्ग बाक़ी दो भुजाओं के वर्गों के योग के बराबर हो, तो पहली भुजा के सामने का कोण समकोण होता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Sides decide the right angle",
+      "hi": "भुजाएँ समकोण तय करती हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 453\"><style>.c4p{animation:c4pu 2.4s ease-in-out infinite}@keyframes c4pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"453\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><polygon points=\"40,190 128,190 40,124\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2.5\"/><path d=\"M40 178 H52 V190\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\"/><text x=\"28\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">3</text><text x=\"84\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">4</text><text x=\"92\" y=\"148\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">5</text><polygon points=\"200,190 288,190 169.8,131.3\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2.5\"/><path d=\"M216.0 190.0 A16 16 0 0 0 192.7 175.8\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\"/><text x=\"176\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">3</text><text x=\"244\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">4</text><text x=\"238\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">6</text><text x=\"84\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">3² + 4² = 5²</text><text x=\"252\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">3² + 4² < 6²</text><text data-t=\"r1\" x=\"84\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"r2\" x=\"252\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" fill=\"#E8702A\"/><text x=\"180\" y=\"288\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\" class=\"c4p\">a² + b² = c²  ⇔  90°</text><text data-t=\"r3\" x=\"180\" y=\"310\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"r4\" x=\"180\" y=\"332\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"348\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"368\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"389\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"410\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"431\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "The Baudhāyana–Pythagoras converse",
+       "hi": "बौधायन–पाइथागोरस का विलोम"
+      },
+      "r1": {
+       "en": "right angle",
+       "hi": "समकोण"
+      },
+      "r2": {
+       "en": "not a right angle",
+       "hi": "समकोण नहीं"
+      },
+      "r3": {
+       "en": "the theorem and its converse are both true",
+       "hi": "प्रमेय और उसका विलोम दोनों सही"
+      },
+      "r4": {
+       "en": "isosceles: equal sides ⇔ equal angles",
+       "hi": "समद्विबाहु: बराबर भुजाएँ ⇔ बराबर कोण"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "theorem: a proposition that has been proved",
+       "hi": "प्रमेय: ऐसा कथन जो साबित हो चुका"
+      },
+      "k1": {
+       "en": "right angle: an angle of exactly 90°",
+       "hi": "समकोण: ठीक 90° का कोण"
+      },
+      "k2": {
+       "en": "isosceles: a triangle with two equal sides",
+       "hi": "समद्विबाहु: दो बराबर भुजाओं वाला त्रिभुज"
+      }
+     },
+     "caption": {
+      "en": "Left: a green triangle 3, 4, 5 with a right angle marked, and 3² + 4² = 5². Right: an orange triangle 3, 4, 6 with a wide angle, and 3² + 4² less than 6².",
+      "hi": "बाएँ: हरा त्रिभुज 3, 4, 5 जिसमें समकोण का निशान है, और 3² + 4² = 5²। दाएँ: नारंगी त्रिभुज 3, 4, 6 जिसमें चौड़ा कोण है, और 3² + 4², 6² से कम।"
+     },
+     "alt": {
+      "en": "Two triangles comparing a² + b² with c², the theorem and converse as one ⇔, a note on the isosceles converse, and a key-terms box.",
+      "hi": "दो त्रिभुज जो a² + b² की c² से तुलना करते हैं, प्रमेय और विलोम एक ⇔ में, समद्विबाहु विलोम की बात, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "Only when the squares add up exactly do you get 90°.",
+       "hi": "सिर्फ़ जब वर्ग ठीक जुड़ें, तभी 90° मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch09-right-converse",
+     "before": {
+      "en": "Slide c with sides 3 and 4 fixed. Predict the value of c that makes the angle between 3 and 4 exactly 90°.",
+      "hi": "3 और 4 को तय रखकर c खिसकाओ। अंदाज़ा लगाओ कि c की कौन-सी क़ीमत 3 और 4 के बीच का कोण ठीक 90° बनाएगी।"
+     },
+     "after": {
+      "en": "The angle was 90° only at c = 5, where 9 + 16 = 25; smaller c gave an acute angle and bigger c an obtuse one.",
+      "hi": "कोण सिर्फ़ c = 5 पर 90° था, जहाँ 9 + 16 = 25; छोटे c से न्यून और बड़े c से अधिककोण बना।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is the triangle with sides 8 cm, 15 cm and 17 cm right-angled? If so, where is the right angle?",
+      "hi": "क्या 8 cm, 15 cm और 17 cm भुजाओं वाला त्रिभुज समकोण है? अगर हाँ, तो समकोण कहाँ है?"
+     },
+     "steps": [
+      {
+       "en": "Take the longest side as c = 17.",
+       "hi": "सबसे लंबी भुजा c = 17 लो।"
+      },
+      {
+       "en": "8² + 15² = 64 + 225 = 289, and 17² = 289.",
+       "hi": "8² + 15² = 64 + 225 = 289, और 17² = 289।"
+      },
+      {
+       "en": "They are equal, so by the converse the angle opposite the 17 cm side is 90°.",
+       "hi": "ये बराबर हैं, इसलिए विलोम से 17 cm भुजा के सामने का कोण 90° है।"
+      }
+     ],
+     "answer": {
+      "en": "Yes; the right angle is between the 8 cm and 15 cm sides.",
+      "hi": "हाँ; समकोण 8 cm और 15 cm भुजाओं के बीच है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Is the triangle with sides 9, 12 and 15 right-angled?",
+       "hi": "क्या 9, 12 और 15 भुजाओं वाला त्रिभुज समकोण है?"
+      },
+      "shown": [
+       {
+        "en": "9² + 12² = 81 + 144.",
+        "hi": "9² + 12² = 81 + 144।"
+       },
+       {
+        "en": "15² = 225.",
+        "hi": "15² = 225।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch09-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What do you conclude?",
+        "hi": "तुम्हारा निष्कर्ष क्या है?"
+       },
+       "options": [
+        {
+         "en": "Right-angled, opposite the side 15",
+         "hi": "समकोण, भुजा 15 के सामने"
+        },
+        {
+         "en": "Not right-angled",
+         "hi": "समकोण नहीं"
+        },
+        {
+         "en": "Right-angled, opposite the side 9",
+         "hi": "समकोण, भुजा 9 के सामने"
+        },
+        {
+         "en": "Cannot tell without measuring",
+         "hi": "नापे बिना नहीं बता सकते"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: 81 + 144 = 225.",
+         "hi": "सही: 81 + 144 = 225।"
+        },
+        {
+         "en": "The squares do add up: 225.",
+         "hi": "वर्ग जुड़ते हैं: 225।"
+        },
+        {
+         "en": "The right angle faces the longest side.",
+         "hi": "समकोण सबसे लंबी भुजा के सामने होता है।"
+        },
+        {
+         "en": "The converse decides from the sides.",
+         "hi": "विलोम भुजाओं से ही तय करता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch09-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sides 6, 7 and 9. What kind of angle is opposite the side 9?",
+       "hi": "भुजाएँ 6, 7 और 9। भुजा 9 के सामने कैसा कोण है?"
+      },
+      "options": [
+       {
+        "en": "Right, since 6 + 7 is more than 9",
+        "hi": "समकोण, क्योंकि 6 + 7, 9 से ज़्यादा है"
+       },
+       {
+        "en": "Acute, since 36 + 49 = 85 is more than 81",
+        "hi": "न्यून, क्योंकि 36 + 49 = 85, 81 से ज़्यादा है"
+       },
+       {
+        "en": "Obtuse, since 9 is the longest",
+        "hi": "अधिककोण, क्योंकि 9 सबसे लंबी है"
+       },
+       {
+        "en": "Right, since 85 is close to 81",
+        "hi": "समकोण, क्योंकि 85, 81 के पास है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That only shows a triangle exists.",
+        "hi": "यह सिर्फ़ दिखाता है कि त्रिभुज बन सकता है।"
+       },
+       {
+        "en": "Right: the squares of the two shorter sides add to more than 9².",
+        "hi": "सही: दो छोटी भुजाओं के वर्ग 9² से ज़्यादा जुड़ते हैं।"
+       },
+       {
+        "en": "Longest does not mean obtuse.",
+        "hi": "सबसे लंबी होने का मतलब अधिककोण नहीं।"
+       },
+       {
+        "en": "It must be exactly equal for 90°.",
+        "hi": "90° के लिए ठीक बराबर होना चाहिए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Compare 6² + 7² with 9².",
+      "hi": "6² + 7² की 9² से तुलना करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If a² + b² = c² for some triangle, then any angle in it is 90°.",
+      "hi": "अगर किसी त्रिभुज के लिए a² + b² = c², तो उसका कोई भी कोण 90° है।"
+     },
+     "right": {
+      "en": "Only the angle opposite c, the side whose square is the sum, is 90°.",
+      "hi": "सिर्फ़ c के सामने का कोण, यानी जिस भुजा का वर्ग योग है, 90° है।"
+     },
+     "why": {
+      "en": "In 3, 4, 5 the right angle is between 3 and 4; the other two angles are acute.",
+      "hi": "3, 4, 5 में समकोण 3 और 4 के बीच है; बाक़ी दो कोण न्यून हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Theorem: right angle ⇒ a² + b² = c².",
+       "hi": "प्रमेय: समकोण ⇒ a² + b² = c²।"
+      },
+      {
+       "en": "Converse: a² + b² = c² ⇒ right angle opposite c; proved by SSS.",
+       "hi": "विलोम: a² + b² = c² ⇒ c के सामने समकोण; SSS से साबित।"
+      },
+      {
+       "en": "Isosceles: equal sides ⇔ equal opposite angles.",
+       "hi": "समद्विबाहु: बराबर भुजाएँ ⇔ सामने के बराबर कोण।"
+      },
+      {
+       "en": "Vertically opposite angles are equal, but the converse is false.",
+       "hi": "शीर्षाभिमुख कोण बराबर होते हैं, पर विलोम गलत है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "3² + 4² = 9 + 16 = 25 = 5². By the converse of the Baudhāyana–Pythagoras theorem, the angle opposite the 5-part side is exactly 90°, so the rope gives a true square corner.",
+      "hi": "3² + 4² = 9 + 16 = 25 = 5²। बौधायन–पाइथागोरस प्रमेय के विलोम से 5 हिस्सों वाली भुजा के सामने का कोण ठीक 90° है, इसलिए रस्सी सही समकोण देती है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Mira used the converse of her teacher's statement. \"Divisible by 4 ⇒ even\" is true, but its converse \"even ⇒ divisible by 4\" is false: 6 is a counterexample. A converse is a new claim and must be proved or broken on its own.",
+      "hi": "मीरा ने अपनी टीचर के कथन का विलोम इस्तेमाल किया। \"4 से भाज्य ⇒ सम\" सही है, पर उसका विलोम \"सम ⇒ 4 से भाज्य\" गलत है: 6 प्रति-उदाहरण है। विलोम एक नया दावा है और उसे अलग से साबित करना या तोड़ना पड़ता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch09-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is a triangle with sides 7, 24 and 25 right-angled?",
+       "hi": "क्या 7, 24 और 25 भुजाओं वाला त्रिभुज समकोण है?"
+      },
+      "options": [
+       {
+        "en": "No, 7 + 24 is not 25",
+        "hi": "नहीं, 7 + 24, 25 नहीं"
+       },
+       {
+        "en": "No, 25 is odd",
+        "hi": "नहीं, 25 विषम है"
+       },
+       {
+        "en": "Yes, 49 + 576 = 625",
+        "hi": "हाँ, 49 + 576 = 625"
+       },
+       {
+        "en": "Only if measured",
+        "hi": "सिर्फ़ नापने पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sides add as squares, not lengths.",
+        "hi": "भुजाएँ वर्गों में जुड़ती हैं, लंबाइयों में नहीं।"
+       },
+       {
+        "en": "Odd or even does not matter.",
+        "hi": "सम-विषम से फ़र्क नहीं पड़ता।"
+       },
+       {
+        "en": "Right: 625 = 25².",
+        "hi": "सही: 625 = 25²।"
+       },
+       {
+        "en": "The converse decides it.",
+        "hi": "विलोम इसे तय करता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sides 6, 8 and c form a right angle between 6 and 8. What is c?",
+       "hi": "भुजाएँ 6, 8 और c, 6 और 8 के बीच समकोण बनाती हैं। c कितना है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds 6 and 8.",
+        "hi": "यह 6 और 8 जोड़ता है।"
+       },
+       {
+        "en": "That is c².",
+        "hi": "यह c² है।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "यह घटाता है।"
+       },
+       {
+        "en": "Right: √(36 + 64) = 10.",
+        "hi": "सही: √(36 + 64) = 10।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sides 2, 3 and 4. What kind of angle is opposite 4?",
+       "hi": "भुजाएँ 2, 3 और 4। भुजा 4 के सामने कैसा कोण है?"
+      },
+      "options": [
+       {
+        "en": "Obtuse, since 4 + 9 = 13 is less than 16",
+        "hi": "अधिककोण, क्योंकि 4 + 9 = 13, 16 से कम है"
+       },
+       {
+        "en": "Right",
+        "hi": "समकोण"
+       },
+       {
+        "en": "Acute",
+        "hi": "न्यून"
+       },
+       {
+        "en": "No triangle exists",
+        "hi": "त्रिभुज बनता ही नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the squares fall short of 4².",
+        "hi": "सही: वर्ग 4² से कम पड़ते हैं।"
+       },
+       {
+        "en": "13 is not 16.",
+        "hi": "13, 16 नहीं।"
+       },
+       {
+        "en": "That needs 13 to be more than 16.",
+        "hi": "इसके लिए 13 को 16 से ज़्यादा होना चाहिए।"
+       },
+       {
+        "en": "2 + 3 is more than 4, so it exists.",
+        "hi": "2 + 3, 4 से ज़्यादा है, इसलिए बनता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which congruence rule finishes the proof of the converse of the Baudhāyana–Pythagoras theorem?",
+       "hi": "बौधायन–पाइथागोरस प्रमेय के विलोम का प्रमाण कौन-सा सर्वांगसमता नियम पूरा करता है?"
+      },
+      "options": [
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       },
+       {
+        "en": "ASA",
+        "hi": "ASA"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "AAA does not prove congruence.",
+        "hi": "AAA सर्वांगसमता साबित नहीं करता।"
+       },
+       {
+        "en": "Right: both triangles have sides a, b, c.",
+        "hi": "सही: दोनों त्रिभुजों की भुजाएँ a, b, c हैं।"
+       },
+       {
+        "en": "We do not yet know the first triangle has a right angle.",
+        "hi": "हमें अभी पता नहीं कि पहले त्रिभुज में समकोण है।"
+       },
+       {
+        "en": "We know sides, not angles.",
+        "hi": "हमें भुजाएँ पता हैं, कोण नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q041",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "\"If two angles are vertically opposite, they are equal.\" What about its converse?",
+       "hi": "\"अगर दो कोण शीर्षाभिमुख हैं, तो वे बराबर हैं।\" इसके विलोम का क्या?"
+      },
+      "options": [
+       {
+        "en": "True, by the same proof",
+        "hi": "सही, उसी प्रमाण से"
+       },
+       {
+        "en": "True for right angles only",
+        "hi": "सिर्फ़ समकोणों के लिए सही"
+       },
+       {
+        "en": "False: two equal angles can be in different places",
+        "hi": "गलत: दो बराबर कोण अलग-अलग जगह हो सकते हैं"
+       },
+       {
+        "en": "It has no converse",
+        "hi": "इसका विलोम नहीं होता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A converse needs its own proof, and here it fails.",
+        "hi": "विलोम को अपना प्रमाण चाहिए, और यहाँ वह फ़ेल होता है।"
+       },
+       {
+        "en": "Even two right angles need not be vertically opposite.",
+        "hi": "दो समकोण भी शीर्षाभिमुख हों, ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right: two 40° angles in two triangles are not vertically opposite.",
+        "hi": "सही: दो त्रिभुजों के दो 40° कोण शीर्षाभिमुख नहीं।"
+       },
+       {
+        "en": "Every if-then has a converse.",
+        "hi": "हर अगर-तो का विलोम होता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair is true in both directions?",
+       "hi": "कौन-सी जोड़ी दोनों दिशाओं में सही है?"
+      },
+      "options": [
+       {
+        "en": "A square ⇔ equal diagonals",
+        "hi": "वर्ग ⇔ बराबर विकर्ण"
+       },
+       {
+        "en": "Congruent ⇔ equal areas",
+        "hi": "सर्वांगसम ⇔ बराबर क्षेत्रफल"
+       },
+       {
+        "en": "Vertically opposite ⇔ equal",
+        "hi": "शीर्षाभिमुख ⇔ बराबर"
+       },
+       {
+        "en": "Two sides of a triangle equal ⇔ the opposite angles equal",
+        "hi": "त्रिभुज की दो भुजाएँ बराबर ⇔ सामने के कोण बराबर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A rectangle has equal diagonals too.",
+        "hi": "आयत के विकर्ण भी बराबर होते हैं।"
+       },
+       {
+        "en": "Equal areas do not make congruent shapes.",
+        "hi": "बराबर क्षेत्रफल से सर्वांगसम आकृतियाँ नहीं बनतीं।"
+       },
+       {
+        "en": "The converse is false.",
+        "hi": "विलोम गलत है।"
+       },
+       {
+        "en": "Right: the isosceles theorem and its converse.",
+        "hi": "सही: समद्विबाहु प्रमेय और उसका विलोम।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a043",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "A triangle with sides 5, 12 and 13 has a right angle.",
+       "hi": "5, 12 और 13 भुजाओं वाले त्रिभुज में समकोण है।"
+      },
+      "reason": {
+       "en": "25 + 144 = 169 = 13², and the converse of the Baudhāyana–Pythagoras theorem applies.",
+       "hi": "25 + 144 = 169 = 13², और बौधायन–पाइथागोरस प्रमेय का विलोम लागू होता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and the reason is the test that proves it.",
+        "hi": "दोनों सही, और कारण ही वह परख है जो इसे साबित करती है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch09-a044",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A triangle with sides 4, 5 and 6 is right-angled.",
+       "hi": "4, 5 और 6 भुजाओं वाला त्रिभुज समकोण है।"
+      },
+      "reason": {
+       "en": "A right angle stands opposite the longest side.",
+       "hi": "समकोण सबसे लंबी भुजा के सामने होता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, since 16 + 25 = 41 is not 36; the reason is true for right triangles.",
+        "hi": "दावा गलत है, क्योंकि 16 + 25 = 41, 36 नहीं; कारण समकोण त्रिभुजों के लिए सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c09-mat-emh2-ch09-c045",
+    "type": "case",
+    "bloom": "understand",
+    "stem": {
+     "en": "Consider the proposition: \"If a number is divisible by 9, then it is divisible by 3.\"",
+     "hi": "यह कथन देखो: \"अगर कोई संख्या 9 से भाज्य है, तो वह 3 से भाज्य है।\""
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Is the proposition true?",
+       "hi": "क्या कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, since 9 = 3 × 3",
+        "hi": "हाँ, क्योंकि 9 = 3 × 3"
+       },
+       {
+        "en": "No, 6 breaks it",
+        "hi": "नहीं, 6 इसे तोड़ता है"
+       },
+       {
+        "en": "Only for even numbers",
+        "hi": "सिर्फ़ सम संख्याओं के लिए"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a multiple of 9 is 3 × 3 × something.",
+        "hi": "सही: 9 का गुणज 3 × 3 × कुछ है।"
+       },
+       {
+        "en": "6 is not divisible by 9, so it does not test it.",
+        "hi": "6, 9 से भाज्य नहीं, इसलिए परखता नहीं।"
+       },
+       {
+        "en": "27 is odd and still works.",
+        "hi": "27 विषम है और फिर भी चलता है।"
+       },
+       {
+        "en": "The reason 9 = 3 × 3 settles it.",
+        "hi": "कारण 9 = 3 × 3 इसे तय करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is its converse?",
+       "hi": "इसका विलोम क्या है?"
+      },
+      "options": [
+       {
+        "en": "If a number is not divisible by 9, it is not divisible by 3",
+        "hi": "अगर संख्या 9 से भाज्य नहीं, तो 3 से भी नहीं"
+       },
+       {
+        "en": "If a number is divisible by 3, it is divisible by 9",
+        "hi": "अगर संख्या 3 से भाज्य है, तो वह 9 से भाज्य है"
+       },
+       {
+        "en": "Every multiple of 9 is a multiple of 3",
+        "hi": "9 का हर गुणज 3 का गुणज है"
+       },
+       {
+        "en": "If a number is divisible by 27, it is divisible by 9",
+        "hi": "अगर संख्या 27 से भाज्य है, तो 9 से भाज्य है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That denies both parts.",
+        "hi": "यह दोनों हिस्से नकारता है।"
+       },
+       {
+        "en": "Right: swap the parts.",
+        "hi": "सही: हिस्से बदलो।"
+       },
+       {
+        "en": "That repeats the proposition.",
+        "hi": "यह कथन ही दोहराता है।"
+       },
+       {
+        "en": "That is a different proposition.",
+        "hi": "यह अलग कथन है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which number shows the converse is false?",
+       "hi": "कौन-सी संख्या दिखाती है कि विलोम गलत है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 is divisible by 9.",
+        "hi": "18, 9 से भाज्य है।"
+       },
+       {
+        "en": "27 is divisible by 9.",
+        "hi": "27, 9 से भाज्य है।"
+       },
+       {
+        "en": "Right: divisible by 3 but not by 9.",
+        "hi": "सही: 3 से भाज्य पर 9 से नहीं।"
+       },
+       {
+        "en": "10 is not divisible by 3, so it does not test it.",
+        "hi": "10, 3 से भाज्य नहीं, इसलिए परखता नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q046",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which is a counterexample to \"the square of every whole number is even\"?",
+     "hi": "\"हर पूर्ण संख्या का वर्ग सम है\" का प्रति-उदाहरण कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "16 is even, so it fits.",
+      "hi": "16 सम है, इसलिए फ़िट है।"
+     },
+     {
+      "en": "0 is even, so it fits.",
+      "hi": "0 सम है, इसलिए फ़िट है।"
+     },
+     {
+      "en": "4 is even, so it fits.",
+      "hi": "4 सम है, इसलिए फ़िट है।"
+     },
+     {
+      "en": "Right: 9 is odd.",
+      "hi": "सही: 9 विषम है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-a047",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "\"If x² = 25, then x = 5\" is false.",
+     "hi": "\"अगर x² = 25, तो x = 5\" गलत है।"
+    },
+    "reason": {
+     "en": "x = −5 also gives x² = 25.",
+     "hi": "x = −5 से भी x² = 25 आता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and −5 is the counterexample.",
+      "hi": "दोनों सही, और −5 ही प्रति-उदाहरण है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-c048",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A corridor has 50 closed lockers. Student k flips every locker whose number is a multiple of k, for k = 1 to 50.",
+     "hi": "एक गलियारे में 50 बंद लॉकर हैं। छात्र k हर उस लॉकर को पलटता है जिसका नंबर k का गुणज है, k = 1 से 50 तक।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many times is locker 36 flipped?",
+       "hi": "लॉकर 36 कितनी बार पलटता है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: once for each of its 9 factors.",
+        "hi": "सही: इसके 9 गुणनखंडों में से हर एक पर।"
+       },
+       {
+        "en": "That is √36.",
+        "hi": "यह √36 है।"
+       },
+       {
+        "en": "Only factors of 36 flip it.",
+        "hi": "सिर्फ़ 36 के गुणनखंड पलटते हैं।"
+       },
+       {
+        "en": "That forgets 6.",
+        "hi": "यह 6 भूल गया।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Is locker 36 open at the end?",
+       "hi": "क्या आख़िर में लॉकर 36 खुला है?"
+      },
+      "options": [
+       {
+        "en": "No, after an even number of flips",
+        "hi": "नहीं, सम बार पलटने के बाद"
+       },
+       {
+        "en": "Yes, after an odd number of flips",
+        "hi": "हाँ, विषम बार पलटने के बाद"
+       },
+       {
+        "en": "Only if student 36 opens it",
+        "hi": "सिर्फ़ अगर छात्र 36 उसे खोले"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 is odd.",
+        "hi": "9 विषम है।"
+       },
+       {
+        "en": "Right: 9 flips leave it open.",
+        "hi": "सही: 9 बार पलटने से खुला रहता है।"
+       },
+       {
+        "en": "All its flips count, not only the last.",
+        "hi": "सारे पलटाव गिनते हैं, सिर्फ़ आख़िरी नहीं।"
+       },
+       {
+        "en": "The factor count tells us.",
+        "hi": "गुणनखंडों की गिनती बताती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many lockers are open at the end?",
+       "hi": "आख़िर में कितने लॉकर खुले हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That stops at 25.",
+        "hi": "यह 25 पर रुक जाता है।"
+       },
+       {
+        "en": "That is half of 50.",
+        "hi": "यह 50 का आधा है।"
+       },
+       {
+        "en": "Right: 1, 4, 9, 16, 25, 36, 49.",
+        "hi": "सही: 1, 4, 9, 16, 25, 36, 49।"
+       },
+       {
+        "en": "That counts the primes up to 50.",
+        "hi": "यह 50 तक के अभाज्य गिनता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q049",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many factors does 64 have?",
+     "hi": "64 के कितने गुणनखंड हैं?"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That forgets 8.",
+      "hi": "यह 8 भूल गया।"
+     },
+     {
+      "en": "That counts 8 twice.",
+      "hi": "यह 8 को दो बार गिनता है।"
+     },
+     {
+      "en": "That misses two factors.",
+      "hi": "यह दो गुणनखंड छोड़ देता है।"
+     },
+     {
+      "en": "Right: 1, 2, 4, 8, 16, 32, 64.",
+      "hi": "सही: 1, 2, 4, 8, 16, 32, 64।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-s050",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Give a counterexample to \"the sum of two prime numbers is always even\", and explain it.",
+     "hi": "\"दो अभाज्य संख्याओं का योग हमेशा सम होता है\" का प्रति-उदाहरण दो और समझाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "2 and 3 are both prime, but 2 + 3 = 5 is odd. One case where the claim fails is enough to show it is false.",
+     "hi": "2 और 3 दोनों अभाज्य हैं, पर 2 + 3 = 5 विषम है। एक केस जहाँ दावा फ़ेल हो, उसे गलत दिखाने के लिए काफ़ी है।"
+    },
+    "rubric": [
+     {
+      "en": "A correct pair of primes with an odd sum, such as 2 + 3 = 5.",
+      "hi": "विषम योग वाली अभाज्यों की सही जोड़ी, जैसे 2 + 3 = 5।"
+     },
+     {
+      "en": "States that one counterexample disproves the claim.",
+      "hi": "लिखा कि एक प्रति-उदाहरण दावे को गलत करता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-c051",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A carpenter checks three wooden triangles by measuring only their sides.",
+     "hi": "एक बढ़ई तीन लकड़ी के त्रिभुजों को सिर्फ़ भुजाएँ नापकर जाँचता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Sides 9, 40 and 41: is it right-angled?",
+       "hi": "भुजाएँ 9, 40 और 41: क्या समकोण है?"
+      },
+      "options": [
+       {
+        "en": "Yes, 81 + 1600 = 1681 = 41²",
+        "hi": "हाँ, 81 + 1600 = 1681 = 41²"
+       },
+       {
+        "en": "No, 9 + 40 is not 41",
+        "hi": "नहीं, 9 + 40, 41 नहीं"
+       },
+       {
+        "en": "No, 41 is prime",
+        "hi": "नहीं, 41 अभाज्य है"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the converse applies.",
+        "hi": "सही: विलोम लागू होता है।"
+       },
+       {
+        "en": "Squares, not lengths.",
+        "hi": "वर्ग, लंबाइयाँ नहीं।"
+       },
+       {
+        "en": "Prime has nothing to do with it.",
+        "hi": "अभाज्य होने का इससे लेना-देना नहीं।"
+       },
+       {
+        "en": "The sides decide it.",
+        "hi": "भुजाएँ तय करती हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Sides 5, 6 and 8: what kind of angle is opposite 8?",
+       "hi": "भुजाएँ 5, 6 और 8: 8 के सामने कैसा कोण?"
+      },
+      "options": [
+       {
+        "en": "Right",
+        "hi": "समकोण"
+       },
+       {
+        "en": "Obtuse, since 61 is less than 64",
+        "hi": "अधिककोण, क्योंकि 61, 64 से कम है"
+       },
+       {
+        "en": "Acute",
+        "hi": "न्यून"
+       },
+       {
+        "en": "Straight",
+        "hi": "सीधा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "61 is not 64.",
+        "hi": "61, 64 नहीं।"
+       },
+       {
+        "en": "Right: 25 + 36 = 61.",
+        "hi": "सही: 25 + 36 = 61।"
+       },
+       {
+        "en": "That needs more than 64.",
+        "hi": "इसके लिए 64 से ज़्यादा चाहिए।"
+       },
+       {
+        "en": "A triangle angle is below 180°.",
+        "hi": "त्रिभुज का कोण 180° से कम होता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Sides 6, 8 and c, with a right angle between 6 and 8. What is c?",
+       "hi": "भुजाएँ 6, 8 और c, 6 और 8 के बीच समकोण। c कितना?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "√28",
+        "hi": "√28"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the sides.",
+        "hi": "यह भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "That multiplies them.",
+        "hi": "यह गुणा करता है।"
+       },
+       {
+        "en": "Right: √100.",
+        "hi": "सही: √100।"
+       },
+       {
+        "en": "That subtracts the squares.",
+        "hi": "यह वर्ग घटाता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q052",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the converse of \"If two angles are vertically opposite, they are equal\"?",
+     "hi": "\"अगर दो कोण शीर्षाभिमुख हैं, तो वे बराबर हैं\" का विलोम क्या है?"
+    },
+    "options": [
+     {
+      "en": "If two angles are not equal, they are not vertically opposite",
+      "hi": "अगर दो कोण बराबर नहीं, तो शीर्षाभिमुख नहीं"
+     },
+     {
+      "en": "Vertically opposite angles add to 180°",
+      "hi": "शीर्षाभिमुख कोणों का योग 180° है"
+     },
+     {
+      "en": "If two lines cross, they make angles",
+      "hi": "अगर दो रेखाएँ काटें, तो कोण बनते हैं"
+     },
+     {
+      "en": "If two angles are equal, they are vertically opposite",
+      "hi": "अगर दो कोण बराबर हैं, तो वे शीर्षाभिमुख हैं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That denies both parts.",
+      "hi": "यह दोनों हिस्से नकारता है।"
+     },
+     {
+      "en": "That is a different, false claim.",
+      "hi": "यह अलग, गलत दावा है।"
+     },
+     {
+      "en": "That is not the swap.",
+      "hi": "यह अदला-बदली नहीं।"
+     },
+     {
+      "en": "Right: swapped. It is false.",
+      "hi": "सही: बदला गया। यह गलत है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-a053",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "n² + n + 41 is prime for every whole number n.",
+     "hi": "हर पूर्ण संख्या n के लिए n² + n + 41 अभाज्य है।"
+    },
+    "reason": {
+     "en": "n² + n + 41 is prime for n = 0, 1, 2, …, 39.",
+     "hi": "n = 0, 1, 2, …, 39 के लिए n² + n + 41 अभाज्य है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false (n = 40 gives 1681 = 41²); the reason is true.",
+      "hi": "दावा गलत है (n = 40 पर 1681 = 41²); कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-s054",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Prove that if n is a perfect square, then n has an odd number of factors.",
+     "hi": "साबित करो कि अगर n पूर्ण वर्ग है, तो n के गुणनखंडों की गिनती विषम है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Factors of n pair up as d and n ÷ d. A pair has two different numbers unless d = n ÷ d, that is d = √n. When n is a perfect square, √n is a whole number and is the only factor paired with itself. So the count is (an even number) + 1, which is odd.",
+     "hi": "n के गुणनखंड d और n ÷ d की जोड़ियों में आते हैं। जोड़ी में दो अलग संख्याएँ होती हैं, सिवाय जब d = n ÷ d, यानी d = √n। जब n पूर्ण वर्ग है, √n पूर्ण संख्या है और अकेला गुणनखंड है जो ख़ुद से जोड़ी बनाता है। इसलिए गिनती (एक सम संख्या) + 1 है, जो विषम है।"
+    },
+    "rubric": [
+     {
+      "en": "Pairs factors as d and n ÷ d.",
+      "hi": "गुणनखंडों को d और n ÷ d की जोड़ियों में रखा।"
+     },
+     {
+      "en": "Only √n pairs with itself, so the count is even + 1, odd.",
+      "hi": "सिर्फ़ √n ख़ुद से जोड़ी बनाता है, इसलिए गिनती सम + 1, विषम।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-c055",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Consider: \"If a quadrilateral is a square, then its diagonals are equal.\"",
+     "hi": "देखो: \"अगर कोई चतुर्भुज वर्ग है, तो उसके विकर्ण बराबर हैं।\""
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Is it true?",
+       "hi": "क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "No",
+        "hi": "नहीं"
+       },
+       {
+        "en": "Only for big squares",
+        "hi": "सिर्फ़ बड़े वर्गों के लिए"
+       },
+       {
+        "en": "Only sometimes",
+        "hi": "सिर्फ़ कभी-कभी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the diagonals of a square are equal.",
+        "hi": "सही: वर्ग के विकर्ण बराबर होते हैं।"
+       },
+       {
+        "en": "Every square has equal diagonals.",
+        "hi": "हर वर्ग के विकर्ण बराबर होते हैं।"
+       },
+       {
+        "en": "Size does not matter.",
+        "hi": "माप से फ़र्क नहीं पड़ता।"
+       },
+       {
+        "en": "It holds for every square.",
+        "hi": "यह हर वर्ग के लिए सही है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is its converse?",
+       "hi": "इसका विलोम क्या है?"
+      },
+      "options": [
+       {
+        "en": "If it is not a square, its diagonals are unequal",
+        "hi": "अगर वर्ग नहीं, तो विकर्ण असमान"
+       },
+       {
+        "en": "If a quadrilateral has equal diagonals, it is a square",
+        "hi": "अगर चतुर्भुज के विकर्ण बराबर हैं, तो वह वर्ग है"
+       },
+       {
+        "en": "A square has four equal sides",
+        "hi": "वर्ग की चारों भुजाएँ बराबर हैं"
+       },
+       {
+        "en": "If the diagonals are equal, they bisect",
+        "hi": "अगर विकर्ण बराबर हैं, तो वे समद्विभाजित करते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That denies both parts.",
+        "hi": "यह दोनों हिस्से नकारता है।"
+       },
+       {
+        "en": "Right: swapped.",
+        "hi": "सही: बदला गया।"
+       },
+       {
+        "en": "That is another fact.",
+        "hi": "यह दूसरी बात है।"
+       },
+       {
+        "en": "That changes the conclusion.",
+        "hi": "यह निष्कर्ष बदल देता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which shape is a counterexample to the converse?",
+       "hi": "कौन-सी आकृति विलोम का प्रति-उदाहरण है?"
+      },
+      "options": [
+       {
+        "en": "A square of side 5 cm",
+        "hi": "5 cm भुजा का वर्ग"
+       },
+       {
+        "en": "A rhombus with angles 60° and 120°",
+        "hi": "60° और 120° कोणों वाला समचतुर्भुज"
+       },
+       {
+        "en": "A rectangle 4 cm by 6 cm",
+        "hi": "4 cm × 6 cm का आयत"
+       },
+       {
+        "en": "A kite",
+        "hi": "पतंग आकार"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A square fits the converse.",
+        "hi": "वर्ग विलोम में फ़िट है।"
+       },
+       {
+        "en": "Its diagonals are unequal.",
+        "hi": "इसके विकर्ण बराबर नहीं।"
+       },
+       {
+        "en": "Right: equal diagonals, not a square.",
+        "hi": "सही: बराबर विकर्ण, वर्ग नहीं।"
+       },
+       {
+        "en": "Its diagonals are usually unequal.",
+        "hi": "इसके विकर्ण आमतौर पर बराबर नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q056",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which proposition is true together with its converse?",
+     "hi": "कौन-सा कथन अपने विलोम के साथ सही है?"
+    },
+    "options": [
+     {
+      "en": "A number is a multiple of 6 ⇔ it is a multiple of 3",
+      "hi": "संख्या 6 की गुणज ⇔ 3 की गुणज"
+     },
+     {
+      "en": "A number ends in 0 ⇔ it is divisible by 5",
+      "hi": "संख्या 0 पर ख़त्म ⇔ 5 से भाज्य"
+     },
+     {
+      "en": "A shape is a square ⇔ its diagonals are equal",
+      "hi": "आकृति वर्ग ⇔ विकर्ण बराबर"
+     },
+     {
+      "en": "A triangle is equilateral ⇔ all its angles are 60°",
+      "hi": "त्रिभुज समबाहु है ⇔ उसके सारे कोण 60° हैं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "9 breaks the converse.",
+      "hi": "9 विलोम तोड़ता है।"
+     },
+     {
+      "en": "15 breaks the converse.",
+      "hi": "15 विलोम तोड़ता है।"
+     },
+     {
+      "en": "A rectangle breaks the converse.",
+      "hi": "आयत विलोम तोड़ता है।"
+     },
+     {
+      "en": "Right: both directions hold.",
+      "hi": "सही: दोनों दिशाएँ सही हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-s057",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Is the triangle with sides 7 cm, 24 cm and 25 cm right-angled? Give a reason.",
+     "hi": "क्या 7 cm, 24 cm और 25 cm भुजाओं वाला त्रिभुज समकोण है? कारण दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "7² + 24² = 49 + 576 = 625 = 25². By the converse of the Baudhāyana–Pythagoras theorem, the angle opposite the 25 cm side is a right angle.",
+     "hi": "7² + 24² = 49 + 576 = 625 = 25²। बौधायन–पाइथागोरस प्रमेय के विलोम से 25 cm भुजा के सामने का कोण समकोण है।"
+    },
+    "rubric": [
+     {
+      "en": "49 + 576 = 625 = 25².",
+      "hi": "49 + 576 = 625 = 25²।"
+     },
+     {
+      "en": "Names the converse; the right angle is opposite 25 cm.",
+      "hi": "विलोम का नाम लिया; समकोण 25 cm के सामने है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-c058",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Fermat guessed that every number of the form 2^(2ⁿ) + 1 is prime. For n = 0 to 4 these are 3, 5, 17, 257 and 65537, all prime.",
+     "hi": "फ़र्मा ने अंदाज़ा लगाया कि 2^(2ⁿ) + 1 रूप की हर संख्या अभाज्य है। n = 0 से 4 तक ये 3, 5, 17, 257 और 65537 हैं, सब अभाज्य।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the value for n = 2?",
+       "hi": "n = 2 पर क़ीमत क्या है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "257",
+        "hi": "257"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2⁴ + 1.",
+        "hi": "सही: 2⁴ + 1।"
+       },
+       {
+        "en": "That is n = 1.",
+        "hi": "यह n = 1 है।"
+       },
+       {
+        "en": "That is 2³ + 1.",
+        "hi": "यह 2³ + 1 है।"
+       },
+       {
+        "en": "That is n = 3.",
+        "hi": "यह n = 3 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Euler found 2³² + 1 = 641 × 6700417. What does this show?",
+       "hi": "ऑयलर ने पाया 2³² + 1 = 641 × 6700417। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "The claim is true up to n = 5",
+        "hi": "दावा n = 5 तक सही है"
+       },
+       {
+        "en": "Fermat's general claim is false",
+        "hi": "फ़र्मा का व्यापक दावा गलत है"
+       },
+       {
+        "en": "641 is not prime",
+        "hi": "641 अभाज्य नहीं"
+       },
+       {
+        "en": "Nothing, since it is only one case",
+        "hi": "कुछ नहीं, क्योंकि सिर्फ़ एक केस है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It fails at n = 5.",
+        "hi": "यह n = 5 पर फ़ेल होता है।"
+       },
+       {
+        "en": "Right: n = 5 is a counterexample.",
+        "hi": "सही: n = 5 प्रति-उदाहरण है।"
+       },
+       {
+        "en": "641 is prime.",
+        "hi": "641 अभाज्य है।"
+       },
+       {
+        "en": "One case is enough.",
+        "hi": "एक केस काफ़ी है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would have proved Fermat right?",
+       "hi": "क्या फ़र्मा को सही साबित करता?"
+      },
+      "options": [
+       {
+        "en": "Checking n = 0 to 100",
+        "hi": "n = 0 से 100 तक जाँचना"
+       },
+       {
+        "en": "Checking n = 5 again",
+        "hi": "n = 5 फिर से जाँचना"
+       },
+       {
+        "en": "A proof covering every n",
+        "hi": "हर n को ढकने वाला प्रमाण"
+       },
+       {
+        "en": "A computer guess",
+        "hi": "कंप्यूटर का अंदाज़ा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Examples never prove \"every\".",
+        "hi": "उदाहरण \"हर\" को कभी साबित नहीं करते।"
+       },
+       {
+        "en": "It still factors.",
+        "hi": "उसके फिर भी गुणनखंड बनते हैं।"
+       },
+       {
+        "en": "Right: only a proof covers all cases.",
+        "hi": "सही: सिर्फ़ प्रमाण सारे केस ढकता है।"
+       },
+       {
+        "en": "A guess is not a proof.",
+        "hi": "अंदाज़ा प्रमाण नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q059",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "How many examples does it take to prove a statement about all whole numbers?",
+     "hi": "सारी पूर्ण संख्याओं के बारे में किसी कथन को साबित करने में कितने उदाहरण लगते हैं?"
+    },
+    "options": [
+     {
+      "en": "100 examples",
+      "hi": "100 उदाहरण"
+     },
+     {
+      "en": "One example",
+      "hi": "एक उदाहरण"
+     },
+     {
+      "en": "A million examples",
+      "hi": "दस लाख उदाहरण"
+     },
+     {
+      "en": "No number of examples is enough; it needs a proof",
+      "hi": "कितने भी उदाहरण काफ़ी नहीं; प्रमाण चाहिए"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "n² + n + 41 shows even 40 can mislead.",
+      "hi": "n² + n + 41 दिखाता है कि 40 भी धोखा दे सकते हैं।"
+     },
+     {
+      "en": "One example can only disprove, if it fails.",
+      "hi": "एक उदाहरण सिर्फ़ गलत दिखा सकता है, अगर वह फ़ेल हो।"
+     },
+     {
+      "en": "Still not every case.",
+      "hi": "फिर भी हर केस नहीं।"
+     },
+     {
+      "en": "Right: examples can only disprove.",
+      "hi": "सही: उदाहरण सिर्फ़ गलत दिखा सकते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q060",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which number has an odd number of factors?",
+     "hi": "किस संख्या के गुणनखंड विषम गिनती में हैं?"
+    },
+    "options": [
+     {
+      "en": "81",
+      "hi": "81"
+     },
+     {
+      "en": "80",
+      "hi": "80"
+     },
+     {
+      "en": "72",
+      "hi": "72"
+     },
+     {
+      "en": "90",
+      "hi": "90"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 81 = 9 × 9.",
+      "hi": "सही: 81 = 9 × 9।"
+     },
+     {
+      "en": "Not a square.",
+      "hi": "वर्ग नहीं।"
+     },
+     {
+      "en": "Not a square.",
+      "hi": "वर्ग नहीं।"
+     },
+     {
+      "en": "Not a square.",
+      "hi": "वर्ग नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-a061",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "The converse of the Baudhāyana–Pythagoras theorem is true.",
+     "hi": "बौधायन–पाइथागोरस प्रमेय का विलोम सही है।"
+    },
+    "reason": {
+     "en": "If a² + b² = c², a right triangle with legs a and b has hypotenuse c, so the two triangles are congruent by SSS.",
+     "hi": "अगर a² + b² = c², तो a और b भुजाओं वाले समकोण त्रिभुज का कर्ण c है, इसलिए दोनों त्रिभुज SSS से सर्वांगसम हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and the reason is the proof.",
+      "hi": "दोनों सही, और कारण ही प्रमाण है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-q062",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Arjun made this table of numbers and how many factors each has: 16 has 5, 18 has 6, 20 has 6, 24 has 7. Which entry must be wrong, even without counting?",
+     "hi": "अर्जुन ने संख्याओं और उनके गुणनखंडों की गिनती की यह टेबल बनाई: 16 के 5, 18 के 6, 20 के 6, 24 के 7। गिने बिना भी कौन-सी पंक्ति ज़रूर गलत है?"
+    },
+    "options": [
+     {
+      "en": "16 has 5",
+      "hi": "16 के 5"
+     },
+     {
+      "en": "24 has 7",
+      "hi": "24 के 7"
+     },
+     {
+      "en": "18 has 6",
+      "hi": "18 के 6"
+     },
+     {
+      "en": "20 has 6",
+      "hi": "20 के 6"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "16 is a square and 5 is odd, as it should be.",
+      "hi": "16 वर्ग है और 5 विषम, जैसा होना चाहिए।"
+     },
+     {
+      "en": "Right: 24 is not a square, so its count must be even; it has 8.",
+      "hi": "सही: 24 वर्ग नहीं, इसलिए गिनती सम होनी चाहिए; उसके 8 हैं।"
+     },
+     {
+      "en": "18 is not a square and 6 is even.",
+      "hi": "18 वर्ग नहीं और 6 सम है।"
+     },
+     {
+      "en": "20 is not a square and 6 is even.",
+      "hi": "20 वर्ग नहीं और 6 सम है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "c09-mat-emh2-ch09-s063",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Write the converse of \"If a number is divisible by 10, it is divisible by 5\". Is the converse true?",
+     "hi": "\"अगर कोई संख्या 10 से भाज्य है, तो वह 5 से भाज्य है\" का विलोम लिखो। क्या विलोम सही है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Converse: \"If a number is divisible by 5, it is divisible by 10.\" It is false: 15 is divisible by 5 but not by 10.",
+     "hi": "विलोम: \"अगर कोई संख्या 5 से भाज्य है, तो वह 10 से भाज्य है।\" यह गलत है: 15, 5 से भाज्य है पर 10 से नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Correct converse with the parts swapped.",
+      "hi": "हिस्से बदलकर सही विलोम।"
+     },
+     {
+      "en": "False, with a counterexample such as 15.",
+      "hi": "गलत, 15 जैसे प्रति-उदाहरण के साथ।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch09-l064",
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Prove that a whole number n has an odd number of factors if and only if n is a perfect square. Then find how many of the numbers 1 to 100 have an odd number of factors.",
+     "hi": "साबित करो कि किसी पूर्ण संख्या n के गुणनखंड विषम गिनती में तभी और सिर्फ़ तभी होते हैं जब n पूर्ण वर्ग हो। फिर बताओ कि 1 से 100 तक की कितनी संख्याओं के गुणनखंड विषम गिनती में हैं।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Pair each factor d with n ÷ d. If: when n is a perfect square, every factor except √n has a different partner, and √n pairs with itself, so the count is even + 1, odd. Only if: if the count is odd, the factors cannot all be in pairs of two different numbers, so some d has d = n ÷ d, giving n = d × d, a perfect square. Hence the result holds both ways. The perfect squares from 1 to 100 are 1², 2², …, 10², so 10 numbers have an odd number of factors.",
+     "hi": "हर गुणनखंड d को n ÷ d से जोड़ो। अगर: जब n पूर्ण वर्ग है, √n के अलावा हर गुणनखंड का अलग साथी है, और √n ख़ुद से जोड़ी बनाता है, इसलिए गिनती सम + 1, विषम। सिर्फ़ तभी: अगर गिनती विषम है, तो सारे गुणनखंड दो अलग संख्याओं की जोड़ियों में नहीं हो सकते, इसलिए किसी d के लिए d = n ÷ d, जिससे n = d × d, पूर्ण वर्ग। इसलिए नतीजा दोनों तरफ़ सही है। 1 से 100 तक के पूर्ण वर्ग 1², 2², …, 10² हैं, इसलिए 10 संख्याओं के गुणनखंड विषम गिनती में हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Pairs each factor d with n ÷ d.",
+      "hi": "हर गुणनखंड d को n ÷ d से जोड़ा।"
+     },
+     {
+      "en": "If part: a square has √n alone, so the count is odd.",
+      "hi": "अगर वाला हिस्सा: वर्ग में √n अकेला है, इसलिए गिनती विषम।"
+     },
+     {
+      "en": "Only-if part: an odd count forces some d = n ÷ d.",
+      "hi": "सिर्फ़-तभी वाला हिस्सा: विषम गिनती से किसी d = n ÷ d होना ज़रूरी।"
+     },
+     {
+      "en": "Concludes with ⇔, both directions proved.",
+      "hi": "दोनों दिशाएँ साबित करके ⇔ से निष्कर्ष।"
+     },
+     {
+      "en": "Counts the squares 1² to 10²: 10 numbers.",
+      "hi": "वर्ग 1² से 10² गिने: 10 संख्याएँ।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh201"
+ }
+}
