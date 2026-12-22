@@ -32,8 +32,10 @@
   {
    "n": "15.4",
    "title": "Synonyms and antonyms (tiny/huge, quiet/noisy)",
-   "labs": [],
-   "why_no_lab": "Unscrambling letters and finding opposites is best done in the notebook"
+   "labs": [
+    "c06-english-fepr1-ch15-sameopp"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "15.5",
@@ -681,6 +683,204 @@
      "say": {
       "en": "Write two sentences about your kitchen: one with many and one with much.",
       "hi": "अपनी रसोई के बारे में दो वाक्य लिखो: एक many के साथ और एक much के साथ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch15-sameopp",
+   "topic": "15.4",
+   "template": "sort",
+   "title": {
+    "en": "Same or opposite?",
+    "hi": "एक जैसा या उलटा?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "syn",
+      "label": {
+       "en": "Same meaning (synonyms)",
+       "hi": "एक जैसा अर्थ (समानार्थी)"
+      }
+     },
+     {
+      "id": "ant",
+      "label": {
+       "en": "Opposite meaning (antonyms)",
+       "hi": "उलटा अर्थ (विलोम)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "tiny / small",
+       "hi": "tiny / small"
+      },
+      "bin": "syn",
+      "why": {
+       "en": "Both mean little.",
+       "hi": "दोनों का अर्थ छोटा है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "quiet / noisy",
+       "hi": "quiet / noisy"
+      },
+      "bin": "ant",
+      "why": {
+       "en": "One has no sound and the other has a lot.",
+       "hi": "एक में आवाज़ नहीं, दूसरे में बहुत आवाज़।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "tiny / huge",
+       "hi": "tiny / huge"
+      },
+      "bin": "ant",
+      "why": {
+       "en": "Very small against very big.",
+       "hi": "बहुत छोटा और बहुत बड़ा।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "quiet / silent",
+       "hi": "quiet / silent"
+      },
+      "bin": "syn",
+      "why": {
+       "en": "Both mean without sound.",
+       "hi": "दोनों का अर्थ बिना आवाज़ है।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "happy / glad",
+       "hi": "happy / glad"
+      },
+      "bin": "syn",
+      "why": {
+       "en": "Both mean feeling good.",
+       "hi": "दोनों का अर्थ ख़ुश होना है।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "strong / weak",
+       "hi": "strong / weak"
+      },
+      "bin": "ant",
+      "why": {
+       "en": "One has power and the other does not.",
+       "hi": "एक में ताक़त है, दूसरे में नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the first card, then tap the group it belongs to.",
+      "hi": "पहला कार्ड छुओ, फिर उसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Are quiet and noisy the same or opposite?",
+      "hi": "quiet और noisy एक जैसे हैं या उलटे?"
+     },
+     "options": [
+      {
+       "id": "opp",
+       "en": "Opposite",
+       "hi": "उलटे"
+      },
+      {
+       "id": "same",
+       "en": "Same",
+       "hi": "एक जैसे"
+      }
+     ],
+     "answer": "opp"
+    },
+    {
+     "kind": "do",
+     "target": "card:b",
+     "expect": "correct:b",
+     "say": {
+      "en": "Place the card quiet / noisy.",
+      "hi": "कार्ड quiet / noisy रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A synonym walks beside a word and an antonym walks against it. Test a synonym by putting it in the same sentence; test an antonym by putting it in a sentence that says the opposite.",
+      "hi": "समानार्थी शब्द साथ चलता है और विलोम शब्द उलटा। समानार्थी को उसी वाक्य में रखकर जाँचो; विलोम को ऐसे वाक्य में रखकर जाँचो जो उलटी बात कहे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the antonym of huge?",
+        "hi": "huge का विलोम कौन-सा है?"
+       },
+       "options": [
+        "tiny",
+        "big",
+        "large"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Tiny means very small, the opposite of huge.",
+        "hi": "tiny का अर्थ बहुत छोटा है, जो huge का उलटा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Big means nearly the same as huge.",
+         "hi": "big का अर्थ लगभग huge जैसा ही है।"
+        },
+        {
+         "en": "Large is a synonym of huge.",
+         "hi": "large, huge का समानार्थी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one synonym and one antonym for the word bright, and use each in a sentence.",
+      "hi": "bright शब्द का एक समानार्थी और एक विलोम खोजो, और हर एक से वाक्य बनाओ।"
      }
     }
    ]

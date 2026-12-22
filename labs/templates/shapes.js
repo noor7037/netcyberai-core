@@ -186,6 +186,17 @@
 .sh-steps li.later { display: none; }
 .sh-cells rect { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sh-pulse { animation: none; } .sh-btn, .sh-opt, .sh-h .sh-ring { transition: none; } }
+/* Phone. The engine forces this column to height:100% of #stage and lets #stage scroll, so every child here is a flex
+   item that can shrink. The drawing was the item that absorbed the whole shortfall: .sh-stage has overflow:hidden and
+   no basis, so at 370x700 the SVG box came out 348x0 while the drawing inside it painted at its own 254px height over
+   the read strip, the controls strip and the answer card - which is why elementFromPoint at a handle's centre returned
+   .sh-ctl / .sh-ans / .sh-btn / .sh-opt. Give the drawing and the three strips their own basis and let the column
+   scroll: the drawing stays the size its viewBox asks for and nothing is painted over anything. (18 Dec 2026) */
+@media (max-width: 760px) {
+  .sh { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sh-stage { flex: 0 0 auto; }
+  .sh-read, .sh-ctl, .sh-ans { flex: 0 0 auto; }
+}
 `;
 
   // ---------------------------------------------------------------- tool icons
@@ -475,10 +486,40 @@
       if (M.slider) M.slider(name, +el.value);
       paint();
     }
+    // ONE GESTURE, ONE EVENT. A press on a range input writes back the value that lies under the point, and when that
+    // is the value it already had nothing changes and no 'change' event fires: the radius slider is 1.5 to 4.5 in steps
+    // of 0.5 and sits at 3.0, the exact middle, so a tap at the centre of the control at 370x421 wrote 3.0 back over
+    // 3.0, M.sliderEnd never ran and "drag the radius slider" read dead while the child was pressing it. The value not
+    // moving does not make the press a non-event. So the gesture itself ends the slider: pointerdown opens it, pointerup
+    // or pointercancel closes it, and the first of pointerup and change emits. Whichever arrives second is swallowed for
+    // that one gesture, because a second emit is worse than a missing one - it advances a walk two steps. (18 Dec 2026)
+    let sliderGesture = null, sliderSpent = null;
+    function endSliderGesture() {
+      const g = sliderGesture;
+      sliderGesture = null;
+      if (!g || g.done) return;
+      g.done = true;
+      const el = root.querySelector(`[data-key="slider:${g.name}"]`);
+      if (!el) return;
+      // The change this gesture may still produce carries the value it ends on, so that exact pair is the thing to
+      // swallow - not a window of time, which would also swallow a key press that happens to follow quickly.
+      sliderSpent = { name: g.name, value: el.value };
+      if (!M.sliderEnd || !api.allowed(el.dataset.key)) return;
+      M.sliderEnd(g.name, +el.value);
+      paint();
+    }
+    function onSliderDown(e) {
+      const el = e.target;
+      if (!el.matches || !el.matches('input[type=range]')) return;
+      sliderGesture = { name: el.dataset.key.slice(7), done: false };
+      sliderSpent = null;
+    }
     function onChange(e) {
       const el = e.target;
       if (!el.matches || !el.matches('input[type=range]')) return;
       const name = el.dataset.key.slice(7);
+      if (sliderGesture && sliderGesture.name === name) { endSliderGesture(); return; }
+      if (sliderSpent && sliderSpent.name === name && sliderSpent.value === el.value) { sliderSpent = null; return; }
       if (M.sliderEnd && api.allowed(el.dataset.key)) M.sliderEnd(name, +el.value);
       paint();
     }
@@ -490,6 +531,9 @@
     root.addEventListener('keydown', onKey);
     root.addEventListener('input', onInput);
     root.addEventListener('change', onChange);
+    root.addEventListener('pointerdown', onSliderDown, true);
+    window.addEventListener('pointerup', endSliderGesture);
+    window.addEventListener('pointercancel', endSliderGesture);
     root.querySelectorAll('input[type=range]').forEach((i) => { prevVal[i.dataset.key.slice(7)] = i.value; });
     layout();
     ctx.ctl();
@@ -508,6 +552,7 @@
         if (ro) ro.disconnect();
         svg.removeEventListener('pointerdown', onDown); svg.removeEventListener('pointermove', onMove); svg.removeEventListener('pointerup', onUp); svg.removeEventListener('pointercancel', onUp);
         root.removeEventListener('click', onClick); root.removeEventListener('keydown', onKey); root.removeEventListener('input', onInput); root.removeEventListener('change', onChange);
+        root.removeEventListener('pointerdown', onSliderDown, true); window.removeEventListener('pointerup', endSliderGesture); window.removeEventListener('pointercancel', endSliderGesture);
       },
     };
   }
@@ -991,7 +1036,7 @@
   const QPROP = {
     diagBisect: T('The diagonals cut each other in half', 'विकर्ण एक-दूसरे को समद्विभाजित करते हैं'), diagEqual: T('The diagonals are equal', 'विकर्ण बराबर होते हैं'),
     diagPerp: T('The diagonals meet at 90°', 'विकर्ण 90° पर मिलते हैं'), allSides: T('All four sides are equal', 'चारों भुजाएँ बराबर होती हैं'),
-    all90: T('All four angles are 90°', 'चारों कोण 90° के होते हैं'), onePair: T('Only one pair of sides is parallel', 'भुजाओं का केवल एक युग्म समांतर होता है'),
+    all90: T('All four angles are 90°', 'चारों कोण 90° के होते हैं'), onePair: T('Only one pair of sides is parallel', 'भुजाओं का सिर्फ़ एक युग्म समांतर होता है'),
     noRight: T('No angle is 90°', 'कोई कोण 90° का नहीं होता'), somePar: T('At least one pair of opposite sides is parallel', 'आमने-सामने की भुजाओं का कम से कम एक युग्म समांतर होता है'),
     oppPar: T('Both pairs of opposite sides are parallel', 'आमने-सामने की भुजाओं के दोनों युग्म समांतर होते हैं'),
   };
@@ -1085,6 +1130,9 @@
         const I = quadInfo(Q);
         ctx.record(T(`Moved ${nm}: it is a ${QNAME[I.kind].en.toLowerCase()}`, `${nm} खिसकाया: यह ${QNAME[I.kind].hi} है`));
         if (prot) ctx.emit('measured:360');
+        // With only the ruler on, a corner drag measured the perimeter on screen and emitted nothing, so a step
+        // expecting measured:* could never fire. Declaring an event is not emitting it (maths labs, 18 Dec 2026).
+        else if (ruler) ctx.emit('measured:' + f1(I.sd.reduce((a, b) => a + b, 0)));
         if (diag) ctx.emit('drawn');
       },
       click(key) {
@@ -1514,7 +1562,7 @@
           }
           tool = x; ctx.ctl();
           const need = B.steps[si].tool;
-          if (x === 'protractor' && !usesProt) ctx.toast(T('In this construction only the ruler and the compass are allowed. Use the protractor at the end to check.', 'इस रचना में केवल रूलर और परकार की अनुमति है। अंत में जाँचने के लिए चाँदा लगाना।'));
+          if (x === 'protractor' && !usesProt) ctx.toast(T('In this construction only the ruler and the compass are allowed. Use the protractor at the end to check.', 'इस रचना में सिर्फ़ रूलर और परकार की अनुमति है। अंत में जाँचने के लिए चाँदा लगाना।'));
           else if (x !== need) ctx.toast(T(`This step needs the ${TOOLW[need].en.toLowerCase()}.`, `इस चरण में ${TOOLW[need].hi} चाहिए।`));
           return;
         }
@@ -1824,7 +1872,7 @@
     const shade = (e) => [h / Math.tan(rad(e)), H / Math.tan(rad(e))];
     const sides = (P) => [dist(P.A, P.B), dist(P.B, P.C), dist(P.C, P.A)];
     function ask() {
-      if (task === 'aa') ctx.ask({ q: T('Are △ABC and △PQR similar?', 'क्या △ABC और △PQR समरूप हैं?'), opts: [T('Yes: two angles are equal (AA)', 'हाँ: दो कोण बराबर हैं (AA)'), T('No: they are not the same size', 'नहीं: वे एक ही माप के नहीं हैं'), T('Only if all the sides are equal', 'केवल तब जब सभी भुजाएँ बराबर हों')], ans: 0, seed: 'aa',
+      if (task === 'aa') ctx.ask({ q: T('Are △ABC and △PQR similar?', 'क्या △ABC और △PQR समरूप हैं?'), opts: [T('Yes: two angles are equal (AA)', 'हाँ: दो कोण बराबर हैं (AA)'), T('No: they are not the same size', 'नहीं: वे एक ही माप के नहीं हैं'), T('Only if all the sides are equal', 'सिर्फ़ तब, जब सभी भुजाएँ बराबर हों')], ans: 0, seed: 'aa',
         why: T('If two angles match, the third matches too (they add up to 180°), and every side is multiplied by the same number, 1.6.', 'यदि दो कोण मिलते हैं, तो तीसरा भी मिलता है (योग 180° है), और हर भुजा एक ही संख्या 1.6 से गुणा होती है।'), onRight: () => { ctx.emit('similar'); } });
       if (task === 'shadow') {
         const [s, S] = shade(sun), cand = [H, r1(S), H + 3, Math.max(1, H - 4), r1(H * 1.5)], vals = cand.filter((v, i) => cand.findIndex((w) => Math.abs(w - v) < 0.05) === i).slice(0, 4), opts = vals.map(fn);
@@ -2157,7 +2205,7 @@
           const { s: sd, ok, right } = conv();
           if (!ok) return `<p>${tt(T('These three lengths cannot make a triangle: the two shorter sides are not longer than the longest together.', 'इन तीन लंबाइयों से त्रिभुज नहीं बनता: दो छोटी भुजाएँ मिलकर सबसे लंबी से बड़ी नहीं हैं।'))}</p>`;
           const L1 = sd[0] * sd[0] + sd[1] * sd[1], L2 = sd[2] * sd[2];
-          return `<p class="sh-eq">${fn(sd[0])}² + ${fn(sd[1])}² = ${fn(L1)} ${L1 === L2 ? '=' : L1 > L2 ? '>' : '<'} ${fn(L2)} = ${fn(sd[2])}²</p><p>${tt(right ? T('Equal, so the angle opposite the longest side is exactly 90°: a right triangle!', 'बराबर, इसलिए सबसे लंबी भुजा के सामने का कोण ठीक 90° है: समकोण त्रिभुज!') : L1 > L2 ? T('Bigger: the largest angle is less than 90° (acute).', 'बड़ा: सबसे बड़ा कोण 90° से कम है (न्यून)।') : T('Smaller: the largest angle is more than 90° (obtuse).', 'छोटा: सबसे बड़ा कोण 90° से अधिक है (अधिक कोण)।'))}</p>`;
+          return `<p class="sh-eq">${fn(sd[0])}² + ${fn(sd[1])}² = ${fn(L1)} ${L1 === L2 ? '=' : L1 > L2 ? '>' : '<'} ${fn(L2)} = ${fn(sd[2])}²</p><p>${tt(right ? T('Equal, so the angle opposite the longest side is exactly 90°: a right triangle!', 'बराबर, इसलिए सबसे लंबी भुजा के सामने का कोण ठीक 90° है: समकोण त्रिभुज!') : L1 > L2 ? T('Bigger: the largest angle is less than 90° (acute).', 'बड़ा: सबसे बड़ा कोण 90° से कम है (न्यून)।') : T('Smaller: the largest angle is more than 90° (obtuse).', 'छोटा: सबसे बड़ा कोण 90° से ज़्यादा है (अधिक कोण)।'))}</p>`;
         }
         if (task === 'find-side') return ruler ? ctx.chip(`c = ${f1(hyp())} ${tt(W.cm)}`, 'ok') + `<p class="sh-eq">${fn(a)}² + ${fn(b)}² = ${fn(a * a + b * b)} = ${f1(hyp())}²</p>` : `<p>${tt(T('Work it out, then tap the ruler to measure c.', 'हल करो, फिर c मापने के लिए रूलर पर टैप करो।'))}</p>`;
         const c = hyp();

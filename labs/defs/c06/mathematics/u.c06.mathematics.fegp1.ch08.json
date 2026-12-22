@@ -73,9 +73,10 @@
      "target": "slider:radius",
      "expect": "drawn",
      "say": {
-      "en": "Move the radius slider. A compass opened wider draws a bigger circle.",
-      "hi": "त्रिज्या का स्लाइडर खिसकाओ। परकार को ज़्यादा खोलने से बड़ा वृत्त बनता है।"
-     }
+      "en": "Drag the radius slider. A compass opened wider draws a bigger circle.",
+      "hi": "त्रिज्या का स्लाइडर खींचो। ज़्यादा खुला परकार बड़ा वृत्त बनाता है।"
+     },
+     "drag": true
     },
     {
      "kind": "predict",
@@ -85,11 +86,6 @@
      },
      "options": [
       {
-       "id": "centre",
-       "en": "The centre",
-       "hi": "केंद्र"
-      },
-      {
        "id": "radius",
        "en": "The radius",
        "hi": "त्रिज्या"
@@ -98,18 +94,14 @@
        "id": "edge",
        "en": "The edge",
        "hi": "किनारा"
+      },
+      {
+       "id": "centre",
+       "en": "The centre",
+       "hi": "केंद्र"
       }
      ],
      "answer": "centre"
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Look at the part shown in pink and choose its name.",
-      "hi": "गुलाबी रंग में दिखाया भाग देखो और उसका नाम चुनो।"
-     }
     },
     {
      "kind": "explain",
@@ -128,25 +120,24 @@
        },
        "options": [
         {
-         "en": "6 cm",
-         "hi": "6 सेमी"
-        },
-        {
          "en": "3 cm",
          "hi": "3 सेमी"
         },
         {
          "en": "1.5 cm",
          "hi": "1.5 सेमी"
+        },
+        {
+         "en": "6 cm",
+         "hi": "6 सेमी"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The opening is the radius; the diameter is 2 × 3 = 6 cm.",
         "hi": "खुलाव त्रिज्या है; व्यास 2 × 3 = 6 सेमी है।"
        },
        "wrong": [
-        "",
         {
          "en": "3 cm is the radius, from the centre to the circle.",
          "hi": "3 सेमी त्रिज्या है, केंद्र से वृत्त तक।"
@@ -154,7 +145,8 @@
         {
          "en": "1.5 cm is half the radius, not twice it.",
          "hi": "1.5 सेमी त्रिज्या का आधा है, दोगुना नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -209,14 +201,14 @@
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, it stays a square",
-       "hi": "हाँ, वह वर्ग ही रहेगा"
-      },
-      {
        "id": "no",
        "en": "No, it becomes another shape",
        "hi": "नहीं, वह कोई और आकृति बन जाएगी"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, it stays a square",
+       "hi": "हाँ, वह वर्ग ही रहेगा"
       }
      ],
      "answer": "yes"
@@ -234,7 +226,7 @@
      "kind": "explain",
      "say": {
       "en": "A square has all four sides equal and all four corners 90°. A rectangle has all corners 90° and only opposite sides equal. So every square is a special rectangle, but not every rectangle is a square.",
-      "hi": "वर्ग की चारों भुजाएँ बराबर और चारों कोने 90° के होते हैं। आयत के सारे कोने 90° के होते हैं, पर केवल सम्मुख भुजाएँ बराबर। इसलिए हर वर्ग एक ख़ास आयत है, पर हर आयत वर्ग नहीं।"
+      "hi": "वर्ग की चारों भुजाएँ बराबर और चारों कोने 90° के होते हैं। आयत के सारे कोने 90° के होते हैं, पर सिर्फ़ सम्मुख भुजाएँ बराबर। इसलिए हर वर्ग एक ख़ास आयत है, पर हर आयत वर्ग नहीं।"
      }
     },
     {
@@ -268,7 +260,7 @@
         "",
         {
          "en": "Equal sides alone give a rhombus, which can lean over.",
-         "hi": "केवल बराबर भुजाओं से समचतुर्भुज बनता है, जो झुका हो सकता है।"
+         "hi": "सिर्फ़ बराबर भुजाओं से समचतुर्भुज बनता है, जो झुका हो सकता है।"
         },
         {
          "en": "Every quadrilateral has 4 sides; that does not make it a square.",
@@ -324,6 +316,11 @@
      },
      "options": [
       {
+       "id": "0",
+       "en": "None",
+       "hi": "एक भी नहीं"
+      },
+      {
        "id": "3",
        "en": "3 more",
        "hi": "3 और"
@@ -332,11 +329,6 @@
        "id": "1",
        "en": "1 more",
        "hi": "1 और"
-      },
-      {
-       "id": "0",
-       "en": "None",
-       "hi": "एक भी नहीं"
       }
      ],
      "answer": "3"
@@ -344,10 +336,10 @@
     {
      "kind": "do",
      "target": "drag:B",
-     "expect": "constructed",
+     "expect": "measured:*",
      "say": {
-      "en": "Drag point B until the angle at O is exactly 90°.",
-      "hi": "बिंदु B को तब तक खिसकाओ जब तक O पर कोण ठीक 90° न हो।"
+      "en": "With the protractor on, drag point B. The angle at O changes, and the reading changes with it.",
+      "hi": "चाँदा चालू रखते हुए बिंदु B खींचो। O पर बना कोण बदलता है, और उसके साथ माप भी बदलता है।"
      }
     },
     {
@@ -367,32 +359,32 @@
        },
        "options": [
         {
+         "en": "A square",
+         "hi": "वर्ग"
+        },
+        {
          "en": "A shape that is not a rectangle",
          "hi": "ऐसी आकृति जो आयत नहीं है"
         },
         {
          "en": "A smaller rectangle",
          "hi": "छोटा आयत"
-        },
-        {
-         "en": "A square",
-         "hi": "वर्ग"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "A rectangle must have 90° corners; any other angle gives a slanted shape.",
         "hi": "आयत के कोने 90° के होने ही चाहिए; किसी और कोण से तिरछी आकृति बनती है।"
        },
        "wrong": [
+        {
+         "en": "A square needs 90° corners too.",
+         "hi": "वर्ग के लिए भी 90° के कोने चाहिए।"
+        },
         "",
         {
          "en": "Size does not depend on the angle; the shape will lean.",
          "hi": "आकार कोण पर निर्भर नहीं; आकृति झुक जाएगी।"
-        },
-        {
-         "en": "A square needs 90° corners too.",
-         "hi": "वर्ग के लिए भी 90° के कोने चाहिए।"
         }
        ]
       }
@@ -439,11 +431,6 @@
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, always",
-       "hi": "हाँ, हमेशा"
-      },
-      {
        "id": "no",
        "en": "No, never",
        "hi": "नहीं, कभी नहीं"
@@ -451,7 +438,12 @@
       {
        "id": "some",
        "en": "Only for some rectangles",
-       "hi": "केवल कुछ आयतों में"
+       "hi": "सिर्फ़ कुछ आयतों में"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, always",
+       "hi": "हाँ, हमेशा"
       }
      ],
      "answer": "yes"
@@ -466,19 +458,10 @@
      }
     },
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose the fact that is true for every rectangle.",
-      "hi": "वह बात चुनो जो हर आयत के लिए सही है।"
-     }
-    },
-    {
      "kind": "explain",
      "say": {
       "en": "However you change it, a rectangle’s diagonals stay equal and cut each other in half. They meet at 90° only when the rectangle is a square.",
-      "hi": "तुम आयत को कैसे भी बदलो, उसके विकर्ण बराबर रहते हैं और एक-दूसरे को आधा-आधा काटते हैं। वे 90° पर केवल तब मिलते हैं जब आयत वर्ग हो।"
+      "hi": "तुम आयत को कैसे भी बदलो, उसके विकर्ण बराबर रहते हैं और एक-दूसरे को आधा-आधा काटते हैं। वे 90° पर सिर्फ़ तब मिलते हैं जब आयत वर्ग हो।"
      }
     },
     {
@@ -491,25 +474,24 @@
        },
        "options": [
         {
-         "en": "5 cm",
-         "hi": "5 सेमी"
-        },
-        {
          "en": "10 cm",
          "hi": "10 सेमी"
         },
         {
          "en": "It depends on the corner",
          "hi": "यह कोने पर निर्भर है"
+        },
+        {
+         "en": "5 cm",
+         "hi": "5 सेमी"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The diagonals are equal and cut each other in half, so O is 5 cm from all four corners.",
         "hi": "विकर्ण बराबर हैं और एक-दूसरे को आधा काटते हैं, इसलिए O चारों कोनों से 5 सेमी दूर है।"
        },
        "wrong": [
-        "",
         {
          "en": "10 cm is the whole diagonal; O is in its middle.",
          "hi": "10 सेमी पूरा विकर्ण है; O उसके बीच में है।"
@@ -517,7 +499,8 @@
         {
          "en": "Both diagonals are 10 cm and halved, so all four distances are equal.",
          "hi": "दोनों विकर्ण 10 सेमी के हैं और आधे-आधे बँटते हैं, इसलिए चारों दूरियाँ बराबर हैं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -611,7 +594,7 @@
         },
         {
          "en": "Only at the middle of BC",
-         "hi": "केवल BC के बीच में"
+         "hi": "सिर्फ़ BC के बीच में"
         },
         {
          "en": "On the line BC, near B",

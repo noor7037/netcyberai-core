@@ -302,13 +302,13 @@
   const noteKey = (...es) => es.map((e) => e.k).sort().join('+');
   const R = (obs, note, more) => Object.assign({ obs, note }, more || {});
   // Words a few rules share.
-  const TEACHER = T2(' Only a teacher handles this in a school lab.', ' स्कूल लैब में इसे केवल शिक्षक करते हैं।');
-  const DANGER = (c) => (c === 'Pb' ? T2(' Lead compounds are poisonous; only a teacher does this.', ' लेड के यौगिक ज़हरीले होते हैं; यह केवल शिक्षक करते हैं।') : c === 'Ba' ? T2(' Barium compounds are poisonous; only a teacher does this.', ' बेरियम के यौगिक ज़हरीले होते हैं; यह केवल शिक्षक करते हैं।') : null);
+  const TEACHER = T2(' Only a teacher handles this in a school lab.', ' स्कूल लैब में इसे सिर्फ़ शिक्षक करते हैं।');
+  const DANGER = (c) => (c === 'Pb' ? T2(' Lead compounds are poisonous; only a teacher does this.', ' लेड के यौगिक ज़हरीले होते हैं; यह सिर्फ़ शिक्षक करते हैं।') : c === 'Ba' ? T2(' Barium compounds are poisonous; only a teacher does this.', ' बेरियम के यौगिक ज़हरीले होते हैं; यह सिर्फ़ शिक्षक करते हैं।') : null);
   const join = (a, b) => (b ? { en: a.en + b.en, hi: a.hi + b.hi } : a);
   // Texts kept from the reviewed first version (same reactions, same words).
   const OVERRIDE = {
     'hcl+zinc': { eq: 'Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)^', note: T2('Bubbles of hydrogen gas form on the zinc, and the beaker gets warm.', 'जस्ते पर हाइड्रोजन गैस के बुलबुले बनते हैं और बीकर गर्म हो जाता है।') },
-    'ki+pbno3': { eq: 'Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s)v + 2KNO3(aq)', note: T2('A bright yellow solid, lead iodide, forms and settles: a precipitate. Lead compounds are poisonous; only a teacher does this in a school lab.', 'चमकीला पीला ठोस, लेड आयोडाइड, बनकर नीचे बैठ जाता है: यह अवक्षेप है। लेड के यौगिक ज़हरीले होते हैं; स्कूल लैब में यह केवल शिक्षक करते हैं।') },
+    'ki+pbno3': { eq: 'Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s)v + 2KNO3(aq)', note: T2('A bright yellow solid, lead iodide, forms and settles: a precipitate. Lead compounds are poisonous; only a teacher does this in a school lab.', 'चमकीला पीला ठोस, लेड आयोडाइड, बनकर नीचे बैठ जाता है: यह अवक्षेप है। लेड के यौगिक ज़हरीले होते हैं; स्कूल लैब में यह सिर्फ़ शिक्षक करते हैं।') },
     'cuso4+nail': { eq: 'Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)', note: T2('The nail gets a reddish-brown coat of copper, and the blue colour fades to pale green iron sulphate.', 'कील पर ताँबे की लाल-भूरी परत चढ़ जाती है और नीला रंग हल्के हरे आयरन सल्फेट में बदल जाता है।') },
     'copperwire+feso4': { note: T2('Nothing happens. Copper is less reactive than iron, so it cannot push iron out of iron sulphate.', 'कुछ नहीं होता। ताँबा लोहे से कम अभिक्रियाशील है, इसलिए वह आयरन सल्फेट से लोहे को नहीं हटा सकता।') },
     'copperwire+cuso4': { note: T2('Nothing happens: copper cannot displace copper.', 'कुछ नहीं होता: ताँबा ताँबे को नहीं हटा सकता।') },
@@ -363,7 +363,7 @@
     const alm = sol.find((e) => e.s.metal === 'Al' && !e.coat);
     if (naoh && alm && once('al-naoh' + alm.k)) { M.gas = { type: 'H2' }; return R(['gas', 'temp'], T2('Aluminium reacts with sodium hydroxide: hydrogen bubbles out and it gets warm. Aluminium is amphoteric: it reacts with acids and with bases.', 'ऐलुमिनियम सोडियम हाइड्रॉक्साइड से अभिक्रिया करता है: हाइड्रोजन के बुलबुले निकलते हैं और यह गर्म होता है। ऐलुमिनियम उभयधर्मी है: यह अम्ल और क्षार दोनों से अभिक्रिया करता है।'), { eq: '2Al(s) + 2NaOH(aq) + 2H2O(l) -> 2NaAlO2(aq) + 3H2(g)^', gas: 1.8, gasType: 'H2', temp: 0.8 }); }
     const znm = sol.find((e) => e.s.metal === 'Zn');
-    if (naoh && znm && once('zn-naoh-cold' + znm.k)) return R(['gas'], T2('Only a few tiny bubbles at room temperature. Zinc reacts with sodium hydroxide faster when it is warmed.', 'कमरे के तापमान पर केवल कुछ छोटे बुलबुले। गर्म करने पर जस्ता सोडियम हाइड्रॉक्साइड से तेज़ी से अभिक्रिया करता है।'), { gas: 0.3, gasType: 'H2', key: 'zn-cold' });
+    if (naoh && znm && once('zn-naoh-cold' + znm.k)) return R(['gas'], T2('Only a few tiny bubbles at room temperature. Zinc reacts with sodium hydroxide faster when it is warmed.', 'कमरे के तापमान पर सिर्फ़ कुछ छोटे बुलबुले। गर्म करने पर जस्ता सोडियम हाइड्रॉक्साइड से तेज़ी से अभिक्रिया करता है।'), { gas: 0.3, gasType: 'H2', key: 'zn-cold' });
     // --- solids with acids: metals, carbonates, oxides, sulphides
     for (const e of sol) {
       for (const a of A) {
@@ -439,7 +439,7 @@
         const slow = m === 'Al' ? T2(' (Aluminium may take a while to start because of its oxide layer.)', ' (ऑक्साइड की परत के कारण ऐलुमिनियम को शुरू होने में समय लग सकता है।)') : null;
         const before = ionColour(c, an), after = ionColour(m, an);
         const col = before && !after ? T2(` The ${COLW[c === 'Cu' ? 'blue' : 'palegreen'].en} colour fades.`, ` ${COLW[c === 'Cu' ? 'blue' : 'palegreen'].hi} रंग फीका पड़ जाता है।`) : !before && after ? T2(' The liquid turns ' + (m === 'Cu' ? 'blue' : 'pale green') + '.', ' द्रव ' + (m === 'Cu' ? 'नीला' : 'हल्का हरा') + ' हो जाता है।') : before && after ? T2(' The colour changes from blue to pale green.', ' रंग नीले से हल्का हरा हो जाता है।') : null;
-        const r = R(before || after ? ['colour', 'coat'] : ['coat'], join(join(T2(`${cap(Cm.m.en)} is more reactive than ${Cc.m.en}, so it pushes ${Cc.m.en} out of the solution: a coat of ${Cc.m.en} forms on the ${Cm.m.en}.`, `${Cm.m.hi} ${Cc.m.hi} से अधिक अभिक्रियाशील है, इसलिए वह ${Cc.m.hi} को विलयन से बाहर कर देता है: ${Cm.m.hi} पर ${Cc.m.hi} की परत चढ़ जाती है।`), col), slow), { eq: L2.eq });
+        const r = R(before || after ? ['colour', 'coat'] : ['coat'], join(join(T2(`${cap(Cm.m.en)} is more reactive than ${Cc.m.en}, so it pushes ${Cc.m.en} out of the solution: a coat of ${Cc.m.en} forms on the ${Cm.m.en}.`, `${Cm.m.hi} ${Cc.m.hi} से ज़्यादा अभिक्रियाशील है, इसलिए वह ${Cc.m.hi} को विलयन से बाहर कर देता है: ${Cm.m.hi} पर ${Cc.m.hi} की परत चढ़ जाती है।`), col), slow), { eq: L2.eq });
         return withOverride(r, e, s);
       }
     }
@@ -569,7 +569,7 @@
       const others = M.entries.filter((e) => e !== I.e).length + (M.water > 0 ? 1 : 0);
       if (!quiet && changed) out.push(R(['colour'], T2(`${nm.en} turns ${COLW[I.col[1]].en}: the liquid is ${kw.en}.`, `${nm.hi} ${COLW[I.col[1]].hi} हो जाता है: द्रव ${kw.hi} है।`)));
       else if (!quiet && !changed && others && (!ind0 || ind0.k !== I.e.k)) {
-        const hint = I.e.s.ind === 'litB' ? T2(' Blue litmus turns red only in an acid.', ' नीला लिटमस केवल अम्ल में लाल होता है।') : I.e.s.ind === 'litR' ? T2(' Red litmus turns blue only in a base.', ' लाल लिटमस केवल क्षार में नीला होता है।') : I.e.s.ind === 'php' ? T2(' Phenolphthalein turns pink only in a base.', ' फ़िनॉल्फ़्थेलिन केवल क्षार में गुलाबी होता है।') : I.e.s.ind === 'tur' ? T2(' Turmeric turns reddish-brown only in a base.', ' हल्दी केवल क्षार में लाल-भूरी होती है।') : null;
+        const hint = I.e.s.ind === 'litB' ? T2(' Blue litmus turns red only in an acid.', ' नीला लिटमस सिर्फ़ अम्ल में लाल होता है।') : I.e.s.ind === 'litR' ? T2(' Red litmus turns blue only in a base.', ' लाल लिटमस सिर्फ़ क्षार में नीला होता है।') : I.e.s.ind === 'php' ? T2(' Phenolphthalein turns pink only in a base.', ' फ़िनॉल्फ़्थेलिन सिर्फ़ क्षार में गुलाबी होता है।') : I.e.s.ind === 'tur' ? T2(' Turmeric turns reddish-brown only in a base.', ' हल्दी सिर्फ़ क्षार में लाल-भूरी होती है।') : null;
         out.push(R([], join(T2(`${nm.en} stays ${COLW[I.col[1]].en}: the liquid is ${kw.en}.`, `${nm.hi} ${COLW[I.col[1]].hi} ही रहता है: द्रव ${kw.hi} है।`), hint), { none: !out.length }));
       }
       M.indCol = { k: I.e.k, c: I.col[0] };
@@ -615,20 +615,20 @@
     const nh4 = M.entries.find((e) => e.s.ion && e.s.ion[0] === 'NH4' && e.s.ion[1] !== 'OH');
     if (dry && sd('cuso4c')) { swap(sd('cuso4c'), 'cuso4anh'); M.drops = 1; r = R(['colour', 'state'], T2('The blue crystals turn white, and drops of water appear on the cool glass: heating drives out the water of crystallisation.', 'नीले क्रिस्टल सफ़ेद हो जाते हैं और ठंडे काँच पर पानी की बूँदें दिखती हैं: गर्म करने से क्रिस्टलन जल निकल जाता है।'), { eq: 'CuSO4·5H2O(s) -[heat]-> CuSO4(s) + 5H2O(g)', steam: 0.6 }); }
     else if (dry && sd('feso4c')) { swap(sd('feso4c'), 'fe2o3'); M.drops = 1; M.gas = { type: 'SO2' }; r = R(['colour', 'smell'], T2('First drops of water form (the crystals lose their water of crystallisation), then the green crystals turn reddish-brown and give a smell of burning sulphur. Ferrous sulphate breaks down: thermal decomposition.', 'पहले पानी की बूँदें बनती हैं (क्रिस्टल अपना क्रिस्टलन जल खोते हैं), फिर हरे क्रिस्टल लाल-भूरे हो जाते हैं और जलते गंधक जैसी गंध आती है। फ़ेरस सल्फेट टूट जाता है: यह ऊष्मीय वियोजन है।'), { eq: '2FeSO4(s) -[heat]-> Fe2O3(s) + SO2(g)^ + SO3(g)^', fume: '#EEF0F2' }); }
-    else if (dry && sd('pbno3s')) { swap(sd('pbno3s'), 'pbo'); M.gas = { type: 'NO2' }; r = R(['gas', 'colour'], join(T2('Brown fumes of nitrogen dioxide rise, and a yellowish lead oxide is left: lead nitrate breaks down on heating. Oxygen is given off too.', 'नाइट्रोजन डाइऑक्साइड का भूरा धुआँ उठता है और पीला-सा लेड ऑक्साइड बचता है: गर्म करने पर लेड नाइट्रेट टूट जाता है। ऑक्सीजन भी निकलती है।'), T2(' The brown gas is poisonous: only a teacher does this, in a fume cupboard.', ' भूरी गैस ज़हरीली है: यह केवल शिक्षक धूम-कक्ष में करते हैं।')), { eq: '2Pb(NO3)2(s) -[heat]-> 2PbO(s) + 4NO2(g)^ + O2(g)^', fume: '#A0522D' }); }
+    else if (dry && sd('pbno3s')) { swap(sd('pbno3s'), 'pbo'); M.gas = { type: 'NO2' }; r = R(['gas', 'colour'], join(T2('Brown fumes of nitrogen dioxide rise, and a yellowish lead oxide is left: lead nitrate breaks down on heating. Oxygen is given off too.', 'नाइट्रोजन डाइऑक्साइड का भूरा धुआँ उठता है और पीला-सा लेड ऑक्साइड बचता है: गर्म करने पर लेड नाइट्रेट टूट जाता है। ऑक्सीजन भी निकलती है।'), T2(' The brown gas is poisonous: only a teacher does this, in a fume cupboard.', ' भूरी गैस ज़हरीली है: यह सिर्फ़ शिक्षक धुएँ से भरे कमरे में करते हैं।')), { eq: '2Pb(NO3)2(s) -[heat]-> 2PbO(s) + 4NO2(g)^ + O2(g)^', fume: '#A0522D' }); }
     else if (dry && sd('soda')) { const e = sd('soda'); const n = e.n / 2; swap(e, 'na2co3s'); e.n = n; M.gas = { type: 'CO2' }; M.drops = 1; r = R(['gas'], T2('Baking soda breaks down: carbon dioxide and steam are given off and sodium carbonate is left. This is why baking soda makes cakes rise.', 'खाने का सोडा टूट जाता है: कार्बन डाइऑक्साइड और भाप निकलती है और सोडियम कार्बोनेट बचता है। इसी से केक फूलता है।'), { eq: '2NaHCO3(s) -[heat]-> Na2CO3(s) + H2O(l) + CO2(g)^' }); }
-    else if (dry && sd('mg')) { swap(sd('mg'), 'mgo'); r = R(['light'], T2('Magnesium burns with a dazzling white flame and turns into white magnesium oxide powder. (In a real lab it is held with tongs; never look straight at the flame.)', 'मैग्नीशियम चकाचौंध करने वाली सफ़ेद लौ से जलता है और सफ़ेद मैग्नीशियम ऑक्साइड पाउडर बन जाता है। (असली लैब में इसे चिमटे से पकड़ते हैं; लौ को सीधे मत देखो।)'), { eq: '2Mg(s) + O2(g) -[heat]-> 2MgO(s)', light: '#FFFFFF' }); }
+    else if (dry && sd('mg')) { swap(sd('mg'), 'mgo'); r = R(['light'], T2('Magnesium burns with a dazzling white flame and turns into white magnesium oxide powder. (In a real lab it is held with tongs; never look straight at the flame.)', 'मैग्नीशियम आँखें चौंधिया देने वाली सफ़ेद लौ से जलता है और सफ़ेद मैग्नीशियम ऑक्साइड पाउडर बन जाता है। (असली लैब में इसे चिमटे से पकड़ते हैं; लौ को सीधे मत देखो।)'), { eq: '2Mg(s) + O2(g) -[heat]-> 2MgO(s)', light: '#FFFFFF' }); }
     else if (dry && sol.find((e) => e.id === 'copperwire' && !e.oxide)) { const e = sol.find((x) => x.id === 'copperwire' && !x.oxide); e.oxide = true; e.coat = '#1F1A17'; r = R(['colour'], T2('The copper wire gets a black coat: copper joins with oxygen from the air to form copper oxide. This is oxidation.', 'ताँबे के तार पर काली परत चढ़ जाती है: ताँबा हवा की ऑक्सीजन से जुड़कर कॉपर ऑक्साइड बनाता है। यह ऑक्सीकरण है।'), { eq: '2Cu(s) + O2(g) -[heat]-> 2CuO(s)' }); }
     else if (dry && sd('ironfil') && sd('sulphur')) { [sd('ironfil'), sd('sulphur')].forEach((e) => M.entries.splice(M.entries.indexOf(e), 1)); M.entries.push(mkEntry('fes')); r = R(['light', 'colour'], T2('The mixture glows red-hot and turns into a black solid, iron sulphide: a new compound. A magnet can no longer pull out the iron.', 'मिश्रण लाल होकर दमकता है और काला ठोस, आयरन सल्फ़ाइड, बन जाता है: एक नया यौगिक। अब चुंबक लोहे को अलग नहीं कर सकता।'), { eq: 'Fe(s) + S(s) -[heat]-> FeS(s)', light: '#FF8A3D' }); }
     else if (dry && sd('sulphur')) { M.entries.splice(M.entries.indexOf(sd('sulphur')), 1); M.gas = { type: 'SO2' }; r = R(['light', 'smell'], join(T2('Sulphur melts, then burns with a blue flame, making sulphur dioxide gas with a choking smell. Sulphur dioxide dissolves in water to make an acid: it turns blue litmus red.', 'गंधक पिघलता है, फिर नीली लौ से जलता है और दम घोंटने वाली गंध की सल्फ़र डाइऑक्साइड गैस बनती है। सल्फ़र डाइऑक्साइड पानी में घुलकर अम्ल बनाती है: यह नीले लिटमस को लाल करती है।'), TEACHER), { eq: 'S(s) + O2(g) -[heat]-> SO2(g)^', light: '#5B8CFF' }); }
     else if (dry && (sd('nh4cl') || sd('camphor'))) { const e = sd('nh4cl') || sd('camphor'); M.subl = '#FFFFFF'; e.sublimed = true; r = R(['state'], T2(`${e.s.name.en} turns straight into vapour without melting, and the vapour turns back into solid on the cool upper glass: sublimation. This separates it from things like salt or sand.`, `${e.s.name.hi} बिना पिघले सीधे वाष्प बन जाता है और ठंडे ऊपरी काँच पर फिर ठोस बन जाता है: यह ऊर्ध्वपातन है। इससे इसे नमक या रेत जैसी चीज़ों से अलग किया जाता है।`), { fume: '#F4F6F8' }); }
     else if (dry && sd('sugar')) { swap(sd('sugar'), 'carbon'); M.drops = 1; r = R(['colour', 'state'], T2('Sugar melts, turns brown (caramel), then black: it breaks down into carbon and water vapour. This change cannot be undone: a chemical change.', 'चीनी पिघलती है, भूरी (कैरेमल) होती है, फिर काली: यह कार्बन और जलवाष्प में टूट जाती है। यह बदलाव उलटा नहीं हो सकता: यह रासायनिक परिवर्तन है।'), { eq: 'C12H22O11(s) -[heat]-> 12C(s) + 11H2O(g)', steam: 0.6 }); }
     else if (dry && sol.find((e) => e.id === 'wax' && !e.melted)) { sol.find((e) => e.id === 'wax').melted = true; r = R(['state'], T2('The wax melts into a liquid. When it cools it turns solid again: a physical change, no new substance.', 'मोम पिघलकर द्रव बन जाता है। ठंडा होने पर यह फिर ठोस बनता है: यह भौतिक परिवर्तन है, कोई नया पदार्थ नहीं बनता।')); }
-    else if (dry && sd('chalk')) r = R([], T2('No visible change. Chalk (calcium carbonate) breaks into quicklime and carbon dioxide only in a very hot kiln, about 850 °C: a spirit lamp is not hot enough.', 'कोई बदलाव नहीं दिखता। चॉक (कैल्शियम कार्बोनेट) बिना बुझे चूने और कार्बन डाइऑक्साइड में केवल बहुत गर्म भट्ठी (लगभग 850 °C) में टूटता है: स्पिरिट लैंप उतना गर्म नहीं है।'), { none: true, eq: 'CaCO3(s) -[heat]-> CaO(s) + CO2(g)^' });
-    else if (dry && sd('agcl')) r = R([], T2('No change from gentle heating. Silver chloride is broken down by light: in sunlight it slowly turns grey as silver forms.', 'हल्का गर्म करने से कोई बदलाव नहीं। सिल्वर क्लोराइड प्रकाश से टूटता है: धूप में चाँदी बनने से यह धीरे-धीरे धूसर हो जाता है।'), { none: true, eq: '2AgCl(s) -[sunlight]-> 2Ag(s) + Cl2(g)' });
+    else if (dry && sd('chalk')) r = R([], T2('No visible change. Chalk (calcium carbonate) breaks into quicklime and carbon dioxide only in a very hot kiln, about 850 °C: a spirit lamp is not hot enough.', 'कोई बदलाव नहीं दिखता। चॉक (कैल्शियम कार्बोनेट) बिना बुझे चूने और कार्बन डाइऑक्साइड में सिर्फ़ बहुत गर्म भट्ठी (लगभग 850 °C) में टूटता है: स्पिरिट लैंप उतना गर्म नहीं है।'), { none: true, eq: 'CaCO3(s) -[heat]-> CaO(s) + CO2(g)^' });
+    else if (dry && sd('agcl')) r = R([], T2('No change from gentle heating. Silver chloride is broken down by light: in sunlight it slowly turns grey as silver forms.', 'हल्का गर्म करने से कोई बदलाव नहीं। सिल्वर क्लोराइड प्रकाश से टूटता है: धूप में चाँदी बनने से यह धीरे-धीरे भूरा हो जाता है।'), { none: true, eq: '2AgCl(s) -[sunlight]-> 2Ag(s) + Cl2(g)' });
     else if (sol.find((e) => e.id === 'ice')) { sol.filter((e) => e.id === 'ice').forEach((e) => { e.id = 'water'; e.s = SUB.water; e.state = 'liq'; e.vol = 1; e.n = 1; }); M.tempNote = T2('0 °C', '0 °C'); r = R(['state'], T2('The ice melts into water. While it melts the temperature stays at 0 °C: the heat goes into melting.', 'बर्फ़ पिघलकर पानी बनती है। पिघलते समय तापमान 0 °C पर रुका रहता है: ऊष्मा पिघलने में लगती है।')); }
     else if (find((e) => e.id === 'eggwhite' && !e.cooked)) { find((e) => e.id === 'eggwhite').cooked = true; M.cloud = '#FBFAF6'; r = R(['colour', 'state'], T2('The clear egg white turns solid and white: heat changes its protein for good, as when an egg is boiled.', 'साफ़ अंडे की सफ़ेदी ठोस और सफ़ेद हो जाती है: ऊष्मा इसके प्रोटीन को हमेशा के लिए बदल देती है, जैसे अंडा उबालने पर।')); }
-    else if (find((e) => e.id === 'alcohol') && find((e) => e.id === 'kmno4')) { const k = find((e) => e.id === 'kmno4'); M.water += k.vol; M.entries.splice(M.entries.indexOf(k), 1); r = R(['colour'], T2('The purple colour disappears as the permanganate is used up: it oxidises the ethanol to ethanoic acid. (Warm alcohol only in a hot-water bath, never over a flame.)', 'परमैंगनेट ख़र्च होने पर बैंगनी रंग ग़ायब हो जाता है: यह एथेनॉल को एथेनॉइक अम्ल में ऑक्सीकृत करता है। (ऐल्कोहॉल को केवल गर्म पानी के बर्तन में गर्म करो, लौ पर कभी नहीं।)'), { eq: 'CH3CH2OH(aq) -[alk.KMnO4,heat]-> CH3COOH(aq)' }); }
+    else if (find((e) => e.id === 'alcohol') && find((e) => e.id === 'kmno4')) { const k = find((e) => e.id === 'kmno4'); M.water += k.vol; M.entries.splice(M.entries.indexOf(k), 1); r = R(['colour'], T2('The purple colour disappears as the permanganate is used up: it oxidises the ethanol to ethanoic acid. (Warm alcohol only in a hot-water bath, never over a flame.)', 'परमैंगनेट ख़र्च होने पर बैंगनी रंग ग़ायब हो जाता है: यह एथेनॉल को एथेनॉइक अम्ल में ऑक्सीकृत करता है। (ऐल्कोहॉल को सिर्फ़ गर्म पानी के बर्तन में गर्म करो, लौ पर कभी नहीं।)'), { eq: 'CH3CH2OH(aq) -[alk.KMnO4,heat]-> CH3COOH(aq)' }); }
     else if (naoh && sol.find((e) => e.s.metal === 'Zn') && once('zn-naoh-hot')) { M.gas = { type: 'H2' }; r = R(['gas'], T2('Now bubbles of hydrogen come quickly: warm zinc reacts with sodium hydroxide to make sodium zincate and hydrogen.', 'अब हाइड्रोजन के बुलबुले तेज़ी से आते हैं: गर्म जस्ता सोडियम हाइड्रॉक्साइड से अभिक्रिया करके सोडियम ज़िंकेट और हाइड्रोजन बनाता है।'), { eq: 'Zn(s) + 2NaOH(aq) -[heat]-> Na2ZnO2(aq) + H2(g)^', gas: 1.6, gasType: 'H2' }); }
     else if (naoh && nh4 && once('nh3')) { M.gas = { type: 'NH3' }; const L2 = eqLine([[fOf(nh4), stOf(nh4)], [fOf(naoh), 'aq']], [[saltF(naoh.s.ion[0], nh4.s.ion[1]), 'aq'], ['H2O', 'l'], ['NH3', 'g', '^']], 'heat'); r = R(['gas', 'smell'], T2('A gas with a sharp smell comes off: ammonia. It turns moist red litmus paper blue. Every ammonium salt gives ammonia when warmed with a base.', 'तीखी गंध वाली गैस निकलती है: अमोनिया। यह गीले लाल लिटमस पेपर को नीला कर देती है। हर अमोनियम लवण क्षार के साथ गर्म करने पर अमोनिया देता है।'), { eq: L2 && L2.eq, gas: 0.8, gasType: 'NH3' }); }
     else if (find((e) => e.s.peroxide) && !find((e) => e.s.catalyst) && once('h2o2-hot')) { M.gas = { type: 'O2' }; r = R(['gas'], T2('Hydrogen peroxide breaks down faster when warm: small bubbles of oxygen form.', 'गर्म करने पर हाइड्रोजन पेरॉक्साइड तेज़ी से टूटता है: ऑक्सीजन के छोटे बुलबुले बनते हैं।'), { eq: '2H2O2(aq) -[heat]-> 2H2O(l) + O2(g)^', gas: 0.8, gasType: 'O2' }); }
@@ -636,7 +636,7 @@
       const aqLiq = M.entries.filter((e) => e.state === 'liq' && !e.s.oil && !e.s.organic).length + (M.water > 0 ? 1 : 0);
       const solutes = M.entries.filter((e) => (e.state === 'sol' || e.state === 'liq') && (e.s.ion || e.s.solute) && e.n > 1e-7);
       const harsh = M.entries.some((e) => e.state !== 'solid' && e.s.ion && (e.s.ion[0] === 'H' || e.s.ion[1] === 'OH'));
-      if (!aqLiq) r = R([], M.entries.some((e) => e.s.organic) ? T2('Alcohol catches fire easily, so it is warmed only in a hot-water bath. There it evaporates quickly: it boils at about 78 °C.', 'ऐल्कोहॉल जल्दी आग पकड़ता है, इसलिए इसे केवल गर्म पानी के बर्तन में गर्म करते हैं। वहाँ यह जल्दी वाष्पित होता है: यह लगभग 78 °C पर उबलता है।') : T2('The oil gets hot. Never heat oil strongly: it can catch fire.', 'तेल गर्म हो जाता है। तेल को कभी बहुत गर्म मत करो: इसमें आग लग सकती है।'), { none: true });
+      if (!aqLiq) r = R([], M.entries.some((e) => e.s.organic) ? T2('Alcohol catches fire easily, so it is warmed only in a hot-water bath. There it evaporates quickly: it boils at about 78 °C.', 'ऐल्कोहॉल जल्दी आग पकड़ता है, इसलिए इसे सिर्फ़ गर्म पानी के बर्तन में गर्म करते हैं। वहाँ यह जल्दी वाष्पित होता है: यह लगभग 78 °C पर उबलता है।') : T2('The oil gets hot. Never heat oil strongly: it can catch fire.', 'तेल गर्म हो जाता है। तेल को कभी बहुत गर्म मत करो: इसमें आग लग सकती है।'), { none: true });
       else if (M.boiled === 0) {
         M.boiled = 1;
         M.entries.forEach((e) => { if (e.state === 'liq') e.vol *= 0.5; });
@@ -797,7 +797,53 @@
 .bk-ph-ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--ink-2); margin-top: 4px; }
 .bk-flame { transform-origin: 670px 336px; animation: bk-flick .18s ease-in-out infinite alternate; }
 @keyframes bk-flick { from { transform: scale(1, 1); } to { transform: scale(.94, 1.07); } }
-@media (prefers-reduced-motion: reduce) { .bk-flame { animation: none; } .bk-pick, .bk-tool, .bk-obs, .bk-ph-mark { transition: none; } }`;
+@media (prefers-reduced-motion: reduce) { .bk-flame { animation: none; } .bk-pick, .bk-tool, .bk-obs, .bk-ph-mark { transition: none; } }
+.bk-body { display: contents; }
+/* Decorative svg layers: #bk-flash is opacity="0" but still pointer-events:auto, so it is a hole in the drawing that
+   swallows a tap landing on it - and the same is true of the steam, fume, stream and pourer groups. None of the five
+   carries a data-key, so nothing a child is meant to press lives inside them. On a wide screen, where the bottles are
+   drawn into the svg rather than shown as shelf cards, a bottle under the flash circle was unclickable at rest. (18 Dec 2026) */
+#bk-flash, #bk-steam, #bk-fume, #bk-stream, #bk-pourer { pointer-events: none; }
+/* At phone width the stage is the phone's own height and the player clips, so the controls come first and the drawing
+   takes what is left. Done by CSS order only, in the same narrow-width query the rest of the tree uses: no markup
+   change, so nothing that is drawn or hit-tested in the wide layout moves. This is the art pattern, not the shapes
+   pattern - the shapes lab that reordered its markup dropped a drag handle out of a short window. */
+@media (max-width: 760px) {
+  /* The bottles a child taps in this template are DRAWN INSIDE the svg, so moving the drawing down moves the controls
+     down with it - the art pattern does not apply where the drawing is the control. Instead the drawing is capped to a
+     share of the stage and the row under it gets its own scroller, so both the bottles and the tool row stay in the
+     stage. */
+  .bk { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  /* A max-height cap let the control row take the space and left the drawing a 30px strip, where the whole point of
+     this lab is watching the colour change. The drawing gets a fixed SHARE of the stage instead, and the row under it
+     scrolls in what is left. */
+  .bk-svg { flex: 0 0 55%; min-height: 0; max-height: 55%; }
+  /* The pick cards live in .bk-shelf, a sibling of the row under the drawing, so a scroller on .bk-under alone left
+     the shelf's cards outside anything scrollable. Both get one, and the drawing keeps its 55% so the colour change
+     stays visible. */
+  /* The drawing's 55% and the observation row's 45% add up to the whole stage, which left the shelf with zero height:
+     its cards kept unclipped rects inside a zero-height scroller, so every pick tap landed on the row below. The shelf
+     and that row now share ONE scroller under the drawing, so the drawing keeps its 55% and everything a child taps or
+     reads stays reachable in a single scroll. It is the width query, not a height one, because the two shares are set
+     here and the sum is wrong at every height (18 Dec 2026). */
+  .bk-body { display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .bk-shelf { overflow: visible; }
+  .bk-under { max-height: none; overflow: visible; }
+}
+/* Short box: the window under the drawing is about 83 px and a row of pick cards is 85, so only the first row of six was
+   on screen - the other three could be reached only by scrolling them in and pushing the first three out. Two rows of
+   38 px fit the window, which is still above the 34 px tap floor, so a child can see everything they may choose
+   (18 Dec 2026). */
+@media (max-height: 560px) {
+  .bk-shelf { gap: 3px; margin-top: 0; }
+  .bk-pick { flex-direction: row; gap: 4px; min-height: 38px; padding: 1px 4px; }
+  .bk-pick svg { width: 20px; height: 22px; flex: none; }
+  /* A two- or three-line label made the card 44px, and four cards over two rows then ran 4.5px past the box at
+     370x421 - measured on c06 science ch03 protein, whose names wrap, after the one-line starch lab came out clean at
+     38. Line-height, gap and padding give back about 10px against that 4.5; the card keeps its 38px floor and the label
+     is never truncated, because a child has to read it to answer. (18 Dec 2026) */
+  .bk-pick span { font-size: .72rem; line-height: 1.02; text-align: left; }
+}`;
 
   // ---------------------------------------------------------------- small drawings
   const ICON = {
@@ -854,12 +900,14 @@
 
     root.innerHTML = `<div class="bk">
         <svg class="bk-svg" role="group" aria-label="${esc(api.t(T2('Lab bench', 'लैब की मेज़')))}"></svg>
+        <div class="bk-body">
         <div class="bk-shelf" hidden></div>
         <div class="bk-under">
           <div class="bk-obs-row" aria-label="${esc(api.t(T2('What you observe', 'तुमने क्या देखा')))}"></div>
           <div class="bk-result" aria-live="polite"></div>
           ${has2('ph') ? '<div class="bk-ph"></div>' : ''}
           <div class="bk-tools">${tools.map((t) => `<button type="button" class="bk-tool" data-tool="${t}" data-key="tool:${t}">${ICON[t]}<span>${esc(api.t(TOOLNAME[t]))}</span></button>`).join('')}<button type="button" class="ghost" data-key="clean">${esc(api.t(T2('Clean the beaker', 'बीकर साफ़ करो')))}</button></div>
+        </div>
         </div>
       </div>`;
     const svg = root.querySelector('svg');

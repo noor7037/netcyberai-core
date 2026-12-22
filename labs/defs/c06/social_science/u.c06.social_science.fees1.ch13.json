@@ -53,7 +53,7 @@
       "id": "eco",
       "label": {
        "en": "Economic activity (for pay)",
-       "hi": "आर्थिक गतिविधि (कमाई के लिए)"
+       "hi": "आर्थिक काम (कमाई के लिए)"
       }
      },
      {
@@ -74,7 +74,7 @@
       "bin": "eco",
       "why": {
        "en": "Work done to earn money is an economic activity.",
-       "hi": "पैसा कमाने के लिए किया काम आर्थिक गतिविधि है।"
+       "hi": "पैसा कमाने के लिए किया काम आर्थिक काम है।"
       }
      },
      {
@@ -104,8 +104,8 @@
      {
       "id": "cook",
       "text": {
-       "en": "A mother cooks for her family at home",
-       "hi": "माँ घर पर परिवार के लिए खाना बनाती है"
+       "en": "A parent cooks for the family at home",
+       "hi": "माता-पिता में से कोई परिवार के लिए घर पर खाना बनाता है"
       },
       "bin": "non",
       "why": {
@@ -129,7 +129,7 @@
       "id": "river",
       "text": {
        "en": "Volunteers clean a river bank",
-       "hi": "स्वयंसेवक नदी का किनारा साफ़ करते हैं"
+       "hi": "कुछ लोग बिना पैसे नदी का किनारा साफ़ करते हैं"
       },
       "bin": "non",
       "why": {
@@ -180,6 +180,42 @@
     },
     {
      "kind": "do",
+     "target": "card:teacher",
+     "expect": "correct:teacher",
+     "say": {
+      "en": "A teacher works for a salary. Place it in the right group.",
+      "hi": "शिक्षक वेतन के लिए पढ़ाता है। इसे सही समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:shop",
+     "expect": "correct:shop",
+     "say": {
+      "en": "A shopkeeper sells groceries. Place it in the right group.",
+      "hi": "दुकानदार राशन बेचता है। इसे सही समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:help",
+     "expect": "correct:help",
+     "say": {
+      "en": "A child helps an elderly neighbour. Place it in the right group.",
+      "hi": "बच्चा बुज़ुर्ग पड़ोसी की मदद करता है। इसे सही समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:river",
+     "expect": "correct:river",
+     "say": {
+      "en": "Volunteers clean a river bank. Place it in the right group.",
+      "hi": "कुछ लोग बिना पैसे नदी का किनारा साफ़ करते हैं। इसे सही समूह में रखो।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "check",
      "expect": "sorted",
      "say": {
@@ -191,7 +227,7 @@
      "kind": "explain",
      "say": {
       "en": "Economic activities are done to earn a living, like farming, teaching and selling. Non-economic activities are done out of love, duty or kindness, like caring for family or helping a neighbour. Both matter: our homes and societies would not work without unpaid care.",
-      "hi": "आर्थिक गतिविधियाँ आजीविका कमाने के लिए होती हैं, जैसे खेती, पढ़ाना और बेचना। अनार्थिक गतिविधियाँ प्रेम, कर्तव्य या दया से होती हैं, जैसे परिवार की देखभाल या पड़ोसी की मदद। दोनों ज़रूरी हैं: बिना वेतन की देखभाल के हमारे घर और समाज नहीं चलेंगे।"
+      "hi": "आर्थिक काम आजीविका कमाने के लिए होते हैं, जैसे खेती, पढ़ाना और बेचना। अनार्थिक काम प्रेम, कर्तव्य या दया से होते हैं, जैसे परिवार की देखभाल या पड़ोसी की मदद। दोनों ज़रूरी हैं: बिना वेतन की देखभाल के हमारे घर और समाज नहीं चलेंगे।"
      }
     },
     {
@@ -200,7 +236,7 @@
       {
        "q": {
         "en": "Which one is an economic activity?",
-        "hi": "इनमें से कौन आर्थिक गतिविधि है?"
+        "hi": "इनमें से कौन आर्थिक काम है?"
        },
        "options": [
         {
@@ -239,7 +275,7 @@
      "kind": "explore",
      "say": {
       "en": "On your way from home to school, note five activities you see. Which are economic?",
-      "hi": "घर से स्कूल के रास्ते में पाँच गतिविधियाँ देखो। कौन-सी आर्थिक हैं?"
+      "hi": "घर से स्कूल के रास्ते में पाँच काम देखो। कौन-सी आर्थिक हैं?"
      }
     }
    ]
@@ -345,7 +381,7 @@
      "target": "left:kind",
      "expect": "matched:kind",
      "say": {
-      "en": "Match 'Payment in kind' with its meaning.",
+      "en": "Match payment in kind with its meaning.",
       "hi": "'वस्तु के रूप में भुगतान' को उसके अर्थ से मिलाओ।"
      }
     },
@@ -530,7 +566,7 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which job is less important: a doctor's or a sanitation worker's?",
+      "en": "Which job is less important: the job of a doctor or the job of a sanitation worker?",
       "hi": "कौन-सा काम कम ज़रूरी है: डॉक्टर का या सफ़ाई कर्मचारी का?"
      },
      "options": [

@@ -42,7 +42,15 @@
       const e = [];
       const c = config || {};
       if (!Array.isArray(c.steps) || c.steps.length < 4 || c.steps.length > 6) e.push('steps: 4 to 6');
-      (c.steps || []).forEach((s, i) => { if (!s.text || !s.text.en || !s.text.hi) e.push('step ' + (i + 1) + ': text needs en and hi'); });
+      (c.steps || []).forEach((s, i) => {
+        if (!s.text || !s.text.en || !s.text.hi) e.push('step ' + (i + 1) + ': text needs en and hi');
+        // The tablet carries a few words, not the whole event: the instruction sits above the courtyard and the full
+        // sentence stays for the screen reader and the guide.
+        // A label is optional - other lanes' sinhasan labs carry none and fall back to the step text - but where one is
+        // written it must fit a tablet, so a future lab cannot quietly put a sentence back on a stone.
+        if (s.label && (!s.label.en || !s.label.hi)) e.push('step ' + (i + 1) + ': label needs both en and hi');
+        else if (s.label && (String(s.label.hi).length > 16 || String(s.label.en).length > 16)) e.push('step ' + (i + 1) + ': label is too long for a tablet (16 characters)');
+      });
       return e;
     },
 
@@ -110,13 +118,15 @@
                 <linearGradient id="sn-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4C48E"/><stop offset=".5" stop-color="#CFA76A"/><stop offset="1" stop-color="#B78B4E"/></linearGradient>
               </defs>
               <rect width="${W}" height="${H}" fill="url(#sn-sky)"/>
+              <rect x="0" y="0" width="${W}" height="30" fill="#F3E7CF"/>
+              <path d="M0 30 H${W}" stroke="#C6B396" stroke-width="1.4"/>
               <g stroke="#B08F63" stroke-width="2" opacity=".55" fill="none">
                 <path d="M0 70 H360"/><path d="M0 120 H360"/><path d="M0 176 H360"/>
                 <path d="M60 70 V120"/><path d="M170 120 V176"/><path d="M280 70 V120"/>
               </g>
               <path d="M28 240 q0 -46 34 -46 q34 0 34 46 z" fill="#A9834F" opacity=".26"/><path d="M264 240 q0 -46 34 -46 q34 0 34 46 z" fill="#A9834F" opacity=".26"/>
-              <g>
-                <path d="M180 8 v26" stroke="#6B4622" stroke-width="3"/>
+              <g transform="translate(120,0)">
+                <path d="M180 34 v26" stroke="#6B4622" stroke-width="3"/>
                 <path d="M164 34 h32 l-6 22 h-20 z" fill="url(#sn-gold)" stroke="#7A5810" stroke-width="1.8"/>
                 <ellipse cx="180" cy="56" rx="10" ry="3" fill="#FFE38A" opacity=".8"/>
                 <path d="M164 34 q16 8 32 0" stroke="#7A5810" stroke-width="1.4" fill="none"/>
@@ -172,20 +182,19 @@
                   <path d="M175 ${seatY - 16} q5 4 10 0" stroke="#8A4B2A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
                 </g>
               </g>` : ''}
-              <rect x="10" y="6" width="${34 + Math.round(api.t({ en: 'stones placed ' + built + ' of ' + steps.length, hi: 'पत्थर ' + built + ' / ' + steps.length }).length * 6.4)}" height="22" rx="8" fill="#FFFDF9" stroke="#D9CDB4" stroke-width="1.4"/>
-              <text x="19" y="21" font-size="13" font-weight="700" fill="#7A4E00">${esc(api.t({ en: 'stones placed ' + built + ' of ' + steps.length, hi: 'पत्थर ' + built + ' / ' + steps.length }))}</text>
-              ${chip('reset', 288, 6, 62, 24, '↺ ' + esc(api.t({ en: 'again', hi: 'फिर से' })), 'wood', '#F7E9D2', 11)}
+              <text x="10" y="21" font-size="15" font-weight="700" fill="#7A4E00">${esc(api.t({ en: 'stones placed ' + built + ' of ' + steps.length, hi: 'पत्थर ' + built + ' / ' + steps.length }))}</text>
+              ${chip('reset', 272, 2, 80, 27, '↺ ' + esc(api.t({ en: 'again', hi: 'फिर से' })), 'wood', '#F7E9D2', 16)}
+              <text x="180" y="54" font-size="15" font-weight="700" text-anchor="middle" fill="#6B4622">${esc(api.t({ en: 'Tap the tablets in story order', hi: 'पत्थरों को कहानी के क्रम में छुओ' }))}</text>
               ${tray.map((i, pos) => {
                 const st = steps[i];
                 const col = pos % 2, row = Math.floor(pos / 2);
-                const x = 12 + col * 172, y = 288 + row * 42;
-                const [l1, l2] = wrap2(api.t(st.text));
+                const x = 12 + col * 172, y = 286 + row * 46;
+                const label = api.t(st.label || st.text);
                 const done = i < built, wrong = shake === i;
                 return `<g class="sn-key" data-key="step:${i}" role="button" tabindex="0">
-                  <path d="M${x} ${y + 4} q3 -5 10 -5 h150 q7 0 9 5 v32 q-2 5 -9 5 H${x + 10} q-7 0 -10 -5 z" fill="url(#sn-stone)" stroke="${done ? '#0F766E' : (wrong ? '#B42318' : '#8A7355')}" stroke-width="2"/>
+                  <path d="M${x} ${y + 4} q3 -5 10 -5 h150 q7 0 9 5 v34 q-2 5 -9 5 H${x + 10} q-7 0 -10 -5 z" fill="url(#sn-stone)" stroke="${done ? '#0F766E' : (wrong ? '#B42318' : '#8A7355')}" stroke-width="2"/>
                   <path d="M${x + 8} ${y + 3} q60 -4 130 0" stroke="#EFE4CE" stroke-width="1.8" opacity=".7" fill="none"/>
-                  <text x="${x + 84}" y="${y + 17}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${done ? '#0B4F4A' : '#33230F'}">${esc(l1)}</text>
-                  ${l2 ? `<text x="${x + 84}" y="${y + 30}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${done ? '#0B4F4A' : '#33230F'}">${esc(l2)}</text>` : ''}
+                  <text x="${x + 84}" y="${y + 27}" font-size="15" font-weight="700" text-anchor="middle" fill="${done ? '#0B4F4A' : '#33230F'}">${esc(label)}</text>
                 </g>`;
               }).join('')}
             </svg>

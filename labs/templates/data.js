@@ -45,16 +45,16 @@
     reset: T2('Reset numbers', 'संख्याएँ पहले जैसी करो'), trend: T2('Show trend line', 'प्रवृत्ति रेखा दिखाओ'), trendOff: T2('Hide trend line', 'प्रवृत्ति रेखा छिपाओ'),
     yours: T2('Your answer', 'तुम्हारा उत्तर'), check: T2('Check', 'जाँचो'), views: T2('Show the same data as', 'यही आँकड़े इस रूप में देखो'),
     table: T2('The numbers', 'संख्याएँ'), stats: T2('What the numbers say', 'संख्याएँ क्या बताती हैं'), question: T2('Question', 'प्रश्न'),
-    each: T2('each', 'प्रत्येक'), stands: T2('stands for', 'का मान'), none: T2('none repeats', 'कोई नहीं दोहराई'),
+    each: T2('each', 'हर'), stands: T2('stands for', 'का मान'), none: T2('none repeats', 'कोई नहीं दोहराई'),
     plotAll: T2('Plot every row first.', 'पहले सभी पंक्तियाँ आलेखित करो।'), sorted: T2('Sorted from small to big.', 'छोटे से बड़े क्रम में लग गया।'),
     adj: T2('Heights are adjusted because the classes are not equal in width.', 'वर्गों की चौड़ाई बराबर नहीं है, इसलिए ऊँचाइयाँ समायोजित की गई हैं।'),
-    n: T2('Total', 'कुल'), less: T2('Less than', 'से कम'), more: T2('More than', 'से अधिक'), cum: T2('Cumulative frequency', 'संचयी बारंबारता'),
+    n: T2('Total', 'कुल'), less: T2('Less than', 'से कम'), more: T2('More than', 'से ज़्यादा'), cum: T2('Cumulative frequency', 'संचयी बारंबारता'),
     pos: T2('Positive: when one goes up, the other goes up', 'धनात्मक: एक बढ़े तो दूसरा भी बढ़ता है'),
     neg: T2('Negative: when one goes up, the other comes down', 'ऋणात्मक: एक बढ़े तो दूसरा घटता है'),
     nocorr: T2('No pattern', 'कोई पैटर्न नहीं'), ok: T2('Correct!', 'सही!'), no: T2('Not yet.', 'अभी नहीं।'),
     posS: T2('positive', 'धनात्मक'), negS: T2('negative', 'ऋणात्मक'), noS: T2('none', 'कोई नहीं'),
     pctl: T2('Percent', 'प्रतिशत'), deg: T2('Angle', 'कोण'), unclear: T2('The dots are in between: move one so the pattern is clear.', 'बिंदु बीच की स्थिति में हैं: एक को हिलाओ ताकि पैटर्न साफ़ दिखे।'),
-    nomode: T2('No number repeats the most right now. Press "Reset numbers" and try again.', 'अभी कोई संख्या सबसे अधिक बार नहीं आती। "संख्याएँ पहले जैसी करो" दबाओ और फिर कोशिश करो।'),
+    nomode: T2('No number repeats the most right now. Press "Reset numbers" and try again.', 'अभी कोई संख्या सबसे ज़्यादा बार नहीं आती। "संख्याएँ पहले जैसी करो" दबाओ और फिर कोशिश करो।'),
     notnum: T2('Type a number.', 'एक संख्या लिखो।'), hintDrag: T2('Drag a bar up or down, or use the sliders.', 'दंड को ऊपर-नीचे खींचो, या स्लाइडर चलाओ।'),
     hintTap: T2('Tap a mark to read its number. Use the sliders to change the numbers.', 'किसी चिह्न को छुओ और उसकी संख्या पढ़ो। संख्याएँ बदलने के लिए स्लाइडर चलाओ।'),
     count: T2('Count', 'गिनती'),
@@ -62,14 +62,14 @@
   const QTEXT = {
     mean: T2('Find the mean of the numbers. Round to 1 decimal place if needed.', 'इन संख्याओं का माध्य निकालो। ज़रूरत हो तो एक दशमलव तक पूर्णांकित करो।'),
     median: T2('Find the median: the middle number when they are in order.', 'माध्यिका निकालो: क्रम में लगाने पर बीच की संख्या।'),
-    mode: T2('Find the mode: the number that appears most often.', 'बहुलक निकालो: जो संख्या सबसे अधिक बार आती है।'),
+    mode: T2('Find the mode: the number that appears most often.', 'बहुलक निकालो: जो संख्या सबसे ज़्यादा बार आती है।'),
     range: T2('Find the range: biggest minus smallest.', 'परिसर निकालो: सबसे बड़ी संख्या में से सबसे छोटी घटाओ।'),
     max: T2('Which one has the biggest number?', 'किसकी संख्या सबसे बड़ी है?'),
     min: T2('Which one has the smallest number?', 'किसकी संख्या सबसे छोटी है?'),
     correlation: T2('What pattern do the dots show?', 'बिंदु कौन-सा पैटर्न दिखाते हैं?'),
     gmean: T2('Find the mean using the middle value (class mark) of each class. Round to 1 decimal place.', 'हर वर्ग के मध्य मान (वर्ग चिह्न) से माध्य निकालो। एक दशमलव तक पूर्णांकित करो।'),
     gmedian: T2('Find the median of this grouped data using the cumulative frequency. Round to 1 decimal place.', 'संचयी बारंबारता से इस समूहित आँकड़े की माध्यिका निकालो। एक दशमलव तक पूर्णांकित करो।'),
-    gmode: T2('Find the mode using the modal class (the class with the highest frequency). Round to 1 decimal place.', 'बहुलक वर्ग (सबसे अधिक बारंबारता वाला वर्ग) से बहुलक निकालो। एक दशमलव तक पूर्णांकित करो।'),
+    gmode: T2('Find the mode using the modal class (the class with the highest frequency). Round to 1 decimal place.', 'बहुलक वर्ग (सबसे ज़्यादा बारंबारता वाला वर्ग) से बहुलक निकालो। एक दशमलव तक पूर्णांकित करो।'),
   };
   const HINT = {
     mean: T2('Add all the numbers, then divide by how many numbers there are.', 'सब संख्याएँ जोड़ो, फिर संख्याओं की गिनती से भाग दो।'),
@@ -81,7 +81,7 @@
     correlation: T2('Look at the dots from left to right. Do they climb, fall, or scatter?', 'बिंदुओं को बाएँ से दाएँ देखो। वे चढ़ते हैं, उतरते हैं, या बिखरे हैं?'),
     gmean: T2('Multiply each class mark by its frequency, add them up, and divide by the total frequency.', 'हर वर्ग चिह्न को उसकी बारंबारता से गुणा करो, जोड़ो और कुल बारंबारता से भाग दो।'),
     gmedian: T2('Find the class where the cumulative frequency first reaches half of the total. Then use l + ((N/2 − cf) ÷ f) × h.', 'वह वर्ग खोजो जहाँ संचयी बारंबारता पहली बार कुल की आधी हो। फिर l + ((N/2 − cf) ÷ f) × h लगाओ।'),
-    gmode: T2('Find the class with the highest frequency, then use l + ((f1 − f0) ÷ (2f1 − f0 − f2)) × h.', 'सबसे अधिक बारंबारता वाला वर्ग खोजो, फिर l + ((f1 − f0) ÷ (2f1 − f0 − f2)) × h लगाओ।'),
+    gmode: T2('Find the class with the highest frequency, then use l + ((f1 − f0) ÷ (2f1 − f0 − f2)) × h.', 'सबसे ज़्यादा बारंबारता वाला वर्ग खोजो, फिर l + ((f1 − f0) ÷ (2f1 − f0 − f2)) × h लगाओ।'),
   };
 
   // ---------------------------------------------------------------- pure maths
@@ -684,6 +684,7 @@
       const tot = ys().reduce((a, b) => a + b, 0);
       let a0 = -90, g = '';
       const pt = (ang, rr) => [cx + rr * Math.cos((ang * Math.PI) / 180), cy + rr * Math.sin((ang * Math.PI) / 180)];
+      const wedges = [];
       s.items.forEach((it, i) => {
         const { on, p } = vis(i);
         const full = (it.y / tot) * 360, ang = full * (on ? p : 1), a1 = a0 + ang;
@@ -692,9 +693,13 @@
         const mid = a0 + full / 2, [lx, ly] = pt(mid, r * 0.62);
         const inner = on ? `<path d="${d}" fill="${grad(i)}"${selRing(s.sel === i)} stroke-linejoin="round" transform="${s.sel === i ? `translate(${f(Math.cos((mid * Math.PI) / 180) * 7)} ${f(Math.sin((mid * Math.PI) / 180) * 7)})` : ''}"/>` + (full > 24 && p > 0.7 ? txt(lx, ly + 4, `${fmt((it.y / tot) * 100)}%`, { fs: 12.5, fill: [4, 7, 2, 6].includes(i % 8) ? INK : '#fff', w: 800 }) : '') :
           `<path d="${d}" fill="none" stroke="${GRID}" stroke-width="2" stroke-dasharray="4 3"/>`;
-        g += mark(`bar:${i}`, `${m.labels[i]}: ${fmt(it.y)}`, inner + `<path class="dt-focus" d="${d}" fill="transparent"/>`, false);
+        wedges.push({ i, ang, html: mark(`bar:${i}`, `${m.labels[i]}: ${fmt(it.y)}`, inner + `<path class="dt-focus" d="${d}" fill="transparent"/>`, false) });
         a0 += full;
       });
+      // A wedge wider than half the pie has the whole circle for its box, so its own centre is the pie's centre - the one
+      // point every wedge meets, where whichever wedge is painted last answers. Paint it last, and it owns the middle
+      // while every other wedge keeps its own middle untouched (18 Dec 2026).
+      wedges.slice().sort((a, b) => (a.ang > 180 ? 1 : 0) - (b.ang > 180 ? 1 : 0)).forEach((w) => { g += w.html; });
       // legend
       const lx = wide ? Wd * 0.56 : Math.max(10, Wd / 2 - 118), ly0 = wide ? 22 : 2 * r + 38;
       s.items.forEach((it, i) => {

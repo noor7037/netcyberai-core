@@ -205,37 +205,81 @@
     {
      "kind": "do",
      "target": "card:seed",
+     "then": "bin:live",
      "expect": "correct:seed",
      "say": {
-      "en": "Tap the gram seed, then its group.",
-      "hi": "चने का बीज छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"A gram seed\", then the group \"Living\".",
+      "hi": "कार्ड \"चने का बीज\" छुओ, फिर समूह \"सजीव\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mimosa",
+     "then": "bin:live",
+     "expect": "correct:mimosa",
+     "say": {
+      "en": "Tap the card \"Touch-me-not plant\", then the group \"Living\".",
+      "hi": "कार्ड \"छुईमुई का पौधा\" छुओ, फिर समूह \"सजीव\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:ant",
+     "then": "bin:live",
+     "expect": "correct:ant",
+     "say": {
+      "en": "Tap the card \"An ant\", then the group \"Living\".",
+      "hi": "कार्ड \"एक चींटी\" छुओ, फिर समूह \"सजीव\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mushroom",
+     "then": "bin:live",
+     "expect": "correct:mushroom",
+     "say": {
+      "en": "Tap the card \"A mushroom\", then the group \"Living\".",
+      "hi": "कार्ड \"एक कुकुरमुत्ता\" छुओ, फिर समूह \"सजीव\"."
      }
     },
     {
      "kind": "do",
      "target": "card:car",
+     "then": "bin:non",
      "expect": "correct:car",
      "say": {
-      "en": "Now sort the moving car.",
-      "hi": "अब चलती कार को छाँटो।"
+      "en": "Tap the card \"A moving car\", then the group \"Non-living\".",
+      "hi": "कार्ड \"चलती कार\" छुओ, फिर समूह \"निर्जीव\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:candle",
+     "then": "bin:non",
+     "expect": "correct:candle",
+     "say": {
+      "en": "Tap the card \"A burning candle\", then the group \"Non-living\".",
+      "hi": "कार्ड \"जलती मोमबत्ती\" छुओ, फिर समूह \"निर्जीव\"."
      }
     },
     {
      "kind": "do",
      "target": "card:cloud",
+     "then": "bin:non",
      "expect": "correct:cloud",
      "say": {
-      "en": "Now sort the cloud.",
-      "hi": "अब बादल को छाँटो।"
+      "en": "Tap the card \"A cloud\", then the group \"Non-living\".",
+      "hi": "कार्ड \"एक बादल\" छुओ, फिर समूह \"निर्जीव\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:robot",
+     "then": "bin:non",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"A toy robot\", then the group \"Non-living\".",
+      "hi": "कार्ड \"खिलौना रोबोट\" छुओ, फिर समूह \"निर्जीव\"."
      }
     },
     {
@@ -646,11 +690,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "item:*",
      "expect": "ordered",
      "say": {
-      "en": "Put the other cards in order, then press Check.",
-      "hi": "बाक़ी कार्ड क्रम से लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Place the remaining cards in the right order, until the whole sequence is complete.",
+      "hi": "बाक़ी कार्ड सही क्रम में रखो, जब तक पूरा क्रम न बन जाए।"
      }
     },
     {
@@ -799,11 +843,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "item:*",
      "expect": "ordered",
      "say": {
-      "en": "Put the other cards in order, then press Check.",
-      "hi": "बाक़ी कार्ड क्रम से लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Place the remaining cards in the right order, until the whole sequence is complete.",
+      "hi": "बाक़ी कार्ड सही क्रम में रखो, जब तक पूरा क्रम न बन जाए।"
      }
     },
     {
@@ -959,11 +1003,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "item:*",
      "expect": "ordered",
      "say": {
-      "en": "Put the other cards in order, then press Check.",
-      "hi": "बाक़ी कार्ड क्रम से लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Place the remaining cards in the right order, until the whole sequence is complete.",
+      "hi": "बाक़ी कार्ड सही क्रम में रखो, जब तक पूरा क्रम न बन जाए।"
      }
     },
     {

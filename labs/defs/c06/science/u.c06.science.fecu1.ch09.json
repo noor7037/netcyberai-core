@@ -783,29 +783,82 @@
     },
     {
      "kind": "do",
-     "target": "card:husk",
-     "expect": "correct:husk",
-     "say": {
-      "en": "Tap \"Husk mixed with grain\", then the method.",
-      "hi": "\"अनाज में मिला भूसा\" छुओ, फिर विधि।"
-     }
-    },
-    {
-     "kind": "do",
      "target": "card:stones",
+     "then": "bin:hand",
      "expect": "correct:stones",
      "say": {
-      "en": "Now sort the small stones in dal.",
-      "hi": "अब दाल के छोटे कंकड़ छाँटो।"
+      "en": "Tap the card \"Small stones in dal\", then the group \"Handpicking\".",
+      "hi": "कार्ड \"दाल में छोटे कंकड़\" छुओ, फिर समूह \"हाथ से बीनना\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:chilli",
+     "then": "bin:hand",
+     "expect": "correct:chilli",
+     "say": {
+      "en": "Tap the card \"Green chillies in cooked dalia\", then the group \"Handpicking\".",
+      "hi": "कार्ड \"पके दलिये में हरी मिर्च\" छुओ, फिर समूह \"हाथ से बीनना\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:husk",
+     "then": "bin:winnow",
+     "expect": "correct:husk",
+     "say": {
+      "en": "Tap the card \"Husk mixed with grain\", then the group \"Winnowing\".",
+      "hi": "कार्ड \"अनाज में मिला भूसा\" छुओ, फिर समूह \"फटकना (ओसाई)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:chaff",
+     "then": "bin:winnow",
+     "expect": "correct:chaff",
+     "say": {
+      "en": "Tap the card \"Chaff from threshed paddy\", then the group \"Winnowing\".",
+      "hi": "कार्ड \"गहाई के बाद धान का भूसा\" छुओ, फिर समूह \"फटकना (ओसाई)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:flour",
+     "then": "bin:sieve",
+     "expect": "correct:flour",
+     "say": {
+      "en": "Tap the card \"Bran in wheat flour\", then the group \"Sieving\".",
+      "hi": "कार्ड \"आटे में चोकर\" छुओ, फिर समूह \"छानना (चालना)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:pebbles",
+     "then": "bin:sieve",
+     "expect": "correct:pebbles",
+     "say": {
+      "en": "Tap the card \"Pebbles in sand\", then the group \"Sieving\".",
+      "hi": "कार्ड \"रेत में कंकड़\" छुओ, फिर समूह \"छानना (चालना)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:pins",
+     "then": "bin:magnet",
+     "expect": "correct:pins",
+     "say": {
+      "en": "Tap the card \"Iron pins in sawdust\", then the group \"Using a magnet\".",
+      "hi": "कार्ड \"लकड़ी के बुरादे में लोहे की पिनें\" छुओ, फिर समूह \"चुंबक से\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:butter",
+     "then": "bin:churn",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Butter from curd\", then the group \"Churning\".",
+      "hi": "कार्ड \"दही से मक्खन\" छुओ, फिर समूह \"मथना\"."
      }
     },
     {

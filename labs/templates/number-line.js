@@ -940,6 +940,13 @@
     // ---------- events
     const onDown = (e) => {
       if (e.button !== undefined && e.button > 0) return;
+      // A press that lands on one of the drawn controls is a button press, not the start of a marker drag.
+      // Without this guard the drag starts, sets S.busy, and swallows the control's own click, so on a touch
+      // screen the jump keys do nothing and the marker jumps to wherever the finger was.
+      // The marker itself carries data-key="marker", so the control guard must not swallow a press on the pin:
+      // it is the one element inside a [data-key] that IS the thing you drag.
+      const ctl = e.target && e.target.closest && e.target.closest('[data-key],[data-sign],[data-size]');
+      if (ctl && !(e.target.closest && e.target.closest('.nl-pin'))) return;
       if (S.busy) return;
       if (!api.allowed('marker')) { api.nudge('marker'); return; }
       const rect = svg.getBoundingClientRect();

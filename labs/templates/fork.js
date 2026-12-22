@@ -32,7 +32,7 @@
   const KINDS = [
     ['village', /panchayat|village|gram|rural|farm|well/, T2('Village', 'गाँव')],
     ['booth', /booth|poll|elect|vote|voter|ballot/, T2('Polling booth', 'मतदान केंद्र')],
-    ['school', /school|class|college|student/, T2('School', 'विद्यालय')],
+    ['school', /school|class|college|student/, T2('School', 'स्कूल')],
     ['market', /market|shop|bazaar|bazar|store|consumer|mall/, T2('Market', 'बाज़ार')],
     ['court', /court|judge|law|justice|tribunal/, T2('Court', 'न्यायालय')],
     ['hospital', /hospital|clinic|doctor|health|medic/, T2('Hospital', 'अस्पताल')],
@@ -145,7 +145,12 @@
       events.push('chose:' + ch.id);
     }));
     targets.push('next', 'restart', 'listen');
+    // A scene change is a board event: without it a def cannot name the `next` control in a step,
+    // because advance() emits nothing and the gate refuses `next` at any step that names a choice
+    // in the scene being moved to. Additive: no existing def expects scene:*, so no step can start
+    // matching that did not already. (18 Dec 2026)
     events.push('ended');
+    scenes.forEach((s) => { if (s && s.id) events.push('scene:' + s.id); });
     let wise = true;
     try { wise = !validate(c).length ? analyse(c).wiseEnd : true; } catch (err) { wise = true; }
     if (wise) events.push('ended:good');
@@ -254,7 +259,7 @@
         const sub = S.ended ? T('The path you took', 'आपका रास्ता') : S.chosen ? T('What that leads to', 'इसका नतीजा') : T('Decision ' + (S.path.length + 1), 'निर्णय ' + (S.path.length + 1));
         let key = '';
         if (S.chosen || S.ended) {
-          const label = S.ended ? T('again', 'फिर से') : S.chosen.next === 'end' ? T('finish', 'समाप्त') : T('next', 'आगे');
+          const label = S.ended ? T('again', 'फिर से') : S.chosen.next === 'end' ? T('finish', 'ख़त्म') : T('next', 'आगे');
           const dkey = S.ended ? 'restart' : 'next';
           const ky = cardTop + cardH + 18;
           key = `<g class="fk-hit" data-key="${dkey}" role="button" tabindex="0"><rect x="${W - 118}" y="${ky}" width="108" height="36" rx="8" fill="url(#${u}-br)" stroke="#7A5A12" stroke-width="1.6"/><text x="${W - 64}" y="${ky + 23}" font-size="13" font-weight="800" text-anchor="middle" fill="#3A2A05">${esc(label)}</text></g>`;
@@ -312,6 +317,7 @@
         S.chosen = null;
         if (nx === 'end' || !byId[nx]) { S.ended = true; draw(); api.emit('ended'); if (S.bad === 0) api.emit('ended:good'); api.celebrate(); return; }
         S.at = nx; draw();
+        api.emit('scene:' + S.at);
       }
       function restart() {
         S.at = scenes[0].id; S.chosen = null; S.path = []; S.ended = false; S.good = 0; S.bad = 0;

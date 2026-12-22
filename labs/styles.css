@@ -93,6 +93,7 @@ sub { font-size: .72em; line-height: 0; }
 .spot.loud { animation: loud .5s ease 3; }
 @keyframes loud { 50% { transform: scale(1.08); } }
 [data-glow] { filter: drop-shadow(0 0 8px rgba(255,190,30,.95)); }
+.nudge { margin: 0 0 8px; padding: 7px 10px; border-radius: 10px; background: var(--sunk); border-left: 4px solid var(--sun); color: var(--ink); font-weight: 700; font-size: .95rem; line-height: 1.35; }
 .toast { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 14px; font-weight: 600; z-index: 5; box-shadow: 0 8px 20px rgba(0,0,0,.2); max-width: calc(100% - 32px); text-align: center; animation: toast .25s ease; }
 @keyframes toast { from { opacity: 0; transform: translate(-50%, -6px); } }
 .spark { position: absolute; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 6; animation: spark .9s ease-out forwards; }
@@ -210,10 +211,84 @@ body::before { background: var(--bg); }
   html.embed .labtop h1 { font-size: 1.02rem; }
   html.embed .labtop .sub2 { font-size: .76rem; }
   html.embed .player { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 0; }
-  html.embed .stagewrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4px 10px 6px; overflow: hidden; }
-  html.embed #stage { flex: 1 1 auto; min-height: 0; }
-  html.embed #stage > div { flex: 1 1 auto; min-height: 0; }
+  html.embed .stagewrap { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4px 10px 6px; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  html.embed #stage { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  /* A template's own root is often overflow:hidden, so at phone width its content is clipped and #stage has nothing to
+     scroll - the stage reports scrollHeight == clientHeight while the inner box holds more than it can show, and every
+     control past the fold is unreachable. Let the inner box scroll: the content is the same, it just becomes reachable
+     (found on a 370-wide sequence lab, 18 Dec 2026). */
+  html.embed #stage > div { flex: 1 1 auto; min-height: 0; height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   html.embed #stage svg { max-height: 100%; min-height: 0 !important; }
   html.embed .cue { display: none; }
   html.embed .guide { flex: 0 0 auto; max-height: 40%; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px 10px; }
+}
+
+/* Short box (370x421 and the like). The guide is capped at 40% of the player, which at 421 is 122px of a 305px player
+   and leaves the stage 167. Two changes, both in the shell, measured at 370x421 on the sort, match and grammar labs:
+   the cap drops to 34%, which is the lowest that still shows the step's question in the panel (at 30% match's say block
+   ends below the panel's bottom), and the tutor boilerplate goes - "The tutor sees which lab you are in, the step, your
+   guess and what you did" is 75px of a 122px panel that a child never needs to read. The guide keeps its own text: it
+   is where the question and the answer buttons live, which is why the guide is not the panel that gets compressed to a
+   bar. (18 Dec 2026) */
+@media (max-height: 560px) {
+  html.embed .guide { max-height: 34%; }
+  html.embed .guide .knows { display: none; }
+}
+/* The predict step's options at the short box. Three full-width rows are 166px, and the guide's window at 34% is 103.7,
+   so the question was visible and the thing the child taps to answer it was not - the one combination that makes a lab
+   unanswerable rather than scrollable. As chips in a row they are one line each: the options come up under the question
+   inside the same window, and the say line tightens so the question still fits whole. Nothing is deleted. (18 Dec 2026) */
+@media (max-height: 560px) {
+  html.embed .guide { gap: 4px; }
+  /* The dots are aria-hidden progress, and the kind row already says "Step 1 of 7" in words, so nothing a child reads
+     is lost by dropping them at this height. */
+  html.embed .guide .stepper { display: none; }
+  html.embed .guide .say { font-size: .86rem; line-height: 1.2; }
+  html.embed .guide .kind { font-size: .74rem; gap: 6px; }
+  html.embed .guide .kind .k { padding: 1px 8px; font-size: .72rem; }
+  html.embed .guide .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  html.embed .guide .opts .opt { flex: 1 1 auto; min-height: 34px; padding: 4px 10px; font-size: .84rem; }
+}
+/* Grammar's head row was 24px at EVERY height, not only at the short box, because a grid item with overflow:hidden has
+   an automatic minimum size of 0 and the row shrank to whatever was left. Two corrections, and the second is the one that
+   matters: a min-height on the item SETS the row, so a floor below the content clips just as surely as no floor - on
+   sanskrit's labs, whose how-line wraps to two lines in a 262px column, a 52px floor left the head's own 70px of content
+   spilling 9px each way, the title cut by the stage edge and the second how-line painted on the page background below the
+   band. The row has to be allowed to TAKE its content, not given a bigger number: grid-auto-rows:max-content sizes every
+   row to what it holds, and align-content:start keeps the column packed at the top so the paper follows the head instead
+   of overlapping it. Measured on a one-line-how lab at 370x421 and 370x700, both languages. (18 Dec 2026) */
+html.embed .gr { grid-auto-rows: max-content; align-content: start; }
+
+/* Grammar at the short box: the sentence to fix and the box the child types into were 8px apart at the near edge and
+   3.4 screens apart in fact - the task chip ended at 163.6 and the textarea started at 177.6 in a 185.4 box. The paper
+   and the textarea tighten here and nothing else does: the head keeps its own height because compressing it clipped its
+   title in a screenshot I read, and the step buttons keep the 34px floor. Measured on c05-english-eesa1-ch09-fix at
+   370x421: the sentence and all but the last 23px of the answer box are on one screen, down from 3.4 screens.
+   (18 Dec 2026) */
+@media (max-height: 560px) {
+  /* `.gr` is a grid with height:100% and default align-content, so its rows compressed to fit the box instead of taking
+     their content height - the head row came out 24px around a title, an icon and a how-line that need about 72, and the
+     title was clipped at the top edge at rest. align-content:start gives every row its own height and lets the column
+     scroll, the way .sh and .dt-wrap already do. Same class as the sort bins and the measure band: a row with no floor. */
+  html.embed .gr { gap: 8px; }
+  /* The head row was 24px around a 42.7px block of title and how-line, and the title was clipped at the top edge: an
+     item with overflow:hidden has an automatic minimum size of 0, so in a grid with a definite height its row shrinks to
+     whatever is left. A floor is what it needs, the same as the sort bins and the measure band. 52px is the icon (34)
+     plus the head's own padding, and the column scrolls for the rest. */
+  html.embed .gr-steps { gap: 6px; }
+  html.embed .gr-step { width: 34px; height: 34px; font-size: .9rem; }
+  html.embed .gr-paper { padding: 6px 8px 6px 14px; gap: 6px; }
+  html.embed .gr-task { padding: 3px 9px; font-size: .86rem; line-height: 1.25; }
+  html.embed .gr-ta { min-height: 66px; font-size: 1rem; padding: 6px 9px; line-height: 1.35; }
+  /* The band's how-line goes at this height. A title plus a two-line how-line is 72px of a 185px stage - 39% of the whole
+     stage given to the header, on the one lab type whose point is the box the child types into - and the line restates
+     what the guide's step and the task chip already say on the same screen. Hiding it returns the head to its content:
+     icon plus title. Measured on a one-line-how lab and to be measured on a two-line one. (18 Dec 2026) */
+  html.embed .gr-how { display: none; }
+  /* With the how-line gone the row is held open by the icon (48) plus the head's padding (24) - 72px for a title that
+     needs 20. Icon and padding come down with it, so the band is the title and nothing else. */
+  html.embed .gr-ico { width: 26px; height: 26px; border-radius: 8px; }
+  html.embed .gr-ico svg { width: 18px; height: 18px; }
+  html.embed .gr-head { padding: 4px 8px; gap: 8px; }
+  html.embed .gr-title { font-size: 1rem; }
 }

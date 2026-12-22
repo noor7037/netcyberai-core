@@ -2,12 +2,18 @@
  "chapter_key": "u.c06.social_science.fees1.ch07",
  "class": 6,
  "subject_id": "social_science",
- "title": "India's Cultural Roots",
+ "title": {
+  "en": "India's Cultural Roots",
+  "hi": "भारत की सांस्कृतिक जड़ें"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/fees107.pdf",
  "topics": [
   {
    "n": "7.1",
-   "title": "The Vedas and the oral tradition",
+   "title": {
+    "en": "The Vedas and the oral tradition",
+    "hi": "वेद और मौखिक परंपरा"
+   },
    "labs": [
     "c06-social_science-fees1-ch07-oral"
    ],
@@ -15,7 +21,10 @@
   },
   {
    "n": "7.2",
-   "title": "Vedic society and choosing leaders",
+   "title": {
+    "en": "Vedic society and choosing leaders",
+    "hi": "वैदिक समाज और नेता चुनना"
+   },
    "labs": [
     "c06-social_science-fees1-ch07-leader"
    ],
@@ -23,7 +32,10 @@
   },
   {
    "n": "7.3",
-   "title": "Folk and classical traditions",
+   "title": {
+    "en": "Folk and classical traditions",
+    "hi": "लोक और शास्त्रीय परंपराएँ"
+   },
    "labs": [
     "c06-social_science-fees1-ch07-traditions"
    ],
@@ -31,7 +43,10 @@
   },
   {
    "n": "7.4",
-   "title": "Buddhism and Jainism; the Upanishads",
+   "title": {
+    "en": "Buddhism and Jainism; the Upanishads",
+    "hi": "बौद्ध और जैन धर्म; उपनिषद"
+   },
    "labs": [
     "c06-social_science-fees1-ch07-terms"
    ],
@@ -39,7 +54,10 @@
   },
   {
    "n": "7.5",
-   "title": "Stories that carry values",
+   "title": {
+    "en": "Stories that carry values",
+    "hi": "मूल्य ले चलने वाली कहानियाँ"
+   },
    "labs": [],
    "why_no_lab": "Stories are best heard and told; the reader and a class story-circle teach them better than a lab."
   }
@@ -48,96 +66,167 @@
   {
    "id": "c06-social_science-fees1-ch07-oral",
    "topic": "7.1",
-   "template": "sequence",
+   "template": "sortbins",
    "title": {
-    "en": "How a verse is passed on by memory",
-    "hi": "स्मृति से श्लोक कैसे आगे बढ़ता है"
+    "en": "Kept by heart, or kept in writing",
+    "hi": "याद से बचा, या लिखकर बचा"
    },
-   "minutes": 4,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "bins": [
+     {
+      "id": "heart",
+      "label": {
+       "en": "Kept by heart",
+       "hi": "याद से बचाया"
+      }
+     },
+     {
+      "id": "writing",
+      "label": {
+       "en": "Written down",
+       "hi": "लिखकर बचाया"
+      }
+     }
+    ],
     "items": [
      {
-      "id": "recite",
+      "id": "hymns",
       "text": {
-       "en": "The teacher recites a verse slowly and clearly",
-       "hi": "गुरु श्लोक धीरे और साफ़ बोलते हैं"
-      }
+       "en": "hymns recited",
+       "hi": "सूक्त पढ़ना"
+      },
+      "bin": "heart"
      },
      {
-      "id": "repeat",
+      "id": "manuscript",
       "text": {
-       "en": "The students repeat it aloud together",
-       "hi": "शिष्य उसे साथ मिलकर दोहराते हैं"
-      }
+       "en": "palm leaf copy",
+       "hi": "ताड़पत्र नकल"
+      },
+      "bin": "writing"
      },
      {
-      "id": "practise",
+      "id": "weddingsong",
       "text": {
-       "en": "They practise until every sound is right",
-       "hi": "वे तब तक अभ्यास करते हैं जब तक हर ध्वनि सही न हो"
-      }
+       "en": "wedding song",
+       "hi": "शादी का गीत"
+      },
+      "bin": "heart"
      },
      {
-      "id": "memory",
+      "id": "pillar",
       "text": {
-       "en": "Each student knows it by heart",
-       "hi": "हर शिष्य को वह कंठस्थ हो जाता है"
-      }
+       "en": "pillar order",
+       "hi": "खंभे पर आदेश"
+      },
+      "bin": "writing"
      },
      {
-      "id": "teach",
+      "id": "grandmother",
       "text": {
-       "en": "Later they teach it to the next group",
-       "hi": "आगे चलकर वे उसे अगली टोली को सिखाते हैं"
-      }
+       "en": "grandmother story",
+       "hi": "नानी की कहानी"
+      },
+      "bin": "heart"
+     },
+     {
+      "id": "scribe",
+      "text": {
+       "en": "scribe made copy",
+       "hi": "लिखने वाले की नकल"
+      },
+      "bin": "writing"
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "slip:hymns",
+     "then": "bin:heart",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is about students reciting the hymns. Sort it.",
+      "hi": "सबसे ऊपर की परची विद्यार्थियों के सूक्त पढ़ने की है। उसे छाँटो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Before books were common, how could a long text be saved?",
-      "hi": "जब पुस्तकें आम नहीं थीं, तब कोई लंबा ग्रंथ कैसे बचाया जा सकता था?"
+      "en": "Were the Vedas written down as soon as they were composed?",
+      "hi": "जब वेद बने, तभी वे लिखे गए थे?"
      },
      "options": [
       {
-       "id": "memory",
-       "en": "By learning it by heart and teaching it",
-       "hi": "उसे कंठस्थ करके और सिखाकर"
+       "id": "no",
+       "en": "No, they were kept by heart first",
+       "hi": "नहीं, पहले याद से रखे गए"
       },
       {
-       "id": "phone",
-       "en": "By saving it on a phone",
-       "hi": "फ़ोन में सहेजकर"
+       "id": "yes",
+       "en": "Yes, as soon as they were made",
+       "hi": "हाँ, बनते ही लिखे गए"
       }
      ],
-     "answer": "memory"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "item:recite",
-     "expect": "placed:recite",
+     "target": "slip:manuscript",
+     "then": "bin:writing",
+     "expect": "sorted:right",
      "say": {
-      "en": "Tap the first step in your mind and place it where you think it goes.",
-      "hi": "पहला क़दम सोचकर उसे उस खाने में रखो जहाँ वह तुम्हें सही लगे।"
+      "en": "Sort the palm-leaf manuscript.",
+      "hi": "ताड़पत्र की पांडुलिपि को छाँटो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "slip:weddingsong",
+     "then": "bin:heart",
+     "expect": "sorted:right",
      "say": {
-      "en": "Put all five steps in order and press check.",
-      "hi": "पाँचों क़दम क्रम में लगाओ और जाँचो पर टैप करो।"
+      "en": "Sort the wedding song.",
+      "hi": "शादी के गीत को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:pillar",
+     "then": "bin:writing",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the king's order on stone.",
+      "hi": "पत्थर पर खुदे राजा के आदेश को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:grandmother",
+     "then": "bin:heart",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the grandmother's story.",
+      "hi": "और नानी की कहानी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:scribe",
+     "then": "bin:writing",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the scribe's copy.",
+      "hi": "और लिखने वाले की नक़ल।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Vedas were passed on by speaking and listening for a very long time. Teachers took great care over every sound and pause, and students repeated until the verse was perfect. A text kept this way is called an oral tradition. It lasted because each generation took the duty of teaching the next.",
-      "hi": "वेद बहुत लंबे समय तक बोलने और सुनने से आगे बढ़ते रहे। गुरु हर ध्वनि और ठहराव पर बहुत ध्यान देते थे और शिष्य तब तक दोहराते थे जब तक श्लोक ठीक न हो जाए। इस तरह सँभाला गया ज्ञान मौखिक परंपरा कहलाता है। यह इसलिए टिका क्योंकि हर पीढ़ी ने अगली को सिखाने की ज़िम्मेदारी निभाई।"
+      "en": "The Vedas were composed in Sanskrit and passed from teacher to student for centuries before anyone wrote them down. Students learned them by repeating them aloud, keeping the sound exactly. That is why the words reached us at all: a text kept by heart can travel through a time when nobody writes it.",
+      "hi": "वेद संस्कृत में बने और सदियों तक गुरु से शिष्य तक चलते रहे, इससे पहले कि कोई उन्हें लिखे। विद्यार्थी उन्हें बोलकर दोहराते हुए याद करते थे और आवाज़ ज्यों की त्यों रखते थे। इसी वजह से शब्द हम तक पहुँचे: याद से रखा पाठ उस समय को भी पार कर जाता है जब कोई उसे लिखता नहीं।"
      }
     },
     {
@@ -145,38 +234,110 @@
      "items": [
       {
        "q": {
-        "en": "What is an oral tradition?",
-        "hi": "मौखिक परंपरा क्या है?"
+        "en": "How were the Vedas kept before they were written down?",
+        "hi": "लिखे जाने से पहले वेद कैसे रखे गए?"
        },
        "options": [
         {
-         "en": "Knowledge passed on by speaking and listening",
-         "hi": "बोलने और सुनने से आगे बढ़ा ज्ञान"
+         "en": "By students memorising and reciting them",
+         "hi": "विद्यार्थियों के याद करने और पढ़ने से"
         },
         {
-         "en": "Knowledge printed in books",
-         "hi": "पुस्तकों में छपा ज्ञान"
+         "en": "By cutting them into stone for a temple wall",
+         "hi": "मंदिर की दीवार के लिए पत्थर पर खोदकर"
         },
         {
-         "en": "Knowledge kept on computers",
-         "hi": "कंप्यूटरों में रखा ज्ञान"
+         "en": "By printing them in books",
+         "hi": "किताबों में छापकर"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "In an oral tradition people remember and tell, rather than read.",
-        "hi": "मौखिक परंपरा में लोग पढ़ने के बजाय याद रखते और सुनाते हैं।"
+        "en": "Right. The sound was passed on by reciting it.",
+        "hi": "सही। आवाज़ पढ़कर आगे बढ़ाई गई।"
        },
        "wrong": [
         "",
         {
-         "en": "Printing came much later than the Vedic age.",
-         "hi": "छपाई वैदिक काल से बहुत बाद आई।"
+         "en": "Stone inscriptions are a written way of keeping words.",
+         "hi": "पत्थर के अभिलेख शब्द रखने का लिखित तरीक़ा हैं।"
         },
         {
-         "en": "Computers are very recent. The oral tradition is thousands of years old.",
-         "hi": "कंप्यूटर बहुत नए हैं। मौखिक परंपरा हज़ारों साल पुरानी है।"
+         "en": "Printing came thousands of years later.",
+         "hi": "छपाई हज़ारों साल बाद आई।"
         }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which of these is kept by heart rather than in writing?",
+        "hi": "इनमें से कौन याद से रखा जाता है, लिखकर नहीं?"
+       },
+       "options": [
+        {
+         "en": "A palm-leaf manuscript",
+         "hi": "ताड़पत्र की पांडुलिपि"
+        },
+        {
+         "en": "A song sung at a wedding",
+         "hi": "शादी में गाया जाने वाला गीत"
+        },
+        {
+         "en": "An order cut into a pillar",
+         "hi": "खंभे पर खुदा आदेश"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. It passes from singer to singer, not from page to page.",
+        "hi": "सही। वह गाने वाले से गाने वाले तक जाता है, पन्ने से पन्ने तक नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "A manuscript is written.",
+         "hi": "पांडुलिपि लिखी होती है।"
+        },
+        "",
+        {
+         "en": "A carved order is written in stone.",
+         "hi": "खुदा आदेश पत्थर में लिखा होता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does it matter that the recitation kept the sound exactly?",
+        "hi": "यह क्यों मायने रखता है कि पाठ में आवाज़ ज्यों की त्यों रही?"
+       },
+       "options": [
+        {
+         "en": "Because it made the hymns shorter",
+         "hi": "क्योंकि इससे सूक्त छोटे हो गए"
+        },
+        {
+         "en": "Because it helped people write much faster than they could by hand alone",
+         "hi": "क्योंकि इससे लोग हाथ से लिखने से कहीं ज़्यादा जल्दी लिखने लगे"
+        },
+        {
+         "en": "Because a text kept by heart survives only if the words stay the same",
+         "hi": "क्योंकि याद से रखा पाठ तभी बचता है जब शब्द वही रहें"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. Exact recitation is what makes memory a safe store.",
+        "hi": "सही। ठीक-ठीक पाठ ही याद को भरोसेमंद भंडार बनाता है।"
+       },
+       "wrong": [
+        {
+         "en": "The length did not change.",
+         "hi": "लंबाई नहीं बदली।"
+        },
+        {
+         "en": "Writing came later and was not the point.",
+         "hi": "लिखना बाद में आया और बात वह नहीं थी।"
+        },
+        ""
        ]
       }
      ]
@@ -184,8 +345,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Learn a short poem by heart and teach it to a friend without writing it down. Was it easy to keep every word?",
-      "hi": "कोई छोटी कविता कंठस्थ करो और बिना लिखे दोस्त को सिखाओ। क्या हर शब्द ठीक रखना आसान था?"
+      "en": "Sort every slip again, then name one thing you know by heart and say how you learned it.",
+      "hi": "सारी परचियाँ फिर छाँटो, फिर बताओ कि तुम्हें क्या ज़बानी याद है और वह कैसे सीखा।"
      }
     }
    ]
@@ -193,149 +354,167 @@
   {
    "id": "c06-social_science-fees1-ch07-leader",
    "topic": "7.2",
-   "template": "scenario",
+   "template": "sortbins",
    "title": {
-    "en": "Choosing a leader",
-    "hi": "नेता चुनना"
+    "en": "What the sources say a raja did",
+    "hi": "स्रोत राजा के बारे में क्या कहते हैं"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "class",
-    "role": {
-     "en": "A student in your class",
-     "hi": "तुम्हारी कक्षा के एक विद्यार्थी"
-    },
-    "scenes": [
+    "bins": [
      {
-      "id": "start",
-      "text": {
-       "en": "Your class must choose a monitor for the term. How will you decide?",
-       "hi": "तुम्हारी कक्षा को इस सत्र के लिए मॉनिटर चुनना है। तुम कैसे तय करोगे?"
-      },
-      "choices": [
-       {
-        "id": "vote",
-        "text": {
-         "en": "Everyone suggests names, speaks, and then votes",
-         "hi": "सब नाम सुझाएँ, अपनी बात रखें, फिर मतदान करें"
-        },
-        "next": "result",
-        "feedback": {
-         "en": "Everyone gets a say, so the choice belongs to the whole class.",
-         "hi": "हर किसी को बोलने का मौक़ा मिलता है, इसलिए चुनाव पूरी कक्षा का होता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "friend",
-        "text": {
-         "en": "The loudest student names his friend",
-         "hi": "सबसे ज़ोर से बोलने वाला अपने दोस्त का नाम बता दे"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Only one voice counted. Many classmates will feel left out.",
-         "hi": "केवल एक आवाज़ गिनी गई। कई सहपाठी छूटा हुआ महसूस करेंगे।"
-        },
-        "good": false
-       },
-       {
-        "id": "draw",
-        "text": {
-         "en": "Pick a name by chance and do not discuss",
-         "hi": "बिना चर्चा के पर्ची से नाम निकाल लें"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Chance ignores the qualities the class wants in a leader.",
-         "hi": "संयोग उन गुणों को अनदेखा करता है जो कक्षा नेता में चाहती है।"
-        },
-        "good": false
-       }
-      ]
+      "id": "says",
+      "label": {
+       "en": "Source says",
+       "hi": "स्रोत कहता है"
+      }
      },
      {
-      "id": "result",
+      "id": "notsays",
+      "label": {
+       "en": "Source not",
+       "hi": "स्रोत नहीं"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "war",
       "text": {
-       "en": "The class has chosen a monitor. A month later, some students think the monitor is not fair. What now?",
-       "hi": "कक्षा ने मॉनिटर चुन लिया। एक महीने बाद कुछ विद्यार्थियों को लगता है कि मॉनिटर निष्पक्ष नहीं है। अब क्या करें?"
+       "en": "led in war",
+       "hi": "युद्ध में नेता"
       },
-      "choices": [
-       {
-        "id": "talk",
-        "text": {
-         "en": "Speak openly in class and agree on how to fix it",
-         "hi": "कक्षा में खुलकर बात करें और सुधार का तरीक़ा तय करें"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "A society that chooses its leaders can also ask them to do better.",
-         "hi": "जो समाज अपने नेता चुनता है, वह उनसे बेहतर करने को भी कह सकता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "quiet",
-        "text": {
-         "en": "Say nothing and stay unhappy",
-         "hi": "चुप रहें और नाख़ुश रहें"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Staying silent means problems are never solved.",
-         "hi": "चुप रहने से समस्याएँ कभी हल नहीं होतीं।"
-        },
-        "good": false
-       }
-      ]
+      "bin": "says"
+     },
+     {
+      "id": "cattle",
+      "text": {
+       "en": "protected cattle",
+       "hi": "गाय-धन की रक्षा"
+      },
+      "bin": "says"
+     },
+     {
+      "id": "gifts",
+      "text": {
+       "en": "gifts to priests",
+       "hi": "पुरोहितों को दान"
+      },
+      "bin": "says"
+     },
+     {
+      "id": "assembly",
+      "text": {
+       "en": "sabha decided",
+       "hi": "सभा से तय"
+      },
+      "bin": "says"
+     },
+     {
+      "id": "alone",
+      "text": {
+       "en": "ruled all alone",
+       "hi": "अकेले राज किया"
+      },
+      "bin": "notsays"
+     },
+     {
+      "id": "god",
+      "text": {
+       "en": "worshipped as god",
+       "hi": "देवता जैसी पूजा"
+      },
+      "bin": "notsays"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "choice:start:vote",
-     "expect": "chose:vote",
+     "target": "slip:war",
+     "then": "bin:says",
+     "expect": "sorted:right",
      "say": {
-      "en": "Choose how your class should pick the monitor.",
-      "hi": "चुनो कि कक्षा को मॉनिटर कैसे चुनना चाहिए।"
+      "en": "The top slip says the raja led in war. Sort it.",
+      "hi": "सबसे ऊपर की परची कहती है कि राजा युद्ध का नेता था। उसे छाँटो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What do you think helps a group most: leaders chosen by everyone, or leaders who just take charge?",
-      "hi": "तुम्हें क्या लगता है, समूह के लिए क्या बेहतर है: सबके चुने नेता या ख़ुद बन गए नेता?"
+      "en": "Did a raja in the Vedic hymns decide everything alone?",
+      "hi": "वैदिक सूक्तों का राजा सब कुछ अकेले तय करता था?"
      },
      "options": [
       {
-       "id": "chosen",
-       "en": "Leaders chosen by everyone",
-       "hi": "सबके चुने नेता"
+       "id": "alone",
+       "en": "Yes, alone",
+       "hi": "हाँ, अकेले"
       },
       {
-       "id": "take",
-       "en": "Leaders who take charge",
-       "hi": "ख़ुद बन गए नेता"
+       "id": "with",
+       "en": "No, with assemblies",
+       "hi": "नहीं, सभाओं के साथ"
       }
      ],
-     "answer": "chosen"
+     "answer": "with"
     },
     {
      "kind": "do",
-     "target": "choice:result:talk",
-     "expect": "chose:talk",
+     "target": "slip:cattle",
+     "then": "bin:says",
+     "expect": "sorted:right",
      "say": {
-      "en": "A month has passed. Choose what to do about the complaint.",
-      "hi": "एक महीना बीत गया। शिकायत के बारे में क्या करना है, चुनो।"
+      "en": "Sort the protection of cattle and people.",
+      "hi": "गाय-धन और लोगों की रक्षा को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:gifts",
+     "then": "bin:says",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the gifts to the priests.",
+      "hi": "पुरोहितों को दान को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:assembly",
+     "then": "bin:says",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the sabha and the samiti.",
+      "hi": "सभा और समिति को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:alone",
+     "then": "bin:notsays",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Now the slip that says he ruled alone. Sort it.",
+      "hi": "अब वह परची जो कहती है कि वह अकेले राज करता था। उसे छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:god",
+     "then": "bin:notsays",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the slip about being worshipped as a god.",
+      "hi": "और देवता की तरह पूजे जाने वाली परची।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Many ancient groups met in assemblies to discuss and choose their leaders. A society that chooses its leaders gives people a voice, makes leaders answerable to them, and lets problems be talked about openly. This idea lives on in our democracy today.",
-      "hi": "कई प्राचीन समूह सभाओं में मिलकर चर्चा करते और अपने नेता चुनते थे। जो समाज अपने नेता चुनता है, वह लोगों को आवाज़ देता है, नेताओं को उनके प्रति उत्तरदायी बनाता है और समस्याओं पर खुलकर बात करने देता है। यही विचार आज हमारे लोकतंत्र में जीवित है।"
+      "en": "The sources describe a raja who led in war, protected the cattle and the people, and gave gifts to the priests who sang the hymns. They also name two assemblies, the sabha and the samiti, which had a say in the tribe's affairs. What they do not describe is a king ruling alone and worshipped as a god: that picture belongs to a much later time, and reading it back into the hymns would be our mistake, not theirs.",
+      "hi": "स्रोत ऐसे राजा का वर्णन करते हैं जो युद्ध का नेता था, गाय-धन और लोगों की रक्षा करता था, और सूक्त गाने वाले पुरोहितों को दान देता था। वे दो सभाओं, सभा और समिति, का नाम भी लेते हैं, जिनकी कबीले के कामों में बात चलती थी। जो वे नहीं बताते, वह है अकेले राज करने वाला और देवता की तरह पूजा जाने वाला राजा: वह तस्वीर बहुत बाद की है, और उसे सूक्तों में पीछे की ओर पढ़ना हमारी ग़लती होगी, उनकी नहीं।"
      }
     },
     {
@@ -343,38 +522,110 @@
      "items": [
       {
        "q": {
-        "en": "How does choosing a leader together help?",
-        "hi": "साथ मिलकर नेता चुनना कैसे मदद करता है?"
+        "en": "Which two assemblies do the Vedic sources name?",
+        "hi": "वैदिक स्रोत किन दो सभाओं का नाम लेते हैं?"
        },
        "options": [
         {
-         "en": "Everyone has a voice and can ask the leader to do better",
-         "hi": "सबकी आवाज़ होती है और नेता से बेहतर करने को कहा जा सकता है"
+         "en": "The sabha and the samiti",
+         "hi": "सभा और समिति"
         },
         {
-         "en": "It makes the group quarrel",
-         "hi": "इससे समूह झगड़ता है"
+         "en": "The panchayat and the jirga",
+         "hi": "पंचायत और जिरगा"
         },
         {
-         "en": "It saves time by skipping the discussion",
-         "hi": "चर्चा छोड़कर समय बचता है"
+         "en": "The senate and the council",
+         "hi": "सीनेट और परिषद"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A leader chosen by many answers to many.",
-        "hi": "जिसे कई लोग चुनते हैं, वह कई लोगों के प्रति उत्तरदायी होता है।"
+        "en": "Right. Both names appear in the Vedic texts.",
+        "hi": "सही। दोनों नाम वैदिक पाठों में आते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Open talk helps people agree. It does not make them quarrel.",
-         "hi": "खुली बातचीत से लोग सहमत होते हैं। इससे झगड़ा नहीं होता।"
+         "en": "Those are assemblies of other places and times.",
+         "hi": "वे और जगहों और समयों की सभाएँ हैं।"
         },
         {
-         "en": "Skipping the discussion leaves people unheard, which is exactly the problem.",
-         "hi": "चर्चा छोड़ने से लोग अनसुने रह जाते हैं, यही तो समस्या है।"
+         "en": "Those names are not Vedic.",
+         "hi": "वे नाम वैदिक नहीं हैं।"
         }
+       ]
+      },
+      {
+       "q": {
+        "en": "What was the raja's work in war?",
+        "hi": "युद्ध में राजा का काम क्या था?"
+       },
+       "options": [
+        {
+         "en": "He stayed behind and wrote",
+         "hi": "वह पीछे रहकर लिखता था"
+        },
+        {
+         "en": "He led the tribe",
+         "hi": "वह कबीले का नेतृत्व करता था"
+        },
+        {
+         "en": "He sent the priests to fight",
+         "hi": "वह पुरोहितों को लड़ने भेजता था"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The hymns call him the leader in battle.",
+        "hi": "सही। सूक्त उसे युद्ध का नेता कहते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Writing the hymns was the priests' work.",
+         "hi": "सूक्त लिखना पुरोहितों का काम था।"
+        },
+        "",
+        {
+         "en": "Priests sang; the raja led.",
+         "hi": "पुरोहित गाते थे; राजा नेतृत्व करता था।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A film shows a Vedic raja ruling alone as a god. What is wrong with that picture?",
+        "hi": "एक फ़िल्म वैदिक राजा को देवता की तरह अकेले राज करते दिखाती है। उस तस्वीर में क्या ग़लत है?"
+       },
+       "options": [
+        {
+         "en": "Nothing, that is how it was in every kingdom of that age",
+         "hi": "कुछ नहीं, उस ज़माने के हर राज्य में ऐसा ही होता था"
+        },
+        {
+         "en": "Vedic rajas did not exist",
+         "hi": "वैदिक राजा थे ही नहीं"
+        },
+        {
+         "en": "It puts a later idea of kingship into an earlier time",
+         "hi": "वह बाद की राज-कल्पना को पहले के समय में रख देती है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. The sources name assemblies, so ruling alone is not what they describe.",
+        "hi": "सही। स्रोत सभाओं का नाम लेते हैं, इसलिए अकेले राज करना उनका बताया हुआ नहीं है।"
+       },
+       "wrong": [
+        {
+         "en": "The hymns describe assemblies with a say.",
+         "hi": "सूक्त ऐसी सभाएँ बताते हैं जिनकी बात चलती थी।"
+        },
+        {
+         "en": "Rajas are named throughout the hymns.",
+         "hi": "सूक्तों में राजाओं का नाम आता है।"
+        },
+        ""
        ]
       }
      ]
@@ -382,167 +633,176 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Play again and choose a different way. Which path felt fairest to you?",
-      "hi": "फिर खेलो और अलग तरीक़ा चुनो। कौन-सा रास्ता तुम्हें सबसे निष्पक्ष लगा?"
+      "en": "Sort every slip again, then say which two slips you would need in order to argue that the raja did not rule alone.",
+      "hi": "सारी परचियाँ फिर छाँटो, फिर बताओ कि यह दिखाने के लिए कौन-सी दो परचियाँ चाहिए कि राजा अकेले नहीं राज करता था।"
      }
     }
    ]
   },
   {
    "id": "c06-social_science-fees1-ch07-traditions",
-   "topic": "7.2",
-   "template": "sort",
+   "topic": "7.3",
+   "template": "sortbins",
    "title": {
-    "en": "Folk or classical?",
-    "hi": "लोक या शास्त्रीय?"
+    "en": "Folk tradition and classical tradition",
+    "hi": "लोक परंपरा और शास्त्रीय परंपरा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "bins": [
      {
-      "id": "classical",
+      "id": "folk",
       "label": {
-       "en": "Classical",
-       "hi": "शास्त्रीय"
+       "en": "Folk way",
+       "hi": "लोक परंपरा"
       }
      },
      {
-      "id": "folk",
+      "id": "classical",
       "label": {
-       "en": "Folk",
-       "hi": "लोक"
+       "en": "Classical way",
+       "hi": "शास्त्रीय"
       }
      }
     ],
-    "cards": [
+    "items": [
      {
-      "id": "bharat",
+      "id": "harvest",
       "text": {
-       "en": "Bharatanatyam",
-       "hi": "भरतनाट्यम"
+       "en": "harvest song",
+       "hi": "कटाई का गीत"
       },
-      "bin": "classical",
-      "why": {
-       "en": "It follows rules laid down in old texts and is learned for years from a guru.",
-       "hi": "यह प्राचीन ग्रंथों के नियमों पर चलता है और गुरु से वर्षों सीखा जाता है।"
-      }
+      "bin": "folk"
      },
      {
-      "id": "kathak",
+      "id": "natyashastra",
       "text": {
-       "en": "Kathak",
-       "hi": "कथक"
+       "en": "drama treatise",
+       "hi": "नाट्य का शास्त्र"
       },
-      "bin": "classical",
-      "why": {
-       "en": "Kathak has a formal grammar of steps and expression, taught by gurus.",
-       "hi": "कथक में क़दमों और भाव की औपचारिक व्याकरण है, जो गुरु सिखाते हैं।"
-      }
+      "bin": "classical"
      },
      {
-      "id": "odissi",
+      "id": "tale",
       "text": {
-       "en": "Odissi",
-       "hi": "ओडिसी"
+       "en": "night tale",
+       "hi": "रात की कहानी"
       },
-      "bin": "classical",
-      "why": {
-       "en": "It is a classical dance form of Odisha with fixed poses and training.",
-       "hi": "यह ओडिशा की शास्त्रीय नृत्य शैली है, जिसकी निश्चित मुद्राएँ और प्रशिक्षण है।"
-      }
+      "bin": "folk"
      },
      {
-      "id": "garba",
+      "id": "epic",
       "text": {
-       "en": "Garba of Gujarat",
-       "hi": "गुजरात का गरबा"
+       "en": "fixed metre epic",
+       "hi": "तय छंद महाकाव्य"
       },
-      "bin": "folk",
-      "why": {
-       "en": "Garba grows among ordinary people at festivals; anyone can join in.",
-       "hi": "गरबा त्योहारों में आम लोगों के बीच पनपा है; कोई भी शामिल हो सकता है।"
-      }
+      "bin": "classical"
      },
      {
-      "id": "bhangra",
+      "id": "dance",
       "text": {
-       "en": "Bhangra of Punjab",
-       "hi": "पंजाब का भांगड़ा"
+       "en": "village dance",
+       "hi": "गाँव का नाच"
       },
-      "bin": "folk",
-      "why": {
-       "en": "It began as a dance of farmers at harvest time.",
-       "hi": "इसकी शुरुआत फ़सल के समय किसानों के नृत्य के रूप में हुई।"
-      }
+      "bin": "folk"
      },
      {
-      "id": "bihu",
+      "id": "grammar",
       "text": {
-       "en": "Bihu dance of Assam",
-       "hi": "असम का बिहू नृत्य"
+       "en": "grammar rules",
+       "hi": "भाषा का व्याकरण"
       },
-      "bin": "folk",
-      "why": {
-       "en": "Bihu is danced in villages at the festival of the same name.",
-       "hi": "बिहू इसी नाम के त्योहार पर गाँवों में किया जाता है।"
-      }
+      "bin": "classical"
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "slip:harvest",
+     "then": "bin:folk",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip is a harvest song. Sort it.",
+      "hi": "सबसे ऊपर की परची कटाई का गीत है। उसे छाँटो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which is learned for years from a guru, with rules from old texts?",
-      "hi": "कौन वर्षों तक गुरु से सीखा जाता है, पुराने ग्रंथों के नियमों के साथ?"
+      "en": "Is a treatise with fixed rules folk or classical?",
+      "hi": "तय नियमों वाला शास्त्र लोक है या शास्त्रीय?"
      },
      "options": [
       {
        "id": "classical",
-       "en": "A classical dance",
-       "hi": "शास्त्रीय नृत्य"
+       "en": "Classical",
+       "hi": "शास्त्रीय"
       },
       {
        "id": "folk",
-       "en": "A folk dance",
-       "hi": "लोक नृत्य"
+       "en": "Folk",
+       "hi": "लोक"
       }
      ],
      "answer": "classical"
     },
     {
      "kind": "do",
-     "target": "card:bharat",
-     "expect": "correct:bharat",
+     "target": "slip:natyashastra",
+     "then": "bin:classical",
+     "expect": "sorted:right",
      "say": {
-      "en": "Place Bharatanatyam in the right group.",
-      "hi": "भरतनाट्यम को सही समूह में रखो।"
+      "en": "Sort the treatise on drama and music.",
+      "hi": "नाट्य और संगीत के शास्त्र को छाँटो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:garba",
-     "expect": "correct:garba",
+     "target": "slip:tale",
+     "then": "bin:folk",
+     "expect": "sorted:right",
      "say": {
-      "en": "Now place Garba.",
-      "hi": "अब गरबा रखो।"
+      "en": "Sort the tale told at night.",
+      "hi": "रात की कहानी को छाँटो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slip:epic",
+     "then": "bin:classical",
+     "expect": "sorted:right",
      "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो पर टैप करो।"
+      "en": "Sort the epic in a fixed metre.",
+      "hi": "तय छंद वाले महाकाव्य को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:dance",
+     "then": "bin:folk",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the village dance.",
+      "hi": "गाँव के नाच को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:grammar",
+     "then": "bin:classical",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the grammar.",
+      "hi": "और व्याकरण।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Classical arts follow rules written down in old texts and are learned slowly from a teacher. Folk arts grow in ordinary village and town life, are shared in festivals and fairs, and are learned just by joining in. Both are rich parts of India's culture and they influence each other.",
-      "hi": "शास्त्रीय कलाएँ पुराने ग्रंथों में लिखे नियमों पर चलती हैं और गुरु से धीरे-धीरे सीखी जाती हैं। लोक कलाएँ आम गाँव और नगर के जीवन में पनपती हैं, त्योहारों और मेलों में बाँटी जाती हैं और बस शामिल होकर सीख ली जाती हैं। दोनों भारतीय संस्कृति के समृद्ध भाग हैं और एक-दूसरे को प्रभावित करती हैं।"
+      "en": "The two traditions are not two ranks. Folk tradition lives with the people who sing and tell it, has no fixed text and no single author. Classical tradition is fixed in a text, taught in a set way, and learned exactly. The same story can travel both ways: a tale told at night in a village may later be written in Sanskrit in a book of animal stories, and then it is both a folk story and a classical text.",
+      "hi": "दोनों परंपराएँ दो दर्जे नहीं हैं। लोक परंपरा उन लोगों के साथ रहती है जो उसे गाते और सुनाते हैं, उसका तय पाठ और एक लेखक नहीं होता। शास्त्रीय परंपरा पाठ में तय होती है, तय तरीक़े से सिखाई जाती है और ठीक-ठीक सीखी जाती है। एक ही कहानी दोनों रास्तों से चल सकती है: गाँव में रात को सुनाई कहानी बाद में संस्कृत की पशु-कथाओं की किताब में लिखी जा सकती है, और तब वह लोक कथा भी है और शास्त्रीय पाठ भी।"
      }
     },
     {
@@ -550,38 +810,110 @@
      "items": [
       {
        "q": {
-        "en": "How is a folk dance usually learned?",
-        "hi": "लोक नृत्य आम तौर पर कैसे सीखा जाता है?"
+        "en": "What makes a tradition classical rather than folk?",
+        "hi": "परंपरा लोक नहीं, शास्त्रीय कब होती है?"
        },
        "options": [
         {
-         "en": "By joining in at festivals and gatherings",
-         "hi": "त्योहारों और सभाओं में शामिल होकर"
+         "en": "It is fixed in a text and taught in a set way",
+         "hi": "वह पाठ में तय हो और तय तरीक़े से सिखाई जाए"
         },
         {
-         "en": "Only from a written grammar",
-         "hi": "केवल लिखित व्याकरण से"
+         "en": "It is older",
+         "hi": "वह पुरानी हो"
         },
         {
-         "en": "Only in a university",
-         "hi": "केवल विश्वविद्यालय में"
+         "en": "It is sung by many more people than the other one is",
+         "hi": "उसे दूसरी परंपरा से कहीं ज़्यादा लोग गाते हों"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Folk arts spread by taking part, in homes, villages and fairs.",
-        "hi": "लोक कलाएँ घरों, गाँवों और मेलों में भाग लेने से फैलती हैं।"
+        "en": "Right. A fixed text that is taught is what makes it classical.",
+        "hi": "सही। तय पाठ जो सिखाया जाए, वही उसे शास्त्रीय बनाता है।"
        },
        "wrong": [
         "",
         {
-         "en": "A written grammar is the mark of classical arts.",
-         "hi": "लिखित व्याकरण शास्त्रीय कलाओं की पहचान है।"
+         "en": "Age is not the difference; both are old.",
+         "hi": "उम्र फ़र्क़ नहीं है; दोनों पुरानी हैं।"
         },
         {
-         "en": "Folk arts need no university. Anyone can learn them from family and neighbours.",
-         "hi": "लोक कलाओं के लिए विश्वविद्यालय ज़रूरी नहीं। कोई भी परिवार और पड़ोसियों से सीख सकता है।"
+         "en": "How many sing it is not the test.",
+         "hi": "कितने गाते हैं, यह कसौटी नहीं।"
         }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which is a folk tradition?",
+        "hi": "कौन लोक परंपरा है?"
+       },
+       "options": [
+        {
+         "en": "A grammar of the language, with its rules set out",
+         "hi": "भाषा का व्याकरण, जिसमें उसके नियम लिखे हों"
+        },
+        {
+         "en": "A dance the whole village joins at a festival",
+         "hi": "त्योहार पर पूरे गाँव का नाच"
+        },
+        {
+         "en": "A treatise on music, setting out its rules",
+         "hi": "संगीत का शास्त्र, जिसमें उसके नियम लिखे हों"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. It belongs to the village and has no fixed text.",
+        "hi": "सही। वह गाँव का है और उसका तय पाठ नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "A grammar is a fixed, taught system.",
+         "hi": "व्याकरण तय, सिखाया जाने वाला तंत्र है।"
+        },
+        "",
+        {
+         "en": "A treatise is classical.",
+         "hi": "शास्त्र शास्त्रीय है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A story is told in a village and later written in Sanskrit. What is it then?",
+        "hi": "एक कहानी गाँव में सुनाई जाती है और बाद में संस्कृत में लिखी जाती है। तब वह क्या है?"
+       },
+       "options": [
+        {
+         "en": "Only classical, because it is written",
+         "hi": "सिर्फ़ शास्त्रीय, क्योंकि वह लिखी गई"
+        },
+        {
+         "en": "Only folk, because it began in a village",
+         "hi": "सिर्फ़ लोक, क्योंकि वह गाँव से शुरू हुई"
+        },
+        {
+         "en": "Both a folk story and a classical text",
+         "hi": "लोक कथा भी और शास्त्रीय पाठ भी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. The two traditions are ways of carrying a thing, not ranks.",
+        "hi": "सही। दोनों परंपराएँ किसी चीज़ को ले चलने के तरीक़े हैं, दर्जे नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Writing it does not erase where it came from.",
+         "hi": "लिख देने से उसका आना मिटता नहीं।"
+        },
+        {
+         "en": "Writing it down adds a classical life to it.",
+         "hi": "लिख देने से उसे शास्त्रीय जीवन भी मिल जाता है।"
+        },
+        ""
        ]
       }
      ]
@@ -589,160 +921,219 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of one folk song or dance from your own region. Who taught it to you or your family?",
-      "hi": "अपने क्षेत्र का कोई लोकगीत या लोकनृत्य सोचो। वह तुम्हें या तुम्हारे परिवार को किसने सिखाया?"
+      "en": "Sort every slip again, then name one thing in your own home that is folk tradition and one that is classical.",
+      "hi": "सारी परचियाँ फिर छाँटो, फिर अपने घर से एक लोक परंपरा की चीज़ और एक शास्त्रीय चीज़ बताओ।"
      }
     }
    ]
   },
   {
    "id": "c06-social_science-fees1-ch07-terms",
-   "topic": "7.3",
-   "template": "match",
+   "topic": "7.4",
+   "template": "sortbins",
    "title": {
-    "en": "Words from India's old traditions",
-    "hi": "भारत की पुरानी परंपराओं के शब्द"
+    "en": "Three streams of teaching",
+    "hi": "सिखाने की तीन धाराएँ"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "veda",
-      "left": {
-       "en": "Vedas",
-       "hi": "वेद"
-      },
-      "right": {
-       "en": "Very old texts, first kept alive by memory",
-       "hi": "बहुत पुराने ग्रंथ, जिन्हें पहले स्मृति में जीवित रखा गया"
-      },
-      "why": {
-       "en": "They were learned and recited long before they were written down.",
-       "hi": "इन्हें लिखे जाने से बहुत पहले सीखा और सुनाया जाता था।"
-      }
-     },
-     {
-      "id": "upan",
-      "left": {
-       "en": "Upanishads",
-       "hi": "उपनिषद"
-      },
-      "right": {
-       "en": "Texts that ask deep questions about life and the self",
-       "hi": "जीवन और आत्मा के गहरे प्रश्न पूछने वाले ग्रंथ"
-      },
-      "why": {
-       "en": "Teachers and students talk and question, searching for truth.",
-       "hi": "गुरु और शिष्य बातचीत और प्रश्नों से सत्य खोजते हैं।"
-      }
-     },
-     {
-      "id": "jina",
-      "left": {
-       "en": "Jina",
-       "hi": "जिन"
-      },
-      "right": {
-       "en": "'Conqueror', one who has mastered his own desires",
-       "hi": "'विजेता', जिसने अपनी इच्छाओं पर विजय पाई"
-      },
-      "why": {
-       "en": "A Jina wins over the mind, not over other people.",
-       "hi": "जिन मन को जीतता है, दूसरे लोगों को नहीं।"
-      }
-     },
+    "bins": [
      {
       "id": "buddha",
-      "left": {
-       "en": "Buddha",
-       "hi": "बुद्ध"
-      },
-      "right": {
-       "en": "'The awakened one'",
-       "hi": "'जागृत व्यक्ति'"
-      },
-      "why": {
-       "en": "The name Buddha means one who has awakened to the truth.",
-       "hi": "बुद्ध नाम का अर्थ है जो सत्य के प्रति जाग गया हो।"
+      "label": {
+       "en": "Buddha taught",
+       "hi": "बुद्ध की सीख"
       }
+     },
+     {
+      "id": "mahavira",
+      "label": {
+       "en": "Mahavira",
+       "hi": "महावीर की सीख"
+      }
+     },
+     {
+      "id": "upanishad",
+      "label": {
+       "en": "Upanishad",
+       "hi": "उपनिषद सवाल"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "truths",
+      "text": {
+       "en": "suffering ends",
+       "hi": "दुख मिट सकता है"
+      },
+      "bin": "buddha"
+     },
+     {
+      "id": "path",
+      "text": {
+       "en": "right action",
+       "hi": "ठीक कर्म"
+      },
+      "bin": "buddha"
+     },
+     {
+      "id": "middle",
+      "text": {
+       "en": "middle way",
+       "hi": "बीच का रास्ता"
+      },
+      "bin": "buddha"
      },
      {
       "id": "ahimsa",
-      "left": {
-       "en": "Ahimsa",
-       "hi": "अहिंसा"
+      "text": {
+       "en": "harm no being",
+       "hi": "जीव को नुक़सान"
       },
-      "right": {
-       "en": "Not harming any living being",
-       "hi": "किसी भी जीव को हानि न पहुँचाना"
+      "bin": "mahavira"
+     },
+     {
+      "id": "tirthankara",
+      "text": {
+       "en": "24 teachers",
+       "hi": "चौबीस तीर्थंकर"
       },
-      "why": {
-       "en": "Ahimsa is a central idea in Jainism and Buddhism.",
-       "hi": "अहिंसा जैन और बौद्ध दोनों परंपराओं का केंद्रीय विचार है।"
-      }
+      "bin": "mahavira"
+     },
+     {
+      "id": "self",
+      "text": {
+       "en": "who am I",
+       "hi": "मैं कौन हूँ"
+      },
+      "bin": "upanishad"
+     },
+     {
+      "id": "brahman",
+      "text": {
+       "en": "one reality",
+       "hi": "एक सत्य"
+      },
+      "bin": "upanishad"
+     },
+     {
+      "id": "teacher",
+      "text": {
+       "en": "ask the teacher",
+       "hi": "गुरु से पूछो"
+      },
+      "bin": "upanishad"
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "slip:truths",
+     "then": "bin:buddha",
+     "expect": "sorted:right",
+     "say": {
+      "en": "The top slip says suffering has a cause and can end. Sort it.",
+      "hi": "सबसे ऊपर की परची कहती है कि दुख का कारण है और वह मिट सकता है। उसे छाँटो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "What does 'Jina' mean?",
-      "hi": "'जिन' का अर्थ क्या है?"
+      "en": "Is the vow to harm no living being a Jain teaching or a Buddhist one?",
+      "hi": "किसी जीव को नुक़सान न पहुँचाने का व्रत जैन है या बौद्ध?"
      },
      "options": [
       {
-       "id": "conqueror",
-       "en": "Conqueror (of one's own desires)",
-       "hi": "विजेता (अपनी इच्छाओं पर)"
+       "id": "buddhist",
+       "en": "A Buddhist teaching",
+       "hi": "बौद्ध शिक्षा"
       },
       {
-       "id": "king",
-       "en": "A king",
-       "hi": "राजा"
-      },
-      {
-       "id": "poet",
-       "en": "A poet",
-       "hi": "कवि"
+       "id": "jain",
+       "en": "A Jain teaching",
+       "hi": "जैन शिक्षा"
       }
      ],
-     "answer": "conqueror"
+     "answer": "jain"
     },
     {
      "kind": "do",
-     "target": "left:jina",
-     "expect": "matched:jina",
+     "target": "slip:path",
+     "then": "bin:buddha",
+     "expect": "sorted:right",
      "say": {
-      "en": "Match Jina with its meaning.",
-      "hi": "जिन को उसके अर्थ से मिलाओ।"
+      "en": "Next slip: right speech, right action, right effort. Sort it.",
+      "hi": "अगली परची: ठीक वाणी, ठीक कर्म, ठीक प्रयत्न। उसे छाँटो।"
      }
     },
     {
      "kind": "do",
-     "target": "left:ahimsa",
-     "expect": "matched:ahimsa",
+     "target": "slip:middle",
+     "then": "bin:buddha",
+     "expect": "sorted:right",
      "say": {
-      "en": "Now match Ahimsa.",
-      "hi": "अब अहिंसा को मिलाओ।"
+      "en": "And the middle way between luxury and hardship.",
+      "hi": "और विलास और कष्ट के बीच का मध्यम मार्ग।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "slip:ahimsa",
+     "then": "bin:mahavira",
+     "expect": "sorted:right",
      "say": {
-      "en": "Match the other three and press check.",
-      "hi": "बाक़ी तीन मिलाओ और जाँचो पर टैप करो।"
+      "en": "Now the vow of non-violence.",
+      "hi": "अब अहिंसा का व्रत।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:tirthankara",
+     "then": "bin:mahavira",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the twenty-four teachers.",
+      "hi": "चौबीस तीर्थंकरों को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:self",
+     "then": "bin:upanishad",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the question about who I am apart from the body.",
+      "hi": "शरीर से अलग मैं कौन हूँ, इस सवाल को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:brahman",
+     "then": "bin:upanishad",
+     "expect": "sorted:right",
+     "say": {
+      "en": "Sort the question about the one reality behind everything.",
+      "hi": "सब के पीछे वाले एक सत्य के सवाल को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:teacher",
+     "then": "bin:upanishad",
+     "expect": "sorted:right",
+     "say": {
+      "en": "And the student asking a teacher until he understands.",
+      "hi": "और विद्यार्थी का गुरु से समझने तक पूछना।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Jainism and Buddhism grew in India about 2,500 years ago. Both teach ahimsa, or not harming living beings. A Jina is one who conquers the desires of his own mind. 'Buddha' means the awakened one. The Upanishads belong to the same period of deep thinking, where teachers and students asked questions about life.",
-      "hi": "जैन और बौद्ध धर्म भारत में लगभग 2,500 साल पहले विकसित हुए। दोनों अहिंसा सिखाते हैं, यानी जीवों को हानि न पहुँचाना। जिन वह है जो अपने मन की इच्छाओं को जीतता है। 'बुद्ध' का अर्थ है जागृत। उपनिषद भी गहरे चिंतन के उसी दौर के हैं, जहाँ गुरु और शिष्य जीवन के प्रश्न पूछते थे।"
+      "en": "Three streams, and each is a way of asking what a good life is. The Buddha taught the Four Noble Truths and the Eightfold Path, and called his way the middle way between luxury and extreme hardship. Mahavira taught non-violence as the central vow, and Jain tradition counts him as the last of twenty-four teachers. The Upanishads ask questions: what the self is, and what the one reality behind everything is, and they are written as conversations between a teacher and a student. They disagree with one another, and the chapter shows the disagreement rather than settling it.",
+      "hi": "तीन धाराएँ, और हर एक यह पूछने का तरीक़ा है कि अच्छा जीवन क्या है। बुद्ध ने चार आर्य सत्य और अष्टांगिक मार्ग सिखाए, और अपने तरीक़े को विलास और बहुत कष्ट के बीच का मध्यम मार्ग कहा। महावीर ने अहिंसा को केंद्रीय व्रत बताया, और जैन परंपरा उन्हें चौबीस तीर्थंकरों में अंतिम मानती है। उपनिषद सवाल पूछते हैं: आत्मा क्या है, और सब के पीछे वह एक सत्य क्या है, और वे गुरु और शिष्य की बातचीत की तरह लिखे गए हैं। ये एक-दूसरे से असहमत हैं, और अध्याय असहमति दिखाता है, उसे तय नहीं करता।"
      }
     },
     {
@@ -750,38 +1141,110 @@
      "items": [
       {
        "q": {
-        "en": "What does ahimsa mean?",
-        "hi": "अहिंसा का क्या अर्थ है?"
+        "en": "Which teaching belongs to the Buddha?",
+        "hi": "कौन-सी शिक्षा बुद्ध की है?"
        },
        "options": [
         {
-         "en": "Not harming any living being",
-         "hi": "किसी जीव को हानि न पहुँचाना"
+         "en": "The Four Noble Truths",
+         "hi": "चार आर्य सत्य"
         },
         {
-         "en": "Winning a war",
-         "hi": "युद्ध जीतना"
+         "en": "Twenty-four teachers",
+         "hi": "चौबीस तीर्थंकर"
         },
         {
-         "en": "Learning verses",
-         "hi": "श्लोक सीखना"
+         "en": "The question of the one reality",
+         "hi": "एक सत्य का सवाल"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A means 'not' and himsa means harm.",
-        "hi": "'अ' का अर्थ 'नहीं' है और हिंसा का अर्थ हानि पहुँचाना।"
+        "en": "Right. The Four Noble Truths are the Buddha's teaching.",
+        "hi": "सही। चार आर्य सत्य बुद्ध की शिक्षा हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Ahimsa is the opposite of violence, so it is not about winning wars.",
-         "hi": "अहिंसा हिंसा का उलटा है, इसलिए यह युद्ध जीतने की बात नहीं है।"
+         "en": "The twenty-four teachers belong to Jain tradition.",
+         "hi": "चौबीस तीर्थंकर जैन परंपरा के हैं।"
         },
         {
-         "en": "Learning verses is study, not ahimsa.",
-         "hi": "श्लोक सीखना अध्ययन है, अहिंसा नहीं।"
+         "en": "The question of the one reality is the Upanishads'.",
+         "hi": "एक सत्य का सवाल उपनिषदों का है।"
         }
+       ]
+      },
+      {
+       "q": {
+        "en": "What was the central vow of Mahavira's teaching?",
+        "hi": "महावीर की शिक्षा का केंद्रीय व्रत क्या था?"
+       },
+       "options": [
+        {
+         "en": "The middle way between luxury and hardship",
+         "hi": "विलास और कष्ट के बीच मध्यम मार्ग"
+        },
+        {
+         "en": "Non-violence towards every living being",
+         "hi": "हर जीव के प्रति अहिंसा"
+        },
+        {
+         "en": "Asking questions of a teacher",
+         "hi": "गुरु से सवाल पूछना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Non-violence was the central vow.",
+        "hi": "सही। अहिंसा केंद्रीय व्रत था।"
+       },
+       "wrong": [
+        {
+         "en": "The middle way is the Buddha's.",
+         "hi": "मध्यम मार्ग बुद्ध का है।"
+        },
+        "",
+        {
+         "en": "Questioning a teacher is how the Upanishads are written.",
+         "hi": "गुरु से पूछना उपनिषदों का रूप है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What kind of writing are the Upanishads?",
+        "hi": "उपनिषद किस तरह के लेख हैं?"
+       },
+       "options": [
+        {
+         "en": "Lists of rules that kings were told to follow in their court",
+         "hi": "राजाओं के लिए नियमों की सूची, जिन्हें उन्हें मानना था"
+        },
+        {
+         "en": "Songs sung at weddings by the women of the house",
+         "hi": "शादी में घर की औरतों के गाए गीत"
+        },
+        {
+         "en": "Conversations in which a student asks a teacher",
+         "hi": "बातचीत, जिनमें विद्यार्थी गुरु से पूछता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. They are dialogues, and the questions are the teaching.",
+        "hi": "सही। वे संवाद हैं, और सवाल ही शिक्षा हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Rules for kings are a different kind of text.",
+         "hi": "राजाओं के नियम अलग तरह के पाठ हैं।"
+        },
+        {
+         "en": "Wedding songs are folk tradition.",
+         "hi": "शादी के गीत लोक परंपरा हैं।"
+        },
+        ""
        ]
       }
      ]
@@ -789,8 +1252,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a small act of ahimsa you can do today, towards a person or an animal.",
-      "hi": "आज तुम किसी व्यक्ति या जानवर के प्रति अहिंसा का कौन-सा छोटा काम कर सकते हो?"
+      "en": "Sort every slip again, then say which two slips from different bins disagree with each other, and how.",
+      "hi": "सारी परचियाँ फिर छाँटो, फिर बताओ कि अलग-अलग टोकरियों की कौन-सी दो परचियाँ एक-दूसरे से असहमत हैं, और कैसे।"
      }
     }
    ]

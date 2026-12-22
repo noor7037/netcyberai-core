@@ -186,7 +186,7 @@
     task: 'cause-effect',
     events: [
       { id: 'revolt', year: 1857, label: T2('The Revolt of 1857', '1857 का विद्रोह'), detail: T2('Soldiers and many other people rose against the rule of the East India Company.', 'सिपाहियों और कई और लोगों ने ईस्ट इंडिया कंपनी के शासन के विरुद्ध विद्रोह किया।') },
-      { id: 'crown', year: 1858, label: T2('The British Crown takes over', 'ब्रिटिश ताज ने शासन सँभाला'), detail: T2('The Company\'s rule ended and India was ruled directly by the British Crown.', 'कंपनी का शासन समाप्त हुआ और भारत पर सीधे ब्रिटिश ताज का शासन हो गया।') },
+      { id: 'crown', year: 1858, label: T2('The British Crown takes over', 'ब्रिटिश ताज ने शासन सँभाला'), detail: T2('The Company\'s rule ended and India was ruled directly by the British Crown.', 'कंपनी का शासन ख़त्म हुआ और भारत पर सीधे ब्रिटिश ताज का शासन हो गया।') },
       { id: 'inc', year: 1885, label: T2('Indian National Congress founded', 'भारतीय राष्ट्रीय कांग्रेस की स्थापना'), detail: T2('Educated Indians from many regions met to speak together about the country\'s problems.', 'कई क्षेत्रों के पढ़े-लिखे भारतीय देश की समस्याओं पर साथ बोलने के लिए मिले।') },
       { id: 'partition', year: 1905, label: T2('Partition of Bengal', 'बंगाल का विभाजन'), detail: T2('Bengal was divided into two parts, and many people protested.', 'बंगाल को दो भागों में बाँटा गया और बहुत लोगों ने विरोध किया।') },
       { id: 'rowlatt', year: 1919, label: T2('The Rowlatt Act', 'रॉलेट एक्ट'), detail: T2('A law that let the government jail people without trial. Indians protested against it.', 'एक कानून जिससे सरकार बिना मुकदमे के लोगों को जेल में डाल सकती थी। भारतीयों ने इसका विरोध किया।') },
@@ -196,7 +196,7 @@
       { id: 'freedom', year: 1947, label: T2('India becomes independent', 'भारत स्वतंत्र हुआ'), detail: T2('On 15 August India became a free country.', '15 अगस्त को भारत स्वतंत्र देश बना।') },
     ],
     links: [
-      { from: 'revolt', to: 'crown', why: T2('After the Revolt, the British government ended Company rule and took charge itself.', 'विद्रोह के बाद ब्रिटिश सरकार ने कंपनी का शासन समाप्त करके स्वयं शासन सँभाला।') },
+      { from: 'revolt', to: 'crown', why: T2('After the Revolt, the British government ended Company rule and took charge itself.', 'विद्रोह के बाद ब्रिटिश सरकार ने कंपनी का शासन ख़त्म करके खुद शासन सँभाला।') },
       { from: 'rowlatt', to: 'jallianwala', why: T2('People gathered in Amritsar to protest against the Rowlatt Act when the firing happened.', 'रॉलेट एक्ट के विरोध में अमृतसर में लोग इकट्ठा हुए थे, तभी गोलीबारी हुई।') },
       { from: 'jallianwala', to: 'noncoop', why: T2('Anger at the massacre helped many Indians join the Non-Cooperation Movement.', 'हत्याकांड के गुस्से ने कई भारतीयों को असहयोग आंदोलन से जोड़ा।') },
     ],

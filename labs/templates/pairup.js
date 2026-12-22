@@ -103,7 +103,7 @@
 
     keys(c) {
       const ids = ((c && Array.isArray(c.pairs) && c.pairs) || []).map((p) => p && p.id).filter((x) => typeof x === 'string');
-      return { targets: ids.map((id) => 'left:' + id).concat(ids.map((id) => 'right:' + id), ['reset']), events: ids.map((id) => 'matched:' + id).concat(['mismatch', 'all-matched']) };
+      return { targets: ['left:*', 'right:*'].concat(ids.map((id) => 'left:' + id), ids.map((id) => 'right:' + id), ['reset']), events: ids.map((id) => 'matched:' + id).concat(ids.map((id) => 'picked:' + id), ['mismatch', 'all-matched']) };
     },
 
     demo: {
@@ -148,19 +148,24 @@
       }
       function planFor(fs, W, boardTop) {
         const padX = 12, eye = 9, gapY = 8, colW = (W - 18) / 2, rows = [];
+        const maxTextW = colW - padX * 2 - eye;
+        const wOf = (lines) => Math.min(colW, Math.max.apply(null, lines.map((s) => s.length)) * fs * 0.56 + padX * 2 + eye);
+        const hOf = (lines) => Math.max(30, lines.length * (fs + 4) + 10);
+        // Every slip is measured up front and the right column is one uniform width and height, so a slip can move
+        // into its tag's row when the pair is joined without the board's geometry changing under the child.
+        const rLines = {}, rwMax = Math.max.apply(null, pairs.map((p) => wOf(wrapLines(api.t(p.right), maxTextW, fs))));
+        const rhMax = Math.max.apply(null, pairs.map((p) => hOf(wrapLines(api.t(p.right), maxTextW, fs))));
+        pairs.forEach((p) => { rLines[p.id] = wrapLines(api.t(p.right), maxTextW, fs); });
         let y = boardTop;
         for (let i = 0; i < n; i++) {
           const L = byId[pairs[i].id].left, R = byId[pairs[perm[i]].id].right;
-          const maxTextW = colW - padX * 2 - eye;
           const lL = wrapLines(api.t(L), maxTextW, fs), rL = wrapLines(api.t(R), maxTextW, fs);
-          const lw = Math.min(colW, Math.max.apply(null, lL.map((s) => s.length)) * fs * 0.56 + padX * 2 + eye);
-          const rw = Math.min(colW, Math.max.apply(null, rL.map((s) => s.length)) * fs * 0.56 + padX * 2 + eye);
-          const lh = Math.max(30, lL.length * (fs + 4) + 10);
-          const rh = Math.max(30, rL.length * (fs + 4) + 10);
+          const lw = wOf(lL), rw = rwMax;
+          const lh = hOf(lL), rh = rhMax;
           rows.push({ i, y, h: Math.max(lh, rh), lh, rh, lw, rw, lL, rL });
           y += Math.max(lh, rh) + gapY;
         }
-        return { rows, fs, totalH: y - gapY - boardTop };
+        return { rows, fs, rLines, totalH: y - gapY - boardTop };
       }
       function layout() {
         const W = 370;
@@ -199,10 +204,18 @@
         plan.rows.forEach((r) => {
           const stagger = r.i % 2 ? 7 : 0;
           cells.push({ i: r.i, lx: 9 + stagger, ly: r.y + (r.h - r.lh) / 2, lw: r.lw, lh: r.lh, rx: W - 9 - stagger - r.rw, ry: r.y + (r.h - r.rh) / 2, rw: r.rw, rh: r.rh });
-          rowOf[perm[r.i]] = r.i;
         });
+        // A joined slip moves into its own tag's row, so the finished board reads true line by line;
+        // only the slips still waiting keep the dealt order. Nothing already joined ever moves again.
+        const order = new Array(n).fill(null);
+        for (let i = 0; i < n; i++) { const p = pairs[i]; if (p && S.matched[p.id] != null) order[i] = p; }
+        const free = [];
+        for (const idx of perm) { const p = pairs[idx]; if (p && S.matched[p.id] == null) free.push(p); }
+        let fi = 0;
+        for (let i = 0; i < n; i++) if (!order[i] && fi < free.length) order[i] = free[fi++];
+        order.forEach((p, i) => { if (p) rowOf[p.id] = i; });
         plan.rows.forEach((r) => {
-          const pL = pairs[r.i], pR = pairs[perm[r.i]];
+          const pL = pairs[r.i], pR = order[r.i] || pairs[perm[r.i]];
           const mL = S.matched[pL.id] != null, mR = S.matched[pR.id] != null;
           const stagger = r.i % 2 ? 7 : 0;
           const lx = 9 + stagger, ly = r.y + (r.h - r.lh) / 2;
@@ -212,7 +225,7 @@
           const selL = S.selL === pL.id, selR = S.selR === pR.id;
           if (mL) {
             const c = colourOf(pL.id);
-            const home = cells[rowOf[pairs.indexOf(pL)]];
+            const home = cells[rowOf[pL.id] != null ? rowOf[pL.id] : r.i];
             const x1 = lx + r.lw, y1 = ly + r.lh / 2, x2 = home.rx, y2 = home.ry + home.rh / 2;
             const dx = Math.max(22, (x2 - x1) * 0.45);
             cord += `<path class="pu-cord${S.fresh === pL.id ? ' pu-pop' : ''}" d="M${x1} ${y1} C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}" stroke="${c}" stroke-width="3.2" opacity=".92"/><circle cx="${x2}" cy="${y2}" r="4" fill="${c}" stroke="#FFFDF7" stroke-width="1.2"/>`;
@@ -225,7 +238,7 @@
           tiles += `<g class="pu-tile${S.fresh === pR.id ? ' pu-pop' : ''}${S.bad === pR.id ? ' pu-shake' : ''}" data-key="right:${esc(pR.id)}" role="button" tabindex="0" aria-pressed="${selR}" filter="url(#${u}-sh)">
             <path d="${slipPath(rx, ry, r.rw, r.rh)}" fill="${mR ? colR : `url(#${u}-pp)`}" fill-opacity="${mR ? '.18' : '1'}" stroke="${selR ? '#B8860B' : colR}" stroke-width="${selR ? 3.2 : 2}"/>
             <circle cx="${rx + 8}" cy="${ry + r.rh / 2}" r="3.6" fill="#FFFDF7" stroke="${mR ? colR : '#8C8474'}" stroke-width="1.6"/>
-            ${linesSVG(r.rL, rx + 14 + (r.rw - 22) / 2, ry + r.rh / 2 - ((r.rL.length - 1) * (plan.fs + 4)) / 2 + plan.fs * 0.35, plan.fs, ink)}
+            ${linesSVG(plan.rLines[pR.id] || r.rL, rx + 14 + (r.rw - 22) / 2, ry + r.rh / 2 - (((plan.rLines[pR.id] || r.rL).length - 1) * (plan.fs + 4)) / 2 + plan.fs * 0.35, plan.fs, ink)}
           </g>`;
         });
         const total = doneCount();
@@ -292,6 +305,7 @@
         if (side === 'left') {
           if (S.selL === id) { S.selL = null; draw(); return; }
           S.selL = id;
+          api.emit('picked:' + id);
           if (S.selR != null) { const r = S.selR; if (r === id) rightPair(id); else wrongPair(id, r); return; }
           say('', 'Now tap its partner on the right.', 'अब दाईं ओर उसका जोड़ीदार छुओ।');
           draw();
@@ -299,6 +313,7 @@
         }
         if (S.selR === id) { S.selR = null; draw(); return; }
         S.selR = id;
+        api.emit('picked:' + id);
         if (S.selL != null) { const l = S.selL; if (l === id) rightPair(id); else wrongPair(l, id); return; }
         say('', 'Now tap its partner on the left.', 'अब बाईं ओर उसका जोड़ीदार छुओ।');
         draw();

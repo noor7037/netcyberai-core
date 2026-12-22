@@ -60,7 +60,7 @@
     "max": 10,
     "start": 0,
     "jumps": [
-     1
+     2
     ],
     "ask": "4-6"
    },
@@ -73,11 +73,6 @@
      },
      "options": [
       {
-       "id": "-2",
-       "en": "−2, two floors below ground",
-       "hi": "−2, ज़मीन से दो मंज़िल नीचे"
-      },
-      {
        "id": "2",
        "en": "2, two floors above ground",
        "hi": "2, ज़मीन से दो मंज़िल ऊपर"
@@ -86,6 +81,11 @@
        "id": "10",
        "en": "10",
        "hi": "मंज़िल 10"
+      },
+      {
+       "id": "-2",
+       "en": "−2, two floors below ground",
+       "hi": "−2, ज़मीन से दो मंज़िल नीचे"
       }
      ],
      "answer": "-2"
@@ -93,10 +93,37 @@
     {
      "kind": "do",
      "target": "jump:+",
+     "expect": "landed:2",
+     "say": {
+      "en": "Each tap of the up jump is 2 floors. Tap it once: the lift is at 2.",
+      "hi": "ऊपर की हर छलाँग 2 मंज़िल है। एक बार दबाओ: लिफ़्ट 2 पर है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
      "expect": "landed:4",
      "say": {
-      "en": "Tap the up jump until the lift reaches floor 4.",
-      "hi": "ऊपर की छलाँग तब तक दबाओ जब तक लिफ़्ट मंज़िल 4 पर न पहुँचे।"
+      "en": "Tap it again: floor 4, four floors above the ground.",
+      "hi": "फिर दबाओ: मंज़िल 4, ज़मीन से चार मंज़िल ऊपर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:-",
+     "expect": "landed:2",
+     "say": {
+      "en": "Now the down jump, 2 floors at a time. One tap: back to 2.",
+      "hi": "अब नीचे की छलाँग, हर बार 2 मंज़िल। एक बार: फिर 2 पर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:-",
+     "expect": "landed:0",
+     "say": {
+      "en": "Again: the ground floor, 0.",
+      "hi": "फिर: ज़मीन की मंज़िल, 0।"
      }
     },
     {
@@ -104,24 +131,15 @@
      "target": "jump:-",
      "expect": "landed:-2",
      "say": {
-      "en": "Now tap the down jump 6 times.",
-      "hi": "अब नीचे की छलाँग 6 बार दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Press check.",
-      "hi": "जाँचो दबाओ।"
+      "en": "One more: below the ground, at −2.",
+      "hi": "एक और: ज़मीन से नीचे, −2 पर।"
      }
     },
     {
      "kind": "explain",
      "say": {
       "en": "Going up is adding and going down is subtracting. 4 − 6 = −2: the lift passes 0 and goes 2 floors below ground. Numbers below zero are negative numbers, and together with 0 and the positive numbers they are called integers.",
-      "hi": "ऊपर जाना जोड़ना है और नीचे जाना घटाना। 4 − 6 = −2: लिफ़्ट 0 पार करके ज़मीन से 2 मंज़िल नीचे जाती है। शून्य से नीचे की संख्याएँ ऋणात्मक संख्याएँ हैं, और 0 तथा धनात्मक संख्याओं के साथ मिलकर ये पूर्णांक कहलाती हैं।"
+      "hi": "ऊपर जाना जोड़ना है और नीचे जाना घटाना। 4 − 6 = −2: लिफ़्ट 0 पार करके ज़मीन से 2 मंज़िल नीचे जाती है। शून्य से नीचे की संख्याएँ ऋणात्मक संख्याएँ हैं, और 0 और धनात्मक संख्याओं के साथ मिलकर ये पूर्णांक कहलाती हैं।"
      }
     },
     {
@@ -133,17 +151,16 @@
         "hi": "लिफ़्ट −3 पर है और 5 मंज़िल ऊपर जाती है। अब वह कहाँ है?"
        },
        "options": [
-        "2",
         "−8",
-        "8"
+        "8",
+        "2"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "−3 + 5 = 2: 3 floors up reach 0, then 2 more.",
         "hi": "−3 + 5 = 2: 3 मंज़िल ऊपर 0 आता है, फिर 2 और।"
        },
        "wrong": [
-        "",
         {
          "en": "−8 would be going down 5; the lift went up.",
          "hi": "−8 तब होता जब लिफ़्ट 5 नीचे जाती; वह ऊपर गई।"
@@ -151,7 +168,8 @@
         {
          "en": "8 ignores the minus sign; starting below 0 uses up 3 of the floors.",
          "hi": "8 में ऋण चिह्न अनदेखा हुआ; 0 से नीचे से शुरू करने में 3 मंज़िलें लग जाती हैं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -210,11 +228,12 @@
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "marker",
+     "expect": "placed",
+     "drag": true,
      "say": {
-      "en": "A is −3 and B is −7. Choose the sign that compares them.",
-      "hi": "A, −3 है और B, −7 है। उनकी तुलना करने वाला चिह्न चुनो।"
+      "en": "Drag marker A along the line. It starts at −3; move it and watch where −7 sits.",
+      "hi": "निशान A को रेखा पर खींचो। यह −3 पर है; इसे खिसकाओ और देखो −7 कहाँ है।"
      }
     },
     {
@@ -283,66 +302,84 @@
     "jumps": [
      1
     ],
-    "ask": "2+(-5)"
+    "ask": "2+(-3)"
    },
    "steps": [
     {
      "kind": "do",
      "target": "jump:+",
+     "expect": "landed:1",
+     "say": {
+      "en": "Start at 0. Tap the forward jump once: +1, one positive token.",
+      "hi": "0 से शुरू करो। आगे की छलाँग एक बार दबाओ: +1, एक धन टोकन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
      "expect": "landed:2",
      "say": {
-      "en": "Start at 0. Tap the forward jump to reach +2, like 2 positive tokens.",
-      "hi": "0 से शुरू करो। +2 तक पहुँचने के लिए आगे की छलाँग दबाओ, जैसे 2 धन टोकन।"
+      "en": "Again: +2, two positive tokens.",
+      "hi": "फिर: +2, दो धन टोकन।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Now you add −5, like adding 5 negative tokens. Each negative cancels one positive. Which way do you move, and where do you stop?",
-      "hi": "अब तुम −5 जोड़ोगे, जैसे 5 ऋण टोकन जोड़ना। हर ऋण टोकन एक धन टोकन को काट देता है। तुम किस ओर जाओगे और कहाँ रुकोगे?"
+      "en": "Now you add −3, like adding 3 negative tokens. Each negative cancels one positive. Where do you stop?",
+      "hi": "अब तुम −3 जोड़ते हो, यानी 3 ऋण टोकन। हर ऋण एक धन काटता है। तुम कहाँ रुकोगे?"
      },
      "options": [
       {
-       "id": "-3",
-       "en": "Left, to −3",
-       "hi": "बाईं ओर, −3 तक"
+       "id": "-1",
+       "en": "−1",
+       "hi": "−१"
       },
       {
-       "id": "7",
-       "en": "Right, to 7",
-       "hi": "दाईं ओर, 7 तक"
+       "id": "5",
+       "en": "5",
+       "hi": "५"
       },
       {
-       "id": "3",
-       "en": "Left, to 3",
-       "hi": "बाईं ओर, 3 तक"
+       "id": "1",
+       "en": "1",
+       "hi": "१"
       }
      ],
-     "answer": "-3"
+     "answer": "-1"
     },
     {
      "kind": "do",
      "target": "jump:-",
-     "expect": "landed:-3",
+     "expect": "landed:1",
      "say": {
-      "en": "Tap the backward jump 5 times to add −5.",
-      "hi": "−5 जोड़ने के लिए पीछे की छलाँग 5 बार दबाओ।"
+      "en": "Adding −1 cancels one positive token. One tap back: +1.",
+      "hi": "−1 जोड़ने से एक धन टोकन कटता है। एक छलाँग पीछे: +1।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "jump:-",
+     "expect": "landed:0",
      "say": {
-      "en": "Press check.",
-      "hi": "जाँचो दबाओ।"
+      "en": "Another: both positives are cancelled, so you are at 0.",
+      "hi": "फिर: दोनों धन कट गए, अब तुम 0 पर हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:-",
+     "expect": "landed:-1",
+     "say": {
+      "en": "One more: the negatives now outnumber the positives, so you stop at −1.",
+      "hi": "एक और: अब ऋण धन से ज़्यादा हैं, इसलिए −1 पर रुको।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Adding a negative number moves you left, just like subtracting: 2 + (−5) = 2 − 5 = −3. With tokens, 2 positives and 2 negatives make 2 zero pairs that cancel, and 3 negatives are left.",
-      "hi": "ऋणात्मक संख्या जोड़ने से तुम बाईं ओर जाते हो, बिल्कुल घटाने की तरह: 2 + (−5) = 2 − 5 = −3। टोकनों में, 2 धन और 2 ऋण मिलकर 2 शून्य-जोड़े बनाते हैं जो कट जाते हैं, और 3 ऋण बचते हैं।"
+      "en": "Adding a negative number moves you left, just like subtracting: 2 + (−3) = −1. The three negatives cancel the two positives and one negative is left over.",
+      "hi": "ऋण संख्या जोड़ना बाईं ओर ले जाता है, घटाने की तरह: 2 + (−3) = −1। तीन ऋण दो धन काट देते हैं और एक ऋण बचता है।"
      }
     },
     {
@@ -354,24 +391,24 @@
         "hi": "4 + (−4) कितना है?"
        },
        "options": [
+        "−8",
         "0",
-        "8",
-        "−8"
+        "8"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "4 positives and 4 negatives make 4 zero pairs: nothing is left.",
         "hi": "4 धन और 4 ऋण मिलकर 4 शून्य-जोड़े बनाते हैं: कुछ नहीं बचता।"
        },
        "wrong": [
+        {
+         "en": "−8 moves left 8; from 4 you only move 4 to the left.",
+         "hi": "−8 तक 8 बाईं ओर जाना होता; 4 से तुम सिर्फ़ 4 बाईं ओर जाते हो।"
+        },
         "",
         {
          "en": "8 treats −4 as +4; a negative moves you back.",
          "hi": "8 में −4 को +4 मान लिया; ऋण संख्या पीछे ले जाती है।"
-        },
-        {
-         "en": "−8 moves left 8; from 4 you only move 4 to the left.",
-         "hi": "−8 तक 8 बाईं ओर जाना होता; 4 से तुम केवल 4 बाईं ओर जाते हो।"
         }
        ]
       },
@@ -381,17 +418,16 @@
         "hi": "(−2) + (−3) कितना है?"
        },
        "options": [
-        "−5",
         "1",
-        "5"
+        "5",
+        "−5"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "2 negatives and 3 more negatives make 5 negatives.",
         "hi": "2 ऋण और 3 और ऋण मिलकर 5 ऋण बनते हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "1 would come from −2 + 3, but both numbers are negative.",
          "hi": "1 तो −2 + 3 से आता, पर दोनों संख्याएँ ऋणात्मक हैं।"
@@ -399,7 +435,8 @@
         {
          "en": "5 loses the minus signs; adding negatives makes the total more negative.",
          "hi": "5 में ऋण चिह्न छूट गए; ऋण जोड़ने से योग और ऋणात्मक होता है।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -429,7 +466,7 @@
     "max": 10,
     "start": 3,
     "jumps": [
-     1
+     4
     ],
     "ask": "3-8"
    },
@@ -442,11 +479,6 @@
      },
      "options": [
       {
-       "id": "-5",
-       "en": "−5 °C",
-       "hi": "−5 °C (शून्य से 5 नीचे)"
-      },
-      {
        "id": "5",
        "en": "5 °C",
        "hi": "5 °C (शून्य से 5 ऊपर)"
@@ -455,6 +487,11 @@
        "id": "-11",
        "en": "−11 °C",
        "hi": "−11 °C (शून्य से 11 नीचे)"
+      },
+      {
+       "id": "-5",
+       "en": "−5 °C",
+       "hi": "−5 °C (शून्य से 5 नीचे)"
       }
      ],
      "answer": "-5"
@@ -462,26 +499,26 @@
     {
      "kind": "do",
      "target": "jump:-",
-     "expect": "landed:-5",
+     "expect": "landed:-1",
      "say": {
-      "en": "Tap the backward jump to let the temperature fall 8 degrees.",
-      "hi": "तापमान 8 डिग्री गिराने के लिए पीछे की छलाँग दबाओ।"
+      "en": "Each tap of the back jump drops the temperature 4 degrees. One tap: 3 °C becomes −1 °C.",
+      "hi": "पीछे की हर छलाँग तापमान 4 अंश गिराती है। एक बार: 3 °C से −1 °C।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "jump:-",
+     "expect": "landed:-5",
      "say": {
-      "en": "Press check.",
-      "hi": "जाँचो दबाओ।"
+      "en": "Again: another 4 degrees down, so it is −5 °C at night.",
+      "hi": "फिर: 4 अंश और नीचे, तो रात में −5 °C है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Falling 3 degrees brings 3 °C to 0 °C; the other 5 degrees take it to −5 °C, below freezing. So 3 − 8 = −5. Thermometers, bank balances and heights above and below sea level all use negative numbers.",
-      "hi": "3 डिग्री गिरने से 3 °C, 0 °C पर आता है; बाक़ी 5 डिग्री उसे −5 °C तक ले जाते हैं, हिमांक से नीचे। इसलिए 3 − 8 = −5। थर्मामीटर, बैंक का बकाया और समुद्र तल से ऊँचाई-गहराई, सब में ऋणात्मक संख्याएँ आती हैं।"
+      "en": "Falling 4 degrees brings 3 °C to −1 °C; another 4 takes it to −5 °C. In all the temperature fell 8 degrees: 3 − 8 = −5.",
+      "hi": "4 अंश गिरने पर 3 °C से −1 °C; 4 और गिरने पर −5 °C। कुल मिलाकर तापमान 8 अंश गिरा: 3 − 8 = −5।"
      }
     },
     {
