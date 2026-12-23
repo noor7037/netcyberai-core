@@ -2,7 +2,7 @@
 // Try / Karo is never a block: a question, an option, an answer or an explanation is not spoken before the child answers.
 
 import type { Block, Explanation, KeyPoints } from '@/lib/family/blocks';
-import { introLines, named, wrapLines, type TechPersonal } from './personal';
+import { aroundLines, introLines, named, wrapLines, type TechPersonal } from './personal';
 import { pick, type TechLang } from './text';
 import type { TechLesson } from './types';
 
@@ -19,6 +19,8 @@ function sentencesJoin(parts: string[]): string {
 // voice): no opening or summary, and every token is stripped, so the server never holds a sentence with the name.
 export const INTRO_BLOCK = '.intro';
 export const WRAP_BLOCK = '.wrap';
+// C660: the village and city examples. They hold no name, so the server voice may read them too.
+export const AROUND_BLOCK = '.around';
 
 export function techlabToBlocks(lesson: TechLesson, lang: TechLang, personal?: TechPersonal): Block[] {
   const blocks: Block[] = [];
@@ -27,6 +29,10 @@ export function techlabToBlocks(lesson: TechLesson, lang: TechLang, personal?: T
   if (personal) {
     const intro: KeyPoints & { id: string } = { id: `${lesson.id}${INTRO_BLOCK}`, type: 'key_points', points: [introLines(lesson.id, lang, personal, lesson.hook).join(' ')] };
     blocks.push(intro);
+  }
+  if (lesson.around) {
+    const around: KeyPoints & { id: string } = { id: `${lesson.id}${AROUND_BLOCK}`, type: 'key_points', points: [aroundLines(lang, lesson.around).join(' ')] };
+    blocks.push(around);
   }
   (lesson.see ?? []).forEach((step, index) => {
     const text = sentencesJoin([say(step.narration) || say(step.caption)]);
@@ -105,6 +111,7 @@ export function cardsAfterSteps(lesson: TechLesson): number[][] {
 export function guideTimeline(lesson: TechLesson, personal?: TechPersonal): GuideSegment[] {
   const out: GuideSegment[] = [];
   if (personal) out.push({ blockId: `${lesson.id}${INTRO_BLOCK}`, phase: 'see', step: 0, beat: null });
+  if (lesson.around) out.push({ blockId: `${lesson.id}${AROUND_BLOCK}`, phase: 'see', step: 0, beat: null });
   const after = cardsAfterSteps(lesson);
   const steps = lesson.see ?? [];
   const card = (index: number) => out.push({ blockId: `${lesson.id}.understand.${index + 1}`, phase: 'understand', step: index, beat: null });

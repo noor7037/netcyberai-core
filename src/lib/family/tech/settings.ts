@@ -2,6 +2,7 @@
 // the course is shown for (null: the child's own class, which never changes) and the topic areas switched off. A topic
 // area switched off is hidden from the child; its lessons and the child's progress in it are kept.
 
+import { STRAND_IDS } from './strands';
 import type { CourseCatalog } from './types';
 
 type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
@@ -9,7 +10,7 @@ type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<s
 export type TechSettings = { courseClass: number | null; strandsOff: string[] };
 export const DEFAULT_TECH_SETTINGS: TechSettings = { courseClass: null, strandsOff: [] };
 
-export const STRAND_IDS = ['hw', 'elec', 'os', 'sw', 'prog', 'web', 'net', 'cloud', 'data', 'cyber', 'robo', 'ai', 'ds', 'cit', 'career'] as const;
+export { STRAND_IDS };
 
 export function isCourseClass(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= -2 && (value as number) <= 12;

@@ -9,14 +9,17 @@
 
 import { nameFiller, withoutName } from '@/lib/family/name-token';
 import { fill, pick, type TechLang } from './text';
-import type { CourseCatalog, LessonHook, Localized, TechProgress, UnitSummary } from './types';
+import type { LessonCard } from './course';
+import type { LessonAround, LessonHook, Localized, TechProgress } from './types';
+import { tw } from './words';
 
 export type TechPersonal = {
   name: string;
   // The lesson before this one in the unit, when the child has passed it.
   prevTitle: Localized | null;
-  // The next lesson in the unit, if there is one.
+  // The lesson the button at the end opens, if there is one, and whether it carries this same topic on.
   nextTitle: Localized | null;
+  nextFollows?: boolean;
   // This lesson was passed before (a revision visit).
   returning: boolean;
 };
@@ -89,10 +92,16 @@ const WRAP_NEXT: Lines = {
   hi: ['अगला पाठ: "{next}"। वहाँ हम इसे आगे ले जाएँगे।'],
 };
 
+const WRAP_TURN: Lines = {
+  hinglish: ['Agla lesson ek nayi baat par hai: "{next}".'],
+  en: ['The next lesson is about something new: "{next}".'],
+  hi: ['अगला पाठ एक नई बात पर है: "{next}"।'],
+};
+
 const WRAP_END: Lines = {
-  hinglish: ['Is unit ka aakhri lesson poora! Course par jaakar agla unit chuno.'],
-  en: ['That was the last lesson of this unit. Pick the next unit on the course page.'],
-  hi: ['इस इकाई का आख़िरी पाठ पूरा! कोर्स पेज पर अगली इकाई चुनो।'],
+  hinglish: ['Yahan ka aakhri lesson poora! Aage kya karna hai, course page par dekho.'],
+  en: ['That was the last lesson here. The course page shows what to do next.'],
+  hi: ['यहाँ का आख़िरी पाठ पूरा! आगे क्या करना है, कोर्स पेज पर देखो।'],
 };
 
 // A stable choice from a list, by the lesson id, so the same lesson always reads the same and neighbours differ.
@@ -138,6 +147,11 @@ export function introLines(lessonId: string, lang: TechLang, personal: TechPerso
   return lines.map(end).filter(Boolean);
 }
 
+// The village and city lines (C660), as the page shows them and the voice reads them.
+export function aroundLines(lang: TechLang, around: LessonAround): string[] {
+  return [`${tw(lang, 'inVillage')}: ${pick(lang, around.village)}`, `${tw(lang, 'inCity')}: ${pick(lang, around.city)}`].map(end);
+}
+
 export function toPlayLine(lessonId: string, lang: TechLang, name: string): string {
   return named(one(TO_PLAY, lang, lessonId), name);
 }
@@ -154,13 +168,14 @@ export function wrapLines(lessonId: string, lang: TechLang, personal: TechPerson
   const head = named(one(WRAP_HEAD, lang, lessonId), personal.name);
   const learnt = outcomes.map((item) => end(pick(lang, item))).filter(Boolean);
   const next = personal.nextTitle ? pick(lang, personal.nextTitle) : '';
-  const tail = next ? fill(one(WRAP_NEXT, lang, lessonId), { next }) : one(WRAP_END, lang, lessonId);
+  const tail = next ? fill(one(personal.nextFollows === false ? WRAP_TURN : WRAP_NEXT, lang, lessonId), { next }) : one(WRAP_END, lang, lessonId);
   return [end(head), ...learnt, end(tail)].filter(Boolean);
 }
 
 // ---- the course: what this child does next ------------------------------------------------------------------------------
+// C660: the course follows the class-by-class syllabus (content/tech/syllabus.json, ./course.ts), not the units.
 
-export type PathStep = { key: string; title: Localized; unit: Localized; why: 'continue' | 'start' | 'revise' | 'stretch' };
+export type PathStep = { lesson: LessonCard; why: 'continue' | 'start' | 'revise' | 'stretch' };
 
 export type ChildPath = {
   // Lessons of the child's own class: how many there are and how many are passed.
@@ -171,38 +186,27 @@ export type ChildPath = {
   stretch: PathStep | null;
 };
 
-// Units that list this class (Nursery–UKG read Level 1 units that list them, or Class 1's).
-export function unitsForClass(catalog: CourseCatalog, classLevel: number): UnitSummary[] {
-  const exact = catalog.units.filter((unit) => unit.classes.includes(classLevel));
-  return exact.length ? exact : catalog.units.filter((unit) => unit.classes.includes(Math.max(1, classLevel)));
-}
-
 const REVISE_BELOW = 80;
 
-// The path through the course for one child, from the child's real class (never the class they are exploring) and
-// their own progress. The next lesson is the first one in course order that is not yet passed and whose prerequisites
-// are passed; a lesson passed with a low best score is offered once more for revision (at most two, the lowest first);
-// with every lesson of the class passed, the first lesson the next class adds is the stretch. Nothing here labels the
-// child: it only orders lessons.
-export function childPath(catalog: CourseCatalog, classLevel: number, progress: TechProgress): ChildPath {
-  const units = unitsForClass(catalog, classLevel);
-  const rows = units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
+// The path through one class for one child. The next lesson is the first one in teaching order not yet passed (the
+// syllabus puts what a lesson needs before it); a lesson passed with a low best score is offered once more (at most
+// two, the lowest first); with every lesson passed, the first new lesson of the next class is the stretch. Nothing here
+// labels the child: it only orders lessons.
+export function childPath(plan: { lessons: readonly LessonCard[]; ahead: readonly LessonCard[] }, progress: TechProgress): ChildPath {
   const passed = (key: string) => !!progress.done[key];
-  const done = rows.filter((row) => passed(row.lesson.key)).length;
-  const ready = rows.find((row) => !passed(row.lesson.key) && row.lesson.prereq.every((id) => passed(id) || !rows.some((other) => other.lesson.key === id)));
-  const pending = ready ?? rows.find((row) => !passed(row.lesson.key));
-  const started = pending ? pending.unit.lessons.some((lesson) => passed(lesson.key)) : false;
-  const next: PathStep | null = pending ? { key: pending.lesson.key, title: pending.lesson.title, unit: pending.unit.title, why: started ? 'continue' : 'start' } : null;
-  const revise = rows
-    .filter((row) => passed(row.lesson.key) && (progress.done[row.lesson.key]?.best ?? 100) < REVISE_BELOW)
-    .sort((a, b) => (progress.done[a.lesson.key]?.best ?? 0) - (progress.done[b.lesson.key]?.best ?? 0))
-    .slice(0, 2)
-    .map((row) => ({ key: row.lesson.key, title: row.lesson.title, unit: row.unit.title, why: 'revise' as const }));
-  let stretch: PathStep | null = null;
-  if (!next && classLevel < 12) {
-    const mine = new Set(rows.map((row) => row.lesson.key));
-    const ahead = unitsForClass(catalog, Math.max(1, classLevel) + 1).flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson }))).find((row) => !mine.has(row.lesson.key) && !passed(row.lesson.key));
-    if (ahead) stretch = { key: ahead.lesson.key, title: ahead.lesson.title, unit: ahead.unit.title, why: 'stretch' };
-  }
-  return { total: rows.length, done, next, revise, stretch };
+  const best = (key: string) => progress.done[key]?.best ?? 100;
+  const done = plan.lessons.filter((lesson) => passed(lesson.key)).length;
+  const pending = plan.lessons.find((lesson) => !passed(lesson.key)) ?? null;
+  const ahead = pending ? null : plan.ahead.find((lesson) => !passed(lesson.key)) ?? null;
+  return {
+    total: plan.lessons.length,
+    done,
+    next: pending ? { lesson: pending, why: done ? 'continue' : 'start' } : null,
+    revise: plan.lessons
+      .filter((lesson) => passed(lesson.key) && best(lesson.key) < REVISE_BELOW)
+      .sort((a, b) => best(a.key) - best(b.key))
+      .slice(0, 2)
+      .map((lesson) => ({ lesson, why: 'revise' as const })),
+    stretch: ahead ? { lesson: ahead, why: 'stretch' } : null,
+  };
 }

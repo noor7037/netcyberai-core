@@ -86,9 +86,10 @@ const nextConfig = {
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],
       '/api/family/tech/**/*': ['./content/tech/**'],
+      '/family/parent/tech/**/*': ['./content/tech/**'],
       // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines. One
       // key per route: a second key for the same route would replace the first.
-      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/meta.json', './reader/content/**', './reader/reader.js'],
+      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/around/**', './content/tech/meta.json', './content/tech/syllabus.json', './reader/content/**', './reader/reader.js'],
       // The live tutor call (C656): the open chapter's text for its brief, and the book search its tool asks for.
       '/api/family/voice/call/token': ['./reader/content/**/search.json'],
       '/api/family/voice/call/tool': ['./reader/content/**/search.json'],

@@ -30,6 +30,9 @@ export type LessonPredict = { prompt: Localized; options: Localized[]; answer: n
 // Teach-back: the child explains it in their own words (aloud or typed; nothing is kept), then checks against what a
 // good explanation mentions.
 export type LessonTeachBack = { prompt: Localized; checklist: Localized[] };
+// The same idea in a village and in a city (C660), both shown to every child: nobody is asked where they live. Kept in
+// content/tech/around/, not in the lesson files, and joined to the lesson when the course is read.
+export type LessonAround = { village: Localized; city: Localized };
 
 export type TechLesson = {
   schema: string;
@@ -43,6 +46,7 @@ export type TechLesson = {
   prereq?: string[];
   outcomes?: Localized[];
   hook?: LessonHook;
+  around?: LessonAround;
   predict?: LessonPredict;
   teachBack?: LessonTeachBack;
   // A term is introduced after the idea (stage 6): its meaning (en/hi/hinglish), and optionally what it does and where
@@ -65,7 +69,16 @@ export type LessonSummary = {
   xp: number;
   lab: string | null;
   prereq: string[];
+  // The classes the lesson was written for, the one class that teaches it (syllabus.json), and its opening question.
+  classes: number[];
+  home: number;
+  question: Localized | null;
 };
+
+// One class of the syllabus (content/tech/syllabus.json): its big question, what the child can do by the end, one
+// project that needs only a phone or paper, and its lessons in teaching order.
+export type ClassPlan = { theme: Localized; goal: Localized; project: Localized; lesson?: string; lessons: string[] };
+export type Syllabus = { starter: string[]; classes: Record<string, ClassPlan>; labs: Record<string, Localized> };
 
 export type UnitSummary = {
   id: string;
@@ -93,6 +106,7 @@ export type CourseCatalog = {
   strands: Record<string, StrandInfo>;
   units: UnitSummary[];
   labs: LabInfo[];
+  syllabus: Syllabus;
 };
 
 export type LessonDone = { stars: number; best: number; xp: number };

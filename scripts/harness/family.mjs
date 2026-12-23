@@ -284,6 +284,13 @@ export const FAMILY_SCREENS = [
   // class and next lesson; a lesson opens by name and closes with its summary.
   ['full', 'family-tech-asha', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-path-for="7"]' }],
   ['full', 'family-tech-kabir', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-path-for="9"]' }],
+  // C660: one topic's page, a Class 1 lesson with its village and city examples (opened from the starter pack), the whole
+  // class list open, and the parent with one topic tapped.
+  ['full', 'family-tech-area', '/family/tech/area/ai', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-area-labs]' }],
+  ['full', 'family-tech-starter', '/family/tech/lesson/L1.computer-body.01?via=start', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]' }],
+  ['full', 'family-tech-plan', '/family/tech', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-class-plan]', steps: [{ tap: '[data-class-plan] > summary', wait: '[data-class-plan][open]' }] }],
+  ['full', 'family-tech-parent-one', '/family/parent/tech/f0000000-0000-4000-8000-0000000fc002', { parent: true, settle: '[data-tech-parent]', steps: [{ tap: '[data-tech-area="ai"]', wait: '[data-tech-state="saved"]' }], prep: 'delete from family.tech_settings', reset: 'delete from family.tech_settings' }],
+  ['full', 'family-tech-lab', '/family/tech/lesson/L1.computer-body.01?via=start', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]', steps: [{ scroll: '.tl-labframe' }, { pause: 2500 }], viewportShot: true }],
   ['full', 'family-tech-lesson-intro', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]' }],
   ['full', 'family-tech-lesson-summary', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]', steps: [{ scroll: '[data-summary]' }] }],
   // C557 (langs: a lesson reads in the child's own lesson language, not the app's, so the Hindi app run is not a test):

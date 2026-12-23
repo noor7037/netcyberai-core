@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { courseCatalog } from '@/lib/family/tech/catalog';
+import { courseView } from '@/lib/family/tech/course';
 import { childPath } from '@/lib/family/tech/personal';
 import { cleanSettings, courseClassOf, readTechSettings, saveTechSettings, visibleCatalog } from '@/lib/family/tech/settings';
 import { EMPTY_PROGRESS } from '@/lib/family/tech/types';
@@ -25,9 +26,9 @@ describe('what a parent may choose', () => {
     expect(catalog.units.some((unit) => unit.strand === 'ai')).toBe(true); // nothing is deleted
     expect(courseClassOf({ courseClass: 4, strandsOff: [] }, 9)).toBe(4);
     expect(courseClassOf({ courseClass: null, strandsOff: [] }, 9)).toBe(9);
-    const path = childPath(seen, 4, EMPTY_PROGRESS);
+    const path = childPath(courseView(seen, 4, EMPTY_PROGRESS), EMPTY_PROGRESS);
     expect(path.next).not.toBeNull();
-    expect(seen.units.find((unit) => unit.lessons.some((lesson) => lesson.key === path.next!.key))?.strand).not.toBe('ai');
+    expect(seen.units.find((unit) => unit.lessons.some((lesson) => lesson.key === path.next!.lesson.key))?.strand).not.toBe('ai');
   });
 });
 

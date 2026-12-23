@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { forChild } from './score';
-import type { CourseCatalog, LabInfo, LevelInfo, Localized, StrandInfo, TechLesson, UnitSummary } from './types';
+import type { CourseCatalog, LabInfo, LessonAround, LevelInfo, Localized, StrandInfo, Syllabus, TechLesson, UnitSummary } from './types';
 
 export const LESSON_KEY = /^L[1-3]\.[a-z0-9][a-z0-9-]{1,40}\.[0-9]{2}$/;
 
@@ -50,6 +50,12 @@ function walk(dir: string, units: UnitFile[], lessons: TechLesson[]) {
   }
 }
 
+// The village and city examples, one file per class: { "<lesson id>": { village, city } }.
+function readAround(dir: string): Record<string, LessonAround> {
+  if (!fs.existsSync(dir)) return {};
+  return Object.assign({}, ...fs.readdirSync(dir).filter((name) => name.endsWith('.json')).map((name) => readJson<Record<string, LessonAround>>(path.join(dir, name))));
+}
+
 function asLevel(value: number): 1 | 2 | 3 {
   return value === 1 || value === 2 || value === 3 ? value : 2;
 }
@@ -60,10 +66,14 @@ function build(): Loaded {
   const unitFiles: UnitFile[] = [];
   const lessonFiles: TechLesson[] = [];
   walk(path.join(root, 'lessons'), unitFiles, lessonFiles);
+  const syllabus = readJson<Syllabus>(path.join(root, 'syllabus.json'));
+  const homeOf = new Map(Object.entries(syllabus.classes).flatMap(([level, plan]) => plan.lessons.map((key) => [key, Number(level)] as const)));
+  const around = readAround(path.join(root, 'around'));
   const lessons = new Map<string, TechLesson>();
   for (const lesson of lessonFiles) {
     if (lesson.schema !== 'nca-techlab/1' || !LESSON_KEY.test(lesson.id)) continue;
-    lessons.set(lesson.id, lesson);
+    const places = around[lesson.id];
+    lessons.set(lesson.id, places ? { ...lesson, around: places } : lesson);
   }
   const strandOf = new Map(meta.units.map((unit) => [unit.id, unit.strand]));
   const positionOf = new Map(meta.units.map((unit) => [unit.id, unit.position]));
@@ -82,14 +92,14 @@ function build(): Loaded {
         badge: unit.badge?.emoji ? { id: unit.badge.id || `unit:${unit.id}`, name: unit.badge.name || unit.title, emoji: unit.badge.emoji } : null,
         lessons: keys.map((key) => {
           const lesson = lessons.get(key)!;
-          return { key, title: lesson.title, minutes: Number(lesson.minutes) || 8, xp: Number(lesson.xp) || 20, lab: lesson.play?.lab ?? null, prereq: (lesson.prereq ?? []).filter((id) => typeof id === 'string' && LESSON_KEY.test(id)) };
+          return { key, title: lesson.title, minutes: Number(lesson.minutes) || 8, xp: Number(lesson.xp) || 20, lab: lesson.play?.lab ?? null, prereq: (lesson.prereq ?? []).filter((id) => typeof id === 'string' && LESSON_KEY.test(id)), classes: (lesson.classes ?? []).map(Number), home: homeOf.get(key) ?? Math.max(1, ...(lesson.classes ?? []).slice(0, 1)), question: lesson.hook?.question ?? null };
         }),
       };
     })
     .sort((a, b) => (positionOf.get(a.id) ?? 999) - (positionOf.get(b.id) ?? 999));
   return {
     lessons,
-    catalog: { levels: meta.levels, strands: meta.strands, units, labs: meta.labs },
+    catalog: { levels: meta.levels, strands: meta.strands, units, labs: meta.labs, syllabus: { starter: syllabus.starter, classes: syllabus.classes, labs: syllabus.labs } },
   };
 }
 
@@ -120,6 +130,14 @@ export function playPayload(key: string): { id: string; play: NonNullable<TechLe
 
 export function lessonCount(): number {
   return data().lessons.size;
+}
+
+// How many lessons of each topic strand use each lab.
+export function labUse(): Record<string, Record<string, number>> {
+  const { catalog } = data();
+  const use: Record<string, Record<string, number>> = {};
+  for (const unit of catalog.units) for (const lesson of unit.lessons) if (lesson.lab) (use[lesson.lab] ??= {})[unit.strand] = (use[lesson.lab][unit.strand] ?? 0) + 1;
+  return use;
 }
 
 // Test hook: drop the cache after a fixture change.
