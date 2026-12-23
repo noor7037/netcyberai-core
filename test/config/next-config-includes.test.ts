@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs';
+import { createRequire } from 'module';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 
@@ -14,8 +15,8 @@ describe('the files bundled with each route', () => {
     expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([]);
   });
 
-  it('gives the voice route the book chapters and the Tech Lab lessons', async () => {
-    const cfg = (await import('../../next.config.js')).default as { experimental: { outputFileTracingIncludes: Record<string, string[]> } };
+  it('gives the voice route the book chapters and the Tech Lab lessons', () => {
+    const cfg = createRequire(__filename)('../../next.config.js') as { experimental: { outputFileTracingIncludes: Record<string, string[]> } };
     const speak = cfg.experimental.outputFileTracingIncludes['/api/family/voice/speak'];
     expect(speak).toEqual(expect.arrayContaining(['./reader/content/**', './reader/reader.js', './content/tech/lessons/**']));
   });
