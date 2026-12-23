@@ -26,6 +26,7 @@ can have one, English and Hindi. Noor does not want to repeat this, so nothing b
 ## Building a chapter
 - Write a source in `content-inbox/c11-<subject>/` (git-ignored) with `scripts/author.mjs`, as the example does, and run it. It writes
   `reader/content/c11/<subject>/<key>.json` and `labs/defs/c11/<subject>/<key>.json`. Do not edit `author.mjs`; report a fault.
+  When a chapter is split into parts (`ch01.s1`, `ch01.s2`), lab ids leave the part out, so give every lab slug its own name.
 - 6 to 9 topics as a rule (4 to 10 allowed). Each: retrieve first, hook with a close, explain, at least one
   animated diagram, lab after the first explain, worked with a faded step, guided, misconception, at least 3 key points,
   8 check items. Chapter test: 20 items with the marks mix the checker asks for.
@@ -64,7 +65,7 @@ Always run anything that opens a browser through `slot.sh`: about twenty builder
   stash, or touch another worktree or the main checkout. No secrets anywhere.
 
 ## Reporting
-Keep notes in `<notes folder>/c11/<subject>.md`: chapters done, new templates (id, one line), gaps against CBSE, blocked
+Keep notes in `/Users/tec/Library/Application Support/Claude/side-session-notes/local_956e1ec4-3bf6-44f3-ab92-a9330cb37709/c11/<subject>.md`: chapters done, new templates (id, one line), gaps against CBSE, blocked
 chapters, doubts. **Stop after your first finished chapter** and report in under 150 words: branch, commit, what the checks
 printed, what you did not check, and doubts. The lead reviews it and tells you to go on; then carry on
 chapter by chapter without stopping. If you run short of room, stop at a finished chapter and say which is next.

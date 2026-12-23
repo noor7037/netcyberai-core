@@ -49,8 +49,8 @@ const full = (v, k) => (SKIP.has(k) ? v : typeof v === 'string' ? say(v) : Array
 
 // chapter({ key, title, …, topics: [{ n, title, …, terms: ['Unit | मात्रक | gloss || gloss'], steps, check }], test, labs, keep, images })
 export function chapter(c) {
-  const [, cls, subject, book, chNo, ...part] = c.key.split('.'), cc = +cls.slice(1), no = +chNo.replace(/\D/g, '');
-  const labId = (slug) => `c${cc}-${subject}-${book}-${[chNo, ...part].join('-')}-${slug}`;
+  const [, cls, subject, book, chNo] = c.key.split('.'), cc = +cls.slice(1), no = +chNo.replace(/\D/g, '');
+  const labId = (slug) => `c${cc}-${subject}-${book}-${[chNo].join('-')}-${slug}`;
   // a book with no starting labs yet (the extended subjects) begins from an empty list; its title and source come from the chapter
   const from = path.join(ROOT, 'labs/defs', cls, subject, `${c.key}.json`);
   if (!fs.existsSync(from) && !c.source) throw new Error(`${c.key}: no labs file yet, so give source: the source_url of its row in chapters.csv`);
