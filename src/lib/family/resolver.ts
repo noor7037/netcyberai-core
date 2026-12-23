@@ -403,6 +403,21 @@ export function namedSubject(text: string): Subject | 'other' | null {
   }
 }
 
+// C653: whether a finished answer says anything a child would see. The answer opens with its subject line, and nothing
+// is shown before it; one that names a subject this child is taught and then stops has said nothing (Llama 4 Scout under
+// the later prompts answered every question so from mid-December), and the platform asks the next provider. A subject
+// line the tutor refuses (another subject, or one not open to this child) is a whole answer: its refusal is shown.
+export function saysSomething(text: string, p: Pick<Pending, 'known' | 'open' | 'classSubjects' | 'tab'>): boolean {
+  for (const o of jsonObjectScanner()(text)) {
+    const said = namedSubject(o);
+    if (said === null) return true;
+    if (p.known) continue;
+    const named = said === 'other' ? said : (nearSubject(said, p.classSubjects, p.tab) ?? said);
+    if (named === 'other' || !p.classSubjects.includes(named) || !p.open.includes(named)) return true;
+  }
+  return false;
+}
+
 // Why a steps line was refused, in a word (W18-Q3's log): never its text.
 function stepsRejectReason(text: string): string {
   let o: { title?: unknown; items?: unknown };
@@ -962,9 +977,13 @@ export async function generate(p: Pending, emit: (e: ResolverEvent) => void, cla
   }
   // Each JSON object is checked as soon as it closes, however the model laid it out (C316).
   const scan = jsonObjectScanner();
-  const answered = await p.text.send((delta) => {
-    for (const o of scan(delta)) enqueue(o);
-  }, late);
+  const answered = await p.text.send(
+    (delta) => {
+      for (const o of scan(delta)) enqueue(o);
+    },
+    late,
+    { answered: (text) => saysSomething(text, p) }
+  );
   await queue;
   if (p.check) await markWithoutModel();
   // The plan's call is metered with the answer's, in the same transaction.

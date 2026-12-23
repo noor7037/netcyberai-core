@@ -8,8 +8,10 @@
   {
    "n": "3.1",
    "title": "The poem 'The Rainbow': boats, bridges and the rainbow bridge",
-   "labs": [],
-   "why_no_lab": "Reading the poem with the photos and reader gives the picture of the rainbow bridge better than a hands-on lab."
+   "labs": [
+    "c05-english-eesa1-ch03-earth-sky"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3.2",
@@ -840,6 +842,191 @@
      "say": {
       "en": "Write 80 to 100 words about a place you visited. Use the same order: opening, middle, ending.",
       "hi": "तुम जिस जगह गए थे उसके बारे में 80 से 100 शब्द लिखो। यही क्रम रखो: शुरुआत, बीच, अंत।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch03-earth-sky",
+   "topic": "3.1",
+   "template": "match",
+   "title": {
+    "en": "On the river, in the sky",
+    "hi": "नदी पर, आसमान में"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "boat",
+      "left": {
+       "en": "boats",
+       "hi": "boats (नावें)"
+      },
+      "right": {
+       "en": "sail on the river",
+       "hi": "नदी पर चलती हैं"
+      },
+      "why": {
+       "en": "Boats move on the water of a river.",
+       "hi": "नावें नदी के पानी पर चलती हैं।"
+      }
+     },
+     {
+      "id": "cloud",
+      "left": {
+       "en": "clouds",
+       "hi": "clouds (बादल)"
+      },
+      "right": {
+       "en": "sail across the sky",
+       "hi": "आसमान में तैरते जाते हैं"
+      },
+      "why": {
+       "en": "The poem says clouds sail too, but across the sky.",
+       "hi": "कविता कहती है कि बादल भी चलते हैं, पर आसमान में।"
+      }
+     },
+     {
+      "id": "bridge",
+      "left": {
+       "en": "a bridge",
+       "hi": "a bridge (पुल)"
+      },
+      "right": {
+       "en": "joins the two banks of a river",
+       "hi": "नदी के दोनों किनारे जोड़ता है"
+      },
+      "why": {
+       "en": "A bridge goes from one side to the other.",
+       "hi": "पुल एक किनारे से दूसरे तक जाता है।"
+      }
+     },
+     {
+      "id": "rainbow",
+      "left": {
+       "en": "the rainbow",
+       "hi": "the rainbow (इंद्रधनुष)"
+      },
+      "right": {
+       "en": "a bridge of colours across the sky",
+       "hi": "आसमान में रंगों का पुल"
+      },
+      "why": {
+       "en": "The rainbow curves across the sky like a bridge.",
+       "hi": "इंद्रधनुष पुल की तरह आसमान के पार मुड़ता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:boat",
+     "expect": "matched:boat",
+     "say": {
+      "en": "Tap boats, then tap where boats move.",
+      "hi": "boats पर टैप करो, फिर जहाँ नावें चलती हैं उस पर।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Boats sail on the river. What does the poem say sails across the sky?",
+      "hi": "नावें नदी पर चलती हैं। कविता के हिसाब से आसमान में क्या चलता है?"
+     },
+     "options": [
+      {
+       "id": "cloud",
+       "en": "Clouds",
+       "hi": "बादल"
+      },
+      {
+       "id": "bridge",
+       "en": "Bridges",
+       "hi": "पुल"
+      },
+      {
+       "id": "fish",
+       "en": "Fish",
+       "hi": "मछलियाँ"
+      }
+     ],
+     "answer": "cloud"
+    },
+    {
+     "kind": "do",
+     "target": "left:cloud",
+     "expect": "matched:cloud",
+     "say": {
+      "en": "Match clouds with their place.",
+      "hi": "clouds को उनकी जगह से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the bridge and the rainbow, then tap Check.",
+      "hi": "bridge और rainbow भी मिलाओ, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poet puts two things side by side: boats on rivers and clouds in the sky, bridges on rivers and the rainbow in the sky. Seeing one thing as another is a comparison. The poet likes the sky ones even more.",
+      "hi": "कवि दो चीज़ें साथ-साथ रखता है: नदी पर नावें और आसमान में बादल, नदी पर पुल और आसमान में rainbow। एक चीज़ को दूसरी जैसा देखना comparison है। कवि को आसमान वाली चीज़ें और भी सुंदर लगती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why can the rainbow be called a bridge?",
+        "hi": "rainbow को पुल क्यों कहा जा सकता है?"
+       },
+       "options": [
+        {
+         "en": "It curves from one side to the other",
+         "hi": "यह एक तरफ़ से दूसरी तरफ़ मुड़ता है"
+        },
+        {
+         "en": "It is made of stone",
+         "hi": "यह पत्थर का बना है"
+        },
+        {
+         "en": "Cars drive on it",
+         "hi": "इस पर गाड़ियाँ चलती हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A rainbow is made of light and colour, not stone.",
+         "hi": "rainbow रोशनी और रंगों से बनता है, पत्थर से नहीं।"
+        },
+        {
+         "en": "Nothing can drive on a rainbow; the bridge is only a picture in words.",
+         "hi": "rainbow पर कुछ नहीं चल सकता; यह सिर्फ़ शब्दों में बनी तस्वीर है।"
+        }
+       ],
+       "why": {
+        "en": "Like a bridge, it goes across from one side to the other.",
+        "hi": "पुल की तरह, यह एक तरफ़ से दूसरी तरफ़ जाता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at the sky today. What could a cloud look like? Say: The cloud is like a ___.",
+      "hi": "आज आसमान देखो। बादल किस जैसा लग सकता है? बोलो: The cloud is like a ___।"
      }
     }
    ]

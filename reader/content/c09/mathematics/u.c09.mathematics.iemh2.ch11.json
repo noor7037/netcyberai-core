@@ -2933,8 +2933,8 @@
       },
       "options": [
        {
-        "en": "gcd(8, 12)",
-        "hi": "म.स.(8, 12)"
+        "en": "gcd(20, 4)",
+        "hi": "म.स.(20, 4)"
        },
        {
         "en": "gcd(20, 8)",
@@ -2952,20 +2952,20 @@
       "answer": 3,
       "why": [
        {
-        "en": "the larger number is written first",
-        "hi": "बड़ी संख्या पहले लिखी जाती है"
+        "en": "4 is not what is left: 20 − 12 = 8.",
+        "hi": "4 नहीं बचता: 20 − 12 = 8।"
        },
        {
-        "en": "only the larger changes",
-        "hi": "सिर्फ़ बड़ी संख्या बदलती है"
+        "en": "The larger number is the one replaced, so 20 does not stay.",
+        "hi": "बड़ी संख्या बदली जाती है, इसलिए 20 नहीं रहता।"
        },
        {
-        "en": "nothing was subtracted",
-        "hi": "कुछ घटाया ही नहीं गया"
+        "en": "Nothing was subtracted; this only swaps the order.",
+        "hi": "कुछ घटाया नहीं गया; बस क्रम बदला है।"
        },
        {
-        "en": "20 − 12 = 8",
-        "hi": "20 − 12 = 8"
+        "en": "Right: 20 − 12 = 8, so gcd(20, 12) = gcd(12, 8).",
+        "hi": "सही: 20 − 12 = 8, इसलिए म.स.(20, 12) = म.स.(12, 8)।"
        }
       ]
      },
@@ -2995,15 +2995,15 @@
         "hi": "n"
        }
       ],
-      "answer": 1,
+      "answer": 0,
       "why": [
        {
-        "en": "0 divides nothing, so it cannot be the answer",
-        "hi": "0 किसी को नहीं बाँटता, इसलिए यह उत्तर नहीं हो सकता"
+        "en": "Right: it stops when one number becomes 0, and the other number is the answer, since gcd(m, 0) = m.",
+        "hi": "सही: जब एक संख्या 0 हो जाती है तो यह रुकता है, और दूसरी संख्या उत्तर है, क्योंकि म.स.(m, 0) = m"
        },
        {
-        "en": "gcd(m, 0) = m, so the answer is m",
-        "hi": "म.स.(m, 0) = m, इसलिए उत्तर m है"
+        "en": "m is the answer it reports, not the number that makes it stop.",
+        "hi": "m वह उत्तर है जो यह बताता है, वह संख्या नहीं जिससे यह रुकता है"
        },
        {
         "en": "1 divides everything but is not the gcd",
@@ -3163,12 +3163,12 @@
       },
       "options": [
        {
-        "en": "it checks fewer numbers",
-        "hi": "यह कम संख्याएँ जाँचता है"
+        "en": "it needs a calculator",
+        "hi": "इसे कैलकुलेटर चाहिए"
        },
        {
-        "en": "it uses no list at all",
-        "hi": "यह कोई सूची बनाता ही नहीं"
+        "en": "it only works for even numbers",
+        "hi": "यह सिर्फ़ सम संख्याओं पर चलता है"
        },
        {
         "en": "it never lists divisors",
@@ -3182,12 +3182,12 @@
       "answer": 2,
       "why": [
        {
-        "en": "it checks fewer",
-        "hi": "यह कम जाँचता है"
+        "en": "it needs no calculator, only subtraction",
+        "hi": "इसे कैलकुलेटर नहीं चाहिए, सिर्फ़ घटाना"
        },
        {
-        "en": "it uses no list",
-        "hi": "यह कोई सूची नहीं बनाता"
+        "en": "it works for odd numbers too",
+        "hi": "यह विषम संख्याओं पर भी चलता है"
        },
        {
         "en": "it only subtracts",

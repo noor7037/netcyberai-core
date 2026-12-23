@@ -194,6 +194,62 @@ describe('failover', () => {
   });
 });
 
+// C653: the caller's check of a finished answer. The tutor's subject line alone is no answer: the next provider is asked
+// while nothing has been shown, and the empty answer is counted as cut short, with its tokens.
+describe('an answer the caller finds empty', () => {
+  const SUBJECT_ONLY = '{"type":"subject","subject":"science"}';
+  const WHOLE = '{"type":"subject","subject":"science"}\n{"type":"explanation","text":"Light scatters."}';
+  const answered = (text: string) => text.includes('"explanation"');
+  const runChecked = (onDelta?: (t: string) => void) =>
+    asFamily(async (tx) => {
+      const prepared = await prepareText(tx as never, ctx, 'family.resolver', ask());
+      if (!prepared.ok) throw new Error(prepared.reason);
+      const sent = await prepared.text.send(onDelta, undefined, { answered });
+      await sent.record(tx as never);
+      return sent.result;
+    });
+
+  it('a one-piece answer that is only the subject line is never shown; the backup answers', async () => {
+    await route('family.resolver', 'workers-ai', 'test-model-b', [{ provider: 'anthropic', model: 'test-model-a' }]);
+    replies.push(() => workersOk(SUBJECT_ONLY), () => anthropicOk([`${SUBJECT_ONLY}\n`, '{"type":"explanation","text":"Light scatters."}']));
+    const pieces: string[] = [];
+    expect(await runChecked((p) => pieces.push(p))).toMatchObject({ ok: true, provider: 'anthropic', model: 'test-model-a' });
+    expect(pieces.join('')).toBe(WHOLE);
+    expect(calls.map((c) => c.host)).toEqual(['api.cloudflare.com', 'api.anthropic.com']);
+    const rows = await ledger();
+    expect(rows[0]).toMatchObject({ provider_id: 'workers-ai', route_position: 0, outcome: 'cut_short', streamed: false, tokens_in: 13, tokens_out: 4 });
+    expect(rows[1]).toMatchObject({ provider_id: 'anthropic', route_position: 1, outcome: 'ok' });
+    expect(await health('workers-ai', 'test-model-b')).toEqual([{ state: 'closed', consecutive_failures: 1 }]);
+  });
+
+  it('a one-piece answer that passes is given to the caller whole, after the check', async () => {
+    await route('family.resolver', 'workers-ai', 'test-model-b', [{ provider: 'anthropic', model: 'test-model-a' }]);
+    replies.push(() => workersOk(WHOLE));
+    const pieces: string[] = [];
+    expect(await runChecked((p) => pieces.push(p))).toMatchObject({ ok: true, text: WHOLE, provider: 'workers-ai' });
+    expect(pieces).toEqual([WHOLE]);
+    expect(calls).toHaveLength(1);
+    expect((await ledger())[0]).toMatchObject({ provider_id: 'workers-ai', outcome: 'ok' });
+  });
+
+  it('a streamed answer already shown is not stitched to another: it ends, counted as cut short', async () => {
+    await route('family.resolver', 'anthropic', 'test-model-a', [{ provider: 'workers-ai', model: 'test-model-b' }]);
+    replies.push(() => anthropicOk([SUBJECT_ONLY]), () => workersOk(WHOLE));
+    const pieces: string[] = [];
+    expect(await runChecked((p) => pieces.push(p))).toEqual({ ok: false, reason: 'failed' });
+    expect(pieces).toEqual([SUBJECT_ONLY]);
+    expect(calls).toHaveLength(1);
+    expect(await ledger()).toEqual([expect.objectContaining({ provider_id: 'anthropic', outcome: 'cut_short', streamed: true, tokens_out: 7 })]);
+  });
+
+  it('with no check, the same subject line is an answer, as before', async () => {
+    await route('family.resolver', 'workers-ai', 'test-model-b', [{ provider: 'anthropic', model: 'test-model-a' }]);
+    replies.push(() => workersOk(SUBJECT_ONLY));
+    expect(await run()).toMatchObject({ ok: true, text: SUBJECT_ONLY, provider: 'workers-ai' });
+    expect((await ledger())[0]).toMatchObject({ outcome: 'ok' });
+  });
+});
+
 describe('the circuit breaker', () => {
   it(`opens after ${CIRCUIT_OPEN_AFTER} retryable failures in a row; the provider is skipped while open; one half-open trial after the cool-down`, async () => {
     await route('family.resolver', 'anthropic', 'test-model-a');
