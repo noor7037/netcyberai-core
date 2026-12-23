@@ -7,27 +7,39 @@
  "topics": [
   {
    "n": "9.1",
-   "title": "What an avyaya is",
+   "title": "What an avyaya is: three proofs that it never changes",
    "labs": [
     "c10-sanskrit-jsab1-ch09-sort"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76"
   },
   {
    "n": "9.2",
-   "title": "Common avyayas and their meanings",
+   "title": "The shloka's test: how to decide whether a word is an avyaya",
    "labs": [
-    "c10-sanskrit-jsab1-ch09-meanings"
+    "c10-sanskrit-jsab1-ch09-test"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76"
   },
   {
    "n": "9.3",
+   "title": "Five classes of avyaya and their meanings",
+   "labs": [
+    "c10-sanskrit-jsab1-ch09-meanings"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab109 p77"
+  },
+  {
+   "n": "9.4",
    "title": "Using avyayas in sentences",
    "labs": [
     "c10-sanskrit-jsab1-ch09-sentences"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76, p78-79"
   }
  ],
  "labs": [
@@ -844,6 +856,97 @@
      }
     }
    ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch09-test",
+   "topic": "9.2",
+   "template": "sort",
+   "title": {
+    "en": "The shloka's test: does this word change?",
+    "hi": "श्लोक की कसौटी: क्या यह पद बदलता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "av",
+      "label": {
+       "en": "Avyaya: the same in every gender, number and case",
+       "hi": "अव्यय: हर लिंग, वचन, विभक्ति में एक-सा"
+      }
+     },
+     {
+      "id": "ch",
+      "label": {
+       "en": "Changing word: it takes endings",
+       "hi": "बदलने वाला शब्द: विभक्ति लेता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "ucca",
+      "text": {
+       "en": "उच्चैः",
+       "hi": "उच्चैः"
+      },
+      "bin": "av",
+      "why": {
+       "en": "बालः उच्चैः वदति and पिता बालम् उच्चैः वदति: same word, two cases.",
+       "hi": "बालः उच्चैः वदति और पिता बालम् उच्चैः वदति: एक ही पद, दो विभक्तियाँ।"
+      }
+     },
+     {
+      "id": "api",
+      "text": {
+       "en": "अपि",
+       "hi": "अपि"
+      },
+      "bin": "av",
+      "why": {
+       "en": "बालः अपि धावति and बालिका अपि धावति: same word, two genders.",
+       "hi": "बालः अपि धावति और बालिका अपि धावति: एक ही पद, दो लिंग।"
+      }
+     },
+     {
+      "id": "yada",
+      "text": {
+       "en": "यदा",
+       "hi": "यदा"
+      },
+      "bin": "av",
+      "why": {
+       "en": "यदा ... तदा stays the same whether the doers are singular or plural.",
+       "hi": "यदा ... तदा कर्ता एकवचन हो या बहुवचन, वही रहता है।"
+      }
+     },
+     {
+      "id": "balah",
+      "text": {
+       "en": "बालः",
+       "hi": "बालः"
+      },
+      "bin": "ch",
+      "why": {
+       "en": "बालः, बालम्, बालेन: the ending changes with the case.",
+       "hi": "बालः, बालम्, बालेन: विभक्ति के साथ अंत बदलता है।"
+      }
+     },
+     {
+      "id": "balika",
+      "text": {
+       "en": "बालिका",
+       "hi": "बालिका"
+      },
+      "bin": "ch",
+      "why": {
+       "en": "बालिका, बालिकाम्, बालिकायाः: it takes endings.",
+       "hi": "बालिका, बालिकाम्, बालिकायाः: यह विभक्ति लेता है।"
+      }
+     }
+    ]
+   }
   }
  ],
  "images": [
@@ -897,5 +1000,21 @@
    "right": "Patterns differ in shape, not only colour",
    "avoid": "Text, numbers"
   }
- ]
+ ],
+ "def_change": {
+  "changed": "2026-12-22",
+  "why": "the def had three topics; a Class 10 chapter needs four (check.mjs), and p76 carries a distinct skill - the shloka's test as a decision procedure - that the three did not teach",
+  "added_topics": [
+   "9.2 The shloka's test"
+  ],
+  "added_labs": [
+   "c10-sanskrit-jsab1-ch09-test"
+  ],
+  "kept_labs": [
+   "c10-sanskrit-jsab1-ch09-sort",
+   "c10-sanskrit-jsab1-ch09-meanings",
+   "c10-sanskrit-jsab1-ch09-sentences"
+  ],
+  "note": "9.3 now names five classes (कालवाचक, स्थानवाचक, युग्मानि, समानार्थक, विकीर्ण) as p77 prints them"
+ }
 }

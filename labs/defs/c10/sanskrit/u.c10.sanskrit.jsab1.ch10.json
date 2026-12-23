@@ -7,20 +7,39 @@
  "topics": [
   {
    "n": "10.1",
-   "title": "Telling the hour, the quarters and the half",
+   "title": "The hour: वादनम् with संवृत्तम् and जातम्",
    "labs": [
-    "c10-sanskrit-jsab1-ch10-clock",
-    "c10-sanskrit-jsab1-ch10-quarters"
+    "c10-sanskrit-jsab1-ch10-clock"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab110 p81"
   },
   {
    "n": "10.2",
-   "title": "Saying when something happens",
+   "title": "The three fractions: सपाद, सार्ध, पादोन",
+   "labs": [
+    "c10-sanskrit-jsab1-ch10-quarters"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab110 p81, p82"
+  },
+  {
+   "n": "10.3",
+   "title": "Saying when: the time in the सप्तमी",
    "labs": [
     "c10-sanskrit-jsab1-ch10-sentences"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab110 p81"
+  },
+  {
+   "n": "10.4",
+   "title": "The part of day: प्रातः and रात्रेः",
+   "labs": [
+    "c10-sanskrit-jsab1-ch10-daypart"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab110 p81, p82"
   }
  ],
  "labs": [
@@ -784,6 +803,67 @@
      }
     }
    ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch10-daypart",
+   "topic": "10.4",
+   "template": "match",
+   "title": {
+    "en": "The part of day: प्रातः and रात्रेः",
+    "hi": "दिन का भाग: प्रातः और रात्रेः"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "pratah",
+      "left": {
+       "en": "माता प्रातः पञ्चवादने उत्तिष्ठति।",
+       "hi": "माता प्रातः पञ्चवादने उत्तिष्ठति।"
+      },
+      "right": {
+       "en": "प्रातः = in the morning, and the time stays in सप्तमी",
+       "hi": "प्रातः = सुबह, और समय सप्तमी में ही रहता है"
+      },
+      "why": {
+       "en": "प्रातः is an अव्यय: it never changes, and पञ्चवादने carries the case.",
+       "hi": "प्रातः अव्यय है: वह नहीं बदलता, और पञ्चवादने विभक्ति उठाता है।"
+      }
+     },
+     {
+      "id": "ratreh",
+      "left": {
+       "en": "इदानीं रात्रेः नववादनम्।",
+       "hi": "इदानीं रात्रेः नववादनम्।"
+      },
+      "right": {
+       "en": "रात्रेः = of the night, in षष्ठी",
+       "hi": "रात्रेः = रात का, षष्ठी में"
+      },
+      "why": {
+       "en": "Here the part of day is not an अव्यय: रात्रेः is षष्ठी and depends on the time word.",
+       "hi": "यहाँ दिन का भाग अव्यय नहीं: रात्रेः षष्ठी में है और समय-पद पर निर्भर है।"
+      }
+     },
+     {
+      "id": "pratah2",
+      "left": {
+       "en": "राहुलः प्रातर्भ्रमणाय उद्यानं गच्छति।",
+       "hi": "राहुलः प्रातर्भ्रमणाय उद्यानं गच्छति।"
+      },
+      "right": {
+       "en": "प्रातः can join the next word as प्रातर्-",
+       "hi": "प्रातः अगले पद से प्रातर्- जुड़ सकता है"
+      },
+      "why": {
+       "en": "The page prints प्रातर्भ्रमणाय, so प्रातः is unchanged at heart and takes no case.",
+       "hi": "पन्ना प्रातर्भ्रमणाय छापता है, इसलिए प्रातः मूल में वही है और विभक्ति नहीं लेता।"
+      }
+     }
+    ]
+   }
   }
  ],
  "images": [
@@ -847,5 +927,22 @@
    "right": "Quarter points distinct by colour and by shape",
    "avoid": "Numbers, text"
   }
- ]
+ ],
+ "def_change": {
+  "changed": "2026-12-22",
+  "why": "the def had two topics; a Class 10 chapter needs four (check.mjs), and 'saying when' is two separate grammatical facts - the locative time and the part of day",
+  "added_topics": [
+   "10.3 Saying when: the time in the सप्तमी",
+   "10.4 The part of day: प्रातः and रात्रेः"
+  ],
+  "added_labs": [
+   "c10-sanskrit-jsab1-ch10-daypart"
+  ],
+  "kept_labs": [
+   "c10-sanskrit-jsab1-ch10-clock",
+   "c10-sanskrit-jsab1-ch10-quarters",
+   "c10-sanskrit-jsab1-ch10-sentences"
+  ],
+  "note": "the four printed clock faces are a step under 10.2, not a topic"
+ }
 }

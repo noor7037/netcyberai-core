@@ -102,7 +102,7 @@
      "hi": "दो चर",
      "gloss": {
       "en": "Two unknown quantities, commonly x and y, whose relationship is described by equations.",
-      "hi": "दो अज्ञात राशियाँ, आमतौर पर x और y, जिनका संबंध समीकरणों द्वारा दर्शाया जाता है।"
+      "hi": "दो अज्ञात राशियाँ, आमतौर पर x और y, जिनका संबंध समीकरणों से दर्शाया जाता है।"
      }
     }
    ],
@@ -135,8 +135,8 @@
         "hi": "ax² + bx + c = 0, जहाँ a ≠ 0"
        },
        {
-        "en": "ax + b = 0, where a ≠ 0",
-        "hi": "ax + b = 0, जहाँ a ≠ 0"
+        "en": "ax + b = 0, where a ≠ 0, since a two-variable equation is any equation of degree at most one",
+        "hi": "ax + b = 0, जहाँ a ≠ 0, क्योंकि दो चर वाला समीकरण वह है जिसकी घात अधिकतम एक हो"
        },
        {
         "en": "axy + c = 0, where a ≠ 0",
@@ -155,7 +155,7 @@
        },
        {
         "en": "This is a linear equation in only one variable x, not two variables.",
-        "hi": "यह केवल एक चर x में रैखिक समीकरण है, दो चरों में नहीं।"
+        "hi": "यह सिर्फ़ एक चर x में रैखिक समीकरण है, दो चरों में नहीं।"
        },
        {
         "en": "The term xy has degree 1 + 1 = 2, making this non-linear.",
@@ -173,7 +173,7 @@
      },
      "question": {
       "en": "How can we represent these two constraints using algebraic equations, and what does a single solution mean for each equation?",
-      "hi": "हम इन दो शर्तों को बीजगणितीय समीकरणों के रूप में कैसे दर्शा सकते हैं, और प्रत्येक समीकरण के लिए एक अकेले हल का क्या अर्थ होता है?"
+      "hi": "हम इन दो शर्तों को बीजगणितीय समीकरणों के रूप में कैसे दर्शा सकते हैं, और हर एक समीकरण के लिए एक अकेले हल का क्या अर्थ होता है?"
      }
     },
     {
@@ -189,7 +189,7 @@
      "body": [
       {
        "en": "Every solution of a linear equation in two variables is an ordered pair of numbers (x, y) that makes the left-hand side equal to the right-hand side. Geometrically, every solution corresponds to a point on the line representing the equation on the Cartesian plane.",
-       "hi": "दो चरों वाले रैखिक समीकरण का प्रत्येक हल संख्याओं का एक क्रमित युग्म (x, y) होता है जो बाएँ पक्ष को दाएँ पक्ष के बराबर बनाता है। ज्यामितीय रूप से, प्रत्येक हल कार्तीय तल पर उस समीकरण को दर्शाने वाली रेखा पर स्थित एक बिंदु होता है।"
+       "hi": "दो चरों वाले रैखिक समीकरण का हर एक हल संख्याओं का एक क्रमित युग्म (x, y) होता है जो बाएँ पक्ष को दाएँ पक्ष के बराबर बनाता है। ज्यामितीय रूप से, हर एक हल कार्तीय तल पर उस समीकरण को दर्शाने वाली रेखा पर स्थित एक बिंदु होता है।"
       },
       {
        "en": "Crucially, a single linear equation in two variables has infinitely many solutions. If you choose any value for x, you can find a corresponding unique value for y. When plotted on graph paper, all these points lie on one single straight line.",
@@ -222,14 +222,14 @@
      "notice": [
       {
        "en": "Notice how every solution pair (x, y) falls precisely on the straight line, confirming that a linear equation in two variables represents a line.",
-       "hi": "ध्यान दो कि कैसे प्रत्येक हल युग्म (x, y) ठीक सीधी रेखा पर आता है, जो सिद्ध करता है कि दो चरों में रैखिक समीकरण एक रेखा को दर्शाता है।"
+       "hi": "ध्यान दो कि कैसे हर एक हल युग्म (x, y) ठीक सीधी रेखा पर आता है, जो सिद्ध करता है कि दो चरों में रैखिक समीकरण एक रेखा को दर्शाता है।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <pattern id=\"g1\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M 40 0 L 0 0 0 40\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n    </pattern>\n  </defs>\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  <rect width=\"600\" height=\"360\" fill=\"url(#g1)\"/>\n  <line x1=\"80\" y1=\"280\" x2=\"540\" y2=\"280\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"120\" y1=\"320\" x2=\"120\" y2=\"40\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"540,280 530,275 530,285\" fill=\"#334155\"/>\n  <polygon points=\"120,40 115,50 125,50\" fill=\"#334155\"/>\n  <line x1=\"80\" y1=\"300\" x2=\"520\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <circle cx=\"120\" cy=\"280\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"200\" cy=\"240\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"280\" cy=\"200\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"360\" cy=\"160\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"200\" cy=\"160\" r=\"5\" fill=\"#dc2626\"/>\n  <line x1=\"194\" y1=\"154\" x2=\"206\" y2=\"166\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <line x1=\"206\" y1=\"154\" x2=\"194\" y2=\"166\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <rect x=\"70\" y=\"15\" width=\"460\" height=\"32\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d1_title\" x=\"300\" y=\"36\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\">Linear equation: ax + by + c = 0 in two variables</text>\n  <rect x=\"290\" y=\"185\" width=\"280\" height=\"26\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\"/>\n  <text data-t=\"d1_sol\" x=\"430\" y=\"202\" fill=\"#1e40af\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Every point on the line is a solution (x, y)</text>\n  <rect x=\"220\" y=\"145\" width=\"230\" height=\"26\" rx=\"4\" fill=\"#fef2f2\" stroke=\"#dc2626\"/>\n  <text data-t=\"d1_nonsol\" x=\"335\" y=\"162\" fill=\"#991b1b\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Point off the line is not a solution</text>\n  <rect x=\"140\" y=\"315\" width=\"320\" height=\"26\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\"/>\n  <text data-t=\"d1_pts\" x=\"300\" y=\"332\" fill=\"#334155\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Infinite collinear points form the straight line</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 440\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <pattern id=\"g1\" width=\"30\" height=\"30\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M 30 0 L 0 0 0 30\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n    </pattern>\n  </defs>\n  <rect width=\"360\" height=\"440\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"46\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d1_title\" x=\"180\" y=\"26\" font-size=\"13\" font-weight=\"bold\" fill=\"#f8fafc\" text-anchor=\"middle\"/>\n  <text data-t=\"d1_title2\" x=\"180\" y=\"44\" font-size=\"13\" font-weight=\"bold\" fill=\"#f8fafc\" text-anchor=\"middle\"/>\n  <g transform=\"translate(0,16)\">\n  <rect x=\"8\" y=\"44\" width=\"344\" height=\"200\" fill=\"url(#g1)\"/>\n  <line x1=\"40\" y1=\"220\" x2=\"340\" y2=\"220\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"240\" x2=\"60\" y2=\"60\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"340,220 330,215 330,225\" fill=\"#334155\"/>\n  <polygon points=\"60,60 55,70 65,70\" fill=\"#334155\"/>\n  <line x1=\"40\" y1=\"240\" x2=\"330\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <circle cx=\"60\" cy=\"220\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"120\" cy=\"190\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"180\" cy=\"160\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"240\" cy=\"130\" r=\"4.5\" fill=\"#2563eb\"/>\n  <circle cx=\"150\" cy=\"130\" r=\"4.5\" fill=\"#dc2626\"/>\n  <line x1=\"145\" y1=\"125\" x2=\"155\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <line x1=\"155\" y1=\"125\" x2=\"145\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  </g>\n  <rect x=\"8\" y=\"274\" width=\"344\" height=\"46\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\"/>\n  <text data-t=\"d1_sol\" x=\"180\" y=\"294\" font-size=\"13\" font-weight=\"600\" fill=\"#1e40af\" text-anchor=\"middle\"/>\n  <rect x=\"8\" y=\"330\" width=\"344\" height=\"46\" rx=\"4\" fill=\"#fef2f2\" stroke=\"#dc2626\"/>\n  <text data-t=\"d1_nonsol\" x=\"180\" y=\"350\" font-size=\"13\" font-weight=\"600\" fill=\"#991b1b\" text-anchor=\"middle\"/>\n  <rect x=\"8\" y=\"386\" width=\"344\" height=\"46\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\"/>\n  <text data-t=\"d1_pts\" x=\"180\" y=\"406\" font-size=\"13\" font-weight=\"600\" fill=\"#1e40af\" text-anchor=\"middle\"/>\n</svg>",
      "texts": {
       "d1_title": {
-       "en": "Linear equation: ax + by + c = 0 in two variables",
-       "hi": "दो चरों में रैखिक समीकरण: ax + by + c = 0"
+       "en": "Linear equation: ax + by + c = 0",
+       "hi": "रैखिक समीकरण: ax + by + c = 0"
       },
       "d1_sol": {
        "en": "Every point on the line is a solution (x, y)",
@@ -242,6 +242,10 @@
       "d1_pts": {
        "en": "Infinite collinear points form the straight line",
        "hi": "अनंत समरेखीय बिंदु मिलकर सीधी रेखा बनाते हैं"
+      },
+      "d1_title2": {
+       "en": "in two variables",
+       "hi": "दो चरों में"
       }
      }
     },
@@ -264,7 +268,7 @@
        "y": 35,
        "text": {
         "en": "Giant Wheel rides (x at ₹3 each)",
-        "hi": "चरखी के चक्कर (x चक्कर, ₹3 प्रत्येक)"
+        "hi": "चरखी के चक्कर (x चक्कर, ₹3 हर एक)"
        }
       },
       {
@@ -272,14 +276,14 @@
        "y": 45,
        "text": {
         "en": "Hoopla game stall (y games at ₹4 each)",
-        "hi": "हूपला खेल स्टॉल (y खेल, ₹4 प्रत्येक)"
+        "hi": "हूपला खेल स्टॉल (y खेल, ₹4 हर एक)"
        }
       }
      ],
      "notice": [
       {
        "en": "Rides cost ₹3 each and games ₹4 each. If ₹20 is spent, 3x + 4y = 20 models the total expenditure.",
-       "hi": "चक्कर ₹3 प्रत्येक और खेल ₹4 प्रत्येक हैं। यदि ₹20 खर्च होते हैं, तो 3x + 4y = 20 कुल खर्च को दर्शाता है।"
+       "hi": "चक्कर ₹3 हर एक और खेल ₹4 हर एक हैं। यदि ₹20 खर्च होते हैं, तो 3x + 4y = 20 कुल खर्च को दर्शाता है।"
       }
      ]
     },
@@ -374,7 +378,7 @@
       "bloom": "apply",
       "q": {
        "en": "Which of the following points lies on the line represented by 2x - y = 4?",
-       "hi": "निम्नलिखित में से कौन सा बिंदु 2x - y = 4 द्वारा निरूपित रेखा पर स्थित है?"
+       "hi": "इनमें से कौन सा बिंदु 2x - y = 4 से निरूपित रेखा पर स्थित है?"
       },
       "options": [
        {
@@ -423,7 +427,7 @@
      "type": "misconception",
      "wrong": {
       "en": "A linear equation in two variables has only one unique solution, just like in one variable.",
-      "hi": "दो चरों वाले रैखिक समीकरण का केवल एक ही अद्वितीय हल होता है, जैसे कि एक चर वाले समीकरण में होता है।"
+      "hi": "दो चरों वाले रैखिक समीकरण का सिर्फ़ एक ही अद्वितीय हल होता है, जैसे कि एक चर वाले समीकरण में होता है।"
      },
      "right": {
       "en": "A single linear equation in two variables has infinitely many solutions, forming a continuous line.",
@@ -439,7 +443,7 @@
      "answers": "hook",
      "text": {
       "en": "Akhila's fair constraints give two separate linear equations: x - 2y = 0 and 3x + 4y = 20. Each equation on its own has infinitely many solutions, but together they demand a single common point.",
-      "hi": "मेले में अखिला की शर्तें दो अलग-अलग रैखिक समीकरण बनाती हैं: x - 2y = 0 और 3x + 4y = 20। अकेले प्रत्येक समीकरण के अनंत हल होते हैं, लेकिन दोनों मिलकर एक उभयनिष्ठ बिंदु की माँग करते हैं।"
+      "hi": "मेले में अखिला की शर्तें दो अलग-अलग रैखिक समीकरण बनाती हैं: x - 2y = 0 और 3x + 4y = 20। अकेले हर एक समीकरण के अनंत हल होते हैं, लेकिन दोनों मिलकर एक उभयनिष्ठ बिंदु की माँग करते हैं।"
      }
     },
     {
@@ -506,7 +510,7 @@
        },
        {
         "en": "Incorrect. Every real x yields a real y, so solutions always exist.",
-        "hi": "गलत। प्रत्येक वास्तविक x के लिए एक वास्तविक y मिलता है, इसलिए हल हमेशा मौजूद होते हैं।"
+        "hi": "गलत। हर एक वास्तविक x के लिए एक वास्तविक y मिलता है, इसलिए हल हमेशा मौजूद होते हैं।"
        }
       ]
      },
@@ -640,7 +644,7 @@
        },
        {
         "en": "Incorrect. x - y = 2 means notebook costs ₹2 more, not twice.",
-        "hi": "गलत। x - y = 2 का अर्थ है कि नोटबुक ₹2 अधिक की है, दोगुनी नहीं।"
+        "hi": "गलत। x - y = 2 का अर्थ है कि नोटबुक ₹2 ज़्यादा की है, दोगुनी नहीं।"
        },
        {
         "en": "Correct. Cost of notebook (x) = 2 × cost of pen (y) => x = 2y => x - 2y = 0.",
@@ -662,8 +666,8 @@
         "hi": "a और b दोनों शून्य नहीं हैं"
        },
        {
-        "en": "a + b ≠ 0",
-        "hi": "a + b ≠ 0"
+        "en": "a + b ≠ 0, because the two coefficients must not cancel each other out",
+        "hi": "a + b ≠ 0, क्योंकि दोनों गुणांक एक-दूसरे को काट नहीं सकते"
        },
        {
         "en": "c ≠ 0",
@@ -700,29 +704,29 @@
       "bloom": "understand",
       "assertion": {
        "en": "The graph of the equation x = 3 is a straight line parallel to the y-axis.",
-       "hi": "समीकरण x = 3 का आलेख y-अक्ष के समांतर एक सीधी रेखा होता है।"
+       "hi": "समीकरण x = 3 का आलेख y-अक्ष के समानांतर एक आसान रेखा है।"
       },
       "reason": {
-       "en": "A linear equation in the form x = c has x-coordinate fixed at c for all real values of y.",
-       "hi": "x = c के रूप के रैखिक समीकरण में y के सभी वास्तविक मानों के लिए x-निर्देशांक c पर स्थिर रहता है।"
+       "en": "The point (3, 0) lies on the graph of x = 3.",
+       "hi": "बिंदु (3, 0) समीकरण x = 3 के आलेख पर स्थित है।"
       },
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "Both are true, but R names one point on the line; it does not explain why the whole line runs parallel to the y-axis, so \"R explains A\" is wrong.",
+        "hi": "दोनों सत्य हैं, पर R रेखा पर एक बिंदु बताता है; यह नहीं समझाता कि पूरी रेखा y-अक्ष के समानांतर क्यों है, इसलिए \"R, A की व्याख्या करता है\" ग़लत है।"
        },
        {
-        "en": "Both are true, but Reason correctly explains why the line remains vertical and parallel to y-axis.",
-        "hi": "दोनों सही हैं, लेकिन कारण सही ढंग से समझाता है कि रेखा लंबवत और y-अक्ष के समांतर क्यों रहती है।"
+        "en": "Both are true, and R is a single point; the line is parallel to the y-axis because x is fixed at 3 while y takes every value, so R does not explain A.",
+        "hi": "दोनों सही हैं, और R एक बिंदु है; रेखा इसलिए y-अक्ष के समानांतर है कि x का मान 3 पर स्थिर है और y हर मान लेता है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "A is true, and R is true as well - (3, 0) does lie on that line - so calling R false is wrong.",
+        "hi": "A सही है, और R भी सही है - (3, 0) उस रेखा पर है - इसलिए R को ग़लत कहना ग़लत है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is true - x = 3 draws a vertical line, parallel to the y-axis - so calling A false is wrong.",
+        "hi": "A सही है - x = 3 एक ऊर्ध्वाधर रेखा है, y-अक्ष के समानांतर - इसलिए A को ग़लत कहना ग़लत है।"
        }
       ]
      },
@@ -732,7 +736,7 @@
       "bloom": "apply",
       "q": {
        "en": "Which of the following points is NOT a solution of 3x - y = 3?",
-       "hi": "निम्नलिखित में से कौन 3x - y = 3 का हल नहीं है?"
+       "hi": "इनमें से कौन 3x - y = 3 का हल नहीं है?"
       },
       "options": [
        {
@@ -909,7 +913,7 @@
       "options": [
        {
         "en": "At most one point",
-        "hi": "अधिक से अधिक एक बिंदु"
+        "hi": "ज़्यादा से ज़्यादा एक बिंदु"
        },
        {
         "en": "Always two points",
@@ -917,7 +921,7 @@
        },
        {
         "en": "Infinitely many points only",
-        "hi": "केवल अनंत बिंदु"
+        "hi": "सिर्फ़ अनंत बिंदु"
        },
        {
         "en": "At least two points",
@@ -936,7 +940,7 @@
        },
        {
         "en": "Distinct lines have at most one point in common; only coincident lines share infinitely many points.",
-        "hi": "भिन्न रेखाओं में अधिक से अधिक एक उभयनिष्ठ बिंदु होता है; केवल संपाती रेखाओं में अनंत बिंदु होते हैं।"
+        "hi": "भिन्न रेखाओं में ज़्यादा से ज़्यादा एक उभयनिष्ठ बिंदु होता है; सिर्फ़ संपाती रेखाओं में अनंत बिंदु होते हैं।"
        },
        {
         "en": "Straight lines cannot bend back to intersect a second time.",
@@ -1006,23 +1010,31 @@
        "hi": "संगत निकाय में कम से कम एक उभयनिष्ठ बिंदु होता है; असंगत निकाय में शून्य उभयनिष्ठ बिंदुओं वाली समांतर रेखाएँ होती हैं।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Panel 1: Intersecting -->\n  <rect x=\"20\" y=\"20\" width=\"175\" height=\"280\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"30\" y1=\"240\" x2=\"185\" y2=\"240\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"270\" x2=\"60\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"35\" y1=\"220\" x2=\"175\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"35\" y1=\"90\" x2=\"175\" y2=\"230\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <circle cx=\"105\" cy=\"155\" r=\"5\" fill=\"#dc2626\"/>\n  <rect x=\"25\" y=\"260\" width=\"165\" height=\"32\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\"/>\n  <text data-t=\"d2_p1\" x=\"107\" y=\"280\" fill=\"#1e40af\" font-size=\"10.5\" font-weight=\"bold\" text-anchor=\"middle\">Intersecting lines: Consistent pair</text>\n\n  <!-- Panel 2: Parallel -->\n  <rect x=\"212\" y=\"20\" width=\"175\" height=\"280\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"222\" y1=\"240\" x2=\"377\" y2=\"240\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"252\" y1=\"270\" x2=\"252\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"227\" y1=\"210\" x2=\"367\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"247\" y1=\"250\" x2=\"387\" y2=\"110\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n  <rect x=\"217\" y=\"260\" width=\"165\" height=\"32\" rx=\"4\" fill=\"#fef2f2\" stroke=\"#dc2626\"/>\n  <text data-t=\"d2_p2\" x=\"300\" y=\"280\" fill=\"#991b1b\" font-size=\"10.5\" font-weight=\"bold\" text-anchor=\"middle\">Parallel lines: Inconsistent pair</text>\n\n  <!-- Panel 3: Coincident -->\n  <rect x=\"405\" y=\"20\" width=\"175\" height=\"280\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"415\" y1=\"240\" x2=\"570\" y2=\"240\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"445\" y1=\"270\" x2=\"445\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"420\" y1=\"220\" x2=\"560\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-opacity=\"0.5\"/>\n  <line x1=\"420\" y1=\"220\" x2=\"560\" y2=\"80\" stroke=\"#7c3aed\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <rect x=\"410\" y=\"260\" width=\"165\" height=\"32\" rx=\"4\" fill=\"#faf5ff\" stroke=\"#7c3aed\"/>\n  <text data-t=\"d2_p3\" x=\"492\" y=\"280\" fill=\"#6b21a8\" font-size=\"10.5\" font-weight=\"bold\" text-anchor=\"middle\">Coincident lines: Dependent pair</text>\n\n  <rect x=\"120\" y=\"315\" width=\"360\" height=\"30\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d2_sum\" x=\"300\" y=\"335\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Consistent pair has solution; Inconsistent pair has none</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 480\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"480\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"146\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"30\" y1=\"96\" x2=\"340\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"104\" x2=\"60\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"34\" y1=\"86\" x2=\"330\" y2=\"26\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"34\" y1=\"30\" x2=\"330\" y2=\"90\" stroke=\"#059669\" stroke-width=\"2.5\"/>\n  <circle cx=\"182\" cy=\"58\" r=\"5\" fill=\"#dc2626\"/>\n  <rect x=\"12\" y=\"108\" width=\"336\" height=\"44\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\"/>\n  <text data-t=\"d2_p1\" x=\"180\" y=\"126\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\"/>\n  <text data-t=\"d2_p1b\" x=\"180\" y=\"144\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\"/>\n  <rect x=\"8\" y=\"168\" width=\"344\" height=\"146\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"30\" y1=\"256\" x2=\"340\" y2=\"256\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"264\" x2=\"60\" y2=\"180\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"34\" y1=\"234\" x2=\"330\" y2=\"184\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n  <line x1=\"34\" y1=\"250\" x2=\"330\" y2=\"200\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n  <rect x=\"12\" y=\"268\" width=\"336\" height=\"44\" rx=\"4\" fill=\"#f1f5f9\" stroke=\"#64748b\"/>\n  <text data-t=\"d2_p2\" x=\"180\" y=\"286\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\"/>\n  <text data-t=\"d2_p2b\" x=\"180\" y=\"304\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\"/>\n  <rect x=\"8\" y=\"328\" width=\"344\" height=\"146\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <line x1=\"30\" y1=\"416\" x2=\"340\" y2=\"416\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"60\" y1=\"424\" x2=\"60\" y2=\"340\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"34\" y1=\"406\" x2=\"330\" y2=\"352\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-opacity=\"0.5\"/>\n  <line x1=\"34\" y1=\"406\" x2=\"330\" y2=\"352\" stroke=\"#7c3aed\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <rect x=\"12\" y=\"428\" width=\"336\" height=\"44\" rx=\"4\" fill=\"#faf5ff\" stroke=\"#7c3aed\"/>\n  <text data-t=\"d2_p3\" x=\"180\" y=\"446\" font-size=\"13\" font-weight=\"bold\" fill=\"#6b21a8\" text-anchor=\"middle\"/>\n  <text data-t=\"d2_p3b\" x=\"180\" y=\"464\" font-size=\"13\" font-weight=\"bold\" fill=\"#6b21a8\" text-anchor=\"middle\"/>\n</svg>",
      "texts": {
       "d2_p1": {
-       "en": "Intersecting lines: Consistent pair",
-       "hi": "प्रतिच्छेदी रेखाएँ: संगत युग्म"
+       "en": "Intersecting lines: consistent pair,",
+       "hi": "प्रतिच्छेदी रेखाएँ: संगत युग्म,"
       },
       "d2_p2": {
-       "en": "Parallel lines: Inconsistent pair",
-       "hi": "समांतर रेखाएँ: असंगत युग्म"
+       "en": "Parallel lines: inconsistent pair,",
+       "hi": "समांतर रेखाएँ: असंगत युग्म,"
       },
       "d2_p3": {
-       "en": "Coincident lines: Dependent pair",
-       "hi": "संपाती रेखाएँ: आश्रित युग्म"
+       "en": "Coincident lines: dependent,",
+       "hi": "संपाती रेखाएँ: आश्रित,"
       },
-      "d2_sum": {
-       "en": "Consistent pair has solution; Inconsistent pair has none",
-       "hi": "संगत युग्म का हल होता है; असंगत युग्म का कोई हल नहीं होता"
+      "d2_p1b": {
+       "en": "one solution",
+       "hi": "एक हल"
+      },
+      "d2_p2b": {
+       "en": "no solution",
+       "hi": "कोई हल नहीं"
+      },
+      "d2_p3b": {
+       "en": "infinitely many solutions",
+       "hi": "अनंत हल"
       }
      }
     },
@@ -1103,7 +1115,7 @@
       },
       {
        "en": "Plot both lines on graph paper. Both lines pass through the common point (1, 2). Hence, x = 1, y = 2 is the unique solution.",
-       "hi": "दोनों रेखाओं को ग्राफ़ पर खींचो। दोनों रेखाएँ उभयनिष्ठ बिंदु (1, 2) से होकर गुजरती हैं। अतः, x = 1, y = 2 अद्वितीय हल है।"
+       "hi": "दोनों रेखाओं को ग्राफ़ पर खींचो। दोनों रेखाएँ उभयनिष्ठ बिंदु (1, 2) से होकर गुजरती हैं। इसलिए, x = 1, y = 2 अद्वितीय हल है।"
       }
      ],
      "answer": {
@@ -1213,17 +1225,17 @@
        },
        {
         "en": "Correct. Every point lying on the common line is a solution, giving infinitely many solutions.",
-        "hi": "सही। उभयनिष्ठ रेखा पर स्थित प्रत्येक बिंदु एक हल होता है, जिससे अनंत हल मिलते हैं।"
+        "hi": "सही। उभयनिष्ठ रेखा पर स्थित हर एक बिंदु एक हल होता है, जिससे अनंत हल मिलते हैं।"
        },
        {
         "en": "Incorrect. Exactly one solution occurs only when lines cross at a single point.",
-        "hi": "गलत। ठीक एक हल केवल तभी होता है जब रेखाएँ एक बिंदु पर काटती हैं।"
+        "hi": "गलत। ठीक एक हल सिर्फ़ तभी होता है जब रेखाएँ एक बिंदु पर काटती हैं।"
        }
       ]
      },
      "hint": {
       "en": "Every point on the first line also lies on the second line.",
-      "hi": "पहली रेखा का प्रत्येक बिंदु दूसरी रेखा पर भी स्थित है।"
+      "hi": "पहली रेखा का हर एक बिंदु दूसरी रेखा पर भी स्थित है।"
      }
     },
     {
@@ -1415,7 +1427,7 @@
       "bloom": "apply",
       "q": {
        "en": "Which of the following pairs of linear equations has infinitely many solutions?",
-       "hi": "निम्नलिखित में से किस रैखिक समीकरण युग्म के अनंत हल हैं?"
+       "hi": "इनमें से किस रैखिक समीकरण युग्म के अनंत हल हैं?"
       },
       "options": [
        {
@@ -1477,8 +1489,8 @@
         "hi": "एक अद्वितीय हल के साथ संगत"
        },
        {
-        "en": "Inconsistent with two solutions",
-        "hi": "दो हलों के साथ असंगत"
+        "en": "Inconsistent with two solutions, because two straight lines can meet at most twice",
+        "hi": "असंगत, दो हलों के साथ, क्योंकि दो आसान रेखाएँ अधिकतम दो बार मिल सकती हैं"
        }
       ],
       "answer": 0,
@@ -1507,29 +1519,29 @@
       "bloom": "understand",
       "assertion": {
        "en": "A pair of linear equations represented by two parallel lines has no solution.",
-       "hi": "दो समांतर रेखाओं द्वारा निरूपित रैखिक समीकरण युग्म का कोई हल नहीं होता।"
+       "hi": "दो समांतर रेखाओं से निरूपित रैखिक समीकरणों के युग्म का कोई हल नहीं होता।"
       },
       "reason": {
-       "en": "Parallel lines in the Cartesian plane never intersect and have no common point.",
-       "hi": "कार्तीय तल में समांतर रेखाएँ कभी नहीं कटती हैं और उनका कोई उभयनिष्ठ बिंदु नहीं होता।"
+       "en": "Two distinct straight lines in a plane meet at most at one point.",
+       "hi": "समतल में दो भिन्न आसान रेखाएँ अधिकतम एक बिंदु पर मिलती हैं।"
       },
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "Both are true, but R only limits how often two distinct lines can meet; it never says these lines fail to meet, so it does not explain A.",
+        "hi": "दोनों सही हैं, पर R सिर्फ़ यह बताता है कि दो भिन्न रेखाएँ अधिकतम एक बार मिल सकती हैं; यह नहीं कहता कि ये रेखाएँ मिलती ही नहीं, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Both are true, but Reason provides the fundamental geometric explanation for having no solution.",
-        "hi": "दोनों सही हैं, लेकिन कारण कोई हल न होने का बुनियादी ज्यामितीय कारण बताता है।"
+        "en": "Both are true, but R is a general limit on how often two distinct lines can meet, not a reason why these particular lines never meet, so R does not explain A.",
+        "hi": "दोनों सही हैं, पर R यह सामान्य सीमा बताता है कि दो भिन्न रेखाएँ अधिकतम एक बार मिल सकती हैं; यह कारण नहीं बताता कि ये विशेष रेखाएँ कभी नहीं मिलतीं, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "A is true, but R is true too: two distinct lines do meet at most once, so calling R false is wrong.",
+        "hi": "A सही है, पर R भी सही है: दो भिन्न रेखाएँ अधिकतम एक बार मिलती हैं, इसलिए R को गलत कहना ग़लत है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is true: parallel lines share no point, so calling A false is wrong.",
+        "hi": "A सही है: समांतर रेखाओं में कोई उभयनिष्ठ बिंदु नहीं होता, इसलिए A को गलत कहना ग़लत है।"
        }
       ]
      },
@@ -1749,7 +1761,7 @@
      },
      "question": {
       "en": "How can we know instantly whether two linear equations will intersect, run parallel, or coincide purely by inspecting their coefficient ratios?",
-      "hi": "हम केवल गुणांकों के अनुपातों की जाँच करके तुरंत कैसे जान सकते हैं कि दो रैखिक समीकरण प्रतिच्छेद करेंगे, समांतर चलेंगे, या संपाती होंगे?"
+      "hi": "हम सिर्फ़ गुणांकों के अनुपातों की जाँच करके तुरंत कैसे जान सकते हैं कि दो रैखिक समीकरण प्रतिच्छेद करेंगे, समांतर चलेंगे, या संपाती होंगे?"
      }
     },
     {
@@ -1798,10 +1810,10 @@
      "notice": [
       {
        "en": "Notice that you only need to check c₁/c₂ when the first two ratios are already equal.",
-       "hi": "ध्यान दो कि तुम्हें c₁/c₂ की जाँच केवल तभी करनी होती है जब पहले दो अनुपात पहले से बराबर हों।"
+       "hi": "ध्यान दो कि तुम्हें c₁/c₂ की जाँच सिर्फ़ तभी करनी होती है जब पहले दो अनुपात पहले से बराबर हों।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Root node -->\n  <rect x=\"150\" y=\"20\" width=\"300\" height=\"42\" rx=\"8\" fill=\"#1e293b\"/>\n  <text data-t=\"d3_root\" x=\"300\" y=\"46\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">Ratio test on system coefficients</text>\n\n  <!-- Decision diamond 1 -->\n  <polygon points=\"300,90 400,130 300,170 200,130\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text data-t=\"d3_q1\" x=\"300\" y=\"135\" fill=\"#1e40af\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">a1/a2 = b1/b2 ?</text>\n\n  <!-- Left branch: NO -->\n  <line x1=\"200\" y1=\"130\" x2=\"110\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"130\" x2=\"110\" y2=\"220\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <polygon points=\"110,225 105,215 115,215\" fill=\"#dc2626\"/>\n  <rect x=\"25\" y=\"230\" width=\"170\" height=\"70\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res1\" x=\"110\" y=\"258\" fill=\"#991b1b\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Intersecting lines</text>\n  <text data-t=\"d3_res1_sub\" x=\"110\" y=\"278\" fill=\"#7f1d1d\" font-size=\"10\" text-anchor=\"middle\">Unique solution (Consistent)</text>\n\n  <!-- Right branch: YES -->\n  <line x1=\"400\" y1=\"130\" x2=\"470\" y2=\"130\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <line x1=\"470\" y1=\"130\" x2=\"470\" y2=\"170\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <polygon points=\"470,175 465,165 475,165\" fill=\"#059669\"/>\n\n  <!-- Decision diamond 2 -->\n  <polygon points=\"470,180 550,215 470,250 390,215\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <text data-t=\"d3_q2\" x=\"470\" y=\"220\" fill=\"#065f46\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">= c1/c2 ?</text>\n\n  <!-- Branch 2A: YES -> Coincident -->\n  <line x1=\"390\" y1=\"215\" x2=\"310\" y2=\"215\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <line x1=\"310\" y1=\"215\" x2=\"310\" y2=\"260\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <polygon points=\"310,265 305,255 315,255\" fill=\"#7c3aed\"/>\n  <rect x=\"225\" y=\"270\" width=\"170\" height=\"60\" rx=\"6\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res2\" x=\"310\" y=\"295\" fill=\"#6b21a8\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Coincident: Dependent pair</text>\n  <text data-t=\"d3_res2_sub\" x=\"310\" y=\"315\" fill=\"#581c87\" font-size=\"10\" text-anchor=\"middle\">Infinitely many solutions</text>\n\n  <!-- Branch 2B: NO -> Parallel -->\n  <line x1=\"470\" y1=\"250\" x2=\"470\" y2=\"270\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <polygon points=\"470,275 465,265 475,265\" fill=\"#d97706\"/>\n  <rect x=\"405\" y=\"280\" width=\"170\" height=\"60\" rx=\"6\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res3\" x=\"490\" y=\"305\" fill=\"#b45309\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Parallel lines (Inconsistent)</text>\n  <text data-t=\"d3_res3_sub\" x=\"490\" y=\"325\" fill=\"#78350f\" font-size=\"10\" text-anchor=\"middle\">No common solution</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 318\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"318\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"32\" rx=\"8\" fill=\"#1e293b\"/>\n  <text data-t=\"d3_root\" x=\"180\" y=\"29\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,52 175,44 185,44\" fill=\"#64748b\"/>\n  <polygon points=\"180,54 288,84 180,114 72,84\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text data-t=\"d3_q1\" x=\"180\" y=\"88\" fill=\"#1e40af\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <line x1=\"72\" y1=\"84\" x2=\"92\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <line x1=\"92\" y1=\"84\" x2=\"92\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"92,126 87,118 97,118\" fill=\"#64748b\"/>\n  <line x1=\"288\" y1=\"84\" x2=\"268\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <line x1=\"268\" y1=\"84\" x2=\"268\" y2=\"126\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"268,130 263,122 273,122\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"126\" width=\"168\" height=\"76\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res1\" x=\"92\" y=\"146\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res1_sub\" x=\"92\" y=\"166\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res1_sub2\" x=\"92\" y=\"184\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n  <polygon points=\"268,130 348,156 268,182 188,156\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <text data-t=\"d3_q2\" x=\"268\" y=\"160\" fill=\"#065f46\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <line x1=\"188\" y1=\"156\" x2=\"184\" y2=\"156\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <line x1=\"184\" y1=\"156\" x2=\"184\" y2=\"212\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <line x1=\"184\" y1=\"212\" x2=\"92\" y2=\"212\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"92,218 87,210 97,210\" fill=\"#64748b\"/>\n  <line x1=\"268\" y1=\"182\" x2=\"268\" y2=\"214\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"268,220 263,212 273,212\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"220\" width=\"168\" height=\"86\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res3\" x=\"92\" y=\"240\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res3_sub\" x=\"92\" y=\"260\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res3_sub2\" x=\"92\" y=\"278\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n  <rect x=\"184\" y=\"220\" width=\"168\" height=\"86\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d3_res2\" x=\"268\" y=\"240\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res2b\" x=\"268\" y=\"258\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res2_sub\" x=\"268\" y=\"276\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n  <text data-t=\"d3_res2_sub2\" x=\"268\" y=\"294\" fill=\"#475569\" font-size=\"13\" text-anchor=\"middle\"></text>\n</svg>",
      "texts": {
       "d3_root": {
        "en": "Ratio test on system coefficients",
@@ -1816,28 +1828,44 @@
        "hi": "प्रतिच्छेदी रेखाएँ"
       },
       "d3_res1_sub": {
-       "en": "Unique solution (Consistent)",
-       "hi": "अद्वितीय हल (संगत)"
+       "en": "Unique solution",
+       "hi": "अद्वितीय हल"
       },
       "d3_q2": {
-       "en": "= c1/c2 ?",
-       "hi": "क्या = c1/c2 है?"
+       "en": "a1/a2 = c1/c2 ?",
+       "hi": "क्या a1/a2 = c1/c2 है?"
       },
       "d3_res2": {
-       "en": "Coincident: Dependent pair",
-       "hi": "संपाती: आश्रित युग्म"
+       "en": "Coincident:",
+       "hi": "संपाती:"
       },
       "d3_res2_sub": {
-       "en": "Infinitely many solutions",
-       "hi": "अपरिमित रूप से अनेक (अनंत) हल"
+       "en": "Infinitely many",
+       "hi": "अनंत"
       },
       "d3_res3": {
-       "en": "Parallel lines (Inconsistent)",
-       "hi": "समांतर रेखाएँ (असंगत)"
+       "en": "Parallel lines",
+       "hi": "समांतर रेखाएँ"
       },
       "d3_res3_sub": {
-       "en": "No common solution",
-       "hi": "कोई उभयनिष्ठ हल नहीं"
+       "en": "Inconsistent:",
+       "hi": "असंगत:"
+      },
+      "d3_res1_sub2": {
+       "en": "(consistent)",
+       "hi": "(संगत)"
+      },
+      "d3_res2b": {
+       "en": "dependent pair",
+       "hi": "आश्रित युग्म"
+      },
+      "d3_res2_sub2": {
+       "en": "solutions",
+       "hi": "हल"
+      },
+      "d3_res3_sub2": {
+       "en": "no solution",
+       "hi": "कोई हल नहीं"
       }
      }
     },
@@ -1905,7 +1933,7 @@
       },
       {
        "en": "Compare ratios: Since 5/7 ≠ -2/3, we have a₁/a₂ ≠ b₁/b₂. Therefore, the lines intersect at a single point (unique solution).",
-       "hi": "अनुपातों की तुलना करो: चूँकि 5/7 ≠ -2/3 है, इसलिए a₁/a₂ ≠ b₁/b₂ है। अतः, रेखाएँ एक अकेले बिंदु पर प्रतिच्छेद करती हैं (अद्वितीय हल)।"
+       "hi": "अनुपातों की तुलना करो: चूँकि 5/7 ≠ -2/3 है, इसलिए a₁/a₂ ≠ b₁/b₂ है। इसलिए, रेखाएँ एक अकेले बिंदु पर प्रतिच्छेद करती हैं (अद्वितीय हल)।"
       }
      ],
      "answer": {
@@ -1924,7 +1952,7 @@
        },
        {
         "en": "Here a₁ = 2, a₂ = k, b₁ = 3, b₂ = -6. So: 2/k ≠ 3/(-6) => 2/k ≠ -1/2.",
-        "hi": "यहाँ a₁ = 2, a₂ = k, b₁ = 3, b₂ = -6 है। अतः: 2/k ≠ 3/(-6) => 2/k ≠ -1/2।"
+        "hi": "यहाँ a₁ = 2, a₂ = k, b₁ = 3, b₂ = -6 है। इसलिए: 2/k ≠ 3/(-6) => 2/k ≠ -1/2।"
        }
       ],
       "item": {
@@ -2103,7 +2131,7 @@
       "why": [
        {
         "en": "Correct. A dependent consistent pair represents coincident lines where every point is a common solution.",
-        "hi": "सही। एक आश्रित संगत युग्म संपाती रेखाओं को दर्शाता है जहाँ प्रत्येक बिंदु एक उभयनिष्ठ हल होता है।"
+        "hi": "सही। एक आश्रित संगत युग्म संपाती रेखाओं को दर्शाता है जहाँ हर एक बिंदु एक उभयनिष्ठ हल होता है।"
        },
        {
         "en": "Incorrect. Intersecting lines are consistent and independent (unique solution).",
@@ -2308,30 +2336,30 @@
       "type": "ar",
       "bloom": "understand",
       "assertion": {
-       "en": "The pair of equations x + 2y - 5 = 0 and -3x - 6y + 1 = 0 has no solution.",
-       "hi": "समीकरण युग्म x + 2y - 5 = 0 और -3x - 6y + 1 = 0 का कोई हल नहीं है।"
+       "en": "The pair of equations x + 2y − 5 = 0 and −3x − 6y + 1 = 0 has no solution.",
+       "hi": "समीकरण युग्म x + 2y − 5 = 0 और −3x − 6y + 1 = 0 का कोई हल नहीं है।"
       },
       "reason": {
-       "en": "If a₁/a₂ = b₁/b₂ ≠ c₁/c₂, the lines are parallel and have no common solution.",
-       "hi": "यदि a₁/a₂ = b₁/b₂ ≠ c₁/c₂ हो, तो रेखाएँ समांतर होती हैं और उनका कोई उभयनिष्ठ हल नहीं होता।"
+       "en": "For these two equations a₁/a₂ = b₁/b₂ = c₁/c₂.",
+       "hi": "इन दो समीकरणों के लिए a₁/a₂ = b₁/b₂ = c₁/c₂ है।"
       },
-      "answer": 0,
+      "answer": 2,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "Both cannot be right: a₁/a₂ and b₁/b₂ are both −1/3 but c₁/c₂ is −5, so R is false and \"both true\" is wrong.",
+        "hi": "दोनों सही नहीं हो सकते: a₁/a₂ और b₁/b₂ दोनों −1/3 हैं पर c₁/c₂ −5 है, इसलिए R ग़लत है और \"दोनों सही\" ग़लत है।"
        },
        {
-        "en": "Both are true, but Reason correctly explains why the lines are parallel and have no solution.",
-        "hi": "दोनों सही हैं, लेकिन कारण सही व्याख्या करता है कि रेखाएँ समांतर क्यों हैं और उनका कोई हल क्यों नहीं है।"
+        "en": "Both cannot be right: R is false, so the option that accepts both and disputes only the connection is wrong too.",
+        "hi": "दोनों सही नहीं हो सकते: R ग़लत है, इसलिए वह विकल्प भी ग़लत है जो दोनों को सही मानकर सिर्फ़ संबंध पर सवाल उठाता है।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "A is true - the ratios of the coefficients of x and y are equal while the constants are not, so the lines are parallel - and R is false, since c₁/c₂ differs.",
+        "hi": "A सही है - x और y के गुणांकों का अनुपात बराबर है पर अचर नहीं, इसलिए रेखाएँ समानांतर हैं - और R ग़लत है, क्योंकि c₁/c₂ भिन्न है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is true, so the option that calls A false is wrong.",
+        "hi": "A सही है, इसलिए A को ग़लत कहने वाला विकल्प ग़लत है।"
        }
       ]
      },
@@ -2365,7 +2393,7 @@
       "why": [
        {
         "en": "Incorrect. k can be zero (leaving -3y = 1, which still intersects 5y = 7).",
-        "hi": "गलत। k शून्य हो सकता है।"
+        "hi": "गलत। k शून्य हो सकता है (तब −3y = 1 रहता है, जो 5y = 7 को फिर भी मिलता है)।"
        },
        {
         "en": "Correct. Unique solution requires a₁/a₂ ≠ b₁/b₂ => 2/k ≠ -3/5 => -3k ≠ 10 => k ≠ -10/3.",
@@ -2403,8 +2431,8 @@
         "hi": "अनंत हलों के साथ संगत और आश्रित"
        },
        {
-        "en": "Inconsistent with no solution",
-        "hi": "बिना किसी हल के असंगत"
+        "en": "Inconsistent with no solution, because proportional coefficients always make the lines parallel and they never meet",
+        "hi": "असंगत, कोई हल नहीं, क्योंकि समानुपाती गुणांक सदा रेखाओं को समांतर बनाते हैं और वे कभी नहीं मिलतीं"
        }
       ],
       "answer": 2,
@@ -2506,15 +2534,15 @@
        },
        {
         "en": "Find quadratic roots by factoring",
-        "hi": "गुणनखंडन द्वारा द्विघात मूल ज्ञात करना"
+        "hi": "गुणनखंडन से द्विघात मूल ज्ञात करना"
        },
        {
         "en": "Plot coordinate points on graph paper",
         "hi": "ग्राफ़ पेपर पर निर्देशांक बिंदु खींचना"
        },
        {
-        "en": "Eliminate both variables simultaneously",
-        "hi": "दोनों चरों को एक साथ हटा देना"
+        "en": "Eliminate both variables at the same time so the system reduces to a single number",
+        "hi": "दोनों चर एक साथ हटा दो ताकि निकाय एक अकेली संख्या तक सिमट जाए"
        }
       ],
       "answer": 0,
@@ -2547,7 +2575,7 @@
      },
      "question": {
       "en": "How can replacing each melon with 3 apples in the second scale instantly reveal the weight of an apple and a melon without guesswork?",
-      "hi": "दूसरे तराजू में प्रत्येक खरबूजे की जगह 3 सेब रखकर हम बिना किसी अंदाज़े के सेब और खरबूजे का वज़न तुरंत कैसे निकाल सकते हैं?"
+      "hi": "दूसरे तराजू में हर एक खरबूजे की जगह 3 सेब रखकर हम बिना किसी अंदाज़े के सेब और खरबूजे का वज़न तुरंत कैसे निकाल सकते हैं?"
      }
     },
     {
@@ -2604,10 +2632,10 @@
      "notice": [
       {
        "en": "Always isolate a variable whose coefficient is 1 or -1 to avoid handling messy fractions early in the process.",
-       "hi": "प्रक्रिया की शुरुआत में कठिन भिन्नों से बचने के लिए हमेशा उस चर को अलग करो जिसका गुणांक 1 या -1 हो।"
+       "hi": "प्रक्रिया की शुरुआत में मुश्किल भिन्नों से बचने के लिए हमेशा उस चर को अलग करो जिसका गुणांक 1 या -1 हो।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Step 1 -->\n  <rect x=\"30\" y=\"30\" width=\"250\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s1_title\" x=\"45\" y=\"55\" fill=\"#1e40af\" font-size=\"12\" font-weight=\"bold\">Step 1: Isolating a variable</text>\n  <text data-t=\"d4_s1_sub\" x=\"45\" y=\"75\" fill=\"#3b82f6\" font-size=\"11\">From x + 2y = 3 => x = 3 - 2y</text>\n\n  <!-- Arrow down -->\n  <line x1=\"155\" y1=\"90\" x2=\"155\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <polygon points=\"155,125 150,115 160,115\" fill=\"#64748b\"/>\n\n  <!-- Step 2 -->\n  <rect x=\"30\" y=\"130\" width=\"250\" height=\"60\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s2_title\" x=\"45\" y=\"155\" fill=\"#065f46\" font-size=\"12\" font-weight=\"bold\">Step 2: Substitution method</text>\n  <text data-t=\"d4_s2_sub\" x=\"45\" y=\"175\" fill=\"#10b981\" font-size=\"11\">Put x into 7x - 15y = 2</text>\n\n  <!-- Arrow down -->\n  <line x1=\"155\" y1=\"190\" x2=\"155\" y2=\"220\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <polygon points=\"155,225 150,215 160,215\" fill=\"#64748b\"/>\n\n  <!-- Step 3 -->\n  <rect x=\"30\" y=\"230\" width=\"250\" height=\"60\" rx=\"8\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s3_title\" x=\"45\" y=\"255\" fill=\"#b45309\" font-size=\"12\" font-weight=\"bold\">Step 3: Solve one variable</text>\n  <text data-t=\"d4_s3_sub\" x=\"45\" y=\"275\" fill=\"#f59e0b\" font-size=\"11\">7(3 - 2y) - 15y = 2 => y = 19/29</text>\n\n  <!-- Arrow right to Step 4 -->\n  <line x1=\"280\" y1=\"260\" x2=\"330\" y2=\"260\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"330\" y1=\"260\" x2=\"330\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"330\" y1=\"100\" x2=\"355\" y2=\"100\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <polygon points=\"360,100 350,95 350,105\" fill=\"#64748b\"/>\n\n  <!-- Step 4 -->\n  <rect x=\"360\" y=\"70\" width=\"210\" height=\"65\" rx=\"8\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s4_title\" x=\"375\" y=\"95\" fill=\"#6b21a8\" font-size=\"12\" font-weight=\"bold\">Step 4: Back-substitution</text>\n  <text data-t=\"d4_s4_sub\" x=\"375\" y=\"118\" fill=\"#8b5cf6\" font-size=\"11\">x = 3 - 2(19/29) = 49/29</text>\n\n  <!-- Arrow down to Step 5 -->\n  <line x1=\"465\" y1=\"135\" x2=\"465\" y2=\"175\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <polygon points=\"465,180 460,170 470,170\" fill=\"#64748b\"/>\n\n  <!-- Step 5 -->\n  <rect x=\"360\" y=\"185\" width=\"210\" height=\"65\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s5_title\" x=\"375\" y=\"210\" fill=\"#1e293b\" font-size=\"12\" font-weight=\"bold\">Step 5: Verification check</text>\n  <text data-t=\"d4_s5_sub\" x=\"375\" y=\"233\" fill=\"#64748b\" font-size=\"11\">Check pair in both equations</text>\n\n  <rect x=\"100\" y=\"315\" width=\"400\" height=\"30\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d4_bot\" x=\"300\" y=\"335\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"600\" text-anchor=\"middle\">Substitution systematically reduces 2 variables to 1</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 412\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"412\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"54\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s1_title\" x=\"20\" y=\"31\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d4_s1_sub\" x=\"20\" y=\"51\" fill=\"#475569\" font-size=\"13\"></text>\n  <line x1=\"180\" y1=\"62\" x2=\"180\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,80 175,72 185,72\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"80\" width=\"344\" height=\"54\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s2_title\" x=\"20\" y=\"103\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d4_s2_sub\" x=\"20\" y=\"123\" fill=\"#475569\" font-size=\"13\"></text>\n  <line x1=\"180\" y1=\"134\" x2=\"180\" y2=\"146\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,152 175,144 185,144\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"152\" width=\"344\" height=\"54\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s3_title\" x=\"20\" y=\"175\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d4_s3_sub\" x=\"20\" y=\"195\" fill=\"#475569\" font-size=\"13\"></text>\n  <line x1=\"180\" y1=\"206\" x2=\"180\" y2=\"218\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,224 175,216 185,216\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"224\" width=\"344\" height=\"54\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s4_title\" x=\"20\" y=\"247\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d4_s4_sub\" x=\"20\" y=\"267\" fill=\"#475569\" font-size=\"13\"></text>\n  <line x1=\"180\" y1=\"278\" x2=\"180\" y2=\"290\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,296 175,288 185,288\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"296\" width=\"344\" height=\"54\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d4_s5_title\" x=\"20\" y=\"319\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d4_s5_sub\" x=\"20\" y=\"339\" fill=\"#475569\" font-size=\"13\"></text>\n  <rect x=\"8\" y=\"358\" width=\"344\" height=\"46\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d4_bot\" x=\"180\" y=\"378\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\"></text>\n  <text data-t=\"d4_bot2\" x=\"180\" y=\"396\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\"></text>\n</svg>",
      "texts": {
       "d4_s1_title": {
        "en": "Step 1: Isolating a variable",
@@ -2623,11 +2651,11 @@
       },
       "d4_s2_sub": {
        "en": "Put x into 7x - 15y = 2",
-       "hi": "x का मान 7x - 15y = 2 में रखो"
+       "hi": "x का मान 7x - 15y = 2 में रखना"
       },
       "d4_s3_title": {
        "en": "Step 3: Solve one variable",
-       "hi": "चरण 3: एक चर का हल निकालो"
+       "hi": "चरण 3: एक चर का हल निकालना"
       },
       "d4_s3_sub": {
        "en": "7(3 - 2y) - 15y = 2 => y = 19/29",
@@ -2635,7 +2663,7 @@
       },
       "d4_s4_title": {
        "en": "Step 4: Back-substitution",
-       "hi": "चरण 4: प्रति-प्रतिस्थापन"
+       "hi": "चरण 4: पुनः प्रतिस्थापन"
       },
       "d4_s4_sub": {
        "en": "x = 3 - 2(19/29) = 49/29",
@@ -2647,11 +2675,15 @@
       },
       "d4_s5_sub": {
        "en": "Check pair in both equations",
-       "hi": "दोनों समीकरणों में मान जाँचो"
+       "hi": "दोनों समीकरणों में मान जाँचना"
       },
       "d4_bot": {
-       "en": "Substitution systematically reduces 2 variables to 1",
-       "hi": "प्रतिस्थापन व्यवस्थित रूप से 2 चरों को घटाकर 1 में बदल देता है"
+       "en": "Substitution systematically reduces",
+       "hi": "प्रतिस्थापन क्रम से घटाता है"
+      },
+      "d4_bot2": {
+       "en": "2 variables to 1",
+       "hi": "2 चरों को 1 में"
       }
      }
     },
@@ -2704,14 +2736,14 @@
      },
      "after": {
       "en": "Observe how substituting turns the system into an easy linear equation in a single variable.",
-      "hi": "देखो कि कैसे प्रतिस्थापन से निकाय केवल एक चर वाले सरल रैखिक समीकरण में बदल जाता है।"
+      "hi": "देखो कि कैसे प्रतिस्थापन से निकाय सिर्फ़ एक चर वाले आसान रैखिक समीकरण में बदल जाता है।"
      }
     },
     {
      "type": "worked",
      "problem": {
       "en": "Solve the pair of equations by substitution method: 7x - 15y = 2 and x + 2y = 3.",
-      "hi": "प्रतिस्थापन विधि द्वारा समीकरण युग्म को हल करो: 7x - 15y = 2 और x + 2y = 3।"
+      "hi": "प्रतिस्थापन विधि से समीकरण युग्म को हल करो: 7x - 15y = 2 और x + 2y = 3।"
      },
      "steps": [
       {
@@ -2734,7 +2766,7 @@
      "faded": {
       "problem": {
        "en": "Solve by substitution: x + y = 14 and x - y = 4.",
-       "hi": "प्रतिस्थापन द्वारा हल करो: x + y = 14 और x - y = 4।"
+       "hi": "प्रतिस्थापन से हल करो: x + y = 14 और x - y = 4।"
       },
       "shown": [
        {
@@ -2802,7 +2834,7 @@
       "bloom": "apply",
       "q": {
        "en": "Solve 2x + 3y = 11 and 2x - 4y = -24 by substitution. What is the value of m for which y = mx + 3?",
-       "hi": "प्रतिस्थापन द्वारा 2x + 3y = 11 और 2x - 4y = -24 को हल करो। m का वह मान क्या है जिसके लिए y = mx + 3 हो?"
+       "hi": "प्रतिस्थापन से 2x + 3y = 11 और 2x - 4y = -24 को हल करो। m का वह मान क्या है जिसके लिए y = mx + 3 हो?"
       },
       "options": [
        {
@@ -2867,7 +2899,7 @@
      "answers": "hook",
      "text": {
       "en": "Just like substituting 3 apples for each melon simplifies a grocery balance to apples alone, the substitution method eliminates one variable to make the system readily solvable.",
-      "hi": "जैसे हर खरबूजे की जगह 3 सेब रखने से तराजू केवल सेबों में बदल जाता है, वैसे ही प्रतिस्थापन विधि एक चर को हटाकर समीकरण निकाय को आसानी से हल करने योग्य बना देती है।"
+      "hi": "जैसे हर खरबूजे की जगह 3 सेब रखने से तराजू सिर्फ़ सेबों में बदल जाता है, वैसे ही प्रतिस्थापन विधि एक चर को हटाकर समीकरण निकाय को आसानी से हल करने योग्य बना देती है।"
      }
     },
     {
@@ -2898,7 +2930,7 @@
       "bloom": "remember",
       "q": {
        "en": "In solving s - t = 3 and s/3 + t/2 = 6 by substitution, which expression is the simplest to isolate?",
-       "hi": "प्रतिस्थापन द्वारा s - t = 3 और s/3 + t/2 = 6 को हल करते समय, अलग करने के लिए सबसे सरल व्यंजक कौन सा है?"
+       "hi": "प्रतिस्थापन से s - t = 3 और s/3 + t/2 = 6 को हल करते समय, अलग करने के लिए सबसे आसान व्यंजक कौन सा है?"
       },
       "options": [
        {
@@ -2944,7 +2976,7 @@
       "bloom": "understand",
       "q": {
        "en": "When solving a pair of linear equations by substitution, what does obtaining 0 = 0 signify?",
-       "hi": "प्रतिस्थापन द्वारा रैखिक समीकरण युग्म को हल करते समय, 0 = 0 प्राप्त होने का क्या अर्थ होता है?"
+       "hi": "प्रतिस्थापन से रैखिक समीकरण युग्म को हल करते समय, 0 = 0 प्राप्त होने का क्या अर्थ होता है?"
       },
       "options": [
        {
@@ -3082,7 +3114,7 @@
       "bloom": "understand",
       "q": {
        "en": "If solving a pair of linear equations by substitution produces -4 = 0, what can be concluded?",
-       "hi": "यदि प्रतिस्थापन द्वारा रैखिक समीकरण युग्म को हल करने पर -4 = 0 प्राप्त होता है, तो क्या निष्कर्ष निकाला जा सकता है?"
+       "hi": "यदि प्रतिस्थापन से रैखिक समीकरण युग्म को हल करने पर -4 = 0 प्राप्त होता है, तो क्या निष्कर्ष निकाला जा सकता है?"
       },
       "options": [
        {
@@ -3094,8 +3126,8 @@
         "hi": "समीकरणों के अनंत हल हैं"
        },
        {
-        "en": "The unique solution is x = -4",
-        "hi": "अद्वितीय हल x = -4 है"
+        "en": "The unique solution is x = -4, because the y terms cancel as soon as the equations are added",
+        "hi": "अद्वितीय हल x = -4 है, क्योंकि समीकरण जोड़ते ही y वाले पद कट जाते हैं"
        },
        {
         "en": "Both lines pass through the origin",
@@ -3128,29 +3160,29 @@
       "bloom": "understand",
       "assertion": {
        "en": "In the substitution method, isolating a variable with coefficient 1 or -1 is computationally preferred.",
-       "hi": "प्रतिस्थापन विधि में, 1 या -1 गुणांक वाले चर को अलग करना गणना की दृष्टि से बेहतर होता है।"
+       "hi": "प्रतिस्थापन विधि में जिस चर का गुणांक 1 या -1 हो उसे अलग करना गणना की दृष्टि से ज़्यादा पसंद किया जाता है।"
       },
       "reason": {
-       "en": "Isolating a variable with coefficient 1 or -1 avoids creating fractional expressions in the intermediate steps.",
-       "hi": "1 या -1 गुणांक वाले चर को अलग करने से बीच के चरणों में भिन्नों वाले व्यंजक नहीं बनते हैं।"
+       "en": "Isolating a variable with coefficient 1 or -1 removes the need to substitute back.",
+       "hi": "जिस चर का गुणांक 1 या -1 हो उसे अलग करने पर वापस प्रतिस्थापित करने की जरूरत नहीं रहती।"
       },
-      "answer": 0,
+      "answer": 2,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "Both cannot be true: R is false, because the other variable is still found by substituting back.",
+        "hi": "दोनों सही नहीं हो सकते: R गलत है, क्योंकि दूसरा चर वापस प्रतिस्थापित करके ही निकाला जाता है।"
        },
        {
-        "en": "Both are true, and Reason directly explains the practical advantage of avoiding fractions.",
-        "hi": "दोनों सही हैं, और कारण भिन्नों से बचने के व्यावहारिक लाभ को सीधे स्पष्ट करता है।"
+        "en": "R is false, so \"both are true\" cannot be the answer; back-substitution is always needed.",
+        "hi": "R गलत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता; वापस प्रतिस्थापन सदैव जरूरी है।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "A is true, but R is false: after isolating and substituting, back-substitution is still needed to find the other variable.",
+        "hi": "A सही है, पर R गलत है: अलग करने और प्रतिस्थापित करने के बाद दूसरा चर निकालने के लिए वापस प्रतिस्थापन फिर भी जरूरी है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is true, so calling A false is wrong; coefficient 1 or -1 avoids fractions and is preferred.",
+        "hi": "A सही है, इसलिए A को गलत कहना ग़लत है; गुणांक 1 या -1 भिन्न बनाने से बचाता है और इसलिए पसंद किया जाता है।"
        }
       ]
      },
@@ -3160,7 +3192,7 @@
       "bloom": "apply",
       "q": {
        "en": "Solve by substitution: √2 x + √3 y = 0 and √3 x - √8 y = 0. What is the solution?",
-       "hi": "प्रतिस्थापन द्वारा हल करो: √2 x + √3 y = 0 और √3 x - √8 y = 0। हल क्या है?"
+       "hi": "प्रतिस्थापन से हल करो: √2 x + √3 y = 0 और √3 x - √8 y = 0। हल क्या है?"
       },
       "options": [
        {
@@ -3214,8 +3246,8 @@
         "hi": "समीकरण स्वतः द्विघात समीकरण में बदल जाएगा"
        },
        {
-        "en": "You prove that the system is inconsistent",
-        "hi": "तुम सिद्ध कर दोगे कि निकाय असंगत है"
+        "en": "You prove that the system is inconsistent, because one variable disappears from the equation entirely",
+        "hi": "तुम सिद्ध कर देते हो कि निकाय असंगत है, क्योंकि एक चर समीकरण से पूरी तरह गायब हो जाता है"
        },
        {
         "en": "You get a trivial identity (such as 5 = 5) and cannot solve for the variable",
@@ -3242,7 +3274,7 @@
        },
        {
         "en": "Incorrect. Circular substitution eliminates variables entirely without finding values.",
-        "hi": "गलत। चक्रीय प्रतिस्थापन मान निकाले बिना चरों को पूरी तरह समाप्त कर देता है।"
+        "hi": "गलत। चक्रीय प्रतिस्थापन मान निकाले बिना चरों को पूरी तरह ख़त्म कर देता है।"
        }
       ]
      }
@@ -3299,7 +3331,7 @@
      "hi": "युगपत समीकरण",
      "gloss": {
       "en": "A set of two or more equations with common variables that are solved together.",
-      "hi": "उभयनिष्ठ चरों वाले दो या अधिक समीकरणों का समूह जिन्हें एक साथ हल किया जाता है।"
+      "hi": "उभयनिष्ठ चरों वाले दो या ज़्यादा समीकरणों का समूह जिन्हें एक साथ हल किया जाता है।"
      }
     }
    ],
@@ -3399,7 +3431,7 @@
      ],
      "board": {
       "en": "Rule of thumb: Elimination is fastest when coefficients are integers greater than 1, avoiding tedious fraction arithmetic during substitution.",
-      "hi": "व्यावहारिक नियम: जब गुणांक 1 से बड़े पूर्णांक हों तो विलोपन सबसे तेज़ विधि है, क्योंकि यह प्रतिस्थापन की कठिन भिन्नों से बचाती है।"
+      "hi": "व्यावहारिक नियम: जब गुणांक 1 से बड़े पूर्णांक हों तो विलोपन सबसे तेज़ विधि है, क्योंकि यह प्रतिस्थापन की मुश्किल भिन्नों से बचाती है।"
      }
     },
     {
@@ -3422,7 +3454,7 @@
        "hi": "समीकरण के बाएँ और दाएँ दोनों पक्षों के हर पद को स्थिर संख्या से गुणा करना कभी मत भूलो।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Header banner -->\n  <rect x=\"50\" y=\"20\" width=\"500\" height=\"36\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d5_hdr\" x=\"300\" y=\"43\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">Simultaneous equations: Elimination method</text>\n\n  <!-- Step 1 Card: Multiply -->\n  <rect x=\"40\" y=\"75\" width=\"520\" height=\"75\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_eq_coeff\" x=\"60\" y=\"100\" fill=\"#1e40af\" font-size=\"12\" font-weight=\"bold\">Equating coefficients by multiplying</text>\n  <text data-t=\"d5_e1\" x=\"60\" y=\"122\" fill=\"#1e3a8a\" font-size=\"11\">Eq (1) × 3 => 27x - 12y = 6000</text>\n  <text data-t=\"d5_e2\" x=\"320\" y=\"122\" fill=\"#1e3a8a\" font-size=\"11\">Eq (2) × 4 => 28x - 12y = 8000</text>\n\n  <!-- Downward arrow -->\n  <line x1=\"300\" y1=\"150\" x2=\"300\" y2=\"175\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <polygon points=\"300,180 295,170 305,170\" fill=\"#64748b\"/>\n\n  <!-- Step 2 Card: Subtraction -->\n  <rect x=\"40\" y=\"185\" width=\"520\" height=\"85\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_sub_title\" x=\"60\" y=\"210\" fill=\"#991b1b\" font-size=\"12\" font-weight=\"bold\">Subtracting Eq (1) from Eq (2) eliminates y</text>\n  <text data-t=\"d5_sub_calc\" x=\"60\" y=\"235\" fill=\"#b91c1c\" font-size=\"11\">(28x - 27x) - (12y - 12y) = 8000 - 6000</text>\n  <text data-t=\"d5_sub_res\" x=\"60\" y=\"255\" fill=\"#7f1d1d\" font-size=\"12\" font-weight=\"bold\">=> x = 2000 (y eliminated completely!)</text>\n\n  <!-- Step 3 Card: Back-sub -->\n  <rect x=\"100\" y=\"290\" width=\"400\" height=\"50\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_back\" x=\"300\" y=\"312\" fill=\"#065f46\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Substitute x = 2000 into Eq (1): 9(2000) - 4y = 2000</text>\n  <text data-t=\"d5_sol\" x=\"300\" y=\"330\" fill=\"#047857\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">=> y = 4000. Unique solution: (2000, 4000)</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 376\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"376\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"30\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d5_hdr\" x=\"180\" y=\"28\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <rect x=\"8\" y=\"46\" width=\"344\" height=\"112\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_eq_coeff\" x=\"20\" y=\"66\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d5_eq1\" x=\"20\" y=\"88\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d5_eq2\" x=\"20\" y=\"106\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d5_e1\" x=\"20\" y=\"128\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d5_e2\" x=\"20\" y=\"146\" fill=\"#475569\" font-size=\"13\"></text>\n  <line x1=\"180\" y1=\"158\" x2=\"180\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,176 175,168 185,168\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"178\" width=\"344\" height=\"86\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_sub_title\" x=\"20\" y=\"198\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d5_sub_calc\" x=\"20\" y=\"220\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d5_sub_res\" x=\"20\" y=\"242\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <line x1=\"180\" y1=\"264\" x2=\"180\" y2=\"276\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"180,282 175,274 185,274\" fill=\"#64748b\"/>\n  <rect x=\"8\" y=\"284\" width=\"344\" height=\"84\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d5_back\" x=\"180\" y=\"304\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d5_back2\" x=\"180\" y=\"322\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d5_sol\" x=\"180\" y=\"348\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n</svg>",
      "texts": {
       "d5_hdr": {
        "en": "Simultaneous equations: Elimination method",
@@ -3453,12 +3485,24 @@
        "hi": "=> x = 2000 (y पूरी तरह विलोपित हो गया!)"
       },
       "d5_back": {
-       "en": "Substitute x = 2000 into Eq (1): 9(2000) - 4y = 2000",
-       "hi": "समी (1) में x = 2000 रखो: 9(2000) - 4y = 2000"
+       "en": "Substitute x = 2000 into Eq (1):",
+       "hi": "Eq (1) में x = 2000 रखें:"
       },
       "d5_sol": {
        "en": "=> y = 4000. Unique solution: (2000, 4000)",
        "hi": "=> y = 4000। अद्वितीय हल: (2000, 4000)"
+      },
+      "d5_eq1": {
+       "en": "Eq (1): 9x - 4y = 2000",
+       "hi": "समी (1): 9x - 4y = 2000"
+      },
+      "d5_eq2": {
+       "en": "Eq (2): 7x - 3y = 2000",
+       "hi": "समी (2): 7x - 3y = 2000"
+      },
+      "d5_back2": {
+       "en": "9(2000) - 4y = 2000",
+       "hi": "9(2000) - 4y = 2000"
       }
      }
     },
@@ -3471,7 +3515,7 @@
      ],
      "caption": {
       "en": "Elimination on pan balances: taking matching items off both balances leaves only the unknown.",
-      "hi": "तराजू पर विलोपन: दोनों तराजू से समान वस्तुएँ हटाने पर केवल अज्ञात वस्तु बचती है।"
+      "hi": "तराजू पर विलोपन: दोनों तराजू से समान वस्तुएँ हटाने पर सिर्फ़ अज्ञात वस्तु बचती है।"
      },
      "alt": {
       "en": "A balance scale with toffees and erasers on the left pan and brass weights on the right pan.",
@@ -3511,31 +3555,39 @@
      },
      "after": {
       "en": "Notice how balancing the coefficients makes one variable vanish completely in a single subtraction.",
-      "hi": "देखो कि कैसे गुणांक बराबर करने से केवल एक घटाव में एक चर पूरी तरह गायब हो जाता है।"
+      "hi": "देखो कि कैसे गुणांक बराबर करने से सिर्फ़ एक घटाव में एक चर पूरी तरह गायब हो जाता है।"
      }
     },
     {
      "type": "worked",
      "problem": {
       "en": "The ratio of incomes of two persons is 9 : 7 and the ratio of their expenditures is 4 : 3. If each saves ₹2000 per month, find their monthly incomes.",
-      "hi": "दो व्यक्तियों की आय का अनुपात 9 : 7 है और उनके खर्चों का अनुपात 4 : 3 है। यदि प्रत्येक प्रति माह ₹2000 बचाता है, तो उनकी मासिक आय ज्ञात करो।"
+      "hi": "दो व्यक्तियों की आय का अनुपात 9 : 7 है और उनके खर्चों का अनुपात 4 : 3 है। यदि हर एक प्रति माह ₹2000 बचाता है, तो उनकी मासिक आय ज्ञात करो।"
      },
      "steps": [
       {
-       "en": "Formulate equations: Let incomes be 9x and 7x, and expenditures be 4y and 3y. Since Income - Expenditure = Savings: (1) 9x - 4y = 2000 and (2) 7x - 3y = 2000.",
-       "hi": "समीकरण बनाओ: माना आय 9x और 7x है, और खर्च 4y और 3y है। चूँकि आय - खर्च = बचत: (1) 9x - 4y = 2000 और (2) 7x - 3y = 2000।"
+       "en": "Formulate equations: let the incomes be 9x and 7x, and the expenditures be 4y and 3y. Since income minus expenditure is saving: (1) 9x - 4y = 2000 and (2) 7x - 3y = 2000.",
+       "hi": "समीकरण बनाओ: माना आय 9x और 7x है, और खर्च 4y और 3y है। चूँकि आय में से खर्च घटाने पर बचत मिलती है: (1) 9x - 4y = 2000 और (2) 7x - 3y = 2000।"
       },
       {
-       "en": "Equate coefficients of y: Multiply (1) by 3 => 27x - 12y = 6000. Multiply (2) by 4 => 28x - 12y = 8000.",
-       "hi": "y के गुणांक बराबर करो: (1) को 3 से गुणा करो => 27x - 12y = 6000। (2) को 4 से गुणा करो => 28x - 12y = 8000।"
+       "en": "Equate the coefficients of y: multiply (1) by 3 => 27x - 12y = 6000, and multiply (2) by 4 => 28x - 12y = 8000.",
+       "hi": "y के गुणांक बराबर करो: (1) को 3 से गुणा करने पर 27x - 12y = 6000, और (2) को 4 से गुणा करने पर 28x - 12y = 8000।"
       },
       {
        "en": "Subtract to eliminate y: (28x - 27x) - (12y - 12y) = 8000 - 6000 => x = 2000.",
        "hi": "y को विलोपित करने के लिए घटाओ: (28x - 27x) - (12y - 12y) = 8000 - 6000 => x = 2000।"
       },
       {
-       "en": "Calculate incomes: Income 1 = 9(2000) = ₹18,000; Income 2 = 7(2000) = ₹14,000.",
-       "hi": "मासिक आय की गणना: पहली आय = 9(2000) = ₹18,000; दूसरी आय = 7(2000) = ₹14,000।"
+       "en": "Back-substitute x = 2000 into (1): 9(2000) - 4y = 2000 => 18,000 - 4y = 2000 => 4y = 16,000 => y = 4000.",
+       "hi": "x = 2000 को (1) में वापस रखो: 9(2000) - 4y = 2000 => 18,000 - 4y = 2000 => 4y = 16,000 => y = 4000।"
+      },
+      {
+       "en": "Verify in both equations: expenditure 1 = 4(4000) = ₹16,000, so saving 1 = 18,000 - 16,000 = ₹2000; expenditure 2 = 3(4000) = ₹12,000, so saving 2 = 14,000 - 12,000 = ₹2000. Both savings are ₹2000, as given.",
+       "hi": "दोनों समीकरणों में जाँचो: पहला खर्च = 4(4000) = ₹16,000, इसलिए पहली बचत = 18,000 - 16,000 = ₹2000; दूसरा खर्च = 3(4000) = ₹12,000, इसलिए दूसरी बचत = 14,000 - 12,000 = ₹2000। दोनों बचतें ₹2000 हैं, जैसा दिया है।"
+      },
+      {
+       "en": "Read off the incomes: income 1 = 9(2000) = ₹18,000 and income 2 = 7(2000) = ₹14,000.",
+       "hi": "आय पढ़ो: पहली आय = 9(2000) = ₹18,000 और दूसरी आय = 7(2000) = ₹14,000।"
       }
      ],
      "answer": {
@@ -3545,7 +3597,7 @@
      "faded": {
       "problem": {
        "en": "Solve by elimination: 3x + 4y = 10 and 2x - 2y = 2.",
-       "hi": "विलोपन द्वारा हल करो: 3x + 4y = 10 और 2x - 2y = 2।"
+       "hi": "विलोपन से हल करो: 3x + 4y = 10 और 2x - 2y = 2।"
       },
       "shown": [
        {
@@ -3645,7 +3697,7 @@
        },
        {
         "en": "Correct. Multiplying the first equation by 2 gives 4x + 6y = 16. Subtracting 4x + 6y = 7 yields 0 = 9 (a contradiction), so no solution exists.",
-        "hi": "सही। पहले समीकरण को 2 से गुणा करने पर 4x + 6y = 16 मिलता है। 4x + 6y = 7 घटाने पर 0 = 9 (विरोधाभास) मिलता है, अतः कोई हल नहीं है।"
+        "hi": "सही। पहले समीकरण को 2 से गुणा करने पर 4x + 6y = 16 मिलता है। 4x + 6y = 7 घटाने पर 0 = 9 (विरोधाभास) मिलता है, इसलिए कोई हल नहीं है।"
        },
        {
         "en": "Incorrect. 16 - 7 = 9 ≠ 0, so it is not 0 = 0.",
@@ -3662,7 +3714,7 @@
      "type": "misconception",
      "wrong": {
       "en": "When subtracting equations, you only need to change the sign of the first term.",
-      "hi": "समीकरणों को घटाते समय, तुम्हें केवल पहले पद का चिह्न बदलने की ज़रूरत होती है।"
+      "hi": "समीकरणों को घटाते समय, तुम्हें सिर्फ़ पहले पद का चिह्न बदलने की ज़रूरत होती है।"
      },
      "right": {
       "en": "You MUST change the sign of EVERY term across the entire subtracted equation.",
@@ -3677,8 +3729,8 @@
      "type": "close",
      "answers": "hook",
      "text": {
-      "en": "Removing matching items from pan balances demonstrates how elimination clears away one variable cleanly, leaving simple arithmetic to solve the rest.",
-      "hi": "तराजू के दोनों पलड़ों से समान वस्तुएँ हटाना दिखाता है कि कैसे विलोपन एक चर को साफ़ हटा देता है, और बाकी को हल करने के लिए केवल सरल अंकगणित बचता है।"
+      "en": "Removing matching items from the two pans is elimination in the concrete: take away the same thing from both sides and one variable is gone. That is exactly what the worked example does with 12y, and it is why the subtraction leaves a single equation in x.",
+      "hi": "दोनों पलड़ों से समान वस्तुएँ हटाना ठोस रूप में विलोपन है: दोनों पक्षों से एक ही चीज़ हटाओ और एक चर ख़त्म हो जाता है। हल किए उदाहरण में 12y के साथ ठीक यही किया गया है, और इसीलिए घटाने पर x वाला एक ही समीकरण बचता है।"
      }
     },
     {
@@ -3768,15 +3820,15 @@
       "options": [
        {
         "en": "It works only when lines are perpendicular",
-        "hi": "यह केवल तभी काम करती है जब रेखाएँ लंबवत हों"
+        "hi": "यह सिर्फ़ तभी काम करती है जब रेखाएँ लंबवत हों"
        },
        {
         "en": "It avoids working with fractions created by isolating a variable",
         "hi": "यह चर को अलग करने से बनने वाले भिन्नों के झंझट से बचाती है"
        },
        {
-        "en": "It requires no multiplication of numbers",
-        "hi": "इसमें संख्याओं के किसी गुणा की ज़रूरत नहीं होती"
+        "en": "It requires no multiplication of numbers, so it cannot introduce an arithmetic error",
+        "hi": "इसमें संख्याओं का गुणा करने की ज़रूरत नहीं, इसलिए इसमें गणना की गलती नहीं आ सकती"
        },
        {
         "en": "It automatically draws the graph of the lines",
@@ -3809,7 +3861,7 @@
       "bloom": "apply",
       "q": {
        "en": "Solve by elimination: x + y = 5 and 2x - 3y = 4. What is the value of x?",
-       "hi": "विलोपन द्वारा हल करो: x + y = 5 और 2x - 3y = 4। x का मान क्या है?"
+       "hi": "विलोपन से हल करो: x + y = 5 और 2x - 3y = 4। x का मान क्या है?"
       },
       "options": [
        {
@@ -3855,7 +3907,7 @@
       "bloom": "apply",
       "q": {
        "en": "Solve by elimination: 3x - 5y - 4 = 0 and 9x = 2y + 7. What is the value of y?",
-       "hi": "विलोपन द्वारा हल करो: 3x - 5y - 4 = 0 और 9x = 2y + 7। y का मान क्या है?"
+       "hi": "विलोपन से हल करो: 3x - 5y - 4 = 0 और 9x = 2y + 7। y का मान क्या है?"
       },
       "options": [
        {
@@ -3913,8 +3965,8 @@
         "hi": "समीकरण असंगत हैं और उनका कोई हल नहीं है"
        },
        {
-        "en": "The only solution is the origin (0, 0)",
-        "hi": "एकमात्र हल मूल बिंदु (0, 0) है"
+        "en": "The only solution is the origin (0, 0), because proportional equations both pass through the origin",
+        "hi": "अकेला हल मूल बिंदु (0, 0) है, क्योंकि समानुपाती समीकरण दोनों मूल बिंदु से गुजरते हैं"
        },
        {
         "en": "The equations represent parallel lines",
@@ -3946,30 +3998,30 @@
       "type": "ar",
       "bloom": "understand",
       "assertion": {
-       "en": "The elimination method can be applied to any pair of linear equations in two variables.",
-       "hi": "विलोपन विधि दो चरों वाले किसी भी रैखिक समीकरण युग्म पर लागू की जा सकती है।"
+       "en": "The elimination method works only when both equations have the same coefficient of x.",
+       "hi": "विलोपन विधि सिर्फ़ तब काम करती है जब दोनों समीकरणों में x का गुणांक समान हो।"
       },
       "reason": {
        "en": "Multiplying linear equations by non-zero constants produces equivalent equations with identical solution sets.",
-       "hi": "रैखिक समीकरणों को गैर-शून्य संख्याओं से गुणा करने पर समान हल समुच्चय वाले तुल्य समीकरण प्राप्त होते हैं।"
+       "hi": "रैखिक समीकरणों को शून्येतर अचर से गुणा करने पर समतुल्य समीकरण बनते हैं जिनके हल समुच्चय समान रहते हैं।"
       },
-      "answer": 0,
+      "answer": 3,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "R is true, but A is false, so \"both true\" cannot be the answer.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता।"
        },
        {
-        "en": "Both are true, and Reason explains why scaling equations does not alter their solutions.",
-        "hi": "दोनों सही हैं, और कारण स्पष्ट करता है कि समीकरणों को गुणा करने से उनके हल क्यों नहीं बदलते।"
+        "en": "R is true, but A is false, so the option that accepts both and disputes only the connection is wrong too.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए वह विकल्प भी ग़लत है जो दोनों को सही मानकर सिर्फ़ संबंध पर सवाल उठाता है।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "R is true, but A is false, so \"A true and R false\" is wrong on both halves.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए \"A सही और R ग़लत\" दोनों हिस्सों में ग़लत है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is false - elimination works on any pair, since one equation can always be scaled until a coefficient matches - and R is true.",
+        "hi": "A ग़लत है - विलोपन किसी भी युग्म पर चलती है, क्योंकि एक समीकरण को तब तक गुणा किया जा सकता है जब तक कोई गुणांक न मिल जाए - और R सही है।"
        }
       ]
      },
@@ -3979,7 +4031,7 @@
       "bloom": "apply",
       "q": {
        "en": "Meena went to a bank to withdraw ₹2000. She received ₹50 and ₹100 notes only, totaling 25 notes. How many ₹50 notes and ₹100 notes did she receive?",
-       "hi": "मीना ₹2000 निकालने बैंक गई। उसे केवल ₹50 और ₹100 के कुल 25 नोट मिले। उसे ₹50 और ₹100 के कितने-कितने नोट मिले?"
+       "hi": "मीना ₹2000 निकालने बैंक गई। उसे सिर्फ़ ₹50 और ₹100 के कुल 25 नोट मिले। उसे ₹50 और ₹100 के कितने-कितने नोट मिले?"
       },
       "options": [
        {
@@ -4029,8 +4081,8 @@
       },
       "options": [
        {
-        "en": "Never divide by any negative numbers",
-        "hi": "किसी भी ऋणात्मक संख्या से कभी भाग मत दो"
+        "en": "Never divide by any negative numbers, because a negative divisor flips the equality",
+        "hi": "किसी ऋणात्मक संख्या से कभी भाग मत दो, क्योंकि ऋणात्मक भाजक बराबरी को उलट देता है"
        },
        {
         "en": "Always eliminate x first before eliminating y",
@@ -4042,7 +4094,7 @@
        },
        {
         "en": "Change only the sign of the constant term",
-        "hi": "केवल अचर पद का चिह्न बदलो"
+        "hi": "सिर्फ़ अचर पद का चिह्न बदलो"
        }
       ],
       "answer": 2,
@@ -4210,7 +4262,7 @@
       },
       {
        "en": "2. Age Problems: Let the present ages be x and y. Time moves identically for all people: n years ago, their ages were (x - n) and (y - n). In m years, their ages will be (x + m) and (y + m). Never subtract or add time to only one person!",
-       "hi": "2. आयु संबंधी प्रश्न: वर्तमान आयु को x और y मानो। समय सबके लिए समान रूप से बीतता है: n वर्ष पहले, उनकी आयु (x - n) और (y - n) थी। m वर्ष बाद, उनकी आयु (x + m) और (y + m) होगी। कभी भी केवल एक व्यक्ति की आयु में समय न जोड़ें या घटाएँ!"
+       "hi": "2. आयु संबंधी प्रश्न: वर्तमान आयु को x और y मानो। समय सबके लिए समान रूप से बीतता है: n वर्ष पहले, उनकी आयु (x - n) और (y - n) थी। m वर्ष बाद, उनकी आयु (x + m) और (y + m) होगी। कभी भी सिर्फ़ एक व्यक्ति की आयु में समय न जोड़ें या घटाएँ!"
       },
       {
        "en": "3. Fraction Problems: Let the numerator be x and the denominator be y, so the fraction is x/y. If a constant k is added to both, the new fraction is (x + k)/(y + k). Cross-multiply to obtain a linear equation.",
@@ -4242,7 +4294,7 @@
        "hi": "स्पष्ट रैखिक मॉडल बनाने से स्थानीय मान विस्तार के बजाय अंकों का गुणा कर देने की आम भूल नहीं होती।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Panel 1: Two-digit number -->\n  <rect x=\"25\" y=\"25\" width=\"260\" height=\"150\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p1_title\" x=\"40\" y=\"50\" fill=\"#1e40af\" font-size=\"12\" font-weight=\"bold\">Two-digit number expansion</text>\n  <rect x=\"40\" y=\"65\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#bfdbfe\"/>\n  <text data-t=\"d6_tens\" x=\"70\" y=\"87\" fill=\"#1e3a8a\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">10 × x</text>\n  <text x=\"110\" y=\"87\" fill=\"#1e40af\" font-size=\"14\" font-weight=\"bold\">+</text>\n  <rect x=\"125\" y=\"65\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#bfdbfe\"/>\n  <text data-t=\"d6_units\" x=\"155\" y=\"87\" fill=\"#1e3a8a\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">1 × y</text>\n  <text data-t=\"d6_val1\" x=\"40\" y=\"125\" fill=\"#1e40af\" font-size=\"11\">Original value = 10x + y</text>\n  <text data-t=\"d6_val2\" x=\"40\" y=\"150\" fill=\"#3b82f6\" font-size=\"11\">Reversing digits gives = 10y + x</text>\n\n  <!-- Panel 2: Reversing Digits -->\n  <rect x=\"310\" y=\"25\" width=\"265\" height=\"150\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p2_title\" x=\"325\" y=\"50\" fill=\"#991b1b\" font-size=\"12\" font-weight=\"bold\">Sum of digits and reversal</text>\n  <text data-t=\"d6_rev_sum\" x=\"325\" y=\"80\" fill=\"#b91c1c\" font-size=\"11\">(10x + y) + (10y + x) = 11(x + y)</text>\n  <text data-t=\"d6_rev_diff\" x=\"325\" y=\"110\" fill=\"#b91c1c\" font-size=\"11\">(10x + y) - (10y + x) = 9(x - y)</text>\n  <text data-t=\"d6_rev_rule\" x=\"325\" y=\"145\" fill=\"#7f1d1d\" font-size=\"11\" font-weight=\"bold\">Sum is multiple of 11; diff of 9</text>\n\n  <!-- Panel 3: Age timeline / Linear Model -->\n  <rect x=\"25\" y=\"195\" width=\"550\" height=\"135\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p3_title\" x=\"40\" y=\"220\" fill=\"#065f46\" font-size=\"12\" font-weight=\"bold\">Linear model for age relationships over time</text>\n  \n  <!-- Timeline axis -->\n  <line x1=\"60\" y1=\"260\" x2=\"520\" y2=\"260\" stroke=\"#059669\" stroke-width=\"2\"/>\n  <circle cx=\"120\" cy=\"260\" r=\"5\" fill=\"#059669\"/>\n  <circle cx=\"290\" cy=\"260\" r=\"5\" fill=\"#047857\"/>\n  <circle cx=\"460\" cy=\"260\" r=\"5\" fill=\"#059669\"/>\n\n  <text data-t=\"d6_past\" x=\"120\" y=\"285\" fill=\"#065f46\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">5 years ago: (x - 5), (y - 5)</text>\n  <text data-t=\"d6_pres\" x=\"290\" y=\"285\" fill=\"#047857\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Present: x, y</text>\n  <text data-t=\"d6_fut\" x=\"460\" y=\"285\" fill=\"#065f46\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">10 yrs later: (x + 10), (y + 10)</text>\n\n  <text data-t=\"d6_time_rule\" x=\"290\" y=\"315\" fill=\"#064e3b\" font-size=\"11\" text-anchor=\"middle\">Time passes equally for everyone: apply shifts to both individuals</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 476\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"476\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"132\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p1_title\" x=\"20\" y=\"30\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <rect x=\"20\" y=\"42\" width=\"72\" height=\"30\" rx=\"4\" fill=\"#e2e8f0\"/>\n  <text data-t=\"d6_tens\" x=\"56\" y=\"62\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text x=\"100\" y=\"62\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\">+</text>\n  <rect x=\"114\" y=\"42\" width=\"72\" height=\"30\" rx=\"4\" fill=\"#e2e8f0\"/>\n  <text data-t=\"d6_units\" x=\"150\" y=\"62\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"></text>\n  <text data-t=\"d6_val1\" x=\"20\" y=\"98\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_val2\" x=\"20\" y=\"120\" fill=\"#475569\" font-size=\"13\"></text>\n  <rect x=\"8\" y=\"148\" width=\"344\" height=\"132\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p2_title\" x=\"20\" y=\"170\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d6_rev_sum\" x=\"20\" y=\"194\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_rev_diff\" x=\"20\" y=\"216\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_rev_rule\" x=\"20\" y=\"246\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d6_rev_rule2\" x=\"20\" y=\"264\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <rect x=\"8\" y=\"288\" width=\"344\" height=\"182\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text data-t=\"d6_p3_title\" x=\"20\" y=\"308\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <text data-t=\"d6_p3_title2\" x=\"20\" y=\"326\" fill=\"#334155\" font-size=\"13\" font-weight=\"bold\"></text>\n  <line x1=\"28\" y1=\"330\" x2=\"28\" y2=\"410\" stroke=\"#64748b\" stroke-width=\"1.6\"/>\n  <polygon points=\"28,416 24,408 32,408\" fill=\"#64748b\"/>\n  <circle cx=\"28\" cy=\"336\" r=\"4\" fill=\"#334155\"/>\n  <circle cx=\"28\" cy=\"364\" r=\"4\" fill=\"#334155\"/>\n  <circle cx=\"28\" cy=\"392\" r=\"4\" fill=\"#334155\"/>\n  <text data-t=\"d6_past\" x=\"42\" y=\"352\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_pres\" x=\"42\" y=\"378\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_fut\" x=\"42\" y=\"404\" fill=\"#475569\" font-size=\"13\"></text>\n  <text data-t=\"d6_time_rule\" x=\"20\" y=\"432\" fill=\"#334155\" font-size=\"13\"></text>\n  <text data-t=\"d6_time_rule2\" x=\"20\" y=\"450\" fill=\"#334155\" font-size=\"13\"></text>\n</svg>",
      "texts": {
       "d6_p1_title": {
        "en": "Two-digit number expansion",
@@ -4261,8 +4313,8 @@
        "hi": "मूल मान = 10x + y"
       },
       "d6_val2": {
-       "en": "Reversing digits gives = 10y + x",
-       "hi": "अंक पलटने पर = 10y + x"
+       "en": "Reversing digits: 10y + x",
+       "hi": "अंक उलटने पर: 10y + x"
       },
       "d6_p2_title": {
        "en": "Sum of digits and reversal",
@@ -4277,28 +4329,40 @@
        "hi": "(10x + y) - (10y + x) = 9(x - y)"
       },
       "d6_rev_rule": {
-       "en": "Sum is multiple of 11; diff of 9",
-       "hi": "योग 11 का गुणज; अंतर 9 का गुणज"
+       "en": "Sum is a multiple of 11;",
+       "hi": "योग 11 का गुणज होता है;"
       },
       "d6_p3_title": {
-       "en": "Linear model for age relationships over time",
-       "hi": "समय के साथ आयु संबंधों का रैखिक मॉडल"
+       "en": "Linear model for age relationships",
+       "hi": "आयु संबंधों का रैखिक मॉडल"
       },
       "d6_past": {
-       "en": "5 years ago: (x - 5), (y - 5)",
-       "hi": "5 वर्ष पहले: (x - 5), (y - 5)"
+       "en": "5 years ago: (x − 5), (y − 5)",
+       "hi": "5 वर्ष पहले: (x − 5), (y − 5)"
       },
       "d6_pres": {
        "en": "Present: x, y",
        "hi": "वर्तमान: x, y"
       },
       "d6_fut": {
-       "en": "10 yrs later: (x + 10), (y + 10)",
+       "en": "10 years later: (x + 10), (y + 10)",
        "hi": "10 वर्ष बाद: (x + 10), (y + 10)"
       },
       "d6_time_rule": {
-       "en": "Time passes equally for everyone: apply shifts to both individuals",
-       "hi": "समय सबके लिए समान बीतता है: दोनों व्यक्तियों पर बदलाव लागू करो"
+       "en": "Time passes equally for everyone:",
+       "hi": "समय सबके लिए बराबर बीतता है:"
+      },
+      "d6_rev_rule2": {
+       "en": "difference is a multiple of 9",
+       "hi": "अंतर 9 का गुणज होता है"
+      },
+      "d6_p3_title2": {
+       "en": "over time",
+       "hi": "समय के साथ"
+      },
+      "d6_time_rule2": {
+       "en": "apply shifts to both individuals",
+       "hi": "दोनों की आयु में बदलाव लगाएँ"
       }
      }
     },
@@ -4357,7 +4421,7 @@
       },
       {
        "en": "Difference condition: Digits differ by 2, so either x - y = 2 or y - x = 2.",
-       "hi": "अंतर की शर्त: अंकों का अंतर 2 है, अतः या तो x - y = 2 या y - x = 2।"
+       "hi": "अंतर की शर्त: अंकों का अंतर 2 है, इसलिए या तो x - y = 2 या y - x = 2।"
       },
       {
        "en": "Case A (x - y = 2): Adding to x + y = 6 gives 2x = 8 => x = 4, y = 2. The number is 42.",
@@ -4483,7 +4547,7 @@
        },
        {
         "en": "Correct. Let fraction be x/y. (x+2)/(y+2) = 9/11 => 11x - 9y = -4. (x+3)/(y+3) = 5/6 => 6x - 5y = -3. Solving gives x = 7, y = 9, so the fraction is 7/9.",
-        "hi": "सही। माना भिन्न x/y है। (x+2)/(y+2) = 9/11 => 11x - 9y = -4। (x+3)/(y+3) = 5/6 => 6x - 5y = -3। हल करने पर x = 7, y = 9 मिलता है, अतः भिन्न 7/9 है।"
+        "hi": "सही। माना भिन्न x/y है। (x+2)/(y+2) = 9/11 => 11x - 9y = -4। (x+3)/(y+3) = 5/6 => 6x - 5y = -3। हल करने पर x = 7, y = 9 मिलता है, इसलिए भिन्न 7/9 है।"
        },
        {
         "en": "Incorrect. (5+2)/(7+2) = 7/9 ≠ 9/11.",
@@ -4500,7 +4564,7 @@
      "type": "misconception",
      "wrong": {
       "en": "In age problems involving 'n years ago', you only need to subtract n from the older person's age.",
-      "hi": "आयु संबंधी प्रश्नों में 'n वर्ष पहले' होने पर केवल बड़े व्यक्ति की आयु में से n घटाना होता है।"
+      "hi": "आयु संबंधी प्रश्नों में 'n वर्ष पहले' होने पर सिर्फ़ बड़े व्यक्ति की आयु में से n घटाना होता है।"
      },
      "right": {
       "en": "Time passes equally for everyone; you MUST subtract n from BOTH individuals' ages.",
@@ -4516,7 +4580,7 @@
      "answers": "hook",
      "text": {
       "en": "Place-value expansion turned the two-digit riddle into the simple system x + y = 6 and |x - y| = 2, directly revealing the two mirror solutions 42 and 24.",
-      "hi": "स्थानीय मान विस्तार ने दो अंकों की पहेली को सरल निकाय x + y = 6 और |x - y| = 2 में बदल दिया, जिससे सीधे दो दर्पण हल 42 और 24 सामने आ गए।"
+      "hi": "स्थानीय मान विस्तार ने दो अंकों की पहेली को आसान निकाय x + y = 6 और |x - y| = 2 में बदल दिया, जिससे सीधे दो दर्पण हल 42 और 24 सामने आ गए।"
      }
     },
     {
@@ -4639,7 +4703,7 @@
       "bloom": "apply",
       "q": {
        "en": "The larger of two supplementary angles exceeds the smaller by 18 degrees. What are the angles?",
-       "hi": "दो संपूरक कोणों में बड़ा कोण छोटे कोण से 18 अंश अधिक है। वे कोण क्या हैं?"
+       "hi": "दो संपूरक कोणों में बड़ा कोण छोटे कोण से 18 अंश ज़्यादा है। वे कोण क्या हैं?"
       },
       "options": [
        {
@@ -4776,30 +4840,30 @@
       "type": "ar",
       "bloom": "understand",
       "assertion": {
-       "en": "A two-digit number cannot be algebraically modeled simply as xy.",
-       "hi": "दो अंकों की संख्या को बीजगणितीय रूप से केवल xy के रूप में नहीं दर्शाया जा सकता।"
+       "en": "A two-digit number can be written as xy, meaning 10x + y.",
+       "hi": "दो अंकों की संख्या को xy लिखा जा सकता है, जिसका अर्थ 10x + y है।"
       },
       "reason": {
-       "en": "In standard algebra, the expression xy represents the product x multiplied by y, rather than 10x + y.",
-       "hi": "मानक बीजगणित में, व्यंजक xy, 10x + y के बजाय x और y के गुणनफल को दर्शाता है।"
+       "en": "In standard algebra, xy represents the product x multiplied by y, not 10x + y.",
+       "hi": "मानक बीजगणित में xy का अर्थ x को y से गुणा करने का गुणनफल है, 10x + y नहीं।"
       },
-      "answer": 0,
+      "answer": 3,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "R is true, but A is false: xy is the product x times y, so it cannot stand for 10x + y.",
+        "hi": "R सही है, पर A गलत है: xy का अर्थ x गुणा y है, इसलिए वह 10x + y नहीं हो सकता।"
        },
        {
-        "en": "Both are true, and Reason explains the standard algebraic convention of juxtaposition meaning multiplication.",
-        "hi": "दोनों सही हैं, और कारण बीजगणितीय गुणन के नियम को स्पष्ट करता है।"
+        "en": "A is false, so \"both are true\" cannot be the answer, even though R is true.",
+        "hi": "A गलत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता, चाहे R सही हो।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "R is true, so calling R false is wrong; the fault is in A, not in R.",
+        "hi": "R सही है, इसलिए R को गलत कहना ग़लत है; दोष A में है, R में नहीं।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "R is true, and A is false: xy is the product x·y, so a two-digit number must be written 10x + y.",
+        "hi": "R सही है और A गलत है: xy गुणनफल x·y है, इसलिए दो अंकों की संख्या 10x + y लिखनी चाहिए।"
        }
       ]
      },
@@ -4809,7 +4873,7 @@
       "bloom": "apply",
       "q": {
        "en": "Half the perimeter of a rectangular garden, whose length is 4 m more than its width, is 36 m. What are the dimensions?",
-       "hi": "एक आयताकार बाग का अर्ध-परिमाप 36 मीटर है, जिसकी लंबाई चौड़ाई से 4 मीटर अधिक है। बाग की विमाएँ क्या हैं?"
+       "hi": "एक आयताकार बाग का अर्ध-परिमाप 36 मीटर है, जिसकी लंबाई चौड़ाई से 4 मीटर ज़्यादा है। बाग की विमाएँ क्या हैं?"
       },
       "options": [
        {
@@ -4845,7 +4909,7 @@
        },
        {
         "en": "Incorrect. Length must be 4 m more than width; equal dimensions form a square.",
-        "hi": "गलत। लंबाई 4 मी अधिक होनी चाहिए; बराबर भुजाएँ वर्ग बनाती हैं।"
+        "hi": "गलत। लंबाई 4 मी ज़्यादा होनी चाहिए; बराबर भुजाएँ वर्ग बनाती हैं।"
        }
       ]
      },
@@ -4915,7 +4979,7 @@
    "outcomes": [
     {
      "en": "Determine the coordinates of the vertices of a triangle formed by two linear lines and a coordinate axis.",
-     "hi": "दो रैखिक रेखाओं और निर्देशांक अक्ष द्वारा बने त्रिभुज के शीर्षों के निर्देशांक ज्ञात करना।"
+     "hi": "दो रैखिक रेखाओं और निर्देशांक अक्ष से बने त्रिभुज के शीर्षों के निर्देशांक ज्ञात करना।"
     },
     {
      "en": "Identify x-intercepts and y-intercepts algebraically by setting y = 0 or x = 0.",
@@ -5001,7 +5065,7 @@
       "why": [
        {
         "en": "Correct. Every point on the x-axis has coordinates of the form (x, 0), so its y-coordinate is always 0.",
-        "hi": "सही। x-अक्ष पर प्रत्येक बिंदु का रूप (x, 0) होता है, इसलिए इसका y-निर्देशांक हमेशा 0 होता है।"
+        "hi": "सही। x-अक्ष पर हर एक बिंदु का रूप (x, 0) होता है, इसलिए इसका y-निर्देशांक हमेशा 0 होता है।"
        },
        {
         "en": "Points with y = 1 lie on the line parallel to the x-axis at distance 1.",
@@ -5034,7 +5098,7 @@
      "type": "explain",
      "title": {
       "en": "Coordinate Triangles Formed by Lines and Axes",
-      "hi": "रेखाओं और अक्षों द्वारा बने निर्देशांक त्रिभुज"
+      "hi": "रेखाओं और अक्षों से बने निर्देशांक त्रिभुज"
      },
      "plain": {
       "en": "When two intersecting linear lines cross each other and also intersect a coordinate axis, they enclose a bounded triangular region whose vertices and area can be calculated precisely.",
@@ -5063,7 +5127,7 @@
      "type": "diagram",
      "title": {
       "en": "Coordinate Triangle Enclosed by Two Lines and the X-Axis",
-      "hi": "दो रेखाओं और X-अक्ष द्वारा घिरा निर्देशांक त्रिभुज"
+      "hi": "दो रेखाओं और X-अक्ष से घिरा निर्देशांक त्रिभुज"
      },
      "caption": {
       "en": "Lines x - y + 1 = 0 and 3x + 2y - 12 = 0 form a shaded region with vertices of triangle at (-1, 0), (4, 0), and (2, 3), showing base on x-intercept and height on y-intercept.",
@@ -5079,11 +5143,11 @@
        "hi": "ध्यान दो कि कैसे आधार को क्षैतिज x-अक्ष पर मापा जाता है, और ऊँचाई प्रतिच्छेद शीर्ष से अक्ष तक की लंबवत दूरी है।"
       }
      ],
-     "svg": "<svg viewBox=\"0 0 600 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"600\" height=\"360\" fill=\"#f8fafc\"/>\n  \n  <!-- Grid -->\n  <line x1=\"60\" y1=\"260\" x2=\"540\" y2=\"260\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <line x1=\"160\" y1=\"320\" x2=\"160\" y2=\"40\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <polygon points=\"540,260 530,255 530,265\" fill=\"#334155\"/>\n  <polygon points=\"160,40 155,50 165,50\" fill=\"#334155\"/>\n\n  <!-- Shaded Triangle: A(110, 260), B(360, 260), C(260, 110) -->\n  <polygon points=\"110,260 360,260 260,110\" fill=\"#fef08a\" fill-opacity=\"0.6\" stroke=\"#ca8a04\" stroke-width=\"2\"/>\n\n  <!-- Line 1: x - y + 1 = 0 -->\n  <line x1=\"60\" y1=\"310\" x2=\"360\" y2=\"10\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n\n  <!-- Line 2: 3x + 2y - 12 = 0 -->\n  <line x1=\"160\" y1=\"60\" x2=\"420\" y2=\"320\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n\n  <!-- Perpendicular height dashed line -->\n  <line x1=\"260\" y1=\"110\" x2=\"260\" y2=\"260\" stroke=\"#713f12\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n\n  <!-- Vertices dots -->\n  <circle cx=\"110\" cy=\"260\" r=\"5\" fill=\"#1e40af\"/>\n  <circle cx=\"360\" cy=\"260\" r=\"5\" fill=\"#991b1b\"/>\n  <circle cx=\"260\" cy=\"110\" r=\"5\" fill=\"#15803d\"/>\n\n  <!-- Labels -->\n  <rect x=\"50\" y=\"15\" width=\"500\" height=\"32\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d7_title\" x=\"300\" y=\"36\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">Vertices of triangle and area of shaded region</text>\n\n  <rect x=\"250\" y=\"70\" width=\"170\" height=\"26\" rx=\"4\" fill=\"#ecfdf5\" stroke=\"#059669\"/>\n  <text data-t=\"d7_c\" x=\"335\" y=\"87\" fill=\"#065f46\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Vertex C(2, 3)</text>\n\n  <rect x=\"50\" y=\"275\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\"/>\n  <text data-t=\"d7_a\" x=\"115\" y=\"292\" fill=\"#1e40af\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">x-intercept A(-1, 0)</text>\n\n  <rect x=\"340\" y=\"275\" width=\"130\" height=\"26\" rx=\"4\" fill=\"#fef2f2\" stroke=\"#dc2626\"/>\n  <text data-t=\"d7_b\" x=\"405\" y=\"292\" fill=\"#991b1b\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">x-intercept B(4, 0)</text>\n\n  <rect x=\"180\" y=\"315\" width=\"240\" height=\"30\" rx=\"6\" fill=\"#fef9c3\" stroke=\"#ca8a04\"/>\n  <text data-t=\"d7_calc\" x=\"300\" y=\"335\" fill=\"#854d0e\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">Base = 5, Height = 3 => Area = 7.5 sq u</text>\n\n  <!-- y-intercept reference -->\n  <circle cx=\"160\" cy=\"210\" r=\"4\" fill=\"#64748b\"/>\n  <text data-t=\"d7_yint\" x=\"175\" y=\"215\" fill=\"#475569\" font-size=\"10\">y-intercept (0, 1)</text>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 416\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"360\" height=\"416\" fill=\"#f8fafc\"/>\n  <rect x=\"8\" y=\"8\" width=\"344\" height=\"46\" rx=\"6\" fill=\"#1e293b\"/>\n  <text data-t=\"d7_title\" x=\"180\" y=\"26\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"/>\n  <text data-t=\"d7_title2\" x=\"180\" y=\"44\" fill=\"#f8fafc\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"/>\n  <g transform=\"translate(0,16)\">\n  <line x1=\"30\" y1=\"260\" x2=\"344\" y2=\"260\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"348,260 340,256 340,264\" fill=\"#334155\"/>\n  <line x1=\"108\" y1=\"260\" x2=\"108\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n  <polygon points=\"108,48 104,56 112,56\" fill=\"#334155\"/>\n  <polygon points=\"60,260 300,260 204,140\" fill=\"#fef08a\" fill-opacity=\"0.7\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/>\n  <line x1=\"60\" y1=\"260\" x2=\"300\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <line x1=\"130\" y1=\"48\" x2=\"300\" y2=\"260\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n  <line x1=\"204\" y1=\"140\" x2=\"204\" y2=\"260\" stroke=\"#713f12\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"60\" cy=\"260\" r=\"4.5\" fill=\"#1e40af\"/>\n  <circle cx=\"300\" cy=\"260\" r=\"4.5\" fill=\"#991b1b\"/>\n  <circle cx=\"204\" cy=\"140\" r=\"4.5\" fill=\"#15803d\"/>\n  <circle cx=\"108\" cy=\"220\" r=\"3.5\" fill=\"#64748b\"/>\n  <text data-t=\"d7_a\" x=\"18\" y=\"288\" fill=\"#1e40af\" font-size=\"13\" font-weight=\"bold\"/>\n  <text data-t=\"d7_b\" x=\"352\" y=\"288\" fill=\"#991b1b\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"end\"/>\n  <text data-t=\"d7_c\" x=\"204\" y=\"130\" fill=\"#065f46\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"/>\n  <text data-t=\"d7_yint\" x=\"116\" y=\"200\" fill=\"#475569\" font-size=\"13\"/>\n  </g>\n  <rect x=\"8\" y=\"324\" width=\"344\" height=\"34\" rx=\"6\" fill=\"#fef9c3\" stroke=\"#ca8a04\"/>\n  <text data-t=\"d7_calc\" x=\"180\" y=\"346\" fill=\"#854d0e\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\"/>\n</svg>",
      "texts": {
       "d7_title": {
-       "en": "Vertices of triangle and area of shaded region",
-       "hi": "त्रिभुज के शीर्ष और छायांकित क्षेत्र का क्षेत्रफल"
+       "en": "Vertices of triangle and",
+       "hi": "त्रिभुज के शीर्ष और"
       },
       "d7_c": {
        "en": "Vertex C(2, 3)",
@@ -5098,12 +5162,16 @@
        "hi": "x-अंतःखंड B(4, 0)"
       },
       "d7_calc": {
-       "en": "Base = 5, Height = 3 => Area = 7.5 sq u",
-       "hi": "आधार = 5, ऊँचाई = 3 => क्षेत्रफल = 7.5 वर्ग इकाई"
+       "en": "Area = ½ × 5 × 3 = 7.5 sq units",
+       "hi": "क्षेत्रफल = ½ × 5 × 3 = 7.5 वर्ग इकाई"
       },
       "d7_yint": {
        "en": "y-intercept (0, 1)",
        "hi": "y-अंतःखंड (0, 1)"
+      },
+      "d7_title2": {
+       "en": "area of shaded region",
+       "hi": "छायांकित क्षेत्र का क्षेत्रफल"
       }
      }
     },
@@ -5157,7 +5225,7 @@
      "type": "worked",
      "problem": {
       "en": "Draw the graphs of x - y + 1 = 0 and 3x + 2y - 12 = 0. Determine the coordinates of the vertices of the triangle formed by these lines and the x-axis, and find its area.",
-      "hi": "x - y + 1 = 0 और 3x + 2y - 12 = 0 के आलेख खींचो। इन रेखाओं और x-अक्ष द्वारा बने त्रिभुज के शीर्षों के निर्देशांक ज्ञात करो, और इसका क्षेत्रफल निकालो।"
+      "hi": "x - y + 1 = 0 और 3x + 2y - 12 = 0 के आलेख खींचो। इन रेखाओं और x-अक्ष से बने त्रिभुज के शीर्षों के निर्देशांक ज्ञात करो, और इसका क्षेत्रफल निकालो।"
      },
      "steps": [
       {
@@ -5184,7 +5252,7 @@
      "faded": {
       "problem": {
        "en": "Find the vertices of the triangle formed by the lines x + y = 5 and x - y = 1 with the x-axis.",
-       "hi": "रेखाओं x + y = 5 और x - y = 1 द्वारा x-अक्ष के साथ बने त्रिभुज के शीर्ष ज्ञात करो।"
+       "hi": "रेखाओं x + y = 5 और x - y = 1 से x-अक्ष के साथ बने त्रिभुज के शीर्ष ज्ञात करो।"
       },
       "shown": [
        {
@@ -5230,7 +5298,7 @@
        "why": [
         {
          "en": "Incorrect. 2 is only the height of the triangle.",
-         "hi": "गलत। 2 तो केवल त्रिभुज की ऊँचाई है।"
+         "hi": "गलत। 2 तो सिर्फ़ त्रिभुज की ऊँचाई है।"
         },
         {
          "en": "Correct. Base = 5 - 1 = 4 units. Height = y-coordinate = 2 units. Area = ½ × 4 × 2 = 4 square units.",
@@ -5256,7 +5324,7 @@
       "bloom": "apply",
       "q": {
        "en": "What is the area of the triangle bounded by the line 2x + 3y = 12 and the two coordinate axes?",
-       "hi": "रेखा 2x + 3y = 12 और दोनों निर्देशांक अक्षों द्वारा घिरे त्रिभुज का क्षेत्रफल क्या है?"
+       "hi": "रेखा 2x + 3y = 12 और दोनों निर्देशांक अक्षों से घिरे त्रिभुज का क्षेत्रफल क्या है?"
       },
       "options": [
        {
@@ -5333,7 +5401,7 @@
       },
       {
        "en": "The three vertices of the triangle formed by two lines and an axis are the two axis intercepts and the intersection point.",
-       "hi": "दो रेखाओं और किसी अक्ष द्वारा बने त्रिभुज के तीन शीर्ष दोनों अक्ष-अंतःखंड और प्रतिच्छेद बिंदु होते हैं।"
+       "hi": "दो रेखाओं और किसी अक्ष से बने त्रिभुज के तीन शीर्ष दोनों अक्ष-अंतःखंड और प्रतिच्छेद बिंदु होते हैं।"
       },
       {
        "en": "The area of the shaded triangular region equals ½ × base × height, where height is the perpendicular distance from the apex to the baseline.",
@@ -5468,7 +5536,7 @@
       "why": [
        {
         "en": "Incorrect. 7 is only the base length.",
-        "hi": "गलत। 7 तो केवल आधार की लंबाई है।"
+        "hi": "गलत। 7 तो सिर्फ़ आधार की लंबाई है।"
        },
        {
         "en": "Incorrect. Check your calculation of ½ × 7 × 4.",
@@ -5581,30 +5649,30 @@
       "type": "ar",
       "bloom": "understand",
       "assertion": {
-       "en": "The area of the triangle formed by the lines x - y = 0, x + y = 0, and y = 3 is 9 square units.",
-       "hi": "रेखाओं x - y = 0, x + y = 0 और y = 3 द्वारा बने त्रिभुज का क्षेत्रफल 9 वर्ग इकाई है।"
+       "en": "The area of the triangle formed by the lines x − y = 0, x + y = 0 and y = 3 is 9 square units.",
+       "hi": "रेखाओं x − y = 0, x + y = 0 और y = 3 से बने त्रिभुज का क्षेत्रफल 9 वर्ग इकाई है।"
       },
       "reason": {
-       "en": "The vertices of the triangle are (0, 0), (3, 3), and (-3, 3), giving a horizontal base of 6 units and a vertical height of 3 units.",
-       "hi": "त्रिभुज के शीर्ष (0, 0), (3, 3) और (-3, 3) हैं, जिससे 6 इकाई का क्षैतिज आधार और 3 इकाई की लंबवत ऊँचाई मिलती है।"
+       "en": "The line y = 3 is horizontal, parallel to the x-axis.",
+       "hi": "रेखा y = 3 क्षैतिज है, x-अक्ष के समानांतर।"
       },
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-        "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है।"
+        "en": "Both are true, but R only describes one of the three lines; it does not explain how the area works out to 9, so \"R explains A\" is wrong.",
+        "hi": "दोनों सत्य हैं, पर R तीन में से एक रेखा का वर्णन भर करता है; यह नहीं समझाता कि क्षेत्रफल 9 कैसे आता है, इसलिए \"R, A की व्याख्या करता है\" ग़लत है।"
        },
        {
-        "en": "Both are true, and Reason accurately calculates the vertices, base, height, and area: ½ × 6 × 3 = 9.",
-        "hi": "दोनों सही हैं, और कारण शीर्षों, आधार, ऊँचाई और क्षेत्रफल की सटीक गणना करता है: ½ × 6 × 3 = 9।"
+        "en": "Both are true, and R is a fact about one line; the area comes from the vertices (0, 0), (3, 3) and (−3, 3) with base 6 and height 3, so R does not explain A.",
+        "hi": "दोनों सही हैं, और R एक रेखा के बारे में तथ्य है; क्षेत्रफल शीर्षों (0, 0), (3, 3) और (−3, 3) से आता है, आधार 6 और ऊँचाई 3, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Assertion is true.",
-        "hi": "अभिकथन सही है।"
+        "en": "A is true, and R is true as well - y = 3 is horizontal - so calling R false is wrong.",
+        "hi": "A सही है, और R भी सही है - y = 3 क्षैतिज है - इसलिए R को ग़लत कहना ग़लत है।"
        },
        {
-        "en": "Reason is true.",
-        "hi": "कारण सही है।"
+        "en": "A is true - the base is 6 and the height 3, so the area is 9 - so calling A false is wrong.",
+        "hi": "A सही है - आधार 6 और ऊँचाई 3 है, इसलिए क्षेत्रफल 9 है - इसलिए A को ग़लत कहना ग़लत है।"
        }
       ]
      },
@@ -5614,7 +5682,7 @@
       "bloom": "apply",
       "q": {
        "en": "What is the area of the region bounded by 3x + 4y = 24, the x-axis, and the y-axis?",
-       "hi": "3x + 4y = 24, x-अक्ष और y-अक्ष द्वारा घिरे क्षेत्र का क्षेत्रफल क्या है?"
+       "hi": "3x + 4y = 24, x-अक्ष और y-अक्ष से घिरे क्षेत्र का क्षेत्रफल क्या है?"
       },
       "options": [
        {
@@ -5965,7 +6033,7 @@
       "bloom": "apply",
       "q": {
        "en": "What is the cost of each bat (x)?",
-       "hi": "प्रत्येक बल्ले (x) की कीमत क्या है?"
+       "hi": "हर एक बल्ले (x) की कीमत क्या है?"
       },
       "options": [
        {
@@ -6011,7 +6079,7 @@
       "bloom": "apply",
       "q": {
        "en": "What is the cost of each ball (y)?",
-       "hi": "प्रत्येक गेंद (y) की कीमत क्या है?"
+       "hi": "हर एक गेंद (y) की कीमत क्या है?"
       },
       "options": [
        {
@@ -6081,7 +6149,7 @@
       "why": [
        {
         "en": "Incorrect. 2(500) + 50 = 1050 (only 1 ball).",
-        "hi": "गलत। 2(500) + 50 = 1050 (केवल 1 गेंद)।"
+        "hi": "गलत। 2(500) + 50 = 1050 (सिर्फ़ 1 गेंद)।"
        },
        {
         "en": "Incorrect. Check your addition: 1000 + 150 = 1150.",
@@ -6089,7 +6157,7 @@
        },
        {
         "en": "Incorrect. 2(500) + 2(50) = 1100 (only 2 balls).",
-        "hi": "गलत। 2(500) + 2(50) = 1100 (केवल 2 गेंदें)।"
+        "hi": "गलत। 2(500) + 2(50) = 1100 (सिर्फ़ 2 गेंदें)।"
        },
        {
         "en": "Correct. Total = 2(500) + 3(50) = 1000 + 150 = ₹1150.",
@@ -6105,7 +6173,7 @@
     "bloom": "apply",
     "stem": {
      "en": "Two railway tracks on a sectional blueprint are modeled by the equations Track 1: x + 2y - 4 = 0 and Track 2: 2x + 4y - 12 = 0, where x and y represent horizontal and vertical coordinates in kilometers.",
-     "hi": "एक सेक्शनल ब्लूप्रिंट पर दो रेलवे पटरियों को ट्रैक 1: x + 2y - 4 = 0 और ट्रैक 2: 2x + 4y - 12 = 0 समीकरणों द्वारा दर्शाया गया है, जहाँ x और y किलोमीटर में क्षैतिज और लंबवत निर्देशांक हैं।"
+     "hi": "एक सेक्शनल ब्लूप्रिंट पर दो रेलवे पटरियों को ट्रैक 1: x + 2y - 4 = 0 और ट्रैक 2: 2x + 4y - 12 = 0 समीकरणों से दर्शाया गया है, जहाँ x और y किलोमीटर में क्षैतिज और लंबवत निर्देशांक हैं।"
     },
     "image": "C10-MAT-CH03-04_real-lines-crossing",
     "parts": [
@@ -6139,7 +6207,7 @@
       "why": [
        {
         "en": "Correct. a₁/a₂ = 1/2, b₁/b₂ = 2/4 = 1/2, and c₁/c₂ = (-4)/(-12) = 1/3. Thus 1/2 = 1/2 ≠ 1/3.",
-        "hi": "सही। a₁/a₂ = 1/2, b₁/b₂ = 2/4 = 1/2, और c₁/c₂ = (-4)/(-12) = 1/3। अतः 1/2 = 1/2 ≠ 1/3।"
+        "hi": "सही। a₁/a₂ = 1/2, b₁/b₂ = 2/4 = 1/2, और c₁/c₂ = (-4)/(-12) = 1/3। इसलिए 1/2 = 1/2 ≠ 1/3।"
        },
        {
         "en": "Incorrect. The first two ratios are both equal to 1/2.",
@@ -6166,7 +6234,7 @@
       "options": [
        {
         "en": "They intersect only at the origin",
-        "hi": "वे केवल मूल बिंदु पर प्रतिच्छेद करती हैं"
+        "hi": "वे सिर्फ़ मूल बिंदु पर प्रतिच्छेद करती हैं"
        },
        {
         "en": "No, they are parallel lines that never intersect",
@@ -6177,8 +6245,8 @@
         "hi": "हाँ, वे ठीक एक चौराहे पर कटती हैं"
        },
        {
-        "en": "Yes, they merge and overlap completely",
-        "hi": "हाँ, वे मिलकर पूरी तरह संपाती हो जाती हैं"
+        "en": "Yes, they merge and overlap completely, because their coefficients are proportional",
+        "hi": "हाँ, वे पूरी तरह मिलकर एक हो जाती हैं, क्योंकि उनके गुणांक समानुपाती हैं"
        }
       ],
       "answer": 1,
@@ -6239,7 +6307,7 @@
        },
        {
         "en": "Correct. Setting y = 0 gives x - 4 = 0 => x = 4, so the point is (4, 0).",
-        "hi": "सही। y = 0 रखने पर x - 4 = 0 => x = 4 मिलता है, अतः बिंदु (4, 0) है।"
+        "hi": "सही। y = 0 रखने पर x - 4 = 0 => x = 4 मिलता है, इसलिए बिंदु (4, 0) है।"
        },
        {
         "en": "Incorrect. (0, 2) is the y-intercept, where x = 0.",
@@ -6289,7 +6357,7 @@
        },
        {
         "en": "Correct. Track 1 is x + 2y - 4 = 0. Multiplying by 2 gives 2x + 4y - 8 = 0, so k must be 8.",
-        "hi": "सही। ट्रैक 1 x + 2y - 4 = 0 है। 2 से गुणा करने पर 2x + 4y - 8 = 0 मिलता है, अतः k = 8 होना चाहिए।"
+        "hi": "सही। ट्रैक 1 x + 2y - 4 = 0 है। 2 से गुणा करने पर 2x + 4y - 8 = 0 मिलता है, इसलिए k = 8 होना चाहिए।"
        }
       ]
      }
@@ -6301,7 +6369,7 @@
     "bloom": "apply",
     "stem": {
      "en": "A public lending library has a fixed charge for the first three days and an additional charge for each day thereafter. Saritha paid ₹27 for a book kept for 7 days, while Susy paid ₹21 for a book kept for 5 days. Let the fixed charge for 3 days be ₹x and the additional charge per extra day be ₹y.",
-     "hi": "एक सार्वजनिक पुस्तकालय में पहले तीन दिनों के लिए एक निश्चित शुल्क और उसके बाद प्रत्येक दिन के लिए एक अतिरिक्त शुल्क लिया जाता है। सरिता ने 7 दिनों तक पुस्तक रखने के लिए ₹27 दिए, जबकि सूसी ने 5 दिनों तक रखने के लिए ₹21 दिए। माना 3 दिनों का निश्चित शुल्क ₹x और प्रत्येक अतिरिक्त दिन का शुल्क ₹y है।"
+     "hi": "एक सार्वजनिक पुस्तकालय में पहले तीन दिनों के लिए एक निश्चित शुल्क और उसके बाद हर एक दिन के लिए एक अतिरिक्त शुल्क लिया जाता है। सरिता ने 7 दिनों तक पुस्तक रखने के लिए ₹27 दिए, जबकि सूसी ने 5 दिनों तक रखने के लिए ₹21 दिए। माना 3 दिनों का निश्चित शुल्क ₹x और हर एक अतिरिक्त दिन का शुल्क ₹y है।"
     },
     "image": "C10-MAT-CH03-07_combo-counter",
     "parts": [
@@ -6339,7 +6407,7 @@
        },
        {
         "en": "Incorrect. The fixed charge covers 3 of the 7 days; only 4 days are extra.",
-        "hi": "गलत। निश्चित शुल्क 7 में से 3 दिनों को कवर करता है; केवल 4 दिन अतिरिक्त हैं।"
+        "hi": "गलत। निश्चित शुल्क 7 में से 3 दिनों को कवर करता है; सिर्फ़ 4 दिन अतिरिक्त हैं।"
        },
        {
         "en": "Incorrect. x is the lump-sum fee for all first 3 days, not a per-day fee.",
@@ -6357,7 +6425,7 @@
       "bloom": "apply",
       "q": {
        "en": "What is the charge for each extra day (y)?",
-       "hi": "प्रत्येक अतिरिक्त दिन का शुल्क (y) क्या है?"
+       "hi": "हर एक अतिरिक्त दिन का शुल्क (y) क्या है?"
       },
       "options": [
        {
@@ -6464,16 +6532,16 @@
       "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है (3/2 ≠ 2/(-3))।"
      },
      {
-      "en": "Both are true, and Reason provides the exact algebraic criterion for uniqueness.",
-      "hi": "दोनों सही हैं, और कारण अद्वितीयता की सटीक बीजगणितीय कसौटी प्रदान करता है।"
+      "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+      "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
      },
      {
-      "en": "Assertion is true.",
-      "hi": "अभिकथन सही है।"
+      "en": "R is true here, so an option that calls R false cannot be right.",
+      "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "Reason is true.",
-      "hi": "कारण सही है।"
+      "en": "A is true here, so an option that calls A false cannot be right.",
+      "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      }
     ]
    },
@@ -6496,16 +6564,16 @@
       "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन की सही व्याख्या करता है (2/4 = 3/6 = -9/(-18) = 1/2)।"
      },
      {
-      "en": "Both are true, and Reason directly explains why the pair is dependent.",
-      "hi": "दोनों सही हैं, और कारण सीधे स्पष्ट करता है कि युग्म आश्रित क्यों है।"
+      "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+      "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
      },
      {
-      "en": "Assertion is true.",
-      "hi": "अभिकथन सही है।"
+      "en": "R is true here, so an option that calls R false cannot be right.",
+      "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "Reason is true.",
-      "hi": "कारण सही है।"
+      "en": "A is true here, so an option that calls A false cannot be right.",
+      "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      }
     ]
    },
@@ -6528,16 +6596,16 @@
       "hi": "अभिकथन और कारण दोनों सही हैं, और कारण अभिकथन का सही बीजगणितीय प्रमाण है।"
      },
      {
-      "en": "Both are true, and Reason directly proves the divisibility property.",
-      "hi": "दोनों सही हैं, और कारण सीधे विभाज्यता के गुण को सिद्ध करता है।"
+      "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+      "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
      },
      {
-      "en": "Assertion is true.",
-      "hi": "अभिकथन सही है।"
+      "en": "R is true here, so an option that calls R false cannot be right.",
+      "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "Reason is true.",
-      "hi": "कारण सही है।"
+      "en": "A is true here, so an option that calls A false cannot be right.",
+      "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      }
     ]
    },
@@ -6641,7 +6709,7 @@
     "bloom": "remember",
     "q": {
      "en": "If the lines given by 3x + 2ky = 2 and 2x + 5y + 1 = 0 are parallel, what is the value of k?",
-     "hi": "यदि 3x + 2ky = 2 और 2x + 5y + 1 = 0 द्वारा दी गई रेखाएँ समांतर हैं, तो k का मान क्या है?"
+     "hi": "यदि 3x + 2ky = 2 और 2x + 5y + 1 = 0 से दी गई रेखाएँ समांतर हैं, तो k का मान क्या है?"
     },
     "options": [
      {
@@ -6779,7 +6847,7 @@
     "bloom": "understand",
     "q": {
      "en": "Which of the following geometric configurations yields an inconsistent system of linear equations?",
-     "hi": "निम्नलिखित में से कौन सी ज्यामितीय स्थिति रैखिक समीकरणों का एक असंगत निकाय देती है?"
+     "hi": "इनमें से कौन सी ज्यामितीय स्थिति रैखिक समीकरणों का एक असंगत निकाय देती है?"
     },
     "options": [
      {
@@ -6857,7 +6925,7 @@
      },
      {
       "en": "Correct. Adding equations gives 2x = 6 => x = 3, then y = 4 - 3 = 1. So a = 3 and b = 1.",
-      "hi": "सही। समीकरणों को जोड़ने पर 2x = 6 => x = 3, फिर y = 4 - 3 = 1 मिलता है। अतः a = 3 और b = 1।"
+      "hi": "सही। समीकरणों को जोड़ने पर 2x = 6 => x = 3, फिर y = 4 - 3 = 1 मिलता है। इसलिए a = 3 और b = 1।"
      },
      {
       "en": "Incorrect. 1 - 3 = -2 ≠ 2.",
@@ -6871,7 +6939,7 @@
     "bloom": "remember",
     "q": {
      "en": "What is the degree of each variable in a linear equation in two variables?",
-     "hi": "दो चरों वाले रैखिक समीकरण में प्रत्येक चर की घात क्या होती है?"
+     "hi": "दो चरों वाले रैखिक समीकरण में हर एक चर की घात क्या होती है?"
     },
     "options": [
      {
@@ -6907,7 +6975,7 @@
      },
      {
       "en": "Correct. By definition, a linear equation contains variables strictly to the power of 1.",
-      "hi": "सही। परिभाषा के अनुसार, रैखिक समीकरण में चरों की घात केवल 1 होती है।"
+      "hi": "सही। परिभाषा के अनुसार, रैखिक समीकरण में चरों की घात सिर्फ़ 1 होती है।"
      }
     ]
    },
@@ -6918,7 +6986,7 @@
     "marks": 2,
     "q": {
      "en": "Solve the following pair of linear equations by the substitution method: s - t = 3 and s/3 + t/2 = 6.",
-     "hi": "प्रतिस्थापन विधि द्वारा निम्नलिखित रैखिक समीकरण युग्म को हल करो: s - t = 3 और s/3 + t/2 = 6।"
+     "hi": "प्रतिस्थापन विधि से नीचे दिए रैखिक समीकरण युग्म को हल करो: s - t = 3 और s/3 + t/2 = 6।"
     },
     "model": {
      "en": "From s - t = 3, isolate s: s = 3 + t. Multiply the second equation by 6 to clear fractions: 2s + 3t = 36. Substitute s: 2(3 + t) + 3t = 36 => 6 + 5t = 36 => 5t = 30 => t = 6. Back-substitute to find s: s = 3 + 6 = 9. Solution is s = 9, t = 6.",
@@ -6946,7 +7014,7 @@
     },
     "model": {
      "en": "Write in standard form: 2x - 3y - 8 = 0 and 4x - 6y - 9 = 0. Compare ratios: a₁/a₂ = 2/4 = 1/2; b₁/b₂ = -3/(-6) = 1/2; c₁/c₂ = -8/(-9) = 8/9. Since a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (1/2 = 1/2 ≠ 8/9), the lines are parallel with no solution. Therefore, the pair is inconsistent.",
-     "hi": "मानक रूप में लिखो: 2x - 3y - 8 = 0 और 4x - 6y - 9 = 0। अनुपातों की तुलना करो: a₁/a₂ = 2/4 = 1/2; b₁/b₂ = -3/(-6) = 1/2; c₁/c₂ = -8/(-9) = 8/9। चूँकि a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (1/2 = 1/2 ≠ 8/9) है, इसलिए रेखाएँ बिना किसी हल के समांतर हैं। अतः यह युग्म असंगत है।"
+     "hi": "मानक रूप में लिखो: 2x - 3y - 8 = 0 और 4x - 6y - 9 = 0। अनुपातों की तुलना करो: a₁/a₂ = 2/4 = 1/2; b₁/b₂ = -3/(-6) = 1/2; c₁/c₂ = -8/(-9) = 8/9। चूँकि a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (1/2 = 1/2 ≠ 8/9) है, इसलिए रेखाएँ बिना किसी हल के समांतर हैं। इसलिए यह युग्म असंगत है।"
     },
     "rubric": [
      {
@@ -6990,7 +7058,7 @@
     "marks": 2,
     "q": {
      "en": "Find the coordinates of the vertices and the area of the triangle formed by the line x + y = 4 with the coordinate axes.",
-     "hi": "रेखा x + y = 4 द्वारा निर्देशांक अक्षों के साथ बने त्रिभुज के शीर्षों के निर्देशांक और उसका क्षेत्रफल ज्ञात करो।"
+     "hi": "रेखा x + y = 4 से निर्देशांक अक्षों के साथ बने त्रिभुज के शीर्षों के निर्देशांक और उसका क्षेत्रफल ज्ञात करो।"
     },
     "model": {
      "en": "The axes are x = 0 (y-axis) and y = 0 (x-axis), which intersect at origin (0, 0). Line x + y = 4 meets x-axis (y = 0) at (4, 0) and y-axis (x = 0) at (0, 4). The vertices are (0, 0), (4, 0), and (0, 4). The triangle is right-angled with base = 4 units and height = 4 units. Area = ½ × base × height = ½ × 4 × 4 = 8 square units.",
@@ -7014,7 +7082,7 @@
     "marks": 5,
     "q": {
      "en": "Draw the graphs of the equations x - y + 1 = 0 and 3x + 2y - 12 = 0.\n(i) Find the coordinates of the intersection point of the two lines algebraically.\n(ii) Find the x-intercepts of both lines.\n(iii) State the coordinates of the vertices of the triangle formed by these lines and the x-axis.\n(iv) Calculate the base and perpendicular height of this triangle.\n(v) Compute the area of the shaded triangular region.",
-     "hi": "समीकरणों x - y + 1 = 0 और 3x + 2y - 12 = 0 के आलेख खींचो।\n(i) दोनों रेखाओं के प्रतिच्छेद बिंदु के निर्देशांक बीजगणितीय रूप से ज्ञात करो।\n(ii) दोनों रेखाओं के x-अंतःखंड ज्ञात करो।\n(iii) इन रेखाओं और x-अक्ष द्वारा बने त्रिभुज के शीर्षों के निर्देशांक लिखो।\n(iv) इस त्रिभुज के आधार और लंबवत ऊँचाई की गणना करो।\n(v) छायांकित त्रिभुजाकार क्षेत्र का क्षेत्रफल निकालो।"
+     "hi": "समीकरणों x - y + 1 = 0 और 3x + 2y - 12 = 0 के आलेख खींचो।\n(i) दोनों रेखाओं के प्रतिच्छेद बिंदु के निर्देशांक बीजगणितीय रूप से ज्ञात करो।\n(ii) दोनों रेखाओं के x-अंतःखंड ज्ञात करो।\n(iii) इन रेखाओं और x-अक्ष से बने त्रिभुज के शीर्षों के निर्देशांक लिखो।\n(iv) इस त्रिभुज के आधार और लंबवत ऊँचाई की गणना करो।\n(v) छायांकित त्रिभुजाकार क्षेत्र का क्षेत्रफल निकालो।"
     },
     "model": {
      "en": "(i) From x - y + 1 = 0, y = x + 1. Substitute into 3x + 2(x + 1) - 12 = 0 => 5x - 10 = 0 => x = 2, then y = 3. Intersection point is C(2, 3).\n(ii) For x - y + 1 = 0, set y = 0 => x = -1, intercept is A(-1, 0). For 3x + 2y - 12 = 0, set y = 0 => 3x = 12 => x = 4, intercept is B(4, 0).\n(iii) The vertices of the triangle formed with the x-axis are A(-1, 0), B(4, 0), and C(2, 3).\n(iv) Base length AB along x-axis = 4 - (-1) = 5 units. Perpendicular height = y-coordinate of C = 3 units.\n(v) Area of shaded region = ½ × base × height = ½ × 5 × 3 = 7.5 square units.",
@@ -7027,7 +7095,7 @@
      },
      {
       "en": "1 mark: Finding x-intercepts A(-1, 0) and B(4, 0) by setting y = 0 in each equation.",
-      "hi": "1 अंक: प्रत्येक समीकरण में y = 0 रखकर x-अंतःखंड A(-1, 0) और B(4, 0) ज्ञात करना।"
+      "hi": "1 अंक: हर एक समीकरण में y = 0 रखकर x-अंतःखंड A(-1, 0) और B(4, 0) ज्ञात करना।"
      },
      {
       "en": "1 mark: Explicitly stating the three vertices A(-1, 0), B(4, 0), and C(2, 3).",

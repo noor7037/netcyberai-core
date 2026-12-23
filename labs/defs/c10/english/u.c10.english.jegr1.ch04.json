@@ -1,0 +1,751 @@
+{
+  "chapter_key": "u.c10.english.jegr1.ch04",
+  "class": 10,
+  "subject_id": "english",
+  "title": "Subject-verb concord",
+  "source": "CBSE English Language and Literature (184), Classes X, 2026-27, page 2: Grammar 10 marks with these five items; page 3: gap filling, editing and transformation, twelve questions, ten to be attempted",
+  "topics": [
+    {
+      "n": "4.1",
+      "title": "Find the subject, then match the verb",
+      "labs": [
+        "c10-english-jegr1-ch04-subject"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.2",
+      "title": "and, with, or, nor: two subjects in one sentence",
+      "labs": [
+        "c10-english-jegr1-ch04-join"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.3",
+      "title": "Subjects that look plural but are not",
+      "labs": [
+        "c10-english-jegr1-ch04-tricky"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4.4",
+      "title": "The board's concord task",
+      "labs": [
+        "c10-english-jegr1-ch04-edit"
+      ],
+      "why_no_lab": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "c10-english-jegr1-ch04-subject",
+      "topic": "4.1",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the verb to fit the real subject",
+        "hi": "असली कर्ता के हिसाब से क्रिया ठीक करो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "s1",
+            "sentence": "The box of pens are on the table.",
+            "answer": "The box of pens is on the table.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "The subject is 'box', not 'pens'.",
+              "hi": "कर्ता 'box' है, 'pens' नहीं।"
+            }
+          },
+          {
+            "id": "s2",
+            "sentence": "The students in the front row is attentive.",
+            "answer": "The students in the front row are attentive.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "The subject is 'students'.",
+              "hi": "कर्ता 'students' है।"
+            }
+          },
+          {
+            "id": "s3",
+            "sentence": "The cost of these shirts have gone up.",
+            "answer": "The cost of these shirts has gone up.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "The subject is 'cost'.",
+              "hi": "कर्ता 'cost' है।"
+            }
+          },
+          {
+            "id": "s4",
+            "sentence": "The basket of mangoes were heavy.",
+            "answer": "The basket of mangoes was heavy.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "The subject is 'basket'.",
+              "hi": "कर्ता 'basket' है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which sentence is correct?",
+            "hi": "कौन-सा वाक्य सही है?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "The box of pens is here.",
+              "hi": "The box of pens is here: पेन का डिब्बा यहाँ है।"
+            },
+            {
+              "id": "b",
+              "en": "The box of pens are here.",
+              "hi": "The box of pens are here: पेन का डिब्बा यहाँ हैं।"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Find the subject aloud before you type.",
+            "hi": "पहला वाक्य ठीक करो। टाइप करने से पहले ज़ोर से कर्ता ढूँढो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest.",
+            "hi": "Next दबाओ और बाकी ठीक करो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The verb agrees with the subject. Words between the subject and the verb, such as 'of pens', do not change it.",
+            "hi": "क्रिया कर्ता से मेल खाती है। कर्ता और क्रिया के बीच के शब्द, जैसे 'of pens', उसे नहीं बदलते।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which sentence is correct?",
+                "hi": "कौन-सा वाक्य सही है?"
+              },
+              "options": [
+                {
+                  "en": "The bag of apples are on the chair.",
+                  "hi": "The bag of apples are on the chair: सेब का थैला कुर्सी पर हैं।"
+                },
+                {
+                  "en": "The bag of apples is on the chair.",
+                  "hi": "The bag of apples is on the chair: सेब का थैला कुर्सी पर है।"
+                },
+                {
+                  "en": "The apples of the bag is on the chair.",
+                  "hi": "The apples of the bag is on the chair: थैले के सेब कुर्सी पर है।"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "The subject is 'bag', so the verb is 'is'.",
+                "hi": "कर्ता 'bag' है, इसलिए क्रिया 'is'।"
+              },
+              "wrong": [
+                {
+                  "en": "'Are' follows 'apples', not the subject.",
+                  "hi": "'Are' 'apples' पर चलता है, कर्ता पर नहीं।"
+                },
+                "",
+                {
+                  "en": "That reverses the phrase.",
+                  "hi": "वह वाक्यांश उलट देता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write three sentences of your own with 'of' phrases, and mark the real subject in each.",
+            "hi": "अपने तीन वाक्य 'of' वाक्यांश के साथ लिखो, और हर एक में असली कर्ता पर निशान लगाओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch04-join",
+      "topic": "4.2",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the verb when two subjects meet",
+        "hi": "दो कर्ता मिलें तो क्रिया ठीक करो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "j1",
+            "sentence": "The teacher with the students are in the lab.",
+            "answer": "The teacher with the students is in the lab.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'With' does not add a subject.",
+              "hi": "'With' कर्ता नहीं जोड़ता।"
+            }
+          },
+          {
+            "id": "j2",
+            "sentence": "Ram and Shyam is friends.",
+            "answer": "Ram and Shyam are friends.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'And' makes a plural subject.",
+              "hi": "'And' बहुवचन कर्ता बनाता है।"
+            }
+          },
+          {
+            "id": "j3",
+            "sentence": "Neither the workers nor the manager are available.",
+            "answer": "Neither the workers nor the manager is available.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "The nearer subject is 'manager'.",
+              "hi": "पास वाला कर्ता 'manager' है।"
+            }
+          },
+          {
+            "id": "j4",
+            "sentence": "The captain, along with the players, are arriving today.",
+            "answer": "The captain, along with the players, is arriving today.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'Along with' does not add a subject.",
+              "hi": "'Along with' कर्ता नहीं जोड़ता।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which sentence is correct?",
+            "hi": "कौन-सा वाक्य सही है?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "The teacher with the students is here.",
+              "hi": "The teacher with the students is here: शिक्षक विद्यार्थियों के साथ यहाँ है।"
+            },
+            {
+              "id": "b",
+              "en": "The teacher with the students are here.",
+              "hi": "The teacher with the students are here: शिक्षक विद्यार्थियों के साथ यहाँ हैं।"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Find the subject aloud before you type.",
+            "hi": "पहला वाक्य ठीक करो। टाइप करने से पहले ज़ोर से कर्ता ढूँढो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest.",
+            "hi": "Next दबाओ और बाकी ठीक करो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "'And' adds a subject, so the verb is plural. 'With', 'along with' and 'as well as' add a phrase, so the first subject still decides. 'Or' and 'nor' follow the nearer subject.",
+            "hi": "'And' कर्ता जोड़ता है, इसलिए क्रिया बहुवचन। 'With', 'along with' और 'as well as' वाक्यांश जोड़ते हैं, इसलिए पहला कर्ता ही तय करता है। 'Or' और 'nor' पास वाले कर्ता पर चलते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which sentence is correct?",
+                "hi": "कौन-सा वाक्य सही है?"
+              },
+              "options": [
+                {
+                  "en": "Either the monitor or the boys is speaking.",
+                  "hi": "Either the monitor or the boys is speaking: मॉनिटर या लड़के बोल रहे हैं।"
+                },
+                {
+                  "en": "Either the monitor or the boys are speaking.",
+                  "hi": "Either the monitor or the boys are speaking: मॉनिटर या लड़के बोल रहे हैं।"
+                },
+                {
+                  "en": "Either the monitor and the boys are speaking.",
+                  "hi": "Either the monitor and the boys are speaking: मॉनिटर और लड़के बोल रहे हैं।"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "The nearer subject is 'boys', so the verb is 'are'.",
+                "hi": "पास वाला कर्ता 'boys' है, इसलिए क्रिया 'are'।"
+              },
+              "wrong": [
+                {
+                  "en": "'Is' follows the farther subject.",
+                  "hi": "'Is' दूर वाले कर्ता पर चलता है।"
+                },
+                "",
+                {
+                  "en": "'Either ... and' is not the pattern.",
+                  "hi": "'Either ... and' ढाँचा नहीं है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write two sentences with 'or' where the nearer subject changes the verb, and swap the subjects in the second.",
+            "hi": "'Or' के साथ दो वाक्य लिखो जहाँ पास वाला कर्ता क्रिया बदल दे, और दूसरे में कर्ताओं की जगह बदल दो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch04-tricky",
+      "topic": "4.3",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the tricky subject",
+        "hi": "मुश्किल कर्ता ठीक करो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "t1",
+            "sentence": "Each of the rooms have a fan.",
+            "answer": "Each of the rooms has a fan.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'Each' takes one room at a time.",
+              "hi": "'Each' एक बार में एक कमरा लेता है।"
+            }
+          },
+          {
+            "id": "t2",
+            "sentence": "The news about the floods are bad.",
+            "answer": "The news about the floods is bad.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'News' is singular.",
+              "hi": "'News' एकवचन है।"
+            }
+          },
+          {
+            "id": "t3",
+            "sentence": "A number of parents is waiting outside.",
+            "answer": "A number of parents are waiting outside.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'A number of' means many.",
+              "hi": "'A number of' का मतलब कई।"
+            }
+          },
+          {
+            "id": "t4",
+            "sentence": "The number of visitors are small.",
+            "answer": "The number of visitors is small.",
+            "task": {
+              "en": "Fix the verb.",
+              "hi": "क्रिया ठीक करो।"
+            },
+            "rule": {
+              "en": "'The number of' is one count.",
+              "hi": "'The number of' एक संख्या है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which sentence is correct?",
+            "hi": "कौन-सा वाक्य सही है?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "Everyone is ready.",
+              "hi": "Everyone is ready: सब तैयार हैं।"
+            },
+            {
+              "id": "b",
+              "en": "Everyone are ready.",
+              "hi": "Everyone are ready: सब तैयार हैं।"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Find the subject aloud before you type.",
+            "hi": "पहला वाक्य ठीक करो। टाइप करने से पहले ज़ोर से कर्ता ढूँढो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest.",
+            "hi": "Next दबाओ और बाकी ठीक करो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Each, every, everyone, news, mathematics and the number of take a singular verb. A number of takes a plural. A group acting as one unit takes a singular verb.",
+            "hi": "Each, every, everyone, news, mathematics और the number of एकवचन क्रिया लेते हैं। A number of बहुवचन लेता है। एक इकाई की तरह काम करने वाला समूह एकवचन क्रिया लेता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which sentence is correct?",
+                "hi": "कौन-सा वाक्य सही है?"
+              },
+              "options": [
+                {
+                  "en": "A number of forms is missing.",
+                  "hi": "A number of forms is missing: कई फ़ॉर्म ग़ायब हैं।"
+                },
+                {
+                  "en": "A number of forms are missing.",
+                  "hi": "A number of forms are missing: कई फ़ॉर्म ग़ायब हैं।"
+                },
+                {
+                  "en": "The number of forms are missing.",
+                  "hi": "The number of forms are missing: फ़ॉर्मों की संख्या ग़ायब है।"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "'A number of' means many, so the verb is plural.",
+                "hi": "'A number of' का मतलब कई, इसलिए क्रिया बहुवचन।"
+              },
+              "wrong": [
+                {
+                  "en": "'A number of' is plural, not singular.",
+                  "hi": "'A number of' बहुवचन है, एकवचन नहीं।"
+                },
+                "",
+                {
+                  "en": "'The number of' would take 'is'.",
+                  "hi": "'The number of' के साथ 'is' आता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write four sentences with each, the news, a number of and the number of about your own class.",
+            "hi": "अपनी कक्षा के बारे में each, the news, a number of और the number of के साथ चार वाक्य लिखो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch04-edit",
+      "topic": "4.4",
+      "template": "grammar",
+      "title": {
+        "en": "Correct the concord fault the board's way",
+        "hi": "बोर्ड के तरीक़े से concord की ग़लती सुधारो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "e1",
+            "sentence": "Each of the participants have been given a set.",
+            "answer": "Each of the participants has been given a set.",
+            "task": {
+              "en": "Correct the verb only.",
+              "hi": "सिर्फ़ क्रिया सुधारो।"
+            },
+            "rule": {
+              "en": "'Each' is the subject.",
+              "hi": "'Each' कर्ता है।"
+            }
+          },
+          {
+            "id": "e2",
+            "sentence": "Neither the developers nor the manager were aware.",
+            "answer": "Neither the developers nor the manager was aware.",
+            "task": {
+              "en": "Correct the verb only.",
+              "hi": "सिर्फ़ क्रिया सुधारो।"
+            },
+            "rule": {
+              "en": "The nearer subject is 'manager'.",
+              "hi": "पास वाला कर्ता 'manager' है।"
+            }
+          },
+          {
+            "id": "e3",
+            "sentence": "The quality of the mangoes were poor.",
+            "answer": "The quality of the mangoes was poor.",
+            "task": {
+              "en": "Correct the verb only.",
+              "hi": "सिर्फ़ क्रिया सुधारो।"
+            },
+            "rule": {
+              "en": "The subject is 'quality'.",
+              "hi": "कर्ता 'quality' है।"
+            }
+          },
+          {
+            "id": "e4",
+            "sentence": "The teacher as well as the students are present.",
+            "answer": "The teacher as well as the students is present.",
+            "task": {
+              "en": "Correct the verb only.",
+              "hi": "सिर्फ़ क्रिया सुधारो।"
+            },
+            "rule": {
+              "en": "'As well as' does not add a subject.",
+              "hi": "'As well as' कर्ता नहीं जोड़ता।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "In the board's concord task, what do you write?",
+            "hi": "बोर्ड के concord सवाल में क्या लिखते हैं?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "only the word that changes",
+              "hi": "only the changed word: सिर्फ़ बदलने वाला शब्द"
+            },
+            {
+              "id": "b",
+              "en": "the whole sentence written out again",
+              "hi": "the whole sentence again: पूरा वाक्य दोबारा"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Find the subject aloud before you type.",
+            "hi": "पहला वाक्य ठीक करो। टाइप करने से पहले ज़ोर से कर्ता ढूँढो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest.",
+            "hi": "Next दबाओ और बाकी ठीक करो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Find the subject, ignore the words between it and the verb, and write only the changed word. One mark, one word.",
+            "hi": "कर्ता ढूँढो, उसके और क्रिया के बीच के शब्द छोड़ो, और सिर्फ़ बदलने वाला शब्द लिखो। एक अंक, एक शब्द।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "What is the correction for \"One of my friends are a doctor\"?",
+                "hi": "\"One of my friends are a doctor\" का सुधार क्या है?"
+              },
+              "options": [
+                {
+                  "en": "are → were",
+                  "hi": "are → were: ग़लत → सही"
+                },
+                {
+                  "en": "are → is",
+                  "hi": "are → is: ग़लत → सही"
+                },
+                {
+                  "en": "friends → friend",
+                  "hi": "friends → friend: ग़लत → सही"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "The subject is 'one', so the verb is 'is'.",
+                "hi": "कर्ता 'one' है, इसलिए क्रिया 'is'।"
+              },
+              "wrong": [
+                {
+                  "en": "'Were' is still plural.",
+                  "hi": "'Were' फिर भी बहुवचन है।"
+                },
+                "",
+                {
+                  "en": "The phrase after 'of' stays plural.",
+                  "hi": "'Of' के बाद वाक्यांश बहुवचन रहता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Take any five lines from your own writing and check each one for agreement, marking the subject first.",
+            "hi": "अपने लिखे से कोई पाँच पंक्तियाँ लो और हर एक में agreement जाँचो, पहले कर्ता पर निशान लगाओ।"
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "n": 1,
+      "kind": "OBJ",
+      "topic": "4.1",
+      "use": "A box of pens and a list of names",
+      "shows": "A shallow box holding six pens, with a printed list of names beside it on a table",
+      "view": "Flat, from above",
+      "right": "The box clearly one object; the pens countable inside it",
+      "avoid": "Readable names on the list, brand marks"
+    },
+    {
+      "n": 2,
+      "kind": "SCN",
+      "topic": "4.2",
+      "use": "Two subjects and one verb",
+      "shows": "Two pupils walking in together, and behind them a teacher walking with a group of pupils",
+      "view": "School corridor, eye level",
+      "right": "The pair clearly together; the teacher clearly ahead of the group",
+      "avoid": "Visible faces, school names"
+    },
+    {
+      "n": 3,
+      "kind": "OBJ",
+      "topic": "4.3",
+      "use": "Each room, one fan",
+      "shows": "A row of four identical ceiling fans, one above each door of a corridor",
+      "view": "From below, corridor receding",
+      "right": "Four fans, one per door, evenly spaced",
+      "avoid": "Brand plates, people"
+    },
+    {
+      "n": 4,
+      "kind": "SCN",
+      "topic": "4.4",
+      "use": "A corrected line on a ruled sheet",
+      "shows": "A ruled answer sheet with one printed line and a single word written in the margin",
+      "view": "Close, slightly from above",
+      "right": "One margin word clearly written; the printed line short",
+      "avoid": "Readable full sentences, a pupil's name"
+    },
+    {
+      "n": 5,
+      "kind": "SEQ",
+      "topic": "4.3",
+      "use": "A number of books, the number of books",
+      "shows": "A library trolley piled with books, and beside it a small board showing a single number",
+      "view": "Library aisle, waist height",
+      "right": "Many books on the trolley; one number on the board",
+      "avoid": "Readable titles, faces"
+    }
+  ]
+}

@@ -7,35 +7,75 @@
  "topics": [
   {
    "n": "12.1",
-   "title": "Errors in the verb and its doer",
+   "title": "कर्तृक्रिययोः अशुद्धयः: the verb must follow its doer",
    "labs": [
     "c10-sanskrit-jsab1-ch12-person"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab112 p89, p90"
   },
   {
    "n": "12.2",
-   "title": "Errors in gender",
+   "title": "विशेषणविशेष्ययोः अशुद्धयः: the adjective must follow its noun",
    "labs": [
-    "c10-sanskrit-jsab1-ch12-gender"
+    "c10-sanskrit-jsab1-ch12-adjective"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab112 p90"
   },
   {
    "n": "12.3",
-   "title": "Errors in number",
+   "title": "लिङ्गसम्बन्धि अशुद्धयः: a word in the wrong gender",
    "labs": [
-    "c10-sanskrit-jsab1-ch12-number"
+    "c10-sanskrit-jsab1-ch12-gender"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab112 p90, p91"
   },
   {
    "n": "12.4",
-   "title": "Errors in case and other errors",
+   "title": "वाच्यसम्बन्धि अशुद्धयः: errors in the passive",
+   "labs": [
+    "c10-sanskrit-jsab1-ch12-voice"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab112 p91"
+  },
+  {
+   "n": "12.5",
+   "title": "उपपदसम्बन्धि अशुद्धयः: the case an उपपद demands",
+   "labs": [
+    "c10-sanskrit-jsab1-ch12-upapada"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab112 p91"
+  },
+  {
+   "n": "12.6",
+   "title": "वचनसम्बन्धि अशुद्धयः: the number must match",
+   "labs": [
+    "c10-sanskrit-jsab1-ch12-number"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab112 p92"
+  },
+  {
+   "n": "12.7",
+   "title": "सङ्ख्यासम्बन्धि अशुद्धयः: the numeral must match",
+   "labs": [
+    "c10-sanskrit-jsab1-ch12-numeral"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab112 p92"
+  },
+  {
+   "n": "12.8",
+   "title": "अन्याः अशुद्धयः: tense and the honorific",
    "labs": [
     "c10-sanskrit-jsab1-ch12-other"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab112 p92"
   }
  ],
  "labs": [
@@ -251,12 +291,103 @@
    ]
   },
   {
-   "id": "c10-sanskrit-jsab1-ch12-gender",
+   "id": "c10-sanskrit-jsab1-ch12-adjective",
    "topic": "12.2",
+   "template": "match",
+   "title": {
+    "en": "The adjective follows its noun",
+    "hi": "विशेषण संज्ञा के अनुसार"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "चतुरः बाला:",
+       "hi": "चतुरः बाला:"
+      },
+      "right": {
+       "en": "चतुरा: बाला:",
+       "hi": "चतुरा: बाला:"
+      },
+      "why": {
+       "en": "बाला: is feminine plural, so the adjective takes -आ: forms.",
+       "hi": "बाला: स्त्रीलिंग बहुवचन है, इसलिए विशेषण -आ: रूप लेता है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "एक: कन्या",
+       "hi": "एक: कन्या"
+      },
+      "right": {
+       "en": "एका कन्या",
+       "hi": "एका कन्या"
+      },
+      "why": {
+       "en": "कन्या is feminine, so 'one' is एका.",
+       "hi": "कन्या स्त्रीलिंग है, इसलिए 'एक' एका है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "नील: गगनं",
+       "hi": "नील: गगनं"
+      },
+      "right": {
+       "en": "नीलं गगनं",
+       "hi": "नीलं गगनं"
+      },
+      "why": {
+       "en": "गगनम् is neuter, so the adjective is नीलं.",
+       "hi": "गगनम् नपुंसक है, इसलिए विशेषण नीलं।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "तत् फलानि",
+       "hi": "तत् फलानि"
+      },
+      "right": {
+       "en": "तानि फलानि",
+       "hi": "तानि फलानि"
+      },
+      "why": {
+       "en": "फलानि is neuter plural, so तत् becomes तानि.",
+       "hi": "फलानि नपुंसक बहुवचन है, इसलिए तत् तानि बनता है।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "सुन्दराणि चित्रं",
+       "hi": "सुन्दराणि चित्रं"
+      },
+      "right": {
+       "en": "सुन्दरं चित्रं",
+       "hi": "सुन्दरं चित्रं"
+      },
+      "why": {
+       "en": "चित्रम् is neuter singular, so the adjective is सुन्दरं.",
+       "hi": "चित्रम् नपुंसक एकवचन है, इसलिए विशेषण सुन्दरं।"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch12-gender",
+   "topic": "12.3",
    "template": "grammar",
    "title": {
-    "en": "Wrong gender",
-    "hi": "गलत लिंग"
+    "en": "A word in the wrong gender",
+    "hi": "ग़लत लिंग का पद"
    },
    "minutes": 6,
    "level": "core",
@@ -464,8 +595,190 @@
    ]
   },
   {
+   "id": "c10-sanskrit-jsab1-ch12-voice",
+   "topic": "12.4",
+   "template": "match",
+   "title": {
+    "en": "The passive sentence must stay passive",
+    "hi": "कर्मवाच्य वाक्य कर्मवाच्य ही रहे"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "स: पाठ: पठ्यते",
+       "hi": "स: पाठ: पठ्यते"
+      },
+      "right": {
+       "en": "तेन पाठ: पठ्यते",
+       "hi": "तेन पाठ: पठ्यते"
+      },
+      "why": {
+       "en": "The doer of a passive sentence takes तृतीया.",
+       "hi": "कर्मवाच्य वाक्य का कर्ता तृतीया लेता है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "तेन फलानि खाद्यते",
+       "hi": "तेन फलानि खाद्यते"
+      },
+      "right": {
+       "en": "तेन फलानि खाद्यन्ते",
+       "hi": "तेन फलानि खाद्यन्ते"
+      },
+      "why": {
+       "en": "The verb follows the plural कर्म फलानि.",
+       "hi": "क्रिया बहुवचन कर्म फलानि के अनुसार चलती है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "त्वया ग्रन्थान् पठ्यते",
+       "hi": "त्वया ग्रन्थान् पठ्यते"
+      },
+      "right": {
+       "en": "त्वया ग्रन्था: पठ्यन्ते",
+       "hi": "त्वया ग्रन्था: पठ्यन्ते"
+      },
+      "why": {
+       "en": "In कर्मवाच्य the कर्म takes प्रथमा.",
+       "hi": "कर्मवाच्य में कर्म प्रथमा लेता है।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "तया कार्यं क्रियन्ते",
+       "hi": "तया कार्यं क्रियन्ते"
+      },
+      "right": {
+       "en": "तया कार्यं क्रियते",
+       "hi": "तया कार्यं क्रियते"
+      },
+      "why": {
+       "en": "कार्यम् is singular, so the verb is क्रियते.",
+       "hi": "कार्यम् एकवचन है, इसलिए क्रिया क्रियते।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "अमितेन प्रात: उत्तिष्ठति",
+       "hi": "अमितेन प्रात: उत्तिष्ठति"
+      },
+      "right": {
+       "en": "अमितेन प्रात: उत्तिष्ठ्यते",
+       "hi": "अमितेन प्रात: उत्तिष्ठ्यते"
+      },
+      "why": {
+       "en": "The verb was left active and must be turned passive.",
+       "hi": "क्रिया कर्तरि छूटी थी और कर्मवाच्य में बदलनी है।"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch12-upapada",
+   "topic": "12.5",
+   "template": "match",
+   "title": {
+    "en": "The case the उपपद demands",
+    "hi": "उपपद की माँगी विभक्ति"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "रामस्य सह",
+       "hi": "रामस्य सह"
+      },
+      "right": {
+       "en": "रामेण सह",
+       "hi": "रामेण सह"
+      },
+      "why": {
+       "en": "सह takes तृतीया.",
+       "hi": "सह तृतीया लेता है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "ग्रामस्य प्रति",
+       "hi": "ग्रामस्य प्रति"
+      },
+      "right": {
+       "en": "ग्रामं प्रति",
+       "hi": "ग्रामं प्रति"
+      },
+      "why": {
+       "en": "प्रति takes द्वितीया.",
+       "hi": "प्रति द्वितीया लेता है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "मात्रे सदृशी",
+       "hi": "मात्रे सदृशी"
+      },
+      "right": {
+       "en": "मात्रा सदृशी",
+       "hi": "मात्रा सदृशी"
+      },
+      "why": {
+       "en": "सदृश takes तृतीया.",
+       "hi": "सदृश तृतीया लेता है।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "पुत्रे क्रुध्यति",
+       "hi": "पुत्रे क्रुध्यति"
+      },
+      "right": {
+       "en": "पुत्राय क्रुध्यति",
+       "hi": "पुत्राय क्रुध्यति"
+      },
+      "why": {
+       "en": "क्रुध्यति takes चतुर्थी.",
+       "hi": "क्रुध्यति चतुर्थी लेता है।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "अश्वेन पतति",
+       "hi": "अश्वेन पतति"
+      },
+      "right": {
+       "en": "अश्वात् पतति",
+       "hi": "अश्वात् पतति"
+      },
+      "why": {
+       "en": "पतति takes पञ्चमी for what one falls from.",
+       "hi": "पतति जिससे गिरा जाए उसके लिए पञ्चमी लेता है।"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "c10-sanskrit-jsab1-ch12-number",
-   "topic": "12.3",
+   "topic": "12.6",
    "template": "grammar",
    "title": {
     "en": "Wrong number",
@@ -675,12 +988,103 @@
    ]
   },
   {
+   "id": "c10-sanskrit-jsab1-ch12-numeral",
+   "topic": "12.7",
+   "template": "match",
+   "title": {
+    "en": "The numeral must match",
+    "hi": "संख्यावाचक मिलना चाहिए"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "p1",
+      "left": {
+       "en": "त्रय: बालिका:",
+       "hi": "त्रय: बालिका:"
+      },
+      "right": {
+       "en": "तिस्र: बालिका:",
+       "hi": "तिस्र: बालिका:"
+      },
+      "why": {
+       "en": "Three is feminine तिस्र:.",
+       "hi": "तीन स्त्रीलिंग में तिस्र: है।"
+      }
+     },
+     {
+      "id": "p2",
+      "left": {
+       "en": "चत्वार: कन्या:",
+       "hi": "चत्वार: कन्या:"
+      },
+      "right": {
+       "en": "चतस्र: कन्या:",
+       "hi": "चतस्र: कन्या:"
+      },
+      "why": {
+       "en": "Four is feminine चतस्र:.",
+       "hi": "चार स्त्रीलिंग में चतस्र: है।"
+      }
+     },
+     {
+      "id": "p3",
+      "left": {
+       "en": "द्वे बालकौ",
+       "hi": "द्वे बालकौ"
+      },
+      "right": {
+       "en": "द्वौ बालकौ",
+       "hi": "द्वौ बालकौ"
+      },
+      "why": {
+       "en": "Two is masculine द्वौ.",
+       "hi": "दो पुल्लिंग में द्वौ है।"
+      }
+     },
+     {
+      "id": "p4",
+      "left": {
+       "en": "त्रय: पुस्तकानि",
+       "hi": "त्रय: पुस्तकानि"
+      },
+      "right": {
+       "en": "त्रीणि पुस्तकानि",
+       "hi": "त्रीणि पुस्तकानि"
+      },
+      "why": {
+       "en": "Three is neuter त्रीणि.",
+       "hi": "तीन नपुंसक में त्रीणि है।"
+      }
+     },
+     {
+      "id": "p5",
+      "left": {
+       "en": "पञ्चा: बालका:",
+       "hi": "पञ्चा: बालका:"
+      },
+      "right": {
+       "en": "पञ्च बालका:",
+       "hi": "पञ्च बालका:"
+      },
+      "why": {
+       "en": "From five upward the numeral does not change.",
+       "hi": "पाँच से ऊपर संख्यावाचक नहीं बदलता।"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "c10-sanskrit-jsab1-ch12-other",
-   "topic": "12.4",
+   "topic": "12.8",
    "template": "grammar",
    "title": {
-    "en": "Wrong case and other errors",
-    "hi": "गलत विभक्ति और अन्य गलतियाँ"
+    "en": "Tense and the honorific",
+    "hi": "काल और आदरवाचक"
    },
    "minutes": 6,
    "level": "core",
