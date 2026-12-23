@@ -4041,13 +4041,13 @@
     "id": "test-q10",
     "bloom": "analyse",
     "q": {
-     "en": "A child says 310 - 179 = 241 because 3 - 1 = 2, 1 - 7 = 4 and 0 - 9 = 1. What went wrong?",
-     "hi": "एक बच्चा कहता है 310 - 179 = 241 क्योंकि 3 - 1 = 2, 1 - 7 = 4 और 0 - 9 = 1। ग़लती कहाँ हुई?"
+     "en": "A child works out 310 − 179 and gets 241. What went wrong?",
+     "hi": "एक बच्चा 310 − 179 हल करता है और 241 पाता है। ग़लती कहाँ हुई?"
     },
     "options": [
      {
-      "en": "The digits were swapped instead of borrowing, so every column is wrong",
-      "hi": "अंक बदले गए, borrow नहीं हुआ, इसलिए हर column ग़लत है"
+      "en": "They borrowed, but did not take 1 away from the place that lent it",
+      "hi": "borrow किया, पर जिस जगह ने 1 दिया उसमें से 1 कम नहीं किया"
      },
      {
       "en": "Nothing, the answer is right",
@@ -4065,20 +4065,20 @@
     "answer": 0,
     "why": [
      {
-      "en": "Subtracting the smaller digit from the bigger one in each place answers a different question.",
-      "hi": "हर जगह छोटे को बड़े में से घटाना दूसरा सवाल हल करता है।"
+      "en": "310 − 179 = 131. The ones are right (10 − 9 = 1), but the tens and the hundreds each lent 1 and were not made 1 smaller.",
+      "hi": "310 − 179 = 131। ones सही हैं (10 − 9 = 1), पर tens और hundreds दोनों ने 1 दिया और उन्हें 1 कम नहीं किया गया।"
      },
      {
       "en": "310 - 179 = 131, so 241 is wrong.",
       "hi": "310 - 179 = 131, इसलिए 241 ग़लत है।"
      },
      {
-      "en": "The tens and hundreds are wrong as well.",
-      "hi": "tens और hundreds भी ग़लत हैं।"
+      "en": "The ones column is right. The tens and hundreds are wrong.",
+      "hi": "ones column सही है। tens और hundreds ग़लत हैं।"
      },
      {
-      "en": "The hundreds become 2 after borrowing.",
-      "hi": "borrow के बाद hundreds 2 होते हैं।"
+      "en": "The hundreds should be 1: 3 lends 1, and 2 − 1 = 1.",
+      "hi": "hundreds 1 होना चाहिए: 3 ने 1 दिया, और 2 − 1 = 1।"
      }
     ]
    }

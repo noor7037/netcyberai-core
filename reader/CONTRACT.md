@@ -129,6 +129,10 @@ digits after an element or `)` become subscripts, a leading number is a coeffici
 - 6–9 topics per chapter, each one idea a Class 10 child can finish in one sitting (10–15 minutes).
 - `check.items`: **8** auto-marked items (types `mcq`, `ar`, `case`); the reader draws 5 and 4 of 5 opens the next
   topic; a retry draws a fresh set and never shames.
+- The reader shows each item's choices in an order of its own (the item's id with the attempt), so the file's order is
+  never what the child sees and the right answer's place gives nothing away. `answer` and `why` stay in the file's
+  order. A choice that points at the others ("all of the above", "A and C", "इनमें से कोई नहीं"), the fixed
+  assertion–reason choices and a two-choice item keep the file's order: write those in the order they should be read.
 
 ### Topic flow (Rosenshine + CLT + 5E; the checker enforces the starred steps)
 
