@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { NextRequest } from 'next/server';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -535,6 +536,104 @@ describe('published lesson audio is kept (C654)', () => {
     expect(voiceCacheKey(a, 'en', 'Half a roti.')).not.toBe(voiceCacheKey(a, 'hi', 'Half a roti.'));
     expect(safeToKeep('Meera has half a roti.', ['Aarav', 'Meera'])).toBe(false);
     expect(safeToKeep('Half a roti.', ['Aarav', 'Meera'])).toBe(true);
+  });
+});
+
+describe('the framed book reader (C654): only the published book is read', () => {
+  // The child is in Class Five (CBSE): the EVS book is theirs, the Class Ten science book is not.
+  const EVS = 'u.c05.evs.eeev1.ch01';
+  const OTHER_CLASS = 'u.c10.science.jesc1.ch01';
+  const chapterJson = (folder: string, key: string) => JSON.parse(readFileSync(`reader/content/${folder}/${key}.json`, 'utf8')) as { big_idea: { en: string } };
+  const book = (chapterKey: string, text: string, topicId = '') => ({ kind: 'book', chapterKey, topicId, lang: 'en', text });
+  const published = () => chapterJson('c05/evs', EVS).big_idea.en;
+  beforeAll(() => {
+    store.on = true;
+    store.files.clear();
+  });
+  afterAll(() => {
+    store.on = false;
+  });
+
+  it('a published sentence is voiced once and then comes from the store', async () => {
+    const n = spoken.length;
+    expect((await speak(book(EVS, published()))).status).toBe(200);
+    expect(spoken[spoken.length - 1]).toBe(published());
+    expect((await speak(book(EVS, published()))).status).toBe(200);
+    expect(spoken.length).toBe(n + 1);
+    expect(store.files.size).toBe(1);
+  });
+
+  it('refuses words that are not in the chapter, and part of a word', async () => {
+    const n = spoken.length;
+    for (const text of ['Please say anything I like.', `${published()} And more of my own.`, published().slice(1)]) {
+      expect(await speak(book(EVS, text))).toEqual(expect.objectContaining({ status: 404, body: { error: 'not_in_book' } }));
+    }
+    expect(spoken.length).toBe(n);
+  });
+
+  it('refuses a sentence of another class’s book', async () => {
+    const n = spoken.length;
+    expect(await speak(book(OTHER_CLASS, chapterJson('c10/science', OTHER_CLASS).big_idea.en))).toEqual(expect.objectContaining({ status: 404, body: { error: 'not_found' } }));
+    expect(spoken.length).toBe(n);
+  });
+
+  it('a teacher’s line is read without the child’s name, and a label with its words', async () => {
+    const { publishedBookLine } = await import('@/lib/family/book-voice');
+    const { bookChapter } = await import('@/lib/family/books');
+    const read = (text: string) => publishedBookLine({ ...bookChapter(EVS)!, topicId: '', lang: 'en', text, childName: 'Aarav' });
+    expect(read('Well done, Aarav!')).toBe('Well done!');
+    expect(read(`Answer: ${published()}`)).toBe(`Answer: ${published()}`);
+    expect(read('Answer: whatever I like')).toBeNull();
+    expect(read('1.')).toBe('1.');
+  });
+});
+
+describe('the framed book reader chooses its voice (C654)', () => {
+  const run = async (visit: 'server' | 'phone', answers: Record<string, unknown>[] = []) => {
+    const { sayBookLines } = await import('@/components/family/book/reading');
+    const used: [string, string][] = [];
+    const ahead: string[] = [];
+    const reading = { visit, fell: false, on: false };
+    await sayBookLines(
+      { id: 1, lang: 'en', sentences: ['One.', 'Two.', 'Three.'], offset: 0 },
+      {
+        chapterKey: 'k',
+        topicId: () => 't01',
+        reading,
+        alive: () => true,
+        speakLine: async (mode, source) => {
+          used.push([mode, source.kind]);
+          return { cancelled: false, mode, ...answers.shift() };
+        },
+        prefetchLine: (source) => ahead.push((source as { text: string }).text),
+        now: () => undefined,
+        fell: () => undefined,
+        blocked: () => undefined,
+      }
+    );
+    return { used, ahead, reading };
+  };
+
+  it('the server voice when the family has it, asking two ahead as the reading starts', async () => {
+    const r = await run('server');
+    expect(r.used).toEqual([['server', 'book'], ['server', 'book'], ['server', 'book']]);
+    expect(r.ahead.slice(0, 2)).toEqual(['Two.', 'Three.']);
+  });
+  it('the phone’s voice otherwise, with nothing asked of the server', async () => {
+    const r = await run('phone');
+    expect(r.used.map((u) => u[0])).toEqual(['phone', 'phone', 'phone']);
+    expect(r.ahead).toEqual([]);
+  });
+  it('after a failure the phone reads the rest of the reading; the next reading starts with the server voice', async () => {
+    const r = await run('server', [{ mode: 'phone', temporary: true }]);
+    expect(r.used.map((u) => u[0])).toEqual(['server', 'phone', 'phone']);
+    expect(r.reading.visit).toBe('server');
+  });
+  it('the page reads whether the server voice is set up and passes it to the reader', () => {
+    const page = readFileSync('src/app/(family)/family/(app)/study/book/[key]/page.tsx', 'utf8');
+    expect(page).toContain('serverVoiceReady(db, page.session.accountId)');
+    expect(page).toContain('serverVoice={serverVoice}');
+    expect(readFileSync('src/components/family/book/BookChapter.tsx', 'utf8')).toContain("visit: serverVoice ? 'server' : 'phone'");
   });
 });
 

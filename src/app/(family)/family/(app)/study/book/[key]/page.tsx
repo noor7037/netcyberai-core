@@ -22,6 +22,7 @@ import { tutorParts } from '@/lib/family/tutor-parts';
 import { TUTOR_KEYS } from '@/lib/family/tutor-words';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { voiceDay } from '@/lib/family/voice';
+import { serverVoiceReady } from '@/lib/family/voice-out';
 import { VOICE_KEYS } from '@/lib/family/voice-words';
 import { familyWords } from '@/lib/family/words';
 import { indiaDate } from '@/lib/time/india';
@@ -59,7 +60,9 @@ export default async function BookChapterPage({ params, searchParams }: { params
   // W16-B5: "Call <tutor>" in the chapter's tutor window: the call opens on this chapter (and the topic the child is on).
   const callOn = voice !== null && tutorParts(switches).call;
   const files = tutorOn && TUTOR_READS_FILES && (await familyPageRead(page, (db) => photoGate(db, page.session.accountId, child))) === null;
-  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : []), ...(callOn ? (['fam.tutors.callWith', 'fam.call.tutorDefault'] as const) : [])]);
+  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', 'fam.voiceOut.phone', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : []), ...(callOn ? (['fam.tutors.callWith', 'fam.call.tutorDefault'] as const) : [])]);
+  // C654: the server voice reads the book when Control has set one up.
+  const serverVoice = await familyPageRead(page, (db) => serverVoiceReady(db, page.session.accountId));
   // The reader keeps the child's place and what was read on this device, under this child's id (the address carries it).
   // W23: the child's "follow the voice" switch reaches the reader in its address.
   const settings = await familyPageRead(page, (db) => loadChildSettings(db, page.session.accountId, child.childId));
@@ -79,6 +82,7 @@ export default async function BookChapterPage({ params, searchParams }: { params
         subject={subject ?? 'science'}
         back={{ href: `/family/study?subject=${found.book.subject}`, label: t(lang, 'fam.study.title') }}
         w={w}
+        serverVoice={serverVoice}
         childName={child.firstName}
         tutor={tutorOn ? { voice, files, homework: switchOn(switches, 'homework'), call: callOn } : null}
         draw={

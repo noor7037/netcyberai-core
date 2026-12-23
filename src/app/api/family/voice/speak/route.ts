@@ -4,12 +4,16 @@ import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyCla
 import { liveAiContext } from '@/lib/family/english/live';
 import { jsonBody, requireFamily } from '@/lib/family/request';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
+import { bookChapter } from '@/lib/family/books';
+import { requestSchoolBooks } from '@/lib/family/school';
 import { VOICE_PROFILE, speakAsk, speakLine } from '@/lib/family/voice-out';
 import { readCachedVoice, safeToKeep, saveCachedVoice, voiceCacheKey, voiceCacheLink } from '@/lib/family/voice-cache';
 import { prepareSpeak, profileReady, type AiContext, type PreparedVoice } from '@/lib/ai/platform';
 
 // The server voice (C386): POST one of
 //   { kind: 'chapter', chapterKey, blockId, sentence }   a sentence of the chapter reader's narration;
+//   { kind: 'book', chapterKey, topicId, lang, text }    C654: a line of the framed book reader, read only when the words
+//                                                          are the published book's (book-voice.ts);
 //   { kind: 'live_line', token }                          a live English reply's checked sentence, sealed by the live route;
 //   { kind: 'live_turn', sessionId, position }            a kept live English reply of the child's own session;
 //   { kind: 'tutor_answer', messageId }                   W17-B2: the teaching text of a kept tutor answer of the child's own.
@@ -50,11 +54,13 @@ export async function POST(req: NextRequest) {
     return fail(prepared.reason === 'failed' ? 'failed' : 'not_set_up', 503);
   };
   try {
+    // C561: a school book is the child's only when their school adopted it; read before the transaction below.
+    const schoolBooks = ask.kind === 'book' && bookChapter(ask.chapterKey)?.book.audience === 'school' ? await requestSchoolBooks(claims, chosen) : [];
     // 1. The gate, the line the server holds, and the platform's own checks (the line's characters taken from the
     //    family's voice allowance) in one transaction. Published lesson text stops short of the allowance, to look for
     //    audio already made.
     const first = await withFamilyContext(claims, async (db): Promise<PreparedVoice | NextResponse | { kept: Line; key: string }> => {
-      const found = await speakLine(db, session.accountId, chosen, ask);
+      const found = await speakLine(db, session.accountId, chosen, ask, schoolBooks);
       if (!found.ok) return fail(found.error, found.status);
       const ctx = await liveAiContext(db, session.accountId, found.children.map((c) => c.firstName));
       // Slice 3 (docs/48): the server voice never says a name: [CHILD] is taken out before the words leave.

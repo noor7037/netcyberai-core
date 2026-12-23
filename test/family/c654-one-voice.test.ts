@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // C654: one voice a reading. A part that fails is asked once more; if it fails again the caller gets `temporary`, reads the
 // rest of that reading with the phone's voice, and the next reading tries the server voice again. No network.
 
-let answers: ('ok' | 'fail' | 'off')[] = [];
+let answers: ('ok' | 'fail' | 'off' | 'refused')[] = [];
 let asked = 0;
 class FakeAudio {
   playbackRate = 1;
@@ -33,7 +33,7 @@ g.fetch = vi.fn(async () => {
   asked++;
   const a = answers.shift() ?? 'ok';
   if (a === 'ok') return new Response(new Blob(['x']), { headers: { 'content-type': 'audio/mpeg' } });
-  return Response.json({ error: a === 'off' ? 'voice_allowance_reached' : 'failed' }, { status: 503 });
+  return Response.json({ error: a === 'off' ? 'voice_allowance_reached' : a === 'refused' ? 'not_in_book' : 'failed' }, { status: 503 });
 });
 
 const source = { kind: 'chapter' as const, chapterKey: 'c', blockId: 'b', sentence: 0 };
@@ -60,6 +60,11 @@ describe('a failed server part', () => {
     // The rest of the reading: the phone's voice, and the server is not asked again.
     expect(await v.speakLine('phone', source, phone)).toEqual({ cancelled: false, mode: 'phone' });
     expect(asked).toBe(2);
+  });
+  it('a line the server will not read is the phone’s alone: no retry, and the voice stays', async () => {
+    answers = ['refused'];
+    expect(await (await voice()).speakLine('server', source, phone)).toEqual({ cancelled: false, mode: 'server' });
+    expect(asked).toBe(1);
   });
   it('a voice that is off is not retried and stays off', async () => {
     answers = ['off'];

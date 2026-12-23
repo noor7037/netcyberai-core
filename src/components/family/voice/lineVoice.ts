@@ -13,7 +13,7 @@ import { avatarState, setAvatarLevel, setAvatarMood } from '@/lib/family/avatar-
 // it fails again, the caller reads the REST of that reading with the phone's voice (`temporary`), and the next reading
 // tries the server voice again.
 
-export type LineSource = { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number };
+export type LineSource = { kind: 'book'; chapterKey: string; topicId: string; lang: 'en' | 'hi'; text: string } | { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number };
 export type VoiceMode = 'server' | 'phone';
 // v21: `blocked`, the browser would not start the sound without a tap (NotAllowedError): nothing was read, the voice stays
 // the same, and the screen asks for a tap (the top button pulses) instead of an error.
@@ -241,11 +241,12 @@ export function haltLine() {
   stopSpeaking();
 }
 
-type Played = 'played' | 'off' | 'failed' | 'cancelled' | 'blocked';
+type Played = 'played' | 'off' | 'refused' | 'failed' | 'cancelled' | 'blocked';
 
 // The next part's audio, asked for while the current part plays, so there is no silent gap between parts. Keyed by the line's
 // source; taken (and removed) by playServer; dropped by stopLine.
-type Got = { blob: Blob } | { off: true } | { failed: true };
+// `refused` (C654): the server will not read this one line (not in the published book): the phone reads just it.
+type Got = { blob: Blob } | { off: true } | { refused: true } | { failed: true };
 const prefetched = new Map<string, Promise<Got>>();
 async function getAudio(source: LineSource): Promise<Got> {
   const t = timing(JSON.stringify(source));
@@ -262,6 +263,7 @@ async function askAudio(source: LineSource, t: PartTiming): Promise<Got> {
   }
   if (!res.ok || !/^audio\//.test(res.headers.get('content-type') ?? '')) {
     const error = (await res.json().catch(() => ({})))?.error;
+    if (error === 'not_in_book') return { refused: true };
     return error === 'not_set_up' || error === 'voice_allowance_reached' ? { off: true } : { failed: true };
   }
   const gen = /dur=([\d.]+)/.exec(res.headers.get('server-timing') ?? '');
@@ -287,6 +289,7 @@ async function playServer(source: LineSource, rate: number, mine: number, onPlay
   }
   if (generation !== mine) return 'cancelled';
   if ('off' in got) return 'off';
+  if ('refused' in got) return 'refused';
   if ('failed' in got) return 'failed';
   const blob = got.blob;
   const t = timing(key);
@@ -358,7 +361,7 @@ export async function speakLine(mode: VoiceMode, source: LineSource, phone: { te
     if (played === 'played') return { cancelled: false, mode };
     if (played === 'cancelled') return { cancelled: true, mode };
     if (played === 'blocked') return { cancelled: false, mode, blocked: true };
-    next = 'phone';
+    if (played !== 'refused') next = 'phone';
     temporary = played === 'failed';
   }
   // The phone's own voice starts at once (the engine queues it); the call counts that as the first sound.
