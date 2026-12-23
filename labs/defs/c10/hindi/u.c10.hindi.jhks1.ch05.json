@@ -428,7 +428,160 @@
      }
     ]
    },
-   "steps": []
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When you buy a packet of atta from a shop, what do you usually see?",
+      "hi": "जब तुम दुकान से आटे का पैकेट खरीदते हो, तो आमतौर पर क्या दिखता है?"
+     },
+     "options": [
+      {
+       "id": "packet",
+       "en": "Only the packet and its price",
+       "hi": "सिर्फ़ पैकेट और उसका दाम"
+      },
+      {
+       "id": "farmer",
+       "en": "The farmer, the river and the soil",
+       "hi": "किसान, नदी और मिट्टी"
+      },
+      {
+       "id": "sun",
+       "en": "The sun and the wind",
+       "hi": "सूरज और हवा"
+      }
+     ],
+     "answer": "packet"
+    },
+    {
+     "kind": "do",
+     "target": "left:packet",
+     "expect": "matched:packet",
+     "say": {
+      "en": "Match \"A packet on a shop shelf\".",
+      "hi": "\"दुकान की अलमारी पर पैकेट\" को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:price",
+     "expect": "matched:price",
+     "say": {
+      "en": "Match \"The price printed on it\".",
+      "hi": "\"उस पर छपा दाम\" को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:makers",
+     "expect": "matched:makers",
+     "say": {
+      "en": "Match the five makers in the poem.",
+      "hi": "कविता के पाँच कारकों को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:share",
+     "expect": "matched:share",
+     "say": {
+      "en": "Match the line \"एक के नहीं, दो के नहीं\".",
+      "hi": "\"एक के नहीं, दो के नहीं\" पंक्ति को मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In consumer culture we see only a packet and a price, as if the thing came from the shop. The poem \"फसल\" puts the makers back: the water of many rivers, the touch of countless hands, the soil of many fields, the sun's rays and the air. \"Not of one, not of two\" means a crop belongs to many together. So the poem asks us to remember everyone behind each grain.",
+      "hi": "उपभोक्ता संस्कृति में हमें सिर्फ़ पैकेट और दाम दिखता है, मानो चीज़ दुकान से ही आई हो। \"फसल\" कविता बनाने वालों को वापस सामने लाती है: बहुत-सी नदियों का पानी, अनगिनत हाथों का स्पर्श, बहुत-से खेतों की मिट्टी, सूरज की किरणें और हवा। \"एक के नहीं, दो के नहीं\" का मतलब है कि फसल बहुतों की मिली-जुली है। इसलिए कविता कहती है कि हर दाने के पीछे सबको याद रखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does \"एक के नहीं, दो के नहीं\" tell us about a crop?",
+        "hi": "\"एक के नहीं, दो के नहीं\" फसल के बारे में क्या बताता है?"
+       },
+       "options": [
+        {
+         "en": "Only two farmers grew it",
+         "hi": "उसे सिर्फ़ दो किसानों ने उगाया"
+        },
+        {
+         "en": "Many together make it",
+         "hi": "उसे बहुत-से मिलकर बनाते हैं"
+        },
+        {
+         "en": "It has no value",
+         "hi": "उसका कोई मोल नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The poem keeps saying not one, not two, but countless rivers, hands and fields.",
+        "hi": "कविता बार-बार कहती है एक नहीं, दो नहीं, बल्कि अनगिनत नदियाँ, हाथ और खेत।"
+       },
+       "wrong": [
+        {
+         "en": "\"Not of two\" rules out two people; it points to many.",
+         "hi": "\"दो के नहीं\" दो लोगों को भी नकारता है; यह बहुतों की ओर इशारा है।"
+        },
+        "",
+        {
+         "en": "The poem praises the crop's worth; it calls it the glory of many hands.",
+         "hi": "कविता फसल का मोल बताती है; उसे अनगिनत हाथों की गरिमा कहती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the price on a packet hide?",
+        "hi": "पैकेट पर लिखा दाम क्या छिपा देता है?"
+       },
+       "options": [
+        {
+         "en": "The many makers, people and nature, behind it",
+         "hi": "उसके पीछे के बहुत-से कारक, लोग और प्रकृति"
+        },
+        {
+         "en": "The weight of the packet",
+         "hi": "पैकेट का वज़न"
+        },
+        {
+         "en": "The name of the shop",
+         "hi": "दुकान का नाम"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A price is one number; it says nothing of the rivers, soil, sun, air and hands.",
+        "hi": "दाम एक आँकड़ा है; वह नदियों, मिट्टी, सूरज, हवा और हाथों के बारे में कुछ नहीं कहता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The weight is printed too; it is not what the poem is about.",
+         "hi": "वज़न भी छपा होता है; कविता उसकी बात नहीं करती।"
+        },
+        {
+         "en": "The shop is easy to see; what is hidden is who made the crop.",
+         "hi": "दुकान तो दिखती है; छिपा यह है कि फसल किसने बनाई।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a packet from your kitchen, like rice, dal or biscuits. List the hands and the natural things that worked before it reached the shop.",
+      "hi": "अपनी रसोई से कोई पैकेट लो, जैसे चावल, दाल या बिस्कुट। उन हाथों और प्राकृतिक चीज़ों की सूची बनाओ जिन्होंने उसके दुकान तक पहुँचने से पहले काम किया।"
+     }
+    }
+   ]
   }
  ],
  "images": [

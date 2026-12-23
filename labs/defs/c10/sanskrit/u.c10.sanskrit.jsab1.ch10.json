@@ -863,7 +863,143 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:pratah",
+     "expect": "matched:pratah",
+     "say": {
+      "en": "Match the sentence with प्रातः to what it shows.",
+      "hi": "प्रातः वाले वाक्य को उसकी बात से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In इदानीं रात्रेः नववादनम्, which case is रात्रेः in?",
+      "hi": "इदानीं रात्रेः नववादनम् में रात्रेः किस विभक्ति में है?"
+     },
+     "options": [
+      {
+       "id": "shashthi",
+       "en": "षष्ठी (of the night)",
+       "hi": "षष्ठी (रात का)"
+      },
+      {
+       "id": "saptami",
+       "en": "सप्तमी",
+       "hi": "सप्तमी"
+      },
+      {
+       "id": "prathama",
+       "en": "प्रथमा",
+       "hi": "प्रथमा"
+      }
+     ],
+     "answer": "shashthi"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "प्रातः (in the morning) is an अव्यय, so it never changes; the time word पञ्चवादने carries the सप्तमी: at five o'clock. रात्रेः is the षष्ठी of रात्रि and depends on the time word: nine o'clock of the night. In प्रातर्भ्रमणाय, the visarga of प्रातः turns back into र् before भ, so the two words join.",
+      "hi": "प्रातः (सुबह) अव्यय है, इसलिए कभी नहीं बदलता; समय वाला शब्द पञ्चवादने सप्तमी में है: पाँच बजे। रात्रेः रात्रि का षष्ठी रूप है और समय वाले शब्द से जुड़ा है: रात के नौ बजे। प्रातर्भ्रमणाय में भ से पहले प्रातः का विसर्ग फिर से र् बन जाता है, इसलिए दोनों शब्द जुड़ जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "मोहनः ___ षड्वादने उत्तिष्ठति। (in the morning)",
+        "hi": "मोहनः ___ षड्वादने उत्तिष्ठति। (सुबह)"
+       },
+       "options": [
+        {
+         "en": "प्रातः",
+         "hi": "प्रातः"
+        },
+        {
+         "en": "प्रातम्",
+         "hi": "प्रातम्"
+        },
+        {
+         "en": "प्रातेन",
+         "hi": "प्रातेन"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "प्रातः is an अव्यय and keeps one form; the case is on षड्वादने.",
+        "hi": "प्रातः अव्यय है और एक ही रूप में रहता है; विभक्ति षड्वादने पर है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "This gives प्रातः a द्वितीया ending, but an अव्यय takes no ending.",
+         "hi": "यह प्रातः को द्वितीया का अंत देता है, पर अव्यय कोई विभक्ति नहीं लेता।"
+        },
+        {
+         "en": "This gives प्रातः a तृतीया ending, but an अव्यय takes no ending.",
+         "hi": "यह प्रातः को तृतीया का अंत देता है, पर अव्यय कोई विभक्ति नहीं लेता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "रात्रेः दशवादनम् means…",
+        "hi": "रात्रेः दशवादनम् का अर्थ है…"
+       },
+       "options": [
+        {
+         "en": "Ten o'clock at night",
+         "hi": "रात के दस बजे"
+        },
+        {
+         "en": "Ten in the morning",
+         "hi": "सुबह के दस बजे"
+        },
+        {
+         "en": "Ten nights",
+         "hi": "दस रातें"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "रात्रेः is 'of the night', so it is ten o'clock of the night.",
+        "hi": "रात्रेः का अर्थ 'रात का' है, इसलिए रात के दस बजे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The morning would be प्रातः, not रात्रेः.",
+         "hi": "सुबह के लिए प्रातः आता, रात्रेः नहीं।"
+        },
+        {
+         "en": "वादनम् is the hour on the clock, not a count of nights.",
+         "hi": "वादनम् घड़ी का समय है, रातों की गिनती नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tell your day: प्रातः सप्तवादने विद्यालयं गच्छामि। रात्रेः नववादने स्वपिमि। Change the hour each time.",
+      "hi": "अपना दिन बताओ: प्रातः सप्तवादने विद्यालयं गच्छामि। रात्रेः नववादने स्वपिमि। हर बार समय बदलो।"
+     }
+    }
+   ]
   }
  ],
  "images": [

@@ -368,7 +368,143 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:patra",
+     "expect": "matched:patra",
+     "say": {
+      "en": "Match पत्रम् with what the question asks.",
+      "hi": "पत्रम् को प्रश्न की माँग से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "For the letter, where do the words for the ten blanks come from?",
+      "hi": "पत्र के दस रिक्त स्थानों के शब्द कहाँ से आते हैं?"
+     },
+     "options": [
+      {
+       "id": "box",
+       "en": "The word box (मञ्जूषा)",
+       "hi": "शब्दों की मञ्जूषा से"
+      },
+      {
+       "id": "own",
+       "en": "Your own words",
+       "hi": "अपने शब्दों से"
+      },
+      {
+       "id": "passage",
+       "en": "The reading passage",
+       "hi": "पठन गद्यांश से"
+      }
+     ],
+     "answer": "box"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "खण्ड ख has three writing tasks of 5 marks each. The letter has ten blanks filled from the word box (मञ्जूषा). For the अनुच्छेद you choose either the picture or the topic प्रदूषण and write five sentences. The translation asks you to turn five Hindi sentences into Sanskrit. Short, correct sentences score better than long ones with mistakes.",
+      "hi": "खण्ड ख में 5-5 अङ्क के तीन लेखन कार्य हैं। पत्र में दस रिक्त स्थान मञ्जूषा के शब्दों से भरने होते हैं। अनुच्छेद के लिए चित्र या प्रदूषण विषय में से एक चुनकर पाँच वाक्य लिखने होते हैं। अनुवाद में पाँच हिंदी वाक्यों को संस्कृत में बदलना होता है। छोटे, शुद्ध वाक्य गलतियों वाले लंबे वाक्यों से ज़्यादा अङ्क दिलाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Q3 offers the picture or the essay. How many do you write?",
+        "hi": "प्रश्न 3 में चित्र या निबन्ध है। कितने लिखने हैं?"
+       },
+       "options": [
+        {
+         "en": "One of them",
+         "hi": "उनमें से एक"
+        },
+        {
+         "en": "Both",
+         "hi": "दोनों"
+        },
+        {
+         "en": "Neither",
+         "hi": "कोई नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The question says 'or': choose one and write five sentences on it.",
+        "hi": "प्रश्न में 'अथवा' है: एक चुनो और उस पर पाँच वाक्य लिखो।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Writing both wastes time; only one is marked.",
+         "hi": "दोनों लिखने से समय बर्बाद होता है; अङ्क एक के ही मिलते हैं।"
+        },
+        {
+         "en": "It carries 5 marks; leaving it loses them all.",
+         "hi": "इसके 5 अङ्क हैं; छोड़ने पर सारे अङ्क चले जाते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many marks is each writing task?",
+        "hi": "हर लेखन कार्य कितने अङ्क का है?"
+       },
+       "options": [
+        {
+         "en": "5 marks",
+         "hi": "5 अङ्क"
+        },
+        {
+         "en": "4 marks",
+         "hi": "4 अङ्क"
+        },
+        {
+         "en": "3 marks",
+         "hi": "3 अङ्क"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Letter, paragraph and translation are 5 marks each.",
+        "hi": "पत्र, अनुच्छेद और अनुवाद, हर एक 5 अङ्क का है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "4 marks is for some grammar questions, like सन्धि.",
+         "hi": "4 अङ्क कुछ व्याकरण प्रश्नों के हैं, जैसे सन्धि।"
+        },
+        {
+         "en": "3 marks is for questions like वाच्य and अव्यय.",
+         "hi": "3 अङ्क वाच्य और अव्यय जैसे प्रश्नों के हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write five Sanskrit sentences on a picture from your textbook, using only words you are sure of.",
+      "hi": "अपनी पाठ्यपुस्तक के किसी चित्र पर पाँच संस्कृत वाक्य लिखो, केवल उन शब्दों से जिन पर तुम्हें पक्का भरोसा है।"
+     }
+    }
+   ]
   },
   {
    "id": "c10-sanskrit-jsab1-ch14-grammar",
@@ -489,7 +625,143 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:samaya",
+     "expect": "matched:samaya",
+     "say": {
+      "en": "Match समयः with what the question asks.",
+      "hi": "समयः को प्रश्न की माँग से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Q9 prints 7:15. How do you write it in Sanskrit?",
+      "hi": "प्रश्न 9 में 7:15 छपा है। इसे संस्कृत में कैसे लिखोगे?"
+     },
+     "options": [
+      {
+       "id": "sapada",
+       "en": "सपादसप्तवादनम्",
+       "hi": "सपादसप्तवादनम्"
+      },
+      {
+       "id": "sardha",
+       "en": "सार्धसप्तवादनम्",
+       "hi": "सार्धसप्तवादनम्"
+      },
+      {
+       "id": "padona",
+       "en": "पादोनसप्तवादनम्",
+       "hi": "पादोनसप्तवादनम्"
+      }
+     ],
+     "answer": "sapada"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "खण्ड ग has seven grammar questions, each with its own job. सन्धि asks you to join or split, समस्तपद wants the compound from an opened phrase, प्रकृति-प्रत्यय joins or separates a root and its suffix. वाच्य asks for the form that fits the voice, समयः wants the clock time in words, अव्यय fills blanks from a box, and शुद्धिः corrects a word. Read the question word first, then answer only what it asks.",
+      "hi": "खण्ड ग में व्याकरण के सात प्रश्न हैं, हर एक का अपना काम है। सन्धि में जोड़ना या तोड़ना, समस्तपद में खुले वाक्यांश से समास बनाना, प्रकृति-प्रत्यय में धातु और प्रत्यय को जोड़ना या अलग करना होता है। वाच्य में वाच्य के अनुसार रूप चुनना, समयः में घड़ी का समय शब्दों में लिखना, अव्यय में मञ्जूषा से रिक्त भरना और शुद्धिः में शब्द सुधारना होता है। पहले प्रश्न का शब्द पढ़ो, फिर केवल वही करो जो पूछा गया है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which question gives यत्र, अद्य, सदा in a box?",
+        "hi": "किस प्रश्न में यत्र, अद्य, सदा मञ्जूषा में दिए हैं?"
+       },
+       "options": [
+        {
+         "en": "अव्यय",
+         "hi": "अव्यय"
+        },
+        {
+         "en": "सन्धि",
+         "hi": "सन्धि"
+        },
+        {
+         "en": "वाच्य",
+         "hi": "वाच्य"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "These are अव्यय words, used to fill the blanks.",
+        "hi": "ये अव्यय शब्द हैं, जिनसे रिक्त स्थान भरने हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "सन्धि gives an underlined word to join or split, not a word box.",
+         "hi": "सन्धि में रेखांकित शब्द जोड़ना या तोड़ना होता है, मञ्जूषा नहीं होती।"
+        },
+        {
+         "en": "वाच्य gives three verb forms in brackets.",
+         "hi": "वाच्य में कोष्ठक में क्रिया के तीन रूप दिए होते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which question prints an opened phrase and wants one word?",
+        "hi": "किस प्रश्न में खुला वाक्यांश देकर एक शब्द माँगा जाता है?"
+       },
+       "options": [
+        {
+         "en": "समस्तपद",
+         "hi": "समस्तपद"
+        },
+        {
+         "en": "शुद्धिः",
+         "hi": "शुद्धिः"
+        },
+        {
+         "en": "प्रकृति-प्रत्यय",
+         "hi": "प्रकृति-प्रत्यय"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The opened phrase is a विग्रह, and the one word is the समस्तपद.",
+        "hi": "खुला वाक्यांश विग्रह है, और वह एक शब्द समस्तपद है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "शुद्धिः gives a whole sentence with one wrong word.",
+         "hi": "शुद्धिः में पूरा वाक्य होता है जिसमें एक शब्द अशुद्ध है।"
+        },
+        {
+         "en": "प्रकृति-प्रत्यय gives a root and suffix, not a phrase.",
+         "hi": "प्रकृति-प्रत्यय में धातु और प्रत्यय दिए होते हैं, वाक्यांश नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick one grammar question type and make two practice questions of your own for a friend.",
+      "hi": "व्याकरण का एक प्रश्न-प्रकार चुनो और मित्र के लिए उसके दो अभ्यास प्रश्न खुद बनाओ।"
+     }
+    }
+   ]
   },
   {
    "id": "c10-sanskrit-jsab1-ch14-studied",
@@ -580,7 +852,143 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:gadya",
+     "expect": "matched:gadya",
+     "say": {
+      "en": "Match गद्यांशः with what the question asks.",
+      "hi": "गद्यांशः को प्रश्न की माँग से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "प्रश्ननिर्माणम्: सः ग्रामं गच्छति, with ग्रामम् underlined. Which question word fits?",
+      "hi": "प्रश्ननिर्माणम्: सः ग्रामं गच्छति, ग्रामम् रेखांकित है। कौन-सा प्रश्नवाचक शब्द सही है?"
+     },
+     "options": [
+      {
+       "id": "kutra",
+       "en": "कुत्र (where)",
+       "hi": "कुत्र (कहाँ)"
+      },
+      {
+       "id": "kah",
+       "en": "कः (who)",
+       "hi": "कः (कौन)"
+      },
+      {
+       "id": "kada",
+       "en": "कदा (when)",
+       "hi": "कदा (कब)"
+      }
+     ],
+     "answer": "kutra"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "खण्ड घ tests the lessons you have read. The prose, verse and dialogue passages each carry 5 marks: one-word answers, full-sentence answers and a language task from the passage. प्रश्ननिर्माणम् asks for a question whose answer is the underlined word: सः कुत्र गच्छति? अन्वय asks you to fill blanks in the prose order of a श्लोक.",
+      "hi": "खण्ड घ पढ़े हुए पाठों की परीक्षा लेता है। गद्यांश, पद्यांश और नाट्यांश, हर एक 5 अङ्क का है: एक पद में उत्तर, पूर्ण वाक्य में उत्तर और गद्यांश से भाषा का एक कार्य। प्रश्ननिर्माणम् में ऐसा प्रश्न बनाना होता है जिसका उत्तर रेखांकित शब्द हो: सः कुत्र गच्छति? अन्वय में श्लोक के गद्य क्रम में रिक्त स्थान भरने होते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In the अन्वय question, what do you fill?",
+        "hi": "अन्वय प्रश्न में क्या भरना होता है?"
+       },
+       "options": [
+        {
+         "en": "Blanks in the prose order of the verse",
+         "hi": "श्लोक के गद्य क्रम के रिक्त स्थान"
+        },
+        {
+         "en": "A new verse of your own",
+         "hi": "अपना नया श्लोक"
+        },
+        {
+         "en": "The Hindi meaning",
+         "hi": "हिंदी अर्थ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "An अन्वय rewrites the verse in prose order; you fill its blanks.",
+        "hi": "अन्वय श्लोक को गद्य क्रम में लिखता है; उसके रिक्त स्थान भरने होते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No new verse is written; the words come from the given श्लोक.",
+         "hi": "कोई नया श्लोक नहीं लिखा जाता; शब्द दिए गए श्लोक से आते हैं।"
+        },
+        {
+         "en": "The answer stays in Sanskrit, in the verse's own words.",
+         "hi": "उत्तर संस्कृत में, श्लोक के अपने शब्दों में ही रहता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "बालिका पुस्तकं पठति, with बालिका underlined. Which question fits?",
+        "hi": "बालिका पुस्तकं पठति, बालिका रेखांकित है। कौन-सा प्रश्न सही है?"
+       },
+       "options": [
+        {
+         "en": "का पुस्तकं पठति?",
+         "hi": "का पुस्तकं पठति?"
+        },
+        {
+         "en": "कः पुस्तकं पठति?",
+         "hi": "कः पुस्तकं पठति?"
+        },
+        {
+         "en": "किं पुस्तकं पठति?",
+         "hi": "किं पुस्तकं पठति?"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "बालिका is feminine, so the question word is का.",
+        "hi": "बालिका स्त्रीलिंग है, इसलिए प्रश्नवाचक शब्द का होगा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "कः is masculine; the underlined word is feminine.",
+         "hi": "कः पुल्लिंग है; रेखांकित शब्द स्त्रीलिंग है।"
+        },
+        {
+         "en": "किम् is neuter and asks 'what', not 'who'.",
+         "hi": "किम् नपुंसक है और 'क्या' पूछता है, 'कौन' नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take any lesson you have studied, underline four words, and make a question for each.",
+      "hi": "कोई भी पढ़ा हुआ पाठ लो, चार शब्द रेखांकित करो और हर एक पर प्रश्न बनाओ।"
+     }
+    }
+   ]
   },
   {
    "id": "c10-sanskrit-jsab1-ch14-plan",

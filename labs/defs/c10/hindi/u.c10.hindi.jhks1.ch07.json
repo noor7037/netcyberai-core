@@ -80,7 +80,170 @@
      "calm",
      "wonder"
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A marble statue with a real pair of spectacles on it. How would you feel on seeing it?",
+      "hi": "संगमरमर की मूर्ति पर असली चश्मा। इसे देखकर तुम्हें कैसा लगेगा?"
+     },
+     "options": [
+      {
+       "id": "curious",
+       "en": "Surprised and curious",
+       "hi": "हैरान और जिज्ञासु"
+      },
+      {
+       "id": "bored",
+       "en": "Bored",
+       "hi": "ऊबा हुआ"
+      },
+      {
+       "id": "scared",
+       "en": "Scared",
+       "hi": "डरा हुआ"
+      }
+     ],
+     "answer": "curious"
+    },
+    {
+     "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Open the first line.",
+      "hi": "पहली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:2",
+     "expect": "line:2",
+     "say": {
+      "en": "Open the line about the statue's spectacles.",
+      "hi": "मूर्ति के चश्मे वाली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Now choose the feeling for the lines that are left.",
+      "hi": "अब बची हुई पंक्तियों के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The town is small and ordinary, and its municipality has put up a marble statue of Netaji at the crossing. One small detail starts the whole story: the spectacles are not marble, they are a real pair. Haldar Sahab passes through every fifteen days, and each time he finds a different pair. That small change makes him, and us, curious.",
+      "hi": "कस्बा छोटा और साधारण है, और उसकी नगरपालिका ने चौराहे पर नेताजी की संगमरमर की मूर्ति लगवाई है। एक छोटी-सी बात से पूरी कहानी शुरू होती है: चश्मा संगमरमर का नहीं, असली है। हालदार साहब हर पंद्रहवें दिन वहाँ से गुज़रते हैं और हर बार उन्हें दूसरा चश्मा मिलता है। यही छोटा बदलाव उन्हें, और हमें, जिज्ञासु बना देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What was odd about Netaji's statue?",
+        "hi": "नेताजी की मूर्ति में क्या अजीब था?"
+       },
+       "options": [
+        {
+         "en": "It had no head",
+         "hi": "उसका सिर नहीं था"
+        },
+        {
+         "en": "Its spectacles were real, not marble",
+         "hi": "उसका चश्मा संगमरमर का नहीं, असली था"
+        },
+        {
+         "en": "It was made of wood",
+         "hi": "वह लकड़ी की बनी थी"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The statue was marble, but the spectacles on it were a real pair.",
+        "hi": "मूर्ति संगमरमर की थी, पर उस पर असली चश्मा लगा था।"
+       },
+       "wrong": [
+        {
+         "en": "The statue ran from the tip of the cap to the coat's second button, so it had a head.",
+         "hi": "मूर्ति टोपी की नोक से कोट के दूसरे बटन तक थी, यानी सिर था।"
+        },
+        "",
+        {
+         "en": "The story says it was a marble statue.",
+         "hi": "कहानी कहती है कि मूर्ति संगमरमर की थी।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why did Haldar Sahab pass through the town?",
+        "hi": "हालदार साहब उस कस्बे से क्यों गुज़रते थे?"
+       },
+       "options": [
+        {
+         "en": "On his company's work, every fifteen days",
+         "hi": "कंपनी के काम से, हर पंद्रहवें दिन"
+        },
+        {
+         "en": "To visit his family",
+         "hi": "अपने परिवार से मिलने"
+        },
+        {
+         "en": "To buy spectacles",
+         "hi": "चश्मा खरीदने"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The story says he passed through every fifteenth day on company work.",
+        "hi": "कहानी कहती है कि वे हर पंद्रहवें दिन कंपनी के काम से गुज़रते थे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No family in the town is mentioned.",
+         "hi": "कस्बे में किसी परिवार का ज़िक्र नहीं।"
+        },
+        {
+         "en": "He noticed the spectacles; he did not come to buy them.",
+         "hi": "उन्होंने चश्मे पर ध्यान दिया; वे उन्हें खरीदने नहीं आते थे।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a statue or a picture of a freedom fighter near your home or school. Who put it there, and who looks after it?",
+      "hi": "अपने घर या स्कूल के पास किसी स्वतंत्रता सेनानी की मूर्ति या तस्वीर ढूँढो। उसे किसने लगाया, और उसकी देखभाल कौन करता है?"
+     }
+    }
+   ]
   },
   {
    "id": "c10-hindi-jhks1-ch07-the-frame",
@@ -115,7 +278,170 @@
      "wonder",
      "worry"
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each time Haldar Sahab passes, the statue wears a different pair. Who do you think changes them?",
+      "hi": "हालदार साहब जब भी गुज़रते हैं, मूर्ति पर दूसरा चश्मा होता है। तुम्हारे हिसाब से इन्हें कौन बदलता है?"
+     },
+     "options": [
+      {
+       "id": "captain",
+       "en": "A spectacle seller the town calls Captain",
+       "hi": "एक चश्मेवाला जिसे कस्बा कैप्टन कहता है"
+      },
+      {
+       "id": "town",
+       "en": "The municipality",
+       "hi": "नगरपालिका"
+      },
+      {
+       "id": "nobody",
+       "en": "Nobody; the wind does it",
+       "hi": "कोई नहीं; हवा से बदलता है"
+      }
+     ],
+     "answer": "captain"
+    },
+    {
+     "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Open the first line.",
+      "hi": "पहली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:3",
+     "expect": "line:3",
+     "say": {
+      "en": "Open the line where the paan seller explains.",
+      "hi": "वह पंक्ति खोलो जिसमें पानवाला बताता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Now choose the feeling for the lines that are left.",
+      "hi": "अब बची हुई पंक्तियों के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "First the statue wears a square, thick frame, then a round, thin one. Haldar Sahab gets into the habit of stopping for paan, and the paan seller explains: Captain the spectacle seller does it. When a customer wants the frame that is on the statue, Captain takes it off for him and puts another pair on the statue. He does not leave Netaji's statue without spectacles.",
+      "hi": "पहले मूर्ति पर चौकोर मोटे फ्रेम का चश्मा होता है, फिर गोल पतले फ्रेम का। हालदार साहब को पान खाने के लिए रुकने की आदत पड़ जाती है, और पानवाला बताता है: यह सब कैप्टन चश्मेवाला करता है। जब किसी ग्राहक को मूर्ति वाला फ्रेम चाहिए, तो कैप्टन उसे उतारकर दे देता है और मूर्ति पर दूसरा चश्मा लगा देता है। वह नेताजी की मूर्ति को बिना चश्मे के नहीं छोड़ता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does Captain do when a customer wants the statue's frame?",
+        "hi": "जब ग्राहक को मूर्ति वाला फ्रेम चाहिए, तो कैप्टन क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Refuses to sell it",
+         "hi": "बेचने से मना कर देता है"
+        },
+        {
+         "en": "Leaves the statue without spectacles",
+         "hi": "मूर्ति को बिना चश्मे के छोड़ देता है"
+        },
+        {
+         "en": "Gives it, and puts another pair on the statue",
+         "hi": "उसे दे देता है, और मूर्ति पर दूसरा चश्मा लगा देता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "That is why the frame keeps changing: one goes to the customer, another goes on Netaji.",
+        "hi": "इसीलिए फ्रेम बदलता रहता है: एक ग्राहक को जाता है, दूसरा नेताजी पर लगता है।"
+       },
+       "wrong": [
+        {
+         "en": "He does sell it; he is a poor seller who needs the sale.",
+         "hi": "वह बेचता है; वह ग़रीब फेरीवाला है जिसे बिक्री चाहिए।"
+        },
+        {
+         "en": "He always puts another pair on, so the statue is never bare while he lives.",
+         "hi": "वह हमेशा दूसरा चश्मा लगाता है, इसलिए उसके रहते मूर्ति कभी बिना चश्मे की नहीं रहती।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "What do the changing frames show about Captain?",
+        "hi": "बदलते फ्रेम कैप्टन के बारे में क्या दिखाते हैं?"
+       },
+       "options": [
+        {
+         "en": "He cares that Netaji's statue always has spectacles",
+         "hi": "उसे परवाह है कि नेताजी की मूर्ति पर हमेशा चश्मा रहे"
+        },
+        {
+         "en": "He wants to cheat customers",
+         "hi": "वह ग्राहकों को ठगना चाहता है"
+        },
+        {
+         "en": "He dislikes the statue",
+         "hi": "उसे मूर्ति पसंद नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A poor man spends his own stock on a statue: that is quiet respect for Netaji.",
+        "hi": "एक ग़रीब आदमी अपना माल मूर्ति पर लगाता है: यह नेताजी के प्रति चुपचाप सम्मान है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The customer gets the frame he asked for; no one is cheated.",
+         "hi": "ग्राहक को वही फ्रेम मिलता है जो उसने माँगा; कोई ठगा नहीं जाता।"
+        },
+        {
+         "en": "Someone who dislikes the statue would not keep dressing it.",
+         "hi": "जिसे मूर्ति पसंद न हो, वह उस पर बार-बार चश्मा क्यों लगाए?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write the paan seller's answer in your own words in two sentences. Keep every fact: the customer, the frame, and what Captain puts on the statue.",
+      "hi": "पानवाले का जवाब अपने शब्दों में दो वाक्यों में लिखो। हर बात रखो: ग्राहक, फ्रेम, और कैप्टन मूर्ति पर क्या लगाता है।"
+     }
+    }
+   ]
   },
   {
    "id": "c10-hindi-jhks1-ch07-the-captain",
@@ -150,7 +476,170 @@
      "pride",
      "joy"
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The town calls the spectacle seller \"Captain\". Why might they call him that?",
+      "hi": "कस्बे के लोग चश्मेवाले को \"कैप्टन\" कहते हैं। वे उसे ऐसा क्यों कह सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "love",
+       "en": "For his love of the country, though he was never a soldier",
+       "hi": "देश के प्रति उसके प्रेम के कारण, जबकि वह कभी सिपाही नहीं था"
+      },
+      {
+       "id": "army",
+       "en": "He was a captain in the army",
+       "hi": "वह सेना में कैप्टन था"
+      },
+      {
+       "id": "cricket",
+       "en": "He captains a cricket team",
+       "hi": "वह क्रिकेट टीम का कप्तान है"
+      }
+     ],
+     "answer": "love"
+    },
+    {
+     "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Open the first line.",
+      "hi": "पहली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:3",
+     "expect": "line:3",
+     "say": {
+      "en": "Open the line about his name.",
+      "hi": "उसके नाम वाली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Now choose the feeling for the lines that are left.",
+      "hi": "अब बची हुई पंक्तियों के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Haldar Sahab had wondered whether Captain was a companion of Netaji or a former soldier. Instead he sees a lame old man with a stick, thick glasses and a bag full of spectacles. He has no shop; he sells as a pheriwala. He was never a soldier, yet his care for Netaji's statue shows a patriot's heart. The paan seller laughs at him, but the story asks us not to.",
+      "hi": "हालदार साहब सोचते थे कि कैप्टन शायद नेताजी का साथी या कोई पुराना सिपाही होगा। पर उन्हें लाठी के सहारे चलता एक लँगड़ा बूढ़ा दिखता है, मोटे चश्मे और चश्मों से भरे थैले के साथ। उसकी दुकान नहीं है; वह फेरीवाला है। वह कभी सिपाही नहीं रहा, फिर भी नेताजी की मूर्ति की उसकी परवाह एक देशभक्त का दिल दिखाती है। पानवाला उस पर हँसता है, पर कहानी चाहती है कि हम न हँसें।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How did Captain sell his spectacles?",
+        "hi": "कैप्टन अपने चश्मे कैसे बेचता था?"
+       },
+       "options": [
+        {
+         "en": "From a big shop at the crossing",
+         "hi": "चौराहे की बड़ी दुकान से"
+        },
+        {
+         "en": "He went around as a pheriwala; he had no shop",
+         "hi": "फेरीवाले की तरह घूमकर; उसकी दुकान नहीं थी"
+        },
+        {
+         "en": "Through a company",
+         "hi": "किसी कंपनी के ज़रिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "He carried his stock on his shoulder, so he had no shop of his own.",
+        "hi": "वह अपना माल कंधे पर लेकर चलता था, इसलिए उसकी अपनी दुकान नहीं थी।"
+       },
+       "wrong": [
+        {
+         "en": "The story says plainly he had no shop.",
+         "hi": "कहानी साफ़ कहती है कि उसकी दुकान नहीं थी।"
+        },
+        "",
+        {
+         "en": "It is Haldar Sahab who works for a company, not Captain.",
+         "hi": "कंपनी के लिए हालदार साहब काम करते हैं, कैप्टन नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The paan seller laughs at Captain. How does the story want us to see that?",
+        "hi": "पानवाला कैप्टन पर हँसता है। कहानी चाहती है कि हम इसे कैसे देखें?"
+       },
+       "options": [
+        {
+         "en": "Mocking a true patriot is wrong",
+         "hi": "एक सच्चे देशभक्त का मज़ाक़ उड़ाना ग़लत है"
+        },
+        {
+         "en": "The joke is funny",
+         "hi": "मज़ाक़ अच्छा है"
+        },
+        {
+         "en": "Captain was a fool",
+         "hi": "कैप्टन मूर्ख था"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Haldar Sahab feels hurt by the joke, and the end of the story shows how much Captain is missed.",
+        "hi": "हालदार साहब को यह मज़ाक़ चुभता है, और कहानी का अंत दिखाता है कि कैप्टन की कमी कितनी खलती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The story does not laugh along; it makes us feel for Captain.",
+         "hi": "कहानी इस हँसी में साथ नहीं देती; वह हमें कैप्टन के लिए महसूस कराती है।"
+        },
+        {
+         "en": "The paan seller calls him that, but the story shows him as the one who truly honours Netaji.",
+         "hi": "पानवाला उसे ऐसा कहता है, पर कहानी उसे ही नेताजी का सच्चा सम्मान करने वाला दिखाती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of someone in your area who does a small, quiet good deed every day. What would you call them, and why?",
+      "hi": "अपने इलाके के किसी ऐसे व्यक्ति के बारे में सोचो जो हर दिन चुपचाप कोई छोटा अच्छा काम करता है। तुम उसे क्या नाम दोगे, और क्यों?"
+     }
+    }
+   ]
   },
   {
    "id": "c10-hindi-jhks1-ch07-the-bare-statue",
@@ -185,7 +674,170 @@
      "anger",
      "sadness"
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One day the statue has no spectacles at all. What might have happened?",
+      "hi": "एक दिन मूर्ति पर कोई चश्मा नहीं है। क्या हुआ होगा?"
+     },
+     "options": [
+      {
+       "id": "captain",
+       "en": "Something has happened to Captain",
+       "hi": "कैप्टन के साथ कुछ हुआ है"
+      },
+      {
+       "id": "cleaned",
+       "en": "The statue was being cleaned",
+       "hi": "मूर्ति की सफ़ाई हो रही थी"
+      },
+      {
+       "id": "sold",
+       "en": "The town sold the spectacles",
+       "hi": "कस्बे ने चश्मा बेच दिया"
+      }
+     ],
+     "answer": "captain"
+    },
+    {
+     "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Open the first line.",
+      "hi": "पहली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:2",
+     "expect": "line:2",
+     "say": {
+      "en": "Open the line where the paan seller speaks.",
+      "hi": "वह पंक्ति खोलो जिसमें पानवाला बोलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Now choose the feeling for the lines that are left.",
+      "hi": "अब बची हुई पंक्तियों के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The statue stands without spectacles, and fifteen days later it is still bare. Wiping his eyes, the paan seller says Captain is dead. The man he used to laugh at is now missed. Haldar Sahab keeps thinking about a nation that laughs at those who give everything for it, and he decides not to stop at the crossing any more.",
+      "hi": "मूर्ति बिना चश्मे के खड़ी है, और पंद्रह दिन बाद भी वैसी ही है। आँखें पोंछते हुए पानवाला कहता है कि कैप्टन मर गया। जिस आदमी पर वह हँसता था, अब उसी की कमी खलती है। हालदार साहब सोचते रहते हैं कि उस कौम का क्या होगा जो सब कुछ देने वालों पर हँसती है, और वे तय करते हैं कि अब चौराहे पर नहीं रुकेंगे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why was the statue without spectacles?",
+        "hi": "मूर्ति बिना चश्मे की क्यों थी?"
+       },
+       "options": [
+        {
+         "en": "The municipality removed them",
+         "hi": "नगरपालिका ने उन्हें हटा दिया"
+        },
+        {
+         "en": "A storm blew them away",
+         "hi": "आँधी उन्हें उड़ा ले गई"
+        },
+        {
+         "en": "Captain, who put them on, had died",
+         "hi": "चश्मा लगाने वाला कैप्टन मर गया था"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Only Captain kept the statue in spectacles, so when he died no one did.",
+        "hi": "सिर्फ़ कैप्टन ही मूर्ति पर चश्मा लगाता था, उसके मरने पर कोई नहीं लगाता।"
+       },
+       "wrong": [
+        {
+         "en": "The paan seller gives the reason, and it is Captain's death.",
+         "hi": "पानवाला कारण बताता है, और वह कैप्टन की मौत है।"
+        },
+        {
+         "en": "No storm is mentioned, and the statue stays bare for fifteen days.",
+         "hi": "किसी आँधी का ज़िक्र नहीं, और मूर्ति पंद्रह दिन तक बिना चश्मे की रहती है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "What troubled Haldar Sahab most?",
+        "hi": "हालदार साहब को सबसे ज़्यादा क्या खला?"
+       },
+       "options": [
+        {
+         "en": "A nation that laughs at those who give everything for it",
+         "hi": "वह कौम जो सब कुछ देने वालों पर हँसती है"
+        },
+        {
+         "en": "The shops being closed",
+         "hi": "दुकानों का बंद होना"
+        },
+        {
+         "en": "Missing his paan",
+         "hi": "पान न मिल पाना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "His thought goes from one man's death to how people treat those who serve the country.",
+        "hi": "उनकी सोच एक आदमी की मौत से इस बात तक जाती है कि लोग देश की सेवा करने वालों से कैसा बर्ताव करते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Closed shops are a detail of that day; his worry is much deeper.",
+         "hi": "बंद दुकानें उस दिन की एक बात है; उनकी चिंता कहीं गहरी है।"
+        },
+        {
+         "en": "He even decides not to stop for paan, so paan is not what he misses.",
+         "hi": "वे तो पान के लिए रुकना भी छोड़ देते हैं, इसलिए उन्हें पान की कमी नहीं खलती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Talk with an elder at home: whom do people laugh at, though they do good work for others? How could we thank them instead?",
+      "hi": "घर में किसी बड़े से बात करो: लोग किन पर हँसते हैं, जबकि वे दूसरों के लिए अच्छा काम करते हैं? हम उन्हें धन्यवाद कैसे दे सकते हैं?"
+     }
+    }
+   ]
   },
   {
    "id": "c10-hindi-jhks1-ch07-the-reed-pair",
@@ -220,7 +872,170 @@
      "pride",
      "sadness"
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Haldar Sahab had decided not to stop. Then he suddenly shouts \"Stop!\". What do you think he has seen?",
+      "hi": "हालदार साहब ने तय किया था कि वे नहीं रुकेंगे। फिर वे अचानक \"रोको!\" कहते हैं। तुम्हारे हिसाब से उन्होंने क्या देखा?"
+     },
+     "options": [
+      {
+       "id": "reed",
+       "en": "A small pair of reed spectacles on the statue",
+       "hi": "मूर्ति पर सरकंडे का छोटा-सा चश्मा"
+      },
+      {
+       "id": "marble",
+       "en": "A new marble pair",
+       "hi": "संगमरमर का नया चश्मा"
+      },
+      {
+       "id": "gone",
+       "en": "The statue has been taken away",
+       "hi": "मूर्ति हटा दी गई है"
+      }
+     ],
+     "answer": "reed"
+    },
+    {
+     "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Open the first line.",
+      "hi": "पहली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:1",
+     "expect": "line:1",
+     "say": {
+      "en": "Open the line about the reed spectacles.",
+      "hi": "सरकंडे के चश्मे वाली पंक्ति खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Choose the feeling for this line.",
+      "hi": "इस पंक्ति के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Now choose the feeling for the lines that are left.",
+      "hi": "अब बची हुई पंक्तियों के लिए भावना चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Haldar Sahab had decided not to stop, but at the crossing he shouts \"Stop!\". On the statue's eyes is a small pair of reed spectacles, the kind children make with their own hands. Captain is gone, but someone, most likely the town's children, has taken up his care for Netaji. Haldar Sahab stands at attention before the statue, and his eyes fill with tears at so small a thing.",
+      "hi": "हालदार साहब ने तय किया था कि नहीं रुकेंगे, पर चौराहे पर वे \"रोको!\" कह उठते हैं। मूर्ति की आँखों पर सरकंडे का छोटा-सा चश्मा है, वैसा जैसा बच्चे अपने हाथों से बनाते हैं। कैप्टन नहीं रहा, पर किसी ने, शायद कस्बे के बच्चों ने, नेताजी के लिए उसकी परवाह अपना ली है। हालदार साहब मूर्ति के सामने सावधान खड़े हो जाते हैं, और इतनी-सी बात पर उनकी आँखें भर आती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Who most likely made the reed spectacles?",
+        "hi": "सरकंडे का चश्मा सबसे ज़्यादा संभव है किसने बनाया?"
+       },
+       "options": [
+        {
+         "en": "Captain, before he died",
+         "hi": "कैप्टन ने, मरने से पहले"
+        },
+        {
+         "en": "The children of the town",
+         "hi": "कस्बे के बच्चों ने"
+        },
+        {
+         "en": "The municipality",
+         "hi": "नगरपालिका ने"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The story says it was the kind of spectacles children make with their own hands.",
+        "hi": "कहानी कहती है कि वह वैसा चश्मा था जैसा बच्चे अपने हाथों से बनाते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "The statue stayed bare after his death, so the reed pair came later.",
+         "hi": "उसकी मौत के बाद मूर्ति बिना चश्मे के रही, इसलिए सरकंडे का चश्मा बाद में आया।"
+        },
+        "",
+        {
+         "en": "The municipality never put spectacles on the statue; this looks like a child's handwork.",
+         "hi": "नगरपालिका ने मूर्ति पर कभी चश्मा नहीं लगवाया; यह बच्चों के हाथ का काम लगता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do Haldar Sahab's eyes fill with tears?",
+        "hi": "हालदार साहब की आँखें क्यों भर आती हैं?"
+       },
+       "options": [
+        {
+         "en": "He sees that love for the country lives on in the children",
+         "hi": "वे देखते हैं कि देश के लिए प्रेम बच्चों में ज़िंदा है"
+        },
+        {
+         "en": "The reed hurts his eyes",
+         "hi": "सरकंडा उनकी आँखों में चुभता है"
+        },
+        {
+         "en": "He is angry with the town",
+         "hi": "वे कस्बे से नाराज़ हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "He had feared the nation laughs at its givers; the reed pair shows the care has not died.",
+        "hi": "उन्हें डर था कि कौम देने वालों पर हँसती है; सरकंडे का चश्मा दिखाता है कि परवाह मरी नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The tears come from feeling, not from any hurt.",
+         "hi": "आँसू भावना से आते हैं, किसी चोट से नहीं।"
+        },
+        {
+         "en": "He stands at attention in respect; this is not anger.",
+         "hi": "वे सम्मान में सावधान खड़े होते हैं; यह ग़ुस्सा नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "What small thing could you and your friends do to show respect for people who served the country?",
+      "hi": "तुम और तुम्हारे दोस्त देश की सेवा करने वालों के प्रति सम्मान दिखाने के लिए कौन-सा छोटा काम कर सकते हो?"
+     }
+    }
+   ]
   }
  ],
  "images": []

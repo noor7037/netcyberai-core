@@ -224,7 +224,7 @@
      {
       "id": "roots",
       "text": {
-       "en": "the roots work to disengage themselves from the cracks in the veranda floor",
+       "en": "roots work to disengage from cracks in the veranda floor",
        "hi": "जड़ें बरामदे के फ़र्श की दरारों से अलग होने का काम करती हैं"
       },
       "bin": "inside",
@@ -294,7 +294,152 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The poem begins with trees kept inside a house. Where are they going?",
+      "hi": "कविता घर के अंदर रखे पेड़ों से शुरू होती है। वे कहाँ जा रहे हैं?"
+     },
+     "options": [
+      {
+       "id": "forest",
+       "en": "Out into the empty forest",
+       "hi": "बाहर ख़ाली जंगल में"
+      },
+      {
+       "id": "room",
+       "en": "Into a bigger room",
+       "hi": "किसी बड़े कमरे में"
+      },
+      {
+       "id": "shop",
+       "en": "To a shop, to be sold",
+       "hi": "बिकने के लिए दुकान पर"
+      }
+     ],
+     "answer": "forest"
+    },
+    {
+     "kind": "do",
+     "target": "card:roots",
+     "expect": "correct:roots",
+     "say": {
+      "en": "Tap the roots card and place it in the right bin.",
+      "hi": "जड़ों वाले कार्ड पर टैप करो और उसे सही डिब्बे में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:night",
+     "expect": "correct:night",
+     "say": {
+      "en": "Now place the card about the trees stumbling into the night.",
+      "hi": "अब रात में लड़खड़ाते पेड़ों वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest of the cards and press Check.",
+      "hi": "बाकी कार्ड भी छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem moves one way, from in to out. First the roots pull free from the veranda floor, the leaves strain toward the glass and the boughs shuffle under the roof. Then the trees stumble into the night, toward the forest that was empty all these days, under a moon broken like a mirror. They are leaving a place that cramped them and going back where they belong.",
+      "hi": "कविता एक ही दिशा में चलती है, अंदर से बाहर। पहले जड़ें बरामदे के फ़र्श से छूटती हैं, पत्ते शीशे की ओर तनते हैं और डालियाँ छत के नीचे सरकती हैं। फिर पेड़ रात में लड़खड़ाते हुए उस जंगल की ओर बढ़ते हैं जो इतने दिन ख़ाली था, शीशे की तरह टूटे चाँद के नीचे। वे उस जगह को छोड़ रहे हैं जहाँ उनका दम घुटता था, और वहाँ लौट रहे हैं जहाँ उनकी जगह है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why was the forest empty \"all these days\"?",
+        "hi": "जंगल \"इतने दिन\" ख़ाली क्यों था?"
+       },
+       "options": [
+        {
+         "en": "Its trees were kept inside the house",
+         "hi": "उसके पेड़ घर के अंदर रखे थे"
+        },
+        {
+         "en": "A fire had burned it",
+         "hi": "आग ने उसे जला दिया था"
+        },
+        {
+         "en": "Winter had killed the leaves",
+         "hi": "सर्दी ने पत्ते मार दिए थे"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The trees were indoors, so the forest had no place for a bird to sit or an insect to hide.",
+        "hi": "पेड़ घर के अंदर थे, इसलिए जंगल में न चिड़िया के बैठने की जगह थी, न कीड़े के छिपने की।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem names no fire. The trees are simply not there yet.",
+         "hi": "कविता में किसी आग का ज़िक्र नहीं। बस पेड़ अभी वहाँ नहीं हैं।"
+        },
+        {
+         "en": "No season is blamed. The trees are alive and on the move.",
+         "hi": "किसी मौसम को दोष नहीं दिया गया। पेड़ ज़िंदा हैं और चल रहे हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The cramped boughs are like \"newly discharged patients\". What does that show?",
+        "hi": "घुटी डालियाँ \"अस्पताल से अभी छूटे मरीज़ों\" जैसी हैं। इससे क्या पता चलता है?"
+       },
+       "options": [
+        {
+         "en": "They are sick and need medicine",
+         "hi": "वे बीमार हैं और उन्हें दवा चाहिए"
+        },
+        {
+         "en": "They want to stay indoors",
+         "hi": "वे अंदर ही रहना चाहते हैं"
+        },
+        {
+         "en": "They are weak and dazed, but going out to be free",
+         "hi": "वे कमज़ोर और सुस्त हैं, पर आज़ाद होने बाहर जा रहे हैं"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Discharged patients are half-dazed but are leaving the clinic, just as the boughs leave the house.",
+        "hi": "छूटे मरीज़ आधे सुस्त होते हैं पर अस्पताल से बाहर निकल रहे होते हैं, वैसे ही डालियाँ घर से निकलती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Discharged means they are allowed to leave; the picture is about getting out, not illness.",
+         "hi": "छूटने का मतलब है कि उन्हें जाने दिया गया; तस्वीर बाहर निकलने की है, बीमारी की नहीं।"
+        },
+        {
+         "en": "The patients are moving to the clinic doors, so they want to go out.",
+         "hi": "मरीज़ अस्पताल के दरवाज़े की ओर बढ़ रहे हैं, यानी वे बाहर जाना चाहते हैं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "The poet sits inside writing letters and hardly mentions the trees leaving. Why might someone stay quiet about a big change around them? Talk about it with a friend.",
+      "hi": "कवयित्री अंदर बैठकर चिट्ठियाँ लिखती है और पेड़ों के जाने का मुश्किल से ज़िक्र करती है। कोई अपने आसपास के बड़े बदलाव पर चुप क्यों रह सकता है? दोस्त के साथ इस पर बात करो।"
+     }
+    }
+   ]
   }
  ],
  "images": [

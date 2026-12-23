@@ -331,7 +331,152 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The poem never uses \"like\" or \"as\". So is \"The fog comes on little cat feet\" a simile or a metaphor?",
+      "hi": "कविता में \"जैसे\" या \"की तरह\" कहीं नहीं है। तो \"कोहरा बिल्ली के नन्हे पैरों से आता है\" उपमा है या रूपक?"
+     },
+     "options": [
+      {
+       "id": "simile",
+       "en": "A simile",
+       "hi": "उपमा"
+      },
+      {
+       "id": "metaphor",
+       "en": "A metaphor",
+       "hi": "रूपक"
+      },
+      {
+       "id": "neither",
+       "en": "Neither",
+       "hi": "दोनों में से कोई नहीं"
+      }
+     ],
+     "answer": "metaphor"
+    },
+    {
+     "kind": "do",
+     "target": "card:feet",
+     "expect": "correct:feet",
+     "say": {
+      "en": "Tap \"on little cat feet\" and put it in its bin.",
+      "hi": "\"बिल्ली के नन्हे पैरों से\" पर टैप करो और उसे उसके डिब्बे में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:sits",
+     "expect": "correct:sits",
+     "say": {
+      "en": "Now place the card about the fog sitting over the harbour.",
+      "hi": "अब बंदरगाह पर बैठे कोहरे वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest of the cards and press Check.",
+      "hi": "बाकी कार्ड भी छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Sandburg tells three plain things the fog does: it comes, it sits over the harbour and city, and it moves on. Then he lends the fog a cat's body: little feet and silent haunches. He never says \"like a cat\", so it is a metaphor that runs through the whole short poem. The cat helps us feel how fog arrives quietly, stays still a while, and slips away.",
+      "hi": "सैंडबर्ग कोहरे के तीन सीधे काम बताते हैं: वह आता है, बंदरगाह और शहर पर बैठता है, और चला जाता है। फिर वे कोहरे को बिल्ली का शरीर दे देते हैं: नन्हे पैर और शांत पिछले पैर। वे कहीं \"बिल्ली की तरह\" नहीं कहते, इसलिए यह रूपक है जो पूरी छोटी कविता में चलता है। बिल्ली से हम महसूस करते हैं कि कोहरा चुपचाप आता है, कुछ देर ठहरता है और खिसक जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which phrase belongs to the cat picture?",
+        "hi": "कौन-सा वाक्यांश बिल्ली की तस्वीर का है?"
+       },
+       "options": [
+        {
+         "en": "The fog comes",
+         "hi": "कोहरा आता है"
+        },
+        {
+         "en": "and then moves on",
+         "hi": "और फिर चला जाता है"
+        },
+        {
+         "en": "on silent haunches",
+         "hi": "शांत पिछले पैरों पर"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Haunches are a cat's back legs, lent to the fog.",
+        "hi": "पिछले पैर बिल्ली के हैं, जो कोहरे को दिए गए हैं।"
+       },
+       "wrong": [
+        {
+         "en": "This is simply what the fog does; nothing of the cat is in it.",
+         "hi": "यह बस कोहरे का काम है; इसमें बिल्ली का कुछ नहीं।"
+        },
+        {
+         "en": "Leaving is the fog's last act, said plainly.",
+         "hi": "जाना कोहरे का आख़िरी काम है, सीधे शब्दों में।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the cat picture tell us about the fog?",
+        "hi": "बिल्ली की तस्वीर कोहरे के बारे में क्या बताती है?"
+       },
+       "options": [
+        {
+         "en": "It comes and goes quietly, without warning",
+         "hi": "वह बिना आहट, बिना बताए आता-जाता है"
+        },
+        {
+         "en": "It is loud and frightening",
+         "hi": "वह शोर वाला और डरावना है"
+        },
+        {
+         "en": "It chases birds near the harbour",
+         "hi": "वह बंदरगाह के पास चिड़ियों का पीछा करता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A cat moves softly and silently, and so does the fog.",
+        "hi": "बिल्ली धीरे और चुपचाप चलती है, कोहरा भी वैसे ही।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem stresses silence: little feet, silent haunches.",
+         "hi": "कविता चुप्पी पर ज़ोर देती है: नन्हे पैर, शांत पिछले पैर।"
+        },
+        {
+         "en": "The poem borrows only the cat's way of moving, not its hunting.",
+         "hi": "कविता बिल्ली से सिर्फ़ उसकी चाल लेती है, शिकार नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a weather you know, like a monsoon storm or the hot loo wind. Which animal would you give it? Write two short lines in the style of \"Fog\".",
+      "hi": "कोई मौसम चुनो जिसे तुम जानते हो, जैसे मानसून का तूफ़ान या गर्म लू। उसे कौन-सा जानवर दोगे? \"फ़ॉग\" की तरह दो छोटी पंक्तियाँ लिखो।"
+     }
+    }
+   ]
   }
  ],
  "images": [

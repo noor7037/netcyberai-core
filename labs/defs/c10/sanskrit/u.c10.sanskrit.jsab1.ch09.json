@@ -872,7 +872,7 @@
      {
       "id": "av",
       "label": {
-       "en": "Avyaya: the same in every gender, number and case",
+       "en": "Avyaya: never changes its form",
        "hi": "अव्यय: हर लिंग, वचन, विभक्ति में एक-सा"
       }
      },
@@ -946,7 +946,143 @@
       }
      }
     ]
-   }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:balah",
+     "expect": "placed:balah",
+     "say": {
+      "en": "Tap बालः and choose its group.",
+      "hi": "बालः छुओ और उसका समूह चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "बालः उच्चैः वदति। बालिकाः उच्चैः वदन्ति। The doer changes in gender and number. Does उच्चैः change?",
+      "hi": "बालः उच्चैः वदति। बालिकाः उच्चैः वदन्ति। कर्ता का लिंग और वचन बदला। क्या उच्चैः बदला?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, उच्चैः stays the same",
+       "hi": "नहीं, उच्चैः वैसा ही रहा"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, it becomes उच्चाः",
+       "hi": "हाँ, उच्चाः हो गया"
+      },
+      {
+       "id": "plural",
+       "en": "Only in the plural",
+       "hi": "केवल बहुवचन में"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the other words in their groups.",
+      "hi": "बाकी शब्दों को भी उनके समूह में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The shloka gives the test: सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥ A word that stays the same in all three genders, all cases and all numbers is an अव्यय. उच्चैः, अपि and यदा pass the test. बालः and बालिका take endings (बालम्, बालिकाम्), so they are changing words.",
+      "hi": "श्लोक कसौटी देता है: सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥ जो शब्द तीनों लिंगों, सब विभक्तियों और सब वचनों में एक-सा रहे, वह अव्यय है। उच्चैः, अपि और यदा इस कसौटी पर खरे हैं। बालः और बालिका विभक्ति लेते हैं (बालम्, बालिकाम्), इसलिए ये बदलने वाले शब्द हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word is an अव्यय?",
+        "hi": "कौन-सा शब्द अव्यय है?"
+       },
+       "options": [
+        {
+         "en": "अपि",
+         "hi": "अपि"
+        },
+        {
+         "en": "बालिका",
+         "hi": "बालिका"
+        },
+        {
+         "en": "बालः",
+         "hi": "बालः"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "अपि is the same with every doer: बालः अपि, बालिका अपि, बालाः अपि.",
+        "hi": "अपि हर कर्ता के साथ एक-सा है: बालः अपि, बालिका अपि, बालाः अपि।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "बालिका changes to बालिकाम्, बालिकायाः: it takes endings.",
+         "hi": "बालिका बदलकर बालिकाम्, बालिकायाः बनता है: यह विभक्ति लेता है।"
+        },
+        {
+         "en": "बालः changes to बालम्, बालेन: it takes endings.",
+         "hi": "बालः बदलकर बालम्, बालेन बनता है: यह विभक्ति लेता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "बालः, बालम्, बालेन. Why is बालः not an अव्यय?",
+        "hi": "बालः, बालम्, बालेन। बालः अव्यय क्यों नहीं है?"
+       },
+       "options": [
+        {
+         "en": "Its ending changes with the case",
+         "hi": "विभक्ति के साथ इसका अंत बदलता है"
+        },
+        {
+         "en": "It is a short word",
+         "hi": "यह छोटा शब्द है"
+        },
+        {
+         "en": "It names a person",
+         "hi": "यह किसी व्यक्ति का नाम बताता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The test is change: a word that takes endings fails it.",
+        "hi": "कसौटी बदलाव की है: जो शब्द विभक्ति लेता है, वह अव्यय नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Length does not matter: अपि is short too, and it is an अव्यय.",
+         "hi": "लंबाई से फर्क नहीं पड़ता: अपि भी छोटा है और अव्यय है।"
+        },
+        {
+         "en": "Meaning is not the test; whether the word changes is.",
+         "hi": "अर्थ कसौटी नहीं है; शब्द बदलता है या नहीं, यही कसौटी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put सदा, अत्र and श्वः into sentences with different doers and check that they never change.",
+      "hi": "सदा, अत्र और श्वः को अलग-अलग कर्ताओं वाले वाक्यों में रखो और देखो कि ये कभी नहीं बदलते।"
+     }
+    }
+   ]
   }
  ],
  "images": [
