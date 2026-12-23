@@ -26,6 +26,7 @@ import { subjectAccess } from './modules';
 import { isSubject, nearSubject, type Subject } from './subjects';
 import { markName, withoutName } from './name-token';
 import { withBrain } from './daily-brain';
+import { readLearningMemory, withLearningMemory } from './learning-memory';
 import { drawTutorLine } from './draw-templates';
 import { loadChildSettings, meaningLangOf } from './child-settings';
 import { questionLanguage, settingLang } from './question-language';
@@ -628,6 +629,9 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   };
   // The default plan (v8's own rule: a question at medium depth, a chapter or topic whole) until the planner answers.
   const plan = prompt.usesPlan || isCheck ? defaultPlan({ classLevel: child.classLevel, subject: teach?.ctx.subject ?? known, lang: child.language, ...(prompt.visualFirst ? { visualFirst: true } : {}), ...(prompt.oneBoard ? { oneBoard: true } : {}), ...(elaborate ? { elaborate: true } : {}) }, shaped ? planOf(shape.intent).depth : input.kind === 'question' ? 'medium' : 'full', shaped ? planOf(shape.intent).questionType : undefined) : null;
+  // C655: what the tutor remembers of this child in this subject (learning-memory.ts), for a typed question only.
+  const memorySubject = known ?? tab;
+  const remembered = input.kind === 'question' && !input.check && !cacheable && !ctx.preparing && memorySubject ? await readLearningMemory(db, child.childId, memorySubject) : null;
   const build = (p: Plan | null): AiRequest => {
     const a: ResolverAsk = p ? { ...ask, plan: p } : ask;
     if (isCheck) {
@@ -637,7 +641,7 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
     // C521: under v17 a tutor persona speaks the question's language, not a fixed one.
     const persona = lang && ctx.persona ? { ...ctx.persona, language: 'both' as const } : ctx.persona;
     const brain = input.kind === 'question' && !input.check && !cacheable ? ctx.brain : null;
-    return { system: withPersona(withBrain(withDrawTemplate(withTeachingMove(withMathsSolve(withScope(prompt.system(a), a.scope), solve, elaborate), move), input.kind === 'question' && input.sketch ? input.drawTemplate : undefined), brain), persona), messages: [{ role: 'user', content: `${frame}${prompt.user(a)}` }], responseFormat: undefined };
+    return { system: withPersona(withLearningMemory(withBrain(withDrawTemplate(withTeachingMove(withMathsSolve(withScope(prompt.system(a), a.scope), solve, elaborate), move), input.kind === 'question' && input.sketch ? input.drawTemplate : undefined), brain), remembered), persona), messages: [{ role: 'user', content: `${frame}${prompt.user(a)}` }], responseFormat: undefined };
   };
   const prepared = await prepareText(db as never, { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day, childId: ctx.child.childId }, profileId, build(plan)); // w16-b4
   if (!prepared.ok) {

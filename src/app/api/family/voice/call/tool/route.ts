@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       case 'check_maths':
         return answer({ answer: checkMaths(args) });
       case 'recall':
-        return answer({ answer: { memory: await memoryFor(c.child, c.subject) } });
+        return answer({ answer: { memory: await withFamilyContext(claims, (db) => memoryFor(db, c.child, c.subject)) } });
       case 'end_or_hand_over':
         return answer({ answer: { ok: true, note: 'Say a short, kind goodbye.' } });
     }

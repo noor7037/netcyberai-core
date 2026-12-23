@@ -253,3 +253,24 @@ describe('the token route and the tool address', () => {
     expect(await day()).toBe(before);
   });
 });
+
+describe('the live call remembers the child (C655, C656)', () => {
+  it('recall and the opening brief read the subject note; a call about no subject reads none', async () => {
+    const { memoryFor } = await import('@/lib/family/live-relay-tools');
+    const asked: string[] = [];
+    const db = {
+      query: async (sql: string, params?: unknown[]) => {
+        asked.push(sql);
+        if (sql.startsWith('select summary')) {
+          expect(params).toEqual(['child-1', 'mathematics']);
+          return { rows: [{ summary: 'Mixes up numerator and denominator; pictures of pizzas help.' }] };
+        }
+        return { rows: [] };
+      },
+    };
+    expect(await memoryFor(db, 'child-1', 'mathematics')).toBe('Mixes up numerator and denominator; pictures of pizzas help.');
+    asked.length = 0;
+    expect(await memoryFor(db, 'child-1', 'general')).toBeNull();
+    expect(asked).toEqual([]);
+  });
+});

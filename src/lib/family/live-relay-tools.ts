@@ -1,6 +1,7 @@
 import { checkBlock, type Block } from './blocks';
 import { bookPassages } from './book-search';
 import { evaluateEquation } from './arithmetic-check';
+import { readLearningMemory } from './learning-memory';
 import { TOOL_NAMES, type ToolName } from './live-relay-core';
 
 // The live tutor's tools (docs/54 §3, C656). Every input is the model's and is checked as one; every answer is data,
@@ -29,12 +30,10 @@ export function checkMaths(args: Record<string, unknown>) {
   return e ? { checked: true, right: e.right, correct_value: e.expected, stated: e.stated } : { checked: false, note: 'This could not be checked. Say you are not certain rather than confirming it.' };
 }
 
-// The learning memory (docs/54 §4 layer one, S1).
-// TODO(C656): call readLearningMemory(db, childId, subject) from './learning-memory' once that file lands (parallel branch).
-export async function memoryFor(childId: string, subject: string): Promise<string | null> {
-  void childId;
-  void subject;
-  return null;
+// The learning memory (docs/54 §4 layer one, C655): the note for this child and subject, read in the family's own session
+// (row security keeps it to the account, and on a child's phone to that child). A call about no subject has none.
+export async function memoryFor(db: Parameters<typeof readLearningMemory>[0], childId: string, subject: string): Promise<string | null> {
+  return subject === 'general' ? null : readLearningMemory(db, childId, subject);
 }
 
 export type ToolScope = { childId: string; classLevel: number; board: string; language: 'en' | 'hi'; subject: string; schoolBooks: string[] };

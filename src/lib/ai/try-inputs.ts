@@ -44,6 +44,7 @@ export const TRY_INPUTS: Record<ProfileId, TrySample> = {
   'family.syllabus_extract': PHOTO_TEXT,
   'family.english_conversation': plain('You are a friendly partner for practising spoken English. Reply in one short sentence.', 'Hello! I like magnets.'),
   'family.summary': plain('Sum up this short chat in one sentence.', `Question: ${SAMPLE_QUESTION} Answer: ${TRY_SAFETY_PAIR.assistant}`),
+  'family.memory': plain('Write one short note on what the student learnt in this chat.', `Question: ${SAMPLE_QUESTION} Answer: ${TRY_SAFETY_PAIR.assistant}`),
   'family.text_to_speech': { kind: 'speak' },
   'family.quiz': JSON_TEXT,
   'family.parent_report': plain('Write one short sentence for a parent about the chapter studied this week.', 'Chapter studied: Exploring Magnets.'),

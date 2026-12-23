@@ -626,6 +626,8 @@ ALLOWED_PERMISSIVE = (
         # C656: the live call's one-time relay tickets. family_app may only insert a ticket for its own account; no role
         # reads the table through row security (the relay takes a row as the database owner).
         ("control.live_relay_tickets", "live_relay_tickets_own_insert"),
+        # C655: what the tutor remembers of a child in a subject; own account only (restrictive twins below).
+        ("family.learning_memory", "learning_memory_own"),
         # E1 (C382): a child's live English practice sessions and turns; own account only (restrictive twins below).
         ("family.english_live_sessions", "english_live_sessions_own"),
         ("family.english_live_turns", "english_live_turns_own"),
@@ -1362,6 +1364,11 @@ REQUIRED_RESTRICTIVE = {
     # C644 follow-up: own account; on a child's own phone that child only.
     ("family.child_topic_answers", "child_topic_answers_own_only"),
     ("family.child_topic_answers", "child_topic_answers_one_child"),
+    # C655: own account; on a child's own phone that child only, and only the parent's session writes.
+    ("family.learning_memory", "learning_memory_own_only"),
+    ("family.learning_memory", "learning_memory_one_child"),
+    ("family.learning_memory", "learning_memory_parent_adds"),
+    ("family.learning_memory", "learning_memory_parent_changes"),
     # E1 (C382): own account only.
     ("family.english_live_sessions", "english_live_sessions_own_only"),
     ("family.english_live_turns", "english_live_turns_own_only"),

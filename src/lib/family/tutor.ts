@@ -12,6 +12,7 @@ import { consentState } from './consent';
 import { photoGate } from './photo-gate';
 import { isSubject } from './subjects';
 import { explanationText, WORKED_MARK, TUTOR_FILE_MAX_BYTES, TUTOR_FILES_PER_TURN, TUTOR_TEXT_MAX, isTutorFileType, keptTutorBlocks, sniffTutorFile, type FeedTurn, type TutorFileType, type TutorTurn } from './tutor-shape';
+import { forgetLearningMemory } from './learning-memory';
 
 // The shared tutor window's history and files (S2, C375; docs/37 §4 Wave 2), on the family's own transaction (the
 // family_app role; every tutor table's policies keep each row to its own account, and on a child's own phone to that
@@ -826,8 +827,11 @@ export async function clearConversation(db: Db, storage: DirectUploadStorage, ac
     `select account_id, attachment_id, mime, storage_key from family.tutor_attachments where conversation_id = $1 and account_id = $2`,
     [conversationId, accountId]
   );
+  // C655: the learning memory of that child and subject was written from these words too, so it goes with them.
+  const { rows: was } = await db.query(`select child_id, subject from family.tutor_conversations where conversation_id = $1 and account_id = $2`, [conversationId, accountId]);
   const gone = await db.query(`delete from family.tutor_conversations where conversation_id = $1 and account_id = $2`, [conversationId, accountId]);
   if ((gone.rowCount ?? 0) === 0) return false;
+  if (was[0]) await forgetLearningMemory(db, accountId, String(was[0].child_id), String(was[0].subject));
   await removeFiles(storage, keysOf(files));
   return true;
 }
