@@ -54,6 +54,7 @@ export type ProfileId =
   | 'family.syllabus_extract'
   | 'family.english_conversation'
   | 'family.summary'
+  | 'family.memory'
   | 'family.text_to_speech'
   | 'family.quiz'
   | 'family.parent_report'
@@ -111,6 +112,7 @@ export const PROFILES: readonly AiProfile[] = [
   // W9-A (C406): the running summary of a tutor chat, rewritten every fifth child turn from the chat's own questions
   // and the tutor's explanations, so a follow-up is answered with the chat in view. Carries the child's words.
   { id: 'family.summary', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 15_000, firstTextMs: 6_000 },
+  { id: 'family.memory', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 30_000 },
   // C386 (Wave 4 slice 2): the server voice. It reads the chapter reader's narration (NetCyberAI's own text) and the live
   // English partner's checked replies, which are made from a child's words, so it is a children's-words profile: only a
   // provider cleared for minors in Control may speak, as for every such profile. It speaks only text the server holds

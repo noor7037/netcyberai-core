@@ -84,6 +84,8 @@ FAMILY_DOORS = {
         "src/app/api/family/chapter-request/route.ts",
         "src/app/api/family/account/route.ts",
         "src/app/api/family/children/[childId]/route.ts",
+        # The server voice's audio for published lesson text (C654): the private family-voice-cache bucket.
+        "src/lib/family/voice-cache.ts",
     },
     # Voice input applies the 12-digit rule to the words it hears before they are shown (M2-7, C281).
     "@/lib/privacy/aadhaar": {"src/lib/family/voice.ts"},
@@ -141,7 +143,7 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/app/(admin)/control/content/careers/page.tsx": {"@/lib/family/careers/catalog", "@/lib/family/careers/labels"},
     "src/app/api/control/content/careers/route.ts": {"@/lib/family/careers/catalog", "@/lib/family/careers/importer"},
     # The push job (M3-8b, C339) is registered with the others; it runs inside each account's own family session.
-    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention"},
+    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention", "@/lib/family/learning-memory"},
     # W16-B4: the gateway meters and caps a child's text turns by the family's cap numbers; Control's Family settings write them.
     "src/lib/ai/platform.ts": {"@/lib/family/tutor-meter"},
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},

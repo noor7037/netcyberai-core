@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'fs';
+import fs, { existsSync, readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { BOOKS, bookChapter, bookFor, bookHref, booksFromRegistry, readerSrc, type ReaderIndex } from '@/lib/family/books';
@@ -136,10 +136,12 @@ describe('the reader’s files served under /family/learn/', () => {
   });
 });
 
-describe('the reader\'s files are never served stale (W24)', () => {
-  it('pages, scripts, styles and data are checked on every load; pictures keep a week', async () => {
+describe('the reader\'s files are never served stale (W24, C657)', () => {
+  it('pages and unversioned scripts are checked on every load; data keeps five minutes; pictures a week; tagged files a year', async () => {
     const { learnCacheControl, sameTag } = await import('@/lib/family/learn-files');
-    for (const p of ['reader/reader.js', 'reader/index.html', 'reader/reader.css', 'reader/content/c10/science/index.json', 'labs/engine.js', 'labs/templates/beaker.js', 'labs/defs/c10/science/x.json']) expect(learnCacheControl(p), p).toBe('private, no-cache');
+    for (const p of ['reader/reader.js', 'reader/index.html', 'reader/reader.css', 'labs/engine.js', 'labs/templates/beaker.js']) expect(learnCacheControl(p), p).toBe('private, no-cache');
+    for (const p of ['reader/content/c10/science/index.json', 'labs/defs/c10/science/x.json']) expect(learnCacheControl(p), p).toBe('private, max-age=300, stale-while-revalidate=86400');
+    expect(learnCacheControl('reader/reader.js', true)).toBe('private, max-age=31536000, immutable');
     expect(learnCacheControl('labs/assets/c10/science/a.640.webp')).toBe('private, max-age=604800');
     expect(sameTag('"abc"', '"abc"')).toBe(true);
     expect(sameTag('W/"abc", "x"', '"abc"')).toBe(true);
@@ -188,5 +190,43 @@ describe('a state board’s child reads the NCERT books until the app has their 
 
   it('a board that is not a state board never falls back to NCERT', () => {
     for (const board of ['CISCE', 'NIOS', 'IB', 'CAIE']) expect(bookFor({ board, classLevel: 8, subject: 'science' }), board).toBeNull();
+  });
+});
+
+describe('the reader opens at once (C657)', () => {
+  it('names the script and style by their own bytes, in the page the learn route serves', async () => {
+    const { fileTag, isCurrentVersion, readerAssets, versionReaderPage } = await import('@/lib/family/reader-assets');
+    const assets = readerAssets();
+    expect(assets).not.toBeNull();
+    const js = fileTag(fs.readFileSync(path.join(ROOT, 'reader/reader.js')));
+    const css = fileTag(fs.readFileSync(path.join(ROOT, 'reader/reader.css')));
+    expect(assets).toEqual({ js: `/family/learn/reader/reader.js?v=${js}`, css: `/family/learn/reader/reader.css?v=${css}` });
+    const page = versionReaderPage(fs.readFileSync(path.join(ROOT, 'reader/index.html'), 'utf8'), assets);
+    expect(page).toContain(`<script src="reader.js?v=${js}"></script>`);
+    expect(page).toContain(`href="reader.css?v=${css}"`);
+    expect(page).not.toMatch(/reader\.(js|css)\?v=11/);
+    expect(isCurrentVersion('reader/reader.js', js)).toBe(true);
+    expect(isCurrentVersion('reader/reader.js', 'old')).toBe(false);
+    expect(isCurrentVersion('reader/reader.js', null)).toBe(false);
+    expect(isCurrentVersion('reader/content/books.json', js)).toBe(false);
+    expect(versionReaderPage('<script src="reader.js?v=11"></script>', null)).toBe('<script src="reader.js?v=11"></script>');
+  });
+
+  it('asks for the chapter and the book list it needs by the reader\'s own addresses', async () => {
+    const { chapterData } = await import('@/lib/family/reader-assets');
+    const found = bookChapter('u.c10.science.jesc1.ch01');
+    expect(found).not.toBeNull();
+    const [index, chapter] = chapterData(found!.book, found!.chapter);
+    const src = readerSrc(found!.book, found!.chapter, 'en');
+    expect(chapter).toBe(`/family/learn/reader/content/${src.split('#')[1]}.json`);
+    expect(fs.existsSync(path.join(ROOT, chapter.replace('/family/learn/', '')))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, index.replace('/family/learn/', '')))).toBe(true);
+  });
+
+  it('the reader\'s page no longer waits for the web fonts, and the reader asks for the chapter with its list', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'reader/index.html'), 'utf8');
+    expect(html).not.toMatch(/rel="stylesheet" href="https:\/\/fonts/);
+    const js = fs.readFileSync(path.join(ROOT, 'reader/reader.js'), 'utf8');
+    expect(js).toContain("Promise.all([loadIndex().catch(() => null), openChapter(file + '.json', null)])");
   });
 });

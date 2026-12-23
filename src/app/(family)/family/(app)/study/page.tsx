@@ -32,6 +32,7 @@ import { activeLinks, schoolBooksFor, schoolStudyFor } from '@/lib/family/school
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { bookFor, bookHref } from '@/lib/family/books';
+import { readerAssets } from '@/lib/family/reader-assets';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
 
@@ -174,8 +175,13 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   ];
   const tabHref = (s: string) => `/family/study?subject=${s}`;
   const w = familyWords(lang, [...UNDERSTAND_KEYS, 'fam.school.syllabusTitle', 'fam.school.syllabusAsk', 'fam.school.tonightTitle', 'fam.school.tonightLead', 'fam.school.tonightAsk'] as MessageKey[]);
+  // C657: with a book on this page, the reader's script and style are fetched while the child chooses (and the server
+  // that sends them is woken), so the chapter tapped next opens without waiting for them.
+  const warm = book ? readerAssets() : null;
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
+      {warm && <link rel="prefetch" href={warm.js} as="script" />}
+      {warm && <link rel="prefetch" href={warm.css} as="style" />}
       <SubPageHeader back="/family" backLabel={t(lang, 'fam.nav.home')} kicker={kicker} title={t(lang, 'fam.study.title')} subject={subject} wide />
       <main data-study-main className="relative mx-auto -mt-8 flex w-full max-w-none flex-1 flex-col gap-4 px-2 pb-[calc(var(--fam-bottom,0px)+5.25rem)] sm:px-3 lg:max-w-[68rem]">
         <StudySearch w={familyWords(lang, SEARCH_KEYS)} />

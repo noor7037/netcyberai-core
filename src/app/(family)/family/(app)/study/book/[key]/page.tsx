@@ -22,9 +22,11 @@ import { tutorParts } from '@/lib/family/tutor-parts';
 import { TUTOR_KEYS } from '@/lib/family/tutor-words';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { voiceDay } from '@/lib/family/voice';
+import { serverVoiceReady } from '@/lib/family/voice-out';
 import { VOICE_KEYS } from '@/lib/family/voice-words';
 import { familyWords } from '@/lib/family/words';
 import { indiaDate } from '@/lib/time/india';
+import { chapterData, readerAssets } from '@/lib/family/reader-assets';
 import { t } from '@/lib/i18n';
 
 // A chapter of the child's book in the NetCyberAI chapter reader (founder, 9 Nov 2026): topic by topic, with its
@@ -59,7 +61,9 @@ export default async function BookChapterPage({ params, searchParams }: { params
   // W16-B5: "Call <tutor>" in the chapter's tutor window: the call opens on this chapter (and the topic the child is on).
   const callOn = voice !== null && tutorParts(switches).call;
   const files = tutorOn && TUTOR_READS_FILES && (await familyPageRead(page, (db) => photoGate(db, page.session.accountId, child))) === null;
-  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : []), ...(callOn ? (['fam.tutors.callWith', 'fam.call.tutorDefault'] as const) : [])]);
+  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', 'fam.voiceOut.phone', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : []), ...(callOn ? (['fam.tutors.callWith', 'fam.call.tutorDefault'] as const) : [])]);
+  // C654: the server voice reads the book when Control has set one up.
+  const serverVoice = await familyPageRead(page, (db) => serverVoiceReady(db, page.session.accountId));
   // The reader keeps the child's place and what was read on this device, under this child's id (the address carries it).
   // W23: the child's "follow the voice" switch reaches the reader in its address.
   const settings = await familyPageRead(page, (db) => loadChildSettings(db, page.session.accountId, child.childId));
@@ -70,8 +74,16 @@ export default async function BookChapterPage({ params, searchParams }: { params
   const drawing = switchOn(switches, DRAW_MODULE) ? templateForChapter([found.chapter.key, found.chapter.catalogKey], child.classLevel) : null;
   const drawOpen = drawing && drawing.parentGate ? await familyPageRead(page, (db) => drawAllowed(db, page.session.accountId, child.childId)) : true;
   const src = `${readerSrc(found.book, found.chapter, lang).replace('#', `&host=family&child=${encodeURIComponent(child.childId)}${settings.autoScroll ? '' : '&follow=0'}#`)}${part}`;
+  // C657: the reader's script, style and this chapter's data are asked for now, beside the reader's own page, instead of
+  // one after another once it has loaded; the reader then finds them in the phone's cache.
+  const assets = readerAssets();
   return (
     <div lang={lang}>
+      {assets && <link rel="preload" href={assets.js} as="script" />}
+      {assets && <link rel="preload" href={assets.css} as="style" />}
+      {chapterData(found.book, found.chapter).map((href) => (
+        <link key={href} rel="preload" href={href} as="fetch" crossOrigin="anonymous" />
+      ))}
       <BookChapter
         src={src}
         title={title}
@@ -79,6 +91,7 @@ export default async function BookChapterPage({ params, searchParams }: { params
         subject={subject ?? 'science'}
         back={{ href: `/family/study?subject=${found.book.subject}`, label: t(lang, 'fam.study.title') }}
         w={w}
+        serverVoice={serverVoice}
         childName={child.firstName}
         tutor={tutorOn ? { voice, files, homework: switchOn(switches, 'homework'), call: callOn } : null}
         draw={

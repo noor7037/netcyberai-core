@@ -22,6 +22,9 @@ import { activeLinks, linkedSchool, notifyOff, schoolOverview, studyBrainFor } f
 import { StudyPrioritiesSection, type PriorityChild } from '@/components/family/StudyPrioritiesSection';
 import { STUDY_PRIORITY_KEYS } from '@/lib/family/study-priority-words';
 import { listPriorities } from '@/lib/family/study-priorities';
+import { LearningMemorySection, type MemoryChild } from '@/components/family/LearningMemorySection';
+import { listLearningMemory } from '@/lib/family/learning-memory';
+import { LEARNING_MEMORY_KEYS } from '@/lib/family/learning-memory-words';
 import { PinGate } from '@/components/family/PinGate';
 import { TutorToday, type TutorTodayRow } from '@/components/family/TutorToday';
 import { tutorDay } from '@/lib/family/tutor-meter';
@@ -283,6 +286,14 @@ export default async function FamilyParentPage() {
       });
     }
   }
+  // C655: what the tutor remembers of each child, subject by subject.
+  const memoryKids: MemoryChild[] = page.consents.study_core
+    ? await familyPageRead(page, async (db) => {
+        const out: MemoryChild[] = [];
+        for (const c of page.children.filter((k) => !isPrePrimary(k.classLevel))) out.push({ childId: c.childId, firstName: c.firstName, notes: await listLearningMemory(db, page.session.accountId, c.childId) });
+        return out;
+      })
+    : [];
   // What needs the parent now (W6-F): one line and one action each.
   const needs: ParentNeed[] = [];
   const declined = own.requests.filter((r) => r.status === 'declined').length;
@@ -363,7 +374,12 @@ export default async function FamilyParentPage() {
             </div>
           ),
           week: <TutorToday rows={tutorToday} lang={lang} />,
-          childSettings: <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />,
+          childSettings: (
+            <>
+              <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />
+              <LearningMemorySection w={familyWords(lang, LEARNING_MEMORY_KEYS)} children={memoryKids} />
+            </>
+          ),
           // The phones row shows only when there is something in it.
           children:
             (page.children.length > 0 && (phoneLinking || phones.length > 0)) || focus ? (
