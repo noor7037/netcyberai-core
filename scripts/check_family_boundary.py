@@ -84,6 +84,8 @@ FAMILY_DOORS = {
         "src/app/api/family/chapter-request/route.ts",
         "src/app/api/family/account/route.ts",
         "src/app/api/family/children/[childId]/route.ts",
+        # The server voice's audio for published lesson text (C654): the private family-voice-cache bucket.
+        "src/lib/family/voice-cache.ts",
     },
     # Voice input applies the 12-digit rule to the words it hears before they are shown (M2-7, C281).
     "@/lib/privacy/aadhaar": {"src/lib/family/voice.ts"},
@@ -115,6 +117,11 @@ FAMILY_DOORS = {
     # Tutor videos (C522; C530 records it): the hide rule for a reviewed video, the same rule as content.video_hidden.
     # Constants and one pure function, no server code, so the phone's bundle can use it.
     "@/lib/ai/video-review-rule": {"src/lib/family/videos.ts"},
+    # The live tutor call (C656): the call's brief carries the one set of live safety rules, scrubbed of names as every
+    # model call is; the relay asks back at the site's own public address (a constant).
+    "@/lib/ai/adapters/realtime-safety": {"src/lib/family/live-relay-call.ts"},
+    "@/lib/ai/preprocess": {"src/lib/family/live-relay-call.ts"},
+    "@/lib/site-config": {"src/lib/family/live-relay-call.ts"},
 }
 # Packages and the framework, allowed everywhere.
 # pdfjs-dist (W4-1, C385): the tutor reads an attached PDF's text layer on the server. A file parser, not a vendor: no
@@ -141,7 +148,7 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/app/(admin)/control/content/careers/page.tsx": {"@/lib/family/careers/catalog", "@/lib/family/careers/labels"},
     "src/app/api/control/content/careers/route.ts": {"@/lib/family/careers/catalog", "@/lib/family/careers/importer"},
     # The push job (M3-8b, C339) is registered with the others; it runs inside each account's own family session.
-    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention"},
+    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention", "@/lib/family/learning-memory"},
     # W16-B4: the gateway meters and caps a child's text turns by the family's cap numbers; Control's Family settings write them.
     "src/lib/ai/platform.ts": {"@/lib/family/tutor-meter"},
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},
@@ -287,6 +294,10 @@ def check_sources(root: Path) -> list[str]:
                         # The tutor's animation list (v21; C530 records it): public/anim/index.json names the app's own
                         # animation files and their tags, data only; src/lib/family/visuals/anim-source.ts reads it.
                         if landed == "public/anim/index.json":
+                            continue
+                        # The live tutor call's relay (C656): its pure logic has one copy, beside the Edge Function that
+                        # runs it, with no imports of its own; this one file re-exports it.
+                        if landed == "supabase/functions/live-relay/core" and rel == "src/lib/family/live-relay-core.ts":
                             continue
                         problems.append(f"{rel}: family code may not import {mod}")
                         continue

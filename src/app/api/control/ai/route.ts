@@ -58,7 +58,8 @@ export async function POST(req: NextRequest) {
     const stepUp = await requireStepUp(req, guard.claims);
     if (stepUp) return stepUp;
     const providerId = str(b.providerId, 40);
-    const apiKey = str(b.apiKey, 400);
+    // Vertex AI also takes a service account's JSON key (C656), a few thousand characters.
+    const apiKey = str(b.apiKey, providerId === 'vertex_ai' ? 8000 : 400);
     const accountId = str(b.accountId, 200);
     const token = str(b.token, 400);
     if (providerId === 'workers-ai' && accountId !== null && token !== null) result = await withPlatformService((db) => setWorkersCredential(db, by, accountId, token));

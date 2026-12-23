@@ -11,6 +11,7 @@ import { aiEncryptionKey, unsealAiKey, type SealedRow } from './credentials';
 import { countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
 import { takeTextTurn, tutorLimits } from '@/lib/family/tutor-meter';
 import { scrubRequest } from './preprocess';
+import { parseServiceAccount, serviceAccountToken, VERTEX_LOCATION } from './adapters/google-service-account';
 import { admit, type Admission } from './gateway/circuit';
 import { recordAttempts, type Attempt, type LedgerSource } from './gateway/ledger';
 import { TRY_JSON_ASK, TRY_PHOTO_ASK, TRY_SAFETY_PAIR, TRY_SPOKEN, TRY_INPUTS } from './try-inputs';
@@ -54,6 +55,7 @@ export type ProfileId =
   | 'family.syllabus_extract'
   | 'family.english_conversation'
   | 'family.summary'
+  | 'family.memory'
   | 'family.text_to_speech'
   | 'family.quiz'
   | 'family.parent_report'
@@ -111,6 +113,7 @@ export const PROFILES: readonly AiProfile[] = [
   // W9-A (C406): the running summary of a tutor chat, rewritten every fifth child turn from the chat's own questions
   // and the tutor's explanations, so a follow-up is answered with the chat in view. Carries the child's words.
   { id: 'family.summary', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 15_000, firstTextMs: 6_000 },
+  { id: 'family.memory', carriesChildWords: true, capability: 'text', audience: 'family', callMs: 30_000 },
   // C386 (Wave 4 slice 2): the server voice. It reads the chapter reader's narration (NetCyberAI's own text) and the live
   // English partner's checked replies, which are made from a child's words, so it is a children's-words profile: only a
   // provider cleared for minors in Control may speak, as for every such profile. It speaks only text the server holds
@@ -941,7 +944,11 @@ async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input:
   const checked = await checkProfile(db, ctx, profileId, 'realtime', env, testing);
   if (!checked.ok) return checked;
   const { profile, row, chain, providers } = checked;
-  const usable = await usableLinks(db, chain, providers, env, (p) => realtimeAdapterFor(p));
+  // A relayed provider's key never becomes a phone's token (C656): prepareRelayedCall below is its only door.
+  const usable = await usableLinks(db, chain, providers, env, (p) => {
+    const a = realtimeAdapterFor(p);
+    return a?.relayed ? null : a;
+  });
   if (usable.length === 0) return { ok: false, reason: 'not_switched_on' };
   const ledger = ledgerOf(ctx, profile, row);
   const { admitted: ready, skipped } = await gateLinks(db, usable);
@@ -984,6 +991,52 @@ async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input:
     return { result: { ok: false, reason: 'failed' }, record };
   };
   return { ok: true, session: { send } };
+}
+
+// ---- the relayed live voice (C656) -----------------------------------------------------------------------------------
+
+// Whether the profile's own route goes through our relay (its first provider gives no token a phone may hold).
+export async function isRelayedRoute(db: Sql, profileId: ProfileId): Promise<boolean> {
+  const row = await profileRow(db, profileId);
+  const chain = row ? chainOf(row) : null;
+  return !!chain && realtimeAdapterFor(chain[0].provider)?.relayed === true;
+}
+
+// The same gates as a token (switched on, cleared for minors on the whole chain, capable, a key that opens, the
+// circuit, one place from the family's daily requests), for the server's own relay. `apiKey` is for that relay alone:
+// it must never reach a phone or a log. Counted and written to the ledger here, in the caller's transaction, as the
+// block is handed to the relay (what the relay's own session then does is not seen here).
+export type RelayedCall = { ok: true; provider: string; model: string; apiKey: string } | { ok: false; reason: AiRefusal };
+export async function prepareRelayedCall(db: Sql, ctx: AiContext, profileId: ProfileId): Promise<RelayedCall> {
+  const env = process.env;
+  const testing = await testingModeOn(db);
+  const checked = await checkProfile(db, ctx, profileId, 'realtime', env, testing);
+  if (!checked.ok) return checked;
+  const { profile, row, chain, providers } = checked;
+  const usable = await usableLinks(db, chain, providers, env, (p) => {
+    const a = realtimeAdapterFor(p);
+    return a?.relayed ? a : null;
+  });
+  if (usable.length === 0) return { ok: false, reason: 'not_switched_on' };
+  const ledger = ledgerOf(ctx, profile, row);
+  const { admitted, skipped } = await gateLinks(db, usable);
+  const first = admitted[0];
+  if (!first) {
+    await recordAttempts(db, ledger, skipped, 'live');
+    return { ok: false, reason: 'failed' };
+  }
+  if (!(await takeCap(db, ctx, profile, first.link, testing))) return { ok: false, reason: 'cap_reached' };
+  await count(db, ctx.day, profile.id, first.link, { requests: 1 });
+  await recordAttempts(db, ledger, [...skipped, attemptOf(first, { ok: true, tokensIn: 0, tokensOut: 0 }, { streamed: false, elapsedMs: 0, limitMs: 1 }).attempt], 'live');
+  return { ok: true, provider: first.link.provider, model: first.link.model, apiKey: first.apiKey };
+}
+
+// What the relay signs in with: an express key as it is; of a service account only a short access token, with its
+// project and our region. null: Google gave no token. A network call: hold no database connection over it.
+export async function relayAuth(apiKey: string): Promise<{ kind: 'express'; apiKey: string } | { kind: 'service_account'; token: string; project: string; location: string } | null> {
+  if (!parseServiceAccount(apiKey)) return { kind: 'express', apiKey };
+  const t = await serviceAccountToken(apiKey);
+  return t.ok ? { kind: 'service_account', token: t.token, project: t.projectId, location: VERTEX_LOCATION } : null;
 }
 
 // ---- moderation (W2, C314) -------------------------------------------------------------------------------------------
