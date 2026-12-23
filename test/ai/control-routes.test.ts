@@ -106,6 +106,8 @@ describe('who is let in', () => {
       // The live English tutor's replies (E1, C382): a child's words; no provider until the founder chooses one.
       expect.objectContaining({ profileId: 'family.english_conversation', carriesChildWords: true, providerId: null, enabled: true, usesPrompt: true }),
       expect.objectContaining({ profileId: 'family.homework', carriesChildWords: true, providerId: null, enabled: true }),
+      // C655: the tutor's learning memory (the child's questions); no provider until both of its services are cleared.
+      expect.objectContaining({ profileId: 'family.memory', carriesChildWords: true, providerId: null, enabled: true, usesPrompt: true }),
       // The safety check (C314): chosen by the founder after clearing Workers AI.
       expect.objectContaining({ profileId: 'family.moderation', carriesChildWords: true, providerId: null, enabled: true }),
       // W16-A1: the weekly parent report (counts and chapter names only); no provider until Control routes it.
