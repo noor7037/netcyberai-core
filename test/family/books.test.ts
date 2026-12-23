@@ -30,7 +30,7 @@ describe('the child’s book in Study (founder, 9 Nov 2026)', () => {
     expect(book!.chapters.map((c) => c.number)).toContain(4);
     expect(book!.chapters.find((c) => c.number === 4)?.catalogKey).toBe('cbse.c10.mathematics.u2.ch03');
     const text = readFileSync(path.join(ROOT, 'data/catalog/cbse-2026-27-maths-science.csv'), 'utf8');
-    const chapters = new Map(readCatalogCsv(text, '2026-11-11').lines.filter((l) => l.board === 'CBSE' && l.classLevel === 10 && l.subject === 'mathematics' && l.level === 'chapter').map((l) => [l.key, l.titleEn]));
+    const chapters = new Map(readCatalogCsv(text, '2026-12-22').lines.filter((l) => l.board === 'CBSE' && l.classLevel === 10 && l.subject === 'mathematics' && l.level === 'chapter').map((l) => [l.key, l.titleEn]));
     const word = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '').slice(0, 7);
     // Where NCERT and the CBSE syllabus name the same chapter differently (NCERT's title, CBSE's title).
     const SAME = new Map([['Some Applications of Trigonometry', 'HEIGHTS AND DISTANCES']]);
@@ -58,7 +58,7 @@ describe('the child’s book in Study (founder, 9 Nov 2026)', () => {
   it('each book chapter names a chapter of CBSE’s own Class 10 Science catalog, once, and the title matches', () => {
     const text = readFileSync(path.join(ROOT, 'data/catalog/cbse-2026-27-maths-science.csv'), 'utf8');
     const chapters = new Map(
-      readCatalogCsv(text, '2026-11-09')
+      readCatalogCsv(text, '2026-12-22')
         .lines.filter((l) => l.board === 'CBSE' && l.classLevel === 10 && l.subject === 'science' && l.level === 'chapter')
         .map((l) => [l.key, l.titleEn])
     );
@@ -72,8 +72,8 @@ describe('the child’s book in Study (founder, 9 Nov 2026)', () => {
       // The same chapter: its title starts with the same word (Control and co-ordination / Control and Coordination).
       expect(word(chapters.get(c.catalogKey)!), c.key).toBe(word(c.title.en.replace(/^How do Organisms /, '')));
     }
-    // Light, the Human Eye and Electricity have no chapter in that catalog yet.
-    expect(book.chapters.filter((c) => !c.catalogKey).map((c) => c.number)).toEqual([9, 10, 11]);
+    // Light, the Human Eye and Electricity have their catalog chapters since 2026-12-22 (data/catalog/README.md).
+    expect(book.chapters.filter((c) => !c.catalogKey).map((c) => c.number)).toEqual([]);
   });
 });
 
