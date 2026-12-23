@@ -45,6 +45,7 @@ export function GET() {
     `- **${studentAppName}** (${absoluteUrl('/products/family-app')}): Student and parent app (web and Android) — AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link.`,
     `- **${focusAppName}** (${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android companion app by ${companyName} that keeps distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- **A School Day vs. ${productName}** (${absoluteUrl('/compare/school-day')}): Side-by-side comparison of paper registers, class chat groups, Excel marks and manual fee books against ${productName}.`,
+    `- **In Hindi:** ${absoluteUrl('/hi/school-management-software')} (school management software) and ${absoluteUrl('/hi/school-fee-software')} (school fee software).`,
     '',
     '## Connecting an AI assistant (MCP)',
     `- **What it is** (${absoluteUrl('/features/connect-ai-assistant')}): ${productName} runs a remote Model Context Protocol (MCP) server with OAuth sign-in. A principal or office admin connects ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} through the assistant's custom-connector setting and asks about the school in plain words. Teachers can connect only after the principal switches teachers on, and then see only their own classes.`,

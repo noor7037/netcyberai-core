@@ -46,6 +46,8 @@ export interface PageMetaInput {
   description: string;
   // Skip the " | NetCyberAI" title template (home page, long blog headlines).
   absoluteTitle?: boolean;
+  // The page's own language when it is not the site's English (the Hindi pages under /hi, C659).
+  language?: 'hi';
 }
 
 export const pageMeta = {
@@ -234,6 +236,20 @@ export const pageMeta = {
     description:
       'Compare how an Indian school handles attendance, homework, marks, report cards, fees and parent updates on paper and chat groups versus SchoolingRoot.',
   },
+  hiSchoolManagement: {
+    path: '/hi/school-management-software',
+    title: 'स्कूल मैनेजमेंट सॉफ्टवेयर',
+    description:
+      'भारतीय स्कूलों के लिए स्कूल मैनेजमेंट सॉफ्टवेयर (ERP): हाज़िरी, होमवर्क, फीस, UPI, परीक्षा, रिपोर्ट कार्ड, अभिभावकों से बात, एक रिकॉर्ड पर। पहला महीना मुफ़्त।',
+    language: 'hi',
+  },
+  hiSchoolFees: {
+    path: '/hi/school-fee-software',
+    title: 'स्कूल फीस सॉफ्टवेयर',
+    description:
+      'स्कूल फीस सॉफ्टवेयर: फीस ढांचे से बकाया, छूट और RTE, समय पर रिमाइंडर, UPI से सीधे स्कूल के अपने बैंक खाते में भुगतान, और बैंक से मिलान के बाद ही रसीद।',
+    language: 'hi',
+  },
 } satisfies Record<string, PageMetaInput>;
 
 export function absoluteUrl(path: string): string {
@@ -243,9 +259,11 @@ export function absoluteUrl(path: string): string {
 export function buildMetadata(
   input: PageMetaInput & { type?: 'website' | 'article'; publishedTime?: string }
 ): Metadata {
-  const { path, title, description, absoluteTitle = false, type = 'website', publishedTime } = input;
+  const { path, title, description, absoluteTitle = false, type = 'website', publishedTime, language } = input;
   const url = absoluteUrl(path);
-  const shared = { title, description, url, siteName: productName, locale: ogLocale };
+  const locale = language === 'hi' ? 'hi_IN' : ogLocale;
+  const pageLanguage = language === 'hi' ? 'hi-IN' : siteLanguage;
+  const shared = { title, description, url, siteName: productName, locale };
   // The page's own card (C471): /og plus the page's path, drawn at build by src/app/og/[[...path]]/route.tsx.
   const ogImage = { url: path === '/' ? '/og' : `/og${path}`, ...ogImageSize, alt: `${productName}: ${title}` };
 
@@ -270,7 +288,7 @@ export function buildMetadata(
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, languages: { [siteLanguage]: url } },
+    alternates: { canonical: url, languages: { [pageLanguage]: url } },
     openGraph,
     twitter: { card: 'summary_large_image' },
   };
