@@ -9,6 +9,7 @@ export const SUBJECT_IDS = [
   'english',
   'hindi',
   'sanskrit',
+  'hindi_b',
   'physics',
   'chemistry',
   'biology',
@@ -20,6 +21,9 @@ export const SUBJECT_IDS = [
   'political_science',
   'computer_science',
   'informatics_practices',
+  'information_technology',
+  'artificial_intelligence',
+  'computer_applications',
   'psychology',
   'sociology',
 ] as const;
