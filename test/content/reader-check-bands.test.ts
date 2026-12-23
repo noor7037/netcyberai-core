@@ -186,3 +186,23 @@ describe('Classes 6–8: middle band', () => {
     expect(run(ch).out).toContain('thinking question');
   });
 });
+
+describe('every band: filler text', () => {
+  it('refuses answer options and explanations that read only "en" and "hi"', () => {
+    for (const ch of [prepChapter(), middleChapter()]) {
+      const item = ch.topics[0].check.items[0];
+      item.options = item.options.map(() => T('en', 'hi'));
+      item.why = item.why.map(() => T('en', 'hi'));
+      const r = run(ch);
+      expect(r.ok).toBe(false);
+      expect(r.out).toContain('filler, not words a child can read');
+    }
+  });
+  it('accepts real one-word answers such as "Undefined" and "None"', () => {
+    const ch = middleChapter();
+    const item = ch.topics[0].check.items[0];
+    item.options[1] = T('Undefined', 'अपरिभाषित');
+    item.options[2] = T('None', 'कोई नहीं');
+    expect(run(ch).out).toContain(': ok');
+  });
+});

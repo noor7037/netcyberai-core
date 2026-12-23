@@ -44,6 +44,19 @@ for (const file of files) {
   // Founder (12 Nov 2026): nothing in a chapter points outside the app: no web address in any text, picture or credit
   // (the SVG namespace is the only address allowed). A photo's credit names the author, site and licence as words.
   { const outside = JSON.stringify(ch).replace(/http:\/\/www\.w3\.org\/[0-9]{4}\/(svg|xlink)/g, '').match(/https?:\/\/[^\s"'<>]+|\bwww\.[a-z0-9-]+\.[a-z]/i); if (outside) bad(`a web address "${outside[0].slice(0, 60)}" in the chapter: nothing may link outside the app`); }
+  // A delivery once shipped options and explanations that read only "en" and "hi" (Classes 5, 6 and 8, Dec 2026), and
+  // every other rule passed them. A child-facing text that is a language code, a to-do marker or filler text fails.
+  {
+    const FILLER = /^\s*(en|hi|todo|tbd|fixme|xxx+|lorem ipsum.*|placeholder|\[object object\])\s*$/i;
+    const found = [];
+    const scan = (v, at) => {
+      if (Array.isArray(v)) v.forEach((x, i) => scan(x, `${at}[${i}]`));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) scan(x, at ? `${at}.${k}` : k);
+      else if (typeof v === 'string' && /\.(en|hi)$/.test(at) && FILLER.test(v)) found.push(at);
+    };
+    scan(ch, '');
+    if (found.length) bad(`${found.length} text(s) are filler, not words a child can read (first: ${found[0]})`);
+  }
   if (ch.class === 1 || ch.class === 2) {
     const issues = [...P];
     const bad = (m) => issues.push(m);
