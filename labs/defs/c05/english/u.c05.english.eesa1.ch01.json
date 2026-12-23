@@ -24,8 +24,10 @@
   {
    "n": "1.3",
    "title": "Spelling correctly and the crossword",
-   "labs": [],
-   "why_no_lab": "Spelling and crossword clues are short written practice that the page and the teacher give better than a lab."
+   "labs": [
+    "c05-english-eesa1-ch01-spelling"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.4",
@@ -920,6 +922,237 @@
      "say": {
       "en": "Look around you and say three sentences about where things are, using in, on and under.",
       "hi": "अपने आसपास देखो और in, on और under का प्रयोग करके चीज़ें कहाँ हैं, इस पर तीन वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch01-spelling",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Spelt right or not?",
+    "hi": "स्पेलिंग सही है या नहीं?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "right",
+      "label": {
+       "en": "Spelt right",
+       "hi": "स्पेलिंग सही"
+      }
+     },
+     {
+      "id": "wrong",
+      "label": {
+       "en": "Needs fixing",
+       "hi": "ठीक करनी है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "spectacles",
+      "text": {
+       "en": "spectacles",
+       "hi": "spectacles"
+      },
+      "bin": "right",
+      "why": {
+       "en": "Right: s-p-e-c-t-a-c-l-e-s, with a c before the l.",
+       "hi": "सही: s-p-e-c-t-a-c-l-e-s, l से पहले c आता है।"
+      }
+     },
+     {
+      "id": "spektacles",
+      "text": {
+       "en": "spektacles",
+       "hi": "spektacles"
+      },
+      "bin": "wrong",
+      "why": {
+       "en": "The sound is k, but the letter is c: spectacles.",
+       "hi": "आवाज़ k की है, पर अक्षर c है: spectacles।"
+      }
+     },
+     {
+      "id": "searching",
+      "text": {
+       "en": "searching",
+       "hi": "searching"
+      },
+      "bin": "right",
+      "why": {
+       "en": "Right: sear + ching, with ea in the middle.",
+       "hi": "सही: sear + ching, बीच में ea है।"
+      }
+     },
+     {
+      "id": "serching",
+      "text": {
+       "en": "serching",
+       "hi": "serching"
+      },
+      "bin": "wrong",
+      "why": {
+       "en": "The a is missing. It is s-e-a-r-c-h: searching.",
+       "hi": "a छूट गया है। यह s-e-a-r-c-h है: searching।"
+      }
+     },
+     {
+      "id": "window",
+      "text": {
+       "en": "window",
+       "hi": "window"
+      },
+      "bin": "right",
+      "why": {
+       "en": "Right: w-i-n-d-o-w ends with ow.",
+       "hi": "सही: w-i-n-d-o-w के अंत में ow है।"
+      }
+     },
+     {
+      "id": "windoe",
+      "text": {
+       "en": "windoe",
+       "hi": "windoe"
+      },
+      "bin": "wrong",
+      "why": {
+       "en": "The end sound is spelt ow, not oe: window.",
+       "hi": "अंत की आवाज़ ow से लिखते हैं, oe से नहीं: window।"
+      }
+     },
+     {
+      "id": "pocket",
+      "text": {
+       "en": "pocket",
+       "hi": "pocket"
+      },
+      "bin": "right",
+      "why": {
+       "en": "Right: p-o-c-k-e-t has ck in the middle.",
+       "hi": "सही: p-o-c-k-e-t के बीच में ck है।"
+      }
+     },
+     {
+      "id": "pokit",
+      "text": {
+       "en": "pokit",
+       "hi": "pokit"
+      },
+      "bin": "wrong",
+      "why": {
+       "en": "It needs ck and e: pocket.",
+       "hi": "इसमें ck और e चाहिए: pocket।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:spectacles",
+     "expect": "correct:spectacles",
+     "say": {
+      "en": "Look at 'spectacles' letter by letter. Put it in the right group.",
+      "hi": "'spectacles' को एक-एक अक्षर देखो। उसे सही ग्रुप में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'serching' sounds right when you say it. Is it spelt right?",
+      "hi": "'serching' बोलने में सही लगता है। क्या इसकी स्पेलिंग सही है?"
+     },
+     "options": [
+      {
+       "id": "right",
+       "en": "Yes, it is spelt right",
+       "hi": "हाँ, स्पेलिंग सही है"
+      },
+      {
+       "id": "wrong",
+       "en": "No, a letter is missing",
+       "hi": "नहीं, एक अक्षर छूटा है"
+      }
+     ],
+     "answer": "wrong"
+    },
+    {
+     "kind": "do",
+     "target": "card:serching",
+     "expect": "correct:serching",
+     "say": {
+      "en": "Now place 'serching'. Tap it to see which letter is missing.",
+      "hi": "अब 'serching' रखो। उस पर टैप करके देखो कौन-सा अक्षर छूटा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the other cards, then tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Many English words are not spelt the way they sound. Spectacles has a c that sounds like k. Searching has ea, though we hear only one sound. Say the word slowly, then look at each part. Write it once, cover it and write it again.",
+      "hi": "English के बहुत से शब्द जैसे बोले जाते हैं वैसे लिखे नहीं जाते। spectacles में c है जो k जैसा सुनाई देता है। searching में ea है, हालाँकि आवाज़ एक ही सुनाई देती है। शब्द धीरे बोलो, फिर हर हिस्सा देखो। एक बार लिखो, ढको और फिर से लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word is spelt right?",
+        "hi": "किस शब्द की स्पेलिंग सही है?"
+       },
+       "options": [
+        {
+         "en": "pocket",
+         "hi": "pocket (जेब)"
+        },
+        {
+         "en": "pokit",
+         "hi": "pokit (जेब)"
+        },
+        {
+         "en": "pockit",
+         "hi": "pockit (जेब)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "It needs ck and an e: pocket.",
+         "hi": "इसमें ck और e चाहिए: pocket।"
+        },
+        {
+         "en": "The end is et, not it: pocket.",
+         "hi": "अंत में et है, it नहीं: pocket।"
+        }
+       ],
+       "why": {
+        "en": "Pocket has ck in the middle and et at the end.",
+        "hi": "pocket के बीच में ck और अंत में et है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick three hard words from the poem. Say each one, cover it and write it. Then check your spelling.",
+      "hi": "कविता से तीन मुश्किल शब्द चुनो। हर शब्द बोलो, ढको और लिखो। फिर अपनी स्पेलिंग जाँचो।"
      }
     }
    ]

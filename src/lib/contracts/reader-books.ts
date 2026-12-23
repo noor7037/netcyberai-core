@@ -55,5 +55,27 @@ export type BookAsk = { board: string; classLevel: number; subject: string; scho
 export function bookFor(q: BookAsk, books: readonly Book[] = BOOKS): Book | null {
   const fits = (b: Book) => b.classLevel === q.classLevel && b.subject === q.subject;
   const school = q.schoolBooks?.length ? books.find((b) => fits(b) && b.audience === 'school' && q.schoolBooks!.includes(b.id)) : undefined;
-  return school ?? books.find((b) => fits(b) && b.audience === 'board' && b.boards.includes(q.board)) ?? null;
+  return school ?? boardBook(books, fits, q.board) ?? null;
+}
+
+// A state board's child (ST-<state>) reads the NCERT book of their class and subject until the app has a book for
+// that state's own board (founder, 23 Dec 2026). Every other board reads only a book of its own.
+const NCERT_BOARD = 'CBSE';
+const isStateBoard = (board: string) => board.startsWith('ST-');
+function boardBook(books: readonly Book[], fits: (b: Book) => boolean, board: string): Book | undefined {
+  const own = (on: string) => books.find((b) => fits(b) && b.audience === 'board' && b.boards.includes(on));
+  return own(board) ?? (isStateBoard(board) ? own(NCERT_BOARD) : undefined);
+}
+
+// The subjects this board and class have a board book for (not a school's own book): a subject a book teaches gets its
+// tab in Study even when the catalog and the stage's school subjects do not list it (Sanskrit, Classes 6 to 9), and a
+// state board's child gets the subjects of the NCERT books they read.
+export function bookSubjects(board: string, classLevel: number, books: readonly Book[] = BOOKS): string[] {
+  const out: string[] = [];
+  for (const b of books) {
+    if (b.audience !== 'board' || b.classLevel !== classLevel || out.includes(b.subject)) continue;
+    const mine = boardBook(books, (x) => x.classLevel === classLevel && x.subject === b.subject, board);
+    if (mine && mine.chapters.length > 0) out.push(b.subject);
+  }
+  return out;
 }

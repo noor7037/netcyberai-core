@@ -24,8 +24,10 @@
   {
    "n": "10.3",
    "title": "Words we link to a word (festivals, bangle, school)",
-   "labs": [],
-   "why_no_lab": "Free word-association is open-ended and is best done in conversation."
+   "labs": [
+    "c05-english-eesa1-ch10-links"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "10.4",
@@ -865,6 +867,293 @@
      "say": {
       "en": "Write two sentences with 'had ... before', about things you did this morning.",
       "hi": "'had ... before' वाले दो वाक्य लिखो, आज सुबह की अपनी बातों के बारे में।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch10-links",
+   "topic": "10.3",
+   "template": "sort",
+   "title": {
+    "en": "Words that go together",
+    "hi": "साथ चलने वाले शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "festival",
+      "label": {
+       "en": "festival",
+       "hi": "festival (त्योहार)"
+      }
+     },
+     {
+      "id": "bangle",
+      "label": {
+       "en": "bangle",
+       "hi": "bangle (चूड़ी)"
+      }
+     },
+     {
+      "id": "school",
+      "label": {
+       "en": "school",
+       "hi": "school (स्कूल)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "diya",
+      "text": {
+       "en": "diya",
+       "hi": "diya (दीया)"
+      },
+      "bin": "festival",
+      "why": {
+       "en": "We light diyas on Diwali.",
+       "hi": "दीवाली पर हम दीये जलाते हैं।"
+      }
+     },
+     {
+      "id": "rangoli",
+      "text": {
+       "en": "rangoli",
+       "hi": "rangoli (रंगोली)"
+      },
+      "bin": "festival",
+      "why": {
+       "en": "Rangoli is made at the door on festival days.",
+       "hi": "त्योहार के दिन दरवाज़े पर रंगोली बनती है।"
+      }
+     },
+     {
+      "id": "sweets",
+      "text": {
+       "en": "sweets",
+       "hi": "sweets (मिठाई)"
+      },
+      "bin": "festival",
+      "why": {
+       "en": "Families share sweets on festivals.",
+       "hi": "त्योहार पर परिवार मिठाई बाँटते हैं।"
+      }
+     },
+     {
+      "id": "glass",
+      "text": {
+       "en": "glass",
+       "hi": "glass (काँच)"
+      },
+      "bin": "bangle",
+      "why": {
+       "en": "Glass bangles are made from glass.",
+       "hi": "काँच की चूड़ियाँ काँच से बनती हैं।"
+      }
+     },
+     {
+      "id": "wrist",
+      "text": {
+       "en": "wrist",
+       "hi": "wrist (कलाई)"
+      },
+      "bin": "bangle",
+      "why": {
+       "en": "A bangle is worn on the wrist.",
+       "hi": "चूड़ी कलाई में पहनते हैं।"
+      }
+     },
+     {
+      "id": "furnace",
+      "text": {
+       "en": "furnace",
+       "hi": "furnace (भट्ठी)"
+      },
+      "bin": "bangle",
+      "why": {
+       "en": "Bangle makers heat glass in a furnace.",
+       "hi": "चूड़ी बनाने वाले काँच को भट्ठी में गरम करते हैं।"
+      }
+     },
+     {
+      "id": "chalk",
+      "text": {
+       "en": "chalk",
+       "hi": "chalk (चॉक)"
+      },
+      "bin": "school",
+      "why": {
+       "en": "A teacher writes with chalk on the board.",
+       "hi": "टीचर बोर्ड पर चॉक से लिखते हैं।"
+      }
+     },
+     {
+      "id": "bell",
+      "text": {
+       "en": "bell",
+       "hi": "bell (घंटी)"
+      },
+      "bin": "school",
+      "why": {
+       "en": "The school bell rings for every period.",
+       "hi": "हर पीरियड पर स्कूल की घंटी बजती है।"
+      }
+     },
+     {
+      "id": "timetable",
+      "text": {
+       "en": "timetable",
+       "hi": "timetable (टाइमटेबल)"
+      },
+      "bin": "school",
+      "why": {
+       "en": "A timetable tells which class comes when.",
+       "hi": "टाइमटेबल बताता है कौन-सी क्लास कब है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:diya",
+     "expect": "correct:diya",
+     "say": {
+      "en": "Tap 'diya'. Then tap the word it goes with.",
+      "hi": "'diya' पर टैप करो। फिर वो शब्द टैप करो जिससे वो जुड़ता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word does 'furnace' link to in this chapter?",
+      "hi": "इस चैप्टर में 'furnace' किस शब्द से जुड़ता है?"
+     },
+     "options": [
+      {
+       "id": "bangle",
+       "en": "bangle",
+       "hi": "शब्द: bangle"
+      },
+      {
+       "id": "school",
+       "en": "school",
+       "hi": "शब्द: school"
+      }
+     ],
+     "answer": "bangle"
+    },
+    {
+     "kind": "do",
+     "target": "card:furnace",
+     "expect": "correct:furnace",
+     "say": {
+      "en": "Sort 'furnace'.",
+      "hi": "'furnace' को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:bell",
+     "expect": "correct:bell",
+     "say": {
+      "en": "Sort 'bell'.",
+      "hi": "'bell' को छाँटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "When we hear a word, other words come to mind. Diwali brings diya and sweets; bangle brings glass and wrist. Grouping words like this is a word web. It helps us remember words and find ideas for writing.",
+      "hi": "कोई शब्द सुनते ही दूसरे शब्द दिमाग़ में आते हैं। Diwali से diya और sweets याद आते हैं; bangle से glass और wrist। शब्दों को ऐसे जोड़ना word web कहलाता है। इससे शब्द याद रहते हैं और लिखने के लिए विचार मिलते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word links best to 'school'?",
+        "hi": "'school' से सबसे अच्छा कौन-सा शब्द जुड़ता है?"
+       },
+       "options": [
+        {
+         "en": "furnace",
+         "hi": "शब्द: furnace"
+        },
+        {
+         "en": "rangoli",
+         "hi": "शब्द: rangoli"
+        },
+        {
+         "en": "timetable",
+         "hi": "शब्द: timetable"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "A furnace is where glass is heated, not a school thing.",
+         "hi": "furnace में काँच गरम होता है, ये स्कूल की चीज़ नहीं।"
+        },
+        {
+         "en": "Rangoli links to festivals.",
+         "hi": "rangoli त्योहार से जुड़ता है।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "A timetable tells the classes of the school day.",
+        "hi": "timetable स्कूल के दिन की क्लासें बताता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Can one word link to two groups?",
+        "hi": "क्या एक शब्द दो समूहों से जुड़ सकता है?"
+       },
+       "options": [
+        {
+         "en": "Yes, bangles are also bought for festivals",
+         "hi": "हाँ, त्योहार पर भी चूड़ियाँ ख़रीदी जाती हैं"
+        },
+        {
+         "en": "No, never",
+         "hi": "नहीं, कभी नहीं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Words can link in many ways. The story itself joins bangles and Diwali.",
+         "hi": "शब्द कई तरह से जुड़ सकते हैं। कहानी ख़ुद चूड़ियों और दीवाली को जोड़ती है।"
+        }
+       ],
+       "why": {
+        "en": "A word web is open. Bangles link to festivals too.",
+        "hi": "word web खुला होता है। चूड़ियाँ त्योहार से भी जुड़ती हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write the word 'rain' in the middle of a page. Draw lines to six words that come to your mind.",
+      "hi": "पेज के बीच में 'rain' लिखो। उससे जुड़े छह शब्दों तक लाइनें खींचो जो तुम्हें याद आएँ।"
      }
     }
    ]

@@ -351,6 +351,11 @@ function attemptOf(r: { link: Link; position: number }, result: { ok: true; toke
   if (typeof result.status === 'number') vendorStatus.set(attempt, result.status);
   return { attempt, retryable: c.retryable };
 }
+// C653: an answer the caller's check found empty. Cut short, with the tokens it cost, and a failure for the circuit (a
+// model that keeps answering with nothing is routed round, as one that is down); tried again only when nothing was shown.
+function emptyAttempt(r: { link: Link; position: number }, result: { tokensIn: number; tokensOut: number }, at: { streamed: boolean; elapsedMs: number }): { attempt: Attempt; retryable: boolean } {
+  return { attempt: { provider: r.link.provider, model: r.link.model, position: r.position, latencyMs: at.elapsedMs, streamed: at.streamed, outcome: 'cut_short', circuit: 'failure', tokensIn: result.tokensIn, tokensOut: result.tokensOut }, retryable: !at.streamed };
+}
 
 // Usage to add to Control's counts once the call is over (counts and tokens only).
 type Counts = { requests?: number; failures?: number; capRefusals?: number; tokensIn?: number; tokensOut?: number };
@@ -359,7 +364,11 @@ type Counts = { requests?: number; failures?: number; capRefusals?: number; toke
 // `request` (W9-B): the request to send instead of the one prepared, built after an earlier call answered (the resolver's
 // prompt is written from the teaching plan). It is cleaned the same way; one with photos goes only where the prepared
 // one had photos (the providers were chosen for them).
-export type PreparedText = { send: (onDelta?: (text: string) => void, request?: AiRequest) => Promise<SentText> };
+// `check.answered` (C653): the caller's test of a finished answer. An answer it finds empty (the tutor's subject line
+// and nothing a child would see) is not an answer: it is counted as cut short, with its tokens, and the next provider
+// is asked when none of it was shown. A provider that answers in one piece is held until it passes, so it never is.
+export type AnswerCheck = { answered: (text: string) => boolean };
+export type PreparedText = { send: (onDelta?: (text: string) => void, request?: AiRequest, check?: AnswerCheck) => Promise<SentText> };
 // A call that went out: its result, and the metering to write in the caller's next transaction. Each record() adds
 // the counts again, so a caller records once, or again only when its transaction was refused before anything ran.
 export type SentText = { result: AiResult; record: (db: Sql) => Promise<void> };
@@ -607,7 +616,7 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
   const prepared = cleanOf(request);
 
   let sent = false;
-  const send = async (onDelta: (text: string) => void = () => {}, late?: AiRequest): Promise<SentText> => {
+  const send = async (onDelta: (text: string) => void = () => {}, late?: AiRequest, check?: AnswerCheck): Promise<SentText> => {
     const usage: { link: Link; counts: Counts }[] = [];
     const attempts: Attempt[] = [];
     run.watch?.(attempts);
@@ -669,6 +678,9 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
         const sendMs = watchMs !== null ? left : limitMs;
         let streamed = false;
         let gaveUp = false;
+        // C653: a one-piece answer under a check waits here until it passes; nothing of it is shown before.
+        const hold = check !== undefined && !adapter.capabilities.stream;
+        const held: string[] = [];
         let result: AdapterResult | { ok: false; failure: 'timeout' };
         const began = Date.now();
         const abort = new AbortController();
@@ -678,6 +690,10 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
           const call = adapter.streamText({ apiKey, model: link.model, system: clean.system, messages: clean.messages, maxTokens, responseFormat, ...(typeof temperature === 'number' && Number.isFinite(temperature) ? { temperature } : {}), ...timeout, ...(baseUrl ? { baseUrl } : {}), ...(watchMs !== null ? { signal: abort.signal } : {}) }, (piece) => {
             // Words from an attempt already given up never reach the caller (an adapter that ignores the abort).
             if (gaveUp) return;
+            if (hold) {
+              held.push(piece);
+              return;
+            }
             // W10: only words count as text shown (and as the first text); blank pieces a model sends first do not.
             if (watchMs === null || piece.trim()) streamed = true;
             onDelta(piece);
@@ -698,13 +714,20 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
         } finally {
           clearTimeout(timer);
         }
-        const tried = attemptOf(r, result, { streamed, elapsedMs: Date.now() - began, limitMs: sendMs ?? CALL_TIMEOUT_MS });
+        const elapsedMs = Date.now() - began;
+        const empty = result.ok && check !== undefined && !check.answered(result.text);
+        const tried = result.ok && empty ? emptyAttempt(r, result, { streamed, elapsedMs }) : attemptOf(r, result, { streamed, elapsedMs, limitMs: sendMs ?? CALL_TIMEOUT_MS });
         attempts.push(tried.attempt);
-        if (result.ok) {
+        if (result.ok && !empty) {
           usage.push({ link, counts: { requests: 1, tokensIn: result.tokensIn, tokensOut: result.tokensOut } });
+          // A held answer passed its check: the caller now gets it, in the pieces it came in. Its own handler failing
+          // here changes nothing already counted.
+          try {
+            for (const piece of held) onDelta(piece);
+          } catch {}
           return { answer: { ok: true, text: result.text, tokensIn: result.tokensIn, tokensOut: result.tokensOut, provider: link.provider, model: link.model, ...(result.finish ? { finish: result.finish } : {}) } };
         }
-        usage.push({ link, counts: { requests: 1, failures: 1 } });
+        usage.push({ link, counts: { requests: 1, failures: 1, ...(result.ok ? { tokensIn: result.tokensIn, tokensOut: result.tokensOut } : {}) } });
         // A refusal, a wrong key or request, or text already shown (a second provider's answer would be stitched onto
         // it): the answer ends here.
         if (!tried.retryable) {

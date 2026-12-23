@@ -1,0 +1,4314 @@
+{
+ "chapter_key": "u.c05.mathematics.eemm1.ch06",
+ "class": 5,
+ "subject_id": "mathematics",
+ "book": "eemm1",
+ "number": 6,
+ "title": {
+  "en": "The Dairy Farm",
+  "hi": "डेयरी फ़ार्म"
+ },
+ "big_idea": {
+  "en": "Multiplying big numbers becomes easy with the right trick: change the order, use 10s and 100s, halve and double, break apart or round and fix.",
+  "hi": "सही तरकीब से बड़ी संख्याओं का गुणा आसान हो जाता है: order बदलो, 10 और 100 लो, half और double करो, तोड़ो, या पास की संख्या लेकर ठीक करो।"
+ },
+ "outcomes": [
+  {
+   "en": "I can use the fact that the order does not change the product.",
+   "hi": "मैं इस बात का इस्तेमाल कर सकता हूँ कि order से product नहीं बदलता।"
+  },
+  {
+   "en": "I can multiply by 10, 100 and numbers like 30 or 50.",
+   "hi": "मैं 10, 100 और 30 या 50 जैसी संख्याओं से गुणा कर सकता हूँ।"
+  },
+  {
+   "en": "I can use double and half to multiply.",
+   "hi": "मैं गुणा के लिए double और half इस्तेमाल कर सकता हूँ।"
+  },
+  {
+   "en": "I can break numbers apart or use a nearby easy number.",
+   "hi": "मैं संख्याओं को तोड़ सकता हूँ या पास की आसान संख्या ले सकता हूँ।"
+  },
+  {
+   "en": "I can continue a doubling pattern and see how fast it grows.",
+   "hi": "मैं doubling pattern आगे बढ़ा सकता हूँ और देख सकता हूँ कि वह कितनी तेज़ बढ़ता है।"
+  }
+ ],
+ "minutes": 61,
+ "hook": {
+  "scene": {
+   "en": "Ravi's family runs a dairy farm. Every day they pack milk, butter, paneer and ghee and count crates, cups and money.",
+   "hi": "रवि का परिवार एक डेयरी फ़ार्म चलाता है। रोज़ वे दूध, मक्खन, पनीर और घी पैक करते हैं और क्रेट, कप और पैसे गिनते हैं।"
+  },
+  "question": {
+   "en": "How do they multiply big numbers quickly in their heads?",
+   "hi": "वे बड़ी संख्याओं का गुणा मन में जल्दी कैसे करते हैं?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Order of numbers in multiplication",
+    "hi": "गुणा में संख्याओं का क्रम"
+   },
+   "short": {
+    "en": "Order in multiplication",
+    "hi": "गुणा में order"
+   },
+   "minutes": 11,
+   "ncert": [
+    "6.1"
+   ],
+   "outcomes": [
+    {
+     "en": "I can show that changing the order does not change the product.",
+     "hi": "मैं दिखा सकता हूँ कि order बदलने से product नहीं बदलता।"
+    },
+    {
+     "en": "I can use a fact I know to find its turned-around fact.",
+     "hi": "मैं किसी जाने हुए तथ्य से उसका उलटा तथ्य निकाल सकता हूँ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "product",
+     "gloss": {
+      "en": "the answer of a multiplication",
+      "hi": "गुणा का जवाब। हिंदी किताब में: गुणनफल"
+     }
+    },
+    {
+     "en": "order",
+     "hi": "order",
+     "gloss": {
+      "en": "which number comes first",
+      "hi": "कौन-सी संख्या पहले आती है। आम बोली में: क्रम"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At the dairy, Kabir packs butter in 3 rows of 4. His sister Diya packs the same butter in 4 rows of 3.",
+      "hi": "डेयरी पर कबीर मक्खन के पैकेट 4-4 की 3 लाइनों में रखता है। उसकी बहन दिया वही पैकेट 3-3 की 4 लाइनों में रखती है।"
+     },
+     "question": {
+      "en": "Who has more packets?",
+      "hi": "किसके पास ज़्यादा पैकेट हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Turn it round, the total stays",
+      "hi": "घुमाओ, कुल वही रहता है"
+     },
+     "plain": {
+      "en": "Multiplying in either order gives the same product.",
+      "hi": "किसी भी order में गुणा करो, product वही आता है।"
+     },
+     "body": [
+      {
+       "en": "3 rows of 4 is 3 × 4 = 12 packets.",
+       "hi": "4 की 3 लाइनें यानी 3 × 4 = 12 पैकेट।"
+      },
+      {
+       "en": "Turn the tray round. Now it is 4 rows of 3.",
+       "hi": "ट्रे घुमाओ। अब 3 की 4 लाइनें हैं।"
+      },
+      {
+       "en": "4 × 3 = 12. The packets did not change.",
+       "hi": "4 × 3 = 12। पैकेट नहीं बदले।"
+      },
+      {
+       "en": "So 3 × 4 = 4 × 3. The order does not matter.",
+       "hi": "तो 3 × 4 = 4 × 3। order से फ़र्क़ नहीं पड़ता।"
+      },
+      {
+       "en": "This halves the tables you must learn. Know 7 × 9, and you know 9 × 7.",
+       "hi": "इससे याद करने वाले पहाड़े आधे हो जाते हैं। 7 × 9 पता है, तो 9 × 7 भी पता है।"
+      },
+      {
+       "en": "Any number × 1 is itself, and any number × 0 is 0.",
+       "hi": "किसी संख्या × 1 वही संख्या है, और किसी संख्या × 0 = 0।"
+      }
+     ],
+     "board": {
+      "en": "a × b = b × a,  for example 3 × 4 = 4 × 3 = 12",
+      "hi": "a × b = b × a,  जैसे 3 × 4 = 4 × 3 = 12"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Change the order, keep the product",
+      "hi": "order बदलो, product वही"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5c6t1-a0{animation:m5c6t1-aq0 6s ease-in-out infinite}@keyframes m5c6t1-aq0{0%,4%{opacity:0.15}10%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-a1{animation:m5c6t1-aq1 6s ease-in-out infinite}@keyframes m5c6t1-aq1{0%,27%{opacity:0.15}33%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-a2{animation:m5c6t1-aq2 6s ease-in-out infinite}@keyframes m5c6t1-aq2{0%,50%{opacity:0.15}56%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-b0{animation:m5c6t1-bq0 6s ease-in-out infinite}@keyframes m5c6t1-bq0{0%,4%{opacity:0.15}10%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-b1{animation:m5c6t1-bq1 6s ease-in-out infinite}@keyframes m5c6t1-bq1{0%,21%{opacity:0.15}27%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-b2{animation:m5c6t1-bq2 6s ease-in-out infinite}@keyframes m5c6t1-bq2{0%,39%{opacity:0.15}45%,92%{opacity:1}100%{opacity:0.15}}.m5c6t1-b3{animation:m5c6t1-bq3 6s ease-in-out infinite}@keyframes m5c6t1-bq3{0%,56%{opacity:0.15}62%,92%{opacity:1}100%{opacity:0.15}}@media (prefers-reduced-motion:reduce){[class^=\"m5c6t1-\"],[class*=\" m5c6t1-\"]{animation:none!important}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"30\" y=\"50\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"52\" y=\"50\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"74\" y=\"50\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"96\" y=\"50\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"30\" y=\"68\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"52\" y=\"68\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"74\" y=\"68\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"96\" y=\"68\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"30\" y=\"86\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"52\" y=\"86\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"74\" y=\"86\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"96\" y=\"86\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"230\" y=\"42\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"252\" y=\"42\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"274\" y=\"42\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"230\" y=\"60\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"252\" y=\"60\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"274\" y=\"60\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"230\" y=\"78\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"252\" y=\"78\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"274\" y=\"78\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"230\" y=\"96\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"252\" y=\"96\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><rect x=\"274\" y=\"96\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#FFD23F\" stroke=\"#1C1B1A\" stroke-width=\".8\"/><text x=\"70\" y=\"122\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3 × 4 = 12</text><text data-t=\"k3\" x=\"70\" y=\"142\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\"/><text x=\"262\" y=\"122\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4 × 3 = 12</text><text data-t=\"k5\" x=\"262\" y=\"142\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\"/><path d=\"M136 80 q30 -24 60 0\" stroke=\"#E8702A\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M196 80 l-10 -2 6 -8 z\" fill=\"#E8702A\"/><text data-t=\"k6\" x=\"166\" y=\"100\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"30\" y1=\"204\" x2=\"330\" y2=\"204\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"30\" y1=\"199\" x2=\"30\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"30\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">0</text><line x1=\"55\" y1=\"199\" x2=\"55\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"199\" x2=\"80\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"105\" y1=\"199\" x2=\"105\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"105\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">3</text><line x1=\"130\" y1=\"199\" x2=\"130\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"130\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">4</text><line x1=\"155\" y1=\"199\" x2=\"155\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"199\" x2=\"180\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"180\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">6</text><line x1=\"205\" y1=\"199\" x2=\"205\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"199\" x2=\"230\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"230\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">8</text><line x1=\"255\" y1=\"199\" x2=\"255\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"255\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">9</text><line x1=\"280\" y1=\"199\" x2=\"280\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"305\" y1=\"199\" x2=\"305\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"199\" x2=\"330\" y2=\"209\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"330\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\">12</text><path class=\"m5c6t1-a0\" d=\"M30 198 Q80.0 158 130 198\" stroke=\"#0F766E\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-a1\" d=\"M130 198 Q180.0 158 230 198\" stroke=\"#0F766E\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-a2\" d=\"M230 198 Q280.0 158 330 198\" stroke=\"#0F766E\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-b0\" d=\"M30 234 Q67.5 262 105 234\" stroke=\"#6D28D9\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-b1\" d=\"M105 234 Q142.5 262 180 234\" stroke=\"#6D28D9\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-b2\" d=\"M180 234 Q217.5 262 255 234\" stroke=\"#6D28D9\" stroke-width=\"2.5\" fill=\"none\"/><path class=\"m5c6t1-b3\" d=\"M255 234 Q292.5 262 330 234\" stroke=\"#6D28D9\" stroke-width=\"2.5\" fill=\"none\"/><text data-t=\"k14\" x=\"30\" y=\"160\" font-size=\"14\" fill=\"#0F766E\" font-weight=\"bold\"/><text data-t=\"k15\" x=\"330\" y=\"160\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\"/><text data-t=\"k16\" x=\"30\" y=\"284\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\"/><text data-t=\"k17\" x=\"330\" y=\"284\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Turn the packets: same product",
+       "hi": "पैकेट घुमाओ: product वही"
+      },
+      "k3": {
+       "en": "3 rows of 4",
+       "hi": "4 की 3 लाइनें"
+      },
+      "k5": {
+       "en": "4 rows of 3",
+       "hi": "3 की 4 लाइनें"
+      },
+      "k6": {
+       "en": "turn",
+       "hi": "घुमाओ"
+      },
+      "k14": {
+       "en": "3 hops of 4",
+       "hi": "4 की 3 छलाँगें"
+      },
+      "k15": {
+       "en": "product 12",
+       "hi": "product 12"
+      },
+      "k16": {
+       "en": "4 hops of 3",
+       "hi": "3 की 4 छलाँगें"
+      },
+      "k17": {
+       "en": "order does not matter",
+       "hi": "order से फ़र्क़ नहीं"
+      }
+     },
+     "caption": {
+      "en": "3 rows of 4 butter packets turned round become 4 rows of 3. On the number line, 3 hops of 4 and 4 hops of 3 both land on 12.",
+      "hi": "मक्खन के पैकेट की 4-4 वाली 3 लाइनें घुमाओ तो 3-3 वाली 4 लाइनें बन जाती हैं। नंबर लाइन पर 4 की 3 छलाँगें और 3 की 4 छलाँगें, दोनों 12 पर पहुँचती हैं।"
+     },
+     "alt": {
+      "en": "Two arrays of 12 packets, 3 by 4 and 4 by 3, and a number line from 0 to 12 with three hops of 4 above and four hops of 3 below.",
+      "hi": "12 पैकेट की दो सजावटें, 3 गुणा 4 और 4 गुणा 3, और 0 से 12 तक की नंबर लाइन, ऊपर 4 की तीन और नीचे 3 की चार छलाँगें।"
+     },
+     "notice": [
+      {
+       "en": "The same 12 packets, counted two ways.",
+       "hi": "वही 12 पैकेट, दो तरह से गिने।"
+      },
+      {
+       "en": "Both hop patterns end at 12.",
+       "hi": "छलाँगों के दोनों तरीक़े 12 पर ख़त्म होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-hops-of-four",
+     "before": {
+      "en": "Butter is packed in 3 rows of 4. Predict how many packets there are before you hop.",
+      "hi": "मक्खन 4-4 की 3 लाइनों में है। छलाँग लगाने से पहले अनुमान लगाओ कि कितने पैकेट हैं।"
+     },
+     "after": {
+      "en": "Three hops of 4 landed on 12. Four rows of 3 also make 12, so the order did not change the product.",
+      "hi": "4 की तीन छलाँगें 12 पर पहुँचीं। 3 की चार लाइनें भी 12 बनाती हैं, तो order से product नहीं बदला।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A truck has 6 crates with 8 milk bottles each. How many bottles?",
+      "hi": "एक ट्रक में 6 क्रेट हैं, हर एक में 8 दूध की बोतलें। कुल कितनी बोतलें?"
+     },
+     "steps": [
+      {
+       "en": "6 crates of 8 is 6 × 8.",
+       "hi": "8 वाले 6 क्रेट यानी 6 × 8।"
+      },
+      {
+       "en": "If you know the 8 table better, use 8 × 6.",
+       "hi": "अगर 8 का पहाड़ा अच्छे से आता है, तो 8 × 6 लो।"
+      },
+      {
+       "en": "8 × 6 = 48, so 6 × 8 = 48 too.",
+       "hi": "8 × 6 = 48, तो 6 × 8 भी 48।"
+      }
+     ],
+     "answer": {
+      "en": "48 bottles",
+      "hi": "48 बोतलें"
+     },
+     "faded": {
+      "problem": {
+       "en": "There are 7 rows of 9 milk pouches. How many pouches?",
+       "hi": "दूध की थैलियों की 9-9 वाली 7 लाइनें हैं। कितनी थैलियाँ?"
+      },
+      "shown": [
+       {
+        "en": "7 rows of 9 is 7 × 9.",
+        "hi": "9 की 7 लाइनें यानी 7 × 9।"
+       },
+       {
+        "en": "You know 9 × 7 from the 9 table.",
+        "hi": "9 के पहाड़े से तुम्हें 9 × 7 पता है।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch06-q001",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 7 × 9?",
+        "hi": "तो 7 × 9 कितना है?"
+       },
+       "options": [
+        {
+         "en": "63",
+         "hi": "63"
+        },
+        {
+         "en": "16",
+         "hi": "16"
+        },
+        {
+         "en": "56",
+         "hi": "56"
+        },
+        {
+         "en": "72",
+         "hi": "72"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 9 × 7 = 63, and the order does not matter.",
+         "hi": "सही। 9 × 7 = 63, और order से फ़र्क़ नहीं।"
+        },
+        {
+         "en": "16 is 7 + 9. This is multiplying.",
+         "hi": "16 तो 7 + 9 है। यहाँ गुणा है।"
+        },
+        {
+         "en": "56 is 7 × 8.",
+         "hi": "56 तो 7 × 8 है।"
+        },
+        {
+         "en": "72 is 8 × 9.",
+         "hi": "72 तो 8 × 9 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch06-q002",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "8 × 5 = 40. What is 5 × 8?",
+       "hi": "8 × 5 = 40। 5 × 8 कितना है?"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "13 is 5 + 8.",
+        "hi": "13 तो 5 + 8 है।"
+       },
+       {
+        "en": "Right. Changing the order keeps the product.",
+        "hi": "सही। order बदलने से product वही रहता है।"
+       },
+       {
+        "en": "45 is 5 × 9.",
+        "hi": "45 तो 5 × 9 है।"
+       },
+       {
+        "en": "35 is 5 × 7.",
+        "hi": "35 तो 5 × 7 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Turn the rows round in your mind.",
+      "hi": "मन में लाइनों को घुमाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "3 × 4 and 4 × 3 are different, because 3 rows look different from 4 rows.",
+      "hi": "3 × 4 और 4 × 3 अलग हैं, क्योंकि 3 लाइनें 4 लाइनों से अलग दिखती हैं।"
+     },
+     "right": {
+      "en": "They look different but count the same: both are 12.",
+      "hi": "ये अलग दिखते हैं पर गिनती एक है: दोनों 12।"
+     },
+     "why": {
+      "en": "Turning a tray does not add or remove a packet. The shape changes, the product does not.",
+      "hi": "ट्रे घुमाने से कोई पैकेट न जुड़ता है न घटता है। शक्ल बदलती है, product नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Changing the order does not change the product.",
+       "hi": "order बदलने से product नहीं बदलता।"
+      },
+      {
+       "en": "Use the fact you know: 9 × 7 tells you 7 × 9.",
+       "hi": "जाना हुआ तथ्य इस्तेमाल करो: 9 × 7 से 7 × 9 पता चलता है।"
+      },
+      {
+       "en": "Any number × 0 = 0. Any number × 1 = itself.",
+       "hi": "किसी संख्या × 0 = 0। किसी संख्या × 1 = वही संख्या।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Neither. 3 rows of 4 and 4 rows of 3 are both 12 packets. The order changes the look, not the product.",
+      "hi": "किसी के पास ज़्यादा नहीं। 4 की 3 लाइनें और 3 की 4 लाइनें, दोनों 12 पैकेट हैं। order से शक्ल बदलती है, product नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch06-q003",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the product in 6 × 7 = 42?",
+       "hi": "6 × 7 = 42 में product क्या है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is one of the numbers being multiplied.",
+        "hi": "6 तो गुणा होने वाली एक संख्या है।"
+       },
+       {
+        "en": "7 is one of the numbers being multiplied.",
+        "hi": "7 तो गुणा होने वाली एक संख्या है।"
+       },
+       {
+        "en": "Right. The product is the answer.",
+        "hi": "सही। product जवाब होता है।"
+       },
+       {
+        "en": "13 is the sum 6 + 7.",
+        "hi": "13 तो sum 6 + 7 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q004",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the same as 4 × 9?",
+       "hi": "4 × 9 के बराबर कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "4 + 9",
+        "hi": "4 + 9"
+       },
+       {
+        "en": "4 × 10",
+        "hi": "4 × 10"
+       },
+       {
+        "en": "9 − 4",
+        "hi": "9 − 4"
+       },
+       {
+        "en": "9 × 4",
+        "hi": "9 × 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Adding gives 13, not 36.",
+        "hi": "जोड़ने से 13 आता है, 36 नहीं।"
+       },
+       {
+        "en": "4 × 10 is 40, four more.",
+        "hi": "4 × 10 = 40, चार ज़्यादा।"
+       },
+       {
+        "en": "Subtracting gives 5.",
+        "hi": "घटाने से 5 आता है।"
+       },
+       {
+        "en": "Right. Same numbers, other order, same product.",
+        "hi": "सही। वही संख्याएँ, दूसरा order, वही product।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 9 × 0?",
+       "hi": "9 × 0 कितना है?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 9 groups of nothing is nothing.",
+        "hi": "सही। कुछ नहीं के 9 समूह यानी कुछ नहीं।"
+       },
+       {
+        "en": "9 × 1 is 9. Times 0 gives 0.",
+        "hi": "9 × 1 = 9 होता है। × 0 से 0 आता है।"
+       },
+       {
+        "en": "90 is 9 × 10.",
+        "hi": "90 तो 9 × 10 है।"
+       },
+       {
+        "en": "Nothing times any number stays 0.",
+        "hi": "ज़ीरो को किसी से भी गुणा करो, 0 ही रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q006",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 56 × 1?",
+       "hi": "56 × 1 कितना है?"
+      },
+      "options": [
+       {
+        "en": "57",
+        "hi": "57"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "57 is 56 + 1.",
+        "hi": "57 तो 56 + 1 है।"
+       },
+       {
+        "en": "Right. One group of 56 is 56.",
+        "hi": "सही। 56 का एक समूह यानी 56।"
+       },
+       {
+        "en": "Times 1 keeps the number, not 1.",
+        "hi": "× 1 से संख्या वही रहती है, 1 नहीं।"
+       },
+       {
+        "en": "Times 0 gives 0; times 1 keeps it.",
+        "hi": "× 0 से 0 आता है; × 1 से वही रहती है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A dairy has 5 rows of 12 cows. How many cows?",
+       "hi": "एक डेयरी में 12-12 गायों की 5 लाइनें हैं। कितनी गायें?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "17 is 5 + 12.",
+        "hi": "17 तो 5 + 12 है।"
+       },
+       {
+        "en": "50 is 5 × 10. There are 12 in each row.",
+        "hi": "50 तो 5 × 10 है। हर लाइन में 12 हैं।"
+       },
+       {
+        "en": "Right. 5 × 12 = 12 × 5 = 60.",
+        "hi": "सही। 5 × 12 = 12 × 5 = 60।"
+       },
+       {
+        "en": "72 is 6 × 12.",
+        "hi": "72 तो 6 × 12 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Riya counts 4 rows of 9 pots. Kabir counts 9 rows of 4. What is true?",
+       "hi": "रिया 9-9 बर्तनों की 4 लाइनें गिनती है। कबीर 4-4 की 9 लाइनें। क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "Riya has more",
+        "hi": "रिया के पास ज़्यादा हैं"
+       },
+       {
+        "en": "Kabir has more",
+        "hi": "कबीर के पास ज़्यादा हैं"
+       },
+       {
+        "en": "Both have 13 pots",
+        "hi": "दोनों के पास 13 बर्तन हैं"
+       },
+       {
+        "en": "Both have 36 pots",
+        "hi": "दोनों के पास 36 बर्तन हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both make 36.",
+        "hi": "दोनों 36 बनाते हैं।"
+       },
+       {
+        "en": "More rows, but fewer in each row.",
+        "hi": "लाइनें ज़्यादा, पर हर लाइन में कम।"
+       },
+       {
+        "en": "13 is 4 + 9. Multiply instead.",
+        "hi": "13 तो 4 + 9 है। गुणा करो।"
+       },
+       {
+        "en": "Right. 4 × 9 = 9 × 4 = 36.",
+        "hi": "सही। 4 × 9 = 9 × 4 = 36।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3 hops of 6 on a number line land on 18. Where do 6 hops of 3 land?",
+       "hi": "number line पर 6 की 3 छलाँगें 18 पर पहुँचती हैं। 3 की 6 छलाँगें कहाँ पहुँचेंगी?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6 × 3 = 3 × 6 = 18.",
+        "hi": "सही। 6 × 3 = 3 × 6 = 18।"
+       },
+       {
+        "en": "9 is 3 hops of 3.",
+        "hi": "9 तो 3 की 3 छलाँगें है।"
+       },
+       {
+        "en": "36 is 6 hops of 6.",
+        "hi": "36 तो 6 की 6 छलाँगें है।"
+       },
+       {
+        "en": "12 is 4 hops of 3.",
+        "hi": "12 तो 3 की 4 छलाँगें है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Does the order matter in subtraction too, like 9 − 4 and 4 − 9?",
+       "hi": "क्या घटाव में भी order मायने रखता है, जैसे 9 − 4 और 4 − 9?"
+      },
+      "options": [
+       {
+        "en": "No, it never matters",
+        "hi": "नहीं, कभी फ़र्क़ नहीं पड़ता"
+       },
+       {
+        "en": "Yes, 9 − 4 = 5 but 4 − 9 is not 5",
+        "hi": "हाँ, 9 − 4 = 5 पर 4 − 9, 5 नहीं है"
+       },
+       {
+        "en": "Only for big numbers",
+        "hi": "सिर्फ़ बड़ी संख्याओं में"
+       },
+       {
+        "en": "Only when one number is 0",
+        "hi": "सिर्फ़ जब एक संख्या 0 हो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Taking 9 from 4 is not the same as 4 from 9.",
+        "hi": "4 में से 9 निकालना, 9 में से 4 निकालने जैसा नहीं।"
+       },
+       {
+        "en": "Right. Only adding and multiplying ignore the order.",
+        "hi": "सही। सिर्फ़ जोड़ और गुणा में order से फ़र्क़ नहीं पड़ता।"
+       },
+       {
+        "en": "It matters for small numbers too.",
+        "hi": "छोटी संख्याओं में भी फ़र्क़ पड़ता है।"
+       },
+       {
+        "en": "9 − 4 and 4 − 9 already differ.",
+        "hi": "9 − 4 और 4 − 9 पहले से अलग हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Patterns in multiplication by 10s and 100s",
+    "hi": "10 और 100 से गुणा के पैटर्न"
+   },
+   "short": {
+    "en": "Times 10 and 100",
+    "hi": "10 और 100 गुना"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.2"
+   ],
+   "outcomes": [
+    {
+     "en": "I can multiply a number by 10 and by 100 quickly.",
+     "hi": "मैं किसी संख्या को 10 और 100 से जल्दी गुणा कर सकता हूँ।"
+    },
+    {
+     "en": "I can multiply numbers like 30 × 50 using the front digits and the zeros.",
+     "hi": "मैं 30 × 50 जैसी संख्याएँ आगे के अंकों और ज़ीरो से गुणा कर सकता हूँ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "ten times",
+     "hi": "10 गुना",
+     "gloss": {
+      "en": "multiplied by 10; each digit moves one place left",
+      "hi": "10 से गुणा; हर अंक एक स्थान बाईं तरफ़"
+     }
+    },
+    {
+     "en": "hundred times",
+     "hi": "100 गुना",
+     "gloss": {
+      "en": "multiplied by 100; each digit moves two places left",
+      "hi": "100 से गुणा; हर अंक दो स्थान बाईं तरफ़"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch06-q011",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "9 × 7 = 63. What is 7 × 9?",
+       "hi": "9 × 7 = 63। 7 × 9 कितना है?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       },
+       {
+        "en": "97",
+        "hi": "97"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "16 is 7 + 9.",
+        "hi": "16 तो 7 + 9 है।"
+       },
+       {
+        "en": "56 is 7 × 8.",
+        "hi": "56 तो 7 × 8 है।"
+       },
+       {
+        "en": "Right. The order does not change the product.",
+        "hi": "सही। order से product नहीं बदलता।"
+       },
+       {
+        "en": "This writes 9 and 7 side by side.",
+        "hi": "इसमें 9 और 7 साथ-साथ लिख दिए।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1, order in multiplication",
+      "hi": "टॉपिक 1, गुणा में order"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A dairy packs paneer in boxes of 100 g. One crate holds 30 boxes, and a van carries 50 crates.",
+      "hi": "एक डेयरी पनीर 100 g के डिब्बों में पैक करती है। एक क्रेट में 30 डिब्बे आते हैं, और एक वैन 50 क्रेट ले जाती है।"
+     },
+     "question": {
+      "en": "How many boxes does the van carry, without long multiplication?",
+      "hi": "लंबा गुणा किए बिना, वैन कितने डिब्बे ले जाती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Zeros come along for the ride",
+      "hi": "ज़ीरो साथ चलते हैं"
+     },
+     "plain": {
+      "en": "Multiplying by 10 makes every place 10 times bigger.",
+      "hi": "10 से गुणा करने पर हर स्थान 10 गुना बड़ा हो जाता है।"
+     },
+     "body": [
+      {
+       "en": "7 × 10 = 70. The 7 moves from ones to tens.",
+       "hi": "7 × 10 = 70। 7 इकाई से दहाई में चला जाता है।"
+      },
+      {
+       "en": "7 × 100 = 700. The 7 moves two places to hundreds.",
+       "hi": "7 × 100 = 700। 7 दो स्थान आगे सैकड़े में जाता है।"
+      },
+      {
+       "en": "Zeros fill the empty places on the right.",
+       "hi": "दाईं तरफ़ के ख़ाली स्थानों में ज़ीरो आते हैं।"
+      },
+      {
+       "en": "For 30 × 50, think 3 tens × 5 tens.",
+       "hi": "30 × 50 के लिए सोचो: 3 दहाई × 5 दहाई।"
+      },
+      {
+       "en": "Multiply 3 × 5 = 15, then add both zeros: 1,500.",
+       "hi": "3 × 5 = 15 करो, फिर दोनों ज़ीरो लगाओ: 1,500।"
+      },
+      {
+       "en": "Careful: 50 × 80 is 5 × 8 = 40, then two zeros: 4,000.",
+       "hi": "ध्यान दो: 50 × 80 में 5 × 8 = 40, फिर दो ज़ीरो: 4,000।"
+      }
+     ],
+     "board": {
+      "en": "30 × 50 = 3 × 5 × 100 = 1,500",
+      "hi": "30 × 50 = 3 × 5 × 100 = 1,500"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Each digit moves one place left for every × 10",
+      "hi": "हर × 10 पर अंक एक स्थान बाईं तरफ़"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5c6t2-sh{animation:m5c6t2-shk 4.5s ease-in-out infinite}@keyframes m5c6t2-shk{0%,20%{transform:translate(52px,0)}60%,100%{transform:translate(0,0)}}.m5c6t2-sh2{animation:m5c6t2-shk2 4.5s ease-in-out infinite}@keyframes m5c6t2-shk2{0%,20%{transform:translate(104px,0)}60%,100%{transform:translate(0,0)}}.m5c6t2-z0{animation:m5c6t2-zq0 6s ease-in-out infinite}@keyframes m5c6t2-zq0{0%,4%{opacity:0.1}10%,92%{opacity:1}100%{opacity:0.1}}.m5c6t2-z1{animation:m5c6t2-zq1 6s ease-in-out infinite}@keyframes m5c6t2-zq1{0%,27%{opacity:0.1}33%,92%{opacity:1}100%{opacity:0.1}}.m5c6t2-z2{animation:m5c6t2-zq2 6s ease-in-out infinite}@keyframes m5c6t2-zq2{0%,50%{opacity:0.1}56%,92%{opacity:1}100%{opacity:0.1}}@media (prefers-reduced-motion:reduce){[class^=\"m5c6t2-\"],[class*=\" m5c6t2-\"]{animation:none!important}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k2\" x=\"124\" y=\"52\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"102\" y=\"60\" width=\"44\" height=\"120\" rx=\"6\" fill=\"#EFE9FB\"/><text data-t=\"k3\" x=\"176\" y=\"52\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"154\" y=\"60\" width=\"44\" height=\"120\" rx=\"6\" fill=\"#FBF1D3\"/><text data-t=\"k4\" x=\"228\" y=\"52\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"206\" y=\"60\" width=\"44\" height=\"120\" rx=\"6\" fill=\"#E4F3EA\"/><text data-t=\"k5\" x=\"280\" y=\"52\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"258\" y=\"60\" width=\"44\" height=\"120\" rx=\"6\" fill=\"#E3EEF9\"/><text data-t=\"k6\" x=\"14\" y=\"84\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\"/><text x=\"280\" y=\"86\" font-size=\"22\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">7</text><text data-t=\"k8\" x=\"14\" y=\"124\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\"/><text x=\"228\" y=\"126\" font-size=\"22\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t2-sh\">7</text><text x=\"280\" y=\"126\" font-size=\"22\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t2-z1\">0</text><text data-t=\"k11\" x=\"14\" y=\"164\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\"/><text x=\"176\" y=\"166\" font-size=\"22\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t2-sh2\">7</text><text x=\"228\" y=\"166\" font-size=\"22\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t2-z2\">0</text><text x=\"280\" y=\"166\" font-size=\"22\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t2-z2\">0</text><text x=\"326\" y=\"126\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">70</text><text x=\"326\" y=\"166\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">700</text><rect x=\"12\" y=\"196\" width=\"336\" height=\"96\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"k17\" x=\"180\" y=\"218\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"244\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\">30 × 50 → 3 × 5 = 15</text><text data-t=\"k19\" x=\"180\" y=\"268\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"286\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\">50 × 80 → 40 → 4,000</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Times 10 and 100: digits move left",
+       "hi": "10 और 100 गुना: अंक बाईं तरफ़"
+      },
+      "k2": {
+       "en": "Th",
+       "hi": "ह"
+      },
+      "k3": {
+       "en": "H",
+       "hi": "सै"
+      },
+      "k4": {
+       "en": "T",
+       "hi": "द"
+      },
+      "k5": {
+       "en": "O",
+       "hi": "इ"
+      },
+      "k6": {
+       "en": "number",
+       "hi": "संख्या"
+      },
+      "k8": {
+       "en": "ten times",
+       "hi": "10 गुना"
+      },
+      "k11": {
+       "en": "hundred times",
+       "hi": "100 गुना"
+      },
+      "k17": {
+       "en": "Multiply the front digits, then add the zeros",
+       "hi": "आगे वाले अंक गुणा करो, फिर ज़ीरो जोड़ो"
+      },
+      "k19": {
+       "en": "two zeros: 1,500",
+       "hi": "दो ज़ीरो: 1,500"
+      }
+     },
+     "caption": {
+      "en": "The 7 slides left one place for × 10 and two places for × 100, and zeros fill the empty places. For 30 × 50, multiply 3 × 5 = 15 and add the two zeros.",
+      "hi": "× 10 पर 7 एक स्थान और × 100 पर दो स्थान बाईं तरफ़ खिसकता है, और ख़ाली स्थानों में ज़ीरो आते हैं। 30 × 50 में 3 × 5 = 15 करो और दो ज़ीरो लगाओ।"
+     },
+     "alt": {
+      "en": "A place value chart with 7, then 70 and 700, the 7 moving left. Below, 30 × 50 worked as 3 × 5 = 15 with two zeros, 1,500.",
+      "hi": "place value chart में 7, फिर 70 और 700, जिसमें 7 बाईं तरफ़ खिसकता है। नीचे 30 × 50 को 3 × 5 = 15 और दो ज़ीरो से 1,500।"
+     },
+     "notice": [
+      {
+       "en": "The digit does not change, only its place.",
+       "hi": "अंक नहीं बदलता, सिर्फ़ उसका स्थान।"
+      },
+      {
+       "en": "Count every zero, even one inside 40.",
+       "hi": "हर ज़ीरो गिनो, 40 के अंदर वाला भी।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-tens-hundreds",
+     "before": {
+      "en": "Predict what happens to the digits of a number when you multiply it by 100.",
+      "hi": "अनुमान लगाओ कि 100 से गुणा करने पर किसी संख्या के अंकों का क्या होता है।"
+     },
+     "after": {
+      "en": "Every pair showed the digits moving left: one place for × 10, two places for × 100, with zeros behind them.",
+      "hi": "हर जोड़ी में अंक बाईं तरफ़ गए: × 10 पर एक स्थान, × 100 पर दो, और पीछे ज़ीरो।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A van carries 50 crates of 30 boxes. How many boxes?",
+      "hi": "एक वैन 30-30 डिब्बों वाले 50 क्रेट ले जाती है। कितने डिब्बे?"
+     },
+     "steps": [
+      {
+       "en": "We need 50 × 30.",
+       "hi": "हमें 50 × 30 चाहिए।"
+      },
+      {
+       "en": "Front digits: 5 × 3 = 15.",
+       "hi": "आगे के अंक: 5 × 3 = 15।"
+      },
+      {
+       "en": "There are two zeros in all. Add them: 1,500.",
+       "hi": "कुल दो ज़ीरो हैं। लगाओ: 1,500।"
+      }
+     ],
+     "answer": {
+      "en": "1,500 boxes",
+      "hi": "1,500 डिब्बे"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 50 × 80.",
+       "hi": "50 × 80 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Front digits: 5 × 8 = 40.",
+        "hi": "आगे के अंक: 5 × 8 = 40।"
+       },
+       {
+        "en": "Now add the two zeros from 50 and 80.",
+        "hi": "अब 50 और 80 के दो ज़ीरो लगाओ।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch06-q012",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 50 × 80?",
+        "hi": "तो 50 × 80 कितना है?"
+       },
+       "options": [
+        {
+         "en": "400",
+         "hi": "400"
+        },
+        {
+         "en": "40,000",
+         "hi": "40,000"
+        },
+        {
+         "en": "130",
+         "hi": "130"
+        },
+        {
+         "en": "4,000",
+         "hi": "4,000"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The 0 of 40 is not one of the two zeros. Add two more.",
+         "hi": "40 वाला 0 उन दो ज़ीरो में से नहीं है। दो और लगाओ।"
+        },
+        {
+         "en": "This adds three zeros. 50 and 80 have only two.",
+         "hi": "इसमें तीन ज़ीरो लगे। 50 और 80 में सिर्फ़ दो हैं।"
+        },
+        {
+         "en": "130 is 50 + 80.",
+         "hi": "130 तो 50 + 80 है।"
+        },
+        {
+         "en": "Right. 40 with two more zeros is 4,000.",
+         "hi": "सही। 40 के आगे दो ज़ीरो और: 4,000।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch06-q013",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 35 × 10?",
+       "hi": "35 × 10 कितना है?"
+      },
+      "options": [
+       {
+        "en": "350",
+        "hi": "350"
+       },
+       {
+        "en": "3,500",
+        "hi": "3,500"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "305",
+        "hi": "305"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Each digit moves one place left.",
+        "hi": "सही। हर अंक एक स्थान बाईं तरफ़।"
+       },
+       {
+        "en": "3,500 is 35 × 100.",
+        "hi": "3,500 तो 35 × 100 है।"
+       },
+       {
+        "en": "45 is 35 + 10.",
+        "hi": "45 तो 35 + 10 है।"
+       },
+       {
+        "en": "The zero goes on the right, not in the middle.",
+        "hi": "ज़ीरो दाईं तरफ़ लगता है, बीच में नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Times 10 puts one zero on the right.",
+      "hi": "× 10 से दाईं तरफ़ एक ज़ीरो लगता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "To multiply by 10, just write a 0 anywhere in the number.",
+      "hi": "10 से गुणा करने के लिए संख्या में कहीं भी 0 लिख दो।"
+     },
+     "right": {
+      "en": "Each digit moves one place left, so the 0 goes in the ones place.",
+      "hi": "हर अंक एक स्थान बाईं तरफ़ जाता है, तो 0 इकाई के स्थान पर आता है।"
+     },
+     "why": {
+      "en": "35 × 10 = 350, not 305. The 3 tens become 3 hundreds and the 5 ones become 5 tens.",
+      "hi": "35 × 10 = 350, 305 नहीं। 3 दहाई 3 सैकड़े बनते हैं और 5 इकाई 5 दहाई।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "× 10: digits move one place left, one zero on the right.",
+       "hi": "× 10: अंक एक स्थान बाईं तरफ़, दाईं तरफ़ एक ज़ीरो।"
+      },
+      {
+       "en": "× 100: digits move two places left.",
+       "hi": "× 100: अंक दो स्थान बाईं तरफ़।"
+      },
+      {
+       "en": "30 × 50: multiply 3 × 5, then add the zeros.",
+       "hi": "30 × 50: 3 × 5 करो, फिर ज़ीरो लगाओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The van carries 50 × 30 boxes. Think 5 × 3 = 15 and add two zeros: 1,500 boxes, done in the head.",
+      "hi": "वैन 50 × 30 डिब्बे ले जाती है। सोचो 5 × 3 = 15 और दो ज़ीरो लगाओ: 1,500 डिब्बे, मन में ही।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch06-q014",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 7 × 100?",
+       "hi": "7 × 100 कितना है?"
+      },
+      "options": [
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "700",
+        "hi": "700"
+       },
+       {
+        "en": "107",
+        "hi": "107"
+       },
+       {
+        "en": "7,000",
+        "hi": "7,000"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "70 is 7 × 10.",
+        "hi": "70 तो 7 × 10 है।"
+       },
+       {
+        "en": "Right. The 7 moves two places left.",
+        "hi": "सही। 7 दो स्थान बाईं तरफ़ जाता है।"
+       },
+       {
+        "en": "107 is 100 + 7.",
+        "hi": "107 तो 100 + 7 है।"
+       },
+       {
+        "en": "7,000 is 7 × 1,000.",
+        "hi": "7,000 तो 7 × 1,000 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 35 × 100?",
+       "hi": "35 × 100 कितना है?"
+      },
+      "options": [
+       {
+        "en": "350",
+        "hi": "350"
+       },
+       {
+        "en": "35,000",
+        "hi": "35,000"
+       },
+       {
+        "en": "3,500",
+        "hi": "3,500"
+       },
+       {
+        "en": "3,005",
+        "hi": "3,005"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "350 is 35 × 10.",
+        "hi": "350 तो 35 × 10 है।"
+       },
+       {
+        "en": "35,000 is 35 × 1,000.",
+        "hi": "35,000 तो 35 × 1,000 है।"
+       },
+       {
+        "en": "Right. Two zeros on the right.",
+        "hi": "सही। दाईं तरफ़ दो ज़ीरो।"
+       },
+       {
+        "en": "The zeros go on the right.",
+        "hi": "ज़ीरो दाईं तरफ़ लगते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 20 × 30?",
+       "hi": "20 × 30 कितना है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "6,000",
+        "hi": "6,000"
+       },
+       {
+        "en": "600",
+        "hi": "600"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There are two zeros in all, not one.",
+        "hi": "कुल दो ज़ीरो हैं, एक नहीं।"
+       },
+       {
+        "en": "50 is 20 + 30.",
+        "hi": "50 तो 20 + 30 है।"
+       },
+       {
+        "en": "This adds three zeros.",
+        "hi": "इसमें तीन ज़ीरो लगे।"
+       },
+       {
+        "en": "Right. 2 × 3 = 6, and two zeros.",
+        "hi": "सही। 2 × 3 = 6, और दो ज़ीरो।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 600 × 3?",
+       "hi": "600 × 3 कितना है?"
+      },
+      "options": [
+       {
+        "en": "1,800",
+        "hi": "1,800"
+       },
+       {
+        "en": "180",
+        "hi": "180"
+       },
+       {
+        "en": "603",
+        "hi": "603"
+       },
+       {
+        "en": "18,000",
+        "hi": "18,000"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6 × 3 = 18, and two zeros.",
+        "hi": "सही। 6 × 3 = 18, और दो ज़ीरो।"
+       },
+       {
+        "en": "There are two zeros, not one.",
+        "hi": "दो ज़ीरो हैं, एक नहीं।"
+       },
+       {
+        "en": "603 is 600 + 3.",
+        "hi": "603 तो 600 + 3 है।"
+       },
+       {
+        "en": "This adds three zeros.",
+        "hi": "इसमें तीन ज़ीरो लगे।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 4 × 10 = 40, what happens to the 4?",
+       "hi": "4 × 10 = 40 में 4 का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It becomes 0",
+        "hi": "वह 0 बन जाता है"
+       },
+       {
+        "en": "It moves to the tens place",
+        "hi": "वह दहाई के स्थान पर चला जाता है"
+       },
+       {
+        "en": "It moves to the hundreds place",
+        "hi": "वह सैकड़े के स्थान पर चला जाता है"
+       },
+       {
+        "en": "Nothing happens",
+        "hi": "कुछ नहीं होता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 4 stays a 4; a 0 is added.",
+        "hi": "4, 4 ही रहता है; एक 0 जुड़ता है।"
+       },
+       {
+        "en": "Right. 4 ones become 4 tens.",
+        "hi": "सही। 4 इकाई 4 दहाई बन जाती हैं।"
+       },
+       {
+        "en": "That is for × 100.",
+        "hi": "यह × 100 के लिए है।"
+       },
+       {
+        "en": "4 and 40 are not the same.",
+        "hi": "4 और 40 एक नहीं हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A dairy fills 12 crates of 100 cups each. How many cups?",
+       "hi": "एक डेयरी 100-100 कप वाले 12 क्रेट भरती है। कितने कप?"
+      },
+      "options": [
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "112",
+        "hi": "112"
+       },
+       {
+        "en": "1,200",
+        "hi": "1,200"
+       },
+       {
+        "en": "12,000",
+        "hi": "12,000"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "120 is 12 × 10.",
+        "hi": "120 तो 12 × 10 है।"
+       },
+       {
+        "en": "112 is 12 + 100.",
+        "hi": "112 तो 12 + 100 है।"
+       },
+       {
+        "en": "Right. 12 × 100 = 1,200.",
+        "hi": "सही। 12 × 100 = 1,200।"
+       },
+       {
+        "en": "12,000 is 12 × 1,000.",
+        "hi": "12,000 तो 12 × 1,000 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q020",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many zeros does 40 × 1,000 have in its answer?",
+       "hi": "40 × 1,000 के जवाब में कितने ज़ीरो हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Count the 0 of 40 too.",
+        "hi": "40 वाला 0 भी गिनो।"
+       },
+       {
+        "en": "There are more zeros: 40,000.",
+        "hi": "ज़्यादा ज़ीरो हैं: 40,000।"
+       },
+       {
+        "en": "That would be 4,00,000.",
+        "hi": "वह 4,00,000 होता।"
+       },
+       {
+        "en": "Right. 40,000: one from 40 and three from 1,000.",
+        "hi": "सही। 40,000: एक 40 से और तीन 1,000 से।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ana says 60 × 50 = 300. Is she right?",
+       "hi": "आना कहती है 60 × 50 = 300। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "No, it is 3,000",
+        "hi": "नहीं, यह 3,000 है"
+       },
+       {
+        "en": "Yes, 6 × 5 = 30 and one zero",
+        "hi": "हाँ, 6 × 5 = 30 और एक ज़ीरो"
+       },
+       {
+        "en": "No, it is 30,000",
+        "hi": "नहीं, यह 30,000 है"
+       },
+       {
+        "en": "No, it is 110",
+        "hi": "नहीं, यह 110 है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6 × 5 = 30, then two more zeros: 3,000.",
+        "hi": "सही। 6 × 5 = 30, फिर दो ज़ीरो और: 3,000।"
+       },
+       {
+        "en": "There are two zeros to add, from 60 and 50.",
+        "hi": "दो ज़ीरो लगाने हैं, 60 और 50 के।"
+       },
+       {
+        "en": "That adds one zero too many.",
+        "hi": "इसमें एक ज़ीरो ज़्यादा लगा।"
+       },
+       {
+        "en": "110 is 60 + 50.",
+        "hi": "110 तो 60 + 50 है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Double and half method",
+    "hi": "दुगुना और आधा तरीक़ा"
+   },
+   "short": {
+    "en": "Double and half",
+    "hi": "double और half"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.3"
+   ],
+   "outcomes": [
+    {
+     "en": "I can halve one number and double the other to multiply easily.",
+     "hi": "मैं एक संख्या का half और दूसरी का double करके आसानी से गुणा कर सकता हूँ।"
+    },
+    {
+     "en": "I can explain why the product does not change.",
+     "hi": "मैं बता सकता हूँ कि product क्यों नहीं बदलता।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "double",
+     "hi": "double",
+     "gloss": {
+      "en": "two times a number",
+      "hi": "किसी संख्या का दो गुना। आम बोली में: दुगुना"
+     }
+    },
+    {
+     "en": "half",
+     "hi": "half",
+     "gloss": {
+      "en": "one of two equal parts of a number",
+      "hi": "किसी संख्या के दो बराबर हिस्सों में से एक। आम बोली में: आधा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch06-q022",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 4 × 100?",
+       "hi": "4 × 100 कितना है?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "400",
+        "hi": "400"
+       },
+       {
+        "en": "104",
+        "hi": "104"
+       },
+       {
+        "en": "4,000",
+        "hi": "4,000"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "40 is 4 × 10.",
+        "hi": "40 तो 4 × 10 है।"
+       },
+       {
+        "en": "Right. Two zeros after the 4.",
+        "hi": "सही। 4 के बाद दो ज़ीरो।"
+       },
+       {
+        "en": "104 is 4 + 100.",
+        "hi": "104 तो 4 + 100 है।"
+       },
+       {
+        "en": "4,000 is 4 × 1,000.",
+        "hi": "4,000 तो 4 × 1,000 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2, times 100",
+      "hi": "टॉपिक 2, 100 गुना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The dairy sells 16 tins of ghee every day. Each tin costs ₹ 25. Ravi wants the day's total quickly.",
+      "hi": "डेयरी रोज़ घी के 16 डिब्बे बेचती है। हर डिब्बा ₹ 25 का है। रवि को दिन का कुल जल्दी चाहिए।"
+     },
+     "question": {
+      "en": "16 × 25 looks hard. Can it be turned into something easy?",
+      "hi": "16 × 25 मुश्किल लगता है। क्या इसे किसी आसान चीज़ में बदला जा सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Halve and double",
+      "hi": "half और double"
+     },
+     "plain": {
+      "en": "Halve one number and double the other. The product stays the same.",
+      "hi": "एक संख्या का half करो और दूसरी का double। product वही रहता है।"
+     },
+     "body": [
+      {
+       "en": "16 × 25: half of 16 is 8, double of 25 is 50.",
+       "hi": "16 × 25: 16 का half 8, 25 का double 50।"
+      },
+      {
+       "en": "Now it is 8 × 50.",
+       "hi": "अब यह 8 × 50 है।"
+      },
+      {
+       "en": "Do it again: half of 8 is 4, double of 50 is 100.",
+       "hi": "फिर करो: 8 का half 4, 50 का double 100।"
+      },
+      {
+       "en": "4 × 100 = 400. So 16 × 25 = 400.",
+       "hi": "4 × 100 = 400। तो 16 × 25 = 400।"
+      },
+      {
+       "en": "Why? Halving one number makes the product half. Doubling the other brings it back.",
+       "hi": "क्यों? एक संख्या का half करने से product आधा होता है। दूसरी का double उसे वापस पूरा कर देता है।"
+      },
+      {
+       "en": "Pick the number to halve that is even.",
+       "hi": "half करने के लिए सम संख्या चुनो।"
+      }
+     ],
+     "board": {
+      "en": "16 × 25 = 8 × 50 = 4 × 100 = 400",
+      "hi": "16 × 25 = 8 × 50 = 4 × 100 = 400"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same area, easier numbers",
+      "hi": "वही जगह, आसान संख्याएँ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5c6t3-s0{animation:m5c6t3-sq0 6s ease-in-out infinite}@keyframes m5c6t3-sq0{0%,4%{opacity:0.15}10%,92%{opacity:1}100%{opacity:0.15}}.m5c6t3-s1{animation:m5c6t3-sq1 6s ease-in-out infinite}@keyframes m5c6t3-sq1{0%,27%{opacity:0.15}33%,92%{opacity:1}100%{opacity:0.15}}.m5c6t3-s2{animation:m5c6t3-sq2 6s ease-in-out infinite}@keyframes m5c6t3-sq2{0%,50%{opacity:0.15}56%,92%{opacity:1}100%{opacity:0.15}}@media (prefers-reduced-motion:reduce){[class^=\"m5c6t3-\"],[class*=\" m5c6t3-\"]{animation:none!important}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m5c6t3-s0\"><rect x=\"30\" y=\"40\" width=\"75\" height=\"48\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/></g><text x=\"150\" y=\"70\" font-size=\"15\" fill=\"#E8702A\" font-weight=\"bold\" class=\"m5c6t3-s0\">16 × 25</text><g class=\"m5c6t3-s1\"><rect x=\"30\" y=\"112\" width=\"150\" height=\"24\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/></g><text x=\"200\" y=\"130\" font-size=\"15\" fill=\"#0F766E\" font-weight=\"bold\" class=\"m5c6t3-s1\">8 × 50</text><g class=\"m5c6t3-s2\"><rect x=\"30\" y=\"156\" width=\"300\" height=\"12\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/></g><text x=\"180\" y=\"188\" font-size=\"15\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t3-s2\">4 × 100</text><path d=\"M30 64 h75\" stroke=\"#E8702A\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text data-t=\"k5\" x=\"180\" y=\"104\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"200\" width=\"336\" height=\"94\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"k6\" x=\"180\" y=\"224\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text x=\"180\" y=\"250\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">16 × 25 = 8 × 50 = 4 × 100 = 400</text><text data-t=\"k8\" x=\"180\" y=\"278\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Halve one, double the other",
+       "hi": "एक आधा, दूसरा दुगुना"
+      },
+      "k5": {
+       "en": "cut in half, put side by side",
+       "hi": "आधा काटो, बगल में रखो"
+      },
+      "k6": {
+       "en": "half of 16 = 8, double of 25 = 50",
+       "hi": "16 का half = 8, 25 का double = 50"
+      },
+      "k8": {
+       "en": "the product stays the same",
+       "hi": "product वही रहता है"
+      }
+     },
+     "caption": {
+      "en": "A 16 by 25 rectangle is cut in half and the halves are put side by side: 8 by 50. Do it again: 4 by 100. The area stays 400, and 4 × 100 is easy.",
+      "hi": "16 गुणा 25 का आयत आधा काटकर दोनों हिस्से बगल में रखो: 8 गुणा 50। फिर करो: 4 गुणा 100। जगह 400 ही रहती है, और 4 × 100 आसान है।"
+     },
+     "alt": {
+      "en": "Three rectangles of the same area, 16 by 25, 8 by 50 and 4 by 100, each wider and thinner than the last, with a note that the product stays 400.",
+      "hi": "एक जैसी जगह वाले तीन आयत, 16 गुणा 25, 8 गुणा 50 और 4 गुणा 100, हर एक पिछले से चौड़ा और पतला, साथ में नोट कि product 400 ही रहता है।"
+     },
+     "notice": [
+      {
+       "en": "Each rectangle is half as tall and twice as long.",
+       "hi": "हर आयत आधा ऊँचा और दुगुना लंबा है।"
+      },
+      {
+       "en": "Stop when one number is 10, 100 or another easy number.",
+       "hi": "जब एक संख्या 10, 100 या कोई आसान संख्या हो जाए, तब रुको।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-double-and-half",
+     "before": {
+      "en": "Predict what happens to the product if you halve one number and double the other.",
+      "hi": "अनुमान लगाओ कि एक संख्या का half और दूसरी का double करने पर product का क्या होगा।"
+     },
+     "after": {
+      "en": "The steps went 16 × 25, 8 × 50, 4 × 100, and every one was 400. The product never changed.",
+      "hi": "स्टेप 16 × 25, 8 × 50, 4 × 100 चले, और हर एक 400 था। product कभी नहीं बदला।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 14 × 50.",
+      "hi": "14 × 50 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Halve 14: 7. Double 50: 100.",
+       "hi": "14 का half: 7। 50 का double: 100।"
+      },
+      {
+       "en": "Now it is 7 × 100.",
+       "hi": "अब यह 7 × 100 है।"
+      },
+      {
+       "en": "7 × 100 = 700.",
+       "hi": "7 × 100 = 700।"
+      }
+     ],
+     "answer": {
+      "en": "700",
+      "hi": "700"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 18 × 25.",
+       "hi": "18 × 25 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Halve 18: 9. Double 25: 50.",
+        "hi": "18 का half: 9। 25 का double: 50।"
+       },
+       {
+        "en": "Now it is 9 × 50.",
+        "hi": "अब यह 9 × 50 है।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch06-q023",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 9 × 50?",
+        "hi": "तो 9 × 50 कितना है?"
+       },
+       "options": [
+        {
+         "en": "900",
+         "hi": "900"
+        },
+        {
+         "en": "45",
+         "hi": "45"
+        },
+        {
+         "en": "450",
+         "hi": "450"
+        },
+        {
+         "en": "59",
+         "hi": "59"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "900 is 18 × 50, the doubled number kept twice.",
+         "hi": "900 तो 18 × 50 है।"
+        },
+        {
+         "en": "45 is 9 × 5. Add the zero of 50.",
+         "hi": "45 तो 9 × 5 है। 50 वाला ज़ीरो लगाओ।"
+        },
+        {
+         "en": "Right. 9 × 5 = 45, and one zero: 450.",
+         "hi": "सही। 9 × 5 = 45, और एक ज़ीरो: 450।"
+        },
+        {
+         "en": "59 is 9 + 50.",
+         "hi": "59 तो 9 + 50 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch06-q024",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use double and half: what is 12 × 5?",
+       "hi": "double और half से: 12 × 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "17 is 12 + 5.",
+        "hi": "17 तो 12 + 5 है।"
+       },
+       {
+        "en": "120 is 12 × 10. Halve the 12 too.",
+        "hi": "120 तो 12 × 10 है। 12 का half भी करो।"
+       },
+       {
+        "en": "30 is 6 × 5. Double the 5 too.",
+        "hi": "30 तो 6 × 5 है। 5 का double भी करो।"
+       },
+       {
+        "en": "Right. 6 × 10 = 60.",
+        "hi": "सही। 6 × 10 = 60।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Halve 12 and double 5.",
+      "hi": "12 का half और 5 का double करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Doubling both numbers keeps the product the same.",
+      "hi": "दोनों संख्याओं का double करने से product वही रहता है।"
+     },
+     "right": {
+      "en": "Halve one and double the other. Doubling both makes it 4 times bigger.",
+      "hi": "एक का half और दूसरी का double करो। दोनों का double करने से product 4 गुना हो जाता है।"
+     },
+     "why": {
+      "en": "2 × 3 = 6, but 4 × 6 = 24, four times as much. Only half-and-double keeps the balance.",
+      "hi": "2 × 3 = 6, पर 4 × 6 = 24, यानी चार गुना। सिर्फ़ half-और-double से संतुलन बना रहता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Halve one number, double the other: same product.",
+       "hi": "एक का half, दूसरी का double: वही product।"
+      },
+      {
+       "en": "Keep going until one number is 10 or 100.",
+       "hi": "तब तक करो जब तक एक संख्या 10 या 100 न हो जाए।"
+      },
+      {
+       "en": "Halve the even number.",
+       "hi": "सम संख्या का half करो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. 16 × 25 = 8 × 50 = 4 × 100 = ₹ 400. Ravi halves and doubles twice and finds the total in his head.",
+      "hi": "हाँ। 16 × 25 = 8 × 50 = 4 × 100 = ₹ 400। रवि दो बार half और double करके मन में कुल निकाल लेता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch06-q025",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In the double and half method, what do you do?",
+       "hi": "double और half तरीक़े में क्या करते हो?"
+      },
+      "options": [
+       {
+        "en": "Halve one number, double the other",
+        "hi": "एक संख्या का half, दूसरी का double"
+       },
+       {
+        "en": "Double both numbers",
+        "hi": "दोनों का double"
+       },
+       {
+        "en": "Halve both numbers",
+        "hi": "दोनों का half"
+       },
+       {
+        "en": "Add the two numbers",
+        "hi": "दोनों संख्याएँ जोड़ो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. The product stays the same.",
+        "hi": "सही। product वही रहता है।"
+       },
+       {
+        "en": "That makes the product 4 times bigger.",
+        "hi": "इससे product 4 गुना हो जाता है।"
+       },
+       {
+        "en": "That makes the product 4 times smaller.",
+        "hi": "इससे product 4 गुना छोटा हो जाता है।"
+       },
+       {
+        "en": "Adding is a different operation.",
+        "hi": "जोड़ना अलग काम है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is the same as 24 × 25?",
+       "hi": "24 × 25 के बराबर कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "48 × 50",
+        "hi": "48 × 50"
+       },
+       {
+        "en": "12 × 50",
+        "hi": "12 × 50"
+       },
+       {
+        "en": "12 × 25",
+        "hi": "12 × 25"
+       },
+       {
+        "en": "24 × 50",
+        "hi": "24 × 50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both were doubled.",
+        "hi": "दोनों का double हो गया।"
+       },
+       {
+        "en": "Right. Half of 24, double of 25.",
+        "hi": "सही। 24 का half, 25 का double।"
+       },
+       {
+        "en": "Only one number changed, so the product halved.",
+        "hi": "सिर्फ़ एक संख्या बदली, तो product आधा हो गया।"
+       },
+       {
+        "en": "Only one number was doubled.",
+        "hi": "सिर्फ़ एक संख्या का double हुआ।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 24 × 25?",
+       "hi": "24 × 25 कितना है?"
+      },
+      "options": [
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "600",
+        "hi": "600"
+       },
+       {
+        "en": "1,200",
+        "hi": "1,200"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Check: 6 × 100 is 600.",
+        "hi": "जाँचो: 6 × 100 = 600।"
+       },
+       {
+        "en": "49 is 24 + 25.",
+        "hi": "49 तो 24 + 25 है।"
+       },
+       {
+        "en": "Right. 24 × 25 = 12 × 50 = 6 × 100 = 600.",
+        "hi": "सही। 24 × 25 = 12 × 50 = 6 × 100 = 600।"
+       },
+       {
+        "en": "1,200 is 12 × 100. Halve 12 once more.",
+        "hi": "1,200 तो 12 × 100 है। 12 का एक बार और half करो।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use double and half: what is 35 × 4?",
+       "hi": "double और half से: 35 × 4 कितना है?"
+      },
+      "options": [
+       {
+        "en": "39",
+        "hi": "39"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "140",
+        "hi": "140"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "39 is 35 + 4.",
+        "hi": "39 तो 35 + 4 है।"
+       },
+       {
+        "en": "70 is 35 × 2. Four is two times 2.",
+        "hi": "70 तो 35 × 2 है। 4 तो 2 का दुगुना है।"
+       },
+       {
+        "en": "Check: 70 × 2 is 140.",
+        "hi": "जाँचो: 70 × 2 = 140।"
+       },
+       {
+        "en": "Right. 70 × 2 = 140.",
+        "hi": "सही। 70 × 2 = 140।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the product stay the same in double and half?",
+       "hi": "double और half में product वही क्यों रहता है?"
+      },
+      "options": [
+       {
+        "en": "Halving makes it half, doubling brings it back",
+        "hi": "half करने से आधा, double करने से वापस पूरा"
+       },
+       {
+        "en": "Because 2 is a special number",
+        "hi": "क्योंकि 2 ख़ास संख्या है"
+       },
+       {
+        "en": "It does not stay the same",
+        "hi": "यह वही नहीं रहता"
+       },
+       {
+        "en": "Because we add the numbers",
+        "hi": "क्योंकि हम संख्याएँ जोड़ते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. The two changes cancel out.",
+        "hi": "सही। दोनों बदलाव एक-दूसरे को बराबर कर देते हैं।"
+       },
+       {
+        "en": "It works because one change undoes the other.",
+        "hi": "यह इसलिए चलता है क्योंकि एक बदलाव दूसरे को उलट देता है।"
+       },
+       {
+        "en": "Try 16 × 25 and 8 × 50: both are 400.",
+        "hi": "16 × 25 और 8 × 50 करके देखो: दोनों 400।"
+       },
+       {
+        "en": "There is no adding in this method.",
+        "hi": "इस तरीक़े में जोड़ना नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which number should you halve in 25 × 36?",
+       "hi": "25 × 36 में किस संख्या का half करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "25, because it is smaller",
+        "hi": "25, क्योंकि वह छोटा है"
+       },
+       {
+        "en": "36, because it is even",
+        "hi": "36, क्योंकि वह सम है"
+       },
+       {
+        "en": "Both of them",
+        "hi": "दोनों का"
+       },
+       {
+        "en": "Neither, it cannot be done",
+        "hi": "किसी का नहीं, यह नहीं हो सकता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Half of 25 is not a whole number.",
+        "hi": "25 का half पूरी संख्या नहीं है।"
+       },
+       {
+        "en": "Right. 18 × 50, then 9 × 100 = 900.",
+        "hi": "सही। 18 × 50, फिर 9 × 100 = 900।"
+       },
+       {
+        "en": "Halving both makes the product smaller.",
+        "hi": "दोनों का half करने से product छोटा होगा।"
+       },
+       {
+        "en": "It can: halve 36 and double 25.",
+        "hi": "हो सकता है: 36 का half और 25 का double।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q031",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is double 25?",
+       "hi": "25 का double क्या है?"
+      },
+      "options": [
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "225",
+        "hi": "225"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "27 is 25 + 2.",
+        "hi": "27 तो 25 + 2 है।"
+       },
+       {
+        "en": "Half of 25 is about 12, not double.",
+        "hi": "25 का half लगभग 12 है, double नहीं।"
+       },
+       {
+        "en": "Right. 25 + 25 = 50.",
+        "hi": "सही। 25 + 25 = 50।"
+       },
+       {
+        "en": "Double means two times, not writing 2 in front.",
+        "hi": "double यानी दो गुना, आगे 2 लिखना नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Dev says 8 × 15 = 4 × 30 = 2 × 60. What is the product?",
+       "hi": "देव कहता है 8 × 15 = 4 × 30 = 2 × 60। product क्या है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "60 is only one of the numbers.",
+        "hi": "60 तो सिर्फ़ एक संख्या है।"
+       },
+       {
+        "en": "23 is 8 + 15.",
+        "hi": "23 तो 8 + 15 है।"
+       },
+       {
+        "en": "240 is 4 × 60, which doubles the product.",
+        "hi": "240 तो 4 × 60 है, जो product का दुगुना है।"
+       },
+       {
+        "en": "Right. 2 × 60 = 120, and every step is the same.",
+        "hi": "सही। 2 × 60 = 120, और हर स्टेप वही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Nearest multiple and breaking numbers apart",
+    "hi": "निकटतम गुणज और संख्याओं को तोड़ना"
+   },
+   "short": {
+    "en": "Break apart, round and fix",
+    "hi": "तोड़ो, या पास की आसान संख्या लो"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.4"
+   ],
+   "outcomes": [
+    {
+     "en": "I can multiply by breaking a number into tens and ones.",
+     "hi": "मैं किसी संख्या को दहाई और इकाई में तोड़कर गुणा कर सकता हूँ।"
+    },
+    {
+     "en": "I can multiply by using a nearby easy number and fixing the difference.",
+     "hi": "मैं पास की आसान संख्या लेकर और फ़र्क़ ठीक करके गुणा कर सकता हूँ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "break apart",
+     "hi": "break apart",
+     "gloss": {
+      "en": "split a number into easy parts, like 12 = 10 + 2",
+      "hi": "संख्या को आसान हिस्सों में तोड़ना, जैसे 12 = 10 + 2"
+     }
+    },
+    {
+     "en": "nearest easy number",
+     "hi": "nearest easy number",
+     "gloss": {
+      "en": "a close number that is easy to multiply, like 50 for 49",
+      "hi": "पास की ऐसी संख्या जिससे गुणा आसान हो, जैसे 49 के लिए 50"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch06-q033",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use double and half: what is 14 × 50?",
+       "hi": "double और half से: 14 × 50 कितना है?"
+      },
+      "options": [
+       {
+        "en": "700",
+        "hi": "700"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "1,400",
+        "hi": "1,400"
+       },
+       {
+        "en": "350",
+        "hi": "350"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 7 × 100 = 700.",
+        "hi": "सही। 7 × 100 = 700।"
+       },
+       {
+        "en": "64 is 14 + 50.",
+        "hi": "64 तो 14 + 50 है।"
+       },
+       {
+        "en": "1,400 is 14 × 100.",
+        "hi": "1,400 तो 14 × 100 है।"
+       },
+       {
+        "en": "350 is 7 × 50.",
+        "hi": "350 तो 7 × 50 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3, double and half",
+      "hi": "टॉपिक 3, double और half"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The dairy machine fills 124 milk pouches every hour. It runs for 12 hours. Meher also sells 49 bottles at ₹ 6 each.",
+      "hi": "डेयरी की मशीन हर घंटे 124 दूध की थैलियाँ भरती है। वह 12 घंटे चलती है। मेहर ₹ 6 वाली 49 बोतलें भी बेचती है।"
+     },
+     "question": {
+      "en": "How can she work out 124 × 12 and 49 × 6 without long multiplication?",
+      "hi": "वह लंबे गुणा के बिना 124 × 12 और 49 × 6 कैसे निकाले?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Break it, or round it",
+      "hi": "तोड़ो, या पास वाली संख्या लो"
+     },
+     "plain": {
+      "en": "Hard numbers can be split into easy parts or swapped for a near one.",
+      "hi": "मुश्किल संख्या को आसान हिस्सों में तोड़ सकते हैं या पास की संख्या ले सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "Break apart: 12 = 10 + 2.",
+       "hi": "break apart: 12 = 10 + 2।"
+      },
+      {
+       "en": "124 × 10 = 1,240 and 124 × 2 = 248.",
+       "hi": "124 × 10 = 1,240 और 124 × 2 = 248।"
+      },
+      {
+       "en": "Add the parts: 1,240 + 248 = 1,488.",
+       "hi": "हिस्से जोड़ो: 1,240 + 248 = 1,488।"
+      },
+      {
+       "en": "Nearest easy number: 49 is just below 50.",
+       "hi": "nearest easy number: 49, 50 से ठीक एक कम है।"
+      },
+      {
+       "en": "50 × 6 = 300. But 50 sixes is one six too many.",
+       "hi": "50 × 6 = 300। पर 50 छक्के, 49 छक्कों से एक छक्का ज़्यादा है।"
+      },
+      {
+       "en": "Take away one 6: 300 − 6 = 294.",
+       "hi": "एक 6 घटाओ: 300 − 6 = 294।"
+      }
+     ],
+     "board": {
+      "en": "124 × 12 = 124 × 10 + 124 × 2;  49 × 6 = 50 × 6 − 6",
+      "hi": "124 × 12 = 124 × 10 + 124 × 2;  49 × 6 = 50 × 6 − 6"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Split it, or round it and fix it",
+      "hi": "तोड़ो, या पास वाली आसान संख्या लो और ठीक करो"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5c6t4-s0{animation:m5c6t4-sq0 6.5s ease-in-out infinite}@keyframes m5c6t4-sq0{0%,4%{opacity:0.15}10%,92%{opacity:1}100%{opacity:0.15}}.m5c6t4-s1{animation:m5c6t4-sq1 6.5s ease-in-out infinite}@keyframes m5c6t4-sq1{0%,21%{opacity:0.15}27%,92%{opacity:1}100%{opacity:0.15}}.m5c6t4-s2{animation:m5c6t4-sq2 6.5s ease-in-out infinite}@keyframes m5c6t4-sq2{0%,39%{opacity:0.15}45%,92%{opacity:1}100%{opacity:0.15}}.m5c6t4-s3{animation:m5c6t4-sq3 6.5s ease-in-out infinite}@keyframes m5c6t4-sq3{0%,56%{opacity:0.15}62%,92%{opacity:1}100%{opacity:0.15}}@media (prefers-reduced-motion:reduce){[class^=\"m5c6t4-\"],[class*=\" m5c6t4-\"]{animation:none!important}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k2\" x=\"14\" y=\"46\" font-size=\"14\" fill=\"#0F766E\" font-weight=\"bold\"/><g class=\"m5c6t4-s0\"><rect x=\"30\" y=\"56\" width=\"240\" height=\"50\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/></g><g class=\"m5c6t4-s1\"><rect x=\"30\" y=\"106\" width=\"240\" height=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/></g><text x=\"150\" y=\"86\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t4-s0\">124 × 10 = 1,240</text><text x=\"150\" y=\"132\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t4-s1\">124 × 2 = 248</text><text x=\"14\" y=\"86\" font-size=\"14\" fill=\"#4B5563\">10</text><text x=\"14\" y=\"116\" font-size=\"14\" fill=\"#4B5563\">2</text><text x=\"150\" y=\"154\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t4-s1\">1,240 + 248 = 1,488</text><text data-t=\"k8\" x=\"14\" y=\"176\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\"/><rect class=\"m5c6t4-s2\" x=\"30\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"30\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"30\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"30\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"30\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"55\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"55\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"55\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"55\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"55\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"80\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"80\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"80\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"80\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"80\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"105\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"105\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"105\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"105\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"105\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"130\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"130\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"130\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"130\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"130\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"155\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"155\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"155\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"155\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"155\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"180\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"180\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"180\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"180\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"180\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"205\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"205\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"205\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"205\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"205\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"230\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"230\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"230\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"230\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"230\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"255\" y=\"186\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"255\" y=\"195\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"255\" y=\"204\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"255\" y=\"213\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><rect class=\"m5c6t4-s2\" x=\"255\" y=\"222\" width=\"22\" height=\"7\" rx=\"1.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1\"/><path class=\"m5c6t4-s3\" d=\"M253 183 l26 12 M279 183 l-26 12\" stroke=\"#B42318\" stroke-width=\"2.5\"/><text data-t=\"k9\" x=\"30\" y=\"244\" font-size=\"14\" fill=\"#4B5563\"/><text x=\"180\" y=\"264\" font-size=\"15\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t4-s2\">50 × 6 = 300</text><text x=\"180\" y=\"288\" font-size=\"15\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t4-s3\">49 × 6 = 300 − 6 = 294</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Two ways to make multiplying easy",
+       "hi": "गुणा आसान करने के दो तरीक़े"
+      },
+      "k2": {
+       "en": "1. break apart 12 = 10 + 2",
+       "hi": "1. break apart: 12 = 10 + 2"
+      },
+      "k8": {
+       "en": "2. nearest easy number 49 → 50",
+       "hi": "2. nearest easy number: 49 → 50"
+      },
+      "k9": {
+       "en": "50 boxes, each box = one 6",
+       "hi": "50 डिब्बे, हर डिब्बा = एक 6"
+      }
+     },
+     "caption": {
+      "en": "124 × 12 is split into 124 × 10 and 124 × 2, then added. 49 × 6 is found as 50 × 6 = 300, minus the one extra 6.",
+      "hi": "124 × 12 को 124 × 10 और 124 × 2 में तोड़कर जोड़ा जाता है। 49 × 6 को 50 × 6 = 300 करके, फ़ालतू एक 6 घटाकर निकाला जाता है।"
+     },
+     "alt": {
+      "en": "An area picture of 124 × 12 split into a 10 part and a 2 part, and ten bars standing for 50 sixes with one six crossed out.",
+      "hi": "124 × 12 का चित्र, 10 वाले और 2 वाले हिस्से में बँटा, और 50 छक्कों के लिए दस पट्टियाँ, जिनमें एक छक्का काटा गया।"
+     },
+     "notice": [
+      {
+       "en": "The two parts add back to the whole.",
+       "hi": "दोनों हिस्से जुड़कर पूरा बनाते हैं।"
+      },
+      {
+       "en": "One six too many is taken away at the end.",
+       "hi": "आख़िर में फ़ालतू एक छक्का घटाया जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-split-multiplier",
+     "before": {
+      "en": "124 pouches an hour for 12 hours. Predict which way is easiest before you order the steps.",
+      "hi": "12 घंटे तक हर घंटे 124 थैलियाँ। स्टेप लगाने से पहले अनुमान लगाओ कि सबसे आसान तरीक़ा कौन-सा है।"
+     },
+     "after": {
+      "en": "Breaking 12 into 10 and 2 gave two easy parts, 1,240 and 248, which added up to 1,488 pouches.",
+      "hi": "12 को 10 और 2 में तोड़ने से दो आसान हिस्से मिले, 1,240 और 248, जो जुड़कर 1,488 थैलियाँ बने।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-near-fifty",
+     "before": {
+      "en": "49 × 6 is close to 50 × 6 = 300. Predict whether it is a little more or a little less.",
+      "hi": "49 × 6, 50 × 6 = 300 के पास है। अनुमान लगाओ कि यह थोड़ा ज़्यादा है या थोड़ा कम।"
+     },
+     "after": {
+      "en": "49 sixes are one six less than 50 sixes, so the answer was 300 − 6 = 294, a little less.",
+      "hi": "49 छक्के, 50 छक्कों से एक छक्का कम हैं, तो जवाब 300 − 6 = 294, थोड़ा कम आया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 23 × 15 by breaking 15 apart.",
+      "hi": "15 को तोड़कर 23 × 15 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Break apart: 15 = 10 + 5.",
+       "hi": "break apart: 15 = 10 + 5।"
+      },
+      {
+       "en": "23 × 10 = 230 and 23 × 5 = 115.",
+       "hi": "23 × 10 = 230 और 23 × 5 = 115।"
+      },
+      {
+       "en": "Add: 230 + 115 = 345.",
+       "hi": "जोड़ो: 230 + 115 = 345।"
+      }
+     ],
+     "answer": {
+      "en": "345",
+      "hi": "345"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 99 × 7 with the nearest easy number.",
+       "hi": "nearest easy number से 99 × 7 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "99 is close to 100: 100 × 7 = 700.",
+        "hi": "99, 100 के पास है: 100 × 7 = 700।"
+       },
+       {
+        "en": "100 sevens is one seven too many.",
+        "hi": "100 सात, 99 सात से एक सात ज़्यादा है।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch06-q034",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 99 × 7?",
+        "hi": "तो 99 × 7 कितना है?"
+       },
+       "options": [
+        {
+         "en": "699",
+         "hi": "699"
+        },
+        {
+         "en": "693",
+         "hi": "693"
+        },
+        {
+         "en": "707",
+         "hi": "707"
+        },
+        {
+         "en": "700",
+         "hi": "700"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Take away a whole 7, not 1.",
+         "hi": "1 नहीं, पूरा 7 घटाओ।"
+        },
+        {
+         "en": "Right. 700 − 7 = 693.",
+         "hi": "सही। 700 − 7 = 693।"
+        },
+        {
+         "en": "This adds 7. 99 is less than 100, so take away.",
+         "hi": "इसमें 7 जोड़ा। 99, 100 से कम है, तो घटाओ।"
+        },
+        {
+         "en": "700 is 100 × 7. Fix the extra seven.",
+         "hi": "700 तो 100 × 7 है। फ़ालतू सात ठीक करो।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch06-q035",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use 53 × 6 = 50 × 6 + 3 × 6. What is the answer?",
+       "hi": "53 × 6 = 50 × 6 + 3 × 6 लो। जवाब क्या है?"
+      },
+      "options": [
+       {
+        "en": "303",
+        "hi": "303"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "318",
+        "hi": "318"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "This adds 3, not 3 × 6.",
+        "hi": "इसमें 3 जोड़ा, 3 × 6 नहीं।"
+       },
+       {
+        "en": "This leaves out 3 × 6 = 18.",
+        "hi": "इसमें 3 × 6 = 18 छूट गया।"
+       },
+       {
+        "en": "Right. 300 + 18 = 318.",
+        "hi": "सही। 300 + 18 = 318।"
+       },
+       {
+        "en": "This multiplies 5 + 3 by 6.",
+        "hi": "इसमें 5 + 3 को 6 से गुणा किया।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find 50 × 6 and 3 × 6, then add.",
+      "hi": "50 × 6 और 3 × 6 निकालो, फिर जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In 124 × 12, just do 124 × 10 and 124 × 2 is not needed.",
+      "hi": "124 × 12 में बस 124 × 10 करो, 124 × 2 की ज़रूरत नहीं।"
+     },
+     "right": {
+      "en": "Multiply 124 by both parts, 10 and 2, and add.",
+      "hi": "124 को दोनों हिस्सों, 10 और 2, से गुणा करो और जोड़ो।"
+     },
+     "why": {
+      "en": "12 hours is 10 hours and 2 hours. Leaving out 2 hours loses 248 pouches.",
+      "hi": "12 घंटे यानी 10 घंटे और 2 घंटे। 2 घंटे छोड़ने से 248 थैलियाँ छूट जाती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Break apart: multiply each part, then add.",
+       "hi": "break apart: हर हिस्से को गुणा करो, फिर जोड़ो।"
+      },
+      {
+       "en": "Nearest easy number: multiply, then take away the extra.",
+       "hi": "nearest easy number: गुणा करो, फिर फ़ालतू घटाओ।"
+      },
+      {
+       "en": "Pick parts like 10, 50 or 100 that are easy.",
+       "hi": "10, 50 या 100 जैसे आसान हिस्से चुनो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "124 × 12 = 1,240 + 248 = 1,488 pouches. 49 × 6 = 300 − 6 = ₹ 294. Both done with easy parts.",
+      "hi": "124 × 12 = 1,240 + 248 = 1,488 थैलियाँ। 49 × 6 = 300 − 6 = ₹ 294। दोनों आसान हिस्सों से।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch06-q036",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To find 124 × 12 by breaking apart, which parts do you use?",
+       "hi": "break apart से 124 × 12 निकालने के लिए कौन-से हिस्से लोगे?"
+      },
+      "options": [
+       {
+        "en": "124 × 1 and 124 × 2",
+        "hi": "124 × 1 और 124 × 2"
+       },
+       {
+        "en": "124 + 10 and 124 + 2",
+        "hi": "124 + 10 और 124 + 2"
+       },
+       {
+        "en": "100 × 12 and 2 × 12",
+        "hi": "100 × 12 और 2 × 12"
+       },
+       {
+        "en": "124 × 10 and 124 × 2",
+        "hi": "124 × 10 और 124 × 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 1 in 12 is 1 ten, so use 10.",
+        "hi": "12 वाला 1, 1 दहाई है, तो 10 लो।"
+       },
+       {
+        "en": "Multiply the parts; do not add them to 124.",
+        "hi": "हिस्सों को गुणा करो; 124 में जोड़ो मत।"
+       },
+       {
+        "en": "124 is 100 + 20 + 4; 20 × 12 is missing.",
+        "hi": "124 = 100 + 20 + 4; 20 × 12 छूट गया।"
+       },
+       {
+        "en": "Right. 12 = 10 + 2.",
+        "hi": "सही। 12 = 10 + 2।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use the nearest easy number: what is 19 × 5?",
+       "hi": "nearest easy number से: 19 × 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "95",
+        "hi": "95"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "105",
+        "hi": "105"
+       },
+       {
+        "en": "99",
+        "hi": "99"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 20 × 5 = 100, minus 5 = 95.",
+        "hi": "सही। 20 × 5 = 100, उसमें से 5 घटाओ = 95।"
+       },
+       {
+        "en": "100 is 20 × 5. Take away the extra 5.",
+        "hi": "100 तो 20 × 5 है। फ़ालतू 5 घटाओ।"
+       },
+       {
+        "en": "This adds the extra 5 instead of taking it away.",
+        "hi": "इसमें फ़ालतू 5 घटाने की जगह जोड़ा।"
+       },
+       {
+        "en": "Take away 5, not 1.",
+        "hi": "1 नहीं, 5 घटाओ।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use the nearest easy number: what is 98 × 3?",
+       "hi": "nearest easy number से: 98 × 3 कितना है?"
+      },
+      "options": [
+       {
+        "en": "298",
+        "hi": "298"
+       },
+       {
+        "en": "294",
+        "hi": "294"
+       },
+       {
+        "en": "297",
+        "hi": "297"
+       },
+       {
+        "en": "306",
+        "hi": "306"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "98 is 2 less than 100, so take away 2 threes, not 2.",
+        "hi": "98, 100 से 2 कम है, तो 2 नहीं, दो तीन घटाओ।"
+       },
+       {
+        "en": "Right. 300 − 2 × 3 = 300 − 6 = 294.",
+        "hi": "सही। 300 − 2 × 3 = 300 − 6 = 294।"
+       },
+       {
+        "en": "Take away two threes, 6.",
+        "hi": "दो तीन, यानी 6 घटाओ।"
+       },
+       {
+        "en": "This adds 6 instead of taking it away.",
+        "hi": "इसमें 6 घटाने की जगह जोड़ा।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Break 15 into 10 + 5. What is 132 × 15?",
+       "hi": "15 को 10 + 5 में तोड़ो। 132 × 15 कितना है?"
+      },
+      "options": [
+       {
+        "en": "1,320",
+        "hi": "1,320"
+       },
+       {
+        "en": "1,325",
+        "hi": "1,325"
+       },
+       {
+        "en": "1,980",
+        "hi": "1,980"
+       },
+       {
+        "en": "1,880",
+        "hi": "1,880"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is only 132 × 10.",
+        "hi": "यह सिर्फ़ 132 × 10 है।"
+       },
+       {
+        "en": "This adds 5 instead of 132 × 5.",
+        "hi": "इसमें 132 × 5 की जगह 5 जोड़ा।"
+       },
+       {
+        "en": "Right. 1,320 + 660 = 1,980.",
+        "hi": "सही। 1,320 + 660 = 1,980।"
+       },
+       {
+        "en": "Check 1,320 + 660: it is 1,980.",
+        "hi": "1,320 + 660 जाँचो: यह 1,980 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we take away 6 in 49 × 6 = 50 × 6 − 6?",
+       "hi": "49 × 6 = 50 × 6 − 6 में 6 क्यों घटाते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because 50 − 49 = 6",
+        "hi": "क्योंकि 50 − 49 = 6"
+       },
+       {
+        "en": "To make the answer even",
+        "hi": "जवाब सम करने के लिए"
+       },
+       {
+        "en": "We should add 6 instead",
+        "hi": "हमें 6 जोड़ना चाहिए"
+       },
+       {
+        "en": "50 sixes is one six more than 49 sixes",
+        "hi": "50 छक्के, 49 छक्कों से एक छक्का ज़्यादा हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "50 − 49 is 1, and that 1 is one six.",
+        "hi": "50 − 49 = 1 है, और वह 1 एक छक्का है।"
+       },
+       {
+        "en": "The six is removed to fix the extra group.",
+        "hi": "छक्का फ़ालतू समूह ठीक करने के लिए हटाते हैं।"
+       },
+       {
+        "en": "49 is less than 50, so the answer is less.",
+        "hi": "49, 50 से कम है, तो जवाब भी कम होगा।"
+       },
+       {
+        "en": "Right. Remove the extra six.",
+        "hi": "सही। फ़ालतू छक्का हटाओ।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 26 × 11? Break 11 into 10 + 1.",
+       "hi": "26 × 11 कितना है? 11 को 10 + 1 में तोड़ो।"
+      },
+      "options": [
+       {
+        "en": "286",
+        "hi": "286"
+       },
+       {
+        "en": "260",
+        "hi": "260"
+       },
+       {
+        "en": "37",
+        "hi": "37"
+       },
+       {
+        "en": "276",
+        "hi": "276"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 260 + 26 = 286.",
+        "hi": "सही। 260 + 26 = 286।"
+       },
+       {
+        "en": "That is only 26 × 10.",
+        "hi": "यह सिर्फ़ 26 × 10 है।"
+       },
+       {
+        "en": "37 is 26 + 11.",
+        "hi": "37 तो 26 + 11 है।"
+       },
+       {
+        "en": "Check 260 + 26: it is 286.",
+        "hi": "260 + 26 जाँचो: यह 286 है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the nearest easy number for 39?",
+       "hi": "39 के लिए nearest easy number कौन-सी है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "30 is 9 away; 40 is much nearer.",
+        "hi": "30 तो 9 दूर है; 40 बहुत पास है।"
+       },
+       {
+        "en": "Right. 40 is just 1 more and easy to multiply.",
+        "hi": "सही। 40 सिर्फ़ 1 ज़्यादा है और गुणा आसान है।"
+       },
+       {
+        "en": "100 is too far from 39.",
+        "hi": "100, 39 से बहुत दूर है।"
+       },
+       {
+        "en": "38 is near but not easy to multiply.",
+        "hi": "38 पास है पर गुणा आसान नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Tara finds 21 × 8 as 20 × 8 + 8. Ravi finds it as 21 × 10 − 21 × 2. What do they get?",
+       "hi": "तारा 21 × 8 को 20 × 8 + 8 से निकालती है। रवि 21 × 10 − 21 × 2 से। दोनों को क्या मिलता है?"
+      },
+      "options": [
+       {
+        "en": "Tara 168, Ravi 188",
+        "hi": "तारा 168, रवि 188"
+       },
+       {
+        "en": "Tara 160, Ravi 168",
+        "hi": "तारा 160, रवि 168"
+       },
+       {
+        "en": "Both get 168",
+        "hi": "दोनों को 168"
+       },
+       {
+        "en": "Only one way can work",
+        "hi": "सिर्फ़ एक तरीक़ा चल सकता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "210 − 42 is 168, not 188.",
+        "hi": "210 − 42 = 168 है, 188 नहीं।"
+       },
+       {
+        "en": "Tara adds 8, so she gets 168.",
+        "hi": "तारा 8 जोड़ती है, तो उसे 168 मिलता है।"
+       },
+       {
+        "en": "Right. 160 + 8 = 168 and 210 − 42 = 168.",
+        "hi": "सही। 160 + 8 = 168 और 210 − 42 = 168।"
+       },
+       {
+        "en": "Both ways give the same product.",
+        "hi": "दोनों तरीक़े वही product देते हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "The doubling story (a chessboard of grains)",
+    "hi": "दुगुने होने की कहानी (शतरंज के खानों में दाने)"
+   },
+   "short": {
+    "en": "The doubling story",
+    "hi": "doubling की कहानी"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.5"
+   ],
+   "outcomes": [
+    {
+     "en": "I can continue a doubling pattern.",
+     "hi": "मैं doubling वाला pattern आगे बढ़ा सकता हूँ।"
+    },
+    {
+     "en": "I can see that doubling grows much faster than adding.",
+     "hi": "मैं देख सकता हूँ कि doubling जोड़ने से बहुत तेज़ बढ़ती है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "doubling",
+     "hi": "doubling",
+     "gloss": {
+      "en": "multiplying by 2 again and again",
+      "hi": "बार-बार 2 से गुणा करना। आम बोली में: दुगुना करते जाना"
+     }
+    },
+    {
+     "en": "pattern",
+     "hi": "pattern",
+     "gloss": {
+      "en": "a rule that makes the next number",
+      "hi": "एक नियम जिससे अगली संख्या बनती है। हिंदी किताब में: प्रतिरूप"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch06-q044",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Use the nearest easy number: what is 49 × 6?",
+       "hi": "nearest easy number से: 49 × 6 कितना है?"
+      },
+      "options": [
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "306",
+        "hi": "306"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "294",
+        "hi": "294"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "300 is 50 × 6. Take away one 6.",
+        "hi": "300 तो 50 × 6 है। एक 6 घटाओ।"
+       },
+       {
+        "en": "This adds 6 instead of taking it away.",
+        "hi": "इसमें 6 घटाने की जगह जोड़ा।"
+       },
+       {
+        "en": "55 is 49 + 6.",
+        "hi": "55 तो 49 + 6 है।"
+       },
+       {
+        "en": "Right. 300 − 6 = 294.",
+        "hi": "सही। 300 − 6 = 294।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4, the nearest easy number",
+      "hi": "टॉपिक 4, nearest easy number"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In an old story, a clever person asks a king for rice on a chess board: 1 grain on the first square, 2 on the next, then 4, doubling each time.",
+      "hi": "एक पुरानी कहानी में एक चतुर इंसान राजा से शतरंज की बिसात पर चावल माँगता है: पहले खाने पर 1 दाना, अगले पर 2, फिर 4, हर बार double।"
+     },
+     "question": {
+      "en": "The king laughs at such a small ask. Should he?",
+      "hi": "राजा इतनी छोटी माँग पर हँसता है। क्या उसे हँसना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Doubling runs away fast",
+      "hi": "doubling बहुत तेज़ भागती है"
+     },
+     "plain": {
+      "en": "Doubling means multiplying by 2 every step.",
+      "hi": "doubling का मतलब है हर कदम पर 2 से गुणा।"
+     },
+     "body": [
+      {
+       "en": "The pattern goes 1, 2, 4, 8, 16, 32, 64, 128.",
+       "hi": "pattern चलता है: 1, 2, 4, 8, 16, 32, 64, 128।"
+      },
+      {
+       "en": "Square 10 already holds 512 grains.",
+       "hi": "खाना 10 पर ही 512 दाने हैं।"
+      },
+      {
+       "en": "Square 11 holds 1,024, more than a thousand.",
+       "hi": "खाना 11 पर 1,024, यानी हज़ार से ज़्यादा।"
+      },
+      {
+       "en": "Adding 2 each time gives 1, 3, 5, 7 … very slowly.",
+       "hi": "हर बार 2 जोड़ने पर 1, 3, 5, 7 … बहुत धीरे बढ़ता है।"
+      },
+      {
+       "en": "Doubling is far faster, because each jump is bigger.",
+       "hi": "doubling बहुत तेज़ है, क्योंकि हर छलाँग पिछली से बड़ी है।"
+      },
+      {
+       "en": "A chess board has 64 squares. The last ones need more rice than anyone could gather.",
+       "hi": "शतरंज में 64 खाने होते हैं। आख़िरी खानों के लिए इतना चावल चाहिए जितना कोई जमा नहीं कर सकता।"
+      }
+     ],
+     "board": {
+      "en": "next = 2 × last:  1, 2, 4, 8, 16, 32 …",
+      "hi": "अगला = 2 × पिछला:  1, 2, 4, 8, 16, 32 …"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Each square has twice the one before",
+      "hi": "हर खाने पर पिछले से दुगुने"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5c6t5-s0{animation:m5c6t5-sq0 7s ease-in-out infinite}@keyframes m5c6t5-sq0{0%,4%{opacity:0.15}10%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s1{animation:m5c6t5-sq1 7s ease-in-out infinite}@keyframes m5c6t5-sq1{0%,11%{opacity:0.15}17%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s2{animation:m5c6t5-sq2 7s ease-in-out infinite}@keyframes m5c6t5-sq2{0%,18%{opacity:0.15}24%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s3{animation:m5c6t5-sq3 7s ease-in-out infinite}@keyframes m5c6t5-sq3{0%,25%{opacity:0.15}31%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s4{animation:m5c6t5-sq4 7s ease-in-out infinite}@keyframes m5c6t5-sq4{0%,32%{opacity:0.15}38%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s5{animation:m5c6t5-sq5 7s ease-in-out infinite}@keyframes m5c6t5-sq5{0%,39%{opacity:0.15}45%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s6{animation:m5c6t5-sq6 7s ease-in-out infinite}@keyframes m5c6t5-sq6{0%,46%{opacity:0.15}52%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s7{animation:m5c6t5-sq7 7s ease-in-out infinite}@keyframes m5c6t5-sq7{0%,53%{opacity:0.15}59%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s8{animation:m5c6t5-sq8 7s ease-in-out infinite}@keyframes m5c6t5-sq8{0%,60%{opacity:0.15}66%,92%{opacity:1}100%{opacity:0.15}}.m5c6t5-s9{animation:m5c6t5-sq9 7s ease-in-out infinite}@keyframes m5c6t5-sq9{0%,67%{opacity:0.15}73%,92%{opacity:1}100%{opacity:0.15}}@media (prefers-reduced-motion:reduce){[class^=\"m5c6t5-\"],[class*=\" m5c6t5-\"]{animation:none!important}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m5c6t5-s0\"><rect x=\"14\" y=\"36\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"45\" y=\"55\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s0\">#1</text><text x=\"45\" y=\"78\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s0\">1</text><g class=\"m5c6t5-s1\"><rect x=\"81\" y=\"36\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"112\" y=\"55\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s1\">#2</text><text x=\"112\" y=\"78\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s1\">2</text><g class=\"m5c6t5-s2\"><rect x=\"148\" y=\"36\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"179\" y=\"55\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s2\">#3</text><text x=\"179\" y=\"78\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s2\">4</text><g class=\"m5c6t5-s3\"><rect x=\"215\" y=\"36\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"246\" y=\"55\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s3\">#4</text><text x=\"246\" y=\"78\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s3\">8</text><g class=\"m5c6t5-s4\"><rect x=\"282\" y=\"36\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"313\" y=\"55\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s4\">#5</text><text x=\"313\" y=\"78\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s4\">16</text><g class=\"m5c6t5-s5\"><rect x=\"14\" y=\"94\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"45\" y=\"113\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s5\">#6</text><text x=\"45\" y=\"136\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s5\">32</text><g class=\"m5c6t5-s6\"><rect x=\"81\" y=\"94\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"112\" y=\"113\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s6\">#7</text><text x=\"112\" y=\"136\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s6\">64</text><g class=\"m5c6t5-s7\"><rect x=\"148\" y=\"94\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"179\" y=\"113\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s7\">#8</text><text x=\"179\" y=\"136\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s7\">128</text><g class=\"m5c6t5-s8\"><rect x=\"215\" y=\"94\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"246\" y=\"113\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s8\">#9</text><text x=\"246\" y=\"136\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s8\">256</text><g class=\"m5c6t5-s9\"><rect x=\"282\" y=\"94\" width=\"62\" height=\"52\" rx=\"6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"313\" y=\"113\" font-size=\"14\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"m5c6t5-s9\">#10</text><text x=\"313\" y=\"136\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5c6t5-s9\">512</text><rect class=\"m5c6t5-s0\" x=\"40\" y=\"260\" width=\"24\" height=\"2\" fill=\"#E8702A\"/><text x=\"52\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s0\">1</text><rect class=\"m5c6t5-s1\" x=\"76\" y=\"258\" width=\"24\" height=\"4\" fill=\"#E8702A\"/><text x=\"88\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s1\">2</text><rect class=\"m5c6t5-s2\" x=\"112\" y=\"254\" width=\"24\" height=\"8\" fill=\"#E8702A\"/><text x=\"124\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s2\">4</text><rect class=\"m5c6t5-s3\" x=\"148\" y=\"246\" width=\"24\" height=\"16\" fill=\"#E8702A\"/><text x=\"160\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s3\">8</text><rect class=\"m5c6t5-s4\" x=\"184\" y=\"230\" width=\"24\" height=\"32\" fill=\"#E8702A\"/><text x=\"196\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s4\">16</text><rect class=\"m5c6t5-s5\" x=\"220\" y=\"198\" width=\"24\" height=\"64\" fill=\"#E8702A\"/><text x=\"232\" y=\"278\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m5c6t5-s5\">32</text><line x1=\"30\" y1=\"262\" x2=\"250\" y2=\"262\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"k28\" x=\"256\" y=\"214\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\"/><text data-t=\"k29\" x=\"256\" y=\"236\" font-size=\"14\" fill=\"#6D28D9\"/><text data-t=\"k30\" x=\"180\" y=\"296\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Double the grains on every square",
+       "hi": "हर खाने पर दाने double करो"
+      },
+      "k28": {
+       "en": "doubling: × 2",
+       "hi": "doubling: × 2"
+      },
+      "k29": {
+       "en": "each time",
+       "hi": "हर बार"
+      },
+      "k30": {
+       "en": "pattern: 1, 2, 4, 8, 16 … grows very fast",
+       "hi": "pattern: 1, 2, 4, 8, 16 … बहुत तेज़ी से बढ़ता है"
+      }
+     },
+     "caption": {
+      "en": "Ten squares show 1, 2, 4, 8 and on to 512 grains. The bars for the first six squares, drawn to scale, shoot up because each one doubles.",
+      "hi": "दस खानों पर 1, 2, 4, 8 से 512 दाने तक हैं। पहले छह खानों की पट्टियाँ, सही अनुपात में, तेज़ी से ऊपर जाती हैं क्योंकि हर एक double होती है।"
+     },
+     "alt": {
+      "en": "Ten board squares numbered 1 to 10 holding 1 to 512 grains, and six bars below for 1, 2, 4, 8, 16 and 32 grains.",
+      "hi": "1 से 10 तक के दस खाने जिन पर 1 से 512 दाने हैं, और नीचे 1, 2, 4, 8, 16 और 32 दानों की छह पट्टियाँ।"
+     },
+     "notice": [
+      {
+       "en": "The 32-grain bar is 32 times the first one.",
+       "hi": "32 दानों वाली पट्टी पहली से 32 गुना है।"
+      },
+      {
+       "en": "Square 10 alone has 512 grains.",
+       "hi": "सिर्फ़ खाना 10 पर 512 दाने हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch06-grain-doubling",
+     "before": {
+      "en": "The squares hold 1, 2, 4, 8 grains. Predict the grains on the fifth square before you type.",
+      "hi": "खानों पर 1, 2, 4, 8 दाने हैं। लिखने से पहले पाँचवें खाने के दानों का अनुमान लगाओ।"
+     },
+     "after": {
+      "en": "Square 5 had 16 and square 6 had 32. Each square was double the last, and the numbers grew faster and faster.",
+      "hi": "खाना 5 पर 16 और खाना 6 पर 32 थे। हर खाना पिछले का double था, और संख्याएँ तेज़ी से बढ़ती गईं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How many grains are on square 8?",
+      "hi": "खाना 8 पर कितने दाने हैं?"
+     },
+     "steps": [
+      {
+       "en": "Square 5: 16. Square 6: 32.",
+       "hi": "खाना 5: 16। खाना 6: 32।"
+      },
+      {
+       "en": "Square 7: 32 × 2 = 64.",
+       "hi": "खाना 7: 32 × 2 = 64।"
+      },
+      {
+       "en": "Square 8: 64 × 2 = 128.",
+       "hi": "खाना 8: 64 × 2 = 128।"
+      }
+     ],
+     "answer": {
+      "en": "128 grains",
+      "hi": "128 दाने"
+     },
+     "faded": {
+      "problem": {
+       "en": "How many grains are on square 10?",
+       "hi": "खाना 10 पर कितने दाने हैं?"
+      },
+      "shown": [
+       {
+        "en": "Square 8: 128. Square 9: 128 × 2 = 256.",
+        "hi": "खाना 8: 128। खाना 9: 128 × 2 = 256।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch06-q045",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So square 10 has 256 × 2. How many?",
+        "hi": "तो खाना 10 पर 256 × 2। कितने?"
+       },
+       "options": [
+        {
+         "en": "512",
+         "hi": "512"
+        },
+        {
+         "en": "258",
+         "hi": "258"
+        },
+        {
+         "en": "1,024",
+         "hi": "1,024"
+        },
+        {
+         "en": "500",
+         "hi": "500"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 256 × 2 = 512.",
+         "hi": "सही। 256 × 2 = 512।"
+        },
+        {
+         "en": "258 adds 2. Doubling multiplies by 2.",
+         "hi": "258 में 2 जोड़ा। doubling में 2 से गुणा होता है।"
+        },
+        {
+         "en": "1,024 is square 11.",
+         "hi": "1,024 तो खाना 11 है।"
+        },
+        {
+         "en": "Double 256 exactly: 500 + 12 = 512.",
+         "hi": "256 का ठीक double करो: 500 + 12 = 512।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch06-q046",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many grains are on square 7?",
+       "hi": "खाना 7 पर कितने दाने हैं?"
+      },
+      "options": [
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "34 adds 2 to 32. Double it instead.",
+        "hi": "34 में 32 में 2 जोड़ा। double करो।"
+       },
+       {
+        "en": "Right. 32 × 2 = 64.",
+        "hi": "सही। 32 × 2 = 64।"
+       },
+       {
+        "en": "14 is 7 × 2. Double the grains, not the square number.",
+        "hi": "14 तो 7 × 2 है। खाने की संख्या नहीं, दाने double करो।"
+       },
+       {
+        "en": "128 is square 8.",
+        "hi": "128 तो खाना 8 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Square 6 has 32 grains.",
+      "hi": "खाना 6 पर 32 दाने हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Doubling and adding 2 grow at the same speed.",
+      "hi": "doubling और 2 जोड़ना एक ही रफ़्तार से बढ़ते हैं।"
+     },
+     "right": {
+      "en": "Doubling grows much faster than adding 2.",
+      "hi": "doubling, 2 जोड़ने से बहुत तेज़ बढ़ती है।"
+     },
+     "why": {
+      "en": "By square 10, adding 2 reaches only 19, but doubling reaches 512.",
+      "hi": "खाना 10 तक 2 जोड़ने से सिर्फ़ 19 आता है, पर doubling से 512।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Doubling: each number is 2 times the one before.",
+       "hi": "doubling: हर संख्या पिछली का 2 गुना।"
+      },
+      {
+       "en": "1, 2, 4, 8, 16, 32, 64, 128, 256, 512 …",
+       "hi": "1, 2, 4, 8, 16, 32, 64, 128, 256, 512 …"
+      },
+      {
+       "en": "Doubling grows far faster than adding.",
+       "hi": "doubling जोड़ने से बहुत तेज़ बढ़ती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The king should not laugh: doubling grows huge. At the dairy, multiplying is made easy by the right trick: swap the order, use 10s and 100s, halve and double, break apart, or use the nearest easy number.",
+      "hi": "राजा को नहीं हँसना चाहिए: doubling बहुत बड़ी हो जाती है। डेयरी पर सही तरकीब से गुणा आसान हो जाता है: order बदलो, 10 और 100 इस्तेमाल करो, half और double करो, break apart करो, या nearest easy number लो।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch06-q047",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the rule of the pattern 1, 2, 4, 8, 16?",
+       "hi": "pattern 1, 2, 4, 8, 16 का नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Add 2",
+        "hi": "2 जोड़ो"
+       },
+       {
+        "en": "Add 4",
+        "hi": "4 जोड़ो"
+       },
+       {
+        "en": "Multiply by 2",
+        "hi": "2 से गुणा"
+       },
+       {
+        "en": "Multiply by 4",
+        "hi": "4 से गुणा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Adding 2 to 4 gives 6, not 8.",
+        "hi": "4 में 2 जोड़ने से 6 आता है, 8 नहीं।"
+       },
+       {
+        "en": "1 + 4 is 5, not 2.",
+        "hi": "1 + 4 = 5, 2 नहीं।"
+       },
+       {
+        "en": "Right. Each number doubles.",
+        "hi": "सही। हर संख्या double होती है।"
+       },
+       {
+        "en": "2 × 4 is 8, but 1 × 4 is not 2.",
+        "hi": "2 × 4 = 8, पर 1 × 4, 2 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 64 in the doubling pattern?",
+       "hi": "doubling pattern में 64 के बाद क्या आता है?"
+      },
+      "options": [
+       {
+        "en": "66",
+        "hi": "66"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "256",
+        "hi": "256"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "66 adds 2.",
+        "hi": "66 में 2 जोड़ा।"
+       },
+       {
+        "en": "96 adds 32.",
+        "hi": "96 में 32 जोड़ा।"
+       },
+       {
+        "en": "256 is two steps ahead.",
+        "hi": "256 तो दो कदम आगे है।"
+       },
+       {
+        "en": "Right. 64 × 2 = 128.",
+        "hi": "सही। 64 × 2 = 128।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many grains in all are on the first 5 squares?",
+       "hi": "पहले 5 खानों पर कुल कितने दाने हैं?"
+      },
+      "options": [
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 1 + 2 + 4 + 8 + 16 = 31.",
+        "hi": "सही। 1 + 2 + 4 + 8 + 16 = 31।"
+       },
+       {
+        "en": "16 is only square 5.",
+        "hi": "16 तो सिर्फ़ खाना 5 है।"
+       },
+       {
+        "en": "32 is square 6, one more than the total.",
+        "hi": "32 तो खाना 6 है, कुल से एक ज़्यादा।"
+       },
+       {
+        "en": "15 is the first 4 squares.",
+        "hi": "15 तो पहले 4 खाने हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q050",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "On which square do the grains first pass 1,000?",
+       "hi": "किस खाने पर दाने पहली बार 1,000 से ज़्यादा होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Square 10",
+        "hi": "खाना 10"
+       },
+       {
+        "en": "Square 11",
+        "hi": "खाना 11"
+       },
+       {
+        "en": "Square 100",
+        "hi": "खाना 100"
+       },
+       {
+        "en": "Square 20",
+        "hi": "खाना 20"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Square 10 has 512, still under 1,000.",
+        "hi": "खाना 10 पर 512, अभी 1,000 से कम।"
+       },
+       {
+        "en": "Right. Square 10 has 512 and square 11 has 1,024.",
+        "hi": "सही। खाना 10 पर 512 और खाना 11 पर 1,024।"
+       },
+       {
+        "en": "A chess board has only 64 squares, and it passes 1,000 much sooner.",
+        "hi": "शतरंज में सिर्फ़ 64 खाने हैं, और 1,000 बहुत पहले पार हो जाता है।"
+       },
+       {
+        "en": "It passes 1,000 much sooner.",
+        "hi": "यह बहुत पहले 1,000 पार कर जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Start at 1. Which grows faster over 6 steps?",
+       "hi": "1 से शुरू करो। 6 कदमों में कौन तेज़ बढ़ता है?"
+      },
+      "options": [
+       {
+        "en": "Adding 2: 13",
+        "hi": "2 जोड़ना: 13"
+       },
+       {
+        "en": "Both reach the same number",
+        "hi": "दोनों एक ही संख्या पर पहुँचते हैं"
+       },
+       {
+        "en": "Doubling: 64",
+        "hi": "doubling: 64"
+       },
+       {
+        "en": "Adding 2: 64",
+        "hi": "2 जोड़ना: 64"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "13 is far less than 64.",
+        "hi": "13, 64 से बहुत कम है।"
+       },
+       {
+        "en": "Doubling reaches 64 and adding reaches 13.",
+        "hi": "doubling 64 पर और जोड़ना 13 पर पहुँचता है।"
+       },
+       {
+        "en": "Right. Adding 2 six times reaches only 13.",
+        "hi": "सही। छह बार 2 जोड़ने से सिर्फ़ 13 आता है।"
+       },
+       {
+        "en": "Adding 2 six times gives 13.",
+        "hi": "छह बार 2 जोड़ने से 13 आता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q052",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many squares are on a chess board?",
+       "hi": "शतरंज की बिसात में कितने खाने होते हैं?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "16 is 4 rows of 4.",
+        "hi": "16 तो 4 की 4 लाइनें हैं।"
+       },
+       {
+        "en": "32 is half the board.",
+        "hi": "32 तो आधी बिसात है।"
+       },
+       {
+        "en": "100 would be 10 rows of 10.",
+        "hi": "100 तो 10 की 10 लाइनें होंगी।"
+       },
+       {
+        "en": "Right. 8 rows of 8 squares.",
+        "hi": "सही। 8 खानों की 8 लाइनें।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has 256 grains. How many are on the square before it?",
+       "hi": "एक खाने पर 256 दाने हैं। उससे पिछले खाने पर कितने?"
+      },
+      "options": [
+       {
+        "en": "128",
+        "hi": "128"
+       },
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "254",
+        "hi": "254"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Going back, take half: 256 ÷ 2 = 128.",
+        "hi": "सही। पीछे जाने पर half लो: 256 ÷ 2 = 128।"
+       },
+       {
+        "en": "512 is the square after, not before.",
+        "hi": "512 तो अगला खाना है, पिछला नहीं।"
+       },
+       {
+        "en": "Going back undoes doubling: halve it.",
+        "hi": "पीछे जाना doubling को उलटता है: half करो।"
+       },
+       {
+        "en": "64 is two squares back.",
+        "hi": "64 तो दो खाने पीछे है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch06-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why should the king not laugh at the clever person's ask?",
+       "hi": "राजा को चतुर इंसान की माँग पर क्यों नहीं हँसना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Because rice is costly",
+        "hi": "क्योंकि चावल महँगा है"
+       },
+       {
+        "en": "Doubling 64 times makes a giant number",
+        "hi": "64 बार doubling से बहुत बड़ी संख्या बनती है"
+       },
+       {
+        "en": "Because the board is small",
+        "hi": "क्योंकि बिसात छोटी है"
+       },
+       {
+        "en": "He should laugh, it is only a little rice",
+        "hi": "उसे हँसना चाहिए, थोड़ा-सा ही चावल है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The point is how fast doubling grows.",
+        "hi": "असली बात यह है कि doubling कितनी तेज़ बढ़ती है।"
+       },
+       {
+        "en": "Right. Small starts can grow huge when they double.",
+        "hi": "सही। doubling से छोटी शुरुआत भी बहुत बड़ी हो जाती है।"
+       },
+       {
+        "en": "The board is small; the numbers are not.",
+        "hi": "बिसात छोटी है; संख्याएँ नहीं।"
+       },
+       {
+        "en": "By square 11 it is already over 1,000 grains.",
+        "hi": "खाना 11 तक ही 1,000 से ज़्यादा दाने हो जाते हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.6,
+  "items": [
+   {
+    "id": "c05-math-ch06-test-q055",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "7 × 8 = 56. What is 8 × 7?",
+     "hi": "7 × 8 = 56। 8 × 7 कितना है?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "64",
+      "hi": "64"
+     },
+     {
+      "en": "56",
+      "hi": "56"
+     },
+     {
+      "en": "49",
+      "hi": "49"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "15 is 8 + 7.",
+      "hi": "15 तो 8 + 7 है।"
+     },
+     {
+      "en": "64 is 8 × 8.",
+      "hi": "64 तो 8 × 8 है।"
+     },
+     {
+      "en": "Right. The order does not change the product.",
+      "hi": "सही। order से product नहीं बदलता।"
+     },
+     {
+      "en": "49 is 7 × 7.",
+      "hi": "49 तो 7 × 7 है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 40 × 70?",
+     "hi": "40 × 70 कितना है?"
+    },
+    "options": [
+     {
+      "en": "280",
+      "hi": "280"
+     },
+     {
+      "en": "110",
+      "hi": "110"
+     },
+     {
+      "en": "28,000",
+      "hi": "28,000"
+     },
+     {
+      "en": "2,800",
+      "hi": "2,800"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "There are two zeros to add, not one.",
+      "hi": "दो ज़ीरो लगाने हैं, एक नहीं।"
+     },
+     {
+      "en": "110 is 40 + 70.",
+      "hi": "110 तो 40 + 70 है।"
+     },
+     {
+      "en": "This adds three zeros.",
+      "hi": "इसमें तीन ज़ीरो लगे।"
+     },
+     {
+      "en": "Right. 4 × 7 = 28, then two zeros.",
+      "hi": "सही। 4 × 7 = 28, फिर दो ज़ीरो।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Use double and half: what is 32 × 25?",
+     "hi": "double और half से: 32 × 25 कितना है?"
+    },
+    "options": [
+     {
+      "en": "800",
+      "hi": "800"
+     },
+     {
+      "en": "57",
+      "hi": "57"
+     },
+     {
+      "en": "1,600",
+      "hi": "1,600"
+     },
+     {
+      "en": "400",
+      "hi": "400"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 16 × 50 = 8 × 100 = 800.",
+      "hi": "सही। 16 × 50 = 8 × 100 = 800।"
+     },
+     {
+      "en": "57 is 32 + 25.",
+      "hi": "57 तो 32 + 25 है।"
+     },
+     {
+      "en": "1,600 is 16 × 100. Halve 16 too.",
+      "hi": "1,600 तो 16 × 100 है। 16 का भी half करो।"
+     },
+     {
+      "en": "400 is 16 × 25. Double the 25 as well.",
+      "hi": "400 तो 16 × 25 है। 25 का double भी करो।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Break 13 into 10 + 3. What is 45 × 13?",
+     "hi": "13 को 10 + 3 में तोड़ो। 45 × 13 कितना है?"
+    },
+    "options": [
+     {
+      "en": "450",
+      "hi": "450"
+     },
+     {
+      "en": "585",
+      "hi": "585"
+     },
+     {
+      "en": "453",
+      "hi": "453"
+     },
+     {
+      "en": "575",
+      "hi": "575"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is only 45 × 10.",
+      "hi": "यह सिर्फ़ 45 × 10 है।"
+     },
+     {
+      "en": "Right. 450 + 135 = 585.",
+      "hi": "सही। 450 + 135 = 585।"
+     },
+     {
+      "en": "This adds 3 instead of 45 × 3.",
+      "hi": "इसमें 45 × 3 की जगह 3 जोड़ा।"
+     },
+     {
+      "en": "Check 450 + 135: it is 585.",
+      "hi": "450 + 135 जाँचो: यह 585 है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Use the nearest easy number: what is 29 × 4?",
+     "hi": "nearest easy number से: 29 × 4 कितना है?"
+    },
+    "options": [
+     {
+      "en": "120",
+      "hi": "120"
+     },
+     {
+      "en": "124",
+      "hi": "124"
+     },
+     {
+      "en": "116",
+      "hi": "116"
+     },
+     {
+      "en": "119",
+      "hi": "119"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "120 is 30 × 4. Take away the extra 4.",
+      "hi": "120 तो 30 × 4 है। फ़ालतू 4 घटाओ।"
+     },
+     {
+      "en": "This adds 4 instead of taking it away.",
+      "hi": "इसमें 4 घटाने की जगह जोड़ा।"
+     },
+     {
+      "en": "Right. 30 × 4 = 120, minus 4 = 116.",
+      "hi": "सही। 30 × 4 = 120, उसमें से 4 घटाओ = 116।"
+     },
+     {
+      "en": "Take away 4, not 1.",
+      "hi": "1 नहीं, 4 घटाओ।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q060",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which pair has the same product?",
+     "hi": "किस जोड़ी का product एक है?"
+    },
+    "options": [
+     {
+      "en": "18 × 5 and 36 × 10",
+      "hi": "18 × 5 और 36 × 10"
+     },
+     {
+      "en": "18 × 5 and 9 × 5",
+      "hi": "18 × 5 और 9 × 5"
+     },
+     {
+      "en": "18 × 5 and 18 + 5",
+      "hi": "18 × 5 और 18 + 5"
+     },
+     {
+      "en": "18 × 5 and 9 × 10",
+      "hi": "18 × 5 और 9 × 10"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both were doubled, so the product is 4 times.",
+      "hi": "दोनों का double हुआ, तो product 4 गुना।"
+     },
+     {
+      "en": "Only one number was halved.",
+      "hi": "सिर्फ़ एक संख्या का half हुआ।"
+     },
+     {
+      "en": "Adding gives 23, not 90.",
+      "hi": "जोड़ने से 23 आता है, 90 नहीं।"
+     },
+     {
+      "en": "Right. Half of 18, double of 5: both are 90.",
+      "hi": "सही। 18 का half, 5 का double: दोनों 90।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Case: a dairy packs 125 cups of curd an hour for 8 hours. How many cups?",
+     "hi": "केस: एक डेयरी हर घंटे दही के 125 कप, 8 घंटे तक पैक करती है। कितने कप?"
+    },
+    "options": [
+     {
+      "en": "1,000",
+      "hi": "1,000"
+     },
+     {
+      "en": "133",
+      "hi": "133"
+     },
+     {
+      "en": "900",
+      "hi": "900"
+     },
+     {
+      "en": "1,250",
+      "hi": "1,250"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 125 × 8 = 250 × 4 = 500 × 2 = 1,000.",
+      "hi": "सही। 125 × 8 = 250 × 4 = 500 × 2 = 1,000।"
+     },
+     {
+      "en": "133 is 125 + 8.",
+      "hi": "133 तो 125 + 8 है।"
+     },
+     {
+      "en": "Check: 125 × 8 is 1,000.",
+      "hi": "जाँचो: 125 × 8 = 1,000।"
+     },
+     {
+      "en": "1,250 is 125 × 10.",
+      "hi": "1,250 तो 125 × 10 है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q062",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Case, same dairy: on a short day it runs 7 hours. How many cups then?",
+     "hi": "केस, वही डेयरी: छोटे दिन पर 7 घंटे चलती है। तब कितने कप?"
+    },
+    "options": [
+     {
+      "en": "993",
+      "hi": "993"
+     },
+     {
+      "en": "875",
+      "hi": "875"
+     },
+     {
+      "en": "1,125",
+      "hi": "1,125"
+     },
+     {
+      "en": "132",
+      "hi": "132"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Take away a whole hour, 125 cups, not 7.",
+      "hi": "7 नहीं, एक पूरे घंटे के 125 कप घटाओ।"
+     },
+     {
+      "en": "Right. One hour less: 1,000 − 125 = 875.",
+      "hi": "सही। एक घंटा कम: 1,000 − 125 = 875।"
+     },
+     {
+      "en": "This adds an hour instead of taking it away.",
+      "hi": "इसमें एक घंटा घटाने की जगह जोड़ा।"
+     },
+     {
+      "en": "132 is 125 + 7.",
+      "hi": "132 तो 125 + 7 है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q063",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Grains double on each square: 1, 2, 4, 8, … What is on square 6?",
+     "hi": "हर खाने पर दाने double होते हैं: 1, 2, 4, 8, … खाना 6 पर क्या है?"
+    },
+    "options": [
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "16",
+      "hi": "16"
+     },
+     {
+      "en": "32",
+      "hi": "32"
+     },
+     {
+      "en": "64",
+      "hi": "64"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "12 is 6 × 2. Double the grains, not the square number.",
+      "hi": "12 तो 6 × 2 है। खाने की संख्या नहीं, दाने double करो।"
+     },
+     {
+      "en": "16 is square 5.",
+      "hi": "16 तो खाना 5 है।"
+     },
+     {
+      "en": "Right. 1, 2, 4, 8, 16, 32.",
+      "hi": "सही। 1, 2, 4, 8, 16, 32।"
+     },
+     {
+      "en": "64 is square 7.",
+      "hi": "64 तो खाना 7 है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch06-test-q064",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which way is easiest for 99 × 6?",
+     "hi": "99 × 6 के लिए सबसे आसान तरीक़ा कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "Add 99 six times one by one",
+      "hi": "99 को एक-एक करके छह बार जोड़ो"
+     },
+     {
+      "en": "99 + 6",
+      "hi": "99 + 6"
+     },
+     {
+      "en": "Double both numbers",
+      "hi": "दोनों का double"
+     },
+     {
+      "en": "100 × 6, then take away 6",
+      "hi": "100 × 6, फिर 6 घटाओ"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That works but is slow and easy to get wrong.",
+      "hi": "यह चलता है पर धीमा है और ग़लती हो सकती है।"
+     },
+     {
+      "en": "That adds, giving 105.",
+      "hi": "यह जोड़ना है, 105 आएगा।"
+     },
+     {
+      "en": "That changes the product.",
+      "hi": "इससे product बदल जाता है।"
+     },
+     {
+      "en": "Right. 600 − 6 = 594.",
+      "hi": "सही। 600 − 6 = 594।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "eemm106"
+ }
+}
