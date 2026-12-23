@@ -47,6 +47,16 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
                 {family ? 'Talk to us' : 'Get started'}
               </Button>
             </div>
+            {page.hindiPage ? (
+              <Link
+                href={page.hindiPage}
+                lang="hi"
+                hrefLang="hi"
+                className="inline-flex min-h-[44px] items-center self-start font-bold underline underline-offset-4"
+              >
+                यह पेज हिन्दी में पढ़ें
+              </Link>
+            ) : null}
           </div>
           <div className="flex flex-col gap-3">
             {family && page.iconSrc ? (
