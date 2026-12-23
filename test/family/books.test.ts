@@ -158,6 +158,14 @@ describe('a subject the reader has a book for gets its tab (22 Dec 2026)', () =>
     }
   });
 
+  it('Class 10 CBSE gets Sanskrit, Hindi Course B and the three computer subjects from their books (23 Dec 2026)', async () => {
+    const { bookSubjects } = await import('@/lib/contracts/reader-books');
+    const { subjectsOfClass } = await import('@/lib/family/subjects');
+    expect(subjectsOfClass(10, bookSubjects('CBSE', 10), 'CBSE')).toEqual(['mathematics', 'science', 'social_science', 'english', 'hindi', 'sanskrit', 'hindi_b', 'information_technology', 'artificial_intelligence', 'computer_applications']);
+    expect(bookFor({ board: 'CBSE', classLevel: 10, subject: 'hindi' })?.id).toBe('ncert.jhks1');
+    expect(bookFor({ board: 'CBSE', classLevel: 10, subject: 'hindi_b' })?.id).toBe('ncert.jhsp1');
+  });
+
   it('only a board book counts, and only for its own board and class', async () => {
     const { bookSubjects } = await import('@/lib/contracts/reader-books');
     expect(bookSubjects('CISCE', 7)).toEqual([]);
