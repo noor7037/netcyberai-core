@@ -32,8 +32,10 @@
   {
    "n": "6.4",
    "title": "Animal families (lion, lioness, cub)",
-   "labs": [],
-   "why_no_lab": "Pairs of animals and their young are learnt best from the pictures and the teacher's examples."
+   "labs": [
+    "c05-english-eesa1-ch06-families"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.5",
@@ -845,6 +847,261 @@
      "say": {
       "en": "Make a poster idea: write one water-saving rule for your home in a short sentence. Share it with your family.",
       "hi": "पोस्टर का विचार बनाओ: अपने घर के लिए पानी बचाने का एक नियम छोटे वाक्य में लिखो। उसे परिवार को बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch06-families",
+   "topic": "6.4",
+   "template": "match",
+   "title": {
+    "en": "Animal families",
+    "hi": "जानवरों के परिवार"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "lion",
+      "left": {
+       "en": "lion",
+       "hi": "lion (शेर)"
+      },
+      "right": {
+       "en": "female: lioness · young: cub",
+       "hi": "मादा: lioness · बच्चा: cub"
+      },
+      "why": {
+       "en": "The female lion is a lioness, and her baby is a cub.",
+       "hi": "शेरनी को lioness कहते हैं, और उसके बच्चे को cub।"
+      }
+     },
+     {
+      "id": "tiger",
+      "left": {
+       "en": "tiger",
+       "hi": "tiger (बाघ)"
+      },
+      "right": {
+       "en": "female: tigress · young: cub",
+       "hi": "मादा: tigress · बच्चा: cub"
+      },
+      "why": {
+       "en": "The female tiger is a tigress. Her baby is also a cub.",
+       "hi": "बाघिन को tigress कहते हैं। उसका बच्चा भी cub कहलाता है।"
+      }
+     },
+     {
+      "id": "horse",
+      "left": {
+       "en": "horse",
+       "hi": "horse (घोड़ा)"
+      },
+      "right": {
+       "en": "female: mare · young: foal",
+       "hi": "मादा: mare · बच्चा: foal"
+      },
+      "why": {
+       "en": "A female horse is a mare, and a baby horse is a foal.",
+       "hi": "घोड़ी को mare कहते हैं, और घोड़े के बच्चे को foal।"
+      }
+     },
+     {
+      "id": "bull",
+      "left": {
+       "en": "bull",
+       "hi": "bull (साँड)"
+      },
+      "right": {
+       "en": "female: cow · young: calf",
+       "hi": "मादा: cow · बच्चा: calf"
+      },
+      "why": {
+       "en": "The female is a cow, and the baby is a calf.",
+       "hi": "मादा को cow कहते हैं, और बच्चे को calf।"
+      }
+     },
+     {
+      "id": "rooster",
+      "left": {
+       "en": "rooster",
+       "hi": "rooster (मुर्गा)"
+      },
+      "right": {
+       "en": "female: hen · young: chick",
+       "hi": "मादा: hen · बच्चा: chick"
+      },
+      "why": {
+       "en": "A hen is the female, and a chick comes out of the egg.",
+       "hi": "hen मादा है, और अंडे से chick निकलता है।"
+      }
+     },
+     {
+      "id": "ram",
+      "left": {
+       "en": "ram",
+       "hi": "ram (मेढ़ा)"
+      },
+      "right": {
+       "en": "female: ewe · young: lamb",
+       "hi": "मादा: ewe · बच्चा: lamb"
+      },
+      "why": {
+       "en": "A ram is a male sheep. The female is a ewe and the baby is a lamb.",
+       "hi": "ram नर भेड़ है। मादा को ewe और बच्चे को lamb कहते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:lion",
+     "expect": "matched:lion",
+     "say": {
+      "en": "Tap 'lion'. Then tap the card with its female and its young.",
+      "hi": "'lion' पर टैप करो। फिर वो कार्ड टैप करो जिसमें उसकी मादा और बच्चे का नाम है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A tigress is to a tiger what a lioness is to a lion. What is a tiger's baby called?",
+      "hi": "जैसे lion की मादा lioness है, वैसे tiger की मादा tigress है। tiger के बच्चे को क्या कहते हैं?"
+     },
+     "options": [
+      {
+       "id": "cub",
+       "en": "a cub",
+       "hi": "शब्द: cub"
+      },
+      {
+       "id": "kid",
+       "en": "a kid",
+       "hi": "शब्द: kid"
+      }
+     ],
+     "answer": "cub"
+    },
+    {
+     "kind": "do",
+     "target": "left:tiger",
+     "expect": "matched:tiger",
+     "say": {
+      "en": "Now match 'tiger'.",
+      "hi": "अब 'tiger' को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:horse",
+     "expect": "matched:horse",
+     "say": {
+      "en": "Match 'horse'. Look for a name without -ess.",
+      "hi": "'horse' को मिलाओ। ऐसा नाम ढूँढो जिसमें -ess नहीं है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest, then tap Check.",
+      "hi": "बाक़ी जोड़ियाँ मिलाओ, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Many animals have three family words: one for the male, one for the female and one for the young. Some female names end in -ess, like lioness and tigress. Many do not, like mare, cow, hen and ewe, so we learn them one by one.",
+      "hi": "कई जानवरों के परिवार के तीन शब्द होते हैं: नर का, मादा का और बच्चे का। कुछ मादा नामों के आख़िर में -ess आता है, जैसे lioness और tigress। कई में नहीं आता, जैसे mare, cow, hen और ewe, इसलिए इन्हें एक-एक करके याद करते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the young one of a hen called?",
+        "hi": "hen के बच्चे को क्या कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "a chick",
+         "hi": "शब्द: chick"
+        },
+        {
+         "en": "a calf",
+         "hi": "शब्द: calf"
+        },
+        {
+         "en": "a foal",
+         "hi": "शब्द: foal"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A calf is the young of a cow.",
+         "hi": "calf गाय का बच्चा है।"
+        },
+        {
+         "en": "A foal is the young of a horse.",
+         "hi": "foal घोड़े का बच्चा है।"
+        }
+       ],
+       "why": {
+        "en": "A chick comes out of a hen's egg.",
+        "hi": "chick मुर्गी के अंडे से निकलता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which word is a female animal?",
+        "hi": "इनमें से कौन-सा शब्द मादा जानवर का है?"
+       },
+       "options": [
+        {
+         "en": "ram",
+         "hi": "शब्द: ram"
+        },
+        {
+         "en": "ewe",
+         "hi": "शब्द: ewe"
+        },
+        {
+         "en": "lamb",
+         "hi": "शब्द: lamb"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "A ram is the male sheep.",
+         "hi": "ram नर भेड़ है।"
+        },
+        "",
+        {
+         "en": "A lamb is the baby sheep.",
+         "hi": "lamb भेड़ का बच्चा है।"
+        }
+       ],
+       "why": {
+        "en": "A ewe is a female sheep, even though it has no -ess.",
+        "hi": "ewe मादा भेड़ है, भले उसमें -ess नहीं है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of one more animal you know, like a goat or a duck. Ask an adult the names for its female and its young.",
+      "hi": "एक और जानवर सोचो, जैसे बकरी या बत्तख। किसी बड़े से उसकी मादा और बच्चे के नाम पूछो।"
      }
     }
    ]

@@ -2,12 +2,18 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch10",
  "class": 5,
  "subject_id": "mathematics",
- "title": {"en": "Symmetrical Designs", "hi": "सममित आकृतियाँ"},
+ "title": {
+  "en": "Symmetrical Designs",
+  "hi": "सममित आकृतियाँ"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/eemm110.pdf",
  "topics": [
   {
    "n": "10.1",
-   "title": {"en": "Alphabet cutouts and lines of symmetry", "hi": "अक्षर काटकर सममिति की रेखाएँ"},
+   "title": {
+    "en": "Alphabet cutouts and lines of symmetry",
+    "hi": "अक्षर काटकर सममिति की रेखाएँ"
+   },
    "labs": [
     "c05-mathematics-eemm1-ch10-fold-lines",
     "c05-mathematics-eemm1-ch10-letter-lines",
@@ -17,7 +23,10 @@
   },
   {
    "n": "10.2",
-   "title": {"en": "Rotational symmetry: the windmill firki and letters", "hi": "घूर्णन सममिति: फ़िरकी और अक्षर"},
+   "title": {
+    "en": "Rotational symmetry: the windmill firki and letters",
+    "hi": "घूर्णन सममिति: फ़िरकी और अक्षर"
+   },
    "labs": [
     "c05-mathematics-eemm1-ch10-turn-fits",
     "c05-mathematics-eemm1-ch10-half-turn-sort"
@@ -26,9 +35,14 @@
   },
   {
    "n": "10.3",
-   "title": {"en": "Making symmetric designs and a windmill firki", "hi": "सममित आकृतियाँ और फ़िरकी बनाना"},
-   "labs": [],
-   "why_no_lab": "Folding, cutting and decorating real paper designs and making the firki is the hands-on activity itself."
+   "title": {
+    "en": "Making symmetric designs and a windmill firki",
+    "hi": "सममित आकृतियाँ और फ़िरकी बनाना"
+   },
+   "labs": [
+    "c05-mathematics-eemm1-ch10-firki-design"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -866,6 +880,148 @@
      "say": {
       "en": "Check the digits 0 to 9 written on a card. Which look the same after a half turn?",
       "hi": "कार्ड पर लिखे अंक 0 से 9 जाँचो। कौन-से आधे चक्कर के बाद एक-जैसे दिखते हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-mathematics-eemm1-ch10-firki-design",
+   "topic": "10.3",
+   "template": "art",
+   "title": {
+    "en": "Draw a firki design",
+    "hi": "फ़िरकी डिज़ाइन बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "symmetry",
+    "fold": 4,
+    "mirror": false,
+    "fixed": true,
+    "question": {
+     "q": {
+      "en": "Your firki design repeats after every quarter turn. How many times does it fit on itself in one full turn?",
+      "hi": "तुम्हारा फ़िरकी डिज़ाइन हर चौथाई घुमाव पर दोहराता है। एक पूरे घुमाव में वह कितनी बार अपने ऊपर बैठता है?"
+     },
+     "options": [
+      {
+       "en": "4 times",
+       "hi": "4 बार"
+      },
+      {
+       "en": "2 times",
+       "hi": "2 बार"
+      },
+      {
+       "en": "1 time",
+       "hi": "1 बार"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "A full turn has 4 quarter turns, and the design looks the same after each one.",
+      "hi": "पूरे घुमाव में 4 चौथाई घुमाव होते हैं, और हर एक के बाद डिज़ाइन वैसा ही दिखता है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You draw one curve in the circle. The pad copies it 4 times, one quarter turn apart. What will the drawing look like?",
+      "hi": "तुम गोले में एक घुमावदार लाइन खींचते हो। पैड उसे 4 बार कॉपी करता है, हर बार चौथाई घुमाव पर। चित्र कैसा दिखेगा?"
+     },
+     "options": [
+      {
+       "id": "firki",
+       "en": "Like a firki with 4 matching blades",
+       "hi": "4 एक जैसे पंखों वाली फ़िरकी जैसा"
+      },
+      {
+       "id": "one",
+       "en": "Just one curve",
+       "hi": "सिर्फ़ एक लाइन"
+      },
+      {
+       "id": "mess",
+       "en": "Four different curves",
+       "hi": "चार अलग-अलग लाइनें"
+      }
+     ],
+     "answer": "firki"
+    },
+    {
+     "kind": "do",
+     "target": "canvas",
+     "expect": "drawn",
+     "say": {
+      "en": "Draw one curved blade from the centre outwards with your finger.",
+      "hi": "अपनी उँगली से बीच से बाहर की ओर एक घुमावदार पंख बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "canvas",
+     "expect": "drawn",
+     "say": {
+      "en": "Add a dot or a small loop near the edge. Watch it appear 4 times.",
+      "hi": "किनारे के पास एक बिंदु या छोटा गोला बनाओ। देखो वो 4 बार दिखता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about turning your design.",
+      "hi": "अपने डिज़ाइन को घुमाने वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The pad turned your drawing by a quarter turn, 90 degrees, three times. So the design looks the same after every quarter turn, like a firki. It has rotational symmetry and fits on itself 4 times in a full turn. If your blade curves one way, no fold line matches the design, just like a real firki.",
+      "hi": "पैड ने तुम्हारे चित्र को चौथाई घुमाव, यानी 90 डिग्री, पर तीन बार घुमाया। इसलिए डिज़ाइन हर चौथाई घुमाव के बाद वैसा ही दिखता है, फ़िरकी की तरह। इसमें rotational symmetry है और यह पूरे घुमाव में 4 बार अपने ऊपर बैठता है। अगर तुम्हारा पंख एक तरफ़ मुड़ा है, तो मोड़ने वाली कोई लाइन डिज़ाइन को नहीं मिलाती, बिल्कुल असली फ़िरकी की तरह।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A design repeats after every eighth of a turn, 45 degrees. How many copies of the blade does it have?",
+        "hi": "एक डिज़ाइन हर आठवें घुमाव, यानी 45 डिग्री, पर दोहराता है। उसमें पंख की कितनी कॉपियाँ हैं?"
+       },
+       "options": [
+        "8",
+        "4",
+        "45"
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "4 copies would repeat every quarter turn, 90 degrees.",
+         "hi": "4 कॉपियाँ हर चौथाई घुमाव, यानी 90 डिग्री, पर दोहरातीं।"
+        },
+        {
+         "en": "45 is the size of each turn in degrees, not the number of copies.",
+         "hi": "45 हर घुमाव की डिग्री है, कॉपियों की गिनती नहीं।"
+        }
+       ],
+       "why": {
+        "en": "360 ÷ 45 = 8, so there are 8 copies.",
+        "hi": "360 ÷ 45 = 8, इसलिए 8 कॉपियाँ हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a paper firki with an adult: cut a square from the corners towards the centre, then fold every other corner to the middle. Does it look the same after a quarter turn?",
+      "hi": "किसी बड़े के साथ कागज़ की फ़िरकी बनाओ: square को कोनों से बीच की ओर काटो, फिर हर दूसरे कोने को बीच में मोड़ो। क्या वह चौथाई घुमाव के बाद वैसी ही दिखती है?"
      }
     }
    ]
