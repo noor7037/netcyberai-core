@@ -7,138 +7,168 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Why do we need a constitution?",
+   "title": "Basic rules: coordination and who decides",
    "labs": [
-    "c11-political_science-keps2-ch01-why-constitution"
+    "c11-political_science-keps2-ch01-rule-jobs"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The authority of a constitution",
+   "title": "Limits, hopes and identity",
    "labs": [
-    "c11-political_science-keps2-ch01-why-constitution"
+    "c11-political_science-keps2-ch01-five-jobs"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "How was the Indian Constitution made?",
+   "title": "What a constitution is, and how it comes into being",
    "labs": [
-    "c11-political_science-keps2-ch01-how-it-was-made"
+    "c11-political_science-keps2-ch01-authority-made"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Procedures: how decisions were taken and how it can be amended",
+   "title": "Fair rules and balanced design",
    "labs": [
-    "c11-political_science-keps2-ch01-amend-it"
+    "c11-political_science-keps2-ch01-strong-or-weak"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Balance of institutional design",
+   "title": "Who made the Indian Constitution?",
    "labs": [
-    "c11-political_science-keps2-ch01-three-organs"
+    "c11-political_science-keps2-ch01-making-order"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.6",
-   "title": "The philosophy of the Constitution",
-   "labs": [],
-   "why_no_lab": "The philosophy is best met by reading the Preamble and its values together in the reader."
+   "title": "Public reason and procedures",
+   "labs": [
+    "c11-political_science-keps2-ch01-public-reason"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "The national movement and the Objectives Resolution",
+   "labs": [
+    "c11-political_science-keps2-ch01-resolution-pairs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "Learning from other constitutions",
+   "labs": [
+    "c11-political_science-keps2-ch01-sources"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-political_science-keps2-ch01-why-constitution",
+   "id": "c11-political_science-keps2-ch01-rule-jobs",
    "topic": "1.1",
-   "template": "match",
+   "template": "sort",
    "title": {
-    "en": "Why a constitution?",
-    "hi": "संविधान क्यों?"
+    "en": "Coordination or decision?",
+    "hi": "तालमेल या फ़ैसला?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "bins": [
      {
-      "id": "assurance",
-      "left": {
-       "en": "Coordination and assurance",
-       "hi": "तालमेल और भरोसा"
-      },
-      "right": {
-       "en": "People can expect others to follow common rules, like keeping to the left on the road",
-       "hi": "लोग भरोसा कर सकते हैं कि दूसरे साझा नियम मानेंगे, जैसे सड़क पर बाईं ओर चलना"
-      },
-      "why": {
-       "en": "Shared rules let strangers cooperate safely.",
-       "hi": "साझा नियमों से अजनबी भी सुरक्षित रूप से सहयोग कर पाते हैं।"
+      "id": "coord",
+      "label": {
+       "en": "Living together safely",
+       "hi": "साथ सुरक्षित रहना"
       }
      },
      {
-      "id": "decisions",
-      "left": {
-       "en": "Who decides what",
-       "hi": "कौन क्या तय करता है"
-      },
-      "right": {
-       "en": "It settles who makes the laws and who carries them out",
-       "hi": "यह तय करता है कि क़ानून कौन बनाए और कौन लागू करे"
+      "id": "decide",
+      "label": {
+       "en": "Who gets to decide",
+       "hi": "फ़ैसला कौन लेगा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "road",
+      "bin": "coord",
+      "text": {
+       "en": "Everyone keeps to the left",
+       "hi": "सब बाईं तरफ़ चलें"
       },
       "why": {
-       "en": "Without this, rulers could claim any power.",
-       "hi": "इसके बिना शासक कोई भी शक्ति जता सकते थे।"
+       "en": "A known rule lets strangers move safely.",
+       "hi": "सबको पता नियम से अजनबी सुरक्षित चलते हैं।"
       }
      },
      {
-      "id": "limits",
-      "left": {
-       "en": "Limits on government",
-       "hi": "सरकार पर सीमाएँ"
-      },
-      "right": {
-       "en": "It stops rulers from misusing power over citizens",
-       "hi": "यह शासकों को नागरिकों पर शक्ति के दुरुपयोग से रोकता है"
+      "id": "law",
+      "bin": "decide",
+      "text": {
+       "en": "An elected body makes the laws",
+       "hi": "क़ानून चुनी हुई सभा बनाए"
       },
       "why": {
-       "en": "Rights keep the state from crossing a line.",
-       "hi": "अधिकार राज्य को सीमा पार करने से रोकते हैं।"
+       "en": "It names who has the power.",
+       "hi": "यह बताता है कि शक्ति किसके पास है।"
       }
      },
      {
-      "id": "aspirations",
-      "left": {
-       "en": "Aspirations of a people",
-       "hi": "लोगों की आकांक्षाएँ"
-      },
-      "right": {
-       "en": "It states the ideals a society wants to reach, such as justice and equality",
-       "hi": "यह उन आदर्शों को बताता है जिन तक समाज पहुँचना चाहता है, जैसे न्याय और समानता"
+      "id": "fine",
+      "bin": "coord",
+      "text": {
+       "en": "Breaking a rule brings a penalty",
+       "hi": "नियम तोड़ने पर सज़ा"
       },
       "why": {
-       "en": "The Preamble is where India states its hopes.",
-       "hi": "प्रस्तावना में भारत अपनी आशाएँ बताता है।"
+       "en": "Enforcement gives assurance that others will follow.",
+       "hi": "लागू होने से भरोसा होता है कि दूसरे भी मानेंगे।"
       }
      },
      {
-      "id": "identity",
-      "left": {
-       "en": "Fundamental identity",
-       "hi": "मौलिक पहचान"
-      },
-      "right": {
-       "en": "It tells who the people are as a political community",
-       "hi": "यह बताता है कि लोग एक राजनीतिक समुदाय के रूप में कौन हैं"
+      "id": "pm",
+      "bin": "decide",
+      "text": {
+       "en": "How representatives are elected",
+       "hi": "प्रतिनिधि कैसे चुने जाएँ"
       },
       "why": {
-       "en": "It binds people into one body of citizens.",
-       "hi": "यह लोगों को नागरिकों के एक समूह में बाँधता है।"
+       "en": "It settles how the deciders are chosen.",
+       "hi": "इससे तय होता है कि फ़ैसले लेने वाले कैसे चुने जाएँ।"
+      }
+     },
+     {
+      "id": "public",
+      "bin": "coord",
+      "text": {
+       "en": "Rules are announced to all",
+       "hi": "नियम सबको बताए जाएँ"
+      },
+      "why": {
+       "en": "People can only follow rules they know.",
+       "hi": "लोग वही नियम मान सकते हैं जो उन्हें पता हों।"
+      }
+     },
+     {
+      "id": "parl",
+      "bin": "decide",
+      "text": {
+       "en": "Parliament decides most policies",
+       "hi": "ज़्यादातर नीतियाँ संसद तय करे"
+      },
+      "why": {
+       "en": "This is the allocation of power.",
+       "hi": "यह शक्ति का बँटवारा है।"
       }
      }
     ]
@@ -146,56 +176,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:assurance",
-     "expect": "matched:assurance",
+     "target": "card:road",
+     "expect": "correct:road",
      "say": {
-      "en": "Tap \"Coordination and assurance\", then its meaning.",
-      "hi": "\"तालमेल और भरोसा\" छुओ, फिर उसका अर्थ।"
+      "en": "Start with the road rule. Tap its card, then the group it fits.",
+      "hi": "सड़क वाले नियम से शुरू करो। कार्ड छुओ, फिर सही समूह।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which job of a constitution settles who makes laws and who carries them out?",
-      "hi": "संविधान का कौन-सा काम तय करता है कि क़ानून कौन बनाए और कौन लागू करे?"
+      "en": "\"An elected body makes the laws\" mainly answers which question?",
+      "hi": "\"क़ानून चुनी हुई सभा बनाए\" मुख्य रूप से किस सवाल का जवाब है?"
      },
      "options": [
       {
-       "id": "dec",
-       "en": "Who decides what",
-       "hi": "कौन क्या तय करता है"
+       "id": "a",
+       "en": "Who gets to decide",
+       "hi": "फ़ैसला कौन लेगा"
       },
       {
-       "id": "asp",
-       "en": "Aspirations of a people",
-       "hi": "लोगों की आकांक्षाएँ"
+       "id": "b",
+       "en": "How to cross a road",
+       "hi": "सड़क कैसे पार करें"
       }
      ],
-     "answer": "dec"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:limits",
-     "expect": "matched:limits",
+     "target": "card:law",
+     "expect": "correct:law",
      "say": {
-      "en": "Now match \"Limits on government\".",
-      "hi": "अब \"सरकार पर सीमाएँ\" मिलाओ।"
+      "en": "Now do the card about an elected body.",
+      "hi": "अब चुनी हुई सभा वाला कार्ड रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "card:*",
+     "expect": "sorted",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाकर जाँचो छुओ।"
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A constitution is a set of basic rules a country accepts. It lets people cooperate with trust, decides who holds which power, puts limits on the government, shows the ideals of the people, and gives them an identity as one political community. Its authority comes from the people, who accept it.",
-      "hi": "संविधान उन बुनियादी नियमों का समूह है जिन्हें देश स्वीकार करता है। वह लोगों को भरोसे के साथ सहयोग करने देता है, तय करता है कि किसके पास कौन-सी शक्ति है, सरकार पर सीमाएँ लगाता है, लोगों के आदर्श दिखाता है और उन्हें एक राजनीतिक समुदाय की पहचान देता है। उसका अधिकार जनता से आता है, जो उसे स्वीकार करती है।"
+      "en": "Some rules give coordination and assurance. Others say who may make rules. A constitution does both.",
+      "hi": "कुछ नियम तालमेल और भरोसा देते हैं। कुछ बताते हैं कि नियम कौन बना सकता है। संविधान दोनों करता है।"
      }
     },
     {
@@ -203,73 +233,37 @@
      "items": [
       {
        "q": {
-        "en": "Why do rulers need limits in a constitution?",
-        "hi": "संविधान में शासकों पर सीमाएँ क्यों चाहिए?"
+        "en": "What gives people assurance that others will follow a rule?",
+        "hi": "किससे भरोसा होता है कि दूसरे नियम मानेंगे?"
        },
        "options": [
         {
-         "en": "To stop misuse of power over citizens",
-         "hi": "नागरिकों पर शक्ति के दुरुपयोग को रोकने के लिए"
+         "en": "It can be enforced",
+         "hi": "वह लागू हो सकता है"
         },
         {
-         "en": "To make rulers more powerful",
-         "hi": "शासकों को और शक्तिशाली बनाने के लिए"
+         "en": "It is very long",
+         "hi": "वह बहुत लंबा है"
         },
         {
-         "en": "To end all laws",
-         "hi": "सब क़ानूनों को ख़त्म करने के लिए"
+         "en": "It is kept secret",
+         "hi": "वह छिपा है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Rights and limits keep the government from acting without rules.",
-        "hi": "अधिकार और सीमाएँ सरकार को बिना नियमों के काम करने से रोकते हैं।"
+        "en": "Breaking it has a result.",
+        "hi": "तोड़ने का नतीजा होता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Limits do the opposite: they restrain rulers.",
-         "hi": "सीमाएँ उलटा करती हैं: वे शासकों को रोकती हैं।"
+         "en": "Length gives no assurance.",
+         "hi": "लंबाई से भरोसा नहीं होता।"
         },
         {
-         "en": "Limits make laws stronger, not end them.",
-         "hi": "सीमाएँ क़ानूनों को मज़बूत करती हैं, ख़त्म नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Where does the authority of the Indian Constitution come from?",
-        "hi": "भारतीय संविधान का अधिकार कहाँ से आता है?"
-       },
-       "options": [
-        {
-         "en": "From the people who accepted it",
-         "hi": "उन लोगों से जिन्होंने उसे स्वीकार किया"
-        },
-        {
-         "en": "From one ruler alone",
-         "hi": "किसी एक शासक से"
-        },
-        {
-         "en": "From a foreign country",
-         "hi": "किसी विदेशी देश से"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The Constitution begins with \"We, the people\", so its authority comes from them.",
-        "hi": "संविधान \"हम, भारत के लोग\" से शुरू होता है, इसलिए उसका अधिकार लोगों से आता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "India’s Constitution was framed by representatives of the people, not by one ruler.",
-         "hi": "भारत का संविधान जनता के प्रतिनिधियों ने बनाया, किसी एक शासक ने नहीं।"
-        },
-        {
-         "en": "It was framed in India, by Indians.",
-         "hi": "इसे भारत में, भारतीयों ने बनाया।"
+         "en": "Secret rules cannot be followed.",
+         "hi": "छिपे नियम कोई नहीं मान सकता।"
         }
        ]
       }
@@ -278,132 +272,176 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick one job of a constitution. How would your class use it in its own rules?",
-      "hi": "संविधान का कोई एक काम चुनो। तुम्हारी कक्षा अपने नियमों में उसे कैसे उपयोग करेगी?"
+      "en": "Think of one rule at your school for each group.",
+      "hi": "हर समूह के लिए अपने स्कूल का एक नियम सोचो।"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch01-how-it-was-made",
-   "topic": "1.3",
-   "template": "timeline",
+   "id": "c11-political_science-keps2-ch01-five-jobs",
+   "topic": "1.2",
+   "template": "sort",
    "title": {
-    "en": "How the Constitution was made",
-    "hi": "संविधान कैसे बना"
+    "en": "The five jobs of a constitution",
+    "hi": "संविधान के पाँच काम"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "range": [
-     1945,
-     1951
+    "bins": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Coordination",
+       "hi": "तालमेल"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Who decides",
+       "hi": "कौन तय करे"
+      }
+     },
+     {
+      "id": "c",
+      "label": {
+       "en": "Limits",
+       "hi": "सीमाएँ"
+      }
+     },
+     {
+      "id": "d",
+      "label": {
+       "en": "Goals",
+       "hi": "लक्ष्य"
+      }
+     },
+     {
+      "id": "e",
+      "label": {
+       "en": "Identity",
+       "hi": "पहचान"
+      }
+     }
     ],
-    "task": "order",
-    "events": [
+    "cards": [
      {
-      "id": "first",
-      "year": 1946,
-      "label": {
-       "en": "The Constituent Assembly meets for the first time",
-       "hi": "संविधान सभा की पहली बैठक"
+      "id": "rel",
+      "bin": "c",
+      "text": {
+       "en": "No order to follow any religion",
+       "hi": "कोई धर्म मानने का हुक्म नहीं"
       },
-      "detail": {
-       "en": "It met on 9 December 1946 to frame the Constitution.",
-       "hi": "यह 9 दिसंबर 1946 को संविधान बनाने के लिए बैठी।"
+      "why": {
+       "en": "The government is forbidden to do this.",
+       "hi": "सरकार को यह करने से रोका गया है।"
       }
      },
      {
-      "id": "free",
-      "year": 1947,
-      "label": {
-       "en": "India becomes independent",
-       "hi": "भारत स्वतंत्र हुआ"
+      "id": "ineq",
+      "bin": "d",
+      "text": {
+       "en": "Try to reduce income inequality",
+       "hi": "आय की असमानता घटाने की कोशिश"
       },
-      "detail": {
-       "en": "The Assembly went on working for a free India.",
-       "hi": "सभा स्वतंत्र भारत के लिए काम करती रही।"
+      "why": {
+       "en": "It asks government to work towards a better society.",
+       "hi": "यह सरकार से बेहतर समाज के लिए काम करने को कहता है।"
       }
      },
      {
-      "id": "adopt",
-      "year": 1949,
-      "label": {
-       "en": "The Constitution is adopted",
-       "hi": "संविधान अंगीकार किया गया"
+      "id": "appoint",
+      "bin": "b",
+      "text": {
+       "en": "President appoints the Prime Minister",
+       "hi": "राष्ट्रपति प्रधानमंत्री नियुक्त करें"
       },
-      "detail": {
-       "en": "The Assembly adopted the Constitution on 26 November 1949.",
-       "hi": "सभा ने 26 नवंबर 1949 को संविधान अपनाया।"
+      "why": {
+       "en": "It allocates a power.",
+       "hi": "यह एक शक्ति बाँटता है।"
       }
      },
      {
-      "id": "force",
-      "year": 1950,
-      "label": {
-       "en": "The Constitution comes into force",
-       "hi": "संविधान लागू हुआ"
+      "id": "supreme",
+      "bin": "a",
+      "text": {
+       "en": "Everyone must obey the supreme law",
+       "hi": "सर्वोच्च क़ानून सब मानें"
       },
-      "detail": {
-       "en": "It came into force on 26 January 1950, now celebrated as Republic Day.",
-       "hi": "यह 26 जनवरी 1950 को लागू हुआ, जिसे अब गणतंत्र दिवस के रूप में मनाते हैं।"
+      "why": {
+       "en": "A common enforceable law gives coordination and assurance.",
+       "hi": "लागू होने वाला साझा क़ानून तालमेल और भरोसा देता है।"
+      }
+     },
+     {
+      "id": "citizen",
+      "bin": "e",
+      "text": {
+       "en": "Citizenship not tied to race or caste",
+       "hi": "नागरिकता नस्ल या जाति से नहीं बँधी"
+      },
+      "why": {
+       "en": "It says who \"we\" are as a people.",
+       "hi": "यह बताता है कि एक जनता के रूप में \"हम\" कौन हैं।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "card:rel",
+     "expect": "correct:rel",
+     "say": {
+      "en": "Tap the religion card, then its job.",
+      "hi": "धर्म वाला कार्ड छुओ, फिर उसका काम।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Was the Constitution adopted before or after India became independent?",
-      "hi": "क्या संविधान भारत की स्वतंत्रता से पहले अपनाया गया या बाद में?"
+      "en": "Trying to reduce income inequality is which job?",
+      "hi": "आय की असमानता घटाने की कोशिश कौन सा काम है?"
      },
      "options": [
       {
-       "id": "after",
-       "en": "After independence",
-       "hi": "स्वतंत्रता के बाद"
+       "id": "a",
+       "en": "Goals",
+       "hi": "लक्ष्य"
       },
       {
-       "id": "before",
-       "en": "Before independence",
-       "hi": "स्वतंत्रता से पहले"
+       "id": "b",
+       "en": "Limits",
+       "hi": "सीमाएँ"
       }
      ],
-     "answer": "after"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "event:first",
-     "expect": "placed:first",
+     "target": "card:ineq",
+     "expect": "correct:ineq",
      "say": {
-      "en": "Tap the earliest event: the first meeting of the Constituent Assembly.",
-      "hi": "सबसे पहली घटना छुओ: संविधान सभा की पहली बैठक।"
+      "en": "Now place the card about income inequality.",
+      "hi": "अब आय की असमानता वाला कार्ड रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "event:free",
-     "expect": "placed:free",
+     "target": "card:*",
+     "expect": "sorted",
      "say": {
-      "en": "Tap the next event: India becomes independent.",
-      "hi": "अगली घटना छुओ: भारत स्वतंत्र हुआ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "ordered",
-     "say": {
-      "en": "Tap the other two in order, then tap the check button.",
-      "hi": "बाक़ी दो क्रम से छुओ, फिर जाँच बटन छुओ।"
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Constituent Assembly first met in December 1946, before independence. It worked for almost three years, with long debates, and adopted the Constitution on 26 November 1949. The Constitution came into force on 26 January 1950. About 299 members, from many regions and views, took part.",
-      "hi": "संविधान सभा की पहली बैठक दिसंबर 1946 में हुई, स्वतंत्रता से पहले। उसने लगभग तीन साल लंबी बहसों के साथ काम किया और 26 नवंबर 1949 को संविधान अपनाया। संविधान 26 जनवरी 1950 को लागू हुआ। लगभग 299 सदस्य, कई क्षेत्रों और विचारों से, इसमें शामिल थे।"
+      "en": "Limits stop government. Goals push it to act. The other jobs set up coordination, power and identity.",
+      "hi": "सीमाएँ सरकार को रोकती हैं। लक्ष्य उससे काम कराते हैं। बाक़ी काम तालमेल, शक्ति और पहचान तय करते हैं।"
      }
     },
     {
@@ -411,74 +449,612 @@
      "items": [
       {
        "q": {
-        "en": "When did the Constitution come into force?",
-        "hi": "संविधान कब लागू हुआ?"
+        "en": "Which job do fundamental rights mainly do?",
+        "hi": "मौलिक अधिकार मुख्य रूप से कौन सा काम करते हैं?"
        },
        "options": [
         {
-         "en": "26 January 1950",
-         "hi": "26 जनवरी 1950"
+         "en": "Appoint ministers",
+         "hi": "मंत्री नियुक्त करना"
         },
+        {
+         "en": "Collect taxes",
+         "hi": "टैक्स लेना"
+        },
+        {
+         "en": "Limit government",
+         "hi": "सरकार को सीमित करना"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "No government may violate them.",
+        "hi": "कोई सरकार उन्हें नहीं तोड़ सकती।"
+       },
+       "wrong": [
+        {
+         "en": "That is about allocating power.",
+         "hi": "वह शक्ति बाँटने की बात है।"
+        },
+        {
+         "en": "Rights do not collect taxes.",
+         "hi": "अधिकार टैक्स नहीं लेते।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which job matters most to you? Give your reason.",
+      "hi": "तुम्हारे लिए कौन सा काम सबसे अहम है? वजह बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-authority-made",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Does this help authority?",
+    "hi": "क्या इससे अधिकार बढ़ेगा?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "yes",
+      "label": {
+       "en": "Helps people accept it",
+       "hi": "लोगों को अपनाने में मदद"
+      }
+     },
+     {
+      "id": "no",
+      "label": {
+       "en": "Likely stays on paper",
+       "hi": "काग़ज़ पर रहने की आशंका"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "army",
+      "bin": "no",
+      "text": {
+       "en": "Army officers write it alone",
+       "hi": "सेना के अफ़सर अकेले लिखें"
+      },
+      "why": {
+       "en": "Such makers often cannot carry people along.",
+       "hi": "ऐसे निर्माता अक्सर लोगों को साथ नहीं ले पाते।"
+      }
+     },
+     {
+      "id": "move",
+      "bin": "yes",
+      "text": {
+       "en": "It follows a popular national movement",
+       "hi": "लोकप्रिय राष्ट्रीय आंदोलन के बाद"
+      },
+      "why": {
+       "en": "India, South Africa and the US had this.",
+       "hi": "भारत, दक्षिण अफ़्रीका और अमेरिका में यही था।"
+      }
+     },
+     {
+      "id": "trust",
+      "bin": "yes",
+      "text": {
+       "en": "Makers have public trust",
+       "hi": "बनाने वालों पर जनता को भरोसा"
+      },
+      "why": {
+       "en": "Credibility builds authority.",
+       "hi": "भरोसे से अधिकार बनता है।"
+      }
+     },
+     {
+      "id": "unpop",
+      "bin": "no",
+      "text": {
+       "en": "Unpopular leaders write it",
+       "hi": "अलोकप्रिय नेता लिखें"
+      },
+      "why": {
+       "en": "They do not command respect.",
+       "hi": "उन्हें सम्मान नहीं मिलता।"
+      }
+     },
+     {
+      "id": "abide",
+      "bin": "yes",
+      "text": {
+       "en": "People adopt it by following it",
+       "hi": "लोग उसे मानकर अपनाएँ"
+      },
+      "why": {
+       "en": "This is how India's authority grew without a referendum.",
+       "hi": "बिना जनमत संग्रह के भारत में अधिकार ऐसे भी बना।"
+      }
+     },
+     {
+      "id": "ignore",
+      "bin": "no",
+      "text": {
+       "en": "No section is carried along",
+       "hi": "किसी तबक़े को साथ न लें"
+      },
+      "why": {
+       "en": "People then have no reason to support it.",
+       "hi": "तब लोगों के पास साथ देने की वजह नहीं रहती।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:army",
+     "expect": "correct:army",
+     "say": {
+      "en": "Tap the army officers card, then its group.",
+      "hi": "सेना के अफ़सरों वाला कार्ड छुओ, फिर समूह।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Can a constitution gain authority without a referendum?",
+      "hi": "क्या जनमत संग्रह के बिना संविधान को अधिकार मिल सकता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes",
+       "hi": "हाँ"
+      },
+      {
+       "id": "b",
+       "en": "No, never",
+       "hi": "नहीं, कभी नहीं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:move",
+     "expect": "correct:move",
+     "say": {
+      "en": "Now place the national movement card.",
+      "hi": "अब राष्ट्रीय आंदोलन वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Who made the constitution, and whether people trust them, matters a great deal.",
+      "hi": "संविधान किसने बनाया, और लोग उन पर भरोसा करते हैं या नहीं, इससे बहुत फ़र्क़ पड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "India's Constitution was put to a referendum. True or false?",
+        "hi": "भारत के संविधान पर जनमत संग्रह हुआ था। सही या ग़लत?"
+       },
+       "options": [
+        {
+         "en": "True",
+         "hi": "सही"
+        },
+        {
+         "en": "False",
+         "hi": "ग़लत"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It never was.",
+        "hi": "कभी नहीं हुआ।"
+       },
+       "wrong": [
+        {
+         "en": "No referendum was held.",
+         "hi": "कोई जनमत संग्रह नहीं हुआ।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Why might a fine text still be ignored?",
+      "hi": "बढ़िया पाठ भी अनदेखा क्यों रह सकता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-strong-or-weak",
+   "topic": "1.4",
+   "template": "sort",
+   "title": {
+    "en": "Strong design or weak design?",
+    "hi": "मज़बूत रचना या कमज़ोर?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "s",
+      "label": {
+       "en": "Strengthens it",
+       "hi": "मज़बूत करे"
+      }
+     },
+     {
+      "id": "w",
+      "label": {
+       "en": "Weakens it",
+       "hi": "कमज़ोर करे"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "split",
+      "bin": "s",
+      "text": {
+       "en": "Power split among institutions",
+       "hi": "शक्ति कई संस्थाओं में बँटी"
+      },
+      "why": {
+       "en": "One can check another.",
+       "hi": "एक संस्था दूसरी को रोक सकती है।"
+      }
+     },
+     {
+      "id": "one",
+      "bin": "w",
+      "text": {
+       "en": "One body makes and judges law",
+       "hi": "एक ही संस्था क़ानून बनाए और जाँचे"
+      },
+      "why": {
+       "en": "This is a monopoly of power.",
+       "hi": "यह शक्ति पर एकाधिकार है।"
+      }
+     },
+     {
+      "id": "free",
+      "bin": "s",
+      "text": {
+       "en": "Freedom and equality for all",
+       "hi": "सबके लिए आज़ादी और बराबरी"
+      },
+      "why": {
+       "en": "It gives everyone a reason to go along.",
+       "hi": "इससे हर किसी को साथ चलने की वजह मिलती है।"
+      }
+     },
+     {
+      "id": "major",
+      "bin": "w",
+      "text": {
+       "en": "Majority may crush minorities",
+       "hi": "बहुमत अल्पसंख्यक को दबा सके"
+      },
+      "why": {
+       "en": "Minorities lose any reason to follow it.",
+       "hi": "अल्पसंख्यकों के पास उसे मानने की वजह नहीं रहती।"
+      }
+     },
+     {
+      "id": "adapt",
+      "bin": "s",
+      "text": {
+       "en": "Change allowed, core values kept",
+       "hi": "बदलाव हो, मूल मूल्य बचें"
+      },
+      "why": {
+       "en": "It balances stability and flexibility.",
+       "hi": "इससे स्थिरता और लचीलापन संतुलित होते हैं।"
+      }
+     },
+     {
+      "id": "rigid",
+      "bin": "w",
+      "text": {
+       "en": "No change is ever possible",
+       "hi": "कोई बदलाव कभी नहीं"
+      },
+      "why": {
+       "en": "It may break under the weight of change.",
+       "hi": "बदलाव के बोझ से टूट सकता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:split",
+     "expect": "correct:split",
+     "say": {
+      "en": "Tap the card about splitting power, then its group.",
+      "hi": "शक्ति बाँटने वाला कार्ड छुओ, फिर समूह।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If one body makes and judges law, who can check it?",
+      "hi": "अगर एक ही संस्था क़ानून बनाए और जाँचे, तो उसे कौन रोकेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Hardly anyone",
+       "hi": "लगभग कोई नहीं"
+      },
+      {
+       "id": "b",
+       "en": "Many others",
+       "hi": "कई और"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:one",
+     "expect": "correct:one",
+     "say": {
+      "en": "Now place the card about one body doing everything.",
+      "hi": "अब एक ही संस्था वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Good design is fair to all, divides power and can adapt without losing its core.",
+      "hi": "अच्छी रचना सबके साथ न्याय करती है, शक्ति बाँटती है और मूल बचाकर बदल सकती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why divide power among institutions?",
+        "hi": "शक्ति कई संस्थाओं में क्यों बाँटें?"
+       },
+       "options": [
+        {
+         "en": "So that others can check one that oversteps",
+         "hi": "ताकि हद पार करने वाली को दूसरी रोक सकें"
+        },
+        {
+         "en": "So that nothing is ever decided",
+         "hi": "ताकि कभी कुछ तय न हो"
+        },
+        {
+         "en": "So that one leader gets all",
+         "hi": "ताकि एक नेता को सब मिले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "This is checks and balances.",
+        "hi": "यही नियंत्रण और संतुलन है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Decisions are still taken.",
+         "hi": "फ़ैसले फिर भी होते हैं।"
+        },
+        {
+         "en": "It does the opposite.",
+         "hi": "इससे उल्टा होता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Design one more check for the shop of three friends.",
+      "hi": "तीन दोस्तों की दुकान के लिए एक और रोक सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-making-order",
+   "topic": "1.5",
+   "template": "sequence",
+   "title": {
+    "en": "Making the Constitution, in order",
+    "hi": "संविधान बनने का क्रम"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "elect",
+      "text": {
+       "en": "Provincial members elect the Assembly",
+       "hi": "प्रांतीय सदस्य सभा चुनते हैं"
+      }
+     },
+     {
+      "id": "first",
+      "text": {
+       "en": "First sitting: 9 December 1946",
+       "hi": "पहली बैठक: 9 दिसंबर 1946"
+      }
+     },
+     {
+      "id": "plan",
+      "text": {
+       "en": "Partition plan: 3 June 1947",
+       "hi": "विभाजन योजना: 3 जून 1947"
+      }
+     },
+     {
+      "id": "again",
+      "text": {
+       "en": "Sits for divided India: 14 August 1947",
+       "hi": "बँटे भारत की सभा: 14 अगस्त 1947"
+      }
+     },
+     {
+      "id": "adopt",
+      "text": {
+       "en": "Adopted: 26 November 1949",
+       "hi": "अंगीकृत: 26 नवंबर 1949"
+      }
+     },
+     {
+      "id": "sign",
+      "text": {
+       "en": "Members sign: 24 January 1950",
+       "hi": "हस्ताक्षर: 24 जनवरी 1950"
+      }
+     },
+     {
+      "id": "force",
+      "text": {
+       "en": "Comes into force: 26 January 1950",
+       "hi": "लागू: 26 जनवरी 1950"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "item:elect",
+     "expect": "placed:elect",
+     "say": {
+      "en": "Tap the card where the Assembly is elected, then place 1.",
+      "hi": "सभा के चुनाव वाला कार्ड छुओ, फिर पहला स्थान।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which came first?",
+      "hi": "पहले क्या हुआ?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Signing by members",
+       "hi": "सदस्यों के हस्ताक्षर"
+      },
+      {
+       "id": "b",
+       "en": "Coming into force",
+       "hi": "संविधान का लागू होना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "item:first",
+     "expect": "placed:first",
+     "say": {
+      "en": "Put the first sitting in place 2.",
+      "hi": "पहली बैठक को दूसरे स्थान पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:*",
+     "expect": "ordered",
+     "say": {
+      "en": "Place all the other cards by date.",
+      "hi": "बाक़ी सारे कार्ड तारीख़ के हिसाब से रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Elected, met, reshaped by Partition, adopted, signed and then in force.",
+      "hi": "चुनी गई, बैठी, विभाजन से बदली, फिर अंगीकार, हस्ताक्षर और लागू।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "On which date did the Constitution come into force?",
+        "hi": "संविधान किस तारीख़ को लागू हुआ?"
+       },
+       "options": [
         {
          "en": "26 November 1949",
          "hi": "26 नवंबर 1949"
         },
         {
-         "en": "15 August 1947",
-         "hi": "15 अगस्त 1947"
+         "en": "9 December 1946",
+         "hi": "9 दिसंबर 1946"
+        },
+        {
+         "en": "26 January 1950",
+         "hi": "26 जनवरी 1950"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "It was adopted in November 1949 and came into force on 26 January 1950.",
-        "hi": "यह नवंबर 1949 में अपनाया गया और 26 जनवरी 1950 को लागू हुआ।"
+        "en": "It was adopted two months earlier.",
+        "hi": "उसे दो महीने पहले अंगीकार किया गया था।"
        },
        "wrong": [
-        "",
         {
-         "en": "That is the date it was adopted, not the date it came into force.",
-         "hi": "यह उसे अपनाने की तिथि है, लागू होने की नहीं।"
+         "en": "That is the date of adoption.",
+         "hi": "वह अंगीकार की तारीख़ है।"
         },
         {
-         "en": "That is the date of independence.",
-         "hi": "यह स्वतंत्रता की तिथि है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who drafted the Constitution?",
-        "hi": "संविधान का मसौदा किसने बनाया?"
-       },
-       "options": [
-        {
-         "en": "The Constituent Assembly, helped by its Drafting Committee",
-         "hi": "संविधान सभा ने, अपनी प्रारूप समिति की मदद से"
+         "en": "That is the first sitting.",
+         "hi": "वह पहली बैठक है।"
         },
-        {
-         "en": "A single king",
-         "hi": "किसी एक राजा ने"
-        },
-        {
-         "en": "A foreign government",
-         "hi": "किसी विदेशी सरकार ने"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Representatives from across the country debated it clause by clause.",
-        "hi": "पूरे देश के प्रतिनिधियों ने उस पर अनुच्छेद-दर-अनुच्छेद बहस की।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "India had no king writing its Constitution.",
-         "hi": "भारत का संविधान किसी राजा ने नहीं लिखा।"
-        },
-        {
-         "en": "It was made by Indians in the Assembly.",
-         "hi": "इसे सभा में भारतीयों ने बनाया।"
-        }
+        ""
        ]
       }
      ]
@@ -486,288 +1062,167 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap an event to read its detail. Why do you think the Assembly took almost three years?",
-      "hi": "किसी घटना को छुओ और विवरण पढ़ो। तुम्हारे विचार से सभा ने लगभग तीन साल क्यों लगाए?"
+      "en": "Shuffle again and try without looking at the dates.",
+      "hi": "फिर से मिलाओ और तारीख़ देखे बिना कोशिश करो।"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch01-three-organs",
-   "topic": "1.5",
-   "template": "govern",
+   "id": "c11-political_science-keps2-ch01-public-reason",
+   "topic": "1.6",
+   "template": "sort",
    "title": {
-    "en": "Three organs, balanced power",
-    "hi": "तीन अंग, संतुलित शक्ति"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "mode": "organs",
-    "options": {
-     "cards": [
-      "debate-bill",
-      "no-confidence",
-      "run-scheme",
-      "police-order",
-      "judicial-review",
-      "punish"
-     ]
-    }
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:debate-bill",
-     "expect": "picked:debate-bill",
-     "say": {
-      "en": "Tap the job \"Debates a bill and votes on it\".",
-      "hi": "\"विधेयक पर बहस करके मतदान करती है\" काम छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "stage:legislature",
-     "expect": "placed",
-     "say": {
-      "en": "Tap the organ that does it.",
-      "hi": "वह अंग छुओ जो यह काम करता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "The power to declare a law invalid if it breaks the Constitution belongs to which organ?",
-      "hi": "संविधान के विरुद्ध क़ानून को अमान्य घोषित करने की शक्ति किस अंग के पास है?"
-     },
-     "options": [
-      {
-       "id": "jud",
-       "en": "The judiciary",
-       "hi": "न्यायपालिका"
-      },
-      {
-       "id": "leg",
-       "en": "The legislature",
-       "hi": "विधायिका"
-      },
-      {
-       "id": "exe",
-       "en": "The executive",
-       "hi": "कार्यपालिका"
-      }
-     ],
-     "answer": "jud"
-    },
-    {
-     "kind": "do",
-     "target": "card:judicial-review",
-     "expect": "picked:judicial-review",
-     "say": {
-      "en": "Now tap the judicial review job.",
-      "hi": "अब न्यायिक समीक्षा वाला काम छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "stage:judiciary",
-     "expect": "placed",
-     "say": {
-      "en": "Tap the organ that does it.",
-      "hi": "वह अंग छुओ जो यह करता है।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Constitution divides power among three organs: the legislature makes laws, the executive carries them out, and the judiciary settles disputes and checks that laws follow the Constitution. When each organ can watch the others, no single one can become too powerful.",
-      "hi": "संविधान शक्ति को तीन अंगों में बाँटता है: विधायिका क़ानून बनाती है, कार्यपालिका उन्हें लागू करती है और न्यायपालिका विवाद सुलझाती है तथा देखती है कि क़ानून संविधान के अनुसार हों। जब हर अंग दूसरों पर नज़र रख सकता है, तो कोई एक बहुत शक्तिशाली नहीं बन पाता।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why does the Constitution divide power among three organs?",
-        "hi": "संविधान शक्ति को तीन अंगों में क्यों बाँटता है?"
-       },
-       "options": [
-        {
-         "en": "So no single organ becomes too powerful",
-         "hi": "ताकि कोई एक अंग बहुत शक्तिशाली न बन जाए"
-        },
-        {
-         "en": "To make government slower for no reason",
-         "hi": "बिना कारण सरकार को धीमा करने के लिए"
-        },
-        {
-         "en": "To give all power to the courts",
-         "hi": "सारी शक्ति अदालतों को देने के लिए"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Shared power and mutual checks guard against misuse.",
-        "hi": "बँटी हुई शक्ति और आपसी निगरानी दुरुपयोग से बचाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The aim is balance, not delay.",
-         "hi": "उद्देश्य संतुलन है, देरी नहीं।"
-        },
-        {
-         "en": "No organ is given all the power.",
-         "hi": "किसी एक अंग को सारी शक्ति नहीं दी गई।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who carries out the laws made by the legislature?",
-        "hi": "विधायिका के बनाए क़ानून कौन लागू करता है?"
-       },
-       "options": [
-        {
-         "en": "The executive",
-         "hi": "कार्यपालिका"
-        },
-        {
-         "en": "The legislature itself",
-         "hi": "स्वयं विधायिका"
-        },
-        {
-         "en": "The judiciary",
-         "hi": "न्यायपालिका"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Ministries, officers and the police form the executive that puts laws into practice.",
-        "hi": "मंत्रालय, अधिकारी और पुलिस मिलकर कार्यपालिका बनाते हैं जो क़ानूनों को अमल में लाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The legislature makes laws; it does not run them.",
-         "hi": "विधायिका क़ानून बनाती है; उन्हें चलाती नहीं।"
-        },
-        {
-         "en": "Courts settle disputes about laws rather than carrying them out.",
-         "hi": "अदालतें क़ानूनों से जुड़े विवाद सुलझाती हैं, उन्हें लागू नहीं करतीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Place the other cards too. Which job would be dangerous if one organ did everything?",
-      "hi": "बाक़ी कार्ड भी रखो। अगर एक ही अंग सब करे तो कौन-सा काम ख़तरनाक होगा?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-political_science-keps2-ch01-amend-it",
-   "topic": "1.4",
-   "template": "govern",
-   "title": {
-    "en": "Changing the Constitution",
-    "hi": "संविधान में बदलाव"
+    "en": "Public reason or private gain?",
+    "hi": "सार्वजनिक विवेक या निजी फ़ायदा?"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "law-making",
-    "options": {
-     "bill": "amendment",
-     "supportLs": 55,
-     "supportRs": 80
-    }
+    "bins": [
+     {
+      "id": "p",
+      "label": {
+       "en": "A reason others can accept",
+       "hi": "दूसरे मान सकें ऐसी वजह"
+      }
+     },
+     {
+      "id": "s",
+      "label": {
+       "en": "Only my own gain",
+       "hi": "बस अपना फ़ायदा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "vote",
+      "bin": "p",
+      "text": {
+       "en": "Laws touch all, so all should vote",
+       "hi": "क़ानून सब पर लागू, तो सब वोट दें"
+      },
+      "why": {
+       "en": "It gives a principle about everyone.",
+       "hi": "यह सबके बारे में सिद्धांत देता है।"
+      }
+     },
+     {
+      "id": "friend",
+      "bin": "s",
+      "text": {
+       "en": "My friend has a case, so weaken courts",
+       "hi": "दोस्त का केस है, अदालत कमज़ोर करो"
+      },
+      "why": {
+       "en": "Others get no reason from this.",
+       "hi": "इससे दूसरों को कोई वजह नहीं मिलती।"
+      }
+     },
+     {
+      "id": "minor",
+      "bin": "p",
+      "text": {
+       "en": "Safeguards keep minorities secure",
+       "hi": "सुरक्षा से अल्पसंख्यक निश्चिंत"
+      },
+      "why": {
+       "en": "It appeals to fairness for all.",
+       "hi": "यह सबके लिए न्याय की बात है।"
+      }
+     },
+     {
+      "id": "land",
+      "bin": "s",
+      "text": {
+       "en": "I own much land, so protect only mine",
+       "hi": "मेरी ज़मीन ज़्यादा है, बस मेरी बचाओ"
+      },
+      "why": {
+       "en": "It serves one person.",
+       "hi": "यह एक आदमी का हित है।"
+      }
+     },
+     {
+      "id": "free",
+      "bin": "p",
+      "text": {
+       "en": "Free speech lets everyone be heard",
+       "hi": "बोलने की आज़ादी से सबकी सुनी जाए"
+      },
+      "why": {
+       "en": "Any citizen can accept this ground.",
+       "hi": "यह आधार कोई भी नागरिक मान सकता है।"
+      }
+     },
+     {
+      "id": "post",
+      "bin": "s",
+      "text": {
+       "en": "Give my family the top posts",
+       "hi": "बड़े पद मेरे परिवार को दो"
+      },
+      "why": {
+       "en": "It is pure self-interest.",
+       "hi": "यह पूरा स्वार्थ है।"
+      }
+     }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "play",
-     "expect": "advanced:introduce",
+     "target": "card:vote",
+     "expect": "correct:vote",
      "say": {
-      "en": "Tap the button to introduce the amendment bill.",
-      "hi": "संशोधन विधेयक पेश करने के लिए बटन छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "advanced:committee",
-     "say": {
-      "en": "Let the committee study it.",
-      "hi": "समिति को उसकी जाँच करने दो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "advanced:ls-debate",
-     "say": {
-      "en": "Let the Lok Sabha debate it.",
-      "hi": "लोक सभा को उस पर बहस करने दो।"
+      "en": "Tap the voting argument, then its group.",
+      "hi": "वोट वाला तर्क छुओ, फिर समूह।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "55 out of every 100 Lok Sabha members support the amendment. Will it pass?",
-      "hi": "लोक सभा में हर 100 में से 55 सदस्य संशोधन के पक्ष में हैं। क्या वह पास होगा?"
+      "en": "Would a stranger accept \"weaken courts for my friend\"?",
+      "hi": "क्या कोई अजनबी मानेगा कि \"मेरे दोस्त के लिए अदालत कमज़ोर करो\"?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, it needs two-thirds",
-       "hi": "नहीं, दो-तिहाई चाहिए"
+       "id": "a",
+       "en": "No",
+       "hi": "नहीं"
       },
       {
-       "id": "yes",
-       "en": "Yes, a simple majority is enough",
-       "hi": "हाँ, साधारण बहुमत काफ़ी है"
+       "id": "b",
+       "en": "Yes",
+       "hi": "हाँ"
       }
      ],
-     "answer": "no"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "rejected",
+     "target": "card:friend",
+     "expect": "correct:friend",
      "say": {
-      "en": "Hold the vote in the Lok Sabha.",
-      "hi": "लोक सभा में मतदान कराओ।"
+      "en": "Now place the argument about a friend's case.",
+      "hi": "अब दोस्त के केस वाला तर्क रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "slider:ls",
-     "expect": "moved:ls",
+     "target": "card:*",
+     "expect": "sorted",
      "say": {
-      "en": "Slide the Lok Sabha support up above two-thirds, about 70.",
-      "hi": "लोक सभा का समर्थन दो-तिहाई से ऊपर, लगभग 70, तक बढ़ाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "passed",
-     "say": {
-      "en": "Hold the vote again.",
-      "hi": "फिर से मतदान कराओ।"
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "An ordinary law needs more yes than no votes. A change to the Constitution needs more: two-thirds of the members present and voting, and also a majority of all members of the House (Article 368). This keeps the basic rules steady, yet lets them change with the times when most people agree.",
-      "hi": "साधारण क़ानून के लिए \"हाँ\" वोट \"न\" से अधिक चाहिए। संविधान में बदलाव के लिए और अधिक चाहिए: उपस्थित और मतदान करने वाले सदस्यों का दो-तिहाई, और सदन के कुल सदस्यों का बहुमत भी (अनुच्छेद 368)। इससे बुनियादी नियम स्थिर रहते हैं, फिर भी अधिकांश लोग सहमत हों तो समय के साथ बदल सकते हैं।"
+      "en": "Public reason gives grounds that speak to everyone.",
+      "hi": "सार्वजनिक विवेक ऐसे आधार देता है जो सबसे बात करते हैं।"
      }
     },
     {
@@ -775,73 +1230,37 @@
      "items": [
       {
        "q": {
-        "en": "How much support does a constitutional amendment need in the Lok Sabha?",
-        "hi": "संविधान संशोधन के लिए लोक सभा में कितना समर्थन चाहिए?"
+        "en": "Why did giving reasons matter in the Assembly?",
+        "hi": "सभा में वजह देना क्यों मायने रखता था?"
        },
        "options": [
         {
-         "en": "Two-thirds of those present and voting, and a majority of all members",
-         "hi": "उपस्थित और मतदान करने वालों का दो-तिहाई, और कुल सदस्यों का बहुमत"
+         "en": "It ended all disagreement",
+         "hi": "इससे हर असहमति ख़त्म हो गई"
         },
         {
-         "en": "Just one more yes than no",
-         "hi": "\"न\" से सिर्फ़ एक \"हाँ\" अधिक"
+         "en": "It moved members beyond narrow self-interest",
+         "hi": "इससे सदस्य तंग स्वार्थ से आगे बढ़ते थे"
         },
         {
-         "en": "Nobody votes",
-         "hi": "कोई मतदान नहीं"
+         "en": "It replaced voting completely",
+         "hi": "इससे वोट पूरी तरह हट गया"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A bigger agreement is needed for the basic rules.",
-        "hi": "बुनियादी नियमों के लिए बड़ी सहमति चाहिए।"
+        "en": "Others had to be persuaded.",
+        "hi": "दूसरों को राज़ी करना पड़ता था।"
        },
        "wrong": [
+        {
+         "en": "Differences remained and were debated.",
+         "hi": "मतभेद रहे और उन पर बहस हुई।"
+        },
         "",
         {
-         "en": "That is enough for an ordinary law, not for an amendment.",
-         "hi": "यह साधारण क़ानून के लिए काफ़ी है, संशोधन के लिए नहीं।"
-        },
-        {
-         "en": "Parliament votes on every amendment.",
-         "hi": "हर संशोधन पर संसद मतदान करती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is it harder to change the Constitution than an ordinary law?",
-        "hi": "संविधान बदलना साधारण क़ानून से कठिन क्यों है?"
-       },
-       "options": [
-        {
-         "en": "The basic rules should not be changed by a small majority in a hurry",
-         "hi": "बुनियादी नियम जल्दबाज़ी में छोटे बहुमत से नहीं बदलने चाहिए"
-        },
-        {
-         "en": "Nobody ever wants changes",
-         "hi": "कोई बदलाव कभी नहीं चाहता"
-        },
-        {
-         "en": "Ordinary laws are not written down",
-         "hi": "साधारण क़ानून लिखे नहीं जाते"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Stability protects rights; wide agreement lets sound changes in.",
-        "hi": "स्थिरता अधिकारों की रक्षा करती है; व्यापक सहमति से उचित बदलाव आ सकते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "People do seek changes. The rule only asks for wide agreement.",
-         "hi": "लोग बदलाव चाहते हैं। नियम सिर्फ़ व्यापक सहमति माँगता है।"
-        },
-        {
-         "en": "Ordinary laws are written too.",
-         "hi": "साधारण क़ानून भी लिखित होते हैं।"
+         "en": "Some provisions went to a vote.",
+         "hi": "कुछ प्रावधानों पर वोट हुआ।"
         }
        ]
       }
@@ -850,8 +1269,419 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try 80 for the Lok Sabha and 55 for the Rajya Sabha. Where does the amendment stop?",
-      "hi": "लोक सभा के लिए 80 और राज्य सभा के लिए 55 आज़माओ। संशोधन कहाँ रुकता है?"
+      "en": "Turn one \"because I like it\" into a public reason.",
+      "hi": "किसी \"मुझे पसंद है\" को सार्वजनिक विवेक में बदलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-resolution-pairs",
+   "topic": "1.7",
+   "template": "match",
+   "title": {
+    "en": "Read the Objectives Resolution",
+    "hi": "उद्देश्य प्रस्ताव पढ़ो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "power",
+      "left": {
+       "en": "Source of all power",
+       "hi": "सारी शक्ति का स्रोत"
+      },
+      "right": {
+       "en": "The people",
+       "hi": "जनता"
+      },
+      "why": {
+       "en": "All authority was to flow from the people.",
+       "hi": "सारा अधिकार जनता से आना था।"
+      }
+     },
+     {
+      "id": "state",
+      "left": {
+       "en": "Kind of state",
+       "hi": "राज्य का रूप"
+      },
+      "right": {
+       "en": "Independent, sovereign republic",
+       "hi": "स्वतंत्र, संप्रभु गणराज्य"
+      },
+      "why": {
+       "en": "No outside ruler and no hereditary head.",
+       "hi": "न बाहरी शासक, न वंश वाला मुखिया।"
+      }
+     },
+     {
+      "id": "just",
+      "left": {
+       "en": "Justice promised",
+       "hi": "न्याय का वादा"
+      },
+      "right": {
+       "en": "Social, economic and political",
+       "hi": "सामाजिक, आर्थिक और राजनीतिक"
+      },
+      "why": {
+       "en": "Justice was to reach every part of life.",
+       "hi": "न्याय जीवन के हर हिस्से तक पहुँचना था।"
+      }
+     },
+     {
+      "id": "safe",
+      "left": {
+       "en": "Who needs safeguards",
+       "hi": "किसे सुरक्षा"
+      },
+      "right": {
+       "en": "Minorities, tribal areas, backward classes",
+       "hi": "अल्पसंख्यक, जनजातीय क्षेत्र, पिछड़े वर्ग"
+      },
+      "why": {
+       "en": "Vulnerable groups were to be protected.",
+       "hi": "कमज़ोर समूहों को बचाना था।"
+      }
+     },
+     {
+      "id": "world",
+      "left": {
+       "en": "Duty to the world",
+       "hi": "दुनिया के प्रति काम"
+      },
+      "right": {
+       "en": "World peace and human welfare",
+       "hi": "विश्व शांति और मानव कल्याण"
+      },
+      "why": {
+       "en": "India was to contribute to both.",
+       "hi": "भारत को दोनों में योगदान देना था।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:power",
+     "expect": "matched:power",
+     "say": {
+      "en": "Tap \"Source of all power\", then its partner.",
+      "hi": "\"सारी शक्ति का स्रोत\" छुओ, फिर उसकी जोड़ी।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Whom did the Resolution promise safeguards?",
+      "hi": "प्रस्ताव ने किसे सुरक्षा का वादा किया?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Minorities and backward groups",
+       "hi": "अल्पसंख्यक और पिछड़े समूह"
+      },
+      {
+       "id": "b",
+       "en": "Only rulers",
+       "hi": "बस शासक"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "left:safe",
+     "expect": "matched:safe",
+     "say": {
+      "en": "Now match \"Who needs safeguards\".",
+      "hi": "अब \"किसे सुरक्षा\" की जोड़ी मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other pairs too.",
+      "hi": "बाक़ी जोड़ियाँ भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Resolution, moved by Nehru in 1946, set out who holds power, what people get and what India stands for.",
+      "hi": "1946 में नेहरू के रखे प्रस्ताव ने बताया कि शक्ति किसकी है, लोगों को क्या मिलेगा और भारत किस बात के लिए खड़ा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The Resolution says all power flows from",
+        "hi": "प्रस्ताव के अनुसार सारी शक्ति आती है"
+       },
+       "options": [
+        {
+         "en": "the people",
+         "hi": "जनता से"
+        },
+        {
+         "en": "a king",
+         "hi": "राजा से"
+        },
+        {
+         "en": "the army",
+         "hi": "सेना से"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "This is the root of democracy.",
+        "hi": "लोकतंत्र की जड़ यही है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It declared a republic.",
+         "hi": "उसने गणराज्य घोषित किया।"
+        },
+        {
+         "en": "The army is not named as a source.",
+         "hi": "सेना को स्रोत नहीं कहा गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which promise do you see working around you?",
+      "hi": "कौन सा वादा तुम्हें अपने आसपास दिखता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch01-sources",
+   "topic": "1.8",
+   "template": "sort",
+   "title": {
+    "en": "Where did it come from?",
+    "hi": "यह कहाँ से आया?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "br",
+      "label": {
+       "en": "Britain",
+       "hi": "ब्रिटेन"
+      }
+     },
+     {
+      "id": "us",
+      "label": {
+       "en": "United States",
+       "hi": "अमेरिका"
+      }
+     },
+     {
+      "id": "ir",
+      "label": {
+       "en": "Ireland",
+       "hi": "आयरलैंड"
+      }
+     },
+     {
+      "id": "fr",
+      "label": {
+       "en": "France",
+       "hi": "फ़्रांस"
+      }
+     },
+     {
+      "id": "ca",
+      "label": {
+       "en": "Canada",
+       "hi": "कनाडा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "speaker",
+      "bin": "br",
+      "text": {
+       "en": "Office of the Speaker",
+       "hi": "स्पीकर का पद"
+      },
+      "why": {
+       "en": "Adapted from the British system.",
+       "hi": "ब्रिटेन की व्यवस्था से लिया।"
+      }
+     },
+     {
+      "id": "review",
+      "bin": "us",
+      "text": {
+       "en": "Judicial review",
+       "hi": "न्यायिक पुनरावलोकन"
+      },
+      "why": {
+       "en": "Adapted from the US constitution.",
+       "hi": "अमेरिकी संविधान से लिया।"
+      }
+     },
+     {
+      "id": "dpsp",
+      "bin": "ir",
+      "text": {
+       "en": "Directive Principles",
+       "hi": "नीति निदेशक तत्व"
+      },
+      "why": {
+       "en": "Adapted from the Irish constitution.",
+       "hi": "आयरलैंड के संविधान से लिया।"
+      }
+     },
+     {
+      "id": "lef",
+      "bin": "fr",
+      "text": {
+       "en": "Liberty, equality, fraternity",
+       "hi": "स्वतंत्रता, समानता, बंधुता"
+      },
+      "why": {
+       "en": "Principles from the French constitution.",
+       "hi": "फ़्रांस के संविधान के सिद्धांत।"
+      }
+     },
+     {
+      "id": "residual",
+      "bin": "ca",
+      "text": {
+       "en": "Residual powers",
+       "hi": "अवशिष्ट शक्तियाँ"
+      },
+      "why": {
+       "en": "Adapted from Canada.",
+       "hi": "कनाडा से लिया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:speaker",
+     "expect": "correct:speaker",
+     "say": {
+      "en": "Tap the Speaker card, then its country.",
+      "hi": "स्पीकर वाला कार्ड छुओ, फिर देश।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Directive Principles were adapted from which country?",
+      "hi": "नीति निदेशक तत्व किस देश से लिए गए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Ireland",
+       "hi": "आयरलैंड"
+      },
+      {
+       "id": "b",
+       "en": "Canada",
+       "hi": "कनाडा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:dpsp",
+     "expect": "correct:dpsp",
+     "say": {
+      "en": "Now place Directive Principles.",
+      "hi": "अब नीति निदेशक तत्व रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Five sources, but each provision had to suit India.",
+      "hi": "पाँच स्रोत, पर हर प्रावधान भारत पर ठीक बैठना चाहिए था।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A quasi-federal form of government came from",
+        "hi": "अर्ध-संघीय सरकार का रूप आया"
+       },
+       "options": [
+        {
+         "en": "France",
+         "hi": "फ़्रांस से"
+        },
+        {
+         "en": "Ireland",
+         "hi": "आयरलैंड से"
+        },
+        {
+         "en": "Canada",
+         "hi": "कनाडा से"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "It has a strong centre.",
+        "hi": "इसमें केंद्र मज़बूत है।"
+       },
+       "wrong": [
+        {
+         "en": "France gave liberty, equality, fraternity.",
+         "hi": "फ़्रांस से स्वतंत्रता, समानता, बंधुता।"
+        },
+        {
+         "en": "Ireland gave Directive Principles.",
+         "hi": "आयरलैंड से नीति निदेशक तत्व।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which borrowed idea do you meet in news about courts or Parliament?",
+      "hi": "अदालत या संसद की ख़बरों में कौन सा लिया हुआ विचार दिखता है?"
      }
     }
    ]
@@ -871,7 +1701,7 @@
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "1.3",
+   "topic": "1.4",
    "use": "Cut-out for the making lab",
    "shows": "A handwritten manuscript book with a quill and inkwell, cut out on a transparent background",
    "view": "Three-quarter view",
@@ -891,7 +1721,7 @@
   {
    "n": 4,
    "kind": "DIA",
-   "topic": "1.5",
+   "topic": "1.4",
    "use": "Base for the organs lab",
    "shows": "Three tall pillars of different colours under one roof, no words",
    "view": "Flat, 16:9, white background",
@@ -901,7 +1731,7 @@
   {
    "n": 5,
    "kind": "DIA",
-   "topic": "1.5",
+   "topic": "1.4",
    "use": "Base for the amendment lab",
    "shows": "A vote bar with a two-thirds mark, no numbers or words",
    "view": "Flat, 16:9",
