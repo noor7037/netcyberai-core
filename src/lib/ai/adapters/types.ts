@@ -213,6 +213,9 @@ export type RealtimeResult = ({ ok: true } & RealtimeToken) | { ok: false; failu
 export interface RealtimeAdapter {
   readonly providerId: string;
   readonly capability: 'realtime';
+  // True: the provider gives no token a phone may hold (Vertex AI, C656). The key stays on servers and the call goes
+  // through our relay; `mintToken` mints nothing for it.
+  readonly relayed?: true;
   readonly termsNote: TermsNote | null;
   readonly needsKey: boolean;
   readonly capabilities: Capabilities;

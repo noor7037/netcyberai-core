@@ -1,14 +1,13 @@
 import { googleKeyLooksRight } from './gemini';
+import { parseServiceAccount, serviceAccountToken, VERTEX_LOCATION } from './google-service-account';
 import { sseData } from './sse';
 import { CALL_TIMEOUT_MS, JSON_ONLY, callTimeoutMs, capabilities, type AdapterResult, type ConnectionTest, type TextAdapter } from './types';
 
-// Google Vertex AI (G1, C369), in express mode: an API key alone, on Google's global endpoint, with no project or
-// region in the address. Vertex's OpenAI-compatible route (…/projects/<p>/locations/<r>/endpoints/openapi) takes only
-// an OAuth access token, which lasts an hour and is made by signing a service account's JWT; a key that stops working
-// every hour cannot be kept in Control, so this adapter uses express mode's own wire format instead
-// (publishers/google/models/<model>:streamGenerateContent, read 2026-10-27 in Google's express mode reference). The key
-// goes in the x-goog-api-key header, never in the address. Gemini models only: other publishers' models on Vertex need
-// a service account.
+// Google Vertex AI (G1, C369), with either of two credentials. An express mode API key: on Google's global endpoint,
+// with no project or region in the address, in the x-goog-api-key header (publishers/google/models/<model>, read
+// 2026-10-27 in Google's express mode reference). Or a service account's JSON key (C656): the server makes a short
+// access token from it (google-service-account.ts) and calls the same methods on the Mumbai endpoint, under the
+// account's own project, with the token as a Bearer header. Neither is ever in the address. Gemini models only.
 //
 // Its terms note is Gemini's (adults_only): docs/family-app/AI_PROVIDERS.md expects the same clause in Google Cloud's
 // generative AI terms; not verified. The founder decides in Control, as for every provider.
@@ -21,8 +20,18 @@ export const vertexModelLooksRight = (model: string) => MODEL.test(model) && !mo
 // The model the key test counts a word with (countTokens: free, and proves the key).
 const TEST_MODEL = 'gemini-2.5-flash';
 
-// Express mode keys: a Google API key ("AIza…") or the newer bound key ("AQ.…").
-const KEY = { test: googleKeyLooksRight };
+// Express mode keys: a Google API key ("AIza…") or the newer bound key ("AQ.…"). Or a service account's JSON.
+export const vertexKeyLooksRight = (key: string): boolean => googleKeyLooksRight(key) || parseServiceAccount(key) !== null;
+
+type Target = { ok: true; base: string; headers: Record<string, string> } | { ok: false; failure: 'http' | 'network'; status?: number };
+
+async function target(key: string): Promise<Target> {
+  const json = { 'content-type': 'application/json' };
+  if (!parseServiceAccount(key)) return { ok: true, base: HOST, headers: { ...json, 'x-goog-api-key': key } };
+  const t = await serviceAccountToken(key);
+  if (!t.ok) return t;
+  return { ok: true, base: `https://${VERTEX_LOCATION}-aiplatform.googleapis.com/v1/projects/${t.projectId}/locations/${VERTEX_LOCATION}/publishers/google/models`, headers: { ...json, authorization: `Bearer ${t.token}` } };
+}
 
 type Part = { text?: string; inlineData?: { mimeType: string; data: string } };
 type Chunk = {
@@ -40,7 +49,7 @@ export const vertexAiAdapter: TextAdapter = {
   termsNote: 'adults_only',
   needsKey: true,
   capabilities: capabilities(['text', 'vision', 'stream', 'json']),
-  keyLooksRight: (key) => KEY.test(key),
+  keyLooksRight: vertexKeyLooksRight,
   async streamText(request, onDelta): Promise<AdapterResult> {
     if (!vertexModelLooksRight(request.model)) return { ok: false, failure: 'http', status: 400 };
     const json = request.responseFormat === 'json';
@@ -53,11 +62,13 @@ export const vertexAiAdapter: TextAdapter = {
       contents,
       generationConfig: { maxOutputTokens: request.maxTokens, ...(json ? { responseMimeType: 'application/json' } : {}), ...(request.temperature === undefined ? {} : { temperature: request.temperature }) },
     };
+    const to = await target(request.apiKey);
+    if (!to.ok) return to;
     let res: Response;
     try {
-      res = await fetch(`${HOST}/${request.model}:streamGenerateContent?alt=sse`, {
+      res = await fetch(`${to.base}/${request.model}:streamGenerateContent?alt=sse`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': request.apiKey },
+        headers: to.headers,
         body: JSON.stringify(body),
         redirect: 'error',
         signal: AbortSignal.timeout(callTimeoutMs(request, CALL_TIMEOUT_MS)),
@@ -106,11 +117,13 @@ export const vertexAiAdapter: TextAdapter = {
     return { ok: true, text, tokensIn, tokensOut, finish: why };
   },
   async testConnection(apiKey): Promise<ConnectionTest> {
+    const to = await target(apiKey);
+    if (!to.ok) return to;
     let res: Response;
     try {
-      res = await fetch(`${HOST}/${TEST_MODEL}:countTokens`, {
+      res = await fetch(`${to.base}/${TEST_MODEL}:countTokens`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+        headers: to.headers,
         body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Hello' }] }] }),
         redirect: 'error',
         signal: AbortSignal.timeout(CALL_TIMEOUT_MS),

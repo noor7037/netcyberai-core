@@ -17,6 +17,7 @@ import { AI_SMOKE_JOB, CONTENT_PREPARE_JOB, aiSmokeHandler, contentPrepareHandle
 import { AI_HEALTH_PROBE_JOB, aiHealthProbeHandler } from '@/lib/ai/gateway/probe';
 import { AI_UPKEEP_JOB, aiUpkeepHandler } from '@/lib/ai/gateway/upkeep';
 import { CHAT_RETENTION_JOB, chatRetentionHandler } from '@/lib/family/chat-retention';
+import { LEARNING_MEMORY_JOB, learningMemoryHandler } from '@/lib/family/learning-memory';
 import { AI_OPS_DAILY_JOB, TUTOR_PARENT_REPORT_JOB, TUTOR_QUIZ_JOB } from '@/lib/ai/agents/jobs';
 import { aiOpsDailyHandler } from '@/lib/ai/ops-daily';
 import { FUTURE_EXPIRE_JOB, futureExpireHandler } from '@/lib/future/expire';
@@ -118,6 +119,9 @@ export function productionHandlers(): Record<string, JobHandler> {
       storageWorks: async () => (await storageHealth()) === 'ok',
       note: (c) => log(c.deferred ? 'warn' : 'info', 'family.chat_retention', { turns: c.turns, turnsWithFiles: c.filesTurns, filesDeferred: c.deferred }),
     }),
+    // C655: once a chat has been quiet, the tutor's learning memory of that child and subject is rewritten, in the
+    // family's own session. The log line holds the outcome, nothing of the child's.
+    [LEARNING_MEMORY_JOB]: learningMemoryHandler({ platform, note: (outcome) => log('info', 'family.memory', { outcome }) }),
     [CONTENT_PREPARE_JOB]: contentPrepareHandler({ platform, queue: jobQueue }),
     // W16-A1: the Tutor's slow work (src/lib/ai/agents/jobs.ts); the parent report is a long job (./runner.ts).
     // W16-B3: the weekly parent report, one job an account, in the family's own session (src/lib/family/parent-report.ts).
