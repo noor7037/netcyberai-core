@@ -25,6 +25,7 @@ import { voiceDay } from '@/lib/family/voice';
 import { VOICE_KEYS } from '@/lib/family/voice-words';
 import { familyWords } from '@/lib/family/words';
 import { indiaDate } from '@/lib/time/india';
+import { chapterData, readerAssets } from '@/lib/family/reader-assets';
 import { t } from '@/lib/i18n';
 
 // A chapter of the child's book in the NetCyberAI chapter reader (founder, 9 Nov 2026): topic by topic, with its
@@ -70,8 +71,16 @@ export default async function BookChapterPage({ params, searchParams }: { params
   const drawing = switchOn(switches, DRAW_MODULE) ? templateForChapter([found.chapter.key, found.chapter.catalogKey], child.classLevel) : null;
   const drawOpen = drawing && drawing.parentGate ? await familyPageRead(page, (db) => drawAllowed(db, page.session.accountId, child.childId)) : true;
   const src = `${readerSrc(found.book, found.chapter, lang).replace('#', `&host=family&child=${encodeURIComponent(child.childId)}${settings.autoScroll ? '' : '&follow=0'}#`)}${part}`;
+  // C657: the reader's script, style and this chapter's data are asked for now, beside the reader's own page, instead of
+  // one after another once it has loaded; the reader then finds them in the phone's cache.
+  const assets = readerAssets();
   return (
     <div lang={lang}>
+      {assets && <link rel="preload" href={assets.js} as="script" />}
+      {assets && <link rel="preload" href={assets.css} as="style" />}
+      {chapterData(found.book, found.chapter).map((href) => (
+        <link key={href} rel="preload" href={href} as="fetch" crossOrigin="anonymous" />
+      ))}
       <BookChapter
         src={src}
         title={title}

@@ -2,6 +2,14 @@
 // Foundational classes use short, play-led topics and formative checks without pass gates or chapter exams.
 // Older classes retain their current reader flow. English or Hindi, read aloud, offline-friendly, progress on this device.
 (() => {
+  // C657: the lesson fonts load beside the reader, not in front of it (a stylesheet in the page's head held this script
+  // back until Google's servers answered); the text shows at once in the phone's font and changes when they arrive.
+  try {
+    const fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap';
+    document.head.appendChild(fonts);
+  } catch (e) {}
   const app = document.getElementById('app');
   const ROOT = 'content/';
   const STORE = 'nca.reader.v1.';
@@ -1046,7 +1054,8 @@
   const h = decodeURIComponent(location.hash.slice(1));
   if (h) {
     const [file, sub] = h.split('~');
-    loadIndex().then(() => openChapter(file + '.json', null)).then(() => {
+    // C657: the book's list and the chapter are asked for together; the chapter does not wait for the list.
+    Promise.all([loadIndex().catch(() => null), openChapter(file + '.json', null)]).then(() => {
       if (!S.ch) return;
       if (sub === 'test') openTest();
       else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0) { S.asked = `${S.ch.chapter_key}~${sub}`; openTopic(i); } }
