@@ -25,6 +25,7 @@ const SECTION: Readonly<Record<string, string>> = {
   'free-tools': 'Free tool',
   resources: 'Resources',
   compare: 'Compare',
+  hi: 'हिन्दी',
   security: 'Trust',
 };
 

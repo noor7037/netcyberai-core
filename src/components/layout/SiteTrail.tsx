@@ -16,11 +16,18 @@ import { siteTrail } from '@/lib/nav/breadcrumbs';
 // Family app) or a free tool's page, which draws its own. The site speaks English, as its header does.
 const LABELS = { nav: 'Where you are', back: 'Back', backTo: 'Back to {name}' };
 
+// The Hindi landing pages (C659), named in Hindi in the trail.
+const HINDI_PAGES: Readonly<Record<string, string>> = {
+  'school-management-software': 'स्कूल मैनेजमेंट सॉफ्टवेयर',
+  'school-fee-software': 'स्कूल फीस सॉफ्टवेयर',
+};
+
 // A page below a section, by its name in the site's own catalog.
 function nameOf(path: string): string | undefined {
   const [, section, slug] = path.split('/');
   if (section === 'products') return findProduct(slug)?.name;
   if (section === 'solutions') return findSolution(slug)?.name;
+  if (section === 'hi') return slug ? HINDI_PAGES[slug] : 'हिन्दी';
   if (section === 'features') return featurePages.find((f) => f.href === path)?.name ?? FEATURE_NAMES.find(([p]) => p === path)?.[1];
   return undefined;
 }
