@@ -168,9 +168,11 @@ export async function writeLearningMemory(deps: MemoryDeps, accountId: string, c
   const written = await family(claims, async (db) => {
     await sent.record(db as never);
     if (!summary) return false;
-    // Only over the note that was read: a parent's Delete (or another run) since then wins.
+    // Only over the note that was read: a parent's Delete (or another run) since then wins. And only while the newest
+    // turn it covers is still there: a chat cleared during the call leaves no note.
     const res = await db.query(
-      `insert into family.learning_memory (account_id, child_id, subject, summary, turns_seen) values ($1, $2, $3, $4, $5::timestamptz)
+      `insert into family.learning_memory (account_id, child_id, subject, summary, turns_seen) select $1::uuid, $2::uuid, $3::text, $4::text, $5::timestamptz
+        where exists (select 1 from family.tutor_messages m where m.account_id = $1::uuid and m.child_id = $2::uuid and m.created_at = $5::timestamptz)
        on conflict (child_id, subject) do update set summary = excluded.summary, turns_seen = excluded.turns_seen, updated_at = now()
         where family.learning_memory.turns_seen = $6::timestamptz
        returning 1`,

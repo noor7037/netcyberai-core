@@ -219,6 +219,15 @@ describe('what is written', () => {
     expect(await write()).toBe('nothing_new');
   });
 
+  it('a chat cleared while the first note is being written leaves no note', async () => {
+    const chat = await talk(30);
+    ai.duringCall = async () => {
+      await q(`delete from family.tutor_conversations where conversation_id = $1`, [chat]);
+    };
+    expect(await write()).toBe('superseded');
+    expect(await stored()).toBeUndefined();
+  });
+
   it('clearing a chat in the Learning Vault empties that subject’s note', async () => {
     const chat = await talk(30);
     await write();
