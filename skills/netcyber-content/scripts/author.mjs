@@ -49,9 +49,12 @@ const full = (v, k) => (SKIP.has(k) ? v : typeof v === 'string' ? say(v) : Array
 
 // chapter({ key, title, …, topics: [{ n, title, …, terms: ['Unit | मात्रक | gloss || gloss'], steps, check }], test, labs, keep, images })
 export function chapter(c) {
-  const [, cls, subject, book, chNo] = c.key.split('.'), cc = +cls.slice(1), no = +chNo.replace(/\D/g, '');
-  const labId = (slug) => `c${cc}-${subject}-${book}-${chNo}-${slug}`;
-  const old = JSON.parse(fs.readFileSync(path.join(ROOT, 'labs/defs', cls, subject, `${c.key}.json`), 'utf8'));
+  const [, cls, subject, book, chNo, ...part] = c.key.split('.'), cc = +cls.slice(1), no = +chNo.replace(/\D/g, '');
+  const labId = (slug) => `c${cc}-${subject}-${book}-${[chNo, ...part].join('-')}-${slug}`;
+  // a book with no starting labs yet (the extended subjects) begins from an empty list; its title and source come from the chapter
+  const from = path.join(ROOT, 'labs/defs', cls, subject, `${c.key}.json`);
+  if (!fs.existsSync(from) && !c.source) throw new Error(`${c.key}: no labs file yet, so give source: the source_url of its row in chapters.csv`);
+  const old = fs.existsSync(from) ? JSON.parse(fs.readFileSync(from, 'utf8')) : { title: say(c.title).en, source: c.source, labs: [], images: [] };
   const kept = old.labs.filter((l) => (c.keep || {})[l.id.replace(labId(''), '')]).map((l) => ({ ...l, topic: c.keep[l.id.replace(labId(''), '')] }));
   const labs = [...c.labs.map(({ slug, ...l }) => ({ id: labId(slug), ...full(l) })), ...kept];
   for (const l of labs) for (const s of l.steps) if (s.kind === 'predict') s.options = s.options.map((o) => (o.opt ? { id: o.id, ...o.opt } : o));
