@@ -53,9 +53,10 @@ export const SUBJECT_THEME: Record<Subject, SubjectTheme> = {
   political_science: T('blush', { path: 'M12 3v4M8 7h8l2 4H6zM7 11v8M12 11v8M17 11v8M4 20h16' }),
   computer_science: T('mint', { path: 'M4 5h16v11H4zM9 20h6M12 16v4M9 9l-2 2 2 2M15 9l2 2-2 2' }),
   informatics_practices: T('mint', { path: 'M4 6h16M4 12h16M4 18h10M18 16l2 2-2 2' }),
-  information_technology: T('sky', { path: 'M4 5h16v11H4zM9 20h6M12 16v4M8 9h8M8 12h5' }),
-  artificial_intelligence: T('lilac', { path: 'M9 4h6v4H9zM6 8h12v10H6zM9 12h.01M15 12h.01M10 15h4M3 12h3M18 12h3' }),
-  computer_applications: T('butter', { path: 'M4 5h16v11H4zM9 20h6M12 16v4M10 8l-2 2.5 2 2.5M14 8l2 2.5-2 2.5' }),
+  // The three Class 10 computer subjects reuse the computer glyphs, so they add almost nothing to the family budget.
+  information_technology: T('sky', { path: 'M4 5h16v11H4zM9 20h6M12 16v4M9 9l-2 2 2 2M15 9l2 2-2 2' }),
+  artificial_intelligence: T('lilac', { text: 'AI' }),
+  computer_applications: T('butter', { path: 'M4 6h16M4 12h16M4 18h10M18 16l2 2-2 2' }),
   psychology: T('sky', { path: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' }),
   sociology: T('lilac', { path: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M12 20a6 6 0 0 1 10 0' }),
 };
