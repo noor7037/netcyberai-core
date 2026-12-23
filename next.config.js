@@ -47,6 +47,8 @@ const nextConfig = {
     // exceljs (the master sheet's template and upload, C568) is loaded on the server only, when a sheet is handled.
     serverComponentsExternalPackages: ['tesseract.js', 'tesseract.js-core', 'pdfkit', 'exceljs'],
     outputFileTracingIncludes: {
+      // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines.
+      '/api/family/voice/speak': ['./reader/content/**', './reader/reader.js'],
       '/api/**/*': [
         './node_modules/tesseract.js/src/worker-script/**',
         './node_modules/tesseract.js/src/worker/**',
@@ -62,6 +64,9 @@ const nextConfig = {
       // pages, scripts, chapter data and images. W23-C: lab data for every class 1-12 (about 48 MB in all; Class 10 is
       // about 6 MB of it), not only the classes that have a book: the tutor can show a lab of the child's class
       // anywhere, and the lab page loads its definition from here (/family/learn/labs/defs/...).
+      // C657: the book and Study pages name the reader's script and style by their own bytes (reader-assets.ts).
+      '/family/study': ['./reader/reader.js', './reader/reader.css'],
+      '/family/study/book/*': ['./reader/reader.js', './reader/reader.css'],
       '/family/learn/**/*': [
         './reader/index.html',
         './reader/reader.js',

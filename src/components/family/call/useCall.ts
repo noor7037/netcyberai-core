@@ -56,6 +56,8 @@ type Turn = {
   playing: boolean;
   streamDone: boolean;
   mode: VoiceMode;
+  // C654: the server voice failed in this turn: the phone's voice for the rest of it only.
+  fell?: boolean;
   heardAt: number;
   textMs: number | null;
   audioMs: number | null;
@@ -172,6 +174,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null, where 
         t.playing = false;
         if (r.cancelled) return;
         t.mode = r.mode;
+        if (r.temporary) t.fell = true;
         setVoice(r.mode);
         // The marks go as soon as the first sound has played: the rest of the turn adds nothing to them.
         if (t.audioMs !== null) postMarks(r.mode);
@@ -211,6 +214,10 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null, where 
         t.textMs = null;
         t.audioMs = null;
         t.started = 0;
+        if (t.fell) {
+          t.fell = false;
+          t.mode = 'server';
+        }
         t.asked = text;
         setLines([]);
         setBlocks([]);

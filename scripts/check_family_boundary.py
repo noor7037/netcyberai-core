@@ -84,6 +84,8 @@ FAMILY_DOORS = {
         "src/app/api/family/chapter-request/route.ts",
         "src/app/api/family/account/route.ts",
         "src/app/api/family/children/[childId]/route.ts",
+        # The server voice's audio for published lesson text (C654): the private family-voice-cache bucket.
+        "src/lib/family/voice-cache.ts",
     },
     # Voice input applies the 12-digit rule to the words it hears before they are shown (M2-7, C281).
     "@/lib/privacy/aadhaar": {"src/lib/family/voice.ts"},

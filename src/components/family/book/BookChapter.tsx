@@ -9,11 +9,12 @@ import { TutorFace } from '../avatar/TutorFace';
 import { TutorWindowLazy } from '../tutor/TutorWindowLazy';
 import type { TutorWhere } from '../tutor/TutorWindow';
 import { NO_VOICE_EVENT } from '../english/speech';
-import { speakLine, stopLine } from '../voice/lineVoice';
+import { haltLine, prefetchLine, speakLine, stopLine } from '../voice/lineVoice';
 import { WordMenu, type Tap } from '../words/WordMenu';
 import { readWordSettings } from '../words/settings';
 import { familyApi } from '../client';
-import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, cleanWrong, wordAt, type FromReader } from './messages';
+import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, cleanWrong, type FromReader } from './messages';
+import { sayBookLines, type BookLines, type BookReading } from './reading';
 
 // The book chapter page (W22-S2): the chapter reader framed under a slim bar that always shows the tutor's face, and the
 // Family voice for the reader. The reader (reader/reader.js) is plain files in a frame; it posts the sentences of what
@@ -30,6 +31,8 @@ type Props = {
   subject: Subject;
   back: { href: string; label: string };
   w: Words;
+  // C654: the server voice is set up for this family (read on the server); the phone's own voice otherwise.
+  serverVoice?: boolean;
   // The tutor's gates, decided on the server (the same as the chapter page's); null: no tutor here.
   tutor: { voice: { secondsLeft: number } | null; files: boolean; homework: boolean; call?: boolean } | null;
   // The child's first name: "Teach me" greets the child by it (founder, 12 Nov 2026). Sent to our own reader only.
@@ -38,12 +41,14 @@ type Props = {
   draw?: ReactNode;
 };
 
-const SRC = { kind: 'chapter' as const, chapterKey: '', blockId: '', sentence: 0 };
-
-export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, childName, draw }: Props) {
+export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, childName, draw, serverVoice = false }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const run = useRef(0);
   const last = useRef(0);
+  // C654: the reading's voice (reading.ts), and the topic on screen, which names the published text the server reads.
+  const reading = useRef<BookReading>({ visit: serverVoice ? 'server' : 'phone', fell: false, on: false });
+  const [fell, setFell] = useState(false);
+  const topic = useRef('');
   const [open, setOpen] = useState(false);
   const [where, setWhere] = useState<{ chapter: string; topic: string; topicId: string; lab: string } | null>(null);
   // W23-A: the reader's reading state (for the bar's Play and Pause and percent) and the tap menu for a word tapped in it.
@@ -60,34 +65,38 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
   }, []);
   const stop = useCallback(() => {
     run.current++;
+    reading.current.on = false;
     stopLine();
     setAvatarMood('idle');
   }, []);
 
   const play = useCallback(
-    async (id: number, sentences: string[], offset: number, lang: 'en' | 'hi') => {
+    async (say: BookLines) => {
       const mine = ++run.current;
-      last.current = id;
-      for (let k = 0; k < sentences.length; k++) {
-        if (run.current !== mine) return;
-        const text = sentences[k];
-        to({ type: 'now', id, i: offset + k, word: null });
-        const spoken = await speakLine('phone', SRC, {
-          text,
-          lang,
-          rate: 0.95,
-          onWord: (c) => {
-            if (run.current === mine) to({ type: 'now', id, i: offset + k, word: wordAt(text, c) });
-          },
-        });
-        if (run.current !== mine || spoken.cancelled) return;
-      }
-      if (run.current === mine) {
-        to({ type: 'end', id });
+      last.current = say.id;
+      // A new step: the voice of the one before stops, what was asked for ahead stays.
+      haltLine();
+      const how = await sayBookLines(say, {
+        chapterKey,
+        topicId: () => topic.current,
+        reading: reading.current,
+        alive: () => run.current === mine,
+        speakLine,
+        prefetchLine,
+        now: (i, word) => to({ type: 'now', id: say.id, i, word }),
+        fell: setFell,
+        // The browser wants a tap before sound: the reader stops where it is and its button starts it.
+        blocked: () => {
+          stop();
+          to({ type: 'stopped', id: say.id });
+        },
+      });
+      if (how === 'done' && run.current === mine) {
+        to({ type: 'end', id: say.id });
         setAvatarMood('idle');
       }
     },
-    [to]
+    [to, stop, chapterKey]
   );
 
   useEffect(() => {
@@ -96,7 +105,10 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       const m = e.data as FromReader | null;
       if (!m || m.source !== 'nca-reader') return;
       if (m.type === 'ready') to({ type: 'hello', tutor: !!tutor, name: childName ?? '', report: true });
-      else if (m.type === 'where') setWhere({ chapter: String(m.chapter ?? '').slice(0, 100), topic: String(m.topic ?? '').slice(0, 100), topicId: String(m.topicId ?? '').slice(0, 40), lab: '' });
+      else if (m.type === 'where') {
+        topic.current = /^t\d{2}$/.test(String(m.topicId ?? '')) ? String(m.topicId) : '';
+        setWhere({ chapter: String(m.chapter ?? '').slice(0, 100), topic: String(m.topic ?? '').slice(0, 100), topicId: String(m.topicId ?? '').slice(0, 40), lab: '' });
+      }
       else if (m.type === 'stop') stop();
       else if (m.type === 'chrome') setChromeHidden(m.hidden === true);
       else if (m.type === 'state') setReader(cleanState(m));
@@ -123,7 +135,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       }
       else if (m.type === 'speak') {
         const say = cleanSpeak(m);
-        if (say) void play(say.id, say.sentences, say.offset, say.lang);
+        if (say) void play(say);
       } else if (m.type === 'ask' && tutor) {
         stop();
         const q = String(m.question ?? '').trim();
@@ -139,6 +151,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
     // A phone with nothing to read aloud: the reader stops and says so instead of racing through the topic.
     const onNoVoice = () => {
       run.current++;
+      reading.current.on = false;
       setAvatarMood('idle');
       to({ type: 'novoice', id: last.current });
     };
@@ -227,6 +240,11 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
               </svg>
             </button>
           </>
+        )}
+        {fell && (
+          <span data-voice-in-use="phone" className="min-w-0 text-xs text-slate/80">
+            {w['fam.voiceOut.phone']}
+          </span>
         )}
         {draw}
         {tutor ? (
