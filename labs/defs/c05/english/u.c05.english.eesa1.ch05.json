@@ -25,14 +25,18 @@
   {
    "n": "5.3",
    "title": "Tongue twisters and sound pairs (bet-bat, set-sat)",
-   "labs": [],
-   "why_no_lab": "Tongue twisters and sound pairs are trained by speaking and listening aloud with a teacher, where a screen cannot judge the sound."
+   "labs": [
+    "c05-english-eesa1-ch05-sound-pairs"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.4",
    "title": "Creating a Frog's World (draw, decorate with words, colour)",
-   "labs": [],
-   "why_no_lab": "This is a drawing activity on paper in the child's own colours."
+   "labs": [
+    "c05-english-eesa1-ch05-frog-world"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.5",
@@ -780,6 +784,492 @@
      "say": {
       "en": "Write your own reply to Hopper in your notebook. Tell him two things you like and ask him one question.",
       "hi": "अपनी कॉपी में हॉपर को अपना जवाब लिखो। उसे दो पसंदीदा बातें बताओ और एक सवाल पूछो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch05-sound-pairs",
+   "topic": "5.3",
+   "template": "sort",
+   "title": {
+    "en": "bet or bat?",
+    "hi": "bet या bat?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "e",
+      "label": {
+       "en": "e sound, as in bet",
+       "hi": "e की आवाज़, जैसे bet"
+      }
+     },
+     {
+      "id": "a",
+      "label": {
+       "en": "a sound, as in bat",
+       "hi": "a की आवाज़, जैसे bat"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bet",
+      "text": {
+       "en": "bet",
+       "hi": "bet"
+      },
+      "bin": "e",
+      "why": {
+       "en": "b-e-t: the middle letter is e.",
+       "hi": "b-e-t: बीच का अक्षर e है।"
+      }
+     },
+     {
+      "id": "set",
+      "text": {
+       "en": "set",
+       "hi": "set"
+      },
+      "bin": "e",
+      "why": {
+       "en": "s-e-t: the e sound, like bet.",
+       "hi": "s-e-t: e की आवाज़, bet जैसी।"
+      }
+     },
+     {
+      "id": "pen",
+      "text": {
+       "en": "pen",
+       "hi": "pen"
+      },
+      "bin": "e",
+      "why": {
+       "en": "p-e-n: a pen has the e sound.",
+       "hi": "p-e-n: pen में e की आवाज़ है।"
+      }
+     },
+     {
+      "id": "bed",
+      "text": {
+       "en": "bed",
+       "hi": "bed"
+      },
+      "bin": "e",
+      "why": {
+       "en": "b-e-d: you sleep on a bed; e sound.",
+       "hi": "b-e-d: bed पर सोते हैं; e की आवाज़।"
+      }
+     },
+     {
+      "id": "bat",
+      "text": {
+       "en": "bat",
+       "hi": "bat"
+      },
+      "bin": "a",
+      "why": {
+       "en": "b-a-t: the mouth opens wider for a.",
+       "hi": "b-a-t: a के लिए मुँह ज़्यादा खुलता है।"
+      }
+     },
+     {
+      "id": "sat",
+      "text": {
+       "en": "sat",
+       "hi": "sat"
+      },
+      "bin": "a",
+      "why": {
+       "en": "s-a-t: the a sound, like bat.",
+       "hi": "s-a-t: a की आवाज़, bat जैसी।"
+      }
+     },
+     {
+      "id": "pan",
+      "text": {
+       "en": "pan",
+       "hi": "pan"
+      },
+      "bin": "a",
+      "why": {
+       "en": "p-a-n: a cooking pan has the a sound.",
+       "hi": "p-a-n: खाना बनाने वाले pan में a की आवाज़ है।"
+      }
+     },
+     {
+      "id": "bad",
+      "text": {
+       "en": "bad",
+       "hi": "bad"
+      },
+      "bin": "a",
+      "why": {
+       "en": "b-a-d: the a sound, the pair of bed.",
+       "hi": "b-a-d: a की आवाज़, bed का जोड़ीदार।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:bet",
+     "expect": "correct:bet",
+     "say": {
+      "en": "Say 'bet' aloud. Put it with the e sound.",
+      "hi": "'bet' बोलकर देखो। उसे e की आवाज़ वाले ग्रुप में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'pen' and 'pan' differ in one letter. Does 'pan' go with bet or with bat?",
+      "hi": "'pen' और 'pan' में एक अक्षर का फ़र्क़ है। 'pan' किसके साथ जाएगा, bet या bat?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "With bat",
+       "hi": "bat के साथ"
+      },
+      {
+       "id": "e",
+       "en": "With bet",
+       "hi": "bet के साथ"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:pan",
+     "expect": "correct:pan",
+     "say": {
+      "en": "Now place 'pan'. Say pen, then pan, and feel your mouth open wider.",
+      "hi": "अब 'pan' रखो। pen बोलो, फिर pan, और महसूस करो कि मुँह ज़्यादा खुलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी छाँटो, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Bet and bat are a sound pair: they differ in one sound only, e or a. For e the mouth opens a little; for a it opens wide. Changing that one sound changes the whole meaning: a bed is not bad.",
+      "hi": "bet और bat एक sound pair हैं: उनमें सिर्फ़ एक आवाज़ का फ़र्क़ है, e या a। e के लिए मुँह थोड़ा खुलता है; a के लिए पूरा। वह एक आवाज़ बदलने से पूरा मतलब बदल जाता है: bed और bad अलग हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word has the same middle sound as bat?",
+        "hi": "किस शब्द के बीच की आवाज़ bat जैसी है?"
+       },
+       "options": [
+        {
+         "en": "man",
+         "hi": "man (आदमी)"
+        },
+        {
+         "en": "men",
+         "hi": "men (आदमी, कई)"
+        },
+        {
+         "en": "bit",
+         "hi": "bit (थोड़ा-सा)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Men has the e sound, like bet.",
+         "hi": "men में e की आवाज़ है, bet जैसी।"
+        },
+        {
+         "en": "Bit has an i sound, not a.",
+         "hi": "bit में i की आवाज़ है, a की नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Man has a in the middle, just like bat.",
+        "hi": "man के बीच में a है, bat की तरह।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make two more pairs like bed and bad, such as ten and tan. Say each pair aloud to someone at home.",
+      "hi": "bed और bad जैसी दो और जोड़ियाँ बनाओ, जैसे ten और tan। घर में किसी को हर जोड़ी बोलकर सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch05-frog-world",
+   "topic": "5.4",
+   "template": "sort",
+   "title": {
+    "en": "Words for a frog's world",
+    "hi": "मेंढक की दुनिया के शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "place",
+      "label": {
+       "en": "Places",
+       "hi": "जगहें"
+      }
+     },
+     {
+      "id": "action",
+      "label": {
+       "en": "Actions",
+       "hi": "काम"
+      }
+     },
+     {
+      "id": "describe",
+      "label": {
+       "en": "Describing words",
+       "hi": "बताने वाले शब्द"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "pond",
+      "text": {
+       "en": "pond",
+       "hi": "pond"
+      },
+      "bin": "place",
+      "why": {
+       "en": "A pond is a place where a frog lives.",
+       "hi": "pond वह जगह है जहाँ मेंढक रहता है।"
+      }
+     },
+     {
+      "id": "lily",
+      "text": {
+       "en": "lily leaf",
+       "hi": "lily leaf"
+      },
+      "bin": "place",
+      "why": {
+       "en": "A frog can sit on a lily leaf on the water.",
+       "hi": "मेंढक पानी पर lily leaf पर बैठ सकता है।"
+      }
+     },
+     {
+      "id": "puddle",
+      "text": {
+       "en": "puddle",
+       "hi": "puddle"
+      },
+      "bin": "place",
+      "why": {
+       "en": "A puddle is a small pool of rainwater.",
+       "hi": "puddle बारिश के पानी का छोटा गड्ढा है।"
+      }
+     },
+     {
+      "id": "hop",
+      "text": {
+       "en": "hop",
+       "hi": "hop"
+      },
+      "bin": "action",
+      "why": {
+       "en": "Hop is something a frog does: it jumps.",
+       "hi": "hop मेंढक का काम है: वह कूदता है।"
+      }
+     },
+     {
+      "id": "croak",
+      "text": {
+       "en": "croak",
+       "hi": "croak"
+      },
+      "bin": "action",
+      "why": {
+       "en": "Croak is the sound a frog makes.",
+       "hi": "croak वह आवाज़ है जो मेंढक निकालता है।"
+      }
+     },
+     {
+      "id": "swim",
+      "text": {
+       "en": "swim",
+       "hi": "swim"
+      },
+      "bin": "action",
+      "why": {
+       "en": "A frog swims in the pond.",
+       "hi": "मेंढक pond में तैरता है।"
+      }
+     },
+     {
+      "id": "green",
+      "text": {
+       "en": "green",
+       "hi": "green"
+      },
+      "bin": "describe",
+      "why": {
+       "en": "Green tells how the frog looks.",
+       "hi": "green बताता है कि मेंढक कैसा दिखता है।"
+      }
+     },
+     {
+      "id": "webbed",
+      "text": {
+       "en": "webbed",
+       "hi": "webbed"
+      },
+      "bin": "describe",
+      "why": {
+       "en": "Webbed tells what its feet are like.",
+       "hi": "webbed बताता है कि उसके पैर कैसे हैं।"
+      }
+     },
+     {
+      "id": "damp",
+      "text": {
+       "en": "damp",
+       "hi": "damp"
+      },
+      "bin": "describe",
+      "why": {
+       "en": "Damp tells that its home is a little wet.",
+       "hi": "damp बताता है कि उसका घर थोड़ा गीला है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:pond",
+     "expect": "correct:pond",
+     "say": {
+      "en": "Put 'pond' in the right group.",
+      "hi": "'pond' को सही ग्रुप में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is 'croak' a place, an action or a describing word?",
+      "hi": "'croak' जगह है, काम है या describing word?"
+     },
+     "options": [
+      {
+       "id": "action",
+       "en": "An action",
+       "hi": "काम"
+      },
+      {
+       "id": "place",
+       "en": "A place",
+       "hi": "जगह"
+      },
+      {
+       "id": "describe",
+       "en": "A describing word",
+       "hi": "बताने वाला शब्द"
+      }
+     ],
+     "answer": "action"
+    },
+    {
+     "kind": "do",
+     "target": "card:croak",
+     "expect": "correct:croak",
+     "say": {
+      "en": "Now place 'croak'.",
+      "hi": "अब 'croak' रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी छाँटो, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A picture of a frog's world needs three kinds of words: places to draw, actions to show and describing words for colour and feel. Write a few of these words around your drawing to decorate it.",
+      "hi": "मेंढक की दुनिया की तस्वीर के लिए तीन तरह के शब्द चाहिए: बनाने के लिए जगहें, दिखाने के लिए काम, और रंग और एहसास के लिए describing words। अपनी drawing के चारों तरफ़ इनमें से कुछ शब्द लिखकर उसे सजाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word describes the frog?",
+        "hi": "कौन-सा शब्द मेंढक का वर्णन करता है?"
+       },
+       "options": [
+        {
+         "en": "green",
+         "hi": "green (हरा)"
+        },
+        {
+         "en": "hop",
+         "hi": "hop (कूदना)"
+        },
+        {
+         "en": "pond",
+         "hi": "pond (तालाब)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Hop is an action, something the frog does.",
+         "hi": "hop काम है, जो मेंढक करता है।"
+        },
+        {
+         "en": "Pond is a place, where the frog lives.",
+         "hi": "pond जगह है, जहाँ मेंढक रहता है।"
+        }
+       ],
+       "why": {
+        "en": "Green tells how the frog looks, so it is a describing word.",
+        "hi": "green बताता है कि मेंढक कैसा दिखता है, इसलिए यह describing word है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Draw your own frog's world on paper. Write one place, one action and one describing word on it.",
+      "hi": "काग़ज़ पर अपनी मेंढक की दुनिया बनाओ। उस पर एक जगह, एक काम और एक describing word लिखो।"
      }
     }
    ]
