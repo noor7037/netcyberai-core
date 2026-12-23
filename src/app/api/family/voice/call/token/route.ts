@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
           about: scope?.about ?? null,
           chapter: scope && where ? (await chapterText(where.key, call.language).catch(() => '')) || scope.text : '',
           brain,
-          memory: await memoryFor(call.child.childId, subjectName),
+          memory: await memoryFor(db, call.child.childId, subjectName),
           childFirstNames: ctx.childFirstNames,
           parentEmail: ctx.parentEmail,
         });
