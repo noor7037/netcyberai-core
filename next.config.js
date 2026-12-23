@@ -47,6 +47,8 @@ const nextConfig = {
     // exceljs (the master sheet's template and upload, C568) is loaded on the server only, when a sheet is handled.
     serverComponentsExternalPackages: ['tesseract.js', 'tesseract.js-core', 'pdfkit', 'exceljs'],
     outputFileTracingIncludes: {
+      // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines.
+      '/api/family/voice/speak': ['./reader/content/**', './reader/reader.js'],
       '/api/**/*': [
         './node_modules/tesseract.js/src/worker-script/**',
         './node_modules/tesseract.js/src/worker/**',

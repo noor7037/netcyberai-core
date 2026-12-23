@@ -40,6 +40,8 @@ export function useGuide({ lesson, lang, personal, voice, onSegment }: { lesson:
       halt();
       const mine = run.current;
       const alive = () => run.current === mine;
+      // C654: this reading's voice; a failed line turns only this reading to the phone's voice.
+      let reading = mode.current;
       for (let index = Math.max(0, from); index < segments.length; index++) {
         if (!alive()) return;
         const segment = segments[index];
@@ -49,14 +51,17 @@ export function useGuide({ lesson, lang, personal, voice, onSegment }: { lesson:
           if (!alive()) return;
           setState((s) => ({ ...s, caption: line.text }));
           const started = Date.now();
-          const spoken = await speakLine(line.phoneOnly ? 'phone' : mode.current, { kind: 'techlab', lessonId: lesson.id, blockId: line.blockId, sentence: line.sentence, lang }, { text: line.text, lang: voiceLang(lang), rate: rateOf(1) });
+          const spoken = await speakLine(line.phoneOnly ? 'phone' : reading, { kind: 'techlab', lessonId: lesson.id, blockId: line.blockId, sentence: line.sentence, lang }, { text: line.text, lang: voiceLang(lang), rate: rateOf(1) });
           if (!alive() || spoken.cancelled) return;
           if (spoken.blocked) {
             // The browser wants a tap before sound: wait for Resume, on this same sentence's segment.
             setState((s) => ({ ...s, paused: true }));
             return;
           }
-          if (!line.phoneOnly) mode.current = spoken.mode;
+          if (!line.phoneOnly) {
+            reading = spoken.mode;
+            if (!spoken.temporary) mode.current = spoken.mode;
+          }
           const left = readingMs(line.text) - (Date.now() - started);
           if (left > 0) {
             await new Promise((resolve) => window.setTimeout(resolve, left));

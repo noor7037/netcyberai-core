@@ -34,7 +34,7 @@ export async function probeFileStorage(): Promise<void> {
 
 // One private bucket's store. S2 (C375): the Family app's tutor files live in their own private bucket, `family-tutor`
 // (supabase/migrations/20261027210308_s2_tutor.sql), reached only through src/lib/family/tutor-files.ts.
-function bucketStorage(BUCKET: 'documents' | 'family-tutor'): DirectUploadStorage {
+function bucketStorage(BUCKET: 'documents' | 'family-tutor' | 'family-voice-cache'): DirectUploadStorage {
   return {
     async put(key, bytes, contentType) {
       const { error } = await client().storage.from(BUCKET).upload(key, Buffer.from(bytes), { contentType, upsert: false });
@@ -92,3 +92,5 @@ function bucketStorage(BUCKET: 'documents' | 'family-tutor'): DirectUploadStorag
 
 export const supabaseFileStorage: DirectUploadStorage = bucketStorage('documents');
 export const familyTutorFileStorage: DirectUploadStorage = bucketStorage('family-tutor');
+// C654: the server voice's audio for published lesson text, reached only through src/lib/family/voice-cache.ts.
+export const familyVoiceCacheStorage: DirectUploadStorage = bucketStorage('family-voice-cache');
