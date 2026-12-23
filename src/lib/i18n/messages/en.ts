@@ -8711,6 +8711,7 @@ export const en = {
   'control.ai.key.none': 'No key saved.',
   'control.ai.key.new': 'New key',
   'control.ai.key.help': 'Paste the key from the service’s own page. It is locked as soon as it is saved and is never shown again.',
+  'control.ai.key.vertexHelp': 'Paste the whole JSON key file of a Google service account that has the role Vertex AI User (an API key also works). It is locked as soon as it is saved and is never shown again.',
   'control.ai.key.save': 'Save key',
   'control.ai.profile.title': 'Features',
   'control.ai.profile.how': 'Each feature tries its Primary service first, then Backup 1, then Backup 2, when the one before fails. A feature that carries children’s words takes only services cleared for children.',

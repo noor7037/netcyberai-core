@@ -368,6 +368,14 @@ async function loadIndex(files: Files, book: Book): Promise<SearchIndex | null> 
   return got;
 }
 
+// The whole published text of one chapter, for the live call's opening brief (C656): every topic, in the child's
+// language, in order. Empty when the book or the chapter cannot be read.
+export async function chapterText(chapterKey: string, lang: 'en' | 'hi', files: Files = diskFiles, books: readonly Book[] = BOOKS): Promise<string> {
+  const book = books.find((b) => b.chapters.some((c) => c.key === chapterKey));
+  const index = book ? await loadIndex(files, book) : null;
+  return (index?.topics ?? []).filter((t) => t.chapter_key === chapterKey).map((t) => `${t.title[lang] || t.title.en}\n${t.text[lang] || t.text.en}`).join('\n\n');
+}
+
 // The passages of the child's own books for a typed question: [] when none is good enough or a file cannot be read.
 export async function bookPassages(a: BookSearchAsk & { subjects: readonly string[] }, files: Files = diskFiles, books: readonly Book[] = BOOKS): Promise<Passage[]> {
   const mine = childBooks({ classLevel: a.classLevel, board: a.board, subject: a.subject, subjects: a.subjects, schoolBooks: a.schoolBooks }, books);

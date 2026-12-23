@@ -623,6 +623,9 @@ ALLOWED_PERMISSIVE = (
         ("family.study_priorities", "study_priorities_own"),
         # C644 follow-up: the answer a child was shown for a tapped topic, for that child only (restrictive twins below).
         ("family.child_topic_answers", "child_topic_answers_own"),
+        # C656: the live call's one-time relay tickets. family_app may only insert a ticket for its own account; no role
+        # reads the table through row security (the relay takes a row as the database owner).
+        ("control.live_relay_tickets", "live_relay_tickets_own_insert"),
         # C655: what the tutor remembers of a child in a subject; own account only (restrictive twins below).
         ("family.learning_memory", "learning_memory_own"),
         # E1 (C382): a child's live English practice sessions and turns; own account only (restrictive twins below).
