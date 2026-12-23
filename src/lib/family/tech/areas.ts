@@ -1,4 +1,4 @@
-// The eight areas a parent or a child sees (C660). Each is a set of the course's fifteen topic strands, so the parent's
+// The eight areas a parent or a child sees (C661). Each is a set of the course's fifteen topic strands, so the parent's
 // choice still lives in family.tech_settings.strands_off and nothing in the database changes.
 
 import { STRAND_IDS } from './strands';
@@ -29,7 +29,7 @@ export function areaById(id: unknown): Area | null {
   return AREAS.find((area) => area.id === id) ?? null;
 }
 
-// The areas still on: an area counts while any of its strands is on (a choice saved strand by strand before C660).
+// The areas still on: an area counts while any of its strands is on (a choice saved strand by strand before C661).
 export function areasOn(strandsOff: readonly string[]): AreaId[] {
   return AREAS.filter((area) => area.strands.some((strand) => !strandsOff.includes(strand))).map((area) => area.id);
 }

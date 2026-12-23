@@ -1,4 +1,4 @@
-// The Tech & AI Lab course as one child sees it (C660): one class of the syllabus, in teaching order, built on the
+// The Tech & AI Lab course as one child sees it (C661): one class of the syllabus, in teaching order, built on the
 // server from the catalogue the parent's choices leave visible. The phone receives only these cards, never the whole
 // catalogue of 304 lessons.
 

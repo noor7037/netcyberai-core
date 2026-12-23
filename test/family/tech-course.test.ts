@@ -1,4 +1,4 @@
-// C660: the class-by-class syllabus, the eight topics a parent chooses from, and which lesson comes next.
+// C661: the class-by-class syllabus, the eight topics a parent chooses from, and which lesson comes next.
 import { describe, expect, it } from 'vitest';
 import { AREAS, areasOn, strandsOffFor, toggleArea } from '@/lib/family/tech/areas';
 import { techlabToBlocks } from '@/lib/family/tech/blocks';
@@ -70,7 +70,7 @@ describe('the topics a parent chooses from', () => {
       expect(areasOn(off)).toEqual([area.id]);
     }
     expect(strandsOffFor([])).toEqual([]);
-    expect(areasOn(['web'])).toContain('internet'); // saved strand by strand before C660
+    expect(areasOn(['web'])).toContain('internet'); // saved strand by strand before C661
   });
 
   it('one topic alone gives a child of any class lessons of that topic only', () => {

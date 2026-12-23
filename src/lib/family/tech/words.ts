@@ -4,7 +4,7 @@
 import { fill, type TechLang } from './text';
 
 export const TECH_WORDS = {
-  // C660: the course by class, topic and starter pack.
+  // C661: the course by class, topic and starter pack.
   course: { hinglish: 'Tech & AI Lab', en: 'Tech & AI Lab', hi: 'टेक और AI लैब' },
   study: { hinglish: 'Study', en: 'Study', hi: 'पढ़ाई' },
   startLesson: { hinglish: 'Lesson shuru karo', en: 'Start the lesson', hi: 'पाठ शुरू करो' },

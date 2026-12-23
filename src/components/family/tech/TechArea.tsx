@@ -9,7 +9,7 @@ import { classWord, tw } from '@/lib/family/tech/words';
 import { AREA_TINT, AreaArt } from './AreaArt';
 import { LessonRows, Progress, TechHeader, useProgress } from './CourseParts';
 
-// One topic for one child (C660): what it is, this class's lessons in order, the labs to play, and, folded, what comes
+// One topic for one child (C661): what it is, this class's lessons in order, the labs to play, and, folded, what comes
 // after and the basics from earlier classes.
 export function TechArea({ view, own, progress, initialLang, childId, name }: { view: AreaView; own: number; progress: TechProgress; initialLang: TechLang; childId: string; name: string }) {
   const [lang, setLang] = useState<TechLang>(initialLang);

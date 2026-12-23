@@ -30,7 +30,7 @@ export type LessonPredict = { prompt: Localized; options: Localized[]; answer: n
 // Teach-back: the child explains it in their own words (aloud or typed; nothing is kept), then checks against what a
 // good explanation mentions.
 export type LessonTeachBack = { prompt: Localized; checklist: Localized[] };
-// The same idea in a village and in a city (C660), both shown to every child: nobody is asked where they live. Kept in
+// The same idea in a village and in a city (C661), both shown to every child: nobody is asked where they live. Kept in
 // content/tech/around/, not in the lesson files, and joined to the lesson when the course is read.
 export type LessonAround = { village: Localized; city: Localized };
 

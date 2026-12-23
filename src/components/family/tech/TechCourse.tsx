@@ -11,7 +11,7 @@ import { classWord, tw } from '@/lib/family/tech/words';
 import { AREA_TINT, AreaArt, StartArt } from './AreaArt';
 import { LessonRows, lessonHref, Progress, TechHeader, useProgress } from './CourseParts';
 
-// One child's course (C555, rebuilt C660). Top to bottom: this class's big question, one lesson to do now, the starter
+// One child's course (C555, rebuilt C661). Top to bottom: this class's big question, one lesson to do now, the starter
 // pack for a child new to computers, and the topics. The full class list, the badges and the other classes stay folded.
 // `own` is the child's class (or the one the parent chose); looking at another class never changes it.
 export function TechCourse({ view, own, progress, initialLang, childId, name, parentChose = false }: { view: CourseView; own: number; progress: TechProgress; initialLang: TechLang; childId: string; name: string; parentChose?: boolean }) {

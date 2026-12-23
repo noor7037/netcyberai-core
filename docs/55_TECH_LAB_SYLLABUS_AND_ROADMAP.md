@@ -1,6 +1,6 @@
 # Tech & AI Lab: the syllabus for Class 1 to 12, and what gets built next
 
-C660, 23 December 2026. Written for the founder, by the build lead. It says what the Tech & AI Lab now teaches in each
+C661, 23 December 2026. Written for the founder, by the build lead. It says what the Tech & AI Lab now teaches in each
 class, what changed on the screens, what is still missing, and the order to build it in. The syllabus itself is
 `content/tech/syllabus.json`; the rules it must keep are tests in `test/family/tech-course.test.ts`.
 

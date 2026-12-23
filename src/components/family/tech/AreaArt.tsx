@@ -1,7 +1,7 @@
 import { artColors as art, lessonColors as ink, lessonTints as tint } from '@/lib/design-tokens';
 import type { AreaId } from '@/lib/family/tech/areas';
 
-// C660: the Tech & AI Lab's own pictures, drawn in code from the lesson tokens: flat shapes, one light side and one
+// C661: the Tech & AI Lab's own pictures, drawn in code from the lesson tokens: flat shapes, one light side and one
 // dark side, a soft shadow under each, no gradients. Decorative only (aria-hidden): the words beside them are the
 // content.
 const line = { stroke: ink.ink, strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;

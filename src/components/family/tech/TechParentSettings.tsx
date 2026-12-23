@@ -11,7 +11,7 @@ import { AREA_TINT, AreaArt } from './AreaArt';
 
 const CLASSES = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-// What a parent chooses for one child's Tech & AI Lab (C557, rebuilt C660): everything in the right order, or one topic,
+// What a parent chooses for one child's Tech & AI Lab (C557, rebuilt C661): everything in the right order, or one topic,
 // or a few, and the class the course is shown for. Each tap is saved at once. A topic not chosen is hidden from the
 // child; nothing is deleted. `counts`: lessons per class and topic, so every card says what the child would get.
 export function TechParentSettings({ w, lang, childId, name, childClass, initial, counts, passed }: { w: Words; lang: 'en' | 'hi'; childId: string; name: string; childClass: number; initial: TechSettings; counts: Record<string, Partial<Record<AreaId, number>>>; passed: number }) {
@@ -22,7 +22,7 @@ export function TechParentSettings({ w, lang, childId, name, childClass, initial
   // Taps in quick succession are saved one after another, so the last one is what stays.
   const queue = useRef<Promise<void>>(Promise.resolve());
   const latest = useRef(0);
-  // A choice saved strand by strand before C660 can leave every topic on with a few lessons still hidden: that is not
+  // A choice saved strand by strand before C661 can leave every topic on with a few lessons still hidden: that is not
   // "everything" until the parent taps it.
   const [partial, setPartial] = useState(start.length >= AREAS.length && initial.strandsOff.length > 0);
   const everything = chosen.length === 0 && !partial;

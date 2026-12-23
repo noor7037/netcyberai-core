@@ -14,7 +14,7 @@ import { t } from '@/lib/i18n';
 export const dynamic = 'force-dynamic';
 
 // The parent's Tech & AI Lab choices for one child (C557), behind the parent PIN like the English course's page: the
-// topics the child learns (C660: everything, one, or a few) and the class the course is shown for.
+// topics the child learns (C661: everything, one, or a few) and the class the course is shown for.
 const KEYS = ['fam.tech.parent.title', 'fam.tech.parent.pick', 'fam.tech.parent.all', 'fam.tech.parent.allHelp', 'fam.tech.parent.or', 'fam.tech.parent.count', 'fam.tech.parent.countOne', 'fam.tech.parent.near', 'fam.tech.parent.sees', 'fam.tech.parent.class', 'fam.tech.parent.ownClass', 'fam.tech.parent.areasHelp', 'fam.tech.parent.saving', 'fam.tech.parent.saved', 'fam.tech.parent.failed', 'fam.tech.parent.retry', 'fam.tech.parent.progress'] as const;
 
 export default async function FamilyParentTechPage({ params }: { params: { childId: string } }) {
