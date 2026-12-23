@@ -8702,6 +8702,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.ai.key.none': 'कोई key सेव नहीं है।',
   'control.ai.key.new': 'नई key',
   'control.ai.key.help': 'सेवा के अपने पेज से key चिपकाएँ। सेव होते ही वह बंद हो जाती है और फिर कभी नहीं दिखती।',
+  'control.ai.key.vertexHelp': 'Google के उस service account की पूरी JSON key फ़ाइल चिपकाएँ जिसकी role Vertex AI User है (API key भी चलती है)। सेव होते ही वह बंद हो जाती है और फिर कभी नहीं दिखती।',
   'control.ai.key.save': 'Key सेव करें',
   'control.ai.profile.title': 'सुविधाएँ',
   'control.ai.profile.how': 'हर सुविधा पहले अपनी मुख्य सेवा आज़माती है, वह विफल हो तो बैकअप 1, फिर बैकअप 2। जो सुविधा बच्चों के शब्द ले जाती है, वह केवल बच्चों के लिए स्वीकृत सेवाएँ लेती है।',

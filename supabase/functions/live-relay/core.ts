@@ -86,8 +86,8 @@ export async function resumeHandle(resumeKey: string, resume: ResumeToken | null
 export type RelaySetup = {
   model: string;
   system: string;
-  // The express mode key; unused when the relay has a service account.
-  apiKey: string;
+  // The sign-in to Google: an express mode key, or a service account's short access token. Never the account's key.
+  auth: VertexAuth;
   // The app's tool address and this call's secret for it.
   toolUrl: string;
   callToken: string;

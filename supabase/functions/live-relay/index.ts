@@ -1,7 +1,7 @@
 // The live tutor call's relay (docs/54, C656): a Supabase Edge Function. Deploy with JWT verification off (a browser
 // cannot send a header on a WebSocket; the one-time ticket in the first message is the authentication). Secrets: the
-// built-in SUPABASE_DB_URL; optional VERTEX_SERVICE_ACCOUNT_JSON (a Google service account key with "Vertex AI User")
-// and VERTEX_LIVE_LOCATION (default asia-south1). Without the service account the express mode key in the ticket is used.
+// built-in SUPABASE_DB_URL, and no other secret. The sign-in to Google comes sealed in the ticket: an express mode key,
+// or a short access token the app made from the service account key kept in Control.
 //
 // Limits (supabase.com/docs/guides/functions/limits, read 23 Dec 2026): a worker's wall clock is 150 seconds on the Free
 // plan, so one connection lasts at most one block (under that) and the phone opens the next with a fresh ticket and the
@@ -11,8 +11,8 @@
 import postgres from 'npm:postgres@3.4.5';
 import WebSocketNode from 'npm:ws@8.18.0';
 import {
-  TurnWords, b64url, inputFrame, openWithTicket, parseClient, parseServer, resumeFor, resumeHandle, setupFrame, ticketHash, toolResponseFrame, toolUrlOk, upstreamFor,
-  type RelayEvent, type RelaySetup, type ResumeToken, type ToolCall, type VertexAuth,
+  TurnWords, inputFrame, openWithTicket, parseClient, parseServer, resumeFor, resumeHandle, setupFrame, ticketHash, toolResponseFrame, toolUrlOk, upstreamFor,
+  type RelayEvent, type RelaySetup, type ResumeToken, type ToolCall,
 } from './core.ts';
 
 declare const Deno: { env: { get(k: string): string | undefined }; serve(h: (req: Request) => Response): void; upgradeWebSocket(req: Request): { socket: WebSocket; response: Response } };
@@ -34,37 +34,6 @@ async function takeTicket(ticket: string): Promise<RelaySetup | null> {
   await sql`delete from control.live_relay_tickets where expires_at <= now()`;
   const setup = rows[0] ? await openWithTicket(ticket, String(rows[0].sealed)) : null;
   return setup && toolUrlOk(setup.toolUrl) ? setup : null;
-}
-
-let cached: { token: string; until: number } | null = null;
-const json = (v: unknown) => b64url(new TextEncoder().encode(JSON.stringify(v)));
-
-// Google's service account flow (developers.google.com/identity/protocols/oauth2/service-account): a signed JWT for an
-// access token, kept in the worker for less than its hour.
-async function accessToken(email: string, pem: string): Promise<string> {
-  if (cached && cached.until > Date.now()) return cached.token;
-  const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----|\s/g, '')), (c) => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
-  const now = Math.floor(Date.now() / 1000);
-  const unsigned = `${json({ alg: 'RS256', typ: 'JWT' })}.${json({ iss: email, scope: 'https://www.googleapis.com/auth/cloud-platform', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
-  const signature = b64url(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned))));
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    redirect: 'error',
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${signature}` }),
-    signal: AbortSignal.timeout(READY_MS),
-  });
-  const body = (await res.json().catch(() => null)) as { access_token?: string } | null;
-  if (!res.ok || !body?.access_token) throw new Error('token');
-  cached = { token: body.access_token, until: Date.now() + 45 * 60_000 };
-  return body.access_token;
-}
-
-async function authFor(setup: RelaySetup): Promise<VertexAuth> {
-  const raw = Deno.env.get('VERTEX_SERVICE_ACCOUNT_JSON');
-  if (!raw) return { kind: 'express', apiKey: setup.apiKey };
-  const sa = JSON.parse(raw) as { client_email: string; private_key: string; project_id: string };
-  return { kind: 'service_account', token: await accessToken(sa.client_email, sa.private_key), project: sa.project_id, location: Deno.env.get('VERTEX_LIVE_LOCATION') ?? 'asia-south1' };
 }
 
 async function api(setup: RelaySetup, body: unknown): Promise<Record<string, unknown> | null> {
@@ -146,10 +115,10 @@ function serve(phone: WebSocket): Promise<void> {
 
   const connect = async (s: RelaySetup, resume: ResumeToken | null) => {
     try {
-      const target = upstreamFor(await authFor(s), s.model);
+      const target = upstreamFor(s.auth, s.model);
       if (!target) return shut('failed');
       const handle = await resumeHandle(s.resumeKey, resume);
-      // The phone may have left while the token was fetched.
+      // The phone may have left meanwhile.
       if (closed) return;
       const ws = new WebSocketNode(target.url, { headers: target.headers });
       upstream = ws;
@@ -197,7 +166,7 @@ function serve(phone: WebSocket): Promise<void> {
     if (m.t === 'start') {
       if (started) return;
       started = true;
-      // From here one limit covers the ticket, the token and Google's answer.
+      // From here one limit covers the ticket and Google's answer.
       clearTimeout(timer);
       timer = setTimeout(() => shut('failed'), READY_MS);
       const taken = await takeTicket(m.ticket).catch(() => null);

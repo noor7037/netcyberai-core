@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { randomBytes } from 'crypto';
+import { generateKeyPairSync, randomBytes } from 'crypto';
 import { NextRequest } from 'next/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error -- a plain script with no types
@@ -180,7 +180,7 @@ describe('the token route and the tool address', () => {
     expect(rows[0].ticket_hash).toBe(await ticketHash(body.ticket));
     expect(rows[0].sealed).not.toContain('AIza');
     const setup = (await openWithTicket(body.ticket, rows[0].sealed))!;
-    expect(setup).toMatchObject({ apiKey: KEY, model: 'gemini-3.8-live', toolUrl: 'http://localhost/api/family/voice/call/tool' });
+    expect(setup).toMatchObject({ auth: { kind: 'express', apiKey: KEY }, model: 'gemini-3.8-live', toolUrl: 'http://localhost/api/family/voice/call/tool' });
     expect(setup.system).toContain('come before everything else');
     callToken = setup.callToken;
     expect(openCall(callToken)).toMatchObject({ acct: ACCOUNT, child: CHILD, subject: 'science' });
@@ -219,6 +219,31 @@ describe('the token route and the tool address', () => {
     const before = await day();
     expect((await tool(callToken, { action: 'failed_start' })).body).toEqual({ ok: true });
     expect(before - (await day())).toBe(openCall(callToken)!.grant);
+  });
+
+  it('a service account: only its short token is sealed into the ticket, and nothing of either reaches the phone', async () => {
+    const pem = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }) as string;
+    const account = JSON.stringify({ type: 'service_account', project_id: 'nca-test-project', private_key: pem, client_email: 'live@nca-test-project.iam.gserviceaccount.com' });
+    const s = sealAiKey(aiEncryptionKey()!, 'vertex_ai', account);
+    await q(`update control.ai_credentials set ciphertext = $1, iv = $2, tag = $3 where provider_id = 'vertex_ai'`, [s.ciphertext, s.iv, s.tag]);
+    await q(`delete from control.live_relay_tickets`);
+    const google = vi.fn(async () => new Response(JSON.stringify({ access_token: 'short-lived-access' }), { status: 200 }));
+    vi.stubGlobal('fetch', google);
+    try {
+      const res = await token({ subject: 'science' });
+      const text = await res.text();
+      expect(res.status).toBe(200);
+      expect(text).not.toContain('short-lived-access');
+      expect(text).not.toContain('PRIVATE');
+      const rows = await tickets();
+      const setup = (await openWithTicket(JSON.parse(text).ticket, rows[0].sealed))!;
+      expect(setup.auth).toEqual({ kind: 'service_account', token: 'short-lived-access', project: 'nca-test-project', location: 'asia-south1' });
+      expect(JSON.stringify(setup)).not.toContain('PRIVATE');
+      // Given back, so the next test still has seconds in the day.
+      await tool(setup.callToken, { action: 'failed_start' });
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('no safety check set up, no live voice', async () => {
