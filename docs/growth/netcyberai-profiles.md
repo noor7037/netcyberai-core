@@ -2,7 +2,7 @@
 
 Checked live on `2026-12-17`. Strictly separates the two brands:
 - **Parent company:** `NetCyberAI` (`https://www.netcyberai.com/company`, handle `@netcyberai`) — AI products, automation, networking, cybersecurity, IT staffing, job-oriented programmes, pay-after-results model.
-- **Flagship EdTech product:** `SchoolingRoot` (`https://www.schoolingroot.com`, handle `@schoolingroot`) — AI-first operating system for schools globally (`SchoolingRoot`, `TeacherRoot`, `TopperRoot`, `Focus Lock`, OAuth MCP privacy shield, consent-gated 1-on-1 parent updates).
+- **Flagship EdTech product:** `SchoolingRoot` (`https://www.schoolingroot.com`, handle `@schoolingroot`) — a truly AI-powered schooling ecosystem: school management (ERP), `TeacherRoot` for teachers, and `TopperRoot` with `Focus Lock` for students and parents, plus consent-gated updates for parents on WhatsApp.
 
 ---
 
@@ -45,7 +45,7 @@ We build AI products, custom software, workflow automation, network consulting, 
 How we work: Tell us the result you need. We agree on done, build the system around it, and you pay after it works.
 
 Our products:
-• SchoolingRoot (www.schoolingroot.com) — AI-first operating system for schools (SchoolingRoot, TeacherRoot, TopperRoot, Focus Lock, OAuth MCP)
+• SchoolingRoot (www.schoolingroot.com) — truly AI-powered schooling ecosystem: school management (ERP), TeacherRoot, and TopperRoot with Focus Lock
 • Focus Lock — Learn First. Unlock Next.
 
 Contact & Links:
@@ -102,13 +102,13 @@ Intelligence. Engineered. AI systems, automation, security & networks — pay af
 NetCyberAI is a deep-tech AI, automation, and infrastructure engineering studio — built around a strict outcome guarantee: agree on the exact deliverable before engineering starts, inspect progress openly, and pay after it works.
 
 Core Engineering Tracks
-• Custom AI Products & Remote OAuth MCP Servers — domain workflows built with hard privacy boundaries, dry-run diffs, human approvals, and token revocation
+• Custom AI Products & Assistant Workflows — domain workflows built with clear data boundaries and human approval for changes
 • Business Workflow Automation — autonomous back-office and operational pipelines engineered for measurable time and reliability gains
 • Network Architecture & Cybersecurity — resilient network infrastructure, security hardening, and production audits
 • Embedded IT Specialists & Applied Technical Programmes — vetted full-time engineers and hands-on AI/networking training
 
 Flagship Vertical Platforms
-• SchoolingRoot (schoolingroot.com) — Connected School Intelligence & Operations OS uniting school leadership, TeacherRoot, TopperRoot, and Focus Lock (pre-launch, running on test schools).
+• SchoolingRoot (schoolingroot.com) — truly AI-powered schooling ecosystem uniting school management (ERP), TeacherRoot for teachers, and TopperRoot with Focus Lock for students and parents, plus updates for parents on WhatsApp (pre-launch, running on test schools).
 
 netcyberai.com
 ```

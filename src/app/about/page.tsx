@@ -1,8 +1,13 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
-import { productName } from '@/lib/site-config';
+import {
+  companyName,
+  focusAppName,
+  productName,
+  studentAppName,
+  teacherAppName,
+} from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.about);
 
@@ -13,10 +18,11 @@ export default function AboutPage() {
         <Container reading className="flex flex-col gap-4 py-16 text-off-white">
           <h1 className="max-w-2xl text-3xl font-bold sm:text-4xl">Why {productName} exists</h1>
           <p className="max-w-2xl text-lg text-off-white/90">
-            Most parents don&apos;t distrust their child&apos;s school — they simply stay disconnected
-            from what happens in class each day, while school teams juggle fragmented software.{' '}
-            {productName} closes that gap as an AI-first operating system for schools: connecting
-            leadership, teachers, students, and consent-gated parent updates in one system.
+            Most parents stay disconnected from what happens in class each day while school teams
+            juggle separate tools. {productName} is a truly AI-powered schooling ecosystem bringing
+            school management software (ERP), {teacherAppName} for teachers, and {studentAppName}{' '}
+            with {focusAppName} for students and parents together with updates for parents on
+            WhatsApp.
           </p>
         </Container>
       </section>
@@ -24,15 +30,15 @@ export default function AboutPage() {
       <section className="bg-off-white">
         <Container reading className="flex flex-col gap-6 py-16 text-slate">
           <p className="max-w-2xl text-lg">
-            {productName} brings together school administration, TeacherRoot for daily classroom
-            workflows, TopperRoot with Focus Lock for student learning, and an OAuth MCP privacy
-            shield that lets authorized staff and parents connect {ASSISTANT_NAMES.claude} or{' '}
-            {ASSISTANT_NAMES.openai} without leaking student identities.
+            Built by {companyName}, the school ERP keeps admissions, attendance, fees with direct UPI
+            payment links, exams, report cards, and digital certificates on one validated record.{' '}
+            {teacherAppName} gives teachers a mobile-first daily classroom workspace, and{' '}
+            {studentAppName} with {focusAppName} helps children study calmly at home.
           </p>
           <p className="max-w-2xl">
-            Assistant lookups return pseudonymized codes instead of student names, writes run as
-            reversible dry-run drafts approved by human staff, and every family update stays strictly
-            consent-gated across one accountable channel.
+            Every update for parents on WhatsApp is sent one-to-one, gated by real consent, and
+            routed through one accountable channel — never an open group chat exposing phone
+            numbers. Schools start free with browser tools or a live pilot before deciding.
           </p>
         </Container>
       </section>

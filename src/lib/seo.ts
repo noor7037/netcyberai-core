@@ -4,14 +4,12 @@ import {
   brandByline,
   companyContactEmail,
   companyName,
-  companySocialUrls,
   companyTagline,
   companyUrl,
   contactEmail,
   focusAppName,
   ogLocale,
   productName,
-  productSocialUrls,
   serviceRegion,
   siteDescription,
   siteLanguage,
@@ -20,6 +18,7 @@ import {
   studentAppName,
   teacherAppName,
 } from './site-config';
+import { companySocialUrls, productSocialUrls } from './social-profiles';
 import { products } from '@/content/catalog';
 import { plans } from '@/content/pricing';
 import pageDates from '@/content/page-dates.json';
@@ -31,7 +30,7 @@ export const ogImageSize = { width: 1200, height: 630 } as const;
 export const ogCards = {
   site: {
     route: '/opengraph-image',
-    eyebrow: 'AI-first school operating system',
+    eyebrow: 'A truly AI-powered schooling ecosystem',
     title: siteTagline,
     alt: `${productName}: ${siteTagline}`,
   },
@@ -170,12 +169,12 @@ export const pageMeta = {
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${productName} exists: an AI-first operating system for schools uniting leadership, TeacherRoot, TopperRoot, and Focus Lock with private OAuth MCP.`,
+    description: `${productName} is a truly AI-powered schooling ecosystem: school management (ERP), ${teacherAppName} for teachers, ${studentAppName} with ${focusAppName} for students and parents.`,
   },
   contact: {
     path: '/contact',
     title: 'Contact',
-    description: `Reach the ${productName} team directly for an interactive product tour, live walkthrough, or questions on how our AI-first operating system runs daily.`,
+    description: `Contact ${productName} for school management software (ERP), ${teacherAppName}, ${studentAppName} with ${focusAppName}, and updates for parents on WhatsApp — or book a live demo.`,
   },
   features: {
     path: '/features',

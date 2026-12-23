@@ -4,7 +4,6 @@ import {
   brandTagline,
   companyAddress,
   companyName,
-  companySocialChannels,
   companyTagline,
   companyUrl,
   companyContactEmail,
@@ -17,6 +16,7 @@ import {
   teacherAppName,
   whatsappLink,
 } from '@/lib/site-config';
+import { companySocialChannels } from '@/lib/social-profiles';
 
 // NetCyberAI's own home (C602; rewritten by the founder's brief, C605): netcyberai.com/ redirects here. The company
 // leads with how it works, a result agreed first and paid for after it is delivered, then every line of work (AI

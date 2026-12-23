@@ -12,18 +12,17 @@ import {
   companyAddress,
   companyContactEmail,
   companyName,
-  companySocialChannels,
   companyUrl,
   contactEmail,
   focusAppName,
   focusTagline,
   productName,
-  productSocialChannels,
   siteDescription,
   siteUrl,
   studentAppName,
   teacherAppName,
 } from '@/lib/site-config';
+import { companySocialChannels, productSocialChannels } from '@/lib/social-profiles';
 
 export const dynamic = 'force-static';
 
