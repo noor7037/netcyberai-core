@@ -171,7 +171,8 @@ describe('a subject the reader has a book for gets its tab (22 Dec 2026)', () =>
   it('only a board book counts, and only for its own board and class', async () => {
     const { bookSubjects } = await import('@/lib/contracts/reader-books');
     expect(bookSubjects('CISCE', 7)).toEqual([]);
-    expect(bookSubjects('CBSE', 11)).toEqual([]);
+    expect(bookSubjects('CBSE', 11)).toEqual(['physics']);
+    expect(bookSubjects('CBSE', 12)).toEqual([]);
     const school = booksFromRegistry({ books: [{ id: 'x.school', class: 7, subject_id: 'sanskrit', boards: ['CBSE'], audience: 'school', chapters: [{ key: 'k', number: 1, title: { en: 'A', hi: 'अ' }, file: 'f', topics: 1, minutes: 1 }] }] });
     expect(bookSubjects('CBSE', 7, school)).toEqual([]);
   });

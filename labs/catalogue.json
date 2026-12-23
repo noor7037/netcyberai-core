@@ -2540,6 +2540,26 @@
       "subjects": "hindi",
       "config": "{ pairs: [{ id, a:{en,hi}, b:{en,hi} }] } (2-4)",
       "targets": ["reset", "slot:<id>", "word:<id>"], "events": ["joined:right", "joined:wrong", "done", "reset"],
-      "notes": "Tap the slot between the two words to put the joining line in. Tapping a word instead shows that the line belongs between them, not inside one." }
+      "notes": "Tap the slot between the two words to put the joining line in. Tapping a word instead shows that the line belongs between them, not inside one." },
+    { "id": "dimension", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Dimension bench", "hi": "विमा बेंच" }, "about": { "en": "Build units and dimensions from kg, m and s, test an equation term by term, and find the powers in a formula.", "hi": "kg, m और s से मात्रक और विमाएँ बनाओ, समीकरण का हर पद परखो, और सूत्र की घातें निकालो।" },
+      "subjects": "physics 9–12 (units, dimensions, dimensional analysis)",
+      "config": "{ mode: 'build', view: 'units'|'dimensions', quantities: [id ×1–8] } | { mode: 'check', equations: [id ×1–8] } | { mode: 'derive', system: 'pendulum'|'centripetal'|'stringwave' }. Quantity ids: area, volume, speed, acceleration, density, momentum, force, pressure, work, power, frequency, gravitation, surfacetension, viscosity, charge, specificheat. Equation ids: motion, motionslip, energy, vsquared, kcube, kma, khalf, ksixteen, kmixed, pendulumslip",
+      "targets": ["quantity:<id>", "up:<symbol>", "down:<symbol>", "brick:*", "power:*", "clear", "equation:<id>", "term:*", "say:pass", "say:fail"], "events": ["picked:<id>", "changed", "built:<id>", "weighed", "weighed:all", "verdict:right", "verdict:wrong", "matched"],
+      "notes": "Powers are exact. brick:* and power:* allow every + and − in a guided step. In check mode, ksixteen passes the test but is not true physics." },
+
+    { "id": "powers", "colour": "#0369A1", "tier": "medium",
+      "name": { "en": "Powers of ten", "hi": "10 की घातें" }, "about": { "en": "Zoom from a proton to a galaxy at true scale, and count the orders of magnitude between any two things.", "hi": "प्रोटॉन से आकाशगंगा तक असली पैमाने पर ज़ूम करो, और दो चीज़ों के बीच परिमाण की कोटि गिनो।" },
+      "subjects": "physics 9–12, chemistry 9–12, maths 7–9 (exponents, scientific notation), geography 11",
+      "config": "{ quantity: 'length'|'mass'|'time', at?: starting power }. Things: length proton/atom/virus/cell/hair/rice/child/minar/everest/earth/sun/orbit/lightyear/galaxy; mass electron/proton/mosquito/ball/student/elephant/moon/earth/sun; time light/heartbeat/period/day/year/life/earth/universe",
+      "targets": ["slider:power", "in", "out", "object:<id>"], "events": ["moved", "at:<id>", "compared"],
+      "notes": "Sizes are drawn to one true scale. Order of magnitude uses the NCERT Class 11 rule (a up to 5 gives b, above 5 gives b + 1)." },
+
+    { "id": "sigfig", "colour": "#C2410C", "tier": "medium",
+      "name": { "en": "Significant figures desk", "hi": "सार्थक अंक डेस्क" }, "about": { "en": "Mark the significant digits of a reading, cut a long answer to what the data supports, and see how small errors spread.", "hi": "नाप के सार्थक अंक चुनो, लंबे जवाब को डेटा के हिसाब से काटो, और देखो छोटी ग़लती कैसे फैलती है।" },
+      "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
+      "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
+      "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
   ]
 }
