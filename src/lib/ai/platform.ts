@@ -11,6 +11,7 @@ import { aiEncryptionKey, unsealAiKey, type SealedRow } from './credentials';
 import { countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
 import { takeTextTurn, tutorLimits } from '@/lib/family/tutor-meter';
 import { scrubRequest } from './preprocess';
+import { parseServiceAccount, serviceAccountToken, VERTEX_LOCATION } from './adapters/google-service-account';
 import { admit, type Admission } from './gateway/circuit';
 import { recordAttempts, type Attempt, type LedgerSource } from './gateway/ledger';
 import { TRY_JSON_ASK, TRY_PHOTO_ASK, TRY_SAFETY_PAIR, TRY_SPOKEN, TRY_INPUTS } from './try-inputs';
@@ -1026,6 +1027,14 @@ export async function prepareRelayedCall(db: Sql, ctx: AiContext, profileId: Pro
   await count(db, ctx.day, profile.id, first.link, { requests: 1 });
   await recordAttempts(db, ledger, [...skipped, attemptOf(first, { ok: true, tokensIn: 0, tokensOut: 0 }, { streamed: false, elapsedMs: 0, limitMs: 1 }).attempt], 'live');
   return { ok: true, provider: first.link.provider, model: first.link.model, apiKey: first.apiKey };
+}
+
+// What the relay signs in with: an express key as it is; of a service account only a short access token, with its
+// project and our region. null: Google gave no token. A network call: hold no database connection over it.
+export async function relayAuth(apiKey: string): Promise<{ kind: 'express'; apiKey: string } | { kind: 'service_account'; token: string; project: string; location: string } | null> {
+  if (!parseServiceAccount(apiKey)) return { kind: 'express', apiKey };
+  const t = await serviceAccountToken(apiKey);
+  return t.ok ? { kind: 'service_account', token: t.token, project: t.projectId, location: VERTEX_LOCATION } : null;
 }
 
 // ---- moderation (W2, C314) -------------------------------------------------------------------------------------------
