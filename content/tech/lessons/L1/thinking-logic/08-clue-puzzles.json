@@ -1,0 +1,225 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.thinking-logic.08",
+ "level": 1,
+ "classes": [5],
+ "unit": "thinking-logic",
+ "title": {"en":"Clue puzzles: who stands where?","hinglish":"Clue ki paheli: kaun kahan hai?","hi":"संकेतों की पहेली: कौन कहाँ है?"},
+ "minutes": 9,
+ "xp": 35,
+ "prereq": ["L1.thinking-logic.04"],
+ "topics": ["prog.conditions"],
+ "outcomes": [
+  {"en":"Use the strongest clue first.","hinglish":"Sabse pakka clue pehle istemaal kar sakte ho.","hi":"सबसे पक्का संकेत पहले इस्तेमाल कर सकते हो।"},
+  {"en":"Cross out what cannot be true until one answer is left.","hinglish":"Jo ho nahi sakta use kaatkar ek jawab tak pahunch sakte ho.","hi":"जो हो नहीं सकता उसे काटकर एक जवाब तक पहुँच सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, someone finished the laddoos at home. Dadi smiles and gives you only three clues.","hinglish":"{{name}}, ghar mein kisi ne laddoo khatam kar diye. Dadi muskurakar tumhe sirf teen clue deti hain.","hi":"{{name}}, घर में किसी ने लड्डू ख़त्म कर दिए। दादी मुस्कुराकर तुम्हें सिर्फ़ तीन संकेत देती हैं।"},
+  "question": {"en":"Can you be sure of the answer without seeing it happen?","hinglish":"Bina dekhe kya tum pakka jawab nikaal sakte ho?","hi":"बिना देखे क्या तुम पक्का जवाब निकाल सकते हो?"}
+ },
+ "predict": {
+  "prompt": {"en":"Clues: (1) The peacock is not first. (2) The elephant is first. Which clue do you use first?","hinglish":"Clue: (1) Mor pehla nahi hai. (2) Haathi pehla hai. Kaun sa clue pehle lagaoge?","hi":"संकेत: (1) मोर पहला नहीं है। (2) हाथी पहला है। कौन सा संकेत पहले लगाओगे?"},
+  "options": [
+   {"en":"Clue 1, because it is written first","hinglish":"Clue 1, kyunki pehle likha hai","hi":"संकेत 1, क्योंकि पहले लिखा है"},
+   {"en":"Any, it does not matter","hinglish":"Koi bhi, farak nahi padta","hi":"कोई भी, फ़र्क़ नहीं पड़ता"},
+   {"en":"Clue 2, because it fixes one place for sure","hinglish":"Clue 2, kyunki woh ek jagah pakki kar deta hai","hi":"संकेत 2, क्योंकि वह एक जगह पक्की कर देता है"}
+  ],
+  "answer": 2,
+  "explain": {"en":"\"Is first\" leaves one choice. \"Is not first\" still leaves many. Begin with the clue that leaves the fewest choices.","hinglish":"\"Pehla hai\" ek hi choice chhodta hai. \"Pehla nahi\" bahut si chhodta hai. Us clue se shuru karo jo sabse kam choice chhode.","hi":"\"पहला है\" एक ही विकल्प छोड़ता है। \"पहला नहीं\" बहुत से छोड़ता है। उस संकेत से शुरू करो जो सबसे कम विकल्प छोड़े।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to a friend how crossing out helps you find the answer.","hinglish":"Dost ko samjhao ki kaatne se jawab kaise milta hai.","hi":"दोस्त को समझाओ कि काटने से जवाब कैसे मिलता है।"},
+  "checklist": [
+   {"en":"I start with the clue that fixes one place.","hinglish":"Us clue se shuru karte hain jo ek jagah pakki kare.","hi":"उस संकेत से शुरू करते हैं जो एक जगह पक्की करे।"},
+   {"en":"I cross out every place that breaks a clue.","hinglish":"Jo jagah clue todti hai, use kaat dete hain.","hi":"जो जगह संकेत तोड़ती है, उसे काट देते हैं।"},
+   {"en":"At the end I check every clue again.","hinglish":"Ant mein har clue phir se check karte hain.","hi":"अंत में हर संकेत फिर से जाँचते हैं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Clue","en":"A true fact that removes some choices","hinglish":"Sachchi baat jo kuch choice hata de","hi":"सच्ची बात जो कुछ विकल्प हटा दे"},
+  {"term":"Eliminate","en":"To cross out what cannot be true","hinglish":"Jo ho nahi sakta use kaatna","hi":"जो हो नहीं सकता उसे काटना"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Four animals, four places. Start with the sure clue.","hinglish":"Chaar jaanwar, chaar jagah. Pakke clue se shuru karo.","hi":"चार जानवर, चार जगह। पक्के संकेत से शुरू करो।"},
+   "visual": "diagram",
+   "narration": {"en":"The clues: elephant in place 1. Peacock just after tiger. Monkey not next to elephant.","hinglish":"Clue: haathi jagah 1 par. Mor theek baagh ke baad. Bandar haathi ke bagal mein nahi.","hi":"संकेत: हाथी जगह 1 पर। मोर ठीक बाघ के बाद। बंदर हाथी के बग़ल में नहीं।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "p1",
+      "icon": "🐘",
+      "label": {"en":"Place 1","hinglish":"Jagah 1","hi":"जगह 1"}
+     },
+     {
+      "id": "p2",
+      "icon": "❔",
+      "label": {"en":"Place 2","hinglish":"Jagah 2","hi":"जगह 2"}
+     },
+     {
+      "id": "p3",
+      "icon": "❔",
+      "label": {"en":"Place 3","hinglish":"Jagah 3","hi":"जगह 3"}
+     },
+     {
+      "id": "p4",
+      "icon": "🐒",
+      "label": {"en":"Place 4","hinglish":"Jagah 4","hi":"जगह 4"}
+     }
+    ],
+    "rows": [
+     ["p1","p2"],
+     ["p3","p4"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"The elephant's place is given. Fill it first.","hinglish":"Haathi ki jagah di hui hai. Pehle use bharo.","hi":"हाथी की जगह दी हुई है। पहले उसे भरो।"},
+     "focus": "p1"
+    },
+    {
+     "narration": {"en":"The monkey cannot be here: this is next to the elephant.","hinglish":"Bandar yahan nahi ho sakta: yeh haathi ke bagal mein hai.","hi":"बंदर यहाँ नहीं हो सकता: यह हाथी के बग़ल में है।"},
+     "focus": "p2"
+    },
+    {
+     "narration": {"en":"If the monkey stood here, tiger and peacock could not be together.","hinglish":"Bandar yahan hota to baagh aur mor saath nahi reh paate.","hi":"बंदर यहाँ होता तो बाघ और मोर साथ नहीं रह पाते।"},
+     "focus": "p3"
+    },
+    {
+     "narration": {"en":"So the monkey is in place 4, and tiger and peacock take 2 and 3.","hinglish":"To bandar jagah 4 par, aur baagh, mor 2 aur 3 par.","hi":"तो बंदर जगह 4 पर, और बाघ, मोर 2 और 3 पर।"},
+     "focus": "p4"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"The method works for every such puzzle.","hinglish":"Yeh tareeka aisi har paheli mein chalta hai.","hi":"यह तरीक़ा ऐसी हर पहेली में चलता है।"},
+   "visual": "diagram",
+   "narration": {"en":"Sure clue, cross out, check.","hinglish":"Pakka clue, kaato, check karo.","hi":"पक्का संकेत, काटो, जाँचो।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "sure",
+      "icon": "📌",
+      "label": {"en":"Sure clue","hinglish":"Pakka clue","hi":"पक्का संकेत"}
+     },
+     {
+      "id": "cut",
+      "icon": "✂️",
+      "label": {"en":"Cross out","hinglish":"Kaato","hi":"काटो"}
+     },
+     {
+      "id": "chk",
+      "icon": "✅",
+      "label": {"en":"Check all","hinglish":"Sab check karo","hi":"सब जाँचो"}
+     }
+    ],
+    "rows": [
+     ["sure","cut","chk"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Fix whatever has only one choice.","hinglish":"Jiski ek hi choice ho, use pakka karo.","hi":"जिसका एक ही विकल्प हो, उसे पक्का करो।"},
+     "focus": "sure"
+    },
+    {
+     "narration": {"en":"Remove places that break a clue. Often this makes something else sure.","hinglish":"Clue todne wali jagah hatao. Aksar isse koi aur cheez pakki ho jaati hai.","hi":"संकेत तोड़ने वाली जगह हटाओ। अक्सर इससे कोई और चीज़ पक्की हो जाती है।"},
+     "focus": "cut"
+    },
+    {
+     "narration": {"en":"Read every clue once more. All must be true together.","hinglish":"Har clue ek baar phir padho. Sab ek saath sach hone chahiye.","hi":"हर संकेत एक बार फिर पढ़ो। सब एक साथ सच होने चाहिए।"},
+     "focus": "chk"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"seats"},
+  "goal": {"en":"Place the four animals, then the four buses, so that every clue is true.","hinglish":"Pehle chaar jaanwar, phir chaar buses aise rakho ki har clue sach ho.","hi":"पहले चार जानवर, फिर चार बसें ऐसे रखो कि हर संकेत सच हो।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Do not guess, cross out","hinglish":"Andaaza nahi, kaato","hi":"अंदाज़ा नहीं, काटो"},
+   "body": {"en":"Four animals can stand in 24 different ways. Guessing could take all day. The first clue leaves only 6 ways. The next leaves 2, and the last leaves 1. Good clues do the hard work for you.","hinglish":"Chaar jaanwar 24 alag tareekon se khade ho sakte hain. Andaaza lagate raho to din nikal jaaye. Pehla clue sirf 6 tareeke chhodta hai. Agla 2, aur aakhri 1. Achhe clue mehnat bacha dete hain.","hi":"चार जानवर 24 अलग तरीक़ों से खड़े हो सकते हैं। अंदाज़ा लगाते रहो तो दिन निकल जाए। पहला संकेत सिर्फ़ 6 तरीक़े छोड़ता है। अगला 2, और आख़िरी 1। अच्छे संकेत मेहनत बचा देते हैं।"},
+   "analogy": {"en":"It is like looking for your slippers in a pile outside a temple. Not black? Remove those. Not small? Remove those. Soon one pair is left.","hinglish":"Jaise mandir ke bahar dher mein apni chappal dhoondhna. Kaali nahi? Hatao. Chhoti nahi? Hatao. Thodi der mein ek jodi bachti hai.","hi":"जैसे मंदिर के बाहर ढेर में अपनी चप्पल ढूँढना। काली नहीं? हटाओ। छोटी नहीं? हटाओ। थोड़ी देर में एक जोड़ी बचती है।"}
+  },
+  {
+   "heading": {"en":"Where computers do this","hinglish":"Computer yeh kahan karta hai","hi":"कंप्यूटर यह कहाँ करता है"},
+   "body": {"en":"When a school makes a timetable, there are clues too: one teacher cannot be in two rooms, and the lab holds one class at a time. A computer tries, crosses out and tries again, very fast, until every rule is true.","hinglish":"School ka timetable banane mein bhi clue hote hain: ek teacher do kamron mein nahi ho sakta, lab mein ek baar mein ek class. Computer bahut tezi se try karta hai, kaat-ta hai, phir try karta hai, jab tak har rule sach na ho.","hi":"स्कूल का टाइमटेबल बनाने में भी संकेत होते हैं: एक शिक्षक दो कमरों में नहीं हो सकता, लैब में एक बार में एक क्लास। कंप्यूटर बहुत तेज़ी से कोशिश करता है, काटता है, फिर कोशिश करता है, जब तक हर नियम सच न हो।"},
+   "realExample": {"en":"Sudoku is a clue puzzle. Every number already printed in it is a clue.","hinglish":"Sudoku bhi clue ki paheli hai. Usmein chhapa har number ek clue hai.","hi":"सुडोकू भी संकेतों की पहेली है। उसमें छपा हर नंबर एक संकेत है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Make your own puzzle: four people at home, four chairs, three clues. Give it to someone. Does it have exactly one answer?","hinglish":"Apni paheli banao: ghar ke chaar log, chaar kursi, teen clue. Kisi ko do. Kya uska sirf ek jawab hai?","hi":"अपनी पहेली बनाओ: घर के चार लोग, चार कुर्सी, तीन संकेत। किसी को दो। क्या उसका सिर्फ़ एक जवाब है?"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"Red bus is before blue. Blue is before green. Which bus is last?","hinglish":"Laal bus neeli se pehle hai. Neeli hari se pehle. Aakhri kaun si hai?","hi":"लाल बस नीली से पहले है। नीली हरी से पहले। आख़िरी कौन सी है?"},
+    "options": [
+     {"en":"Red","hinglish":"Laal","hi":"लाल"},
+     {"en":"Green","hinglish":"Hari","hi":"हरी"},
+     {"en":"Blue","hinglish":"Neeli","hi":"नीली"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Join the clues: red, blue, green.","hinglish":"Clue jodo: laal, neeli, hari.","hi":"संकेत जोड़ो: लाल, नीली, हरी।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which clue is the strongest?","hinglish":"Sabse pakka clue kaun sa hai?","hi":"सबसे पक्का संकेत कौन सा है?"},
+    "options": [
+     {"en":"The key is not in the kitchen","hinglish":"Chaabi kitchen mein nahi hai","hi":"चाबी किचन में नहीं है"},
+     {"en":"The key is somewhere in the house","hinglish":"Chaabi ghar mein kahin hai","hi":"चाबी घर में कहीं है"},
+     {"en":"The key is in the blue box","hinglish":"Chaabi neele dibbe mein hai","hi":"चाबी नीले डिब्बे में है"}
+    ],
+    "answer": 2,
+    "explain": {"en":"It leaves exactly one place to look.","hinglish":"Yeh dhoondhne ki ek hi jagah chhodta hai.","hi":"यह ढूँढने की एक ही जगह छोड़ता है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "order",
+    "prompt": {"en":"Put the method in order.","hinglish":"Tareeke ko order mein lagao.","hi":"तरीक़े को क्रम में लगाओ।"},
+    "options": [
+     {"en":"Fill what is left","hinglish":"Jo bacha use bharo","hi":"जो बचा उसे भरो"},
+     {"en":"Check every clue","hinglish":"Har clue check karo","hi":"हर संकेत जाँचो"},
+     {"en":"Fix what is sure","hinglish":"Jo pakka hai use rakho","hi":"जो पक्का है उसे रखो"},
+     {"en":"Cross out what breaks a clue","hinglish":"Clue todne wala kaato","hi":"संकेत तोड़ने वाला काटो"}
+    ],
+    "answer": [2,3,0,1],
+    "explain": {"en":"Checking comes last, and never gets skipped.","hinglish":"Check sabse aakhir mein, aur kabhi chhodna nahi.","hi":"जाँच सबसे आख़िर में, और कभी छोड़ना नहीं।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"Your puzzle has two answers that fit all the clues. What does it need?","hinglish":"Tumhari paheli ke do jawab saare clue mein fit hain. Ise kya chahiye?","hi":"तुम्हारी पहेली के दो जवाब सारे संकेतों में फ़िट हैं। इसे क्या चाहिए?"},
+    "options": [
+     {"en":"One more clue","hinglish":"Ek aur clue","hi":"एक और संकेत"},
+     {"en":"One clue less","hinglish":"Ek clue kam","hi":"एक संकेत कम"},
+     {"en":"A louder voice","hinglish":"Zor ki awaaz","hi":"ज़ोर की आवाज़"}
+    ],
+    "answer": 0,
+    "explain": {"en":"A new clue should remove one of the two.","hinglish":"Naya clue do mein se ek ko hata dega.","hi":"नया संकेत दो में से एक को हटा देगा।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"seats"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 3 to 8 (ordering with clues)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

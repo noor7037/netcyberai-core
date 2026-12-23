@@ -1,0 +1,223 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.14",
+ "level": 2,
+ "classes": [8],
+ "unit": "ai-ml-intuition",
+ "title": {"en":"Is the data fair? Find it and fix it","hinglish":"Kya data fair hai? Pakdo aur theek karo","hi":"क्या डेटा निष्पक्ष है? पकड़ो और ठीक करो"},
+ "minutes": 12,
+ "xp": 50,
+ "prereq": ["L2.ai-ml-intuition.05","L2.ai-ml-intuition.13"],
+ "topics": ["ai.data-bias","ai.ethics"],
+ "outcomes": [
+  {"en":"Find who is missing from a dataset.","hinglish":"Pata kar sakte ho ki dataset mein kaun chhoot gaya.","hi":"पता कर सकते हो कि डेटासेट में कौन छूट गया।"},
+  {"en":"Check results group by group, not only the average.","hinglish":"Sirf average nahi, har group ka nateeja alag dekh sakte ho.","hi":"सिर्फ़ औसत नहीं, हर ग्रुप का नतीजा अलग देख सकते हो।"},
+  {"en":"Use three simple ways to make data fairer.","hinglish":"Data ko fair banane ke teen aasaan tareeke istemaal kar sakte ho.","hi":"डेटा को निष्पक्ष बनाने के तीन आसान तरीक़े इस्तेमाल कर सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, the phone understands you when you speak. Then Nani tries the same words, and it says, \"Sorry, I didn't get that.\"","hinglish":"{{name}}, tum bolte ho to phone samajh jaata hai. Nani wahi shabd bolti hain, aur woh kehta hai, \"Sorry, samajh nahi aaya.\"","hi":"{{name}}, तुम बोलते हो तो फ़ोन समझ जाता है। नानी वही शब्द बोलती हैं, और वह कहता है, \"Sorry, समझ नहीं आया।\""},
+  "question": {"en":"Is Nani speaking wrongly, or did the machine learn from too few people like her?","hinglish":"Kya Nani galat bolti hain, ya machine ne un jaise bahut kam logon se seekha?","hi":"क्या नानी ग़लत बोलती हैं, या मशीन ने उन जैसे बहुत कम लोगों से सीखा?"}
+ },
+ "predict": {
+  "prompt": {"en":"A voice app is right 90 times out of 100. Is it good for everybody?","hinglish":"Voice app 100 mein 90 baar sahi hai. Kya yeh sabke liye achha hai?","hi":"वॉइस ऐप 100 में 90 बार सही है। क्या यह सबके लिए अच्छा है?"},
+  "options": [
+   {"en":"Yes, 90 is high","hinglish":"Haan, 90 bahut hai","hi":"हाँ, 90 बहुत है"},
+   {"en":"Not sure: all 10 mistakes may be for one group","hinglish":"Pakka nahi: ho sakta hai saari 10 galtiyan ek hi group ki hon","hi":"पक्का नहीं: हो सकता है सारी 10 ग़लतियाँ एक ही ग्रुप की हों"},
+   {"en":"No, only 100 is good","hinglish":"Nahi, sirf 100 achha hai","hi":"नहीं, सिर्फ़ 100 अच्छा है"}
+  ],
+  "answer": 1,
+  "explain": {"en":"If 10 of those 100 speakers were grandparents and all 10 failed, the app is 90% right and useless for them. An average can hide a whole group.","hinglish":"Agar un 100 mein 10 dada-dadi the aur dason fail hue, to app 90% sahi hai aur unke liye bekaar. Average poore group ko chhupa sakta hai.","hi":"अगर उन 100 में 10 दादा-दादी थे और दसों फ़ेल हुए, तो ऐप 90% सही है और उनके लिए बेकार। औसत पूरे ग्रुप को छिपा सकता है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to someone how a machine can be unfair when nobody wanted it to be.","hinglish":"Kisi ko samjhao ki kisi ke chaahe bina bhi machine unfair kaise ho jaati hai.","hi":"किसी को समझाओ कि किसी के चाहे बिना भी मशीन पक्षपाती कैसे हो जाती है।"},
+  "checklist": [
+   {"en":"It learns from the examples it is given.","hinglish":"Woh diye gaye examples se seekhti hai.","hi":"वह दिए गए उदाहरणों से सीखती है।"},
+   {"en":"A group with few examples gets more mistakes.","hinglish":"Jis group ke example kam, uski galtiyan zyada.","hi":"जिस ग्रुप के उदाहरण कम, उसकी ग़लतियाँ ज़्यादा।"},
+   {"en":"We must test each group separately.","hinglish":"Har group ko alag test karna chahiye.","hi":"हर ग्रुप को अलग जाँचना चाहिए।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Dataset","en":"The collection of examples an AI learns from","hinglish":"Examples ka woh collection jisse AI seekhta hai","hi":"उदाहरणों का वह संग्रह जिससे AI सीखता है"},
+  {"term":"Bias","en":"A leaning in the data or the machine that treats some people worse","hinglish":"Data ya machine ka jhukaav, jisse kuch logon ke saath bura hota hai","hi":"डेटा या मशीन का झुकाव, जिससे कुछ लोगों के साथ बुरा होता है"},
+  {"term":"Representative","en":"Containing everyone it will be used for","hinglish":"Jismein woh sab hon jinke liye yeh banega","hi":"जिसमें वे सब हों जिनके लिए यह बनेगा"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"The average looks fine. The groups do not.","hinglish":"Average theek dikhta hai. Group nahi.","hi":"औसत ठीक दिखता है। ग्रुप नहीं।"},
+   "visual": "diagram",
+   "narration": {"en":"Always open the average and look inside.","hinglish":"Average ko hamesha kholkar andar dekho.","hi":"औसत को हमेशा खोलकर अंदर देखो।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "avg",
+      "icon": "📊",
+      "label": {"en":"Average: 90%","hinglish":"Average: 90%","hi":"औसत: 90%"}
+     },
+     {
+      "id": "g1",
+      "icon": "🏙️",
+      "label": {"en":"City adults: 100%","hinglish":"Shehar ke bade: 100%","hi":"शहर के बड़े: 100%"}
+     },
+     {
+      "id": "g2",
+      "icon": "👵",
+      "label": {"en":"Grandparents: 0%","hinglish":"Dada-dadi: 0%","hi":"दादा-दादी: 0%"}
+     }
+    ],
+    "rows": [
+     ["avg"],
+     ["g1","g2"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"100 people tried it. 90 were understood. Sounds good.","hinglish":"100 logon ne try kiya. 90 ko samjha. Achha lagta hai.","hi":"100 लोगों ने आज़माया। 90 को समझा। अच्छा लगता है।"},
+     "focus": "avg"
+    },
+    {
+     "narration": {"en":"90 of them were city adults, and all 90 worked.","hinglish":"90 shehar ke bade the, aur sab 90 sahi.","hi":"90 शहर के बड़े थे, और सब 90 सही।"},
+     "focus": "g1"
+    },
+    {
+     "narration": {"en":"10 were grandparents, and not one was understood.","hinglish":"10 dada-dadi the, aur ek ko bhi nahi samjha.","hi":"10 दादा-दादी थे, और एक को भी नहीं समझा।"},
+     "focus": "g2"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Three ways to make it fairer.","hinglish":"Fair banane ke teen tareeke.","hi":"निष्पक्ष बनाने के तीन तरीक़े।"},
+   "visual": "diagram",
+   "narration": {"en":"You can do all three without writing code.","hinglish":"Teeno bina code ke ho sakte hain.","hi":"तीनों बिना कोड के हो सकते हैं।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "who",
+      "icon": "📋",
+      "label": {"en":"List who will use it","hinglish":"List banao kaun istemaal karega","hi":"सूची बनाओ कौन इस्तेमाल करेगा"}
+     },
+     {
+      "id": "bal",
+      "icon": "⚖️",
+      "label": {"en":"Enough from each group","hinglish":"Har group se kaafi","hi":"हर ग्रुप से काफ़ी"}
+     },
+     {
+      "id": "tst",
+      "icon": "🔍",
+      "label": {"en":"Test each group","hinglish":"Har group test karo","hi":"हर ग्रुप जाँचो"}
+     },
+     {
+      "id": "say",
+      "icon": "📝",
+      "label": {"en":"Write what it cannot do","hinglish":"Likho kya nahi kar sakta","hi":"लिखो क्या नहीं कर सकता"}
+     }
+    ],
+    "rows": [
+     ["who","bal"],
+     ["tst","say"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Children, grandparents, village and city, fast and slow speakers.","hinglish":"Bachche, buzurg, gaon, shehar, tez aur dheere bolne wale.","hi":"बच्चे, बुज़ुर्ग, गाँव, शहर, तेज़ और धीरे बोलने वाले।"},
+     "focus": "who"
+    },
+    {
+     "narration": {"en":"Do not take only the people who are easy to reach.","hinglish":"Sirf unhe mat lo jo aasaani se mil jaayein.","hi":"सिर्फ़ उन्हें मत लो जो आसानी से मिल जाएँ।"},
+     "focus": "bal"
+    },
+    {
+     "narration": {"en":"One score for each group, side by side.","hinglish":"Har group ka alag score, saath-saath.","hi":"हर ग्रुप का अलग स्कोर, साथ-साथ।"},
+     "focus": "tst"
+    },
+    {
+     "narration": {"en":"\"Not tested on children under 6.\" Honest words protect people.","hinglish":"\"6 saal se chhote bachchon par test nahi hua.\" Imaandaar shabd logon ko bachate hain.","hi":"\"6 साल से छोटे बच्चों पर जाँचा नहीं गया।\" ईमानदार शब्द लोगों को बचाते हैं।"},
+     "focus": "say"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"fair"},
+  "goal": {"en":"You have only 12 recordings. Share them so that the phone understands every group.","hinglish":"Tumhare paas sirf 12 recording hain. Aise baanto ki phone har group ko samjhe.","hi":"तुम्हारे पास सिर्फ़ 12 रिकॉर्डिंग हैं। ऐसे बाँटो कि फ़ोन हर ग्रुप को समझे।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Where unfair data comes from","hinglish":"Unfair data aata kahan se hai","hi":"पक्षपाती डेटा आता कहाँ से है"},
+   "body": {"en":"Usually nobody plans it. The team records its own friends, so everyone sounds alike. Or old records carry old habits: if a job was given only to men for years, an AI trained on those records learns that \"good worker\" means \"man\". The machine copies the past. It has no idea that the past was unfair.","hinglish":"Aksar koi jaankar nahi karta. Team apne doston ko record karti hai, to sab ek jaise bolte hain. Ya purane record mein purani aadat hoti hai: saalon tak naukri sirf mardon ko mili, to un record se seekha AI maan leta hai ki \"achha worker\" matlab \"mard\". Machine beete kal ki nakal karti hai. Use nahi pata ki beeta kal unfair tha.","hi":"अक्सर कोई जानकर नहीं करता। टीम अपने दोस्तों को रिकॉर्ड करती है, तो सब एक जैसे बोलते हैं। या पुराने रिकॉर्ड में पुरानी आदत होती है: सालों तक नौकरी सिर्फ़ मर्दों को मिली, तो उन रिकॉर्ड से सीखा AI मान लेता है कि \"अच्छा कर्मचारी\" मतलब \"मर्द\"। मशीन बीते कल की नक़ल करती है। उसे नहीं पता कि बीता कल पक्षपाती था।"},
+   "analogy": {"en":"Learn cooking only from people who love chilli, and you will think everyone likes it hot.","hinglish":"Sirf teekha khaane walon se khaana banana seekho, to lagega sabko teekha pasand hai.","hi":"सिर्फ़ तीखा खाने वालों से खाना बनाना सीखो, तो लगेगा सबको तीखा पसंद है।"}
+  },
+  {
+   "heading": {"en":"More data is not always the cure","hinglish":"Zyada data hamesha ilaaj nahi","hi":"ज़्यादा डेटा हमेशा इलाज नहीं"},
+   "body": {"en":"Ten thousand more recordings of city adults will not help Nani. What helps is a few hundred of people who speak like Nani. So ask \"more of whom?\" and not only \"how much more?\". And ask those people first, with real consent.","hinglish":"Shehar ke badon ki das hazaar aur recording Nani ki madad nahi karengi. Madad karengi Nani jaise bolne walon ki kuch sau. Isliye sirf \"kitna aur?\" nahi, \"kiska aur?\" poochho. Aur un logon se pehle poochho, asli consent ke saath.","hi":"शहर के बड़ों की दस हज़ार और रिकॉर्डिंग नानी की मदद नहीं करेंगी। मदद करेंगी नानी जैसे बोलने वालों की कुछ सौ। इसलिए सिर्फ़ \"कितना और?\" नहीं, \"किसका और?\" पूछो। और उन लोगों से पहले पूछो, असली सहमति के साथ।"},
+   "realExample": {"en":"India's Bhashini project invites people to give voice and text in many Indian languages, so that machines understand more of us.","hinglish":"India ka Bhashini project logon se kai Indian bhashaon mein awaaz aur text maangta hai, taaki machine hum mein se zyada logon ko samjhe.","hi":"भारत का भाषिणी प्रोजेक्ट लोगों से कई भारतीय भाषाओं में आवाज़ और टेक्स्ट माँगता है, ताकि मशीन हममें से ज़्यादा लोगों को समझे।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Look at the people in one advertisement, one textbook chapter or one cartoon. Who is there? Who is missing? Make a small table.","hinglish":"Ek vigyaapan, kitaab ke ek chapter ya ek cartoon ke log dekho. Kaun hai? Kaun nahi hai? Chhoti table banao.","hi":"एक विज्ञापन, किताब के एक चैप्टर या एक कार्टून के लोग देखो। कौन है? कौन नहीं है? छोटी तालिका बनाओ।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"A face app fails often for people with darker skin. The most likely reason?","hinglish":"Face app gehre rang ke logon par aksar fail hota hai. Sabse badi wajah kya ho sakti hai?","hi":"फ़ेस ऐप गहरे रंग के लोगों पर अक्सर फ़ेल होता है। सबसे बड़ी वजह क्या हो सकती है?"},
+    "options": [
+     {"en":"Their faces are wrong","hinglish":"Unke chehre galat hain","hi":"उनके चेहरे ग़लत हैं"},
+     {"en":"The phone is old","hinglish":"Phone purana hai","hi":"फ़ोन पुराना है"},
+     {"en":"Too few such faces in its examples","hinglish":"Uske examples mein aise chehre bahut kam the","hi":"उसके उदाहरणों में ऐसे चेहरे बहुत कम थे"}
+    ],
+    "answer": 2,
+    "explain": {"en":"The fault is in the data, never in the person.","hinglish":"Galti data mein hai, insaan mein nahi.","hi":"ग़लती डेटा में है, इंसान में नहीं।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "short",
+    "prompt": {"en":"50 children tried an app and 20 of them were not understood. How many per cent were understood?","hinglish":"50 bachchon ne app chalaya, 20 ko nahi samjha. Kitne per cent ko samjha?","hi":"50 बच्चों ने ऐप चलाया, 20 को नहीं समझा। कितने प्रतिशत को समझा?"},
+    "answer": ["60","60%","60 %","60 percent","60 per cent"],
+    "explain": {"en":"30 of 50 were understood: 60%.","hinglish":"50 mein 30 ko samjha: 60%.","hi":"50 में 30 को समझा: 60%।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"Which steps make a dataset fairer? Choose all.","hinglish":"Kaun se step dataset ko fair banate hain? Sab chuno.","hi":"कौन से कदम डेटासेट को निष्पक्ष बनाते हैं? सब चुनो।"},
+    "options": [
+     {"en":"Record people from many places and ages","hinglish":"Kai jagah aur umar ke log record karo","hi":"कई जगह और उम्र के लोग रिकॉर्ड करो"},
+     {"en":"Use only your own class","hinglish":"Sirf apni class lo","hi":"सिर्फ़ अपनी क्लास लो"},
+     {"en":"Test each group on its own","hinglish":"Har group alag test karo","hi":"हर ग्रुप अलग जाँचो"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"Your own class is easy to reach, and that is exactly the trap.","hinglish":"Apni class aasaani se milti hai, yahi to jaal hai.","hi":"अपनी क्लास आसानी से मिलती है, यही तो जाल है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"You cannot find any recordings of small children in time. What is most honest?","hinglish":"Chhote bachchon ki recording time par nahi mili. Sabse imaandaar kya hai?","hi":"छोटे बच्चों की रिकॉर्डिंग समय पर नहीं मिली। सबसे ईमानदार क्या है?"},
+    "options": [
+     {"en":"Say clearly that it is not tested for them","hinglish":"Saaf likho ki unke liye test nahi hua","hi":"साफ़ लिखो कि उनके लिए जाँचा नहीं गया"},
+     {"en":"Hope that nobody notices","hinglish":"Ummeed karo koi dhyaan na de","hi":"उम्मीद करो कोई ध्यान न दे"},
+     {"en":"Say \"works for everyone\"","hinglish":"Likho \"sabke liye\"","hi":"लिखो \"सबके लिए\""}
+    ],
+    "answer": 0,
+    "explain": {"en":"Then a parent can decide with the truth in hand.","hinglish":"Tab parent sach jaankar tay kar sakte hain.","hi":"तब माता-पिता सच जानकर तय कर सकते हैं।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"fair"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 8 AI (data and fairness)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"Bhashini: National Language Translation Mission","url":"https://bhashini.gov.in/","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

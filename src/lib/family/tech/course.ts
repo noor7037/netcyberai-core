@@ -1,6 +1,6 @@
 // The Tech & AI Lab course as one child sees it (C660): one class of the syllabus, in teaching order, built on the
 // server from the catalogue the parent's choices leave visible. The phone receives only these cards, never the whole
-// catalogue of 304 lessons.
+// catalogue of 325 lessons.
 
 import { AREAS, areaOfStrand, type AreaId } from './areas';
 import { MILESTONE_BADGES, unitBadges } from './badges';

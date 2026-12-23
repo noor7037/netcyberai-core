@@ -1,4 +1,5 @@
 // C660: the class-by-class syllabus, the eight topics a parent chooses from, and which lesson comes next.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { AREAS, areasOn, strandsOffFor, toggleArea } from '@/lib/family/tech/areas';
 import { techlabToBlocks } from '@/lib/family/tech/blocks';
@@ -88,7 +89,28 @@ describe('the topics a parent chooses from', () => {
     expect(view.basics.every((lesson) => lesson.home < 7)).toBe(true);
     expect(view.aheadClass).toBe(8);
     expect(view.labs.map((lab) => lab.id)).toContain('ai-lab');
-    expect(areaView(catalog, 11, 'computer', labUse()).from).toBe(10); // nothing new in Class 11: the class below
+  });
+
+  it('has new lessons for every topic in every class, and falls back to the class below when a choice leaves none (C662)', () => {
+    for (const area of AREAS) for (const plan of plans) expect(areaView(catalog, plan.level, area.id, labUse()).from, `${area.id} in Class ${plan.level}`).toBeNull();
+    const thin = { ...catalog, units: catalog.units.map((unit) => ({ ...unit, lessons: unit.lessons.filter((lesson) => !(lesson.home === 11 && unit.strand === 'hw') && !(lesson.home === 11 && unit.strand === 'os')) })) };
+    expect(areaView(thin, 11, 'computer', labUse()).from).toBe(10);
+  });
+});
+
+describe('the idea lab (C662)', () => {
+  it('has an activity for every lesson that opens it, and the lesson checks for that same one', () => {
+    const page = readFileSync('content/tech/labs/L2/idea-lab.html', 'utf8');
+    const modes = new Set([...page.matchAll(/^ (\w+):\{kind:'/gm)].map((match) => match[1]));
+    const using = lessons.map((lesson) => lessonById(lesson.key)!).filter((lesson) => lesson.play?.lab === 'idea-lab');
+    expect(using.length).toBeGreaterThanOrEqual(21);
+    for (const lesson of using) {
+      const mode = (lesson.play!.config as { mode: string }).mode;
+      expect(modes, lesson.id).toContain(mode);
+      expect(lesson.try?.questions?.find((question) => question.type === 'lab-check')?.answer, lesson.id).toEqual({ lab: 'idea-lab', event: 'mission:complete', mode });
+      expect(lesson.around, lesson.id).toBeTruthy();
+    }
+    expect(new Set(using.map((lesson) => (lesson.play!.config as { mode: string }).mode)).size).toBe(modes.size);
   });
 });
 

@@ -1,0 +1,254 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.thinking-logic.09",
+ "level": 1,
+ "classes": [5],
+ "unit": "thinking-logic",
+ "title": {"en":"Keep what matters, leave the rest","hinglish":"Zaroori rakho, baaki chhodo","hi":"ज़रूरी रखो, बाक़ी छोड़ो"},
+ "minutes": 8,
+ "xp": 35,
+ "prereq": ["L1.thinking-logic.05"],
+ "topics": ["prog.sequence"],
+ "outcomes": [
+  {"en":"Choose which details a job needs.","hinglish":"Chun sakte ho ki kaam ko kaun si baatein chahiye.","hi":"चुन सकते हो कि काम को कौन सी बातें चाहिए।"},
+  {"en":"See that the same thing can be drawn in different ways for different jobs.","hinglish":"Samajh sakte ho ki ek hi cheez alag kaam ke liye alag dikhayi jaati hai.","hi":"समझ सकते हो कि एक ही चीज़ अलग काम के लिए अलग दिखाई जाती है।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, a friend is coming to your home alone for the first time and says, \"Send me a map.\"","hinglish":"{{name}}, ek dost pehli baar akele tumhare ghar aa raha hai aur kehta hai, \"Naksha bhej do.\"","hi":"{{name}}, एक दोस्त पहली बार अकेले तुम्हारे घर आ रहा है और कहता है, \"नक़्शा भेज दो।\""},
+  "question": {"en":"You know a hundred things about the way. Which ones do you draw?","hinglish":"Raaste ke baare mein tum sau baatein jaante ho. Kaun si banaoge?","hi":"रास्ते के बारे में तुम सौ बातें जानते हो। कौन सी बनाओगे?"}
+ },
+ "predict": {
+  "prompt": {"en":"Which map helps your friend most?","hinglish":"Dost ko sabse zyada kaun sa naksha madad karega?","hi":"दोस्त को सबसे ज़्यादा कौन सा नक़्शा मदद करेगा?"},
+  "options": [
+   {"en":"Three turns and two landmarks","hinglish":"Teen mod aur do nishaani","hi":"तीन मोड़ और दो निशानी"},
+   {"en":"Every house, tree, dog and shop on the way","hinglish":"Raaste ka har ghar, ped, kutta aur dukaan","hi":"रास्ते का हर घर, पेड़, कुत्ता और दुकान"},
+   {"en":"Only a drawing of your home","hinglish":"Sirf tumhare ghar ka chitra","hi":"सिर्फ़ तुम्हारे घर का चित्र"}
+  ],
+  "answer": 0,
+  "explain": {"en":"Too much hides the turns. Too little loses your friend. A good map keeps only what the job needs.","hinglish":"Zyada baatein mod chhupa deti hain. Kam baatein dost ko bhatka deti hain. Achha naksha wahi rakhta hai jo kaam ko chahiye.","hi":"ज़्यादा बातें मोड़ छिपा देती हैं। कम बातें दोस्त को भटका देती हैं। अच्छा नक़्शा वही रखता है जो काम को चाहिए।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell someone what you left out of your map and why.","hinglish":"Kisi ko batao ki nakshe mein kya chhoda aur kyun.","hi":"किसी को बताओ कि नक़्शे में क्या छोड़ा और क्यों।"},
+  "checklist": [
+   {"en":"I can say what job the map is for.","hinglish":"Bata sakte hain ki naksha kis kaam ka hai.","hi":"बता सकते हैं कि नक़्शा किस काम का है।"},
+   {"en":"I kept the turns and the landmarks.","hinglish":"Mod aur nishaani rakhi.","hi":"मोड़ और निशानी रखी।"},
+   {"en":"I left out true things that do not help.","hinglish":"Sach par bekaar baatein chhod di.","hi":"सच पर बेकार बातें छोड़ दीं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Abstraction","en":"Keeping what matters for the job and leaving out the rest","hinglish":"Kaam ki baat rakhna, baaki chhod dena","hi":"काम की बात रखना, बाक़ी छोड़ देना"},
+  {"term":"Landmark","en":"A fixed thing that is easy to spot","hinglish":"Pakki jagah jo aasaani se dikh jaaye","hi":"पक्की जगह जो आसानी से दिख जाए"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"From the real road to the map.","hinglish":"Asli sadak se nakshe tak.","hi":"असली सड़क से नक़्शे तक।"},
+   "visual": "diagram",
+   "narration": {"en":"The real road has everything. The map has only what your friend needs.","hinglish":"Asli sadak par sab kuch hai. Nakshe mein sirf woh jo dost ko chahiye.","hi":"असली सड़क पर सब कुछ है। नक़्शे में सिर्फ़ वह जो दोस्त को चाहिए।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "real",
+      "icon": "🏘️",
+      "label": {"en":"The real road","hinglish":"Asli sadak","hi":"असली सड़क"}
+     },
+     {
+      "id": "ask",
+      "icon": "🤔",
+      "label": {"en":"Does it help find the way?","hinglish":"Kya raasta dhoondhne mein madad hai?","hi":"क्या रास्ता ढूँढने में मदद है?"}
+     },
+     {
+      "id": "map",
+      "icon": "🗺️",
+      "label": {"en":"The map","hinglish":"Naksha","hi":"नक़्शा"}
+     },
+     {
+      "id": "out",
+      "icon": "🐕",
+      "label": {"en":"Left out","hinglish":"Chhod diya","hi":"छोड़ दिया"}
+     }
+    ],
+    "rows": [
+     ["real","ask"],
+     ["map","out"]
+    ],
+    "links": [
+     {
+      "from": "ask",
+      "to": "map",
+      "label": {"en":"yes","hinglish":"haan","hi":"हाँ"}
+     },
+     {
+      "from": "ask",
+      "to": "out",
+      "label": {"en":"no","hinglish":"nahi","hi":"नहीं"}
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Trees, dogs, shops, colours, sounds. It is too much.","hinglish":"Ped, kutte, dukaanein, rang, awaazein. Bahut zyada hai.","hi":"पेड़, कुत्ते, दुकानें, रंग, आवाज़ें। बहुत ज़्यादा है।"},
+     "focus": "real"
+    },
+    {
+     "narration": {"en":"For each thing ask one question: does it help find the way?","hinglish":"Har cheez par ek sawaal: kya raasta dhoondhne mein madad hai?","hi":"हर चीज़ पर एक सवाल: क्या रास्ता ढूँढने में मदद है?"},
+     "focus": "ask"
+    },
+    {
+     "narration": {"en":"Yes: the left turn, the railway gate, the clinic.","hinglish":"Haan: baayan mod, railway phatak, clinic.","hi":"हाँ: बायाँ मोड़, रेलवे फाटक, क्लिनिक।"},
+     "focus": "map"
+    },
+    {
+     "narration": {"en":"No: the sleeping dog. It is true, but it will be gone tomorrow.","hinglish":"Nahi: sota hua kutta. Sach hai, par kal nahi hoga.","hi":"नहीं: सोता हुआ कुत्ता। सच है, पर कल नहीं होगा।"},
+     "focus": "out"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"One school, three different drawings.","hinglish":"Ek school, teen alag chitra.","hi":"एक स्कूल, तीन अलग चित्र।"},
+   "visual": "diagram",
+   "narration": {"en":"What you keep depends on who asks.","hinglish":"Kya rakhna hai, yeh poochhne wale par hai.","hi":"क्या रखना है, यह पूछने वाले पर है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "sch",
+      "icon": "🏫",
+      "label": {"en":"The school","hinglish":"School","hi":"स्कूल"}
+     },
+     {
+      "id": "bus",
+      "icon": "🚌",
+      "label": {"en":"Bus driver","hinglish":"Bus driver","hi":"बस ड्राइवर"}
+     },
+     {
+      "id": "fire",
+      "icon": "🧯",
+      "label": {"en":"Fire drill","hinglish":"Fire drill","hi":"फ़ायर ड्रिल"}
+     },
+     {
+      "id": "new",
+      "icon": "🎒",
+      "label": {"en":"New student","hinglish":"Naya student","hi":"नया छात्र"}
+     }
+    ],
+    "rows": [
+     ["sch"],
+     ["bus","fire","new"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"The driver needs the gate and the road.","hinglish":"Driver ko gate aur sadak chahiye.","hi":"ड्राइवर को गेट और सड़क चाहिए।"},
+     "focus": "bus"
+    },
+    {
+     "narration": {"en":"A fire drill needs doors, stairs and the open ground.","hinglish":"Fire drill ko darwaze, seedhi aur khula maidaan chahiye.","hi":"फ़ायर ड्रिल को दरवाज़े, सीढ़ी और खुला मैदान चाहिए।"},
+     "focus": "fire"
+    },
+    {
+     "narration": {"en":"A new student needs the classroom, water and toilet.","hinglish":"Naye student ko classroom, paani aur toilet chahiye.","hi":"नए छात्र को क्लासरूम, पानी और टॉयलेट चाहिए।"},
+     "focus": "new"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"keep"},
+  "goal": {"en":"Choose what goes on the map for your friend and what you leave out.","hinglish":"Chuno ki dost ke nakshe par kya jaayega aur kya chhodoge.","hi":"चुनो कि दोस्त के नक़्शे पर क्या जाएगा और क्या छोड़ोगे।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"True is not the same as useful","hinglish":"Sach aur kaam ka, alag baatein hain","hi":"सच और काम का, अलग बातें हैं"},
+   "body": {"en":"Every detail you leave out was true. You left it out because it did not help this job. Change the job and the answer changes. A painter would keep the colours and throw away the turns.","hinglish":"Jo baatein chhodi woh sach thi. Chhoda isliye kyunki is kaam mein madad nahi karti thi. Kaam badlo to jawab badlega. Painter rang rakhega aur mod chhod dega.","hi":"जो बातें छोड़ीं वे सच थीं। छोड़ा इसलिए क्योंकि इस काम में मदद नहीं करती थीं। काम बदलो तो जवाब बदलेगा। पेंटर रंग रखेगा और मोड़ छोड़ देगा।"},
+   "analogy": {"en":"Your school bag for a picnic is not your bag for an exam. Same bag, different job.","hinglish":"Picnic ka bag exam wala bag nahi hota. Bag wahi, kaam alag.","hi":"पिकनिक का बैग परीक्षा वाला बैग नहीं होता। बैग वही, काम अलग।"}
+  },
+  {
+   "heading": {"en":"Computers need this most","hinglish":"Computer ko iski sabse zyada zaroorat hai","hi":"कंप्यूटर को इसकी सबसे ज़्यादा ज़रूरत है"},
+   "body": {"en":"A computer cannot hold the whole world. For a bus app, a bus is only a number, a place and a time. Its colour, its horn and its driver's favourite song are left out. The person who makes the app decides what to keep.","hinglish":"Computer mein poori duniya nahi aa sakti. Bus app ke liye bus sirf ek number, ek jagah aur ek time hai. Uska rang, horn aur driver ka pasandida gaana chhod diya. Kya rakhna hai, yeh app banane wala tay karta hai.","hi":"कंप्यूटर में पूरी दुनिया नहीं आ सकती। बस ऐप के लिए बस सिर्फ़ एक नंबर, एक जगह और एक समय है। उसका रंग, हॉर्न और ड्राइवर का पसंदीदा गाना छोड़ दिया। क्या रखना है, यह ऐप बनाने वाला तय करता है।"},
+   "realExample": {"en":"A metro map bends the real tracks into straight lines. Distances are not true, but changing trains becomes easy.","hinglish":"Metro ka naksha asli patri ko seedhi line bana deta hai. Doori sahi nahi, par train badalna aasaan ho jaata hai.","hi":"मेट्रो का नक़्शा असली पटरी को सीधी लाइन बना देता है। दूरी सही नहीं, पर ट्रेन बदलना आसान हो जाता है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Draw a map from your gate to the nearest shop with at most five things on it. Can someone follow it?","hinglish":"Apne gate se sabse paas ki dukaan ka naksha banao, zyada se zyada paanch cheezon ke saath. Kya koi use dekhkar pahunch sakta hai?","hi":"अपने गेट से सबसे पास की दुकान का नक़्शा बनाओ, ज़्यादा से ज़्यादा पाँच चीज़ों के साथ। क्या कोई उसे देखकर पहुँच सकता है?"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"You write a contact in a phone. Which detail do you need?","hinglish":"Phone mein contact save karna hai. Kaun si baat chahiye?","hi":"फ़ोन में कॉन्टैक्ट सेव करना है। कौन सी बात चाहिए?"},
+    "options": [
+     {"en":"The colour of their shirt","hinglish":"Unki shirt ka rang","hi":"उनकी शर्ट का रंग"},
+     {"en":"Their number","hinglish":"Unka number","hi":"उनका नंबर"},
+     {"en":"What they ate today","hinglish":"Aaj kya khaya","hi":"आज क्या खाया"}
+    ],
+    "answer": 1,
+    "explain": {"en":"The job is calling, and calling needs the number.","hinglish":"Kaam hai call karna, aur uske liye number chahiye.","hi":"काम है कॉल करना, और उसके लिए नंबर चाहिए।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {"en":"Match each person to what they need to know about a mango.","hinglish":"Har insaan ko aam ke baare mein kya chahiye, milao.","hi":"हर इंसान को आम के बारे में क्या चाहिए, मिलाओ।"},
+    "options": {
+     "left": [
+      {"en":"Truck driver","hinglish":"Truck driver","hi":"ट्रक ड्राइवर"},
+      {"en":"Child","hinglish":"Bachcha","hi":"बच्चा"},
+      {"en":"Painter","hinglish":"Painter","hi":"पेंटर"}
+     ],
+     "right": [
+      {"en":"its shape and colour","hinglish":"shape aur rang","hi":"आकार और रंग"},
+      {"en":"its taste","hinglish":"swaad","hi":"स्वाद"},
+      {"en":"its weight","hinglish":"wazan","hi":"वज़न"}
+     ]
+    },
+    "answer": [
+     [0,2],
+     [1,1],
+     [2,0]
+    ],
+    "explain": {"en":"Same mango, three jobs, three details.","hinglish":"Aam wahi, kaam teen, baatein teen.","hi":"आम वही, काम तीन, बातें तीन।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"You make a card for a library book. What do you keep? Choose all.","hinglish":"Library ki kitaab ka card banana hai. Kya rakhoge? Sab chuno.","hi":"लाइब्रेरी की किताब का कार्ड बनाना है। क्या रखोगे? सब चुनो।"},
+    "options": [
+     {"en":"Name of the book","hinglish":"Kitaab ka naam","hi":"किताब का नाम"},
+     {"en":"How it smells","hinglish":"Uski khushboo","hi":"उसकी ख़ुशबू"},
+     {"en":"Which shelf it is on","hinglish":"Kis shelf par hai","hi":"किस शेल्फ़ पर है"},
+     {"en":"Who wrote it","hinglish":"Kisne likhi","hi":"किसने लिखी"}
+    ],
+    "answer": [0,2,3],
+    "explain": {"en":"The card's job is to help someone find the book.","hinglish":"Card ka kaam kitaab dhoondhne mein madad karna hai.","hi":"कार्ड का काम किताब ढूँढने में मदद करना है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"A weather app shows only a sun and \"32°\". What did it leave out?","hinglish":"Weather app sirf suraj aur \"32°\" dikhata hai. Usne kya chhoda?","hi":"मौसम ऐप सिर्फ़ सूरज और \"32°\" दिखाता है। उसने क्या छोड़ा?"},
+    "options": [
+     {"en":"Nothing at all","hinglish":"Kuch bhi nahi","hi":"कुछ भी नहीं"},
+     {"en":"The temperature","hinglish":"Temperature","hi":"तापमान"},
+     {"en":"Wind, clouds and much more, because most people only want this","hinglish":"Hawa, baadal aur bahut kuch, kyunki zyaadatar log yahi jaanna chahte hain","hi":"हवा, बादल और बहुत कुछ, क्योंकि ज़्यादातर लोग यही जानना चाहते हैं"}
+    ],
+    "answer": 2,
+    "explain": {"en":"A farmer or a pilot would need a different picture.","hinglish":"Kisaan ya pilot ko alag jaankari chahiye hogi.","hi":"किसान या पायलट को अलग जानकारी चाहिए होगी।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"keep"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 3 to 8 (abstract thinking)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

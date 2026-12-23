@@ -1,0 +1,225 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.os-internals.07",
+ "level": 3,
+ "classes": [11,12],
+ "unit": "os-internals",
+ "title": {"en":"Deleted is not gone","hinglish":"Delete kiya, par gaya nahi","hi":"डिलीट किया, पर गया नहीं"},
+ "minutes": 12,
+ "xp": 60,
+ "prereq": ["L3.os-internals.04"],
+ "topics": ["hw.storage","os.files-folders","cyber.privacy-sharing"],
+ "outcomes": [
+  {"en":"Explain what really happens on a disk when you delete a file.","hinglish":"Samjha sakte ho ki file delete karne par disk par sach mein kya hota hai.","hi":"समझा सकते हो कि फ़ाइल डिलीट करने पर डिस्क पर सच में क्या होता है।"},
+  {"en":"Say when a deleted file can be recovered, and when it cannot.","hinglish":"Bata sakte ho ki delete ki hui file kab wapas aa sakti hai aur kab nahi.","hi":"बता सकते हो कि डिलीट की हुई फ़ाइल कब वापस आ सकती है और कब नहीं।"},
+  {"en":"Clear a phone safely before giving it away.","hinglish":"Phone kisi ko dene se pehle surakshit tareeke se khaali kar sakte ho.","hi":"फ़ोन किसी को देने से पहले सुरक्षित तरीक़े से ख़ाली कर सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, your family is selling an old phone. You deleted all the photos. The buyer's nephew says he can \"bring things back\".","hinglish":"{{name}}, tumhara parivaar purana phone bech raha hai. Tumne saari photo delete kar di. Kharidne wale ka bhatija kehta hai, \"Main wapas laa sakta hoon.\"","hi":"{{name}}, तुम्हारा परिवार पुराना फ़ोन बेच रहा है। तुमने सारी फ़ोटो डिलीट कर दीं। ख़रीदने वाले का भतीजा कहता है, \"मैं वापस ला सकता हूँ।\""},
+  "question": {"en":"Is he bluffing?","hinglish":"Kya woh jhooth bol raha hai?","hi":"क्या वह झूठ बोल रहा है?"}
+ },
+ "predict": {
+  "prompt": {"en":"You delete a 2 GB video and it goes in less than a second. Copying it took a minute. Why so quick?","hinglish":"2 GB ka video ek second se kam mein delete ho gaya. Copy karne mein ek minute laga tha. Itni jaldi kyun?","hi":"2 GB का वीडियो एक सेकंड से कम में डिलीट हो गया। कॉपी करने में एक मिनट लगा था। इतनी जल्दी क्यों?"},
+  "options": [
+   {"en":"Erasing is always quicker than writing","hinglish":"Mitaana hamesha likhne se tez hota hai","hi":"मिटाना हमेशा लिखने से तेज़ होता है"},
+   {"en":"It only removes the name and marks the space as free","hinglish":"Sirf naam hatata hai aur jagah ko khaali likh deta hai","hi":"सिर्फ़ नाम हटाता है और जगह को ख़ाली लिख देता है"},
+   {"en":"The file is sent to the internet","hinglish":"File internet par bhej di jaati hai","hi":"फ़ाइल इंटरनेट पर भेज दी जाती है"}
+  ],
+  "answer": 1,
+  "explain": {"en":"The file system forgets where the file is. The data stays in its blocks until something else is written over it.","hinglish":"File system bhool jaata hai ki file kahan hai. Data apne blocks mein rehta hai, jab tak uske upar kuch aur na likha jaaye.","hi":"फ़ाइल सिस्टम भूल जाता है कि फ़ाइल कहाँ है। डेटा अपने ब्लॉक में रहता है, जब तक उसके ऊपर कुछ और न लिखा जाए।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to a grown-up at home how to clear a phone before selling it, and why deleting photos is not enough.","hinglish":"Ghar ke bade ko samjhao ki phone bechne se pehle kaise khaali karein, aur sirf photo delete karna kaafi kyun nahi.","hi":"घर के बड़े को समझाओ कि फ़ोन बेचने से पहले कैसे ख़ाली करें, और सिर्फ़ फ़ोटो डिलीट करना काफ़ी क्यों नहीं।"},
+  "checklist": [
+   {"en":"Delete removes the name, not the data.","hinglish":"Delete naam hatata hai, data nahi.","hi":"डिलीट नाम हटाता है, डेटा नहीं।"},
+   {"en":"New data can overwrite the old blocks.","hinglish":"Naya data purane blocks ke upar likh sakta hai.","hi":"नया डेटा पुराने ब्लॉक के ऊपर लिख सकता है।"},
+   {"en":"On an encrypted phone, a reset destroys the key.","hinglish":"Encrypted phone mein reset karne se key nasht ho jaati hai.","hi":"एन्क्रिप्टेड फ़ोन में रीसेट करने से कुंजी नष्ट हो जाती है।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Data recovery","en":"Bringing back files whose blocks have not been overwritten yet","hinglish":"Un files ko wapas laana jinke blocks par abhi kuch aur nahi likha gaya","hi":"उन फ़ाइलों को वापस लाना जिनके ब्लॉक पर अभी कुछ और नहीं लिखा गया"},
+  {"term":"Overwrite","en":"To write new data on top of old data","hinglish":"Purane data ke upar naya data likhna","hi":"पुराने डेटा के ऊपर नया डेटा लिखना"},
+  {"term":"Cryptographic erase","en":"Destroying the secret key so that scrambled data can never be read","hinglish":"Secret key nasht karna, taaki scrambled data kabhi padha na ja sake","hi":"गुप्त कुंजी नष्ट करना, ताकि उलझा डेटा कभी पढ़ा न जा सके"},
+  {"term":"TRIM","en":"A message that tells an SSD which blocks are free, so it can clear them","hinglish":"SSD ko batana ki kaun se blocks khaali hain, taaki woh unhe saaf kar sake","hi":"SSD को बताना कि कौन से ब्लॉक ख़ाली हैं, ताकि वह उन्हें साफ़ कर सके"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Three things happen to a file's blocks.","hinglish":"File ke blocks ke saath teen cheezein hoti hain.","hi":"फ़ाइल के ब्लॉक के साथ तीन चीज़ें होती हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"Follow four blocks of one photo.","hinglish":"Ek photo ke chaar blocks ko follow karo.","hi":"एक फ़ोटो के चार ब्लॉक पर नज़र रखो।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "live",
+      "icon": "🖼️",
+      "label": {"en":"In use","hinglish":"Istemaal mein","hi":"इस्तेमाल में"}
+     },
+     {
+      "id": "del",
+      "icon": "🏷️",
+      "label": {"en":"Deleted: name gone","hinglish":"Delete: naam gaya","hi":"डिलीट: नाम गया"}
+     },
+     {
+      "id": "over",
+      "icon": "✏️",
+      "label": {"en":"Overwritten","hinglish":"Upar likha gaya","hi":"ऊपर लिखा गया"}
+     }
+    ],
+    "rows": [
+     ["live","del","over"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"The file system's list says: photo, blocks 1 to 4.","hinglish":"File system ki list kehti hai: photo, block 1 se 4.","hi":"फ़ाइल सिस्टम की सूची कहती है: फ़ोटो, ब्लॉक 1 से 4।"},
+     "focus": "live"
+    },
+    {
+     "narration": {"en":"That line is removed. The four blocks still hold the photo, so a recovery tool can find it.","hinglish":"Woh line hat gayi. Chaaron blocks mein photo ab bhi hai, isliye recovery tool use dhoondh sakta hai.","hi":"वह लाइन हट गई। चारों ब्लॉक में फ़ोटो अब भी है, इसलिए रिकवरी टूल उसे ढूँढ सकता है।"},
+     "focus": "del"
+    },
+    {
+     "narration": {"en":"A new song is saved on blocks 1 and 2. That half of the photo is gone for good.","hinglish":"Naya gaana block 1 aur 2 par save hua. Photo ka woh aadha hissa hamesha ke liye gaya.","hi":"नया गाना ब्लॉक 1 और 2 पर सेव हुआ। फ़ोटो का वह आधा हिस्सा हमेशा के लिए गया।"},
+     "focus": "over"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Why a reset works on a modern phone.","hinglish":"Naye phone mein reset kyun kaafi hai.","hi":"नए फ़ोन में रीसेट क्यों काफ़ी है।"},
+   "visual": "diagram",
+   "narration": {"en":"It does not erase every block. It destroys the key.","hinglish":"Har block nahi mitaata. Key nasht karta hai.","hi":"हर ब्लॉक नहीं मिटाता। कुंजी नष्ट करता है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "pic",
+      "icon": "🖼️",
+      "label": {"en":"Your photo","hinglish":"Tumhari photo","hi":"तुम्हारी फ़ोटो"}
+     },
+     {
+      "id": "key",
+      "icon": "🔑",
+      "label": {"en":"Secret key","hinglish":"Secret key","hi":"गुप्त कुंजी"}
+     },
+     {
+      "id": "scr",
+      "icon": "▒",
+      "label": {"en":"Scrambled on the chip","hinglish":"Chip par uljha hua","hi":"चिप पर उलझा हुआ"}
+     },
+     {
+      "id": "rst",
+      "icon": "💥",
+      "label": {"en":"Reset: key destroyed","hinglish":"Reset: key nasht","hi":"रीसेट: कुंजी नष्ट"}
+     }
+    ],
+    "rows": [
+     ["pic","key"],
+     ["scr","rst"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"The phone makes a secret key and scrambles everything it saves.","hinglish":"Phone ek secret key banata hai aur jo bhi save karta hai use uljha deta hai.","hi":"फ़ोन एक गुप्त कुंजी बनाता है और जो भी सेव करता है उसे उलझा देता है।"},
+     "focus": "key"
+    },
+    {
+     "narration": {"en":"On the chip there is only noise. You see photos because the key is there.","hinglish":"Chip par sirf shor hai. Photo isliye dikhti hai ki key maujood hai.","hi":"चिप पर सिर्फ़ शोर है। फ़ोटो इसलिए दिखती है कि कुंजी मौजूद है।"},
+     "focus": "scr"
+    },
+    {
+     "narration": {"en":"A reset throws the key away. The noise stays, but nobody can turn it back into a photo.","hinglish":"Reset key ko phenk deta hai. Shor rehta hai, par koi use photo nahi bana sakta.","hi":"रीसेट कुंजी को फेंक देता है। शोर रहता है, पर कोई उसे फ़ोटो नहीं बना सकता।"},
+     "focus": "rst"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"disk"},
+  "goal": {"en":"Try to remove a private photo in three ways. After each one, run the recovery tool.","hinglish":"Ek private photo ko teen tareeke se hatao. Har baar recovery tool chalao.","hi":"एक निजी फ़ोटो को तीन तरीक़े से हटाओ। हर बार रिकवरी टूल चलाओ।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Lost something by mistake? Stop writing","hinglish":"Galti se kuch delete hua? Likhna band karo","hi":"ग़लती से कुछ डिलीट हुआ? लिखना बंद करो"},
+   "body": {"en":"The same fact that worries you can also save you. If you delete a project by mistake, stop using that disk at once. Do not install a recovery app on it, because the installation itself may overwrite your file. Look in the Recycle Bin or the \"Recently deleted\" album first, then in your backup. Best of all is a backup that existed before the accident.","hinglish":"Jo baat darati hai wahi bachati bhi hai. Galti se project delete ho jaaye to turant us disk ka istemaal band karo. Usi disk par recovery app install mat karo, kyunki install hi tumhari file ke upar likh sakta hai. Pehle Recycle Bin ya \"Recently deleted\" dekho, phir backup. Sabse achha woh backup hai jo galti se pehle bana tha.","hi":"जो बात डराती है वही बचाती भी है। ग़लती से प्रोजेक्ट डिलीट हो जाए तो तुरंत उस डिस्क का इस्तेमाल बंद करो। उसी डिस्क पर रिकवरी ऐप इंस्टॉल मत करो, क्योंकि इंस्टॉल ही तुम्हारी फ़ाइल के ऊपर लिख सकता है। पहले Recycle Bin या \"Recently deleted\" देखो, फिर बैकअप। सबसे अच्छा वह बैकअप है जो ग़लती से पहले बना था।"},
+   "analogy": {"en":"Deleting is tearing a line out of a book's index. The chapter is still there for anyone who turns the pages.","hinglish":"Delete karna kitaab ke index se ek line phaadna hai. Chapter ab bhi wahin hai, panne palatne wale ko mil jaayega.","hi":"डिलीट करना किताब की विषय-सूची से एक लाइन फाड़ना है। चैप्टर अब भी वहीं है, पन्ने पलटने वाले को मिल जाएगा।"}
+  },
+  {
+   "heading": {"en":"Hard disk, SSD, pen drive: not the same","hinglish":"Hard disk, SSD, pen drive: ek jaise nahi","hi":"हार्ड डिस्क, SSD, पेन ड्राइव: एक जैसे नहीं"},
+   "body": {"en":"On a hard disk, old blocks can stay for months. On an SSD, the system usually sends TRIM, and the drive clears those blocks by itself later, so recovery often fails, but you cannot be sure when. Many pen drives and memory cards do not do this. To clear a drive properly, overwrite all of it, or use the maker's secure erase, or keep it encrypted from the first day and destroy the key.","hinglish":"Hard disk par purane blocks mahino reh sakte hain. SSD mein system aam taur par TRIM bhejta hai, aur drive baad mein khud woh blocks saaf karti hai, isliye recovery aksar fail hoti hai, par kab, yeh pakka nahi. Bahut si pen drive aur memory card yeh nahi karte. Drive theek se saaf karni ho to poori drive par overwrite karo, ya company ka secure erase chalao, ya pehle din se encrypt rakho aur key nasht karo.","hi":"हार्ड डिस्क पर पुराने ब्लॉक महीनों रह सकते हैं। SSD में सिस्टम आम तौर पर TRIM भेजता है, और ड्राइव बाद में ख़ुद वे ब्लॉक साफ़ करती है, इसलिए रिकवरी अक्सर फ़ेल होती है, पर कब, यह पक्का नहीं। बहुत सी पेन ड्राइव और मेमोरी कार्ड यह नहीं करते। ड्राइव ठीक से साफ़ करनी हो तो पूरी ड्राइव पर ओवरराइट करो, या कंपनी का secure erase चलाओ, या पहले दिन से एन्क्रिप्ट रखो और कुंजी नष्ट करो।"},
+   "realExample": {"en":"Before you give a phone away: back up, sign out of your accounts, take out the SIM and memory card, then factory reset from Settings.","hinglish":"Phone dene se pehle: backup lo, account se sign out karo, SIM aur memory card nikaalo, phir Settings se factory reset karo.","hi":"फ़ोन देने से पहले: बैकअप लो, अकाउंट से साइन आउट करो, SIM और मेमोरी कार्ड निकालो, फिर Settings से factory reset करो।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Make a one-page \"before you sell your phone\" list for your family. Use at most six steps, and write why next to each one.","hinglish":"Apne parivaar ke liye ek page ki list banao: \"phone bechne se pehle\". Zyada se zyada chhah step, aur har ek ke saath wajah.","hi":"अपने परिवार के लिए एक पेज की सूची बनाओ: \"फ़ोन बेचने से पहले\"। ज़्यादा से ज़्यादा छह कदम, और हर एक के साथ वजह।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"You emptied the Recycle Bin of a hard disk. Where is the file's data now?","hinglish":"Hard disk ka Recycle Bin khaali kiya. File ka data ab kahan hai?","hi":"हार्ड डिस्क का Recycle Bin ख़ाली किया। फ़ाइल का डेटा अब कहाँ है?"},
+    "options": [
+     {"en":"Turned into zeros at once","hinglish":"Turant zero ban gaya","hi":"तुरंत ज़ीरो बन गया"},
+     {"en":"In the RAM","hinglish":"RAM mein","hi":"RAM में"},
+     {"en":"Still in its blocks, until they are used again","hinglish":"Apne blocks mein hi, jab tak woh phir istemaal na hon","hi":"अपने ब्लॉक में ही, जब तक वे फिर इस्तेमाल न हों"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Only the entry in the list was removed.","hinglish":"Sirf list se naam hata hai.","hi":"सिर्फ़ सूची से नाम हटा है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"You deleted your only copy of a project from a pen drive. What first?","hinglish":"Pen drive se project ki akeli copy delete ho gayi. Pehle kya karoge?","hi":"पेन ड्राइव से प्रोजेक्ट की अकेली कॉपी डिलीट हो गई। पहले क्या करोगे?"},
+    "options": [
+     {"en":"Stop saving anything on that pen drive","hinglish":"Us pen drive par kuch bhi save karna band","hi":"उस पेन ड्राइव पर कुछ भी सेव करना बंद"},
+     {"en":"Copy new files to it to test it","hinglish":"Test ke liye nayi files copy karo","hi":"जाँचने के लिए नई फ़ाइलें कॉपी करो"},
+     {"en":"Format it again and again","hinglish":"Baar-baar format karo","hi":"बार-बार फ़ॉर्मेट करो"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Every new file may land on top of the old one.","hinglish":"Har nayi file purani ke upar likhi ja sakti hai.","hi":"हर नई फ़ाइल पुरानी के ऊपर लिखी जा सकती है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "order",
+    "prompt": {"en":"Your old phone is going to a stranger. Put the steps in order.","hinglish":"Purana phone kisi anjaan ko dena hai. Steps order mein lagao.","hi":"पुराना फ़ोन किसी अनजान को देना है। कदम क्रम में लगाओ।"},
+    "options": [
+     {"en":"Sign out of your accounts","hinglish":"Apne account se sign out karo","hi":"अपने अकाउंट से साइन आउट करो"},
+     {"en":"Factory reset from Settings","hinglish":"Settings se factory reset karo","hi":"Settings से factory reset करो"},
+     {"en":"Check that it starts like a new phone","hinglish":"Dekho ki naye phone jaisa shuru hota hai","hi":"देखो कि नए फ़ोन जैसा शुरू होता है"},
+     {"en":"Back up what you want to keep","hinglish":"Jo rakhna hai uska backup lo","hi":"जो रखना है उसका बैकअप लो"}
+    ],
+    "answer": [3,0,1,2],
+    "explain": {"en":"Backup comes first, because after the reset there is no way back.","hinglish":"Backup pehle, kyunki reset ke baad wapas nahi ja sakte.","hi":"बैकअप पहले, क्योंकि रीसेट के बाद वापस नहीं जा सकते।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"An encrypted laptop's key is destroyed. All its data blocks are still there. Can the files be read?","hinglish":"Encrypted laptop ki key nasht ho gayi. Saare data blocks abhi bhi hain. Kya files padhi ja sakti hain?","hi":"एन्क्रिप्टेड लैपटॉप की कुंजी नष्ट हो गई। सारे डेटा ब्लॉक अभी भी हैं। क्या फ़ाइलें पढ़ी जा सकती हैं?"},
+    "options": [
+     {"en":"Yes, with any recovery tool","hinglish":"Haan, kisi bhi recovery tool se","hi":"हाँ, किसी भी रिकवरी टूल से"},
+     {"en":"No, without the key the blocks are only noise","hinglish":"Nahi, key ke bina blocks sirf shor hain","hi":"नहीं, कुंजी के बिना ब्लॉक सिर्फ़ शोर हैं"},
+     {"en":"Yes, if you are quick","hinglish":"Haan, agar jaldi karo","hi":"हाँ, अगर जल्दी करो"}
+    ],
+    "answer": 1,
+    "explain": {"en":"This is cryptographic erase, one of the methods in NIST's guide to clearing storage.","hinglish":"Yahi cryptographic erase hai, NIST ki storage saaf karne ki guide ka ek tareeka.","hi":"यही cryptographic erase है, NIST की स्टोरेज साफ़ करने की गाइड का एक तरीक़ा।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"disk"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization","url":"https://csrc.nist.gov/pubs/sp/800/88/r2/final","licence":"fact reference"},
+  {"title":"Android Help: reset your Android device to factory settings","url":"https://support.google.com/android/answer/6088915","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.12",
+ "level": 2,
+ "classes": [7,8],
+ "unit": "ai-ml-intuition",
+ "title": {"en":"AI at work: hospital, farm, school, road","hinglish":"AI kaam par: hospital, khet, school, sadak","hi":"AI काम पर: अस्पताल, खेत, स्कूल, सड़क"},
+ "minutes": 11,
+ "xp": 45,
+ "prereq": ["L2.ai-ml-intuition.05"],
+ "topics": ["ai.everyday-ai","ai.ethics"],
+ "outcomes": [
+  {"en":"Explain one real use of AI in health, farming, school and transport.","hinglish":"Health, kheti, school aur transport mein AI ka ek-ek asli kaam bata sakte ho.","hi":"स्वास्थ्य, खेती, स्कूल और परिवहन में AI का एक-एक असली काम बता सकते हो।"},
+  {"en":"Say which part must stay with a person, and why.","hinglish":"Bata sakte ho kaun sa hissa insaan ke paas rehna chahiye, aur kyun.","hi":"बता सकते हो कौन सा हिस्सा इंसान के पास रहना चाहिए, और क्यों।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, the doctor's computer draws a red box on your uncle's chest X-ray before the doctor has even looked.","hinglish":"{{name}}, doctor ke dekhne se pehle hi computer tumhare chacha ke chest X-ray par laal box bana deta hai.","hi":"{{name}}, डॉक्टर के देखने से पहले ही कंप्यूटर तुम्हारे चाचा के छाती के एक्स-रे पर लाल बॉक्स बना देता है।"},
+  "question": {"en":"Has the computer decided that he is ill?","hinglish":"Kya computer ne tay kar liya ki woh beemar hain?","hi":"क्या कंप्यूटर ने तय कर लिया कि वे बीमार हैं?"}
+ },
+ "predict": {
+  "prompt": {"en":"What does the red box mean?","hinglish":"Laal box ka matlab kya hai?","hi":"लाल बॉक्स का मतलब क्या है?"},
+  "options": [
+   {"en":"He is ill for sure","hinglish":"Woh pakka beemar hain","hi":"वे पक्का बीमार हैं"},
+   {"en":"The machine is broken","hinglish":"Machine kharaab hai","hi":"मशीन ख़राब है"},
+   {"en":"\"Doctor, please look here first\"","hinglish":"\"Doctor, pehle yahan dekhiye\"","hi":"\"डॉक्टर, पहले यहाँ देखिए\""}
+  ],
+  "answer": 2,
+  "explain": {"en":"The computer found a pattern like the ones in its training pictures. It may be right or wrong. The doctor looks, asks questions, does more tests, and decides.","hinglish":"Computer ko waisa pattern mila jaisa uski training pictures mein tha. Sahi bhi ho sakta hai, galat bhi. Doctor dekhte hain, sawaal poochhte hain, aur test karte hain, phir tay karte hain.","hi":"कंप्यूटर को वैसा पैटर्न मिला जैसा उसकी ट्रेनिंग तस्वीरों में था। सही भी हो सकता है, ग़लत भी। डॉक्टर देखते हैं, सवाल पूछते हैं, और टेस्ट करते हैं, फिर तय करते हैं।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Choose one place, like a farm. Explain what AI does there and what the person still does.","hinglish":"Ek jagah chuno, jaise khet. Batao wahan AI kya karta hai aur insaan kya karta hai.","hi":"एक जगह चुनो, जैसे खेत। बताओ वहाँ AI क्या करता है और इंसान क्या करता है।"},
+  "checklist": [
+   {"en":"I named the data the AI looks at.","hinglish":"Bataya ki AI kaun sa data dekhta hai.","hi":"बताया कि AI कौन सा डेटा देखता है।"},
+   {"en":"I said what it suggests.","hinglish":"Bataya ki woh kya suggest karta hai.","hi":"बताया कि वह क्या सुझाता है।"},
+   {"en":"I said who makes the final decision.","hinglish":"Bataya ki aakhri faisla kaun karta hai.","hi":"बताया कि आख़िरी फ़ैसला कौन करता है।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Human in the loop","en":"A person checks and decides before anything important happens","hinglish":"Koi zaroori kaam hone se pehle insaan check karke tay kare","hi":"कोई ज़रूरी काम होने से पहले इंसान जाँचकर तय करे"},
+  {"term":"Screening","en":"A quick first check to find who needs a closer look","hinglish":"Jaldi pehli jaanch, taaki pata chale kise dhyaan se dekhna hai","hi":"जल्दी पहली जाँच, ताकि पता चले किसे ध्यान से देखना है"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"The same three steps everywhere: look, suggest, decide.","hinglish":"Har jagah wahi teen step: dekho, suggest karo, tay karo.","hi":"हर जगह वही तीन कदम: देखो, सुझाओ, तय करो।"},
+   "visual": "diagram",
+   "narration": {"en":"In the hospital and in the field, the last step belongs to a person.","hinglish":"Hospital ho ya khet, aakhri step insaan ka hai.","hi":"अस्पताल हो या खेत, आख़िरी कदम इंसान का है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "xr",
+      "icon": "🩻",
+      "label": {"en":"X-ray","hinglish":"X-ray","hi":"एक्स-रे"}
+     },
+     {
+      "id": "ai1",
+      "icon": "🤖",
+      "label": {"en":"\"Look here\"","hinglish":"\"Yahan dekho\"","hi":"\"यहाँ देखो\""}
+     },
+     {
+      "id": "doc",
+      "icon": "🧑‍⚕️",
+      "label": {"en":"Doctor decides","hinglish":"Doctor tay kare","hi":"डॉक्टर तय करे"}
+     },
+     {
+      "id": "leaf",
+      "icon": "🍃",
+      "label": {"en":"Leaf photo","hinglish":"Patte ki photo","hi":"पत्ते की फ़ोटो"}
+     },
+     {
+      "id": "ai2",
+      "icon": "🤖",
+      "label": {"en":"\"May be rust\"","hinglish":"\"Shayad rust\"","hi":"\"शायद रस्ट\""}
+     },
+     {
+      "id": "far",
+      "icon": "🧑‍🌾",
+      "label": {"en":"Farmer decides","hinglish":"Kisaan tay kare","hi":"किसान तय करे"}
+     }
+    ],
+    "rows": [
+     ["xr","ai1","doc"],
+     ["leaf","ai2","far"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"The AI marks a spot that looks unusual.","hinglish":"AI us jagah par nishaan lagata hai jo alag lagti hai.","hi":"AI उस जगह पर निशान लगाता है जो अलग लगती है।"},
+     "focus": "ai1"
+    },
+    {
+     "narration": {"en":"The doctor knows your uncle coughs only at night. The machine does not.","hinglish":"Doctor ko pata hai ki chacha ko sirf raat mein khaansi hoti hai. Machine ko nahi.","hi":"डॉक्टर को पता है कि चाचा को सिर्फ़ रात में खाँसी होती है। मशीन को नहीं।"},
+     "focus": "doc"
+    },
+    {
+     "narration": {"en":"From the spots on a leaf it guesses a crop disease called rust.","hinglish":"Patte ke daag dekhkar woh \"rust\" naam ki fasal ki beemari ka andaaza lagata hai.","hi":"पत्ते के दाग़ देखकर वह \"रस्ट\" नाम की फ़सल की बीमारी का अंदाज़ा लगाता है।"},
+     "focus": "ai2"
+    },
+    {
+     "narration": {"en":"The farmer checks more plants before spending money on medicine.","hinglish":"Kisaan dawa par paisa lagane se pehle aur paudhe dekhta hai.","hi":"किसान दवा पर पैसा लगाने से पहले और पौधे देखता है।"},
+     "focus": "far"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"On the road and in school.","hinglish":"Sadak par aur school mein.","hi":"सड़क पर और स्कूल में।"},
+   "visual": "diagram",
+   "narration": {"en":"Counting and repeating suits a machine. Judging people does not.","hinglish":"Ginna aur dohrana machine ke layak hai. Logon ko parakhna nahi.","hi":"गिनना और दोहराना मशीन के लायक़ है। लोगों को परखना नहीं।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "cam",
+      "icon": "📷",
+      "label": {"en":"Camera counts vehicles","hinglish":"Camera gaadiyan ginta hai","hi":"कैमरा गाड़ियाँ गिनता है"}
+     },
+     {
+      "id": "sig",
+      "icon": "🚦",
+      "label": {"en":"Longer green light","hinglish":"Hari batti lambi","hi":"हरी बत्ती लंबी"}
+     },
+     {
+      "id": "ans",
+      "icon": "📝",
+      "label": {"en":"App checks your sums","hinglish":"App sum check karta hai","hi":"ऐप सवाल जाँचता है"}
+     },
+     {
+      "id": "tea",
+      "icon": "🧑‍🏫",
+      "label": {"en":"Teacher sees why","hinglish":"Teacher wajah samjhe","hi":"शिक्षक वजह समझे"}
+     }
+    ],
+    "rows": [
+     ["cam","sig"],
+     ["ans","tea"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"It counts all day without getting bored.","hinglish":"Din bhar ginta hai, bore nahi hota.","hi":"दिन भर गिनता है, बोर नहीं होता।"},
+     "focus": "cam"
+    },
+    {
+     "narration": {"en":"The busier road gets a little more green.","hinglish":"Jis sadak par bheed ho use thodi zyada hari batti.","hi":"जिस सड़क पर भीड़ हो उसे थोड़ी ज़्यादा हरी बत्ती।"},
+     "focus": "sig"
+    },
+    {
+     "narration": {"en":"It can show that four sums went wrong.","hinglish":"Yeh dikha sakta hai ki chaar sum galat hue.","hi":"यह दिखा सकता है कि चार सवाल ग़लत हुए।"},
+     "focus": "ans"
+    },
+    {
+     "narration": {"en":"A teacher sees that you were unwell that day.","hinglish":"Teacher dekhte hain ki us din tumhari tabiyat theek nahi thi.","hi":"शिक्षक देखते हैं कि उस दिन तुम्हारी तबीयत ठीक नहीं थी।"},
+     "focus": "tea"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"work"},
+  "goal": {"en":"Six jobs from a hospital, a farm, a road and a school: AI can help, or a person decides?","hinglish":"Hospital, khet, sadak aur school ke chhah kaam: AI madad kare, ya insaan tay kare?","hi":"अस्पताल, खेत, सड़क और स्कूल के छह काम: AI मदद करे, या इंसान तय करे?"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Three questions before you trust it","hinglish":"Bharosa karne se pehle teen sawaal","hi":"भरोसा करने से पहले तीन सवाल"},
+   "body": {"en":"Ask: What happens if it is wrong? Can the mistake be undone? Who will answer for it? If a music app is wrong, you skip the song. If a medicine is wrong, a person is hurt. The bigger the harm, the more a person must check.","hinglish":"Poochho: Galat hua to kya hoga? Kya galti sudhar sakti hai? Zimmedar kaun hoga? Music app galat ho to gaana badal do. Dawa galat ho to insaan ko nuksaan. Jitna bada nuksaan, utni zaroori insaan ki jaanch.","hi":"पूछो: ग़लत हुआ तो क्या होगा? क्या ग़लती सुधर सकती है? ज़िम्मेदार कौन होगा? म्यूज़िक ऐप ग़लत हो तो गाना बदल दो। दवा ग़लत हो तो इंसान को नुक़सान। जितना बड़ा नुक़सान, उतनी ज़रूरी इंसान की जाँच।"},
+   "analogy": {"en":"AI here is like a helper who carries the files in and says \"this one looks urgent\". The officer still signs.","hinglish":"AI yahan us helper jaisa hai jo file laakar kehta hai \"yeh zaroori lagti hai\". Sign afsar hi karta hai.","hi":"AI यहाँ उस हेल्पर जैसा है जो फ़ाइल लाकर कहता है \"यह ज़रूरी लगती है\"। साइन अफ़सर ही करता है।"}
+  },
+  {
+   "heading": {"en":"What it really adds","hinglish":"Asli fayda kya hai","hi":"असली फ़ायदा क्या है"},
+   "body": {"en":"AI does not replace the doctor, the farmer or the teacher. It gives them speed, and a second pair of eyes that does not get tired. This matters most where experts are few: one specialist, and hundreds of X-rays waiting. But if its examples came from one kind of place, it may do badly in another. That is why it must be tested where it will be used.","hinglish":"AI doctor, kisaan ya teacher ki jagah nahi leta. Woh tezi deta hai, aur doosri aankhein jo thakti nahi. Yeh wahan sabse zaroori hai jahan expert kam hain: ek specialist aur sainkdon X-ray. Par agar uske examples ek hi tarah ki jagah ke the, to doosri jagah galti kar sakta hai. Isliye jahan istemaal hoga, wahin test hona chahiye.","hi":"AI डॉक्टर, किसान या शिक्षक की जगह नहीं लेता। वह तेज़ी देता है, और दूसरी आँखें जो थकती नहीं। यह वहाँ सबसे ज़रूरी है जहाँ विशेषज्ञ कम हैं: एक विशेषज्ञ और सैकड़ों एक्स-रे। पर अगर उसके उदाहरण एक ही तरह की जगह के थे, तो दूसरी जगह ग़लती कर सकता है। इसलिए जहाँ इस्तेमाल होगा, वहीं जाँच होनी चाहिए।"},
+   "realExample": {"en":"The World Health Organization says computer reading of chest X-rays can be used to screen people for TB. Those it marks still need a proper test.","hinglish":"World Health Organization kehta hai ki TB ki pehli jaanch ke liye computer chest X-ray padh sakta hai. Jinhe woh mark kare, unka sahi test phir bhi zaroori hai.","hi":"विश्व स्वास्थ्य संगठन कहता है कि TB की पहली जाँच के लिए कंप्यूटर छाती का एक्स-रे पढ़ सकता है। जिन्हें वह मार्क करे, उनका सही टेस्ट फिर भी ज़रूरी है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Ask someone about their work: a nurse, shopkeeper, driver or farmer. Which part would they give to a machine? Which part never?","hinglish":"Kisi se unke kaam ke baare mein poochho: nurse, dukaandaar, driver ya kisaan. Kaun sa hissa machine ko denge? Kaun sa kabhi nahi?","hi":"किसी से उनके काम के बारे में पूछो: नर्स, दुकानदार, ड्राइवर या किसान। कौन सा हिस्सा मशीन को देंगे? कौन सा कभी नहीं?"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"An app says a leaf has a disease. The best next step?","hinglish":"App kehta hai patte ko beemari hai. Agla sahi step?","hi":"ऐप कहता है पत्ते को बीमारी है। अगला सही कदम?"},
+    "options": [
+     {"en":"Check more plants and ask someone who knows crops","hinglish":"Aur paudhe dekho aur fasal jaanne wale se poochho","hi":"और पौधे देखो और फ़सल जानने वाले से पूछो"},
+     {"en":"Spray the whole field at once","hinglish":"Turant poore khet mein dawa daalo","hi":"तुरंत पूरे खेत में दवा डालो"},
+     {"en":"Delete the app","hinglish":"App delete kar do","hi":"ऐप डिलीट कर दो"}
+    ],
+    "answer": 0,
+    "explain": {"en":"One photo is one clue.","hinglish":"Ek photo ek clue hai.","hi":"एक फ़ोटो एक संकेत है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {"en":"Put the steps in order.","hinglish":"Steps ko order mein lagao.","hi":"कदमों को क्रम में लगाओ।"},
+    "options": [
+     {"en":"Collect the picture","hinglish":"Picture lo","hi":"तस्वीर लो"},
+     {"en":"A person decides what to do","hinglish":"Insaan tay kare kya karna hai","hi":"इंसान तय करे क्या करना है"},
+     {"en":"AI marks what looks unusual","hinglish":"AI alag dikhne wali jagah mark kare","hi":"AI अलग दिखने वाली जगह मार्क करे"},
+     {"en":"A person checks","hinglish":"Insaan check kare","hi":"इंसान जाँचे"}
+    ],
+    "answer": [0,2,3,1],
+    "explain": {"en":"Look, suggest, check, decide.","hinglish":"Dekho, suggest, check, faisla.","hi":"देखो, सुझाव, जाँच, फ़ैसला।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"Where must a person decide? Choose all.","hinglish":"Kahan insaan ko hi tay karna chahiye? Sab chuno.","hi":"कहाँ इंसान को ही तय करना चाहिए? सब चुनो।"},
+    "options": [
+     {"en":"Which song plays next","hinglish":"Agla gaana","hi":"अगला गाना"},
+     {"en":"Whether to operate on a patient","hinglish":"Mareez ka operation karna hai ya nahi","hi":"मरीज़ का ऑपरेशन करना है या नहीं"},
+     {"en":"Whether a student is removed from school","hinglish":"Student ko school se nikaalna hai ya nahi","hi":"छात्र को स्कूल से निकालना है या नहीं"}
+    ],
+    "answer": [1,2],
+    "explain": {"en":"Both change a life and are hard to undo.","hinglish":"Dono zindagi badalte hain aur wapas lena mushkil hai.","hi":"दोनों ज़िंदगी बदलते हैं और वापस लेना मुश्किल है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"An X-ray AI learnt only from big-city hospitals. A village clinic starts using it. What should they do first?","hinglish":"X-ray AI ne sirf bade shehar ke hospitals se seekha. Gaon ka clinic use shuru karta hai. Pehle kya karna chahiye?","hi":"एक्स-रे AI ने सिर्फ़ बड़े शहर के अस्पतालों से सीखा। गाँव का क्लिनिक उसे शुरू करता है। पहले क्या करना चाहिए?"},
+    "options": [
+     {"en":"Trust it fully, it is AI","hinglish":"Poora bharosa karo, AI hai","hi":"पूरा भरोसा करो, AI है"},
+     {"en":"Test it on their own patients' X-rays, with doctors checking","hinglish":"Apne mareezon ke X-ray par test karo, doctor saath mein check karein","hi":"अपने मरीज़ों के एक्स-रे पर जाँचो, डॉक्टर साथ में देखें"},
+     {"en":"Use it only at night","hinglish":"Sirf raat mein chalao","hi":"सिर्फ़ रात में चलाओ"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Different machines and different patients can change how well it works.","hinglish":"Alag machine aur alag mareez hon to uska kaam badal sakta hai.","hi":"अलग मशीन और अलग मरीज़ हों तो उसका काम बदल सकता है।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"work"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 7 AI (AI in industries)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"WHO consolidated guidelines on tuberculosis: systematic screening (computer-aided detection)","url":"https://www.who.int/publications/i/item/9789240022676","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

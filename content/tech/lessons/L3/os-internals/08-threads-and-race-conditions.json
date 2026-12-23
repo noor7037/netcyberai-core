@@ -1,0 +1,247 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.os-internals.08",
+ "level": 3,
+ "classes": [12],
+ "unit": "os-internals",
+ "title": {"en":"Two at once: threads and race conditions","hinglish":"Do ek saath: threads aur race condition","hi":"दो एक साथ: थ्रेड और रेस कंडीशन"},
+ "minutes": 14,
+ "xp": 70,
+ "prereq": ["L3.os-internals.02"],
+ "topics": ["os.processes"],
+ "outcomes": [
+  {"en":"Tell a process from a thread.","hinglish":"Process aur thread mein fark bata sakte ho.","hi":"प्रोसेस और थ्रेड में फ़र्क़ बता सकते हो।"},
+  {"en":"Show step by step how two correct threads give a wrong answer.","hinglish":"Step by step dikha sakte ho ki do sahi threads galat jawab kaise dete hain.","hi":"कदम-दर-कदम दिखा सकते हो कि दो सही थ्रेड ग़लत जवाब कैसे देते हैं।"},
+  {"en":"Fix it with a lock, and explain what deadlock is.","hinglish":"Lock se theek kar sakte ho, aur deadlock samjha sakte ho.","hi":"लॉक से ठीक कर सकते हो, और डेडलॉक समझा सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, one seat is left on the train. You and someone in another city tap \"Book\" in the same second. Both phones say \"Confirmed\".","hinglish":"{{name}}, train mein ek seat bachi hai. Tum aur doosre shehar ka koi, ek hi second mein \"Book\" dabate ho. Dono phone kehte hain \"Confirmed\".","hi":"{{name}}, ट्रेन में एक सीट बची है। तुम और दूसरे शहर का कोई, एक ही सेकंड में \"Book\" दबाते हो। दोनों फ़ोन कहते हैं \"Confirmed\"।"},
+  "question": {"en":"No line of the program is wrong. So how was one seat sold twice?","hinglish":"Program ki koi line galat nahi. To ek seat do baar kaise biki?","hi":"प्रोग्राम की कोई लाइन ग़लत नहीं। तो एक सीट दो बार कैसे बिकी?"}
+ },
+ "predict": {
+  "prompt": {"en":"seats is 10. Two threads each do seats = seats - 1 once. What can the final value be?","hinglish":"seats 10 hai. Do threads ek-ek baar seats = seats - 1 karte hain. Aakhri value kya ho sakti hai?","hi":"seats 10 है। दो थ्रेड एक-एक बार seats = seats - 1 करते हैं। आख़िरी मान क्या हो सकता है?"},
+  "options": [
+   {"en":"Always 8","hinglish":"Hamesha 8","hi":"हमेशा 8"},
+   {"en":"8, or sometimes 9","hinglish":"8, ya kabhi-kabhi 9","hi":"8, या कभी-कभी 9"},
+   {"en":"Always 9","hinglish":"Hamesha 9","hi":"हमेशा 9"}
+  ],
+  "answer": 1,
+  "explain": {"en":"It looks like one step, but it is three: read, subtract, write back. If both read 10 before either writes, both write 9.","hinglish":"Ek step lagta hai, par teen hain: padho, ghatao, wapas likho. Dono ne likhne se pehle 10 padh liya, to dono 9 likhenge.","hi":"एक कदम लगता है, पर तीन हैं: पढ़ो, घटाओ, वापस लिखो। दोनों ने लिखने से पहले 10 पढ़ लिया, तो दोनों 9 लिखेंगे।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Act out the lost seat with two friends, a paper that says 10, and two pencils.","hinglish":"Do doston, 10 likhe kaagaz aur do pencil se khoyi hui seat ka naatak karke dikhao.","hi":"दो दोस्तों, 10 लिखे काग़ज़ और दो पेंसिल से खोई हुई सीट का नाटक करके दिखाओ।"},
+  "checklist": [
+   {"en":"I show the three steps: read, change, write.","hinglish":"Teen step dikhate hain: padho, badlo, likho.","hi":"तीन कदम दिखाते हैं: पढ़ो, बदलो, लिखो।"},
+   {"en":"I show an order that gives 9.","hinglish":"Aisa order dikhate hain jismein 9 aaye.","hi":"ऐसा क्रम दिखाते हैं जिसमें 9 आए।"},
+   {"en":"I show how a lock makes it 8 every time.","hinglish":"Dikhate hain ki lock se har baar 8 kaise aata hai.","hi":"दिखाते हैं कि लॉक से हर बार 8 कैसे आता है।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Process","en":"A running program with its own memory","hinglish":"Chalta hua program, apni memory ke saath","hi":"चलता हुआ प्रोग्राम, अपनी मेमोरी के साथ"},
+  {"term":"Thread","en":"One line of work inside a process; threads of a process share its memory","hinglish":"Process ke andar kaam ki ek dhaara; ek process ke threads memory share karte hain","hi":"प्रोसेस के अंदर काम की एक धारा; एक प्रोसेस के थ्रेड मेमोरी साझा करते हैं"},
+  {"term":"Race condition","en":"When the answer depends on who happens to go first","hinglish":"Jab jawab is par tika ho ki pehle kaun pahuncha","hi":"जब जवाब इस पर टिका हो कि पहले कौन पहुँचा"},
+  {"term":"Lock","en":"Only one thread can hold it; the others wait","hinglish":"Ek baar mein ek hi thread ke paas; baaki ruko","hi":"एक बार में एक ही थ्रेड के पास; बाक़ी रुको"},
+  {"term":"Deadlock","en":"Two threads each wait for what the other is holding, forever","hinglish":"Do threads ek doosre ki cheez ka intezaar karte rahein, hamesha","hi":"दो थ्रेड एक दूसरे की चीज़ का इंतज़ार करते रहें, हमेशा"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"One process, two threads, one shared number.","hinglish":"Ek process, do threads, ek saajha number.","hi":"एक प्रोसेस, दो थ्रेड, एक साझा नंबर।"},
+   "visual": "diagram",
+   "narration": {"en":"Sharing memory is what makes threads quick, and risky.","hinglish":"Memory share karna hi threads ko tez banata hai, aur risky bhi.","hi":"मेमोरी साझा करना ही थ्रेड को तेज़ बनाता है, और जोखिम भरा भी।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "proc",
+      "icon": "📦",
+      "label": {"en":"Booking program","hinglish":"Booking program","hi":"बुकिंग प्रोग्राम"}
+     },
+     {
+      "id": "ta",
+      "icon": "🧵",
+      "label": {"en":"Thread A","hinglish":"Thread A","hi":"थ्रेड A"}
+     },
+     {
+      "id": "mem",
+      "icon": "🔢",
+      "label": {"en":"seats = 10","hinglish":"seats = 10","hi":"seats = 10"}
+     },
+     {
+      "id": "tb",
+      "icon": "🧵",
+      "label": {"en":"Thread B","hinglish":"Thread B","hi":"थ्रेड B"}
+     }
+    ],
+    "rows": [
+     ["proc"],
+     ["ta","mem","tb"]
+    ],
+    "links": [
+     {
+      "from": "ta",
+      "to": "mem",
+      "label": {"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}
+     },
+     {
+      "from": "tb",
+      "to": "mem",
+      "label": {"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Each user's booking runs in its own thread, so nobody waits for a slow stranger.","hinglish":"Har user ki booking apne thread mein chalti hai, taaki kisi anjaan ke liye rukna na pade.","hi":"हर यूज़र की बुकिंग अपने थ्रेड में चलती है, ताकि किसी अनजान के लिए रुकना न पड़े।"},
+     "focus": "proc"
+    },
+    {
+     "narration": {"en":"Thread A reads 10. Before it writes, the operating system switches to B.","hinglish":"Thread A ne 10 padha. Likhne se pehle operating system B par chala gaya.","hi":"थ्रेड A ने 10 पढ़ा। लिखने से पहले ऑपरेटिंग सिस्टम B पर चला गया।"},
+     "focus": "ta"
+    },
+    {
+     "narration": {"en":"Thread B also reads 10, takes away 1, and writes 9.","hinglish":"Thread B ne bhi 10 padha, 1 ghataya, 9 likha.","hi":"थ्रेड B ने भी 10 पढ़ा, 1 घटाया, 9 लिखा।"},
+     "focus": "tb"
+    },
+    {
+     "narration": {"en":"Now A wakes up. It still remembers 10, so it writes 9 too. Two seats sold, one counted.","hinglish":"Ab A jaaga. Use 10 hi yaad hai, isliye woh bhi 9 likhta hai. Do seat biki, ek gini.","hi":"अब A जागा। उसे 10 ही याद है, इसलिए वह भी 9 लिखता है। दो सीट बिकीं, एक गिनी।"},
+     "focus": "mem"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"With a lock, the three steps stay together.","hinglish":"Lock ke saath teeno step saath rehte hain.","hi":"लॉक के साथ तीनों कदम साथ रहते हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"Whoever holds the lock finishes read, change and write before the next one starts.","hinglish":"Jiske paas lock hai woh padhna, badalna, likhna poora karta hai, tab agla shuru hota hai.","hi":"जिसके पास लॉक है वह पढ़ना, बदलना, लिखना पूरा करता है, तब अगला शुरू होता है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "lk",
+      "icon": "🔒",
+      "label": {"en":"A takes the lock","hinglish":"A lock leta hai","hi":"A लॉक लेता है"}
+     },
+     {
+      "id": "a3",
+      "icon": "✍️",
+      "label": {"en":"A: 10 → 9","hinglish":"A: 10 → 9","hi":"A: 10 → 9"}
+     },
+     {
+      "id": "un",
+      "icon": "🔓",
+      "label": {"en":"A lets go","hinglish":"A chhodta hai","hi":"A छोड़ता है"}
+     },
+     {
+      "id": "b3",
+      "icon": "✍️",
+      "label": {"en":"B: 9 → 8","hinglish":"B: 9 → 8","hi":"B: 9 → 8"}
+     }
+    ],
+    "rows": [
+     ["lk","a3"],
+     ["un","b3"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"B wants the lock too, so B waits.","hinglish":"B ko bhi lock chahiye, isliye B rukta hai.","hi":"B को भी लॉक चाहिए, इसलिए B रुकता है।"},
+     "focus": "lk"
+    },
+    {
+     "narration": {"en":"The operating system may still switch, but nobody else can touch seats.","hinglish":"Operating system ab bhi switch kar sakta hai, par seats ko koi aur chhoo nahi sakta.","hi":"ऑपरेटिंग सिस्टम अब भी बदल सकता है, पर seats को कोई और छू नहीं सकता।"},
+     "focus": "a3"
+    },
+    {
+     "narration": {"en":"Keep the locked part short. While you hold it, others are standing still.","hinglish":"Lock wala hissa chhota rakho. Jab tak lock tumhare paas hai, baaki khade hain.","hi":"लॉक वाला हिस्सा छोटा रखो। जब तक लॉक तुम्हारे पास है, बाक़ी खड़े हैं।"},
+     "focus": "un"
+    },
+    {
+     "narration": {"en":"B reads the new value, 9, and writes 8. Correct, every time.","hinglish":"B nayi value 9 padhta hai aur 8 likhta hai. Har baar sahi.","hi":"B नया मान 9 पढ़ता है और 8 लिखता है। हर बार सही।"},
+     "focus": "b3"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"race"},
+  "goal": {"en":"Run two bookings step by step so that the count goes wrong. Then turn on the lock and try to break it again.","hinglish":"Do booking ko step by step aise chalao ki ginti galat ho. Phir lock lagao aur dobara todne ki koshish karo.","hi":"दो बुकिंग को कदम-दर-कदम ऐसे चलाओ कि गिनती ग़लत हो। फिर लॉक लगाओ और दोबारा तोड़ने की कोशिश करो।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"In Python","hinglish":"Python mein","hi":"Python में"},
+   "body": {"en":"Make a lock once: lock = threading.Lock(). Then wrap the shared part: with lock: seats -= 1. The \"with\" releases the lock even if an error happens inside. A classic mistake is to check outside the lock and change inside it: if seats > 0, then lock, then subtract. Between the check and the lock, someone else may take the last seat. Check and change must be inside the same lock.","hinglish":"Ek baar lock banao: lock = threading.Lock(). Phir saajha hissa lapeto: with lock: seats -= 1. Andar error aaye tab bhi \"with\" lock chhod deta hai. Aam galti: lock ke bahar check karna aur andar badalna, yaani if seats > 0, phir lock, phir ghatana. Check aur lock ke beech koi aakhri seat le sakta hai. Check aur badlaav, dono ek hi lock ke andar hone chahiye.","hi":"एक बार लॉक बनाओ: lock = threading.Lock()। फिर साझा हिस्सा लपेटो: with lock: seats -= 1। अंदर एरर आए तब भी \"with\" लॉक छोड़ देता है। आम ग़लती: लॉक के बाहर जाँचना और अंदर बदलना, यानी if seats > 0, फिर लॉक, फिर घटाना। जाँच और लॉक के बीच कोई आख़िरी सीट ले सकता है। जाँच और बदलाव, दोनों एक ही लॉक के अंदर होने चाहिए।"},
+   "analogy": {"en":"A lock is the key to a one-person washroom on a train. If the key is inside, you wait outside.","hinglish":"Lock train ke washroom ki kundi hai. Andar se band hai to bahar ruko.","hi":"लॉक ट्रेन के वॉशरूम की कुंडी है। अंदर से बंद है तो बाहर रुको।"},
+   "limit": {"en":"Standard Python has a global interpreter lock (GIL) that lets one thread run bytecode at a time. It does not save you: a switch can still come between the read and the write.","hinglish":"Aam Python mein global interpreter lock (GIL) hota hai: ek baar mein ek hi thread bytecode chalata hai. Isse bachaav nahi hota: padhne aur likhne ke beech switch phir bhi ho sakta hai.","hi":"आम Python में global interpreter lock (GIL) होता है: एक बार में एक ही थ्रेड बाइटकोड चलाता है। इससे बचाव नहीं होता: पढ़ने और लिखने के बीच स्विच फिर भी हो सकता है।"}
+  },
+  {
+   "heading": {"en":"The trouble locks bring: deadlock","hinglish":"Lock ki apni musibat: deadlock","hi":"लॉक की अपनी मुसीबत: डेडलॉक"},
+   "body": {"en":"To move money, a thread locks the sender's account and then the receiver's. Asha pays Ravi while Ravi pays Asha. Thread 1 holds Asha and wants Ravi. Thread 2 holds Ravi and wants Asha. Nobody ever moves. The usual cure is a rule: always lock in the same order, for example the smaller account number first. Real booking and bank systems keep the data in a database, which gives you transactions so that you do not build all this by hand.","hinglish":"Paise bhejne ke liye thread pehle bhejne wale ka account lock karta hai, phir paane wale ka. Asha Ravi ko bhejti hai, usi samay Ravi Asha ko. Thread 1 ke paas Asha, chahiye Ravi. Thread 2 ke paas Ravi, chahiye Asha. Koi kabhi aage nahi badhta. Aam ilaaj ek rule hai: lock hamesha ek hi order mein lo, jaise chhota account number pehle. Asli booking aur bank system data ko database mein rakhte hain, jo transaction deta hai, taaki yeh sab haath se na banana pade.","hi":"पैसे भेजने के लिए थ्रेड पहले भेजने वाले का अकाउंट लॉक करता है, फिर पाने वाले का। आशा रवि को भेजती है, उसी समय रवि आशा को। थ्रेड 1 के पास आशा, चाहिए रवि। थ्रेड 2 के पास रवि, चाहिए आशा। कोई कभी आगे नहीं बढ़ता। आम इलाज एक नियम है: लॉक हमेशा एक ही क्रम में लो, जैसे छोटा अकाउंट नंबर पहले। असली बुकिंग और बैंक सिस्टम डेटा को डेटाबेस में रखते हैं, जो ट्रांज़ैक्शन देता है, ताकि यह सब हाथ से न बनाना पड़े।"},
+   "realExample": {"en":"Two people edit the same row of a shared sheet at once and one change vanishes. Same bug, no code.","hinglish":"Do log shared sheet ki ek hi row ek saath badalte hain aur ek ka badlaav gaayab. Wahi bug, bina code ke.","hi":"दो लोग साझा शीट की एक ही पंक्ति एक साथ बदलते हैं और एक का बदलाव ग़ायब। वही बग, बिना कोड के।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Write the six steps (A reads, A subtracts, A writes, and the same for B) on slips. Find three orders that give 8 and three that give 9. What do all the wrong ones have in common?","hinglish":"Chhah step (A padhe, A ghataye, A likhe, aur B ke bhi) parchi par likho. Teen order dhoondho jo 8 dein aur teen jo 9 dein. Saare galat order mein kya ek jaisa hai?","hi":"छह कदम (A पढ़े, A घटाए, A लिखे, और B के भी) पर्ची पर लिखो। तीन क्रम ढूँढो जो 8 दें और तीन जो 9 दें। सारे ग़लत क्रम में क्या एक जैसा है?"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"What do two threads of one process share?","hinglish":"Ek process ke do threads kya share karte hain?","hi":"एक प्रोसेस के दो थ्रेड क्या साझा करते हैं?"},
+    "options": [
+     {"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"},
+     {"en":"The memory of the process","hinglish":"Process ki memory","hi":"प्रोसेस की मेमोरी"},
+     {"en":"Only the screen","hinglish":"Sirf screen","hi":"सिर्फ़ स्क्रीन"}
+    ],
+    "answer": 1,
+    "explain": {"en":"Two processes, on the other hand, each have their own memory.","hinglish":"Do process ki apni-apni memory hoti hai.","hi":"दो प्रोसेस की अपनी-अपनी मेमोरी होती है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which order gives the wrong count?","hinglish":"Kaun sa order galat ginti deta hai?","hi":"कौन सा क्रम ग़लत गिनती देता है?"},
+    "options": [
+     {"en":"A reads, A writes, B reads, B writes","hinglish":"A padhe, A likhe, B padhe, B likhe","hi":"A पढ़े, A लिखे, B पढ़े, B लिखे"},
+     {"en":"B reads, B writes, A reads, A writes","hinglish":"B padhe, B likhe, A padhe, A likhe","hi":"B पढ़े, B लिखे, A पढ़े, A लिखे"},
+     {"en":"A reads, B reads, A writes, B writes","hinglish":"A padhe, B padhe, A likhe, B likhe","hi":"A पढ़े, B पढ़े, A लिखे, B लिखे"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Both read the old value before either one wrote.","hinglish":"Dono ne likhne se pehle purani value padh li.","hi":"दोनों ने लिखने से पहले पुराना मान पढ़ लिया।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {"en":"seats = 100. Three threads each subtract 1, and all three read before anyone writes. What is the final value?","hinglish":"seats = 100. Teen threads 1-1 ghatate hain, aur teeno likhne se pehle padh lete hain. Aakhri value?","hi":"seats = 100। तीन थ्रेड 1-1 घटाते हैं, और तीनों लिखने से पहले पढ़ लेते हैं। आख़िरी मान?"},
+    "answer": ["99"],
+    "explain": {"en":"All three read 100 and all three write 99. Two updates are lost.","hinglish":"Teeno ne 100 padha aur teeno ne 99 likha. Do update kho gaye.","hi":"तीनों ने 100 पढ़ा और तीनों ने 99 लिखा। दो अपडेट खो गए।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {"en":"Which of these help against deadlock? Choose all.","hinglish":"Deadlock se bachne mein kya madad karta hai? Sab chuno.","hi":"डेडलॉक से बचने में क्या मदद करता है? सब चुनो।"},
+    "options": [
+     {"en":"Always take locks in the same order","hinglish":"Lock hamesha ek hi order mein lo","hi":"लॉक हमेशा एक ही क्रम में लो"},
+     {"en":"Take every lock and never let go","hinglish":"Saare lock lo aur kabhi mat chhodo","hi":"सारे लॉक लो और कभी मत छोड़ो"},
+     {"en":"Hold only one lock at a time when you can","hinglish":"Ho sake to ek baar mein ek hi lock rakho","hi":"हो सके तो एक बार में एक ही लॉक रखो"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"A circle of waiting needs two locks taken in opposite orders.","hinglish":"Intezaar ka gola tabhi banta hai jab do lock ulte order mein liye jaayein.","hi":"इंतज़ार का घेरा तभी बनता है जब दो लॉक उल्टे क्रम में लिए जाएँ।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"race"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"Python documentation: threading, Lock objects","url":"https://docs.python.org/3/library/threading.html","licence":"fact reference"},
+  {"title":"Python documentation: glossary, global interpreter lock","url":"https://docs.python.org/3/glossary.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

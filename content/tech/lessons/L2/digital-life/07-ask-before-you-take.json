@@ -1,0 +1,236 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.digital-life.07",
+ "level": 2,
+ "classes": [7,8],
+ "unit": "digital-life",
+ "title": {"en":"Ask before you take: consent","hinglish":"Lene se pehle poochho: consent","hi":"लेने से पहले पूछो: सहमति"},
+ "minutes": 10,
+ "xp": 40,
+ "prereq": ["L2.digital-life.01"],
+ "topics": ["cyber.privacy-sharing","cyber.dpdp-law"],
+ "outcomes": [
+  {"en":"Explain what a real \"yes\" to sharing data needs.","hinglish":"Samjha sakte ho ki data dene ki asli \"haan\" mein kya hona chahiye.","hi":"समझा सकते हो कि डेटा देने की असली \"हाँ\" में क्या होना चाहिए।"},
+  {"en":"Decide when to go ahead, when to ask, and when to say no.","hinglish":"Tay kar sakte ho kab karna hai, kab poochhna hai aur kab mana karna hai.","hi":"तय कर सकते हो कब करना है, कब पूछना है और कब मना करना है।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, a new photo app opens with a box: \"Allow camera, contacts, location and microphone?\" One big button says ALLOW ALL.","hinglish":"{{name}}, naya photo app khulte hi box aata hai: \"Camera, contacts, location aur microphone allow karein?\" Bada sa button: ALLOW ALL.","hi":"{{name}}, नया फ़ोटो ऐप खुलते ही बॉक्स आता है: \"कैमरा, कॉन्टैक्ट, लोकेशन और माइक्रोफ़ोन की अनुमति दें?\" बड़ा सा बटन: ALLOW ALL।"},
+  "question": {"en":"If you tap it without reading, did you really say yes?","hinglish":"Bina padhe tap kar diya, to kya tumne sach mein haan kaha?","hi":"बिना पढ़े टैप कर दिया, तो क्या तुमने सच में हाँ कहा?"}
+ },
+ "predict": {
+  "prompt": {"en":"Which of these is a real yes?","hinglish":"Inmein asli haan kaun si hai?","hi":"इनमें असली हाँ कौन सी है?"},
+  "options": [
+   {"en":"They stayed silent when I took the photo","hinglish":"Maine photo li aur woh chup rahe","hi":"मैंने फ़ोटो ली और वे चुप रहे"},
+   {"en":"They said yes last year for something else","hinglish":"Pichhle saal kisi aur cheez ke liye haan kaha tha","hi":"पिछले साल किसी और चीज़ के लिए हाँ कहा था"},
+   {"en":"I told them what it is for, and they agreed freely","hinglish":"Maine bataya ki kis liye hai, aur unhone khushi se haan kaha","hi":"मैंने बताया कि किस लिए है, और उन्होंने ख़ुशी से हाँ कहा"}
+  ],
+  "answer": 2,
+  "explain": {"en":"Silence is not yes. An old yes for one thing is not a yes for another. A real yes is told, free, and can be taken back.","hinglish":"Chup rehna haan nahi hai. Ek cheez ki purani haan doosri ke liye nahi chalti. Asli haan batakar, marzi se li jaati hai, aur wapas ho sakti hai.","hi":"चुप रहना हाँ नहीं है। एक चीज़ की पुरानी हाँ दूसरी के लिए नहीं चलती। असली हाँ बताकर, मर्ज़ी से ली जाती है, और वापस हो सकती है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Practise with someone at home: ask for their photo for a school project, the right way.","hinglish":"Ghar mein kisi ke saath practice karo: school project ke liye unki photo sahi tareeke se maango.","hi":"घर में किसी के साथ अभ्यास करो: स्कूल प्रोजेक्ट के लिए उनकी फ़ोटो सही तरीक़े से माँगो।"},
+  "checklist": [
+   {"en":"I said what I want and why.","hinglish":"Bataya kya chahiye aur kyun.","hi":"बताया क्या चाहिए और क्यों।"},
+   {"en":"I said who will see it and when I will delete it.","hinglish":"Bataya kaun dekhega aur kab delete karenge.","hi":"बताया कौन देखेगा और कब डिलीट करेंगे।"},
+   {"en":"I made it easy to say no.","hinglish":"Mana karna aasaan rakha.","hi":"मना करना आसान रखा।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Consent","en":"A free yes from someone who knows what they are agreeing to","hinglish":"Marzi se di gayi haan, yeh jaante hue ki kis baat ki","hi":"मर्ज़ी से दी गई हाँ, यह जानते हुए कि किस बात की"},
+  {"term":"Personal data","en":"Any information that can point to a person","hinglish":"Koi bhi jaankari jisse kisi insaan ka pata chale","hi":"कोई भी जानकारी जिससे किसी इंसान का पता चले"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Four things a real yes needs.","hinglish":"Asli haan ko chaar cheezein chahiye.","hi":"असली हाँ को चार चीज़ें चाहिए।"},
+   "visual": "diagram",
+   "narration": {"en":"Miss any one, and it is not a real yes.","hinglish":"Ek bhi chhooti, to asli haan nahi.","hi":"एक भी छूटी, तो असली हाँ नहीं।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "what",
+      "icon": "📋",
+      "label": {"en":"What and why","hinglish":"Kya aur kyun","hi":"क्या और क्यों"}
+     },
+     {
+      "id": "free",
+      "icon": "🕊️",
+      "label": {"en":"Free to say no","hinglish":"Mana karne ki azaadi","hi":"मना करने की आज़ादी"}
+     },
+     {
+      "id": "long",
+      "icon": "⏳",
+      "label": {"en":"For how long","hinglish":"Kab tak","hi":"कब तक"}
+     },
+     {
+      "id": "back",
+      "icon": "↩️",
+      "label": {"en":"Can be taken back","hinglish":"Wapas le sakte ho","hi":"वापस ले सकते हो"}
+     }
+    ],
+    "rows": [
+     ["what","free"],
+     ["long","back"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"\"I want your voice for my science project.\" Now they know.","hinglish":"\"Science project ke liye tumhari awaaz chahiye.\" Ab unhe pata hai.","hi":"\"साइंस प्रोजेक्ट के लिए तुम्हारी आवाज़ चाहिए।\" अब उन्हें पता है।"},
+     "focus": "what"
+    },
+    {
+     "narration": {"en":"\"Give it or you are not my friend\" is pressure. That is not a yes.","hinglish":"\"Do, warna dosti khatam\" dabaav hai. Yeh haan nahi.","hi":"\"दो, वरना दोस्ती ख़त्म\" दबाव है। यह हाँ नहीं।"},
+     "focus": "free"
+    },
+    {
+     "narration": {"en":"\"I will delete it after the exhibition.\"","hinglish":"\"Exhibition ke baad delete ho jaayegi.\"","hi":"\"प्रदर्शनी के बाद डिलीट हो जाएगी।\""},
+     "focus": "long"
+    },
+    {
+     "narration": {"en":"If they change their mind tomorrow, you delete it tomorrow.","hinglish":"Kal man badla, to kal delete.","hi":"कल मन बदला, तो कल डिलीट।"},
+     "focus": "back"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"The life of a piece of data.","hinglish":"Data ki zindagi.","hi":"डेटा की ज़िंदगी।"},
+   "visual": "diagram",
+   "narration": {"en":"Consent matters at every stop, not only at the start.","hinglish":"Consent har padaav par zaroori hai, sirf shuru mein nahi.","hi":"सहमति हर पड़ाव पर ज़रूरी है, सिर्फ़ शुरू में नहीं।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "col",
+      "icon": "🎙️",
+      "label": {"en":"Collect","hinglish":"Lena","hi":"लेना"}
+     },
+     {
+      "id": "use",
+      "icon": "🔧",
+      "label": {"en":"Use","hinglish":"Istemaal","hi":"इस्तेमाल"}
+     },
+     {
+      "id": "shr",
+      "icon": "📤",
+      "label": {"en":"Share","hinglish":"Share karna","hi":"शेयर करना"}
+     },
+     {
+      "id": "del",
+      "icon": "🗑️",
+      "label": {"en":"Delete","hinglish":"Delete karna","hi":"डिलीट करना"}
+     }
+    ],
+    "rows": [
+     ["col","use"],
+     ["shr","del"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Take only what the job needs. No name if you do not need it.","hinglish":"Utna hi lo jitna kaam ko chahiye. Naam ki zaroorat nahi to naam mat lo.","hi":"उतना ही लो जितना काम को चाहिए। नाम की ज़रूरत नहीं तो नाम मत लो।"},
+     "focus": "col"
+    },
+    {
+     "narration": {"en":"Use it for what you said, not for something new.","hinglish":"Jo bataya tha usi ke liye istemaal karo.","hi":"जो बताया था उसी के लिए इस्तेमाल करो।"},
+     "focus": "use"
+    },
+    {
+     "narration": {"en":"Sending it to another group needs a new yes.","hinglish":"Doosre group mein bhejne ke liye nayi haan chahiye.","hi":"दूसरे ग्रुप में भेजने के लिए नई हाँ चाहिए।"},
+     "focus": "shr"
+    },
+    {
+     "narration": {"en":"When the job is over, delete it.","hinglish":"Kaam khatam, to delete.","hi":"काम ख़त्म, तो डिलीट।"},
+     "focus": "del"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"consent"},
+  "goal": {"en":"Seven moments: go ahead, ask first, or say no?","hinglish":"Saat mauke: kar lo, pehle poochho, ya mana karo?","hi":"सात मौक़े: कर लो, पहले पूछो, या मना करो?"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Read the box like a detective","hinglish":"Permission box ko jasoos ki tarah padho","hi":"परमिशन बॉक्स को जासूस की तरह पढ़ो"},
+   "body": {"en":"For every permission ask: does this app need it for its job? A photo app needs the camera. It does not need your contacts. Choose \"Only while using the app\" when you can, and say no to the rest. If an app stops working because you refused something it does not need, that tells you a lot about the app.","hinglish":"Har permission par poochho: is kaam ke liye app ko yeh chahiye? Photo app ko camera chahiye. Contacts nahi. Ho sake to \"Only while using the app\" chuno, baaki ko mana karo. Bekaar permission na dene par app band ho jaaye, to samajh jao app kaisa hai.","hi":"हर परमिशन पर पूछो: इस काम के लिए ऐप को यह चाहिए? फ़ोटो ऐप को कैमरा चाहिए। कॉन्टैक्ट नहीं। हो सके तो \"Only while using the app\" चुनो, बाक़ी को मना करो। बेकार परमिशन न देने पर ऐप बंद हो जाए, तो समझ जाओ ऐप कैसा है।"},
+   "analogy": {"en":"A guest who asks for water is fine. A guest who asks for the keys to your almirah is not.","hinglish":"Mehmaan paani maange to theek. Almaari ki chaabi maange to nahi.","hi":"मेहमान पानी माँगे तो ठीक। अलमारी की चाबी माँगे तो नहीं।"}
+  },
+  {
+   "heading": {"en":"The law is on your side","hinglish":"Kaanoon tumhare saath hai","hi":"क़ानून तुम्हारे साथ है"},
+   "body": {"en":"India has a law about this: the Digital Personal Data Protection Act, 2023. It says a company must ask in clear words, use your data only for that purpose, and let you take your yes back. For anyone under 18, it asks for a parent's permission. So if an app wants your details, show it to a grown-up at home first.","hinglish":"India mein iska kaanoon hai: Digital Personal Data Protection Act, 2023. Company ko saaf shabdon mein poochhna hai, data sirf usi kaam mein lena hai, aur tumhe haan wapas lene dena hai. 18 se kam umar ke liye parent ki permission chahiye. Isliye app details maange to pehle ghar ke bade ko dikhao.","hi":"भारत में इसका क़ानून है: डिजिटल पर्सनल डेटा प्रोटेक्शन एक्ट, 2023। कंपनी को साफ़ शब्दों में पूछना है, डेटा सिर्फ़ उसी काम में लेना है, और तुम्हें हाँ वापस लेने देना है। 18 से कम उम्र के लिए माता-पिता की अनुमति चाहिए। इसलिए ऐप जानकारी माँगे तो पहले घर के बड़े को दिखाओ।"},
+   "realExample": {"en":"Before a school puts your photo on its website, it should ask your parents, and they may say no.","hinglish":"Website par tumhari photo lagane se pehle school ko parents se poochhna chahiye, aur woh mana kar sakte hain.","hi":"वेबसाइट पर तुम्हारी फ़ोटो लगाने से पहले स्कूल को माता-पिता से पूछना चाहिए, और वे मना कर सकते हैं।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"With a grown-up, open the permissions page of one app on a phone. Find one permission it does not need and turn it off.","hinglish":"Bade ke saath phone mein ek app ka permissions page kholo. Ek aisi permission dhoondho jo use nahi chahiye, aur band karo.","hi":"बड़े के साथ फ़ोन में एक ऐप का परमिशन पेज खोलो। एक ऐसी परमिशन ढूँढो जो उसे नहीं चाहिए, और बंद करो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"A calculator app wants your location.","hinglish":"Calculator app tumhari location maangta hai.","hi":"कैलकुलेटर ऐप तुम्हारी लोकेशन माँगता है।"},
+    "options": [
+     {"en":"Say no: sums do not need a place","hinglish":"Mana karo: hisaab ko jagah ki zaroorat nahi","hi":"मना करो: हिसाब को जगह की ज़रूरत नहीं"},
+     {"en":"Say yes, it is a famous app","hinglish":"Haan karo, famous app hai","hi":"हाँ करो, मशहूर ऐप है"},
+     {"en":"Say yes, everyone does","hinglish":"Haan karo, sab karte hain","hi":"हाँ करो, सब करते हैं"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Ask what the job needs.","hinglish":"Poochho ki kaam ko kya chahiye.","hi":"पूछो कि काम को क्या चाहिए।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Your friend said yes to a photo for the class chart. Can you also post it online?","hinglish":"Dost ne class chart ke liye photo ko haan kaha. Kya use online bhi daal sakte ho?","hi":"दोस्त ने क्लास चार्ट के लिए फ़ोटो को हाँ कहा। क्या उसे ऑनलाइन भी डाल सकते हो?"},
+    "options": [
+     {"en":"Yes, they already agreed","hinglish":"Haan, pehle hi maan gaya","hi":"हाँ, पहले ही मान गया"},
+     {"en":"No, that needs a new yes","hinglish":"Nahi, uske liye nayi haan chahiye","hi":"नहीं, उसके लिए नई हाँ चाहिए"},
+     {"en":"Yes, if it is a good photo","hinglish":"Haan, agar photo achhi ho","hi":"हाँ, अगर फ़ोटो अच्छी हो"}
+    ],
+    "answer": 1,
+    "explain": {"en":"A yes is for one purpose.","hinglish":"Haan ek hi kaam ke liye hoti hai.","hi":"हाँ एक ही काम के लिए होती है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"You are making a survey on sleep. What makes it kinder to privacy? Choose all.","hinglish":"Neend par survey bana rahe ho. Privacy ke liye kya achha hai? Sab chuno.","hi":"नींद पर सर्वे बना रहे हो। निजता के लिए क्या अच्छा है? सब चुनो।"},
+    "options": [
+     {"en":"Do not ask for names","hinglish":"Naam mat poochho","hi":"नाम मत पूछो"},
+     {"en":"Say what you will do with the answers","hinglish":"Batao jawab ka kya karoge","hi":"बताओ जवाब का क्या करोगे"},
+     {"en":"Ask for phone numbers just in case","hinglish":"Phone number bhi le lo, shayad kaam aaye","hi":"फ़ोन नंबर भी ले लो, शायद काम आए"}
+    ],
+    "answer": [0,1],
+    "explain": {"en":"\"Just in case\" is how too much data gets collected.","hinglish":"\"Shayad kaam aaye\" se hi zaroorat se zyada data jama hota hai.","hi":"\"शायद काम आए\" से ही ज़रूरत से ज़्यादा डेटा जमा होता है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "order",
+    "prompt": {"en":"Put the life of data in order.","hinglish":"Data ki zindagi ko order mein lagao.","hi":"डेटा की ज़िंदगी को क्रम में लगाओ।"},
+    "options": [
+     {"en":"Use it for that purpose","hinglish":"Usi kaam mein lagao","hi":"उसी काम में लगाओ"},
+     {"en":"Ask for a yes","hinglish":"Haan maango","hi":"हाँ माँगो"},
+     {"en":"Collect only what you need","hinglish":"Sirf zaroorat ka lo","hi":"सिर्फ़ ज़रूरत का लो"},
+     {"en":"Delete it","hinglish":"Delete karo","hi":"डिलीट करो"}
+    ],
+    "answer": [1,2,0,3],
+    "explain": {"en":"Asking comes first and deleting comes last.","hinglish":"Poochhna pehle, delete karna aakhir mein.","hi":"पूछना पहले, डिलीट करना आख़िर में।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"consent"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"Digital Personal Data Protection Act, 2023: Ministry of Electronics and IT","url":"https://www.meity.gov.in/data-protection-framework","licence":"fact reference"},
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 7 AI (informed consent)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

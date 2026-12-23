@@ -1,0 +1,241 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.11",
+ "level": 2,
+ "classes": [7,8],
+ "unit": "ai-ml-intuition",
+ "title": {"en":"Predict a number, or choose a group?","hinglish":"Number batana hai, ya group chunna hai?","hi":"नंबर बताना है, या ग्रुप चुनना है?"},
+ "minutes": 12,
+ "xp": 45,
+ "prereq": ["L2.ai-ml-intuition.02"],
+ "topics": ["ai.ml-supervised","ai.ml-unsupervised"],
+ "outcomes": [
+  {"en":"Tell regression, classification and clustering apart.","hinglish":"Regression, classification aur clustering mein fark bata sakte ho.","hi":"रिग्रेशन, क्लासिफ़िकेशन और क्लस्टरिंग में फ़र्क़ बता सकते हो।"},
+  {"en":"Fit a line to a few points and use it to predict.","hinglish":"Kuch points par line bithakar usse predict kar sakte ho.","hi":"कुछ बिंदुओं पर लाइन बिठाकर उससे अनुमान लगा सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you cycle to your friend's place, 7 km away, for the first time. You know how long 2 km and 4 km took.","hinglish":"{{name}}, tum pehli baar 7 km door dost ke ghar cycle se ja rahe ho. Tumhe pata hai 2 km aur 4 km mein kitna time laga tha.","hi":"{{name}}, तुम पहली बार 7 km दूर दोस्त के घर साइकिल से जा रहे हो। तुम्हें पता है 2 km और 4 km में कितना समय लगा था।"},
+  "question": {"en":"Can old rides tell you the time for a ride you have never done?","hinglish":"Kya purani sawaariyan us safar ka time bata sakti hain jo tumne kiya hi nahi?","hi":"क्या पुरानी सवारियाँ उस सफ़र का समय बता सकती हैं जो तुमने किया ही नहीं?"}
+ },
+ "predict": {
+  "prompt": {"en":"\"Will it rain tomorrow: yes or no?\" and \"How many millimetres will it rain?\" Are they the same kind of question?","hinglish":"\"Kal baarish hogi: haan ya nahi?\" aur \"Kitne millimetre hogi?\" Kya dono ek hi tarah ke sawaal hain?","hi":"\"कल बारिश होगी: हाँ या नहीं?\" और \"कितने मिलीमीटर होगी?\" क्या दोनों एक ही तरह के सवाल हैं?"},
+  "options": [
+   {"en":"No: one asks for a group, the other for a number","hinglish":"Nahi: ek group poochhta hai, doosra number","hi":"नहीं: एक ग्रुप पूछता है, दूसरा नंबर"},
+   {"en":"Yes, both are about rain","hinglish":"Haan, dono baarish ke baare mein hain","hi":"हाँ, दोनों बारिश के बारे में हैं"},
+   {"en":"Neither can be predicted","hinglish":"Kisi ka andaaza nahi lag sakta","hi":"किसी का अंदाज़ा नहीं लग सकता"}
+  ],
+  "answer": 0,
+  "explain": {"en":"Yes or no is choosing a group: classification. How much is a number: regression. The answer you want decides the method.","hinglish":"Haan ya nahi matlab group chunna: classification. Kitna matlab number: regression. Jo jawab chahiye, wahi tareeka tay karta hai.","hi":"हाँ या नहीं मतलब ग्रुप चुनना: क्लासिफ़िकेशन। कितना मतलब नंबर: रिग्रेशन। जो जवाब चाहिए, वही तरीक़ा तय करता है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Give someone one example each of regression, classification and clustering from your own day.","hinglish":"Apne din se regression, classification aur clustering ka ek-ek example kisi ko batao.","hi":"अपने दिन से रिग्रेशन, क्लासिफ़िकेशन और क्लस्टरिंग का एक-एक उदाहरण किसी को बताओ।"},
+  "checklist": [
+   {"en":"Regression gives a number.","hinglish":"Regression number deta hai.","hi":"रिग्रेशन नंबर देता है।"},
+   {"en":"Classification picks from groups I already named.","hinglish":"Classification pehle se bane groups mein se chunta hai.","hi":"क्लासिफ़िकेशन पहले से बने ग्रुपों में से चुनता है।"},
+   {"en":"Clustering finds groups nobody named.","hinglish":"Clustering aise group dhoondhta hai jinka naam kisi ne nahi diya.","hi":"क्लस्टरिंग ऐसे ग्रुप ढूँढता है जिनका नाम किसी ने नहीं दिया।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Regression","en":"Predicting a number from past data","hinglish":"Purane data se number ka andaaza","hi":"पुराने डेटा से नंबर का अंदाज़ा"},
+  {"term":"Classification","en":"Choosing one of the groups already named","hinglish":"Pehle se bane groups mein se ek chunna","hi":"पहले से बने ग्रुपों में से एक चुनना"},
+  {"term":"Clustering","en":"Putting similar things together when no groups are given","hinglish":"Bina bataye milti-julti cheezon ko saath rakhna","hi":"बिना बताए मिलती-जुलती चीज़ों को साथ रखना"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"One pile of past data, three kinds of question.","hinglish":"Ek hi purana data, teen tarah ke sawaal.","hi":"एक ही पुराना डेटा, तीन तरह के सवाल।"},
+   "visual": "diagram",
+   "narration": {"en":"A tea stall has a notebook of sales. What can it tell us?","hinglish":"Chai ki dukaan ke paas bikri ki copy hai. Usse kya pata chalega?","hi":"चाय की दुकान के पास बिक्री की कॉपी है। उससे क्या पता चलेगा?"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "icon": "📒",
+      "label": {"en":"Past sales","hinglish":"Purani bikri","hi":"पुरानी बिक्री"}
+     },
+     {
+      "id": "reg",
+      "icon": "🔢",
+      "label": {"en":"How many cups tomorrow?","hinglish":"Kal kitne cup?","hi":"कल कितने कप?"}
+     },
+     {
+      "id": "cls",
+      "icon": "🏷️",
+      "label": {"en":"Busy day: yes or no?","hinglish":"Busy din: haan ya nahi?","hi":"बिज़ी दिन: हाँ या नहीं?"}
+     },
+     {
+      "id": "clu",
+      "icon": "🫧",
+      "label": {"en":"What types of customer?","hinglish":"Kis tarah ke customer?","hi":"किस तरह के ग्राहक?"}
+     }
+    ],
+    "rows": [
+     ["data"],
+     ["reg","cls","clu"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Every day: the date, the weather, the cups sold.","hinglish":"Har din: tareekh, mausam, kitne cup bike.","hi":"हर दिन: तारीख़, मौसम, कितने कप बिके।"},
+     "focus": "data"
+    },
+    {
+     "narration": {"en":"\"About 140 cups.\" A number, so this is regression.","hinglish":"\"Lagbhag 140 cup.\" Number hai, to regression.","hi":"\"लगभग 140 कप।\" नंबर है, तो रिग्रेशन।"},
+     "focus": "reg"
+    },
+    {
+     "narration": {"en":"\"Busy.\" One of two groups we named: classification.","hinglish":"\"Busy.\" Hamare banaye do groups mein se ek: classification.","hi":"\"बिज़ी।\" हमारे बनाए दो ग्रुपों में से एक: क्लासिफ़िकेशन।"},
+     "focus": "cls"
+    },
+    {
+     "narration": {"en":"Morning workers, evening students: the groups came out of the data by themselves. Clustering.","hinglish":"Subah kaam wale, shaam ko students: group data se khud nikle. Clustering.","hi":"सुबह काम वाले, शाम को छात्र: ग्रुप डेटा से ख़ुद निकले। क्लस्टरिंग।"},
+     "focus": "clu"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"A line through the middle of the dots.","hinglish":"Dots ke beech se ek line.","hi":"बिंदुओं के बीच से एक लाइन।"},
+   "visual": "diagram",
+   "narration": {"en":"The line does not touch every dot. It stays close to all of them.","hinglish":"Line har dot ko nahi chhooti. Sabke paas rehti hai.","hi":"लाइन हर बिंदु को नहीं छूती। सबके पास रहती है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "dots",
+      "icon": "🟠",
+      "label": {"en":"Old rides","hinglish":"Purani sawaariyan","hi":"पुरानी सवारियाँ"}
+     },
+     {
+      "id": "line",
+      "icon": "📈",
+      "label": {"en":"Best line","hinglish":"Sabse sahi line","hi":"सबसे सही लाइन"}
+     },
+     {
+      "id": "miss",
+      "icon": "↕️",
+      "label": {"en":"The misses","hinglish":"Galtiyan","hi":"ग़लतियाँ"}
+     },
+     {
+      "id": "new",
+      "icon": "❓",
+      "label": {"en":"7 km → ?","hinglish":"7 km → ?","hi":"7 km → ?"}
+     }
+    ],
+    "rows": [
+     ["dots","line"],
+     ["miss","new"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"Each dot is one ride: how far, how long.","hinglish":"Har dot ek sawaari hai: kitni door, kitna time.","hi":"हर बिंदु एक सवारी है: कितनी दूर, कितना समय।"},
+     "focus": "dots"
+    },
+    {
+     "narration": {"en":"Longer rides take more time, so the line goes up.","hinglish":"Lambi sawaari mein zyada time, isliye line upar jaati hai.","hi":"लंबी सवारी में ज़्यादा समय, इसलिए लाइन ऊपर जाती है।"},
+     "focus": "line"
+    },
+    {
+     "narration": {"en":"The best line is the one with the smallest misses in total.","hinglish":"Sabse sahi line woh hai jismein kul galti sabse kam ho.","hi":"सबसे सही लाइन वह है जिसमें कुल ग़लती सबसे कम हो।"},
+     "focus": "miss"
+    },
+    {
+     "narration": {"en":"Now read the line at 7 km. That is a prediction.","hinglish":"Ab line ko 7 km par padho. Yahi prediction hai.","hi":"अब लाइन को 7 km पर पढ़ो। यही अनुमान है।"},
+     "focus": "new"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"line"},
+  "goal": {"en":"Move the line until the average miss is small. Then predict a 7 km ride.","hinglish":"Line ko tab tak hilao jab tak average galti chhoti na ho. Phir 7 km ka andaaza lagao.","hi":"लाइन को तब तक हिलाओ जब तक औसत ग़लती छोटी न हो। फिर 7 km का अंदाज़ा लगाओ।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Look at the answer you want","hinglish":"Dekho jawab kaisa chahiye","hi":"देखो जवाब कैसा चाहिए"},
+   "body": {"en":"The same photo of a mango can lead to all three. \"How many grams does it weigh?\" is regression. \"Ripe or raw?\" is classification. \"Sort these 500 mangoes into heaps that look alike\" is clustering, because nobody said what the heaps should be.","hinglish":"Aam ki ek hi photo se teeno ho sakte hain. \"Kitne gram ka hai?\" regression. \"Paka ya kachcha?\" classification. \"In 500 aamon ko ek jaise dher mein baanto\" clustering, kyunki kisi ne nahi bataya ki dher kaise hon.","hi":"आम की एक ही फ़ोटो से तीनों हो सकते हैं। \"कितने ग्राम का है?\" रिग्रेशन। \"पका या कच्चा?\" क्लासिफ़िकेशन। \"इन 500 आमों को एक जैसे ढेर में बाँटो\" क्लस्टरिंग, क्योंकि किसी ने नहीं बताया कि ढेर कैसे हों।"},
+   "analogy": {"en":"A tailor's tape gives a number. The size label S, M or L picks a group. Sorting a heap of clothes by \"these look alike\" makes new groups.","hinglish":"Darzi ka tape number deta hai. S, M, L ka label group chunta hai. Kapdon ke dher ko \"yeh milte-julte hain\" se baantna naye group banata hai.","hi":"दर्ज़ी का टेप नंबर देता है। S, M, L का लेबल ग्रुप चुनता है। कपड़ों के ढेर को \"ये मिलते-जुलते हैं\" से बाँटना नए ग्रुप बनाता है।"}
+  },
+  {
+   "heading": {"en":"A line can fool you","hinglish":"Line dhokha bhi de sakti hai","hi":"लाइन धोखा भी दे सकती है"},
+   "body": {"en":"Your line was made from rides of 1 to 6 km. At 7 km it is probably close. At 70 km it is nonsense, because you would get tired and stop to eat. A prediction is safest near the data it came from.","hinglish":"Tumhari line 1 se 6 km ki sawaari se bani. 7 km par shayad sahi ke paas ho. 70 km par bekaar, kyunki tum thakoge aur khaane rukoge. Prediction wahin sabse bharosemand hai jahan ka data ho.","hi":"तुम्हारी लाइन 1 से 6 km की सवारी से बनी। 7 km पर शायद सही के पास हो। 70 km पर बेकार, क्योंकि तुम थकोगे और खाने रुकोगे। अनुमान वहीं सबसे भरोसेमंद है जहाँ का डेटा हो।"},
+   "realExample": {"en":"A map app predicts minutes (regression) and marks a road \"slow\" or \"clear\" (classification) at the same time.","hinglish":"Map app ek saath minute batata hai (regression) aur sadak ko \"slow\" ya \"clear\" kehta hai (classification).","hi":"मैप ऐप एक साथ मिनट बताता है (रिग्रेशन) और सड़क को \"धीमी\" या \"साफ़\" कहता है (क्लासिफ़िकेशन)।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Measure five things that go together, like how many pages you read and how many minutes it took. Mark five dots on paper and draw one line through the middle.","hinglish":"Paanch baar do cheezein saath naapo, jaise kitne page padhe aur kitne minute lage. Kaagaz par paanch dot lagao aur beech se ek line kheencho.","hi":"पाँच बार दो चीज़ें साथ नापो, जैसे कितने पेज पढ़े और कितने मिनट लगे। काग़ज़ पर पाँच बिंदु लगाओ और बीच से एक लाइन खींचो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {"en":"Match each question to its method.","hinglish":"Har sawaal ko tareeke se milao.","hi":"हर सवाल को तरीक़े से मिलाओ।"},
+    "options": {
+     "left": [
+      {"en":"How tall will this plant be next week?","hinglish":"Agle hafte yeh paudha kitna lamba hoga?","hi":"अगले हफ़्ते यह पौधा कितना लंबा होगा?"},
+      {"en":"Is this message spam or not?","hinglish":"Yeh message spam hai ya nahi?","hi":"यह मैसेज स्पैम है या नहीं?"},
+      {"en":"Which songs are alike? No names given.","hinglish":"Kaun se gaane ek jaise hain? Koi naam nahi diya.","hi":"कौन से गाने एक जैसे हैं? कोई नाम नहीं दिया।"}
+     ],
+     "right": [
+      {"en":"Classification","hinglish":"Classification","hi":"क्लासिफ़िकेशन"},
+      {"en":"Clustering","hinglish":"Clustering","hi":"क्लस्टरिंग"},
+      {"en":"Regression","hinglish":"Regression","hi":"रिग्रेशन"}
+     ]
+    },
+    "answer": [
+     [0,2],
+     [1,0],
+     [2,1]
+    ],
+    "explain": {"en":"Number, named group, unnamed groups.","hinglish":"Number, naam wala group, bina naam ke group.","hi":"नंबर, नाम वाला ग्रुप, बिना नाम के ग्रुप।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which line is the best one?","hinglish":"Sabse sahi line kaun si hai?","hi":"सबसे सही लाइन कौन सी है?"},
+    "options": [
+     {"en":"The one that touches the first and the last dot","hinglish":"Jo pehle aur aakhri dot ko chhuye","hi":"जो पहले और आख़िरी बिंदु को छुए"},
+     {"en":"The steepest one","hinglish":"Jo sabse zyada khadi ho","hi":"जो सबसे ज़्यादा खड़ी हो"},
+     {"en":"The one with the smallest total miss","hinglish":"Jismein kul galti sabse kam ho","hi":"जिसमें कुल ग़लती सबसे कम हो"}
+    ],
+    "answer": 2,
+    "explain": {"en":"All the dots count, not only two of them.","hinglish":"Saare dot ginte hain, sirf do nahi.","hi":"सारे बिंदु गिने जाते हैं, सिर्फ़ दो नहीं।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {"en":"A line says: time = 5 × km. How many minutes for 8 km?","hinglish":"Line kehti hai: time = 5 × km. 8 km mein kitne minute?","hi":"लाइन कहती है: समय = 5 × km। 8 km में कितने मिनट?"},
+    "answer": ["40","40 minutes","40 minute","40 मिनट"],
+    "explain": {"en":"5 × 8 = 40 minutes.","hinglish":"5 × 8 = 40 minute.","hi":"5 × 8 = 40 मिनट।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"A baby grew 2 cm a month this year. Will the line work for age 20?","hinglish":"Ek baby is saal har mahine 2 cm badha. Kya 20 saal ki umar mein yeh line chalegi?","hi":"एक बच्चा इस साल हर महीने 2 cm बढ़ा। क्या 20 साल की उम्र में यह लाइन चलेगी?"},
+    "options": [
+     {"en":"No, people stop growing; that is far from the data","hinglish":"Nahi, badhna ruk jaata hai; yeh data se bahut door hai","hi":"नहीं, बढ़ना रुक जाता है; यह डेटा से बहुत दूर है"},
+     {"en":"Yes, a line never changes","hinglish":"Haan, line kabhi nahi badalti","hi":"हाँ, लाइन कभी नहीं बदलती"},
+     {"en":"Yes, if you draw it longer","hinglish":"Haan, agar line lambi kar do","hi":"हाँ, अगर लाइन लंबी कर दो"}
+    ],
+    "answer": 0,
+    "explain": {"en":"2 cm a month for 20 years is 480 cm. The line broke long before that.","hinglish":"20 saal tak har mahine 2 cm matlab 480 cm. Line bahut pehle toot gayi.","hi":"20 साल तक हर महीने 2 cm मतलब 480 cm। लाइन बहुत पहले टूट गई।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"line"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 7 AI (regression, classification, clustering)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.10",
+ "level": 2,
+ "classes": [6,7],
+ "unit": "ai-ml-intuition",
+ "title": {"en":"AI, or just automatic?","hinglish":"AI hai, ya bas automatic?","hi":"AI है, या बस ऑटोमैटिक?"},
+ "minutes": 10,
+ "xp": 40,
+ "prereq": ["L2.ai-ml-intuition.01"],
+ "topics": ["ai.what-is-intelligence","ai.rules-expert"],
+ "outcomes": [
+  {"en":"Tell a machine that follows a fixed rule from one that learnt from examples.","hinglish":"Pakke rule wali machine aur examples se seekhi machine mein fark bata sakte ho.","hi":"पक्के नियम वाली मशीन और उदाहरणों से सीखी मशीन में फ़र्क़ बता सकते हो।"},
+  {"en":"Say what people do better than machines, and what machines do better.","hinglish":"Bata sakte ho ki insaan kis cheez mein behtar hain aur machine kis mein.","hi":"बता सकते हो कि इंसान किस चीज़ में बेहतर हैं और मशीन किसमें।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, the shopkeeper points at a washing machine and says, \"Take this one, it has AI!\"","hinglish":"{{name}}, dukaandaar washing machine dikhakar kehta hai, \"Yeh lo, ismein AI hai!\"","hi":"{{name}}, दुकानदार वॉशिंग मशीन दिखाकर कहता है, \"यह लो, इसमें AI है!\""},
+  "question": {"en":"How can you tell if it is really AI, or only automatic?","hinglish":"Kaise pata karoge ki sach mein AI hai, ya bas automatic?","hi":"कैसे पता करोगे कि सच में AI है, या बस ऑटोमैटिक?"}
+ },
+ "predict": {
+  "prompt": {"en":"A street light turns on by itself when it gets dark. Is that AI?","hinglish":"Andhera hote hi street light khud jal jaati hai. Kya yeh AI hai?","hi":"अँधेरा होते ही स्ट्रीट लाइट ख़ुद जल जाती है। क्या यह AI है?"},
+  "options": [
+   {"en":"No, it follows one fixed rule about light","hinglish":"Nahi, woh roshni ke ek pakke rule par chalti hai","hi":"नहीं, वह रोशनी के एक पक्के नियम पर चलती है"},
+   {"en":"Yes, it works without a person","hinglish":"Haan, bina insaan ke chalti hai","hi":"हाँ, बिना इंसान के चलती है"},
+   {"en":"Yes, everything electric is AI","hinglish":"Haan, bijli wali har cheez AI hai","hi":"हाँ, बिजली वाली हर चीज़ AI है"}
+  ],
+  "answer": 0,
+  "explain": {"en":"A light sensor and one rule: dark means on. Working alone makes it automatic. It never learnt anything.","hinglish":"Ek light sensor aur ek rule: andhera, to on. Khud chalna automatic hai. Isne kuch seekha nahi.","hi":"एक लाइट सेंसर और एक नियम: अँधेरा, तो ऑन। ख़ुद चलना ऑटोमैटिक है। इसने कुछ सीखा नहीं।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Choose two machines at home. Explain which is automatic and which, if any, uses AI.","hinglish":"Ghar ki do machine chuno. Batao kaun si automatic hai, aur kya kisi mein AI hai.","hi":"घर की दो मशीनें चुनो। बताओ कौन सी ऑटोमैटिक है, और क्या किसी में AI है।"},
+  "checklist": [
+   {"en":"Automatic means it follows a rule somebody wrote.","hinglish":"Automatic matlab kisi ke likhe rule par chalna.","hi":"ऑटोमैटिक मतलब किसी के लिखे नियम पर चलना।"},
+   {"en":"AI of today mostly learns a pattern from examples.","hinglish":"Aaj ka AI zyaadatar examples se pattern seekhta hai.","hi":"आज का AI ज़्यादातर उदाहरणों से पैटर्न सीखता है।"},
+   {"en":"AI can be wrong, and it does not understand as we do.","hinglish":"AI galat ho sakta hai, aur hamari tarah samajhta nahi.","hi":"AI ग़लत हो सकता है, और हमारी तरह समझता नहीं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Automation","en":"A machine doing a job by a fixed rule, without a person each time","hinglish":"Machine ka pakke rule se kaam karna, har baar insaan ke bina","hi":"मशीन का पक्के नियम से काम करना, हर बार इंसान के बिना"},
+  {"term":"Artificial intelligence","en":"Machines doing jobs that seem to need thinking, today mostly by learning from examples","hinglish":"Machine ka aise kaam karna jinmein soch lagti hai, aaj zyaadatar examples se seekhkar","hi":"मशीन का ऐसे काम करना जिनमें सोच लगती है, आज ज़्यादातर उदाहरणों से सीखकर"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Two machines, one question: where did the rule come from?","hinglish":"Do machine, ek sawaal: rule aaya kahan se?","hi":"दो मशीनें, एक सवाल: नियम आया कहाँ से?"},
+   "visual": "diagram",
+   "narration": {"en":"This one question separates automatic from AI.","hinglish":"Yahi ek sawaal automatic aur AI ko alag karta hai.","hi":"यही एक सवाल ऑटोमैटिक और AI को अलग करता है।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "per",
+      "icon": "🧑‍🔧",
+      "label": {"en":"A person writes the rule","hinglish":"Insaan rule likhta hai","hi":"इंसान नियम लिखता है"}
+     },
+     {
+      "id": "tank",
+      "icon": "🚰",
+      "label": {"en":"Tank pump: automatic","hinglish":"Tanki ka pump: automatic","hi":"टंकी का पंप: ऑटोमैटिक"}
+     },
+     {
+      "id": "ex",
+      "icon": "🖼️",
+      "label": {"en":"Thousands of examples","hinglish":"Hazaaron examples","hi":"हज़ारों उदाहरण"}
+     },
+     {
+      "id": "face",
+      "icon": "😀",
+      "label": {"en":"Face unlock: AI","hinglish":"Face unlock: AI","hi":"फ़ेस अनलॉक: AI"}
+     }
+    ],
+    "rows": [
+     ["per","tank"],
+     ["ex","face"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"For the pump, an engineer wrote: water at the top, switch off.","hinglish":"Pump ke liye engineer ne likha: paani upar tak, to band.","hi":"पंप के लिए इंजीनियर ने लिखा: पानी ऊपर तक, तो बंद।"},
+     "focus": "per"
+    },
+    {
+     "narration": {"en":"The pump will do exactly this for ten years. It never improves.","hinglish":"Pump das saal yahi karega. Kabhi behtar nahi hoga.","hi":"पंप दस साल यही करेगा। कभी बेहतर नहीं होगा।"},
+     "focus": "tank"
+    },
+    {
+     "narration": {"en":"Nobody can write a rule for every face, beard, cap and light.","hinglish":"Har chehre, daadhi, topi aur roshni ka rule koi nahi likh sakta.","hi":"हर चेहरे, दाढ़ी, टोपी और रोशनी का नियम कोई नहीं लिख सकता।"},
+     "focus": "ex"
+    },
+    {
+     "narration": {"en":"So the machine found the pattern itself, from examples.","hinglish":"Isliye machine ne pattern khud dhoondha, examples se.","hi":"इसलिए मशीन ने पैटर्न ख़ुद ढूँढा, उदाहरणों से।"},
+     "focus": "face"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"People and machines are good at different things.","hinglish":"Insaan aur machine alag cheezon mein achhe hain.","hi":"इंसान और मशीन अलग चीज़ों में अच्छे हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"The best results come when each does its own part.","hinglish":"Sabse achha tab hota hai jab dono apna-apna hissa karein.","hi":"सबसे अच्छा तब होता है जब दोनों अपना-अपना हिस्सा करें।"},
+   "diagram": {
+    "parts": [
+     {
+      "id": "hum",
+      "icon": "🧒",
+      "label": {"en":"A person","hinglish":"Insaan","hi":"इंसान"}
+     },
+     {
+      "id": "few",
+      "icon": "🐈",
+      "label": {"en":"Learns from one or two examples","hinglish":"Ek-do example se seekhta hai","hi":"एक-दो उदाहरण से सीखता है"}
+     },
+     {
+      "id": "mac",
+      "icon": "🤖",
+      "label": {"en":"A machine","hinglish":"Machine","hi":"मशीन"}
+     },
+     {
+      "id": "many",
+      "icon": "📚",
+      "label": {"en":"Checks a million without tiring","hinglish":"Laakhon check kare, thake nahi","hi":"लाखों जाँचे, थके नहीं"}
+     }
+    ],
+    "rows": [
+     ["hum","few"],
+     ["mac","many"]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {"en":"You saw one or two cats as a child, and knew every cat after that.","hinglish":"Bachpan mein ek-do billi dekhi, aur phir har billi pehchaan li.","hi":"बचपन में एक-दो बिल्ली देखी, और फिर हर बिल्ली पहचान ली।"},
+     "focus": "few"
+    },
+    {
+     "narration": {"en":"You also know that a cat feels pain, and that a drawing of a cat does not.","hinglish":"Tumhe yeh bhi pata hai ki billi ko dard hota hai, billi ke chitra ko nahi.","hi":"तुम्हें यह भी पता है कि बिल्ली को दर्द होता है, बिल्ली के चित्र को नहीं।"},
+     "focus": "hum"
+    },
+    {
+     "narration": {"en":"A machine can look at a million photos in the same careful way.","hinglish":"Machine laakhon photo ek hi dhyaan se dekh sakti hai.","hi":"मशीन लाखों फ़ोटो एक ही ध्यान से देख सकती है।"},
+     "focus": "many"
+    },
+    {
+     "narration": {"en":"But it only matches patterns. It does not know what a cat is.","hinglish":"Par woh sirf pattern milati hai. Billi kya hoti hai, use pata nahi.","hi":"पर वह सिर्फ़ पैटर्न मिलाती है। बिल्ली क्या होती है, उसे पता नहीं।"},
+     "focus": "mac"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"auto"},
+  "goal": {"en":"Seven machines: which follow a fixed rule and which learnt from examples?","hinglish":"Saat machine: kaun pakke rule par, aur kisne examples se seekha?","hi":"सात मशीनें: कौन पक्के नियम पर, और किसने उदाहरणों से सीखा?"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"One good question to ask","hinglish":"Poochhne layak ek sawaal","hi":"पूछने लायक़ एक सवाल"},
+   "body": {"en":"When someone says \"it has AI\", ask: \"What did it learn, and from what?\" A washing machine that weighs the clothes and picks a water level from a table is automatic. One that studied many washes and finds the pattern by itself may be using AI. If nobody can answer the question, the word may be there only to sell.","hinglish":"Koi kahe \"ismein AI hai\", to poochho: \"Isne kya seekha, aur kisse?\" Jo washing machine kapde tolkar table se paani chunti hai, woh automatic hai. Jisne bahut si dhulai dekhkar pattern khud dhoondha, usmein AI ho sakta hai. Jawab kisi ke paas na ho, to shayad yeh shabd sirf bechne ke liye hai.","hi":"कोई कहे \"इसमें AI है\", तो पूछो: \"इसने क्या सीखा, और किससे?\" जो वॉशिंग मशीन कपड़े तौलकर तालिका से पानी चुनती है, वह ऑटोमैटिक है। जिसने बहुत सी धुलाई देखकर पैटर्न ख़ुद ढूँढा, उसमें AI हो सकता है। जवाब किसी के पास न हो, तो शायद यह शब्द सिर्फ़ बेचने के लिए है।"},
+   "analogy": {"en":"Automatic is a train on rails. AI is a driver who learnt from many roads: more freedom, and more ways to go wrong.","hinglish":"Automatic matlab patri par chalti train. AI matlab bahut si sadkon se seekha driver: zyada azaadi, aur galti ke zyada mauke.","hi":"ऑटोमैटिक मतलब पटरी पर चलती ट्रेन। AI मतलब बहुत सी सड़कों से सीखा ड्राइवर: ज़्यादा आज़ादी, और ग़लती के ज़्यादा मौक़े।"},
+   "limit": {"en":"Engineers also call some rule-based programs AI, such as old chess programs. \"Learnt from examples\" describes most AI you meet today, not every AI ever made.","hinglish":"Engineer kuch rule wale programs ko bhi AI kehte hain, jaise purane chess program. \"Examples se seekha\" aaj ke zyaadatar AI par sahi hai, har AI par nahi.","hi":"इंजीनियर कुछ नियम वाले प्रोग्रामों को भी AI कहते हैं, जैसे पुराने शतरंज प्रोग्राम। \"उदाहरणों से सीखा\" आज के ज़्यादातर AI पर सही है, हर AI पर नहीं।"}
+  },
+  {
+   "heading": {"en":"Automatic is not worse","hinglish":"Automatic kharaab nahi hai","hi":"ऑटोमैटिक ख़राब नहीं है"},
+   "body": {"en":"For many jobs a fixed rule is better. You want a lift to stop at the right floor every single time, not most of the time. AI gives a best guess, and a guess can be wrong. So we use rules where the answer is clear, and AI where the world is messy: faces, voices, handwriting.","hinglish":"Bahut se kaam mein pakka rule behtar hai. Lift har baar sahi manzil par ruke, \"aksar\" nahi. AI sabse achha andaaza deta hai, aur andaaza galat ho sakta hai. Jahan jawab saaf ho wahan rule, aur jahan duniya uljhi ho wahan AI: chehre, awaaz, likhawat.","hi":"बहुत से काम में पक्का नियम बेहतर है। लिफ़्ट हर बार सही मंज़िल पर रुके, \"अक्सर\" नहीं। AI सबसे अच्छा अंदाज़ा देता है, और अंदाज़ा ग़लत हो सकता है। जहाँ जवाब साफ़ हो वहाँ नियम, और जहाँ दुनिया उलझी हो वहाँ AI: चेहरे, आवाज़, लिखावट।"},
+   "realExample": {"en":"An ATM uses both: a fixed rule checks your PIN, and in many banks a learnt model watches for odd payments that may be fraud.","hinglish":"ATM ke peeche dono hain: pakka rule PIN check karta hai, aur kai banks mein seekha hua model ajeeb payments par nazar rakhta hai.","hi":"ATM के पीछे दोनों हैं: पक्का नियम PIN जाँचता है, और कई बैंकों में सीखा हुआ मॉडल अजीब भुगतानों पर नज़र रखता है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Find five machines around you. Make two lists: \"follows a rule\" and \"learnt from examples\". Mark the ones you are not sure about.","hinglish":"Aas-paas ki paanch machine dhoondho. Do list banao: \"rule par chalti hai\" aur \"examples se seekhi\". Jahan pakka na ho wahan nishaan lagao.","hi":"आस-पास की पाँच मशीनें ढूँढो। दो सूची बनाओ: \"नियम पर चलती है\" और \"उदाहरणों से सीखी\"। जहाँ पक्का न हो वहाँ निशान लगाओ।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"Which one learnt from examples?","hinglish":"Kisne examples se seekha?","hi":"किसने उदाहरणों से सीखा?"},
+    "options": [
+     {"en":"An alarm clock","hinglish":"Alarm ghadi","hi":"अलार्म घड़ी"},
+     {"en":"A fridge that stays at 4°C","hinglish":"Fridge jo 4°C par rehta hai","hi":"फ़्रिज जो 4°C पर रहता है"},
+     {"en":"An app that names a plant from its photo","hinglish":"App jo photo se paudhe ka naam bataye","hi":"ऐप जो फ़ोटो से पौधे का नाम बताए"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Clocks and fridges follow set rules. Nobody can write a rule for every leaf.","hinglish":"Ghadi aur fridge tay rule par chalte hain. Har patte ka rule koi nahi likh sakta.","hi":"घड़ी और फ़्रिज तय नियम पर चलते हैं। हर पत्ते का नियम कोई नहीं लिख सकता।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {"en":"Who is better at it?","hinglish":"Kaun behtar hai?","hi":"कौन बेहतर है?"},
+    "options": {
+     "left": [
+      {"en":"Reading ten lakh forms without a break","hinglish":"Bina ruke das laakh form padhna","hi":"बिना रुके दस लाख फ़ॉर्म पढ़ना"},
+      {"en":"Knowing why a friend went quiet","hinglish":"Samajhna ki dost chup kyun hai","hi":"समझना कि दोस्त चुप क्यों है"}
+     ],
+     "right": [
+      {"en":"A person","hinglish":"Insaan","hi":"इंसान"},
+      {"en":"A machine","hinglish":"Machine","hi":"मशीन"}
+     ]
+    },
+    "answer": [
+     [0,1],
+     [1,0]
+    ],
+    "explain": {"en":"One needs speed without rest. The other needs care and life experience.","hinglish":"Ek ko bina aaraam ki tezi chahiye. Doosre ko apnapan aur zindagi ka anubhav.","hi":"एक को बिना आराम की तेज़ी चाहिए। दूसरे को अपनापन और ज़िंदगी का अनुभव।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"The best question to ask about a gadget \"with AI\" is…","hinglish":"\"AI wale\" gadget ke baare mein sabse achha sawaal…","hi":"\"AI वाले\" गैजेट के बारे में सबसे अच्छा सवाल…"},
+    "options": [
+     {"en":"What did it learn, and from what?","hinglish":"Isne kya seekha, aur kisse?","hi":"इसने क्या सीखा, और किससे?"},
+     {"en":"Which colours does it come in?","hinglish":"Kaun se rang mein aata hai?","hi":"कौन से रंग में आता है?"},
+     {"en":"Does it use electricity?","hinglish":"Kya bijli se chalta hai?","hi":"क्या बिजली से चलता है?"}
+    ],
+    "answer": 0,
+    "explain": {"en":"If it learnt nothing, it is automatic, and that is fine too.","hinglish":"Kuch nahi seekha, to automatic hai, aur woh bhi theek hai.","hi":"कुछ नहीं सीखा, तो ऑटोमैटिक है, और वह भी ठीक है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {"en":"Where would you want a fixed rule and not a guess? Choose all.","hinglish":"Kahan andaaza nahi, pakka rule chahiye? Sab chuno.","hi":"कहाँ अंदाज़ा नहीं, पक्का नियम चाहिए? सब चुनो।"},
+    "options": [
+     {"en":"Checking if a PIN is right","hinglish":"PIN sahi hai ya nahi","hi":"PIN सही है या नहीं"},
+     {"en":"Stopping a lift when the door is open","hinglish":"Darwaza khula ho to lift rokna","hi":"दरवाज़ा खुला हो तो लिफ़्ट रोकना"},
+     {"en":"Suggesting a song","hinglish":"Gaana suggest karna","hi":"गाना सुझाना"}
+    ],
+    "answer": [0,1],
+    "explain": {"en":"A wrong song is harmless. A wrong lift is not.","hinglish":"Galat gaane se nuksaan nahi. Galat lift se hai.","hi":"ग़लत गाने से नुक़सान नहीं। ग़लत लिफ़्ट से है।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"auto"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 6 AI (AI and automation)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}
