@@ -13,6 +13,22 @@ vi.mock('next/dynamic', () => ({
   },
 }));
 const speakerModule = await import('@/components/family/voice/AnswerSpeaker');
+
+// C654: the private bucket as a map, switched on only for the cache's own tests (elsewhere there is no store: a miss).
+const store = vi.hoisted(() => ({ on: false, asked: [] as string[], files: new Map<string, Uint8Array>() }));
+vi.mock('@/lib/storage/supabase-file-storage', async (original) => ({
+  ...(await original<object>()),
+  familyVoiceCacheStorage: {
+    get: async (key: string) => {
+      if (!store.on) return null;
+      store.asked.push(key);
+      return store.files.get(key) ?? null;
+    },
+    put: async (key: string, bytes: Uint8Array) => {
+      if (store.on) store.files.set(key, bytes);
+    },
+  },
+}));
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { STAND_IN_AUDIO, standInAdapter, standInModerationAdapter, standInVoiceAdapter, type AdapterRequest } from '@/lib/ai/adapters';
@@ -439,6 +455,86 @@ describe('a tutor’s answer read aloud (W17-B2)', () => {
     const phone = renderToStaticMarkup(h(KeptAnswer, { b: [explanation], w, tone: 'mathematics', lang: 'en', speak: { id: tutorMsg, serverVoice: false } }));
     expect(phone).toContain('data-voice-in-use="phone"');
     expect(renderToStaticMarkup(h(KeptAnswer, { b: [points], w, tone: 'mathematics', lang: 'en', speak: { id: tutorMsg, serverVoice: true } }))).not.toContain('data-answer-speaker');
+  });
+});
+
+describe('published lesson audio is kept (C654)', () => {
+  const lessonLine = () => chapterView(showcaseChapter(CHAPTER)!, 'en').script[1];
+  const ask = () => ({ kind: 'chapter', chapterKey: CHAPTER, blockId: lessonLine().blockId, sentence: lessonLine().sentence });
+  beforeAll(() => {
+    store.on = true;
+  });
+  afterAll(() => {
+    store.on = false;
+  });
+
+  it('the second ask is answered from the store: no provider call, no voice characters taken, for any family', async () => {
+    const n = spoken.length;
+    const first = await speak(ask());
+    expect(first.status).toBe(200);
+    expect(spoken.length).toBe(n + 1);
+    expect(store.files.size).toBe(1);
+    const used = await voiceChars();
+    const rows = (await ledger()).length;
+    const again = await speak(ask());
+    expect(again.status).toBe(200);
+    expect(again.type).toBe('audio/mpeg');
+    expect(Array.from(again.body as Uint8Array)).toEqual(Array.from(STAND_IN_AUDIO));
+    expect((await speak(ask(), OTHER, OTHER_CHILD)).status).toBe(200);
+    expect(spoken.length).toBe(n + 1);
+    expect(await voiceChars()).toBe(used);
+    expect((await ledger()).length).toBe(rows);
+    // The family's allowance used up does not stop a kept line.
+    await q(`update control.settings set value = '0'::jsonb where key = 'family.voice.daily_characters'`);
+    expect((await speak(ask())).status).toBe(200);
+    await q(`update control.settings set value = '20000'::jsonb where key = 'family.voice.daily_characters'`);
+  });
+
+  it('the gates still hold, and a voice switched off plays nothing from the store', async () => {
+    expect((await speak(ask(), NO_STUDY, NO_STUDY_CHILD)).status).toBe(403);
+    await voiceOff();
+    expect((await speak(ask())).status).toBe(503);
+    await voiceOn();
+  });
+
+  it('a child’s or a tutor’s own words are never looked up or kept', async () => {
+    const asked = store.asked.length;
+    const size = store.files.size;
+    const token = sealLine({ accountId: ACCOUNT, childId: CHILD, sessionId: 'f9e20000-0000-4000-8000-00000000aaaa' }, 'Well done.');
+    await speak({ kind: 'live_line', token });
+    const [{ message_id: tutorId }] = await q(`select message_id from family.tutor_messages where role = 'tutor' and child_id = $1 limit 1`, [CHILD]);
+    expect((await speak({ kind: 'tutor_answer', messageId: tutorId })).status).toBe(200);
+    expect(store.asked.length).toBe(asked);
+    expect(store.files.size).toBe(size);
+  });
+
+  it('only everyone’s lesson text is marked published', async () => {
+    const { speakLine } = await import('@/lib/family/voice-out');
+    const marks = async (rows: Record<string, unknown>[]) => {
+      const real = {
+        query: async (sql: string, p: unknown[] = []) => {
+          if (/savepoint/.test(sql)) return { rows: [] };
+          return /select child_id from content\.chapter_contents/.test(sql) ? { rows } : db.pg.query(sql, p);
+        },
+      };
+      const out = await speakLine(real, ACCOUNT, CHILD, { kind: 'chapter', chapterKey: CHAPTER, blockId: lessonLine().blockId, sentence: lessonLine().sentence });
+      return out.ok ? out.published === true : out.error;
+    };
+    expect(await marks([])).toBe(true);
+    expect(await marks([{ child_id: null }])).toBe(true);
+    // The child's own upload is read but never kept; a sibling's is not read at all.
+    expect(await marks([{ child_id: CHILD }])).toBe(false);
+    expect(await marks([{ child_id: SIBLING }])).toBe('not_found');
+  });
+
+  it('the key follows the voice, the language and the words; a line naming this family’s child is not saved', async () => {
+    const { voiceCacheKey, safeToKeep } = await import('@/lib/family/voice-cache');
+    const a = { provider: 'gemini', model: 'x-tts/Kore' };
+    expect(voiceCacheKey(a, 'en', 'Half  a roti. ')).toBe(voiceCacheKey(a, 'en', 'Half a roti.'));
+    expect(voiceCacheKey(a, 'en', 'Half a roti.')).not.toBe(voiceCacheKey({ ...a, model: 'x-tts/Puck' }, 'en', 'Half a roti.'));
+    expect(voiceCacheKey(a, 'en', 'Half a roti.')).not.toBe(voiceCacheKey(a, 'hi', 'Half a roti.'));
+    expect(safeToKeep('Meera has half a roti.', ['Aarav', 'Meera'])).toBe(false);
+    expect(safeToKeep('Half a roti.', ['Aarav', 'Meera'])).toBe(true);
   });
 });
 

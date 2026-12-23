@@ -118,14 +118,18 @@ export function speakAsk(body: Record<string, unknown>): SpeakAsk | null {
   return null;
 }
 
-export type SpeakLine = { ok: true; child: FamilyChild; children: FamilyChild[]; text: string; language: 'en' | 'hi' } | { ok: false; status: number; error: string };
+// `published` (C654): the words are the app's own published lesson text, the same for every child, so their audio may be
+// kept (voice-cache.ts). Never set for a child's or a tutor's own words, or a chapter made from a parent's upload.
+export type SpeakLine = { ok: true; child: FamilyChild; children: FamilyChild[]; text: string; language: 'en' | 'hi'; published?: true } | { ok: false; status: number; error: string };
 
 // Whether this child may open the chapter: one published for every family, or one made from this child's own upload
 // (never a sibling's); the showcase files are for everyone. The family's row level security already keeps it to the
 // account.
-async function chapterIsThisChilds(db: Db, chapterKey: string, childId: string): Promise<boolean> {
+// `published`: no version of it is anyone's upload (or it is a showcase file, with no row).
+async function chapterFor(db: Db, chapterKey: string, childId: string): Promise<{ theirs: boolean; published: boolean }> {
   const rows = await guarded(db, 'voice_chapter', async () => (await db.query(`select child_id from content.chapter_contents where chapter_key = $1 and status = 'published'`, [chapterKey])).rows, [] as Record<string, unknown>[]);
-  return rows.every((r) => r.child_id === null || r.child_id === undefined || r.child_id === childId);
+  const everyones = (r: Record<string, unknown>) => r.child_id === null || r.child_id === undefined;
+  return { theirs: rows.every((r) => everyones(r) || r.child_id === childId), published: rows.every(everyones) };
 }
 
 // The line to speak and the child it is for, or the refusal. The child is always the one this phone has chosen.
@@ -135,13 +139,14 @@ export async function speakLine(db: Db, accountId: string, chosen: string | unde
     const child = activeChild(children, chosen);
     if (!child || isPrePrimary(child.classLevel)) return { ok: false, status: 404, error: 'not_found' };
     if (!(await consentState(db as never, accountId)).study_core) return { ok: false, status: 403, error: 'consent_needed' };
-    if (!(await chapterIsThisChilds(db, ask.chapterKey, child.childId))) return { ok: false, status: 404, error: 'not_found' };
+    const source = await chapterFor(db, ask.chapterKey, child.childId);
+    if (!source.theirs) return { ok: false, status: 404, error: 'not_found' };
     const chapter = await loadChapter(db as never, ask.chapterKey);
     if (!chapter) return { ok: false, status: 404, error: 'not_found' };
     const view = chapterView(chapter, child.language);
     const line = view.script.find((l) => l.blockId === ask.blockId && l.sentence === ask.sentence);
     if (!line) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text: line.text, language: view.lang };
+    return { ok: true, child, children, text: line.text, language: view.lang, ...(source.published ? { published: true as const } : {}) };
   }
   if (ask.kind === 'techlab') {
     const children = await listChildren(db as never, accountId);
@@ -153,7 +158,7 @@ export async function speakLine(db: Db, accountId: string, chosen: string | unde
     if (!lesson) return { ok: false, status: 404, error: 'not_found' };
     const line = narrationScript(techlabToBlocks(lesson, ask.lang)).find((item) => item.blockId === ask.blockId && item.sentence === ask.sentence);
     if (!line) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text: line.text, language: voiceLang(ask.lang) };
+    return { ok: true, child, children, text: line.text, language: voiceLang(ask.lang), published: true };
   }
   if (ask.kind === 'draw') {
     // C519: the Draw guide, for the child this phone has chosen. The words are the template manifest's own, so nothing
@@ -162,7 +167,7 @@ export async function speakLine(db: Db, accountId: string, chosen: string | unde
     const child = activeChild(children, chosen);
     const text = child ? drawStepText(ask.templateId, ask.step, ask.lang) : null;
     if (!child || !text) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text, language: ask.lang };
+    return { ok: true, child, children, text, language: ask.lang, published: true };
   }
   if (ask.kind === 'tutor_answer') {
     // W17-B2: the tutor's own answer to this child (Study's gate: a child Class 1 up and the parent's yes to learning),

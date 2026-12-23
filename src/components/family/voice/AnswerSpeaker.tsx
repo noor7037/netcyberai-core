@@ -71,6 +71,8 @@ function useAnswerVoice({ messageId, sentences, lang, serverVoice, onSentence, r
     };
   }, []);
   const [mode, setMode] = useState<VoiceMode>(serverVoice ? 'server' : 'phone');
+  // C654: the voice a new reading starts with; a failed part turns only its own reading to the phone's voice.
+  const visit = useRef<VoiceMode>(mode);
   const run = useRef(0);
   const me = `${messageId}:${useId()}`;
   const tell = useRef(onSentence);
@@ -137,7 +139,8 @@ function useAnswerVoice({ messageId, sentences, lang, serverVoice, onSentence, r
     let i = saved < sentences.length ? saved : 0;
     at.current = undefined;
     reach(i);
-    let used = mode;
+    let used = visit.current;
+    setMode(used);
     // The first part of a reading is short (about 200 characters of whole sentences) so speech starts fast; the rest are
     // near its size (call.ts answerParts). v21: two parts ahead are asked for: the next one with this one, and while this
     // one plays the one after, so a part is ready when the one before it ends (no silent gap).
@@ -171,8 +174,10 @@ function useAnswerVoice({ messageId, sentences, lang, serverVoice, onSentence, r
           return;
         }
         if (spoken.mode === 'phone') {
-          // The server voice turned off or failed: this part was read by the phone's own voice, and the rest of the visit is.
+          // The server voice turned off (the rest of the visit) or failed (the rest of this reading): this part was read by
+          // the phone's own voice.
           used = 'phone';
+          if (!spoken.temporary) visit.current = 'phone';
           setMode('phone');
         }
         k++;
@@ -235,7 +240,7 @@ function useAnswerVoice({ messageId, sentences, lang, serverVoice, onSentence, r
     [],
   );
 
-  return { speaking, mode, start, stop, el, on, percent, started, blocked };
+  return { speaking, mode, fell: serverVoice && mode === 'phone', start, stop, el, on, percent, started, blocked };
 }
 
 export function AnswerSpeaker({ w, messageId, sentences, lang, serverVoice, onSentence, root, onReading, auto = false }: { w: Words; auto?: boolean } & VoiceInput) {
@@ -310,6 +315,11 @@ export function TeachMe({ w, messageId, sentences, lang, serverVoice, onSentence
         </svg>
         {label}
       </button>
+      {v.fell && (
+        <p data-voice-in-use="phone" className="text-xs text-slate/80">
+          {w['fam.voiceOut.phone']}
+        </p>
+      )}
       {(v.speaking || v.started) && (
         <p data-read-percent={v.percent} className="text-xs font-bold text-ink">
           {fill(w['fam.tutor.readPercent'], { n: String(v.percent) })}
