@@ -1,0 +1,2239 @@
+{
+ "chapter_key": "u.c10.computer_applications.ca165.ch02",
+ "class": 10,
+ "subject_id": "computer_applications",
+ "title": "HTML",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Introduction to HTML: tags, elements, attributes, page structure, saving and viewing a page",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-skeleton"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Body attributes, headings, paragraphs, line breaks, horizontal rules and comments",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-basictags"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Text formatting: b, i, u, sup, sub and the font tag",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-format"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Lists: ordered, unordered and description lists",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-lists"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Images: the img tag and its attributes",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-images"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Links: the anchor tag, internal and external linking",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-links"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Tables: table, tr, th, td, rowspan, colspan and table attributes",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-tables"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8",
+   "title": "Forms (text box, password, radio button, checkbox, list, combo box) and embedding audio and video",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-forms"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "9",
+   "title": "Cascading Style Sheets: color, background-color, border-style, margin, height, width, outline, font, text-align, float",
+   "labs": [
+    "c10-computer_applications-ca165-ch02-css"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-computer_applications-ca165-ch02-skeleton",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "Build the skeleton of a web page",
+    "hi": "Web page का ढाँचा बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "doc",
+      "text": {
+       "en": "<!DOCTYPE html>  (this is an HTML5 page)",
+       "hi": "<!DOCTYPE html>  (यह HTML5 पेज है)"
+      }
+     },
+     {
+      "id": "html",
+      "text": {
+       "en": "<html>  (the page begins)",
+       "hi": "<html>  (पेज शुरू)"
+      }
+     },
+     {
+      "id": "head",
+      "text": {
+       "en": "<head>  (information about the page begins)",
+       "hi": "<head>  (पेज की जानकारी शुरू)"
+      }
+     },
+     {
+      "id": "title",
+      "text": {
+       "en": "<title>My School</title>  (text on the browser tab)",
+       "hi": "<title>मेरा स्कूल</title>  (browser tab पर दिखने वाला नाम)"
+      }
+     },
+     {
+      "id": "ehead",
+      "text": {
+       "en": "</head>  (the head ends)",
+       "hi": "</head>  (head ख़त्म)"
+      }
+     },
+     {
+      "id": "body",
+      "text": {
+       "en": "<body>  (what the reader sees begins)",
+       "hi": "<body>  (पाठक को दिखने वाला हिस्सा शुरू)"
+      }
+     },
+     {
+      "id": "h1",
+      "text": {
+       "en": "<h1>Welcome</h1>  (a main heading)",
+       "hi": "<h1>स्वागत है</h1>  (मुख्य heading)"
+      }
+     },
+     {
+      "id": "ebody",
+      "text": {
+       "en": "</body>  (the body ends)",
+       "hi": "</body>  (body ख़त्म)"
+      }
+     },
+     {
+      "id": "ehtml",
+      "text": {
+       "en": "</html>  (the page ends)",
+       "hi": "</html>  (पेज ख़त्म)"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which tag holds everything the reader sees on the page?",
+      "hi": "पेज पर पाठक को जो कुछ दिखता है, वह किस tag के अंदर होता है?"
+     },
+     "options": [
+      {
+       "id": "body",
+       "en": "<body>",
+       "hi": "<body> वाला tag"
+      },
+      {
+       "id": "head",
+       "en": "<head>",
+       "hi": "<head> वाला tag"
+      },
+      {
+       "id": "title",
+       "en": "<title>",
+       "hi": "<title> वाला tag"
+      }
+     ],
+     "answer": "body"
+    },
+    {
+     "kind": "do",
+     "target": "item:doc",
+     "expect": "placed:doc",
+     "say": {
+      "en": "Place the very first line.",
+      "hi": "सबसे पहली line रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:title",
+     "expect": "placed:title",
+     "say": {
+      "en": "Place the title line: it lives inside the head.",
+      "hi": "Title वाली line रखो: वह head के अंदर रहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order every line and press Check.",
+      "hi": "सारी lines क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every HTML page has the same skeleton. <!DOCTYPE html> tells the browser it is HTML5. <html> holds the whole page. <head> holds information about the page, such as the <title> shown on the browser tab. <body> holds everything shown in the window. Tags close in the reverse order they opened, like nested boxes.",
+      "hi": "हर HTML पेज का ढाँचा एक जैसा होता है। <!DOCTYPE html> browser को बताता है कि यह HTML5 है। <html> पूरे पेज को अपने अंदर रखता है। <head> में पेज की जानकारी होती है, जैसे browser tab पर दिखने वाला <title>। <body> में वह सब होता है जो window में दिखता है। Tags उल्टे क्रम में बंद होते हैं, जैसे डिब्बे के अंदर डिब्बा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does the <title> tag go?",
+        "hi": "<title> tag कहाँ जाता है?"
+       },
+       "options": [
+        {
+         "en": "Inside <head>",
+         "hi": "<head> के अंदर"
+        },
+        {
+         "en": "Inside <body>",
+         "hi": "<body> के अंदर"
+        },
+        {
+         "en": "After </html>",
+         "hi": "</html> के बाद"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The title is information about the page, so it is in the head.",
+        "hi": "Title पेज की जानकारी है, इसलिए वह head में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The body holds what is shown in the window; the title shows on the tab.",
+         "hi": "Body में window में दिखने वाली चीज़ें होती हैं; title tab पर दिखता है।"
+        },
+        {
+         "en": "Nothing comes after </html>.",
+         "hi": "</html> के बाद कुछ नहीं आता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and put </body> after </html>. Why is that wrong? Think of boxes inside boxes.",
+      "hi": "फिर से शुरू करो और </body> को </html> के बाद रखो। यह ग़लत क्यों है? डिब्बे के अंदर डिब्बे के बारे में सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-basictags",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "What does each tag do?",
+    "hi": "हर tag क्या करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "h1",
+      "left": {
+       "en": "<h1>",
+       "hi": "<h1> टैग"
+      },
+      "right": {
+       "en": "The biggest, most important heading",
+       "hi": "सबसे बड़ी, सबसे ज़रूरी heading"
+      },
+      "why": {
+       "en": "Headings go from h1 (largest) to h6 (smallest).",
+       "hi": "Headings, h1 (सबसे बड़ी) से h6 (सबसे छोटी) तक होती हैं।"
+      }
+     },
+     {
+      "id": "h6",
+      "left": {
+       "en": "<h6>",
+       "hi": "<h6> टैग"
+      },
+      "right": {
+       "en": "The smallest heading",
+       "hi": "सबसे छोटी heading"
+      },
+      "why": {
+       "en": "Level 6 is the lowest heading.",
+       "hi": "स्तर 6 सबसे निचली heading है।"
+      }
+     },
+     {
+      "id": "p",
+      "left": {
+       "en": "<p>",
+       "hi": "<p> टैग"
+      },
+      "right": {
+       "en": "A paragraph, with space above and below",
+       "hi": "एक पैराग्राफ़, ऊपर-नीचे जगह के साथ"
+      },
+      "why": {
+       "en": "Browsers add a blank line around paragraphs.",
+       "hi": "Browser पैराग्राफ़ के आसपास ख़ाली जगह छोड़ते हैं।"
+      }
+     },
+     {
+      "id": "br",
+      "left": {
+       "en": "<br>",
+       "hi": "<br> टैग"
+      },
+      "right": {
+       "en": "Breaks the line without a new paragraph",
+       "hi": "नया पैराग्राफ़ बनाए बिना line तोड़ता है"
+      },
+      "why": {
+       "en": "An empty tag: no closing tag.",
+       "hi": "Empty tag: बंद करने वाला tag नहीं।"
+      }
+     },
+     {
+      "id": "hr",
+      "left": {
+       "en": "<hr>",
+       "hi": "<hr> टैग"
+      },
+      "right": {
+       "en": "Draws a horizontal line across the page",
+       "hi": "पेज पर आड़ी लाइन खींचता है"
+      },
+      "why": {
+       "en": "hr = horizontal rule, also an empty tag.",
+       "hi": "hr = horizontal rule, यह भी empty tag है।"
+      }
+     },
+     {
+      "id": "cm",
+      "left": {
+       "en": "<!-- note -->",
+       "hi": "<!-- नोट -->"
+      },
+      "right": {
+       "en": "A comment: the browser does not show it",
+       "hi": "Comment: browser इसे नहीं दिखाता"
+      },
+      "why": {
+       "en": "Comments are notes for people reading the code.",
+       "hi": "Comments कोड पढ़ने वालों के लिए notes हैं।"
+      }
+     },
+     {
+      "id": "bg",
+      "left": {
+       "en": "<body bgcolor=\"yellow\">",
+       "hi": "<body bgcolor=\"yellow\"> टैग"
+      },
+      "right": {
+       "en": "Makes the whole page background yellow",
+       "hi": "पूरे पेज का background पीला करता है"
+      },
+      "why": {
+       "en": "bgcolor is the board's body attribute; CSS background-color does the same.",
+       "hi": "bgcolor बोर्ड वाला body attribute है; CSS का background-color भी यही करता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You want the next words on a new line, but in the same paragraph. Which tag?",
+      "hi": "अगले शब्द नई line पर चाहिए, पर उसी पैराग्राफ़ में। कौन-सा tag?"
+     },
+     "options": [
+      {
+       "id": "br",
+       "en": "<br>",
+       "hi": "<br> वाला"
+      },
+      {
+       "id": "p",
+       "en": "<p>",
+       "hi": "<p> वाला"
+      },
+      {
+       "id": "hr",
+       "en": "<hr>",
+       "hi": "<hr> वाला"
+      }
+     ],
+     "answer": "br"
+    },
+    {
+     "kind": "do",
+     "target": "left:br",
+     "expect": "matched:br",
+     "say": {
+      "en": "Tap <br>, then what it does.",
+      "hi": "<br> दबाओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:cm",
+     "expect": "matched:cm",
+     "say": {
+      "en": "Now match the comment.",
+      "hi": "अब comment मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Container tags come in pairs and wrap content: <h1>…</h1> to <h6>…</h6> for headings, <p>…</p> for paragraphs. Empty tags stand alone: <br> breaks a line, <hr> draws a rule (attributes size, width, align, color, noshade). A comment <!-- … --> is hidden from the reader. The body tag can take bgcolor, text, background, link, vlink and alink.",
+      "hi": "Container tags जोड़ी में आते हैं और content को घेरते हैं: headings के लिए <h1>…</h1> से <h6>…</h6>, पैराग्राफ़ के लिए <p>…</p>। Empty tags अकेले आते हैं: <br> line तोड़ता है, <hr> लाइन खींचता है (attributes size, width, align, color, noshade)। Comment <!-- … --> पाठक से छिपा रहता है। Body tag में bgcolor, text, background, link, vlink और alink लग सकते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is an empty tag?",
+        "hi": "इनमें से empty tag कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "<p>",
+         "hi": "<p> वाला"
+        },
+        {
+         "en": "<hr>",
+         "hi": "<hr> वाला"
+        },
+        {
+         "en": "<h2>",
+         "hi": "<h2> वाला"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "<hr> and <br> have no content and no closing tag.",
+        "hi": "<hr> और <br> में न content होता है, न बंद करने वाला tag।"
+       },
+       "wrong": [
+        {
+         "en": "<p> is a container: </p> closes it.",
+         "hi": "<p> container है: </p> उसे बंद करता है।"
+        },
+        "",
+        {
+         "en": "<h2> needs </h2>.",
+         "hi": "<h2> को </h2> चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "In your own page, try <hr width=\"50%\" color=\"red\"> and then <hr size=\"8\" noshade>. What changes?",
+      "hi": "अपने पेज में <hr width=\"50%\" color=\"red\"> और फिर <hr size=\"8\" noshade> लगाकर देखो। क्या बदलता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-format",
+   "topic": "3",
+   "template": "sort",
+   "title": {
+    "en": "Which formatting tag?",
+    "hi": "कौन-सा formatting tag?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "b",
+      "label": {
+       "en": "<b> bold",
+       "hi": "<b> मोटे अक्षर"
+      }
+     },
+     {
+      "id": "i",
+      "label": {
+       "en": "<i> italic",
+       "hi": "<i> तिरछे अक्षर"
+      }
+     },
+     {
+      "id": "u",
+      "label": {
+       "en": "<u> underline",
+       "hi": "<u> नीचे लाइन"
+      }
+     },
+     {
+      "id": "sup",
+      "label": {
+       "en": "<sup> raised",
+       "hi": "<sup> ऊपर उठा"
+      }
+     },
+     {
+      "id": "sub",
+      "label": {
+       "en": "<sub> lowered",
+       "hi": "<sub> नीचे झुका"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "h2o",
+      "text": {
+       "en": "The 2 in H₂O",
+       "hi": "H₂O का 2"
+      },
+      "bin": "sub",
+      "why": {
+       "en": "A chemical formula's small number sits low: H<sub>2</sub>O.",
+       "hi": "रासायनिक सूत्र की छोटी संख्या नीचे रहती है: H<sub>2</sub>O।"
+      }
+     },
+     {
+      "id": "co2",
+      "text": {
+       "en": "The 2 in CO₂",
+       "hi": "CO₂ का 2"
+      },
+      "bin": "sub",
+      "why": {
+       "en": "Also a subscript.",
+       "hi": "यह भी subscript है।"
+      }
+     },
+     {
+      "id": "x2",
+      "text": {
+       "en": "The 2 in x² (x squared)",
+       "hi": "x² (x का वर्ग) का 2"
+      },
+      "bin": "sup",
+      "why": {
+       "en": "A power sits high: x<sup>2</sup>.",
+       "hi": "घात ऊपर रहती है: x<sup>2</sup>।"
+      }
+     },
+     {
+      "id": "th",
+      "text": {
+       "en": "The 'th' in 5th",
+       "hi": "5th का 'th'"
+      },
+      "bin": "sup",
+      "why": {
+       "en": "Ordinal endings are raised: 5<sup>th</sup>.",
+       "hi": "क्रम-सूचक हिस्सा ऊपर उठता है: 5<sup>th</sup>।"
+      }
+     },
+     {
+      "id": "warn",
+      "text": {
+       "en": "A warning word that must stand out strongly",
+       "hi": "चेतावनी का शब्द जो साफ़ दिखना चाहिए"
+      },
+      "bin": "b",
+      "why": {
+       "en": "Bold makes text heavy.",
+       "hi": "Bold से अक्षर मोटे होते हैं।"
+      }
+     },
+     {
+      "id": "name",
+      "text": {
+       "en": "Your name in thick letters on a certificate",
+       "hi": "प्रमाण-पत्र पर तुम्हारा नाम मोटे अक्षरों में"
+      },
+      "bin": "b",
+      "why": {
+       "en": "Bold.",
+       "hi": "Bold।"
+      }
+     },
+     {
+      "id": "book",
+      "text": {
+       "en": "A book's or a ship's name, slanting",
+       "hi": "किताब या जहाज़ का नाम, तिरछा"
+      },
+      "bin": "i",
+      "why": {
+       "en": "Titles of works are often in italics.",
+       "hi": "रचनाओं के नाम अक्सर तिरछे लिखे जाते हैं।"
+      }
+     },
+     {
+      "id": "word",
+      "text": {
+       "en": "A foreign word, such as 'et cetera', slanting",
+       "hi": "विदेशी शब्द, जैसे 'et cetera', तिरछा"
+      },
+      "bin": "i",
+      "why": {
+       "en": "Italics mark foreign words.",
+       "hi": "तिरछे अक्षर विदेशी शब्द दिखाते हैं।"
+      }
+     },
+     {
+      "id": "blank",
+      "text": {
+       "en": "A fill-in line under a word in a worksheet",
+       "hi": "worksheet में शब्द के नीचे भरने की लाइन"
+      },
+      "bin": "u",
+      "why": {
+       "en": "Underline draws a line under text.",
+       "hi": "Underline शब्दों के नीचे लाइन खींचता है।"
+      }
+     },
+     {
+      "id": "key",
+      "text": {
+       "en": "A key term with a line under it",
+       "hi": "नीचे लाइन वाला ज़रूरी शब्द"
+      },
+      "bin": "u",
+      "why": {
+       "en": "Underline. (On the web, underlined text can look like a link, so use it with care.)",
+       "hi": "Underline। (Web पर underline वाला text link जैसा लग सकता है, इसलिए सोचकर लगाओ।)"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which tag writes the 2 of x² correctly?",
+      "hi": "x² का 2 कौन-सा tag सही लिखेगा?"
+     },
+     "options": [
+      {
+       "id": "sup",
+       "en": "<sup>",
+       "hi": "<sup> वाला"
+      },
+      {
+       "id": "sub",
+       "en": "<sub>",
+       "hi": "<sub> वाला"
+      },
+      {
+       "id": "b",
+       "en": "<b>",
+       "hi": "<b> वाला"
+      }
+     ],
+     "answer": "sup"
+    },
+    {
+     "kind": "do",
+     "target": "card:h2o",
+     "expect": "correct:h2o",
+     "say": {
+      "en": "Place the H₂O card.",
+      "hi": "H₂O वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:x2",
+     "expect": "correct:x2",
+     "say": {
+      "en": "Place the x² card.",
+      "hi": "x² वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Formatting tags are containers that change how text looks: <b> bold, <i> italic, <u> underline, <sup> superscript (raised, for powers and 5th) and <sub> subscript (lowered, for chemical formulas). The board also asks the <font> tag with face, size (1 to 7, default 3) and color; it still works, but HTML5 does the same job with CSS.",
+      "hi": "Formatting tags container होते हैं जो text का रूप बदलते हैं: <b> मोटे, <i> तिरछे, <u> नीचे लाइन, <sup> superscript (ऊपर उठा, घात और 5th के लिए) और <sub> subscript (नीचे, रासायनिक सूत्रों के लिए)। बोर्ड <font> tag भी पूछता है, जिसमें face, size (1 से 7, default 3) और color होते हैं; यह अब भी चलता है, पर HTML5 यही काम CSS से करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How do you write H₂O in HTML?",
+        "hi": "HTML में H₂O कैसे लिखोगे?"
+       },
+       "options": [
+        {
+         "en": "H<sup>2</sup>O",
+         "hi": "H<sup>2</sup>O वाला कोड"
+        },
+        {
+         "en": "H<b>2</b>O",
+         "hi": "H<b>2</b>O वाला कोड"
+        },
+        {
+         "en": "H<sub>2</sub>O",
+         "hi": "H<sub>2</sub>O वाला कोड"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Subscript lowers the 2.",
+        "hi": "Subscript 2 को नीचे करता है।"
+       },
+       "wrong": [
+        {
+         "en": "That raises the 2, like a power.",
+         "hi": "इससे 2 ऊपर उठेगा, घात की तरह।"
+        },
+        {
+         "en": "That only makes the 2 bold.",
+         "hi": "इससे 2 सिर्फ़ मोटा होगा।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write E = mc² and CO₂ in your own HTML page. Which tag does each need?",
+      "hi": "अपने HTML पेज में E = mc² और CO₂ लिखो। हर एक को कौन-सा tag चाहिए?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-lists",
+   "topic": "4",
+   "template": "match",
+   "title": {
+    "en": "Which list code gives these markers?",
+    "hi": "कौन-सा list कोड ये निशान देगा?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "a3",
+      "left": {
+       "en": "<ol type=\"A\" start=\"3\">",
+       "hi": "<ol type=\"A\" start=\"3\"> कोड"
+      },
+      "right": {
+       "en": "C.  D.  E.",
+       "hi": "C.  D.  E. वाले निशान"
+      },
+      "why": {
+       "en": "Capital letters starting from the 3rd letter, C.",
+       "hi": "बड़े अक्षर, तीसरे अक्षर C से शुरू।"
+      }
+     },
+     {
+      "id": "i",
+      "left": {
+       "en": "<ol type=\"i\">",
+       "hi": "<ol type=\"i\"> कोड"
+      },
+      "right": {
+       "en": "i.  ii.  iii.",
+       "hi": "i.  ii.  iii. वाले निशान"
+      },
+      "why": {
+       "en": "Small Roman numerals.",
+       "hi": "छोटे रोमन अंक।"
+      }
+     },
+     {
+      "id": "I4",
+      "left": {
+       "en": "<ol type=\"I\" start=\"4\">",
+       "hi": "<ol type=\"I\" start=\"4\"> कोड"
+      },
+      "right": {
+       "en": "IV.  V.  VI.",
+       "hi": "IV.  V.  VI. वाले निशान"
+      },
+      "why": {
+       "en": "Capital Roman numerals from 4.",
+       "hi": "4 से बड़े रोमन अंक।"
+      }
+     },
+     {
+      "id": "n5",
+      "left": {
+       "en": "<ol start=\"5\">",
+       "hi": "<ol start=\"5\"> कोड"
+      },
+      "right": {
+       "en": "5.  6.  7.",
+       "hi": "5.  6.  7. वाले निशान"
+      },
+      "why": {
+       "en": "Numbers are the default type; start sets the first one.",
+       "hi": "अंक default type हैं; start पहला अंक तय करता है।"
+      }
+     },
+     {
+      "id": "sq",
+      "left": {
+       "en": "<ul type=\"square\">",
+       "hi": "<ul type=\"square\"> कोड"
+      },
+      "right": {
+       "en": "■  ■  ■",
+       "hi": "■  ■  ■ (भरे चौकोर)"
+      },
+      "why": {
+       "en": "Square bullets.",
+       "hi": "चौकोर bullets।"
+      }
+     },
+     {
+      "id": "ci",
+      "left": {
+       "en": "<ul type=\"circle\">",
+       "hi": "<ul type=\"circle\"> कोड"
+      },
+      "right": {
+       "en": "○  ○  ○",
+       "hi": "○  ○  ○ (ख़ाली गोले)"
+      },
+      "why": {
+       "en": "Hollow circle bullets.",
+       "hi": "ख़ाली गोले वाले bullets।"
+      }
+     },
+     {
+      "id": "dl",
+      "left": {
+       "en": "<dl> <dt> <dd>",
+       "hi": "<dl> <dt> <dd> कोड"
+      },
+      "right": {
+       "en": "A term, then its meaning indented below",
+       "hi": "एक शब्द, फिर नीचे खिसका हुआ उसका मतलब"
+      },
+      "why": {
+       "en": "A description list: dt = term, dd = description.",
+       "hi": "Description list: dt = शब्द, dd = विवरण।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "<ol type=\"a\" start=\"2\"> begins with which marker?",
+      "hi": "<ol type=\"a\" start=\"2\"> किस निशान से शुरू होगी?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "b.",
+       "hi": "b. वाला निशान"
+      },
+      {
+       "id": "a",
+       "en": "a.",
+       "hi": "a. वाला निशान"
+      },
+      {
+       "id": "two",
+       "en": "2.",
+       "hi": "2. वाला निशान"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "left:a3",
+     "expect": "matched:a3",
+     "say": {
+      "en": "Tap the type=\"A\" start=\"3\" code, then its markers.",
+      "hi": "type=\"A\" start=\"3\" वाला कोड दबाओ, फिर उसके निशान।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:dl",
+     "expect": "matched:dl",
+     "say": {
+      "en": "Now match the description list.",
+      "hi": "अब description list मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "<ol> makes an ordered (numbered) list; its type can be 1, A, a, I or i, and start sets the first number (always given as a number, even for letters). <ul> makes an unordered (bulleted) list; the board's type values are disc (default), circle and square. Each item is an <li>. A description list <dl> pairs a term <dt> with its description <dd>.",
+      "hi": "<ol> ordered (नंबर वाली) list बनाता है; इसका type 1, A, a, I या i हो सकता है, और start पहला नंबर तय करता है (अक्षरों के लिए भी हमेशा अंक में)। <ul> unordered (bullet वाली) list बनाता है; बोर्ड के type मान disc (default), circle और square हैं। हर item एक <li> है। Description list <dl> एक शब्द <dt> को उसके विवरण <dd> से जोड़ती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which code gives the markers 1. 2. 3.?",
+        "hi": "कौन-सा कोड 1. 2. 3. निशान देगा?"
+       },
+       "options": [
+        {
+         "en": "<ol>",
+         "hi": "<ol> वाला कोड"
+        },
+        {
+         "en": "<ul>",
+         "hi": "<ul> वाला कोड"
+        },
+        {
+         "en": "<dl>",
+         "hi": "<dl> वाला कोड"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Numbers are the default for an ordered list.",
+        "hi": "Ordered list का default अंक है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "<ul> gives bullets.",
+         "hi": "<ul> bullets देता है।"
+        },
+        {
+         "en": "<dl> gives terms and descriptions.",
+         "hi": "<dl> शब्द और विवरण देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a list of your five favourite foods with <ol type=\"I\" start=\"10\">. What is the last marker? Check by writing it out.",
+      "hi": "<ol type=\"I\" start=\"10\"> से अपने पाँच पसंदीदा खानों की list बनाओ। आख़िरी निशान क्या होगा? लिखकर जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-images",
+   "topic": "5",
+   "template": "scenario",
+   "title": {
+    "en": "Fix the picture on the page",
+    "hi": "पेज पर चित्र ठीक करो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "A student making the school's nature club page",
+     "hi": "स्कूल के nature club का पेज बनाने वाला छात्र"
+    },
+    "scenes": [
+     {
+      "id": "path",
+      "text": {
+       "en": "Your file page.html is in a folder called club. The photo lotus.jpg is inside club/photos. You wrote <img src=\"lotus.jpg\">, but the browser shows a broken picture. What is the fix?",
+       "hi": "तुम्हारी फ़ाइल page.html, club नाम के folder में है। फ़ोटो lotus.jpg, club/photos के अंदर है। तुमने <img src=\"lotus.jpg\"> लिखा, पर browser टूटा चित्र दिखाता है। क्या ठीक करोगे?"
+      },
+      "choices": [
+       {
+        "id": "sub",
+        "text": {
+         "en": "Write src=\"photos/lotus.jpg\"",
+         "hi": "src=\"photos/lotus.jpg\" लिखो"
+        },
+        "next": "alt",
+        "good": true,
+        "feedback": {
+         "en": "The path must lead from the page to the file: into the photos folder, then the file.",
+         "hi": "Path पेज से फ़ाइल तक जाना चाहिए: photos folder के अंदर, फिर फ़ाइल।"
+        }
+       },
+       {
+        "id": "big",
+        "text": {
+         "en": "Add width=\"500\"",
+         "hi": "width=\"500\" जोड़ो"
+        },
+        "next": "alt",
+        "feedback": {
+         "en": "Size does not help the browser find the file. The path is wrong: it should be photos/lotus.jpg.",
+         "hi": "आकार से browser को फ़ाइल नहीं मिलती। Path ग़लत है: photos/lotus.jpg होना चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "alt",
+      "text": {
+       "en": "A visually impaired classmate uses a screen reader, which reads text aloud. What should you add to the img tag?",
+       "hi": "एक दृष्टिबाधित सहपाठी screen reader इस्तेमाल करता है, जो text पढ़कर सुनाता है। img tag में क्या जोड़ना चाहिए?"
+      },
+      "choices": [
+       {
+        "id": "alt",
+        "text": {
+         "en": "alt=\"A pink lotus in the school pond\"",
+         "hi": "alt=\"स्कूल के तालाब में गुलाबी कमल\""
+        },
+        "next": "size",
+        "good": true,
+        "feedback": {
+         "en": "alt text is read aloud and is shown if the picture cannot load.",
+         "hi": "alt text पढ़कर सुनाया जाता है और चित्र न खुले तो दिखता है।"
+        }
+       },
+       {
+        "id": "border",
+        "text": {
+         "en": "border=\"5\"",
+         "hi": "border=\"5\" लगाओ"
+        },
+        "next": "size",
+        "feedback": {
+         "en": "A border is decoration; the screen reader still has nothing to say. alt text is needed.",
+         "hi": "Border सजावट है; screen reader के पास अब भी कहने को कुछ नहीं। alt text चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "size",
+      "text": {
+       "en": "The photo is 800 pixels wide and 600 high. You want it 400 wide without stretching it. What do you write?",
+       "hi": "फ़ोटो 800 pixels चौड़ी और 600 ऊँची है। तुम्हें उसे बिना खींचे 400 चौड़ा करना है। क्या लिखोगे?"
+      },
+      "choices": [
+       {
+        "id": "ok",
+        "text": {
+         "en": "width=\"400\" height=\"300\"",
+         "hi": "width=\"400\" height=\"300\""
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "Half the width needs half the height: 600 ÷ 2 = 300. (Giving only the width also keeps the shape.)",
+         "hi": "आधी चौड़ाई के लिए आधी ऊँचाई: 600 ÷ 2 = 300। (सिर्फ़ width देने से भी आकार बना रहता है।)"
+        }
+       },
+       {
+        "id": "bad",
+        "text": {
+         "en": "width=\"400\" height=\"600\"",
+         "hi": "width=\"400\" height=\"600\""
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The photo would look squeezed sideways. Keep the ratio: height 300.",
+         "hi": "फ़ोटो दबी हुई दिखेगी। अनुपात बनाए रखो: height 300।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which attribute tells the browser which picture file to show?",
+      "hi": "कौन-सा attribute browser को बताता है कि कौन-सी चित्र फ़ाइल दिखानी है?"
+     },
+     "options": [
+      {
+       "id": "src",
+       "en": "src",
+       "hi": "src वाला"
+      },
+      {
+       "id": "alt",
+       "en": "alt",
+       "hi": "alt वाला"
+      },
+      {
+       "id": "width",
+       "en": "width",
+       "hi": "width वाला"
+      }
+     ],
+     "answer": "src"
+    },
+    {
+     "kind": "do",
+     "target": "choice:path:sub",
+     "expect": "chose:sub",
+     "say": {
+      "en": "Fix the path to the photo.",
+      "hi": "फ़ोटो का path ठीक करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:alt:alt",
+     "expect": "chose:alt",
+     "say": {
+      "en": "Help the screen reader.",
+      "hi": "Screen reader की मदद करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:size:ok",
+     "expect": "chose:ok",
+     "say": {
+      "en": "Resize the photo without stretching it.",
+      "hi": "फ़ोटो को बिना खींचे छोटा करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "<img> is an empty tag. src gives the file's path: just the name if it is in the same folder as the page, folder/name if it is in a sub-folder. alt gives a text description for screen readers and for when the image cannot load. width and height are in pixels; change both in the same ratio, or give only one, so the picture keeps its shape.",
+      "hi": "<img> empty tag है। src फ़ाइल का path देता है: फ़ाइल पेज वाले folder में हो तो सिर्फ़ नाम, किसी sub-folder में हो तो folder/नाम। alt, screen readers के लिए और चित्र न खुलने पर दिखने वाला विवरण देता है। width और height pixels में होते हैं; दोनों को एक ही अनुपात में बदलो, या एक ही दो, ताकि चित्र का आकार बना रहे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why should every img have an alt attribute?",
+        "hi": "हर img में alt attribute क्यों होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "It makes the image load faster",
+         "hi": "इससे चित्र जल्दी खुलता है"
+        },
+        {
+         "en": "It describes the image for screen readers and when it fails to load",
+         "hi": "यह screen readers के लिए और चित्र न खुलने पर चित्र का विवरण देता है"
+        },
+        {
+         "en": "It sets the border",
+         "hi": "यह border लगाता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "alt = alternative text.",
+        "hi": "alt = alternative text, यानी बदले में text।"
+       },
+       "wrong": [
+        {
+         "en": "alt does not change speed.",
+         "hi": "alt से speed नहीं बदलती।"
+        },
+        "",
+        {
+         "en": "That is the border attribute.",
+         "hi": "वह border attribute है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and choose the wrong options. Read each piece of feedback: which mistake would a classmate notice first?",
+      "hi": "फिर से शुरू करो और ग़लत options चुनो। हर feedback पढ़ो: सहपाठी को सबसे पहले कौन-सी ग़लती दिखेगी?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-links",
+   "topic": "6",
+   "template": "match",
+   "title": {
+    "en": "Where does each link go?",
+    "hi": "हर link कहाँ ले जाता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "page",
+      "left": {
+       "en": "href=\"gallery.html\"",
+       "hi": "href=\"gallery.html\" वाला link"
+      },
+      "right": {
+       "en": "Another page in the same folder of this website",
+       "hi": "इसी website के उसी folder का दूसरा पेज"
+      },
+      "why": {
+       "en": "A relative link: internal linking.",
+       "hi": "Relative link: internal linking।"
+      }
+     },
+     {
+      "id": "folder",
+      "left": {
+       "en": "href=\"notes/ch1.html\"",
+       "hi": "href=\"notes/ch1.html\" वाला link"
+      },
+      "right": {
+       "en": "A page inside the notes folder of this website",
+       "hi": "इसी website के notes folder का एक पेज"
+      },
+      "why": {
+       "en": "The path goes into a sub-folder.",
+       "hi": "Path एक sub-folder में जाता है।"
+      }
+     },
+     {
+      "id": "hash",
+      "left": {
+       "en": "href=\"#rules\"",
+       "hi": "href=\"#rules\" वाला link"
+      },
+      "right": {
+       "en": "The part of this same page that has id=\"rules\"",
+       "hi": "इसी पेज का वह हिस्सा जिसका id=\"rules\" है"
+      },
+      "why": {
+       "en": "# jumps within a page.",
+       "hi": "# पेज के अंदर कूदता है।"
+      }
+     },
+     {
+      "id": "ext",
+      "left": {
+       "en": "href= a full address with https://",
+       "hi": "href= https:// वाला पूरा पता"
+      },
+      "right": {
+       "en": "A page on another website",
+       "hi": "दूसरी website का पेज"
+      },
+      "why": {
+       "en": "An absolute link: external linking.",
+       "hi": "Absolute link: external linking।"
+      }
+     },
+     {
+      "id": "mail",
+      "left": {
+       "en": "href=\"mailto:club@example.com\"",
+       "hi": "href=\"mailto:club@example.com\" वाला link"
+      },
+      "right": {
+       "en": "Opens a new email to that address",
+       "hi": "उस पते के लिए नया email खोलता है"
+      },
+      "why": {
+       "en": "mailto: starts an email.",
+       "hi": "mailto: email शुरू करता है।"
+      }
+     },
+     {
+      "id": "blank",
+      "left": {
+       "en": "target=\"_blank\"",
+       "hi": "target=\"_blank\" वाला link"
+      },
+      "right": {
+       "en": "Opens the link in a new tab or window",
+       "hi": "Link को नए tab या window में खोलता है"
+      },
+      "why": {
+       "en": "target says where to open it.",
+       "hi": "target बताता है कहाँ खोलना है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A link to another page of your own site, in the same folder, needs…",
+      "hi": "अपनी ही site के उसी folder के दूसरे पेज का link किससे बनेगा?"
+     },
+     "options": [
+      {
+       "id": "rel",
+       "en": "only the file name, such as gallery.html",
+       "hi": "सिर्फ़ फ़ाइल का नाम, जैसे gallery.html"
+      },
+      {
+       "id": "full",
+       "en": "the full address with https://",
+       "hi": "https:// वाला पूरा पता"
+      },
+      {
+       "id": "mail",
+       "en": "mailto:",
+       "hi": "mailto: वाला हिस्सा"
+      }
+     ],
+     "answer": "rel"
+    },
+    {
+     "kind": "do",
+     "target": "left:hash",
+     "expect": "matched:hash",
+     "say": {
+      "en": "Tap the # link, then where it goes.",
+      "hi": "# वाला link दबाओ, फिर वह कहाँ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:mail",
+     "expect": "matched:mail",
+     "say": {
+      "en": "Now match the mailto link.",
+      "hi": "अब mailto वाला link मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The anchor tag <a> makes a hyperlink; href says where it goes and the text between <a> and </a> is what you click. Internal linking uses relative paths to pages of the same site (gallery.html, notes/ch1.html) or #id to a part of the same page. External linking uses the full (absolute) address of another site. mailto: opens an email, and target=\"_blank\" opens a new tab. Unvisited links are blue and visited ones purple by default (body attributes link, vlink, alink change them).",
+      "hi": "Anchor tag <a> hyperlink बनाता है; href बताता है कहाँ जाना है और <a> और </a> के बीच का text वह है जिसे दबाते हैं। Internal linking में उसी site के पेजों के relative paths (gallery.html, notes/ch1.html) या उसी पेज के हिस्से के लिए #id होता है। External linking में दूसरी site का पूरा (absolute) पता होता है। mailto: email खोलता है, और target=\"_blank\" नया tab खोलता है। Default रूप से बिना खोले links नीले और खोले हुए बैंगनी होते हैं (body के attributes link, vlink, alink इन्हें बदलते हैं)।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which attribute of <a> holds the destination?",
+        "hi": "<a> का कौन-सा attribute मंज़िल रखता है?"
+       },
+       "options": [
+        {
+         "en": "src",
+         "hi": "src वाला"
+        },
+        {
+         "en": "alt",
+         "hi": "alt वाला"
+        },
+        {
+         "en": "href",
+         "hi": "href वाला"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "href = hypertext reference.",
+        "hi": "href = hypertext reference।"
+       },
+       "wrong": [
+        {
+         "en": "src is for images and media.",
+         "hi": "src चित्र और media के लिए है।"
+        },
+        {
+         "en": "alt is image text.",
+         "hi": "alt चित्र का text है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "On your page, give a heading id=\"top\" and add <a href=\"#top\">Back to top</a> at the bottom. Does it jump?",
+      "hi": "अपने पेज की एक heading को id=\"top\" दो और नीचे <a href=\"#top\">ऊपर चलो</a> जोड़ो। क्या यह ऊपर कूदता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-tables",
+   "topic": "7",
+   "template": "scenario",
+   "title": {
+    "en": "Build the marks table",
+    "hi": "Marks की table बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "The student making the class result page",
+     "hi": "Class का result पेज बनाने वाला छात्र"
+    },
+    "scenes": [
+     {
+      "id": "border",
+      "text": {
+       "en": "Your table shows names and marks, but there are no lines between the cells, so it is hard to read. What do you add to <table>?",
+       "hi": "तुम्हारी table में नाम और marks हैं, पर cells के बीच लाइनें नहीं, इसलिए पढ़ना मुश्किल है। <table> में क्या जोड़ोगे?"
+      },
+      "choices": [
+       {
+        "id": "b1",
+        "text": {
+         "en": "border=\"1\"",
+         "hi": "border=\"1\""
+        },
+        "next": "head",
+        "good": true,
+        "feedback": {
+         "en": "border=\"1\" draws lines around the table and every cell.",
+         "hi": "border=\"1\" table और हर cell के चारों ओर लाइनें खींचता है।"
+        }
+       },
+       {
+        "id": "cp",
+        "text": {
+         "en": "cellpadding=\"10\"",
+         "hi": "cellpadding=\"10\""
+        },
+        "next": "head",
+        "feedback": {
+         "en": "Padding adds space inside cells but draws no lines. border=\"1\" draws them.",
+         "hi": "Padding cells के अंदर जगह बढ़ाता है पर लाइनें नहीं खींचता। लाइनें border=\"1\" से आती हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "head",
+      "text": {
+       "en": "The heading 'Marks' must sit over two columns, Theory and Practical. Which cell code do you write?",
+       "hi": "'Marks' heading दो columns, Theory और Practical, के ऊपर फैलनी है। कौन-सा cell कोड लिखोगे?"
+      },
+      "choices": [
+       {
+        "id": "cs",
+        "text": {
+         "en": "<th colspan=\"2\">Marks</th>",
+         "hi": "<th colspan=\"2\">Marks</th>"
+        },
+        "next": "row",
+        "good": true,
+        "feedback": {
+         "en": "colspan joins cells side by side, across columns.",
+         "hi": "colspan अगल-बगल के cells, यानी columns, जोड़ता है।"
+        }
+       },
+       {
+        "id": "rs",
+        "text": {
+         "en": "<th rowspan=\"2\">Marks</th>",
+         "hi": "<th rowspan=\"2\">Marks</th>"
+        },
+        "next": "row",
+        "feedback": {
+         "en": "rowspan stretches a cell downwards over rows. Across columns needs colspan=\"2\".",
+         "hi": "rowspan cell को नीचे, rows पर फैलाता है। Columns के आर-पार colspan=\"2\" चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "row",
+      "text": {
+       "en": "Riya has marks for Term 1 and Term 2 on two rows, but her name should appear once, covering both rows. What do you write?",
+       "hi": "रिया के Term 1 और Term 2 के marks दो rows में हैं, पर उसका नाम एक बार, दोनों rows पर फैला दिखना चाहिए। क्या लिखोगे?"
+      },
+      "choices": [
+       {
+        "id": "rs2",
+        "text": {
+         "en": "<td rowspan=\"2\">Riya</td>",
+         "hi": "<td rowspan=\"2\">रिया</td>"
+        },
+        "next": "pad",
+        "good": true,
+        "feedback": {
+         "en": "rowspan=\"2\" makes the cell two rows tall; leave that cell out of the next row.",
+         "hi": "rowspan=\"2\" cell को दो rows ऊँचा करता है; अगली row में वह cell मत लिखो।"
+        }
+       },
+       {
+        "id": "cs2",
+        "text": {
+         "en": "<td colspan=\"2\">Riya</td>",
+         "hi": "<td colspan=\"2\">रिया</td>"
+        },
+        "next": "pad",
+        "feedback": {
+         "en": "That makes the name two columns wide. Two rows tall needs rowspan=\"2\".",
+         "hi": "इससे नाम दो columns चौड़ा होगा। दो rows ऊँचा करने के लिए rowspan=\"2\" चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "pad",
+      "text": {
+       "en": "The numbers touch the cell lines. What gives space between a cell's border and its text?",
+       "hi": "अंक cell की लाइनों से चिपके हैं। Cell की border और उसके text के बीच जगह कौन देता है?"
+      },
+      "choices": [
+       {
+        "id": "cp2",
+        "text": {
+         "en": "cellpadding",
+         "hi": "cellpadding"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "cellpadding is space inside each cell; cellspacing is space between cells.",
+         "hi": "cellpadding हर cell के अंदर की जगह है; cellspacing cells के बीच की जगह।"
+        }
+       },
+       {
+        "id": "cs3",
+        "text": {
+         "en": "cellspacing",
+         "hi": "cellspacing"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "cellspacing puts space between the cells, not inside them. Use cellpadding.",
+         "hi": "cellspacing cells के बीच जगह देता है, अंदर नहीं। cellpadding लगाओ।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A heading cell must cover 3 columns. Which attribute?",
+      "hi": "एक heading cell को 3 columns पर फैलना है। कौन-सा attribute?"
+     },
+     "options": [
+      {
+       "id": "cs",
+       "en": "colspan=\"3\"",
+       "hi": "colspan=\"3\" वाला"
+      },
+      {
+       "id": "rs",
+       "en": "rowspan=\"3\"",
+       "hi": "rowspan=\"3\" वाला"
+      },
+      {
+       "id": "bd",
+       "en": "border=\"3\"",
+       "hi": "border=\"3\" वाला"
+      }
+     ],
+     "answer": "cs"
+    },
+    {
+     "kind": "do",
+     "target": "choice:border:b1",
+     "expect": "chose:b1",
+     "say": {
+      "en": "Add the cell lines.",
+      "hi": "Cells की लाइनें जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:head:cs",
+     "expect": "chose:cs",
+     "say": {
+      "en": "Make 'Marks' span two columns.",
+      "hi": "'Marks' को दो columns पर फैलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:row:rs2",
+     "expect": "chose:rs2",
+     "say": {
+      "en": "Make Riya's name span two rows.",
+      "hi": "रिया का नाम दो rows पर फैलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:pad:cp2",
+     "expect": "chose:cp2",
+     "say": {
+      "en": "Give the text room inside the cells.",
+      "hi": "Cells के अंदर text को जगह दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "<table> holds rows <tr>; each row holds heading cells <th> (bold, centred) or data cells <td>. colspan=\"n\" makes a cell n columns wide; rowspan=\"n\" makes it n rows tall, and the spanned cells are then left out. The board's table attributes include border, cellpadding (space inside cells), cellspacing (space between cells), width, bgcolor and align; <caption> gives the table a title.",
+      "hi": "<table> में rows <tr> होती हैं; हर row में heading cells <th> (मोटे, बीच में) या data cells <td> होते हैं। colspan=\"n\" cell को n columns चौड़ा करता है; rowspan=\"n\" उसे n rows ऊँचा करता है, और ढके हुए cells फिर नहीं लिखे जाते। बोर्ड के table attributes में border, cellpadding (cell के अंदर जगह), cellspacing (cells के बीच जगह), width, bgcolor और align हैं; <caption> table को शीर्षक देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which tag makes one row of a table?",
+        "hi": "Table की एक row कौन-सा tag बनाता है?"
+       },
+       "options": [
+        {
+         "en": "<tr>",
+         "hi": "<tr> वाला"
+        },
+        {
+         "en": "<td>",
+         "hi": "<td> वाला"
+        },
+        {
+         "en": "<th>",
+         "hi": "<th> वाला"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "tr = table row.",
+        "hi": "tr = table row।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "<td> is one cell.",
+         "hi": "<td> एक cell है।"
+        },
+        {
+         "en": "<th> is a heading cell.",
+         "hi": "<th> heading cell है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and pick the wrong span each time. Sketch what the table would look like after each mistake.",
+      "hi": "फिर से शुरू करो और हर बार ग़लत span चुनो। हर ग़लती के बाद table कैसी दिखेगी, उसका चित्र बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-forms",
+   "topic": "8",
+   "template": "sort",
+   "title": {
+    "en": "Which form control fits?",
+    "hi": "कौन-सा form control ठीक है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "one",
+      "label": {
+       "en": "Pick exactly one",
+       "hi": "ठीक एक चुनो"
+      }
+     },
+     {
+      "id": "many",
+      "label": {
+       "en": "Pick any number",
+       "hi": "कितने भी चुनो"
+      }
+     },
+     {
+      "id": "type",
+      "label": {
+       "en": "Type it in",
+       "hi": "टाइप करके भरो"
+      }
+     },
+     {
+      "id": "act",
+      "label": {
+       "en": "Send or clear",
+       "hi": "भेजो या साफ़ करो"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "radio",
+      "text": {
+       "en": "type=\"radio\": Class 9 or Class 10",
+       "hi": "type=\"radio\": Class 9 या Class 10"
+      },
+      "bin": "one",
+      "why": {
+       "en": "Radio buttons with the same name allow only one choice.",
+       "hi": "एक ही name वाले radio buttons में एक ही चुनाव होता है।"
+      }
+     },
+     {
+      "id": "select",
+      "text": {
+       "en": "<select>: a drop-down list of states",
+       "hi": "<select>: राज्यों की drop-down list"
+      },
+      "bin": "one",
+      "why": {
+       "en": "A combo box shows one choice at a time.",
+       "hi": "Combo box एक बार में एक चुनाव दिखाता है।"
+      }
+     },
+     {
+      "id": "check",
+      "text": {
+       "en": "type=\"checkbox\": hobbies you enjoy",
+       "hi": "type=\"checkbox\": तुम्हारे शौक़"
+      },
+      "bin": "many",
+      "why": {
+       "en": "Each checkbox is ticked on its own.",
+       "hi": "हर checkbox अलग से टिक होता है।"
+      }
+     },
+     {
+      "id": "multi",
+      "text": {
+       "en": "<select multiple>: pick several clubs",
+       "hi": "<select multiple>: कई clubs चुनो"
+      },
+      "bin": "many",
+      "why": {
+       "en": "multiple lets a list take several choices.",
+       "hi": "multiple से list में कई चुनाव हो सकते हैं।"
+      }
+     },
+     {
+      "id": "text",
+      "text": {
+       "en": "type=\"text\": your name",
+       "hi": "type=\"text\": तुम्हारा नाम"
+      },
+      "bin": "type",
+      "why": {
+       "en": "A one-line text box.",
+       "hi": "एक line वाला text box।"
+      }
+     },
+     {
+      "id": "pass",
+      "text": {
+       "en": "type=\"password\": a secret code",
+       "hi": "type=\"password\": गुप्त code"
+      },
+      "bin": "type",
+      "why": {
+       "en": "Shows dots instead of the letters.",
+       "hi": "अक्षरों की जगह बिंदु दिखाता है।"
+      }
+     },
+     {
+      "id": "area",
+      "text": {
+       "en": "<textarea>: a few lines of feedback",
+       "hi": "<textarea>: कुछ lines का feedback"
+      },
+      "bin": "type",
+      "why": {
+       "en": "A box for many lines of text.",
+       "hi": "कई lines के text का box।"
+      }
+     },
+     {
+      "id": "submit",
+      "text": {
+       "en": "type=\"submit\": send the form",
+       "hi": "type=\"submit\": form भेजो"
+      },
+      "bin": "act",
+      "why": {
+       "en": "Submit sends the data to the form's action.",
+       "hi": "Submit data को form के action तक भेजता है।"
+      }
+     },
+     {
+      "id": "reset",
+      "text": {
+       "en": "type=\"reset\": clear every box",
+       "hi": "type=\"reset\": हर box साफ़ करो"
+      },
+      "bin": "act",
+      "why": {
+       "en": "Reset returns the form to its start values.",
+       "hi": "Reset form को शुरू के मानों पर लौटाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A form asks 'Which subjects do you like?' and a student may like several. Which control?",
+      "hi": "Form पूछता है 'तुम्हें कौन-से विषय पसंद हैं?' और छात्र को कई पसंद हो सकते हैं। कौन-सा control?"
+     },
+     "options": [
+      {
+       "id": "check",
+       "en": "Checkboxes",
+       "hi": "चेकबॉक्स"
+      },
+      {
+       "id": "radio",
+       "en": "Radio buttons",
+       "hi": "रेडियो buttons"
+      },
+      {
+       "id": "pass",
+       "en": "A password box",
+       "hi": "पासवर्ड बॉक्स"
+      }
+     ],
+     "answer": "check"
+    },
+    {
+     "kind": "do",
+     "target": "card:radio",
+     "expect": "correct:radio",
+     "say": {
+      "en": "Place the radio button card.",
+      "hi": "Radio button वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:pass",
+     "expect": "correct:pass",
+     "say": {
+      "en": "Place the password card.",
+      "hi": "Password वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A <form> collects input. <input> changes with its type: text (one line), password (dots), radio (one choice among those with the same name), checkbox (any number), submit (sends) and reset (clears). <select> with <option> makes a drop-down list or combo box (multiple allows several choices), and <textarea> takes many lines. <label> names a control.",
+      "hi": "<form> input इकट्ठा करता है। <input> अपने type से बदलता है: text (एक line), password (बिंदु), radio (एक ही name वालों में से एक चुनाव), checkbox (कितने भी), submit (भेजता है) और reset (साफ़ करता है)। <option> के साथ <select> drop-down list या combo box बनाता है (multiple से कई चुनाव), और <textarea> कई lines लेता है। <label> control का नाम बताता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why must all the radio buttons of one question share the same name?",
+        "hi": "एक सवाल के सारे radio buttons का name एक ही क्यों होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "So they look the same",
+         "hi": "ताकि वे एक जैसे दिखें"
+        },
+        {
+         "en": "So that choosing one clears the others",
+         "hi": "ताकि एक चुनने पर बाकी हट जाएँ"
+        },
+        {
+         "en": "So the form loads faster",
+         "hi": "ताकि form जल्दी खुले"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The shared name makes one group with a single choice.",
+        "hi": "एक जैसा name एक समूह बनाता है जिसमें एक ही चुनाव होता है।"
+       },
+       "wrong": [
+        {
+         "en": "Looks are not the reason.",
+         "hi": "रूप कारण नहीं है।"
+        },
+        "",
+        {
+         "en": "Speed is not the reason.",
+         "hi": "Speed कारण नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a small feedback form with your name, your class (radio), your clubs (checkboxes) and a comment box. Which input types did you use?",
+      "hi": "अपना नाम, class (radio), clubs (checkboxes) और comment box वाला छोटा feedback form बनाओ। कौन-से input types लगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch02-css",
+   "topic": "9",
+   "template": "match",
+   "title": {
+    "en": "What does each CSS property change?",
+    "hi": "हर CSS property क्या बदलती है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "color",
+      "left": {
+       "en": "color: navy;",
+       "hi": "color: navy; (CSS)"
+      },
+      "right": {
+       "en": "The colour of the text",
+       "hi": "Text का रंग"
+      },
+      "why": {
+       "en": "color is the text colour.",
+       "hi": "color text का रंग है।"
+      }
+     },
+     {
+      "id": "bg",
+      "left": {
+       "en": "background-color: lavender;",
+       "hi": "background-color: lavender; (CSS)"
+      },
+      "right": {
+       "en": "The colour behind the element",
+       "hi": "Element के पीछे का रंग"
+      },
+      "why": {
+       "en": "Background colour.",
+       "hi": "पीछे का रंग।"
+      }
+     },
+     {
+      "id": "bs",
+      "left": {
+       "en": "border-style: dashed;",
+       "hi": "border-style: dashed; (CSS)"
+      },
+      "right": {
+       "en": "A dashed line around the box",
+       "hi": "Box के चारों ओर टूटी लाइन"
+      },
+      "why": {
+       "en": "Other values: solid, dotted, double.",
+       "hi": "दूसरे मान: solid, dotted, double।"
+      }
+     },
+     {
+      "id": "mg",
+      "left": {
+       "en": "margin: 20px;",
+       "hi": "margin: 20px; (CSS)"
+      },
+      "right": {
+       "en": "Space outside the border",
+       "hi": "Border के बाहर की जगह"
+      },
+      "why": {
+       "en": "Margin pushes other elements away.",
+       "hi": "Margin दूसरे elements को दूर रखता है।"
+      }
+     },
+     {
+      "id": "ol",
+      "left": {
+       "en": "outline: 2px solid red;",
+       "hi": "outline: 2px solid red; (CSS)"
+      },
+      "right": {
+       "en": "A line drawn just outside the border, taking no space",
+       "hi": "Border के ठीक बाहर खिंची लाइन, जो जगह नहीं लेती"
+      },
+      "why": {
+       "en": "Unlike a border, an outline does not change the size.",
+       "hi": "Border से अलग, outline आकार नहीं बदलती।"
+      }
+     },
+     {
+      "id": "ff",
+      "left": {
+       "en": "font-family: Arial;",
+       "hi": "font-family: Arial; (CSS)"
+      },
+      "right": {
+       "en": "The typeface of the text",
+       "hi": "Text के अक्षरों की बनावट"
+      },
+      "why": {
+       "en": "Also font-size and font-style.",
+       "hi": "font-size और font-style भी होते हैं।"
+      }
+     },
+     {
+      "id": "ta",
+      "left": {
+       "en": "text-align: center;",
+       "hi": "text-align: center; (CSS)"
+      },
+      "right": {
+       "en": "Puts the text in the middle of the line",
+       "hi": "Text को line के बीच में रखता है"
+      },
+      "why": {
+       "en": "Also left, right, justify.",
+       "hi": "left, right, justify भी।"
+      }
+     },
+     {
+      "id": "fl",
+      "left": {
+       "en": "float: right;",
+       "hi": "float: right; (CSS)"
+      },
+      "right": {
+       "en": "Pushes the element to the right, with text flowing round it",
+       "hi": "Element को दाईं ओर करता है, text उसके चारों ओर बहता है"
+      },
+      "why": {
+       "en": "Used for pictures beside text.",
+       "hi": "Text के पास चित्र रखने के लिए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which property makes the words of a paragraph green?",
+      "hi": "कौन-सी property पैराग्राफ़ के शब्दों को हरा करती है?"
+     },
+     "options": [
+      {
+       "id": "color",
+       "en": "color",
+       "hi": "color वाली"
+      },
+      {
+       "id": "bg",
+       "en": "background-color",
+       "hi": "background-color वाली"
+      },
+      {
+       "id": "bs",
+       "en": "border-style",
+       "hi": "border-style वाली"
+      }
+     ],
+     "answer": "color"
+    },
+    {
+     "kind": "do",
+     "target": "left:mg",
+     "expect": "matched:mg",
+     "say": {
+      "en": "Tap margin, then what it changes.",
+      "hi": "margin दबाओ, फिर वह क्या बदलती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:fl",
+     "expect": "matched:fl",
+     "say": {
+      "en": "Now match float.",
+      "hi": "अब float मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "CSS (Cascading Style Sheets) sets how HTML elements look. A rule is selector { property: value; }. Styles can be inline (style=\"…\" on one tag), internal (a <style> block in the head) or external (a .css file joined by <link>). The board lists color, background-color, border-style, margin, height, width, outline, font-family, font-style, font-size, text-align and float.",
+      "hi": "CSS (Cascading Style Sheets) तय करती है कि HTML elements कैसे दिखें। एक नियम selector { property: value; } होता है। Style inline (एक tag पर style=\"…\"), internal (head में <style> block) या external (<link> से जुड़ी .css फ़ाइल) हो सकते हैं। बोर्ड color, background-color, border-style, margin, height, width, outline, font-family, font-style, font-size, text-align और float पूछता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In p { color: red; }, what is p?",
+        "hi": "p { color: red; } में p क्या है?"
+       },
+       "options": [
+        {
+         "en": "The property",
+         "hi": "प्रॉपर्टी"
+        },
+        {
+         "en": "The value",
+         "hi": "वैल्यू"
+        },
+        {
+         "en": "The selector",
+         "hi": "सेलेक्टर"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The selector chooses which elements the rule styles.",
+        "hi": "Selector चुनता है कि नियम किन elements पर लगेगा।"
+       },
+       "wrong": [
+        {
+         "en": "color is the property.",
+         "hi": "color property है।"
+        },
+        {
+         "en": "red is the value.",
+         "hi": "red value है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add <style> h1 { color: teal; text-align: center; } </style> to the head of your page. Then try border-style: double on a paragraph.",
+      "hi": "अपने पेज के head में <style> h1 { color: teal; text-align: center; } </style> जोड़ो। फिर किसी पैराग्राफ़ पर border-style: double लगाकर देखो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

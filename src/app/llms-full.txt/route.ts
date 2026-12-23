@@ -10,6 +10,7 @@ import {
   brandSlogan,
   brandTagline,
   companyAddress,
+  companyContactEmail,
   companyName,
   companyUrl,
   contactEmail,
@@ -21,6 +22,7 @@ import {
   studentAppName,
   teacherAppName,
 } from '@/lib/site-config';
+import { companySocialChannels, productSocialChannels } from '@/lib/social-profiles';
 
 export const dynamic = 'force-static';
 
@@ -35,8 +37,11 @@ export function GET() {
     `- **Slogan:** ${brandSlogan}`,
     `- **Website:** ${siteUrl}`,
     `- **Parent Company:** ${companyName} (${companyUrl})`,
+    ...productSocialChannels.map((c) => `- **${productName} ${c.label}:** ${c.url}`),
+    ...companySocialChannels.map((c) => `- **${companyName} ${c.label}:** ${c.url}`),
     `- **Region:** ${companyAddress}`,
-    `- **Contact:** ${contactEmail}`,
+    `- **${productName} Contact:** ${contactEmail}`,
+    `- **${companyName} Contact:** ${companyContactEmail}`,
     `- **Status:** Pre-launch (built and running on test schools only; no real school, student, or parent data is processed yet, and no customer counts or pilot results are claimed).`,
     '',
     '## Ecosystem Apps',

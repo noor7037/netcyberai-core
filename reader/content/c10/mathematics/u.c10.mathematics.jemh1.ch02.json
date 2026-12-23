@@ -23,7 +23,7 @@
   },
   {
    "en": "Relate the number of zeroes of a polynomial of degree n to the number of times its graph intersects the x-axis.",
-   "hi": "n घात के बहुपद के शून्यकों की संख्या को उसके आलेख द्वारा x-अक्ष को काटे जाने की संख्या से जोड़ना।"
+   "hi": "n घात के बहुपद के शून्यकों की संख्या को उसके आलेख से x-अक्ष को काटे जाने की संख्या से जोड़ना।"
   },
   {
    "en": "Find the zeroes of a quadratic polynomial by splitting the middle term and verify the relationship between zeroes and coefficients.",
@@ -110,7 +110,7 @@
       "bloom": "remember",
       "q": {
        "en": "Which of the following algebraic expressions is a polynomial in one variable x?",
-       "hi": "निम्नलिखित में से कौन सा बीजीय व्यंजक एक चर x में बहुपद है?"
+       "hi": "इनमें से कौन सा बीजीय व्यंजक एक चर x में बहुपद है?"
       },
       "options": [
        {
@@ -133,8 +133,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "All powers of x (2, 1, 0) are non-negative integers and coefficients are real numbers.",
-        "hi": "x की सभी घातें (2, 1, 0) ऋणेतर पूर्णांक हैं और गुणांक वास्तविक संख्याएँ हैं।"
+        "en": "Correct. All powers of x (2, 1, 0) are non-negative integers and coefficients are real numbers.",
+        "hi": "सही। x की सभी घातें (2, 1, 0) ऋणेतर पूर्णांक हैं और गुणांक वास्तविक संख्याएँ हैं।"
        },
        {
         "en": "The variable x is in the denominator, so the power is −1 (not a non-negative integer).",
@@ -170,7 +170,7 @@
      },
      "plain": {
       "en": "A polynomial is an algebraic expression where variables have only non-negative integer powers (0, 1, 2, ...). The highest power of the variable x in a polynomial p(x) is called its degree. The degree dictates the fundamental behavior and shape of the polynomial. Degree 1 is linear (a straight line), degree 2 is quadratic (from 'quadrate' meaning square, a U-shaped parabola), and degree 3 is cubic. If substituting x = k gives p(k) = 0, then k is called a zero of the polynomial.",
-      "hi": "बहुपद एक ऐसा बीजीय व्यंजक है जहाँ चर की घातें केवल ऋणेतर पूर्णांक (0, 1, 2, ...) होती हैं। किसी बहुपद p(x) में चर x की सबसे बड़ी घात को उसकी घात (degree) कहते हैं। घात ही बहुपद के बुनियादी व्यवहार और आलेख के आकार को तय करती है। घात 1 रैखिक होती है (सीधी रेखा), घात 2 द्विघात होती है ('quadrate' यानी वर्ग से, U-आकार का परवलय), और घात 3 त्रिघात होती है। यदि x = k रखने पर p(k) = 0 आ जाए, तो k को उस बहुपद का शून्यक कहते हैं।"
+      "hi": "बहुपद एक ऐसा बीजीय व्यंजक है जहाँ चर की घातें सिर्फ़ ऋणेतर पूर्णांक (0, 1, 2, ...) होती हैं। किसी बहुपद p(x) में चर x की सबसे बड़ी घात को उसकी घात (degree) कहते हैं। घात ही बहुपद के बुनियादी व्यवहार और आलेख के आकार को तय करती है। घात 1 रैखिक होती है (सीधी रेखा), घात 2 द्विघात होती है ('quadrate' यानी वर्ग से, U-आकार का परवलय), और घात 3 त्रिघात होती है। यदि x = k रखने पर p(k) = 0 आ जाए, तो k को उस बहुपद का शून्यक कहते हैं।"
      },
      "body": [
       {
@@ -197,23 +197,47 @@
       "en": "Polynomial Degree and Shape Family",
       "hi": "बहुपद की घात और आलेख परिवार"
      },
-     "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t01d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t01d1-line { stroke: #0284C7; stroke-width: 2.5; stroke-linecap: round; }\n.m2t01d1-quad { stroke: #E8702A; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t01d1-cubic { stroke: #0F766E; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t01d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"10\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg1\" x=\"62\" y=\"30\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"20\" y1=\"100\" x2=\"105\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"62\" y1=\"50\" x2=\"62\" y2=\"140\" class=\"m2t01d1-axis\"/>\n<line x1=\"25\" y1=\"130\" x2=\"100\" y2=\"65\" class=\"m2t01d1-line\"/>\n<circle cx=\"62\" cy=\"100\" r=\"3\" fill=\"#64748B\"/>\n<circle cx=\"50\" cy=\"100\" r=\"4\" fill=\"#0284C7\"/>\n\n<rect x=\"127\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg2\" x=\"180\" y=\"30\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n<line x1=\"137\" y1=\"100\" x2=\"222\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"140\" class=\"m2t01d1-axis\"/>\n<path d=\"M 145 65 Q 180 145 215 65\" class=\"m2t01d1-quad\"/>\n<circle cx=\"157\" cy=\"100\" r=\"4\" fill=\"#E8702A\"/>\n<circle cx=\"203\" cy=\"100\" r=\"4\" fill=\"#E8702A\"/>\n\n<rect x=\"245\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg3\" x=\"297\" y=\"30\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<line x1=\"255\" y1=\"100\" x2=\"340\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"297\" y1=\"50\" x2=\"297\" y2=\"140\" class=\"m2t01d1-axis\"/>\n<path d=\"M 260 135 C 275 140 285 60 297 100 C 310 140 320 60 335 65\" class=\"m2t01d1-cubic\"/>\n<circle cx=\"268\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n<circle cx=\"297\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n<circle cx=\"326\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n\n<rect x=\"10\" y=\"170\" width=\"340\" height=\"40\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_summary\" x=\"180\" y=\"195\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 256\" xmlns=\"http://www.w3.org/2000/svg\"><style>\n.m2t01d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t01d1-line { stroke: #0284C7; stroke-width: 2.5; stroke-linecap: round; }\n.m2t01d1-quad { stroke: #E8702A; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t01d1-cubic { stroke: #0F766E; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t01d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"10\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg1\" x=\"62\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<text data-t=\"d1_t_deg1b\" x=\"62\" y=\"45\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"20\" y1=\"100\" x2=\"105\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"62\" y1=\"55\" x2=\"62\" y2=\"145\" class=\"m2t01d1-axis\"/>\n<line x1=\"25\" y1=\"130\" x2=\"100\" y2=\"65\" class=\"m2t01d1-line\"/>\n<circle cx=\"62\" cy=\"100\" r=\"3\" fill=\"#64748B\"/>\n<circle cx=\"50\" cy=\"100\" r=\"4\" fill=\"#0284C7\"/>\n<rect x=\"127\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg2\" x=\"180\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n<text data-t=\"d1_t_deg2b\" x=\"180\" y=\"45\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n<line x1=\"137\" y1=\"100\" x2=\"222\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"180\" y1=\"55\" x2=\"180\" y2=\"145\" class=\"m2t01d1-axis\"/>\n<path d=\"M 145 65 Q 180 145 215 65\" class=\"m2t01d1-quad\"/>\n<circle cx=\"157\" cy=\"100\" r=\"4\" fill=\"#E8702A\"/>\n<circle cx=\"203\" cy=\"100\" r=\"4\" fill=\"#E8702A\"/>\n<rect x=\"245\" y=\"10\" width=\"105\" height=\"150\" class=\"m2t01d1-box\"/>\n<text data-t=\"d1_t_deg3\" x=\"297\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<text data-t=\"d1_t_deg3b\" x=\"297\" y=\"45\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<line x1=\"255\" y1=\"100\" x2=\"340\" y2=\"100\" class=\"m2t01d1-axis\"/>\n<line x1=\"297\" y1=\"55\" x2=\"297\" y2=\"145\" class=\"m2t01d1-axis\"/>\n<path d=\"M 260 135 C 275 140 285 65 297 100 C 310 140 320 65 335 65\" class=\"m2t01d1-cubic\"/>\n<circle cx=\"268\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n<circle cx=\"297\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n<circle cx=\"326\" cy=\"100\" r=\"4\" fill=\"#0F766E\"/>\n<rect x=\"10\" y=\"170\" width=\"340\" height=\"78\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_terms\" x=\"180\" y=\"188\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<text data-t=\"d1_terms_b\" x=\"180\" y=\"204\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1C1B1A\"/>\n<text data-t=\"d1_summary\" x=\"180\" y=\"222\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n<text data-t=\"d1_summary2\" x=\"180\" y=\"240\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_t_deg1": {
-       "en": "Linear polynomial (Degree 1)",
-       "hi": "रैखिक बहुपद (घात 1)"
+       "en": "Linear",
+       "hi": "रेखीय"
       },
       "d1_t_deg2": {
-       "en": "Quadratic polynomial (Degree 2)",
-       "hi": "द्विघात बहुपद (घात 2)"
+       "en": "Quadratic",
+       "hi": "द्विघात"
       },
       "d1_t_deg3": {
-       "en": "Cubic polynomial (Degree 3)",
-       "hi": "त्रिघात बहुपद (घात 3)"
+       "en": "Cubic",
+       "hi": "त्रिघात"
       },
       "d1_summary": {
-       "en": "In every polynomial, degree determines the maximum number of zeroes",
-       "hi": "प्रत्येक बहुपद में, घात ही शून्यकों की अधिकतम संख्या तय करती है"
+       "en": "3 intersection points on x-axis ⟹",
+       "hi": "x-अक्ष पर 3 प्रतिच्छेद बिंदु ⟹"
+      },
+      "d1_terms": {
+       "en": "Linear polynomial, quadratic polynomial,",
+       "hi": "रेखीय, द्विघात,"
+      },
+      "d1_summary2": {
+       "en": "3 zeroes for this cubic polynomial",
+       "hi": "इस त्रिघात बहुपद के 3 शून्यक"
+      },
+      "d1_t_deg1b": {
+       "en": "(degree 1)",
+       "hi": "(घात 1)"
+      },
+      "d1_t_deg2b": {
+       "en": "(deg 2)",
+       "hi": "(घात 2)"
+      },
+      "d1_t_deg3b": {
+       "en": "(degree 3)",
+       "hi": "(घात 3)"
+      },
+      "d1_terms_b": {
+       "en": "cubic polynomial",
+       "hi": "त्रिघात बहुपद"
       }
      },
      "caption": {
@@ -247,7 +271,7 @@
      "notice": [
       {
        "en": "A straight wire can cut a rod only once; bending it into a U lets it cut twice; an S-bend lets it cut three times.",
-       "hi": "एक सीधा तार छड़ को केवल एक बार काट सकता है; इसे U में मोड़ने पर यह दो बार काट सकता है; S-मोड़ पर तीन बार काट सकता है।"
+       "hi": "एक सीधा तार छड़ को सिर्फ़ एक बार काट सकता है; इसे U में मोड़ने पर यह दो बार काट सकता है; S-मोड़ पर तीन बार काट सकता है।"
       }
      ]
     },
@@ -260,7 +284,7 @@
      "steps": [
       {
        "en": "Step 1: Substitute x = 2 into p(x): p(2) = (2)² − 3(2) − 4 = 4 − 6 − 4 = −6. So the value at x = 2 is −6.",
-       "hi": "स्टेप 1: p(x) में x = 2 रखिए: p(2) = (2)² − 3(2) − 4 = 4 − 6 − 4 = −6। अतः x = 2 पर मान −6 है।"
+       "hi": "स्टेप 1: p(x) में x = 2 रखिए: p(2) = (2)² − 3(2) − 4 = 4 − 6 − 4 = −6। इसलिए x = 2 पर मान −6 है।"
       },
       {
        "en": "Step 2: Check x = −1: p(−1) = (−1)² − 3(−1) − 4 = 1 + 3 − 4 = 0. Since p(−1) = 0, −1 is a zero.",
@@ -287,7 +311,7 @@
        },
        {
         "en": "Step 2: Calculate (−2)² = 4, so 2(4) = 8; and −5(−2) = +10.",
-        "hi": "स्टेप 2: (−2)² = 4 की गणना कीजिए, अतः 2(4) = 8; तथा −5(−2) = +10।"
+        "hi": "स्टेप 2: (−2)² = 4 की गणना कीजिए, इसलिए 2(4) = 8; और −5(−2) = +10।"
        },
        {
         "en": "Step 3: Add the simplified terms: 8 + 10 + 3 = ...",
@@ -323,8 +347,8 @@
        "answer": 0,
        "why": [
         {
-         "en": "8 + 10 + 3 = 21.",
-         "hi": "8 + 10 + 3 = 21।"
+         "en": "Correct. 8 + 10 + 3 = 21.",
+         "hi": "सही। 8 + 10 + 3 = 21।"
         },
         {
          "en": "Sign mistake: treated −5(−2) as −10, giving 8 − 10 + 3 = 1.",
@@ -381,8 +405,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "3x − 5 = 0 gives 3x = 5, so x = 5/3.",
-        "hi": "3x − 5 = 0 से 3x = 5 प्राप्त होता है, अतः x = 5/3।"
+        "en": "Correct. 3x − 5 = 0 gives 3x = 5, so x = 5/3.",
+        "hi": "सही। 3x − 5 = 0 से 3x = 5 प्राप्त होता है, इसलिए x = 5/3।"
        },
        {
         "en": "Sign error: forgot the negative in −b/a with b = −5.",
@@ -403,7 +427,7 @@
      "type": "misconception",
      "wrong": {
       "en": "Assuming 0 is the only zero of every polynomial, or confusing the zero of a polynomial with the number 0.",
-      "hi": "यह मान लेना कि 0 ही प्रत्येक बहुपद का एकमात्र शून्यक है, या बहुपद के शून्यक को संख्या 0 समझने का भ्रम होना।"
+      "hi": "यह मान लेना कि 0 ही हर एक बहुपद का एकमात्र शून्यक है, या बहुपद के शून्यक को संख्या 0 समझने का भ्रम होना।"
      },
      "right": {
       "en": "A zero of a polynomial is the input value of x that makes the polynomial output equal 0. The number 0 may or may not be a zero.",
@@ -435,7 +459,7 @@
       },
       {
        "en": "A real number k is a zero of p(x) if and only if p(k) = 0.",
-       "hi": "एक वास्तविक संख्या k, p(x) का शून्यक होती है यदि और केवल यदि p(k) = 0 हो।"
+       "hi": "एक वास्तविक संख्या k, p(x) का शून्यक होती है यदि और सिर्फ़ यदि p(k) = 0 हो।"
       },
       {
        "en": "A linear polynomial ax + b (a ≠ 0) has exactly one zero: k = −b/a.",
@@ -477,12 +501,12 @@
       "answer": 0,
       "why": [
        {
-        "en": "The highest power of x appearing in the polynomial is 3.",
-        "hi": "बहुपद में चर x की उच्चतम घात 3 है।"
+        "en": "Correct. The highest power of x appearing in the polynomial is 3.",
+        "hi": "सही। बहुपद में चर x की उच्चतम घात 3 है।"
        },
        {
         "en": "2 is the coefficient or power of x², but 3 is higher.",
-        "hi": "2, x² की घात है, परंतु 3 उससे बड़ी है।"
+        "hi": "2, x² की घात है, लेकिन 3 उससे बड़ी है।"
        },
        {
         "en": "1 is the power of x, but not the highest.",
@@ -500,7 +524,7 @@
       "bloom": "understand",
       "q": {
        "en": "Which of the following is NOT a polynomial?",
-       "hi": "निम्नलिखित में से कौन सा व्यंजक बहुपद नहीं है?"
+       "hi": "इनमें से कौन सा व्यंजक बहुपद नहीं है?"
       },
       "options": [
        {
@@ -523,8 +547,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "The term 2√x contains x⁽1/2); the exponent is not a whole number.",
-        "hi": "पद 2√x में x⁽1/2) है; घात पूर्ण संख्या नहीं है।"
+        "en": "Correct. The term 2√x contains x⁽1/2); the exponent is not a whole number.",
+        "hi": "सही। पद 2√x में x⁽1/2) है; घात पूर्ण संख्या नहीं है।"
        },
        {
         "en": "Coefficients are real numbers and the power of x is 2 (integer).",
@@ -532,7 +556,7 @@
        },
        {
         "en": "√3 is a real coefficient; the exponent of x is 1, so it is a polynomial.",
-        "hi": "√3 वास्तविक गुणांक है; x की घात 1 है, अतः यह बहुपद है।"
+        "hi": "√3 वास्तविक गुणांक है; x की घात 1 है, इसलिए यह बहुपद है।"
        },
        {
         "en": "Standard cubic polynomial with integer powers.",
@@ -569,8 +593,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "Setting 2x + 3 = 0 gives 2x = −3, so x = −3/2.",
-        "hi": "2x + 3 = 0 रखने पर 2x = −3, अतः x = −3/2 मिलता है।"
+        "en": "Correct. Setting 2x + 3 = 0 gives 2x = −3, so x = −3/2.",
+        "hi": "सही। 2x + 3 = 0 रखने पर 2x = −3, इसलिए x = −3/2 मिलता है।"
        },
        {
         "en": "Missed the minus sign: k = −b/a = −3/2.",
@@ -590,32 +614,32 @@
       "id": "t01-q4",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "7 = 7x⁰, so the highest power of x is indeed 0, and R explains why.",
-        "hi": "7 = 7x⁰, अतः x की उच्चतम घात वास्तव में 0 है, और R इसकी सही व्याख्या करता है।"
+        "en": "Both are true, but R only says degrees are non-negative; it does not say why 7 has degree 0, so it does not explain A.",
+        "hi": "दोनों सही हैं, पर R सिर्फ़ यह कहता है कि घात अऋणात्मक होती है; यह नहीं बताता कि 7 की घात 0 क्यों है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "R directly explains the assertion.",
-        "hi": "R सीधे अभिकथन की व्याख्या करता है।"
+        "en": "Both are true, but R is a general fact about degrees, not the reason 7 counts as x⁰, so R does not explain A.",
+        "hi": "दोनों सही हैं, पर R घात का सामान्य तथ्य है, यह कारण नहीं कि 7 को x⁰ माना जाता है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Both statements are correct.",
-        "hi": "दोनों कथन सत्य हैं।"
+        "en": "A is true, but R is true as well, so calling R false is wrong.",
+        "hi": "A सही है, पर R भी सही है, इसलिए R को गलत कहना ग़लत है।"
        },
        {
-        "en": "A is completely true.",
-        "hi": "A पूरी तरह सत्य है।"
+        "en": "A is true: 7 = 7x⁰, so its degree is 0, and calling A false is wrong.",
+        "hi": "A सही है: 7 = 7x⁰, इसलिए उसकी घात 0 है, और A को गलत कहना ग़लत है।"
        }
       ],
       "assertion": {
        "en": "The degree of the non-zero constant polynomial 7 is 0.",
-       "hi": "शून्येतर अचर बहुपद 7 की घात 0 होती है।"
+       "hi": "अशून्य अचर बहुपद 7 की घात 0 है।"
       },
       "reason": {
-       "en": "Any non-zero constant k can be written as k · x⁰, where exponent is 0.",
-       "hi": "किसी भी शून्येतर अचर k को k · x⁰ के रूप में लिखा जा सकता है, जहाँ घात 0 है।"
+       "en": "The degree of a polynomial is always a non-negative integer.",
+       "hi": "बहुपद की घात सदैव एक अऋणात्मक पूर्णांक होती है।"
       }
      },
      {
@@ -651,8 +675,8 @@
         "hi": "x = −2 रखने में चिह्न की त्रुटि।"
        },
        {
-        "en": "p(−2) = (−2)² + a(−2) + 2b = 4 − 2a + 2b = 0. Dividing by −2 gives a − b = 2.",
-        "hi": "p(−2) = (−2)² + a(−2) + 2b = 4 − 2a + 2b = 0। −2 से भाग देने पर a − b = 2 मिलता है।"
+        "en": "Correct. p(−2) = (−2)² + a(−2) + 2b = 4 − 2a + 2b = 0. Dividing by −2 gives a − b = 2.",
+        "hi": "सही। p(−2) = (−2)² + a(−2) + 2b = 4 − 2a + 2b = 0। −2 से भाग देने पर a − b = 2 मिलता है।"
        },
        {
         "en": "Incorrect algebraic reduction.",
@@ -697,8 +721,8 @@
         "hi": "चिह्न की त्रुटि: (x − 1)(x − 3) = 0 से धनात्मक मूल मिलते हैं।"
        },
        {
-        "en": "x² − 4x + 3 = (x − 1)(x − 3) = 0, so x = 1 or x = 3.",
-        "hi": "x² − 4x + 3 = (x − 1)(x − 3) = 0, अतः x = 1 या x = 3।"
+        "en": "Correct. x² − 4x + 3 = (x − 1)(x − 3) = 0, so x = 1 or x = 3.",
+        "hi": "सही। x² − 4x + 3 = (x − 1)(x − 3) = 0, इसलिए x = 1 या x = 3।"
        },
        {
         "en": "Mixed sign error.",
@@ -714,23 +738,23 @@
       "id": "t01-q7",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 2,
       "why": [
        {
-        "en": "Expanding (x + 1)(x − 2) reveals the quadratic term x² with degree 2.",
-        "hi": "(x + 1)(x − 2) का प्रसार करने पर घात 2 वाला द्विघात पद x² मिलता है।"
+        "en": "Both cannot be true: R is false, because the expanded form has highest power 2, not 1.",
+        "hi": "दोनों सही नहीं हो सकते: R गलत है, क्योंकि विस्तारित रूप में उच्चतम घात 2 है, 1 नहीं।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "R is false, so \"both are true\" cannot be the answer.",
+        "hi": "R गलत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "A is true, but R is false: (x + 1)(x − 2) = x² − x − 2, whose highest power is 2, so the polynomial is quadratic.",
+        "hi": "A सही है, पर R गलत है: (x + 1)(x − 2) = x² − x − 2, जिसकी उच्चतम घात 2 है, इसलिए बहुपद द्विघात है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true, so calling A false is wrong.",
+        "hi": "A सही है, इसलिए A को गलत कहना ग़लत है।"
        }
       ],
       "assertion": {
@@ -738,8 +762,8 @@
        "hi": "बहुपद p(x) = (x + 1)(x − 2) एक द्विघात बहुपद है।"
       },
       "reason": {
-       "en": "When expanded, p(x) = x² − x − 2, whose highest power of x is 2.",
-       "hi": "प्रसारित करने पर p(x) = x² − x − 2 प्राप्त होता है, जिसमें x की उच्चतम घात 2 है।"
+       "en": "When expanded, p(x) = x² − x − 2, whose highest power of x is 1.",
+       "hi": "विस्तार करने पर p(x) = x² − x − 2 मिलता है, जिसमें x की उच्चतम घात 1 है।"
       }
      },
      {
@@ -753,15 +777,15 @@
       "options": [
        {
         "en": "No, a cubic polynomial can have only one zero.",
-        "hi": "नहीं, त्रिघात बहुपद का केवल एक शून्यक हो सकता है।"
+        "hi": "नहीं, त्रिघात बहुपद का सिर्फ़ एक शून्यक हो सकता है।"
        },
        {
         "en": "Yes, evaluating p(1) = 0, p(−1) = 0, and p(−2) = 0 verifies all three are zeroes.",
         "hi": "हाँ, p(1) = 0, p(−1) = 0, और p(−2) = 0 मान रखकर जाँचने पर तीनों शून्यक सिद्ध होते हैं।"
        },
        {
-        "en": "No, p(1) does not equal 0.",
-        "hi": "नहीं, p(1) का मान 0 के बराबर नहीं है।"
+        "en": "No, p(1) does not equal 0, because substituting a positive value into a cubic always gives a positive result",
+        "hi": "नहीं, p(1) शून्य नहीं है, क्योंकि घन बहुपद में धनात्मक मान रखने पर हमेशा धनात्मक फल ही मिलता है"
        },
        {
         "en": "No, x = 2 is the correct zero instead of −2.",
@@ -775,8 +799,8 @@
         "hi": "त्रिघात बहुपद के अधिकतम तीन शून्यक हो सकते हैं।"
        },
        {
-        "en": "Substituting each: p(1) = 0, p(−1) = −1 + 2 + 1 − 2 = 0, p(−2) = −8 + 8 + 2 − 2 = 0.",
-        "hi": "प्रत्येक को रखने पर: p(1) = 0, p(−1) = 0, और p(−2) = 0 प्राप्त होता है।"
+        "en": "Correct. Substituting each: p(1) = 0, p(−1) = −1 + 2 + 1 − 2 = 0, p(−2) = −8 + 8 + 2 − 2 = 0.",
+        "hi": "सही। हर एक को रखने पर: p(1) = 0, p(−1) = 0, और p(−2) = 0 प्राप्त होता है।"
        },
        {
         "en": "p(1) = 1 + 2 − 1 − 2 = 0.",
@@ -784,7 +808,7 @@
        },
        {
         "en": "p(2) = 8 + 8 − 2 − 2 = 12 ≠ 0, so 2 is not a zero.",
-        "hi": "p(2) = 12 ≠ 0, अतः 2 शून्यक नहीं है।"
+        "hi": "p(2) = 12 ≠ 0, इसलिए 2 शून्यक नहीं है।"
        }
       ]
      }
@@ -889,8 +913,8 @@
         "hi": "c शून्य हो सकता है (जैसे ax² + bx भी द्विघात है)।"
        },
        {
-        "en": "If a = 0, the x² term vanishes and the polynomial becomes linear (bx + c). Hence a ≠ 0.",
-        "hi": "यदि a = 0 हो, तो x² का पद समाप्त हो जाएगा और बहुपद रैखिक (bx + c) बन जाएगा। अतः a ≠ 0 अनिवार्य है।"
+        "en": "Correct. If a = 0, the x² term vanishes and the polynomial becomes linear (bx + c). Hence a ≠ 0.",
+        "hi": "सही। यदि a = 0 हो, तो x² का पद ख़त्म हो जाएगा और बहुपद रैखिक (bx + c) बन जाएगा। इसलिए a ≠ 0 अनिवार्य है।"
        },
        {
         "en": "b can be 0 (e.g., ax² + c is still quadratic).",
@@ -898,7 +922,7 @@
        },
        {
         "en": "a = 0 eliminates the degree 2 term.",
-        "hi": "a = 0 घात 2 वाले पद को समाप्त कर देता है।"
+        "hi": "a = 0 घात 2 वाले पद को ख़त्म कर देता है।"
        }
       ]
      }
@@ -935,7 +959,7 @@
       },
       {
        "en": "Axis of Symmetry: Every parabola is mirror-symmetric about a vertical line running through its vertex, given by x = −b/(2a).",
-       "hi": "सममिति अक्ष: प्रत्येक परवलय अपने शीर्ष से होकर गुजरने वाली एक ऊर्ध्वाधर रेखा के दोनों ओर दर्पण-सममित होता है, जिसका समीकरण x = −b/(2a) होता है।"
+       "hi": "सममिति अक्ष: हर एक परवलय अपने शीर्ष से होकर गुजरने वाली एक ऊर्ध्वाधर रेखा के दोनों ओर दर्पण-सममित होता है, जिसका समीकरण x = −b/(2a) होता है।"
       }
      ],
      "board": {
@@ -949,27 +973,51 @@
       "en": "Parabola Orientation: Opens Upwards vs Opens Downwards",
       "hi": "परवलय की दिशा: ऊपर की ओर खुला बनाम नीचे की ओर खुला"
      },
-     "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t02d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t02d1-sym { stroke: #CBD5E1; stroke-width: 1.5; stroke-dasharray: 4 3; }\n.m2t02d1-up { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t02d1-down { stroke: #B42318; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t02d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"10\" y=\"10\" width=\"165\" height=\"155\" class=\"m2t02d1-box\"/>\n<text data-t=\"d1_t_up\" x=\"92\" y=\"28\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"20\" y1=\"95\" x2=\"165\" y2=\"95\" class=\"m2t02d1-axis\"/>\n<line x1=\"92\" y1=\"35\" x2=\"92\" y2=\"155\" class=\"m2t02d1-sym\"/>\n<path d=\"M 35 45 Q 92 145 150 45\" class=\"m2t02d1-up\"/>\n<circle cx=\"92\" cy=\"145\" r=\"4.5\" fill=\"#0284C7\"/>\n<text data-t=\"d1_v_up\" x=\"92\" y=\"160\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n\n<rect x=\"185\" y=\"10\" width=\"165\" height=\"155\" class=\"m2t02d1-box\"/>\n<text data-t=\"d1_t_down\" x=\"267\" y=\"28\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<line x1=\"195\" y1=\"95\" x2=\"340\" y2=\"95\" class=\"m2t02d1-axis\"/>\n<line x1=\"267\" y1=\"35\" x2=\"267\" y2=\"155\" class=\"m2t02d1-sym\"/>\n<path d=\"M 210 145 Q 267 45 325 145\" class=\"m2t02d1-down\"/>\n<circle cx=\"267\" cy=\"45\" r=\"4.5\" fill=\"#B42318\"/>\n<text data-t=\"d1_v_down\" x=\"267\" y=\"40\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n\n<rect x=\"10\" y=\"172\" width=\"340\" height=\"40\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_note\" x=\"180\" y=\"196\" font-size=\"11\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 290\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t02d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t02d1-sym { stroke: #CBD5E1; stroke-width: 1.5; stroke-dasharray: 4 3; }\n.m2t02d1-up { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t02d1-down { stroke: #B42318; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t02d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"10\" y=\"10\" width=\"165\" height=\"210\" class=\"m2t02d1-box\"/>\n<text data-t=\"d1_t_up\" x=\"92\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<text data-t=\"d1_t_up2\" x=\"92\" y=\"46\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"20\" y1=\"105\" x2=\"165\" y2=\"105\" class=\"m2t02d1-axis\"/>\n<line x1=\"92\" y1=\"58\" x2=\"92\" y2=\"175\" class=\"m2t02d1-sym\"/>\n<path d=\"M 35 62 Q 92 158 150 62\" class=\"m2t02d1-up\"/>\n<circle cx=\"92\" cy=\"158\" r=\"4.5\" fill=\"#0284C7\"/>\n<text data-t=\"d1_v_up\" x=\"92\" y=\"178\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<text data-t=\"d1_v_up2\" x=\"92\" y=\"194\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<text data-t=\"d1_v_up3\" x=\"92\" y=\"210\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<rect x=\"185\" y=\"10\" width=\"165\" height=\"210\" class=\"m2t02d1-box\"/>\n<text data-t=\"d1_t_down\" x=\"267\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_t_down2\" x=\"267\" y=\"46\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<line x1=\"195\" y1=\"105\" x2=\"340\" y2=\"105\" class=\"m2t02d1-axis\"/>\n<line x1=\"267\" y1=\"58\" x2=\"267\" y2=\"175\" class=\"m2t02d1-sym\"/>\n<path d=\"M 210 168 Q 267 96 325 168\" class=\"m2t02d1-down\"/>\n<circle cx=\"267\" cy=\"96\" r=\"4.5\" fill=\"#B42318\"/>\n<text data-t=\"d1_v_down\" x=\"267\" y=\"70\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_v_down2\" x=\"267\" y=\"86\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<rect x=\"10\" y=\"228\" width=\"340\" height=\"52\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_note\" x=\"180\" y=\"249\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n<text data-t=\"d1_note_b\" x=\"180\" y=\"268\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_t_up": {
-       "en": "a > 0: Parabola opens upwards",
-       "hi": "a > 0: परवलय ऊपर की ओर खुला"
+       "en": "a > 0:",
+       "hi": "a > 0:"
       },
       "d1_v_up": {
-       "en": "Vertex (minimum turning point)",
-       "hi": "शीर्ष (न्यूनतम मोड़ बिंदु)"
+       "en": "Vertex",
+       "hi": "शीर्ष"
       },
       "d1_t_down": {
-       "en": "a < 0: Parabola opens downwards",
-       "hi": "a < 0: परवलय नीचे की ओर खुला"
+       "en": "a < 0:",
+       "hi": "a < 0:"
       },
       "d1_v_down": {
-       "en": "Vertex (maximum peak)",
-       "hi": "शीर्ष (अधिकतम चोटी)"
+       "en": "Vertex",
+       "hi": "शीर्ष"
       },
       "d1_note": {
-       "en": "Every parabola has a single vertex and symmetric arms",
-       "hi": "प्रत्येक परवलय का एक ही शीर्ष और सममित भुजाएँ होती हैं"
+       "en": "Every parabola has a single vertex",
+       "hi": "हर परवलय का एक ही शीर्ष"
+      },
+      "d1_v_up2": {
+       "en": "(minimum",
+       "hi": "(न्यूनतम"
+      },
+      "d1_note_b": {
+       "en": "and symmetric arms",
+       "hi": "और सममित भुजाएँ"
+      },
+      "d1_t_up2": {
+       "en": "opens upward",
+       "hi": "ऊपर खुलता"
+      },
+      "d1_t_down2": {
+       "en": "opens downward",
+       "hi": "नीचे खुलता"
+      },
+      "d1_v_down2": {
+       "en": "(maximum peak)",
+       "hi": "(अधिकतम चोटी)"
+      },
+      "d1_v_up3": {
+       "en": "turning point)",
+       "hi": "मोड़ बिंदु)"
       }
      },
      "caption": {
@@ -1027,20 +1075,20 @@
      "type": "worked",
      "problem": {
       "en": "Determine whether the graph of each quadratic polynomial opens upwards or downwards: (i) p(x) = 2x² − 5x + 3, (ii) q(x) = 7 − 4x − 3x².",
-      "hi": "ज्ञात कीजिए कि प्रत्येक द्विघात बहुपद का आलेख ऊपर की ओर खुलेगा या नीचे की ओर: (i) p(x) = 2x² − 5x + 3, (ii) q(x) = 7 − 4x − 3x²।"
+      "hi": "ज्ञात कीजिए कि हर एक द्विघात बहुपद का आलेख ऊपर की ओर खुलेगा या नीचे की ओर: (i) p(x) = 2x² − 5x + 3, (ii) q(x) = 7 − 4x − 3x²।"
      },
      "steps": [
       {
        "en": "Step 1: Write each polynomial in standard descending form ax² + bx + c to identify the coefficient a of x².",
-       "hi": "स्टेप 1: x² के गुणांक a की पहचान करने के लिए प्रत्येक बहुपद को मानक घटते क्रम ax² + bx + c में लिखिए।"
+       "hi": "स्टेप 1: x² के गुणांक a की पहचान करने के लिए हर एक बहुपद को मानक घटते क्रम ax² + bx + c में लिखिए।"
       },
       {
        "en": "Step 2: For p(x) = 2x² − 5x + 3, the coefficient a = 2. Since 2 > 0 (positive), the parabola opens upwards.",
-       "hi": "स्टेप 2: p(x) = 2x² − 5x + 3 के लिए गुणांक a = 2 है। चूँकि 2 > 0 (धनात्मक) है, अतः परवलय ऊपर की ओर खुलता है।"
+       "hi": "स्टेप 2: p(x) = 2x² − 5x + 3 के लिए गुणांक a = 2 है। चूँकि 2 > 0 (धनात्मक) है, इसलिए परवलय ऊपर की ओर खुलता है।"
       },
       {
        "en": "Step 3: For q(x) = 7 − 4x − 3x², rearrange to −3x² − 4x + 7. The coefficient of x² is a = −3. Since −3 < 0 (negative), the parabola opens downwards.",
-       "hi": "स्टेप 3: q(x) = 7 − 4x − 3x² को व्यवस्थित करके −3x² − 4x + 7 लिखिए। x² का गुणांक a = −3 है। चूँकि −3 < 0 (ऋणात्मक) है, अतः परवलय नीचे की ओर खुलता है।"
+       "hi": "स्टेप 3: q(x) = 7 − 4x − 3x² को व्यवस्थित करके −3x² − 4x + 7 लिखिए। x² का गुणांक a = −3 है। चूँकि −3 < 0 (ऋणात्मक) है, इसलिए परवलय नीचे की ओर खुलता है।"
       }
      ],
      "answer": {
@@ -1063,7 +1111,7 @@
        },
        {
         "en": "Step 3: Because a = −1 is negative (< 0), the curve...",
-        "hi": "स्टेप 3: चूँकि a = −1 ऋणात्मक (< 0) है, अतः वक्र..."
+        "hi": "स्टेप 3: चूँकि a = −1 ऋणात्मक (< 0) है, इसलिए वक्र..."
        }
       ],
       "item": {
@@ -1088,8 +1136,8 @@
          "hi": "ऊँचाई 5 पर एक सीधी क्षैतिज रेखा"
         },
         {
-         "en": "Opens to the right",
-         "hi": "दाहिनी ओर खुलता है"
+         "en": "Opens to the right, because the variable x appears only to the first power",
+         "hi": "दाईं ओर खुलता है, क्योंकि चर x सिर्फ़ पहली घात में आता है"
         }
        ],
        "answer": 1,
@@ -1099,12 +1147,12 @@
          "hi": "धनात्मक अचर 5 को मुख्य गुणांक a समझ लिया।"
         },
         {
-         "en": "The coefficient of x² is a = −1 < 0, so the parabola opens downwards.",
-         "hi": "x² का गुणांक a = −1 < 0 है, अतः परवलय नीचे की ओर खुलता है।"
+         "en": "Correct. The coefficient of x² is a = −1 < 0, so the parabola opens downwards.",
+         "hi": "सही। x² का गुणांक a = −1 < 0 है, इसलिए परवलय नीचे की ओर खुलता है।"
         },
         {
          "en": "Degree is 2, so it is a curve, not a line.",
-         "hi": "घात 2 है, अतः यह एक वक्र है, रेखा नहीं।"
+         "hi": "घात 2 है, इसलिए यह एक वक्र है, रेखा नहीं।"
         },
         {
          "en": "Quadratic in x opens vertically, not horizontally.",
@@ -1157,8 +1205,8 @@
         "hi": "a < 0 नीचे की ओर खुलता है।"
        },
        {
-        "en": "Any parabola opening upwards strictly requires a > 0.",
-        "hi": "ऊपर की ओर खुलने वाले किसी भी परवलय के लिए अनिवार्य रूप से a > 0 होता है।"
+        "en": "Correct. Any parabola opening upwards strictly requires a > 0.",
+        "hi": "सही। ऊपर की ओर खुलने वाले किसी भी परवलय के लिए अनिवार्य रूप से a > 0 होता है।"
        },
        {
         "en": "a = 0 is linear, not a parabola.",
@@ -1179,11 +1227,11 @@
      },
      "right": {
       "en": "The constant term c only gives the y-intercept (where x = 0). ONLY the sign of the coefficient of x² determines whether it opens up or down.",
-      "hi": "अचर पद c केवल y-अंतःखंड देता है (जहाँ x = 0)। केवल और केवल x² के गुणांक का चिह्न तय करता है कि यह ऊपर खुलेगा या नीचे।"
+      "hi": "अचर पद c सिर्फ़ y-अंतःखंड देता है (जहाँ x = 0)। सिर्फ़ और सिर्फ़ x² के गुणांक का चिह्न तय करता है कि यह ऊपर खुलेगा या नीचे।"
      },
      "why": {
       "en": "In y = −2x² + 10, the constant 10 is positive, but the parabola opens downwards because a = −2 < 0.",
-      "hi": "y = −2x² + 10 में अचर पद 10 धनात्मक है, परंतु परवलय नीचे की ओर खुलता है क्योंकि a = −2 < 0 है।"
+      "hi": "y = −2x² + 10 में अचर पद 10 धनात्मक है, लेकिन परवलय नीचे की ओर खुलता है क्योंकि a = −2 < 0 है।"
      }
     },
     {
@@ -1199,7 +1247,7 @@
      "points": [
       {
        "en": "The graph of every quadratic polynomial y = ax² + bx + c (a ≠ 0) is a parabola.",
-       "hi": "प्रत्येक द्विघात बहुपद y = ax² + bx + c (a ≠ 0) का आलेख एक परवलय होता है।"
+       "hi": "हर एक द्विघात बहुपद y = ax² + bx + c (a ≠ 0) का आलेख एक परवलय होता है।"
       },
       {
        "en": "If a > 0, the parabola opens upwards; its vertex is the lowest point.",
@@ -1253,8 +1301,8 @@
         "hi": "अतिपरवलय अलग बीजीय संबंधों से बनता है।"
        },
        {
-        "en": "The graph of y = ax² + bx + c is uniquely called a parabola.",
-        "hi": "y = ax² + bx + c के आलेख को परवलय (parabola) कहा जाता है।"
+        "en": "Correct. The graph of y = ax² + bx + c is uniquely called a parabola.",
+        "hi": "सही। y = ax² + bx + c के आलेख को परवलय (parabola) कहा जाता है।"
        },
        {
         "en": "A circle has equation x² + y² = r².",
@@ -1272,7 +1320,7 @@
       "bloom": "understand",
       "q": {
        "en": "For which of the following quadratic polynomials does the graph open downwards?",
-       "hi": "निम्नलिखित में से किस द्विघात बहुपद का आलेख नीचे की ओर खुलता है?"
+       "hi": "इनमें से किस द्विघात बहुपद का आलेख नीचे की ओर खुलता है?"
       },
       "options": [
        {
@@ -1296,19 +1344,19 @@
       "why": [
        {
         "en": "a = 3 > 0, so it opens upwards.",
-        "hi": "a = 3 > 0, अतः यह ऊपर खुलता है।"
+        "hi": "a = 3 > 0, इसलिए यह ऊपर खुलता है।"
        },
        {
-        "en": "Coefficient of x² is −1 < 0, which makes it open downwards.",
-        "hi": "x² का गुणांक −1 < 0 है, जिससे यह नीचे की ओर खुलता है।"
+        "en": "Correct. Coefficient of x² is −1 < 0, which makes it open downwards.",
+        "hi": "सही। x² का गुणांक −1 < 0 है, जिससे यह नीचे की ओर खुलता है।"
        },
        {
         "en": "a = 1 > 0, so it opens upwards.",
-        "hi": "a = 1 > 0, अतः यह ऊपर खुलता है।"
+        "hi": "a = 1 > 0, इसलिए यह ऊपर खुलता है।"
        },
        {
         "en": "a = 1/2 > 0, so it opens upwards.",
-        "hi": "a = 1/2 > 0, अतः यह ऊपर खुलता है।"
+        "hi": "a = 1/2 > 0, इसलिए यह ऊपर खुलता है।"
        }
       ]
      },
@@ -1316,32 +1364,32 @@
       "id": "t02-q3",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 3,
       "why": [
        {
-        "en": "Here a = −3 < 0, so the parabola opens downwards and its vertex is indeed the maximum.",
-        "hi": "यहाँ a = −3 < 0 है, अतः परवलय नीचे की ओर खुलता है और इसका शीर्ष अधिकतम बिंदु है।"
+        "en": "R is true, but A is false: the vertex is the highest point, so it is a maximum, not a minimum.",
+        "hi": "R सही है, पर A गलत है: शीर्ष उच्चतम बिंदु है, इसलिए वह अधिकतम है, न्यूनतम नहीं।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "A is false, so \"both are true\" cannot be the answer, even though R is true.",
+        "hi": "A गलत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता, चाहे R सही हो।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true, so calling R false is wrong; the error is in A.",
+        "hi": "R सही है, इसलिए R को गलत कहना ग़लत है; ग़लती A में है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "R is true, and A is false: since a = −3 < 0 the parabola opens downwards and the vertex is a maximum.",
+        "hi": "R सही है और A गलत है: a = −3 < 0 होने से परवलय नीचे खुलता है और शीर्ष अधिकतम है।"
        }
       ],
       "assertion": {
-       "en": "The graph of y = −3x² + 6x − 2 has a maximum point at its vertex.",
-       "hi": "y = −3x² + 6x − 2 के आलेख के शीर्ष पर एक अधिकतम बिंदु होता है।"
+       "en": "The graph of y = −3x² + 6x − 2 has a minimum point at its vertex.",
+       "hi": "y = −3x² + 6x − 2 का ग्राफ अपने शीर्ष पर न्यूनतम बिंदु रखता है।"
       },
       "reason": {
        "en": "When the coefficient of x² is negative, the parabola opens downwards, so the vertex is the highest point.",
-       "hi": "जब x² का गुणांक ऋणात्मक होता है, तो परवलय नीचे की ओर खुलता है, अतः शीर्ष उच्चतम बिंदु होता है।"
+       "hi": "जब x² का गुणांक ऋणात्मक हो, तो परवलय नीचे की ओर खुलता है, इसलिए शीर्ष उच्चतम बिंदु होता है।"
       }
      },
      {
@@ -1377,8 +1425,8 @@
         "hi": "−b/(2a) का ऋण चिह्न भूल गए।"
        },
        {
-        "en": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3.",
-        "hi": "x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3।"
+        "en": "Correct. x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3.",
+        "hi": "सही। x = −b/(2a) = −(−6)/(2 × 1) = 6/2 = 3।"
        },
        {
         "en": "Forgot to divide by 2a.",
@@ -1420,11 +1468,11 @@
       "why": [
        {
         "en": "The curve points downwards away from the x-axis, so it never reaches it.",
-        "hi": "वक्र x-अक्ष से दूर नीचे की ओर जाता है, अतः यह अक्ष तक कभी नहीं पहुँचता।"
+        "hi": "वक्र x-अक्ष से दूर नीचे की ओर जाता है, इसलिए यह अक्ष तक कभी नहीं पहुँचता।"
        },
        {
-        "en": "Since the peak (vertex) is already below the x-axis and arms extend downwards, it cannot cross the x-axis.",
-        "hi": "चूँकि शीर्ष पहले से ही x-अक्ष के नीचे है और भुजाएँ नीचे की ओर फैलती हैं, यह x-अक्ष को नहीं काट सकता।"
+        "en": "Correct. Since the peak (vertex) is already below the x-axis and arms extend downwards, it cannot cross the x-axis.",
+        "hi": "सही। चूँकि शीर्ष पहले से ही x-अक्ष के नीचे है और भुजाएँ नीचे की ओर फैलती हैं, यह x-अक्ष को नहीं काट सकता।"
        },
        {
         "en": "It never touches the x-axis.",
@@ -1440,32 +1488,32 @@
       "id": "t02-q6",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 2,
       "why": [
        {
-        "en": "Since x² cannot be negative, the lowest value is at x = 0 where y = 3.",
-        "hi": "चूँकि x² ऋणात्मक नहीं हो सकता, न्यूनतम मान x = 0 पर है जहाँ y = 3 है।"
+        "en": "Both cannot be true: R is false, since x² ≥ 0 for every real x, not x² ≤ 0.",
+        "hi": "दोनों सही नहीं हो सकते: R गलत है, क्योंकि हर वास्तविक x के लिए x² ≥ 0 है, x² ≤ 0 नहीं।"
        },
        {
-        "en": "R directly explains why y ≥ 3.",
-        "hi": "R सीधे व्याख्या करता है कि y ≥ 3 क्यों है।"
+        "en": "R is false, so \"both are true\" cannot be the answer.",
+        "hi": "R गलत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता।"
        },
        {
-        "en": "Both statements are correct.",
-        "hi": "दोनों कथन सही हैं।"
+        "en": "A is true, but R is false: x² ≥ 0 for all real x, so 2x² + 3 ≥ 3 and no point of the parabola has y < 3.",
+        "hi": "A सही है, पर R गलत है: सभी वास्तविक x के लिए x² ≥ 0 है, इसलिए 2x² + 3 ≥ 3 और परवलय का कोई बिंदु y < 3 नहीं है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true, so calling A false is wrong.",
+        "hi": "A सही है, इसलिए A को गलत कहना ग़लत है।"
        }
       ],
       "assertion": {
        "en": "The parabola y = 2x² + 3 does not have any point with y < 3.",
-       "hi": "परवलय y = 2x² + 3 का कोई भी बिंदु y < 3 नहीं रखता।"
+       "hi": "परवलय y = 2x² + 3 का कोई भी बिंदु y < 3 नहीं है।"
       },
       "reason": {
-       "en": "For all real x, x² ≥ 0, so 2x² + 3 ≥ 3, making (0, 3) the minimum vertex.",
-       "hi": "सभी वास्तविक x के लिए x² ≥ 0 होता है, अतः 2x² + 3 ≥ 3 है, जिससे (0, 3) न्यूनतम शीर्ष बनता है।"
+       "en": "For all real x, x² ≤ 0, so 2x² + 3 ≤ 3.",
+       "hi": "सभी वास्तविक x के लिए x² ≤ 0 है, इसलिए 2x² + 3 ≤ 3।"
       }
      },
      {
@@ -1501,8 +1549,8 @@
         "hi": "x और y निर्देशांक परस्पर बदल दिए।"
        },
        {
-        "en": "On the y-axis, x = 0. Substituting x = 0 gives y = 0 − 4 = −4. The point is (0, −4).",
-        "hi": "y-अक्ष पर x = 0 होता है। x = 0 रखने पर y = 0 − 4 = −4 मिलता है। बिंदु (0, −4) है।"
+        "en": "Correct. On the y-axis, x = 0. Substituting x = 0 gives y = 0 − 4 = −4. The point is (0, −4).",
+        "hi": "सही। y-अक्ष पर x = 0 होता है। x = 0 रखने पर y = 0 − 4 = −4 मिलता है। बिंदु (0, −4) है।"
        },
        {
         "en": "(2, 0) is an x-intercept, not a y-intercept.",
@@ -1520,7 +1568,7 @@
       "bloom": "evaluate",
       "q": {
        "en": "An arch bridge is modelled by y = −1/10 (x − 20)² + 40, where heights and distances are in metres. Which statement about the arch is correct?",
-       "hi": "एक मेहराबदार पुल को y = −1/10 (x − 20)² + 40 द्वारा दर्शाया गया है, जहाँ ऊँचाइयाँ और दूरियाँ मीटर में हैं। मेहराब के बारे में कौन सा कथन सही है?"
+       "hi": "एक मेहराबदार पुल को y = −1/10 (x − 20)² + 40 से दर्शाया गया है, जहाँ ऊँचाइयाँ और दूरियाँ मीटर में हैं। मेहराब के बारे में कौन सा कथन सही है?"
       },
       "options": [
        {
@@ -1532,8 +1580,8 @@
         "hi": "यह नीचे की ओर खुलता है और x = 20 m पर 40 m की अधिकतम ऊँचाई पर पहुँचता है"
        },
        {
-        "en": "It is a straight line sloping downwards",
-        "hi": "यह नीचे की ओर ढलान वाली एक सीधी रेखा है"
+        "en": "It is a straight line sloping downwards, because the minus sign before the squared term makes the graph linear",
+        "hi": "यह नीचे की ओर ढलने वाली आसान रेखा है, क्योंकि वर्ग पद से पहले ऋण चिन्ह ग्राफ को आसान बना देता है"
        },
        {
         "en": "Its peak is at x = 40 m and height 20 m",
@@ -1544,11 +1592,11 @@
       "why": [
        {
         "en": "The leading coefficient −1/10 is negative, so it opens downwards, not upwards.",
-        "hi": "मुख्य गुणांक −1/10 ऋणात्मक है, अतः यह नीचे खुलता है, ऊपर नहीं।"
+        "hi": "मुख्य गुणांक −1/10 ऋणात्मक है, इसलिए यह नीचे खुलता है, ऊपर नहीं।"
        },
        {
-        "en": "Since a = −1/10 < 0, the parabola opens downwards and the vertex (20, 40) is the highest point.",
-        "hi": "चूँकि a = −1/10 < 0 है, परवलय नीचे खुलता है और शीर्ष (20, 40) उच्चतम बिंदु है।"
+        "en": "Correct. Since a = −1/10 < 0, the parabola opens downwards and the vertex (20, 40) is the highest point.",
+        "hi": "सही। चूँकि a = −1/10 < 0 है, परवलय नीचे खुलता है और शीर्ष (20, 40) उच्चतम बिंदु है।"
        },
        {
         "en": "Degree is 2, which is parabolic.",
@@ -1665,8 +1713,8 @@
         "hi": "4 x-निर्देशांक है, y = p(x) का मान नहीं।"
        },
        {
-        "en": "At (4, 0), the y-value is 0, so p(4) = 0. Hence 4 is a zero.",
-        "hi": "(4, 0) पर y का मान 0 है, अतः p(4) = 0। इसलिए 4 एक शून्यक है।"
+        "en": "Correct. At (4, 0), the y-value is 0, so p(4) = 0. Hence 4 is a zero.",
+        "hi": "सही। (4, 0) पर y का मान 0 है, इसलिए p(4) = 0। इसलिए 4 एक शून्यक है।"
        },
        {
         "en": "y is 0, not 1.",
@@ -1683,7 +1731,7 @@
      "type": "hook",
      "scene": {
       "en": "Imagine lowering a curved wire arch toward a horizontal steel rod: the arch can slice across the rod in two spots, just graze it at a single point, or stay hovering above with zero contact.",
-      "hi": "कल्पना कीजिए कि एक मुड़े हुए तार के मेहराब को एक क्षैतिज स्टील की छड़ की ओर नीचे लाया जाता है: मेहराब छड़ को दो स्थानों पर काट सकता है, केवल एक बिंदु पर छू सकता है, या बिना किसी संपर्क के ऊपर तैरता रह सकता है।"
+      "hi": "कल्पना कीजिए कि एक मुड़े हुए तार के मेहराब को एक क्षैतिज स्टील की छड़ की ओर नीचे लाया जाता है: मेहराब छड़ को दो स्थानों पर काट सकता है, सिर्फ़ एक बिंदु पर छू सकता है, या बिना किसी संपर्क के ऊपर तैरता रह सकता है।"
      },
      "question": {
       "en": "How do these three physical contact cases determine the exact number of zeroes a quadratic polynomial can have?",
@@ -1698,7 +1746,7 @@
      },
      "plain": {
       "en": "A zero of a polynomial p(x) is a number k where p(k) = 0. When we graph y = p(x), the condition p(k) = 0 means y = 0. Therefore, the zeroes of p(x) are precisely the x-coordinates of the points where the graph intersects or touches the x-axis! Because a parabola bends only once, it can meet the horizontal x-axis in only three possible ways: cutting at two distinct points, touching at one coincident point, or missing the axis entirely.",
-      "hi": "किसी बहुपद p(x) का शून्यक वह संख्या k होती है जहाँ p(k) = 0 हो। जब हम y = p(x) का आलेख बनाते हैं, तो शर्त p(k) = 0 का अर्थ y = 0 होता है। इसलिए, p(x) के शून्यक वास्तव में उन बिंदुओं के x-निर्देशांक होते हैं जहाँ आलेख x-अक्ष को काटता या स्पर्श करता है! चूँकि परवलय केवल एक बार मुड़ता है, यह क्षैतिज x-अक्ष से केवल तीन ही तरीक़ों से मिल सकता है: दो अलग बिंदुओं पर काटना, एक बिंदु पर स्पर्श करना, या अक्ष से बिल्कुल न मिलना।"
+      "hi": "किसी बहुपद p(x) का शून्यक वह संख्या k होती है जहाँ p(k) = 0 हो। जब हम y = p(x) का आलेख बनाते हैं, तो शर्त p(k) = 0 का अर्थ y = 0 होता है। इसलिए, p(x) के शून्यक वास्तव में उन बिंदुओं के x-निर्देशांक होते हैं जहाँ आलेख x-अक्ष को काटता या स्पर्श करता है! चूँकि परवलय सिर्फ़ एक बार मुड़ता है, यह क्षैतिज x-अक्ष से सिर्फ़ तीन ही तरीक़ों से मिल सकता है: दो अलग बिंदुओं पर काटना, एक बिंदु पर स्पर्श करना, या अक्ष से बिल्कुल न मिलना।"
      },
      "body": [
       {
@@ -1711,7 +1759,7 @@
       },
       {
        "en": "Case (iii) No Real Zeroes: The parabola lies entirely above or entirely below the x-axis. It does not cut or touch the x-axis at any point. Hence, it has no real zeroes.",
-       "hi": "स्थिति (iii) कोई वास्तविक शून्यक नहीं: परवलय पूरी तरह से x-अक्ष के ऊपर या पूरी तरह नीचे स्थित होता है। यह x-अक्ष को किसी भी बिंदु पर नहीं काटता या स्पर्श करता। अतः इसका कोई वास्तविक शून्यक नहीं होता।"
+       "hi": "स्थिति (iii) कोई वास्तविक शून्यक नहीं: परवलय पूरी तरह से x-अक्ष के ऊपर या पूरी तरह नीचे स्थित होता है। यह x-अक्ष को किसी भी बिंदु पर नहीं काटता या स्पर्श करता। इसलिए इसका कोई वास्तविक शून्यक नहीं होता।"
       }
      ],
      "board": {
@@ -1725,35 +1773,39 @@
       "en": "Three Intersection Cases of a Quadratic Parabola with the X-Axis",
       "hi": "x-अक्ष के साथ द्विघात परवलय की तीन प्रतिच्छेद स्थितियाँ"
      },
-     "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t03d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t03d1-curve { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t03d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"8\" y=\"10\" width=\"108\" height=\"150\" class=\"m2t03d1-box\"/>\n<text data-t=\"d1_case1_title\" x=\"62\" y=\"28\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"15\" y1=\"95\" x2=\"108\" y2=\"95\" class=\"m2t03d1-axis\"/>\n<path d=\"M 22 55 Q 62 135 100 55\" class=\"m2t03d1-curve\"/>\n<circle cx=\"36\" cy=\"95\" r=\"4\" fill=\"#B42318\"/>\n<circle cx=\"86\" cy=\"95\" r=\"4\" fill=\"#B42318\"/>\n<text data-t=\"d1_case1_sub\" x=\"62\" y=\"145\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n\n<rect x=\"126\" y=\"10\" width=\"108\" height=\"150\" class=\"m2t03d1-box\"/>\n<text data-t=\"d1_case2_title\" x=\"180\" y=\"28\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"133\" y1=\"95\" x2=\"226\" y2=\"95\" class=\"m2t03d1-axis\"/>\n<path d=\"M 140 55 Q 180 95 220 55\" class=\"m2t03d1-curve\"/>\n<circle cx=\"180\" cy=\"95\" r=\"4.5\" fill=\"#E8702A\"/>\n<text data-t=\"d1_case2_sub\" x=\"180\" y=\"145\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n\n<rect x=\"244\" y=\"10\" width=\"108\" height=\"150\" class=\"m2t03d1-box\"/>\n<text data-t=\"d1_case3_title\" x=\"298\" y=\"28\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"251\" y1=\"95\" x2=\"344\" y2=\"95\" class=\"m2t03d1-axis\"/>\n<path d=\"M 258 45 Q 298 75 338 45\" class=\"m2t03d1-curve\"/>\n<text data-t=\"d1_case3_sub\" x=\"298\" y=\"145\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#64748B\"/>\n\n<rect x=\"8\" y=\"168\" width=\"344\" height=\"34\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_bottom\" x=\"180\" y=\"189\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t03d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t03d1-curve { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t03d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"8\" y=\"10\" width=\"344\" height=\"80\" class=\"m2t03d1-box\"/>\n<line x1=\"26\" y1=\"50\" x2=\"94\" y2=\"50\" class=\"m2t03d1-axis\"/>\n<path d=\"M 32 28 Q 60 103 88 28\" class=\"m2t03d1-curve\"/>\n<circle cx=\"42\" cy=\"50\" r=\"4\" fill=\"#B42318\"/>\n<circle cx=\"78\" cy=\"50\" r=\"4\" fill=\"#B42318\"/>\n<text data-t=\"d1_case1_title\" x=\"112\" y=\"42\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_case1_sub\" x=\"112\" y=\"64\" font-size=\"13\" font-weight=\"600\" fill=\"#B42318\"/>\n<rect x=\"8\" y=\"98\" width=\"344\" height=\"80\" class=\"m2t03d1-box\"/>\n<line x1=\"26\" y1=\"138\" x2=\"94\" y2=\"138\" class=\"m2t03d1-axis\"/>\n<path d=\"M 32 116 Q 60 158 88 116\" class=\"m2t03d1-curve\"/>\n<circle cx=\"60\" cy=\"138\" r=\"4.5\" fill=\"#E8702A\"/>\n<text data-t=\"d1_case2_title\" x=\"112\" y=\"130\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_case2_sub\" x=\"112\" y=\"152\" font-size=\"13\" font-weight=\"600\" fill=\"#E8702A\"/>\n<rect x=\"8\" y=\"186\" width=\"344\" height=\"80\" class=\"m2t03d1-box\"/>\n<line x1=\"26\" y1=\"226\" x2=\"94\" y2=\"226\" class=\"m2t03d1-axis\"/>\n<path d=\"M 32 200 Q 60 226 88 200\" class=\"m2t03d1-curve\"/>\n<text data-t=\"d1_case3_title\" x=\"112\" y=\"218\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_case3_sub\" x=\"112\" y=\"240\" font-size=\"13\" font-weight=\"600\" fill=\"#64748B\"/>\n<rect x=\"8\" y=\"274\" width=\"344\" height=\"56\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_bottom\" x=\"180\" y=\"295\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n<text data-t=\"d1_bottom2\" x=\"180\" y=\"314\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_case1_title": {
-       "en": "Case 1: Two X-intercepts",
-       "hi": "स्थिति 1: दो x-अंतःखंड"
+       "en": "Two x-intercepts",
+       "hi": "दो x-अंतःखंड"
       },
       "d1_case1_sub": {
        "en": "2 distinct zeroes",
        "hi": "2 भिन्न शून्यक"
       },
       "d1_case2_title": {
-       "en": "Case 2: One X-intercept",
-       "hi": "स्थिति 2: एक x-अंतःखंड"
+       "en": "One x-intercept",
+       "hi": "एक x-अंतःखंड"
       },
       "d1_case2_sub": {
-       "en": "Coincident zeroes (1 zero)",
-       "hi": "संपाती शून्यक (1 शून्यक)"
+       "en": "Coincident zeroes",
+       "hi": "शून्यक एक ही"
       },
       "d1_case3_title": {
-       "en": "Case 3: No X-intercept",
-       "hi": "स्थिति 3: कोई x-अंतःखंड नहीं"
+       "en": "No x-intercept",
+       "hi": "कोई x-अंतःखंड नहीं"
       },
       "d1_case3_sub": {
-       "en": "No real zero of a polynomial",
-       "hi": "बहुपद का कोई वास्तविक शून्यक नहीं"
+       "en": "No real zero",
+       "hi": "कोई वास्तविक शून्यक नहीं"
       },
       "d1_bottom": {
-       "en": "A quadratic polynomial has at most two zeroes",
-       "hi": "किसी द्विघात बहुपद के अधिकतम दो शून्यक होते हैं"
+       "en": "Zero of a polynomial: p(x) = 0;",
+       "hi": "बहुपद का शून्यक: p(x) = 0;"
+      },
+      "d1_bottom2": {
+       "en": "a quadratic has at most 2",
+       "hi": "द्विघात के अधिकतम 2"
       }
      },
      "caption": {
@@ -1767,7 +1819,7 @@
      "notice": [
       {
        "en": "Notice that because degree is 2, the number of zeroes can never exceed 2.",
-       "hi": "ध्यान दें कि घात 2 होने के कारण शून्यकों की संख्या कभी भी 2 से अधिक नहीं हो सकती।"
+       "hi": "ध्यान दें कि घात 2 होने के कारण शून्यकों की संख्या कभी भी 2 से ज़्यादा नहीं हो सकती।"
       }
      ]
     },
@@ -1798,7 +1850,7 @@
      "type": "worked",
      "problem": {
       "en": "Find the number of real zeroes of each polynomial by analyzing its algebra: (i) p(x) = x² − 4, (ii) q(x) = x² − 6x + 9, (iii) r(x) = x² + 4.",
-      "hi": "बीजगणितीय विश्लेषण करके प्रत्येक बहुपद के वास्तविक शून्यकों की संख्या ज्ञात कीजिए: (i) p(x) = x² − 4, (ii) q(x) = x² − 6x + 9, (iii) r(x) = x² + 4।"
+      "hi": "बीजगणितीय विश्लेषण करके हर एक बहुपद के वास्तविक शून्यकों की संख्या ज्ञात कीजिए: (i) p(x) = x² − 4, (ii) q(x) = x² − 6x + 9, (iii) r(x) = x² + 4।"
      },
      "steps": [
       {
@@ -1830,7 +1882,7 @@
        },
        {
         "en": "Step 2: Dividing by −1 gives (x − 5)² = 0, so x = 5.",
-        "hi": "स्टेप 2: −1 से भाग देने पर (x − 5)² = 0, अतः x = 5।"
+        "hi": "स्टेप 2: −1 से भाग देने पर (x − 5)² = 0, इसलिए x = 5।"
        },
        {
         "en": "Step 3: The parabola touches the x-axis at the single point (5, 0)...",
@@ -1867,11 +1919,11 @@
        "why": [
         {
          "en": "It touches at x = 5, so it has a zero.",
-         "hi": "यह x = 5 पर स्पर्श करता है, अतः इसका एक शून्यक है।"
+         "hi": "यह x = 5 पर स्पर्श करता है, इसलिए इसका एक शून्यक है।"
         },
         {
-         "en": "Since (x − 5)² = 0 gives only x = 5, the curve touches the x-axis at exactly 1 point.",
-         "hi": "चूँकि (x − 5)² = 0 से केवल x = 5 प्राप्त होता है, वक्र x-अक्ष को ठीक 1 बिंदु पर छूता है।"
+         "en": "Correct. Since (x − 5)² = 0 gives only x = 5, the curve touches the x-axis at exactly 1 point.",
+         "hi": "सही। चूँकि (x − 5)² = 0 से सिर्फ़ x = 5 प्राप्त होता है, वक्र x-अक्ष को ठीक 1 बिंदु पर छूता है।"
         },
         {
          "en": "The two roots coincide into a single point.",
@@ -1925,11 +1977,11 @@
       "why": [
        {
         "en": "The vertex touches the x-axis, so there is contact.",
-        "hi": "शीर्ष x-अक्ष को छूता है, अतः संपर्क बिंदु है।"
+        "hi": "शीर्ष x-अक्ष को छूता है, इसलिए संपर्क बिंदु है।"
        },
        {
-        "en": "When the vertex lies on the x-axis, the parabola touches the axis at only that one turning point.",
-        "hi": "जब शीर्ष x-अक्ष पर स्थित होता है, तो परवलय अक्ष को केवल उसी एक मोड़ बिंदु पर स्पर्श करता है।"
+        "en": "Correct. When the vertex lies on the x-axis, the parabola touches the axis at only that one turning point.",
+        "hi": "सही। जब शीर्ष x-अक्ष पर स्थित होता है, तो परवलय अक्ष को सिर्फ़ उसी एक मोड़ बिंदु पर स्पर्श करता है।"
        },
        {
         "en": "It does not cross through to create two points.",
@@ -1946,11 +1998,11 @@
      "type": "misconception",
      "wrong": {
       "en": "Counting the point where the curve cuts the y-axis as a zero of the polynomial.",
-      "hi": "वक्र द्वारा y-अक्ष को काटे जाने वाले बिंदु को बहुपद का शून्यक मान लेना।"
+      "hi": "वक्र से y-अक्ष को काटे जाने वाले बिंदु को बहुपद का शून्यक मान लेना।"
      },
      "right": {
       "en": "Zeroes of p(x) are STRICTLY the x-coordinates where the curve meets the x-axis (where y = 0). The y-intercept is where x = 0, which gives p(0), not a zero!",
-      "hi": "p(x) के शून्यक केवल और केवल वे x-निर्देशांक होते हैं जहाँ वक्र x-अक्ष से मिलता है (जहाँ y = 0 हो)। y-अंतःखंड वह बिंदु है जहाँ x = 0 होता है, जो p(0) देता है, शून्यक नहीं!"
+      "hi": "p(x) के शून्यक सिर्फ़ और सिर्फ़ वे x-निर्देशांक होते हैं जहाँ वक्र x-अक्ष से मिलता है (जहाँ y = 0 हो)। y-अंतःखंड वह बिंदु है जहाँ x = 0 होता है, जो p(0) देता है, शून्यक नहीं!"
      },
      "why": {
       "en": "If a curve cuts the y-axis at (0, 3), 3 is the value p(0), not a zero. A zero requires p(x) = 0.",
@@ -1982,7 +2034,7 @@
       },
       {
        "en": "Points where the graph crosses the y-axis are NOT zeroes of p(x).",
-       "hi": "आलेख द्वारा y-अक्ष को काटे जाने वाले बिंदु p(x) के शून्यक नहीं होते।"
+       "hi": "आलेख से y-अक्ष को काटे जाने वाले बिंदु p(x) के शून्यक नहीं होते।"
       }
      ]
     }
@@ -2024,8 +2076,8 @@
         "hi": "द्विघात के अधिकतम 2 शून्यक हो सकते हैं।"
        },
        {
-        "en": "A polynomial of degree n has at most n zeroes. For quadratic, n = 2.",
-        "hi": "n घात के बहुपद के अधिकतम n शून्यक होते हैं। द्विघात के लिए n = 2 है।"
+        "en": "Correct. A polynomial of degree n has at most n zeroes. For quadratic, n = 2.",
+        "hi": "सही। n घात के बहुपद के अधिकतम n शून्यक होते हैं। द्विघात के लिए n = 2 है।"
        },
        {
         "en": "Degree 2 cannot have 3 zeroes.",
@@ -2033,7 +2085,7 @@
        },
        {
         "en": "Only the zero polynomial has infinitely many zeroes.",
-        "hi": "केवल शून्य बहुपद के अनंत शून्यक होते हैं।"
+        "hi": "सिर्फ़ शून्य बहुपद के अनंत शून्यक होते हैं।"
        }
       ]
      },
@@ -2067,11 +2119,11 @@
       "why": [
        {
         "en": "It touches at one point, so there is 1 zero.",
-        "hi": "यह एक बिंदु पर स्पर्श करता है, अतः 1 शून्यक है।"
+        "hi": "यह एक बिंदु पर स्पर्श करता है, इसलिए 1 शून्यक है।"
        },
        {
-        "en": "Touching at exactly one point means the two zeroes coincide, giving 1 zero.",
-        "hi": "ठीक एक बिंदु पर स्पर्श करने का अर्थ है कि दोनों शून्यक संपाती हैं, जिससे 1 शून्यक मिलता है।"
+        "en": "Correct. Touching at exactly one point means the two zeroes coincide, giving 1 zero.",
+        "hi": "सही। ठीक एक बिंदु पर स्पर्श करने का अर्थ है कि दोनों शून्यक संपाती हैं, जिससे 1 शून्यक मिलता है।"
        },
        {
         "en": "The zeroes are not distinct.",
@@ -2094,16 +2146,16 @@
         "hi": "चूँकि सभी वास्तविक x के लिए p(x) ≥ 1 है, यह कभी 0 नहीं हो सकता। R इसकी सही व्याख्या करता है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+        "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true here, so an option that calls R false cannot be right.",
+        "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true here, so an option that calls A false cannot be right.",
+        "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        }
       ],
       "assertion": {
@@ -2112,7 +2164,7 @@
       },
       "reason": {
        "en": "For any real number x, x² ≥ 0, which implies x² + 1 ≥ 1 > 0, so the graph never intersects the x-axis.",
-       "hi": "किसी भी वास्तविक संख्या x के लिए x² ≥ 0 होता है, जिसका अर्थ है x² + 1 ≥ 1 > 0, अतः आलेख x-अक्ष को कभी नहीं काटता।"
+       "hi": "किसी भी वास्तविक संख्या x के लिए x² ≥ 0 होता है, जिसका अर्थ है x² + 1 ≥ 1 > 0, इसलिए आलेख x-अक्ष को कभी नहीं काटता।"
       }
      },
      {
@@ -2121,7 +2173,7 @@
       "bloom": "apply",
       "q": {
        "en": "The graph of y = p(x) intersects the x-axis at (−3, 0) and (5, 0), and cuts the y-axis at (0, −15). What are the zeroes of p(x)?",
-       "hi": "y = p(x) का आलेख x-अक्ष को (−3, 0) और (5, 0) पर काटता है, तथा y-अक्ष को (0, −15) पर काटता है। p(x) के शून्यक क्या हैं?"
+       "hi": "y = p(x) का आलेख x-अक्ष को (−3, 0) और (5, 0) पर काटता है, और y-अक्ष को (0, −15) पर काटता है। p(x) के शून्यक क्या हैं?"
       },
       "options": [
        {
@@ -2148,8 +2200,8 @@
         "hi": "y-अंतःखंड −15 को भी शून्यक में शामिल करने की ग़लती।"
        },
        {
-        "en": "Zeroes are strictly the x-coordinates of x-axis intersections: −3 and 5.",
-        "hi": "शून्यक केवल x-अक्ष प्रतिच्छेदों के x-निर्देशांक होते हैं: −3 और 5।"
+        "en": "Correct. Zeroes are strictly the x-coordinates of x-axis intersections: −3 and 5.",
+        "hi": "सही। शून्यक सिर्फ़ x-अक्ष प्रतिच्छेदों के x-निर्देशांक होते हैं: −3 और 5।"
        },
        {
         "en": "These are y-axis coordinates, not zeroes.",
@@ -2194,8 +2246,8 @@
         "hi": "यह x-अक्ष को नहीं काट सकता क्योंकि यह y = 2 से ऊपर की ओर खुलता है।"
        },
        {
-        "en": "The lowest point is y = 2 > 0 and the curve opens upwards, so it never reaches y = 0.",
-        "hi": "न्यूनतम बिंदु y = 2 > 0 है और वक्र ऊपर खुलता है, अतः यह y = 0 तक कभी नहीं पहुँचता।"
+        "en": "Correct. The lowest point is y = 2 > 0 and the curve opens upwards, so it never reaches y = 0.",
+        "hi": "सही। न्यूनतम बिंदु y = 2 > 0 है और वक्र ऊपर खुलता है, इसलिए यह y = 0 तक कभी नहीं पहुँचता।"
        },
        {
         "en": "The vertex is at y = 2, not on the x-axis (y = 0).",
@@ -2211,32 +2263,32 @@
       "id": "t03-q6",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 3,
       "why": [
        {
-        "en": "A non-horizontal line always crosses the x-axis in exactly one point, confirming exactly one zero.",
-        "hi": "एक गैर-क्षैतिज रेखा हमेशा x-अक्ष को ठीक एक बिंदु पर काटती है, जिससे ठीक एक शून्यक की पुष्टि होती है।"
+        "en": "R is true, but A is false, so \"both true\" cannot be the answer.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए \"दोनों सही\" उत्तर नहीं हो सकता।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "R is true, but A is false, so the option that accepts both and disputes only the connection is wrong too.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए वह विकल्प भी ग़लत है जो दोनों को सही मानकर सिर्फ़ संबंध पर सवाल उठाता है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true, but A is false, so \"A true and R false\" is wrong on both halves.",
+        "hi": "R सही है, पर A ग़लत है, इसलिए \"A सही और R ग़लत\" दोनों हिस्सों में ग़लत है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is false - a straight line crosses the x-axis once, so a linear polynomial has exactly one zero - and R is true.",
+        "hi": "A ग़लत है - आसान रेखा x-अक्ष को एक ही बार मिलती है, इसलिए रैखिक बहुपद का ठीक एक शून्यक होता है - और R सही है।"
        }
       ],
       "assertion": {
-       "en": "A linear polynomial ax + b (a ≠ 0) has exactly one zero.",
-       "hi": "रैखिक बहुपद ax + b (a ≠ 0) का ठीक एक शून्यक होता है।"
+       "en": "A linear polynomial ax + b (a ≠ 0) can have two zeroes.",
+       "hi": "रैखिक बहुपद ax + b (a ≠ 0) के दो शून्यक हो सकते हैं।"
       },
       "reason": {
        "en": "The graph of y = ax + b is a straight line that intersects the x-axis at exactly one point (−b/a, 0).",
-       "hi": "y = ax + b का आलेख एक सीधी रेखा है जो x-अक्ष को ठीक एक बिंदु (−b/a, 0) पर काटती है।"
+       "hi": "y = ax + b का आलेख एक आसान रेखा है जो x-अक्ष को ठीक एक बिंदु (−b/a, 0) पर मिलती है।"
       }
      },
      {
@@ -2276,8 +2328,8 @@
         "hi": "(0, 4) y-अंतःखंड है जहाँ x = 0 है।"
        },
        {
-        "en": "(x + 2)² = 0 gives x = −2, so the touching point is (−2, 0).",
-        "hi": "(x + 2)² = 0 से x = −2 मिलता है, अतः स्पर्श बिंदु (−2, 0) है।"
+        "en": "Correct. (x + 2)² = 0 gives x = −2, so the touching point is (−2, 0).",
+        "hi": "सही। (x + 2)² = 0 से x = −2 मिलता है, इसलिए स्पर्श बिंदु (−2, 0) है।"
        },
        {
         "en": "Coordinates are swapped.",
@@ -2291,7 +2343,7 @@
       "bloom": "evaluate",
       "q": {
        "en": "Which of the following quadratic polynomials has two distinct real zeroes?",
-       "hi": "निम्नलिखित में से किस द्विघात बहुपद के दो भिन्न वास्तविक शून्यक हैं?"
+       "hi": "इनमें से किस द्विघात बहुपद के दो भिन्न वास्तविक शून्यक हैं?"
       },
       "options": [
        {
@@ -2319,11 +2371,11 @@
        },
        {
         "en": "x² − 6x + 9 = (x − 3)² has only 1 coincident zero (x = 3).",
-        "hi": "x² − 6x + 9 = (x − 3)² का केवल 1 संपाती शून्यक (x = 3) है।"
+        "hi": "x² − 6x + 9 = (x − 3)² का सिर्फ़ 1 संपाती शून्यक (x = 3) है।"
        },
        {
-        "en": "x² − 9 = (x − 3)(x + 3) = 0 gives two distinct zeroes: 3 and −3.",
-        "hi": "x² − 9 = (x − 3)(x + 3) = 0 दो भिन्न शून्यक देता है: 3 और −3।"
+        "en": "Correct. x² − 9 = (x − 3)(x + 3) = 0 gives two distinct zeroes: 3 and −3.",
+        "hi": "सही। x² − 9 = (x − 3)(x + 3) = 0 दो भिन्न शून्यक देता है: 3 और −3।"
        },
        {
         "en": "(x + 1)² + 4 ≥ 4 > 0 has no real zeroes.",
@@ -2428,12 +2480,12 @@
         "hi": "घात 2 के 3 प्रतिच्छेद नहीं हो सकते।"
        },
        {
-        "en": "A polynomial of degree 2 can intersect the x-axis at most 2 times.",
-        "hi": "घात 2 का बहुपद x-अक्ष को अधिकतम 2 बार काट सकता है।"
+        "en": "Correct. A polynomial of degree 2 can intersect the x-axis at most 2 times.",
+        "hi": "सही। घात 2 का बहुपद x-अक्ष को अधिकतम 2 बार काट सकता है।"
        },
        {
         "en": "Exceeds the degree.",
-        "hi": "घात से अधिक है।"
+        "hi": "घात से ज़्यादा है।"
        }
       ]
      }
@@ -2457,7 +2509,7 @@
      },
      "plain": {
       "en": "A cubic polynomial has degree 3 with general form ax³ + bx² + cx + d (a ≠ 0). Its graph is a smooth S-curve that changes curvature twice. Depending on its shape, a cubic graph can cross the horizontal x-axis at 3 distinct points, touch at 1 and cross at another (2 points), or cross only once. Therefore, a cubic polynomial can have at most 3 zeroes. In general, a polynomial p(x) of degree n has at most n zeroes.",
-      "hi": "त्रिघात बहुपद की घात 3 होती है और इसका मानक रूप ax³ + bx² + cx + d (a ≠ 0) होता है। इसका आलेख एक सुचारू S-वक्र होता है जो दो बार मुड़ता है। अपने आकार के आधार पर, त्रिघात आलेख क्षैतिज x-अक्ष को 3 भिन्न बिंदुओं पर काट सकता है, एक बिंदु पर स्पर्श करके दूसरे पर काट सकता है (2 बिंदु), या केवल एक बार काट सकता है। इसलिए, त्रिघात बहुपद के अधिकतम 3 शून्यक हो सकते हैं। सामान्यतः, n घात के किसी बहुपद p(x) के अधिकतम n शून्यक होते हैं।"
+      "hi": "त्रिघात बहुपद की घात 3 होती है और इसका मानक रूप ax³ + bx² + cx + d (a ≠ 0) होता है। इसका आलेख एक सुचारू S-वक्र होता है जो दो बार मुड़ता है। अपने आकार के आधार पर, त्रिघात आलेख क्षैतिज x-अक्ष को 3 भिन्न बिंदुओं पर काट सकता है, एक बिंदु पर स्पर्श करके दूसरे पर काट सकता है (2 बिंदु), या सिर्फ़ एक बार काट सकता है। इसलिए, त्रिघात बहुपद के अधिकतम 3 शून्यक हो सकते हैं। सामान्यतः, n घात के किसी बहुपद p(x) के अधिकतम n शून्यक होते हैं।"
      },
      "body": [
       {
@@ -2470,7 +2522,7 @@
       },
       {
        "en": "One zero: For y = x³, the curve flattens and cuts the x-axis only at x = 0, giving exactly 1 zero.",
-       "hi": "एक शून्यक: y = x³ के लिए वक्र चपटा होकर x-अक्ष को केवल x = 0 पर काटता है, जिससे ठीक 1 शून्यक मिलता है।"
+       "hi": "एक शून्यक: y = x³ के लिए वक्र चपटा होकर x-अक्ष को सिर्फ़ x = 0 पर काटता है, जिससे ठीक 1 शून्यक मिलता है।"
       },
       {
        "en": "General Theorem: In general, given a polynomial p(x) of degree n, the graph of y = p(x) intersects the x-axis at at most n points. Therefore, a polynomial p(x) of degree n has at most n zeroes.",
@@ -2488,27 +2540,23 @@
       "en": "Cubic Polynomial Graph and X-Axis Crossings",
       "hi": "त्रिघात बहुपद का आलेख और x-अक्ष प्रतिच्छेद"
      },
-     "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t04d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t04d1-curve { stroke: #0F766E; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t04d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"150\" class=\"m2t04d1-box\"/>\n<text data-t=\"d1_title\" x=\"180\" y=\"28\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<line x1=\"25\" y1=\"90\" x2=\"335\" y2=\"90\" class=\"m2t04d1-axis\"/>\n<line x1=\"180\" y1=\"35\" x2=\"180\" y2=\"150\" class=\"m2t04d1-axis\"/>\n<path d=\"M 60 145 C 90 145 110 40 140 40 C 160 40 170 85 180 90 C 190 95 200 140 220 140 C 250 140 270 35 300 35\" class=\"m2t04d1-curve\"/>\n<circle cx=\"106\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"180\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"254\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<text data-t=\"d1_p1\" x=\"106\" y=\"108\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_p2\" x=\"180\" y=\"108\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_p3\" x=\"254\" y=\"108\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n\n<rect x=\"15\" y=\"168\" width=\"330\" height=\"34\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_summary\" x=\"180\" y=\"189\" font-size=\"10\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 262\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t04d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t04d1-curve { stroke: #0F766E; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t04d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"150\" class=\"m2t04d1-box\"/>\n<text data-t=\"d1_title\" x=\"180\" y=\"30\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<line x1=\"25\" y1=\"90\" x2=\"335\" y2=\"90\" class=\"m2t04d1-axis\"/>\n<line x1=\"180\" y1=\"38\" x2=\"180\" y2=\"150\" class=\"m2t04d1-axis\"/>\n<path d=\"M 60 145 C 90 145 110 40 140 40 C 160 40 170 85 180 90 C 190 95 200 140 220 140 C 250 140 270 35 300 35\" class=\"m2t04d1-curve\"/>\n<circle cx=\"106\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"180\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"254\" cy=\"90\" r=\"4.5\" fill=\"#B42318\"/>\n<rect x=\"8\" y=\"170\" width=\"344\" height=\"80\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_pts\" x=\"180\" y=\"191\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_summary\" x=\"180\" y=\"211\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n<text data-t=\"d1_summary2\" x=\"180\" y=\"231\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_title": {
        "en": "Cubic polynomial (Degree 3): y = x³ − 4x",
        "hi": "त्रिघात बहुपद (घात 3): y = x³ − 4x"
       },
-      "d1_p1": {
-       "en": "Intersection point (−2, 0)",
-       "hi": "प्रतिच्छेद बिंदु (−2, 0)"
-      },
-      "d1_p2": {
-       "en": "Intersection point (0, 0)",
-       "hi": "प्रतिच्छेद बिंदु (0, 0)"
-      },
-      "d1_p3": {
-       "en": "Intersection point (2, 0)",
-       "hi": "प्रतिच्छेद बिंदु (2, 0)"
-      },
       "d1_summary": {
-       "en": "3 intersection points on x-axis ⟹ 3 zeroes for this cubic polynomial",
-       "hi": "x-अक्ष पर 3 प्रतिच्छेद बिंदु ⟹ इस त्रिघात बहुपद के 3 शून्यक"
+       "en": "3 intersection points on x-axis ⟹",
+       "hi": "x-अक्ष पर 3 प्रतिच्छेद बिंदु ⟹"
+      },
+      "d1_summary2": {
+       "en": "3 zeroes for this cubic polynomial",
+       "hi": "इस त्रिघात बहुपद के 3 शून्यक"
+      },
+      "d1_pts": {
+       "en": "x-intercepts: (−2, 0), (0, 0), (2, 0)",
+       "hi": "x-अंतःखंड: (−2, 0), (0, 0), (2, 0)"
       }
      },
      "caption": {
@@ -2564,12 +2612,12 @@
      "type": "worked",
      "problem": {
       "en": "Find the number of zeroes of the polynomial p(x) in each graph: (i) a horizontal straight line parallel to x-axis at y = 3, (ii) a curve intersecting x-axis at 4 points and y-axis at 1 point.",
-      "hi": "प्रत्येक आलेख में बहुपद p(x) के शून्यकों की संख्या ज्ञात कीजिए: (i) y = 3 पर x-अक्ष के समांतर एक क्षैतिज सीधी रेखा, (ii) x-अक्ष को 4 बिंदुओं पर और y-अक्ष को 1 बिंदु पर काटने वाला एक वक्र।"
+      "hi": "हर एक आलेख में बहुपद p(x) के शून्यकों की संख्या ज्ञात कीजिए: (i) y = 3 पर x-अक्ष के समांतर एक क्षैतिज सीधी रेखा, (ii) x-अक्ष को 4 बिंदुओं पर और y-अक्ष को 1 बिंदु पर काटने वाला एक वक्र।"
      },
      "steps": [
       {
        "en": "Step 1: Recall the geometric definition: the number of zeroes of p(x) equals the number of points where the graph intersects the horizontal x-axis.",
-       "hi": "स्टेप 1: ज्यामितीय परिभाषा याद कीजिए: p(x) के शून्यकों की संख्या आलेख द्वारा क्षैतिज x-अक्ष को काटे जाने वाले बिंदुओं की संख्या के बराबर होती है।"
+       "hi": "स्टेप 1: ज्यामितीय परिभाषा याद कीजिए: p(x) के शून्यकों की संख्या आलेख से क्षैतिज x-अक्ष को काटे जाने वाले बिंदुओं की संख्या के बराबर होती है।"
       },
       {
        "en": "Step 2: For graph (i): the horizontal line y = 3 is parallel to the x-axis and never touches it. Intersections with x-axis = 0. Number of zeroes = 0.",
@@ -2577,7 +2625,7 @@
       },
       {
        "en": "Step 3: For graph (ii): count ONLY the intersections on the x-axis (4 points). Do NOT count the intersection with the y-axis. Number of zeroes = 4.",
-       "hi": "स्टेप 3: आलेख (ii) के लिए: केवल x-अक्ष पर प्रतिच्छेदों (4 बिंदु) को गिनिए। y-अक्ष के प्रतिच्छेद को मत गिनिए। शून्यकों की संख्या = 4।"
+       "hi": "स्टेप 3: आलेख (ii) के लिए: सिर्फ़ x-अक्ष पर प्रतिच्छेदों (4 बिंदु) को गिनिए। y-अक्ष के प्रतिच्छेद को मत गिनिए। शून्यकों की संख्या = 4।"
       }
      ],
      "answer": {
@@ -2596,7 +2644,7 @@
        },
        {
         "en": "Step 2: Exclude the y-axis intersection because zeroes only occur where y = 0.",
-        "hi": "स्टेप 2: y-अक्ष के प्रतिच्छेद को छोड़ दीजिए क्योंकि शून्यक केवल वहीं होते हैं जहाँ y = 0 हो।"
+        "hi": "स्टेप 2: y-अक्ष के प्रतिच्छेद को छोड़ दीजिए क्योंकि शून्यक सिर्फ़ वहीं होते हैं जहाँ y = 0 हो।"
        },
        {
         "en": "Step 3: Total number of zeroes = ...",
@@ -2640,12 +2688,12 @@
          "hi": "संपर्क बिंदुओं की कम गिनती की।"
         },
         {
-         "en": "The graph meets the x-axis at 2 points, so p(x) has exactly 2 zeroes.",
-         "hi": "आलेख x-अक्ष से 2 बिंदुओं पर मिलता है, अतः p(x) के ठीक 2 शून्यक हैं।"
+         "en": "Correct. The graph meets the x-axis at 2 points, so p(x) has exactly 2 zeroes.",
+         "hi": "सही। आलेख x-अक्ष से 2 बिंदुओं पर मिलता है, इसलिए p(x) के ठीक 2 शून्यक हैं।"
         },
         {
          "en": "It touches the x-axis, so zeroes are present.",
-         "hi": "यह x-अक्ष को छूता है, अतः शून्यक मौजूद हैं।"
+         "hi": "यह x-अक्ष को छूता है, इसलिए शून्यक मौजूद हैं।"
         }
        ]
       }
@@ -2695,11 +2743,11 @@
        },
        {
         "en": "Cannot exceed the degree.",
-        "hi": "घात से अधिक नहीं हो सकता।"
+        "hi": "घात से ज़्यादा नहीं हो सकता।"
        },
        {
-        "en": "By the general theorem, a polynomial of degree n has at most n zeroes. Here n = 4.",
-        "hi": "सामान्य प्रमेय के अनुसार, n घात के बहुपद के अधिकतम n शून्यक होते हैं। यहाँ n = 4 है।"
+        "en": "Correct. By the general theorem, a polynomial of degree n has at most n zeroes. Here n = 4.",
+        "hi": "सही। सामान्य प्रमेय के अनुसार, n घात के बहुपद के अधिकतम n शून्यक होते हैं। यहाँ n = 4 है।"
        },
        {
         "en": "Finite degree implies a finite number of zeroes.",
@@ -2712,7 +2760,7 @@
      "type": "misconception",
      "wrong": {
       "en": "Assuming every cubic polynomial must always have exactly 3 distinct zeroes.",
-      "hi": "यह मान लेना कि प्रत्येक त्रिघात बहुपद के हमेशा ठीक 3 भिन्न शून्यक होने चाहिए।"
+      "hi": "यह मान लेना कि हर एक त्रिघात बहुपद के हमेशा ठीक 3 भिन्न शून्यक होने चाहिए।"
      },
      "right": {
       "en": "A cubic polynomial has AT MOST 3 zeroes. It can have 1 zero (e.g. y = x³), 2 zeroes (e.g. y = x³ − x²), or 3 zeroes (e.g. y = x³ − 4x).",
@@ -2748,7 +2796,7 @@
       },
       {
        "en": "To find the number of zeroes from any graph of y = p(x), count only the points where the curve meets the x-axis.",
-       "hi": "y = p(x) के किसी भी आलेख से शून्यकों की संख्या ज्ञात करने के लिए केवल उन्हीं बिंदुओं को गिनें जहाँ वक्र x-अक्ष से मिलता है।"
+       "hi": "y = p(x) के किसी भी आलेख से शून्यकों की संख्या ज्ञात करने के लिए सिर्फ़ उन्हीं बिंदुओं को गिनें जहाँ वक्र x-अक्ष से मिलता है।"
       }
      ]
     }
@@ -2787,15 +2835,15 @@
       "why": [
        {
         "en": "x = 0 is a zero, so it is not 0.",
-        "hi": "x = 0 एक शून्यक है, अतः 0 नहीं है।"
+        "hi": "x = 0 एक शून्यक है, इसलिए 0 नहीं है।"
        },
        {
         "en": "There are no two distinct zeroes.",
         "hi": "दो भिन्न शून्यक नहीं हैं।"
        },
        {
-        "en": "Setting x³ = 0 gives x = 0 as the only real zero.",
-        "hi": "x³ = 0 रखने पर x = 0 एकमात्र वास्तविक शून्यक मिलता है।"
+        "en": "Correct. Setting x³ = 0 gives x = 0 as the only real zero.",
+        "hi": "सही। x³ = 0 रखने पर x = 0 एकमात्र वास्तविक शून्यक मिलता है।"
        },
        {
         "en": "The three roots are all equal to 0, representing 1 unique zero.",
@@ -2833,15 +2881,15 @@
       "why": [
        {
         "en": "Only counting the y-axis is incorrect.",
-        "hi": "केवल y-अक्ष को गिनना ग़लत है।"
+        "hi": "सिर्फ़ y-अक्ष को गिनना ग़लत है।"
        },
        {
         "en": "Added the y-axis intersection (3 + 1 = 4), which is a common mistake.",
         "hi": "y-अक्ष के प्रतिच्छेद को जोड़ दिया (3 + 1 = 4), जो एक आम ग़लती है।"
        },
        {
-        "en": "Zeroes correspond strictly to the 3 intersection points with the x-axis.",
-        "hi": "शून्यक केवल x-अक्ष के 3 प्रतिच्छेद बिंदुओं के अनुरूप होते हैं।"
+        "en": "Correct. Zeroes correspond strictly to the 3 intersection points with the x-axis.",
+        "hi": "सही। शून्यक सिर्फ़ x-अक्ष के 3 प्रतिच्छेद बिंदुओं के अनुरूप होते हैं।"
        },
        {
         "en": "There are 3 intersections on the x-axis.",
@@ -2856,16 +2904,16 @@
       "answer": 3,
       "why": [
        {
-        "en": "A is false.",
-        "hi": "A असत्य है।"
+        "en": "A is false here, so an option that calls both statements true cannot be right.",
+        "hi": "यहाँ A ग़लत है, इसलिए 'दोनों सही' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is false.",
-        "hi": "A असत्य है।"
+        "en": "A is false here, so an option that calls both statements true cannot be right.",
+        "hi": "यहाँ A ग़लत है, इसलिए 'दोनों सही' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is false.",
-        "hi": "A असत्य है।"
+        "en": "A is false but R is true here, so an option that calls A true and R false is wrong on both counts.",
+        "hi": "यहाँ A ग़लत है और R सही, इसलिए 'A सही, R ग़लत' वाला विकल्प दोनों तरफ़ से ग़लत है।"
        },
        {
         "en": "A is false because degree 5 can have at most 5 zeroes. R is the correct theorem.",
@@ -2896,7 +2944,7 @@
        },
        {
         "en": "2 and −2 only",
-        "hi": "केवल 2 और −2"
+        "hi": "सिर्फ़ 2 और −2"
        },
        {
         "en": "0, 2, and −2",
@@ -2918,8 +2966,8 @@
         "hi": "गुणनखंड x = 0 को भूल गए।"
        },
        {
-        "en": "x³ − 4x = x(x² − 4) = x(x − 2)(x + 2) = 0 gives x = 0, 2, −2.",
-        "hi": "x³ − 4x = x(x² − 4) = x(x − 2)(x + 2) = 0 से x = 0, 2, −2 मिलता है।"
+        "en": "Correct. x³ − 4x = x(x² − 4) = x(x − 2)(x + 2) = 0 gives x = 0, 2, −2.",
+        "hi": "सही। x³ − 4x = x(x² − 4) = x(x − 2)(x + 2) = 0 से x = 0, 2, −2 मिलता है।"
        },
        {
         "en": "Miscalculated factors.",
@@ -2946,30 +2994,30 @@
        },
        {
         "en": "No, every cubic polynomial with real coefficients has at least one real zero",
-        "hi": "नहीं, वास्तविक गुणांक वाले प्रत्येक त्रिघात बहुपद का कम से कम एक वास्तविक शून्यक अवश्य होता है"
+        "hi": "नहीं, वास्तविक गुणांक वाले हर एक त्रिघात बहुपद का कम से कम एक वास्तविक शून्यक अवश्य होता है"
        },
        {
-        "en": "Yes, when d > 0",
-        "hi": "हाँ, जब d > 0 हो"
+        "en": "Yes, when d > 0, because a positive constant term pushes the curve across the horizontal axis",
+        "hi": "हाँ, जब d > 0, क्योंकि धनात्मक अचर पद वक्र को क्षैतिज अक्ष के पार धकेल देता है"
        }
       ],
       "answer": 2,
       "why": [
        {
         "en": "Cubic curves extend from −∞ to +∞ in y, so they must cross y = 0.",
-        "hi": "त्रिघात वक्र y में −∞ से +∞ तक जाते हैं, अतः उन्हें y = 0 को पार करना ही पड़ता है।"
+        "hi": "त्रिघात वक्र y में −∞ से +∞ तक जाते हैं, इसलिए उन्हें y = 0 को पार करना ही पड़ता है।"
        },
        {
         "en": "Positive coefficients still allow sign change for negative x.",
         "hi": "धनात्मक गुणांक होने पर भी ऋणात्मक x के लिए चिह्न बदलता है।"
        },
        {
-        "en": "Because x³ goes to +∞ on one end and −∞ on the other, the continuous curve must cross the x-axis at least once.",
-        "hi": "चूँकि x³ एक छोर पर +∞ और दूसरे छोर पर −∞ की ओर जाता है, निरंतर वक्र को x-अक्ष को कम से कम एक बार पार करना ही होगा।"
+        "en": "Correct. Because x³ goes to +∞ on one end and −∞ on the other, the continuous curve must cross the x-axis at least once.",
+        "hi": "सही। चूँकि x³ एक छोर पर +∞ और दूसरे छोर पर −∞ की ओर जाता है, निरंतर वक्र को x-अक्ष को कम से कम एक बार पार करना ही होगा।"
        },
        {
         "en": "d only affects y-intercept.",
-        "hi": "d केवल y-अंतःखंड को प्रभावित करता है।"
+        "hi": "d सिर्फ़ y-अंतःखंड को प्रभावित करता है।"
        }
       ]
      },
@@ -2984,16 +3032,16 @@
         "hi": "समांतर रेखाएँ प्रतिच्छेद नहीं करतीं, जिससे 0 शून्यक की पुष्टि होती है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+        "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true here, so an option that calls R false cannot be right.",
+        "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true here, so an option that calls A false cannot be right.",
+        "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        }
       ],
       "assertion": {
@@ -3002,7 +3050,7 @@
       },
       "reason": {
        "en": "The line never meets the x-axis, so there is no point where y = 0.",
-       "hi": "यह रेखा x-अक्ष से कभी नहीं मिलती, अतः ऐसा कोई बिंदु नहीं है जहाँ y = 0 हो।"
+       "hi": "यह रेखा x-अक्ष से कभी नहीं मिलती, इसलिए ऐसा कोई बिंदु नहीं है जहाँ y = 0 हो।"
       }
      },
      {
@@ -3011,7 +3059,7 @@
       "bloom": "apply",
       "q": {
        "en": "If a polynomial p(x) has zeroes at −1, 0, and 2, which of the following could be p(x)?",
-       "hi": "यदि किसी बहुपद p(x) के शून्यक −1, 0, और 2 हैं, तो निम्नलिखित में से p(x) कौन सा हो सकता है?"
+       "hi": "यदि किसी बहुपद p(x) के शून्यक −1, 0, और 2 हैं, तो इनमें से p(x) कौन सा हो सकता है?"
       },
       "options": [
        {
@@ -3042,12 +3090,12 @@
         "hi": "मूलों के चिह्न उल्टे कर दिए गए हैं।"
        },
        {
-        "en": "Zeroes −1, 0, 2 give factors (x + 1), x, (x − 2), product x(x + 1)(x − 2).",
-        "hi": "शून्यक −1, 0, 2 गुणनखंड (x + 1), x, (x − 2) देते हैं, जिनका गुणनफल x(x + 1)(x − 2) है।"
+        "en": "Correct. Zeroes −1, 0, 2 give factors (x + 1), x, (x − 2), product x(x + 1)(x − 2).",
+        "hi": "सही। शून्यक −1, 0, 2 गुणनखंड (x + 1), x, (x − 2) देते हैं, जिनका गुणनफल x(x + 1)(x − 2) है।"
        },
        {
         "en": "x³ − 2 has only one real root ∛2.",
-        "hi": "x³ − 2 का केवल एक वास्तविक मूल ∛2 है।"
+        "hi": "x³ − 2 का सिर्फ़ एक वास्तविक मूल ∛2 है।"
        }
       ]
      },
@@ -3088,8 +3136,8 @@
         "hi": "घात 4 के अधिकतम 4 शून्यक हो सकते हैं।"
        },
        {
-        "en": "Since degree n has at most n zeroes, 5 zeroes require the degree to be at least 5.",
-        "hi": "चूँकि n घात के अधिकतम n शून्यक होते हैं, 5 शून्यकों के लिए घात कम से कम 5 होनी चाहिए।"
+        "en": "Correct. Since degree n has at most n zeroes, 5 zeroes require the degree to be at least 5.",
+        "hi": "सही। चूँकि n घात के अधिकतम n शून्यक होते हैं, 5 शून्यकों के लिए घात कम से कम 5 होनी चाहिए।"
        },
        {
         "en": "Degree 5 is sufficient; 6 is not the minimum.",
@@ -3202,8 +3250,8 @@
         "hi": "−b/a का ऋण चिह्न भूल गए।"
        },
        {
-        "en": "Zero = −b/a = −(−8)/4 = 8/4 = 2.",
-        "hi": "शून्यक = −b/a = −(−8)/4 = 8/4 = 2।"
+        "en": "Correct. Zero = −b/a = −(−8)/4 = 8/4 = 2.",
+        "hi": "सही। शून्यक = −b/a = −(−8)/4 = 8/4 = 2।"
        },
        {
         "en": "Multiplied instead of dividing.",
@@ -3220,7 +3268,7 @@
      },
      "question": {
       "en": "How do the three simple numbers a, b, and c in ax² + bx + c immediately reveal both the sum and the product of the zeroes?",
-      "hi": "ax² + bx + c में तीन सरल संख्याएँ a, b, और c शून्यकों के योग और गुणनफल दोनों को तुरंत कैसे प्रकट करती हैं?"
+      "hi": "ax² + bx + c में तीन आसान संख्याएँ a, b, और c शून्यकों के योग और गुणनफल दोनों को तुरंत कैसे प्रकट करती हैं?"
      }
     },
     {
@@ -3258,7 +3306,7 @@
       "en": "Parabola Zeroes, Axis of Symmetry, and Coefficients",
       "hi": "परवलय के शून्यक, सममिति अक्ष और गुणांक"
      },
-     "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t05d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t05d1-sym { stroke: #0F766E; stroke-width: 1.5; stroke-dasharray: 4 3; }\n.m2t05d1-curve { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t05d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"150\" class=\"m2t05d1-box\"/>\n<line x1=\"25\" y1=\"100\" x2=\"335\" y2=\"100\" class=\"m2t05d1-axis\"/>\n<line x1=\"80\" y1=\"25\" x2=\"80\" y2=\"150\" class=\"m2t05d1-axis\"/>\n<line x1=\"190\" y1=\"25\" x2=\"190\" y2=\"150\" class=\"m2t05d1-sym\"/>\n<path d=\"M 100 35 Q 190 155 280 35\" class=\"m2t05d1-curve\"/>\n<circle cx=\"130\" cy=\"100\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"250\" cy=\"100\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"80\" cy=\"55\" r=\"4.5\" fill=\"#E8702A\"/>\n<text data-t=\"d1_alpha\" x=\"130\" y=\"90\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_beta\" x=\"250\" y=\"90\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_yint\" x=\"95\" y=\"55\" font-size=\"10\" font-weight=\"600\" fill=\"#E8702A\"/>\n<text data-t=\"d1_axis_txt\" x=\"190\" y=\"20\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n\n<rect x=\"15\" y=\"168\" width=\"330\" height=\"42\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_sum_rule\" x=\"25\" y=\"185\" font-size=\"10\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_prod_rule\" x=\"25\" y=\"201\" font-size=\"10\" font-weight=\"700\" fill=\"#E8702A\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 268\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t05d1-axis { stroke: #94A3B8; stroke-width: 1.5; stroke-linecap: round; }\n.m2t05d1-sym { stroke: #0F766E; stroke-width: 1.5; stroke-dasharray: 4 3; }\n.m2t05d1-curve { stroke: #0284C7; stroke-width: 2.5; fill: none; stroke-linecap: round; }\n.m2t05d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"150\" class=\"m2t05d1-box\"/>\n<text data-t=\"d1_axis_txt\" x=\"190\" y=\"28\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\"/>\n<line x1=\"25\" y1=\"105\" x2=\"335\" y2=\"105\" class=\"m2t05d1-axis\"/>\n<line x1=\"80\" y1=\"38\" x2=\"80\" y2=\"152\" class=\"m2t05d1-axis\"/>\n<line x1=\"190\" y1=\"38\" x2=\"190\" y2=\"152\" class=\"m2t05d1-sym\"/>\n<path d=\"M 100 45 Q 190 165 280 45\" class=\"m2t05d1-curve\"/>\n<circle cx=\"130\" cy=\"105\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"250\" cy=\"105\" r=\"4.5\" fill=\"#B42318\"/>\n<circle cx=\"80\" cy=\"65\" r=\"4.5\" fill=\"#E8702A\"/>\n<text data-t=\"d1_alpha\" x=\"130\" y=\"97\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<text data-t=\"d1_beta\" x=\"250\" y=\"97\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\"/>\n<rect x=\"15\" y=\"170\" width=\"330\" height=\"92\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\" rx=\"6\"/>\n<text data-t=\"d1_yint\" x=\"22\" y=\"192\" font-size=\"13\" font-weight=\"700\" fill=\"#E8702A\"/>\n<text data-t=\"d1_sum_rule\" x=\"22\" y=\"213\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_prod_rule\" x=\"22\" y=\"234\" font-size=\"13\" font-weight=\"700\" fill=\"#E8702A\"/>\n<text data-t=\"d1_prod_rule2\" x=\"22\" y=\"252\" font-size=\"13\" font-weight=\"700\" fill=\"#E8702A\"/>\n</svg>",
      "texts": {
       "d1_alpha": {
        "en": "Zero α",
@@ -3277,12 +3325,16 @@
        "hi": "सममिति अक्ष: x = −b/(2a)"
       },
       "d1_sum_rule": {
-       "en": "Sum of zeroes: α + β = −b/a = −(Coefficient of x)/(Coefficient of x²)",
-       "hi": "शून्यकों का योग: α + β = −b/a = −(x का गुणांक)/(x² का गुणांक)"
+       "en": "Sum of zeroes = −b/a, product = c/a",
+       "hi": "शून्यकों का योग = −b/a, गुणनफल = c/a"
       },
       "d1_prod_rule": {
-       "en": "Product of zeroes: αβ = c/a = (Constant term)/(Coefficient of x²)",
-       "hi": "शून्यकों का गुणनफल: αβ = c/a = (अचर पद)/(x² का गुणांक)"
+       "en": "Product of zeroes: αβ = c/a",
+       "hi": "शून्यकों का गुणनफल: αβ = c/a"
+      },
+      "d1_prod_rule2": {
+       "en": "= (Constant term)/(Coefficient of x²)",
+       "hi": "= (अचर पद)/(x² का गुणांक)"
       }
      },
      "caption": {
@@ -3317,7 +3369,7 @@
      "notice": [
       {
        "en": "In Frame 1, the half-distances from the central axis to each zero are equal.",
-       "hi": "फ़्रेम 1 में, केंद्रीय अक्ष से प्रत्येक शून्यक की आधी दूरियाँ बराबर हैं।"
+       "hi": "फ़्रेम 1 में, केंद्रीय अक्ष से हर एक शून्यक की आधी दूरियाँ बराबर हैं।"
       }
      ]
     },
@@ -3417,8 +3469,8 @@
          "hi": "c = −2 का ऋण चिह्न छोड़ दिया।"
         },
         {
-         "en": "c/a = −2/3.",
-         "hi": "c/a = −2/3।"
+         "en": "Correct. c/a = −2/3.",
+         "hi": "सही। c/a = −2/3।"
         },
         {
          "en": "Inverted ratio a/c.",
@@ -3475,8 +3527,8 @@
         "hi": "उल्टी भिन्न।"
        },
        {
-        "en": "Sum = −2/k; Product = 3k/k = 3. Setting −2/k = 3 gives k = −2/3.",
-        "hi": "योग = −2/k; गुणनफल = 3k/k = 3। −2/k = 3 रखने पर k = −2/3 मिलता है।"
+        "en": "Correct. Sum = −2/k; Product = 3k/k = 3. Setting −2/k = 3 gives k = −2/3.",
+        "hi": "सही। योग = −2/k; गुणनफल = 3k/k = 3। −2/k = 3 रखने पर k = −2/3 मिलता है।"
        },
        {
         "en": "Inverted fraction with wrong sign.",
@@ -3571,8 +3623,8 @@
         "hi": "c/a शून्यकों का गुणनफल है।"
        },
        {
-        "en": "α + β = −b/a = −(Coefficient of x)/(Coefficient of x²).",
-        "hi": "α + β = −b/a = −(x का गुणांक)/(x² का गुणांक)।"
+        "en": "Correct. α + β = −b/a = −(Coefficient of x)/(Coefficient of x²).",
+        "hi": "सही। α + β = −b/a = −(x का गुणांक)/(x² का गुणांक)।"
        },
        {
         "en": "Incorrect formula.",
@@ -3617,8 +3669,8 @@
         "hi": "ग़लत सूत्र लागू किया गया।"
        },
        {
-        "en": "Product = c/a = −11/5.",
-        "hi": "गुणनफल = c/a = −11/5।"
+        "en": "Correct. Product = c/a = −11/5.",
+        "hi": "सही। गुणनफल = c/a = −11/5।"
        },
        {
         "en": "Dropped the negative sign on c = −11.",
@@ -3630,32 +3682,32 @@
       "id": "t05-q3",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "Product is 6, giving the other root 3. Sum is 2 + 3 = 5, which matches k = −b/a = k.",
-        "hi": "गुणनफल 6 है, जिससे दूसरा मूल 3 मिलता है। योग 2 + 3 = 5 है, जो k = −b/a से मेल खाता है।"
+        "en": "Both are true, but the product alone does not give k; the sum does, so \"R explains A\" is wrong.",
+        "hi": "दोनों सत्य हैं, पर अकेला गुणनफल k नहीं देता; योग देता है, इसलिए \"R, A की व्याख्या करता है\" ग़लत है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both are true, and R states the product only; k comes from the sum 2 + 3 = 5, so R does not explain A.",
+        "hi": "दोनों सही हैं, और R सिर्फ़ गुणनफल बताता है; k योग 2 + 3 = 5 से आता है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "A is true, and R is true as well - the product of the zeroes of x² − kx + 6 is 6 - so calling R false is wrong.",
+        "hi": "A सही है, और R भी सही है - x² − kx + 6 के शून्यकों का गुणनफल 6 है - इसलिए R को ग़लत कहना ग़लत है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true - the other zero is 3 and the sum is 5, so k = 5 - so calling A false is wrong.",
+        "hi": "A सही है - दूसरा शून्यक 3 है और योग 5 है, इसलिए k = 5 - इसलिए A को ग़लत कहना ग़लत है।"
        }
       ],
       "assertion": {
        "en": "If one zero of the quadratic polynomial x² − kx + 6 is 2, then k = 5.",
-       "hi": "यदि द्विघात बहुपद x² − kx + 6 का एक शून्यक 2 है, तो k = 5 होगा।"
+       "hi": "यदि द्विघात बहुपद x² − kx + 6 का एक शून्यक 2 है, तो k = 5 है।"
       },
       "reason": {
-       "en": "For x² − kx + 6, the product of zeroes is 6/1 = 6, so the other zero is 6/2 = 3, giving sum k = 2 + 3 = 5.",
-       "hi": "x² − kx + 6 के लिए शून्यकों का गुणनफल 6/1 = 6 है, अतः दूसरा शून्यक 6/2 = 3 होगा, जिससे योग k = 2 + 3 = 5 मिलता है।"
+       "en": "For x² − kx + 6, the product of the zeroes is 6.",
+       "hi": "x² − kx + 6 के लिए, शून्यकों का गुणनफल 6 है।"
       }
      },
      {
@@ -3695,8 +3747,8 @@
         "hi": "−b/a का ऋण चिह्न भूल गए: −(−7) धनात्मक +7 बन जाता है।"
        },
        {
-        "en": "First rearrange to 6x² − 7x − 3. Here a = 6, b = −7. Sum = −(−7)/6 = 7/6.",
-        "hi": "पहले 6x² − 7x − 3 में व्यवस्थित करें। यहाँ a = 6, b = −7 है। योग = −(−7)/6 = 7/6।"
+        "en": "Correct. First rearrange to 6x² − 7x − 3. Here a = 6, b = −7. Sum = −(−7)/6 = 7/6.",
+        "hi": "सही। पहले 6x² − 7x − 3 में व्यवस्थित करें। यहाँ a = 6, b = −7 है। योग = −(−7)/6 = 7/6।"
        },
        {
         "en": "Misidentified coefficients without rearranging.",
@@ -3741,8 +3793,8 @@
         "hi": "c = −a का अर्थ है गुणनफल −1 है।"
        },
        {
-        "en": "Product of zeroes = α × (1/α) = 1. By formula, product = c/a. Therefore, c/a = 1 ⟹ c = a.",
-        "hi": "शून्यकों का गुणनफल = α × (1/α) = 1। सूत्र से, गुणनफल = c/a। अतः c/a = 1 ⟹ c = a।"
+        "en": "Correct. Product of zeroes = α × (1/α) = 1. By formula, product = c/a. Therefore, c/a = 1 ⟹ c = a.",
+        "hi": "सही। शून्यकों का गुणनफल = α × (1/α) = 1। सूत्र से, गुणनफल = c/a। इसलिए c/a = 1 ⟹ c = a।"
        },
        {
         "en": "b = a does not relate to reciprocals.",
@@ -3754,32 +3806,32 @@
       "id": "t05-q6",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "Sum of zeroes being 0 directly forces b = 0. R provides the complete algebraic proof.",
-        "hi": "शून्यकों का योग 0 होने से सीधे b = 0 मिलता है। R इसका पूरा बीजीय प्रमाण देता है।"
+        "en": "Both are true, but R only says the constant term is negative; it does not connect the zeroes to b, so it does not explain A.",
+        "hi": "दोनों सही हैं, पर R सिर्फ़ यह कहता है कि अचर पद ऋणात्मक है; यह शून्यकों को b से नहीं जोड़ता, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both are true, but R is a fact about the product of the zeroes, not a reason why b = 0, so R does not explain A.",
+        "hi": "दोनों सही हैं, पर R शून्यकों के गुणनफल का तथ्य है, यह कारण नहीं कि b = 0 होता है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "A is true, but R is true as well, so calling R false is wrong.",
+        "hi": "A सही है, पर R भी सही है, इसलिए R को गलत कहना ग़लत है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true: equal and opposite zeroes sum to zero, so b = 0, and calling A false is wrong.",
+        "hi": "A सही है: बराबर और विपरीत शून्यकों का योग शून्य होता है, इसलिए b = 0, और A को गलत कहना ग़लत है।"
        }
       ],
       "assertion": {
        "en": "If the zeroes of ax² + bx + c are equal in magnitude but opposite in sign, then b = 0.",
-       "hi": "यदि ax² + bx + c के शून्यक परिमाण में बराबर लेकिन विपरीत चिह्न के हों, तो b = 0 होगा।"
+       "hi": "यदि ax² + bx + c के शून्यक परिमाण में बराबर पर चिह्न में विपरीत हों, तो b = 0 होता है।"
       },
       "reason": {
-       "en": "Equal and opposite zeroes sum to 0: α + (−α) = 0. Since α + β = −b/a, 0 = −b/a ⟹ b = 0.",
-       "hi": "बराबर और विपरीत शून्यकों का योग 0 होता है: α + (−α) = 0। चूँकि α + β = −b/a है, अतः 0 = −b/a ⟹ b = 0।"
+       "en": "A quadratic whose zeroes are equal in magnitude and opposite in sign has a negative constant term.",
+       "hi": "जिस द्विघात के शून्यक परिमाण में बराबर और चिह्न में विपरीत हों, उसका अचर पद ऋणात्मक होता है।"
       }
      },
      {
@@ -3816,11 +3868,11 @@
        },
        {
         "en": "Forgot to subtract 2αβ: only computed (α + β)² = 25.",
-        "hi": "2αβ घटाना भूल गए: केवल (α + β)² = 25 निकाला।"
+        "hi": "2αβ घटाना भूल गए: सिर्फ़ (α + β)² = 25 निकाला।"
        },
        {
-        "en": "α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 25 − 12 = 13.",
-        "hi": "α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 25 − 12 = 13।"
+        "en": "Correct. α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 25 − 12 = 13.",
+        "hi": "सही। α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 25 − 12 = 13।"
        },
        {
         "en": "Miscalculated (5 − 6)² = 1.",
@@ -3846,8 +3898,8 @@
         "hi": "नहीं, द्विघात बहुपद के शून्यकों का योग 0 नहीं हो सकता"
        },
        {
-        "en": "No, the product is +4",
-        "hi": "नहीं, गुणनफल +4 है"
+        "en": "No, the product is +4, because c = −12 and the product is −c/a, so −(−12)/3 = +4",
+        "hi": "नहीं, गुणनफल +4 है, क्योंकि c = −12 और गुणनफल −c/a होता है, इसलिए −(−12)/3 = +4"
        },
        {
         "en": "Yes, because b = 0 gives sum −0/3 = 0, and c = −12 gives product −12/3 = −4",
@@ -3858,7 +3910,7 @@
       "why": [
        {
         "en": "b is 0, so sum is 0, not 4.",
-        "hi": "b = 0 है, अतः योग 0 है, 4 नहीं।"
+        "hi": "b = 0 है, इसलिए योग 0 है, 4 नहीं।"
        },
        {
         "en": "Sum can be 0 whenever b = 0.",
@@ -3866,11 +3918,11 @@
        },
        {
         "en": "c = −12, so product is negative: −12/3 = −4.",
-        "hi": "c = −12 है, अतः गुणनफल ऋणात्मक है: −12/3 = −4।"
+        "hi": "c = −12 है, इसलिए गुणनफल ऋणात्मक है: −12/3 = −4।"
        },
        {
-        "en": "In 3x² + 0x − 12, a = 3, b = 0, c = −12. Sum = −0/3 = 0; Product = −12/3 = −4. The statement is completely correct.",
-        "hi": "3x² + 0x − 12 में a = 3, b = 0, c = −12 है। योग = −0/3 = 0; गुणनफल = −12/3 = −4। कथन पूरी तरह सही है।"
+        "en": "Correct. In 3x² + 0x − 12, a = 3, b = 0, c = −12. Sum = −0/3 = 0; Product = −12/3 = −4. The statement is completely correct.",
+        "hi": "सही। 3x² + 0x − 12 में a = 3, b = 0, c = −12 है। योग = −0/3 = 0; गुणनफल = −12/3 = −4। कथन पूरी तरह सही है।"
        }
       ]
      }
@@ -3975,8 +4027,8 @@
         "hi": "(−2) + (−3) = −5 होता है, +5 नहीं।"
        },
        {
-        "en": "2 × 3 = 6 and 2 + 3 = 5. So x² + 5x + 6 = (x + 2)(x + 3).",
-        "hi": "2 × 3 = 6 और 2 + 3 = 5। अतः x² + 5x + 6 = (x + 2)(x + 3)।"
+        "en": "Correct. 2 × 3 = 6 and 2 + 3 = 5. So x² + 5x + 6 = (x + 2)(x + 3).",
+        "hi": "सही। 2 × 3 = 6 और 2 + 3 = 5। इसलिए x² + 5x + 6 = (x + 2)(x + 3)।"
        }
       ]
      }
@@ -3989,18 +4041,18 @@
      },
      "question": {
       "en": "At what distance will the ball land back on the ground (h = 0), and how do the zeroes give both the landing spot and the peak height of the shot?",
-      "hi": "गेंद कितनी दूरी पर वापस ज़मीन पर गिरेगी (h = 0), और शून्यक गेंद के गिरने के स्थान तथा किक की अधिकतम ऊँचाई दोनों को कैसे प्रकट करते हैं?"
+      "hi": "गेंद कितनी दूरी पर वापस ज़मीन पर गिरेगी (h = 0), और शून्यक गेंद के गिरने के स्थान और किक की अधिकतम ऊँचाई दोनों को कैसे प्रकट करते हैं?"
      }
     },
     {
      "type": "explain",
      "title": {
       "en": "Factorisation and Complete Verification Protocol",
-      "hi": "गुणनखंडन और संपूर्ण सत्यापन प्रक्रिया"
+      "hi": "गुणनखंडन और पूरा सत्यापन प्रक्रिया"
      },
      "plain": {
       "en": "To find the zeroes of a quadratic polynomial ax² + bx + c: First, set p(x) = 0. Second, factorise the polynomial into two linear factors (x − α)(x − β) = 0 by splitting the middle term or using standard algebraic identities. Third, set each linear factor to zero to find the zeroes α and β. Fourth, verify the relationship by computing α + β and checking that it equals −b/a, and computing αβ and checking that it equals c/a.",
-      "hi": "द्विघात बहुपद ax² + bx + c के शून्यक ज्ञात करने के लिए: पहला, p(x) = 0 रखिए। दूसरा, मध्य पद को विभक्त करके या मानक सर्वसमिकाओं का उपयोग करके बहुपद को दो रैखिक गुणनखंडों (x − α)(x − β) = 0 में तोड़िए। तीसरा, शून्यक α और β प्राप्त करने के लिए प्रत्येक रैखिक गुणनखंड को शून्य के बराबर रखिए। चौथा, α + β की गणना करके जाँचिए कि क्या यह −b/a के बराबर है, और αβ की गणना करके जाँचिए कि क्या यह c/a के बराबर है।"
+      "hi": "द्विघात बहुपद ax² + bx + c के शून्यक ज्ञात करने के लिए: पहला, p(x) = 0 रखिए। दूसरा, मध्य पद को विभक्त करके या मानक सर्वसमिकाओं का उपयोग करके बहुपद को दो रैखिक गुणनखंडों (x − α)(x − β) = 0 में तोड़िए। तीसरा, शून्यक α और β प्राप्त करने के लिए हर एक रैखिक गुणनखंड को शून्य के बराबर रखिए। चौथा, α + β की गणना करके जाँचिए कि क्या यह −b/a के बराबर है, और αβ की गणना करके जाँचिए कि क्या यह c/a के बराबर है।"
      },
      "body": [
       {
@@ -4022,7 +4074,7 @@
      ],
      "board": {
       "en": "Protocol: 1. p(x) = 0 in standard form ax² + bx + c. 2. Factorise into (px + q)(rx + s) = 0. 3. Zeroes: α and β. 4. Verify: α + β = −b/a and αβ = c/a.",
-      "hi": "प्रक्रिया: 1. मानक रूप ax² + bx + c में p(x) = 0। 2. (px + q)(rx + s) = 0 में गुणनखंडन। 3. शून्यक: α और β। 4. सत्यापन: α + β = −b/a तथा αβ = c/a।"
+      "hi": "प्रक्रिया: 1. मानक रूप ax² + bx + c में p(x) = 0। 2. (px + q)(rx + s) = 0 में गुणनखंडन। 3. शून्यक: α और β। 4. सत्यापन: α + β = −b/a और αβ = c/a।"
      }
     },
     {
@@ -4031,15 +4083,15 @@
       "en": "Step-by-Step Flow from Quadratic Polynomial to Verified Zeroes",
       "hi": "द्विघात बहुपद से सत्यापित शून्यकों तक चरणबद्ध प्रवाह"
      },
-     "svg": "<svg viewBox=\"0 0 360 220\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t06d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n.m2t06d1-step { fill: #F0FDF4; stroke: #16A34A; stroke-width: 1.5; rx: 6; }\n.m2t06d1-arr { stroke: #0284C7; stroke-width: 2; marker-end: url(#m2arr); }\n</style>\n<defs>\n<marker id=\"m2arr\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n<path d=\"M 0 1 L 8 5 L 0 9 z\" fill=\"#0284C7\"/>\n</marker>\n</defs>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"42\" class=\"m2t06d1-box\"/>\n<text data-t=\"d1_step1\" x=\"180\" y=\"35\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n\n<line x1=\"180\" y1=\"52\" x2=\"180\" y2=\"70\" class=\"m2t06d1-arr\"/>\n\n<rect x=\"15\" y=\"70\" width=\"330\" height=\"42\" class=\"m2t06d1-box\"/>\n<text data-t=\"d1_step2\" x=\"180\" y=\"95\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n\n<line x1=\"180\" y1=\"112\" x2=\"180\" y2=\"130\" class=\"m2t06d1-arr\"/>\n\n<rect x=\"15\" y=\"130\" width=\"160\" height=\"75\" class=\"m2t06d1-step\"/>\n<text data-t=\"d1_step3_title\" x=\"95\" y=\"150\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#16A34A\"/>\n<text data-t=\"d1_step3_body\" x=\"95\" y=\"175\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n\n<rect x=\"185\" y=\"130\" width=\"160\" height=\"75\" class=\"m2t06d1-step\"/>\n<text data-t=\"d1_step4_title\" x=\"265\" y=\"150\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#16A34A\"/>\n<text data-t=\"d1_step4_body\" x=\"265\" y=\"175\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 292\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t06d1-box { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n.m2t06d1-step { fill: #F0FDF4; stroke: #16A34A; stroke-width: 1.5; rx: 6; }\n.m2t06d1-arr { stroke: #0284C7; stroke-width: 2; marker-end: url(#m2arr); }\n</style>\n<defs>\n<marker id=\"m2arr\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n<path d=\"M 0 1 L 8 5 L 0 9 z\" fill=\"#0284C7\"/>\n</marker>\n</defs>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"58\" class=\"m2t06d1-box\"/>\n<text data-t=\"d1_step1\" x=\"180\" y=\"32\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<text data-t=\"d1_step1b\" x=\"180\" y=\"50\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0284C7\"/>\n<line x1=\"180\" y1=\"68\" x2=\"180\" y2=\"86\" class=\"m2t06d1-arr\"/>\n<rect x=\"15\" y=\"86\" width=\"330\" height=\"58\" class=\"m2t06d1-box\"/>\n<text data-t=\"d1_step2\" x=\"180\" y=\"108\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n<text data-t=\"d1_step2b\" x=\"180\" y=\"126\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#E8702A\"/>\n<line x1=\"180\" y1=\"144\" x2=\"180\" y2=\"162\" class=\"m2t06d1-arr\"/>\n<rect x=\"15\" y=\"162\" width=\"330\" height=\"56\" class=\"m2t06d1-step\"/>\n<text data-t=\"d1_step3_title\" x=\"180\" y=\"184\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#16A34A\"/>\n<text data-t=\"d1_step3_body\" x=\"180\" y=\"204\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n<rect x=\"15\" y=\"226\" width=\"330\" height=\"56\" class=\"m2t06d1-step\"/>\n<text data-t=\"d1_step4_title\" x=\"180\" y=\"248\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#16A34A\"/>\n<text data-t=\"d1_step4_body\" x=\"180\" y=\"268\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_step1": {
-       "en": "Step 1: Write quadratic polynomial in standard form ax² + bx + c = 0",
-       "hi": "स्टेप 1: मानक रूप ax² + bx + c = 0 में द्विघात बहुपद लिखिए"
+       "en": "Step 1: Quadratic polynomial →",
+       "hi": "चरण 1: द्विघात बहुपद →"
       },
       "d1_step2": {
-       "en": "Step 2: Splitting the middle term: rewrite bx as px + qx where pq = ac",
-       "hi": "स्टेप 2: मध्य पद को विभक्त करना: bx को px + qx लिखिए जहाँ pq = ac हो"
+       "en": "Step 2: Splitting the middle term:",
+       "hi": "स्टेप 2: मध्य पद को विभक्त करना:"
       },
       "d1_step3_title": {
        "en": "Step 3: Zero of a polynomial",
@@ -4055,7 +4107,15 @@
       },
       "d1_step4_body": {
        "en": "Check α + β = −b/a and αβ = c/a",
-       "hi": "जाँचें α + β = −b/a तथा αβ = c/a"
+       "hi": "जाँचें α + β = −b/a और αβ = c/a"
+      },
+      "d1_step2b": {
+       "en": "rewrite bx as px + qx where pq = ac",
+       "hi": "bx को px + qx लिखिए जहाँ pq = ac हो"
+      },
+      "d1_step1b": {
+       "en": "ax² + bx + c = 0",
+       "hi": "ax² + bx + c = 0"
       }
      },
      "caption": {
@@ -4111,7 +4171,7 @@
      "type": "worked",
      "problem": {
       "en": "Find the zeroes of the quadratic polynomial x² + 7x + 10, and verify the relationship between the zeroes and the coefficients.",
-      "hi": "द्विघात बहुपद x² + 7x + 10 के शून्यक ज्ञात कीजिए, और शून्यकों तथा गुणांकों के बीच संबंध की जाँच कीजिए।"
+      "hi": "द्विघात बहुपद x² + 7x + 10 के शून्यक ज्ञात कीजिए, और शून्यकों और गुणांकों के बीच संबंध की जाँच कीजिए।"
      },
      "steps": [
       {
@@ -4137,7 +4197,7 @@
      ],
      "answer": {
       "en": "Zeroes are −2 and −5; sum = −7 = −b/a and product = 10 = c/a.",
-      "hi": "शून्यक −2 और −5 हैं; योग = −7 = −b/a तथा गुणनफल = 10 = c/a।"
+      "hi": "शून्यक −2 और −5 हैं; योग = −7 = −b/a और गुणनफल = 10 = c/a।"
      },
      "faded": {
       "problem": {
@@ -4199,8 +4259,8 @@
          "hi": "दोनों ऋणात्मक चिह्न ग़लत हैं।"
         },
         {
-         "en": "x − 4 = 0 gives x = 4; x + 2 = 0 gives x = −2.",
-         "hi": "x − 4 = 0 से x = 4; x + 2 = 0 से x = −2 मिलता है।"
+         "en": "Correct. x − 4 = 0 gives x = 4; x + 2 = 0 gives x = −2.",
+         "hi": "सही। x − 4 = 0 से x = 4; x + 2 = 0 से x = −2 मिलता है।"
         }
        ]
       }
@@ -4235,7 +4295,7 @@
        },
        {
         "en": "√15 only",
-        "hi": "केवल √15"
+        "hi": "सिर्फ़ √15"
        },
        {
         "en": "√15 and −√15",
@@ -4257,8 +4317,8 @@
         "hi": "ऋणात्मक वर्गमूल −√15 छूट गया।"
        },
        {
-        "en": "t² − 15 = (t − √15)(t + √15) = 0 gives t = √15 and t = −√15.",
-        "hi": "t² − 15 = (t − √15)(t + √15) = 0 से t = √15 और t = −√15 मिलता है।"
+        "en": "Correct. t² − 15 = (t − √15)(t + √15) = 0 gives t = √15 and t = −√15.",
+        "hi": "सही। t² − 15 = (t − √15)(t + √15) = 0 से t = √15 और t = −√15 मिलता है।"
        }
       ]
      }
@@ -4275,7 +4335,7 @@
      },
      "why": {
       "en": "Dividing by u assumes u ≠ 0, which illegally destroys the zero at u = 0.",
-      "hi": "u से भाग देना यह मान लेता है कि u ≠ 0 है, जो u = 0 वाले शून्यक को समाप्त कर देता है।"
+      "hi": "u से भाग देना यह मान लेता है कि u ≠ 0 है, जो u = 0 वाले शून्यक को ख़त्म कर देता है।"
      }
     },
     {
@@ -4291,7 +4351,7 @@
      "answers": "chapter",
      "text": {
       "en": "We can now solve the chapter hook: For h(x) = −x² + 6x, setting h(x) = 0 gives −x(x − 6) = 0, so x = 0 (kick point) and x = 6 m (landing point). The ball travels 6 metres! Because a parabola is symmetric, the peak occurs halfway at x = 3 m, reaching a maximum height of h(3) = −(3)² + 6(3) = −9 + 18 = 9 metres.",
-      "hi": "अब हम अध्याय के हुक का समाधान कर सकते हैं: h(x) = −x² + 6x के लिए h(x) = 0 रखने पर −x(x − 6) = 0 मिलता है, अतः x = 0 (किक का बिंदु) और x = 6 m (गेंद के गिरने का बिंदु)। गेंद 6 मीटर की दूरी तय करती है! चूँकि परवलय सममित होता है, इसकी चोटी ठीक आधे रास्ते x = 3 m पर होती है, जहाँ अधिकतम ऊँचाई h(3) = −(3)² + 6(3) = −9 + 18 = 9 मीटर प्राप्त होती है।"
+      "hi": "अब हम अध्याय के हुक का समाधान कर सकते हैं: h(x) = −x² + 6x के लिए h(x) = 0 रखने पर −x(x − 6) = 0 मिलता है, इसलिए x = 0 (किक का बिंदु) और x = 6 m (गेंद के गिरने का बिंदु)। गेंद 6 मीटर की दूरी तय करती है! चूँकि परवलय सममित होता है, इसकी चोटी ठीक आधे रास्ते x = 3 m पर होती है, जहाँ अधिकतम ऊँचाई h(3) = −(3)² + 6(3) = −9 + 18 = 9 मीटर प्राप्त होती है।"
      }
     },
     {
@@ -4311,7 +4371,7 @@
       },
       {
        "en": "Verify every solution by confirming α + β = −b/a and αβ = c/a.",
-       "hi": "प्रत्येक हल की जाँच α + β = −b/a और αβ = c/a की पुष्टि करके करें।"
+       "hi": "हर एक हल की जाँच α + β = −b/a और αβ = c/a की पुष्टि करके करें।"
       }
      ]
     }
@@ -4331,7 +4391,7 @@
       "options": [
        {
         "en": "−2 only",
-        "hi": "केवल −2"
+        "hi": "सिर्फ़ −2"
        },
        {
         "en": "2 and −2",
@@ -4361,8 +4421,8 @@
         "hi": "चिह्न की त्रुटि: u + 2 = 0 से u = −2 मिलता है, +2 नहीं।"
        },
        {
-        "en": "4u(u + 2) = 0 gives u = 0 and u = −2.",
-        "hi": "4u(u + 2) = 0 से u = 0 और u = −2 प्राप्त होता है।"
+        "en": "Correct. 4u(u + 2) = 0 gives u = 0 and u = −2.",
+        "hi": "सही। 4u(u + 2) = 0 से u = 0 और u = −2 प्राप्त होता है।"
        }
       ]
      },
@@ -4407,8 +4467,8 @@
         "hi": "a, x² का गुणांक है जो कि 6 है।"
        },
        {
-        "en": "Comparing with ax² + bx + c: a = 6, b = −7, c = −3.",
-        "hi": "ax² + bx + c से तुलना करने पर: a = 6, b = −7, c = −3।"
+        "en": "Correct. Comparing with ax² + bx + c: a = 6, b = −7, c = −3.",
+        "hi": "सही। ax² + bx + c से तुलना करने पर: a = 6, b = −7, c = −3।"
        }
       ]
      },
@@ -4416,23 +4476,23 @@
       "id": "t06-q3",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 2,
       "why": [
        {
-        "en": "(2s − 1)² = 0 gives 2s = 1, so s = 1/2 (repeated). R completely explains A.",
-        "hi": "(2s − 1)² = 0 से 2s = 1, अतः s = 1/2 (पुनरावृत्त) मिलता है। R पूरी तरह A की व्याख्या करता है।"
+        "en": "Both cannot be right: the discriminant of 4s² − 4s + 1 is 0, not negative, so \"both true\" is wrong.",
+        "hi": "दोनों सही नहीं हो सकते: 4s² − 4s + 1 का विविक्तकर 0 है, ऋणात्मक नहीं, इसलिए \"दोनों सही\" ग़लत है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both cannot be right: R is false, so the option that accepts both and disputes only the connection is wrong too.",
+        "hi": "दोनों सही नहीं हो सकते: R ग़लत है, इसलिए वह विकल्प भी ग़लत है जो दोनों को सही मानकर सिर्फ़ संबंध पर सवाल उठाता है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "A is true - 4s² − 4s + 1 = (2s − 1)², so both zeroes are 1/2 - and R is false, since the discriminant is 0.",
+        "hi": "A सही है - 4s² − 4s + 1 = (2s − 1)², इसलिए दोनों शून्यक 1/2 हैं - और R ग़लत है, क्योंकि विविक्तकर 0 है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true, so the option that calls A false is wrong.",
+        "hi": "A सही है, इसलिए A को ग़लत कहने वाला विकल्प ग़लत है।"
        }
       ],
       "assertion": {
@@ -4440,8 +4500,8 @@
        "hi": "द्विघात बहुपद 4s² − 4s + 1 के दोनों शून्यक 1/2 के बराबर हैं।"
       },
       "reason": {
-       "en": "4s² − 4s + 1 is a perfect square trinomial equal to (2s − 1)².",
-       "hi": "4s² − 4s + 1 एक पूर्ण वर्ग त्रिपद है जो (2s − 1)² के बराबर है।"
+       "en": "4s² − 4s + 1 has a negative discriminant, so its two zeroes coincide.",
+       "hi": "4s² − 4s + 1 का विविक्तकर ऋणात्मक है, इसलिए उसके दोनों शून्यक संपाती हैं।"
       }
      },
      {
@@ -4485,8 +4545,8 @@
         "hi": "दोनों चिह्न ऋणात्मक।"
        },
        {
-        "en": "3x² − 4x + 3x − 4 = x(3x − 4) + 1(3x − 4) = (3x − 4)(x + 1) = 0 ⟹ x = 4/3 and x = −1.",
-        "hi": "3x² − 4x + 3x − 4 = (3x − 4)(x + 1) = 0 ⟹ x = 4/3 और x = −1।"
+        "en": "Correct. 3x² − 4x + 3x − 4 = x(3x − 4) + 1(3x − 4) = (3x − 4)(x + 1) = 0 ⟹ x = 4/3 and x = −1.",
+        "hi": "सही। 3x² − 4x + 3x − 4 = (3x − 4)(x + 1) = 0 ⟹ x = 4/3 और x = −1।"
        }
       ]
      },
@@ -4528,11 +4588,11 @@
        },
        {
         "en": "This is only the second zero; the factor 3/2 was left out of the product.",
-        "hi": "यह केवल दूसरा शून्यक है; गुणनफल में 3/2 का गुणनखंड छूट गया।"
+        "hi": "यह सिर्फ़ दूसरा शून्यक है; गुणनफल में 3/2 का गुणनखंड छूट गया।"
        },
        {
-        "en": "(3/2) × (−1/3) = −3/6 = −1/2, which matches c/a = −3/6 = −1/2.",
-        "hi": "(3/2) × (−1/3) = −3/6 = −1/2, जो c/a = −3/6 = −1/2 से मेल खाता है।"
+        "en": "Correct. (3/2) × (−1/3) = −3/6 = −1/2, which matches c/a = −3/6 = −1/2.",
+        "hi": "सही। (3/2) × (−1/3) = −3/6 = −1/2, जो c/a = −3/6 = −1/2 से मेल खाता है।"
        }
       ]
      },
@@ -4547,16 +4607,16 @@
         "hi": "शून्यक √15 और −√15 हैं; उनका योग √15 + (−√15) = 0 है, और R गुणांक व्याख्या देता है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+        "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true here, so an option that calls R false cannot be right.",
+        "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true here, so an option that calls A false cannot be right.",
+        "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        }
       ],
       "assertion": {
@@ -4565,7 +4625,7 @@
       },
       "reason": {
        "en": "In t² − 15, the coefficient of t is b = 0, so α + β = −b/a = −0/1 = 0.",
-       "hi": "t² − 15 में t का गुणांक b = 0 है, अतः α + β = −b/a = −0/1 = 0।"
+       "hi": "t² − 15 में t का गुणांक b = 0 है, इसलिए α + β = −b/a = −0/1 = 0।"
       }
      },
      {
@@ -4609,8 +4669,8 @@
         "hi": "ग़लत योग।"
        },
        {
-        "en": "Zeroes 3 and 4 give product 12 and difference 1. Their sum is 3 + 4 = 7, so k = 7.",
-        "hi": "शून्यक 3 और 4 गुणनफल 12 और अंतर 1 देते हैं। उनका योग 3 + 4 = 7 है, अतः k = 7।"
+        "en": "Correct. Zeroes 3 and 4 give product 12 and difference 1. Their sum is 3 + 4 = 7, so k = 7.",
+        "hi": "सही। शून्यक 3 और 4 गुणनफल 12 और अंतर 1 देते हैं। उनका योग 3 + 4 = 7 है, इसलिए k = 7।"
        }
       ]
      },
@@ -4620,7 +4680,7 @@
       "bloom": "evaluate",
       "q": {
        "en": "A student solves for the zeroes of 2x² − 3x + 1 and gets 1 and 1/2. She claims α + β = 3/2 and αβ = 1/2. Is her verification complete and correct?",
-       "hi": "एक छात्रा 2x² − 3x + 1 के शून्यक निकालती है और उसे 1 तथा 1/2 प्राप्त होते हैं। वह दावा करती है कि α + β = 3/2 और αβ = 1/2 है। क्या उसका सत्यापन पूर्ण और सही है?"
+       "hi": "एक छात्रा 2x² − 3x + 1 के शून्यक निकालती है और उसे 1 और 1/2 प्राप्त होते हैं। वह दावा करती है कि α + β = 3/2 और αβ = 1/2 है। क्या उसका सत्यापन पूर्ण और सही है?"
       },
       "options": [
        {
@@ -4632,12 +4692,12 @@
         "hi": "नहीं, गुणनफल 1 होना चाहिए"
        },
        {
-        "en": "No, the zeroes are −1 and −1/2",
-        "hi": "नहीं, शून्यक −1 और −1/2 हैं"
+        "en": "No, the zeroes are −1 and −1/2, because both roots must be negative when b is negative",
+        "hi": "नहीं, शून्यक −1 और −1/2 हैं, क्योंकि b ऋणात्मक हो तो दोनों मूल ऋणात्मक ही होने चाहिए"
        },
        {
         "en": "Yes, both zeroes are correct, 1 + 1/2 = 3/2 = −(−3)/2 and 1 × 1/2 = 1/2 = 1/2",
-        "hi": "हाँ, दोनों शून्यक सही हैं, 1 + 1/2 = 3/2 = −(−3)/2 तथा 1 × 1/2 = 1/2 = 1/2"
+        "hi": "हाँ, दोनों शून्यक सही हैं, 1 + 1/2 = 3/2 = −(−3)/2 और 1 × 1/2 = 1/2 = 1/2"
        }
       ],
       "answer": 3,
@@ -4655,8 +4715,8 @@
         "hi": "चिह्न धनात्मक हैं, ऋणात्मक नहीं।"
        },
        {
-        "en": "2x² − 2x − x + 1 = 2x(x − 1) − 1(x − 1) = (2x − 1)(x − 1) = 0 ⟹ x = 1, 1/2. Both sum and product match formulas.",
-        "hi": "गुणनखंडन से x = 1, 1/2 मिलता है। योग और गुणनफल दोनों सूत्रों से पूरी तरह मेल खाते हैं।"
+        "en": "Correct. 2x² − 2x − x + 1 = 2x(x − 1) − 1(x − 1) = (2x − 1)(x − 1) = 0 ⟹ x = 1, 1/2. Both sum and product match formulas.",
+        "hi": "सही। गुणनखंडन से x = 1, 1/2 मिलता है। योग और गुणनफल दोनों सूत्रों से पूरी तरह मेल खाते हैं।"
        }
       ]
      }
@@ -4765,8 +4825,8 @@
         "hi": "गुणनफल पद के चिह्न की त्रुटि: c/a = P का अर्थ है c = +P।"
        },
        {
-        "en": "Since b = −S and c = P, the quadratic is x² − Sx + P = x² − (α + β)x + αβ.",
-        "hi": "चूँकि b = −S और c = P है, अतः द्विघात x² − Sx + P = x² − (α + β)x + αβ होता है।"
+        "en": "Correct. Since b = −S and c = P, the quadratic is x² − Sx + P = x² − (α + β)x + αβ.",
+        "hi": "सही। चूँकि b = −S और c = P है, इसलिए द्विघात x² − Sx + P = x² − (α + β)x + αβ होता है।"
        }
       ]
      }
@@ -4779,7 +4839,7 @@
      },
      "question": {
       "en": "If you are given only the sum and the product of the zeroes, how can you immediately reconstruct the unique quadratic polynomial?",
-      "hi": "यदि आपको केवल शून्यकों का योग और गुणनफल दिया जाए, तो आप तुरंत अद्वितीय द्विघात बहुपद का पुनर्निर्माण कैसे कर सकते हैं?"
+      "hi": "यदि आपको सिर्फ़ शून्यकों का योग और गुणनफल दिया जाए, तो आप तुरंत अद्वितीय द्विघात बहुपद का पुनर्निर्माण कैसे कर सकते हैं?"
      }
     },
     {
@@ -4790,7 +4850,7 @@
      },
      "plain": {
       "en": "Reversing the relationship between zeroes and coefficients lets us reconstruct the original quadratic polynomial. If S = α + β is the sum of zeroes and P = αβ is the product of zeroes, then any quadratic polynomial with these zeroes has the form p(x) = k[x² − Sx + P] = k[x² − (α + β)x + αβ], where k is any non-zero real constant. Choosing an appropriate value for k clears any fractional denominators, yielding integer coefficients. Furthermore, symmetric expressions of zeroes like α² + β² or 1/α + 1/β can be computed instantly using algebraic identities without ever solving for the individual roots.",
-      "hi": "शून्यकों और गुणांकों के संबंध को उल्टा करके हम मूल द्विघात बहुपद का पुनर्निर्माण कर सकते हैं। यदि S = α + β शून्यकों का योग है और P = αβ शून्यकों का गुणनफल है, तो इन शून्यकों वाला कोई भी द्विघात बहुपद p(x) = k[x² − Sx + P] = k[x² − (α + β)x + αβ] के रूप का होता है, जहाँ k कोई भी शून्येतर वास्तविक अचर है। k का उपयुक्त मान चुनने से भिन्नात्मक हर समाप्त हो जाते हैं और पूर्णांक गुणांक प्राप्त होते हैं। इसके अलावा, शून्यकों के सममित व्यंजक जैसे α² + β² या 1/α + 1/β को मूलों को अलग-अलग हल किए बिना ही बीजीय सर्वसमिकाओं का उपयोग करके तुरंत निकाला जा सकता है।"
+      "hi": "शून्यकों और गुणांकों के संबंध को उल्टा करके हम मूल द्विघात बहुपद का पुनर्निर्माण कर सकते हैं। यदि S = α + β शून्यकों का योग है और P = αβ शून्यकों का गुणनफल है, तो इन शून्यकों वाला कोई भी द्विघात बहुपद p(x) = k[x² − Sx + P] = k[x² − (α + β)x + αβ] के रूप का होता है, जहाँ k कोई भी शून्येतर वास्तविक अचर है। k का उपयुक्त मान चुनने से भिन्नात्मक हर ख़त्म हो जाते हैं और पूर्णांक गुणांक प्राप्त होते हैं। इसके अलावा, शून्यकों के सममित व्यंजक जैसे α² + β² या 1/α + 1/β को मूलों को अलग-अलग हल किए बिना ही बीजीय सर्वसमिकाओं का उपयोग करके तुरंत निकाला जा सकता है।"
      },
      "body": [
       {
@@ -4807,7 +4867,7 @@
       },
       {
        "en": "Cubic Relations: For cubic ax³ + bx² + cx + d with zeroes α, β, γ: α + β + γ = −b/a, αβ + βγ + γα = c/a, and αβγ = −d/a.",
-       "hi": "त्रिघात संबंध: शून्यक α, β, γ वाले त्रिघात ax³ + bx² + cx + d के लिए: α + β + γ = −b/a, αβ + βγ + γα = c/a, तथा αβγ = −d/a होता है।"
+       "hi": "त्रिघात संबंध: शून्यक α, β, γ वाले त्रिघात ax³ + bx² + cx + d के लिए: α + β + γ = −b/a, αβ + βγ + γα = c/a, और αβγ = −d/a होता है।"
       }
      ],
      "board": {
@@ -4821,19 +4881,19 @@
       "en": "Reconstructing Polynomials and Symmetric Zero Identities",
       "hi": "बहुपद पुनर्निर्माण और सममित शून्यक सर्वसमिकाएँ"
      },
-     "svg": "<svg viewBox=\"0 0 360 210\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t07d1-card { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n.m2t07d1-highlight { fill: #F0FDF4; stroke: #16A34A; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"90\" class=\"m2t07d1-card\"/>\n<text data-t=\"d1_form_title\" x=\"30\" y=\"32\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_form_formula\" x=\"30\" y=\"55\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\"/>\n<text data-t=\"d1_form_sub\" x=\"30\" y=\"80\" font-size=\"10\" fill=\"#64748B\"/>\n\n<rect x=\"15\" y=\"110\" width=\"330\" height=\"90\" class=\"m2t07d1-highlight\"/>\n<text data-t=\"d1_sym_title\" x=\"30\" y=\"132\" font-size=\"11\" font-weight=\"700\" fill=\"#16A34A\"/>\n<text data-t=\"d1_sym_id1\" x=\"30\" y=\"155\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\"/>\n<text data-t=\"d1_sym_id2\" x=\"30\" y=\"180\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\"/>\n</svg>",
+     "svg": "<svg viewBox=\"0 0 360 216\" xmlns=\"http://www.w3.org/2000/svg\">\n<style>\n.m2t07d1-card { fill: #FFFDF9; stroke: #E2E8F0; stroke-width: 1.5; rx: 6; }\n.m2t07d1-highlight { fill: #F0FDF4; stroke: #16A34A; stroke-width: 1.5; rx: 6; }\n</style>\n<rect x=\"15\" y=\"10\" width=\"330\" height=\"94\" class=\"m2t07d1-card\"/>\n<text data-t=\"d1_form_title\" x=\"26\" y=\"32\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_form_title2\" x=\"26\" y=\"50\" font-size=\"13\" font-weight=\"700\" fill=\"#0284C7\"/>\n<text data-t=\"d1_form_formula\" x=\"30\" y=\"74\" font-size=\"13\" font-weight=\"700\" fill=\"#1E293B\"/>\n<text data-t=\"d1_form_sub\" x=\"30\" y=\"94\" font-size=\"13\" fill=\"#64748B\"/>\n\n<rect x=\"15\" y=\"114\" width=\"330\" height=\"90\" class=\"m2t07d1-highlight\"/>\n<text data-t=\"d1_sym_title\" x=\"30\" y=\"138\" font-size=\"13\" font-weight=\"700\" fill=\"#16A34A\"/>\n<text data-t=\"d1_sym_id1\" x=\"30\" y=\"162\" font-size=\"13\" font-weight=\"600\" fill=\"#1E293B\"/>\n<text data-t=\"d1_sym_id2\" x=\"30\" y=\"186\" font-size=\"13\" font-weight=\"600\" fill=\"#1E293B\"/>\n</svg>",
      "texts": {
       "d1_form_title": {
-       "en": "Reconstructing a quadratic polynomial from zeroes",
-       "hi": "शून्यकों से द्विघात बहुपद का पुनर्निर्माण"
+       "en": "Reconstructing a quadratic polynomial",
+       "hi": "द्विघात बहुपद का पुनर्निर्माण"
       },
       "d1_form_formula": {
-       "en": "p(x) = k [ x² − (Sum of zeroes) x + (Product of zeroes) ]",
-       "hi": "p(x) = k [ x² − (शून्यकों का योग) x + (शून्यकों का गुणनफल) ]"
+       "en": "p(x) = k[x² − Sx + P]",
+       "hi": "p(x) = k[x² − Sx + P]"
       },
       "d1_form_sub": {
-       "en": "Choose non-zero constant k to eliminate fractional denominators",
-       "hi": "भिन्नात्मक हर को समाप्त करने के लिए शून्येतर अचर k का चयन करें"
+       "en": "S = sum of zeroes, P = product of zeroes",
+       "hi": "S = शून्यकों का योग, P = शून्यकों का गुणनफल"
       },
       "d1_sym_title": {
        "en": "Symmetric expressions of zeroes",
@@ -4846,6 +4906,10 @@
       "d1_sym_id2": {
        "en": "1/α + 1/β = (α + β) / (αβ) = S / P = −b / c",
        "hi": "1/α + 1/β = (α + β) / (αβ) = S / P = −b / c"
+      },
+      "d1_form_title2": {
+       "en": "from zeroes",
+       "hi": "शून्यकों से"
       }
      },
      "caption": {
@@ -4947,8 +5011,8 @@
          "hi": "√5 को अचर पद के बजाय x का गुणांक मान लिया।"
         },
         {
-         "en": "x² − 0x + √5 = x² + √5.",
-         "hi": "x² − 0x + √5 = x² + √5।"
+         "en": "Correct. x² − 0x + √5 = x² + √5.",
+         "hi": "सही। x² − 0x + √5 = x² + √5।"
         }
        ]
       }
@@ -5005,8 +5069,8 @@
         "hi": "उल्टी भिन्न।"
        },
        {
-        "en": "α + β = −(−4)/2 = 2. αβ = 5/2. Therefore, (α + β)/(αβ) = 2 / (5/2) = 4/5.",
-        "hi": "α + β = 2, αβ = 5/2। अतः (α + β)/(αβ) = 2 / (5/2) = 4/5।"
+        "en": "Correct. α + β = −(−4)/2 = 2. αβ = 5/2. Therefore, (α + β)/(αβ) = 2 / (5/2) = 4/5.",
+        "hi": "सही। α + β = 2, αβ = 5/2। इसलिए (α + β)/(αβ) = 2 / (5/2) = 4/5।"
        }
       ]
      }
@@ -5015,7 +5079,7 @@
      "type": "misconception",
      "wrong": {
       "en": "Attempting to solve for roots α and β with the quadratic formula first before computing symmetric expressions like α² + β².",
-      "hi": "α² + β² जैसे सममित व्यंजकों की गणना करने से पहले द्विघात सूत्र द्वारा मूलों α और β को अलग से हल करने का प्रयास करना।"
+      "hi": "α² + β² जैसे सममित व्यंजकों की गणना करने से पहले द्विघात सूत्र से मूलों α और β को अलग से हल करने का कोशिश करना।"
      },
      "right": {
       "en": "Never compute messy individual roots! Always use identities: α² + β² = (α + β)² − 2αβ and 1/α + 1/β = (α + β)/(αβ), substituting −b/a and c/a directly.",
@@ -5039,11 +5103,11 @@
      "points": [
       {
        "en": "A quadratic polynomial with sum of zeroes S and product P is given by p(x) = k[x² − Sx + P].",
-       "hi": "शून्यकों के योग S और गुणनफल P वाला द्विघात बहुपद p(x) = k[x² − Sx + P] द्वारा दिया जाता है।"
+       "hi": "शून्यकों के योग S और गुणनफल P वाला द्विघात बहुपद p(x) = k[x² − Sx + P] से दिया जाता है।"
       },
       {
        "en": "The constant k is chosen to clear any fractional denominators.",
-       "hi": "भिन्नात्मक हर को समाप्त करने के लिए अचर k का चयन किया जाता है।"
+       "hi": "भिन्नात्मक हर को ख़त्म करने के लिए अचर k का चयन किया जाता है।"
       },
       {
        "en": "Symmetric expressions of zeroes can be evaluated directly from S and P using algebraic identities.",
@@ -5051,7 +5115,7 @@
       },
       {
        "en": "For cubic polynomials: α + β + γ = −b/a, αβ + βγ + γα = c/a, and αβγ = −d/a.",
-       "hi": "त्रिघात बहुपदों के लिए: α + β + γ = −b/a, αβ + βγ + γα = c/a, तथा αβγ = −d/a होता है।"
+       "hi": "त्रिघात बहुपदों के लिए: α + β + γ = −b/a, αβ + βγ + γα = c/a, और αβγ = −d/a होता है।"
       }
      ]
     }
@@ -5101,8 +5165,8 @@
         "hi": "P के चिह्न की त्रुटि।"
        },
        {
-        "en": "x² − (−3)x + 2 = x² + 3x + 2.",
-        "hi": "x² − (−3)x + 2 = x² + 3x + 2।"
+        "en": "Correct. x² − (−3)x + 2 = x² + 3x + 2.",
+        "hi": "सही। x² − (−3)x + 2 = x² + 3x + 2।"
        }
       ]
      },
@@ -5147,8 +5211,8 @@
         "hi": "गुणनफल −1 है, 1 नहीं।"
        },
        {
-        "en": "x² − (1)x + 1 = x² − x + 1.",
-        "hi": "x² − (1)x + 1 = x² − x + 1।"
+        "en": "Correct. x² − (1)x + 1 = x² − x + 1.",
+        "hi": "सही। x² − (1)x + 1 = x² − x + 1।"
        }
       ]
      },
@@ -5156,32 +5220,32 @@
       "id": "t07-q3",
       "type": "ar",
       "bloom": "understand",
-      "answer": 0,
+      "answer": 1,
       "why": [
        {
-        "en": "R calculates S = 0 and P = −9 and uses the formula to prove A. Completely correct.",
-        "hi": "R S = 0 और P = −9 की गणना करता है और A को सिद्ध करने के लिए सूत्र का उपयोग करता है। पूरी तरह सही।"
+        "en": "Both are true, but R only describes the two zeroes; it does not explain why the polynomial is x² − 9, so \"R explains A\" is wrong.",
+        "hi": "दोनों सत्य हैं, पर R सिर्फ़ दोनों शून्यकों का वर्णन करता है; यह नहीं समझाता कि बहुपद x² − 9 क्यों है, इसलिए \"R, A की व्याख्या करता है\" ग़लत है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both are true, and R is a fact about the zeroes alone; the polynomial is x² − 9 because the sum is 0 and the product is −9, so R does not explain A.",
+        "hi": "दोनों सही हैं, और R सिर्फ़ शून्यकों के बारे में तथ्य है; बहुपद x² − 9 इसलिए है कि योग 0 और गुणनफल −9 है, इसलिए R, A की व्याख्या नहीं करता।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "A is true, and R is true as well - 3 and −3 do have equal magnitude and opposite signs - so calling R false is wrong.",
+        "hi": "A सही है, और R भी सही है - 3 और −3 का परिमाण बराबर और चिह्न विपरीत है - इसलिए R को ग़लत कहना ग़लत है।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true - (x − 3)(x + 3) = x² − 9 - so calling A false is wrong.",
+        "hi": "A सही है - (x − 3)(x + 3) = x² − 9 - इसलिए A को ग़लत कहना ग़लत है।"
        }
       ],
       "assertion": {
        "en": "A quadratic polynomial with zeroes 3 and −3 is x² − 9.",
-       "hi": "3 और −3 शून्यक वाला द्विघात बहुपद x² − 9 है।"
+       "hi": "जिनके शून्यक 3 और −3 हैं, वह द्विघात बहुपद x² − 9 है।"
       },
       "reason": {
-       "en": "The sum of zeroes is 3 + (−3) = 0 and product is 3 × (−3) = −9, giving x² − 0x + (−9) = x² − 9.",
-       "hi": "शून्यकों का योग 3 + (−3) = 0 और गुणनफल 3 × (−3) = −9 है, जिससे x² − 0x + (−9) = x² − 9 मिलता है।"
+       "en": "The zeroes 3 and −3 are equal in magnitude but opposite in sign.",
+       "hi": "शून्यक 3 और −3 परिमाण में बराबर हैं, पर चिह्न विपरीत हैं।"
       }
      },
      {
@@ -5214,7 +5278,7 @@
       "why": [
        {
         "en": "Sign error on S: −(−1/4) = +1/4, so multiplying by 4 gives +x.",
-        "hi": "S के चिह्न की त्रुटि: −(−1/4) = +1/4, अतः 4 से गुणा करने पर +x मिलता है।"
+        "hi": "S के चिह्न की त्रुटि: −(−1/4) = +1/4, इसलिए 4 से गुणा करने पर +x मिलता है।"
        },
        {
         "en": "Multiplied wrong term by 4.",
@@ -5225,8 +5289,8 @@
         "hi": "अचर पद के चिह्न की त्रुटि।"
        },
        {
-        "en": "p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1.",
-        "hi": "p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1।"
+        "en": "Correct. p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1.",
+        "hi": "सही। p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1।"
        }
       ]
      },
@@ -5271,8 +5335,8 @@
         "hi": "मध्य पद 2αβ को भूल गए।"
        },
        {
-        "en": "1/α² + 1/β² = (α² + β²) / (αβ)² = [(α + β)² − 2αβ] / (αβ)² = (p² − 2q) / q².",
-        "hi": "1/α² + 1/β² = (α² + β²) / (αβ)² = [(α + β)² − 2αβ] / (αβ)² = (p² − 2q) / q²।"
+        "en": "Correct. 1/α² + 1/β² = (α² + β²) / (αβ)² = [(α + β)² − 2αβ] / (αβ)² = (p² − 2q) / q².",
+        "hi": "सही। 1/α² + 1/β² = (α² + β²) / (αβ)² = [(α + β)² − 2αβ] / (αβ)² = (p² − 2q) / q²।"
        }
       ]
      },
@@ -5287,16 +5351,16 @@
         "hi": "प्रसार से अचर पद −aαβγ = d मिलता है, जो αβγ = −d/a सिद्ध करता है। R पूरा बीजीय प्रमाण देता है।"
        },
        {
-        "en": "R directly explains A.",
-        "hi": "R सीधे A की व्याख्या करता है।"
+        "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+        "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
        },
        {
-        "en": "Both are true.",
-        "hi": "दोनों सत्य हैं।"
+        "en": "R is true here, so an option that calls R false cannot be right.",
+        "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        },
        {
-        "en": "A is true.",
-        "hi": "A सत्य है।"
+        "en": "A is true here, so an option that calls A false cannot be right.",
+        "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
        }
       ],
       "assertion": {
@@ -5337,8 +5401,8 @@
       "answer": 3,
       "why": [
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "0 would need αβ + α + β + 1 = 0; here it is −2 + 3 + 1 = 2.",
+        "hi": "0 तब आता जब αβ + α + β + 1 = 0 हो; यहाँ −2 + 3 + 1 = 2 है।"
        },
        {
         "en": "Miscalculated sum.",
@@ -5349,8 +5413,8 @@
         "hi": "चिह्न की त्रुटि।"
        },
        {
-        "en": "(α + 1)(β + 1) = αβ + (α + β) + 1. Here α + β = 3 and αβ = −2. Value = −2 + 3 + 1 = 2.",
-        "hi": "(α + 1)(β + 1) = αβ + (α + β) + 1। यहाँ α + β = 3 और αβ = −2 है। मान = −2 + 3 + 1 = 2।"
+        "en": "Correct. (α + 1)(β + 1) = αβ + (α + β) + 1. Here α + β = 3 and αβ = −2. Value = −2 + 3 + 1 = 2.",
+        "hi": "सही। (α + 1)(β + 1) = αβ + (α + β) + 1। यहाँ α + β = 3 और αβ = −2 है। मान = −2 + 3 + 1 = 2।"
        }
       ]
      },
@@ -5372,8 +5436,8 @@
         "hi": "नहीं, मध्य पद +4x होना चाहिए"
        },
        {
-        "en": "No, the product is 7",
-        "hi": "नहीं, गुणनफल 7 है"
+        "en": "No, the product is 7, because (2 + √3)(2 − √3) adds the two surd terms together instead of cancelling them",
+        "hi": "नहीं, गुणनफल 7 है, क्योंकि (2 + √3)(2 − √3) में करणी कटती नहीं, जुड़ जाती है"
        },
        {
         "en": "Yes, because sum = (2 + √3) + (2 − √3) = 4 and product = 2² − (√3)² = 4 − 3 = 1, giving x² − 4x + 1",
@@ -5388,15 +5452,15 @@
        },
        {
         "en": "Formula is x² − Sx + P, so with S = 4 it is −4x.",
-        "hi": "सूत्र x² − Sx + P है, अतः S = 4 के साथ यह −4x है।"
+        "hi": "सूत्र x² − Sx + P है, इसलिए S = 4 के साथ यह −4x है।"
        },
        {
         "en": "2² − (√3)² = 4 − 3 = 1, not 4 + 3 = 7.",
         "hi": "4 − 3 = 1 होता है, 4 + 3 = 7 नहीं।"
        },
        {
-        "en": "Sum = 4 and product = 1 by difference of squares. The polynomial is x² − 4x + 1. Perfectly correct.",
-        "hi": "वर्गों के अंतर से योग = 4 और गुणनफल = 1। बहुपद x² − 4x + 1 है। पूरी तरह सही।"
+        "en": "Correct. Sum = 4 and product = 1 by difference of squares. The polynomial is x² − 4x + 1. Perfectly correct.",
+        "hi": "सही। वर्गों के अंतर से योग = 4 और गुणनफल = 1। बहुपद x² − 4x + 1 है। पूरी तरह सही।"
        }
       ]
      }
@@ -5430,13 +5494,13 @@
     "bloom": "apply",
     "stem": {
      "en": "Case Study 1: During a football match, a player takes a free kick from the ground. The height h (in metres) of the ball at a horizontal distance x (in metres) from the kick point is given by the quadratic polynomial h(x) = −x² + 6x.",
-     "hi": "केस स्टडी 1: एक फ़ुटबॉल मैच के दौरान, एक खिलाड़ी ज़मीन से फ़्री किक मारता है। किक बिंदु से x मीटर की क्षैतिज दूरी पर गेंद की ऊँचाई h (मीटर में) द्विघात बहुपद h(x) = −x² + 6x द्वारा दी गई है।"
+     "hi": "केस स्टडी 1: एक फ़ुटबॉल मैच के दौरान, एक खिलाड़ी ज़मीन से फ़्री किक मारता है। किक बिंदु से x मीटर की क्षैतिज दूरी पर गेंद की ऊँचाई h (मीटर में) द्विघात बहुपद h(x) = −x² + 6x से दी गई है।"
     },
     "parts": [
      {
       "q": {
        "en": "What is the geometric shape of the trajectory traced by the football?",
-       "hi": "फ़ुटबॉल द्वारा तय किए गए प्रक्षेप पथ का ज्यामितीय आकार क्या है?"
+       "hi": "फ़ुटबॉल से तय किए गए प्रक्षेप पथ का ज्यामितीय आकार क्या है?"
       },
       "options": [
        {
@@ -5459,8 +5523,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "Any degree 2 polynomial in x represents a parabola.",
-        "hi": "x में कोई भी घात 2 का बहुपद परवलय को दर्शाता है।"
+        "en": "Correct. Any degree 2 polynomial in x represents a parabola.",
+        "hi": "सही। x में कोई भी घात 2 का बहुपद परवलय को दर्शाता है।"
        },
        {
         "en": "Degree is 2, not 1.",
@@ -5487,8 +5551,8 @@
         "hi": "क्योंकि x² का गुणांक −1 (ऋणात्मक) है"
        },
        {
-        "en": "Because the ball has initial velocity",
-        "hi": "क्योंकि गेंद का प्रारंभिक वेग है"
+        "en": "Because the ball has an initial velocity when it leaves the player's foot",
+        "hi": "क्योंकि गेंद को खिलाड़ी के पैर से निकलते समय एक प्रारंभिक वेग मिलता है"
        },
        {
         "en": "Because the constant term is 0",
@@ -5502,8 +5566,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "In y = ax² + bx + c, when a < 0 the parabola opens downwards.",
-        "hi": "y = ax² + bx + c में, जब a < 0 होता है तो परवलय नीचे की ओर खुलता है।"
+        "en": "Correct. In y = ax² + bx + c, when a < 0 the parabola opens downwards.",
+        "hi": "सही। y = ax² + bx + c में, जब a < 0 होता है तो परवलय नीचे की ओर खुलता है।"
        },
        {
         "en": "Velocity does not dictate parabolic orientation mathematically.",
@@ -5511,7 +5575,7 @@
        },
        {
         "en": "Constant term only indicates y-intercept.",
-        "hi": "अचर पद केवल y-अंतःखंड को दर्शाता है।"
+        "hi": "अचर पद सिर्फ़ y-अंतःखंड को दर्शाता है।"
        },
        {
         "en": "Linear coefficient determines slope at origin, not opening direction.",
@@ -5549,23 +5613,23 @@
         "hi": "3 m मध्य बिंदु है जहाँ गेंद अधिकतम ऊँचाई पर पहुँचती है।"
        },
        {
-        "en": "Setting h(x) = 0 gives −x(x − 6) = 0 ⟹ x = 0 (kick) or x = 6 m (landing).",
-        "hi": "h(x) = 0 रखने पर −x(x − 6) = 0 ⟹ x = 0 (किक) या x = 6 m (गिरना) मिलता है।"
+        "en": "Correct. Setting h(x) = 0 gives −x(x − 6) = 0 ⟹ x = 0 (kick) or x = 6 m (landing).",
+        "hi": "सही। h(x) = 0 रखने पर −x(x − 6) = 0 ⟹ x = 0 (किक) या x = 6 m (गिरना) मिलता है।"
        },
        {
         "en": "9 m is the maximum height, not horizontal distance.",
         "hi": "9 m अधिकतम ऊँचाई है, क्षैतिज दूरी नहीं।"
        },
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "12 m is twice the landing distance of 6 m.",
+        "hi": "12 m, 6 m की दुगनी है।"
        }
       ]
      },
      {
       "q": {
        "en": "What is the maximum height reached by the football during its flight?",
-       "hi": "अपनी उड़ान के दौरान फ़ुटबॉल द्वारा प्राप्त अधिकतम ऊँचाई क्या है?"
+       "hi": "अपनी उड़ान के दौरान फ़ुटबॉल से प्राप्त अधिकतम ऊँचाई क्या है?"
       },
       "options": [
        {
@@ -5592,16 +5656,16 @@
         "hi": "6 m ज़मीन पर गिरने की दूरी है।"
        },
        {
-        "en": "The peak occurs at x = −b/(2a) = −6/(2 × −1) = 3 m. h(3) = −(3)² + 6(3) = −9 + 18 = 9 metres.",
-        "hi": "चोटी x = −b/(2a) = 3 m पर होती है। h(3) = −(3)² + 6(3) = −9 + 18 = 9 मीटर।"
+        "en": "Correct. The peak occurs at x = −b/(2a) = −6/(2 × −1) = 3 m. h(3) = −(3)² + 6(3) = −9 + 18 = 9 metres.",
+        "hi": "सही। चोटी x = −b/(2a) = 3 m पर होती है। h(3) = −(3)² + 6(3) = −9 + 18 = 9 मीटर।"
        },
        {
         "en": "Overestimated height.",
-        "hi": "ऊँचाई का अधिक अनुमान।"
+        "hi": "ऊँचाई का ज़्यादा अनुमान।"
        },
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "18 m is double the true peak of 9 m.",
+        "hi": "18 m, सही शिखर 9 m का दुगना है।"
        }
       ]
      }
@@ -5613,7 +5677,7 @@
     "bloom": "apply",
     "stem": {
      "en": "Case Study 2: An architectural firm is designing a parabolic underpass for a highway tunnel. The inner arch profile is modelled by the polynomial y = −x² + 2x + 8, where x and y are in metres, and ground level corresponds to the horizontal line y = 0.",
-     "hi": "केस स्टडी 2: एक वास्तुकला फर्म हाईवे सुरंग के लिए एक परवलयाकार अंडरपास डिज़ाइन कर रही है। आंतरिक मेहराब प्रोफ़ाइल बहुपद y = −x² + 2x + 8 द्वारा तैयार की गई है, जहाँ x और y मीटर में हैं, और ज़मीनी स्तर क्षैतिज रेखा y = 0 के अनुरूप है।"
+     "hi": "केस स्टडी 2: एक वास्तुकला फर्म हाईवे सुरंग के लिए एक परवलयाकार अंडरपास डिज़ाइन कर रही है। आंतरिक मेहराब प्रोफ़ाइल बहुपद y = −x² + 2x + 8 से तैयार की गई है, जहाँ x और y मीटर में हैं, और ज़मीनी स्तर क्षैतिज रेखा y = 0 के अनुरूप है।"
     },
     "parts": [
      {
@@ -5642,8 +5706,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "−x² + 2x + 8 = 0 ⟹ x² − 2x − 8 = 0 ⟹ (x − 4)(x + 2) = 0 ⟹ x = 4 and x = −2.",
-        "hi": "−x² + 2x + 8 = 0 ⟹ (x − 4)(x + 2) = 0 ⟹ x = 4 और x = −2।"
+        "en": "Correct. −x² + 2x + 8 = 0 ⟹ x² − 2x − 8 = 0 ⟹ (x − 4)(x + 2) = 0 ⟹ x = 4 and x = −2.",
+        "hi": "सही। −x² + 2x + 8 = 0 ⟹ (x − 4)(x + 2) = 0 ⟹ x = 4 और x = −2।"
        },
        {
         "en": "Signs inverted.",
@@ -5690,11 +5754,11 @@
        },
        {
         "en": "4 m is only one footing coordinate.",
-        "hi": "4 m केवल एक आधार निर्देशांक है।"
+        "hi": "4 m सिर्फ़ एक आधार निर्देशांक है।"
        },
        {
-        "en": "Total width = 4 − (−2) = 4 + 2 = 6 metres.",
-        "hi": "कुल चौड़ाई = 4 − (−2) = 4 + 2 = 6 मीटर।"
+        "en": "Correct. Total width = 4 − (−2) = 4 + 2 = 6 metres.",
+        "hi": "सही। कुल चौड़ाई = 4 − (−2) = 4 + 2 = 6 मीटर।"
        },
        {
         "en": "8 m is the height at x = 0.",
@@ -5732,12 +5796,12 @@
         "hi": "8 m x = 0 पर ऊँचाई है, शीर्ष पर नहीं।"
        },
        {
-        "en": "Vertex is at x = −b/(2a) = −2/(2 × −1) = 1 m. Peak height = y(1) = −(1)² + 2(1) + 8 = 9 metres.",
-        "hi": "शीर्ष x = 1 m पर है। चोटी की ऊँचाई = y(1) = −(1)² + 2(1) + 8 = 9 मीटर।"
+        "en": "Correct. Vertex is at x = −b/(2a) = −2/(2 × −1) = 1 m. Peak height = y(1) = −(1)² + 2(1) + 8 = 9 metres.",
+        "hi": "सही। शीर्ष x = 1 m पर है। चोटी की ऊँचाई = y(1) = −(1)² + 2(1) + 8 = 9 मीटर।"
        },
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "10 m adds 1 m to the true peak; y(1) = 9 m.",
+        "hi": "10 m सही शिखर से 1 m ज़्यादा; y(1) = 9 m।"
        },
        {
         "en": "6 m is the width, not height.",
@@ -5775,12 +5839,12 @@
         "hi": "ऊँचाई का कम अनुमान।"
        },
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "7 m drops 1 m from the correct y(2) = 8 m.",
+        "hi": "7 m सही y(2) = 8 m से 1 m कम है।"
        },
        {
-        "en": "Substitute x = 2: y(2) = −(2)² + 2(2) + 8 = −4 + 4 + 8 = 8 metres.",
-        "hi": "x = 2 रखने पर: y(2) = −(2)² + 2(2) + 8 = −4 + 4 + 8 = 8 मीटर।"
+        "en": "Correct. Substitute x = 2: y(2) = −(2)² + 2(2) + 8 = −4 + 4 + 8 = 8 metres.",
+        "hi": "सही। x = 2 रखने पर: y(2) = −(2)² + 2(2) + 8 = −4 + 4 + 8 = 8 मीटर।"
        },
        {
         "en": "9 m is at x = 1, not x = 2.",
@@ -5796,13 +5860,13 @@
     "bloom": "apply",
     "stem": {
      "en": "Case Study 3: A suspension bridge has its main steel cable hanging between two support towers. The shape of the cable is modelled by the polynomial y = 1/100 x² − 4, where y represents the height of the cable relative to the bridge deck, and x is the horizontal distance from the midpoint.",
-     "hi": "केस स्टडी 3: एक सस्पेंशन ब्रिज का मुख्य स्टील केबल दो सपोर्ट टावरों के बीच लटकता है। केबल का आकार बहुपद y = 1/100 x² − 4 द्वारा तैयार किया गया है, जहाँ y ब्रिज डेक के सापेक्ष केबल की ऊँचाई को दर्शाता है, और x मध्य बिंदु से क्षैतिज दूरी है।"
+     "hi": "केस स्टडी 3: एक सस्पेंशन ब्रिज का मुख्य स्टील केबल दो सपोर्ट टावरों के बीच लटकता है। केबल का आकार बहुपद y = 1/100 x² − 4 से तैयार किया गया है, जहाँ y ब्रिज डेक के सापेक्ष केबल की ऊँचाई को दर्शाता है, और x मध्य बिंदु से क्षैतिज दूरी है।"
     },
     "parts": [
      {
       "q": {
        "en": "What type of polynomial curve models the suspension bridge cable?",
-       "hi": "सस्पेंशन ब्रिज केबल किस प्रकार के बहुपद वक्र द्वारा तैयार किया गया है?"
+       "hi": "सस्पेंशन ब्रिज केबल किस प्रकार के बहुपद वक्र से तैयार किया गया है?"
       },
       "options": [
        {
@@ -5829,12 +5893,12 @@
         "hi": "घात 2 है, रैखिक नहीं।"
        },
        {
-        "en": "Degree 2 with a = 1/100 > 0 gives a parabola opening upwards.",
-        "hi": "a = 1/100 > 0 के साथ घात 2 ऊपर की ओर खुलने वाला परवलय देती है।"
+        "en": "Correct. Degree 2 with a = 1/100 > 0 gives a parabola opening upwards.",
+        "hi": "सही। a = 1/100 > 0 के साथ घात 2 ऊपर की ओर खुलने वाला परवलय देती है।"
        },
        {
         "en": "a is positive, so it opens upwards, not downwards.",
-        "hi": "a धनात्मक है, अतः यह ऊपर खुलता है, नीचे नहीं।"
+        "hi": "a धनात्मक है, इसलिए यह ऊपर खुलता है, नीचे नहीं।"
        },
        {
         "en": "Degree is 2, not cubic.",
@@ -5868,8 +5932,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "1/100 x² − 4 = 0 ⟹ x² = 400 ⟹ x = ±20 metres.",
-        "hi": "1/100 x² − 4 = 0 ⟹ x² = 400 ⟹ x = ±20 मीटर।"
+        "en": "Correct. 1/100 x² − 4 = 0 ⟹ x² = 400 ⟹ x = ±20 metres.",
+        "hi": "सही। 1/100 x² − 4 = 0 ⟹ x² = 400 ⟹ x = ±20 मीटर।"
        },
        {
         "en": "Forgot to take the square root of 400.",
@@ -5912,19 +5976,19 @@
       "why": [
        {
         "en": "20 m is only half the span.",
-        "hi": "20 m केवल आधा फैलाव है।"
+        "hi": "20 m सिर्फ़ आधा फैलाव है।"
        },
        {
-        "en": "Calculation error.",
-        "hi": "गणना त्रुटि।"
+        "en": "30 m adds the root 20 to the x-value 10 instead of doubling it; span = 2 × 20 = 40 m.",
+        "hi": "30 m में 20 में 10 जोड़ दिया; स्पैन = 2 × 20 = 40 m।"
        },
        {
-        "en": "Span = 20 − (−20) = 40 metres.",
-        "hi": "फैलाव = 20 − (−20) = 40 मीटर।"
+        "en": "Correct. Span = 20 − (−20) = 40 metres.",
+        "hi": "सही। फैलाव = 20 − (−20) = 40 मीटर।"
        },
        {
         "en": "Overestimated span.",
-        "hi": "फैलाव का अधिक अनुमान।"
+        "hi": "फैलाव का ज़्यादा अनुमान।"
        }
       ]
      },
@@ -5954,8 +6018,8 @@
       "answer": 0,
       "why": [
        {
-        "en": "y = 1/100 (30)² − 4 = 900/100 − 4 = 9 − 4 = 5 metres.",
-        "hi": "y = 1/100 (30)² − 4 = 900/100 − 4 = 9 − 4 = 5 मीटर।"
+        "en": "Correct. y = 1/100 (30)² − 4 = 900/100 − 4 = 9 − 4 = 5 metres.",
+        "hi": "सही। y = 1/100 (30)² − 4 = 900/100 − 4 = 9 − 4 = 5 मीटर।"
        },
        {
         "en": "Forgot to subtract 4: 900/100 = 9.",
@@ -5979,7 +6043,7 @@
     "bloom": "analyse",
     "stem": {
      "en": "Case Study 4: A theme park roller coaster track is engineered along the curve y = x³ − 9x, where heights and horizontal distances are measured in decametres. Ground level is represented by y = 0.",
-     "hi": "केस स्टडी 4: एक थीम पार्क रोलर कोस्टर ट्रैक वक्र y = x³ − 9x के अनुसार डिज़ाइन किया गया है, जहाँ ऊँचाइयाँ और क्षैतिज दूरियाँ डेकामीटर में मापी जाती हैं। ज़मीनी स्तर y = 0 द्वारा दर्शाया गया है।"
+     "hi": "केस स्टडी 4: एक थीम पार्क रोलर कोस्टर ट्रैक वक्र y = x³ − 9x के अनुसार डिज़ाइन किया गया है, जहाँ ऊँचाइयाँ और क्षैतिज दूरियाँ डेकामीटर में मापी जाती हैं। ज़मीनी स्तर y = 0 से दर्शाया गया है।"
     },
     "parts": [
      {
@@ -6009,15 +6073,15 @@
       "why": [
        {
         "en": "Power 1 is present in 9x, but highest power is 3.",
-        "hi": "घात 1 9x में मौजूद है, परंतु उच्चतम घात 3 है।"
+        "hi": "घात 1 9x में मौजूद है, लेकिन उच्चतम घात 3 है।"
        },
        {
         "en": "Degree is 3, not 2.",
         "hi": "घात 3 है, 2 नहीं।"
        },
        {
-        "en": "Highest power of x in x³ − 9x is 3 (cubic).",
-        "hi": "x³ − 9x में x की उच्चतम घात 3 (त्रिघात) है।"
+        "en": "Correct. Highest power of x in x³ − 9x is 3 (cubic).",
+        "hi": "सही। x³ − 9x में x की उच्चतम घात 3 (त्रिघात) है।"
        },
        {
         "en": "There is no x⁴ term.",
@@ -6059,8 +6123,8 @@
         "hi": "इसके 3 भिन्न शून्यक हैं, 2 नहीं।"
        },
        {
-        "en": "x³ − 9x = x(x − 3)(x + 3) = 0 gives 3 distinct real zeroes: x = −3, 0, and 3.",
-        "hi": "x³ − 9x = x(x − 3)(x + 3) = 0 3 भिन्न वास्तविक शून्यक देता है: x = −3, 0, और 3।"
+        "en": "Correct. x³ − 9x = x(x − 3)(x + 3) = 0 gives 3 distinct real zeroes: x = −3, 0, and 3.",
+        "hi": "सही। x³ − 9x = x(x − 3)(x + 3) = 0 3 भिन्न वास्तविक शून्यक देता है: x = −3, 0, और 3।"
        },
        {
         "en": "It crosses the axis multiple times.",
@@ -6084,18 +6148,18 @@
        },
        {
         "en": "x = 3 and x = −3 only",
-        "hi": "केवल x = 3 और x = −3"
+        "hi": "सिर्फ़ x = 3 और x = −3"
        },
        {
         "en": "x = 0 only",
-        "hi": "केवल x = 0"
+        "hi": "सिर्फ़ x = 0"
        }
       ],
       "answer": 0,
       "why": [
        {
-        "en": "x(x² − 9) = 0 ⟹ x = 0, 3, −3.",
-        "hi": "x(x² − 9) = 0 ⟹ x = 0, 3, −3।"
+        "en": "Correct. x(x² − 9) = 0 ⟹ x = 0, 3, −3.",
+        "hi": "सही। x(x² − 9) = 0 ⟹ x = 0, 3, −3।"
        },
        {
         "en": "Forgot to take the square root of 9.",
@@ -6121,28 +6185,28 @@
     "why": [
      {
       "en": "Coincident roots mean the graph touches the x-axis at 1 point, so there is 1 zero. R fully explains A.",
-      "hi": "संपाती मूलों का अर्थ है कि आलेख x-अक्ष को 1 बिंदु पर छूता है, अतः 1 शून्यक है। R पूरी तरह A की व्याख्या करता है।"
+      "hi": "संपाती मूलों का अर्थ है कि आलेख x-अक्ष को 1 बिंदु पर छूता है, इसलिए 1 शून्यक है। R पूरी तरह A की व्याख्या करता है।"
      },
      {
-      "en": "R directly explains A.",
-      "hi": "R सीधे A की व्याख्या करता है।"
+      "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+      "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
      },
      {
-      "en": "Both are true.",
-      "hi": "दोनों सत्य हैं।"
+      "en": "R is true here, so an option that calls R false cannot be right.",
+      "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "A is true.",
-      "hi": "A सत्य है।"
+      "en": "A is true here, so an option that calls A false cannot be right.",
+      "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      }
     ],
     "assertion": {
      "en": "The quadratic polynomial p(x) = x² − 4x + 4 has only one zero.",
-     "hi": "द्विघात बहुपद p(x) = x² − 4x + 4 का केवल एक शून्यक है।"
+     "hi": "द्विघात बहुपद p(x) = x² − 4x + 4 का सिर्फ़ एक शून्यक है।"
     },
     "reason": {
      "en": "p(x) can be factored as (x − 2)², so the two zeroes coincide at x = 2.",
-     "hi": "p(x) का गुणनखंडन (x − 2)² के रूप में किया जा सकता है, अतः दोनों शून्यक x = 2 पर संपाती होते हैं।"
+     "hi": "p(x) का गुणनखंडन (x − 2)² के रूप में किया जा सकता है, इसलिए दोनों शून्यक x = 2 पर संपाती होते हैं।"
     }
    },
    {
@@ -6152,20 +6216,20 @@
     "answer": 3,
     "why": [
      {
-      "en": "A is false because degree 3 cannot have 4 intersections.",
-      "hi": "A ग़लत है क्योंकि घात 3 के 4 प्रतिच्छेद नहीं हो सकते।"
+      "en": "A is false here, so an option that calls both statements true cannot be right.",
+      "hi": "यहाँ A ग़लत है, इसलिए 'दोनों सही' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "A is false.",
-      "hi": "A ग़लत है।"
+      "en": "A is false here, so an option that calls both statements true cannot be right.",
+      "hi": "यहाँ A ग़लत है, इसलिए 'दोनों सही' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "A is false.",
-      "hi": "A ग़लत है।"
+      "en": "A is false but R is true here, so an option that calls A true and R false is wrong on both counts.",
+      "hi": "यहाँ A ग़लत है और R सही, इसलिए 'A सही, R ग़लत' वाला विकल्प दोनों तरफ़ से ग़लत है।"
      },
      {
       "en": "A is false (cubic has degree 3, so at most 3 zeroes). R is true.",
-      "hi": "A असत्य है (त्रिघात की घात 3 है, अतः अधिकतम 3 शून्यक)। R सत्य है।"
+      "hi": "A असत्य है (त्रिघात की घात 3 है, इसलिए अधिकतम 3 शून्यक)। R सत्य है।"
      }
     ],
     "assertion": {
@@ -6188,16 +6252,16 @@
       "hi": "चूँकि किसी वास्तविक संख्या का वर्ग −9 नहीं हो सकता, कोई वास्तविक शून्यक नहीं है। R सीधे A की व्याख्या करता है।"
      },
      {
-      "en": "R directly explains A.",
-      "hi": "R सीधे A की व्याख्या करता है।"
+      "en": "Both statements are true, but R is not a separate fact: it is exactly why A holds, so 'R does not explain A' is wrong.",
+      "hi": "A और R दोनों सही हैं, लेकिन R अलग तथ्य नहीं है: वही A की वजह है, इसलिए 'R, A को नहीं समझाता' वाला विकल्प ग़लत है।"
      },
      {
-      "en": "Both are true.",
-      "hi": "दोनों सत्य हैं।"
+      "en": "R is true here, so an option that calls R false cannot be right.",
+      "hi": "यहाँ R सही है, इसलिए 'R ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      },
      {
-      "en": "A is true.",
-      "hi": "A सत्य है।"
+      "en": "A is true here, so an option that calls A false cannot be right.",
+      "hi": "यहाँ A सही है, इसलिए 'A ग़लत' कहने वाला विकल्प नहीं चलेगा।"
      }
     ],
     "assertion": {
@@ -6239,8 +6303,8 @@
     "answer": 0,
     "why": [
      {
-      "en": "Product of reciprocal zeroes is α × (1/α) = 1. By formula, product = c/a = k/2. Therefore k/2 = 1 ⟹ k = 2.",
-      "hi": "व्युत्क्रम शून्यकों का गुणनफल 1 होता है। सूत्र से, गुणनफल = c/a = k/2। अतः k/2 = 1 ⟹ k = 2।"
+      "en": "Correct. Product of reciprocal zeroes is α × (1/α) = 1. By formula, product = c/a = k/2. Therefore k/2 = 1 ⟹ k = 2.",
+      "hi": "सही। व्युत्क्रम शून्यकों का गुणनफल 1 होता है। सूत्र से, गुणनफल = c/a = k/2। इसलिए k/2 = 1 ⟹ k = 2।"
      },
      {
       "en": "Sign mistake.",
@@ -6286,8 +6350,8 @@
     "answer": 0,
     "why": [
      {
-      "en": "α² + β² = (α + β)² − 2αβ = (7)² − 2(12) = 49 − 24 = 25.",
-      "hi": "α² + β² = (α + β)² − 2αβ = (7)² − 2(12) = 49 − 24 = 25।"
+      "en": "Correct. α² + β² = (α + β)² − 2αβ = (7)² − 2(12) = 49 − 24 = 25.",
+      "hi": "सही। α² + β² = (α + β)² − 2αβ = (7)² − 2(12) = 49 − 24 = 25।"
      },
      {
       "en": "Forgot to subtract 2αβ: 7² = 49.",
@@ -6340,8 +6404,8 @@
       "hi": "घात 1 रैखिक है।"
      },
      {
-      "en": "The degree of the zero polynomial 0 is not defined because 0 can be written as 0 · xⁿ for any power n.",
-      "hi": "शून्य बहुपद 0 की घात परिभाषित नहीं है क्योंकि 0 को किसी भी घात n के लिए 0 · xⁿ लिखा जा सकता है।"
+      "en": "Correct. The degree of the zero polynomial 0 is not defined because 0 can be written as 0 · xⁿ for any power n.",
+      "hi": "सही। शून्य बहुपद 0 की घात परिभाषित नहीं है क्योंकि 0 को किसी भी घात n के लिए 0 · xⁿ लिखा जा सकता है।"
      },
      {
       "en": "Degree must be an integer when defined.",
@@ -6368,7 +6432,7 @@
      },
      {
       "en": "√3 only",
-      "hi": "केवल √3"
+      "hi": "सिर्फ़ √3"
      },
      {
       "en": "9 and −9",
@@ -6382,8 +6446,8 @@
       "hi": "वर्गमूल लेना भूल गए: x² = 3 से x = ±√3 मिलता है, ±3 नहीं।"
      },
      {
-      "en": "x² − 3 = (x − √3)(x + √3) = 0 gives zeroes √3 and −√3.",
-      "hi": "x² − 3 = (x − √3)(x + √3) = 0 से शून्यक √3 और −√3 प्राप्त होते हैं।"
+      "en": "Correct. x² − 3 = (x − √3)(x + √3) = 0 gives zeroes √3 and −√3.",
+      "hi": "सही। x² − 3 = (x − √3)(x + √3) = 0 से शून्यक √3 और −√3 प्राप्त होते हैं।"
      },
      {
       "en": "Forgot the negative root.",
@@ -6424,8 +6488,8 @@
     "answer": 0,
     "why": [
      {
-      "en": "p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1.",
-      "hi": "p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1।"
+      "en": "Correct. p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1.",
+      "hi": "सही। p(x) = 4[x² − (−1/4)x + 1/4] = 4x² + x + 1।"
      },
      {
       "en": "Sign mistake on S.",
@@ -6471,19 +6535,19 @@
     "why": [
      {
       "en": "Only counting the touching point is wrong.",
-      "hi": "केवल स्पर्श बिंदु को गिनना ग़लत है।"
+      "hi": "सिर्फ़ स्पर्श बिंदु को गिनना ग़लत है।"
      },
      {
       "en": "Only counting cuts is wrong.",
-      "hi": "केवल प्रतिच्छेदों को गिनना ग़लत है।"
+      "hi": "सिर्फ़ प्रतिच्छेदों को गिनना ग़लत है।"
      },
      {
-      "en": "Total contact points on the x-axis = 1 touching + 2 cuts = 3 zeroes.",
-      "hi": "x-अक्ष पर कुल संपर्क बिंदु = 1 स्पर्श + 2 प्रतिच्छेद = 3 शून्यक।"
+      "en": "Correct. Total contact points on the x-axis = 1 touching + 2 cuts = 3 zeroes.",
+      "hi": "सही। x-अक्ष पर कुल संपर्क बिंदु = 1 स्पर्श + 2 प्रतिच्छेद = 3 शून्यक।"
      },
      {
       "en": "Overcounted.",
-      "hi": "अधिक गिनती की गई।"
+      "hi": "ज़्यादा गिनती की गई।"
      }
     ]
    },
@@ -6516,8 +6580,8 @@
     "answer": 0,
     "why": [
      {
-      "en": "Sum = −b/a = −(−8)/2 = 8/2 = 4.",
-      "hi": "योग = −b/a = −(−8)/2 = 8/2 = 4।"
+      "en": "Correct. Sum = −b/a = −(−8)/2 = 8/2 = 4.",
+      "hi": "सही। योग = −b/a = −(−8)/2 = 8/2 = 4।"
      },
      {
       "en": "Forgot the negative sign: −(−8) = +8.",
@@ -6528,8 +6592,8 @@
       "hi": "3 शून्यकों का गुणनफल है, योग नहीं।"
      },
      {
-      "en": "Calculation error.",
-      "hi": "गणना त्रुटि।"
+      "en": "−3 is the product c/a = 6/2 = 3 with a sign slip, not the sum.",
+      "hi": "−3 गुणनफल c/a = 6/2 = 3 का चिह्न-भ्रम है, योग नहीं।"
      }
     ]
    },
@@ -6566,12 +6630,12 @@
       "hi": "ग़लत गणना।"
      },
      {
-      "en": "Product = c/a = 6/k. Given 6/k = 3 ⟹ 3k = 6 ⟹ k = 2.",
-      "hi": "गुणनफल = c/a = 6/k। दिया है 6/k = 3 ⟹ 3k = 6 ⟹ k = 2।"
+      "en": "Correct. Product = c/a = 6/k. Given 6/k = 3 ⟹ 3k = 6 ⟹ k = 2.",
+      "hi": "सही। गुणनफल = c/a = 6/k। दिया है 6/k = 3 ⟹ 3k = 6 ⟹ k = 2।"
      },
      {
-      "en": "Calculation error.",
-      "hi": "गणना त्रुटि।"
+      "en": "3 is the given product, not k; 6/k = 3 gives k = 2.",
+      "hi": "3 दिया हुआ गुणनफल है, k नहीं; 6/k = 3 से k = 2।"
      },
      {
       "en": "Sign mistake.",
@@ -6586,11 +6650,11 @@
     "marks": 2,
     "q": {
      "en": "Find the zeroes of the quadratic polynomial 4s² − 4s + 1, and verify the relationship between the zeroes and the coefficients.",
-     "hi": "द्विघात बहुपद 4s² − 4s + 1 के शून्यक ज्ञात कीजिए, और शून्यकों तथा गुणांकों के बीच संबंध की जाँच कीजिए।"
+     "hi": "द्विघात बहुपद 4s² − 4s + 1 के शून्यक ज्ञात कीजिए, और शून्यकों और गुणांकों के बीच संबंध की जाँच कीजिए।"
     },
     "model": {
      "en": "Step 1: Set 4s² − 4s + 1 = 0. Factorise as a perfect square: (2s − 1)² = 0. This gives 2s − 1 = 0, so s = 1/2 and s = 1/2. The zeroes are α = 1/2 and β = 1/2. Step 2: Verification of sum: α + β = 1/2 + 1/2 = 1. By formula: −b/a = −(−4)/4 = 4/4 = 1. Step 3: Verification of product: αβ = (1/2) × (1/2) = 1/4. By formula: c/a = 1/4. Both relationships are verified.",
-     "hi": "स्टेप 1: 4s² − 4s + 1 = 0 रखिए। पूर्ण वर्ग के रूप में गुणनखंडन कीजिए: (2s − 1)² = 0। इससे 2s − 1 = 0, अतः s = 1/2 और s = 1/2 मिलता है। शून्यक α = 1/2 और β = 1/2 हैं। स्टेप 2: योग का सत्यापन: α + β = 1/2 + 1/2 = 1। सूत्र से: −b/a = −(−4)/4 = 4/4 = 1। स्टेप 3: गुणनफल का सत्यापन: αβ = (1/2) × (1/2) = 1/4। सूत्र से: c/a = 1/4। दोनों संबंध सत्यापित हैं।"
+     "hi": "स्टेप 1: 4s² − 4s + 1 = 0 रखिए। पूर्ण वर्ग के रूप में गुणनखंडन कीजिए: (2s − 1)² = 0। इससे 2s − 1 = 0, इसलिए s = 1/2 और s = 1/2 मिलता है। शून्यक α = 1/2 और β = 1/2 हैं। स्टेप 2: योग का सत्यापन: α + β = 1/2 + 1/2 = 1। सूत्र से: −b/a = −(−4)/4 = 4/4 = 1। स्टेप 3: गुणनफल का सत्यापन: αβ = (1/2) × (1/2) = 1/4। सूत्र से: c/a = 1/4। दोनों संबंध सत्यापित हैं।"
     },
     "rubric": [
      {
@@ -6610,7 +6674,7 @@
     "marks": 2,
     "q": {
      "en": "Find the zeroes of the quadratic polynomial 6x² − 3 − 7x and verify the relationship between the zeroes and the coefficients.",
-     "hi": "द्विघात बहुपद 6x² − 3 − 7x के शून्यक ज्ञात कीजिए और शून्यकों तथा गुणांकों के बीच संबंध की जाँच कीजिए।"
+     "hi": "द्विघात बहुपद 6x² − 3 − 7x के शून्यक ज्ञात कीजिए और शून्यकों और गुणांकों के बीच संबंध की जाँच कीजिए।"
     },
     "model": {
      "en": "Step 1: Rearrange into standard descending order: p(x) = 6x² − 7x − 3. Step 2: Factorise by splitting the middle term: 6x² − 9x + 2x − 3 = 3x(2x − 3) + 1(2x − 3) = (2x − 3)(3x + 1) = 0. Setting factors to zero gives zeroes α = 3/2 and β = −1/3. Step 3: Verify sum: α + β = 3/2 + (−1/3) = (9 − 2)/6 = 7/6. Formula: −b/a = −(−7)/6 = 7/6. Step 4: Verify product: αβ = (3/2) × (−1/3) = −3/6 = −1/2. Formula: c/a = −3/6 = −1/2. Both relations are verified.",
@@ -6619,11 +6683,11 @@
     "rubric": [
      {
       "en": "Rearranges to 6x² − 7x − 3 and factorises to find zeroes 3/2 and −1/3.",
-      "hi": "6x² − 7x − 3 में व्यवस्थित करता है और गुणनखंडन करके शून्यक 3/2 तथा −1/3 निकालता है।"
+      "hi": "6x² − 7x − 3 में व्यवस्थित करता है और गुणनखंडन करके शून्यक 3/2 और −1/3 निकालता है।"
      },
      {
       "en": "Correctly verifies sum = 7/6 = −b/a and product = −1/2 = c/a.",
-      "hi": "योग = 7/6 = −b/a तथा गुणनफल = −1/2 = c/a का सही सत्यापन करता है।"
+      "hi": "योग = 7/6 = −b/a और गुणनफल = −1/2 = c/a का सही सत्यापन करता है।"
      }
     ]
    },
@@ -6662,7 +6726,7 @@
     },
     "model": {
      "en": "Step 1: For p(x) = x² − 5x + 6, identify coefficients: a = 1, b = −5, c = 6. Step 2: Find sum and product from coefficients: α + β = −b/a = −(−5)/1 = 5; αβ = c/a = 6/1 = 6. Step 3: Express 1/α + 1/β using a common denominator: 1/α + 1/β = (α + β)/(αβ). Step 4: Substitute the values: 1/α + 1/β = 5/6.",
-     "hi": "स्टेप 1: p(x) = x² − 5x + 6 के लिए गुणांक पहचानिए: a = 1, b = −5, c = 6। स्टेप 2: गुणांकों से योग और गुणनफल निकालिए: α + β = 5 तथा αβ = 6। स्टेप 3: उभयनिष्ठ हर लेकर लिखिए: 1/α + 1/β = (α + β)/(αβ)। स्टेप 4: मान रखिए: 1/α + 1/β = 5/6।"
+     "hi": "स्टेप 1: p(x) = x² − 5x + 6 के लिए गुणांक पहचानिए: a = 1, b = −5, c = 6। स्टेप 2: गुणांकों से योग और गुणनफल निकालिए: α + β = 5 और αβ = 6। स्टेप 3: उभयनिष्ठ हर लेकर लिखिए: 1/α + 1/β = (α + β)/(αβ)। स्टेप 4: मान रखिए: 1/α + 1/β = 5/6।"
     },
     "rubric": [
      {
@@ -6686,12 +6750,12 @@
     },
     "model": {
      "en": "Step 1: From the given polynomial 2x² − 5x + 7, find the sum and product of the original zeroes: α + β = −(−5)/2 = 5/2, and αβ = 7/2. Step 2: Let S' be the sum of the new zeroes: S' = (2α + 3β) + (3α + 2β) = 5α + 5β = 5(α + β) = 5 × (5/2) = 25/2. Step 3: Let P' be the product of the new zeroes: P' = (2α + 3β)(3α + 2β) = 6α² + 4αβ + 9αβ + 6β² = 6(α² + β²) + 13αβ. Step 4: Express α² + β² as (α + β)² − 2αβ: α² + β² = (5/2)² − 2(7/2) = 25/4 − 14/2 = 25/4 − 28/4 = −3/4. Then P' = 6(−3/4) + 13(7/2) = −18/4 + 91/2 = −9/2 + 91/2 = 82/2 = 41. Step 5: The required quadratic polynomial is: p'(x) = k[x² − S'x + P'] = k[x² − 25/2 x + 41]. Choosing k = 2 gives 2x² − 25x + 82.",
-     "hi": "स्टेप 1: दिए गए बहुपद 2x² − 5x + 7 से मूल शून्यकों का योग और गुणनफल निकालिए: α + β = 5/2 तथा αβ = 7/2। स्टेप 2: नए शून्यकों का योग S' ज्ञात कीजिए: S' = (2α + 3β) + (3α + 2β) = 5(α + β) = 5 × (5/2) = 25/2। स्टेप 3: नए शून्यकों का गुणनफल P' ज्ञात कीजिए: P' = (2α + 3β)(3α + 2β) = 6(α² + β²) + 13αβ। स्टेप 4: α² + β² = (α + β)² − 2αβ = (5/2)² − 2(7/2) = 25/4 − 7 = −3/4। अतः P' = 6(−3/4) + 13(7/2) = −9/2 + 91/2 = 82/2 = 41। स्टेप 5: अभीष्ट द्विघात बहुपद है: p'(x) = k[x² − S'x + P'] = k[x² − 25/2 x + 41]। k = 2 चुनने पर 2x² − 25x + 82 प्राप्त होता है।"
+     "hi": "स्टेप 1: दिए गए बहुपद 2x² − 5x + 7 से मूल शून्यकों का योग और गुणनफल निकालिए: α + β = 5/2 और αβ = 7/2। स्टेप 2: नए शून्यकों का योग S' ज्ञात कीजिए: S' = (2α + 3β) + (3α + 2β) = 5(α + β) = 5 × (5/2) = 25/2। स्टेप 3: नए शून्यकों का गुणनफल P' ज्ञात कीजिए: P' = (2α + 3β)(3α + 2β) = 6(α² + β²) + 13αβ। स्टेप 4: α² + β² = (α + β)² − 2αβ = (5/2)² − 2(7/2) = 25/4 − 7 = −3/4। इसलिए P' = 6(−3/4) + 13(7/2) = −9/2 + 91/2 = 82/2 = 41। स्टेप 5: अभीष्ट द्विघात बहुपद है: p'(x) = k[x² − S'x + P'] = k[x² − 25/2 x + 41]। k = 2 चुनने पर 2x² − 25x + 82 प्राप्त होता है।"
     },
     "rubric": [
      {
       "en": "Finds original sum α + β = 5/2 and product αβ = 7/2.",
-      "hi": "मूल योग α + β = 5/2 तथा गुणनफल αβ = 7/2 निकालता है।"
+      "hi": "मूल योग α + β = 5/2 और गुणनफल αβ = 7/2 निकालता है।"
      },
      {
       "en": "Calculates the sum of new zeroes S' = 5(α + β) = 25/2.",

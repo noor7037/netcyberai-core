@@ -1,0 +1,2042 @@
+{
+ "chapter_key": "u.c10.computer_applications.ca165.ch03",
+ "class": 10,
+ "subject_id": "computer_applications",
+ "title": "Cyber Ethics",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Cyber ethics and netiquettes",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-netiquette"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Software licences and the open source software movement",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-licences"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Intellectual property rights, plagiarism and digital property rights",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-ipr"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Freedom of information and the digital divide",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-divide"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "E-commerce: privacy, fraud and secure data transmission",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-ecommerce"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Cyber crime: phishing, identity theft, cyberbullying, hacking and malware",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-crimes"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Digital footprint, privacy and safe practices online",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-footprint"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8",
+   "title": "E-waste and its safe disposal",
+   "labs": [
+    "c10-computer_applications-ca165-ch03-ewaste"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-computer_applications-ca165-ch03-netiquette",
+   "topic": "1",
+   "template": "scenario",
+   "title": {
+    "en": "Good manners online",
+    "hi": "Online अच्छे तौर-तरीक़े"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "A Class 10 student in online classes and class email",
+     "hi": "Online classes और class email वाला Class 10 छात्र"
+    },
+    "scenes": [
+     {
+      "id": "mail",
+      "text": {
+       "en": "You must email your science teacher to ask for an extension on a project. How do you write it?",
+       "hi": "तुम्हें science टीचर को project की तारीख़ बढ़ाने के लिए email करना है। कैसे लिखोगे?"
+      },
+      "choices": [
+       {
+        "id": "clear",
+        "text": {
+         "en": "A clear subject, a greeting, a short polite request and your name",
+         "hi": "साफ़ subject, अभिवादन, छोटा विनम्र अनुरोध और अपना नाम"
+        },
+        "next": "class",
+        "good": true,
+        "feedback": {
+         "en": "A clear subject and a polite, short message respect the reader's time.",
+         "hi": "साफ़ subject और विनम्र, छोटा message पढ़ने वाले के समय का सम्मान करता है।"
+        }
+       },
+       {
+        "id": "caps",
+        "text": {
+         "en": "No subject, all in capitals: 'NEED MORE TIME!!!'",
+         "hi": "बिना subject, सब बड़े अक्षरों में: 'NEED MORE TIME!!!'"
+        },
+        "next": "class",
+        "feedback": {
+         "en": "Capitals read as shouting, and no subject makes the mail easy to miss.",
+         "hi": "बड़े अक्षर चिल्लाने जैसे लगते हैं, और subject न हो तो mail छूट सकता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "class",
+      "text": {
+       "en": "In a live online class of 40 students, you want to ask a question. What do you do?",
+       "hi": "40 छात्रों की live online class में तुम्हें सवाल पूछना है। क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "hand",
+        "text": {
+         "en": "Use 'raise hand' or the chat, and unmute only when asked",
+         "hi": "'raise hand' या chat इस्तेमाल करो, और कहने पर ही unmute करो"
+        },
+        "next": "fwd",
+        "good": true,
+        "feedback": {
+         "en": "Waiting your turn keeps the class easy to follow for everyone.",
+         "hi": "अपनी बारी का इंतज़ार करने से class सबके लिए आसान रहती है।"
+        }
+       },
+       {
+        "id": "talk",
+        "text": {
+         "en": "Unmute and talk over the teacher",
+         "hi": "Unmute करके टीचर के बीच में बोलो"
+        },
+        "next": "fwd",
+        "feedback": {
+         "en": "Talking over others is as rude online as in a classroom.",
+         "hi": "दूसरों के बीच में बोलना online भी उतना ही बुरा है जितना class में।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "fwd",
+      "text": {
+       "en": "A message in the class group says the exam is cancelled, with no source. What do you do?",
+       "hi": "Class group में एक message कहता है कि exam रद्द है, बिना किसी source के। क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "check",
+        "text": {
+         "en": "Check the school's official notice before sharing anything",
+         "hi": "कुछ भी शेयर करने से पहले स्कूल का आधिकारिक notice जाँचो"
+        },
+        "next": "photo",
+        "good": true,
+        "feedback": {
+         "en": "Checking facts stops rumours from spreading.",
+         "hi": "तथ्य जाँचने से अफ़वाहें नहीं फैलतीं।"
+        }
+       },
+       {
+        "id": "share",
+        "text": {
+         "en": "Forward it to every group at once",
+         "hi": "तुरंत हर group में भेज दो"
+        },
+        "next": "photo",
+        "feedback": {
+         "en": "Unchecked forwards spread rumours and worry.",
+         "hi": "बिना जाँचे forwards अफ़वाह और चिंता फैलाते हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "photo",
+      "text": {
+       "en": "You have a funny photo of a classmate from the school trip. Should you post it on social media?",
+       "hi": "तुम्हारे पास school trip की एक सहपाठी की मज़ेदार फ़ोटो है। क्या उसे social media पर डालना चाहिए?"
+      },
+      "choices": [
+       {
+        "id": "ask",
+        "text": {
+         "en": "Only if the classmate agrees",
+         "hi": "सिर्फ़ तब, जब सहपाठी राज़ी हो"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "A person's photo is theirs to share. Ask first.",
+         "hi": "किसी की फ़ोटो शेयर करने का हक़ उसी का है। पहले पूछो।"
+        }
+       },
+       {
+        "id": "post",
+        "text": {
+         "en": "Post it with a joke caption",
+         "hi": "मज़ाक़ वाले caption के साथ डाल दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "It can embarrass or hurt them, and posts are hard to remove.",
+         "hi": "इससे वे शर्मिंदा या दुखी हो सकते हैं, और posts हटाना मुश्किल है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Why does typing a whole message in CAPITAL LETTERS seem rude?",
+      "hi": "पूरा message बड़े अक्षरों (CAPITAL LETTERS) में टाइप करना बुरा क्यों लगता है?"
+     },
+     "options": [
+      {
+       "id": "shout",
+       "en": "It reads like shouting",
+       "hi": "यह चिल्लाने जैसा लगता है"
+      },
+      {
+       "id": "long",
+       "en": "It is longer",
+       "hi": "यह लंबा होता है"
+      },
+      {
+       "id": "data",
+       "en": "It uses more data",
+       "hi": "इसमें ज़्यादा data लगता है"
+      }
+     ],
+     "answer": "shout"
+    },
+    {
+     "kind": "do",
+     "target": "choice:mail:clear",
+     "expect": "chose:clear",
+     "say": {
+      "en": "Choose how to write to the teacher.",
+      "hi": "टीचर को लिखने का तरीक़ा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:class:hand",
+     "expect": "chose:hand",
+     "say": {
+      "en": "Choose how to ask in the online class.",
+      "hi": "Online class में पूछने का तरीक़ा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:fwd:check",
+     "expect": "chose:check",
+     "say": {
+      "en": "Choose what to do with the rumour.",
+      "hi": "अफ़वाह का क्या करोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:photo:ask",
+     "expect": "chose:ask",
+     "say": {
+      "en": "Choose what to do with the photo.",
+      "hi": "फ़ोटो का क्या करोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Netiquette (net + etiquette) means good manners on the Internet: be polite and respectful, write clearly with a proper subject, avoid ALL CAPS, respect people's time and privacy, check facts before sharing, ask before posting anyone's photo, give credit for others' work and never troll, spam or bully.",
+      "hi": "Netiquette (net + etiquette) यानी इंटरनेट पर अच्छे तौर-तरीक़े: विनम्र और सम्मानजनक रहो, साफ़ और सही subject के साथ लिखो, सब बड़े अक्षरों से बचो, लोगों के समय और privacy का सम्मान करो, शेयर करने से पहले तथ्य जाँचो, किसी की फ़ोटो डालने से पहले पूछो, दूसरों के काम का श्रेय दो और कभी troll, spam या bully मत करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is good netiquette in an email?",
+        "hi": "Email में अच्छा netiquette कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A clear subject line",
+         "hi": "साफ़ subject line"
+        },
+        {
+         "en": "Writing in capitals",
+         "hi": "बड़े अक्षरों में लिखना"
+        },
+        {
+         "en": "Forwarding it to everyone",
+         "hi": "सबको forward करना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A clear subject tells the reader what the mail is about.",
+        "hi": "साफ़ subject पढ़ने वाले को बताता है कि mail किस बारे में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Capitals read as shouting.",
+         "hi": "बड़े अक्षर चिल्लाने जैसे लगते हैं।"
+        },
+        {
+         "en": "That spreads mail people did not ask for.",
+         "hi": "इससे बिना माँगी mail फैलती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and make the poor choice each time. Which feedback surprised you most?",
+      "hi": "फिर से शुरू करो और हर बार ग़लत चुनाव करो। किस feedback ने तुम्हें सबसे ज़्यादा चौंकाया?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-licences",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Which kind of software licence?",
+    "hi": "किस तरह का software licence?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "prop",
+      "label": {
+       "en": "Proprietary",
+       "hi": "प्रोप्राइटरी (मालिकाना)"
+      }
+     },
+     {
+      "id": "free",
+      "label": {
+       "en": "Freeware",
+       "hi": "फ़्रीवेयर"
+      }
+     },
+     {
+      "id": "share",
+      "label": {
+       "en": "Shareware",
+       "hi": "शेयरवेयर"
+      }
+     },
+     {
+      "id": "foss",
+      "label": {
+       "en": "Open source (FOSS)",
+       "hi": "ओपन सोर्स (FOSS)"
+      }
+     },
+     {
+      "id": "pub",
+      "label": {
+       "en": "Public domain",
+       "hi": "पब्लिक डोमेन"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "win",
+      "text": {
+       "en": "Paid, and its source code is secret",
+       "hi": "पैसे देकर, और source code गुप्त"
+      },
+      "bin": "prop",
+      "why": {
+       "en": "The company owns and controls the code.",
+       "hi": "कंपनी कोड की मालिक है और उसे नियंत्रित करती है।"
+      }
+     },
+     {
+      "id": "office",
+      "text": {
+       "en": "A paid office suite you may not copy",
+       "hi": "पैसे वाला office suite जिसे कॉपी नहीं कर सकते"
+      },
+      "bin": "prop",
+      "why": {
+       "en": "Copying breaks the licence.",
+       "hi": "कॉपी करना licence तोड़ता है।"
+      }
+     },
+     {
+      "id": "reader",
+      "text": {
+       "en": "Free to use, but code closed and no changes",
+       "hi": "इस्तेमाल मुफ़्त, पर कोड बंद, बदलाव नहीं"
+      },
+      "bin": "free",
+      "why": {
+       "en": "Free of cost, not free to change.",
+       "hi": "क़ीमत मुफ़्त, बदलने की आज़ादी नहीं।"
+      }
+     },
+     {
+      "id": "trial",
+      "text": {
+       "en": "Try free for 30 days, then pay to go on",
+       "hi": "30 दिन मुफ़्त आज़माओ, फिर आगे के लिए पैसे दो"
+      },
+      "bin": "share",
+      "why": {
+       "en": "Try before you buy.",
+       "hi": "ख़रीदने से पहले आज़माओ।"
+      }
+     },
+     {
+      "id": "nag",
+      "text": {
+       "en": "Free version reminds you to buy the full one",
+       "hi": "मुफ़्त version पूरा ख़रीदने की याद दिलाता है"
+      },
+      "bin": "share",
+      "why": {
+       "en": "Shareware asks you to pay after trying.",
+       "hi": "Shareware आज़माने के बाद पैसे माँगता है।"
+      }
+     },
+     {
+      "id": "linux",
+      "text": {
+       "en": "Linux: anyone may study, change and share it",
+       "hi": "Linux: कोई भी पढ़, बदल और शेयर कर सकता है"
+      },
+      "bin": "foss",
+      "why": {
+       "en": "Open source code comes with these freedoms.",
+       "hi": "Open source कोड के साथ ये आज़ादियाँ मिलती हैं।"
+      }
+     },
+     {
+      "id": "lo",
+      "text": {
+       "en": "LibreOffice: free, with open source code",
+       "hi": "LibreOffice: मुफ़्त, open source कोड के साथ"
+      },
+      "bin": "foss",
+      "why": {
+       "en": "FOSS: free and open source software.",
+       "hi": "FOSS: free and open source software।"
+      }
+     },
+     {
+      "id": "old",
+      "text": {
+       "en": "Copyright has ended; anyone may use it freely",
+       "hi": "Copyright ख़त्म हो चुका; कोई भी आज़ादी से इस्तेमाल करे"
+      },
+      "bin": "pub",
+      "why": {
+       "en": "Work no one owns any more is public domain.",
+       "hi": "जिस काम का अब कोई मालिक नहीं, वह public domain है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which kind lets you read the code, change it and share your changed version?",
+      "hi": "किस प्रकार में तुम कोड पढ़कर, बदलकर और बदला हुआ version शेयर कर सकते हो?"
+     },
+     "options": [
+      {
+       "id": "foss",
+       "en": "Open source",
+       "hi": "ओपन सोर्स"
+      },
+      {
+       "id": "free",
+       "en": "Freeware",
+       "hi": "फ़्रीवेयर"
+      },
+      {
+       "id": "prop",
+       "en": "Proprietary",
+       "hi": "प्रोप्राइटरी"
+      }
+     ],
+     "answer": "foss"
+    },
+    {
+     "kind": "do",
+     "target": "card:reader",
+     "expect": "correct:reader",
+     "say": {
+      "en": "Place the free-but-closed card.",
+      "hi": "मुफ़्त-पर-बंद वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:trial",
+     "expect": "correct:trial",
+     "say": {
+      "en": "Place the 30-day trial card.",
+      "hi": "30 दिन वाले trial का कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A software licence is the legal permission that says how you may use software. Proprietary: owned by a company, usually paid, code secret, no copying. Freeware: free of cost but closed; you may not change it. Shareware: free to try for a time, then pay. Open source (FOSS): the code is open and you are free to use, study, change and share it, as with Linux, LibreOffice, Firefox and Python. Public domain: no copyright at all.",
+      "hi": "Software licence वह क़ानूनी अनुमति है जो बताती है कि software कैसे इस्तेमाल कर सकते हो। Proprietary: किसी कंपनी का, अक्सर पैसे वाला, कोड गुप्त, कॉपी नहीं। Freeware: क़ीमत मुफ़्त पर बंद; बदल नहीं सकते। Shareware: कुछ समय मुफ़्त आज़माओ, फिर पैसे दो। Open source (FOSS): कोड खुला है और तुम इसे इस्तेमाल करने, पढ़ने, बदलने और शेयर करने को आज़ाद हो, जैसे Linux, LibreOffice, Firefox और Python। Public domain: कोई copyright नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Is freeware the same as open source software?",
+        "hi": "क्या freeware और open source software एक ही हैं?"
+       },
+       "options": [
+        {
+         "en": "Yes: both are free",
+         "hi": "हाँ: दोनों मुफ़्त हैं"
+        },
+        {
+         "en": "No: freeware costs nothing but its code is closed",
+         "hi": "नहीं: freeware मुफ़्त है पर उसका कोड बंद है"
+        },
+        {
+         "en": "Yes: both are paid",
+         "hi": "हाँ: दोनों पैसे वाले हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Open source gives freedom with the code; freeware gives only free use.",
+        "hi": "Open source कोड के साथ आज़ादी देता है; freeware सिर्फ़ मुफ़्त इस्तेमाल।"
+       },
+       "wrong": [
+        {
+         "en": "Free of cost is not the same as free to change.",
+         "hi": "मुफ़्त क़ीमत, बदलने की आज़ादी जैसी नहीं।"
+        },
+        "",
+        {
+         "en": "Neither has to be paid for.",
+         "hi": "दोनों में से किसी के लिए पैसे ज़रूरी नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at three programs on a computer you use. Find each one's licence in its Help > About box. Which kinds are they?",
+      "hi": "जिस कंप्यूटर को तुम इस्तेमाल करते हो उसके तीन programs देखो। हर एक का licence उसके Help > About box में ढूँढो। वे किस प्रकार के हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-ipr",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Rights over ideas and creations",
+    "hi": "विचारों और रचनाओं पर अधिकार"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "copy",
+      "left": {
+       "en": "Copyright",
+       "hi": "कॉपीराइट (copyright)"
+      },
+      "right": {
+       "en": "Protects creative work: books, songs, films, photos, software code",
+       "hi": "रचनात्मक काम की रक्षा: किताबें, गाने, फ़िल्में, फ़ोटो, software कोड"
+      },
+      "why": {
+       "en": "In India it usually lasts the author's life plus 60 years.",
+       "hi": "भारत में यह अक्सर लेखक के जीवन और उसके बाद 60 साल तक चलता है।"
+      }
+     },
+     {
+      "id": "pat",
+      "left": {
+       "en": "Patent",
+       "hi": "पेटेंट (patent)"
+      },
+      "right": {
+       "en": "Protects a new invention for 20 years",
+       "hi": "नए आविष्कार की 20 साल तक रक्षा"
+      },
+      "why": {
+       "en": "Others may not make or sell it without permission.",
+       "hi": "बिना अनुमति दूसरे उसे बना या बेच नहीं सकते।"
+      }
+     },
+     {
+      "id": "tm",
+      "left": {
+       "en": "Trademark",
+       "hi": "ट्रेडमार्क (trademark)"
+      },
+      "right": {
+       "en": "Protects a brand's name, logo or slogan",
+       "hi": "ब्रांड के नाम, logo या नारे की रक्षा"
+      },
+      "why": {
+       "en": "It tells buyers who made the product.",
+       "hi": "यह ख़रीदार को बताता है कि उत्पाद किसने बनाया।"
+      }
+     },
+     {
+      "id": "plag",
+      "left": {
+       "en": "Plagiarism",
+       "hi": "प्लेजियरिज़्म (plagiarism)"
+      },
+      "right": {
+       "en": "Presenting someone else's work as your own",
+       "hi": "किसी और के काम को अपना बताना"
+      },
+      "why": {
+       "en": "It is dishonest even when it is not illegal.",
+       "hi": "यह बेईमानी है, चाहे ग़ैरक़ानूनी न भी हो।"
+      }
+     },
+     {
+      "id": "cite",
+      "left": {
+       "en": "Citation",
+       "hi": "सिटेशन (citation)"
+      },
+      "right": {
+       "en": "Naming the source you took words or ideas from",
+       "hi": "जिस source से शब्द या विचार लिए, उसका नाम देना"
+      },
+      "why": {
+       "en": "Citing gives credit and avoids plagiarism.",
+       "hi": "Source बताने से श्रेय मिलता है और plagiarism से बचते हो।"
+      }
+     },
+     {
+      "id": "cc",
+      "left": {
+       "en": "Creative Commons",
+       "hi": "क्रिएटिव कॉमन्स (Creative Commons)"
+      },
+      "right": {
+       "en": "A licence that lets others reuse work on stated conditions",
+       "hi": "बताई शर्तों पर दूसरों को काम दोबारा इस्तेमाल करने देने वाला licence"
+      },
+      "why": {
+       "en": "For example, reuse allowed if you give credit.",
+       "hi": "जैसे, श्रेय दो तो दोबारा इस्तेमाल चलेगा।"
+      }
+     },
+     {
+      "id": "drm",
+      "left": {
+       "en": "Digital rights management",
+       "hi": "डिजिटल राइट्स मैनेजमेंट (DRM)"
+      },
+      "right": {
+       "en": "Technology that limits copying of e-books, music and films",
+       "hi": "e-books, गानों और फ़िल्मों की कॉपी रोकने वाली तकनीक"
+      },
+      "why": {
+       "en": "It protects digital property.",
+       "hi": "यह digital संपत्ति की रक्षा करती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A company invents a new kind of water filter. Which right protects the invention?",
+      "hi": "एक कंपनी नए तरह का water filter बनाती है। आविष्कार की रक्षा कौन-सा अधिकार करता है?"
+     },
+     "options": [
+      {
+       "id": "pat",
+       "en": "Patent",
+       "hi": "पेटेंट"
+      },
+      {
+       "id": "copy",
+       "en": "Copyright",
+       "hi": "कॉपीराइट"
+      },
+      {
+       "id": "tm",
+       "en": "Trademark",
+       "hi": "ट्रेडमार्क"
+      }
+     ],
+     "answer": "pat"
+    },
+    {
+     "kind": "do",
+     "target": "left:plag",
+     "expect": "matched:plag",
+     "say": {
+      "en": "Tap Plagiarism, then what it means.",
+      "hi": "Plagiarism दबाओ, फिर उसका मतलब।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:cite",
+     "expect": "matched:cite",
+     "say": {
+      "en": "Now match Citation.",
+      "hi": "अब Citation मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Intellectual property is creation of the mind: writing, art, music, inventions, designs, brand names and software. Intellectual property rights (IPR) protect it: copyright for creative works, patents for inventions, trademarks for brands. Digital property such as e-books, songs, videos and code is protected the same way, sometimes with DRM. Plagiarism is passing off others' work as yours; avoid it by quoting, citing the source or writing ideas in your own words.",
+      "hi": "Intellectual property दिमाग़ की रचना है: लेखन, कला, संगीत, आविष्कार, design, ब्रांड के नाम और software। Intellectual property rights (IPR) इसकी रक्षा करते हैं: रचनात्मक काम के लिए copyright, आविष्कार के लिए patent, ब्रांड के लिए trademark। e-books, गाने, वीडियो और कोड जैसी digital संपत्ति की रक्षा भी ऐसे ही होती है, कभी-कभी DRM से। Plagiarism दूसरों के काम को अपना बताना है; इससे बचने के लिए उद्धरण दो, source बताओ या विचार अपने शब्दों में लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Copying a paragraph from a website into your project without naming the site is…",
+        "hi": "किसी website का पैराग्राफ़ बिना site का नाम लिए अपने project में कॉपी करना क्या है?"
+       },
+       "options": [
+        {
+         "en": "a patent",
+         "hi": "पेटेंट"
+        },
+        {
+         "en": "a citation",
+         "hi": "सिटेशन"
+        },
+        {
+         "en": "plagiarism",
+         "hi": "plagiarism (नक़ल)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Using words without credit is plagiarism.",
+        "hi": "बिना श्रेय दिए शब्द इस्तेमाल करना plagiarism है।"
+       },
+       "wrong": [
+        {
+         "en": "Patents protect inventions.",
+         "hi": "Patent आविष्कारों की रक्षा करते हैं।"
+        },
+        {
+         "en": "A citation would name the site.",
+         "hi": "Citation में site का नाम होता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a picture you want for a project. Find out who made it and what licence it has. How would you credit it?",
+      "hi": "Project के लिए एक चित्र चुनो। पता करो उसे किसने बनाया और उसका licence क्या है। तुम उसका श्रेय कैसे दोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-divide",
+   "topic": "4",
+   "template": "sort",
+   "title": {
+    "en": "The digital divide: causes and bridges",
+    "hi": "Digital divide: कारण और पुल"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "cause",
+      "label": {
+       "en": "Widens the divide",
+       "hi": "खाई बढ़ाता है"
+      }
+     },
+     {
+      "id": "bridge",
+      "label": {
+       "en": "Bridges the divide",
+       "hi": "खाई पाटता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "cost",
+      "text": {
+       "en": "Phones and data cost too much for a family",
+       "hi": "परिवार के लिए फ़ोन और data बहुत महँगे"
+      },
+      "bin": "cause",
+      "why": {
+       "en": "Cost keeps poorer families offline.",
+       "hi": "महँगाई ग़रीब परिवारों को offline रखती है।"
+      }
+     },
+     {
+      "id": "tower",
+      "text": {
+       "en": "No mobile tower or cable near a village",
+       "hi": "गाँव के पास मोबाइल tower या cable नहीं"
+      },
+      "bin": "cause",
+      "why": {
+       "en": "No network, no access.",
+       "hi": "Network नहीं, तो पहुँच नहीं।"
+      }
+     },
+     {
+      "id": "skill",
+      "text": {
+       "en": "An elder has never learned to use a phone",
+       "hi": "एक बुज़ुर्ग ने फ़ोन चलाना कभी नहीं सीखा"
+      },
+      "bin": "cause",
+      "why": {
+       "en": "Lack of digital skills is a divide too.",
+       "hi": "Digital हुनर की कमी भी एक खाई है।"
+      }
+     },
+     {
+      "id": "lang",
+      "text": {
+       "en": "Most websites are not in the reader's language",
+       "hi": "ज़्यादातर websites पाठक की भाषा में नहीं"
+      },
+      "bin": "cause",
+      "why": {
+       "en": "Content must be understood to be useful.",
+       "hi": "Content काम का तभी है जब समझ आए।"
+      }
+     },
+     {
+      "id": "share",
+      "text": {
+       "en": "One phone shared by five children for classes",
+       "hi": "Classes के लिए पाँच बच्चों में एक फ़ोन"
+      },
+      "bin": "cause",
+      "why": {
+       "en": "Too few devices limits learning.",
+       "hi": "कम उपकरण पढ़ाई रोकते हैं।"
+      }
+     },
+     {
+      "id": "fibre",
+      "text": {
+       "en": "Optical fibre laid to village panchayats",
+       "hi": "गाँव की पंचायतों तक optical fibre बिछाना"
+      },
+      "bin": "bridge",
+      "why": {
+       "en": "BharatNet aims to connect gram panchayats.",
+       "hi": "BharatNet का लक्ष्य ग्राम पंचायतों को जोड़ना है।"
+      }
+     },
+     {
+      "id": "csc",
+      "text": {
+       "en": "A village Common Service Centre offering e-services",
+       "hi": "गाँव का Common Service Centre, जो e-services देता है"
+      },
+      "bin": "bridge",
+      "why": {
+       "en": "People get e-services without owning a computer.",
+       "hi": "बिना कंप्यूटर के भी लोगों को e-services मिलती हैं।"
+      }
+     },
+     {
+      "id": "train",
+      "text": {
+       "en": "Free digital literacy classes for adults",
+       "hi": "बड़ों के लिए मुफ़्त digital literacy classes"
+      },
+      "bin": "bridge",
+      "why": {
+       "en": "Skills turn access into real use.",
+       "hi": "हुनर पहुँच को असली इस्तेमाल में बदलता है।"
+      }
+     },
+     {
+      "id": "hindi",
+      "text": {
+       "en": "Apps and sites in Indian languages",
+       "hi": "भारतीय भाषाओं में apps और sites"
+      },
+      "bin": "bridge",
+      "why": {
+       "en": "Local-language content reaches more people.",
+       "hi": "स्थानीय भाषा का content ज़्यादा लोगों तक पहुँचता है।"
+      }
+     },
+     {
+      "id": "access",
+      "text": {
+       "en": "Screen readers and captions for people with disabilities",
+       "hi": "दिव्यांग लोगों के लिए screen readers और captions"
+      },
+      "bin": "bridge",
+      "why": {
+       "en": "Accessible design includes everyone.",
+       "hi": "सुलभ design सबको शामिल करता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A village has a fast new network, but most adults cannot use a smartphone. Is the divide closed?",
+      "hi": "एक गाँव में तेज़ नया network है, पर ज़्यादातर बड़े smartphone नहीं चला पाते। क्या खाई पट गई?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No: skills are missing",
+       "hi": "नहीं: हुनर की कमी है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes: the network is there",
+       "hi": "हाँ: network तो है"
+      },
+      {
+       "id": "cost",
+       "en": "Only cost matters",
+       "hi": "सिर्फ़ क़ीमत मायने रखती है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:skill",
+     "expect": "correct:skill",
+     "say": {
+      "en": "Place the card about the elder.",
+      "hi": "बुज़ुर्ग वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:csc",
+     "expect": "correct:csc",
+     "say": {
+      "en": "Place the Common Service Centre card.",
+      "hi": "Common Service Centre वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The digital divide is the gap between people who have computers, the Internet and the skills to use them and people who do not. It runs between cities and villages, rich and poor, young and old, and often men and women, and it affects people with disabilities. Access, cost, skills, language and accessible design all matter. India works on it with BharatNet fibre to villages, Common Service Centres and digital literacy drives.",
+      "hi": "Digital divide उन लोगों के बीच की खाई है जिनके पास कंप्यूटर, इंटरनेट और उन्हें चलाने का हुनर है, और जिनके पास नहीं। यह शहर और गाँव, अमीर और ग़रीब, जवान और बुज़ुर्ग, और अक्सर आदमी और औरतों के बीच होती है, और दिव्यांग लोगों पर असर डालती है। पहुँच, क़ीमत, हुनर, भाषा और सुलभ design, सब मायने रखते हैं। भारत इस पर BharatNet से गाँवों तक fibre, Common Service Centres और digital literacy अभियानों से काम करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a cause of the digital divide?",
+        "hi": "Digital divide का कारण कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "No network in remote areas",
+         "hi": "दूर के इलाक़ों में network नहीं"
+        },
+        {
+         "en": "Free digital literacy classes",
+         "hi": "मुफ़्त digital literacy classes"
+        },
+        {
+         "en": "Content in Indian languages",
+         "hi": "भारतीय भाषाओं में content"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Without a network there is no access at all.",
+        "hi": "Network के बिना पहुँच ही नहीं है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That bridges the divide.",
+         "hi": "वह खाई पाटता है।"
+        },
+        {
+         "en": "That bridges the divide.",
+         "hi": "वह खाई पाटता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask an older relative what is hard for them online. Which card in this lab describes it, and what would bridge it?",
+      "hi": "किसी बड़े रिश्तेदार से पूछो कि online उन्हें क्या मुश्किल लगता है। इस लैब का कौन-सा कार्ड उसे बताता है, और कौन-सी चीज़ उसे पाटेगी?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-ecommerce",
+   "topic": "5",
+   "template": "sort",
+   "title": {
+    "en": "Safe online shopping or a warning sign?",
+    "hi": "सुरक्षित online ख़रीदारी या ख़तरे का संकेत?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "safe",
+      "label": {
+       "en": "Safe practice",
+       "hi": "सुरक्षित तरीक़ा"
+      }
+     },
+     {
+      "id": "warn",
+      "label": {
+       "en": "Warning sign",
+       "hi": "ख़तरे का संकेत"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "https",
+      "text": {
+       "en": "The payment page uses https and shows a padlock",
+       "hi": "Payment पेज https पर है और ताला दिखता है"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "The data is encrypted on its way.",
+       "hi": "Data रास्ते में encrypted रहता है।"
+      }
+     },
+     {
+      "id": "otp",
+      "text": {
+       "en": "You type the OTP only on the bank's own page",
+       "hi": "OTP सिर्फ़ बैंक के अपने पेज पर टाइप करते हो"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "An OTP is for you alone, typed where you started the payment.",
+       "hi": "OTP सिर्फ़ तुम्हारे लिए है, उसी जगह भरा जाता है जहाँ payment शुरू किया।"
+      }
+     },
+     {
+      "id": "policy",
+      "text": {
+       "en": "You read the privacy policy before giving details",
+       "hi": "Details देने से पहले privacy policy पढ़ते हो"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "It tells you what the shop does with your data.",
+       "hi": "यह बताती है दुकान तुम्हारे data का क्या करेगी।"
+      }
+     },
+     {
+      "id": "known",
+      "text": {
+       "en": "You buy from a well-known site and check seller reviews",
+       "hi": "जानी-मानी site से ख़रीदते हो और seller के reviews देखते हो"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "Known sellers have a record to check.",
+       "hi": "जाने-माने sellers का record जाँचा जा सकता है।"
+      }
+     },
+     {
+      "id": "deal",
+      "text": {
+       "en": "A brand-new phone at 90% off, today only",
+       "hi": "बिल्कुल नया फ़ोन 90% छूट पर, सिर्फ़ आज"
+      },
+      "bin": "warn",
+      "why": {
+       "en": "Too good to be true, with urgency: a classic trick.",
+       "hi": "बहुत ही अच्छा और जल्दबाज़ी वाला: पुराना जाल।"
+      }
+     },
+     {
+      "id": "spell",
+      "text": {
+       "en": "The site's name is spelled slightly wrong",
+       "hi": "Site का नाम थोड़ी ग़लत spelling में"
+      },
+      "bin": "warn",
+      "why": {
+       "en": "Look-alike names copy real shops.",
+       "hi": "मिलते-जुलते नाम असली दुकानों की नक़ल करते हैं।"
+      }
+     },
+     {
+      "id": "call",
+      "text": {
+       "en": "A caller asks for your card's CVV to 'confirm delivery'",
+       "hi": "Caller 'delivery पक्की करने' के लिए card का CVV माँगता है"
+      },
+      "bin": "warn",
+      "why": {
+       "en": "No real shop asks for a CVV, PIN or OTP on a call.",
+       "hi": "कोई असली दुकान call पर CVV, PIN या OTP नहीं माँगती।"
+      }
+     },
+     {
+      "id": "http",
+      "text": {
+       "en": "The payment page uses http with no padlock",
+       "hi": "Payment पेज http है और ताला नहीं"
+      },
+      "bin": "warn",
+      "why": {
+       "en": "Card details would travel unencrypted.",
+       "hi": "Card details बिना encryption के जाएँगी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does https and a padlock on a payment page tell you?",
+      "hi": "Payment पेज पर https और ताला क्या बताते हैं?"
+     },
+     "options": [
+      {
+       "id": "enc",
+       "en": "The data is encrypted on the way",
+       "hi": "Data रास्ते में encrypted है"
+      },
+      {
+       "id": "cheap",
+       "en": "The price is the lowest",
+       "hi": "दाम सबसे कम है"
+      },
+      {
+       "id": "honest",
+       "en": "The seller is surely honest",
+       "hi": "Seller पक्का ईमानदार है"
+      }
+     ],
+     "answer": "enc"
+    },
+    {
+     "kind": "do",
+     "target": "card:deal",
+     "expect": "correct:deal",
+     "say": {
+      "en": "Place the 90% off card.",
+      "hi": "90% छूट वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:otp",
+     "expect": "correct:otp",
+     "say": {
+      "en": "Place the OTP card.",
+      "hi": "OTP वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "E-commerce means buying and selling online. Privacy: a shop collects your name, address, phone and payment details, so read its privacy policy and share only what is needed. Fraud: fake sites, too-good offers, look-alike names and callers asking for a CVV, PIN or OTP. Secure data transmission: HTTPS encrypts data between you and the site (TLS, earlier SSL), shown by a padlock; OTPs and two-step verification add a second lock. A padlock proves encryption, not honesty.",
+      "hi": "E-commerce यानी online ख़रीदना और बेचना। Privacy: दुकान तुम्हारा नाम, पता, फ़ोन और payment details लेती है, इसलिए उसकी privacy policy पढ़ो और सिर्फ़ ज़रूरी चीज़ें दो। धोखा: नक़ली sites, बहुत ही अच्छे offers, मिलते-जुलते नाम और CVV, PIN या OTP माँगने वाले callers। सुरक्षित data भेजना: HTTPS तुम्हारे और site के बीच data encrypt करता है (TLS, पहले SSL), जिसका निशान ताला है; OTP और two-step verification दूसरा ताला लगाते हैं। ताला encryption साबित करता है, ईमानदारी नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A fake shop can also show a padlock. So what else should you check?",
+        "hi": "नक़ली दुकान भी ताला दिखा सकती है। तो और क्या जाँचना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Only the colour of the site",
+         "hi": "सिर्फ़ site का रंग"
+        },
+        {
+         "en": "The exact site name, the seller's reviews and the deal itself",
+         "hi": "Site का ठीक नाम, seller के reviews और ख़ुद deal"
+        },
+        {
+         "en": "Nothing else",
+         "hi": "और कुछ नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Encryption protects the line, not you from a dishonest seller.",
+        "hi": "Encryption लाइन को बचाता है, बेईमान seller से तुम्हें नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Colours can be copied.",
+         "hi": "रंग कॉपी हो सकते हैं।"
+        },
+        "",
+        {
+         "en": "A padlock alone is not enough.",
+         "hi": "अकेला ताला काफ़ी नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "With an adult, open a shopping site you know. Find its privacy policy and the padlock. What does the policy say it does with your address?",
+      "hi": "किसी बड़े के साथ कोई जानी-पहचानी shopping site खोलो। उसकी privacy policy और ताला ढूँढो। Policy तुम्हारे पते के बारे में क्या कहती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-crimes",
+   "topic": "6",
+   "template": "sort",
+   "title": {
+    "en": "Name the cyber crime",
+    "hi": "Cyber crime का नाम बताओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "phish",
+      "label": {
+       "en": "Phishing",
+       "hi": "फ़िशिंग"
+      }
+     },
+     {
+      "id": "id",
+      "label": {
+       "en": "Identity theft",
+       "hi": "पहचान की चोरी"
+      }
+     },
+     {
+      "id": "bully",
+      "label": {
+       "en": "Cyberbullying",
+       "hi": "साइबरबुलिंग"
+      }
+     },
+     {
+      "id": "hack",
+      "label": {
+       "en": "Hacking",
+       "hi": "हैकिंग"
+      }
+     },
+     {
+      "id": "mal",
+      "label": {
+       "en": "Malware",
+       "hi": "मैलवेयर"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bank",
+      "text": {
+       "en": "A mail with a bank's logo asks you to 'verify' your password",
+       "hi": "बैंक के logo वाला mail password 'verify' करने को कहता है"
+      },
+      "bin": "phish",
+      "why": {
+       "en": "Fake messages fishing for secrets are phishing.",
+       "hi": "राज़ उगलवाने वाले नक़ली messages phishing हैं।"
+      }
+     },
+     {
+      "id": "prize",
+      "text": {
+       "en": "An SMS says you won a prize: click this link to claim",
+       "hi": "SMS कहता है तुमने इनाम जीता: link दबाकर लो"
+      },
+      "bin": "phish",
+      "why": {
+       "en": "Phishing by SMS is also called smishing.",
+       "hi": "SMS वाली phishing को smishing भी कहते हैं।"
+      }
+     },
+     {
+      "id": "profile",
+      "text": {
+       "en": "Someone makes a fake profile with your photos and name",
+       "hi": "कोई तुम्हारी फ़ोटो और नाम से नक़ली profile बनाता है"
+      },
+      "bin": "id",
+      "why": {
+       "en": "Pretending to be you is identity theft.",
+       "hi": "तुम्हारे होने का दिखावा पहचान की चोरी है।"
+      }
+     },
+     {
+      "id": "loan",
+      "text": {
+       "en": "A loan taken in your father's name with his stolen ID",
+       "hi": "चुराई ID से पिता के नाम पर लिया गया loan"
+      },
+      "bin": "id",
+      "why": {
+       "en": "Stolen personal details used for fraud.",
+       "hi": "चुराई निजी जानकारी से धोखा।"
+      }
+     },
+     {
+      "id": "mean",
+      "text": {
+       "en": "A group keeps posting mean comments about a classmate",
+       "hi": "एक group किसी सहपाठी पर बार-बार बुरे comments डालता है"
+      },
+      "bin": "bully",
+      "why": {
+       "en": "Repeated hurtful posts are cyberbullying.",
+       "hi": "बार-बार दुख देने वाली posts साइबरबुलिंग हैं।"
+      }
+     },
+     {
+      "id": "left",
+      "text": {
+       "en": "A student is deliberately left out of every group and mocked",
+       "hi": "एक छात्र को जानबूझकर हर group से बाहर रखा और चिढ़ाया जाता है"
+      },
+      "bin": "bully",
+      "why": {
+       "en": "Exclusion and mocking online are bullying too.",
+       "hi": "Online बाहर रखना और चिढ़ाना भी bullying है।"
+      }
+     },
+     {
+      "id": "break",
+      "text": {
+       "en": "Someone breaks into a school's server without permission",
+       "hi": "कोई बिना अनुमति स्कूल के server में घुसता है"
+      },
+      "bin": "hack",
+      "why": {
+       "en": "Unauthorised access is hacking.",
+       "hi": "बिना अनुमति पहुँच hacking है।"
+      }
+     },
+     {
+      "id": "guess",
+      "text": {
+       "en": "A stranger guesses a weak password and reads your email",
+       "hi": "अनजान ने कमज़ोर password अंदाज़े से खोला, email पढ़ा"
+      },
+      "bin": "hack",
+      "why": {
+       "en": "Getting into an account without permission.",
+       "hi": "बिना अनुमति account में घुसना।"
+      }
+     },
+     {
+      "id": "lock",
+      "text": {
+       "en": "A program locks all your files and demands money",
+       "hi": "एक program तुम्हारी सारी फ़ाइलें बंद करके पैसे माँगता है"
+      },
+      "bin": "mal",
+      "why": {
+       "en": "That malware is ransomware.",
+       "hi": "वह malware, ransomware है।"
+      }
+     },
+     {
+      "id": "game",
+      "text": {
+       "en": "A free 'game' secretly sends your keystrokes to a stranger",
+       "hi": "मुफ़्त 'game' चुपके से तुम्हारे keystrokes भेजता है"
+      },
+      "bin": "mal",
+      "why": {
+       "en": "A trojan carrying spyware.",
+       "hi": "Spyware वाला trojan।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "An email that pretends to be from your school and asks for your login is…",
+      "hi": "स्कूल का बनकर तुम्हारा login माँगने वाला email क्या है?"
+     },
+     "options": [
+      {
+       "id": "phish",
+       "en": "Phishing",
+       "hi": "फ़िशिंग"
+      },
+      {
+       "id": "bully",
+       "en": "Cyberbullying",
+       "hi": "साइबरबुलिंग"
+      },
+      {
+       "id": "mal",
+       "en": "Malware",
+       "hi": "मैलवेयर"
+      }
+     ],
+     "answer": "phish"
+    },
+    {
+     "kind": "do",
+     "target": "card:profile",
+     "expect": "correct:profile",
+     "say": {
+      "en": "Place the fake profile card.",
+      "hi": "नक़ली profile वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:lock",
+     "expect": "correct:lock",
+     "say": {
+      "en": "Place the locked files card.",
+      "hi": "बंद फ़ाइलों वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Cyber crime is crime that uses computers or the Internet. Phishing tricks you into giving passwords or card details through fake emails, sites, SMS or calls. Identity theft uses someone's personal details to pretend to be them. Cyberbullying is repeatedly harassing, threatening or humiliating someone online. Hacking is getting into a system without permission. Malware is harmful software: viruses, worms, trojans, spyware and ransomware. In India the IT Act, 2000 deals with these crimes; report them on the national cyber crime helpline 1930.",
+      "hi": "Cyber crime वह अपराध है जिसमें कंप्यूटर या इंटरनेट का इस्तेमाल होता है। Phishing नक़ली emails, sites, SMS या calls से बहकाकर passwords या card details ले लेती है। पहचान की चोरी किसी की निजी जानकारी से उसके होने का दिखावा करती है। Cyberbullying किसी को online बार-बार परेशान करना, धमकाना या शर्मिंदा करना है। Hacking बिना अनुमति किसी system में घुसना है। Malware नुक़सान पहुँचाने वाला software है: virus, worm, trojan, spyware और ransomware। भारत में IT Act, 2000 इन अपराधों से निपटता है; इनकी शिकायत national cyber crime helpline 1930 पर करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which malware spreads by itself across a network, without you opening anything?",
+        "hi": "कौन-सा malware बिना कुछ खोले, अपने आप network में फैलता है?"
+       },
+       "options": [
+        {
+         "en": "A trojan",
+         "hi": "Trojan (ट्रोजन)"
+        },
+        {
+         "en": "A virus",
+         "hi": "Virus (वायरस)"
+        },
+        {
+         "en": "A worm",
+         "hi": "Worm (वर्म)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Worms copy themselves over networks.",
+        "hi": "Worms network पर अपनी कॉपी ख़ुद बनाते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A trojan needs you to run it.",
+         "hi": "Trojan को तुम्हें चलाना पड़ता है।"
+        },
+        {
+         "en": "A virus spreads when an infected file is run.",
+         "hi": "Virus तब फैलता है जब संक्रमित फ़ाइल चलाई जाए।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of a message you or your family got that might be phishing. Which clues gave it away: urgency, a link, a request for secrets, a look-alike name?",
+      "hi": "कोई ऐसा message सोचो जो तुम्हें या परिवार को मिला और phishing हो सकता था। किन संकेतों ने पोल खोली: जल्दबाज़ी, link, राज़ की माँग, मिलता-जुलता नाम?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-footprint",
+   "topic": "7",
+   "template": "sort",
+   "title": {
+    "en": "Your digital footprint",
+    "hi": "तुम्हारे digital पदचिह्न"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "active",
+      "label": {
+       "en": "Active footprint",
+       "hi": "Active पदचिह्न"
+      }
+     },
+     {
+      "id": "passive",
+      "label": {
+       "en": "Passive footprint",
+       "hi": "Passive पदचिह्न"
+      }
+     },
+     {
+      "id": "guard",
+      "label": {
+       "en": "Protects you",
+       "hi": "तुम्हें बचाता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "post",
+      "text": {
+       "en": "A photo you post on social media",
+       "hi": "Social media पर डाली तुम्हारी फ़ोटो"
+      },
+      "bin": "active",
+      "why": {
+       "en": "You chose to share it.",
+       "hi": "तुमने इसे शेयर करना चुना।"
+      }
+     },
+     {
+      "id": "review",
+      "text": {
+       "en": "A review you write for a shop",
+       "hi": "किसी दुकान के लिए लिखा तुम्हारा review"
+      },
+      "bin": "active",
+      "why": {
+       "en": "Written on purpose.",
+       "hi": "जानबूझकर लिखा गया।"
+      }
+     },
+     {
+      "id": "form",
+      "text": {
+       "en": "A form you fill in with your email address",
+       "hi": "तुम्हारे email पते वाला भरा हुआ form"
+      },
+      "bin": "active",
+      "why": {
+       "en": "You gave the data yourself.",
+       "hi": "Data तुमने ख़ुद दिया।"
+      }
+     },
+     {
+      "id": "cookie",
+      "text": {
+       "en": "Cookies that record the pages you visit",
+       "hi": "तुम्हारे खोले पेज दर्ज करने वाली cookies"
+      },
+      "bin": "passive",
+      "why": {
+       "en": "Collected without you typing anything.",
+       "hi": "बिना कुछ टाइप किए इकट्ठा हुआ।"
+      }
+     },
+     {
+      "id": "loc",
+      "text": {
+       "en": "Location history saved by a phone app",
+       "hi": "फ़ोन app का सेव किया location इतिहास"
+      },
+      "bin": "passive",
+      "why": {
+       "en": "Gathered in the background.",
+       "hi": "पीछे-पीछे इकट्ठा हुआ।"
+      }
+     },
+     {
+      "id": "ip",
+      "text": {
+       "en": "A website logging your IP address",
+       "hi": "Website का तुम्हारा IP address दर्ज करना"
+      },
+      "bin": "passive",
+      "why": {
+       "en": "Left behind just by visiting.",
+       "hi": "बस खोलने से पीछे छूटा।"
+      }
+     },
+     {
+      "id": "2fa",
+      "text": {
+       "en": "Turning on two-step verification",
+       "hi": "Two-step verification चालू करना"
+      },
+      "bin": "guard",
+      "why": {
+       "en": "A second lock on the account.",
+       "hi": "Account पर दूसरा ताला।"
+      }
+     },
+     {
+      "id": "priv",
+      "text": {
+       "en": "Setting your account to private",
+       "hi": "अपना account private करना"
+      },
+      "bin": "guard",
+      "why": {
+       "en": "Fewer strangers see your posts.",
+       "hi": "कम अनजान लोग तुम्हारी posts देखते हैं।"
+      }
+     },
+     {
+      "id": "pass",
+      "text": {
+       "en": "A long, different password for each account",
+       "hi": "हर account का लंबा, अलग password"
+      },
+      "bin": "guard",
+      "why": {
+       "en": "One leak cannot open every account.",
+       "hi": "एक रिसाव हर account नहीं खोल सकता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A shopping site remembers what you looked at yesterday, though you typed nothing. What kind of footprint is that?",
+      "hi": "एक shopping site याद रखती है कि कल तुमने क्या देखा, जबकि तुमने कुछ टाइप नहीं किया। यह कौन-सा पदचिह्न है?"
+     },
+     "options": [
+      {
+       "id": "passive",
+       "en": "Passive",
+       "hi": "Passive (बिना जाने)"
+      },
+      {
+       "id": "active",
+       "en": "Active",
+       "hi": "Active (जानबूझकर)"
+      },
+      {
+       "id": "none",
+       "en": "No footprint at all",
+       "hi": "कोई पदचिह्न नहीं"
+      }
+     ],
+     "answer": "passive"
+    },
+    {
+     "kind": "do",
+     "target": "card:cookie",
+     "expect": "correct:cookie",
+     "say": {
+      "en": "Place the cookies card.",
+      "hi": "Cookies वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:2fa",
+     "expect": "correct:2fa",
+     "say": {
+      "en": "Place the two-step verification card.",
+      "hi": "Two-step verification वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Your digital footprint is the trail of data you leave online. An active footprint is what you share on purpose: posts, comments, reviews and forms. A passive footprint is collected without your action: cookies, location history, IP addresses and browsing records. Footprints last and can be seen by colleges and employers, so think before posting and protect yourself with privacy settings, strong unique passwords and two-step verification.",
+      "hi": "Digital footprint वह data की लकीर है जो तुम online पीछे छोड़ते हो। Active footprint वह है जो तुम जानबूझकर शेयर करते हो: posts, comments, reviews और forms। Passive footprint तुम्हारे कुछ किए बिना इकट्ठा होता है: cookies, location इतिहास, IP addresses और browsing का record। पदचिह्न बने रहते हैं और colleges और नौकरी देने वाले उन्हें देख सकते हैं, इसलिए post करने से पहले सोचो और privacy settings, मज़बूत अलग-अलग passwords और two-step verification से ख़ुद को बचाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is part of your active digital footprint?",
+        "hi": "तुम्हारे active digital footprint का हिस्सा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A comment you write on a video",
+         "hi": "वीडियो पर लिखा तुम्हारा comment"
+        },
+        {
+         "en": "Cookies stored by a site",
+         "hi": "Site की रखी cookies"
+        },
+        {
+         "en": "Your IP address in a log",
+         "hi": "Log में तुम्हारा IP address"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "You chose to write it, so it is active.",
+        "hi": "तुमने लिखना चुना, इसलिए यह active है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Those are passive.",
+         "hi": "वे passive हैं।"
+        },
+        {
+         "en": "That is passive.",
+         "hi": "वह passive है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Search your own name online with an adult. What can strangers find about you, and is any of it something you would remove?",
+      "hi": "किसी बड़े के साथ online अपना नाम खोजो। अनजान लोग तुम्हारे बारे में क्या पा सकते हैं, और क्या उसमें कुछ ऐसा है जिसे तुम हटाना चाहोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch03-ewaste",
+   "topic": "8",
+   "template": "sequence",
+   "title": {
+    "en": "The right journey for an old phone",
+    "hi": "पुराने फ़ोन का सही सफ़र"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "back",
+      "text": {
+       "en": "Back up your photos and contacts",
+       "hi": "अपनी फ़ोटो और contacts का backup लो"
+      }
+     },
+     {
+      "id": "wipe",
+      "text": {
+       "en": "Sign out of accounts and reset the phone to wipe your data",
+       "hi": "Accounts से sign out करो और data मिटाने के लिए फ़ोन reset करो"
+      }
+     },
+     {
+      "id": "reuse",
+      "text": {
+       "en": "If it still works, repair it or give it to someone who needs it",
+       "hi": "अगर अब भी चलता है तो ठीक कराओ या किसी ज़रूरतमंद को दो"
+      }
+     },
+     {
+      "id": "give",
+      "text": {
+       "en": "If not, hand it to an authorised e-waste collector or the maker's take-back point",
+       "hi": "नहीं तो authorised e-waste collector या कंपनी के take-back point को दो"
+      }
+     },
+     {
+      "id": "split",
+      "text": {
+       "en": "An authorised recycler takes it apart safely",
+       "hi": "Authorised recycler उसे सुरक्षित ढंग से खोलता है"
+      }
+     },
+     {
+      "id": "recover",
+      "text": {
+       "en": "Metals such as copper and gold, and plastics, are recovered",
+       "hi": "Copper और gold जैसी धातुएँ और plastic वापस निकाले जाते हैं"
+      }
+     },
+     {
+      "id": "safe",
+      "text": {
+       "en": "Harmful parts such as the battery are disposed of safely",
+       "hi": "Battery जैसे नुक़सानदेह हिस्से सुरक्षित ढंग से निपटाए जाते हैं"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What is wrong with throwing an old phone in the household dustbin?",
+      "hi": "पुराने फ़ोन को घर के कूड़ेदान में फेंकने में क्या ग़लत है?"
+     },
+     "options": [
+      {
+       "id": "toxic",
+       "en": "Its lead, mercury and battery chemicals can leak into soil and water",
+       "hi": "इसका lead, mercury और battery के रसायन मिट्टी और पानी में रिस सकते हैं"
+      },
+      {
+       "id": "nothing",
+       "en": "Nothing; it rots away",
+       "hi": "कुछ नहीं; यह गल जाता है"
+      },
+      {
+       "id": "space",
+       "en": "It only takes up space",
+       "hi": "यह सिर्फ़ जगह घेरता है"
+      }
+     ],
+     "answer": "toxic"
+    },
+    {
+     "kind": "do",
+     "target": "item:back",
+     "expect": "placed:back",
+     "say": {
+      "en": "Place the first step.",
+      "hi": "पहला स्टेप रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:give",
+     "expect": "placed:give",
+     "say": {
+      "en": "Place the hand-over step.",
+      "hi": "सौंपने वाला स्टेप रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order every step and press Check.",
+      "hi": "सारे स्टेप क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "E-waste is thrown-away electrical and electronic equipment: phones, computers, chargers, TVs and batteries. It contains harmful substances such as lead, mercury and cadmium, and also valuable metals. Burnt or broken open in the open, it poisons air, soil, water and workers. Reduce (buy less, use longer), reuse (repair, donate) and recycle through authorised collectors; India's E-Waste (Management) Rules make producers responsible for collecting it.",
+      "hi": "E-waste फेंके गए बिजली और electronic उपकरण हैं: फ़ोन, कंप्यूटर, charger, TV और batteries। इनमें lead, mercury और cadmium जैसे नुक़सानदेह पदार्थ होते हैं, और क़ीमती धातुएँ भी। खुले में जलाने या तोड़ने से हवा, मिट्टी, पानी और काम करने वाले ज़हर से भर जाते हैं। कम ख़रीदो और ज़्यादा चलाओ (reduce), ठीक कराओ या दान करो (reuse), और authorised collectors से recycle करो; भारत के E-Waste (Management) Rules बनाने वाली कंपनियों को इसे इकट्ठा करने का ज़िम्मेदार बनाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why wipe a phone before giving it away?",
+        "hi": "फ़ोन देने से पहले उसका data क्यों मिटाते हैं?"
+       },
+       "options": [
+        {
+         "en": "So it weighs less",
+         "hi": "ताकि वह हल्का हो"
+        },
+        {
+         "en": "So the next person cannot see your photos, messages and accounts",
+         "hi": "ताकि अगला व्यक्ति तुम्हारी फ़ोटो, messages और accounts न देख सके"
+        },
+        {
+         "en": "To make the battery last",
+         "hi": "ताकि battery चले"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "An old phone still holds your digital life.",
+        "hi": "पुराना फ़ोन अब भी तुम्हारी digital ज़िंदगी रखता है।"
+       },
+       "wrong": [
+        {
+         "en": "Data has no weight that matters.",
+         "hi": "Data का कोई असरदार वज़न नहीं।"
+        },
+        "",
+        {
+         "en": "Wiping protects privacy, not the battery.",
+         "hi": "मिटाना privacy बचाता है, battery नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Count the unused chargers, cables and old phones at home. Find out where the nearest authorised e-waste collection point is.",
+      "hi": "घर में बिना इस्तेमाल के chargers, cables और पुराने फ़ोन गिनो। पता करो सबसे पास का authorised e-waste collection point कहाँ है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

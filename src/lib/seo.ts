@@ -4,6 +4,7 @@ import {
   brandByline,
   companyContactEmail,
   companyName,
+  companyTagline,
   companyUrl,
   contactEmail,
   focusAppName,
@@ -17,6 +18,7 @@ import {
   studentAppName,
   teacherAppName,
 } from './site-config';
+import { companySocialUrls, productSocialUrls } from './social-profiles';
 import { products } from '@/content/catalog';
 import { plans } from '@/content/pricing';
 import pageDates from '@/content/page-dates.json';
@@ -28,7 +30,7 @@ export const ogImageSize = { width: 1200, height: 630 } as const;
 export const ogCards = {
   site: {
     route: '/opengraph-image',
-    eyebrow: 'Not another school ERP',
+    eyebrow: 'A truly AI-powered schooling ecosystem',
     title: siteTagline,
     alt: `${productName}: ${siteTagline}`,
   },
@@ -162,17 +164,17 @@ export const pageMeta = {
     path: '/resources',
     title: 'Resources',
     description:
-      'Guides, FAQs, case studies, and compliance resources for school leaders evaluating SchoolingRoot and WhatsApp-native parent engagement for their school.',
+      'Guides, FAQs, architecture notes, and compliance resources for school leaders evaluating SchoolingRoot across school operations, teaching, and families.',
   },
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for schools, not an ERP replacement.`,
+    description: `${productName} is a truly AI-powered schooling ecosystem: school management (ERP), ${teacherAppName} for teachers, ${studentAppName} with ${focusAppName} for students and parents.`,
   },
   contact: {
     path: '/contact',
     title: 'Contact',
-    description: `Reach the ${productName} team directly for a demo, a pilot enquiry, or a question about how the WhatsApp parent-engagement platform actually works day to day.`,
+    description: `Contact ${productName} for school management software (ERP), ${teacherAppName}, ${studentAppName} with ${focusAppName}, and updates for parents on WhatsApp — or book a live demo.`,
   },
   features: {
     path: '/features',
@@ -296,9 +298,8 @@ export function organizationJsonLd(): JsonLd {
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
     parentOrganization: companyRef,
-    // Stays empty until real, owned profile URLs exist. A guessed
-    // social URL here is a fabricated claim like any other.
-    sameAs: [] as string[],
+    // Verified, owned profile URLs only; add others only after creation & verification.
+    sameAs: [...productSocialUrls],
   };
 }
 
@@ -308,13 +309,24 @@ export function netcyberaiOrganizationJsonLd(): JsonLd {
     '@type': 'Organization',
     name: companyName,
     url: companyUrl,
+    slogan: companyTagline,
+    description: `${companyName} builds AI products, custom solutions and automation for businesses, schools and institutions. You pay after it works.`,
     logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
     email: companyContactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
+    knowsAbout: [
+      'AI products',
+      'Business automation',
+      'Network consulting',
+      'Cybersecurity',
+      'IT staffing',
+      'Educational technology',
+    ],
     brand: { '@type': 'Brand', name: productName, url: siteUrl },
     subOrganization: organizationRef,
-    sameAs: [] as string[],
+    // Verified, owned profile URLs only; add others only after creation & verification.
+    sameAs: [...companySocialUrls],
   };
 }
 

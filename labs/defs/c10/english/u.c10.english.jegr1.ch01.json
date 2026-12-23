@@ -1,0 +1,804 @@
+{
+  "chapter_key": "u.c10.english.jegr1.ch01",
+  "class": 10,
+  "subject_id": "english",
+  "title": "Determiners",
+  "source": "CBSE English Language and Literature (184), Classes X, 2026-27, page 2: Grammar 10 marks with these five items; page 3: gap filling, editing and transformation, twelve questions, ten to be attempted",
+  "topics": [
+    {
+      "n": "1.1",
+      "title": "The determiner slot: the little word before a noun",
+      "labs": [
+        "c10-english-jegr1-ch01-slot"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "1.2",
+      "title": "a or an: listen to the first sound",
+      "labs": [
+        "c10-english-jegr1-ch01-sound"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "1.3",
+      "title": "the: which one do we both mean?",
+      "labs": [
+        "c10-english-jegr1-ch01-the"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "1.4",
+      "title": "Quantifiers: how much, how many, and the board's gap fill",
+      "labs": [
+        "c10-english-jegr1-ch01-quant"
+      ],
+      "why_no_lab": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "c10-english-jegr1-ch01-slot",
+      "topic": "1.1",
+      "template": "grammar",
+      "title": {
+        "en": "Build the sentence: one determiner per noun",
+        "hi": "वाक्य बनाओ: हर संज्ञा के लिए एक determiner"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "build",
+        "lang": "en",
+        "items": [
+          {
+            "id": "b1",
+            "sentence": "Those mangoes are ripe.",
+            "words": [
+              "Those",
+              "mangoes",
+              "are",
+              "ripe",
+              ".",
+              "The"
+            ],
+            "answer": "Those mangoes are ripe.",
+            "task": {
+              "en": "Build the sentence about the mangoes in front of you.",
+              "hi": "सामने रखे आमों के बारे में वाक्य बनाओ।"
+            },
+            "rule": {
+              "en": "'Those' points at particular mangoes. 'The' would need a noun the listener already knows.",
+              "hi": "'Those' ख़ास आमों की ओर इशारा करता है। 'The' के लिए वह संज्ञा चाहिए जिसे सुनने वाला पहले से जानता हो।"
+            }
+          },
+          {
+            "id": "b2",
+            "sentence": "My brother lost his new bat.",
+            "words": [
+              "My",
+              "brother",
+              "lost",
+              "his",
+              "new",
+              "bat",
+              ".",
+              "Her"
+            ],
+            "answer": "My brother lost his new bat.",
+            "task": {
+              "en": "Build the sentence about the lost bat.",
+              "hi": "खोई हुई bat के बारे में वाक्य बनाओ।"
+            },
+            "rule": {
+              "en": "'My' and 'his' show whose; they are determiners, while 'new' describes the bat.",
+              "hi": "'My' और 'his' बताते हैं किसका; ये determiners हैं, जबकि 'new' bat को बताता है।"
+            }
+          },
+          {
+            "id": "b3",
+            "sentence": "Every student got a sheet.",
+            "words": [
+              "Every",
+              "student",
+              "got",
+              "a",
+              "sheet",
+              ".",
+              "Some"
+            ],
+            "answer": "Every student got a sheet.",
+            "task": {
+              "en": "Build the sentence about the sheets.",
+              "hi": "पर्चियों के बारे में वाक्य बनाओ।"
+            },
+            "rule": {
+              "en": "'Every' counts one at a time, so the noun 'student' stays singular.",
+              "hi": "'Every' एक-एक गिनता है, इसलिए संज्ञा 'student' एकवचन रहती है।"
+            }
+          },
+          {
+            "id": "b4",
+            "sentence": "Both answers were right.",
+            "words": [
+              "Both",
+              "answers",
+              "were",
+              "right",
+              ".",
+              "Each"
+            ],
+            "answer": "Both answers were right.",
+            "task": {
+              "en": "Build the sentence about the two answers.",
+              "hi": "दोनों जवाबों के बारे में वाक्य बनाओ।"
+            },
+            "rule": {
+              "en": "'Both' counts two together. 'Each' would count them one by one.",
+              "hi": "'Both' दोनों को साथ गिनता है। 'Each' उन्हें एक-एक करके गिनता।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "word:0",
+          "expect": "built:b1",
+          "say": {
+            "en": "Tap the tiles in order to build the first sentence. One tile is a determiner you will not need.",
+            "hi": "पहला वाक्य बनाने के लिए टाइलें क्रम से टैप करो। एक टाइल ऐसी है जो काम नहीं आएगी।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which determiner fits \"___ mangoes are ripe\" when you are pointing at them?",
+            "hi": "\"___ mangoes are ripe\" में कौन-सा determiner आएगा जब तुम उनकी ओर इशारा कर रहे हो?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "Those",
+              "hi": "Those · वे"
+            },
+            {
+              "id": "b",
+              "en": "The",
+              "hi": "The · वही"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "word:0",
+          "expect": "built:b2",
+          "say": {
+            "en": "Press Next and build the sentence about the lost bat.",
+            "hi": "Next दबाओ और खोई bat वाला वाक्य बनाओ।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "word:0",
+          "expect": "built:b3",
+          "say": {
+            "en": "Press Next and build the sentence about the sheets. Keep 'student' singular.",
+            "hi": "Next दबाओ और पर्चियों वाला वाक्य बनाओ। 'student' एकवचन रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "word:0",
+          "expect": "built:b4",
+          "say": {
+            "en": "Press Next and build the last sentence, the one that counts two answers together.",
+            "hi": "Next दबाओ और आख़िरी वाक्य बनाओ, जो दोनों जवाबों को साथ गिनता है।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Each sentence has exactly one determiner before its noun: those, my and his, every and a, both. The determiner tells the listener which ones or how many, and the noun names the thing.",
+            "hi": "हर वाक्य में अपनी संज्ञा से पहले ठीक एक determiner है: those, my और his, every और a, both। Determiner सुनने वाले को बताता है कौन-से या कितने, और संज्ञा चीज़ का नाम बताती है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which word is the determiner in \"Those mangoes are ripe\"?",
+                "hi": "\"Those mangoes are ripe\" में determiner कौन-सा शब्द है?"
+              },
+              "options": [
+                {
+                  "en": "ripe",
+                  "hi": "ripe · पके"
+                },
+                {
+                  "en": "Those",
+                  "hi": "Those · वे"
+                },
+                {
+                  "en": "mangoes",
+                  "hi": "mangoes · आम"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "'Those' points at which mangoes.",
+                "hi": "'Those' बताता है कौन-से आम।"
+              },
+              "wrong": [
+                {
+                  "en": "'Ripe' describes the mangoes; it is an adjective.",
+                  "hi": "'Ripe' आमों को बताता है; वह विशेषण है।"
+                },
+                "",
+                {
+                  "en": "'Mangoes' is the noun the determiner points at.",
+                  "hi": "'Mangoes' वह संज्ञा है जिसकी ओर determiner इशारा करता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write three sentences of your own about your desk, using this, my and two.",
+            "hi": "अपनी मेज़ के बारे में तीन वाक्य लिखो, इनमें this, my और two लगाओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch01-sound",
+      "topic": "1.2",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the article: a or an by sound",
+        "hi": "Article ठीक करो: a या an आवाज़ से"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "f1",
+            "sentence": "He is an university student.",
+            "answer": "He is a university student.",
+            "task": {
+              "en": "Fix the article.",
+              "hi": "Article ठीक करो।"
+            },
+            "rule": {
+              "en": "'University' begins with the consonant sound 'yu', so it takes 'a'.",
+              "hi": "'University' consonant sound 'yu' से शुरू होता है, इसलिए 'a' आता है।"
+            }
+          },
+          {
+            "id": "f2",
+            "sentence": "She waited for a hour at the clinic.",
+            "answer": "She waited for an hour at the clinic.",
+            "task": {
+              "en": "Fix the article.",
+              "hi": "Article ठीक करो।"
+            },
+            "rule": {
+              "en": "The h in 'hour' is silent, so the first sound is a vowel sound and takes 'an'.",
+              "hi": "'hour' में h चुप है, इसलिए पहली आवाज़ vowel sound है और 'an' आता है।"
+            }
+          },
+          {
+            "id": "f3",
+            "sentence": "It was a honest mistake.",
+            "answer": "It was an honest mistake.",
+            "task": {
+              "en": "Fix the article.",
+              "hi": "Article ठीक करो।"
+            },
+            "rule": {
+              "en": "'Honest' starts with a vowel sound because the h is silent.",
+              "hi": "'Honest' vowel sound से शुरू होता है क्योंकि h चुप है।"
+            }
+          },
+          {
+            "id": "f4",
+            "sentence": "They bought an one-rupee stamp.",
+            "answer": "They bought a one-rupee stamp.",
+            "task": {
+              "en": "Fix the article.",
+              "hi": "Article ठीक करो।"
+            },
+            "rule": {
+              "en": "'One' is said with the consonant sound 'w', so it takes 'a'.",
+              "hi": "'One' में consonant sound 'w' आती है, इसलिए 'a' आता है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Before 'university', should it be 'a' or 'an'?",
+            "hi": "'university' से पहले 'a' आएगा या 'an'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "a",
+              "hi": "a · अनिश्चित article"
+            },
+            {
+              "id": "b",
+              "en": "an",
+              "hi": "an · स्वर की आवाज़ से पहले"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Say the word aloud before you type.",
+            "hi": "पहला वाक्य ठीक करो। टाइप करने से पहले शब्द ज़ोर से बोलो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest. Check every word that begins with h, u or o.",
+            "hi": "Next दबाओ और बाकी ठीक करो। h, u या o से शुरू होने वाले हर शब्द को देखो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Two of these words fool the eye. 'University' starts with the consonant sound 'yu', so it takes 'a'. 'Hour' and 'honest' begin with a silent h, so they start with a vowel sound and take 'an'. 'One' begins with the sound 'w'.",
+            "hi": "इनमें दो शब्द आँख को धोखा देते हैं। 'University' consonant sound 'yu' से शुरू होता है, इसलिए 'a' आता है। 'Hour' और 'honest' में h चुप है, इसलिए वे vowel sound से शुरू होते हैं और 'an' लेते हैं। 'One' की शुरुआत 'w' की आवाज़ से होती है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which is correct?",
+                "hi": "कौन-सा सही है?"
+              },
+              "options": [
+                {
+                  "en": "an hour",
+                  "hi": "an hour · एक घंटा"
+                },
+                {
+                  "en": "a hour",
+                  "hi": "a hour · एक घंटा: ग़लत article"
+                },
+                {
+                  "en": "an university",
+                  "hi": "an university · एक यूनिवर्सिटी: ग़लत article"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The h is silent, so 'hour' starts with a vowel sound.",
+                "hi": "h चुप है, इसलिए 'hour' vowel sound से शुरू होता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The h is silent; the first sound is a vowel sound.",
+                  "hi": "h चुप है; पहली आवाज़ vowel sound है।"
+                },
+                {
+                  "en": "'University' starts with the consonant sound 'yu'.",
+                  "hi": "'University' consonant sound 'yu' से शुरू होता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Find four words around you that begin with a vowel sound and write them with 'an'.",
+            "hi": "अपने आस-पास चार शब्द ढूँढो जो vowel sound से शुरू होते हैं और उन्हें 'an' के साथ लिखो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch01-the",
+      "topic": "1.3",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the article: the one we both mean",
+        "hi": "Article ठीक करो: वही जो हम दोनों का मतलब है"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "g1",
+            "sentence": "I bought a shirt. Shirt is blue.",
+            "answer": "I bought a shirt. The shirt is blue.",
+            "task": {
+              "en": "Fix the second sentence.",
+              "hi": "दूसरा वाक्य ठीक करो।"
+            },
+            "rule": {
+              "en": "The shirt was named in the first sentence, so the second takes 'the'.",
+              "hi": "shirt का ज़िक्र पहले वाक्य में आ चुका है, इसलिए दूसरे में 'the' आएगा।"
+            }
+          },
+          {
+            "id": "g2",
+            "sentence": "Sun rises in the east.",
+            "answer": "The sun rises in the east.",
+            "task": {
+              "en": "Fix the first noun.",
+              "hi": "पहली संज्ञा ठीक करो।"
+            },
+            "rule": {
+              "en": "There is only one sun, so it takes 'the'.",
+              "hi": "सूरज एक ही है, इसलिए उसके साथ 'the' आता है।"
+            }
+          },
+          {
+            "id": "g3",
+            "sentence": "She is best singer in our class.",
+            "answer": "She is the best singer in our class.",
+            "task": {
+              "en": "Fix the article before the superlative.",
+              "hi": "Superlative से पहले article ठीक करो।"
+            },
+            "rule": {
+              "en": "A superlative takes 'the'.",
+              "hi": "Superlative के साथ 'the' आता है।"
+            }
+          },
+          {
+            "id": "g4",
+            "sentence": "We visited the India last summer.",
+            "answer": "We visited India last summer.",
+            "task": {
+              "en": "Fix the article before the country name.",
+              "hi": "देश के नाम से पहले article ठीक करो।"
+            },
+            "rule": {
+              "en": "Most country names take no article.",
+              "hi": "ज़्यादातर देशों के नामों के साथ कोई article नहीं आता।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "In \"I bought a shirt. ___ shirt is blue\", which article fills the gap?",
+            "hi": "\"I bought a shirt. ___ shirt is blue\" में कौन-सा article आएगा?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "a",
+              "hi": "a · कोई भी एक"
+            },
+            {
+              "id": "b",
+              "en": "the",
+              "hi": "the · वही जो पता है"
+            }
+          ],
+          "answer": "b"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first pair of sentences. Ask whether the listener can pick out the shirt.",
+            "hi": "पहले वाक्य-जोड़े को ठीक करो। पूछो कि सुनने वाला shirt पहचान सकता है या नहीं।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest: one sun, one best singer, one country name.",
+            "hi": "Next दबाओ और बाकी ठीक करो: एक सूरज, एक सबसे अच्छी गायिका, एक देश का नाम।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "'The' points at something the listener can pick out: named before, the only one, or the best. General plurals and most country names take no article.",
+            "hi": "'The' उस चीज़ की ओर इशारा करता है जिसे सुनने वाला पहचान सके: पहले नाम आया, अकेली है, या सबसे अच्छी है। सामान्य बहुवचन और ज़्यादातर देशों के नामों के साथ कोई article नहीं आता।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which sentence is correct?",
+                "hi": "कौन-सा वाक्य सही है?"
+              },
+              "options": [
+                {
+                  "en": "The sun rises in the east.",
+                  "hi": "The sun rises in the east. · सूरज पूरब में उगता है।"
+                },
+                {
+                  "en": "Sun rises in the east.",
+                  "hi": "Sun rises in the east. · सूरज पूरब में उगता है।"
+                },
+                {
+                  "en": "A sun rises in the east.",
+                  "hi": "A sun rises in the east. · सूरज पूरब में उगता है।"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "One sun and one east, so both take 'the'.",
+                "hi": "एक सूरज और एक पूरब, इसलिए दोनों के साथ 'the'।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "A unique thing needs 'the'.",
+                  "hi": "अकेली चीज़ को 'the' चाहिए।"
+                },
+                {
+                  "en": "'A sun' would suggest more than one sun.",
+                  "hi": "'A sun' से लगेगा एक से ज़्यादा सूरज हैं।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write two sentences about your home: one with 'the' for a thing there is only one of, one with no article for a general plural.",
+            "hi": "अपने घर के बारे में दो वाक्य लिखो: एक में 'the' उस चीज़ के लिए जो एक ही है, एक में कोई article नहीं सामान्य बहुवचन के लिए।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10-english-jegr1-ch01-quant",
+      "topic": "1.4",
+      "template": "grammar",
+      "title": {
+        "en": "Fix the quantifier: count it or measure it",
+        "hi": "Quantifier ठीक करो: गिनो या नापो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "fix",
+        "lang": "en",
+        "items": [
+          {
+            "id": "q1",
+            "sentence": "There are much books in the rack.",
+            "answer": "There are many books in the rack.",
+            "task": {
+              "en": "Fix the quantifier.",
+              "hi": "Quantifier ठीक करो।"
+            },
+            "rule": {
+              "en": "Books can be counted, so a plural takes 'many'.",
+              "hi": "किताबें गिनी जा सकती हैं, इसलिए बहुवचन के साथ 'many' आता है।"
+            }
+          },
+          {
+            "id": "q2",
+            "sentence": "She has few money left.",
+            "answer": "She has little money left.",
+            "task": {
+              "en": "Fix the quantifier.",
+              "hi": "Quantifier ठीक करो।"
+            },
+            "rule": {
+              "en": "Money is measured, not counted, so it takes 'little'.",
+              "hi": "पैसा नापा जाता है, गिना नहीं जाता, इसलिए उसके साथ 'little' आता है।"
+            }
+          },
+          {
+            "id": "q3",
+            "sentence": "Each students must bring a pen.",
+            "answer": "Each student must bring a pen.",
+            "task": {
+              "en": "Fix the noun after 'each'.",
+              "hi": "'each' के बाद की संज्ञा ठीक करो।"
+            },
+            "rule": {
+              "en": "'Each' counts one at a time, so the noun stays singular.",
+              "hi": "'Each' एक-एक गिनता है, इसलिए संज्ञा एकवचन रहती है।"
+            }
+          },
+          {
+            "id": "q4",
+            "sentence": "We do not have many time before the bell.",
+            "answer": "We do not have much time before the bell.",
+            "task": {
+              "en": "Fix the quantifier.",
+              "hi": "Quantifier ठीक करो।"
+            },
+            "rule": {
+              "en": "Time is uncountable here, so a negative sentence takes 'much'.",
+              "hi": "यहाँ समय न गिना जाने वाला है, इसलिए नकारात्मक वाक्य में 'much' आता है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "\"There are ___ books in the rack\": many or much?",
+            "hi": "\"There are ___ books in the rack\": many या much?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "en": "many",
+              "hi": "many · बहुत (गिनी जाने वाली)"
+            },
+            {
+              "id": "b",
+              "en": "much",
+              "hi": "much · ज़्यादा (न गिनी जाने वाली)"
+            }
+          ],
+          "answer": "a"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Fix the first sentence. Count the noun first.",
+            "hi": "पहला वाक्य ठीक करो। पहले संज्ञा गिनो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "next",
+          "expect": "done",
+          "say": {
+            "en": "Press Next and fix the rest. Ask of each noun: can I count it?",
+            "hi": "Next दबाओ और बाकी ठीक करो। हर संज्ञा से पूछो: क्या मैं इसे गिन सकता हूँ?"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Countable nouns take many, few and a few. Uncountable nouns take much, little and a little. 'Each' and 'every' take one singular noun.",
+            "hi": "गिनी जाने वाली संज्ञाओं के साथ many, few और a few आते हैं। न गिनी जाने वाली के साथ much, little और a little। 'Each' और 'every' एकवचन संज्ञा लेते हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which sentence is correct?",
+                "hi": "कौन-सा वाक्य सही है?"
+              },
+              "options": [
+                {
+                  "en": "She has few money.",
+                  "hi": "She has few money. · उसके पास थोड़े पैसे हैं।"
+                },
+                {
+                  "en": "She has little money.",
+                  "hi": "She has little money. · उसके पास थोड़े पैसे हैं।"
+                },
+                {
+                  "en": "She has many money.",
+                  "hi": "She has many money. · उसके पास बहुत पैसे हैं।"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "Money is uncountable, so it takes 'little'.",
+                "hi": "पैसा न गिना जाने वाला है, इसलिए उसके साथ 'little' आता है।"
+              },
+              "wrong": [
+                {
+                  "en": "'Few' needs a countable plural.",
+                  "hi": "'Few' को गिनी जाने वाली बहुवचन चाहिए।"
+                },
+                "",
+                {
+                  "en": "'Many' needs a countable plural.",
+                  "hi": "'Many' को गिनी जाने वाली बहुवचन चाहिए।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Look into your bag and write four sentences with much, many, a little and a few.",
+            "hi": "अपना बस्ता देखो और much, many, a little और a few के साथ चार वाक्य लिखो।"
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "n": 1,
+      "kind": "SCN",
+      "topic": "1.1",
+      "use": "Opens the chapter",
+      "shows": "A shop counter with a red file among three other files, a shopkeeper pointing at one of them",
+      "view": "From the customer side, waist height",
+      "right": "Four clearly different files, one red; the pointing hand visible",
+      "avoid": "Readable labels on the files, brand names"
+    },
+    {
+      "n": 2,
+      "kind": "OBJ",
+      "topic": "1.2",
+      "use": "Word cards for the sound rule",
+      "shows": "Four plain cards on a desk, each holding one object: an orange, an hourglass, a university gate, a one-rupee coin",
+      "view": "Flat, from above",
+      "right": "Objects clean and separate, soft daylight",
+      "avoid": "Any printed words, faces, real currency serial numbers"
+    },
+    {
+      "n": 3,
+      "kind": "SCN",
+      "topic": "1.3",
+      "use": "a book or the book",
+      "shows": "A shelf of five identical notebooks with one pulled out and held in a hand",
+      "view": "Close, shelf at eye level",
+      "right": "The pulled-out notebook clearly separate from the rest",
+      "avoid": "Writing on the covers, a visible face"
+    },
+    {
+      "n": 4,
+      "kind": "SEQ",
+      "topic": "1.4",
+      "use": "Countable and uncountable in one kitchen frame",
+      "shows": "A kitchen counter with three onions in a bowl and a jar of rice with a measuring cup",
+      "view": "Slightly from above",
+      "right": "Onions countable and separate; rice measured by the cup",
+      "avoid": "Branded packets, readable labels"
+    },
+    {
+      "n": 5,
+      "kind": "OBJ",
+      "topic": "1.4",
+      "use": "Word card for quantifiers",
+      "shows": "Two small bowls, one holding a few almonds and one holding a spoon of sugar",
+      "view": "Flat, from above",
+      "right": "Almonds countable one by one; sugar loose and heaped",
+      "avoid": "Brand marks, hands"
+    }
+  ]
+}

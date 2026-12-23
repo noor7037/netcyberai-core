@@ -16,8 +16,22 @@
   {
    "n": "8.2",
    "title": "Words for loss and growing up",
+   "labs": [
+    "c10-english-jeff1-x08-consolation"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8.3",
+   "title": "The shape of the poem: eighteen lines, one block, no rhyme",
    "labs": [],
-   "why_no_lab": "The few hard words are explained by the poet's note in the reader; the lesson is the feeling."
+   "why_no_lab": "Form is counted and heard in the printed poem; a diagram and a reading teach it, not a simulation."
+  },
+  {
+   "n": "8.4",
+   "title": "Answering the book's five questions on this poem",
+   "labs": [],
+   "why_no_lab": "This topic is about writing answers; a worked model answer teaches it, not a simulation."
   }
  ],
  "labs": [
@@ -150,6 +164,254 @@
      }
     }
    ]
+  },
+  {
+   "id": "c10-english-jeff1-x08-consolation",
+   "topic": "8.2",
+   "template": "sort",
+   "title": {
+    "en": "The loss, and the comfort that does not work",
+    "hi": "नुक़सान, और वह तसल्ली जो काम नहीं करती"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "loss",
+      "label": {
+       "en": "The loss itself",
+       "hi": "ख़ुद नुक़सान"
+      }
+     },
+     {
+      "id": "comfort",
+      "label": {
+       "en": "The comfort that fails",
+       "hi": "वह तसल्ली जो नाकाम है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bounce",
+      "text": {
+       "en": "Merrily bouncing, down the street",
+       "hi": "ख़ुशी से उछलती हुई, गली में"
+      },
+      "bin": "loss",
+      "why": {
+       "en": "This is the ball going, before it is lost.",
+       "hi": "यह गेंद का जाना है, खोने से पहले।"
+      }
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "there it is in the water",
+       "hi": "वह वहाँ पानी में है"
+      },
+      "bin": "loss",
+      "why": {
+       "en": "The moment it is out of reach.",
+       "hi": "वही पल जब वह पहुँच से बाहर है।"
+      }
+     },
+     {
+      "id": "rigid",
+      "text": {
+       "en": "he stands rigid, trembling, staring down",
+       "hi": "वह अकड़ा खड़ा है, काँपता, नीचे देखता"
+      },
+      "bin": "loss",
+      "why": {
+       "en": "The boy's grief, seen from outside.",
+       "hi": "लड़के का दुख, बाहर से देखा हुआ।"
+      }
+     },
+     {
+      "id": "other",
+      "text": {
+       "en": "No use to say \"O there are other balls\"",
+       "hi": "कहना बेकार है \"ओ, और भी गेंदें हैं\""
+      },
+      "bin": "comfort",
+      "why": {
+       "en": "The poem says this consolation does not reach him.",
+       "hi": "कविता कहती है यह तसल्ली उस तक नहीं पहुँचती।"
+      }
+     },
+     {
+      "id": "dime",
+      "text": {
+       "en": "A dime, another ball, is worthless",
+       "hi": "एक दस पैसे का सिक्का, दूसरी गेंद, बेकार है"
+      },
+      "bin": "comfort",
+      "why": {
+       "en": "Money is exactly what the poem calls external.",
+       "hi": "पैसा ही वह चीज़ है जिसे कविता बाहरी कहती है।"
+      }
+     },
+     {
+      "id": "external",
+      "text": {
+       "en": "Money is external",
+       "hi": "पैसा बाहरी है"
+      },
+      "bin": "comfort",
+      "why": {
+       "en": "It is the poem's reason the comfort fails.",
+       "hi": "यही कविता की वजह है कि तसल्ली नाकाम है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The boy has lost his ball. Will \"O there are other balls\" comfort him?",
+      "hi": "लड़के की गेंद खो गई है। क्या \"ओ, और भी गेंदें हैं\" कहने से उसे तसल्ली मिलेगी?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, a new ball fixes it",
+       "hi": "हाँ, नई गेंद से सब ठीक हो जाएगा"
+      },
+      {
+       "id": "no",
+       "en": "No, it was this ball he loved",
+       "hi": "नहीं, उसे यही गेंद प्यारी थी"
+      },
+      {
+       "id": "big",
+       "en": "Only if the new ball is bigger",
+       "hi": "तभी, जब नई गेंद बड़ी हो"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:other",
+     "expect": "correct:other",
+     "say": {
+      "en": "Tap the card \"No use to say O there are other balls\" and put it in the right bin.",
+      "hi": "\"कहना बेकार है ओ, और भी गेंदें हैं\" वाले कार्ड पर टैप करो और उसे सही डिब्बे में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:rigid",
+     "expect": "correct:rigid",
+     "say": {
+      "en": "Now place the card about the boy standing rigid.",
+      "hi": "अब अकड़े खड़े लड़के वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest of the cards and press Check.",
+      "hi": "बाकी कार्ड भी छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The first three cards are the loss: the ball bounces away, lands in the water, and the boy stands rigid and trembling. The other three are the comfort grown-ups usually offer: another ball, a dime. The poet says it does not work, because money is external: no money can buy back what the boy has lost inside. He has to learn how to stand up and bear the loss.",
+      "hi": "पहले तीन कार्ड नुक़सान हैं: गेंद उछलती हुई जाती है, पानी में गिरती है, और लड़का अकड़ा, काँपता खड़ा रह जाता है। बाकी तीन वह तसल्ली हैं जो बड़े अक्सर देते हैं: दूसरी गेंद, एक सिक्का। कवि कहता है कि यह काम नहीं करती, क्योंकि पैसा बाहरी है: जो लड़के ने अंदर से खोया है, उसे कोई पैसा वापस नहीं ला सकता। उसे नुक़सान सहकर खड़ा होना सीखना है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does the poet say \"money is external\"?",
+        "hi": "कवि क्यों कहता है कि \"पैसा बाहरी है\"?"
+       },
+       "options": [
+        {
+         "en": "Money cannot buy back what is lost inside us",
+         "hi": "जो हमारे अंदर खोया है, पैसा उसे वापस नहीं ला सकता"
+        },
+        {
+         "en": "The boy has no money",
+         "hi": "लड़के के पास पैसे नहीं हैं"
+        },
+        {
+         "en": "Balls cost too much",
+         "hi": "गेंदें बहुत महँगी हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The boy's grief is about his memories and days with that ball; a coin cannot touch that.",
+        "hi": "लड़के का दुख उस गेंद के साथ बिताए दिनों और यादों का है; सिक्का उसे छू नहीं सकता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem is not about whether he has money. It says money cannot help with this kind of loss.",
+         "hi": "कविता इस बारे में नहीं है कि उसके पास पैसे हैं या नहीं। वह कहती है कि ऐसे नुक़सान में पैसा मदद नहीं करता।"
+        },
+        {
+         "en": "The poet says a ball is worthless as comfort, not that it is costly.",
+         "hi": "कवि कहता है कि तसल्ली के रूप में गेंद बेकार है, यह नहीं कि वह महँगी है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does the poet not step in to help the boy?",
+        "hi": "कवि लड़के की मदद करने आगे क्यों नहीं आता?"
+       },
+       "options": [
+        {
+         "en": "He does not care about the boy",
+         "hi": "उसे लड़के की परवाह नहीं"
+        },
+        {
+         "en": "He wants the boy to learn to bear the loss himself",
+         "hi": "वह चाहता है कि लड़का ख़ुद नुक़सान सहना सीखे"
+        },
+        {
+         "en": "He is afraid of the water",
+         "hi": "उसे पानी से डर लगता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "\"I would not intrude on him\": the poet knows this is a lesson every person must learn alone.",
+        "hi": "\"मैं उसके बीच नहीं आऊँगा\": कवि जानता है कि यह सबक़ हर इंसान को ख़ुद सीखना पड़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "He watches the boy closely and thinks about his pain, so he does care.",
+         "hi": "वह लड़के को ध्यान से देखता है और उसके दुख के बारे में सोचता है, यानी उसे परवाह है।"
+        },
+        "",
+        {
+         "en": "Nothing in the poem says the poet fears the water.",
+         "hi": "कविता में कहीं नहीं लिखा कि कवि को पानी से डर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of something you once lost. What helped you more: a new thing, or time and the people around you?",
+      "hi": "किसी ऐसी चीज़ के बारे में सोचो जो तुमने कभी खोई थी। किससे ज़्यादा मदद मिली: नई चीज़ से, या समय और आसपास के लोगों से?"
+     }
+    }
+   ]
   }
  ],
  "images": [
@@ -203,5 +465,6 @@
    "right": "One new, one old",
    "avoid": "Text"
   }
- ]
+ ],
+ "catalog": "cbse.c10.english.u2.ch14"
 }

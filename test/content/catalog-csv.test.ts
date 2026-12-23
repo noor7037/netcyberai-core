@@ -125,7 +125,8 @@ describe('the catalog CSV', () => {
 
   it('the committed catalog file passes the same check the import runs', () => {
     const text = readFileSync(path.resolve(__dirname, '../../data/catalog/cbse-2026-27-maths-science.csv'), 'utf8');
-    const r = readCatalogCsv(text, TODAY);
+    // Three Class X Science chapter lines were added on 2026-12-22 (Unit III's two chapters and Unit IV's Electricity).
+    const r = readCatalogCsv(text, '2026-12-22');
     expect(r.problems).toEqual([]);
     expect(r.syllabi.map((s) => `${s.board} ${s.classLevel} ${s.subject} ${s.academicYear}`).sort()).toEqual([
       'CBSE 10 mathematics 2026-27',
@@ -138,10 +139,10 @@ describe('the catalog CSV', () => {
     // CBSE prints no Hindi version; Hindi titles come from NCERT's Hindi editions (F2), for chapters and topics only:
     // NCERT's Classes 9-10 books print no units.
     const hindi = r.lines.filter((l) => l.titleHi !== null);
-    expect(hindi).toHaveLength(130);
+    expect(hindi).toHaveLength(133);
     expect(r.lines.filter((l) => l.level === 'unit').every((l) => l.titleHi === null)).toBe(true);
     const count = (cls: number, subject: string) => hindi.filter((l) => l.classLevel === cls && l.subject === subject).length;
-    expect([count(9, 'mathematics'), count(9, 'science'), count(10, 'mathematics'), count(10, 'science')]).toEqual([41, 54, 25, 10]);
+    expect([count(9, 'mathematics'), count(9, 'science'), count(10, 'mathematics'), count(10, 'science')]).toEqual([41, 54, 25, 13]);
   });
 
   it('the committed NCERT file (classes 6 to 8) passes the same check', () => {
@@ -225,14 +226,14 @@ describe('the catalog CSV', () => {
 
   it('every Hindi title in the Classes 9-12 CBSE Mathematics and Science files is Devanagari and has its NCERT source recorded', () => {
     const files = ['cbse-2026-27-maths-science.csv', 'cbse-2026-27-classes-11-12-science-maths.csv'];
-    const lines = files.flatMap((f) => readCatalogCsv(readFileSync(path.resolve(__dirname, '../../data/catalog', f), 'utf8'), '2026-10-22').lines);
+    const lines = files.flatMap((f) => readCatalogCsv(readFileSync(path.resolve(__dirname, '../../data/catalog', f), 'utf8'), '2026-12-22').lines);
     // The record of where each Hindi title is printed: one line per key, NCERT's Hindi PDF and page.
     const sources = parseCsvChecked(readFileSync(path.resolve(__dirname, '../../data/catalog/hindi-sources/cbse-2026-27-classes-9-12.csv'), 'utf8')).rows.filter((row) => row.some((c) => c !== ''));
     expect(sources[0]).toEqual(['key', 'title_hi', 'source_url', 'source_page', 'ncert_ref', 'ncert_title_en', 'checked_on']);
     const byKey = new Map(sources.slice(1).map(([key, titleHi, sourceUrl, sourcePage, ncertRef, ncertTitleEn, checkedOn]) => [key, { titleHi, sourceUrl, sourcePage, ncertRef, ncertTitleEn, checkedOn }]));
     expect(byKey.size).toBe(sources.length - 1);
     const withHindi = lines.filter((l) => l.titleHi !== null);
-    expect(withHindi).toHaveLength(246);
+    expect(withHindi).toHaveLength(249);
     for (const l of withHindi) {
       expect(l.titleHi, l.key).toMatch(/[ऀ-ॿ]/);
       // Typed from the page: no damaged-text joiners, no doubled spaces, no ends with a space.
@@ -244,7 +245,7 @@ describe('the catalog CSV', () => {
       expect(src!.sourcePage, l.key).toMatch(/^[0-9]{1,3}$/);
       expect(src!.ncertRef, l.key).toMatch(/^(ch\. \d{1,2}|Unit (\d{1,2}|[IVX]+)|§\d{1,2}\.\d{1,2}(\.\d{1,2})?)$/);
       expect(src!.ncertTitleEn, l.key).not.toBe('');
-      expect(src!.checkedOn, l.key).toBe('2026-10-22');
+      expect(['2026-10-22', '2026-12-22'], l.key).toContain(src!.checkedOn);
     }
     // No source line without its Hindi title in a file.
     expect([...byKey.keys()].sort()).toEqual(withHindi.map((l) => l.key).sort());

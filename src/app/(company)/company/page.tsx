@@ -16,6 +16,7 @@ import {
   teacherAppName,
   whatsappLink,
 } from '@/lib/site-config';
+import { companySocialChannels } from '@/lib/social-profiles';
 
 // NetCyberAI's own home (C602; rewritten by the founder's brief, C605): netcyberai.com/ redirects here. The company
 // leads with how it works, a result agreed first and paid for after it is delivered, then every line of work (AI
@@ -302,6 +303,19 @@ export default function CompanyPage() {
                 {companyContactEmail}
               </a>
             </li>
+            {companySocialChannels.map((ch) => (
+              <li key={ch.url}>
+                {ch.label}:{' '}
+                <a
+                  href={ch.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4"
+                >
+                  {ch.handle}
+                </a>
+              </li>
+            ))}
             <li className="text-off-white/85">{companyAddress}</li>
           </ul>
         </Container>
@@ -313,7 +327,18 @@ export default function CompanyPage() {
             <Mark className="h-6 w-6" />© {new Date().getFullYear()} {companyName}. {productName} and {focusAppName} are products of{' '}
             {companyName}.
           </p>
-          <p className="flex gap-4">
+          <p className="flex flex-wrap gap-4">
+            {companySocialChannels.map((ch) => (
+              <a
+                key={ch.url}
+                href={ch.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center hover:underline"
+              >
+                {ch.label}
+              </a>
+            ))}
             <a href={`${siteUrl}/privacy`} className="inline-flex min-h-[44px] items-center hover:underline">
               Privacy
             </a>
