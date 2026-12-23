@@ -49,56 +49,19 @@
    "narration": {"en":"This is the AI project cycle in your CBSE book.","hinglish":"Yahi CBSE ki kitaab wala AI project cycle hai.","hi":"यही CBSE की किताब वाला AI प्रोजेक्ट साइकिल है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "def",
-      "icon": "🎯",
-      "label": {"en":"Define the problem","hinglish":"Problem tay karo","hi":"समस्या तय करो"}
-     },
-     {
-      "id": "col",
-      "icon": "📷",
-      "label": {"en":"Collect data","hinglish":"Data lo","hi":"डेटा लो"}
-     },
-     {
-      "id": "tst",
-      "icon": "🔍",
-      "label": {"en":"Test the AI tool","hinglish":"AI tool test karo","hi":"AI टूल जाँचो"}
-     },
-     {
-      "id": "ref",
-      "icon": "🔁",
-      "label": {"en":"Reflect and improve","hinglish":"Socho aur sudharo","hi":"सोचो और सुधारो"}
-     }
+     {"id":"def","icon":"🎯","label":{"en":"Define the problem","hinglish":"Problem tay karo","hi":"समस्या तय करो"}},
+     {"id":"col","icon":"📷","label":{"en":"Collect data","hinglish":"Data lo","hi":"डेटा लो"}},
+     {"id":"tst","icon":"🔍","label":{"en":"Test the AI tool","hinglish":"AI tool test karo","hi":"AI टूल जाँचो"}},
+     {"id":"ref","icon":"🔁","label":{"en":"Reflect and improve","hinglish":"Socho aur sudharo","hi":"सोचो और सुधारो"}}
     ],
-    "rows": [
-     ["def","col"],
-     ["tst","ref"]
-    ],
-    "links": [
-     {
-      "from": "ref",
-      "to": "def",
-      "label": {"en":"start again, better","hinglish":"phir se, behtar","hi":"फिर से, बेहतर"}
-     }
-    ]
+    "rows": [["def","col"],["tst","ref"]],
+    "links": [{"from":"ref","to":"def","label":{"en":"start again, better","hinglish":"phir se, behtar","hi":"फिर से, बेहतर"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"\"Children in Classes 1 to 5 put peels in the dry bin at lunch.\" Clear and small.","hinglish":"\"Class 1 se 5 ke bachche lunch mein chhilke sookhe dibbe mein daalte hain.\" Saaf aur chhota.","hi":"\"कक्षा 1 से 5 के बच्चे लंच में छिलके सूखे डिब्बे में डालते हैं।\" साफ़ और छोटा।"},
-     "focus": "def"
-    },
-    {
-     "narration": {"en":"Photos of real peels, wrappers and paper, in real light.","hinglish":"Asli chhilke, wrapper aur kaagaz ki photo, asli roshni mein.","hi":"असली छिलके, रैपर और काग़ज़ की फ़ोटो, असली रोशनी में।"},
-     "focus": "col"
-    },
-    {
-     "narration": {"en":"Try it on photos it has never seen, and count the right ones.","hinglish":"Aisi photo par chalao jo usne dekhi nahi, aur sahi wali gino.","hi":"ऐसी फ़ोटो पर चलाओ जो उसने देखी नहीं, और सही वाली गिनो।"},
-     "focus": "tst"
-    },
-    {
-     "narration": {"en":"It thinks a banana peel on newspaper is paper. So we need more photos like that.","hinglish":"Akhbaar par rakhe kele ke chhilke ko kaagaz samajhta hai. To waisi aur photo chahiye.","hi":"अख़बार पर रखे केले के छिलके को काग़ज़ समझता है। तो वैसी और फ़ोटो चाहिए।"},
-     "focus": "ref"
-    }
+    {"narration":{"en":"\"Children in Classes 1 to 5 put peels in the dry bin at lunch.\" Clear and small.","hinglish":"\"Class 1 se 5 ke bachche lunch mein chhilke sookhe dibbe mein daalte hain.\" Saaf aur chhota.","hi":"\"कक्षा 1 से 5 के बच्चे लंच में छिलके सूखे डिब्बे में डालते हैं।\" साफ़ और छोटा।"},"focus":"def"},
+    {"narration":{"en":"Photos of real peels, wrappers and paper, in real light.","hinglish":"Asli chhilke, wrapper aur kaagaz ki photo, asli roshni mein.","hi":"असली छिलके, रैपर और काग़ज़ की फ़ोटो, असली रोशनी में।"},"focus":"col"},
+    {"narration":{"en":"Try it on photos it has never seen, and count the right ones.","hinglish":"Aisi photo par chalao jo usne dekhi nahi, aur sahi wali gino.","hi":"ऐसी फ़ोटो पर चलाओ जो उसने देखी नहीं, और सही वाली गिनो।"},"focus":"tst"},
+    {"narration":{"en":"It thinks a banana peel on newspaper is paper. So we need more photos like that.","hinglish":"Akhbaar par rakhe kele ke chhilke ko kaagaz samajhta hai. To waisi aur photo chahiye.","hi":"अख़बार पर रखे केले के छिलके को काग़ज़ समझता है। तो वैसी और फ़ोटो चाहिए।"},"focus":"ref"}
    ]
   },
   {
@@ -108,46 +71,17 @@
    "narration": {"en":"The test photos stay in a closed envelope until the end.","hinglish":"Test wali photo ant tak band lifaafe mein.","hi":"जाँच वाली फ़ोटो अंत तक बंद लिफ़ाफ़े में।"},
    "diagram": {
     "parts": [
-     {
-      "id": "all",
-      "icon": "🗂️",
-      "label": {"en":"100 photos","hinglish":"100 photo","hi":"100 फ़ोटो"}
-     },
-     {
-      "id": "tr",
-      "icon": "🧠",
-      "label": {"en":"80 to teach","hinglish":"80 sikhane ko","hi":"80 सिखाने को"}
-     },
-     {
-      "id": "te",
-      "icon": "✉️",
-      "label": {"en":"20 to test","hinglish":"20 test ko","hi":"20 जाँच को"}
-     },
-     {
-      "id": "sc",
-      "icon": "📊",
-      "label": {"en":"16 of 20 right","hinglish":"20 mein 16 sahi","hi":"20 में 16 सही"}
-     }
+     {"id":"all","icon":"🗂️","label":{"en":"100 photos","hinglish":"100 photo","hi":"100 फ़ोटो"}},
+     {"id":"tr","icon":"🧠","label":{"en":"80 to teach","hinglish":"80 sikhane ko","hi":"80 सिखाने को"}},
+     {"id":"te","icon":"✉️","label":{"en":"20 to test","hinglish":"20 test ko","hi":"20 जाँच को"}},
+     {"id":"sc","icon":"📊","label":{"en":"16 of 20 right","hinglish":"20 mein 16 sahi","hi":"20 में 16 सही"}}
     ],
-    "rows": [
-     ["all"],
-     ["tr","te"],
-     ["sc"]
-    ]
+    "rows": [["all"],["tr","te"],["sc"]]
    },
    "beats": [
-    {
-     "narration": {"en":"These teach it. Mix every kind: wet, dry, bright, dark.","hinglish":"Inse seekhta hai. Har tarah milao: geela, sookha, tez roshni, kam roshni.","hi":"इनसे सीखता है। हर तरह मिलाओ: गीला, सूखा, तेज़ रोशनी, कम रोशनी।"},
-     "focus": "tr"
-    },
-    {
-     "narration": {"en":"These are the exam. No peeking.","hinglish":"Yeh exam hai. Jhaankna mana.","hi":"यह परीक्षा है। झाँकना मना।"},
-     "focus": "te"
-    },
-    {
-     "narration": {"en":"16 out of 20 is 80%. Now look closely at the 4 it got wrong.","hinglish":"20 mein 16 matlab 80%. Ab un 4 ko dhyaan se dekho jo galat hue.","hi":"20 में 16 मतलब 80%। अब उन 4 को ध्यान से देखो जो ग़लत हुए।"},
-     "focus": "sc"
-    }
+    {"narration":{"en":"These teach it. Mix every kind: wet, dry, bright, dark.","hinglish":"Inse seekhta hai. Har tarah milao: geela, sookha, tez roshni, kam roshni.","hi":"इनसे सीखता है। हर तरह मिलाओ: गीला, सूखा, तेज़ रोशनी, कम रोशनी।"},"focus":"tr"},
+    {"narration":{"en":"These are the exam. No peeking.","hinglish":"Yeh exam hai. Jhaankna mana.","hi":"यह परीक्षा है। झाँकना मना।"},"focus":"te"},
+    {"narration":{"en":"16 out of 20 is 80%. Now look closely at the 4 it got wrong.","hinglish":"20 mein 16 matlab 80%. Ab un 4 ko dhyaan se dekho jo galat hue.","hi":"20 में 16 मतलब 80%। अब उन 4 को ध्यान से देखो जो ग़लत हुए।"},"focus":"sc"}
    ]
   }
  ],

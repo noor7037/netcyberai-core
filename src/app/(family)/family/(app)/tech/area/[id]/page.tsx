@@ -11,7 +11,7 @@ import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/
 
 export const dynamic = 'force-dynamic';
 
-// One topic of the Tech & AI Lab (C660). A topic the parent switched off goes back to the course.
+// One topic of the Tech & AI Lab (C661). A topic the parent switched off goes back to the course.
 export default async function FamilyTechAreaPage({ params, searchParams }: { params: { id: string }; searchParams: { view?: string; lang?: string } }) {
   const area = areaById(params.id);
   if (!area) notFound();

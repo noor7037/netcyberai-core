@@ -47,61 +47,19 @@
    "narration": {"en":"The real road has everything. The map has only what your friend needs.","hinglish":"Asli sadak par sab kuch hai. Nakshe mein sirf woh jo dost ko chahiye.","hi":"असली सड़क पर सब कुछ है। नक़्शे में सिर्फ़ वह जो दोस्त को चाहिए।"},
    "diagram": {
     "parts": [
-     {
-      "id": "real",
-      "icon": "🏘️",
-      "label": {"en":"The real road","hinglish":"Asli sadak","hi":"असली सड़क"}
-     },
-     {
-      "id": "ask",
-      "icon": "🤔",
-      "label": {"en":"Does it help find the way?","hinglish":"Kya raasta dhoondhne mein madad hai?","hi":"क्या रास्ता ढूँढने में मदद है?"}
-     },
-     {
-      "id": "map",
-      "icon": "🗺️",
-      "label": {"en":"The map","hinglish":"Naksha","hi":"नक़्शा"}
-     },
-     {
-      "id": "out",
-      "icon": "🐕",
-      "label": {"en":"Left out","hinglish":"Chhod diya","hi":"छोड़ दिया"}
-     }
+     {"id":"real","icon":"🏘️","label":{"en":"The real road","hinglish":"Asli sadak","hi":"असली सड़क"}},
+     {"id":"ask","icon":"🤔","label":{"en":"Does it help find the way?","hinglish":"Kya raasta dhoondhne mein madad hai?","hi":"क्या रास्ता ढूँढने में मदद है?"}},
+     {"id":"map","icon":"🗺️","label":{"en":"The map","hinglish":"Naksha","hi":"नक़्शा"}},
+     {"id":"out","icon":"🐕","label":{"en":"Left out","hinglish":"Chhod diya","hi":"छोड़ दिया"}}
     ],
-    "rows": [
-     ["real","ask"],
-     ["map","out"]
-    ],
-    "links": [
-     {
-      "from": "ask",
-      "to": "map",
-      "label": {"en":"yes","hinglish":"haan","hi":"हाँ"}
-     },
-     {
-      "from": "ask",
-      "to": "out",
-      "label": {"en":"no","hinglish":"nahi","hi":"नहीं"}
-     }
-    ]
+    "rows": [["real","ask"],["map","out"]],
+    "links": [{"from":"ask","to":"map","label":{"en":"yes","hinglish":"haan","hi":"हाँ"}},{"from":"ask","to":"out","label":{"en":"no","hinglish":"nahi","hi":"नहीं"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"Trees, dogs, shops, colours, sounds. It is too much.","hinglish":"Ped, kutte, dukaanein, rang, awaazein. Bahut zyada hai.","hi":"पेड़, कुत्ते, दुकानें, रंग, आवाज़ें। बहुत ज़्यादा है।"},
-     "focus": "real"
-    },
-    {
-     "narration": {"en":"For each thing ask one question: does it help find the way?","hinglish":"Har cheez par ek sawaal: kya raasta dhoondhne mein madad hai?","hi":"हर चीज़ पर एक सवाल: क्या रास्ता ढूँढने में मदद है?"},
-     "focus": "ask"
-    },
-    {
-     "narration": {"en":"Yes: the left turn, the railway gate, the clinic.","hinglish":"Haan: baayan mod, railway phatak, clinic.","hi":"हाँ: बायाँ मोड़, रेलवे फाटक, क्लिनिक।"},
-     "focus": "map"
-    },
-    {
-     "narration": {"en":"No: the sleeping dog. It is true, but it will be gone tomorrow.","hinglish":"Nahi: sota hua kutta. Sach hai, par kal nahi hoga.","hi":"नहीं: सोता हुआ कुत्ता। सच है, पर कल नहीं होगा।"},
-     "focus": "out"
-    }
+    {"narration":{"en":"Trees, dogs, shops, colours, sounds. It is too much.","hinglish":"Ped, kutte, dukaanein, rang, awaazein. Bahut zyada hai.","hi":"पेड़, कुत्ते, दुकानें, रंग, आवाज़ें। बहुत ज़्यादा है।"},"focus":"real"},
+    {"narration":{"en":"For each thing ask one question: does it help find the way?","hinglish":"Har cheez par ek sawaal: kya raasta dhoondhne mein madad hai?","hi":"हर चीज़ पर एक सवाल: क्या रास्ता ढूँढने में मदद है?"},"focus":"ask"},
+    {"narration":{"en":"Yes: the left turn, the railway gate, the clinic.","hinglish":"Haan: baayan mod, railway phatak, clinic.","hi":"हाँ: बायाँ मोड़, रेलवे फाटक, क्लिनिक।"},"focus":"map"},
+    {"narration":{"en":"No: the sleeping dog. It is true, but it will be gone tomorrow.","hinglish":"Nahi: sota hua kutta. Sach hai, par kal nahi hoga.","hi":"नहीं: सोता हुआ कुत्ता। सच है, पर कल नहीं होगा।"},"focus":"out"}
    ]
   },
   {
@@ -111,45 +69,17 @@
    "narration": {"en":"What you keep depends on who asks.","hinglish":"Kya rakhna hai, yeh poochhne wale par hai.","hi":"क्या रखना है, यह पूछने वाले पर है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "sch",
-      "icon": "🏫",
-      "label": {"en":"The school","hinglish":"School","hi":"स्कूल"}
-     },
-     {
-      "id": "bus",
-      "icon": "🚌",
-      "label": {"en":"Bus driver","hinglish":"Bus driver","hi":"बस ड्राइवर"}
-     },
-     {
-      "id": "fire",
-      "icon": "🧯",
-      "label": {"en":"Fire drill","hinglish":"Fire drill","hi":"फ़ायर ड्रिल"}
-     },
-     {
-      "id": "new",
-      "icon": "🎒",
-      "label": {"en":"New student","hinglish":"Naya student","hi":"नया छात्र"}
-     }
+     {"id":"sch","icon":"🏫","label":{"en":"The school","hinglish":"School","hi":"स्कूल"}},
+     {"id":"bus","icon":"🚌","label":{"en":"Bus driver","hinglish":"Bus driver","hi":"बस ड्राइवर"}},
+     {"id":"fire","icon":"🧯","label":{"en":"Fire drill","hinglish":"Fire drill","hi":"फ़ायर ड्रिल"}},
+     {"id":"new","icon":"🎒","label":{"en":"New student","hinglish":"Naya student","hi":"नया छात्र"}}
     ],
-    "rows": [
-     ["sch"],
-     ["bus","fire","new"]
-    ]
+    "rows": [["sch"],["bus","fire","new"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The driver needs the gate and the road.","hinglish":"Driver ko gate aur sadak chahiye.","hi":"ड्राइवर को गेट और सड़क चाहिए।"},
-     "focus": "bus"
-    },
-    {
-     "narration": {"en":"A fire drill needs doors, stairs and the open ground.","hinglish":"Fire drill ko darwaze, seedhi aur khula maidaan chahiye.","hi":"फ़ायर ड्रिल को दरवाज़े, सीढ़ी और खुला मैदान चाहिए।"},
-     "focus": "fire"
-    },
-    {
-     "narration": {"en":"A new student needs the classroom, water and toilet.","hinglish":"Naye student ko classroom, paani aur toilet chahiye.","hi":"नए छात्र को क्लासरूम, पानी और टॉयलेट चाहिए।"},
-     "focus": "new"
-    }
+    {"narration":{"en":"The driver needs the gate and the road.","hinglish":"Driver ko gate aur sadak chahiye.","hi":"ड्राइवर को गेट और सड़क चाहिए।"},"focus":"bus"},
+    {"narration":{"en":"A fire drill needs doors, stairs and the open ground.","hinglish":"Fire drill ko darwaze, seedhi aur khula maidaan chahiye.","hi":"फ़ायर ड्रिल को दरवाज़े, सीढ़ी और खुला मैदान चाहिए।"},"focus":"fire"},
+    {"narration":{"en":"A new student needs the classroom, water and toilet.","hinglish":"Naye student ko classroom, paani aur toilet chahiye.","hi":"नए छात्र को क्लासरूम, पानी और टॉयलेट चाहिए।"},"focus":"new"}
    ]
   }
  ],
@@ -177,11 +107,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"You write a contact in a phone. Which detail do you need?","hinglish":"Phone mein contact save karna hai. Kaun si baat chahiye?","hi":"फ़ोन में कॉन्टैक्ट सेव करना है। कौन सी बात चाहिए?"},
-    "options": [
-     {"en":"The colour of their shirt","hinglish":"Unki shirt ka rang","hi":"उनकी शर्ट का रंग"},
-     {"en":"Their number","hinglish":"Unka number","hi":"उनका नंबर"},
-     {"en":"What they ate today","hinglish":"Aaj kya khaya","hi":"आज क्या खाया"}
-    ],
+    "options": [{"en":"The colour of their shirt","hinglish":"Unki shirt ka rang","hi":"उनकी शर्ट का रंग"},{"en":"Their number","hinglish":"Unka number","hi":"उनका नंबर"},{"en":"What they ate today","hinglish":"Aaj kya khaya","hi":"आज क्या खाया"}],
     "answer": 1,
     "explain": {"en":"The job is calling, and calling needs the number.","hinglish":"Kaam hai call karna, aur uske liye number chahiye.","hi":"काम है कॉल करना, और उसके लिए नंबर चाहिए।"},
     "difficulty": 1
@@ -191,22 +117,10 @@
     "type": "match",
     "prompt": {"en":"Match each person to what they need to know about a mango.","hinglish":"Har insaan ko aam ke baare mein kya chahiye, milao.","hi":"हर इंसान को आम के बारे में क्या चाहिए, मिलाओ।"},
     "options": {
-     "left": [
-      {"en":"Truck driver","hinglish":"Truck driver","hi":"ट्रक ड्राइवर"},
-      {"en":"Child","hinglish":"Bachcha","hi":"बच्चा"},
-      {"en":"Painter","hinglish":"Painter","hi":"पेंटर"}
-     ],
-     "right": [
-      {"en":"its shape and colour","hinglish":"shape aur rang","hi":"आकार और रंग"},
-      {"en":"its taste","hinglish":"swaad","hi":"स्वाद"},
-      {"en":"its weight","hinglish":"wazan","hi":"वज़न"}
-     ]
+     "left": [{"en":"Truck driver","hinglish":"Truck driver","hi":"ट्रक ड्राइवर"},{"en":"Child","hinglish":"Bachcha","hi":"बच्चा"},{"en":"Painter","hinglish":"Painter","hi":"पेंटर"}],
+     "right": [{"en":"its shape and colour","hinglish":"shape aur rang","hi":"आकार और रंग"},{"en":"its taste","hinglish":"swaad","hi":"स्वाद"},{"en":"its weight","hinglish":"wazan","hi":"वज़न"}]
     },
-    "answer": [
-     [0,2],
-     [1,1],
-     [2,0]
-    ],
+    "answer": [[0,2],[1,1],[2,0]],
     "explain": {"en":"Same mango, three jobs, three details.","hinglish":"Aam wahi, kaam teen, baatein teen.","hi":"आम वही, काम तीन, बातें तीन।"},
     "difficulty": 2
    },

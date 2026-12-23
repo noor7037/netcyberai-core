@@ -49,40 +49,16 @@
    "narration": {"en":"Always open the average and look inside.","hinglish":"Average ko hamesha kholkar andar dekho.","hi":"औसत को हमेशा खोलकर अंदर देखो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "avg",
-      "icon": "📊",
-      "label": {"en":"Average: 90%","hinglish":"Average: 90%","hi":"औसत: 90%"}
-     },
-     {
-      "id": "g1",
-      "icon": "🏙️",
-      "label": {"en":"City adults: 100%","hinglish":"Shehar ke bade: 100%","hi":"शहर के बड़े: 100%"}
-     },
-     {
-      "id": "g2",
-      "icon": "👵",
-      "label": {"en":"Grandparents: 0%","hinglish":"Dada-dadi: 0%","hi":"दादा-दादी: 0%"}
-     }
+     {"id":"avg","icon":"📊","label":{"en":"Average: 90%","hinglish":"Average: 90%","hi":"औसत: 90%"}},
+     {"id":"g1","icon":"🏙️","label":{"en":"City adults: 100%","hinglish":"Shehar ke bade: 100%","hi":"शहर के बड़े: 100%"}},
+     {"id":"g2","icon":"👵","label":{"en":"Grandparents: 0%","hinglish":"Dada-dadi: 0%","hi":"दादा-दादी: 0%"}}
     ],
-    "rows": [
-     ["avg"],
-     ["g1","g2"]
-    ]
+    "rows": [["avg"],["g1","g2"]]
    },
    "beats": [
-    {
-     "narration": {"en":"100 people tried it. 90 were understood. Sounds good.","hinglish":"100 logon ne try kiya. 90 ko samjha. Achha lagta hai.","hi":"100 लोगों ने आज़माया। 90 को समझा। अच्छा लगता है।"},
-     "focus": "avg"
-    },
-    {
-     "narration": {"en":"90 of them were city adults, and all 90 worked.","hinglish":"90 shehar ke bade the, aur sab 90 sahi.","hi":"90 शहर के बड़े थे, और सब 90 सही।"},
-     "focus": "g1"
-    },
-    {
-     "narration": {"en":"10 were grandparents, and not one was understood.","hinglish":"10 dada-dadi the, aur ek ko bhi nahi samjha.","hi":"10 दादा-दादी थे, और एक को भी नहीं समझा।"},
-     "focus": "g2"
-    }
+    {"narration":{"en":"100 people tried it. 90 were understood. Sounds good.","hinglish":"100 logon ne try kiya. 90 ko samjha. Achha lagta hai.","hi":"100 लोगों ने आज़माया। 90 को समझा। अच्छा लगता है।"},"focus":"avg"},
+    {"narration":{"en":"90 of them were city adults, and all 90 worked.","hinglish":"90 shehar ke bade the, aur sab 90 sahi.","hi":"90 शहर के बड़े थे, और सब 90 सही।"},"focus":"g1"},
+    {"narration":{"en":"10 were grandparents, and not one was understood.","hinglish":"10 dada-dadi the, aur ek ko bhi nahi samjha.","hi":"10 दादा-दादी थे, और एक को भी नहीं समझा।"},"focus":"g2"}
    ]
   },
   {
@@ -92,49 +68,18 @@
    "narration": {"en":"You can do all three without writing code.","hinglish":"Teeno bina code ke ho sakte hain.","hi":"तीनों बिना कोड के हो सकते हैं।"},
    "diagram": {
     "parts": [
-     {
-      "id": "who",
-      "icon": "📋",
-      "label": {"en":"List who will use it","hinglish":"List banao kaun istemaal karega","hi":"सूची बनाओ कौन इस्तेमाल करेगा"}
-     },
-     {
-      "id": "bal",
-      "icon": "⚖️",
-      "label": {"en":"Enough from each group","hinglish":"Har group se kaafi","hi":"हर ग्रुप से काफ़ी"}
-     },
-     {
-      "id": "tst",
-      "icon": "🔍",
-      "label": {"en":"Test each group","hinglish":"Har group test karo","hi":"हर ग्रुप जाँचो"}
-     },
-     {
-      "id": "say",
-      "icon": "📝",
-      "label": {"en":"Write what it cannot do","hinglish":"Likho kya nahi kar sakta","hi":"लिखो क्या नहीं कर सकता"}
-     }
+     {"id":"who","icon":"📋","label":{"en":"List who will use it","hinglish":"List banao kaun istemaal karega","hi":"सूची बनाओ कौन इस्तेमाल करेगा"}},
+     {"id":"bal","icon":"⚖️","label":{"en":"Enough from each group","hinglish":"Har group se kaafi","hi":"हर ग्रुप से काफ़ी"}},
+     {"id":"tst","icon":"🔍","label":{"en":"Test each group","hinglish":"Har group test karo","hi":"हर ग्रुप जाँचो"}},
+     {"id":"say","icon":"📝","label":{"en":"Write what it cannot do","hinglish":"Likho kya nahi kar sakta","hi":"लिखो क्या नहीं कर सकता"}}
     ],
-    "rows": [
-     ["who","bal"],
-     ["tst","say"]
-    ]
+    "rows": [["who","bal"],["tst","say"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Children, grandparents, village and city, fast and slow speakers.","hinglish":"Bachche, buzurg, gaon, shehar, tez aur dheere bolne wale.","hi":"बच्चे, बुज़ुर्ग, गाँव, शहर, तेज़ और धीरे बोलने वाले।"},
-     "focus": "who"
-    },
-    {
-     "narration": {"en":"Do not take only the people who are easy to reach.","hinglish":"Sirf unhe mat lo jo aasaani se mil jaayein.","hi":"सिर्फ़ उन्हें मत लो जो आसानी से मिल जाएँ।"},
-     "focus": "bal"
-    },
-    {
-     "narration": {"en":"One score for each group, side by side.","hinglish":"Har group ka alag score, saath-saath.","hi":"हर ग्रुप का अलग स्कोर, साथ-साथ।"},
-     "focus": "tst"
-    },
-    {
-     "narration": {"en":"\"Not tested on children under 6.\" Honest words protect people.","hinglish":"\"6 saal se chhote bachchon par test nahi hua.\" Imaandaar shabd logon ko bachate hain.","hi":"\"6 साल से छोटे बच्चों पर जाँचा नहीं गया।\" ईमानदार शब्द लोगों को बचाते हैं।"},
-     "focus": "say"
-    }
+    {"narration":{"en":"Children, grandparents, village and city, fast and slow speakers.","hinglish":"Bachche, buzurg, gaon, shehar, tez aur dheere bolne wale.","hi":"बच्चे, बुज़ुर्ग, गाँव, शहर, तेज़ और धीरे बोलने वाले।"},"focus":"who"},
+    {"narration":{"en":"Do not take only the people who are easy to reach.","hinglish":"Sirf unhe mat lo jo aasaani se mil jaayein.","hi":"सिर्फ़ उन्हें मत लो जो आसानी से मिल जाएँ।"},"focus":"bal"},
+    {"narration":{"en":"One score for each group, side by side.","hinglish":"Har group ka alag score, saath-saath.","hi":"हर ग्रुप का अलग स्कोर, साथ-साथ।"},"focus":"tst"},
+    {"narration":{"en":"\"Not tested on children under 6.\" Honest words protect people.","hinglish":"\"6 saal se chhote bachchon par test nahi hua.\" Imaandaar shabd logon ko bachate hain.","hi":"\"6 साल से छोटे बच्चों पर जाँचा नहीं गया।\" ईमानदार शब्द लोगों को बचाते हैं।"},"focus":"say"}
    ]
   }
  ],

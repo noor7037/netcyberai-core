@@ -11,7 +11,7 @@ import type { TechProgress } from '@/lib/family/tech/types';
 import { tw } from '@/lib/family/tech/words';
 import { AREA_TINT, AreaArt } from './AreaArt';
 
-// The pieces the course page and a topic page share (C660).
+// The pieces the course page and a topic page share (C661).
 
 // Saved progress, and this phone's own copy for this child until it is saved.
 export function useProgress(progress: TechProgress, childId: string): TechProgress {

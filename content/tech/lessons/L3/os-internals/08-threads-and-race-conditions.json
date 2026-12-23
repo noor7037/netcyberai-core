@@ -20,11 +20,7 @@
  },
  "predict": {
   "prompt": {"en":"seats is 10. Two threads each do seats = seats - 1 once. What can the final value be?","hinglish":"seats 10 hai. Do threads ek-ek baar seats = seats - 1 karte hain. Aakhri value kya ho sakti hai?","hi":"seats 10 है। दो थ्रेड एक-एक बार seats = seats - 1 करते हैं। आख़िरी मान क्या हो सकता है?"},
-  "options": [
-   {"en":"Always 8","hinglish":"Hamesha 8","hi":"हमेशा 8"},
-   {"en":"8, or sometimes 9","hinglish":"8, ya kabhi-kabhi 9","hi":"8, या कभी-कभी 9"},
-   {"en":"Always 9","hinglish":"Hamesha 9","hi":"हमेशा 9"}
-  ],
+  "options": [{"en":"Always 8","hinglish":"Hamesha 8","hi":"हमेशा 8"},{"en":"8, or sometimes 9","hinglish":"8, ya kabhi-kabhi 9","hi":"8, या कभी-कभी 9"},{"en":"Always 9","hinglish":"Hamesha 9","hi":"हमेशा 9"}],
   "answer": 1,
   "explain": {"en":"It looks like one step, but it is three: read, subtract, write back. If both read 10 before either writes, both write 9.","hinglish":"Ek step lagta hai, par teen hain: padho, ghatao, wapas likho. Dono ne likhne se pehle 10 padh liya, to dono 9 likhenge.","hi":"एक कदम लगता है, पर तीन हैं: पढ़ो, घटाओ, वापस लिखो। दोनों ने लिखने से पहले 10 पढ़ लिया, तो दोनों 9 लिखेंगे।"}
  },
@@ -51,61 +47,19 @@
    "narration": {"en":"Sharing memory is what makes threads quick, and risky.","hinglish":"Memory share karna hi threads ko tez banata hai, aur risky bhi.","hi":"मेमोरी साझा करना ही थ्रेड को तेज़ बनाता है, और जोखिम भरा भी।"},
    "diagram": {
     "parts": [
-     {
-      "id": "proc",
-      "icon": "📦",
-      "label": {"en":"Booking program","hinglish":"Booking program","hi":"बुकिंग प्रोग्राम"}
-     },
-     {
-      "id": "ta",
-      "icon": "🧵",
-      "label": {"en":"Thread A","hinglish":"Thread A","hi":"थ्रेड A"}
-     },
-     {
-      "id": "mem",
-      "icon": "🔢",
-      "label": {"en":"seats = 10","hinglish":"seats = 10","hi":"seats = 10"}
-     },
-     {
-      "id": "tb",
-      "icon": "🧵",
-      "label": {"en":"Thread B","hinglish":"Thread B","hi":"थ्रेड B"}
-     }
+     {"id":"proc","icon":"📦","label":{"en":"Booking program","hinglish":"Booking program","hi":"बुकिंग प्रोग्राम"}},
+     {"id":"ta","icon":"🧵","label":{"en":"Thread A","hinglish":"Thread A","hi":"थ्रेड A"}},
+     {"id":"mem","icon":"🔢","label":{"en":"seats = 10","hinglish":"seats = 10","hi":"seats = 10"}},
+     {"id":"tb","icon":"🧵","label":{"en":"Thread B","hinglish":"Thread B","hi":"थ्रेड B"}}
     ],
-    "rows": [
-     ["proc"],
-     ["ta","mem","tb"]
-    ],
-    "links": [
-     {
-      "from": "ta",
-      "to": "mem",
-      "label": {"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}
-     },
-     {
-      "from": "tb",
-      "to": "mem",
-      "label": {"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}
-     }
-    ]
+    "rows": [["proc"],["ta","mem","tb"]],
+    "links": [{"from":"ta","to":"mem","label":{"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}},{"from":"tb","to":"mem","label":{"en":"reads 10","hinglish":"10 padha","hi":"10 पढ़ा"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"Each user's booking runs in its own thread, so nobody waits for a slow stranger.","hinglish":"Har user ki booking apne thread mein chalti hai, taaki kisi anjaan ke liye rukna na pade.","hi":"हर यूज़र की बुकिंग अपने थ्रेड में चलती है, ताकि किसी अनजान के लिए रुकना न पड़े।"},
-     "focus": "proc"
-    },
-    {
-     "narration": {"en":"Thread A reads 10. Before it writes, the operating system switches to B.","hinglish":"Thread A ne 10 padha. Likhne se pehle operating system B par chala gaya.","hi":"थ्रेड A ने 10 पढ़ा। लिखने से पहले ऑपरेटिंग सिस्टम B पर चला गया।"},
-     "focus": "ta"
-    },
-    {
-     "narration": {"en":"Thread B also reads 10, takes away 1, and writes 9.","hinglish":"Thread B ne bhi 10 padha, 1 ghataya, 9 likha.","hi":"थ्रेड B ने भी 10 पढ़ा, 1 घटाया, 9 लिखा।"},
-     "focus": "tb"
-    },
-    {
-     "narration": {"en":"Now A wakes up. It still remembers 10, so it writes 9 too. Two seats sold, one counted.","hinglish":"Ab A jaaga. Use 10 hi yaad hai, isliye woh bhi 9 likhta hai. Do seat biki, ek gini.","hi":"अब A जागा। उसे 10 ही याद है, इसलिए वह भी 9 लिखता है। दो सीट बिकीं, एक गिनी।"},
-     "focus": "mem"
-    }
+    {"narration":{"en":"Each user's booking runs in its own thread, so nobody waits for a slow stranger.","hinglish":"Har user ki booking apne thread mein chalti hai, taaki kisi anjaan ke liye rukna na pade.","hi":"हर यूज़र की बुकिंग अपने थ्रेड में चलती है, ताकि किसी अनजान के लिए रुकना न पड़े।"},"focus":"proc"},
+    {"narration":{"en":"Thread A reads 10. Before it writes, the operating system switches to B.","hinglish":"Thread A ne 10 padha. Likhne se pehle operating system B par chala gaya.","hi":"थ्रेड A ने 10 पढ़ा। लिखने से पहले ऑपरेटिंग सिस्टम B पर चला गया।"},"focus":"ta"},
+    {"narration":{"en":"Thread B also reads 10, takes away 1, and writes 9.","hinglish":"Thread B ne bhi 10 padha, 1 ghataya, 9 likha.","hi":"थ्रेड B ने भी 10 पढ़ा, 1 घटाया, 9 लिखा।"},"focus":"tb"},
+    {"narration":{"en":"Now A wakes up. It still remembers 10, so it writes 9 too. Two seats sold, one counted.","hinglish":"Ab A jaaga. Use 10 hi yaad hai, isliye woh bhi 9 likhta hai. Do seat biki, ek gini.","hi":"अब A जागा। उसे 10 ही याद है, इसलिए वह भी 9 लिखता है। दो सीट बिकीं, एक गिनी।"},"focus":"mem"}
    ]
   },
   {
@@ -115,49 +69,18 @@
    "narration": {"en":"Whoever holds the lock finishes read, change and write before the next one starts.","hinglish":"Jiske paas lock hai woh padhna, badalna, likhna poora karta hai, tab agla shuru hota hai.","hi":"जिसके पास लॉक है वह पढ़ना, बदलना, लिखना पूरा करता है, तब अगला शुरू होता है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "lk",
-      "icon": "🔒",
-      "label": {"en":"A takes the lock","hinglish":"A lock leta hai","hi":"A लॉक लेता है"}
-     },
-     {
-      "id": "a3",
-      "icon": "✍️",
-      "label": {"en":"A: 10 → 9","hinglish":"A: 10 → 9","hi":"A: 10 → 9"}
-     },
-     {
-      "id": "un",
-      "icon": "🔓",
-      "label": {"en":"A lets go","hinglish":"A chhodta hai","hi":"A छोड़ता है"}
-     },
-     {
-      "id": "b3",
-      "icon": "✍️",
-      "label": {"en":"B: 9 → 8","hinglish":"B: 9 → 8","hi":"B: 9 → 8"}
-     }
+     {"id":"lk","icon":"🔒","label":{"en":"A takes the lock","hinglish":"A lock leta hai","hi":"A लॉक लेता है"}},
+     {"id":"a3","icon":"✍️","label":{"en":"A: 10 → 9","hinglish":"A: 10 → 9","hi":"A: 10 → 9"}},
+     {"id":"un","icon":"🔓","label":{"en":"A lets go","hinglish":"A chhodta hai","hi":"A छोड़ता है"}},
+     {"id":"b3","icon":"✍️","label":{"en":"B: 9 → 8","hinglish":"B: 9 → 8","hi":"B: 9 → 8"}}
     ],
-    "rows": [
-     ["lk","a3"],
-     ["un","b3"]
-    ]
+    "rows": [["lk","a3"],["un","b3"]]
    },
    "beats": [
-    {
-     "narration": {"en":"B wants the lock too, so B waits.","hinglish":"B ko bhi lock chahiye, isliye B rukta hai.","hi":"B को भी लॉक चाहिए, इसलिए B रुकता है।"},
-     "focus": "lk"
-    },
-    {
-     "narration": {"en":"The operating system may still switch, but nobody else can touch seats.","hinglish":"Operating system ab bhi switch kar sakta hai, par seats ko koi aur chhoo nahi sakta.","hi":"ऑपरेटिंग सिस्टम अब भी बदल सकता है, पर seats को कोई और छू नहीं सकता।"},
-     "focus": "a3"
-    },
-    {
-     "narration": {"en":"Keep the locked part short. While you hold it, others are standing still.","hinglish":"Lock wala hissa chhota rakho. Jab tak lock tumhare paas hai, baaki khade hain.","hi":"लॉक वाला हिस्सा छोटा रखो। जब तक लॉक तुम्हारे पास है, बाक़ी खड़े हैं।"},
-     "focus": "un"
-    },
-    {
-     "narration": {"en":"B reads the new value, 9, and writes 8. Correct, every time.","hinglish":"B nayi value 9 padhta hai aur 8 likhta hai. Har baar sahi.","hi":"B नया मान 9 पढ़ता है और 8 लिखता है। हर बार सही।"},
-     "focus": "b3"
-    }
+    {"narration":{"en":"B wants the lock too, so B waits.","hinglish":"B ko bhi lock chahiye, isliye B rukta hai.","hi":"B को भी लॉक चाहिए, इसलिए B रुकता है।"},"focus":"lk"},
+    {"narration":{"en":"The operating system may still switch, but nobody else can touch seats.","hinglish":"Operating system ab bhi switch kar sakta hai, par seats ko koi aur chhoo nahi sakta.","hi":"ऑपरेटिंग सिस्टम अब भी बदल सकता है, पर seats को कोई और छू नहीं सकता।"},"focus":"a3"},
+    {"narration":{"en":"Keep the locked part short. While you hold it, others are standing still.","hinglish":"Lock wala hissa chhota rakho. Jab tak lock tumhare paas hai, baaki khade hain.","hi":"लॉक वाला हिस्सा छोटा रखो। जब तक लॉक तुम्हारे पास है, बाक़ी खड़े हैं।"},"focus":"un"},
+    {"narration":{"en":"B reads the new value, 9, and writes 8. Correct, every time.","hinglish":"B nayi value 9 padhta hai aur 8 likhta hai. Har baar sahi.","hi":"B नया मान 9 पढ़ता है और 8 लिखता है। हर बार सही।"},"focus":"b3"}
    ]
   }
  ],
@@ -186,11 +109,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"What do two threads of one process share?","hinglish":"Ek process ke do threads kya share karte hain?","hi":"एक प्रोसेस के दो थ्रेड क्या साझा करते हैं?"},
-    "options": [
-     {"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"},
-     {"en":"The memory of the process","hinglish":"Process ki memory","hi":"प्रोसेस की मेमोरी"},
-     {"en":"Only the screen","hinglish":"Sirf screen","hi":"सिर्फ़ स्क्रीन"}
-    ],
+    "options": [{"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"},{"en":"The memory of the process","hinglish":"Process ki memory","hi":"प्रोसेस की मेमोरी"},{"en":"Only the screen","hinglish":"Sirf screen","hi":"सिर्फ़ स्क्रीन"}],
     "answer": 1,
     "explain": {"en":"Two processes, on the other hand, each have their own memory.","hinglish":"Do process ki apni-apni memory hoti hai.","hi":"दो प्रोसेस की अपनी-अपनी मेमोरी होती है।"},
     "difficulty": 1

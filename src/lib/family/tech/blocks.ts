@@ -19,7 +19,7 @@ function sentencesJoin(parts: string[]): string {
 // voice): no opening or summary, and every token is stripped, so the server never holds a sentence with the name.
 export const INTRO_BLOCK = '.intro';
 export const WRAP_BLOCK = '.wrap';
-// C660: the village and city examples. They hold no name, so the server voice may read them too.
+// C661: the village and city examples. They hold no name, so the server voice may read them too.
 export const AROUND_BLOCK = '.around';
 
 export function techlabToBlocks(lesson: TechLesson, lang: TechLang, personal?: TechPersonal): Block[] {

@@ -36,7 +36,7 @@ export default async function FamilyTechLessonPage({ params, searchParams }: { p
   // C557: a topic area the parent switched off is hidden, its lessons too.
   if (!unit) redirect('/family/tech');
   const index = unit.lessons.findIndex((row) => row.key === lesson.id);
-  // C660: the button at the end carries on the way the child came: the starter pack, one topic, or the class plan.
+  // C661: the button at the end carries on the way the child came: the starter pack, one topic, or the class plan.
   const via = searchParams.via === 'start' ? 'start' : areaById(searchParams.via)?.id ?? null;
   const asked = Number(searchParams.view);
   const away = searchParams.view && isCourseClass(asked) ? asked : null;

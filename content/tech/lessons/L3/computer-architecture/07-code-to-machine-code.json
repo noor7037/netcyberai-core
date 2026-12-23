@@ -51,64 +51,21 @@
    "narration": {"en":"Translate once, run many times.","hinglish":"Ek baar translate, baar-baar chalao.","hi":"एक बार अनुवाद, बार-बार चलाओ।"},
    "diagram": {
     "parts": [
-     {
-      "id": "src",
-      "icon": "⌨️",
-      "label": {"en":"Source: add.c","hinglish":"Source: add.c","hi":"सोर्स: add.c"}
-     },
-     {
-      "id": "cmp",
-      "icon": "🔎",
-      "label": {"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"}
-     },
-     {
-      "id": "asm",
-      "icon": "⚙️",
-      "label": {"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"}
-     },
-     {
-      "id": "lnk",
-      "icon": "🔗",
-      "label": {"en":"Linker","hinglish":"Linker","hi":"लिंकर"}
-     },
-     {
-      "id": "exe",
-      "icon": "📦",
-      "label": {"en":"Program file","hinglish":"Program file","hi":"प्रोग्राम फ़ाइल"}
-     },
-     {
-      "id": "cpu",
-      "icon": "🧠",
-      "label": {"en":"CPU","hinglish":"CPU","hi":"CPU"}
-     }
+     {"id":"src","icon":"⌨️","label":{"en":"Source: add.c","hinglish":"Source: add.c","hi":"सोर्स: add.c"}},
+     {"id":"cmp","icon":"🔎","label":{"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"}},
+     {"id":"asm","icon":"⚙️","label":{"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"}},
+     {"id":"lnk","icon":"🔗","label":{"en":"Linker","hinglish":"Linker","hi":"लिंकर"}},
+     {"id":"exe","icon":"📦","label":{"en":"Program file","hinglish":"Program file","hi":"प्रोग्राम फ़ाइल"}},
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU","hinglish":"CPU","hi":"CPU"}}
     ],
-    "rows": [
-     ["src","cmp"],
-     ["asm","lnk"],
-     ["exe","cpu"]
-    ]
+    "rows": [["src","cmp"],["asm","lnk"],["exe","cpu"]]
    },
    "beats": [
-    {
-     "narration": {"en":"It checks the grammar, then writes assembly: short words such as \"mov\" and \"add\".","hinglish":"Grammar check karta hai, phir assembly likhta hai: \"mov\", \"add\" jaise chhote shabd.","hi":"ग्रामर जाँचता है, फिर असेंबली लिखता है: \"mov\", \"add\" जैसे छोटे शब्द।"},
-     "focus": "cmp"
-    },
-    {
-     "narration": {"en":"The assembler turns each of those words into numbers: an object file.","hinglish":"Assembler un shabdon ko number mein badalta hai: object file.","hi":"असेंबलर उन शब्दों को नंबर में बदलता है: ऑब्जेक्ट फ़ाइल।"},
-     "focus": "asm"
-    },
-    {
-     "narration": {"en":"You called printf but never wrote it. The linker connects it from the library.","hinglish":"Tumne printf bulaya par likha nahi. Linker use library se jodta hai.","hi":"तुमने printf बुलाया पर लिखा नहीं। लिंकर उसे लाइब्रेरी से जोड़ता है।"},
-     "focus": "lnk"
-    },
-    {
-     "narration": {"en":"Now you can give this file to someone who has no compiler.","hinglish":"Ab yeh file us insaan ko de sakte ho jiske paas compiler nahi.","hi":"अब यह फ़ाइल उस इंसान को दे सकते हो जिसके पास कंपाइलर नहीं।"},
-     "focus": "exe"
-    },
-    {
-     "narration": {"en":"The CPU fetches, decodes and executes one instruction after another.","hinglish":"CPU ek-ek instruction ko fetch, decode aur execute karta hai.","hi":"CPU एक-एक निर्देश को fetch, decode और execute करता है।"},
-     "focus": "cpu"
-    }
+    {"narration":{"en":"It checks the grammar, then writes assembly: short words such as \"mov\" and \"add\".","hinglish":"Grammar check karta hai, phir assembly likhta hai: \"mov\", \"add\" jaise chhote shabd.","hi":"ग्रामर जाँचता है, फिर असेंबली लिखता है: \"mov\", \"add\" जैसे छोटे शब्द।"},"focus":"cmp"},
+    {"narration":{"en":"The assembler turns each of those words into numbers: an object file.","hinglish":"Assembler un shabdon ko number mein badalta hai: object file.","hi":"असेंबलर उन शब्दों को नंबर में बदलता है: ऑब्जेक्ट फ़ाइल।"},"focus":"asm"},
+    {"narration":{"en":"You called printf but never wrote it. The linker connects it from the library.","hinglish":"Tumne printf bulaya par likha nahi. Linker use library se jodta hai.","hi":"तुमने printf बुलाया पर लिखा नहीं। लिंकर उसे लाइब्रेरी से जोड़ता है।"},"focus":"lnk"},
+    {"narration":{"en":"Now you can give this file to someone who has no compiler.","hinglish":"Ab yeh file us insaan ko de sakte ho jiske paas compiler nahi.","hi":"अब यह फ़ाइल उस इंसान को दे सकते हो जिसके पास कंपाइलर नहीं।"},"focus":"exe"},
+    {"narration":{"en":"The CPU fetches, decodes and executes one instruction after another.","hinglish":"CPU ek-ek instruction ko fetch, decode aur execute karta hai.","hi":"CPU एक-एक निर्देश को fetch, decode और execute करता है।"},"focus":"cpu"}
    ]
   },
   {
@@ -118,49 +75,18 @@
    "narration": {"en":"Python does both: a quick compile, and then an interpreter.","hinglish":"Python dono karta hai: pehle jaldi se compile, phir interpreter.","hi":"Python दोनों करता है: पहले जल्दी से कंपाइल, फिर इंटरप्रेटर।"},
    "diagram": {
     "parts": [
-     {
-      "id": "py",
-      "icon": "🐍",
-      "label": {"en":"add.py","hinglish":"add.py","hi":"add.py"}
-     },
-     {
-      "id": "byt",
-      "icon": "📜",
-      "label": {"en":"Bytecode","hinglish":"Bytecode","hi":"बाइटकोड"}
-     },
-     {
-      "id": "vm",
-      "icon": "🔁",
-      "label": {"en":"Python virtual machine","hinglish":"Python virtual machine","hi":"Python वर्चुअल मशीन"}
-     },
-     {
-      "id": "cpu",
-      "icon": "🧠",
-      "label": {"en":"CPU","hinglish":"CPU","hi":"CPU"}
-     }
+     {"id":"py","icon":"🐍","label":{"en":"add.py","hinglish":"add.py","hi":"add.py"}},
+     {"id":"byt","icon":"📜","label":{"en":"Bytecode","hinglish":"Bytecode","hi":"बाइटकोड"}},
+     {"id":"vm","icon":"🔁","label":{"en":"Python virtual machine","hinglish":"Python virtual machine","hi":"Python वर्चुअल मशीन"}},
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU","hinglish":"CPU","hi":"CPU"}}
     ],
-    "rows": [
-     ["py","byt"],
-     ["vm","cpu"]
-    ]
+    "rows": [["py","byt"],["vm","cpu"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Python checks the grammar of the file and writes bytecode: small steps for an imaginary machine.","hinglish":"Python file ki grammar check karke bytecode likhta hai: ek kaalpanik machine ke chhote step.","hi":"Python फ़ाइल की ग्रामर जाँचकर बाइटकोड लिखता है: एक काल्पनिक मशीन के छोटे कदम।"},
-     "focus": "byt"
-    },
-    {
-     "narration": {"en":"A loop reads each step and does it. This program is itself machine code.","hinglish":"Ek loop har step padhkar use karta hai. Yeh program khud machine code hai.","hi":"एक लूप हर कदम पढ़कर उसे करता है। यह प्रोग्राम ख़ुद मशीन कोड है।"},
-     "focus": "vm"
-    },
-    {
-     "narration": {"en":"So for one of your lines, the CPU does the extra work of reading the steps too. That is the price.","hinglish":"Isliye tumhari ek line ke liye CPU ko step padhne ka extra kaam bhi karna padta hai. Yahi keemat hai.","hi":"इसलिए तुम्हारी एक लाइन के लिए CPU को कदम पढ़ने का अतिरिक्त काम भी करना पड़ता है। यही क़ीमत है।"},
-     "focus": "cpu"
-    },
-    {
-     "narration": {"en":"And the gain: the same add.py runs on Windows, Linux and a Mac.","hinglish":"Aur fayda: wahi add.py Windows, Linux aur Mac par chalti hai.","hi":"और फ़ायदा: वही add.py Windows, Linux और Mac पर चलती है।"},
-     "focus": "py"
-    }
+    {"narration":{"en":"Python checks the grammar of the file and writes bytecode: small steps for an imaginary machine.","hinglish":"Python file ki grammar check karke bytecode likhta hai: ek kaalpanik machine ke chhote step.","hi":"Python फ़ाइल की ग्रामर जाँचकर बाइटकोड लिखता है: एक काल्पनिक मशीन के छोटे कदम।"},"focus":"byt"},
+    {"narration":{"en":"A loop reads each step and does it. This program is itself machine code.","hinglish":"Ek loop har step padhkar use karta hai. Yeh program khud machine code hai.","hi":"एक लूप हर कदम पढ़कर उसे करता है। यह प्रोग्राम ख़ुद मशीन कोड है।"},"focus":"vm"},
+    {"narration":{"en":"So for one of your lines, the CPU does the extra work of reading the steps too. That is the price.","hinglish":"Isliye tumhari ek line ke liye CPU ko step padhne ka extra kaam bhi karna padta hai. Yahi keemat hai.","hi":"इसलिए तुम्हारी एक लाइन के लिए CPU को कदम पढ़ने का अतिरिक्त काम भी करना पड़ता है। यही क़ीमत है।"},"focus":"cpu"},
+    {"narration":{"en":"And the gain: the same add.py runs on Windows, Linux and a Mac.","hinglish":"Aur fayda: wahi add.py Windows, Linux aur Mac par chalti hai.","hi":"और फ़ायदा: वही add.py Windows, Linux और Mac पर चलती है।"},"focus":"py"}
    ]
   }
  ],
@@ -190,22 +116,14 @@
     "type": "match",
     "prompt": {"en":"Match each tool to its work.","hinglish":"Har tool ko uske kaam se milao.","hi":"हर टूल को उसके काम से मिलाओ।"},
     "options": {
-     "left": [
-      {"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"},
-      {"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"},
-      {"en":"Linker","hinglish":"Linker","hi":"लिंकर"}
-     ],
+     "left": [{"en":"Compiler","hinglish":"Compiler","hi":"कंपाइलर"},{"en":"Assembler","hinglish":"Assembler","hi":"असेंबलर"},{"en":"Linker","hinglish":"Linker","hi":"लिंकर"}],
      "right": [
       {"en":"Joins library code such as printf","hinglish":"printf jaisa library code jodna","hi":"printf जैसा लाइब्रेरी कोड जोड़ना"},
       {"en":"Translates the whole program before running","hinglish":"Chalne se pehle poora program translate","hi":"चलने से पहले पूरा प्रोग्राम अनुवाद"},
       {"en":"Turns assembly words into numbers","hinglish":"Assembly ke shabd number mein","hi":"असेंबली के शब्द नंबर में"}
      ]
     },
-    "answer": [
-     [0,1],
-     [1,2],
-     [2,0]
-    ],
+    "answer": [[0,1],[1,2],[2,0]],
     "explain": {"en":"Translate, turn into numbers, join.","hinglish":"Translate, number, jodna.","hi":"अनुवाद, नंबर, जोड़ना।"},
     "difficulty": 1
    },
@@ -213,11 +131,7 @@
     "id": "q2",
     "type": "mcq",
     "prompt": {"en":"A Python file prints \"Hi\" on line 1 and divides by zero on line 2. What do you see?","hinglish":"Python file line 1 par \"Hi\" print karti hai aur line 2 par zero se divide. Kya dikhega?","hi":"Python फ़ाइल लाइन 1 पर \"Hi\" प्रिंट करती है और लाइन 2 पर ज़ीरो से भाग। क्या दिखेगा?"},
-    "options": [
-     {"en":"Only the error","hinglish":"Sirf error","hi":"सिर्फ़ एरर"},
-     {"en":"Hi, and then the error","hinglish":"Hi, phir error","hi":"Hi, फिर एरर"},
-     {"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"}
-    ],
+    "options": [{"en":"Only the error","hinglish":"Sirf error","hi":"सिर्फ़ एरर"},{"en":"Hi, and then the error","hinglish":"Hi, phir error","hi":"Hi, फिर एरर"},{"en":"Nothing","hinglish":"Kuch nahi","hi":"कुछ नहीं"}],
     "answer": 1,
     "explain": {"en":"The grammar is fine, so it starts. The trouble comes only when line 2 runs: a runtime error.","hinglish":"Grammar theek hai, isliye chalna shuru hota hai. Dikkat line 2 chalne par aati hai: runtime error.","hi":"ग्रामर ठीक है, इसलिए चलना शुरू होता है। दिक़्क़त लाइन 2 चलने पर आती है: रनटाइम एरर।"},
     "difficulty": 2

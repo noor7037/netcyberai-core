@@ -49,47 +49,17 @@
    "narration": {"en":"Every box has one row and one column.","hinglish":"Har box ki ek row aur ek column hota hai.","hi":"हर ख़ाने की एक पंक्ति और एक कॉलम होता है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "row",
-      "icon": "🟢",
-      "label": {"en":"Row: green bus","hinglish":"Row: hari bus","hi":"पंक्ति: हरी बस"}
-     },
-     {
-      "id": "col",
-      "icon": "🕗",
-      "label": {"en":"Column: leaves","hinglish":"Column: chalti hai","hi":"कॉलम: चलती है"}
-     },
-     {
-      "id": "box",
-      "icon": "🎯",
-      "label": {"en":"8:00","hinglish":"8:00","hi":"8:00"}
-     }
+     {"id":"row","icon":"🟢","label":{"en":"Row: green bus","hinglish":"Row: hari bus","hi":"पंक्ति: हरी बस"}},
+     {"id":"col","icon":"🕗","label":{"en":"Column: leaves","hinglish":"Column: chalti hai","hi":"कॉलम: चलती है"}},
+     {"id":"box","icon":"🎯","label":{"en":"8:00","hinglish":"8:00","hi":"8:00"}}
     ],
-    "rows": [
-     ["row","col"],
-     ["box"]
-    ],
-    "links": [
-     {
-      "from": "row",
-      "to": "box",
-      "label": {"en":"meet here","hinglish":"yahan milte hain","hi":"यहाँ मिलते हैं"}
-     }
-    ]
+    "rows": [["row","col"],["box"]],
+    "links": [{"from":"row","to":"box","label":{"en":"meet here","hinglish":"yahan milte hain","hi":"यहाँ मिलते हैं"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"First find the green bus. Put one finger on its row.","hinglish":"Pehle hari bus dhoondho. Ek ungli uski row par rakho.","hi":"पहले हरी बस ढूँढो। एक उँगली उसकी पंक्ति पर रखो।"},
-     "focus": "row"
-    },
-    {
-     "narration": {"en":"Now find the heading \"Leaves\". Put another finger there.","hinglish":"Ab \"Chalti hai\" heading dhoondho. Doosri ungli wahan rakho.","hi":"अब \"चलती है\" शीर्षक ढूँढो। दूसरी उँगली वहाँ रखो।"},
-     "focus": "col"
-    },
-    {
-     "narration": {"en":"Bring your fingers together. The box says 8:00.","hinglish":"Ungliyan milao. Box mein likha hai 8:00.","hi":"उँगलियाँ मिलाओ। ख़ाने में लिखा है 8:00।"},
-     "focus": "box"
-    }
+    {"narration":{"en":"First find the green bus. Put one finger on its row.","hinglish":"Pehle hari bus dhoondho. Ek ungli uski row par rakho.","hi":"पहले हरी बस ढूँढो। एक उँगली उसकी पंक्ति पर रखो।"},"focus":"row"},
+    {"narration":{"en":"Now find the heading \"Leaves\". Put another finger there.","hinglish":"Ab \"Chalti hai\" heading dhoondho. Doosri ungli wahan rakho.","hi":"अब \"चलती है\" शीर्षक ढूँढो। दूसरी उँगली वहाँ रखो।"},"focus":"col"},
+    {"narration":{"en":"Bring your fingers together. The box says 8:00.","hinglish":"Ungliyan milao. Box mein likha hai 8:00.","hi":"उँगलियाँ मिलाओ। ख़ाने में लिखा है 8:00।"},"focus":"box"}
    ]
   },
   {
@@ -99,41 +69,16 @@
    "narration": {"en":"We need 3 seats, and we must reach before 9.","hinglish":"3 seat chahiye, aur 9 se pehle pahunchna hai.","hi":"3 सीट चाहिए, और 9 से पहले पहुँचना है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "r",
-      "icon": "🔴",
-      "label": {"en":"4 seats, 8:30","hinglish":"4 seat, 8:30","hi":"4 सीट, 8:30"}
-     },
-     {
-      "id": "b",
-      "icon": "🔵",
-      "label": {"en":"0 seats, 8:15","hinglish":"0 seat, 8:15","hi":"0 सीट, 8:15"}
-     },
-     {
-      "id": "g",
-      "icon": "🟢",
-      "label": {"en":"12 seats, 9:00","hinglish":"12 seat, 9:00","hi":"12 सीट, 9:00"}
-     }
+     {"id":"r","icon":"🔴","label":{"en":"4 seats, 8:30","hinglish":"4 seat, 8:30","hi":"4 सीट, 8:30"}},
+     {"id":"b","icon":"🔵","label":{"en":"0 seats, 8:15","hinglish":"0 seat, 8:15","hi":"0 सीट, 8:15"}},
+     {"id":"g","icon":"🟢","label":{"en":"12 seats, 9:00","hinglish":"12 seat, 9:00","hi":"12 सीट, 9:00"}}
     ],
-    "rows": [
-     ["r"],
-     ["b"],
-     ["g"]
-    ]
+    "rows": [["r"],["b"],["g"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Blue is quick, but it has no seat. Cross it out.","hinglish":"Neeli jaldi pahunchti hai, par seat nahi. Kaat do.","hi":"नीली जल्दी पहुँचती है, पर सीट नहीं। काट दो।"},
-     "focus": "b"
-    },
-    {
-     "narration": {"en":"Green has seats, but it reaches at 9, not before 9. Cross it out.","hinglish":"Hari mein seat hai, par 9 baje pahunchti hai, 9 se pehle nahi. Kaat do.","hi":"हरी में सीट है, पर 9 बजे पहुँचती है, 9 से पहले नहीं। काट दो।"},
-     "focus": "g"
-    },
-    {
-     "narration": {"en":"Red passes both clues. That is your bus!","hinglish":"Laal dono mein pass. Yahi tumhari bus hai!","hi":"लाल दोनों में पास। यही तुम्हारी बस है!"},
-     "focus": "r"
-    }
+    {"narration":{"en":"Blue is quick, but it has no seat. Cross it out.","hinglish":"Neeli jaldi pahunchti hai, par seat nahi. Kaat do.","hi":"नीली जल्दी पहुँचती है, पर सीट नहीं। काट दो।"},"focus":"b"},
+    {"narration":{"en":"Green has seats, but it reaches at 9, not before 9. Cross it out.","hinglish":"Hari mein seat hai, par 9 baje pahunchti hai, 9 se pehle nahi. Kaat do.","hi":"हरी में सीट है, पर 9 बजे पहुँचती है, 9 से पहले नहीं। काट दो।"},"focus":"g"},
+    {"narration":{"en":"Red passes both clues. That is your bus!","hinglish":"Laal dono mein pass. Yahi tumhari bus hai!","hi":"लाल दोनों में पास। यही तुम्हारी बस है!"},"focus":"r"}
    ]
   }
  ],
@@ -161,11 +106,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"You want to know what the numbers in a column mean. Where do you look?","hinglish":"Column ke numbers ka matlab jaanna hai. Kahan dekhoge?","hi":"कॉलम के नंबरों का मतलब जानना है। कहाँ देखोगे?"},
-    "options": [
-     {"en":"At the heading on top","hinglish":"Upar ki heading par","hi":"ऊपर के शीर्षक पर"},
-     {"en":"At the last row","hinglish":"Aakhri row par","hi":"आख़िरी पंक्ति पर"},
-     {"en":"At the biggest number","hinglish":"Sabse bade number par","hi":"सबसे बड़े नंबर पर"}
-    ],
+    "options": [{"en":"At the heading on top","hinglish":"Upar ki heading par","hi":"ऊपर के शीर्षक पर"},{"en":"At the last row","hinglish":"Aakhri row par","hi":"आख़िरी पंक्ति पर"},{"en":"At the biggest number","hinglish":"Sabse bade number par","hi":"सबसे बड़े नंबर पर"}],
     "answer": 0,
     "explain": {"en":"The heading names what every box below it holds.","hinglish":"Heading batati hai ki neeche ke har box mein kya hai.","hi":"शीर्षक बताता है कि नीचे के हर ख़ाने में क्या है।"},
     "difficulty": 1
@@ -174,11 +115,7 @@
     "id": "q2",
     "type": "mcq",
     "prompt": {"en":"Shop A: pen ₹10, open till 6. Shop B: pen ₹8, open till 5. It is 5:30 and you need a pen. Where?","hinglish":"Dukaan A: pen ₹10, 6 baje tak. Dukaan B: pen ₹8, 5 baje tak. Abhi 5:30 hai aur pen chahiye. Kahan jaoge?","hi":"दुकान A: पेन ₹10, 6 बजे तक। दुकान B: पेन ₹8, 5 बजे तक। अभी 5:30 है और पेन चाहिए। कहाँ जाओगे?"},
-    "options": [
-     {"en":"Shop B, it is cheaper","hinglish":"Dukaan B, sasti hai","hi":"दुकान B, सस्ती है"},
-     {"en":"Shop A, it is still open","hinglish":"Dukaan A, abhi khuli hai","hi":"दुकान A, अभी खुली है"},
-     {"en":"Neither","hinglish":"Kahin nahi","hi":"कहीं नहीं"}
-    ],
+    "options": [{"en":"Shop B, it is cheaper","hinglish":"Dukaan B, sasti hai","hi":"दुकान B, सस्ती है"},{"en":"Shop A, it is still open","hinglish":"Dukaan A, abhi khuli hai","hi":"दुकान A, अभी खुली है"},{"en":"Neither","hinglish":"Kahin nahi","hi":"कहीं नहीं"}],
     "answer": 1,
     "explain": {"en":"Two clues again: price and closing time. B fails the second.","hinglish":"Phir do clue: daam aur band hone ka time. B doosre mein fail.","hi":"फिर दो संकेत: दाम और बंद होने का समय। B दूसरे में फ़ेल।"},
     "difficulty": 2

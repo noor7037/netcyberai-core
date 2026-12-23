@@ -284,7 +284,7 @@ export const FAMILY_SCREENS = [
   // class and next lesson; a lesson opens by name and closes with its summary.
   ['full', 'family-tech-asha', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-path-for="7"]' }],
   ['full', 'family-tech-kabir', '/family/tech', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-path-for="9"]' }],
-  // C660: one topic's page, a Class 1 lesson with its village and city examples (opened from the starter pack), the whole
+  // C661: one topic's page, a Class 1 lesson with its village and city examples (opened from the starter pack), the whole
   // class list open, and the parent with one topic tapped.
   ['full', 'family-tech-area', '/family/tech/area/ai', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-area-labs]' }],
   ['full', 'family-tech-starter', '/family/tech/lesson/L1.computer-body.01?via=start', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-around]' }],

@@ -47,49 +47,18 @@
    "narration": {"en":"The clues: elephant in place 1. Peacock just after tiger. Monkey not next to elephant.","hinglish":"Clue: haathi jagah 1 par. Mor theek baagh ke baad. Bandar haathi ke bagal mein nahi.","hi":"संकेत: हाथी जगह 1 पर। मोर ठीक बाघ के बाद। बंदर हाथी के बग़ल में नहीं।"},
    "diagram": {
     "parts": [
-     {
-      "id": "p1",
-      "icon": "🐘",
-      "label": {"en":"Place 1","hinglish":"Jagah 1","hi":"जगह 1"}
-     },
-     {
-      "id": "p2",
-      "icon": "❔",
-      "label": {"en":"Place 2","hinglish":"Jagah 2","hi":"जगह 2"}
-     },
-     {
-      "id": "p3",
-      "icon": "❔",
-      "label": {"en":"Place 3","hinglish":"Jagah 3","hi":"जगह 3"}
-     },
-     {
-      "id": "p4",
-      "icon": "🐒",
-      "label": {"en":"Place 4","hinglish":"Jagah 4","hi":"जगह 4"}
-     }
+     {"id":"p1","icon":"🐘","label":{"en":"Place 1","hinglish":"Jagah 1","hi":"जगह 1"}},
+     {"id":"p2","icon":"❔","label":{"en":"Place 2","hinglish":"Jagah 2","hi":"जगह 2"}},
+     {"id":"p3","icon":"❔","label":{"en":"Place 3","hinglish":"Jagah 3","hi":"जगह 3"}},
+     {"id":"p4","icon":"🐒","label":{"en":"Place 4","hinglish":"Jagah 4","hi":"जगह 4"}}
     ],
-    "rows": [
-     ["p1","p2"],
-     ["p3","p4"]
-    ]
+    "rows": [["p1","p2"],["p3","p4"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The elephant's place is given. Fill it first.","hinglish":"Haathi ki jagah di hui hai. Pehle use bharo.","hi":"हाथी की जगह दी हुई है। पहले उसे भरो।"},
-     "focus": "p1"
-    },
-    {
-     "narration": {"en":"The monkey cannot be here: this is next to the elephant.","hinglish":"Bandar yahan nahi ho sakta: yeh haathi ke bagal mein hai.","hi":"बंदर यहाँ नहीं हो सकता: यह हाथी के बग़ल में है।"},
-     "focus": "p2"
-    },
-    {
-     "narration": {"en":"If the monkey stood here, tiger and peacock could not be together.","hinglish":"Bandar yahan hota to baagh aur mor saath nahi reh paate.","hi":"बंदर यहाँ होता तो बाघ और मोर साथ नहीं रह पाते।"},
-     "focus": "p3"
-    },
-    {
-     "narration": {"en":"So the monkey is in place 4, and tiger and peacock take 2 and 3.","hinglish":"To bandar jagah 4 par, aur baagh, mor 2 aur 3 par.","hi":"तो बंदर जगह 4 पर, और बाघ, मोर 2 और 3 पर।"},
-     "focus": "p4"
-    }
+    {"narration":{"en":"The elephant's place is given. Fill it first.","hinglish":"Haathi ki jagah di hui hai. Pehle use bharo.","hi":"हाथी की जगह दी हुई है। पहले उसे भरो।"},"focus":"p1"},
+    {"narration":{"en":"The monkey cannot be here: this is next to the elephant.","hinglish":"Bandar yahan nahi ho sakta: yeh haathi ke bagal mein hai.","hi":"बंदर यहाँ नहीं हो सकता: यह हाथी के बग़ल में है।"},"focus":"p2"},
+    {"narration":{"en":"If the monkey stood here, tiger and peacock could not be together.","hinglish":"Bandar yahan hota to baagh aur mor saath nahi reh paate.","hi":"बंदर यहाँ होता तो बाघ और मोर साथ नहीं रह पाते।"},"focus":"p3"},
+    {"narration":{"en":"So the monkey is in place 4, and tiger and peacock take 2 and 3.","hinglish":"To bandar jagah 4 par, aur baagh, mor 2 aur 3 par.","hi":"तो बंदर जगह 4 पर, और बाघ, मोर 2 और 3 पर।"},"focus":"p4"}
    ]
   },
   {
@@ -99,39 +68,16 @@
    "narration": {"en":"Sure clue, cross out, check.","hinglish":"Pakka clue, kaato, check karo.","hi":"पक्का संकेत, काटो, जाँचो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "sure",
-      "icon": "📌",
-      "label": {"en":"Sure clue","hinglish":"Pakka clue","hi":"पक्का संकेत"}
-     },
-     {
-      "id": "cut",
-      "icon": "✂️",
-      "label": {"en":"Cross out","hinglish":"Kaato","hi":"काटो"}
-     },
-     {
-      "id": "chk",
-      "icon": "✅",
-      "label": {"en":"Check all","hinglish":"Sab check karo","hi":"सब जाँचो"}
-     }
+     {"id":"sure","icon":"📌","label":{"en":"Sure clue","hinglish":"Pakka clue","hi":"पक्का संकेत"}},
+     {"id":"cut","icon":"✂️","label":{"en":"Cross out","hinglish":"Kaato","hi":"काटो"}},
+     {"id":"chk","icon":"✅","label":{"en":"Check all","hinglish":"Sab check karo","hi":"सब जाँचो"}}
     ],
-    "rows": [
-     ["sure","cut","chk"]
-    ]
+    "rows": [["sure","cut","chk"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Fix whatever has only one choice.","hinglish":"Jiski ek hi choice ho, use pakka karo.","hi":"जिसका एक ही विकल्प हो, उसे पक्का करो।"},
-     "focus": "sure"
-    },
-    {
-     "narration": {"en":"Remove places that break a clue. Often this makes something else sure.","hinglish":"Clue todne wali jagah hatao. Aksar isse koi aur cheez pakki ho jaati hai.","hi":"संकेत तोड़ने वाली जगह हटाओ। अक्सर इससे कोई और चीज़ पक्की हो जाती है।"},
-     "focus": "cut"
-    },
-    {
-     "narration": {"en":"Read every clue once more. All must be true together.","hinglish":"Har clue ek baar phir padho. Sab ek saath sach hone chahiye.","hi":"हर संकेत एक बार फिर पढ़ो। सब एक साथ सच होने चाहिए।"},
-     "focus": "chk"
-    }
+    {"narration":{"en":"Fix whatever has only one choice.","hinglish":"Jiski ek hi choice ho, use pakka karo.","hi":"जिसका एक ही विकल्प हो, उसे पक्का करो।"},"focus":"sure"},
+    {"narration":{"en":"Remove places that break a clue. Often this makes something else sure.","hinglish":"Clue todne wali jagah hatao. Aksar isse koi aur cheez pakki ho jaati hai.","hi":"संकेत तोड़ने वाली जगह हटाओ। अक्सर इससे कोई और चीज़ पक्की हो जाती है।"},"focus":"cut"},
+    {"narration":{"en":"Read every clue once more. All must be true together.","hinglish":"Har clue ek baar phir padho. Sab ek saath sach hone chahiye.","hi":"हर संकेत एक बार फिर पढ़ो। सब एक साथ सच होने चाहिए।"},"focus":"chk"}
    ]
   }
  ],
@@ -159,11 +105,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"Red bus is before blue. Blue is before green. Which bus is last?","hinglish":"Laal bus neeli se pehle hai. Neeli hari se pehle. Aakhri kaun si hai?","hi":"लाल बस नीली से पहले है। नीली हरी से पहले। आख़िरी कौन सी है?"},
-    "options": [
-     {"en":"Red","hinglish":"Laal","hi":"लाल"},
-     {"en":"Green","hinglish":"Hari","hi":"हरी"},
-     {"en":"Blue","hinglish":"Neeli","hi":"नीली"}
-    ],
+    "options": [{"en":"Red","hinglish":"Laal","hi":"लाल"},{"en":"Green","hinglish":"Hari","hi":"हरी"},{"en":"Blue","hinglish":"Neeli","hi":"नीली"}],
     "answer": 1,
     "explain": {"en":"Join the clues: red, blue, green.","hinglish":"Clue jodo: laal, neeli, hari.","hi":"संकेत जोड़ो: लाल, नीली, हरी।"},
     "difficulty": 2
@@ -199,11 +141,7 @@
     "id": "q4",
     "type": "mcq",
     "prompt": {"en":"Your puzzle has two answers that fit all the clues. What does it need?","hinglish":"Tumhari paheli ke do jawab saare clue mein fit hain. Ise kya chahiye?","hi":"तुम्हारी पहेली के दो जवाब सारे संकेतों में फ़िट हैं। इसे क्या चाहिए?"},
-    "options": [
-     {"en":"One more clue","hinglish":"Ek aur clue","hi":"एक और संकेत"},
-     {"en":"One clue less","hinglish":"Ek clue kam","hi":"एक संकेत कम"},
-     {"en":"A louder voice","hinglish":"Zor ki awaaz","hi":"ज़ोर की आवाज़"}
-    ],
+    "options": [{"en":"One more clue","hinglish":"Ek aur clue","hi":"एक और संकेत"},{"en":"One clue less","hinglish":"Ek clue kam","hi":"एक संकेत कम"},{"en":"A louder voice","hinglish":"Zor ki awaaz","hi":"ज़ोर की आवाज़"}],
     "answer": 0,
     "explain": {"en":"A new clue should remove one of the two.","hinglish":"Naya clue do mein se ek ko hata dega.","hi":"नया संकेत दो में से एक को हटा देगा।"},
     "difficulty": 3

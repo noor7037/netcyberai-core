@@ -48,49 +48,18 @@
    "narration": {"en":"One can be counted at once. The other has to be read first.","hinglish":"Ek ko turant gin sakte ho. Doosre ko pehle padhna padta hai.","hi":"एक को तुरंत गिन सकते हो। दूसरे को पहले पढ़ना पड़ता है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "msg",
-      "icon": "💬",
-      "label": {"en":"\"Bus late again, 20 min!!\"","hinglish":"\"Bus phir late, 20 min!!\"","hi":"\"बस फिर लेट, 20 मिनट!!\""}
-     },
-     {
-      "id": "read",
-      "icon": "🧐",
-      "label": {"en":"Someone reads it","hinglish":"Koi padhta hai","hi":"कोई पढ़ता है"}
-     },
-     {
-      "id": "row",
-      "icon": "📋",
-      "label": {"en":"Bus 3 | Late | 20","hinglish":"Bus 3 | Late | 20","hi":"बस 3 | लेट | 20"}
-     },
-     {
-      "id": "ans",
-      "icon": "📊",
-      "label": {"en":"Average delay","hinglish":"Average deri","hi":"औसत देरी"}
-     }
+     {"id":"msg","icon":"💬","label":{"en":"\"Bus late again, 20 min!!\"","hinglish":"\"Bus phir late, 20 min!!\"","hi":"\"बस फिर लेट, 20 मिनट!!\""}},
+     {"id":"read","icon":"🧐","label":{"en":"Someone reads it","hinglish":"Koi padhta hai","hi":"कोई पढ़ता है"}},
+     {"id":"row","icon":"📋","label":{"en":"Bus 3 | Late | 20","hinglish":"Bus 3 | Late | 20","hi":"बस 3 | लेट | 20"}},
+     {"id":"ans","icon":"📊","label":{"en":"Average delay","hinglish":"Average deri","hi":"औसत देरी"}}
     ],
-    "rows": [
-     ["msg","read"],
-     ["row","ans"]
-    ]
+    "rows": [["msg","read"],["row","ans"]]
    },
    "beats": [
-    {
-     "narration": {"en":"A message is unstructured. It can say anything, in any order.","hinglish":"Message unstructured hai. Usmein kuch bhi, kisi bhi order mein ho sakta hai.","hi":"मैसेज असंरचित है। उसमें कुछ भी, किसी भी क्रम में हो सकता है।"},
-     "focus": "msg"
-    },
-    {
-     "narration": {"en":"A person, or an AI, pulls out the facts.","hinglish":"Insaan, ya AI, usmein se baatein nikaalta hai.","hi":"इंसान, या AI, उसमें से बातें निकालता है।"},
-     "focus": "read"
-    },
-    {
-     "narration": {"en":"Now it is structured: each fact has its own column.","hinglish":"Ab structured hai: har baat ka apna column.","hi":"अब संरचित है: हर बात का अपना कॉलम।"},
-     "focus": "row"
-    },
-    {
-     "narration": {"en":"And now the average takes one second.","hinglish":"Aur ab average ek second mein.","hi":"और अब औसत एक सेकंड में।"},
-     "focus": "ans"
-    }
+    {"narration":{"en":"A message is unstructured. It can say anything, in any order.","hinglish":"Message unstructured hai. Usmein kuch bhi, kisi bhi order mein ho sakta hai.","hi":"मैसेज असंरचित है। उसमें कुछ भी, किसी भी क्रम में हो सकता है।"},"focus":"msg"},
+    {"narration":{"en":"A person, or an AI, pulls out the facts.","hinglish":"Insaan, ya AI, usmein se baatein nikaalta hai.","hi":"इंसान, या AI, उसमें से बातें निकालता है।"},"focus":"read"},
+    {"narration":{"en":"Now it is structured: each fact has its own column.","hinglish":"Ab structured hai: har baat ka apna column.","hi":"अब संरचित है: हर बात का अपना कॉलम।"},"focus":"row"},
+    {"narration":{"en":"And now the average takes one second.","hinglish":"Aur ab average ek second mein.","hi":"और अब औसत एक सेकंड में।"},"focus":"ans"}
    ]
   },
   {
@@ -100,49 +69,18 @@
    "narration": {"en":"Do these before you draw any chart.","hinglish":"Chart banane se pehle yeh karo.","hi":"चार्ट बनाने से पहले यह करो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "pos",
-      "icon": "🤨",
-      "label": {"en":"Is it possible?","hinglish":"Kya yeh mumkin hai?","hi":"क्या यह मुमकिन है?"}
-     },
-     {
-      "id": "unit",
-      "icon": "📏",
-      "label": {"en":"Same unit?","hinglish":"Ek hi unit?","hi":"एक ही इकाई?"}
-     },
-     {
-      "id": "dup",
-      "icon": "👯",
-      "label": {"en":"Written twice?","hinglish":"Do baar to nahi?","hi":"दो बार तो नहीं?"}
-     },
-     {
-      "id": "fit",
-      "icon": "🧩",
-      "label": {"en":"Answers the heading?","hinglish":"Heading ka jawab hai?","hi":"शीर्षक का जवाब है?"}
-     }
+     {"id":"pos","icon":"🤨","label":{"en":"Is it possible?","hinglish":"Kya yeh mumkin hai?","hi":"क्या यह मुमकिन है?"}},
+     {"id":"unit","icon":"📏","label":{"en":"Same unit?","hinglish":"Ek hi unit?","hi":"एक ही इकाई?"}},
+     {"id":"dup","icon":"👯","label":{"en":"Written twice?","hinglish":"Do baar to nahi?","hi":"दो बार तो नहीं?"}},
+     {"id":"fit","icon":"🧩","label":{"en":"Answers the heading?","hinglish":"Heading ka jawab hai?","hi":"शीर्षक का जवाब है?"}}
     ],
-    "rows": [
-     ["pos","unit"],
-     ["dup","fit"]
-    ]
+    "rows": [["pos","unit"],["dup","fit"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Age 112 in Class 7? Not possible.","hinglish":"Class 7 mein umar 112? Mumkin nahi.","hi":"कक्षा 7 में उम्र 112? मुमकिन नहीं।"},
-     "focus": "pos"
-    },
-    {
-     "narration": {"en":"1.45 among 142 and 138? A different unit.","hinglish":"142 aur 138 ke beech 1.45? Unit alag hai.","hi":"142 और 138 के बीच 1.45? इकाई अलग है।"},
-     "focus": "unit"
-    },
-    {
-     "narration": {"en":"Roll number 4 twice? Somebody was counted two times.","hinglish":"Roll number 4 do baar? Koi do baar gina gaya.","hi":"रोल नंबर 4 दो बार? कोई दो बार गिना गया।"},
-     "focus": "dup"
-    },
-    {
-     "narration": {"en":"\"How do you come?\" and the answer is \"Yes\"? It does not fit.","hinglish":"\"Kaise aate ho?\" aur jawab \"Haan\"? Fit nahi.","hi":"\"कैसे आते हो?\" और जवाब \"हाँ\"? फ़िट नहीं।"},
-     "focus": "fit"
-    }
+    {"narration":{"en":"Age 112 in Class 7? Not possible.","hinglish":"Class 7 mein umar 112? Mumkin nahi.","hi":"कक्षा 7 में उम्र 112? मुमकिन नहीं।"},"focus":"pos"},
+    {"narration":{"en":"1.45 among 142 and 138? A different unit.","hinglish":"142 aur 138 ke beech 1.45? Unit alag hai.","hi":"142 और 138 के बीच 1.45? इकाई अलग है।"},"focus":"unit"},
+    {"narration":{"en":"Roll number 4 twice? Somebody was counted two times.","hinglish":"Roll number 4 do baar? Koi do baar gina gaya.","hi":"रोल नंबर 4 दो बार? कोई दो बार गिना गया।"},"focus":"dup"},
+    {"narration":{"en":"\"How do you come?\" and the answer is \"Yes\"? It does not fit.","hinglish":"\"Kaise aate ho?\" aur jawab \"Haan\"? Fit nahi.","hi":"\"कैसे आते हो?\" और जवाब \"हाँ\"? फ़िट नहीं।"},"focus":"fit"}
    ]
   }
  ],

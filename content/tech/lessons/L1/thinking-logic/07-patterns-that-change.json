@@ -19,11 +19,7 @@
  },
  "predict": {
   "prompt": {"en":"1, 2, 4, 7, … What comes next?","hinglish":"1, 2, 4, 7, … Aage kya aayega?","hi":"1, 2, 4, 7, … आगे क्या आएगा?"},
-  "options": [
-   {"en":"8","hinglish":"8","hi":"8"},
-   {"en":"11","hinglish":"11","hi":"11"},
-   {"en":"14","hinglish":"14","hi":"14"}
-  ],
+  "options": [{"en":"8","hinglish":"8","hi":"8"},{"en":"11","hinglish":"11","hi":"11"},{"en":"14","hinglish":"14","hi":"14"}],
   "answer": 1,
   "explain": {"en":"Look at the jumps, not the numbers: +1, +2, +3. The jump grows by one, so now it is +4, and 7 + 4 = 11.","hinglish":"Numbers nahi, chhalaang dekho: +1, +2, +3. Chhalaang ek-ek badhti hai, to ab +4, aur 7 + 4 = 11.","hi":"नंबर नहीं, छलाँग देखो: +1, +2, +3। छलाँग एक-एक बढ़ती है, तो अब +4, और 7 + 4 = 11।"}
  },
@@ -47,49 +43,18 @@
    "narration": {"en":"The secret is in the gaps.","hinglish":"Raaz beech ki jagah mein hai.","hi":"राज़ बीच की जगह में है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "a",
-      "icon": "1️⃣",
-      "label": {"en":"1, then +1","hinglish":"1, phir +1","hi":"1, फिर +1"}
-     },
-     {
-      "id": "b",
-      "icon": "2️⃣",
-      "label": {"en":"2, then +2","hinglish":"2, phir +2","hi":"2, फिर +2"}
-     },
-     {
-      "id": "c",
-      "icon": "4️⃣",
-      "label": {"en":"4, then +3","hinglish":"4, phir +3","hi":"4, फिर +3"}
-     },
-     {
-      "id": "d",
-      "icon": "7️⃣",
-      "label": {"en":"7, then +?","hinglish":"7, phir +?","hi":"7, फिर +?"}
-     }
+     {"id":"a","icon":"1️⃣","label":{"en":"1, then +1","hinglish":"1, phir +1","hi":"1, फिर +1"}},
+     {"id":"b","icon":"2️⃣","label":{"en":"2, then +2","hinglish":"2, phir +2","hi":"2, फिर +2"}},
+     {"id":"c","icon":"4️⃣","label":{"en":"4, then +3","hinglish":"4, phir +3","hi":"4, फिर +3"}},
+     {"id":"d","icon":"7️⃣","label":{"en":"7, then +?","hinglish":"7, phir +?","hi":"7, फिर +?"}}
     ],
-    "rows": [
-     ["a","b"],
-     ["c","d"]
-    ]
+    "rows": [["a","b"],["c","d"]]
    },
    "beats": [
-    {
-     "narration": {"en":"From 1 to 2 is a jump of one.","hinglish":"1 se 2 tak ek ki chhalaang.","hi":"1 से 2 तक एक की छलाँग।"},
-     "focus": "a"
-    },
-    {
-     "narration": {"en":"From 2 to 4 is a jump of two.","hinglish":"2 se 4 tak do ki chhalaang.","hi":"2 से 4 तक दो की छलाँग।"},
-     "focus": "b"
-    },
-    {
-     "narration": {"en":"From 4 to 7 is a jump of three. The jump grows!","hinglish":"4 se 7 tak teen ki chhalaang. Chhalaang badh rahi hai!","hi":"4 से 7 तक तीन की छलाँग। छलाँग बढ़ रही है!"},
-     "focus": "c"
-    },
-    {
-     "narration": {"en":"So the next jump is four, and we land on 11.","hinglish":"To agli chhalaang chaar ki, aur hum 11 par pahunche.","hi":"तो अगली छलाँग चार की, और हम 11 पर पहुँचे।"},
-     "focus": "d"
-    }
+    {"narration":{"en":"From 1 to 2 is a jump of one.","hinglish":"1 se 2 tak ek ki chhalaang.","hi":"1 से 2 तक एक की छलाँग।"},"focus":"a"},
+    {"narration":{"en":"From 2 to 4 is a jump of two.","hinglish":"2 se 4 tak do ki chhalaang.","hi":"2 से 4 तक दो की छलाँग।"},"focus":"b"},
+    {"narration":{"en":"From 4 to 7 is a jump of three. The jump grows!","hinglish":"4 se 7 tak teen ki chhalaang. Chhalaang badh rahi hai!","hi":"4 से 7 तक तीन की छलाँग। छलाँग बढ़ रही है!"},"focus":"c"},
+    {"narration":{"en":"So the next jump is four, and we land on 11.","hinglish":"To agli chhalaang chaar ki, aur hum 11 par pahunche.","hi":"तो अगली छलाँग चार की, और हम 11 पर पहुँचे।"},"focus":"d"}
    ]
   },
   {
@@ -99,51 +64,18 @@
    "narration": {"en":"Watch one thing at a time. First the colour, then the count.","hinglish":"Ek baar mein ek cheez dekho. Pehle rang, phir ginti.","hi":"एक बार में एक चीज़ देखो। पहले रंग, फिर गिनती।"},
    "diagram": {
     "parts": [
-     {
-      "id": "one",
-      "icon": "🔴",
-      "label": {"en":"1 red","hinglish":"1 laal","hi":"1 लाल"}
-     },
-     {
-      "id": "two",
-      "icon": "🟡",
-      "label": {"en":"2 yellow","hinglish":"2 peele","hi":"2 पीले"}
-     },
-     {
-      "id": "three",
-      "icon": "🔴",
-      "label": {"en":"3 red","hinglish":"3 laal","hi":"3 लाल"}
-     },
-     {
-      "id": "four",
-      "icon": "🟡",
-      "label": {"en":"4 yellow","hinglish":"4 peele","hi":"4 पीले"}
-     },
-     {
-      "id": "next",
-      "icon": "❓",
-      "label": {"en":"5 red","hinglish":"5 laal","hi":"5 लाल"}
-     }
+     {"id":"one","icon":"🔴","label":{"en":"1 red","hinglish":"1 laal","hi":"1 लाल"}},
+     {"id":"two","icon":"🟡","label":{"en":"2 yellow","hinglish":"2 peele","hi":"2 पीले"}},
+     {"id":"three","icon":"🔴","label":{"en":"3 red","hinglish":"3 laal","hi":"3 लाल"}},
+     {"id":"four","icon":"🟡","label":{"en":"4 yellow","hinglish":"4 peele","hi":"4 पीले"}},
+     {"id":"next","icon":"❓","label":{"en":"5 red","hinglish":"5 laal","hi":"5 लाल"}}
     ],
-    "rows": [
-     ["one","two"],
-     ["three","four"],
-     ["next"]
-    ]
+    "rows": [["one","two"],["three","four"],["next"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The colour changes: red, yellow, red, yellow.","hinglish":"Rang badalta hai: laal, peela, laal, peela.","hi":"रंग बदलता है: लाल, पीला, लाल, पीला।"},
-     "focus": "two"
-    },
-    {
-     "narration": {"en":"The count grows by one: 1, 2, 3, 4.","hinglish":"Ginti ek-ek badhti hai: 1, 2, 3, 4.","hi":"गिनती एक-एक बढ़ती है: 1, 2, 3, 4।"},
-     "focus": "three"
-    },
-    {
-     "narration": {"en":"Put both rules together: five, and red.","hinglish":"Dono rule milao: paanch, aur laal.","hi":"दोनों नियम मिलाओ: पाँच, और लाल।"},
-     "focus": "next"
-    }
+    {"narration":{"en":"The colour changes: red, yellow, red, yellow.","hinglish":"Rang badalta hai: laal, peela, laal, peela.","hi":"रंग बदलता है: लाल, पीला, लाल, पीला।"},"focus":"two"},
+    {"narration":{"en":"The count grows by one: 1, 2, 3, 4.","hinglish":"Ginti ek-ek badhti hai: 1, 2, 3, 4.","hi":"गिनती एक-एक बढ़ती है: 1, 2, 3, 4।"},"focus":"three"},
+    {"narration":{"en":"Put both rules together: five, and red.","hinglish":"Dono rule milao: paanch, aur laal.","hi":"दोनों नियम मिलाओ: पाँच, और लाल।"},"focus":"next"}
    ]
   }
  ],
@@ -171,11 +103,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"5, 10, 15, 20, …","hinglish":"5, 10, 15, 20, …","hi":"5, 10, 15, 20, …"},
-    "options": [
-     {"en":"21","hinglish":"21","hi":"21"},
-     {"en":"30","hinglish":"30","hi":"30"},
-     {"en":"25","hinglish":"25","hi":"25"}
-    ],
+    "options": [{"en":"21","hinglish":"21","hi":"21"},{"en":"30","hinglish":"30","hi":"30"},{"en":"25","hinglish":"25","hi":"25"}],
     "answer": 2,
     "explain": {"en":"Add 5 each time.","hinglish":"Har baar 5 jodo.","hi":"हर बार 5 जोड़ो।"},
     "difficulty": 1
@@ -193,22 +121,10 @@
     "type": "match",
     "prompt": {"en":"Match each pattern to its rule.","hinglish":"Har pattern ko uske rule se milao.","hi":"हर पैटर्न को उसके नियम से मिलाओ।"},
     "options": {
-     "left": [
-      {"en":"3, 6, 9, 12","hinglish":"3, 6, 9, 12","hi":"3, 6, 9, 12"},
-      {"en":"2, 4, 8, 16","hinglish":"2, 4, 8, 16","hi":"2, 4, 8, 16"},
-      {"en":"9, 8, 7, 6","hinglish":"9, 8, 7, 6","hi":"9, 8, 7, 6"}
-     ],
-     "right": [
-      {"en":"make it double","hinglish":"double karo","hi":"दुगुना करो"},
-      {"en":"take away 1","hinglish":"1 ghatao","hi":"1 घटाओ"},
-      {"en":"add 3","hinglish":"3 jodo","hi":"3 जोड़ो"}
-     ]
+     "left": [{"en":"3, 6, 9, 12","hinglish":"3, 6, 9, 12","hi":"3, 6, 9, 12"},{"en":"2, 4, 8, 16","hinglish":"2, 4, 8, 16","hi":"2, 4, 8, 16"},{"en":"9, 8, 7, 6","hinglish":"9, 8, 7, 6","hi":"9, 8, 7, 6"}],
+     "right": [{"en":"make it double","hinglish":"double karo","hi":"दुगुना करो"},{"en":"take away 1","hinglish":"1 ghatao","hi":"1 घटाओ"},{"en":"add 3","hinglish":"3 jodo","hi":"3 जोड़ो"}]
     },
-    "answer": [
-     [0,2],
-     [1,0],
-     [2,1]
-    ],
+    "answer": [[0,2],[1,0],[2,1]],
     "explain": {"en":"2, 4, 8, 16 is not \"add 2\": check every step.","hinglish":"2, 4, 8, 16 \"2 jodo\" nahi hai: har step check karo.","hi":"2, 4, 8, 16 \"2 जोड़ो\" नहीं है: हर कदम जाँचो।"},
     "difficulty": 2
    },
@@ -216,11 +132,7 @@
     "id": "q4",
     "type": "mcq",
     "prompt": {"en":"A lamp blinks: 1 time, 3 times, 5 times, 7 times. Next?","hinglish":"Ek lamp chamakta hai: 1 baar, 3 baar, 5 baar, 7 baar. Aage?","hi":"एक लैंप चमकता है: 1 बार, 3 बार, 5 बार, 7 बार। आगे?"},
-    "options": [
-     {"en":"9 times","hinglish":"9 baar","hi":"9 बार"},
-     {"en":"8 times","hinglish":"8 baar","hi":"8 बार"},
-     {"en":"14 times","hinglish":"14 baar","hi":"14 बार"}
-    ],
+    "options": [{"en":"9 times","hinglish":"9 baar","hi":"9 बार"},{"en":"8 times","hinglish":"8 baar","hi":"8 बार"},{"en":"14 times","hinglish":"14 baar","hi":"14 बार"}],
     "answer": 0,
     "explain": {"en":"Two more each time: these are the odd numbers.","hinglish":"Har baar do zyada: yeh odd number hain.","hi":"हर बार दो ज़्यादा: ये विषम (odd) नंबर हैं।"},
     "difficulty": 3

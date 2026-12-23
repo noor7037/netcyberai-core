@@ -49,59 +49,20 @@
    "narration": {"en":"Read each one as a question about your work.","hinglish":"Har line ko apne kaam ka sawaal samajhkar padho.","hi":"हर लाइन को अपने काम का सवाल समझकर पढ़ो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "cpu",
-      "icon": "🧠",
-      "label": {"en":"CPU: how quickly it thinks","hinglish":"CPU: kitni jaldi sochta hai","hi":"CPU: कितनी जल्दी सोचता है"}
-     },
-     {
-      "id": "ram",
-      "icon": "📖",
-      "label": {"en":"RAM: how much it keeps open","hinglish":"RAM: kitna khula rakhta hai","hi":"RAM: कितना खुला रखता है"}
-     },
-     {
-      "id": "ssd",
-      "icon": "🗄️",
-      "label": {"en":"Storage: how much it keeps","hinglish":"Storage: kitna sambhaalta hai","hi":"स्टोरेज: कितना सँभालता है"}
-     },
-     {
-      "id": "gpu",
-      "icon": "🎮",
-      "label": {"en":"GPU: many sums at once","hinglish":"GPU: bahut se hisaab ek saath","hi":"GPU: बहुत से हिसाब एक साथ"}
-     },
-     {
-      "id": "bat",
-      "icon": "🔋",
-      "label": {"en":"Battery: how long away from a plug","hinglish":"Battery: plug ke bina kitni der","hi":"बैटरी: प्लग के बिना कितनी देर"}
-     }
+     {"id":"cpu","icon":"🧠","label":{"en":"CPU: how quickly it thinks","hinglish":"CPU: kitni jaldi sochta hai","hi":"CPU: कितनी जल्दी सोचता है"}},
+     {"id":"ram","icon":"📖","label":{"en":"RAM: how much it keeps open","hinglish":"RAM: kitna khula rakhta hai","hi":"RAM: कितना खुला रखता है"}},
+     {"id":"ssd","icon":"🗄️","label":{"en":"Storage: how much it keeps","hinglish":"Storage: kitna sambhaalta hai","hi":"स्टोरेज: कितना सँभालता है"}},
+     {"id":"gpu","icon":"🎮","label":{"en":"GPU: many sums at once","hinglish":"GPU: bahut se hisaab ek saath","hi":"GPU: बहुत से हिसाब एक साथ"}},
+     {"id":"bat","icon":"🔋","label":{"en":"Battery: how long away from a plug","hinglish":"Battery: plug ke bina kitni der","hi":"बैटरी: प्लग के बिना कितनी देर"}}
     ],
-    "rows": [
-     ["cpu","ram"],
-     ["ssd","gpu"],
-     ["bat"]
-    ]
+    "rows": [["cpu","ram"],["ssd","gpu"],["bat"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Compare CPUs with a benchmark of your kind of work, not by GHz alone. A newer chip can do more in each tick.","hinglish":"CPU ko sirf GHz se nahi, apne jaise kaam ke benchmark se compare karo. Nayi chip har tick mein zyada kaam kar sakti hai.","hi":"CPU को सिर्फ़ GHz से नहीं, अपने जैसे काम के बेंचमार्क से तुलना करो। नई चिप हर टिक में ज़्यादा काम कर सकती है।"},
-     "focus": "cpu"
-    },
-    {
-     "narration": {"en":"Too little RAM, and many open tabs start to crawl.","hinglish":"RAM kam ho to bahut se tab khulte hi sab dheema.","hi":"RAM कम हो तो बहुत से टैब खुलते ही सब धीमा।"},
-     "focus": "ram"
-    },
-    {
-     "narration": {"en":"An SSD starts programs much faster than a hard disk. More GB means more space, not more speed.","hinglish":"SSD, hard disk se bahut tez program kholta hai. Zyada GB matlab zyada jagah, zyada speed nahi.","hi":"SSD, हार्ड डिस्क से बहुत तेज़ प्रोग्राम खोलता है। ज़्यादा GB मतलब ज़्यादा जगह, ज़्यादा रफ़्तार नहीं।"},
-     "focus": "ssd"
-    },
-    {
-     "narration": {"en":"Needed for 3D games, 4K editing and training AI. For essays it mostly uses up battery and money.","hinglish":"3D game, 4K editing aur AI training ke liye chahiye. Essay ke liye yeh zyaadatar battery aur paisa khaata hai.","hi":"3D गेम, 4K एडिटिंग और AI ट्रेनिंग के लिए चाहिए। निबंध के लिए यह ज़्यादातर बैटरी और पैसा खाता है।"},
-     "focus": "gpu"
-    },
-    {
-     "narration": {"en":"Read what real users got, not only the number on the box.","hinglish":"Sirf dibbe ka number nahi, asli users ko kitni mili yeh padho.","hi":"सिर्फ़ डिब्बे का नंबर नहीं, असली यूज़र को कितनी मिली यह पढ़ो।"},
-     "focus": "bat"
-    }
+    {"narration":{"en":"Compare CPUs with a benchmark of your kind of work, not by GHz alone. A newer chip can do more in each tick.","hinglish":"CPU ko sirf GHz se nahi, apne jaise kaam ke benchmark se compare karo. Nayi chip har tick mein zyada kaam kar sakti hai.","hi":"CPU को सिर्फ़ GHz से नहीं, अपने जैसे काम के बेंचमार्क से तुलना करो। नई चिप हर टिक में ज़्यादा काम कर सकती है।"},"focus":"cpu"},
+    {"narration":{"en":"Too little RAM, and many open tabs start to crawl.","hinglish":"RAM kam ho to bahut se tab khulte hi sab dheema.","hi":"RAM कम हो तो बहुत से टैब खुलते ही सब धीमा।"},"focus":"ram"},
+    {"narration":{"en":"An SSD starts programs much faster than a hard disk. More GB means more space, not more speed.","hinglish":"SSD, hard disk se bahut tez program kholta hai. Zyada GB matlab zyada jagah, zyada speed nahi.","hi":"SSD, हार्ड डिस्क से बहुत तेज़ प्रोग्राम खोलता है। ज़्यादा GB मतलब ज़्यादा जगह, ज़्यादा रफ़्तार नहीं।"},"focus":"ssd"},
+    {"narration":{"en":"Needed for 3D games, 4K editing and training AI. For essays it mostly uses up battery and money.","hinglish":"3D game, 4K editing aur AI training ke liye chahiye. Essay ke liye yeh zyaadatar battery aur paisa khaata hai.","hi":"3D गेम, 4K एडिटिंग और AI ट्रेनिंग के लिए चाहिए। निबंध के लिए यह ज़्यादातर बैटरी और पैसा खाता है।"},"focus":"gpu"},
+    {"narration":{"en":"Read what real users got, not only the number on the box.","hinglish":"Sirf dibbe ka number nahi, asli users ko kitni mili yeh padho.","hi":"सिर्फ़ डिब्बे का नंबर नहीं, असली यूज़र को कितनी मिली यह पढ़ो।"},"focus":"bat"}
    ]
   },
   {
@@ -111,49 +72,18 @@
    "narration": {"en":"Four steps to a good choice.","hinglish":"Achhi choice ke chaar step.","hi":"अच्छे चुनाव के चार कदम।"},
    "diagram": {
     "parts": [
-     {
-      "id": "job",
-      "icon": "📝",
-      "label": {"en":"List the work","hinglish":"Kaam ki list","hi":"काम की सूची"}
-     },
-     {
-      "id": "btl",
-      "icon": "🐢",
-      "label": {"en":"Find the bottleneck","hinglish":"Bottleneck dhoondho","hi":"बॉटलनेक ढूँढो"}
-     },
-     {
-      "id": "bud",
-      "icon": "💰",
-      "label": {"en":"Spend there","hinglish":"Paisa wahin lagao","hi":"पैसा वहीं लगाओ"}
-     },
-     {
-      "id": "grow",
-      "icon": "🔧",
-      "label": {"en":"Can it be upgraded?","hinglish":"Kya baad mein badha sakte ho?","hi":"क्या बाद में बढ़ा सकते हो?"}
-     }
+     {"id":"job","icon":"📝","label":{"en":"List the work","hinglish":"Kaam ki list","hi":"काम की सूची"}},
+     {"id":"btl","icon":"🐢","label":{"en":"Find the bottleneck","hinglish":"Bottleneck dhoondho","hi":"बॉटलनेक ढूँढो"}},
+     {"id":"bud","icon":"💰","label":{"en":"Spend there","hinglish":"Paisa wahin lagao","hi":"पैसा वहीं लगाओ"}},
+     {"id":"grow","icon":"🔧","label":{"en":"Can it be upgraded?","hinglish":"Kya baad mein badha sakte ho?","hi":"क्या बाद में बढ़ा सकते हो?"}}
     ],
-    "rows": [
-     ["job","btl"],
-     ["bud","grow"]
-    ]
+    "rows": [["job","btl"],["bud","grow"]]
    },
    "beats": [
-    {
-     "narration": {"en":"\"Python, 30 browser tabs, video class.\" That is a list you can shop with.","hinglish":"\"Python, 30 browser tab, video class.\" Is list ke saath dukaan jaao.","hi":"\"Python, 30 ब्राउज़र टैब, वीडियो क्लास।\" इस सूची के साथ दुकान जाओ।"},
-     "focus": "job"
-    },
-    {
-     "narration": {"en":"With 30 tabs open the RAM fills up first. So RAM is the bottleneck.","hinglish":"30 tab khule hon to sabse pehle RAM bharti hai. To RAM hi bottleneck hai.","hi":"30 टैब खुले हों तो सबसे पहले RAM भरती है। तो RAM ही बॉटलनेक है।"},
-     "focus": "btl"
-    },
-    {
-     "narration": {"en":"Money on a stronger GPU would change nothing for this work.","hinglish":"Taakatvar GPU par paisa lagane se is kaam mein kuch nahi badlega.","hi":"ताक़तवर GPU पर पैसा लगाने से इस काम में कुछ नहीं बदलेगा।"},
-     "focus": "bud"
-    },
-    {
-     "narration": {"en":"In some laptops the RAM is fixed on the board. Then buy enough on the first day.","hinglish":"Kuch laptop mein RAM board par hi lagi hoti hai. Tab pehle din hi kaafi lo.","hi":"कुछ लैपटॉप में RAM बोर्ड पर ही लगी होती है। तब पहले दिन ही काफ़ी लो।"},
-     "focus": "grow"
-    }
+    {"narration":{"en":"\"Python, 30 browser tabs, video class.\" That is a list you can shop with.","hinglish":"\"Python, 30 browser tab, video class.\" Is list ke saath dukaan jaao.","hi":"\"Python, 30 ब्राउज़र टैब, वीडियो क्लास।\" इस सूची के साथ दुकान जाओ।"},"focus":"job"},
+    {"narration":{"en":"With 30 tabs open the RAM fills up first. So RAM is the bottleneck.","hinglish":"30 tab khule hon to sabse pehle RAM bharti hai. To RAM hi bottleneck hai.","hi":"30 टैब खुले हों तो सबसे पहले RAM भरती है। तो RAM ही बॉटलनेक है।"},"focus":"btl"},
+    {"narration":{"en":"Money on a stronger GPU would change nothing for this work.","hinglish":"Taakatvar GPU par paisa lagane se is kaam mein kuch nahi badlega.","hi":"ताक़तवर GPU पर पैसा लगाने से इस काम में कुछ नहीं बदलेगा।"},"focus":"bud"},
+    {"narration":{"en":"In some laptops the RAM is fixed on the board. Then buy enough on the first day.","hinglish":"Kuch laptop mein RAM board par hi lagi hoti hai. Tab pehle din hi kaafi lo.","hi":"कुछ लैपटॉप में RAM बोर्ड पर ही लगी होती है। तब पहले दिन ही काफ़ी लो।"},"focus":"grow"}
    ]
   }
  ],
@@ -187,17 +117,9 @@
       {"en":"Starting the computer takes minutes","hinglish":"Computer shuru hone mein kai minute","hi":"कंप्यूटर शुरू होने में कई मिनट"},
       {"en":"3D games jerk","hinglish":"3D game atakte hain","hi":"3D गेम अटकते हैं"}
      ],
-     "right": [
-      {"en":"A stronger GPU","hinglish":"Taakatvar GPU","hi":"ताक़तवर GPU"},
-      {"en":"An SSD in place of a hard disk","hinglish":"Hard disk ki jagah SSD","hi":"हार्ड डिस्क की जगह SSD"},
-      {"en":"More RAM","hinglish":"Zyada RAM","hi":"ज़्यादा RAM"}
-     ]
+     "right": [{"en":"A stronger GPU","hinglish":"Taakatvar GPU","hi":"ताक़तवर GPU"},{"en":"An SSD in place of a hard disk","hinglish":"Hard disk ki jagah SSD","hi":"हार्ड डिस्क की जगह SSD"},{"en":"More RAM","hinglish":"Zyada RAM","hi":"ज़्यादा RAM"}]
     },
-    "answer": [
-     [0,2],
-     [1,1],
-     [2,0]
-    ],
+    "answer": [[0,2],[1,1],[2,0]],
     "explain": {"en":"Find the bottleneck, then spend.","hinglish":"Pehle bottleneck dhoondho, phir paisa lagao.","hi":"पहले बॉटलनेक ढूँढो, फिर पैसा लगाओ।"},
     "difficulty": 1
    },
@@ -250,7 +172,5 @@
    }
   ]
  },
- "sources": [
-  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
- ]
+ "sources": [{"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}]
 }

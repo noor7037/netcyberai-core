@@ -20,11 +20,7 @@
  },
  "predict": {
   "prompt": {"en":"A school list has roll numbers, marks, and phone numbers. Which should the computer be ready to add up?","hinglish":"School ki list mein roll number, marks aur phone number hain. Computer ko kise jodne ke liye taiyaar rehna chahiye?","hi":"स्कूल की सूची में रोल नंबर, मार्क्स और फ़ोन नंबर हैं। कंप्यूटर को किसे जोड़ने के लिए तैयार रहना चाहिए?"},
-  "options": [
-   {"en":"All three, they are all digits","hinglish":"Teeno, sab mein digits hain","hi":"तीनों, सबमें अंक हैं"},
-   {"en":"Phone numbers","hinglish":"Phone number","hi":"फ़ोन नंबर"},
-   {"en":"Only marks","hinglish":"Sirf marks","hi":"सिर्फ़ मार्क्स"}
-  ],
+  "options": [{"en":"All three, they are all digits","hinglish":"Teeno, sab mein digits hain","hi":"तीनों, सबमें अंक हैं"},{"en":"Phone numbers","hinglish":"Phone number","hi":"फ़ोन नंबर"},{"en":"Only marks","hinglish":"Sirf marks","hi":"सिर्फ़ मार्क्स"}],
   "answer": 2,
   "explain": {"en":"Adding marks gives a total that means something. Adding two phone numbers gives nonsense. What you do with it decides its kind, not how it looks.","hinglish":"Marks jodne se total milta hai jiska matlab hai. Do phone number jodne ka koi matlab nahi. Data ki kism uske kaam se tay hoti hai, shakal se nahi.","hi":"मार्क्स जोड़ने से टोटल मिलता है जिसका मतलब है। दो फ़ोन नंबर जोड़ने का कोई मतलब नहीं। डेटा की क़िस्म उसके काम से तय होती है, शक्ल से नहीं।"}
  },
@@ -49,49 +45,18 @@
    "narration": {"en":"The same rain can be saved in four ways.","hinglish":"Ek hi baarish chaar tareekon se save ho sakti hai.","hi":"एक ही बारिश चार तरीक़ों से सेव हो सकती है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "num",
-      "icon": "🔢",
-      "label": {"en":"Number: 42 mm","hinglish":"Number: 42 mm","hi":"नंबर: 42 mm"}
-     },
-     {
-      "id": "txt",
-      "icon": "🔤",
-      "label": {"en":"Text: \"Heavy rain\"","hinglish":"Text: \"Tez baarish\"","hi":"टेक्स्ट: \"तेज़ बारिश\""}
-     },
-     {
-      "id": "pic",
-      "icon": "🖼️",
-      "label": {"en":"Picture: the street","hinglish":"Picture: sadak","hi":"तस्वीर: सड़क"}
-     },
-     {
-      "id": "snd",
-      "icon": "🔊",
-      "label": {"en":"Sound: thunder","hinglish":"Awaaz: bijli kadki","hi":"आवाज़: बिजली कड़की"}
-     }
+     {"id":"num","icon":"🔢","label":{"en":"Number: 42 mm","hinglish":"Number: 42 mm","hi":"नंबर: 42 mm"}},
+     {"id":"txt","icon":"🔤","label":{"en":"Text: \"Heavy rain\"","hinglish":"Text: \"Tez baarish\"","hi":"टेक्स्ट: \"तेज़ बारिश\""}},
+     {"id":"pic","icon":"🖼️","label":{"en":"Picture: the street","hinglish":"Picture: sadak","hi":"तस्वीर: सड़क"}},
+     {"id":"snd","icon":"🔊","label":{"en":"Sound: thunder","hinglish":"Awaaz: bijli kadki","hi":"आवाज़: बिजली कड़की"}}
     ],
-    "rows": [
-     ["num","txt"],
-     ["pic","snd"]
-    ]
+    "rows": [["num","txt"],["pic","snd"]]
    },
    "beats": [
-    {
-     "narration": {"en":"A number lets you compare: was it more than last week?","hinglish":"Number se compare hota hai: kya pichhle hafte se zyada tha?","hi":"नंबर से तुलना होती है: क्या पिछले हफ़्ते से ज़्यादा था?"},
-     "focus": "num"
-    },
-    {
-     "narration": {"en":"Text lets you search and read.","hinglish":"Text mein search kar sakte ho, padh sakte ho.","hi":"टेक्स्ट में खोज सकते हो, पढ़ सकते हो।"},
-     "focus": "txt"
-    },
-    {
-     "narration": {"en":"A picture shows what words miss: which road is under water.","hinglish":"Picture woh dikhati hai jo shabd chhod dete hain: kaun si sadak paani mein hai.","hi":"तस्वीर वह दिखाती है जो शब्द छोड़ देते हैं: कौन सी सड़क पानी में है।"},
-     "focus": "pic"
-    },
-    {
-     "narration": {"en":"Sound keeps what the ear heard.","hinglish":"Awaaz mein woh rehta hai jo kaan ne suna.","hi":"आवाज़ में वह रहता है जो कान ने सुना।"},
-     "focus": "snd"
-    }
+    {"narration":{"en":"A number lets you compare: was it more than last week?","hinglish":"Number se compare hota hai: kya pichhle hafte se zyada tha?","hi":"नंबर से तुलना होती है: क्या पिछले हफ़्ते से ज़्यादा था?"},"focus":"num"},
+    {"narration":{"en":"Text lets you search and read.","hinglish":"Text mein search kar sakte ho, padh sakte ho.","hi":"टेक्स्ट में खोज सकते हो, पढ़ सकते हो।"},"focus":"txt"},
+    {"narration":{"en":"A picture shows what words miss: which road is under water.","hinglish":"Picture woh dikhati hai jo shabd chhod dete hain: kaun si sadak paani mein hai.","hi":"तस्वीर वह दिखाती है जो शब्द छोड़ देते हैं: कौन सी सड़क पानी में है।"},"focus":"pic"},
+    {"narration":{"en":"Sound keeps what the ear heard.","hinglish":"Awaaz mein woh rehta hai jo kaan ne suna.","hi":"आवाज़ में वह रहता है जो कान ने सुना।"},"focus":"snd"}
    ]
   },
   {
@@ -101,49 +66,18 @@
    "narration": {"en":"To save them, the phone turns each kind into numbers, in its own way.","hinglish":"Save karne ke liye phone har kism ko apne tareeke se number mein badalta hai.","hi":"सेव करने के लिए फ़ोन हर क़िस्म को अपने तरीक़े से नंबर में बदलता है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "let",
-      "icon": "🅰️",
-      "label": {"en":"Letter → a code","hinglish":"Akshar → ek code","hi":"अक्षर → एक कोड"}
-     },
-     {
-      "id": "dot",
-      "icon": "🟦",
-      "label": {"en":"Pixel → 3 colour values","hinglish":"Pixel → rang ke 3 number","hi":"पिक्सेल → रंग के 3 नंबर"}
-     },
-     {
-      "id": "wav",
-      "icon": "〰️",
-      "label": {"en":"Sound → many samples","hinglish":"Awaaz → bahut saare sample","hi":"आवाज़ → बहुत सारे सैंपल"}
-     },
-     {
-      "id": "mem",
-      "icon": "💾",
-      "label": {"en":"0s and 1s","hinglish":"0 aur 1","hi":"0 और 1"}
-     }
+     {"id":"let","icon":"🅰️","label":{"en":"Letter → a code","hinglish":"Akshar → ek code","hi":"अक्षर → एक कोड"}},
+     {"id":"dot","icon":"🟦","label":{"en":"Pixel → 3 colour values","hinglish":"Pixel → rang ke 3 number","hi":"पिक्सेल → रंग के 3 नंबर"}},
+     {"id":"wav","icon":"〰️","label":{"en":"Sound → many samples","hinglish":"Awaaz → bahut saare sample","hi":"आवाज़ → बहुत सारे सैंपल"}},
+     {"id":"mem","icon":"💾","label":{"en":"0s and 1s","hinglish":"0 aur 1","hi":"0 और 1"}}
     ],
-    "rows": [
-     ["let","dot","wav"],
-     ["mem"]
-    ]
+    "rows": [["let","dot","wav"],["mem"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Every letter has a code. Capital A is 65.","hinglish":"Har akshar ka ek code hota hai. Capital A 65 hai.","hi":"हर अक्षर का एक कोड होता है। Capital A 65 है।"},
-     "focus": "let"
-    },
-    {
-     "narration": {"en":"Each dot is three numbers: how much red, green and blue.","hinglish":"Har dot teen number hai: kitna laal, hara aur neela.","hi":"हर बिंदु तीन नंबर है: कितना लाल, हरा और नीला।"},
-     "focus": "dot"
-    },
-    {
-     "narration": {"en":"Sound is measured thousands of times every second.","hinglish":"Awaaz ko har second hazaaron baar naapa jaata hai.","hi":"आवाज़ को हर सेकंड हज़ारों बार नापा जाता है।"},
-     "focus": "wav"
-    },
-    {
-     "narration": {"en":"At the bottom it is all 0s and 1s. The file's type tells the phone how to read them back.","hinglish":"Sabse neeche sab 0 aur 1 hai. File ka type batata hai ki use wapas kaise padhna hai.","hi":"सबसे नीचे सब 0 और 1 है। फ़ाइल का टाइप बताता है कि उसे वापस कैसे पढ़ना है।"},
-     "focus": "mem"
-    }
+    {"narration":{"en":"Every letter has a code. Capital A is 65.","hinglish":"Har akshar ka ek code hota hai. Capital A 65 hai.","hi":"हर अक्षर का एक कोड होता है। Capital A 65 है।"},"focus":"let"},
+    {"narration":{"en":"Each dot is three numbers: how much red, green and blue.","hinglish":"Har dot teen number hai: kitna laal, hara aur neela.","hi":"हर बिंदु तीन नंबर है: कितना लाल, हरा और नीला।"},"focus":"dot"},
+    {"narration":{"en":"Sound is measured thousands of times every second.","hinglish":"Awaaz ko har second hazaaron baar naapa jaata hai.","hi":"आवाज़ को हर सेकंड हज़ारों बार नापा जाता है।"},"focus":"wav"},
+    {"narration":{"en":"At the bottom it is all 0s and 1s. The file's type tells the phone how to read them back.","hinglish":"Sabse neeche sab 0 aur 1 hai. File ka type batata hai ki use wapas kaise padhna hai.","hi":"सबसे नीचे सब 0 और 1 है। फ़ाइल का टाइप बताता है कि उसे वापस कैसे पढ़ना है।"},"focus":"mem"}
    ]
   }
  ],
@@ -177,17 +111,9 @@
       {"en":"Which leaf has spots?","hinglish":"Kis patte par daag hain?","hi":"किस पत्ते पर दाग़ हैं?"},
       {"en":"Is the engine making a strange noise?","hinglish":"Engine ajeeb awaaz kar raha hai?","hi":"इंजन अजीब आवाज़ कर रहा है?"}
      ],
-     "right": [
-      {"en":"Picture","hinglish":"Picture","hi":"तस्वीर"},
-      {"en":"Number","hinglish":"Number","hi":"नंबर"},
-      {"en":"Sound","hinglish":"Awaaz","hi":"आवाज़"}
-     ]
+     "right": [{"en":"Picture","hinglish":"Picture","hi":"तस्वीर"},{"en":"Number","hinglish":"Number","hi":"नंबर"},{"en":"Sound","hinglish":"Awaaz","hi":"आवाज़"}]
     },
-    "answer": [
-     [0,1],
-     [1,0],
-     [2,2]
-    ],
+    "answer": [[0,1],[1,0],[2,2]],
     "explain": {"en":"The question comes first, then the kind of data.","hinglish":"Pehle sawaal, phir data ki kism.","hi":"पहले सवाल, फिर डेटा की क़िस्म।"},
     "difficulty": 1
    },

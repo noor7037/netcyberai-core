@@ -47,59 +47,20 @@
    "narration": {"en":"In the hospital and in the field, the last step belongs to a person.","hinglish":"Hospital ho ya khet, aakhri step insaan ka hai.","hi":"अस्पताल हो या खेत, आख़िरी कदम इंसान का है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "xr",
-      "icon": "🩻",
-      "label": {"en":"X-ray","hinglish":"X-ray","hi":"एक्स-रे"}
-     },
-     {
-      "id": "ai1",
-      "icon": "🤖",
-      "label": {"en":"\"Look here\"","hinglish":"\"Yahan dekho\"","hi":"\"यहाँ देखो\""}
-     },
-     {
-      "id": "doc",
-      "icon": "🧑‍⚕️",
-      "label": {"en":"Doctor decides","hinglish":"Doctor tay kare","hi":"डॉक्टर तय करे"}
-     },
-     {
-      "id": "leaf",
-      "icon": "🍃",
-      "label": {"en":"Leaf photo","hinglish":"Patte ki photo","hi":"पत्ते की फ़ोटो"}
-     },
-     {
-      "id": "ai2",
-      "icon": "🤖",
-      "label": {"en":"\"May be rust\"","hinglish":"\"Shayad rust\"","hi":"\"शायद रस्ट\""}
-     },
-     {
-      "id": "far",
-      "icon": "🧑‍🌾",
-      "label": {"en":"Farmer decides","hinglish":"Kisaan tay kare","hi":"किसान तय करे"}
-     }
+     {"id":"xr","icon":"🩻","label":{"en":"X-ray","hinglish":"X-ray","hi":"एक्स-रे"}},
+     {"id":"ai1","icon":"🤖","label":{"en":"\"Look here\"","hinglish":"\"Yahan dekho\"","hi":"\"यहाँ देखो\""}},
+     {"id":"doc","icon":"🧑‍⚕️","label":{"en":"Doctor decides","hinglish":"Doctor tay kare","hi":"डॉक्टर तय करे"}},
+     {"id":"leaf","icon":"🍃","label":{"en":"Leaf photo","hinglish":"Patte ki photo","hi":"पत्ते की फ़ोटो"}},
+     {"id":"ai2","icon":"🤖","label":{"en":"\"May be rust\"","hinglish":"\"Shayad rust\"","hi":"\"शायद रस्ट\""}},
+     {"id":"far","icon":"🧑‍🌾","label":{"en":"Farmer decides","hinglish":"Kisaan tay kare","hi":"किसान तय करे"}}
     ],
-    "rows": [
-     ["xr","ai1","doc"],
-     ["leaf","ai2","far"]
-    ]
+    "rows": [["xr","ai1","doc"],["leaf","ai2","far"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The AI marks a spot that looks unusual.","hinglish":"AI us jagah par nishaan lagata hai jo alag lagti hai.","hi":"AI उस जगह पर निशान लगाता है जो अलग लगती है।"},
-     "focus": "ai1"
-    },
-    {
-     "narration": {"en":"The doctor knows your uncle coughs only at night. The machine does not.","hinglish":"Doctor ko pata hai ki chacha ko sirf raat mein khaansi hoti hai. Machine ko nahi.","hi":"डॉक्टर को पता है कि चाचा को सिर्फ़ रात में खाँसी होती है। मशीन को नहीं।"},
-     "focus": "doc"
-    },
-    {
-     "narration": {"en":"From the spots on a leaf it guesses a crop disease called rust.","hinglish":"Patte ke daag dekhkar woh \"rust\" naam ki fasal ki beemari ka andaaza lagata hai.","hi":"पत्ते के दाग़ देखकर वह \"रस्ट\" नाम की फ़सल की बीमारी का अंदाज़ा लगाता है।"},
-     "focus": "ai2"
-    },
-    {
-     "narration": {"en":"The farmer checks more plants before spending money on medicine.","hinglish":"Kisaan dawa par paisa lagane se pehle aur paudhe dekhta hai.","hi":"किसान दवा पर पैसा लगाने से पहले और पौधे देखता है।"},
-     "focus": "far"
-    }
+    {"narration":{"en":"The AI marks a spot that looks unusual.","hinglish":"AI us jagah par nishaan lagata hai jo alag lagti hai.","hi":"AI उस जगह पर निशान लगाता है जो अलग लगती है।"},"focus":"ai1"},
+    {"narration":{"en":"The doctor knows your uncle coughs only at night. The machine does not.","hinglish":"Doctor ko pata hai ki chacha ko sirf raat mein khaansi hoti hai. Machine ko nahi.","hi":"डॉक्टर को पता है कि चाचा को सिर्फ़ रात में खाँसी होती है। मशीन को नहीं।"},"focus":"doc"},
+    {"narration":{"en":"From the spots on a leaf it guesses a crop disease called rust.","hinglish":"Patte ke daag dekhkar woh \"rust\" naam ki fasal ki beemari ka andaaza lagata hai.","hi":"पत्ते के दाग़ देखकर वह \"रस्ट\" नाम की फ़सल की बीमारी का अंदाज़ा लगाता है।"},"focus":"ai2"},
+    {"narration":{"en":"The farmer checks more plants before spending money on medicine.","hinglish":"Kisaan dawa par paisa lagane se pehle aur paudhe dekhta hai.","hi":"किसान दवा पर पैसा लगाने से पहले और पौधे देखता है।"},"focus":"far"}
    ]
   },
   {
@@ -109,49 +70,18 @@
    "narration": {"en":"Counting and repeating suits a machine. Judging people does not.","hinglish":"Ginna aur dohrana machine ke layak hai. Logon ko parakhna nahi.","hi":"गिनना और दोहराना मशीन के लायक़ है। लोगों को परखना नहीं।"},
    "diagram": {
     "parts": [
-     {
-      "id": "cam",
-      "icon": "📷",
-      "label": {"en":"Camera counts vehicles","hinglish":"Camera gaadiyan ginta hai","hi":"कैमरा गाड़ियाँ गिनता है"}
-     },
-     {
-      "id": "sig",
-      "icon": "🚦",
-      "label": {"en":"Longer green light","hinglish":"Hari batti lambi","hi":"हरी बत्ती लंबी"}
-     },
-     {
-      "id": "ans",
-      "icon": "📝",
-      "label": {"en":"App checks your sums","hinglish":"App sum check karta hai","hi":"ऐप सवाल जाँचता है"}
-     },
-     {
-      "id": "tea",
-      "icon": "🧑‍🏫",
-      "label": {"en":"Teacher sees why","hinglish":"Teacher wajah samjhe","hi":"शिक्षक वजह समझे"}
-     }
+     {"id":"cam","icon":"📷","label":{"en":"Camera counts vehicles","hinglish":"Camera gaadiyan ginta hai","hi":"कैमरा गाड़ियाँ गिनता है"}},
+     {"id":"sig","icon":"🚦","label":{"en":"Longer green light","hinglish":"Hari batti lambi","hi":"हरी बत्ती लंबी"}},
+     {"id":"ans","icon":"📝","label":{"en":"App checks your sums","hinglish":"App sum check karta hai","hi":"ऐप सवाल जाँचता है"}},
+     {"id":"tea","icon":"🧑‍🏫","label":{"en":"Teacher sees why","hinglish":"Teacher wajah samjhe","hi":"शिक्षक वजह समझे"}}
     ],
-    "rows": [
-     ["cam","sig"],
-     ["ans","tea"]
-    ]
+    "rows": [["cam","sig"],["ans","tea"]]
    },
    "beats": [
-    {
-     "narration": {"en":"It counts all day without getting bored.","hinglish":"Din bhar ginta hai, bore nahi hota.","hi":"दिन भर गिनता है, बोर नहीं होता।"},
-     "focus": "cam"
-    },
-    {
-     "narration": {"en":"The busier road gets a little more green.","hinglish":"Jis sadak par bheed ho use thodi zyada hari batti.","hi":"जिस सड़क पर भीड़ हो उसे थोड़ी ज़्यादा हरी बत्ती।"},
-     "focus": "sig"
-    },
-    {
-     "narration": {"en":"It can show that four sums went wrong.","hinglish":"Yeh dikha sakta hai ki chaar sum galat hue.","hi":"यह दिखा सकता है कि चार सवाल ग़लत हुए।"},
-     "focus": "ans"
-    },
-    {
-     "narration": {"en":"A teacher sees that you were unwell that day.","hinglish":"Teacher dekhte hain ki us din tumhari tabiyat theek nahi thi.","hi":"शिक्षक देखते हैं कि उस दिन तुम्हारी तबीयत ठीक नहीं थी।"},
-     "focus": "tea"
-    }
+    {"narration":{"en":"It counts all day without getting bored.","hinglish":"Din bhar ginta hai, bore nahi hota.","hi":"दिन भर गिनता है, बोर नहीं होता।"},"focus":"cam"},
+    {"narration":{"en":"The busier road gets a little more green.","hinglish":"Jis sadak par bheed ho use thodi zyada hari batti.","hi":"जिस सड़क पर भीड़ हो उसे थोड़ी ज़्यादा हरी बत्ती।"},"focus":"sig"},
+    {"narration":{"en":"It can show that four sums went wrong.","hinglish":"Yeh dikha sakta hai ki chaar sum galat hue.","hi":"यह दिखा सकता है कि चार सवाल ग़लत हुए।"},"focus":"ans"},
+    {"narration":{"en":"A teacher sees that you were unwell that day.","hinglish":"Teacher dekhte hain ki us din tumhari tabiyat theek nahi thi.","hi":"शिक्षक देखते हैं कि उस दिन तुम्हारी तबीयत ठीक नहीं थी।"},"focus":"tea"}
    ]
   }
  ],

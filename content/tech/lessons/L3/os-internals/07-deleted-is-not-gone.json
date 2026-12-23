@@ -50,39 +50,16 @@
    "narration": {"en":"Follow four blocks of one photo.","hinglish":"Ek photo ke chaar blocks ko follow karo.","hi":"एक फ़ोटो के चार ब्लॉक पर नज़र रखो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "live",
-      "icon": "🖼️",
-      "label": {"en":"In use","hinglish":"Istemaal mein","hi":"इस्तेमाल में"}
-     },
-     {
-      "id": "del",
-      "icon": "🏷️",
-      "label": {"en":"Deleted: name gone","hinglish":"Delete: naam gaya","hi":"डिलीट: नाम गया"}
-     },
-     {
-      "id": "over",
-      "icon": "✏️",
-      "label": {"en":"Overwritten","hinglish":"Upar likha gaya","hi":"ऊपर लिखा गया"}
-     }
+     {"id":"live","icon":"🖼️","label":{"en":"In use","hinglish":"Istemaal mein","hi":"इस्तेमाल में"}},
+     {"id":"del","icon":"🏷️","label":{"en":"Deleted: name gone","hinglish":"Delete: naam gaya","hi":"डिलीट: नाम गया"}},
+     {"id":"over","icon":"✏️","label":{"en":"Overwritten","hinglish":"Upar likha gaya","hi":"ऊपर लिखा गया"}}
     ],
-    "rows": [
-     ["live","del","over"]
-    ]
+    "rows": [["live","del","over"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The file system's list says: photo, blocks 1 to 4.","hinglish":"File system ki list kehti hai: photo, block 1 se 4.","hi":"फ़ाइल सिस्टम की सूची कहती है: फ़ोटो, ब्लॉक 1 से 4।"},
-     "focus": "live"
-    },
-    {
-     "narration": {"en":"That line is removed. The four blocks still hold the photo, so a recovery tool can find it.","hinglish":"Woh line hat gayi. Chaaron blocks mein photo ab bhi hai, isliye recovery tool use dhoondh sakta hai.","hi":"वह लाइन हट गई। चारों ब्लॉक में फ़ोटो अब भी है, इसलिए रिकवरी टूल उसे ढूँढ सकता है।"},
-     "focus": "del"
-    },
-    {
-     "narration": {"en":"A new song is saved on blocks 1 and 2. That half of the photo is gone for good.","hinglish":"Naya gaana block 1 aur 2 par save hua. Photo ka woh aadha hissa hamesha ke liye gaya.","hi":"नया गाना ब्लॉक 1 और 2 पर सेव हुआ। फ़ोटो का वह आधा हिस्सा हमेशा के लिए गया।"},
-     "focus": "over"
-    }
+    {"narration":{"en":"The file system's list says: photo, blocks 1 to 4.","hinglish":"File system ki list kehti hai: photo, block 1 se 4.","hi":"फ़ाइल सिस्टम की सूची कहती है: फ़ोटो, ब्लॉक 1 से 4।"},"focus":"live"},
+    {"narration":{"en":"That line is removed. The four blocks still hold the photo, so a recovery tool can find it.","hinglish":"Woh line hat gayi. Chaaron blocks mein photo ab bhi hai, isliye recovery tool use dhoondh sakta hai.","hi":"वह लाइन हट गई। चारों ब्लॉक में फ़ोटो अब भी है, इसलिए रिकवरी टूल उसे ढूँढ सकता है।"},"focus":"del"},
+    {"narration":{"en":"A new song is saved on blocks 1 and 2. That half of the photo is gone for good.","hinglish":"Naya gaana block 1 aur 2 par save hua. Photo ka woh aadha hissa hamesha ke liye gaya.","hi":"नया गाना ब्लॉक 1 और 2 पर सेव हुआ। फ़ोटो का वह आधा हिस्सा हमेशा के लिए गया।"},"focus":"over"}
    ]
   },
   {
@@ -92,45 +69,17 @@
    "narration": {"en":"It does not erase every block. It destroys the key.","hinglish":"Har block nahi mitaata. Key nasht karta hai.","hi":"हर ब्लॉक नहीं मिटाता। कुंजी नष्ट करता है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "pic",
-      "icon": "🖼️",
-      "label": {"en":"Your photo","hinglish":"Tumhari photo","hi":"तुम्हारी फ़ोटो"}
-     },
-     {
-      "id": "key",
-      "icon": "🔑",
-      "label": {"en":"Secret key","hinglish":"Secret key","hi":"गुप्त कुंजी"}
-     },
-     {
-      "id": "scr",
-      "icon": "▒",
-      "label": {"en":"Scrambled on the chip","hinglish":"Chip par uljha hua","hi":"चिप पर उलझा हुआ"}
-     },
-     {
-      "id": "rst",
-      "icon": "💥",
-      "label": {"en":"Reset: key destroyed","hinglish":"Reset: key nasht","hi":"रीसेट: कुंजी नष्ट"}
-     }
+     {"id":"pic","icon":"🖼️","label":{"en":"Your photo","hinglish":"Tumhari photo","hi":"तुम्हारी फ़ोटो"}},
+     {"id":"key","icon":"🔑","label":{"en":"Secret key","hinglish":"Secret key","hi":"गुप्त कुंजी"}},
+     {"id":"scr","icon":"▒","label":{"en":"Scrambled on the chip","hinglish":"Chip par uljha hua","hi":"चिप पर उलझा हुआ"}},
+     {"id":"rst","icon":"💥","label":{"en":"Reset: key destroyed","hinglish":"Reset: key nasht","hi":"रीसेट: कुंजी नष्ट"}}
     ],
-    "rows": [
-     ["pic","key"],
-     ["scr","rst"]
-    ]
+    "rows": [["pic","key"],["scr","rst"]]
    },
    "beats": [
-    {
-     "narration": {"en":"The phone makes a secret key and scrambles everything it saves.","hinglish":"Phone ek secret key banata hai aur jo bhi save karta hai use uljha deta hai.","hi":"फ़ोन एक गुप्त कुंजी बनाता है और जो भी सेव करता है उसे उलझा देता है।"},
-     "focus": "key"
-    },
-    {
-     "narration": {"en":"On the chip there is only noise. You see photos because the key is there.","hinglish":"Chip par sirf shor hai. Photo isliye dikhti hai ki key maujood hai.","hi":"चिप पर सिर्फ़ शोर है। फ़ोटो इसलिए दिखती है कि कुंजी मौजूद है।"},
-     "focus": "scr"
-    },
-    {
-     "narration": {"en":"A reset throws the key away. The noise stays, but nobody can turn it back into a photo.","hinglish":"Reset key ko phenk deta hai. Shor rehta hai, par koi use photo nahi bana sakta.","hi":"रीसेट कुंजी को फेंक देता है। शोर रहता है, पर कोई उसे फ़ोटो नहीं बना सकता।"},
-     "focus": "rst"
-    }
+    {"narration":{"en":"The phone makes a secret key and scrambles everything it saves.","hinglish":"Phone ek secret key banata hai aur jo bhi save karta hai use uljha deta hai.","hi":"फ़ोन एक गुप्त कुंजी बनाता है और जो भी सेव करता है उसे उलझा देता है।"},"focus":"key"},
+    {"narration":{"en":"On the chip there is only noise. You see photos because the key is there.","hinglish":"Chip par sirf shor hai. Photo isliye dikhti hai ki key maujood hai.","hi":"चिप पर सिर्फ़ शोर है। फ़ोटो इसलिए दिखती है कि कुंजी मौजूद है।"},"focus":"scr"},
+    {"narration":{"en":"A reset throws the key away. The noise stays, but nobody can turn it back into a photo.","hinglish":"Reset key ko phenk deta hai. Shor rehta hai, par koi use photo nahi bana sakta.","hi":"रीसेट कुंजी को फेंक देता है। शोर रहता है, पर कोई उसे फ़ोटो नहीं बना सकता।"},"focus":"rst"}
    ]
   }
  ],

@@ -147,7 +147,7 @@ export function introLines(lessonId: string, lang: TechLang, personal: TechPerso
   return lines.map(end).filter(Boolean);
 }
 
-// The village and city lines (C660), as the page shows them and the voice reads them.
+// The village and city lines (C661), as the page shows them and the voice reads them.
 export function aroundLines(lang: TechLang, around: LessonAround): string[] {
   return [`${tw(lang, 'inVillage')}: ${pick(lang, around.village)}`, `${tw(lang, 'inCity')}: ${pick(lang, around.city)}`].map(end);
 }
@@ -173,7 +173,7 @@ export function wrapLines(lessonId: string, lang: TechLang, personal: TechPerson
 }
 
 // ---- the course: what this child does next ------------------------------------------------------------------------------
-// C660: the course follows the class-by-class syllabus (content/tech/syllabus.json, ./course.ts), not the units.
+// C661: the course follows the class-by-class syllabus (content/tech/syllabus.json, ./course.ts), not the units.
 
 export type PathStep = { lesson: LessonCard; why: 'continue' | 'start' | 'revise' | 'stretch' };
 

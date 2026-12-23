@@ -48,49 +48,18 @@
    "narration": {"en":"A tea stall has a notebook of sales. What can it tell us?","hinglish":"Chai ki dukaan ke paas bikri ki copy hai. Usse kya pata chalega?","hi":"चाय की दुकान के पास बिक्री की कॉपी है। उससे क्या पता चलेगा?"},
    "diagram": {
     "parts": [
-     {
-      "id": "data",
-      "icon": "📒",
-      "label": {"en":"Past sales","hinglish":"Purani bikri","hi":"पुरानी बिक्री"}
-     },
-     {
-      "id": "reg",
-      "icon": "🔢",
-      "label": {"en":"How many cups tomorrow?","hinglish":"Kal kitne cup?","hi":"कल कितने कप?"}
-     },
-     {
-      "id": "cls",
-      "icon": "🏷️",
-      "label": {"en":"Busy day: yes or no?","hinglish":"Busy din: haan ya nahi?","hi":"बिज़ी दिन: हाँ या नहीं?"}
-     },
-     {
-      "id": "clu",
-      "icon": "🫧",
-      "label": {"en":"What types of customer?","hinglish":"Kis tarah ke customer?","hi":"किस तरह के ग्राहक?"}
-     }
+     {"id":"data","icon":"📒","label":{"en":"Past sales","hinglish":"Purani bikri","hi":"पुरानी बिक्री"}},
+     {"id":"reg","icon":"🔢","label":{"en":"How many cups tomorrow?","hinglish":"Kal kitne cup?","hi":"कल कितने कप?"}},
+     {"id":"cls","icon":"🏷️","label":{"en":"Busy day: yes or no?","hinglish":"Busy din: haan ya nahi?","hi":"बिज़ी दिन: हाँ या नहीं?"}},
+     {"id":"clu","icon":"🫧","label":{"en":"What types of customer?","hinglish":"Kis tarah ke customer?","hi":"किस तरह के ग्राहक?"}}
     ],
-    "rows": [
-     ["data"],
-     ["reg","cls","clu"]
-    ]
+    "rows": [["data"],["reg","cls","clu"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Every day: the date, the weather, the cups sold.","hinglish":"Har din: tareekh, mausam, kitne cup bike.","hi":"हर दिन: तारीख़, मौसम, कितने कप बिके।"},
-     "focus": "data"
-    },
-    {
-     "narration": {"en":"\"About 140 cups.\" A number, so this is regression.","hinglish":"\"Lagbhag 140 cup.\" Number hai, to regression.","hi":"\"लगभग 140 कप।\" नंबर है, तो रिग्रेशन।"},
-     "focus": "reg"
-    },
-    {
-     "narration": {"en":"\"Busy.\" One of two groups we named: classification.","hinglish":"\"Busy.\" Hamare banaye do groups mein se ek: classification.","hi":"\"बिज़ी।\" हमारे बनाए दो ग्रुपों में से एक: क्लासिफ़िकेशन।"},
-     "focus": "cls"
-    },
-    {
-     "narration": {"en":"Morning workers, evening students: the groups came out of the data by themselves. Clustering.","hinglish":"Subah kaam wale, shaam ko students: group data se khud nikle. Clustering.","hi":"सुबह काम वाले, शाम को छात्र: ग्रुप डेटा से ख़ुद निकले। क्लस्टरिंग।"},
-     "focus": "clu"
-    }
+    {"narration":{"en":"Every day: the date, the weather, the cups sold.","hinglish":"Har din: tareekh, mausam, kitne cup bike.","hi":"हर दिन: तारीख़, मौसम, कितने कप बिके।"},"focus":"data"},
+    {"narration":{"en":"\"About 140 cups.\" A number, so this is regression.","hinglish":"\"Lagbhag 140 cup.\" Number hai, to regression.","hi":"\"लगभग 140 कप।\" नंबर है, तो रिग्रेशन।"},"focus":"reg"},
+    {"narration":{"en":"\"Busy.\" One of two groups we named: classification.","hinglish":"\"Busy.\" Hamare banaye do groups mein se ek: classification.","hi":"\"बिज़ी।\" हमारे बनाए दो ग्रुपों में से एक: क्लासिफ़िकेशन।"},"focus":"cls"},
+    {"narration":{"en":"Morning workers, evening students: the groups came out of the data by themselves. Clustering.","hinglish":"Subah kaam wale, shaam ko students: group data se khud nikle. Clustering.","hi":"सुबह काम वाले, शाम को छात्र: ग्रुप डेटा से ख़ुद निकले। क्लस्टरिंग।"},"focus":"clu"}
    ]
   },
   {
@@ -100,49 +69,18 @@
    "narration": {"en":"The line does not touch every dot. It stays close to all of them.","hinglish":"Line har dot ko nahi chhooti. Sabke paas rehti hai.","hi":"लाइन हर बिंदु को नहीं छूती। सबके पास रहती है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "dots",
-      "icon": "🟠",
-      "label": {"en":"Old rides","hinglish":"Purani sawaariyan","hi":"पुरानी सवारियाँ"}
-     },
-     {
-      "id": "line",
-      "icon": "📈",
-      "label": {"en":"Best line","hinglish":"Sabse sahi line","hi":"सबसे सही लाइन"}
-     },
-     {
-      "id": "miss",
-      "icon": "↕️",
-      "label": {"en":"The misses","hinglish":"Galtiyan","hi":"ग़लतियाँ"}
-     },
-     {
-      "id": "new",
-      "icon": "❓",
-      "label": {"en":"7 km → ?","hinglish":"7 km → ?","hi":"7 km → ?"}
-     }
+     {"id":"dots","icon":"🟠","label":{"en":"Old rides","hinglish":"Purani sawaariyan","hi":"पुरानी सवारियाँ"}},
+     {"id":"line","icon":"📈","label":{"en":"Best line","hinglish":"Sabse sahi line","hi":"सबसे सही लाइन"}},
+     {"id":"miss","icon":"↕️","label":{"en":"The misses","hinglish":"Galtiyan","hi":"ग़लतियाँ"}},
+     {"id":"new","icon":"❓","label":{"en":"7 km → ?","hinglish":"7 km → ?","hi":"7 km → ?"}}
     ],
-    "rows": [
-     ["dots","line"],
-     ["miss","new"]
-    ]
+    "rows": [["dots","line"],["miss","new"]]
    },
    "beats": [
-    {
-     "narration": {"en":"Each dot is one ride: how far, how long.","hinglish":"Har dot ek sawaari hai: kitni door, kitna time.","hi":"हर बिंदु एक सवारी है: कितनी दूर, कितना समय।"},
-     "focus": "dots"
-    },
-    {
-     "narration": {"en":"Longer rides take more time, so the line goes up.","hinglish":"Lambi sawaari mein zyada time, isliye line upar jaati hai.","hi":"लंबी सवारी में ज़्यादा समय, इसलिए लाइन ऊपर जाती है।"},
-     "focus": "line"
-    },
-    {
-     "narration": {"en":"The best line is the one with the smallest misses in total.","hinglish":"Sabse sahi line woh hai jismein kul galti sabse kam ho.","hi":"सबसे सही लाइन वह है जिसमें कुल ग़लती सबसे कम हो।"},
-     "focus": "miss"
-    },
-    {
-     "narration": {"en":"Now read the line at 7 km. That is a prediction.","hinglish":"Ab line ko 7 km par padho. Yahi prediction hai.","hi":"अब लाइन को 7 km पर पढ़ो। यही अनुमान है।"},
-     "focus": "new"
-    }
+    {"narration":{"en":"Each dot is one ride: how far, how long.","hinglish":"Har dot ek sawaari hai: kitni door, kitna time.","hi":"हर बिंदु एक सवारी है: कितनी दूर, कितना समय।"},"focus":"dots"},
+    {"narration":{"en":"Longer rides take more time, so the line goes up.","hinglish":"Lambi sawaari mein zyada time, isliye line upar jaati hai.","hi":"लंबी सवारी में ज़्यादा समय, इसलिए लाइन ऊपर जाती है।"},"focus":"line"},
+    {"narration":{"en":"The best line is the one with the smallest misses in total.","hinglish":"Sabse sahi line woh hai jismein kul galti sabse kam ho.","hi":"सबसे सही लाइन वह है जिसमें कुल ग़लती सबसे कम हो।"},"focus":"miss"},
+    {"narration":{"en":"Now read the line at 7 km. That is a prediction.","hinglish":"Ab line ko 7 km par padho. Yahi prediction hai.","hi":"अब लाइन को 7 km पर पढ़ो। यही अनुमान है।"},"focus":"new"}
    ]
   }
  ],
@@ -176,17 +114,9 @@
       {"en":"Is this message spam or not?","hinglish":"Yeh message spam hai ya nahi?","hi":"यह मैसेज स्पैम है या नहीं?"},
       {"en":"Which songs are alike? No names given.","hinglish":"Kaun se gaane ek jaise hain? Koi naam nahi diya.","hi":"कौन से गाने एक जैसे हैं? कोई नाम नहीं दिया।"}
      ],
-     "right": [
-      {"en":"Classification","hinglish":"Classification","hi":"क्लासिफ़िकेशन"},
-      {"en":"Clustering","hinglish":"Clustering","hi":"क्लस्टरिंग"},
-      {"en":"Regression","hinglish":"Regression","hi":"रिग्रेशन"}
-     ]
+     "right": [{"en":"Classification","hinglish":"Classification","hi":"क्लासिफ़िकेशन"},{"en":"Clustering","hinglish":"Clustering","hi":"क्लस्टरिंग"},{"en":"Regression","hinglish":"Regression","hi":"रिग्रेशन"}]
     },
-    "answer": [
-     [0,2],
-     [1,0],
-     [2,1]
-    ],
+    "answer": [[0,2],[1,0],[2,1]],
     "explain": {"en":"Number, named group, unnamed groups.","hinglish":"Number, naam wala group, bina naam ke group.","hi":"नंबर, नाम वाला ग्रुप, बिना नाम के ग्रुप।"},
     "difficulty": 1
    },

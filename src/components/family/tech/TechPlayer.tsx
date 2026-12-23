@@ -66,7 +66,7 @@ function Burst() {
 
 // One lesson, for one child (C555): `personal` carries the child's first name and where this lesson sits in their path;
 // the lesson file stays the same copy for every child. The pictures (`art`, `places`) are drawn on the server, so a slow
-// phone never downloads the code for all of them (C660).
+// phone never downloads the code for all of them (C661).
 
 export function TechPlayer({ lesson, strand, tint, art, places, forClass, nextKey, trail = '', backHref, initialLang, voice, labLevel, childId, personal, passPercent }: { lesson: TechLesson; strand?: StrandInfo; tint: string; art: ReactNode; places: { village: ReactNode; city: ReactNode } | null; forClass: number; nextKey: string | null; trail?: string; backHref: string; initialLang: TechLang; voice: VoiceMode; words?: unknown; labLevel: string | null; childId: string; personal: TechPersonal; passPercent: number }) {
   const [lang, setLang] = useState<TechLang>(initialLang);
@@ -108,7 +108,7 @@ export function TechPlayer({ lesson, strand, tint, art, places, forClass, nextKe
   const textOf = (blockId: string) => (lines.get(blockId) ?? []).map((line) => line.text);
   const after = useMemo(() => cardsAfterSteps(lesson), [lesson]);
   const steps = lesson.see ?? [];
-  // C660: a Class 1 or 2 lesson shows the comparison and the example first, and keeps the long reading folded for a
+  // C661: a Class 1 or 2 lesson shows the comparison and the example first, and keeps the long reading folded for a
   // grown-up. The voice still reads all of it.
   const young = forClass <= 2;
 

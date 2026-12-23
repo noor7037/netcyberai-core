@@ -1,6 +1,6 @@
 # Tech & AI Lab: the syllabus for Class 1 to 12, and what gets built next
 
-C660, 23 December 2026. Written for the founder, by the build lead. It says what the Tech & AI Lab now teaches in each
+C661, 23 December 2026. Written for the founder, by the build lead. It says what the Tech & AI Lab now teaches in each
 class, what changed on the screens, what is still missing, and the order to build it in. The syllabus itself is
 `content/tech/syllabus.json`; the rules it must keep are tests in `test/family/tech-course.test.ts`.
 
@@ -38,18 +38,18 @@ The lessons were good. The way a child reached them was not.
 |---|---|---|---|---|
 | 1 | 17 | What is a computer, and what can it do? | Name the parts of a computer, put steps in the right order, and ask a grown-up when something feels wrong. | Draw your home. Circle everything that runs on electricity, and put a star on the ones with a computer inside. |
 | 2 | 19 | How do we talk to machines? | Tell input from output, repeat steps with a loop, find a bug, and keep your private details private. | Write the steps to make nimbu paani. Give them to someone at home. Can they make it without asking you anything? |
-| 3 | 17 | How does a computer think and remember? | Explain the brain, desk and bag of a computer, use if-then choices, make a strong password, and never share an OTP. | Ask 10 people one question, like their favourite fruit. Draw a picture graph of the answers and show it to them. |
-| 4 | 18 | How does a message cross the world in a second? | Follow a message through the internet, write a short program with loops, and spot a fake prize or pop-up. | Be the internet. Cut a message into numbered pieces, pass them through three friends in any order, and join them back. |
-| 5 | 16 | Can a machine learn, and can it be wrong? | Make a mini game with a score, explain why AI makes mistakes, and check if a photo or a news message is real. | Make a paper game with a score. Write its rules as steps, then let two people play it and fix what confused them. |
-| 6 | 26 | What is inside the phone in your hand? | Open up a computer on screen, write your first Python, tell a rule from learning, and stop a UPI or OTP scam. | Ask three phone users at home or nearby about a strange call or message they got. Make a safety poster in your own language. |
-| 7 | 33 | How does AI learn, and when should you not believe it? | Explain how AI learns from examples, groups and rewards, build a page and a Python quiz, and fact-check a chatbot. | Build your first Python quiz about your own village, town or city, and ask your family to play it. |
-| 8 | 28 | How can data and code solve a problem near you? | Search and sort with code, ask a database a question, close a sensor loop, and spot a deepfake or a cloned voice. | Pick one real problem: water, traffic, crops or school attendance. Write down numbers for seven days, draw a chart, and suggest one fix. |
+| 3 | 18 | How does a computer think and remember? | Explain the brain, desk and bag of a computer, use if-then choices, make a strong password, and never share an OTP. | Ask 10 people one question, like their favourite fruit. Draw a picture graph of the answers and show it to them. |
+| 4 | 20 | How does a message cross the world in a second? | Follow a message through the internet, write a short program with loops, and spot a fake prize or pop-up. | Be the internet. Cut a message into numbered pieces, pass them through three friends in any order, and join them back. |
+| 5 | 18 | Can a machine learn, and can it be wrong? | Make a mini game with a score, explain why AI makes mistakes, and check if a photo or a news message is real. | Make a paper game with a score. Write its rules as steps, then let two people play it and fix what confused them. |
+| 6 | 29 | What is inside the phone in your hand? | Open up a computer on screen, write your first Python, tell a rule from learning, and stop a UPI or OTP scam. | Ask three phone users at home or nearby about a strange call or message they got. Make a safety poster in your own language. |
+| 7 | 38 | How does AI learn, and when should you not believe it? | Explain how AI learns from examples, groups and rewards, build a page and a Python quiz, and fact-check a chatbot. | Build your first Python quiz about your own village, town or city, and ask your family to play it. |
+| 8 | 32 | How can data and code solve a problem near you? | Search and sort with code, ask a database a question, close a sensor loop, and spot a deepfake or a cloned voice. | Pick one real problem: water, traffic, crops or school attendance. Write down numbers for seven days, draw a chart, and suggest one fix. |
 | 9 | 30 | How do people build real software and AI? | Write Python functions, build a page that fits a phone, query a table, and take an AI idea through its project cycle. | Make a one-page website for a real shop, farm or tailor near you. Ask the owner what customers want to know first. |
 | 10 | 35 | What keeps a system fast, safe and fair? | Explain an operating system and a network, lock data with encryption, test your code, and check a model for bias. | Build the attendance manager in Python and SQLite, then test it with ten made-up names. |
-| 11 | 35 | What really happens inside a chatbot? | Follow a sentence through tokens and attention, judge a model by more than accuracy, and design a clean database. | Build a spam detector, then find three messages that fool it and explain why. |
-| 12 | 30 | What will you build for your own place? | Plan, build, test and explain a complete system that uses AI, and say honestly what could go wrong with it. | Build one AI-connected app for a need in your own village, town or city, and write a one-page safety check for it. |
+| 11 | 37 | What really happens inside a chatbot? | Follow a sentence through tokens and attention, judge a model by more than accuracy, and design a clean database. | Build a spam detector, then find three messages that fool it and explain why. |
+| 12 | 32 | What will you build for your own place? | Plan, build, test and explain a complete system that uses AI, and say honestly what could go wrong with it. | Build one AI-connected app for a need in your own village, town or city, and write a one-page safety check for it. |
 
-Nursery to UKG get the earliest Class 1 and 2 lessons, with a grown-up. All 304 lessons are in Hinglish, English and Hindi.
+Nursery to UKG get the earliest Class 1 and 2 lessons, with a grown-up. All 325 lessons are in Hinglish, English and Hindi.
 
 ### Lessons in each class, by topic
 
@@ -57,19 +57,19 @@ Nursery to UKG get the earliest Class 1 and 2 lessons, with a grown-up. All 304 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 5 | 3 | 2 | 1 | 2 | 1 | 2 | 1 |
 | 2 | 3 | 3 | 3 | 3 | 2 | 1 | 3 | 1 |
-| 3 | 4 | 3 | 1 | 1 | 2 | 1 | 3 | 2 |
-| 4 | 4 | 2 | 1 | 4 | 2 | **0** | 3 | 2 |
-| 5 | 2 | 2 | 2 | 2 | 1 | 1 | 2 | 4 |
-| 6 | 6 | 3 | 5 | 2 | 7 | 1 | 2 | **0** |
-| 7 | 9 | 5 | 6 | 5 | 4 | 1 | 3 | **0** |
-| 8 | 6 | 3 | 4 | 4 | 2 | 3 | 6 | **0** |
+| 3 | 4 | 4 | 1 | 1 | 2 | 1 | 3 | 2 |
+| 4 | 4 | 3 | 1 | 4 | 2 | 1 | 3 | 2 |
+| 5 | 2 | 4 | 2 | 2 | 1 | 1 | 2 | 4 |
+| 6 | 6 | 3 | 6 | 2 | 7 | 2 | 2 | 1 |
+| 7 | 9 | 5 | 8 | 5 | 5 | 2 | 3 | 1 |
+| 8 | 6 | 4 | 6 | 4 | 2 | 3 | 6 | 1 |
 | 9 | 4 | 4 | 8 | 3 | 4 | 4 | 2 | 1 |
 | 10 | 8 | 2 | 8 | 6 | 4 | 4 | 2 | 1 |
-| 11 | **0** | 6 | 10 | 6 | 3 | 5 | 3 | 2 |
-| 12 | **0** | 5 | 11 | 4 | 1 | 1 | 2 | 6 |
+| 11 | 2 | 6 | 10 | 6 | 3 | 5 | 3 | 2 |
+| 12 | 2 | 5 | 11 | 4 | 1 | 1 | 2 | 6 |
 
-Where a topic has nothing new in a class (the bold zeros), its page opens the nearest class that has lessons and says so.
-Stage 2 below fills these.
+Every class now has at least one new lesson in every topic (stage 2, C662; before it, six boxes were empty). If a parent's
+choice still leaves a topic empty, its page opens the nearest class that has lessons and says so.
 
 ## 4. What the research says, and what we took from it
 
@@ -77,9 +77,21 @@ Stage 2 below fills these.
   to 5, inside Maths and "The World Around Us", and 100 hours a year in Class 6 to 8 (40 thinking, 20 AI, 40 projects).
   [Circular 15/2026](https://cbseacademic.nic.in/web_material/Circulars/2026/15_Circular_2026.pdf),
   [curriculum](https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf),
-  [CBSE page](https://cbseacademic.nic.in/ct-ai.html). Our course covers most of it. Likely gaps: kinds of data (Class 6),
-  AI at work in health, farming, transport and schools (Class 7), and an AI project from start to finish by Class 8 (ours
-  comes in Class 9). These are "likely" until someone checks them line by line in stage 2.
+  [CBSE page](https://cbseacademic.nic.in/ct-ai.html). We read the
+  Class 3 to 8 curriculum line by line and compared it with our lessons (C662). What it asks for and we did not teach is now
+  taught:
+
+  | Class | CBSE asks for | New lesson |
+  |---|---|---|
+  | 3 | Breaking a problem into parts | Break a big job into small jobs |
+  | 4 | Patterns with a changing rule; tables with several clues | Find the rule in a pattern; One table, many answers |
+  | 5 | Ordering from clues; abstract thinking | Clue puzzles; Keep what matters, leave the rest |
+  | 6 | Kinds of data; AI and automation; projects | Numbers, text, pictures, sound; AI, or just automatic?; Start with someone's problem |
+  | 7 | Regression, classification, clustering; AI in industries; organising data; informed consent | Predict a number, or choose a group?; AI at work; Neat data, messy data; Ask before you take; Make a short video |
+  | 8 | The AI project cycle; fairness; best-choice problems | An AI project, from start to finish; Is the data fair?; The best choice: pack the bag; Test it with real people |
+
+  Class 11 and 12 had no lesson on the computer itself. They now have four: From your code to machine code, Deleted is not
+  gone, Threads and race conditions, and Read the spec sheet.
 - **A phone, not a computer.** In rural India about 90% of 14 to 16 year olds have a smartphone at home, 82% can use one
   and 57% had used it to study in the past week. Fewer girls than boys own one.
   [ASER 2024](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc202524496701.pdf). So every lesson
@@ -98,14 +110,14 @@ Stage 2 below fills these.
 | Stage | What the child or parent gets | Size | Waits on |
 |---|---|---|---|
 | **1. The new course** (this change) | Class courses, eight topics, the start-from-zero pack, the parent's choice, village and city examples for Class 1, Class 2 and the start pack | Done | Nothing |
-| **2. The missing lessons** | The bold zeros in the table above, and the CBSE gaps, checked line by line against the CBSE book: about 20 to 25 new lessons (an estimate) | Two pull requests | A subject teacher to read them |
-| **3. Village and city everywhere** | The pair of examples in the other lessons, a class at a time from Class 3 | Four pull requests | Nothing |
+| **2. The missing lessons** (C662) | 21 new lessons for the empty boxes in the table and the CBSE gaps, each with its own activity in one new lab, and a village and a city example | Done; a subject teacher still has to read them | Nothing |
+| **3. Village and city everywhere** | The pair of examples in the lessons that do not have it yet, a class at a time from Class 3 | Four pull requests | Nothing |
 | **4. Better labs** | The labs for older classes in the app's own colours, and a real lab in place of the shared flow chart, starting with the lessons most children open | Four to six pull requests | Nothing |
 | **5. Projects that stay** | The class project as a page with steps, a photo or a few lines of work kept for the child, and the parent sees it | One pull request, with a database change | The founder's yes on keeping children's photos |
 | **6. Remembering** | Two quick questions from last week's lessons before a new one, chosen from what this child got wrong | One pull request | Nothing |
 
 One check runs through all of them: a teacher and a Hindi speaker read each class before it is shown to a school. The
-lessons were written with AI help, and there is no record in the project of a person reading all 304.
+lessons were written with AI help, and there is no record in the project of a person reading all 325.
 
 ## 6. What we did not take from the reference plan, and why
 

@@ -49,56 +49,19 @@
    "narration": {"en":"Each round is small and quick.","hinglish":"Har chakkar chhota aur tez.","hi":"हर चक्कर छोटा और तेज़।"},
    "diagram": {
     "parts": [
-     {
-      "id": "mk",
-      "icon": "✂️",
-      "label": {"en":"Paper model","hinglish":"Kaagaz ka model","hi":"काग़ज़ का मॉडल"}
-     },
-     {
-      "id": "ts",
-      "icon": "👵",
-      "label": {"en":"Dadi tries it","hinglish":"Dadi try karti hain","hi":"दादी आज़माती हैं"}
-     },
-     {
-      "id": "nt",
-      "icon": "📝",
-      "label": {"en":"Write what you saw","hinglish":"Jo dekha woh likho","hi":"जो देखा वह लिखो"}
-     },
-     {
-      "id": "ch",
-      "icon": "🔧",
-      "label": {"en":"Change one thing","hinglish":"Ek cheez badlo","hi":"एक चीज़ बदलो"}
-     }
+     {"id":"mk","icon":"✂️","label":{"en":"Paper model","hinglish":"Kaagaz ka model","hi":"काग़ज़ का मॉडल"}},
+     {"id":"ts","icon":"👵","label":{"en":"Dadi tries it","hinglish":"Dadi try karti hain","hi":"दादी आज़माती हैं"}},
+     {"id":"nt","icon":"📝","label":{"en":"Write what you saw","hinglish":"Jo dekha woh likho","hi":"जो देखा वह लिखो"}},
+     {"id":"ch","icon":"🔧","label":{"en":"Change one thing","hinglish":"Ek cheez badlo","hi":"एक चीज़ बदलो"}}
     ],
-    "rows": [
-     ["mk","ts"],
-     ["nt","ch"]
-    ],
-    "links": [
-     {
-      "from": "ch",
-      "to": "mk",
-      "label": {"en":"next round","hinglish":"agla chakkar","hi":"अगला चक्कर"}
-     }
-    ]
+    "rows": [["mk","ts"],["nt","ch"]],
+    "links": [{"from":"ch","to":"mk","label":{"en":"next round","hinglish":"agla chakkar","hi":"अगला चक्कर"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"Draw each screen on a card. Your finger is the computer: when Dadi taps, you change the card.","hinglish":"Har screen ek card par banao. Tumhari ungli computer hai: Dadi tap karein, tum card badlo.","hi":"हर स्क्रीन एक कार्ड पर बनाओ। तुम्हारी उँगली कंप्यूटर है: दादी टैप करें, तुम कार्ड बदलो।"},
-     "focus": "mk"
-    },
-    {
-     "narration": {"en":"Give a task: \"Please set a reminder for 4 o'clock.\" Then be quiet.","hinglish":"Kaam do: \"4 baje ka reminder laga dijiye.\" Phir chup.","hi":"काम दो: \"4 बजे का रिमाइंडर लगा दीजिए।\" फिर चुप।"},
-     "focus": "ts"
-    },
-    {
-     "narration": {"en":"\"She tapped the picture of the glass, not the button.\"","hinglish":"\"Unhone glass ki picture par tap kiya, button par nahi.\"","hi":"\"उन्होंने गिलास की तस्वीर पर टैप किया, बटन पर नहीं।\""},
-     "focus": "nt"
-    },
-    {
-     "narration": {"en":"So make the glass itself the button. Test again.","hinglish":"To glass ko hi button bana do. Phir test karo.","hi":"तो गिलास को ही बटन बना दो। फिर जाँचो।"},
-     "focus": "ch"
-    }
+    {"narration":{"en":"Draw each screen on a card. Your finger is the computer: when Dadi taps, you change the card.","hinglish":"Har screen ek card par banao. Tumhari ungli computer hai: Dadi tap karein, tum card badlo.","hi":"हर स्क्रीन एक कार्ड पर बनाओ। तुम्हारी उँगली कंप्यूटर है: दादी टैप करें, तुम कार्ड बदलो।"},"focus":"mk"},
+    {"narration":{"en":"Give a task: \"Please set a reminder for 4 o'clock.\" Then be quiet.","hinglish":"Kaam do: \"4 baje ka reminder laga dijiye.\" Phir chup.","hi":"काम दो: \"4 बजे का रिमाइंडर लगा दीजिए।\" फिर चुप।"},"focus":"ts"},
+    {"narration":{"en":"\"She tapped the picture of the glass, not the button.\"","hinglish":"\"Unhone glass ki picture par tap kiya, button par nahi.\"","hi":"\"उन्होंने गिलास की तस्वीर पर टैप किया, बटन पर नहीं।\""},"focus":"nt"},
+    {"narration":{"en":"So make the glass itself the button. Test again.","hinglish":"To glass ko hi button bana do. Phir test karo.","hi":"तो गिलास को ही बटन बना दो। फिर जाँचो।"},"focus":"ch"}
    ]
   },
   {
@@ -108,41 +71,16 @@
    "narration": {"en":"You cannot fix everything. Count how many people it stops.","hinglish":"Sab kuch theek nahi ho sakta. Gino kitne log ruk gaye.","hi":"सब कुछ ठीक नहीं हो सकता। गिनो कितने लोग रुक गए।"},
    "diagram": {
     "parts": [
-     {
-      "id": "f1",
-      "icon": "🛑",
-      "label": {"en":"3 of 4 could not start","hinglish":"4 mein 3 shuru nahi kar paaye","hi":"4 में 3 शुरू नहीं कर पाए"}
-     },
-     {
-      "id": "f2",
-      "icon": "🔤",
-      "label": {"en":"2 of 4: letters too small","hinglish":"4 mein 2: akshar chhote","hi":"4 में 2: अक्षर छोटे"}
-     },
-     {
-      "id": "f3",
-      "icon": "🎨",
-      "label": {"en":"1 of 4 wants purple","hinglish":"4 mein 1 ko purple chahiye","hi":"4 में 1 को बैंगनी चाहिए"}
-     }
+     {"id":"f1","icon":"🛑","label":{"en":"3 of 4 could not start","hinglish":"4 mein 3 shuru nahi kar paaye","hi":"4 में 3 शुरू नहीं कर पाए"}},
+     {"id":"f2","icon":"🔤","label":{"en":"2 of 4: letters too small","hinglish":"4 mein 2: akshar chhote","hi":"4 में 2: अक्षर छोटे"}},
+     {"id":"f3","icon":"🎨","label":{"en":"1 of 4 wants purple","hinglish":"4 mein 1 ko purple chahiye","hi":"4 में 1 को बैंगनी चाहिए"}}
     ],
-    "rows": [
-     ["f1"],
-     ["f2"],
-     ["f3"]
-    ]
+    "rows": [["f1"],["f2"],["f3"]]
    },
    "beats": [
-    {
-     "narration": {"en":"First: this stops people completely.","hinglish":"Pehle yeh: log bilkul ruk jaate hain.","hi":"पहले यह: लोग बिल्कुल रुक जाते हैं।"},
-     "focus": "f1"
-    },
-    {
-     "narration": {"en":"Next: they can go on, but it hurts.","hinglish":"Phir yeh: aage badh sakte hain, par takleef hai.","hi":"फिर यह: आगे बढ़ सकते हैं, पर तकलीफ़ है।"},
-     "focus": "f2"
-    },
-    {
-     "narration": {"en":"Last: a wish, not a problem.","hinglish":"Aakhir mein: yeh pasand hai, problem nahi.","hi":"आख़िर में: यह पसंद है, समस्या नहीं।"},
-     "focus": "f3"
-    }
+    {"narration":{"en":"First: this stops people completely.","hinglish":"Pehle yeh: log bilkul ruk jaate hain.","hi":"पहले यह: लोग बिल्कुल रुक जाते हैं।"},"focus":"f1"},
+    {"narration":{"en":"Next: they can go on, but it hurts.","hinglish":"Phir yeh: aage badh sakte hain, par takleef hai.","hi":"फिर यह: आगे बढ़ सकते हैं, पर तकलीफ़ है।"},"focus":"f2"},
+    {"narration":{"en":"Last: a wish, not a problem.","hinglish":"Aakhir mein: yeh pasand hai, problem nahi.","hi":"आख़िर में: यह पसंद है, समस्या नहीं।"},"focus":"f3"}
    ]
   }
  ],

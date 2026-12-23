@@ -47,49 +47,18 @@
    "narration": {"en":"The big job is hard to see. So we cut it into three parts.","hinglish":"Bada kaam ek saath samajh nahi aata. Isliye use teen hisson mein kaato.","hi":"बड़ा काम एक साथ समझ नहीं आता। इसलिए उसे तीन हिस्सों में काटो।"},
    "diagram": {
     "parts": [
-     {
-      "id": "big",
-      "icon": "🎪",
-      "label": {"en":"Mela stall","hinglish":"Mele ka stall","hi":"मेले का स्टॉल"}
-     },
-     {
-      "id": "pre",
-      "icon": "📋",
-      "label": {"en":"Before","hinglish":"Pehle","hi":"पहले"}
-     },
-     {
-      "id": "day",
-      "icon": "🥤",
-      "label": {"en":"On the day","hinglish":"Mele ke din","hi":"मेले के दिन"}
-     },
-     {
-      "id": "end",
-      "icon": "🧹",
-      "label": {"en":"After","hinglish":"Baad mein","hi":"बाद में"}
-     }
+     {"id":"big","icon":"🎪","label":{"en":"Mela stall","hinglish":"Mele ka stall","hi":"मेले का स्टॉल"}},
+     {"id":"pre","icon":"📋","label":{"en":"Before","hinglish":"Pehle","hi":"पहले"}},
+     {"id":"day","icon":"🥤","label":{"en":"On the day","hinglish":"Mele ke din","hi":"मेले के दिन"}},
+     {"id":"end","icon":"🧹","label":{"en":"After","hinglish":"Baad mein","hi":"बाद में"}}
     ],
-    "rows": [
-     ["big"],
-     ["pre","day","end"]
-    ]
+    "rows": [["big"],["pre","day","end"]]
    },
    "beats": [
-    {
-     "narration": {"en":"This is the whole job. Nobody can do it in one go.","hinglish":"Yeh poora kaam hai. Ise koi ek baar mein nahi kar sakta.","hi":"यह पूरा काम है। इसे कोई एक बार में नहीं कर सकता।"},
-     "focus": "big"
-    },
-    {
-     "narration": {"en":"Before the mela: buy lemons, make the price board.","hinglish":"Mele se pehle: nimbu kharido, rate ka board banao.","hi":"मेले से पहले: नींबू ख़रीदो, रेट का बोर्ड बनाओ।"},
-     "focus": "pre"
-    },
-    {
-     "narration": {"en":"On the day: pour, sell, bring more water.","hinglish":"Mele ke din: glass bharo, becho, paani lao.","hi":"मेले के दिन: गिलास भरो, बेचो, पानी लाओ।"},
-     "focus": "day"
-    },
-    {
-     "narration": {"en":"After: count the money and clean the place.","hinglish":"Baad mein: paise gino aur jagah saaf karo.","hi":"बाद में: पैसे गिनो और जगह साफ़ करो।"},
-     "focus": "end"
-    }
+    {"narration":{"en":"This is the whole job. Nobody can do it in one go.","hinglish":"Yeh poora kaam hai. Ise koi ek baar mein nahi kar sakta.","hi":"यह पूरा काम है। इसे कोई एक बार में नहीं कर सकता।"},"focus":"big"},
+    {"narration":{"en":"Before the mela: buy lemons, make the price board.","hinglish":"Mele se pehle: nimbu kharido, rate ka board banao.","hi":"मेले से पहले: नींबू ख़रीदो, रेट का बोर्ड बनाओ।"},"focus":"pre"},
+    {"narration":{"en":"On the day: pour, sell, bring more water.","hinglish":"Mele ke din: glass bharo, becho, paani lao.","hi":"मेले के दिन: गिलास भरो, बेचो, पानी लाओ।"},"focus":"day"},
+    {"narration":{"en":"After: count the money and clean the place.","hinglish":"Baad mein: paise gino aur jagah saaf karo.","hi":"बाद में: पैसे गिनो और जगह साफ़ करो।"},"focus":"end"}
    ]
   },
   {
@@ -99,52 +68,18 @@
    "narration": {"en":"Look at who has to wait for whom.","hinglish":"Dekho kis kaam ko kiska intezaar karna hai.","hi":"देखो किस काम को किसका इंतज़ार करना है।"},
    "diagram": {
     "parts": [
-     {
-      "id": "buy",
-      "icon": "🍋",
-      "label": {"en":"Buy lemons","hinglish":"Nimbu kharido","hi":"नींबू ख़रीदो"}
-     },
-     {
-      "id": "squeeze",
-      "icon": "🥤",
-      "label": {"en":"Make the drink","hinglish":"Sharbat banao","hi":"शरबत बनाओ"}
-     },
-     {
-      "id": "board",
-      "icon": "🪧",
-      "label": {"en":"Paint the board","hinglish":"Board banao","hi":"बोर्ड बनाओ"}
-     },
-     {
-      "id": "sell",
-      "icon": "💰",
-      "label": {"en":"Sell","hinglish":"Becho","hi":"बेचो"}
-     }
+     {"id":"buy","icon":"🍋","label":{"en":"Buy lemons","hinglish":"Nimbu kharido","hi":"नींबू ख़रीदो"}},
+     {"id":"squeeze","icon":"🥤","label":{"en":"Make the drink","hinglish":"Sharbat banao","hi":"शरबत बनाओ"}},
+     {"id":"board","icon":"🪧","label":{"en":"Paint the board","hinglish":"Board banao","hi":"बोर्ड बनाओ"}},
+     {"id":"sell","icon":"💰","label":{"en":"Sell","hinglish":"Becho","hi":"बेचो"}}
     ],
-    "rows": [
-     ["buy","squeeze","sell"],
-     ["board"]
-    ],
-    "links": [
-     {
-      "from": "board",
-      "to": "sell",
-      "label": {"en":"needed before selling","hinglish":"bechne se pehle chahiye","hi":"बेचने से पहले चाहिए"}
-     }
-    ]
+    "rows": [["buy","squeeze","sell"],["board"]],
+    "links": [{"from":"board","to":"sell","label":{"en":"needed before selling","hinglish":"bechne se pehle chahiye","hi":"बेचने से पहले चाहिए"}}]
    },
    "beats": [
-    {
-     "narration": {"en":"No lemons, no drink. Buying comes first.","hinglish":"Nimbu nahi to sharbat nahi. Pehle kharidna hai.","hi":"नींबू नहीं तो शरबत नहीं। पहले ख़रीदना है।"},
-     "focus": "buy"
-    },
-    {
-     "narration": {"en":"The board needs no lemons. One friend can paint it while others shop.","hinglish":"Board ko nimbu nahi chahiye. Ek dost board banaye, baaki bazaar jaayein.","hi":"बोर्ड को नींबू नहीं चाहिए। एक दोस्त बोर्ड बनाए, बाक़ी बाज़ार जाएँ।"},
-     "focus": "board"
-    },
-    {
-     "narration": {"en":"Selling waits for both: the drink and the board.","hinglish":"Bechna dono ka intezaar karta hai: sharbat aur board.","hi":"बेचना दोनों का इंतज़ार करता है: शरबत और बोर्ड।"},
-     "focus": "sell"
-    }
+    {"narration":{"en":"No lemons, no drink. Buying comes first.","hinglish":"Nimbu nahi to sharbat nahi. Pehle kharidna hai.","hi":"नींबू नहीं तो शरबत नहीं। पहले ख़रीदना है।"},"focus":"buy"},
+    {"narration":{"en":"The board needs no lemons. One friend can paint it while others shop.","hinglish":"Board ko nimbu nahi chahiye. Ek dost board banaye, baaki bazaar jaayein.","hi":"बोर्ड को नींबू नहीं चाहिए। एक दोस्त बोर्ड बनाए, बाक़ी बाज़ार जाएँ।"},"focus":"board"},
+    {"narration":{"en":"Selling waits for both: the drink and the board.","hinglish":"Bechna dono ka intezaar karta hai: sharbat aur board.","hi":"बेचना दोनों का इंतज़ार करता है: शरबत और बोर्ड।"},"focus":"sell"}
    ]
   }
  ],
@@ -172,11 +107,7 @@
     "id": "q1",
     "type": "mcq",
     "prompt": {"en":"Which of these is a small job?","hinglish":"Inmein chhota kaam kaun sa hai?","hi":"इनमें छोटा काम कौन सा है?"},
-    "options": [
-     {"en":"Hold the sports day","hinglish":"Sports day karvao","hi":"स्पोर्ट्स डे करवाओ"},
-     {"en":"Draw the starting line","hinglish":"Start ki line kheencho","hi":"स्टार्ट की लाइन खींचो"},
-     {"en":"Win everything","hinglish":"Sab kuch jeeto","hi":"सब कुछ जीतो"}
-    ],
+    "options": [{"en":"Hold the sports day","hinglish":"Sports day karvao","hi":"स्पोर्ट्स डे करवाओ"},{"en":"Draw the starting line","hinglish":"Start ki line kheencho","hi":"स्टार्ट की लाइन खींचो"},{"en":"Win everything","hinglish":"Sab kuch jeeto","hi":"सब कुछ जीतो"}],
     "answer": 1,
     "explain": {"en":"One person can do it, and you can see when it is finished.","hinglish":"Ek insaan kar sakta hai, aur dikhta hai ki kaam poora hua.","hi":"एक इंसान कर सकता है, और दिखता है कि काम पूरा हुआ।"},
     "difficulty": 1
