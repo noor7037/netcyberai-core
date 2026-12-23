@@ -1,0 +1,917 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch03",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Evaluating Models",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Why evaluate: the train-test split",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch03-split"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Accuracy and error",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch03-error"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "The confusion matrix",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch03-matrix"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Accuracy, precision and recall",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch03-metrics"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "F1 score and choosing the right metric",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch03-which"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Ethical concerns around model evaluation",
+   "labs": [],
+   "why_no_lab": "A judgement topic: the case studies and the per-group table teach it better than a simulation."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch03-split",
+   "topic": "1",
+   "template": "code",
+   "title": {
+    "en": "Split data into training and testing",
+    "hi": "डेटा को training और testing में बाँटो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "marks = [62, 75, 48, 90, 81, 55, 70, 66, 84, 59]",
+     "cut = int(len(marks) * 0.8)",
+     "train = []",
+     "test = []",
+     "n_train = 0",
+     "for i in range(len(marks)):",
+     "    if i < cut:",
+     "        train.append(marks[i])",
+     "        n_train = n_train + 1",
+     "    else:",
+     "        test.append(marks[i])",
+     "print('train:', train)",
+     "print('test:', test)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "There are 10 records and the split is 80:20. How many go to training?",
+      "hi": "10 रिकॉर्ड हैं और बँटवारा 80:20 है। Training में कितने जाएँगे?"
+     },
+     "options": [
+      {
+       "id": "8",
+       "en": "8",
+       "hi": "8 रिकॉर्ड"
+      },
+      {
+       "id": "2",
+       "en": "2",
+       "hi": "2 रिकॉर्ड"
+      },
+      {
+       "id": "10",
+       "en": "10",
+       "hi": "सारे 10"
+      }
+     ],
+     "answer": "8"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to finish the split.",
+      "hi": "बँटवारा पूरा करने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "cut = int(10 × 0.8) = 8, so the first 8 records train the model and the last 2 are kept back for testing. The model never sees the test records while learning, so its score on them is a fair guess of how it will do on new data. Real projects usually shuffle the rows first, so the test set is not just the last few.",
+      "hi": "cut = int(10 × 0.8) = 8, इसलिए पहले 8 रिकॉर्ड model सिखाते हैं और आख़िरी 2 जाँच के लिए रखे जाते हैं। सीखते समय model test रिकॉर्ड कभी नहीं देखता, इसलिए उन पर उसका स्कोर नए डेटा पर प्रदर्शन का निष्पक्ष अंदाज़ा है। असली प्रोजेक्ट पहले rows को मिला (shuffle कर) देते हैं, ताकि test set सिर्फ़ आख़िरी कुछ न हों।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "With 50 records and a 70:30 split, how many are for testing?",
+        "hi": "50 रिकॉर्ड और 70:30 बँटवारे में testing के लिए कितने?"
+       },
+       "options": [
+        {
+         "en": "15",
+         "hi": "15 रिकॉर्ड"
+        },
+        {
+         "en": "35",
+         "hi": "35 रिकॉर्ड"
+        },
+        {
+         "en": "30",
+         "hi": "30 रिकॉर्ड"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "30% of 50 = 15.",
+        "hi": "50 का 30% = 15।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "35 is the training share (70%).",
+         "hi": "35, training वाला हिस्सा (70%) है।"
+        },
+        {
+         "en": "30 is the percentage, not the count.",
+         "hi": "30 प्रतिशत है, गिनती नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change 0.8 to 0.7 in your head. How many records would each list get?",
+      "hi": "मन में 0.8 को 0.7 करो। हर लिस्ट में कितने रिकॉर्ड आएँगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch03-error",
+   "topic": "2",
+   "template": "code",
+   "title": {
+    "en": "Measure the error of a temperature model",
+    "hi": "तापमान model की ग़लती नापो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "actual = [32, 35, 30, 28]",
+     "predicted = [30, 36, 33, 28]",
+     "total = 0",
+     "for i in range(4):",
+     "    err = abs(actual[i] - predicted[i])",
+     "    print('day', i + 1, 'error', err)",
+     "    total = total + err",
+     "print('mean absolute error:', total / 4)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "On day 3 the actual top temperature was 30 °C and the model said 33 °C. What is the error?",
+      "hi": "तीसरे दिन असली तापमान 30 °C था और model ने 33 °C कहा। ग़लती कितनी है?"
+     },
+     "options": [
+      {
+       "id": "3",
+       "en": "3 °C",
+       "hi": "3 °C की ग़लती"
+      },
+      {
+       "id": "m3",
+       "en": "−3 °C",
+       "hi": "−3 °C की ग़लती"
+      },
+      {
+       "id": "33",
+       "en": "33 °C",
+       "hi": "33 °C की ग़लती"
+      }
+     ],
+     "answer": "3"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to find every error and the mean.",
+      "hi": "हर ग़लती और औसत निकालने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each error is |actual − predicted|, so a guess too high and a guess too low both count as positive mistakes: 2, 1, 3 and 0. Their total is 6 and the mean absolute error is 6 ÷ 4 = 1.5 °C. A smaller mean error means a better regression model.",
+      "hi": "हर ग़लती |असली − अनुमान| है, इसलिए ज़्यादा और कम दोनों अनुमान positive ग़लती गिने जाते हैं: 2, 1, 3 और 0। इनका कुल 6 है और mean absolute error 6 ÷ 4 = 1.5 °C। औसत ग़लती जितनी छोटी, regression model उतना अच्छा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is abs( ) used?",
+        "hi": "abs( ) क्यों लगाया गया?"
+       },
+       "options": [
+        {
+         "en": "So that over- and under-guesses do not cancel out",
+         "hi": "ताकि ज़्यादा और कम वाले अनुमान एक-दूसरे को काटें नहीं"
+        },
+        {
+         "en": "To make the program faster",
+         "hi": "प्रोग्राम तेज़ करने के लिए"
+        },
+        {
+         "en": "To round the numbers",
+         "hi": "संख्याएँ गोल करने के लिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Without abs, +2 and −2 would add to 0 and hide two mistakes.",
+        "hi": "abs के बिना +2 और −2 जुड़कर 0 हो जाते और दो ग़लतियाँ छिप जातीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Speed is not the reason.",
+         "hi": "रफ़्तार वजह नहीं।"
+        },
+        {
+         "en": "abs removes the sign; it does not round.",
+         "hi": "abs चिह्न हटाता है; गोल नहीं करता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "If the day-4 prediction were 31 instead of 28, what would the mean absolute error become?",
+      "hi": "अगर चौथे दिन का अनुमान 28 की जगह 31 होता, तो mean absolute error कितना होता?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch03-matrix",
+   "topic": "3",
+   "template": "table",
+   "title": {
+    "en": "Count the four outcomes of a cat detector",
+    "hi": "Cat detector के चार नतीजे गिनो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "group",
+    "task": {
+     "en": "Each row is one test photo (sample data). Group by outcome and add up n to fill the confusion matrix.",
+     "hi": "हर row एक test फ़ोटो है (नमूना डेटा)। outcome से समूह बनाओ और n जोड़ो ताकि confusion matrix भरे।"
+    },
+    "tables": {
+     "results": {
+      "columns": [
+       "outcome",
+       "actual",
+       "predicted",
+       "n"
+      ],
+      "rows": [
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "FP",
+        "not cat",
+        "cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "FN",
+        "cat",
+        "not cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "FN",
+        "cat",
+        "not cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "FP",
+        "not cat",
+        "cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "FN",
+        "cat",
+        "not cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ],
+       [
+        "TN",
+        "not cat",
+        "not cat",
+        1
+       ],
+       [
+        "TP",
+        "cat",
+        "cat",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A photo is really a cat, but the model says 'not cat'. Which outcome is that?",
+      "hi": "फ़ोटो सच में बिल्ली की है, पर model कहता है 'बिल्ली नहीं'। यह कौन-सा नतीजा है?"
+     },
+     "options": [
+      {
+       "id": "fn",
+       "en": "False negative (FN)",
+       "hi": "False negative (FN): चूक"
+      },
+      {
+       "id": "fp",
+       "en": "False positive (FP)",
+       "hi": "False positive (FP): झूठा अलार्म"
+      },
+      {
+       "id": "tp",
+       "en": "True positive (TP)",
+       "hi": "True positive (TP): सही पकड़"
+      }
+     ],
+     "answer": "fn"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Press Run to group the 20 photos by outcome and total them.",
+      "hi": "20 फ़ोटो को outcome से समूह में बाँटकर जोड़ने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the largest group.",
+      "hi": "सबसे बड़े समूह वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The 20 test photos give TP = 8 (cat, said cat), TN = 7 (not cat, said not cat), FP = 2 (not cat, said cat) and FN = 3 (cat, said not cat). These four numbers are the confusion matrix. Every evaluation metric in this chapter is built from them.",
+      "hi": "20 test फ़ोटो से मिलता है TP = 8 (बिल्ली, कहा बिल्ली), TN = 7 (बिल्ली नहीं, कहा बिल्ली नहीं), FP = 2 (बिल्ली नहीं, कहा बिल्ली) और FN = 3 (बिल्ली, कहा बिल्ली नहीं)। यही चार संख्याएँ confusion matrix हैं। इस chapter का हर evaluation metric इन्हीं से बनता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many photos did the model get right?",
+        "hi": "Model ने कितनी फ़ोटो सही बताईं?"
+       },
+       "options": [
+        {
+         "en": "15 (TP + TN)",
+         "hi": "15 फ़ोटो (TP + TN)"
+        },
+        {
+         "en": "8 (only TP)",
+         "hi": "8 (सिर्फ़ TP)"
+        },
+        {
+         "en": "20 (all)",
+         "hi": "20 (सारी)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right answers are TP + TN = 8 + 7 = 15.",
+        "hi": "सही जवाब TP + TN = 8 + 7 = 15 हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "True negatives are right answers too.",
+         "hi": "True negatives भी सही जवाब हैं।"
+        },
+        {
+         "en": "5 photos were wrong (FP + FN).",
+         "hi": "5 फ़ोटो ग़लत थीं (FP + FN)।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Switch to grouping by 'actual'. How many photos really were cats, and why is that TP + FN?",
+      "hi": "'actual' से समूह बनाकर देखो। कितनी फ़ोटो सच में बिल्ली की थीं, और यह TP + FN क्यों है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch03-metrics",
+   "topic": "4",
+   "template": "code",
+   "title": {
+    "en": "Compute accuracy, precision and recall",
+    "hi": "Accuracy, precision और recall निकालो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "actual    = [1, 1, 1, 0, 0, 1, 0, 1, 1, 0]",
+     "predicted = [1, 0, 1, 0, 1, 1, 0, 1, 0, 0]",
+     "tp = 0",
+     "tn = 0",
+     "fp = 0",
+     "fn = 0",
+     "for i in range(10):",
+     "    if actual[i] == 1 and predicted[i] == 1:",
+     "        tp = tp + 1",
+     "    elif actual[i] == 0 and predicted[i] == 0:",
+     "        tn = tn + 1",
+     "    elif predicted[i] == 1:",
+     "        fp = fp + 1",
+     "    else:",
+     "        fn = fn + 1",
+     "print('TP', tp, 'TN', tn, 'FP', fp, 'FN', fn)",
+     "print('accuracy', (tp + tn) / 10)",
+     "print('precision', tp / (tp + fp))",
+     "print('recall', tp / (tp + fn))"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "1 means 'has the disease'. The model is right 7 times out of 10. Will its recall also be 0.7?",
+      "hi": "1 का मतलब 'बीमारी है'। Model 10 में से 7 बार सही है। क्या उसका recall भी 0.7 होगा?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, recall is different",
+       "hi": "नहीं, recall अलग है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, always the same",
+       "hi": "हाँ, हमेशा बराबर"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to count the matrix and print the three metrics.",
+      "hi": "Matrix गिनने और तीनों metrics छापने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The loop finds TP = 4, TN = 3, FP = 1 and FN = 2. Accuracy = (4 + 3) ÷ 10 = 0.7. Precision = 4 ÷ (4 + 1) = 0.8: when it says 'disease', it is right 80% of the time. Recall = 4 ÷ (4 + 2) ≈ 0.67: it finds only two-thirds of the real cases. Same model, three different stories.",
+      "hi": "लूप से TP = 4, TN = 3, FP = 1 और FN = 2 मिलते हैं। Accuracy = (4 + 3) ÷ 10 = 0.7। Precision = 4 ÷ (4 + 1) = 0.8: जब वह 'बीमारी' कहता है, 80% बार सही होता है। Recall = 4 ÷ (4 + 2) ≈ 0.67: वह असली मामलों में से सिर्फ़ दो-तिहाई पकड़ता है। एक ही model, तीन अलग कहानियाँ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which number tells you how many real disease cases the model missed?",
+        "hi": "कौन-सी संख्या बताती है कि model ने असली बीमारी के कितने मामले छोड़े?"
+       },
+       "options": [
+        {
+         "en": "FN = 2",
+         "hi": "FN = 2, यानी चूक"
+        },
+        {
+         "en": "FP = 1",
+         "hi": "FP = 1, यानी झूठा अलार्म"
+        },
+        {
+         "en": "TN = 3",
+         "hi": "TN = 3, यानी सही ना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A false negative is a real case predicted as 'no disease'.",
+        "hi": "False negative वह असली मामला है जिसे 'बीमारी नहीं' बताया गया।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "FP is a healthy person flagged by mistake.",
+         "hi": "FP वह स्वस्थ इंसान है जिसे ग़लती से पकड़ा गया।"
+        },
+        {
+         "en": "TN are healthy people correctly cleared.",
+         "hi": "TN वे स्वस्थ लोग हैं जिन्हें सही से छोड़ा गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the second value of predicted from 0 to 1 in your head. Which count changes, and does recall go up?",
+      "hi": "मन में predicted का दूसरा मान 0 से 1 करो। कौन-सी गिनती बदलेगी, और क्या recall बढ़ेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch03-which",
+   "topic": "5",
+   "template": "sort",
+   "title": {
+    "en": "Which metric matters most here?",
+    "hi": "यहाँ कौन-सा metric सबसे ज़रूरी है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "recall",
+      "label": {
+       "en": "Recall first: a miss costs most",
+       "hi": "Recall पहले: चूक सबसे महँगी"
+      }
+     },
+     {
+      "id": "precision",
+      "label": {
+       "en": "Precision first: false alarms cost most",
+       "hi": "Precision पहले: झूठा अलार्म महँगा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "cancer",
+      "text": {
+       "en": "Screening test for a serious disease",
+       "hi": "गंभीर बीमारी की शुरुआती जाँच"
+      },
+      "bin": "recall",
+      "why": {
+       "en": "Missing a sick person is far worse than a second test for a healthy one.",
+       "hi": "बीमार को छोड़ना, स्वस्थ की दोबारा जाँच से कहीं बुरा है।"
+      }
+     },
+     {
+      "id": "fire",
+      "text": {
+       "en": "Forest fire warning system",
+       "hi": "जंगल की आग की चेतावनी"
+      },
+      "bin": "recall",
+      "why": {
+       "en": "A missed fire can destroy a forest and homes.",
+       "hi": "छूटी आग जंगल और घर तबाह कर सकती है।"
+      }
+     },
+     {
+      "id": "metal",
+      "text": {
+       "en": "Airport check for weapons",
+       "hi": "एयरपोर्ट पर हथियारों की जाँच"
+      },
+      "bin": "recall",
+      "why": {
+       "en": "Letting one weapon through is the costly mistake.",
+       "hi": "एक हथियार भी निकल जाना महँगी ग़लती है।"
+      }
+     },
+     {
+      "id": "spam",
+      "text": {
+       "en": "Spam filter that deletes mail for ever",
+       "hi": "Spam filter जो mail हमेशा के लिए मिटाता है"
+      },
+      "bin": "precision",
+      "why": {
+       "en": "Deleting a real exam or job mail is the costly mistake.",
+       "hi": "असली exam या नौकरी वाला mail मिट जाना महँगी ग़लती है।"
+      }
+     },
+     {
+      "id": "face",
+      "text": {
+       "en": "Face match used to accuse a person",
+       "hi": "किसी पर इल्ज़ाम लगाने वाला face match"
+      },
+      "bin": "precision",
+      "why": {
+       "en": "Accusing an innocent person is the worst outcome.",
+       "hi": "बेगुनाह पर इल्ज़ाम सबसे बुरा नतीजा है।"
+      }
+     },
+     {
+      "id": "video",
+      "text": {
+       "en": "Choosing which few videos to show a child",
+       "hi": "बच्चे को दिखाने के लिए कुछ वीडियो चुनना"
+      },
+      "bin": "precision",
+      "why": {
+       "en": "Every video shown must truly be suitable; missing some good ones matters less.",
+       "hi": "दिखाया गया हर वीडियो सच में ठीक हो; कुछ अच्छे छूट जाएँ तो कम फ़र्क़ पड़ता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A disease screening test: which mistake is worse?",
+      "hi": "बीमारी की शुरुआती जाँच: कौन-सी ग़लती ज़्यादा बुरी है?"
+     },
+     "options": [
+      {
+       "id": "miss",
+       "en": "Missing a sick person (FN)",
+       "hi": "बीमार को छोड़ देना (FN)"
+      },
+      {
+       "id": "alarm",
+       "en": "Flagging a healthy person (FP)",
+       "hi": "स्वस्थ को पकड़ लेना (FP)"
+      }
+     ],
+     "answer": "miss"
+    },
+    {
+     "kind": "do",
+     "target": "card:cancer",
+     "expect": "correct:cancer",
+     "say": {
+      "en": "Place the screening-test card.",
+      "hi": "शुरुआती जाँच वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:spam",
+     "expect": "correct:spam",
+     "say": {
+      "en": "Now place the spam-filter card.",
+      "hi": "अब spam filter वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Recall = TP ÷ (TP + FN) falls when real cases are missed, so it matters most when a miss is dangerous (disease, fire, weapons). Precision = TP ÷ (TP + FP) falls with false alarms, so it matters most when a false alarm hurts someone (a deleted mail, a wrong accusation). When both matter, use the F1 score.",
+      "hi": "Recall = TP ÷ (TP + FN) असली मामले छूटने पर गिरता है, इसलिए वह तब सबसे ज़रूरी है जब चूक ख़तरनाक हो (बीमारी, आग, हथियार)। Precision = TP ÷ (TP + FP) झूठे अलार्म से गिरता है, इसलिए वह तब सबसे ज़रूरी है जब झूठा अलार्म किसी को नुक़सान दे (मिटा mail, ग़लत इल्ज़ाम)। जब दोनों ज़रूरी हों, F1 score लो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "An app warns of earthquakes. Which metric should be highest?",
+        "hi": "एक app भूकंप की चेतावनी देता है। कौन-सा metric सबसे ऊँचा होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Recall",
+         "hi": "Recall (पकड़ने की दर)"
+        },
+        {
+         "en": "Precision",
+         "hi": "Precision (सटीकता)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Missing a real earthquake (FN) is the dangerous error.",
+        "hi": "असली भूकंप छूटना (FN) ख़तरनाक ग़लती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A few false alarms are a smaller cost than a missed quake.",
+         "hi": "कुछ झूठे अलार्म, छूटे भूकंप से छोटी क़ीमत हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of a case where both mistakes are equally bad. Which single number would you report?",
+      "hi": "ऐसा मामला सोचो जहाँ दोनों ग़लतियाँ बराबर बुरी हों। कौन-सी एक संख्या बताओगे?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

@@ -1,0 +1,6099 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.aiemp.ch03",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "book": "aiemp",
+ "number": 3,
+ "title": {
+  "en": "ICT Skills-II",
+  "hi": "ICT Skills-II (आईसीटी कौशल-II)"
+ },
+ "big_idea": {
+  "en": "The operating system runs every computer and phone; using its interface, organising files, handling them correctly, caring for the machine and protecting data are skills for every job.",
+  "hi": "Operating system हर कंप्यूटर और phone चलाता है; उसका interface इस्तेमाल करना, files व्यवस्थित रखना, उन्हें सही सँभालना, मशीन की देखभाल और data बचाना हर नौकरी के कौशल हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain what an operating system does.",
+   "hi": "समझाओ operating system क्या करता है।"
+  },
+  {
+   "en": "Compare CUI and GUI and name types of OS.",
+   "hi": "CUI और GUI की तुलना करो और OS के प्रकार बताओ।"
+  },
+  {
+   "en": "Organise files with clear names, folders and extensions.",
+   "hi": "साफ़ नामों, folders और extensions से files व्यवस्थित करो।"
+  },
+  {
+   "en": "Perform basic file operations.",
+   "hi": "Files के बुनियादी काम करो।"
+  },
+  {
+   "en": "Care for a computer and protect it from threats.",
+   "hi": "कंप्यूटर की देखभाल करो और उसे ख़तरों से बचाओ।"
+  }
+ ],
+ "minutes": 75,
+ "hook": {
+  "scene": {
+   "en": "Whatever your job, from a shop to a hospital, you will use a computer or phone every day.",
+   "hi": "तुम्हारी नौकरी जो भी हो, दुकान से अस्पताल तक, तुम रोज़ कंप्यूटर या phone इस्तेमाल करोगे।"
+  },
+  "question": {
+   "en": "What do you need to know to use one well and safely?",
+   "hi": "उसे अच्छे से और सुरक्षित चलाने के लिए क्या जानना ज़रूरी है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "The operating system",
+    "hi": "ऑपरेटिंग सिस्टम"
+   },
+   "short": {
+    "en": "The software that runs the machine",
+    "hi": "मशीन चलाने वाला software"
+   },
+   "minutes": 12,
+   "ncert": [
+    "1"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain what an operating system is.",
+     "hi": "समझाओ operating system क्या है।"
+    },
+    {
+     "en": "List the main functions of an operating system.",
+     "hi": "Operating system के मुख्य काम बताओ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Operating system",
+     "hi": "ऑपरेटिंग सिस्टम",
+     "gloss": {
+      "en": "main software that manages a computer",
+      "hi": "कंप्यूटर सँभालने वाला मुख्य software"
+     }
+    },
+    {
+     "en": "Application",
+     "hi": "एप्लिकेशन (application)",
+     "gloss": {
+      "en": "a program for a task, such as a browser",
+      "hi": "किसी काम का program, जैसे browser"
+     }
+    },
+    {
+     "en": "Memory",
+     "hi": "मेमोरी (memory)",
+     "gloss": {
+      "en": "RAM, where open programs are kept",
+      "hi": "RAM, जहाँ खुले programs रहते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t01-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In Class 9 you learnt that software means…",
+       "hi": "Class 9 में सीखा कि software का मतलब है…"
+      },
+      "options": [
+       {
+        "en": "programs that tell the hardware what to do",
+        "hi": "programs जो hardware को बताते हैं क्या करना है"
+       },
+       {
+        "en": "the parts you can touch",
+        "hi": "छूने वाले हिस्से"
+       },
+       {
+        "en": "only games",
+        "hi": "सिर्फ़ games"
+       },
+       {
+        "en": "the power cable",
+        "hi": "power केबल"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is hardware.",
+        "hi": "वह hardware है।"
+       },
+       {
+        "en": "Games are one kind.",
+        "hi": "Games एक तरह के हैं।"
+       },
+       {
+        "en": "That is hardware.",
+        "hi": "वह hardware है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 9: ICT Skills-I",
+      "hi": "क्लास 9: ICT स्किल्स-I"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Meher opens a browser, a music player and a document at the same time, prints a page and saves a file. Everything works together without her telling the computer how.",
+      "hi": "मेहर एक साथ browser, music player और एक document खोलती है, एक पन्ना print करती है और एक file save करती है। सब कुछ साथ में चलता है, बिना उसके कंप्यूटर को बताए कि कैसे।"
+     },
+     "question": {
+      "en": "Who is quietly managing all of this?",
+      "hi": "यह सब चुपचाप कौन सँभाल रहा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The manager inside the computer",
+      "hi": "कंप्यूटर के अंदर का manager"
+     },
+     "plain": {
+      "en": "An operating system (OS) is the main system software that manages a computer's hardware and software and lets people use it. It starts when the device is switched on (booting), and all other programs, called applications, run on top of it.",
+      "hi": "Operating system (OS) वह मुख्य system software है जो कंप्यूटर के hardware और software को सँभालता है और लोगों को उसे चलाने देता है। यह device चालू होते ही शुरू होता है (booting), और बाकी सारे programs, जिन्हें applications कहते हैं, इसी के ऊपर चलते हैं।"
+     },
+     "body": [
+      {
+       "en": "Process management: decides which program uses the processor and for how long, so many programs can run together.",
+       "hi": "Process management: तय करता है कौन-सा program processor कितनी देर इस्तेमाल करे, ताकि कई programs साथ चल सकें।"
+      },
+      {
+       "en": "Memory management: gives each open program space in RAM and frees it when the program closes.",
+       "hi": "Memory management: हर खुले program को RAM में जगह देता है और program बंद होने पर उसे ख़ाली करता है।"
+      },
+      {
+       "en": "File management: creates, names, stores and finds files and folders. Device management: controls the keyboard, mouse, printer, speakers and other devices through drivers.",
+       "hi": "File management: files और folders बनाता, नाम देता, रखता और ढूँढता है। Device management: drivers के ज़रिए keyboard, mouse, printer, speakers और दूसरे devices चलाता है।"
+      },
+      {
+       "en": "Security: user accounts, passwords and permissions protect data. User interface: the screen, icons or commands through which you give instructions.",
+       "hi": "Security: user accounts, passwords और permissions data बचाते हैं। User interface: screen, icons या commands जिनसे तुम निर्देश देते हो।"
+      },
+      {
+       "en": "Common operating systems: Windows, macOS and Linux (such as Ubuntu) on computers; Android and iOS on phones.",
+       "hi": "आम operating systems: कंप्यूटर पर Windows, macOS और Linux (जैसे Ubuntu); phones पर Android और iOS।"
+      }
+     ],
+     "board": {
+      "en": "An operating system manages processes, memory, files, devices and security, and provides a user interface; applications run on it.",
+      "hi": "Operating system processes, memory, files, devices और security सँभालता है, और user interface देता है; applications इस पर चलते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Functions of an operating system",
+      "hi": "Operating system के काम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 318\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"318\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"30\" y=\"12\" width=\"300\" height=\"34\" rx=\"18\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"pu\"/><text data-t=\"k1\" x=\"180\" y=\"33\" class=\"b15\" text-anchor=\"middle\"/><path d=\"M180 48 L93 62\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"fl\"/><rect x=\"10\" y=\"62\" width=\"166\" height=\"63\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"17\" y=\"80\" class=\"b\"/><text data-t=\"k3\" x=\"17\" y=\"97\" class=\"r\"/><rect x=\"8\" y=\"60\" width=\"170\" height=\"67\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:0.00s\"/><path d=\"M180 48 L267 62\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"fl\"/><rect x=\"184\" y=\"62\" width=\"166\" height=\"63\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k4\" x=\"191\" y=\"80\" class=\"b\"/><text data-t=\"k5\" x=\"191\" y=\"97\" class=\"r\"/><text data-t=\"k6\" x=\"191\" y=\"114\" class=\"r\"/><rect x=\"182\" y=\"60\" width=\"170\" height=\"67\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:1.60s\"/><rect x=\"10\" y=\"133\" width=\"166\" height=\"63\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"k7\" x=\"17\" y=\"151\" class=\"b\"/><text data-t=\"k8\" x=\"17\" y=\"168\" class=\"r\"/><rect x=\"8\" y=\"131\" width=\"170\" height=\"67\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:3.20s\"/><rect x=\"184\" y=\"133\" width=\"166\" height=\"63\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"k9\" x=\"191\" y=\"151\" class=\"b\"/><text data-t=\"k10\" x=\"191\" y=\"168\" class=\"r\"/><text data-t=\"k11\" x=\"191\" y=\"185\" class=\"r\"/><rect x=\"182\" y=\"131\" width=\"170\" height=\"67\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:4.80s\"/><rect x=\"10\" y=\"204\" width=\"166\" height=\"46\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"k12\" x=\"17\" y=\"222\" class=\"b\"/><text data-t=\"k13\" x=\"17\" y=\"239\" class=\"r\"/><rect x=\"8\" y=\"202\" width=\"170\" height=\"50\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:6.40s\"/><rect x=\"184\" y=\"204\" width=\"166\" height=\"46\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k14\" x=\"191\" y=\"222\" class=\"b\"/><text data-t=\"k15\" x=\"191\" y=\"239\" class=\"r\"/><rect x=\"182\" y=\"202\" width=\"170\" height=\"50\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:8.00s\"/><rect x=\"10\" y=\"258\" width=\"340\" height=\"46\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k16\" x=\"180\" y=\"277\" class=\"r\" text-anchor=\"middle\"/><text data-t=\"k17\" x=\"180\" y=\"294\" class=\"r\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम"
+      },
+      "k2": {
+       "en": "Process",
+       "hi": "Process (प्रोसेस)"
+      },
+      "k3": {
+       "en": "shares the processor",
+       "hi": "processor बाँटता है"
+      },
+      "k4": {
+       "en": "Memory",
+       "hi": "Memory (मेमोरी)"
+      },
+      "k5": {
+       "en": "gives each",
+       "hi": "हर program"
+      },
+      "k6": {
+       "en": "program RAM",
+       "hi": "को RAM"
+      },
+      "k7": {
+       "en": "Files",
+       "hi": "Files (फ़ाइलें)"
+      },
+      "k8": {
+       "en": "stores and finds files",
+       "hi": "files रखता और ढूँढता"
+      },
+      "k9": {
+       "en": "Devices",
+       "hi": "Devices (डिवाइस)"
+      },
+      "k10": {
+       "en": "printer,",
+       "hi": "प्रिंटर,"
+      },
+      "k11": {
+       "en": "keyboard, mouse",
+       "hi": "कीबोर्ड, माउस"
+      },
+      "k12": {
+       "en": "Security",
+       "hi": "Security (सुरक्षा)"
+      },
+      "k13": {
+       "en": "passwords, accounts",
+       "hi": "पासवर्ड, accounts"
+      },
+      "k14": {
+       "en": "User interface",
+       "hi": "User इंटरफ़ेस"
+      },
+      "k15": {
+       "en": "icons or commands",
+       "hi": "icons या commands"
+      },
+      "k16": {
+       "en": "Every application runs on the",
+       "hi": "हर application, OS पर चलता"
+      },
+      "k17": {
+       "en": "OS and asks it for memory",
+       "hi": "है और उससे memory माँगता है"
+      }
+     },
+     "caption": {
+      "en": "Applications such as browsers and players run on top of the OS.",
+      "hi": "Browsers और players जैसे applications, OS के ऊपर चलते हैं।"
+     },
+     "alt": {
+      "en": "A centre card for the operating system with six functions around it.",
+      "hi": "Operating system का बीच का कार्ड और उसके चारों ओर छह काम।"
+     },
+     "notice": [
+      {
+       "en": "Each application asks the OS for memory and devices.",
+       "hi": "हर application, OS से memory और devices माँगता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Match each thing Meher did to an OS function.",
+      "hi": "मेहर के हर काम को OS के किसी काम से मिलाओ।"
+     },
+     "steps": [
+      {
+       "en": "Three programs open together: process and memory management share the processor and RAM.",
+       "hi": "तीन programs एक साथ खुले: process और memory management processor और RAM बाँटते हैं।"
+      },
+      {
+       "en": "Printing a page: device management sends the page to the printer.",
+       "hi": "पन्ना print करना: device management पन्ना printer को भेजता है।"
+      },
+      {
+       "en": "Saving a file: file management stores it in a folder with a name.",
+       "hi": "File save करना: file management उसे नाम के साथ folder में रखता है।"
+      }
+     ],
+     "answer": {
+      "en": "The operating system handled all of it.",
+      "hi": "यह सब operating system ने सँभाला।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: Meher's computer asks for a password when it starts. Which function is that?",
+       "hi": "अब तुम: मेहर का कंप्यूटर चालू होने पर password माँगता है। यह कौन-सा काम है?"
+      },
+      "shown": [
+       {
+        "en": "It protects her data from others.",
+        "hi": "यह उसके data को दूसरों से बचाता है।"
+       }
+      ],
+      "item": {
+       "id": "t01-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The function is…",
+        "hi": "काम है…"
+       },
+       "options": [
+        {
+         "en": "device management",
+         "hi": "Device मैनेजमेंट"
+        },
+        {
+         "en": "security",
+         "hi": "सिक्योरिटी"
+        },
+        {
+         "en": "memory management",
+         "hi": "Memory मैनेजमेंट"
+        },
+        {
+         "en": "printing",
+         "hi": "प्रिंटिंग"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "No device is involved.",
+         "hi": "कोई device शामिल नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "That shares RAM.",
+         "hi": "वह RAM बाँटता है।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-osjobs",
+     "before": {
+      "en": "Match six functions of an operating system with what each one does.",
+      "hi": "Operating system के छह कामों को उनके काम से मिलाओ।"
+     },
+     "after": {
+      "en": "Processes, memory, files, devices, security and the user interface: the OS looks after all six.",
+      "hi": "Processes, memory, files, devices, security और user interface: OS छहों का ध्यान रखता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t01-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is an operating system?",
+       "hi": "इनमें से operating system कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "A web browser",
+        "hi": "वेब browser"
+       },
+       {
+        "en": "A printer",
+        "hi": "प्रिंटर"
+       },
+       {
+        "en": "Android",
+        "hi": "एंड्रॉइड"
+       },
+       {
+        "en": "A photo",
+        "hi": "एक photo"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is an application.",
+        "hi": "वह application है।"
+       },
+       {
+        "en": "That is hardware.",
+        "hi": "वह hardware है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is a file.",
+        "hi": "वह file है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "An OS runs the whole device.",
+      "hi": "OS पूरा device चलाता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The operating system and an application are the same thing.",
+      "hi": "Operating system और application एक ही चीज़ हैं।"
+     },
+     "right": {
+      "en": "The operating system runs the whole device and manages its resources; applications are programs for particular tasks that run on top of it.",
+      "hi": "Operating system पूरा device चलाता है और उसके संसाधन सँभालता है; applications ख़ास कामों के programs हैं जो उसके ऊपर चलते हैं।"
+     },
+     "why": {
+      "en": "A browser cannot run without an OS, but an OS can run without a browser.",
+      "hi": "Browser बिना OS के नहीं चल सकता, पर OS बिना browser के चल सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The OS is the main software that manages a device.",
+       "hi": "OS किसी device को सँभालने वाला मुख्य software है।"
+      },
+      {
+       "en": "Functions: process, memory, file and device management, security, user interface.",
+       "hi": "काम: process, memory, file और device management, security, user interface।"
+      },
+      {
+       "en": "Applications run on top of the OS.",
+       "hi": "Applications, OS के ऊपर चलते हैं।"
+      },
+      {
+       "en": "Examples: Windows, macOS, Linux, Android, iOS.",
+       "hi": "उदाहरण: Windows, macOS, Linux, Android, iOS।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'List any four functions of an operating system' (2 marks). Name the function and add three or four words on what it does.",
+      "hi": "'Operating system के कोई चार काम बताओ' (2 मार्क्स) आ सकता है। काम का नाम और वह क्या करता है, तीन-चार शब्दों में लिखो।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The operating system: it shared the processor and memory among her three programs, sent the page to the printer and stored her file, all without her having to give those instructions.",
+      "hi": "Operating system: इसने उसके तीन programs में processor और memory बाँटी, पन्ना printer को भेजा और उसकी file रखी, बिना उसे ये निर्देश दिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An operating system is…",
+       "hi": "Operating system है…"
+      },
+      "options": [
+       {
+        "en": "a kind of printer",
+        "hi": "एक तरह का printer"
+       },
+       {
+        "en": "a video game",
+        "hi": "एक video game"
+       },
+       {
+        "en": "a cable",
+        "hi": "एक cable"
+       },
+       {
+        "en": "system software that manages the computer",
+        "hi": "कंप्यूटर सँभालने वाला system software"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is a mobile operating system?",
+       "hi": "Mobile operating system कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "iOS",
+        "hi": "आईओएस (iOS)"
+       },
+       {
+        "en": "A spreadsheet",
+        "hi": "स्प्रेडशीट"
+       },
+       {
+        "en": "A keyboard",
+        "hi": "कीबोर्ड"
+       },
+       {
+        "en": "A photo editor",
+        "hi": "फ़ोटो editor"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "An application.",
+        "hi": "Application है।"
+       },
+       {
+        "en": "Hardware.",
+        "hi": "Hardware है।"
+       },
+       {
+        "en": "An application.",
+        "hi": "Application है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which function shares the processor among programs?",
+       "hi": "कौन-सा काम programs में processor बाँटता है?"
+      },
+      "options": [
+       {
+        "en": "File management",
+        "hi": "फ़ाइल मैनेजमेंट"
+       },
+       {
+        "en": "Process management",
+        "hi": "Process मैनेजमेंट"
+       },
+       {
+        "en": "Security",
+        "hi": "सिक्योरिटी"
+       },
+       {
+        "en": "Device management",
+        "hi": "Device मैनेजमेंट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That handles files.",
+        "hi": "वह files सँभालता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That protects data.",
+        "hi": "वह data बचाता है।"
+       },
+       {
+        "en": "That handles devices.",
+        "hi": "वह devices सँभालता है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Device management works through small programs called…",
+       "hi": "Device management छोटे programs से काम करता है जिन्हें कहते हैं…"
+      },
+      "options": [
+       {
+        "en": "folders",
+        "hi": "फ़ोल्डर"
+       },
+       {
+        "en": "icons",
+        "hi": "आइकन्स"
+       },
+       {
+        "en": "drivers",
+        "hi": "ड्राइवर्स"
+       },
+       {
+        "en": "viruses",
+        "hi": "वायरस"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Folders hold files.",
+        "hi": "Folders में files होती हैं।"
+       },
+       {
+        "en": "Icons are pictures.",
+        "hi": "Icons चित्र हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "When you close a program, its RAM is freed. Which function does this?",
+       "hi": "Program बंद करने पर उसकी RAM ख़ाली होती है। यह कौन-सा काम है?"
+      },
+      "options": [
+       {
+        "en": "Device management",
+        "hi": "Device मैनेजमेंट"
+       },
+       {
+        "en": "User interface",
+        "hi": "यूज़र इंटरफ़ेस"
+       },
+       {
+        "en": "Booting",
+        "hi": "बूटिंग"
+       },
+       {
+        "en": "Memory management",
+        "hi": "Memory मैनेजमेंट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "That is starting up.",
+        "hi": "वह चालू होना है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q009",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Starting the computer and loading the OS is called…",
+       "hi": "कंप्यूटर चालू करके OS लोड होना कहलाता है…"
+      },
+      "options": [
+       {
+        "en": "booting",
+        "hi": "बूटिंग"
+       },
+       {
+        "en": "printing",
+        "hi": "प्रिंटिंग"
+       },
+       {
+        "en": "pasting",
+        "hi": "पेस्टिंग"
+       },
+       {
+        "en": "scanning",
+        "hi": "स्कैनिंग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why can a phone run a game and a music app at the same time?",
+       "hi": "Phone एक साथ game और music app क्यों चला सकता है?"
+      },
+      "options": [
+       {
+        "en": "The apps talk to each other",
+        "hi": "Apps आपस में बात करते हैं"
+       },
+       {
+        "en": "The OS shares the processor and memory between them",
+        "hi": "OS दोनों में processor और memory बाँटता है"
+       },
+       {
+        "en": "The screen is large",
+        "hi": "Screen बड़ी है"
+       },
+       {
+        "en": "The battery is full",
+        "hi": "Battery भरी है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The OS manages them.",
+        "hi": "OS उन्हें सँभालता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not the reason.",
+        "hi": "यह कारण नहीं।"
+       },
+       {
+        "en": "Not the reason.",
+        "hi": "यह कारण नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q011",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is an application, not an operating system?",
+       "hi": "कौन-सा application है, operating system नहीं?"
+      },
+      "options": [
+       {
+        "en": "Windows",
+        "hi": "विंडोज़"
+       },
+       {
+        "en": "Linux",
+        "hi": "लिनक्स"
+       },
+       {
+        "en": "A web browser",
+        "hi": "वेब browser"
+       },
+       {
+        "en": "Android",
+        "hi": "एंड्रॉइड"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An OS.",
+        "hi": "OS है।"
+       },
+       {
+        "en": "An OS.",
+        "hi": "OS है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "An OS.",
+        "hi": "OS है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "User interfaces and types of operating system",
+    "hi": "User interfaces और operating system के प्रकार"
+   },
+   "short": {
+    "en": "Typing commands or tapping icons",
+    "hi": "Commands टाइप करना या icons tap करना"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2"
+   ],
+   "outcomes": [
+    {
+     "en": "Compare a character user interface with a graphical user interface.",
+     "hi": "Character user interface और graphical user interface की तुलना करो।"
+    },
+    {
+     "en": "Name types of operating system with examples.",
+     "hi": "Operating system के प्रकार उदाहरणों के साथ बताओ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "CUI",
+     "hi": "सीयूआई (CUI)",
+     "gloss": {
+      "en": "character user interface: typed commands",
+      "hi": "character user interface: लिखे commands"
+     }
+    },
+    {
+     "en": "GUI",
+     "hi": "जीयूआई (GUI)",
+     "gloss": {
+      "en": "graphical user interface: icons and windows",
+      "hi": "graphical user interface: icons और windows"
+     }
+    },
+    {
+     "en": "Multi-user",
+     "hi": "मल्टी-यूज़र",
+     "gloss": {
+      "en": "many users share one system",
+      "hi": "कई users एक system साझा करते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t02-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which OS function gives you icons or commands?",
+       "hi": "OS का कौन-सा काम तुम्हें icons या commands देता है?"
+      },
+      "options": [
+       {
+        "en": "User interface",
+        "hi": "यूज़र इंटरफ़ेस"
+       },
+       {
+        "en": "Memory management",
+        "hi": "Memory मैनेजमेंट"
+       },
+       {
+        "en": "Device management",
+        "hi": "Device मैनेजमेंट"
+       },
+       {
+        "en": "Booting",
+        "hi": "बूटिंग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That shares RAM.",
+        "hi": "वह RAM बाँटता है।"
+       },
+       {
+        "en": "That handles devices.",
+        "hi": "वह devices सँभालता है।"
+       },
+       {
+        "en": "That is starting.",
+        "hi": "वह चालू होना है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: the operating system",
+      "hi": "टॉपिक 1: ऑपरेटिंग सिस्टम"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Dev's grandfather used office computers in the 1990s by typing commands on a black screen. Dev uses a laptop by clicking icons and a phone by tapping.",
+      "hi": "देव के दादाजी 1990 के दशक में काली screen पर commands टाइप करके office कंप्यूटर चलाते थे। देव laptop icons पर click करके और phone tap करके चलाता है।"
+     },
+     "question": {
+      "en": "What changed, and which way is better?",
+      "hi": "क्या बदला, और कौन-सा तरीक़ा बेहतर है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two ways to talk to a computer",
+      "hi": "कंप्यूटर से बात करने के दो तरीक़े"
+     },
+     "plain": {
+      "en": "The user interface is how you give instructions to the operating system. There are two main kinds.",
+      "hi": "User interface वह तरीक़ा है जिससे तुम operating system को निर्देश देते हो। इसके दो मुख्य प्रकार हैं।"
+     },
+     "body": [
+      {
+       "en": "Character user interface (CUI): you type text commands at a prompt and press Enter. It uses little memory and is quick for experts, but beginners find it hard because commands must be remembered exactly. MS-DOS and the Linux terminal are examples.",
+       "hi": "Character user interface (CUI): prompt पर लिखे commands टाइप करके Enter दबाते हो। यह कम memory लेता है और जानकारों के लिए तेज़ है, पर नए लोगों को मुश्किल लगता है क्योंकि commands सटीक याद रखने पड़ते हैं। MS-DOS और Linux terminal इसके उदाहरण हैं।"
+      },
+      {
+       "en": "Graphical user interface (GUI): you use icons, menus and windows with a mouse or touch. It is easy to learn and use but needs more memory and processing power. Windows, macOS, Ubuntu and Android use a GUI.",
+       "hi": "Graphical user interface (GUI): mouse या touch से icons, menus और windows इस्तेमाल करते हो। यह सीखना और चलाना आसान है पर ज़्यादा memory और processing power लेता है। Windows, macOS, Ubuntu और Android GUI इस्तेमाल करते हैं।"
+      },
+      {
+       "en": "Types of operating system: single-user (one person at a time, such as most home PCs and phones), multi-user (many users share one system, such as a bank's server), and mobile operating systems for phones and tablets.",
+       "hi": "Operating system के प्रकार: single-user (एक समय में एक व्यक्ति, जैसे ज़्यादातर घर के PC और phones), multi-user (कई users एक system साझा करते हैं, जैसे बैंक का server), और phones और tablets के लिए mobile operating systems।"
+      },
+      {
+       "en": "Many operating systems are free and open source (such as Linux); others are proprietary and sold by companies (such as Windows).",
+       "hi": "कई operating systems मुफ़्त और open source हैं (जैसे Linux); दूसरे proprietary हैं और companies बेचती हैं (जैसे Windows)।"
+      }
+     ],
+     "board": {
+      "en": "A CUI takes typed commands; a GUI uses icons, menus and windows. Operating systems may be single-user, multi-user or mobile.",
+      "hi": "CUI लिखे commands लेता है; GUI icons, menus और windows इस्तेमाल करता है। Operating systems single-user, multi-user या mobile हो सकते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "CUI and GUI",
+      "hi": "CUI और GUI"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 244\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"244\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"10\" y=\"12\" width=\"340\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"180\" y=\"32\" class=\"b14\" text-anchor=\"middle\"/><rect x=\"10\" y=\"50\" width=\"166\" height=\"145\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"50\" width=\"166\" height=\"29\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"93\" y=\"69\" class=\"b\" text-anchor=\"middle\"/><circle cx=\"19\" cy=\"93\" r=\"3\" fill=\"#E8702A\"/><text data-t=\"k3\" x=\"26\" y=\"97\" class=\"r\"/><circle cx=\"19\" cy=\"120\" r=\"3\" fill=\"#E8702A\"/><text data-t=\"k4\" x=\"26\" y=\"124\" class=\"r\"/><circle cx=\"19\" cy=\"147\" r=\"3\" fill=\"#E8702A\"/><text data-t=\"k5\" x=\"26\" y=\"151\" class=\"r\"/><circle cx=\"19\" cy=\"174\" r=\"3\" fill=\"#E8702A\"/><text data-t=\"k6\" x=\"26\" y=\"178\" class=\"r\"/><rect x=\"8\" y=\"48\" width=\"170\" height=\"149\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:4.0s;animation-delay:0.00s\"/><rect x=\"184\" y=\"50\" width=\"166\" height=\"145\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"184\" y=\"50\" width=\"166\" height=\"29\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k7\" x=\"267\" y=\"69\" class=\"b\" text-anchor=\"middle\"/><circle cx=\"193\" cy=\"93\" r=\"3\" fill=\"#0F766E\"/><text data-t=\"k8\" x=\"200\" y=\"97\" class=\"r\"/><circle cx=\"193\" cy=\"120\" r=\"3\" fill=\"#0F766E\"/><text data-t=\"k9\" x=\"200\" y=\"124\" class=\"r\"/><circle cx=\"193\" cy=\"147\" r=\"3\" fill=\"#0F766E\"/><text data-t=\"k10\" x=\"200\" y=\"151\" class=\"r\"/><circle cx=\"193\" cy=\"174\" r=\"3\" fill=\"#0F766E\"/><text data-t=\"k11\" x=\"200\" y=\"178\" class=\"r\"/><rect x=\"182\" y=\"48\" width=\"170\" height=\"149\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:4.0s;animation-delay:2.00s\"/><rect x=\"10\" y=\"205\" width=\"340\" height=\"29\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k12\" x=\"180\" y=\"224\" class=\"r\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "User interface: CUI or GUI",
+       "hi": "User interface: CUI या GUI"
+      },
+      "k2": {
+       "en": "CUI",
+       "hi": "CUI (सीयूआई)"
+      },
+      "k3": {
+       "en": "type commands",
+       "hi": "commands टाइप करो"
+      },
+      "k4": {
+       "en": "little memory",
+       "hi": "कम memory"
+      },
+      "k5": {
+       "en": "hard for beginners",
+       "hi": "नए लोगों को मुश्किल"
+      },
+      "k6": {
+       "en": "MS-DOS, terminal",
+       "hi": "MS-DOS, टर्मिनल"
+      },
+      "k7": {
+       "en": "GUI",
+       "hi": "GUI (जीयूआई)"
+      },
+      "k8": {
+       "en": "icons, menus, windows",
+       "hi": "आइकन्स, menus, विंडोज़"
+      },
+      "k9": {
+       "en": "more memory",
+       "hi": "ज़्यादा memory"
+      },
+      "k10": {
+       "en": "easy to learn",
+       "hi": "सीखना आसान"
+      },
+      "k11": {
+       "en": "Windows, Android",
+       "hi": "विंडोज़, एंड्रॉइड"
+      },
+      "k12": {
+       "en": "Types: single-user, multi-user, mobile",
+       "hi": "प्रकार: single-user, multi-user, mobile"
+      }
+     },
+     "caption": {
+      "en": "Most devices today use a GUI; experts still use a CUI for speed.",
+      "hi": "आज ज़्यादातर devices GUI इस्तेमाल करते हैं; जानकार रफ़्तार के लिए अब भी CUI लेते हैं।"
+     },
+     "alt": {
+      "en": "Two columns comparing a character user interface and a graphical user interface.",
+      "hi": "दो columns: character user interface और graphical user interface की तुलना।"
+     },
+     "notice": [
+      {
+       "en": "Types of OS: single-user, multi-user, mobile.",
+       "hi": "OS के प्रकार: single-user, multi-user, mobile।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Decide which interface suits each person.",
+      "hi": "तय करो कौन-सा interface किसके लिए ठीक है।"
+     },
+     "steps": [
+      {
+       "en": "Dev's grandmother is new to computers: a GUI, because icons are easy to recognise.",
+       "hi": "देव की दादी कंप्यूटर में नई हैं: GUI, क्योंकि icons पहचानना आसान है।"
+      },
+      {
+       "en": "A server engineer controls 50 servers quickly: a CUI, because typed commands are fast and light.",
+       "hi": "एक server engineer 50 servers जल्दी चलाता है: CUI, क्योंकि लिखे commands तेज़ और हल्के हैं।"
+      },
+      {
+       "en": "A shopkeeper using a phone for payments: a mobile OS with a touch GUI.",
+       "hi": "Payments के लिए phone चलाने वाला दुकानदार: touch GUI वाला mobile OS।"
+      }
+     ],
+     "answer": {
+      "en": "Neither is always better: the user and the task decide.",
+      "hi": "कोई भी हमेशा बेहतर नहीं: user और काम तय करते हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a bank's main computer is used by hundreds of staff at once. Which type of OS is it?",
+       "hi": "अब तुम: बैंक का मुख्य कंप्यूटर एक साथ सैकड़ों कर्मचारी इस्तेमाल करते हैं। यह किस प्रकार का OS है?"
+      },
+      "shown": [
+       {
+        "en": "Count the users.",
+        "hi": "Users गिनो।"
+       }
+      ],
+      "item": {
+       "id": "t02-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The type is…",
+        "hi": "प्रकार है…"
+       },
+       "options": [
+        {
+         "en": "single-user",
+         "hi": "सिंगल-यूज़र"
+        },
+        {
+         "en": "multi-user",
+         "hi": "मल्टी-यूज़र"
+        },
+        {
+         "en": "mobile",
+         "hi": "मोबाइल"
+        },
+        {
+         "en": "none",
+         "hi": "कोई नहीं"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Many people share it.",
+         "hi": "कई लोग साझा करते हैं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "It is not a phone.",
+         "hi": "यह phone नहीं।"
+        },
+        {
+         "en": "It has a type.",
+         "hi": "इसका प्रकार है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-cuigui",
+     "before": {
+      "en": "Sort eight features into CUI and GUI.",
+      "hi": "आठ ख़ूबियों को CUI और GUI में छाँटो।"
+     },
+     "after": {
+      "en": "Typed commands and low memory belong to a CUI; icons, windows, touch and ease of learning belong to a GUI.",
+      "hi": "लिखे commands और कम memory CUI के; icons, windows, touch और सीखने की आसानी GUI की।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t02-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is a GUI easier for beginners?",
+       "hi": "GUI नए लोगों के लिए आसान क्यों है?"
+      },
+      "options": [
+       {
+        "en": "It needs no electricity",
+        "hi": "इसे बिजली नहीं चाहिए"
+       },
+       {
+        "en": "It has no menus",
+        "hi": "इसमें menus नहीं होते"
+       },
+       {
+        "en": "Pictures and menus show what is possible",
+        "hi": "चित्र और menus दिखाते हैं क्या हो सकता है"
+       },
+       {
+        "en": "It uses commands only",
+        "hi": "यह सिर्फ़ commands लेता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "It has menus.",
+        "hi": "इसमें menus होते हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is a CUI.",
+        "hi": "वह CUI है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "You recognise an icon instead of remembering a command.",
+      "hi": "Command याद रखने की जगह icon पहचानते हो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A CUI is useless and no one uses it now.",
+      "hi": "CUI बेकार है और अब कोई इसे इस्तेमाल नहीं करता।"
+     },
+     "right": {
+      "en": "CUIs are still widely used by engineers and on servers because typed commands are fast, light and can be repeated automatically.",
+      "hi": "CUI अब भी engineers और servers पर बहुत इस्तेमाल होता है क्योंकि लिखे commands तेज़, हल्के होते हैं और अपने-आप दोहराए जा सकते हैं।"
+     },
+     "why": {
+      "en": "The choice depends on the user and the task.",
+      "hi": "चुनाव user और काम पर निर्भर है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "CUI: typed commands, little memory, harder to learn.",
+       "hi": "CUI: लिखे commands, कम memory, सीखना मुश्किल।"
+      },
+      {
+       "en": "GUI: icons, menus, windows, touch; easy but needs more memory.",
+       "hi": "GUI: icons, menus, windows, touch; आसान पर ज़्यादा memory।"
+      },
+      {
+       "en": "Types of OS: single-user, multi-user, mobile.",
+       "hi": "OS के प्रकार: single-user, multi-user, mobile।"
+      },
+      {
+       "en": "Linux is open source; Windows is proprietary.",
+       "hi": "Linux open source है; Windows proprietary।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'Differentiate between CUI and GUI' (2 marks). Give two points of difference with one example of each.",
+      "hi": "'CUI और GUI में अंतर बताओ' (2 मार्क्स) आ सकता है। अंतर के दो बिंदु और हर एक का एक उदाहरण दो।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The interface changed from a CUI (typed commands) to a GUI (icons and touch). Neither is simply better: a GUI is easier for most people, while a CUI is faster and lighter for experts and servers.",
+      "hi": "Interface CUI (लिखे commands) से GUI (icons और touch) में बदला। कोई सीधे-सीधे बेहतर नहीं: ज़्यादातर लोगों के लिए GUI आसान है, जबकि जानकारों और servers के लिए CUI तेज़ और हल्का है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "GUI stands for…",
+       "hi": "GUI का पूरा रूप है…"
+      },
+      "options": [
+       {
+        "en": "General Use Internet",
+        "hi": "General Use इंटरनेट"
+       },
+       {
+        "en": "Graphic Utility Index",
+        "hi": "Graphic Utility इंडेक्स"
+       },
+       {
+        "en": "Global User Input",
+        "hi": "Global यूज़र इनपुट"
+       },
+       {
+        "en": "Graphical User Interface",
+        "hi": "ग्राफ़िकल यूज़र इंटरफ़ेस"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a CUI you…",
+       "hi": "CUI में तुम…"
+      },
+      "options": [
+       {
+        "en": "type commands",
+        "hi": "commands टाइप करते हो"
+       },
+       {
+        "en": "only tap icons",
+        "hi": "सिर्फ़ icons tap करते हो"
+       },
+       {
+        "en": "drag windows",
+        "hi": "windows खींचते हो"
+       },
+       {
+        "en": "swipe screens",
+        "hi": "screens swipe करते हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is a GUI.",
+        "hi": "वह GUI है।"
+       },
+       {
+        "en": "GUI.",
+        "hi": "GUI।"
+       },
+       {
+        "en": "GUI.",
+        "hi": "GUI।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which needs more memory and processing power?",
+       "hi": "किसे ज़्यादा memory और processing power चाहिए?"
+      },
+      "options": [
+       {
+        "en": "CUI",
+        "hi": "सीयूआई (CUI)"
+       },
+       {
+        "en": "GUI",
+        "hi": "जीयूआई (GUI)"
+       },
+       {
+        "en": "Both equally",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "CUI is light.",
+        "hi": "CUI हल्का है।"
+       },
+       {
+        "en": "Right: it draws pictures and windows.",
+        "hi": "सही: यह चित्र और windows बनाता है।"
+       },
+       {
+        "en": "GUI needs more.",
+        "hi": "GUI को ज़्यादा।"
+       },
+       {
+        "en": "Both need some.",
+        "hi": "दोनों को कुछ चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q007",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is an example of a CUI?",
+       "hi": "CUI का उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "Android",
+        "hi": "एंड्रॉइड (Android)"
+       },
+       {
+        "en": "macOS",
+        "hi": "मैक ओएस (macOS)"
+       },
+       {
+        "en": "MS-DOS",
+        "hi": "एमएस-डॉस (MS-DOS)"
+       },
+       {
+        "en": "iOS",
+        "hi": "आईओएस (iOS)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "GUI.",
+        "hi": "GUI।"
+       },
+       {
+        "en": "GUI.",
+        "hi": "GUI।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "GUI.",
+        "hi": "GUI।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A school computer used by one student at a time runs which type of OS?",
+       "hi": "एक समय में एक छात्र वाला स्कूल कंप्यूटर किस प्रकार का OS चलाता है?"
+      },
+      "options": [
+       {
+        "en": "Multi-user",
+        "hi": "मल्टी-यूज़र"
+       },
+       {
+        "en": "No OS",
+        "hi": "कोई OS नहीं"
+       },
+       {
+        "en": "Mobile only",
+        "hi": "सिर्फ़ mobile"
+       },
+       {
+        "en": "Single-user",
+        "hi": "सिंगल-यूज़र"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only one user at a time.",
+        "hi": "एक समय में एक user।"
+       },
+       {
+        "en": "It needs one.",
+        "hi": "इसे चाहिए।"
+       },
+       {
+        "en": "It is a computer.",
+        "hi": "यह कंप्यूटर है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Open source software is…",
+       "hi": "Open source software है…"
+      },
+      "options": [
+       {
+        "en": "software whose source code is free to see and change",
+        "hi": "जिसका source code देखना और बदलना मुफ़्त है"
+       },
+       {
+        "en": "always paid",
+        "hi": "हमेशा पैसे वाला"
+       },
+       {
+        "en": "only for phones",
+        "hi": "सिर्फ़ phones के लिए"
+       },
+       {
+        "en": "a kind of virus",
+        "hi": "एक तरह का virus"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "An engineer must run the same task on 100 computers every night. Which interface helps most?",
+       "hi": "एक engineer को रोज़ रात 100 कंप्यूटरों पर एक ही काम चलाना है। कौन-सा interface सबसे ज़्यादा मदद करेगा?"
+      },
+      "options": [
+       {
+        "en": "GUI, clicking on each computer",
+        "hi": "GUI, हर कंप्यूटर पर click करके"
+       },
+       {
+        "en": "CUI, because typed commands can be repeated automatically",
+        "hi": "CUI, क्योंकि लिखे commands अपने-आप दोहराए जा सकते हैं"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Touch screen only",
+        "hi": "सिर्फ़ touch screen"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Slow for 100 computers.",
+        "hi": "100 कंप्यूटरों के लिए धीमा।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "A CUI fits.",
+        "hi": "CUI ठीक है।"
+       },
+       {
+        "en": "Slow.",
+        "hi": "धीमा।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q011",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is a proprietary operating system?",
+       "hi": "कौन-सा proprietary operating system है?"
+      },
+      "options": [
+       {
+        "en": "Ubuntu",
+        "hi": "उबंटू"
+       },
+       {
+        "en": "Linux",
+        "hi": "लिनक्स"
+       },
+       {
+        "en": "Windows",
+        "hi": "विंडोज़"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Open source.",
+        "hi": "Open source।"
+       },
+       {
+        "en": "Open source.",
+        "hi": "Open source।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Windows is.",
+        "hi": "Windows है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Files, folders and file extensions",
+    "hi": "Files, folders और file extensions"
+   },
+   "short": {
+    "en": "Keeping your work where you can find it",
+    "hi": "अपना काम वहाँ रखना जहाँ मिल जाए"
+   },
+   "minutes": 12,
+   "ncert": [
+    "3"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain files, folders and file extensions.",
+     "hi": "Files, folders और file extensions समझाओ।"
+    },
+    {
+     "en": "Organise files in a clear folder structure.",
+     "hi": "Files को साफ़ folder structure में रखो।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "File",
+     "hi": "फ़ाइल (file)",
+     "gloss": {
+      "en": "a named collection of data",
+      "hi": "नाम वाला data का संग्रह"
+     }
+    },
+    {
+     "en": "Folder",
+     "hi": "फ़ोल्डर (folder)",
+     "gloss": {
+      "en": "a container for files",
+      "hi": "files रखने की जगह"
+     }
+    },
+    {
+     "en": "Extension",
+     "hi": "एक्सटेंशन (extension)",
+     "gloss": {
+      "en": "the letters after the dot",
+      "hi": "dot के बाद के अक्षर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t03-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which OS function stores and finds files?",
+       "hi": "OS का कौन-सा काम files रखता और ढूँढता है?"
+      },
+      "options": [
+       {
+        "en": "File management",
+        "hi": "फ़ाइल मैनेजमेंट"
+       },
+       {
+        "en": "Process management",
+        "hi": "Process मैनेजमेंट"
+       },
+       {
+        "en": "Device management",
+        "hi": "Device मैनेजमेंट"
+       },
+       {
+        "en": "Security",
+        "hi": "सिक्योरिटी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That shares the processor.",
+        "hi": "वह processor बाँटता है।"
+       },
+       {
+        "en": "That handles devices.",
+        "hi": "वह devices सँभालता है।"
+       },
+       {
+        "en": "That protects.",
+        "hi": "वह बचाता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: OS functions",
+      "hi": "Topic 1: OS के काम"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Zoya's desktop has 200 files named 'new', 'new1', 'final', 'final2' and 'final_FINAL'. She needs last month's bill quickly and cannot find it.",
+      "hi": "ज़ोया के desktop पर 200 files हैं जिनके नाम 'new', 'new1', 'final', 'final2' और 'final_FINAL' हैं। उसे पिछले महीने का bill जल्दी चाहिए और वह नहीं मिल रहा।"
+     },
+     "question": {
+      "en": "How should she name and arrange her files?",
+      "hi": "उसे अपनी files के नाम और व्यवस्था कैसे रखनी चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Names, folders and extensions",
+      "hi": "नाम, folders और extensions"
+     },
+     "plain": {
+      "en": "A file is a named collection of data, such as a letter, a photo or a song. A folder (directory) is a container that holds files and other folders (sub-folders), like a cupboard with shelves.",
+      "hi": "File नाम वाला data का संग्रह है, जैसे एक पत्र, photo या गाना। Folder (directory) एक जगह है जिसमें files और दूसरे folders (sub-folders) रहते हैं, जैसे ख़ानों वाली अलमारी।"
+     },
+     "body": [
+      {
+       "en": "A file name has a name and an extension, separated by a dot: bill_march.pdf. The extension tells the OS the file type and which program opens it.",
+       "hi": "File के नाम में नाम और extension होते हैं, dot से अलग: bill_march.pdf। Extension, OS को file का प्रकार और उसे खोलने वाला program बताता है।"
+      },
+      {
+       "en": "Common extensions: .txt, .docx, .pdf (text and documents); .jpg, .png (pictures); .mp3 (sound); .mp4 (video); .xlsx (spreadsheet); .pptx (presentation); .exe (Windows program); .zip (compressed folder).",
+       "hi": "आम extensions: .txt, .docx, .pdf (text और documents); .jpg, .png (चित्र); .mp3 (आवाज़); .mp4 (video); .xlsx (spreadsheet); .pptx (presentation); .exe (Windows program); .zip (दबाया गया folder)।"
+      },
+      {
+       "en": "Good habits: give meaningful names with dates (bill_2026_03.pdf), make folders by topic or year, use sub-folders, and avoid saving everything on the desktop.",
+       "hi": "अच्छी आदतें: तारीख़ के साथ मतलब वाले नाम दो (bill_2026_03.pdf), विषय या साल से folders बनाओ, sub-folders इस्तेमाल करो, और सब कुछ desktop पर save करने से बचो।"
+      },
+      {
+       "en": "The path shows where a file lives, for example Documents > Bills > 2026 > bill_2026_03.pdf.",
+       "hi": "Path बताता है file कहाँ है, जैसे Documents > Bills > 2026 > bill_2026_03.pdf।"
+      }
+     ],
+     "board": {
+      "en": "A file is named data; a folder holds files and sub-folders; the extension after the dot shows the file type.",
+      "hi": "File नाम वाला data है; folder में files और sub-folders रहते हैं; dot के बाद का extension file का प्रकार बताता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "File extensions and file types",
+      "hi": "File extensions और file के प्रकार"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 245\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"245\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"10\" y=\"12\" width=\"340\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"180\" y=\"32\" class=\"b14\" text-anchor=\"middle\"/><rect x=\"10\" y=\"50\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"50\" width=\"126\" height=\"31\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"73\" y=\"70\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k3\" x=\"148\" y=\"70\" class=\"r\"/><rect x=\"8\" y=\"48\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:8.0s;animation-delay:0.00s\"/><rect x=\"10\" y=\"88\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"88\" width=\"126\" height=\"31\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k4\" x=\"73\" y=\"108\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k5\" x=\"148\" y=\"108\" class=\"r\"/><rect x=\"8\" y=\"86\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:8.0s;animation-delay:1.60s\"/><rect x=\"10\" y=\"126\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"126\" width=\"126\" height=\"31\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"k6\" x=\"73\" y=\"146\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k7\" x=\"148\" y=\"146\" class=\"r\"/><rect x=\"8\" y=\"124\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:8.0s;animation-delay:3.20s\"/><rect x=\"10\" y=\"164\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"164\" width=\"126\" height=\"31\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"k8\" x=\"73\" y=\"184\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k9\" x=\"148\" y=\"184\" class=\"r\"/><rect x=\"8\" y=\"162\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:8.0s;animation-delay:4.80s\"/><rect x=\"10\" y=\"202\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"202\" width=\"126\" height=\"31\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"k10\" x=\"73\" y=\"222\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k11\" x=\"148\" y=\"222\" class=\"r\"/><rect x=\"8\" y=\"200\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:8.0s;animation-delay:6.40s\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Each file sits in a folder: name.extension",
+       "hi": "हर file एक folder में: name.extension"
+      },
+      "k2": {
+       "en": "Documents",
+       "hi": "डॉक्यूमेंट"
+      },
+      "k3": {
+       "en": ".txt .docx .pdf",
+       "hi": ".txt .docx .pdf फ़ाइलें"
+      },
+      "k4": {
+       "en": "Pictures",
+       "hi": "चित्र"
+      },
+      "k5": {
+       "en": ".jpg .png",
+       "hi": ".jpg .png फ़ाइलें"
+      },
+      "k6": {
+       "en": "Sound, video",
+       "hi": "आवाज़, वीडियो"
+      },
+      "k7": {
+       "en": ".mp3 .mp4",
+       "hi": ".mp3 .mp4 फ़ाइलें"
+      },
+      "k8": {
+       "en": "Sheets, slides",
+       "hi": "शीट, स्लाइड"
+      },
+      "k9": {
+       "en": ".xlsx .pptx",
+       "hi": ".xlsx .pptx फ़ाइलें"
+      },
+      "k10": {
+       "en": "Program, zip",
+       "hi": "प्रोग्राम, zip"
+      },
+      "k11": {
+       "en": ".exe .zip",
+       "hi": ".exe .zip फ़ाइलें"
+      }
+     },
+     "caption": {
+      "en": "Name the file well: name, a dot, then the extension.",
+      "hi": "File का अच्छा नाम दो: नाम, dot, फिर extension।"
+     },
+     "alt": {
+      "en": "Five rows pairing common file extensions with the kind of file.",
+      "hi": "पाँच rows: आम file extensions और file का प्रकार।"
+     },
+     "notice": [
+      {
+       "en": "A folder holds files and sub-folders.",
+       "hi": "Folder में files और sub-folders रहते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Suggest a folder plan and names for Zoya's bills, photos and school notes.",
+      "hi": "ज़ोया के bills, photos और school notes के लिए folder की योजना और नाम सुझाओ।"
+     },
+     "steps": [
+      {
+       "en": "Make three folders in Documents: Bills, Photos, School.",
+       "hi": "Documents में तीन folders बनाओ: Bills, Photos, School।"
+      },
+      {
+       "en": "Inside Bills, make a sub-folder for each year: 2025, 2026.",
+       "hi": "Bills के अंदर हर साल का sub-folder बनाओ: 2025, 2026।"
+      },
+      {
+       "en": "Rename files with meaning and dates: bill_2026_03.pdf, not final2.pdf.",
+       "hi": "Files को मतलब और तारीख़ के साथ नाम दो: bill_2026_03.pdf, न कि final2.pdf।"
+      }
+     ],
+     "answer": {
+      "en": "Path to March's bill: Documents > Bills > 2026 > bill_2026_03.pdf.",
+      "hi": "मार्च के bill का path: Documents > Bills > 2026 > bill_2026_03.pdf।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: which is the best name for a photo of the school's sports day in 2026?",
+       "hi": "अब तुम: 2026 के स्कूल sports day की photo का सबसे अच्छा नाम कौन-सा है?"
+      },
+      "shown": [
+       {
+        "en": "Meaning plus date.",
+        "hi": "मतलब और तारीख़।"
+       }
+      ],
+      "item": {
+       "id": "t03-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Best name:",
+        "hi": "सबसे अच्छा नाम:"
+       },
+       "options": [
+        {
+         "en": "IMG0001.jpg",
+         "hi": "IMG0001.jpg वाला"
+        },
+        {
+         "en": "sports_day_2026.jpg",
+         "hi": "sports_day_2026.jpg वाला"
+        },
+        {
+         "en": "new.jpg",
+         "hi": "new.jpg वाला"
+        },
+        {
+         "en": "photo_final_final.jpg",
+         "hi": "photo_final_final.jpg वाला"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Says nothing about the photo.",
+         "hi": "Photo के बारे में कुछ नहीं बताता।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "Not meaningful.",
+         "hi": "मतलब नहीं।"
+        },
+        {
+         "en": "Confusing.",
+         "hi": "उलझाने वाला।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-extensions",
+     "before": {
+      "en": "Sort eight files by their extension into documents, pictures, sound or video, and programs.",
+      "hi": "आठ files को उनके extension से documents, चित्र, आवाज़ या video, और programs में छाँटो।"
+     },
+     "after": {
+      "en": "The extension after the dot gives the type of file.",
+      "hi": "Dot के बाद का extension file का प्रकार बताता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t03-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 'Documents > School > maths.docx', what is School?",
+       "hi": "'Documents > School > maths.docx' में School क्या है?"
+      },
+      "options": [
+       {
+        "en": "A file",
+        "hi": "एक file"
+       },
+       {
+        "en": "An extension",
+        "hi": "एक्सटेंशन"
+       },
+       {
+        "en": "A sub-folder inside Documents",
+        "hi": "Documents के अंदर एक sub-folder"
+       },
+       {
+        "en": "A program",
+        "hi": "एक program"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "maths.docx is the file.",
+        "hi": "maths.docx file है।"
+       },
+       {
+        "en": "docx is the extension.",
+        "hi": "docx extension है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Each > goes one level deeper.",
+      "hi": "हर > एक स्तर अंदर जाता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Changing the extension of a file changes what is inside it.",
+      "hi": "File का extension बदलने से उसके अंदर की चीज़ बदल जाती है।"
+     },
+     "right": {
+      "en": "Renaming photo.jpg to photo.mp3 does not turn it into sound; it only confuses the OS, which may then open it with the wrong program.",
+      "hi": "photo.jpg का नाम photo.mp3 करने से वह आवाज़ नहीं बन जाती; बस OS उलझता है, जो फिर उसे ग़लत program से खोल सकता है।"
+     },
+     "why": {
+      "en": "Change a file's type only with a program that converts it.",
+      "hi": "File का प्रकार सिर्फ़ उसे बदलने वाले program से बदलो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A file is named data; a folder holds files and sub-folders.",
+       "hi": "File नाम वाला data है; folder में files और sub-folders।"
+      },
+      {
+       "en": "File name = name + dot + extension.",
+       "hi": "File का नाम = नाम + dot + extension।"
+      },
+      {
+       "en": "The extension shows the type: .docx, .jpg, .mp3, .mp4, .exe.",
+       "hi": "Extension प्रकार बताता है: .docx, .jpg, .mp3, .mp4, .exe।"
+      },
+      {
+       "en": "Use meaningful names with dates and folders by topic.",
+       "hi": "तारीख़ के साथ मतलब वाले नाम और विषय से folders।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'What is a file extension? Give two examples' (2 marks). Say it is the part after the dot that shows the file type, then give two extensions with their types.",
+      "hi": "'File extension क्या है? दो उदाहरण दो' (2 मार्क्स) आ सकता है। बताओ यह dot के बाद का हिस्सा है जो file का प्रकार बताता है, फिर दो extensions उनके प्रकार के साथ दो।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "She should give files meaningful names with dates, such as bill_2026_03.pdf, and keep them in folders and sub-folders by topic and year, such as Documents > Bills > 2026. Then March's bill is always one path away.",
+      "hi": "उसे files को तारीख़ के साथ मतलब वाले नाम देने चाहिए, जैसे bill_2026_03.pdf, और उन्हें विषय और साल से folders और sub-folders में रखना चाहिए, जैसे Documents > Bills > 2026। तब मार्च का bill हमेशा एक path दूर रहेगा।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A folder is…",
+       "hi": "Folder है…"
+      },
+      "options": [
+       {
+        "en": "a kind of virus",
+        "hi": "एक तरह का virus"
+       },
+       {
+        "en": "a printer setting",
+        "hi": "printer की setting"
+       },
+       {
+        "en": "a picture",
+        "hi": "एक चित्र"
+       },
+       {
+        "en": "a container for files and other folders",
+        "hi": "files और दूसरे folders रखने की जगह"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which extension is a picture?",
+       "hi": "कौन-सा extension चित्र का है?"
+      },
+      "options": [
+       {
+        "en": ".png",
+        "hi": ".png वाला"
+       },
+       {
+        "en": ".mp3",
+        "hi": ".mp3 वाला"
+       },
+       {
+        "en": ".docx",
+        "hi": ".docx वाला"
+       },
+       {
+        "en": ".exe",
+        "hi": ".exe वाला"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Sound.",
+        "hi": "आवाज़।"
+       },
+       {
+        "en": "Document.",
+        "hi": "Document।"
+       },
+       {
+        "en": "Program.",
+        "hi": "Program।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a file extension tell the OS?",
+       "hi": "File extension, OS को क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "The file's owner",
+        "hi": "File का मालिक"
+       },
+       {
+        "en": "The file type and which program opens it",
+        "hi": "File का प्रकार और कौन-सा program उसे खोलेगा"
+       },
+       {
+        "en": "The date only",
+        "hi": "सिर्फ़ तारीख़"
+       },
+       {
+        "en": "The screen size",
+        "hi": "Screen का size"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q007",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A song saved as music.mp3 is which type of file?",
+       "hi": "music.mp3 के नाम से save गाना किस प्रकार की file है?"
+      },
+      "options": [
+       {
+        "en": "Video",
+        "hi": "वीडियो"
+       },
+       {
+        "en": "Picture",
+        "hi": "चित्र"
+       },
+       {
+        "en": "Sound",
+        "hi": "आवाज़"
+       },
+       {
+        "en": "Program",
+        "hi": "प्रोग्राम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": ".mp4 is video.",
+        "hi": ".mp4 video है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which file name is best for a project report on water saving?",
+       "hi": "पानी बचाने पर project report के लिए सबसे अच्छा file नाम कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "doc1.docx",
+        "hi": "doc1.docx वाला"
+       },
+       {
+        "en": "final.docx",
+        "hi": "final.docx वाला"
+       },
+       {
+        "en": "aaa.docx",
+        "hi": "aaa.docx वाला"
+       },
+       {
+        "en": "water_saving_report_2026.docx",
+        "hi": "water_saving_report_2026.docx वाला"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Says nothing.",
+        "hi": "कुछ नहीं बताता।"
+       },
+       {
+        "en": "Not meaningful.",
+        "hi": "मतलब नहीं।"
+       },
+       {
+        "en": "Not meaningful.",
+        "hi": "मतलब नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A folder inside another folder is a…",
+       "hi": "किसी folder के अंदर का folder कहलाता है…"
+      },
+      "options": [
+       {
+        "en": "sub-folder",
+        "hi": "Sub-फ़ोल्डर"
+       },
+       {
+        "en": "extension",
+        "hi": "एक्सटेंशन"
+       },
+       {
+        "en": "driver",
+        "hi": "ड्राइवर"
+       },
+       {
+        "en": "shortcut key",
+        "hi": "Shortcut की"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Kabir renamed song.mp3 to song.jpg and now it will not play. Why?",
+       "hi": "कबीर ने song.mp3 का नाम song.jpg कर दिया और अब वह नहीं बजता। क्यों?"
+      },
+      "options": [
+       {
+        "en": "The song was deleted",
+        "hi": "गाना delete हो गया"
+       },
+       {
+        "en": "The OS now tries to open it as a picture",
+        "hi": "अब OS उसे चित्र की तरह खोलने की कोशिश करता है"
+       },
+       {
+        "en": "Songs cannot have names",
+        "hi": "गानों के नाम नहीं हो सकते"
+       },
+       {
+        "en": "The speakers broke",
+        "hi": "Speakers टूट गए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is still there.",
+        "hi": "वह अब भी है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Unrelated.",
+        "hi": "इससे जुड़ा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q011",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which extension is a compressed folder?",
+       "hi": "कौन-सा extension दबाए गए folder का है?"
+      },
+      "options": [
+       {
+        "en": ".txt",
+        "hi": ".txt वाला"
+       },
+       {
+        "en": ".mp4",
+        "hi": ".mp4 वाला"
+       },
+       {
+        "en": ".zip",
+        "hi": ".zip वाला"
+       },
+       {
+        "en": ".png",
+        "hi": ".png वाला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Plain text.",
+        "hi": "सादा text।"
+       },
+       {
+        "en": "Video.",
+        "hi": "Video।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Picture.",
+        "hi": "चित्र।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Basic file operations",
+    "hi": "Files के बुनियादी काम"
+   },
+   "short": {
+    "en": "Create, copy, move, rename and delete",
+    "hi": "बनाना, copy, move, नाम बदलना और delete"
+   },
+   "minutes": 12,
+   "ncert": [
+    "4"
+   ],
+   "outcomes": [
+    {
+     "en": "Perform and explain basic file operations.",
+     "hi": "Files के बुनियादी काम करो और समझाओ।"
+    },
+    {
+     "en": "Tell copy from move, and delete from permanent delete.",
+     "hi": "Copy और move, और delete और हमेशा के लिए delete में अंतर बताओ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Copy",
+     "hi": "कॉपी (copy)",
+     "gloss": {
+      "en": "make a duplicate; the original stays",
+      "hi": "दूसरी प्रति बनाना; असली रहती है"
+     }
+    },
+    {
+     "en": "Move",
+     "hi": "मूव (move)",
+     "gloss": {
+      "en": "cut and paste to a new place",
+      "hi": "cut और paste करके नई जगह"
+     }
+    },
+    {
+     "en": "Recycle Bin",
+     "hi": "रीसायकल बिन",
+     "gloss": {
+      "en": "holds deleted files until emptied",
+      "hi": "ख़ाली होने तक delete की files रखता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t04-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In 'notes.txt', what is 'txt'?",
+       "hi": "'notes.txt' में 'txt' क्या है?"
+      },
+      "options": [
+       {
+        "en": "The extension",
+        "hi": "एक्सटेंशन"
+       },
+       {
+        "en": "The folder",
+        "hi": "फ़ोल्डर"
+       },
+       {
+        "en": "The name",
+        "hi": "नाम"
+       },
+       {
+        "en": "The path",
+        "hi": "पाथ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "notes is the name.",
+        "hi": "notes नाम है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3: files and extensions",
+      "hi": "Topic 3: files और extensions"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ishaan needs his science photos in the school project folder, a backup copy on a pen drive, and the blurry ones gone. He first drags everything to the pen drive and then cannot find the originals.",
+      "hi": "ईशान को अपनी science photos school project folder में चाहिए, pen drive पर backup copy, और धुँधली photos हटानी हैं। वह पहले सब कुछ pen drive पर खींच देता है और फिर असली files नहीं मिलतीं।"
+     },
+     "question": {
+      "en": "Which operations should he use for each job?",
+      "hi": "हर काम के लिए उसे कौन-सा operation लेना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Everyday work with files",
+      "hi": "Files के साथ रोज़ का काम"
+     },
+     "plain": {
+      "en": "The operating system lets you create, open, rename, copy, move and delete files and folders. These are basic file operations. The shortcuts below are for Windows; other systems have similar ones.",
+      "hi": "Operating system तुम्हें files और folders बनाने, खोलने, नाम बदलने, copy, move और delete करने देता है। ये बुनियादी file operations हैं। नीचे के shortcuts Windows के हैं; दूसरे systems में मिलते-जुलते हैं।"
+     },
+     "body": [
+      {
+       "en": "Create a folder: right-click > New > Folder (or Ctrl + Shift + N), then type a name. Rename: select and press F2, or right-click > Rename.",
+       "hi": "Folder बनाना: right-click > New > Folder (या Ctrl + Shift + N), फिर नाम लिखो। नाम बदलना: चुनकर F2 दबाओ, या right-click > Rename।"
+      },
+      {
+       "en": "Copy (Ctrl + C) then Paste (Ctrl + V): a duplicate appears in the new place and the original stays. Cut (Ctrl + X) then Paste: the file moves, leaving nothing in the old place.",
+       "hi": "Copy (Ctrl + C) फिर Paste (Ctrl + V): नई जगह दूसरी प्रति आती है और असली रहती है। Cut (Ctrl + X) फिर Paste: file हट जाती है, पुरानी जगह कुछ नहीं रहता।"
+      },
+      {
+       "en": "Delete: the file goes to the Recycle Bin and can be restored. Shift + Delete removes it permanently without the bin. Ctrl + Z undoes the last action.",
+       "hi": "Delete: file Recycle Bin में जाती है और वापस लाई जा सकती है। Shift + Delete उसे bin के बिना हमेशा के लिए हटाता है। Ctrl + Z पिछला काम वापस करता है।"
+      },
+      {
+       "en": "Select many files: Ctrl + A selects all; hold Ctrl and click to pick several.",
+       "hi": "कई files चुनना: Ctrl + A सब चुनता है; Ctrl दबाकर click करो तो कई चुनो।"
+      }
+     ],
+     "board": {
+      "en": "Copy keeps the original and makes a duplicate; cut and paste moves a file; delete sends it to the Recycle Bin, from where it can be restored.",
+      "hi": "Copy असली रखकर दूसरी प्रति बनाता है; cut और paste file को हटाकर नई जगह ले जाता है; delete उसे Recycle Bin में भेजता है, जहाँ से वापस लाई जा सकती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Basic file operations",
+      "hi": "Files के बुनियादी काम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 262\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"262\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"10\" y=\"12\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"12\" width=\"130\" height=\"31\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"75\" y=\"32\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k2\" x=\"152\" y=\"32\" class=\"r\"/><rect x=\"8\" y=\"10\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:0.00s\"/><rect x=\"10\" y=\"50\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"50\" width=\"130\" height=\"48\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k3\" x=\"75\" y=\"70\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k4\" x=\"75\" y=\"87\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k5\" x=\"152\" y=\"78\" class=\"r\"/><rect x=\"8\" y=\"48\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:1.60s\"/><rect x=\"10\" y=\"105\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"105\" width=\"130\" height=\"31\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"k6\" x=\"75\" y=\"125\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k7\" x=\"152\" y=\"125\" class=\"r\"/><rect x=\"8\" y=\"103\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:3.20s\"/><rect x=\"10\" y=\"143\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"143\" width=\"130\" height=\"31\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"k8\" x=\"75\" y=\"163\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k9\" x=\"152\" y=\"163\" class=\"r\"/><rect x=\"8\" y=\"141\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:4.80s\"/><rect x=\"10\" y=\"181\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"181\" width=\"130\" height=\"31\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"k10\" x=\"75\" y=\"201\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k11\" x=\"152\" y=\"201\" class=\"r\"/><rect x=\"8\" y=\"179\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:6.40s\"/><rect x=\"10\" y=\"219\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"219\" width=\"130\" height=\"31\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k12\" x=\"75\" y=\"239\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k13\" x=\"152\" y=\"239\" class=\"r\"/><rect x=\"8\" y=\"217\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:8.00s\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Copy + Paste",
+       "hi": "कॉपी + पेस्ट"
+      },
+      "k2": {
+       "en": "Ctrl+C, Ctrl+V: original stays",
+       "hi": "Ctrl+C, Ctrl+V: असली रहती है"
+      },
+      "k3": {
+       "en": "Cut + Paste",
+       "hi": "कट +"
+      },
+      "k4": {
+       "en": "= Move",
+       "hi": "पेस्ट = मूव"
+      },
+      "k5": {
+       "en": "Ctrl+X, Ctrl+V: file moves",
+       "hi": "Ctrl+X, Ctrl+V: file हट जाती है"
+      },
+      "k6": {
+       "en": "Rename",
+       "hi": "रीनेम (नाम बदलो)"
+      },
+      "k7": {
+       "en": "F2, then type the new name",
+       "hi": "F2, फिर नया नाम"
+      },
+      "k8": {
+       "en": "Delete",
+       "hi": "Delete (हटाओ)"
+      },
+      "k9": {
+       "en": "goes to the Recycle Bin",
+       "hi": "Recycle Bin में जाती है"
+      },
+      "k10": {
+       "en": "Shift + Delete",
+       "hi": "शिफ़्ट + डिलीट"
+      },
+      "k11": {
+       "en": "removed permanently",
+       "hi": "हमेशा के लिए हटती है"
+      },
+      "k12": {
+       "en": "Undo",
+       "hi": "Undo (वापस)"
+      },
+      "k13": {
+       "en": "Ctrl+Z: take back",
+       "hi": "Ctrl+Z: वापस करो"
+      }
+     },
+     "caption": {
+      "en": "Copy to keep both; move to keep one; restore from the Recycle Bin.",
+      "hi": "दोनों रखनी हों तो copy; एक रखनी हो तो move; Recycle Bin से वापस लाओ।"
+     },
+     "alt": {
+      "en": "Six rows: copy, move, rename, delete, permanent delete and undo, each with its Windows shortcut.",
+      "hi": "छह rows: copy, move, rename, delete, हमेशा के लिए delete और undo, हर एक का Windows shortcut।"
+     },
+     "notice": [
+      {
+       "en": "Shift + Delete skips the Recycle Bin.",
+       "hi": "Shift + Delete, Recycle Bin को छोड़ देता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Choose the operation for each of Ishaan's jobs.",
+      "hi": "ईशान के हर काम के लिए operation चुनो।"
+     },
+     "steps": [
+      {
+       "en": "Photos into the project folder, and keep them in Pictures too: copy and paste.",
+       "hi": "Photos project folder में, और Pictures में भी रखनी हैं: copy और paste।"
+      },
+      {
+       "en": "A backup on the pen drive: copy and paste again (a backup must be a copy).",
+       "hi": "Pen drive पर backup: फिर copy और paste (backup हमेशा copy होना चाहिए)।"
+      },
+      {
+       "en": "Blurry photos: select with Ctrl + click and press Delete; they wait in the Recycle Bin in case of a mistake.",
+       "hi": "धुँधली photos: Ctrl + click से चुनो और Delete दबाओ; ग़लती होने पर वे Recycle Bin में मिलेंगी।"
+      }
+     ],
+     "answer": {
+      "en": "He used move (drag to a pen drive can move or copy) when he needed copy.",
+      "hi": "उसने move किया (pen drive पर खींचने से move या copy हो सकता है) जबकि copy चाहिए था।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: how can Ishaan get the originals back now?",
+       "hi": "अब तुम: ईशान असली files अब कैसे वापस लाए?"
+      },
+      "shown": [
+       {
+        "en": "They are on the pen drive.",
+        "hi": "वे pen drive पर हैं।"
+       }
+      ],
+      "item": {
+       "id": "t04-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "He should…",
+        "hi": "उसे…"
+       },
+       "options": [
+        {
+         "en": "delete the pen drive",
+         "hi": "pen drive delete करनी चाहिए"
+        },
+        {
+         "en": "copy them from the pen drive back to Pictures",
+         "hi": "pen drive से उन्हें वापस Pictures में copy करना चाहिए"
+        },
+        {
+         "en": "rename the folder",
+         "hi": "folder का नाम बदलना चाहिए"
+        },
+        {
+         "en": "restart the computer",
+         "hi": "कंप्यूटर restart करना चाहिए"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "He would lose everything.",
+         "hi": "सब खो जाएगा।"
+        },
+        {
+         "en": "Right: then both places have them.",
+         "hi": "सही: तब दोनों जगह होंगी।"
+        },
+        {
+         "en": "That does not bring files back.",
+         "hi": "इससे files वापस नहीं आतीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-fileops",
+     "before": {
+      "en": "Match file operations with their shortcuts and results.",
+      "hi": "File operations को उनके shortcuts और नतीजों से मिलाओ।"
+     },
+     "after": {
+      "en": "Copy keeps both, cut and paste moves, F2 renames, Delete uses the Recycle Bin and Ctrl + Z undoes.",
+      "hi": "Copy दोनों रखता है, cut और paste हटाकर ले जाता है, F2 नाम बदलता है, Delete, Recycle Bin में भेजता है और Ctrl + Z वापस करता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t04-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Shift + Delete…",
+       "hi": "शिफ़्ट + डिलीट…"
+      },
+      "options": [
+       {
+        "en": "copies the file",
+        "hi": "file copy करता है"
+       },
+       {
+        "en": "renames the file",
+        "hi": "file का नाम बदलता है"
+       },
+       {
+        "en": "removes the file without sending it to the Recycle Bin",
+        "hi": "file को Recycle Bin में भेजे बिना हटाता है"
+       },
+       {
+        "en": "opens the file",
+        "hi": "file खोलता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right: use with care.",
+        "hi": "सही: सावधानी से इस्तेमाल करो।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "It skips one safety step.",
+      "hi": "यह एक सुरक्षा क़दम छोड़ देता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Cut and Copy do the same thing.",
+      "hi": "Cut और Copy एक ही काम करते हैं।"
+     },
+     "right": {
+      "en": "After Copy and Paste the file is in both places; after Cut and Paste it is only in the new place.",
+      "hi": "Copy और Paste के बाद file दोनों जगह होती है; Cut और Paste के बाद सिर्फ़ नई जगह।"
+     },
+     "why": {
+      "en": "For a backup, always copy.",
+      "hi": "Backup के लिए हमेशा copy करो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Copy + Paste: duplicate; the original stays.",
+       "hi": "Copy + Paste: दूसरी प्रति; असली रहती है।"
+      },
+      {
+       "en": "Cut + Paste: the file moves.",
+       "hi": "Cut + Paste: file हटकर जाती है।"
+      },
+      {
+       "en": "Delete goes to the Recycle Bin; Shift + Delete is permanent.",
+       "hi": "Delete, Recycle Bin में; Shift + Delete हमेशा के लिए।"
+      },
+      {
+       "en": "F2 renames; Ctrl + Z undoes.",
+       "hi": "F2 नाम बदलता है; Ctrl + Z वापस करता है।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'Differentiate between copy and move' (2 marks) or 'Write the shortcut keys for…' (1 mark each). Mention where the original ends up.",
+      "hi": "'Copy और move में अंतर बताओ' (2 मार्क्स) या '…के shortcut keys लिखो' (हर एक 1 मार्क) आ सकता है। बताओ असली file आख़िर में कहाँ रहती है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "He should copy and paste the photos into the project folder and again onto the pen drive as a backup, and delete only the blurry ones, which wait in the Recycle Bin. Moving everything left the originals only on the pen drive.",
+      "hi": "उसे photos को project folder में और backup के लिए pen drive पर copy और paste करना चाहिए, और सिर्फ़ धुँधली photos delete करनी चाहिए, जो Recycle Bin में रहेंगी। सब कुछ move करने से असली files सिर्फ़ pen drive पर रह गईं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Ctrl + C is used to…",
+       "hi": "Ctrl + C किसलिए है?"
+      },
+      "options": [
+       {
+        "en": "cut",
+        "hi": "Cut करने"
+       },
+       {
+        "en": "paste",
+        "hi": "Paste करने"
+       },
+       {
+        "en": "undo",
+        "hi": "Undo करने"
+       },
+       {
+        "en": "copy",
+        "hi": "Copy करने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Ctrl + X.",
+        "hi": "Ctrl + X।"
+       },
+       {
+        "en": "Ctrl + V.",
+        "hi": "Ctrl + V।"
+       },
+       {
+        "en": "Ctrl + Z.",
+        "hi": "Ctrl + Z।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which key renames a selected file in Windows?",
+       "hi": "Windows में चुनी file का नाम कौन-सी key बदलती है?"
+      },
+      "options": [
+       {
+        "en": "F2",
+        "hi": "F2"
+       },
+       {
+        "en": "F5",
+        "hi": "F5"
+       },
+       {
+        "en": "Esc",
+        "hi": "Esc"
+       },
+       {
+        "en": "Tab",
+        "hi": "Tab"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "F5 refreshes.",
+        "hi": "F5 refresh करता है।"
+       },
+       {
+        "en": "Esc cancels.",
+        "hi": "Esc रद्द करता है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "After Cut and Paste, the file is…",
+       "hi": "Cut और Paste के बाद file कहाँ होती है?"
+      },
+      "options": [
+       {
+        "en": "in both places",
+        "hi": "दोनों जगह"
+       },
+       {
+        "en": "only in the new place",
+        "hi": "सिर्फ़ नई जगह"
+       },
+       {
+        "en": "deleted",
+        "hi": "Delete हो जाती है"
+       },
+       {
+        "en": "in the Recycle Bin",
+        "hi": "Recycle Bin में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is copy.",
+        "hi": "वह copy है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does a file go when you press Delete?",
+       "hi": "Delete दबाने पर file कहाँ जाती है?"
+      },
+      "options": [
+       {
+        "en": "The printer",
+        "hi": "Printer में"
+       },
+       {
+        "en": "Nowhere ever",
+        "hi": "कभी कहीं नहीं"
+       },
+       {
+        "en": "The Recycle Bin",
+        "hi": "Recycle Bin में"
+       },
+       {
+        "en": "Another computer",
+        "hi": "दूसरे कंप्यूटर में"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "It can be restored.",
+        "hi": "वापस लाई जा सकती है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "You want to send a copy of a photo to a pen drive and keep it on the computer. Use…",
+       "hi": "तुम photo की copy pen drive पर भेजना और कंप्यूटर पर भी रखना चाहते हो। इस्तेमाल करो…"
+      },
+      "options": [
+       {
+        "en": "Cut and Paste",
+        "hi": "Cut और Paste"
+       },
+       {
+        "en": "Shift + Delete",
+        "hi": "शिफ़्ट + डिलीट"
+       },
+       {
+        "en": "Rename",
+        "hi": "रीनेम"
+       },
+       {
+        "en": "Copy and Paste",
+        "hi": "Copy और Paste"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That removes it from the computer.",
+        "hi": "इससे कंप्यूटर से हट जाएगी।"
+       },
+       {
+        "en": "That deletes it.",
+        "hi": "इससे delete होगी।"
+       },
+       {
+        "en": "Does not copy.",
+        "hi": "Copy नहीं करता।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q009",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which shortcut selects all files in a folder?",
+       "hi": "Folder की सारी files कौन-सा shortcut चुनता है?"
+      },
+      "options": [
+       {
+        "en": "Ctrl + A",
+        "hi": "कंट्रोल + A"
+       },
+       {
+        "en": "Ctrl + S",
+        "hi": "कंट्रोल + S"
+       },
+       {
+        "en": "Ctrl + P",
+        "hi": "कंट्रोल + P"
+       },
+       {
+        "en": "Ctrl + Z",
+        "hi": "कंट्रोल + Z"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Save.",
+        "hi": "Save।"
+       },
+       {
+        "en": "Print.",
+        "hi": "Print।"
+       },
+       {
+        "en": "Undo.",
+        "hi": "Undo।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Riya used Shift + Delete on a file and now needs it. What is true?",
+       "hi": "रिया ने एक file पर Shift + Delete लगाया और अब उसे वह चाहिए। क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "It is in the Recycle Bin",
+        "hi": "वह Recycle Bin में है"
+       },
+       {
+        "en": "It is not in the Recycle Bin; she needs a backup copy",
+        "hi": "वह Recycle Bin में नहीं; उसे backup copy चाहिए"
+       },
+       {
+        "en": "Ctrl + C brings it back",
+        "hi": "Ctrl + C उसे वापस लाता है"
+       },
+       {
+        "en": "Renaming helps",
+        "hi": "नाम बदलने से मदद मिलेगी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Shift + Delete skips the bin.",
+        "hi": "Shift + Delete bin छोड़ देता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q011",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Ctrl + Z…",
+       "hi": "कंट्रोल + Z…"
+      },
+      "options": [
+       {
+        "en": "zooms in",
+        "hi": "zoom करता है"
+       },
+       {
+        "en": "closes the computer",
+        "hi": "कंप्यूटर बंद करता है"
+       },
+       {
+        "en": "undoes the last action",
+        "hi": "पिछला काम वापस करता है"
+       },
+       {
+        "en": "pastes",
+        "hi": "paste करता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Ctrl + V.",
+        "hi": "Ctrl + V।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Computer care and maintenance",
+    "hi": "कंप्यूटर की देखभाल और रख-रखाव"
+   },
+   "short": {
+    "en": "Keep it clean, cool and up to date",
+    "hi": "साफ़, ठंडा और अपडेट रखो"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5"
+   ],
+   "outcomes": [
+    {
+     "en": "List ways to clean and care for a computer.",
+     "hi": "कंप्यूटर साफ़ रखने और देखभाल के तरीक़े बताओ।"
+    },
+    {
+     "en": "Plan a simple maintenance routine.",
+     "hi": "रख-रखाव की आसान दिनचर्या बनाओ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Maintenance",
+     "hi": "मेंटेनेंस (रख-रखाव)",
+     "gloss": {
+      "en": "regular care that keeps a computer working",
+      "hi": "नियमित देखभाल जिससे कंप्यूटर चलता रहे"
+     }
+    },
+    {
+     "en": "Backup",
+     "hi": "बैकअप (backup)",
+     "gloss": {
+      "en": "a second copy of files kept elsewhere",
+      "hi": "files की दूसरी जगह रखी एक और copy"
+     }
+    },
+    {
+     "en": "Update",
+     "hi": "अपडेट (update)",
+     "gloss": {
+      "en": "new version that fixes problems",
+      "hi": "नया version जो दिक़्क़तें ठीक करे"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t05-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Files deleted with the Delete key go to…",
+       "hi": "Delete key से हटाई files कहाँ जाती हैं?"
+      },
+      "options": [
+       {
+        "en": "the Recycle Bin",
+        "hi": "Recycle Bin में"
+       },
+       {
+        "en": "the printer",
+        "hi": "printer में"
+       },
+       {
+        "en": "the keyboard",
+        "hi": "keyboard में"
+       },
+       {
+        "en": "a new folder",
+        "hi": "नए folder में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4: file operations",
+      "hi": "टॉपिक 4: फ़ाइल ऑपरेशंस"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The computer at Tara's family shop has become slow, its keyboard keys stick, the fan is loud, and it shows 'Disk almost full'. Nobody has cleaned or updated it in two years.",
+      "hi": "तारा की परिवार की दुकान का कंप्यूटर धीमा हो गया है, keyboard की keys चिपकती हैं, पंखा शोर करता है, और 'Disk almost full' दिखता है। दो साल से किसी ने इसे साफ़ या अपडेट नहीं किया।"
+     },
+     "question": {
+      "en": "What maintenance would bring it back to good health?",
+      "hi": "कौन-सा रख-रखाव इसे फिर ठीक कर देगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A little care, often",
+      "hi": "थोड़ी देखभाल, बार-बार"
+     },
+     "plain": {
+      "en": "Like a bicycle or a fan, a computer works longer and better with regular care. Maintenance means keeping it clean, cool, protected and up to date.",
+      "hi": "Cycle या पंखे की तरह, कंप्यूटर भी नियमित देखभाल से ज़्यादा दिन और अच्छा चलता है। रख-रखाव का मतलब है इसे साफ़, ठंडा, सुरक्षित और अपडेट रखना।"
+     },
+     "body": [
+      {
+       "en": "Cleaning: switch off first. Clean the keyboard with a soft brush or by gently tipping out crumbs; wipe the screen with a dry, soft, lint-free cloth (never spray water onto it); keep food and drinks away.",
+       "hi": "सफ़ाई: पहले बंद करो। Keyboard को मुलायम brush से या धीरे से उल्टा करके टुकड़े निकालकर साफ़ करो; screen को सूखे, मुलायम, बिना रोएँ वाले कपड़े से पोंछो (उस पर कभी पानी मत छिड़को); खाना-पीना दूर रखो।"
+      },
+      {
+       "en": "Heat and power: keep air vents open, do not use a laptop on a bed or cushion, shut down properly from the menu, use a surge protector or UPS, and do not keep a laptop battery charging all the time.",
+       "hi": "गर्मी और बिजली: हवा के छेद खुले रखो, laptop को बिस्तर या गद्दी पर मत चलाओ, menu से ठीक तरह shut down करो, surge protector या UPS लगाओ, और laptop की battery हर समय charge पर मत रखो।"
+      },
+      {
+       "en": "Software care: install OS and antivirus updates, run a virus scan regularly, delete temporary files, empty the Recycle Bin, and uninstall programs you no longer use; this frees space and speeds up the computer.",
+       "hi": "Software की देखभाल: OS और antivirus updates install करो, नियमित virus scan चलाओ, temporary files हटाओ, Recycle Bin ख़ाली करो, और जो programs अब काम के नहीं उन्हें uninstall करो; इससे जगह बनती है और कंप्यूटर तेज़ होता है।"
+      },
+      {
+       "en": "Back up important files to a pen drive, external disk or cloud storage, so a copy survives if the computer fails.",
+       "hi": "ज़रूरी files का backup pen drive, external disk या cloud storage पर रखो, ताकि कंप्यूटर ख़राब हो तो copy बची रहे।"
+      }
+     ],
+     "board": {
+      "en": "Computer maintenance includes cleaning, keeping it cool and powered safely, installing updates, scanning for viruses, removing unwanted files and programs, and backing up data.",
+      "hi": "कंप्यूटर के रख-रखाव में सफ़ाई, उसे ठंडा और बिजली से सुरक्षित रखना, updates install करना, virus scan, बेकार files और programs हटाना, और data का backup शामिल हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Computer maintenance",
+      "hi": "कंप्यूटर का रख-रखाव"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 317\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"317\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"10\" y=\"12\" width=\"340\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"180\" y=\"32\" class=\"b14\" text-anchor=\"middle\"/><rect x=\"10\" y=\"50\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"50\" width=\"96\" height=\"48\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"58\" y=\"78\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k3\" x=\"118\" y=\"70\" class=\"r\"/><text data-t=\"k4\" x=\"118\" y=\"87\" class=\"r\"/><rect x=\"8\" y=\"48\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:0.00s\"/><rect x=\"10\" y=\"105\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"105\" width=\"96\" height=\"31\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k5\" x=\"58\" y=\"125\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k6\" x=\"118\" y=\"125\" class=\"r\"/><rect x=\"8\" y=\"103\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:1.60s\"/><rect x=\"10\" y=\"143\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"143\" width=\"96\" height=\"48\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"k7\" x=\"58\" y=\"172\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k8\" x=\"118\" y=\"163\" class=\"r\"/><text data-t=\"k9\" x=\"118\" y=\"180\" class=\"r\"/><rect x=\"8\" y=\"141\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:3.20s\"/><rect x=\"10\" y=\"198\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"198\" width=\"96\" height=\"31\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"k10\" x=\"58\" y=\"218\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k11\" x=\"118\" y=\"218\" class=\"r\"/><rect x=\"8\" y=\"196\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:4.80s\"/><rect x=\"10\" y=\"236\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"236\" width=\"96\" height=\"31\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"k12\" x=\"58\" y=\"256\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k13\" x=\"118\" y=\"256\" class=\"r\"/><rect x=\"8\" y=\"234\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:6.40s\"/><rect x=\"10\" y=\"274\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"274\" width=\"96\" height=\"31\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k14\" x=\"58\" y=\"294\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k15\" x=\"118\" y=\"294\" class=\"r\"/><rect x=\"8\" y=\"272\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:8.00s\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Maintenance: regular care",
+       "hi": "मेंटेनेंस: नियमित देखभाल"
+      },
+      "k2": {
+       "en": "Clean",
+       "hi": "सफ़ाई"
+      },
+      "k3": {
+       "en": "brush the keyboard,",
+       "hi": "keyboard पर brush,"
+      },
+      "k4": {
+       "en": "dry cloth on the screen",
+       "hi": "screen पर सूखा कपड़ा"
+      },
+      "k5": {
+       "en": "Keep cool",
+       "hi": "ठंडा रखो"
+      },
+      "k6": {
+       "en": "open vents, hard flat surface",
+       "hi": "खुले छेद, सख़्त समतल जगह"
+      },
+      "k7": {
+       "en": "Power",
+       "hi": "बिजली"
+      },
+      "k8": {
+       "en": "shut down properly,",
+       "hi": "ठीक"
+      },
+      "k9": {
+       "en": "surge protector",
+       "hi": "तरह shut down, surge protector"
+      },
+      "k10": {
+       "en": "Update",
+       "hi": "अपडेट"
+      },
+      "k11": {
+       "en": "OS and antivirus updates",
+       "hi": "OS और antivirus updates"
+      },
+      "k12": {
+       "en": "Free space",
+       "hi": "जगह बनाओ"
+      },
+      "k13": {
+       "en": "delete temporary files, uninstall",
+       "hi": "temporary files हटाओ, uninstall"
+      },
+      "k14": {
+       "en": "Backup",
+       "hi": "बैकअप"
+      },
+      "k15": {
+       "en": "copy important files elsewhere",
+       "hi": "ज़रूरी files कहीं और copy करो"
+      }
+     },
+     "caption": {
+      "en": "Little and often keeps a computer healthy for years.",
+      "hi": "थोड़ा और बार-बार करने से कंप्यूटर सालों ठीक रहता है।"
+     },
+     "alt": {
+      "en": "Six rows of maintenance tasks: clean, keep cool, power, update, free space and backup.",
+      "hi": "रख-रखाव के छह काम: सफ़ाई, ठंडा रखना, बिजली, अपडेट, जगह बनाना और backup।"
+     },
+     "notice": [
+      {
+       "en": "Switch off before cleaning.",
+       "hi": "सफ़ाई से पहले बंद करो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Make a maintenance plan for Tara's shop computer.",
+      "hi": "तारा की दुकान के कंप्यूटर के लिए रख-रखाव की योजना बनाओ।"
+     },
+     "steps": [
+      {
+       "en": "Sticky keys: switch off, tip out crumbs, brush the keyboard; no eating at the counter.",
+       "hi": "चिपकती keys: बंद करो, टुकड़े निकालो, keyboard पर brush; counter पर खाना नहीं।"
+      },
+      {
+       "en": "Loud fan: clear dust from the vents and keep the computer on a hard surface with space around it.",
+       "hi": "शोर वाला पंखा: छेदों से धूल हटाओ और कंप्यूटर को आसपास जगह के साथ सख़्त सतह पर रखो।"
+      },
+      {
+       "en": "Disk almost full and slow: back up bills first, then delete temporary files, empty the Recycle Bin, uninstall unused programs, install updates and run a virus scan.",
+       "hi": "Disk लगभग भरी और धीमा: पहले bills का backup, फिर temporary files हटाओ, Recycle Bin ख़ाली करो, बेकार programs uninstall करो, updates install करो और virus scan चलाओ।"
+      }
+     ],
+     "answer": {
+      "en": "Clean, cool, free space, update, scan and back up.",
+      "hi": "सफ़ाई, ठंडक, जगह, अपडेट, scan और backup।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: which step must come before deleting files to free space?",
+       "hi": "अब तुम: जगह बनाने के लिए files हटाने से पहले कौन-सा क़दम ज़रूरी है?"
+      },
+      "shown": [
+       {
+        "en": "Protect what matters first.",
+        "hi": "पहले ज़रूरी चीज़ बचाओ।"
+       }
+      ],
+      "item": {
+       "id": "t05-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "First step:",
+        "hi": "पहला क़दम:"
+       },
+       "options": [
+        {
+         "en": "Empty the Recycle Bin",
+         "hi": "Recycle Bin ख़ाली करना"
+        },
+        {
+         "en": "Back up important files",
+         "hi": "ज़रूरी files का backup"
+        },
+        {
+         "en": "Buy a new computer",
+         "hi": "नया कंप्यूटर ख़रीदना"
+        },
+        {
+         "en": "Turn off updates",
+         "hi": "Updates बंद करना"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Do that after the backup.",
+         "hi": "Backup के बाद करो।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "Not needed.",
+         "hi": "ज़रूरी नहीं।"
+        },
+        {
+         "en": "Harmful.",
+         "hi": "नुक़सानदेह।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-care",
+     "before": {
+      "en": "Sort nine habits into good care and harmful habits.",
+      "hi": "नौ आदतों को अच्छी देखभाल और नुक़सान वाली आदतों में छाँटो।"
+     },
+     "after": {
+      "en": "Brushing, dry cloths, proper shut-down, updates and backups help; food, water sprays, pulling the plug and blocked vents harm.",
+      "hi": "Brush, सूखा कपड़ा, ठीक shut down, updates और backups मदद करते हैं; खाना, पानी छिड़कना, plug खींचना और बंद छेद नुक़सान करते हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t05-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why uninstall programs you no longer use?",
+       "hi": "जो programs अब इस्तेमाल नहीं करते उन्हें uninstall क्यों करें?"
+      },
+      "options": [
+       {
+        "en": "It cleans the screen",
+        "hi": "इससे screen साफ़ होती है"
+       },
+       {
+        "en": "It adds viruses",
+        "hi": "इससे virus आते हैं"
+       },
+       {
+        "en": "It frees storage space and can speed up the computer",
+        "hi": "इससे storage में जगह बनती है और कंप्यूटर तेज़ हो सकता है"
+       },
+       {
+        "en": "It is never useful",
+        "hi": "यह कभी काम का नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It helps.",
+        "hi": "मदद करता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think of a cupboard full of things you never use.",
+      "hi": "ऐसी अलमारी सोचो जो कभी न इस्तेमाल होने वाली चीज़ों से भरी है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Spraying water or cleaner straight onto the screen cleans it best.",
+      "hi": "Screen पर सीधे पानी या cleaner छिड़कना उसे सबसे अच्छा साफ़ करता है।"
+     },
+     "right": {
+      "en": "Liquid can seep inside and damage the screen. Switch off and wipe with a dry, soft cloth; if needed, slightly dampen the cloth, not the screen.",
+      "hi": "तरल अंदर जाकर screen ख़राब कर सकता है। बंद करो और सूखे, मुलायम कपड़े से पोंछो; ज़रूरत हो तो कपड़ा हल्का गीला करो, screen नहीं।"
+     },
+     "why": {
+      "en": "Electronics and water do not mix.",
+      "hi": "Electronics और पानी साथ नहीं चलते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Switch off before cleaning; brush the keyboard; dry soft cloth for the screen.",
+       "hi": "सफ़ाई से पहले बंद करो; keyboard पर brush; screen के लिए सूखा मुलायम कपड़ा।"
+      },
+      {
+       "en": "Keep vents open; shut down properly; use a surge protector.",
+       "hi": "छेद खुले रखो; ठीक तरह shut down; surge protector लगाओ।"
+      },
+      {
+       "en": "Install updates and scan for viruses regularly.",
+       "hi": "नियमित updates install करो और virus scan चलाओ।"
+      },
+      {
+       "en": "Free space and back up important files.",
+       "hi": "जगह बनाओ और ज़रूरी files का backup रखो।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'Write any four ways to take care of a computer' (2 marks). Mix hardware care (cleaning, cooling) with software care (updates, backups).",
+      "hi": "'कंप्यूटर की देखभाल के कोई चार तरीक़े लिखो' (2 मार्क्स) आ सकता है। Hardware देखभाल (सफ़ाई, ठंडक) और software देखभाल (updates, backups) मिलाकर लिखो।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Clean the keyboard and vents, keep it on a hard surface, back up the bills, free space by deleting temporary files and unused programs, install updates and run a virus scan. Then keep a regular routine so it does not slow down again.",
+      "hi": "Keyboard और छेद साफ़ करो, सख़्त सतह पर रखो, bills का backup लो, temporary files और बेकार programs हटाकर जगह बनाओ, updates install करो और virus scan चलाओ। फिर नियमित दिनचर्या रखो ताकि यह फिर धीमा न हो।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What should you do before cleaning a computer?",
+       "hi": "कंप्यूटर साफ़ करने से पहले क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Open many programs",
+        "hi": "कई programs खोलो"
+       },
+       {
+        "en": "Spray water on it",
+        "hi": "उस पर पानी छिड़को"
+       },
+       {
+        "en": "Unplug the mouse only",
+        "hi": "सिर्फ़ mouse निकालो"
+       },
+       {
+        "en": "Switch it off",
+        "hi": "उसे बंद करो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "Switch off fully.",
+        "hi": "पूरा बंद करो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is best for wiping a screen?",
+       "hi": "Screen पोंछने के लिए सबसे अच्छा क्या है?"
+      },
+      "options": [
+       {
+        "en": "A dry, soft, lint-free cloth",
+        "hi": "सूखा, मुलायम, बिना रोएँ वाला कपड़ा"
+       },
+       {
+        "en": "Sandpaper",
+        "hi": "रेगमाल"
+       },
+       {
+        "en": "A wet sponge dripping water",
+        "hi": "पानी टपकाता गीला स्पंज"
+       },
+       {
+        "en": "A newspaper",
+        "hi": "अख़बार"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Scratches.",
+        "hi": "खरोंच।"
+       },
+       {
+        "en": "Water can seep in.",
+        "hi": "पानी अंदर जा सकता है।"
+       },
+       {
+        "en": "Can scratch and leave ink.",
+        "hi": "खरोंच और स्याही।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why keep a laptop's air vents open?",
+       "hi": "Laptop के हवा के छेद खुले क्यों रखें?"
+      },
+      "options": [
+       {
+        "en": "To let dust in",
+        "hi": "ताकि धूल अंदर जाए"
+       },
+       {
+        "en": "To stop it from overheating",
+        "hi": "ताकि वह ज़्यादा गर्म न हो"
+       },
+       {
+        "en": "To charge faster",
+        "hi": "तेज़ charge के लिए"
+       },
+       {
+        "en": "No reason",
+        "hi": "कोई कारण नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Heat harms it.",
+        "hi": "गर्मी नुक़सान करती है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A surge protector protects a computer from…",
+       "hi": "Surge protector कंप्यूटर को किससे बचाता है?"
+      },
+      "options": [
+       {
+        "en": "viruses",
+        "hi": "virus से"
+       },
+       {
+        "en": "dust",
+        "hi": "धूल से"
+       },
+       {
+        "en": "sudden jumps in electric power",
+        "hi": "बिजली में अचानक उछाल से"
+       },
+       {
+        "en": "spam email",
+        "hi": "spam email से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Antivirus does that.",
+        "hi": "वह antivirus करता है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Kabir's computer says the disk is almost full. Which step frees space safely?",
+       "hi": "कबीर का कंप्यूटर कहता है disk लगभग भरी है। कौन-सा क़दम सुरक्षित तरीक़े से जगह बनाता है?"
+      },
+      "options": [
+       {
+        "en": "Delete the operating system",
+        "hi": "Operating system delete करो"
+       },
+       {
+        "en": "Turn off the antivirus",
+        "hi": "Antivirus बंद करो"
+       },
+       {
+        "en": "Pull out the plug",
+        "hi": "Plug खींचो"
+       },
+       {
+        "en": "Delete temporary files and uninstall unused programs",
+        "hi": "Temporary files हटाओ और बेकार programs uninstall करो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "Harmful.",
+        "hi": "नुक़सानदेह।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q009",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Keeping a second copy of files on a pen drive is a…",
+       "hi": "Files की दूसरी copy pen drive पर रखना है…"
+      },
+      "options": [
+       {
+        "en": "backup",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "virus",
+        "hi": "वायरस"
+       },
+       {
+        "en": "driver",
+        "hi": "ड्राइवर"
+       },
+       {
+        "en": "update",
+        "hi": "अपडेट"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two computers are the same age. One was shut down properly, updated and cleaned; the other was not. Which is likely to work better, and why?",
+       "hi": "दो कंप्यूटर बराबर पुराने हैं। एक को ठीक तरह shut down, अपडेट और साफ़ किया गया; दूसरे को नहीं। कौन बेहतर चलेगा, और क्यों?"
+      },
+      "options": [
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "The cared-for one: maintenance prevents damage and slowdowns",
+        "hi": "देखभाल वाला: रख-रखाव नुक़सान और धीमापन रोकता है"
+       },
+       {
+        "en": "The neglected one",
+        "hi": "बिना देखभाल वाला"
+       },
+       {
+        "en": "Neither will work",
+        "hi": "कोई नहीं चलेगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Care makes a difference.",
+        "hi": "देखभाल से फ़र्क़ पड़ता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q011",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why install updates?",
+       "hi": "Updates क्यों install करें?"
+      },
+      "options": [
+       {
+        "en": "They delete all files",
+        "hi": "ये सारी files हटाते हैं"
+       },
+       {
+        "en": "They are always harmful",
+        "hi": "ये हमेशा नुक़सानदेह हैं"
+       },
+       {
+        "en": "They fix problems and security weaknesses",
+        "hi": "ये दिक़्क़तें और सुरक्षा की कमज़ोरियाँ ठीक करते हैं"
+       },
+       {
+        "en": "They clean the keyboard",
+        "hi": "ये keyboard साफ़ करते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Computer security: threats and protection",
+    "hi": "कंप्यूटर सुरक्षा: ख़तरे और बचाव"
+   },
+   "short": {
+    "en": "Know the threats, use the protections",
+    "hi": "ख़तरे पहचानो, बचाव अपनाओ"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6"
+   ],
+   "outcomes": [
+    {
+     "en": "Identify common threats to a computer and data.",
+     "hi": "कंप्यूटर और data के आम ख़तरे पहचानो।"
+    },
+    {
+     "en": "Describe ways to protect data and privacy.",
+     "hi": "Data और privacy बचाने के तरीक़े बताओ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Virus",
+     "hi": "वायरस (virus)",
+     "gloss": {
+      "en": "harmful program that spreads through files",
+      "hi": "files से फैलने वाला नुक़सानदेह program"
+     }
+    },
+    {
+     "en": "Phishing",
+     "hi": "फ़िशिंग (phishing)",
+     "gloss": {
+      "en": "fake messages to steal details",
+      "hi": "details चुराने वाले नक़ली संदेश"
+     }
+    },
+    {
+     "en": "Antivirus",
+     "hi": "एंटीवायरस (antivirus)",
+     "gloss": {
+      "en": "software that finds and removes malware",
+      "hi": "malware ढूँढकर हटाने वाला software"
+     }
+    },
+    {
+     "en": "Password",
+     "hi": "पासवर्ड (password)",
+     "gloss": {
+      "en": "secret word that protects an account",
+      "hi": "account बचाने वाला गुप्त शब्द"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "t06-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which maintenance task blocks new threats?",
+       "hi": "रख-रखाव का कौन-सा काम नए ख़तरे रोकता है?"
+      },
+      "options": [
+       {
+        "en": "Installing antivirus updates",
+        "hi": "Antivirus updates install करना"
+       },
+       {
+        "en": "Brushing the keyboard",
+        "hi": "Keyboard पर brush"
+       },
+       {
+        "en": "Keeping vents open",
+        "hi": "छेद खुले रखना"
+       },
+       {
+        "en": "Emptying the bin",
+        "hi": "Bin ख़ाली करना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That cleans.",
+        "hi": "वह साफ़ करता है।"
+       },
+       {
+        "en": "That cools.",
+        "hi": "वह ठंडा रखता है।"
+       },
+       {
+        "en": "That frees space.",
+        "hi": "वह जगह बनाता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 5: computer care",
+      "hi": "Topic 5: कंप्यूटर की देखभाल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Aman gets a message: 'You won a free phone! Send your bank OTP to claim it within 10 minutes.' The same week a friend's laptop starts showing pop-up ads everywhere after installing a 'free' game from an unknown site.",
+      "hi": "अमन को संदेश मिलता है: 'आपने मुफ़्त phone जीता है! 10 मिनट में पाने के लिए अपना bank OTP भेजें।' उसी हफ़्ते एक दोस्त के laptop पर किसी अनजान site से 'मुफ़्त' game install करने के बाद हर जगह pop-up ads आने लगते हैं।"
+     },
+     "question": {
+      "en": "What are these two threats, and how can they be avoided?",
+      "hi": "ये दोनों ख़तरे क्या हैं, और इनसे कैसे बचें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Common threats and simple defences",
+      "hi": "आम ख़तरे और आसान बचाव"
+     },
+     "plain": {
+      "en": "Malware (malicious software) is software made to harm a computer or steal data. Other threats trick people rather than machines. Knowing the main kinds helps you avoid them.",
+      "hi": "Malware (नुक़सानदेह software) वह software है जो कंप्यूटर को नुक़सान पहुँचाने या data चुराने के लिए बनाया जाता है। कुछ ख़तरे मशीनों की जगह लोगों को धोखा देते हैं। मुख्य प्रकार जानने से उनसे बचने में मदद मिलती है।"
+     },
+     "body": [
+      {
+       "en": "Virus: attaches to files and spreads when they are opened. Worm: copies itself across networks without anyone opening a file. Trojan horse: looks like useful software but hides harmful code.",
+       "hi": "Virus: files से जुड़ता है और उन्हें खोलने पर फैलता है। Worm: बिना कोई file खोले network में ख़ुद की copies बनाता है। Trojan horse: काम का software लगता है पर अंदर नुक़सानदेह code छिपाता है।"
+      },
+      {
+       "en": "Spyware: secretly records what you do and type. Adware: fills the screen with unwanted ads. Phishing: fake emails, messages or sites that trick you into giving passwords, OTPs or bank details.",
+       "hi": "Spyware: चुपचाप रिकॉर्ड करता है तुम क्या करते और टाइप करते हो। Adware: screen को अनचाहे ads से भर देता है। Phishing: नक़ली emails, संदेश या sites जो धोखे से passwords, OTP या bank details ले लेते हैं।"
+      },
+      {
+       "en": "Protection: use strong passwords (long, with letters, numbers and symbols) and never share passwords or OTPs; keep the OS and antivirus updated; use a firewall; download only from trusted, official sources; do not open unknown attachments, links or pen drives; check for the padlock and https at the start of a website address before entering details; back up data; log out of shared computers.",
+       "hi": "बचाव: मज़बूत passwords (लंबे, अक्षर, नंबर और symbols के साथ) रखो और passwords या OTP कभी साझा मत करो; OS और antivirus अपडेट रखो; firewall इस्तेमाल करो; सिर्फ़ भरोसेमंद, official जगहों से download करो; अनजान attachments, links या pen drives मत खोलो; details डालने से पहले website के पते की शुरुआत में padlock और https देखो; data का backup रखो; साझा कंप्यूटर पर log out करो।"
+      },
+      {
+       "en": "Real banks and companies never ask for your OTP or password by message or call. Any message that creates panic and asks for these is a warning sign.",
+       "hi": "असली बैंक और companies कभी संदेश या call से तुम्हारा OTP या password नहीं माँगते। जो संदेश घबराहट पैदा करके ये माँगे, वह चेतावनी का संकेत है।"
+      }
+     ],
+     "board": {
+      "en": "Threats include viruses, worms, Trojan horses, spyware, adware and phishing; protect data with strong secret passwords, updates, antivirus, a firewall, trusted downloads, care with links and drives, and backups.",
+      "hi": "ख़तरों में virus, worm, Trojan horse, spyware, adware और phishing शामिल हैं; data को मज़बूत गुप्त passwords, updates, antivirus, firewall, भरोसेमंद downloads, links और drives में सावधानी, और backups से बचाओ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Threats and protection",
+      "hi": "ख़तरे और बचाव"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 334\"><style>.r{font-size:13px;fill:#1C1B1A}.b{font-size:13px;font-weight:700;fill:#1C1B1A}.r14{font-size:14px;fill:#1C1B1A}.b14{font-size:14px;font-weight:700;fill:#1C1B1A}.b15{font-size:15px;font-weight:700;fill:#1C1B1A}.hl{opacity:0;animation:hl 6s infinite}@keyframes hl{0%{opacity:0}4%{opacity:1}18%{opacity:1}24%{opacity:0}100%{opacity:0}}.fl{stroke-dasharray:6 4;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}.pu{animation:pu 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pu{50%{transform:scale(1.08)}}</style><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#1C1B1A\"/></marker></defs><rect width=\"360\" height=\"334\" rx=\"14\" fill=\"#FFFDF9\"/><rect x=\"10\" y=\"12\" width=\"340\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"180\" y=\"32\" class=\"b14\" text-anchor=\"middle\"/><rect x=\"10\" y=\"50\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"50\" width=\"118\" height=\"31\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"69\" y=\"70\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k3\" x=\"140\" y=\"70\" class=\"r\"/><rect x=\"8\" y=\"48\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:0.00s\"/><rect x=\"10\" y=\"88\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"88\" width=\"118\" height=\"31\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"k4\" x=\"69\" y=\"108\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k5\" x=\"140\" y=\"108\" class=\"r\"/><rect x=\"8\" y=\"86\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:1.60s\"/><rect x=\"10\" y=\"126\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"126\" width=\"118\" height=\"48\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"k6\" x=\"69\" y=\"146\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k7\" x=\"69\" y=\"163\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k8\" x=\"140\" y=\"154\" class=\"r\"/><rect x=\"8\" y=\"124\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:3.20s\"/><rect x=\"10\" y=\"181\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"181\" width=\"118\" height=\"48\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"k9\" x=\"69\" y=\"201\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k10\" x=\"69\" y=\"218\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k11\" x=\"140\" y=\"210\" class=\"r\"/><rect x=\"8\" y=\"179\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:4.80s\"/><rect x=\"10\" y=\"236\" width=\"340\" height=\"31\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"236\" width=\"118\" height=\"31\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"k12\" x=\"69\" y=\"256\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k13\" x=\"140\" y=\"256\" class=\"r\"/><rect x=\"8\" y=\"234\" width=\"344\" height=\"35\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:6.40s\"/><rect x=\"10\" y=\"274\" width=\"340\" height=\"48\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"274\" width=\"118\" height=\"48\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"k14\" x=\"69\" y=\"302\" class=\"b\" text-anchor=\"middle\"/><text data-t=\"k15\" x=\"140\" y=\"294\" class=\"r\"/><text data-t=\"k16\" x=\"140\" y=\"311\" class=\"r\"/><rect x=\"8\" y=\"272\" width=\"344\" height=\"52\" rx=\"12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"hl\" style=\"animation-duration:9.6s;animation-delay:8.00s\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Know the threat, use the protection",
+       "hi": "ख़तरा पहचानो, बचाव अपनाओ"
+      },
+      "k2": {
+       "en": "Virus",
+       "hi": "Virus (वायरस)"
+      },
+      "k3": {
+       "en": "spreads when infected files open",
+       "hi": "संक्रमित files खुलने पर फैलता है"
+      },
+      "k4": {
+       "en": "Worm",
+       "hi": "Worm (वर्म)"
+      },
+      "k5": {
+       "en": "copies itself across networks",
+       "hi": "network में ख़ुद की copies बनाता है"
+      },
+      "k6": {
+       "en": "Trojan",
+       "hi": "ट्रोजन horse"
+      },
+      "k7": {
+       "en": "horse",
+       "hi": "(ट्रोजन)"
+      },
+      "k8": {
+       "en": "looks useful, hides harm",
+       "hi": "काम का लगता है, नुक़सान छिपाता है"
+      },
+      "k9": {
+       "en": "Spyware,",
+       "hi": "स्पाइवेयर,"
+      },
+      "k10": {
+       "en": "adware",
+       "hi": "एडवेयर"
+      },
+      "k11": {
+       "en": "watches you; floods ads",
+       "hi": "तुम्हें देखता है; ads भरता है"
+      },
+      "k12": {
+       "en": "Phishing",
+       "hi": "Phishing (फ़िशिंग)"
+      },
+      "k13": {
+       "en": "fake message asks for OTP",
+       "hi": "नक़ली संदेश OTP माँगता है"
+      },
+      "k14": {
+       "en": "Protect",
+       "hi": "बचाव"
+      },
+      "k15": {
+       "en": "password, antivirus,",
+       "hi": "पासवर्ड, एंटीवायरस,"
+      },
+      "k16": {
+       "en": "updates, backup",
+       "hi": "updates, बैकअप"
+      }
+     },
+     "caption": {
+      "en": "Never share a password or OTP; keep everything updated.",
+      "hi": "Password या OTP कभी साझा मत करो; सब कुछ अपडेट रखो।"
+     },
+     "alt": {
+      "en": "Six rows: five kinds of threat with how each works, and the main protections.",
+      "hi": "छह rows: पाँच तरह के ख़तरे और वे कैसे काम करते हैं, और मुख्य बचाव।"
+     },
+     "notice": [
+      {
+       "en": "A firewall blocks unwanted network traffic.",
+       "hi": "Firewall अनचाहा network traffic रोकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Name the two threats in Aman's story and give a protection for each.",
+      "hi": "अमन की कहानी के दोनों ख़तरों के नाम और हर एक का बचाव बताओ।"
+     },
+     "steps": [
+      {
+       "en": "'Free phone, send your OTP in 10 minutes': phishing, using a prize and panic. Protection: never share an OTP; delete the message and report it.",
+       "hi": "'मुफ़्त phone, 10 मिनट में OTP भेजो': phishing, इनाम और घबराहट के सहारे। बचाव: OTP कभी साझा मत करो; संदेश delete करो और report करो।"
+      },
+      {
+       "en": "Pop-up ads after a 'free' game from an unknown site: adware, probably hidden inside the game, like a Trojan horse.",
+       "hi": "अनजान site के 'मुफ़्त' game के बाद pop-up ads: adware, शायद game के अंदर छिपा, Trojan horse की तरह।"
+      },
+      {
+       "en": "Protection for the laptop: uninstall the game, run an antivirus scan, and download only from official stores.",
+       "hi": "Laptop का बचाव: game uninstall करो, antivirus scan चलाओ, और सिर्फ़ official stores से download करो।"
+      }
+     ],
+     "answer": {
+      "en": "Phishing tricks the person; adware arrived through an untrusted download.",
+      "hi": "Phishing व्यक्ति को धोखा देता है; adware अनजान download से आया।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: which password is strongest?",
+       "hi": "अब तुम: कौन-सा password सबसे मज़बूत है?"
+      },
+      "shown": [
+       {
+        "en": "Long, mixed and not personal.",
+        "hi": "लंबा, मिला-जुला और निजी नहीं।"
+       }
+      ],
+      "item": {
+       "id": "t06-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Strongest password:",
+        "hi": "सबसे मज़बूत password:"
+       },
+       "options": [
+        {
+         "en": "aman2010",
+         "hi": "aman2010 वाला"
+        },
+        {
+         "en": "River7!Lamp#Moon",
+         "hi": "River7!Lamp#Moon वाला"
+        },
+        {
+         "en": "123456",
+         "hi": "123456 वाला"
+        },
+        {
+         "en": "password",
+         "hi": "password वाला"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Name and year are easy to guess.",
+         "hi": "नाम और साल का अंदाज़ा आसान।"
+        },
+        {
+         "en": "Right: long and mixed.",
+         "hi": "सही: लंबा और मिला-जुला।"
+        },
+        {
+         "en": "Very common.",
+         "hi": "बहुत आम।"
+        },
+        {
+         "en": "The most guessed of all.",
+         "hi": "सबसे ज़्यादा अंदाज़ा लगने वाला।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c10-artificial_intelligence-aiemp-ch03-safety",
+     "before": {
+      "en": "Make safe choices about a password, a suspicious email, an unknown pen drive and an update at an office.",
+      "hi": "Office में password, शक वाले email, अनजान pen drive और update के बारे में सुरक्षित चुनाव करो।"
+     },
+     "after": {
+      "en": "Strong passwords, ignoring phishing, avoiding unknown drives and installing updates keep data safe.",
+      "hi": "मज़बूत passwords, phishing अनदेखा करना, अनजान drives से बचना और updates install करना data सुरक्षित रखते हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t06-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How is a worm different from a virus?",
+       "hi": "Worm, virus से कैसे अलग है?"
+      },
+      "options": [
+       {
+        "en": "A worm is harmless",
+        "hi": "Worm नुक़सानदेह नहीं"
+       },
+       {
+        "en": "They are exactly the same",
+        "hi": "दोनों बिल्कुल एक जैसे"
+       },
+       {
+        "en": "A worm spreads by itself across networks; a virus needs an infected file to be opened",
+        "hi": "Worm network में ख़ुद फैलता है; virus को संक्रमित file खुलनी चाहिए"
+       },
+       {
+        "en": "A virus shows ads",
+        "hi": "Virus ads दिखाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It can harm.",
+        "hi": "यह नुक़सान कर सकता है।"
+       },
+       {
+        "en": "They spread differently.",
+        "hi": "ये अलग तरह से फैलते हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is adware.",
+        "hi": "वह adware है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think about whether a person must open something.",
+      "hi": "सोचो क्या किसी को कुछ खोलना पड़ता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Only careless people get phishing messages, so I am safe.",
+      "hi": "Phishing संदेश सिर्फ़ लापरवाह लोगों को आते हैं, इसलिए मैं सुरक्षित हूँ।"
+     },
+     "right": {
+      "en": "Phishing messages are sent to millions of people and can look real. Anyone can receive them; what keeps you safe is never sharing passwords or OTPs and checking before you click.",
+      "hi": "Phishing संदेश लाखों लोगों को भेजे जाते हैं और असली लग सकते हैं। ये किसी को भी आ सकते हैं; सुरक्षित वही रखता है कि passwords या OTP कभी साझा न करो और click से पहले जाँचो।"
+     },
+     "why": {
+      "en": "Pause, check the sender, and ask a trusted adult if unsure.",
+      "hi": "रुको, भेजने वाले को जाँचो, और शक हो तो किसी भरोसेमंद बड़े से पूछो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Threats: virus, worm, Trojan horse, spyware, adware, phishing.",
+       "hi": "ख़तरे: virus, worm, Trojan horse, spyware, adware, phishing।"
+      },
+      {
+       "en": "Use strong passwords; never share passwords or OTPs.",
+       "hi": "मज़बूत passwords रखो; passwords या OTP कभी साझा मत करो।"
+      },
+      {
+       "en": "Keep the OS and antivirus updated; use a firewall.",
+       "hi": "OS और antivirus अपडेट रखो; firewall इस्तेमाल करो।"
+      },
+      {
+       "en": "Download from trusted sources; avoid unknown links and drives; back up.",
+       "hi": "भरोसेमंद जगह से download करो; अनजान links और drives से बचो; backup रखो।"
+      }
+     ]
+    },
+    {
+     "type": "examtip",
+     "tip": {
+      "en": "Expect 'Name any three threats to a computer' or 'Write four ways to protect data' (2 marks each). For threats, add one line on how each works.",
+      "hi": "'कंप्यूटर के कोई तीन ख़तरे बताओ' या 'Data बचाने के चार तरीक़े लिखो' (हर एक 2 मार्क्स) आ सकता है। ख़तरों के साथ एक लाइन लिखो कि हर एक कैसे काम करता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The message is phishing: a fake prize and a 10-minute deadline to steal an OTP; never share it. The pop-ups are adware from an untrusted download; uninstall it, scan with antivirus and download only from official stores.",
+      "hi": "संदेश phishing है: OTP चुराने के लिए नक़ली इनाम और 10 मिनट की समय-सीमा; इसे कभी साझा मत करो। Pop-ups अनजान download से आया adware है; उसे uninstall करो, antivirus से scan करो और सिर्फ़ official stores से download करो।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "At work, every job runs on an operating system. Knowing its interface, keeping files named and organised, using file operations correctly, caring for the machine and protecting data make you a confident and safe computer user in any field.",
+      "hi": "काम पर हर काम operating system पर चलता है। उसका interface जानना, files को नाम देकर व्यवस्थित रखना, file operations सही इस्तेमाल करना, मशीन की देखभाल करना और data बचाना तुम्हें किसी भी क्षेत्र में भरोसेमंद और सुरक्षित कंप्यूटर user बनाता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A program that looks useful but hides harmful code is a…",
+       "hi": "जो program काम का लगे पर नुक़सानदेह code छिपाए, वह है…"
+      },
+      "options": [
+       {
+        "en": "firewall",
+        "hi": "फ़ायरवॉल"
+       },
+       {
+        "en": "backup",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "driver",
+        "hi": "ड्राइवर"
+       },
+       {
+        "en": "Trojan horse",
+        "hi": "ट्रोजन horse"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That protects.",
+        "hi": "वह बचाता है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Software that floods the screen with unwanted ads is…",
+       "hi": "Screen को अनचाहे ads से भरने वाला software है…"
+      },
+      "options": [
+       {
+        "en": "adware",
+        "hi": "एडवेयर"
+       },
+       {
+        "en": "antivirus",
+        "hi": "एंटीवायरस"
+       },
+       {
+        "en": "an update",
+        "hi": "अपडेट"
+       },
+       {
+        "en": "a GUI",
+        "hi": "जीयूआई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Phishing tries to…",
+       "hi": "Phishing कोशिश करता है…"
+      },
+      "options": [
+       {
+        "en": "clean the computer",
+        "hi": "कंप्यूटर साफ़ करने की"
+       },
+       {
+        "en": "trick people into giving passwords or bank details",
+        "hi": "धोखे से passwords या bank details लेने की"
+       },
+       {
+        "en": "speed up the internet",
+        "hi": "internet तेज़ करने की"
+       },
+       {
+        "en": "update the OS",
+        "hi": "OS अपडेट करने की"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A caller says he is from your bank and asks for your OTP. You should…",
+       "hi": "एक caller कहता है वह तुम्हारे बैंक से है और OTP माँगता है। तुम्हें…"
+      },
+      "options": [
+       {
+        "en": "give it quickly",
+        "hi": "जल्दी दे देना चाहिए"
+       },
+       {
+        "en": "give half of it",
+        "hi": "आधा दे देना चाहिए"
+       },
+       {
+        "en": "refuse and hang up; banks never ask for OTPs",
+        "hi": "मना करके call काटना चाहिए; बैंक कभी OTP नहीं माँगते"
+       },
+       {
+        "en": "post it online",
+        "hi": "online डालना चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which spreads across a network without anyone opening a file?",
+       "hi": "कौन बिना किसी के file खोले network में फैलता है?"
+      },
+      "options": [
+       {
+        "en": "A virus",
+        "hi": "वायरस"
+       },
+       {
+        "en": "A backup",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "A folder",
+        "hi": "फ़ोल्डर"
+       },
+       {
+        "en": "A worm",
+        "hi": "वर्म"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A virus needs an opened file.",
+        "hi": "Virus को खुली file चाहिए।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q009",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which helps protect a computer from malware?",
+       "hi": "कौन कंप्यूटर को malware से बचाने में मदद करता है?"
+      },
+      "options": [
+       {
+        "en": "Updated antivirus software",
+        "hi": "अपडेट किया हुआ antivirus software"
+       },
+       {
+        "en": "Sharing passwords",
+        "hi": "Passwords साझा करना"
+       },
+       {
+        "en": "Unknown pen drives",
+        "hi": "अनजान pen drives"
+       },
+       {
+        "en": "Turning off updates",
+        "hi": "Updates बंद करना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Harmful.",
+        "hi": "नुक़सानदेह।"
+       },
+       {
+        "en": "Risky.",
+        "hi": "जोखिम वाला।"
+       },
+       {
+        "en": "Harmful.",
+        "hi": "नुक़सानदेह।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Riya uses the same simple password for every account. One site is hacked. What is the risk?",
+       "hi": "रिया हर account के लिए एक ही आसान password रखती है। एक site hack होती है। जोखिम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Only that site is affected",
+        "hi": "सिर्फ़ वही site"
+       },
+       {
+        "en": "All her accounts can be opened with that password",
+        "hi": "उस password से उसके सारे accounts खोले जा सकते हैं"
+       },
+       {
+        "en": "No risk",
+        "hi": "कोई जोखिम नहीं"
+       },
+       {
+        "en": "Her screen breaks",
+        "hi": "उसकी screen टूटती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The same password works elsewhere.",
+        "hi": "वही password दूसरी जगह भी चलता है।"
+       },
+       {
+        "en": "Right: use different strong passwords.",
+        "hi": "सही: अलग-अलग मज़बूत passwords रखो।"
+       },
+       {
+        "en": "There is.",
+        "hi": "है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q011",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Before typing card or bank details on a website, look for…",
+       "hi": "Website पर card या bank details डालने से पहले देखो…"
+      },
+      "options": [
+       {
+        "en": "lots of pop-up ads",
+        "hi": "बहुत सारे pop-up ads"
+       },
+       {
+        "en": "a countdown timer",
+        "hi": "उल्टी गिनती का timer"
+       },
+       {
+        "en": "the padlock and https at the start of the address",
+        "hi": "पते की शुरुआत में padlock और https"
+       },
+       {
+        "en": "bright colours",
+        "hi": "चमकीले रंग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A warning sign.",
+        "hi": "चेतावनी का संकेत।"
+       },
+       {
+        "en": "A pressure trick.",
+        "hi": "दबाव की चाल।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not a safety sign.",
+        "hi": "सुरक्षा का संकेत नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-c001",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A small clinic's receptionist, Mira, keeps all files on the desktop with names like 'new1', uses Cut and Paste to put patient lists on a pen drive as a 'backup', and never installs updates. One day the computer shows many pop-ups after she installs a free screen-saver from an unknown site.",
+     "hi": "एक छोटे clinic की receptionist मीरा सारी files desktop पर 'new1' जैसे नामों से रखती है, 'backup' के लिए patient lists को Cut और Paste से pen drive पर डालती है, और कभी updates install नहीं करती। एक दिन किसी अनजान site से मुफ़्त screen-saver install करने के बाद कंप्यूटर पर बहुत pop-ups आने लगते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is wrong with her 'backup'?",
+       "hi": "उसके 'backup' में क्या ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "Cut and Paste moves the files, so there is only one copy",
+        "hi": "Cut और Paste files हटाकर ले जाता है, इसलिए एक ही copy रहती है"
+       },
+       {
+        "en": "Pen drives cannot store files",
+        "hi": "Pen drives files नहीं रख सकतीं"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "She should rename the drive",
+        "hi": "उसे drive का नाम बदलना चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a backup must be a copy.",
+        "hi": "सही: backup copy होना चाहिए।"
+       },
+       {
+        "en": "They can.",
+        "hi": "रख सकती हैं।"
+       },
+       {
+        "en": "There is no second copy.",
+        "hi": "दूसरी copy नहीं है।"
+       },
+       {
+        "en": "Not the issue.",
+        "hi": "दिक़्क़त यह नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The pop-ups are most likely caused by…",
+       "hi": "Pop-ups की सबसे संभावित वजह है…"
+      },
+      "options": [
+       {
+        "en": "a firewall",
+        "hi": "फ़ायरवॉल"
+       },
+       {
+        "en": "adware from an untrusted download",
+        "hi": "अनजान download से आया adware"
+       },
+       {
+        "en": "a full Recycle Bin",
+        "hi": "भरा Recycle Bin"
+       },
+       {
+        "en": "a dusty keyboard",
+        "hi": "धूल वाला keyboard"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A firewall protects.",
+        "hi": "Firewall बचाता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which file name would help her most?",
+       "hi": "कौन-सा file नाम उसकी सबसे ज़्यादा मदद करेगा?"
+      },
+      "options": [
+       {
+        "en": "new1.xlsx",
+        "hi": "new1.xlsx वाला"
+       },
+       {
+        "en": "final.xlsx",
+        "hi": "final.xlsx वाला"
+       },
+       {
+        "en": "patients_2026_04.xlsx",
+        "hi": "patients_2026_04.xlsx वाला"
+       },
+       {
+        "en": "aaa.xlsx",
+        "hi": "aaa.xlsx वाला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Meaningless.",
+        "hi": "बेमतलब।"
+       },
+       {
+        "en": "Meaningless.",
+        "hi": "बेमतलब।"
+       },
+       {
+        "en": "Right: meaning and date.",
+        "hi": "सही: मतलब और तारीख़।"
+       },
+       {
+        "en": "Meaningless.",
+        "hi": "बेमतलब।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which habit would most reduce security risk?",
+       "hi": "कौन-सी आदत सुरक्षा का जोखिम सबसे ज़्यादा घटाएगी?"
+      },
+      "options": [
+       {
+        "en": "Turning off antivirus",
+        "hi": "Antivirus बंद करना"
+       },
+       {
+        "en": "Sharing the password with visitors",
+        "hi": "मेहमानों से password साझा करना"
+       },
+       {
+        "en": "Using more screen-savers",
+        "hi": "और screen-savers लगाना"
+       },
+       {
+        "en": "Installing updates and downloading only from trusted sources",
+        "hi": "Updates install करना और सिर्फ़ भरोसेमंद जगह से download करना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Harmful.",
+        "hi": "नुक़सानदेह।"
+       },
+       {
+        "en": "Harmful.",
+        "hi": "नुक़सानदेह।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c002",
+    "type": "case",
+    "bloom": "understand",
+    "stem": {
+     "en": "Ana opens a word processor, a browser and a music player together, prints a letter and saves it as letter_april.docx in Documents > Letters.",
+     "hi": "अना एक साथ word processor, browser और music player खोलती है, एक पत्र print करती है और उसे Documents > Letters में letter_april.docx के नाम से save करती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which OS function lets three programs run together?",
+       "hi": "OS का कौन-सा काम तीन programs साथ चलाने देता है?"
+      },
+      "options": [
+       {
+        "en": "Process and memory management",
+        "hi": "Process और memory management"
+       },
+       {
+        "en": "Device management only",
+        "hi": "सिर्फ़ device management"
+       },
+       {
+        "en": "Backup",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "Phishing",
+        "hi": "फ़िशिंग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That handles the printer.",
+        "hi": "वह printer सँभालता है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In letter_april.docx, 'docx' is the…",
+       "hi": "letter_april.docx में 'docx' है…"
+      },
+      "options": [
+       {
+        "en": "folder",
+        "hi": "फ़ोल्डर"
+       },
+       {
+        "en": "extension",
+        "hi": "एक्सटेंशन"
+       },
+       {
+        "en": "path",
+        "hi": "पाथ"
+       },
+       {
+        "en": "driver",
+        "hi": "ड्राइवर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "'Letters' in the path is a…",
+       "hi": "Path में 'Letters' है…"
+      },
+      "options": [
+       {
+        "en": "file",
+        "hi": "फ़ाइल"
+       },
+       {
+        "en": "extension",
+        "hi": "एक्सटेंशन"
+       },
+       {
+        "en": "sub-folder of Documents",
+        "hi": "Documents का sub-folder"
+       },
+       {
+        "en": "program",
+        "hi": "प्रोग्राम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c003",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Arjun, a new office assistant, gets an email: 'Your salary account is blocked! Click this link and enter your password within 1 hour.' The sender's address is a strange mix of letters. He also finds his colleague's computer unlocked with an email open.",
+     "hi": "नए office assistant अर्जुन को email आता है: 'आपका salary account बंद है! 1 घंटे में इस link पर click करके password डालें।' भेजने वाले का पता अक्षरों का अजीब मेल है। उसे अपने सहकर्मी का कंप्यूटर भी खुला मिलता है जिसमें email खुला है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The email is an example of…",
+       "hi": "यह email किसका उदाहरण है?"
+      },
+      "options": [
+       {
+        "en": "an update",
+        "hi": "अपडेट"
+       },
+       {
+        "en": "a backup",
+        "hi": "बैकअप"
+       },
+       {
+        "en": "a GUI",
+        "hi": "जीयूआई"
+       },
+       {
+        "en": "phishing",
+        "hi": "फ़िशिंग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which clue shows it is fake?",
+       "hi": "कौन-सा संकेत बताता है कि यह नक़ली है?"
+      },
+      "options": [
+       {
+        "en": "Panic, a deadline, a strange sender and a request for a password",
+        "hi": "घबराहट, समय-सीमा, अजीब भेजने वाला और password की माँग"
+       },
+       {
+        "en": "It mentions salary",
+        "hi": "इसमें salary का ज़िक्र है"
+       },
+       {
+        "en": "It is in English",
+        "hi": "यह अंग्रेज़ी में है"
+       },
+       {
+        "en": "It arrived in the morning",
+        "hi": "यह सुबह आया"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not alone.",
+        "hi": "अकेले नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should he do about the unlocked computer?",
+       "hi": "खुले कंप्यूटर के बारे में उसे क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Read the emails",
+        "hi": "Emails पढ़ो"
+       },
+       {
+        "en": "Not read anything, and remind the colleague to lock the screen",
+        "hi": "कुछ मत पढ़ो, और सहकर्मी को screen lock करने की याद दिलाओ"
+       },
+       {
+        "en": "Delete some files",
+        "hi": "कुछ files delete करो"
+       },
+       {
+        "en": "Change the password",
+        "hi": "Password बदलो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That breaks privacy.",
+        "hi": "यह privacy तोड़ता है।"
+       },
+       {
+        "en": "Right: respect privacy.",
+        "hi": "सही: privacy का सम्मान।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Not his account.",
+        "hi": "उसका account नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c004",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school lab's computers have sticky keyboards, a loud fan, a full disk and no updates for a year. The teacher asks Dev to help plan their care.",
+     "hi": "स्कूल lab के कंप्यूटरों के keyboards चिपकते हैं, पंखा शोर करता है, disk भरी है और एक साल से updates नहीं हुए। Teacher देव से उनकी देखभाल की योजना में मदद माँगती हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Before cleaning the keyboards, Dev should…",
+       "hi": "Keyboards साफ़ करने से पहले देव को…"
+      },
+      "options": [
+       {
+        "en": "spray water on them",
+        "hi": "उन पर पानी छिड़कना चाहिए"
+       },
+       {
+        "en": "open many programs",
+        "hi": "कई programs खोलने चाहिए"
+       },
+       {
+        "en": "switch the computers off",
+        "hi": "कंप्यूटर बंद करने चाहिए"
+       },
+       {
+        "en": "remove the OS",
+        "hi": "OS हटाना चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The loud fan suggests…",
+       "hi": "शोर वाला पंखा बताता है…"
+      },
+      "options": [
+       {
+        "en": "a phishing email",
+        "hi": "फ़िशिंग ईमेल"
+       },
+       {
+        "en": "too many folders",
+        "hi": "बहुत सारे folders"
+       },
+       {
+        "en": "a strong password",
+        "hi": "मज़बूत password"
+       },
+       {
+        "en": "dust or blocked vents making it hot",
+        "hi": "धूल या बंद छेद जिससे गर्मी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which step frees disk space?",
+       "hi": "कौन-सा क़दम disk में जगह बनाता है?"
+      },
+      "options": [
+       {
+        "en": "Delete temporary files and uninstall unused programs",
+        "hi": "Temporary files हटाओ और बेकार programs uninstall करो"
+       },
+       {
+        "en": "Install more games",
+        "hi": "और games install करो"
+       },
+       {
+        "en": "Copy every file twice",
+        "hi": "हर file दो बार copy करो"
+       },
+       {
+        "en": "Turn off the monitor",
+        "hi": "Monitor बंद करो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Uses space.",
+        "hi": "जगह लेता है।"
+       },
+       {
+        "en": "Uses space.",
+        "hi": "जगह लेता है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-a005",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "Assertion (A): A GUI is easier for beginners than a CUI.",
+     "hi": "अभिकथन (A): GUI नए लोगों के लिए CUI से आसान है।"
+    },
+    "reason": {
+     "en": "Reason (R): A GUI uses icons and menus instead of typed commands.",
+     "hi": "कारण (R): GUI लिखे commands की जगह icons और menus इस्तेमाल करता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct: both A and R are true and R explains A. Both are true, and because icons and menus need no memorised commands, a GUI is easier for beginners.",
+      "hi": "सही: A और R दोनों सही हैं और R, A को समझाता है। दोनों सही हैं, और icons और menus में commands याद नहीं रखने पड़ते, इसलिए GUI नए लोगों के लिए आसान है।"
+     },
+     {
+      "en": "Not this: it would mean both A and R are true but R does not explain A. Both are true, and because icons and menus need no memorised commands, a GUI is easier for beginners.",
+      "hi": "यह नहीं: इसका मतलब होगा A और R दोनों सही हैं, पर R, A को नहीं समझाता। दोनों सही हैं, और icons और menus में commands याद नहीं रखने पड़ते, इसलिए GUI नए लोगों के लिए आसान है।"
+     },
+     {
+      "en": "Not this: it would mean A is true but R is false. Both are true, and because icons and menus need no memorised commands, a GUI is easier for beginners.",
+      "hi": "यह नहीं: इसका मतलब होगा A सही है, पर R ग़लत है। दोनों सही हैं, और icons और menus में commands याद नहीं रखने पड़ते, इसलिए GUI नए लोगों के लिए आसान है।"
+     },
+     {
+      "en": "Not this: it would mean A is false but R is true. Both are true, and because icons and menus need no memorised commands, a GUI is easier for beginners.",
+      "hi": "यह नहीं: इसका मतलब होगा A ग़लत है, पर R सही है। दोनों सही हैं, और icons और menus में commands याद नहीं रखने पड़ते, इसलिए GUI नए लोगों के लिए आसान है।"
+     }
+    ]
+   },
+   {
+    "id": "test-a006",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Assertion (A): Copy and Paste removes the file from its original place.",
+     "hi": "अभिकथन (A): Copy और Paste file को उसकी असली जगह से हटा देता है।"
+    },
+    "reason": {
+     "en": "Reason (R): Cut and Paste moves a file to a new place.",
+     "hi": "कारण (R): Cut और Paste file को नई जगह ले जाता है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Not this: it would mean both A and R are true and R explains A. A is false: Copy keeps the original. R is true: it is Cut and Paste that moves the file.",
+      "hi": "यह नहीं: इसका मतलब होगा A और R दोनों सही हैं और R, A को समझाता है। A ग़लत है: Copy असली रखता है। R सही है: Cut और Paste ही file को हटाकर ले जाता है।"
+     },
+     {
+      "en": "Not this: it would mean both A and R are true but R does not explain A. A is false: Copy keeps the original. R is true: it is Cut and Paste that moves the file.",
+      "hi": "यह नहीं: इसका मतलब होगा A और R दोनों सही हैं, पर R, A को नहीं समझाता। A ग़लत है: Copy असली रखता है। R सही है: Cut और Paste ही file को हटाकर ले जाता है।"
+     },
+     {
+      "en": "Not this: it would mean A is true but R is false. A is false: Copy keeps the original. R is true: it is Cut and Paste that moves the file.",
+      "hi": "यह नहीं: इसका मतलब होगा A सही है, पर R ग़लत है। A ग़लत है: Copy असली रखता है। R सही है: Cut और Paste ही file को हटाकर ले जाता है।"
+     },
+     {
+      "en": "Correct: A is false but R is true. A is false: Copy keeps the original. R is true: it is Cut and Paste that moves the file.",
+      "hi": "सही: A ग़लत है, पर R सही है। A ग़लत है: Copy असली रखता है। R सही है: Cut और Paste ही file को हटाकर ले जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-a007",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "Assertion (A): A worm can spread without the user opening a file.",
+     "hi": "अभिकथन (A): Worm बिना user के file खोले फैल सकता है।"
+    },
+    "reason": {
+     "en": "Reason (R): Files deleted with the Delete key go to the Recycle Bin.",
+     "hi": "कारण (R): Delete key से हटाई files Recycle Bin में जाती हैं।"
+    },
+    "answer": 1,
+    "why": [
+     {
+      "en": "Not this: it would mean both A and R are true and R explains A. Both are true, but the Recycle Bin has nothing to do with how a worm spreads.",
+      "hi": "यह नहीं: इसका मतलब होगा A और R दोनों सही हैं और R, A को समझाता है। दोनों सही हैं, पर Recycle Bin का worm के फैलने से कोई लेना-देना नहीं।"
+     },
+     {
+      "en": "Correct: both A and R are true but R does not explain A. Both are true, but the Recycle Bin has nothing to do with how a worm spreads.",
+      "hi": "सही: A और R दोनों सही हैं, पर R, A को नहीं समझाता। दोनों सही हैं, पर Recycle Bin का worm के फैलने से कोई लेना-देना नहीं।"
+     },
+     {
+      "en": "Not this: it would mean A is true but R is false. Both are true, but the Recycle Bin has nothing to do with how a worm spreads.",
+      "hi": "यह नहीं: इसका मतलब होगा A सही है, पर R ग़लत है। दोनों सही हैं, पर Recycle Bin का worm के फैलने से कोई लेना-देना नहीं।"
+     },
+     {
+      "en": "Not this: it would mean A is false but R is true. Both are true, but the Recycle Bin has nothing to do with how a worm spreads.",
+      "hi": "यह नहीं: इसका मतलब होगा A ग़लत है, पर R सही है। दोनों सही हैं, पर Recycle Bin का worm के फैलने से कोई लेना-देना नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q008",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Zoya's antivirus shows 'Last updated 14 months ago'. What is the main risk?",
+     "hi": "ज़ोया के antivirus में 'Last updated 14 months ago' दिखता है। मुख्य जोखिम क्या है?"
+    },
+    "options": [
+     {
+      "en": "The screen will crack",
+      "hi": "Screen टूट जाएगी"
+     },
+     {
+      "en": "It may not recognise newer malware",
+      "hi": "यह नए malware को नहीं पहचान सकता"
+     },
+     {
+      "en": "Files will rename themselves",
+      "hi": "Files के नाम अपने-आप बदलेंगे"
+     },
+     {
+      "en": "There is no risk",
+      "hi": "कोई जोखिम नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Unrelated.",
+      "hi": "इससे जुड़ा नहीं।"
+     },
+     {
+      "en": "Right: antivirus learns new threats through updates.",
+      "hi": "सही: antivirus updates से नए ख़तरे सीखता है।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Old definitions miss new threats.",
+      "hi": "पुरानी जानकारी नए ख़तरे छोड़ देती है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q009",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which is an operating system?",
+     "hi": "कौन-सा operating system है?"
+    },
+    "options": [
+     {
+      "en": "A pen drive",
+      "hi": "पेन ड्राइव"
+     },
+     {
+      "en": "A .jpg file",
+      "hi": ".jpg फ़ाइल"
+     },
+     {
+      "en": "Linux",
+      "hi": "लिनक्स"
+     },
+     {
+      "en": "A web page",
+      "hi": "वेब पेज"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Hardware.",
+      "hi": "Hardware।"
+     },
+     {
+      "en": "A file.",
+      "hi": "File।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q010",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Ctrl + V is used to…",
+     "hi": "Ctrl + V किसलिए है?"
+    },
+    "options": [
+     {
+      "en": "copy",
+      "hi": "Copy करने"
+     },
+     {
+      "en": "cut",
+      "hi": "Cut करने"
+     },
+     {
+      "en": "rename",
+      "hi": "नाम बदलने"
+     },
+     {
+      "en": "paste",
+      "hi": "Paste करने"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Ctrl + C.",
+      "hi": "Ctrl + C।"
+     },
+     {
+      "en": "Ctrl + X.",
+      "hi": "Ctrl + X।"
+     },
+     {
+      "en": "F2.",
+      "hi": "F2।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "test-q011",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which extension is a video?",
+     "hi": "कौन-सा extension video का है?"
+    },
+    "options": [
+     {
+      "en": ".mp4",
+      "hi": ".mp4 वाला"
+     },
+     {
+      "en": ".txt",
+      "hi": ".txt वाला"
+     },
+     {
+      "en": ".png",
+      "hi": ".png वाला"
+     },
+     {
+      "en": ".docx",
+      "hi": ".docx वाला"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Text.",
+      "hi": "Text।"
+     },
+     {
+      "en": "Picture.",
+      "hi": "चित्र।"
+     },
+     {
+      "en": "Document.",
+      "hi": "Document।"
+     }
+    ]
+   },
+   {
+    "id": "test-q012",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Spyware…",
+     "hi": "स्पाइवेयर…"
+    },
+    "options": [
+     {
+      "en": "cleans the screen",
+      "hi": "screen साफ़ करता है"
+     },
+     {
+      "en": "secretly records what you do",
+      "hi": "चुपचाप रिकॉर्ड करता है तुम क्या करते हो"
+     },
+     {
+      "en": "backs up files",
+      "hi": "files का backup लेता है"
+     },
+     {
+      "en": "speeds up the computer",
+      "hi": "कंप्यूटर तेज़ करता है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q013",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is part of computer maintenance?",
+     "hi": "कंप्यूटर के रख-रखाव का हिस्सा कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "Eating over the keyboard",
+      "hi": "Keyboard के ऊपर खाना"
+     },
+     {
+      "en": "Blocking the vents",
+      "hi": "छेद बंद करना"
+     },
+     {
+      "en": "Running a virus scan regularly",
+      "hi": "नियमित virus scan चलाना"
+     },
+     {
+      "en": "Pulling the plug while working",
+      "hi": "चलते में plug खींचना"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Harmful.",
+      "hi": "नुक़सानदेह।"
+     },
+     {
+      "en": "Harmful.",
+      "hi": "नुक़सानदेह।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Harmful.",
+      "hi": "नुक़सानदेह।"
+     }
+    ]
+   },
+   {
+    "id": "test-q014",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In a CUI, instructions are given by…",
+     "hi": "CUI में निर्देश कैसे दिए जाते हैं?"
+    },
+    "options": [
+     {
+      "en": "clicking icons",
+      "hi": "icons पर click करके"
+     },
+     {
+      "en": "tapping a touch screen",
+      "hi": "touch screen tap करके"
+     },
+     {
+      "en": "dragging windows",
+      "hi": "windows खींचकर"
+     },
+     {
+      "en": "typing commands",
+      "hi": "commands टाइप करके"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "GUI.",
+      "hi": "GUI।"
+     },
+     {
+      "en": "GUI.",
+      "hi": "GUI।"
+     },
+     {
+      "en": "GUI.",
+      "hi": "GUI।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "test-q015",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which password is strongest?",
+     "hi": "कौन-सा password सबसे मज़बूत है?"
+    },
+    "options": [
+     {
+      "en": "Tea@Garden2026!Sky",
+      "hi": "Tea@Garden2026!Sky वाला"
+     },
+     {
+      "en": "riya123",
+      "hi": "riya123 वाला"
+     },
+     {
+      "en": "qwerty",
+      "hi": "qwerty वाला"
+     },
+     {
+      "en": "11111111",
+      "hi": "11111111 वाला"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Weak.",
+      "hi": "कमज़ोर।"
+     },
+     {
+      "en": "Very common.",
+      "hi": "बहुत आम।"
+     },
+     {
+      "en": "Weak.",
+      "hi": "कमज़ोर।"
+     }
+    ]
+   },
+   {
+    "id": "test-s016",
+    "type": "short",
+    "bloom": "remember",
+    "q": {
+     "en": "Write any four functions of an operating system.",
+     "hi": "Operating system के कोई चार काम लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Process management (shares the processor), memory management (gives RAM to programs), file management (stores and organises files), device management (controls devices), security (passwords and permissions), user interface.",
+     "hi": "Process management (processor बाँटना), memory management (programs को RAM देना), file management (files रखना और व्यवस्थित करना), device management (devices चलाना), security (passwords और permissions), user interface।"
+    },
+    "rubric": [
+     {
+      "en": "Two correct functions.",
+      "hi": "दो सही काम।"
+     },
+     {
+      "en": "Four correct functions.",
+      "hi": "चार सही काम।"
+     }
+    ]
+   },
+   {
+    "id": "test-s017",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Differentiate between CUI and GUI with one example each.",
+     "hi": "CUI और GUI में एक-एक उदाहरण के साथ अंतर बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A CUI takes typed commands, uses little memory and is harder for beginners (MS-DOS). A GUI uses icons, menus and windows, needs more memory and is easier to learn (Windows, Android).",
+     "hi": "CUI लिखे commands लेता है, कम memory लेता है और नए लोगों के लिए मुश्किल है (MS-DOS)। GUI icons, menus और windows इस्तेमाल करता है, ज़्यादा memory लेता है और सीखना आसान है (Windows, Android)।"
+    },
+    "rubric": [
+     {
+      "en": "Correct difference.",
+      "hi": "सही अंतर।"
+     },
+     {
+      "en": "One example of each.",
+      "hi": "हर एक का एक उदाहरण।"
+     }
+    ]
+   },
+   {
+    "id": "test-s018",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the difference between Delete and Shift + Delete?",
+     "hi": "Delete और Shift + Delete में क्या अंतर है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Delete sends the file to the Recycle Bin, from where it can be restored. Shift + Delete removes it permanently without using the Recycle Bin.",
+     "hi": "Delete file को Recycle Bin में भेजता है, जहाँ से वापस लाई जा सकती है। Shift + Delete उसे Recycle Bin के बिना हमेशा के लिए हटाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Delete explained.",
+      "hi": "Delete समझाया।"
+     },
+     {
+      "en": "Shift + Delete explained.",
+      "hi": "Shift + Delete समझाया।"
+     }
+    ]
+   },
+   {
+    "id": "test-s019",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write four ways to protect your data and privacy online.",
+     "hi": "Online अपना data और privacy बचाने के चार तरीक़े लिखो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Use strong, different passwords and never share passwords or OTPs; keep the OS and antivirus updated; do not open unknown links, attachments or pen drives; download only from trusted sources; back up data; log out of shared computers.",
+     "hi": "मज़बूत, अलग-अलग passwords रखो और passwords या OTP कभी साझा मत करो; OS और antivirus अपडेट रखो; अनजान links, attachments या pen drives मत खोलो; सिर्फ़ भरोसेमंद जगह से download करो; data का backup रखो; साझा कंप्यूटर पर log out करो।"
+    },
+    "rubric": [
+     {
+      "en": "Two correct ways.",
+      "hi": "दो सही तरीक़े।"
+     },
+     {
+      "en": "Four correct ways.",
+      "hi": "चार सही तरीक़े।"
+     }
+    ]
+   },
+   {
+    "id": "test-l020",
+    "type": "long",
+    "bloom": "create",
+    "q": {
+     "en": "You are setting up a computer for a small tailoring shop. Explain (a) what the operating system will do and which interface suits the owner, (b) how you will name and organise the shop's files, (c) which file operations you will use for a backup, (d) a care routine for the machine, and (e) how you will protect the shop's data.",
+     "hi": "तुम एक छोटी सिलाई की दुकान के लिए कंप्यूटर तैयार कर रहे हो। समझाओ (a) operating system क्या करेगा और मालिक के लिए कौन-सा interface ठीक है, (b) दुकान की files के नाम और व्यवस्था कैसे रखोगे, (c) backup के लिए कौन-से file operations लोगे, (d) मशीन की देखभाल की दिनचर्या, और (e) दुकान का data कैसे बचाओगे।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "(a) The OS manages processes, memory, files, devices such as the printer, and security; a GUI suits the owner because icons are easy to learn. (b) Folders such as Orders, Bills and Customers, with year sub-folders, and names like bill_2026_05.pdf. (c) Copy and Paste the folders to a pen drive or cloud storage every week, never Cut, so the originals stay. (d) Switch off before cleaning; brush the keyboard; dry cloth for the screen; keep vents open; shut down properly; use a surge protector; delete temporary files monthly. (e) A strong password that is not shared, OS and antivirus updates, downloads only from official stores, no unknown links or pen drives, and never sharing OTPs.",
+     "hi": "(a) OS processes, memory, files, printer जैसे devices और security सँभालेगा; मालिक के लिए GUI ठीक है क्योंकि icons सीखना आसान है। (b) Orders, Bills और Customers जैसे folders, साल के sub-folders के साथ, और bill_2026_05.pdf जैसे नाम। (c) हर हफ़्ते folders को pen drive या cloud storage पर Copy और Paste करो, कभी Cut नहीं, ताकि असली files रहें। (d) सफ़ाई से पहले बंद करो; keyboard पर brush; screen के लिए सूखा कपड़ा; छेद खुले रखो; ठीक तरह shut down; surge protector; हर महीने temporary files हटाओ। (e) मज़बूत password जो साझा न हो, OS और antivirus updates, सिर्फ़ official stores से downloads, अनजान links या pen drives नहीं, और OTP कभी साझा नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "OS functions and suitable interface.",
+      "hi": "OS के काम और सही interface।"
+     },
+     {
+      "en": "File names and folders.",
+      "hi": "File नाम और folders।"
+     },
+     {
+      "en": "Copy, not cut, for backup.",
+      "hi": "Backup के लिए copy, cut नहीं।"
+     },
+     {
+      "en": "Care routine.",
+      "hi": "देखभाल की दिनचर्या।"
+     },
+     {
+      "en": "Data protection steps.",
+      "hi": "Data बचाने के क़दम।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "aiemp",
+  "syllabus": "CBSE Employability Skills (Part A), Class X 2026-27 curriculum, Unit 3: ICT Skills-II — operating system and its functions, user interface, basic file operations, computer care and maintenance, computer security and privacy",
+  "marks": "CBSE gives marks per unit for Part A (Employability Skills); this chapter claims no marks for single questions."
+ }
+}

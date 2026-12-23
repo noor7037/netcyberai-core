@@ -26,7 +26,8 @@
    "title": "Unity and no pride in wealth",
    "labs": [
     "c10-hindi_b-jhsp1-ch03-great-givers",
-    "c10-hindi_b-jhsp1-ch03-word-hunt"
+    "c10-hindi_b-jhsp1-ch03-word-hunt",
+    "c10-hindi_b-jhsp1-ch03-insaan"
    ],
    "why_no_lab": null
   },
@@ -387,6 +388,278 @@
      "say": {
       "en": "Use \"परोपकार\" in a sentence about your own home or school.",
       "hi": "\"परोपकार\" शब्द से अपने घर या स्कूल पर एक वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi_b-jhsp1-ch03-insaan",
+   "topic": "3.3",
+   "template": "rachna",
+   "title": {
+    "en": "A true human, or one who grazes alone?",
+    "hi": "सच्चा मनुष्य या अकेला चरने वाला?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Which way of living does this card show?",
+     "hi": "यह कार्ड जीने का कौन-सा ढंग दिखाता है?"
+    },
+    "bins": [
+     {
+      "id": "manushya",
+      "label": {
+       "en": "A true human (मनुष्य)",
+       "hi": "सच्चा मनुष्य"
+      }
+     },
+     {
+      "id": "pashu",
+      "label": {
+       "en": "Self-only (पशु-प्रवृत्ति)",
+       "hi": "पशु-प्रवृत्ति"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "help",
+      "text": {
+       "en": "Stops to help a hurt stranger on the road",
+       "hi": "सड़क पर घायल अजनबी की मदद के लिए रुकना"
+      },
+      "bin": "manushya",
+      "why": {
+       "en": "Living for another person is what the poem calls human.",
+       "hi": "दूसरे के लिए जीना ही कविता में मनुष्यता है।"
+      }
+     },
+     {
+      "id": "share",
+      "text": {
+       "en": "Shares lunch with a friend who forgot his",
+       "hi": "टिफ़िन भूल गए दोस्त के साथ खाना बाँटना"
+      },
+      "bin": "manushya",
+      "why": {
+       "en": "Like Rantidev, even a small giving counts.",
+       "hi": "रंतिदेव की तरह, छोटा-सा देना भी गिना जाता है।"
+      }
+     },
+     {
+      "id": "together",
+      "text": {
+       "en": "Lifts others up while moving ahead",
+       "hi": "आगे बढ़ते हुए दूसरों को भी साथ उठाना"
+      },
+      "bin": "manushya",
+      "why": {
+       "en": "The poet wants us to rise together, leaning on each other.",
+       "hi": "कवि चाहते हैं कि हम एक-दूसरे का सहारा बनकर साथ उठें।"
+      }
+     },
+     {
+      "id": "kin",
+      "text": {
+       "en": "Treats every person as a brother or sister",
+       "hi": "हर इंसान को भाई-बहन मानना"
+      },
+      "bin": "manushya",
+      "why": {
+       "en": "\"मनुष्य मात्र बंधु है\" is the poem's big idea.",
+       "hi": "\"मनुष्य मात्र बंधु है\" कविता का बड़ा विचार है।"
+      }
+     },
+     {
+      "id": "graze",
+      "text": {
+       "en": "Eats and earns only for himself",
+       "hi": "सिर्फ़ अपने लिए खाना-कमाना"
+      },
+      "bin": "pashu",
+      "why": {
+       "en": "Grazing only for oneself is called the animal way.",
+       "hi": "सिर्फ़ अपने लिए चरना पशु-प्रवृत्ति कहा गया है।"
+      }
+     },
+     {
+      "id": "proud",
+      "text": {
+       "en": "Feels big because of a little money",
+       "hi": "थोड़े-से पैसों पर ख़ुद को बड़ा समझना"
+      },
+      "bin": "pashu",
+      "why": {
+       "en": "The poem warns: do not be blind with pride over small wealth.",
+       "hi": "कविता चेताती है: तुच्छ धन के घमंड में अंधे मत बनो।"
+      }
+     },
+     {
+      "id": "ignore",
+      "text": {
+       "en": "Walks past a friend's sorrow",
+       "hi": "दोस्त का दुख देखकर भी आगे निकल जाना"
+      },
+      "bin": "pashu",
+      "why": {
+       "en": "It is wrong, the poet says, when a brother does not ease a brother's pain.",
+       "hi": "कवि कहते हैं, अनर्थ है अगर बंधु ही बंधु का दुख न हरे।"
+      }
+     },
+     {
+      "id": "alone",
+      "text": {
+       "en": "Lives so that no one gains from him",
+       "hi": "ऐसे जीना कि उससे किसी का काम न बने"
+      },
+      "bin": "pashu",
+      "why": {
+       "en": "The poem asks us not to live so that one is of no use to another.",
+       "hi": "कविता कहती है कि ऐसे मत जियो कि एक से दूसरे का काम न सरे।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bin:*",
+     "expect": "sorted:*",
+     "say": {
+      "en": "Read the card. Is it the way of a true human, or of one who lives for himself?",
+      "hi": "कार्ड पढ़ो। यह सच्चे मनुष्य का ढंग है या सिर्फ़ अपने लिए जीने वाले का?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Someone feels very big because he has a little more money. What would the poet say?",
+      "hi": "किसी के पास थोड़े ज़्यादा पैसे हैं और वह ख़ुद को बहुत बड़ा समझता है। कवि क्या कहेंगे?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "Do not be proud of small wealth",
+       "hi": "थोड़े धन पर घमंड मत करो"
+      },
+      {
+       "id": "yes",
+       "en": "Money makes him a true human",
+       "hi": "धन से वह सच्चा मनुष्य बन गया"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "bin:*",
+     "expect": "sorted:proud",
+     "say": {
+      "en": "Now place the money card.",
+      "hi": "अब पैसे वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Gupt gives a test for being human: do you live for others? Eating and earning only for yourself is what an animal also does. Pride over wealth is foolish because no one is truly alone or truly rich: God is with all. The way forward is to walk together and lean on each other.",
+      "hi": "गुप्त जी मनुष्य होने की एक कसौटी देते हैं: क्या तुम दूसरों के लिए जीते हो? सिर्फ़ अपने लिए खाना-कमाना तो पशु भी करता है। धन का घमंड बेकार है, क्योंकि कोई सच में अनाथ नहीं: ईश्वर सबके साथ है। आगे बढ़ने का रास्ता है साथ चलना और एक-दूसरे का सहारा बनना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:*",
+     "expect": "all-sorted",
+     "say": {
+      "en": "Sort all the cards.",
+      "hi": "सारे कार्ड छाँटो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does \"पशु-प्रवृत्ति\" mean in the poem?",
+        "hi": "कविता में \"पशु-प्रवृत्ति\" का क्या अर्थ है?"
+       },
+       "options": [
+        {
+         "en": "Living only for oneself",
+         "hi": "सिर्फ़ अपने लिए जीना"
+        },
+        {
+         "en": "Loving animals",
+         "hi": "जानवरों से प्रेम करना"
+        },
+        {
+         "en": "Working on a farm",
+         "hi": "खेत में काम करना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "An animal grazes for itself; a human lives for others too.",
+        "hi": "पशु अपने लिए चरता है; मनुष्य दूसरों के लिए भी जीता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem is not about pets or animals at all.",
+         "hi": "कविता पालतू जानवरों की बात नहीं करती।"
+        },
+        {
+         "en": "Farm work is honest work, not selfishness.",
+         "hi": "खेत का काम मेहनत है, स्वार्थ नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why should no one be proud of wealth, says the poet?",
+        "hi": "कवि के अनुसार धन पर घमंड क्यों नहीं करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Wealth is small and God stands with everyone",
+         "hi": "धन तुच्छ है और ईश्वर सबके साथ है"
+        },
+        {
+         "en": "Wealth always grows by itself",
+         "hi": "धन अपने-आप बढ़ता रहता है"
+        },
+        {
+         "en": "Rich people never help",
+         "hi": "अमीर लोग कभी मदद नहीं करते"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "He calls wealth तुच्छ and says no one is अनाथ, since the Lord of the three worlds is with all.",
+        "hi": "वे धन को तुच्छ कहते हैं और कहते हैं कोई अनाथ नहीं, क्योंकि त्रिलोकनाथ सबके साथ हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The poem says nothing about wealth growing by itself.",
+         "hi": "कविता धन के अपने-आप बढ़ने की बात नहीं करती।"
+        },
+        {
+         "en": "The poem blames pride, not every rich person.",
+         "hi": "कविता घमंड को दोष देती है, हर अमीर को नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of one thing you did this week only for someone else. Which line of the poem does it fit?",
+      "hi": "इस हफ़्ते तुमने कोई एक काम सिर्फ़ किसी और के लिए किया हो, उसे याद करो। वह कविता की किस बात से मेल खाता है?"
      }
     }
    ]

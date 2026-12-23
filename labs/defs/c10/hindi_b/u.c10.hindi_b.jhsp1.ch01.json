@@ -26,15 +26,18 @@
    "n": "1.3",
    "title": "Words of the sakhis",
    "labs": [
-    "c10-hindi_b-jhsp1-ch01-word-hunt"
+    "c10-hindi_b-jhsp1-ch01-word-hunt",
+    "c10-hindi_b-jhsp1-ch01-forms"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
    "title": "Doha form and rhythm",
-   "labs": [],
-   "why_no_lab": "The two-line doha rhythm is learned by reciting aloud with the teacher or an audio recording."
+   "labs": [
+    "c10-hindi_b-jhsp1-ch01-tuk"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -448,6 +451,506 @@
      "say": {
       "en": "Use \"शीतल\" in a line about a cool evening, and \"वाणी\" in a line about a teacher you like.",
       "hi": "\"शीतल\" से ठंडी शाम पर एक पंक्ति और \"वाणी\" से अपने पसंदीदा शिक्षक पर एक पंक्ति बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi_b-jhsp1-ch01-forms",
+   "topic": "1.3",
+   "template": "rachna",
+   "title": {
+    "en": "Kabir's word, today's word",
+    "hi": "कबीर का शब्द, आज का शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "left": {
+     "en": "Kabir's form",
+     "hi": "कबीर का रूप"
+    },
+    "right": {
+     "en": "Today's form",
+     "hi": "आज का रूप"
+    },
+    "ask": {
+     "en": "Which word do we use for it today?",
+     "hi": "आज हम इसके लिए कौन-सा शब्द बोलते हैं?"
+    },
+    "pairs": [
+     {
+      "id": "bani",
+      "a": {
+       "en": "बाँणी",
+       "hi": "बाँणी"
+      },
+      "b": {
+       "en": "वाणी (speech)",
+       "hi": "वाणी"
+      },
+      "why": {
+       "en": "In Kabir's spoken form व is said as ब and न as ण; today we write वाणी.",
+       "hi": "कबीर की बोली में व की जगह ब बोला गया है; आज हम वाणी लिखते हैं।"
+      }
+     },
+     {
+      "id": "sital",
+      "a": {
+       "en": "सीतल",
+       "hi": "सीतल"
+      },
+      "b": {
+       "en": "शीतल (cool)",
+       "hi": "शीतल"
+      },
+      "why": {
+       "en": "Spoken Hindi often turns श into स; the book form is शीतल.",
+       "hi": "बोलचाल में श अक्सर स हो जाता है; किताबी रूप शीतल है।"
+      }
+     },
+     {
+      "id": "pani",
+      "a": {
+       "en": "पाँणीं",
+       "hi": "पाँणीं"
+      },
+      "b": {
+       "en": "पानी (water)",
+       "hi": "पानी"
+      },
+      "why": {
+       "en": "Rajasthani-Punjabi speech uses ण where we say न.",
+       "hi": "राजस्थानी-पंजाबी बोली में न की जगह ण आता है।"
+      }
+     },
+     {
+      "id": "saban",
+      "a": {
+       "en": "साबण",
+       "hi": "साबण"
+      },
+      "b": {
+       "en": "साबुन (soap)",
+       "hi": "साबुन"
+      },
+      "why": {
+       "en": "The same ण for न, and the vowel is plain.",
+       "hi": "यहाँ भी न की जगह ण बोला गया है।"
+      }
+     },
+     {
+      "id": "akhir",
+      "a": {
+       "en": "अषिर",
+       "hi": "अषिर"
+      },
+      "b": {
+       "en": "अक्षर (letter, word)",
+       "hi": "अक्षर"
+      },
+      "why": {
+       "en": "Old writing used ष for the sound ख; अषिर is अक्षर.",
+       "hi": "पुरानी लिखावट में ख की आवाज़ के लिए ष लिखा जाता था; अषिर यानी अक्षर।"
+      }
+     },
+     {
+      "id": "aapna",
+      "a": {
+       "en": "आपणाँ",
+       "hi": "आपणाँ"
+      },
+      "b": {
+       "en": "अपना (one's own)",
+       "hi": "अपना"
+      },
+      "why": {
+       "en": "आपणाँ is the western spoken form of अपना.",
+       "hi": "आपणाँ अपना का पश्चिमी बोली वाला रूप है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:bani",
+     "say": {
+      "en": "Tap today's form of the lit word.",
+      "hi": "चमकते शब्द का आज का रूप टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Kabir writes पाँणीं. Which everyday word is this?",
+      "hi": "कबीर पाँणीं लिखते हैं। यह रोज़ का कौन-सा शब्द है?"
+     },
+     "options": [
+      {
+       "id": "pani",
+       "en": "पानी (water)",
+       "hi": "पानी"
+      },
+      {
+       "id": "pran",
+       "en": "प्राण (life)",
+       "hi": "प्राण"
+      },
+      {
+       "id": "pan",
+       "en": "पान (betel leaf)",
+       "hi": "पान"
+      }
+     ],
+     "answer": "pani"
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:pani",
+     "say": {
+      "en": "Now match it.",
+      "hi": "अब इसका जोड़ा बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Kabir wandered and spoke to common people, so his sakhis carry the sounds of many regions: ण for न, स for श, ष for ख. This mixed tongue is called सधुक्कड़ी. The board often asks for the \"प्रचलित रूप\" (the form used today) of such words.",
+      "hi": "कबीर घूमते रहे और आम लोगों से बोलते रहे, इसलिए उनकी साखियों में कई इलाक़ों की आवाज़ें हैं: न की जगह ण, श की जगह स, ख की जगह ष। इस मिली-जुली भाषा को सधुक्कड़ी कहते हैं। बोर्ड अक्सर ऐसे शब्दों का \"प्रचलित रूप\" पूछता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other words.",
+      "hi": "बाक़ी शब्दों के जोड़े बनाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the प्रचलित रूप of अषिर?",
+        "hi": "अषिर का प्रचलित रूप क्या है?"
+       },
+       "options": [
+        {
+         "en": "अक्षर",
+         "hi": "अक्षर"
+        },
+        {
+         "en": "आशीष",
+         "hi": "आशीष"
+        },
+        {
+         "en": "असर",
+         "hi": "असर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "अषिर is अक्षर: in \"एकै अषिर पीव का\", one word of love.",
+        "hi": "अषिर यानी अक्षर: प्रेम का एक अक्षर।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "आशीष means a blessing; the sound and meaning differ.",
+         "hi": "आशीष यानी आशीर्वाद; ध्वनि और अर्थ दोनों अलग हैं।"
+        },
+        {
+         "en": "असर means effect; it has no क्ष sound.",
+         "hi": "असर यानी प्रभाव; इसमें क्ष की ध्वनि नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do Kabir's words look different from book Hindi?",
+        "hi": "कबीर के शब्द किताबी हिंदी से अलग क्यों दिखते हैं?"
+       },
+       "options": [
+        {
+         "en": "He used the mixed spoken tongue of the people he met",
+         "hi": "उन्होंने उन लोगों की मिली-जुली बोली ली जिनसे वे मिलते थे"
+        },
+        {
+         "en": "He wrote in Sanskrit",
+         "hi": "उन्होंने संस्कृत में लिखा"
+        },
+        {
+         "en": "He made spelling mistakes",
+         "hi": "उनसे वर्तनी की ग़लतियाँ हुईं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Kabir's language is सधुक्कड़ी, a mix of many regional tongues.",
+        "hi": "कबीर की भाषा सधुक्कड़ी है, कई इलाक़ों की बोलियों का मेल।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Sanskrit would be the opposite: bookish, not spoken.",
+         "hi": "संस्कृत तो उलटी है: किताबी, बोलचाल की नहीं।"
+        },
+        {
+         "en": "These are the true sounds of speech, not mistakes.",
+         "hi": "ये बोलचाल की असली ध्वनियाँ हैं, ग़लतियाँ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one word your grandparents say differently from the book, like पाणी or सीतल. Write both forms side by side.",
+      "hi": "कोई एक शब्द ढूँढो जो तुम्हारे दादा-दादी किताब से अलग बोलते हैं, जैसे पाणी या सीतल। दोनों रूप साथ-साथ लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-hindi_b-jhsp1-ch01-tuk",
+   "topic": "1.4",
+   "template": "rachna",
+   "title": {
+    "en": "The rhyme that closes a doha",
+    "hi": "दोहे को बाँधने वाली तुक"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "role": "tuk",
+    "ask": {
+     "en": "Tap the two words that rhyme at the end of charans 2 and 4",
+     "hi": "दूसरे और चौथे चरण के अंत के दो तुक वाले शब्द टैप करो"
+    },
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "मन",
+       "का",
+       "आपा",
+       "खोइ।",
+       "औरन",
+       "कौं",
+       "सुख",
+       "होइ॥"
+      ],
+      "hits": [
+       3,
+       7
+      ],
+      "en": "(ऐसी बाँणी बोलिये,) lose the pride of the mind; (अपना तन सीतल करै,) give joy to others.",
+      "notes": {
+       "2": {
+        "en": "आपा means ego; it does not end the charan.",
+        "hi": "आपा यानी अहंकार; इस पर चरण ख़त्म नहीं होता।"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "मृग",
+       "ढूँढै",
+       "बन",
+       "माँहि।",
+       "दुनियाँ",
+       "देखै",
+       "नाँहिं॥"
+      ],
+      "hits": [
+       3,
+       6
+      ],
+      "en": "(कस्तूरी कुंडलि बसै,) the deer hunts in the forest; (ऐसैं घटि घटि राँम है,) the world does not see.",
+      "notes": {
+       "2": {
+        "en": "बन means forest; the charan goes on after it.",
+        "hi": "बन यानी जंगल; चरण इसके बाद भी चलता है।"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "words": [
+       "पंडित",
+       "भया",
+       "न",
+       "कोइ।",
+       "पढ़ै",
+       "सु",
+       "पंडित",
+       "होइ॥"
+      ],
+      "hits": [
+       3,
+       7
+      ],
+      "en": "(पोथी पढ़ि पढ़ि जग मुवा,) no one became wise; (ऐकै अषिर पीव का,) who reads it becomes wise.",
+      "notes": {
+       "0": {
+        "en": "पंडित comes twice, but at the start of a charan, not at its end.",
+        "hi": "पंडित दो बार आया है, पर चरण की शुरुआत में, अंत में नहीं।"
+       }
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s1",
+     "say": {
+      "en": "Here are the 2nd and 4th charans of the first sakhi. Tap the last word of each.",
+      "hi": "यहाँ पहली साखी का दूसरा और चौथा चरण है। हर एक का आख़िरी शब्द टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In a doha, where does the rhyme fall?",
+      "hi": "दोहे में तुक कहाँ आती है?"
+     },
+     "options": [
+      {
+       "id": "end",
+       "en": "At the end of both lines",
+       "hi": "दोनों पंक्तियों के अंत में"
+      },
+      {
+       "id": "start",
+       "en": "At the start of each line",
+       "hi": "हर पंक्ति की शुरुआत में"
+      },
+      {
+       "id": "none",
+       "en": "A doha has no rhyme",
+       "hi": "दोहे में तुक नहीं होती"
+      }
+     ],
+     "answer": "end"
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s2",
+     "say": {
+      "en": "Now the musk-deer doha.",
+      "hi": "अब कस्तूरी मृग वाला दोहा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A doha has two lines. Each line has a pause in the middle, so there are four parts (चरण). Charans 2 and 4, the ends of the two lines, close on the same sound: खोइ / होइ, माँहि / नाँहिं, कोइ / होइ. That ring at the end makes a sakhi easy to remember and to say again.",
+      "hi": "दोहे में दो पंक्तियाँ होती हैं। हर पंक्ति के बीच में एक विराम होता है, इसलिए चार चरण बनते हैं। दूसरा और चौथा चरण, यानी दोनों पंक्तियों का अंत, एक ही ध्वनि पर ख़त्म होता है: खोइ / होइ, माँहि / नाँहिं, कोइ / होइ। अंत की यही गूँज साखी को याद रखने और दोहराने में आसान बनाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Last one: the book doha.",
+      "hi": "आख़िरी: पोथी वाला दोहा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pair rhymes in \"पोथी पढ़ि पढ़ि जग मुवा...\"?",
+        "hi": "\"पोथी पढ़ि पढ़ि जग मुवा...\" में कौन-सा जोड़ा तुक मिलाता है?"
+       },
+       "options": [
+        {
+         "en": "कोइ / होइ",
+         "hi": "कोइ / होइ"
+        },
+        {
+         "en": "मुवा / पीव",
+         "hi": "मुवा / पीव"
+        },
+        {
+         "en": "पोथी / पंडित",
+         "hi": "पोथी / पंडित"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The two lines end on कोइ and होइ.",
+        "hi": "दोनों पंक्तियाँ कोइ और होइ पर ख़त्म होती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "मुवा is a mid-line pause and पीव is inside the line.",
+         "hi": "मुवा बीच का विराम है और पीव पंक्ति के भीतर है।"
+        },
+        {
+         "en": "These are first words, and they do not share an ending sound.",
+         "hi": "ये शुरुआती शब्द हैं और इनकी आख़िरी ध्वनि नहीं मिलती।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why did sakhis travel by mouth so easily?",
+        "hi": "साखियाँ ज़ुबानी इतनी आसानी से क्यों फैलीं?"
+       },
+       "options": [
+        {
+         "en": "Two short rhymed lines are easy to remember",
+         "hi": "दो छोटी तुकबंद पंक्तियाँ आसानी से याद हो जाती हैं"
+        },
+        {
+         "en": "They were printed in every village",
+         "hi": "वे हर गाँव में छपती थीं"
+        },
+        {
+         "en": "They were very long stories",
+         "hi": "वे बहुत लंबी कहानियाँ थीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Short form plus rhyme makes a doha stick in memory.",
+        "hi": "छोटा रूप और तुक मिलकर दोहे को याद में बिठा देते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Kabir's sayings spread by voice, long before print reached villages.",
+         "hi": "कबीर की बातें आवाज़ से फैलीं, गाँवों में छपाई बहुत बाद में पहुँची।"
+        },
+        {
+         "en": "A doha is the opposite of long: two lines only.",
+         "hi": "दोहा लंबा नहीं होता: सिर्फ़ दो पंक्तियाँ।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say one doha aloud slowly and clap at the pause in the middle of each line. Then say it fast. Which way sounds more like a song?",
+      "hi": "एक दोहा धीरे-धीरे ज़ोर से बोलो और हर पंक्ति के बीच के विराम पर ताली बजाओ। फिर तेज़ी से बोलो। कौन-सा ढंग गीत जैसा लगता है?"
      }
     }
    ]
