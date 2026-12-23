@@ -84,6 +84,9 @@ const nextConfig = {
       '/family/tech/**/*': ['./content/tech/**'],
       '/api/family/tech/**/*': ['./content/tech/**'],
       '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/meta.json'],
+      // The live tutor call (C656): the open chapter's text for its brief, and the book search its tool asks for.
+      '/api/family/voice/call/token': ['./reader/content/**/search.json'],
+      '/api/family/voice/call/tool': ['./reader/content/**/search.json'],
     },
   },
   // PDF.js's worker (AI marking's upload screen, C350) is a file the build copies into /_next/static/media. It is

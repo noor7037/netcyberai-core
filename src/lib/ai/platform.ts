@@ -918,7 +918,11 @@ async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input:
   const checked = await checkProfile(db, ctx, profileId, 'realtime', env, testing);
   if (!checked.ok) return checked;
   const { profile, row, chain, providers } = checked;
-  const usable = await usableLinks(db, chain, providers, env, (p) => realtimeAdapterFor(p));
+  // A relayed provider's key never becomes a phone's token (C656): prepareRelayedCall below is its only door.
+  const usable = await usableLinks(db, chain, providers, env, (p) => {
+    const a = realtimeAdapterFor(p);
+    return a?.relayed ? null : a;
+  });
   if (usable.length === 0) return { ok: false, reason: 'not_switched_on' };
   const ledger = ledgerOf(ctx, profile, row);
   const { admitted: ready, skipped } = await gateLinks(db, usable);
@@ -961,6 +965,44 @@ async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input:
     return { result: { ok: false, reason: 'failed' }, record };
   };
   return { ok: true, session: { send } };
+}
+
+// ---- the relayed live voice (C656) -----------------------------------------------------------------------------------
+
+// Whether the profile's own route goes through our relay (its first provider gives no token a phone may hold).
+export async function isRelayedRoute(db: Sql, profileId: ProfileId): Promise<boolean> {
+  const row = await profileRow(db, profileId);
+  const chain = row ? chainOf(row) : null;
+  return !!chain && realtimeAdapterFor(chain[0].provider)?.relayed === true;
+}
+
+// The same gates as a token (switched on, cleared for minors on the whole chain, capable, a key that opens, the
+// circuit, one place from the family's daily requests), for the server's own relay. `apiKey` is for that relay alone:
+// it must never reach a phone or a log. Counted and written to the ledger here, in the caller's transaction, as the
+// block is handed to the relay (what the relay's own session then does is not seen here).
+export type RelayedCall = { ok: true; provider: string; model: string; apiKey: string } | { ok: false; reason: AiRefusal };
+export async function prepareRelayedCall(db: Sql, ctx: AiContext, profileId: ProfileId): Promise<RelayedCall> {
+  const env = process.env;
+  const testing = await testingModeOn(db);
+  const checked = await checkProfile(db, ctx, profileId, 'realtime', env, testing);
+  if (!checked.ok) return checked;
+  const { profile, row, chain, providers } = checked;
+  const usable = await usableLinks(db, chain, providers, env, (p) => {
+    const a = realtimeAdapterFor(p);
+    return a?.relayed ? a : null;
+  });
+  if (usable.length === 0) return { ok: false, reason: 'not_switched_on' };
+  const ledger = ledgerOf(ctx, profile, row);
+  const { admitted, skipped } = await gateLinks(db, usable);
+  const first = admitted[0];
+  if (!first) {
+    await recordAttempts(db, ledger, skipped, 'live');
+    return { ok: false, reason: 'failed' };
+  }
+  if (!(await takeCap(db, ctx, profile, first.link, testing))) return { ok: false, reason: 'cap_reached' };
+  await count(db, ctx.day, profile.id, first.link, { requests: 1 });
+  await recordAttempts(db, ledger, [...skipped, attemptOf(first, { ok: true, tokensIn: 0, tokensOut: 0 }, { streamed: false, elapsedMs: 0, limitMs: 1 }).attempt], 'live');
+  return { ok: true, provider: first.link.provider, model: first.link.model, apiKey: first.apiKey };
 }
 
 // ---- moderation (W2, C314) -------------------------------------------------------------------------------------------

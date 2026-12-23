@@ -115,6 +115,11 @@ FAMILY_DOORS = {
     # Tutor videos (C522; C530 records it): the hide rule for a reviewed video, the same rule as content.video_hidden.
     # Constants and one pure function, no server code, so the phone's bundle can use it.
     "@/lib/ai/video-review-rule": {"src/lib/family/videos.ts"},
+    # The live tutor call (C656): the call's brief carries the one set of live safety rules, scrubbed of names as every
+    # model call is; the relay asks back at the site's own public address (a constant).
+    "@/lib/ai/adapters/realtime-safety": {"src/lib/family/live-relay-call.ts"},
+    "@/lib/ai/preprocess": {"src/lib/family/live-relay-call.ts"},
+    "@/lib/site-config": {"src/lib/family/live-relay-call.ts"},
 }
 # Packages and the framework, allowed everywhere.
 # pdfjs-dist (W4-1, C385): the tutor reads an attached PDF's text layer on the server. A file parser, not a vendor: no
@@ -287,6 +292,10 @@ def check_sources(root: Path) -> list[str]:
                         # The tutor's animation list (v21; C530 records it): public/anim/index.json names the app's own
                         # animation files and their tags, data only; src/lib/family/visuals/anim-source.ts reads it.
                         if landed == "public/anim/index.json":
+                            continue
+                        # The live tutor call's relay (C656): its pure logic has one copy, beside the Edge Function that
+                        # runs it, with no imports of its own; this one file re-exports it.
+                        if landed == "supabase/functions/live-relay/core" and rel == "src/lib/family/live-relay-core.ts":
                             continue
                         problems.append(f"{rel}: family code may not import {mod}")
                         continue
