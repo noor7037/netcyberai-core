@@ -206,7 +206,7 @@ describe('start-up (callMic.ts)', () => {
     off();
   });
 
-  it('a page opened directly asks for the microphone at once; nothing waits on the realtime leg, a token or a probe', async () => {
+  it('a page opened directly asks for the microphone at once; the page itself asks for no token or probe', async () => {
     const phone = fakePhone();
     const mic = await import('@/components/family/call/callMic');
     const opened = await mic.openCallMic();
@@ -214,14 +214,15 @@ describe('start-up (callMic.ts)', () => {
     expect(phone.calls).toHaveLength(1);
     const call = src('src/components/family/call/useCall.ts');
     const page = src('src/app/(family)/family/(app)/call/page.tsx');
-    for (const code of [call, page, src('src/components/family/call/CallView.tsx')]) {
+    // C656: the live voice is tried inside the call's start, after the microphone is open (useCall.ts); the page and the
+    // view still ask for nothing.
+    for (const code of [page, src('src/components/family/call/CallView.tsx')]) {
       expect(code).not.toMatch(/RealtimeLeg|openRealtimeLeg|realtimeReady|voice\/call\/token/);
     }
-    // The start awaits the microphone only, then listens.
+    // The start awaits the microphone, then the live voice if it is switched on, else it listens.
     const start = call.slice(call.indexOf('const start = useCallback'), call.indexOf('// The call opens with the screen'));
-    expect(start.match(/await /g)).toHaveLength(2);
-    expect(start).toContain('await openCallMic()');
-    expect(start).toContain('await m.ctx.resume()');
+    expect(start.indexOf('await openCallMic()')).toBeLessThan(start.indexOf('await goLive(m, mine)'));
+    expect(start).toContain('await listen(m, mine)');
   });
 
   it('leaving the screen ends the call: page hidden, page gone, another page', () => {

@@ -12972,6 +12972,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.call.empty': 'बस बोलिए। आपके ट्यूटर सुन रहे हैं, आप कभी भी बोल सकते हैं।',
   'fam.call.boardEmpty': 'ट्यूटर के समझाते ही चित्र और कदम यहाँ दिखेंगे।',
   'fam.call.notHeard': 'मैं सुन नहीं पाया। कृपया फिर से कहें।',
+  'fam.call.stoppedSafe': 'अभी यहीं रुकते हैं। अगर कोई बात आपको परेशान कर रही है, तो अपने माता-पिता या शिक्षक से बात करें।',
   'control.ai.capability.sts': 'आवाज़ से आवाज़ (आवाज़ बदली हुई)',
   'control.ai.provider.termsNote.paid_plan_for_commercial_use': 'मुफ़्त योजना व्यावसायिक उपयोग के लिए नहीं है। बच्चों को यह आवाज़ सुनाने से पहले सशुल्क योजना लें।',
   'control.ai.capability.realtime': 'सीधी दोतरफ़ा आवाज़',

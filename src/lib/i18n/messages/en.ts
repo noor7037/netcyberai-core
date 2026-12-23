@@ -12986,6 +12986,7 @@ export const en = {
   'fam.call.empty': 'Just speak. Your tutor is listening, and you can talk at any time.',
   'fam.call.boardEmpty': 'Pictures and steps appear here as your tutor explains.',
   'fam.call.notHeard': 'I did not catch that. Please say it again.',
+  'fam.call.stoppedSafe': 'Let us stop here for now. If something is worrying you, please talk to a parent or a teacher.',
   'control.ai.capability.realtime': 'live two-way voice',
   'control.ai.capability.sts': 'speech to speech (a voice changed)',
   'control.ai.provider.termsNote.paid_plan_for_commercial_use': 'Free plan is not for commercial use. Use a paid plan before children hear this voice.',

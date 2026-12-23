@@ -474,6 +474,9 @@ export const FAMILY_SCREENS = [
   ['full', 'family-call-chapter', '/family/call?subject=science&chapter=u.c10.science.jesc1.ch01&topic=t07', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, flags: { tutor_call: true, voice_input: true }, call: true, settle: '[data-call-bar]' }],
   ['full', 'family-call', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, settle: '[data-call-bar]' }],
   ['full', 'family-call-answer', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, callVoice: true, answer: callAnswer, settle: '[data-call-bar]', steps: [{ wait: '[data-call-caption]' }, { wait: '[data-call-board] [data-block="explanation"]' }, { wait: '[data-voice-in-use]' }] }],
+  // C656: the live call, with the relay scripted: the words of both sides and a board; and the safety check ending it.
+  ['full', 'family-call-live', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, liveCall: 'talking', settle: '[data-call-bar]', steps: [{ wait: '[data-call-caption]' }, { wait: '[data-call-board] [data-block="key_points"]' }] }],
+  ['full', 'family-call-live-stopped', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, liveCall: 'unsafe', settle: '[data-call-bar]', steps: [{ wait: '[data-call-problem]' }] }],
   // C230-AP: a photo yes given on the older notice is asked again, and the row says why.
   ['full', 'family-parent-photo-notice', '/family/parent#privacy', { parent: true, settle: '[data-consent-changed="photo_input"]', prep: "insert into family.consents (account_id, purpose, granted, verification_method, notice_version, created_at) values ('f0000000-0000-4000-8000-0000000f0004', 'photo_input', true, 'parent_tap', 'fam-notice-2', now() + interval '1 day')", reset: "delete from family.consents where notice_version = 'fam-notice-2'" }],
   ['full', 'family-parent-area-voice', '/family/parent#privacy', { parent: true, settle: '[data-consent-voice]' }],
@@ -825,6 +828,24 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             await context.route('**/api/family/voice/speak', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'not_set_up' }) }));
             await context.route('**/api/family/voice/call/marks', (r) => r.fulfill({ status: 204 }));
           }
+          // `liveCall` (C656): the token route answers with a relay ticket and the relay's socket is scripted.
+          if (opts.liveCall) {
+            await context.route('**/api/family/voice/call/token', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ provider: 'vertex_ai', relay: 'ws://127.0.0.1:9/live', ticket: 'x'.repeat(43), callId: '00000000-0000-4000-8000-000000000656', grantSeconds: 130, left: 100 }) }));
+            await context.routeWebSocket('ws://127.0.0.1:9/live', (ws) => {
+              ws.onMessage((raw) => {
+                if (!String(raw).includes('"start"')) return;
+                const say = (m) => ws.send(JSON.stringify(m));
+                say({ t: 'ready' });
+                if (opts.liveCall === 'unsafe') return void setTimeout(() => say({ t: 'end', reason: 'unsafe' }), 1500);
+                setTimeout(() => {
+                  say({ t: 'heard', text: CALL_WORDS[lang].heard });
+                  say({ t: 'said', text: lang === 'hi' ? 'आइए बराबर भिन्न देखते हैं। आधा और दो चौथाई एक ही हिस्सा हैं।' : 'Let us look at equal fractions. A half and two quarters are the same part.' });
+                  say({ t: 'board', blocks: [{ type: 'key_points', points: lang === 'hi' ? ['आधा = दो चौथाई', 'ऊपर और नीचे को एक ही संख्या से गुणा करें'] : ['One half equals two quarters', 'Multiply top and bottom by the same number'] }] });
+                  say({ t: 'turn' });
+                }, 1200);
+              });
+            });
+          }
           // `speech` (W22-S2): a speech engine that says each word every 420 ms and reports the word boundaries, so a picture can
           // show the sentence and word being read (headless Chromium has no voices).
           if (opts.speech) {
@@ -906,7 +927,7 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           }
           page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
           page.on('response', (r) => {
-            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && r.url().endsWith('/api/family/voice/speak')) && !(opts.chooseChild && r.status() === 409)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
+            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && (r.url().endsWith('/api/family/voice/speak') || r.url().endsWith('/api/family/voice/call/token'))) && !(opts.chooseChild && r.status() === 409)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
           });
           // The report link's language is in its address (the WhatsApp message carries the guardian's).
           const address = (opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route).replace('__BASE__', encodeURIComponent(base));
