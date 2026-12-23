@@ -468,15 +468,42 @@
 
   // ---------- items ----------
   const letters = ['A', 'B', 'C', 'D'];
-  function optsHTML(o, id, chosen) {
-    return `<div class="opts" role="group">${o.options.map((op, i) => {
-      const cls = chosen == null ? '' : i === o.answer ? 'right' : i === chosen ? 'wrong' : '';
-      return `<button type="button" class="opt ${cls}" data-item="${esc(id)}" data-o="${i}" ${chosen != null ? 'disabled' : ''}><span class="k" aria-hidden="true">${letters[i]}</span><span ${L()}>${rt(op)}</span></button>`;
-    }).join('')}</div>${chosen != null ? whyHTML(o, chosen) : ''}`;
+  // choice order: start
+  // The choices of an item in an order of its own. Authors often put the right answers A, B, C, D in turn down a check,
+  // and a child learns to read the answer off its place. The order comes from the item's id with the check's attempt,
+  // so it holds while the child answers and changes with a fresh check. Each button keeps the choice's place in the file
+  // (data-o), so the answer kept, scored and sent to the app is the file's own. Choices that point at the others ("all of
+  // the above", "A and C", "इनमें से कोई नहीं"), the fixed assertion–reason choices and a pair stay as written.
+  const CHOICE_FIXED = /\b(all|none|both|neither|any) of (the )?(above|these|them|those)\b|\b[a-d] (and|&|or) [a-d]\b|उपर्युक्त|उपरोक्त|ऊपर के|ऊपर दि|इनमें से|इन सभी|इन दोनों/i;
+  function choiceOrder(options, id, fixed) {
+    const at = options.map((_, i) => i);
+    const words = (op) => (op && typeof op === 'object' ? Object.values(op).join(' ') : String(op == null ? '' : op));
+    if (fixed || at.length < 3 || options.some((op) => CHOICE_FIXED.test(words(op)))) return at;
+    let h = 2166136261;
+    for (let k = 0; k < id.length; k++) { h ^= id.charCodeAt(k); h = Math.imul(h, 16777619); }
+    const next = () => {
+      h = (h + 0x9e3779b9) | 0;
+      let z = h;
+      z = Math.imul(z ^ (z >>> 16), 0x85ebca6b); z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35); z ^= z >>> 16;
+      return (z >>> 0) / 4294967296;
+    };
+    for (let i = at.length - 1; i > 0; i--) {
+      const j = Math.floor(next() * (i + 1));
+      const x = at[i]; at[i] = at[j]; at[j] = x;
+    }
+    return at;
   }
-  function whyHTML(o, chosen) {
+  // choice order: end
+  function optsHTML(o, id, chosen) {
+    const at = choiceOrder(o.options, id, o.options === U.arOpts);
+    return `<div class="opts" role="group">${at.map((i, k) => {
+      const cls = chosen == null ? '' : i === o.answer ? 'right' : i === chosen ? 'wrong' : '';
+      return `<button type="button" class="opt ${cls}" data-item="${esc(id)}" data-o="${i}" ${chosen != null ? 'disabled' : ''}><span class="k" aria-hidden="true">${letters[k]}</span><span ${L()}>${rt(o.options[i])}</span></button>`;
+    }).join('')}</div>${chosen != null ? whyHTML(o, chosen, at) : ''}`;
+  }
+  function whyHTML(o, chosen, at) {
     const ok = chosen === o.answer;
-    return `<div class="why" aria-live="polite"><p class="${ok ? 'ok' : 'no'}">${esc(t(ok ? U.right : U.notQuite))}</p>${ok ? '' : `<p><b>${esc(t(U.yourPick))} (${letters[chosen]}):</b> ${rt(o.why[chosen])}</p>`}<p><b>${esc(t(U.correctIs))} (${letters[o.answer]}):</b> ${rt(o.why[o.answer])}</p></div>`;
+    return `<div class="why" aria-live="polite"><p class="${ok ? 'ok' : 'no'}">${esc(t(ok ? U.right : U.notQuite))}</p>${ok ? '' : `<p><b>${esc(t(U.yourPick))} (${letters[at.indexOf(chosen)]}):</b> ${rt(o.why[chosen])}</p>`}<p><b>${esc(t(U.correctIs))} (${letters[at.indexOf(o.answer)]}):</b> ${rt(o.why[o.answer])}</p></div>`;
   }
   function itemHTML(it, ns) {
     const id = `${ns}:${it.id}`;
