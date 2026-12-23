@@ -32,7 +32,8 @@ export const KICK_BUDGET_MS = 8_000;
 // profile's time, and ends within LONG_JOB_MAX_MS (src/lib/papers/make.ts).
 // tutor.parent_report (W16-A1, src/lib/ai/agents/jobs.ts) makes one AI call a child (family.parent_report, 30 s), more
 // than a short run's budget for a family with several children.
-export const LONG_JOB_TYPES: readonly string[] = ['marking.read', 'marking.mark', 'papers.make', 'online.mark', 'tutor.parent_report'];
+// family.memory (C655) makes one AI call over a chat's new turns, and many can come due in one sweep.
+export const LONG_JOB_TYPES: readonly string[] = ['marking.read', 'marking.mark', 'papers.make', 'online.mark', 'tutor.parent_report', 'family.memory'];
 export const LONG_JOB_START_MS = 45_000;
 export const LONG_JOB_MAX_MS = 240_000;
 export const LONG_JOBS_AT_ONCE = 4;
