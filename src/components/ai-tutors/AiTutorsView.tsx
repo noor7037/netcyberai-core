@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { Badge } from '@/components/ui/Badge';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import { SUBJECT_IDS } from '@/lib/contracts/subjects';
 import type { MessageKey } from '@/lib/i18n';
 import type { OwnTutorRow, PlatformTutorRow, TutorLanguage, TutorsView } from '@/lib/ai-tutors';
@@ -67,12 +68,22 @@ export function AiTutorsView() {
   if (failed) return <p role="alert" className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('aitutors.loadFailed')}</p>;
   if (!data) return null;
   return (
-    <div lang={lang} data-ai-tutors className="flex flex-col gap-6 text-sm text-slate">
+    <div lang={lang} data-ai-tutors className="flex flex-col gap-4 text-sm text-slate">
       {note && (
         <p role={note.ok ? 'status' : 'alert'} data-ai-tutors-note={note.ok ? 'ok' : 'failed'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>
           {note.text}
         </p>
       )}
+      <AiToolShell
+        id="tut"
+        line={t('c578i.line.tut')}
+        label={t('c578i.tabs.tut')}
+        stats={[
+          { id: 'platform', label: t('c578i.tut.platformOn'), value: `${data.platform.filter((p) => p.enabled).length}/${data.platform.length}`, tab: 'platform' },
+          { id: 'own', label: t('c578i.tut.ownOn'), value: `${data.own.filter((o) => o.enabled).length}/${data.own.length}`, tab: 'own' },
+        ]}
+        tabs={[
+          { id: 'platform', label: t('aitutors.platform.title'), content: (
       <section data-ai-tutors-platform className={BOX}>
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold text-slate">{t('aitutors.platform.title')}</h2>
@@ -85,6 +96,8 @@ export function AiTutorsView() {
         </ul>
       </section>
 
+          ) },
+          { id: 'own', label: t('aitutors.own.title'), count: data.own.length, content: (
       <section data-ai-tutors-own className={BOX}>
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-extrabold text-slate">{t('aitutors.own.title')}</h2>
@@ -159,6 +172,9 @@ export function AiTutorsView() {
           </div>
         )}
       </section>
+          ) },
+        ]}
+      />
     </div>
   );
 }

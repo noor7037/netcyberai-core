@@ -11,6 +11,7 @@ import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { useToast } from '@/components/ui/Toast';
 import { HOMEWORK_TITLE_MAX, homeworkDetails, homeworkTitle, nextDay, putPulseFill } from '@/lib/copilot/use';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import type { MessageKey } from '@/lib/i18n';
 import { MAX_PULSE_BODY } from '@/lib/pulse/text';
 
@@ -194,14 +195,16 @@ export function CopilotView() {
     );
 
   const overLimit = state.used >= state.limit;
-  return (
-    <section lang={lang} className="flex flex-col gap-4">
-      <p className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('cp.privacy')}</p>
-      <p data-usage className={`text-sm ${overLimit ? 'font-semibold text-slate' : 'text-slate/70'}`}>
-        {t('cp.usage', { used: Math.min(state.used, state.limit), limit: state.limit })}
-        {overLimit ? ` ${t('cp.overLimit')}` : ''}
-      </p>
-
+  const usageEl = (
+    <p data-usage className={`text-sm ${overLimit ? 'font-semibold text-slate' : 'text-slate/70'}`}>
+      {t('cp.usage', { used: Math.min(state.used, state.limit), limit: state.limit })}
+      {overLimit ? ` ${t('cp.overLimit')}` : ''}
+    </p>
+  );
+  const privacyEl = <p className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('cp.privacy')}</p>;
+  const draftEl = (
+    <>
+      {usageEl}
       {pairs.length === 0 || units.length === 0 ? (
         <TeachEmpty id="copilot-no-map" href="/app/syllabus" />
       ) : (
@@ -347,7 +350,9 @@ export function CopilotView() {
         </div>
       )}
 
-      {notes.length > 0 && (
+    </>
+  );
+  const notesEl = notes.length > 0 ? (
         <div data-notes className="flex flex-col gap-2">
           <h2 className="text-base font-bold text-slate">{t('cp.saved')}</h2>
           {notes.map((n) => (
@@ -358,7 +363,24 @@ export function CopilotView() {
             </details>
           ))}
         </div>
-      )}
+      ) : <p className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('c578i.cp.noNotes')}</p>;
+  return (
+    <section lang={lang} className="flex flex-col gap-4">
+      <AiToolShell
+        id="cp"
+        line={t('c578i.line.cp')}
+        label={t('c578i.tabs.cp')}
+        stats={[
+          { id: 'used', label: t('c578i.cp.used'), value: `${Math.min(state.used, state.limit)}/${state.limit}`, tab: 'how', attention: overLimit },
+          { id: 'today', label: t('w20c.today.title'), value: lessons.length, tab: 'draft' },
+          { id: 'saved', label: t('cp.saved'), value: notes.length, tab: 'saved' },
+        ]}
+        tabs={[
+          { id: 'draft', label: t('c578i.cp.draftTab'), content: draftEl },
+          { id: 'saved', label: t('cp.saved'), count: notes.length, content: notesEl },
+          { id: 'how', label: t('c578i.tab.how'), content: privacyEl },
+        ]}
+      />
     </section>
   );
 }

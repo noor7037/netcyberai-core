@@ -235,6 +235,13 @@ export async function startSchool(): Promise<Db> {
       ('${u(957)}', '${A}', '${TINA}', '${day(0)}', '${day(0)}', 'other', 'A bank visit.', 'withdrawn', '${at(4)}', '${TINA}', null, null, null, '${TINA}', '${at(3)}'),
       ('${u(958)}', '${B}', '${u(192)}', '${day(-1)}', '${day(-1)}', 'casual', 'Another school.', 'waiting', '${at(1)}', '${u(192)}', null, null, null, null, null),
       ('${u(959)}', '${B}', '${u(193)}', '${day(0)}', '${day(0)}', 'sick', 'Another school.', 'approved', '${at(1)}', '${u(193)}', '${u(192)}', '${at(1)}', null, null, null);
+    -- Staff presence (C572), on for a month: today Tara checked in on time, Tina late, the coordinator is marked absent by the
+    -- office; Tarun is on approved leave (above); the principal, the school admin and the accountant have not marked.
+    insert into staff_presence_config (school_id, enabled, point_lat, point_lng, radius_m, tracking_from, closed_through) values ('${A}', true, 28.6139, 77.2090, 100, '${day(30)}', '${day(1)}');
+    insert into staff_presence_days (school_id, user_id, on_date, status, first_in_at, source, reason, corrected_by) values
+      ('${A}', '${TARA}', '${day(0)}', 'present', '${day(0)}T08:02:00+05:30', 'self', null, null),
+      ('${A}', '${TINA}', '${day(0)}', 'late', '${day(0)}T08:40:00+05:30', 'self', null, null),
+      ('${A}', '${COORDINATOR}', '${day(0)}', 'absent', null, 'office', 'Phoned in unwell, leave not yet entered.', '${PRINCIPAL}');
     -- The timetable of today's weekday: Tarun teaches 6-B in periods 1, 2 and 3; Tara teaches 5-A in periods 1 and 3.
     -- Tomorrow's weekday has one more period of Tarun's, which is not today's.
     insert into timetable_entries (school_id, class_id, weekday, period, subject_id, teacher_user_id) values

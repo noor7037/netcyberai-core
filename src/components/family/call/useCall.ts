@@ -11,7 +11,11 @@ import { readChildSettings } from '@/lib/family/child-settings';
 import { familyApi } from '../client';
 import { RECORDING_TYPES, toBase64, VOICE_MAX_SECONDS, voiceSay, type VoiceAck } from '../voice/useVoiceRecorder';
 import { setLineVolume, speakLine, stopLine, type VoiceMode } from '../voice/lineVoice';
+import { currentSpokenName } from '../voice/spoken-name';
+import { fillName } from '@/lib/family/name-token';
 import { openCallMic, primeCallMic, type CallMic } from './callMic';
+import type { CallWhere as CallPlace } from '@/lib/family/call-context';
+import { LiveLeg, openLiveTicket, type LiveCallbacks } from './RealtimeLeg';
 
 // The call's logic (W16-A4; an open microphone since C511): a real call, hands-free from the first second.
 //   1. the microphone: one stream for the whole call, opened in the child's tap on Call (callMic.ts) and taken here at
@@ -32,6 +36,9 @@ import { openCallMic, primeCallMic, type CallMic } from './callMic';
 // The tutor's own voice is no barge-in: the echo canceller takes it out, and while it plays the speech line is raised
 // and the voice must last longer. Leaving the screen (page hidden, another page, End) stops every track of the stream.
 // Nothing of the audio is kept here: each recording is dropped after it is sent, spoken audio is played from memory.
+// C656: where the live voice is switched on (the token route answers with a relay ticket), the call is live speech to
+// speech instead (RealtimeLeg.ts): same microphone, same screen, captions and board; steps two to five happen on the
+// other side of the relay. Anything short of that, then or later, is the chain above, exactly as before.
 
 // `ack`: the tutor's acknowledgement line, played first and never counted among the answer's sentences (the board).
 export type CallLine = { text: string; token: string; ack?: true };
@@ -53,6 +60,8 @@ type Turn = {
   playing: boolean;
   streamDone: boolean;
   mode: VoiceMode;
+  // C654: the server voice failed in this turn: the phone's voice for the rest of it only.
+  fell?: boolean;
   heardAt: number;
   textMs: number | null;
   audioMs: number | null;
@@ -65,7 +74,9 @@ type Rec = { rec: MediaRecorder; chunks: Blob[]; at: number; send: boolean };
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w: Words; subject: string; lang: 'en' | 'hi'; secondsLeft: number; tutorKey?: string | null }) {
+// `where`: the chapter or topic open when the call started, as ids; the page checked it and the understand route checks it
+// again as it does for the typed tutor, so the voice teaches from that chapter (null: the subject's own call, as before).
+export function useCall({ w, subject, lang, secondsLeft, tutorKey = null, where = null }: { w: Words; subject: string; lang: 'en' | 'hi'; secondsLeft: number; tutorKey?: string | null; where?: CallPlace | null }) {
   const [status, setStatus] = useState<CallStatus>('connecting');
   const statusRef = useRef<CallStatus>('connecting');
   statusRef.current = status;
@@ -80,6 +91,8 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
   const [ack, setAck] = useState('');
   const [muted, setMutedState] = useState(false);
   const [loud, setLoud] = useState(true);
+  const loudRef = useRef(loud);
+  loudRef.current = loud;
   const [recording, setRecording] = useState(false);
   const [stopped, setStopped] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -110,6 +123,9 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
   const turn = useRef<Turn>({ n: 0, gen: 0, abort: null, queue: [], started: 0, playing: false, streamDone: true, mode: 'server', heardAt: 0, textMs: null, audioMs: null, sent: false, chatId: null, asked: '' });
   const wRef = useRef(w);
   wRef.current = w;
+  // The live leg, when the call is live; and whether the next words start a new turn's captions.
+  const live = useRef<LiveLeg | null>(null);
+  const fresh = useRef({ heard: true, said: true });
 
   // W19-C: the child's own voice speed.
   useEffect(() => {
@@ -167,6 +183,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
         t.playing = false;
         if (r.cancelled) return;
         t.mode = r.mode;
+        if (r.temporary) t.fell = true;
         setVoice(r.mode);
         // The marks go as soon as the first sound has played: the rest of the turn adds nothing to them.
         if (t.audioMs !== null) postMarks(r.mode);
@@ -206,6 +223,10 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
         t.textMs = null;
         t.audioMs = null;
         t.started = 0;
+        if (t.fell) {
+          t.fell = false;
+          t.mode = 'server';
+        }
         t.asked = text;
         setLines([]);
         setBlocks([]);
@@ -233,7 +254,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
         const res = await fetch('/api/family/understand', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kind: 'question', text, call: true, tutor: { subject, ...(tutorKey ? { tutorKey } : {}), ...(t.chatId ? { chatId: t.chatId } : {}) } }),
+          body: JSON.stringify({ kind: 'question', text, call: true, tutor: { subject, ...(where ? { where } : {}), ...(tutorKey ? { tutorKey } : {}), ...(t.chatId ? { chatId: t.chatId } : {}) } }),
           signal: controller.signal,
           credentials: 'same-origin',
         });
@@ -264,6 +285,8 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
             const e = JSON.parse(line) as ResolverEvent;
             if (e.t === 'block') {
               text1();
+              // Slice 3 (docs/48): [CHILD] becomes the child's first name here, on the phone.
+              e.block = fillName(currentSpokenName())(e.block);
               setBlocks((b) => placeBlock(b, e.block));
             } else if (e.t === 'say') {
               text1();
@@ -458,6 +481,8 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
     t.queue = [];
     stopLine();
     setLineVolume(1);
+    live.current?.close();
+    live.current = null;
     mic.current?.close();
     mic.current = null;
     releaseWake();
@@ -472,7 +497,84 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
   const endRef = useRef(end);
   endRef.current = end;
 
-  // The call starts: the microphone (already asked for in the tap), then listening. Nothing else is waited for.
+  // The chain's listening: the open microphone's loudness to the turn detector (no loudness: tap to talk).
+  const listen = useCallback(async (m: CallMic, mine: number) => {
+    if (!m.analyser) return setStatus('manual');
+    if (m.ctx && m.ctx.state !== 'running') await m.ctx.resume().catch(() => undefined);
+    if (ended.current || mine !== startGen.current) return;
+    tick.current = setInterval(() => frameRef.current(), VAD.frameMs);
+    setStatus(m.ctx && m.ctx.state !== 'running' ? 'asleep' : 'live');
+  }, []);
+
+  // The live voice's events onto the same screen.
+  const liveEvents = useCallback(
+    (m: CallMic, mine: number): LiveCallbacks => ({
+      speaking: (on) => setBusy(on ? 'speaking' : 'idle'),
+      heard: (text) => {
+        const start = fresh.current.heard;
+        fresh.current.heard = false;
+        if (start) setLines([]);
+        fresh.current.said = true;
+        setRefusal('');
+        setHeard((h) => (start ? text : h + text));
+      },
+      said: (text) => {
+        const start = fresh.current.said;
+        fresh.current.said = false;
+        setLines((l) => [{ text: (start ? '' : (l[0]?.text ?? '')) + text, token: '' }]);
+      },
+      turn: () => {
+        fresh.current = { heard: true, said: true };
+      },
+      board: (list) => setBlocks((b) => (list as PublicBlock[]).reduce((all, x) => placeBlock(all, fillName(currentSpokenName())(x)), b).slice(-6)),
+      ended: (reason) => {
+        if (reason === 'unsafe') setRefusal(wRef.current['fam.call.stoppedSafe'] ?? '');
+        endRef.current();
+      },
+      fallback: (reason) => {
+        live.current = null;
+        setBusy('idle');
+        if (ended.current) return;
+        if (reason === 'voice_cap') {
+          stoppedRef.current = true;
+          setStopped(true);
+          setProblem(voiceSay(wRef.current, 'voice_cap'));
+        }
+        m.setMuted(mutedRef.current);
+        void listen(m, mine);
+      },
+    }),
+    [listen, setBusy]
+  );
+
+  // true: the call is live (or was left while it connected), and the chain is not started.
+  const goLive = useCallback(
+    async (m: CallMic, mine: number) => {
+      if (!m.ctx) return false;
+      if (m.ctx.state !== 'running') await m.ctx.resume().catch(() => undefined);
+      if (m.ctx.state !== 'running' || ended.current || mine !== startGen.current) return false;
+      const leg = new LiveLeg(m.stream, m.ctx, (callId) => openLiveTicket({ subject, where, callId }), liveEvents(m, mine));
+      live.current = leg;
+      fresh.current = { heard: true, said: true };
+      const ok = await leg.start();
+      if (ended.current || mine !== startGen.current) {
+        leg.close();
+        return true;
+      }
+      if (!ok) {
+        live.current = null;
+        return false;
+      }
+      leg.setVolume(loudRef.current ? 1 : QUIET_VOLUME);
+      setStatus('live');
+      // Hidden while it connected: the call is not left running unseen.
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') endRef.current();
+      return true;
+    },
+    [liveEvents, subject, where]
+  );
+
+  // The call starts: the microphone (already asked for in the tap), then the live voice if it is switched on, else listening.
   const start = useCallback(async () => {
     const mine = ++startGen.current;
     ended.current = false;
@@ -516,12 +618,10 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
       setStopped(true);
       setProblem(voiceSay(wRef.current, 'voice_cap'));
     }
-    if (!m.analyser) return setStatus('manual');
-    if (m.ctx && m.ctx.state !== 'running') await m.ctx.resume().catch(() => undefined);
+    if (!stoppedRef.current && (await goLive(m, mine))) return;
     if (ended.current || mine !== startGen.current) return;
-    tick.current = setInterval(() => frameRef.current(), VAD.frameMs);
-    setStatus(m.ctx && m.ctx.state !== 'running' ? 'asleep' : 'live');
-  }, []);
+    await listen(m, mine);
+  }, [goLive, listen]);
 
   // The call opens with the screen; leaving it (another page, the page hidden, the app in the background) ends it.
   useEffect(() => {
@@ -565,6 +665,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
     mutedRef.current = next;
     setMutedState(next);
     mic.current?.setMuted(next);
+    live.current?.setMuted(next);
     ear.current.mute(next);
     finishRecording(false);
     level.current = 0;
@@ -574,6 +675,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
   const toggleLoud = useCallback(() => {
     setLoud((l) => {
       setLineVolume(l ? QUIET_VOLUME : 1);
+      live.current?.setVolume(l ? QUIET_VOLUME : 1);
       return !l;
     });
   }, []);
@@ -591,6 +693,12 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
     (text: string) => {
       const s = text.trim();
       if (!s || ended.current) return;
+      if (live.current) {
+        setHeard(s);
+        setLines([]);
+        fresh.current = { heard: true, said: true };
+        return live.current.text(s);
+      }
       carry.current = Promise.resolve('');
       hearGen.current++;
       turn.current.heardAt = now();
@@ -619,6 +727,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
   // The voice indicator's level: the child's while listening, the tutor's voice while it speaks, nothing when muted.
   const levelOf = useCallback(() => {
     if (mutedRef.current && busyRef.current !== 'speaking') return 0;
+    if (live.current) return live.current.level();
     return busyRef.current === 'speaking' ? avatarState().level : Math.min(1, level.current * 8);
   }, []);
 

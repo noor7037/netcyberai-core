@@ -105,11 +105,6 @@
      },
      "options": [
       {
-       "id": "q",
-       "en": "One quarter (1/4)",
-       "hi": "एक चौथाई (1/4)"
-      },
-      {
        "id": "h",
        "en": "One half (1/2)",
        "hi": "आधा (1/2)"
@@ -118,26 +113,49 @@
        "id": "f",
        "en": "4 rotis",
        "hi": "4 रोटियाँ"
+      },
+      {
+       "id": "q",
+       "en": "One quarter (1/4)",
+       "hi": "एक चौथाई (1/4)"
       }
      ],
      "answer": "q"
     },
     {
      "kind": "do",
-     "target": "cut:0",
-     "expect": "cut:0:4",
+     "target": "cut:0:+",
+     "expect": "cut:0:2",
      "say": {
-      "en": "Use the + button to cut the roti into 4 equal parts.",
-      "hi": "+ बटन से रोटी को 4 बराबर भागों में काटो।"
+      "en": "Tap + to cut it into 2 equal parts.",
+      "hi": "+ दबाकर इसे 2 बराबर भागों में काटो।"
      }
     },
     {
      "kind": "do",
-     "target": "piece:0",
+     "target": "cut:0:+",
+     "expect": "cut:0:3",
+     "say": {
+      "en": "Tap + to cut it into 3 equal parts.",
+      "hi": "+ दबाकर इसे 3 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:0:+",
+     "expect": "cut:0:4",
+     "say": {
+      "en": "Tap + to cut it into 4 equal parts.",
+      "hi": "+ दबाकर इसे 4 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:0:0",
      "expect": "shade:0:1/4",
      "say": {
       "en": "Tap one part to give it to the first friend.",
-      "hi": "पहले दोस्त को देने के लिए एक भाग पर टैप करो।"
+      "hi": "एक भाग दबाकर पहले मित्र को दो।"
      }
     },
     {
@@ -156,17 +174,16 @@
         "hi": "अगर रोटी 6 बराबर भागों में कटे, तो हर भाग है…"
        },
        "options": [
-        "1/6",
         "6",
-        "1/4"
+        "1/4",
+        "1/6"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "One of 6 equal parts is 1/6.",
         "hi": "6 बराबर भागों में से एक भाग 1/6 है।"
        },
        "wrong": [
-        "",
         {
          "en": "6 is the number of parts, not the size of one part.",
          "hi": "6 भागों की संख्या है, एक भाग का आकार नहीं।"
@@ -174,7 +191,8 @@
         {
          "en": "1/4 is one of 4 parts; with 6 parts each is smaller.",
          "hi": "1/4 तो 4 में से एक भाग है; 6 भागों में हर भाग छोटा होता है।"
-        }
+        },
+        ""
        ]
       },
       {
@@ -239,11 +257,20 @@
    "steps": [
     {
      "kind": "do",
-     "target": "cut:0",
+     "target": "cut:0:+",
+     "expect": "cut:0:2",
+     "say": {
+      "en": "Tap + to cut it into 2 equal parts.",
+      "hi": "+ दबाकर इसे 2 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:0:+",
      "expect": "cut:0:3",
      "say": {
-      "en": "Cut the chikki bar into 3 equal pieces with the + button.",
-      "hi": "+ बटन से चिक्की को 3 बराबर टुकड़ों में काटो।"
+      "en": "Tap + to cut it into 3 equal parts.",
+      "hi": "+ दबाकर इसे 3 बराबर भागों में काटो।"
      }
     },
     {
@@ -273,11 +300,20 @@
     },
     {
      "kind": "do",
-     "target": "piece:0",
+     "target": "piece:0:0",
+     "expect": "shade:0:1/3",
+     "say": {
+      "en": "Tap one piece: that is 1/3.",
+      "hi": "एक भाग दबाओ: यह 1/3 है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:0:1",
      "expect": "shade:0:2/3",
      "say": {
-      "en": "Tap two pieces to colour the part you ate.",
-      "hi": "जो भाग तुमने खाया उसे रंगने के लिए दो टुकड़ों पर टैप करो।"
+      "en": "Tap a second piece: you have eaten 2/3.",
+      "hi": "दूसरा भाग दबाओ: तुमने 2/3 खाया।"
      }
     },
     {
@@ -296,24 +332,24 @@
         "hi": "पूरी चिक्की बनाने के लिए 1/3 के कितने टुकड़े चाहिए?"
        },
        "options": [
+        "6",
         "3",
-        "1",
-        "6"
+        "1"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "3 thirds make 1 whole: 1/3 + 1/3 + 1/3 = 1.",
         "hi": "3 तिहाई मिलकर 1 पूरा बनाते हैं: 1/3 + 1/3 + 1/3 = 1।"
        },
        "wrong": [
-        "",
-        {
-         "en": "One piece is only a third of the bar.",
-         "hi": "एक टुकड़ा तो चिक्की का केवल तिहाई है।"
-        },
         {
          "en": "6 thirds would make 2 whole bars.",
          "hi": "6 तिहाई से 2 पूरी चिक्कियाँ बनेंगी।"
+        },
+        "",
+        {
+         "en": "One piece is only a third of the bar.",
+         "hi": "एक टुकड़ा तो चिक्की का सिर्फ़ तिहाई है।"
         }
        ]
       }
@@ -352,31 +388,31 @@
      "target": "jump:+",
      "expect": "landed:1/4",
      "say": {
-      "en": "Each hop is 1/4 of a unit. Tap the forward jump once.",
-      "hi": "हर छलाँग एक इकाई का 1/4 है। आगे की छलाँग एक बार दबाओ।"
+      "en": "One hop moves 1/4 of a unit. Tap the forward jump once.",
+      "hi": "एक छलाँग 1/4 इकाई चलती है। आगे की छलाँग एक बार दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
       "en": "How many quarter hops make 1 whole unit?",
-      "hi": "कितनी चौथाई छलाँगें मिलकर 1 पूरी इकाई बनाती हैं?"
+      "hi": "कितनी चौथाई छलाँगों से 1 पूरा बनता है?"
      },
      "options": [
-      {
-       "id": "4",
-       "en": "4 hops",
-       "hi": "4 छलाँगें"
-      },
       {
        "id": "2",
        "en": "2 hops",
        "hi": "2 छलाँगें"
       },
       {
-       "id": "10",
-       "en": "10 hops",
-       "hi": "10 छलाँगें"
+       "id": "3",
+       "en": "3 hops",
+       "hi": "3 छलाँगें"
+      },
+      {
+       "id": "4",
+       "en": "4 hops",
+       "hi": "4 छलाँगें"
       }
      ],
      "answer": "4"
@@ -384,26 +420,26 @@
     {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:1",
+     "expect": "landed:1/2",
      "say": {
-      "en": "Keep hopping until you reach 1.",
-      "hi": "1 तक पहुँचने तक छलाँगें लगाते रहो।"
+      "en": "Hop once more. You are at 2 quarters, which is 1/2.",
+      "hi": "एक छलाँग और लगाओ। तुम 2 चौथाई पर हो, यानी 1/2।"
      }
     },
     {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:3/2",
+     "expect": "landed:3/4",
      "say": {
-      "en": "Hop on until you reach 6 quarters.",
-      "hi": "6 चौथाई तक पहुँचने तक छलाँगें लगाते रहो।"
+      "en": "One more hop: 3 quarters. One more hop after this would land on 1.",
+      "hi": "एक और छलाँग: 3 चौथाई। इसके बाद एक छलाँग और लगाओ तो 1 पर पहुँचोगे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Four hops of 1/4 make 4/4, which is 1 whole. Six hops make 6/4, which is the same as 1 and 2/4, or 1½. A length can be measured with fractional units just like with whole units.",
-      "hi": "1/4 की चार छलाँगें 4/4 बनाती हैं, यानी 1 पूरा। छह छलाँगें 6/4 बनाती हैं, जो 1 और 2/4, यानी 1½ के बराबर है। कोई लंबाई पूरी इकाइयों की तरह भिन्न इकाइयों से भी मापी जा सकती है।"
+      "en": "Four hops of 1/4 make 4/4, which is 1 whole. Six hops make 6/4, the same as 1 and 2/4, or 1 1/2. A length can be measured with fractional units just like with whole units.",
+      "hi": "1/4 की चार छलाँगें 4/4 बनाती हैं, यानी 1 पूरा। छह छलाँगें 6/4 बनाती हैं, जो 1 और 2/4, यानी 1 1/2 है। लंबाई को पूरी इकाइयों की तरह भागों से भी मापा जा सकता है।"
      }
     },
     {
@@ -411,37 +447,37 @@
      "items": [
       {
        "q": {
-        "en": "A ribbon is 3 quarters of a metre. Which is it?",
-        "hi": "एक रिबन मीटर का तीन चौथाई है। वह कौन-सा है?"
+        "en": "Where do you land after 5 hops of 1/4?",
+        "hi": "1/4 की 5 छलाँगों के बाद कहाँ पहुँचोगे?"
        },
        "options": [
         {
-         "en": "3/4 m",
-         "hi": "3/4 मी"
+         "en": "5/4, that is 1 1/4",
+         "hi": "५/४, यानी १ १/४"
         },
         {
-         "en": "4/3 m",
-         "hi": "4/3 मी"
+         "en": "4/5",
+         "hi": "४/५"
         },
         {
-         "en": "3 m",
-         "hi": "3 मी"
+         "en": "1/5",
+         "hi": "१/५"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Three units of 1/4 make 3/4.",
-        "hi": "1/4 की तीन इकाइयाँ 3/4 बनाती हैं।"
+        "en": "Five hops of 1/4 land on 5/4, which is 1 whole and 1/4 more.",
+        "hi": "1/4 की पाँच छलाँगें ५/४ पर पहुँचती हैं, यानी 1 पूरा और 1/4 ज़्यादा।"
        },
        "wrong": [
         "",
         {
-         "en": "4/3 is four thirds, more than a metre.",
-         "hi": "4/3 तो चार तिहाई है, एक मीटर से ज़्यादा।"
+         "en": "4/5 is smaller than 1, but 5 hops of 1/4 go past 1.",
+         "hi": "४/५, 1 से छोटा है, पर 1/4 की पाँच छलाँगें 1 से आगे जाती हैं।"
         },
         {
-         "en": "3 m is three whole metres, much longer.",
-         "hi": "3 मी तीन पूरे मीटर हैं, कहीं ज़्यादा लंबा।"
+         "en": "1/5 is one fifth, but the hops are quarters.",
+         "hi": "१/५ एक पंचमांश है, पर छलाँगें चौथाई की हैं।"
         }
        ]
       }
@@ -451,7 +487,7 @@
      "kind": "explore",
      "say": {
       "en": "Explore on your own. Hop back from 2 by quarters. Where are 7/4 and 5/4?",
-      "hi": "अब ख़ुद आज़माओ। 2 से चौथाई-चौथाई पीछे छलाँग लगाओ। 7/4 और 5/4 कहाँ हैं?"
+      "hi": "अपने आप जाँचो। 2 से पीछे चौथाई-चौथाई छलाँगें लगाओ। 7/4 और 5/4 कहाँ हैं?"
      }
     }
    ]
@@ -482,11 +518,6 @@
      },
      "options": [
       {
-       "id": "third",
-       "en": "At the 3rd mark after 0",
-       "hi": "0 के बाद तीसरे निशान पर"
-      },
-      {
        "id": "fifth",
        "en": "At the 5th mark",
        "hi": "पाँचवें निशान पर"
@@ -495,6 +526,11 @@
        "id": "half",
        "en": "Exactly at the middle",
        "hi": "ठीक बीच में"
+      },
+      {
+       "id": "third",
+       "en": "At the 3rd mark after 0",
+       "hi": "0 के बाद तीसरे निशान पर"
       }
      ],
      "answer": "third"
@@ -504,18 +540,10 @@
      "target": "marker",
      "expect": "placed",
      "say": {
-      "en": "Drag the marker to where 3/5 belongs.",
-      "hi": "निशान को खिसकाकर वहाँ ले जाओ जहाँ 3/5 होना चाहिए।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Press check. If it is not right, move the marker and check again.",
-      "hi": "जाँचो दबाओ। अगर सही नहीं है, तो निशान खिसकाकर फिर से जाँचो।"
-     }
+      "en": "Drag the marker until it sits at 3/5. The pill beside it shows the fraction you have reached. Then press Check to see if it is right.",
+      "hi": "निशान को खींचकर 3/5 पर लाओ। उसके पास की पट्टी दिखाती है कि तुम कौन-सी भिन्न पर पहुँचे हो। फिर जाँचने के लिए Check दबाओ।"
+     },
+     "drag": true
     },
     {
      "kind": "explain",
@@ -622,35 +650,35 @@
     {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:1",
+     "expect": "landed:1/3",
      "say": {
-      "en": "Hop by thirds until you reach 1.",
-      "hi": "तिहाई की छलाँगें लगाकर 1 तक पहुँचो।"
+      "en": "Each hop is 1/3. Hop once.",
+      "hi": "हर छलाँग 1/3 है। एक छलाँग लगाओ।"
      }
     },
     {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:7/3",
+     "expect": "landed:2/3",
      "say": {
-      "en": "Keep hopping until you have made 7 hops of 1/3.",
-      "hi": "1/3 की 7 छलाँगें पूरी होने तक लगाते रहो।"
+      "en": "Hop again: 2/3.",
+      "hi": "फिर छलाँग लगाओ: 2/3।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "jump:+",
+     "expect": "landed:1",
      "say": {
-      "en": "Press check.",
-      "hi": "जाँचो दबाओ।"
+      "en": "Hop again. Three hops of 1/3 have landed exactly on 1.",
+      "hi": "फिर छलाँग लगाओ। 1/3 की तीन छलाँगें ठीक 1 पर पहुँच गईं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every 3 hops of 1/3 make 1 whole. 7 hops are 2 groups of 3 and 1 more, so 7/3 = 2 and 1/3, written 2 1/3. A fraction bigger than 1 can be written as a whole number and a fraction: a mixed fraction.",
-      "hi": "1/3 की हर 3 छलाँगें 1 पूरा बनाती हैं। 7 छलाँगें 3-3 के 2 समूह और 1 बची हुई हैं, इसलिए 7/3 = 2 और 1/3, जिसे 2 1/3 लिखते हैं। 1 से बड़ी भिन्न को पूर्ण संख्या और भिन्न के रूप में लिखा जा सकता है: मिश्रित भिन्न।"
+      "en": "Every 3 hops of 1/3 make 1 whole. Seven hops are 2 groups of 3 and 1 more, so 7/3 = 2 and 1/3, written 2 1/3. A fraction bigger than 1 can be written as a whole number and a fraction: a mixed fraction.",
+      "hi": "1/3 की हर 3 छलाँगें 1 पूरा बनाती हैं। सात छलाँगें 3 के दो समूह और 1 और हैं, इसलिए 7/3 = 2 और 1/3, यानी 2 1/3। 1 से बड़ी भिन्न को पूर्ण संख्या और भिन्न से लिखा जा सकता है: मिश्र भिन्न।"
      }
     },
     {
@@ -658,28 +686,37 @@
      "items": [
       {
        "q": {
-        "en": "Which mixed fraction is 9/4?",
-        "hi": "9/4 कौन-सी मिश्रित भिन्न है?"
+        "en": "What is 7/3 as a mixed fraction?",
+        "hi": "7/3 मिश्र भिन्न में क्या है?"
        },
        "options": [
-        "2 1/4",
-        "1 4/9",
-        "4 1/2"
+        {
+         "en": "2 1/3",
+         "hi": "२ १/३"
+        },
+        {
+         "en": "3 1/3",
+         "hi": "३ १/३"
+        },
+        {
+         "en": "1 2/3",
+         "hi": "१ २/३"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "9 quarters = 2 wholes (8 quarters) and 1 quarter.",
-        "hi": "9 चौथाई = 2 पूरे (8 चौथाई) और 1 चौथाई।"
+        "en": "7 thirds make 2 whole bars and 1 third left over, so 7/3 = 2 1/3.",
+        "hi": "7 तिहाई से 2 पूरी पट्टियाँ और 1 तिहाई बचता है, इसलिए 7/3 = २ १/३।"
        },
        "wrong": [
         "",
         {
-         "en": "This swaps the numbers; 9/4 means 9 quarters.",
-         "hi": "इसमें संख्याएँ उलट दी गईं; 9/4 का मतलब 9 चौथाई है।"
+         "en": "3 1/3 would be 10 thirds, which is more than 7.",
+         "hi": "३ १/३ मतलब 10 तिहाई, जो 7 से ज़्यादा है।"
         },
         {
-         "en": "4 1/2 would be 18 quarters, twice too many.",
-         "hi": "4 1/2 तो 18 चौथाई होगा, दोगुने से भी ज़्यादा।"
+         "en": "1 2/3 is 5 thirds, which is less than 7.",
+         "hi": "१ २/३ मतलब 5 तिहाई, जो 7 से कम है।"
         }
        ]
       }
@@ -688,8 +725,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Hop to 3. How many thirds is that? Write 3 as a fraction with 3 at the bottom.",
-      "hi": "अब ख़ुद आज़माओ। 3 तक छलाँग लगाओ। यह कितने तिहाई हैं? 3 को ऐसी भिन्न में लिखो जिसके नीचे 3 हो।"
+      "en": "Explore on your own. Keep hopping to 7/3, then to 3. How many thirds is 3? Write 3 as a fraction with 3 at the bottom.",
+      "hi": "अपने आप जाँचो। 7/3 तक और फिर 3 तक छलाँगें लगाओ। 3 में कितने तिहाई हैं? 3 को ऐसी भिन्न में लिखो जिसमें नीचे 3 हो।"
      }
     }
    ]
@@ -721,11 +758,29 @@
    "steps": [
     {
      "kind": "do",
-     "target": "cut:1",
+     "target": "cut:1:+",
+     "expect": "cut:1:2",
+     "say": {
+      "en": "Tap + to cut it into 2 equal parts.",
+      "hi": "+ दबाकर इसे 2 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:1:+",
+     "expect": "cut:1:3",
+     "say": {
+      "en": "Tap + to cut it into 3 equal parts.",
+      "hi": "+ दबाकर इसे 3 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:1:+",
      "expect": "cut:1:4",
      "say": {
-      "en": "The first bar shows 1/2. Cut the second bar into 4 equal pieces.",
-      "hi": "पहली पट्टी 1/2 दिखाती है। दूसरी पट्टी को 4 बराबर टुकड़ों में काटो।"
+      "en": "Tap + to cut it into 4 equal parts.",
+      "hi": "+ दबाकर इसे 4 बराबर भागों में काटो।"
      }
     },
     {
@@ -736,6 +791,11 @@
      },
      "options": [
       {
+       "id": "3",
+       "en": "3 pieces",
+       "hi": "3 टुकड़े"
+      },
+      {
        "id": "2",
        "en": "2 pieces",
        "hi": "2 टुकड़े"
@@ -744,22 +804,26 @@
        "id": "1",
        "en": "1 piece",
        "hi": "1 टुकड़ा"
-      },
-      {
-       "id": "3",
-       "en": "3 pieces",
-       "hi": "3 टुकड़े"
       }
      ],
      "answer": "2"
     },
     {
      "kind": "do",
-     "target": "piece:1",
+     "target": "piece:1:0",
+     "expect": "shade:1:1/4",
+     "say": {
+      "en": "Colour one piece of the second bar: that is 1/4.",
+      "hi": "दूसरी पट्टी का एक भाग रंगो: यह 1/4 है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:1:1",
      "expect": "equal",
      "say": {
-      "en": "Colour pieces of the second bar until both bars show the same amount.",
-      "hi": "दूसरी पट्टी के टुकड़े तब तक रंगो जब तक दोनों पट्टियाँ बराबर मात्रा न दिखाएँ।"
+      "en": "Colour a second piece. Now both bars show the same amount.",
+      "hi": "दूसरा भाग रंगो। अब दोनों पट्टियाँ बराबर दिखाती हैं।"
      }
     },
     {
@@ -778,25 +842,25 @@
         "hi": "कौन-सी भिन्न 1/3 के तुल्य है?"
        },
        "options": [
-        "2/6",
         "2/3",
-        "1/6"
+        "1/6",
+        "2/6"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Multiply top and bottom by 2: 1/3 = 2/6.",
         "hi": "ऊपर और नीचे दोनों को 2 से गुणा करो: 1/3 = 2/6।"
        },
        "wrong": [
-        "",
         {
          "en": "2/3 is twice 1/3; only the top was doubled.",
-         "hi": "2/3 तो 1/3 का दोगुना है; केवल ऊपर की संख्या दोगुनी हुई।"
+         "hi": "2/3 तो 1/3 का दोगुना है; सिर्फ़ ऊपर की संख्या दोगुनी हुई।"
         },
         {
          "en": "1/6 is half of 1/3; only the bottom was doubled.",
-         "hi": "1/6 तो 1/3 का आधा है; केवल नीचे की संख्या दोगुनी हुई।"
-        }
+         "hi": "1/6 तो 1/3 का आधा है; सिर्फ़ नीचे की संख्या दोगुनी हुई।"
+        },
+        ""
        ]
       },
       {
@@ -867,11 +931,29 @@
    "steps": [
     {
      "kind": "do",
-     "target": "cut:1",
+     "target": "cut:1:+",
+     "expect": "cut:1:2",
+     "say": {
+      "en": "Tap + to cut it into 2 equal parts.",
+      "hi": "+ दबाकर इसे 2 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:1:+",
+     "expect": "cut:1:3",
+     "say": {
+      "en": "Tap + to cut it into 3 equal parts.",
+      "hi": "+ दबाकर इसे 3 बराबर भागों में काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cut:1:+",
      "expect": "cut:1:4",
      "say": {
-      "en": "The first pizza shows 2/3. Cut the second pizza into 4 equal slices.",
-      "hi": "पहला पिज़्ज़ा 2/3 दिखाता है। दूसरे पिज़्ज़ा को 4 बराबर टुकड़ों में काटो।"
+      "en": "Tap + to cut it into 4 equal parts.",
+      "hi": "+ दबाकर इसे 4 बराबर भागों में काटो।"
      }
     },
     {
@@ -882,11 +964,6 @@
      },
      "options": [
       {
-       "id": "34",
-       "en": "3/4",
-       "hi": "तीन चौथाई (3/4)"
-      },
-      {
        "id": "23",
        "en": "2/3",
        "hi": "दो तिहाई (2/3)"
@@ -895,24 +972,47 @@
        "id": "eq",
        "en": "They are equal",
        "hi": "दोनों बराबर हैं"
+      },
+      {
+       "id": "34",
+       "en": "3/4",
+       "hi": "तीन चौथाई (3/4)"
       }
      ],
      "answer": "34"
     },
     {
      "kind": "do",
-     "target": "piece:1",
+     "target": "piece:1:0",
+     "expect": "shade:1:1/4",
+     "say": {
+      "en": "Colour one slice: 1/4.",
+      "hi": "एक टुकड़ा रंगो: 1/4।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:1:1",
+     "expect": "shade:1:2/4",
+     "say": {
+      "en": "Colour a second slice: 2/4.",
+      "hi": "दूसरा टुकड़ा रंगो: 2/4।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:1:2",
      "expect": "bigger:1",
      "say": {
-      "en": "Colour 3 slices of the second pizza and compare.",
-      "hi": "दूसरे पिज़्ज़ा के 3 टुकड़े रंगो और तुलना करो।"
+      "en": "Colour a third slice: 3/4. Now compare with 2/3.",
+      "hi": "तीसरा टुकड़ा रंगो: 3/4। अब 2/3 से तुलना करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
       "en": "2/3 leaves 1/3 of the pizza; 3/4 leaves only 1/4. Since 1/4 is smaller than 1/3, 3/4 is more. You can also make the bottoms the same: 2/3 = 8/12 and 3/4 = 9/12, and 9/12 is more.",
-      "hi": "2/3 में पिज़्ज़ा का 1/3 बचता है; 3/4 में केवल 1/4 बचता है। क्योंकि 1/4, 1/3 से छोटा है, इसलिए 3/4 ज़्यादा है। नीचे की संख्याएँ बराबर करके भी देख सकते हो: 2/3 = 8/12 और 3/4 = 9/12, और 9/12 ज़्यादा है।"
+      "hi": "2/3 में पिज़्ज़ा का 1/3 बचता है; 3/4 में सिर्फ़ 1/4 बचता है। क्योंकि 1/4, 1/3 से छोटा है, इसलिए 3/4 ज़्यादा है। नीचे की संख्याएँ बराबर करके भी देख सकते हो: 2/3 = 8/12 और 3/4 = 9/12, और 9/12 ज़्यादा है।"
      }
     },
     {
@@ -924,27 +1024,27 @@
         "hi": "कौन ज़्यादा है: 3/5 या 3/8?"
        },
        "options": [
-        "3/5",
-        "3/8",
         {
          "en": "They are equal",
          "hi": "दोनों बराबर हैं"
-        }
+        },
+        "3/5",
+        "3/8"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Both take 3 pieces, but fifths are bigger pieces than eighths.",
         "hi": "दोनों में 3 टुकड़े हैं, पर पाँचवाँ भाग आठवें भाग से बड़ा टुकड़ा है।"
        },
        "wrong": [
+        {
+         "en": "The tops are equal but the pieces are different sizes.",
+         "hi": "ऊपर की संख्याएँ बराबर हैं पर टुकड़ों के आकार अलग हैं।"
+        },
         "",
         {
          "en": "8 is bigger than 5, but more parts means smaller pieces.",
          "hi": "8, 5 से बड़ा है, पर ज़्यादा भाग मतलब छोटे टुकड़े।"
-        },
-        {
-         "en": "The tops are equal but the pieces are different sizes.",
-         "hi": "ऊपर की संख्याएँ बराबर हैं पर टुकड़ों के आकार अलग हैं।"
         }
        ]
       }
@@ -1034,17 +1134,16 @@
         "hi": "3/8 + 4/8 कितना है?"
        },
        "options": [
-        "7/8",
         "7/16",
-        "12/8"
+        "12/8",
+        "7/8"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "3 eighths + 4 eighths = 7 eighths.",
         "hi": "3 आठवें + 4 आठवें = 7 आठवें।"
        },
        "wrong": [
-        "",
         {
          "en": "Adding the bottoms would make the pieces smaller; the pieces are still eighths.",
          "hi": "नीचे की संख्याएँ जोड़ने से टुकड़े छोटे हो जाते; टुकड़े अब भी आठवें भाग हैं।"
@@ -1052,7 +1151,8 @@
         {
          "en": "12 comes from multiplying 3 × 4; we add the pieces.",
          "hi": "12 तो 3 × 4 से आया; हम टुकड़े जोड़ते हैं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -1080,12 +1180,12 @@
     "object": "bar",
     "bars": [
      {
-      "n": 6,
-      "k": 5,
+      "n": 5,
+      "k": 4,
       "lock": true
      },
      {
-      "n": 6
+      "n": 5
      }
     ],
     "op": "subtract"
@@ -1094,42 +1194,42 @@
     {
      "kind": "predict",
      "say": {
-      "en": "You have 5/6 of a chikki and give away 2/6. How much is left?",
-      "hi": "तुम्हारे पास चिक्की का 5/6 है और तुम 2/6 दे देते हो। कितना बचा?"
+      "en": "You have 4/5 of a chikki and give away 1/5. How much is left?",
+      "hi": "तुम्हारे पास चिक्की का 4/5 है और तुम 1/5 दे देते हो। कितना बचा?"
      },
      "options": [
       {
-       "id": "36",
-       "en": "3/6, which is 1/2",
-       "hi": "3/6, यानी 1/2"
+       "id": "3/5",
+       "en": "3/5",
+       "hi": "३/५"
       },
       {
-       "id": "312",
-       "en": "3/12",
-       "hi": "तीन बटा बारह (3/12)"
+       "id": "5/5",
+       "en": "5/5",
+       "hi": "५/५"
       },
       {
-       "id": "76",
-       "en": "7/6",
-       "hi": "सात बटा छह (7/6)"
+       "id": "3/10",
+       "en": "3/10",
+       "hi": "३/१०"
       }
      ],
-     "answer": "36"
+     "answer": "3/5"
     },
     {
      "kind": "do",
      "target": "piece:1",
-     "expect": "diff:1/2",
+     "expect": "diff:3/5",
      "say": {
-      "en": "Colour 2 pieces of the second bar to show what you give away.",
-      "hi": "जो तुम देते हो उसे दिखाने के लिए दूसरी पट्टी के 2 टुकड़े रंगो।"
+      "en": "Colour 1 piece of the second bar to show the 1/5 you give away.",
+      "hi": "दूसरी पट्टी का 1 भाग रंगो, जो 1/5 तुमने दिया।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "5 sixths take away 2 sixths leaves 3 sixths: 5/6 − 2/6 = 3/6. And 3/6 is the same amount as 1/2, because 3 is half of 6.",
-      "hi": "5 छठे भाग में से 2 छठे भाग घटाने पर 3 छठे भाग बचते हैं: 5/6 − 2/6 = 3/6। और 3/6, 1/2 जितनी ही मात्रा है, क्योंकि 3, 6 का आधा है।"
+      "en": "4 fifths take away 1 fifth leaves 3 fifths: 4/5 - 1/5 = 3/5. The bottom number stays the same, because the pieces are all fifths.",
+      "hi": "4 पंचमांश में से 1 पंचमांश हटाओ तो 3 पंचमांश बचते हैं: 4/5 - 1/5 = 3/5। नीचे की संख्या वही रहती है, क्योंकि सभी भाग पंचमांश हैं।"
      }
     },
     {
@@ -1167,8 +1267,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Colour 1, 3 or 5 pieces of the second bar. What is left each time?",
-      "hi": "अब ख़ुद आज़माओ। दूसरी पट्टी के 1, 3 या 5 टुकड़े रंगो। हर बार कितना बचता है?"
+      "en": "Explore on your own. Colour 1, 3 or 4 pieces of the second bar. What is left each time?",
+      "hi": "अपने आप जाँचो। दूसरी पट्टी के 1, 3 या 4 भाग रंगो। हर बार कितना बचता है?"
      }
     }
    ]

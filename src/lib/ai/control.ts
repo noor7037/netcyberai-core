@@ -307,7 +307,8 @@ export async function setCredential(db: Sql, by: By, providerId: string, apiKey:
   if (!exists.rows[0]) return { ok: false, code: 'provider' };
   const prior = (await db.query(`select key_last4 from control.ai_credentials where provider_id = $1`, [providerId])).rows[0];
   const sealed = sealAiKey(k, providerId, key);
-  const last4 = key.slice(-4);
+  // A service account's JSON ends in braces and quotes: its key id's end names it instead.
+  const last4 = (key.startsWith('{') ? (/"private_key_id"\s*:\s*"([0-9a-f]+)"/.exec(key)?.[1] ?? 'json') : key).slice(-4);
   await db.query(
     `insert into control.ai_credentials (provider_id, ciphertext, iv, tag, key_version, key_last4, set_by) values ($1, $2, $3, $4, $5, $6, $7)
      on conflict (provider_id) do update set ciphertext = excluded.ciphertext, iv = excluded.iv, tag = excluded.tag, key_version = excluded.key_version,

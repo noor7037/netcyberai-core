@@ -1,8 +1,20 @@
 name: checks
 
+# CI minutes (C-ci-minutes): a pull request is checked once (pull_request), not twice; a push is checked only on main.
+# A new push to the same ref cancels the run still going. A push to main that touches only docs/** or *.md skips the
+# run. Every pull request runs it (C658): main's ruleset requires the verify check, which a skipped run never reports,
+# so a docs-only pull request could never merge (the repository is public, so the minutes cost nothing).
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
   pull_request:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -24,6 +36,9 @@ jobs:
 
       - name: No fabricated numeric claims outside the demo fixture
         run: python3 scripts/check_claims.py
+
+      - name: The product is called SchoolingRoot in user-visible words
+        run: python3 scripts/check_brand.py
 
       - name: Every public page's sitemap date is current
         run: |

@@ -11,7 +11,7 @@ import { fill, type Words } from '@/lib/family/fill';
 import { DiagramView, EnglishMomentView, ExplanationView, KeyPointsView, SourcesView, WorkedExampleView } from '../blocks/BlockViews';
 import { MindMapView } from '../blocks/MindMapView';
 import { NO_VOICE_EVENT } from '../english/speech';
-import { speakLine, stopLine, type VoiceMode } from '../voice/lineVoice';
+import { haltLine, prefetchLine, speakLine, stopLine, type VoiceMode } from '../voice/lineVoice';
 import { SPEEDS, boardSentence, occurrence, progressPercent, rateOf, wordAt, type Speed } from './narration';
 import { findSentence, highlights } from '../voice/highlight';
 import { TableView } from './TableView';
@@ -77,6 +77,9 @@ export function ChapterReader({ chapterKey, lang, blocks, ids, script, start, re
   const [word, setWord] = useState<{ start: number; end: number } | null>(null);
   const [voice, setVoice] = useState<VoiceMode>(serverVoice && !preview ? 'server' : 'phone');
   const voiceRef = useRef(voice);
+  // C654: the server voice failed in this reading: the phone's voice reads the rest of it.
+  const fellRef = useRef(false);
+  const [fell, setFell] = useState(false);
   const run = useRef(0);
   const stoppedAt = useRef(0);
   const blockEls = useRef(new Map<string, HTMLElement>());
@@ -99,14 +102,23 @@ export function ChapterReader({ chapterKey, lang, blocks, ids, script, start, re
     [blocks, ids, script]
   );
 
+  // A new reading (play, after a pause or the end) tries the server voice again. Declared before the speaking effect, so
+  // it runs first.
+  useEffect(() => {
+    if (!playing) return;
+    fellRef.current = false;
+    setFell(false);
+  }, [playing]);
+
   // Speaking: one sentence at a time; the next starts when it ends. Pausing, seeking or a new speed stops the sentence
   // being read (its end is then ignored) and, while playing, starts the new one.
   useEffect(() => {
     if (!playing || !line) return;
     const mine = ++run.current;
     setWord(null);
-    const source = { kind: 'chapter' as const, chapterKey, blockId: line.blockId, sentence: line.sentence };
-    void speakLine(voiceRef.current, source, {
+    const sourceOf = (l: NarrationLine) => ({ kind: 'chapter' as const, chapterKey, blockId: l.blockId, sentence: l.sentence });
+    const using: VoiceMode = fellRef.current ? 'phone' : voiceRef.current;
+    void speakLine(using, sourceOf(line), {
       text: line.text,
       lang,
       rate: rateOf(speed),
@@ -115,7 +127,10 @@ export function ChapterReader({ chapterKey, lang, blocks, ids, script, start, re
       },
     }).then((spoken) => {
       if (run.current !== mine || spoken.cancelled) return;
-      if (spoken.mode !== voiceRef.current) {
+      if (spoken.temporary) {
+        fellRef.current = true;
+        setFell(true);
+      } else if (spoken.mode !== using) {
         voiceRef.current = spoken.mode;
         setVoice(spoken.mode);
       }
@@ -126,12 +141,15 @@ export function ChapterReader({ chapterKey, lang, blocks, ids, script, start, re
         setDone(true);
       }
     });
+    // C654: the next sentence is asked for together with this one, so it is ready when this one ends.
+    const following = script[index + 1];
+    if (using === 'server' && following) prefetchLine(sourceOf(following));
     return () => {
       run.current++;
       stoppedAt.current = Date.now();
-      stopLine();
+      haltLine();
     };
-  }, [playing, index, speed, line, lang, total, chapterKey]);
+  }, [playing, index, speed, line, lang, total, chapterKey, script]);
 
   // Nothing on this phone can read aloud: the layout says so (NoVoiceNotice); the reader stops instead of racing
   // through the chapter. A notice right after our own stop is the engine answering that stop, not a missing voice.
@@ -376,8 +394,8 @@ export function ChapterReader({ chapterKey, lang, blocks, ids, script, start, re
             <span>{fill(w['fam.reader.position'], { n: index + 1, total })}</span>
             <input type="range" min={0} max={Math.max(total - 1, 0)} step={1} value={index} onChange={(e) => seek(Number(e.target.value))} aria-label={w['fam.reader.seek']} className="h-11 w-full accent-saffron-deep" />
           </label>
-          <p data-voice-in-use={voice} className="text-xs text-slate/80">
-            {w[voice === 'server' ? 'fam.voiceOut.server' : 'fam.voiceOut.phone']}
+          <p data-voice-in-use={fell ? 'phone' : voice} className="text-xs text-slate/80">
+            {w[voice === 'server' && !fell ? 'fam.voiceOut.server' : 'fam.voiceOut.phone']}
           </p>
         </section>
       )}

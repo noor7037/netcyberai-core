@@ -231,7 +231,7 @@ export function AdmissionsTrackerTool() {
             Keep on this device
           </label>
           <p id={`${id}-keep-note`} className="text-sm text-slate/70">
-            Tick this only on a computer used by school staff. The list stays on this device and is never sent to NetCyberAI.
+            Tick this only on a computer used by school staff. The list stays on this device and is never sent to SchoolingRoot.
           </p>
         </div>
         <p role="status" className={`text-sm font-semibold empty:hidden ${msg.bad ? 'text-red-800' : 'text-emerald-text'}`}>
@@ -308,7 +308,7 @@ export function AdmissionsTrackerTool() {
       )}
 
       <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. The list stays in this tab unless you tick Keep on this device. Nothing is sent to NetCyberAI, and WhatsApp messages are sent only by you.
+        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. The list stays in this tab unless you tick Keep on this device. Nothing is sent to SchoolingRoot, and WhatsApp messages are sent only by you.
       </p>
 
       {filled.length > 0 && today && (

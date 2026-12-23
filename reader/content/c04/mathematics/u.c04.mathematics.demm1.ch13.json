@@ -1,0 +1,4959 @@
+{
+ "chapter_key": "u.c04.mathematics.demm1.ch13",
+ "class": 4,
+ "subject_id": "mathematics",
+ "book": "demm1",
+ "number": 13,
+ "title": {
+  "en": "The Transport Museum",
+  "hi": "The Transport Museum"
+ },
+ "big_idea": {
+  "en": "Multiplication and division answer the questions a museum day throws up: a product comes from a pair of digits, multiplying by 10 turns a number into tens, a table is built by adding the same jump, splitting a number into easier parts keeps the product the same, and a remainder tells you one more vehicle is needed.",
+  "hi": "गुणा और भाग museum के दिन के सवालों के जवाब देते हैं: product अंकों की एक जोड़ी से आता है, 10 से गुणा संख्या को tens में बदलता है, table एक ही छलाँग जोड़कर बनता है, संख्या को आसान हिस्सों में तोड़ने से product वही रहता है, और remainder बताता है कि एक गाड़ी और चाहिए।"
+ },
+ "outcomes": [
+  {
+   "en": "Fill a multiplication matrix and find pairs for a product.",
+   "hi": "गुणा की matrix भरना और किसी product की जोड़ियाँ ढूँढना।"
+  },
+  {
+   "en": "Multiply by 10 and say the answer in tens and hundreds.",
+   "hi": "10 से गुणा करके जवाब tens और hundreds में बताना।"
+  },
+  {
+   "en": "Build a times-table by adding the same number each time.",
+   "hi": "हर बार वही संख्या जोड़कर times-table बनाना।"
+  },
+  {
+   "en": "Split a number to multiply it more easily.",
+   "hi": "गुणा आसान करने के लिए संख्या को तोड़ना।"
+  },
+  {
+   "en": "Decide between multiplying and dividing in a word problem, and read the remainder.",
+   "hi": "सवाल में गुणा और भाग में से चुनना, और remainder पढ़ना।"
+  }
+ ],
+ "minutes": 49,
+ "hook": {
+  "scene": {
+   "en": "A day at the Transport Museum: a mystery matrix of products on the wall, bundles of ten tickets in the shop, a rack of coaches holding six passengers each, a model train of fifteen coaches with fourteen seats in each, and a fleet of tempo travellers outside waiting to carry the class home.",
+   "hi": "Transport Museum में एक दिन: दीवार पर products की mystery matrix, दुकान में दस-दस tickets के बंडल, छह यात्रियों वाले coaches का रैक, चौदह सीटों वाले पंद्रह coach की model train, और बाहर tempo traveller की fleet जो क्लास को घर छोड़ेगी।"
+  },
+  "question": {
+   "en": "How do multiplication and division answer every question the museum throws at us?",
+   "hi": "गुणा और भाग museum के हर सवाल का जवाब कैसे देते हैं?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "The mystery matrix",
+    "hi": "mystery matrix"
+   },
+   "short": {
+    "en": "The mystery matrix",
+    "hi": "mystery matrix"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Fill a matrix with the products of its row and column digits.",
+     "hi": "matrix को उसकी row और column के अंकों के products से भरना।"
+    },
+    {
+     "en": "Find more than one pair of digits for the same product.",
+     "hi": "एक ही product के लिए अंकों की एक से ज़्यादा जोड़ियाँ ढूँढना।"
+    }
+   ],
+   "ncert": [
+    "13.1"
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "product",
+     "gloss": {
+      "en": "the answer when two numbers are multiplied",
+      "hi": "दो संख्याओं को गुणा करने पर मिला जवाब"
+     }
+    },
+    {
+     "en": "pair",
+     "hi": "pair",
+     "gloss": {
+      "en": "two numbers that go together in a multiplication",
+      "hi": "गुणा में साथ जाने वाली दो संख्याएँ"
+     }
+    },
+    {
+     "en": "digit",
+     "hi": "digit",
+     "gloss": {
+      "en": "one of the ten number signs 0 to 9",
+      "hi": "0 से 9 तक के दस अंकों में से एक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In the transport museum the class finds a board with yellow boxes at the top and left and white boxes inside. The white boxes show 32, 42, 45 and 21, and the class has to guess which digits go in the yellow boxes.",
+      "hi": "transport museum में क्लास को एक बोर्ड मिलता है जिसमें ऊपर और बाएँ पीले डिब्बे हैं और भीतर सफ़ेद डिब्बे। सफ़ेद डिब्बों में 32, 42, 45 और 21 लिखा है, और क्लास को अनुमान लगाना है कि पीले डिब्बों में कौन-से अंक आएँगे।"
+     },
+     "question": {
+      "en": "Which two digits multiply to give each of these products?",
+      "hi": "कौन-से दो अंक गुणा करके ये products देते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Each cell is one product",
+      "hi": "हर cell एक product है"
+     },
+     "plain": {
+      "en": "In a multiplication matrix the digit at the top of a column and the digit at the left of a row are multiplied, and the product goes in the cell where they meet. So a cell is filled by multiplying its column digit by its row digit. Two digits that give a product are called a pair, and the same product can come from more than one pair.",
+      "hi": "गुणा की matrix में column के ऊपर का अंक और row के बाएँ का अंक गुणा होते हैं, और product उस cell में जाता है जहाँ वे मिलते हैं। इसलिए cell उसके column और row के अंकों को गुणा करके भरते हैं। जो दो अंक मिलकर product देते हैं वो जोड़ी कहलाते हैं, और एक ही product कई जोड़ियों से आ सकता है।"
+     },
+     "body": [
+      {
+       "en": "Multiply the column digit by the row digit.",
+       "hi": "column का अंक row के अंक से गुणा करो।"
+      },
+      {
+       "en": "Write the product in the cell where they meet.",
+       "hi": "product उसी cell में लिखो जहाँ वे मिलते हैं।"
+      },
+      {
+       "en": "Two digits that give a product are a pair.",
+       "hi": "जो दो अंक product दें, वो एक जोड़ी हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The mystery matrix",
+      "hi": "mystery matrix"
+     },
+     "svg": "<svg viewBox=\"0 0 360 234\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"234\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><rect x=\"52\" y=\"42\" width=\"256\" height=\"118\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#D6D0C8\"/><text data-t=\"hh0\" x=\"84\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"hh1\" x=\"168\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"hh2\" x=\"252\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><line x1=\"52\" y1=\"76\" x2=\"308\" y2=\"76\" stroke=\"#1C1B1A\" stroke-width=\"1\"/><text data-t=\"r1h\" x=\"84\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r11\" x=\"168\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r12\" x=\"252\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r2h\" x=\"84\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r21\" x=\"168\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r22\" x=\"252\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r3h\" x=\"84\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r31\" x=\"168\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r32\" x=\"252\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><line x1=\"120\" y1=\"42\" x2=\"120\" y2=\"160\" stroke=\"#D6D0C8\"/><line x1=\"204\" y1=\"42\" x2=\"204\" y2=\"160\" stroke=\"#D6D0C8\"/><text data-t=\"cap\" x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "the mystery matrix",
+       "hi": "mystery matrix"
+      },
+      "hh0": {
+       "en": "×",
+       "hi": "×"
+      },
+      "hh1": {
+       "en": "4",
+       "hi": "4"
+      },
+      "hh2": {
+       "en": "8",
+       "hi": "8"
+      },
+      "r1h": {
+       "en": "3",
+       "hi": "3"
+      },
+      "r11": {
+       "en": "12",
+       "hi": "12"
+      },
+      "r12": {
+       "en": "24",
+       "hi": "24"
+      },
+      "r2h": {
+       "en": "5",
+       "hi": "5"
+      },
+      "r21": {
+       "en": "20",
+       "hi": "20"
+      },
+      "r22": {
+       "en": "40",
+       "hi": "40"
+      },
+      "r3h": {
+       "en": "7",
+       "hi": "7"
+      },
+      "r31": {
+       "en": "28",
+       "hi": "28"
+      },
+      "r32": {
+       "en": "56",
+       "hi": "56"
+      },
+      "cap": {
+       "en": "each cell is the product of its row digit and column digit",
+       "hi": "हर cell अपनी row और column के अंक का product है"
+      },
+      "cap2": {
+       "en": "a pair of digits gives one product",
+       "hi": "अंकों की एक जोड़ी एक product देती है"
+      },
+      "cap3": {
+       "en": "fill the empty cells the same way",
+       "hi": "खाली cells भी इसी तरह भरो"
+      }
+     },
+     "caption": {
+      "en": "A matrix with 4 and 8 along the top and 3, 5 and 7 down the side. The six cells hold 12, 24, 20, 40, 28 and 56, each the product of its column and row digits.",
+      "hi": "matrix में ऊपर 4 और 8, बग़ल में 3, 5 और 7। छह cells में 12, 24, 20, 40, 28 और 56 हैं, हर एक अपने column और row के अंकों का product।"
+     },
+     "alt": {
+      "en": "A matrix with 4 and 8 along the top and 3, 5 and 7 down the side. The six cells hold 12, 24, 20, 40, 28 and 56, each the product of its column and row digits.",
+      "hi": "matrix में ऊपर 4 और 8, बग़ल में 3, 5 और 7। छह cells में 12, 24, 20, 40, 28 और 56 हैं, हर एक अपने column और row के अंकों का product।"
+     },
+     "notice": [
+      {
+       "en": "Row 3 gives 3 × 4 = 12 and 3 × 8 = 24.",
+       "hi": "row 3 से 3 × 4 = 12 और 3 × 8 = 24।"
+      },
+      {
+       "en": "Every cell matches its row and column.",
+       "hi": "हर cell अपनी row और column से मेल खाता है।"
+      }
+     ]
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One product can have several pairs",
+      "hi": "एक product की कई जोड़ियाँ"
+     },
+     "plain": {
+      "en": "The product 24 can be made as 3 × 8, as 4 × 6, and also the other way round as 8 × 3 and 6 × 4. So when a white box shows 24, the two yellow boxes could be 3 and 8 or 4 and 6. To choose, look at the other boxes in the same row or column: only one pair will fit them all.",
+      "hi": "product 24, 3 × 8 से बन सकता है, 4 × 6 से भी, और उलटा 8 × 3 और 6 × 4 से भी। इसलिए जब सफ़ेद डिब्बे में 24 हो, तो दोनों पीले डिब्बों में 3 और 8 या 4 और 6 हो सकते हैं। चुनने के लिए उसी row या column के बाक़ी डिब्बे देखो: सिर्फ़ एक जोड़ी सबसे मेल खाएगी।"
+     },
+     "body": [
+      {
+       "en": "24 = 3 × 8 and 24 = 4 × 6.",
+       "hi": "24 = 3 × 8 और 24 = 4 × 6।"
+      },
+      {
+       "en": "The pair can be written either way round.",
+       "hi": "जोड़ी किसी भी क्रम में लिखी जा सकती है।"
+      },
+      {
+       "en": "The other boxes tell you which pair fits.",
+       "hi": "बाक़ी डिब्बे बताते हैं कौन-सी जोड़ी फ़िट होती है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One product, several pairs",
+      "hi": "एक product, कई जोड़ियाँ"
+     },
+     "svg": "<svg viewBox=\"0 0 360 270\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"270\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"l1\" x=\"90\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"l2\" x=\"260\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"64\" x2=\"346\" y2=\"64\" stroke=\"#1C1B1A\" stroke-width=\"1\"/><text data-t=\"a0\" x=\"90\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"b0\" x=\"260\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"a1\" x=\"90\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"b1\" x=\"260\" y=\"118\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"a2\" x=\"90\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"b2\" x=\"260\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"a3\" x=\"90\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"b3\" x=\"260\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"196\" x2=\"346\" y2=\"196\" stroke=\"#D6D0C8\" stroke-width=\"1\"/><text data-t=\"cap\" x=\"180\" y=\"218\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"262\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "one product, several pairs",
+       "hi": "एक product, कई जोड़ियाँ"
+      },
+      "l1": {
+       "en": "the pair",
+       "hi": "जोड़ी"
+      },
+      "l2": {
+       "en": "product",
+       "hi": "product"
+      },
+      "a0": {
+       "en": "3 × 8",
+       "hi": "3 × 8"
+      },
+      "b0": {
+       "en": "24",
+       "hi": "24"
+      },
+      "a1": {
+       "en": "4 × 6",
+       "hi": "4 × 6"
+      },
+      "b1": {
+       "en": "24",
+       "hi": "24"
+      },
+      "a2": {
+       "en": "6 × 4",
+       "hi": "6 × 4"
+      },
+      "b2": {
+       "en": "24",
+       "hi": "24"
+      },
+      "a3": {
+       "en": "8 × 3",
+       "hi": "8 × 3"
+      },
+      "b3": {
+       "en": "24",
+       "hi": "24"
+      },
+      "cap": {
+       "en": "24 comes from 3 × 8 and from 4 × 6",
+       "hi": "24, 3 × 8 से भी आता है और 4 × 6 से भी"
+      },
+      "cap2": {
+       "en": "the same pair the other way round gives the same product",
+       "hi": "वही जोड़ी उलटी करने पर भी वही product देती है"
+      },
+      "cap3": {
+       "en": "so one product can have more than one pair",
+       "hi": "इसलिए एक product की कई जोड़ियाँ हो सकती हैं"
+      }
+     },
+     "caption": {
+      "en": "A two-column table listing the pairs 3 × 8, 4 × 6, 6 × 4 and 8 × 3 against the product 24, with notes that 24 comes from 3 × 8 and from 4 × 6 and that one product can have more than one pair.",
+      "hi": "दो columns की table जिसमें जोड़ियाँ 3 × 8, 4 × 6, 6 × 4 और 8 × 3 product 24 के सामने हैं, और नीचे लिखा है कि 24, 3 × 8 और 4 × 6 दोनों से आता है और एक product की कई जोड़ियाँ हो सकती हैं।"
+     },
+     "alt": {
+      "en": "A two-column table listing the pairs 3 × 8, 4 × 6, 6 × 4 and 8 × 3 against the product 24, with notes that 24 comes from 3 × 8 and from 4 × 6 and that one product can have more than one pair.",
+      "hi": "दो columns की table जिसमें जोड़ियाँ 3 × 8, 4 × 6, 6 × 4 और 8 × 3 product 24 के सामने हैं, और नीचे लिखा है कि 24, 3 × 8 और 4 × 6 दोनों से आता है और एक product की कई जोड़ियाँ हो सकती हैं।"
+     },
+     "notice": [
+      {
+       "en": "All four pairs give 24.",
+       "hi": "चारों जोड़ियाँ 24 देती हैं।"
+      },
+      {
+       "en": "The same pair reversed gives the same product.",
+       "hi": "वही जोड़ी उलटी करने पर भी वही product देती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A white box shows 45. Which pair of digits could the yellow boxes hold?",
+      "hi": "एक सफ़ेद डिब्बे में 45 है। पीले डिब्बों में अंकों की कौन-सी जोड़ी हो सकती है?"
+     },
+     "steps": [
+      {
+       "en": "Think of the digits that multiply to 45.",
+       "hi": "उन अंकों के बारे में सोचो जो मिलकर 45 देते हैं।"
+      },
+      {
+       "en": "45 = 5 × 9.",
+       "hi": "45 = 5 × 9।"
+      },
+      {
+       "en": "No other pair of digits gives 45, because 45 is not in the tables of 2, 3, 4, 6, 7 or 8.",
+       "hi": "कोई दूसरी जोड़ी 45 नहीं देती, क्योंकि 45, 2, 3, 4, 6, 7 या 8 के tables में नहीं आता।"
+      },
+      {
+       "en": "So the yellow boxes are 5 and 9, in either order.",
+       "hi": "इसलिए पीले डिब्बों में 5 और 9 हैं, किसी भी क्रम में।"
+      }
+     ],
+     "answer": {
+      "en": "5 and 9.",
+      "hi": "5 और 9।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a white box shows 56.",
+       "hi": "अब सफ़ेद डिब्बे में 56 है।"
+      },
+      "shown": [
+       {
+        "en": "56 is in the table of 7 and of 8.",
+        "hi": "56, 7 और 8 के tables में आता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "id": "c04-math-ch13-f1",
+       "bloom": "apply",
+       "q": {
+        "en": "Which pair fits?",
+        "hi": "कौन-सी जोड़ी फ़िट होती है?"
+       },
+       "options": [
+        {
+         "en": "7 × 8",
+         "hi": "7 × 8"
+        },
+        {
+         "en": "6 × 9",
+         "hi": "6 × 9"
+        },
+        {
+         "en": "5 × 9",
+         "hi": "5 × 9"
+        },
+        {
+         "en": "6 × 8",
+         "hi": "6 × 8"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "7 × 8 = 56.",
+         "hi": "7 × 8 = 56।"
+        },
+        {
+         "en": "6 × 9 = 54.",
+         "hi": "6 × 9 = 54।"
+        },
+        {
+         "en": "5 × 9 = 45.",
+         "hi": "5 × 9 = 45।"
+        },
+        {
+         "en": "6 × 8 = 48.",
+         "hi": "6 × 8 = 48।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c04-mathematics-demm1-ch13-mystery-products",
+     "before": {
+      "en": "Match each product card with the pair of digits that makes it.",
+      "hi": "हर product वाले card को उन अंकों की जोड़ी से मिलाओ जो उसे बनाती है।"
+     },
+     "after": {
+      "en": "Every product in the matrix has its own pair, and a few products have two pairs, so the other cells are what settle which pair to use.",
+      "hi": "matrix के हर product की अपनी जोड़ी है, और कुछ products की दो जोड़ियाँ हैं, इसलिए बाक़ी cells से तय होता है कौन-सी जोड़ी लेनी है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-g1",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair of digits gives the product 36?",
+       "hi": "कौन-सी जोड़ी 36 product देती है?"
+      },
+      "options": [
+       {
+        "en": "5 × 7",
+        "hi": "5 × 7"
+       },
+       {
+        "en": "6 × 6",
+        "hi": "6 × 6"
+       },
+       {
+        "en": "6 × 7",
+        "hi": "6 × 7"
+       },
+       {
+        "en": "8 × 5",
+        "hi": "8 × 5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 × 7 = 35.",
+        "hi": "5 × 7 = 35।"
+       },
+       {
+        "en": "6 × 6 = 36.",
+        "hi": "6 × 6 = 36।"
+       },
+       {
+        "en": "6 × 7 = 42.",
+        "hi": "6 × 7 = 42।"
+       },
+       {
+        "en": "8 × 5 = 40.",
+        "hi": "8 × 5 = 40।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think of the table of 6.",
+      "hi": "6 के table के बारे में सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A product comes from only one pair of digits.",
+      "hi": "एक product सिर्फ़ एक ही जोड़ी से आता है।"
+     },
+     "right": {
+      "en": "Some products come from two pairs, like 24 from 3 × 8 and from 4 × 6.",
+      "hi": "कुछ products दो जोड़ियों से आते हैं, जैसे 24, 3 × 8 और 4 × 6 दोनों से।"
+     },
+     "why": {
+      "en": "24 is in the tables of 3, 4, 6 and 8, so several pairs give it, and the other boxes in the matrix decide which one.",
+      "hi": "24, 3, 4, 6 और 8 के tables में है, इसलिए कई जोड़ियाँ इसे देती हैं, और matrix के बाक़ी डिब्बे तय करते हैं कौन-सी।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Multiply the row digit by the column digit to fill a cell.",
+       "hi": "cell भरने के लिए row के अंक को column के अंक से गुणा करो।"
+      },
+      {
+       "en": "A product can come from more than one pair.",
+       "hi": "एक product कई जोड़ियों से आ सकता है।"
+      },
+      {
+       "en": "The other cells tell you which pair fits.",
+       "hi": "बाक़ी cells बताते हैं कौन-सी जोड़ी फ़िट होती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The white boxes are filled by multiplying the yellow digits: 4 × 8 = 32, 6 × 7 = 42, 5 × 9 = 45 and 3 × 7 = 21, and each pair has to agree with every other box in its row and column.",
+      "hi": "सफ़ेद डिब्बे पीले अंकों को गुणा करके भरते हैं: 4 × 8 = 32, 6 × 7 = 42, 5 × 9 = 45 और 3 × 7 = 21, और हर जोड़ी को अपनी row और column के हर दूसरे डिब्बे से मेल खाना पड़ता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q01",
+      "bloom": "remember",
+      "q": {
+       "en": "What goes in a cell of a multiplication matrix?",
+       "hi": "गुणा की matrix के cell में क्या आता है?"
+      },
+      "options": [
+       {
+        "en": "the bigger digit",
+        "hi": "बड़ा अंक"
+       },
+       {
+        "en": "the sum of the two digits",
+        "hi": "दोनों अंकों का जोड़"
+       },
+       {
+        "en": "the product of its row and column digits",
+        "hi": "उसकी row और column के अंकों का product"
+       },
+       {
+        "en": "the difference",
+        "hi": "अंतर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both digits matter.",
+        "hi": "दोनों अंक मायने रखते हैं।"
+       },
+       {
+        "en": "The matrix shows products, not sums.",
+        "hi": "matrix products दिखाती है, जोड़ नहीं।"
+       },
+       {
+        "en": "Row digit times column digit.",
+        "hi": "row का अंक गुणा column का अंक।"
+       },
+       {
+        "en": "Subtraction does not fill a cell.",
+        "hi": "घटाने से cell नहीं भरता।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q02",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair gives the product 42?",
+       "hi": "कौन-सी जोड़ी 42 product देती है?"
+      },
+      "options": [
+       {
+        "en": "7 × 7",
+        "hi": "7 × 7"
+       },
+       {
+        "en": "5 × 8",
+        "hi": "5 × 8"
+       },
+       {
+        "en": "6 × 8",
+        "hi": "6 × 8"
+       },
+       {
+        "en": "6 × 7",
+        "hi": "6 × 7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "7 × 7 = 49.",
+        "hi": "7 × 7 = 49।"
+       },
+       {
+        "en": "5 × 8 = 40.",
+        "hi": "5 × 8 = 40।"
+       },
+       {
+        "en": "6 × 8 = 48.",
+        "hi": "6 × 8 = 48।"
+       },
+       {
+        "en": "6 × 7 = 42.",
+        "hi": "6 × 7 = 42।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q03",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair gives the product 32?",
+       "hi": "कौन-सी जोड़ी 32 product देती है?"
+      },
+      "options": [
+       {
+        "en": "4 × 8",
+        "hi": "4 × 8"
+       },
+       {
+        "en": "5 × 6",
+        "hi": "5 × 6"
+       },
+       {
+        "en": "4 × 7",
+        "hi": "4 × 7"
+       },
+       {
+        "en": "6 × 6",
+        "hi": "6 × 6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 × 8 = 32.",
+        "hi": "4 × 8 = 32।"
+       },
+       {
+        "en": "5 × 6 = 30.",
+        "hi": "5 × 6 = 30।"
+       },
+       {
+        "en": "4 × 7 = 28.",
+        "hi": "4 × 7 = 28।"
+       },
+       {
+        "en": "6 × 6 = 36.",
+        "hi": "6 × 6 = 36।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q04",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair gives the product 54?",
+       "hi": "कौन-सी जोड़ी 54 product देती है?"
+      },
+      "options": [
+       {
+        "en": "7 × 8",
+        "hi": "7 × 8"
+       },
+       {
+        "en": "6 × 9",
+        "hi": "6 × 9"
+       },
+       {
+        "en": "6 × 8",
+        "hi": "6 × 8"
+       },
+       {
+        "en": "5 × 9",
+        "hi": "5 × 9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "7 × 8 = 56.",
+        "hi": "7 × 8 = 56।"
+       },
+       {
+        "en": "6 × 9 = 54.",
+        "hi": "6 × 9 = 54।"
+       },
+       {
+        "en": "6 × 8 = 48.",
+        "hi": "6 × 8 = 48।"
+       },
+       {
+        "en": "5 × 9 = 45.",
+        "hi": "5 × 9 = 45।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q05",
+      "bloom": "understand",
+      "q": {
+       "en": "Why can the same product come from two different pairs?",
+       "hi": "एक ही product दो अलग जोड़ियों से क्यों आ सकता है?"
+      },
+      "options": [
+       {
+        "en": "Because the matrix is big",
+        "hi": "क्योंकि matrix बड़ी है"
+       },
+       {
+        "en": "Because the digits are the same",
+        "hi": "क्योंकि अंक एक जैसे हैं"
+       },
+       {
+        "en": "Because the product appears in two different tables",
+        "hi": "क्योंकि वो product दो अलग tables में आता है"
+       },
+       {
+        "en": "Because products are always even",
+        "hi": "क्योंकि products हमेशा even होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The size of the matrix does not matter.",
+        "hi": "matrix का आकार मायने नहीं रखता।"
+       },
+       {
+        "en": "The digits are different in the two pairs.",
+        "hi": "दोनों जोड़ियों के अंक अलग हैं।"
+       },
+       {
+        "en": "24 is in the table of 3 and in the table of 4, so 3 × 8 and 4 × 6 both work.",
+        "hi": "24, 3 के table में और 4 के table में भी है, इसलिए 3 × 8 और 4 × 6 दोनों चलते हैं।"
+       },
+       {
+        "en": "Products can be odd too, like 21.",
+        "hi": "products विषम भी होते हैं, जैसे 21।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q06",
+      "bloom": "analyse",
+      "q": {
+       "en": "A row digit is 7 and one cell shows 56. What is the column digit?",
+       "hi": "row का अंक 7 है और एक cell में 56 है। column का अंक क्या है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "7 × 6 = 42.",
+        "hi": "7 × 6 = 42।"
+       },
+       {
+        "en": "7 × 7 = 49.",
+        "hi": "7 × 7 = 49।"
+       },
+       {
+        "en": "7 × 9 = 63.",
+        "hi": "7 × 9 = 63।"
+       },
+       {
+        "en": "7 × 8 = 56.",
+        "hi": "7 × 8 = 56।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q07",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair gives the product 45?",
+       "hi": "कौन-सी जोड़ी 45 product देती है?"
+      },
+      "options": [
+       {
+        "en": "5 × 9",
+        "hi": "5 × 9"
+       },
+       {
+        "en": "6 × 7",
+        "hi": "6 × 7"
+       },
+       {
+        "en": "4 × 9",
+        "hi": "4 × 9"
+       },
+       {
+        "en": "6 × 8",
+        "hi": "6 × 8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 9 = 45.",
+        "hi": "5 × 9 = 45।"
+       },
+       {
+        "en": "6 × 7 = 42.",
+        "hi": "6 × 7 = 42।"
+       },
+       {
+        "en": "4 × 9 = 36.",
+        "hi": "4 × 9 = 36।"
+       },
+       {
+        "en": "6 × 8 = 48.",
+        "hi": "6 × 8 = 48।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q08",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which product can be made from three different pairs of digits?",
+       "hi": "कौन-सा product अंकों की तीन अलग जोड़ियों से बन सकता है?"
+      },
+      "options": [
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "49",
+        "hi": "49"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "35 comes only from 5 × 7.",
+        "hi": "35 सिर्फ़ 5 × 7 से आता है।"
+       },
+       {
+        "en": "36 = 4 × 9 = 6 × 6 = 9 × 4.",
+        "hi": "36 = 4 × 9 = 6 × 6 = 9 × 4।"
+       },
+       {
+        "en": "45 comes only from 5 × 9.",
+        "hi": "45 सिर्फ़ 5 × 9 से आता है।"
+       },
+       {
+        "en": "49 comes only from 7 × 7.",
+        "hi": "49 सिर्फ़ 7 × 7 से आता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Times-10: multiplying by 10",
+    "hi": "10 से गुणा"
+   },
+   "short": {
+    "en": "Times-10",
+    "hi": "10 से गुणा"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Multiply any number by 10 and say how many tens the answer is.",
+     "hi": "किसी संख्या को 10 से गुणा करना और बताना कि जवाब कितने tens है।"
+    },
+    {
+     "en": "Explain why 10 tens make one hundred.",
+     "hi": "बताना कि 10 tens मिलकर एक hundred क्यों बनते हैं।"
+    }
+   ],
+   "ncert": [
+    "13.2"
+   ],
+   "terms": [
+    {
+     "en": "tens",
+     "hi": "tens",
+     "gloss": {
+      "en": "groups of ten, counted as ten, twenty, thirty and so on",
+      "hi": "दस के समूह, दस, बीस, तीस गिनते हुए"
+     }
+    },
+    {
+     "en": "hundred",
+     "hi": "hundred",
+     "gloss": {
+      "en": "ten tens together",
+      "hi": "दस tens मिलकर"
+     }
+    },
+    {
+     "en": "product",
+     "hi": "product",
+     "gloss": {
+      "en": "the answer when two numbers are multiplied",
+      "hi": "दो संख्याओं को गुणा करने पर मिला जवाब"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-r2",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair gives the product 42?",
+       "hi": "कौन-सी जोड़ी 42 product देती है?"
+      },
+      "options": [
+       {
+        "en": "6 × 8",
+        "hi": "6 × 8"
+       },
+       {
+        "en": "5 × 8",
+        "hi": "5 × 8"
+       },
+       {
+        "en": "6 × 7",
+        "hi": "6 × 7"
+       },
+       {
+        "en": "7 × 7",
+        "hi": "7 × 7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 × 8 = 48.",
+        "hi": "6 × 8 = 48।"
+       },
+       {
+        "en": "5 × 8 = 40.",
+        "hi": "5 × 8 = 40।"
+       },
+       {
+        "en": "6 × 7 = 42.",
+        "hi": "6 × 7 = 42।"
+       },
+       {
+        "en": "7 × 7 = 49.",
+        "hi": "7 × 7 = 49।"
+       }
+      ]
+     },
+     "from": {
+      "en": "the topic before, on the mystery matrix",
+      "hi": "पिछले टॉपिक से, mystery matrix पर"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In the museum shop the tickets are in bundles of 10. Amala counts 2 bundles, then 5, then 8, and writes 2 × 10 = 2 tens. Farzan asks what happens when there are 10 bundles, and Mini says there must be a new name for that many.",
+      "hi": "museum की दुकान में tickets दस-दस के बंडल में हैं। Amala 2 बंडल गिनती है, फिर 5, फिर 8, और लिखती है 2 × 10 = 2 tens। Farzan पूछता है कि जब 10 बंडल हों तो क्या होगा, और Mini कहती है कि इतनी संख्या के लिए कोई नया नाम होगा।"
+     },
+     "question": {
+      "en": "What does multiplying by 10 do to a number?",
+      "hi": "10 से गुणा करने पर संख्या के साथ क्या होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Times-10 means that many tens",
+      "hi": "10 से गुणा यानी उतने tens"
+     },
+     "plain": {
+      "en": "Multiplying by 10 groups the number into tens. 2 × 10 is 2 tens, which is 20. 5 × 10 is 5 tens, which is 50. 14 × 10 is 14 tens, which is 10 tens and 4 tens, that is 100 + 40 = 140. And 10 × 10 is 10 tens, which is 1 hundred, that is 100.",
+      "hi": "10 से गुणा करने पर संख्या tens में बँट जाती है। 2 × 10 यानी 2 tens, जो 20 है। 5 × 10 यानी 5 tens, जो 50 है। 14 × 10 यानी 14 tens, जो 10 tens और 4 tens है, यानी 100 + 40 = 140। और 10 × 10 यानी 10 tens, जो 1 hundred है, यानी 100।"
+     },
+     "body": [
+      {
+       "en": "Multiplying by 10 turns the number into tens.",
+       "hi": "10 से गुणा संख्या को tens में बदल देता है।"
+      },
+      {
+       "en": "14 × 10 = 10 tens + 4 tens = 100 + 40 = 140.",
+       "hi": "14 × 10 = 10 tens + 4 tens = 100 + 40 = 140।"
+      },
+      {
+       "en": "10 tens make 1 hundred, so 10 × 10 = 100.",
+       "hi": "10 tens मिलकर 1 hundred बनते हैं, इसलिए 10 × 10 = 100।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "14 × 10 is 14 tens",
+      "hi": "14 × 10 यानी 14 tens"
+     },
+     "svg": "<svg viewBox=\"0 0 360 234\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"234\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><rect x=\"24\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"36\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"48\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"60\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"72\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"84\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"96\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"108\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"120\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"132\" y=\"42\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"24\" y=\"94\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"36\" y=\"94\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"48\" y=\"94\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"60\" y=\"94\" width=\"9\" height=\"34\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><text data-t=\"l1\" x=\"232\" y=\"64\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"l2\" x=\"232\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"l3\" x=\"180\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap\" x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "14 × 10 is 14 tens",
+       "hi": "14 × 10 यानी 14 tens"
+      },
+      "l1": {
+       "en": "10 tens = 100",
+       "hi": "10 tens = 100"
+      },
+      "l2": {
+       "en": "4 tens = 40",
+       "hi": "4 tens = 40"
+      },
+      "l3": {
+       "en": "14 tens = 140",
+       "hi": "14 tens = 140"
+      },
+      "cap": {
+       "en": "each rod is one ten, so 14 rods make 14 tens",
+       "hi": "हर डंडा एक ten है, इसलिए 14 डंडे 14 tens बनाते हैं"
+      },
+      "cap2": {
+       "en": "10 tens make 1 hundred, so 14 tens make 140",
+       "hi": "10 tens मिलकर 1 hundred बनते हैं, इसलिए 14 tens 140 बनाते हैं"
+      },
+      "cap3": {
+       "en": "multiplying by 10 keeps the product in tens",
+       "hi": "10 से गुणा करने पर product tens में रहता है"
+      }
+     },
+     "caption": {
+      "en": "Fourteen rods, each standing for one ten: ten yellow rods labelled 10 tens = 100 and four green rods labelled 4 tens = 40, with 14 tens = 140 below.",
+      "hi": "चौदह डंडे, हर एक एक ten: दस पीले डंडे जिन पर 10 tens = 100 लिखा है और चार हरे डंडे जिन पर 4 tens = 40, नीचे 14 tens = 140।"
+     },
+     "alt": {
+      "en": "Fourteen rods, each standing for one ten: ten yellow rods labelled 10 tens = 100 and four green rods labelled 4 tens = 40, with 14 tens = 140 below.",
+      "hi": "चौदह डंडे, हर एक एक ten: दस पीले डंडे जिन पर 10 tens = 100 लिखा है और चार हरे डंडे जिन पर 4 tens = 40, नीचे 14 tens = 140।"
+     },
+     "notice": [
+      {
+       "en": "Ten rods are marked as 100 and four as 40.",
+       "hi": "दस डंडों पर 100 और चार पर 40 लिखा है।"
+      },
+      {
+       "en": "Together the fourteen rods make 140.",
+       "hi": "चौदह डंडे मिलकर 140 बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The product ends in a zero",
+      "hi": "product के आख़िर में शून्य"
+     },
+     "plain": {
+      "en": "Because multiplying by 10 makes tens, the product of a whole number and 10 always ends in a zero: 7 × 10 = 70, 26 × 10 = 260, 53 × 10 = 530. That is a quick check on any answer: if it does not end in a zero, the multiplication is wrong.",
+      "hi": "10 से गुणा करने पर tens बनते हैं, इसलिए किसी पूरी संख्या और 10 का product हमेशा शून्य पर ख़त्म होता है: 7 × 10 = 70, 26 × 10 = 260, 53 × 10 = 530। यह किसी भी जवाब की जल्दी जाँच है: अगर आख़िर में शून्य न हो, तो गुणा ग़लत है।"
+     },
+     "body": [
+      {
+       "en": "7 × 10 = 70 and 26 × 10 = 260.",
+       "hi": "7 × 10 = 70 और 26 × 10 = 260।"
+      },
+      {
+       "en": "The product of a whole number and 10 ends in 0.",
+       "hi": "पूरी संख्या और 10 का product 0 पर ख़त्म होता है।"
+      },
+      {
+       "en": "Use that to check your answer.",
+       "hi": "इसी से अपना जवाब जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The times-10 table",
+      "hi": "10 का table"
+     },
+     "svg": "<svg viewBox=\"0 0 360 328\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"328\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"h0\" x=\"80\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"h1\" x=\"180\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"h2\" x=\"290\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"62\" x2=\"346\" y2=\"62\" stroke=\"#1C1B1A\" stroke-width=\"1\"/><text data-t=\"r0c0\" x=\"80\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r0c1\" x=\"180\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r0c2\" x=\"290\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r1c0\" x=\"80\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r1c1\" x=\"180\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r1c2\" x=\"290\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r2c0\" x=\"80\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r2c1\" x=\"180\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r2c2\" x=\"290\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r3c0\" x=\"80\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r3c1\" x=\"180\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r3c2\" x=\"290\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r4c0\" x=\"80\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r4c1\" x=\"180\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r4c2\" x=\"290\" y=\"192\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r5c0\" x=\"80\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r5c1\" x=\"180\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r5c2\" x=\"290\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"234\" x2=\"346\" y2=\"234\" stroke=\"#D6D0C8\" stroke-width=\"1\"/><text data-t=\"cap1\" x=\"180\" y=\"256\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"278\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "times-10 table",
+       "hi": "10 का table"
+      },
+      "h0": {
+       "en": "× 10",
+       "hi": "× 10"
+      },
+      "h1": {
+       "en": "product",
+       "hi": "product"
+      },
+      "h2": {
+       "en": "in words",
+       "hi": "शब्दों में"
+      },
+      "r0c0": {
+       "en": "1 × 10",
+       "hi": "1 × 10"
+      },
+      "r0c1": {
+       "en": "10",
+       "hi": "10"
+      },
+      "r0c2": {
+       "en": "1 ten",
+       "hi": "1 ten"
+      },
+      "r1c0": {
+       "en": "2 × 10",
+       "hi": "2 × 10"
+      },
+      "r1c1": {
+       "en": "20",
+       "hi": "20"
+      },
+      "r1c2": {
+       "en": "2 tens",
+       "hi": "2 tens"
+      },
+      "r2c0": {
+       "en": "5 × 10",
+       "hi": "5 × 10"
+      },
+      "r2c1": {
+       "en": "50",
+       "hi": "50"
+      },
+      "r2c2": {
+       "en": "5 tens",
+       "hi": "5 tens"
+      },
+      "r3c0": {
+       "en": "9 × 10",
+       "hi": "9 × 10"
+      },
+      "r3c1": {
+       "en": "90",
+       "hi": "90"
+      },
+      "r3c2": {
+       "en": "9 tens",
+       "hi": "9 tens"
+      },
+      "r4c0": {
+       "en": "10 × 10",
+       "hi": "10 × 10"
+      },
+      "r4c1": {
+       "en": "100",
+       "hi": "100"
+      },
+      "r4c2": {
+       "en": "1 hundred",
+       "hi": "1 hundred"
+      },
+      "r5c0": {
+       "en": "14 × 10",
+       "hi": "14 × 10"
+      },
+      "r5c1": {
+       "en": "140",
+       "hi": "140"
+      },
+      "r5c2": {
+       "en": "14 tens",
+       "hi": "14 tens"
+      },
+      "cap1": {
+       "en": "ten groups of ten make one hundred",
+       "hi": "दस के दस समूह मिलकर एक hundred बनाते हैं"
+      },
+      "cap2": {
+       "en": "the product ends in a zero",
+       "hi": "product के आख़िर में शून्य आता है"
+      },
+      "cap3": {
+       "en": "26 × 10 is 26 tens, that is 260",
+       "hi": "26 × 10 यानी 26 tens, यानी 260"
+      }
+     },
+     "caption": {
+      "en": "A table of six rows showing 1 × 10 = 10 is 1 ten, 2 × 10 = 20 is 2 tens, 5 × 10 = 50 is 5 tens, 9 × 10 = 90 is 9 tens, 10 × 10 = 100 is 1 hundred and 14 × 10 = 140 is 14 tens.",
+      "hi": "छह पंक्तियों की table: 1 × 10 = 10 यानी 1 ten, 2 × 10 = 20 यानी 2 tens, 5 × 10 = 50 यानी 5 tens, 9 × 10 = 90 यानी 9 tens, 10 × 10 = 100 यानी 1 hundred और 14 × 10 = 140 यानी 14 tens।"
+     },
+     "alt": {
+      "en": "A table of six rows showing 1 × 10 = 10 is 1 ten, 2 × 10 = 20 is 2 tens, 5 × 10 = 50 is 5 tens, 9 × 10 = 90 is 9 tens, 10 × 10 = 100 is 1 hundred and 14 × 10 = 140 is 14 tens.",
+      "hi": "छह पंक्तियों की table: 1 × 10 = 10 यानी 1 ten, 2 × 10 = 20 यानी 2 tens, 5 × 10 = 50 यानी 5 tens, 9 × 10 = 90 यानी 9 tens, 10 × 10 = 100 यानी 1 hundred और 14 × 10 = 140 यानी 14 tens।"
+     },
+     "notice": [
+      {
+       "en": "Every product ends in a zero.",
+       "hi": "हर product शून्य पर ख़त्म होता है।"
+      },
+      {
+       "en": "10 × 10 is the row that turns tens into a hundred.",
+       "hi": "10 × 10 वाली पंक्ति tens को hundred बनाती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How many people can travel in 26 tempo travellers if each carries 10 people?",
+      "hi": "अगर हर tempo traveller में 10 लोग बैठें, तो 26 में कितने लोग सफ़र कर सकते हैं?"
+     },
+     "steps": [
+      {
+       "en": "We need 26 × 10.",
+       "hi": "हमें 26 × 10 चाहिए।"
+      },
+      {
+       "en": "26 × 10 is 26 tens.",
+       "hi": "26 × 10 यानी 26 tens।"
+      },
+      {
+       "en": "Split 26 tens into 20 tens and 6 tens.",
+       "hi": "26 tens को 20 tens और 6 tens में तोड़ो।"
+      },
+      {
+       "en": "20 tens is 200 and 6 tens is 60, so the answer is 260.",
+       "hi": "20 tens यानी 200 और 6 tens यानी 60, इसलिए जवाब 260।"
+      }
+     ],
+     "answer": {
+      "en": "260 people.",
+      "hi": "260 लोग।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now 12 buses, each seating 20 people.",
+       "hi": "अब 12 बसें, हर एक में 20 लोग।"
+      },
+      "shown": [
+       {
+        "en": "20 is 2 tens, so 12 × 20 is 12 × 2 tens.",
+        "hi": "20 यानी 2 tens, इसलिए 12 × 20 यानी 12 × 2 tens।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "id": "c04-math-ch13-f2",
+       "bloom": "apply",
+       "q": {
+        "en": "How many people can be seated?",
+        "hi": "कितने लोग बैठ सकते हैं?"
+       },
+       "options": [
+        {
+         "en": "260",
+         "hi": "260"
+        },
+        {
+         "en": "120",
+         "hi": "120"
+        },
+        {
+         "en": "200",
+         "hi": "200"
+        },
+        {
+         "en": "240",
+         "hi": "240"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "260 is 26 × 10, not 12 × 20.",
+         "hi": "260 यानी 26 × 10, 12 × 20 नहीं।"
+        },
+        {
+         "en": "120 is 12 × 10, not 12 × 20.",
+         "hi": "120 यानी 12 × 10, 12 × 20 नहीं।"
+        },
+        {
+         "en": "200 would need 10 buses of 20.",
+         "hi": "200 के लिए 20 वाली 10 बसें चाहिए।"
+        },
+        {
+         "en": "12 × 2 tens is 24 tens, that is 240.",
+         "hi": "12 × 2 tens यानी 24 tens, यानी 240।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c04-mathematics-demm1-ch13-times-ten",
+     "before": {
+      "en": "Build the number that 5 × 10 makes, place by place.",
+      "hi": "जगह-जगह से वो संख्या बनाओ जो 5 × 10 बनाता है।"
+     },
+     "after": {
+      "en": "5 × 10 is 5 tens, so the 5 goes in the tens place and the ones place is 0: 50.",
+      "hi": "5 × 10 यानी 5 tens, इसलिए 5 tens की जगह पर जाता है और ones की जगह 0 रहती है: 50।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-g2",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 19 × 10?",
+       "hi": "19 × 10 कितना?"
+      },
+      "options": [
+       {
+        "en": "190",
+        "hi": "190"
+       },
+       {
+        "en": "19",
+        "hi": "19"
+       },
+       {
+        "en": "109",
+        "hi": "109"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "19 tens is 10 tens and 9 tens, that is 190.",
+        "hi": "19 tens यानी 10 tens और 9 tens, यानी 190।"
+       },
+       {
+        "en": "19 is the number itself, not times 10.",
+        "hi": "19 ख़ुद संख्या है, 10 गुना नहीं।"
+       },
+       {
+        "en": "109 puts the digits in the wrong places.",
+        "hi": "109 में अंक ग़लत जगह पर हैं।"
+       },
+       {
+        "en": "200 would be 20 × 10.",
+        "hi": "200 यानी 20 × 10।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "19 × 10 is 19 tens.",
+      "hi": "19 × 10 यानी 19 tens।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Multiplying by 10 only adds a zero, and that is all there is to it.",
+      "hi": "10 से गुणा करने पर बस शून्य लग जाता है, बात ख़त्म।"
+     },
+     "right": {
+      "en": "A zero does appear, but because the number has become that many tens, and 10 tens become 1 hundred.",
+      "hi": "शून्य आता है, पर इसलिए कि संख्या उतने tens बन गई है, और 10 tens मिलकर 1 hundred बनते हैं।"
+     },
+     "why": {
+      "en": "That is why 10 × 10 is 100 and not 10, and why 14 × 10 is 140, split as 100 and 40.",
+      "hi": "इसीलिए 10 × 10, 10 नहीं बल्कि 100 है, और इसीलिए 14 × 10 = 140, जो 100 और 40 में बँटता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Multiplying by 10 turns the number into tens.",
+       "hi": "10 से गुणा संख्या को tens में बदल देता है।"
+      },
+      {
+       "en": "10 tens make 1 hundred.",
+       "hi": "10 tens मिलकर 1 hundred बनते हैं।"
+      },
+      {
+       "en": "The product of a whole number and 10 ends in a zero.",
+       "hi": "पूरी संख्या और 10 का product शून्य पर ख़त्म होता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each bundle of 10 is one ten, so 2 bundles are 20, 5 bundles are 50 and 8 bundles are 80. Ten bundles make 10 tens, which is 1 hundred, so the class needs a new place value for 100.",
+      "hi": "10 का हर बंडल एक ten है, इसलिए 2 बंडल 20, 5 बंडल 50 और 8 बंडल 80 हैं। दस बंडल मिलकर 10 tens बनाते हैं, यानी 1 hundred, इसलिए क्लास को 100 के लिए नई जगह चाहिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q09",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 6 × 10?",
+       "hi": "6 × 10 कितना?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "600",
+        "hi": "600"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "16 is a sum, not a product.",
+        "hi": "16 जोड़ है, product नहीं।"
+       },
+       {
+        "en": "6 × 10 is 6 tens, that is 60.",
+        "hi": "6 × 10 यानी 6 tens, यानी 60।"
+       },
+       {
+        "en": "6 is the number itself.",
+        "hi": "6 ख़ुद संख्या है।"
+       },
+       {
+        "en": "600 would be 60 × 10.",
+        "hi": "600 यानी 60 × 10।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q10",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 10 × 10?",
+       "hi": "10 × 10 कितना?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 is 10 + 10.",
+        "hi": "20 यानी 10 + 10।"
+       },
+       {
+        "en": "10 is one ten.",
+        "hi": "10 एक ten है।"
+       },
+       {
+        "en": "10 tens make 1 hundred.",
+        "hi": "10 tens मिलकर 1 hundred बनते हैं।"
+       },
+       {
+        "en": "1000 is 10 hundreds.",
+        "hi": "1000 यानी 10 hundreds।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q11",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 53 × 10?",
+       "hi": "53 × 10 कितना?"
+      },
+      "options": [
+       {
+        "en": "5300",
+        "hi": "5300"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       },
+       {
+        "en": "503",
+        "hi": "503"
+       },
+       {
+        "en": "530",
+        "hi": "530"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "5300 would be 530 × 10.",
+        "hi": "5300 यानी 530 × 10।"
+       },
+       {
+        "en": "63 is a sum.",
+        "hi": "63 जोड़ है।"
+       },
+       {
+        "en": "503 puts the digits in the wrong places.",
+        "hi": "503 में अंक ग़लत जगह पर हैं।"
+       },
+       {
+        "en": "53 tens is 530.",
+        "hi": "53 tens यानी 530।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q12",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the product of a whole number and 10 end in a zero?",
+       "hi": "पूरी संख्या और 10 का product शून्य पर क्यों ख़त्म होता है?"
+      },
+      "options": [
+       {
+        "en": "Because the number has become that many tens",
+        "hi": "क्योंकि संख्या उतने tens बन जाती है"
+       },
+       {
+        "en": "Because 10 is an even number",
+        "hi": "क्योंकि 10 even है"
+       },
+       {
+        "en": "Because zeros are easy",
+        "hi": "क्योंकि शून्य आसान होते हैं"
+       },
+       {
+        "en": "Because the number gets bigger",
+        "hi": "क्योंकि संख्या बड़ी हो जाती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Tens have no ones, so the ones place is 0.",
+        "hi": "tens में कोई ones नहीं, इसलिए ones की जगह 0 है।"
+       },
+       {
+        "en": "Being even does not put a zero at the end.",
+        "hi": "even होने से आख़िर में शून्य नहीं आता।"
+       },
+       {
+        "en": "That is not a reason.",
+        "hi": "यह कोई कारण नहीं है।"
+       },
+       {
+        "en": "Getting bigger does not mean ending in zero.",
+        "hi": "बड़ा होने का मतलब शून्य पर ख़त्म होना नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q13",
+      "bloom": "apply",
+      "q": {
+       "en": "How many tens are there in 140?",
+       "hi": "140 में कितने tens हैं?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "140",
+        "hi": "140"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "10 tens is only 100.",
+        "hi": "10 tens सिर्फ़ 100 है।"
+       },
+       {
+        "en": "140 is 14 tens.",
+        "hi": "140 यानी 14 tens।"
+       },
+       {
+        "en": "40 is 4 tens.",
+        "hi": "40 यानी 4 tens।"
+       },
+       {
+        "en": "140 is the whole number.",
+        "hi": "140 पूरी संख्या है।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q14",
+      "bloom": "analyse",
+      "q": {
+       "en": "A child says 24 × 10 = 214. What is wrong?",
+       "hi": "एक बच्चा कहता है 24 × 10 = 214। ग़लती क्या है?"
+      },
+      "options": [
+       {
+        "en": "It should be 204",
+        "hi": "204 होना चाहिए"
+       },
+       {
+        "en": "It should be 34",
+        "hi": "34 होना चाहिए"
+       },
+       {
+        "en": "24 × 10 is 240, because 24 tens are 200 and 40",
+        "hi": "24 × 10 = 240 है, क्योंकि 24 tens यानी 200 और 40"
+       },
+       {
+        "en": "Nothing is wrong",
+        "hi": "कुछ ग़लत नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "204 does not end in a zero.",
+        "hi": "204 शून्य पर ख़त्म नहीं होता।"
+       },
+       {
+        "en": "34 is not 24 × 10.",
+        "hi": "34, 24 × 10 नहीं है।"
+       },
+       {
+        "en": "The answer must end in a zero.",
+        "hi": "जवाब शून्य पर ख़त्म होना चाहिए।"
+       },
+       {
+        "en": "The child is wrong about 214.",
+        "hi": "214 के बारे में बच्चा ग़लत है।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q15",
+      "bloom": "apply",
+      "q": {
+       "en": "A bus seats 20 people. How many can be seated in 10 such buses?",
+       "hi": "एक बस में 20 लोग बैठते हैं। ऐसी 10 बसों में कितने बैठेंगे?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 is one bus.",
+        "hi": "20 एक बस है।"
+       },
+       {
+        "en": "30 is a sum.",
+        "hi": "30 जोड़ है।"
+       },
+       {
+        "en": "100 is 10 buses of 10.",
+        "hi": "100 यानी 10 की 10 बसें।"
+       },
+       {
+        "en": "10 × 20 is 10 × 2 tens = 20 tens = 200.",
+        "hi": "10 × 20 यानी 10 × 2 tens = 20 tens = 200।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q16",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which of these is 7 × 20?",
+       "hi": "इनमें 7 × 20 कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "140",
+        "hi": "140"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "20 is 2 tens, so 7 × 20 is 14 tens, that is 140.",
+        "hi": "20 यानी 2 tens, इसलिए 7 × 20 यानी 14 tens, यानी 140।"
+       },
+       {
+        "en": "27 is a sum.",
+        "hi": "27 जोड़ है।"
+       },
+       {
+        "en": "70 is 7 × 10.",
+        "hi": "70 यानी 7 × 10।"
+       },
+       {
+        "en": "200 is 10 × 20.",
+        "hi": "200 यानी 10 × 20।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Constructing the table of 6",
+    "hi": "6 का table बनाना"
+   },
+   "short": {
+    "en": "The table of 6",
+    "hi": "6 का table"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Build the table of 6 by adding 6 each time.",
+     "hi": "हर बार 6 जोड़कर 6 का table बनाना।"
+    },
+    {
+     "en": "Use the table of 6 to find a product quickly.",
+     "hi": "6 का table इस्तेमाल करके product जल्दी निकालना।"
+    }
+   ],
+   "ncert": [
+    "13.3"
+   ],
+   "terms": [
+    {
+     "en": "table",
+     "hi": "table",
+     "gloss": {
+      "en": "the list of products of one number with 1, 2, 3 and so on",
+      "hi": "एक संख्या के 1, 2, 3 से products की सूची"
+     }
+    },
+    {
+     "en": "pattern",
+     "hi": "pattern",
+     "gloss": {
+      "en": "something that repeats or grows in a regular way",
+      "hi": "जो नियम से दोहराता या बढ़ता है"
+     }
+    },
+    {
+     "en": "multiple",
+     "hi": "multiple",
+     "gloss": {
+      "en": "a number you land on when you count in equal jumps",
+      "hi": "बराबर छलाँगों में गिनने पर मिलने वाली संख्या"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-r3",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 14 × 10?",
+       "hi": "14 × 10 कितना?"
+      },
+      "options": [
+       {
+        "en": "104",
+        "hi": "104"
+       },
+       {
+        "en": "140",
+        "hi": "140"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "1400",
+        "hi": "1400"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "104 puts the digits in the wrong places.",
+        "hi": "104 में अंक ग़लत जगह पर हैं।"
+       },
+       {
+        "en": "14 tens is 140.",
+        "hi": "14 tens यानी 140।"
+       },
+       {
+        "en": "24 is a sum.",
+        "hi": "24 जोड़ है।"
+       },
+       {
+        "en": "1400 would be 140 × 10.",
+        "hi": "1400 यानी 140 × 10।"
+       }
+      ]
+     },
+     "from": {
+      "en": "the topic before, on multiplying by 10",
+      "hi": "पिछले टॉपिक से, 10 से गुणा पर"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The museum has a rack of model coaches, each holding 6 passengers. Raahi counts the coaches and writes the passengers: 6, 12, 18, 24. Then she says she can go on without counting, because each new coach adds exactly 6 more.",
+      "hi": "museum में model coaches का रैक है, हर एक में 6 यात्री। Raahi coaches गिनती है और यात्री लिखती है: 6, 12, 18, 24। फिर वो कहती है कि अब गिनने की ज़रूरत नहीं, क्योंकि हर नए coach में ठीक 6 और जुड़ते हैं।"
+     },
+     "question": {
+      "en": "How can you build the whole table of 6 from the answers you already have?",
+      "hi": "पहले से पता जवाबों से पूरा 6 का table कैसे बनाएँ?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Add 6 to get the next row",
+      "hi": "अगली पंक्ति के लिए 6 जोड़ो"
+     },
+     "plain": {
+      "en": "The table of 6 is the list of multiples of 6. Each row is 6 more than the row above it: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60. Because every product is 6 more, the ones digits go 6, 2, 8, 4, 0 and then repeat, and the tens digits grow slowly. That pattern lets you carry on without counting from the start.",
+      "hi": "6 का table 6 के multiples की सूची है। हर पंक्ति ऊपर वाली से 6 ज़्यादा है: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60। हर product 6 ज़्यादा होता है, इसलिए ones के अंक 6, 2, 8, 4, 0 चलकर दोहराते हैं, और tens के अंक धीरे बढ़ते हैं। इसी pattern से शुरू से गिनने की ज़रूरत नहीं पड़ती।"
+     },
+     "body": [
+      {
+       "en": "Each row is 6 more than the row above.",
+       "hi": "हर पंक्ति ऊपर वाली से 6 ज़्यादा है।"
+      },
+      {
+       "en": "The products are 6, 12, 18, 24, 30, 36, 42, 48, 54, 60.",
+       "hi": "products 6, 12, 18, 24, 30, 36, 42, 48, 54, 60 हैं।"
+      },
+      {
+       "en": "The ones digits repeat 6, 2, 8, 4, 0.",
+       "hi": "ones के अंक 6, 2, 8, 4, 0 दोहराते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Building the table of 6",
+      "hi": "6 का table बनाना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 394\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"394\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"h0\" x=\"110\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"h1\" x=\"260\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"62\" x2=\"346\" y2=\"62\" stroke=\"#1C1B1A\" stroke-width=\"1\"/><text data-t=\"r0c0\" x=\"110\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r0c1\" x=\"260\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r1c0\" x=\"110\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r1c1\" x=\"260\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r2c0\" x=\"110\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r2c1\" x=\"260\" y=\"130\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r3c0\" x=\"110\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r3c1\" x=\"260\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r4c0\" x=\"110\" y=\"174\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r4c1\" x=\"260\" y=\"174\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r5c0\" x=\"110\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r5c1\" x=\"260\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r6c0\" x=\"110\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r6c1\" x=\"260\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r7c0\" x=\"110\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r7c1\" x=\"260\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r8c0\" x=\"110\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r8c1\" x=\"260\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r9c0\" x=\"110\" y=\"284\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r9c1\" x=\"260\" y=\"284\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"300\" x2=\"346\" y2=\"300\" stroke=\"#D6D0C8\" stroke-width=\"1\"/><text data-t=\"cap1\" x=\"180\" y=\"322\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"344\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"366\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "building the table of 6",
+       "hi": "6 का table बनाना"
+      },
+      "h0": {
+       "en": "step",
+       "hi": "कदम"
+      },
+      "h1": {
+       "en": "product",
+       "hi": "product"
+      },
+      "r0c0": {
+       "en": "1 × 6",
+       "hi": "1 × 6"
+      },
+      "r0c1": {
+       "en": "6",
+       "hi": "6"
+      },
+      "r1c0": {
+       "en": "2 × 6",
+       "hi": "2 × 6"
+      },
+      "r1c1": {
+       "en": "12",
+       "hi": "12"
+      },
+      "r2c0": {
+       "en": "3 × 6",
+       "hi": "3 × 6"
+      },
+      "r2c1": {
+       "en": "18",
+       "hi": "18"
+      },
+      "r3c0": {
+       "en": "4 × 6",
+       "hi": "4 × 6"
+      },
+      "r3c1": {
+       "en": "24",
+       "hi": "24"
+      },
+      "r4c0": {
+       "en": "5 × 6",
+       "hi": "5 × 6"
+      },
+      "r4c1": {
+       "en": "30",
+       "hi": "30"
+      },
+      "r5c0": {
+       "en": "6 × 6",
+       "hi": "6 × 6"
+      },
+      "r5c1": {
+       "en": "36",
+       "hi": "36"
+      },
+      "r6c0": {
+       "en": "7 × 6",
+       "hi": "7 × 6"
+      },
+      "r6c1": {
+       "en": "42",
+       "hi": "42"
+      },
+      "r7c0": {
+       "en": "8 × 6",
+       "hi": "8 × 6"
+      },
+      "r7c1": {
+       "en": "48",
+       "hi": "48"
+      },
+      "r8c0": {
+       "en": "9 × 6",
+       "hi": "9 × 6"
+      },
+      "r8c1": {
+       "en": "54",
+       "hi": "54"
+      },
+      "r9c0": {
+       "en": "10 × 6",
+       "hi": "10 × 6"
+      },
+      "r9c1": {
+       "en": "60",
+       "hi": "60"
+      },
+      "cap1": {
+       "en": "each row adds 6 to the product above",
+       "hi": "हर पंक्ति ऊपर के product में 6 जोड़ती है"
+      },
+      "cap2": {
+       "en": "the products are the multiples of 6",
+       "hi": "products 6 के multiples हैं"
+      },
+      "cap3": {
+       "en": "6, 12, 18, 24, 30, 36, 42, 48, 54, 60",
+       "hi": "6, 12, 18, 24, 30, 36, 42, 48, 54, 60"
+      }
+     },
+     "caption": {
+      "en": "A two-column table with the ten rows 1 × 6 to 10 × 6 and their products 6 to 60, with notes that each row adds 6 to the product above and that the products are the multiples of 6.",
+      "hi": "दो columns की table, दस पंक्तियाँ 1 × 6 से 10 × 6 तक और products 6 से 60 तक, नीचे लिखा है कि हर पंक्ति ऊपर के product में 6 जोड़ती है और products 6 के multiples हैं।"
+     },
+     "alt": {
+      "en": "A two-column table with the ten rows 1 × 6 to 10 × 6 and their products 6 to 60, with notes that each row adds 6 to the product above and that the products are the multiples of 6.",
+      "hi": "दो columns की table, दस पंक्तियाँ 1 × 6 से 10 × 6 तक और products 6 से 60 तक, नीचे लिखा है कि हर पंक्ति ऊपर के product में 6 जोड़ती है और products 6 के multiples हैं।"
+     },
+     "notice": [
+      {
+       "en": "The products climb by 6 every row.",
+       "hi": "हर पंक्ति में products 6 बढ़ते हैं।"
+      },
+      {
+       "en": "The last row is 10 × 6 = 60.",
+       "hi": "आख़िरी पंक्ति 10 × 6 = 60 है।"
+      }
+     ]
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counting in sixes on the number line",
+      "hi": "number line पर छह-छह में गिनना"
+     },
+     "plain": {
+      "en": "On a number line, the multiples of 6 are the numbers you land on when you take jumps of 6: 6, 12, 18, 24 and so on up to 60. Ten jumps of 6 reach 60, which is why 10 × 6 = 60. If you land between two of these marks, the number is not a multiple of 6.",
+      "hi": "number line पर 6 के multiples वो संख्याएँ हैं जहाँ 6 की छलाँगें लगाने पर पहुँचते हैं: 6, 12, 18, 24 और आगे 60 तक। 6 की दस छलाँगें 60 तक पहुँचती हैं, इसीलिए 10 × 6 = 60। अगर आप दो निशानों के बीच पहुँचें, तो वो संख्या 6 का multiple नहीं है।"
+     },
+     "body": [
+      {
+       "en": "Jumps of 6 land on the multiples.",
+       "hi": "6 की छलाँगें multiples पर पहुँचती हैं।"
+      },
+      {
+       "en": "Ten jumps reach 60.",
+       "hi": "दस छलाँगें 60 तक पहुँचती हैं।"
+      },
+      {
+       "en": "A number between two marks is not a multiple of 6.",
+       "hi": "दो निशानों के बीच की संख्या 6 का multiple नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting in sixes",
+      "hi": "छह-छह में गिनना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 212\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"212\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"24\" y1=\"110\" x2=\"336\" y2=\"110\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"110\" x2=\"24.0\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"24.0\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n0\" x=\"24.0\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"55.2\" y1=\"110\" x2=\"55.2\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"55.2\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><line x1=\"86.4\" y1=\"110\" x2=\"86.4\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"86.4\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n2\" x=\"86.4\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"117.6\" y1=\"110\" x2=\"117.6\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"117.6\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><line x1=\"148.8\" y1=\"110\" x2=\"148.8\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"148.8\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n4\" x=\"148.8\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"180.0\" y1=\"110\" x2=\"180.0\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"180.0\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><line x1=\"211.2\" y1=\"110\" x2=\"211.2\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"211.2\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n6\" x=\"211.2\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"242.4\" y1=\"110\" x2=\"242.4\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"242.4\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><line x1=\"273.6\" y1=\"110\" x2=\"273.6\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"273.6\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n8\" x=\"273.6\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><line x1=\"304.8\" y1=\"110\" x2=\"304.8\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"304.8\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><line x1=\"336.0\" y1=\"110\" x2=\"336.0\" y2=\"102\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"336.0\" cy=\"110\" r=\"4.4\" fill=\"#B42318\"/><text data-t=\"n10\" x=\"336.0\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"l1\" x=\"180\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"cap\" x=\"180\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "counting in sixes",
+       "hi": "छह-छह में गिनना"
+      },
+      "l1": {
+       "en": "multiples of 6",
+       "hi": "6 के multiples"
+      },
+      "n0": {
+       "en": "0",
+       "hi": "0"
+      },
+      "n2": {
+       "en": "12",
+       "hi": "12"
+      },
+      "n4": {
+       "en": "24",
+       "hi": "24"
+      },
+      "n6": {
+       "en": "36",
+       "hi": "36"
+      },
+      "n8": {
+       "en": "48",
+       "hi": "48"
+      },
+      "n10": {
+       "en": "60",
+       "hi": "60"
+      },
+      "cap": {
+       "en": "each jump of 6 lands on the next multiple",
+       "hi": "6 की हर छलाँग अगले multiple पर पहुँचती है"
+      },
+      "cap2": {
+       "en": "ten jumps of 6 reach 60",
+       "hi": "6 की दस छलाँगें 60 तक पहुँचती हैं"
+      },
+      "cap3": {
+       "en": "the table of 6 is this pattern written down",
+       "hi": "6 का table यही pattern लिखकर है"
+      }
+     },
+     "caption": {
+      "en": "A number line from 0 to 60 with red marks at every multiple of 6, the marks at 0, 12, 24, 36, 48 and 60 numbered, and notes that each jump of 6 lands on the next multiple and that ten jumps reach 60.",
+      "hi": "0 से 60 तक number line, 6 के हर multiple पर लाल निशान, 0, 12, 24, 36, 48 और 60 पर संख्याएँ, नीचे लिखा कि 6 की हर छलाँग अगले multiple पर पहुँचती है और दस छलाँगें 60 तक पहुँचती हैं।"
+     },
+     "alt": {
+      "en": "A number line from 0 to 60 with red marks at every multiple of 6, the marks at 0, 12, 24, 36, 48 and 60 numbered, and notes that each jump of 6 lands on the next multiple and that ten jumps reach 60.",
+      "hi": "0 से 60 तक number line, 6 के हर multiple पर लाल निशान, 0, 12, 24, 36, 48 और 60 पर संख्याएँ, नीचे लिखा कि 6 की हर छलाँग अगले multiple पर पहुँचती है और दस छलाँगें 60 तक पहुँचती हैं।"
+     },
+     "notice": [
+      {
+       "en": "There are eleven marks, from 0 to 60.",
+       "hi": "0 से 60 तक ग्यारह निशान हैं।"
+      },
+      {
+       "en": "The gaps between the marks are equal.",
+       "hi": "निशानों के बीच के फ़ासले बराबर हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Use the table of 6 to find 7 × 6.",
+      "hi": "6 के table से 7 × 6 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Find the row for 6 × 6, which is 36.",
+       "hi": "6 × 6 वाली पंक्ति देखो, जो 36 है।"
+      },
+      {
+       "en": "The next row is 6 more.",
+       "hi": "अगली पंक्ति 6 ज़्यादा है।"
+      },
+      {
+       "en": "36 + 6 = 42.",
+       "hi": "36 + 6 = 42।"
+      },
+      {
+       "en": "So 7 × 6 = 42.",
+       "hi": "इसलिए 7 × 6 = 42।"
+      }
+     ],
+     "answer": {
+      "en": "42.",
+      "hi": "42।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find 9 × 6 from 8 × 6 = 48.",
+       "hi": "अब 8 × 6 = 48 से 9 × 6 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The next row is 6 more than the row above.",
+        "hi": "अगली पंक्ति ऊपर वाली से 6 ज़्यादा है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "id": "c04-math-ch13-f3",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 9 × 6?",
+        "hi": "9 × 6 कितना?"
+       },
+       "options": [
+        {
+         "en": "56",
+         "hi": "56"
+        },
+        {
+         "en": "42",
+         "hi": "42"
+        },
+        {
+         "en": "54",
+         "hi": "54"
+        },
+        {
+         "en": "48",
+         "hi": "48"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "56 is 7 × 8, not 9 × 6.",
+         "hi": "56 यानी 7 × 8, 9 × 6 नहीं।"
+        },
+        {
+         "en": "42 is 7 × 6.",
+         "hi": "42 यानी 7 × 6।"
+        },
+        {
+         "en": "48 + 6 = 54.",
+         "hi": "48 + 6 = 54।"
+        },
+        {
+         "en": "48 is 8 × 6.",
+         "hi": "48 यानी 8 × 6।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c04-mathematics-demm1-ch13-table-of-six",
+     "before": {
+      "en": "Continue the table of 6 on the screen, one row at a time.",
+      "hi": "स्क्रीन पर 6 का table एक-एक पंक्ति आगे बढ़ाओ।"
+     },
+     "after": {
+      "en": "Every row adds 6, so the table runs 6, 12, 18, 24, 30, 36, 42, 48, 54, 60 and the rule is +6.",
+      "hi": "हर पंक्ति 6 जोड़ती है, इसलिए table 6, 12, 18, 24, 30, 36, 42, 48, 54, 60 चलता है और rule +6 है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-g3",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 8 × 6?",
+       "hi": "8 × 6 कितना?"
+      },
+      "options": [
+       {
+        "en": "46",
+        "hi": "46"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "46 is not a multiple of 6.",
+        "hi": "46, 6 का multiple नहीं।"
+       },
+       {
+        "en": "42 is 7 × 6.",
+        "hi": "42 यानी 7 × 6।"
+       },
+       {
+        "en": "54 is 9 × 6.",
+        "hi": "54 यानी 9 × 6।"
+       },
+       {
+        "en": "6, 12, 18, 24, 30, 36, 42, 48.",
+        "hi": "6, 12, 18, 24, 30, 36, 42, 48।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Count up the table until the eighth row.",
+      "hi": "table की आठवीं पंक्ति तक गिनो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "You have to learn every row of the table by heart.",
+      "hi": "table की हर पंक्ति रटनी पड़ती है।"
+     },
+     "right": {
+      "en": "One row plus 6 gives the next, so the table can be built as you go.",
+      "hi": "एक पंक्ति में 6 जोड़ो तो अगली मिलती है, इसलिए table बनाते चलो।"
+     },
+     "why": {
+      "en": "42 + 6 = 48 and 48 + 6 = 54, so the table of 6 grows by the same jump every time.",
+      "hi": "42 + 6 = 48 और 48 + 6 = 54, इसलिए 6 का table हर बार उतनी ही छलाँग से बढ़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The table of 6 is 6, 12, 18, 24, 30, 36, 42, 48, 54, 60.",
+       "hi": "6 का table 6, 12, 18, 24, 30, 36, 42, 48, 54, 60 है।"
+      },
+      {
+       "en": "Each row is 6 more than the one above.",
+       "hi": "हर पंक्ति ऊपर वाली से 6 ज़्यादा है।"
+      },
+      {
+       "en": "The products are the multiples of 6.",
+       "hi": "products 6 के multiples हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Raahi can write the passengers of every coach by adding 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60. The ones digits go 6, 2, 8, 4, 0 and start again, which is the pattern of the table of 6.",
+      "hi": "Raahi हर coach के यात्री 6 जोड़कर लिख सकती है: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60। ones के अंक 6, 2, 8, 4, 0 चलकर फिर शुरू होते हैं, यही 6 के table का pattern है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q17",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 6 × 6?",
+       "hi": "6 × 6 कितना?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "66",
+        "hi": "66"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Six rows of the table reach 36.",
+        "hi": "table की छह पंक्तियाँ 36 तक पहुँचती हैं।"
+       },
+       {
+        "en": "12 is 2 × 6.",
+        "hi": "12 यानी 2 × 6।"
+       },
+       {
+        "en": "30 is 5 × 6.",
+        "hi": "30 यानी 5 × 6।"
+       },
+       {
+        "en": "66 is not a multiple of 6.",
+        "hi": "66, 6 का multiple नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q18",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 42 in the table of 6?",
+       "hi": "6 के table में 42 के बाद क्या आता है?"
+      },
+      "options": [
+       {
+        "en": "43",
+        "hi": "43"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "46",
+        "hi": "46"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "43 adds 1, not 6.",
+        "hi": "43 में 1 जुड़ता है, 6 नहीं।"
+       },
+       {
+        "en": "42 + 6 = 48.",
+        "hi": "42 + 6 = 48।"
+       },
+       {
+        "en": "46 is not a multiple of 6.",
+        "hi": "46, 6 का multiple नहीं।"
+       },
+       {
+        "en": "50 is not a multiple of 6.",
+        "hi": "50, 6 का multiple नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q19",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the rule of the table of 6?",
+       "hi": "6 के table का rule क्या है?"
+      },
+      "options": [
+       {
+        "en": "double each time",
+        "hi": "हर बार double करो"
+       },
+       {
+        "en": "add 5 each time",
+        "hi": "हर बार 5 जोड़ो"
+       },
+       {
+        "en": "add 6 each time",
+        "hi": "हर बार 6 जोड़ो"
+       },
+       {
+        "en": "add 10 each time",
+        "hi": "हर बार 10 जोड़ो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Doubling gives 6, 12, 24, which is not the table.",
+        "hi": "double करने से 6, 12, 24 मिलता है, जो table नहीं है।"
+       },
+       {
+        "en": "Adding 5 gives the table of 5.",
+        "hi": "5 जोड़ने से 5 का table बनता है।"
+       },
+       {
+        "en": "Every product is 6 more than the one before.",
+        "hi": "हर product पिछले से 6 ज़्यादा है।"
+       },
+       {
+        "en": "Adding 10 gives the table of 10.",
+        "hi": "10 जोड़ने से 10 का table बनता है।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q20",
+      "bloom": "apply",
+      "q": {
+       "en": "How many jumps of 6 are needed to reach 60?",
+       "hi": "60 तक पहुँचने के लिए 6 की कितनी छलाँगें चाहिए?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "60 jumps would be 360.",
+        "hi": "60 छलाँगें 360 बनेंगी।"
+       },
+       {
+        "en": "Six jumps reach only 36.",
+        "hi": "छह छलाँगें सिर्फ़ 36 तक पहुँचती हैं।"
+       },
+       {
+        "en": "Twelve jumps go past 60.",
+        "hi": "बारह छलाँगें 60 से आगे चली जाती हैं।"
+       },
+       {
+        "en": "10 × 6 = 60, so ten jumps.",
+        "hi": "10 × 6 = 60, इसलिए दस छलाँगें।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q21",
+      "bloom": "understand",
+      "q": {
+       "en": "Why are the products of the table of 6 all multiples of 6?",
+       "hi": "6 के table के सारे products 6 के multiples क्यों हैं?"
+      },
+      "options": [
+       {
+        "en": "Because each one is 6 taken a whole number of times",
+        "hi": "क्योंकि हर एक 6 को पूरी संख्या बार लेने से बनता है"
+       },
+       {
+        "en": "Because they are all even",
+        "hi": "क्योंकि वो सब even हैं"
+       },
+       {
+        "en": "Because 6 is a small number",
+        "hi": "क्योंकि 6 छोटी संख्या है"
+       },
+       {
+        "en": "Because the table has ten rows",
+        "hi": "क्योंकि table में दस पंक्तियाँ हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Multiplying by a whole number gives a multiple.",
+        "hi": "पूरी संख्या से गुणा करने पर multiple मिलता है।"
+       },
+       {
+        "en": "Even numbers are not all multiples of 6.",
+        "hi": "सारे even संख्याएँ 6 के multiples नहीं हैं।"
+       },
+       {
+        "en": "Size is not the reason.",
+        "hi": "आकार वजह नहीं।"
+       },
+       {
+        "en": "The number of rows is not the reason.",
+        "hi": "पंक्तियों की गिनती वजह नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q22",
+      "bloom": "analyse",
+      "q": {
+       "en": "A child writes 6, 12, 18, 25, 30. Which row is wrong?",
+       "hi": "एक बच्चा लिखता है 6, 12, 18, 25, 30। कौन-सी पंक्ति ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "12 is 2 × 6.",
+        "hi": "12 यानी 2 × 6।"
+       },
+       {
+        "en": "24 comes after 18, not 25.",
+        "hi": "18 के बाद 24 आता है, 25 नहीं।"
+       },
+       {
+        "en": "18 is 3 × 6.",
+        "hi": "18 यानी 3 × 6।"
+       },
+       {
+        "en": "30 is 5 × 6.",
+        "hi": "30 यानी 5 × 6।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q23",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which number is not in the table of 6?",
+       "hi": "कौन-सी संख्या 6 के table में नहीं है?"
+      },
+      "options": [
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "42 is 7 × 6.",
+        "hi": "42 यानी 7 × 6।"
+       },
+       {
+        "en": "36 is 6 × 6.",
+        "hi": "36 यानी 6 × 6।"
+       },
+       {
+        "en": "The table goes 36, 42, so 40 is missing.",
+        "hi": "table 36, 42 चलता है, इसलिए 40 नहीं आता।"
+       },
+       {
+        "en": "48 is 8 × 6.",
+        "hi": "48 यानी 8 × 6।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q24",
+      "bloom": "analyse",
+      "q": {
+       "en": "Nine coaches hold 6 passengers each. How many passengers is that?",
+       "hi": "नौ coach में 6-6 यात्री हैं। कुल कितने यात्री?"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "54",
+        "hi": "54"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "45 is not a multiple of 6.",
+        "hi": "45, 6 का multiple नहीं।"
+       },
+       {
+        "en": "48 is 8 coaches.",
+        "hi": "48 आठ coach हैं।"
+       },
+       {
+        "en": "60 is 10 coaches.",
+        "hi": "60 दस coach हैं।"
+       },
+       {
+        "en": "9 × 6 = 54.",
+        "hi": "9 × 6 = 54।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Splitting to multiply",
+    "hi": "गुणा के लिए तोड़ना"
+   },
+   "short": {
+    "en": "Splitting to multiply",
+    "hi": "गुणा के लिए तोड़ना"
+   },
+   "minutes": 10,
+   "outcomes": [
+    {
+     "en": "Split a number into 10 and a few more to multiply it.",
+     "hi": "गुणा के लिए संख्या को 10 और कुछ और में तोड़ना।"
+    },
+    {
+     "en": "Use a double when an arrangement splits into two equal groups.",
+     "hi": "जब arrangement दो बराबर हिस्सों में टूटे तो double का इस्तेमाल करना।"
+    }
+   ],
+   "ncert": [
+    "13.4"
+   ],
+   "terms": [
+    {
+     "en": "split",
+     "hi": "split",
+     "gloss": {
+      "en": "to break a number into parts that are easier to multiply",
+      "hi": "संख्या को ऐसे हिस्सों में तोड़ना जिन्हें गुणा करना आसान हो"
+     }
+    },
+    {
+     "en": "double",
+     "hi": "double",
+     "gloss": {
+      "en": "two times a number, or adding a number to itself",
+      "hi": "किसी संख्या का दो गुना, या उसे ख़ुद में जोड़ना"
+     }
+    },
+    {
+     "en": "arrangement",
+     "hi": "arrangement",
+     "gloss": {
+      "en": "objects laid out in rows and columns",
+      "hi": "चीज़ें rows और columns में रखी हुई"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-r4",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 9 × 6?",
+       "hi": "9 × 6 कितना?"
+      },
+      "options": [
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "9 × 6 = 54.",
+        "hi": "9 × 6 = 54।"
+       },
+       {
+        "en": "45 is not a multiple of 6.",
+        "hi": "45, 6 का multiple नहीं।"
+       },
+       {
+        "en": "56 is 7 × 8.",
+        "hi": "56 यानी 7 × 8।"
+       },
+       {
+        "en": "60 is 10 × 6.",
+        "hi": "60 यानी 10 × 6।"
+       }
+      ]
+     },
+     "from": {
+      "en": "the topic before, on the table of 6",
+      "hi": "पिछले टॉपिक से, 6 के table पर"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tara counts the wheels of 3 model buses with 14 wheels each. Instead of multiplying 3 × 14 in one go, she splits the 14 wheels into two equal groups of 7, works out 3 × 7 = 21 twice, and adds: 42.",
+      "hi": "Tara 14 पहियों वाली 3 model बसों के पहिये गिनती है। 3 × 14 एक साथ करने की जगह वो 14 पहियों को 7-7 के दो बराबर हिस्सों में तोड़ती है, 3 × 7 = 21 दो बार निकालती है और जोड़ देती है: 42।"
+     },
+     "question": {
+      "en": "Why is splitting a number into easier parts a good way to multiply?",
+      "hi": "संख्या को आसान हिस्सों में तोड़कर गुणा करना अच्छा तरीक़ा क्यों है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Split into 10 and a few more",
+      "hi": "10 और कुछ और में तोड़ो"
+     },
+     "plain": {
+      "en": "A number near 10 can be split into 10 and the rest, and each part is easy to multiply. 5 × 15 is 5 × 10 and 5 × 5, that is 50 + 25 = 75. 3 × 12 is 3 × 10 and 3 × 2, that is 30 + 6 = 36. The arrangement is the same either way; splitting just makes the counting easier.",
+      "hi": "10 के पास की संख्या को 10 और बाक़ी में तोड़ा जा सकता है, और हर हिस्से को गुणा करना आसान है। 5 × 15 यानी 5 × 10 और 5 × 5, यानी 50 + 25 = 75। 3 × 12 यानी 3 × 10 और 3 × 2, यानी 30 + 6 = 36। arrangement दोनों तरह एक ही रहता है; तोड़ने से गिनना आसान हो जाता है।"
+     },
+     "body": [
+      {
+       "en": "Split 15 into 10 and 5.",
+       "hi": "15 को 10 और 5 में तोड़ो।"
+      },
+      {
+       "en": "Multiply each part: 5 × 10 = 50 and 5 × 5 = 25.",
+       "hi": "हर हिस्से को गुणा करो: 5 × 10 = 50 और 5 × 5 = 25।"
+      },
+      {
+       "en": "Add them: 50 + 25 = 75.",
+       "hi": "उन्हें जोड़ो: 50 + 25 = 75।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "5 × 15 split into 10 and 5",
+      "hi": "5 × 15 को 10 और 5 में तोड़ना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 236\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"236\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><rect x=\"24\" y=\"44\" width=\"180\" height=\"70\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"204\" y=\"44\" width=\"90\" height=\"70\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"204\" y1=\"36\" x2=\"204\" y2=\"122\" stroke=\"#B42318\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text data-t=\"l1\" x=\"114\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"l2\" x=\"249\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"l3\" x=\"180\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap\" x=\"180\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"228\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "5 × 15 split into 10 and 5",
+       "hi": "5 × 15 को 10 और 5 में तोड़ना"
+      },
+      "l1": {
+       "en": "5 × 10 = 50",
+       "hi": "5 × 10 = 50"
+      },
+      "l2": {
+       "en": "5 × 5 = 25",
+       "hi": "5 × 5 = 25"
+      },
+      "l3": {
+       "en": "50 + 25 = 75",
+       "hi": "50 + 25 = 75"
+      },
+      "cap": {
+       "en": "the arrangement is 5 rows of 15",
+       "hi": "arrangement 15 के 5 rows है"
+      },
+      "cap2": {
+       "en": "split 15 into 10 and 5 and multiply each part",
+       "hi": "15 को 10 और 5 में तोड़ो और हर हिस्से को गुणा करो"
+      },
+      "cap3": {
+       "en": "5 × 15 = 50 + 25 = 75",
+       "hi": "5 × 15 = 50 + 25 = 75"
+      }
+     },
+     "caption": {
+      "en": "A rectangle of five rows of fifteen, split by a dashed line into a part of ten columns labelled 5 × 10 = 50 and a part of five columns labelled 5 × 5 = 25, with 50 + 25 = 75 below.",
+      "hi": "पंद्रह के पाँच rows वाला आयत, डैशदार रेखा से दस columns वाले हिस्से में बँटा जिस पर 5 × 10 = 50 लिखा है और पाँच columns वाले हिस्से में जिस पर 5 × 5 = 25, नीचे 50 + 25 = 75।"
+     },
+     "alt": {
+      "en": "A rectangle of five rows of fifteen, split by a dashed line into a part of ten columns labelled 5 × 10 = 50 and a part of five columns labelled 5 × 5 = 25, with 50 + 25 = 75 below.",
+      "hi": "पंद्रह के पाँच rows वाला आयत, डैशदार रेखा से दस columns वाले हिस्से में बँटा जिस पर 5 × 10 = 50 लिखा है और पाँच columns वाले हिस्से में जिस पर 5 × 5 = 25, नीचे 50 + 25 = 75।"
+     },
+     "notice": [
+      {
+       "en": "The left part is ten columns wide and the right part five.",
+       "hi": "बायाँ हिस्सा दस columns चौड़ा है और दायाँ पाँच।"
+      },
+      {
+       "en": "The two products add to 75.",
+       "hi": "दोनों products मिलकर 75 बनते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two equal halves give a double",
+      "hi": "दो बराबर हिस्से double देते हैं"
+     },
+     "plain": {
+      "en": "When the arrangement splits into two equal groups, both products are the same, so the answer is double of one of them. 3 × 14 splits into 3 × 7 and 3 × 7, that is 21 + 21, which is double of 21, so 42. 6 × 14 is 6 × 7 and 6 × 7, that is 42 + 42 = 84. Doubling is quicker than adding up fourteen rows.",
+      "hi": "जब arrangement दो बराबर हिस्सों में टूटे, तो दोनों products एक जैसे होते हैं, इसलिए जवाब उनमें से एक का double होता है। 3 × 14, 3 × 7 और 3 × 7 में टूटता है, यानी 21 + 21, जो 21 का double है, इसलिए 42। 6 × 14 यानी 6 × 7 और 6 × 7, यानी 42 + 42 = 84। double करना चौदह rows जोड़ने से तेज़ है।"
+     },
+     "body": [
+      {
+       "en": "Split 14 into 7 and 7.",
+       "hi": "14 को 7 और 7 में तोड़ो।"
+      },
+      {
+       "en": "Both parts give 3 × 7 = 21.",
+       "hi": "दोनों हिस्से 3 × 7 = 21 देते हैं।"
+      },
+      {
+       "en": "Add them, or double one: 42.",
+       "hi": "उन्हें जोड़ो, या एक का double लो: 42।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "3 × 14 split into two equal groups",
+      "hi": "3 × 14 को दो बराबर हिस्सों में तोड़ना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 236\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"236\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><rect x=\"20\" y=\"44\" width=\"150\" height=\"70\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"170\" y=\"44\" width=\"150\" height=\"70\" fill=\"#BFDBFE\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"170\" y1=\"36\" x2=\"170\" y2=\"122\" stroke=\"#B42318\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text data-t=\"l1\" x=\"95\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"l2\" x=\"245\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"l3\" x=\"180\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap\" x=\"180\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"206\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"228\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "3 × 14 split into two equal groups",
+       "hi": "3 × 14 को दो बराबर हिस्सों में तोड़ना"
+      },
+      "l1": {
+       "en": "3 × 7 = 21",
+       "hi": "3 × 7 = 21"
+      },
+      "l2": {
+       "en": "3 × 7 = 21",
+       "hi": "3 × 7 = 21"
+      },
+      "l3": {
+       "en": "21 + 21 = 42",
+       "hi": "21 + 21 = 42"
+      },
+      "cap": {
+       "en": "14 splits into 7 and 7, two equal groups",
+       "hi": "14, 7 और 7 में टूटता है, दो बराबर हिस्से"
+      },
+      "cap2": {
+       "en": "the two halves are the same, so the answer is a double",
+       "hi": "दोनों हिस्से बराबर हैं, इसलिए जवाब double है"
+      },
+      "cap3": {
+       "en": "3 × 14 = 42, which is double of 21",
+       "hi": "3 × 14 = 42, जो 21 का double है"
+      }
+     },
+     "caption": {
+      "en": "A rectangle of three rows of fourteen split by a dashed line into two equal halves of seven columns, labelled 3 × 7 = 21 on both sides, with 21 + 21 = 42 below.",
+      "hi": "चौदह के तीन rows वाला आयत, डैशदार रेखा से सात columns के दो बराबर हिस्सों में बँटा, दोनों तरफ़ 3 × 7 = 21 लिखा है, नीचे 21 + 21 = 42।"
+     },
+     "alt": {
+      "en": "A rectangle of three rows of fourteen split by a dashed line into two equal halves of seven columns, labelled 3 × 7 = 21 on both sides, with 21 + 21 = 42 below.",
+      "hi": "चौदह के तीन rows वाला आयत, डैशदार रेखा से सात columns के दो बराबर हिस्सों में बँटा, दोनों तरफ़ 3 × 7 = 21 लिखा है, नीचे 21 + 21 = 42।"
+     },
+     "notice": [
+      {
+       "en": "Both halves are seven columns wide.",
+       "hi": "दोनों हिस्से सात columns चौड़े हैं।"
+      },
+      {
+       "en": "Both products are 21, so the answer is 42.",
+       "hi": "दोनों products 21 हैं, इसलिए जवाब 42।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 12 × 20 by splitting.",
+      "hi": "तोड़कर 12 × 20 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "20 is 2 tens.",
+       "hi": "20 यानी 2 tens।"
+      },
+      {
+       "en": "12 × 20 is 12 × 2 tens.",
+       "hi": "12 × 20 यानी 12 × 2 tens।"
+      },
+      {
+       "en": "12 × 2 = 24, so 12 × 2 tens is 24 tens.",
+       "hi": "12 × 2 = 24, इसलिए 12 × 2 tens यानी 24 tens।"
+      },
+      {
+       "en": "24 tens is 240.",
+       "hi": "24 tens यानी 240।"
+      }
+     ],
+     "answer": {
+      "en": "240.",
+      "hi": "240।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find 5 × 15 by splitting 15.",
+       "hi": "अब 15 को तोड़कर 5 × 15 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "15 splits into 10 and 5.",
+        "hi": "15, 10 और 5 में टूटता है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "id": "c04-math-ch13-f4",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 5 × 15?",
+        "hi": "5 × 15 कितना?"
+       },
+       "options": [
+        {
+         "en": "65",
+         "hi": "65"
+        },
+        {
+         "en": "75",
+         "hi": "75"
+        },
+        {
+         "en": "50",
+         "hi": "50"
+        },
+        {
+         "en": "80",
+         "hi": "80"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "65 would come from 5 × 13.",
+         "hi": "65, 5 × 13 से आता है।"
+        },
+        {
+         "en": "50 + 25 = 75.",
+         "hi": "50 + 25 = 75।"
+        },
+        {
+         "en": "50 is only the 5 × 10 part.",
+         "hi": "50 सिर्फ़ 5 × 10 वाला हिस्सा है।"
+        },
+        {
+         "en": "80 would need 5 × 16.",
+         "hi": "80 के लिए 5 × 16 चाहिए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c04-mathematics-demm1-ch13-split-the-tens",
+     "before": {
+      "en": "Match each product with the split that gives it.",
+      "hi": "हर product को उस तोड़ से मिलाओ जिससे वो मिलता है।"
+     },
+     "after": {
+      "en": "Every split uses 10 and a few more, and the two parts add back to the whole product, so splitting never changes the answer.",
+      "hi": "हर तोड़ 10 और कुछ और का इस्तेमाल करती है, और दोनों हिस्से मिलकर पूरा product बना देते हैं, इसलिए तोड़ने से जवाब नहीं बदलता।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-g4",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 3 × 12 by splitting?",
+       "hi": "तोड़कर 3 × 12 कितना?"
+      },
+      "options": [
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "42 would need 3 × 14.",
+        "hi": "42 के लिए 3 × 14 चाहिए।"
+       },
+       {
+        "en": "30 is only the 3 × 10 part.",
+        "hi": "30 सिर्फ़ 3 × 10 वाला हिस्सा है।"
+       },
+       {
+        "en": "30 + 6 = 36.",
+        "hi": "30 + 6 = 36।"
+       },
+       {
+        "en": "32 would need 3 × 10 and 3 × 1 plus one more.",
+        "hi": "32 के लिए 3 × 10 और 3 × 1 से भी एक ज़्यादा चाहिए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Split 12 into 10 and 2.",
+      "hi": "12 को 10 और 2 में तोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Splitting a number changes the answer.",
+      "hi": "संख्याओं को तोड़ने से जवाब बदल जाता है।"
+     },
+     "right": {
+      "en": "Splitting only changes the way you count; the parts add back to the same product.",
+      "hi": "तोड़ने से सिर्फ़ गिनने का तरीक़ा बदलता है; हिस्से मिलकर वही product देते हैं।"
+     },
+     "why": {
+      "en": "5 × 15 = 5 × 10 + 5 × 5 = 75, and 3 × 14 = 21 + 21 = 42, so the whole arrangement is still counted once.",
+      "hi": "5 × 15 = 5 × 10 + 5 × 5 = 75, और 3 × 14 = 21 + 21 = 42, इसलिए पूरा arrangement एक ही बार गिना जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Split a number near 10 into 10 and the rest.",
+       "hi": "10 के पास की संख्या को 10 और बाक़ी में तोड़ो।"
+      },
+      {
+       "en": "Two equal halves give a double.",
+       "hi": "दो बराबर हिस्से double देते हैं।"
+      },
+      {
+       "en": "The parts always add back to the same product.",
+       "hi": "हिस्से मिलकर हमेशा वही product देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Tara's splitting works because 14 is 7 and 7, so 3 × 14 is 3 × 7 twice, that is 21 + 21 = 42. The wheels are all counted once, and the doubling is quicker than adding fourteen rows.",
+      "hi": "Tara का तोड़ना इसलिए चलता है क्योंकि 14 यानी 7 और 7, इसलिए 3 × 14 दो बार 3 × 7 है, यानी 21 + 21 = 42। सारे पहिये एक ही बार गिने जाते हैं, और double करना चौदह rows जोड़ने से तेज़ है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q25",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 4 × 15 by splitting?",
+       "hi": "तोड़कर 4 × 15 कितना?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "40 is only the 4 × 10 part.",
+        "hi": "40 सिर्फ़ 4 × 10 वाला हिस्सा है।"
+       },
+       {
+        "en": "45 would be 3 × 15.",
+        "hi": "45 यानी 3 × 15।"
+       },
+       {
+        "en": "55 is not a multiple of 15.",
+        "hi": "55, 15 का multiple नहीं।"
+       },
+       {
+        "en": "40 + 20 = 60.",
+        "hi": "40 + 20 = 60।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q26",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 6 × 14 by doubling?",
+       "hi": "double करके 6 × 14 कितना?"
+      },
+      "options": [
+       {
+        "en": "84",
+        "hi": "84"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "74",
+        "hi": "74"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "42 + 42 = 84.",
+        "hi": "42 + 42 = 84।"
+       },
+       {
+        "en": "42 is 3 × 14.",
+        "hi": "42 यानी 3 × 14।"
+       },
+       {
+        "en": "74 is not a multiple of 14.",
+        "hi": "74, 14 का multiple नहीं।"
+       },
+       {
+        "en": "64 is not a multiple of 14.",
+        "hi": "64, 14 का multiple नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q27",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does splitting not change the answer?",
+       "hi": "तोड़ने से जवाब क्यों नहीं बदलता?"
+      },
+      "options": [
+       {
+        "en": "Because the numbers get smaller",
+        "hi": "क्योंकि संख्याएँ छोटी हो जाती हैं"
+       },
+       {
+        "en": "Because the parts together are the whole number",
+        "hi": "क्योंकि हिस्से मिलकर पूरी संख्या बनाते हैं"
+       },
+       {
+        "en": "Because 10 is easy",
+        "hi": "क्योंकि 10 आसान है"
+       },
+       {
+        "en": "Because multiplication is fast",
+        "hi": "क्योंकि गुणा तेज़ होता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Smaller numbers are easier, but that is not why the answer stays the same.",
+        "hi": "छोटी संख्याएँ आसान हैं, पर जवाब वही रहने की वजह यह नहीं।"
+       },
+       {
+        "en": "Nothing is added or left out, so the same objects are counted.",
+        "hi": "कुछ जुड़ता या छूटता नहीं, इसलिए वही चीज़ें गिनी जाती हैं।"
+       },
+       {
+        "en": "Being easy is not a reason.",
+        "hi": "आसान होना वजह नहीं।"
+       },
+       {
+        "en": "Speed is not a reason.",
+        "hi": "तेज़ होना वजह नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q28",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 5 × 15?",
+       "hi": "5 × 15 कितना?"
+      },
+      "options": [
+       {
+        "en": "65",
+        "hi": "65"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "85",
+        "hi": "85"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "65 would be 5 × 13.",
+        "hi": "65 यानी 5 × 13।"
+       },
+       {
+        "en": "50 is only the 5 × 10 part.",
+        "hi": "50 सिर्फ़ 5 × 10 वाला हिस्सा है।"
+       },
+       {
+        "en": "50 + 25 = 75.",
+        "hi": "50 + 25 = 75।"
+       },
+       {
+        "en": "85 would be 5 × 17.",
+        "hi": "85 यानी 5 × 17।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q29",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which split is the best way to find 7 × 12?",
+       "hi": "7 × 12 निकालने का सबसे अच्छा तोड़ कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "7 × 12 and 0",
+        "hi": "7 × 12 और 0"
+       },
+       {
+        "en": "7 × 6 and 7 × 6",
+        "hi": "7 × 6 और 7 × 6"
+       },
+       {
+        "en": "7 × 11 and 7 × 1",
+        "hi": "7 × 11 और 7 × 1"
+       },
+       {
+        "en": "7 × 10 and 7 × 2",
+        "hi": "7 × 10 और 7 × 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is not a split at all.",
+        "hi": "यह तोड़ है ही नहीं।"
+       },
+       {
+        "en": "6 and 6 works but gives the same two harder products.",
+        "hi": "6 और 6 भी चलता है, पर दोनों products मुश्किल हैं।"
+       },
+       {
+        "en": "11 is harder to multiply than 10.",
+        "hi": "11 को गुणा करना 10 से मुश्किल है।"
+       },
+       {
+        "en": "10 and 2 are both easy to multiply by 7.",
+        "hi": "10 और 2 दोनों को 7 से गुणा करना आसान है।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q30",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 3 × 14 by splitting into equal halves?",
+       "hi": "बराबर हिस्सों में तोड़कर 3 × 14 कितना?"
+      },
+      "options": [
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "21 + 21 = 42.",
+        "hi": "21 + 21 = 42।"
+       },
+       {
+        "en": "21 is one half only.",
+        "hi": "21 सिर्फ़ एक हिस्सा है।"
+       },
+       {
+        "en": "36 is 3 × 12.",
+        "hi": "36 यानी 3 × 12।"
+       },
+       {
+        "en": "45 is 3 × 15.",
+        "hi": "45 यानी 3 × 15।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q31",
+      "bloom": "analyse",
+      "q": {
+       "en": "A child says 5 × 15 = 5 × 10 = 50. What was left out?",
+       "hi": "एक बच्चा कहता है 5 × 15 = 5 × 10 = 50। क्या छूट गया?"
+      },
+      "options": [
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       },
+       {
+        "en": "The other part, 5 × 5 = 25",
+        "hi": "दूसरा हिस्सा, 5 × 5 = 25"
+       },
+       {
+        "en": "The 5 × 1 part",
+        "hi": "5 × 1 वाला हिस्सा"
+       },
+       {
+        "en": "The 10 × 10 part",
+        "hi": "10 × 10 वाला हिस्सा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The second part was left out.",
+        "hi": "दूसरा हिस्सा छूट गया।"
+       },
+       {
+        "en": "15 is 10 and 5, so both parts must be multiplied and added.",
+        "hi": "15 यानी 10 और 5, इसलिए दोनों हिस्सों को गुणा करके जोड़ना पड़ता है।"
+       },
+       {
+        "en": "The split is into 10 and 5, not 10 and 1.",
+        "hi": "तोड़ 10 और 5 का है, 10 और 1 का नहीं।"
+       },
+       {
+        "en": "10 × 10 is not part of 5 × 15.",
+        "hi": "10 × 10, 5 × 15 का हिस्सा नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q32",
+      "bloom": "apply",
+      "q": {
+       "en": "A hall has 14 rows of 6 chairs. How many chairs is that?",
+       "hi": "हॉल में 6 chairs की 14 rows हैं। कितनी chairs हैं?"
+      },
+      "options": [
+       {
+        "en": "68",
+        "hi": "68"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "84",
+        "hi": "84"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "68 is not a multiple of 6.",
+        "hi": "68, 6 का multiple नहीं।"
+       },
+       {
+        "en": "42 is 7 rows of 6.",
+        "hi": "42 यानी 6 की 7 rows।"
+       },
+       {
+        "en": "14 × 6 = 84, which is double of 42.",
+        "hi": "14 × 6 = 84, जो 42 का double है।"
+       },
+       {
+        "en": "64 is not a multiple of 6.",
+        "hi": "64, 6 का multiple नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "People in tempo travellers",
+    "hi": "tempo traveller में लोग"
+   },
+   "short": {
+    "en": "People in tempo travellers",
+    "hi": "tempo traveller में लोग"
+   },
+   "minutes": 9,
+   "outcomes": [
+    {
+     "en": "Multiply the number of vehicles by the seats in each to count people.",
+     "hi": "गाड़ियों की संख्या को हर गाड़ी की सीटों से गुणा करके लोग गिनना।"
+    },
+    {
+     "en": "Divide to find how many coaches are needed, and say what the remainder means.",
+     "hi": "कितने coach चाहिए, यह बाँटकर निकालना और remainder का मतलब बताना।"
+    }
+   ],
+   "ncert": [
+    "13.5"
+   ],
+   "terms": [
+    {
+     "en": "remainder",
+     "hi": "remainder",
+     "gloss": {
+      "en": "what is left over when a number does not divide exactly",
+      "hi": "जो बच जाए जब संख्या पूरी न बँटे"
+     }
+    },
+    {
+     "en": "coach",
+     "hi": "coach",
+     "gloss": {
+      "en": "one carriage of a train",
+      "hi": "रेलगाड़ी का एक डिब्बा"
+     }
+    },
+    {
+     "en": "tempo traveller",
+     "hi": "tempo traveller",
+     "gloss": {
+      "en": "a small van that carries about ten people",
+      "hi": "करीब दस लोगों की छोटी गाड़ी"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "This topic is a museum word-problem set: read the numbers, choose between multiplying and dividing, and say what the leftover people mean. The multiplying and splitting it needs are practised in the four labs before it, so it stays a talking-and-writing task.",
+    "hi": "यह टॉपिक museum की कहानी वाले सवालों का सेट है: संख्याएँ पढ़ो, तय करो गुणा करना है या बाँटना, और बचे हुए लोगों का मतलब बताओ। इसमें जो गुणा और तोड़ना चाहिए वो पहले के चार labs में अभ्यास हो चुका है, इसलिए यह बोलकर और लिखकर करने वाला काम है।"
+   },
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-r5",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 5 × 15?",
+       "hi": "5 × 15 कितना?"
+      },
+      "options": [
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "65",
+        "hi": "65"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "55 would be 5 × 11.",
+        "hi": "55 यानी 5 × 11।"
+       },
+       {
+        "en": "50 is only the 5 × 10 part.",
+        "hi": "50 सिर्फ़ 5 × 10 वाला हिस्सा है।"
+       },
+       {
+        "en": "65 would be 5 × 13.",
+        "hi": "65 यानी 5 × 13।"
+       },
+       {
+        "en": "50 + 25 = 75.",
+        "hi": "50 + 25 = 75।"
+       }
+      ]
+     },
+     "from": {
+      "en": "the topic before, on splitting",
+      "hi": "पिछले टॉपिक से, तोड़ने पर"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Outside the museum, 26 tempo travellers are waiting, each with 10 seats. Amala works out 26 × 10 in her head. Inside, Raahi finds that each toy-train coach seats 14 children and her school has 324 children coming, so somebody has to work out how many coaches to book.",
+      "hi": "museum के बाहर 10 सीटों वाले 26 tempo traveller खड़े हैं। Amala मन में 26 × 10 निकाल लेती है। भीतर Raahi देखती है कि toy train के हर coach में 14 बच्चे बैठते हैं और उसके स्कूल से 324 बच्चे आ रहे हैं, इसलिए किसी को निकालना है कि कितने coach बुक करने हैं।"
+     },
+     "question": {
+      "en": "How do we count the people a fleet can carry, and how many coaches does a school need?",
+      "hi": "किसी fleet में कितने लोग बैठ सकते हैं यह कैसे गिनें, और एक स्कूल को कितने coach चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply to count, divide to share",
+      "hi": "गिनने के लिए गुणा, बाँटने के लिए भाग"
+     },
+     "plain": {
+      "en": "When each vehicle carries the same number of people, multiply the number of vehicles by the seats in one. 26 tempo travellers of 10 seats carry 26 × 10 = 260 people. When the people are known and you need the number of vehicles, divide: 324 children at 14 to a coach need 324 ÷ 14, which is 23 coaches with 2 children left over.",
+      "hi": "जब हर गाड़ी में बराबर लोग बैठें, तो गाड़ियों की संख्या को एक गाड़ी की सीटों से गुणा करो। 10 सीटों वाले 26 tempo traveller 26 × 10 = 260 लोग ढोते हैं। जब लोग पता हों और गाड़ियों की संख्या चाहिए, तो बाँटो: 14 की दर से 324 बच्चों को 324 ÷ 14 चाहिए, यानी 23 coach और 2 बच्चे बचे।"
+     },
+     "body": [
+      {
+       "en": "Same seats in each vehicle: multiply.",
+       "hi": "हर गाड़ी में बराबर सीटें: गुणा करो।"
+      },
+      {
+       "en": "People known, vehicles needed: divide.",
+       "hi": "लोग पता, गाड़ियाँ चाहिए: बाँटो।"
+      },
+      {
+       "en": "What is left over is the remainder.",
+       "hi": "जो बच जाए वही remainder है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "26 tempo travellers of 10 seats",
+      "hi": "10 सीट वाले 26 tempo traveller"
+     },
+     "svg": "<svg viewBox=\"0 0 360 220\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><rect x=\"32\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"48\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"64\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"80\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"96\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"112\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"128\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"144\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"160\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"176\" y=\"44\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"32\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"48\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"64\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"80\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"96\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"112\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"128\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"144\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"160\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"176\" y=\"64\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#FDE68A\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"32\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"48\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"64\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"80\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"96\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><rect x=\"112\" y=\"84\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#A7F3D0\" stroke=\"#1C1B1A\" stroke-width=\"0.9\"/><text data-t=\"l1\" x=\"248\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"l2\" x=\"130\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"l3\" x=\"180\" y=\"144\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap\" x=\"180\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"212\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "26 tempo travellers of 10 seats",
+       "hi": "10 सीट वाले 26 tempo traveller"
+      },
+      "l1": {
+       "en": "20 tens = 200",
+       "hi": "20 tens = 200"
+      },
+      "l2": {
+       "en": "6 tens = 60",
+       "hi": "6 tens = 60"
+      },
+      "l3": {
+       "en": "200 + 60 = 260",
+       "hi": "200 + 60 = 260"
+      },
+      "cap": {
+       "en": "each box is one tempo traveller carrying 10 people",
+       "hi": "हर डिब्बा एक tempo traveller है जिसमें 10 लोग बैठते हैं"
+      },
+      "cap2": {
+       "en": "26 × 10 = 26 tens",
+       "hi": "26 × 10 = 26 tens"
+      },
+      "cap3": {
+       "en": "so 260 people can travel",
+       "hi": "इसलिए 260 लोग सफ़र कर सकते हैं"
+      }
+     },
+     "caption": {
+      "en": "Twenty-six small boxes in rows, twenty in yellow labelled 20 tens = 200 and six in green labelled 6 tens = 60, with 200 + 60 = 260 below and the notes that each box is one tempo traveller of ten people and that 260 people can travel.",
+      "hi": "पंक्तियों में छब्बीस छोटे डिब्बे, बीस पीले जिन पर 20 tens = 200 और छह हरे जिन पर 6 tens = 60, नीचे 200 + 60 = 260, और लिखा है कि हर डिब्बा दस लोगों का एक tempo traveller है और 260 लोग सफ़र कर सकते हैं।"
+     },
+     "alt": {
+      "en": "Twenty-six small boxes in rows, twenty in yellow labelled 20 tens = 200 and six in green labelled 6 tens = 60, with 200 + 60 = 260 below and the notes that each box is one tempo traveller of ten people and that 260 people can travel.",
+      "hi": "पंक्तियों में छब्बीस छोटे डिब्बे, बीस पीले जिन पर 20 tens = 200 और छह हरे जिन पर 6 tens = 60, नीचे 200 + 60 = 260, और लिखा है कि हर डिब्बा दस लोगों का एक tempo traveller है और 260 लोग सफ़र कर सकते हैं।"
+     },
+     "notice": [
+      {
+       "en": "The twenty yellow boxes are the 20 tens.",
+       "hi": "बीस पीले डिब्बे 20 tens हैं।"
+      },
+      {
+       "en": "The six green boxes are the 6 tens.",
+       "hi": "छह हरे डिब्बे 6 tens हैं।"
+      }
+     ]
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What the remainder means",
+      "hi": "remainder का मतलब"
+     },
+     "plain": {
+      "en": "324 children do not divide exactly into coaches of 14. 23 coaches take 322 children and 2 children are left, so the remainder is 2. Those 2 children still need a seat, so the school must book 24 coaches, with 12 seats empty in the last one. A remainder is what is left when a number does not divide exactly.",
+      "hi": "324 बच्चे 14-14 के coach में पूरे नहीं बँटते। 23 coach में 322 बच्चे बैठते हैं और 2 बच्चे बच जाते हैं, इसलिए remainder 2 है। उन 2 बच्चों को भी सीट चाहिए, इसलिए स्कूल को 24 coach बुक करने होंगे, और आख़िरी coach में 12 सीट खाली रहेंगी। remainder वो है जो तब बचता है जब संख्या पूरी न बँटे।"
+     },
+     "body": [
+      {
+       "en": "324 ÷ 14 gives 23 coaches and 2 left over.",
+       "hi": "324 ÷ 14 से 23 coach और 2 बचे।"
+      },
+      {
+       "en": "The leftover children still need seats.",
+       "hi": "बचे हुए बच्चों को भी सीट चाहिए।"
+      },
+      {
+       "en": "So the school books 24 coaches.",
+       "hi": "इसलिए स्कूल 24 coach बुक करता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Coaches for 324 children",
+      "hi": "324 बच्चों के लिए coach"
+     },
+     "svg": "<svg viewBox=\"0 0 360 276\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"276\" fill=\"#FFFDF9\"/><text data-t=\"title\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"h0\" x=\"80\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"h1\" x=\"190\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><text data-t=\"h2\" x=\"300\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6B6560\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"62\" x2=\"346\" y2=\"62\" stroke=\"#1C1B1A\" stroke-width=\"1\"/><text data-t=\"r0c0\" x=\"80\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r0c1\" x=\"190\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r0c2\" x=\"300\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r1c0\" x=\"80\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r1c1\" x=\"190\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r1c2\" x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r2c0\" x=\"80\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r2c1\" x=\"190\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r2c2\" x=\"300\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><text data-t=\"r3c0\" x=\"80\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r3c1\" x=\"190\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"r3c2\" x=\"300\" y=\"166\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\" font-family=\"sans-serif\"></text><line x1=\"14\" y1=\"182\" x2=\"346\" y2=\"182\" stroke=\"#D6D0C8\" stroke-width=\"1\"/><text data-t=\"cap1\" x=\"180\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1C1B1A\" font-family=\"sans-serif\"></text><text data-t=\"cap2\" x=\"180\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"#B42318\" font-family=\"sans-serif\"></text><text data-t=\"cap3\" x=\"180\" y=\"248\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\" font-family=\"sans-serif\"></text></svg>",
+     "texts": {
+      "title": {
+       "en": "coaches for 324 children, 14 to a coach",
+       "hi": "324 बच्चों के लिए coach, एक में 14"
+      },
+      "h0": {
+       "en": "coaches",
+       "hi": "coach"
+      },
+      "h1": {
+       "en": "children seated",
+       "hi": "बैठे बच्चे"
+      },
+      "h2": {
+       "en": "left over",
+       "hi": "बचे हुए"
+      },
+      "r0c0": {
+       "en": "10",
+       "hi": "10"
+      },
+      "r0c1": {
+       "en": "140",
+       "hi": "140"
+      },
+      "r0c2": {
+       "en": "184",
+       "hi": "184"
+      },
+      "r1c0": {
+       "en": "10",
+       "hi": "10"
+      },
+      "r1c1": {
+       "en": "140",
+       "hi": "140"
+      },
+      "r1c2": {
+       "en": "44",
+       "hi": "44"
+      },
+      "r2c0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "r2c1": {
+       "en": "14",
+       "hi": "14"
+      },
+      "r2c2": {
+       "en": "30",
+       "hi": "30"
+      },
+      "r3c0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "r3c1": {
+       "en": "28",
+       "hi": "28"
+      },
+      "r3c2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "cap1": {
+       "en": "23 coaches seat 322 children",
+       "hi": "23 coach में 322 बच्चे बैठते हैं"
+      },
+      "cap2": {
+       "en": "2 children are left, and that is the remainder",
+       "hi": "2 बच्चे बच जाते हैं, और वही remainder है"
+      },
+      "cap3": {
+       "en": "324 ÷ 14 = 23 remainder 2",
+       "hi": "324 ÷ 14 = 23 और remainder 2"
+      }
+     },
+     "caption": {
+      "en": "A table of four rows showing 10 coaches seating 140 children with 184 left, another 10 coaches with 44 left, 1 coach with 30 left and 2 coaches with 2 left, and the notes that 23 coaches seat 322 children and that the 2 left over are the remainder.",
+      "hi": "चार पंक्तियों की table: 10 coach में 140 बच्चे और 184 बचे, फिर 10 coach में 44 बचे, 1 coach में 30 बचे और 2 coach में 2 बचे, नीचे लिखा है कि 23 coach में 322 बच्चे बैठते हैं और बचे 2 ही remainder हैं।"
+     },
+     "alt": {
+      "en": "A table of four rows showing 10 coaches seating 140 children with 184 left, another 10 coaches with 44 left, 1 coach with 30 left and 2 coaches with 2 left, and the notes that 23 coaches seat 322 children and that the 2 left over are the remainder.",
+      "hi": "चार पंक्तियों की table: 10 coach में 140 बच्चे और 184 बचे, फिर 10 coach में 44 बचे, 1 coach में 30 बचे और 2 coach में 2 बचे, नीचे लिखा है कि 23 coach में 322 बच्चे बैठते हैं और बचे 2 ही remainder हैं।"
+     },
+     "notice": [
+      {
+       "en": "Each row takes away the children already seated.",
+       "hi": "हर पंक्ति बैठे हुए बच्चों को घटा देती है।"
+      },
+      {
+       "en": "The last row leaves 2 children over.",
+       "hi": "आख़िरी पंक्ति में 2 बच्चे बचते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A toy train has 15 coaches and each coach seats 14 children. How many children can ride it?",
+      "hi": "toy train में 15 coach हैं और हर coach में 14 बच्चे बैठते हैं। कितने बच्चे बैठ सकते हैं?"
+     },
+     "steps": [
+      {
+       "en": "We need 15 × 14.",
+       "hi": "हमें 15 × 14 चाहिए।"
+      },
+      {
+       "en": "Split 15 into 10 and 5, and 14 into 10 and 4.",
+       "hi": "15 को 10 और 5 में, और 14 को 10 और 4 में तोड़ो।"
+      },
+      {
+       "en": "10 × 10 = 100, 10 × 4 = 40, 5 × 10 = 50, 5 × 4 = 20.",
+       "hi": "10 × 10 = 100, 10 × 4 = 40, 5 × 10 = 50, 5 × 4 = 20।"
+      },
+      {
+       "en": "100 + 40 + 50 + 20 = 210.",
+       "hi": "100 + 40 + 50 + 20 = 210।"
+      }
+     ],
+     "answer": {
+      "en": "210 children.",
+      "hi": "210 बच्चे।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now 12 buses, each seating 20 people.",
+       "hi": "अब 12 बसें, हर एक में 20 लोग।"
+      },
+      "shown": [
+       {
+        "en": "20 is 2 tens.",
+        "hi": "20 यानी 2 tens।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "id": "c04-math-ch13-f5",
+       "bloom": "apply",
+       "q": {
+        "en": "How many people can be seated?",
+        "hi": "कितने लोग बैठ सकते हैं?"
+       },
+       "options": [
+        {
+         "en": "240",
+         "hi": "240"
+        },
+        {
+         "en": "120",
+         "hi": "120"
+        },
+        {
+         "en": "220",
+         "hi": "220"
+        },
+        {
+         "en": "260",
+         "hi": "260"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "12 × 2 tens is 24 tens, that is 240.",
+         "hi": "12 × 2 tens यानी 24 tens, यानी 240।"
+        },
+        {
+         "en": "120 is 12 × 10.",
+         "hi": "120 यानी 12 × 10।"
+        },
+        {
+         "en": "220 would be 11 buses of 20.",
+         "hi": "220 यानी 20 की 11 बसें।"
+        },
+        {
+         "en": "260 is 26 × 10.",
+         "hi": "260 यानी 26 × 10।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "id": "c04-math-ch13-g5",
+      "bloom": "analyse",
+      "q": {
+       "en": "324 children go to the museum, 14 to a coach. How many coaches must be booked?",
+       "hi": "324 बच्चे museum जाते हैं, हर coach में 14। कितने coach बुक करने होंगे?"
+      },
+      "options": [
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "23 leaves 2 children without a seat.",
+        "hi": "23 में 2 बच्चे बिना सीट के रह जाते हैं।"
+       },
+       {
+        "en": "23 coaches hold 322 and 2 children are left, so one more coach is needed.",
+        "hi": "23 coach में 322 बच्चे बैठते हैं और 2 बच जाते हैं, इसलिए एक coach और चाहिए।"
+       },
+       {
+        "en": "22 coaches are not enough.",
+        "hi": "22 coach काफ़ी नहीं।"
+       },
+       {
+        "en": "14 is the number of children in one coach.",
+        "hi": "14 एक coach में बच्चों की संख्या है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The 2 children left over still need a seat.",
+      "hi": "बचे हुए 2 बच्चों को भी सीट चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If there is a remainder, the answer to how many coaches are needed is the quotient.",
+      "hi": "अगर remainder हो, तो कितने coach चाहिए का जवाब quotient ही है।"
+     },
+     "right": {
+      "en": "Everyone must be seated, so a remainder means one more coach.",
+      "hi": "सबको बैठना है, इसलिए remainder हो तो एक coach और चाहिए।"
+     },
+     "why": {
+      "en": "23 coaches seat only 322 of the 324 children, so the last 2 need the 24th coach.",
+      "hi": "23 coach में 324 में से सिर्फ़ 322 बच्चे बैठते हैं, इसलिए आख़िरी 2 के लिए 24वाँ coach चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Multiply vehicles by seats to count people.",
+       "hi": "लोग गिनने के लिए गाड़ियाँ गुणा सीटें।"
+      },
+      {
+       "en": "Divide people by seats to find vehicles.",
+       "hi": "गाड़ियाँ निकालने के लिए लोग बाँटो सीटें।"
+      },
+      {
+       "en": "A remainder of people means one more vehicle.",
+       "hi": "लोगों का remainder मतलब एक गाड़ी और।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The museum day is all multiplication and division: 26 tempo travellers of 10 carry 260 people, 15 toy-train coaches of 14 seat 210 children, and 324 children need 24 coaches of 14 because 23 coaches leave 2 children standing.",
+      "hi": "museum का दिन गुणा और भाग ही है: 10 सीटों वाले 26 tempo traveller 260 लोग ढोते हैं, 14 वाले 15 toy-train coach 210 बच्चों को बैठाते हैं, और 324 बच्चों को 14 के 24 coach चाहिए क्योंकि 23 coach में 2 बच्चे खड़े रह जाते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q33",
+      "bloom": "apply",
+      "q": {
+       "en": "How many people can travel in 30 tempo travellers of 10 seats?",
+       "hi": "10 सीट वाले 30 tempo traveller में कितने लोग सफ़र कर सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "3000",
+        "hi": "3000"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "30 is one tempo traveller's number of seats times three.",
+        "hi": "30 तीन गाड़ियों की सीटें हैं।"
+       },
+       {
+        "en": "40 is a sum.",
+        "hi": "40 जोड़ है।"
+       },
+       {
+        "en": "30 × 10 is 30 tens, that is 300.",
+        "hi": "30 × 10 यानी 30 tens, यानी 300।"
+       },
+       {
+        "en": "3000 would be 300 × 10.",
+        "hi": "3000 यानी 300 × 10।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q34",
+      "bloom": "apply",
+      "q": {
+       "en": "A coach seats 14 children. How many children can 10 coaches seat?",
+       "hi": "एक coach में 14 बच्चे बैठते हैं। 10 coach में कितने बच्चे बैठेंगे?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "104",
+        "hi": "104"
+       },
+       {
+        "en": "140",
+        "hi": "140"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "14 is one coach.",
+        "hi": "14 एक coach है।"
+       },
+       {
+        "en": "24 is a sum.",
+        "hi": "24 जोड़ है।"
+       },
+       {
+        "en": "104 puts the digits in the wrong places.",
+        "hi": "104 में अंक ग़लत जगह पर हैं।"
+       },
+       {
+        "en": "10 × 14 = 140.",
+        "hi": "10 × 14 = 140।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q35",
+      "bloom": "apply",
+      "q": {
+       "en": "324 children go in coaches of 14. How many coaches must be booked?",
+       "hi": "324 बच्चे 14-14 के coach में जाते हैं। कितने coach बुक करने होंगे?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "23 coaches hold 322, so 24 are needed for the last 2 children.",
+        "hi": "23 coach में 322 बैठते हैं, इसलिए आख़िरी 2 बच्चों के लिए 24 चाहिए।"
+       },
+       {
+        "en": "23 leaves 2 children without a seat.",
+        "hi": "23 में 2 बच्चे बिना सीट के रह जाते हैं।"
+       },
+       {
+        "en": "25 would leave 12 seats unused in the last coach, which is one too many coaches.",
+        "hi": "25 में आख़िरी coach की 12 सीटें खाली रहेंगी, यानी एक coach ज़्यादा।"
+       },
+       {
+        "en": "20 coaches are not enough.",
+        "hi": "20 coach काफ़ी नहीं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q36",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a remainder mean here?",
+       "hi": "यहाँ remainder का क्या मतलब है?"
+      },
+      "options": [
+       {
+        "en": "the number of coaches",
+        "hi": "coaches की संख्या"
+       },
+       {
+        "en": "the people still left without a seat",
+        "hi": "वो लोग जिन्हें अभी सीट नहीं मिली"
+       },
+       {
+        "en": "the seats in one coach",
+        "hi": "एक coach की सीटें"
+       },
+       {
+        "en": "the total number of people",
+        "hi": "लोगों की कुल संख्या"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The coaches are the quotient.",
+        "hi": "coaches quotient हैं।"
+       },
+       {
+        "en": "What is left over is the people not yet seated.",
+        "hi": "जो बचता है वो अभी बिना सीट वाले लोग हैं।"
+       },
+       {
+        "en": "The seats in one coach are the divisor.",
+        "hi": "एक coach की सीटें divisor हैं।"
+       },
+       {
+        "en": "The total is the number being divided.",
+        "hi": "कुल संख्या वो है जिसे बाँटा जा रहा है।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q37",
+      "bloom": "analyse",
+      "q": {
+       "en": "960 people are carried by boats of 64. How many boats are needed?",
+       "hi": "960 लोग 64-64 वाली नावों से जाते हैं। कितनी नावें चाहिए?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "16 boats leave 64 seats empty.",
+        "hi": "16 नावों में 64 सीटें खाली रहेंगी।"
+       },
+       {
+        "en": "14 boats are not enough.",
+        "hi": "14 नावें काफ़ी नहीं।"
+       },
+       {
+        "en": "15 × 64 = 960, with nothing left over.",
+        "hi": "15 × 64 = 960, कुछ नहीं बचता।"
+       },
+       {
+        "en": "10 boats carry only 640.",
+        "hi": "10 नावें सिर्फ़ 640 ढोती हैं।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q38",
+      "bloom": "analyse",
+      "q": {
+       "en": "A bus seats 20. Which statement is true?",
+       "hi": "एक बस में 20 लोग बैठते हैं। कौन-सी बात सही है?"
+      },
+      "options": [
+       {
+        "en": "10 buses seat 20 people",
+        "hi": "10 बसों में 20 लोग बैठते हैं"
+       },
+       {
+        "en": "10 buses seat 100 people",
+        "hi": "10 बसों में 100 लोग बैठते हैं"
+       },
+       {
+        "en": "10 buses seat 30 people",
+        "hi": "10 बसों में 30 लोग बैठते हैं"
+       },
+       {
+        "en": "10 buses seat 200 people",
+        "hi": "10 बसों में 200 लोग बैठते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 is one bus.",
+        "hi": "20 एक बस है।"
+       },
+       {
+        "en": "100 would be 10 buses of 10.",
+        "hi": "100 के लिए 10 की 10 बसें चाहिए।"
+       },
+       {
+        "en": "30 is a sum.",
+        "hi": "30 जोड़ है।"
+       },
+       {
+        "en": "10 × 20 = 200.",
+        "hi": "10 × 20 = 200।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q39",
+      "bloom": "apply",
+      "q": {
+       "en": "How many people can travel in 26 tempo travellers of 10 seats?",
+       "hi": "10 सीट वाले 26 tempo traveller में कितने लोग सफ़र कर सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "260",
+        "hi": "260"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "206",
+        "hi": "206"
+       },
+       {
+        "en": "2600",
+        "hi": "2600"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "26 × 10 is 26 tens, that is 260.",
+        "hi": "26 × 10 यानी 26 tens, यानी 260।"
+       },
+       {
+        "en": "36 is a sum.",
+        "hi": "36 जोड़ है।"
+       },
+       {
+        "en": "206 puts the digits in the wrong places.",
+        "hi": "206 में अंक ग़लत जगह पर हैं।"
+       },
+       {
+        "en": "2600 would be 260 × 10.",
+        "hi": "2600 यानी 260 × 10।"
+       }
+      ]
+     },
+     {
+      "type": "mcq",
+      "id": "c04-math-ch13-q40",
+      "bloom": "analyse",
+      "q": {
+       "en": "125 children go in coaches of 15. What is the remainder?",
+       "hi": "125 बच्चे 15-15 के coach में जाते हैं। remainder क्या है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "10 would mean 7 coaches held 115.",
+        "hi": "10 का मतलब 7 coach में 115 बैठते।"
+       },
+       {
+        "en": "8 coaches hold 120 and 5 children are left.",
+        "hi": "8 coach में 120 बैठते हैं और 5 बच्चे बच जाते हैं।"
+       },
+       {
+        "en": "125 is not a multiple of 15.",
+        "hi": "125, 15 का multiple नहीं।"
+       },
+       {
+        "en": "8 is the number of coaches, not the remainder.",
+        "hi": "8 coaches की संख्या है, remainder नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.6,
+  "items": [
+   {
+    "type": "mcq",
+    "id": "test-q01",
+    "bloom": "apply",
+    "q": {
+     "en": "Which pair gives the product 56?",
+     "hi": "कौन-सी जोड़ी 56 product देती है?"
+    },
+    "options": [
+     {
+      "en": "7 × 7",
+      "hi": "7 × 7"
+     },
+     {
+      "en": "6 × 9",
+      "hi": "6 × 9"
+     },
+     {
+      "en": "7 × 8",
+      "hi": "7 × 8"
+     },
+     {
+      "en": "8 × 8",
+      "hi": "8 × 8"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "7 × 7 = 49.",
+      "hi": "7 × 7 = 49।"
+     },
+     {
+      "en": "6 × 9 = 54.",
+      "hi": "6 × 9 = 54।"
+     },
+     {
+      "en": "7 × 8 = 56.",
+      "hi": "7 × 8 = 56।"
+     },
+     {
+      "en": "8 × 8 = 64.",
+      "hi": "8 × 8 = 64।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q02",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 8 × 10?",
+     "hi": "8 × 10 कितना?"
+    },
+    "options": [
+     {
+      "en": "800",
+      "hi": "800"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "80",
+      "hi": "80"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "800 would be 80 × 10.",
+      "hi": "800 यानी 80 × 10।"
+     },
+     {
+      "en": "18 is a sum.",
+      "hi": "18 जोड़ है।"
+     },
+     {
+      "en": "8 is the number itself.",
+      "hi": "8 ख़ुद संख्या है।"
+     },
+     {
+      "en": "8 tens is 80.",
+      "hi": "8 tens यानी 80।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q03",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 10 × 10?",
+     "hi": "10 × 10 कितना?"
+    },
+    "options": [
+     {
+      "en": "100",
+      "hi": "100"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "1000",
+      "hi": "1000"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "10 tens make 1 hundred.",
+      "hi": "10 tens मिलकर 1 hundred बनते हैं।"
+     },
+     {
+      "en": "20 is 10 + 10.",
+      "hi": "20 यानी 10 + 10।"
+     },
+     {
+      "en": "10 is one ten.",
+      "hi": "10 एक ten है।"
+     },
+     {
+      "en": "1000 is ten hundreds.",
+      "hi": "1000 दस hundreds हैं।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q04",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 7 × 6?",
+     "hi": "7 × 6 कितना?"
+    },
+    "options": [
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "48",
+      "hi": "48"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "36 is 6 × 6.",
+      "hi": "36 यानी 6 × 6।"
+     },
+     {
+      "en": "42 comes after 36 in the table of 6.",
+      "hi": "6 के table में 36 के बाद 42 आता है।"
+     },
+     {
+      "en": "48 is 8 × 6.",
+      "hi": "48 यानी 8 × 6।"
+     },
+     {
+      "en": "13 is a sum.",
+      "hi": "13 जोड़ है।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q05",
+    "bloom": "apply",
+    "q": {
+     "en": "What comes next in 6, 12, 18, 24, ... ?",
+     "hi": "6, 12, 18, 24, ... में आगे क्या आएगा?"
+    },
+    "options": [
+     {
+      "en": "32",
+      "hi": "32"
+     },
+     {
+      "en": "28",
+      "hi": "28"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "32 adds 8, not 6.",
+      "hi": "32 में 8 जुड़ता है, 6 नहीं।"
+     },
+     {
+      "en": "28 adds 4, not 6.",
+      "hi": "28 में 4 जुड़ता है, 6 नहीं।"
+     },
+     {
+      "en": "Each row adds 6, so 24 + 6 = 30.",
+      "hi": "हर पंक्ति 6 जोड़ती है, इसलिए 24 + 6 = 30।"
+     },
+     {
+      "en": "36 skips 30.",
+      "hi": "36 में 30 छूट जाता है।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q06",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 5 × 15 by splitting?",
+     "hi": "तोड़कर 5 × 15 कितना?"
+    },
+    "options": [
+     {
+      "en": "70",
+      "hi": "70"
+     },
+     {
+      "en": "50",
+      "hi": "50"
+     },
+     {
+      "en": "60",
+      "hi": "60"
+     },
+     {
+      "en": "75",
+      "hi": "75"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "70 would be 5 × 14.",
+      "hi": "70 यानी 5 × 14।"
+     },
+     {
+      "en": "50 is only the 5 × 10 part.",
+      "hi": "50 सिर्फ़ 5 × 10 वाला हिस्सा है।"
+     },
+     {
+      "en": "60 would be 4 × 15.",
+      "hi": "60 यानी 4 × 15।"
+     },
+     {
+      "en": "50 + 25 = 75.",
+      "hi": "50 + 25 = 75।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q07",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 6 × 14 by doubling?",
+     "hi": "double करके 6 × 14 कितना?"
+    },
+    "options": [
+     {
+      "en": "84",
+      "hi": "84"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "64",
+      "hi": "64"
+     },
+     {
+      "en": "74",
+      "hi": "74"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "42 + 42 = 84.",
+      "hi": "42 + 42 = 84।"
+     },
+     {
+      "en": "42 is 3 × 14.",
+      "hi": "42 यानी 3 × 14।"
+     },
+     {
+      "en": "64 is not a multiple of 14.",
+      "hi": "64, 14 का multiple नहीं।"
+     },
+     {
+      "en": "74 is not a multiple of 14.",
+      "hi": "74, 14 का multiple नहीं।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q08",
+    "bloom": "understand",
+    "q": {
+     "en": "When do you divide instead of multiplying?",
+     "hi": "गुणा की जगह भाग कब करते हैं?"
+    },
+    "options": [
+     {
+      "en": "When the numbers are big",
+      "hi": "जब संख्याएँ बड़ी हों"
+     },
+     {
+      "en": "When the people are known and the number of vehicles is not",
+      "hi": "जब लोग पता हों और गाड़ियों की संख्या न हो"
+     },
+     {
+      "en": "When there is a remainder",
+      "hi": "जब remainder हो"
+     },
+     {
+      "en": "When the seats are empty",
+      "hi": "जब सीटें खाली हों"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Size does not decide it.",
+      "hi": "आकार से यह तय नहीं होता।"
+     },
+     {
+      "en": "Sharing a known total into equal groups is division.",
+      "hi": "पता कुल को बराबर समूहों में बाँटना भाग है।"
+     },
+     {
+      "en": "A remainder is a result of dividing, not a reason for it.",
+      "hi": "remainder भाग का नतीजा है, वजह नहीं।"
+     },
+     {
+      "en": "Empty seats do not decide it.",
+      "hi": "खाली सीटें यह तय नहीं करतीं।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q09",
+    "bloom": "apply",
+    "q": {
+     "en": "30 buses of 20 seats each: how many people can travel?",
+     "hi": "20 सीटों वाली 30 बसें: कितने लोग सफ़र कर सकते हैं?"
+    },
+    "options": [
+     {
+      "en": "300",
+      "hi": "300"
+     },
+     {
+      "en": "50",
+      "hi": "50"
+     },
+     {
+      "en": "600",
+      "hi": "600"
+     },
+     {
+      "en": "120",
+      "hi": "120"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "300 would be 30 buses of 10.",
+      "hi": "300 यानी 10 की 30 बसें।"
+     },
+     {
+      "en": "50 is a sum.",
+      "hi": "50 जोड़ है।"
+     },
+     {
+      "en": "30 × 20 is 60 tens, that is 600.",
+      "hi": "30 × 20 यानी 60 tens, यानी 600।"
+     },
+     {
+      "en": "120 would be 6 buses of 20.",
+      "hi": "120 यानी 20 की 6 बसें।"
+     }
+    ]
+   },
+   {
+    "type": "mcq",
+    "id": "test-q10",
+    "bloom": "analyse",
+    "q": {
+     "en": "190 children go in coaches of 15. How many coaches are needed?",
+     "hi": "190 बच्चे 15-15 के coach में जाते हैं। कितने coach चाहिए?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "15 coaches are two too many.",
+      "hi": "15 coach दो ज़्यादा हैं।"
+     },
+     {
+      "en": "12 leaves 10 children without a seat.",
+      "hi": "12 में 10 बच्चे बिना सीट के रह जाते हैं।"
+     },
+     {
+      "en": "14 coaches leave 20 seats empty.",
+      "hi": "14 coach में 20 सीटें खाली रहेंगी।"
+     },
+     {
+      "en": "12 coaches hold 180 and 10 children are left, so 13 are needed.",
+      "hi": "12 coach में 180 बैठते हैं और 10 बच जाते हैं, इसलिए 13 चाहिए।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "demm113"
+ }
+}

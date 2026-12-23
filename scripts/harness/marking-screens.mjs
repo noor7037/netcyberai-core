@@ -385,10 +385,13 @@ export function markingScreens({ db, SCHOOL, PEOPLE, CLASS_5A, base, secret, coo
       // The office has already withdrawn Kiara from this exam.
       await db.pg.query(`insert into exam_withdrawals (school_id, exam_id, student_id, reason, withdrawn_by) values ($1, $2, $3, 'Left the school this term', $4)`, [SCHOOL, MK.exam, KID.kiara, PEOPLE.principal.sub]);
     }
-    await page.reload({ waitUntil: 'networkidle' });
+    // C578: an exam opens on its own steps. The link to mark with AI is on Check copies; the candidates are on Plan.
+    await page.goto(new URL(`/app/exams?exam=${MK.exam}&step=check`, page.url()).href, { waitUntil: 'networkidle' });
+    await page.locator(`[data-exam="${MK.exam}"][data-exam-detail]`).waitFor({ timeout: 30000 });
+    seen.link = await page.locator(`[data-exam="${MK.exam}"] [data-mark-with-ai]`).count();
+    await page.goto(new URL(`/app/exams?exam=${MK.exam}&step=plan`, page.url()).href, { waitUntil: 'networkidle' });
     await page.locator(`[data-candidates="${MK.exam}"] summary`).click();
     await page.locator(`[data-candidates="${MK.exam}"] [data-candidate-classes]`).waitFor({ timeout: 30000 });
-    seen.link = await page.locator(`[data-exam="${MK.exam}"] [data-mark-with-ai]`).count();
     if (lang !== 'hi') {
       // Withdraw Kiara through the screen.
       await page.locator(`#mk-w-class-${MK.exam}`).selectOption({ label: '5-A' });

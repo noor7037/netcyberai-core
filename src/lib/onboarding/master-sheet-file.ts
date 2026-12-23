@@ -165,7 +165,7 @@ export async function readSheetUpload(files: SheetUpload[]): Promise<ReadSheet> 
 
 const README: Record<SheetScope, string[]> = {
   control: [
-    'NetCyberAI master sheet: set up a whole school from this one workbook.',
+    'SchoolingRoot master sheet: set up a whole school from this one workbook.',
     '',
     'How to fill it',
     '1. Fill each tab: School (one row), Classes (one row a section), Subjects, Teachers, Students.',
@@ -184,7 +184,7 @@ const README: Record<SheetScope, string[]> = {
     'Teachers get an email invitation to sign in. The syllabus of each class comes from the board you choose.',
   ],
   school: [
-    'NetCyberAI master sheet: add classes, subjects, staff and students to your school from one workbook.',
+    'SchoolingRoot master sheet: add classes, subjects, staff and students to your school from one workbook.',
     '',
     'How to fill it',
     '1. Fill the tabs you need: Classes (one row a section), Subjects, Teachers, Students. Leave the others empty.',
@@ -219,7 +219,7 @@ const LIST_ORDER: SheetList[] = ['boards', 'states', 'grades', 'sections', 'role
 export async function buildMasterTemplate(opts: { scope: SheetScope; boards: readonly SheetBoard[] }): Promise<Buffer> {
   const ExcelJS = await exceljs();
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'NetCyberAI';
+  wb.creator = 'SchoolingRoot';
   const readme = wb.addWorksheet(README_TAB_TITLE);
   readme.getColumn(1).width = 110;
   README[opts.scope].forEach((line, i) => {

@@ -26,76 +26,96 @@
    "title": "Speaking: sing or recite a pad (बोलो)",
    "labs": [],
    "why_no_lab": "Singing or reciting is done in class with the teacher; the app cannot hear or judge singing."
+  },
+  {
+   "n": "10.4",
+   "title": "Old words, today's words (लोकभाषा और मानक रूप)",
+   "labs": [
+    "c07-hindi-ghml1-ch10-roop"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch10-form",
    "topic": "10.1",
-   "template": "match",
+   "template": "bhasha",
    "title": {
     "en": "Krishna's form in Meera's eyes",
     "hi": "मीरा की आँखों में कृष्ण का रूप"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
+    "task": {
+     "en": "Join each phrase from the pad with its meaning",
+     "hi": "पद के हर शब्द-समूह को उसके अर्थ से जोड़ो"
+    },
     "pairs": [
      {
       "id": "moorat",
-      "left": {
-       "en": "मोहनि मूरति",
-       "hi": "मोहनि मूरति"
+      "a": {
+       "word": "मोहनि मूरति"
       },
-      "right": {
-       "en": "A charming, lovable form",
-       "hi": "मन मोहने वाला रूप"
+      "b": {
+       "text": {
+        "en": "A form that charms the heart",
+        "hi": "मन मोहने वाला रूप"
+       },
+       "word": "मन मोहने वाला रूप"
       },
       "why": {
-       "en": "Meera calls the form of Krishna charming.",
+       "en": "Meera calls Krishna's form charming.",
        "hi": "मीरा कृष्ण के रूप को मन मोहने वाला कहती हैं।"
       }
      },
      {
       "id": "surat",
-      "left": {
-       "en": "साँवरि सूरति",
-       "hi": "साँवरि सूरति"
+      "a": {
+       "word": "साँवरि सूरति"
       },
-      "right": {
-       "en": "A dark-complexioned face",
-       "hi": "साँवला चेहरा"
+      "b": {
+       "text": {
+        "en": "A dark-complexioned face",
+        "hi": "साँवला चेहरा"
+       },
+       "word": "साँवला चेहरा"
       },
       "why": {
-       "en": "Krishna is described with a dark complexion.",
-       "hi": "कृष्ण का साँवला रंग-रूप बताया गया है।"
+       "en": "Krishna is pictured with a dark complexion.",
+       "hi": "कृष्ण का रंग साँवला बताया गया है।"
       }
      },
      {
       "id": "naina",
-      "left": {
-       "en": "नैना बने विशाल",
-       "hi": "नैना बने विशाल"
+      "a": {
+       "word": "नैना बने विशाल"
       },
-      "right": {
-       "en": "Large, beautiful eyes",
-       "hi": "बड़ी, सुंदर आँखें"
+      "b": {
+       "text": {
+        "en": "Large, lovely eyes",
+        "hi": "बड़ी, सुंदर आँखें"
+       },
+       "word": "बड़ी, सुंदर आँखें"
       },
       "why": {
-       "en": "The eyes of Krishna are called large and lovely.",
-       "hi": "कृष्ण की आँखें बड़ी और सुंदर बताई गई हैं।"
+       "en": "His eyes are called large and lovely.",
+       "hi": "उनकी आँखें बड़ी और सुंदर बताई गई हैं।"
       }
      },
      {
       "id": "murali",
-      "left": {
-       "en": "मुरली",
-       "hi": "मुरली"
+      "a": {
+       "word": "मुरली"
       },
-      "right": {
-       "en": "The flute he plays",
-       "hi": "उनकी बाँसुरी"
+      "b": {
+       "text": {
+        "en": "The flute he plays",
+        "hi": "उनकी बाँसुरी"
+       },
+       "word": "उनकी बाँसुरी"
       },
       "why": {
        "en": "The flute rests on his lips.",
@@ -104,17 +124,19 @@
      },
      {
       "id": "vaijanti",
-      "left": {
-       "en": "वैजंती माल",
-       "hi": "वैजंती माल"
+      "a": {
+       "word": "वैजंती माल"
       },
-      "right": {
-       "en": "A garland of vaijayanti flowers",
-       "hi": "वैजयंती के फूलों की माला"
+      "b": {
+       "text": {
+        "en": "A garland of vaijayanti flowers",
+        "hi": "वैजयंती के फूलों की माला"
+       },
+       "word": "वैजयंती के फूलों की माला"
       },
       "why": {
        "en": "The garland shines on his chest.",
-       "hi": "माला उनके वक्ष पर शोभा देती है।"
+       "hi": "माला उनके सीने पर शोभा देती है।"
       }
      }
     ]
@@ -122,52 +144,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:moorat",
+     "target": "r:moorat",
      "expect": "matched:moorat",
      "say": {
-      "en": "Tap a phrase on the left, then tap its meaning on the right.",
-      "hi": "बाईं ओर कोई शब्द छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "\"मोहनि मूरति\" is lit. Which meaning fits? Tap it.",
+      "hi": "\"मोहनि मूरति\" चमक रहा है। कौन-सा अर्थ ठीक बैठता है? उसे छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Whom does Meera ask to 'live in my eyes' in the first pad?",
-      "hi": "पहले पद में मीरा किससे अपनी आँखों में बसने को कहती हैं?"
+      "en": "Meera asks Nandlal (Krishna) to live in her ... what?",
+      "hi": "मीरा नंदलाल (कृष्ण) से अपने ... में बसने को कहती हैं। किसमें?"
      },
      "options": [
       {
-       "id": "krishna",
-       "en": "Krishna (Nandlal)",
-       "hi": "कृष्ण (नंदलाल)"
+       "id": "eyes",
+       "en": "eyes",
+       "hi": "आँखों"
       },
       {
-       "id": "rama",
-       "en": "A king",
-       "hi": "एक राजा"
+       "id": "house",
+       "en": "house",
+       "hi": "घर"
       },
       {
-       "id": "friend",
-       "en": "A friend",
-       "hi": "एक सखी"
+       "id": "garden",
+       "en": "garden",
+       "hi": "बाग़"
       }
      ],
-     "answer": "krishna"
+     "answer": "eyes"
     },
     {
      "kind": "do",
-     "target": "left:vaijanti",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest.",
-      "hi": "बाक़ी मिलाओ।"
+      "en": "Join the rest of the phrases.",
+      "hi": "बाक़ी शब्द-समूह जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Meera was a great poet and devotee of Krishna who lived about 500 years ago. In the first pad she asks Krishna to live in her eyes, and she describes his charming form with a flute and a garland. Her words show deep love.",
-      "hi": "मीरा हिंदी की महान कवयित्री और कृष्ण की भक्त थीं, जो लगभग 500 वर्ष पहले हुईं। पहले पद में वे कृष्ण से अपनी आँखों में बसने को कहती हैं और उनके मन मोहने वाले रूप, बाँसुरी और माला का वर्णन करती हैं। उनके शब्दों में गहरा प्रेम है।"
+      "en": "In the first pad Meera paints a word-picture of Krishna: a charming form, a dark face, large eyes, a flute and a garland. She asks him to live in her eyes, so that she sees him always.",
+      "hi": "पहले पद में मीरा शब्दों से कृष्ण का चित्र बनाती हैं: मन मोहने वाला रूप, साँवला चेहरा, बड़ी आँखें, बाँसुरी और माला। वे उनसे अपनी आँखों में बसने को कहती हैं, ताकि वे उन्हें हमेशा देखती रहें।"
      }
     },
     {
@@ -175,47 +197,83 @@
      "items": [
       {
        "q": {
-        "en": "What does 'नैना बने विशाल' say about Krishna?",
-        "hi": "'नैना बने विशाल' कृष्ण के बारे में क्या कहता है?"
+        "en": "What does \"मुरली\" mean?",
+        "hi": "\"मुरली\" का अर्थ क्या है?"
        },
        "options": [
         {
-         "en": "His eyes are large and lovely",
-         "hi": "उनकी आँखें बड़ी और सुंदर हैं"
+         "en": "Flute",
+         "hi": "बाँसुरी"
         },
         {
-         "en": "His voice is very loud",
-         "hi": "उनकी आवाज़ बहुत ऊँची है"
+         "en": "Garland",
+         "hi": "माला"
         },
         {
-         "en": "He has a big house",
-         "hi": "उनका घर बहुत बड़ा है"
+         "en": "Crown",
+         "hi": "मुकुट"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'नैना' means eyes, and 'विशाल' means large.",
-        "hi": "'नैना' का अर्थ आँखें और 'विशाल' का अर्थ बड़ी है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The line is about the eyes, not about the voice.",
-         "hi": "पंक्ति आँखों के बारे में है, आवाज़ के बारे में नहीं।"
+         "en": "The garland is \"maal\".",
+         "hi": "माला के लिए \"माल\" आया है।"
         },
         {
-         "en": "The word 'नैना' means eyes, not house.",
-         "hi": "'नैना' का अर्थ आँखें है, घर नहीं।"
+         "en": "The crown is not in these lines.",
+         "hi": "मुकुट इन पंक्तियों में नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Murali is Krishna's flute.",
+        "hi": "मुरली कृष्ण की बाँसुरी है।"
+       }
+      },
+      {
+       "q": {
+        "en": "What kind of picture does the first pad give?",
+        "hi": "पहला पद किस तरह का चित्र देता है?"
+       },
+       "options": [
+        {
+         "en": "A word-picture of Krishna's form",
+         "hi": "कृष्ण के रूप का शब्द-चित्र"
+        },
+        {
+         "en": "A map of a city",
+         "hi": "किसी शहर का नक्शा"
+        },
+        {
+         "en": "A story of a war",
+         "hi": "किसी युद्ध की कहानी"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "There is no place here, only Krishna.",
+         "hi": "यहाँ कोई जगह नहीं, सिर्फ़ कृष्ण हैं।"
+        },
+        {
+         "en": "The pad is about love, not war.",
+         "hi": "पद प्रेम का है, युद्ध का नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Each phrase adds to the picture of his form.",
+        "hi": "हर शब्द-समूह उनके रूप के चित्र में कुछ जोड़ता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Say the first line of the pad aloud slowly. Notice how the words flow like a song. Sing it in your own tune.",
-      "hi": "पद की पहली पंक्ति धीरे-धीरे ज़ोर से बोलो। देखो कि शब्द गीत की तरह बहते हैं। उसे अपनी धुन में गाओ।"
+      "en": "Close your eyes and picture the form Meera describes. Draw it and label the flute and the garland.",
+      "hi": "आँखें बंद करके वह रूप सोचो जो मीरा बताती हैं। उसका चित्र बनाओ और बाँसुरी और माला पर नाम लिखो।"
      }
     }
    ]
@@ -225,10 +283,10 @@
    "topic": "10.2",
    "template": "reader",
    "title": {
-    "en": "Feelings in the second pad",
-    "hi": "दूसरे पद के भाव"
+    "en": "The feelings of Sawan",
+    "hi": "सावन के भाव"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "mode": "emotion-map",
@@ -260,58 +318,58 @@
      "target": "line:0",
      "expect": "line:0",
      "say": {
-      "en": "Tap the first line and see the feeling.",
-      "hi": "पहली पंक्ति छुओ और भाव देखो।"
+      "en": "Tap line 1 and read it. Dark clouds gather from all sides.",
+      "hi": "पंक्ति 1 छुओ और पढ़ो। चारों ओर से काले बादल घिर आए हैं।"
      }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "How does Meera feel when she hears 'Hari is coming'?",
-      "hi": "'हरि आ रहे हैं' सुनकर मीरा कैसा महसूस करती हैं?"
-     },
-     "options": [
-      {
-       "id": "joy",
-       "en": "Joyful",
-       "hi": "आनंदित"
-      },
-      {
-       "id": "fear",
-       "en": "Afraid",
-       "hi": "डरी हुई"
-      },
-      {
-       "id": "anger",
-       "en": "Angry",
-       "hi": "क्रोधित"
-      }
-     ],
-     "answer": "joy"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Answer the feelings question.",
-      "hi": "भावों वाले प्रश्न का उत्तर दो।"
+      "en": "How does line 1 feel? Pick a face. Look at the clue words.",
+      "hi": "पंक्ति 1 में कैसा भाव है? एक चेहरा चुनो। संकेत वाले शब्द देखो।"
      }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When Meera feels Hari is coming, what feeling will that line have?",
+      "hi": "जब मीरा को लगता है कि हरि आ रहे हैं, उस पंक्ति में कौन-सा भाव होगा?"
+     },
+     "options": [
+      {
+       "id": "love",
+       "en": "Love",
+       "hi": "प्रेम"
+      },
+      {
+       "id": "fear",
+       "en": "Fear",
+       "hi": "डर"
+      },
+      {
+       "id": "anger",
+       "en": "Anger",
+       "hi": "ग़ुस्सा"
+      }
+     ],
+     "answer": "love"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "map-done",
      "say": {
-      "en": "Finish the feelings map.",
-      "hi": "भावों का नक्शा पूरा करो।"
+      "en": "Pick the feeling for every line and watch the feeling curve grow.",
+      "hi": "हर पंक्ति का भाव चुनो और भावों की रेखा बनते देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In the second pad Meera paints the rainy month of Sawan: clouds, drizzle, cool wind and lightning. All these make her heart dance because she feels that her Krishna is coming. Nature's beauty and love join together in her song.",
-      "hi": "दूसरे पद में मीरा सावन की बरसात का चित्र खींचती हैं: बादल, फुहार, ठंडी हवा और बिजली। ये सब उनके मन को नचाते हैं क्योंकि उन्हें लगता है कि उनके कृष्ण आ रहे हैं। प्रकृति की सुंदरता और प्रेम उनके गीत में एक हो जाते हैं।"
+      "en": "In the second pad, Sawan's clouds, drizzle, cool wind and lightning fill Meera with joy, because she feels Hari is coming. Nature and her love rise together, and she sings songs of joy.",
+      "hi": "दूसरे पद में सावन के बादल, फुहार, ठंडी हवा और बिजली मीरा को उमंग से भर देते हैं, क्योंकि उन्हें लगता है कि हरि आ रहे हैं। प्रकृति और उनका प्रेम साथ-साथ उमड़ते हैं, और वे आनंद के गीत गाती हैं।"
      }
     },
     {
@@ -319,47 +377,341 @@
      "items": [
       {
        "q": {
-        "en": "Why does Meera's heart rise with joy in Sawan?",
-        "hi": "सावन में मीरा का मन उमंग से क्यों भर उठता है?"
+        "en": "Why is Meera happy in Sawan?",
+        "hi": "सावन में मीरा ख़ुश क्यों हैं?"
        },
        "options": [
         {
-         "en": "She feels that Hari is coming",
+         "en": "She feels Hari is coming",
          "hi": "उन्हें लगता है कि हरि आ रहे हैं"
         },
         {
-         "en": "She has won a prize",
-         "hi": "उन्होंने पुरस्कार जीता है"
+         "en": "School is closed",
+         "hi": "स्कूल बंद है"
         },
         {
-         "en": "She is going on a journey",
-         "hi": "वे यात्रा पर जा रही हैं"
+         "en": "She got a gift",
+         "hi": "उन्हें कोई तोहफ़ा मिला"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The rain and the clouds remind her of her beloved Hari.",
-        "hi": "बारिश और बादल उन्हें अपने प्रिय हरि की याद दिलाते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The pad is about her love for Krishna, not a prize.",
-         "hi": "पद उनके कृष्ण-प्रेम का है, पुरस्कार का नहीं।"
+         "en": "The pad is not about school.",
+         "hi": "पद स्कूल के बारे में नहीं है।"
         },
         {
-         "en": "The pad talks about waiting for Hari, not a journey.",
-         "hi": "पद में हरि की प्रतीक्षा की बात है, यात्रा की नहीं।"
+         "en": "No gift is spoken of.",
+         "hi": "किसी तोहफ़े की बात नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The sound of Hari coming fills her with joy.",
+        "hi": "हरि के आने की आहट उन्हें आनंद से भर देती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which words show Sawan's weather?",
+        "hi": "कौन-से शब्द सावन का मौसम दिखाते हैं?"
+       },
+       "options": [
+        {
+         "en": "Clouds, drops, cool wind, lightning",
+         "hi": "बादल, बूँदें, ठंडी हवा, बिजली"
+        },
+        {
+         "en": "Sun, dust, heat",
+         "hi": "धूप, धूल, गर्मी"
+        },
+        {
+         "en": "Snow and ice",
+         "hi": "बर्फ़ और पाला"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is summer, before the rains.",
+         "hi": "यह गर्मी है, बारिश से पहले की।"
+        },
+        {
+         "en": "That is winter in the hills.",
+         "hi": "यह पहाड़ों की सर्दी है।"
+        }
+       ],
+       "why": {
+        "en": "Sawan is the rainy month.",
+        "hi": "सावन बारिश का महीना है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "What does the first rain make you feel? Write one line in Hindi with a feeling word like ख़ुशी or शांति.",
-      "hi": "पहली बारिश तुम्हें कैसा महसूस कराती है? ख़ुशी या शांति जैसे भाव-शब्द के साथ हिंदी में एक पंक्ति लिखो।"
+      "en": "Tap any line again to hear its feeling. Which line would you sing the loudest, and why?",
+      "hi": "कोई भी पंक्ति फिर छुओ और उसका भाव सुनो। तुम कौन-सी पंक्ति सबसे ऊँचे स्वर में गाओगे, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch10-roop",
+   "topic": "10.4",
+   "template": "bhasha",
+   "title": {
+    "en": "Old words and today's words",
+    "hi": "पुराने शब्द, आज के शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "task": {
+     "en": "Join each word of the pad with the word we use today",
+     "hi": "पद के हर शब्द को आज के मानक शब्द से जोड़ो"
+    },
+    "pairs": [
+     {
+      "id": "mohini",
+      "a": {
+       "word": "मोहनि"
+      },
+      "b": {
+       "word": "मोहिनी",
+       "text": {
+        "en": "charming",
+        "hi": "मन मोहने वाली"
+       }
+      },
+      "why": {
+       "en": "Mohani is the old spoken form of mohini.",
+       "hi": "\"मोहनि\" \"मोहिनी\" का पुराना बोला जाने वाला रूप है।"
+      }
+     },
+     {
+      "id": "murti",
+      "a": {
+       "word": "मूरति"
+      },
+      "b": {
+       "word": "मूर्ति",
+       "text": {
+        "en": "form, figure",
+        "hi": "रूप, प्रतिमा"
+       }
+      },
+      "why": {
+       "en": "Moorati is the folk form of moorti.",
+       "hi": "\"मूरति\" \"मूर्ति\" का लोकभाषा रूप है।"
+      }
+     },
+     {
+      "id": "sanvli",
+      "a": {
+       "word": "साँवरि"
+      },
+      "b": {
+       "word": "साँवली",
+       "text": {
+        "en": "dark-complexioned",
+        "hi": "साँवले रंग की"
+       }
+      },
+      "why": {
+       "en": "In the folk form \"ra\" often stands where today we say \"la\".",
+       "hi": "लोकभाषा में कई बार \"ल\" की जगह \"र\" बोला जाता है।"
+      }
+     },
+     {
+      "id": "surat",
+      "a": {
+       "word": "सूरति"
+      },
+      "b": {
+       "word": "सूरत",
+       "text": {
+        "en": "face",
+        "hi": "चेहरा"
+       }
+      },
+      "why": {
+       "en": "Soorati is the old form of soorat.",
+       "hi": "\"सूरति\" \"सूरत\" का पुराना रूप है।"
+      }
+     },
+     {
+      "id": "nayan",
+      "a": {
+       "word": "नैना"
+      },
+      "b": {
+       "word": "नयन",
+       "text": {
+        "en": "eyes",
+        "hi": "आँखें"
+       }
+      },
+      "why": {
+       "en": "Naina is the folk form of nayan, eyes.",
+       "hi": "\"नैना\" \"नयन\" यानी आँखों का लोकभाषा रूप है।"
+      }
+     },
+     {
+      "id": "mala",
+      "a": {
+       "word": "माल"
+      },
+      "b": {
+       "word": "माला",
+       "text": {
+        "en": "garland",
+        "hi": "फूलों का हार"
+       }
+      },
+      "why": {
+       "en": "In the pad, \"maal\" means a garland, mala.",
+       "hi": "पद में \"माल\" का अर्थ माला है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "r:mohini",
+     "expect": "matched:mohini",
+     "say": {
+      "en": "\"मोहनि\" is lit. Which word do we say today? Tap it.",
+      "hi": "\"मोहनि\" चमक रहा है। आज हम कौन-सा शब्द बोलते हैं? उसे छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Why do Meera's words look a little different from ours?",
+      "hi": "मीरा के शब्द हमारे शब्दों से थोड़े अलग क्यों दिखते हैं?"
+     },
+     "options": [
+      {
+       "id": "folk",
+       "en": "She wrote in the people's spoken language of her time",
+       "hi": "उन्होंने अपने समय की लोगों की बोली में लिखा"
+      },
+      {
+       "id": "wrong",
+       "en": "She spelt them wrongly",
+       "hi": "उन्होंने ग़लत लिखा"
+      },
+      {
+       "id": "english",
+       "en": "They are English words",
+       "hi": "ये अंग्रेज़ी शब्द हैं"
+      }
+     ],
+     "answer": "folk"
+    },
+    {
+     "kind": "do",
+     "target": "r:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Join the rest.",
+      "hi": "बाक़ी जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Meera lived about 500 years ago and sang in the spoken language of the people (लोकभाषा). Many of her words are old forms of words we use today: naina for nayan, maal for mala. Knowing the standard form (मानक रूप) helps us understand the pad.",
+      "hi": "मीरा लगभग 500 साल पहले हुईं और उन्होंने लोगों की बोली (लोकभाषा) में गाया। उनके कई शब्द आज के शब्दों के पुराने रूप हैं: \"नयन\" के लिए \"नैना\", \"माला\" के लिए \"माल\"। मानक रूप जानने से पद समझना आसान होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the standard form of \"नैना\"?",
+        "hi": "\"नैना\" का मानक रूप क्या है?"
+       },
+       "options": [
+        {
+         "en": "नयन",
+         "hi": "नयन"
+        },
+        {
+         "en": "नाना",
+         "hi": "नाना"
+        },
+        {
+         "en": "नैन्सी",
+         "hi": "नैन्सी"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Nana means a grandfather.",
+         "hi": "\"नाना\" माँ के पिता को कहते हैं।"
+        },
+        {
+         "en": "That is a name in English.",
+         "hi": "यह अंग्रेज़ी का एक नाम है।"
+        }
+       ],
+       "why": {
+        "en": "Naina and nayan both mean eyes.",
+        "hi": "\"नैना\" और \"नयन\" दोनों का अर्थ आँखें है।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"साँवरि\" is the old form of which word?",
+        "hi": "\"साँवरि\" किस शब्द का पुराना रूप है?"
+       },
+       "options": [
+        {
+         "en": "साँवली",
+         "hi": "साँवली"
+        },
+        {
+         "en": "सवारी",
+         "hi": "सवारी"
+        },
+        {
+         "en": "सावन",
+         "hi": "सावन"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Savaari is a ride.",
+         "hi": "\"सवारी\" का अर्थ अलग है।"
+        },
+        {
+         "en": "Sawan is a month.",
+         "hi": "\"सावन\" एक महीना है।"
+        }
+       ],
+       "why": {
+        "en": "Saanvari means saanvli, dark-complexioned.",
+        "hi": "\"साँवरि\" का अर्थ है साँवली।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Read the first pad's phrases aloud once in Meera's words and once in today's words. Which sounds more like a song?",
+      "hi": "पहले पद के शब्द-समूह एक बार मीरा के शब्दों में और एक बार आज के शब्दों में पढ़ो। कौन-सा गीत जैसा ज़्यादा लगता है?"
      }
     }
    ]

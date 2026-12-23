@@ -33,6 +33,8 @@ export const TUTOR_KEYS: MessageKey[] = [
   'fam.tutor.teachMe', 'fam.tutor.pause', 'fam.tutor.replay',
   // W22-S3: resume where the reading stopped, how much is read, and the tutor's face line while it reads.
   'fam.tutor.resume', 'fam.tutor.readPercent', 'fam.tutor.readingNow',
+  // C649: "This is wrong" under an answer.
+  'fam.report.answer', 'fam.report.sent', 'fam.report.failed',
   ...SUBJECT_IDS.map((s) => `fam.subject.${s}` as MessageKey),
 ];
 

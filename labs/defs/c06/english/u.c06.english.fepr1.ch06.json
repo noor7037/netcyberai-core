@@ -436,11 +436,38 @@
     },
     {
      "kind": "do",
+     "target": "left:magical",
+     "expect": "matched:magical",
+     "say": {
+      "en": "Match magic + -al with the word it makes.",
+      "hi": "magic + -al को उस शब्द से मिलाओ जो वह बनाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:helpful",
+     "expect": "matched:helpful",
+     "say": {
+      "en": "Match help + -ful with the word it makes.",
+      "hi": "help + -ful को उस शब्द से मिलाओ जो वह बनाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:wonderful",
+     "expect": "matched:wonderful",
+     "say": {
+      "en": "Match wonder + -ful with the word it makes.",
+      "hi": "wonder + -ful को उस शब्द से मिलाओ जो वह बनाता है।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "left:courageous",
      "expect": "all-matched",
      "say": {
-      "en": "Match the other words.",
-      "hi": "बाकी शब्द मिलाओ।"
+      "en": "Last one: match courage + -ous with the word it makes.",
+      "hi": "आख़िरी: courage + -ous को उस शब्द से मिलाओ जो वह बनाता है।"
      }
     },
     {
@@ -757,11 +784,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "part:hello",
-     "expect": "placed:hello",
+     "target": "part:sender",
+     "expect": "placed:sender",
      "say": {
-      "en": "Tap the greeting piece and put it in the Greeting place.",
-      "hi": "अभिवादन वाला टुकड़ा दबाओ और उसे संबोधन की जगह रखो।"
+      "en": "Place the sender's address at the top.",
+      "hi": "सबसे ऊपर भेजने वाले का पता रखो।"
      }
     },
     {
@@ -791,11 +818,20 @@
     },
     {
      "kind": "do",
-     "target": "part:sender",
-     "expect": "placed:sender",
+     "target": "part:date",
+     "expect": "placed:date",
      "say": {
-      "en": "Place the sender's address at the top.",
-      "hi": "भेजने वाले का पता सबसे ऊपर रखो।"
+      "en": "Place the date under the address.",
+      "hi": "पते के नीचे तारीख़ रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:hello",
+     "expect": "placed:hello",
+     "say": {
+      "en": "Place the greeting: Dear Guneet,",
+      "hi": "अभिवादन रखो: Dear Guneet,"
      }
     },
     {
@@ -803,17 +839,44 @@
      "target": "part:b1",
      "expect": "placed:b1",
      "say": {
-      "en": "Now place the three body paragraphs in order.",
-      "hi": "अब तीनों अनुच्छेद क्रम में रखो।"
+      "en": "Now the first body line: the thanks.",
+      "hi": "अब पहली पंक्ति: धन्यवाद।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "part:b2",
+     "expect": "placed:b2",
+     "say": {
+      "en": "Place the line that says how Guneet helped.",
+      "hi": "वह पंक्ति रखो जिसमें गुनीत की मदद है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:b3",
+     "expect": "placed:b3",
+     "say": {
+      "en": "Place the invitation to come home on Sunday.",
+      "hi": "रविवार को घर आने का न्योता रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:close",
+     "expect": "placed:close",
+     "say": {
+      "en": "Place the closing line.",
+      "hi": "समाप्ति की पंक्ति रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:name",
      "expect": "complete",
      "say": {
-      "en": "Place the rest, then press Check.",
-      "hi": "बाकी रखो, फिर जाँचो दबाओ।"
+      "en": "Last piece: place Mario's name at the end.",
+      "hi": "आख़िरी टुकड़ा: अंत में मारियो का नाम रखो।"
      }
     },
     {

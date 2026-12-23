@@ -56,7 +56,7 @@ export default function ContactPage() {
         title="Let’s build the future of your school"
         lead={
           <>
-            Talk to the NetCyberAI team for a free one-to-one demo, a custom quote or help getting started. A real person
+            Talk to the SchoolingRoot team for a free one-to-one demo, a custom quote or help getting started. A real person
             replies to every message. Write to us, call or WhatsApp, or fill in the form and we will reach you on the number
             you share, at a time that suits your school.
           </>
@@ -70,13 +70,13 @@ export default function ContactPage() {
               <h2 id="channels-title" className="text-xl font-extrabold text-slate">
                 Direct channels
               </h2>
-              <p className="text-sm text-slate/70">Reach the NetCyberAI team directly by call, WhatsApp or email.</p>
+              <p className="text-sm text-slate/70">Reach the SchoolingRoot team directly by call, WhatsApp or email.</p>
             </div>
             <Channel icon="mail" tone="product" title="Email us" value={contactEmail} note="For demos, quotes and support" href={`mailto:${contactEmail}`} />
-            <Channel icon="phone" tone="success" title="Call or WhatsApp" value={phone} note="Chat directly with our team" href={whatsappLink('Hi, I would like to talk to the NetCyberAI team.')} />
+            <Channel icon="phone" tone="success" title="Call or WhatsApp" value={phone} note="Chat directly with our team" href={whatsappLink('Hi, I would like to talk to the SchoolingRoot team.')} />
             <Channel icon="school" tone="trust" title="Office" value={companyAddress} note="Working with schools across India" />
             <div className="rounded-2xl border border-slate/10 p-4">
-              <p className="font-extrabold text-slate">Already a NetCyberAI school?</p>
+              <p className="font-extrabold text-slate">Already a SchoolingRoot school?</p>
               <p className="mt-1 text-sm text-slate/70">
                 Visit{' '}
                 <Link href="/support" className="font-semibold text-royal underline">

@@ -8,7 +8,17 @@ type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ 
 
 // One page, one big button (founder, C230): install the app from the phone's browser. `lang` is the server's choice
 // when it knows one (the Family cookie); otherwise the phone's own language decides after load.
-export function InstallPage({ app, startUrl, lang }: { app: 'family' | 'teacher' | 'school'; startUrl: string; lang?: InstallLang }) {
+export function InstallPage({
+  app,
+  startUrl,
+  lang,
+  definition,
+}: {
+  app: 'family' | 'teacher' | 'school';
+  startUrl: string;
+  lang?: InstallLang;
+  definition?: string;
+}) {
   const [chosen, setChosen] = useState<InstallLang>(lang ?? 'en');
   const [prompt, setPrompt] = useState<PromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -71,7 +81,7 @@ export function InstallPage({ app, startUrl, lang }: { app: 'family' | 'teacher'
       </div>
       <section className="flex flex-col gap-3 rounded-3xl bg-white p-6 text-slate shadow-sm ring-1 ring-slate/10">
         <h1 className="text-3xl font-extrabold">{a.name}</h1>
-        <p className="text-base">{a.what}</p>
+        <p className="text-base">{chosen === 'en' && definition ? definition : a.what}</p>
         <div className="mt-2 flex flex-col gap-3">
           {view === 'installed' && (
             <>

@@ -1,8 +1,8 @@
-import type { IconName } from '@/components/visual/Icons';
 import { shellForRole } from '@/lib/auth/guards';
-import { moduleById, type ColorToken, type ModuleStatus, type Phase, type SchoolRole } from '@/lib/contracts/modules';
+import { moduleById, type ModuleStatus, type Phase, type SchoolRole } from '@/lib/contracts/modules';
 import { bottomNavItems, type NavBadge, type Navigation, type NavItem } from '@/lib/contracts/navigation';
 import { t, tOr, type Lang } from '@/lib/i18n';
+import { CONTROL_SECTIONS, controlSectionOf, sectionLabel } from '@/lib/nav/control-sections';
 
 // What the shell draws (C121): groups of links. The school app's groups
 // come from buildNavigation (registry × role × entitlements, 17 §2); the
@@ -53,41 +53,25 @@ export function schoolShellMenu(nav: Navigation, role: SchoolRole, lang: Lang = 
   return { home, frequent, groups: groups.filter((g) => g.id !== 'home'), ...(bottom ? { bottom } : {}) };
 }
 
-// The Control plane's menu (docs/19 §3.2): one icon and one colour per item,
-// so the founder's sidebar is as easy to scan as a school's. `rewrite`
-// lets a development preview point an item at itself.
-const CONTROL_LOOK: Record<string, [IconName, ColorToken]> = {
-  '/control': ['dashboard', 'royal'],
-  '/control/schools': ['school', 'sapphire'],
-  '/control/users': ['users', 'azure'],
-  '/control/onboarding': ['admissions', 'turquoise'],
-  '/control/leads': ['admissions', 'turquoise'],
-  '/control/messaging-cost': ['chat', 'cyan'],
-  '/control/templates': ['chat', 'azure'],
-  '/control/whatsapp': ['chat', 'emerald'],
-  '/control/monitoring': ['pulse', 'emerald'],
-  '/control/analytics': ['chart', 'grape'],
-  '/control/billing-plans': ['fees', 'tangerine'],
-  '/control/boards': ['exams', 'royal'],
-  '/control/content': ['academics', 'azure'],
-  '/control/compliance': ['shield', 'emerald'],
-  '/control/integrations': ['link', 'violet'],
-  '/control/apps': ['operations', 'royal'],
-  '/control/family': ['users', 'turquoise'],
-  '/control/ai': ['sparkle', 'grape'],
-  '/control/support': ['ticket', 'gold'],
-  '/control/audit-logs': ['reports', 'amber'],
-  '/control/system-settings': ['operations', 'slate'],
-};
+// The message key of a Control link's label. Support's link is the ticket queue; its label keeps the key it has had.
+export const controlNavKey = (href: string): string =>
+  `control.nav.${href === '/control' ? 'dashboard' : href === '/control/tickets' ? 'support' : href.replace('/control/', '')}`;
 
+// The Control plane's menu (C575, docs/43): five groups from CONTROL_SECTIONS, the same table every Control page
+// banner reads. Colour marks the group (docs/19 §3.2): every link's tile is its group's tone, and every link has its
+// own icon. A link the table does not place falls into the last group, so nothing in `nav` is ever dropped.
+// `rewrite` lets a development preview point an item at itself.
 export function controlShellGroups(nav: readonly { href: string; label: string }[], rewrite: (href: string) => string = (h) => h, lang: Lang = 'en'): ShellGroup[] {
-  const key = (href: string) => `control.nav.${href === '/control' ? 'dashboard' : href.replace('/control/', '')}`;
-  return [
-    {
-      id: 'control',
-      label: tOr(lang, 'group.control', 'Control'),
-      tone: ['sapphire', 'royal'],
-      items: nav.map((n) => ({ href: rewrite(n.href), label: tOr(lang, key(n.href), n.label), ...(CONTROL_LOOK[n.href] ? { icon: CONTROL_LOOK[n.href][0], tone: CONTROL_LOOK[n.href][1] } : {}) })),
-    },
-  ];
+  const key = controlNavKey;
+  const back = new Map(nav.map((n) => [rewrite(n.href), n.href]));
+  const rank = (s: (typeof CONTROL_SECTIONS)[number], href: string) => {
+    const i = s.areas.findIndex((a) => a.href === back.get(href));
+    return i < 0 ? s.areas.length : i;
+  };
+  const byId = new Map(CONTROL_SECTIONS.map((s) => [s.id, [] as ShellItem[]]));
+  for (const n of nav) {
+    const { section, icon } = controlSectionOf(n.href);
+    byId.get(section.id)!.push({ href: rewrite(n.href), label: tOr(lang, key(n.href), n.label), icon });
+  }
+  return CONTROL_SECTIONS.filter((s) => byId.get(s.id)!.length > 0).map((s) => ({ id: `control-${s.id}`, label: sectionLabel(s, lang), tone: s.tone, items: byId.get(s.id)!.sort((a, b) => rank(s, a.href) - rank(s, b.href)) }));
 }

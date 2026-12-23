@@ -6,6 +6,7 @@ import { shellVersion } from '@/lib/family/flags';
 import type { Words } from '@/lib/family/fill';
 import { CallScreen } from './CallScreen';
 import { useCall } from './useCall';
+import type { CallWhere as CallPlace } from '@/lib/family/call-context';
 
 // The call (W16-A4; a real call since C511): the child taps Call and talks; the microphone is open for the whole call
 // and the tutor answers each turn aloud, with captions and the board. The logic is useCall.ts, the screen CallScreen.tsx.
@@ -22,14 +23,16 @@ export type CallViewProps = {
   tutorName: string;
   // The Tutor Hall's key of the tutor on the line (W16-B5), kept with the chat so the persona stays; null: the default tutor.
   tutorKey?: string | null;
+  // The chapter or topic open when the call started (checked on the server before this page was drawn); null: none.
+  where?: CallPlace | null;
   // What the server says is left of today's speaking time, as for the composer's microphone.
   secondsLeft: number;
   // Where End goes: the subject's Study page.
   endHref: string;
 };
 
-export function CallView({ w, lang, subject, tutorName, tutorKey = null, secondsLeft, endHref }: CallViewProps) {
-  const call = useCall({ w, subject, lang, secondsLeft, tutorKey });
+export function CallView({ w, lang, subject, tutorName, tutorKey = null, where = null, secondsLeft, endHref }: CallViewProps) {
+  const call = useCall({ w, subject, lang, secondsLeft, tutorKey, where });
   // Speaker: in a browser it sets the voice loud or quiet (a web page cannot choose the phone's earpiece or speaker). In
   // the Android app it is hidden: the app has no plugin to switch the earpiece and the speaker yet. The app is known by its
   // user agent (flags.ts shellVersion); until that is read, the button is not drawn.

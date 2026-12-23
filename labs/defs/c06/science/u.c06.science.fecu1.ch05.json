@@ -101,11 +101,29 @@
     },
     {
      "kind": "do",
+     "target": "object:desk",
+     "expect": "placed",
+     "say": {
+      "en": "Tap the desk to choose it.",
+      "hi": "डेस्क छुओ, उसे चुनो।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "instrument",
+     "then": [
+      "instrument",
+      "instrument",
+      "instrument",
+      "instrument",
+      "instrument",
+      "instrument",
+      "instrument"
+     ],
      "expect": "aligned",
      "say": {
-      "en": "Press \"Lay the next hand\" again and again until your hands cover the whole desk.",
-      "hi": "\"अगला हाथ रखो\" बार-बार दबाओ जब तक हाथ पूरी डेस्क को न ढक लें।"
+      "en": "Press \"Lay the next hand\" eight times, thumb tip where the last little finger ended, until the hands cover the whole desk.",
+      "hi": "\"अगला हाथ रखो\" आठ बार दबाओ, अँगूठे की नोक वहाँ जहाँ पिछली छोटी उँगली ख़त्म हुई, जब तक हाथ पूरी डेस्क को ढक लें।"
      }
     },
     {
@@ -124,7 +142,8 @@
      "say": {
       "en": "Type how many hand-spans long the desk is, then press Check.",
       "hi": "लिखो कि डेस्क कितने बित्ते लंबी है, फिर \"जाँचो\" दबाओ।"
-     }
+     },
+     "wait": 1600
     },
     {
      "kind": "explain",
@@ -301,20 +320,52 @@
     },
     {
      "kind": "do",
-     "target": "left:m",
-     "expect": "matched:m",
+     "target": "left:si",
+     "then": "right:si",
+     "expect": "matched:si",
      "say": {
-      "en": "Tap \"1 metre\", then its partner.",
-      "hi": "\"1 मीटर\" को छुओ, फिर उसका जोड़ीदार।"
+      "en": "Tap \"SI unit of length\", then its partner \"metre (m)\".",
+      "hi": "\"लंबाई का SI मात्रक\" छुओ, फिर उसका जोड़ीदार \"मीटर (m)\"."
      }
     },
     {
      "kind": "do",
-     "target": "left:si",
-     "expect": "matched:si",
+     "target": "left:cm",
+     "then": "right:cm",
+     "expect": "matched:cm",
      "say": {
-      "en": "Now match \"SI unit of length\".",
-      "hi": "अब \"लंबाई का SI मात्रक\" को मिलाओ।"
+      "en": "Tap \"1 centimetre\", then its partner \"10 millimetres\".",
+      "hi": "\"1 सेंटीमीटर\" छुओ, फिर उसका जोड़ीदार \"10 मिलीमीटर\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:m",
+     "then": "right:m",
+     "expect": "matched:m",
+     "say": {
+      "en": "Tap \"1 metre\", then its partner \"100 centimetres\".",
+      "hi": "\"1 मीटर\" छुओ, फिर उसका जोड़ीदार \"100 सेंटीमीटर\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:km",
+     "then": "right:km",
+     "expect": "matched:km",
+     "say": {
+      "en": "Tap \"1 kilometre\", then its partner \"1000 metres\".",
+      "hi": "\"1 किलोमीटर\" छुओ, फिर उसका जोड़ीदार \"1000 मीटर\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:cubit",
+     "then": "right:cubit",
+     "expect": "matched:cubit",
+     "say": {
+      "en": "Tap \"Cubit (old unit)\", then its partner \"Elbow to the tip of the middle finger\".",
+      "hi": "\"हाथ (पुराना मात्रक)\" छुओ, फिर उसका जोड़ीदार \"कोहनी से बीच वाली उँगली की नोक तक\"."
      }
     },
     {
@@ -322,8 +373,8 @@
      "target": "check",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी को मिलाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "All five pairs are matched. Press Check.",
+      "hi": "पाँचों जोड़े मिल गए। \"जाँचो\" दबाओ।"
      }
     },
     {
@@ -459,6 +510,24 @@
       }
      ],
      "answer": "sub"
+    },
+    {
+     "kind": "do",
+     "target": "object:leaf",
+     "expect": "placed",
+     "say": {
+      "en": "Tap the leaf to choose what you will measure.",
+      "hi": "नापने के लिए पत्ती को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:*",
+     "expect": "aligned",
+     "say": {
+      "en": "Slide the leaf so its left end sits on the 0 mark, and put your eye straight above the end you read.",
+      "hi": "पत्ती को खिसकाओ कि उसका बायाँ सिरा 0 के निशान पर आ जाए, और जिस सिरे को पढ़ना है उसके ठीक ऊपर आँख रखो।"
+     }
     },
     {
      "kind": "do",
@@ -618,17 +687,8 @@
      "target": "play",
      "expect": "moving",
      "say": {
-      "en": "Press Play and watch the distance from the start.",
-      "hi": "\"चलाओ\" दबाओ और शुरुआत से दूरी देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "stopped",
-     "say": {
-      "en": "Let it run, or press again, until it stops.",
-      "hi": "इसे चलने दो, या फिर दबाओ, जब तक यह रुक न जाए।"
+      "en": "Press Play and watch the distance from the start grow, second by second.",
+      "hi": "\"चलाओ\" दबाओ और शुरुआत से दूरी को हर पल बढ़ते देखो।"
      }
     },
     {
@@ -682,8 +742,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Move the starting-speed slider (u) and play again. How far does the cycle go before it stops each time? Look at the distance-time graph too.",
-      "hi": "आरंभिक चाल (u) का स्लाइडर बदलो और फिर चलाओ। हर बार रुकने से पहले साइकिल कितनी दूर जाती है? दूरी-समय ग्राफ़ भी देखो।"
+      "en": "Run it again and press the button while it is moving: the cycle stops and the distance stays where it stopped. Then press again and it starts from the beginning. A change of position with time is motion.",
+      "hi": "इसे फिर चलाओ और चलते समय बटन दबाओ: साइकिल रुक जाती है और दूरी वहीं रह जाती है। फिर दबाओ तो वह शुरुआत से चलती है। समय के साथ स्थिति बदलना ही गति है।"
      }
     }
    ]
@@ -818,18 +878,6 @@
        "en": "It swings to and fro, again and again, in equal times.",
        "hi": "यह बराबर समय में बार-बार आगे-पीछे झूलता है।"
       }
-     },
-     {
-      "id": "needle",
-      "text": {
-       "en": "A sewing machine needle",
-       "hi": "सिलाई मशीन की सुई"
-      },
-      "bin": "period",
-      "why": {
-       "en": "It moves up and down and repeats.",
-       "hi": "यह ऊपर-नीचे चलती है और दोहराती है।"
-      }
      }
     ]
    },
@@ -861,29 +909,82 @@
     },
     {
      "kind": "do",
+     "target": "card:train",
+     "then": "bin:line",
+     "expect": "correct:train",
+     "say": {
+      "en": "Tap the card \"A train on a straight track\", then the group \"Straight line (linear)\".",
+      "hi": "कार्ड \"सीधी पटरी पर रेलगाड़ी\" छुओ, फिर समूह \"सीधी रेखा में (रैखिक)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:fall",
+     "then": "bin:line",
+     "expect": "correct:fall",
+     "say": {
+      "en": "Tap the card \"A mango falling from a tree\", then the group \"Straight line (linear)\".",
+      "hi": "कार्ड \"पेड़ से गिरता आम\" छुओ, फिर समूह \"सीधी रेखा में (रैखिक)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:march",
+     "then": "bin:line",
+     "expect": "correct:march",
+     "say": {
+      "en": "Tap the card \"Children in a march-past\", then the group \"Straight line (linear)\".",
+      "hi": "कार्ड \"मार्च-पास्ट में बच्चे\" छुओ, फिर समूह \"सीधी रेखा में (रैखिक)\"."
+     }
+    },
+    {
+     "kind": "do",
      "target": "card:fan",
+     "then": "bin:circle",
      "expect": "correct:fan",
      "say": {
-      "en": "Tap the ceiling fan card, then its group.",
-      "hi": "छत के पंखे का कार्ड छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"Blades of a ceiling fan\", then the group \"Circular\".",
+      "hi": "कार्ड \"छत के पंखे की पंखुड़ियाँ\" छुओ, फिर समूह \"वृत्तीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:wheel",
+     "then": "bin:circle",
+     "expect": "correct:wheel",
+     "say": {
+      "en": "Tap the card \"A point on a giant wheel\", then the group \"Circular\".",
+      "hi": "कार्ड \"झूले (जायंट व्हील) पर एक बिंदु\" छुओ, फिर समूह \"वृत्तीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:clock",
+     "then": "bin:circle",
+     "expect": "correct:clock",
+     "say": {
+      "en": "Tap the card \"Tip of a clock's hand\", then the group \"Circular\".",
+      "hi": "कार्ड \"घड़ी की सुई की नोक\" छुओ, फिर समूह \"वृत्तीय\"."
      }
     },
     {
      "kind": "do",
      "target": "card:swing",
+     "then": "bin:period",
      "expect": "correct:swing",
      "say": {
-      "en": "Now sort the swing.",
-      "hi": "अब झूले को छाँटो।"
+      "en": "Tap the card \"A swing (jhoola) going to and fro\", then the group \"Repeats to and fro (periodic)\".",
+      "hi": "कार्ड \"आगे-पीछे झूलता झूला\" छुओ, फिर समूह \"आगे-पीछे दोहराती (आवर्ती)\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:pendulum",
+     "then": "bin:period",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Pendulum of a wall clock\", then the group \"Repeats to and fro (periodic)\".",
+      "hi": "कार्ड \"दीवार घड़ी का लोलक\" छुओ, फिर समूह \"आगे-पीछे दोहराती (आवर्ती)\"."
      }
     },
     {

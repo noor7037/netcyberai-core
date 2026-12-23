@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
+import { SectionTabs } from '@/components/academics/SectionTabs';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { TimetableView } from '@/components/timetable/TimetableView';
 import { getServerSession } from '@/lib/auth/server-session';
@@ -10,7 +11,7 @@ import { GENERATOR_FEATURE } from '@/lib/timetable/generator-store';
 
 // The timetable (docs/20 5c, C145): the office fills each class's week; a
 // teacher sees their own. One short line in the banner, the rest behind its ⓘ (design system v5, C243).
-export default async function TimetablePage() {
+export default async function TimetablePage({ searchParams = {} }: { searchParams?: { tab?: string } }) {
   const off = await moduleOffReason('timetable');
   if (off) return <ModuleOffPage moduleId="timetable" reason={off} />;
   const session = await getServerSession();
@@ -22,9 +23,12 @@ export default async function TimetablePage() {
   // The office is shown the way to the timetable generator when the school's plan has it (C229), and to who teaches
   // what (C243: the office and the coordinator keep it; the coordinator has no Staff page).
   const generator = office && !(await featureOff(GENERATOR_FEATURE));
+  // The week first; who teaches how much, the change history and the CSV import are tabs (C578, ?tab=).
+  const tab = searchParams.tab === 'workload' || searchParams.tab === 'history' || (searchParams.tab === 'import' && office) ? searchParams.tab : 'week';
   return (
     <ModulePage
       moduleId="timetable"
+      filters={<SectionTabs page="timetable" current={tab} office={office} />}
       help="timetable"
       tour="timetable"
       title={t(lang, 'tt.title')}
@@ -38,7 +42,7 @@ export default async function TimetablePage() {
         ) : undefined
       }
     >
-      <TimetableView office={office} teacher={session?.role === 'teacher'} covers={covers} generator={generator} />
+      <TimetableView office={office} teacher={session?.role === 'teacher'} covers={covers} generator={generator} tab={tab as 'week' | 'workload' | 'history' | 'import'} />
     </ModulePage>
   );
 }

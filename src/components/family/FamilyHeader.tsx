@@ -10,9 +10,10 @@ import { NotifyBell } from './NotifyBell';
 // reduced motion), the child's initial in a coloured ring, and room for the first card to rise over its edge.
 // W19-C: the greeting row of the founder's reference: the avatar, "Hi <name>!" and the class on the left, round 44 px
 // buttons on the right (Progress, Explore, the bell). `news`: how many new things the school has for this child.
+// `choose` (C643): two or more children and none chosen on this phone: "Who is learning?" and the names, none marked.
 const round = 'fam-press flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-md ring-1 ring-ink/10';
 
-export function FamilyHeader({ w, child, children, news = 0 }: { w: Words; child: FamilyChild | null; children: FamilyChild[]; news?: number }) {
+export function FamilyHeader({ w, child, children, news = 0, choose = false }: { w: Words; child: FamilyChild | null; children: FamilyChild[]; news?: number; choose?: boolean }) {
   return (
     <header className="fam-band rounded-b-[2rem] bg-paper px-4 pb-12 pt-5 text-ink">
       <span aria-hidden="true" className="fam-band-dots" />
@@ -47,7 +48,8 @@ export function FamilyHeader({ w, child, children, news = 0 }: { w: Words; child
             </div>
           </div>
         )}
-        <ChildSwitcher w={w} children={children.map((c) => ({ childId: c.childId, firstName: c.firstName }))} activeId={child?.childId ?? null} />
+        {choose && <h1 className="fam-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink">{w['fam.home.whoIsLearning']}</h1>}
+        <ChildSwitcher w={w} children={children.map((c) => ({ childId: c.childId, firstName: c.firstName }))} activeId={choose ? null : (child?.childId ?? null)} big={choose} />
       </div>
     </header>
   );

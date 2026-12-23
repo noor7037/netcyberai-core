@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch14",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Maps and Locations",
+ "title": {"en": "Maps and Locations", "hi": "नक्शे और जगहें"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm114.pdf",
  "topics": [
   {
    "n": "14.1",
-   "title": "Finding directions: facing the rising Sun",
+   "title": {"en": "Finding directions: facing the rising Sun", "hi": "दिशा पहचानना: उगते सूरज की ओर मुँह करके"},
    "labs": [
     "c05-mathematics-eemm1-ch14-face-the-sun",
     "c05-mathematics-eemm1-ch14-direction-pairs"
@@ -16,7 +16,7 @@
   },
   {
    "n": "14.2",
-   "title": "Reading a map: the bird-watching camp",
+   "title": {"en": "Reading a map: the bird-watching camp", "hi": "नक्शा पढ़ना: पक्षी देखने का शिविर"},
    "labs": [
     "c05-mathematics-eemm1-ch14-camp-clues"
    ],
@@ -24,7 +24,7 @@
   },
   {
    "n": "14.3",
-   "title": "Map of a room: directions around you",
+   "title": {"en": "Map of a room: directions around you", "hi": "कमरे का नक्शा: अपने आस-पास की दिशाएँ"},
    "labs": [
     "c05-mathematics-eemm1-ch14-room-directions"
    ],
@@ -32,7 +32,7 @@
   },
   {
    "n": "14.4",
-   "title": "A street map and the bus route to the zoo",
+   "title": {"en": "A street map and the bus route to the zoo", "hi": "गली का नक्शा और चिड़ियाघर जाने वाला बस मार्ग"},
    "labs": [],
    "why_no_lab": "A printed street map with roads and stops is best read on the page, tracing the route with a finger; the labs build the direction words it needs."
   }
@@ -41,7 +41,7 @@
   {
    "id": "c05-mathematics-eemm1-ch14-face-the-sun",
    "topic": "14.1",
-   "template": "scenario",
+   "template": "fork",
    "title": {
     "en": "Facing the rising Sun",
     "hi": "उगते सूरज की ओर मुँह"
@@ -345,7 +345,7 @@
   {
    "id": "c05-mathematics-eemm1-ch14-direction-pairs",
    "topic": "14.1",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Directions and their partners",
     "hi": "दिशाएँ और उनके साथी"
@@ -353,7 +353,6 @@
    "minutes": 4,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "sr",
@@ -463,11 +462,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:fe",
+     "expect": "matched:fe",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -530,7 +529,7 @@
   {
    "id": "c05-mathematics-eemm1-ch14-camp-clues",
    "topic": "14.2",
-   "template": "scenario",
+   "template": "fork",
    "title": {
     "en": "The bird-watching camp",
     "hi": "पक्षी-दर्शन शिविर"
@@ -547,8 +546,8 @@
      {
       "id": "north",
       "text": {
-       "en": "A round lake is in the middle of the camp. Four tents stand around it: tent A is north of the lake, tent B is east of the lake, tent C is south of it and tent D is west of it. Which tent is west of the lake?",
-       "hi": "शिविर के बीच में एक गोल झील है। उसके चारों ओर चार तंबू हैं: तंबू A झील के उत्तर में, तंबू B पूर्व में, तंबू C दक्षिण में और तंबू D पश्चिम में है। झील के पश्चिम में कौन-सा तंबू है?"
+       "en": "A round lake is in the middle of the camp. Four tents stand around it: tent A is north of the lake, tent B is east of it, tent C is south of it and tent D is west of it. Which tent is directly opposite tent B?",
+       "hi": "शिविर के बीच में एक गोल झील है। उसके चारों ओर चार तंबू हैं: तंबू A झील के उत्तर में, तंबू B पूर्व में, तंबू C दक्षिण में और तंबू D पश्चिम में है। तंबू B के ठीक सामने कौन-सा तंबू है?"
       },
       "choices": [
        {
@@ -560,8 +559,8 @@
         "next": "walk",
         "good": true,
         "feedback": {
-         "en": "Yes! D is west of the lake.",
-         "hi": "हाँ! D झील के पश्चिम में है।"
+         "en": "Yes! D is west, straight across the lake from B.",
+         "hi": "हाँ! D पश्चिम में है, झील के पार B के ठीक सामने।"
         }
        },
        {
@@ -573,8 +572,8 @@
         "next": "walk",
         "good": false,
         "feedback": {
-         "en": "B is east of the lake, the opposite side.",
-         "hi": "B झील के पूर्व में है, ठीक उलटी तरफ़।"
+         "en": "B is the tent named in the question, not the one opposite it.",
+         "hi": "B वही तंबू है जिसके बारे में पूछा गया, उसके सामने वाला नहीं।"
         }
        },
        {
@@ -586,8 +585,8 @@
         "next": "walk",
         "good": false,
         "feedback": {
-         "en": "A is north of the lake, not west.",
-         "hi": "A झील के उत्तर में है, पश्चिम में नहीं।"
+         "en": "A is north of the lake, not opposite B.",
+         "hi": "A झील के उत्तर में है, B के सामने नहीं।"
         }
        }
       ]
@@ -696,8 +695,8 @@
      "target": "choice:north:d",
      "expect": "chose:d",
      "say": {
-      "en": "Read the clues about the tents and choose the tent west of the lake.",
-      "hi": "तंबुओं के बारे में संकेत पढ़ो और झील के पश्चिम वाला तंबू चुनो।"
+      "en": "Read the clues about the tents and choose the tent directly opposite tent B.",
+      "hi": "तंबुओं के सुराग पढ़ो और तंबू B के ठीक सामने वाला तंबू चुनो।"
      }
     },
     {

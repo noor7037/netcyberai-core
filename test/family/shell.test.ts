@@ -16,7 +16,8 @@ describe('the Android shell', () => {
     expect(config.appId).toBe('com.netcyberai.family');
     expect(config.server.url).toBe('https://www.netcyberai.com/family');
     expect(config.server.cleartext).toBe(false);
-    expect(config.server.allowNavigation).toEqual(['www.netcyberai.com', 'netcyberai.com']);
+    // Both hosts (C600): the shell still opens the app host, and follows a link to the public host inside the app.
+    expect(config.server.allowNavigation).toEqual(['www.netcyberai.com', 'netcyberai.com', 'www.schoolingroot.com', 'schoolingroot.com']);
     expect(config.android.allowMixedContent).toBe(false);
     expect(config.android.webContentsDebuggingEnabled).toBe(false);
   });

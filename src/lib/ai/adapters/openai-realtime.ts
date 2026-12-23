@@ -29,7 +29,7 @@ export const openaiRealtimeAdapter: RealtimeAdapter = {
       res = await fetch(SESSIONS_URL, {
         method: 'POST',
         headers: { authorization: `Bearer ${request.apiKey}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ model: request.model, voice: VOICE, instructions: realtimeInstructions(request.language) }),
+        body: JSON.stringify({ model: request.model, voice: VOICE, instructions: realtimeInstructions(request.language, request.context) }),
         redirect: 'error',
         signal: AbortSignal.timeout(MINT_TIMEOUT_MS),
       });

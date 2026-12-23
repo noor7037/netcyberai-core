@@ -46,7 +46,7 @@
   {
    "id": "c07-mathematics-gegp1-ch06-taller",
    "topic": "6.1",
-   "template": "sort",
+   "template": "expr-scale",
    "title": {
     "en": "How many taller children are in front?",
     "hi": "आगे कितने लंबे बच्चे हैं?"
@@ -54,26 +54,28 @@
    "minutes": 6,
    "level": "stretch",
    "config": {
+    "mode": "deck",
+    "kind": "sort",
     "bins": [
      {
       "id": "zero",
       "label": {
-       "en": "Says 0",
-       "hi": "0 बोलेगा"
+       "en": "Calls 0",
+       "hi": "बोली संख्या 0"
       }
      },
      {
       "id": "one",
       "label": {
-       "en": "Says 1",
-       "hi": "1 बोलेगा"
+       "en": "Calls 1",
+       "hi": "बोली संख्या 1"
       }
      },
      {
       "id": "two",
       "label": {
-       "en": "Says 2 or more",
-       "hi": "2 या ज़्यादा बोलेगा"
+       "en": "Calls 2 or more",
+       "hi": "बोली संख्या 2 या ज़्यादा"
       }
      }
     ],
@@ -81,73 +83,73 @@
      {
       "id": "a",
       "text": {
-       "en": "1st in line: Anu, 140 cm",
-       "hi": "पंक्ति में पहली: अनु, 140 सेमी"
+       "en": "Place 1 in line: Riya, 140 cm",
+       "hi": "पंक्ति में स्थान 1: रिया, 140 सेमी"
       },
       "bin": "zero",
       "why": {
-       "en": "Nobody is in front of Anu.",
-       "hi": "अनु के आगे कोई नहीं है।"
-      }
-     },
-     {
-      "id": "b",
-      "text": {
-       "en": "2nd: Bilal, 150 cm",
-       "hi": "दूसरा: बिलाल, 150 सेमी"
-      },
-      "bin": "zero",
-      "why": {
-       "en": "Only Anu is in front, and she is shorter.",
-       "hi": "आगे केवल अनु है, और वह छोटी है।"
+       "en": "Nobody is in front of Riya.",
+       "hi": "रिया के आगे कोई नहीं है।"
       }
      },
      {
       "id": "c",
       "text": {
-       "en": "3rd: Chitra, 135 cm",
-       "hi": "तीसरी: चित्रा, 135 सेमी"
+       "en": "Place 3 in line: Mira, 135 cm",
+       "hi": "पंक्ति में स्थान 3: मीरा, 135 सेमी"
       },
       "bin": "two",
       "why": {
-       "en": "Anu (140) and Bilal (150) are both taller.",
-       "hi": "अनु (140) और बिलाल (150) दोनों लंबे हैं।"
+       "en": "Riya (140) and Aman (150) are both taller.",
+       "hi": "रिया (140) और अमन (150) दोनों लंबे हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Place 2 in line: Aman, 150 cm",
+       "hi": "पंक्ति में स्थान 2: अमन, 150 सेमी"
+      },
+      "bin": "zero",
+      "why": {
+       "en": "Only Riya is in front, and Riya is shorter.",
+       "hi": "आगे सिर्फ़ रिया है, और रिया की लंबाई कम है।"
       }
      },
      {
       "id": "d",
       "text": {
-       "en": "4th: Dev, 145 cm",
-       "hi": "चौथा: देव, 145 सेमी"
+       "en": "Place 4 in line: Dev, 145 cm",
+       "hi": "पंक्ति में स्थान 4: देव, 145 सेमी"
       },
       "bin": "one",
       "why": {
-       "en": "Only Bilal (150) is taller than Dev.",
-       "hi": "केवल बिलाल (150) देव से लंबा है।"
+       "en": "Only Aman (150) is taller than Dev.",
+       "hi": "सिर्फ़ अमन (150) की लंबाई देव से ज़्यादा है।"
       }
      },
      {
       "id": "e",
       "text": {
-       "en": "5th: Esha, 155 cm",
-       "hi": "पाँचवीं: ईशा, 155 सेमी"
+       "en": "Place 5 in line: Zoya, 155 cm",
+       "hi": "पंक्ति में स्थान 5: ज़ोया, 155 सेमी"
       },
       "bin": "zero",
       "why": {
-       "en": "Esha is taller than everyone in front.",
-       "hi": "ईशा आगे के सब बच्चों से लंबी है।"
+       "en": "Zoya is taller than everyone in front.",
+       "hi": "ज़ोया की लंबाई आगे के सब बच्चों से ज़्यादा है।"
       }
      },
      {
       "id": "f",
       "text": {
-       "en": "6th: Farhan, 138 cm",
-       "hi": "छठा: फ़रहान, 138 सेमी"
+       "en": "Place 6 in line: Kabir, 138 cm",
+       "hi": "पंक्ति में स्थान 6: कबीर, 138 सेमी"
       },
       "bin": "two",
       "why": {
-       "en": "Anu, Bilal, Dev and Esha are taller: 4.",
-       "hi": "अनु, बिलाल, देव और ईशा लंबे हैं: 4।"
+       "en": "Riya, Aman, Dev and Zoya are taller: 4.",
+       "hi": "रिया, अमन, देव और ज़ोया लंबे हैं: 4।"
       }
      }
     ]
@@ -155,33 +157,24 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:a",
+     "target": "put:*",
      "expect": "correct:a",
      "say": {
-      "en": "Each child calls out how many taller children are in front. Sort Anu, who is first.",
-      "hi": "हर बच्चा बताता है कि उसके आगे कितने लंबे बच्चे हैं। पहली अनु को छाँटो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:c",
-     "expect": "correct:c",
-     "say": {
-      "en": "Now Chitra, third in line. Check everyone in front of her.",
-      "hi": "अब तीसरी चित्रा। उसके आगे सबको देखो।"
+      "en": "Each child calls out how many taller children are in front. Card 1 is Riya, first in line. Tap the call.",
+      "hi": "हर बच्चा बताता है कि अपने आगे कितने लंबे बच्चे हैं। कार्ड 1 है रिया, पंक्ति में सबसे आगे। बोली संख्या छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Esha is the tallest so far. What will she say?",
-      "hi": "ईशा अब तक सबसे लंबी है। वह क्या बोलेगी?"
+      "en": "Zoya is the tallest so far. What number does Zoya call?",
+      "hi": "अब तक ज़ोया की लंबाई सबसे ज़्यादा है। ज़ोया की बोली संख्या क्या होगी?"
      },
      "options": [
       {
        "id": "zero",
        "en": "0",
-       "hi": "0 बोलेगी"
+       "hi": "संख्या 0"
       },
       {
        "id": "four",
@@ -191,18 +184,27 @@
       {
        "id": "one",
        "en": "1",
-       "hi": "1 बोलेगी"
+       "hi": "संख्या 1"
       }
      ],
      "answer": "zero"
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "put:*",
+     "expect": "correct:c",
+     "say": {
+      "en": "Now Mira, at place 3. Check everyone in front of Mira, then tap the call.",
+      "hi": "अब स्थान 3 पर मीरा। मीरा के आगे सबको देखो, फिर बोली संख्या छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Place the rest of the cards, one at a time.",
+      "hi": "बाक़ी कार्ड एक-एक करके रखो।"
      }
     },
     {
@@ -256,8 +258,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: imagine a line where the children call 0, 1, 2, 3, 4. How must they be standing?",
-      "hi": "आज़माओ: ऐसी पंक्ति सोचो जिसमें बच्चे 0, 1, 2, 3, 4 बोलते हैं। वे कैसे खड़े होंगे?"
+      "en": "Explore: Sort all the cards again without a wrong tap. imagine a line where the children call 0, 1, 2, 3, 4. How must they be standing?",
+      "hi": "आज़माओ: सारे कार्ड फिर से बिना ग़लत टैप के छाँटो। ऐसी पंक्ति सोचो जिसमें बच्चे 0, 1, 2, 3, 4 बोलते हैं। वे कैसे खड़े होंगे?"
      }
     }
    ]
@@ -265,175 +267,96 @@
   {
    "id": "c07-mathematics-gegp1-ch06-parity",
    "topic": "6.2",
-   "template": "sort",
+   "template": "product-area",
    "title": {
-    "en": "Always even or always odd?",
-    "hi": "हमेशा सम या हमेशा विषम?"
+    "en": "Odd and even with dot pairs",
+    "hi": "बिंदुओं की जोड़ियों से सम और विषम"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "even",
-      "label": {
-       "en": "Always even",
-       "hi": "हमेशा सम"
-      }
-     },
-     {
-      "id": "odd",
-      "label": {
-       "en": "Always odd",
-       "hi": "हमेशा विषम"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "oo",
-      "text": {
-       "en": "odd + odd",
-       "hi": "विषम + विषम"
-      },
-      "bin": "even",
-      "why": {
-       "en": "The two leftover ones pair up: 3 + 5 = 8.",
-       "hi": "बचे हुए दो एक जोड़ी बना लेते हैं: 3 + 5 = 8।"
-      }
-     },
-     {
-      "id": "eo",
-      "text": {
-       "en": "even + odd",
-       "hi": "सम + विषम"
-      },
-      "bin": "odd",
-      "why": {
-       "en": "One is still left without a partner: 4 + 7 = 11.",
-       "hi": "एक फिर भी बिना जोड़ी के बचता है: 4 + 7 = 11।"
-      }
-     },
-     {
-      "id": "ee",
-      "text": {
-       "en": "even + even",
-       "hi": "सम + सम"
-      },
-      "bin": "even",
-      "why": {
-       "en": "Pairs plus pairs are pairs: 6 + 8 = 14.",
-       "hi": "जोड़ियाँ और जोड़ियाँ मिलकर जोड़ियाँ: 6 + 8 = 14।"
-      }
-     },
-     {
-      "id": "ooo",
-      "text": {
-       "en": "odd + odd + odd",
-       "hi": "विषम + विषम + विषम"
-      },
-      "bin": "odd",
-      "why": {
-       "en": "Two odds make even; adding one more odd gives odd: 1 + 3 + 5 = 9.",
-       "hi": "दो विषम से सम; एक और विषम जोड़ने से विषम: 1 + 3 + 5 = 9।"
-      }
-     },
-     {
-      "id": "ex",
-      "text": {
-       "en": "even × any number",
-       "hi": "सम × कोई भी संख्या"
-      },
-      "bin": "even",
-      "why": {
-       "en": "Groups of an even number always pair up: 4 × 7 = 28.",
-       "hi": "सम संख्या के समूह हमेशा जोड़ियाँ बनाते हैं: 4 × 7 = 28।"
-      }
-     },
-     {
-      "id": "ox",
-      "text": {
-       "en": "odd × odd",
-       "hi": "विषम × विषम"
-      },
-      "bin": "odd",
-      "why": {
-       "en": "An odd number of odd groups leaves one over: 3 × 5 = 15.",
-       "hi": "विषम समूह, हर एक विषम, एक बचा देते हैं: 3 × 5 = 15।"
-      }
-     },
-     {
-      "id": "n1",
-      "text": {
-       "en": "a number + the next number",
-       "hi": "कोई संख्या + उसकी अगली संख्या"
-      },
-      "bin": "odd",
-      "why": {
-       "en": "One of two neighbours is even and the other odd, so the sum is odd.",
-       "hi": "दो पड़ोसी संख्याओं में एक सम और एक विषम होती है, इसलिए योग विषम।"
-      }
-     }
-    ]
+    "mode": "pairs",
+    "a": 3,
+    "b": 5
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:oo",
-     "expect": "correct:oo",
+     "target": "join",
+     "expect": "joined",
      "say": {
-      "en": "Tap \"odd + odd\". Try 3 + 5 in your head, then choose.",
-      "hi": "\"विषम + विषम\" छुओ। मन में 3 + 5 करो, फिर चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:eo",
-     "expect": "correct:eo",
-     "say": {
-      "en": "Now sort \"even + odd\".",
-      "hi": "अब \"सम + विषम\" छाँटो।"
+      "en": "3 and 5 each have one dot left over. Join the two groups.",
+      "hi": "3 और 5 दोनों में एक-एक बिंदु बचा है। दोनों समूह जोड़ो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Can two numbers next to each other, like 55 and 56, add up to 112?",
-      "hi": "क्या दो पड़ोसी संख्याएँ, जैसे 55 और 56, जुड़कर 112 बन सकती हैं?"
+      "en": "Is odd + odd always even, always odd, or sometimes each?",
+      "hi": "क्या विषम + विषम हमेशा सम, हमेशा विषम, या कभी-कभी दोनों होता है?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, their sum is always odd",
-       "hi": "नहीं, उनका योग हमेशा विषम होता है"
+       "id": "even",
+       "en": "Always even",
+       "hi": "हमेशा सम"
       },
       {
-       "id": "yes",
-       "en": "Yes, 56 + 56 = 112",
-       "hi": "हाँ, 56 + 56 = 112"
+       "id": "odd",
+       "en": "Always odd",
+       "hi": "हमेशा विषम"
       },
       {
-       "id": "maybe",
-       "en": "Only for big numbers",
-       "hi": "केवल बड़ी संख्याओं के लिए"
+       "id": "some",
+       "en": "Sometimes even, sometimes odd",
+       "hi": "कभी सम, कभी विषम"
       }
      ],
-     "answer": "no"
+     "answer": "even"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider:a",
+     "expect": "always:oo",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Change the first number and try more odd + odd sums.",
+      "hi": "पहली संख्या बदलो और विषम + विषम के और योग आज़माओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What about even + odd?",
+      "hi": "और सम + विषम?"
+     },
+     "options": [
+      {
+       "id": "odd",
+       "en": "Always odd",
+       "hi": "हमेशा विषम"
+      },
+      {
+       "id": "even",
+       "en": "Always even",
+       "hi": "हमेशा सम"
+      }
+     ],
+     "answer": "odd"
+    },
+    {
+     "kind": "do",
+     "target": "slider:b",
+     "expect": "always:eo",
+     "say": {
+      "en": "Change the second number to make even + odd sums.",
+      "hi": "दूसरी संख्या बदलकर सम + विषम योग बनाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Parity means being even or odd. An even number splits fully into pairs; an odd number has one left over. To know the parity of a sum, count the leftover ones: two leftovers make a pair. So odd + odd is even, and a number plus the next number is always odd, never 112.",
-      "hi": "समता का अर्थ है सम या विषम होना। सम संख्या पूरी जोड़ियों में बँटती है; विषम संख्या में एक बच जाता है। योग की समता जानने के लिए बचे हुए एक गिनो: दो बचे हुए एक जोड़ी बनाते हैं। इसलिए विषम + विषम सम है, और कोई संख्या + उसकी अगली संख्या हमेशा विषम होती है, कभी 112 नहीं।"
+      "en": "An even number is made of pairs with nothing left over. An odd number has one dot left over. When two odd numbers are added, the two leftover dots make a new pair, so the sum is even. Even + odd keeps the one leftover dot, so it is odd. Even + even has no leftovers, so it is even.",
+      "hi": "सम संख्या पूरी जोड़ियों से बनती है, कुछ नहीं बचता। विषम संख्या में एक बिंदु बचता है। दो विषम संख्याएँ जोड़ने पर दोनों बचे बिंदु नई जोड़ी बनाते हैं, इसलिए योग सम होता है। सम + विषम में एक बिंदु बचा रहता है, इसलिए विषम। सम + सम में कुछ नहीं बचता, इसलिए सम।"
      }
     },
     {
@@ -441,47 +364,39 @@
      "items": [
       {
        "q": {
-        "en": "Is the sum of 7 odd numbers even or odd?",
-        "hi": "7 विषम संख्याओं का योग सम है या विषम?"
+        "en": "Without adding, is 37 + 59 even or odd?",
+        "hi": "जोड़े बिना बताओ, 37 + 59 सम है या विषम?"
        },
        "options": [
-        {
-         "en": "Odd",
-         "hi": "विषम"
-        },
         {
          "en": "Even",
          "hi": "सम"
         },
         {
-         "en": "It depends on the numbers",
-         "hi": "यह संख्याओं पर निर्भर है"
+         "en": "Odd",
+         "hi": "विषम"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "7 leftover ones make 3 pairs and one is left over, so the sum is odd.",
-        "hi": "7 बचे हुए एक से 3 जोड़ियाँ बनती हैं और एक बचता है, इसलिए योग विषम है।"
-       },
        "wrong": [
         "",
         {
-         "en": "An even sum needs an even number of odd numbers; 7 is odd.",
-         "hi": "सम योग के लिए विषम संख्याओं की संख्या सम होनी चाहिए; 7 विषम है।"
-        },
-        {
-         "en": "Parity only depends on how many odd numbers there are, not which ones.",
-         "hi": "समता केवल इस पर निर्भर है कि कितनी विषम संख्याएँ हैं, कौन-सी नहीं।"
+         "en": "Both numbers are odd, so their leftover ones pair up.",
+         "hi": "दोनों संख्याएँ विषम हैं, इसलिए उनके बचे एक जोड़ी बना लेते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Odd + odd is always even: 37 + 59 = 96.",
+        "hi": "विषम + विषम हमेशा सम: 37 + 59 = 96।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: is odd − odd always even? Test three examples and explain with pairs.",
-      "hi": "आज़माओ: क्या विषम − विषम हमेशा सम है? तीन उदाहरण जाँचो और जोड़ियों से समझाओ।"
+      "en": "Try even + even sums. Then think: is the sum of three odd numbers even or odd?",
+      "hi": "सम + सम योग आज़माओ। फिर सोचो: तीन विषम संख्याओं का योग सम होगा या विषम?"
      }
     }
    ]
@@ -489,7 +404,7 @@
   {
    "id": "c07-mathematics-gegp1-ch06-virahanka",
    "topic": "6.4",
-   "template": "pattern",
+   "template": "expr-scale",
    "title": {
     "en": "The Virahanka–Fibonacci numbers",
     "hi": "विरहांक–फ़िबोनाची संख्याएँ"
@@ -497,59 +412,83 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "kind": "numbers",
+    "mode": "sequence",
+    "rule": "fib",
     "seed": [
      1,
-     2,
-     3,
-     5,
-     8
+     2
     ],
-    "rule": "fib",
-    "show": 5
+    "picture": "beats",
+    "show": 3,
+    "max": 7
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "kind": "predict",
      "say": {
-      "en": "These count the rhythms of 1, 2, 3, 4 and 5 beats made of short (1 beat) and long (2 beats) syllables. Type the next number and tap Check.",
-      "hi": "ये 1, 2, 3, 4 और 5 मात्राओं की लयें गिनती हैं, जो लघु (1 मात्रा) और गुरु (2 मात्राएँ) अक्षरों से बनती हैं। अगली संख्या लिखो और जाँचो दबाओ।"
+      "en": "1, 2 and 3 beats have 1, 2 and 3 rhythms. How many rhythms do 4 beats have?",
+      "hi": "1, 2 और 3 मात्राओं की 1, 2 और 3 लय हैं। 4 मात्राओं की कितनी लय होंगी?"
+     },
+     "options": [
+      {
+       "id": "5",
+       "en": "5",
+       "hi": "5 लय"
+      },
+      {
+       "id": "4",
+       "en": "4",
+       "hi": "4 लय"
+      },
+      {
+       "id": "6",
+       "en": "6",
+       "hi": "6 लय"
+      }
+     ],
+     "answer": "5"
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "step:4",
+     "say": {
+      "en": "Show 4 beats and count the rhythms.",
+      "hi": "4 मात्राएँ दिखाओ और लय गिनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What comes after 13?",
-      "hi": "13 के बाद क्या आएगा?"
+      "en": "Use the two numbers before: how many rhythms do 5 beats have?",
+      "hi": "पिछली दो संख्याओं से बताओ: 5 मात्राओं की कितनी लय होंगी?"
      },
      "options": [
       {
-       "id": "a",
-       "en": "21",
-       "hi": "21 आएगा"
+       "id": "8",
+       "en": "8",
+       "hi": "8 लय"
       },
       {
-       "id": "b",
-       "en": "18",
-       "hi": "18 आएगा"
+       "id": "7",
+       "en": "7",
+       "hi": "7 लय"
       },
       {
-       "id": "c",
-       "en": "26",
-       "hi": "26 आएगा"
+       "id": "10",
+       "en": "10",
+       "hi": "10 लय"
       }
      ],
-     "answer": "a"
+     "answer": "8"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "step:5",
      "say": {
-      "en": "Type it and check.",
-      "hi": "उसे लिखो और जाँचो।"
+      "en": "Show 5 beats.",
+      "hi": "5 मात्राएँ दिखाओ।"
      }
     },
     {
@@ -557,8 +496,8 @@
      "target": "rule",
      "expect": "rule-found",
      "say": {
-      "en": "Pick the rule of the sequence.",
-      "hi": "अनुक्रम का नियम चुनो।"
+      "en": "Show the rule.",
+      "hi": "नियम दिखाओ।"
      }
     },
     {
@@ -603,8 +542,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: extend the sequence to 10 numbers. Are the numbers odd and even in a pattern?",
-      "hi": "आज़माओ: अनुक्रम को 10 संख्याओं तक बढ़ाओ। क्या सम और विषम संख्याएँ किसी पैटर्न में आती हैं?"
+      "en": "Show 6 and 7 beats. Find the rhythms that start with a short beat and those that start with a long one.",
+      "hi": "6 और 7 मात्राएँ दिखाओ। छोटी मात्रा से शुरू होने वाली और लंबी से शुरू होने वाली लय अलग-अलग ढूँढो।"
      }
     }
    ]

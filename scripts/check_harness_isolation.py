@@ -67,12 +67,24 @@ SIGNER_USERS = {
     "src/app/api/family/auth/code/route.ts",
     "src/app/api/family/auth/verify/route.ts",
     "src/app/api/family/pin/route.ts",
+    # The one-screen setup (C650): the same rule as pin/route.ts, only after the email code, never on a child's own phone,
+    # and only for an account with no PIN yet, whose PIN it sets in the same transaction.
+    "src/app/api/family/welcome/route.ts",
     "src/app/api/family/pin/unlock/route.ts",
     "src/app/api/family/pin/reset/route.ts",
+    # The staff MCP (docs/45): an assistant's access token only after a one-use code with its PKCE verifier, or a
+    # rotated refresh token, each with the grant checked live; the 60-second delegation token only after a valid MCP
+    # token and the same live check, and only on the in-process requests.
+    "src/lib/mcp/oauth.ts",
+    "src/lib/mcp/server.ts",
+    # The parent MCP (docs/51, C635): a parent's assistant token only after a one-use code with its PKCE verifier (the
+    # code made only after the family session and a fresh parent PIN), or a rotated refresh token, each with the grant
+    # checked live.
+    "src/lib/mcp/family-oauth.ts",
 }
 JOSE_RE = re.compile(r"""(?:from|require\(|import\()\s*['"]jose(?:/[^'"]*)?['"]""")
 SECRET_RE = re.compile(r"\bappSessionSecret\b|\bAPP_SESSION_SECRET\b")
-SIGNER_RE = re.compile(r"\b(?:signAccessToken|signPendingToken|signDeviceToken|signStepUpToken|signFamilyToken|signFamilySession|signParentMode|signCodeStep)\b|\bSignJWT\b")
+SIGNER_RE = re.compile(r"\b(?:signAccessToken|signPendingToken|signDeviceToken|signStepUpToken|signFamilyToken|signFamilySession|signParentMode|signCodeStep|signMcpAccessToken|signMcpDelegation)\b|\bSignJWT\b")
 # The harness by name anywhere in a file; PGlite only as an import (comments
 # in src/ may say that tests run on it).
 HARNESS_REF_RE = re.compile(

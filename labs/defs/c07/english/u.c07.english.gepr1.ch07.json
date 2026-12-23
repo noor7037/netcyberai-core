@@ -48,15 +48,20 @@
   {
    "id": "c07-english-gepr1-ch07-story",
    "topic": "7.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "The inventions in order",
     "hi": "आविष्कारों की घटनाएँ क्रम से"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "My brother's inventions",
+     "hi": "मेरे भाई के आविष्कार"
+    },
+    "cards": [
      {
       "id": "alarm",
       "text": {
@@ -111,61 +116,97 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:alarm",
+     "target": "card:alarm",
      "expect": "placed:alarm",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "Anand's first invention comes first. Tap the card about the burglar alarm.",
+      "hi": "आनंद का पहला आविष्कार पहले आता है। चोर-अलार्म वाला कार्ड छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What happens to Papa when he opens the door?",
-      "hi": "दरवाज़ा खोलने पर पापा के साथ क्या होता है?"
+      "en": "The alarm is a bag of water over the door. Who do you think gets soaked?",
+      "hi": "अलार्म दरवाज़े के ऊपर पानी की थैली है। तुम्हें क्या लगता है, कौन भीगता है?"
      },
      "options": [
       {
-       "id": "wet",
-       "en": "A bag of water falls on him",
-       "hi": "उन पर पानी की थैली गिरती है"
+       "id": "papa",
+       "en": "Papa",
+       "hi": "पापा"
       },
       {
-       "id": "lights",
-       "en": "Lights switch on",
-       "hi": "बत्तियाँ जल जाती हैं"
+       "id": "thief",
+       "en": "A thief",
+       "hi": "कोई चोर"
       },
       {
-       "id": "music",
-       "en": "Music plays",
-       "hi": "संगीत बजता है"
+       "id": "anand",
+       "en": "Anand himself",
+       "hi": "ख़ुद आनंद"
       }
      ],
-     "answer": "wet"
+     "answer": "papa"
     },
     {
      "kind": "do",
-     "target": "item:wet",
+     "target": "card:wet",
      "expect": "placed:wet",
      "say": {
-      "en": "Put the wet Papa card in place 2.",
-      "hi": "भीगे पापा वाला कार्ड स्थान 2 पर रखो।"
+      "en": "Tap the card and check your guess.",
+      "hi": "कार्ड छुओ और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:film",
+     "expect": "placed:film",
      "say": {
-      "en": "Fill every place, then press Check.",
-      "hi": "सारे स्थान भरो, फिर जाँचो दबाओ।"
+      "en": "Anand gets a new idea from a film. Tap that card.",
+      "hi": "आनंद को फ़िल्म से नया ख़याल आता है। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:leave",
+     "expect": "placed:leave",
+     "say": {
+      "en": "The parents go away for a night. Tap that card.",
+      "hi": "माता-पिता एक रात के लिए बाहर जाते हैं। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:thief",
+     "expect": "placed:thief",
+     "say": {
+      "en": "Someone comes in the night. Tap that card.",
+      "hi": "रात में कोई आता है। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:trick",
+     "expect": "placed:trick",
+     "say": {
+      "en": "How does Anand deal with him? Tap that card.",
+      "hi": "आनंद उससे कैसे निपटता है? वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:scarf",
+     "expect": "placed:scarf",
+     "say": {
+      "en": "Tap the last card: what do the neighbours find?",
+      "hi": "आख़िरी कार्ड छुओ: पड़ोसियों को क्या मिलता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Anita tells the story with humour. Anand's burglar alarm fails because it only works when the door opens gently, and Papa opens it gently. The time machine seems to fail, but the thief vanishes, and Anand believes it worked.",
-      "hi": "अनीता यह कहानी हँसी के साथ सुनाती है। आनंद का चोर-अलार्म इसलिए फ़ेल होता है कि वह तब काम करता है जब दरवाज़ा धीरे खुले, और पापा धीरे ही खोलते हैं। टाइम मशीन भी फ़ेल लगती है, पर चोर ग़ायब हो जाता है और आनंद मानता है कि मशीन चली।"
+      "en": "The story has two inventions. The burglar alarm fails in a funny way: it soaks Papa, not a thief. The time machine seems useless too, but on the night of the break-in the thief goes into its room and is never found; only a green scarf is left. The end leaves the reader to wonder what really happened.",
+      "hi": "कहानी में दो आविष्कार हैं। चोर-अलार्म मज़ेदार तरीक़े से फ़ेल होता है: चोर नहीं, पापा भीगते हैं। टाइम मशीन भी बेकार लगती है, लेकिन चोरी की रात चोर उसके कमरे में जाता है और फिर नहीं मिलता; सिर्फ़ हरा स्कार्फ़ बचता है। अंत पढ़ने वाले को सोचने के लिए छोड़ देता है कि असल में क्या हुआ।"
      }
     },
     {
@@ -173,83 +214,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did the burglar alarm soak Papa?",
-        "hi": "चोर-अलार्म ने पापा को क्यों भिगो दिया?"
+        "en": "Why is the burglar alarm funny?",
+        "hi": "चोर-अलार्म मज़ेदार क्यों है?"
        },
        "options": [
         {
-         "en": "It worked when the door opened gently, and he opened it gently",
-         "hi": "वह धीरे खुलने पर चलता था, और पापा ने धीरे खोला"
+         "en": "It catches Papa instead of a thief",
+         "hi": "चोर की जगह पापा को पकड़ लेता है"
         },
         {
-         "en": "Anita put the water there on purpose",
-         "hi": "अनीता ने जान-बूझकर पानी रखा था"
+         "en": "It rings a loud bell",
+         "hi": "ज़ोर से घंटी बजाता है"
         },
         {
-         "en": "The door was broken",
-         "hi": "दरवाज़ा टूटा हुआ था"
+         "en": "It catches Boppa",
+         "hi": "बोप्पा को पकड़ लेता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Anand made it for a thief who opens the door softly. Papa also opens the door softly.",
-        "hi": "आनंद ने इसे चुपके से दरवाज़ा खोलने वाले चोर के लिए बनाया था। पापा भी दरवाज़ा धीरे खोलते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Anita warned Anand and stayed out of it. She did not plan it.",
-         "hi": "अनीता ने आनंद को चेताया था और इससे दूर रही। उसने इसकी योजना नहीं बनाई थी।"
+         "en": "It is a water bag, not a bell.",
+         "hi": "यह पानी की थैली है, घंटी नहीं।"
         },
         {
-         "en": "The door was fine. The alarm's idea was the problem.",
-         "hi": "दरवाज़ा ठीक था। अलार्म की सोच में ग़लती थी।"
+         "en": "Boppa comes later, on the night of the time machine.",
+         "hi": "बोप्पा बाद में, टाइम मशीन वाली रात आता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Papa opens the door gently and gets soaked.",
+        "hi": "पापा धीरे से दरवाज़ा खोलते हैं और भीग जाते हैं।"
+       }
       },
       {
        "q": {
-        "en": "What did the neighbours find in the room?",
-        "hi": "पड़ोसियों को कमरे में क्या मिला?"
+        "en": "What is left for the neighbours to find?",
+        "hi": "पड़ोसियों को क्या मिलता है?"
        },
        "options": [
         {
-         "en": "A green scarf",
-         "hi": "एक हरा स्कार्फ़"
+         "en": "The time machine, broken",
+         "hi": "टूटी हुई टाइम मशीन"
         },
         {
-         "en": "A big treasure",
-         "hi": "बड़ा ख़ज़ाना"
+         "en": "Only a green scarf",
+         "hi": "सिर्फ़ एक हरा स्कार्फ़"
         },
         {
-         "en": "Boppa asleep",
+         "en": "Boppa, asleep",
          "hi": "सोता हुआ बोप्पा"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Only Boppa's green scarf was lying near the switchboard.",
-        "hi": "स्विचबोर्ड के पास सिर्फ़ बोप्पा का हरा स्कार्फ़ पड़ा था।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "The story ends with the scarf, not a broken machine.",
+         "hi": "कहानी स्कार्फ़ पर ख़त्म होती है, टूटी मशीन पर नहीं।"
+        },
         "",
         {
-         "en": "No treasure is mentioned in the story.",
-         "hi": "कहानी में किसी ख़ज़ाने का ज़िक्र नहीं है।"
-        },
-        {
-         "en": "Boppa was nowhere to be seen. That was the mystery.",
-         "hi": "बोप्पा कहीं दिखाई नहीं दिया। यही रहस्य था।"
+         "en": "Boppa is not found.",
+         "hi": "बोप्पा नहीं मिलता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The green scarf is the only sign of the thief.",
+        "hi": "हरा स्कार्फ़ ही चोर की इकलौती निशानी है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Do you think the time machine really worked? Give one reason for your answer.",
-      "hi": "क्या तुम्हें लगता है कि टाइम मशीन सच में चली? अपने उत्तर का एक कारण बताओ।"
+      "en": "Press Start again and build the map yourself. Then decide: did the time machine work? Give one reason from the story.",
+      "hi": "Start again दबाओ और ख़ुद नक्शा बनाओ। फिर तय करो: क्या टाइम मशीन चली? कहानी से एक वजह बताओ।"
      }
     }
    ]
@@ -257,151 +298,209 @@
   {
    "id": "c07-english-gepr1-ch07-sound-words",
    "topic": "7.2",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Sound words (onomatopoeia)",
     "hi": "ध्वनि-अनुकरण शब्द"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Which sound word fits?",
+     "hi": "कौन-सा आवाज़ वाला शब्द ठीक है?"
+    },
+    "ask": {
+     "en": "Read what happens. Tap the sound word that fits it.",
+     "hi": "पढ़ो क्या होता है। उससे मेल खाने वाला आवाज़ का शब्द छुओ।"
+    },
+    "bins": [
      {
       "id": "crash",
-      "left": {
+      "label": {
+       "en": "crash: a sudden, loud sound of something breaking",
+       "hi": "crash: किसी चीज़ के टूटने की अचानक तेज़ आवाज़"
+      },
+      "short": {
        "en": "crash",
        "hi": "crash"
-      },
-      "right": {
-       "en": "a sudden, loud sound of something breaking",
-       "hi": "कुछ टूटने की अचानक तेज़ आवाज़"
-      },
-      "why": {
-       "en": "'crash' sounds like what it means: a sudden, loud sound of something breaking.",
-       "hi": "'crash' अपने अर्थ जैसा ही सुनाई देता है: कुछ टूटने की अचानक तेज़ आवाज़।"
       }
      },
      {
       "id": "humming",
-      "left": {
+      "label": {
+       "en": "humming: a low, steady, soft sound",
+       "hi": "humming: धीमी, लगातार, हल्की आवाज़"
+      },
+      "short": {
        "en": "humming",
        "hi": "humming"
-      },
-      "right": {
-       "en": "a low, steady and soothing sound",
-       "hi": "धीमी, लगातार और सुकून देने वाली आवाज़"
-      },
-      "why": {
-       "en": "'humming' sounds like what it means: a low, steady and soothing sound.",
-       "hi": "'humming' अपने अर्थ जैसा ही सुनाई देता है: धीमी, लगातार और सुकून देने वाली आवाज़।"
       }
      },
      {
       "id": "hissed",
-      "left": {
+      "label": {
+       "en": "hissed: said in an angry whisper",
+       "hi": "hissed: ग़ुस्से में फुसफुसाकर कहा"
+      },
+      "short": {
        "en": "hissed",
        "hi": "hissed"
-      },
-      "right": {
-       "en": "said in an angry whisper",
-       "hi": "ग़ुस्से में फुसफुसाकर कहा"
-      },
-      "why": {
-       "en": "'hissed' sounds like what it means: said in an angry whisper.",
-       "hi": "'hissed' अपने अर्थ जैसा ही सुनाई देता है: ग़ुस्से में फुसफुसाकर कहा।"
       }
      },
      {
       "id": "clanging",
-      "left": {
+      "label": {
+       "en": "clanging: a loud ringing sound of metal",
+       "hi": "clanging: धातु की तेज़ बजने वाली आवाज़"
+      },
+      "short": {
        "en": "clanging",
        "hi": "clanging"
-      },
-      "right": {
-       "en": "a loud ringing sound of metal",
-       "hi": "धातु के बजने की तेज़ गूँजती आवाज़"
-      },
-      "why": {
-       "en": "'clanging' sounds like what it means: a loud ringing sound of metal.",
-       "hi": "'clanging' अपने अर्थ जैसा ही सुनाई देता है: धातु के बजने की तेज़ गूँजती आवाज़।"
       }
      },
      {
       "id": "clattering",
-      "left": {
+      "label": {
+       "en": "clattering: a long noise of hard things knocking",
+       "hi": "clattering: कड़ी चीज़ों के टकराने का लगातार शोर"
+      },
+      "short": {
        "en": "clattering",
        "hi": "clattering"
-      },
-      "right": {
-       "en": "a continuous loud noise of hard things knocking",
-       "hi": "सख़्त चीज़ों के टकराने की लगातार तेज़ आवाज़"
-      },
-      "why": {
-       "en": "'clattering' sounds like what it means: a continuous loud noise of hard things knocking.",
-       "hi": "'clattering' अपने अर्थ जैसा ही सुनाई देता है: सख़्त चीज़ों के टकराने की लगातार तेज़ आवाज़।"
       }
+     }
+    ],
+    "cards": [
+     {
+      "id": "glass",
+      "text": "A glass falls off the shelf and breaks.",
+      "bin": "crash",
+      "why": {
+       "en": "Breaking glass makes a sudden, loud crash.",
+       "hi": "टूटता काँच अचानक तेज़ crash की आवाज़ करता है।"
+      },
+      "tag": "glass breaks"
+     },
+     {
+      "id": "fan",
+      "text": "The old fan goes on softly all night.",
+      "bin": "humming",
+      "why": {
+       "en": "A low, steady sound that goes on is humming.",
+       "hi": "धीमी, लगातार चलती आवाज़ humming है।"
+      },
+      "tag": "soft fan"
+     },
+     {
+      "id": "whisper",
+      "text": "\"Don't wake the baby!\" Ana said in an angry whisper.",
+      "bin": "hissed",
+      "why": {
+       "en": "An angry whisper is a hiss: Ana hissed.",
+       "hi": "ग़ुस्से की फुसफुसाहट hiss है: Ana hissed।"
+      },
+      "tag": "angry whisper"
+     },
+     {
+      "id": "bell",
+      "text": "Someone hits the metal school bell with a rod.",
+      "bin": "clanging",
+      "why": {
+       "en": "Metal struck hard rings loudly: clanging.",
+       "hi": "ज़ोर से ठोकी गई धातु तेज़ बजती है: clanging।"
+      },
+      "tag": "metal bell"
+     },
+     {
+      "id": "plates",
+      "text": "A pile of steel plates keeps knocking as Dev carries it.",
+      "bin": "clattering",
+      "why": {
+       "en": "Hard things knocking again and again make a clattering noise.",
+       "hi": "बार-बार टकराती कड़ी चीज़ें clattering शोर करती हैं।"
+      },
+      "tag": "steel plates"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:crash",
-     "expect": "matched:crash",
+     "target": "bin:crash",
+     "expect": "correct:glass",
      "say": {
-      "en": "Tap a sound word on the left, then tap its meaning on the right.",
-      "hi": "बाईं ओर का ध्वनि-शब्द छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "Card 1: a glass breaks. Is that sound soft or sudden and loud? Tap the word.",
+      "hi": "कार्ड 1: काँच टूटता है। वह आवाज़ हल्की है या अचानक और तेज़? शब्द छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:humming",
+     "expect": "correct:fan",
+     "say": {
+      "en": "Card 2: a soft sound that goes on and on. Tap the word.",
+      "hi": "कार्ड 2: हल्की आवाज़ जो चलती रहती है। शब्द छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which word sounds like a soft, steady machine noise?",
-      "hi": "कौन-सा शब्द मशीन की धीमी, लगातार आवाज़ जैसा है?"
+      "en": "Card 3: Ana speaks in an angry whisper. Which word?",
+      "hi": "कार्ड 3: Ana ग़ुस्से में फुसफुसाती है। कौन-सा शब्द?"
      },
      "options": [
       {
-       "id": "humming",
-       "en": "humming",
-       "hi": "humming (गुनगुन)"
+       "id": "hissed",
+       "en": "hissed",
+       "hi": "शब्द: hissed"
       },
       {
        "id": "crash",
        "en": "crash",
-       "hi": "crash (धड़ाम)"
+       "hi": "शब्द: crash"
       },
       {
        "id": "clanging",
        "en": "clanging",
-       "hi": "clanging (टन-टन)"
+       "hi": "शब्द: clanging"
       }
      ],
-     "answer": "humming"
+     "answer": "hissed"
     },
     {
      "kind": "do",
-     "target": "left:humming",
-     "expect": "matched:humming",
+     "target": "bin:hissed",
+     "expect": "correct:whisper",
      "say": {
-      "en": "Match 'humming'.",
-      "hi": "'humming' को मिलाओ।"
+      "en": "Sort card 3 and check your guess.",
+      "hi": "कार्ड 3 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:clanging",
+     "expect": "correct:bell",
      "say": {
-      "en": "Match all the words, then press Check.",
-      "hi": "सारे शब्द मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 4: metal is hit hard. Tap the word.",
+      "hi": "कार्ड 4: धातु पर ज़ोर से चोट। शब्द छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:clattering",
+     "expect": "correct:plates",
+     "say": {
+      "en": "Card 5: hard plates knock again and again. Tap the word.",
+      "hi": "कार्ड 5: कड़ी थालियाँ बार-बार टकराती हैं। शब्द छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Some words sound like the thing they name. This is called onomatopoeia. In the story, crash, humming and clanging let us hear the scene. Choose the sound word that matches how loud, how long and how sudden the sound is.",
-      "hi": "कुछ शब्द उसी चीज़ जैसे सुनाई देते हैं जिसका वे नाम हैं। इसे ध्वनि-अनुकरण (onomatopoeia) कहते हैं। कहानी में crash, humming और clanging से हमें दृश्य सुनाई देता है। देखो आवाज़ कितनी तेज़, कितनी लंबी और कितनी अचानक है, और उसी के हिसाब से शब्द चुनो।"
+      "en": "Onomatopoeia means words that sound like what they name: crash, hiss, hum, clang, clatter. Choose by asking three questions: how loud is the sound, how long does it last, and what makes it? A crash is sudden and loud, humming is low and steady, clanging is metal, clattering is many hard things knocking, and hissed is an angry whisper.",
+      "hi": "Onomatopoeia ऐसे शब्द हैं जो अपनी चीज़ जैसी आवाज़ करते हैं: crash, hiss, hum, clang, clatter। तीन सवाल पूछकर चुनो: आवाज़ कितनी तेज़ है, कितनी देर चलती है, और किससे बनती है? Crash अचानक और तेज़, humming धीमी और लगातार, clanging धातु की, clattering बहुत सी कड़ी चीज़ों के टकराने की, और hissed ग़ुस्से की फुसफुसाहट।"
      }
     },
     {
@@ -409,83 +508,83 @@
      "items": [
       {
        "q": {
-        "en": "A glass falls and breaks suddenly. Which word fits?",
-        "hi": "काँच अचानक गिरकर टूटता है। कौन-सा शब्द ठीक है?"
+        "en": "Which word fits \"The pans fell and went ___ across the floor\"?",
+        "hi": "\"The pans fell and went ___ across the floor\" में कौन-सा शब्द ठीक है?"
        },
        "options": [
         {
-         "en": "crash",
-         "hi": "crash (धड़ाम)"
+         "en": "clattering",
+         "hi": "शब्द: clattering"
         },
         {
          "en": "humming",
-         "hi": "humming (गुनगुन)"
+         "hi": "शब्द: humming"
         },
         {
          "en": "hissed",
-         "hi": "hissed (फुसफुसाया)"
+         "hi": "शब्द: hissed"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A crash is a sudden loud sound of breaking.",
-        "hi": "Crash टूटने की अचानक तेज़ आवाज़ है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Humming is a low steady sound, not a sudden one.",
-         "hi": "Humming धीमी, लगातार आवाज़ है, अचानक नहीं।"
+         "en": "Humming is soft and steady, not falling pans.",
+         "hi": "Humming हल्की और लगातार होती है, गिरते बर्तन नहीं।"
         },
         {
-         "en": "Hissed is an angry whisper by a person.",
-         "hi": "Hissed किसी का ग़ुस्से में फुसफुसाना है।"
+         "en": "Hissed is an angry whisper.",
+         "hi": "Hissed ग़ुस्से की फुसफुसाहट है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Hard pans knocking on the floor clatter.",
+        "hi": "फ़र्श पर टकराते कड़े बर्तन clatter करते हैं।"
+       }
       },
       {
        "q": {
-        "en": "Which pair is correct?",
-        "hi": "कौन-सी जोड़ी सही है?"
+        "en": "Why do writers use sound words?",
+        "hi": "लेखक आवाज़ वाले शब्द क्यों लगाते हैं?"
        },
        "options": [
         {
-         "en": "clanging: a loud ringing of metal",
-         "hi": "clanging: धातु की तेज़ गूँजती आवाज़"
+         "en": "To make the story longer",
+         "hi": "कहानी लंबी करने के लिए"
         },
         {
-         "en": "clanging: an angry whisper",
-         "hi": "clanging: ग़ुस्से की फुसफुसाहट"
+         "en": "So the reader can hear the scene",
+         "hi": "ताकि पढ़ने वाला दृश्य सुन सके"
         },
         {
-         "en": "clanging: a soft hum",
-         "hi": "clanging: हल्की गुनगुनाहट"
+         "en": "Because they rhyme",
+         "hi": "क्योंकि उनमें तुक होती है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "A bell or a metal pot makes a clanging sound.",
-        "hi": "घंटी या धातु का बर्तन clanging आवाज़ करता है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Length is not the reason.",
+         "hi": "लंबाई वजह नहीं है।"
+        },
         "",
         {
-         "en": "An angry whisper is 'hissed'.",
-         "hi": "ग़ुस्से की फुसफुसाहट 'hissed' है।"
-        },
-        {
-         "en": "A soft hum is 'humming', not clanging.",
-         "hi": "हल्की गुनगुनाहट 'humming' है, clanging नहीं।"
+         "en": "Sound words do not need to rhyme.",
+         "hi": "आवाज़ वाले शब्दों में तुक ज़रूरी नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Sound words let us hear what happens.",
+        "hi": "आवाज़ वाले शब्दों से हम घटना सुन पाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make a list of five sound words you hear in a kitchen. Use them in a sentence each.",
-      "hi": "रसोई में सुनाई देने वाले पाँच ध्वनि-शब्दों की सूची बनाओ। हर एक से वाक्य बनाओ।"
+      "en": "Press Start again and sort the cards yourself. Then write three sentences about a busy kitchen with three sound words.",
+      "hi": "Start again दबाओ और ख़ुद कार्ड रखो। फिर एक व्यस्त रसोई पर तीन आवाज़ वाले शब्दों से तीन वाक्य लिखो।"
      }
     }
    ]
@@ -493,166 +592,206 @@
   {
    "id": "c07-english-gepr1-ch07-binomials",
    "topic": "7.3",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Word pairs that go together",
     "hi": "साथ-साथ आने वाले शब्द-जोड़े"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Finish the word pair",
+     "hi": "शब्द-जोड़ा पूरा करो"
+    },
+    "ask": {
+     "en": "Read the sentence. Tap the words that finish the pair.",
+     "hi": "वाक्य पढ़ो। जोड़ा पूरा करने वाले शब्द छुओ।"
+    },
+    "bins": [
      {
-      "id": "safe",
-      "left": {
-       "en": "safe",
-       "hi": "सुरक्षित"
-      },
-      "right": {
+      "id": "sound",
+      "label": {
        "en": "and sound",
        "hi": "and sound"
-      },
-      "why": {
-       "en": "safe and sound: without any harm",
-       "hi": "सही-सलामत: बिना किसी नुक़सान के"
       }
      },
      {
-      "id": "odds",
-      "left": {
-       "en": "odds",
-       "hi": "इधर-उधर"
-      },
-      "right": {
+      "id": "ends",
+      "label": {
        "en": "and ends",
        "hi": "and ends"
-      },
-      "why": {
-       "en": "odds and ends: small things of different kinds",
-       "hi": "इधर-उधर की छोटी चीज़ें: अलग-अलग तरह की छोटी चीज़ें"
       }
      },
      {
-      "id": "pros",
-      "left": {
-       "en": "pros",
-       "hi": "फ़ायदे"
-      },
-      "right": {
+      "id": "cons",
+      "label": {
        "en": "and cons",
        "hi": "and cons"
-      },
-      "why": {
-       "en": "pros and cons: good points and bad points",
-       "hi": "फ़ायदे-नुक़सान: अच्छी और बुरी बातें"
       }
      },
      {
-      "id": "give",
-      "left": {
-       "en": "give",
-       "hi": "देना"
-      },
-      "right": {
+      "id": "take",
+      "label": {
        "en": "and take",
        "hi": "and take"
-      },
-      "why": {
-       "en": "give and take: sharing so both sides are happy",
-       "hi": "लेन-देन: बाँटना ताकि दोनों पक्ष ख़ुश हों"
       }
      },
      {
-      "id": "now",
-      "left": {
-       "en": "now",
-       "hi": "अभी"
-      },
-      "right": {
+      "id": "never",
+      "label": {
        "en": "or never",
        "hi": "or never"
-      },
-      "why": {
-       "en": "now or never: this is the last chance",
-       "hi": "अभी या कभी नहीं: यह आख़िरी मौक़ा है"
       }
      },
      {
-      "id": "make",
-      "left": {
-       "en": "make",
-       "hi": "बनाना"
-      },
-      "right": {
+      "id": "break",
+      "label": {
        "en": "or break",
        "hi": "or break"
-      },
-      "why": {
-       "en": "make or break: a result that decides success or failure",
-       "hi": "बनाना या बिगाड़ना: ऐसा नतीजा जो सफलता या विफलता तय करे"
       }
+     }
+    ],
+    "cards": [
+     {
+      "id": "storm",
+      "text": "Ravi reached home safe ___ after the storm.",
+      "bin": "sound",
+      "why": {
+       "en": "Safe and sound means safe and not hurt.",
+       "hi": "Safe and sound का अर्थ है सुरक्षित, बिना चोट के।"
+      },
+      "tag": "safe ..."
+     },
+     {
+      "id": "box",
+      "text": "Diya keeps odds ___ in a small tin box.",
+      "bin": "ends",
+      "why": {
+       "en": "Odds and ends are small things of different kinds.",
+       "hi": "Odds and ends अलग-अलग तरह की छोटी चीज़ें हैं।"
+      },
+      "tag": "odds ..."
+     },
+     {
+      "id": "trip",
+      "text": "Let us list the pros ___ of a school trip.",
+      "bin": "cons",
+      "why": {
+       "en": "Pros and cons are the good points and the bad points.",
+       "hi": "Pros and cons अच्छी और बुरी बातें हैं।"
+      },
+      "tag": "pros ..."
+     },
+     {
+      "id": "friends",
+      "text": "Good friends share; friendship needs give ___.",
+      "bin": "take",
+      "why": {
+       "en": "Give and take means both sides share and adjust.",
+       "hi": "Give and take का अर्थ है दोनों ओर से लेना-देना और समझौता।"
+      },
+      "tag": "give ..."
+     },
+     {
+      "id": "bus",
+      "text": "The bus is leaving. It is now ___!",
+      "bin": "never",
+      "why": {
+       "en": "Now or never means there is no second chance.",
+       "hi": "Now or never का अर्थ है दूसरा मौक़ा नहीं मिलेगा।"
+      },
+      "tag": "now ..."
+     },
+     {
+      "id": "match",
+      "text": "This final is make ___ for our team.",
+      "bin": "break",
+      "why": {
+       "en": "Make or break means it will bring full success or failure.",
+       "hi": "Make or break का अर्थ है इससे पूरी जीत या हार तय होगी।"
+      },
+      "tag": "make ..."
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:safe",
-     "expect": "matched:safe",
+     "target": "bin:sound",
+     "expect": "correct:storm",
      "say": {
-      "en": "Tap 'safe', then tap the words that always follow it.",
-      "hi": "'safe' छुओ, फिर वे शब्द छुओ जो उसके बाद हमेशा आते हैं।"
+      "en": "Card 1: \"safe ___\". Which words always follow \"safe\" in this pair?",
+      "hi": "कार्ड 1: \"safe ___\"। इस जोड़े में \"safe\" के बाद हमेशा कौन-से शब्द आते हैं?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:ends",
+     "expect": "correct:box",
+     "say": {
+      "en": "Card 2: \"odds ___\". Tap the words that finish it.",
+      "hi": "कार्ड 2: \"odds ___\"। इसे पूरा करने वाले शब्द छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The family reached home ___. Which pair fits?",
-      "hi": "परिवार घर ___ पहुँचा। कौन-सी जोड़ी ठीक है?"
+      "en": "Card 3: the good and bad points of a trip are the pros ___ ?",
+      "hi": "कार्ड 3: किसी trip की अच्छी और बुरी बातें हैं pros ___ ?"
      },
      "options": [
       {
-       "id": "safe",
-       "en": "safe and sound",
-       "hi": "safe and sound (सही-सलामत)"
+       "id": "cons",
+       "en": "and cons",
+       "hi": "शब्द: and cons"
       },
       {
-       "id": "pros",
-       "en": "pros and cons",
-       "hi": "pros and cons (फ़ायदे-नुक़सान)"
+       "id": "ends",
+       "en": "and ends",
+       "hi": "शब्द: and ends"
       },
       {
-       "id": "give",
-       "en": "give and take",
-       "hi": "give and take (लेन-देन)"
+       "id": "never",
+       "en": "or never",
+       "hi": "शब्द: or never"
       }
      ],
-     "answer": "safe"
+     "answer": "cons"
     },
     {
      "kind": "do",
-     "target": "left:pros",
-     "expect": "matched:pros",
+     "target": "bin:cons",
+     "expect": "correct:trip",
      "say": {
-      "en": "Match 'pros'.",
-      "hi": "'pros' को मिलाओ।"
+      "en": "Sort card 3 and check your guess.",
+      "hi": "कार्ड 3 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:take",
+     "expect": "correct:friends",
      "say": {
-      "en": "Match all the pairs, then press Check.",
-      "hi": "सारी जोड़ियाँ मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 4: friendship needs give ___. Tap the words.",
+      "hi": "कार्ड 4: friendship needs give ___। शब्द छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:never",
+     "expect": "correct:bus",
+     "say": {
+      "en": "Card 5: there is no second chance. Tap the words.",
+      "hi": "कार्ड 5: दूसरा मौक़ा नहीं है। शब्द छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Some words always come together in the same order, joined by and or or. These are called binomials. We say 'safe and sound', never 'sound and safe'. Knowing them makes your English sound natural.",
-      "hi": "कुछ शब्द and या or से जुड़कर हमेशा एक ही क्रम में साथ आते हैं। इन्हें binomials कहते हैं। हम 'safe and sound' कहते हैं, 'sound and safe' कभी नहीं। इन्हें जानने से आपकी अंग्रेज़ी स्वाभाविक लगती है।"
+      "en": "A binomial is a pair of words joined by \"and\" or \"or\" that always come in the same order. We say safe and sound, never sound and safe. Many binomials have a meaning beyond the two words: odds and ends are small mixed things, pros and cons are good and bad points. Using them makes English sound natural.",
+      "hi": "Binomial \"and\" या \"or\" से जुड़ा शब्दों का जोड़ा है जो हमेशा एक ही क्रम में आता है। हम safe and sound कहते हैं, sound and safe कभी नहीं। कई binomial का अर्थ दोनों शब्दों से आगे होता है: odds and ends छोटी मिली-जुली चीज़ें हैं, pros and cons अच्छी और बुरी बातें। इन्हें लगाने से अंग्रेज़ी सहज लगती है।"
      }
     },
     {
@@ -660,83 +799,83 @@
      "items": [
       {
        "q": {
-        "en": "Before choosing a school, we weigh the ___.",
-        "hi": "स्कूल चुनने से पहले हम ___ तौलते हैं।"
-       },
-       "options": [
-        {
-         "en": "pros and cons",
-         "hi": "pros and cons (फ़ायदे-नुक़सान)"
-        },
-        {
-         "en": "odds and ends",
-         "hi": "odds and ends (इधर-उधर की चीज़ें)"
-        },
-        {
-         "en": "now or never",
-         "hi": "now or never (अभी या कभी नहीं)"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Pros and cons are the good and bad points we compare before deciding.",
-        "hi": "Pros and cons वे अच्छी-बुरी बातें हैं जिन्हें हम तय करने से पहले तौलते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Odds and ends are small leftover things.",
-         "hi": "Odds and ends बची-खुची छोटी चीज़ें हैं।"
-        },
-        {
-         "en": "'Now or never' is about the last chance, not a comparison.",
-         "hi": "'Now or never' आख़िरी मौक़े के बारे में है, तुलना के बारे में नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
         "en": "Which is the correct order?",
         "hi": "सही क्रम कौन-सा है?"
        },
        "options": [
         {
-         "en": "give and take",
-         "hi": "give and take (लेन-देन)"
+         "en": "safe and sound",
+         "hi": "शब्द: safe and sound"
         },
         {
-         "en": "take and give",
-         "hi": "take and give (ग़लत क्रम)"
+         "en": "sound and safe",
+         "hi": "शब्द: sound and safe"
         },
         {
-         "en": "and give take",
-         "hi": "and give take (ग़लत क्रम)"
+         "en": "safe or sound",
+         "hi": "शब्द: safe or sound"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The fixed phrase is 'give and take'.",
-        "hi": "तय वाक्यांश 'give and take' है।"
-       },
        "wrong": [
         "",
         {
-         "en": "English speakers do not say 'take and give' for this phrase.",
-         "hi": "अंग्रेज़ी में इस वाक्यांश के लिए 'take and give' नहीं बोलते।"
+         "en": "The order of a binomial is fixed: safe comes first.",
+         "hi": "Binomial का क्रम तय है: safe पहले आता है।"
         },
         {
-         "en": "'and' must sit between the two words.",
-         "hi": "'and' दोनों शब्दों के बीच में आना चाहिए।"
+         "en": "The pair is joined by \"and\".",
+         "hi": "यह जोड़ा \"and\" से जुड़ता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Binomials keep a fixed order: safe and sound.",
+        "hi": "Binomial का क्रम तय रहता है: safe and sound।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"Before buying a cycle, think of the pros and cons.\" What should you think of?",
+        "hi": "\"Before buying a cycle, think of the pros and cons.\" किसके बारे में सोचना है?"
+       },
+       "options": [
+        {
+         "en": "Its colour only",
+         "hi": "सिर्फ़ उसका रंग"
+        },
+        {
+         "en": "Its good points and bad points",
+         "hi": "उसकी अच्छी और बुरी बातें"
+        },
+        {
+         "en": "Small spare parts",
+         "hi": "छोटे पुर्ज़े"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Pros and cons are not about colour.",
+         "hi": "Pros and cons रंग के बारे में नहीं।"
+        },
+        "",
+        {
+         "en": "That sounds like odds and ends.",
+         "hi": "वह odds and ends जैसा लगता है।"
+        }
+       ],
+       "why": {
+        "en": "Pros are good points, cons are bad points.",
+        "hi": "Pros अच्छी बातें हैं, cons बुरी।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask someone at home for one more word pair like these, such as 'bread and butter'.",
-      "hi": "घर में किसी से ऐसा एक और शब्द-जोड़ा पूछो, जैसे 'bread and butter'।"
+      "en": "Sort the last card. Then write a sentence of your own with each of two binomials.",
+      "hi": "आख़िरी कार्ड रखो। फिर दो binomial से अपने एक-एक वाक्य लिखो।"
      }
     }
    ]
@@ -829,61 +968,70 @@
    "steps": [
     {
      "kind": "do",
+     "target": "character:anita",
+     "expect": "picked:anita",
+     "say": {
+      "en": "Read the lines. Tap Anita: who is she in the story?",
+      "hi": "पंक्तियाँ पढ़ो। अनीता को छुओ: कहानी में वह कौन है?"
+     }
+    },
+    {
+     "kind": "do",
      "target": "character:anand",
      "expect": "picked:anand",
      "say": {
-      "en": "Tap Anand to meet him and read his clues.",
-      "hi": "आनंद को छुओ और उसके सुराग़ पढ़ो।"
+      "en": "Tap Anand, the inventor.",
+      "hi": "आनंद, आविष्कार करने वाले, को छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who builds the time machine?",
-      "hi": "टाइम मशीन कौन बनाता है?"
+      "en": "Papa got soaked by the alarm. How would he feel about the next experiment?",
+      "hi": "पापा अलार्म से भीग गए। अगले प्रयोग के बारे में उन्हें कैसा लगेगा?"
      },
      "options": [
       {
-       "id": "anand",
-       "en": "Anand",
-       "hi": "आनंद"
+       "id": "no",
+       "en": "He would not want any more experiments",
+       "hi": "वह और प्रयोग नहीं चाहेंगे"
       },
       {
-       "id": "papa",
-       "en": "Papa",
-       "hi": "पापा"
+       "id": "help",
+       "en": "He would help build it",
+       "hi": "वह बनाने में मदद करेंगे"
       },
       {
-       "id": "anita",
-       "en": "Anita",
-       "hi": "अनीता"
+       "id": "care",
+       "en": "He would not care at all",
+       "hi": "उन्हें कोई फ़र्क़ नहीं पड़ेगा"
       }
      ],
-     "answer": "anand"
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "character:papa",
+     "expect": "picked:papa",
+     "say": {
+      "en": "Tap Papa and check your guess.",
+      "hi": "पापा को छुओ और अपना अनुमान जाँचो।"
+     }
     },
     {
      "kind": "do",
      "target": "character:boppa",
      "expect": "picked:boppa",
      "say": {
-      "en": "Now meet Boppa.",
-      "hi": "अब बोप्पा से मिलो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Read the clue and choose the right character.",
-      "hi": "सुराग़ पढ़ो और सही पात्र चुनो।"
+      "en": "Tap Boppa. What does he do by day, and what does he do at night?",
+      "hi": "बोप्पा को छुओ। वह दिन में क्या करता है, और रात में क्या?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each character has a clear trait. Anand is bold and full of ideas. Anita is careful and doubtful. Papa is stern but caring. Boppa is the thief who is tricked. Knowing the traits helps us predict what each one will do.",
-      "hi": "हर पात्र की एक साफ़ विशेषता है। आनंद साहसी और विचारों से भरा है। अनीता सावधान और शक करने वाली है। पापा सख़्त पर परवाह करने वाले हैं। बोप्पा वह चोर है जो चकमा खा जाता है। विशेषताएँ जानने से हम समझ पाते हैं कि कौन क्या करेगा।"
+      "en": "Each character has a job in the story. Anita tells it with humour and doubts her brother. Anand is sure he is a scientist and keeps building things. Papa is the one his inventions trouble, so he locks his tools away. Boppa is the thief, and the time machine trick is played on him.",
+      "hi": "कहानी में हर पात्र का अपना काम है। अनीता मज़ाक़ के साथ कहानी सुनाती है और भाई पर शक करती है। आनंद को पक्का यक़ीन है कि वह वैज्ञानिक है, और वह चीज़ें बनाता रहता है। पापा को उसके आविष्कारों से परेशानी होती है, इसलिए वह अपने औज़ार बंद कर देते हैं। बोप्पा चोर है, और टाइम मशीन की चाल उसी पर चलती है।"
      }
     },
     {
@@ -891,39 +1039,39 @@
      "items": [
       {
        "q": {
-        "en": "Which trait fits Anand best?",
-        "hi": "आनंद पर कौन-सी विशेषता सबसे ठीक बैठती है?"
+        "en": "Who tells the story?",
+        "hi": "कहानी कौन सुनाता है?"
        },
        "options": [
         {
-         "en": "Inventive and imaginative",
-         "hi": "आविष्कारी और कल्पनाशील"
+         "en": "Anita",
+         "hi": "अनीता"
         },
         {
-         "en": "Shy and silent",
-         "hi": "शर्मीला और चुप"
+         "en": "Anand",
+         "hi": "आनंद"
         },
         {
-         "en": "Lazy and careless",
-         "hi": "आलसी और लापरवाह"
+         "en": "Papa",
+         "hi": "पापा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He keeps inventing gadgets and even tricks the thief with a quick idea.",
-        "hi": "वह लगातार यंत्र बनाता है और तुरंत सूझ से चोर को भी चकमा देता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Anand is noisy and busy, not shy.",
-         "hi": "आनंद शोर मचाने वाला और व्यस्त रहता है, शर्मीला नहीं।"
+         "en": "Anand is the inventor the story is about.",
+         "hi": "आनंद वह आविष्कारक है जिसके बारे में कहानी है।"
         },
         {
-         "en": "He works very hard on his machines, so he is not lazy.",
-         "hi": "वह अपनी मशीनों पर बहुत मेहनत करता है, इसलिए आलसी नहीं।"
+         "en": "Papa is a character, not the teller.",
+         "hi": "पापा एक पात्र हैं, कहानी सुनाने वाले नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Anita, who is fourteen, tells the story.",
+        "hi": "चौदह साल की अनीता कहानी सुनाती है।"
+       }
       },
       {
        "q": {
@@ -932,42 +1080,42 @@
        },
        "options": [
         {
-         "en": "To stop Anand from taking his tools",
-         "hi": "आनंद को उनके औज़ार लेने से रोकने के लिए"
+         "en": "To keep out thieves",
+         "hi": "चोरों से बचाने के लिए"
         },
         {
-         "en": "Because it is rusty",
-         "hi": "क्योंकि वह ज़ंग खाई है"
+         "en": "To stop Anand's experiments",
+         "hi": "आनंद के प्रयोग रोकने के लिए"
         },
         {
-         "en": "To hide a gift",
-         "hi": "उपहार छुपाने के लिए"
+         "en": "Because the box is broken",
+         "hi": "क्योंकि पेटी टूटी है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Anand takes apart gadgets for parts, so Papa hid his tools.",
-        "hi": "आनंद पुर्ज़ों के लिए यंत्र खोल लेता है, इसलिए पापा ने औज़ार छुपा दिए।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "It is about Anand, not thieves.",
+         "hi": "यह आनंद की वजह से है, चोरों की नहीं।"
+        },
         "",
         {
-         "en": "The story does not say anything about rust.",
-         "hi": "कहानी में ज़ंग का कोई ज़िक्र नहीं।"
-        },
-        {
-         "en": "No gift is mentioned in the story.",
-         "hi": "कहानी में किसी उपहार की बात नहीं।"
+         "en": "The story does not say this.",
+         "hi": "कहानी में यह नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "After the soaking, he says no to new experiments.",
+        "hi": "भीगने के बाद वह नए प्रयोगों को मना कर देते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which character would you like to be for one day? Why?",
-      "hi": "तुम एक दिन के लिए कौन-सा पात्र बनना चाहोगे? क्यों?"
+      "en": "Tap each character again. Then pick one and write two lines about the story from that person's side.",
+      "hi": "हर पात्र को फिर छुओ। फिर किसी एक को चुनो और उसकी नज़र से कहानी पर दो पंक्तियाँ लिखो।"
      }
     }
    ]

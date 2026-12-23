@@ -1,4 +1,3 @@
-import { UNCAPPED_LEFT, testingModeOn } from '@/lib/ai/daily-cap';
 import { plusOpen } from './home-plan';
 
 // W16-B4 (the proposal's M10): the tutor's use is metered per child per India day in three dimensions, each capped by
@@ -83,8 +82,7 @@ export async function tutorLimits(db: Db, accountId: string): Promise<TutorLimit
   const s = await readSettings(db);
   const base = baseOf(s);
   const plus = await plusOpen(db, accountId);
-  // Testing mode (C404): every cap is lifted; the counters still count.
-  if (await testingModeOn(db as never)) return { textTurns: UNCAPPED_LEFT, voiceMinutes: UNCAPPED_LEFT, photoDoubts: 1000, voiceSeconds: UNCAPPED_LEFT, plus, multiplier: plus ? multiplierOf(s) : 1 };
+  // Slice 0: testing mode (C404) no longer lifts a child's tutor caps.
   const multiplier = plus ? multiplierOf(s) : 1;
   const voiceSeconds = Math.round(base.voiceSeconds * multiplier);
   return {

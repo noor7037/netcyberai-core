@@ -1,7 +1,15 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
+
+// These tests drive the path for a class with no NCERT book on disk, where the syllabus comes from the database only.
+// Class 9 now has its books in reader/content, so they are hidden here to keep that path covered.
+vi.mock('@/lib/contracts/reader-books', async (original) => {
+  const m = await original<typeof import('@/lib/contracts/reader-books')>();
+  const BOOKS = m.BOOKS.filter((b) => b.classLevel !== 9);
+  return { ...m, BOOKS, bookFor: (q: Parameters<typeof m.bookFor>[0], books: readonly import('@/lib/contracts/reader-books').Book[] = BOOKS) => m.bookFor(q, books) };
+});
 
 // M2b-1 (C305): the Focus Lock's server, on the real schema through the real routes and pool. Two families, A and B.
 //   1. The focus_lock module is off until Control switches it on.
@@ -271,10 +279,10 @@ describe('the Focus Lock’s server (M2b-1, C305)', () => {
   it('a day with nothing in the plan counts as done, and a pre-primary child is not set for a phone (review of C305)', async () => {
     const C7 = 'f9000000-0000-4000-8000-0000000000a4';
     const UKG = 'f9000000-0000-4000-8000-0000000000a5';
-    await q(`insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, 'Isha', 7, 'CBSE', 'en', 'en', 'IN-KA'), ($3, $2, 'Kabir', 0, 'CBSE', 'en', 'en', 'IN-KA')`, [C7, A, UKG]);
+    await q(`insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, 'Isha', 7, 'CISCE', 'en', 'en', 'IN-KA'), ($3, $2, 'Kabir', 0, 'CBSE', 'en', 'en', 'IN-KA')`, [C7, A, UKG]);
     // A pre-primary child has no study plan, so the lock would have nothing to unlock with.
     expect((await register(parentA, PHONE_X, [UKG])).code).toBe(400);
-    // A Class 7 child with no released catalog has nothing to study today: done, with nothing pending, never held.
+    // A Class 7 child whose board has no book and no released catalog has nothing to study today: done, with nothing pending, never held.
     const dev = (await register(parentA, PHONE_X, [C7])).body.deviceId as string;
     expect((await status(childA, PHONE_X)).body.children).toEqual([{ childId: C7, firstName: 'Isha', done: true, pending: [] }]);
     await q(`delete from family.focus_devices where device_id = $1`, [dev]);
@@ -498,7 +506,7 @@ describe('the Focus Lock’s server (M2b-1, C305)', () => {
   });
 });
 
-// C538: the lock runs in its own app, NetCyberAI Focus. The parent area asks a five-minute pass for the Focus app's
+// C538: the lock runs in its own app, Focus Lock. The parent area asks a five-minute pass for the Focus app's
 // phone id, and the Focus app trades it once, on that phone, for its own family session.
 describe('the Focus app’s pass (C538)', () => {
   const pass = async (cookie: string, device: string) => {

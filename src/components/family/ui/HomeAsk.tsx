@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 // The home's first card (D1, C230-Q; the overview board's ask box): one question, one big way in. Learning first
 // (docs/family-app/09 §1): the main action is the learning loop, one thumb away.
-export function HomeAsk({ title, lead, cta, href = '/family/study', delay = 0 }: { title: string; lead: string; cta: string; href?: string; delay?: number }) {
+export function HomeAsk({ title, lead, cta, href = '/family/ask', delay = 0 }: { title: string; lead: string; cta: string; href?: string; delay?: number }) {
   return (
     <section data-family-start className="fam-card fam-section fam-rise relative overflow-hidden bg-white" style={{ ['--d' as string]: `${delay}ms` } as React.CSSProperties}>
       <span aria-hidden="true" className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-grape/10" />

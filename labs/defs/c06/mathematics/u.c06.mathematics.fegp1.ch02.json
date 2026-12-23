@@ -8,149 +8,154 @@
   {
    "n": "2.1",
    "title": "Point",
-   "labs": [],
-   "why_no_lab": "A point is an exact position with no size; a close photo of a pencil dot and the reader teach it better than a lab."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-point"
+   ]
   },
   {
    "n": "2.2",
    "title": "Line segment",
-   "labs": [],
-   "why_no_lab": "Joining two points with a ruler is best practised on real paper; the reader shows how, and the angle labs use segments as arms."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-segment"
+   ]
   },
   {
    "n": "2.3",
    "title": "Line",
-   "labs": [],
-   "why_no_lab": "That a line goes on for ever in both directions is shown best by the folded-paper crease photo and the reader."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-line"
+   ]
   },
   {
    "n": "2.4",
    "title": "Ray",
-   "labs": [],
-   "why_no_lab": "A ray (one starting point, going on for ever) is shown best by the torch-beam photo; the labs then use rays as the arms of angles."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-ray"
+   ]
   },
   {
    "n": "2.5",
    "title": "Angle: vertex and arms",
-   "labs": [],
-   "why_no_lab": "Naming the vertex and arms is learnt from the reader’s photos of scissors and a clock; the rotating-arms lab of 2.7 then lets the child turn them."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-vertex-arms"
+   ]
   },
   {
    "n": "2.6",
    "title": "Comparing angles",
-   "labs": [],
-   "why_no_lab": "Comparing by laying one angle over another is a tracing-paper activity shown by the photo sequence; comparing by measure is done in the 2.9 lab."
+   "labs": [
+    "c06-mathematics-fegp1-ch02-compare-angles"
+   ]
   },
   {
    "n": "2.7",
    "title": "Making rotating arms",
    "labs": [
     "c06-mathematics-fegp1-ch02-arms"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "2.8",
    "title": "Special types of angles: right and straight",
    "labs": [
     "c06-mathematics-fegp1-ch02-right-angle"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "2.9",
    "title": "Measuring angles with a protractor",
    "labs": [
     "c06-mathematics-fegp1-ch02-protractor"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "2.10",
    "title": "Drawing angles",
    "labs": [
     "c06-mathematics-fegp1-ch02-draw-angle"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "2.11",
    "title": "Types of angles and their measures",
    "labs": [
     "c06-mathematics-fegp1-ch02-angle-types"
-   ],
-   "why_no_lab": null
+   ]
   }
  ],
  "labs": [
   {
    "id": "c06-mathematics-fegp1-ch02-arms",
    "topic": "2.7",
-   "template": "shapes",
-   "title": {
-    "en": "Rotating arms make an angle",
-    "hi": "घूमती भुजाएँ कोण बनाती हैं"
-   },
+   "template": "arms",
    "minutes": 5,
-   "level": "core",
+   "level": "easy",
+   "title": {
+    "en": "Turn the arm and make an angle",
+    "hi": "भुजा घुमाओ और कोण बनाओ"
+   },
    "config": {
-    "mode": "angle",
-    "task": "make",
-    "given": {
-     "angles": [
-      120
-     ]
-    }
+    "open": 40,
+    "step": 10
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Arm OA stays still. You will turn arm OB further and further away from OA. What happens to the angle?",
-      "hi": "भुजा OA अपनी जगह रहती है। तुम भुजा OB को OA से और दूर घुमाओगे। कोण का क्या होगा?"
+      "en": "The arm OB starts 40 degrees away from OA. Each tap opens it 10 more degrees. How many taps to reach 70 degrees?",
+      "hi": "भुजा OB, OA से ४० अंश दूर शुरू होती है। हर टैप उसे १० अंश और खोलता है। ७० अंश तक पहुँचने में कितने टैप?"
      },
      "options": [
       {
-       "id": "big",
-       "en": "It gets bigger",
-       "hi": "वह बड़ा होता जाएगा"
+       "id": "2",
+       "en": "Two",
+       "hi": "दो"
       },
       {
-       "id": "small",
-       "en": "It gets smaller",
-       "hi": "वह छोटा होता जाएगा"
+       "id": "7",
+       "en": "Seven",
+       "hi": "सात"
       },
       {
-       "id": "same",
-       "en": "It stays the same",
-       "hi": "वह वैसा ही रहेगा"
+       "id": "3",
+       "en": "Three",
+       "hi": "तीन"
       }
      ],
-     "answer": "big"
+     "answer": "3"
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "measured:*",
+     "target": "wider",
+     "expect": "opened:50",
      "say": {
-      "en": "Drag point B to turn arm OB. Watch the number of degrees.",
-      "hi": "बिंदु B को खिसकाकर भुजा OB घुमाओ। अंशों की संख्या पर नज़र रखो।"
+      "en": "Tap wider once. The readout should say 50 degrees.",
+      "hi": "एक बार ज़्यादा खोलो दबाओ। पठन ५० अंश दिखाना चाहिए।"
      }
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "constructed",
+     "target": "wider",
+     "expect": "opened:60",
      "say": {
-      "en": "Now turn arm OB until the angle is exactly 120°.",
-      "hi": "अब भुजा OB को तब तक घुमाओ जब तक कोण ठीक 120° न हो जाए।"
+      "en": "Tap again. Now 60.",
+      "hi": "फिर दबाओ। अब ६०।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened:70",
+     "say": {
+      "en": "One more tap to 70.",
+      "hi": "एक और टैप, ७० तक।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "An angle is the amount of turn between two arms that start at the same point, the vertex O. The more you turn arm OB away from OA, the bigger the angle. The length of the arms does not change the angle; only the turn does.",
-      "hi": "कोण दो भुजाओं के बीच के घुमाव की मात्रा है, जो एक ही बिंदु, शीर्ष O, से शुरू होती हैं। भुजा OB को OA से जितना ज़्यादा घुमाओगे, कोण उतना बड़ा होगा। भुजाओं की लंबाई से कोण नहीं बदलता; केवल घुमाव से बदलता है।"
+      "en": "Each tap is a turn of the same arm about the same vertex, so the opening grows by the same amount every time. Turning is what makes an angle: a quarter turn is 90 degrees, a half turn is 180.",
+      "hi": "हर टैप उसी भुजा का उसी शीर्ष पर घुमाव है, इसलिए खुलाव हर बार बराबर बढ़ता है। घुमाव ही कोण बनाता है: चौथाई घुमाव ९० अंश, आधा घुमाव १८०।"
      }
     },
     {
@@ -158,74 +163,74 @@
      "items": [
       {
        "q": {
-        "en": "Two angles have the same turn, but one has longer arms. Which is bigger?",
-        "hi": "दो कोणों में घुमाव बराबर है, पर एक की भुजाएँ लंबी हैं। कौन-सा बड़ा है?"
+        "en": "Starting at 40 degrees and tapping wider four times with a 10 degree step, what do you get?",
+        "hi": "४० अंश से शुरू करके १० अंश के कदम से चार बार ज़्यादा खोलो दबाओ, तो क्या मिलेगा?"
        },
        "options": [
         {
-         "en": "They are equal",
-         "hi": "दोनों बराबर हैं"
+         "en": "44 degrees",
+         "hi": "४४ अंश"
         },
         {
-         "en": "The one with longer arms",
-         "hi": "लंबी भुजाओं वाला"
+         "en": "50 degrees",
+         "hi": "५० अंश"
         },
         {
-         "en": "The one with shorter arms",
-         "hi": "छोटी भुजाओं वाला"
+         "en": "80 degrees",
+         "hi": "८० अंश"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "An angle measures the turn, not the length of the arms.",
-        "hi": "कोण घुमाव को मापता है, भुजाओं की लंबाई को नहीं।"
+        "en": "40 plus four steps of 10 is 80.",
+        "hi": "४० में १० के चार कदम जोड़ो, ८०।"
        },
        "wrong": [
-        "",
         {
-         "en": "Longer arms only look bigger; the opening between them is the same.",
-         "hi": "लंबी भुजाएँ केवल बड़ी दिखती हैं; उनके बीच का खुलाव वही है।"
+         "en": "44 adds the tap count, not the step.",
+         "hi": "४४ में टैप की गिनती जुड़ती है, कदम नहीं।"
         },
         {
-         "en": "Shorter arms do not shrink the turn; the turn is the same.",
-         "hi": "छोटी भुजाएँ घुमाव को कम नहीं करतीं; घुमाव वही है।"
-        }
+         "en": "50 is one tap, not four.",
+         "hi": "५० एक टैप है, चार नहीं।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "What is the point O, where the two arms meet, called?",
-        "hi": "बिंदु O, जहाँ दोनों भुजाएँ मिलती हैं, क्या कहलाता है?"
+        "en": "What stays the same as the arm turns?",
+        "hi": "भुजा घूमने पर क्या वही रहता है?"
        },
        "options": [
         {
+         "en": "The opening",
+         "hi": "खुलाव"
+        },
+        {
+         "en": "The name of the angle",
+         "hi": "कोण का नाम"
+        },
+        {
          "en": "The vertex",
          "hi": "शीर्ष"
-        },
-        {
-         "en": "An arm",
-         "hi": "एक भुजा"
-        },
-        {
-         "en": "A ray",
-         "hi": "एक किरण"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "The common starting point of the two arms is the vertex of the angle.",
-        "hi": "दोनों भुजाओं का साझा आरंभ बिंदु कोण का शीर्ष होता है।"
+        "en": "The vertex is fixed; the opening and the name change with the turn.",
+        "hi": "शीर्ष स्थिर है; खुलाव और नाम घुमाव के साथ बदलते हैं।"
        },
        "wrong": [
-        "",
         {
-         "en": "An arm is one of the two rays, not the point where they meet.",
-         "hi": "भुजा दो किरणों में से एक है, वह बिंदु नहीं जहाँ वे मिलती हैं।"
+         "en": "The opening grows with every tap.",
+         "hi": "खुलाव हर टैप पर बढ़ता है।"
         },
         {
-         "en": "A ray starts at a point and goes on; O is only the starting point.",
-         "hi": "किरण एक बिंदु से शुरू होकर आगे जाती है; O केवल आरंभ बिंदु है।"
-        }
+         "en": "The name changes when the opening passes 90.",
+         "hi": "खुलाव ९० पार करते ही नाम बदलता है।"
+        },
+        ""
        ]
       }
      ]
@@ -233,8 +238,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Make the arms open like scissors, a door and a clock at 4 o’clock. Which angle is the biggest?",
-      "hi": "अब ख़ुद आज़माओ। भुजाओं को कैंची, दरवाज़े और 4 बजे की घड़ी जैसा खोलो। कौन-सा कोण सबसे बड़ा है?"
+      "en": "Keep tapping to 180 and watch the name change from acute to right to obtuse to straight.",
+      "hi": "१८० तक दबाते रहो और नाम बदलते देखो: न्यून से समकोण, फिर ओब्ट्यूस, फिर आसान।"
      }
     }
    ]
@@ -242,62 +247,75 @@
   {
    "id": "c06-mathematics-fegp1-ch02-right-angle",
    "topic": "2.8",
-   "template": "shapes",
-   "title": {
-    "en": "A right angle: a quarter turn",
-    "hi": "समकोण: चौथाई चक्कर"
-   },
+   "template": "arms",
    "minutes": 5,
-   "level": "core",
+   "level": "easy",
+   "title": {
+    "en": "The right angle is a quarter turn",
+    "hi": "समकोण चौथाई घुमाव है"
+   },
    "config": {
-    "mode": "angle",
-    "task": "make",
-    "given": {
-     "angles": [
-      90
-     ]
-    }
+    "open": 60,
+    "step": 10
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A full turn brings arm OB all the way round to OA again. What part of a full turn is a right angle, like the corner of a book?",
-      "hi": "पूरा चक्कर भुजा OB को घुमाकर फिर से OA पर ले आता है। समकोण, जैसे किताब का कोना, पूरे चक्कर का कौन-सा भाग है?"
+      "en": "The arm starts at 60 degrees. How many taps of 10 degrees to reach a right angle?",
+      "hi": "भुजा ६० अंश से शुरू होती है। समकोण तक पहुँचने के लिए १० अंश के कितने टैप?"
      },
      "options": [
       {
-       "id": "quarter",
-       "en": "A quarter turn",
-       "hi": "चौथाई चक्कर"
+       "id": "3",
+       "en": "Three",
+       "hi": "तीन"
       },
       {
-       "id": "half",
-       "en": "A half turn",
-       "hi": "आधा चक्कर"
+       "id": "9",
+       "en": "Nine",
+       "hi": "नौ"
       },
       {
-       "id": "third",
-       "en": "A third of a turn",
-       "hi": "चक्कर का तिहाई"
+       "id": "4",
+       "en": "Four",
+       "hi": "चार"
       }
      ],
-     "answer": "quarter"
+     "answer": "3"
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "constructed",
+     "target": "wider",
+     "expect": "opened:70",
      "say": {
-      "en": "Drag point B until arm OB stands straight up from OA: exactly 90°.",
-      "hi": "बिंदु B को तब तक खिसकाओ जब तक भुजा OB, OA पर सीधी खड़ी न हो जाए: ठीक 90°।"
+      "en": "Tap wider once.",
+      "hi": "एक बार ज़्यादा खोलो दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened:80",
+     "say": {
+      "en": "Again.",
+      "hi": "फिर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened:90",
+     "say": {
+      "en": "The third tap reaches 90. Watch the little square appear at the vertex.",
+      "hi": "तीसरा टैप ९० पर पहुँचता है। शीर्ष पर छोटा वर्ग बनते देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A full turn is 360°. A right angle is a quarter of it: 360 ÷ 4 = 90°. Two right angles together make a straight angle of 180°, a half turn, where the two arms lie on one straight line.",
-      "hi": "पूरा चक्कर 360° का होता है। समकोण उसका चौथाई है: 360 ÷ 4 = 90°। दो समकोण मिलकर 180° का ऋजु कोण बनाते हैं, यानी आधा चक्कर, जिसमें दोनों भुजाएँ एक ही सीधी रेखा पर होती हैं।"
+      "en": "At exactly 90 degrees the two arms are a quarter turn apart, and the angle is called a right angle. The small square at the vertex is the mark for a right angle, so nobody has to measure it again. A straight angle is 180 degrees: half a turn, with the arms in one line.",
+      "hi": "ठीक ९० अंश पर दोनों भुजाएँ चौथाई घुमाव की दूरी पर होती हैं, और उस कोण को समकोण कहते हैं। शीर्ष पर छोटा वर्ग समकोण का चिह्न है, इसलिए दोबारा नापना नहीं पड़ता। आसान कोण १८० अंश है: आधा घुमाव, जिसमें भुजाएँ एक सीध में होती हैं।"
      }
     },
     {
@@ -305,64 +323,73 @@
      "items": [
       {
        "q": {
-        "en": "How many right angles make a straight angle?",
-        "hi": "कितने समकोण मिलकर ऋजु कोण बनाते हैं?"
+        "en": "What is the mark drawn at the vertex of a right angle?",
+        "hi": "समकोण के शीर्ष पर कौन-सा चिह्न बनता है?"
        },
        "options": [
-        "2",
-        "4",
-        "3"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "90° + 90° = 180°, a straight angle.",
-        "hi": "90° + 90° = 180°, एक ऋजु कोण।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "4 right angles make 360°, a full turn, not a straight angle.",
-         "hi": "4 समकोण से 360° बनता है, पूरा चक्कर, ऋजु कोण नहीं।"
+         "en": "A small triangle",
+         "hi": "छोटा त्रिभुज"
         },
         {
-         "en": "3 right angles make 270°, more than a straight line.",
-         "hi": "3 समकोण से 270° बनता है, सीधी रेखा से ज़्यादा।"
+         "en": "A small square",
+         "hi": "छोटा वर्ग"
+        },
+        {
+         "en": "A small circle",
+         "hi": "छोटा वृत्त"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The square corner marks a quarter turn without a number.",
+        "hi": "वर्ग वाला कोना बिना अंक के चौथाई घुमाव बताता है।"
+       },
+       "wrong": [
+        {
+         "en": "A triangle is not the right-angle mark.",
+         "hi": "त्रिभुज समकोण का चिह्न नहीं है।"
+        },
+        "",
+        {
+         "en": "A circle marks a whole turn, not a right angle.",
+         "hi": "वृत्त पूरा घुमाव बताता है, समकोण नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "Which of these has a right angle?",
-        "hi": "इनमें से किसमें समकोण है?"
+        "en": "How many right angles make a straight angle?",
+        "hi": "कितने समकोण मिलकर आसान कोण बनाते हैं?"
        },
        "options": [
         {
-         "en": "The corner of a postcard",
-         "hi": "पोस्टकार्ड का कोना"
+         "en": "One",
+         "hi": "एक"
         },
         {
-         "en": "An open pair of scissors",
-         "hi": "खुली हुई कैंची"
+         "en": "Two",
+         "hi": "दो"
         },
         {
-         "en": "The tip of a samosa",
-         "hi": "समोसे की नोक"
+         "en": "Three",
+         "hi": "तीन"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A postcard is a rectangle, and every corner of a rectangle is 90°.",
-        "hi": "पोस्टकार्ड आयताकार है, और आयत का हर कोना 90° का होता है।"
+        "en": "90 and 90 make 180, so two right angles make a straight angle.",
+        "hi": "९० और ९० मिलकर १८०, इसलिए दो समकोण आसान कोण बनाते हैं।"
        },
        "wrong": [
+        {
+         "en": "One right angle is 90, not 180.",
+         "hi": "एक समकोण ९० है, १८० नहीं।"
+        },
         "",
         {
-         "en": "Scissors can open to any angle; usually they make a small, acute angle.",
-         "hi": "कैंची किसी भी कोण तक खुल सकती है; आमतौर पर वह छोटा, न्यून कोण बनाती है।"
-        },
-        {
-         "en": "The tip of a samosa is sharp, less than 90°.",
-         "hi": "समोसे की नोक नुकीली होती है, 90° से कम।"
+         "en": "Three right angles would be 270.",
+         "hi": "तीन समकोण २७० होंगे।"
         }
        ]
       }
@@ -371,8 +398,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Turn arm OB to make a straight angle of 180°. Then find right angles in your room.",
-      "hi": "अब ख़ुद आज़माओ। भुजा OB घुमाकर 180° का ऋजु कोण बनाओ। फिर अपने कमरे में समकोण ढूँढो।"
+      "en": "Carry on past 90 to 180 and count how many right angles fit in a straight line.",
+      "hi": "९० से आगे १८० तक जाओ और गिनो कि सीधी रेखा में कितने समकोण आते हैं।"
      }
     }
    ]
@@ -380,71 +407,84 @@
   {
    "id": "c06-mathematics-fegp1-ch02-protractor",
    "topic": "2.9",
-   "template": "shapes",
-   "title": {
-    "en": "Measure an angle with a protractor",
-    "hi": "चाँदे से कोण मापो"
-   },
+   "template": "anglemeasure",
    "minutes": 6,
-   "level": "core",
+   "level": "mid",
+   "title": {
+    "en": "Measure the turn in degrees",
+    "hi": "घुमाव को अंशों में नापो"
+   },
    "config": {
-    "mode": "angle",
-    "task": "measure",
-    "given": {
-     "angles": [
-      65
-     ]
-    }
+    "step": 45,
+    "start": 0
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A protractor has two scales, one inside and one outside. Which scale should you read?",
-      "hi": "चाँदे पर दो पैमाने होते हैं, एक भीतर और एक बाहर। तुम्हें कौन-सा पैमाना पढ़ना चाहिए?"
+      "en": "Each tap turns the moving ruler by 45 degrees. How many taps make a quarter turn?",
+      "hi": "हर टैप चलती पट्टी को ४५ अंश घुमाता है। चौथाई घुमाव के लिए कितने टैप?"
      },
      "options": [
       {
-       "id": "zero",
-       "en": "The one that starts at 0 on arm OA",
-       "hi": "वह जो भुजा OA पर 0 से शुरू होता है"
+       "id": "45",
+       "en": "Forty five",
+       "hi": "पैंतालीस"
       },
       {
-       "id": "outer",
-       "en": "Always the outer one",
-       "hi": "हमेशा बाहर वाला"
+       "id": "2",
+       "en": "Two",
+       "hi": "दो"
       },
       {
-       "id": "big",
-       "en": "The one with the bigger number",
-       "hi": "जिस पर बड़ी संख्या हो"
+       "id": "4",
+       "en": "Four",
+       "hi": "चार"
       }
      ],
-     "answer": "zero"
+     "answer": "2"
     },
     {
      "kind": "do",
-     "target": "tool:protractor",
-     "expect": "measured:*",
+     "target": "add",
+     "expect": "measured:45",
      "say": {
-      "en": "Tap the protractor to place its centre on the vertex O.",
-      "hi": "चाँदे पर टैप करो ताकि उसका केंद्र शीर्ष O पर रखा जाए।"
+      "en": "Tap to turn once. Read the number of degrees.",
+      "hi": "एक बार घुमाने के लिए दबाओ। अंशों की संख्या पढ़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "add",
+     "expect": "measured:90",
      "say": {
-      "en": "Read where arm OB crosses the scale that starts at 0 on OA. Choose the angle.",
-      "hi": "देखो कि भुजा OB उस पैमाने को कहाँ काटती है जो OA पर 0 से शुरू होता है। कोण चुनो।"
+      "en": "Turn again. You should be at a quarter turn.",
+      "hi": "फिर घुमाओ। अब चौथाई घुमाव पर होना चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:135",
+     "say": {
+      "en": "One more turn, past the quarter.",
+      "hi": "एक और घुमाव, चौथाई से आगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:180",
+     "say": {
+      "en": "Turn once more. The two rulers now make one straight line.",
+      "hi": "एक बार और घुमाओ। अब दोनों पट्टियाँ एक सीध बनाती हैं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Put the centre of the protractor on the vertex and its base line along one arm. Start from the 0 that lies on that arm and count up to the other arm. Reading the other scale gives 180° minus the true angle, a common mistake.",
-      "hi": "चाँदे का केंद्र शीर्ष पर और उसकी आधार रेखा एक भुजा पर रखो। उस भुजा पर पड़े 0 से शुरू करो और दूसरी भुजा तक गिनो। दूसरा पैमाना पढ़ने पर 180° में से असली कोण घटा हुआ मिलता है, यह एक आम ग़लती है।"
+      "en": "A protractor measures the turn, not the length of the arms: the numbers come from how far the moving arm has swung from the fixed one. A quarter turn is 90 degrees, a half turn 180, a full turn 360.",
+      "hi": "चाँदा घुमाव नापता है, भुजाओं की लंबाई नहीं: अंक इससे आते हैं कि चलती भुजा टिकी भुजा से कितनी दूर घूमी है। चौथाई घुमाव ९० अंश, आधा घुमाव १८०, पूरा घुमाव ३६०।"
      }
     },
     {
@@ -452,73 +492,73 @@
      "items": [
       {
        "q": {
-        "en": "An angle looks small, but you read 115° on the protractor. What went wrong?",
-        "hi": "कोण छोटा दिखता है, पर तुमने चाँदे पर 115° पढ़ा। क्या ग़लत हुआ?"
+        "en": "The moving arm has turned two steps of 45 degrees. What does the protractor read?",
+        "hi": "चलती भुजा ४५ अंश के दो कदम घूमी है। चाँदा क्या दिखाएगा?"
        },
        "options": [
         {
-         "en": "I read the wrong scale",
-         "hi": "मैंने ग़लत पैमाना पढ़ा"
+         "en": "90 degrees",
+         "hi": "९० अंश"
         },
         {
-         "en": "Nothing, it is right",
-         "hi": "कुछ नहीं, यह सही है"
+         "en": "45 degrees",
+         "hi": "४५ अंश"
         },
         {
-         "en": "The arms are too short",
-         "hi": "भुजाएँ बहुत छोटी हैं"
+         "en": "180 degrees",
+         "hi": "१८० अंश"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A small (acute) angle is less than 90°. 115° = 180° − 65°, the reading from the other scale.",
-        "hi": "छोटा (न्यून) कोण 90° से कम होता है। 115° = 180° − 65°, यह दूसरे पैमाने की रीडिंग है।"
+        "en": "45 and 45 make 90, a quarter turn.",
+        "hi": "४५ और ४५ मिलकर ९०, चौथाई घुमाव।"
        },
        "wrong": [
         "",
         {
-         "en": "An angle that looks smaller than a right angle cannot be 115°.",
-         "hi": "जो कोण समकोण से छोटा दिखे, वह 115° नहीं हो सकता।"
+         "en": "45 is one step, not two.",
+         "hi": "४५ एक कदम है, दो नहीं।"
         },
         {
-         "en": "Short arms can be extended with a ruler; they do not change the reading.",
-         "hi": "छोटी भुजाओं को रूलर से बढ़ाया जा सकता है; इससे रीडिंग नहीं बदलती।"
+         "en": "180 is four steps.",
+         "hi": "१८० चार कदम हैं।"
         }
        ]
       },
       {
        "q": {
-        "en": "Where must the centre of the protractor go?",
-        "hi": "चाँदे का केंद्र कहाँ रखना चाहिए?"
+        "en": "Two angles look the same size but one has longer arms. What does the protractor say?",
+        "hi": "दो कोण एक जैसे दिखते हैं पर एक की भुजाएँ लंबी हैं। चाँदा क्या कहेगा?"
        },
        "options": [
         {
-         "en": "On the vertex",
-         "hi": "शीर्ष पर"
+         "en": "The same number of degrees for both",
+         "hi": "दोनों के लिए बराबर अंश"
         },
         {
-         "en": "At the end of arm OB",
-         "hi": "भुजा OB के सिरे पर"
+         "en": "More degrees for the longer arms",
+         "hi": "लंबी भुजाओं के लिए ज़्यादा अंश"
         },
         {
-         "en": "Anywhere inside the angle",
-         "hi": "कोण के भीतर कहीं भी"
+         "en": "Fewer degrees for the longer arms",
+         "hi": "लंबी भुजाओं के लिए कम अंश"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Angles are measured from the vertex, so the centre goes exactly on it.",
-        "hi": "कोण शीर्ष से मापे जाते हैं, इसलिए केंद्र ठीक उसी पर रखा जाता है।"
+        "en": "The measure is the turn between the arms, so arm length does not change it.",
+        "hi": "नाप भुजाओं के बीच का घुमाव है, इसलिए भुजा की लंबाई उसे नहीं बदलती।"
        },
        "wrong": [
         "",
         {
-         "en": "The end of an arm is not where the turn happens.",
-         "hi": "भुजा का सिरा वह जगह नहीं जहाँ घुमाव होता है।"
+         "en": "Longer arms do not add degrees.",
+         "hi": "लंबी भुजाएँ अंश नहीं बढ़ातीं।"
         },
         {
-         "en": "Off the vertex, the scale does not line up with the arms and the reading is wrong.",
-         "hi": "शीर्ष से हटकर रखने पर पैमाना भुजाओं से मेल नहीं खाता और रीडिंग ग़लत होती है।"
+         "en": "Longer arms do not take degrees away.",
+         "hi": "लंबी भुजाएँ अंश घटाती भी नहीं।"
         }
        ]
       }
@@ -527,8 +567,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Drag point B to a new angle, place the protractor and read it again.",
-      "hi": "अब ख़ुद आज़माओ। बिंदु B को नए कोण पर खिसकाओ, चाँदा रखो और फिर से पढ़ो।"
+      "en": "Turn all the way round to 360 and check that the arm comes back to where it started.",
+      "hi": "३६० तक पूरा चक्कर घुमाओ और देखो कि भुजा वहीं लौट आती है जहाँ से शुरू हुई थी।"
      }
     }
    ]
@@ -536,71 +576,93 @@
   {
    "id": "c06-mathematics-fegp1-ch02-draw-angle",
    "topic": "2.10",
-   "template": "shapes",
+   "template": "anglemeasure",
+   "minutes": 6,
+   "level": "mid",
    "title": {
-    "en": "Draw an angle of 75°",
-    "hi": "75° का कोण बनाओ"
+    "en": "Draw an angle of 75 degrees",
+    "hi": "७५ अंश का कोण बनाओ"
    },
-   "minutes": 5,
-   "level": "core",
    "config": {
-    "mode": "angle",
-    "task": "make",
-    "given": {
-     "angles": [
-      75
-     ]
-    }
+    "step": 15,
+    "start": 0
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "tool:protractor",
-     "expect": "measured:*",
-     "say": {
-      "en": "Tap the protractor to put it on the angle, centre on O.",
-      "hi": "चाँदे पर टैप करके उसे कोण पर रखो, केंद्र O पर।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "75° is between which two marks you know well?",
-      "hi": "75° किन दो जाने-पहचाने निशानों के बीच है?"
+      "en": "Each tap turns the ruler 15 degrees. How many taps make 75 degrees?",
+      "hi": "हर टैप पट्टी को १५ अंश घुमाता है। ७५ अंश के लिए कितने टैप?"
      },
      "options": [
       {
-       "id": "60-90",
-       "en": "Between 60° and 90°",
-       "hi": "60° और 90° के बीच"
+       "id": "7",
+       "en": "Seven",
+       "hi": "सात"
       },
       {
-       "id": "90-120",
-       "en": "Between 90° and 120°",
-       "hi": "90° और 120° के बीच"
+       "id": "15",
+       "en": "Fifteen",
+       "hi": "पंद्रह"
       },
       {
-       "id": "30-60",
-       "en": "Between 30° and 60°",
-       "hi": "30° और 60° के बीच"
+       "id": "5",
+       "en": "Five",
+       "hi": "पाँच"
       }
      ],
-     "answer": "60-90"
+     "answer": "5"
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "constructed",
+     "target": "add",
+     "expect": "measured:15",
      "say": {
-      "en": "Drag point B along the scale that starts at 0 on OA until it reads 75°.",
-      "hi": "बिंदु B को OA पर 0 से शुरू होने वाले पैमाने पर तब तक खिसकाओ जब तक 75° न दिखे।"
+      "en": "Tap once: 15 degrees.",
+      "hi": "एक बार दबाओ: १५ अंश।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:30",
+     "say": {
+      "en": "Tap again: 30.",
+      "hi": "फिर दबाओ: ३०।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:45",
+     "say": {
+      "en": "Again: 45, half of a right angle.",
+      "hi": "फिर: ४५, समकोण का आधा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:60",
+     "say": {
+      "en": "Again: 60.",
+      "hi": "फिर: ६०।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add",
+     "expect": "measured:75",
+     "say": {
+      "en": "One more tap lands exactly on 75. Stop here.",
+      "hi": "एक और टैप ठीक ७५ पर पहुँचता है। यहीं रुको।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "To draw an angle, draw one arm, put the protractor’s centre on its end and its 0 on the arm. Count up on that scale to 75°, mark a point, and join it to the vertex. 75° is less than 90°, so it is an acute angle.",
-      "hi": "कोण बनाने के लिए एक भुजा खींचो, चाँदे का केंद्र उसके सिरे पर और 0 भुजा पर रखो। उसी पैमाने पर 75° तक गिनो, एक बिंदु लगाओ और उसे शीर्ष से मिलाओ। 75° का कोण 90° से कम है, इसलिए यह न्यून कोण है।"
+      "en": "To draw an angle you fix the first arm, choose the number of degrees, and turn the second arm until the protractor reads that number. Five steps of 15 degrees reach 75, and the drawing is the angle itself, not a picture of one.",
+      "hi": "कोण बनाने के लिए पहली भुजा टिकाओ, अंशों की संख्या चुनो, और दूसरी भुजा तब तक घुमाओ जब तक चाँदा वह संख्या न दिखाए। १५ अंश के पाँच कदम ७५ तक पहुँचते हैं, और चित्र ख़ुद कोण है, उसकी तस्वीर नहीं।"
      }
     },
     {
@@ -608,38 +670,74 @@
      "items": [
       {
        "q": {
-        "en": "You want 75° but your arm points at 105° on the same scale. What should you do?",
-        "hi": "तुम्हें 75° चाहिए, पर उसी पैमाने पर भुजा 105° दिखा रही है। क्या करना चाहिए?"
+        "en": "You need an angle of 60 degrees and each tap is 15. How many taps?",
+        "hi": "६० अंश का कोण चाहिए और हर टैप १५ का है। कितने टैप?"
        },
        "options": [
         {
-         "en": "Turn arm OB back towards OA",
-         "hi": "भुजा OB को OA की ओर वापस घुमाओ"
+         "en": "Six",
+         "hi": "छह"
         },
         {
-         "en": "Turn it further away from OA",
-         "hi": "उसे OA से और दूर घुमाओ"
+         "en": "Two",
+         "hi": "दो"
         },
         {
-         "en": "Make the arm longer",
-         "hi": "भुजा को लंबा करो"
+         "en": "Four",
+         "hi": "चार"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "105° is too big by 30°, so close the angle by turning OB towards OA.",
-        "hi": "105° में 30° ज़्यादा हैं, इसलिए OB को OA की ओर घुमाकर कोण छोटा करो।"
+        "en": "60 divided by 15 is 4.",
+        "hi": "६० में १५ चार बार आता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Turning further makes the angle even bigger than 105°.",
-         "hi": "और दूर घुमाने से कोण 105° से भी बड़ा हो जाएगा।"
+         "en": "Six taps would be 90.",
+         "hi": "छह टैप ९० होंगे।"
         },
         {
-         "en": "Arm length does not change the angle.",
-         "hi": "भुजा की लंबाई से कोण नहीं बदलता।"
+         "en": "Two taps would be 30.",
+         "hi": "दो टैप ३० होंगे।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "What must stay fixed while you turn the arm to draw the angle?",
+        "hi": "कोण बनाते समय भुजा घुमाते हुए क्या स्थिर रहना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "The second arm",
+         "hi": "दूसरी भुजा"
+        },
+        {
+         "en": "Neither arm",
+         "hi": "कोई भुजा नहीं"
+        },
+        {
+         "en": "The first arm and the vertex",
+         "hi": "पहली भुजा और शीर्ष"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The first arm and the vertex hold still; only the second arm turns.",
+        "hi": "पहली भुजा और शीर्ष टिके रहते हैं; सिर्फ़ दूसरी भुजा घूमती है।"
+       },
+       "wrong": [
+        {
+         "en": "The second arm is the one that moves.",
+         "hi": "दूसरी भुजा ही घूमती है।"
+        },
+        {
+         "en": "If both moved, the angle would not be fixed.",
+         "hi": "दोनों हिलें तो कोण तय नहीं रहेगा।"
+        },
+        ""
        ]
       }
      ]
@@ -647,8 +745,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Draw angles of 30°, 150° and 180°. Say whether each is acute, obtuse or straight.",
-      "hi": "अब ख़ुद आज़माओ। 30°, 150° और 180° के कोण बनाओ। बताओ कि हर एक न्यून, अधिक या ऋजु है।"
+      "en": "Reset and draw 30, then 120, then 165. Say each one's name as you land on it.",
+      "hi": "शुरू से करके ३०, फिर १२०, फिर १६५ बनाओ। हर बार पहुँचकर उसका नाम बोलो।"
      }
     }
    ]
@@ -656,84 +754,93 @@
   {
    "id": "c06-mathematics-fegp1-ch02-angle-types",
    "topic": "2.11",
-   "template": "shapes",
-   "title": {
-    "en": "Kinds of angles by their measure",
-    "hi": "माप के अनुसार कोणों के प्रकार"
-   },
+   "template": "arms",
    "minutes": 7,
-   "level": "core",
+   "level": "mid",
+   "title": {
+    "en": "Acute, right, obtuse, straight",
+    "hi": "न्यून, समकोण, अधिक कोण, ऋजु कोण"
+   },
    "config": {
-    "mode": "angle",
-    "task": "types"
+    "open": 30,
+    "step": 30
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "drag:B",
-     "expect": "answered:right",
-     "say": {
-      "en": "Drag point B to make an acute angle, less than 90°.",
-      "hi": "बिंदु B को खिसकाकर न्यून कोण बनाओ, 90° से कम।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "drag:B",
-     "expect": "answered:right",
-     "say": {
-      "en": "Now make a right angle, exactly 90°.",
-      "hi": "अब समकोण बनाओ, ठीक 90°।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Next you must make an obtuse angle. What is its size?",
-      "hi": "अब तुम्हें अधिक कोण बनाना है। उसका माप कितना होता है?"
+      "en": "The arm starts at 30 degrees. Each tap adds 30. Which angle type do you reach at exactly 90?",
+      "hi": "भुजा ३० अंश से शुरू होती है। हर टैप ३० जोड़ता है। ठीक ९० पर कौन-सा कोण मिलता है?"
      },
      "options": [
       {
-       "id": "90-180",
-       "en": "Between 90° and 180°",
-       "hi": "90° और 180° के बीच"
+       "id": "r",
+       "en": "Right",
+       "hi": "समकोण"
       },
       {
-       "id": "lt90",
-       "en": "Less than 90°",
-       "hi": "90° से कम"
+       "id": "a",
+       "en": "Acute",
+       "hi": "न्यून"
       },
       {
-       "id": "gt180",
-       "en": "More than 180°",
-       "hi": "180° से ज़्यादा"
+       "id": "o",
+       "en": "Obtuse",
+       "hi": "ओब्ट्यूस"
       }
      ],
-     "answer": "90-180"
+     "answer": "r"
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "answered:right",
+     "target": "wider",
+     "expect": "opened:60",
      "say": {
-      "en": "Make an obtuse angle.",
-      "hi": "अधिक कोण बनाओ।"
+      "en": "Tap once to 60. Still acute, but wider.",
+      "hi": "एक टैप से ६०। अभी भी न्यून, पर ज़्यादा खुला।"
      }
     },
     {
      "kind": "do",
-     "target": "drag:B",
-     "expect": "answered:right",
+     "target": "wider",
+     "expect": "opened:90",
      "say": {
-      "en": "Now make a straight angle: the arms on one straight line.",
-      "hi": "अब ऋजु कोण बनाओ: दोनों भुजाएँ एक सीधी रेखा पर।"
+      "en": "Tap to 90. The square appears: a right angle.",
+      "hi": "९० तक दबाओ। वर्ग बनता है: समकोण।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened:120",
+     "say": {
+      "en": "Past 90 to 120. The name changes to obtuse.",
+      "hi": "९० से आगे १२०। नाम ओब्ट्यूस हो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened:150",
+     "say": {
+      "en": "To 150, still obtuse.",
+      "hi": "१५० तक, अभी भी ओब्ट्यूस।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "straight",
+     "say": {
+      "en": "The last tap reaches 180: a straight angle.",
+      "hi": "आख़िरी टैप १८० पर: आसान कोण।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Angles are named by their size: acute is less than 90°, right is exactly 90°, obtuse is between 90° and 180°, straight is exactly 180°, and reflex is between 180° and 360°.",
-      "hi": "कोणों के नाम उनके माप से होते हैं: न्यून कोण 90° से कम, समकोण ठीक 90°, अधिक कोण 90° और 180° के बीच, ऋजु कोण ठीक 180°, और प्रतिवर्ती कोण 180° और 360° के बीच होता है।"
+      "en": "Under 90 degrees the angle is acute, exactly 90 is a right angle, between 90 and 180 it is obtuse, and exactly 180 is a straight angle. The name is decided by the measure, so the picture, the number and the word always agree.",
+      "hi": "९० अंश से कम कोण न्यून है, ठीक ९० समकोण, ९० और १८० के बीच ओब्ट्यूस, और ठीक १८० आसान कोण। नाम नाप से तय होता है, इसलिए चित्र, अंक और शब्द हमेशा एक ही बात कहते हैं।"
      }
     },
     {
@@ -741,73 +848,73 @@
      "items": [
       {
        "q": {
-        "en": "What kind of angle is 140°?",
-        "hi": "140° कैसा कोण है?"
+        "en": "An angle measures 140 degrees. What type is it?",
+        "hi": "एक कोण १४० अंश का है। वह कौन-सा प्रकार है?"
        },
        "options": [
         {
+         "en": "Right",
+         "hi": "समकोण"
+        },
+        {
          "en": "Obtuse",
-         "hi": "अधिक कोण"
+         "hi": "ओब्ट्यूस"
         },
         {
          "en": "Acute",
-         "hi": "न्यून कोण"
-        },
-        {
-         "en": "Reflex",
-         "hi": "प्रतिवर्ती कोण"
+         "hi": "न्यून"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "140° is more than 90° and less than 180°.",
-        "hi": "140°, 90° से ज़्यादा और 180° से कम है।"
+        "en": "140 is more than 90 and less than 180, so it is obtuse.",
+        "hi": "१४०, ९० से ज़्यादा और १८० से कम है, इसलिए ओब्ट्यूस।"
        },
        "wrong": [
+        {
+         "en": "A right angle is exactly 90.",
+         "hi": "समकोण ठीक ९० होता है।"
+        },
         "",
         {
-         "en": "Acute angles are less than 90°; 140° is bigger.",
-         "hi": "न्यून कोण 90° से कम होते हैं; 140° बड़ा है।"
-        },
-        {
-         "en": "Reflex angles are more than 180°; 140° is less.",
-         "hi": "प्रतिवर्ती कोण 180° से ज़्यादा होते हैं; 140° कम है।"
+         "en": "Acute is under 90.",
+         "hi": "न्यून ९० से कम होता है।"
         }
        ]
       },
       {
        "q": {
-        "en": "The hands of a clock at 3 o’clock make which angle?",
-        "hi": "3 बजे घड़ी की सुइयाँ कौन-सा कोण बनाती हैं?"
+        "en": "Which of these is a straight angle?",
+        "hi": "इनमें आसान कोण कौन-सा है?"
        },
        "options": [
         {
-         "en": "A right angle",
-         "hi": "समकोण"
+         "en": "45 degrees",
+         "hi": "४५ अंश"
         },
         {
-         "en": "A straight angle",
-         "hi": "ऋजु कोण"
+         "en": "180 degrees",
+         "hi": "१८० अंश"
         },
         {
-         "en": "An obtuse angle",
-         "hi": "अधिक कोण"
+         "en": "90 degrees",
+         "hi": "९० अंश"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "From 12 to 3 is a quarter of the clock face: 90°.",
-        "hi": "12 से 3 तक घड़ी का चौथाई भाग है: 90°।"
+        "en": "A straight angle is half a turn: 180 degrees.",
+        "hi": "आसान कोण आधा घुमाव है: १८० अंश।"
        },
        "wrong": [
+        {
+         "en": "45 is acute.",
+         "hi": "४५ न्यून है।"
+        },
         "",
         {
-         "en": "A straight angle is 6 o’clock, when the hands point opposite ways.",
-         "hi": "ऋजु कोण 6 बजे बनता है, जब सुइयाँ उल्टी दिशाओं में होती हैं।"
-        },
-        {
-         "en": "An obtuse angle would need the hour hand past 3, such as at 4 o’clock.",
-         "hi": "अधिक कोण के लिए घंटे की सुई 3 से आगे होनी चाहिए, जैसे 4 बजे।"
+         "en": "90 is a right angle.",
+         "hi": "९० समकोण है।"
         }
        ]
       }
@@ -816,8 +923,885 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore on your own. Make a reflex angle, bigger than a straight angle. Where do you see one at home?",
-      "hi": "अब ख़ुद आज़माओ। प्रतिवर्ती कोण बनाओ, जो ऋजु कोण से बड़ा हो। घर में तुम्हें ऐसा कोण कहाँ दिखता है?"
+      "en": "Start again and stop on each name in turn, saying the measure before the name appears.",
+      "hi": "फिर से शुरू करो और हर नाम पर रुको, नाम दिखने से पहले नाप बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-point",
+   "topic": "2.1",
+   "template": "rays",
+   "minutes": 4,
+   "level": "easy",
+   "title": {
+    "en": "Mark a point and name it",
+    "hi": "बिंदु बनाओ और उसका नाम रखो"
+   },
+   "config": {
+    "start": "point"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You will mark a dot and name it. Does a point have a length and a width?",
+      "hi": "तुम एक बिंदु बनाओगे और उसका नाम रखोगे। क्या बिंदु की लंबाई और चौड़ाई होती है?"
+     },
+     "options": [
+      {
+       "id": "long",
+       "en": "It is as long as the paper",
+       "hi": "वह कागज़ जितना लंबा है"
+      },
+      {
+       "id": "no",
+       "en": "No, it only marks a place",
+       "hi": "नहीं, वह सिर्फ़ एक जगह बताता है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, a small length and width",
+       "hi": "हाँ, थोड़ी लंबाई और चौड़ाई"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "mark",
+     "expect": "named:a",
+     "say": {
+      "en": "Tap the dot to name it A. Look at what appears beside it.",
+      "hi": "बिंदु दबाकर उसका नाम A रखो। देखो उसके पास क्या दिखता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The dot marks one exact place and nothing else. It has no length, no breadth and no height, so the letter is the only way to talk about it: point A. A pencil dot is a model of a point, drawn as small as we can see it.",
+      "hi": "बिंदु एक ठीक जगह बताता है, और कुछ नहीं। उसकी लंबाई, चौड़ाई या ऊँचाई नहीं होती, इसलिए उसके बारे में बात करने का एक ही तरीका है: अक्षर। यह बिंदु A है। पेंसिल का धब्बा बिंदु का नमूना है, जितना छोटा दिख सके उतना छोटा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many points do you need before you can name a place exactly?",
+        "hi": "एक जगह ठीक-ठीक बताने के लिए कितने बिंदु चाहिए?"
+       },
+       "options": [
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "Three",
+         "hi": "तीन"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "One point marks one place. Two points would mark two places.",
+        "hi": "एक बिंदु एक जगह बताता है। दो बिंदु दो जगह बताएँगे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Two points mark two places, not one.",
+         "hi": "दो बिंदु दो जगह बताते हैं, एक नहीं।"
+        },
+        {
+         "en": "Three points mark three places, not one.",
+         "hi": "तीन बिंदु तीन जगह बताते हैं, एक नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the drawing of a point show?",
+        "hi": "बिंदु का चित्र क्या दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "Where the place is",
+         "hi": "जगह कहाँ है"
+        },
+        {
+         "en": "How big the place is",
+         "hi": "जगह कितनी बड़ी है"
+        },
+        {
+         "en": "How long the place is",
+         "hi": "जगह कितनी लंबी है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A point has no size, so the drawing can only show where it is.",
+        "hi": "बिंदु का आकार नहीं होता, इसलिए चित्र सिर्फ़ यह दिखा सकता है कि वह कहाँ है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A point has no size to show.",
+         "hi": "बिंदु का दिखाने लायक आकार नहीं होता।"
+        },
+        {
+         "en": "A point has no length to show.",
+         "hi": "बिंदु की दिखाने लायक लंबाई नहीं होती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Mark three points on paper and name them with three capital letters. Then tap again and mark A a second time: it lands in the same place, because a point is a place, not a thing.",
+      "hi": "कागज़ पर तीन बिंदु बनाओ और तीन बड़े अक्षरों से उनके नाम रखो। फिर दोबारा दबाकर A को एक बार और बनाओ: वह उसी जगह बनता है, क्योंकि बिंदु एक जगह है, कोई चीज़ नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-segment",
+   "topic": "2.2",
+   "template": "rays",
+   "minutes": 5,
+   "level": "easy",
+   "title": {
+    "en": "The shortest path is a segment",
+    "hi": "सबसे छोटा रास्ता रेखाखंड है"
+   },
+   "config": {
+    "start": "segment"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two points A and B. If you join them, how many ends does the joined piece have?",
+      "hi": "दो बिंदु A और B। अगर तुम उन्हें जोड़ो, तो जुड़े हुए टुकड़े के कितने सिरे होंगे?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "One, only at A",
+       "hi": "एक, सिर्फ़ A पर"
+      },
+      {
+       "id": "0",
+       "en": "None, it goes on for ever",
+       "hi": "कोई नहीं, वह आगे बढ़ता जाता है"
+      },
+      {
+       "id": "2",
+       "en": "Two, at A and at B",
+       "hi": "दो, A पर और B पर"
+      }
+     ],
+     "answer": "2"
+    },
+    {
+     "kind": "do",
+     "target": "mark",
+     "expect": "named:a",
+     "say": {
+      "en": "Tap the dot to name the point A.",
+      "hi": "बिंदु दबाकर उसका नाम A रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The ink from A to B, with both points included, is the line segment AB. It is the shortest route between the two points: every other route from A to B is longer. Its two ends are the end points, and the same segment can be called AB or BA.",
+      "hi": "A से B तक की स्याही, दोनों बिंदुओं समेत, रेखाखंड AB है। यह दोनों बिंदुओं के बीच सबसे छोटा रास्ता है: A से B तक हर दूसरा रास्ता उससे लंबा है। इसके दोनों सिरे अंत बिंदु हैं, और उसी रेखाखंड को AB या BA कह सकते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A segment has two end points. What are they called?",
+        "hi": "रेखाखंड के दो सिरे होते हैं। उन्हें क्या कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "Starting points",
+         "hi": "शुरू बिंदु"
+        },
+        {
+         "en": "Corner points",
+         "hi": "कोने के बिंदु"
+        },
+        {
+         "en": "End points",
+         "hi": "अंत बिंदु"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The two points at the ends of a segment are its end points.",
+        "hi": "रेखाखंड के दोनों सिरों के बिंदु उसके अंत बिंदु हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A starting point is the name for a ray's one end, not a segment's.",
+         "hi": "शुरू बिंदु किरण के एक सिरे का नाम है, रेखाखंड का नहीं।"
+        },
+        {
+         "en": "A segment has ends, not corners.",
+         "hi": "रेखाखंड के सिरे होते हैं, कोने नहीं।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "You walk from A to B by a curved route instead of along AB. Is that route shorter?",
+        "hi": "तुम A से B तक AB के बजाय टेढ़े रास्ते से चलते हो। क्या वह रास्ता छोटा है?"
+       },
+       "options": [
+        {
+         "en": "Yes, it is shorter",
+         "hi": "हाँ, वह छोटा है"
+        },
+        {
+         "en": "It is the same length",
+         "hi": "वह बराबर है"
+        },
+        {
+         "en": "No, it is longer",
+         "hi": "नहीं, वह लंबा है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The segment is the shortest route; any bend makes it longer.",
+        "hi": "रेखाखंड सबसे छोटा रास्ता है; कोई भी मोड़ उसे लंबा कर देता है।"
+       },
+       "wrong": [
+        {
+         "en": "A bent route is always longer than the straight one.",
+         "hi": "टेढ़ा रास्ता सीधे रास्ते से हमेशा लंबा होता है।"
+        },
+        {
+         "en": "Only the straight segment keeps the length the same.",
+         "hi": "सिर्फ़ सीधा रेखाखंड लंबाई बराबर रखता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the key at A and watch what the segment turns into. Then tap again and try the key at B. You will meet both shapes in the next two labs.",
+      "hi": "A की कुंजी दबाओ और देखो रेखाखंड क्या बन जाता है। फिर दोबारा दबाकर B की कुंजी आज़माओ। दोनों आकार अगली दो लैब में मिलेंगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-line",
+   "topic": "2.3",
+   "template": "rays",
+   "minutes": 5,
+   "level": "easy",
+   "title": {
+    "en": "A line goes on for ever both ways",
+    "hi": "रेखा दोनों तरफ़ अनंत तक जाती है"
+   },
+   "config": {
+    "start": "segment"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A segment AB has two ends. If both ends are made to go on for ever, how many end points are left?",
+      "hi": "रेखाखंड AB के दो सिरे हैं। अगर दोनों सिरों को अनंत तक बढ़ा दिया जाए, तो कितने अंत बिंदु बचेंगे?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "None",
+       "hi": "कोई नहीं"
+      },
+      {
+       "id": "2",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "1",
+       "en": "One",
+       "hi": "एक"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "extend:a",
+     "expect": "extended:a",
+     "say": {
+      "en": "Tap the key at A so that end goes on for ever.",
+      "hi": "A की कुंजी दबाओ ताकि वह सिरा अनंत तक जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "extend:b",
+     "expect": "extended:b",
+     "say": {
+      "en": "Now the key at B. Both ends now go on for ever.",
+      "hi": "अब B की कुंजी। अब दोनों सिरे अनंत तक जाते हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "With both ends going on for ever, the shape is a line. A line has no end points, so no drawing of one can ever be complete: the arrows only say it carries on. A line through A and B is written AB, and a line can also be named with one small letter.",
+      "hi": "दोनों सिरे अनंत तक जाने पर आकार रेखा बन जाता है। रेखा के कोई अंत बिंदु नहीं होते, इसलिए उसका कोई चित्र पूरा नहीं हो सकता: तीर सिर्फ़ यह बताते हैं कि वह आगे बढ़ती रहती है। A और B से जाने वाली रेखा AB लिखी जाती है, और रेखा का नाम एक छोटे अक्षर से भी रखा जा सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many end points does a line have?",
+        "hi": "रेखा के कितने अंत बिंदु होते हैं?"
+       },
+       "options": [
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "None",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "One",
+         "hi": "एक"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A line carries on for ever both ways, so it has no ends.",
+        "hi": "रेखा दोनों तरफ़ अनंत तक जाती है, इसलिए उसके सिरे नहीं होते।"
+       },
+       "wrong": [
+        {
+         "en": "Two end points is a segment, not a line.",
+         "hi": "दो अंत बिंदु रेखाखंड में होते हैं, रेखा में नहीं।"
+        },
+        "",
+        {
+         "en": "One end point is a ray, not a line.",
+         "hi": "एक अंत बिंदु किरण में होता है, रेखा में नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why can nobody draw a whole line?",
+        "hi": "कोई पूरी रेखा क्यों नहीं खींच सकता?"
+       },
+       "options": [
+        {
+         "en": "Because paper is too small",
+         "hi": "क्योंकि कागज़ बहुत छोटा है"
+        },
+        {
+         "en": "Because it has no ends to stop at",
+         "hi": "क्योंकि उसके रुकने के लिए सिरे नहीं हैं"
+        },
+        {
+         "en": "Because it is too thin to see",
+         "hi": "क्योंकि वह देखने में बहुत पतली है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A drawing stops somewhere; a line does not, so every drawing of one is only a part.",
+        "hi": "चित्र कहीं रुक जाता है; रेखा नहीं रुकती, इसलिए उसका हर चित्र सिर्फ़ एक हिस्सा है।"
+       },
+       "wrong": [
+        {
+         "en": "A bigger paper would still end.",
+         "hi": "बड़ा कागज़ भी कहीं ख़त्म होगा।"
+        },
+        "",
+        {
+         "en": "Thinness is not the reason; the missing ends are.",
+         "hi": "पतलापन कारण नहीं है; कारण सिरों का न होना है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap again to reset, then extend only one end and look at the name at the bottom. That is the shape in the next lab.",
+      "hi": "दोबारा दबाकर शुरू करो, फिर सिर्फ़ एक सिरा बढ़ाओ और नीचे लिखा नाम देखो। वही आकार अगली लैब में है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-ray",
+   "topic": "2.4",
+   "template": "rays",
+   "minutes": 5,
+   "level": "easy",
+   "title": {
+    "en": "A ray starts here and never stops",
+    "hi": "किरण यहाँ से शुरू होकर कभी नहीं रुकती"
+   },
+   "config": {
+    "start": "segment"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One end is set free to go on for ever and the other end stays a point. How many end points does the shape have now?",
+      "hi": "एक सिरा अनंत तक जाने के लिए खुला है और दूसरा सिरा बिंदु ही रहता है। अब आकार के कितने अंत बिंदु हैं?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "1",
+       "en": "One",
+       "hi": "एक"
+      },
+      {
+       "id": "0",
+       "en": "None",
+       "hi": "कोई नहीं"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "extend:a",
+     "expect": "extended:a",
+     "say": {
+      "en": "Tap the key at A. A becomes the arrow and B stays the starting point.",
+      "hi": "A की कुंजी दबाओ। A तीर बन जाता है और B शुरू बिंदु रहता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The shape is a ray. It starts at one point and goes on endlessly in one direction, so it has exactly one end: the starting point. This one starts at B, so it is ray BA, not ray AB: the starting point is named first. A torch beam is a model of a ray.",
+      "hi": "यह आकार किरण है। वह एक बिंदु से शुरू होकर एक ही दिशा में अनंत तक जाती है, इसलिए उसका ठीक एक सिरा है: शुरू बिंदु। यह B से शुरू होती है, इसलिए यह किरण BA है, किरण AB नहीं: शुरू बिंदु का नाम पहले आता है। टॉर्च की रोशनी किरण का नमूना है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which end of a ray is named first?",
+        "hi": "किरण के किस सिरे का नाम पहले आता है?"
+       },
+       "options": [
+        {
+         "en": "The starting point",
+         "hi": "शुरू बिंदु"
+        },
+        {
+         "en": "The arrow end",
+         "hi": "तीर वाला सिरा"
+        },
+        {
+         "en": "Either one",
+         "hi": "कोई भी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The starting point comes first, so this is ray BA.",
+        "hi": "शुरू बिंदु पहले आता है, इसलिए यह किरण BA है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The arrow end is named second.",
+         "hi": "तीर वाले सिरे का नाम बाद में आता है।"
+        },
+        {
+         "en": "The order matters, because it says where the ray starts.",
+         "hi": "क्रम मायने रखता है, क्योंकि वह बताता है किरण कहाँ से शुरू होती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A ray goes on endlessly. Which shape does it most look like at the starting point?",
+        "hi": "किरण अनंत तक जाती है। शुरू बिंदु पर वह किस आकार जैसी दिखती है?"
+       },
+       "options": [
+        {
+         "en": "A segment, because there is a point at that end",
+         "hi": "रेखाखंड जैसी, क्योंकि उस सिरे पर बिंदु है"
+        },
+        {
+         "en": "A line, because it never stops",
+         "hi": "रेखा जैसी, क्योंकि वह कभी नहीं रुकती"
+        },
+        {
+         "en": "A point only",
+         "hi": "सिर्फ़ बिंदु जैसी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "At the starting point it is pinned like a segment; past it, it runs on like a line.",
+        "hi": "शुरू बिंदु पर वह रेखाखंड की तरह टिकी है; उसके आगे रेखा की तरह चलती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A line has no starting point at all.",
+         "hi": "रेखा का कोई शुरू बिंदु नहीं होता।"
+        },
+        {
+         "en": "There is more than a point: the ray runs on from it.",
+         "hi": "बिंदु से आगे भी कुछ है: किरण वहाँ से चलती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap again, then set both ends free and watch the name change twice. You now have all four shapes: point, segment, line and ray.",
+      "hi": "दोबारा दबाओ, फिर दोनों सिरे खोल दो और नाम दो बार बदलते देखो। अब तुम्हारे पास चारों आकार हैं: बिंदु, रेखाखंड, रेखा और किरण।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-vertex-arms",
+   "topic": "2.5",
+   "template": "arms",
+   "minutes": 5,
+   "level": "easy",
+   "title": {
+    "en": "The vertex and the two arms",
+    "hi": "शीर्ष और दो भुजाएँ"
+   },
+   "config": {
+    "open": 40,
+    "compare": 70,
+    "step": 10
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two arms meet at O. What is the point where they meet called?",
+      "hi": "दो भुजाएँ O पर मिलती हैं। जहाँ वे मिलती हैं उस बिंदु को क्या कहते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "An arm",
+       "hi": "भुजा"
+      },
+      {
+       "id": "e",
+       "en": "An end point",
+       "hi": "अंत बिंदु"
+      },
+      {
+       "id": "v",
+       "en": "The vertex",
+       "hi": "शीर्ष"
+      }
+     ],
+     "answer": "v"
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened",
+     "say": {
+      "en": "Tap wider and watch which part of the drawing moves.",
+      "hi": "ज़्यादा खोलो दबाओ और देखो चित्र का कौन-सा हिस्सा हिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "narrower",
+     "expect": "narrowed",
+     "say": {
+      "en": "Tap narrower. Only one arm moves; the other stays still.",
+      "hi": "कम खोलो दबाओ। सिर्फ़ एक भुजा हिलती है; दूसरी टिकी रहती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The point where the two arms meet is the vertex, here O. The two straight pieces are the arms, OA and OB. The angle is not either arm: it is the opening between them, which is why the arc is drawn between the arms and not on one of them.",
+      "hi": "जहाँ दो भुजाएँ मिलती हैं वह शीर्ष है, यहाँ O। दोनों सीधे टुकड़े भुजाएँ हैं, OA और OB। कोण कोई एक भुजा नहीं है: वह उनके बीच का खुलाव है, इसलिए चाप दोनों भुजाओं के बीच बनता है, किसी एक पर नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which part of the drawing is the angle?",
+        "hi": "चित्र का कौन-सा हिस्सा कोण है?"
+       },
+       "options": [
+        {
+         "en": "The arm OB",
+         "hi": "भुजा OB"
+        },
+        {
+         "en": "The vertex O",
+         "hi": "शीर्ष O"
+        },
+        {
+         "en": "The opening between the arms",
+         "hi": "भुजाओं के बीच का खुलाव"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The angle is the opening between the two arms, shown by the arc.",
+        "hi": "कोण दोनों भुजाओं के बीच का खुलाव है, जो चाप से दिखता है।"
+       },
+       "wrong": [
+        {
+         "en": "An arm is one side of the angle, not the angle.",
+         "hi": "भुजा कोण की एक भुजा है, कोण नहीं।"
+        },
+        {
+         "en": "The vertex is where the arms meet, not the opening.",
+         "hi": "शीर्ष वह जगह है जहाँ भुजाएँ मिलती हैं, खुलाव नहीं।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "When you tap wider, which arm moves?",
+        "hi": "ज़्यादा खोलो दबाने पर कौन-सी भुजा हिलती है?"
+       },
+       "options": [
+        {
+         "en": "Both arms move",
+         "hi": "दोनों भुजाएँ हिलती हैं"
+        },
+        {
+         "en": "OA moves, OB stays still",
+         "hi": "OA हिलती है, OB टिकी रहती है"
+        },
+        {
+         "en": "OB moves, OA stays still",
+         "hi": "OB हिलती है, OA टिकी रहती है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "OB swings about the vertex and OA is the arm that stays put.",
+        "hi": "OB शीर्ष पर घूमती है और OA टिकी रहती है।"
+       },
+       "wrong": [
+        {
+         "en": "If both arms moved, the opening would not change.",
+         "hi": "अगर दोनों भुजाएँ हिलें, खुलाव नहीं बदलेगा।"
+        },
+        {
+         "en": "OA is the arm that stays still in this lab.",
+         "hi": "इस लैब में OA टिकी रहती है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Swing the arm all the way to 180 and back. The vertex never moves; only the opening changes.",
+      "hi": "भुजा को १८० तक खोलो और वापस लाओ। शीर्ष कभी नहीं हिलता; सिर्फ़ खुलाव बदलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch02-compare-angles",
+   "topic": "2.6",
+   "template": "arms",
+   "minutes": 6,
+   "level": "mid",
+   "title": {
+    "en": "Which angle is wider?",
+    "hi": "कौन-सा कोण ज़्यादा खुला है?"
+   },
+   "config": {
+    "open": 50,
+    "compare": 120,
+    "step": 10
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A purple dashed arm marks a second angle at 120 degrees. Is the orange angle at 50 degrees wider or narrower than it?",
+      "hi": "बैंगनी टूटी भुजा १२० अंश का दूसरा कोण दिखाती है। ५० अंश का नारंगी कोण उससे ज़्यादा खुला है या कम?"
+     },
+     "options": [
+      {
+       "id": "n",
+       "en": "Narrower",
+       "hi": "कम खुला"
+      },
+      {
+       "id": "w",
+       "en": "Wider",
+       "hi": "ज़्यादा खुला"
+      },
+      {
+       "id": "s",
+       "en": "The same",
+       "hi": "बराबर"
+      }
+     ],
+     "answer": "n"
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened",
+     "say": {
+      "en": "Tap wider once. Does the orange arm come closer to the dashed one?",
+      "hi": "एक बार ज़्यादा खोलो दबाओ। क्या नारंगी भुजा टूटी भुजा के पास आती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider",
+     "expect": "opened",
+     "say": {
+      "en": "Keep tapping wider until the two arms lie on top of each other.",
+      "hi": "ज़्यादा खोलो दबाते रहो जब तक दोनों भुजाएँ एक-दूसरे पर न आ जाएँ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Comparing two angles is comparing two openings, not two arms of different lengths. The orange opening is smaller until the arm reaches 120, and at exactly 120 the two angles are the same size. Laying one angle over the other is how tracing paper does it.",
+      "hi": "दो कोणों की तुलना दो खुलावों की तुलना है, अलग लंबाई की दो भुजाओं की नहीं। नारंगी खुलाव तब तक छोटा है जब तक भुजा १२० पर न पहुँचे, और ठीक १२० पर दोनों कोण बराबर हैं। एक कोण को दूसरे पर रखना वही है जो पारदर्शी कागज़ करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which angle is wider, one of 50 degrees or one of 120 degrees?",
+        "hi": "कौन-सा कोण ज़्यादा खुला है, ५० अंश का या १२० अंश का?"
+       },
+       "options": [
+        {
+         "en": "They are the same",
+         "hi": "दोनों बराबर"
+        },
+        {
+         "en": "The 120 degree angle",
+         "hi": "१२० अंश का कोण"
+        },
+        {
+         "en": "The 50 degree angle",
+         "hi": "५० अंश का कोण"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A bigger number of degrees means a wider opening.",
+        "hi": "ज़्यादा अंश का मतलब ज़्यादा खुला कोण।"
+       },
+       "wrong": [
+        {
+         "en": "They are equal only at the same number of degrees.",
+         "hi": "वे बराबर तभी होते हैं जब अंश बराबर हों।"
+        },
+        "",
+        {
+         "en": "50 degrees is the narrower opening here.",
+         "hi": "यहाँ ५० अंश कम खुला है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Two angles have arms of different lengths. Can you compare them by looking at the arms?",
+        "hi": "दो कोणों की भुजाएँ अलग लंबाई की हैं। क्या भुजाएँ देखकर उनकी तुलना हो सकती है?"
+       },
+       "options": [
+        {
+         "en": "Yes, the shorter arms make a wider angle",
+         "hi": "हाँ, छोटी भुजाएँ ज़्यादा खुला कोण बनाती हैं"
+        },
+        {
+         "en": "No, only the openings can be compared",
+         "hi": "नहीं, सिर्फ़ खुलावों की तुलना हो सकती है"
+        },
+        {
+         "en": "Yes, the longer arms make a wider angle",
+         "hi": "हाँ, लंबी भुजाएँ ज़्यादा खुला कोण बनाती हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Arm length says nothing about the opening; the angle is the opening.",
+        "hi": "भुजा की लंबाई खुलाव के बारे में कुछ नहीं बताती; कोण खुलाव है।"
+       },
+       "wrong": [
+        {
+         "en": "Shorter arms do not open wider either.",
+         "hi": "छोटी भुजाएँ भी ज़्यादा नहीं खुलतीं।"
+        },
+        "",
+        {
+         "en": "Longer arms do not open wider.",
+         "hi": "लंबी भुजाएँ ज़्यादा नहीं खुलतीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap again and stop the orange arm just short of the dashed one, then just past it. Which way was it wider?",
+      "hi": "दोबारा दबाकर नारंगी भुजा को टूटी भुजा से थोड़ा पहले रोको, फिर थोड़ा आगे। किस तरफ़ वह ज़्यादा खुला था?"
      }
     }
    ]

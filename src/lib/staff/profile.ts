@@ -5,6 +5,7 @@ import { schoolWeek } from '@/lib/timetable/generator-store';
 import { teacherWorkload } from '@/lib/timetable/timetable';
 import type { EmploymentType } from './profile-rules';
 import type { LeaveKind, LeaveStatus } from './leave-rules';
+import { profilePresence, type ProfilePresence } from './presence';
 
 // A member of staff's profile (C235-D, C238): what the school's record holds about them, read in the caller's own
 // tenant transaction (row level security decides every part).
@@ -45,6 +46,8 @@ export type StaffProfile = {
   teaches: { subject: string; className: string }[];
   periodsAWeek: number | null;
   leave: { daysTaken: number; waiting: number; session: string | null; lines: StaffLeaveLine[] };
+  // This month's days from staff presence (C572); null while the school has it off (the tab then shows leave only).
+  presence: ProfilePresence | null;
   documents: number;
   qualification: { degree: string | null; postgraduate: string | null; professional: string | null; tet: string | null } | null;
 };
@@ -149,6 +152,7 @@ export async function loadStaffProfile(db: PoolClient, schoolId: string, userId:
       session: leaveTotals?.session ?? null,
       lines: leaveLines.rows.map((r) => ({ leaveId: r.leave_id, from: r.from_date, to: r.to_date, days: Number(r.days), kind: r.kind, status: r.status })),
     },
+    presence: await profilePresence(db, schoolId, userId),
     documents: documents.rows[0]?.n ?? 0,
     qualification: q
       ? { degree: q.degree ?? null, postgraduate: q.postgraduate_degree ?? null, professional: q.professional_qualification ?? null, tet: q.tet_type ? `${q.tet_type}${q.tet_paper ? ` (${q.tet_paper})` : ''}` : null }

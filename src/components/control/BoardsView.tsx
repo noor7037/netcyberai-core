@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
-import { AddButton, BandsEditor, ComponentsEditor, PRIMARY, SECTION, TAP } from '@/components/exams/SchemeParts';
+import { AddButton, BandsEditor, ComponentsEditor, PRIMARY, TAP } from '@/components/exams/SchemeParts';
 import { formToScheme, schemeToForm, type BandForm, type ComponentForm } from '@/components/exams/scheme-form';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
@@ -18,6 +18,9 @@ import { indiaDate } from '@/lib/time/india';
 // added when a school from it signs, and its preset copied from the board's official circular, gaps included. A
 // preset is never changed: "Replace this preset" starts a new one from it, and the old one stays on record. Every
 // change goes to the Control API, which checks the session and writes the audit row.
+
+// One panel's look (C576): the same bordered surface as the console's Panel, for sections that carry their own forms.
+const SECTION = 'flex min-w-0 flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 
 type Draft = {
   boardId: string;
@@ -100,7 +103,8 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
         </p>
       )}
 
-      <section className={SECTION}>
+      <div className="grid gap-4 xl:grid-cols-2 xl:items-start">
+      <section className={SECTION} data-boards-list>
         <h2 className="text-base font-bold">{t('boards.list.title')}</h2>
         <ul className="flex flex-col gap-4">
           {boards.map((b) => (
@@ -152,12 +156,13 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
         </ul>
       </section>
 
+      <div className="flex min-w-0 flex-col gap-4">
       <section data-board-new className={SECTION}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('boards.addBoard.title')}</h2>
           <InfoTip>{t('boards.addBoard.how')}</InfoTip>
         </div>
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+        <div className="grid items-end gap-3 sm:grid-cols-2">
           <Input id="board-id" label={t('boards.addBoard.id')} maxLength={40} value={newBoard.boardId} onChange={(e) => setNewBoard({ ...newBoard, boardId: e.target.value.trim().toLowerCase() })} />
           <Input id="board-name" label={t('boards.addBoard.name')} maxLength={80} value={newBoard.name} onChange={(e) => setNewBoard({ ...newBoard, name: e.target.value })} />
         </div>
@@ -232,6 +237,8 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
           </div>
         )}
       </section>
+      </div>
+      </div>
     </div>
   );
 }

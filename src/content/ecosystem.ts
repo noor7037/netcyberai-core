@@ -49,7 +49,7 @@ export const ECO_ROLES: EcoRole[] = [
     tagline: 'Learn · Practice · Grow',
     icon: 'student',
     href: '/products/family-app',
-    items: ['AI Tutor (Family app)', 'Homework & Assignments', 'Exam Preparation', 'Progress Tracking', 'Certificates & Achievements', 'Interactive Study', 'Spoken English'],
+    items: ['AI Tutor (TopperRoot)', 'Homework & Assignments', 'Exam Preparation', 'Progress Tracking', 'Certificates & Achievements', 'Interactive Study', 'Spoken English'],
   },
   {
     id: 'parent',
@@ -57,12 +57,12 @@ export const ECO_ROLES: EcoRole[] = [
     tagline: 'Stay Informed · Support · Engage',
     icon: 'parent',
     href: '/products/family-app',
-    items: ['Updates on WhatsApp', 'Attendance Alerts', 'Homework & Assignments', 'Exam Results', 'Fee Reminders & Payments', 'Family app (optional)', 'School Link: child’s progress'],
+    items: ['Updates on WhatsApp', 'Attendance Alerts', 'Homework & Assignments', 'Exam Results', 'Fee Reminders & Payments', 'TopperRoot (optional)', 'School Link: child’s progress'],
   },
 ];
 
 export const ECO_CORE = {
-  name: 'NetCyberAI',
+  name: 'SchoolingRoot',
   label: 'INTELLIGENCE CORE',
   flow: ['Data', 'Insights', 'Actions', 'Better Outcomes'],
   ringTop: ['AI & Analytics', 'Automation', 'Personalization'],

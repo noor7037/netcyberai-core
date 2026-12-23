@@ -122,14 +122,14 @@ describe('the agent turn', () => {
     expect(events.map((e) => e.key)).toEqual(['thinking', 'routes', 'thinking', 'reading', 'thinking', 'saving']);
   });
 
-  it('a fault in the app raises a ticket with NetCyberAI and says so with its number', async () => {
+  it('a fault in the app raises a ticket with SchoolingRoot and says so with its number', async () => {
     reset();
     state.readStatus = 500;
     state.answers = ['{"reads":[{"endpoint":"GET classes"}]}', '{"say":"I could not read the classes."}'];
     const reply = await agentTurn(claims, 'count', auth);
     expect(state.tickets).toBe(1);
     expect(reply.ticket).toBe('T-ABCD1234');
-    expect(reply.say).toContain('raised ticket T-ABCD1234 with the NetCyberAI team');
+    expect(reply.say).toContain('raised ticket T-ABCD1234 with the SchoolingRoot team');
   });
 
   it('a refusal by a route (4xx) is the person’s matter, not a ticket', async () => {

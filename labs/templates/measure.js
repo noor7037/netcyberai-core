@@ -76,7 +76,7 @@
     pebble: { n: T2('Pebble (solid)', 'कंकड़ (ठोस)'), v: 12, kind: 'solid' }, stone: { n: T2('Stone (solid)', 'पत्थर (ठोस)'), v: 26, kind: 'solid' },
   };
   const CLK_OBJ = {
-    school: { n: T2('School starts', 'स्कूल शुरू'), t: 480, kind: 'read', pm: false }, lunch: { n: T2('Lunch break', 'भोजन का अवकाश'), t: 750, kind: 'read', pm: true },
+    school: { n: T2('School starts', 'स्कूल शुरू'), t: 480, kind: 'read', pm: false }, lunch: { n: T2('Lunch break', 'खाने का अवकाश'), t: 750, kind: 'read', pm: true },
     cricket: { n: T2('Cricket practice', 'क्रिकेट अभ्यास'), t: 255, kind: 'read', pm: true }, dinner: { n: T2('Dinner', 'रात का खाना'), t: 465, kind: 'read', pm: true },
     train: { n: T2('Train arrives', 'ट्रेन आती है'), t: 642, kind: 'read', pm: false },
     tea: { n: T2('Tea time: half past four', 'चाय का समय: साढ़े चार'), t: 270, kind: 'set', pm: true }, recess: { n: T2('Break: quarter to eleven', 'अवकाश: पौने ग्यारह'), t: 645, kind: 'set', pm: false },
@@ -88,8 +88,8 @@
   };
   const THERM_OBJ = {
     tap: { n: T2('Tap water', 'नल का पानी'), v: 27, kind: 'lab' }, milk: { n: T2('Warm milk', 'गुनगुना दूध'), v: 45, kind: 'lab' },
-    tea: { n: T2('Hot tea (adult only)', 'गरम चाय (केवल बड़ों के लिए)'), v: 72, kind: 'lab' }, ice: { n: T2('Ice and water', 'बर्फ़ और पानी'), v: 0, kind: 'lab' },
-    boiling: { n: T2('Boiling water (adult only)', 'उबलता पानी (केवल बड़ों के लिए)'), v: 100, kind: 'lab' },
+    tea: { n: T2('Hot tea (adult only)', 'गरम चाय (सिर्फ़ बड़ों के लिए)'), v: 72, kind: 'lab' }, ice: { n: T2('Ice and water', 'बर्फ़ और पानी'), v: 0, kind: 'lab' },
+    boiling: { n: T2('Boiling water (adult only)', 'उबलता पानी (सिर्फ़ बड़ों के लिए)'), v: 100, kind: 'lab' },
     body: { n: T2('Body (clinical)', 'शरीर (क्लिनिकल)'), v: 36.8, kind: 'clin' }, fever: { n: T2('Fever (clinical)', 'बुखार (क्लिनिकल)'), v: 38.6, kind: 'clin' },
   };
   const VER_OBJ = {
@@ -118,7 +118,7 @@
     scale: T2('Smallest mark: 1 mm = 0.1 cm', 'सबसे छोटा निशान: 1 मिमी = 0.1 सेमी'), tape: T2('Smallest mark: 1 cm. 100 cm = 1 m', 'सबसे छोटा निशान: 1 सेमी। 100 सेमी = 1 मी'),
     balance: T2('Smallest weight: 5 g. 1000 g = 1 kg', 'सबसे छोटा बाट: 5 ग्राम। 1000 ग्राम = 1 किग्रा'), cylinder: T2('Smallest mark: 2 mL. 1000 mL = 1 L', 'सबसे छोटा निशान: 2 मिली। 1000 मिली = 1 ली'),
     clock: T2('Smallest mark: 1 minute', 'सबसे छोटा निशान: 1 मिनट'), stopwatch: T2('Least count: 0.01 s', 'अल्पतमांक: 0.01 से'),
-    thermometer: T2('Laboratory: 1 °C. Clinical: 0.1 °C', 'प्रयोगशाला: 1 °C। क्लिनिकल: 0.1 °C'),
+    thermometer: T2('Laboratory: 1 °C. Clinical: 0.1 °C', 'लैब: 1 °C। क्लिनिकल: 0.1 °C'),
     vernier: T2('Least count = 1 mm ÷ 10 = 0.1 mm = 0.01 cm', 'अल्पतमांक = 1 मिमी ÷ 10 = 0.1 मिमी = 0.01 सेमी'),
     'screw-gauge': T2('Pitch 0.5 mm ÷ 50 divisions: least count 0.01 mm', 'पिच 0.5 मिमी ÷ 50 भाग: अल्पतमांक 0.01 मिमी'),
     'hand-span': T2('Hands differ, so the count differs', 'हाथ अलग, इसलिए गिनती अलग'),
@@ -143,6 +143,7 @@
 .ms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .ms-ttl { font: 800 1.2rem var(--font-display); margin: 0; }
 .ms-spec { background: #0F766E; color: #fff; border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: .84rem; }
+.ms-stage { flex: 0 0 auto; }
 .ms-stage, .ms-lensbox { border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(6,18,51,.14), inset 0 0 0 1px rgba(6,18,51,.08); background: linear-gradient(180deg, #F3FBF9, #D7EFEA); }
 .ms-lensbox { background: linear-gradient(180deg, #FFFDF5, #FDF1CF); box-shadow: 0 6px 18px rgba(245,185,10,.25), inset 0 0 0 2px #F5B90A; }
 .ms-lensbox[hidden] { display: none; }
@@ -196,6 +197,65 @@
 @keyframes ms-pop { 0% { transform: scale(.92); opacity: .4; } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ms-pop { animation: none; } .ms-btn, .ms-ob { transition: none; } }
 @media (max-width: 480px) { .ms-ans input { width: 100px; } .ms-btn { padding: 0 14px; } .ms-ob { padding-right: 10px; } }
+.ms-tools { display: contents; }
+/* Narrow width: the stage box is about 334 px tall on a phone, and the column used to run 640 to 1010 px, so the read
+   button sat 300 to 640 px below the fold. Above 560 px nothing changes. Below it the drawing keeps a fixed height and
+   the tools become one band that can scroll inside itself, so the drawing and the control the step names are on screen
+   together at rest; the band is scrolled to the named control rather than the child hunting for it (18 Dec 2026). */
+@media (max-width: 560px) {
+  .ms { gap: 6px; }
+  .ms-head { gap: 2px 8px; }
+  .ms-ttl { font-size: 1rem; }
+  .ms-spec { font-size: .8rem; padding: 2px 9px; }
+  .ms-stage { flex: 0 1 auto; height: 118px; min-height: 56px; }
+  .ms-stage .ms-svg { height: 100%; }
+  .ms-tools { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-height: 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  /* The 118px drawing was measured in a 334px box. A 421px-tall window gives a 167px box, where head + 118 + the band's
+     92 minimum came to more than the box and the band was painted past the bottom, so no scroll inside it could ever
+     bring a control into view. The drawing now takes a share of whatever box it is in (flex 0 1 auto with a 56 floor)
+     and the band is the flexible row, and at short heights the hint line goes: it repeats what the guide already says
+     and it is the cheapest 20px in the column (18 Dec 2026). */
+  @media (max-height: 560px) {
+    .ms { gap: 4px; }
+    .ms-hint { display: none; }
+    .ms-stage { min-height: 48px; }
+    /* The tools band is the row that scrolls, and at the short box it was a 56px window over 251px of controls (194 in
+       Hindi). The answer control is 59.6px tall in English, so at NO scroll position could it be fully inside a 56px
+       band - the same arithmetic as the vernier ask label, one level up: a control taller than its band is not a fit
+       problem, it is a band that is too short. 64 fits the answer and makes step 1 show the slider instead of 4.8px of
+       it. Measured on handspan at 370x421, both languages. (18 Dec 2026) */
+    .ms-tools { min-height: 64px; }
+  }
+  /* The tray is a flex item in the tools column. Without flex-shrink:0 the over-constrained column squashed it to 2px
+     and scrolled it internally, so at 370px the row of objects showed as coloured slivers with the labels cut in
+     half - it read as a broken legend, not as a row. Keep its full height and let the band scroll instead. (18 Dec 2026) */
+  .ms-tray { flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 2px; scrollbar-width: thin; }
+  .ms-ob { flex: 0 0 auto; min-height: 44px; font-size: .9rem; padding: 2px 10px 2px 6px; }
+  .ms-ob svg { width: 26px; height: 26px; }
+  .ms-ctls { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px 10px; }
+  .ms-sl { padding: 3px 10px 2px; }
+  .ms-sl input[type=range] { min-height: 34px; }
+  .ms-btn { min-height: 40px; font-size: .92rem; padding: 0 12px; }
+  .ms-ans { padding: 4px 8px; }
+  .ms-ans input { min-height: 40px; width: 90px; }
+  .ms-hint { font-size: .88rem; }
+}
+  /* Two slider cards side by side under 420px put the second label off the right edge: at 370px the eye card read
+     "Where 22\u00b0 to the r..." and the child could not see what the control was for. Stack them, so both labels
+     are whole at the width every phone has. Measured on the ruler at 370x700 and 370x421, both languages. (18 Dec 2026) */
+  /* Two stacked slider cards need 66px each to sit whole in the band at 370x700 (the band gives 139 for two cards,
+     the tray, the buttons and the answer form). Label and value stay on one line with the track under it; the height
+     comes out of padding and the gap, never out of the stage or the tray. Measured on the ruler, en and hi. (18 Dec 2026) */
+  @media (max-width: 420px) {
+    .ms-ctls { grid-template-columns: 1fr; gap: 4px 8px; }
+    .ms-sl { padding: 2px 10px 1px; gap: 0; }
+    .ms-sl-top { font-size: .92rem; }
+    .ms-sl input[type=range] { min-height: 38px; }
+    /* Three object chips ("Fever (clinical)", "Tap water", "Warm milk") are wider than 344px at 370, and the tray was
+       a nowrap scroller with no edge cue, so the third label was cut with nothing to say the row moved. Wrap instead:
+       every label is whole, and the band's own scroll brings the named control up. (18 Dec 2026) */
+    .ms-tray { flex-wrap: wrap; overflow-x: visible; }
+  }
 `;
 
   // ================================================================ MODES
@@ -235,8 +295,8 @@
       sliders() {
         if (!st.id) return [];
         return [
-          { name: 'slide', label: T2('Slide the object along the ruler', 'वस्तु को पैमाने पर खिसकाओ'), min: 0, max: maxOff(), step: 0.1, value: st.off, out: (v) => num(v, 1) + ' ' + unitName('cm', X.api) },
-          { name: 'eye', label: T2('Where your eye looks from', 'तुम्हारी आँख कहाँ से देख रही है'), min: -30, max: 30, step: 1, value: st.eye, out: (v) => (v === 0 ? X.tt(T2('straight above', 'सीधे ऊपर')) : Math.abs(v) + '° ' + X.tt(v > 0 ? T2('to the right', 'दाएँ') : T2('to the left', 'बाएँ'))) },
+          { name: 'slide', label: T2('Slide the object', 'वस्तु खिसकाओ'), min: 0, max: maxOff(), step: 0.1, value: st.off, out: (v) => num(v, 1) + ' ' + unitName('cm', X.api) },
+          { name: 'eye', label: T2('Where your eye looks', 'आँख की जगह'), min: -30, max: 30, step: 1, value: st.eye, out: (v) => (v === 0 ? X.tt(T2('straight above', 'सीधे ऊपर')) : Math.abs(v) + '° ' + X.tt(v > 0 ? T2('to the right', 'दाएँ') : T2('to the left', 'बाएँ'))) },
         ];
       },
       slide(n, v) { if (n === 'slide') st.off = r2(clamp(v, 0, maxOff()), 1); else st.eye = Math.round(v); },
@@ -442,7 +502,7 @@
       truth: () => ({ v: mass(), lc: 5 }),
       diagnose(a) {
         if (sum() !== mass() && Math.abs(a - sum()) < 2.5) return T2('The beam is not level yet, so these weights are not equal to the object. Balance it first.', 'तुला अभी बराबर नहीं है, इसलिए ये बाट वस्तु के बराबर नहीं हैं। पहले संतुलित करो।');
-        if (st.pan.length && Math.abs(a - st.pan[0]) < 2.5 && st.pan.length > 1) return T2('Add up all the weights on the pan, not only the biggest one.', 'पलड़े पर रखे सारे बाट जोड़ो, केवल सबसे बड़ा नहीं।');
+        if (st.pan.length && Math.abs(a - st.pan[0]) < 2.5 && st.pan.length > 1) return T2('Add up all the weights on the pan, not only the biggest one.', 'पलड़े पर रखे सारे बाट जोड़ो, सिर्फ़ सबसे बड़ा नहीं।');
         return null;
       },
       explain() {
@@ -1090,15 +1150,49 @@
       <div class="ms-stage" style="max-width:${Math.round(vw * 1.3)}px;margin:0 auto;width:100%"><svg class="ms-svg" viewBox="${vx} ${vy} ${vw} ${vh}" role="group" aria-label="${esc(tt(NAMES[instr]))}"></svg></div>
       <div class="ms-lensbox" hidden><div class="ms-lenstitle">${LENS_ICON}<span>${esc(tt(T2('Through the magnifier', 'आवर्धक काँच से')))}</span></div><svg class="ms-lens" viewBox="0 0 ${ctl.lensVb ? ctl.lensVb[0] : 800} ${ctl.lensVb ? ctl.lensVb[1] : 200}" role="img" aria-label="${esc(tt(T2('Close-up of the reading', 'पाठ्यांक का पास से दृश्य')))}"></svg></div>
       <p class="ms-hint"></p>
+      <div class="ms-tools">
       <div class="ms-tray" role="group" aria-label="${esc(tt(T2('Things to measure', 'नापने की चीज़ें')))}"></div>
       ${ctl.extras ? '<div class="ms-tray ms-extras" role="group" aria-label="' + esc(tt(T2('Box of weights', 'बाटों का डिब्बा'))) + '"></div>' : ''}
       <div class="ms-ctls"></div>
       <div class="ms-acts"></div>
-      <form class="ms-ans" data-key="answer" novalidate><label><span class="ms-asklbl"></span><input type="text" inputmode="${instr === 'clock' ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="done"><span class="ms-unit"></span></label><button type="submit" class="ms-btn ms-go">${esc(tt(T2('Check', 'जाँचो')))}</button></form>
+      <form class="ms-ans" novalidate><label><span class="ms-asklbl"></span><input type="text" data-key="input" inputmode="${instr === 'clock' ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="done"><span class="ms-unit"></span></label><button type="submit" class="ms-btn ms-go" data-key="answer">${esc(tt(T2('Check', 'जाँचो')))}</button></form>
+      </div>
       <div class="ms-res" aria-live="polite"></div>
     </div>`;
     const $ = (s) => root.querySelector(s);
-    const svgEl = $('.ms-svg'), lensSvg = $('.ms-lens'), lensBox = $('.ms-lensbox'), hintEl = $('.ms-hint'), tray = $('.ms-tray'), extrasEl = $('.ms-extras'), ctlsEl = $('.ms-ctls'), actsEl = $('.ms-acts'), form = $('.ms-ans'), input = form.querySelector('input'), res = $('.ms-res');
+    // The band only scrolls on a narrow screen. When the step names a control, put that control in view inside the band,
+    // so it is on screen at rest rather than 300 px below it. api.allowed() is the engine's own answer to "is this the
+    // control this step names", so the band follows the engine rather than guessing from a key list (18 Dec 2026).
+    // The band shows the current step's controls and nothing else: the tray only while a tray chip is the step's
+    // control, the slider cards only at a slider step, and so on. A step that allows nothing (a predict step locks the
+    // board) shows the whole band. Every group that is shown is then whole, because the band holds one step's controls
+    // instead of three steps' worth. (18 Dec 2026)
+    function showForStep() {
+      const keys = [...toolsEl.querySelectorAll('[data-key]')].map((x) => x.dataset.key || '')
+        .filter((k) => { try { return api.allowed(k); } catch (e) { return false; } });
+      const open = keys.length === 0;
+      const any = (...p) => keys.some((k) => p.some((q) => k === q || (q.endsWith('*') && k.startsWith(q.slice(0, -1)))));
+      if (tray) tray.hidden = !(open || any('object:*'));
+      if (extrasEl) extrasEl.hidden = !(open || any('object:*'));
+      if (ctlsEl) ctlsEl.hidden = !(open || any('slider:*'));
+      if (actsEl) actsEl.hidden = !(open || any('read', 'reset', 'instrument'));
+      if (form) form.hidden = !(open || any('answer'));
+    }
+    function keepNamed() {
+      if (!toolsEl) return;
+      showForStep();
+      if (toolsEl.scrollHeight <= toolsEl.clientHeight + 1) return;
+      const el = [...toolsEl.querySelectorAll('[data-key]')].find((x) => { try { return api.allowed(x.dataset.key); } catch (e) { return false; } });
+      if (!el) return;
+      const r = el.getBoundingClientRect(), b = toolsEl.getBoundingClientRect();
+      if (r.top >= b.top && r.bottom <= b.bottom) return;
+      // Align the named control's TOP to the band's top. 'nearest' scrolled only far enough to fit the control, which
+      // left the row above it sliced to a few pixels: at 370px the object tray showed as a strip of coloured slivers
+      // with the labels cut in half, and it read as a broken legend rather than as a row scrolled out of view. Nothing
+      // above the named control is needed at that step, so hide it whole instead of half. (18 Dec 2026)
+      toolsEl.scrollTop = Math.max(0, toolsEl.scrollTop + (r.top - b.top) - 2);
+    }
+    const svgEl = $('.ms-svg'), lensSvg = $('.ms-lens'), lensBox = $('.ms-lensbox'), hintEl = $('.ms-hint'), tray = $('.ms-tray'), extrasEl = $('.ms-extras'), ctlsEl = $('.ms-ctls'), actsEl = $('.ms-acts'), toolsEl = $('.ms-tools'), form = $('.ms-ans'), input = form.querySelector('input'), res = $('.ms-res');
 
     // ---- tray, extras, buttons, sliders
     tray.innerHTML = pool.map((p) => `<button type="button" class="ms-ob${p.id === feat ? ' ms-feat' : ''}" data-key="object:${p.id}" aria-pressed="false">${ctl.icon(p.id)}<span>${esc(tt(p.n))}</span></button>`).join('');
@@ -1149,6 +1243,39 @@
       if (!alive) return;
       const d = ctl.draw();
       svgEl.innerHTML = hasInstrBtn ? d.main : `<g data-key="instrument">${d.main}</g>`;
+      // The bench the instrument stands on is drawn as a rect the full width of the stage. It is scenery, not the
+      // instrument: left inside the control it stretched the control's box across the whole stage, so the control's
+      // centre landed on bare bench (a tray button or the empty svg answered there) and the instrument itself was
+      // somebody else's pixel. Hoist every leading full-width rect out of the group; it still paints in the same
+      // order, underneath (18 Dec 2026).
+      if (!hasInstrBtn) {
+        const g = svgEl.querySelector('g[data-key="instrument"]');
+        const vbW = (svgEl.viewBox && svgEl.viewBox.baseVal && svgEl.viewBox.baseVal.width) || 800;
+        let first = true;
+        for (const el of [...(g ? g.children : [])]) {
+          const tag = el.tagName.toLowerCase();
+          if (tag === 'defs') continue;
+          if (first && tag === 'rect' && +el.getAttribute('width') >= vbW * 0.6) { svgEl.insertBefore(el, g); continue; }
+          first = false;
+        }
+        // An instrument is a ring of parts with bare background in the middle (a ruler's rule, a cylinder's walls), so
+        // its own box centre fell on empty svg and the control was unreachable there. One transparent rect over the
+        // instrument's own extent makes the whole instrument the target it looks like, and leaves the box unchanged
+        // because the rect is exactly the box. Painted first, so every part of the instrument stays on top of it.
+        if (g) {
+          try {
+            const bb = g.getBBox();
+            if (bb.width > 0 && bb.height > 0) {
+              const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+              hit.setAttribute('x', bb.x); hit.setAttribute('y', bb.y);
+              hit.setAttribute('width', bb.width); hit.setAttribute('height', bb.height);
+              hit.setAttribute('fill', 'transparent');
+              hit.setAttribute('data-ms-hit', 'instrument');
+              g.insertBefore(hit, g.firstChild);
+            }
+          } catch (e) { /* not laid out yet; the next draw adds it */ }
+        }
+      }
       const showLens = !!ctl.lensVb && S.read && !!d.lens;
       lensBox.hidden = !showLens;
       if (showLens) { lensSvg.innerHTML = d.lens; const lv = d.lvb || [0, 0, ctl.lensVb[0], ctl.lensVb[1]]; lensSvg.setAttribute('viewBox', lv.join(' ')); }
@@ -1299,6 +1426,20 @@
 
     buildActs(); buildSliders(); askUpdate(); syncExtras(); syncTray(); draw();
     if (cfg.object) pick(cfg.object, true);
+    // Put the step's control in view now, and again after each interaction: the engine advances a step 750 ms after the
+    // event it wanted, so the control a new step names is not the one that was in view when the tap happened.
+    keepNamed();
+    // A step advances 750ms after the event that completes it, so a single 900ms retry ran either just before the new
+    // guide existed or just after the sliders were rebuilt, and at step 3 the band stayed at the top showing the object
+    // tray while the eye slider's track sat below the edge. Three retries cover the advance and the rebuild. (18 Dec 2026)
+    root.addEventListener('click', () => { keepNamed(); [600, 1000, 1600].forEach((t) => setTimeout(keepNamed, t)); });
+    root.addEventListener('change', () => setTimeout(keepNamed, 900));
+    // A timer after a click fires on the wrong side of the advance, which is why the band settled a step late. Watch the
+    // guide itself: the engine re-renders it on every advance, so its step label is the honest trigger. (18 Dec 2026)
+    { const g = document.getElementById('guide');
+      if (g && window.MutationObserver) { let last = '';
+        new MutationObserver(() => { const k = (g.querySelector('.kind') || {}).textContent || ''; if (k !== last) { last = k; keepNamed(); } })
+          .observe(g, { subtree: true, childList: true, characterData: true }); } }
     let ro = null, lastNarrow = X.narrow;
     if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(() => { const nw = (root.clientWidth || 800) < 600; if (nw !== lastNarrow) { lastNarrow = nw; X.narrow = nw; draw(true); } }); ro.observe(root); }
     return {
@@ -1331,7 +1472,11 @@
     keys(c) {
       const i = c && typeof c.instrument === 'string' && INSTR.includes(c.instrument) ? c.instrument : null;
       const objs = i ? Object.keys(POOL[i]).map((id) => 'object:' + id).concat(EXTRA[i].filter((x) => x.startsWith('weight-')).map((x) => 'object:' + x)) : ['object:*'];
-      const sl = i ? SLIDERS[i].map((n) => 'slider:' + n) : ['slider:*'];
+      // 'slider:*' is a declared target of its own, not a convenience: a set-up step teaches "set the ruler up", and
+      // that work is BOTH sliders (slide to 0, eye straight above). A step can name one target string, so without this
+      // the step permits one slider and `aligned` - which needs both - can never fire. Same shape as grammar's
+      // board-is-the-work target. Data only: keys() feeds the checker, nothing at runtime reads it. (18 Dec 2026)
+      const sl = i ? SLIDERS[i].map((n) => 'slider:' + n).concat(['slider:*']) : ['slider:*'];
       const btn = i ? EXTRA[i].filter((x) => !x.startsWith('weight-')) : [];
       return { targets: objs.concat(['instrument'], sl, ['read', 'answer', 'reset'], btn), events: ['placed', 'aligned', 'measured', 'answered:right', 'answered:wrong'] };
     },

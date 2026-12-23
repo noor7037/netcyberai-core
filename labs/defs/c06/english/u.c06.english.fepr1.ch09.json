@@ -32,20 +32,26 @@
   {
    "n": "9.4",
    "title": "Table of spices: part of the plant, colour, texture, taste",
-   "labs": [],
-   "why_no_lab": "Smelling and feeling real spices at home works better than a screen"
+   "labs": [
+    "c06-english-fepr1-ch09-spice-table"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "9.5",
    "title": "Tulsi, the wonder herb: listening and fact sheet",
-   "labs": [],
-   "why_no_lab": "Needs audio and a fact-sheet worksheet"
+   "labs": [
+    "c06-english-fepr1-ch09-tulsi"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "9.6",
    "title": "Riddles about spices; making a spicy headband and speaking",
-   "labs": [],
-   "why_no_lab": "A craft and speaking task done in class"
+   "labs": [
+    "c06-english-fepr1-ch09-riddle"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -231,10 +237,19 @@
     {
      "kind": "do",
      "target": "left:elaichi",
-     "expect": "all-matched",
+     "expect": "matched:elaichi",
      "say": {
       "en": "Match all the other spices.",
       "hi": "बाकी सब मसाले मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the spices to what they do.",
+      "hi": "अब बाक़ी मसालों को उनके काम से जोड़ो।"
      }
     },
     {
@@ -341,7 +356,7 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
+    "style": "cards",
     "pairs": [
      {
       "id": "may",
@@ -411,11 +426,11 @@
       },
       "right": {
        "en": "necessity: I need to soak the seeds overnight",
-       "hi": "आवश्यकता: I need to soak the seeds overnight"
+       "hi": "ज़रूरत: I need to soak the seeds overnight"
       },
       "why": {
        "en": "Need to shows something is necessary.",
-       "hi": "need to दिखाता है कि कुछ आवश्यक है।"
+       "hi": "need to दिखाता है कि कुछ ज़रूरी है।"
       }
      },
      {
@@ -482,17 +497,26 @@
     {
      "kind": "do",
      "target": "left:usedto",
-     "expect": "all-matched",
+     "expect": "matched:usedto",
      "say": {
       "en": "Match the rest.",
       "hi": "बाकी मिलाओ।"
      }
     },
     {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the helping verbs to their jobs.",
+      "hi": "अब बाक़ी सहायक क्रियाओं को उनके काम से जोड़ो।"
+     }
+    },
+    {
      "kind": "explain",
      "say": {
       "en": "Helping verbs, also called modals, are placed before the main verb and show its meaning. May gives a suggestion, should gives advice, can shows ability, must shows that something has to be done, need to shows necessity and used to talks about an old habit.",
-      "hi": "सहायक क्रियाएँ, जिन्हें modals भी कहते हैं, मुख्य क्रिया से पहले आती हैं और उसका भाव दिखाती हैं। may सुझाव देता है, should सलाह, can क्षमता, must अनिवार्यता, need to आवश्यकता और used to पुरानी आदत बताता है।"
+      "hi": "सहायक क्रियाएँ, जिन्हें modals भी कहते हैं, मुख्य क्रिया से पहले आती हैं और उसका भाव दिखाती हैं। may सुझाव देता है, should सलाह, can क्षमता, must अनिवार्यता, need to ज़रूरत और used to पुरानी आदत बताता है।"
      }
     },
     {
@@ -622,46 +646,50 @@
    },
    "steps": [
     {
+     "kind": "predict",
+     "say": {
+      "en": "Before you place anything: which part of a letter comes first, the greeting or your own address?",
+      "hi": "कुछ रखने से पहले: पत्र में पहले क्या आता है, अभिवादन या अपना पता?"
+     },
+     "options": [
+      {
+       "id": "hello",
+       "en": "The greeting",
+       "hi": "अभिवादन"
+      },
+      {
+       "id": "sender",
+       "en": "My own address",
+       "hi": "अपना पता"
+      }
+     ],
+     "answer": "hello"
+    },
+    {
      "kind": "do",
      "target": "part:hello",
      "expect": "placed:hello",
      "say": {
-      "en": "Tap the greeting piece and put it in the Greeting place.",
-      "hi": "अभिवादन वाला टुकड़ा दबाओ और उसे संबोधन की जगह रखो।"
+      "en": "Start with the greeting: which part is 'Dear Daadi'?",
+      "hi": "सबसे पहले अभिवादन: 'Dear Daadi' कौन-सा हिस्सा है?"
      }
     },
     {
-     "kind": "predict",
+     "kind": "do",
+     "target": "part:sender",
+     "expect": "placed:sender",
      "say": {
-      "en": "Which closing suits a letter to a grandmother?",
-      "hi": "दादी को लिखे पत्र के लिए कौन-सा समापन ठीक है?"
-     },
-     "options": [
-      {
-       "id": "loving",
-       "en": "Your loving grandson",
-       "hi": "आपका प्यारा पोता"
-      },
-      {
-       "id": "faithfully",
-       "en": "Yours faithfully",
-       "hi": "भवदीय"
-      },
-      {
-       "id": "sincerely",
-       "en": "Yours sincerely",
-       "hi": "आपका विश्वासी"
-      }
-     ],
-     "answer": "loving"
+      "en": "Where does your own address go?",
+      "hi": "अपना पता कहाँ जाता है?"
+     }
     },
     {
      "kind": "do",
-     "target": "part:close",
-     "expect": "placed:close",
+     "target": "part:date",
+     "expect": "placed:date",
      "say": {
-      "en": "Place the closing words.",
-      "hi": "समापन के शब्द रखो।"
+      "en": "And the date?",
+      "hi": "और तारीख़?"
      }
     },
     {
@@ -669,18 +697,122 @@
      "target": "part:b1",
      "expect": "placed:b1",
      "say": {
-      "en": "Place the three body paragraphs in order.",
-      "hi": "तीनों अनुच्छेद क्रम में रखो।"
+      "en": "Place the first line of the body.",
+      "hi": "पत्र के बीच की पहली पंक्ति रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "part:b2",
+     "expect": "placed:b2",
      "say": {
-      "en": "Place the rest, then press Check.",
-      "hi": "बाकी रखो, फिर जाँचो दबाओ।"
+      "en": "The second line of the body.",
+      "hi": "बीच की दूसरी पंक्ति।"
      }
+    },
+    {
+     "kind": "do",
+     "target": "part:b3",
+     "expect": "placed:b3",
+     "say": {
+      "en": "The third line of the body.",
+      "hi": "बीच की तीसरी पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:close",
+     "expect": "placed:close",
+     "say": {
+      "en": "Now the closing line.",
+      "hi": "अब अंतिम पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:name",
+     "expect": "placed:name",
+     "say": {
+      "en": "Last, your name under the closing.",
+      "hi": "आख़िर में, अंतिम पंक्ति के नीचे तुम्हारा नाम।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does the greeting 'Dear Daadi' go?",
+        "hi": "'Dear Daadi' अभिवादन कहाँ जाता है?"
+       },
+       "options": [
+        {
+         "en": "Before the body of the letter",
+         "hi": "पत्र के बीच से पहले"
+        },
+        {
+         "en": "After your name",
+         "hi": "तुम्हारे नाम के बाद"
+        },
+        {
+         "en": "Inside the body",
+         "hi": "बीच में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A letter opens with the greeting.",
+        "hi": "पत्र अभिवादन से शुरू होता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Your name is the last thing.",
+         "hi": "तुम्हारा नाम सबसे बाद आता है।"
+        },
+        {
+         "en": "The body comes after the greeting.",
+         "hi": "बीच की बात अभिवादन के बाद आती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which part comes last?",
+        "hi": "सबसे बाद कौन-सा हिस्सा आता है?"
+       },
+       "options": [
+        {
+         "en": "Your name",
+         "hi": "तुम्हारा नाम"
+        },
+        {
+         "en": "The closing line",
+         "hi": "अंतिम पंक्ति"
+        },
+        {
+         "en": "The date",
+         "hi": "तारीख़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The name goes under the closing line.",
+        "hi": "नाम अंतिम पंक्ति के नीचे आता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The closing line comes just before your name.",
+         "hi": "अंतिम पंक्ति नाम से ठीक पहले आती है।"
+        },
+        {
+         "en": "The date belongs at the top.",
+         "hi": "तारीख़ ऊपर जाती है।"
+        }
+       ]
+      }
+     ]
     },
     {
      "kind": "explain",
@@ -690,41 +822,637 @@
      }
     },
     {
+     "kind": "explore",
+     "say": {
+      "en": "Read your finished letter from top to bottom and say which part tells Daadi what the cure did.",
+      "hi": "अपना पूरा पत्र ऊपर से नीचे पढ़ो और बताओ कि कौन-सा हिस्सा दादी को बताता है कि नुस्ख़े ने क्या किया।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch09-spice-table",
+   "topic": "9.4",
+   "template": "sort",
+   "title": {
+    "en": "Which column of the spice table does this cell belong to?",
+    "hi": "मसाला तालिका का यह खाना किस स्तंभ में जाता है?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "part",
+      "label": {
+       "en": "Part of the plant",
+       "hi": "पौधे का हिस्सा"
+      }
+     },
+     {
+      "id": "colour",
+      "label": {
+       "en": "Colour",
+       "hi": "रंग"
+      }
+     },
+     {
+      "id": "texture",
+      "label": {
+       "en": "Texture",
+       "hi": "बनावट"
+      }
+     },
+     {
+      "id": "taste",
+      "label": {
+       "en": "Taste",
+       "hi": "स्वाद"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "adrak",
+      "text": {
+       "en": "root (adrak)",
+       "hi": "जड़ (अदरक)"
+      },
+      "bin": "part",
+      "why": {
+       "en": "Ginger is the root of the plant.",
+       "hi": "अदरक पौधे की जड़ है।"
+      }
+     },
+     {
+      "id": "jeera",
+      "text": {
+       "en": "seed (jeera)",
+       "hi": "बीज (जीरा)"
+      },
+      "bin": "part",
+      "why": {
+       "en": "Cumin is used as a seed.",
+       "hi": "जीरा बीज के रूप में आता है।"
+      }
+     },
+     {
+      "id": "dalchini",
+      "text": {
+       "en": "bark (dalchini)",
+       "hi": "छाल (दालचीनी)"
+      },
+      "bin": "part",
+      "why": {
+       "en": "Cinnamon is the bark of a tree.",
+       "hi": "दालचीनी पेड़ की छाल है।"
+      }
+     },
+     {
+      "id": "haldi-col",
+      "text": {
+       "en": "yellow (haldi)",
+       "hi": "पीला (हल्दी)"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Turmeric is yellow.",
+       "hi": "हल्दी पीली होती है।"
+      }
+     },
+     {
+      "id": "methi-col",
+      "text": {
+       "en": "brownish-yellow (methi)",
+       "hi": "भूरा-पीला (मेथी)"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "The book's own riddle calls methi brownish-yellow.",
+       "hi": "किताब की पहेली मेथी को भूरा-पीला कहती है।"
+      }
+     },
+     {
+      "id": "mirch-col",
+      "text": {
+       "en": "black (kali mirch)",
+       "hi": "काला (काली मिर्च)"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Black pepper is black.",
+       "hi": "काली मिर्च काली होती है।"
+      }
+     },
+     {
+      "id": "dal-text",
+      "text": {
+       "en": "hard, woody bark (dalchini)",
+       "hi": "कड़ी, लकड़ी जैसी छाल (दालचीनी)"
+      },
+      "bin": "texture",
+      "why": {
+       "en": "Bark is hard and woody in the hand.",
+       "hi": "छाल हाथ में कड़ी और लकड़ी जैसी लगती है।"
+      }
+     },
+     {
+      "id": "jeera-text",
+      "text": {
+       "en": "smooth, hard seeds (jeera)",
+       "hi": "चिकने, कड़े बीज (जीरा)"
+      },
+      "bin": "texture",
+      "why": {
+       "en": "Cumin seeds are small, smooth and hard.",
+       "hi": "जीरे के बीज छोटे, चिकने और कड़े होते हैं।"
+      }
+     },
+     {
+      "id": "methi-taste",
+      "text": {
+       "en": "bitter (methi)",
+       "hi": "कड़वा (मेथी)"
+      },
+      "bin": "taste",
+      "why": {
+       "en": "The book's riddle gives methi a bitter taste.",
+       "hi": "किताब की पहेली मेथी का स्वाद कड़वा बताती है।"
+      }
+     },
+     {
+      "id": "saunf-taste",
+      "text": {
+       "en": "sweet (saunf)",
+       "hi": "मीठा (सौंफ)"
+      },
+      "bin": "taste",
+      "why": {
+       "en": "Fennel seeds are sweet to taste.",
+       "hi": "सौंफ का स्वाद मीठा होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: 'bitter' answers a question about a spice. Which column of the table does it belong in?",
+      "hi": "छाँटने से पहले: 'कड़वा' मसाले के बारे में एक सवाल का जवाब है। तालिका के किस स्तंभ में जाएगा?"
+     },
+     "options": [
+      {
+       "id": "taste",
+       "en": "Taste",
+       "hi": "स्वाद"
+      },
+      {
+       "id": "part",
+       "en": "Part of the plant",
+       "hi": "पौधे का हिस्सा"
+      },
+      {
+       "id": "colour",
+       "en": "Colour",
+       "hi": "रंग"
+      }
+     ],
+     "answer": "taste"
+    },
+    {
+     "kind": "do",
+     "target": "card:haldi-col",
+     "expect": "placed:haldi-col",
+     "then": "bin:colour",
+     "say": {
+      "en": "Turmeric is yellow. Which column?",
+      "hi": "हल्दी पीली है। कौन-सा स्तंभ?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:adrak",
+     "expect": "placed:adrak",
+     "then": "bin:part",
+     "say": {
+      "en": "Adrak is a root. Which column?",
+      "hi": "अदरक जड़ है। कौन-सा स्तंभ?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:methi-taste",
+     "expect": "placed:methi-taste",
+     "then": "bin:taste",
+     "say": {
+      "en": "Methi is bitter. Which column?",
+      "hi": "मेथी कड़वी है। कौन-सा स्तंभ?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Now fill every other cell of the table, then press Check.",
+      "hi": "अब तालिका का हर बाक़ी खाना भरो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
      "kind": "check",
      "items": [
       {
        "q": {
-        "en": "What should Vikram's first paragraph do?",
-        "hi": "विक्रम का पहला अनुच्छेद क्या करे?"
+        "en": "A cell says \"bark\". Which column of the spice table does it belong in?",
+        "hi": "एक खाना कहता है \"छाल\"। मसाला तालिका के किस स्तंभ में जाएगा?"
        },
        "options": [
         {
-         "en": "Thank Daadi for her letter",
-         "hi": "दादी के पत्र के लिए उन्हें धन्यवाद दे"
+         "en": "Part of the plant",
+         "hi": "पौधे का हिस्सा"
         },
         {
-         "en": "Ask for money",
-         "hi": "पैसे माँगे"
+         "en": "Taste",
+         "hi": "स्वाद"
         },
         {
-         "en": "Complain about school",
-         "hi": "स्कूल की शिकायत करे"
+         "en": "Colour",
+         "hi": "रंग"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A thank-you letter opens by saying thanks.",
-        "hi": "धन्यवाद पत्र की शुरुआत धन्यवाद कहने से होती है।"
+        "en": "Bark is a part of the plant, not a colour or a taste.",
+        "hi": "छाल पौधे का हिस्सा है, रंग या स्वाद नहीं।"
        },
        "wrong": [
         "",
         {
-         "en": "That has nothing to do with the purpose of the letter.",
-         "hi": "इसका पत्र के उद्देश्य से कोई संबंध नहीं है।"
+         "en": "Taste is what your tongue finds.",
+         "hi": "स्वाद जीभ को मिलता है।"
         },
         {
-         "en": "The letter is about thanks, not complaints.",
-         "hi": "पत्र धन्यवाद के बारे में है, शिकायतों के बारे में नहीं।"
+         "en": "Colour is what your eyes find.",
+         "hi": "रंग आँखों को मिलता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Methi fills three cells in this table. Which three?",
+        "hi": "इस तालिका में मेथी तीन खाने भरती है। कौन-से तीन?"
+       },
+       "options": [
+        {
+         "en": "Seed, brownish-yellow, bitter",
+         "hi": "बीज, भूरा-पीला, कड़वा"
+        },
+        {
+         "en": "Seed, sweet, black",
+         "hi": "बीज, मीठा, काला"
+        },
+        {
+         "en": "Bark, sweet, black",
+         "hi": "छाल, मीठा, काला"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Methi is a seed, its colour is brownish-yellow and its taste is bitter.",
+        "hi": "मेथी बीज है, रंग भूरा-पीला और स्वाद कड़वा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Sweet is saunf and black is black pepper.",
+         "hi": "मीठा सौंफ है और काला काली मिर्च।"
+        },
+        {
+         "en": "Bark is dalchini.",
+         "hi": "छाल दालचीनी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A table cell answers the question at the top of its column, and nothing else. 'Yellow' answers what colour, so it goes under Colour; 'bark' answers which part, so it goes under Part of the plant. One spice can fill a cell in every column, which is why methi appears three times here: as a seed, as brownish-yellow, and as bitter.",
+      "hi": "तालिका का खाना अपने स्तंभ के ऊपर लिखे सवाल का जवाब देता है, और किसी और का नहीं। 'पीला' रंग का सवाल है, इसलिए रंग के नीचे; 'छाल' हिस्से का सवाल है, इसलिए पौधे के हिस्से के नीचे। एक मसाला हर स्तंभ में एक खाना भर सकता है, इसीलिए मेथी यहाँ तीन बार आई: बीज, भूरी-पीली, और कड़वी।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take one spice from your kitchen and fill four cells for it in your notebook: part, colour, texture, taste.",
+      "hi": "रसोई से एक मसाला लो और उसके चार खाने अपनी कॉपी में भरो: हिस्सा, रंग, बनावट, स्वाद।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch09-tulsi",
+   "topic": "9.5",
+   "template": "gappoem",
+   "title": {
+    "en": "Fill the Tulsi fact sheet",
+    "hi": "तुलसी का तथ्य-पत्र भरो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Each line of the fact sheet has one word missing. Tap the slip that makes the line say what the talk said.",
+     "hi": "तथ्य-पत्र की हर पंक्ति में एक शब्द छूटा है। वह पर्ची छुओ जिससे पंक्ति वही कहे जो बात में कहा गया।"
+    },
+    "rounds": [
+     {
+      "id": "r1",
+      "before": {
+       "en": "Family: ",
+       "hi": "कुल: "
+      },
+      "blank": {
+       "en": "basil",
+       "hi": "बेसिल"
+      },
+      "after": {
+       "en": ".",
+       "hi": "।"
+      },
+      "slips": [
+       {
+        "en": "basil",
+        "hi": "बेसिल"
+       },
+       {
+        "en": "wheat",
+        "hi": "गेहूँ"
+       },
+       {
+        "en": "rubber",
+        "hi": "रबर"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "The talk says Tulsi is a shrub in the basil family.",
+       "hi": "बात कहती है कि तुलसी बेसिल कुल की झाड़ी है।"
+      }
+     },
+     {
+      "id": "r2",
+      "before": {
+       "en": "Known as the ",
+       "hi": "कहलाती है "
+      },
+      "blank": {
+       "en": "Queen",
+       "hi": "रानी"
+      },
+      "after": {
+       "en": " of Herbs.",
+       "hi": " जड़ी-बूटियों की।"
+      },
+      "slips": [
+       {
+        "en": "King",
+        "hi": "राजा"
+       },
+       {
+        "en": "Queen",
+        "hi": "रानी"
+       },
+       {
+        "en": "Mother",
+        "hi": "माँ"
+       }
+      ],
+      "answer": 1,
+      "why": {
+       "en": "The talk calls it the Queen of Herbs.",
+       "hi": "बात इसे जड़ी-बूटियों की रानी कहती है।"
+      }
+     },
+     {
+      "id": "r3",
+      "before": {
+       "en": "Can decrease levels of ",
+       "hi": "घटा सकती है "
+      },
+      "blank": {
+       "en": "glucose",
+       "hi": "ग्लूकोज़"
+      },
+      "after": {
+       "en": " and cholesterol.",
+       "hi": " और कोलेस्ट्रॉल।"
+      },
+      "slips": [
+       {
+        "en": "salt",
+        "hi": "नमक"
+       },
+       {
+        "en": "glucose",
+        "hi": "ग्लूकोज़"
+       },
+       {
+        "en": "water",
+        "hi": "पानी"
+       }
+      ],
+      "answer": 1,
+      "why": {
+       "en": "Studies show it helps decrease glucose and cholesterol levels.",
+       "hi": "अध्ययन बताते हैं कि यह ग्लूकोज़ और कोलेस्ट्रॉल घटाने में मदद करती है।"
+      }
+     },
+     {
+      "id": "r4",
+      "before": {
+       "en": "We can have the leaves ",
+       "hi": "पत्तियाँ खा सकते हैं "
+      },
+      "blank": {
+       "en": "raw",
+       "hi": "कच्ची"
+      },
+      "after": {
+       "en": ", or added while making tea.",
+       "hi": ", या चाय बनाते समय डालकर।"
+      },
+      "slips": [
+       {
+        "en": "raw",
+        "hi": "कच्ची"
+       },
+       {
+        "en": "fried",
+        "hi": "तली"
+       },
+       {
+        "en": "dried",
+        "hi": "सुखाई"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "The leaves are washed and eaten raw, or added when making tea.",
+       "hi": "पत्तियाँ धोकर कच्ची खाई जाती हैं, या चाय बनाते समय डाली जाती हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you fill: the sheet asks for the family of the plant. Is Tulsi in the basil family or the wheat family?",
+      "hi": "भरने से पहले: पत्र पौधे का कुल पूछता है। तुलसी बेसिल कुल की है या गेहूँ कुल की?"
+     },
+     "options": [
+      {
+       "id": "basil",
+       "en": "basil",
+       "hi": "बेसिल"
+      },
+      {
+       "id": "wheat",
+       "en": "wheat",
+       "hi": "गेहूँ"
+      }
+     ],
+     "answer": "basil"
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:r1",
+     "say": {
+      "en": "Line 1 of the sheet: tap the slip that makes it say what the talk said.",
+      "hi": "पत्र की पंक्ति 1: वह पर्ची छुओ जिससे वह वही कहे जो बात में कहा गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line 1 is done. Next line.",
+      "hi": "पंक्ति 1 पूरी। अगली पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:1",
+     "expect": "filled:r2",
+     "say": {
+      "en": "Line 2 of the sheet: tap the slip that makes it say what the talk said.",
+      "hi": "पत्र की पंक्ति 2: वह पर्ची छुओ जिससे वह वही कहे जो बात में कहा गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line 2 is done. Next line.",
+      "hi": "पंक्ति 2 पूरी। अगली पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:1",
+     "expect": "filled:r3",
+     "say": {
+      "en": "Line 3 of the sheet: tap the slip that makes it say what the talk said.",
+      "hi": "पत्र की पंक्ति 3: वह पर्ची छुओ जिससे वह वही कहे जो बात में कहा गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line 3 is done. Next line.",
+      "hi": "पंक्ति 3 पूरी। अगली पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:r4",
+     "say": {
+      "en": "Line 4 of the sheet: tap the slip that makes it say what the talk said.",
+      "hi": "पत्र की पंक्ति 4: वह पर्ची छुओ जिससे वह वही कहे जो बात में कहा गया।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The finished sheet reads: basil; the Queen of Herbs; glucose and cholesterol; raw, or added while making tea. One short answer per line - that is what a fact sheet is for.",
+      "hi": "पूरा पत्र पढ़ो: बेसिल; जड़ी-बूटियों की रानी; ग्लूकोज़ और कोलेस्ट्रॉल; कच्ची, या चाय बनाते समय डालकर। हर पंक्ति पर एक छोटा जवाब - तथ्य-पत्र इसी काम का है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The sheet asks what Tulsi is known as. Which answer belongs on that line?",
+        "hi": "पत्र पूछता है कि तुलसी किस नाम से जानी जाती है। उस पंक्ति पर कौन-सा जवाब जाएगा?"
+       },
+       "options": [
+        {
+         "en": "The Queen of Herbs",
+         "hi": "जड़ी-बूटियों की रानी"
+        },
+        {
+         "en": "The King of Herbs",
+         "hi": "जड़ी-बूटियों का राजा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The talk calls Tulsi the Queen of Herbs.",
+        "hi": "बात तुलसी को जड़ी-बूटियों की रानी कहती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The talk never says King.",
+         "hi": "बात में राजा कहीं नहीं है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Two lines of the sheet are filled for you: the name and 'everywhere in India'. Why are those two printed and not left blank?",
+        "hi": "पत्र की दो पंक्तियाँ पहले से भरी हैं: नाम और 'भारत में हर जगह'। ये दो छपी क्यों हैं, खाली क्यों नहीं छोड़ी गईं?"
+       },
+       "options": [
+        {
+         "en": "They are the parts the talk gives plainly, so the sheet checks the rest against them",
+         "hi": "ये वे बातें हैं जो बात साफ़ कहती है, इसलिए पत्र बाक़ी उनसे मिलाकर जाँचता है"
+        },
+        {
+         "en": "Because they are the hardest answers",
+         "hi": "क्योंकि ये सबसे मुश्किल जवाब हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A partly filled sheet shows the child the shape of the answer before the blanks begin.",
+        "hi": "आधा भरा पत्र खाली जगहों से पहले बच्चे को जवाब का ढाँचा दिखा देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The hardest answers are the blanks, which is why they are blanks.",
+         "hi": "सबसे मुश्किल जवाब खाली जगहें हैं, इसीलिए वे खाली हैं।"
         }
        ]
       }
@@ -733,8 +1461,274 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write a thank-you letter to a family member who has told you a useful tip. Use Dear, a body and a loving closing.",
-      "hi": "किसी ऐसे परिवार-सदस्य को धन्यवाद पत्र लिखो जिसने तुम्हें कोई काम की बात बताई हो। Dear, मुख्य भाग और स्नेह भरा समापन इस्तेमाल करो।"
+      "en": "Say the six lines of the sheet from memory, then check which one you forgot.",
+      "hi": "पत्र की छह पंक्तियाँ याद से बोलो, फिर देखो कौन-सी भूल गए।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch09-riddle",
+   "topic": "9.6",
+   "template": "match",
+   "title": {
+    "en": "Read the clues, name the spice",
+    "hi": "संकेत पढ़ो, मसाला पहचानो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "ginger",
+      "left": {
+       "en": "Under the ground I grow; in cooking for more than 4000 years; for cough and cold.",
+       "hi": "ज़मीन के नीचे उगता हूँ; 4000 साल से ज़्यादा पकाने में; खाँसी और ज़ुकाम के लिए।"
+      },
+      "right": {
+       "en": "ginger (adrak)",
+       "hi": "अदरक"
+      },
+      "why": {
+       "en": "A root from under the ground, long used in cooking, for cough and cold: the letter says all this of ginger.",
+       "hi": "ज़मीन के नीचे की जड़, बहुत समय से पकाने में, खाँसी-ज़ुकाम के लिए: पत्र अदरक के बारे में यही कहता है।"
+      }
+     },
+     {
+      "id": "dalchini",
+      "left": {
+       "en": "I am bark; with the clove I ease a toothache till you reach a dentist.",
+       "hi": "मैं छाल हूँ; लौंग के साथ दाँत दर्द में राहत देती हूँ जब तक दंत चिकित्सक न मिलें।"
+      },
+      "right": {
+       "en": "cinnamon (dalchini)",
+       "hi": "दालचीनी"
+      },
+      "why": {
+       "en": "The letter names dalchini and laung together for toothache.",
+       "hi": "पत्र दाँत दर्द के लिए दालचीनी और लौंग साथ लेता है।"
+      }
+     },
+     {
+      "id": "methi",
+      "left": {
+       "en": "Soak me overnight and drink the water in the morning for sugar and weight.",
+       "hi": "मुझे रात भर भिगोकर सुबह पानी पियो, शुगर और वज़न के लिए।"
+      },
+      "right": {
+       "en": "fenugreek (methi)",
+       "hi": "मेथी"
+      },
+      "why": {
+       "en": "Daadi soaks methi seeds overnight to keep sugar and body weight in control.",
+       "hi": "दादी शुगर और वज़न काबू में रखने के लिए मेथी रात भर भिगोती हैं।"
+      }
+     },
+     {
+      "id": "saunf",
+      "left": {
+       "en": "At the end of a meal I am served with carom, to help your food digest.",
+       "hi": "खाने के अंत में सौंफ अजवाइन के साथ दी जाती है, पाचन के लिए।"
+      },
+      "right": {
+       "en": "fennel seeds (saunf)",
+       "hi": "सौंफ"
+      },
+      "why": {
+       "en": "Saunf and ajwain are served after a meal because they help digestion.",
+       "hi": "सौंफ और अजवाइन खाने के बाद दी जाती हैं क्योंकि वे पाचन में मदद करती हैं।"
+      }
+     },
+     {
+      "id": "heeng",
+      "left": {
+       "en": "A little of my water on a baby's tummy eases gas, and I help cough and cold.",
+       "hi": "मेरा थोड़ा पानी बच्चे के पेट पर गैस में राहत देता है, और मैं खाँसी-ज़ुकाम में मदद करती हूँ।"
+      },
+      "right": {
+       "en": "asafoetida (heeng)",
+       "hi": "हींग"
+      },
+      "why": {
+       "en": "Heeng water on the tummy for gas, and heeng for cough and cold: both are in the letter.",
+       "hi": "गैस में पेट पर हींग का पानी, और खाँसी-ज़ुकाम में हींग: दोनों पत्र में हैं।"
+      }
+     },
+     {
+      "id": "elaichi",
+      "left": {
+       "en": "I am a pod; I help digestion and breathing troubles, and I cure bad breath.",
+       "hi": "मैं फली हूँ; पाचन और साँस की तकलीफ़ों में मदद करती हूँ, और मुँह की बदबू दूर करती हूँ।"
+      },
+      "right": {
+       "en": "cardamom (elaichi)",
+       "hi": "इलायची"
+      },
+      "why": {
+       "en": "The letter says elaichi helps digestion and respiratory troubles and cures bad breath.",
+       "hi": "पत्र कहता है इलायची पाचन और साँस की तकलीफ़ों में मदद करती है और मुँह की बदबू दूर करती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:ginger",
+     "expect": "matched:ginger",
+     "say": {
+      "en": "Join the riddle about the ground and 4000 years to its spice.",
+      "hi": "ज़मीन और 4000 साल वाली पहेली को उसके मसाले से जोड़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The next riddle says 'I am bark'. Which spice is bark: cinnamon or cardamom?",
+      "hi": "अगली पहेली कहती है 'मैं छाल हूँ'। कौन मसाला छाल है: दालचीनी या इलायची?"
+     },
+     "options": [
+      {
+       "id": "dalchini",
+       "en": "cinnamon",
+       "hi": "दालचीनी"
+      },
+      {
+       "id": "elaichi",
+       "en": "cardamom",
+       "hi": "इलायची"
+      }
+     ],
+     "answer": "dalchini"
+    },
+    {
+     "kind": "do",
+     "target": "left:dalchini",
+     "expect": "matched:dalchini",
+     "say": {
+      "en": "Join the bark riddle.",
+      "hi": "छाल वाली पहेली जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:methi",
+     "expect": "matched:methi",
+     "say": {
+      "en": "Join the riddle about soaking overnight.",
+      "hi": "रात भर भिगोने वाली पहेली जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:saunf",
+     "expect": "matched:saunf",
+     "say": {
+      "en": "Join the riddle about the end of a meal.",
+      "hi": "खाने के अंत वाली पहेली जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:heeng",
+     "expect": "matched:heeng",
+     "say": {
+      "en": "Join the riddle about a baby's tummy.",
+      "hi": "बच्चे के पेट वाली पहेली जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:elaichi",
+     "expect": "matched:elaichi",
+     "say": {
+      "en": "Last one: the pod that cures bad breath.",
+      "hi": "आखिरी: वह फली जो मुँह की बदबू दूर करे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the pairs.",
+      "hi": "अब बाक़ी जोड़ियाँ मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every riddle here uses the letter's own facts, so the clue and the fact match one to one: a root in cooking for thousands of years is ginger, bark used for toothache is cinnamon, seeds soaked overnight are methi, the seeds served with carom are saunf, water on a tummy is heeng, and the pod for bad breath is elaichi.",
+      "hi": "यहाँ हर पहेली पत्र की ही बातें इस्तेमाल करती है, इसलिए संकेत और बात एक-एक मिलते हैं: हज़ारों साल से पकने वाली जड़ अदरक है, दाँत दर्द में छाल दालचीनी, रात भर भिगोए बीज मेथी, अजवाइन के साथ दिए बीज सौंफ, पेट पर पानी हींग, और बदबू दूर करने वाली फली इलायची।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which line of a riddle tells you where a spice comes from?",
+        "hi": "पहेली की कौन-सी पंक्ति बताती है कि मसाला कहाँ से आता है?"
+       },
+       "options": [
+        {
+         "en": "I come from under the ground",
+         "hi": "मैं ज़मीन के नीचे से आता हूँ"
+        },
+        {
+         "en": "For cooking you use me daily",
+         "hi": "रोज़ पकाने में आता हूँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Where it grows is the clue about its part of the plant.",
+        "hi": "कहाँ उगता है यह उसके पौधे के हिस्से का संकेत है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That line is about cooking, not about where it comes from.",
+         "hi": "वह पंक्ति पकाने की है, कहाँ से आता है इसकी नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Two riddles both mention cough and cold. Which two spices?",
+        "hi": "दो पहेलियाँ खाँसी-ज़ुकाम बताती हैं। कौन-से दो मसाले?"
+       },
+       "options": [
+        {
+         "en": "Ginger and asafoetida",
+         "hi": "अदरक और हींग"
+        },
+        {
+         "en": "Fennel and cardamom",
+         "hi": "सौंफ और इलायची"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The letter gives cough and cold to both ginger and heeng.",
+        "hi": "पत्र खाँसी-ज़ुकाम अदरक और हींग दोनों को देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Saunf and elaichi are about digestion and bad breath.",
+         "hi": "सौंफ और इलायची पाचन और बदबू की हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one riddle of your own about a spice in your kitchen, in four lines, using a colour, a taste and a benefit.",
+      "hi": "रसोई के किसी मसाले पर चार पंक्तियों की अपनी पहेली लिखो, जिसमें एक रंग, एक स्वाद और एक लाभ हो।"
      }
     }
    ]

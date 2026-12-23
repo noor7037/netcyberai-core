@@ -26,13 +26,29 @@
    "title": "Greatness of family and of character: talk",
    "labs": [],
    "why_no_lab": "This idea of real greatness grows best through a class talk with examples from children's own lives."
+  },
+  {
+   "n": "3.4",
+   "title": "Words: opposites (विलोम शब्द)",
+   "labs": [
+    "c07-hindi-ghml1-ch03-vilom"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.5",
+   "title": "Grammar: verbs (क्रिया), what the flower and the thorn do",
+   "labs": [
+    "c07-hindi-ghml1-ch03-kriya"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch03-sort",
    "topic": "3.1",
-   "template": "sort",
+   "template": "rachna",
    "title": {
     "en": "Flower or thorn?",
     "hi": "फूल या काँटा?"
@@ -40,6 +56,11 @@
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Who does this: the flower or the thorn?",
+     "hi": "यह कौन करता है: फूल या काँटा?"
+    },
     "bins": [
      {
       "id": "phool",
@@ -158,52 +179,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:prick",
-     "expect": "placed:prick",
+     "target": "bin:*",
+     "expect": "sorted:*",
      "say": {
-      "en": "Tap a card, then tap the bin where it belongs.",
-      "hi": "कोई कार्ड छुओ, फिर उस डिब्बे को छुओ जहाँ वह सही है।"
+      "en": "Read the card at the top. Tap the flower or the thorn.",
+      "hi": "ऊपर का कार्ड पढ़ो। फूल या काँटे पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Flower and thorn grow on one plant and get the same moon, rain and wind. Will they behave the same way?",
-      "hi": "फूल और काँटा एक ही पौधे पर उगते हैं और एक-सी चाँदनी, बारिश और हवा पाते हैं। क्या उनका व्यवहार एक-सा होगा?"
+      "en": "The flower and the thorn grow on one plant and get the same rain. Do they behave the same way?",
+      "hi": "फूल और काँटा एक ही पौधे पर उगते हैं और एक-सी बारिश पाते हैं। क्या उनका ढंग एक जैसा है?"
      },
      "options": [
       {
-       "id": "same",
-       "en": "Yes, the same",
-       "hi": "हाँ, एक-सा"
+       "id": "no",
+       "en": "No, their ways are different",
+       "hi": "नहीं, उनके ढंग अलग हैं"
       },
       {
-       "id": "diff",
-       "en": "No, very different",
-       "hi": "नहीं, बिल्कुल अलग"
-      },
-      {
-       "id": "none",
-       "en": "Neither does anything",
-       "hi": "दोनों कुछ नहीं करते"
+       "id": "yes",
+       "en": "Yes, they act the same",
+       "hi": "हाँ, एक जैसे हैं"
       }
      ],
-     "answer": "diff"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "card:head",
-     "expect": "sorted",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Sort all the cards. Press Check at the end.",
-      "hi": "सारे कार्ड छाँटो। अंत में जाँचो दबाओ।"
+      "en": "Sort all the cards.",
+      "hi": "सारे कार्ड छाँटो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The poet shows that a flower and a thorn are born in the same place, grow on one plant and get the same care. Still their ways differ: the thorn hurts and the flower gives joy. What we do decides who we are, not only where we come from.",
-      "hi": "कवि दिखाते हैं कि फूल और काँटा एक ही जगह जन्म लेते हैं, एक ही पौधे पर पलते हैं और एक-सी देखभाल पाते हैं। फिर भी उनके ढंग अलग हैं: काँटा चुभता है और फूल सुख देता है। हम क्या करते हैं, यही तय करता है कि हम कैसे हैं, केवल यह नहीं कि हम कहाँ से आए।"
+      "en": "The poet shows that the flower and the thorn are born in one place, on one plant, with the same care. Still the thorn hurts and the flower gives joy. What we do decides who we are, not only where we come from.",
+      "hi": "कवि दिखाते हैं कि फूल और काँटा एक ही जगह, एक ही पौधे पर, एक-सी देखभाल में पैदा होते हैं। फिर भी काँटा दुख देता है और फूल ख़ुशी। हम क्या करते हैं, वही बताता है कि हम कैसे हैं, सिर्फ़ यह नहीं कि हम कहाँ से आए।"
      }
     },
     {
@@ -211,83 +227,83 @@
      "items": [
       {
        "q": {
-        "en": "What do the flower and the thorn have in common?",
-        "hi": "फूल और काँटे में क्या समानता है?"
+        "en": "Which card belongs to the thorn?",
+        "hi": "कौन-सा काम काँटे का है?"
        },
        "options": [
         {
-         "en": "They grow on the same plant and get the same rain and moonlight",
-         "hi": "वे एक ही पौधे पर उगते हैं और एक-सी बारिश-चाँदनी पाते हैं"
+         "en": "Tears someone's clothes",
+         "hi": "किसी के कपड़े फाड़ देता है"
         },
         {
-         "en": "They both give honey to bees",
-         "hi": "दोनों भौंरों को रस देते हैं"
+         "en": "Gives the bee sweet juice",
+         "hi": "भौंरे को मीठा रस पिलाता है"
         },
         {
-         "en": "They both look lovely on a god's head",
-         "hi": "दोनों देवता के सिर पर सुंदर लगते हैं"
+         "en": "Helps the bud open",
+         "hi": "कली को खिला देता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "They have the same home, the same care and the same weather, yet different ways.",
-        "hi": "उनका घर, देखभाल और मौसम एक-सा है, फिर भी ढंग अलग हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Only the flower gives juice to the bee. The thorn pierces it.",
-         "hi": "भौंरे को रस केवल फूल देता है। काँटा तो उसे बेधता है।"
+         "en": "Giving juice is the flower's gift.",
+         "hi": "रस पिलाना फूल का काम है।"
         },
         {
-         "en": "The flower is offered to gods. The thorn is not.",
-         "hi": "फूल देवता को चढ़ाया जाता है, काँटा नहीं।"
+         "en": "Helping the bud is the flower's way.",
+         "hi": "कली को खिलाना फूल का ढंग है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A thorn catches on cloth and tears it.",
+        "hi": "काँटा कपड़े में अटककर उसे फाड़ देता है।"
+       }
       },
       {
        "q": {
-        "en": "What is the poet's main message?",
-        "hi": "कवि का मुख्य संदेश क्या है?"
+        "en": "What is the poem's main idea?",
+        "hi": "कविता का मुख्य विचार क्या है?"
        },
        "options": [
         {
-         "en": "Family name alone does not make a person great; good deeds do",
-         "hi": "केवल कुल के नाम से कोई बड़ा नहीं होता; अच्छे काम से होता है"
+         "en": "Our actions show our worth",
+         "hi": "हमारे काम हमारी पहचान बताते हैं"
         },
         {
-         "en": "Flowers are always weak",
-         "hi": "फूल हमेशा कमज़ोर होते हैं"
+         "en": "Thorns are useless plants",
+         "hi": "काँटे बेकार पौधे हैं"
         },
         {
-         "en": "Thorns should be cut from every plant",
-         "hi": "हर पौधे से काँटे काट देने चाहिए"
+         "en": "Flowers need no rain",
+         "hi": "फूलों को बारिश नहीं चाहिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The poet says that greatness of family does not help when a person lacks real goodness.",
-        "hi": "कवि कहते हैं कि कुल की बड़ाई तब काम नहीं आती जब किसी में सच्ची अच्छाई न हो।"
-       },
        "wrong": [
         "",
         {
-         "en": "The poem praises the flower's gentle kindness; it is not called weak.",
-         "hi": "कविता फूल की कोमल दयालुता की प्रशंसा करती है; उसे कमज़ोर नहीं कहा गया।"
+         "en": "The thorn grows on the same plant; the point is its way.",
+         "hi": "काँटा उसी पौधे पर उगता है; बात उसके ढंग की है।"
         },
         {
-         "en": "The poem is about behaviour and not about cutting plants.",
-         "hi": "कविता व्यवहार के बारे में है, पौधों की कटाई के बारे में नहीं।"
+         "en": "Both get the same rain in the poem.",
+         "hi": "कविता में दोनों को एक-सी बारिश मिलती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Same plant, same care, different ways: what we do makes us great or small.",
+        "hi": "एक पौधा, एक देखभाल, अलग ढंग: हमारे काम हमें बड़ा या छोटा बनाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of two children in one family who behave differently. Without naming anyone, what makes them different? Talk with a friend.",
-      "hi": "एक ही परिवार के दो बच्चों के बारे में सोचो जिनका व्यवहार अलग है। किसी का नाम लिए बिना बताओ कि क्या अंतर है। दोस्त से बात करो।"
+      "en": "Start again and say each card aloud as \"फूल ... करता है\" or \"काँटा ... करता है\".",
+      "hi": "\"फिर से करो\" दबाओ और हर कार्ड को \"फूल ... करता है\" या \"काँटा ... करता है\" कहकर बोलो।"
      }
     }
    ]
@@ -295,117 +311,136 @@
   {
    "id": "c07-hindi-ghml1-ch03-rhythm",
    "topic": "3.2",
-   "template": "reader",
+   "template": "rachna",
    "title": {
-    "en": "Feel the rhythm",
-    "hi": "कविता की लय महसूस करो"
+    "en": "Find the rhyme (तुक)",
+    "hi": "तुक वाले शब्द ढूँढो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "mode": "rhythm",
-    "lang": "hi",
-    "bpm": 84,
-    "passage": {
-     "title": {
-      "en": "Same plant, different ways",
-      "hi": "एक पौधा, अलग ढंग"
-     },
-     "lines": [
-      "एक ही पौधे पर दोनों उगते हैं,",
-      "एक-सी बारिश में दोनों भीगते हैं।",
-      "फूल सुगंध और रस लुटाता है,",
-      "काँटा चुभकर पीड़ा दे जाता है।"
-     ]
+    "mode": "parts",
+    "role": "tuk",
+    "ask": {
+     "en": "Tap the two words that rhyme at the line ends",
+     "hi": "पंक्तियों के अंत में तुक वाले दो शब्द टैप करो"
     },
-    "question": {
-     "q": {
-      "en": "What do these four lines say?",
-      "hi": "इन चार पंक्तियों में क्या कहा गया है?"
-     },
-     "options": [
-      {
-       "en": "Same place and care, but different ways",
-       "hi": "एक जगह और देखभाल, पर अलग ढंग"
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "एक",
+       "ही",
+       "पौधे",
+       "पर",
+       "दोनों",
+       "उगते हैं,",
+       "एक-सी",
+       "बारिश",
+       "में",
+       "दोनों",
+       "भीगते हैं।"
+      ],
+      "hits": [
+       5,
+       10
+      ],
+      "en": "Both grow on one plant; both get wet in the same rain.",
+      "why": {
+       "en": "उगते हैं and भीगते हैं end with the same sound \"-ते हैं\".",
+       "hi": "\"उगते हैं\" और \"भीगते हैं\" की आख़िरी ध्वनि \"-ते हैं\" एक जैसी है।"
       },
-      {
-       "en": "Thorns are bigger than flowers",
-       "hi": "काँटे फूलों से बड़े होते हैं"
-      },
-      {
-       "en": "Only flowers need rain",
-       "hi": "बारिश केवल फूलों को चाहिए"
+      "notes": {
+       "4": {
+        "en": "\"Donon\" comes twice, but rhyme is about the line ends.",
+        "hi": "\"दोनों\" दो बार आया है, पर तुक पंक्ति के अंत में देखी जाती है।"
+       }
       }
-     ],
-     "answer": 0,
-     "why": {
-      "en": "Both grow and get wet on one plant, yet one gives scent and the other pain.",
-      "hi": "दोनों एक पौधे पर उगते और भीगते हैं, फिर भी एक सुगंध देता है और दूसरा दर्द।"
+     },
+     {
+      "id": "s2",
+      "words": [
+       "फूल",
+       "सुगंध",
+       "और",
+       "रस",
+       "लुटाता है,",
+       "काँटा",
+       "चुभकर",
+       "पीड़ा",
+       "दे",
+       "जाता है।"
+      ],
+      "hits": [
+       4,
+       9
+      ],
+      "en": "The flower gives away scent and juice; the thorn pricks and leaves pain.",
+      "why": {
+       "en": "लुटाता है and जाता है share the sound \"-आता है\".",
+       "hi": "\"लुटाता है\" और \"जाता है\" की ध्वनि \"-आता है\" मिलती है।"
+      }
      }
-    }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "line:0",
-     "expect": "line:0",
+     "target": "w:*",
+     "expect": "found:s1",
      "say": {
-      "en": "Tap the first line to hear it.",
-      "hi": "पहली पंक्ति छुओ और उसे सुनो।"
+      "en": "Read the two lines aloud. Tap the words at the ends that sound alike.",
+      "hi": "दोनों पंक्तियाँ ज़ोर से पढ़ो। अंत के जो शब्द एक जैसे सुनाई दें, उन पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Look at the ends of lines 1 and 2: उगते हैं and भीगते हैं. Do they sound alike?",
-      "hi": "पंक्ति 1 और 2 के अंत देखो: उगते हैं और भीगते हैं। क्या ये एक-से सुनाई देते हैं?"
+      "en": "Which word could rhyme with \"लुटाता है\"?",
+      "hi": "\"लुटाता है\" से कौन-सा शब्द तुक मिलाएगा?"
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, they sound alike",
-       "hi": "हाँ, एक-से सुनाई देते हैं"
+       "id": "jata",
+       "en": "जाता है",
+       "hi": "जाता है"
       },
       {
-       "id": "no",
-       "en": "No, they sound different",
-       "hi": "नहीं, अलग सुनाई देते हैं"
+       "id": "phool",
+       "en": "फूल",
+       "hi": "फूल"
+      },
+      {
+       "id": "peeda",
+       "en": "पीड़ा",
+       "hi": "पीड़ा"
       }
      ],
-     "answer": "yes"
+     "answer": "jata"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "played",
+     "target": "w:*",
+     "expect": "found:s2",
      "say": {
-      "en": "Press Play to hear the whole poem.",
-      "hi": "पूरी कविता सुनने के लिए चलाओ दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "beat",
-     "expect": "beat-ok",
-     "say": {
-      "en": "Tap the big beat button each time the part of a word lights up.",
-      "hi": "शब्द का कोई भाग चमके तो बड़ा बटन दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Answer the question about the lines.",
-      "hi": "पंक्तियों के बारे में प्रश्न का उत्तर दो।"
+      "en": "Find the rhyme in the next two lines.",
+      "hi": "अगली दो पंक्तियों में तुक ढूँढो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A poem has a beat, like a drum or a heartbeat. Lines that end with the same sound, such as उगते हैं and भीगते हैं, make the poem easy to remember. Tapping the beat helps you feel it.",
-      "hi": "कविता में ताल होती है, जैसे ढोल या धड़कन की। जिन पंक्तियों का अंत एक-सी ध्वनि पर होता है, जैसे उगते हैं और भीगते हैं, वे कविता को याद रखना आसान बनाती हैं। ताल पर ताली देने से लय महसूस होती है।"
+      "en": "A poem has a beat and a rhyme (तुक). Lines that end with the same sound, like उगते हैं and भीगते हैं, make the poem musical and easy to remember. Read the lines aloud and clap: the beat falls again and again in the same places.",
+      "hi": "कविता में लय और तुक होती है। जिन पंक्तियों के अंत में एक-सी ध्वनि आती है, जैसे \"उगते हैं\" और \"भीगते हैं\", वे कविता को सुरीला बनाती हैं और याद रखना आसान करती हैं। पंक्तियाँ ज़ोर से पढ़ो और ताली बजाओ: लय बार-बार उन्हीं जगहों पर पड़ती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Make sure you found both rhymes.",
+      "hi": "देखो कि तुमने दोनों तुक ढूँढ लीं।"
      }
     },
     {
@@ -413,47 +448,596 @@
      "items": [
       {
        "q": {
-        "en": "Which pair of words ends with a similar sound?",
-        "hi": "कौन-सी जोड़ी एक-सी ध्वनि पर ख़त्म होती है?"
+        "en": "Which pair rhymes?",
+        "hi": "किस जोड़ी में तुक है?"
        },
        "options": [
         {
-         "en": "उगते हैं - भीगते हैं",
-         "hi": "उगते हैं - भीगते हैं"
+         "en": "गाता – लुटाता",
+         "hi": "गाता – लुटाता"
         },
         {
-         "en": "फूल - काँटा",
-         "hi": "फूल - काँटा"
+         "en": "फूल – काँटा",
+         "hi": "फूल – काँटा"
         },
         {
-         "en": "पौधा - बारिश",
-         "hi": "पौधा - बारिश"
+         "en": "रस – पौधा",
+         "hi": "रस – पौधा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Both end with ते हैं, which gives the lines a matching sound (तुक).",
-        "hi": "दोनों का अंत ते हैं पर होता है, इसी से पंक्तियों में तुक बनता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "These two sound quite different at the end.",
-         "hi": "इन दोनों का अंत अलग-अलग सुनाई देता है।"
+         "en": "These end in different sounds.",
+         "hi": "इनकी आख़िरी ध्वनि अलग है।"
         },
         {
-         "en": "They do not rhyme at all.",
-         "hi": "इनका तुक बिल्कुल नहीं मिलता।"
+         "en": "These end in different sounds.",
+         "hi": "इनकी आख़िरी ध्वनि अलग है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Both end with \"-आता\".",
+        "hi": "दोनों \"-आता\" पर ख़त्म होते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Where do we usually look for rhyme in a poem?",
+        "hi": "कविता में तुक आमतौर पर कहाँ देखते हैं?"
+       },
+       "options": [
+        {
+         "en": "At the ends of lines",
+         "hi": "पंक्तियों के अंत में"
+        },
+        {
+         "en": "In the title",
+         "hi": "शीर्षक में"
+        },
+        {
+         "en": "In the first word",
+         "hi": "पहले शब्द में"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The title does not rhyme with lines.",
+         "hi": "शीर्षक पंक्तियों से तुक नहीं मिलाता।"
+        },
+        {
+         "en": "Rhyme is mostly at the end.",
+         "hi": "तुक ज़्यादातर अंत में होती है।"
+        }
+       ],
+       "why": {
+        "en": "Rhyme usually falls on the last words of the lines.",
+        "hi": "तुक ज़्यादातर पंक्तियों के आख़िरी शब्दों पर पड़ती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write two lines about a lamp and a candle that rhyme. Clap the beat as you say them.",
-      "hi": "दीपक और मोमबत्ती के बारे में दो तुकबंदी वाली पंक्तियाँ लिखो। बोलते हुए ताली से ताल दो।"
+      "en": "Make two lines about a lamp and a candle that rhyme. Clap the beat as you say them.",
+      "hi": "दीया और मोमबत्ती पर तुक वाली दो पंक्तियाँ बनाओ। बोलते हुए ताली से लय बजाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch03-vilom",
+   "topic": "3.4",
+   "template": "rachna",
+   "title": {
+    "en": "Opposites (विलोम शब्द)",
+    "hi": "विलोम शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "left": {
+     "en": "Word",
+     "hi": "शब्द"
+    },
+    "right": {
+     "en": "Opposite",
+     "hi": "विलोम"
+    },
+    "ask": {
+     "en": "Find the opposite of the lit word",
+     "hi": "चमकते शब्द का विलोम ढूँढो"
+    },
+    "pairs": [
+     {
+      "id": "sugandh",
+      "a": {
+       "en": "fragrance",
+       "hi": "सुगंध"
+      },
+      "b": {
+       "en": "bad smell",
+       "hi": "दुर्गंध"
+      },
+      "why": {
+       "en": "The flower gives सुगंध; its opposite is दुर्गंध.",
+       "hi": "फूल सुगंध देता है; उसका उलटा दुर्गंध है।"
+      }
+     },
+     {
+      "id": "meetha",
+      "a": {
+       "en": "sweet",
+       "hi": "मीठा"
+      },
+      "b": {
+       "en": "bitter",
+       "hi": "कड़वा"
+      },
+      "why": {
+       "en": "Sweet juice and bitter taste are opposites.",
+       "hi": "मीठा रस और कड़वा स्वाद उलटे हैं।"
+      }
+     },
+     {
+      "id": "komal",
+      "a": {
+       "en": "soft",
+       "hi": "कोमल"
+      },
+      "b": {
+       "en": "hard",
+       "hi": "कठोर"
+      },
+      "why": {
+       "en": "A petal is soft; a thorn is hard and sharp.",
+       "hi": "पंखुड़ी कोमल है; काँटा कठोर और नुकीला।"
+      }
+     },
+     {
+      "id": "sukh",
+      "a": {
+       "en": "joy",
+       "hi": "सुख"
+      },
+      "b": {
+       "en": "sorrow",
+       "hi": "दुख"
+      },
+      "why": {
+       "en": "The flower gives joy; the thorn gives pain.",
+       "hi": "फूल सुख देता है; काँटा दुख।"
+      }
+     },
+     {
+      "id": "apna",
+      "a": {
+       "en": "one's own",
+       "hi": "अपना"
+      },
+      "b": {
+       "en": "someone else's",
+       "hi": "पराया"
+      },
+      "why": {
+       "en": "अपना means one's own; पराया means of others.",
+       "hi": "\"अपना\" यानी ख़ुद का; \"पराया\" यानी दूसरे का।"
+      }
+     },
+     {
+      "id": "aadar",
+      "a": {
+       "en": "respect",
+       "hi": "आदर"
+      },
+      "b": {
+       "en": "disrespect",
+       "hi": "अनादर"
+      },
+      "why": {
+       "en": "Adding अ or अन before a word can make its opposite: आदर, अनादर.",
+       "hi": "शब्द से पहले \"अ\" या \"अन\" जोड़कर भी विलोम बनता है: आदर, अनादर।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:sugandh",
+     "say": {
+      "en": "The flower spreads सुगंध. Tap its opposite.",
+      "hi": "फूल सुगंध फैलाता है। उसका विलोम टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How can we make the opposite of \"आदर\"?",
+      "hi": "\"आदर\" का विलोम कैसे बन सकता है?"
+     },
+     "options": [
+      {
+       "id": "an",
+       "en": "Add \"अन\" before it: अनादर",
+       "hi": "आगे \"अन\" जोड़कर: अनादर"
+      },
+      {
+       "id": "ta",
+       "en": "Add \"ता\" at the end",
+       "hi": "आख़िर में \"ता\" जोड़कर"
+      },
+      {
+       "id": "same",
+       "en": "It has no opposite",
+       "hi": "इसका विलोम नहीं होता"
+      }
+     ],
+     "answer": "an"
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:meetha",
+     "say": {
+      "en": "Next word: मीठा.",
+      "hi": "अगला शब्द: मीठा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Opposites (विलोम शब्द) mean the reverse of each other: सुख–दुख, मीठा–कड़वा. The poem itself is built on opposites: flower and thorn, joy and pain. Some opposites are new words; some are made by adding अ, अन or दुर्.",
+      "hi": "विलोम शब्द एक-दूसरे का उलटा अर्थ बताते हैं: सुख–दुख, मीठा–कड़वा। यह कविता ख़ुद विलोमों पर बनी है: फूल और काँटा, सुख और दुख। कुछ विलोम बिल्कुल नए शब्द होते हैं; कुछ \"अ\", \"अन\" या \"दुर्\" जोड़कर बनते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match all the other words.",
+      "hi": "बाक़ी सारे शब्दों के जोड़े बनाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The opposite of \"कोमल\" is...",
+        "hi": "\"कोमल\" का विलोम है..."
+       },
+       "options": [
+        {
+         "en": "कठोर",
+         "hi": "कठोर"
+        },
+        {
+         "en": "सुंदर",
+         "hi": "सुंदर"
+        },
+        {
+         "en": "छोटा",
+         "hi": "छोटा"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सुंदर is not the reverse of soft.",
+         "hi": "\"सुंदर\" कोमल का उलटा नहीं।"
+        },
+        {
+         "en": "छोटा is the opposite of बड़ा.",
+         "hi": "\"छोटा\" तो \"बड़ा\" का विलोम है।"
+        }
+       ],
+       "why": {
+        "en": "Soft and hard are opposites: कोमल–कठोर.",
+        "hi": "कोमल का उलटा कठोर है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which pair is NOT an opposite pair?",
+        "hi": "कौन-सी जोड़ी विलोम नहीं है?"
+       },
+       "options": [
+        {
+         "en": "फूल – कली",
+         "hi": "फूल – कली"
+        },
+        {
+         "en": "सुख – दुख",
+         "hi": "सुख – दुख"
+        },
+        {
+         "en": "अपना – पराया",
+         "hi": "अपना – पराया"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "These are opposites.",
+         "hi": "ये विलोम हैं।"
+        },
+        {
+         "en": "These are opposites.",
+         "hi": "ये विलोम हैं।"
+        }
+       ],
+       "why": {
+        "en": "A flower and a bud belong together; they are not opposites.",
+        "hi": "फूल और कली साथ के शब्द हैं; उलटे नहीं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say five opposite pairs from your day: कल–आज, ऊपर–नीचे... Start again to play once more.",
+      "hi": "अपने दिन से पाँच विलोम जोड़ियाँ बोलो: दिन–रात, ऊपर–नीचे... \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch03-kriya",
+   "topic": "3.5",
+   "template": "rachna",
+   "title": {
+    "en": "What do they do? Verbs",
+    "hi": "वे क्या करते हैं? क्रिया"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "role": "kriya",
+    "ask": {
+     "en": "Tap the verb (क्रिया)",
+     "hi": "क्रिया पर टैप करो"
+    },
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "फूल",
+       "तितली",
+       "को",
+       "गोद",
+       "में",
+       "बिठाता है",
+       "।"
+      ],
+      "hits": [
+       5
+      ],
+      "en": "The flower seats the butterfly in its lap.",
+      "notes": {
+       "0": {
+        "en": "\"Phool\" is the doer (कर्ता), a noun.",
+        "hi": "\"फूल\" काम करने वाला (कर्ता) है, संज्ञा।"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "काँटा",
+       "उँगली",
+       "में",
+       "चुभ जाता है",
+       "।"
+      ],
+      "hits": [
+       3
+      ],
+      "en": "The thorn pricks the finger."
+     },
+     {
+      "id": "s3",
+      "words": [
+       "फूल",
+       "भौंरे",
+       "को",
+       "रस",
+       "पिलाता है",
+       "और",
+       "कली",
+       "को",
+       "खिलाता है",
+       "।"
+      ],
+      "hits": [
+       4,
+       8
+      ],
+      "en": "The flower gives the bee juice and makes the bud bloom.",
+      "notes": {
+       "5": {
+        "en": "\"Aur\" joins two actions; it is a joining word.",
+        "hi": "\"और\" दो कामों को जोड़ता है; यह योजक है।"
+       }
+      }
+     },
+     {
+      "id": "s4",
+      "words": [
+       "काँटा",
+       "कपड़े",
+       "फाड़ देता है",
+       "।"
+      ],
+      "hits": [
+       2
+      ],
+      "en": "The thorn tears clothes."
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s1",
+     "say": {
+      "en": "What does the flower do? Tap the verb.",
+      "hi": "फूल क्या करता है? क्रिया टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s2",
+     "say": {
+      "en": "What does the thorn do?",
+      "hi": "काँटा क्या करता है?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"फूल भौंरे को रस पिलाता है और कली को खिलाता है।\" How many verbs are there?",
+      "hi": "\"फूल भौंरे को रस पिलाता है और कली को खिलाता है।\" इसमें कितनी क्रियाएँ हैं?"
+     },
+     "options": [
+      {
+       "id": "two",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "one",
+       "en": "One",
+       "hi": "एक"
+      },
+      {
+       "id": "three",
+       "en": "Three",
+       "hi": "तीन"
+      }
+     ],
+     "answer": "two"
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s3",
+     "say": {
+      "en": "Find both verbs.",
+      "hi": "दोनों क्रियाएँ ढूँढो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A verb (क्रिया) tells what is done: बिठाता है, चुभ जाता है, पिलाता है. In \"फूल ... बिठाता है\" the doer (कर्ता) is फूल and the action is बिठाता है. The poet uses kind verbs for the flower and hurting verbs for the thorn.",
+      "hi": "क्रिया बताती है कि क्या काम हुआ: बिठाता है, चुभ जाता है, पिलाता है। \"फूल ... बिठाता है\" में कर्ता \"फूल\" है और काम \"बिठाता है\"। कवि फूल के लिए प्यार भरी क्रियाएँ और काँटे के लिए चोट देने वाली क्रियाएँ लेते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Last one: what does the thorn do to clothes?",
+      "hi": "आख़िरी: काँटा कपड़ों के साथ क्या करता है?"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In \"काँटा उँगली में चुभ जाता है\", the verb is...",
+        "hi": "\"काँटा उँगली में चुभ जाता है\" में क्रिया है..."
+       },
+       "options": [
+        {
+         "en": "चुभ जाता है",
+         "hi": "चुभ जाता है"
+        },
+        {
+         "en": "काँटा",
+         "hi": "काँटा"
+        },
+        {
+         "en": "उँगली",
+         "hi": "उँगली"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "काँटा is the doer, a noun.",
+         "hi": "\"काँटा\" कर्ता है, संज्ञा।"
+        },
+        {
+         "en": "उँगली is a noun, the place of the prick.",
+         "hi": "\"उँगली\" संज्ञा है, जहाँ काँटा चुभा।"
+        }
+       ],
+       "why": {
+        "en": "चुभ जाता है tells the action.",
+        "hi": "\"चुभ जाता है\" काम बताता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Who is the doer (कर्ता) in \"फूल भौंरे को रस पिलाता है\"?",
+        "hi": "\"फूल भौंरे को रस पिलाता है\" में कर्ता कौन है?"
+       },
+       "options": [
+        {
+         "en": "फूल",
+         "hi": "फूल"
+        },
+        {
+         "en": "भौंरा",
+         "hi": "भौंरा"
+        },
+        {
+         "en": "रस",
+         "hi": "रस"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The bee receives the juice; it does not give it.",
+         "hi": "भौंरा रस पाता है, देता नहीं।"
+        },
+        {
+         "en": "रस is what is given.",
+         "hi": "\"रस\" वह चीज़ है जो दी गई।"
+        }
+       ],
+       "why": {
+        "en": "The flower does the giving, so फूल is the doer.",
+        "hi": "देने का काम फूल करता है, इसलिए कर्ता \"फूल\" है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say three things a good friend does, each with a verb: मदद करता है... Start again to play once more.",
+      "hi": "एक अच्छा दोस्त क्या करता है, तीन वाक्य बोलो, हर वाक्य में क्रिया हो। \"फिर से करो\" से दोबारा खेलो।"
      }
     }
    ]

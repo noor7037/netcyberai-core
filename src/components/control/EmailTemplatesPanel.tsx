@@ -1,11 +1,14 @@
 'use client';
 
+import { codeWords } from './code-words';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { Panel, StatStrip, type Stat } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import { Textarea } from '@/components/ui/Textarea';
+import { TemplateTabs } from './TemplatesPanel';
 
 // Control → Templates → Email (W21-M6): every email the app sends, with whose words it uses. The emails whose words
 // are plain values can take the founder's own subject and words, with a preview and a reason; each save is audited.
@@ -63,7 +66,12 @@ export function EmailTemplatesPanel() {
 
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
   const columns: TableColumn<Row>[] = [
-    { key: 'name', header: t('control.m6.tpl.col.email'), render: (r) => <span className="break-all font-mono text-xs">{r.template}</span> },
+    { key: 'name', header: t('control.m6.tpl.col.email'), render: (r) => (
+        <span className="flex flex-col gap-0.5">
+          <span className="font-medium text-slate">{codeWords(r.template)}</span>
+          <span className="break-all font-mono text-xs text-slate/70">{r.template}</span>
+        </span>
+      ) },
     {
       key: 'state',
       header: t('control.m6.tpl.col.words'),
@@ -90,28 +98,42 @@ export function EmailTemplatesPanel() {
     },
   ];
 
+  const all = rows ?? [];
+  const mine = all.filter((r) => r.override).length;
+  const editable = all.filter((r) => r.editable).length;
+  const stats: Stat[] = rows
+    ? [
+        { id: 'emails', label: t('control.m6.tpl.stat.emails'), value: String(all.length), tone: 'info' },
+        { id: 'mine', label: t('control.m6.tpl.stat.mine'), value: String(mine), note: t('control.m6.tpl.stat.mine.note'), tone: mine > 0 ? 'watch' : 'ok', href: '/control/audit-logs' },
+        { id: 'editable', label: t('control.m6.tpl.stat.editable'), value: String(editable), note: t('control.m6.tpl.stat.editable.note'), tone: 'info' },
+        { id: 'fixed', label: t('control.m6.tpl.stat.fixed'), value: String(all.length - editable), note: t('control.m6.tpl.stat.fixed.note'), tone: 'off' },
+      ]
+    : [];
+
   return (
     <section lang={lang} data-email-templates className="flex flex-col gap-4">
-      <h2 className="text-xl font-bold text-midnight">{t('control.m6.tpl.title')}</h2>
-      <p className="text-sm text-slate">{t('control.m6.tpl.about')}</p>
+      {rows && <StatStrip stats={stats} label={t('tpl.c576.stat.aria')} />}
+      <TemplateTabs active="email" label={(k) => t(k)} />
       {saved && (
         <p role="status" className="rounded-md border-2 border-emerald-text bg-white px-4 py-3 text-sm font-bold text-emerald-text">
           {t('control.m6.tpl.saved', { name: saved })}
         </p>
       )}
-      <Table
-        columns={columns}
-        rows={rows ?? []}
-        getRowId={(r) => r.template}
-        state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
-        errorMessage={t('control.m6.loadError')}
-        retryAction={
-          <button type="button" className={TAP} onClick={() => void load()}>
-            {t('control.m6.retry')}
-          </button>
-        }
-        emptyTitle={t('control.m6.tpl.empty')}
-      />
+      <Panel id="email-list" title={t('control.m6.tpl.title')} meta={t('control.m6.tpl.about')} flush>
+        <Table
+          columns={columns}
+          rows={rows ?? []}
+          getRowId={(r) => r.template}
+          state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
+          errorMessage={t('control.m6.loadError')}
+          retryAction={
+            <button type="button" className={TAP} onClick={() => void load()}>
+              {t('control.m6.retry')}
+            </button>
+          }
+          emptyTitle={t('control.m6.tpl.empty')}
+        />
+      </Panel>
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing ? t('control.m6.tpl.editFor', { name: editing.template }) : ''} wide>
         {editing && (
           <form

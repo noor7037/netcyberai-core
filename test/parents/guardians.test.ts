@@ -143,4 +143,20 @@ describe('the Parents screen, on the real schema', () => {
     await as(principal, (c) => c.query(`update parents set preferred_language = 'hi' where parent_id = $1`, [G_FARAH]));
     expect(await language()).toMatchObject({ preferred_language: 'hi', message_language: 'hi' });
   });
+
+  it('an existing guardian with no child is found by name and linked by parentId: no new record, and a second link says already linked', async () => {
+    const G_NEW = u(48);
+    await db.pg.query(`insert into parents (parent_id, school_id, name, phone, relation) values ($1, $2, 'Nirmala Devi', '9000000048', 'Mother')`, [G_NEW, A]);
+    const found = await as(principal, (c) => listGuardians(c, viewer(principal), 'nirmala'));
+    expect(found.map((g) => [g.name, g.phone_last4, g.children])).toEqual([['Nirmala Devi', '0048', []]]);
+    expect(JSON.stringify(found)).not.toContain('9000000048');
+    const count = async () => (await db.pg.query(`select count(*)::int as n from parents where school_id = $1`, [A])).rows[0].n;
+    const before = await count();
+    // What POST /api/app/students/[studentId]/guardians does for { parentId }: the map row only, as the office.
+    const link = () => as(principal, (c) => c.query(`insert into parent_student_map (school_id, parent_id, student_id) values ($1, $2, $3)`, [A, G_NEW, BILAL]));
+    await link();
+    expect(await count()).toBe(before);
+    expect((await as(principal, (c) => listGuardians(c, viewer(principal), 'nirmala')))[0].children.map((k) => k.name)).toEqual(['Bilal']);
+    await expect(link()).rejects.toMatchObject({ code: '23505' }); // the route answers 409 already_linked
+  });
 });

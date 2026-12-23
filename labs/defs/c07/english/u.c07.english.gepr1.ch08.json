@@ -99,43 +99,43 @@
    "steps": [
     {
      "kind": "do",
-     "target": "play",
-     "expect": "played",
+     "target": "line:0",
+     "expect": "line:0",
      "say": {
-      "en": "Press Play to hear the story of the boats in pictures.",
-      "hi": "तस्वीरों में नावों की कहानी सुनने के लिए चलाओ दबाओ।"
+      "en": "Read the six panels. Tap panel 1: what does the boy do every day?",
+      "hi": "छह पट्टियाँ पढ़ो। पट्टी 1 छुओ: बच्चा हर दिन क्या करता है?"
      }
     },
     {
      "kind": "do",
-     "target": "line:2",
-     "expect": "line:2",
+     "target": "line:1",
+     "expect": "line:1",
      "say": {
-      "en": "Tap picture 3 to hear the boy's hope.",
-      "hi": "बच्चे की आशा सुनने के लिए चित्र 3 छुओ।"
+      "en": "Tap panel 2: what does he write on each boat?",
+      "hi": "पट्टी 2 छुओ: वह हर नाव पर क्या लिखता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does the boy hope will happen to his boats?",
-      "hi": "बच्चा अपनी नावों के बारे में क्या आशा करता है?"
+      "en": "Why might he write his name and his village on the boats?",
+      "hi": "वह नावों पर अपना नाम और गाँव क्यों लिखता होगा?"
      },
      "options": [
       {
        "id": "find",
-       "en": "Someone in a faraway land will find them",
-       "hi": "दूर देश में कोई उन्हें पाएगा"
+       "en": "So whoever finds a boat knows who sent it",
+       "hi": "ताकि जिसे नाव मिले वह जाने किसने भेजी"
       },
       {
        "id": "sink",
-       "en": "They will sink soon",
-       "hi": "वे जल्दी डूब जाएँगी"
+       "en": "So the boats do not sink",
+       "hi": "ताकि नावें न डूबें"
       },
       {
-       "id": "back",
-       "en": "They will come back by evening",
-       "hi": "वे शाम तक लौट आएँगी"
+       "id": "teacher",
+       "en": "Because his teacher asked him to",
+       "hi": "क्योंकि टीचर ने कहा था"
       }
      ],
      "answer": "find"
@@ -145,15 +145,24 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Answer the question under the pictures.",
-      "hi": "चित्रों के नीचे का प्रश्न हल करो।"
+      "en": "Answer the question below the panels.",
+      "hi": "पट्टियों के नीचे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:4",
+     "expect": "line:4",
+     "say": {
+      "en": "Tap panel 5: what do the clouds look like to him?",
+      "hi": "पट्टी 5 छुओ: उसे बादल कैसे लगते हैं?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The poem shows a child's imagination. A paper boat becomes a messenger to a stranger, and the clouds become playmates racing him. The gentle tone and the dream at night show wonder and hope. Tagore is writing about the pure feelings of childhood.",
-      "hi": "कविता में बच्चे की कल्पना दिखती है। काग़ज़ की नाव अजनबी तक संदेश ले जाने वाली बन जाती है, और बादल उसके साथ दौड़ने वाले साथी। नरम स्वर और रात का सपना आश्चर्य और आशा दिखाते हैं। टैगोर बचपन की निर्मल भावनाओं के बारे में लिख रहे हैं।"
+      "en": "The poem is a child's dream told through small actions. He floats boats every day, writes his name and village so a stranger far away might know him, fills them with shiuli flowers, sees clouds as white sails and dreams of the boats travelling under the stars. Each image shows his wish to reach the wide world.",
+      "hi": "कविता छोटे-छोटे कामों से एक बच्चे का सपना बताती है। वह हर दिन नावें बहाता है, नाम और गाँव लिखता है ताकि दूर कोई अनजान उसे जाने, उनमें शिउली के फूल भरता है, बादलों को सफ़ेद पाल समझता है और सपना देखता है कि नावें तारों के नीचे चलती जाती हैं। हर चित्र उसकी बड़ी दुनिया तक पहुँचने की इच्छा दिखाता है।"
      }
     },
     {
@@ -161,83 +170,83 @@
      "items": [
       {
        "q": {
-        "en": "What is the mood of the poem?",
-        "hi": "कविता का माहौल कैसा है?"
+        "en": "What does the boy fill his boats with?",
+        "hi": "बच्चा अपनी नावों में क्या भरता है?"
        },
        "options": [
         {
-         "en": "Gentle and dreamy",
-         "hi": "कोमल और सपनीला"
-        },
-        {
-         "en": "Loud and angry",
-         "hi": "तेज़ और ग़ुस्से-भरा"
-        },
-        {
-         "en": "Sad and heavy",
-         "hi": "उदास और भारी"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The boy plays calmly and dreams of boats sailing under the stars.",
-        "hi": "बच्चा शांति से खेलता है और तारों के नीचे चलती नावों का सपना देखता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Nothing in the poem is angry or loud.",
-         "hi": "कविता में कुछ भी ग़ुस्सा या शोर वाला नहीं है।"
-        },
-        {
-         "en": "The boy is hopeful, not sad.",
-         "hi": "बच्चा आशा से भरा है, उदास नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What does the boy put in the boats?",
-        "hi": "बच्चा नावों में क्या रखता है?"
-       },
-       "options": [
-        {
-         "en": "Shiuli flowers",
-         "hi": "शिउली के फूल"
+         "en": "Shiuli flowers from his garden",
+         "hi": "अपने बग़ीचे के शिउली के फूल"
         },
         {
          "en": "Stones",
          "hi": "पत्थर"
         },
         {
-         "en": "Coins",
-         "hi": "सिक्के"
+         "en": "Letters to his friends",
+         "hi": "दोस्तों के लिए चिट्ठियाँ"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He loads the boats with shiuli flowers from his garden.",
-        "hi": "वह अपने बग़ीचे के शिउली फूल नावों में भरता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Stones would sink paper boats.",
-         "hi": "पत्थर काग़ज़ की नाव को डुबो देते।"
+         "en": "Stones would sink a paper boat.",
+         "hi": "पत्थर काग़ज़ की नाव डुबो देंगे।"
         },
         {
-         "en": "The poem does not mention coins.",
-         "hi": "कविता में सिक्कों का ज़िक्र नहीं है।"
+         "en": "He writes only his name and village on the boats.",
+         "hi": "वह नावों पर सिर्फ़ नाम और गाँव लिखता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "He fills them with shiuli flowers.",
+        "hi": "वह उनमें शिउली के फूल भरता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "What do the \"white sails\" in the poem really show?",
+        "hi": "कविता के \"सफ़ेद पाल\" असल में क्या हैं?"
+       },
+       "options": [
+        {
+         "en": "Real ships on the stream",
+         "hi": "धारा में असली जहाज़"
+        },
+        {
+         "en": "Little clouds that look like sails",
+         "hi": "छोटे बादल जो पाल जैसे दिखते हैं"
+        },
+        {
+         "en": "Pieces of paper",
+         "hi": "काग़ज़ के टुकड़े"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "There are no real ships; he imagines.",
+         "hi": "कोई असली जहाज़ नहीं; वह कल्पना करता है।"
+        },
+        "",
+        {
+         "en": "The sails are in the sky.",
+         "hi": "पाल आसमान में हैं।"
+        }
+       ],
+       "why": {
+        "en": "He sees little clouds as white sails: an image from his imagination.",
+        "hi": "वह छोटे बादलों को सफ़ेद पाल की तरह देखता है: यह उसकी कल्पना का चित्र है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Fold a paper boat. What message or name would you write on it?",
-      "hi": "काग़ज़ की नाव मोड़ो। उस पर क्या संदेश या नाम लिखोगे?"
+      "en": "Tap the other panels. Then imagine you float a boat today: what would you write on it, and where would you like it to go?",
+      "hi": "बाक़ी पट्टियाँ छुओ। फिर सोचो आज तुम नाव बहाओ: उस पर क्या लिखोगे, और वह कहाँ जाए?"
      }
     }
    ]
@@ -245,14 +254,19 @@
   {
    "id": "c07-english-gepr1-ch08-time-words",
    "topic": "8.2",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "Words for parts of the day",
     "hi": "दिन के हिस्सों के शब्द"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Which part of the day?",
+     "hi": "दिन का कौन-सा हिस्सा?"
+    },
     "bins": [
      {
       "id": "m",
@@ -286,146 +300,110 @@
     "cards": [
      {
       "id": "dawn",
-      "text": {
-       "en": "dawn",
-       "hi": "भोर"
-      },
+      "text": "dawn",
       "bin": "m",
       "why": {
-       "en": "'dawn' belongs to the morning.",
-       "hi": "'भोर' सुबह का शब्द है।"
-      }
-     },
-     {
-      "id": "sunrise",
-      "text": {
-       "en": "sunrise",
-       "hi": "सूर्योदय"
-      },
-      "bin": "m",
-      "why": {
-       "en": "'sunrise' belongs to the morning.",
-       "hi": "'सूर्योदय' सुबह का शब्द है।"
-      }
-     },
-     {
-      "id": "forenoon",
-      "text": {
-       "en": "forenoon",
-       "hi": "पूर्वाह्न"
-      },
-      "bin": "m",
-      "why": {
-       "en": "'forenoon' belongs to the morning.",
-       "hi": "'पूर्वाह्न' सुबह का शब्द है।"
+       "en": "\"dawn\" belongs to morning: early in the day, when the sun comes up.",
+       "hi": "\"dawn\" सुबह का शब्द है: दिन की शुरुआत में, जब सूरज निकलता है।"
       }
      },
      {
       "id": "noon",
-      "text": {
-       "en": "noon",
-       "hi": "दोपहर के बारह बजे"
-      },
+      "text": "noon",
       "bin": "a",
       "why": {
-       "en": "'noon' belongs to the afternoon.",
-       "hi": "'दोपहर के बारह बजे' दोपहर का शब्द है।"
-      }
-     },
-     {
-      "id": "midday",
-      "text": {
-       "en": "midday",
-       "hi": "मध्याह्न"
-      },
-      "bin": "a",
-      "why": {
-       "en": "'midday' belongs to the afternoon.",
-       "hi": "'मध्याह्न' दोपहर का शब्द है।"
-      }
-     },
-     {
-      "id": "noontime",
-      "text": {
-       "en": "noontime",
-       "hi": "दुपहरी"
-      },
-      "bin": "a",
-      "why": {
-       "en": "'noontime' belongs to the afternoon.",
-       "hi": "'दुपहरी' दोपहर का शब्द है।"
+       "en": "\"noon\" belongs to afternoon: the middle of the day.",
+       "hi": "\"noon\" दोपहर का शब्द है: दिन के बीच में।"
       }
      },
      {
       "id": "dusk",
-      "text": {
-       "en": "dusk",
-       "hi": "साँझ"
-      },
+      "text": "dusk",
       "bin": "e",
       "why": {
-       "en": "'dusk' belongs to the evening.",
-       "hi": "'साँझ' शाम का शब्द है।"
-      }
-     },
-     {
-      "id": "sunset",
-      "text": {
-       "en": "sunset",
-       "hi": "सूर्यास्त"
-      },
-      "bin": "e",
-      "why": {
-       "en": "'sunset' belongs to the evening.",
-       "hi": "'सूर्यास्त' शाम का शब्द है।"
-      }
-     },
-     {
-      "id": "twilight",
-      "text": {
-       "en": "twilight",
-       "hi": "गोधूलि"
-      },
-      "bin": "e",
-      "why": {
-       "en": "'twilight' belongs to the evening.",
-       "hi": "'गोधूलि' शाम का शब्द है।"
+       "en": "\"dusk\" belongs to evening: the end of the day, as light fades.",
+       "hi": "\"dusk\" शाम का शब्द है: दिन के आख़िर में, जब रोशनी कम होती है।"
       }
      },
      {
       "id": "midnight",
-      "text": {
-       "en": "midnight",
-       "hi": "आधी रात"
-      },
+      "text": "midnight",
       "bin": "n",
       "why": {
-       "en": "'midnight' belongs to the night.",
-       "hi": "'आधी रात' रात का शब्द है।"
+       "en": "\"midnight\" belongs to night: the dark hours after the evening.",
+       "hi": "\"midnight\" रात का शब्द है: शाम के बाद के अँधेरे घंटे।"
       }
      },
      {
-      "id": "nightfall",
-      "text": {
-       "en": "nightfall",
-       "hi": "रात होना"
-      },
-      "bin": "n",
+      "id": "sunrise",
+      "text": "sunrise",
+      "bin": "m",
       "why": {
-       "en": "'nightfall' belongs to the night.",
-       "hi": "'रात होना' रात का शब्द है।"
+       "en": "\"sunrise\" belongs to morning: early in the day, when the sun comes up.",
+       "hi": "\"sunrise\" सुबह का शब्द है: दिन की शुरुआत में, जब सूरज निकलता है।"
+      }
+     },
+     {
+      "id": "midday",
+      "text": "midday",
+      "bin": "a",
+      "why": {
+       "en": "\"midday\" belongs to afternoon: the middle of the day.",
+       "hi": "\"midday\" दोपहर का शब्द है: दिन के बीच में।"
+      }
+     },
+     {
+      "id": "sunset",
+      "text": "sunset",
+      "bin": "e",
+      "why": {
+       "en": "\"sunset\" belongs to evening: the end of the day, as light fades.",
+       "hi": "\"sunset\" शाम का शब्द है: दिन के आख़िर में, जब रोशनी कम होती है।"
       }
      },
      {
       "id": "nighttime",
-      "text": {
-       "en": "night-time",
-       "hi": "रात का समय"
-      },
+      "text": "night-time",
       "bin": "n",
       "why": {
-       "en": "'night-time' belongs to the night.",
-       "hi": "'रात का समय' रात का शब्द है।"
+       "en": "\"night-time\" belongs to night: the dark hours after the evening.",
+       "hi": "\"night-time\" रात का शब्द है: शाम के बाद के अँधेरे घंटे।"
+      }
+     },
+     {
+      "id": "forenoon",
+      "text": "forenoon",
+      "bin": "m",
+      "why": {
+       "en": "\"forenoon\" belongs to morning: early in the day, when the sun comes up.",
+       "hi": "\"forenoon\" सुबह का शब्द है: दिन की शुरुआत में, जब सूरज निकलता है।"
+      }
+     },
+     {
+      "id": "twilight",
+      "text": "twilight",
+      "bin": "e",
+      "why": {
+       "en": "\"twilight\" belongs to evening: the end of the day, as light fades.",
+       "hi": "\"twilight\" शाम का शब्द है: दिन के आख़िर में, जब रोशनी कम होती है।"
+      }
+     },
+     {
+      "id": "noontime",
+      "text": "noontime",
+      "bin": "a",
+      "why": {
+       "en": "\"noontime\" belongs to afternoon: the middle of the day.",
+       "hi": "\"noontime\" दोपहर का शब्द है: दिन के बीच में।"
+      }
+     },
+     {
+      "id": "nightfall",
+      "text": "nightfall",
+      "bin": "e",
+      "why": {
+       "en": "\"nightfall\" belongs to evening: the end of the day, as light fades.",
+       "hi": "\"nightfall\" शाम का शब्द है: दिन के आख़िर में, जब रोशनी कम होती है।"
       }
      }
     ]
@@ -433,24 +411,33 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:dawn",
+     "target": "bin:m",
      "expect": "correct:dawn",
      "say": {
-      "en": "Tap 'dawn', then tap the part of the day it belongs to.",
-      "hi": "'dawn' छुओ, फिर दिन का वह हिस्सा छुओ जिसका वह शब्द है।"
+      "en": "Card 1: \"dawn\". The boy in the poem looks at the sky at dawn. When is dawn?",
+      "hi": "कार्ड 1: \"dawn\"। कविता का बच्चा dawn के समय आसमान देखता है। Dawn कब होता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:a",
+     "expect": "correct:noon",
+     "say": {
+      "en": "Card 2: \"noon\", twelve o'clock in the day. Sort it.",
+      "hi": "कार्ड 2: \"noon\", दिन के बारह बजे। इसे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which part of the day is 'dusk'?",
-      "hi": "'dusk' दिन का कौन-सा हिस्सा है?"
+      "en": "Card 3: \"dusk\". When is it?",
+      "hi": "कार्ड 3: \"dusk\"। यह कब होता है?"
      },
      "options": [
       {
        "id": "e",
-       "en": "Evening",
-       "hi": "शाम"
+       "en": "Evening, as light fades",
+       "hi": "शाम, जब रोशनी कम होती है"
       },
       {
        "id": "m",
@@ -459,35 +446,44 @@
       },
       {
        "id": "n",
-       "en": "Night",
-       "hi": "रात"
+       "en": "Midnight",
+       "hi": "आधी रात"
       }
      ],
      "answer": "e"
     },
     {
      "kind": "do",
-     "target": "card:dusk",
+     "target": "bin:e",
      "expect": "correct:dusk",
      "say": {
-      "en": "Place 'dusk'.",
-      "hi": "'dusk' को रखो।"
+      "en": "Sort card 3 and check your guess.",
+      "hi": "कार्ड 3 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:n",
+     "expect": "correct:midnight",
      "say": {
-      "en": "Sort every word, then press Check.",
-      "hi": "हर शब्द छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 4: \"midnight\". Sort it.",
+      "hi": "कार्ड 4: \"midnight\"। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:m",
+     "expect": "correct:sunrise",
+     "say": {
+      "en": "Card 5: \"sunrise\". Sort it.",
+      "hi": "कार्ड 5: \"sunrise\"। इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The poet uses 'dawn', 'night' and 'midnight' to show how a day passes. Many words name the same part of the day. Dawn, sunrise and daybreak are early morning. Dusk, sunset and twilight are early evening. Rich word choice makes writing vivid.",
-      "hi": "कवि 'dawn', 'night' और 'midnight' से दिन के बीतने को दिखाते हैं। कई शब्द दिन के एक ही हिस्से का नाम हैं। Dawn, sunrise और daybreak सुबह-सवेरे के हैं। Dusk, sunset और twilight शाम की शुरुआत के हैं। सोच-समझकर शब्द चुनने से लेखन जीवंत बनता है।"
+      "en": "English has many words for parts of the day. Dawn and sunrise are early morning; forenoon is the rest of the morning. Noon and midday are twelve o'clock. Dusk, sunset and twilight are when light fades; nightfall is when night begins. Midnight is twelve at night. The poet uses dawn and the night to show a whole day of the boy's hopes.",
+      "hi": "अंग्रेज़ी में दिन के हिस्सों के कई शब्द हैं। Dawn और sunrise सुबह-सवेरे हैं; forenoon बाक़ी सुबह है। Noon और midday दोपहर बारह बजे हैं। Dusk, sunset और twilight तब हैं जब रोशनी कम होती है; nightfall तब जब रात शुरू होती है। Midnight रात के बारह बजे है। कवि dawn और रात से बच्चे की उम्मीदों का पूरा दिन दिखाते हैं।"
      }
     },
     {
@@ -495,83 +491,83 @@
      "items": [
       {
        "q": {
-        "en": "Which two words mean about the same?",
-        "hi": "कौन-से दो शब्द लगभग एक-से अर्थ के हैं?"
+        "en": "Which word means the same as midday?",
+        "hi": "कौन-सा शब्द midday के बराबर है?"
        },
        "options": [
         {
-         "en": "dusk and sunset",
-         "hi": "dusk और sunset"
+         "en": "noon",
+         "hi": "शब्द: noon"
         },
         {
-         "en": "dawn and midnight",
-         "hi": "dawn और midnight"
+         "en": "dusk",
+         "hi": "शब्द: dusk"
         },
         {
-         "en": "noon and twilight",
-         "hi": "noon और twilight"
+         "en": "dawn",
+         "hi": "शब्द: dawn"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Both dusk and sunset belong to the early evening.",
-        "hi": "Dusk और sunset दोनों शाम की शुरुआत के हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Dawn is early morning but midnight is the middle of the night.",
-         "hi": "Dawn सुबह की शुरुआत है, जबकि midnight रात का बीच है।"
+         "en": "Dusk is in the evening.",
+         "hi": "Dusk शाम को होता है।"
         },
         {
-         "en": "Noon is at the middle of the day, twilight in the evening.",
-         "hi": "Noon दिन के बीच में होता है, twilight शाम को।"
+         "en": "Dawn is early morning.",
+         "hi": "Dawn सुबह-सवेरे होता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Noon and midday are both twelve o'clock in the day.",
+        "hi": "Noon और midday दोनों दिन के बारह बजे हैं।"
+       }
       },
       {
        "q": {
-        "en": "The poet dreams of boats under the 'midnight' stars. When is that?",
-        "hi": "कवि 'midnight' के तारों के नीचे नावों का सपना देखता है। यह कब है?"
+        "en": "\"We reached the village at twilight.\" When did we reach?",
+        "hi": "\"We reached the village at twilight.\" हम कब पहुँचे?"
        },
        "options": [
         {
-         "en": "In the middle of the night",
-         "hi": "रात के बीच में"
+         "en": "Early morning",
+         "hi": "सुबह-सवेरे"
         },
         {
-         "en": "At sunrise",
-         "hi": "सूर्योदय पर"
+         "en": "Evening, as the light faded",
+         "hi": "शाम को, जब रोशनी कम हो रही थी"
         },
         {
-         "en": "At lunchtime",
-         "hi": "दोपहर के भोजन के समय"
+         "en": "At twelve noon",
+         "hi": "दोपहर बारह बजे"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Midnight is twelve at night.",
-        "hi": "Midnight रात के बारह बजे होता है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "That would be dawn.",
+         "hi": "वह dawn होगा।"
+        },
         "",
         {
-         "en": "Sunrise is early morning, when stars fade.",
-         "hi": "सूर्योदय सुबह होता है, जब तारे फीके पड़ते हैं।"
-        },
-        {
-         "en": "At lunchtime the sun is high and no stars are seen.",
-         "hi": "दोपहर के भोजन के समय सूरज ऊपर होता है और तारे नहीं दिखते।"
+         "en": "That would be noon.",
+         "hi": "वह noon होगा।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Twilight is the soft light after sunset.",
+        "hi": "Twilight सूरज डूबने के बाद की हल्की रोशनी है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write two lines about your favourite time of day. Use one word from the cards.",
-      "hi": "अपने पसंदीदा समय के बारे में दो पंक्तियाँ लिखो। कार्डों में से एक शब्द इस्तेमाल करो।"
+      "en": "Sort the remaining cards. Then write four sentences about your Sunday, using one word from each shelf.",
+      "hi": "बाक़ी कार्ड रखो। फिर अपने रविवार पर चार वाक्य लिखो, हर शेल्फ़ से एक शब्द लेकर।"
      }
     }
    ]
@@ -579,89 +575,104 @@
   {
    "id": "c07-english-gepr1-ch08-opposites",
    "topic": "8.3",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Opposite words",
     "hi": "विपरीत शब्द"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Find the opposite",
+     "hi": "उल्टा शब्द ढूँढो"
+    },
+    "ask": {
+     "en": "Read the word on the card. Tap its opposite.",
+     "hi": "कार्ड का शब्द पढ़ो। उसका उल्टा शब्द छुओ।"
+    },
+    "bins": [
+     {
+      "id": "dusk",
+      "label": {
+       "en": "dusk",
+       "hi": "dusk"
+      }
+     },
+     {
+      "id": "familiar",
+      "label": {
+       "en": "familiar",
+       "hi": "familiar"
+      }
+     },
+     {
+      "id": "sink",
+      "label": {
+       "en": "sink",
+       "hi": "sink"
+      }
+     },
+     {
+      "id": "flat",
+      "label": {
+       "en": "flat",
+       "hi": "flat"
+      }
+     },
+     {
+      "id": "noon",
+      "label": {
+       "en": "noon",
+       "hi": "noon"
+      }
+     }
+    ],
+    "cards": [
      {
       "id": "dawn",
-      "left": {
-       "en": "dawn",
-       "hi": "भोर"
-      },
-      "right": {
-       "en": "dusk",
-       "hi": "साँझ"
-      },
+      "text": "dawn",
+      "bin": "dusk",
       "why": {
-       "en": "dawn is the opposite of dusk.",
-       "hi": "भोर का विपरीत साँझ है।"
+       "en": "Dawn starts the day; dusk ends it.",
+       "hi": "Dawn दिन शुरू करता है; dusk उसे ख़त्म करता है।"
       }
      },
      {
       "id": "strange",
-      "left": {
-       "en": "strange",
-       "hi": "अजनबी"
-      },
-      "right": {
-       "en": "familiar",
-       "hi": "जाना-पहचाना"
-      },
+      "text": "strange",
+      "bin": "familiar",
       "why": {
-       "en": "strange is the opposite of familiar.",
-       "hi": "अजनबी का विपरीत जाना-पहचाना है।"
+       "en": "Strange is unknown; familiar is well known. The boy sends boats from his familiar village to a strange land.",
+       "hi": "Strange अनजाना है; familiar जाना-पहचाना। बच्चा अपने जाने-पहचाने गाँव से अनजान देश की ओर नावें भेजता है।"
       }
      },
      {
       "id": "float",
-      "left": {
-       "en": "float",
-       "hi": "तैरना"
-      },
-      "right": {
-       "en": "sink",
-       "hi": "डूबना"
-      },
+      "text": "float",
+      "bin": "sink",
       "why": {
-       "en": "float is the opposite of sink.",
-       "hi": "तैरना का विपरीत डूबना है।"
+       "en": "A paper boat should float on water, not sink.",
+       "hi": "काग़ज़ की नाव पानी पर तैरनी चाहिए, डूबनी नहीं।"
       }
      },
      {
       "id": "bulging",
-      "left": {
-       "en": "bulging",
-       "hi": "फूला हुआ"
-      },
-      "right": {
-       "en": "flat",
-       "hi": "चपटा"
-      },
+      "text": "bulging",
+      "bin": "flat",
       "why": {
-       "en": "bulging is the opposite of flat.",
-       "hi": "फूला हुआ का विपरीत चपटा है।"
+       "en": "Bulging means swelling out; flat means not swelling out.",
+       "hi": "Bulging का अर्थ है फूला हुआ; flat का अर्थ है सपाट।"
       }
      },
      {
       "id": "midnight",
-      "left": {
-       "en": "midnight",
-       "hi": "आधी रात"
-      },
-      "right": {
-       "en": "noon",
-       "hi": "दोपहर"
-      },
+      "text": "midnight",
+      "bin": "noon",
       "why": {
-       "en": "midnight is the opposite of noon.",
-       "hi": "आधी रात का विपरीत दोपहर है।"
+       "en": "Midnight is twelve at night; noon is twelve in the day.",
+       "hi": "Midnight रात के बारह बजे है; noon दिन के बारह बजे।"
       }
      }
     ]
@@ -669,61 +680,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:float",
-     "expect": "matched:float",
+     "target": "bin:dusk",
+     "expect": "correct:dawn",
      "say": {
-      "en": "Tap 'float', then tap its opposite.",
-      "hi": "'float' छुओ, फिर उसका विपरीत शब्द छुओ।"
+      "en": "Card 1: \"dawn\", when the day begins. Its opposite is when the day ends.",
+      "hi": "कार्ड 1: \"dawn\", जब दिन शुरू होता है। इसका उल्टा तब है जब दिन ख़त्म होता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What is the opposite of 'familiar'?",
-      "hi": "'familiar' का विपरीत क्या है?"
+      "en": "Card 2: \"strange\" means unknown. What is its opposite?",
+      "hi": "कार्ड 2: \"strange\" का अर्थ है अनजाना। इसका उल्टा क्या है?"
      },
      "options": [
       {
-       "id": "strange",
-       "en": "strange",
-       "hi": "strange (अजनबी)"
-      },
-      {
-       "id": "float",
-       "en": "float",
-       "hi": "float (तैरना)"
+       "id": "familiar",
+       "en": "familiar",
+       "hi": "शब्द: familiar"
       },
       {
        "id": "flat",
        "en": "flat",
-       "hi": "flat (चपटा)"
+       "hi": "शब्द: flat"
+      },
+      {
+       "id": "sink",
+       "en": "sink",
+       "hi": "शब्द: sink"
       }
      ],
-     "answer": "strange"
+     "answer": "familiar"
     },
     {
      "kind": "do",
-     "target": "left:strange",
-     "expect": "matched:strange",
+     "target": "bin:familiar",
+     "expect": "correct:strange",
      "say": {
-      "en": "Match 'strange'.",
-      "hi": "'strange' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:sink",
+     "expect": "correct:float",
      "say": {
-      "en": "Match all the pairs, then press Check.",
-      "hi": "सारी जोड़ियाँ मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: \"float\". What does a paper boat do if it gets too wet?",
+      "hi": "कार्ड 3: \"float\"। ज़्यादा भीगने पर काग़ज़ की नाव क्या करती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:flat",
+     "expect": "correct:bulging",
+     "say": {
+      "en": "Card 4: \"bulging\", like sails full of wind. Tap the opposite.",
+      "hi": "कार्ड 4: \"bulging\", हवा भरे पाल की तरह। उल्टा शब्द छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:noon",
+     "expect": "correct:midnight",
+     "say": {
+      "en": "Card 5: \"midnight\". Tap the opposite.",
+      "hi": "कार्ड 5: \"midnight\"। उल्टा शब्द छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Opposites help us build ideas. A boy sends boats to a strange land, the opposite of a familiar village. A paper boat should float and not sink. Learning a word with its opposite makes both easier to remember.",
-      "hi": "विपरीत शब्द विचार बनाने में मदद करते हैं। बच्चा नावों को अजनबी देश भेजता है, जो जाने-पहचाने गाँव का उलटा है। काग़ज़ की नाव को तैरना चाहिए, डूबना नहीं। किसी शब्द को उसके विपरीत के साथ सीखने से दोनों याद रखना आसान होता है।"
+      "en": "Opposites (antonyms) are pairs of words with opposite meanings: dawn and dusk, float and sink, strange and familiar. Learning a word with its opposite makes both easier to remember, and opposites help a writer show a contrast, like a boy in a familiar village dreaming of a strange land.",
+      "hi": "उल्टे शब्द (antonyms) ऐसे जोड़े हैं जिनके अर्थ उल्टे होते हैं: dawn और dusk, float और sink, strange और familiar। किसी शब्द को उसके उल्टे के साथ सीखने से दोनों याद रखना आसान होता है, और उल्टे शब्द लेखक को फ़र्क़ दिखाने में मदद करते हैं, जैसे जाने-पहचाने गाँव का बच्चा जो अनजान देश का सपना देखता है।"
      }
     },
     {
@@ -731,83 +760,83 @@
      "items": [
       {
        "q": {
-        "en": "Which pair are opposites?",
-        "hi": "कौन-सी जोड़ी विपरीतार्थक है?"
+        "en": "What is the opposite of \"float\"?",
+        "hi": "\"float\" का उल्टा क्या है?"
        },
        "options": [
         {
-         "en": "dawn and dusk",
-         "hi": "dawn और dusk"
+         "en": "sink",
+         "hi": "शब्द: sink"
         },
         {
-         "en": "float and boat",
-         "hi": "float और boat"
+         "en": "sail",
+         "hi": "शब्द: sail"
         },
         {
-         "en": "flower and garden",
-         "hi": "flower और garden"
+         "en": "swim",
+         "hi": "शब्द: swim"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Dawn is the start of the day and dusk is its end.",
-        "hi": "Dawn दिन की शुरुआत है और dusk उसका अंत।"
-       },
        "wrong": [
         "",
         {
-         "en": "Float and boat are related but not opposite.",
-         "hi": "Float और boat जुड़े हुए हैं पर विपरीत नहीं।"
+         "en": "A boat can float and sail at the same time.",
+         "hi": "नाव एक साथ तैर और चल सकती है।"
         },
         {
-         "en": "A garden holds flowers. They are not opposites.",
-         "hi": "बग़ीचे में फूल होते हैं। वे विपरीत नहीं हैं।"
+         "en": "Swim is close to float, not opposite.",
+         "hi": "Swim, float के क़रीब है, उल्टा नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "To float is to stay on top of water; to sink is to go down.",
+        "hi": "Float का अर्थ पानी के ऊपर रहना; sink का अर्थ नीचे चले जाना।"
+       }
       },
       {
        "q": {
-        "en": "The boats are packed ___. Which word is the opposite of 'empty'?",
-        "hi": "नावें ___ भरी हैं। 'empty' का विपरीत कौन-सा है?"
+        "en": "\"The town was strange to Zoya.\" Which sentence means the opposite?",
+        "hi": "\"The town was strange to Zoya.\" किस वाक्य का अर्थ उल्टा है?"
        },
        "options": [
         {
-         "en": "full",
-         "hi": "full (भरा हुआ)"
+         "en": "The town was new to Zoya.",
+         "hi": "वाक्य: The town was new to Zoya."
         },
         {
-         "en": "flat",
-         "hi": "flat (चपटा)"
+         "en": "The town was familiar to Zoya.",
+         "hi": "वाक्य: The town was familiar to Zoya."
         },
         {
-         "en": "strange",
-         "hi": "strange (अजनबी)"
+         "en": "The town was far from Zoya.",
+         "hi": "वाक्य: The town was far from Zoya."
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Full is the opposite of empty.",
-        "hi": "Full, empty का विपरीत है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "New means almost the same as strange here.",
+         "hi": "यहाँ new का अर्थ लगभग strange जैसा है।"
+        },
         "",
         {
-         "en": "Flat is the opposite of bulging, not of empty.",
-         "hi": "Flat, bulging का विपरीत है, empty का नहीं।"
-        },
-        {
-         "en": "Strange is the opposite of familiar.",
-         "hi": "Strange, familiar का विपरीत है।"
+         "en": "Far is about distance, not about knowing a place.",
+         "hi": "Far दूरी के बारे में है, जगह को जानने के बारे में नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Familiar means well known: the opposite of strange.",
+        "hi": "Familiar का अर्थ जाना-पहचाना: strange का उल्टा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find the opposites of 'light', 'noisy' and 'near'.",
-      "hi": "'light', 'noisy' और 'near' के विपरीत शब्द ढूँढो।"
+      "en": "Press Start again and match the opposites yourself. Then make a sentence that uses one opposite pair, like \"The boat floated at dawn but sank at dusk.\"",
+      "hi": "Start again दबाओ और ख़ुद उल्टे शब्द मिलाओ। फिर एक उल्टे जोड़े वाला वाक्य बनाओ, जैसे \"The boat floated at dawn but sank at dusk.\""
      }
     }
    ]

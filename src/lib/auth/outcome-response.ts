@@ -14,8 +14,12 @@ import { AuthError } from './errors';
 import { verifyPendingToken } from './jwt';
 import { markSessionNotPersistent } from './refresh';
 import type { LoginOutcome } from './types';
+import { parseGeo, type Geo } from '@/lib/staff/presence-rules';
 import { TOURS_COOKIE } from '@/lib/contracts/tours';
 import { LANG_COOKIE } from '@/lib/i18n';
+
+// What the phone sent at the sign-in tap, if anything (staff presence, C572): its place once, never kept.
+export const geoOf = (body: unknown): Geo | null => parseGeo((body as { geo?: unknown } | null)?.geo);
 
 // "Keep me signed in" (F1-1, C257): the tick box on the first screen (`keepSignedIn` in the body, on unless false),
 // or, on a later step, what the first screen said (KEEP_COOKIE).
@@ -29,7 +33,17 @@ export function keepSignedIn(req: NextRequest, body: unknown): boolean {
 // code, link, password reset, authenticator, choosing a school; C89/C90) so the paths cannot drift apart. Without
 // "Keep me signed in" the session is marked so on the server (it ends after 12 hours without use) and its cookies
 // end when the browser closes; a step still to come remembers the choice in KEEP_COOKIE.
-export async function signInResponse(outcome: LoginOutcome, persistent: boolean): Promise<NextResponse> {
+export async function signInResponse(outcome: LoginOutcome, persistent: boolean, geo: Geo | null = null): Promise<NextResponse> {
+  // Staff presence (C572): a staff sign-in to a school that has switched its sign-in gate on (off by default) must come
+  // from inside the school's radius. The session just made is ended when it is refused. Nothing else changes.
+  if (outcome.status === 'ok') {
+    const { endSession, presenceGateFor } = await import('./presence-gate');
+    const gate = await presenceGateFor(outcome.claims, geo);
+    if (!gate.allow) {
+      await endSession(outcome.claims.sessionId);
+      return NextResponse.json({ status: 'location_refused', error: gate.code }, { status: 403 });
+    }
+  }
   const res = outcomeResponse(outcome, persistent);
   if (outcome.status === 'ok') {
     if (!persistent) await markSessionNotPersistent(outcome.claims.sessionId);

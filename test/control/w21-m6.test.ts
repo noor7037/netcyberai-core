@@ -222,7 +222,7 @@ describe('Compliance: the desk and a request marked done', () => {
     const done = await call(complianceRoute.POST, '/api/control/compliance', { body: { action: 'done', requestId: ACCESS, note: 'Copy of the record sent to the school office.' } });
     expect(done.status).toBe(200);
     const [row] = await q(`select status::text, notes from data_subject_requests where request_id = $1`, [ACCESS]);
-    expect(row).toMatchObject({ status: 'completed', notes: 'NetCyberAI: Copy of the record sent to the school office.' });
+    expect(row).toMatchObject({ status: 'completed', notes: 'SchoolingRoot: Copy of the record sent to the school office.' });
     const audit = (await auditRows('dsr.status_updated')).filter((r) => r.target_id === ACCESS);
     expect(audit).toHaveLength(1);
     expect(audit[0]).toMatchObject({ school_id: A, actor_user_id: FOUNDER, before_state: { status: 'logged' }, after_state: { status: 'completed', by_platform: true } });

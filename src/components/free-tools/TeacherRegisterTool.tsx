@@ -215,7 +215,7 @@ export function TeacherRegisterTool() {
               Keep on this device
             </label>
             <p id="tr-keep-help" className="text-sm text-slate/70">
-              Tick this only on a computer used by school staff. The list stays on this device and is never sent to NetCyberAI.
+              Tick this only on a computer used by school staff. The list stays on this device and is never sent to SchoolingRoot.
             </p>
           </div>
           <datalist id="tr-professional-options">
@@ -258,7 +258,7 @@ export function TeacherRegisterTool() {
         </fieldset>
       </form>
       <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to NetCyberAI.
+        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to SchoolingRoot.
       </p>
 
       <div className="flex min-w-0 flex-col gap-4" aria-live="polite">

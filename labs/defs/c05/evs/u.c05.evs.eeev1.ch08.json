@@ -2,12 +2,18 @@
  "chapter_key": "u.c05.evs.eeev1.ch08",
  "class": 5,
  "subject_id": "evs",
- "title": "Clothes — How Things are Made",
+ "title": {
+  "en": "Clothes — How Things are Made",
+  "hi": "कपड़े — कैसे बनते हैं"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/eeev108.pdf",
  "topics": [
   {
    "n": "8.1",
-   "title": "Patterns with threads: weaving",
+   "title": {
+    "en": "Patterns with threads: weaving",
+    "hi": "धागों से नक्शे: बुनाई"
+   },
    "labs": [
     "c5-evs-eeev1-ch08-weave"
    ],
@@ -15,23 +21,32 @@
   },
   {
    "n": "8.2",
-   "title": "Traditions of weaving in India",
+   "title": {
+    "en": "Traditions of weaving in India",
+    "hi": "भारत में बुनाई की परंपराएँ"
+   },
    "labs": [
-    "c5-evs-eeev1-ch08-handloom"
+    "c5-evs-eeev1-ch08-looms"
    ],
    "why_no_lab": null
   },
   {
    "n": "8.3",
-   "title": "Thread and spinning: from cotton to cloth",
+   "title": {
+    "en": "Thread and spinning: from cotton to cloth",
+    "hi": "धागा और कताई: रुई से कपड़ा"
+   },
    "labs": [
-    "c5-evs-eeev1-ch08-spinning"
+    "c5-evs-eeev1-ch08-cotton"
    ],
    "why_no_lab": null
   },
   {
    "n": "8.4",
-   "title": "Natural and synthetic fibres",
+   "title": {
+    "en": "Natural and synthetic fibres",
+    "hi": "प्राकृतिक और कृत्रिम रेशे"
+   },
    "labs": [
     "c5-evs-eeev1-ch08-fibres"
    ],
@@ -39,7 +54,10 @@
   },
   {
    "n": "8.5",
-   "title": "Silk and the life cycle of the silkworm",
+   "title": {
+    "en": "Silk and the life cycle of the silkworm",
+    "hi": "रेशम और रेशम के कीड़े का जीवन-चक्र"
+   },
    "labs": [
     "c5-evs-eeev1-ch08-silk"
    ],
@@ -47,84 +65,97 @@
   },
   {
    "n": "8.6",
-   "title": "Crafting with needle and thread: the running stitch and leaf prints",
-   "labs": [],
-   "why_no_lab": "Learning to stitch and print with leaves is done with needle, thread and real leaves in hand, not on a screen."
+   "title": {
+    "en": "Crafting with needle and thread: the running stitch and leaf prints",
+    "hi": "सुई-धागे का काम: रनिंग स्टिच और पत्ती की छाप"
+   },
+   "labs": [
+    "c5-evs-eeev1-ch08-stitch"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c5-evs-eeev1-ch08-weave",
    "topic": "8.1",
-   "template": "pattern",
+   "template": "ch08loom",
    "title": {
-    "en": "Weave a pattern with threads",
-    "hi": "धागों से बुनो एक नमूना"
+    "en": "The handloom",
+    "hi": "हथकरघा"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "kind": "colours",
-    "seed": [
-     "blue",
-     "yellow"
-    ],
-    "rule": "abb",
-    "show": 6
+    "passes": 4
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "A weaver puts threads in this order: blue, yellow, yellow, blue, yellow, yellow. What colour comes next?",
-      "hi": "बुनकर धागे इस क्रम में लगाता है: नीला, पीला, पीला, नीला, पीला, पीला। अगला रंग कौन-सा होगा?"
+      "en": "Before you lift anything: when the shuttle goes across, which threads does it pass through?",
+      "hi": "कुछ उठाने से पहले: जब ढरकी पार जाती है, तो वह किन धागों के बीच से निकलती है?"
      },
      "options": [
       {
-       "id": "blue",
-       "en": "Blue",
-       "hi": "नीला"
+       "id": "up",
+       "en": "Only the threads held up",
+       "hi": "सिर्फ़ ऊपर उठे धागों के बीच से"
       },
       {
-       "id": "yellow",
-       "en": "Yellow",
-       "hi": "पीला"
+       "id": "down",
+       "en": "Only the threads left down",
+       "hi": "सिर्फ़ नीचे रह गए धागों के बीच से"
+      },
+      {
+       "id": "both",
+       "en": "Between the ones up and the ones down",
+       "hi": "ऊपर और नीचे, दोनों के बीच से"
       }
      ],
-     "answer": "blue"
+     "answer": "both"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "lift:odd",
+     "expect": "lifted:odd",
      "say": {
-      "en": "Choose the colour of the next thread.",
-      "hi": "अगले धागे का रंग चुनो।"
+      "en": "Lift the bar that holds threads 1, 3, 5, 7 and 9.",
+      "hi": "वह पट्टी उठाओ जो धागे 1, 3, 5, 7 और 9 पकड़ती है।"
      }
     },
     {
      "kind": "do",
-     "target": "next",
-     "expect": "extended",
+     "target": "pass",
+     "expect": "passed:1",
      "say": {
-      "en": "Press Next to add another thread and keep the pattern going.",
-      "hi": "एक और धागा जोड़ने के लिए \"अगला\" दबाओ और नमूना आगे बढ़ाओ।"
+      "en": "Send the shuttle across.",
+      "hi": "ढरकी को पार भेजो।"
      }
     },
     {
      "kind": "do",
-     "target": "rule",
-     "expect": "rule-found",
+     "target": "lift:even",
+     "expect": "lifted:even",
      "say": {
-      "en": "Now choose the rule that makes this pattern.",
-      "hi": "अब वह नियम चुनो जिससे यह नमूना बनता है।"
+      "en": "Now lift the other bar, the one with 2, 4, 6 and 8.",
+      "hi": "अब दूसरी पट्टी उठाओ, जिसमें 2, 4, 6 और 8 हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pass",
+     "expect": "passed:2",
+     "say": {
+      "en": "Send the shuttle across again.",
+      "hi": "ढरकी फिर पार भेजो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Weaving means crossing threads over and under each other, over, under, over, under, to make cloth. When weavers repeat colours in a fixed order, a pattern appears. Finding the rule that repeats lets us carry the pattern on and on. Cloth made of woven threads, if you look through a magnifying glass, shows a tiny criss-cross pattern.",
-      "hi": "बुनाई का मतलब है धागों को एक-दूसरे के ऊपर-नीचे, ऊपर-नीचे पार करना, जिससे कपड़ा बनता है। बुनकर रंगों को तय क्रम में दोहराते हैं तो नमूना बनता है। दोहराने वाला नियम खोज लें तो नमूना आगे बढ़ाते जा सकते हैं। बुने कपड़े को आवर्धक काँच से देखो तो उसमें छोटा-सा आड़ा-तिरछा नमूना दिखता है।"
+      "en": "The threads running up and down are the warp. The thread the shuttle carries across is the weft. The weft goes over one set and under the other, and the next time it does the opposite, so the threads hold each other. That crossing is what makes cloth.",
+      "hi": "ऊपर-नीचे चलने वाले धागे ताना हैं। ढरकी जो धागा पार ले जाती है वह बाना है। बाना एक कतार के ऊपर और दूसरी के नीचे जाता है, और अगली बार उलटा, इसलिए धागे एक-दूसरे को पकड़ लेते हैं। इसी पार-पार से कपड़ा बनता है।"
      }
     },
     {
@@ -132,73 +163,89 @@
      "items": [
       {
        "q": {
-        "en": "What is weaving?",
-        "hi": "बुनाई क्या है?"
+        "en": "The shuttle lifts one set of threads, then passes. Why must the next pass lift the other set?",
+        "hi": "ढरकी एक कतार उठाती है, फिर पार जाती है। अगली बार दूसरी कतार क्यों उठानी पड़ती है?"
        },
        "options": [
         {
-         "en": "Crossing threads over and under to make cloth",
-         "hi": "धागों को ऊपर-नीचे पार करके कपड़ा बनाना"
+         "en": "So the threads cross and hold each other",
+         "hi": "ताकि धागे एक-दूसरे को पकड़ लें"
         },
         {
-         "en": "Cutting cloth with scissors",
-         "hi": "कैंची से कपड़ा काटना"
+         "en": "So the cloth becomes longer",
+         "hi": "ताकि कपड़ा लंबा हो जाए"
         },
         {
-         "en": "Washing cloth",
-         "hi": "कपड़ा धोना"
+         "en": "So the loom stays clean",
+         "hi": "ताकि करघा साफ़ रहे"
+        },
+        {
+         "en": "It makes no difference",
+         "hi": "इससे कोई फ़र्क़ नहीं पड़ता"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "In weaving, threads cross over and under each other to form cloth.",
-        "hi": "बुनाई में धागे एक-दूसरे के ऊपर-नीचे पार होकर कपड़ा बनाते हैं।"
+        "en": "Over and under, then under and over: the two threads lock together only if they cross.",
+        "hi": "ऊपर-नीचे, फिर नीचे-ऊपर: धागे तभी जुड़ते हैं जब वे एक-दूसरे को काटते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Cutting is done after the cloth has been made, when we stitch clothes.",
-         "hi": "काटना कपड़ा बनने के बाद, सिलाई के समय होता है।"
+         "en": "Cloth grows because more rows are woven, not because of which set lifts.",
+         "hi": "कपड़ा पंक्तियाँ बढ़ने से लंबा होता है, इससे नहीं कि कौन-सी कतार उठी।"
         },
         {
-         "en": "Washing cleans cloth. It does not make it.",
-         "hi": "धोने से कपड़ा साफ़ होता है, बनता नहीं।"
+         "en": "A loom does not get dirty from weaving.",
+         "hi": "बुनाई से करघा गंदा नहीं होता।"
+        },
+        {
+         "en": "It decides whether the cloth holds at all.",
+         "hi": "इसी से तय होता है कि कपड़ा जुड़ेगा या नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "If a pattern repeats blue, yellow, yellow, what comes after the second yellow?",
-        "hi": "अगर नमूना नीला, पीला, पीला दोहराता है तो दूसरे पीले के बाद क्या आएगा?"
+        "en": "A plain weave cloth is a grid. What makes the grid?",
+        "hi": "सादी बुनाई का कपड़ा जाली जैसा होता है। वह जाली किससे बनती है?"
        },
        "options": [
         {
-         "en": "Blue, because the unit starts again",
-         "hi": "नीला, क्योंकि इकाई फिर शुरू होती है"
+         "en": "Warp and weft crossing each other",
+         "hi": "ताना और बाना एक-दूसरे को काटते हुए"
         },
         {
-         "en": "Yellow again",
-         "hi": "फिर पीला"
+         "en": "Two warp threads tied together",
+         "hi": "दो ताना धागों को बाँधने से"
         },
         {
-         "en": "Red",
-         "hi": "लाल"
+         "en": "Dye put on the cloth",
+         "hi": "कपड़े पर रंग डालने से"
+        },
+        {
+         "en": "Ironing the cloth",
+         "hi": "कपड़े को इस्त्री करने से"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The pattern unit is three threads, so after it ends the unit starts again with blue.",
-        "hi": "नमूने की इकाई तीन धागों की है, इसलिए पूरी होने पर वह फिर नीले से शुरू होती है।"
+        "en": "Every crossing is one point of the grid, so a cloth is a grid of crossings.",
+        "hi": "हर पार एक जाली की गाँठ है, इसलिए कपड़ा पारों की जाली है।"
        },
        "wrong": [
         "",
         {
-         "en": "A third yellow would break the repeating unit.",
-         "hi": "तीसरा पीला दोहराने वाली इकाई को तोड़ देगा।"
+         "en": "Tying two threads makes a knot, not a cloth.",
+         "hi": "दो धागे बाँधने से गाँठ बनती है, कपड़ा नहीं।"
         },
         {
-         "en": "Red is not part of this pattern.",
-         "hi": "लाल इस नमूने का हिस्सा नहीं है।"
+         "en": "Dye changes colour, not the weave.",
+         "hi": "रंग रंग बदलता है, बुनाई नहीं।"
+        },
+        {
+         "en": "Ironing only flattens the cloth.",
+         "hi": "इस्त्री सिर्फ़ कपड़ा चपटा करती है।"
         }
        ]
       }
@@ -207,155 +254,97 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make a paper mat: weave strips of paper over and under, over and under, through slits in a sheet. Try two colours in a new pattern.",
-      "hi": "काग़ज़ की चटाई बनाओ: चिरे हुए काग़ज़ में पट्टियों को ऊपर-नीचे, ऊपर-नीचे बुनो। दो रंगों से कोई नया नमूना बनाओ।"
+      "en": "Lift the bars in a different order and count how many passes you can make before the cloth is complete. Try a pass without lifting anything and see what the loom says.",
+      "hi": "पट्टियाँ अलग क्रम में उठाओ और गिनो कि कपड़ा पूरा होने से पहले कितने फेरे कर सकते हो। बिना कुछ उठाए पार भेजने की कोशिश करो और देखो करघा क्या कहता है।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch08-handloom",
+   "id": "c5-evs-eeev1-ch08-looms",
    "topic": "8.2",
-   "template": "match",
+   "template": "ch08handloom",
    "title": {
-    "en": "Famous weaves of India",
-    "hi": "भारत की प्रसिद्ध बुनाइयाँ"
+    "en": "Four looms of India",
+    "hi": "भारत के चार करघे"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "kanji",
-      "left": {
-       "en": "Kanjeevaram",
-       "hi": "कांजीवरम"
-      },
-      "right": {
-       "en": "Tamil Nadu",
-       "hi": "तमिलनाडु"
-      },
-      "why": {
-       "en": "Kanjeevaram silk is a famous handloom weave from Tamil Nadu.",
-       "hi": "कांजीवरम रेशम तमिलनाडु की प्रसिद्ध हथकरघा बुनाई है।"
-      }
-     },
-     {
-      "id": "pash",
-      "left": {
-       "en": "Pashmina",
-       "hi": "पश्मीना"
-      },
-      "right": {
-       "en": "Kashmir and Ladakh",
-       "hi": "कश्मीर और लद्दाख"
-      },
-      "why": {
-       "en": "Fine pashmina wool comes from a special goat of the cold Ladakh mountains.",
-       "hi": "महीन पश्मीना ऊन लद्दाख के ठंडे पहाड़ों की ख़ास बकरी से मिलती है।"
-      }
-     },
-     {
-      "id": "ikat",
-      "left": {
-       "en": "Ikat",
-       "hi": "इकत"
-      },
-      "right": {
-       "en": "Odisha and Gujarat",
-       "hi": "ओडिशा और गुजरात"
-      },
-      "why": {
-       "en": "Ikat is woven in Odisha and Gujarat.",
-       "hi": "इकत ओडिशा और गुजरात में बुना जाता है।"
-      }
-     },
-     {
-      "id": "loom",
-      "left": {
-       "en": "Handloom cloth",
-       "hi": "हथकरघा कपड़ा"
-      },
-      "right": {
-       "en": "Woven by hand on a loom",
-       "hi": "करघे पर हाथ से बुना हुआ"
-      },
-      "why": {
-       "en": "A loom holds the threads while the weaver passes the cross-threads.",
-       "hi": "करघा धागों को थामता है और बुनकर आड़े धागे पार कराता है।"
-      }
-     },
-     {
-      "id": "khadi",
-      "left": {
-       "en": "Khadi",
-       "hi": "खादी"
-      },
-      "right": {
-       "en": "Cloth hand-spun and hand-woven",
-       "hi": "हाथ से काता और हाथ से बुना कपड़ा"
-      },
-      "why": {
-       "en": "Khadi became a symbol of freedom and self-reliance.",
-       "hi": "खादी आज़ादी और आत्मनिर्भरता का प्रतीक बनी।"
-      }
-     }
+    "show": [
+     "banarasi",
+     "kanchipuram",
+     "paithani",
+     "pashmina"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:kanji",
-     "expect": "matched:kanji",
-     "say": {
-      "en": "Match Kanjeevaram with its state.",
-      "hi": "कांजीवरम को उसके राज्य से जोड़ो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Is cloth woven on a handloom made by a machine or by hand?",
-      "hi": "हथकरघे पर बुना कपड़ा मशीन से बनता है या हाथ से?"
+      "en": "One of these cloths is a light woollen shawl from the cold mountains. Which one?",
+      "hi": "इनमें से एक कपड़ा ठंडे पहाड़ों की हल्की ऊनी शॉल है। कौन-सा?"
      },
      "options": [
       {
-       "id": "hand",
-       "en": "By hand",
-       "hi": "हाथ से"
+       "id": "silk",
+       "en": "A shiny silk sari with a gold border",
+       "hi": "सोने का किनारा वाली चमकदार रेशमी साड़ी"
       },
       {
-       "id": "mach",
-       "en": "By a big machine",
-       "hi": "बड़ी मशीन से"
+       "id": "shawl",
+       "en": "A soft cream shawl with a paisley border",
+       "hi": "मलाई जैसी रंगत की नरम शॉल, अंबी के किनारे वाली"
+      },
+      {
+       "id": "cotton",
+       "en": "A plain cotton cloth",
+       "hi": "सादा सूती कपड़ा"
       }
      ],
-     "answer": "hand"
+     "answer": "shawl"
     },
     {
      "kind": "do",
-     "target": "left:loom",
-     "expect": "matched:loom",
+     "target": "piece:banarasi",
+     "expect": "shown:banarasi",
      "say": {
-      "en": "Match handloom cloth.",
-      "hi": "हथकरघा कपड़े को जोड़ो।"
+      "en": "Lift the sari with the gold zari dots.",
+      "hi": "सोने की ज़री की बूँदों वाली साड़ी उठाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:khadi",
-     "expect": "all-matched",
+     "target": "place:varanasi",
+     "expect": "hung:banarasi",
      "say": {
-      "en": "Match the other weaves.",
-      "hi": "बाक़ी बुनाइयाँ जोड़ो।"
+      "en": "Hang it on the plate for Varanasi.",
+      "hi": "उसे वाराणसी की पट्टिका पर टाँगो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:paithani",
+     "expect": "shown:paithani",
+     "say": {
+      "en": "Lift the sari with a peacock at its end.",
+      "hi": "जिस साड़ी के छोर पर मोर है, उसे उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:paithan",
+     "expect": "hung:paithani",
+     "say": {
+      "en": "Hang it on the plate for Paithan.",
+      "hi": "उसे पैठण की पट्टिका पर टाँगो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "People in India have known how to weave for about 4,000 years. A loom holds the threads while the weaver makes cloth by hand. Each region has its own style, like Kanjeevaram from Tamil Nadu, Pashmina from Kashmir and Ikat from Odisha and Gujarat. Weaving also gives work to many families and keeps old skills alive.",
-      "hi": "भारत के लोग लगभग 4,000 साल से बुनना जानते हैं। करघा धागों को थामे रखता है और बुनकर हाथ से कपड़ा बनाता है। हर क्षेत्र की अपनी शैली है, जैसे तमिलनाडु का कांजीवरम, कश्मीर का पश्मीना और ओडिशा-गुजरात का इकत। बुनाई कई परिवारों को रोज़गार भी देती है और पुराने हुनर को ज़िंदा रखती है।"
+      "en": "Each weaving place has its own border, motif and weave. A Banarasi sari carries gold zari, a Kanchipuram sari a temple border, a Paithani sari a peacock pallu, and a Kashmiri pashmina shawl a paisley. The cloth tells you where it was woven.",
+      "hi": "हर बुनाई की जगह का अपना किनारा, नक्शा और बुनावट है। बनारसी साड़ी पर सोने की ज़री, कांचीपुरम साड़ी पर मंदिर जैसा किनारा, पैठणी साड़ी के पल्लू पर मोर, और कश्मीरी पश्मीना शॉल पर अंबी। कपड़ा ख़ुद बताता है कि वह कहाँ बुना गया।"
      }
     },
     {
@@ -363,73 +352,45 @@
      "items": [
       {
        "q": {
-        "en": "Where is a handloom used?",
-        "hi": "हथकरघा कहाँ इस्तेमाल होता है?"
+        "en": "Which cloth is woven from the soft under-wool of a mountain goat?",
+        "hi": "कौन-सा कपड़ा पहाड़ी बकरी के नरम नीचे के बाल से बुना जाता है?"
        },
        "options": [
         {
-         "en": "To weave cloth by hand",
-         "hi": "हाथ से कपड़ा बुनने में"
+         "en": "Pashmina shawl",
+         "hi": "पश्मीना शॉल"
         },
         {
-         "en": "To cook food",
-         "hi": "खाना पकाने में"
+         "en": "Banarasi sari",
+         "hi": "बनारसी साड़ी"
         },
         {
-         "en": "To dig soil",
-         "hi": "मिट्टी खोदने में"
+         "en": "Kanchipuram sari",
+         "hi": "कांचीपुरम साड़ी"
+        },
+        {
+         "en": "Paithani sari",
+         "hi": "पैठणी साड़ी"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A loom is the frame on which threads are woven into cloth.",
-        "hi": "करघा वह ढाँचा है जिस पर धागे बुनकर कपड़ा बनता है।"
+        "en": "Pashmina comes from the fine under-wool of goats in the high Himalaya, which is why it is warm and very light.",
+        "hi": "पश्मीना हिमालय की ऊँचाई पर रहने वाली बकरियों के बारीक नीचे के बाल से आता है, इसलिए वह गरम भी है और बहुत हल्का भी।"
        },
        "wrong": [
         "",
         {
-         "en": "Cooking uses a stove, not a loom.",
-         "hi": "खाना पकाने में चूल्हा चाहिए, करघा नहीं।"
+         "en": "A Banarasi sari is silk, woven in Varanasi.",
+         "hi": "बनारसी साड़ी रेशम की होती है, वाराणसी में बुनी जाती है।"
         },
         {
-         "en": "Digging uses tools like a spade, not a loom.",
-         "hi": "खोदने में फावड़े जैसे औज़ार लगते हैं, करघा नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is weaving special for India?",
-        "hi": "बुनाई भारत के लिए ख़ास क्यों है?"
-       },
-       "options": [
-        {
-         "en": "It is part of our culture and gives work to families",
-         "hi": "यह हमारी संस्कृति का हिस्सा है और परिवारों को रोज़गार देती है"
+         "en": "A Kanchipuram sari is silk from Tamil Nadu.",
+         "hi": "कांचीपुरम साड़ी तमिलनाडु का रेशम है।"
         },
         {
-         "en": "Only machines can do it",
-         "hi": "इसे सिर्फ़ मशीन कर सकती हैं"
-        },
-        {
-         "en": "It is a new idea",
-         "hi": "यह एक नया विचार है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Weaving is very old and many families depend on it for a living.",
-        "hi": "बुनाई बहुत पुरानी है और कई परिवार अपनी रोज़ी के लिए इस पर निर्भर हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Handlooms are worked by people, not only machines.",
-         "hi": "हथकरघे इंसान चलाते हैं, सिर्फ़ मशीनें नहीं।"
-        },
-        {
-         "en": "Weaving is about 4,000 years old in India. It is not new.",
-         "hi": "भारत में बुनाई लगभग 4,000 साल पुरानी है। यह नई नहीं है।"
+         "en": "A Paithani sari is silk from Maharashtra.",
+         "hi": "पैठणी साड़ी महाराष्ट्र का रेशम है।"
         }
        ]
       }
@@ -438,114 +399,107 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a saree, shawl or dupatta at home. Is it handloom? Which place is its weave from?",
-      "hi": "घर की कोई साड़ी, शॉल या दुपट्टा देखो। क्या वह हथकरघे का है? उसकी बुनाई किस जगह की है?"
+      "en": "Hang all four cloths, then lift each one again and look only at its border. Say the place before you read its plate.",
+      "hi": "चारों कपड़े टाँगो, फिर एक-एक उठाकर सिर्फ़ उसका किनारा देखो। पट्टिका पढ़ने से पहले जगह का नाम बोलो।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch08-spinning",
+   "id": "c5-evs-eeev1-ch08-cotton",
    "topic": "8.3",
-   "template": "sequence",
+   "template": "ch08cotton",
    "title": {
-    "en": "From cotton plant to cloth",
-    "hi": "कपास के पौधे से कपड़े तक"
+    "en": "From cotton to cloth",
+    "hi": "रुई से कपड़ा"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "pick",
-      "text": {
-       "en": "Cotton is picked from the plant",
-       "hi": "कपास के पौधे से कपास तोड़ी जाती है"
-      }
-     },
-     {
-      "id": "fibre",
-      "text": {
-       "en": "The soft cotton is cleaned and pulled into thin fibres",
-       "hi": "मुलायम कपास साफ़ करके पतले रेशों में खींची जाती है"
-      }
-     },
-     {
-      "id": "spin",
-      "text": {
-       "en": "The fibres are twisted into thread on a charkha: this is spinning",
-       "hi": "रेशों को चरखे पर बटकर धागा बनाया जाता है: यह कताई है"
-      }
-     },
-     {
-      "id": "weave",
-      "text": {
-       "en": "The threads are woven on a loom into cloth",
-       "hi": "धागों को करघे पर बुनकर कपड़ा बनाया जाता है"
-      }
-     },
-     {
-      "id": "stitch",
-      "text": {
-       "en": "The cloth is cut and stitched into a shirt",
-       "hi": "कपड़े को काटकर और सिलकर कमीज़ बनाई जाती है"
-      }
-     }
+    "stages": [
+     "boll",
+     "gin",
+     "card",
+     "spin",
+     "weave"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:pick",
-     "expect": "placed:pick",
-     "say": {
-      "en": "Place the first step.",
-      "hi": "पहला चरण रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "When we twist cotton fibres together, does the thread become stronger or weaker?",
-      "hi": "जब हम कपास के रेशों को बटते हैं तो धागा मज़बूत होता है या कमज़ोर?"
+      "en": "A cotton boll is full of white fluff and hard little seeds. Which job comes first?",
+      "hi": "रुई के टपके में सफ़ेद रुई और सख़्त छोटे बीज भरे होते हैं। सबसे पहला काम कौन-सा है?"
      },
      "options": [
       {
-       "id": "strong",
-       "en": "Stronger",
-       "hi": "मज़बूत"
+       "id": "seeds",
+       "en": "Take the seeds out",
+       "hi": "बीज निकालना"
       },
       {
-       "id": "weak",
-       "en": "Weaker",
-       "hi": "कमज़ोर"
+       "id": "spin",
+       "en": "Twist it into thread",
+       "hi": "उसे धागे में कातना"
+      },
+      {
+       "id": "weave",
+       "en": "Weave it into cloth",
+       "hi": "उसे कपड़े में बुनना"
       }
      ],
-     "answer": "strong"
+     "answer": "seeds"
     },
     {
      "kind": "do",
-     "target": "item:spin",
-     "expect": "placed:spin",
+     "target": "stage:boll",
+     "expect": "done:boll",
      "say": {
-      "en": "Place the step where fibres become thread.",
-      "hi": "वह चरण रखो जहाँ रेशे धागा बनते हैं।"
+      "en": "Start at the plant: tap the cotton boll.",
+      "hi": "पौधे से शुरू करो: रुई का टपका दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "stage:gin",
+     "expect": "done:gin",
      "say": {
-      "en": "Put all the steps in order, then press Check.",
-      "hi": "सारे चरण क्रम में लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Now the ginning box: get the seeds out.",
+      "hi": "अब बीज निकालने का डिब्बा: बीज बाहर करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:card",
+     "expect": "done:card",
+     "say": {
+      "en": "Card the cotton with the bow.",
+      "hi": "धुनकी से रुई धुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:spin",
+     "expect": "done:spin",
+     "say": {
+      "en": "Spin the soft roll into a thread.",
+      "hi": "नरम रोल को कातकर धागा बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:weave",
+     "expect": "done:weave",
+     "say": {
+      "en": "Weave the thread into cloth.",
+      "hi": "धागे को कपड़े में बुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Cloth begins as a plant fibre. Twisting soft cotton fibres together makes thread. This twisting is called spinning, and a charkha or spinning wheel does it. Gandhi ji used the charkha to show that we can make our own cloth. Cloth spun and woven by hand is called khadi. Threads are then woven into cloth and stitched into clothes.",
-      "hi": "कपड़ा पौधे के रेशे से शुरू होता है। मुलायम कपास के रेशों को बटने से धागा बनता है। इस बटने को कताई कहते हैं और चरखा यह काम करता है। गांधी जी ने चरखे से दिखाया कि हम अपना कपड़ा ख़ुद बना सकते हैं। हाथ से काते और बुने कपड़े को खादी कहते हैं। फिर धागों से कपड़ा बुना जाता है और कपड़े से कपड़े सिले जाते हैं।"
+      "en": "Cotton is picked, ginned to remove seeds, carded to loosen the fibres, spun into yarn, and only then woven. Each step makes the fibre straighter and stronger, so the order cannot be changed.",
+      "hi": "रुई तोड़ी जाती है, बीज निकाले जाते हैं, रेशे ढीले करने के लिए धुना जाता है, धागा काता जाता है, और उसके बाद ही बुनाई होती है। हर कदम रेशे को सीधा और मज़बूत बनाता है, इसलिए क्रम बदला नहीं जा सकता।"
      }
     },
     {
@@ -553,73 +507,45 @@
      "items": [
       {
        "q": {
-        "en": "What is spinning?",
-        "hi": "कताई क्या है?"
+        "en": "What does the charkha do to the cotton roll?",
+        "hi": "चरखा रुई के रोल के साथ क्या करता है?"
        },
        "options": [
         {
-         "en": "Twisting fibres into thread",
-         "hi": "रेशों को बटकर धागा बनाना"
+         "en": "Twists it into a thread",
+         "hi": "उसे घुमाकर धागा बनाता है"
         },
         {
-         "en": "Painting cloth",
-         "hi": "कपड़े पर रंग करना"
+         "en": "Cuts it into short pieces",
+         "hi": "उसे छोटे टुकड़ों में काटता है"
         },
         {
-         "en": "Washing cotton",
-         "hi": "कपास धोना"
+         "en": "Washes it clean",
+         "hi": "उसे धोकर साफ़ करता है"
+        },
+        {
+         "en": "Dyes it a colour",
+         "hi": "उसे रंग देता है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Spinning twists fibres together to make thread or yarn.",
-        "hi": "कताई में रेशों को एक साथ बटकर धागा या सूत बनाया जाता है।"
+        "en": "Twisting holds the loose fibres together, and that is what turns fluff into a strong thread.",
+        "hi": "घुमाने से ढीले रेशे आपस में जुड़ जाते हैं, और इसी से रुई मज़बूत धागा बन जाती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Painting is a different step done on finished cloth.",
-         "hi": "रंगाई तैयार कपड़े पर किया जाने वाला अलग काम है।"
+         "en": "Cutting would only make short bits, not thread.",
+         "hi": "काटने से छोटे टुकड़े बनेंगे, धागा नहीं।"
         },
         {
-         "en": "Washing cleans cotton but does not make thread.",
-         "hi": "धोने से कपास साफ़ होती है, पर धागा नहीं बनता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which tool is used to spin thread by hand?",
-        "hi": "हाथ से धागा कातने के लिए कौन-सा औज़ार काम आता है?"
-       },
-       "options": [
-        {
-         "en": "A charkha",
-         "hi": "चरखा"
+         "en": "Cotton is cleaned before spinning, not by the wheel.",
+         "hi": "रुई कातने से पहले साफ़ होती है, चरखे से नहीं।"
         },
         {
-         "en": "A bicycle",
-         "hi": "साइकिल"
-        },
-        {
-         "en": "A ladder",
-         "hi": "सीढ़ी"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A charkha, or spinning wheel, turns cotton into thread.",
-        "hi": "चरखा कपास को धागे में बदलता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A bicycle is a vehicle, not a spinning tool.",
-         "hi": "साइकिल वाहन है, कातने का औज़ार नहीं।"
-        },
-        {
-         "en": "A ladder is for climbing.",
-         "hi": "सीढ़ी चढ़ने के लिए होती है।"
+         "en": "Dyeing happens after the cloth is woven.",
+         "hi": "रंग कपड़ा बुनने के बाद दिया जाता है।"
         }
        ]
       }
@@ -628,8 +554,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try spinning with a ball of cotton wool: pull a strand, twist it, and wind it on a pencil. How strong is your thread?",
-      "hi": "रूई के गोले से कातकर देखो: एक रेशा खींचो, उसे बटो और पेंसिल पर लपेटो। तुम्हारा धागा कितना मज़बूत है?"
+      "en": "Tap the stages out of order on purpose and read the nudge. Then find the shortest path from boll to cloth.",
+      "hi": "जान-बूझकर कदम गलत क्रम में दबाओ और नसीहत पढ़ो। फिर टपके से कपड़े तक का सबसे छोटा रास्ता ढूँढो।"
      }
     }
    ]
@@ -637,194 +563,90 @@
   {
    "id": "c5-evs-eeev1-ch08-fibres",
    "topic": "8.4",
-   "template": "sort",
+   "template": "ch08fibres",
    "title": {
-    "en": "Natural or made by people?",
-    "hi": "प्राकृतिक या इंसान के बनाए?"
+    "en": "Plant, animal or factory",
+    "hi": "पौधा, जानवर या कारख़ाना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "plant",
-      "label": {
-       "en": "Natural: from plants",
-       "hi": "प्राकृतिक: पौधों से"
-      }
-     },
-     {
-      "id": "animal",
-      "label": {
-       "en": "Natural: from animals",
-       "hi": "प्राकृतिक: जानवरों से"
-      }
-     },
-     {
-      "id": "made",
-      "label": {
-       "en": "Made by people",
-       "hi": "इंसान के बनाए"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "cotton",
-      "text": {
-       "en": "Cotton",
-       "hi": "कपास"
-      },
-      "bin": "plant",
-      "why": {
-       "en": "Cotton fibres come from the cotton plant.",
-       "hi": "कपास के रेशे कपास के पौधे से मिलते हैं।"
-      }
-     },
-     {
-      "id": "jute",
-      "text": {
-       "en": "Jute",
-       "hi": "जूट"
-      },
-      "bin": "plant",
-      "why": {
-       "en": "Jute fibres come from the stem of the jute plant.",
-       "hi": "जूट के रेशे जूट के पौधे के तने से मिलते हैं।"
-      }
-     },
-     {
-      "id": "bamboo",
-      "text": {
-       "en": "Bamboo fibre",
-       "hi": "बाँस का रेशा"
-      },
-      "bin": "plant",
-      "why": {
-       "en": "Bamboo fibre comes from the bamboo plant.",
-       "hi": "बाँस का रेशा बाँस के पौधे से मिलता है।"
-      }
-     },
-     {
-      "id": "wool",
-      "text": {
-       "en": "Wool",
-       "hi": "ऊन"
-      },
-      "bin": "animal",
-      "why": {
-       "en": "Wool comes from sheep and some goats.",
-       "hi": "ऊन भेड़ों और कुछ बकरियों से मिलती है।"
-      }
-     },
-     {
-      "id": "silk",
-      "text": {
-       "en": "Silk",
-       "hi": "रेशम"
-      },
-      "bin": "animal",
-      "why": {
-       "en": "Silk comes from the cocoon of the silk moth.",
-       "hi": "रेशम रेशम के कीड़े के कोकून से मिलता है।"
-      }
-     },
-     {
-      "id": "pash",
-      "text": {
-       "en": "Pashmina wool",
-       "hi": "पश्मीना ऊन"
-      },
-      "bin": "animal",
-      "why": {
-       "en": "Pashmina comes from the Changthangi goat of Ladakh.",
-       "hi": "पश्मीना लद्दाख की चांगथांगी बकरी से मिलता है।"
-      }
-     },
-     {
-      "id": "nylon",
-      "text": {
-       "en": "Nylon",
-       "hi": "नायलॉन"
-      },
-      "bin": "made",
-      "why": {
-       "en": "Nylon is a synthetic fibre made by people from artificial materials.",
-       "hi": "नायलॉन कृत्रिम पदार्थों से इंसान का बनाया रेशा है।"
-      }
-     },
-     {
-      "id": "poly",
-      "text": {
-       "en": "Polyester",
-       "hi": "पॉलिएस्टर"
-      },
-      "bin": "made",
-      "why": {
-       "en": "Polyester is synthetic, made in factories.",
-       "hi": "पॉलिएस्टर कारख़ानों में बना कृत्रिम रेशा है।"
-      }
-     }
+    "samples": [
+     "cotton",
+     "nylon",
+     "jute",
+     "wool",
+     "silk",
+     "rayon"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:cotton",
-     "expect": "correct:cotton",
-     "say": {
-      "en": "Sort cotton. Which group does it belong to?",
-      "hi": "कपास को छाँटो। वह किस समूह में आती है?"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Silk threads come from...",
-      "hi": "रेशम के धागे कहाँ से आते हैं?"
+      "en": "Wool keeps you warm in winter. Where does wool come from?",
+      "hi": "ऊन सर्दियों में गरम रखती है। ऊन कहाँ से आती है?"
      },
      "options": [
       {
-       "id": "worm",
-       "en": "A small insect, the silkworm",
-       "hi": "एक छोटे कीड़े, रेशम के कीड़े से"
+       "id": "sheep",
+       "en": "The fleece of a sheep",
+       "hi": "भेड़ के बाल से"
       },
       {
-       "id": "tree",
-       "en": "A tree trunk",
-       "hi": "पेड़ के तने से"
+       "id": "plant",
+       "en": "The stem of a plant",
+       "hi": "पौधे के तने से"
       },
       {
-       "id": "fact",
-       "en": "Only from a factory",
-       "hi": "केवल कारख़ाने से"
+       "id": "factory",
+       "en": "A factory",
+       "hi": "कारख़ाने से"
       }
      ],
-     "answer": "worm"
+     "answer": "sheep"
     },
     {
      "kind": "do",
-     "target": "card:silk",
-     "expect": "correct:silk",
+     "target": "sample:cotton",
+     "expect": "lifted:cotton",
      "say": {
-      "en": "Sort silk.",
-      "hi": "रेशम को छाँटो।"
+      "en": "Lift the white cotton tuft.",
+      "hi": "सफ़ेद रुई का गाला उठाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "card:poly",
-     "expect": "sorted",
+     "target": "tray:natural",
+     "expect": "sorted:natural",
      "say": {
-      "en": "Sort all the other fibres.",
-      "hi": "बाक़ी सारे रेशे छाँटो।"
+      "en": "Put it in the cane basket, for fibres from a plant or an animal.",
+      "hi": "उसे बेंत की टोकरी में डालो, जो पौधे या जानवर से आए रेशों के लिए है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sample:nylon",
+     "expect": "lifted:nylon",
+     "say": {
+      "en": "Lift the blue nylon rope.",
+      "hi": "नीली नाइलॉन की रस्सी उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tray:made",
+     "expect": "sorted:made",
+     "say": {
+      "en": "Put it in the steel drum, for fibres made in a factory.",
+      "hi": "उसे स्टील के ड्रम में डालो, जो कारख़ाने में बने रेशों के लिए है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Natural fibres come from nature. Cotton, jute and bamboo come from plants. Wool and silk come from animals: wool from sheep and goats, silk from the cocoon of the silk moth. Synthetic fibres like nylon and polyester are made by people from artificial materials. Look at the label on your clothes to know which fibre they are made of.",
-      "hi": "प्राकृतिक रेशे प्रकृति से मिलते हैं। कपास, जूट और बाँस पौधों से आते हैं। ऊन और रेशम जानवरों से आते हैं: ऊन भेड़-बकरियों से, रेशम रेशम के कीड़े के कोकून से। नायलॉन और पॉलिएस्टर जैसे कृत्रिम रेशे इंसान कृत्रिम पदार्थों से बनाता है। कपड़ों का लेबल पढ़ने से पता चलता है कि वे किस रेशे के बने हैं।"
+      "en": "Cotton, jute, wool and silk grow on plants or come from animals. Nylon, polyester and rayon are made in factories, mostly from chemicals taken from oil. Rayon starts as wood pulp but is still made in a factory.",
+      "hi": "रुई, जूट, ऊन और रेशम पौधों पर उगते हैं या जानवरों से आते हैं। नाइलॉन, पॉलिएस्टर और रेयॉन कारख़ाने में बनते हैं, ज़्यादातर तेल से निकले रसायनों से। रेयॉन लकड़ी के गूदे से शुरू होता है, पर बनता कारख़ाने में ही है।"
      }
     },
     {
@@ -832,44 +654,8 @@
      "items": [
       {
        "q": {
-        "en": "Which one is a natural fibre from an animal?",
-        "hi": "इनमें से कौन जानवर से मिला प्राकृतिक रेशा है?"
-       },
-       "options": [
-        {
-         "en": "Wool",
-         "hi": "ऊन"
-        },
-        {
-         "en": "Cotton",
-         "hi": "कपास"
-        },
-        {
-         "en": "Nylon",
-         "hi": "नायलॉन"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Wool is cut from sheep and goats.",
-        "hi": "ऊन भेड़ों और बकरियों से उतारी जाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Cotton comes from a plant.",
-         "hi": "कपास पौधे से मिलती है।"
-        },
-        {
-         "en": "Nylon is made by people, not by an animal.",
-         "hi": "नायलॉन इंसान बनाता है, जानवर नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which fibre is made by people?",
-        "hi": "कौन-सा रेशा इंसान बनाता है?"
+        "en": "Which of these is a synthetic fibre?",
+        "hi": "इनमें से कौन कृत्रिम रेशा है?"
        },
        "options": [
         {
@@ -877,161 +663,12 @@
          "hi": "पॉलिएस्टर"
         },
         {
-         "en": "Silk",
-         "hi": "रेशम"
-        },
-        {
          "en": "Jute",
          "hi": "जूट"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Polyester is a synthetic fibre made in factories.",
-        "hi": "पॉलिएस्टर कारख़ाने में बना कृत्रिम रेशा है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Silk is natural, from the silk moth's cocoon.",
-         "hi": "रेशम प्राकृतिक है, रेशम के कीड़े के कोकून से बनता है।"
         },
         {
-         "en": "Jute is natural, from a plant.",
-         "hi": "जूट प्राकृतिक है, पौधे से मिलता है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Check the labels of five clothes or bags at home. Which are natural and which are synthetic? Write one thing you like about each.",
-      "hi": "घर के पाँच कपड़ों या थैलों का लेबल देखो। कौन प्राकृतिक हैं और कौन कृत्रिम? हर एक की एक अच्छी बात लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch08-silk",
-   "topic": "8.5",
-   "template": "sequence",
-   "title": {
-    "en": "The life cycle of the silkworm",
-    "hi": "रेशम के कीड़े का जीवन चक्र"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "cyclic": true,
-    "items": [
-     {
-      "id": "egg",
-      "text": {
-       "en": "Silkworm eggs are laid",
-       "hi": "रेशम के कीड़े के अंडे दिए जाते हैं"
-      }
-     },
-     {
-      "id": "cat",
-      "text": {
-       "en": "A caterpillar hatches and eats mulberry leaves",
-       "hi": "इल्ली निकलती है और शहतूत की पत्तियाँ खाती है"
-      }
-     },
-     {
-      "id": "cocoon",
-      "text": {
-       "en": "The caterpillar spins a cocoon of silk thread around itself",
-       "hi": "इल्ली अपने चारों ओर रेशम के धागे का कोकून बुनती है"
-      }
-     },
-     {
-      "id": "moth",
-      "text": {
-       "en": "A moth comes out of the cocoon and lays eggs",
-       "hi": "कोकून से पतंगा निकलता है और अंडे देता है"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "item:egg",
-     "expect": "placed:egg",
-     "say": {
-      "en": "Place the stage where the cycle starts: the eggs.",
-      "hi": "वह चरण रखो जहाँ से चक्र शुरू होता है: अंडे।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "The silk thread is made by the caterpillar. At which stage does it make it?",
-      "hi": "रेशम का धागा इल्ली बनाती है। वह इसे किस अवस्था में बनाती है?"
-     },
-     "options": [
-      {
-       "id": "coc",
-       "en": "When it makes its cocoon",
-       "hi": "जब वह अपना कोकून बनाती है"
-      },
-      {
-       "id": "egg",
-       "en": "When it is an egg",
-       "hi": "जब वह अंडा होती है"
-      },
-      {
-       "id": "moth",
-       "en": "When it flies as a moth",
-       "hi": "जब वह पतंगा बनकर उड़ती है"
-      }
-     ],
-     "answer": "coc"
-    },
-    {
-     "kind": "do",
-     "target": "item:cocoon",
-     "expect": "placed:cocoon",
-     "say": {
-      "en": "Place the cocoon stage.",
-      "hi": "कोकून वाला चरण रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Put all four stages in order, then press Check.",
-      "hi": "चारों अवस्थाएँ क्रम में लगाओ, फिर \"जाँचो\" दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A silkworm goes through four stages: eggs, caterpillar, cocoon and moth, and then the cycle begins again. This pattern of birth, growth and change is called a life cycle. The caterpillar spins a cocoon of silk. To get silk, the cocoons are put in hot water and the thread is gently pulled out and made into cloth.",
-      "hi": "रेशम का कीड़ा चार अवस्थाओं से गुज़रता है: अंडा, इल्ली, कोकून और पतंगा, और फिर चक्र दोबारा शुरू होता है। जन्म, वृद्धि और बदलाव का यह क्रम जीवन चक्र कहलाता है। इल्ली रेशम का कोकून बुनती है। रेशम पाने के लिए कोकूनों को गर्म पानी में डालकर धागा धीरे से खींचा जाता है और उससे कपड़ा बनता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "What does the silkworm eat as a caterpillar?",
-        "hi": "इल्ली के रूप में रेशम का कीड़ा क्या खाता है?"
-       },
-       "options": [
-        {
-         "en": "Mulberry leaves",
-         "hi": "शहतूत की पत्तियाँ"
-        },
-        {
-         "en": "Cotton",
-         "hi": "कपास"
+         "en": "Silk",
+         "hi": "रेशम"
         },
         {
          "en": "Wool",
@@ -1040,54 +677,66 @@
        ],
        "answer": 0,
        "why": {
-        "en": "Silkworm caterpillars feed on mulberry leaves.",
-        "hi": "रेशम की इल्लियाँ शहतूत की पत्तियाँ खाती हैं।"
+        "en": "Polyester is made in a factory from chemicals; the other three come from a plant or an animal.",
+        "hi": "पॉलिएस्टर कारख़ाने में रसायन से बनता है; बाकी तीन पौधे या जानवर से आते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Cotton is a plant fibre, not a caterpillar's food.",
-         "hi": "कपास पौधे का रेशा है, इल्ली का भोजन नहीं।"
+         "en": "Jute is a plant fibre from the stem.",
+         "hi": "जूट पौधे के तने का रेशा है।"
         },
         {
-         "en": "Wool is a fibre from sheep, not food for a caterpillar.",
-         "hi": "ऊन भेड़ का रेशा है, इल्ली का भोजन नहीं।"
+         "en": "Silk is spun by a silkworm.",
+         "hi": "रेशम रेशम का कीड़ा बनाता है।"
+        },
+        {
+         "en": "Wool is a sheep's fleece.",
+         "hi": "ऊन भेड़ के बाल है।"
         }
        ]
       },
       {
        "q": {
-        "en": "What is a life cycle?",
-        "hi": "जीवन चक्र क्या है?"
+        "en": "A shop sells a bag woven from jute. Which group does that fibre belong to?",
+        "hi": "एक दुकान जूट से बुना थैला बेचती है। वह रेशा किस समूह का है?"
        },
        "options": [
         {
-         "en": "The stages a living thing passes through, again and again",
-         "hi": "वे अवस्थाएँ जिनसे जीव बार-बार गुज़रता है"
+         "en": "From a plant",
+         "hi": "पौधे से"
         },
         {
-         "en": "A cycle for riding",
-         "hi": "सवारी की साइकिल"
+         "en": "From an animal",
+         "hi": "जानवर से"
         },
         {
-         "en": "A game",
-         "hi": "एक खेल"
+         "en": "Made in a factory",
+         "hi": "कारख़ाने में बना"
+        },
+        {
+         "en": "From a mineral",
+         "hi": "खनिज से"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A life cycle is the pattern of growth and change that repeats from one generation to the next.",
-        "hi": "जीवन चक्र वृद्धि और बदलाव का वह क्रम है जो एक पीढ़ी से दूसरी में दोहराया जाता है।"
+        "en": "Jute is taken from the stem of a plant, so it is a plant fibre.",
+        "hi": "जूट पौधे के तने से मिलता है, इसलिए वह पौधे का रेशा है।"
        },
        "wrong": [
         "",
         {
-         "en": "A bicycle is a vehicle. The words are similar but the meanings are not.",
-         "hi": "साइकिल वाहन है। शब्द मिलते-जुलते हैं पर अर्थ अलग हैं।"
+         "en": "Animal fibres are wool, silk and leather.",
+         "hi": "जानवर के रेशे ऊन, रेशम और चमड़ा हैं।"
         },
         {
-         "en": "A life cycle is not a game. It is how a living thing changes through its life.",
-         "hi": "जीवन चक्र खेल नहीं है। यह जीव के जीवन में बदलावों का क्रम है।"
+         "en": "A factory fibre would be nylon or polyester.",
+         "hi": "कारख़ाने का रेशा नाइलॉन या पॉलिएस्टर होता।"
+        },
+        {
+         "en": "No common cloth fibre is dug out of rock.",
+         "hi": "कपड़े का कोई आम रेशा पत्थर से नहीं निकाला जाता।"
         }
        ]
       }
@@ -1096,8 +745,288 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of another life cycle, like a butterfly or a mango tree. Draw its stages in a circle.",
-      "hi": "कोई और जीवन चक्र सोचो, जैसे तितली या आम का पेड़। उसकी अवस्थाएँ गोल घेरे में बनाओ।"
+      "en": "Sort every sample, then find the one that is made in a factory but starts as wood. Ask what that tells you about the word synthetic.",
+      "hi": "सारे नमूने छाँटो, फिर वह ढूँढो जो कारख़ाने में बनता है पर शुरू लकड़ी से होता है। सोचो, इससे कृत्रिम शब्द के बारे में क्या पता चलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch08-silk",
+   "topic": "8.5",
+   "template": "ch08silk",
+   "title": {
+    "en": "The silkworm cycle",
+    "hi": "रेशम के कीड़े का चक्र"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "start": "eggs"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The larva does nothing but eat. What does it eat?",
+      "hi": "लार्वा खाने के सिवा कुछ नहीं करता। वह क्या खाता है?"
+     },
+     "options": [
+      {
+       "id": "leaf",
+       "en": "Mulberry leaves",
+       "hi": "शहतूत की पत्तियाँ"
+      },
+      {
+       "id": "silk",
+       "en": "Silk thread",
+       "hi": "रेशम का धागा"
+      },
+      {
+       "id": "nectar",
+       "en": "Flower nectar",
+       "hi": "फूलों का रस"
+      }
+     ],
+     "answer": "leaf"
+    },
+    {
+     "kind": "do",
+     "target": "stage:eggs",
+     "expect": "grown:eggs",
+     "say": {
+      "en": "Start at the tiny eggs on the leaf.",
+      "hi": "पत्ती पर रखे छोटे अंडों से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:larva",
+     "expect": "grown:larva",
+     "say": {
+      "en": "Tap the larva that hatches and eats.",
+      "hi": "जो लार्वा निकलकर खाता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:cocoon",
+     "expect": "grown:cocoon",
+     "say": {
+      "en": "Tap the cocoon it winds round itself.",
+      "hi": "जो कोकून वह अपने चारों तरफ़ बनाता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stage:moth",
+     "expect": "grown:moth",
+     "say": {
+      "en": "Tap the moth that comes out.",
+      "hi": "जो पतंगा बाहर निकलता है, उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The silkworm passes through four stages: egg, larva, cocoon and moth. The larva eats mulberry leaves and then winds a silk thread round itself to make the cocoon. People unwind that thread carefully to weave silk, and the moth that comes out lays eggs to begin again.",
+      "hi": "रेशम का कीड़ा चार कदम से गुज़रता है: अंडा, लार्वा, कोकून और पतंगा। लार्वा शहतूत की पत्तियाँ खाकर अपने चारों तरफ़ रेशम का धागा लपेटकर कोकून बनाता है। लोग वह धागा सावधानी से खोलकर रेशम बुनते हैं, और बाहर निकला पतंगा फिर अंडे देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At which stage does the silkworm make the silk thread?",
+        "hi": "रेशम का कीड़ा किस कदम पर रेशम का धागा बनाता है?"
+       },
+       "options": [
+        {
+         "en": "When it winds the cocoon",
+         "hi": "जब वह कोकून लपेटता है"
+        },
+        {
+         "en": "When it hatches from the egg",
+         "hi": "जब वह अंडे से निकलता है"
+        },
+        {
+         "en": "When the moth flies out",
+         "hi": "जब पतंगा उड़ता है"
+        },
+        {
+         "en": "When the egg is laid",
+         "hi": "जब अंडा दिया जाता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The larva spins the thread to wrap itself up, and that wrapped thread is the cocoon.",
+        "hi": "लार्वा ख़ुद को लपेटने के लिए धागा कातता है, और वही लिपटा धागा कोकून है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "An egg has no thread in it.",
+         "hi": "अंडे में धागा नहीं होता।"
+        },
+        {
+         "en": "The moth comes out of the cocoon, so the thread is already made.",
+         "hi": "पतंगा कोकून से निकलता है, इसलिए धागा पहले ही बन चुका है।"
+        },
+        {
+         "en": "The egg is the start, before any thread.",
+         "hi": "अंडा शुरुआत है, धागे से पहले।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go round the ring twice and say the four stages without looking. Then ask what would happen to silk if every moth were killed inside its cocoon.",
+      "hi": "चक्र दो बार पूरा करो और चारों कदम बिना देखे बोलो। फिर सोचो, अगर हर पतंगा कोकून में ही मार दिया जाए तो रेशम का क्या होगा।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch08-stitch",
+   "topic": "8.6",
+   "template": "ch08stitch",
+   "title": {
+    "en": "Needle and leaf",
+    "hi": "सुई और पत्ती"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "stitches": 4
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A needle goes in and out along a chalk line. What does that stitch look like on the cloth?",
+      "hi": "सुई चॉक की लाइन पर अंदर-बाहर जाती है। कपड़े पर वह टाँका कैसा दिखता है?"
+     },
+     "options": [
+      {
+       "id": "dash",
+       "en": "Short dashes in a line",
+       "hi": "लाइन में छोटे-छोटे डैश"
+      },
+      {
+       "id": "knot",
+       "en": "One tight knot",
+       "hi": "एक कसी गाँठ"
+      },
+      {
+       "id": "cross",
+       "en": "A row of crosses",
+       "hi": "क्रॉस की कतार"
+      }
+     ],
+     "answer": "dash"
+    },
+    {
+     "kind": "do",
+     "target": "stitch:1",
+     "expect": "stitched:1",
+     "say": {
+      "en": "Sew the first point on the line.",
+      "hi": "लाइन पर पहली जगह सीओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stitch:2",
+     "expect": "stitched:2",
+     "say": {
+      "en": "Sew the next point.",
+      "hi": "अगली जगह सीओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "leaf",
+     "expect": "leaf-taken",
+     "say": {
+      "en": "Take the leaf from the table.",
+      "hi": "मेज़ से पत्ती उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "patch",
+     "expect": "printed",
+     "say": {
+      "en": "Press the leaf on the plain patch.",
+      "hi": "पत्ती को खाली टुकड़े पर दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A running stitch goes in and out of the cloth along a line, so it shows as short dashes with gaps between them. A leaf pressed flat on cloth leaves the shape of its veins behind, which is how a leaf print is made.",
+      "hi": "रनिंग स्टिच कपड़े में लाइन पर अंदर-बाहर जाती है, इसलिए वह बीच में जगह छोड़ते छोटे डैश जैसी दिखती है। कपड़े पर चपटा दबाया पत्ता अपनी नसों की आकृति छोड़ जाता है, इसी से पत्ती का प्रिंट बनता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does a running stitch leave gaps between the dashes?",
+        "hi": "रनिंग स्टिच में डैश के बीच जगह क्यों रहती है?"
+       },
+       "options": [
+        {
+         "en": "Because the thread goes in and out of the cloth",
+         "hi": "क्योंकि धागा कपड़े के अंदर-बाहर जाता है"
+        },
+        {
+         "en": "Because the thread is too short",
+         "hi": "क्योंकि धागा बहुत छोटा है"
+        },
+        {
+         "en": "Because the needle is blunt",
+         "hi": "क्योंकि सुई कुंद है"
+        },
+        {
+         "en": "Because the cloth is wet",
+         "hi": "क्योंकि कपड़ा गीला है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Where the thread is inside the cloth you see nothing; where it lies on top you see a dash.",
+        "hi": "जहाँ धागा कपड़े के अंदर है वहाँ कुछ नहीं दिखता; जहाँ ऊपर है वहाँ डैश दिखता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A longer thread would make more dashes, not close the gaps.",
+         "hi": "लंबा धागा और डैश बनाएगा, जगह नहीं भरेगा।"
+        },
+        {
+         "en": "A blunt needle makes sewing hard, not gaps.",
+         "hi": "कुंद सुई सीना मुश्किल करती है, जगह नहीं बनाती।"
+        },
+        {
+         "en": "Wet cloth changes nothing about the stitch.",
+         "hi": "गीला कपड़ा टाँके का कुछ नहीं बदलता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sew all four points, print the leaf, then start again and try to sew the last point first. Read what the needle says.",
+      "hi": "चारों जगह सीओ, पत्ती का प्रिंट लो, फिर शुरू से आख़िरी जगह पहले सीने की कोशिश करो। सुई क्या कहती है, पढ़ो।"
      }
     }
    ]
@@ -1109,60 +1038,60 @@
    "kind": "SCN",
    "topic": "8.1",
    "use": "Opens the chapter",
-   "shows": "A tailorbird's nest of stitched leaves and a weaverbird's woven nest hanging from a tree, side by side",
-   "view": "16:9, natural light",
-   "right": "Stitched leaf and woven grass nests clearly different",
-   "avoid": "Birds in cages"
+   "shows": "A wooden handloom in a village room, warp threads stretched, a shuttle resting on the woven cloth",
+   "view": "16:9, warm indoor light",
+   "right": "Warp running up and weft across, the cloth growing at the bottom",
+   "avoid": "Faces in focus, brand names on the loom"
   },
   {
    "n": 2,
-   "kind": "MAC",
-   "topic": "8.1",
-   "use": "Cloth weave",
-   "shows": "A close-up of plain-woven cotton cloth showing over-under threads, with a ruler for scale",
-   "view": "Square, macro, even light",
-   "right": "Clear criss-cross of warp and weft",
-   "avoid": "Printed designs hiding the weave"
+   "kind": "OBJ",
+   "topic": "8.2",
+   "use": "Shows four weaving traditions",
+   "shows": "Four cloths side by side: a gold-bordered Banarasi sari, a Kanchipuram sari, a Paithani with a peacock pallu, a cream paisley shawl",
+   "view": "1:1, flat lay on a plain cloth",
+   "right": "Each border drawn as it really is",
+   "avoid": "Any other place name, price tags"
   },
   {
    "n": 3,
-   "kind": "SCN",
-   "topic": "8.2",
-   "use": "Handloom",
-   "shows": "A weaver at a wooden handloom in a village workshop, seen from behind and the side",
-   "view": "16:9, window light",
-   "right": "Warp threads stretched, shuttle in hand",
-   "avoid": "Faces in focus, brand names"
+   "kind": "SEQ",
+   "topic": "8.3",
+   "use": "Shows the steps from boll to cloth",
+   "shows": "Five frames: cotton boll on the plant, seeds dropping out, carding with a bow, a charkha, a loom with cloth",
+   "view": "wide strip, left to right",
+   "right": "The true order, seeds before spinning",
+   "avoid": "Skipping the ginning step"
   },
   {
    "n": 4,
-   "kind": "SEQ",
-   "topic": "8.3",
-   "use": "Cotton to thread",
-   "shows": "Four frames: cotton boll, ball of cotton wool, fibres being twisted, thread wound on a charkha",
-   "view": "Same table, 4 frames",
-   "right": "Fibres become a continuous thread",
-   "avoid": "Machine mills"
+   "kind": "CUT",
+   "topic": "8.4",
+   "use": "Compares natural and synthetic fibres",
+   "shows": "Six fibre samples on a plain surface: cotton, jute, wool, silk, a nylon rope, a polyester ribbon",
+   "view": "1:1, even light",
+   "right": "Each sample photographed as itself, not as a card",
+   "avoid": "Labels burned into the photo"
   },
   {
    "n": 5,
-   "kind": "SEQ",
+   "kind": "MAC",
    "topic": "8.5",
-   "use": "Silkworm cycle",
-   "shows": "Four photos: eggs, silkworm on a mulberry leaf, white cocoons, silk moth",
-   "view": "Same style, four frames",
-   "right": "Cocoon is oval and white or yellow; moth is cream-coloured",
-   "avoid": "Cartoons"
+   "use": "Shows the silkworm close up",
+   "shows": "A silkworm on a mulberry leaf, and a cocoon on a twig beside it",
+   "view": "macro, 3:2",
+   "right": "Segments of the larva, the wound thread of the cocoon",
+   "avoid": "Handling the insect"
   },
   {
    "n": 6,
    "kind": "OBJ",
-   "topic": "8.4",
-   "use": "Fibres",
-   "shows": "Cotton boll, a skein of wool, silk cocoon, jute stalks and a roll of nylon cloth as separate cut-outs",
-   "view": "PNG with transparency",
-   "right": "Each material is obviously itself",
-   "avoid": "Brand labels on the cloth"
+   "topic": "8.6",
+   "use": "Shows a running stitch and a leaf print",
+   "shows": "A small cloth in a hoop with a row of running stitches, and a leaf print beside it",
+   "view": "1:1, flat",
+   "right": "Stitches even, leaf veins visible in the print",
+   "avoid": "Perfect machine stitching"
   }
  ]
 }

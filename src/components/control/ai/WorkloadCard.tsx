@@ -222,207 +222,219 @@ export function WorkloadCard({
         </p>
       )}
 
-      {/* The route: three slots, each one drop-down of "provider · model", with the service's state. */}
-      <div data-ai-route-edit className="flex flex-col gap-3 pt-2">
-        {d.slots.map((s, i) => {
-          const saved = route[i];
-          const st = s.provider ? states[s.provider] : undefined;
-          return (
-            <div
-              key={i}
-              {...(saved ? { "data-ai-slot": i } : { "data-ai-slot-empty": i })}
-              className="flex flex-wrap items-start gap-x-3 gap-y-2"
-            >
-              <div className="min-w-[17rem] flex-1">
-                <ModelSelect
-                  id={`slot-${p.profileId}-${i}`}
-                  label={t(SLOT_WORDS[i])}
-                  value={s}
-                  providers={providerChoices}
-                  lists={modelLists}
-                  taken={d.slots.filter((_, k) => k !== i)}
-                  none={t("control.ai.route.slotEmpty")}
-                  disabled={busy}
-                  need={needOf(p.needs)}
-                  t={t}
-                  onChange={(slot) => setSlot(i, slot)}
-                />
-                {s.provider === "google_tts" && (
-                  <p data-ai-google-voice-hint className="pt-1 text-xs text-slate/80">
-                    {t("control.ai.profile.googleVoiceHint", {
-                      voice: s.model.replace(/^(en-IN|hi-IN)-/, "") || "…",
-                    })}
+      {/* C575 (docs/43): the editor folds behind one row that says what the feature uses now, so the page lists
+          every feature at a glance; it opens to change the route, try it, its switch and earlier versions. */}
+      <details data-ai-edit className="rounded-lg border border-slate/10">
+        <summary className="flex min-h-[44px] cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 text-sm">
+          <span className="font-semibold text-royal-deep">{t("control.ai.card.change")}</span>
+          <span data-ai-route-now className="break-all text-slate/80">
+            {t("control.ai.card.now", { route: chain(p) })}
+          </span>
+        </summary>
+        <div className="flex flex-col gap-3 p-3 pt-1">
+        {/* The route: three slots, each one drop-down of "provider · model", with the service's state. */}
+        <div data-ai-route-edit className="flex flex-col gap-3 pt-2">
+          {d.slots.map((s, i) => {
+            const saved = route[i];
+            const st = s.provider ? states[s.provider] : undefined;
+            return (
+              <div
+                key={i}
+                {...(saved ? { "data-ai-slot": i } : { "data-ai-slot-empty": i })}
+                className="flex flex-wrap items-start gap-x-3 gap-y-2"
+              >
+                <div className="min-w-[17rem] flex-1">
+                  <ModelSelect
+                    id={`slot-${p.profileId}-${i}`}
+                    label={t(SLOT_WORDS[i])}
+                    value={s}
+                    providers={providerChoices}
+                    lists={modelLists}
+                    taken={d.slots.filter((_, k) => k !== i)}
+                    none={t("control.ai.route.slotEmpty")}
+                    disabled={busy}
+                    need={needOf(p.needs)}
+                    t={t}
+                    onChange={(slot) => setSlot(i, slot)}
+                  />
+                  {s.provider === "google_tts" && (
+                    <p data-ai-google-voice-hint className="pt-1 text-xs text-slate/80">
+                      {t("control.ai.profile.googleVoiceHint", {
+                        voice: s.model.replace(/^(en-IN|hi-IN)-/, "") || "…",
+                      })}
+                    </p>
+                  )}
+                </div>
+                <span className="flex min-h-[48px] items-center gap-2">
+                  {st && (
+                    <StatusPill tone={STATE_TONE[st.state]}>
+                      {t(stateWords(st.state))}
+                    </StatusPill>
+                  )}
+                  {i > 0 && saved && (
+                    <button
+                      type="button"
+                      data-ai-promote={i}
+                      disabled={busy || dirty}
+                      className={TAP}
+                      onClick={() =>
+                        save(promote(route, i), "control.ai.promoted", p)
+                      }
+                    >
+                      {t("control.ai.route.promote")}
+                    </button>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        {duplicate && (
+          <p data-ai-duplicate role="alert" className="text-xs font-semibold text-red-800">
+            {t("control.ai.slot.duplicate")}
+          </p>
+        )}
+        {noModel && dirty && (
+          <p data-ai-slot-no-model role="alert" className="text-xs font-semibold text-red-800">
+            {t("control.ai.slot.needsModel")}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-ai-profile-save
+            disabled={busy || !dirty || !valid}
+            className={PRIMARY}
+            onClick={() => save(d.slots, "control.ai.saved")}
+          >
+            {t("control.ai.profile.save")}
+          </button>
+          <button
+            type="button"
+            data-ai-rollback-previous
+            disabled={busy || !previous}
+            className={TAP}
+            onClick={(e) => ask(null, e.currentTarget)}
+          >
+            {t("control.ai.route.rollback")}
+          </button>
+        </div>
+
+        {/* C504: the paid route, for paying customers only (a text feature). Remounted when the saved route changes. */}
+        {p.usesPrompt && (
+          <PaidRoute
+            key={JSON.stringify(paidRoute)}
+            profileId={p.profileId}
+            route={paidRoute}
+            providerChoices={providerChoices}
+            modelLists={modelLists}
+            priced={priced}
+            busy={busy}
+            send={send}
+            t={t}
+          />
+        )}
+
+        {/* W17-B1: one live call of the route as saved, on made-up inputs; the answer shows here. */}
+        <TryIt profileId={p.profileId} t={t} />
+
+        {/* The switch and the prompt version, saved with the route. */}
+        <details data-ai-settings className="rounded-lg border border-slate/10">
+          <summary className="flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-semibold">
+            {t("control.ai.card.settings")}
+          </summary>
+          <div className="flex flex-col gap-3 p-3 pt-2">
+            {p.usesPrompt && (
+              <Input
+                id={`prompt-${p.profileId}`}
+                maxLength={32}
+                spellCheck={false}
+                label={t("control.ai.profile.promptVersion")}
+                value={d.promptVersion}
+                onChange={(e) =>
+                  setDraft({ ...d, promptVersion: e.target.value })
+                }
+              />
+            )}
+            <Switch
+              id={`enabled-${p.profileId}`}
+              label={t("control.ai.profile.enabled")}
+              stateText={
+                d.enabled
+                  ? t("control.ai.profile.on")
+                  : t("control.ai.profile.off")
+              }
+              checked={d.enabled}
+              onChange={(e) => setDraft({ ...d, enabled: e.target.checked })}
+            />
+          </div>
+        </details>
+
+        {/* Earlier versions of the route, newest first, with "Go back". */}
+        <details data-ai-revisions className="rounded-lg border border-slate/10">
+          <summary className="flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-semibold">
+            {t("control.ai.revision.title", { count: revisions.length })}
+          </summary>
+          <div className="flex flex-col gap-2 p-3 pt-1">
+            {revisions.length === 0 ? (
+              <p data-ai-revisions-empty>{t("control.ai.revision.none")}</p>
+            ) : (
+              <>
+                {!previous && (
+                  <p data-ai-revisions-no-earlier>
+                    {t("control.ai.revision.noEarlier")}
                   </p>
                 )}
-              </div>
-              <span className="flex min-h-[48px] items-center gap-2">
-                {st && (
-                  <StatusPill tone={STATE_TONE[st.state]}>
-                    {t(stateWords(st.state))}
-                  </StatusPill>
-                )}
-                {i > 0 && saved && (
-                  <button
-                    type="button"
-                    data-ai-promote={i}
-                    disabled={busy || dirty}
-                    className={TAP}
-                    onClick={() =>
-                      save(promote(route, i), "control.ai.promoted", p)
-                    }
-                  >
-                    {t("control.ai.route.promote")}
-                  </button>
-                )}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      {duplicate && (
-        <p data-ai-duplicate role="alert" className="text-xs font-semibold text-red-800">
-          {t("control.ai.slot.duplicate")}
-        </p>
-      )}
-      {noModel && dirty && (
-        <p data-ai-slot-no-model role="alert" className="text-xs font-semibold text-red-800">
-          {t("control.ai.slot.needsModel")}
-        </p>
-      )}
-
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          data-ai-profile-save
-          disabled={busy || !dirty || !valid}
-          className={PRIMARY}
-          onClick={() => save(d.slots, "control.ai.saved")}
-        >
-          {t("control.ai.profile.save")}
-        </button>
-        <button
-          type="button"
-          data-ai-rollback-previous
-          disabled={busy || !previous}
-          className={TAP}
-          onClick={(e) => ask(null, e.currentTarget)}
-        >
-          {t("control.ai.route.rollback")}
-        </button>
-      </div>
-
-      {/* C504: the paid route, for paying customers only (a text feature). Remounted when the saved route changes. */}
-      {p.usesPrompt && (
-        <PaidRoute
-          key={JSON.stringify(paidRoute)}
-          profileId={p.profileId}
-          route={paidRoute}
-          providerChoices={providerChoices}
-          modelLists={modelLists}
-          priced={priced}
-          busy={busy}
-          send={send}
-          t={t}
-        />
-      )}
-
-      {/* W17-B1: one live call of the route as saved, on made-up inputs; the answer shows here. */}
-      <TryIt profileId={p.profileId} t={t} />
-
-      {/* The switch and the prompt version, saved with the route. */}
-      <details data-ai-settings className="rounded-lg border border-slate/10">
-        <summary className="flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-semibold">
-          {t("control.ai.card.settings")}
-        </summary>
-        <div className="flex flex-col gap-3 p-3 pt-2">
-          {p.usesPrompt && (
-            <Input
-              id={`prompt-${p.profileId}`}
-              maxLength={32}
-              spellCheck={false}
-              label={t("control.ai.profile.promptVersion")}
-              value={d.promptVersion}
-              onChange={(e) =>
-                setDraft({ ...d, promptVersion: e.target.value })
-              }
-            />
-          )}
-          <Switch
-            id={`enabled-${p.profileId}`}
-            label={t("control.ai.profile.enabled")}
-            stateText={
-              d.enabled
-                ? t("control.ai.profile.on")
-                : t("control.ai.profile.off")
-            }
-            checked={d.enabled}
-            onChange={(e) => setDraft({ ...d, enabled: e.target.checked })}
-          />
-        </div>
-      </details>
-
-      {/* Earlier versions of the route, newest first, with "Go back". */}
-      <details data-ai-revisions className="rounded-lg border border-slate/10">
-        <summary className="flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-semibold">
-          {t("control.ai.revision.title", { count: revisions.length })}
-        </summary>
-        <div className="flex flex-col gap-2 p-3 pt-1">
-          {revisions.length === 0 ? (
-            <p data-ai-revisions-empty>{t("control.ai.revision.none")}</p>
-          ) : (
-            <>
-              {!previous && (
-                <p data-ai-revisions-no-earlier>
-                  {t("control.ai.revision.noEarlier")}
-                </p>
-              )}
-              <ul className="flex flex-col gap-2">
-                {revisions.map((r) => (
-                  <li
-                    key={r.revisionId}
-                    data-ai-revision={r.revisionId}
-                    className="flex flex-col gap-1 rounded-lg bg-slate/5 p-2"
-                  >
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold">
-                        {t("control.ai.revision.line", {
-                          id: r.revisionId,
-                          how: t(ACTIVATION[r.activation]),
-                          date: when(r.activatedAt),
-                          name: r.activatedByName ?? t("control.ai.someone"),
-                        })}
+                <ul className="flex flex-col gap-2">
+                  {revisions.map((r) => (
+                    <li
+                      key={r.revisionId}
+                      data-ai-revision={r.revisionId}
+                      className="flex flex-col gap-1 rounded-lg bg-slate/5 p-2"
+                    >
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold">
+                          {t("control.ai.revision.line", {
+                            id: r.revisionId,
+                            how: t(ACTIVATION[r.activation]),
+                            date: when(r.activatedAt),
+                            name: r.activatedByName ?? t("control.ai.someone"),
+                          })}
+                        </span>
+                        {r.active && (
+                          <StatusPill tone="success">
+                            {t("control.ai.revision.active")}
+                          </StatusPill>
+                        )}
                       </span>
-                      {r.active && (
-                        <StatusPill tone="success">
-                          {t("control.ai.revision.active")}
-                        </StatusPill>
+                      <span className="break-all">{chain(r)}</span>
+                      <span className="text-slate/80">
+                        {t(
+                          r.enabled
+                            ? "control.ai.revision.wasOn"
+                            : "control.ai.revision.wasOff",
+                          { prompt: r.promptVersion },
+                        )}
+                      </span>
+                      {!r.active && (
+                        <button
+                          type="button"
+                          data-ai-rollback={r.revisionId}
+                          disabled={busy}
+                          className={`${TAP} self-start`}
+                          onClick={(e) => ask(r.revisionId, e.currentTarget)}
+                        >
+                          {t("control.ai.revision.backTo", { id: r.revisionId })}
+                        </button>
                       )}
-                    </span>
-                    <span className="break-all">{chain(r)}</span>
-                    <span className="text-slate/80">
-                      {t(
-                        r.enabled
-                          ? "control.ai.revision.wasOn"
-                          : "control.ai.revision.wasOff",
-                        { prompt: r.promptVersion },
-                      )}
-                    </span>
-                    {!r.active && (
-                      <button
-                        type="button"
-                        data-ai-rollback={r.revisionId}
-                        disabled={busy}
-                        className={`${TAP} self-start`}
-                        onClick={(e) => ask(r.revisionId, e.currentTarget)}
-                      >
-                        {t("control.ai.revision.backTo", { id: r.revisionId })}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </details>
         </div>
       </details>
 

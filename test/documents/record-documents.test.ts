@@ -498,11 +498,13 @@ describe('the staff profile page', () => {
     expect(html).toContain('Tara Teacher');
     expect(html).toContain('data-staff-header');
     expect(html).toContain('+91 90000 00013');
-    expect(html).toContain('5-A'); // class teacher of, and teaches
-    expect(html).toContain('Maths, class 5-A');
-    expect(html).toMatch(/aria-selected="true"[^>]*>Overview/);
+    expect(html).toMatch(/aria-current="page"[^>]*>(?:<[^>]+>)*Profile/);
+    // C578: what a person teaches is on its own tab (the old ?tab=teaching opens it too).
+    const classes = await render(principal, TEACHER, 'teaching');
+    expect(classes).toMatch(/aria-current="page"[^>]*>(?:<[^>]+>)*Classes and subjects/);
+    expect(classes).toContain('5-A'); // class teacher of, and teaches
+    expect(classes).toContain('Maths, class 5-A');
     const docs = await render(admin, TEACHER, 'documents');
-    expect(docs).toMatch(/aria-selected="true"[^>]*>Documents/);
     expect(docs).toContain('data-record-documents="staff"');
   });
 

@@ -57,7 +57,7 @@ export function ErrorState({ message = 'Something went wrong while loading this.
 
 const NO_ACCESS: Record<'role' | 'module' | 'read_only', { title: string; text: string }> = {
   role: { title: 'Not available for your role', text: 'Ask your principal or school admin if you need this.' },
-  module: { title: 'Not switched on for your school', text: 'Your school’s plan does not include this module yet. Your principal can ask NetCyberAI to switch it on.' },
+  module: { title: 'Not switched on for your school', text: 'Your school’s plan does not include this module yet. Your principal can ask SchoolingRoot to switch it on.' },
   read_only: { title: 'Read only for now', text: 'Your school can view and export, but not change anything, until the account is settled.' },
 };
 

@@ -115,12 +115,15 @@ describe('family rows: own account only', () => {
     expect(await refused(() => asFamily(A, (tx) => tx.query(`insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values ($1, 'study_core', true, 'server', 'v1')`, [A])))).toMatch(/check constraint/);
   });
 
-  it('a child is a first name only, a class from Nursery to 12, a known board, and a state chosen by the parent (C263)', async () => {
+  it('a child is a first name only, a class from Nursery to 12, a known board, and a state the state board must have (C263, C650)', async () => {
     const add = (name: string, cls: number, state: string | null, board = 'CBSE') =>
       asFamily(A, (tx) => tx.query(`insert into family.children (account_id, first_name, class_level, board_id, language, style, state_code) values ($1, $2, $3, $4, 'en', 'en', $5)`, [A, name, cls, board, state]));
     expect(await refused(() => add('Asha Verma', 7, 'IN-UP'))).toMatch(/check constraint/);
     for (const cls of [-3, 13]) expect(await refused(() => add('Asha', cls, 'IN-UP')), String(cls)).toMatch(/check constraint/);
-    expect(await refused(() => add('Asha', 7, null))).toMatch(/null value/);
+    // C650: a state is optional, except on the state board, whose syllabus is the state's own; one that is given is IN-XX.
+    expect(await refused(() => add('Asha', 7, null, 'STATE'))).toMatch(/children_state_board_needs_state/);
+    expect(await refused(() => add('Asha', 7, 'Goa'))).toMatch(/check constraint/);
+    for (const board of ['CBSE', 'CISCE']) await add('Asha', 7, null, board);
     expect(await refused(() => add('Asha', 7, 'IN-UP', 'NOPE'))).toMatch(/foreign key/);
     for (const bad of ['A1', '<b>', 'a@b', 'राम१']) expect(await refused(() => add(bad, 7, 'IN-UP')), bad).toMatch(/check constraint/);
     await add('राधा', 7, 'IN-UP');

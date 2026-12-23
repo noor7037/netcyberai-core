@@ -70,6 +70,11 @@ Finance = tangerine/amber · Records & Compliance = emerald · AI Intelligence =
 grape/violet · Help = gold. Tile = `TOKEN_TONES[tone].soft` background with
 the icon in the tone's text-safe colour; active/selected = `solid`.
 
+**Control (C575, docs/43).** The founder's menu follows the same rule with its own five groups: Overview =
+royal · Schools and people = azure · Learning and AI = grape · Messages = cyan · Platform = emerald. The table is
+`src/lib/nav/control-sections.ts`; a Control page takes its banner tone, icon and eyebrow (the group's name) from it
+with `controlHeader(href, lang)`, never by hand.
+
 The icon set today has 40 icons and several modules share one; this standard
 requires **one distinct icon per module (33) plus per KPI type**, drawn in the
 existing style (stroke, rounded joins, 24 px grid).

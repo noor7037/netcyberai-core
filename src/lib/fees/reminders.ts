@@ -3,7 +3,7 @@ import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 import type { JobQueue, Sql } from '@/lib/jobs/types';
 import { newReferenceCode } from '@/lib/payments/upi';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { whatsappIsLive } from '@/lib/whatsapp/gate';
 import { allocateOldestFirst } from './payments';
 import { tellFeeReminder } from './whatsapp';
@@ -131,7 +131,7 @@ export async function runFeeReminders(db: Sql, queue: JobQueue, schoolId: string
     const kind = (['after_7', 'due_day', 'before_3'] as const).find((k) => lines.some((l) => l.which === k)) as string;
     const head = lines.filter((l) => l.which === kind);
     const headMinor = head.reduce((t, l) => t + l.balance, 0);
-    const payUrl = link ? `${siteUrl}/pay/${link.token}` : '';
+    const payUrl = link ? `${appUrl}/pay/${link.token}` : '';
     // ONE channel a day (C188). WhatsApp first, where it is live and the gate lets a message to this family
     // through (consent, STOP, approved words, a link to give); if none is queued, email, as before.
     if (whatsapp) {

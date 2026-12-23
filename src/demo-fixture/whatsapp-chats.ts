@@ -57,7 +57,7 @@ export const PARENT_CHAT: ChatMsg[] = [
   { k: 'sep', text: 'TODAY · DAILY LEARNING PULSE' },
   {
     k: 'school',
-    label: '☀️ NETCYBERAI · DAILY LEARNING PULSE',
+    label: '☀️ SCHOOLINGROOT · DAILY LEARNING PULSE',
     title: { en: 'Today’s learning at school / आज स्कूल में राहुल ने क्या सीखा? 👋' },
     paras: [
       {
@@ -264,8 +264,8 @@ export const PARENT_CHAT: ChatMsg[] = [
     label: '📲 PARENT APP',
     paras: [
       {
-        en: 'For the full picture — attendance, homework, marks, teacher notes, fees, documents and Rahul’s learning journey — open the NetCyberAI Parent App.',
-        hi: 'पूरी जानकारी के लिए—उपस्थिति, होमवर्क, अंक, शिक्षक नोट्स, शुल्क, दस्तावेज़ और राहुल की सीखने की यात्रा—NetCyberAI Parent App खोलें।',
+        en: 'For the full picture — attendance, homework, marks, teacher notes, fees, documents and Rahul’s learning journey — open the SchoolingRoot Parent App.',
+        hi: 'पूरी जानकारी के लिए—उपस्थिति, होमवर्क, अंक, शिक्षक नोट्स, शुल्क, दस्तावेज़ और राहुल की सीखने की यात्रा—SchoolingRoot Parent App खोलें।',
       },
     ],
     blocks: [{ t: 'actions', items: [{ id: 'open-app', label: 'Open Parent App / Parent App खोलें', kind: 'open' }] }],

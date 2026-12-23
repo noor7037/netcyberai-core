@@ -1,4 +1,4 @@
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 
 // The family's link to a certificate's PDF (C228): the copy route and a 32-character random key, which opens the PDF
 // for 30 days. Whoever holds the key holds the certificate, so it is written only into the family's own message.
@@ -8,7 +8,7 @@ import { siteUrl } from '@/lib/site-config';
 // domain and "…": "netcyberai.com/…". Pure, so the monitoring screen and the tests share it.
 
 export const COPY_PATH = '/api/public/certificates/copy/';
-export const copyLinkUrl = (key: string): string => `${siteUrl}${COPY_PATH}${key}`;
+export const copyLinkUrl = (key: string): string => `${appUrl}${COPY_PATH}${key}`;
 
 // Any web address (with its scheme, or a bare domain followed by a path), up to the next space or quotation mark.
 const WEB_ADDRESS = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?::\d+)?\/[^\s"'“”‘’`<>)\]]*/gi;

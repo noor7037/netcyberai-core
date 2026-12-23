@@ -12,7 +12,7 @@ import type { MessageKey } from '@/lib/i18n';
 // page by page, and only lines whose titles are printed on the page named become a draft version in review; the lines
 // left out are listed with why. Another person approves the draft in the list below. The PDF is not kept.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const MAX_BYTES = 3 * 1024 * 1024;
 
 type Done = { version: ImportedVersion; dropped: DroppedLine[]; pages: number };

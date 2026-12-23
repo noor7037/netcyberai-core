@@ -198,13 +198,23 @@
      "options": [
       {
        "id": "want",
-       "en": "A want",
-       "hi": "इच्छा"
+       "en": "A costly branded watch is a want and not a need",
+       "hi": "महँगी ब्रांडेड घड़ी है एक इच्छा, ज़रूरत नहीं"
       },
       {
        "id": "need",
-       "en": "A need",
-       "hi": "आवश्यकता"
+       "en": "A costly branded watch is a need for the school",
+       "hi": "महँगी ब्रांडेड घड़ी है स्कूल के लिए ज़रूरत है"
+      },
+      {
+       "id": "need2",
+       "en": "A costly branded watch is a need and not a want",
+       "hi": "महँगी ब्रांडेड घड़ी है एक ज़रूरत, इच्छा नहीं"
+      },
+      {
+       "id": "neither",
+       "en": "A costly branded watch is a want for the family",
+       "hi": "महँगी ब्रांडेड घड़ी है परिवार की एक इच्छा"
       }
      ],
      "answer": "want"
@@ -244,32 +254,40 @@
        },
        "options": [
         {
-         "en": "Wants are unlimited but resources are limited",
-         "hi": "इच्छाएँ असीमित हैं पर साधन सीमित हैं"
+         "en": "We cannot satisfy them because our wants are very few in number",
+         "hi": "हम उन्हें पूरी नहीं कर सकते क्योंकि इच्छाएँ बहुत ही कम होती हैं"
         },
         {
-         "en": "Wants are very few",
-         "hi": "इच्छाएँ बहुत कम हैं"
+         "en": "We cannot satisfy them because our wants outrun our resources",
+         "hi": "हम उन्हें पूरी नहीं कर सकते क्योंकि इच्छाएँ असीमित, साधन सीमित"
         },
         {
-         "en": "Resources never end",
-         "hi": "साधन कभी ख़त्म नहीं होते"
+         "en": "We cannot satisfy them because our resources never run out",
+         "hi": "हम उन्हें पूरी नहीं कर सकते क्योंकि साधन कभी ख़त्म नहीं होते"
+        },
+        {
+         "en": "We cannot satisfy them because the shops are very far away",
+         "hi": "हम उन्हें पूरी नहीं कर सकते क्योंकि दुकानें बहुत दूर की हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "This gap between unlimited wants and limited resources is called scarcity.",
         "hi": "असीमित इच्छाओं और सीमित साधनों के बीच के इस अंतर को दुर्लभता कहते हैं।"
        },
        "wrong": [
+        {
+         "en": "our wants are very few in number",
+         "hi": "इच्छाएँ बहुत ही कम होती हैं"
+        },
         "",
         {
-         "en": "Wants keep growing: a bicycle, then a motorbike, then a car.",
-         "hi": "इच्छाएँ बढ़ती रहती हैं: साइकिल, फिर मोटरसाइकिल, फिर कार।"
+         "en": "our resources never run out",
+         "hi": "साधन कभी ख़त्म नहीं होते"
         },
         {
-         "en": "Both natural and human-made resources are limited in quantity.",
-         "hi": "प्राकृतिक और मानव-निर्मित, दोनों साधनों की मात्रा सीमित है।"
+         "en": "the shops are very far away",
+         "hi": "दुकानें बहुत दूर की हैं"
         }
        ]
       }
@@ -337,19 +355,24 @@
      },
      "options": [
       {
-       "id": "cant",
-       "en": "It cannot buy everything and must choose",
-       "hi": "सब कुछ नहीं ख़रीद सकता, चुनना पड़ेगा"
-      },
-      {
        "id": "all",
-       "en": "It can buy all four",
-       "hi": "चारों ख़रीद सकता है"
+       "en": "With ₹500 for a ₹630 list, the club can buy all four things",
+       "hi": "₹630 की सूची और ₹500 होने पर क्लब चारों चीज़ें ख़रीद सकता है"
       },
       {
        "id": "none",
-       "en": "It must buy nothing",
-       "hi": "कुछ नहीं ख़रीदना होगा"
+       "en": "With ₹500 for a ₹630 list, the club must buy nothing at all",
+       "hi": "₹630 की सूची और ₹500 होने पर क्लब कुछ नहीं ख़रीदना होगा"
+      },
+      {
+       "id": "cant",
+       "en": "With ₹500 for a ₹630 list, the club cannot buy everything here",
+       "hi": "₹630 की सूची और ₹500 होने पर क्लब सब कुछ नहीं ख़रीद सकता"
+      },
+      {
+       "id": "easy",
+       "en": "With ₹500 for a ₹630 list, the club can buy them all quite easily",
+       "hi": "₹630 की सूची और ₹500 होने पर क्लब चुनना ही पड़ेगा उसे"
       }
      ],
      "answer": "cant"
@@ -389,33 +412,41 @@
        },
        "options": [
         {
-         "en": "The next best thing given up with that ₹100",
-         "hi": "उन ₹100 से छूटी अगली सबसे अच्छी चीज़"
+         "en": "The opportunity cost is nothing, since they were bought",
+         "hi": "अवसर लागत है कुछ नहीं, क्योंकि वे ख़रीदे गए"
         },
         {
-         "en": "Nothing, since they were bought",
-         "hi": "कुछ नहीं, क्योंकि वे ख़रीद लिए गए"
+         "en": "The opportunity cost is the price of the bat alone",
+         "hi": "अवसर लागत है अकेले बैट की क़ीमत ही"
         },
         {
-         "en": "The price of the bat",
-         "hi": "बैट की क़ीमत"
+         "en": "The opportunity cost is the total money the club spent",
+         "hi": "अवसर लागत है क्लब का पूरा ख़र्च ही"
+        },
+        {
+         "en": "The opportunity cost is the next best thing given up",
+         "hi": "अवसर लागत है उन ₹100 से छूटी अगली चीज़"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Every choice gives up the next best alternative. That is the opportunity cost.",
         "hi": "हर चुनाव में अगला सबसे अच्छा विकल्प छूटता है। वही अवसर लागत है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Buying something always means other uses of the money are lost.",
-         "hi": "कुछ ख़रीदने का मतलब है कि पैसे के दूसरे उपयोग छूट गए।"
+         "en": "nothing, since they were bought",
+         "hi": "कुछ नहीं, क्योंकि वे ख़रीदे गए"
         },
         {
-         "en": "The bat's price is part of the spending, not the cost of choosing ropes.",
-         "hi": "बैट की क़ीमत ख़र्च का हिस्सा है, रस्सी कूद चुनने की लागत नहीं।"
-        }
+         "en": "the price of the bat alone",
+         "hi": "अकेले बैट की क़ीमत ही"
+        },
+        {
+         "en": "the total money the club spent",
+         "hi": "क्लब का पूरा ख़र्च ही"
+        },
+        ""
        ]
       }
      ]
@@ -557,18 +588,23 @@
      "options": [
       {
        "id": "how",
-       "en": "How to produce",
-       "hi": "कैसे उत्पादन करें"
+       "en": "The factory is answering how to make it at all",
+       "hi": "फ़ैक्टरी जवाब दे रही है कैसे उत्पादन करें"
       },
       {
        "id": "what",
-       "en": "What to produce",
-       "hi": "क्या उत्पादन करें"
+       "en": "The factory is answering what to make in the shed",
+       "hi": "फ़ैक्टरी जवाब दे रही है क्या उत्पादन करें"
       },
       {
        "id": "whom",
-       "en": "For whom to produce",
-       "hi": "किसके लिए उत्पादन करें"
+       "en": "The factory is answering for whom to make it",
+       "hi": "फ़ैक्टरी जवाब दे रही है किसके लिए उत्पादन"
+      },
+      {
+       "id": "when",
+       "en": "The factory is answering when to make it all",
+       "hi": "फ़ैक्टरी जवाब दे रही है कब उत्पादन करें"
       }
      ],
      "answer": "how"
@@ -608,32 +644,40 @@
        },
        "options": [
         {
-         "en": "When machines are affordable and labour is costly or scarce",
-         "hi": "जब मशीनें सस्ती हों और श्रम महँगा या कम हो"
+         "en": "A firm uses more machines when machines are dear and labour is cheap",
+         "hi": "फ़र्म ज़्यादा मशीनें तब लेती है जब मशीनें महँगी और श्रम सस्ता"
         },
         {
-         "en": "When machines cost a lot and workers are plentiful and cheap",
-         "hi": "जब मशीनें महँगी हों और मज़दूर अधिक व सस्ते हों"
+         "en": "A firm uses more machines when machines are cheap and labour dear",
+         "hi": "फ़र्म ज़्यादा मशीनें तब लेती है जब मशीनें सस्ती और श्रम महँगा"
         },
         {
-         "en": "Never",
-         "hi": "कभी नहीं"
+         "en": "A firm uses more machines when it has no work at all to finish",
+         "hi": "फ़र्म ज़्यादा मशीनें तब लेती है जब उसके पास कोई काम न हो"
+        },
+        {
+         "en": "A firm uses more machines when the state orders it to do just so",
+         "hi": "फ़र्म ज़्यादा मशीनें तब लेती है जब राज्य ऐसा आदेश दे दे"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Firms pick the method that is cheaper for them. Affordable machines and costly labour favour automation.",
         "hi": "फर्में वह तरीका चुनती हैं जो उनके लिए सस्ता हो। सस्ती मशीनें और महँगा श्रम स्वचालन के पक्ष में हैं।"
        },
        "wrong": [
+        {
+         "en": "machines are dear and labour is cheap",
+         "hi": "मशीनें महँगी और श्रम सस्ता"
+        },
         "",
         {
-         "en": "This is the opposite case: then a firm would rely more on labour.",
-         "hi": "यह उलटी स्थिति है: तब फर्म श्रम पर अधिक निर्भर रहेगी।"
+         "en": "it has no work at all to finish",
+         "hi": "उसके पास कोई काम न हो"
         },
         {
-         "en": "Many industries do use machines when it makes sense.",
-         "hi": "जहाँ उचित हो, कई उद्योग मशीनों का उपयोग करते हैं।"
+         "en": "the state orders it to do just so",
+         "hi": "राज्य ऐसा आदेश दे दे"
         }
        ]
       }
@@ -775,19 +819,24 @@
      },
      "options": [
       {
-       "id": "mixed",
-       "en": "Mixed",
-       "hi": "मिश्रित"
-      },
-      {
        "id": "plan",
-       "en": "Fully planned",
-       "hi": "पूर्णतः योजनाबद्ध"
+       "en": "Almost all economies today are fully planned by one office",
+       "hi": "आज लगभग सारी अर्थव्यवस्थाएँ हैं पूरी तरह योजनाबद्ध है"
       },
       {
        "id": "market",
-       "en": "Fully market with no government",
-       "hi": "पूर्णतः बाज़ार, बिना सरकार के"
+       "en": "Almost all economies today are fully market, with no state",
+       "hi": "आज लगभग सारी अर्थव्यवस्थाएँ हैं पूरी तरह बाज़ार वाली है"
+      },
+      {
+       "id": "mixed",
+       "en": "Almost all economies today are mixed, with both sectors",
+       "hi": "आज लगभग सारी अर्थव्यवस्थाएँ हैं मिश्रित, दोनों मिलाकर"
+      },
+      {
+       "id": "village",
+       "en": "Almost all economies today are planned in every village",
+       "hi": "आज लगभग सारी अर्थव्यवस्थाएँ हैं सिर्फ़ नाम में मिश्रित"
       }
      ],
      "answer": "mixed"
@@ -827,33 +876,41 @@
        },
        "options": [
         {
-         "en": "Demand and supply, with prices as signals",
-         "hi": "माँग और आपूर्ति, दाम संकेत के रूप में"
+         "en": "What is produced is decided mainly by a single central planner office",
+         "hi": "क्या बनेगा, यह मुख्यतः तय करते हैं एक अकेला केंद्रीय योजनाकार"
         },
         {
-         "en": "A single central planner",
-         "hi": "एक अकेला केंद्रीय योजनाकार"
+         "en": "What is produced is decided mainly by the weather and the season",
+         "hi": "क्या बनेगा, यह मुख्यतः तय करते हैं मौसम और मौसम की मार"
         },
         {
-         "en": "The weather",
-         "hi": "मौसम"
+         "en": "What is produced is decided mainly by the shops, with no signals",
+         "hi": "क्या बनेगा, यह मुख्यतः तय करते हैं दुकानें, बिना किसी संकेत"
+        },
+        {
+         "en": "What is produced is decided mainly by demand and supply, via prices",
+         "hi": "क्या बनेगा, यह मुख्यतः तय करते हैं माँग और आपूर्ति, दाम से"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Buyers' demand and sellers' supply, through prices, guide production in a market economy.",
         "hi": "बाज़ार अर्थव्यवस्था में ख़रीदारों की माँग और विक्रेताओं की आपूर्ति दामों के ज़रिए उत्पादन तय करते हैं।"
        },
        "wrong": [
-        "",
         {
-         "en": "A central planner belongs to a planned economy.",
-         "hi": "केंद्रीय योजनाकार योजनाबद्ध अर्थव्यवस्था की बात है।"
+         "en": "a single central planner office",
+         "hi": "एक अकेला केंद्रीय योजनाकार"
         },
         {
-         "en": "Weather affects crops but is not the system that decides production.",
-         "hi": "मौसम फ़सलों को प्रभावित करता है पर उत्पादन तय करने वाली प्रणाली नहीं है।"
-        }
+         "en": "the weather and the season",
+         "hi": "मौसम और मौसम की मार"
+        },
+        {
+         "en": "the shops, with no signals",
+         "hi": "दुकानें, बिना किसी संकेत"
+        },
+        ""
        ]
       }
      ]
@@ -1000,13 +1057,23 @@
      "options": [
       {
        "id": "public",
-       "en": "Public good",
-       "hi": "सार्वजनिक वस्तु"
+       "en": "A village road is a public good for all",
+       "hi": "गाँव की सड़क है सबके लिए यह जनवस्तु"
       },
       {
        "id": "private",
-       "en": "Private good",
-       "hi": "निजी वस्तु"
+       "en": "A village road is a private good for one",
+       "hi": "गाँव की सड़क है एक के लिए निजी"
+      },
+      {
+       "id": "unused",
+       "en": "A village road is a good no one can use",
+       "hi": "गाँव की सड़क है ऐसी वस्तु जो काम न आए"
+      },
+      {
+       "id": "service",
+       "en": "A village road is a service sold by shops",
+       "hi": "गाँव की सड़क है दुकानों की बेची सेवा"
       }
      ],
      "answer": "public"
@@ -1046,32 +1113,40 @@
        },
        "options": [
         {
-         "en": "Everyone benefits and nobody can easily be excluded",
-         "hi": "सबको लाभ होता है और किसी को आसानी से बाहर नहीं रखा जा सकता"
+         "en": "The government provides them because they are really private goods after all",
+         "hi": "सरकार उन्हें इसलिए देती है क्योंकि वे सचमुच निजी वस्तुएँ"
         },
         {
-         "en": "Because they are private goods",
-         "hi": "क्योंकि वे निजी वस्तुएँ हैं"
+         "en": "The government provides them because everyone gains and none can be kept out",
+         "hi": "सरकार उन्हें इसलिए देती है क्योंकि सबको लाभ, कोई बाहर नहीं"
         },
         {
-         "en": "Because only rich people use them",
-         "hi": "क्योंकि केवल अमीर उपयोग करते हैं"
+         "en": "The government provides them because only rich people use them at all",
+         "hi": "सरकार उन्हें इसलिए देती है क्योंकि सिर्फ़ अमीर उन्हें लेते हैं"
+        },
+        {
+         "en": "The government provides them because they cost the state nothing at all",
+         "hi": "सरकार उन्हें इसलिए देती है क्योंकि राज्य पर ख़र्च ही नहीं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "A public good serves all, so it is best paid for from public money and run by public bodies like the panchayat or municipal corporation.",
         "hi": "सार्वजनिक वस्तु सबके काम आती है, इसलिए उसका ख़र्च सार्वजनिक धन से और पंचायत या नगर निगम जैसे निकाय उठाते हैं।"
        },
        "wrong": [
+        {
+         "en": "they are really private goods after all",
+         "hi": "वे सचमुच निजी वस्तुएँ"
+        },
         "",
         {
-         "en": "Street lights are not private goods; one person cannot keep the light for himself.",
-         "hi": "स्ट्रीट लाइटें निजी वस्तु नहीं हैं; कोई अकेला रोशनी अपने लिए नहीं रख सकता।"
+         "en": "only rich people use them at all",
+         "hi": "सिर्फ़ अमीर उन्हें लेते हैं"
         },
         {
-         "en": "Everyone on the street uses the light, not only rich people.",
-         "hi": "गली में हर कोई रोशनी का उपयोग करता है, केवल अमीर नहीं।"
+         "en": "they cost the state nothing at all",
+         "hi": "राज्य पर ख़र्च ही नहीं"
         }
        ]
       }

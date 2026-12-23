@@ -2,12 +2,18 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch09",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Coconut Farm",
+ "title": {
+  "en": "Coconut Farm",
+  "hi": "नारियल का बाग़"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/eemm109.pdf",
  "topics": [
   {
    "n": "9.1",
-   "title": "Arrays of coconuts: multiplication and division facts",
+   "title": {
+    "en": "Arrays of coconuts: multiplication and division facts",
+    "hi": "नारियल की कतारें: गुणा और भाग के तथ्य"
+   },
    "labs": [
     "c05-mathematics-eemm1-ch09-fact-families",
     "c05-mathematics-eemm1-ch09-which-family"
@@ -16,17 +22,24 @@
   },
   {
    "n": "9.2",
-   "title": "Division with tens and hundreds, and place value patterns",
+   "title": {
+    "en": "Division with tens and hundreds, and place value patterns",
+    "hi": "दहाई और सैकड़े से भाग, और स्थानीय मान के पैटर्न"
+   },
    "labs": [
-    "c05-mathematics-eemm1-ch09-tens-division"
+    "c05-mathematics-eemm1-ch09-quotient-sort"
    ],
    "why_no_lab": null
   },
   {
    "n": "9.3",
-   "title": "Word problems on sharing and grouping",
+   "title": {
+    "en": "Word problems on sharing and grouping",
+    "hi": "बाँटने और समूह बनाने के सवाल"
+   },
    "labs": [
-    "c05-mathematics-eemm1-ch09-share-gift"
+    "c05-mathematics-eemm1-ch09-share-gift",
+    "c05-mathematics-eemm1-ch09-tens-division"
    ],
    "why_no_lab": null
   }
@@ -35,7 +48,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-fact-families",
    "topic": "9.1",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "From multiplying to dividing",
     "hi": "गुणा से भाग तक"
@@ -43,7 +56,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -168,11 +180,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -451,7 +463,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-tens-division",
    "topic": "9.3",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Dividing tens and hundreds",
     "hi": "दहाई और सैकड़े को भाग देना"
@@ -459,7 +471,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -584,11 +595,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -642,7 +653,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-share-gift",
    "topic": "9.3",
-   "template": "scenario",
+   "template": "fork",
    "title": {
     "en": "Sharing money equally",
     "hi": "बराबर बाँटना"
@@ -842,6 +853,324 @@
      "say": {
       "en": "Share ₹2,400 equally among 6, 8 and 12 people. What do you notice about the shares as the number of people grows?",
       "hi": "₹2,400 को 6, 8 और 12 लोगों में बराबर बाँटो। लोग बढ़ने पर हिस्सों के बारे में क्या दिखता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-mathematics-eemm1-ch09-quotient-sort",
+   "topic": "9.2",
+   "template": "sort",
+   "title": {
+    "en": "Same digits, bigger places",
+    "hi": "वही अंक, बड़ी जगह"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "q40",
+      "label": {
+       "en": "Answer 40",
+       "hi": "जवाब 40"
+      }
+     },
+     {
+      "id": "q400",
+      "label": {
+       "en": "Answer 400",
+       "hi": "जवाब 400"
+      }
+     },
+     {
+      "id": "q4000",
+      "label": {
+       "en": "Answer 4,000",
+       "hi": "जवाब 4,000"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "80 ÷ 2",
+       "hi": "80 ÷ 2"
+      },
+      "bin": "q40",
+      "why": {
+       "en": "8 tens ÷ 2 = 4 tens, which is 40.",
+       "hi": "8 दहाई ÷ 2 = 4 दहाई, यानी 40।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "800 ÷ 2",
+       "hi": "800 ÷ 2"
+      },
+      "bin": "q400",
+      "why": {
+       "en": "8 hundreds ÷ 2 = 4 hundreds, which is 400.",
+       "hi": "8 सैकड़े ÷ 2 = 4 सैकड़े, यानी 400।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "8,000 ÷ 2",
+       "hi": "8,000 ÷ 2"
+      },
+      "bin": "q4000",
+      "why": {
+       "en": "8 thousands ÷ 2 = 4 thousands, which is 4,000.",
+       "hi": "8 हज़ार ÷ 2 = 4 हज़ार, यानी 4,000।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "120 ÷ 3",
+       "hi": "120 ÷ 3"
+      },
+      "bin": "q40",
+      "why": {
+       "en": "12 tens ÷ 3 = 4 tens, which is 40.",
+       "hi": "12 दहाई ÷ 3 = 4 दहाई, यानी 40।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "1,200 ÷ 3",
+       "hi": "1,200 ÷ 3"
+      },
+      "bin": "q400",
+      "why": {
+       "en": "12 hundreds ÷ 3 = 4 hundreds, which is 400.",
+       "hi": "12 सैकड़े ÷ 3 = 4 सैकड़े, यानी 400।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "12,000 ÷ 3",
+       "hi": "12,000 ÷ 3"
+      },
+      "bin": "q4000",
+      "why": {
+       "en": "12 thousands ÷ 3 = 4 thousands, which is 4,000.",
+       "hi": "12 हज़ार ÷ 3 = 4 हज़ार, यानी 4,000।"
+      }
+     },
+     {
+      "id": "c7",
+      "text": {
+       "en": "400 ÷ 10",
+       "hi": "400 ÷ 10"
+      },
+      "bin": "q40",
+      "why": {
+       "en": "Dividing by 10 moves each digit one place to the right: 400 becomes 40.",
+       "hi": "10 से भाग देने पर हर अंक एक जगह दाईं ओर खिसकता है: 400 से 40 बनता है।"
+      }
+     },
+     {
+      "id": "c8",
+      "text": {
+       "en": "4,000 ÷ 10",
+       "hi": "4,000 ÷ 10"
+      },
+      "bin": "q400",
+      "why": {
+       "en": "Dividing by 10 moves each digit one place to the right: 4,000 becomes 400.",
+       "hi": "10 से भाग देने पर हर अंक एक जगह दाईं ओर खिसकता है: 4,000 से 400 बनता है।"
+      }
+     },
+     {
+      "id": "c9",
+      "text": {
+       "en": "40,000 ÷ 10",
+       "hi": "40,000 ÷ 10"
+      },
+      "bin": "q4000",
+      "why": {
+       "en": "Dividing by 10 moves each digit one place to the right: 40,000 becomes 4,000.",
+       "hi": "10 से भाग देने पर हर अंक एक जगह दाईं ओर खिसकता है: 40,000 से 4,000 बनता है।"
+      }
+     },
+     {
+      "id": "c10",
+      "text": {
+       "en": "200 ÷ 5",
+       "hi": "200 ÷ 5"
+      },
+      "bin": "q40",
+      "why": {
+       "en": "20 tens ÷ 5 = 4 tens, which is 40.",
+       "hi": "20 दहाई ÷ 5 = 4 दहाई, यानी 40।"
+      }
+     },
+     {
+      "id": "c11",
+      "text": {
+       "en": "2,800 ÷ 7",
+       "hi": "2,800 ÷ 7"
+      },
+      "bin": "q400",
+      "why": {
+       "en": "28 hundreds ÷ 7 = 4 hundreds, which is 400.",
+       "hi": "28 सैकड़े ÷ 7 = 4 सैकड़े, यानी 400।"
+      }
+     },
+     {
+      "id": "c12",
+      "text": {
+       "en": "36,000 ÷ 9",
+       "hi": "36,000 ÷ 9"
+      },
+      "bin": "q4000",
+      "why": {
+       "en": "36 thousands ÷ 9 = 4 thousands, which is 4,000.",
+       "hi": "36 हज़ार ÷ 9 = 4 हज़ार, यानी 4,000।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:c1",
+     "expect": "correct:c1",
+     "say": {
+      "en": "Place '80 ÷ 2' in the box with its answer.",
+      "hi": "'80 ÷ 2' को उसके जवाब वाले बॉक्स में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "80 ÷ 2 is 40. What do you think 800 ÷ 2 is?",
+      "hi": "80 ÷ 2 = 40 है। तुम्हारे हिसाब से 800 ÷ 2 कितना होगा?"
+     },
+     "options": [
+      {
+       "id": "q400",
+       "en": "It is 400",
+       "hi": "400 आएगा"
+      },
+      {
+       "id": "q40",
+       "en": "It is 40",
+       "hi": "40 आएगा"
+      },
+      {
+       "id": "q4000",
+       "en": "It is 4,000",
+       "hi": "4,000 आएगा"
+      }
+     ],
+     "answer": "q400"
+    },
+    {
+     "kind": "do",
+     "target": "card:c2",
+     "expect": "correct:c2",
+     "say": {
+      "en": "Place '800 ÷ 2'.",
+      "hi": "'800 ÷ 2' को रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c8",
+     "expect": "correct:c8",
+     "say": {
+      "en": "Place '4,000 ÷ 10'. Think how the digits move.",
+      "hi": "'4,000 ÷ 10' को रखो। सोचो अंक कैसे खिसकते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest of the cards and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Divide the small digits first, then keep the place. 8 hundreds ÷ 2 = 4 hundreds, so 800 ÷ 2 = 400. Each time the number we divide gets 10 times bigger, the answer gets 10 times bigger too. Dividing by 10 moves every digit one place to the right.",
+      "hi": "पहले छोटे अंकों का भाग करो, फिर उनकी जगह बनाए रखो। 8 सैकड़े ÷ 2 = 4 सैकड़े, इसलिए 800 ÷ 2 = 400। जिस नंबर का भाग कर रहे हो, वो जितनी बार 10 गुना बड़ा होता है, जवाब भी उतनी बार 10 गुना बड़ा होता है। 10 से भाग देने पर हर अंक एक जगह दाईं ओर खिसकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is 1,800 ÷ 6?",
+        "hi": "1,800 ÷ 6 कितना है?"
+       },
+       "options": [
+        "300",
+        "30",
+        "3,000"
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "30 is 180 ÷ 6. 1,800 is 18 hundreds, so the answer is in hundreds.",
+         "hi": "30 तो 180 ÷ 6 है। 1,800 में 18 सैकड़े हैं, इसलिए जवाब सैकड़ों में है।"
+        },
+        {
+         "en": "3,000 is 18,000 ÷ 6. Count the places again.",
+         "hi": "3,000 तो 18,000 ÷ 6 है। जगहें फिर से गिनो।"
+        }
+       ],
+       "why": {
+        "en": "18 hundreds ÷ 6 = 3 hundreds, which is 300.",
+        "hi": "18 सैकड़े ÷ 6 = 3 सैकड़े, यानी 300।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which gives the same answer as 90 ÷ 3?",
+        "hi": "किसका जवाब 90 ÷ 3 के बराबर है?"
+       },
+       "options": [
+        "300 ÷ 10",
+        "900 ÷ 3",
+        "9,000 ÷ 3"
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "900 ÷ 3 = 300, ten times more than 30.",
+         "hi": "900 ÷ 3 = 300, जो 30 का दस गुना है।"
+        },
+        {
+         "en": "9,000 ÷ 3 = 3,000, a hundred times more than 30.",
+         "hi": "9,000 ÷ 3 = 3,000, जो 30 का सौ गुना है।"
+        }
+       ],
+       "why": {
+        "en": "90 ÷ 3 = 30, and 300 ÷ 10 = 30 too.",
+        "hi": "90 ÷ 3 = 30, और 300 ÷ 10 भी 30 है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make three cards of your own that go in the box for 400. Check each one by multiplying back.",
+      "hi": "अपने तीन कार्ड बनाओ जो 400 वाले बॉक्स में जाएँ। हर एक को वापस गुणा करके जाँचो।"
      }
     }
    ]

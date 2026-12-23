@@ -35,6 +35,8 @@ export function NoticesView({ shownAbove = false }: { shownAbove?: boolean }) {
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [writing, setWriting] = useState(false);
+  const [only, setOnly] = useState<'all' | Notice['status']>('all');
 
   const load = useCallback(async () => {
     const res = await fetch('/api/app/communication/notices').catch(() => null);
@@ -55,6 +57,7 @@ export function NoticesView({ shownAbove = false }: { shownAbove?: boolean }) {
     if (!res?.ok) return setNote({ ok: false, text: ERRORS.includes(got?.code) ? t(`ntc.err.${got.code}` as MessageKey) : t('ntc.err.other') });
     setNote({ ok: true, text: done(got ?? {}) });
     setBody('');
+    setWriting(false);
     setRejecting(null);
     setReason('');
     await load();
@@ -69,34 +72,55 @@ export function NoticesView({ shownAbove = false }: { shownAbove?: boolean }) {
 
   return (
     <section lang={lang} data-notices className="flex flex-col gap-4 rounded-lg border border-slate/10 bg-white p-4">
-      <div className="flex flex-wrap items-center gap-x-1">
-        <h2 className="text-base font-bold text-slate">{t('ntc.title')}</h2>
-        <InfoTip>{t(data.mayDecide ? 'ntc.how.principal' : 'ntc.how')}</InfoTip>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-x-1">
+          <h2 className="text-base font-bold text-slate">{t('ntc.title')}</h2>
+          <InfoTip>{t(data.mayDecide ? 'ntc.how.principal' : 'ntc.how')}</InfoTip>
+        </div>
+        {(data.classes.length > 0 || data.mayWriteToAll) && (
+          <button type="button" data-notice-create aria-expanded={writing} className={PRIMARY} onClick={() => setWriting(!writing)}>
+            {t('c578f.ntc.create')}
+          </button>
+        )}
       </div>
       {data.classes.length === 0 && !data.mayWriteToAll ? (
         <p data-notices-no-class className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('ntc.noClass')}</p>
       ) : (
-        <div className="flex flex-col gap-2">
-          <div className="sm:max-w-xs">
-            <Select id="notice-class" label={t('ntc.for')} value={target} onChange={(e) => setClassId(e.target.value)}>
-              {data.mayWriteToAll && <option value="all">{t('ntc.allClasses')}</option>}
-              {data.classes.map((c) => (
-                <option key={c.class_id} value={c.class_id}>{c.name}</option>
-              ))}
-            </Select>
+        writing && (
+          <div className="flex flex-col gap-2 rounded-md border border-slate/10 p-3 lg:max-w-2xl">
+            <div className="sm:max-w-xs">
+              <Select id="notice-class" label={t('ntc.for')} value={target} onChange={(e) => setClassId(e.target.value)}>
+                {data.mayWriteToAll && <option value="all">{t('ntc.allClasses')}</option>}
+                {data.classes.map((c) => (
+                  <option key={c.class_id} value={c.class_id}>{c.name}</option>
+                ))}
+              </Select>
+            </div>
+            <Textarea id="notice-body" label={t('ntc.words')} rows={3} maxLength={MAX} helperText={t('ntc.left', { count: MAX - body.length })} value={body} onChange={(e) => setBody(e.target.value)} />
+            <div className="flex flex-wrap gap-2">
+              <button type="button" data-notice-write disabled={busy || !body.trim() || !target} className={PRIMARY} onClick={() => void send('/api/app/communication/notices', { classId: target === 'all' ? null : target, body }, () => t('ntc.written'))}>
+                {t('ntc.write')}
+              </button>
+              <button type="button" className={TAP} onClick={() => setWriting(false)}>{t('c578f.ntc.cancel')}</button>
+            </div>
           </div>
-          <Textarea id="notice-body" label={t('ntc.words')} rows={3} maxLength={MAX} helperText={t('ntc.left', { count: MAX - body.length })} value={body} onChange={(e) => setBody(e.target.value)} />
-          <button type="button" data-notice-write disabled={busy || !body.trim() || !target} className={`${PRIMARY} self-start`} onClick={() => void send('/api/app/communication/notices', { classId: target === 'all' ? null : target, body }, () => t('ntc.written'))}>
-            {t('ntc.write')}
-          </button>
-        </div>
+        )
       )}
       {note && <p role="status" data-notices-note className={`rounded-md px-3 py-2 text-sm font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
+      {data.notices.length > 0 && (
+        <div role="group" aria-label={t('c578f.ntc.filter')} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+          {(['all', 'waiting', 'sent', 'rejected'] as const).map((f) => (
+            <button key={f} type="button" aria-pressed={only === f} className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm font-semibold ${only === f ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setOnly(f)}>
+              {f === 'all' ? t('c578f.ntc.all', { count: data.notices.length }) : `${t(`ntc.status.${f}` as MessageKey)} · ${data.notices.filter((n) => n.status === f).length}`}
+            </button>
+          ))}
+        </div>
+      )}
       {data.notices.length === 0 ? (
         <p data-notices-empty className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('ntc.none')}</p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {data.notices.map((n) => (
+        <ul className="grid items-start gap-2 lg:grid-cols-2 2xl:grid-cols-3">
+          {data.notices.filter((n) => only === 'all' || n.status === only).map((n) => (
             <li key={n.notice_id} data-notice={n.status} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3 text-sm text-slate">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={VARIANT[n.status]}>{t(`ntc.status.${n.status}` as MessageKey)}</Badge>

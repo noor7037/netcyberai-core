@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-// The NetCyberAI Focus app's own rules (C538): what it may send, which apps it ticks for the parent, and the brand
+// The Focus Lock app's own rules (C538): what it may send, which apps it ticks for the parent, and the brand
 // set-up steps for the ten brand families pilot families use.
 class FocusOutboundTest {
     @Test

@@ -79,10 +79,35 @@ describe('the rule, counted in the school’s own rows', () => {
     expect(b).toMatchObject({ overdueCount: 1, overdueMinor: 99900000, collectedMinor: 0 });
   });
 
+  it('due this month (C578): still owed, not past its date, due by the last day of this month in India', async () => {
+    const C = randomUUID();
+    const kid = randomUUID();
+    const MONTH_END = `((date_trunc('month', ${TODAY}) + interval '1 month')::date - 1)`;
+    await db.platform(async (q) => {
+      await q.query(`insert into schools (school_id, name, jurisdiction) values ($1, 'C', 'IN-HR')`, [C]);
+      await q.query(
+        `insert into fees_ledger (school_id, student_id, amount_minor, due_date, status) values
+           ($1, $2, 10000, ${TODAY},         'pending'),  -- due today: this month
+           ($1, $2, 20000, ${MONTH_END},     'pending'),  -- the month's last day: this month
+           ($1, $2, 40000, ${MONTH_END} + 1, 'pending'),  -- next month's first day: not this month
+           ($1, $2, 80000, ${TODAY} - 1,     'pending'),  -- past its date: overdue, not due this month
+           ($1, $2, 160000, ${TODAY},        'paid')      -- paid: owed nothing
+        `,
+        [C, kid]
+      );
+      const part = (await q.query(`insert into fees_ledger (school_id, student_id, amount_minor, due_date, status) values ($1, $2, 300000, ${MONTH_END}, 'partial') returning fee_id`, [C, kid])).rows[0].fee_id;
+      await q.query(`insert into payments (school_id, fee_id, amount_minor) values ($1, $2, 100000)`, [C, part]);
+    });
+    const f = await db.tenant(as(C), (q) => loadFeesSummary(q, C));
+    expect(f.dueThisMonthCount).toBe(3);
+    expect(f.dueThisMonthMinor).toBe(10000 + 20000 + (300000 - 100000)); // a part-paid entry counts what is left
+    expect(f.overdueCount).toBe(1);
+  });
+
   it('a school with no fees has zeros, not an error', async () => {
     const none = randomUUID();
     const f = await db.tenant(as(none), (q) => loadFeesSummary(q, none));
-    expect(f).toEqual({ collectedMinor: 0, pendingMinor: 0, overdueMinor: 0, overdueCount: 0, waivedMinor: 0 });
+    expect(f).toEqual({ collectedMinor: 0, pendingMinor: 0, overdueMinor: 0, overdueCount: 0, waivedMinor: 0, dueThisMonthMinor: 0, dueThisMonthCount: 0 });
   });
 });
 

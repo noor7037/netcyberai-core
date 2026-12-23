@@ -994,7 +994,7 @@
     },
     say(S, t) {
       const m = flowModel(S);
-      if (m.sh === 0 && m.J === 0) return ['ok', t(T2('Two sectors only: households spend all their income on goods from firms, so income stays the same every round.', 'केवल दो क्षेत्र: परिवार अपनी पूरी आय फ़र्मों की वस्तुओं पर ख़र्च करते हैं, इसलिए हर दौर में आय वही रहती है।'))];
+      if (m.sh === 0 && m.J === 0) return ['ok', t(T2('Two sectors only: households spend all their income on goods from firms, so income stays the same every round.', 'सिर्फ़ दो क्षेत्र: परिवार अपनी पूरी आय फ़र्मों की वस्तुओं पर ख़र्च करते हैं, इसलिए हर दौर में आय वही रहती है।'))];
       if (Math.abs(m.leak - m.J) <= Math.max(0.5, 0.005 * m.Y)) return ['ok', t(T2('Leakages = injections: income stays the same. The flow is in equilibrium.', 'रिसाव = अंतःक्षेपण: आय वही रहती है। प्रवाह संतुलन में है।'))];
       return m.J > m.leak ? ['warn', t(T2(`Injections (${rs(m.J, 0)}) are more than leakages (${rs(m.leak, 0)}): next round income rises to ${rs(m.next, 0)}.`, `अंतःक्षेपण (${rs(m.J, 0)}) रिसाव (${rs(m.leak, 0)}) से ज़्यादा हैं: अगले दौर में आय बढ़कर ${rs(m.next, 0)} होगी।`))] : ['bad', t(T2(`Leakages (${rs(m.leak, 0)}) are more than injections (${rs(m.J, 0)}): next round income falls to ${rs(m.next, 0)}.`, `रिसाव (${rs(m.leak, 0)}) अंतःक्षेपण (${rs(m.J, 0)}) से ज़्यादा हैं: अगले दौर में आय घटकर ${rs(m.next, 0)} होगी।`))];
     },
@@ -1093,7 +1093,7 @@
   }
   MODES['national-income'] = {
     name: T2('National income', 'राष्ट्रीय आय'),
-    sub: T2('From GDP at market prices to national income, step by step; and why we add only value added.', 'बाज़ार कीमत पर GDP से राष्ट्रीय आय तक, क़दम-दर-क़दम; और हम केवल मूल्यवर्धन ही क्यों जोड़ते हैं।'),
+    sub: T2('From GDP at market prices to national income, step by step; and why we add only value added.', 'बाज़ार कीमत पर GDP से राष्ट्रीय आय तक, क़दम-दर-क़दम; और हम सिर्फ़ मूल्यवर्धन ही क्यों जोड़ते हैं।'),
     spec: { C: [0, 1e9, 0, 600], I: [0, 1e9, 0, 200], G: [0, 1e9, 0, 150], X: [0, 1e9, 0, 100], M: [0, 1e9, 0, 130], dep: [0, 1e9, 0, 60], nfia: [-1e9, 1e9, 0, -20], nit: [-1e9, 1e9, 0, 80], wheat: [1, 1e9, 0, 100], flour: [1, 1e9, 0, 150], bread: [1, 1e9, 0, 220] },
     tog: ['valueadded'], sl: ['C', 'I', 'G', 'X', 'M', 'dep', 'nfia', 'nit', 'wheat', 'flour', 'bread'],
     events: ['computed', 'answered:right', 'answered:wrong'],
@@ -1147,7 +1147,7 @@
         });
         const tot = p.wheat + p.flour + p.bread, sx = (v) => 16 + (v / tot) * (W - 32);
         g += txt(16, H - 104, t(T2('Adding every sale (double counting):', 'हर बिक्री जोड़ना (दोहरी गणना):')), 'ec-al') + `<rect x="16" y="${H - 96}" width="${r1(sx(tot) - 16)}" height="24" rx="8" fill="url(#${X.cid}x)" stroke="#DC2626"/>` + lab(sx(tot) - 8, H - 79, rs(tot, 0) + ' ✗', COL.red, 'end', 'ec-sm');
-        g += txt(16, H - 52, t(T2('Adding only value added = the final bread:', 'केवल मूल्यवर्धन जोड़ना = अंतिम ब्रेड:')), 'ec-al') + `<rect x="16" y="${H - 44}" width="${r1(sx(p.bread) - 16)}" height="24" rx="8" fill="#22C55E" stroke="#15803D"/>` + lab(sx(p.bread) + 8, H - 27, rs(p.bread, 0) + ' ✓', COL.g, 'start', 'ec-sm');
+        g += txt(16, H - 52, t(T2('Adding only value added = the final bread:', 'सिर्फ़ मूल्यवर्धन जोड़ना = अंतिम ब्रेड:')), 'ec-al') + `<rect x="16" y="${H - 44}" width="${r1(sx(p.bread) - 16)}" height="24" rx="8" fill="#22C55E" stroke="#15803D"/>` + lab(sx(p.bread) + 8, H - 27, rs(p.bread, 0) + ' ✓', COL.g, 'start', 'ec-sm');
         return g;
       }
       const A = aggr(p), nx = p.X - p.M;
@@ -1206,14 +1206,14 @@
         return mcq(r, t(T2(`C = ${p.C}, I = ${p.I}, G = ${p.G}, X = ${p.X}, M = ${p.M}, depreciation = ${p.dep}, net factor income from abroad = ${p.nfia}, net indirect taxes = ${p.nit} (₹ crore). What is national income?`, `C = ${p.C}, I = ${p.I}, G = ${p.G}, X = ${p.X}, M = ${p.M}, मूल्यह्रास = ${p.dep}, विदेशों से निवल कारक आय = ${p.nfia}, निवल अप्रत्यक्ष कर = ${p.nit} (₹ करोड़)। राष्ट्रीय आय क्या है?`)), f(A.ni), [f(A.gdp), f(A.nnp), f(A.ni + 2 * p.dep), f(A.ndp - p.nit)], t(T2(`GDP = ${A.gdp}; NDP = ${A.ndp}; NNP = ${A.nnp}; national income = NNP − net indirect taxes = ${A.ni}.`, `GDP = ${A.gdp}; NDP = ${A.ndp}; NNP = ${A.nnp}; राष्ट्रीय आय = NNP − निवल अप्रत्यक्ष कर = ${A.ni}।`)));
       }
       if (v === 1) { const a = ri(r, 4, 20) * 10, b = a + ri(r, 2, 15) * 10; return mcq(r, t(T2(`A miller buys wheat for ₹${a} and sells the flour for ₹${b}. What is the miller's value added?`, `एक चक्की वाला ₹${a} का गेहूँ ख़रीदकर आटा ₹${b} में बेचता है। उसका मूल्यवर्धन क्या है?`)), f(b - a), [f(b), f(a + b), f(a)], t(T2('Value added = sale value − intermediate goods bought.', 'मूल्यवर्धन = बिक्री मूल्य − ख़रीदी गई मध्यवर्ती वस्तुएँ।'))); }
-      return mcq(r, t(T2('Why do we add only the value added at each stage when finding GDP?', 'GDP निकालते समय हम हर चरण का केवल मूल्यवर्धन ही क्यों जोड़ते हैं?')), t(T2('To avoid counting intermediate goods twice', 'ताकि मध्यवर्ती वस्तुएँ दो बार न गिनी जाएँ')), [t(T2('Because farmers pay no tax', 'क्योंकि किसान कर नहीं देते')), t(T2('To include imports', 'आयात को शामिल करने के लिए')), t(T2('Because final goods are too costly', 'क्योंकि अंतिम वस्तुएँ बहुत महँगी हैं'))], t(T2('The wheat\'s value is already inside the flour\'s price, and the flour\'s inside the bread\'s. Adding all sales counts them again.', 'गेहूँ का मूल्य पहले से आटे की कीमत में है, और आटे का ब्रेड की कीमत में। सारी बिक्री जोड़ने से वे दोबारा गिने जाते हैं।')));
+      return mcq(r, t(T2('Why do we add only the value added at each stage when finding GDP?', 'GDP निकालते समय हम हर चरण का सिर्फ़ मूल्यवर्धन ही क्यों जोड़ते हैं?')), t(T2('To avoid counting intermediate goods twice', 'ताकि मध्यवर्ती वस्तुएँ दो बार न गिनी जाएँ')), [t(T2('Because farmers pay no tax', 'क्योंकि किसान कर नहीं देते')), t(T2('To include imports', 'आयात को शामिल करने के लिए')), t(T2('Because final goods are too costly', 'क्योंकि अंतिम वस्तुएँ बहुत महँगी हैं'))], t(T2('The wheat\'s value is already inside the flour\'s price, and the flour\'s inside the bread\'s. Adding all sales counts them again.', 'गेहूँ का मूल्य पहले से आटे की कीमत में है, और आटे का ब्रेड की कीमत में। सारी बिक्री जोड़ने से वे दोबारा गिने जाते हैं।')));
     },
   };
 
   // ---- money creation by banks: deposits multiply by 1 ÷ rr
   const SHADE = ['#0F766E', '#14B8A6', '#2DD4BF', '#0E7490', '#22D3EE', '#67E8F9'];
   MODES['money-creation'] = {
-    name: T2('Money creation by banks', 'बैंकों द्वारा मुद्रा सृजन'),
+    name: T2('Money creation by banks', 'बैंकों से मुद्रा सृजन'),
     sub: T2('A bank keeps a part of each deposit as reserves and lends the rest; the loan comes back as a new deposit.', 'बैंक हर जमा का एक हिस्सा आरक्षित रखता है और बाक़ी उधार देता है; वह ऋण नई जमा बनकर लौटता है।'),
     spec: { deposit: [1, 1e9, 0, 1000], rr: [1, 100, 0, 20], rounds: [2, 15, 'int', 10], shown: [1, 15, 'int', 3] },
     sl: ['rr', 'deposit'], play: true,
@@ -1429,7 +1429,7 @@
       h += formula(t(T2(`Revenue deficit = revenue expenditure − revenue receipts = ${fm(p.revexp)} − ${fm(B.RR)} = ${fm(B.RD)}`, `राजस्व घाटा = राजस्व व्यय − राजस्व प्राप्तियाँ = ${fm(p.revexp)} − ${fm(B.RR)} = ${fm(B.RD)}`)));
       h += formula(t(T2(`Fiscal deficit = total expenditure − (revenue receipts + non-debt capital receipts) = ${fm(B.TE)} − ${fm(B.RR + p.recoveries)} = ${fm(B.FD)}`, `राजकोषीय घाटा = कुल व्यय − (राजस्व प्राप्तियाँ + ग़ैर-ऋण पूँजीगत प्राप्तियाँ) = ${fm(B.TE)} − ${fm(B.RR + p.recoveries)} = ${fm(B.FD)}`)));
       h += formula(t(T2(`Primary deficit = fiscal deficit − interest payments = ${fm(B.FD)} − ${fm(p.interest)} = ${fm(B.PD)}`, `प्राथमिक घाटा = राजकोषीय घाटा − ब्याज भुगतान = ${fm(B.FD)} − ${fm(p.interest)} = ${fm(B.PD)}`)));
-      h += note(t(T2('A revenue deficit means the government borrows even to meet day-to-day spending. The primary deficit shows the borrowing that is not just for paying interest on old loans.', 'राजस्व घाटे का अर्थ है कि सरकार रोज़ के ख़र्च के लिए भी उधार लेती है। प्राथमिक घाटा वह उधार दिखाता है जो केवल पुराने ऋणों का ब्याज चुकाने के लिए नहीं है।')));
+      h += note(t(T2('A revenue deficit means the government borrows even to meet day-to-day spending. The primary deficit shows the borrowing that is not just for paying interest on old loans.', 'राजस्व घाटे का अर्थ है कि सरकार रोज़ के ख़र्च के लिए भी उधार लेती है। प्राथमिक घाटा वह उधार दिखाता है जो सिर्फ़ पुराने ऋणों का ब्याज चुकाने के लिए नहीं है।')));
       return h;
     },
     quiz(S, r, C) {

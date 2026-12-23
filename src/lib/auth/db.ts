@@ -1,7 +1,7 @@
 import { Pool, PoolClient } from 'pg';
 import { databaseUrl } from './env';
 import type { SessionClaims } from './types';
-import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint } from '@/lib/agent/ctx';
+import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint, mcpDraft } from '@/lib/agent/ctx';
 
 let pool: Pool | null = null;
 function getPool(): Pool {
@@ -24,6 +24,34 @@ export async function endPool(): Promise<void> {
   const p = pool;
   pool = null;
   await p?.end();
+}
+
+// COMMIT in a transaction a statement already failed in is answered ROLLBACK by Postgres, with no error. So a caller
+// that catches a failed statement (`.catch(() => {})`) and carries on used to "succeed" while every write it made was
+// thrown away. A failed transaction now fails the call: nothing was saved, and the caller is told.
+export class TransactionAbortedError extends Error {
+  constructor() {
+    super('transaction_aborted: a statement failed inside the transaction, so nothing in it was saved');
+    this.name = 'TransactionAbortedError';
+  }
+}
+
+export async function commitOrThrow(client: PoolClient): Promise<void> {
+  const res = await client.query('commit');
+  if (res.command === 'ROLLBACK') throw new TransactionAbortedError();
+}
+
+// Back to the pool only clean: the role reset (each helper's SET LOCAL ROLE has already ended with its transaction;
+// this is the belt over it). If even that fails, the connection is in a state nobody can vouch for, so it is closed,
+// not reused by the next request.
+async function releaseClean(client: PoolClient): Promise<void> {
+  try {
+    await client.query('reset role');
+  } catch (err) {
+    client.release(err instanceof Error ? err : new Error('connection cleanup failed'));
+    return;
+  }
+  client.release();
 }
 
 export class SessionRevokedError extends Error {
@@ -112,6 +140,7 @@ export async function withTenantContext<T>(
   const joined = agentTx.getStore();
   if (joined) {
     if (joined.userId !== claims.sub || joined.schoolId !== claims.schoolId) throw new Error('agent_tx_other_person');
+    if ((joined.channel === 'mcp') !== Boolean(claims.mcp)) throw new Error('agent_tx_other_channel');
     return inSavepoint(joined, fn);
   }
   const client = await getPool().connect();
@@ -170,10 +199,17 @@ export async function withTenantContext<T>(
       await client.query(`select set_config('app.impersonator_user_id', $1, true)`, [claims.impersonation.actorUserId]);
     }
 
+    // An assistant connected over the staff MCP (docs/45 §3), like impersonation above, is checked live here on every
+    // request: the grant, the person's membership and role, the school's account and both switches (mcp_grant_live).
+    // Then the whole transaction is read only, so Postgres itself refuses every write whatever a route tries, with
+    // short limits on how long a statement or a lock may wait. app.channel tells the change-request trigger who asks.
+    if (claims.mcp) await lockForAssistant(client, claims);
+
     // "See it live" (C546): with a change request open in Preview, this request first replays it, as this person, then
     // runs as usual, and always rolls back: the screen shows the school as it would be, and nothing is kept or sent.
     // Only a request that is still ready and this person's to see is previewed; otherwise the request runs as usual.
-    const preview = await previewRequestId(claims);
+    // An assistant never sees a Preview: it reads the live school.
+    const preview = claims.mcp ? null : await previewRequestId(claims);
     if (preview) {
       const { previewSteps, replayForPreview } = await import('@/lib/agent/preview');
       const steps = await previewSteps(client, claims, preview);
@@ -185,15 +221,39 @@ export async function withTenantContext<T>(
     }
 
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query(stmts.resetRole).catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
+}
+
+async function lockForAssistant(client: PoolClient, claims: SessionClaims): Promise<void> {
+  const { rows } = await client.query(
+    `select user_id, school_id, membership_id, role, token_version from public.mcp_grant_live($1)`,
+    [claims.mcp?.grantId]
+  );
+  const g = rows[0];
+  if (
+    !g ||
+    g.user_id !== claims.sub ||
+    g.school_id !== claims.schoolId ||
+    g.membership_id !== claims.membershipId ||
+    g.role !== claims.role ||
+    Number(g.token_version) !== claims.tokenVersion
+  ) {
+    throw new SessionRevokedError('assistant grant ended');
+  }
+  // Read only, except while drafting (docs/46): the check that is always rolled back, and the one insert of the draft.
+  if (!(claims.mcp?.scope === 'read draft' && mcpDraft.getStore())) await client.query(`set local transaction_read_only = on`);
+  await client.query(`set local statement_timeout = '5s'`);
+  await client.query(`set local lock_timeout = '1s'`);
+  await client.query(`select set_config('app.channel', 'mcp', true)`);
+  // The grant making this call: an assistant's draft must name this grant and no other (agent_requests_mcp_draft_only).
+  await client.query(`select set_config('app.mcp_grant', $1, true)`, [claims.mcp?.grantId ?? '']);
 }
 
 // sessions is not tenant data and carries no RLS policy at all (see the
@@ -208,6 +268,11 @@ export async function withBackendConnection<T>(fn: (client: PoolClient) => Promi
   const client = await getPool().connect();
   try {
     return await fn(client);
+  } catch (err) {
+    // A caller that opened its own transaction (oauth.ts does) and threw before ending it must not hand the next
+    // request an open or failed transaction. Outside a transaction this is a no-op warning.
+    await client.query('rollback').catch(() => {});
+    throw err;
   } finally {
     client.release();
   }
@@ -231,14 +296,13 @@ export async function withSuperAdminBypass<T>(fn: (client: PoolClient) => Promis
     await client.query('begin');
     await client.query('set local role nca_super'); // see withTenantContext's comment on why LOCAL, not plain SET
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -269,14 +333,13 @@ export async function withRoleProbe<T>(
     await client.query('begin');
     await client.query(`set local role ${role}`); // see withTenantContext's comment on why LOCAL, not plain SET -- role is never request-controlled, checked against ROLE_PROBE_ALLOWED above
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -315,14 +378,13 @@ export async function withSelfContext<T>(userId: string, fn: (client: PoolClient
     await client.query(`select set_config('app.current_role', '', true)`);
     await client.query(`select set_config('app.current_user_id', $1, true)`, [userId]);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -341,7 +403,7 @@ export async function withSelfContext<T>(userId: string, fn: (client: PoolClient
 // own name" policy matches nothing, and the older policies that cast the
 // setting straight to a uuid (without nullif) still read a valid uuid, where an
 // empty string would make them fail.
-export const SCHOOL_JOBS = ['early_warning.nightly', 'auditor.weekly', 'marking.pipeline', 'exams.report_cards'] as const;
+export const SCHOOL_JOBS = ['early_warning.nightly', 'auditor.weekly', 'marking.pipeline', 'exams.report_cards', 'automation.nightly', 'staff_presence.close_day', 'summary.evening'] as const;
 export type SchoolJob = (typeof SCHOOL_JOBS)[number];
 export const NO_PERSON = NIL_UUID;
 const SCHOOL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -367,14 +429,13 @@ export async function withSchoolJobContext<T>(schoolId: string, job: SchoolJob, 
     await client.query('begin');
     for (const s of stmts) await client.query(s.sql, s.params);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -401,19 +462,28 @@ export async function withPlatformService<T>(fn: (client: PoolClient) => Promise
     await client.query('begin');
     await client.query('set local role nca_super'); // see withTenantContext's comment on why LOCAL, not plain SET
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
 // Every access token, refresh token and remembered device of the user stops
 // working on its next use (all carry the old token_version).
+// Every AI-assistant connection of this person ends (C642). A signed-in password change keeps its own session, so it
+// does not bump token_version; a bump (sign out everywhere, a password reset) ends them in the database itself (the
+// users trigger of the C642 migration). Returns how many ended.
+export async function endAssistantConnections(userId: string): Promise<number> {
+  return withBackendConnection(async (db) => {
+    const res = await db.query(`update mcp_grants set revoked_at = now(), revoke_reason = 'password' where user_id = $1 and revoked_at is null`, [userId]);
+    return res.rowCount ?? 0;
+  });
+}
+
 export async function bumpTokenVersion(userId: string): Promise<number> {
   return asAccountService(async (client) => {
     const { rows } = await client.query(
@@ -461,6 +531,20 @@ export async function ownLanguage(userId: string): Promise<'en' | 'hi' | null> {
 export async function setOwnLanguage(userId: string, lang: 'en' | 'hi'): Promise<void> {
   await asAccountService(async (client) => {
     await client.query(`update users set ui_language = $2, updated_at = now() where user_id = $1`, [userId, lang]);
+  });
+}
+
+// Whether the signed-in person gets the evening school summary by email (C626); on until they turn it off.
+export async function ownEveningSummary(userId: string): Promise<boolean> {
+  return asAccountService(async (client) => {
+    const { rows } = await client.query(`select evening_summary_email from users where user_id = $1`, [userId]);
+    return rows[0]?.evening_summary_email !== false;
+  });
+}
+
+export async function setOwnEveningSummary(userId: string, on: boolean): Promise<void> {
+  await asAccountService(async (client) => {
+    await client.query(`update users set evening_summary_email = $2, updated_at = now() where user_id = $1`, [userId, on]);
   });
 }
 
@@ -564,14 +648,13 @@ async function familyTransaction<T>(claims: FamilyClaims | null, fn: (client: Po
     // parent removed ends the session now.
     if (claims) await checkFamilyLive(client, stmts, claims);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -618,14 +701,13 @@ export async function withGuardianContext<T>(
     const guardian = (await client.query(`select 1 from parents where parent_id = $1 and merged_into is null`, [link.parent_id])).rows[0];
     if (!guardian) throw new SchoolLinkGoneError('guardian not on record');
     const result = await fn(client, { schoolId: link.school_id, parentId: link.parent_id });
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 

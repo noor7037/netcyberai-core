@@ -30,7 +30,7 @@ const dataSafe: FaqItem = {
 export const DEMO_FAQS: FaqItem[] = [
   {
     question: 'Is the demo really free?',
-    answer: 'Yes. The demo is free, with no obligation and no payment details asked. We show NetCyberAI using your own classes and questions.',
+    answer: 'Yes. The demo is free, with no obligation and no payment details asked. We show SchoolingRoot using your own classes and questions.',
   },
   {
     question: 'How long does a demo take, and who should join?',
@@ -59,7 +59,7 @@ export const GET_STARTED_FAQS: FaqItem[] = [
 export const PILOT_FAQS: FaqItem[] = [
   {
     question: 'What is a pilot?',
-    answer: 'A few classes use NetCyberAI first, so you can see results with your own staff and parents before rolling it out to the whole school.',
+    answer: 'A few classes use SchoolingRoot first, so you can see results with your own staff and parents before rolling it out to the whole school.',
   },
   {
     question: 'Will parents get messages during the pilot without our approval?',
@@ -79,7 +79,7 @@ export const FREE_TOOLS_FAQS: FaqItem[] = [
     answer: 'Yes. Every tool and certificate generator is free and unlimited, with no login and no watermark, including certificates for a whole class from one CSV file.',
   },
   {
-    question: 'Is anything I type sent to NetCyberAI?',
+    question: 'Is anything I type sent to SchoolingRoot?',
     answer: 'No. The tools run in your browser and nothing is uploaded or saved on our side. Your school’s own details can be saved in this browser so every tool fills them in; student details stay in the tab unless you save them to a file.',
   },
   {
@@ -87,7 +87,7 @@ export const FREE_TOOLS_FAQS: FaqItem[] = [
     answer: 'Yes. Every tool prints and downloads an A4 PDF, and calculators export CSV and share by WhatsApp or email with a link that carries numbers only.',
   },
   {
-    question: 'What does NetCyberAI add on top of the free tools?',
+    question: 'What does SchoolingRoot add on top of the free tools?',
     answer: 'The full platform does these jobs automatically from your school’s own records: bulk certificates, sending them to parents on WhatsApp, fee reminders, attendance alerts and reports on a schedule.',
   },
 ];
@@ -103,7 +103,7 @@ export const PRODUCT_TOUR_FAQS: FaqItem[] = [
   },
   {
     question: 'Can I see it with my own school’s data?',
-    answer: 'Yes. Book a free demo and we walk through NetCyberAI with your own classes during onboarding.',
+    answer: 'Yes. Book a free demo and we walk through SchoolingRoot with your own classes during onboarding.',
   },
   goLive,
 ];

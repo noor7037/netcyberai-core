@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch13",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Animal Jumps",
+ "title": {"en": "Animal Jumps", "hi": "जानवरों की छलाँगें"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm113.pdf",
  "topics": [
   {
    "n": "13.1",
-   "title": "Factors and multiples: the hidden multiplier and arrays",
+   "title": {"en": "Factors and multiples: the hidden multiplier and arrays", "hi": "गुणनखंड और गुणज: छिपा गुणक और कतारें"},
    "labs": [
     "c05-mathematics-eemm1-ch13-factors-of-twelve",
     "c05-mathematics-eemm1-ch13-array-factors"
@@ -16,7 +16,7 @@
   },
   {
    "n": "13.2",
-   "title": "Animal jumps: multiples and common multiples",
+   "title": {"en": "Animal jumps: multiples and common multiples", "hi": "जानवरों की छलाँगें: गुणज और सामान्य गुणज"},
    "labs": [
     "c05-mathematics-eemm1-ch13-frog-jumps",
     "c05-mathematics-eemm1-ch13-rabbit-jumps"
@@ -25,7 +25,7 @@
   },
   {
    "n": "13.3",
-   "title": "Prime numbers",
+   "title": {"en": "Prime numbers", "hi": "अभाज्य संख्याएँ"},
    "labs": [
     "c05-mathematics-eemm1-ch13-prime-or-not"
    ],
@@ -309,7 +309,7 @@
   {
    "id": "c05-mathematics-eemm1-ch13-array-factors",
    "topic": "13.1",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Arrays show the factors",
     "hi": "कतार-चित्र गुणनखंड दिखाते हैं"
@@ -317,7 +317,6 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a12",
@@ -442,11 +441,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:a9",
+     "expect": "matched:a9",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {

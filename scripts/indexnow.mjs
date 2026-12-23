@@ -8,10 +8,10 @@
 //
 // The pages come from src/content/page-dates.json (scripts/page_dates.py): a page is sent only when its recorded day
 // changed or it is new, so an unchanged page is never resubmitted. The key is public by design: IndexNow checks
-// that https://www.netcyberai.com/<key>.txt holds it, which proves the site asked.
+// that https://www.schoolingroot.com/<key>.txt holds it, which proves the site asked.
 import { execFileSync } from 'node:child_process';
 
-const HOST = 'www.netcyberai.com';
+const HOST = 'www.schoolingroot.com';
 const KEY = 'f7024dd6da490150dcafc3ea5d26b65a';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 

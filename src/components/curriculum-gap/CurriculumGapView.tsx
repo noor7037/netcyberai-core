@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Badge } from '@/components/ui/Badge';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import { Select } from '@/components/ui/Select';
 import type { GapScreen } from '@/lib/curriculum-gap/curriculum-gap';
 import { GAP_STATES, type GapState, type UnitGap } from '@/lib/curriculum-gap/rules';
@@ -71,6 +72,19 @@ export function CurriculumGapView() {
 
   return (
     <div lang={lang} data-curriculum-gap className="flex flex-col gap-4 text-sm text-slate">
+      <AiToolShell
+        id="cg"
+        line={t('c578i.line.cg')}
+        label={t('c578i.tabs.cg')}
+        stats={data.gap && data.gap.setUp ? [
+          { id: 'units', label: t('c578i.cg.units'), value: data.gap.total },
+          { id: 'before', label: t('cg.state.assessed-before-taught'), value: data.gap.counts['assessed-before-taught'], attention: data.gap.counts['assessed-before-taught'] > 0 },
+          { id: 'skipped', label: t('cg.state.skipped'), value: data.gap.counts.skipped, attention: data.gap.counts.skipped > 0 },
+          { id: 'notAssessed', label: t('cg.state.taught-not-assessed'), value: data.gap.counts['taught-not-assessed'] },
+        ] : []}
+        tabs={[
+          { id: 'gaps', label: t('cg.units.title'), content: (
+    <>
       <section className={BOX} data-gap-pick>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Select id="gap-class" label={t('cg.class')} value={data.classId ?? ''} disabled={busy || data.classes.length === 0} onChange={(e) => void load(e.target.value, data.subjectId, data.sessionId)}>
@@ -137,14 +151,6 @@ export function CurriculumGapView() {
                 </li>
               ))}
             </ul>
-            <details>
-              <summary className={WHY}>{t('cg.how.title')}</summary>
-              <ul className="mt-2 flex flex-col gap-1 pl-1">
-                {(['taught', 'assessed', ...GAP_STATES] as const).map((k) => (
-                  <li key={k}>{t(`cg.how.${k}` as MessageKey)}</li>
-                ))}
-              </ul>
-            </details>
           </section>
 
           <section className={BOX}>
@@ -180,6 +186,20 @@ export function CurriculumGapView() {
           </section>
         </>
       )}
+    </>
+          ) },
+          { id: 'how', label: t('c578i.tab.how'), content: (
+      <section className={BOX} data-gap-how>
+        <h2 className="text-base font-bold">{t('cg.how.title')}</h2>
+        <ul className="flex flex-col gap-1 pl-1">
+          {(['taught', 'assessed', ...GAP_STATES] as const).map((k) => (
+            <li key={k}>{t(`cg.how.${k}` as MessageKey)}</li>
+          ))}
+        </ul>
+      </section>
+          ) },
+        ]}
+      />
     </div>
   );
 }

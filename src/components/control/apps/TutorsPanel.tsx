@@ -52,7 +52,7 @@ export function TutorsPanel({ initial, lang }: { initial: readonly ControlTutor[
   };
 
   return (
-    <section data-control-tutors className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
+    <section data-control-tutors className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-extrabold text-slate">{t('control.family.tutors.title')}</h2>
         <p className="text-sm text-slate">{t('control.family.tutors.lead')}</p>

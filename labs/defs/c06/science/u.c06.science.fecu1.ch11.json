@@ -630,11 +630,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "item:*",
      "expect": "ordered",
      "say": {
-      "en": "Put the other cards in order, then press Check.",
-      "hi": "बाक़ी कार्ड क्रम से लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Place the remaining cards in the right order, until the whole sequence is complete.",
+      "hi": "बाक़ी कार्ड सही क्रम में रखो, जब तक पूरा क्रम न बन जाए।"
      }
     },
     {
@@ -843,29 +843,82 @@
     },
     {
      "kind": "do",
-     "target": "card:coal",
-     "expect": "correct:coal",
-     "say": {
-      "en": "Tap Coal, then its group.",
-      "hi": "कोयला छुओ, फिर उसका समूह।"
-     }
-    },
-    {
-     "kind": "do",
      "target": "card:sun",
+     "then": "bin:yes",
      "expect": "correct:sun",
      "say": {
-      "en": "Now sort Sunlight.",
-      "hi": "अब सूर्य का प्रकाश छाँटो।"
+      "en": "Tap the card \"Sunlight\", then the group \"Renewable\".",
+      "hi": "कार्ड \"सूर्य का प्रकाश\" छुओ, फिर समूह \"नवीकरणीय\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:wind",
+     "then": "bin:yes",
+     "expect": "correct:wind",
+     "say": {
+      "en": "Tap the card \"Wind\", then the group \"Renewable\".",
+      "hi": "कार्ड \"हवा (पवन)\" छुओ, फिर समूह \"नवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:water",
+     "then": "bin:yes",
+     "expect": "correct:water",
+     "say": {
+      "en": "Tap the card \"Water in rivers (used wisely)\", then the group \"Renewable\".",
+      "hi": "कार्ड \"नदियों का पानी (समझदारी से उपयोग)\" छुओ, फिर समूह \"नवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:forest",
+     "then": "bin:yes",
+     "expect": "correct:forest",
+     "say": {
+      "en": "Tap the card \"Forests (if we replant)\", then the group \"Renewable\".",
+      "hi": "कार्ड \"वन (अगर दोबारा लगाएँ)\" छुओ, फिर समूह \"नवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:coal",
+     "then": "bin:no",
+     "expect": "correct:coal",
+     "say": {
+      "en": "Tap the card \"Coal\", then the group \"Non-renewable\".",
+      "hi": "कार्ड \"कोयला\" छुओ, फिर समूह \"अनवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:petrol",
+     "then": "bin:no",
+     "expect": "correct:petrol",
+     "say": {
+      "en": "Tap the card \"Petroleum\", then the group \"Non-renewable\".",
+      "hi": "कार्ड \"पेट्रोलियम\" छुओ, फिर समूह \"अनवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:gas",
+     "then": "bin:no",
+     "expect": "correct:gas",
+     "say": {
+      "en": "Tap the card \"Natural gas\", then the group \"Non-renewable\".",
+      "hi": "कार्ड \"प्राकृतिक गैस\" छुओ, फिर समूह \"अनवीकरणीय\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mineral",
+     "then": "bin:no",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Minerals like iron ore\", then the group \"Non-renewable\".",
+      "hi": "कार्ड \"लौह अयस्क जैसे खनिज\" छुओ, फिर समूह \"अनवीकरणीय\"."
      }
     },
     {

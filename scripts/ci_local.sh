@@ -89,6 +89,10 @@ run_step "No fabricated numeric claims outside the demo fixture" <<'STEP'
 python3 scripts/check_claims.py
 STEP
 
+run_step "The product is called SchoolingRoot in user-visible words" <<'STEP'
+python3 scripts/check_brand.py
+STEP
+
 run_step "Every public page's sitemap date is current" <<'STEP'
 python3 scripts/page_dates.py --self-test
 python3 scripts/page_dates.py --check

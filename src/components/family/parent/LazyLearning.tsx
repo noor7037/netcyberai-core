@@ -1,0 +1,7 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+
+// The syllabus editor is the largest form on the parent page and sits in a closed row on Me, so its code loads apart
+// from the page's first load (the family budget, check_family_budget.py). It is still drawn on the server.
+export const ChildSyllabusEditor = dynamic(() => import('../ChildSyllabusEditor').then((m) => m.ChildSyllabusEditor));

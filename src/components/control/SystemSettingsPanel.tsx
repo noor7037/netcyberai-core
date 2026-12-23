@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { ConsoleTabs, Panel, StatStrip, type Stat } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
@@ -19,7 +20,8 @@ const TAP = 'inline-flex min-h-[44px] items-center rounded-md border border-slat
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const meaningKey = (key: string) => `control.m6.sys.meaning.${key.replace(/\./g, '_')}`;
 
-export function SystemSettingsPanel() {
+// `tab`: the settings changed here, those another screen owns, or those that have been changed from their built-in value.
+export function SystemSettingsPanel({ tab }: { tab: 'here' | 'elsewhere' | 'changed' }) {
   const { t, lang, has } = useWords();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -73,9 +75,10 @@ export function SystemSettingsPanel() {
       key: 'key',
       header: t('control.sys.col.key'),
       render: (r) => (
-        <span className="flex flex-col gap-1">
-          <span className="break-all font-mono text-xs">{r.key}</span>
-          {meaning(r.key) && <span className="text-sm text-slate">{meaning(r.key)}</span>}
+        // The meaning leads; the setting's own key sits under it, small, for anyone who needs it.
+        <span className="flex flex-col gap-0.5">
+          {meaning(r.key) && <span className="text-sm font-medium text-slate">{meaning(r.key)}</span>}
+          <span className="break-all font-mono text-xs text-slate/70">{r.key}</span>
         </span>
       ),
     },
@@ -107,26 +110,49 @@ export function SystemSettingsPanel() {
   ];
 
   const edit = editing?.edit;
+  const all = rows ?? [];
+  const here = all.filter((r) => r.edit !== null);
+  const elsewhere = all.filter((r) => r.edit === null);
+  const changed = all.filter((r) => r.updatedAt !== null).sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt)));
+  const shown = tab === 'here' ? here : tab === 'elsewhere' ? elsewhere : changed;
+  const stats: Stat[] = rows
+    ? [
+        { id: 'all', label: t('control.sys.c576.stat.all'), value: String(all.length), note: t('control.sys.c576.stat.all.note'), tone: 'info', href: '/control/system-settings' },
+        { id: 'here', label: t('control.sys.c576.stat.here'), value: String(here.length), note: t('control.sys.c576.stat.here.note'), tone: 'info', href: '/control/system-settings' },
+        { id: 'elsewhere', label: t('control.sys.c576.stat.elsewhere'), value: String(elsewhere.length), note: t('control.sys.c576.stat.elsewhere.note'), tone: 'info', href: '/control/system-settings?tab=elsewhere' },
+        { id: 'changed', label: t('control.sys.c576.stat.changed'), value: String(changed.length), note: t('control.sys.c576.stat.changed.note'), tone: changed.length > 0 ? 'watch' : 'ok', href: '/control/system-settings?tab=changed' },
+        { id: 'hidden', label: t('control.sys.c576.stat.hidden'), value: String(all.filter((r) => r.hidden).length), note: t('control.sys.c576.stat.hidden.note'), tone: 'off' },
+      ]
+    : [];
+  const tabs = [
+    { id: 'here', label: t('control.sys.c576.tab.here'), count: here.length },
+    { id: 'elsewhere', label: t('control.sys.c576.tab.elsewhere'), count: elsewhere.length },
+    { id: 'changed', label: t('control.sys.c576.tab.changed'), count: changed.length, tone: 'watch' as const },
+  ];
   return (
     <section lang={lang} data-system-settings className="flex flex-col gap-4">
+      {rows && <StatStrip stats={stats} label={t('control.sys.c576.stat.aria')} />}
+      <ConsoleTabs tabs={tabs} active={tab} base="/control/system-settings" label={t('control.sys.c576.tabs.aria')} />
       {saved && (
         <p role="status" className="rounded-md border-2 border-emerald-text bg-white px-4 py-3 text-sm font-bold text-emerald-text">
           {t('control.m6.sys.saved', { key: saved })}
         </p>
       )}
-      <Table
-        columns={columns}
-        rows={rows ?? []}
-        getRowId={(r) => r.key}
-        state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
-        errorMessage={t('control.sys.error')}
-        retryAction={
-          <button type="button" className={TAP} onClick={() => void load()}>
-            {t('control.sys.retry')}
-          </button>
-        }
-        emptyTitle={t('control.sys.empty')}
-      />
+      <Panel id="sys-list" title={t(tab === 'here' ? 'control.sys.c576.tab.here' : tab === 'elsewhere' ? 'control.sys.c576.tab.elsewhere' : 'control.sys.c576.tab.changed')} meta={t(tab === 'here' ? 'control.sys.c576.here.about' : tab === 'elsewhere' ? 'control.sys.c576.elsewhere.about' : 'control.sys.c576.changed.about')} flush>
+        <Table
+          columns={columns}
+          rows={shown}
+          getRowId={(r) => r.key}
+          state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
+          errorMessage={t('control.sys.error')}
+          retryAction={
+            <button type="button" className={TAP} onClick={() => void load()}>
+              {t('control.sys.retry')}
+            </button>
+          }
+          emptyTitle={t('control.sys.empty')}
+        />
+      </Panel>
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing ? t('control.m6.sys.changeFor', { key: editing.key }) : ''}>
         {editing && edit && (
           <form

@@ -43,6 +43,8 @@ export function LivePractice({ w, initial }: { w: Words; initial?: { state: Stat
   // The sentences waiting to be read, one after the other; a new generation drops what the last one queued.
   const queue = useRef<Promise<void>>(Promise.resolve());
   const generation = useRef(0);
+  // C654: the reply (by its generation) whose server voice failed: the phone's voice reads the rest of that reply.
+  const fell = useRef(-1);
 
   const switchVoice = (mode: VoiceMode) => {
     voiceRef.current = mode;
@@ -65,8 +67,13 @@ export function LivePractice({ w, initial }: { w: Words; initial?: { state: Stat
   const readAloud = (source: LineSource, text: string, mine = generation.current) => {
     queue.current = queue.current.then(async () => {
       if (generation.current !== mine) return;
-      const spoken = await speakLine(voiceRef.current, source, { text, lang: 'en', rate: 0.9 });
-      if (!spoken.cancelled && spoken.mode !== voiceRef.current) switchVoice(spoken.mode);
+      const using: VoiceMode = fell.current === mine ? 'phone' : voiceRef.current;
+      const spoken = await speakLine(using, source, { text, lang: 'en', rate: 0.9 });
+      if (spoken.cancelled) return;
+      if (spoken.temporary) {
+        fell.current = mine;
+        setVoice('phone');
+      } else if (spoken.mode !== using) switchVoice(spoken.mode);
     });
   };
   useEffect(() => {
@@ -133,6 +140,7 @@ export function LivePractice({ w, initial }: { w: Words; initial?: { state: Stat
     setBusy(true);
     setNote(null);
     silence();
+    setVoice(voiceRef.current);
     const mine = generation.current;
     let error: string | null = null;
     let turn: Turn | null = null;

@@ -91,15 +91,23 @@ export async function HubShell({ module, q = '' }: { module: 'careers' | 'exams_
   if (!on) redirect('/family/future');
   const child = page.child;
   // The approved Future listings for this child's class and state (the plan, step 1), and any older hub entries still published.
-  const future = child ? await familyPageRead(page, (db) => loadFutureCards(db, hub.module, child.classLevel, child.stateCode ?? null, indiaDate())) : { main: [], planAhead: [] };
-  const entries = child ? await familyPageRead(page, (db) => loadHubEntries(db, hub.module, child.classLevel, hub.withState ? (child.stateCode ?? null) : null)) : [];
+  const future = child ? await familyPageRead(page, (db) => loadFutureCards(db, hub.module, child.classLevel, child.stateCode || null, indiaDate())) : { main: [], planAhead: [] };
+  const entries = child ? await familyPageRead(page, (db) => loadHubEntries(db, hub.module, child.classLevel, hub.withState ? (child.stateCode || null) : null)) : [];
   const sections = hubSections(entries, child?.stateCode, hub.withState);
   const hasEntries = sections.national.length > 0 || (sections.state?.entries.length ?? 0) > 0;
   return (
     <div lang={lang} data-hub={hub.module} className="fam-future flex min-h-screen flex-col">
       <SubPageHeader back="/family/future" backLabel={t(lang, 'fam.tab.future')} title={t(lang, hub.title)} />
       <main className="fam-page">
-        {child && <FutureHub cards={future.main} planAhead={future.planAhead} lang={lang} classLevel={child.classLevel} stateCode={child.stateCode ?? null} q={q} path={hub.path} />}
+        {child && hub.withState && !child.stateCode && (
+          <p data-hub-add-state className="rounded-2xl bg-lesson-butter px-4 py-3 text-sm font-semibold text-ink">
+            {t(lang, 'fam.hub.addState')}{' '}
+            <a href="/family/parent" className="inline-flex min-h-[44px] items-center font-extrabold underline">
+              {t(lang, 'fam.hub.addStateLink')}
+            </a>
+          </p>
+        )}
+        {child && <FutureHub cards={future.main} planAhead={future.planAhead} lang={lang} classLevel={child.classLevel} stateCode={child.stateCode || null} q={q} path={hub.path} />}
         {hasEntries && <Section id="national" title={t(lang, 'fam.hub.national')} entries={sections.national} empty={t(lang, 'fam.hub.empty')} path={hub.path} lang={lang} />}
         {hasEntries && sections.state && <Section id="state" title={fill(t(lang, 'fam.hub.yourState'), { state: stateName(lang, sections.state.code, sections.state.name) })} entries={sections.state.entries} empty={t(lang, 'fam.hub.empty')} path={hub.path} lang={lang} />}
       </main>

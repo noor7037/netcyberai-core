@@ -3,15 +3,25 @@
 import { FAMILY_MODULES, type FamilyTab } from '@/lib/contracts/family-modules';
 export { FAMILY_MODULES, type Entitlement, type FamilyModule, type FamilyTab } from '@/lib/contracts/family-modules';
 
-// The bottom dock (C391): the Family tab is gone, the parent area is one door, Parent space under Profile, behind the
-// PIN. The 'family' value stays on FamilyTab only as the module group of the parent-area modules. C513: Draw sits
-// between English and Future. Tech Lab is the sixth tab, directly after English (family.css / tech-lab.css).
-export type DockTab = Exclude<FamilyTab, 'family'>;
-export const TABS: readonly DockTab[] = ['home', 'study', 'english', 'tech', 'draw', 'future'];
+// The bottom dock (C651): Home, Study and Ask, and nothing else to choose from. English, Tech Lab, Draw and Future are
+// areas inside Study, each one tap from its top. The parent area is one door behind the PIN, never a tab (C391). FamilyTab
+// stays what Control groups the modules by.
+export type DockTab = 'home' | 'study' | 'ask';
+export const TABS: readonly DockTab[] = ['home', 'study', 'ask'];
+export type StudySection = Exclude<FamilyTab, 'home' | 'study' | 'family'>;
+export const SECTIONS: readonly StudySection[] = ['english', 'tech', 'draw', 'future'];
 
-// Home is always there; the others when a module of theirs is built and switched on.
-export function visibleTabs(isOn: (flag: string) => boolean): DockTab[] {
-  return TABS.filter((tab) => tab === 'home' || FAMILY_MODULES.some((m) => m.tab === tab && m.built && !m.addOn && isOn(m.flag)));
+const live = (tab: FamilyTab, isOn: (flag: string) => boolean) => FAMILY_MODULES.some((m) => m.tab === tab && m.built && !m.addOn && isOn(m.flag));
+
+// The areas of Study with a built module switched on.
+export function visibleSections(isOn: (flag: string) => boolean): StudySection[] {
+  return SECTIONS.filter((s) => live(s, isOn));
+}
+
+// Home is always there. Study shows while a module of it, or an area inside it, is on; Ask while the tutor is on, and not
+// for Nursery, LKG and UKG, who have no tutor yet.
+export function visibleTabs(isOn: (flag: string) => boolean, o: { prePrimary?: boolean } = {}): DockTab[] {
+  return TABS.filter((tab) => (tab === 'home' ? true : tab === 'study' ? live('study', isOn) || visibleSections(isOn).length > 0 : !o.prePrimary && isOn('understand')));
 }
 
 // Every subject the app knows (C264): src/lib/family/subjects.ts. A child studies the subjects of their class.

@@ -17,7 +17,7 @@ export interface OnboardingStep {
 export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     title: 'Book your free demo',
-    text: 'Tell us about your school. We walk you through NetCyberAI with your own classes and answer every question.',
+    text: 'Tell us about your school. We walk you through SchoolingRoot with your own classes and answer every question.',
     icon: 'chat',
     tone: 'communication',
   },

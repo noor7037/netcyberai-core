@@ -18,8 +18,13 @@ const aiCrawlers = [
   'OAI-SearchBot',
   'ChatGPT-User',
   'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
   'PerplexityBot',
   'Google-Extended',
+  'Applebot-Extended',
+  'Amazonbot',
+  'meta-externalagent',
   'CCBot',
 ];
 

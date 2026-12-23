@@ -20,7 +20,7 @@ export function ModeSwitch({ mode, lang }: { mode: string; lang: string }) {
     setNow(m);
     document.cookie = `nca_mode=${m}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.dataset.ncaMode = m;
-    document.querySelectorAll<HTMLElement>('[data-school-app]').forEach((el) => (el.dataset.ncaMode = m));
+    document.querySelectorAll<HTMLElement>('[data-school-app],[data-control-app]').forEach((el) => (el.dataset.ncaMode = m));
   }
   return (
     <button type="button" onClick={next} aria-label={w[now]} title={w[now]} data-mode-switch={now} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-sapphire text-lg font-bold text-white ring-1 ring-white/30">

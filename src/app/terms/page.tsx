@@ -1,6 +1,6 @@
 import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
-import { companyAddress, companyName, contactEmail } from '@/lib/site-config';
+import { companyAddress, companyName, contactEmail, productName } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 const LAST_UPDATED = '16 September 2026';
@@ -13,7 +13,7 @@ export default function TermsPage() {
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Terms of Use</h1>
         <p className="text-lg text-slate">
-          These terms explain what a visitor may and may not do on {companyName}&rsquo;s public
+          These terms explain what a visitor may and may not do on the {productName} public
           website and its interactive demos, including that all demo content uses example data
           and comes with no warranty. This page is a draft pending legal review, not a finished
           document you should treat as final.
@@ -34,8 +34,8 @@ export default function TermsPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold text-slate">1. Scope</h2>
         <p className="text-base leading-relaxed text-slate">
-          These terms govern your use of the {companyName} public website, including the interactive
-          demos on the homepage and the product tour, operated by {companyName} ({companyAddress}). They do
+          These terms govern your use of the {productName} public website, including the interactive
+          demos on the homepage and the product tour, operated by {companyName} ({companyAddress}); {productName} is a product of {companyName}. They do
           not govern a live school&rsquo;s use of the platform itself, which will be covered by a
           separate service agreement.
         </p>
@@ -63,7 +63,7 @@ export default function TermsPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold text-slate">4. Intellectual property</h2>
         <p className="text-base leading-relaxed text-slate">
-          The {companyName} name, logo, and the content of this website belong to {companyName}
+          The {productName} name, logo, and the content of this website belong to {companyName}
           unless otherwise stated. You may not reproduce or redistribute this content for
           commercial purposes without our written permission.
         </p>

@@ -79,7 +79,7 @@ function Device({ w, d, notices }: { w: Words; d: FocusDeviceView; notices: Focu
 
 export type FocusChildView = { childId: string; firstName: string };
 
-// C538: the lock is its own app, NetCyberAI Focus. On this phone, the parent installs it and connects it with one tap:
+// C538: the lock is its own app, Focus Lock. On this phone, the parent installs it and connects it with one tap:
 // no code to type. Only in the Android app (the FocusLink plugin); a browser is told where to do it.
 function SetUpHere({ w, kids, lang, onPlay }: { w: Words; kids: FocusChildView[]; lang: string; onPlay: boolean }) {
   const router = useRouter();

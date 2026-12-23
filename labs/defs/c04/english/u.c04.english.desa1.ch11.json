@@ -32,8 +32,10 @@
   {
    "n": "11.4",
    "title": "Sentence completion game and women mountaineers",
-   "labs": [],
-   "why_no_lab": "A speaking game and a research task done with friends."
+   "labs": [
+    "c04-english-desa1-ch11-complete-sentences"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -563,6 +565,179 @@
      "say": {
       "en": "Match the rest. Then say how you can protect nature near your home.",
       "hi": "बाकी भी मिलाओ। फिर बताओ कि अपने घर के पास प्रकृति की रक्षा तुम कैसे कर सकते हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch11-complete-sentences",
+   "topic": "11.4",
+   "template": "grammar",
+   "title": {
+    "en": "Complete the sentences",
+    "hi": "वाक्य पूरे करो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "lang": "en",
+    "items": [
+     {
+      "id": "peaks",
+      "sentence": "Minam saw the tall peaks of the ___.",
+      "words": [
+       "Himalayas",
+       "river",
+       "snowman"
+      ],
+      "answer": "Himalayas",
+      "rule": {
+       "en": "The story is set at the foot of the Himalayas.",
+       "hi": "कहानी हिमालय की तराई में है।"
+      }
+     },
+     {
+      "id": "sherpa",
+      "sentence": "Her grandfather was once a ___.",
+      "words": [
+       "Sherpa",
+       "snowman",
+       "journey"
+      ],
+      "answer": "Sherpa",
+      "rule": {
+       "en": "A Sherpa is a mountain guide and climber of the Himalayan region.",
+       "hi": "Sherpa हिमालय के इलाक़े का पहाड़ी मार्गदर्शक और पर्वतारोही होता है।"
+      }
+     },
+     {
+      "id": "journey",
+      "sentence": "They went on a long ___ to the mountains.",
+      "words": [
+       "journey",
+       "memories",
+       "loads"
+      ],
+      "answer": "journey",
+      "rule": {
+       "en": "A journey is a long trip from one place to another.",
+       "hi": "journey एक जगह से दूसरी जगह की लंबी यात्रा है।"
+      }
+     },
+     {
+      "id": "loads",
+      "sentence": "Yaks are used by mountain people to carry heavy ___.",
+      "words": [
+       "loads",
+       "memories",
+       "peaks"
+      ],
+      "answer": "loads",
+      "rule": {
+       "en": "Yaks carry loads, which are heavy things to be carried.",
+       "hi": "yak भार ढोते हैं, यानी भारी चीज़ें।"
+      }
+     },
+     {
+      "id": "memories",
+      "sentence": "Minam made happy ___ with her grandfather in the snow.",
+      "words": [
+       "memories",
+       "journeys",
+       "loads"
+      ],
+      "answer": "memories",
+      "rule": {
+       "en": "Memories are the things you remember later.",
+       "hi": "memories वो बातें हैं जो बाद में याद रहती हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word fits: 'They went on a long ___ to the mountains'?",
+      "hi": "कौन-सा शब्द बैठता है: 'They went on a long ___ to the mountains'?"
+     },
+     "options": [
+      {
+       "id": "journey",
+       "en": "journey",
+       "hi": "journey (यात्रा)"
+      },
+      {
+       "id": "loads",
+       "en": "loads",
+       "hi": "loads (भार)"
+      }
+     ],
+     "answer": "journey"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Type the word that completes the first sentence. Then tap Check.",
+      "hi": "पहला वाक्य पूरा करने वाला शब्द लिखो। फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each word has one job: Himalayas names the mountains, Sherpa names a person, journey is the trip, loads are the heavy things, memories are what you remember.",
+      "hi": "हर शब्द का एक काम है: Himalayas पहाड़ों का नाम, Sherpa इंसान का, journey यात्रा, loads भारी चीज़ें, memories जो याद रहता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word fits: 'They went on a long ___ to the mountains'?",
+        "hi": "कौन-सा शब्द बैठता है: 'They went on a long ___ to the mountains'?"
+       },
+       "options": [
+        {
+         "en": "journey",
+         "hi": "journey (यात्रा)"
+        },
+        {
+         "en": "loads",
+         "hi": "loads (भार)"
+        },
+        {
+         "en": "snowman",
+         "hi": "snowman (बर्फ़ का पुतला)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A journey is a long trip.",
+        "hi": "journey लंबी यात्रा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Loads are things carried.",
+         "hi": "loads ढोई जाने वाली चीज़ें हैं।"
+        },
+        {
+         "en": "A snowman is made of snow.",
+         "hi": "snowman बर्फ़ का बनता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Finish the rest, then write one sentence of your own with 'memories'.",
+      "hi": "बाकी पूरे करो, फिर 'memories' से अपना एक वाक्य लिखो।"
      }
     }
    ]

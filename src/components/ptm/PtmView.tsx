@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { useShownRefresh } from '@/components/dashboards/useShownRefresh';
+import { ListHeader, TabLinks } from '@/components/engagement/parts';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -27,7 +28,7 @@ const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-se
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const sayTime = (t: string) => `${((Number(t.slice(0, 2)) + 11) % 12) + 1}:${t.slice(3, 5)} ${Number(t.slice(0, 2)) < 12 ? 'am' : 'pm'}`;
 
-export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
+export function PtmView({ shownAbove = false, tab }: { shownAbove?: boolean; tab?: string }) {
   const { t, lang } = useT();
   const refreshShown = useShownRefresh(shownAbove);
   const [data, setData] = useState<Data | null>(null);
@@ -37,6 +38,7 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
   const [pick, setPick] = useState<Record<string, string>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(async () => {
@@ -62,6 +64,7 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
     setBusy(false);
     if (!res?.ok) return setNote({ ok: false, text: ERRORS.includes(got?.code) ? t(`ptm.err.${got.code}` as MessageKey, { classes: Array.isArray(got?.classes) ? got.classes.join(', ') : '' }) : t('ptm.err.other') });
     setNote({ ok: true, text: done(got ?? {}) });
+    setCreating(false);
     await load();
     const id = (got?.ptmId as string | undefined) ?? open?.ptm.ptm_id;
     if (id) await show(id);
@@ -75,12 +78,22 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
   const day = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const sayDay = (iso: string) => day.format(new Date(`${iso}T00:00:00Z`));
   const m = open?.ptm;
+  const today = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+  const isComing = (x: Meeting) => x.status !== 'cancelled' && x.held_on >= today;
+  const view = tab === 'past' ? 'past' : 'coming';
+  const comingCount = data.meetings.filter(isComing).length;
+  const shownMeetings = data.meetings.filter((x) => (view === 'coming') === isComing(x));
 
   return (
     <div lang={lang} data-ptm className="flex flex-col gap-4 text-sm text-slate">
       {note && <p role="status" data-ptm-note className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
 
-      {data.mayManage && (
+      <TabLinks
+        label={t('c578f.tabs.label')}
+        current={view}
+        tabs={(['coming', 'past'] as const).map((id) => ({ id, label: t(id === 'coming' ? 'c578f.ptm.tab.coming' : 'c578f.ptm.tab.past'), count: id === 'coming' ? comingCount : null, href: `/app/ptm?tab=${id}${shownAbove ? '&show=coming' : ''}` }))}
+      />
+      {data.mayManage && creating && (
         <section data-ptm-new className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-base font-bold">{t('ptm.new.title')}</h2>
@@ -118,13 +131,21 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
         </section>
       )}
 
-      <section className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
-        <h2 className="text-base font-bold">{t('ptm.list.title')}</h2>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start">
+      <section className={`flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4 ${open ? 'hidden lg:flex' : 'flex'}`}>
+        <ListHeader
+          title={t('ptm.list.title')}
+          action={data.mayManage && (
+            <button type="button" data-ptm-create aria-expanded={creating} className={PRIMARY} onClick={() => setCreating(!creating)}>
+              {t('c578f.ptm.create')}
+            </button>
+          )}
+        />
         {data.meetings.length === 0 ? (
           <p data-ptm-empty className="rounded-md bg-off-white px-3 py-2">{t(data.mayManage ? 'ptm.none' : 'ptm.noneTeacher')}</p>
         ) : (
           <ul className="flex flex-col gap-2">
-            {data.meetings.map((x) => (
+            {shownMeetings.map((x) => (
               <li key={x.ptm_id}>
                 <button type="button" data-ptm-meeting={x.status} aria-pressed={m?.ptm_id === x.ptm_id} className={`flex min-h-[44px] w-full flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-left ${m?.ptm_id === x.ptm_id ? 'border-midnight' : 'border-slate/10'}`} onClick={() => void show(x.ptm_id)}>
                   <Badge variant={VARIANT[x.status]}>{t(`ptm.status.${x.status}` as MessageKey)}</Badge>
@@ -135,10 +156,12 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
             ))}
           </ul>
         )}
+        {data.meetings.length > 0 && shownMeetings.length === 0 && <p className="rounded-md bg-off-white px-3 py-2">{t('c578f.ptm.noneHere')}</p>}
       </section>
 
-      {open && m && (
-        <section data-ptm-open={m.status} className="flex flex-col gap-4 rounded-lg border border-slate/10 bg-white p-4">
+      {open && m ? (
+        <section data-ptm-open={m.status} className="flex min-w-0 flex-col gap-4 rounded-lg border border-slate/10 bg-white p-4">
+          <button type="button" data-ptm-back className="inline-flex min-h-[44px] items-center self-start font-semibold text-sapphire underline lg:hidden" onClick={() => setOpen(null)}>{t('c578f.ptm.back')}</button>
           <div>
             <h2 className="text-base font-bold">{m.title}</h2>
             <p className="text-slate/70">{t('ptm.open.when', { date: sayDay(m.held_on), from: sayTime(m.starts_at), to: sayTime(m.ends_at) })}</p>
@@ -204,7 +227,10 @@ export function PtmView({ shownAbove = false }: { shownAbove?: boolean }) {
             </div>
           ))}
         </section>
+      ) : (
+        <p className="hidden rounded-lg border border-dashed border-slate/20 p-6 text-center lg:block">{t('c578f.ptm.pick')}</p>
       )}
+      </div>
     </div>
   );
 }

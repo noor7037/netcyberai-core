@@ -7,6 +7,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { pageWords } from '@/components/app-shell/page-words';
 import { WordsProvider } from '@/components/app-shell/Words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Family → People (C230-V): the people who use the Family app, so NetCyberAI can serve them and, where a
 // parent agreed, tell them about offers. The founder only (the layout), and only after the authenticator's step (aal2):
@@ -21,7 +22,7 @@ export default async function ControlFamilyPeoplePage({ searchParams }: { search
   const q = parsePeopleQuery(searchParams);
   const people = session && strong ? await withTenantContext(session, (db) => loadFamilyPeople(db, { userId: session.sub, role: session.role }, q)) : null;
   return (
-    <ModulePage title={t(lang, 'control.people.title')} purpose={t(lang, 'control.people.purpose')} about={t(lang, 'control.people.about')} icon="users" tone="turquoise" eyebrow={t(lang, 'group.control')} headerLang={lang}>
+    <ModulePage title={t(lang, 'control.people.title')} purpose={t(lang, 'control.people.purpose')} about={t(lang, 'control.people.about')} {...controlHeader('/control/family', lang)} headerLang={lang}>
       {people ? (
         <WordsProvider words={pageWords(lang, '/control/family/people')}>
           <FamilyPeopleView lang={lang} people={people} q={q} />

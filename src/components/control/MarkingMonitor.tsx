@@ -1,5 +1,6 @@
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { RetryJobButton } from '@/components/control/RetryJobButton';
+import { Panel } from '@/components/control/console/Console';
 import { Badge } from '@/components/ui/Badge';
 import { atLimit, backedUp, markingNeedsALook, type MarkingMonitor as MarkingMonitorData } from '@/lib/control/marking-monitor';
 import { t, type Lang } from '@/lib/i18n';
@@ -38,15 +39,18 @@ export function MarkingMonitor({ data: m, lang, age }: { data: MarkingMonitorDat
   const late = m.schools.filter((s) => backedUp(s, m.backlogAfterMinutes));
   const nothing = m.schools.length === 0 && m.jobs.dead === 0;
   return (
-    <section aria-labelledby="monitoring-marking" data-monitoring-section="marking" data-monitoring-state={look ? 'look' : 'clear'} className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
-      <div className="flex flex-wrap items-center gap-x-2">
-        <h2 id="monitoring-marking" className="text-lg font-bold text-slate">
-          {t(lang, 'monitoring.marking.title')}
-        </h2>
-        <Badge variant={look ? 'danger' : 'success'}>{t(lang, look ? 'monitoring.state.look' : 'monitoring.state.clear')}</Badge>
-        <InfoTip>{t(lang, 'monitoring.marking.how')}</InfoTip>
-      </div>
-
+    <div data-monitoring-section="marking" data-monitoring-state={look ? 'look' : 'clear'} className="min-w-0">
+      <Panel
+        id="monitoring-marking"
+        title={
+          <span className="flex flex-wrap items-center gap-x-2">
+            {t(lang, 'monitoring.marking.title')}
+            <InfoTip>{t(lang, 'monitoring.marking.how')}</InfoTip>
+          </span>
+        }
+        meta={<Badge variant={look ? 'danger' : 'success'}>{t(lang, look ? 'monitoring.state.look' : 'monitoring.state.clear')}</Badge>}
+      >
+        <div className="flex min-w-0 flex-col gap-3">
       {nothing && (
         <div className="rounded-xl border border-dashed border-slate/20 bg-white p-5" data-monitoring-marking-empty>
           <p className="text-base font-bold text-slate">{t(lang, 'monitoring.marking.none.title')}</p>
@@ -104,6 +108,8 @@ export function MarkingMonitor({ data: m, lang, age }: { data: MarkingMonitorDat
         </ul>
       )}
       {m.jobs.dead > m.jobs.listed.length && <p className={NOTE}>{t(lang, 'monitoring.marking.jobs.listed', { shown: m.jobs.listed.length })}</p>}
-    </section>
+        </div>
+      </Panel>
+    </div>
   );
 }

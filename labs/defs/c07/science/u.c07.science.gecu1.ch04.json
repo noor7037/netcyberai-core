@@ -84,206 +84,133 @@
   {
    "id": "c07-science-gecu1-ch04-hammer-pull-ring",
    "topic": "4.1.1",
-   "template": "sort",
+   "template": "matter",
    "title": {
     "en": "Hammer, pull, ring: metal or non-metal?",
-    "hi": "पीटो, खींचो, बजाओ: धातु या अधातु?"
+    "hi": "हथौड़ा, खिंचाव, आवाज़: धातु या अधातु?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "metal",
-      "label": {
-       "en": "Metal",
-       "hi": "धातु"
-      }
-     },
-     {
-      "id": "nonmetal",
-      "label": {
-       "en": "Non-metal",
-       "hi": "अधातु"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "alu",
-      "text": {
-       "en": "An aluminium piece flattens into a sheet when hammered",
-       "hi": "ऐलुमिनियम का टुकड़ा पीटने पर चपटी चादर बन जाता है"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Becoming a sheet when hammered is malleability, a property of metals.",
-       "hi": "पीटने पर चादर बन जाना आघातवर्धनीयता है, जो धातुओं का गुण है।"
-      }
-     },
-     {
-      "id": "vark",
-      "text": {
-       "en": "Silver is beaten into thin foil (vark) for sweets",
-       "hi": "चाँदी को पीटकर मिठाई का पतला वर्क बनाया जाता है"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Silver is so malleable it can be beaten thinner than paper.",
-       "hi": "चाँदी इतनी आघातवर्धनीय है कि उसे कागज़ से भी पतला पीटा जा सकता है।"
-      }
-     },
-     {
-      "id": "coal",
-      "text": {
-       "en": "A piece of coal breaks into bits when hammered",
-       "hi": "कोयले का टुकड़ा पीटने पर टुकड़ों में टूट जाता है"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Coal is mostly carbon, a non-metal. Non-metals are brittle.",
-       "hi": "कोयला ज़्यादातर कार्बन है, जो अधातु है। अधातुएँ भंगुर होती हैं।"
-      }
-     },
-     {
-      "id": "copperwire",
-      "text": {
-       "en": "Copper is drawn into thin wires",
-       "hi": "ताँबे को खींचकर पतले तार बनाए जाते हैं"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Being drawn into wires is ductility, a property of metals.",
-       "hi": "खींचकर तार बनना तन्यता है, जो धातुओं का गुण है।"
-      }
-     },
-     {
-      "id": "pencil",
-      "text": {
-       "en": "Pencil lead (graphite) snaps when you bend it",
-       "hi": "पेंसिल की लीड (ग्रेफ़ाइट) मोड़ने पर टूट जाती है"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Graphite is a form of carbon, a non-metal; it cannot be drawn into wires.",
-       "hi": "ग्रेफ़ाइट कार्बन का एक रूप है, जो अधातु है; उसके तार नहीं बन सकते।"
-      }
-     },
-     {
-      "id": "sulfur",
-      "text": {
-       "en": "Sulfur is a dull yellow powder that crumbles",
-       "hi": "सल्फ़र एक फीका पीला चूर्ण है जो भुरभुरा होता है"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Sulfur is dull and brittle, like most non-metals.",
-       "hi": "सल्फ़र अधिकांश अधातुओं की तरह फीका और भंगुर है।"
-      }
-     },
-     {
-      "id": "bell",
-      "text": {
-       "en": "A school bell rings loudly when struck",
-       "hi": "स्कूल की घंटी मारने पर ज़ोर से बजती है"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Ringing when struck is sonority, a property of metals.",
-       "hi": "मारने पर गूँजती आवाज़ करना ध्वानिकता है, जो धातुओं का गुण है।"
-      }
-     },
-     {
-      "id": "plate",
-      "text": {
-       "en": "A steel plate gives a ringing sound when tapped",
-       "hi": "स्टील की थाली ठोकने पर खनकती है"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Steel is made mostly of iron, a metal, so it is sonorous.",
-       "hi": "स्टील ज़्यादातर लोहे से बनता है, जो धातु है, इसलिए यह ध्वानिक है।"
-      }
-     },
-     {
-      "id": "gold",
-      "text": {
-       "en": "Gold shines brightly even after many years",
-       "hi": "सोना बरसों बाद भी चमकता रहता है"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Metals are lustrous; gold keeps its shine.",
-       "hi": "धातुएँ चमकीली होती हैं; सोना अपनी चमक बनाए रखता है।"
-      }
-     },
-     {
-      "id": "iodine",
-      "text": {
-       "en": "Iodine crystals break easily when pressed",
-       "hi": "आयोडीन के क्रिस्टल दबाने पर आसानी से टूट जाते हैं"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Iodine is a non-metal; it is brittle.",
-       "hi": "आयोडीन एक अधातु है; यह भंगुर है।"
-      }
-     }
+    "mode": "tests",
+    "samples": [
+     "iron",
+     "copper",
+     "aluminium",
+     "sulphur",
+     "charcoal",
+     "graphite"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:alu",
-     "expect": "correct:alu",
+     "target": "sample:iron",
+     "expect": "picked:iron",
      "say": {
-      "en": "Tap the aluminium card, then its group.",
-      "hi": "ऐलुमिनियम वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "Put the iron sample on the bench.",
+      "hi": "लोहे का नमूना मेज़ पर रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:coal",
-     "expect": "correct:coal",
+     "target": "tool:hammer",
+     "expect": "flattened",
      "say": {
-      "en": "Now place the coal card.",
-      "hi": "अब कोयले वाला कार्ड रखो।"
+      "en": "Hammer it.",
+      "hi": "उस पर हथौड़ा मारो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A steel plate rings when tapped. Which group does it belong to?",
-      "hi": "स्टील की थाली ठोकने पर खनकती है। यह किस समूह में जाएगी?"
+      "en": "What will happen when you hammer a lump of sulphur?",
+      "hi": "गंधक के टुकड़े पर हथौड़ा मारोगे तो क्या होगा?"
      },
      "options": [
       {
-       "id": "metal",
-       "en": "Metal",
-       "hi": "धातु"
+       "id": "break",
+       "en": "It breaks into pieces",
+       "hi": "टूटकर टुकड़े हो जाएगा"
       },
       {
-       "id": "nonmetal",
-       "en": "Non-metal",
-       "hi": "अधातु"
+       "id": "flat",
+       "en": "It flattens into a sheet",
+       "hi": "चपटा होकर चादर बन जाएगा"
       }
      ],
-     "answer": "metal"
+     "answer": "break"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "sample:sulphur",
+     "expect": "picked:sulphur",
      "say": {
-      "en": "Sort the rest of the cards, then press Check.",
-      "hi": "बाक़ी कार्ड छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Put sulphur on the bench.",
+      "hi": "गंधक मेज़ पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:hammer",
+     "expect": "shattered",
+     "say": {
+      "en": "Hammer it.",
+      "hi": "उस पर हथौड़ा मारो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:ring",
+     "expect": "thud",
+     "say": {
+      "en": "Drop it on the floor and listen.",
+      "hi": "इसे फ़र्श पर गिराओ और सुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Graphite (pencil lead) is a non-metal. Will it let electricity through?",
+      "hi": "ग्रेफ़ाइट (पेंसिल की लीड) एक अधातु है। क्या इसमें से बिजली बहेगी?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      },
+      {
+       "id": "no",
+       "en": "No, non-metals never conduct",
+       "hi": "नहीं, अधातु कभी बिजली नहीं बहने देतीं"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "sample:graphite",
+     "expect": "picked:graphite",
+     "say": {
+      "en": "Put graphite on the bench.",
+      "hi": "ग्रेफ़ाइट मेज़ पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:circuit",
+     "expect": "conducts",
+     "say": {
+      "en": "Put it in the circuit. Watch the bulb.",
+      "hi": "इसे सर्किट में लगाओ। बल्ब देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Metals can be beaten into sheets (malleable), drawn into wires (ductile), make a ringing sound (sonorous) and shine (lustrous). Non-metals such as carbon, sulfur and iodine are brittle and dull, and they do not ring.",
-      "hi": "धातुओं को पीटकर चादर बनाया जा सकता है (आघातवर्धनीय), खींचकर तार बनाया जा सकता है (तन्य), वे खनकती हैं (ध्वानिक) और चमकती हैं (चमकीली)। कार्बन, सल्फ़र और आयोडीन जैसी अधातुएँ भंगुर और फीकी होती हैं, और खनकती नहीं।"
+      "en": "Metals flatten into sheets when hammered (malleable), draw into wires (ductile), ring when struck (sonorous) and conduct electricity. Non-metals like sulphur and charcoal break, make a dull sound and do not conduct. Graphite is a special non-metal: it conducts electricity, which is why it is used in cells.",
+      "hi": "धातुएँ पीटने पर चादर बनती हैं (आघातवर्ध्य), खींचने पर तार बनती हैं (तन्य), टकराने पर बजती हैं (ध्वानिक) और बिजली बहने देती हैं। गंधक और कोयले जैसी अधातुएँ टूट जाती हैं, धीमी आवाज़ करती हैं और बिजली नहीं बहने देतीं। ग्रेफ़ाइट एक ख़ास अधातु है: इसमें से बिजली बहती है, इसीलिए इसे सेल में लगाया जाता है।"
      }
     },
     {
@@ -291,75 +218,83 @@
      "items": [
       {
        "q": {
-        "en": "Why are temple bells made of metal?",
-        "hi": "मंदिर की घंटियाँ धातु की क्यों बनती हैं?"
+        "en": "Why are cooking pots often made of aluminium or steel?",
+        "hi": "खाना पकाने के बर्तन अक्सर एल्युमिनियम या स्टील के क्यों होते हैं?"
        },
        "options": [
         {
-         "en": "Metals are sonorous",
-         "hi": "धातुएँ ध्वानिक होती हैं"
+         "en": "Metals can be beaten into shape and pass heat well",
+         "hi": "धातुओं को पीटकर आकार दिया जा सकता है और वो गर्मी अच्छे से पहुँचाती हैं"
         },
         {
-         "en": "Metals are brittle",
-         "hi": "धातुएँ भंगुर होती हैं"
+         "en": "Metals are light as paper",
+         "hi": "धातुएँ काग़ज़ जितनी हल्की होती हैं"
         },
         {
-         "en": "Metals are dull",
-         "hi": "धातुएँ फीकी होती हैं"
+         "en": "Metals never get hot",
+         "hi": "धातुएँ कभी गर्म नहीं होतीं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Metals give a ringing sound when struck.",
-        "hi": "धातुएँ मारने पर गूँजती आवाज़ देती हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Brittle things break when struck; metals bend or flatten instead.",
-         "hi": "भंगुर चीज़ें मारने पर टूटती हैं; धातुएँ मुड़ती या चपटी होती हैं।"
+         "en": "Most metals are heavy. Lightness is not the reason.",
+         "hi": "ज़्यादातर धातुएँ भारी होती हैं। हल्कापन वजह नहीं है।"
         },
         {
-         "en": "Metals are shiny, not dull; and shine is not why bells ring.",
-         "hi": "धातुएँ चमकीली होती हैं, फीकी नहीं; और घंटी चमक के कारण नहीं बजती।"
+         "en": "Metals get hot quickly. That is why they cook food.",
+         "hi": "धातुएँ जल्दी गर्म होती हैं। इसीलिए खाना पकता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Metals are malleable and good conductors of heat.",
+        "hi": "धातुएँ आघातवर्ध्य होती हैं और गर्मी की अच्छी चालक होती हैं।"
+       }
       },
       {
        "q": {
-        "en": "Electric wires are made of copper because copper is…",
-        "hi": "बिजली के तार ताँबे के बनते हैं क्योंकि ताँबा…"
+        "en": "A school bell is made of metal. Which property does it use?",
+        "hi": "स्कूल की घंटी धातु की होती है। इसमें धातु का कौन-सा गुण काम आता है?"
        },
        "options": [
         {
-         "en": "ductile and a good conductor",
-         "hi": "तन्य और अच्छा चालक है"
+         "en": "It rings when struck",
+         "hi": "टकराने पर बजती है"
         },
         {
-         "en": "brittle",
-         "hi": "भंगुर है"
+         "en": "It conducts electricity",
+         "hi": "बिजली बहने देती है"
+        },
+        {
+         "en": "It draws into wires",
+         "hi": "खिंचकर तार बनती है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Copper can be drawn into wires and lets current pass easily.",
-        "hi": "ताँबे के तार बनाए जा सकते हैं और यह धारा को आसानी से जाने देता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A brittle material would snap; it could not be drawn into a wire.",
-         "hi": "भंगुर पदार्थ टूट जाता; उसका तार नहीं बन सकता।"
+         "en": "A bell needs sound, not current.",
+         "hi": "घंटी को आवाज़ चाहिए, बिजली नहीं।"
+        },
+        {
+         "en": "A bell is not a wire.",
+         "hi": "घंटी तार नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Metals are sonorous: they ring.",
+        "hi": "धातुएँ ध्वानिक होती हैं: वे बजती हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Look around your home: find one thing that is malleable, one that is ductile and one that is sonorous.",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। घर में ढूँढो: एक आघातवर्धनीय, एक तन्य और एक ध्वानिक चीज़।"
+      "en": "Test every sample with all four tools and fill the table. Which non-metal broke one rule?",
+      "hi": "हर नमूने को चारों औज़ारों से जाँचो और तालिका भरो। किस अधातु ने एक नियम तोड़ा?"
      }
     }
    ]
@@ -620,168 +555,72 @@
   {
    "id": "c07-science-gecu1-ch04-will-it-rust",
    "topic": "4.2",
-   "template": "sort",
+   "template": "matter",
    "title": {
     "en": "Will it rust?",
-    "hi": "क्या इसमें जंग लगेगी?"
+    "hi": "क्या इस पर ज़ंग लगेगा?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "rust",
-      "label": {
-       "en": "It rusts",
-       "hi": "जंग लगेगी"
-      }
-     },
-     {
-      "id": "norust",
-      "label": {
-       "en": "It does not rust",
-       "hi": "जंग नहीं लगेगी"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "open",
-      "text": {
-       "en": "An iron nail half in water in an open bottle",
-       "hi": "खुली बोतल में आधे पानी में डूबी लोहे की कील"
-      },
-      "bin": "rust",
-      "why": {
-       "en": "The nail has both air and water, so it rusts.",
-       "hi": "कील को हवा और पानी दोनों मिलते हैं, इसलिए जंग लगती है।"
-      }
-     },
-     {
-      "id": "dry",
-      "text": {
-       "en": "A nail in a closed bottle with silica gel",
-       "hi": "सिलिका जेल वाली बंद बोतल में कील"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "Silica gel keeps the air dry. Air alone does not rust iron.",
-       "hi": "सिलिका जेल हवा को सूखा रखता है। अकेली हवा से लोहे में जंग नहीं लगती।"
-      }
-     },
-     {
-      "id": "oil",
-      "text": {
-       "en": "A nail under boiled water with oil on top",
-       "hi": "ऊपर तेल की परत वाले उबले पानी में डूबी कील"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "Boiling removes the air from water and the oil keeps air out. Water alone does not rust iron.",
-       "hi": "उबालने से पानी की हवा निकल जाती है और तेल हवा को अंदर नहीं आने देता। अकेले पानी से जंग नहीं लगती।"
-      }
-     },
-     {
-      "id": "gate",
-      "text": {
-       "en": "An unpainted iron gate in the monsoon",
-       "hi": "मानसून में बिना रंग का लोहे का गेट"
-      },
-      "bin": "rust",
-      "why": {
-       "en": "Moist air reaches the bare iron, so it rusts.",
-       "hi": "नम हवा खुले लोहे तक पहुँचती है, इसलिए जंग लगती है।"
-      }
-     },
-     {
-      "id": "paint",
-      "text": {
-       "en": "A freshly painted iron grill",
-       "hi": "अभी-अभी रंगी हुई लोहे की जाली"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "Paint keeps air and water away from the iron.",
-       "hi": "रंग हवा और पानी को लोहे से दूर रखता है।"
-      }
-     },
-     {
-      "id": "chain",
-      "text": {
-       "en": "An oiled bicycle chain",
-       "hi": "तेल लगी साइकिल की चेन"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "A layer of oil or grease keeps moist air off.",
-       "hi": "तेल या ग्रीस की परत नम हवा को दूर रखती है।"
-      }
-     },
-     {
-      "id": "zinc",
-      "text": {
-       "en": "An iron pipe coated with zinc",
-       "hi": "ज़िंक की परत चढ़ा लोहे का पाइप"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "A zinc coat (galvanisation) protects the iron.",
-       "hi": "ज़िंक की परत (यशदलेपन) लोहे की रक्षा करती है।"
-      }
-     },
-     {
-      "id": "tawa",
-      "text": {
-       "en": "A wet iron tawa left overnight",
-       "hi": "रात भर गीला छोड़ा गया लोहे का तवा"
-      },
-      "bin": "rust",
-      "why": {
-       "en": "Water and air together act on the iron.",
-       "hi": "पानी और हवा मिलकर लोहे पर असर करते हैं।"
-      }
-     },
-     {
-      "id": "bucket",
-      "text": {
-       "en": "An iron bucket left in the rain",
-       "hi": "बारिश में छोड़ी गई लोहे की बाल्टी"
-      },
-      "bin": "rust",
-      "why": {
-       "en": "Rain and air together make iron rust.",
-       "hi": "बारिश और हवा मिलकर लोहे में जंग लगाते हैं।"
-      }
-     },
-     {
-      "id": "pillar",
-      "text": {
-       "en": "The Iron Pillar of Delhi",
-       "hi": "दिल्ली का लौह स्तंभ"
-      },
-      "bin": "norust",
-      "why": {
-       "en": "It was made over 1600 years ago in a way that resists rusting.",
-       "hi": "यह 1600 से अधिक वर्ष पहले ऐसे बनाया गया कि इसमें जंग नहीं लगती।"
-      }
-     }
+    "mode": "rust",
+    "tubes": [
+     "wet",
+     "dry",
+     "boiled",
+     "salt",
+     "painted"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:open",
-     "expect": "correct:open",
+     "kind": "predict",
      "say": {
-      "en": "Tap the card about the open bottle, then its group.",
-      "hi": "खुली बोतल वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "Which nail do you think will rust first?",
+      "hi": "तुम्हारे हिसाब से किस कील पर सबसे पहले ज़ंग लगेगा?"
+     },
+     "options": [
+      {
+       "id": "salt",
+       "en": "Salty water and air",
+       "hi": "नमकीन पानी और हवा"
+      },
+      {
+       "id": "wet",
+       "en": "Air and water",
+       "hi": "हवा और पानी"
+      },
+      {
+       "id": "dry",
+       "en": "Dry air only",
+       "hi": "सिर्फ़ सूखी हवा"
+      }
+     ],
+     "answer": "salt"
+    },
+    {
+     "kind": "do",
+     "target": "slider:days",
+     "expect": "rusted:salt",
+     "say": {
+      "en": "Move the days forward slowly. Watch the nails.",
+      "hi": "दिन धीरे-धीरे आगे बढ़ाओ। कीलों को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:days",
+     "expect": "rusted:wet",
+     "say": {
+      "en": "Keep going until the nail in plain water and air rusts too.",
+      "hi": "आगे बढ़ते रहो, जब तक हवा और सादे पानी वाली कील पर भी ज़ंग न लगे।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A nail is kept in a closed bottle with silica gel, which makes the air dry. Will it rust?",
-      "hi": "एक कील को सिलिका जेल वाली बंद बोतल में रखा गया है, जो हवा को सूखा करता है। क्या जंग लगेगी?"
+      "en": "After 10 days, will the nail in dry air have rusted?",
+      "hi": "10 दिन बाद क्या सूखी हवा वाली कील पर ज़ंग लगा होगा?"
      },
      "options": [
       {
@@ -791,35 +630,26 @@
       },
       {
        "id": "yes",
-       "en": "Yes",
-       "hi": "हाँ"
+       "en": "Yes, a little",
+       "hi": "हाँ, थोड़ा"
       }
      ],
      "answer": "no"
     },
     {
      "kind": "do",
-     "target": "card:dry",
-     "expect": "correct:dry",
+     "target": "slider:days",
+     "expect": "no-rust:dry",
      "say": {
-      "en": "Place the silica gel card.",
-      "hi": "सिलिका जेल वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Go to day 7 or later and check the dry tube.",
+      "hi": "दिन 7 या उसके बाद तक जाओ और सूखी नली देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Iron rusts only when it gets both air and water, that is, moist air. Rust is a brown, flaky new substance. Paint, oil, grease and a zinc coat stop rusting by keeping moist air away. Other metals also corrode: copper gets a green coat and silver turns black.",
-      "hi": "लोहे में जंग तभी लगती है जब उसे हवा और पानी दोनों, यानी नम हवा, मिले। जंग एक भूरा, परतदार नया पदार्थ है। रंग, तेल, ग्रीस और ज़िंक की परत नम हवा को दूर रखकर जंग रोकते हैं। दूसरी धातुएँ भी संक्षारित होती हैं: ताँबे पर हरी परत चढ़ती है और चाँदी काली पड़ जाती है।"
+      "en": "Rust is a new substance, so rusting is a chemical change. Iron rusts only when it gets both air and water. In dry air there is no water. In boiled water covered with oil there is almost no air. Salt water makes rusting faster, which is why things rust quickly near the sea. Paint keeps air and water away from the iron.",
+      "hi": "ज़ंग एक नया पदार्थ है, इसलिए ज़ंग लगना रासायनिक बदलाव है। लोहे पर ज़ंग तभी लगता है जब उसे हवा और पानी दोनों मिलें। सूखी हवा में पानी नहीं होता। तेल से ढके उबले पानी में लगभग हवा नहीं होती। नमकीन पानी ज़ंग जल्दी लगाता है, इसीलिए समुद्र के पास चीज़ों पर जल्दी ज़ंग लगता है। पेंट हवा और पानी को लोहे से दूर रखता है।"
      }
     },
     {
@@ -827,75 +657,83 @@
      "items": [
       {
        "q": {
-        "en": "What does iron need to rust?",
-        "hi": "लोहे में जंग लगने के लिए क्या चाहिए?"
+        "en": "Why is a new iron gate painted?",
+        "hi": "लोहे के नए गेट पर पेंट क्यों किया जाता है?"
        },
        "options": [
         {
-         "en": "Both air and water",
-         "hi": "हवा और पानी दोनों"
+         "en": "To keep air and water away from the iron",
+         "hi": "ताकि हवा और पानी लोहे तक न पहुँचें"
         },
         {
-         "en": "Air only",
-         "hi": "केवल हवा"
+         "en": "To make it heavier",
+         "hi": "ताकि वो भारी हो जाए"
         },
         {
-         "en": "Water only",
-         "hi": "केवल पानी"
+         "en": "To make it conduct",
+         "hi": "ताकि उसमें से बिजली बहे"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Only the nail with both air and water rusted.",
-        "hi": "केवल वही कील जंग खाई जिसे हवा और पानी दोनों मिले।"
-       },
        "wrong": [
         "",
         {
-         "en": "The nail in dry air with silica gel did not rust.",
-         "hi": "सिलिका जेल वाली सूखी हवा में रखी कील में जंग नहीं लगी।"
+         "en": "Paint adds almost no weight and that is not its job.",
+         "hi": "पेंट से वज़न लगभग नहीं बढ़ता और ये उसका काम भी नहीं है।"
         },
         {
-         "en": "The nail under boiled water with oil (no air) did not rust.",
-         "hi": "तेल वाले उबले पानी (बिना हवा) में रखी कील में जंग नहीं लगी।"
+         "en": "Paint has nothing to do with electricity here.",
+         "hi": "यहाँ पेंट का बिजली से कोई लेना-देना नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Paint stops rust by blocking air and water.",
+        "hi": "पेंट हवा और पानी को रोककर ज़ंग से बचाता है।"
+       }
       },
       {
        "q": {
-        "en": "Why do we paint iron gates?",
-        "hi": "हम लोहे के गेट को रंग क्यों करते हैं?"
+        "en": "In which town will an iron bicycle rust fastest?",
+        "hi": "लोहे की साइकिल किस शहर में सबसे जल्दी ज़ंग खाएगी?"
        },
        "options": [
         {
-         "en": "To keep moist air away from the iron",
-         "hi": "लोहे से नम हवा को दूर रखने के लिए"
+         "en": "A rainy town by the sea",
+         "hi": "समुद्र किनारे का बारिश वाला शहर"
         },
         {
-         "en": "To make the iron heavier",
-         "hi": "लोहे को भारी करने के लिए"
+         "en": "A dry desert town",
+         "hi": "सूखे रेगिस्तान का शहर"
+        },
+        {
+         "en": "A cold, dry hill town",
+         "hi": "ठंडा, सूखा पहाड़ी शहर"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Paint is a protective layer against rusting.",
-        "hi": "रंग जंग से बचाने वाली परत है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Paint adds almost no weight; it protects the surface.",
-         "hi": "रंग से भार लगभग नहीं बढ़ता; यह सतह की रक्षा करता है।"
+         "en": "Little water in the air means slow rusting.",
+         "hi": "हवा में पानी कम हो तो ज़ंग धीरे लगता है।"
+        },
+        {
+         "en": "Cold and dry air slows rusting.",
+         "hi": "ठंडी और सूखी हवा ज़ंग को धीमा करती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Water plus salt in the air makes iron rust fastest.",
+        "hi": "हवा में पानी और नमक दोनों हों तो लोहे पर सबसे जल्दी ज़ंग लगता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. At home, look for one iron object that is rusting and think how it could be protected.",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। घर में जंग खाती कोई लोहे की चीज़ ढूँढो और सोचो कि उसे कैसे बचाया जा सकता है।"
+      "en": "Press Play the days and watch all five tubes together. Look around your home for rust and think about which tube it is like.",
+      "hi": "\"दिन चलाओ\" दबाकर पाँचों नलियाँ साथ देखो। घर में ज़ंग ढूँढो और सोचो वो किस नली जैसा है।"
      }
     }
    ]
@@ -1027,14 +865,14 @@
         "",
         {
          "en": "It would stay blue only in a basic or neutral solution; a non-metal oxide makes an acid.",
-         "hi": "यह केवल क्षारीय या उदासीन विलयन में नीला रहता; अधातु ऑक्साइड अम्ल बनाता है।"
+         "hi": "यह सिर्फ़ क्षारीय या उदासीन विलयन में नीला रहता; अधातु ऑक्साइड अम्ल बनाता है।"
         }
        ]
       },
       {
        "q": {
         "en": "Why is the burning of magnesium shown only by the teacher?",
-        "hi": "मैग्नीशियम जलाना केवल शिक्षक ही क्यों दिखाते हैं?"
+        "hi": "मैग्नीशियम जलाना सिर्फ़ शिक्षक ही क्यों दिखाते हैं?"
        },
        "options": [
         {
@@ -1073,7 +911,7 @@
   {
    "id": "c07-science-gecu1-ch04-element-sort",
    "topic": "4.4",
-   "template": "sort",
+   "template": "matter",
    "title": {
     "en": "Metal, non-metal or not an element?",
     "hi": "धातु, अधातु या तत्व ही नहीं?"
@@ -1081,229 +919,125 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "metal",
-      "label": {
-       "en": "Metal",
-       "hi": "धातु"
-      }
-     },
-     {
-      "id": "nonmetal",
-      "label": {
-       "en": "Non-metal",
-       "hi": "अधातु"
-      }
-     },
-     {
-      "id": "none",
-      "label": {
-       "en": "Not an element",
-       "hi": "तत्व नहीं"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "iron",
-      "text": {
-       "en": "Iron",
-       "hi": "लोहा"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Iron is hard, shiny, malleable and conducts. It is a metal.",
-       "hi": "लोहा कठोर, चमकीला, आघातवर्धनीय और चालक है। यह धातु है।"
-      }
-     },
-     {
-      "id": "copper",
-      "text": {
-       "en": "Copper",
-       "hi": "ताँबा"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Copper is ductile and a very good conductor.",
-       "hi": "ताँबा तन्य और बहुत अच्छा चालक है।"
-      }
-     },
-     {
-      "id": "aluminium",
-      "text": {
-       "en": "Aluminium",
-       "hi": "ऐलुमिनियम"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Aluminium is a light metal used for foil and utensils.",
-       "hi": "ऐलुमिनियम हल्की धातु है, जिससे पन्नी और बर्तन बनते हैं।"
-      }
-     },
-     {
-      "id": "sodium",
-      "text": {
-       "en": "Sodium (kept in kerosene)",
-       "hi": "सोडियम (केरोसिन में रखा जाता है)"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Sodium is a metal that reacts strongly with air and water.",
-       "hi": "सोडियम एक धातु है जो हवा और पानी से तेज़ी से अभिक्रिया करती है।"
-      }
-     },
-     {
-      "id": "sulfur",
-      "text": {
-       "en": "Sulfur",
-       "hi": "सल्फ़र"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Sulfur is dull, brittle and does not conduct.",
-       "hi": "सल्फ़र फीका, भंगुर और कुचालक है।"
-      }
-     },
-     {
-      "id": "carbon",
-      "text": {
-       "en": "Carbon (coal, graphite)",
-       "hi": "कार्बन (कोयला, ग्रेफ़ाइट)"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Carbon is a non-metal, the building block of living things.",
-       "hi": "कार्बन एक अधातु है, सजीवों की मूल इकाई।"
-      }
-     },
-     {
-      "id": "oxygen",
-      "text": {
-       "en": "Oxygen",
-       "hi": "ऑक्सीजन"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Oxygen is a non-metal gas that we breathe.",
-       "hi": "ऑक्सीजन एक अधातु गैस है जिसे हम साँस में लेते हैं।"
-      }
-     },
-     {
-      "id": "phos",
-      "text": {
-       "en": "Phosphorus (kept in water)",
-       "hi": "फ़ॉस्फ़ोरस (पानी में रखा जाता है)"
-      },
-      "bin": "nonmetal",
-      "why": {
-       "en": "Phosphorus is a non-metal that catches fire in air.",
-       "hi": "फ़ॉस्फ़ोरस एक अधातु है जो हवा में आग पकड़ लेती है।"
-      }
-     },
-     {
-      "id": "plastic",
-      "text": {
-       "en": "Plastic",
-       "hi": "प्लास्टिक"
-      },
-      "bin": "none",
-      "why": {
-       "en": "Plastic is made of many substances joined; it is not an element.",
-       "hi": "प्लास्टिक कई पदार्थों से मिलकर बनता है; यह तत्व नहीं है।"
-      }
-     },
-     {
-      "id": "wood",
-      "text": {
-       "en": "Wood",
-       "hi": "लकड़ी"
-      },
-      "bin": "none",
-      "why": {
-       "en": "Wood is a mixture of many substances, not an element.",
-       "hi": "लकड़ी कई पदार्थों का मिश्रण है, तत्व नहीं।"
-      }
-     },
-     {
-      "id": "glass",
-      "text": {
-       "en": "Glass",
-       "hi": "काँच"
-      },
-      "bin": "none",
-      "why": {
-       "en": "Glass is made from sand and other substances; it is not an element.",
-       "hi": "काँच रेत और दूसरे पदार्थों से बनता है; यह तत्व नहीं है।"
-      }
-     },
-     {
-      "id": "rubber",
-      "text": {
-       "en": "Rubber",
-       "hi": "रबड़"
-      },
-      "bin": "none",
-      "why": {
-       "en": "Rubber is not an element, so it is neither metal nor non-metal.",
-       "hi": "रबड़ तत्व नहीं है, इसलिए न धातु है, न अधातु।"
-      }
-     }
+    "mode": "tests",
+    "samples": [
+     "copper",
+     "iron",
+     "sulphur",
+     "charcoal",
+     "brass",
+     "salt"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:iron",
-     "expect": "correct:iron",
+     "target": "sample:copper",
+     "expect": "picked:copper",
      "say": {
-      "en": "Tap Iron, then its group.",
-      "hi": "'लोहा' पर टैप करो, फिर उसके समूह पर।"
+      "en": "Put copper on the bench.",
+      "hi": "ताँबा मेज़ पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:inside",
+     "expect": "inside:element",
+     "say": {
+      "en": "Look inside it. How many kinds of atom do you see?",
+      "hi": "इसके अंदर झाँको। कितनी तरह के परमाणु दिखते हैं?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Plastic does not conduct electricity. Is it a non-metal?",
-      "hi": "प्लास्टिक विद्युत का चालक नहीं है। क्या यह अधातु है?"
+      "en": "Brass shines and rings like a metal. Is it an element?",
+      "hi": "पीतल धातु की तरह चमकता और बजता है। क्या ये एक तत्व है?"
      },
      "options": [
       {
-       "id": "none",
-       "en": "No, it is not an element at all",
-       "hi": "नहीं, यह तत्व ही नहीं है"
+       "id": "no",
+       "en": "No, it is a mix of metals",
+       "hi": "नहीं, ये धातुओं का मिश्रण है"
       },
       {
        "id": "yes",
-       "en": "Yes, it is a non-metal",
-       "hi": "हाँ, यह अधातु है"
+       "en": "Yes, it is a metal element",
+       "hi": "हाँ, ये एक धातु तत्व है"
       }
      ],
-     "answer": "none"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "card:plastic",
-     "expect": "correct:plastic",
+     "target": "sample:brass",
+     "expect": "picked:brass",
      "say": {
-      "en": "Place the plastic card.",
-      "hi": "प्लास्टिक वाला कार्ड रखो।"
+      "en": "Put brass on the bench.",
+      "hi": "पीतल मेज़ पर रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "tool:inside",
+     "expect": "inside:mixture",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Look inside the brass.",
+      "hi": "पीतल के अंदर झाँको।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:hammer",
+     "expect": "flattened",
+     "say": {
+      "en": "Now hammer the brass.",
+      "hi": "अब पीतल पर हथौड़ा मारो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Common salt is made from sodium and chlorine. Is it an element?",
+      "hi": "नमक सोडियम और क्लोरीन से बनता है। क्या ये एक तत्व है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
+      },
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "sample:salt",
+     "expect": "picked:salt",
+     "say": {
+      "en": "Put salt on the bench.",
+      "hi": "नमक मेज़ पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:inside",
+     "expect": "inside:compound",
+     "say": {
+      "en": "Look inside the salt.",
+      "hi": "नमक के अंदर झाँको।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Metals and non-metals are elements, substances that cannot be broken into simpler substances. About 118 elements are known. Plastic, glass, wood and rubber are made of many substances, so they are neither metals nor non-metals, even though they do not conduct.",
-      "hi": "धातुएँ और अधातुएँ तत्व हैं, यानी ऐसे पदार्थ जिन्हें और सरल पदार्थों में नहीं तोड़ा जा सकता। लगभग 118 तत्व ज्ञात हैं। प्लास्टिक, काँच, लकड़ी और रबड़ कई पदार्थों से बने हैं, इसलिए वे न धातु हैं न अधातु, भले ही वे चालक न हों।"
+      "en": "An element is made of only one kind of atom. Copper, iron, sulphur and carbon are elements. Brass is an alloy: copper and zinc mixed together. It behaves like a metal but it is not an element. Salt is a compound: sodium and chlorine joined in a fixed pattern, with new properties of its own.",
+      "hi": "तत्व सिर्फ़ एक तरह के परमाणुओं से बनता है। ताँबा, लोहा, गंधक और कार्बन तत्व हैं। पीतल मिश्रधातु है: ताँबा और जस्ता मिले हुए। ये धातु जैसा बर्ताव करता है पर तत्व नहीं है। नमक यौगिक है: सोडियम और क्लोरीन एक तय तरीक़े से जुड़े हुए, और इसके अपने नए गुण हैं।"
      }
     },
     {
@@ -1311,47 +1045,83 @@
      "items": [
       {
        "q": {
-        "en": "Why is sodium stored in kerosene?",
-        "hi": "सोडियम को केरोसिन में क्यों रखा जाता है?"
+        "en": "Which of these is an element?",
+        "hi": "इनमें से कौन-सा एक तत्व है?"
        },
        "options": [
         {
-         "en": "It reacts strongly with air and water",
-         "hi": "यह हवा और पानी से तेज़ी से अभिक्रिया करता है"
+         "en": "Sulphur",
+         "hi": "गंधक"
         },
         {
-         "en": "It is a non-metal",
-         "hi": "यह एक अधातु है"
+         "en": "Brass",
+         "hi": "पीतल"
         },
         {
-         "en": "It melts in air",
-         "hi": "यह हवा में पिघल जाता है"
+         "en": "Common salt",
+         "hi": "नमक"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Kerosene keeps air and moisture away from it.",
-        "hi": "केरोसिन हवा और नमी को उससे दूर रखता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Sodium is a metal, not a non-metal.",
-         "hi": "सोडियम धातु है, अधातु नहीं।"
+         "en": "Brass is a mixture of copper and zinc.",
+         "hi": "पीतल ताँबे और जस्ते का मिश्रण है।"
         },
         {
-         "en": "It does not melt in air; it reacts and gets very hot.",
-         "hi": "यह हवा में पिघलता नहीं; अभिक्रिया करके बहुत गर्म हो जाता है।"
+         "en": "Salt is a compound of sodium and chlorine.",
+         "hi": "नमक सोडियम और क्लोरीन का यौगिक है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Sulphur has only one kind of atom.",
+        "hi": "गंधक में सिर्फ़ एक तरह के परमाणु होते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why is steel (iron with a little carbon) not an element?",
+        "hi": "स्टील (लोहा और थोड़ा कार्बन) तत्व क्यों नहीं है?"
+       },
+       "options": [
+        {
+         "en": "It has more than one kind of atom",
+         "hi": "इसमें एक से ज़्यादा तरह के परमाणु हैं"
+        },
+        {
+         "en": "It is not shiny",
+         "hi": "ये चमकीला नहीं है"
+        },
+        {
+         "en": "It does not conduct",
+         "hi": "इसमें से बिजली नहीं बहती"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Steel is shiny. Shine does not decide this.",
+         "hi": "स्टील चमकीला होता है। चमक से ये तय नहीं होता।"
+        },
+        {
+         "en": "Steel conducts electricity well.",
+         "hi": "स्टील में से बिजली अच्छे से बहती है।"
+        }
+       ],
+       "why": {
+        "en": "Steel is an alloy, a mixture of iron and carbon.",
+        "hi": "स्टील एक मिश्रधातु है, लोहे और कार्बन का मिश्रण।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Can you name one more metal and one more non-metal from daily life?",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। क्या तुम दैनिक जीवन से एक और धातु और एक और अधातु का नाम बता सकते हो?"
+      "en": "Look inside every sample and test it. Sort them into metals, non-metals and not elements.",
+      "hi": "हर नमूने के अंदर झाँको और जाँचो। उन्हें धातु, अधातु और तत्व-नहीं में बाँटो।"
      }
     }
    ]
@@ -1359,151 +1129,90 @@
   {
    "id": "c07-science-gecu1-ch04-nonmetal-uses",
    "topic": "4.5",
-   "template": "match",
+   "template": "matter",
    "title": {
     "en": "Non-metals we cannot live without",
-    "hi": "अधातुएँ जिनके बिना जीवन नहीं"
+    "hi": "वो अधातुएँ जिनके बिना हम जी नहीं सकते"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "oxygen",
-      "left": {
-       "en": "Oxygen",
-       "hi": "ऑक्सीजन"
-      },
-      "right": {
-       "en": "We breathe it in to stay alive",
-       "hi": "जीवित रहने के लिए हम इसे साँस में लेते हैं"
-      },
-      "why": {
-       "en": "All animals and plants need oxygen to get energy from food.",
-       "hi": "सभी जंतुओं और पौधों को भोजन से ऊर्जा पाने के लिए ऑक्सीजन चाहिए।"
-      }
-     },
-     {
-      "id": "carbon",
-      "left": {
-       "en": "Carbon",
-       "hi": "कार्बन"
-      },
-      "right": {
-       "en": "Building block of proteins, fats and carbohydrates",
-       "hi": "प्रोटीन, वसा और कार्बोहाइड्रेट की मूल इकाई"
-      },
-      "why": {
-       "en": "Every living thing is built with carbon.",
-       "hi": "हर सजीव कार्बन से बना है।"
-      }
-     },
-     {
-      "id": "nitrogen",
-      "left": {
-       "en": "Nitrogen",
-       "hi": "नाइट्रोजन"
-      },
-      "right": {
-       "en": "Used to make fertilisers for plants",
-       "hi": "पौधों के लिए उर्वरक बनाने में उपयोग"
-      },
-      "why": {
-       "en": "Plants need nitrogen to grow.",
-       "hi": "पौधों को बढ़ने के लिए नाइट्रोजन चाहिए।"
-      }
-     },
-     {
-      "id": "chlorine",
-      "left": {
-       "en": "Chlorine",
-       "hi": "क्लोरीन"
-      },
-      "right": {
-       "en": "Used to make drinking water safe",
-       "hi": "पीने का पानी सुरक्षित बनाने में उपयोग"
-      },
-      "why": {
-       "en": "Chlorine kills germs in water.",
-       "hi": "क्लोरीन पानी के कीटाणु मारती है।"
-      }
-     },
-     {
-      "id": "iodine",
-      "left": {
-       "en": "Iodine",
-       "hi": "आयोडीन"
-      },
-      "right": {
-       "en": "Its solution is put on wounds as an antiseptic",
-       "hi": "इसका घोल घाव पर रोगाणुरोधक के रूप में लगाया जाता है"
-      },
-      "why": {
-       "en": "Iodine solution stops germs growing in a cut.",
-       "hi": "आयोडीन का घोल कटी जगह पर कीटाणु बढ़ने से रोकता है।"
-      }
-     }
+    "mode": "uses",
+    "nonmetals": [
+     "oxygen",
+     "nitrogen",
+     "carbon",
+     "chlorine",
+     "iodine"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:oxygen",
-     "expect": "matched:oxygen",
+     "target": "nm:oxygen",
+     "expect": "off:oxygen",
      "say": {
-      "en": "Tap Oxygen, then its use.",
-      "hi": "'ऑक्सीजन' पर टैप करो, फिर उसके उपयोग पर।"
+      "en": "Switch off oxygen. Watch the person and the stove.",
+      "hi": "ऑक्सीजन बंद करो। इंसान और चूल्हे को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "nm:oxygen",
+     "expect": "on:oxygen",
+     "say": {
+      "en": "Switch oxygen back on.",
+      "hi": "ऑक्सीजन फिर चालू करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which non-metal is used to make drinking water safe?",
-      "hi": "पीने का पानी सुरक्षित बनाने में कौन-सी अधातु काम आती है?"
+      "en": "What happens to city tap water if no chlorine is added?",
+      "hi": "शहर के नल के पानी में क्लोरीन न मिलाएँ तो क्या होगा?"
      },
      "options": [
       {
-       "id": "chlorine",
-       "en": "Chlorine",
-       "hi": "क्लोरीन"
+       "id": "germs",
+       "en": "Germs can grow in it",
+       "hi": "उसमें कीटाणु पनप सकते हैं"
       },
       {
-       "id": "carbon",
-       "en": "Carbon",
-       "hi": "कार्बन"
+       "id": "taste",
+       "en": "It tastes sweeter",
+       "hi": "वो ज़्यादा मीठा लगेगा"
       },
       {
-       "id": "sulfur",
-       "en": "Sulfur",
-       "hi": "सल्फ़र"
+       "id": "nothing",
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलेगा"
       }
      ],
-     "answer": "chlorine"
+     "answer": "germs"
     },
     {
      "kind": "do",
-     "target": "left:chlorine",
-     "expect": "matched:chlorine",
+     "target": "nm:chlorine",
+     "expect": "off:chlorine",
      "say": {
-      "en": "Match chlorine.",
-      "hi": "क्लोरीन को मिलाओ।"
+      "en": "Switch off chlorine.",
+      "hi": "क्लोरीन बंद करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "nm:nitrogen",
+     "expect": "off:nitrogen",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर 'जाँचो' दबाओ।"
+      "en": "Switch off nitrogen. Watch the crop.",
+      "hi": "नाइट्रोजन बंद करो। फ़सल देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Metals are useful, but so are non-metals. We breathe oxygen, our bodies are built of carbon, crops need nitrogen, chlorine cleans water and iodine protects cuts. Both kinds of elements matter in daily life.",
-      "hi": "धातुएँ उपयोगी हैं, पर अधातुएँ भी। हम ऑक्सीजन साँस में लेते हैं, हमारा शरीर कार्बन से बना है, फ़सलों को नाइट्रोजन चाहिए, क्लोरीन पानी साफ़ करती है और आयोडीन घावों की रक्षा करती है। दैनिक जीवन में दोनों तरह के तत्व महत्त्वपूर्ण हैं।"
+      "en": "Non-metals are not shiny or strong, but we depend on them. We breathe oxygen and fuels need it to burn. Plants need nitrogen, which fertilisers give. Carbon is in all food and every living thing. A little chlorine kills germs in drinking water, and iodine solution keeps germs out of cuts.",
+      "hi": "अधातुएँ चमकीली या मज़बूत नहीं होतीं, पर हम उन पर निर्भर हैं। हम ऑक्सीजन में साँस लेते हैं और ईंधन जलने के लिए इसकी ज़रूरत होती है। पौधों को नाइट्रोजन चाहिए, जो खाद से मिलती है। कार्बन हर खाने और हर जीव में है। थोड़ी-सी क्लोरीन पीने के पानी के कीटाणु मारती है, और आयोडीन का घोल घाव में कीटाणु नहीं आने देता।"
      }
     },
     {
@@ -1511,8 +1220,8 @@
      "items": [
       {
        "q": {
-        "en": "Which of these is a non-metal?",
-        "hi": "इनमें से अधातु कौन-सी है?"
+        "en": "Which non-metal do fertilisers mostly give to plants?",
+        "hi": "खाद पौधों को ज़्यादातर कौन-सी अधातु देती है?"
        },
        "options": [
         {
@@ -1520,38 +1229,74 @@
          "hi": "नाइट्रोजन"
         },
         {
-         "en": "Copper",
-         "hi": "ताँबा"
+         "en": "Iodine",
+         "hi": "आयोडीन"
         },
         {
-         "en": "Aluminium",
-         "hi": "ऐलुमिनियम"
+         "en": "Chlorine",
+         "hi": "क्लोरीन"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Nitrogen is a non-metal gas in the air.",
-        "hi": "नाइट्रोजन हवा में मौजूद एक अधातु गैस है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Copper is a metal: shiny, ductile and a conductor.",
-         "hi": "ताँबा एक धातु है: चमकीली, तन्य और चालक।"
+         "en": "Iodine is used for cuts and in salt, not as plant food.",
+         "hi": "आयोडीन घाव और नमक में काम आती है, पौधों के खाने में नहीं।"
         },
         {
-         "en": "Aluminium is a metal used for foil and utensils.",
-         "hi": "ऐलुमिनियम एक धातु है जिससे पन्नी और बर्तन बनते हैं।"
+         "en": "Chlorine cleans water; it is not plant food.",
+         "hi": "क्लोरीन पानी साफ़ करती है; ये पौधों का खाना नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Plants need nitrogen to make proteins and grow.",
+        "hi": "पौधों को प्रोटीन बनाने और बढ़ने के लिए नाइट्रोजन चाहिए।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why can a fire not burn on the Moon?",
+        "hi": "चाँद पर आग क्यों नहीं जल सकती?"
+       },
+       "options": [
+        {
+         "en": "There is no oxygen there",
+         "hi": "वहाँ ऑक्सीजन नहीं है"
+        },
+        {
+         "en": "It is too bright",
+         "hi": "वहाँ बहुत रोशनी है"
+        },
+        {
+         "en": "There is no nitrogen",
+         "hi": "वहाँ नाइट्रोजन नहीं है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Brightness does not stop burning.",
+         "hi": "रोशनी से जलना नहीं रुकता।"
+        },
+        {
+         "en": "Burning needs oxygen, not nitrogen.",
+         "hi": "जलने के लिए ऑक्सीजन चाहिए, नाइट्रोजन नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Burning needs oxygen.",
+        "hi": "जलने के लिए ऑक्सीजन ज़रूरी है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and match once more. Find one product at home that uses a non-metal.",
-      "hi": "'फिर से शुरू' दबाओ और फिर मिलाओ। घर में एक ऐसी चीज़ ढूँढो जिसमें कोई अधातु काम आती है।"
+      "en": "Switch off carbon and iodine too. Find one thing at home that uses each non-metal.",
+      "hi": "कार्बन और आयोडीन भी बंद करके देखो। घर में हर अधातु के काम की एक चीज़ ढूँढो।"
      }
     }
    ]

@@ -21,7 +21,7 @@ export default function ProductsPage() {
             One platform, nine connected capabilities
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
-            NetCyberAI is built as one connected system, not a bundle of separate tools bolted together after the fact.
+            SchoolingRoot is built as one connected system, not a bundle of separate tools bolted together after the fact.
             Every capability below reads and writes the same students, guardians, classes, sections, and consent
             records, so nothing is duplicated or re-entered as a school moves between them.
           </p>

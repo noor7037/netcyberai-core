@@ -1,5 +1,7 @@
 'use client';
 
+import { fillName } from '@/lib/family/name-token';
+import { currentSpokenName } from './spoken-name';
 import { setSpeechVolume, speak, stopSpeaking } from '../english/speech';
 import { avatarState, setAvatarLevel, setAvatarMood } from '@/lib/family/avatar-state';
 
@@ -7,13 +9,17 @@ import { avatarState, setAvatarLevel, setAvatarMood } from '@/lib/family/avatar-
 // The server voice reads only a line the server holds, named here by where it comes from (src/lib/family/voice-out.ts);
 // the phone never sends the words. The audio is played from memory and dropped when the line ends or is stopped; the
 // response is never cached. When the server voice is not set up, or the family's turns are used up, the rest of the
-// visit uses the phone's voice and the screen says so; a single failure reads that one line with the phone's voice.
+// visit uses the phone's voice and the screen says so. C654: one voice a reading. A part that fails is asked once more; if
+// it fails again, the caller reads the REST of that reading with the phone's voice (`temporary`), and the next reading
+// tries the server voice again.
 
-export type LineSource = { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number };
+export type LineSource = { kind: 'book'; chapterKey: string; topicId: string; lang: 'en' | 'hi'; text: string } | { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number };
 export type VoiceMode = 'server' | 'phone';
 // v21: `blocked`, the browser would not start the sound without a tap (NotAllowedError): nothing was read, the voice stays
 // the same, and the screen asks for a tap (the top button pulses) instead of an error.
-export type Spoken = { cancelled: boolean; mode: VoiceMode; blocked?: true };
+// `temporary` (C654): the phone's voice for the rest of this reading only.
+export type Spoken = { cancelled: boolean; mode: VoiceMode; blocked?: true; temporary?: true };
+export const RETRY_WAIT_MS = 600;
 
 let generation = 0;
 // `cancel`: ends the part's wait when it is stopped (its handlers are taken off the shared element first).
@@ -226,19 +232,21 @@ export function unlockVoice() {
 // Stops whatever is being read, by either voice; a line still on its way is not played.
 export function stopLine() {
   prefetched.clear();
-  halt();
+  haltLine();
 }
-function halt() {
+// C654: stops the sound but keeps what was asked for ahead: a reader moving on to its next sentence.
+export function haltLine() {
   generation++;
   drop();
   stopSpeaking();
 }
 
-type Played = 'played' | 'off' | 'failed' | 'cancelled' | 'blocked';
+type Played = 'played' | 'off' | 'refused' | 'failed' | 'cancelled' | 'blocked';
 
 // The next part's audio, asked for while the current part plays, so there is no silent gap between parts. Keyed by the line's
 // source; taken (and removed) by playServer; dropped by stopLine.
-type Got = { blob: Blob } | { off: true } | { failed: true };
+// `refused` (C654): the server will not read this one line (not in the published book): the phone reads just it.
+type Got = { blob: Blob } | { off: true } | { refused: true } | { failed: true };
 const prefetched = new Map<string, Promise<Got>>();
 async function getAudio(source: LineSource): Promise<Got> {
   const t = timing(JSON.stringify(source));
@@ -255,6 +263,7 @@ async function askAudio(source: LineSource, t: PartTiming): Promise<Got> {
   }
   if (!res.ok || !/^audio\//.test(res.headers.get('content-type') ?? '')) {
     const error = (await res.json().catch(() => ({})))?.error;
+    if (error === 'not_in_book') return { refused: true };
     return error === 'not_set_up' || error === 'voice_allowance_reached' ? { off: true } : { failed: true };
   }
   const gen = /dur=([\d.]+)/.exec(res.headers.get('server-timing') ?? '');
@@ -269,10 +278,18 @@ export function prefetchLine(source: LineSource): void {
 
 async function playServer(source: LineSource, rate: number, mine: number, onPlaying?: () => void, onProgress?: (played: number) => void): Promise<Played> {
   const key = JSON.stringify(source);
-  const got = await (prefetched.get(key) ?? getAudio(source));
+  const asked = prefetched.get(key) ?? getAudio(source);
   prefetched.delete(key);
+  let got = await asked;
+  if (generation === mine && 'failed' in got) {
+    // C654: once more, after a short wait, before this reading gives up on the server voice.
+    await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
+    if (generation !== mine) return 'cancelled';
+    got = await getAudio(source);
+  }
   if (generation !== mine) return 'cancelled';
   if ('off' in got) return 'off';
+  if ('refused' in got) return 'refused';
   if ('failed' in got) return 'failed';
   const blob = got.blob;
   const t = timing(key);
@@ -335,24 +352,26 @@ async function playServer(source: LineSource, rate: number, mine: number, onPlay
 // Reads one line: with the server voice when `mode` is 'server', else (or when it cannot) with the phone's own.
 // Resolves when the line ends, with the voice to use for the next line; `cancelled` when stopLine() came first.
 export async function speakLine(mode: VoiceMode, source: LineSource, phone: { text: string; lang: 'en' | 'hi'; rate: number; onWord?: (charIndex: number) => void; onPlaying?: () => void; onProgress?: (played: number) => void }): Promise<Spoken> {
-  halt();
+  haltLine();
   const mine = generation;
   let next: VoiceMode = mode;
+  let temporary = false;
   if (mode === 'server') {
     const played = await playServer(source, phone.rate, mine, phone.onPlaying, phone.onProgress);
     if (played === 'played') return { cancelled: false, mode };
     if (played === 'cancelled') return { cancelled: true, mode };
     if (played === 'blocked') return { cancelled: false, mode, blocked: true };
-    if (played === 'off') next = 'phone';
+    if (played !== 'refused') next = 'phone';
+    temporary = played === 'failed';
   }
   // The phone's own voice starts at once (the engine queues it); the call counts that as the first sound.
   phone.onPlaying?.();
   word = -1e9;
   drive(synth);
-  await speak(phone.text, phone.lang, phone.rate, (c) => {
+  await speak(fillName(currentSpokenName())(phone.text), phone.lang, phone.rate, (c) => {
     word = now();
     phone.onWord?.(c);
   });
   if (generation === mine) quiet();
-  return { cancelled: generation !== mine, mode: next };
+  return { cancelled: generation !== mine, mode: next, ...(temporary ? { temporary: true as const } : {}) };
 }

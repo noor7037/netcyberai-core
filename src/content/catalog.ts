@@ -1,5 +1,6 @@
 import type { Tone } from '@/lib/semantic';
 import type { IconName } from '@/components/visual/Icons';
+import { companyName } from '@/lib/site-config';
 
 // Single source for the product and solution catalogue: the mega-menus,
 // the /products and /solutions hubs, and every detail page read from
@@ -44,6 +45,10 @@ export interface CatalogPage {
   name: string;
   tone: Tone;
   icon: IconName;
+  iconSrc?: string;
+  // A product for families, not schools (C603): family wording, its own icon instead of the school screens, and the
+  // family app's install page as the next step.
+  audience?: 'family';
   menuBlurb: string;
   title: string;
   description: string;
@@ -72,10 +77,10 @@ export const products: CatalogPage[] = [
     menuBlurb: 'Students, guardians, classes, admissions and certificates on one record.',
     title: 'School Management',
     description:
-      'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for Indian schools.',
+      'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for schools.',
     heroTitle: 'One validated record for the whole school',
     heroLead:
-      'NetCyberAI keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and self-serve full export is planned but not live yet.',
+      'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and self-serve full export is planned but not live yet.',
     problem: [
       'The same student is typed into three registers, two spreadsheets and a WhatsApp group.',
       'Guardian numbers go stale, so messages reach the wrong person or nobody.',
@@ -123,7 +128,7 @@ export const products: CatalogPage[] = [
       'Private, useful AI insights for schools: Personal Best detection, early learning-gap signals and a teacher Impact Card, proposed by AI and decided by people.',
     heroTitle: 'Signals that help people act, never rankings',
     heroLead:
-      'NetCyberAI reads the validated school record to surface what deserves attention: a student who just beat their own best, a group slipping in fractions, a class whose homework went quiet. It proposes and flags. Teachers and principals decide what happens next, inside their permissions, and every step is recorded in the audit trail.',
+      'SchoolingRoot reads the validated school record to surface what deserves attention: a student who just beat their own best, a group slipping in fractions, a class whose homework went quiet. It proposes and flags. Teachers and principals decide what happens next, inside their permissions, and every step is recorded in the audit trail.',
     problem: [
       'Recognition goes only to the top three, so most children never hear they improved.',
       'Learning gaps show up at the term exam, when it is too late to help.',
@@ -157,7 +162,7 @@ export const products: CatalogPage[] = [
       { question: 'Does the AI change marks or records?', answer: 'No. It reads validated records and proposes. People with the right permissions decide, and every decision is audited.' },
       { question: 'Is there a class ranking?', answer: 'No. Personal Best is the main recognition and Most Improved the second. Class results are listed in roll order and never ranked.' },
       { question: 'Who sees a teacher’s Impact Card?', answer: 'Only the teacher and their principal. It is never public and never a leaderboard.' },
-      { question: 'What data does it use?', answer: 'Only data entered and validated in the NetCyberAI portal for that school, isolated from every other school.' },
+      { question: 'What data does it use?', answer: 'Only data entered and validated in the SchoolingRoot portal for that school, isolated from every other school.' },
     ],
   },
   {
@@ -171,7 +176,7 @@ export const products: CatalogPage[] = [
       'Parent engagement on WhatsApp, no app for school updates: a Daily Learning Pulse from verified class activity, one-tap replies and a weekly brief parents read.',
     heroTitle: 'Parents who know what happened in class today',
     heroLead:
-      'Every school day, NetCyberAI builds a Daily Learning Pulse from verified class activity: what was taught, the homework, attendance and any note from the school. The teacher approves it, parents read it on WhatsApp, and a one-tap reply tells the teacher who understood and who may need a call. No app download is required.',
+      'Every school day, SchoolingRoot builds a Daily Learning Pulse from verified class activity: what was taught, the homework, attendance and any note from the school. The teacher approves it, parents read it on WhatsApp, and a one-tap reply tells the teacher who understood and who may need a call. No app download is required.',
     problem: [
       'Parents learn what happened only at the parent-teacher meeting.',
       'Class WhatsApp groups are noisy, unofficial and hard to trust.',
@@ -202,7 +207,7 @@ export const products: CatalogPage[] = [
     outcomes: ['Parents who can talk about school at home', 'Fewer “what happened today?” calls', 'Teachers who know who to follow up with'],
     related: ['communication', 'academics', 'attendance-safety'],
     faqs: [
-      { question: 'Do parents need a smartphone app?', answer: 'No. Parents need no app for school updates: they arrive on WhatsApp, which parents already use. Families who want more for their child at home use the NetCyberAI Family app.' },
+      { question: 'Do parents need a smartphone app?', answer: 'No. Parents need no app for school updates: they arrive on WhatsApp, which parents already use. Families who want more for their child at home use TopperRoot.' },
       { question: 'Can the Pulse contain something the teacher did not record?', answer: 'No. It is built only from verified class activity, and the teacher approves it before it is sent.' },
       { question: 'What language is it in?', answer: 'Simple Hinglish by default, written for parents with a range of English reading comfort.' },
       { question: 'What if a parent has not consented?', answer: 'Nothing is sent to them. The send gate checks consent and quiet hours for every message.' },
@@ -210,16 +215,16 @@ export const products: CatalogPage[] = [
   },
   {
     slug: 'family-app',
-    name: 'NetCyberAI Family app',
+    name: 'TopperRoot',
     tone: 'intelligence',
     icon: 'student',
     menuBlurb: 'An AI tutor, study chapters, English and a parent area for the whole family.',
-    title: 'NetCyberAI Family App',
+    title: 'TopperRoot',
     description:
-      'The NetCyberAI Family app: an AI tutor that explains in your child’s language, study chapters, spoken English and a parent area, on the web and on Android.',
+      'TopperRoot: an AI tutor that speaks your child’s language, interactive study chapters, spoken English, and a parent control area on the web and Android.',
     heroTitle: 'A tutor at home that speaks your child’s language',
     heroLead:
-      'The NetCyberAI Family app is for any family, with or without a NetCyberAI school. A child types, speaks or photographs a book page, and the AI tutor answers in English, Hindi or Hinglish, with pictures and short videos. Parents see progress and choose what is switched on. It runs on the web and on Android.',
+      'TopperRoot is a bilingual AI tutor and study app for students and parents on the web and Android, with or without a SchoolingRoot school. A child types, speaks or photographs a book page in English, Hindi or Hinglish while parents see progress and control consent.',
     problem: [
       'A child gets stuck on a homework sum at night, and nobody at home can explain it.',
       'Explanations in a language the child does not think in do not stick.',
@@ -241,7 +246,7 @@ export const products: CatalogPage[] = [
     users: [
       { role: 'Child', value: 'Asks, studies, practises English and draws' },
       { role: 'Parent', value: 'Sees progress and chooses what is switched on, purpose by purpose' },
-      { role: 'Family with a NetCyberAI school', value: 'Connects with a one-time code from the school through School Link' },
+      { role: 'Family with a SchoolingRoot school', value: 'Connects with a one-time code from the school through School Link' },
     ],
     screen: 'student',
     secondaryScreen: 'parent',
@@ -252,15 +257,72 @@ export const products: CatalogPage[] = [
       'Draw, a studio with guided templates tied to what the child studies; drawings stay on the phone',
       'Future: careers, entrance exams, and scholarships and government schemes, each entry reviewed before families see it',
       'School Link shows that child’s attendance, homework, notices, marks and timetable, read under the school’s own rules',
+      'Focus Lock, a separate Android app, keeps games and videos closed until the day’s study is done',
     ],
-    outcomes: ['A child who can get unstuck at home', 'Parents who see progress and stay in control', 'A family connected to the school, if the school uses NetCyberAI'],
-    related: ['parent-engagement', 'academics', 'school-management'],
+    outcomes: ['A child who can get unstuck at home', 'Parents who see progress and stay in control', 'A family connected to the school, if the school uses SchoolingRoot'],
+    related: ['parent-engagement', 'academics', 'school-management', 'focus-lock'],
     faqs: [
-      { question: 'Does a family need a NetCyberAI school to use it?', answer: 'No. The Family app works for any family. If the school uses NetCyberAI, School Link adds that child’s school information.' },
+      { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. TopperRoot works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
       { question: 'How does a family connect to the school?', answer: 'The school gives a one-time code. Once connected, the family sees the child’s attendance, homework, notices, marks and timetable, read under the school’s own rules.' },
       { question: 'Which classes does Study cover today?', answer: 'Classes 1, 2 and 3, and Class 10 Science and Mathematics. More classes are being added.' },
       { question: 'Where does it run?', answer: 'On the web at /family and as an Android app.' },
       { question: 'What does it cost?', answer: 'There is no published price yet. Ask us about Family plans through the enquiry page and we will reply.' },
+    ],
+  },
+  {
+    slug: 'focus-lock',
+    name: 'Focus Lock',
+    tone: 'trust',
+    icon: 'lock',
+    iconSrc: '/brand/focuslock-icon.svg',
+    audience: 'family',
+    menuBlurb: 'Learn First. Unlock Next. Games and videos stay closed until today’s study is done.',
+    title: 'Focus Lock',
+    description:
+      'Focus Lock, a product of NetCyberAI: an Android app that keeps games and videos closed until your child finishes today’s study in TopperRoot. You set it up.',
+    heroTitle: 'Learn First. Unlock Next.',
+    heroLead:
+      `Focus Lock is an Android app by ${companyName} that keeps games, videos, social apps and browsers closed on a child’s phone until today’s study in TopperRoot is done. Parents set the lock times and PIN while phone calls and messages continue working.`,
+    problem: [
+      'A child picks up the phone for homework and ends up in a game or a video.',
+      'Asking a child to study first turns into an argument every evening.',
+      'Parents cannot be at home to watch the phone all day.',
+    ],
+    solution: [
+      'In the study times you set, the apps you choose stay closed behind a Focus Lock screen.',
+      'The lock opens when today’s study in TopperRoot is done, counted from answers the child has checked, not pages opened.',
+      'The screen a child sees lists what is still pending, so the way to the next lesson is clear.',
+    ],
+    workflow: [
+      { title: 'Parent sets it up', detail: 'Install Focus Lock, connect it to TopperRoot and follow the steps on the phone' },
+      { title: 'Apps and times', detail: 'Games, videos, social apps and browsers are ticked to start; Monday to Friday, 4 pm to 9 pm is ready to use' },
+      { title: 'Locked', detail: 'A locked app shows the Focus Lock screen with the study still pending' },
+      { title: 'Study done', detail: 'Today’s plan in TopperRoot is completed from checked answers' },
+      { title: 'Unlocked', detail: 'The apps open by themselves; the parent PIN can open them at any time' },
+    ],
+    benefits: ['Study before play, without an argument', 'Calls and messages always work', 'App use stays on the phone', 'The parent is told if the lock is switched off'],
+    users: [
+      { role: 'Parent', value: 'Sets the PIN, picks the apps and the lock times, and sees if the lock stops working' },
+      { role: 'Child', value: 'Sees what is left to study and gets the apps back when it is done' },
+    ],
+    screen: 'parent',
+    chart: 'growth',
+    automation: [
+      'You pick the apps to lock, starting from games, videos, social apps and browsers, and the days and times',
+      'A choice to keep WhatsApp open in study times, because on some phones it is the family’s calling line',
+      'Parent time: your PIN opens all apps for a while, and the lock comes back after',
+      'The lock shows a small “Focus Lock is on” note, and the app guides you through the phone’s own permission steps',
+      'The phone reports only that the lock is on, its permissions are on, and whether its clock was changed; you are told in the parent area, and by email, if a permission is switched off, the clock is changed or the reports stop',
+      'Which apps are opened, and when, never leaves the phone',
+    ],
+    outcomes: ['Study that happens before play', 'A phone that stays useful for calls', 'A parent who knows when the lock stops working'],
+    related: ['family-app'],
+    faqs: [
+      { question: 'What is Focus Lock?', answer: 'An Android app, a product of NetCyberAI, that works with TopperRoot. It keeps the apps you choose closed, in the times you set, until today’s study in TopperRoot is done.' },
+      { question: 'Does it need TopperRoot?', answer: 'Yes. The lock opens when today’s study in TopperRoot is complete, so the child studies there and the parent connects the two apps.' },
+      { question: 'Do calls and messages still work?', answer: 'Yes. The phone, contacts and messages are never locked. You choose whether WhatsApp stays open in study times.' },
+      { question: 'Can my child get around it?', answer: 'A phone cannot be made impossible to tamper with. Changing the lock needs your parent PIN, and you are told if a permission is switched off or the clock is changed.' },
+      { question: 'Does it work on iPhone?', answer: 'No. Focus Lock is for Android phones only.' },
     ],
   },
   {
@@ -274,7 +336,7 @@ export const products: CatalogPage[] = [
       'Fees and billing for Indian schools: fee structures, scheduled WhatsApp reminders with a UPI link, automatic receipts and a collection dashboard, no chasing.',
     heroTitle: 'Fees collected on schedule, not from memory',
     heroLead:
-      'NetCyberAI turns each fee structure into dues, with concessions, sibling rules and RTE admissions applied, and sends reminders with a UPI payment link. Parents pay straight into the school’s own bank account, the office confirms each payment against its bank, and a numbered receipt follows. Accounts sees who has paid, who is due and who needs a call.',
+      'SchoolingRoot turns each fee structure into dues, with concessions, sibling rules and RTE admissions applied, and sends reminders with a UPI payment link. Parents pay straight into the school’s own bank account, the office confirms each payment against its bank, and a numbered receipt follows. Accounts sees who has paid, who is due and who needs a call.',
     problem: [
       'Accounts staff chase families by phone from a paper list.',
       'Payments arrive with no reference and take hours to match.',
@@ -308,7 +370,7 @@ export const products: CatalogPage[] = [
       { question: 'How often are reminders sent?', answer: 'On a fixed sequence from three days before the due date to a week after, inside quiet hours and only with consent.' },
       { question: 'Does it replace our accounting software?', answer: 'It manages fee dues, reminders and receipts. It can run alongside the accounting system your school already uses.' },
       { question: 'Are receipts sent automatically?', answer: 'Yes, once the school has confirmed the payment in its own bank, one by one or by uploading its bank statement. A screenshot or a typed transaction number alone never marks a fee paid.' },
-      { question: 'Does fee money pass through NetCyberAI?', answer: 'No. Parents pay by UPI straight into the school’s own bank account. NetCyberAI never holds the money and takes no cut of it.' },
+      { question: 'Does fee money pass through SchoolingRoot?', answer: 'No. Parents pay by UPI straight into the school’s own bank account. SchoolingRoot never holds the money and takes no cut of it.' },
     ],
   },
   {
@@ -322,7 +384,7 @@ export const products: CatalogPage[] = [
       'Attendance and safety: marked once on a phone, validated, parents informed the same morning, and repeated absences routed to a named owner until resolved.',
     heroTitle: 'Every absence seen the same morning',
     heroLead:
-      'Teachers mark attendance once from the Today screen on any phone. NetCyberAI validates it, updates the student record, lets consenting parents know on WhatsApp, and puts the day’s picture on the principal’s dashboard. When a pattern appears, like three days absent with no reason, it becomes a task with a named owner until it is resolved.',
+      'Teachers mark attendance once from the Today screen on any phone. SchoolingRoot validates it, updates the student record, lets consenting parents know on WhatsApp, and puts the day’s picture on the principal’s dashboard. When a pattern appears, like three days absent with no reason, it becomes a task with a named owner until it is resolved.',
     problem: [
       'Paper registers are typed up later, if at all.',
       'Parents hear about an absence days after it happened.',
@@ -370,7 +432,7 @@ export const products: CatalogPage[] = [
       'Academics in one place: classes, subjects, homework, exams and results, entered once by teachers and shared with parents without spreadsheets or retyping.',
     heroTitle: 'Homework, exams and results without spreadsheets',
     heroLead:
-      'NetCyberAI keeps the academic structure, classes, sections, subjects and sessions, in one place, and builds homework, exams and results on top of it. Teachers enter marks once, the portal validates them, results are published by subject and student, and homework reaches parents through the Daily Learning Pulse on the day it is set.',
+      'SchoolingRoot keeps the academic structure, classes, sections, subjects and sessions, in one place, and builds homework, exams and results on top of it. Teachers enter marks once, the portal validates them, results are published by subject and student, and homework reaches parents through the Daily Learning Pulse on the day it is set.',
     problem: [
       'Marks live in personal spreadsheets that never match.',
       'Homework is written on the board and forgotten by evening.',
@@ -418,7 +480,7 @@ export const products: CatalogPage[] = [
       'School communication through one consent-aware WhatsApp channel: notices, reminders and replies that respect quiet hours, with every single message logged.',
     heroTitle: 'One official channel, with the school in control',
     heroLead:
-      'Every message NetCyberAI sends, from the Daily Learning Pulse to a fee reminder or a notice, passes through one send gate. It checks consent for that purpose, respects the school’s quiet hours, and logs what was sent. During a pilot, outbound messages stay switched off until the school turns them on.',
+      'Every message SchoolingRoot sends, from the Daily Learning Pulse to a fee reminder or a notice, passes through one send gate. It checks consent for that purpose, respects the school’s quiet hours, and logs what was sent. During a pilot, outbound messages stay switched off until the school turns them on.',
     problem: [
       'Dozens of unofficial class groups with no record of what was said.',
       'Messages at 10 pm that parents never asked for.',
@@ -466,7 +528,7 @@ export const products: CatalogPage[] = [
       'Security built into the product: school-level data isolation, a per-purpose consent ledger, an append-only audit trail and a clear plan for full data export.',
     heroTitle: 'Children’s data, protected by the product itself',
     heroLead:
-      'NetCyberAI isolates every school at the database layer, records consent per student and purpose, keeps an append-only audit trail of changes, and commits to full data export, which is planned but not live yet. These rules are enforced in the product, not in a policy document, and they apply to every module and every person who signs in.',
+      'SchoolingRoot isolates every school at the database layer, records consent per student and purpose, keeps an append-only audit trail of changes, and commits to full data export, which is planned but not live yet. These rules are enforced in the product, not in a policy document, and they apply to every module and every person who signs in.',
     problem: [
       'Student data sits in shared drives and personal phones.',
       'Nobody can say who changed a record, or when.',
@@ -497,7 +559,7 @@ export const products: CatalogPage[] = [
     related: ['school-management', 'communication', 'reports-analytics'],
     faqs: [
       { question: 'Can another school see our data?', answer: 'No. Row-level security scopes every query to one school at the database layer.' },
-      { question: 'Is NetCyberAI certified for DPDP?', answer: 'We do not claim a certification. The product records consent per purpose and lets schools honour choices; your own legal review decides compliance.' },
+      { question: 'Is SchoolingRoot certified for DPDP?', answer: 'We do not claim a certification. The product records consent per purpose and lets schools honour choices; your own legal review decides compliance.' },
       { question: 'Can staff edit the audit trail?', answer: 'No. School staff cannot update or delete audit entries.' },
       { question: 'Can we leave and take our data?', answer: 'That is the commitment: full export in standard formats is planned but not live yet. The data ownership page states exactly what exists today.' },
     ],
@@ -513,7 +575,7 @@ export const products: CatalogPage[] = [
       'Reports and analytics from real school records: a live school health score, attendance, results, parent engagement and fee trends, all from one record.',
     heroTitle: 'The whole school, visible without chasing',
     heroLead:
-      'NetCyberAI turns validated records into the views a principal actually uses: a school health score, attendance and results trends, Pulse coverage and parent replies, fee collection and open exceptions. Every chart comes from the same record the school works in every day, and full export of the underlying data is planned but not live yet.',
+      'SchoolingRoot turns validated records into the views a principal actually uses: a school health score, attendance and results trends, Pulse coverage and parent replies, fee collection and open exceptions. Every chart comes from the same record the school works in every day, and full export of the underlying data is planned but not live yet.',
     problem: [
       'Status comes from asking five people for five spreadsheets.',
       'Reports are assembled once a term, already out of date.',
@@ -543,8 +605,8 @@ export const products: CatalogPage[] = [
     outcomes: ['Faster decisions', 'One version of the truth', 'Earlier warning signs'],
     related: ['ai-insights', 'academics', 'attendance-safety'],
     faqs: [
-      { question: 'Where do the numbers come from?', answer: 'Only from records entered and validated in the NetCyberAI portal for your school.' },
-      { question: 'Can we export the data behind a chart?', answer: 'Not yet. Full export of the underlying records is planned but not live; today the numbers are viewed inside NetCyberAI.' },
+      { question: 'Where do the numbers come from?', answer: 'Only from records entered and validated in the SchoolingRoot portal for your school.' },
+      { question: 'Can we export the data behind a chart?', answer: 'Not yet. Full export of the underlying records is planned but not live; today the numbers are viewed inside SchoolingRoot.' },
       { question: 'What is the school health score?', answer: 'A summary of attendance, Pulse coverage, homework, fee follow-ups and open exceptions, with each part shown.' },
       { question: 'Can a group of schools compare them?', answer: 'A group account can see each school it owns, while each school’s data stays isolated.' },
     ],
@@ -563,7 +625,7 @@ export const solutions: CatalogPage[] = [
       'For principals: school health, attendance, Pulse coverage, fee status and open exceptions in one private dashboard, without asking around or waiting on it.',
     heroTitle: 'Know how your school is doing today, not next month',
     heroLead:
-      'As a principal you should not have to ask five people to find out how the school is doing. NetCyberAI shows attendance, Pulse coverage, fee status and open exceptions in one private dashboard, updated through the day, with each exception assigned to a named owner and a private signal on where teachers may need support.',
+      'As a principal you should not have to ask five people to find out how the school is doing. SchoolingRoot shows attendance, Pulse coverage, fee status and open exceptions in one private dashboard, updated through the day, with each exception assigned to a named owner and a private signal on where teachers may need support.',
     problem: ['Status arrives late and secondhand.', 'Exceptions are noticed by nobody in particular.', 'Teacher support needs are invisible until complaints arrive.'],
     solution: ['One live dashboard from the validated record.', 'Every exception gets an owner and a due date.', 'A private Impact Card per teacher, never a public ranking.'],
     workflow: [
@@ -603,7 +665,7 @@ export const solutions: CatalogPage[] = [
       'For school office teams: student and guardian records, consent, attendance corrections, notices and certificates handled once, with every change audited.',
     heroTitle: 'The office, without the retyping',
     heroLead:
-      'School office teams spend hours copying the same details between registers, spreadsheets and phones. NetCyberAI gives them one validated record for students, guardians and classes, a clean way to record consent, one channel for notices, and a certificate workflow that checks clearance first, with every change kept in the audit trail automatically.',
+      'School office teams spend hours copying the same details between registers, spreadsheets and phones. SchoolingRoot gives them one validated record for students, guardians and classes, a clean way to record consent, one channel for notices, and a certificate workflow that checks clearance first, with every change kept in the audit trail automatically.',
     problem: ['The same data typed into many places.', 'Guardian numbers go out of date.', 'Notices scattered across groups.'],
     solution: ['Enrol once, used everywhere.', 'Verified guardians and recorded consent.', 'One channel for notices, logged.'],
     workflow: [
@@ -683,7 +745,7 @@ export const solutions: CatalogPage[] = [
       'For school finance teams: dues from the fee structure, WhatsApp reminders with UPI links, matched payments, automatic receipts and a live collection view.',
     heroTitle: 'Collections without the phone calls',
     heroLead:
-      'Finance teams should not spend their mornings calling families from a paper list. NetCyberAI generates dues from the fee structure, sends reminders with a UPI link on a fixed schedule, matches payments to students and sends PDF receipts, while the dashboard shows what is collected, due this week and overdue.',
+      'Finance teams should not spend their mornings calling families from a paper list. SchoolingRoot generates dues from the fee structure, sends reminders with a UPI link on a fixed schedule, matches payments to students and sends PDF receipts, while the dashboard shows what is collected, due this week and overdue.',
     problem: ['Chasing families by phone.', 'Payments with no reference.', 'Receipts lost or never sent.'],
     solution: ['Scheduled reminders with UPI links.', 'UPI payments straight to the school’s own account, confirmed against its bank.', 'Numbered receipts once confirmed.'],
     workflow: [
@@ -722,7 +784,7 @@ export const solutions: CatalogPage[] = [
       'For admissions teams: every enquiry tracked from first contact to admission with an owner and a next step, and the student record then created only once.',
     heroTitle: 'Every enquiry has an owner and a next step',
     heroLead:
-      'Admission season brings enquiries from calls, walk-ins and the website, and many are lost in a notebook. NetCyberAI tracks each one through clear stages, enquiry, follow-up, campus visit, application and admission, with an owner and a next date, and creates the student record once on admission so nothing is typed again.',
+      'Admission season brings enquiries from calls, walk-ins and the website, and many are lost in a notebook. SchoolingRoot tracks each one through clear stages, enquiry, follow-up, campus visit, application and admission, with an owner and a next date, and creates the student record once on admission so nothing is typed again.',
     problem: ['Enquiries lost in notebooks and phones.', 'No one knows who follows up.', 'Details retyped after admission.'],
     solution: ['One pipeline with stages.', 'An owner and a next date on every enquiry.', 'The record created once on admission.'],
     workflow: [
@@ -761,7 +823,7 @@ export const solutions: CatalogPage[] = [
       'For trusts and groups running several schools: one account to see each campus, while every school’s data stays isolated at the database layer on its own.',
     heroTitle: 'Several schools, one view, no mixed data',
     heroLead:
-      'Trusts and school groups need to see every campus without mixing their data. NetCyberAI lets authorised people move between the schools they belong to, while row-level security keeps each school’s records isolated at the database layer. Each campus keeps its own settings, consent records and audit trail, so nothing leaks from one school into another.',
+      'Trusts and school groups need to see every campus without mixing their data. SchoolingRoot lets authorised people move between the schools they belong to, while row-level security keeps each school’s records isolated at the database layer. Each campus keeps its own settings, consent records and audit trail, so nothing leaks from one school into another.',
     problem: ['One spreadsheet per campus, all different.', 'Group leaders depend on phone calls.', 'Fear of one school seeing another’s data.'],
     solution: ['Switch between schools you belong to.', 'Each school isolated at the database layer.', 'Consistent views across campuses.'],
     workflow: [
@@ -801,7 +863,7 @@ export const solutions: CatalogPage[] = [
       'For CBSE-affiliated schools: classes, subjects, exams, results and daily parent updates in one validated record. We make no claim of CBSE board approval.',
     heroTitle: 'Structured academics, honest parent updates',
     heroLead:
-      'CBSE-affiliated schools run a structured academic year with regular assessments and high parent expectations. NetCyberAI keeps classes, subjects, sessions, exams and results in one validated record and shares daily learning with parents on WhatsApp. We do not claim CBSE approval, certification or board-specific compliance; your school decides what its board requires.',
+      'CBSE-affiliated schools run a structured academic year with regular assessments and high parent expectations. SchoolingRoot keeps classes, subjects, sessions, exams and results in one validated record and shares daily learning with parents on WhatsApp. We do not claim CBSE approval, certification or board-specific compliance; your school decides what its board requires.',
     problem: ['Assessment data spread across spreadsheets.', 'Parents want more than a term report.', 'Report cards take days.'],
     solution: ['Exams and marks on one record.', 'A Daily Learning Pulse for parents.', 'Results ready by subject and student.'],
     workflow: [
@@ -824,10 +886,10 @@ export const solutions: CatalogPage[] = [
     outcomes: ['Cleaner assessment records', 'Better-informed parents', 'Less report-card effort'],
     related: ['teacher', 'principal', 'budget-private-schools'],
     faqs: [
-      { question: 'Is NetCyberAI approved by CBSE?', answer: 'No. We make no claim of board approval or certification.' },
+      { question: 'Is SchoolingRoot approved by CBSE?', answer: 'No. We make no claim of board approval or certification.' },
       { question: 'Does it follow CBSE report-card formats?', answer: 'Results follow the exams and subjects your school sets up; confirm format needs with us during the demo.' },
       { question: 'Can we use it for classes 1 to 12?', answer: 'The academic structure supports the classes and sections your school runs.' },
-      { question: 'Is data shared with the board?', answer: 'No. NetCyberAI does not send your school’s records to a board or any outside body.' },
+      { question: 'Is data shared with the board?', answer: 'No. SchoolingRoot does not send your school’s records to a board or any outside body.' },
     ],
   },
   {
@@ -841,7 +903,7 @@ export const solutions: CatalogPage[] = [
       'For budget private schools: built for budget Android phones, WhatsApp-first parents and small office teams, with no app to install and nothing extra to learn.',
     heroTitle: 'Built for the phones and families you actually have',
     heroLead:
-      'Many schools run on budget Android phones, patchy internet and a small office team, with parents who live on WhatsApp and read English with varying comfort. NetCyberAI is designed for exactly that: simple screens, WhatsApp as the main channel, messages in simple Hinglish, and no app for parents to install or remember.',
+      'Many schools run on budget Android phones, patchy internet and a small office team, with parents who live on WhatsApp and read English with varying comfort. SchoolingRoot is designed for exactly that: simple screens, WhatsApp as the main channel, messages in simple Hinglish, and no app for parents to install or remember.',
     problem: ['Expensive software built for desktops.', 'Parents who will not install an app.', 'A tiny office doing everything.'],
     solution: ['Screens built for budget phones.', 'WhatsApp as the main parent channel.', 'Automation that saves office time.'],
     workflow: [
@@ -875,34 +937,34 @@ export const solutions: CatalogPage[] = [
     name: 'Parents and families',
     tone: 'intelligence',
     icon: 'parent',
-    menuBlurb: 'The Family app for each child, progress, consent and school updates.',
+    menuBlurb: 'TopperRoot for each child, progress, consent and school updates.',
     title: 'For Parents and Families',
     description:
-      'For parents: the NetCyberAI Family app for each child, with progress and limits, School Link when the school uses NetCyberAI, and school updates on WhatsApp.',
+      'For parents: TopperRoot for each child with progress tracking, screen-time limits, School Link if your school uses it, and school updates on WhatsApp.',
     heroTitle: 'Help at home, and a clear view of how your child is doing',
     heroLead:
-      'Parents want to know what their child studied today. The NetCyberAI Family app gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects the Family app when the school uses NetCyberAI.',
+      'Parents want to know what their child studied today. TopperRoot gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
     problem: [
       'Homework gets stuck at night, and nobody at home can explain it.',
       'Parents cannot see what their child studied or how much time goes to study.',
       'School news arrives in several groups and is easy to miss.',
     ],
     solution: [
-      'Each child gets the Family app, with an AI tutor that explains in their own language.',
+      'Each child gets TopperRoot, with an AI tutor that explains in their own language.',
       'A parent area shows progress and lets the parent choose what is switched on.',
-      'School updates arrive on WhatsApp, and School Link connects the Family app when the school uses NetCyberAI.',
+      'School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
     ],
     workflow: [
-      { title: 'Add each child', detail: 'Sign in and add each child to the Family app' },
+      { title: 'Add each child', detail: 'Sign in and add each child to TopperRoot' },
       { title: 'Learn', detail: 'The child works with the tutor and Study' },
       { title: 'See progress', detail: 'In the parent area, with limits the family sets' },
-      { title: 'Connect the school', detail: 'With a one-time code, if the school uses NetCyberAI' },
+      { title: 'Connect the school', detail: 'With a one-time code, if the school uses SchoolingRoot' },
     ],
-    benefits: ['Help in the child’s own language', 'Progress and consent in one place', 'School updates on WhatsApp', 'Works with or without a NetCyberAI school'],
+    benefits: ['Help in the child’s own language', 'Progress and consent in one place', 'School updates on WhatsApp', 'Works with or without a SchoolingRoot school'],
     users: [
       { role: 'Parent', value: 'Sees progress and manages consent, purpose by purpose' },
       { role: 'Child', value: 'Asks the tutor, studies and practises English' },
-      { role: 'School', value: 'Sends updates; School Link connects it when it uses NetCyberAI' },
+      { role: 'School', value: 'Sends updates; School Link connects it when it uses SchoolingRoot' },
     ],
     screen: 'parent',
     secondaryScreen: 'student',
@@ -911,9 +973,9 @@ export const solutions: CatalogPage[] = [
     outcomes: ['Parents see what was studied', 'Children get help in their own language', 'One place for the school link and the family’s limits'],
     related: ['principal', 'teacher'],
     faqs: [
-      { question: 'Do I need to install anything?', answer: 'No. The Family app works on the web, and there is an Android app.' },
-      { question: 'Do I need a NetCyberAI school?', answer: 'No. Any family can use the Family app. School Link is for families whose school uses NetCyberAI.' },
-      { question: 'How do I connect to my child’s school?', answer: 'The school gives a one-time code, and you enter it in the Family app.' },
+      { question: 'Do I need to install anything?', answer: 'No. TopperRoot works on the web, and there is an Android app.' },
+      { question: 'Do I need a SchoolingRoot school?', answer: 'No. Any family can use TopperRoot. School Link is for families whose school uses SchoolingRoot.' },
+      { question: 'How do I connect to my child’s school?', answer: 'The school gives a one-time code, and you enter it in TopperRoot.' },
       { question: 'What can I control?', answer: 'You see your child’s progress and the questions they asked, switch each purpose on or off (learning, the English course, photos and files, voice), turn read-aloud on or off, and can delete your child’s data.' },
       { question: 'How much does it cost?', answer: 'Ask us about Family plans.' },
     ],
@@ -930,6 +992,7 @@ export function findSolution(slug: string) {
 
 // Feature landing pages that already exist under /features.
 export const featurePages: { href: string; name: string; blurb: string; tone: Tone; icon: IconName }[] = [
+  { href: '/features/connect-ai-assistant', name: 'Connect an AI assistant', blurb: 'Ask your school in plain words', tone: 'intelligence', icon: 'link' },
   { href: '/features/daily-learning-pulse-hinglish', name: 'Daily Learning Pulse', blurb: 'What was taught today, on WhatsApp', tone: 'intelligence', icon: 'pulse' },
   { href: '/features/whatsapp-fee-recovery-upi', name: 'WhatsApp Fee Recovery', blurb: 'Reminders with a UPI link', tone: 'action', icon: 'fees' },
   { href: '/features/parent-weekly-confidence-brief', name: 'Weekly Confidence Brief', blurb: 'Questions to ask at home', tone: 'communication', icon: 'chat' },

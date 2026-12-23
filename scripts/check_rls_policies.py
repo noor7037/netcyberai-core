@@ -82,7 +82,14 @@ SRC_DIR = REPO_ROOT / "src"
 # UPDATEs are correctly outside this check's concern.
 # trusted_devices (F1-1, C257) is kept exactly like sessions: "Trust this
 # browser" rows, reachable only through app_backend's own grant.
-TABLES_WITHOUT_RLS = {"sessions", "trusted_devices"}
+# The staff MCP's tables (docs/45, Slice 1) are kept the same way: assistants, grants, codes, refresh tokens, counters,
+# the look-up record and the school's switch, reachable only through app_backend's own grants.
+TABLES_WITHOUT_RLS = {
+    "sessions", "trusted_devices",
+    "mcp_clients", "mcp_grants", "mcp_auth_codes", "mcp_refresh_tokens", "mcp_rate_windows", "mcp_calls", "mcp_school_switches",
+    # The parent MCP (docs/51, C635): the same pattern, app_backend only.
+    "mcp_family_grants", "mcp_family_auth_codes", "mcp_family_refresh_tokens", "mcp_family_calls",
+}
 
 # Every (table, policy_name) pair this repo's migrations are currently
 # expected to create as PERMISSIVE. Anything PERMISSIVE found that is
@@ -356,6 +363,46 @@ ALLOWED_PERMISSIVE = (
         ("early_warning_flags", "early_warning_flags_tenant_isolation"),
         ("early_warning_actions", "early_warning_actions_tenant_isolation"),
         # p5-8j end
+        # c574 begin
+        # C574 Career scaffold: platform content (no school_id) is written by nca_super and read by school roles only
+        # when its framework is adopted; the per-student tables are tenant isolation narrowed by RESTRICTIVE policies.
+        ("career_frameworks", "career_frameworks_platform_all"),
+        ("career_clusters", "career_clusters_platform_all"),
+        ("career_stream_rules", "career_stream_rules_platform_all"),
+        ("career_frameworks", "career_frameworks_school_read"),
+        ("career_clusters", "career_clusters_school_read"),
+        ("career_stream_rules", "career_stream_rules_school_read"),
+        ("career_interest_responses", "career_interest_responses_tenant_isolation"),
+        ("career_counsellor_notes", "career_counsellor_notes_tenant_isolation"),
+        ("career_suggestions", "career_suggestions_tenant_isolation"),
+        # c574 end
+        # C571: the Digital Twin's own runs, tenant isolation only (append-only; the no-parent restrictive policy narrows it).
+        ("twin_runs", "twin_runs_tenant_isolation"),
+        # c572 begin
+        # C572: tenant isolation only; narrowed by the RESTRICTIVE policies required below.
+        ("staff_presence_config", "staff_presence_config_tenant_isolation"),
+        ("staff_presence_days", "staff_presence_days_tenant_isolation"),
+        ("staff_presence_events", "staff_presence_events_tenant_isolation"),
+        ("staff_presence_consents", "staff_presence_consents_tenant_isolation"),
+        ("staff_presence_overrides", "staff_presence_overrides_tenant_isolation"),
+        # c572 end
+        # c573 begin
+        # C573: tenant isolation only, narrowed by the RESTRICTIVE policies required below; and two reads of NetCyberAI's own rows (no school).
+        ("payroll_bank_details", "payroll_bank_details_tenant_isolation"),
+        ("payroll_payee_flags", "payroll_payee_flags_tenant_isolation"),
+        ("payroll_payees", "payroll_payees_tenant_isolation"),
+        ("payroll_pt_slabs", "payroll_pt_slabs_tenant_isolation"),
+        ("payroll_run_adjustments", "payroll_run_adjustments_tenant_isolation"),
+        ("payroll_run_events", "payroll_run_events_tenant_isolation"),
+        ("payroll_run_inputs", "payroll_run_inputs_tenant_isolation"),
+        ("payroll_run_lines", "payroll_run_lines_tenant_isolation"),
+        ("payroll_run_payees", "payroll_run_payees_tenant_isolation"),
+        ("payroll_runs", "payroll_runs_tenant_isolation"),
+        ("payroll_salary_lines", "payroll_salary_lines_tenant_isolation"),
+        ("payroll_settings", "payroll_settings_tenant_isolation"),
+        ("payroll_statutory_rules", "payroll_statutory_rules_office_read"),
+        ("payroll_pt_slabs", "payroll_pt_slabs_platform_read"),
+        # c573 end
         # c210-rls begin
         # c210-rls end
         # c210-leave begin
@@ -434,6 +481,13 @@ ALLOWED_PERMISSIVE = (
         # c225 begin
         ("rte_claim_receipts", "rte_claim_receipts_tenant_isolation"),
         # c225 end
+        # c570 begin
+        # C570: Automation OS. Tenant isolation, narrowed by the RESTRICTIVE policies required below.
+        ("automation_rules", "automation_rules_tenant_isolation"),
+        ("automation_runs", "automation_runs_tenant_isolation"),
+        ("automation_cards", "automation_cards_tenant_isolation"),
+        ("automation_drafts", "automation_drafts_tenant_isolation"),
+        # c570 end
         # c226 begin
         # C226: the free month. Tenant isolation, narrowed to the principal and the school admin by the RESTRICTIVE
         # policy required below; the app role holds SELECT only, so a school never writes it.
@@ -561,8 +615,19 @@ ALLOWED_PERMISSIVE = (
         ("family.chapter_test_answers", "chapter_test_answers_own"),
         # W16-B1: a child's quick quizzes made from tutor sessions; own account only (restrictive twins below).
         ("family.session_quizzes", "session_quizzes_own"),
+        # C649: what a child marked wrong; own account only (restrictive twins below). Staff read it through two definer functions.
+        ("family.content_reports", "content_reports_own"),
         # W19-C: a child's own settings (switches and a voice speed); own account only (restrictive twins below).
         ("family.child_settings", "child_settings_own"),
+        # Slice 3 (docs/48): a parent's study priorities for a child; own account only (restrictive twins below).
+        ("family.study_priorities", "study_priorities_own"),
+        # C644 follow-up: the answer a child was shown for a tapped topic, for that child only (restrictive twins below).
+        ("family.child_topic_answers", "child_topic_answers_own"),
+        # C656: the live call's one-time relay tickets. family_app may only insert a ticket for its own account; no role
+        # reads the table through row security (the relay takes a row as the database owner).
+        ("control.live_relay_tickets", "live_relay_tickets_own_insert"),
+        # C655: what the tutor remembers of a child in a subject; own account only (restrictive twins below).
+        ("family.learning_memory", "learning_memory_own"),
         # E1 (C382): a child's live English practice sessions and turns; own account only (restrictive twins below).
         ("family.english_live_sessions", "english_live_sessions_own"),
         ("family.english_live_turns", "english_live_turns_own"),
@@ -850,6 +915,80 @@ REQUIRED_RESTRICTIVE = {
     ("early_warning_actions", "early_warning_actions_as_self"),
     ("audit_log", "audit_early_warning_rows_office_or_actor"),
     # p5-8j end
+    # c574 begin
+    ("career_interest_responses", "career_interest_responses_office"),
+    ("career_counsellor_notes", "career_counsellor_notes_office"),
+    ("career_counsellor_notes", "career_counsellor_notes_as_self"),
+    ("career_suggestions", "career_suggestions_readers"),
+    ("career_suggestions", "career_suggestions_made_as_draft"),
+    ("career_suggestions", "career_suggestions_decided_by_office"),
+    ("audit_log", "audit_career_rows_office_or_actor"),
+    # c574 end
+    # c572 begin
+    # C572: the office changes the school's switch; a person's days are read by them, the office and the accountant (payroll)
+    # and written in one's own name (or by the nightly close); events, consents and off-site permissions are read by the
+    # person and the office and made in one's own name (the office's, for a permission).
+    ("staff_presence_config", "staff_presence_config_office_insert"),
+    ("staff_presence_config", "staff_presence_config_office_update"),
+    ("staff_presence_days", "staff_presence_days_read"),
+    ("staff_presence_days", "staff_presence_days_insert"),
+    ("staff_presence_days", "staff_presence_days_update"),
+    ("staff_presence_events", "staff_presence_events_read"),
+    ("staff_presence_events", "staff_presence_events_as_self"),
+    ("staff_presence_consents", "staff_presence_consents_read"),
+    ("staff_presence_consents", "staff_presence_consents_as_self"),
+    ("staff_presence_overrides", "staff_presence_overrides_read"),
+    ("staff_presence_overrides", "staff_presence_overrides_by_office"),
+    ("audit_log", "audit_presence_rows_own_or_office"),
+    # c572 end
+    # c573 begin
+    # C573: payroll is the payroll office's (the accountant, principal and school admin); a person reads their own payslip lines once the month is approved; nobody else.
+    ("payroll_bank_details", "payroll_bank_details_nobody"),
+    ("payroll_settings", "payroll_settings_office"),
+    ("payroll_payees", "payroll_payees_read"),
+    ("payroll_payees", "payroll_payees_insert"),
+    ("payroll_payees", "payroll_payees_update"),
+    ("payroll_salary_lines", "payroll_salary_lines_read"),
+    ("payroll_salary_lines", "payroll_salary_lines_insert"),
+    ("payroll_payee_flags", "payroll_payee_flags_read"),
+    ("payroll_payee_flags", "payroll_payee_flags_insert"),
+    ("payroll_payee_flags", "payroll_payee_flags_update"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_office_read"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_office_insert"),
+    ("payroll_runs", "payroll_runs_read"),
+    ("payroll_runs", "payroll_runs_insert"),
+    ("payroll_runs", "payroll_runs_update"),
+    ("payroll_run_events", "payroll_run_events_read"),
+    ("payroll_run_events", "payroll_run_events_insert"),
+    ("payroll_run_inputs", "payroll_run_inputs_read"),
+    ("payroll_run_inputs", "payroll_run_inputs_insert"),
+    ("payroll_run_inputs", "payroll_run_inputs_update"),
+    ("payroll_run_inputs", "payroll_run_inputs_delete"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_read"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_insert"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_delete"),
+    ("payroll_run_payees", "payroll_run_payees_read"),
+    ("payroll_run_payees", "payroll_run_payees_insert"),
+    ("payroll_run_payees", "payroll_run_payees_delete"),
+    ("payroll_run_lines", "payroll_run_lines_read"),
+    ("payroll_run_lines", "payroll_run_lines_insert"),
+    ("payroll_run_lines", "payroll_run_lines_delete"),
+    ("payroll_settings", "payroll_settings_no_parent"),
+    ("payroll_payees", "payroll_payees_no_parent"),
+    ("payroll_salary_lines", "payroll_salary_lines_no_parent"),
+    ("payroll_statutory_rules", "payroll_statutory_rules_no_parent"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_no_parent"),
+    ("payroll_payee_flags", "payroll_payee_flags_no_parent"),
+    ("payroll_runs", "payroll_runs_no_parent"),
+    ("payroll_run_events", "payroll_run_events_no_parent"),
+    ("payroll_run_inputs", "payroll_run_inputs_no_parent"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_no_parent"),
+    ("payroll_run_payees", "payroll_run_payees_no_parent"),
+    ("payroll_run_lines", "payroll_run_lines_no_parent"),
+    ("payroll_bank_details", "payroll_bank_details_no_parent"),
+    ("audit_log", "audit_payroll_rows_office_or_actor"),
+    ("audit_log", "audit_payroll_rows_office_or_actor"),
+    # c573 end
     # c210-rls begin
     # C210: the four tables the dashboard's registry alone held by role now carry role policies of their own: each
     # role reads and writes them exactly as the app does (the access map is in the migration's header).
@@ -1040,6 +1179,22 @@ REQUIRED_RESTRICTIVE = {
     ("rte_claim_receipts", "rte_claim_receipts_finance"),
     ("rte_claim_receipts", "rte_claim_receipts_recorded_as_self"),
     # c225 end
+    # c570 begin
+    # C570: rules, runs and drafts are the principal's and the school admin's; a teacher reads only their own cards; the nightly
+    # job writes runs, cards and drafts; only the principal decides a draft, in their own name.
+    ("automation_rules", "automation_rules_office"),
+    ("automation_rules", "automation_rules_set_as_self"),
+    ("automation_rules", "automation_rules_changed_as_self"),
+    ("automation_runs", "automation_runs_office"),
+    ("automation_runs", "automation_runs_written_by_job"),
+    ("automation_cards", "automation_cards_readers"),
+    ("automation_cards", "automation_cards_made_by_job"),
+    ("automation_cards", "automation_cards_closed_by_job"),
+    ("automation_drafts", "automation_drafts_office"),
+    ("automation_drafts", "automation_drafts_written_by_job"),
+    ("automation_drafts", "automation_drafts_decided_by_principal"),
+    ("audit_log", "audit_automation_rows_office_or_actor"),
+    # c570 end
     # c226 begin
     # C226: a school's free month, and its audit rows, are read by its principal and school admin only.
     ("school_trials", "school_trials_office"),
@@ -1195,9 +1350,25 @@ REQUIRED_RESTRICTIVE = {
     # W16-B1: own account, and on a child's own phone that one child.
     ("family.session_quizzes", "session_quizzes_own_only"),
     ("family.session_quizzes", "session_quizzes_one_child"),
+    # C649: own account, and on a child's own phone that one child.
+    ("family.content_reports", "content_reports_own_only"),
+    ("family.content_reports", "content_reports_one_child"),
     # W19-C: own account, and on a child's own phone that one child.
     ("family.child_settings", "child_settings_own_only"),
     ("family.child_settings", "child_settings_one_child"),
+    # Slice 3 (docs/48): own account; on a child's own phone that child only, and only the parent writes.
+    ("family.study_priorities", "study_priorities_own_only"),
+    ("family.study_priorities", "study_priorities_one_child"),
+    ("family.study_priorities", "study_priorities_parent_adds"),
+    ("family.study_priorities", "study_priorities_parent_removes"),
+    # C644 follow-up: own account; on a child's own phone that child only.
+    ("family.child_topic_answers", "child_topic_answers_own_only"),
+    ("family.child_topic_answers", "child_topic_answers_one_child"),
+    # C655: own account; on a child's own phone that child only, and only the parent's session writes.
+    ("family.learning_memory", "learning_memory_own_only"),
+    ("family.learning_memory", "learning_memory_one_child"),
+    ("family.learning_memory", "learning_memory_parent_adds"),
+    ("family.learning_memory", "learning_memory_parent_changes"),
     # E1 (C382): own account only.
     ("family.english_live_sessions", "english_live_sessions_own_only"),
     ("family.english_live_turns", "english_live_turns_own_only"),

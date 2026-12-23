@@ -1,0 +1,2728 @@
+{
+ "chapter_key": "u.c05.mathematics.eemm1.ch13",
+ "class": 5,
+ "subject_id": "mathematics",
+ "book": "eemm1",
+ "number": 13,
+ "title": {
+  "en": "Animal Jumps",
+  "hi": "जानवरों की छलाँगें"
+ },
+ "big_idea": {
+  "en": "Factors fit into a number exactly, multiples are its times table, and a prime number has only two factors.",
+  "hi": "factors किसी नंबर में पूरा-पूरा जाते हैं, multiples उसका पहाड़ा हैं, और prime number के सिर्फ़ दो factors होते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "I can find all the factors of a number using arrays.",
+   "hi": "मैं array से किसी नंबर के सारे factors ढूँढ सकता हूँ।"
+  },
+  {
+   "en": "I can list multiples and find common multiples of two numbers.",
+   "hi": "मैं multiples लिखकर दो नंबरों के common multiples ढूँढ सकता हूँ।"
+  },
+  {
+   "en": "I can tell whether a number is prime.",
+   "hi": "मैं बता सकता हूँ कि कोई नंबर prime है या नहीं।"
+  }
+ ],
+ "minutes": 39,
+ "hook": {
+  "scene": {
+   "en": "For the school puppet show, 12 chairs fit in neat equal rows in many ways. But 13 chairs fit only in one long line.",
+   "hi": "स्कूल के कठपुतली शो के लिए 12 कुर्सियाँ कई तरीक़ों से बराबर लाइनों में आ जाती हैं। पर 13 कुर्सियाँ सिर्फ़ एक लंबी लाइन में आती हैं।"
+  },
+  "question": {
+   "en": "Why do some numbers make many neat rows and others only one?",
+   "hi": "कुछ नंबरों से कई बराबर लाइनें और कुछ से सिर्फ़ एक लाइन क्यों बनती है?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Factors and multiples: the hidden multiplier and arrays",
+    "hi": "factors और multiples: छिपा गुणक और array"
+   },
+   "short": {
+    "en": "Arrays show factors",
+    "hi": "array से factors"
+   },
+   "minutes": 13,
+   "ncert": [
+    "13.1"
+   ],
+   "outcomes": [
+    {
+     "en": "I can find all the factors of a number using arrays",
+     "hi": "मैं array से किसी नंबर के सारे factors ढूँढ सकता हूँ"
+    }
+   ],
+   "terms": [
+    {
+     "en": "factor",
+     "hi": "factor",
+     "gloss": {
+      "en": "a number that fits into another number exactly, with nothing left over; Hindi book: गुणनखंड",
+      "hi": "वो नंबर जो दूसरे नंबर में पूरा-पूरा जाए, कुछ न बचे; हिंदी किताब में: गुणनखंड"
+     }
+    },
+    {
+     "en": "multiple",
+     "hi": "multiple",
+     "gloss": {
+      "en": "the number you get when you multiply, like 12 from 3 × 4; Hindi book: गुणज",
+      "hi": "गुणा करने पर मिलने वाला नंबर, जैसे 3 × 4 से 12; हिंदी किताब में: गुणज"
+     }
+    },
+    {
+     "en": "array",
+     "hi": "array",
+     "gloss": {
+      "en": "things set out in equal rows",
+      "hi": "बराबर लाइनों में रखी चीज़ें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Kabir packs 12 laddoos in a box. He wants equal rows with none left over.",
+      "hi": "कबीर एक डिब्बे में 12 लड्डू रखता है। वो बराबर लाइनें चाहता है, कोई लड्डू न बचे।"
+     },
+     "question": {
+      "en": "How many different ways can he set them out?",
+      "hi": "वो उन्हें कितने अलग तरीक़ों से रख सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Equal rows show factors",
+      "hi": "बराबर लाइनें factors दिखाती हैं"
+     },
+     "plain": {
+      "en": "A factor is a number that fits into another exactly.",
+      "hi": "factor वो नंबर है जो दूसरे नंबर में पूरा-पूरा जाता है।"
+     },
+     "body": [
+      {
+       "en": "12 laddoos can sit as 3 rows of 4.",
+       "hi": "12 लड्डू 4-4 की 3 लाइनों में आ सकते हैं।"
+      },
+      {
+       "en": "So 3 × 4 = 12, and 3 and 4 are factors of 12.",
+       "hi": "तो 3 × 4 = 12, और 3 और 4, 12 के factors हैं।"
+      },
+      {
+       "en": "12 is a multiple of 3, and a multiple of 4.",
+       "hi": "12, 3 का multiple है, और 4 का भी।"
+      },
+      {
+       "en": "Other arrays of 12 are 1 × 12 and 2 × 6.",
+       "hi": "12 के बाकी array हैं 1 × 12 और 2 × 6।"
+      },
+      {
+       "en": "So the factors of 12 are 1, 2, 3, 4, 6 and 12.",
+       "hi": "तो 12 के factors हैं 1, 2, 3, 4, 6 और 12।"
+      },
+      {
+       "en": "Rows of 5 leave 2 over, so 5 is not a factor.",
+       "hi": "5 की लाइनों में 2 बचते हैं, इसलिए 5 factor नहीं है।"
+      },
+      {
+       "en": "A hidden multiplier puzzle: 4 × ? = 12. The hidden 3 is a factor too.",
+       "hi": "छिपे गुणक की पहेली: 4 × ? = 12। छिपा हुआ 3 भी factor है।"
+      }
+     ],
+     "board": {
+      "en": "3 × 4 = 12: 3 and 4 are factors of 12, and 12 is a multiple of 3 and of 4",
+      "hi": "3 × 4 = 12: 3 और 4, 12 के factors हैं, और 12, 3 और 4 का multiple है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Every array of 12 shows two factors",
+      "hi": "12 का हर array दो factors दिखाता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 330\" xmlns=\"http://www.w3.org/2000/svg\"><style>@keyframes a13f{0%{opacity:0}12%,90%{opacity:1}100%{opacity:0}}.a13a-1{animation:a13f 9s ease-out infinite}.a13a-2{animation:a13f 9s ease-out infinite;animation-delay:1s}.a13a-3{animation:a13f 9s ease-out infinite;animation-delay:2s}.a13a-4{animation:a13f 9s ease-out infinite;animation-delay:3s}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width=\"360\" height=\"330\" fill=\"#FFFDF9\"/><text data-t=\"h\" x=\"180\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\"/><g class=\"a13a-1\"><circle cx=\"30\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"52\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"74\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"96\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"118\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"140\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"162\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"184\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"206\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"228\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"250\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"272\" cy=\"56\" r=\"7\" fill=\"#0F766E\"/></g><text x=\"318\" y=\"61\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">1 × 12</text><g class=\"a13a-2\"><circle cx=\"30\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"52\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"74\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"96\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"118\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"140\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"30\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"52\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"74\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"96\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"118\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"140\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/></g><text x=\"85\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">2 × 6</text><g class=\"a13a-3\"><circle cx=\"222\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"244\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"266\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"288\" cy=\"96\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"222\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"244\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"266\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"288\" cy=\"118\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"222\" cy=\"140\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"244\" cy=\"140\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"266\" cy=\"140\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"288\" cy=\"140\" r=\"7\" fill=\"#0F766E\"/></g><text x=\"255\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">3 × 4</text><g class=\"a13a-4\"><circle cx=\"30\" cy=\"194\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"52\" cy=\"194\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"74\" cy=\"194\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"96\" cy=\"194\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"118\" cy=\"194\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"30\" cy=\"216\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"52\" cy=\"216\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"74\" cy=\"216\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"96\" cy=\"216\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"118\" cy=\"216\" r=\"7\" fill=\"#E8702A\"/><circle cx=\"30\" cy=\"238\" r=\"7\" fill=\"#B42318\"/><circle cx=\"52\" cy=\"238\" r=\"7\" fill=\"#B42318\"/></g><text data-t=\"no\" x=\"150\" y=\"222\" font-size=\"14\" text-anchor=\"start\" fill=\"#B42318\"/><rect x=\"14\" y=\"258\" width=\"332\" height=\"62\" rx=\"8\" fill=\"#E4F3EA\"/><text data-t=\"f\" x=\"180\" y=\"282\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\"/><text data-t=\"m\" x=\"180\" y=\"306\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "h": {
+       "en": "12 counters in arrays",
+       "hi": "12 गोटियाँ, array में"
+      },
+      "no": {
+       "en": "rows of 5: 2 left over",
+       "hi": "5 की लाइनें: 2 बचीं"
+      },
+      "f": {
+       "en": "factors of 12: 1, 2, 3, 4, 6, 12",
+       "hi": "12 के factors: 1, 2, 3, 4, 6, 12"
+      },
+      "m": {
+       "en": "12 is a multiple of each one",
+       "hi": "12 इन सबका multiple है"
+      }
+     },
+     "caption": {
+      "en": "Twelve counters make one row of 12, two rows of 6 or three rows of 4. Rows of 5 leave 2 counters over, so 5 is not a factor.",
+      "hi": "12 गोटियों से 12 की एक लाइन, 6 की दो लाइनें या 4 की तीन लाइनें बनती हैं। 5 की लाइनों में 2 गोटियाँ बच जाती हैं, इसलिए 5 factor नहीं है।"
+     },
+     "alt": {
+      "en": "Three arrays of 12 counters and one try with rows of 5 that leaves 2 over",
+      "hi": "12 गोटियों के तीन array, और 5 की लाइनों वाली कोशिश जिसमें 2 बचती हैं"
+     },
+     "notice": [
+      {
+       "en": "Turning 3 × 4 gives 4 × 3: the same pair of factors.",
+       "hi": "3 × 4 को घुमाओ तो 4 × 3 मिलता है: factors की वही जोड़ी।"
+      },
+      {
+       "en": "Red counters show a number that does not fit exactly.",
+       "hi": "लाल गोटियाँ दिखाती हैं कि नंबर पूरा-पूरा नहीं बँटा।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find all the factors of 18.",
+      "hi": "18 के सारे factors ढूँढो।"
+     },
+     "steps": [
+      {
+       "en": "Look for pairs that multiply to make 18.",
+       "hi": "ऐसी जोड़ियाँ ढूँढो जिनका गुणा 18 हो।"
+      },
+      {
+       "en": "1 × 18, 2 × 9 and 3 × 6 all make 18.",
+       "hi": "1 × 18, 2 × 9 और 3 × 6, सब 18 बनाते हैं।"
+      },
+      {
+       "en": "4 and 5 leave some over. After 6 the pairs repeat.",
+       "hi": "4 और 5 में कुछ बचता है। 6 के बाद जोड़ियाँ दोहराती हैं।"
+      }
+     ],
+     "answer": {
+      "en": "1, 2, 3, 6, 9 and 18",
+      "hi": "1, 2, 3, 6, 9 और 18"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find all the factors of 20.",
+       "hi": "20 के सारे factors ढूँढो।"
+      },
+      "shown": [
+       {
+        "en": "Pairs that make 20: 1 × 20, 2 × 10, 4 × 5.",
+        "hi": "20 बनाने वाली जोड़ियाँ: 1 × 20, 2 × 10, 4 × 5।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch13-f001",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So which list shows all the factors of 20?",
+        "hi": "तो किस लिस्ट में 20 के सारे factors हैं?"
+       },
+       "options": [
+        {
+         "en": "1, 2, 4, 5, 10, 20",
+         "hi": "1, 2, 4, 5, 10, 20"
+        },
+        {
+         "en": "1, 2, 4, 5",
+         "hi": "1, 2, 4, 5"
+        },
+        {
+         "en": "2, 4, 5, 10",
+         "hi": "2, 4, 5, 10"
+        },
+        {
+         "en": "1, 2, 3, 4, 5, 10, 20",
+         "hi": "1, 2, 3, 4, 5, 10, 20"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Both numbers of every pair are factors.",
+         "hi": "हर जोड़ी के दोनों नंबर factors हैं।"
+        },
+        {
+         "en": "This keeps only the small number of each pair.",
+         "hi": "इसमें हर जोड़ी का सिर्फ़ छोटा नंबर लिया।"
+        },
+        {
+         "en": "This forgets 1 and 20, which are always factors.",
+         "hi": "इसमें 1 और 20 छूट गए, जो हमेशा factors होते हैं।"
+        },
+        {
+         "en": "3 is not a factor: 20 rows of 3 leave 2 over.",
+         "hi": "3 factor नहीं है: 3 की लाइनों में 2 बचते हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch13-factors-of-twelve",
+     "before": {
+      "en": "Predict: 12 is 3 × 4. Is 5 also a factor of 12? Then sort the numbers.",
+      "hi": "अनुमान लगाओ: 12 = 3 × 4। क्या 5 भी 12 का factor है? फिर नंबरों को छाँटो।"
+     },
+     "after": {
+      "en": "1, 2, 3, 4, 6 and 12 went into 12 exactly. 5 left some over, so it is not a factor.",
+      "hi": "1, 2, 3, 4, 6 और 12, 12 में पूरा-पूरा गए। 5 में कुछ बचा, इसलिए वो factor नहीं है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch13-array-factors",
+     "before": {
+      "en": "Predict how many different arrays 13 counters can make. Then match each number to its arrays.",
+      "hi": "अनुमान लगाओ कि 13 गोटियों से कितने अलग array बनेंगे। फिर हर नंबर को उसके array से मिलाओ।"
+     },
+     "after": {
+      "en": "12 matched three arrays, but 13 matched only one row. Each array gave a pair of factors.",
+      "hi": "12 के तीन array बने, पर 13 की सिर्फ़ एक लाइन। हर array से factors की एक जोड़ी मिली।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch13-g002",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number is a factor of 15?",
+       "hi": "कौन-सा नंबर 15 का factor है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Rows of 4 leave 3 over.",
+        "hi": "4 की लाइनों में 3 बचते हैं।"
+       },
+       {
+        "en": "5 × 3 = 15, so 5 fits exactly.",
+        "hi": "5 × 3 = 15, इसलिए 5 पूरा-पूरा जाता है।"
+       },
+       {
+        "en": "Rows of 6 leave 3 over.",
+        "hi": "6 की लाइनों में 3 बचते हैं।"
+       },
+       {
+        "en": "30 is a multiple of 15, not a factor.",
+        "hi": "30, 15 का multiple है, factor नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A factor fits into 15 exactly, with nothing left.",
+      "hi": "factor 15 में पूरा-पूरा जाता है, कुछ नहीं बचता।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "6 is a factor of 3, because 3 goes into 6.",
+      "hi": "6, 3 का factor है, क्योंकि 3, 6 में जाता है।"
+     },
+     "right": {
+      "en": "3 is a factor of 6, and 6 is a multiple of 3.",
+      "hi": "3, 6 का factor है, और 6, 3 का multiple है।"
+     },
+     "why": {
+      "en": "The factor is the number that fits in. The multiple is the number you make by multiplying: 3 × 2 = 6.",
+      "hi": "factor वो नंबर है जो अंदर फ़िट होता है। multiple वो नंबर है जो गुणा से बनता है: 3 × 2 = 6।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A factor fits into a number exactly, with nothing left over.",
+       "hi": "factor किसी नंबर में पूरा-पूरा जाता है, कुछ नहीं बचता।"
+      },
+      {
+       "en": "Each array of a number shows a pair of factors.",
+       "hi": "किसी नंबर का हर array factors की एक जोड़ी दिखाता है।"
+      },
+      {
+       "en": "If 3 × 4 = 12, then 12 is a multiple of 3 and 4.",
+       "hi": "अगर 3 × 4 = 12, तो 12, 3 और 4 का multiple है।"
+      },
+      {
+       "en": "1 and the number itself are always factors.",
+       "hi": "1 और वो नंबर ख़ुद हमेशा factors होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Kabir can use 1 × 12, 2 × 6 or 3 × 4, and turn each one round. So the rows can hold 1, 2, 3, 4, 6 or 12 laddoos: six ways.",
+      "hi": "कबीर 1 × 12, 2 × 6 या 3 × 4 बना सकता है, और हर एक को घुमा भी सकता है। तो एक लाइन में 1, 2, 3, 4, 6 या 12 लड्डू आ सकते हैं: छह तरीक़े।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch13-q003",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is a factor of a number?",
+       "hi": "किसी नंबर का factor क्या है?"
+      },
+      "options": [
+       {
+        "en": "Any number bigger than it",
+        "hi": "उससे बड़ा कोई भी नंबर"
+       },
+       {
+        "en": "A number you add to it",
+        "hi": "वो नंबर जो उसमें जोड़ा जाए"
+       },
+       {
+        "en": "A number that fits into it exactly, with nothing left",
+        "hi": "वो नंबर जो उसमें पूरा-पूरा जाए, कुछ न बचे"
+       },
+       {
+        "en": "Its last digit",
+        "hi": "उसका आख़िरी अंक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Bigger numbers are not factors; they may be multiples.",
+        "hi": "बड़े नंबर factor नहीं होते; वो multiple हो सकते हैं।"
+       },
+       {
+        "en": "Factors are about multiplying, not adding.",
+        "hi": "factors गुणा से जुड़े हैं, जोड़ से नहीं।"
+       },
+       {
+        "en": "That is just what a factor is.",
+        "hi": "factor ठीक यही है।"
+       },
+       {
+        "en": "The last digit is not always a factor: 13 ÷ 3 leaves 1.",
+        "hi": "आख़िरी अंक हमेशा factor नहीं होता: 13 को 3 से बाँटो तो 1 बचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is a factor of 24?",
+       "hi": "इनमें से कौन 24 का factor है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Rows of 5 leave 4 over.",
+        "hi": "5 की लाइनों में 4 बचते हैं।"
+       },
+       {
+        "en": "Rows of 7 leave 3 over.",
+        "hi": "7 की लाइनों में 3 बचते हैं।"
+       },
+       {
+        "en": "48 is a multiple of 24, not a factor.",
+        "hi": "48, 24 का multiple है, factor नहीं।"
+       },
+       {
+        "en": "8 × 3 = 24.",
+        "hi": "8 × 3 = 24।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q005",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "3 × 5 = 15. Which sentence is true?",
+       "hi": "3 × 5 = 15। कौन-सी बात सही है?"
+      },
+      "options": [
+       {
+        "en": "15 is a multiple of 5",
+        "hi": "15, 5 का multiple है"
+       },
+       {
+        "en": "5 is a multiple of 15",
+        "hi": "5, 15 का multiple है"
+       },
+       {
+        "en": "15 is a factor of 3",
+        "hi": "15, 3 का factor है"
+       },
+       {
+        "en": "3 is a multiple of 15",
+        "hi": "3, 15 का multiple है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 3 makes 15, so 15 is a multiple of 5.",
+        "hi": "5 × 3 से 15 बनता है, इसलिए 15, 5 का multiple है।"
+       },
+       {
+        "en": "This is the wrong way round; 5 is a factor of 15.",
+        "hi": "ये उलटा है; 5, 15 का factor है।"
+       },
+       {
+        "en": "15 is bigger and cannot fit into 3.",
+        "hi": "15 बड़ा है, 3 में नहीं जा सकता।"
+       },
+       {
+        "en": "3 is a factor of 15, not a multiple.",
+        "hi": "3, 15 का factor है, multiple नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many factors does 10 have?",
+       "hi": "10 के कितने factors हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "This counts only 2 and 5. 1 and 10 are factors too.",
+        "hi": "इसमें सिर्फ़ 2 और 5 गिने। 1 और 10 भी factors हैं।"
+       },
+       {
+        "en": "1, 2, 5 and 10: four factors.",
+        "hi": "1, 2, 5 और 10: चार factors।"
+       },
+       {
+        "en": "One factor is missing. Check 1, 2, 5 and 10.",
+        "hi": "एक factor छूट गया। 1, 2, 5 और 10 जाँचो।"
+       },
+       {
+        "en": "Not every number up to 10 fits: 3 does not.",
+        "hi": "10 तक का हर नंबर नहीं जाता: 3 नहीं जाता।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which array can be made with 16 counters?",
+       "hi": "16 गोटियों से कौन-सा array बन सकता है?"
+      },
+      "options": [
+       {
+        "en": "3 rows of 5",
+        "hi": "5-5 की 3 लाइनें"
+       },
+       {
+        "en": "6 rows of 3",
+        "hi": "3-3 की 6 लाइनें"
+       },
+       {
+        "en": "4 rows of 4",
+        "hi": "4-4 की 4 लाइनें"
+       },
+       {
+        "en": "5 rows of 3",
+        "hi": "3-3 की 5 लाइनें"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 × 5 = 15, one short of 16.",
+        "hi": "3 × 5 = 15, 16 से एक कम।"
+       },
+       {
+        "en": "6 × 3 = 18, two too many.",
+        "hi": "6 × 3 = 18, दो ज़्यादा।"
+       },
+       {
+        "en": "4 × 4 = 16.",
+        "hi": "4 × 4 = 16।"
+       },
+       {
+        "en": "5 × 3 = 15, not 16.",
+        "hi": "5 × 3 = 15, 16 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q008",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Mira puts 18 counters in rows of 4. What happens?",
+       "hi": "मीरा 18 गोटियों को 4-4 की लाइनों में रखती है। क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "They fit exactly",
+        "hi": "सब पूरी-पूरी आ जाती हैं"
+       },
+       {
+        "en": "1 is left over",
+        "hi": "1 बचती है"
+       },
+       {
+        "en": "3 are left over",
+        "hi": "3 बचती हैं"
+       },
+       {
+        "en": "2 are left over, so 4 is not a factor of 18",
+        "hi": "2 बचती हैं, इसलिए 4, 18 का factor नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 × 4 = 16 and 4 × 5 = 20; neither is 18.",
+        "hi": "4 × 4 = 16 और 4 × 5 = 20; कोई भी 18 नहीं।"
+       },
+       {
+        "en": "18 − 16 = 2, so 2 are left, not 1.",
+        "hi": "18 − 16 = 2, इसलिए 2 बचती हैं, 1 नहीं।"
+       },
+       {
+        "en": "Only 2 are left after 16 are used.",
+        "hi": "16 लगने के बाद सिर्फ़ 2 बचती हैं।"
+       },
+       {
+        "en": "4 rows of 4 use 16, and 2 are left.",
+        "hi": "4-4 की 4 लाइनों में 16 लगती हैं, 2 बचती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q009",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which number is a factor of every number?",
+       "hi": "कौन-सा नंबर हर नंबर का factor है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Any number can be one row: 1 × the number.",
+        "hi": "हर नंबर की एक लाइन बन सकती है: 1 × वो नंबर।"
+       },
+       {
+        "en": "2 does not fit into odd numbers like 7.",
+        "hi": "2, 7 जैसे odd नंबरों में पूरा नहीं जाता।"
+       },
+       {
+        "en": "10 does not fit into 12.",
+        "hi": "10, 12 में पूरा नहीं जाता।"
+       },
+       {
+        "en": "You cannot make rows of 0 counters.",
+        "hi": "0 गोटियों की लाइनें नहीं बनतीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q010",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which list shows all the factors of 6?",
+       "hi": "किस लिस्ट में 6 के सारे factors हैं?"
+      },
+      "options": [
+       {
+        "en": "1, 6",
+        "hi": "1, 6"
+       },
+       {
+        "en": "1, 2, 3, 6",
+        "hi": "1, 2, 3, 6"
+       },
+       {
+        "en": "2, 3",
+        "hi": "2, 3"
+       },
+       {
+        "en": "6, 12, 18",
+        "hi": "6, 12, 18"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 and 3 are missing: 2 × 3 = 6.",
+        "hi": "2 और 3 छूट गए: 2 × 3 = 6।"
+       },
+       {
+        "en": "1 × 6 and 2 × 3 give all four.",
+        "hi": "1 × 6 और 2 × 3 से चारों मिलते हैं।"
+       },
+       {
+        "en": "1 and 6 are always factors of 6.",
+        "hi": "1 और 6 हमेशा 6 के factors हैं।"
+       },
+       {
+        "en": "These are multiples of 6, not factors.",
+        "hi": "ये 6 के multiples हैं, factors नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Animal jumps: multiples and common multiples",
+    "hi": "जानवरों की छलाँगें: multiples और common multiples"
+   },
+   "short": {
+    "en": "Where do the jumps meet?",
+    "hi": "छलाँगें कहाँ मिलती हैं?"
+   },
+   "minutes": 13,
+   "ncert": [
+    "13.2"
+   ],
+   "outcomes": [
+    {
+     "en": "I can list multiples and find common multiples of two numbers",
+     "hi": "मैं multiples लिखकर दो नंबरों के common multiples ढूँढ सकता हूँ"
+    }
+   ],
+   "terms": [
+    {
+     "en": "multiple",
+     "hi": "multiple",
+     "gloss": {
+      "en": "a number in the times table of another number, like 6, 9 and 12 for 3",
+      "hi": "किसी नंबर के पहाड़े में आने वाला नंबर, जैसे 3 के लिए 6, 9 और 12"
+     }
+    },
+    {
+     "en": "common multiple",
+     "hi": "common multiple",
+     "gloss": {
+      "en": "a number that is a multiple of two numbers at once; Hindi book: सार्व गुणज",
+      "hi": "वो नंबर जो दो नंबरों का multiple एक साथ हो; हिंदी किताब में: सार्व गुणज"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch13-r011",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number is a factor of 21?",
+       "hi": "कौन-सा नंबर 21 का factor है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Rows of 4 leave 1 over.",
+        "hi": "4 की लाइनों में 1 बचता है।"
+       },
+       {
+        "en": "Rows of 6 leave 3 over.",
+        "hi": "6 की लाइनों में 3 बचते हैं।"
+       },
+       {
+        "en": "7 × 3 = 21.",
+        "hi": "7 × 3 = 21।"
+       },
+       {
+        "en": "42 is a multiple of 21, not a factor.",
+        "hi": "42, 21 का multiple है, factor नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: factors fit exactly",
+      "hi": "टॉपिक 1: factors पूरा-पूरा जाते हैं"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A frog jumps 3 stones at a time. A rabbit jumps 4 stones at a time. Both start at stone 0.",
+      "hi": "एक मेंढक 3-3 पत्थर की छलाँग लगाता है। एक खरगोश 4-4 पत्थर की। दोनों पत्थर 0 से शुरू करते हैं।"
+     },
+     "question": {
+      "en": "On which stones will both of them land?",
+      "hi": "किन पत्थरों पर दोनों उतरेंगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiples are the landing stones",
+      "hi": "multiples ही उतरने वाले पत्थर हैं"
+     },
+     "plain": {
+      "en": "The multiples of a number are its times table.",
+      "hi": "किसी नंबर के multiples उसका पहाड़ा हैं।"
+     },
+     "body": [
+      {
+       "en": "The frog lands on 3, 6, 9, 12 and so on.",
+       "hi": "मेंढक 3, 6, 9, 12 और आगे ऐसे ही उतरता है।"
+      },
+      {
+       "en": "These are multiples of 3: 3 × 1, 3 × 2, 3 × 3.",
+       "hi": "ये 3 के multiples हैं: 3 × 1, 3 × 2, 3 × 3।"
+      },
+      {
+       "en": "The rabbit lands on 4, 8, 12, 16: multiples of 4.",
+       "hi": "खरगोश 4, 8, 12, 16 पर उतरता है: 4 के multiples।"
+      },
+      {
+       "en": "Stones in both lists are common multiples.",
+       "hi": "जो पत्थर दोनों लिस्ट में हैं, वो common multiples हैं।"
+      },
+      {
+       "en": "12 and 24 are common multiples of 3 and 4.",
+       "hi": "12 और 24, 3 और 4 के common multiples हैं।"
+      },
+      {
+       "en": "The smallest one, 12, is where they first meet.",
+       "hi": "सबसे छोटा, 12, वहाँ वो पहली बार मिलते हैं।"
+      }
+     ],
+     "board": {
+      "en": "multiples of 3: 3, 6, 9, 12…; multiples of 4: 4, 8, 12…; common: 12, 24…",
+      "hi": "3 के multiples: 3, 6, 9, 12…; 4 के multiples: 4, 8, 12…; common: 12, 24…"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Frog and rabbit land together on 12 and 24",
+      "hi": "मेंढक और खरगोश 12 और 24 पर साथ उतरते हैं"
+     },
+     "svg": "<svg viewBox=\"0 0 360 308\" xmlns=\"http://www.w3.org/2000/svg\"><style>@keyframes a13jf{0.00%{transform:translateX(0.00px)}10.00%{transform:translateX(40.00px)}20.00%{transform:translateX(80.00px)}30.00%{transform:translateX(120.00px)}40.00%{transform:translateX(160.00px)}50.00%{transform:translateX(200.00px)}60.00%{transform:translateX(240.00px)}70.00%{transform:translateX(280.00px)}80.00%{transform:translateX(320.00px)}100%{transform:translateX(320px)}}@keyframes a13jr{0.00%{transform:translateX(0.00px)}13.33%{transform:translateX(53.33px)}26.67%{transform:translateX(106.67px)}40.00%{transform:translateX(160.00px)}53.33%{transform:translateX(213.33px)}66.67%{transform:translateX(266.67px)}80.00%{transform:translateX(320.00px)}100%{transform:translateX(320px)}}.a13j-f{animation:a13jf 10s step-end infinite}.a13j-r{animation:a13jr 10s step-end infinite}@keyframes a13jc{0%,100%{opacity:.35}50%{opacity:1}}.a13j-c{animation:a13jc 2.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width=\"360\" height=\"308\" fill=\"#FFFDF9\"/><text data-t=\"h\" x=\"180\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\"/><text data-t=\"fl\" x=\"16\" y=\"48\" font-size=\"14\" text-anchor=\"start\" fill=\"#0F766E\" font-weight=\"700\"/><g class=\"a13j-c\"><rect x=\"167.0\" y=\"40\" width=\"26\" height=\"198\" rx=\"8\" fill=\"#EFE9FB\"/><rect x=\"327.0\" y=\"40\" width=\"26\" height=\"198\" rx=\"8\" fill=\"#EFE9FB\"/></g><line x1=\"14\" y1=\"110\" x2=\"346\" y2=\"110\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"106\" x2=\"20.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"33.3\" y1=\"106\" x2=\"33.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"46.7\" y1=\"106\" x2=\"46.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"60.0\" y1=\"106\" x2=\"60.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"73.3\" y1=\"106\" x2=\"73.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"86.7\" y1=\"106\" x2=\"86.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"100.0\" y1=\"106\" x2=\"100.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"113.3\" y1=\"106\" x2=\"113.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"126.7\" y1=\"106\" x2=\"126.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"106\" x2=\"140.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"153.3\" y1=\"106\" x2=\"153.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"166.7\" y1=\"106\" x2=\"166.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"106\" x2=\"180.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"193.3\" y1=\"106\" x2=\"193.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"206.7\" y1=\"106\" x2=\"206.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"220.0\" y1=\"106\" x2=\"220.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"233.3\" y1=\"106\" x2=\"233.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"246.7\" y1=\"106\" x2=\"246.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"260.0\" y1=\"106\" x2=\"260.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"273.3\" y1=\"106\" x2=\"273.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"286.7\" y1=\"106\" x2=\"286.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"106\" x2=\"300.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"313.3\" y1=\"106\" x2=\"313.3\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"326.7\" y1=\"106\" x2=\"326.7\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"340.0\" y1=\"106\" x2=\"340.0\" y2=\"114\" stroke=\"#4B5563\" stroke-width=\"1\"/><path d=\"M20.0 110 Q40.0 58 60.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M60.0 110 Q80.0 58 100.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M100.0 110 Q120.0 58 140.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M140.0 110 Q160.0 58 180.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M180.0 110 Q200.0 58 220.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M220.0 110 Q240.0 58 260.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M260.0 110 Q280.0 58 300.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><path d=\"M300.0 110 Q320.0 58 340.0 110\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.2\"/><text x=\"20.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">0</text><text x=\"60.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">3</text><text x=\"100.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">6</text><text x=\"140.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">9</text><text x=\"180.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#6D28D9\" font-weight=\"700\">12</text><text x=\"220.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">15</text><text x=\"260.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">18</text><text x=\"300.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\" font-weight=\"700\">21</text><text x=\"340.0\" y=\"131\" font-size=\"14\" text-anchor=\"middle\" fill=\"#6D28D9\" font-weight=\"700\">24</text><g class=\"a13j-f\"><circle cx=\"20.0\" cy=\"101\" r=\"8\" fill=\"#0F766E\" stroke=\"#FFFFFF\" stroke-width=\"2\"/></g><text data-t=\"rl\" x=\"16\" y=\"154\" font-size=\"14\" text-anchor=\"start\" fill=\"#C2410C\" font-weight=\"700\"/><line x1=\"14\" y1=\"210\" x2=\"346\" y2=\"210\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"206\" x2=\"20.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"33.3\" y1=\"206\" x2=\"33.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"46.7\" y1=\"206\" x2=\"46.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"60.0\" y1=\"206\" x2=\"60.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"73.3\" y1=\"206\" x2=\"73.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"86.7\" y1=\"206\" x2=\"86.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"100.0\" y1=\"206\" x2=\"100.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"113.3\" y1=\"206\" x2=\"113.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"126.7\" y1=\"206\" x2=\"126.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"206\" x2=\"140.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"153.3\" y1=\"206\" x2=\"153.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"166.7\" y1=\"206\" x2=\"166.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"206\" x2=\"180.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"193.3\" y1=\"206\" x2=\"193.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"206.7\" y1=\"206\" x2=\"206.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"220.0\" y1=\"206\" x2=\"220.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"233.3\" y1=\"206\" x2=\"233.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"246.7\" y1=\"206\" x2=\"246.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"260.0\" y1=\"206\" x2=\"260.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"273.3\" y1=\"206\" x2=\"273.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"286.7\" y1=\"206\" x2=\"286.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"206\" x2=\"300.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"313.3\" y1=\"206\" x2=\"313.3\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"326.7\" y1=\"206\" x2=\"326.7\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><line x1=\"340.0\" y1=\"206\" x2=\"340.0\" y2=\"214\" stroke=\"#4B5563\" stroke-width=\"1\"/><path d=\"M20.0 210 Q46.7 158 73.3 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><path d=\"M73.3 210 Q100.0 158 126.7 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><path d=\"M126.7 210 Q153.3 158 180.0 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><path d=\"M180.0 210 Q206.7 158 233.3 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><path d=\"M233.3 210 Q260.0 158 286.7 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><path d=\"M286.7 210 Q313.3 158 340.0 210\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.2\"/><text x=\"20.0\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#E8702A\" font-weight=\"700\">0</text><text x=\"73.3\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#E8702A\" font-weight=\"700\">4</text><text x=\"126.7\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#E8702A\" font-weight=\"700\">8</text><text x=\"180.0\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#6D28D9\" font-weight=\"700\">12</text><text x=\"233.3\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#E8702A\" font-weight=\"700\">16</text><text x=\"286.7\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#E8702A\" font-weight=\"700\">20</text><text x=\"340.0\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#6D28D9\" font-weight=\"700\">24</text><g class=\"a13j-r\"><circle cx=\"20.0\" cy=\"201\" r=\"8\" fill=\"#E8702A\" stroke=\"#FFFFFF\" stroke-width=\"2\"/></g><rect x=\"14\" y=\"246\" width=\"332\" height=\"54\" rx=\"8\" fill=\"#EFE9FB\"/><text data-t=\"c\" x=\"180\" y=\"268\" font-size=\"15\" text-anchor=\"middle\" fill=\"#6D28D9\" font-weight=\"700\"/><text data-t=\"c2\" x=\"180\" y=\"291\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "h": {
+       "en": "Both start at 0",
+       "hi": "दोनों 0 से शुरू"
+      },
+      "fl": {
+       "en": "frog: multiples of 3",
+       "hi": "मेंढक: 3 के multiples"
+      },
+      "rl": {
+       "en": "rabbit: multiples of 4",
+       "hi": "खरगोश: 4 के multiples"
+      },
+      "c": {
+       "en": "common multiples: 12, 24",
+       "hi": "common multiples: 12, 24"
+      },
+      "c2": {
+       "en": "the first one, 12, is where they first meet",
+       "hi": "पहला, 12, वहाँ वो पहली बार मिलते हैं"
+      }
+     },
+     "caption": {
+      "en": "The frog hops 3 at a time and the rabbit 4 at a time. The purple bands mark the stones on both lists.",
+      "hi": "मेंढक 3-3 की और खरगोश 4-4 की छलाँग लगाता है। बैंगनी पट्टियाँ वो पत्थर दिखाती हैं जो दोनों लिस्ट में हैं।"
+     },
+     "alt": {
+      "en": "Two number lines from 0 to 24, one with jumps of 3 and one with jumps of 4",
+      "hi": "0 से 24 तक दो नंबर लाइन, एक पर 3 की और एक पर 4 की छलाँगें"
+     },
+     "notice": [
+      {
+       "en": "The frog takes 4 jumps to reach 12; the rabbit takes 3.",
+       "hi": "12 तक पहुँचने में मेंढक 4 छलाँग लेता है, खरगोश 3।"
+      },
+      {
+       "en": "After 24, the next stone they share is 36.",
+       "hi": "24 के बाद अगला साझा पत्थर 36 है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the common multiples of 2 and 3 up to 20.",
+      "hi": "20 तक 2 और 3 के common multiples ढूँढो।"
+     },
+     "steps": [
+      {
+       "en": "Multiples of 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.",
+       "hi": "2 के multiples: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20।"
+      },
+      {
+       "en": "Multiples of 3: 3, 6, 9, 12, 15, 18.",
+       "hi": "3 के multiples: 3, 6, 9, 12, 15, 18।"
+      },
+      {
+       "en": "Numbers in both lists: 6, 12 and 18.",
+       "hi": "दोनों लिस्ट में आने वाले नंबर: 6, 12 और 18।"
+      }
+     ],
+     "answer": {
+      "en": "6, 12 and 18",
+      "hi": "6, 12 और 18"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the first common multiple of 4 and 6.",
+       "hi": "4 और 6 का पहला common multiple ढूँढो।"
+      },
+      "shown": [
+       {
+        "en": "Multiples of 4: 4, 8, 12, 16, 20, 24.",
+        "hi": "4 के multiples: 4, 8, 12, 16, 20, 24।"
+       },
+       {
+        "en": "Multiples of 6: 6, 12, 18, 24.",
+        "hi": "6 के multiples: 6, 12, 18, 24।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch13-f012",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which is the first number in both lists?",
+        "hi": "दोनों लिस्ट में पहला कौन-सा नंबर है?"
+       },
+       "options": [
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        },
+        {
+         "en": "12",
+         "hi": "12"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "24 is in both lists, but 12 comes first.",
+         "hi": "24 दोनों लिस्ट में है, पर 12 पहले आता है।"
+        },
+        {
+         "en": "This adds 4 and 6. 10 is not a multiple of 4.",
+         "hi": "इसमें 4 और 6 जोड़ दिए। 10, 4 का multiple नहीं है।"
+        },
+        {
+         "en": "2 fits into both, so it is a factor, not a multiple.",
+         "hi": "2 दोनों में जाता है, यानी factor है, multiple नहीं।"
+        },
+        {
+         "en": "12 is the smallest number in both lists.",
+         "hi": "12 दोनों लिस्ट का सबसे छोटा नंबर है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch13-frog-jumps",
+     "before": {
+      "en": "Predict: a frog starts at 0 and jumps 3 each time. Will it land on 12?",
+      "hi": "अनुमान लगाओ: मेंढक 0 से 3-3 की छलाँग लगाता है। क्या वो 12 पर उतरेगा?"
+     },
+     "after": {
+      "en": "The frog landed on 3, 6, 9, 12 and on to 24: the multiples of 3. It took 4 jumps to reach 12.",
+      "hi": "मेंढक 3, 6, 9, 12 और आगे 24 तक उतरा: 3 के multiples। 12 तक पहुँचने में 4 छलाँगें लगीं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch13-rabbit-jumps",
+     "before": {
+      "en": "Predict: the rabbit jumps 4 at a time. Will it also land on 12?",
+      "hi": "अनुमान लगाओ: खरगोश 4-4 की छलाँग लगाता है। क्या वो भी 12 पर उतरेगा?"
+     },
+     "after": {
+      "en": "The rabbit landed on 4, 8, 12, 16, 20 and 24. It shared 12 and 24 with the frog.",
+      "hi": "खरगोश 4, 8, 12, 16, 20 और 24 पर उतरा। 12 और 24 पर वो मेंढक के साथ था।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch13-g013",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number is a multiple of 5?",
+       "hi": "कौन-सा नंबर 5 का multiple है?"
+      },
+      "options": [
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "53",
+        "hi": "53"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 7 = 35, and it ends in 5.",
+        "hi": "5 × 7 = 35, और ये 5 पर ख़त्म होता है।"
+       },
+       {
+        "en": "53 has a 5, but it ends in 3.",
+        "hi": "53 में 5 है, पर ये 3 पर ख़त्म होता है।"
+       },
+       {
+        "en": "22 is in the table of 2, not of 5.",
+        "hi": "22, 2 के पहाड़े में है, 5 के नहीं।"
+       },
+       {
+        "en": "48 ends in 8, so it is not in the table of 5.",
+        "hi": "48, 8 पर ख़त्म होता है, इसलिए 5 के पहाड़े में नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Multiples of 5 end in 0 or 5.",
+      "hi": "5 के multiples 0 या 5 पर ख़त्म होते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The first common multiple of two numbers is always the two numbers multiplied.",
+      "hi": "दो नंबरों का पहला common multiple हमेशा उन दोनों का गुणा होता है।"
+     },
+     "right": {
+      "en": "Multiplying gives a common multiple, but not always the first. For 4 and 6 the first is 12, not 24.",
+      "hi": "गुणा से common multiple मिलता है, पर हमेशा पहला नहीं। 4 और 6 का पहला 12 है, 24 नहीं।"
+     },
+     "why": {
+      "en": "4 × 6 = 24 is in both lists, but 12 comes earlier in both. List the multiples to find the first.",
+      "hi": "4 × 6 = 24 दोनों लिस्ट में है, पर 12 दोनों में पहले आता है। पहला ढूँढने के लिए multiples लिखो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Multiples of a number are its times table: 3, 6, 9, 12…",
+       "hi": "किसी नंबर के multiples उसका पहाड़ा हैं: 3, 6, 9, 12…"
+      },
+      {
+       "en": "A common multiple is in both times tables.",
+       "hi": "common multiple दोनों पहाड़ों में होता है।"
+      },
+      {
+       "en": "List both tables to find the first common multiple.",
+       "hi": "पहला common multiple ढूँढने के लिए दोनों पहाड़े लिखो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The frog lands on 3, 6, 9, 12 and the rabbit on 4, 8, 12. Both land on 12, then on 24, and then on every 12th stone after that.",
+      "hi": "मेंढक 3, 6, 9, 12 पर उतरता है और खरगोश 4, 8, 12 पर। दोनों 12 पर उतरते हैं, फिर 24 पर, और उसके बाद हर 12वें पत्थर पर।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch13-q014",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which are the first four multiples of 6?",
+       "hi": "6 के पहले चार multiples कौन-से हैं?"
+      },
+      "options": [
+       {
+        "en": "1, 2, 3, 6",
+        "hi": "1, 2, 3, 6"
+       },
+       {
+        "en": "6, 12, 18, 24",
+        "hi": "6, 12, 18, 24"
+       },
+       {
+        "en": "6, 7, 8, 9",
+        "hi": "6, 7, 8, 9"
+       },
+       {
+        "en": "6, 16, 26, 36",
+        "hi": "6, 16, 26, 36"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "These are the factors of 6, not multiples.",
+        "hi": "ये 6 के factors हैं, multiples नहीं।"
+       },
+       {
+        "en": "6 × 1, 6 × 2, 6 × 3 and 6 × 4.",
+        "hi": "6 × 1, 6 × 2, 6 × 3 और 6 × 4।"
+       },
+       {
+        "en": "This counts on by 1, not by 6.",
+        "hi": "इसमें 1-1 आगे गिने, 6-6 नहीं।"
+       },
+       {
+        "en": "This adds 10 each time, not 6.",
+        "hi": "इसमें हर बार 10 जोड़ा, 6 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A frog jumps 5 stones at a time from 0. Which stone does it land on?",
+       "hi": "मेंढक 0 से 5-5 पत्थर की छलाँग लगाता है। वो किस पत्थर पर उतरेगा?"
+      },
+      "options": [
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "41",
+        "hi": "41"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "32 is not in the table of 5.",
+        "hi": "32, 5 के पहाड़े में नहीं है।"
+       },
+       {
+        "en": "18 is between 15 and 20, so the frog jumps over it.",
+        "hi": "18, 15 और 20 के बीच है, मेंढक उसे पार कर जाता है।"
+       },
+       {
+        "en": "35 is 5 × 7, a multiple of 5.",
+        "hi": "35 = 5 × 7, 5 का multiple।"
+       },
+       {
+        "en": "41 is one after 40, so it is skipped.",
+        "hi": "41, 40 के एक बाद है, इसलिए छूट जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q016",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is a common multiple of 2 and 5?",
+       "hi": "2 और 5 का common multiple कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "This adds 2 and 5. 7 is in neither table.",
+        "hi": "इसमें 2 और 5 जोड़े। 7 किसी पहाड़े में नहीं।"
+       },
+       {
+        "en": "25 is a multiple of 5, but not of 2.",
+        "hi": "25, 5 का multiple है, पर 2 का नहीं।"
+       },
+       {
+        "en": "4 is a multiple of 2, but not of 5.",
+        "hi": "4, 2 का multiple है, पर 5 का नहीं।"
+       },
+       {
+        "en": "10 is in the table of 2 and the table of 5.",
+        "hi": "10, 2 के पहाड़े में भी है और 5 के भी।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a common multiple of 3 and 4?",
+       "hi": "3 और 4 का common multiple कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "24 = 3 × 8 and 24 = 4 × 6.",
+        "hi": "24 = 3 × 8 और 24 = 4 × 6।"
+       },
+       {
+        "en": "16 is a multiple of 4 only.",
+        "hi": "16 सिर्फ़ 4 का multiple है।"
+       },
+       {
+        "en": "18 is a multiple of 3 only.",
+        "hi": "18 सिर्फ़ 3 का multiple है।"
+       },
+       {
+        "en": "This adds 3 and 4.",
+        "hi": "इसमें 3 और 4 जोड़ दिए।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the first common multiple of 2 and 3?",
+       "hi": "2 और 3 का पहला common multiple क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "This adds 2 and 3.",
+        "hi": "इसमें 2 और 3 जोड़े।"
+       },
+       {
+        "en": "6 is the first number in both tables.",
+        "hi": "6 दोनों पहाड़ों का पहला नंबर है।"
+       },
+       {
+        "en": "12 is common, but 6 comes first.",
+        "hi": "12 common है, पर 6 पहले आता है।"
+       },
+       {
+        "en": "1 is a factor of both, not a multiple.",
+        "hi": "1 दोनों का factor है, multiple नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q019",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Jumps of 6 and jumps of 8 both start at 0. Where do they first land together?",
+       "hi": "6 की और 8 की छलाँगें 0 से शुरू होती हैं। वो पहली बार साथ कहाँ उतरती हैं?"
+      },
+      "options": [
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 × 8 = 48 is common, but 24 comes first.",
+        "hi": "6 × 8 = 48 common है, पर 24 पहले आता है।"
+       },
+       {
+        "en": "This adds 6 and 8. 14 is in neither table.",
+        "hi": "इसमें 6 और 8 जोड़े। 14 किसी पहाड़े में नहीं।"
+       },
+       {
+        "en": "Multiples of 6: 6, 12, 18, 24. Multiples of 8: 8, 16, 24.",
+        "hi": "6 के: 6, 12, 18, 24। 8 के: 8, 16, 24।"
+       },
+       {
+        "en": "2 is a factor of both, not a landing stone.",
+        "hi": "2 दोनों का factor है, उतरने वाला पत्थर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is 15 a multiple of 5?",
+       "hi": "15, 5 का multiple क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because 15 ends in 1",
+        "hi": "क्योंकि 15 में 1 है"
+       },
+       {
+        "en": "Because 15 is bigger than 5",
+        "hi": "क्योंकि 15, 5 से बड़ा है"
+       },
+       {
+        "en": "Because 5 + 10 = 15",
+        "hi": "क्योंकि 5 + 10 = 15"
+       },
+       {
+        "en": "Because 5 × 3 = 15",
+        "hi": "क्योंकि 5 × 3 = 15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The digit 1 has nothing to do with 5.",
+        "hi": "1 अंक का 5 से कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "Being bigger is not enough: 17 is bigger but not a multiple.",
+        "hi": "सिर्फ़ बड़ा होना काफ़ी नहीं: 17 बड़ा है पर multiple नहीं।"
+       },
+       {
+        "en": "Adding does not make multiples; multiplying does.",
+        "hi": "जोड़ने से multiple नहीं बनते; गुणा से बनते हैं।"
+       },
+       {
+        "en": "15 is in the times table of 5.",
+        "hi": "15, 5 के पहाड़े में है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q021",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Multiples of 10 always end in which digit?",
+       "hi": "10 के multiples हमेशा किस अंक पर ख़त्म होते हैं?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "Any digit",
+        "hi": "कोई भी अंक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "10, 20, 30, 40 all end in 0.",
+        "hi": "10, 20, 30, 40 सब 0 पर ख़त्म होते हैं।"
+       },
+       {
+        "en": "Ending in 5 fits some multiples of 5, not of 10.",
+        "hi": "5 पर ख़त्म होना 5 के कुछ multiples में होता है, 10 के नहीं।"
+       },
+       {
+        "en": "10 starts with 1, but 20 and 30 do not.",
+        "hi": "10 में 1 है, पर 20 और 30 में नहीं।"
+       },
+       {
+        "en": "Every multiple of 10 ends in 0.",
+        "hi": "10 का हर multiple 0 पर ख़त्म होता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Prime numbers",
+    "hi": "prime numbers"
+   },
+   "short": {
+    "en": "Numbers with only two factors",
+    "hi": "सिर्फ़ दो factors वाले नंबर"
+   },
+   "minutes": 13,
+   "ncert": [
+    "13.3"
+   ],
+   "outcomes": [
+    {
+     "en": "I can tell whether a number is prime by looking for its factors",
+     "hi": "मैं factors ढूँढकर बता सकता हूँ कि नंबर prime है या नहीं"
+    }
+   ],
+   "terms": [
+    {
+     "en": "prime number",
+     "hi": "prime number",
+     "gloss": {
+      "en": "a number with exactly two factors, 1 and itself; Hindi book: अभाज्य संख्या",
+      "hi": "वो नंबर जिसके ठीक दो factors हों, 1 और वो ख़ुद; हिंदी किताब में: अभाज्य संख्या"
+     }
+    },
+    {
+     "en": "not prime",
+     "hi": "prime नहीं",
+     "gloss": {
+      "en": "a number with more than two factors, like 8 or 21",
+      "hi": "दो से ज़्यादा factors वाला नंबर, जैसे 8 या 21"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c05-math-ch13-r022",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a common multiple of 2 and 7?",
+       "hi": "2 और 7 का common multiple कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "This adds 2 and 7.",
+        "hi": "इसमें 2 और 7 जोड़े।"
+       },
+       {
+        "en": "14 = 2 × 7, in both tables.",
+        "hi": "14 = 2 × 7, दोनों पहाड़ों में।"
+       },
+       {
+        "en": "21 is a multiple of 7, but it is odd, so not of 2.",
+        "hi": "21, 7 का multiple है, पर odd है, इसलिए 2 का नहीं।"
+       },
+       {
+        "en": "16 is a multiple of 2, but not of 7.",
+        "hi": "16, 2 का multiple है, पर 7 का नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2: numbers in both times tables",
+      "hi": "टॉपिक 2: दोनों पहाड़ों में आने वाले नंबर"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Riya has 13 marbles. She tries to put them in equal rows, but every try leaves some over.",
+      "hi": "रिया के पास 13 कंचे हैं। वो उन्हें बराबर लाइनों में रखने की कोशिश करती है, पर हर बार कुछ बच जाते हैं।"
+     },
+     "question": {
+      "en": "Is there any neat array of 13, except one long row?",
+      "hi": "क्या एक लंबी लाइन के अलावा 13 का कोई और array बनता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Numbers with just two factors",
+      "hi": "सिर्फ़ दो factors वाले नंबर"
+     },
+     "plain": {
+      "en": "A prime number has exactly two factors: 1 and itself.",
+      "hi": "prime number के ठीक दो factors होते हैं: 1 और वो ख़ुद।"
+     },
+     "body": [
+      {
+       "en": "13 marbles make only one row of 13.",
+       "hi": "13 कंचों से सिर्फ़ 13 की एक लाइन बनती है।"
+      },
+      {
+       "en": "Its only factors are 1 and 13, so 13 is prime.",
+       "hi": "उसके factors सिर्फ़ 1 और 13 हैं, इसलिए 13 prime है।"
+      },
+      {
+       "en": "12 makes many arrays, so 12 is not prime.",
+       "hi": "12 से कई array बनते हैं, इसलिए 12 prime नहीं।"
+      },
+      {
+       "en": "2, 3, 5, 7, 11 and 13 are prime numbers.",
+       "hi": "2, 3, 5, 7, 11 और 13 prime numbers हैं।"
+      },
+      {
+       "en": "1 is not prime, because it has only one factor.",
+       "hi": "1 prime नहीं है, क्योंकि उसका सिर्फ़ एक factor है।"
+      },
+      {
+       "en": "2 is the only even prime number.",
+       "hi": "2 अकेला even prime number है।"
+      }
+     ],
+     "board": {
+      "en": "prime number = exactly two factors: 1 and the number itself",
+      "hi": "prime number = ठीक दो factors: 1 और वो नंबर ख़ुद"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Prime numbers up to 30",
+      "hi": "30 तक के prime numbers"
+     },
+     "svg": "<svg viewBox=\"0 0 360 292\" xmlns=\"http://www.w3.org/2000/svg\"><style>@keyframes a13pp{0%,100%{opacity:.6}50%{opacity:1}}.a13p-p{animation:a13pp 3s ease-in-out infinite}@keyframes a13ps{0%{transform:scaleX(.2)}40%,100%{transform:scaleX(1)}}.a13p-s{animation:a13ps 5s ease-out infinite;transform-box:fill-box;transform-origin:left center}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width=\"360\" height=\"292\" fill=\"#FFFDF9\"/><text data-t=\"h\" x=\"180\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\"/><rect x=\"30\" y=\"40\" width=\"30\" height=\"30\" fill=\"#D1D5DB\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"45\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">1</text><rect x=\"60\" y=\"40\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"75\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">2</text><rect x=\"90\" y=\"40\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"105\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">3</text><rect x=\"120\" y=\"40\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"135\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">4</text><rect x=\"150\" y=\"40\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"165\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">5</text><rect x=\"180\" y=\"40\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"195\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">6</text><rect x=\"210\" y=\"40\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"225\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">7</text><rect x=\"240\" y=\"40\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"255\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">8</text><rect x=\"270\" y=\"40\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"285\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">9</text><rect x=\"300\" y=\"40\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"315\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">10</text><rect x=\"30\" y=\"70\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"45\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">11</text><rect x=\"60\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"75\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">12</text><rect x=\"90\" y=\"70\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"105\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">13</text><rect x=\"120\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"135\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">14</text><rect x=\"150\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"165\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">15</text><rect x=\"180\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"195\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">16</text><rect x=\"210\" y=\"70\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"225\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">17</text><rect x=\"240\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"255\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">18</text><rect x=\"270\" y=\"70\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"285\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">19</text><rect x=\"300\" y=\"70\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"315\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">20</text><rect x=\"30\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"45\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">21</text><rect x=\"60\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"75\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">22</text><rect x=\"90\" y=\"100\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"105\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">23</text><rect x=\"120\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"135\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">24</text><rect x=\"150\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"165\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">25</text><rect x=\"180\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"195\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">26</text><rect x=\"210\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"225\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">27</text><rect x=\"240\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"255\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">28</text><rect x=\"270\" y=\"100\" width=\"30\" height=\"30\" fill=\"#0F766E\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a13p-p\"/><text x=\"285\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-weight=\"700\">29</text><rect x=\"300\" y=\"100\" width=\"30\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"315\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1C1B1A\" font-weight=\"700\">30</text><rect x=\"30\" y=\"144\" width=\"16\" height=\"16\" fill=\"#0F766E\"/><text data-t=\"lp\" x=\"54\" y=\"157\" font-size=\"14\" text-anchor=\"start\" fill=\"#0F766E\" font-weight=\"700\"/><rect x=\"30\" y=\"168\" width=\"16\" height=\"16\" fill=\"#FFFFFF\" stroke=\"#4B5563\"/><text data-t=\"ln\" x=\"54\" y=\"181\" font-size=\"14\" text-anchor=\"start\" fill=\"#1C1B1A\"/><rect x=\"30\" y=\"192\" width=\"16\" height=\"16\" fill=\"#D1D5DB\"/><text data-t=\"l1\" x=\"54\" y=\"205\" font-size=\"14\" text-anchor=\"start\" fill=\"#4B5563\"/><g class=\"a13p-s\"><circle cx=\"30\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"48\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"66\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"84\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"102\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"120\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/><circle cx=\"138\" cy=\"246\" r=\"6.5\" fill=\"#0F766E\"/></g><circle cx=\"232\" cy=\"238\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"250\" cy=\"238\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"268\" cy=\"238\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"286\" cy=\"238\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"232\" cy=\"256\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"250\" cy=\"256\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"268\" cy=\"256\" r=\"6.5\" fill=\"#E8702A\"/><circle cx=\"286\" cy=\"256\" r=\"6.5\" fill=\"#E8702A\"/><text data-t=\"s7\" x=\"84\" y=\"282\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F766E\"/><text data-t=\"s8\" x=\"259\" y=\"282\" font-size=\"14\" text-anchor=\"middle\" fill=\"#C2410C\"/></svg>",
+     "texts": {
+      "h": {
+       "en": "Which numbers have only two factors?",
+       "hi": "किन नंबरों के सिर्फ़ दो factors हैं?"
+      },
+      "lp": {
+       "en": "prime number: only 1 and itself",
+       "hi": "prime number: सिर्फ़ 1 और ख़ुद"
+      },
+      "ln": {
+       "en": "not prime: more factors",
+       "hi": "prime नहीं: ज़्यादा factors"
+      },
+      "l1": {
+       "en": "1: only one factor, not prime",
+       "hi": "1: सिर्फ़ एक factor, prime नहीं"
+      },
+      "s7": {
+       "en": "7: only one row",
+       "hi": "7: सिर्फ़ एक लाइन"
+      },
+      "s8": {
+       "en": "8: 2 rows of 4",
+       "hi": "8: 4-4 की 2 लाइनें"
+      }
+     },
+     "caption": {
+      "en": "The green squares are the prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29. Seven counters make only one row, but eight make 2 rows of 4.",
+      "hi": "हरे खाने prime numbers हैं: 2, 3, 5, 7, 11, 13, 17, 19, 23 और 29। सात गोटियों से सिर्फ़ एक लाइन बनती है, पर आठ से 4-4 की 2 लाइनें।"
+     },
+     "alt": {
+      "en": "A 1 to 30 number grid with the primes shaded, and arrays for 7 and 8",
+      "hi": "1 से 30 तक का नंबर ग्रिड जिसमें primes रंगे हैं, और 7 और 8 के array"
+     },
+     "notice": [
+      {
+       "en": "2 is the only green even number.",
+       "hi": "2 अकेला हरा even नंबर है।"
+      },
+      {
+       "en": "9, 15, 21, 25 and 27 are odd, but they are not prime.",
+       "hi": "9, 15, 21, 25 और 27 odd हैं, पर prime नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is 21 a prime number?",
+      "hi": "क्या 21 prime number है?"
+     },
+     "steps": [
+      {
+       "en": "Look for an array other than one row.",
+       "hi": "एक लाइन के अलावा कोई array ढूँढो।"
+      },
+      {
+       "en": "21 = 3 × 7, so 3 rows of 7 work.",
+       "hi": "21 = 3 × 7, तो 7-7 की 3 लाइनें बनती हैं।"
+      },
+      {
+       "en": "21 has factors 1, 3, 7 and 21: more than two.",
+       "hi": "21 के factors 1, 3, 7 और 21 हैं: दो से ज़्यादा।"
+      }
+     ],
+     "answer": {
+      "en": "No, 21 is not prime.",
+      "hi": "नहीं, 21 prime नहीं है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Is 19 a prime number?",
+       "hi": "क्या 19 prime number है?"
+      },
+      "shown": [
+       {
+        "en": "Rows of 2, 3 or 4 all leave some over.",
+        "hi": "2, 3 या 4 की लाइनों में हमेशा कुछ बचता है।"
+       },
+       {
+        "en": "So the only array is one row of 19.",
+        "hi": "तो सिर्फ़ 19 की एक लाइन वाला array बनता है।"
+       }
+      ],
+      "item": {
+       "id": "c05-math-ch13-f023",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So is 19 prime?",
+        "hi": "तो क्या 19 prime है?"
+       },
+       "options": [
+        {
+         "en": "No, it is odd, so it has many factors",
+         "hi": "नहीं, odd है, इसलिए कई factors हैं"
+        },
+        {
+         "en": "No, because 19 = 9 + 10",
+         "hi": "नहीं, क्योंकि 19 = 9 + 10"
+        },
+        {
+         "en": "Yes, its only factors are 1 and 19",
+         "hi": "हाँ, उसके factors सिर्फ़ 1 और 19 हैं"
+        },
+        {
+         "en": "No, because it ends in 9",
+         "hi": "नहीं, क्योंकि ये 9 पर ख़त्म होता है"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Being odd does not give a number more factors.",
+         "hi": "odd होने से factors ज़्यादा नहीं हो जाते।"
+        },
+        {
+         "en": "Adding does not make factors; only multiplying does.",
+         "hi": "जोड़ने से factors नहीं बनते; सिर्फ़ गुणा से बनते हैं।"
+        },
+        {
+         "en": "Exactly two factors make a prime.",
+         "hi": "ठीक दो factors हों तो prime होता है।"
+        },
+        {
+         "en": "The last digit does not decide; 29 is prime too.",
+         "hi": "आख़िरी अंक तय नहीं करता; 29 भी prime है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c05-mathematics-eemm1-ch13-prime-or-not",
+     "before": {
+      "en": "Predict: is 21 a prime number? Try to find two numbers that multiply to 21.",
+      "hi": "अनुमान लगाओ: क्या 21 prime number है? दो ऐसे नंबर ढूँढो जिनका गुणा 21 हो।"
+     },
+     "after": {
+      "en": "11, 17, 23 and 29 had only two factors, so they were prime. 15 and 21 broke into smaller factors.",
+      "hi": "11, 17, 23 और 29 के सिर्फ़ दो factors थे, इसलिए prime थे। 15 और 21 छोटे factors में टूट गए।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c05-math-ch13-g024",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is a prime number?",
+       "hi": "इनमें से कौन-सा prime number है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "9 = 3 × 3, so it has three factors.",
+        "hi": "9 = 3 × 3, इसलिए उसके तीन factors हैं।"
+       },
+       {
+        "en": "15 = 3 × 5.",
+        "hi": "15 = 3 × 5।"
+       },
+       {
+        "en": "1 has only one factor, so it is not prime.",
+        "hi": "1 का सिर्फ़ एक factor है, इसलिए prime नहीं।"
+       },
+       {
+        "en": "Only 1 × 11 makes 11.",
+        "hi": "सिर्फ़ 1 × 11 से 11 बनता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A prime has only 1 and itself as factors.",
+      "hi": "prime के factors सिर्फ़ 1 और वो ख़ुद होते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Every odd number is a prime number.",
+      "hi": "हर odd नंबर prime number होता है।"
+     },
+     "right": {
+      "en": "Some odd numbers are not prime: 9 = 3 × 3 and 15 = 3 × 5.",
+      "hi": "कुछ odd नंबर prime नहीं होते: 9 = 3 × 3 और 15 = 3 × 5।"
+     },
+     "why": {
+      "en": "Odd only means 2 does not fit. Other numbers, like 3, can still fit. Prime means exactly two factors.",
+      "hi": "odd का मतलब बस इतना है कि 2 नहीं जाता। 3 जैसे दूसरे नंबर फिर भी जा सकते हैं। prime यानी ठीक दो factors।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A prime number has exactly two factors: 1 and itself.",
+       "hi": "prime number के ठीक दो factors होते हैं: 1 और वो ख़ुद।"
+      },
+      {
+       "en": "A number with more factors is not prime.",
+       "hi": "ज़्यादा factors वाला नंबर prime नहीं होता।"
+      },
+      {
+       "en": "1 is not prime, and 2 is the only even prime.",
+       "hi": "1 prime नहीं है, और 2 अकेला even prime है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "12 has six factors, 1, 2, 3, 4, 6 and 12, so it makes many neat arrays. 13 is a prime number: its only factors are 1 and 13. So 13 chairs, or Riya’s 13 marbles, fit only in one long line.",
+      "hi": "12 के छह factors हैं, 1, 2, 3, 4, 6 और 12, इसलिए उससे कई array बनते हैं। 13 prime number है: उसके factors सिर्फ़ 1 और 13 हैं। इसलिए 13 कुर्सियाँ, या रिया के 13 कंचे, सिर्फ़ एक लंबी लाइन में आते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 3,
+    "items": [
+     {
+      "id": "c05-math-ch13-q025",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many factors does a prime number have?",
+       "hi": "prime number के कितने factors होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Exactly two",
+        "hi": "ठीक दो"
+       },
+       {
+        "en": "Only one",
+        "hi": "सिर्फ़ एक"
+       },
+       {
+        "en": "Exactly three",
+        "hi": "ठीक तीन"
+       },
+       {
+        "en": "Many",
+        "hi": "बहुत सारे"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1 and the number itself.",
+        "hi": "1 और वो नंबर ख़ुद।"
+       },
+       {
+        "en": "Only the number 1 has one factor, and it is not prime.",
+        "hi": "सिर्फ़ 1 का एक factor है, और वो prime नहीं।"
+       },
+       {
+        "en": "Three factors, like 9 has, means not prime.",
+        "hi": "तीन factors, जैसे 9 के, यानी prime नहीं।"
+       },
+       {
+        "en": "Many factors means the number is not prime.",
+        "hi": "बहुत सारे factors यानी नंबर prime नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number is NOT prime?",
+       "hi": "कौन-सा नंबर prime नहीं है?"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "13 has only 1 and 13, so it is prime.",
+        "hi": "13 के सिर्फ़ 1 और 13 हैं, इसलिए prime है।"
+       },
+       {
+        "en": "15 = 3 × 5, so it has four factors.",
+        "hi": "15 = 3 × 5, इसलिए उसके चार factors हैं।"
+       },
+       {
+        "en": "2 has only 1 and 2, so it is prime.",
+        "hi": "2 के सिर्फ़ 1 और 2 हैं, इसलिए prime है।"
+       },
+       {
+        "en": "7 makes only one row, so it is prime.",
+        "hi": "7 से सिर्फ़ एक लाइन बनती है, इसलिए prime है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q027",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is 1 not a prime number?",
+       "hi": "1 prime number क्यों नहीं है?"
+      },
+      "options": [
+       {
+        "en": "It is too small to count",
+        "hi": "वो गिनने के लिए बहुत छोटा है"
+       },
+       {
+        "en": "It is an odd number",
+        "hi": "वो odd नंबर है"
+       },
+       {
+        "en": "It has only one factor",
+        "hi": "उसका सिर्फ़ एक factor है"
+       },
+       {
+        "en": "It is an even number",
+        "hi": "वो even नंबर है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Size is not the reason; 2 is prime.",
+        "hi": "वजह आकार नहीं है; 2 prime है।"
+       },
+       {
+        "en": "Many odd numbers, like 3, are prime.",
+        "hi": "3 जैसे कई odd नंबर prime हैं।"
+       },
+       {
+        "en": "A prime needs exactly two factors.",
+        "hi": "prime के लिए ठीक दो factors चाहिए।"
+       },
+       {
+        "en": "1 is odd, not even.",
+        "hi": "1 odd है, even नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is the only even prime number?",
+       "hi": "अकेला even prime number कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 = 2 × 2, so it is not prime.",
+        "hi": "4 = 2 × 2, इसलिए prime नहीं।"
+       },
+       {
+        "en": "10 = 2 × 5, so it is not prime.",
+        "hi": "10 = 2 × 5, इसलिए prime नहीं।"
+       },
+       {
+        "en": "0 is not a prime number.",
+        "hi": "0 prime number नहीं है।"
+       },
+       {
+        "en": "2 has only the factors 1 and 2.",
+        "hi": "2 के factors सिर्फ़ 1 और 2 हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many prime numbers are there from 1 to 10?",
+       "hi": "1 से 10 तक कितने prime numbers हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2, 3, 5 and 7.",
+        "hi": "2, 3, 5 और 7।"
+       },
+       {
+        "en": "This counts 1 too, but 1 is not prime.",
+        "hi": "इसमें 1 भी गिना, पर 1 prime नहीं।"
+       },
+       {
+        "en": "One is missing. Check 2, 3, 5 and 7.",
+        "hi": "एक छूट गया। 2, 3, 5 और 7 जाँचो।"
+       },
+       {
+        "en": "This counts 9 or 1, which are not prime.",
+        "hi": "इसमें 9 या 1 भी गिन लिए, जो prime नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q030",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Zoya says 27 is prime because it is odd. Is she right?",
+       "hi": "ज़ोया कहती है 27 prime है क्योंकि odd है। क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, odd numbers are prime",
+        "hi": "हाँ, odd नंबर prime होते हैं"
+       },
+       {
+        "en": "No, 27 = 3 × 9, so it has more factors",
+        "hi": "नहीं, 27 = 3 × 9, इसलिए ज़्यादा factors हैं"
+       },
+       {
+        "en": "Yes, because it ends in 7",
+        "hi": "हाँ, क्योंकि ये 7 पर ख़त्म होता है"
+       },
+       {
+        "en": "No, because 27 is even",
+        "hi": "नहीं, क्योंकि 27 even है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Odd numbers like 9 and 27 can have more factors.",
+        "hi": "9 और 27 जैसे odd नंबरों के ज़्यादा factors हो सकते हैं।"
+       },
+       {
+        "en": "27 has factors 1, 3, 9 and 27.",
+        "hi": "27 के factors 1, 3, 9 और 27 हैं।"
+       },
+       {
+        "en": "The last digit does not decide.",
+        "hi": "आख़िरी अंक तय नहीं करता।"
+       },
+       {
+        "en": "27 is odd. It is not prime because 3 fits into it.",
+        "hi": "27 odd है। ये prime नहीं क्योंकि 3 इसमें जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q031",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A number of counters makes only one array: a single row. What kind of number is it?",
+       "hi": "कुछ गोटियों से सिर्फ़ एक array बनता है: एक लाइन। ये कैसा नंबर है?"
+      },
+      "options": [
+       {
+        "en": "A multiple of 10",
+        "hi": "10 का multiple"
+       },
+       {
+        "en": "An even number",
+        "hi": "even नंबर"
+       },
+       {
+        "en": "A prime number",
+        "hi": "prime number"
+       },
+       {
+        "en": "A common multiple",
+        "hi": "common multiple"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Multiples of 10 make many arrays, like 2 × 5.",
+        "hi": "10 के multiples से कई array बनते हैं, जैसे 2 × 5।"
+       },
+       {
+        "en": "Even numbers above 2 always make 2 rows.",
+        "hi": "2 से बड़े even नंबरों की हमेशा 2 लाइनें बनती हैं।"
+       },
+       {
+        "en": "Only one row means only 1 and itself are factors.",
+        "hi": "सिर्फ़ एक लाइन यानी factors सिर्फ़ 1 और ख़ुद।"
+       },
+       {
+        "en": "Common multiples, like 12, make many arrays.",
+        "hi": "12 जैसे common multiples से कई array बनते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c05-math-ch13-q032",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair are both prime numbers?",
+       "hi": "किस जोड़ी में दोनों prime numbers हैं?"
+      },
+      "options": [
+       {
+        "en": "21 and 23",
+        "hi": "21 और 23"
+       },
+       {
+        "en": "25 and 29",
+        "hi": "25 और 29"
+       },
+       {
+        "en": "27 and 29",
+        "hi": "27 और 29"
+       },
+       {
+        "en": "23 and 29",
+        "hi": "23 और 29"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "21 = 3 × 7, so it is not prime.",
+        "hi": "21 = 3 × 7, इसलिए prime नहीं।"
+       },
+       {
+        "en": "25 = 5 × 5, so it is not prime.",
+        "hi": "25 = 5 × 5, इसलिए prime नहीं।"
+       },
+       {
+        "en": "27 = 3 × 9, so it is not prime.",
+        "hi": "27 = 3 × 9, इसलिए prime नहीं।"
+       },
+       {
+        "en": "Both have only 1 and themselves as factors.",
+        "hi": "दोनों के factors सिर्फ़ 1 और वो ख़ुद हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.6,
+  "items": [
+   {
+    "id": "c05-math-ch13-t033",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which of these is a factor of 30?",
+     "hi": "इनमें से कौन 30 का factor है?"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "60",
+      "hi": "60"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "6 × 5 = 30.",
+      "hi": "6 × 5 = 30।"
+     },
+     {
+      "en": "Rows of 4 leave 2 over.",
+      "hi": "4 की लाइनों में 2 बचते हैं।"
+     },
+     {
+      "en": "Rows of 8 leave 6 over.",
+      "hi": "8 की लाइनों में 6 बचते हैं।"
+     },
+     {
+      "en": "60 is a multiple of 30, not a factor.",
+      "hi": "60, 30 का multiple है, factor नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t034",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "4 × 7 = 28. Which sentence is true?",
+     "hi": "4 × 7 = 28। कौन-सी बात सही है?"
+    },
+    "options": [
+     {
+      "en": "7 is a multiple of 28",
+      "hi": "7, 28 का multiple है"
+     },
+     {
+      "en": "28 is a multiple of 7",
+      "hi": "28, 7 का multiple है"
+     },
+     {
+      "en": "28 is a factor of 4",
+      "hi": "28, 4 का factor है"
+     },
+     {
+      "en": "4 is a multiple of 28",
+      "hi": "4, 28 का multiple है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "This is the wrong way round; 7 is a factor of 28.",
+      "hi": "ये उलटा है; 7, 28 का factor है।"
+     },
+     {
+      "en": "7 × 4 makes 28.",
+      "hi": "7 × 4 से 28 बनता है।"
+     },
+     {
+      "en": "28 is bigger and cannot fit into 4.",
+      "hi": "28 बड़ा है, 4 में नहीं जा सकता।"
+     },
+     {
+      "en": "4 is a factor of 28.",
+      "hi": "4, 28 का factor है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t035",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Kabir packs 24 laddoos in equal rows with none left over. Which number of rows does NOT work?",
+     "hi": "कबीर 24 लड्डू बराबर लाइनों में रखता है, कोई न बचे। कितनी लाइनें बनाना काम नहीं करेगा?"
+    },
+    "options": [
+     {
+      "en": "4 rows",
+      "hi": "4 लाइनें"
+     },
+     {
+      "en": "6 rows",
+      "hi": "6 लाइनें"
+     },
+     {
+      "en": "5 rows",
+      "hi": "5 लाइनें"
+     },
+     {
+      "en": "3 rows",
+      "hi": "3 लाइनें"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "4 rows of 6 make 24.",
+      "hi": "6-6 की 4 लाइनें 24 बनाती हैं।"
+     },
+     {
+      "en": "6 rows of 4 make 24.",
+      "hi": "4-4 की 6 लाइनें 24 बनाती हैं।"
+     },
+     {
+      "en": "5 is not a factor of 24: 4 laddoos are left over.",
+      "hi": "5, 24 का factor नहीं: 4 लड्डू बचते हैं।"
+     },
+     {
+      "en": "3 rows of 8 make 24.",
+      "hi": "8-8 की 3 लाइनें 24 बनाती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t036",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A kangaroo jumps 6 steps at a time from 0. Where can it land?",
+     "hi": "एक कंगारू 0 से 6-6 कदम की छलाँग लगाता है। वो कहाँ उतर सकता है?"
+    },
+    "options": [
+     {
+      "en": "40",
+      "hi": "40"
+     },
+     {
+      "en": "34",
+      "hi": "34"
+     },
+     {
+      "en": "26",
+      "hi": "26"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "40 is between 36 and 42, so it is skipped.",
+      "hi": "40, 36 और 42 के बीच है, इसलिए छूट जाता है।"
+     },
+     {
+      "en": "34 is between 30 and 36.",
+      "hi": "34, 30 और 36 के बीच है।"
+     },
+     {
+      "en": "26 is between 24 and 30.",
+      "hi": "26, 24 और 30 के बीच है।"
+     },
+     {
+      "en": "6 × 7 = 42.",
+      "hi": "6 × 7 = 42।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t037",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "One light blinks every 3 seconds and another every 5 seconds. They blink together now. After how many seconds will they first blink together again?",
+     "hi": "एक बत्ती हर 3 सेकंड में और दूसरी हर 5 सेकंड में जलती है। अभी दोनों साथ जलीं। कितने सेकंड बाद वो फिर पहली बार साथ जलेंगी?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "15 is the first number in the tables of 3 and 5.",
+      "hi": "15, 3 और 5 के पहाड़ों का पहला साझा नंबर है।"
+     },
+     {
+      "en": "This adds 3 and 5.",
+      "hi": "इसमें 3 और 5 जोड़े।"
+     },
+     {
+      "en": "5 is in the table of 5 only.",
+      "hi": "5 सिर्फ़ 5 के पहाड़े में है।"
+     },
+     {
+      "en": "30 is common too, but 15 comes first.",
+      "hi": "30 भी common है, पर 15 पहले आता है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t038",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which list holds only multiples of 4?",
+     "hi": "किस लिस्ट में सिर्फ़ 4 के multiples हैं?"
+    },
+    "options": [
+     {
+      "en": "4, 6, 8",
+      "hi": "4, 6, 8"
+     },
+     {
+      "en": "8, 12, 20",
+      "hi": "8, 12, 20"
+     },
+     {
+      "en": "1, 2, 4",
+      "hi": "1, 2, 4"
+     },
+     {
+      "en": "14, 24, 34",
+      "hi": "14, 24, 34"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "6 is not in the table of 4.",
+      "hi": "6, 4 के पहाड़े में नहीं है।"
+     },
+     {
+      "en": "4 × 2, 4 × 3 and 4 × 5.",
+      "hi": "4 × 2, 4 × 3 और 4 × 5।"
+     },
+     {
+      "en": "These are factors of 4, not multiples.",
+      "hi": "ये 4 के factors हैं, multiples नहीं।"
+     },
+     {
+      "en": "Only 24 is a multiple of 4 here.",
+      "hi": "इनमें सिर्फ़ 24, 4 का multiple है।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t039",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which of these is a prime number?",
+     "hi": "इनमें से कौन-सा prime number है?"
+    },
+    "options": [
+     {
+      "en": "33",
+      "hi": "33"
+     },
+     {
+      "en": "35",
+      "hi": "35"
+     },
+     {
+      "en": "31",
+      "hi": "31"
+     },
+     {
+      "en": "39",
+      "hi": "39"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "33 = 3 × 11.",
+      "hi": "33 = 3 × 11।"
+     },
+     {
+      "en": "35 = 5 × 7.",
+      "hi": "35 = 5 × 7।"
+     },
+     {
+      "en": "Only 1 and 31 divide 31.",
+      "hi": "31 को सिर्फ़ 1 और 31 बाँटते हैं।"
+     },
+     {
+      "en": "39 = 3 × 13.",
+      "hi": "39 = 3 × 13।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t040",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which number has the most factors?",
+     "hi": "किस नंबर के सबसे ज़्यादा factors हैं?"
+    },
+    "options": [
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "13 is prime, with only two factors.",
+      "hi": "13 prime है, सिर्फ़ दो factors।"
+     },
+     {
+      "en": "11 is prime, with only two factors.",
+      "hi": "11 prime है, सिर्फ़ दो factors।"
+     },
+     {
+      "en": "10 has four factors: 1, 2, 5, 10.",
+      "hi": "10 के चार factors हैं: 1, 2, 5, 10।"
+     },
+     {
+      "en": "12 has six factors: 1, 2, 3, 4, 6, 12.",
+      "hi": "12 के छह factors हैं: 1, 2, 3, 4, 6, 12।"
+     }
+    ]
+   },
+   {
+    "id": "c05-math-ch13-t041",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Ravi lines up 17 children in equal rows for the assembly. What can he do?",
+     "hi": "रवि प्रार्थना के लिए 17 बच्चों को बराबर लाइनों में खड़ा करता है। वो क्या कर सकता है?"
+    },
+    "options": [
+     {
+      "en": "Only one line of 17, because 17 is prime",
+      "hi": "सिर्फ़ 17 की एक लाइन, क्योंकि 17 prime है"
+     },
+     {
+      "en": "Make 2 equal rows",
+      "hi": "2 बराबर लाइनें बनाए"
+     },
+     {
+      "en": "Make 3 equal rows",
+      "hi": "3 बराबर लाइनें बनाए"
+     },
+     {
+      "en": "Make 4 rows of 4 with no one left",
+      "hi": "4-4 की 4 लाइनें, कोई न बचे"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "17 has only the factors 1 and 17.",
+      "hi": "17 के factors सिर्फ़ 1 और 17 हैं।"
+     },
+     {
+      "en": "17 is odd, so 2 rows leave 1 child over.",
+      "hi": "17 odd है, इसलिए 2 लाइनों में 1 बच्चा बचता है।"
+     },
+     {
+      "en": "3 rows of 5 use 15, and 2 are left.",
+      "hi": "5-5 की 3 लाइनों में 15 लगते हैं, 2 बचते हैं।"
+     },
+     {
+      "en": "4 × 4 = 16, so 1 child is left.",
+      "hi": "4 × 4 = 16, इसलिए 1 बच्चा बचता है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "eemm113"
+ }
+}

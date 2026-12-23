@@ -26,20 +26,41 @@
    "title": "Speaking: tell about a time you were ill (बोलो)",
    "labs": [],
    "why_no_lab": "A speaking prompt is for the child to talk with a partner; the app cannot judge speech."
+  },
+  {
+   "n": "5.4",
+   "title": "Grammar: tense (काल), past, present and future",
+   "labs": [
+    "c07-hindi-ghml1-ch05-kaal"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.5",
+   "title": "Words: words that mean the same as बीमार",
+   "labs": [
+    "c07-hindi-ghml1-ch05-shabd"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch05-expect",
    "topic": "5.1",
-   "template": "sort",
+   "template": "rachna",
    "title": {
-    "en": "What he expected and what happened",
+    "en": "What he imagined and what happened",
     "hi": "जो सोचा था और जो हुआ"
    },
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Did he imagine this, or did it really happen?",
+     "hi": "यह उसने सोचा था या सच में हुआ?"
+    },
     "bins": [
      {
       "id": "imagined",
@@ -146,52 +167,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:clean",
-     "expect": "placed:clean",
+     "target": "bin:*",
+     "expect": "sorted:*",
      "say": {
-      "en": "Tap a card, then tap the bin where it belongs.",
-      "hi": "कोई कार्ड छुओ, फिर उस डिब्बे को छुओ जहाँ वह सही है।"
+      "en": "Read the card. Is it what the boy imagined, or what really happened?",
+      "hi": "कार्ड पढ़ो। यह बच्चे ने सोचा था या सच में हुआ?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The boy hopes being ill will be fun. Do you think his day will be fun?",
-      "hi": "बच्चा सोचता है कि बीमार होना मज़ेदार होगा। क्या तुम्हें लगता है उसका दिन मज़ेदार होगा?"
+      "en": "The boy pretends to be ill. Will his day be as nice as he imagined?",
+      "hi": "बच्चा बीमार होने का बहाना करता है। क्या उसका दिन वैसा अच्छा होगा जैसा उसने सोचा?"
      },
      "options": [
       {
-       "id": "fun",
-       "en": "Yes, very fun",
-       "hi": "हाँ, बहुत मज़ेदार"
-      },
-      {
        "id": "no",
-       "en": "No, quite boring and hungry",
-       "hi": "नहीं, काफ़ी उबाऊ और भूखा"
+       "en": "No, it turns out badly",
+       "hi": "नहीं, उलटा बुरा होता है"
       },
       {
-       "id": "both",
-       "en": "Fun all day",
-       "hi": "पूरे दिन मज़ा"
+       "id": "yes",
+       "en": "Yes, just as he imagined",
+       "hi": "हाँ, बिल्कुल वैसा ही"
       }
      ],
      "answer": "no"
     },
     {
      "kind": "do",
-     "target": "card:dream",
-     "expect": "sorted",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Sort all the cards.",
+      "hi": "सारे कार्ड छाँटो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The boy saw only the nice side of being ill when he visited Kaka. But Kaka was really unwell and had a doctor's care. When the boy pretended, he got bitter medicine, no food and a long dull day. Pretending to be ill is not worth it, and telling the truth is better.",
-      "hi": "काका से मिलने गए बच्चे ने बीमारी का केवल अच्छा पहलू देखा। पर काका सच में बीमार थे और उन्हें इलाज मिल रहा था। जब बच्चे ने बहाना बनाया तो उसे कड़वी दवा, भूखा रहना और लंबा उबाऊ दिन मिला। बीमारी का बहाना बनाना ठीक नहीं है; सच बोलना बेहतर है।"
+      "en": "The boy saw only the nice side of being ill when he visited Kaka. But Kaka was really unwell. When the boy pretended, he got bitter medicine, no food and a long, dull day alone. Pretending to be ill is not worth it; telling the truth is better.",
+      "hi": "काका से मिलने पर बच्चे ने बीमारी का सिर्फ़ अच्छा पहलू देखा। पर काका सच में बीमार थे। जब बच्चे ने बहाना किया, तो उसे कड़वी दवा मिली, खाना नहीं मिला और अकेले लंबा, उबाऊ दिन बिताना पड़ा। बीमारी का बहाना करना ठीक नहीं; सच बोलना बेहतर है।"
      }
     },
     {
@@ -199,83 +215,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did the boy pretend to be ill?",
-        "hi": "बच्चे ने बीमार होने का बहाना क्यों बनाया?"
+        "en": "Which really happened to the boy?",
+        "hi": "बच्चे के साथ सच में क्या हुआ?"
        },
        "options": [
         {
-         "en": "He did not want to go to school and had not done homework",
-         "hi": "वह स्कूल नहीं जाना चाहता था और होमवर्क नहीं किया था"
+         "en": "Nothing to eat the whole day",
+         "hi": "पूरे दिन खाने को कुछ नहीं"
         },
         {
-         "en": "He had a real fever",
-         "hi": "उसे सचमुच बुखार था"
+         "en": "Sago kheer by spoon",
+         "hi": "चम्मच से साबूदाने की खीर"
         },
         {
-         "en": "He wanted to visit Kaka again",
-         "hi": "वह फिर काका से मिलना चाहता था"
+         "en": "A quiet room with green curtains",
+         "hi": "हरे परदों वाला शांत कमरा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He thought a day in bed would save him from punishment for his unfinished homework.",
-        "hi": "उसे लगा कि एक दिन बिस्तर पर रहने से अधूरे होमवर्क की सज़ा से बच जाएगा।"
-       },
        "wrong": [
         "",
         {
-         "en": "Nanaji checked and found no fever. The boy was only pretending.",
-         "hi": "नानाजी ने जाँचा तो बुखार नहीं था। बच्चा केवल बहाना बना रहा था।"
+         "en": "He only imagined the kheer.",
+         "hi": "खीर तो उसने सिर्फ़ सोची थी।"
         },
         {
-         "en": "He decided to be ill because of school and homework, not for visiting.",
-         "hi": "उसने स्कूल और होमवर्क के कारण बीमार बनने की सोची, मिलने के लिए नहीं।"
+         "en": "That was his picture of a hospital room.",
+         "hi": "वह अस्पताल के कमरे की उसकी कल्पना थी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Nanaji said an ill person should not eat today, so he stayed hungry.",
+        "hi": "नानाजी ने कहा कि बीमार को आज कुछ नहीं खाना, इसलिए वह भूखा रहा।"
+       }
       },
       {
        "q": {
-        "en": "What did he do after that day?",
-        "hi": "उस दिन के बाद उसने क्या किया?"
+        "en": "What is the lesson of the story?",
+        "hi": "कहानी की सीख क्या है?"
        },
        "options": [
         {
-         "en": "He never made a false excuse of illness to skip school",
-         "hi": "स्कूल से छुट्टी के लिए बीमारी का झूठा बहाना फिर कभी नहीं बनाया"
+         "en": "A false excuse brings more trouble",
+         "hi": "झूठा बहाना और मुसीबत लाता है"
         },
         {
-         "en": "He pretended to be ill again every week",
-         "hi": "हर हफ़्ते फिर बीमार होने का बहाना बनाया"
+         "en": "Being ill is fun",
+         "hi": "बीमार होना मज़ेदार है"
         },
         {
-         "en": "He asked for more sago kheer",
-         "hi": "उसने और साबूदाने की खीर माँगी"
+         "en": "Homework is not needed",
+         "hi": "होमवर्क की ज़रूरत नहीं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The hungry, dull day taught him that a false excuse brings its own punishment.",
-        "hi": "भूखे और उबाऊ दिन ने उसे सिखाया कि झूठा बहाना अपनी सज़ा खुद ले आता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The story ends saying he never pretended to be ill again.",
-         "hi": "कहानी के अंत में कहा गया है कि उसने फिर कभी बहाना नहीं बनाया।"
+         "en": "The story shows the opposite.",
+         "hi": "कहानी इसका उलटा दिखाती है।"
         },
         {
-         "en": "He got no kheer at all that day; he stayed hungry.",
-         "hi": "उस दिन उसे खीर बिल्कुल नहीं मिली; वह भूखा रहा।"
+         "en": "The story is not against homework.",
+         "hi": "कहानी होमवर्क के ख़िलाफ़ नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "His pretending gave him a bitter, hungry, boring day.",
+        "hi": "बहाने से उसे कड़वा, भूखा और उबाऊ दिन मिला।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Has a small excuse ever got you into more trouble? Tell a friend what you learnt, without naming anyone.",
-      "hi": "क्या कभी किसी छोटे बहाने से तुम और मुसीबत में पड़े? बिना किसी का नाम लिए दोस्त को बताओ कि तुमने क्या सीखा।"
+      "en": "Has a small excuse ever caused you more trouble? Tell a friend what you learnt, without naming anyone.",
+      "hi": "क्या कभी किसी छोटे बहाने से तुम्हें ज़्यादा परेशानी हुई? किसी का नाम लिए बिना दोस्त को बताओ कि क्या सीखा।"
      }
     }
    ]
@@ -283,21 +299,17 @@
   {
    "id": "c07-hindi-ghml1-ch05-diary",
    "topic": "5.2",
-   "template": "writing",
+   "template": "rachna",
    "title": {
-    "en": "The boy's diary",
-    "hi": "बच्चे की डायरी"
+    "en": "The boy's diary page",
+    "hi": "बच्चे की डायरी का पन्ना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "frame",
     "kind": "diary",
-    "lang": "hi",
-    "task": {
-     "en": "Build the diary page the boy might write at night. Put each part in the right place.",
-     "hi": "वह बच्चा रात को जो डायरी लिखता, उसका पन्ना बनाओ। हर भाग को सही जगह रखो।"
-    },
-    "parts": [
+    "pieces": [
      {
       "id": "date",
       "slot": "date",
@@ -308,50 +320,34 @@
      },
      {
       "id": "hello",
-      "slot": "greeting",
+      "slot": "greet",
       "text": {
        "en": "Dear Diary,",
        "hi": "प्रिय डायरी,"
       }
      },
      {
-      "id": "b1",
-      "slot": "body",
+      "id": "what",
+      "slot": "what",
       "text": {
-       "en": "Today I told Nani that I was ill, only because I had not done my homework.",
-       "hi": "आज मैंने नानी से कहा कि मैं बीमार हूँ, केवल इसलिए कि मैंने होमवर्क नहीं किया था।"
+       "en": "Today I said I was ill because I had not done my homework. Nanaji gave me a bitter powder and no food.",
+       "hi": "आज मैंने होमवर्क न करने की वजह से बीमारी का बहाना बनाया। नानाजी ने कड़वी पुड़िया दी और खाना बंद कर दिया।"
       }
      },
      {
-      "id": "b2",
-      "slot": "body",
+      "id": "feel",
+      "slot": "feel",
       "text": {
-       "en": "Nanaji gave me a bitter powder and said I should not eat anything the whole day.",
-       "hi": "नानाजी ने मुझे कड़वी पुड़िया दी और कहा कि मुझे पूरे दिन कुछ नहीं खाना है।"
-      }
-     },
-     {
-      "id": "b3",
-      "slot": "body",
-      "text": {
-       "en": "I lay alone and hungry and dreamt of kachori and golgappe. I felt angry and bored.",
-       "hi": "मैं अकेला और भूखा पड़ा रहा और कचौड़ी-गोलगप्पे के सपने देखता रहा। मुझे ग़ुस्सा और ऊब महसूस हुई।"
-      }
-     },
-     {
-      "id": "b4",
-      "slot": "body",
-      "text": {
-       "en": "I have learnt my lesson. I will never make a false excuse again.",
-       "hi": "मैंने सबक़ सीख लिया है। मैं अब कभी झूठा बहाना नहीं बनाऊँगा।"
+       "en": "Alone and hungry all day, I dreamt of kachori. I felt bored. I will never make a false excuse again.",
+       "hi": "दिन भर अकेले, भूखे पड़े-पड़े कचौड़ी के सपने देखे, ऊब गया। अब कभी झूठा बहाना नहीं बनाऊँगा।"
       }
      },
      {
       "id": "name",
-      "slot": "signoff",
+      "slot": "sign",
       "text": {
-       "en": "Your friend, Sanju",
-       "hi": "तुम्हारा मित्र, संजू"
+       "en": "Your friend",
+       "hi": "तुम्हारा दोस्त"
       }
      }
     ]
@@ -359,61 +355,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "part:date",
+     "target": "piece:*",
      "expect": "placed:date",
      "say": {
-      "en": "Tap the part that belongs at the very top, then tap its place.",
-      "hi": "जो भाग सबसे ऊपर आता है उसे छुओ, फिर उसकी जगह छुओ।"
+      "en": "A diary page starts at the top. Tap the piece that goes there.",
+      "hi": "डायरी का पन्ना सबसे ऊपर से शुरू होता है। जो टुकड़ा वहाँ आएगा, उस पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which part of a diary comes right after the date?",
-      "hi": "डायरी में तारीख़ के ठीक बाद क्या आता है?"
+      "en": "After the date, what comes in a diary?",
+      "hi": "तारीख़ के बाद डायरी में क्या आता है?"
      },
      "options": [
       {
-       "id": "hello",
-       "en": "The greeting: Dear Diary",
+       "id": "greet",
+       "en": "A greeting: प्रिय डायरी",
        "hi": "संबोधन: प्रिय डायरी"
       },
       {
-       "id": "name",
-       "en": "The writer's name",
-       "hi": "लिखने वाले का नाम"
+       "id": "sign",
+       "en": "The name",
+       "hi": "नाम"
       },
       {
-       "id": "story",
-       "en": "The last thought",
-       "hi": "आख़िरी विचार"
+       "id": "feel",
+       "en": "Feelings",
+       "hi": "भावनाएँ"
       }
      ],
-     "answer": "hello"
+     "answer": "greet"
     },
     {
      "kind": "do",
-     "target": "part:hello",
-     "expect": "placed:hello",
+     "target": "piece:*",
+     "expect": "placed:greet",
      "say": {
-      "en": "Now place the greeting.",
-      "hi": "अब संबोधन को सही जगह रखो।"
+      "en": "Tap the greeting.",
+      "hi": "संबोधन टैप करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "piece:*",
+     "expect": "placed:what",
      "say": {
-      "en": "Place all the parts, then press Check.",
-      "hi": "सारे भाग रखो, फिर जाँचो दबाओ।"
+      "en": "Now: what happened today?",
+      "hi": "अब: आज क्या हुआ?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A diary page has the date and day at the top, then a greeting to the diary, then what happened and how you felt, in the order it happened, and your name at the end. We write 'I' and put in our feelings.",
-      "hi": "डायरी के पन्ने पर सबसे ऊपर तारीख़ और दिन, फिर डायरी को संबोधन, फिर जो हुआ और तुमने कैसा महसूस किया, जिस क्रम में हुआ, और अंत में तुम्हारा नाम। हम 'मैं' लिखते हैं और अपनी भावनाएँ भी लिखते हैं।"
+      "en": "A diary page has the date and day at the top, then a greeting to the diary, then what happened in order, then how you felt, and your name at the end. We write as \"I\" (मैं) and in the past tense for what happened.",
+      "hi": "डायरी के पन्ने पर सबसे ऊपर तारीख़ और दिन, फिर डायरी को संबोधन, फिर क्रम से जो हुआ, फिर मन की बात, और आख़िर में नाम होता है। हम \"मैं\" बनकर लिखते हैं, और जो हुआ उसे भूतकाल में।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the page.",
+      "hi": "पन्ना पूरा करो।"
      }
     },
     {
@@ -421,8 +426,8 @@
      "items": [
       {
        "q": {
-        "en": "Where does the date go in a diary entry?",
-        "hi": "डायरी में तारीख़ कहाँ लिखी जाती है?"
+        "en": "Where does the date go on a diary page?",
+        "hi": "डायरी में तारीख़ कहाँ लिखते हैं?"
        },
        "options": [
         {
@@ -430,38 +435,612 @@
          "hi": "सबसे ऊपर"
         },
         {
-         "en": "At the end, after the name",
-         "hi": "अंत में, नाम के बाद"
+         "en": "At the end",
+         "hi": "आख़िर में"
         },
         {
-         "en": "In the middle of the story",
-         "hi": "कहानी के बीच में"
+         "en": "In the middle",
+         "hi": "बीच में"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A diary entry starts with the date and day so that you can find it later.",
-        "hi": "डायरी की प्रविष्टि तारीख़ और दिन से शुरू होती है ताकि बाद में आसानी से मिल जाए।"
-       },
        "wrong": [
         "",
         {
-         "en": "The name closes the entry; the date opens it.",
-         "hi": "नाम से प्रविष्टि समाप्त होती है; तारीख़ से शुरू।"
+         "en": "The name goes at the end.",
+         "hi": "आख़िर में नाम आता है।"
         },
         {
-         "en": "The date stays apart at the top so the reader knows when it happened.",
-         "hi": "तारीख़ ऊपर अलग रहती है ताकि पता चले यह कब हुआ।"
+         "en": "The middle has what happened.",
+         "hi": "बीच में घटनाएँ आती हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The date and day come first, at the top.",
+        "hi": "तारीख़ और दिन सबसे पहले, ऊपर आते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "A diary is written mostly as...",
+        "hi": "डायरी ज़्यादातर किस रूप में लिखी जाती है?"
+       },
+       "options": [
+        {
+         "en": "\"I\" (मैं), about my own day",
+         "hi": "\"मैं\" बनकर, अपने दिन के बारे में"
+        },
+        {
+         "en": "A letter to the principal",
+         "hi": "प्रधानाचार्य को पत्र"
+        },
+        {
+         "en": "A news report",
+         "hi": "समाचार"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A letter has a different frame.",
+         "hi": "पत्र का ढाँचा अलग होता है।"
+        },
+        {
+         "en": "A diary is personal, not news.",
+         "hi": "डायरी निजी होती है, समाचार नहीं।"
+        }
+       ],
+       "why": {
+        "en": "A diary keeps my own events and feelings, so I write as मैं.",
+        "hi": "डायरी में मेरी अपनी बातें और भावनाएँ होती हैं, इसलिए \"मैं\" बनकर लिखते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write your own diary page about today in four short lines. Begin with the date and 'प्रिय डायरी'.",
-      "hi": "आज के बारे में अपनी डायरी का पन्ना चार छोटी पंक्तियों में लिखो। तारीख़ और 'प्रिय डायरी' से शुरू करो।"
+      "en": "Write your own diary page about today in four short lines. Begin with the date and \"प्रिय डायरी\".",
+      "hi": "आज के दिन पर चार छोटी पंक्तियों में अपनी डायरी लिखो। तारीख़ और \"प्रिय डायरी\" से शुरू करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch05-kaal",
+   "topic": "5.4",
+   "template": "rachna",
+   "title": {
+    "en": "When did it happen? Tense",
+    "hi": "कब हुआ? काल"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Past, present or future?",
+     "hi": "भूतकाल, वर्तमान काल या भविष्यत् काल?"
+    },
+    "bins": [
+     {
+      "id": "bhoot",
+      "label": {
+       "en": "Past",
+       "hi": "भूतकाल"
+      }
+     },
+     {
+      "id": "vartman",
+      "label": {
+       "en": "Present",
+       "hi": "वर्तमान काल"
+      }
+     },
+     {
+      "id": "bhavishya",
+      "label": {
+       "en": "Future",
+       "hi": "भविष्यत् काल"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "Nanaji gave a bitter powder.",
+       "hi": "नानाजी ने कड़वी पुड़िया दी।"
+      },
+      "bin": "bhoot",
+      "why": {
+       "en": "\"Di\" (gave) shows the action is over: past.",
+       "hi": "\"दी\" बताता है कि काम हो चुका: भूतकाल।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "I am lying on the bed.",
+       "hi": "मैं बिस्तर पर लेटा हूँ।"
+      },
+      "bin": "vartman",
+      "why": {
+       "en": "\"Leta hoon\" is happening now: present.",
+       "hi": "\"लेटा हूँ\" अभी हो रहा है: वर्तमान काल।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "Tomorrow I will go to school.",
+       "hi": "कल मैं स्कूल जाऊँगा।"
+      },
+      "bin": "bhavishya",
+      "why": {
+       "en": "\"Jaoonga\" (will go) is still to come: future.",
+       "hi": "\"जाऊँगा\" अभी आगे होगा: भविष्यत् काल।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "Kaka was eating sago kheer.",
+       "hi": "काका साबूदाने की खीर खा रहे थे।"
+      },
+      "bin": "bhoot",
+      "why": {
+       "en": "\"Kha rahe the\" was going on in the past.",
+       "hi": "\"खा रहे थे\" बीते समय में चल रहा था: भूतकाल।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "I am feeling hungry.",
+       "hi": "मुझे भूख लग रही है।"
+      },
+      "bin": "vartman",
+      "why": {
+       "en": "\"Lag rahi hai\" is going on now.",
+       "hi": "\"लग रही है\" अभी चल रहा है: वर्तमान काल।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "I will never make a false excuse.",
+       "hi": "मैं कभी झूठा बहाना नहीं बनाऊँगा।"
+      },
+      "bin": "bhavishya",
+      "why": {
+       "en": "\"Banaoonga\" points to time ahead.",
+       "hi": "\"बनाऊँगा\" आगे के समय की बात है।"
+      }
+     },
+     {
+      "id": "c7",
+      "text": {
+       "en": "Everyone went out.",
+       "hi": "सब लोग बाहर चले गए।"
+      },
+      "bin": "bhoot",
+      "why": {
+       "en": "\"Chale gaye\" is finished: past.",
+       "hi": "\"चले गए\" पूरा हो चुका: भूतकाल।"
+      }
+     },
+     {
+      "id": "c8",
+      "text": {
+       "en": "The house is empty.",
+       "hi": "घर बिल्कुल ख़ाली है।"
+      },
+      "bin": "vartman",
+      "why": {
+       "en": "\"Hai\" (is) tells about now.",
+       "hi": "\"है\" अभी की बात बताता है।"
+      }
+     },
+     {
+      "id": "c9",
+      "text": {
+       "en": "In the evening I will play with friends.",
+       "hi": "शाम को मैं दोस्तों के साथ खेलूँगा।"
+      },
+      "bin": "bhavishya",
+      "why": {
+       "en": "\"Khelunga\" (will play) is to come.",
+       "hi": "\"खेलूँगा\" आगे होगा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bin:*",
+     "expect": "sorted:c1",
+     "say": {
+      "en": "Look at the verb at the end. When did it happen? Tap a group.",
+      "hi": "आख़िर की क्रिया देखो। यह कब हुआ? एक समूह पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which ending usually shows the future?",
+      "hi": "आमतौर पर कौन-सा अंत भविष्यत् काल दिखाता है?"
+     },
+     "options": [
+      {
+       "id": "ga",
+       "en": "-गा, -गी, -गे (जाऊँगा)",
+       "hi": "-गा, -गी, -गे (जाऊँगा)"
+      },
+      {
+       "id": "tha",
+       "en": "-था, -थी (था)",
+       "hi": "-था, -थी (था)"
+      },
+      {
+       "id": "hai",
+       "en": "-है (है)",
+       "hi": "-है (है)"
+      }
+     ],
+     "answer": "ga"
+    },
+    {
+     "kind": "do",
+     "target": "bin:*",
+     "expect": "all-sorted",
+     "say": {
+      "en": "Sort the rest of the sentences.",
+      "hi": "बाक़ी वाक्य छाँटो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The form of the verb tells the time (काल). Past (भूतकाल): दी, चले गए, खा रहे थे. Present (वर्तमान): लेटा हूँ, लग रही है, है. Future (भविष्यत्): जाऊँगा, खेलूँगा. A diary of what happened is written mostly in the past.",
+      "hi": "क्रिया का रूप समय (काल) बताता है। भूतकाल: दी, चले गए, खा रहे थे। वर्तमान काल: लेटा हूँ, लग रही है, है। भविष्यत् काल: जाऊँगा, खेलूँगा। जो हुआ उसकी डायरी ज़्यादातर भूतकाल में लिखी जाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"मैं दवा पी रहा हूँ\" is in which tense?",
+        "hi": "\"मैं दवा पी रहा हूँ\" किस काल में है?"
+       },
+       "options": [
+        {
+         "en": "Present",
+         "hi": "वर्तमान काल"
+        },
+        {
+         "en": "Past",
+         "hi": "भूतकाल"
+        },
+        {
+         "en": "Future",
+         "hi": "भविष्यत् काल"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "\"Raha hoon\" is happening now, not over.",
+         "hi": "\"रहा हूँ\" अभी हो रहा है, ख़त्म नहीं हुआ।"
+        },
+        {
+         "en": "There is no -गा ending here.",
+         "hi": "यहाँ \"-गा\" वाला अंत नहीं है।"
+        }
+       ],
+       "why": {
+        "en": "\"पी रहा हूँ\" is going on now.",
+        "hi": "\"पी रहा हूँ\" अभी चल रहा है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Change to future: \"मैंने खीर खाई।\"",
+        "hi": "भविष्यत् काल में बदलो: \"मैंने खीर खाई।\""
+       },
+       "options": [
+        {
+         "en": "मैं खीर खाऊँगा।",
+         "hi": "मैं खीर खाऊँगा।"
+        },
+        {
+         "en": "मैं खीर खा रहा हूँ।",
+         "hi": "मैं खीर खा रहा हूँ।"
+        },
+        {
+         "en": "मैं खीर खा रहा था।",
+         "hi": "मैं खीर खा रहा था।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is present.",
+         "hi": "यह वर्तमान काल है।"
+        },
+        {
+         "en": "That is past.",
+         "hi": "यह भूतकाल है।"
+        }
+       ],
+       "why": {
+        "en": "खाऊँगा ends in -गा, which shows the future.",
+        "hi": "\"खाऊँगा\" \"-गा\" पर ख़त्म होता है, जो भविष्यत् काल बताता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say one sentence about yesterday, one about now and one about tomorrow. Start again to play once more.",
+      "hi": "एक वाक्य कल (बीते) के बारे में, एक अभी के बारे में और एक आने वाले कल के बारे में बोलो। \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch05-shabd",
+   "topic": "5.5",
+   "template": "rachna",
+   "title": {
+    "en": "Word web: बीमार",
+    "hi": "शब्द-जाल: बीमार"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "web",
+    "centre": {
+     "en": "ill",
+     "hi": "बीमार"
+    },
+    "ask": {
+     "en": "Tap the words that mean the same as बीमार",
+     "hi": "बीमार जैसा अर्थ देने वाले शब्द टैप करो"
+    },
+    "words": [
+     {
+      "id": "rogi",
+      "w": {
+       "en": "sick person",
+       "hi": "रोगी"
+      },
+      "ok": true,
+      "why": {
+       "en": "रोगी means a person who is ill.",
+       "hi": "\"रोगी\" यानी बीमार व्यक्ति।"
+      }
+     },
+     {
+      "id": "asvasth",
+      "w": {
+       "en": "unwell",
+       "hi": "अस्वस्थ"
+      },
+      "ok": true,
+      "why": {
+       "en": "अस्वस्थ means not well: ill.",
+       "hi": "\"अस्वस्थ\" यानी जो स्वस्थ न हो: बीमार।"
+      }
+     },
+     {
+      "id": "mareez",
+      "w": {
+       "en": "patient",
+       "hi": "मरीज़"
+      },
+      "ok": true,
+      "why": {
+       "en": "मरीज़ is an everyday word for a sick person.",
+       "hi": "\"मरीज़\" बीमार व्यक्ति के लिए रोज़ का शब्द है।"
+      }
+     },
+     {
+      "id": "kharab",
+      "w": {
+       "en": "not feeling well",
+       "hi": "तबीयत ख़राब"
+      },
+      "ok": true,
+      "why": {
+       "en": "तबीयत ख़राब is how we say ill in daily talk.",
+       "hi": "रोज़ की बोली में बीमार को \"तबीयत ख़राब\" भी कहते हैं।"
+      }
+     },
+     {
+      "id": "svasth",
+      "w": {
+       "en": "healthy",
+       "hi": "स्वस्थ"
+      },
+      "ok": false,
+      "why": {
+       "en": "स्वस्थ is the opposite: healthy.",
+       "hi": "\"स्वस्थ\" उलटा है: तंदुरुस्त।"
+      }
+     },
+     {
+      "id": "tandurust",
+      "w": {
+       "en": "fit and strong",
+       "hi": "तंदुरुस्त"
+      },
+      "ok": false,
+      "why": {
+       "en": "तंदुरुस्त means fit: the opposite of ill.",
+       "hi": "\"तंदुरुस्त\" यानी सेहतमंद: बीमार का उलटा।"
+      }
+     },
+     {
+      "id": "bhookha",
+      "w": {
+       "en": "hungry",
+       "hi": "भूखा"
+      },
+      "ok": false,
+      "why": {
+       "en": "भूखा means hungry. The boy was hungry, but hungry is not ill.",
+       "hi": "\"भूखा\" यानी जिसे भूख लगी हो। बच्चा भूखा था, पर भूखा मतलब बीमार नहीं।"
+      }
+     },
+     {
+      "id": "uba",
+      "w": {
+       "en": "bored",
+       "hi": "ऊबा हुआ"
+      },
+      "ok": false,
+      "why": {
+       "en": "ऊबा हुआ means bored, a feeling, not illness.",
+       "hi": "\"ऊबा हुआ\" एक भावना है, बीमारी नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "word:*",
+     "expect": "linked:*",
+     "say": {
+      "en": "Tap a word that means the same as बीमार (a synonym).",
+      "hi": "बीमार जैसा अर्थ देने वाले किसी शब्द (पर्यायवाची) पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is \"स्वस्थ\" a synonym of बीमार?",
+      "hi": "क्या \"स्वस्थ\" बीमार का पर्यायवाची है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, it is the opposite",
+       "hi": "नहीं, यह विलोम है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, same meaning",
+       "hi": "हाँ, एक ही अर्थ"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "word:*",
+     "expect": "web-done",
+     "say": {
+      "en": "Join every synonym. Read why a wrong word does not fit.",
+      "hi": "हर पर्यायवाची जोड़ो। ग़लत शब्द क्यों नहीं जमता, यह भी पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Synonyms (पर्यायवाची) are words with the same meaning: बीमार, रोगी, अस्वस्थ, मरीज़. Opposites (विलोम) mean the reverse: बीमार–स्वस्थ. A word that is only related, like भूखा, is neither.",
+      "hi": "पर्यायवाची शब्दों का अर्थ एक जैसा होता है: बीमार, रोगी, अस्वस्थ, मरीज़। विलोम शब्द उलटा अर्थ देते हैं: बीमार–स्वस्थ। जो शब्द बस जुड़ा हुआ हो, जैसे भूखा, वह न पर्यायवाची है न विलोम।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a synonym of बीमार?",
+        "hi": "बीमार का पर्यायवाची कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "अस्वस्थ",
+         "hi": "अस्वस्थ"
+        },
+        {
+         "en": "स्वस्थ",
+         "hi": "स्वस्थ"
+        },
+        {
+         "en": "ऊबा हुआ",
+         "hi": "ऊबा हुआ"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "स्वस्थ is the opposite.",
+         "hi": "\"स्वस्थ\" विलोम है।"
+        },
+        {
+         "en": "Bored is a feeling.",
+         "hi": "ऊबना एक भावना है।"
+        }
+       ],
+       "why": {
+        "en": "अस्वस्थ means not well.",
+        "hi": "\"अस्वस्थ\" यानी बीमार।"
+       }
+      },
+      {
+       "q": {
+        "en": "The opposite (विलोम) of बीमार is...",
+        "hi": "बीमार का विलोम है..."
+       },
+       "options": [
+        {
+         "en": "स्वस्थ",
+         "hi": "स्वस्थ"
+        },
+        {
+         "en": "रोगी",
+         "hi": "रोगी"
+        },
+        {
+         "en": "भूखा",
+         "hi": "भूखा"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "रोगी is a synonym.",
+         "hi": "\"रोगी\" पर्यायवाची है।"
+        },
+        {
+         "en": "भूखा is a different idea.",
+         "hi": "\"भूखा\" अलग बात है।"
+        }
+       ],
+       "why": {
+        "en": "A healthy person is स्वस्थ, the reverse of बीमार.",
+        "hi": "स्वस्थ बीमार का उलटा है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a word web of your own for \"ख़ुश\". Start again to play once more.",
+      "hi": "\"ख़ुश\" के लिए अपना शब्द-जाल बनाओ। \"फिर से करो\" से दोबारा खेलो।"
      }
     }
    ]

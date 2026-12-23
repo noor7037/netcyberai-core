@@ -306,7 +306,7 @@ export function admissionsReport(list: Enquiry[], today: string, quietAfter: num
       'Follow-ups due are open enquiries with a follow-up date of today or earlier.',
       `An open enquiry has gone quiet when it is not already due and has had no update for ${num(quietAfter)} days or more.`,
     ],
-    disclaimer: 'Made in your browser from the enquiries you entered. Nothing is sent to NetCyberAI. Check the numbers against your admission register.',
+    disclaimer: 'Made in your browser from the enquiries you entered. Nothing is sent to SchoolingRoot. Check the numbers against your admission register.',
   };
 }
 

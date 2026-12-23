@@ -238,20 +238,28 @@ describe('who reads a profile', () => {
       const page = await StaffProfilePage({ params: { staffId }, searchParams: tab ? { tab } : {} });
       return renderToStaticMarkup(createElement(ToastProvider, null, page));
     };
-    const html = await render(principal, TEACHER);
+    // C578: five tabs (Profile, Presence, Leave, Classes and subjects, ID card) and the header's Documents and Biodata
+    // views: each draws its own panel, so the office's page is read tab by tab.
+    const html = (await Promise.all([undefined, 'presence', 'leave', 'classes', 'documents', 'id-card', 'biodata'].map((tab) => render(principal, TEACHER, tab)))).join('\n');
     for (const part of ['data-staff-header', 'T-014', 'TGT Mathematics', '+91 90000 00013', 'data-staff-edit', 'data-staff-biodata-button', 'data-staff-documents-button', 'data-staff-overview', 'data-staff-contact', 'data-staff-employment', 'data-staff-attendance', 'data-staff-teaching', 'data-staff-qualifications', 'data-record-documents="staff"', 'data-staff-id-card', 'data-staff-biodata'])
       expect(html, part).toContain(part);
     expect(html).toContain('Example Public School');
     expect(html).toContain('Maths, class 5-A');
-    expect(html).toContain('The school keeps no daily attendance for staff.');
+    expect(html).toContain('Staff presence is not on for this school');
+    for (const tab of ['profile', 'presence', 'leave', 'classes', 'id-card']) expect(html, tab).toContain(`data-staff-tab="${tab}"`);
     // Counted from the record: two approved days that have come, one request waiting, three periods published.
     for (const tile of ['Leave days taken: 2', 'Leave requests waiting: 1', 'Periods a week: 3']) expect(html, tile).toContain(tile);
     expect(html).toMatch(/data-staff-leave="waiting"/);
     expect(html).toMatch(/data-staff-leave="approved"/);
     expect(html).not.toMatch(/Aadhaar number|PAN number|IFSC/);
-    expect(await render(admin, TEACHER, 'id-card')).toMatch(/aria-selected="true"[^>]*>ID card/);
+    expect(await render(admin, TEACHER, 'id-card')).toMatch(/data-staff-tab="id-card" aria-current="page"[^>]*>ID card/);
+    // The nine tab names of C238 still open the right place.
+    expect(await render(admin, TEACHER, 'attendance')).toMatch(/data-staff-tab="presence" aria-current="page"/);
+    expect(await render(admin, TEACHER, 'teaching')).toMatch(/data-staff-tab="classes" aria-current="page"/);
+    expect(await render(admin, TEACHER, 'contact')).toMatch(/data-staff-tab="profile" aria-current="page"/);
     const own = await render(teacher, TEACHER, 'biodata');
-    expect(own).toMatch(/aria-selected="true"[^>]*>Biodata/);
+    expect(own).toContain('data-staff-biodata');
+    expect(own).toContain('Back to profile');
     expect(own).toContain('T-014');
     expect(own).not.toContain('data-staff-edit');
     signIn(teacher);

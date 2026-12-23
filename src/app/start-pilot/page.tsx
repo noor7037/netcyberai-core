@@ -59,10 +59,10 @@ export default function StartPilotPage() {
         id="pilot-title"
         eyebrow="Start a pilot"
         tone="success"
-        title="Try NetCyberAI with a few classes first"
+        title="Try SchoolingRoot with a few classes first"
         lead={
           <>
-            A NetCyberAI pilot lets your school try the platform with a small group of classes before any wider
+            A SchoolingRoot pilot lets your school try the platform with a small group of classes before any wider
             rollout. Your records are imported and checked first, consent is recorded before anything reaches a
             parent, and outbound WhatsApp stays switched off until you decide it is ready. A real person guides
             every step.

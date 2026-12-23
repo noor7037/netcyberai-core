@@ -49,6 +49,7 @@ import ProxyPage from '@/app/(school)/app/proxy/page';
 import PtmPage from '@/app/(school)/app/ptm/page';
 import PulsePage from '@/app/(school)/app/pulse/page';
 import StaffPage from '@/app/(school)/app/staff/page';
+import StaffPresencePage from '@/app/(school)/app/staff/presence/page';
 import StudentsPage from '@/app/(school)/app/students/page';
 import { GET as budgetRoute } from '@/app/api/app/communication/budget/route';
 import { GET as messagesRoute } from '@/app/api/app/communication/messages/route';
@@ -56,6 +57,7 @@ import { GET as coverageRoute } from '@/app/api/app/syllabus/coverage/route';
 import { GET as complaintsRoute } from '@/app/api/app/complaints/route';
 import { GET as followupsRoute } from '@/app/api/app/followups/route';
 import { GET as proxyRoute } from '@/app/api/app/proxy/route';
+import { GET as presenceRegisterRoute } from '@/app/api/app/staff/presence/register/route';
 import { GET as studentsRoute } from '@/app/api/app/students/route';
 import { AdmissionsWaiting } from '@/components/admissions/AdmissionsWaiting';
 import { AdmissionsView } from '@/components/admissions/AdmissionsView';
@@ -113,6 +115,16 @@ const PAGES: Record<string, (props: { searchParams: Record<string, string> }) =>
   '/app/complaints': ComplaintsPage as never,
   '/app/ptm': PtmPage as never,
   '/app/staff': StaffPage as never,
+  // C578: the old register address lands on the Today tab of the Staff hub; the register's people are read from its route below.
+  '/app/staff/presence': ((props: Parameters<typeof StaffPresencePage>[0]) => {
+    try {
+      StaffPresencePage(props);
+    } catch (e) {
+      expect(String((e as { digest?: string }).digest ?? e)).toContain('/app/staff?tab=today');
+      return { type: 'div', props: {} };
+    }
+    throw new Error('the register address should send people to the Staff hub');
+  }) as never,
   '/app/proxy': ProxyPage as never,
 };
 // The lists of "the rows behind a number" a page may put on the screen for an address.
@@ -157,6 +169,12 @@ async function open(w: Who, href: string): Promise<Opened> {
     // The conversion table (W21-M1) reads the Admissions route: the number is its rate over its enquiries.
     const body = await get(admissionsRoute, '/api/app/admissions');
     return { listed: 0, said: null, rows: [], text: '', figure: { value: body.conversion.rate, total: body.conversion.total.enquiries } };
+  }
+  if (url.pathname === '/app/staff/presence') {
+    // The register reads its own route (C572): the staff in school today are its people marked present or late.
+    const body = await get(presenceRegisterRoute, '/api/app/staff/presence/register');
+    const inSchool = body.people.filter((p: { state: string }) => p.state === 'present' || p.state === 'late').length;
+    return { listed: inSchool, said: inSchool, rows: [], text: '' };
   }
   expect(lists.length, `${href}: at most one list of rows`).toBeLessThanOrEqual(1);
   if (lists[0]) {
@@ -372,7 +390,7 @@ describe('school facts on the whole schema', () => {
       // Two screens ARE the list as they stand and need no filter: the students waiting for consent and the
       // needs-help queue. The month's spend is a figure the Communication screen says itself. Proxy Auto as it
       // stands draws the covered periods too, so its number carries a filter like the rest.
-      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse', 'whatsapp.spend': '/app/communication', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
+      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse?tab=help', 'whatsapp.spend': '/app/communication?tab=budget', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
       if (plainAddress[f.id]) expect(f.href, f.id).toBe(plainAddress[f.id]);
       else expect(f.href, f.id).toMatch(/\?(show|status|state|from)=/);
     }
@@ -778,8 +796,8 @@ describe('school facts on the whole schema', () => {
       // Leave and covers the same: the platform role holds no right on staff_leave or substitutions and may not
       // ask staff_on_leave() or teachers_away_on() (leave is read by the person and the office, C201 and C202).
       // Admissions the same: the platform role holds no right on the enquiries (C221, W21-M1).
-      expect(asThePlatform.failed, range).toEqual(['admissions.conversion', 'admissions.funnel', 'fees.promises_due', 'fees.upi_to_verify', 'staff.leave_waiting', 'staff.on_leave_today', 'proxy.uncovered_today']);
-      expect(asThePlatform.facts, range).toHaveLength(FACT_IDS.length - 7);
+      expect(asThePlatform.failed, range).toEqual(['admissions.conversion', 'admissions.funnel', 'fees.promises_due', 'fees.upi_to_verify', 'staff.leave_waiting', 'staff.on_leave_today', 'staff.presence_today', 'proxy.uncovered_today']);
+      expect(asThePlatform.facts, range).toHaveLength(FACT_IDS.length - 8);
       for (const f of asThePlatform.facts) expect([f.state, f.value, f.total, f.count, f.parts], `${f.id} (${range})`).toEqual([mine[f.id].state, mine[f.id].value, mine[f.id].total, mine[f.id].count, mine[f.id].parts]);
       const p = byId(asThePlatform.facts);
       expect([p['fees.overdue'].value, p['fees.overdue'].count, p['tickets.open'].value]).toEqual([250000, 2, 2]);

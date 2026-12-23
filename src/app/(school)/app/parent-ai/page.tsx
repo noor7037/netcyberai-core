@@ -21,9 +21,8 @@ export default async function ParentAiPage({ searchParams = {} }: { searchParams
   return (
     <ModulePage moduleId="parent-ai" help="what-to-do-at-home" tour="parent-ai" title={t(lang, 'pai.page.title')} purpose={t(lang, 'pai.page.purpose')}>
       {shown && <ParentAiShown />}
-      <ParentAiView shownAbove={shown} />
-      {/* W16-B3: the Family app's tutor as counts: recent doubts, and the week's class summaries. */}
-      <ParentAiTutor />
+      {/* W16-B3: the Family app's tutor as counts: recent doubts, and the week's class summaries (its own tab). */}
+      <ParentAiView shownAbove={shown} tutor={<ParentAiTutor />} />
     </ModulePage>
   );
 }

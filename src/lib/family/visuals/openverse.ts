@@ -76,7 +76,7 @@ export async function searchOpenverse(query: string, fetcher: typeof fetch = fet
   let photo: CommonsPhoto | null = null;
   try {
     const res = await fetcher(openverseSearchUrl(key), {
-      headers: { accept: 'application/json', 'User-Agent': 'NetCyberAI-Family/1.0 (licensed photo lookup, server side)' },
+      headers: { accept: 'application/json', 'User-Agent': 'SchoolingRoot-Family/1.0 (licensed photo lookup, server side)' },
       redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

@@ -76,151 +76,117 @@
   {
    "id": "c07-science-gecu1-ch03-torch-parts",
    "topic": "3.1",
-   "template": "match",
+   "template": "circuit",
    "title": {
-    "en": "Inside a torch",
-    "hi": "टॉर्च के अंदर"
+    "en": "Inside a torch: build one",
+    "hi": "टॉर्च के अंदर: ख़ुद बनाओ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
-     {
-      "id": "cells",
-      "left": {
-       "en": "Cells",
-       "hi": "सेल"
-      },
-      "right": {
-       "en": "Give the electricity that makes the lamp glow",
-       "hi": "वह विद्युत देते हैं जिससे लैंप जलता है"
-      },
-      "why": {
-       "en": "Two or more cells in a torch push the current round the circuit.",
-       "hi": "टॉर्च के दो या अधिक सेल परिपथ में धारा चलाते हैं।"
-      }
-     },
-     {
-      "id": "switch",
-      "left": {
-       "en": "Switch",
-       "hi": "स्विच"
-      },
-      "right": {
-       "en": "Closes or breaks the path of the current",
-       "hi": "धारा का रास्ता जोड़ता या तोड़ता है"
-      },
-      "why": {
-       "en": "ON closes the path, OFF makes a gap.",
-       "hi": "ON रास्ता पूरा करता है, OFF उसमें खाली जगह बना देता है।"
-      }
-     },
-     {
-      "id": "lamp",
-      "left": {
-       "en": "Lamp (bulb)",
-       "hi": "लैंप (बल्ब)"
-      },
-      "right": {
-       "en": "Glows when current flows through it",
-       "hi": "धारा बहने पर जलता है"
-      },
-      "why": {
-       "en": "The thin filament or the LED gives out light.",
-       "hi": "पतला तंतु या LED प्रकाश देता है।"
-      }
-     },
-     {
-      "id": "reflector",
-      "left": {
-       "en": "Shiny reflector",
-       "hi": "चमकीला परावर्तक"
-      },
-      "right": {
-       "en": "Throws the light forward in a beam",
-       "hi": "प्रकाश को आगे एक किरण-पुंज में भेजता है"
-      },
-      "why": {
-       "en": "Its curved shiny surface sends the light one way.",
-       "hi": "इसकी मुड़ी हुई चमकीली सतह प्रकाश को एक ओर भेजती है।"
-      }
-     },
-     {
-      "id": "strip",
-      "left": {
-       "en": "Metal strip and spring",
-       "hi": "धातु की पट्टी और स्प्रिंग"
-      },
-      "right": {
-       "en": "Join the cells to the lamp and switch",
-       "hi": "सेलों को लैंप और स्विच से जोड़ते हैं"
-      },
-      "why": {
-       "en": "Metal lets current pass, so the strip works like a wire.",
-       "hi": "धातु धारा को जाने देती है, इसलिए पट्टी तार का काम करती है।"
-      }
-     }
+    "mode": "free",
+    "preset": "empty",
+    "parts": [
+     "cell",
+     "bulb",
+     "switch",
+     "wire:copper"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:cells",
-     "expect": "matched:cells",
+     "target": "part:cell",
+     "expect": "placed:cell",
      "say": {
-      "en": "Tap Cells, then tap what they do.",
-      "hi": "'सेल' पर टैप करो, फिर उस पर जो वे करते हैं।"
+      "en": "A torch gets its electricity from cells. Tap Cell to put one on the board.",
+      "hi": "टॉर्च को बिजली सेल से मिलती है। बोर्ड पर एक सेल लगाने के लिए \"सेल\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:cell",
+     "expect": "placed:cell",
+     "say": {
+      "en": "Most torches have two cells, joined plus to minus. Tap Cell again.",
+      "hi": "ज़्यादातर टॉर्च में दो सेल होते हैं, धन से ऋण जुड़े हुए। फिर से \"सेल\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:bulb",
+     "expect": "placed:bulb",
+     "say": {
+      "en": "Now add the lamp: tap Bulb.",
+      "hi": "अब लैंप लगाओ: \"बल्ब\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:switch",
+     "expect": "placed:switch",
+     "say": {
+      "en": "Add the switch, the button you slide on a torch.",
+      "hi": "स्विच लगाओ, यानी टॉर्च पर खिसकाने वाला बटन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:wire:copper",
+     "expect": "placed:wire:copper",
+     "say": {
+      "en": "In a torch a metal strip joins the parts. Tap Copper wire to join one gap.",
+      "hi": "टॉर्च में धातु की पट्टी भागों को जोड़ती है। एक ख़ाली जगह जोड़ने के लिए \"ताँबे का तार\" पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does the switch of a torch do?",
-      "hi": "टॉर्च का स्विच क्या करता है?"
+      "en": "One gap is still open, and the switch is OFF. If you join the last gap with wire, will the bulb glow?",
+      "hi": "एक जगह अब भी ख़ाली है, और स्विच OFF है। अगर आख़िरी ख़ाली जगह तार से जोड़ दो, तो क्या बल्ब जलेगा?"
      },
      "options": [
       {
-       "id": "path",
-       "en": "Closes or breaks the path",
-       "hi": "रास्ता जोड़ता या तोड़ता है"
+       "id": "no",
+       "en": "No, the switch still leaves a gap",
+       "hi": "नहीं, स्विच में अब भी खाली जगह है"
       },
       {
-       "id": "glow",
-       "en": "Glows",
-       "hi": "जलता है"
+       "id": "yes",
+       "en": "Yes, it will glow",
+       "hi": "हाँ, जलेगा"
       },
       {
-       "id": "beam",
-       "en": "Makes the beam",
-       "hi": "किरण-पुंज बनाता है"
+       "id": "dim",
+       "en": "It will glow dimly",
+       "hi": "धीमा जलेगा"
       }
      ],
-     "answer": "path"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "left:switch",
-     "expect": "matched:switch",
+     "target": "part:wire:copper",
+     "expect": "placed:wire:copper",
      "say": {
-      "en": "Match the switch.",
-      "hi": "स्विच को मिलाओ।"
+      "en": "Tap Copper wire to join the last gap.",
+      "hi": "आख़िरी ख़ाली जगह जोड़ने के लिए \"ताँबे का तार\" पर टैप करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "switch",
+     "expect": "lit",
      "say": {
-      "en": "Match the other parts, then press Check.",
-      "hi": "बाक़ी भाग मिलाओ, फिर 'जाँचो' दबाओ।"
+      "en": "Tap the switch on the board to turn the torch ON.",
+      "hi": "टॉर्च चालू करने के लिए बोर्ड पर स्विच पर टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A torch is a small electric circuit. The cells give the electricity, the metal strip and spring carry it, the switch closes the path, and the lamp glows. The reflector sends the light forward. If any part breaks the path, the lamp goes off.",
-      "hi": "टॉर्च एक छोटा विद्युत परिपथ है। सेल विद्युत देते हैं, धातु की पट्टी और स्प्रिंग उसे आगे ले जाते हैं, स्विच रास्ता पूरा करता है और लैंप जलता है। परावर्तक प्रकाश को आगे भेजता है। अगर कोई भाग रास्ता तोड़ दे, तो लैंप बुझ जाता है।"
+      "en": "A torch is a small electric circuit: two cells give the electricity, a metal strip carries it, the switch closes the path and the lamp glows. The bulb glowed only when the path had no gap at all. A shiny reflector behind the lamp sends the light forward as a beam.",
+      "hi": "टॉर्च एक छोटा विद्युत परिपथ है: दो सेल बिजली देते हैं, धातु की पट्टी उसे आगे ले जाती है, स्विच रास्ता पूरा करता है और लैंप जलता है। बल्ब तभी जला जब रास्ते में कहीं भी ख़ाली जगह नहीं थी। लैंप के पीछे चमकीला परावर्तक रोशनी को आगे एक पुंज में भेजता है।"
      }
     },
     {
@@ -228,12 +194,12 @@
      "items": [
       {
        "q": {
-        "en": "A torch has new cells but the lamp does not glow. What could be wrong?",
-        "hi": "टॉर्च में नए सेल हैं, फिर भी लैंप नहीं जलता। क्या ख़राबी हो सकती है?"
+        "en": "A torch has new cells but does not light. What could be wrong?",
+        "hi": "टॉर्च में नए सेल हैं, फिर भी वह नहीं जलती। क्या ख़राबी हो सकती है?"
        },
        "options": [
         {
-         "en": "The path is broken somewhere, for example a loose strip",
+         "en": "The path is broken somewhere, like a loose strip",
          "hi": "रास्ता कहीं टूटा है, जैसे पट्टी ढीली है"
         },
         {
@@ -246,29 +212,29 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Current needs an unbroken path; a loose part or a fused lamp breaks it.",
-        "hi": "धारा को बिना टूटा रास्ता चाहिए; ढीला भाग या फ्यूज़ हुआ लैंप उसे तोड़ देता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Dust makes the beam dimmer but cannot stop the lamp from glowing.",
-         "hi": "धूल किरण-पुंज को धुँधला करती है, पर लैंप को जलने से नहीं रोकती।"
+         "en": "Dust makes the beam weaker, but the lamp would still glow.",
+         "hi": "धूल से पुंज कमज़ोर होता है, पर लैंप फिर भी जलता।"
         },
         {
-         "en": "Weight has nothing to do with the flow of current.",
-         "hi": "भार का धारा के बहने से कोई संबंध नहीं।"
+         "en": "Weight has nothing to do with the current.",
+         "hi": "भार का धारा से कोई लेना-देना नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Current flows only round a complete path. One gap anywhere stops it.",
+        "hi": "धारा सिर्फ़ पूरे रास्ते में बहती है। कहीं भी एक ख़ाली जगह उसे रोक देती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and match the parts in a new order. If you can, look inside a torch at home with an adult.",
-      "hi": "'फिर से शुरू' दबाओ और भाग नए क्रम में मिलाओ। हो सके तो किसी बड़े के साथ घर की टॉर्च खोलकर देखो।"
+      "en": "Tap one cell on the board to turn it round. Does the torch still glow? Tap the switch to turn it OFF and ON.",
+      "hi": "बोर्ड पर एक सेल पर टैप करके उसे पलटो। क्या टॉर्च अब भी जलती है? स्विच पर टैप करके उसे OFF और ON करो।"
      }
     }
    ]
@@ -422,7 +388,7 @@
         "",
         {
          "en": "Wires only carry the current; the cells give the electricity.",
-         "hi": "तार केवल धारा ले जाते हैं; विद्युत सेल देते हैं।"
+         "hi": "तार सिर्फ़ धारा ले जाते हैं; विद्युत सेल देते हैं।"
         }
        ]
       }
@@ -722,166 +688,87 @@
   {
    "id": "c07-science-gecu1-ch03-symbols",
    "topic": "3.3",
-   "template": "match",
+   "template": "circuit",
    "title": {
-    "en": "Circuit symbols",
-    "hi": "परिपथ के प्रतीक"
+    "en": "Circuit symbols: finish the diagram",
+    "hi": "परिपथ के प्रतीक: आरेख पूरा करो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "cell",
-      "left": {
-       "en": "Electric cell",
-       "hi": "विद्युत सेल"
-      },
-      "right": {
-       "en": "A long thin line beside a short thick line",
-       "hi": "एक लंबी पतली रेखा के पास एक छोटी मोटी रेखा"
-      },
-      "why": {
-       "en": "The long line is the positive end, the short thick line the negative end.",
-       "hi": "लंबी रेखा धन सिरा है, छोटी मोटी रेखा ऋण सिरा।"
-      }
-     },
-     {
-      "id": "battery",
-      "left": {
-       "en": "Battery",
-       "hi": "बैटरी"
-      },
-      "right": {
-       "en": "Two or more cell symbols joined in a row",
-       "hi": "दो या अधिक सेल-प्रतीक एक पंक्ति में जुड़े हुए"
-      },
-      "why": {
-       "en": "A battery is cells joined plus to minus.",
-       "hi": "बैटरी में सेल धन से ऋण जोड़े जाते हैं।"
-      }
-     },
-     {
-      "id": "lamp",
-      "left": {
-       "en": "Lamp",
-       "hi": "लैंप"
-      },
-      "right": {
-       "en": "A circle with a cross inside",
-       "hi": "एक वृत्त जिसके अंदर क्रॉस हो"
-      },
-      "why": {
-       "en": "The cross reminds us of the glowing filament.",
-       "hi": "क्रॉस हमें जलते तंतु की याद दिलाता है।"
-      }
-     },
-     {
-      "id": "switchon",
-      "left": {
-       "en": "Switch ON",
-       "hi": "स्विच ON"
-      },
-      "right": {
-       "en": "A line with a dot at each end, closed flat",
-       "hi": "दोनों सिरों पर बिंदु वाली रेखा, सीधी बंद"
-      },
-      "why": {
-       "en": "ON means the path is closed.",
-       "hi": "ON का अर्थ है रास्ता बंद (पूरा) है।"
-      }
-     },
-     {
-      "id": "switchoff",
-      "left": {
-       "en": "Switch OFF",
-       "hi": "स्विच OFF"
-      },
-      "right": {
-       "en": "A line lifted up at one dot, leaving a gap",
-       "hi": "एक बिंदु पर ऊपर उठी रेखा, बीच में खाली जगह"
-      },
-      "why": {
-       "en": "OFF leaves a gap, so the circuit is open.",
-       "hi": "OFF में खाली जगह रहती है, इसलिए परिपथ खुला है।"
-      }
-     },
-     {
-      "id": "wire",
-      "left": {
-       "en": "Connecting wire",
-       "hi": "जोड़ने वाला तार"
-      },
-      "right": {
-       "en": "A plain straight line",
-       "hi": "एक सादी सीधी रेखा"
-      },
-      "why": {
-       "en": "Wires are drawn as straight lines with neat corners.",
-       "hi": "तार साफ़ कोनों वाली सीधी रेखाओं से बनाए जाते हैं।"
-      }
-     }
+    "mode": "free",
+    "preset": "two-bulbs",
+    "parts": [
+     "wire:copper"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:cell",
-     "expect": "matched:cell",
+     "target": "part:wire:copper",
+     "expect": "placed:wire:copper",
      "say": {
-      "en": "Tap Electric cell, then the drawing that shows it.",
-      "hi": "'विद्युत सेल' पर टैप करो, फिर उस चित्र-विवरण पर जो उसे दिखाता है।"
+      "en": "This circuit is drawn with symbols: a battery (long and short lines), two lamps and a switch. The dashed boxes are gaps. Tap Copper wire to join one gap.",
+      "hi": "यह परिपथ प्रतीकों से बना है: एक बैटरी (लंबी और छोटी रेखाएँ), दो लैंप और एक स्विच। टूटी रेखा वाले डिब्बे ख़ाली जगह हैं। एक ख़ाली जगह जोड़ने के लिए \"ताँबे का तार\" पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which symbol shows a lamp?",
-      "hi": "कौन-सा प्रतीक लैंप दिखाता है?"
+      "en": "Look at the switch symbol: its line is lifted, leaving a gap. If you fill the last dashed gap, will the lamps glow?",
+      "hi": "स्विच का प्रतीक देखो: उसकी रेखा ऊपर उठी है, बीच में ख़ाली जगह है। अगर आख़िरी ख़ाली डिब्बा भर दो, तो क्या लैंप जलेंगे?"
      },
      "options": [
       {
-       "id": "cross",
-       "en": "A circle with a cross",
-       "hi": "क्रॉस वाला वृत्त"
+       "id": "no",
+       "en": "No, the open switch is still a gap",
+       "hi": "नहीं, खुला स्विच अब भी ख़ाली जगह है"
       },
       {
-       "id": "line",
-       "en": "A straight line",
-       "hi": "सीधी रेखा"
+       "id": "yes",
+       "en": "Yes, both will glow",
+       "hi": "हाँ, दोनों जलेंगे"
       },
       {
-       "id": "gap",
-       "en": "A line with a gap",
-       "hi": "खाली जगह वाली रेखा"
+       "id": "one",
+       "en": "Only one lamp will glow",
+       "hi": "सिर्फ़ एक लैंप जलेगा"
       }
      ],
-     "answer": "cross"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "left:lamp",
-     "expect": "matched:lamp",
+     "target": "part:wire:copper",
+     "expect": "placed:wire:copper",
      "say": {
-      "en": "Match the lamp.",
-      "hi": "लैंप को मिलाओ।"
+      "en": "Tap Copper wire to fill the last gap.",
+      "hi": "आख़िरी ख़ाली जगह भरने के लिए \"ताँबे का तार\" पर टैप करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "switch",
+     "expect": "lit",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर 'जाँचो' दबाओ।"
+      "en": "Tap the switch symbol to close it: its line lies flat between the two dots.",
+      "hi": "स्विच के प्रतीक पर टैप करके उसे बंद करो: उसकी रेखा दोनों बिंदुओं के बीच सीधी लेट जाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "board",
+     "expect": "flipped",
+     "say": {
+      "en": "Tap the battery symbol to turn it round. Watch where the + sign goes.",
+      "hi": "बैटरी के प्रतीक पर टैप करके उसे पलटो। देखो + का निशान कहाँ जाता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A circuit diagram uses simple symbols instead of pictures. Anyone, anywhere, can read it and build the same circuit. In a cell symbol the long line is the positive end. A switch drawn with a gap means the circuit is open.",
-      "hi": "परिपथ आरेख में चित्रों की जगह सरल प्रतीक होते हैं। कोई भी, कहीं भी, इसे पढ़कर वही परिपथ बना सकता है। सेल के प्रतीक में लंबी रेखा धन सिरा है। खाली जगह वाला स्विच बताता है कि परिपथ खुला है।"
+      "en": "A circuit diagram uses simple symbols instead of pictures, so anyone can read it and build the same circuit. A cell is a long thin line (the + end) beside a short thick line (the − end); a battery is cells joined in a row. A lamp is a circle (some books draw a cross inside it). A wire is a straight line (this board shows it as a copper strip). A switch drawn lifted is OFF and leaves a gap; drawn flat it is ON.",
+      "hi": "परिपथ आरेख में चित्रों की जगह सरल प्रतीक होते हैं, ताकि कोई भी इसे पढ़कर वही परिपथ बना सके। सेल एक लंबी पतली रेखा (+ सिरा) और उसके पास छोटी मोटी रेखा (− सिरा) है; बैटरी एक पंक्ति में जुड़े सेल हैं। लैंप एक वृत्त है (कुछ किताबें इसके अंदर क्रॉस बनाती हैं)। तार एक सीधी रेखा है (यह बोर्ड उसे ताँबे की पट्टी की तरह दिखाता है)। ऊपर उठा हुआ स्विच OFF है और ख़ाली जगह छोड़ता है; सीधा लेटा स्विच ON है।"
      }
     },
     {
@@ -889,8 +776,44 @@
      "items": [
       {
        "q": {
-        "en": "In a circuit diagram the switch is drawn with a gap. Will the lamp glow?",
-        "hi": "परिपथ आरेख में स्विच खाली जगह के साथ बना है। क्या लैंप जलेगा?"
+        "en": "In a cell symbol, which line is the positive (+) end?",
+        "hi": "सेल के प्रतीक में कौन-सी रेखा धन (+) सिरा है?"
+       },
+       "options": [
+        {
+         "en": "The long thin line",
+         "hi": "लंबी पतली रेखा"
+        },
+        {
+         "en": "The short thick line",
+         "hi": "छोटी मोटी रेखा"
+        },
+        {
+         "en": "Both lines",
+         "hi": "दोनों रेखाएँ"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The short thick line is the negative (−) end.",
+         "hi": "छोटी मोटी रेखा ऋण (−) सिरा है।"
+        },
+        {
+         "en": "A cell has one + end and one − end; the two lines are different.",
+         "hi": "सेल का एक सिरा + और एक − होता है; दोनों रेखाएँ अलग हैं।"
+        }
+       ],
+       "why": {
+        "en": "The longer line is +, the shorter thicker line is −.",
+        "hi": "लंबी रेखा + है, छोटी मोटी रेखा − है।"
+       }
+      },
+      {
+       "q": {
+        "en": "A diagram shows the switch drawn lifted. Will the lamp glow?",
+        "hi": "एक आरेख में स्विच ऊपर उठा हुआ बना है। क्या लैंप जलेगा?"
        },
        "options": [
         {
@@ -903,25 +826,25 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A gap means the switch is OFF, so no current flows.",
-        "hi": "खाली जगह का अर्थ है स्विच OFF है, इसलिए धारा नहीं बहती।"
-       },
        "wrong": [
         "",
         {
-         "en": "A lamp glows only in a closed circuit; the gap breaks it.",
-         "hi": "लैंप केवल बंद परिपथ में जलता है; खाली जगह उसे तोड़ देती है।"
+         "en": "A lifted switch leaves a gap, so no current can flow.",
+         "hi": "उठा हुआ स्विच ख़ाली जगह छोड़ता है, इसलिए धारा नहीं बह सकती।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Lifted means OFF: there is a gap in the path.",
+        "hi": "उठा हुआ यानी OFF: रास्ते में ख़ाली जगह है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Draw the torch circuit in your notebook using these symbols: a battery, a switch and a lamp.",
-      "hi": "इन प्रतीकों से अपनी कॉपी में टॉर्च का परिपथ बनाओ: बैटरी, स्विच और लैंप।"
+      "en": "Tap a lamp on the board to take it off and leave a gap. What happens to the other lamp? Put a wire back with the Copper wire button.",
+      "hi": "बोर्ड पर किसी लैंप पर टैप करके उसे हटाओ और ख़ाली जगह छोड़ो। दूसरे लैंप का क्या होता है? \"ताँबे का तार\" बटन से तार वापस लगाओ।"
      }
     }
    ]

@@ -36,12 +36,14 @@ export function SectionHeading({
   id?: string;
 }) {
   const align = center ? 'items-center text-center mx-auto' : '';
+  // No small label above a section heading (founder, C604): the pill read as a template's. `eyebrow` stays in the
+  // props so callers keep their wording for later, and for screen readers it adds nothing the heading does not say.
+  void eyebrow;
   // Dark variant sets no text colour of its own: it inherits the verified
   // `text-white` of the dark section that hosts it (checker-visible there).
   if (dark) {
     return (
       <div className={`flex max-w-3xl flex-col gap-3 ${align}`}>
-        <EyebrowOnDark tone={tone}>{eyebrow}</EyebrowOnDark>
         <h2 id={id} className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           {title}
         </h2>
@@ -51,7 +53,6 @@ export function SectionHeading({
   }
   return (
     <div className={`flex max-w-3xl flex-col gap-3 ${align}`}>
-      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2 id={id} className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
         {title}
       </h2>

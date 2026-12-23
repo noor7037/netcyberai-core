@@ -10,7 +10,7 @@ export type Env = Record<string, string | undefined>;
 export type Fetcher = typeof fetch;
 
 const TIMEOUT_MS = 4000;
-const UA = 'NetCyberAI-Family/1.0 (licensed visual lookup, server side)';
+const UA = 'SchoolingRoot-Family/1.0 (licensed visual lookup, server side)';
 
 export async function getJson(url: string, f: Fetcher, headers: Record<string, string> = {}, init: RequestInit = {}): Promise<unknown> {
   const res = await f(url, { ...init, headers: { accept: 'application/json', 'User-Agent': UA, ...headers }, redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) });

@@ -150,10 +150,11 @@ describe('plans are rows, not code', () => {
         if (statSync(full).isDirectory()) return files(full);
         return /\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [full] : [];
       });
+    // The OAuth metadata under .well-known belongs to the app (the assistants' sign-in), so it is searched too.
     // The public website names the plans it sells and is written by the supervisor, not by the app (founder,
     // 2026-10-14, C212): its own files are left out. Everything of the app is searched: the school's screens,
     // Control, the APIs, the libraries behind them, and the illustrative data.
-    const WEBSITE = [/^src\/content\/(?!help\/)/, /^src\/app\/(?!\((school|admin|dev|family)\)\/|api\/)/, /^src\/components\/(marketing|showcase|home|catalog|visual|content|layout|free-tools)\//, /^src\/lib\/(seo|og-card)\.tsx?$/];
+    const WEBSITE = [/^src\/content\/(?!help\/)/, /^src\/app\/(?!\((school|admin|dev|family)\)\/|api\/|\.well-known\/)/, /^src\/components\/(marketing|showcase|home|catalog|visual|content|layout|free-tools)\//, /^src\/lib\/(seo|og-card)\.tsx?$/];
     const all = files(path.join(ROOT, 'src'));
     const sources = all.filter((f) => !WEBSITE.some((w) => w.test(path.relative(ROOT, f))));
     expect(sources.length).toBeGreaterThan(500);
@@ -228,7 +229,7 @@ describe('plans are rows, not code', () => {
     expect(await make({ graceDays: 2.5 })).toEqual({ ok: false, reason: 'grace_days' });
     expect(await make({ allWorkingModules: false, moduleIds: [] })).toEqual({ ok: false, reason: 'modules' });
     expect(await make({ allWorkingModules: false, moduleIds: ['students', 'students'] })).toEqual({ ok: false, reason: 'modules' });
-    expect(await make({ allWorkingModules: false, moduleIds: ['payroll'] })).toEqual({ ok: false, reason: 'modules' }); // not built, and nothing else: nothing would be switched on
+    expect(await make({ allWorkingModules: false, moduleIds: ['career'] })).toEqual({ ok: false, reason: 'modules' }); // not built, and nothing else: nothing would be switched on
     expect(await make({ allWorkingModules: false, moduleIds: ['students', 'no-such-module'] })).toEqual({ ok: false, reason: 'modules' });
     expect(await make({ features: ['a-made-up-feature'] })).toEqual({ ok: false, reason: 'features' });
     expect(await make({ allWorkingModules: false, moduleIds: ['students'], features: ['personal-best'] })).toEqual({ ok: false, reason: 'features' }); // a part of Exams, which this plan does not give (C213: Exams works now)
@@ -258,9 +259,9 @@ describe('applying a plan switches on exactly its modules', () => {
 
   it('a chosen list: those modules on, every other module the last plan gave off; what the founder set by hand keeps the founder’s choice', async () => {
     expect((await platform((c) => createPlan(c, by, { ...planInput({ name: 'Small Made-up', allWorkingModules: false, moduleIds: ['students', 'attendance', 'fees'], limits: { students: { enrolled: 500 } } }), planId: 'small-made-up' }))).ok).toBe(true);
-    // By hand, before: Attendance off (the plan gives it), Payroll on (no plan gives it: not built yet; Exams was used here until it became partial, C213).
+    // By hand, before: Attendance off (the plan gives it), Career on (no plan gives it: not built yet; Exams was used here until it became partial, C213).
     await platform((c) => changeModuleEntitlement(c, { schoolId: G, moduleId: 'attendance', enabled: false, reason: 'not yet' }, founder));
-    await platform((c) => changeModuleEntitlement(c, { schoolId: G, moduleId: 'payroll', enabled: true, reason: 'a pilot' }, founder));
+    await platform((c) => changeModuleEntitlement(c, { schoolId: G, moduleId: 'career', enabled: true, reason: 'a pilot' }, founder));
 
     const applied = await platform((c) => applyPlan(c, G, 'small-made-up', founder, 'moved to the small plan'));
     expect(applied).toMatchObject({ ok: true, modules: ['fees', 'students'] });
@@ -274,8 +275,8 @@ describe('applying a plan switches on exactly its modules', () => {
     expect((applied as { switchedOff: string[] }).switchedOff).toEqual([...others].sort());
     expect([after['help-center'], after['raise-ticket']]).toEqual(['on:plan', 'on:plan']);
     // ...and the founder's two choices stand, one against the plan and one beyond it.
-    expect([after.attendance, after.payroll]).toEqual(['off:founder_override', 'on:founder_override']);
-    expect(await onFor(G)).toEqual(['fees', 'help-center', 'payroll', 'raise-ticket', 'students']);
+    expect([after.attendance, after.career]).toEqual(['off:founder_override', 'on:founder_override']);
+    expect(await onFor(G)).toEqual(['career', 'fees', 'help-center', 'raise-ticket', 'students']);
     // The plan's limit came with its module.
     expect(await rows(`select limits from school_module_entitlements where school_id = $1 and module_id = 'students'`, [G])).toEqual([{ limits: { enrolled: 500 } }]);
     expect(await rows(`select e.plan, s.plan_id from school_entitlements e join school_subscriptions s on s.school_id = e.school_id where e.school_id = $1`, [G])).toEqual([{ plan: 'small-made-up', plan_id: 'small-made-up' }]);
@@ -288,13 +289,13 @@ describe('applying a plan switches on exactly its modules', () => {
 
     expect((await platform((c) => createPlan(c, by, { ...planInput({ name: 'Other Made-up', allWorkingModules: false, moduleIds: ['students', 'parents'] }), planId: 'other-made-up' }))).ok).toBe(true);
     expect(await platform((c) => applyPlan(c, G, 'other-made-up', founder, 'moved again'))).toMatchObject({ ok: true, modules: ['parents', 'students'], switchedOff: ['fees'] });
-    expect(await onFor(G)).toEqual(['help-center', 'parents', 'payroll', 'raise-ticket', 'students']);
+    expect(await onFor(G)).toEqual(['career', 'help-center', 'parents', 'raise-ticket', 'students']);
     // The limit belonged to the small plan: this plan gives Students without one.
     expect(await rows(`select limits from school_module_entitlements where school_id = $1 and module_id = 'students'`, [G])).toEqual([{ limits: {} }]);
 
     // Back on the plan that gives every working module: all of them, but still not the module the founder switched off.
     expect((await platform((c) => applyPlan(c, G, EVERY, founder, 'back to everything'))).ok).toBe(true);
-    expect(await onFor(G)).toEqual([...workingModules().filter((m) => m !== 'attendance'), 'payroll'].sort());
+    expect(await onFor(G)).toEqual([...workingModules().filter((m) => m !== 'attendance'), 'career'].sort());
   });
 
   it('each change of plan is in the school’s history with who and why; an unknown plan is refused', async () => {
@@ -383,7 +384,7 @@ describe('the nightly check: grace, then read-only, on dates', () => {
     expect(notice).toEqual({ kind: 'grace', paidUntil: day(-1), worksUntil: day(4) });
     const [english, hindi] = [accessNoticeText('en', notice!), accessNoticeText('hi', notice!)];
     const words = (d: string, locale: string) => new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T00:00:00Z`));
-    expect(english).toBe(`Your school’s subscription was paid until ${words(day(-1), 'en-IN')}. Everything keeps working until the end of ${words(day(4), 'en-IN')}. After that the app can be opened and exported but not changed, until NetCyberAI records the payment.`);
+    expect(english).toBe(`Your school’s subscription was paid until ${words(day(-1), 'en-IN')}. Everything keeps working until the end of ${words(day(4), 'en-IN')}. After that the app can be opened and exported but not changed, until SchoolingRoot records the payment.`);
     expect(hindi).toContain(words(day(4), 'hi-IN'));
     expect(/[ऀ-ॿ]/.test(hindi)).toBe(true);
     for (const text of [english, hindi]) expect(/₹|\bRs\b|50,?000|rupee|रुपय|रक़म/i.test(text)).toBe(false);
@@ -703,7 +704,7 @@ describe('who can read and write: the three tables are the platform’s', () => 
     expect((await stored(A)).paid_until).toBe(day(300));
   });
 
-  it('the Control routes are for NetCyberAI staff alone, and take the school from the address, never from what is sent', () => {
+  it('the Control routes are for SchoolingRoot staff alone, and take the school from the address, never from what is sent', () => {
     const routes = ['src/app/api/control/billing/route.ts', 'src/app/api/control/billing/plans/[planId]/route.ts', 'src/app/api/control/schools/[schoolId]/subscription/route.ts'].map((f) => readFileSync(path.join(ROOT, f), 'utf8'));
     for (const text of routes) {
       const handlers = text.split(/export async function (?:GET|POST)/).slice(1);

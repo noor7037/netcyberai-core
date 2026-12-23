@@ -1,12 +1,13 @@
 'use client';
 
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/visual/Icons';
 import { products, solutions } from '@/content/catalog';
 import { resourceSections } from '@/content/resources';
-import { companyAddress, companyName, contactEmail, whatsappLink } from '@/lib/site-config';
+import { brandSlogan, brandTagline, companyAddress, companyName, companyUrl, contactEmail, productName, whatsappLink } from '@/lib/site-config';
 
 const COMPANY = [
   { href: '/about', label: 'About' },
@@ -18,9 +19,9 @@ const COMPANY = [
   { href: '/support', label: 'Support' },
   { href: '/security/data-ownership', label: 'Data ownership' },
   { href: '/product-tour', label: 'Product tour' },
-  { href: '/family/install', label: 'Family app' },
+  { href: '/family/install', label: 'TopperRoot' },
   { href: '/school-app', label: 'School app' },
-  { href: '/teacher-app', label: 'Teacher app' },
+  { href: '/teacher-app', label: 'TeacherRoot' },
 ];
 
 // Mirrors Header.tsx: the marketing chrome doesn't belong on the internal
@@ -28,7 +29,7 @@ const COMPANY = [
 export function Footer() {
   const pathname = usePathname();
   // Nor below a family's private result link (C351): one child's page, with nothing else on it.
-  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/')) {
+  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/') || pathname === '/company') {
     return null;
   }
 
@@ -46,10 +47,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[18rem_1fr]">
           <div className="flex flex-col gap-4">
             <span className="w-fit rounded-xl bg-white px-3 py-2">
-              {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size raster wordmark */}
-              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt={companyName} width={168} height={32} className="h-8 w-auto" />
+              <BrandWordmark />
             </span>
-            <p className="text-sm opacity-80">Smarter Schools. Brighter Futures. The connected school platform for India.</p>
+            <p className="text-sm font-semibold">
+              {productName} by{' '}
+              <a href={companyUrl} className="underline-offset-4 hover:underline">
+                {companyName}
+              </a>
+            </p>
+            <p className="text-sm opacity-80">{brandTagline}. {brandSlogan}</p>
             <ul className="flex flex-col gap-1 text-sm">
               <li>
                 <a href={`mailto:${contactEmail}`} className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
@@ -57,7 +63,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={whatsappLink(`Hi, I would like to know more about ${companyName}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
+                <a href={whatsappLink(`Hi, I would like to know more about ${productName}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
                   <Icon name="chat" className="h-4 w-4" /> WhatsApp us
                 </a>
               </li>

@@ -1,3 +1,4 @@
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 // Help Center guides (C129): one task per guide, 3 to 7 steps, written from
 // the screens as they are today. Button and field names are quoted exactly
 // as the screen shows them (the app's screens are in English, so the Hindi
@@ -7,6 +8,8 @@
 // HINDI_REVIEWED stays false, and every Hindi page says so, until Noor
 // approves it. test/help/help.test.ts checks every guide has both
 // languages, 3 to 7 steps, and related guides that exist.
+
+const GPT = ASSISTANT_NAMES.openai;
 
 export type HelpLang = 'en' | 'hi';
 export const HELP_LANGS: readonly HelpLang[] = ['en', 'hi'];
@@ -58,7 +61,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     },
     steps: [
       { en: 'Open the sign-in page. Enter your email or mobile number and your password, then press “Sign in”.', hi: 'साइन-इन पेज खोलें। अपना ईमेल या मोबाइल नंबर और पासवर्ड लिखें, फिर “Sign in” दबाएँ।' },
-      { en: 'If your account has an authenticator app: open it on your phone and type the 6-digit code shown for NetCyberAI. It changes every 30 seconds.', hi: 'अगर आपके खाते में authenticator ऐप जुड़ा है: फ़ोन पर ऐप खोलें और NetCyberAI के लिए दिख रहा 6 अंकों का कोड लिखें। यह हर 30 सेकंड में बदलता है।' },
+      { en: 'If your account has an authenticator app: open it on your phone and type the 6-digit code shown for SchoolingRoot. It changes every 30 seconds.', hi: 'अगर आपके खाते में authenticator ऐप जुड़ा है: फ़ोन पर ऐप खोलें और SchoolingRoot के लिए दिख रहा 6 अंकों का कोड लिखें। यह हर 30 सेकंड में बदलता है।' },
       { en: 'If it has none: open the email we just sent you and type its 6-digit code. Only the newest email’s code works.', hi: 'अगर ऐप नहीं जुड़ा है: हमारा अभी भेजा गया ईमेल खोलें और उसका 6 अंकों का कोड लिखें। केवल सबसे नए ईमेल का कोड चलता है।' },
       { en: 'On your own device, tick “Trust this browser for 30 days (no code asked here)” to skip the codes here next time.', hi: 'अपने निजी डिवाइस पर “Trust this browser for 30 days (no code asked here)” पर टिक करें, ताकि अगली बार यहाँ कोड न माँगा जाए।' },
       { en: 'If you work in more than one school, choose the school to open. You can switch later without signing out.', hi: 'अगर आप एक से ज़्यादा स्कूलों में काम करते हैं, तो जो स्कूल खोलना है उसे चुनें। बाद में साइन आउट किए बिना बदल सकते हैं।' },
@@ -104,7 +107,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     },
     steps: [
       { en: 'Install Google Authenticator or Microsoft Authenticator from your phone’s app store.', hi: 'अपने फ़ोन के app store से Google Authenticator या Microsoft Authenticator इंस्टॉल करें।' },
-      { en: 'In NetCyberAI, open “My account”. Under “Authenticator app”, press “Set up authenticator app”.', hi: 'NetCyberAI में “My account” खोलें। “Authenticator app” के नीचे “Set up authenticator app” दबाएँ।' },
+      { en: 'In SchoolingRoot, open “My account”. Under “Authenticator app”, press “Set up authenticator app”.', hi: 'SchoolingRoot में “My account” खोलें। “Authenticator app” के नीचे “Set up authenticator app” दबाएँ।' },
       { en: 'Confirm it is you: type your current password and press “Continue”.', hi: 'पुष्टि करें कि यह आप ही हैं: अपना मौजूदा पासवर्ड लिखें और “Continue” दबाएँ।' },
       { en: 'Scan the QR code with the app on your phone. If you cannot scan, type the setup key shown instead.', hi: 'फ़ोन के ऐप से QR कोड स्कैन करें। स्कैन न हो सके तो दिखाई गई setup key लिखें।' },
       { en: 'Type the 6-digit code the app now shows and press “Turn on authenticator”.', hi: 'ऐप में अब दिख रहा 6 अंकों का कोड लिखें और “Turn on authenticator” दबाएँ।' },
@@ -112,11 +115,35 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     tips: [
       { en: 'New phone? Use “Replace authenticator” on the same page. The new one is added first; the old one stops only after the new one works.', hi: 'नया फ़ोन? उसी पेज पर “Replace authenticator” दबाएँ। पहले नया जुड़ता है; पुराना तभी बंद होता है जब नया काम करने लगे।' },
-      { en: 'Lost the phone with the app? Raise a ticket or contact NetCyberAI support; we remove it and you set up a new one.', hi: 'ऐप वाला फ़ोन खो गया? टिकट बनाएँ या NetCyberAI सहायता से संपर्क करें; हम उसे हटा देते हैं और आप नया सेट करते हैं।' },
+      { en: 'Lost the phone with the app? Raise a ticket or contact SchoolingRoot support; we remove it and you set up a new one.', hi: 'ऐप वाला फ़ोन खो गया? टिकट बनाएँ या SchoolingRoot सहायता से संपर्क करें; हम उसे हटा देते हैं और आप नया सेट करते हैं।' },
     ],
     start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
     related: ['sign-in', 'forgot-password', 'raise-a-ticket'],
     keywords: ['2fa', 'mfa', 'totp', 'google authenticator', 'microsoft authenticator', 'qr', 'two step', 'security', 'सुरक्षा', 'ऑथेंटिकेटर'],
+  },
+  {
+    slug: 'connect-an-assistant',
+    category: 'account',
+    audience: 'office',
+    title: { en: `Connect Claude or ${GPT} to your school`, hi: `Claude या ${GPT} को अपने स्कूल से जोड़ें` },
+    summary: {
+      en: 'Paste one address into your assistant, sign in and approve. It can look things up and prepare changes; a person approves every change here.',
+      hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
+    },
+    steps: [
+      { en: `Easiest: in “My account”, open “AI assistants” and press Connect next to your assistant. The address is copied for you.`, hi: `सबसे आसान: “My account” में “AI assistants” खोलें और अपने असिस्टेंट के आगे Connect दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
+      { en: 'Or copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'या यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
+      { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
+      { en: 'Your assistant opens SchoolingRoot. If you are already signed in on this phone or computer, just press Allow and it is connected. We email you each time an assistant is connected.', hi: 'आपका असिस्टेंट SchoolingRoot खोलता है। अगर आप इस फ़ोन या कंप्यूटर पर पहले से साइन-इन हैं, तो बस अनुमति दें दबाएँ, जुड़ जाएगा। हर बार कोई असिस्टेंट जुड़ने पर हम आपको ईमेल करते हैं।' },
+      { en: 'It now shows under “Connected assistants” in “My account”. Disconnect it there at any time.', hi: 'अब यह “My account” में “Connected assistants” के नीचे दिखता है। वहाँ से इसे कभी भी हटा सकते हैं।' },
+    ],
+    tips: [
+      { en: 'Opening the address in a web browser brings you to this guide: it works only inside an assistant.', hi: 'यह पता वेब ब्राउज़र में खोलने पर यह गाइड खुलती है: यह केवल असिस्टेंट के अंदर काम करता है।' },
+      { en: 'Students appear to the assistant as codes, never by name.', hi: 'असिस्टेंट को छात्र कोड के रूप में दिखते हैं, नाम से कभी नहीं।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['set-up-authenticator', 'sign-in'],
+    keywords: ['mcp', 'claude', GPT.toLowerCase(), 'connector', 'assistant', 'ai', 'connect', 'असिस्टेंट', 'कनेक्टर'],
   },
   {
     slug: 'send-staff-reset-code',
@@ -133,7 +160,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     tips: [
       { en: 'You never see or choose their password.', hi: 'आप उनका पासवर्ड कभी नहीं देखते और न चुनते हैं।' },
-      { en: '“No email on file” means no code can be sent. Raise a ticket so NetCyberAI can help.', hi: '“No email on file” का मतलब है कि कोड नहीं भेजा जा सकता। टिकट बनाएँ ताकि NetCyberAI मदद कर सके।' },
+      { en: '“No email on file” means no code can be sent. Raise a ticket so SchoolingRoot can help.', hi: '“No email on file” का मतलब है कि कोड नहीं भेजा जा सकता। टिकट बनाएँ ताकि SchoolingRoot मदद कर सके।' },
       { en: 'Wait a minute before sending a second code to the same person.', hi: 'उसी व्यक्ति को दूसरा कोड भेजने से पहले एक मिनट रुकें।' },
     ],
     start: { href: '/app/staff', label: { en: 'Staff', hi: 'Staff' } },
@@ -584,14 +611,14 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     audience: 'office',
     title: { en: 'Read the Compliance screen', hi: 'Compliance स्क्रीन को समझें' },
     summary: {
-      en: 'Three things in one place: your state’s fee-notice rule, how long each kind of record is kept, and every time NetCyberAI staff opened your school’s data.',
-      hi: 'एक जगह तीन चीज़ें: आपके राज्य का फ़ीस नोटिस नियम, हर तरह का रिकॉर्ड कितने समय रखा जाता है, और NetCyberAI के स्टाफ़ ने कब-कब आपके स्कूल का डेटा खोला।',
+      en: 'Three things in one place: your state’s fee-notice rule, how long each kind of record is kept, and every time SchoolingRoot staff opened your school’s data.',
+      hi: 'एक जगह तीन चीज़ें: आपके राज्य का फ़ीस नोटिस नियम, हर तरह का रिकॉर्ड कितने समय रखा जाता है, और SchoolingRoot के स्टाफ़ ने कब-कब आपके स्कूल का डेटा खोला।',
     },
     steps: [
       { en: 'Open Compliance from the menu.', hi: 'मेनू से Compliance खोलें।' },
       { en: '“Haryana Form 6 fee advisory” says whether that rule applies to your school, and shows the “Filing deadline” when it does.', hi: '“Haryana Form 6 fee advisory” बताता है कि वह नियम आपके स्कूल पर लागू है या नहीं, और लागू होने पर “Filing deadline” दिखाता है।' },
       { en: '“Data retention” lists each kind of record and how long it is kept before it is removed.', hi: '“Data retention” में हर तरह का रिकॉर्ड और उसे हटाने से पहले रखने की अवधि दी है।' },
-      { en: '“Support access to this school” lists each time NetCyberAI staff viewed your data, with the time and the reason given first.', hi: '“Support access to this school” में हर वह बार दर्ज है जब NetCyberAI के स्टाफ़ ने आपका डेटा देखा, समय और पहले दिए गए कारण के साथ।' },
+      { en: '“Support access to this school” lists each time SchoolingRoot staff viewed your data, with the time and the reason given first.', hi: '“Support access to this school” में हर वह बार दर्ज है जब SchoolingRoot के स्टाफ़ ने आपका डेटा देखा, समय और पहले दिए गए कारण के साथ।' },
     ],
     tips: [
       { en: 'Consent and parents’ data requests are recorded on each student’s page, not here.', hi: 'सहमति और अभिभावकों के डेटा अनुरोध हर विद्यार्थी के पेज पर दर्ज होते हैं, यहाँ नहीं।' },
@@ -895,8 +922,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     audience: 'office',
     title: { en: 'Settings: what is switched on, and your school’s WhatsApp', hi: 'सेटिंग: क्या चालू है, और आपके स्कूल का WhatsApp' },
     summary: {
-      en: 'Settings shows which parts of NetCyberAI your school has, and lets you connect the school’s own WhatsApp number. Most schools set WhatsApp up together with NetCyberAI.',
-      hi: 'सेटिंग में दिखता है कि NetCyberAI के कौन-से हिस्से आपके स्कूल में चालू हैं, और यहीं से स्कूल का अपना WhatsApp नंबर जोड़ा जाता है। ज़्यादातर स्कूल WhatsApp को NetCyberAI के साथ मिलकर सेट करते हैं।',
+      en: 'Settings shows which parts of SchoolingRoot your school has, and lets you connect the school’s own WhatsApp number. Most schools set WhatsApp up together with SchoolingRoot.',
+      hi: 'सेटिंग में दिखता है कि SchoolingRoot के कौन-से हिस्से आपके स्कूल में चालू हैं, और यहीं से स्कूल का अपना WhatsApp नंबर जोड़ा जाता है। ज़्यादातर स्कूल WhatsApp को SchoolingRoot के साथ मिलकर सेट करते हैं।',
     },
     steps: [
       { en: 'Open Settings from the menu.', hi: 'मेनू से Settings खोलें।' },
@@ -906,7 +933,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       { en: 'Enter the “WABA ID”, the “Phone number ID (Meta)”, the “Access token” and the “Webhook verify token” from your Meta Business account, then save.', hi: 'अपने Meta Business खाते से “WABA ID”, “Phone number ID (Meta)”, “Access token” और “Webhook verify token” भरें, फिर सेव करें।' },
     ],
     tips: [
-      { en: 'Not sure where to find these? Raise a ticket and NetCyberAI will set it up with you.', hi: 'ये कहाँ मिलेंगे, पक्का नहीं? टिकट भेजें, NetCyberAI आपके साथ मिलकर सेट कर देगा।' },
+      { en: 'Not sure where to find these? Raise a ticket and SchoolingRoot will set it up with you.', hi: 'ये कहाँ मिलेंगे, पक्का नहीं? टिकट भेजें, SchoolingRoot आपके साथ मिलकर सेट कर देगा।' },
       { en: 'Until your own number is connected and checked, your school’s messages do not go out from your own number.', hi: 'जब तक आपका अपना नंबर जुड़कर जाँच नहीं लिया जाता, आपके स्कूल के संदेश आपके अपने नंबर से नहीं जाते।' },
     ],
     start: { href: '/app/settings', label: { en: 'Settings', hi: 'Settings' } },
@@ -923,7 +950,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       hi: 'हमारी वेबसाइट का मुफ़्त tool transfer, bonafide, character, study और achievement प्रमाणपत्र PDF के रूप में बनाता है, आपके विद्यार्थी रिकॉर्ड के बिना। विद्यार्थी रिकॉर्ड से बने प्रमाणपत्र, issue register और जाँच के लिए QR code के साथ, स्कूल ऐप में Documents & Certificates में हैं।',
     },
     steps: [
-      { en: 'Open “Free tools” on the NetCyberAI website and choose the certificate you need.', hi: 'NetCyberAI वेबसाइट पर “Free tools” खोलें और जो प्रमाणपत्र चाहिए उसे चुनें।' },
+      { en: 'Open “Free tools” on the SchoolingRoot website and choose the certificate you need.', hi: 'SchoolingRoot वेबसाइट पर “Free tools” खोलें और जो प्रमाणपत्र चाहिए उसे चुनें।' },
       { en: 'Fill in your school’s details and add the school logo. Add the signatory’s name and designation.', hi: 'अपने स्कूल का विवरण भरें और स्कूल का logo जोड़ें। हस्ताक्षरकर्ता का नाम और पद लिखें।' },
       { en: 'Fill in the student’s details exactly as in your school records.', hi: 'विद्यार्थी का विवरण ठीक वैसा भरें जैसा स्कूल के रिकॉर्ड में है।' },
       { en: 'Press “1. Generate” and check every detail in the preview.', hi: '“1. Generate” दबाएँ और preview में हर विवरण जाँचें।' },
@@ -944,7 +971,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     category: 'support',
     audience: 'everyone',
     title: { en: 'Raise a support ticket', hi: 'सहायता टिकट बनाएँ' },
-    summary: { en: 'Ask NetCyberAI for help and follow the answer in the app.', hi: 'NetCyberAI से मदद माँगें और जवाब ऐप में ही देखें।' },
+    summary: { en: 'Ask SchoolingRoot for help and follow the answer in the app.', hi: 'SchoolingRoot से मदद माँगें और जवाब ऐप में ही देखें।' },
     steps: [
       { en: 'Open “Raise Ticket” under “Help” in the menu and press “Raise a ticket”.', hi: 'मेनू में “Help” के नीचे “Raise Ticket” खोलें और “Raise a ticket” दबाएँ।' },
       { en: 'Choose what it is about and, if you know it, which part of the app.', hi: 'चुनें कि यह किस बारे में है और, पता हो तो, ऐप का कौन-सा हिस्सा।' },
@@ -968,9 +995,9 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     category: 'support',
     audience: 'everyone',
     title: { en: 'Register your school', hi: 'अपना स्कूल रजिस्टर करें' },
-    summary: { en: 'For a school that is not on NetCyberAI yet: apply online; the principal gets an invitation once it is approved.', hi: 'उस स्कूल के लिए जो अभी NetCyberAI पर नहीं है: ऑनलाइन आवेदन करें; मंज़ूरी के बाद प्रिंसिपल को निमंत्रण मिलता है।' },
+    summary: { en: 'For a school that is not on SchoolingRoot yet: apply online; the principal gets an invitation once it is approved.', hi: 'उस स्कूल के लिए जो अभी SchoolingRoot पर नहीं है: ऑनलाइन आवेदन करें; मंज़ूरी के बाद प्रिंसिपल को निमंत्रण मिलता है।' },
     steps: [
-      { en: 'Open the “Register your school” page on the NetCyberAI website.', hi: 'NetCyberAI वेबसाइट पर “Register your school” पेज खोलें।' },
+      { en: 'Open the “Register your school” page on the SchoolingRoot website.', hi: 'SchoolingRoot वेबसाइट पर “Register your school” पेज खोलें।' },
       { en: 'Step 1, “About your school”: school name, city or town, state, board, approximate number of students, and the principal’s name, email and mobile.', hi: 'Step 1, “About your school”: स्कूल का नाम, शहर या क़स्बा, राज्य, बोर्ड, विद्यार्थियों की अनुमानित संख्या, और प्रिंसिपल का नाम, ईमेल और मोबाइल।' },
       { en: 'Press “Continue: email me a code”. We send a 6-digit code to the principal’s email.', hi: '“Continue: email me a code” दबाएँ। हम प्रिंसिपल के ईमेल पर 6 अंकों का कोड भेजते हैं।' },
       { en: 'Step 2, “Confirm your email”: type that code and press “Confirm and send application”. The code works for 15 minutes.', hi: 'Step 2, “Confirm your email”: वह कोड लिखें और “Confirm and send application” दबाएँ। कोड 15 मिनट तक चलता है।' },
@@ -1017,6 +1044,81 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['leave', 'day off', 'sick leave', 'casual leave', 'approve leave', 'refuse leave', 'withdraw leave', 'chutti', 'chhutti', 'छुट्टी', 'अवकाश'],
   },
   // p5-8b end
+  // c572 begin
+  {
+    slug: 'staff-check-in',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Check in at school, and see your days', hi: 'स्कूल में चेक-इन करें, और अपने दिन देखें' },
+    summary: {
+      en: 'Staff check in and out with the button at the top of every screen, only at the school. The phone’s place is read when you tap, and only the distance is kept. The principal turns it on.',
+      hi: 'स्टाफ़ हर स्क्रीन के ऊपर के बटन से स्कूल में ही चेक-इन और चेक-आउट करता है। फ़ोन की जगह टैप के समय पढ़ी जाती है, और केवल दूरी रखी जाती है। प्रिंसिपल इसे चालू करते हैं।',
+    },
+    steps: [
+      { en: 'The principal opens “Staff presence”, presses “Use this device’s location” while at the school, adjusts the point if needed, chooses the radius (100 metres to start), and presses “Turn on”.', hi: 'प्रिंसिपल “Staff presence” खोलते हैं, स्कूल में रहते हुए “Use this device’s location” दबाते हैं, ज़रूरत हो तो जगह ठीक करते हैं, दायरा चुनते हैं (शुरू में 100 मीटर), और “Turn on” दबाते हैं।' },
+      { en: 'On arrival at school, tap “Check in” at the top of the screen. The first time, read the short notice and press “I agree”. Allow location when the phone asks.', hi: 'स्कूल पहुँचकर स्क्रीन के ऊपर “Check in” टैप करें। पहली बार छोटी सूचना पढ़कर “I agree” दबाएँ। फ़ोन पूछे तो लोकेशन की अनुमति दें।' },
+      { en: 'You see at once if it passed. If you are too far, it says how far, and nothing is marked.', hi: 'तुरंत दिखता है कि हुआ या नहीं। अगर आप बहुत दूर हैं तो लिखा आता है कितनी दूर, और कुछ दर्ज नहीं होता।' },
+      { en: 'When you leave, tap “Check out”. Signing out while checked in also asks for your place; if you are outside the school you are signed out all the same, and it does not count as a check-out.', hi: 'जाते समय “Check out” टैप करें। चेक-इन रहते हुए साइन-आउट करने पर भी जगह माँगी जाती है; अगर आप स्कूल के बाहर हैं तब भी आप साइन-आउट हो जाते हैं, पर वह चेक-आउट नहीं गिना जाता।' },
+      { en: 'Open “My attendance” from the same button to see your month: each day, the times, whether each check was inside the school and how far, and your leave. “Apply for leave” opens the same leave form as “My account”.', hi: 'उसी बटन से “My attendance” खोलें: आपका महीना, हर दिन, समय, हर जाँच स्कूल के अंदर थी या नहीं और कितनी दूर, और आपकी छुट्टी। “Apply for leave” वही फ़ॉर्म खोलता है जो “My account” में है।' },
+    ],
+    tips: [
+      { en: 'Opening the app marks nothing. Only a tap on the Attendance button does. You may turn location off after checking in; nothing is tracked.', hi: 'ऐप खोलने से कुछ दर्ज नहीं होता। केवल Attendance बटन का टैप करता है। चेक-इन के बाद आप लोकेशन बंद कर सकते हैं; कुछ ट्रैक नहीं होता।' },
+      { en: 'The school keeps only the distance, the accuracy, inside or outside, and the time. Never your coordinates.', hi: 'स्कूल केवल दूरी, सटीकता, अंदर या बाहर, और समय रखता है। आपके निर्देशांक कभी नहीं।' },
+      { en: 'A day the school is closed, or a day of approved leave, is never marked absent. The principal can correct a day, with a reason, on “Staff presence”.', hi: 'स्कूल बंद होने का दिन, या मंज़ूर छुट्टी का दिन, कभी अनुपस्थित नहीं गिना जाता। प्रिंसिपल “Staff presence” पर कारण लिखकर किसी दिन को ठीक कर सकते हैं।' },
+    ],
+    start: { href: '/app/my-attendance', label: { en: 'My attendance', hi: 'मेरी उपस्थिति (My attendance)' } },
+    related: ['staff-leave', 'use-my-day'],
+    keywords: ['check in', 'check out', 'staff presence', 'location', 'geofence', 'late', 'absent', 'चेक-इन'],
+  },
+  // c572 end
+  // c573 begin
+  {
+    slug: 'run-payroll',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Run a month’s payroll', hi: 'किसी महीने का वेतन चलाएँ' },
+    summary: {
+      en: 'The accountant drafts the month from each person’s salary heads and attendance, checks it, the principal approves it, and it is marked paid with the bank’s reference. A paid month never changes.',
+      hi: 'अकाउंटेंट हर व्यक्ति के वेतन-मद और उपस्थिति से महीना तैयार करता है, जाँचता है, प्रिंसिपल मंज़ूर करते हैं, और बैंक के रेफ़रेंस के साथ “भुगतान हुआ” दर्ज होता है। भुगतान हुआ महीना कभी नहीं बदलता।',
+    },
+    steps: [
+      { en: 'Open “People and salary”. For each person add their heads (basic, allowances, deductions) with the date each starts, say whether provident fund, ESI and professional tax apply, and add their bank details. Staff accounts come in by themselves; use “Add a person” for a cook, driver or guard.', hi: '“People and salary” खोलें। हर व्यक्ति के मद (बेसिक, भत्ते, कटौतियाँ) शुरू होने की तारीख़ के साथ जोड़ें, बताएँ कि प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स लागू हैं या नहीं, और बैंक विवरण जोड़ें। स्टाफ़ खाते अपने-आप आ जाते हैं; रसोइये, ड्राइवर या गार्ड के लिए “Add a person” इस्तेमाल करें।' },
+      { en: 'Open “Run”, choose the month and press “Draft this month”. Anything that stops the month is written in plain words beside the person: a rule SchoolingRoot has not typed yet, a professional tax table that is missing, or attendance not closed.', hi: '“Run” खोलें, महीना चुनें और “Draft this month” दबाएँ। जो भी महीने को रोकता है वह व्यक्ति के पास सरल शब्दों में लिखा होता है: ऐसा नियम जो SchoolingRoot ने अभी नहीं डाला, प्रोफ़ेशनल टैक्स की तालिका का न होना, या उपस्थिति का बंद न होना।' },
+      { en: 'Loss of pay comes from staff attendance (absent days). If attendance is off, or a person has no login, type their days under “Loss of pay days” with a reason. Add one-off lines (a bonus, a correction of a paid month) under “One-off lines”.', hi: 'वेतन-कटौती (loss of pay) स्टाफ़ उपस्थिति के अनुपस्थित दिनों से आती है। उपस्थिति बंद हो या व्यक्ति का लॉगिन न हो तो “Loss of pay days” में कारण के साथ दिन लिखें। एक-बार की पंक्तियाँ (बोनस, भुगतान हुए महीने का सुधार) “One-off lines” में जोड़ें।' },
+      { en: 'The accountant presses “Check”. The principal opens the month and presses “Approve”. The person who checked cannot approve the same month; the school admin may do either step, never both.', hi: 'अकाउंटेंट “Check” दबाता है। प्रिंसिपल महीना खोलकर “Approve” दबाते हैं। जिसने जाँचा वह उसी महीने को मंज़ूर नहीं कर सकता; स्कूल एडमिन कोई एक चरण कर सकता है, दोनों कभी नहीं।' },
+      { en: 'Press “Download the bank file”, pay in the bank, then type the bank’s reference and press “Mark paid”. Each person now sees their payslip on “My account”.', hi: '“Download the bank file” दबाएँ, बैंक में भुगतान करें, फिर बैंक का रेफ़रेंस लिखकर “Mark paid” दबाएँ। अब हर व्यक्ति अपनी पेस्लिप “My account” में देखता है।' },
+    ],
+    tips: [
+      { en: 'No rate or limit is built in. Provident fund, ESI and professional tax apply only from rules SchoolingRoot (or the school, for professional tax) has typed with their source and date. A person flagged for a rule that is missing stops the month; it is never taken as zero.', hi: 'कोई दर या सीमा पहले से नहीं भरी है। प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स केवल उन नियमों से लागू होते हैं जो SchoolingRoot (या प्रोफ़ेशनल टैक्स के लिए स्कूल) ने स्रोत और तारीख़ के साथ डाले हैं। जिस नियम का इंतज़ार है उसके लिए चिह्नित व्यक्ति महीने को रोकता है; उसे कभी शून्य नहीं माना जाता।' },
+      { en: 'A paid month cannot be changed. A mistake is put right as a one-off line in the next month. A raise typed late for an earlier paid month comes as an “Arrears” line.', hi: 'भुगतान हुआ महीना बदला नहीं जा सकता। ग़लती अगले महीने की एक-बार की पंक्ति से सुधरती है। पहले के भुगतान हुए महीने की देर से डाली गई वेतन-वृद्धि “Arrears” पंक्ति बनकर आती है।' },
+      { en: 'The bank file is a generic payment list. The format of a particular bank comes later, from that bank’s own document.', hi: 'बैंक फ़ाइल एक सामान्य भुगतान-सूची है। किसी विशेष बैंक का प्रारूप बाद में, उसी बैंक के अपने दस्तावेज़ से आएगा।' },
+    ],
+    start: { href: '/app/payroll', label: { en: 'Payroll', hi: 'पेरोल (Payroll)' } },
+    related: ['staff-check-in', 'read-my-payslip'],
+    keywords: ['payroll', 'salary', 'payslip', 'provident fund', 'pf', 'esi', 'professional tax', 'tds', 'loss of pay', 'bank file', 'वेतन', 'पेरोल'],
+  },
+  {
+    slug: 'read-my-payslip',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Read and print my payslip', hi: 'अपनी पेस्लिप देखें और प्रिंट करें' },
+    summary: {
+      en: 'Once the principal has approved a month, your payslip is on “My account”. You see only your own.',
+      hi: 'प्रिंसिपल के महीना मंज़ूर करने के बाद आपकी पेस्लिप “My account” में होती है। आप केवल अपनी देखते हैं।',
+    },
+    steps: [
+      { en: 'Open “My account”. Under “My payslips” each approved or paid month is listed with what you are paid.', hi: '“My account” खोलें। “My payslips” में हर मंज़ूर या भुगतान हुआ महीना, आपको मिलने वाली राशि के साथ, लिखा होता है।' },
+      { en: 'Press the month. The payslip lists every earning and deduction, the loss of pay with its days, and the net.', hi: 'महीने को दबाएँ। पेस्लिप में हर आय और कटौती, दिनों के साथ वेतन-कटौती, और शुद्ध राशि होती है।' },
+      { en: 'Press “Print or save as PDF” to keep a copy.', hi: 'प्रति रखने के लिए “Print or save as PDF” दबाएँ।' },
+    ],
+    tips: [
+      { en: 'If a figure looks wrong, tell the accountant. A paid month is not changed; the fix comes as a line in the next month.', hi: 'कोई राशि ग़लत लगे तो अकाउंटेंट को बताएँ। भुगतान हुआ महीना नहीं बदलता; सुधार अगले महीने की पंक्ति में आता है।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['run-payroll', 'staff-check-in'],
+    keywords: ['payslip', 'salary slip', 'salary', 'print', 'वेतन पर्ची', 'पेस्लिप'],
+  },
+  // c573 end
   // p5-8c begin
   {
     slug: 'cover-a-class',
@@ -1136,6 +1238,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['auditor', 'check-up', 'checkup', 'health', 'school health', 'checks', 'audit', 'fix list', 'जाँच', 'सेहत', 'ऑडिट'],
   },
   // p5-8i end
+  // c571-twin begin
+  {
+    slug: 'twin-what-if',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Ask a “what if” about your school', hi: 'अपने स्कूल के बारे में “अगर ऐसा हो तो” पूछें' },
+    summary: {
+      en: 'The Digital Twin answers three questions from your school’s own records: what a fee change would bring in, what hiring teachers does to each teacher’s periods, and what an attendance target needs. Each answer is a range, with every assumption written out.',
+      hi: 'Digital Twin आपके स्कूल के अपने रिकॉर्ड से तीन सवालों के जवाब देता है: फ़ीस बदलने से कितनी आमदनी होगी, शिक्षक रखने से हर शिक्षक के पीरियड कैसे बदलेंगे, और हाज़िरी के लक्ष्य के लिए क्या चाहिए। हर जवाब एक दायरा है, जिसमें हर मान्यता लिखी है।',
+    },
+    steps: [
+      { en: 'Open “Digital Twin” and pick one of the three questions.', hi: '“Digital Twin” खोलें और तीन सवालों में से एक चुनें।' },
+      { en: 'Fill the small form under it: a fee change in percent, how many teachers to add, or the attendance target.', hi: 'उसके नीचे का छोटा फ़ॉर्म भरें: फ़ीस में बदलाव प्रतिशत में, कितने शिक्षक जोड़ने हैं, या हाज़िरी का लक्ष्य।' },
+      { en: 'Press “Show me the range”. The answer has a low and a high figure, what it is based on, every assumption and the dates of the records used.', hi: '“Show me the range” दबाएँ। जवाब में एक कम और एक ज़्यादा आँकड़ा, उसका आधार, हर मान्यता और इस्तेमाल हुए रिकॉर्ड की तारीख़ें होती हैं।' },
+      { en: 'Read “What this does not cover” before you decide anything.', hi: 'कुछ तय करने से पहले “What this does not cover” पढ़ें।' },
+      { en: 'Earlier questions stay at the bottom, each with its assumptions and dates.', hi: 'पिछले सवाल नीचे रहते हैं, हर एक अपनी मान्यताओं और तारीख़ों के साथ।' },
+    ],
+    tips: [
+      { en: 'It is a range from your own history, never a promise. If your records are too short it says so and shows no figure.', hi: 'यह आपके अपने इतिहास से बना दायरा है, कोई वादा नहीं। रिकॉर्ड बहुत छोटे हों तो यह कह देता है और कोई आँकड़ा नहीं दिखाता।' },
+      { en: 'For a fee change you can type your own figure for families who leave in a year; the answer is then marked “Your assumption”.', hi: 'फ़ीस में बदलाव के लिए आप साल में जाने वाले परिवारों का अपना आँकड़ा लिख सकते हैं; तब जवाब पर “Your assumption” लिखा होता है।' },
+      { en: 'Only the principal and the school admin can ask and read. No AI model is used.', hi: 'सिर्फ़ प्रिंसिपल और स्कूल एडमिन पूछ और पढ़ सकते हैं। कोई AI मॉडल इस्तेमाल नहीं होता।' },
+    ],
+    start: { href: '/app/twin', label: { en: 'Digital Twin', hi: 'डिजिटल ट्विन (Digital Twin)' } },
+    related: ['read-the-dashboard', 'school-check-up'],
+    keywords: ['twin', 'digital twin', 'what if', 'simulation', 'fee change', 'hiring', 'attendance target', 'range', 'assumption', 'अगर', 'फ़ीस', 'अनुमान'],
+  },
+  // c571-twin end
   // p5-8j begin
   {
     slug: 'early-warning-flags',
@@ -1166,6 +1295,30 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['early warning', 'flag', 'at risk', 'attendance', 'absent', 'homework', 'needs help', 'check now', 'chetavni', 'चेतावनी', 'संकेत', 'अनुपस्थित'],
   },
   // p5-8j end
+  // c574 begin
+  {
+    slug: 'career-graph',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Career Graph: decide a career suggestion', hi: 'Career Graph: करियर सुझाव पर फ़ैसला करें' },
+    summary: {
+      en: 'Career Graph drafts career suggestions from a child’s own marks and interests, from class 9, using only a framework the school has adopted. A person approves or rejects each draft with a note. It is switched off until the school’s framework and the legal check are done.',
+      hi: 'Career Graph कक्षा 9 से बच्चे के अपने अंकों और रुचियों से करियर सुझाव का मसौदा बनाता है, केवल स्कूल के अपनाए ढाँचे से। हर मसौदे को कोई व्यक्ति टिप्पणी के साथ मंज़ूर या अस्वीकार करता है। स्कूल का ढाँचा और क़ानूनी जाँच पूरी होने तक यह बंद रहता है।',
+    },
+    steps: [
+      { en: 'Open “Career Graph” from the menu. While it is switched off the page says so, and shows nothing about any child.', hi: 'मेनू से “Career Graph” खोलें। बंद रहने पर पेज यही बताता है और किसी बच्चे के बारे में कुछ नहीं दिखाता।' },
+      { en: 'When it is on, read each draft under “Drafts to decide”: the cluster, and “What it rests on”, the child’s own marks and interests.', hi: 'चालू होने पर “Drafts to decide” में हर मसौदा पढ़ें: करियर समूह, और “What it rests on”, यानी बच्चे के अपने अंक और रुचियाँ।' },
+      { en: 'Write a note saying why, then press “Approve” or “Reject”. A note is required.', hi: 'वजह बताती टिप्पणी लिखें, फिर “Approve” या “Reject” दबाएँ। टिप्पणी ज़रूरी है।' },
+    ],
+    tips: [
+      { en: 'A child’s marks are read only against that child’s own earlier marks, never against classmates.', hi: 'बच्चे के अंक केवल उसी के पहले के अंकों से देखे जाते हैं, कभी सहपाठियों से नहीं।' },
+      { en: 'A teacher or a parent sees a suggestion only after it is approved.', hi: 'कोई शिक्षक या अभिभावक सुझाव को मंज़ूर होने के बाद ही देखता है।' },
+    ],
+    start: { href: '/app/career', label: { en: 'Career Graph', hi: 'Career Graph' } },
+    related: ['early-warning-flags', 'needs-help-queue'],
+    keywords: ['career', 'stream', 'counsellor', 'class 9', 'suggestion', 'करियर'],
+  },
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -1185,7 +1338,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       hi: 'अपना बोर्ड जाँचें, उसके प्रीसेट से या ख़ाली से शुरू करें, और बैंड, पास अंक, भाग, सत्र और रिपोर्ट कार्ड में क्या दिखे, यह तय करें। सहेजने से नया संस्करण बनता है; सबसे नया लागू होता है।',
     },
     steps: [
-      { en: 'Open “Grading scheme” from Exams. “Your school’s board” shows the board NetCyberAI recorded for your school. If it is wrong, raise a ticket: NetCyberAI changes it in Control.', hi: 'Exams से “Grading scheme” खोलें। “Your school’s board” में वह बोर्ड दिखता है जो NetCyberAI ने आपके स्कूल के लिए दर्ज किया है। अगर यह ग़लत है, तो टिकट बनाएँ: NetCyberAI इसे Control में बदलता है।' },
+      { en: 'Open “Grading scheme” from Exams. “Your school’s board” shows the board SchoolingRoot recorded for your school. If it is wrong, raise a ticket: SchoolingRoot changes it in Control.', hi: 'Exams से “Grading scheme” खोलें। “Your school’s board” में वह बोर्ड दिखता है जो SchoolingRoot ने आपके स्कूल के लिए दर्ज किया है। अगर यह ग़लत है, तो टिकट बनाएँ: SchoolingRoot इसे Control में बदलता है।' },
       { en: 'Press the button that starts from your board’s preset, or “Start empty”. A preset says which official document it was copied from, with a link to open it.', hi: 'अपने बोर्ड के प्रीसेट से शुरू करने वाला बटन दबाएँ, या “Start empty”। प्रीसेट बताता है कि वह किस आधिकारिक दस्तावेज़ से लिया गया है, और उसे खोलने का लिंक देता है।' },
       { en: 'Change the bands: from, to, grade and meaning. Press “Add a band” for one more. “Gaps and overlaps” lists any percent in no band, or in two; a gap copied from the board’s document says so.', hi: 'बैंड बदलें: से, तक, ग्रेड और अर्थ। एक और जोड़ने के लिए “Add a band” दबाएँ। “Gaps and overlaps” में वह हर प्रतिशत दिखता है जो किसी बैंड में नहीं, या दो में है; जो कमी बोर्ड के दस्तावेज़ से आई है, वह यह बताती है।' },
       { en: 'If the board’s document gives no mark ranges, enter the range your school uses for each grade, or leave them all empty: report cards then show marks only.', hi: 'अगर बोर्ड का दस्तावेज़ अंक-सीमा नहीं देता, तो हर ग्रेड के लिए अपने स्कूल की सीमा भरें, या सब ख़ाली छोड़ें: तब रिपोर्ट कार्ड में सिर्फ़ अंक दिखते हैं।' },
@@ -1194,7 +1347,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     tips: [
       { en: 'Nothing saved is ever changed. To change the scheme, press “Change the scheme” and save again: earlier versions stay on record.', hi: 'सहेजा गया कुछ भी कभी नहीं बदलता। योजना बदलनी हो तो “Change the scheme” दबाएँ और फिर से सहेजें: पुराने संस्करण रिकॉर्ड में रहते हैं।' },
-      { en: 'Presets exist for CBSE and CISCE, each copied from the board’s official document. For a state board, NetCyberAI adds the preset from the board’s circular when your school joins.', hi: 'CBSE और CISCE के प्रीसेट हैं, हर एक बोर्ड के आधिकारिक दस्तावेज़ से लिया गया। राज्य बोर्ड के लिए, आपका स्कूल जुड़ने पर NetCyberAI बोर्ड के परिपत्र से प्रीसेट जोड़ता है।' },
+      { en: 'Presets exist for CBSE and CISCE, each copied from the board’s official document. For a state board, SchoolingRoot adds the preset from the board’s circular when your school joins.', hi: 'CBSE और CISCE के प्रीसेट हैं, हर एक बोर्ड के आधिकारिक दस्तावेज़ से लिया गया। राज्य बोर्ड के लिए, आपका स्कूल जुड़ने पर SchoolingRoot बोर्ड के परिपत्र से प्रीसेट जोड़ता है।' },
       { en: 'A percent in no band gets no grade, never the nearest one. The academic coordinator can read the scheme; only the principal and the school admin change it.', hi: 'जो प्रतिशत किसी बैंड में नहीं, उसे कोई ग्रेड नहीं मिलता, सबसे पास वाला भी नहीं। एकेडमिक कोऑर्डिनेटर योजना पढ़ सकते हैं; बदलते सिर्फ़ प्रिंसिपल और स्कूल एडमिन हैं।' },
     ],
     start: { href: '/app/exams/scheme', label: { en: 'Grading scheme', hi: 'ग्रेडिंग योजना (Grading scheme)' } },
@@ -1576,6 +1729,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  {
+    slug: 'automation-approvals',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Switch on an Automation rule and approve its messages', hi: 'ऑटोमेशन का नियम चालू करें और उसके संदेश मंज़ूर करें' },
+    summary: {
+      en: 'A prebuilt rule runs each night after midnight and makes work for people: a card for a teacher, and a message for the family that waits for the principal. Nothing goes to a family until the principal approves it.',
+      hi: 'पहले से बना नियम हर रात आधी रात के बाद चलता है और लोगों के लिए काम बनाता है: शिक्षक के लिए कार्ड, और परिवार के लिए संदेश जो प्रिंसिपल का इंतज़ार करता है। प्रिंसिपल के मंज़ूर करने तक परिवार को कुछ नहीं जाता।',
+    },
+    steps: [
+      { en: 'Open “Automation” from the menu. Under “Rules”, press “Turn on” for “A student absent 3 school days in a row”.', hi: 'मेनू से “Automation” खोलें। “Rules” में “A student absent 3 school days in a row” के आगे “Turn on” दबाएँ।' },
+      { en: 'The rule runs tonight after midnight. For each student absent 3 school days in a row it makes a card for the class teacher, which shows on their “My Day”, and a message for the family.', hi: 'नियम आज रात आधी रात के बाद चलता है। लगातार 3 स्कूली दिन अनुपस्थित हर विद्यार्थी के लिए वह कक्षा शिक्षक का कार्ड बनाता है, जो उनके “My Day” पर दिखता है, और परिवार के लिए एक संदेश।' },
+      { en: 'The principal opens “Approvals”, reads each message, and presses “Approve” or “Reject”.', hi: 'प्रिंसिपल “Approvals” खोलते हैं, हर संदेश पढ़ते हैं, और “Approve” या “Reject” दबाते हैं।' },
+      { en: 'After “Approve”, the WhatsApp gate checks the family’s consent, opt-outs and quiet hours. If it holds a message back, the page says why.', hi: '“Approve” के बाद WhatsApp गेट परिवार की सहमति, रोक और शांत घंटे जाँचता है। संदेश रोकने पर पेज कारण बताता है।' },
+      { en: 'Open “Runs” to see when each rule ran, what it found and what it made.', hi: '“Runs” खोलकर देखें कि हर नियम कब चला, उसे क्या मिला और उसने क्या बनाया।' },
+    ],
+    tips: [
+      { en: 'The principal and the school admin can turn a rule on or off. Only the principal can approve or reject a message.', hi: 'प्रिंसिपल और स्कूल एडमिन नियम चालू या बंद कर सकते हैं। संदेश को केवल प्रिंसिपल मंज़ूर या नामंज़ूर कर सकते हैं।' },
+      { en: 'A family is told once in 7 days for the same student, whether by this rule or by “Tell the family” in Attendance.', hi: 'एक ही विद्यार्थी के लिए परिवार को 7 दिन में एक बार बताया जाता है, चाहे इस नियम से या Attendance के “Tell the family” से।' },
+      { en: 'The card goes away by itself when the child is back in school.', hi: 'बच्चे के स्कूल लौटते ही कार्ड अपने आप हट जाता है।' },
+    ],
+    start: { href: '/app/automation', label: { en: 'Automation', hi: 'ऑटोमेशन (Automation)' } },
+    related: ['early-warning-flags', 'send-a-notice'],
+    keywords: ['automation', 'rule', 'absent', 'absent 3 days', 'approve', 'approval', 'draft', 'whatsapp', 'ऑटोमेशन', 'नियम', 'अनुपस्थित', 'मंज़ूरी'],
+  },
+  // c570 end
   // c235d begin
   {
     slug: 'attach-documents',
@@ -1609,20 +1789,20 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     audience: 'office',
     title: { en: 'Add your school’s own tutor', hi: 'अपने स्कूल का अपना ट्यूटर जोड़ें' },
     summary: {
-      en: 'AI Tutors lists NetCyberAI’s tutors, which you can switch on or off for your school, and lets you add tutors of your own. Both reach the Family app of a family linked to your school.',
-      hi: 'AI Tutors में NetCyberAI के ट्यूटर दिखते हैं, जिन्हें आप अपने स्कूल के लिए चालू या बंद कर सकते हैं, और आप अपने ट्यूटर भी जोड़ सकते हैं। दोनों आपके स्कूल से जुड़े परिवार के Family ऐप में पहुँचते हैं।',
+      en: 'AI Tutors lists SchoolingRoot’s tutors, which you can switch on or off for your school, and lets you add tutors of your own. Both reach TopperRoot of a family linked to your school.',
+      hi: 'AI Tutors में SchoolingRoot के ट्यूटर दिखते हैं, जिन्हें आप अपने स्कूल के लिए चालू या बंद कर सकते हैं, और आप अपने ट्यूटर भी जोड़ सकते हैं। दोनों आपके स्कूल से जुड़े परिवार के TopperRoot ऐप में पहुँचते हैं।',
     },
     steps: [
       { en: 'Open “AI Tutors” from the menu.', hi: 'मेनू से “AI Tutors” खोलें।' },
       { en: 'Under the platform’s tutors, switch a tutor off if you do not want families of your school to see it. Switch it on again at any time.', hi: 'प्लेटफ़ॉर्म के ट्यूटर में, किसी ट्यूटर को बंद करें अगर आप नहीं चाहते कि आपके स्कूल के परिवार उसे देखें। कभी भी उसे फिर चालू करें।' },
       { en: 'Under your school’s tutors, press “Add a tutor”. Type a name, choose the subject, write one line on how this tutor teaches, and choose the language.', hi: 'अपने स्कूल के ट्यूटर में “Add a tutor” दबाएँ। नाम लिखें, विषय चुनें, एक पंक्ति में लिखें कि यह ट्यूटर कैसे पढ़ाता है, और भाषा चुनें।' },
-      { en: 'Press “Save”. The tutor shows in the Family app of a family that has linked to your school, under your school’s name.', hi: '“Save” दबाएँ। ट्यूटर आपके स्कूल से जुड़े परिवार के Family ऐप में आपके स्कूल के नाम के नीचे दिखता है।' },
+      { en: 'Press “Save”. The tutor shows in TopperRoot of a family that has linked to your school, under your school’s name.', hi: '“Save” दबाएँ। ट्यूटर आपके स्कूल से जुड़े परिवार के TopperRoot ऐप में आपके स्कूल के नाम के नीचे दिखता है।' },
       { en: 'To change a tutor, press “Edit”. To stop showing it, switch it off: it stays in the list and can be switched on again.', hi: 'ट्यूटर बदलने के लिए “Edit” दबाएँ। उसे दिखाना रोकने के लिए बंद करें: वह सूची में रहता है और फिर चालू हो सकता है।' },
     ],
     tips: [
       { en: 'Only the principal and the school admin change tutors. Every change is written to the audit trail.', hi: 'ट्यूटर सिर्फ़ प्रिंसिपल और स्कूल एडमिन बदलते हैं। हर बदलाव ऑडिट रिकॉर्ड में लिखा जाता है।' },
       { en: 'A family sees your school’s tutors only after it has linked to your school with a code, and only while a child of theirs has your school’s consent.', hi: 'परिवार आपके स्कूल के ट्यूटर तभी देखता है जब वह कोड से आपके स्कूल से जुड़ चुका हो, और जब तक उनके बच्चे की आपके स्कूल में सहमति है।' },
-      { en: 'Keep the line on how the tutor teaches short and plain. The tutor still follows the same safety rules as every NetCyberAI tutor.', hi: 'ट्यूटर के पढ़ाने के तरीके की पंक्ति छोटी और सरल रखें। ट्यूटर वही सुरक्षा नियम मानता है जो NetCyberAI का हर ट्यूटर मानता है।' },
+      { en: 'Keep the line on how the tutor teaches short and plain. The tutor still follows the same safety rules as every SchoolingRoot tutor.', hi: 'ट्यूटर के पढ़ाने के तरीके की पंक्ति छोटी और सरल रखें। ट्यूटर वही सुरक्षा नियम मानता है जो SchoolingRoot का हर ट्यूटर मानता है।' },
     ],
     start: { href: '/app/ai-tutors', label: { en: 'AI Tutors', hi: 'AI Tutors' } },
     related: ['school-check-up', 'use-my-day'],
@@ -1679,7 +1859,7 @@ export const HELP_TEXT = {
   startHere: { en: 'Start here', hi: 'यहाँ से शुरू करें' },
   related: { en: 'Related guides', hi: 'संबंधित गाइड' },
   stuck: { en: 'Still stuck?', hi: 'अब भी अटके हैं?' },
-  stuckDo: { en: 'Raise a ticket and NetCyberAI will answer in the app.', hi: 'टिकट बनाएँ, NetCyberAI ऐप में ही जवाब देगा।' },
+  stuckDo: { en: 'Raise a ticket and SchoolingRoot will answer in the app.', hi: 'टिकट बनाएँ, SchoolingRoot ऐप में ही जवाब देगा।' },
   raise: { en: 'Raise a ticket', hi: 'टिकट बनाएँ' },
   back: { en: 'All guides', hi: 'सभी गाइड' },
   language: { en: 'Language', hi: 'भाषा' },

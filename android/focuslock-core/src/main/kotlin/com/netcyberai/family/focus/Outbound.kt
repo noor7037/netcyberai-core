@@ -1,6 +1,6 @@
 package com.netcyberai.family.focus
 
-// Everything the NetCyberAI Focus app sends (C304, C538): one host, four requests, fixed bodies. The app's only HTTP
+// Everything the Focus Lock app sends (C304, C538): one host, four requests, fixed bodies. The app's only HTTP
 // client builds every request from here, and FocusOutboundTest fails on any other host, path or field. Nothing about
 // which app was opened, or when, can be put into any of them.
 object FocusOutbound {

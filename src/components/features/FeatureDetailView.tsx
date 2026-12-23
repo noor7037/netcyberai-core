@@ -141,7 +141,7 @@ export function FeatureDetailView({ feature, related }: { feature: FeatureDetail
             <h2 id="cta-title" className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               Bring it home
             </h2>
-            <p className="max-w-2xl text-lg opacity-90">The Family app works for any family, with or without a NetCyberAI school.</p>
+            <p className="max-w-2xl text-lg opacity-90">The Family app works for any family, with or without a SchoolingRoot school.</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/contact" variant="secondary">
                 Ask us about Family plans

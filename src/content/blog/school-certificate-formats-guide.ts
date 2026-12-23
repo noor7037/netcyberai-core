@@ -59,7 +59,7 @@ export const schoolCertificateFormatsGuide: BlogPost = {
     { question: 'What is the difference between a bonafide and a study certificate?', answer: 'Both confirm enrollment. A bonafide certificate is usually for an external purpose such as a bank account; a study certificate often adds the admission date and years of study.' },
     { question: 'Should certificates be in colour?', answer: 'Official records such as the TC and character certificate are best in black and white. Achievement and participation certificates can use colour.' },
     { question: 'Do I need to keep a copy of every certificate?', answer: 'Keep an issue register at minimum. A school system can keep the record and a verification link for each certificate.' },
-    { question: 'Are the free generators safe for student data?', answer: 'Yes. They run in your browser and nothing typed or uploaded is sent to NetCyberAI or stored.' },
+    { question: 'Are the free generators safe for student data?', answer: 'Yes. They run in your browser and nothing typed or uploaded is sent to SchoolingRoot or stored.' },
   ],
   sources: [],
   caseStudy: null,

@@ -51,3 +51,20 @@ export function viewAsRefusal(status: number, body: { code?: string; error?: str
   if (code === 'account_inactive' || code === 'membership_inactive' || code === 'no_membership' || code === 'parent') return code;
   return 'other';
 }
+
+// The numbers on top of Control → Users (the console, C576): how many accounts there are, how many are on, the platform's
+// own admins, and how many have no email (so a reset code cannot reach them). Counts only, read inside the platform transaction.
+export type AccountCounts = { total: number; active: number; off: number; admins: number; noEmail: number };
+
+export async function accountCounts(db: Pick<PoolClient, 'query'>): Promise<AccountCounts> {
+  const { rows } = await db.query(
+    `select count(*)::int as total,
+            count(*) filter (where is_active)::int as active,
+            count(*) filter (where not is_active)::int as off,
+            count(*) filter (where role::text = 'super_admin')::int as admins,
+            count(*) filter (where is_active and email is null)::int as no_email
+       from users`
+  );
+  const r = rows[0] ?? {};
+  return { total: Number(r.total ?? 0), active: Number(r.active ?? 0), off: Number(r.off ?? 0), admins: Number(r.admins ?? 0), noEmail: Number(r.no_email ?? 0) };
+}

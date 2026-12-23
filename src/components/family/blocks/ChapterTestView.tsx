@@ -7,6 +7,7 @@ import { sniffTutorFile, TUTOR_FILE_MAX_BYTES } from '@/lib/family/tutor-shape';
 import { Card, SUBJECT_TONE } from './BlockViews';
 import { avatarMoment } from '@/lib/family/avatar-state';
 import { TutorFace } from '../avatar/TutorFace';
+import { ChooseChildNote } from '../ChooseChildNote';
 
 // A chapter test at the end of a chapter (S5, C378). Multiple-choice answers are checked on the server when the whole test is
 // sent (the phone holds only sealed tokens); written answers and photos are kept for the parent or teacher, who read them
@@ -19,6 +20,8 @@ type Photo = { state: 'sending' | 'checking' | 'ready'; id: string | null };
 type Sent = { ok: true; result: TestResult } | { ok: false; error: string };
 
 const postJson = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) }).catch(() => null);
+// The server's answer when two children share the phone and none is chosen (409): the note and a link home, not an error.
+const CHOOSE = 'choose_child';
 const errorOf = async (res: Response | null) => (res ? String(((await res.json().catch(() => ({}))) as { error?: unknown }).error ?? 'network') : 'network');
 
 function sendToStore(url: string, file: File, contentType: string): Promise<boolean> {
@@ -55,7 +58,7 @@ export function ChapterTestView({ b, blockId, chapterKey, subject, w, tone, quiz
         const { [itemId]: _gone, ...rest } = p;
         return rest;
       });
-      setPhotoError((e) => ({ ...e, [itemId]: w[`fam.tutor.err.${code}`] ?? w[`fam.ctest.err.${code}`] ?? w['fam.ctest.err.photo'] }));
+      setPhotoError((e) => ({ ...e, [itemId]: code === CHOOSE ? CHOOSE : (w[`fam.tutor.err.${code}`] ?? w[`fam.ctest.err.${code}`] ?? w['fam.ctest.err.photo']) }));
     };
     setPhotoError((e) => ({ ...e, [itemId]: '' }));
     const mime = sniffTutorFile(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
@@ -99,7 +102,8 @@ export function ChapterTestView({ b, blockId, chapterKey, subject, w, tone, quiz
   };
 
   const result = sent?.ok ? sent.result : null;
-  const fail = sent && !sent.ok ? (w[`fam.ctest.err.${sent.error}`] ?? w['fam.ctest.err.generic']) : null;
+  const choose = sent && !sent.ok && sent.error === CHOOSE;
+  const fail = sent && !sent.ok && !choose ? (w[`fam.ctest.err.${sent.error}`] ?? w['fam.ctest.err.generic']) : null;
 
   return (
     <Card title={b.title} tone={tone} tag="chapter_test">
@@ -192,7 +196,8 @@ export function ChapterTestView({ b, blockId, chapterKey, subject, w, tone, quiz
                           {w['fam.ctest.photoRemove']}
                         </button>
                       )}
-                      {photoError[item.id] && (
+                      {photoError[item.id] === CHOOSE && <ChooseChildNote w={w} />}
+                      {photoError[item.id] && photoError[item.id] !== CHOOSE && (
                         <p role="alert" className="text-sm font-semibold text-coral-deep">
                           {photoError[item.id]}
                         </p>
@@ -218,6 +223,7 @@ export function ChapterTestView({ b, blockId, chapterKey, subject, w, tone, quiz
           >
             {busy ? w['fam.ctest.sending'] : w['fam.ctest.submit']}
           </button>
+          {choose && <ChooseChildNote w={w} />}
           {fail && (
             <p role="alert" className="text-sm font-semibold text-coral-deep">
               {fail}

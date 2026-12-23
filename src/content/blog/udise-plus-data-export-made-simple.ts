@@ -64,9 +64,9 @@ export const udisePlusDataExportMadeSimple: BlogPost = {
   ],
   faqs: [
     {
-      question: 'Does NetCyberAI currently generate a UDISE+ export?',
+      question: 'Does SchoolingRoot currently generate a UDISE+ export?',
       answer:
-        'Not yet. NetCyberAI does not generate a UDISE+ export today. This post explains the underlying problem and our intended approach, not a feature you can use today.',
+        'Not yet. SchoolingRoot does not generate a UDISE+ export today. This post explains the underlying problem and our intended approach, not a feature you can use today.',
     },
     {
       question: 'Is UDISE+ the same as a state-specific filing like Haryana’s Form 6?',

@@ -35,14 +35,14 @@ export default function SupportPage() {
         title="Help from a real person"
         lead={
           <>
-            NetCyberAI support is run by the same team that builds the platform. Schools on a pilot or a full rollout
+            SchoolingRoot support is run by the same team that builds the platform. Schools on a pilot or a full rollout
             can reach a real person by WhatsApp or email, and nobody is routed through a chatbot. Tell us what you
             were trying to do and what happened, and we will work through it with you.
           </>
         }
       >
         <div className="flex flex-wrap gap-3">
-          <Button href={whatsappLink('Hi, I need help with NetCyberAI.')} variant="secondary">
+          <Button href={whatsappLink('Hi, I need help with SchoolingRoot.')} variant="secondary">
             WhatsApp support
           </Button>
           <Button href={`mailto:${contactEmail}?subject=${encodeURIComponent('Support request')}`} variant="outlineLight">
@@ -118,7 +118,7 @@ export default function SupportPage() {
             ))}
           </ul>
           <p className="text-sm text-slate/70">
-            Not a NetCyberAI school yet?{' '}
+            Not a SchoolingRoot school yet?{' '}
             <Link href="/contact" className="font-semibold text-royal underline">
               Contact sales
             </Link>{' '}

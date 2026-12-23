@@ -46,27 +46,32 @@
   {
    "id": "c07-english-gepr1-ch04-story",
    "topic": "4.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "How Dr. Dolittle became an animal doctor",
     "hi": "डॉ. डूलिटल जानवरों के डॉक्टर कैसे बने"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "How the Doctor learned animal language",
+     "hi": "डॉक्टर ने जानवरों की भाषा कैसे सीखी"
+    },
+    "cards": [
      {
       "id": "friend",
       "text": {
        "en": "The Cat's-food-Man says: become an animal doctor",
-       "hi": "बिल्ली-का-खाना-वाला कहता है: जानवरों के डॉक्टर बनो"
+       "hi": "बिल्ली का खाना बेचने वाला कहता है: जानवरों के डॉक्टर बन जाओ"
       }
      },
      {
       "id": "polly",
       "text": {
        "en": "Polynesia the parrot tells him that animals can talk",
-       "hi": "तोती पॉलिनेशिया बताती है कि जानवर बोल सकते हैं"
+       "hi": "तोता Polynesia बताता है कि जानवर बोल सकते हैं"
       }
      },
      {
@@ -109,61 +114,97 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:friend",
+     "target": "card:friend",
      "expect": "placed:friend",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "It begins with an idea from a friend. Tap the card where someone says \"become an animal doctor\".",
+      "hi": "शुरुआत एक दोस्त के सुझाव से होती है। वह कार्ड छुओ जिसमें कोई कहता है \"जानवरों के डॉक्टर बनो\"।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:polly",
+     "expect": "placed:polly",
+     "say": {
+      "en": "Who tells the Doctor that animals can talk? Tap that card.",
+      "hi": "डॉक्टर को कौन बताता है कि जानवर बोल सकते हैं? वह कार्ड छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who first told the Doctor that animals can talk?",
-      "hi": "डॉक्टर को सबसे पहले किसने बताया कि जानवर बोल सकते हैं?"
+      "en": "The Doctor has just learnt that animals talk. What would he do next?",
+      "hi": "डॉक्टर ने अभी जाना कि जानवर बोलते हैं। आगे वह क्या करेगा?"
      },
      "options": [
       {
-       "id": "polly",
-       "en": "Polynesia, the parrot",
-       "hi": "तोती पॉलिनेशिया"
+       "id": "book",
+       "en": "Write down the bird words to learn them",
+       "hi": "पक्षियों के शब्द लिखकर सीखना"
       },
       {
-       "id": "jip",
-       "en": "Jip, the dog",
-       "hi": "कुत्ता जिप"
+       "id": "doors",
+       "en": "Build new doors at once",
+       "hi": "तुरंत नए दरवाज़े बनवाना"
       },
       {
-       "id": "horse",
-       "en": "The plough horse",
-       "hi": "हल वाला घोड़ा"
+       "id": "famous",
+       "en": "Become famous the same day",
+       "hi": "उसी दिन मशहूर हो जाना"
       }
      ],
-     "answer": "polly"
+     "answer": "book"
     },
     {
      "kind": "do",
-     "target": "item:polly",
-     "expect": "placed:polly",
+     "target": "card:book",
+     "expect": "placed:book",
      "say": {
-      "en": "Put the parrot's news in place 2.",
-      "hi": "तोती की ख़बर वाला कार्ड स्थान 2 पर रखो।"
+      "en": "Tap the card where he starts learning the words.",
+      "hi": "वह कार्ड छुओ जिसमें वह शब्द सीखना शुरू करता है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:body",
+     "expect": "placed:body",
      "say": {
-      "en": "Fill every place, then press Check.",
-      "hi": "सारे स्थान भरो, फिर जाँचो दबाओ।"
+      "en": "Animals talk with more than sounds. Tap that card.",
+      "hi": "जानवर सिर्फ़ आवाज़ से नहीं बोलते। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:horse",
+     "expect": "placed:horse",
+     "say": {
+      "en": "Now he can understand a patient. Tap the card about the plough horse.",
+      "hi": "अब वह किसी मरीज़ की बात समझ सकता है। हल चलाने वाले घोड़े वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:doors",
+     "expect": "placed:doors",
+     "say": {
+      "en": "More and more animals come. Tap the card about the doors.",
+      "hi": "ज़्यादा से ज़्यादा जानवर आते हैं। दरवाज़ों वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:famous",
+     "expect": "placed:famous",
+     "say": {
+      "en": "Tap the last card: how does it end?",
+      "hi": "आख़िरी कार्ड छुओ: कहानी कैसे ख़त्म होती है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A story is told in order, and each event leads to the next. The Doctor listens to the parrot, learns the animals' language, helps the horse and then every animal in the area. At last the whole world of animals knows him.",
-      "hi": "कहानी क्रम से कही जाती है और हर घटना अगली घटना तक ले जाती है। डॉक्टर तोती की बात सुनता है, जानवरों की भाषा सीखता है, घोड़े की मदद करता है और फिर आस-पास के हर जानवर की। अंत में पूरी जानवर-दुनिया उसे जान लेती है।"
+      "en": "The story moves step by step. A friend gives an idea, the parrot gives the key secret, the Doctor learns the language, and then he can help a real patient. Because he understands animals, more of them come to him, and at last he is known all over the world. Each event is a cause of the next.",
+      "hi": "कहानी क़दम-दर-क़दम चलती है। एक दोस्त सुझाव देता है, तोता असली राज़ बताता है, डॉक्टर भाषा सीखता है, और फिर वह एक असली मरीज़ की मदद कर पाता है। क्योंकि वह जानवरों को समझता है, ज़्यादा जानवर उसके पास आते हैं, और आख़िर में पूरी दुनिया उसे जानती है। हर घटना अगली घटना की वजह है।"
      }
     },
     {
@@ -171,83 +212,83 @@
      "items": [
       {
        "q": {
-        "en": "Why could Dr. Dolittle cure animals easily?",
-        "hi": "डॉ. डूलिटल जानवरों को आसानी से कैसे ठीक कर पाता था?"
+        "en": "Why could the Doctor help the plough horse?",
+        "hi": "डॉक्टर हल वाले घोड़े की मदद क्यों कर पाया?"
        },
        "options": [
         {
-         "en": "He understood their language and knew where it hurt",
-         "hi": "वह उनकी भाषा समझता था और दर्द की जगह जान लेता था"
+         "en": "He had learnt to understand animal language",
+         "hi": "उसने जानवरों की भाषा समझना सीख लिया था"
         },
         {
-         "en": "He gave every animal the same pill",
-         "hi": "वह हर जानवर को एक ही गोली देता था"
+         "en": "He was a horse trainer",
+         "hi": "वह घोड़ों का trainer था"
         },
         {
-         "en": "He never looked at the animals",
-         "hi": "वह जानवरों को कभी देखता ही नहीं था"
+         "en": "The horse wrote him a letter",
+         "hi": "घोड़े ने उसे चिट्ठी लिखी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Animals told him where the pain was, so he could treat the real problem.",
-        "hi": "जानवर उसे बताते थे कि दर्द कहाँ है, इसलिए वह असली समस्या का इलाज कर पाता था।"
-       },
        "wrong": [
         "",
         {
-         "en": "The vet over the hill gave big pills without looking. Dolittle did not.",
-         "hi": "पहाड़ी के पार का पशु-चिकित्सक बिना देखे बड़ी गोलियाँ देता था। डूलिटल ऐसा नहीं करता था।"
+         "en": "The story does not say this. Think about what he learnt from the parrot.",
+         "hi": "कहानी में यह नहीं है। सोचो उसने तोते से क्या सीखा।"
         },
         {
-         "en": "He listened to and examined every animal before helping.",
-         "hi": "वह हर जानवर की बात सुनकर और उसे जाँचकर मदद करता था।"
+         "en": "Animals talk with sounds and body signs, not letters.",
+         "hi": "जानवर आवाज़ और शरीर के इशारों से बोलते हैं, चिट्ठी से नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "He understood what the horse said, so he knew it needed green spectacles.",
+        "hi": "वह घोड़े की बात समझ गया, इसलिए जान गया कि उसे हरे चश्मे चाहिए।"
+       }
       },
       {
        "q": {
-        "en": "What did the plough horse need?",
-        "hi": "हल वाले घोड़े को क्या चाहिए था?"
+        "en": "Which event is a result of many animals coming to him?",
+        "hi": "कौन-सी घटना बहुत सारे जानवरों के आने का नतीजा है?"
        },
        "options": [
         {
-         "en": "Spectacles",
-         "hi": "चश्मा"
+         "en": "The parrot teaches him",
+         "hi": "तोता उसे सिखाता है"
         },
         {
-         "en": "More food",
-         "hi": "ज़्यादा खाना"
+         "en": "He makes a separate door for each kind of animal",
+         "hi": "वह हर तरह के जानवर के लिए अलग दरवाज़ा बनवाता है"
         },
         {
-         "en": "A new field",
-         "hi": "नया खेत"
+         "en": "A friend gives him an idea",
+         "hi": "एक दोस्त उसे सुझाव देता है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "He was going blind in one eye and needed glasses.",
-        "hi": "वह एक आँख से अंधा हो रहा था और उसे चश्मे की ज़रूरत थी।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "This happens before the animals come.",
+         "hi": "यह जानवरों के आने से पहले होता है।"
+        },
         "",
         {
-         "en": "He did not ask for food. He asked for glasses.",
-         "hi": "उसने खाना नहीं माँगा। उसने चश्मा माँगा।"
-        },
-        {
-         "en": "He was happy with his field. His problem was his eyes.",
-         "hi": "वह अपने खेत से ख़ुश था। उसकी समस्या उसकी आँखें थीं।"
+         "en": "This is the very first event.",
+         "hi": "यह सबसे पहली घटना है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "So many animals come that he needs separate doors.",
+        "hi": "इतने जानवर आते हैं कि उसे अलग दरवाज़े चाहिए।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which animal at home or nearby would you like to talk to? What would you ask it?",
-      "hi": "घर या आसपास के किस जानवर से बात करना चाहोगे? उससे क्या पूछोगे?"
+      "en": "Press Start again and build the map without help. Then retell the story in five sentences using because and so.",
+      "hi": "Start again दबाओ और बिना मदद के नक्शा बनाओ। फिर because और so लगाकर कहानी पाँच वाक्यों में सुनाओ।"
      }
     }
    ]
@@ -461,129 +502,280 @@
   {
    "id": "c07-english-gepr1-ch04-notice",
    "topic": "4.4",
-   "template": "writing",
+   "template": "langbox",
    "title": {
     "en": "Write a school notice",
     "hi": "विद्यालय की सूचना लिखो"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
+    "mode": "compose",
     "kind": "notice",
-    "lang": "en",
     "task": {
-     "en": "The school is holding a story-telling contest for Grades 6 to 8. Put the parts of the notice in the right places.",
-     "hi": "विद्यालय कक्षा 6 से 8 के लिए कहानी सुनाने की प्रतियोगिता करवा रहा है। सूचना के भाग सही जगह रखो।"
+     "en": "The school is holding a story-telling contest for Grades 6 to 8. Build the notice for the notice board, one part at a time.",
+     "hi": "स्कूल में Grade 6 से 8 के लिए कहानी सुनाने का मुक़ाबला है। notice board के लिए notice एक-एक भाग करके बनाओ।"
     },
     "parts": [
      {
       "id": "school",
-      "slot": "issuer",
-      "text": {
-       "en": "Green Valley Public School",
-       "hi": "ग्रीन वैली पब्लिक स्कूल"
-      }
+      "slot": "school",
+      "label": {
+       "en": "Name of the school",
+       "hi": "स्कूल का नाम"
+      },
+      "options": [
+       {
+        "text": "Dear students,",
+        "ok": false,
+        "why": {
+         "en": "A greeting is for letters. A notice starts with the name of the school.",
+         "hi": "अभिवादन पत्र में होता है। Notice स्कूल के नाम से शुरू होता है।"
+        }
+       },
+       {
+        "text": "Green Valley Public School",
+        "ok": true,
+        "why": {
+         "en": "Yes. The name of the school or group comes at the very top.",
+         "hi": "हाँ। स्कूल या संस्था का नाम सबसे ऊपर आता है।"
+        }
+       }
+      ]
      },
      {
       "id": "title",
       "slot": "title",
-      "text": {
-       "en": "NOTICE",
-       "hi": "सूचना"
-      }
+      "label": {
+       "en": "The word NOTICE",
+       "hi": "NOTICE शब्द"
+      },
+      "options": [
+       {
+        "text": "NOTICE",
+        "ok": true,
+        "why": {
+         "en": "Yes. The word NOTICE in capitals tells readers what this is.",
+         "hi": "हाँ। बड़े अक्षरों में NOTICE से पढ़ने वाले समझ जाते हैं यह क्या है।"
+        }
+       },
+       {
+        "text": "LETTER",
+        "ok": false,
+        "why": {
+         "en": "This is not a letter. Write NOTICE.",
+         "hi": "यह पत्र नहीं है। NOTICE लिखो।"
+        }
+       }
+      ]
      },
      {
       "id": "date",
       "slot": "date",
-      "text": {
-       "en": "10 August 2026",
-       "hi": "10 अगस्त 2026"
-      }
+      "label": {
+       "en": "Date",
+       "hi": "तारीख़"
+      },
+      "options": [
+       {
+        "text": "Next week",
+        "ok": false,
+        "why": {
+         "en": "Readers need the exact date the notice was written.",
+         "hi": "पढ़ने वालों को notice लिखने की पक्की तारीख़ चाहिए।"
+        }
+       },
+       {
+        "text": "10 August 2026",
+        "ok": true,
+        "why": {
+         "en": "Yes. The date the notice is put up.",
+         "hi": "हाँ। जिस दिन notice लगाया गया, वह तारीख़।"
+        }
+       }
+      ]
      },
      {
-      "id": "head",
+      "id": "heading",
       "slot": "heading",
-      "text": {
-       "en": "Story-telling Contest",
-       "hi": "कहानी सुनाने की प्रतियोगिता"
-      }
+      "label": {
+       "en": "Heading",
+       "hi": "शीर्षक"
+      },
+      "options": [
+       {
+        "text": "Story-telling Contest",
+        "ok": true,
+        "why": {
+         "en": "Yes. A short heading says what the notice is about.",
+         "hi": "हाँ। छोटा शीर्षक बताता है notice किस बारे में है।"
+        }
+       },
+       {
+        "text": "Please read this carefully!!!",
+        "ok": false,
+        "why": {
+         "en": "This does not tell what the notice is about.",
+         "hi": "इससे पता नहीं चलता कि notice किस बारे में है।"
+        }
+       }
+      ]
      },
      {
       "id": "body",
       "slot": "body",
-      "text": {
-       "en": "All students of Grades 6 to 8 are invited to a story-telling contest on Friday, 14 August, at 10 a.m. in the school hall. Each child may tell one story of up to three minutes. Names should be given to the class teacher by 12 August.",
-       "hi": "कक्षा 6 से 8 के सभी विद्यार्थियों को शुक्रवार, 14 अगस्त को सुबह 10 बजे विद्यालय के सभागार में कहानी सुनाने की प्रतियोगिता में आमंत्रित किया जाता है। हर बच्चा तीन मिनट तक की एक कहानी सुना सकता है। नाम 12 अगस्त तक कक्षा-शिक्षक को दें।"
-      }
+      "label": {
+       "en": "Details: what, who, when, where, how",
+       "hi": "विवरण: क्या, कौन, कब, कहाँ, कैसे"
+      },
+      "options": [
+       {
+        "text": "There is a contest. Come.",
+        "ok": false,
+        "why": {
+         "en": "This misses the date, time, place and who can take part.",
+         "hi": "इसमें तारीख़, समय, जगह और कौन भाग ले सकता है, नहीं है।"
+        }
+       },
+       {
+        "text": "Story-telling is fun and everybody loves stories.",
+        "ok": false,
+        "why": {
+         "en": "This is an opinion, not the details readers need.",
+         "hi": "यह राय है, पढ़ने वालों को चाहिए वह जानकारी नहीं।"
+        }
+       },
+       {
+        "text": "All students of Grades 6 to 8 are invited to a story-telling contest on Friday, 14 August, at 10 a.m. in the school hall. Each child may tell one story of up to three minutes. Give your names to the class teacher by 12 August.",
+        "ok": true,
+        "why": {
+         "en": "Yes. It tells who, what, when, where and how to take part.",
+         "hi": "हाँ। इसमें कौन, क्या, कब, कहाँ और कैसे भाग लें, सब है।"
+        }
+       }
+      ]
      },
      {
       "id": "signer",
       "slot": "signer",
-      "text": {
-       "en": "Asha Nair\nEnglish Teacher",
-       "hi": "आशा नायर\nअंग्रेज़ी शिक्षिका"
-      }
+      "label": {
+       "en": "Name and post of the writer",
+       "hi": "लिखने वाले का नाम और पद"
+      },
+      "options": [
+       {
+        "text": "Yours lovingly,\nRina",
+        "ok": false,
+        "why": {
+         "en": "That is how a family letter ends. A notice gives the name and post.",
+         "hi": "ऐसे परिवार का पत्र ख़त्म होता है। Notice में नाम और पद होता है।"
+        }
+       },
+       {
+        "text": "Rina Nair\nEnglish Teacher",
+        "ok": true,
+        "why": {
+         "en": "Yes. The name and post show who is responsible.",
+         "hi": "हाँ। नाम और पद दिखाते हैं कि ज़िम्मेदार कौन है।"
+        }
+       },
+       {
+        "text": "Rina",
+        "ok": false,
+        "why": {
+         "en": "Add the full name and the post, so readers know whom to ask.",
+         "hi": "पूरा नाम और पद लिखो, ताकि पढ़ने वाले जानें किससे पूछना है।"
+        }
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "part:head",
-     "expect": "placed:head",
+     "target": "opt:school:1",
+     "expect": "good:school",
      "say": {
-      "en": "Pick the heading part and put it in its slot.",
-      "hi": "विषय-शीर्षक वाला भाग उसके स्थान पर रखो।"
+      "en": "A notice starts with who is giving it. Choose the right first line.",
+      "hi": "Notice इस बात से शुरू होता है कि उसे कौन दे रहा है। सही पहली पंक्ति चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:title:0",
+     "expect": "good:title",
+     "say": {
+      "en": "Next, the word that tells what kind of writing this is.",
+      "hi": "फिर वह शब्द जो बताए कि यह किस तरह का लेखन है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:date:1",
+     "expect": "good:date",
+     "say": {
+      "en": "Choose the date.",
+      "hi": "तारीख़ चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:heading:0",
+     "expect": "good:heading",
+     "say": {
+      "en": "Choose a short heading that tells what the notice is about.",
+      "hi": "छोटा शीर्षक चुनो जो बताए कि notice किस बारे में है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who gives the name of the writer at the end of a notice?",
-      "hi": "सूचना के अंत में लिखने वाले का नाम कौन-सा भाग देता है?"
+      "en": "What must the details part of a notice tell?",
+      "hi": "Notice के विवरण वाले भाग में क्या ज़रूर होना चाहिए?"
      },
      "options": [
       {
-       "id": "signer",
-       "en": "The writer's name and post",
-       "hi": "लिखने वाले का नाम और पद"
+       "id": "all",
+       "en": "What, who, when, where and how",
+       "hi": "क्या, कौन, कब, कहाँ और कैसे"
       },
       {
-       "id": "title",
-       "en": "The word NOTICE",
-       "hi": "सूचना शब्द"
+       "id": "feel",
+       "en": "How the writer feels",
+       "hi": "लिखने वाला कैसा महसूस करता है"
       },
       {
-       "id": "date",
-       "en": "The date",
-       "hi": "दिनांक"
+       "id": "story",
+       "en": "A full story",
+       "hi": "एक पूरी कहानी"
       }
      ],
-     "answer": "signer"
+     "answer": "all"
     },
     {
      "kind": "do",
-     "target": "part:signer",
-     "expect": "placed:signer",
+     "target": "opt:body:2",
+     "expect": "good:body",
      "say": {
-      "en": "Put the writer's name and post in its slot.",
-      "hi": "लिखने वाले का नाम और पद उसके स्थान पर रखो।"
+      "en": "Choose the details that answer what, who, when, where and how.",
+      "hi": "वह विवरण चुनो जिसमें क्या, कौन, कब, कहाँ और कैसे के जवाब हों।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "opt:signer:1",
+     "expect": "good:signer",
      "say": {
-      "en": "Fill the whole notice, then press Check.",
-      "hi": "पूरी सूचना भरो, फिर जाँचो दबाओ।"
+      "en": "Last, who wrote the notice? Choose the name and post.",
+      "hi": "आख़िर में, notice किसने लिखा? नाम और पद चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A notice is a short, formal message for a group. It has the name of the school, the word NOTICE, the date, a heading, the details of what, when and where, and the writer's name and post at the end.",
-      "hi": "सूचना किसी समूह के लिए छोटा, औपचारिक संदेश है। इसमें विद्यालय का नाम, 'सूचना' शब्द, दिनांक, शीर्षक, क्या-कब-कहाँ का विवरण और अंत में लिखने वाले का नाम व पद होता है।"
+      "en": "A notice is a short, formal message for a group of people. It has the name of the school, the word NOTICE, the date, a heading, the details (what, who, when, where, how to take part) and, at the end, the writer's name and post. It is put in a box, uses short sentences, and has no greeting or \"Yours lovingly\".",
+      "hi": "Notice लोगों के किसी समूह के लिए छोटा, औपचारिक संदेश है। इसमें स्कूल का नाम, NOTICE शब्द, तारीख़, शीर्षक, विवरण (क्या, कौन, कब, कहाँ, कैसे भाग लें) और आख़िर में लिखने वाले का नाम और पद होता है। इसे एक box में लिखते हैं, छोटे वाक्य रखते हैं, और इसमें अभिवादन या \"Yours lovingly\" नहीं होता।"
      }
     },
     {
@@ -591,83 +783,83 @@
      "items": [
       {
        "q": {
-        "en": "What must the details in a notice tell?",
-        "hi": "सूचना के विवरण में क्या बताना ज़रूरी है?"
+        "en": "Which of these does a notice NOT have?",
+        "hi": "इनमें से notice में क्या नहीं होता?"
        },
        "options": [
         {
-         "en": "What, when and where",
-         "hi": "क्या, कब और कहाँ"
+         "en": "A greeting like \"Dear Riya,\"",
+         "hi": "\"Dear Riya,\" जैसा अभिवादन"
         },
         {
-         "en": "A long story",
-         "hi": "एक लंबी कहानी"
+         "en": "A heading",
+         "hi": "शीर्षक"
         },
         {
-         "en": "Only the writer's wish",
-         "hi": "सिर्फ़ लिखने वाले की इच्छा"
+         "en": "The date",
+         "hi": "तारीख़"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Readers need to know what is happening, when and where.",
-        "hi": "पाठकों को जानना होता है कि क्या हो रहा है, कब और कहाँ।"
-       },
        "wrong": [
         "",
         {
-         "en": "A notice must be short. A long story is not needed.",
-         "hi": "सूचना छोटी होनी चाहिए। लंबी कहानी की ज़रूरत नहीं।"
+         "en": "A notice does have a heading.",
+         "hi": "Notice में शीर्षक होता है।"
         },
         {
-         "en": "A notice is for the group, not for the writer's own wish.",
-         "hi": "सूचना समूह के लिए होती है, लिखने वाले की अपनी इच्छा के लिए नहीं।"
+         "en": "A notice does have the date.",
+         "hi": "Notice में तारीख़ होती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A notice speaks to a whole group, so it has no personal greeting.",
+        "hi": "Notice पूरे समूह से बात करता है, इसलिए इसमें निजी अभिवादन नहीं होता।"
+       }
       },
       {
        "q": {
-        "en": "How many words should a notice usually have?",
-        "hi": "सूचना में आम तौर पर कितने शब्द होने चाहिए?"
+        "en": "Why does a notice end with the writer's name and post?",
+        "hi": "Notice लिखने वाले के नाम और पद पर क्यों ख़त्म होता है?"
        },
        "options": [
         {
-         "en": "About 50",
-         "hi": "लगभग 50"
+         "en": "To make it look long",
+         "hi": "उसे लंबा दिखाने के लिए"
         },
         {
-         "en": "About 500",
-         "hi": "लगभग 500"
+         "en": "So readers know who gave it and whom to ask",
+         "hi": "ताकि पढ़ने वाले जानें किसने दिया और किससे पूछें"
         },
         {
-         "en": "Only 2",
-         "hi": "सिर्फ़ 2"
+         "en": "Because it is a letter",
+         "hi": "क्योंकि यह पत्र है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "A notice is short, about fifty words.",
-        "hi": "सूचना छोटी होती है, लगभग पचास शब्द।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "A notice should be short, not long.",
+         "hi": "Notice छोटा होना चाहिए, लंबा नहीं।"
+        },
         "",
         {
-         "en": "500 words is far too long for a notice board.",
-         "hi": "500 शब्द सूचना-पट के लिए बहुत लंबे हैं।"
-        },
-        {
-         "en": "Two words cannot give the date, time and place.",
-         "hi": "दो शब्दों में दिनांक, समय और स्थान नहीं आ सकते।"
+         "en": "A notice is not a letter.",
+         "hi": "Notice पत्र नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The name and post show who is responsible.",
+        "hi": "नाम और पद दिखाते हैं कि ज़िम्मेदार कौन है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write a notice of your own for a class picnic. Which details must it include?",
-      "hi": "कक्षा की पिकनिक के लिए अपनी सूचना लिखो। उसमें कौन-से विवरण ज़रूर होंगे?"
+      "en": "Press Start again and try the weak choices to see why they fail. Then write a notice for a \"Clean Classroom Week\" in your school.",
+      "hi": "Start again दबाओ और कमज़ोर विकल्प चुनकर देखो वे क्यों ठीक नहीं। फिर अपने स्कूल के \"Clean Classroom Week\" के लिए notice लिखो।"
      }
     }
    ]

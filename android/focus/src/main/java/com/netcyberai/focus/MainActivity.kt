@@ -41,7 +41,7 @@ class MainActivity : Activity() {
     private var askOff = false
 
     // "Turn on" (C538, founder 21 Nov: fewer steps): the app opens each phone screen in turn and reads the step aloud; the
-    // parent only switches NetCyberAI Focus on and presses Back. [lastAsked] is the screen just opened; coming back with
+    // parent only switches Focus Lock on and presses Back. [lastAsked] is the screen just opened; coming back with
     // it still off stops the run and shows help ([stuck]) instead of opening it again and again.
     private var flow = false
     private var lastAsked: String? = null

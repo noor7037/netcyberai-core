@@ -52,66 +52,87 @@
   {
    "id": "c07-mathematics-gegp1-ch04-l-pattern",
    "topic": "4.1",
-   "template": "pattern",
+   "template": "expr-scale",
    "title": {
     "en": "Matchsticks in L shapes",
-    "hi": "L आकृतियों में तीलियाँ"
+    "hi": "L आकार में तीलियाँ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "kind": "numbers",
-    "seed": [
-     2,
-     4,
-     6,
-     8
-    ],
-    "rule": "+2",
-    "show": 4
+    "mode": "sequence",
+    "rule": "2n",
+    "picture": "L",
+    "show": 3,
+    "max": 12
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "kind": "predict",
      "say": {
-      "en": "One L uses 2 sticks, two Ls use 4. Type how many sticks 5 Ls need, and tap Check.",
-      "hi": "एक L में 2 तीलियाँ, दो L में 4। 5 L के लिए कितनी तीलियाँ लगेंगी, लिखो और जाँचो दबाओ।"
+      "en": "One L uses 2 sticks. Step 3 has 3 Ls. How many sticks will step 4 need?",
+      "hi": "एक L में 2 तीलियाँ। क़दम 3 में 3 L हैं। क़दम 4 में कितनी तीलियाँ लगेंगी?"
+     },
+     "options": [
+      {
+       "id": "8",
+       "en": "8 sticks",
+       "hi": "8 तीलियाँ"
+      },
+      {
+       "id": "6",
+       "en": "6 sticks",
+       "hi": "6 तीलियाँ"
+      },
+      {
+       "id": "10",
+       "en": "10 sticks",
+       "hi": "10 तीलियाँ"
+      }
+     ],
+     "answer": "8"
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "step:4",
+     "say": {
+      "en": "Show step 4 and count.",
+      "hi": "क़दम 4 दिखाओ और गिनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "How many sticks will 20 Ls need?",
-      "hi": "20 L के लिए कितनी तीलियाँ लगेंगी?"
+      "en": "How many sticks will 10 Ls need?",
+      "hi": "10 L में कितनी तीलियाँ लगेंगी?"
      },
      "options": [
       {
-       "id": "a",
-       "en": "40 sticks",
-       "hi": "40 तीलियाँ"
-      },
-      {
-       "id": "b",
-       "en": "22 sticks",
-       "hi": "22 तीलियाँ"
-      },
-      {
-       "id": "c",
+       "id": "20",
        "en": "20 sticks",
        "hi": "20 तीलियाँ"
+      },
+      {
+       "id": "12",
+       "en": "12 sticks",
+       "hi": "12 तीलियाँ"
+      },
+      {
+       "id": "18",
+       "en": "18 sticks",
+       "hi": "18 तीलियाँ"
       }
      ],
-     "answer": "a"
+     "answer": "20"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "slider:n",
+     "expect": "term:10:20",
      "say": {
-      "en": "Type the number of sticks for 6 Ls.",
-      "hi": "6 L के लिए तीलियों की संख्या लिखो।"
+      "en": "Move the slider to step 10 and check.",
+      "hi": "स्लाइडर से क़दम 10 पर जाओ और जाँचो।"
      }
     },
     {
@@ -119,8 +140,8 @@
      "target": "rule",
      "expect": "rule-found",
      "say": {
-      "en": "Pick the rule that makes this pattern.",
-      "hi": "वह नियम चुनो जिससे यह पैटर्न बनता है।"
+      "en": "Show the rule.",
+      "hi": "नियम दिखाओ।"
      }
     },
     {
@@ -165,8 +186,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: extend the pattern to 10 terms. Check that each one equals 2 × its position.",
-      "hi": "आज़माओ: पैटर्न 10 पदों तक बढ़ाओ। जाँचो कि हर पद 2 × उसका स्थान है।"
+      "en": "Look at step 12. Then say the rule in words: how many sticks for any number of Ls?",
+      "hi": "क़दम 12 देखो। फिर नियम शब्दों में बोलो: कितने भी L के लिए कितनी तीलियाँ?"
      }
     }
    ]
@@ -174,103 +195,52 @@
   {
    "id": "c07-mathematics-gegp1-ch04-situations",
    "topic": "4.2",
-   "template": "match",
+   "template": "expr-scale",
    "title": {
-    "en": "Write the expression",
-    "hi": "व्यंजक लिखो"
+    "en": "Stories into expressions",
+    "hi": "कहानी से व्यंजक"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "pairs": [
+    "mode": "letters",
+    "letters": [
+     "r"
+    ],
+    "min": 5,
+    "max": 15,
+    "start": 10,
+    "rows": [
      {
       "id": "older",
-      "left": {
-       "en": "Meena is 3 years older than Raju, who is r years old. Meena's age:",
-       "hi": "मीना, राजू से 3 साल बड़ी है, राजू r साल का है। मीना की उम्र:"
-      },
-      "right": {
-       "en": "r + 3",
-       "hi": "r + 3"
-      },
-      "why": {
-       "en": "Older means add the gap to Raju's age.",
-       "hi": "बड़ी का अर्थ है राजू की उम्र में अंतर जोड़ो।"
+      "left": "r + 3",
+      "say": {
+       "en": "Ravi is r years old. Meher is 3 years older. Meher's age:",
+       "hi": "रवि r साल का है। मेहर 3 साल बड़ी है। मेहर की उम्र:"
       }
      },
      {
       "id": "ago",
-      "left": {
-       "en": "Raju's age 5 years ago",
-       "hi": "5 साल पहले राजू की उम्र"
-      },
-      "right": {
-       "en": "r − 5",
-       "hi": "r − 5"
-      },
-      "why": {
-       "en": "Five years ago he was 5 years younger.",
-       "hi": "पाँच साल पहले वह 5 साल छोटा था।"
+      "left": "r - 5",
+      "say": {
+       "en": "Ravi's age 5 years ago:",
+       "hi": "5 साल पहले रवि की उम्र:"
       }
      },
      {
       "id": "pens",
-      "left": {
-       "en": "Cost of p pens at ₹10 each",
-       "hi": "₹10 वाले p पेन का दाम"
-      },
-      "right": {
-       "en": "10 × p",
-       "hi": "10 × p"
-      },
-      "why": {
-       "en": "Each pen costs 10, and there are p pens.",
-       "hi": "हर पेन 10 का है, और p पेन हैं।"
+      "left": "7r",
+      "say": {
+       "en": "Cost of r pens at ₹7 each, in rupees:",
+       "hi": "₹7 वाले r पेन की क़ीमत, रुपये में:"
       }
      },
      {
-      "id": "share",
-      "left": {
-       "en": "₹m shared equally by 4 friends: each gets",
-       "hi": "₹m चार दोस्तों में बराबर बाँटा: हर एक को"
-      },
-      "right": {
-       "en": "m ÷ 4",
-       "hi": "m ÷ 4"
-      },
-      "why": {
-       "en": "Sharing equally means dividing.",
-       "hi": "बराबर बाँटने का अर्थ है भाग देना।"
-      }
-     },
-     {
-      "id": "square",
-      "left": {
-       "en": "Perimeter of a square of side s",
-       "hi": "s भुजा वाले वर्ग का परिमाप"
-      },
-      "right": {
-       "en": "4 × s",
-       "hi": "4 × s"
-      },
-      "why": {
-       "en": "A square has 4 equal sides.",
-       "hi": "वर्ग की 4 बराबर भुजाएँ होती हैं।"
-      }
-     },
-     {
-      "id": "legs",
-      "left": {
-       "en": "Legs on h hens and c cows",
-       "hi": "h मुर्गियों और c गायों के पैर"
-      },
-      "right": {
-       "en": "2 × h + 4 × c",
-       "hi": "2 × h + 4 × c"
-      },
-      "why": {
-       "en": "A hen has 2 legs, a cow has 4.",
-       "hi": "मुर्गी के 2 पैर, गाय के 4।"
+      "id": "wheels",
+      "left": "2r",
+      "say": {
+       "en": "Wheels on r bicycles:",
+       "hi": "r साइकिलों के पहिए:"
       }
      }
     ]
@@ -278,61 +248,86 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:older",
-     "expect": "matched:older",
+     "target": "slider:r",
+     "expect": "moved",
      "say": {
-      "en": "Tap Meena's age and find its expression.",
-      "hi": "मीना की उम्र छुओ और उसका व्यंजक ढूँढो।"
+      "en": "Move the slider to change Ravi's age r. Watch Meher's bar grow with it.",
+      "hi": "स्लाइडर से रवि की उम्र r बदलो। देखो मेहर की पट्टी उसके साथ बढ़ती है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Raju is r years old. What was his age 5 years ago?",
-      "hi": "राजू r साल का है। 5 साल पहले उसकी उम्र क्या थी?"
+      "en": "If Ravi is 12, how old is Meher?",
+      "hi": "अगर रवि 12 साल का है, तो मेहर कितने साल की है?"
      },
      "options": [
       {
-       "id": "a",
-       "en": "r − 5 years",
-       "hi": "r − 5 साल"
+       "id": "15",
+       "en": "15",
+       "hi": "15 साल"
       },
       {
-       "id": "b",
-       "en": "r + 5 years",
-       "hi": "r + 5 साल"
+       "id": "9",
+       "en": "9",
+       "hi": "9 साल"
       },
       {
-       "id": "c",
-       "en": "5 × r years",
-       "hi": "5 × r साल"
+       "id": "36",
+       "en": "36",
+       "hi": "36 साल"
       }
      ],
-     "answer": "a"
+     "answer": "15"
     },
     {
      "kind": "do",
-     "target": "left:ago",
-     "expect": "matched:ago",
+     "target": "slider:r",
+     "expect": "value:15",
      "say": {
-      "en": "Now match Raju's age 5 years ago.",
-      "hi": "अब 5 साल पहले राजू की उम्र मिलाओ।"
+      "en": "Set r to 12 and read Meher's age.",
+      "hi": "r को 12 पर रखो और मेहर की उम्र पढ़ो।"
      }
     },
     {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "kind": "predict",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Which expression gives Ravi's age 5 years ago?",
+      "hi": "5 साल पहले रवि की उम्र किस व्यंजक से मिलेगी?"
+     },
+     "options": [
+      {
+       "id": "rm5",
+       "en": "r − 5",
+       "hi": "r − 5 वाला"
+      },
+      {
+       "id": "5mr",
+       "en": "5 − r",
+       "hi": "5 − r वाला"
+      },
+      {
+       "id": "rp5",
+       "en": "r + 5",
+       "hi": "r + 5 वाला"
+      }
+     ],
+     "answer": "rm5"
+    },
+    {
+     "kind": "do",
+     "target": "row:ago",
+     "expect": "row:ago",
+     "say": {
+      "en": "Pick story 2 and check.",
+      "hi": "कहानी 2 चुनो और जाँचो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A letter-number stands for a quantity we do not know or that can change. We write the same operations we would use with real numbers: add for \"older\", subtract for \"ago\", multiply for \"each\", divide for \"shared equally\".",
-      "hi": "अक्षर-संख्या ऐसी मात्रा के लिए होती है जो हमें पता नहीं या जो बदल सकती है। हम वही संक्रियाएँ लिखते हैं जो असली संख्याओं के साथ करते: \"बड़ा\" के लिए जोड़, \"पहले\" के लिए घटाना, \"हर एक\" के लिए गुणा, \"बराबर बाँटा\" के लिए भाग।"
+      "en": "A letter stands for a number that can change. r + 3 says \"3 more than r\", whatever r is. Years ago means fewer years, so subtract: r − 5. A number written next to a letter means multiply: 7r means 7 × r.",
+      "hi": "अक्षर उस संख्या की जगह है जो बदल सकती है। r + 3 का मतलब \"r से 3 ज़्यादा\", r कुछ भी हो। साल पहले यानी कम साल, इसलिए घटाओ: r − 5। अक्षर के साथ लिखी संख्या का मतलब गुणा: 7r यानी 7 × r।"
      }
     },
     {
@@ -340,38 +335,47 @@
      "items": [
       {
        "q": {
-        "en": "A bus has b passengers. At a stop, 6 get off and 9 get on. How many now?",
-        "hi": "एक बस में b यात्री हैं। एक स्टॉप पर 6 उतरते हैं और 9 चढ़ते हैं। अब कितने हैं?"
+        "en": "Diya buys r notebooks at ₹12 each. Which expression is the cost in rupees?",
+        "hi": "दीया ₹12 वाली r कॉपियाँ ख़रीदती है। क़ीमत रुपये में किस व्यंजक से?"
        },
        "options": [
-        "b − 6 + 9",
-        "b + 6 − 9",
-        "6 + 9 − b"
+        {
+         "en": "12r",
+         "hi": "12r वाला"
+        },
+        {
+         "en": "r + 12",
+         "hi": "r + 12 वाला"
+        },
+        {
+         "en": "12 − r",
+         "hi": "12 − r वाला"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "Getting off takes away 6, getting on adds 9.",
-        "hi": "उतरने पर 6 घटते हैं, चढ़ने पर 9 जुड़ते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "This adds the people who got off and removes those who got on: the signs are swapped.",
-         "hi": "इसमें उतरने वाले जोड़े और चढ़ने वाले घटाए गए: चिह्न उलट गए।"
+         "en": "Adding 12 is the cost of one more notebook, not of r notebooks.",
+         "hi": "12 जोड़ना एक और कॉपी की क़ीमत है, r कॉपियों की नहीं।"
         },
         {
-         "en": "This starts from 15 and takes away the passengers; it should start from b.",
-         "hi": "यह 15 से शुरू होकर यात्री घटाता है; इसे b से शुरू होना चाहिए।"
+         "en": "The cost grows with r; it does not go down.",
+         "hi": "क़ीमत r के साथ बढ़ती है; घटती नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "r notebooks at ₹12 each cost 12 × r = 12r rupees.",
+        "hi": "₹12 वाली r कॉपियाँ 12 × r = 12r रुपये की।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: make up a situation about your family's ages and write an expression for it.",
-      "hi": "आज़माओ: अपने परिवार की उम्रों पर एक स्थिति बनाओ और उसका व्यंजक लिखो।"
+      "en": "Try the pens and wheels stories. For each, set r to 10 and say the answer in words.",
+      "hi": "पेन और पहियों वाली कहानियाँ आज़माओ। हर एक में r को 10 पर रखकर उत्तर शब्दों में बोलो।"
      }
     }
    ]
@@ -379,156 +383,115 @@
   {
    "id": "c07-mathematics-gegp1-ch04-drop-times",
    "topic": "4.3",
-   "template": "match",
+   "template": "expr-scale",
    "title": {
-    "en": "Leaving out the × sign",
-    "hi": "× का चिह्न छोड़कर लिखना"
+    "en": "Dropping the × sign",
+    "hi": "× चिह्न हटाना"
    },
-   "minutes": 4,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "pairs": [
+    "mode": "letters",
+    "letters": [
+     "a"
+    ],
+    "min": 1,
+    "max": 8,
+    "start": 2,
+    "rows": [
      {
-      "id": "a",
-      "left": {
-       "en": "5 × a",
-       "hi": "5 × a"
-      },
-      "right": {
-       "en": "5a",
-       "hi": "5a"
-      },
-      "why": {
-       "en": "A number next to a letter means multiply.",
-       "hi": "अक्षर के पास लिखी संख्या का अर्थ गुणा।"
-      }
+      "id": "d1",
+      "left": "5 * a",
+      "right": "5a"
      },
      {
-      "id": "ab",
-      "left": {
-       "en": "a × b",
-       "hi": "a × b"
-      },
-      "right": {
-       "en": "ab",
-       "hi": "ab"
-      },
-      "why": {
-       "en": "Two letters side by side are multiplied.",
-       "hi": "साथ-साथ लिखे दो अक्षरों का गुणा होता है।"
-      }
+      "id": "d2",
+      "left": "a * 5",
+      "right": "5a"
      },
      {
-      "id": "br",
-      "left": {
-       "en": "3 × (x + 2)",
-       "hi": "3 × (x + 2)"
-      },
-      "right": {
-       "en": "3(x + 2)",
-       "hi": "3(x + 2)"
-      },
-      "why": {
-       "en": "A number before a bracket multiplies the bracket.",
-       "hi": "कोष्ठक से पहले की संख्या पूरे कोष्ठक से गुणा करती है।"
-      }
+      "id": "d3",
+      "left": "3 * (a + 2)",
+      "right": "3(a + 2)"
      },
      {
-      "id": "m",
-      "left": {
-       "en": "7 × m − 2",
-       "hi": "7 × m − 2"
-      },
-      "right": {
-       "en": "7m − 2",
-       "hi": "7m − 2"
-      },
-      "why": {
-       "en": "Only the × is dropped; − 2 stays.",
-       "hi": "केवल × हटता है; − 2 वैसा ही रहता है।"
-      }
-     },
-     {
-      "id": "pq",
-      "left": {
-       "en": "2 × p × q",
-       "hi": "2 × p × q"
-      },
-      "right": {
-       "en": "2pq",
-       "hi": "2pq"
-      },
-      "why": {
-       "en": "The number is written first, then the letters.",
-       "hi": "पहले संख्या लिखते हैं, फिर अक्षर।"
-      }
-     },
-     {
-      "id": "y",
-      "left": {
-       "en": "1 × y",
-       "hi": "1 × y"
-      },
-      "right": {
-       "en": "y",
-       "hi": "y"
-      },
-      "why": {
-       "en": "One times anything is itself, so we just write y.",
-       "hi": "किसी भी चीज़ का 1 गुना वही होता है, इसलिए बस y लिखते हैं।"
-      }
+      "id": "d4",
+      "left": "3a + 2",
+      "right": "3(a + 2)"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:a",
-     "expect": "matched:a",
+     "target": "slider:a",
+     "expect": "always:d1",
      "say": {
-      "en": "Tap 5 × a and find its short form.",
-      "hi": "5 × a छुओ और उसका छोटा रूप ढूँढो।"
+      "en": "Move the slider through several values of a. Do the two lanes always end together?",
+      "hi": "स्लाइडर से a के कई मान आज़माओ। क्या दोनों लेन हमेशा साथ ख़त्म होती हैं?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "row:d2",
+     "expect": "row:d2",
+     "say": {
+      "en": "Pick a × 5 and 5a.",
+      "hi": "a × 5 और 5a चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "always:d2",
+     "say": {
+      "en": "Try several values again.",
+      "hi": "फिर से कई मान आज़माओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "If a = 4, what is the value of 5a?",
-      "hi": "अगर a = 4, तो 5a का मान क्या है?"
+      "en": "Is 3a + 2 the same as 3(a + 2)?",
+      "hi": "क्या 3a + 2 और 3(a + 2) एक ही हैं?"
      },
      "options": [
       {
-       "id": "20",
-       "en": "20",
-       "hi": "20 होगा"
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
       },
       {
-       "id": "54",
-       "en": "54",
-       "hi": "54 होगा"
-      },
-      {
-       "id": "9",
-       "en": "9",
-       "hi": "9 होगा"
+       "id": "yes",
+       "en": "Yes, the bracket does not matter",
+       "hi": "हाँ, कोष्ठक से फ़र्क़ नहीं पड़ता"
       }
      ],
-     "answer": "20"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "row:d4",
+     "expect": "row:d4",
      "say": {
-      "en": "Match all the others and tap Check.",
-      "hi": "बाक़ी सब मिलाओ और जाँचो दबाओ।"
+      "en": "Pick 3a + 2 and 3(a + 2).",
+      "hi": "3a + 2 और 3(a + 2) चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "differ:d4",
+     "say": {
+      "en": "Move the slider and compare the lanes.",
+      "hi": "स्लाइडर चलाओ और लेन की तुलना करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In algebra we usually leave out the × sign between a number and a letter, or between letters. So 5a means 5 × a. With a = 4, 5a = 20, not 54. We write the number first: 2pq, not pq2.",
-      "hi": "बीजगणित में संख्या और अक्षर के बीच, या अक्षरों के बीच, × का चिह्न अक्सर नहीं लिखते। इसलिए 5a का अर्थ 5 × a है। a = 4 हो तो 5a = 20, 54 नहीं। संख्या पहले लिखते हैं: 2pq, pq2 नहीं।"
+      "en": "5 × a is written 5a, with the number first. a × 5 is also 5a. When a number multiplies a bracket, the bracket must stay: 3 × (a + 2) is 3(a + 2), three copies of a + 2. Dropping the bracket gives 3a + 2, which is a different expression: it adds only one 2.",
+      "hi": "5 × a को 5a लिखते हैं, संख्या पहले। a × 5 भी 5a है। जब कोई संख्या कोष्ठक से गुणा करे तो कोष्ठक रहना चाहिए: 3 × (a + 2) यानी 3(a + 2), a + 2 की तीन प्रतियाँ। कोष्ठक हटाने पर 3a + 2 मिलता है, जो अलग व्यंजक है: इसमें 2 सिर्फ़ एक बार जुड़ता है।"
      }
     },
     {
@@ -536,38 +499,47 @@
      "items": [
       {
        "q": {
-        "en": "What is 3b when b = 7?",
-        "hi": "b = 7 हो तो 3b कितना है?"
+        "en": "How is 4 × (b + 1) written without the × sign?",
+        "hi": "4 × (b + 1) को × चिह्न के बिना कैसे लिखेंगे?"
        },
        "options": [
-        "21",
-        "37",
-        "10"
+        {
+         "en": "4(b + 1)",
+         "hi": "4(b + 1) वाला"
+        },
+        {
+         "en": "4b + 1",
+         "hi": "4b + 1 वाला"
+        },
+        {
+         "en": "b4 + 1",
+         "hi": "b4 + 1 वाला"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "3b means 3 × b = 3 × 7 = 21.",
-        "hi": "3b का अर्थ 3 × b = 3 × 7 = 21।"
-       },
        "wrong": [
         "",
         {
-         "en": "37 puts the digits side by side; 3b means multiply.",
-         "hi": "37 में अंक साथ-साथ रख दिए; 3b का अर्थ गुणा है।"
+         "en": "That drops the bracket, so the 1 is added only once.",
+         "hi": "इसमें कोष्ठक छूट गया, तो 1 सिर्फ़ एक बार जुड़ता है।"
         },
         {
-         "en": "10 adds 3 + 7, but there is no + between 3 and b.",
-         "hi": "10 में 3 + 7 जोड़ा, पर 3 और b के बीच + नहीं है।"
+         "en": "The number is written before the letter, and the bracket stays.",
+         "hi": "संख्या अक्षर से पहले लिखते हैं, और कोष्ठक रहता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Keep the bracket and put the number in front: 4(b + 1).",
+        "hi": "कोष्ठक रखो और संख्या आगे लिखो: 4(b + 1)।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: write the short form of 4 × n × n × 1 and of 6 × (k − 1).",
-      "hi": "आज़माओ: 4 × n × n × 1 और 6 × (k − 1) का छोटा रूप लिखो।"
+      "en": "Look at 3 × (a + 2) and 3(a + 2): the bars come in three copies of a + 2. Count the blocks of 1.",
+      "hi": "3 × (a + 2) और 3(a + 2) देखो: पट्टियाँ a + 2 की तीन प्रतियों में आती हैं। 1 वाले ब्लॉक गिनो।"
      }
     }
    ]
@@ -575,194 +547,123 @@
   {
    "id": "c07-mathematics-gegp1-ch04-like-terms",
    "topic": "4.4",
-   "template": "sort",
+   "template": "expr-scale",
    "title": {
-    "en": "Sort the like terms",
-    "hi": "समान पद छाँटो"
+    "en": "Collect like terms",
+    "hi": "समान पद इकट्ठा करो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "x",
-      "label": {
-       "en": "x terms",
-       "hi": "x वाले पद"
-      }
-     },
-     {
-      "id": "y",
-      "label": {
-       "en": "y terms",
-       "hi": "y वाले पद"
-      }
-     },
-     {
-      "id": "n",
-      "label": {
-       "en": "Number terms",
-       "hi": "संख्या वाले पद"
-      }
-     }
+    "mode": "letters",
+    "letters": [
+     "x",
+     "y"
     ],
-    "cards": [
+    "min": 1,
+    "max": 6,
+    "start": 2,
+    "collect": true,
+    "rows": [
      {
-      "id": "a",
-      "text": {
-       "en": "3x",
-       "hi": "3x"
-      },
-      "bin": "x",
-      "why": {
-       "en": "3 lots of x.",
-       "hi": "x के 3 गुना।"
-      }
+      "id": "l1",
+      "left": "3x + 7y - 5 + x + 2y",
+      "right": "4x + 9y - 5"
      },
      {
-      "id": "b",
-      "text": {
-       "en": "−5",
-       "hi": "−5"
-      },
-      "bin": "n",
-      "why": {
-       "en": "Just a number.",
-       "hi": "केवल एक संख्या।"
-      }
-     },
-     {
-      "id": "c",
-      "text": {
-       "en": "7y",
-       "hi": "7y"
-      },
-      "bin": "y",
-      "why": {
-       "en": "7 lots of y.",
-       "hi": "y के 7 गुना।"
-      }
-     },
-     {
-      "id": "d",
-      "text": {
-       "en": "x",
-       "hi": "x"
-      },
-      "bin": "x",
-      "why": {
-       "en": "x on its own is 1x.",
-       "hi": "अकेला x यानी 1x।"
-      }
-     },
-     {
-      "id": "e",
-      "text": {
-       "en": "2",
-       "hi": "2"
-      },
-      "bin": "n",
-      "why": {
-       "en": "Just a number.",
-       "hi": "केवल एक संख्या।"
-      }
-     },
-     {
-      "id": "f",
-      "text": {
-       "en": "−2y",
-       "hi": "−2y"
-      },
-      "bin": "y",
-      "why": {
-       "en": "Minus 2 lots of y.",
-       "hi": "y के 2 गुना घटाने वाला पद।"
-      }
-     },
-     {
-      "id": "g",
-      "text": {
-       "en": "4x",
-       "hi": "4x"
-      },
-      "bin": "x",
-      "why": {
-       "en": "4 lots of x.",
-       "hi": "x के 4 गुना।"
-      }
-     },
-     {
-      "id": "h",
-      "text": {
-       "en": "y",
-       "hi": "y"
-      },
-      "bin": "y",
-      "why": {
-       "en": "y on its own is 1y.",
-       "hi": "अकेला y यानी 1y।"
-      }
+      "id": "l2",
+      "left": "2x + 3y",
+      "right": "5xy"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:a",
-     "expect": "correct:a",
+     "target": "collect",
+     "expect": "collected",
      "say": {
-      "en": "Tap 3x and put it with its kind.",
-      "hi": "3x छुओ और उसे उसके प्रकार के साथ रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:f",
-     "expect": "correct:f",
-     "say": {
-      "en": "Now sort −2y.",
-      "hi": "अब −2y छाँटो।"
+      "en": "Tap Collect like terms. Watch the x bars, the y bars and the number blocks.",
+      "hi": "\"समान पद इकट्ठा करो\" दबाओ। x की पट्टियाँ, y की पट्टियाँ और संख्या वाले ब्लॉक देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "After sorting, what do the x terms 3x, x and 4x add up to?",
-      "hi": "छाँटने के बाद x वाले पद 3x, x और 4x मिलकर कितने होंगे?"
+      "en": "After collecting, how many x bars are together?",
+      "hi": "इकट्ठा करने के बाद कितनी x पट्टियाँ साथ हैं?"
      },
      "options": [
       {
-       "id": "a",
-       "en": "8x",
-       "hi": "8x होंगे"
+       "id": "4",
+       "en": "4",
+       "hi": "4 पट्टियाँ"
       },
       {
-       "id": "b",
-       "en": "7x",
-       "hi": "7x होंगे"
+       "id": "3",
+       "en": "3",
+       "hi": "3 पट्टियाँ"
       },
       {
-       "id": "c",
-       "en": "12x",
-       "hi": "12x होंगे"
+       "id": "5",
+       "en": "5",
+       "hi": "5 पट्टियाँ"
       }
      ],
-     "answer": "a"
+     "answer": "4"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider:x",
+     "expect": "always:l1",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Change x. Do the two lanes stay the same length?",
+      "hi": "x बदलो। क्या दोनों लेन बराबर लंबी रहती हैं?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Can 2x + 3y be written as 5xy?",
+      "hi": "क्या 2x + 3y को 5xy लिख सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
+      },
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "row:l2",
+     "expect": "row:l2",
+     "say": {
+      "en": "Pick 2x + 3y and 5xy.",
+      "hi": "2x + 3y और 5xy चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:y",
+     "expect": "differ:l2",
+     "say": {
+      "en": "Change y and compare.",
+      "hi": "y बदलो और तुलना करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Like terms have the same letter part, so they can be added like counting the same thing: 3x + x + 4x = 8x, and 7y − 2y + y = 6y. Number terms add too: 2 − 5 = −3. Unlike terms, like x and y, cannot be joined into one term.",
-      "hi": "समान पदों का अक्षर वाला भाग एक जैसा होता है, इसलिए उन्हें एक ही चीज़ गिनने की तरह जोड़ सकते हैं: 3x + x + 4x = 8x, और 7y − 2y + y = 6y। संख्या वाले पद भी जुड़ते हैं: 2 − 5 = −3। असमान पद, जैसे x और y, एक पद में नहीं मिल सकते।"
+      "en": "Like terms have the same letter part: 3x and x are like terms, so 3x + x = 4x. 7y and 2y make 9y. The number −5 stays on its own. x terms and y terms are unlike: 2x + 3y cannot be joined into one term, and it is not 5xy.",
+      "hi": "समान पदों का अक्षर वाला हिस्सा एक जैसा होता है: 3x और x समान पद हैं, इसलिए 3x + x = 4x। 7y और 2y मिलकर 9y। संख्या −5 अकेली रहती है। x वाले और y वाले पद असमान हैं: 2x + 3y को एक पद में नहीं जोड़ सकते, और ये 5xy नहीं है।"
      }
     },
     {
@@ -770,38 +671,47 @@
      "items": [
       {
        "q": {
-        "en": "What is 3x + 2y + x simplified?",
-        "hi": "3x + 2y + x का सरल रूप क्या है?"
+        "en": "Which pair are like terms?",
+        "hi": "कौन-सी जोड़ी समान पदों की है?"
        },
        "options": [
-        "4x + 2y",
-        "6xy",
-        "5x + y"
+        {
+         "en": "5y and −2y",
+         "hi": "5y और −2y"
+        },
+        {
+         "en": "5y and 5x",
+         "hi": "5y और 5x"
+        },
+        {
+         "en": "3x and 3",
+         "hi": "3x और 3"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "Only the x terms join: 3x + x = 4x. 2y stays.",
-        "hi": "केवल x वाले पद जुड़ते हैं: 3x + x = 4x। 2y वैसा ही रहता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "x and y are unlike terms; adding them does not make xy.",
-         "hi": "x और y असमान पद हैं; जोड़ने से xy नहीं बनता।"
+         "en": "The numbers match but the letters differ: unlike terms.",
+         "hi": "संख्याएँ एक हैं पर अक्षर अलग: असमान पद।"
         },
         {
-         "en": "This moves the 2 from the y term to the x term; letters keep their own numbers.",
-         "hi": "इसमें y के 2 को x में डाल दिया; हर अक्षर की संख्या उसी की रहती है।"
+         "en": "3 has no letter part, so it is not like 3x.",
+         "hi": "3 में अक्षर नहीं है, इसलिए ये 3x जैसा नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "5y and −2y both have the letter part y.",
+        "hi": "5y और −2y दोनों का अक्षर वाला हिस्सा y है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: reset and sort again, then write the whole expression in its simplest form.",
-      "hi": "आज़माओ: रीसेट करके फिर छाँटो, फिर पूरे व्यंजक को सबसे सरल रूप में लिखो।"
+      "en": "Move both sliders. In the first row, the lanes always end together; in the second, almost never.",
+      "hi": "दोनों स्लाइडर चलाओ। पहली पंक्ति में लेन हमेशा साथ ख़त्म होती हैं; दूसरी में लगभग कभी नहीं।"
      }
     }
    ]
@@ -809,150 +719,125 @@
   {
    "id": "c07-mathematics-gegp1-ch04-simplify",
    "topic": "4.4",
-   "template": "match",
+   "template": "expr-scale",
    "title": {
-    "en": "Simplify the expression",
-    "hi": "व्यंजक सरल करो"
+    "en": "Simplify and check with numbers",
+    "hi": "छोटा रूप बनाओ और संख्याओं से जाँचो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "pairs": [
+    "mode": "letters",
+    "letters": [
+     "a"
+    ],
+    "min": 1,
+    "max": 8,
+    "start": 2,
+    "collect": true,
+    "rows": [
      {
       "id": "s1",
-      "left": {
-       "en": "3a + 2a",
-       "hi": "3a + 2a"
-      },
-      "right": {
-       "en": "5a",
-       "hi": "5a"
-      },
-      "why": {
-       "en": "3 a's and 2 a's make 5 a's.",
-       "hi": "3 a और 2 a मिलकर 5 a।"
-      }
+      "left": "3a + 2a",
+      "right": "5a"
      },
      {
       "id": "s2",
-      "left": {
-       "en": "4b + 3 − b",
-       "hi": "4b + 3 − b"
-      },
-      "right": {
-       "en": "3b + 3",
-       "hi": "3b + 3"
-      },
-      "why": {
-       "en": "4b − b = 3b; the 3 is a number term.",
-       "hi": "4b − b = 3b; 3 संख्या वाला पद है।"
-      }
+      "left": "4a + 3 - a",
+      "right": "3a + 3"
      },
      {
       "id": "s3",
-      "left": {
-       "en": "2(p + 3)",
-       "hi": "2(p + 3)"
-      },
-      "right": {
-       "en": "2p + 6",
-       "hi": "2p + 6"
-      },
-      "why": {
-       "en": "Multiply both p and 3 by 2.",
-       "hi": "p और 3 दोनों को 2 से गुणा करो।"
-      }
+      "left": "2(a + 3)",
+      "right": "2a + 6"
      },
      {
       "id": "s4",
-      "left": {
-       "en": "5m − 2m + m",
-       "hi": "5m − 2m + m"
-      },
-      "right": {
-       "en": "4m",
-       "hi": "4m"
-      },
-      "why": {
-       "en": "5 − 2 + 1 = 4.",
-       "hi": "5 − 2 + 1 = 4।"
-      }
-     },
-     {
-      "id": "s5",
-      "left": {
-       "en": "x + y + x − y",
-       "hi": "x + y + x − y"
-      },
-      "right": {
-       "en": "2x",
-       "hi": "2x"
-      },
-      "why": {
-       "en": "y and −y cancel out.",
-       "hi": "y और −y कट जाते हैं।"
-      }
+      "left": "2(a + 3)",
+      "right": "2a + 3"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:s1",
-     "expect": "matched:s1",
+     "target": "slider:a",
+     "expect": "always:s1",
      "say": {
-      "en": "Tap 3a + 2a and find its simplest form.",
-      "hi": "3a + 2a छुओ और उसका सबसे सरल रूप ढूँढो।"
+      "en": "Move the slider: 3a + 2a and 5a for several values of a.",
+      "hi": "स्लाइडर चलाओ: a के कई मानों पर 3a + 2a और 5a।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "row:s2",
+     "expect": "row:s2",
+     "say": {
+      "en": "Pick 4a + 3 − a.",
+      "hi": "4a + 3 − a चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "collect",
+     "expect": "collected",
+     "say": {
+      "en": "Collect like terms. The red bar is the a that is taken away.",
+      "hi": "समान पद इकट्ठा करो। लाल पट्टी वो a है जो घटाया गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "always:s2",
+     "say": {
+      "en": "Check 3a + 3 with several values.",
+      "hi": "3a + 3 को कई मानों से जाँचो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What is 2(p + 3)?",
-      "hi": "2(p + 3) क्या है?"
+      "en": "2(a + 3) was simplified to 2a + 3. Is that right?",
+      "hi": "2(a + 3) को 2a + 3 लिखा गया। क्या ये सही है?"
      },
      "options": [
       {
-       "id": "a",
-       "en": "2p + 6",
-       "hi": "2p + 6 होगा"
+       "id": "no",
+       "en": "No, it should be 2a + 6",
+       "hi": "नहीं, 2a + 6 होना चाहिए"
       },
       {
-       "id": "b",
-       "en": "2p + 3",
-       "hi": "2p + 3 होगा"
-      },
-      {
-       "id": "c",
-       "en": "5p",
-       "hi": "5p होगा"
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
       }
      ],
-     "answer": "a"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "left:s3",
-     "expect": "matched:s3",
+     "target": "row:s4",
+     "expect": "row:s4",
      "say": {
-      "en": "Now match 2(p + 3).",
-      "hi": "अब 2(p + 3) की जोड़ी मिलाओ।"
+      "en": "Pick 2(a + 3) and 2a + 3.",
+      "hi": "2(a + 3) और 2a + 3 चुनो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "slider:a",
+     "expect": "differ:s4",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Move the slider: one value where they differ proves they are not the same.",
+      "hi": "स्लाइडर चलाओ: एक मान जहाँ ये अलग हों, साबित कर देता है कि ये एक नहीं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "To simplify, join like terms and open brackets. 2(p + 3) means two lots of (p + 3), which is p + 3 + p + 3 = 2p + 6. Check any answer by putting in a number: with p = 1, 2(1 + 3) = 8 and 2 + 6 = 8.",
-      "hi": "सरल करने के लिए समान पद जोड़ो और कोष्ठक खोलो। 2(p + 3) यानी (p + 3) दो बार, जो p + 3 + p + 3 = 2p + 6 है। किसी भी उत्तर को संख्या रखकर जाँचो: p = 1 हो तो 2(1 + 3) = 8 और 2 + 6 = 8।"
+      "en": "Simplifying keeps the value the same for every value of the letter. 4a + 3 − a = 3a + 3 because 4a − a = 3a. In 2(a + 3) both a and 3 are doubled: 2a + 6. To check a simplification, put in a few numbers; one number that gives different values shows a mistake.",
+      "hi": "छोटा रूप बनाने से अक्षर के हर मान पर मान वही रहता है। 4a + 3 − a = 3a + 3, क्योंकि 4a − a = 3a। 2(a + 3) में a और 3 दोनों दुगने होते हैं: 2a + 6। जाँचने के लिए कुछ संख्याएँ रखो; एक भी संख्या पर अलग मान आए तो ग़लती है।"
      }
     },
     {
@@ -960,38 +845,47 @@
      "items": [
       {
        "q": {
-        "en": "Which is the same as 3(k − 2)?",
-        "hi": "इनमें से कौन 3(k − 2) के बराबर है?"
+        "en": "Which is the simplest form of 5p + 4 − 2p − 1?",
+        "hi": "5p + 4 − 2p − 1 का सबसे छोटा रूप कौन-सा है?"
        },
        "options": [
-        "3k − 6",
-        "3k − 2",
-        "k − 6"
+        {
+         "en": "3p + 3",
+         "hi": "3p + 3 वाला"
+        },
+        {
+         "en": "7p + 3",
+         "hi": "7p + 3 वाला"
+        },
+        {
+         "en": "6p",
+         "hi": "6p वाला"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "Multiply both terms in the bracket by 3: 3 × k − 3 × 2.",
-        "hi": "कोष्ठक के दोनों पदों को 3 से गुणा करो: 3 × k − 3 × 2।"
-       },
        "wrong": [
         "",
         {
-         "en": "The 2 inside the bracket was not multiplied by 3.",
-         "hi": "कोष्ठक के भीतर के 2 को 3 से गुणा नहीं किया।"
+         "en": "2p is taken away, not added.",
+         "hi": "2p घटाया गया है, जोड़ा नहीं।"
         },
         {
-         "en": "The k was not multiplied by 3.",
-         "hi": "k को 3 से गुणा नहीं किया।"
+         "en": "p terms and numbers are unlike; they cannot join.",
+         "hi": "p वाले पद और संख्याएँ असमान हैं; ये नहीं जुड़ते।"
         }
-       ]
+       ],
+       "why": {
+        "en": "5p − 2p = 3p and 4 − 1 = 3, so 3p + 3.",
+        "hi": "5p − 2p = 3p और 4 − 1 = 3, इसलिए 3p + 3।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: test each pair with a value, like a = 2, to see the two sides are always equal.",
-      "hi": "आज़माओ: हर जोड़ी को किसी मान से जाँचो, जैसे a = 2, और देखो कि दोनों ओर हमेशा बराबर हैं।"
+      "en": "Try 2(a + 3) and 2a + 6: the bars show two copies of a + 3 next to two a bars and six blocks.",
+      "hi": "2(a + 3) और 2a + 6 आज़माओ: पट्टियाँ a + 3 की दो प्रतियाँ दिखाती हैं, बगल में दो a पट्टियाँ और छह ब्लॉक।"
      }
     }
    ]
@@ -999,165 +893,86 @@
   {
    "id": "c07-mathematics-gegp1-ch04-calendar",
    "topic": "4.5",
-   "template": "match",
+   "template": "expr-scale",
    "title": {
-    "en": "Secrets of a calendar square",
-    "hi": "कैलेंडर के वर्ग का रहस्य"
+    "en": "The calendar square trick",
+    "hi": "कैलेंडर के वर्ग की तरकीब"
    },
    "minutes": 6,
-   "level": "stretch",
+   "level": "core",
    "config": {
-    "pairs": [
-     {
-      "id": "tl",
-      "left": {
-       "en": "Top-left date of a 2 × 2 square",
-       "hi": "2 × 2 वर्ग की ऊपर-बाईं तारीख़"
-      },
-      "right": {
-       "en": "a",
-       "hi": "a"
-      },
-      "why": {
-       "en": "We call the first date a; it can be any date.",
-       "hi": "पहली तारीख़ को a कहते हैं; यह कोई भी तारीख़ हो सकती है।"
-      }
-     },
-     {
-      "id": "tr",
-      "left": {
-       "en": "Top-right date",
-       "hi": "ऊपर-दाईं तारीख़"
-      },
-      "right": {
-       "en": "a + 1",
-       "hi": "a + 1"
-      },
-      "why": {
-       "en": "The next day is one more.",
-       "hi": "अगला दिन एक ज़्यादा।"
-      }
-     },
-     {
-      "id": "bl",
-      "left": {
-       "en": "Bottom-left date",
-       "hi": "नीचे-बाईं तारीख़"
-      },
-      "right": {
-       "en": "a + 7",
-       "hi": "a + 7"
-      },
-      "why": {
-       "en": "One row down is one week later.",
-       "hi": "एक पंक्ति नीचे यानी एक हफ़्ते बाद।"
-      }
-     },
-     {
-      "id": "br",
-      "left": {
-       "en": "Bottom-right date",
-       "hi": "नीचे-दाईं तारीख़"
-      },
-      "right": {
-       "en": "a + 8",
-       "hi": "a + 8"
-      },
-      "why": {
-       "en": "A week and a day later.",
-       "hi": "एक हफ़्ता और एक दिन बाद।"
-      }
-     },
-     {
-      "id": "diag",
-      "left": {
-       "en": "Sum of either diagonal",
-       "hi": "किसी भी विकर्ण का योग"
-      },
-      "right": {
-       "en": "2a + 8",
-       "hi": "2a + 8"
-      },
-      "why": {
-       "en": "a + (a + 8) = 2a + 8 and (a + 1) + (a + 7) = 2a + 8.",
-       "hi": "a + (a + 8) = 2a + 8 और (a + 1) + (a + 7) = 2a + 8।"
-      }
-     },
-     {
-      "id": "all",
-      "left": {
-       "en": "Sum of all four dates",
-       "hi": "चारों तारीख़ों का योग"
-      },
-      "right": {
-       "en": "4a + 16",
-       "hi": "4a + 16"
-      },
-      "why": {
-       "en": "a + a + 1 + a + 7 + a + 8.",
-       "hi": "a + a + 1 + a + 7 + a + 8।"
-      }
-     }
-    ]
+    "mode": "calendar",
+    "size": 2,
+    "start": 3,
+    "days": 31
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:tr",
-     "expect": "matched:tr",
+     "target": "slider:a",
+     "expect": "moved",
      "say": {
-      "en": "In a calendar, take a 2 × 2 square with top-left date a. Match the top-right date.",
-      "hi": "कैलेंडर में एक 2 × 2 वर्ग लो जिसकी ऊपर-बाईं तारीख़ a है। ऊपर-दाईं तारीख़ मिलाओ।"
+      "en": "Move the 2 × 2 square around the month with the slider.",
+      "hi": "स्लाइडर से 2 × 2 वर्ग को महीने में घुमाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:bl",
-     "expect": "matched:bl",
+     "target": "add",
+     "expect": "rule",
      "say": {
-      "en": "Now the date just below a. How many days later is it?",
-      "hi": "अब a के ठीक नीचे वाली तारीख़। वह कितने दिन बाद है?"
+      "en": "Add the four dates. Compare with 4a + 16.",
+      "hi": "चारों तारीख़ें जोड़ो। 4a + 16 से मिलाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In the square 5, 6, 12, 13, the diagonals add to 5 + 13 and 6 + 12. What do you notice?",
-      "hi": "वर्ग 5, 6, 12, 13 में विकर्णों का योग 5 + 13 और 6 + 12 है। तुम्हें क्या दिखता है?"
+      "en": "Move the square so that a = 10. What will the four dates add up to?",
+      "hi": "वर्ग ऐसे रखो कि a = 10 हो। चारों तारीख़ों का योग क्या होगा?"
      },
      "options": [
       {
-       "id": "same",
-       "en": "Both are 18",
-       "hi": "दोनों 18 हैं"
+       "id": "56",
+       "en": "56",
+       "hi": "योग 56"
       },
       {
-       "id": "diff",
-       "en": "They are different",
-       "hi": "दोनों अलग हैं"
+       "id": "40",
+       "en": "40",
+       "hi": "योग 40"
       },
       {
-       "id": "luck",
-       "en": "Equal only for this square",
-       "hi": "केवल इसी वर्ग में बराबर"
+       "id": "44",
+       "en": "44",
+       "hi": "योग 44"
       }
      ],
-     "answer": "same"
+     "answer": "56"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "slider:a",
+     "expect": "sum:56",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Set a to 10 and read the sum.",
+      "hi": "a को 10 पर रखो और योग पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "diag",
+     "expect": "corners",
+     "say": {
+      "en": "Show the corner pairs.",
+      "hi": "कोनों के जोड़े दिखाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Using the letter a for the top-left date, the other dates are a + 1, a + 7 and a + 8, because a week has 7 days. Both diagonals add up to 2a + 8. Since this is true for every value of a, the diagonal sums are equal in every 2 × 2 square, not just by luck.",
-      "hi": "ऊपर-बाईं तारीख़ के लिए अक्षर a लेने पर बाक़ी तारीख़ें a + 1, a + 7 और a + 8 हैं, क्योंकि हफ़्ते में 7 दिन होते हैं। दोनों विकर्णों का योग 2a + 8 है। यह a के हर मान के लिए सच है, इसलिए हर 2 × 2 वर्ग में विकर्णों के योग बराबर होते हैं, संयोग से नहीं।"
+      "en": "If the top-left date is a, the next date is a + 1, the date below is a + 7 (one week later) and the last is a + 8. Their sum is a + (a + 1) + (a + 7) + (a + 8) = 4a + 16 for every square. The opposite corners both add to 2a + 8.",
+      "hi": "अगर ऊपर-बाईं तारीख़ a है, तो अगली a + 1, नीचे वाली a + 7 (एक हफ़्ता बाद) और आख़िरी a + 8। इनका योग a + (a + 1) + (a + 7) + (a + 8) = 4a + 16, हर वर्ग के लिए। आमने-सामने के कोने दोनों 2a + 8 बनाते हैं।"
      }
     },
     {
@@ -1165,38 +980,47 @@
      "items": [
       {
        "q": {
-        "en": "In a 2 × 2 calendar square, the sum of all four dates is 64. What is the top-left date?",
-        "hi": "एक 2 × 2 कैलेंडर वर्ग की चारों तारीख़ों का योग 64 है। ऊपर-बाईं तारीख़ क्या है?"
+        "en": "A 2 × 2 square adds up to 76. What is its top-left date?",
+        "hi": "एक 2 × 2 वर्ग का योग 76 है। उसकी ऊपर-बाईं तारीख़ क्या है?"
        },
        "options": [
-        "12",
-        "16",
-        "8"
+        {
+         "en": "15",
+         "hi": "तारीख़ 15"
+        },
+        {
+         "en": "19",
+         "hi": "तारीख़ 19"
+        },
+        {
+         "en": "60",
+         "hi": "तारीख़ 60"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "4a + 16 = 64, so 4a = 48 and a = 12. Check: 12 + 13 + 19 + 20 = 64.",
-        "hi": "4a + 16 = 64, इसलिए 4a = 48 और a = 12। जाँच: 12 + 13 + 19 + 20 = 64।"
-       },
        "wrong": [
         "",
         {
-         "en": "64 ÷ 4 = 16 forgets the extra 16 from the other dates.",
-         "hi": "64 ÷ 4 = 16 में बाक़ी तारीख़ों के अतिरिक्त 16 भूल गए।"
+         "en": "76 ÷ 4 = 19 forgets the +16. Take 16 away first.",
+         "hi": "76 ÷ 4 = 19 में +16 भूल गए। पहले 16 घटाओ।"
         },
         {
-         "en": "With a = 8 the four dates add to only 48.",
-         "hi": "a = 8 हो तो चारों तारीख़ों का योग केवल 48 होगा।"
+         "en": "76 − 16 = 60 is 4a, not a.",
+         "hi": "76 − 16 = 60 तो 4a है, a नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "4a + 16 = 76, so 4a = 60 and a = 15.",
+        "hi": "4a + 16 = 76, इसलिए 4a = 60 और a = 15।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: take a 3 × 3 square on a calendar. Write all nine dates using a for the centre. What is their total?",
-      "hi": "आज़माओ: कैलेंडर में 3 × 3 वर्ग लो। बीच की तारीख़ को a मानकर नौ तारीख़ें लिखो। उनका योग क्या है?"
+      "en": "Move the square to the last week. Does 4a + 16 still work? Try to explain why using a + 7.",
+      "hi": "वर्ग को आख़िरी हफ़्ते में ले जाओ। क्या 4a + 16 अब भी काम करता है? a + 7 से समझाओ क्यों।"
      }
     }
    ]
@@ -1204,51 +1028,96 @@
   {
    "id": "c07-mathematics-gegp1-ch04-dot-rule",
    "topic": "4.5",
-   "template": "algebra",
+   "template": "expr-scale",
    "title": {
     "en": "Find the rule of a growing pattern",
     "hi": "बढ़ते पैटर्न का नियम खोजो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "pattern",
-    "equation": "2n+3",
-    "unknown": "n"
+    "mode": "sequence",
+    "rule": "2n + 3",
+    "picture": "dots",
+    "show": 3,
+    "max": 12
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Each step adds 2 dots, and step 1 has 5 dots. How many dots are in step 3?",
-      "hi": "हर चरण में 2 बिंदु जुड़ते हैं, और चरण 1 में 5 बिंदु हैं। चरण 3 में कितने बिंदु हैं?"
+      "en": "Each step adds 2 dots, and step 3 has 9 dots. How many dots are in step 4?",
+      "hi": "हर क़दम में 2 बिंदु जुड़ते हैं, और क़दम 3 में 9 बिंदु हैं। क़दम 4 में कितने बिंदु होंगे?"
      },
      "options": [
       {
-       "id": "9",
-       "en": "9 dots",
-       "hi": "9 बिंदु"
+       "id": "11",
+       "en": "11 dots",
+       "hi": "11 बिंदु"
       },
       {
-       "id": "7",
-       "en": "7 dots",
-       "hi": "7 बिंदु"
+       "id": "10",
+       "en": "10 dots",
+       "hi": "10 बिंदु"
       },
       {
-       "id": "15",
-       "en": "15 dots",
-       "hi": "15 बिंदु"
+       "id": "12",
+       "en": "12 dots",
+       "hi": "12 बिंदु"
       }
      ],
-     "answer": "9"
+     "answer": "11"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "step:4",
      "say": {
-      "en": "Count the dots in the picture for term 3, type the number and tap Check.",
-      "hi": "पद 3 के चित्र में बिंदु गिनो, संख्या लिखो और जाँचो दबाओ।"
+      "en": "Show step 4. Look at the two blue rows and the 3 orange dots.",
+      "hi": "क़दम 4 दिखाओ। दो नीली पंक्तियाँ और 3 नारंगी बिंदु देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many dots will step 10 have?",
+      "hi": "क़दम 10 में कितने बिंदु होंगे?"
+     },
+     "options": [
+      {
+       "id": "23",
+       "en": "23 dots",
+       "hi": "23 बिंदु"
+      },
+      {
+       "id": "20",
+       "en": "20 dots",
+       "hi": "20 बिंदु"
+      },
+      {
+       "id": "50",
+       "en": "50 dots",
+       "hi": "50 बिंदु"
+      }
+     ],
+     "answer": "23"
+    },
+    {
+     "kind": "do",
+     "target": "slider:n",
+     "expect": "term:10:23",
+     "say": {
+      "en": "Move the slider to step 10 and check.",
+      "hi": "स्लाइडर से क़दम 10 पर जाओ और जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Show the rule.",
+      "hi": "नियम दिखाओ।"
      }
     },
     {
@@ -1338,8 +1207,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: move the term slider and check your rule for steps 5, 7 and 10.",
-      "hi": "आज़माओ: पद वाला स्लाइडर खिसकाओ और चरण 5, 7 और 10 के लिए अपना नियम जाँचो।"
+      "en": "Check the rule 2n + 3 for steps 5, 7 and 12 with the slider.",
+      "hi": "स्लाइडर से नियम 2n + 3 को क़दम 5, 7 और 12 पर जाँचो।"
      }
     }
    ]

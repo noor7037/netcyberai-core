@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { agentTx, mcpDraft } from '@/lib/agent/ctx';
 import { withTenantContext } from '@/lib/auth/db';
 import { sessionErrorResponse } from '@/lib/auth/session-error-response';
 import type { SessionClaims } from '@/lib/auth/types';
@@ -48,7 +49,13 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // staff/** (invitations) stays the account's own, below.
   ['staff/leave/**', 'staff'],
   ['staff/leave', 'staff'],
+  // Staff presence (C572) belongs to Staff too: switched off, nobody checks in, and the office changes nothing.
+  ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): switched off, nobody drafts, checks, approves or pays a month, and no head, flag or bank detail changes.
+  ['payroll/**', 'payroll'],
+  // c573 end
   // p5-8c begin
   // Proxy Auto (C202): switched off, nobody assigns or undoes a cover.
   ['proxy/**', 'proxy'],
@@ -64,6 +71,11 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // p5-8g end
   // p5-8h begin
   // p5-8h end
+  // Digital Twin (C571): switched off, nobody asks a question.
+  ['twin/run', 'twin'],
+  // Automation OS (C570): switched off, no rule is changed and no draft is decided.
+  ['automation/rules/*', 'automation'],
+  ['automation/drafts/*', 'automation'],
   // p5-8i begin
   // School Health Auditor (C208): switched off, nobody runs a check-up.
   ['school-auditor', 'school-auditor'],
@@ -77,6 +89,10 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   ['early-warning/**', 'early-warning'],
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // Career Graph (C574): spec-v0, so not in the standard plan; each route calls checkModuleAccess itself, then the platform switch.
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -202,6 +218,8 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   ['users/**', 'any-module'],
   // The school agent (C546): its own conversation and change requests. Each route it calls is guarded on its own.
   ['agent/**', 'any-module', 'even-read-only'],
+  // The change timeline's Undo (C624): it prepares a ready change request to preview, as Ask's Undo does.
+  ['changes/*/undo', 'any-module', 'even-read-only'],
   ['whatsapp-config', 'communication'],
   ['communication/**', 'communication'],
   ['ptm/**', 'ptm'],
@@ -228,12 +246,21 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // --- P5 (docs/26): one block a slice. A slice's lines go between its own two marker lines, nowhere else. ---
   // The school agent's conversation and change requests (C546).
   ['agent/**', 'any-module'],
+  // The change timeline (C624): read as the person, under the school's row level security.
+  ['changes', 'any-module'],
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
   // A person's own leave, and the office's lists of it (C201).
   ['staff/leave', 'staff'],
+  // A person's own day and month, the office's register and the school's switch (C572).
+  ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): the office's picture and months, and a person's own payslip, are read only while Payroll is on.
+  ['payroll/**', 'payroll'],
+  ['payroll', 'payroll'],
+  // c573 end
   // p5-8c begin
   // The periods to cover for the people who arrange it, and a teacher's own covers (C202).
   ['proxy', 'proxy'],
@@ -254,6 +281,11 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   ['reports/**', 'reports'],
   ['reports', 'reports'],
   // p5-8h end
+  // The last twenty questions of the Digital Twin (C571).
+  ['twin/runs', 'twin'],
+  // Automation OS rules and runs (C570).
+  ['automation/rules', 'automation'],
+  ['automation/runs', 'automation'],
   // p5-8i begin
   // The latest check-up and the last ones, for the principal and the school admin (C208).
   ['school-auditor', 'school-auditor'],
@@ -266,6 +298,10 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // The flags a person may read, with their reasons, evidence and what was done (C209).
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // The suggestions a person may read (C574).
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -468,6 +504,14 @@ const refuse = (rule: ErrorRule, status = 403) => NextResponse.json(validationEr
 // refusal to send, or null. One short read in the caller's own tenant
 // context; a path missing from the table is refused, never waved through.
 export async function guardWrite(claims: SessionClaims & { schoolId: string }, pathname: string): Promise<NextResponse | null> {
+  // An assistant connected over the staff MCP changes nothing (docs/45 §3). It may only DRAFT (docs/46): a write runs
+  // for it only inside its draft's own check, which the engine always rolls back. Everywhere else it is refused here,
+  // before the route runs, whatever the route or the school's switches say. A draft then meets every rule below.
+  if (claims.mcp) {
+    const tx = agentTx.getStore();
+    const drafting = claims.mcp.scope === 'read draft' && mcpDraft.getStore() === 'check' && tx?.mode === 'check' && tx.channel === 'mcp';
+    if (!drafting) return NextResponse.json({ error: 'assistant_read_only' }, { status: 403 });
+  }
   const module = writeModuleFor(pathname);
   if (module === null) {
     console.error('[write-guard] a write route is not in WRITE_ROUTES', pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '*'));

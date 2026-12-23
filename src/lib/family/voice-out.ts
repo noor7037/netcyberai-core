@@ -2,7 +2,9 @@ import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from 'crypt
 import { VOICE_TEXT_MAX, profileReady, voiceCharsLeft, type AiContext } from '@/lib/ai/platform';
 import { guarded, loadChapter } from './chapter-store';
 import { chapterView } from './chapters';
-import { activeChild, isPrePrimary, listChildren, type FamilyChild } from './children';
+import { activeChild, isPrePrimary, listChildren, syllabusBoardOf, type FamilyChild } from './children';
+import { bookChapter, bookFor } from './books';
+import { publishedBookLine } from './book-voice';
 import { callGate } from './call-gate';
 import { chunkEnd, spokenSentences } from './call';
 import { narrationScript, parseBlockLine, type Block } from './blocks';
@@ -18,6 +20,8 @@ import { isTechLang, voiceLang } from './tech/text';
 
 // The server voice (C386; C230-AR item 2): which line the speak route may read aloud. It speaks only text this server
 // holds, never text a phone sends, so it is no open text-to-speech service:
+//   - a book chapter's line (C654): the framed reader names the line it is saying; only words found in that chapter's
+//     published file or in the reader's own fixed lines are read, cut from the published text (book-voice.ts);
 //   - the chapter reader's narration: a chapter this child may read, by its key and a place in the narration script
 //     the server builds (blocks.ts narrationScript), in the child's language;
 //   - a live English reply already kept: by the child's own session and the turn's position;
@@ -89,10 +93,13 @@ export function openCallLine(token: unknown, ctx: { accountId: string; childId: 
 
 // ---- what may be spoken ----------------------------------------------------------------------------------------------
 
-export type SpeakAsk = { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number } | { kind: 'draw'; templateId: string; step: number; lang: 'en' | 'hi' };
+export type SpeakAsk = { kind: 'book'; chapterKey: string; topicId: string; lang: 'en' | 'hi'; text: string } | { kind: 'chapter'; chapterKey: string; blockId: string; sentence: number } | { kind: 'techlab'; lessonId: string; blockId: string; sentence: number; lang: 'en' | 'hi' | 'hinglish' } | { kind: 'live_line'; token: string } | { kind: 'live_turn'; sessionId: string; position: number } | { kind: 'call_line'; token: string } | { kind: 'tutor_answer'; messageId: string; from?: number; max?: number } | { kind: 'draw'; templateId: string; step: number; lang: 'en' | 'hi' };
 
 // The request's body, checked for shape only (what it names is checked against the database below).
 export function speakAsk(body: Record<string, unknown>): SpeakAsk | null {
+  // C654: a line of the framed book reader. The words are only looked up in the published book; they are never spoken as sent.
+  if (body.kind === 'book' && typeof body.chapterKey === 'string' && body.chapterKey.length <= 200 && typeof body.topicId === 'string' && /^(t\d{2})?$/.test(body.topicId) && (body.lang === 'en' || body.lang === 'hi') && typeof body.text === 'string' && body.text.length > 0 && body.text.length <= VOICE_TEXT_MAX)
+    return { kind: 'book', chapterKey: body.chapterKey, topicId: body.topicId, lang: body.lang, text: body.text };
   if (body.kind === 'chapter' && typeof body.chapterKey === 'string' && body.chapterKey.length <= 200 && typeof body.blockId === 'string' && body.blockId.length <= 100 && Number.isInteger(body.sentence) && (body.sentence as number) >= 0)
     return { kind: 'chapter', chapterKey: body.chapterKey, blockId: body.blockId, sentence: body.sentence as number };
   // Tech Lab: a See or Understand sentence. The phone names the lesson, the block and the sentence. The words come from the lesson file.
@@ -118,30 +125,49 @@ export function speakAsk(body: Record<string, unknown>): SpeakAsk | null {
   return null;
 }
 
-export type SpeakLine = { ok: true; child: FamilyChild; children: FamilyChild[]; text: string; language: 'en' | 'hi' } | { ok: false; status: number; error: string };
+// `published` (C654): the words are the app's own published lesson text, the same for every child, so their audio may be
+// kept (voice-cache.ts). Never set for a child's or a tutor's own words, or a chapter made from a parent's upload.
+export type SpeakLine = { ok: true; child: FamilyChild; children: FamilyChild[]; text: string; language: 'en' | 'hi'; published?: true } | { ok: false; status: number; error: string };
 
 // Whether this child may open the chapter: one published for every family, or one made from this child's own upload
 // (never a sibling's); the showcase files are for everyone. The family's row level security already keeps it to the
 // account.
-async function chapterIsThisChilds(db: Db, chapterKey: string, childId: string): Promise<boolean> {
+// `published`: no version of it is anyone's upload (or it is a showcase file, with no row).
+async function chapterFor(db: Db, chapterKey: string, childId: string): Promise<{ theirs: boolean; published: boolean }> {
   const rows = await guarded(db, 'voice_chapter', async () => (await db.query(`select child_id from content.chapter_contents where chapter_key = $1 and status = 'published'`, [chapterKey])).rows, [] as Record<string, unknown>[]);
-  return rows.every((r) => r.child_id === null || r.child_id === undefined || r.child_id === childId);
+  const everyones = (r: Record<string, unknown>) => r.child_id === null || r.child_id === undefined;
+  return { theirs: rows.every((r) => everyones(r) || r.child_id === childId), published: rows.every(everyones) };
 }
 
 // The line to speak and the child it is for, or the refusal. The child is always the one this phone has chosen.
-export async function speakLine(db: Db, accountId: string, chosen: string | undefined, ask: SpeakAsk): Promise<SpeakLine> {
+// `schoolBooks`: the ids of the books the child's school adopted (read by the route before this transaction).
+export async function speakLine(db: Db, accountId: string, chosen: string | undefined, ask: SpeakAsk, schoolBooks: readonly string[] = []): Promise<SpeakLine> {
+  if (ask.kind === 'book') {
+    // The book page's own rule: a chapter of the book for this child's board, class and subject (or their school's).
+    const children = await listChildren(db as never, accountId);
+    const child = activeChild(children, chosen);
+    const found = bookChapter(ask.chapterKey);
+    if (!child || isPrePrimary(child.classLevel) || !found) return { ok: false, status: 404, error: 'not_found' };
+    if (!(await consentState(db as never, accountId)).study_core) return { ok: false, status: 403, error: 'consent_needed' };
+    const mine = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject: found.book.subject, schoolBooks });
+    if (!mine || mine.id !== found.book.id) return { ok: false, status: 404, error: 'not_found' };
+    const text = publishedBookLine({ ...found, topicId: ask.topicId, lang: ask.lang, text: ask.text, childName: child.firstName });
+    if (!text) return { ok: false, status: 404, error: 'not_in_book' };
+    return { ok: true, child, children, text, language: ask.lang, published: true };
+  }
   if (ask.kind === 'chapter') {
     const children = await listChildren(db as never, accountId);
     const child = activeChild(children, chosen);
     if (!child || isPrePrimary(child.classLevel)) return { ok: false, status: 404, error: 'not_found' };
     if (!(await consentState(db as never, accountId)).study_core) return { ok: false, status: 403, error: 'consent_needed' };
-    if (!(await chapterIsThisChilds(db, ask.chapterKey, child.childId))) return { ok: false, status: 404, error: 'not_found' };
+    const source = await chapterFor(db, ask.chapterKey, child.childId);
+    if (!source.theirs) return { ok: false, status: 404, error: 'not_found' };
     const chapter = await loadChapter(db as never, ask.chapterKey);
     if (!chapter) return { ok: false, status: 404, error: 'not_found' };
     const view = chapterView(chapter, child.language);
     const line = view.script.find((l) => l.blockId === ask.blockId && l.sentence === ask.sentence);
     if (!line) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text: line.text, language: view.lang };
+    return { ok: true, child, children, text: line.text, language: view.lang, ...(source.published ? { published: true as const } : {}) };
   }
   if (ask.kind === 'techlab') {
     const children = await listChildren(db as never, accountId);
@@ -153,7 +179,7 @@ export async function speakLine(db: Db, accountId: string, chosen: string | unde
     if (!lesson) return { ok: false, status: 404, error: 'not_found' };
     const line = narrationScript(techlabToBlocks(lesson, ask.lang)).find((item) => item.blockId === ask.blockId && item.sentence === ask.sentence);
     if (!line) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text: line.text, language: voiceLang(ask.lang) };
+    return { ok: true, child, children, text: line.text, language: voiceLang(ask.lang), published: true };
   }
   if (ask.kind === 'draw') {
     // C519: the Draw guide, for the child this phone has chosen. The words are the template manifest's own, so nothing
@@ -162,7 +188,7 @@ export async function speakLine(db: Db, accountId: string, chosen: string | unde
     const child = activeChild(children, chosen);
     const text = child ? drawStepText(ask.templateId, ask.step, ask.lang) : null;
     if (!child || !text) return { ok: false, status: 404, error: 'not_found' };
-    return { ok: true, child, children, text, language: ask.lang };
+    return { ok: true, child, children, text, language: ask.lang, published: true };
   }
   if (ask.kind === 'tutor_answer') {
     // W17-B2: the tutor's own answer to this child (Study's gate: a child Class 1 up and the parent's yes to learning),

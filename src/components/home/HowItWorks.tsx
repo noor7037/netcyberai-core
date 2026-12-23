@@ -15,7 +15,7 @@ export function HowItWorks({ id = 'how-it-works', tint = 'white', ctas = true }:
         <ol className="relative grid grid-cols-1 gap-4 md:grid-cols-3">
           <span aria-hidden="true" className="nca-steps-line absolute top-11 hidden h-0.5 md:block" style={{ left: '16%', right: '16%' }} />
           {ONBOARDING_STEPS.map((s, i) => (
-            <li key={s.title} className="nca-lift relative flex flex-col gap-3 rounded-3xl border border-slate/10 bg-white p-6 shadow-sm">
+            <li key={s.title} className="nca-card-bleed nca-lift relative flex flex-col gap-3 rounded-3xl border border-slate/10 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-3">
                 <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tones[s.tone].solid}`}>
                   <Icon name={s.icon} className="h-6 w-6" />
@@ -28,7 +28,7 @@ export function HowItWorks({ id = 'how-it-works', tint = 'white', ctas = true }:
           ))}
         </ol>
         {ONBOARDING.noExcel && (
-          <div className="flex flex-col gap-3 rounded-3xl border-2 border-dashed border-emerald/50 bg-white p-5 sm:flex-row sm:items-center">
+          <div className="nca-card-bleed flex flex-col gap-3 rounded-3xl border-2 border-dashed border-emerald/50 bg-white p-5 sm:flex-row sm:items-center">
             <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tones.success.solid}`}>
               <Icon name="users" className="h-6 w-6" />
             </span>

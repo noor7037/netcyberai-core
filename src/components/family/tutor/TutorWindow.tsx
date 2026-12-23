@@ -5,6 +5,10 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useChildName } from './switches';
+import { ChooseChildNote } from '../ChooseChildNote';
+import { setSpokenName } from '../voice/spoken-name';
+import { fillName } from '@/lib/family/name-token';
 import { unfilled, type Block, type Explanation } from '@/lib/family/blocks';
 import { fill, type Words } from '@/lib/family/fill';
 import { isSubject, type Subject } from '@/lib/family/subjects';
@@ -26,6 +30,7 @@ import { readChildSettings } from '@/lib/family/child-settings';
 import { speakLine, unlockVoice } from '../voice/lineVoice';
 // The speaker and Teach me load with the first answer drawn, off the Study page's first load (the family budget, W18).
 import type { Reading } from '../voice/AnswerSpeaker';
+import { WrongButton } from '../WrongButton';
 import { WordTapLayer } from '../words/WordTapLayer';
 import { sendErrorKey, sendWithRetry, type UploadAnswer } from '@/lib/family/draw-send';
 const AnswerSpeaker = dynamic(() => import('../voice/AnswerSpeaker').then((m) => m.AnswerSpeaker));
@@ -86,6 +91,9 @@ type Props = {
   // C513: a drawing from the Draw tab's studio, sent through this window's own path once per `n`; `done` hears the
   // words of an error, or null once it was asked.
   sketchFirst?: { n: number; file: File; question: string; done: (error: string | null) => void } | null;
+  // C651: the window is the whole Ask screen: nothing sits below the answers, so there is no button that swaps them, and
+  // this line stands there until something is asked.
+  welcome?: string | null;
   children?: ReactNode;
 };
 
@@ -167,12 +175,12 @@ export function answered(asks: FeedAsk[], n: number, chat: { chatId: string; sub
 // window, so it is there whether the page keeps the window or draws it anew for the new subject.
 const carry: { ask: FeedAsk | null } = { ask: null };
 
-// Where Study goes when the tab follows a moved question (null: it stays): the moved question's subject.
+// Where Ask goes when its subject follows a moved question (null: it stays): the moved question's subject.
 export function followHref(ask: FeedAsk | undefined, follow: boolean, tutorKey: string | null = null): string | null {
-  return follow && ask?.moved ? `/family/study?subject=${encodeURIComponent(ask.moved)}${tutorKey ? `&tutor=${encodeURIComponent(tutorKey)}` : ''}` : null;
+  return follow && ask?.moved ? `/family/ask?subject=${encodeURIComponent(ask.moved)}${tutorKey ? `&tutor=${encodeURIComponent(tutorKey)}` : ''}` : null;
 }
 
-export function TutorWindow({ w, subject, tone, voice = null, files = false, homework = false, reader = null, idPrefix = 'fam-tutor', pinned = 'dock', follow = false, pageScroll = false, tutor: chosen = null, call = null, serverVoice = false, about = null, where: placed = null, ask = null, sketchFirst = null, children }: Props) {
+export function TutorWindow({ w, subject, tone, voice = null, files = false, homework = false, reader = null, idPrefix = 'fam-tutor', pinned = 'dock', follow = false, pageScroll = false, tutor: chosen = null, call = null, serverVoice = false, about = null, where: placed = null, ask = null, sketchFirst = null, welcome = null, children }: Props) {
   const router = useRouter();
   // The conversation history sheet (Conversation in the composer).
   // The Conversation button (data-tutor-history) is a view toggle, as before 17 Nov: one tap shows the chat, the next shows the
@@ -193,6 +201,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   const [fileError, setFileError] = useState<string | null>(null);
   const [turns, setTurns] = useState<FeedTurn[] | null>(null);
   const [turnsError, setTurnsError] = useState(false);
+  // The feed was refused with 409 choose_child (two children on the phone, none chosen): it says so, not "went wrong".
+  const [turnsChoose, setTurnsChoose] = useState(false);
   const feed = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, '');
   const ids = { title: `${idPrefix}-${uid}-title`, feed: `${idPrefix}-${uid}-feed`, q: `${idPrefix}-${uid}-q` };
@@ -213,8 +223,9 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   const toNewest = () =>
     requestAnimationFrame(() => {
       const box = feed.current;
-      // On one page scroll the page stays where the child is: the chapters stay reachable below the answers.
       if (box && !pageScroll) box.scrollTop = box.scrollHeight;
+      // Ask (C651) opens on the newest question and its answer, the earlier ones above it.
+      else if (welcome) Array.from(box?.querySelectorAll<HTMLElement>('[data-qa]') ?? []).pop()?.scrollIntoView({ block: 'start', behavior: 'auto' });
     });
 
   // The subject's feed, read again whenever the subject changes; a question the tab followed stays below it.
@@ -225,11 +236,16 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     setAsks(carried ? [carried] : []);
     setTurns(null);
     setTurnsError(false);
+    setTurnsChoose(false);
     void (async () => {
       const res = await fetch(`/api/family/tutor?subject=${encodeURIComponent(subject)}${scope ? `&chapterKey=${encodeURIComponent(scope)}` : ''}`, { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
       const data = res?.ok ? ((await res.json().catch(() => null)) as { turns?: FeedTurn[] } | null) : null;
       if (!live) return;
-      if (!data || !Array.isArray(data.turns)) return setTurnsError(true);
+      if (!data || !Array.isArray(data.turns)) {
+        const refused = res?.status === 409 ? await res.json().catch(() => null) : null;
+        if (live && refused?.error === 'choose_child') setTurnsChoose(true);
+        return setTurnsError(true);
+      }
       setTurns(withoutCarried(data.turns, carried));
       if (carried) toAsk(carried.n);
       else toNewest();
@@ -260,7 +276,10 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
 
   const busy = attached.some((a) => a.state !== 'ready');
   // Check my work needs only the photo: the words are optional.
-  const canSend = !busy && (checking ? attached.length === 1 : text.trim().length >= TUTOR_TEXT_MIN);
+  // A turn in flight (its answer is being made) keeps Send off; `sendLock` closes the gap before that state renders.
+  const [inFlight, setInFlight] = useState(false);
+  const sendLock = useRef(false);
+  const canSend = !busy && !inFlight && (checking ? attached.length === 1 : text.trim().length >= TUTOR_TEXT_MIN);
 
   const attach = async (file: File, check = false) => {
     setFileError(null);
@@ -274,7 +293,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     const drop = (code: string) => {
       if (check) setChecking(false);
       setAttached((list) => list.filter((a) => a.key !== key));
-      setFileError(w[`fam.tutor.err.${code}`] ?? w['fam.err.network']);
+      setFileError(code === 'choose_child' ? w['fam.choose.line'] : (w[`fam.tutor.err.${code}`] ?? w['fam.err.network']));
     };
     if (check && plan.mime === 'application/pdf') return setFileError(w['fam.check.err.photo_only']);
     if (check) setChecking(true);
@@ -296,7 +315,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   // A question continues the subject's newest open chat (the server finds it; the first answer opens one).
   const submit = (asked: string, tutor: TutorAsk) => {
     const n = (asks.at(-1)?.n ?? 0) + 1;
-    setAsks((list) => [...list, { n, subject, text: asked, input: { kind: 'question', text: asked, tutor }, moved: null, chatId: null, at: new Date().toISOString() }]);
+    setAsks((list) => [...list, { n, subject, text: asked, input: { kind: 'question', text: asked, tutor: { ...tutor, turnId: crypto.randomUUID() } }, moved: null, chatId: null, at: new Date().toISOString() }]);
     setText('');
     setAttached([]);
     setChecking(false);
@@ -314,7 +333,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ask?.n]);
   const send = () => {
-    if (!canSend) return;
+    if (!canSend || sendLock.current) return;
+    sendLock.current = true;
     // C508: inside the tap, so a young child's answer may be read aloud by itself when it comes.
     unlockVoice();
     const asked = checking && text.trim().length < TUTOR_TEXT_MIN ? w['fam.check.sent'] : text.trim();
@@ -476,7 +496,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
             )}
           </p>
         </div>
-        {turnsError && (
+        {turnsError && turnsChoose && <ChooseChildNote w={w} className="fam-surface bg-white p-4" />}
+        {turnsError && !turnsChoose && (
           <p role="status" className="fam-surface bg-white p-4 text-sm text-ink">
             {w['fam.err.network']}
           </p>
@@ -517,11 +538,16 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
                 </p>
               )}
               <ReplyHead w={w} n={n} uiLang={lang} />
-              <UnderstandView w={w} input={a.input} tone={tone} onDone={(chat) => onAnswered(a.n, chat)} speak={{ serverVoice }} tutorKey={chosen?.key ?? null} onTap={unlockVoice} onAsk={(q) => submit(q, { ...base, files: [] })} />
+              <UnderstandView w={w} input={a.input} tone={tone} onDone={(chat) => onAnswered(a.n, chat)} speak={{ serverVoice }} tutorKey={chosen?.key ?? null} onTap={unlockVoice} onAsk={(q) => submit(q, { ...base, files: [] })} onBusy={(b) => { if (a.n !== (asks.at(-1)?.n ?? 0)) return; setInFlight(b); if (!b) sendLock.current = false; }} />
             </div>
           );
         })}
       </div>
+      {welcome && turns !== null && !shown && (
+        <p data-tutor-welcome className="fam-surface bg-white p-5 text-lg font-semibold leading-relaxed text-ink">
+          {welcome}
+        </p>
+      )}
       {children}
       <Composer
         w={w}
@@ -539,6 +565,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
         checking={checking}
         onRemove={remove}
         fileError={fileError}
+        fileHome={fileError !== null && fileError === w['fam.choose.line'] ? w['fam.choose.go'] : null}
         voice={voice}
         // W19-B (the lead): a spoken question is answered like a person answers: the tutor's sealed acknowledgement
         // ("You asked about X, let's look at it") is spoken at once with the server voice, when read-aloud is on, and the
@@ -558,10 +585,14 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
         call={call}
         historyOpen={open && shown}
         historyFor={ids.feed}
-        onHistory={() => {
-          setOpen((o) => !o);
-          if (!open) toNewest();
-        }}
+        onHistory={
+          welcome
+            ? null
+            : () => {
+                setOpen((o) => !o);
+                if (!open) toNewest();
+              }
+        }
         above={
           jump ? (
             <button type="button" data-tutor-jump onClick={toLatest} aria-label={w['fam.tutor.jumpLatest']} title={w['fam.tutor.jumpLatest']} className="fam-press pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg">
@@ -647,7 +678,12 @@ function ReplyHead({ w, n, at, uiLang }: { w: Words; n: number; at?: string; uiL
 // was fresh. A check or practice is never kept (tutor.ts keptTutorBlocks), and one that somehow is stays out, as before.
 // The answer owns which sentence its voice is speaking: the read-aloud button and "Teach me" report it, and its boards
 // draw up to the step that sentence reaches.
-export function KeptAnswer({ b, w, tone, lang, speak, tutorKey = null, subject = null }: { b: Block[]; w: Words; tone: string; lang: string; speak: { id: string; serverVoice: boolean }; tutorKey?: string | null; subject?: string | null }) {
+export function KeptAnswer({ b: kept, w, tone, lang, speak, tutorKey = null, subject = null }: { b: Block[]; w: Words; tone: string; lang: string; speak: { id: string; serverVoice: boolean }; tutorKey?: string | null; subject?: string | null }) {
+  // Slice 3 (docs/48): a kept answer holds [CHILD]; the phone fills the name as it draws it. The sentences the voice
+  // reads are cut from the kept words, as the server cuts them, and the phone's own voice fills the name (lineVoice).
+  const childName = useChildName();
+  useEffect(() => setSpokenName(childName), [childName]);
+  const b = kept.map((x) => fillName(childName)(x));
   const [sentence, setSentence] = useState<number | undefined>(undefined);
   // W22-S3: the tutor's face stays on screen while this answer is read aloud.
   const [reading, setReading] = useState<Reading>({ speaking: false, percent: 0 });
@@ -657,7 +693,7 @@ export function KeptAnswer({ b, w, tone, lang, speak, tutorKey = null, subject =
   const cited = citationOf(b, false);
   const shown = b.filter((x): x is Exclude<Block, { type: 'check' } | { type: 'practice' }> => x.type !== 'check' && x.type !== 'practice' && !unfilled(x));
   // The same words the server voice speaks; an answer with nothing to say aloud (a picture alone) has no button.
-  const sentences = spokenSentences(b, Infinity);
+  const sentences = spokenSentences(kept, Infinity);
   const voice = { messageId: speak.id, sentences, lang: lang === 'hi' ? ('hi' as const) : ('en' as const), serverVoice: speak.serverVoice, onSentence: setSentence, onReading: setReading };
   return (
     <div ref={root} lang={lang} data-feed-answer className="fam-lesson flex flex-col gap-3">
@@ -672,6 +708,7 @@ export function KeptAnswer({ b, w, tone, lang, speak, tutorKey = null, subject =
         <AnswerBlock key={i} b={x} w={w} tone={tone} lead={x === lead} onRetry={noRetry} sentence={sentence} sentences={sentences} />
       ))}
       {sentences.length > 0 && <AnswerSpeaker w={w} {...voice} root={root} />}
+      <WrongButton w={w} messageId={speak.id} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { AppCard } from '@/components/app-ui/Card';
+import { Panel } from '@/components/control/console/Console';
 import { StatTile } from '@/components/app-ui/StatTile';
 import type { FamilyCounts } from '@/lib/control/family-counts';
 import { t, type Lang } from '@/lib/i18n';
@@ -11,9 +11,10 @@ const count = (n: number) => n.toLocaleString('en-IN');
 
 // Nursery, LKG and UKG are classes -2, -1 and 0 (C263).
 const PRE_PRIMARY: Record<number, 'fam.class.nursery' | 'fam.class.lkg' | 'fam.class.ukg'> = { [-2]: 'fam.class.nursery', [-1]: 'fam.class.lkg', 0: 'fam.class.ukg' };
-export function FamilyCountsView({ counts, lang }: { counts: FamilyCounts; lang: Lang }) {
+export function FamilyCountsView({ counts, lang, part = 'all' }: { counts: FamilyCounts; lang: Lang; part?: 'all' | 'byClass' }) {
   return (
     <div className="flex min-w-0 flex-col gap-4" data-family-counts>
+      {part === 'all' && (
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         <StatTile icon="users" tone="royal" label={t(lang, 'control.family.accounts')} value={count(counts.accounts)} attrs={{ 'data-count': 'accounts' }} />
         <StatTile icon="shield" tone="emerald" label={t(lang, 'control.family.accountsWithPin')} value={count(counts.accountsWithPin)} attrs={{ 'data-count': 'accounts_with_pin' }} />
@@ -24,7 +25,8 @@ export function FamilyCountsView({ counts, lang }: { counts: FamilyCounts; lang:
         <StatTile icon="exams" tone="amber" label={t(lang, 'control.family.topicsMastered')} value={count(counts.topicsMastered)} attrs={{ 'data-count': 'topics_mastered' }} />
         <StatTile icon="pulse" tone="violet" label={t(lang, 'control.family.aiToday')} value={count(counts.aiRequestsToday)} attrs={{ 'data-count': 'ai_requests_today' }} />
       </div>
-      <AppCard title={t(lang, 'control.family.byClass')}>
+      )}
+      <Panel id="family-by-class" title={t(lang, 'control.family.byClass')} meta={t(lang, 'control.family.byClass.meta', { n: count(counts.children) })}>
         {counts.childrenByClass.length === 0 ? (
           <p className="text-sm text-slate/70">{t(lang, 'control.family.byClass.none')}</p>
         ) : (
@@ -34,7 +36,7 @@ export function FamilyCountsView({ counts, lang }: { counts: FamilyCounts; lang:
             ))}
           </div>
         )}
-      </AppCard>
+      </Panel>
     </div>
   );
 }

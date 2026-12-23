@@ -74,7 +74,7 @@ export function PrincipalDashboard({ initialPage = 'dashboard' }: { initialPage?
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-coral" />
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-gold" />
         <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-leaf" />
-        <span className="ml-3 truncate rounded-md bg-white px-2 py-0.5 text-xs text-slate/70">{`demo.netcyberai.com/${page}`}</span>
+        <span className="ml-3 truncate rounded-md bg-white px-2 py-0.5 text-xs text-slate/70">{`schoolingroot.com/${page}`}</span>
       </div>
 
       <div className="flex h-[48rem]">
@@ -139,7 +139,7 @@ export function PrincipalDashboard({ initialPage = 'dashboard' }: { initialPage?
                   autoFocus
                   onClick={() => {
                     setConfirmLogout(false);
-                    toast('Demo: session ended · Powered by NetCyberAI');
+                    toast('Demo: session ended · Powered by SchoolingRoot');
                   }}
                   className="rounded-md bg-coral px-2.5 py-1 text-xs font-bold text-slate"
                 >
@@ -154,9 +154,9 @@ export function PrincipalDashboard({ initialPage = 'dashboard' }: { initialPage?
 
           {!collapsed && (
             <p className="border-t border-white/10 px-3 py-3 text-[11px] leading-snug opacity-90">
-              Powered by <b>NetCyberAI</b>
+              Powered by <b>SchoolingRoot</b>
               <br />
-              Smarter Schools. Brighter Futures.
+              Smarter Schooling. Brighter Futures.
             </p>
           )}
         </aside>

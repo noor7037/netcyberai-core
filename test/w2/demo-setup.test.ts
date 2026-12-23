@@ -48,7 +48,7 @@ describe('the demo school (C324)', () => {
     await run(job('demo.setup', PAYLOAD));
 
     const [school] = await q(`select name, board::text, board_id, is_test_fixture, is_pilot, pilot_allow_outbound from schools where school_id = $1`, [S]);
-    expect(school).toEqual({ name: 'NetCyberAI Demo School', board: 'CBSE', board_id: 'cbse', is_test_fixture: true, is_pilot: true, pilot_allow_outbound: false });
+    expect(school).toEqual({ name: 'SchoolingRoot Demo School', board: 'CBSE', board_id: 'cbse', is_test_fixture: true, is_pilot: true, pilot_allow_outbound: false });
     expect((await q(`select plan_id from school_subscriptions where school_id = $1`, [S]))[0].plan_id).toBe('standard');
     expect(Number((await q(`select count(*) n from school_module_entitlements where school_id = $1 and enabled`, [S]))[0].n)).toBeGreaterThan(0);
     expect(await q(`select name from classes where school_id = $1`, [S])).toEqual([{ name: DEMO_CLASS.name }]);

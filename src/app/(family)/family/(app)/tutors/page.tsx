@@ -13,7 +13,7 @@ import { t, type MessageKey } from '@/lib/i18n';
 
 // The Tutor Hall (W16-A3; Programme W16, decision 5): the tutors a child can chat with or call, by subject. NetCyberAI's
 // tutors first, then one group for each linked school that has tutors of its own ("From <school>"), which a school adds in
-// the school app and a family sees only after School Link pairing, with a consented child. Chat opens Study on the tutor's
+// the school app and a family sees only after School Link pairing, with a consented child. Chat opens Ask on the tutor's
 // subject; Call opens the call screen (W16-A4). Behind the Family app's own switch for the Hall.
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +31,7 @@ export default async function FamilyTutorsPage() {
   const w = familyWords(lang, [...TUTOR_HALL_KEYS, ...SUBJECT_IDS.map((s) => `fam.subject.${s}` as MessageKey)]);
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
-      <SubPageHeader back="/family/study" backLabel={t(lang, 'fam.tab.study')} title={t(lang, 'fam.tutors.title')} />
+      <SubPageHeader back="/family/ask" backLabel={t(lang, 'fam.tab.ask')} title={t(lang, 'fam.tutors.title')} />
       <main className="relative mx-auto -mt-8 flex w-full max-w-xl flex-1 flex-col gap-5 px-4 pb-24" data-tutor-hall>
         {on ? (
           <>

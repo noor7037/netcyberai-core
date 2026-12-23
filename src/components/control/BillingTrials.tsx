@@ -30,7 +30,7 @@ export function BillingTrials({ data }: { data: BillingOverview }) {
   const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
   const day = (isoDate: string) => new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${isoDate}T00:00:00Z`));
   return (
-    <section data-billing-trials className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
+    <section data-billing-trials className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4">
       <div className="flex flex-wrap items-center gap-x-1">
         <h2 className="text-lg font-bold">{t('billing.trials.title')}</h2>
         <InfoTip>{t('billing.trials.how')}</InfoTip>
@@ -40,7 +40,7 @@ export function BillingTrials({ data }: { data: BillingOverview }) {
         {data.trials.map((trial) => (
           <li key={trial.schoolId} data-billing-trial={trial.schoolId} data-billing-trial-state={trial.inForce ? 'in_force' : 'ended'} className="flex flex-col gap-1 rounded-md border border-slate/10 p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <a href={`#billing-school-${trial.schoolId}`} className="inline-flex min-h-[44px] items-center break-words font-bold text-sapphire underline">
+              <a href={`/control/billing-plans#billing-school-${trial.schoolId}`} className="inline-flex min-h-[44px] items-center break-words font-bold text-sapphire underline">
                 {trial.schoolName}
               </a>
               {trial.inForce && <Badge variant={trial.daysLeft <= data.trialNoticeDays ? 'warning' : 'success'}>{trialLeft(t, tCount, trial)}</Badge>}

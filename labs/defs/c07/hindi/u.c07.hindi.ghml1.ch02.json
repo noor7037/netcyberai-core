@@ -26,68 +26,113 @@
    "title": "The wealth of a sharp mind: talk",
    "labs": [],
    "why_no_lab": "A short class talk about what makes a person wise needs the teacher and classmates, not a screen."
+  },
+  {
+   "n": "2.4",
+   "title": "Grammar: adjectives (विशेषण) that describe",
+   "labs": [
+    "c07-hindi-ghml1-ch02-visheshan"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.5",
+   "title": "Writing: a paragraph about something you observed",
+   "labs": [
+    "c07-hindi-ghml1-ch02-para"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch02-story",
    "topic": "2.1",
-   "template": "sequence",
+   "template": "rachna",
    "title": {
-    "en": "Order of the story",
-    "hi": "कहानी का क्रम"
+    "en": "Story map of the folk tale",
+    "hi": "लोककथा का कहानी-नक्शा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "map",
+    "events": [
      {
       "id": "father",
       "text": {
-       "en": "The poor father asks his sons to gather sharp eyes and a quick mind",
-       "hi": "निर्धन पिता बेटों से पैनी दृष्टि और तेज़ बुद्धि का धन जोड़ने को कहता है"
+       "en": "Father asks the sons to gather sharp eyes and mind",
+       "hi": "पिता बेटों को पैनी नज़र और बुद्धि की सीख देते हैं"
+      },
+      "why": {
+       "en": "The father leaves them a different kind of wealth.",
+       "hi": "पिता बेटों को अलग तरह का धन देकर जाते हैं।"
       }
      },
      {
       "id": "set",
       "text": {
-       "en": "After he is gone, the three brothers set out to see the world",
-       "hi": "पिता के बाद तीनों भाई दुनिया देखने निकल पड़ते हैं"
+       "en": "The three brothers set out to see the world",
+       "hi": "तीनों भाई दुनिया देखने निकलते हैं"
+      },
+      "why": {
+       "en": "The journey begins.",
+       "hi": "यात्रा शुरू होती है।"
       }
      },
      {
       "id": "camel",
       "text": {
-       "en": "Near a big city they say what kind of camel passed by",
-       "hi": "एक बड़े नगर के पास वे बताते हैं कि यहाँ से कैसा ऊँट गया है"
+       "en": "Near a city they say what kind of camel passed",
+       "hi": "नगर के पास वे बताते हैं कि कैसा ऊँट गया"
+      },
+      "why": {
+       "en": "They read the clues on the road.",
+       "hi": "वे रास्ते के सुराग़ पढ़ते हैं।"
       }
      },
      {
       "id": "horse",
       "text": {
-       "en": "A horseman asks about his lost camel and suspects them",
-       "hi": "एक घुड़सवार अपने खोए ऊँट के बारे में पूछता है और उन पर शक करता है"
+       "en": "A horseman asks about his camel and suspects them",
+       "hi": "घुड़सवार पूछताछ करता है और उन पर शक करता है"
+      },
+      "why": {
+       "en": "Their knowledge looks suspicious.",
+       "hi": "उनकी जानकारी पर शक होता है।"
       }
      },
      {
       "id": "king",
       "text": {
        "en": "He takes them to the king's palace",
-       "hi": "वह उन्हें राजा के महल में ले जाता है"
+       "hi": "वह उन्हें राजा के महल ले जाता है"
+      },
+      "why": {
+       "en": "A fair judge is needed.",
+       "hi": "न्याय करने वाला चाहिए।"
       }
      },
      {
       "id": "box",
       "text": {
-       "en": "They tell what is in a closed box: a small round raw pomegranate",
-       "hi": "वे बंद पेटी के बारे में बताते हैं: छोटा, गोल, कच्चा अनार"
+       "en": "They tell what is in a closed box",
+       "hi": "वे बंद पेटी में रखी चीज़ बताते हैं"
+      },
+      "why": {
+       "en": "The test proves their sharp minds.",
+       "hi": "इस जाँच से उनकी तेज़ बुद्धि साबित होती है।"
       }
      },
      {
       "id": "free",
       "text": {
-       "en": "The king frees them and the owner searches as they said",
-       "hi": "राजा उन्हें छोड़ देता है और मालिक उनके बताए रास्ते पर ऊँट खोजता है"
+       "en": "The king frees them; the owner searches as told",
+       "hi": "राजा उन्हें छोड़ते हैं, मालिक ऊँट खोजने जाता है"
+      },
+      "why": {
+       "en": "Clever thinking, not stealing, explained everything.",
+       "hi": "चोरी नहीं, समझदारी ने सब कुछ समझाया।"
       }
      }
     ]
@@ -95,61 +140,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:father",
+     "target": "card:*",
      "expect": "placed:father",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "Tap the event that starts the folk tale.",
+      "hi": "लोककथा जिस घटना से शुरू होती है, उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "placed:set",
+     "say": {
+      "en": "What do the brothers do after their father is gone?",
+      "hi": "पिता के बाद भाई क्या करते हैं?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why do you think the king tests the brothers with a closed box?",
-      "hi": "तुम्हें क्या लगता है, राजा भाइयों की परीक्षा बंद पेटी से क्यों लेता है?"
+      "en": "The brothers describe a camel they never saw. What happens next?",
+      "hi": "भाई ऐसे ऊँट के बारे में बताते हैं जो उन्होंने देखा ही नहीं। आगे क्या होगा?"
      },
      "options": [
       {
-       "id": "see",
-       "en": "To see if they can really know without looking",
-       "hi": "यह देखने के लिए कि वे बिना देखे सच में जान सकते हैं या नहीं"
+       "id": "horse",
+       "en": "Its owner arrives and suspects them",
+       "hi": "उसका मालिक आकर उन पर शक करता है"
       },
       {
-       "id": "gift",
-       "en": "To give them a gift",
-       "hi": "उन्हें उपहार देने के लिए"
+       "id": "box",
+       "en": "They open a box",
+       "hi": "वे एक पेटी खोलते हैं"
       },
       {
-       "id": "hide",
-       "en": "To hide the pomegranate",
-       "hi": "अनार छिपाने के लिए"
+       "id": "free",
+       "en": "The king rewards them at once",
+       "hi": "राजा तुरंत इनाम देते हैं"
       }
      ],
-     "answer": "see"
+     "answer": "horse"
     },
     {
      "kind": "do",
-     "target": "item:free",
-     "expect": "placed:free",
+     "target": "card:*",
+     "expect": "placed:camel",
      "say": {
-      "en": "Now put the LAST card in the last place.",
-      "hi": "अब सबसे आख़िरी कार्ड को आख़िरी स्थान पर रखो।"
+      "en": "Place the camel event.",
+      "hi": "ऊँट वाली घटना रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "ordered",
      "say": {
-      "en": "Fill all the places in order, then press Check.",
-      "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
+      "en": "Finish the map with the rest of the events.",
+      "hi": "बाक़ी घटनाओं से नक्शा पूरा करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The brothers never saw the camel. They used their eyes and their minds: they looked at what was on the road and thought about what it meant. The box test proved they were clever and not thieves.",
-      "hi": "भाइयों ने ऊँट कभी देखा ही नहीं। उन्होंने अपनी आँखों और बुद्धि से काम लिया: सड़क पर जो दिखा, उसे देखा और उसका मतलब सोचा। पेटी की परीक्षा से सिद्ध हुआ कि वे चतुर हैं, चोर नहीं।"
+      "en": "A folk tale moves step by step: the father's advice, the journey, the clues, the suspicion, the test at the palace and the happy end. The brothers never saw the camel; they looked closely and thought about what the marks meant.",
+      "hi": "लोककथा एक-एक क़दम आगे बढ़ती है: पिता की सीख, यात्रा, सुराग़, शक, महल में जाँच और अच्छा अंत। भाइयों ने ऊँट देखा ही नहीं था; उन्होंने ध्यान से देखा और सोचा कि निशानों का क्या मतलब है।"
      }
     },
     {
@@ -157,83 +211,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did the horseman think the brothers had stolen his camel?",
-        "hi": "घुड़सवार ने क्यों सोचा कि भाइयों ने उसका ऊँट चुराया है?"
+        "en": "Why did the horseman suspect the brothers?",
+        "hi": "घुड़सवार को भाइयों पर शक क्यों हुआ?"
        },
        "options": [
         {
-         "en": "They knew too much about the camel without being told",
-         "hi": "वे बिना बताए ऊँट के बारे में बहुत कुछ जानते थे"
+         "en": "They knew so much about his camel",
+         "hi": "वे उसके ऊँट के बारे में बहुत कुछ जानते थे"
         },
         {
-         "en": "They were carrying a camel's rope",
-         "hi": "उनके पास ऊँट की रस्सी थी"
+         "en": "They had his camel",
+         "hi": "ऊँट उनके पास था"
         },
         {
-         "en": "They ran away when they saw him",
-         "hi": "उसे देखते ही वे भाग गए"
+         "en": "They ran away",
+         "hi": "वे भाग गए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Someone who has not seen a camel should not be able to describe it so well, so he guessed they must have it.",
-        "hi": "जिसने ऊँट देखा ही नहीं, वह उसका ऐसा ठीक वर्णन कैसे करे? इसी से उसे लगा कि ऊँट इन्हीं के पास है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The story never says they carried a rope. It was their exact knowledge that made him suspicious.",
-         "hi": "कहानी में रस्सी की बात नहीं है। उनकी सटीक जानकारी से ही उसे शक हुआ।"
+         "en": "They did not have it; they had only seen its marks.",
+         "hi": "ऊँट उनके पास नहीं था; उन्होंने सिर्फ़ निशान देखे थे।"
         },
         {
-         "en": "They stayed calm and told him the truth, even when he drew his sword.",
-         "hi": "वे शांत रहे और सच बताया, तब भी जब उसने तलवार निकाली।"
+         "en": "They did not run; they went to the palace.",
+         "hi": "वे भागे नहीं; महल गए।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Knowing so many details without seeing the camel looked strange to him.",
+        "hi": "बिना देखे इतनी बातें जानना उसे अजीब लगा।"
+       }
       },
       {
        "q": {
-        "en": "What kind of wealth did the father want his sons to gather?",
-        "hi": "पिता अपने बेटों को किस प्रकार का धन जोड़ने को कहता है?"
+        "en": "What proved the brothers were clever and not thieves?",
+        "hi": "किस बात से साबित हुआ कि भाई चोर नहीं, समझदार हैं?"
        },
        "options": [
         {
-         "en": "Gold and silver",
-         "hi": "सोना-चाँदी"
+         "en": "The test of the closed box",
+         "hi": "बंद पेटी की जाँच"
         },
         {
-         "en": "Sharp eyes and a quick mind",
-         "hi": "पैनी दृष्टि और तेज़ बुद्धि"
+         "en": "A fight",
+         "hi": "एक लड़ाई"
         },
         {
-         "en": "Land and cattle",
-         "hi": "खेत और पशु"
+         "en": "A letter from their father",
+         "hi": "पिता की चिट्ठी"
         }
        ],
-       "answer": 1,
-       "why": {
-        "en": "He tells them to understand every thing and situation fully, so nothing escapes their sight.",
-        "hi": "वह कहता है कि हर वस्तु और स्थिति को पूरी तरह समझने का प्रयास करो, कुछ भी तुम्हारी दृष्टि से न बचे।"
-       },
+       "answer": 0,
        "wrong": [
-        {
-         "en": "The father says they have none; he wants a different kind of wealth.",
-         "hi": "पिता कहता है कि उनके पास यह नहीं है; वह दूसरा धन चाहता है।"
-        },
         "",
         {
-         "en": "These are not mentioned. The father speaks only of seeing and understanding well.",
-         "hi": "इनकी बात नहीं हुई। पिता केवल अच्छी तरह देखने-समझने की बात करता है।"
+         "en": "There was no fight in the tale.",
+         "hi": "कहानी में कोई लड़ाई नहीं है।"
+        },
+        {
+         "en": "No letter comes in the tale.",
+         "hi": "कहानी में कोई चिट्ठी नहीं आती।"
         }
-       ]
+       ],
+       "why": {
+        "en": "They told what was inside a closed box just by watching, so the king knew they used their minds.",
+        "hi": "उन्होंने सिर्फ़ देखकर बंद पेटी के भीतर की चीज़ बता दी, तो राजा समझ गए कि वे बुद्धि से काम लेते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Walk to the school gate and back. Notice five things you have never noticed before. Tell a friend what they tell you.",
-      "hi": "विद्यालय के फाटक तक जाओ और लौटो। पाँच ऐसी चीज़ें देखो जो पहले कभी नहीं देखीं। दोस्त को बताओ कि वे क्या बताती हैं।"
+      "en": "Start again and tell the tale in one breath, one card at a time. Then tell it from the horseman's side.",
+      "hi": "\"फिर से करो\" दबाकर हर कार्ड के साथ कहानी सुनाओ। फिर घुड़सवार की नज़र से सुनाओ।"
      }
     }
    ]
@@ -241,74 +295,86 @@
   {
    "id": "c07-hindi-ghml1-ch02-clues",
    "topic": "2.2",
-   "template": "match",
+   "template": "rachna",
    "title": {
-    "en": "Clues and conclusions",
-    "hi": "सुराग और निष्कर्ष"
+    "en": "Clue and conclusion",
+    "hi": "सुराग़ और निष्कर्ष"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
+    "left": {
+     "en": "Clue (seen)",
+     "hi": "सुराग़ (जो दिखा)"
+    },
+    "right": {
+     "en": "Conclusion (worked out)",
+     "hi": "निष्कर्ष (जो सोचा)"
+    },
+    "ask": {
+     "en": "What did the brothers work out from each clue?",
+     "hi": "हर सुराग़ से भाइयों ने क्या सोचा?"
+    },
     "pairs": [
      {
       "id": "foot",
-      "left": {
+      "a": {
        "en": "Very big, deep footprints on the road",
        "hi": "सड़क पर बहुत बड़े, गहरे पैरों के निशान"
       },
-      "right": {
+      "b": {
        "en": "A big camel passed here",
        "hi": "यहाँ से एक बड़ा ऊँट गुज़रा"
       },
       "why": {
-       "en": "A big, heavy animal presses deeper and leaves a wider mark. The brothers said a very big camel had passed.",
-       "hi": "बड़ा, भारी जानवर ज़मीन पर गहरा और चौड़ा निशान छोड़ता है। भाइयों ने बताया था कि बहुत बड़ा ऊँट गया है।"
+       "en": "A big, heavy animal leaves a deep, wide mark.",
+       "hi": "बड़ा, भारी जानवर गहरा और चौड़ा निशान छोड़ता है।"
       }
      },
      {
       "id": "leaf",
-      "left": {
+      "a": {
        "en": "Leaves eaten on only one side of the path",
        "hi": "रास्ते में पत्ते सिर्फ़ एक ओर खाए हुए"
       },
-      "right": {
+      "b": {
        "en": "The camel cannot see with one eye",
        "hi": "ऊँट एक आँख से नहीं देख पाता"
       },
       "why": {
-       "en": "If an animal eats on one side only, it may not see the other side. The middle brother guessed the camel was blind in one eye.",
-       "hi": "जो जानवर एक ही ओर खाए, हो सकता है उसे दूसरी ओर दिखता न हो। मझले भाई ने अनुमान लगाया कि ऊँट एक आँख से नहीं देखता।"
+       "en": "An animal that eats on one side may not see the other side.",
+       "hi": "जो जानवर एक ही ओर खाए, शायद उसे दूसरी ओर दिखता न हो।"
       }
      },
      {
       "id": "mark",
-      "left": {
-       "en": "Marks of a woman's and a small child's feet where the camel knelt",
-       "hi": "जहाँ ऊँट बैठा वहाँ एक स्त्री और छोटे बच्चे के पैरों के निशान"
+      "a": {
+       "en": "Where the camel sat: a woman's and a child's footmarks",
+       "hi": "ऊँट जहाँ बैठा, वहाँ स्त्री और बच्चे के पैरों के निशान"
       },
-      "right": {
+      "b": {
        "en": "A woman and a child rode it",
        "hi": "उस पर एक स्त्री और एक बच्चा सवार थे"
       },
       "why": {
-       "en": "Two sets of footmarks, one big and one tiny, tell who got down. The youngest brother said a woman and a child were riding.",
-       "hi": "दो तरह के निशान, एक बड़े और एक छोटे, बताते हैं कि कौन उतरा। सबसे छोटे भाई ने कहा कि स्त्री और बच्चा सवार थे।"
+       "en": "Two kinds of marks, one big and one tiny, tell who got down.",
+       "hi": "दो तरह के निशान, बड़े और छोटे, बताते हैं कि कौन उतरा।"
       }
      },
      {
       "id": "box",
-      "left": {
-       "en": "Servants carried the box slowly and something rolled inside",
-       "hi": "सेवकों ने पेटी धीरे से रखी और भीतर कुछ लुढ़का"
+      "a": {
+       "en": "Servants carried the box slowly; something rolled",
+       "hi": "सेवकों ने पेटी धीरे से रखी, भीतर कुछ लुढ़का"
       },
-      "right": {
+      "b": {
        "en": "A small round thing is inside",
-       "hi": "भीतर कोई छोटी गोल वस्तु है"
+       "hi": "भीतर कोई छोटी गोल चीज़ है"
       },
       "why": {
-       "en": "How a thing is carried and how it moves tells its shape and weight. The eldest brother said it was small and round.",
-       "hi": "कोई चीज़ कैसे उठाई जाती है और कैसे हिलती है, इससे उसका आकार और वज़न पता चलता है। सबसे बड़े भाई ने कहा कि वह छोटी और गोल है।"
+       "en": "How a thing is carried and how it moves tell its size and shape.",
+       "hi": "चीज़ कैसे उठाई गई और कैसे लुढ़की, इससे उसका आकार पता चलता है।"
       }
      }
     ]
@@ -316,52 +382,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:foot",
+     "target": "right:*",
      "expect": "matched:foot",
      "say": {
-      "en": "Tap a clue on the left, then tap what it tells on the right.",
-      "hi": "बाईं ओर कोई सुराग छुओ, फिर दाईं ओर उसका निष्कर्ष छुओ।"
+      "en": "The lit clue is on the left. Tap what the brothers worked out from it.",
+      "hi": "बाईं ओर चमकता सुराग़ है। उससे भाइयों ने जो सोचा, उस पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "An animal eats grass only on the left side of a road. What may be true about it?",
-      "hi": "कोई जानवर सड़क के केवल बाएँ ओर की घास खाता है। उसके बारे में क्या सच हो सकता है?"
+      "en": "Leaves are eaten on only one side of the path. What could that mean?",
+      "hi": "रास्ते में पत्ते सिर्फ़ एक ओर खाए गए हैं। इसका क्या मतलब हो सकता है?"
      },
      "options": [
       {
-       "id": "blind",
-       "en": "It may not see on its right side",
-       "hi": "उसे दाईं ओर शायद दिखता नहीं"
+       "id": "eye",
+       "en": "The camel sees with one eye only",
+       "hi": "ऊँट सिर्फ़ एक आँख से देखता है"
       },
       {
-       "id": "fast",
-       "en": "It is very fast",
-       "hi": "वह बहुत तेज़ है"
+       "id": "hungry",
+       "en": "The camel was not hungry",
+       "hi": "ऊँट भूखा नहीं था"
       },
       {
-       "id": "sleepy",
-       "en": "It is sleepy",
-       "hi": "वह नींद में है"
+       "id": "two",
+       "en": "Two camels passed",
+       "hi": "दो ऊँट गए"
       }
      ],
-     "answer": "blind"
+     "answer": "eye"
     },
     {
      "kind": "do",
-     "target": "left:box",
-     "expect": "all-matched",
+     "target": "right:*",
+     "expect": "matched:leaf",
      "say": {
-      "en": "Match the rest of the clues until all are joined.",
-      "hi": "बाक़ी सुराग तब तक मिलाओ जब तक सब जुड़ न जाएँ।"
+      "en": "Now match the leaves clue.",
+      "hi": "अब पत्तों वाले सुराग़ का जोड़ा बनाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Good thinkers do two things: they look closely and they ask 'what does this mean?'. A clue is something you can see; a conclusion is what you work out from it. These matches are guesses a careful person could make. They need checking, as the king checked with his box.",
-      "hi": "अच्छे विचारक दो काम करते हैं: ध्यान से देखते हैं और पूछते हैं 'इसका मतलब क्या है?'। सुराग वह है जो दिखता है; निष्कर्ष वह है जो उससे सोचकर निकलता है। ये ऐसे अनुमान हैं जो ध्यान देने वाला कोई भी लगा सकता है। इनकी जाँच भी करनी पड़ती है, जैसे राजा ने पेटी से की।"
+      "en": "A clue is something you can see; a conclusion is what you work out from it. Good thinkers look closely and then ask: what does this mean? A conclusion is a careful guess, so it must be checked, just as the king checked with the box.",
+      "hi": "सुराग़ वह है जो दिखता है; निष्कर्ष वह है जो उससे सोचकर निकलता है। अच्छे सोचने वाले ध्यान से देखते हैं और पूछते हैं: इसका मतलब क्या है? निष्कर्ष सोच-समझकर लगाया गया अनुमान है, इसलिए उसे जाँचना पड़ता है, जैसे राजा ने पेटी से जाँचा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the last two clues.",
+      "hi": "आख़िरी दो सुराग़ों के जोड़े बनाओ।"
      }
     },
     {
@@ -369,83 +444,531 @@
      "items": [
       {
        "q": {
-        "en": "What is a clue?",
-        "hi": "सुराग क्या होता है?"
+        "en": "Which is a clue, not a conclusion?",
+        "hi": "इनमें से कौन-सा सुराग़ है, निष्कर्ष नहीं?"
        },
        "options": [
         {
-         "en": "Something you can see that helps you work out an answer",
-         "hi": "कुछ ऐसा जो दिखता है और उत्तर तक पहुँचने में मदद करता है"
+         "en": "Deep footprints on the road",
+         "hi": "सड़क पर गहरे पैरों के निशान"
         },
         {
-         "en": "A final answer that needs no thinking",
-         "hi": "अंतिम उत्तर जिसके लिए सोचना नहीं पड़ता"
+         "en": "A big camel passed",
+         "hi": "एक बड़ा ऊँट गया"
         },
         {
-         "en": "A guess made with eyes closed",
-         "hi": "आँखें बंद करके लगाया अंदाज़ा"
+         "en": "A child rode the camel",
+         "hi": "ऊँट पर बच्चा सवार था"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Clues are the small things we notice. Thinking about them gives a conclusion.",
-        "hi": "सुराग वे छोटी बातें हैं जो हम देखते हैं। उन पर सोचने से निष्कर्ष मिलता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "That is a conclusion. A clue only points toward it.",
-         "hi": "वह तो निष्कर्ष है। सुराग केवल उस ओर संकेत करता है।"
+         "en": "This was worked out from the prints: a conclusion.",
+         "hi": "यह निशानों से सोचा गया: निष्कर्ष।"
         },
         {
-         "en": "A clue comes from careful looking. Guessing with closed eyes is the opposite.",
-         "hi": "सुराग ध्यान से देखने से मिलता है। आँखें बंद करके अंदाज़ा लगाना उसका उलटा है।"
+         "en": "This was worked out from the small footmarks.",
+         "hi": "यह छोटे पैरों के निशानों से सोचा गया।"
         }
-       ]
+       ],
+       "why": {
+        "en": "You can see the footprints; the rest is worked out from them.",
+        "hi": "पैरों के निशान दिखते हैं; बाक़ी बातें उनसे सोची जाती हैं।"
+       }
       },
       {
        "q": {
-        "en": "Why did the king test the brothers with the box?",
-        "hi": "राजा ने भाइयों की परीक्षा पेटी से क्यों ली?"
+        "en": "Why must a conclusion be checked?",
+        "hi": "निष्कर्ष को जाँचना क्यों ज़रूरी है?"
        },
        "options": [
         {
-         "en": "To check their words with a fresh test",
-         "hi": "उनकी बात को नई परीक्षा से जाँचने के लिए"
+         "en": "It is a careful guess that could be wrong",
+         "hi": "यह सोच-समझकर लगाया अनुमान है जो ग़लत भी हो सकता है"
         },
         {
-         "en": "To scare them",
-         "hi": "उन्हें डराने के लिए"
+         "en": "Kings like tests",
+         "hi": "राजाओं को जाँच पसंद है"
         },
         {
-         "en": "To hide the camel",
-         "hi": "ऊँट छिपाने के लिए"
+         "en": "Clues are always false",
+         "hi": "सुराग़ हमेशा झूठे होते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A claim should be tested. The box showed that the brothers' skill was real.",
-        "hi": "किसी दावे को परखना चाहिए। पेटी से दिखा कि भाइयों की कुशलता सच्ची थी।"
-       },
        "wrong": [
         "",
         {
-         "en": "The king laughed and was fair. He wanted proof, not fear.",
-         "hi": "राजा हँस पड़ा और न्यायप्रिय रहा। उसे प्रमाण चाहिए था, डर नहीं।"
+         "en": "The reason is about thinking, not about kings.",
+         "hi": "कारण सोचने से जुड़ा है, राजाओं से नहीं।"
         },
         {
-         "en": "The box held a pomegranate, not a camel. The test was about their skill.",
-         "hi": "पेटी में अनार था, ऊँट नहीं। परीक्षा उनकी कुशलता की थी।"
+         "en": "Clues are real things we see.",
+         "hi": "सुराग़ असली चीज़ें हैं जो दिखती हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Even a good guess needs proof before we call it true.",
+        "hi": "अच्छे अनुमान को भी सच कहने से पहले सबूत चाहिए।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Hide a small object in a closed box. Let a friend guess its size and shape only by lifting and shaking it. What did they notice?",
-      "hi": "एक छोटी चीज़ बंद डिब्बे में छिपाओ। दोस्त से केवल उठाकर और हिलाकर उसका आकार और बनावट का अनुमान लगवाओ। उसने क्या देखा?"
+      "en": "Look around your room. Pick one clue (a wet umbrella, an open book) and say a conclusion. Start again to play once more.",
+      "hi": "अपने कमरे में देखो। एक सुराग़ चुनो (गीला छाता, खुली किताब) और उसका निष्कर्ष बताओ। \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch02-visheshan",
+   "topic": "2.4",
+   "template": "rachna",
+   "title": {
+    "en": "Words that describe: adjectives",
+    "hi": "बताने वाले शब्द: विशेषण"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "role": "visheshan",
+    "ask": {
+     "en": "Tap every adjective (विशेषण)",
+     "hi": "हर विशेषण पर टैप करो"
+    },
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "एक",
+       "बहुत",
+       "बड़ा",
+       "ऊँट",
+       "इधर",
+       "से",
+       "गया",
+       "।"
+      ],
+      "hits": [
+       0,
+       2
+      ],
+      "en": "One very big camel went this way.",
+      "notes": {
+       "0": {
+        "en": "\"Ek\" tells how many: a number adjective (संख्यावाचक विशेषण).",
+        "hi": "\"एक\" बताता है कितने: संख्यावाचक विशेषण।"
+       },
+       "1": {
+        "en": "\"Bahut\" tells how big; it adds to the adjective \"bada\".",
+        "hi": "\"बहुत\" बताता है कितना बड़ा; यह विशेषण \"बड़ा\" पर ज़ोर देता है (प्रविशेषण)।"
+       },
+       "3": {
+        "en": "\"Oont\" (camel) is the noun being described.",
+        "hi": "\"ऊँट\" वह संज्ञा है जिसके बारे में बताया जा रहा है।"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "पेटी",
+       "में",
+       "एक",
+       "छोटी,",
+       "गोल",
+       "चीज़",
+       "है",
+       "।"
+      ],
+      "hits": [
+       2,
+       3,
+       4
+      ],
+      "en": "In the box is one small, round thing.",
+      "notes": {
+       "5": {
+        "en": "\"Cheez\" (thing) is the noun; the three words before it describe it.",
+        "hi": "\"चीज़\" संज्ञा है; उससे पहले के तीन शब्द उसकी ख़ूबी बताते हैं।"
+       },
+       "2": {
+        "en": "\"Ek\" tells how many: a number adjective.",
+        "hi": "\"एक\" बताता है कितनी: संख्यावाचक विशेषण।"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "words": [
+       "तीनों",
+       "भाइयों",
+       "की",
+       "दृष्टि",
+       "पैनी",
+       "थी",
+       "।"
+      ],
+      "hits": [
+       0,
+       4
+      ],
+      "en": "All three brothers had sharp eyes.",
+      "notes": {
+       "0": {
+        "en": "\"Teenon\" tells how many brothers: a number adjective.",
+        "hi": "\"तीनों\" बताता है कितने भाई: संख्यावाचक विशेषण।"
+       },
+       "4": {
+        "en": "\"Paini\" (sharp) tells what their sight was like.",
+        "hi": "\"पैनी\" बताता है कि दृष्टि कैसी थी।"
+       }
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s1",
+     "say": {
+      "en": "Which words tell about the camel? Tap the two adjectives.",
+      "hi": "कौन-से शब्द ऊँट के बारे में बताते हैं? दोनों विशेषणों पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The box line has three describing words before \"चीज़\". What do they tell?",
+      "hi": "पेटी वाली पंक्ति में \"चीज़\" से पहले तीन बताने वाले शब्द हैं। वे क्या बताते हैं?"
+     },
+     "options": [
+      {
+       "id": "kind",
+       "en": "How many, its size and its shape",
+       "hi": "कितनी, उसका आकार और शक्ल"
+      },
+      {
+       "id": "action",
+       "en": "What the thing does",
+       "hi": "चीज़ क्या करती है"
+      },
+      {
+       "id": "place",
+       "en": "Where the box is",
+       "hi": "पेटी कहाँ है"
+      }
+     ],
+     "answer": "kind"
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s2",
+     "say": {
+      "en": "Find all three adjectives in the box line.",
+      "hi": "पेटी वाली पंक्ति के तीनों विशेषण ढूँढो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An adjective (विशेषण) tells us more about a noun: what kind (बड़ा, गोल, पैनी), how many (एक, तीनों) or how much. The brothers' clues were full of adjectives; without them the camel and the box would stay a mystery.",
+      "hi": "विशेषण संज्ञा के बारे में और बताता है: कैसा (बड़ा, गोल, पैनी), कितने (एक, तीनों) या कितना। भाइयों के सुराग़ विशेषणों से भरे थे; इनके बिना ऊँट और पेटी पहेली ही रह जाते।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Last line: find the adjectives about the brothers.",
+      "hi": "आख़िरी पंक्ति: भाइयों के बारे में बताने वाले विशेषण ढूँढो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In \"गोल चीज़\", which word is the adjective?",
+        "hi": "\"गोल चीज़\" में विशेषण कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "गोल",
+         "hi": "गोल"
+        },
+        {
+         "en": "चीज़",
+         "hi": "चीज़"
+        },
+        {
+         "en": "Both",
+         "hi": "दोनों"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "चीज़ is the noun being described.",
+         "hi": "\"चीज़\" वह संज्ञा है जिसके बारे में बताया गया।"
+        },
+        {
+         "en": "Only one word describes the other.",
+         "hi": "सिर्फ़ एक शब्द दूसरे की ख़ूबी बताता है।"
+        }
+       ],
+       "why": {
+        "en": "गोल tells what shape the thing is.",
+        "hi": "\"गोल\" बताता है कि चीज़ किस आकार की है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which word is a number adjective (संख्यावाचक)?",
+        "hi": "कौन-सा शब्द संख्यावाचक विशेषण है?"
+       },
+       "options": [
+        {
+         "en": "तीनों",
+         "hi": "तीनों"
+        },
+        {
+         "en": "पैनी",
+         "hi": "पैनी"
+        },
+        {
+         "en": "गोल",
+         "hi": "गोल"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "पैनी tells what kind, not how many.",
+         "hi": "\"पैनी\" बताता है कैसा, कितने नहीं।"
+        },
+        {
+         "en": "गोल tells the shape.",
+         "hi": "\"गोल\" आकार बताता है।"
+        }
+       ],
+       "why": {
+        "en": "तीनों tells how many brothers.",
+        "hi": "\"तीनों\" बताता है कितने भाई।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Describe your school bag with three adjectives and say it aloud. Start again to play once more.",
+      "hi": "अपने स्कूल बैग के बारे में तीन विशेषणों से बताओ और ज़ोर से बोलो। \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch02-para",
+   "topic": "2.5",
+   "template": "rachna",
+   "title": {
+    "en": "A paragraph about what I observed",
+    "hi": "अनुच्छेद: जो मैंने ध्यान से देखा"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "para",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "main",
+      "text": {
+       "en": "If we look closely, even small things tell us a lot.",
+       "hi": "ध्यान से देखें तो छोटी-छोटी चीज़ें भी बहुत कुछ बता देती हैं।"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "more1",
+      "text": {
+       "en": "Yesterday I saw bicycle tyre marks in the wet mud on my way to school.",
+       "hi": "कल स्कूल के रास्ते में मैंने गीली मिट्टी पर साइकिल के पहियों के निशान देखे।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "more2",
+      "text": {
+       "en": "The marks were deeper on one side, so perhaps the rider carried a heavy bag.",
+       "hi": "निशान एक ओर ज़्यादा गहरे थे, तो शायद चलाने वाले के पास भारी थैला था।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "last",
+      "text": {
+       "en": "Look, think and then check: that is how a guess becomes right.",
+       "hi": "देखो, सोचो और फिर जाँचो: तभी अनुमान सही बनता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:main",
+     "say": {
+      "en": "A paragraph starts with its main idea. Tap that sentence.",
+      "hi": "अनुच्छेद मुख्य विचार से शुरू होता है। वह वाक्य टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What should come after the main sentence?",
+      "hi": "मुख्य वाक्य के बाद क्या आना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "detail",
+       "en": "A detail about what I saw",
+       "hi": "जो देखा उसका ब्योरा"
+      },
+      {
+       "id": "last",
+       "en": "The closing thought",
+       "hi": "आख़िरी विचार"
+      },
+      {
+       "id": "title",
+       "en": "A new title",
+       "hi": "नया शीर्षक"
+      }
+     ],
+     "answer": "detail"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:more1",
+     "say": {
+      "en": "Tap the detail sentence.",
+      "hi": "ब्योरे वाला वाक्य टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A paragraph has one main idea. The first sentence says it; the next sentences add details and an example (here, a clue and what it means); the last sentence closes the idea. All sentences stay on the same idea.",
+      "hi": "अनुच्छेद में एक मुख्य विचार होता है। पहला वाक्य उसे बताता है; अगले वाक्य ब्योरा और उदाहरण जोड़ते हैं (यहाँ एक सुराग़ और उसका मतलब); आख़िरी वाक्य विचार को पूरा करता है। सारे वाक्य एक ही विचार पर टिके रहते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Place the last two sentences.",
+      "hi": "आख़िरी दो वाक्य रखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does the first sentence of a paragraph do?",
+        "hi": "अनुच्छेद का पहला वाक्य क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Says the main idea",
+         "hi": "मुख्य विचार बताता है"
+        },
+        {
+         "en": "Gives an example",
+         "hi": "उदाहरण देता है"
+        },
+        {
+         "en": "Says goodbye",
+         "hi": "विदा लेता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Examples come in the middle.",
+         "hi": "उदाहरण बीच में आते हैं।"
+        },
+        {
+         "en": "A paragraph has no goodbye.",
+         "hi": "अनुच्छेद में विदा नहीं होती।"
+        }
+       ],
+       "why": {
+        "en": "The main idea comes first so the reader knows what the paragraph is about.",
+        "hi": "मुख्य विचार पहले आता है ताकि पढ़ने वाला जान ले कि अनुच्छेद किस बारे में है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which sentence would NOT fit this paragraph?",
+        "hi": "कौन-सा वाक्य इस अनुच्छेद में नहीं जमेगा?"
+       },
+       "options": [
+        {
+         "en": "My favourite colour is blue.",
+         "hi": "मेरा पसंदीदा रंग नीला है।"
+        },
+        {
+         "en": "The marks were thin and long.",
+         "hi": "निशान पतले और लंबे थे।"
+        },
+        {
+         "en": "So I guessed a bicycle had passed.",
+         "hi": "इसलिए मैंने अनुमान लगाया कि साइकिल गई है।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "This adds a detail about the clue, so it fits.",
+         "hi": "यह सुराग़ का ब्योरा है, इसलिए जमता है।"
+        },
+        {
+         "en": "This is a conclusion from the clue, so it fits.",
+         "hi": "यह सुराग़ से निकला निष्कर्ष है, इसलिए जमता है।"
+        }
+       ],
+       "why": {
+        "en": "Every sentence must stay on the main idea; a favourite colour is off the topic.",
+        "hi": "हर वाक्य मुख्य विचार पर रहना चाहिए; पसंदीदा रंग विषय से हटकर है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and read the paragraph aloud. Then write your own four lines about one clue you noticed today.",
+      "hi": "\"फिर से करो\" दबाकर अनुच्छेद ज़ोर से पढ़ो। फिर आज देखे किसी एक सुराग़ पर अपनी चार पंक्तियाँ लिखो।"
      }
     }
    ]

@@ -1,1290 +1,1153 @@
 {
-  "chapter_key": "u.c06.sanskrit.fsde1.ch01",
-  "class": 6,
-  "subject_id": "sanskrit",
-  "title": "वयं वर्णमालां पठामः",
-  "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
-  "topics": [
+ "chapter_key": "u.c06.sanskrit.fsde1.ch01",
+ "class": 6,
+ "subject_id": "sanskrit",
+ "title": {
+  "en": "वयं वर्णमालां पठामः — We read the alphabet",
+  "hi": "वयं वर्णमालां पठामः — हम वर्णमाला पढ़ते हैं"
+ },
+ "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
+ "topics": [
+  {
+   "n": "1.1",
+   "title": {
+    "en": "Vowels (स्वराः): short and long",
+    "hi": "स्वराः: ह्रस्व और दीर्घ"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-vowels"
+   ]
+  },
+  {
+   "n": "1.2",
+   "title": {
+    "en": "How two vowels join (सन्धि)",
+    "hi": "दो स्वर कैसे जुड़ते हैं (सन्धि)"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-join"
+   ]
+  },
+  {
+   "n": "1.3",
+   "title": {
+    "en": "Consonants and the five groups (वर्ग)",
+    "hi": "व्यञ्जन और पाँच वर्ग"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-vargas"
+   ]
+  },
+  {
+   "n": "1.4",
+   "title": {
+    "en": "Vowel signs on consonants (गुणिताक्षर)",
+    "hi": "व्यञ्जन पर मात्राएँ (गुणिताक्षर)"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-matra"
+   ]
+  },
+  {
+   "n": "1.5",
+   "title": {
+    "en": "Semi-vowels in the place of vowels (यण्)",
+    "hi": "स्वर की जगह अन्तःस्थ (यण्)"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-yan"
+   ]
+  },
+  {
+   "n": "1.6",
+   "title": {
+    "en": "Naming pictures and family members",
+    "hi": "तस्वीरों और परिवार के नाम"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch01-nama"
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-sanskrit-fsde1-ch01-vowels",
+   "topic": "1.1",
+   "template": "varnamala",
+   "title": {
+    "en": "Count the beats of a vowel",
+    "hi": "स्वर की मात्रा गिनो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "vowels"
+   },
+   "steps": [
     {
-      "n": "1.1",
-      "title": "Vowels (स्वराः): short, long and joined",
-      "labs": [
-        "c06-sanskrit-fsde1-ch01-vowels"
-      ],
-      "why_no_lab": null
+     "kind": "predict",
+     "say": {
+      "en": "अ and आ are the same sound. Which one lasts longer?",
+      "hi": "अ और आ की ध्वनि एक जैसी है। कौन ज़्यादा देर तक चलता है?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "Both the same",
+       "hi": "दोनों बराबर"
+      },
+      {
+       "id": "0",
+       "en": "अ",
+       "hi": "अ"
+      },
+      {
+       "id": "1",
+       "en": "आ",
+       "hi": "आ"
+      }
+     ],
+     "answer": "1"
     },
     {
-      "n": "1.2",
-      "title": "How the joined vowels (सन्ध्यक्षर) are made",
-      "labs": [
-        "c06-sanskrit-fsde1-ch01-join"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "cell:आ",
+     "expect": "picked",
+     "say": {
+      "en": "Tap आ. It takes two beats.",
+      "hi": "आ दबाओ। यह दो मात्रा लेता है।"
+     }
     },
     {
-      "n": "1.3",
-      "title": "Consonants and the five groups (वर्ग)",
-      "labs": [
-        "c06-sanskrit-fsde1-ch01-vargas"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "cell:इ",
+     "expect": "picked",
+     "say": {
+      "en": "Now tap इ, the short partner of ई.",
+      "hi": "अब इ दबाओ, जो ई का छोटा रूप है।"
+     }
     },
     {
-      "n": "1.4",
-      "title": "Vowel signs on consonants (गुणिताक्षर)",
-      "labs": [
-        "c06-sanskrit-fsde1-ch01-matra"
-      ],
-      "why_no_lab": null
+     "kind": "explain",
+     "say": {
+      "en": "A short vowel lasts one beat: अ इ उ ऋ. A long vowel lasts two: आ ई ऊ ॠ. The letter itself tells you which one it is, and the bar under each letter in the chart shows its beats.",
+      "hi": "ह्रस्व स्वर एक मात्रा चलता है: अ इ उ ऋ। दीर्घ स्वर दो: आ ई ऊ ॠ। अक्षर ही बताता है कि वह कौन-सा है, और चार्ट में हर अक्षर के नीचे की पट्टी उसकी मात्रा दिखाती है।"
+     }
     },
     {
-      "n": "1.5",
-      "title": "Semi-vowels in the place of vowels",
-      "labs": [
-        "c06-sanskrit-fsde1-ch01-yan"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "cell:ए",
+     "expect": "picked",
+     "say": {
+      "en": "Tap ए. It has no short partner, yet it is always long.",
+      "hi": "ए दबाओ। इसका छोटा रूप नहीं है, फिर भी यह हमेशा दीर्घ है।"
+     }
     },
     {
-      "n": "1.6",
-      "title": "Naming pictures and family members",
-      "labs": [],
-      "why_no_lab": "Saying the names of pictures, family members and teachers is spoken practice with the book and the class."
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many beats does ऊ last?",
+        "hi": "ऊ कितनी मात्रा चलता है?"
+       },
+       "options": [
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "Three",
+         "hi": "तीन"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. ऊ is the long partner of उ, so it takes two beats.",
+        "hi": "सही। ऊ, उ का दीर्घ रूप है, इसलिए दो मात्रा लेता है।"
+       },
+       "wrong": [
+        "उ is the short one, one beat.",
+        "",
+        "No vowel takes three beats."
+       ]
+      },
+      {
+       "q": {
+        "en": "Which pair is short and long of the same sound?",
+        "hi": "कौन-सी जोड़ी एक ही ध्वनि के छोटे और दीर्घ रूप हैं?"
+       },
+       "options": [
+        {
+         "en": "इ and ई",
+         "hi": "इ और ई"
+        },
+        {
+         "en": "अ and इ",
+         "hi": "अ और इ"
+        },
+        {
+         "en": "उ and ओ",
+         "hi": "उ और ओ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. इ and ई are one sound, said short and long.",
+        "hi": "सही। इ और ई एक ही ध्वनि हैं, छोटी और लंबी।"
+       },
+       "wrong": [
+        "",
+        "अ and इ are two different sounds.",
+        "उ and ओ are different vowels."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every vowel in the chart and count its beats out loud.",
+      "hi": "चार्ट के हर स्वर को दबाओ और उसकी मात्रा बोलकर गिनो।"
+     }
     }
-  ],
-  "labs": [
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch01-join",
+   "topic": "1.2",
+   "template": "sandhi",
+   "title": {
+    "en": "When two vowels meet",
+    "hi": "जब दो स्वर मिलते हैं"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "a": "राम",
+      "b": "इति"
+     },
+     {
+      "a": "देव",
+      "b": "आलयः"
+     },
+     {
+      "a": "इति",
+      "b": "अपि"
+     }
+    ]
+   },
+   "steps": [
     {
-      "id": "c06-sanskrit-fsde1-ch01-vowels",
-      "topic": "1.1",
-      "template": "sort",
-      "title": {
-        "en": "Short, long and joined vowels",
-        "hi": "ह्रस्व, दीर्घ और सन्ध्यक्षर स्वर"
+     "kind": "predict",
+     "say": {
+      "en": "राम ends in अ and इति starts with इ. What will the two words sound like together?",
+      "hi": "राम के अंत में अ है और इति के शुरू में इ। दोनों मिलकर कैसे सुनाई देंगे?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "रामइति",
+       "hi": "रामइति"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "sh",
-            "label": {
-              "en": "Short vowels (ह्रस्व)",
-              "hi": "ह्रस्व स्वर"
-            }
-          },
-          {
-            "id": "dh",
-            "label": {
-              "en": "Long vowels (दीर्घ)",
-              "hi": "दीर्घ स्वर"
-            }
-          },
-          {
-            "id": "sn",
-            "label": {
-              "en": "Joined vowels (सन्ध्यक्षर)",
-              "hi": "सन्ध्यक्षर स्वर"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "a",
-            "text": {
-              "en": "अ",
-              "hi": "अ"
-            },
-            "bin": "sh",
-            "why": {
-              "en": "Short vowel: said quickly.",
-              "hi": "छोटा स्वर: जल्दी बोला जाता है।"
-            }
-          },
-          {
-            "id": "i",
-            "text": {
-              "en": "इ",
-              "hi": "इ"
-            },
-            "bin": "sh",
-            "why": {
-              "en": "Short vowel: said quickly.",
-              "hi": "छोटा स्वर: जल्दी बोला जाता है।"
-            }
-          },
-          {
-            "id": "u",
-            "text": {
-              "en": "उ",
-              "hi": "उ"
-            },
-            "bin": "sh",
-            "why": {
-              "en": "Short vowel: said quickly.",
-              "hi": "छोटा स्वर: जल्दी बोला जाता है।"
-            }
-          },
-          {
-            "id": "lr",
-            "text": {
-              "en": "ऌ",
-              "hi": "ऌ"
-            },
-            "bin": "sh",
-            "why": {
-              "en": "Short vowel. It has no long form.",
-              "hi": "छोटा स्वर। इसका दीर्घ रूप नहीं होता।"
-            }
-          },
-          {
-            "id": "aa",
-            "text": {
-              "en": "आ",
-              "hi": "आ"
-            },
-            "bin": "dh",
-            "why": {
-              "en": "Long vowel: held longer than अ.",
-              "hi": "दीर्घ स्वर: अ से देर तक बोला जाता है।"
-            }
-          },
-          {
-            "id": "ii",
-            "text": {
-              "en": "ई",
-              "hi": "ई"
-            },
-            "bin": "dh",
-            "why": {
-              "en": "Long vowel: held longer than इ.",
-              "hi": "दीर्घ स्वर: इ से देर तक बोला जाता है।"
-            }
-          },
-          {
-            "id": "uu",
-            "text": {
-              "en": "ऊ",
-              "hi": "ऊ"
-            },
-            "bin": "dh",
-            "why": {
-              "en": "Long vowel: held longer than उ.",
-              "hi": "दीर्घ स्वर: उ से देर तक बोला जाता है।"
-            }
-          },
-          {
-            "id": "e",
-            "text": {
-              "en": "ए",
-              "hi": "ए"
-            },
-            "bin": "sn",
-            "why": {
-              "en": "Made by joining अ and इ.",
-              "hi": "अ और इ के मेल से बना है।"
-            }
-          },
-          {
-            "id": "ai",
-            "text": {
-              "en": "ऐ",
-              "hi": "ऐ"
-            },
-            "bin": "sn",
-            "why": {
-              "en": "Made by joining अ and ए.",
-              "hi": "अ और ए के मेल से बना है।"
-            }
-          },
-          {
-            "id": "o",
-            "text": {
-              "en": "ओ",
-              "hi": "ओ"
-            },
-            "bin": "sn",
-            "why": {
-              "en": "Made by joining अ and उ.",
-              "hi": "अ और उ के मेल से बना है।"
-            }
-          },
-          {
-            "id": "au",
-            "text": {
-              "en": "औ",
-              "hi": "औ"
-            },
-            "bin": "sn",
-            "why": {
-              "en": "Made by joining अ and ओ.",
-              "hi": "अ और ओ के मेल से बना है।"
-            }
-          }
-        ]
+      {
+       "id": "1",
+       "en": "रामेति",
+       "hi": "रामेति"
       },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "card:a",
-          "expect": "placed:a",
-          "say": {
-            "en": "Tap the card अ, then tap the group where it belongs.",
-            "hi": "कार्ड अ छुओ, फिर वह समूह छुओ जहाँ वह आता है।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Which vowels are made when two vowels join?",
-            "hi": "दो स्वर मिलने पर कौन-से स्वर बनते हैं?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "आ ई ऊ",
-              "hi": "आ ई ऊ"
-            },
-            {
-              "id": "b",
-              "en": "ए ऐ ओ औ",
-              "hi": "ए ऐ ओ औ"
-            },
-            {
-              "id": "c",
-              "en": "अ इ उ",
-              "hi": "अ इ उ"
-            }
-          ],
-          "answer": "b"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Put every card in a group, then press Check.",
-            "hi": "सारे कार्ड समूहों में रखो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Vowels (स्वर) are said on their own. अ इ उ ऌ are short. आ ई ऊ are long. ए ऐ ओ औ are not plain letters: they are made when two vowels join, so they are called सन्ध्यक्षर.",
-            "hi": "स्वर अपने आप बोले जाते हैं। अ इ उ ऌ छोटे हैं। आ ई ऊ लंबे हैं। ए ऐ ओ औ सीधे अक्षर नहीं हैं: ये दो स्वरों के मेल से बनते हैं, इसलिए इन्हें सन्ध्यक्षर कहते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which one is a सन्ध्यक्षर?",
-                "hi": "इनमें सन्ध्यक्षर कौन-सा है?"
-              },
-              "options": [
-                "ई",
-                "ओ",
-                "उ"
-              ],
-              "answer": 1,
-              "why": {
-                "en": "ओ is made by joining अ and उ.",
-                "hi": "ओ, अ और उ के मेल से बना है।"
-              },
-              "wrong": [
-                {
-                  "en": "ई is a long vowel from the plain group.",
-                  "hi": "ई सादे समूह का दीर्घ स्वर है।"
-                },
-                "",
-                {
-                  "en": "उ is a short vowel. It is not made by joining.",
-                  "hi": "उ छोटा स्वर है। यह मेल से नहीं बना।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Which pair has two short vowels?",
-                "hi": "किस जोड़ी में दोनों स्वर छोटे हैं?"
-              },
-              "options": [
-                "अ, इ",
-                "आ, ई",
-                "ए, ऐ"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "अ and इ are both short.",
-                "hi": "अ और इ दोनों छोटे हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "आ and ई are both long.",
-                  "hi": "आ और ई दोनों दीर्घ हैं।"
-                },
-                {
-                  "en": "ए and ऐ are joined vowels, not short ones.",
-                  "hi": "ए और ऐ मेल से बने स्वर हैं, छोटे नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Say each vowel aloud. Which ones feel quick and which ones feel long?",
-            "hi": "हर स्वर ज़ोर से बोलो। कौन-से जल्दी और कौन-से देर तक बोले जाते हैं?"
-          }
-        }
-      ]
+      {
+       "id": "2",
+       "en": "रामाति",
+       "hi": "रामाति"
+      }
+     ],
+     "answer": "1"
     },
     {
-      "id": "c06-sanskrit-fsde1-ch01-join",
-      "topic": "1.2",
-      "template": "match",
-      "title": {
-        "en": "How joined vowels are made",
-        "hi": "सन्ध्यक्षर कैसे बनते हैं"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "ae",
-            "left": {
-              "en": "अ + इ",
-              "hi": "अ + इ"
-            },
-            "right": {
-              "en": "ए",
-              "hi": "ए"
-            },
-            "why": {
-              "en": "अ and इ join to make ए.",
-              "hi": "अ और इ मिलकर ए बनाते हैं।"
-            }
-          },
-          {
-            "id": "ao",
-            "left": {
-              "en": "अ + उ",
-              "hi": "अ + उ"
-            },
-            "right": {
-              "en": "ओ",
-              "hi": "ओ"
-            },
-            "why": {
-              "en": "अ and उ join to make ओ.",
-              "hi": "अ और उ मिलकर ओ बनाते हैं।"
-            }
-          },
-          {
-            "id": "aai",
-            "left": {
-              "en": "अ + ए",
-              "hi": "अ + ए"
-            },
-            "right": {
-              "en": "ऐ",
-              "hi": "ऐ"
-            },
-            "why": {
-              "en": "अ and ए join to make ऐ.",
-              "hi": "अ और ए मिलकर ऐ बनाते हैं।"
-            }
-          },
-          {
-            "id": "aau",
-            "left": {
-              "en": "अ + ओ",
-              "hi": "अ + ओ"
-            },
-            "right": {
-              "en": "औ",
-              "hi": "औ"
-            },
-            "why": {
-              "en": "अ and ओ join to make औ.",
-              "hi": "अ और ओ मिलकर औ बनाते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "left:ae",
-          "expect": "matched:ae",
-          "say": {
-            "en": "Tap अ + इ, then tap the card that goes with it.",
-            "hi": "अ + इ छुओ, फिर उसके साथ जाने वाला कार्ड छुओ।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "What does अ + उ make?",
-            "hi": "अ + उ से क्या बनता है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "ओ",
-              "hi": "ओ"
-            },
-            {
-              "id": "b",
-              "en": "ऊ",
-              "hi": "ऊ"
-            },
-            {
-              "id": "c",
-              "en": "औ",
-              "hi": "औ"
-            }
-          ],
-          "answer": "a"
-        },
-        {
-          "kind": "do",
-          "target": "left:aau",
-          "expect": "all-matched",
-          "say": {
-            "en": "Now match all the rest of the cards.",
-            "hi": "अब बाकी सारे कार्ड भी मिलाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Two vowels can join by sandhi and make a new vowel sound. अ + इ = ए, अ + उ = ओ, अ + ए = ऐ and अ + ओ = औ. That is how ए ऐ ओ औ are born.",
-            "hi": "सन्धि से दो स्वर मिलकर नई स्वर-ध्वनि बनाते हैं। अ + इ = ए, अ + उ = ओ, अ + ए = ऐ और अ + ओ = औ। इसी तरह ए ऐ ओ औ बनते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "What does अ + ए make?",
-                "hi": "अ + ए से क्या बनता है?"
-              },
-              "options": [
-                "ऐ",
-                "ए",
-                "औ"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "अ + ए = ऐ.",
-                "hi": "अ + ए = ऐ।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "ए is one of the two vowels being joined, not the result.",
-                  "hi": "ए तो जुड़ने वाले स्वरों में से एक है, परिणाम नहीं।"
-                },
-                {
-                  "en": "औ comes from अ + ओ.",
-                  "hi": "औ तो अ + ओ से बनता है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Why are ए ऐ ओ औ called सन्ध्यक्षर?",
-                "hi": "ए ऐ ओ औ को सन्ध्यक्षर क्यों कहते हैं?"
-              },
-              "options": [
-                {
-                  "en": "They are made when two vowels join",
-                  "hi": "ये दो स्वरों के मेल से बनते हैं"
-                },
-                {
-                  "en": "They are short vowels",
-                  "hi": "ये छोटे स्वर हैं"
-                },
-                {
-                  "en": "They are consonants",
-                  "hi": "ये व्यञ्जन हैं"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Sandhi means joining, so these are joined vowels.",
-                "hi": "सन्धि का अर्थ मेल है, इसलिए ये मेल से बने स्वर हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "They are long, and none of them is short.",
-                  "hi": "ये दीर्घ हैं, इनमें कोई छोटा नहीं है।"
-                },
-                {
-                  "en": "Consonants are क ख ग and so on, not vowels.",
-                  "hi": "व्यञ्जन क ख ग आदि हैं, स्वर नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Try joining अ with इ again. Can you say ए slowly as अ then इ?",
-            "hi": "अ और इ को फिर मिलाओ। क्या ए को धीरे-धीरे अ फिर इ की तरह बोल सकते हो?"
-          }
-        }
-      ]
+     "kind": "do",
+     "target": "join:0",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 1 and read the result.",
+      "hi": "पहली कतार जोड़ो और नतीजा पढ़ो।"
+     }
     },
     {
-      "id": "c06-sanskrit-fsde1-ch01-vargas",
-      "topic": "1.3",
-      "template": "sort",
-      "title": {
-        "en": "Five groups of touching consonants",
-        "hi": "स्पर्श व्यञ्जनों के पाँच वर्ग"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "k",
-            "label": {
-              "en": "Ka-group (क-वर्ग)",
-              "hi": "क-वर्ग"
-            }
-          },
-          {
-            "id": "c",
-            "label": {
-              "en": "Cha-group (च-वर्ग)",
-              "hi": "च-वर्ग"
-            }
-          },
-          {
-            "id": "tt",
-            "label": {
-              "en": "Ta-group (ट-वर्ग)",
-              "hi": "ट-वर्ग"
-            }
-          },
-          {
-            "id": "t",
-            "label": {
-              "en": "Ta-group (त-वर्ग)",
-              "hi": "त-वर्ग"
-            }
-          },
-          {
-            "id": "p",
-            "label": {
-              "en": "Pa-group (प-वर्ग)",
-              "hi": "प-वर्ग"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "k1",
-            "text": {
-              "en": "क",
-              "hi": "क"
-            },
-            "bin": "k",
-            "why": {
-              "en": "क is in the क-वर्ग.",
-              "hi": "क क-वर्ग में है।"
-            }
-          },
-          {
-            "id": "k2",
-            "text": {
-              "en": "ख",
-              "hi": "ख"
-            },
-            "bin": "k",
-            "why": {
-              "en": "ख is in the क-वर्ग.",
-              "hi": "ख क-वर्ग में है।"
-            }
-          },
-          {
-            "id": "k3",
-            "text": {
-              "en": "ग",
-              "hi": "ग"
-            },
-            "bin": "k",
-            "why": {
-              "en": "ग is in the क-वर्ग.",
-              "hi": "ग क-वर्ग में है।"
-            }
-          },
-          {
-            "id": "c1",
-            "text": {
-              "en": "च",
-              "hi": "च"
-            },
-            "bin": "c",
-            "why": {
-              "en": "च is in the च-वर्ग.",
-              "hi": "च च-वर्ग में है।"
-            }
-          },
-          {
-            "id": "c2",
-            "text": {
-              "en": "छ",
-              "hi": "छ"
-            },
-            "bin": "c",
-            "why": {
-              "en": "छ is in the च-वर्ग.",
-              "hi": "छ च-वर्ग में है।"
-            }
-          },
-          {
-            "id": "c3",
-            "text": {
-              "en": "ज",
-              "hi": "ज"
-            },
-            "bin": "c",
-            "why": {
-              "en": "ज is in the च-वर्ग.",
-              "hi": "ज च-वर्ग में है।"
-            }
-          },
-          {
-            "id": "t1",
-            "text": {
-              "en": "ट",
-              "hi": "ट"
-            },
-            "bin": "tt",
-            "why": {
-              "en": "ट is in the ट-वर्ग.",
-              "hi": "ट ट-वर्ग में है।"
-            }
-          },
-          {
-            "id": "t2",
-            "text": {
-              "en": "ठ",
-              "hi": "ठ"
-            },
-            "bin": "tt",
-            "why": {
-              "en": "ठ is in the ट-वर्ग.",
-              "hi": "ठ ट-वर्ग में है।"
-            }
-          },
-          {
-            "id": "t3",
-            "text": {
-              "en": "ड",
-              "hi": "ड"
-            },
-            "bin": "tt",
-            "why": {
-              "en": "ड is in the ट-वर्ग.",
-              "hi": "ड ट-वर्ग में है।"
-            }
-          },
-          {
-            "id": "u1",
-            "text": {
-              "en": "त",
-              "hi": "त"
-            },
-            "bin": "t",
-            "why": {
-              "en": "त is in the त-वर्ग.",
-              "hi": "त त-वर्ग में है।"
-            }
-          },
-          {
-            "id": "u2",
-            "text": {
-              "en": "थ",
-              "hi": "थ"
-            },
-            "bin": "t",
-            "why": {
-              "en": "थ is in the त-वर्ग.",
-              "hi": "थ त-वर्ग में है।"
-            }
-          },
-          {
-            "id": "u3",
-            "text": {
-              "en": "द",
-              "hi": "द"
-            },
-            "bin": "t",
-            "why": {
-              "en": "द is in the त-वर्ग.",
-              "hi": "द त-वर्ग में है।"
-            }
-          },
-          {
-            "id": "p1",
-            "text": {
-              "en": "प",
-              "hi": "प"
-            },
-            "bin": "p",
-            "why": {
-              "en": "प is in the प-वर्ग.",
-              "hi": "प प-वर्ग में है।"
-            }
-          },
-          {
-            "id": "p2",
-            "text": {
-              "en": "फ",
-              "hi": "फ"
-            },
-            "bin": "p",
-            "why": {
-              "en": "फ is in the प-वर्ग.",
-              "hi": "फ प-वर्ग में है।"
-            }
-          },
-          {
-            "id": "p3",
-            "text": {
-              "en": "ब",
-              "hi": "ब"
-            },
-            "bin": "p",
-            "why": {
-              "en": "ब is in the प-वर्ग.",
-              "hi": "ब प-वर्ग में है।"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "card:k1",
-          "expect": "placed:k1",
-          "say": {
-            "en": "Tap the card क, then tap the group where it belongs.",
-            "hi": "कार्ड क छुओ, फिर वह समूह छुओ जहाँ वह आता है।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "ञ belongs to which group?",
-            "hi": "ञ किस वर्ग में आता है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "क-वर्ग",
-              "hi": "क-वर्ग"
-            },
-            {
-              "id": "b",
-              "en": "च-वर्ग",
-              "hi": "च-वर्ग"
-            },
-            {
-              "id": "c",
-              "en": "प-वर्ग",
-              "hi": "प-वर्ग"
-            }
-          ],
-          "answer": "b"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Put every card in a group, then press Check.",
-            "hi": "सारे कार्ड समूहों में रखो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Sparsha consonants (स्पर्श व्यञ्जन) are put in five groups by where the mouth touches when we say them. Each group has five letters and is named after its first letter: क-वर्ग is क ख ग घ ङ, च-वर्ग is च छ ज झ ञ, and so on.",
-            "hi": "स्पर्श व्यञ्जन बोलते समय मुँह में जहाँ स्पर्श होता है, उसके अनुसार पाँच वर्गों में बँटे हैं। हर वर्ग में पाँच अक्षर हैं और पहले अक्षर के नाम से वर्ग का नाम है: क-वर्ग यानी क ख ग घ ङ, च-वर्ग यानी च छ ज झ ञ, आदि।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which letter is in the प-वर्ग?",
-                "hi": "प-वर्ग में कौन-सा अक्षर है?"
-              },
-              "options": [
-                "म",
-                "न",
-                "ण"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "प फ ब भ म are the प-वर्ग.",
-                "hi": "प फ ब भ म प-वर्ग हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "न is in the त-वर्ग (त थ द ध न).",
-                  "hi": "न त-वर्ग (त थ द ध न) में है।"
-                },
-                {
-                  "en": "ण is in the ट-वर्ग (ट ठ ड ढ ण).",
-                  "hi": "ण ट-वर्ग (ट ठ ड ढ ण) में है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "How many letters are in each वर्ग?",
-                "hi": "हर वर्ग में कितने अक्षर हैं?"
-              },
-              "options": [
-                "3",
-                "5",
-                "4"
-              ],
-              "answer": 1,
-              "why": {
-                "en": "Every वर्ग has five letters.",
-                "hi": "हर वर्ग में पाँच अक्षर होते हैं।"
-              },
-              "wrong": [
-                {
-                  "en": "We placed three cards here, but each group has two more letters.",
-                  "hi": "यहाँ हमने तीन कार्ड रखे, पर हर वर्ग में दो अक्षर और हैं।"
-                },
-                "",
-                {
-                  "en": "Four counts one letter too few; the last one is the nasal letter.",
-                  "hi": "चार में एक अक्षर कम गिना; आख़िरी नासिक्य अक्षर है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Write all five letters of the क-वर्ग in your notebook from memory.",
-            "hi": "क-वर्ग के पाँचों अक्षर कॉपी में याद से लिखो।"
-          }
-        }
-      ]
+     "kind": "do",
+     "target": "join:1",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 2: देव ends in अ, आलयः starts with आ.",
+      "hi": "दूसरी कतार जोड़ो: देव के अंत में अ, आलयः के शुरू में आ।"
+     }
     },
     {
-      "id": "c06-sanskrit-fsde1-ch01-matra",
-      "topic": "1.4",
-      "template": "words",
-      "title": {
-        "en": "Letters with vowel signs",
-        "hi": "मात्रा लगाकर अक्षर बनाओ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "matra",
-        "lang": "sa",
-        "consonants": [
-          "क",
-          "ख",
-          "ग",
-          "च",
-          "ज"
-        ],
-        "matras": [
-          "ा",
-          "ि",
-          "ी",
-          "ु",
-          "ू"
-        ],
-        "examples": {
-          "का": "काकः",
-          "कि": "किम्",
-          "गु": "गुडः",
-          "जा": "जानाति"
-        }
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "pick:क",
-          "expect": "pick:क",
-          "say": {
-            "en": "Tap the letter क.",
-            "hi": "अक्षर क छुओ।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "What will क with the sign ा become?",
-            "hi": "क में ा की मात्रा लगाने पर क्या बनेगा?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "का",
-              "hi": "का"
-            },
-            {
-              "id": "b",
-              "en": "कि",
-              "hi": "कि"
-            },
-            {
-              "id": "c",
-              "en": "कु",
-              "hi": "कु"
-            }
-          ],
-          "answer": "a"
-        },
-        {
-          "kind": "do",
-          "target": "matra:ा",
-          "expect": "make:का",
-          "say": {
-            "en": "Now tap the sign ा to make का.",
-            "hi": "अब ा की मात्रा छूकर का बनाओ।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "matra:ि",
-          "expect": "make:कि",
-          "say": {
-            "en": "Try the sign ि to make कि.",
-            "hi": "ि की मात्रा लगाकर कि बनाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "A consonant alone, like क्, has no vowel. Adding अ makes क. Joining a vowel sign changes the sound: क + ा = का, क + ि = कि, क + ु = कु. These are called गुणिताक्षर.",
-            "hi": "अकेला व्यञ्जन क् बिना स्वर का होता है। अ जोड़ने से क बनता है। मात्रा जोड़ने से ध्वनि बदलती है: क + ा = का, क + ि = कि, क + ु = कु। इन्हें गुणिताक्षर कहते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "ग with the sign ु makes:",
-                "hi": "ग में ु की मात्रा लगाने पर बनता है:"
-              },
-              "options": [
-                "गु",
-                "गू",
-                "गा"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "ग + ु = गु, as in गुडः (jaggery).",
-                "hi": "ग + ु = गु, जैसे गुडः में।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "गू uses the long sign ू, not ु.",
-                  "hi": "गू में दीर्घ मात्रा ू है, ु नहीं।"
-                },
-                {
-                  "en": "गा uses the sign ा.",
-                  "hi": "गा में ा की मात्रा है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "The sign ि is written:",
-                "hi": "ि की मात्रा लिखी जाती है:"
-              },
-              "options": [
-                "before the letter",
-                "below the letter",
-                "after the letter"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "ि is written before the letter, though we say it after.",
-                "hi": "ि अक्षर से पहले लिखी जाती है, पर बोली बाद में जाती है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Below is where ु and ू go.",
-                  "hi": "नीचे ु और ू लगती हैं।"
-                },
-                {
-                  "en": "After is where ा and ी go.",
-                  "hi": "बाद में ा और ी लगती हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Make as many letters as you can with च and ज. Say each one aloud.",
-            "hi": "च और ज से जितने अक्षर बन सकें बनाओ। हर एक बोलकर देखो।"
-          }
-        }
-      ]
+     "kind": "explain",
+     "say": {
+      "en": "अ and इ become ए, so राम and इति make रामेति. अ and आ become one long आ, so देव and आलयः make देवालयः. Two vowels never stand side by side inside a word: they join, and the join has a name, सन्धि.",
+      "hi": "अ और इ मिलकर ए बनते हैं, इसलिए राम और इति से रामेति बनता है। अ और आ मिलकर एक दीर्घ आ बनते हैं, इसलिए देव और आलयः से देवालयः। एक शब्द के अंदर दो स्वर कभी अलग-अलग नहीं रहते: वे जुड़ते हैं, और इस जुड़ाव का नाम सन्धि है।"
+     }
     },
     {
-      "id": "c06-sanskrit-fsde1-ch01-yan",
-      "topic": "1.5",
-      "template": "words",
-      "title": {
-        "en": "When a vowel turns into य, व or र",
-        "hi": "जब स्वर य, व या र बन जाता है"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "sandhi",
-        "lang": "sa",
-        "words": [
-          {
-            "w": "यद्यपि",
-            "parts": [
-              "यदि",
-              "अपि"
-            ],
-            "meaning": {
-              "en": "although",
-              "hi": "हालाँकि"
-            }
-          },
-          {
-            "w": "स्वागतम्",
-            "parts": [
-              "सु",
-              "आगतम्"
-            ],
-            "meaning": {
-              "en": "welcome",
-              "hi": "स्वागत"
-            }
-          },
-          {
-            "w": "पित्राज्ञा",
-            "parts": [
-              "पितृ",
-              "आज्ञा"
-            ],
-            "meaning": {
-              "en": "father's order",
-              "hi": "पिता की आज्ञा"
-            }
-          }
-        ]
-      },
-      "steps": [
+     "kind": "do",
+     "target": "join:2",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 3: इति ends in इ and अपि starts with अ.",
+      "hi": "तीसरी कतार जोड़ो: इति के अंत में इ और अपि के शुरू में अ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "देव + आलयः gives which word?",
+        "hi": "देव + आलयः से कौन-सा शब्द बनता है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "part:यदि",
-          "expect": "part:यदि",
-          "say": {
-            "en": "Tap the part यदि.",
-            "hi": "भाग यदि छुओ।"
-          }
+         "en": "देवेलयः",
+         "hi": "देवेलयः"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "यदि + अपि joins. What will इ turn into?",
-            "hi": "यदि + अपि जुड़ने पर इ क्या बन जाएगा?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "य्",
-              "hi": "य्"
-            },
-            {
-              "id": "b",
-              "en": "व्",
-              "hi": "व्"
-            },
-            {
-              "id": "c",
-              "en": "र्",
-              "hi": "र्"
-            }
-          ],
-          "answer": "a"
+         "en": "देवालय",
+         "hi": "देवालय"
         },
         {
-          "kind": "do",
-          "target": "part:अपि",
-          "expect": "joined:यद्यपि",
-          "say": {
-            "en": "Now tap the part अपि to join the word.",
-            "hi": "अब भाग अपि छूकर शब्द जोड़ो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The semi-vowels य र ल व sit in the place of vowels. इ turns into य्, उ into व् and ऋ into र् when another vowel follows: यदि + अपि = यद्यपि, सु + आगतम् = स्वागतम्, पितृ + आज्ञा = पित्राज्ञा.",
-            "hi": "अन्तःस्थ य र ल व स्वरों की जगह आते हैं। बाद में दूसरा स्वर आए तो इ का य्, उ का व् और ऋ का र् हो जाता है: यदि + अपि = यद्यपि, सु + आगतम् = स्वागतम्, पितृ + आज्ञा = पित्राज्ञा।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "सु + आगतम् makes:",
-                "hi": "सु + आगतम् से बनता है:"
-              },
-              "options": [
-                "स्वागतम्",
-                "सुआगतम्",
-                "सागतम्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "उ turns into व्, so सु + आगतम् = स्वागतम्.",
-                "hi": "उ का व् हो जाता है, इसलिए सु + आगतम् = स्वागतम्।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The two words do not stay side by side; उ changes.",
-                  "hi": "दोनों शब्द ऐसे ही नहीं जुड़ते; उ बदल जाता है।"
-                },
-                {
-                  "en": "सागतम् drops the u sound and does not use व्.",
-                  "hi": "सागतम् में उ की ध्वनि गायब है और व् नहीं है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "In यद्यपि, which letter took the place of इ?",
-                "hi": "यद्यपि में इ की जगह कौन-सा अक्षर आया?"
-              },
-              "options": [
-                "य्",
-                "व्",
-                "र्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "इ becomes य्.",
-                "hi": "इ का य् हो जाता है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "व् takes the place of उ.",
-                  "hi": "व् उ की जगह आता है।"
-                },
-                {
-                  "en": "र् takes the place of ऋ.",
-                  "hi": "र् ऋ की जगह आता है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Build the other two words, स्वागतम् and पित्राज्ञा, with the Next button.",
-            "hi": "अगला बटन दबाकर बाकी दो शब्द स्वागतम् और पित्राज्ञा भी बनाओ।"
-          }
+         "en": "देवालयः",
+         "hi": "देवालयः"
         }
-      ]
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. अ with आ gives one long आ.",
+        "hi": "सही। अ के साथ आ मिलकर एक दीर्घ आ देता है।"
+       },
+       "wrong": [
+        "ए comes from अ with इ, not with आ.",
+        "The word needs its final visarga.",
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "In राम + इति, which two sounds meet?",
+        "hi": "राम + इति में कौन-सी दो ध्वनियाँ मिलती हैं?"
+       },
+       "options": [
+        {
+         "en": "अ and इ",
+         "hi": "अ और इ"
+        },
+        {
+         "en": "म and इ",
+         "hi": "म और इ"
+        },
+        {
+         "en": "अ and त",
+         "hi": "अ और त"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The last vowel of राम meets the first vowel of इति.",
+        "hi": "सही। राम का आख़िरी स्वर इति के पहले स्वर से मिलता है।"
+       },
+       "wrong": [
+        "",
+        "म is a consonant, not the sound that meets.",
+        "त is inside इति, not at its start."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap join on any row again after clearing it and watch which two vowels the plate names.",
+      "hi": "कतार साफ़ करके फिर जोड़ो दबाओ और देखो प्लेट किन दो स्वरों के नाम लेती है।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch01-vargas",
+   "topic": "1.3",
+   "template": "varnamala",
+   "title": {
+    "en": "Find a letter's place and row",
+    "hi": "अक्षर की जगह और पंक्ति ढूँढो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "vargas"
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1.1",
-      "use": "Opens the chapter",
-      "shows": "Hands of Indian primary-school children tracing letter shapes with a finger in a tray of fine sand, desks and a green board blurred behind",
-      "view": "Top-down, soft window light, shallow depth",
-      "right": "Real children hands, sand lines clearly visible",
-      "avoid": "Readable words or faces"
+     "kind": "predict",
+     "say": {
+      "en": "How many letters stand in one वर्ग?",
+      "hi": "एक वर्ग में कितने अक्षर होते हैं?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "Five",
+       "hi": "पाँच"
+      },
+      {
+       "id": "1",
+       "en": "Three",
+       "hi": "तीन"
+      },
+      {
+       "id": "2",
+       "en": "Ten",
+       "hi": "दस"
+      }
+     ],
+     "answer": "0"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1.1",
-      "use": "First-letter picture cards",
-      "shows": "Separate cut-outs: lotus, elephant, clay pot, peacock, boat, book, tree, house",
-      "view": "Front or three-quarter view, one file per object",
-      "right": "Real shapes, true colours, objects well known in India",
-      "avoid": "Text and brand marks"
+     "kind": "do",
+     "target": "cell:क",
+     "expect": "picked",
+     "say": {
+      "en": "Tap क. It is the first letter of the first वर्ग.",
+      "hi": "क दबाओ। यह पहले वर्ग का पहला अक्षर है।"
+     }
     },
     {
-      "n": 3,
-      "kind": "DIA",
-      "topic": "1.4",
-      "use": "Writing guide",
-      "shows": "A clean four-line practice grid with a shirorekha line, empty",
-      "view": "Flat, white background",
-      "right": "Even line spacing for Devanagari letters",
-      "avoid": "Any letter or word"
+     "kind": "do",
+     "target": "cell:ङ",
+     "expect": "picked",
+     "say": {
+      "en": "Tap ङ, the fifth letter of that same वर्ग.",
+      "hi": "ङ दबाओ, उसी वर्ग का पाँचवाँ अक्षर।"
+     }
     },
     {
-      "n": 4,
-      "kind": "CUT",
-      "topic": "1.3",
-      "use": "Where the sound is made",
-      "shows": "Side cut-away of a mouth and throat showing throat, palate, teeth and lips, no labels",
-      "view": "Side view, neutral background",
-      "right": "Anatomically correct, friendly colours",
-      "avoid": "Labels, scary detail"
+     "kind": "explain",
+     "say": {
+      "en": "The five वर्ग are made in five places: the throat, the palate, the head, the teeth and the lips. Inside a वर्ग the letters are ordered: soft, breathed, soft, breathed, nasal. क and ङ are both throat sounds, and that is why they sit in the same row of the chart.",
+      "hi": "पाँच वर्ग पाँच जगह बनते हैं: कण्ठ, तालु, मूर्धा, दन्त और ओष्ठ। एक वर्ग के अंदर अक्षर क्रम में हैं: अल्पप्राण, महाप्राण, अल्पप्राण, महाप्राण, अनुनासिक। क और ङ दोनों कण्ठ के अक्षर हैं, इसलिए वे चार्ट की एक ही कतार में बैठते हैं।"
+     }
     },
     {
-      "n": 5,
-      "kind": "SEQ",
-      "topic": "1.4",
-      "use": "A letter grows a vowel sign",
-      "shows": "One hand writing the letter क and then adding the sign ा to make का, four frames on a white page",
-      "view": "Same camera, same light, from above",
-      "right": "Stroke order and the sign position are correct",
-      "avoid": "Changing the pen or the angle"
+     "kind": "do",
+     "target": "cell:म",
+     "expect": "picked",
+     "say": {
+      "en": "Tap म, the nasal of the last वर्ग.",
+      "hi": "म दबाओ, आख़िरी वर्ग का अनुनासिक।"
+     }
     },
     {
-      "n": 6,
-      "kind": "SCN",
-      "topic": "1.5",
-      "use": "Welcome",
-      "shows": "A doorway of an Indian home with a rangoli, a plate with a lamp and flowers",
-      "view": "Eye level, warm daylight",
-      "right": "Real rangoli patterns",
-      "avoid": "People or writing"
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which letter shares क's place in the mouth?",
+        "hi": "क की जगह पर कौन-सा अक्षर बोला जाता है?"
+       },
+       "options": [
+        {
+         "en": "च",
+         "hi": "च"
+        },
+        {
+         "en": "त",
+         "hi": "त"
+        },
+        {
+         "en": "ङ",
+         "hi": "ङ"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. ङ closes the क वर्ग, all five are throat sounds.",
+        "hi": "सही। ङ क वर्ग को पूरा करता है, पाँचों कण्ठ के अक्षर हैं।"
+       },
+       "wrong": [
+        "च is a palate sound.",
+        "त is a tooth sound.",
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "प फ ब भ म belong to which place?",
+        "hi": "प फ ब भ म किस जगह के हैं?"
+       },
+       "options": [
+        {
+         "en": "The lips",
+         "hi": "ओष्ठ"
+        },
+        {
+         "en": "The teeth",
+         "hi": "दन्त"
+        },
+        {
+         "en": "The head",
+         "hi": "मूर्धा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The last वर्ग is made with the lips.",
+        "hi": "सही। आख़िरी वर्ग ओष्ठों से बनता है।"
+       },
+       "wrong": [
+        "",
+        "The teeth carry त थ द ध न.",
+        "The head carries ट ठ ड ढ ण."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap one letter in each row and compare the place the plate names.",
+      "hi": "हर कतार से एक अक्षर दबाओ और देखो प्लेट कौन-सी जगह बताती है।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch01-matra",
+   "topic": "1.4",
+   "template": "matra",
+   "title": {
+    "en": "Where the sign sits",
+    "hi": "चिह्न कहाँ बैठता है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "letter": "क",
+    "vowels": [
+     "आ",
+     "इ",
+     "उ",
+     "ए"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "इ has a sign of its own. Where will it sit on क?",
+      "hi": "इ का अपना चिह्न है। वह क पर कहाँ बैठेगा?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "Above the letter",
+       "hi": "अक्षर के ऊपर"
+      },
+      {
+       "id": "0",
+       "en": "After the letter",
+       "hi": "अक्षर के बाद"
+      },
+      {
+       "id": "1",
+       "en": "Before the letter",
+       "hi": "अक्षर से पहले"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "vowel:आ",
+     "expect": "added",
+     "say": {
+      "en": "Tap आ first. Its sign comes after the letter.",
+      "hi": "पहले आ दबाओ। उसका चिह्न अक्षर के बाद आता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "vowel:इ",
+     "expect": "added",
+     "say": {
+      "en": "Now इ. Its sign sits before the letter.",
+      "hi": "अब इ। उसका चिह्न अक्षर से पहले बैठता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A consonant carries the vowel अ unless a sign says otherwise. The आ sign after क makes का, the इ sign before it makes कि, the उ sign below it makes कु, the ए sign above it makes के. The sign is the vowel, written in the place that vowel lives.",
+      "hi": "जब तक कोई चिह्न कुछ और न कहे, व्यञ्जन अपने साथ अ लेकर चलता है। क के बाद आ का चिह्न का बनाता है, पहले इ का चिह्न कि, नीचे उ का चिह्न कु, ऊपर ए का चिह्न के। चिह्न वही स्वर है, जिसे उसकी अपनी जगह पर लिखा गया है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "vowel:उ",
+     "expect": "added",
+     "say": {
+      "en": "Now उ. Its sign goes below the letter.",
+      "hi": "अब उ। उसका चिह्न अक्षर के नीचे जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "vowel:ए",
+     "expect": "added",
+     "say": {
+      "en": "Last, ए. Its sign sits above the letter, and now all four signs have been placed.",
+      "hi": "आख़िर में ए। उसका चिह्न अक्षर के ऊपर बैठता है, और अब चारों चिह्न लग चुके हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "क + इ makes which syllable?",
+        "hi": "क + इ से कौन-सी ध्वनि बनती है?"
+       },
+       "options": [
+        {
+         "en": "इक",
+         "hi": "इक"
+        },
+        {
+         "en": "कि",
+         "hi": "कि"
+        },
+        {
+         "en": "की",
+         "hi": "की"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. The short इ sign gives कि.",
+        "hi": "सही। ह्रस्व इ का चिह्न कि देता है।"
+       },
+       "wrong": [
+        "A sign never comes alone at the start.",
+        "",
+        "की needs the long ई sign."
+       ]
+      },
+      {
+       "q": {
+        "en": "Which sign sits below its letter?",
+        "hi": "कौन-सा चिह्न अक्षर के नीचे बैठता है?"
+       },
+       "options": [
+        {
+         "en": "the उ sign",
+         "hi": "उ का चिह्न"
+        },
+        {
+         "en": "the आ sign",
+         "hi": "आ का चिह्न"
+        },
+        {
+         "en": "the ए sign",
+         "hi": "ए का चिह्न"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The उ sign is for उ and it hangs below.",
+        "hi": "सही। उ का चिह्न उ के लिए है और नीचे लटकता है।"
+       },
+       "wrong": [
+        "",
+        "The आ sign stands after the letter.",
+        "The ए sign stands above the letter."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try every vowel on क and say where each sign landed.",
+      "hi": "क पर हर स्वर आज़माओ और बताओ कि हर चिह्न कहाँ गया।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch01-yan",
+   "topic": "1.5",
+   "template": "sandhi",
+   "title": {
+    "en": "A vowel turns into a semivowel",
+    "hi": "स्वर अन्तःस्थ बन जाता है"
+   },
+   "minutes": 6,
+   "level": "stretch",
+   "config": {
+    "items": [
+     {
+      "a": "इति",
+      "b": "अपि"
+     },
+     {
+      "a": "प्रति",
+      "b": "उत्तरम्"
+     },
+     {
+      "a": "साधु",
+      "b": "आगमनम्"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In इति + अपि, what happens to the इ before the अ?",
+      "hi": "इति + अपि में अ से पहले इ का क्या होता है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "It becomes य्",
+       "hi": "वह य् बन जाता है"
+      },
+      {
+       "id": "1",
+       "en": "It disappears",
+       "hi": "वह लुप्त हो जाता है"
+      },
+      {
+       "id": "2",
+       "en": "It becomes ए",
+       "hi": "वह ए बन जाता है"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "join:0",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 1 and look at the letter that stands in the इ's place.",
+      "hi": "पहली कतार जोड़ो और देखो इ की जगह कौन-सा अक्षर आया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join:1",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 2: प्रति ends in इ and उत्तरम् starts with उ.",
+      "hi": "दूसरी कतार जोड़ो: प्रति के अंत में इ और उत्तरम् के शुरू में उ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A light vowel followed by another vowel turns into its semivowel: इ becomes य्, उ becomes व्, ऋ becomes र्, ऌ becomes ल्. So इति + अपि gives इत्यपि and प्रति + उत्तरम् gives प्रत्युत्तरम्. The rule is called यण्.",
+      "hi": "किसी ह्रस्व स्वर के बाद दूसरा स्वर आए तो वह अपने अन्तःस्थ में बदल जाता है: इ से य्, उ से व्, ऋ से र्, ऌ से ल्। इसलिए इति + अपि से इत्यपि और प्रति + उत्तरम् से प्रत्युत्तरम् बनता है। इस नियम का नाम यण् है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join:2",
+     "expect": "joined",
+     "say": {
+      "en": "Join row 3: साधु ends in उ.",
+      "hi": "तीसरी कतार जोड़ो: साधु के अंत में उ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "साधु + आगमनम् gives which word?",
+        "hi": "साधु + आगमनम् से कौन-सा शब्द बनता है?"
+       },
+       "options": [
+        {
+         "en": "साधआगमनम्",
+         "hi": "साधआगमनम्"
+        },
+        {
+         "en": "साधोगमनम्",
+         "hi": "साधोगमनम्"
+        },
+        {
+         "en": "साध्वागमनम्",
+         "hi": "साध्वागमनम्"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. उ turns into व् before another vowel.",
+        "hi": "सही। दूसरे स्वर से पहले उ व् बन जाता है।"
+       },
+       "wrong": [
+        "Two vowels cannot stand apart inside a word.",
+        "ओ would need अ with उ, not उ with आ.",
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Which rule turns पितृ + आज्ञा into पित्राज्ञा?",
+        "hi": "पितृ + आज्ञा को पित्राज्ञा कौन-सा नियम बनाता है?"
+       },
+       "options": [
+        {
+         "en": "वृद्धि: ऋ becomes आर्",
+         "hi": "वृद्धि: ऋ से आर्"
+        },
+        {
+         "en": "यण्: ऋ becomes र्",
+         "hi": "यण्: ऋ से र्"
+        },
+        {
+         "en": "गुण: ऋ becomes अर्",
+         "hi": "गुण: ऋ से अर्"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Before another vowel ऋ turns into र्, and that is यण्.",
+        "hi": "सही। दूसरे स्वर से पहले ऋ र् बन जाता है, और यही यण् है।"
+       },
+       "wrong": [
+        "वृद्धि belongs to अ with ए or ओ.",
+        "",
+        "गुण would need अ or आ in front, not ऋ alone."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Clear the rows and join them in another order. The rule card names the rule each time.",
+      "hi": "कतारें साफ़ करके दूसरे क्रम में जोड़ो। हर बार नियम-पत्ता नियम का नाम बताएगा।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch01-nama",
+   "topic": "1.6",
+   "template": "namarupa",
+   "title": {
+    "en": "Name it and find its gender",
+    "hi": "नाम लो और लिंग पहचानो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "word": "घटः",
+      "en": "pot",
+      "hi": "घड़ा",
+      "shape": "pot"
+     },
+     {
+      "word": "पुस्तकम्",
+      "en": "book",
+      "hi": "किताब",
+      "shape": "book"
+     },
+     {
+      "word": "कमलम्",
+      "en": "lotus",
+      "hi": "कमल",
+      "shape": "lotus"
+     },
+     {
+      "word": "मत्स्यः",
+      "en": "fish",
+      "hi": "मछली",
+      "shape": "fish"
+     },
+     {
+      "word": "बालकः",
+      "en": "boy",
+      "hi": "लड़का",
+      "shape": "boy"
+     },
+     {
+      "word": "बालिका",
+      "en": "girl",
+      "hi": "लड़की",
+      "shape": "girl"
+     },
+     {
+      "word": "माता",
+      "en": "mother",
+      "hi": "माँ",
+      "shape": "mother"
+     },
+     {
+      "word": "पिता",
+      "en": "father",
+      "hi": "पिता",
+      "shape": "father"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "बालिका means girl. Which word would you use for 'this girl'?",
+      "hi": "बालिका का मतलब लड़की है। 'यह लड़की' के लिए कौन-सा शब्द आएगा?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "एतत्",
+       "hi": "एतत्"
+      },
+      {
+       "id": "0",
+       "en": "एषा",
+       "hi": "एषा"
+      },
+      {
+       "id": "1",
+       "en": "एषः",
+       "hi": "एषः"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "item:0",
+     "expect": "named",
+     "say": {
+      "en": "Tap the pot and read its name and ending.",
+      "hi": "घड़ा को दबाओ और उसका नाम और अंत पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:1",
+     "expect": "named",
+     "say": {
+      "en": "Tap the book and read its name and ending.",
+      "hi": "किताब को दबाओ और उसका नाम और अंत पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:2",
+     "expect": "named",
+     "say": {
+      "en": "Tap the lotus and read its name and ending.",
+      "hi": "कमल को दबाओ और उसका नाम और अंत पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every Sanskrit name carries its ending. घटः ends in ः and is masculine, बालिका ends in आ and is feminine, पुस्तकम् ends in म् and is neuter. The ending is why we say एषः घटः, एषा बालिका and एतत् पुस्तकम्.",
+      "hi": "हर संस्कृत नाम अपने अंत के साथ आता है। घटः के अंत में ः है और वह पुल्लिङ्ग है, बालिका के अंत में आ है और वह स्त्रीलिङ्ग है, पुस्तकम् के अंत में म् है और वह नपुंसकलिङ्ग है। इसी अंत के कारण हम कहते हैं एषः घटः, एषा बालिका और एतत् पुस्तकम्।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:3",
+     "expect": "named",
+     "say": {
+      "en": "Now the fish.",
+      "hi": "अब मछली।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:4",
+     "expect": "named",
+     "say": {
+      "en": "Now the boy.",
+      "hi": "अब लड़का।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:5",
+     "expect": "named",
+     "say": {
+      "en": "Now the girl.",
+      "hi": "अब लड़की।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:6",
+     "expect": "named",
+     "say": {
+      "en": "Now the mother.",
+      "hi": "अब माँ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:7",
+     "expect": "named",
+     "say": {
+      "en": "Now the father.",
+      "hi": "अब पिता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which name is neuter?",
+        "hi": "कौन-सा नाम नपुंसकलिङ्ग है?"
+       },
+       "options": [
+        {
+         "en": "घटः",
+         "hi": "घटः"
+        },
+        {
+         "en": "माता",
+         "hi": "माता"
+        },
+        {
+         "en": "पुस्तकम्",
+         "hi": "पुस्तकम्"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. It ends in म्, so it is neuter.",
+        "hi": "सही। इसके अंत में म् है, इसलिए यह नपुंसक है।"
+       },
+       "wrong": [
+        "घटः ends in ः, so it is masculine.",
+        "माता ends in आ, so it is feminine.",
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "How would you say 'this mother'?",
+        "hi": "'यह माँ' कैसे कहेंगे?"
+       },
+       "options": [
+        {
+         "en": "एतत् माता",
+         "hi": "एतत् माता"
+        },
+        {
+         "en": "एषा माता",
+         "hi": "एषा माता"
+        },
+        {
+         "en": "एषः माता",
+         "hi": "एषः माता"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. माता ends in आ, so the feminine एषा goes with it.",
+        "hi": "सही। माता के अंत में आ है, इसलिए उसके साथ स्त्रीलिङ्ग एषा आता है।"
+       },
+       "wrong": [
+        "एतत् goes with a neuter name.",
+        "",
+        "एषः goes with a masculine name."
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name all eight pictures and sort them in your head into three groups by their endings.",
+      "hi": "आठों तस्वीरों के नाम लो और उनके अंत के हिसाब से मन में तीन समूह बनाओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1.1",
+   "use": "Opens the chapter",
+   "shows": "Hands of Indian primary-school children tracing letter shapes with a finger in a tray of fine sand, desks and a green board blurred behind",
+   "view": "Top-down, soft window light, shallow depth",
+   "right": "Real children hands, sand lines clearly visible",
+   "avoid": "Readable words or faces"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1.1",
+   "use": "First-letter picture cards",
+   "shows": "Separate cut-outs: lotus, elephant, clay pot, peacock, boat, book, tree, house",
+   "view": "Front or three-quarter view, one file per object",
+   "right": "Real shapes, true colours, objects well known in India",
+   "avoid": "Text and brand marks"
+  },
+  {
+   "n": 3,
+   "kind": "DIA",
+   "topic": "1.4",
+   "use": "Writing guide",
+   "shows": "A clean four-line practice grid with a shirorekha line, empty",
+   "view": "Flat, white background",
+   "right": "Even line spacing for Devanagari letters",
+   "avoid": "Any letter or word"
+  },
+  {
+   "n": 4,
+   "kind": "CUT",
+   "topic": "1.3",
+   "use": "Where the sound is made",
+   "shows": "Side cut-away of a mouth and throat showing throat, palate, teeth and lips, no labels",
+   "view": "Side view, neutral background",
+   "right": "Anatomically correct, friendly colours",
+   "avoid": "Labels, scary detail"
+  },
+  {
+   "n": 5,
+   "kind": "SEQ",
+   "topic": "1.4",
+   "use": "A letter grows a vowel sign",
+   "shows": "One hand writing the letter क and then adding the आ sign to make का, four frames on a white page",
+   "view": "Same camera, same light, from above",
+   "right": "Stroke order and the sign position are correct",
+   "avoid": "Changing the pen or the angle"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "1.5",
+   "use": "Welcome",
+   "shows": "A doorway of an Indian home with a rangoli, a plate with a lamp and flowers",
+   "view": "Eye level, warm daylight",
+   "right": "Real rangoli patterns",
+   "avoid": "People or writing"
+  }
+ ]
 }

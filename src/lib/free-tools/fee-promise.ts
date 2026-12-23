@@ -263,7 +263,7 @@ export function feeReport(list: FeePromise[], today: string): ToolReport {
       'When no amount promised is entered, the whole amount due is taken as the promise.',
       'Families marked as needing help are kept apart, are left out of the totals and never get a reminder. A named staff member speaks to them.',
     ],
-    disclaimer: 'Made in your browser from the promises you entered. Nothing is sent to NetCyberAI. Check every amount against your fee register before speaking to a family.',
+    disclaimer: 'Made in your browser from the promises you entered. Nothing is sent to SchoolingRoot. Check every amount against your fee register before speaking to a family.',
   };
 }
 

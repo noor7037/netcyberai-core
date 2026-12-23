@@ -1,12 +1,19 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import type { ColorToken } from '@/lib/contracts/modules';
 import { FirstVisitTour } from '@/components/app-shell/FirstVisitTour';
 import { ShowMeHow } from '@/components/app-shell/ShowMeHow';
 import type { TourId } from '@/lib/contracts/tours';
 import { t, tCount, type Lang, type MessageKey } from '@/lib/i18n';
-import { chartNote, chartRowLabel, chartTitle, dashboardModel, isDayChart, sayNumber, sayPeriod, type DashboardChart } from '@/lib/insights/dashboard';
-import { RANGE_IDS, type FactRange, type FactResult, type RangeId } from '@/lib/insights/types';
+import { chartNote, chartRowLabel, chartTitle, dashboardModel, isDayChart, sayNumber, sayPeriod, type DashboardChart, type DashboardModel } from '@/lib/insights/dashboard';
+import type { OfficeInsights } from '@/lib/insights/office';
+import { tabCharts, tabTiles } from '@/lib/insights/office-model';
+import type { ChosenRangeId, DashboardTab, RangeProblem } from '@/lib/insights/range';
+import { RANGE_IDS, type FactRange, type FactResult } from '@/lib/insights/types';
 import { FactAttention, FactTile, QuickActions, WhyThis } from './dashboard-parts';
 import { FactChart, type FactChartRow } from './FactChart';
+import { ExamPanel, FeesPanels, HomeworkPanels, LoadPanel, PacePanel, ReachPanel, SlippingPanel, WeekdayPanel } from './school/InsightPanels';
+import { ChangeLine, factChange, KeyMeasures, RangeBar, TabBar, tabLabel, WhatChanged } from './school/OfficeParts';
 
 // The principal's and school admin's dashboard (docs/26 slice 8d, C203;
 // anatomy of docs/19 §3.3): the hero band with what needs a person, the
@@ -23,11 +30,21 @@ import { FactChart, type FactChartRow } from './FactChart';
 
 export type OfficeDashboardData = {
   schoolName: string;
-  rangeId: RangeId;
+  rangeId: ChosenRangeId;
   range: FactRange;
   facts: FactResult[];
   // How many facts could not be computed just now.
   failed: number;
+  // C578 school b: with a `tab`, the dashboard is drawn as the six numbers that matter most and that tab (its tiles,
+  // charts and insights); without one, as the whole list of every tile and chart in order (the development gallery).
+  tab?: DashboardTab;
+  today?: string;
+  // A custom range that was asked for and could not be used.
+  problem?: RangeProblem | null;
+  // The same number of days before `range`, and the facts about days counted for them.
+  previous?: FactRange;
+  before?: FactResult[];
+  insights?: OfficeInsights;
 };
 
 const greeting = (lang: Lang, now: Date): string => {
@@ -53,7 +70,7 @@ function Hero({ data, attention, lang, now }: { data: OfficeDashboardData; atten
 }
 
 // Today, 7 days, 30 days: links, so the choice is in the address and can be shared or bookmarked.
-function RangeSwitch({ rangeId, lang }: { rangeId: RangeId; lang: Lang }) {
+function RangeSwitch({ rangeId, lang }: { rangeId: ChosenRangeId; lang: Lang }) {
   return (
     <nav aria-label={t(lang, 'dash.range.label')} title={t(lang, 'dash.range.note')} data-range={rangeId} className="flex gap-1 rounded-xl bg-slate/5 p-1 ring-1 ring-inset ring-slate/10">
       {RANGE_IDS.map((id) =>
@@ -98,37 +115,99 @@ function Chart({ chart, lang }: { chart: DashboardChart; lang: Lang }) {
   );
 }
 
-export function OfficeDashboardView({ data, lang = 'en', tour, help, now = new Date() }: { data: OfficeDashboardData; lang?: Lang; tour?: TourId; help?: string; now?: Date }) {
-  const model = dashboardModel(data.facts);
-  const [first, ...rest] = model.groups;
-  const group = (g: (typeof model.groups)[number]) => (
-    <section key={g.id} data-group={g.id} aria-labelledby={`dash-group-${g.id}`} className="flex flex-col gap-2">
-      <h2 id={`dash-group-${g.id}`} className="text-xs font-bold uppercase tracking-wider text-slate/70">
-        {t(lang, `dash.group.${g.id}` as MessageKey)}
+// The tiles of one group (a heading, and each number a link to its rows).
+function Group({ id, tone, tiles, lang, todayShown, before, previous }: { id: string; tone: ColorToken; tiles: readonly FactResult[]; lang: Lang; todayShown: boolean; before?: readonly FactResult[]; previous?: FactRange }) {
+  return (
+    <section data-group={id} aria-labelledby={`dash-group-${id}`} className="flex flex-col gap-2">
+      <h2 id={`dash-group-${id}`} className="text-xs font-bold uppercase tracking-wider text-slate/70">
+        {id === 'staff' ? t(lang, 'c578b.group.staff') : t(lang, `dash.group.${id}` as MessageKey)}
       </h2>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-        {g.tiles.map((f) => (
-          <FactTile key={f.id} fact={f} tone={g.tone} lang={lang} todayShown={data.rangeId === 'today'} />
+        {tiles.map((f) => (
+          <FactTile key={f.id} fact={f} tone={tone} lang={lang} todayShown={todayShown} change={previous && before ? <ChangeLine change={factChange(f, before)} previous={previous} lang={lang} /> : undefined} />
         ))}
       </ul>
     </section>
   );
+}
+
+function ChartGrid({ charts, lang, children }: { charts: readonly DashboardChart[]; lang: Lang; children?: ReactNode }) {
+  if (charts.length === 0 && !children) return null;
   return (
-    <div lang={lang} data-module-page="dashboard" data-dashboard={data.rangeId} className="flex flex-col gap-5 p-4 md:p-6">
+    <section aria-label={t(lang, 'dash.charts')} data-charts className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {charts.map((c) => (
+        <div key={c.id} className={c.wide ? 'min-w-0 lg:col-span-2' : 'min-w-0'}>
+          <Chart chart={c} lang={lang} />
+        </div>
+      ))}
+      {children}
+    </section>
+  );
+}
+
+// One tab: its tiles, then what belongs only to it. Nothing here counts; the insights were read by the loader.
+function TabBody({ data, model, lang, now }: { data: OfficeDashboardData & { tab: DashboardTab }; model: DashboardModel; lang: Lang; now: Date }) {
+  const { tab, insights, previous, before } = data;
+  const at = now.toISOString();
+  const group = tabTiles(model, tab);
+  const charts = tabCharts(model, tab);
+  const attention = <div id="needs-attention" className="scroll-mt-4"><FactAttention facts={model.attention} lang={lang} incomplete={data.failed > 0} /></div>;
+  const panels: ReactNode[] = [];
+  if (tab === 'today' && insights?.slipping) panels.push(<div key="slipping" className="min-w-0"><SlippingPanel lang={lang} at={at} data={insights.slipping} /></div>);
+  if (tab === 'learning') {
+    if (insights?.weekdays) panels.push(<WeekdayPanel key="weekdays" lang={lang} at={at} data={insights.weekdays} />);
+    if (insights?.pace) panels.push(<div key="pace" className="min-w-0"><PacePanel lang={lang} at={at} data={insights.pace} /></div>);
+    if (insights?.homework) panels.push(<HomeworkPanels key="homework" lang={lang} at={at} data={insights.homework} range={data.range} />);
+    if (insights?.exams) panels.push(<ExamPanel key="exams" lang={lang} at={at} data={insights.exams} />);
+  }
+  if (tab === 'money' && insights?.fees) panels.push(<FeesPanels key="fees" lang={lang} at={at} data={insights.fees} />);
+  if (tab === 'parents' && insights?.reach) panels.push(<div key="reach" className="min-w-0 lg:col-span-2"><ReachPanel lang={lang} at={at} data={insights.reach} /></div>);
+  if (tab === 'staff' && insights?.teacherLoad) panels.push(<div key="load" className="min-w-0 lg:col-span-2"><LoadPanel lang={lang} at={at} data={insights.teacherLoad} /></div>);
+  const empty = !group && charts.length === 0 && panels.length === 0 && tab !== 'today';
+  return (
+    <div data-tab-body={tab} className="flex flex-col gap-5">
+      {group && <Group id={group.id} tone={group.tone} tiles={group.tiles} lang={lang} todayShown={data.rangeId === 'today'} before={before} previous={previous} />}
+      {tab === 'today' && attention}
+      {tab === 'today' && <WhatChanged lang={lang} facts={data.facts} before={before} insights={insights} previous={previous as FactRange} at={at} />}
+      <ChartGrid charts={charts} lang={lang}>
+        {panels}
+      </ChartGrid>
+      {empty && (
+        <p data-tab-empty className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">
+          {t(lang, 'c578b.tab.empty', { tab: tabLabel(lang, tab) })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function OfficeDashboardView({ data, lang = 'en', tour, help, now = new Date() }: { data: OfficeDashboardData; lang?: Lang; tour?: TourId; help?: string; now?: Date }) {
+  const model = dashboardModel(data.facts);
+  const [first, ...rest] = model.groups;
+  const tab = data.tab;
+  const previous = data.previous;
+  const exportHref = data.rangeId === 'custom' ? `/api/app/dashboard/export?from=${data.range.from}&to=${data.range.to}` : `/api/app/dashboard/export?range=${data.rangeId}`;
+  const group = (g: (typeof model.groups)[number]) => <Group key={g.id} id={g.id} tone={g.tone} tiles={g.tiles} lang={lang} todayShown={data.rangeId === 'today'} />;
+  return (
+    <div lang={lang} data-module-page="dashboard" data-dashboard={data.rangeId} {...(tab ? { 'data-dashboard-tab': tab } : {})} className="flex min-w-0 max-w-full flex-col gap-5 p-4 md:p-6">
       <Hero data={data} attention={model.attention} lang={lang} now={now} />
 
       <div data-slot="more" className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <RangeSwitch rangeId={data.rangeId} lang={lang} />
-          {data.rangeId !== 'today' && (
-            <span data-range-days className="text-sm font-semibold text-slate/70">
-              {sayPeriod(lang, { period: 'range', range: data.range })}
-            </span>
-          )}
-        </div>
+        {tab && previous ? (
+          <RangeBar lang={lang} rangeId={data.rangeId} range={data.range} tab={tab} today={data.today ?? data.range.to} problem={data.problem ?? null} previous={previous} />
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <RangeSwitch rangeId={data.rangeId} lang={lang} />
+            {data.rangeId !== 'today' && (
+              <span data-range-days className="text-sm font-semibold text-slate/70">
+                {sayPeriod(lang, { period: 'range', range: data.range })}
+              </span>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {help && <ShowMeHow slug={help} />}
-          <a href={`/api/app/dashboard/export?range=${data.rangeId}`} data-dashboard-export className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate/10 bg-white px-4 text-sm font-semibold text-slate shadow-sm">
+          <a href={exportHref} data-dashboard-export className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate/10 bg-white px-4 text-sm font-semibold text-slate shadow-sm">
             {t(lang, 'dash.export')}
           </a>
         </div>
@@ -141,20 +220,23 @@ export function OfficeDashboardView({ data, lang = 'en', tour, help, now = new D
         </p>
       )}
 
-      <div data-slot="body" className="flex flex-col gap-5">
-        {first && group(first)}
-        <FactAttention facts={model.attention} lang={lang} incomplete={data.failed > 0} />
-        {rest.map(group)}
-      </div>
-
-      {model.charts.length > 0 && (
-        <section aria-label={t(lang, 'dash.charts')} data-charts className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {model.charts.map((c) => (
-            <div key={c.id} className={c.wide ? 'min-w-0 lg:col-span-2' : 'min-w-0'}>
-              <Chart chart={c} lang={lang} />
-            </div>
-          ))}
-        </section>
+      {tab && previous ? (
+        <>
+          <KeyMeasures lang={lang} facts={data.facts} before={data.before} insights={data.insights} model={model} range={data.range} previous={previous} rangeId={data.rangeId} />
+          <TabBar lang={lang} rangeId={data.rangeId} range={data.range} tab={tab} />
+          <div data-slot="body">
+            <TabBody data={{ ...data, tab }} model={model} lang={lang} now={now} />
+          </div>
+        </>
+      ) : (
+        <>
+          <div data-slot="body" className="flex flex-col gap-5">
+            {first && group(first)}
+            <FactAttention facts={model.attention} lang={lang} incomplete={data.failed > 0} />
+            {rest.map(group)}
+          </div>
+          {model.charts.length > 0 && <ChartGrid charts={model.charts} lang={lang} />}
+        </>
       )}
 
       <QuickActions

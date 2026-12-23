@@ -1,0 +1,5081 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp2.ch04",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp2",
+ "number": 4,
+ "title": {
+  "en": "Exploring Some Geometric Themes",
+  "hi": "ज्यामितीय विषयों की खोज"
+ },
+ "big_idea": {
+  "en": "A fractal repeats its own shape at a smaller size, so a simple rule run again and again gives counts that multiply: the Sierpinski carpet keeps 8 of every 9 squares, the gasket keeps 3 of every 4 triangles, and the Koch snowflake turns each side into 4, so its edge grows without end while its area stays finite. A net unfolds a solid flat without stretching it, which is why a net is a test of a solid and why a cube has exactly eleven of them. The same unfolding answers a question that looks different: a path on a box keeps its length on the net, so the shortest crawl of an ant is the straight line on the net, and because a box unfolds in several ways, the shortest path is the least of those straight lines. Solids are also recorded by projections: a projection drops every point straight onto a plane and loses the length that leans away, one projection does not fix an object, so three views are taken, and a shadow is the same idea made by light.",
+  "hi": "फ्रैक्टल अपनी ही आकृति को छोटे नाप पर दोहराता है, इसलिए एक आसान नियम बार-बार चलाने से गिनती गुणा में बढ़ती है: सिएरपिंस्की कालीन हर 9 में से 8 वर्ग रखता है, गैस्केट हर 4 में से 3 त्रिभुज, और कोच स्नोफ्लेक हर भुजा को 4 बना देता है, इसलिए उसका किनारा बिना अंत बढ़ता है जबकि क्षेत्रफल सीमित रहता है। जाल ठोस को बिना खींचे समतल खोलता है, इसीलिए जाल ठोस की जाँच है और घन के ठीक ग्यारह जाल हैं। वही खोलना एक अलग दिखने वाले सवाल का जवाब देता है: डिब्बे पर रास्ता जाल पर अपनी लंबाई रखता है, इसलिए चींटी का सबसे छोटा रास्ता जाल पर सीधी रेखा है, और चूँकि डिब्बा कई तरह से खुलता है, सबसे छोटा रास्ता उन सीधी रेखाओं में सबसे छोटी है। ठोस प्रक्षेपों से भी दर्ज होते हैं: प्रक्षेप हर बिंदु को सीधा समतल पर गिराता है और जो लंबाई तिरछी है वह छोड़ देता है, एक प्रक्षेप वस्तु तय नहीं करता, इसलिए तीन दृश्य लिए जाते हैं, और छाया वही विचार प्रकाश से बनता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Grow a fractal from its rule and count what each step gives.",
+   "hi": "नियम से फ्रैक्टल बढ़ाना और हर चरण की गिनती निकालना।"
+  },
+  {
+   "en": "Unfold a solid into its net and fold the net back.",
+   "hi": "ठोस को जाल में खोलना और जाल को वापस मोड़ना।"
+  },
+  {
+   "en": "Find the shortest path on a box by unfolding it.",
+   "hi": "डिब्बे को खोलकर उस पर सबसे छोटा रास्ता निकालना।"
+  },
+  {
+   "en": "Draw the front, top and side views of a solid.",
+   "hi": "ठोस के सामने, ऊपर और बग़ल के दृश्य बनाना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A tiler cuts the middle out of a tile, then does the same to every piece left; a snowflake's edge keeps getting longer while it stays the size of a coin; a cardboard box is opened flat and folds back into itself; an ant crosses the box by the shortest crawl it can find; and a hand throws a shadow on a wall that changes size with the torch.",
+   "hi": "टाइल वाला टाइल का बीच काटकर निकालता है, फिर बचे हर टुकड़े के साथ वही करता है; स्नोफ्लेक का किनारा लंबा होता जाता है जबकि वह सिक्के जितना ही रहता है; गत्ते का डिब्बा समतल खुलकर वापस अपने में मुड़ जाता है; चींटी डिब्बे को सबसे छोटे रास्ते से पार करती है; और हाथ दीवार पर छाया डालता है जो टॉर्च के साथ नाप बदलती है।"
+  },
+  "question": {
+   "en": "What single idea links a pattern that copies itself, a solid opened flat, the shortest crawl across a box, and the shadow of a hand?",
+   "hi": "कौन-सा एक विचार अपनी नक़ल बनाते पैटर्न, समतल खुले ठोस, डिब्बे पर सबसे छोटे रास्ते और हाथ की छाया को जोड़ता है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "Fractals: the Sierpinski carpet and gasket",
+    "hi": "फ्रैक्टल: सीयरपिंस्की कालीन और गैस्केट"
+   },
+   "short": {
+    "en": "A fractal is a shape that contains smaller copies of itself. The Sierpinski carpet starts with a square cut into nine, with the middle one removed, and the same cut repeated on every square that remains. Each remaining square gives eight at the next step, so Rₙ = 8ⁿ, and each step adds as many holes as there were squares, so Hₙ = 1 + 8 + … + 8ⁿ⁻¹. The Sierpinski gasket does the same with a triangle cut into four, keeping the three corners.",
+    "hi": "फ्रैक्टल वह आकृति है जिसमें अपनी छोटी नक़लें होती हैं। सीयरपिंस्की कालीन एक वर्ग से शुरू होता है जिसे नौ में काटकर बीच वाला हटा दिया जाता है, और यही कटाई हर बचे वर्ग पर दोहराई जाती है। हर बचा वर्ग अगले चरण में आठ देता है, इसलिए Rₙ = 8ⁿ, और हर चरण उतने ही छेद जोड़ता है जितने वर्ग थे, इसलिए Hₙ = 1 + 8 + … + 8ⁿ⁻¹। सीयरपिंस्की गैस्केट यही काम त्रिभुज से करता है, उसे चार में काटकर तीन कोने रख लेता है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Describe how the Sierpinski carpet and gasket are built.",
+     "hi": "बताना कि सीयरपिंस्की कालीन और गैस्केट कैसे बनते हैं।"
+    },
+    {
+     "en": "Count the squares or triangles that remain at step n.",
+     "hi": "चरण n पर बचे वर्ग या त्रिभुज गिनना।"
+    },
+    {
+     "en": "Count the holes at step n.",
+     "hi": "चरण n पर छेद गिनना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "fractal",
+     "hi": "फ्रैक्टल",
+     "gloss": {
+      "en": "a shape that holds smaller copies of itself",
+      "hi": "वह आकृति जिसमें अपनी छोटी नक़लें हों"
+     }
+    },
+    {
+     "en": "self-similar",
+     "hi": "स्व-समरूप",
+     "gloss": {
+      "en": "looking the same at every scale",
+      "hi": "हर पैमाने पर एक जैसा दिखना"
+     }
+    },
+    {
+     "en": "Sierpinski carpet",
+     "hi": "सीयरपिंस्की कालीन",
+     "gloss": {
+      "en": "the square fractal built by removing the middle ninth",
+      "hi": "बीच का नौवाँ हिस्सा हटाकर बना वर्ग फ्रैक्टल"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c04-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: 6 workers take 8 days. 12 workers take how many?",
+       "hi": "पिछला अध्याय: 6 मज़दूर 8 दिन लेते हैं। 12 मज़दूर कितने दिन?"
+      },
+      "options": [
+       {
+        "en": "12 days",
+        "hi": "12 दिन"
+       },
+       {
+        "en": "4 days",
+        "hi": "4 दिन"
+       },
+       {
+        "en": "16 days",
+        "hi": "16 दिन"
+       },
+       {
+        "en": "8 days",
+        "hi": "8 दिन"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The workers doubled, not quadrupled.",
+        "hi": "मज़दूर दुगुने हुए, चौगुने नहीं।"
+       },
+       {
+        "en": "Right: twice the workers, half the days.",
+        "hi": "सही: दुगुने मज़दूर, आधे दिन।"
+       },
+       {
+        "en": "More workers finish sooner.",
+        "hi": "ज़्यादा मज़दूर जल्दी निपटाते हैं।"
+       },
+       {
+        "en": "The work is the same.",
+        "hi": "काम वही है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "3.6 Inverse proportions",
+      "hi": "3.6 व्युत्क्रम समानुपात"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter cuts the middle out of a square tile, then does the same to each of the eight pieces that are left, then again to each of those. After three cuts the tile looks like lace, and each small piece is a copy of the whole tile. He has used the same cut, and the pattern never runs out.",
+      "hi": "एक बढ़ई वर्गाकार टाइल का बीच काटकर निकालता है, फिर बचे आठ टुकड़ों में से हर एक के साथ वही करता है, फिर उनमें से हर एक के साथ भी। तीन कटाई के बाद टाइल जाली जैसी दिखती है, और हर छोटा टुकड़ा पूरी टाइल की नक़ल है। उसने वही कटाई दोहराई है, और पैटर्न कभी ख़त्म नहीं होता।"
+     },
+     "question": {
+      "en": "How many pieces are left after each cut, and how many holes have been made?",
+      "hi": "हर कटाई के बाद कितने टुकड़े बचते हैं, और कितने छेद बन चुके हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counting the copies and the holes",
+      "hi": "नक़लें और छेद गिनना"
+     },
+     "plain": {
+      "en": "In my own sentence: every square that survives gives eight smaller squares at the next step, and gives one new hole, so the squares grow as powers of eight and the holes as a sum of powers of eight.",
+      "hi": "मेरे अपने वाक्य में: हर बचा हुआ वर्ग अगले चरण में आठ छोटे वर्ग देता है, और एक नया छेद देता है, इसलिए वर्ग आठ की घातों में बढ़ते हैं और छेद आठ की घातों के जोड़ से।"
+     },
+     "body": [
+      {
+       "en": "Step 0 is the plain square, so R₀ = 1 and H₀ = 0.",
+       "hi": "चरण 0 सादा वर्ग है, इसलिए R₀ = 1 और H₀ = 0।"
+      },
+      {
+       "en": "One cut turns the square into nine and removes the middle, so R₁ = 8 and H₁ = 1.",
+       "hi": "एक कटाई वर्ग को नौ में बदलकर बीच हटा देती है, इसलिए R₁ = 8 और H₁ = 1।"
+      },
+      {
+       "en": "Each of the eight is cut the same way, so R₂ = 8 × 8 = 64, and every one of the eight adds a hole, so H₂ = 1 + 8 = 9.",
+       "hi": "आठों को उसी तरह काटा जाता है, इसलिए R₂ = 8 × 8 = 64, और आठों में से हर एक छेद जोड़ता है, इसलिए H₂ = 1 + 8 = 9।"
+      },
+      {
+       "en": "In general Rₙ = 8ⁿ, and Hₙ = 1 + 8 + 8² + … + 8ⁿ⁻¹, because every square present at a step becomes a hole one step later.",
+       "hi": "सामान्य रूप में Rₙ = 8ⁿ, और Hₙ = 1 + 8 + 8² + … + 8ⁿ⁻¹, क्योंकि किसी चरण में मौजूद हर वर्ग एक चरण बाद छेद बन जाता है।"
+      },
+      {
+       "en": "The gasket runs the same counting with four and three instead of nine and eight: a triangle is cut into four and the middle one removed, so Tₙ = 3ⁿ and the holes are 1 + 3 + 3² + … .",
+       "hi": "गैस्केट वही गिनती नौ और आठ की जगह चार और तीन से करता है: त्रिभुज चार में कटता है और बीच वाला हटता है, इसलिए Tₙ = 3ⁿ और छेद 1 + 3 + 3² + … हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The Sierpinski carpet, step one and step two",
+      "hi": "सीयरपिंस्की कालीन, पहला और दूसरा चरण"
+     },
+     "svg": "<svg viewBox=\"0 0 360 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"34\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"46\" y=\"34\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"68\" y=\"34\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"24\" y=\"56\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"46\" y=\"56\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"68\" y=\"56\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"24\" y=\"78\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"46\" y=\"78\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"68\" y=\"78\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><rect x=\"110\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"34\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"43\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"52\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"61\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"70\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"79\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"88\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#FFFDF7\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"97\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"110\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"119\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"128\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"137\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"146\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"155\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"173\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><rect x=\"182\" y=\"106\" width=\"9\" height=\"9\" rx=\"0\" fill=\"#EEF2FF\" stroke=\"#B9C2D6\" stroke-width=\"0.6\"/><text data-t=\"s1\" x=\"57\" y=\"122\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"s2\" x=\"151\" y=\"122\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"car\" x=\"180\" y=\"152\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"self\" x=\"180\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"frac\" x=\"180\" y=\"200\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"rem\" x=\"180\" y=\"224\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"hol\" x=\"180\" y=\"248\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "cut the middle out, then do it again",
+       "hi": "बीच काटो, फिर दोबारा करो"
+      },
+      "s1": {
+       "en": "step 1",
+       "hi": "चरण 1"
+      },
+      "s2": {
+       "en": "step 2",
+       "hi": "चरण 2"
+      },
+      "car": {
+       "en": "the Sierpinski carpet",
+       "hi": "सीयरपिंस्की कालीन"
+      },
+      "self": {
+       "en": "self-similar: the same at every scale",
+       "hi": "स्व-समरूप: हर पैमाने पर वही"
+      },
+      "frac": {
+       "en": "a fractal keeps a copy of itself",
+       "hi": "फ्रैक्टल अपनी नक़ल रखता है"
+      },
+      "rem": {
+       "en": "8 squares remain, then 8 × 8",
+       "hi": "8 वर्ग बचते हैं, फिर 8 × 8"
+      },
+      "hol": {
+       "en": "holes: 1, then 1 + 8",
+       "hi": "छेद: 1, फिर 1 + 8"
+      }
+     },
+     "caption": {
+      "en": "A three by three square grid with its middle square cut out, beside a nine by nine grid with the middle of every three by three cut out, which is the second step of the Sierpinski carpet.",
+      "hi": "तीन गुणा तीन का वर्ग ग्रिड जिसका बीच का वर्ग कटा है, और उसके बगल में नौ गुणा नौ ग्रिड जिसमें हर तीन गुणा तीन का बीच कटा है, यानी सीयरपिंस्की कालीन का दूसरा चरण।"
+     },
+     "alt": {
+      "en": "Two steps of the Sierpinski carpet side by side, the first with one hole in a three by three grid, the second with a hole in the middle of every three by three block of a nine by nine grid.",
+      "hi": "सीयरपिंस्की कालीन के दो चरण साथ-साथ, पहला तीन गुणा तीन ग्रिड में एक छेद के साथ, दूसरा नौ गुणा नौ ग्रिड के हर तीन गुणा तीन खंड के बीच छेद के साथ।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch04-gasket",
+     "before": {
+      "en": "Build the first steps of the gasket and count what remains and what has been cut away.",
+      "hi": "गैस्केट के पहले चरण बनाओ और गिनो कि क्या बचता है और क्या कट गया।"
+     },
+     "after": {
+      "en": "Each step tripled the triangles that remain and added as many new holes as there were triangles, so the counts were 1, 3, 9 and 1, 4, 13.",
+      "hi": "हर चरण ने बचे त्रिभुजों को तीन गुना किया और जितने त्रिभुज थे उतने नए छेद जोड़े, इसलिए गिनती 1, 3, 9 और 1, 4, 13 रही।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How many squares remain in the Sierpinski carpet at step 3, and how many holes are there?",
+      "hi": "सीयरपिंस्की कालीन में चरण 3 पर कितने वर्ग बचते हैं, और कितने छेद हैं?"
+     },
+     "steps": [
+      {
+       "en": "Each step multiplies the squares by 8, so R₃ = 8 × 8 × 8.",
+       "hi": "हर चरण वर्गों को 8 से गुणा करता है, इसलिए R₃ = 8 × 8 × 8।"
+      },
+      {
+       "en": "8 × 8 = 64 and 64 × 8 = 512, so 512 squares remain.",
+       "hi": "8 × 8 = 64 और 64 × 8 = 512, इसलिए 512 वर्ग बचते हैं।"
+      },
+      {
+       "en": "The holes add every square from the step before: 1 + 8 + 64 = 73.",
+       "hi": "छेद पिछले चरण के हर वर्ग को जोड़ते हैं: 1 + 8 + 64 = 73।"
+      }
+     ],
+     "answer": {
+      "en": "512 squares and 73 holes.",
+      "hi": "512 वर्ग और 73 छेद।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the gasket, where the numbers are smaller.",
+       "hi": "अब गैस्केट, जहाँ संख्याएँ छोटी हैं।"
+      },
+      "shown": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6, adding three",
+        "hi": "6, तीन जोड़कर"
+       },
+       {
+        "en": "27, cubing",
+        "hi": "27, घन करके"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c04-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In the gasket, how many triangles remain at step 2?",
+        "hi": "गैस्केट में चरण 2 पर कितने त्रिभुज बचते हैं?"
+       },
+       "options": [
+        {
+         "en": "12 triangles",
+         "hi": "12 त्रिभुज"
+        },
+        {
+         "en": "9 triangles",
+         "hi": "9 त्रिभुज"
+        },
+        {
+         "en": "6 triangles",
+         "hi": "6 त्रिभुज"
+        },
+        {
+         "en": "27 triangles",
+         "hi": "27 त्रिभुज"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Only three of the four survive.",
+         "hi": "चार में से सिर्फ़ तीन बचते हैं।"
+        },
+        {
+         "en": "Right: 3 × 3.",
+         "hi": "सही: 3 × 3।"
+        },
+        {
+         "en": "The triangles multiply, they do not add.",
+         "hi": "त्रिभुज गुणा होते हैं, जुड़ते नहीं।"
+        },
+        {
+         "en": "27 is step 3.",
+         "hi": "27 चरण 3 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c04-t01-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One cut of the carpet leaves how many squares?",
+       "hi": "कालीन की एक कटाई कितने वर्ग छोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "7 squares",
+        "hi": "7 वर्ग"
+       },
+       {
+        "en": "8 squares",
+        "hi": "8 वर्ग"
+       },
+       {
+        "en": "9 squares",
+        "hi": "9 वर्ग"
+       },
+       {
+        "en": "2 squares",
+        "hi": "2 वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only one square is removed.",
+        "hi": "सिर्फ़ एक वर्ग हटता है।"
+       },
+       {
+        "en": "Right: nine less the middle.",
+        "hi": "सही: नौ में से बीच वाला।"
+       },
+       {
+        "en": "Nine is before the cut.",
+        "hi": "नौ कटाई से पहले है।"
+       },
+       {
+        "en": "The middle is removed, not kept.",
+        "hi": "बीच हटता है, रखा नहीं जाता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A 3 by 3 grid has nine squares and one is removed.",
+      "hi": "3 गुणा 3 ग्रिड में नौ वर्ग हैं और एक हटता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A fractal is just a shape with a lot of detail.",
+      "hi": "फ्रैक्टल बस बहुत बारीकी वाली आकृति है।"
+     },
+     "right": {
+      "en": "A fractal repeats a smaller copy of itself, so the same rule builds it at every scale.",
+      "hi": "फ्रैक्टल अपनी छोटी नक़ल दोहराता है, इसलिए वही नियम हर पैमाने पर उसे बनाता है।"
+     },
+     "why": {
+      "en": "Detail alone is not the point. A scribble has endless detail and no rule. In the carpet, every square that survives is cut by the same rule that cut the first square, so each small piece is a copy of the whole tile. That is what self-similar means, and it is why one formula gives the count at any step: the shape is made by repeating one instruction, not by adding decoration.",
+      "hi": "सिर्फ़ बारीकी बात नहीं है। एक खिचड़ी में अनगिनत बारीकी होती है और कोई नियम नहीं। कालीन में हर बचा वर्ग उसी नियम से कटता है जिससे पहला वर्ग कटा था, इसलिए हर छोटा टुकड़ा पूरी टाइल की नक़ल है। स्व-समरूप का यही अर्थ है, और इसीलिए एक सूत्र किसी भी चरण की गिनती दे देता है: आकृति एक ही निर्देश दोहराकर बनती है, सजावट जोड़कर नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A fractal holds smaller copies of itself.",
+       "hi": "फ्रैक्टल में अपनी छोटी नक़लें होती हैं।"
+      },
+      {
+       "en": "The carpet keeps 8 squares for every one, so Rₙ = 8ⁿ.",
+       "hi": "कालीन हर एक के बदले 8 वर्ग रखता है, इसलिए Rₙ = 8ⁿ।"
+      },
+      {
+       "en": "Holes add the squares of the step before.",
+       "hi": "छेद पिछले चरण के वर्ग जोड़ते हैं।"
+      },
+      {
+       "en": "The gasket does the same with three of four triangles.",
+       "hi": "गैस्केट यही चार में से तीन त्रिभुजों से करता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how many pieces are left after each cut, and how many holes have been made?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: हर कटाई के बाद कितने टुकड़े बचते हैं, और कितने छेद बन चुके हैं?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c04-t01-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One cut of the carpet leaves how many squares?",
+       "hi": "कालीन की एक कटाई कितने वर्ग छोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "6 squares",
+        "hi": "6 वर्ग"
+       },
+       {
+        "en": "8 squares",
+        "hi": "8 वर्ग"
+       },
+       {
+        "en": "9 squares",
+        "hi": "9 वर्ग"
+       },
+       {
+        "en": "7 squares",
+        "hi": "7 वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only one is removed.",
+        "hi": "सिर्फ़ एक हटता है।"
+       },
+       {
+        "en": "Right: nine less the middle.",
+        "hi": "सही: नौ में से बीच वाला।"
+       },
+       {
+        "en": "Nine is before the cut.",
+        "hi": "नौ कटाई से पहले है।"
+       },
+       {
+        "en": "The middle is removed.",
+        "hi": "बीच हटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many squares remain at step 3 of the carpet?",
+       "hi": "कालीन के चरण 3 पर कितने वर्ग बचते हैं?"
+      },
+      "options": [
+       {
+        "en": "729 squares",
+        "hi": "729 वर्ग"
+       },
+       {
+        "en": "512 squares",
+        "hi": "512 वर्ग"
+       },
+       {
+        "en": "64 squares",
+        "hi": "64 वर्ग"
+       },
+       {
+        "en": "24 squares",
+        "hi": "24 वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nine is the grid before the cut.",
+        "hi": "नौ कटाई से पहले का ग्रिड है।"
+       },
+       {
+        "en": "Right: 8³.",
+        "hi": "सही: 8³।"
+       },
+       {
+        "en": "The squares multiply, they do not add.",
+        "hi": "वर्ग गुणा होते हैं, जुड़ते नहीं।"
+       },
+       {
+        "en": "64 is step 2.",
+        "hi": "64 चरण 2 है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many holes are there at step 2 of the carpet?",
+       "hi": "कालीन के चरण 2 पर कितने छेद हैं?"
+      },
+      "options": [
+       {
+        "en": "64 holes",
+        "hi": "64 छेद"
+       },
+       {
+        "en": "9 holes",
+        "hi": "9 छेद"
+       },
+       {
+        "en": "8 holes",
+        "hi": "8 छेद"
+       },
+       {
+        "en": "16 holes",
+        "hi": "16 छेद"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The holes add, they do not double.",
+        "hi": "छेद जुड़ते हैं, दुगुने नहीं होते।"
+       },
+       {
+        "en": "Right: 1 + 8.",
+        "hi": "सही: 1 + 8।"
+       },
+       {
+        "en": "Eight is the new holes only.",
+        "hi": "आठ सिर्फ़ नए छेद हैं।"
+       },
+       {
+        "en": "64 is the count of squares.",
+        "hi": "64 वर्गों की गिनती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c4",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Every square that remains gives how many squares at the next step?",
+       "hi": "हर बचा वर्ग अगले चरण में कितने वर्ग देता है?"
+      },
+      "options": [
+       {
+        "en": "2 squares",
+        "hi": "2 वर्ग"
+       },
+       {
+        "en": "8 squares",
+        "hi": "8 वर्ग"
+       },
+       {
+        "en": "9 squares",
+        "hi": "9 वर्ग"
+       },
+       {
+        "en": "3 squares",
+        "hi": "3 वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The cut happens again.",
+        "hi": "कटाई फिर होती है।"
+       },
+       {
+        "en": "Right: eight of the nine survive.",
+        "hi": "सही: नौ में से आठ बचते हैं।"
+       },
+       {
+        "en": "The middle is cut out.",
+        "hi": "बीच कट जाता है।"
+       },
+       {
+        "en": "Three belongs to the gasket.",
+        "hi": "तीन गैस्केट का है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the gasket, one cut leaves how many triangles?",
+       "hi": "गैस्केट में एक कटाई कितने त्रिभुज छोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "8 triangles",
+        "hi": "8 त्रिभुज"
+       },
+       {
+        "en": "3 triangles",
+        "hi": "3 त्रिभुज"
+       },
+       {
+        "en": "4 triangles",
+        "hi": "4 त्रिभुज"
+       },
+       {
+        "en": "2 triangles",
+        "hi": "2 त्रिभुज"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Eight belongs to the carpet.",
+        "hi": "आठ कालीन का है।"
+       },
+       {
+        "en": "Right: the three corners survive.",
+        "hi": "सही: तीन कोने बचते हैं।"
+       },
+       {
+        "en": "Four is before the cut.",
+        "hi": "चार कटाई से पहले है।"
+       },
+       {
+        "en": "The middle is removed.",
+        "hi": "बीच हटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is self-similar?",
+       "hi": "इनमें कौन स्व-समरूप है?"
+      },
+      "options": [
+       {
+        "en": "square box",
+        "hi": "वर्ग डिब्बा"
+       },
+       {
+        "en": "fern frond",
+        "hi": "फर्न पत्ती"
+       },
+       {
+        "en": "plain disc",
+        "hi": "सादा वृत्त"
+       },
+       {
+        "en": "flat ruler",
+        "hi": "सपाट रूलर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One square holds no copy of itself.",
+        "hi": "एक वर्ग में अपनी नक़ल नहीं।"
+       },
+       {
+        "en": "Right: its leaflets are small fronds.",
+        "hi": "सही: उसकी पत्तियाँ छोटी फर्न हैं।"
+       },
+       {
+        "en": "A circle has no smaller copies inside.",
+        "hi": "वृत्त में छोटी नक़लें नहीं।"
+       },
+       {
+        "en": "A ruler is the same along its length, not inside itself.",
+        "hi": "रूलर अपनी लंबाई में वही है, भीतर नक़ल नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Starting from a square of area 1, what area remains at step n?",
+       "hi": "क्षेत्रफल 1 के वर्ग से शुरू करके चरण n पर कितना क्षेत्रफल बचता है?"
+      },
+      "options": [
+       {
+        "en": "(9/8)ⁿ",
+        "hi": "(9/8)ⁿ"
+       },
+       {
+        "en": "(8/9)ⁿ",
+        "hi": "(8/9)ⁿ"
+       },
+       {
+        "en": "(1/9)ⁿ",
+        "hi": "(1/9)ⁿ"
+       },
+       {
+        "en": "(1/8)ⁿ",
+        "hi": "(1/8)ⁿ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The area keeps shrinking.",
+        "hi": "क्षेत्रफल घटता रहता है।"
+       },
+       {
+        "en": "Right: eight ninths survive each cut.",
+        "hi": "सही: हर कटाई में आठ नौवाँ बचता है।"
+       },
+       {
+        "en": "That is the share cut away.",
+        "hi": "वह कटा हुआ हिस्सा है।"
+       },
+       {
+        "en": "Eight squares are kept, not one.",
+        "hi": "आठ वर्ग रखे जाते हैं, एक नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t01-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many holes are there at step 3 of the carpet?",
+       "hi": "कालीन के चरण 3 पर कितने छेद हैं?"
+      },
+      "options": [
+       {
+        "en": "81 holes",
+        "hi": "81 छेद"
+       },
+       {
+        "en": "73 holes",
+        "hi": "73 छेद"
+       },
+       {
+        "en": "72 holes",
+        "hi": "72 छेद"
+       },
+       {
+        "en": "64 holes",
+        "hi": "64 छेद"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The holes grow as powers of eight.",
+        "hi": "छेद आठ की घातों में बढ़ते हैं।"
+       },
+       {
+        "en": "Right: 1 + 8 + 64.",
+        "hi": "सही: 1 + 8 + 64।"
+       },
+       {
+        "en": "That is the count of squares.",
+        "hi": "वह वर्गों की गिनती है।"
+       },
+       {
+        "en": "The first hole counts too.",
+        "hi": "पहला छेद भी गिनता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "The Koch snowflake, and self-similarity in nature and art",
+    "hi": "कोच स्नोफ्लेक, और प्रकृति व कला में स्व-समरूपता"
+   },
+   "short": {
+    "en": "The Koch snowflake starts with an equilateral triangle. Every side is cut into three, the middle third is replaced by the two sides of a small equilateral triangle, so one side becomes four, and the rule is repeated. The sides go 3, 12, 48, that is 3 × 4ⁿ, and the perimeter goes 3 × (4/3)ⁿ, which grows without any bound, while the area stays finite. The same self-similarity appears in ferns, trees, clouds, coastlines and lightning, and in the temple towers at Khajuraho, built around 1025 CE.",
+    "hi": "कोच स्नोफ्लेक समबाहु त्रिभुज से शुरू होता है। हर भुजा तीन में कटती है, बीच का तिहाई छोटे समबाहु त्रिभुज की दो भुजाओं से बदल दिया जाता है, इसलिए एक भुजा चार बनती है, और यही नियम दोहराया जाता है। भुजाएँ 3, 12, 48 बनती हैं, यानी 3 × 4ⁿ, और परिमाप 3 × (4/3)ⁿ बनता है, जो बिना किसी सीमा के बढ़ता है, जबकि क्षेत्रफल सीमित रहता है। वही स्व-समरूपता फर्न, पेड़, बादल, तटरेखाओं और बिजली में दिखती है, और लगभग 1025 ईस्वी में बने खजुराहो के मंदिरों की शिखरों में भी।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Build the Koch snowflake and count its sides.",
+     "hi": "कोच स्नोफ्लेक बनाना और उसकी भुजाएँ गिनना।"
+    },
+    {
+     "en": "Say what happens to its perimeter and its area.",
+     "hi": "बताना कि उसके परिमाप और क्षेत्रफल का क्या होता है।"
+    },
+    {
+     "en": "Point to self-similarity in nature and in art.",
+     "hi": "प्रकृति और कला में स्व-समरूपता दिखाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Koch snowflake",
+     "hi": "कोच स्नोफ्लेक",
+     "gloss": {
+      "en": "the fractal built by bumping every side",
+      "hi": "हर भुजा पर उभार डालकर बना फ्रैक्टल"
+     }
+    },
+    {
+     "en": "perimeter",
+     "hi": "परिमाप",
+     "gloss": {
+      "en": "the distance all the way round a shape",
+      "hi": "आकृति के चारों ओर की दूरी"
+     }
+    },
+    {
+     "en": "self-similarity",
+     "hi": "स्व-समरूपता",
+     "gloss": {
+      "en": "the same pattern at smaller and smaller scales",
+      "hi": "छोटे से छोटे पैमानों पर वही पैटर्न"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c04-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many squares remain at step 3 of the Sierpinski carpet?",
+       "hi": "सीयरपिंस्की कालीन के चरण 3 पर कितने वर्ग बचते हैं?"
+      },
+      "options": [
+       {
+        "en": "729 squares",
+        "hi": "729 वर्ग"
+       },
+       {
+        "en": "512 squares",
+        "hi": "512 वर्ग"
+       },
+       {
+        "en": "64 squares",
+        "hi": "64 वर्ग"
+       },
+       {
+        "en": "24 squares",
+        "hi": "24 वर्ग"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "729 is nine cubed.",
+        "hi": "729 नौ का घन है।"
+       },
+       {
+        "en": "Right: 8³.",
+        "hi": "सही: 8³।"
+       },
+       {
+        "en": "That is step 2.",
+        "hi": "वह चरण 2 है।"
+       },
+       {
+        "en": "The squares multiply, they do not add.",
+        "hi": "वर्ग गुणा होते हैं, जुड़ते नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.1 The Sierpinski carpet",
+      "hi": "4.1 सीयरपिंस्की कालीन"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A sheet of paper is cut into a triangle, and each side is dented inward with a smaller triangle. Another round of dents is made on every new side, and another. The edge gets longer with every round, yet the whole shape would still fit inside a circle drawn round the first triangle.",
+      "hi": "काग़ज़ का टुकड़ा त्रिभुज में काटा जाता है, और हर भुजा में छोटा त्रिभुज दबाकर गड्ढा बनाया जाता है। हर नई भुजा पर गड्ढों का एक और दौर होता है, और फिर एक और। हर दौर में किनारा लंबा होता जाता है, फिर भी पूरी आकृति पहले त्रिभुज के चारों ओर खींचे गए वृत्त में समा जाएगी।"
+     },
+     "question": {
+      "en": "How can the edge grow for ever while the shape stays inside the same circle?",
+      "hi": "किनारा अनंत तक कैसे बढ़ सकता है जबकि आकृति उसी वृत्त में रहती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A longer edge on the same area",
+      "hi": "उसी क्षेत्रफल पर लंबा किनारा"
+     },
+     "plain": {
+      "en": "In my own sentence: every side is replaced by four shorter sides, so the perimeter is multiplied by four thirds at each step while the area added is smaller each time, and the perimeter runs away while the area settles.",
+      "hi": "मेरे अपने वाक्य में: हर भुजा चार छोटी भुजाओं से बदलती है, इसलिए हर चरण पर परिमाप चार तिहाई से गुणा होता है जबकि जुड़ने वाला क्षेत्रफल हर बार छोटा होता है, और परिमाप भागता रहता है जबकि क्षेत्रफल थम जाता है।"
+     },
+     "body": [
+      {
+       "en": "Cut a side into three equal parts and raise an equilateral triangle on the middle one, then rub out the middle. The straight side has become four sides, each a third as long.",
+       "hi": "भुजा को तीन बराबर हिस्सों में काटो और बीच वाले पर समबाहु त्रिभुज उठाओ, फिर बीच वाला मिटा दो। सीधी भुजा चार भुजाएँ बन गई, हर एक तिहाई लंबी।"
+      },
+      {
+       "en": "So each step multiplies the number of sides by 4 and the perimeter by 4/3. From a triangle of side 1 the perimeter goes 3, then 4, then 5.33, and on without limit.",
+       "hi": "इसलिए हर चरण भुजाओं की संख्या 4 से और परिमाप 4/3 से गुणा करता है। भुजा 1 के त्रिभुज से परिमाप 3, फिर 4, फिर 5.33 बनता है, और बिना सीमा के आगे।"
+      },
+      {
+       "en": "The area tells the other half of the story. Each bump adds a triangle whose area is a ninth of the one before, so the total added is a finite sum, and the snowflake's area stays inside a fixed bound.",
+       "hi": "क्षेत्रफल कहानी का दूसरा आधा हिस्सा कहता है। हर उभार ऐसा त्रिभुज जोड़ता है जिसका क्षेत्रफल पिछले का नौवाँ है, इसलिए जुड़ने वाला कुल एक सीमित जोड़ है, और स्नोफ्लेक का क्षेत्रफल एक तय सीमा में रहता है।"
+      },
+      {
+       "en": "This is why the shape is a fractal: an endless perimeter round a finite area, made by repeating one instruction.",
+       "hi": "इसीलिए यह आकृति फ्रैक्टल है: सीमित क्षेत्रफल के चारों ओर अनंत परिमाप, एक ही निर्देश दोहराकर बना।"
+      },
+      {
+       "en": "Nature uses the same trick: a fern's leaflets are small fronds, a tree's branches are small trees, a coastline's bays hold smaller bays. Indian temple builders used it too, and the towers of the Kandariya Mahadev temple at Khajuraho, finished around 1025 CE, are small copies of the whole tower stacked up.",
+       "hi": "प्रकृति वही तरकीब लगाती है: फर्न की पत्तियाँ छोटे फर्न हैं, पेड़ की शाखाएँ छोटे पेड़, तटरेखा की खाड़ियों में छोटी खाड़ियाँ। भारतीय मंदिर-निर्माताओं ने भी इसे लगाया, और लगभग 1025 ईस्वी में बने खजुराहो के कंदरिया महादेव मंदिर के शिखर पूरे शिखर की छोटी नक़लें हैं, एक के ऊपर एक।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The Koch snowflake begins",
+      "hi": "कोच स्नोफ्लेक की शुरुआत"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"40,90 100,90 70,38\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.6\"/><text data-t=\"s0\" x=\"70\" y=\"108\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><polygon points=\"150,90 210,90 180,38\" fill=\"#FFFDF7\" stroke=\"#8C8271\" stroke-width=\"1.2\"/><polygon points=\"150,90 170,90 160,73\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><polygon points=\"210,90 190,90 200,73\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><polygon points=\"160,73 200,73 180,38\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><text data-t=\"s1\" x=\"180\" y=\"108\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"koch\" x=\"180\" y=\"138\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"four\" x=\"180\" y=\"162\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"sides\" x=\"180\" y=\"186\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"peri\" x=\"180\" y=\"210\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"area\" x=\"180\" y=\"234\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a triangle, then a bump on every side",
+       "hi": "त्रिभुज, फिर हर भुजा पर उभार"
+      },
+      "s0": {
+       "en": "step 0",
+       "hi": "चरण 0"
+      },
+      "s1": {
+       "en": "step 1",
+       "hi": "चरण 1"
+      },
+      "koch": {
+       "en": "the Koch snowflake",
+       "hi": "कोच स्नोफ्लेक"
+      },
+      "four": {
+       "en": "one side becomes four",
+       "hi": "एक भुजा चार बनती है"
+      },
+      "sides": {
+       "en": "sides: 3, then 12, then 48",
+       "hi": "भुजाएँ: 3, फिर 12, फिर 48"
+      },
+      "peri": {
+       "en": "perimeter keeps growing",
+       "hi": "परिमाप बढ़ता रहता है"
+      },
+      "area": {
+       "en": "self-similarity: area stays finite",
+       "hi": "स्व-समरूपता: क्षेत्रफल सीमित"
+      }
+     },
+     "caption": {
+      "en": "An equilateral triangle at step zero, and beside it the same triangle with an equilateral bump raised on the middle third of each side, which is step one of the Koch snowflake.",
+      "hi": "चरण शून्य पर समबाहु त्रिभुज, और उसके बगल में वही त्रिभुज जिसकी हर भुजा के बीच के तिहाई पर समबाहु उभार उठाया गया है, यानी कोच स्नोफ्लेक का पहला चरण।"
+     },
+     "alt": {
+      "en": "An equilateral triangle, and the same triangle with a small equilateral bump on the middle third of every side, the first step of the Koch snowflake.",
+      "hi": "समबाहु त्रिभुज, और वही त्रिभुज जिसकी हर भुजा के बीच के तिहाई पर छोटा समबाहु उभार है, कोच स्नोफ्लेक का पहला चरण।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch04-koch",
+     "before": {
+      "en": "Build the first steps of the snowflake and watch the number of sides and the perimeter.",
+      "hi": "स्नोफ्लेक के पहले चरण बनाओ और भुजाओं की संख्या और परिमाप देखो।"
+     },
+     "after": {
+      "en": "Each step gave four sides for every one, so the counts were 3, 12 and 48, and the perimeter grew by four thirds each time even though the shape stayed inside the same circle.",
+      "hi": "हर चरण ने एक भुजा के बदले चार दीं, इसलिए गिनती 3, 12 और 48 रही, और परिमाप हर बार चार तिहाई बढ़ा, फिर भी आकृति उसी वृत्त में रही।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The starting triangle has side 1. Find the number of sides and the perimeter at step 2.",
+      "hi": "शुरुआती त्रिभुज की भुजा 1 है। चरण 2 पर भुजाओं की संख्या और परिमाप निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Each step turns one side into four, so the sides are 3 × 4 × 4 at step 2.",
+       "hi": "हर चरण एक भुजा को चार बनाता है, इसलिए चरण 2 पर भुजाएँ 3 × 4 × 4 हैं।"
+      },
+      {
+       "en": "3 × 16 = 48 sides.",
+       "hi": "3 × 16 = 48 भुजाएँ।"
+      },
+      {
+       "en": "Each side is a third as long as before, so the perimeter is 3 × (4/3)² = 3 × 16/9, which is 5.33 units.",
+       "hi": "हर भुजा पहले से एक तिहाई लंबी है, इसलिए परिमाप 3 × (4/3)² = 3 × 16/9 है, यानी 5.33 इकाई।"
+      }
+     ],
+     "answer": {
+      "en": "48 sides and a perimeter of about 5.33 units.",
+      "hi": "48 भुजाएँ और लगभग 5.33 इकाई परिमाप।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the count of sides alone.",
+       "hi": "अब सिर्फ़ भुजाओं की गिनती।"
+      },
+      "shown": [
+       {
+        "en": "48 sides",
+        "hi": "48 भुजाएँ"
+       },
+       {
+        "en": "36 sides",
+        "hi": "36 भुजाएँ"
+       },
+       {
+        "en": "24 sides",
+        "hi": "24 भुजाएँ"
+       },
+       {
+        "en": "12 sides",
+        "hi": "12 भुजाएँ"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c04-t02-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How many sides has the snowflake at step 2?",
+        "hi": "चरण 2 पर स्नोफ्लेक की कितनी भुजाएँ हैं?"
+       },
+       "options": [
+        {
+         "en": "12 sides",
+         "hi": "12 भुजाएँ"
+        },
+        {
+         "en": "48 sides",
+         "hi": "48 भुजाएँ"
+        },
+        {
+         "en": "36 sides",
+         "hi": "36 भुजाएँ"
+        },
+        {
+         "en": "24 sides",
+         "hi": "24 भुजाएँ"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "12 is step 1.",
+         "hi": "12 चरण 1 है।"
+        },
+        {
+         "en": "Right: 3 × 16.",
+         "hi": "सही: 3 × 16।"
+        },
+        {
+         "en": "Each side becomes four, not three.",
+         "hi": "हर भुजा चार बनती है, तीन नहीं।"
+        },
+        {
+         "en": "24 is step 1 doubled.",
+         "hi": "24 चरण 1 का दुगुना है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c04-t02-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In one step of the snowflake, each side is replaced by how many parts?",
+       "hi": "स्नोफ्लेक के एक चरण में हर भुजा कितने हिस्सों से बदलती है?"
+      },
+      "options": [
+       {
+        "en": "5 parts",
+        "hi": "5 हिस्से"
+       },
+       {
+        "en": "4 parts",
+        "hi": "4 हिस्से"
+       },
+       {
+        "en": "3 parts",
+        "hi": "3 हिस्से"
+       },
+       {
+        "en": "2 parts",
+        "hi": "2 हिस्से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only two new sides are added.",
+        "hi": "सिर्फ़ दो नई भुजाएँ जुड़ती हैं।"
+       },
+       {
+        "en": "Right: two bump sides replace one third.",
+        "hi": "सही: एक तिहाई के बदले दो उभार-भुजाएँ।"
+       },
+       {
+        "en": "Three is the cut, not the count.",
+        "hi": "तीन कटाई है, गिनती नहीं।"
+       },
+       {
+        "en": "A bump needs two new sides.",
+        "hi": "उभार के लिए दो नई भुजाएँ चाहिए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The middle third is replaced by two sides of a small triangle.",
+      "hi": "बीच का तिहाई छोटे त्रिभुज की दो भुजाओं से बदलता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A shape whose edge keeps growing must have an infinite area.",
+      "hi": "जिस आकृति का किनारा बढ़ता रहे उसका क्षेत्रफल अनंत होना चाहिए।"
+     },
+     "right": {
+      "en": "The edge can grow without limit while the area stays inside a fixed circle.",
+      "hi": "किनारा बिना सीमा बढ़ सकता है जबकि क्षेत्रफल एक तय वृत्त में रहता है।"
+     },
+     "why": {
+      "en": "Perimeter and area measure different things. Each round of bumps adds length to the edge, and each bump is a ninth the area of the last, so the added areas form a sum that never passes a fixed total. The snowflake therefore has an endless boundary and a modest area, which is exactly what a fractal is.",
+      "hi": "परिमाप और क्षेत्रफल अलग-अलग चीज़ें नापते हैं। हर दौर किनारे में लंबाई जोड़ता है, और हर उभार पिछले का नौवाँ क्षेत्रफल है, इसलिए जुड़ते क्षेत्रफल एक ऐसा जोड़ बनाते हैं जो किसी तय कुल से आगे नहीं जाता। इसलिए स्नोफ्लेक की सीमा अनंत है और क्षेत्रफल छोटा, और फ्रैक्टल का यही अर्थ है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One side becomes four at every step.",
+       "hi": "हर चरण में एक भुजा चार बनती है।"
+      },
+      {
+       "en": "Sides: 3 × 4ⁿ; perimeter: 3 × (4/3)ⁿ.",
+       "hi": "भुजाएँ: 3 × 4ⁿ; परिमाप: 3 × (4/3)ⁿ।"
+      },
+      {
+       "en": "The perimeter grows without bound while the area stays finite.",
+       "hi": "परिमाप बिना सीमा बढ़ता है जबकि क्षेत्रफल सीमित रहता है।"
+      },
+      {
+       "en": "Ferns, trees and the Khajuraho towers all repeat themselves.",
+       "hi": "फर्न, पेड़ और खजुराहो के शिखर सब अपने आप को दोहराते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can the edge grow for ever while the shape stays inside the same circle?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: किनारा अनंत तक कैसे बढ़ सकता है जबकि आकृति उसी वृत्त में रहती है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c04-t02-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many sides has the snowflake at step 2?",
+       "hi": "चरण 2 पर स्नोफ्लेक की कितनी भुजाएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "12 sides",
+        "hi": "12 भुजाएँ"
+       },
+       {
+        "en": "48 sides",
+        "hi": "48 भुजाएँ"
+       },
+       {
+        "en": "36 sides",
+        "hi": "36 भुजाएँ"
+       },
+       {
+        "en": "24 sides",
+        "hi": "24 भुजाएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "12 is step 1.",
+        "hi": "12 चरण 1 है।"
+       },
+       {
+        "en": "Right: 3 × 16.",
+        "hi": "सही: 3 × 16।"
+       },
+       {
+        "en": "Each side becomes four.",
+        "hi": "हर भुजा चार बनती है।"
+       },
+       {
+        "en": "24 is step 1 doubled.",
+        "hi": "24 चरण 1 का दुगुना है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One side of the snowflake is replaced by how many parts?",
+       "hi": "स्नोफ्लेक की एक भुजा कितने हिस्सों से बदलती है?"
+      },
+      "options": [
+       {
+        "en": "5 parts",
+        "hi": "5 हिस्से"
+       },
+       {
+        "en": "4 parts",
+        "hi": "4 हिस्से"
+       },
+       {
+        "en": "3 parts",
+        "hi": "3 हिस्से"
+       },
+       {
+        "en": "2 parts",
+        "hi": "2 हिस्से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only two new sides appear.",
+        "hi": "सिर्फ़ दो नई भुजाएँ आती हैं।"
+       },
+       {
+        "en": "Right: two bump sides and two thirds.",
+        "hi": "सही: दो उभार-भुजाएँ और दो तिहाई।"
+       },
+       {
+        "en": "Three is the cut.",
+        "hi": "तीन कटाई है।"
+       },
+       {
+        "en": "Two new sides are added to two.",
+        "hi": "दो नई भुजाएँ दो में जुड़ती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Starting from a triangle of side 1, the perimeter at step 1 is …",
+       "hi": "भुजा 1 के त्रिभुज से चरण 1 पर परिमाप …"
+      },
+      "options": [
+       {
+        "en": "2 units",
+        "hi": "2 इकाई"
+       },
+       {
+        "en": "4 units",
+        "hi": "4 इकाई"
+       },
+       {
+        "en": "3 units",
+        "hi": "3 इकाई"
+       },
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The perimeter grows, it does not shrink.",
+        "hi": "परिमाप बढ़ता है, घटता नहीं।"
+       },
+       {
+        "en": "Right: 3 × 4/3.",
+        "hi": "सही: 3 × 4/3।"
+       },
+       {
+        "en": "Three is step 0.",
+        "hi": "तीन चरण 0 है।"
+       },
+       {
+        "en": "The growth is four thirds, not five thirds.",
+        "hi": "बढ़त चार तिहाई है, पाँच तिहाई नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The perimeter at step n is …",
+       "hi": "चरण n पर परिमाप …"
+      },
+      "options": [
+       {
+        "en": "3(4/3)²",
+        "hi": "3(4/3)²"
+       },
+       {
+        "en": "3(3/4)²",
+        "hi": "3(3/4)²"
+       },
+       {
+        "en": "3(4/3)ⁿ",
+        "hi": "3(4/3)ⁿ"
+       },
+       {
+        "en": "3(3/4)ⁿ",
+        "hi": "3(3/4)ⁿ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That counts the sides, not the length.",
+        "hi": "वह भुजाएँ गिनता है, लंबाई नहीं।"
+       },
+       {
+        "en": "The perimeter multiplies, it does not add.",
+        "hi": "परिमाप गुणा होता है, जुड़ता नहीं।"
+       },
+       {
+        "en": "Right: it multiplies by four thirds.",
+        "hi": "सही: वह चार तिहाई से गुणा होता है।"
+       },
+       {
+        "en": "Three to the n counts nothing here.",
+        "hi": "यहाँ तीन की घात कुछ नहीं गिनती।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "As the steps go on, the perimeter of the snowflake …",
+       "hi": "चरण बढ़ने पर स्नोफ्लेक का परिमाप …"
+      },
+      "options": [
+       {
+        "en": "it doubles",
+        "hi": "दुगुना है"
+       },
+       {
+        "en": "it shrinks",
+        "hi": "घटता है"
+       },
+       {
+        "en": "it grows",
+        "hi": "बढ़ता है"
+       },
+       {
+        "en": "it stays",
+        "hi": "वही रहता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing shrinks to zero here.",
+        "hi": "यहाँ कुछ शून्य तक नहीं घटता।"
+       },
+       {
+        "en": "The factor is four thirds, not two.",
+        "hi": "गुणक चार तिहाई है, दो नहीं।"
+       },
+       {
+        "en": "Right: four thirds each time.",
+        "hi": "सही: हर बार चार तिहाई।"
+       },
+       {
+        "en": "It grows every step.",
+        "hi": "वह हर चरण बढ़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The area of the snowflake, as the steps go on, …",
+       "hi": "चरण बढ़ने पर स्नोफ्लेक का क्षेत्रफल …"
+      },
+      "options": [
+       {
+        "en": "it doubles",
+        "hi": "दुगुना है"
+       },
+       {
+        "en": "it shrinks",
+        "hi": "घटता है"
+       },
+       {
+        "en": "it grows",
+        "hi": "बढ़ता है"
+       },
+       {
+        "en": "it stays",
+        "hi": "वही रहता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The area grows a little each time.",
+        "hi": "क्षेत्रफल हर बार थोड़ा बढ़ता है।"
+       },
+       {
+        "en": "Each bump is a ninth of the last.",
+        "hi": "हर उभार पिछले का नौवाँ है।"
+       },
+       {
+        "en": "Right: the added areas shrink fast.",
+        "hi": "सही: जुड़ता क्षेत्रफल तेज़ी से घटता है।"
+       },
+       {
+        "en": "Only the perimeter runs away.",
+        "hi": "सिर्फ़ परिमाप भागता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is a fractal pattern in Indian art?",
+       "hi": "इनमें कौन भारतीय कला में फ्रैक्टल पैटर्न है?"
+      },
+      "options": [
+       {
+        "en": "a straight road",
+        "hi": "सीधी लंबी सड़क"
+       },
+       {
+        "en": "a square window",
+        "hi": "चौकोर खिड़की"
+       },
+       {
+        "en": "Khajuraho temple",
+        "hi": "खजुराहो मंदिर"
+       },
+       {
+        "en": "plain brick wall",
+        "hi": "सादी ईंट दीवार"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A road does not hold small roads.",
+        "hi": "सड़क में छोटी सड़कें नहीं होतीं।"
+       },
+       {
+        "en": "A window is one shape, not a copy.",
+        "hi": "खिड़की एक आकृति है, नक़ल नहीं।"
+       },
+       {
+        "en": "Right: its towers are copies of the whole.",
+        "hi": "सही: उसके शिखर पूरे की नक़ल हैं।"
+       },
+       {
+        "en": "A plain wall repeats nothing inside itself.",
+        "hi": "सादी दीवार अपने भीतर कुछ नहीं दोहराती।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t02-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A tree's branches and twigs show …",
+       "hi": "पेड़ की शाखाएँ और टहनियाँ दिखाती हैं …"
+      },
+      "options": [
+       {
+        "en": "inverse ratio",
+        "hi": "उलटा अनुपात"
+       },
+       {
+        "en": "constant ratio",
+        "hi": "स्थिर अनुपात"
+       },
+       {
+        "en": "self-similar",
+        "hi": "स्व-समरूप"
+       },
+       {
+        "en": "direct ratio",
+        "hi": "सीधा अनुपात"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The parts do not trade off.",
+        "hi": "हिस्से एक-दूसरे के बदले नहीं घटते।"
+       },
+       {
+        "en": "The shape repeats, the ratio does not.",
+        "hi": "आकृति दोहराती है, अनुपात नहीं।"
+       },
+       {
+        "en": "Right: each twig is a small tree.",
+        "hi": "सही: हर टहनी छोटा पेड़ है।"
+       },
+       {
+        "en": "Nothing here keeps a fixed ratio.",
+        "hi": "यहाँ कोई तय अनुपात नहीं रहता।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "Visualising solids: unfolding a cuboid into its net",
+    "hi": "ठोस की कल्पना: घनाभ को उसके जाल में खोलना"
+   },
+   "short": {
+    "en": "A solid has faces, edges and vertices: a cuboid has 6 faces, 12 edges and 8 vertices. A net is what you get by unfolding a solid flat, so the net of a cuboid is six rectangles, and opposite faces come out equal. A cube's net is six squares, and there are eleven different ones. To be a real net it must fold back with no face overlapping another, and the flaps you add for sticking are not part of the net.",
+    "hi": "ठोस में फलक, किनारे और शीर्ष होते हैं: घनाभ में 6 फलक, 12 किनारे और 8 शीर्ष हैं। जाल वह मिलता है जब ठोस को खोलकर समतल किया जाए, इसलिए घनाभ का जाल छह आयत हैं, और आमने-सामने के फलक बराबर निकलते हैं। घन का जाल छह वर्ग हैं, और ऐसे ग्यारह अलग जाल बनते हैं। असली जाल बनने के लिए उसे बिना किसी फलक के ऊपर चढ़े वापस मुड़ना चाहिए, और चिपकाने के लिए जोड़े गए पंख जाल का हिस्सा नहीं होते।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Count the faces, edges and vertices of a cuboid.",
+     "hi": "घनाभ के फलक, किनारे और शीर्ष गिनना।"
+    },
+    {
+     "en": "Unfold a cuboid into a net and fold it back.",
+     "hi": "घनाभ को जाल में खोलना और वापस मोड़ना।"
+    },
+    {
+     "en": "Say which faces of a net end up opposite.",
+     "hi": "बताना कि जाल के कौन-से फलक आमने-सामने आते हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "net",
+     "hi": "जाल",
+     "gloss": {
+      "en": "a solid unfolded flat",
+      "hi": "समतल खोला हुआ ठोस"
+     }
+    },
+    {
+     "en": "face",
+     "hi": "फलक",
+     "gloss": {
+      "en": "one flat surface of a solid",
+      "hi": "ठोस की एक सपाट सतह"
+     }
+    },
+    {
+     "en": "edge",
+     "hi": "किनारा",
+     "gloss": {
+      "en": "where two faces meet in a line",
+      "hi": "जहाँ दो फलक रेखा में मिलते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c04-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many sides has the Koch snowflake at step 2?",
+       "hi": "चरण 2 पर कोच स्नोफ्लेक की कितनी भुजाएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "24 sides",
+        "hi": "24 भुजाएँ"
+       },
+       {
+        "en": "12 sides",
+        "hi": "12 भुजाएँ"
+       },
+       {
+        "en": "48 sides",
+        "hi": "48 भुजाएँ"
+       },
+       {
+        "en": "36 sides",
+        "hi": "36 भुजाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 is step 1 doubled.",
+        "hi": "24 चरण 1 का दुगुना है।"
+       },
+       {
+        "en": "12 is step 1.",
+        "hi": "12 चरण 1 है।"
+       },
+       {
+        "en": "Right: 3 × 16.",
+        "hi": "सही: 3 × 16।"
+       },
+       {
+        "en": "Each side becomes four.",
+        "hi": "हर भुजा चार बनती है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.2 The Koch snowflake",
+      "hi": "4.2 कोच स्नोफ्लेक"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A cardboard box is opened along its edges and pressed flat on the table. It is now one piece of card with six rectangles joined at the folds, and the same six rectangles fold back into the box. A boy who has never seen the box can still say which two rectangles will end up opposite each other.",
+      "hi": "एक गत्ते का डिब्बा उसके किनारों पर खोलकर मेज़ पर समतल दबा दिया जाता है। अब वह एक ही गत्ता है जिसमें मोड़ों पर जुड़े छह आयत हैं, और वही छह आयत मुड़कर डिब्बा बन जाते हैं। जिस लड़के ने डिब्बा कभी देखा नहीं, वह भी बता सकता है कि कौन-से दो आयत आमने-सामने आएँगे।"
+     },
+     "question": {
+      "en": "How does a flat piece of card remember the shape of the box it came from?",
+      "hi": "गत्ते का सपाट टुकड़ा उस डिब्बे की आकृति कैसे याद रखता है जिससे वह आया?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What a net keeps",
+      "hi": "जाल क्या रखता है"
+     },
+     "plain": {
+      "en": "In my own sentence: a net keeps every face and every shared edge of the solid, so folding along the shared edges brings the faces back together and shows which pairs end up opposite.",
+      "hi": "मेरे अपने वाक्य में: जाल ठोस का हर फलक और हर साझा किनारा रखता है, इसलिए साझा किनारों पर मोड़ने से फलक वापस मिल जाते हैं और पता चलता है कि कौन-से जोड़े आमने-सामने आते हैं।"
+     },
+     "body": [
+      {
+       "en": "Faces are the flat surfaces, edges are where two faces meet, and vertices are the corners where edges meet. A cuboid has 6 faces, 12 edges and 8 vertices.",
+       "hi": "फलक सपाट सतहें हैं, किनारे वहाँ हैं जहाँ दो फलक मिलते हैं, और शीर्ष वे कोने हैं जहाँ किनारे मिलते हैं। घनाभ में 6 फलक, 12 किनारे और 8 शीर्ष हैं।"
+      },
+      {
+       "en": "Unfolding along the edges lays every face flat without stretching it, so the net holds the same six rectangles at the same sizes.",
+       "hi": "किनारों पर खोलने से हर फलक बिना खिंचे समतल हो जाता है, इसलिए जाल में वही छह आयत उसी नाप पर रहते हैं।"
+      },
+      {
+       "en": "Folding back along the same edges closes the box again, which is why a net is a test of a solid: if it folds with no face overlapping and no gap, it is a net of that solid.",
+       "hi": "उन्हीं किनारों पर वापस मोड़ने से डिब्बा फिर बंद हो जाता है, इसीलिए जाल ठोस की जाँच है: अगर वह बिना फलक चढ़े और बिना खाली जगह के मुड़ जाए, तो वह उस ठोस का जाल है।"
+      },
+      {
+       "en": "In the net of a cuboid the six rectangles pair up: the two ends, the two sides and the top and bottom. Two faces that share an edge in the net never end up opposite.",
+       "hi": "घनाभ के जाल में छह आयत जोड़े बनाते हैं: दो सिरे, दो बगल, और ऊपर-नीचे। जाल में जो दो फलक किनारा साझा करते हैं वे कभी आमने-सामने नहीं आते।"
+      },
+      {
+       "en": "A cube has eleven different nets, all of six equal squares, and a net may need flaps for sticking when the card is thin, but the flaps are not counted as part of the net.",
+       "hi": "घन के ग्यारह अलग जाल हैं, सब छह बराबर वर्गों के, और पतले गत्ते पर चिपकाने के लिए पंख जोड़ने पड़ सकते हैं, पर पंख जाल में नहीं गिने जाते।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A net of a cuboid",
+      "hi": "किसी घनाभ का जाल"
+     },
+     "svg": "<svg viewBox=\"0 0 360 284\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"147\" y=\"34\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"147\" y=\"68\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"101\" y=\"102\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.2\"/><rect x=\"147\" y=\"102\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#FFFDF7\" stroke=\"#8C8271\" stroke-width=\"1.2\"/><rect x=\"193\" y=\"102\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.2\"/><rect x=\"147\" y=\"136\" width=\"46\" height=\"34\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"170\" y=\"56\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"f2\" x=\"170\" y=\"90\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"f3\" x=\"124\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"f4\" x=\"170\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"f5\" x=\"216\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"f6\" x=\"170\" y=\"158\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"net\" x=\"180\" y=\"196\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"six\" x=\"180\" y=\"220\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"opp\" x=\"180\" y=\"244\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"fold\" x=\"180\" y=\"268\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "six rectangles, ready to fold",
+       "hi": "छह आयत, मोड़ने को तैयार"
+      },
+      "f1": {
+       "en": "top",
+       "hi": "ऊपर"
+      },
+      "f2": {
+       "en": "back",
+       "hi": "पीछे"
+      },
+      "f3": {
+       "en": "side",
+       "hi": "बगल"
+      },
+      "f4": {
+       "en": "front",
+       "hi": "सामने"
+      },
+      "f5": {
+       "en": "side",
+       "hi": "बगल"
+      },
+      "f6": {
+       "en": "base",
+       "hi": "नीचे"
+      },
+      "net": {
+       "en": "the net: the solid unfolded",
+       "hi": "जाल: खोला हुआ ठोस"
+      },
+      "six": {
+       "en": "a cuboid has 6 faces",
+       "hi": "घनाभ में 6 फलक हैं"
+      },
+      "opp": {
+       "en": "opposite faces are equal",
+       "hi": "आमने-सामने के फलक बराबर"
+      },
+      "fold": {
+       "en": "fold along every shared edge",
+       "hi": "हर साझा किनारे पर मोड़ो"
+      }
+     },
+     "caption": {
+      "en": "A cross-shaped net of six rectangles, a column of four with one rectangle on each side of the third, which folds up into a cuboid.",
+      "hi": "छह आयतों का क्रॉस जैसा जाल, चार की एक पंक्ति और तीसरे के दोनों ओर एक-एक आयत, जो मोड़कर घनाभ बनता है।"
+     },
+     "alt": {
+      "en": "A cross-shaped net of six rectangles ready to fold into a cuboid, with the faces labelled top, back, front, bottom and two sides.",
+      "hi": "घनाभ में मुड़ने को तैयार छह आयतों का क्रॉस जैसा जाल, फलकों पर ऊपर, पीछे, सामने, नीचे और दो बगल लिखा।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch04-net",
+     "before": {
+      "en": "Fold the net up into the cuboid and check which faces end up opposite.",
+      "hi": "जाल को मोड़कर घनाभ बनाओ और देखो कौन-से फलक आमने-सामने आते हैं।"
+     },
+     "after": {
+      "en": "The net folded into a closed box with no overlaps, and the pairs that ended up opposite were the ones that shared no edge in the flat net.",
+      "hi": "जाल बिना किसी फलक के ऊपर चढ़े बंद डिब्बा बन गया, और आमने-सामने वही जोड़े आए जो समतल जाल में कोई किनारा साझा नहीं करते थे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A cuboid is 5 cm by 4 cm by 3 cm. Its net is cut from card. How many rectangles are in the net, and what are their sizes?",
+      "hi": "एक घनाभ 5 सेमी गुणा 4 सेमी गुणा 3 सेमी है। उसका जाल गत्ते से काटा जाता है। जाल में कितने आयत हैं, और उनकी नाप क्या है?"
+     },
+     "steps": [
+      {
+       "en": "A cuboid has six faces, so the net has six rectangles.",
+       "hi": "घनाभ में छह फलक हैं, इसलिए जाल में छह आयत हैं।"
+      },
+      {
+       "en": "Opposite faces are equal, so the six come in three pairs.",
+       "hi": "आमने-सामने के फलक बराबर हैं, इसलिए छह तीन जोड़ों में आते हैं।"
+      },
+      {
+       "en": "The pairs are 5 × 4, 5 × 3 and 4 × 3 centimetres.",
+       "hi": "जोड़े 5 × 4, 5 × 3 और 4 × 3 सेंटीमीटर के हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Six rectangles in three equal pairs.",
+      "hi": "छह आयत, तीन बराबर जोड़ों में।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the count alone.",
+       "hi": "अब सिर्फ़ गिनती।"
+      },
+      "shown": [
+       {
+        "en": "6 faces",
+        "hi": "6 फलक"
+       },
+       {
+        "en": "4 faces",
+        "hi": "4 फलक"
+       },
+       {
+        "en": "8 faces",
+        "hi": "8 फलक"
+       },
+       {
+        "en": "12 faces",
+        "hi": "12 फलक"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c04-t03-q02",
+       "type": "mcq",
+       "bloom": "remember",
+       "q": {
+        "en": "How many faces has a cuboid?",
+        "hi": "घनाभ में कितने फलक हैं?"
+       },
+       "options": [
+        {
+         "en": "8 faces",
+         "hi": "8 फलक"
+        },
+        {
+         "en": "3 faces",
+         "hi": "3 फलक"
+        },
+        {
+         "en": "6 faces",
+         "hi": "6 फलक"
+        },
+        {
+         "en": "4 faces",
+         "hi": "4 फलक"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Eight is the number of vertices.",
+         "hi": "आठ शीर्षों की संख्या है।"
+        },
+        {
+         "en": "Twelve is the number of edges.",
+         "hi": "बारह किनारों की संख्या है।"
+        },
+        {
+         "en": "Right: three pairs.",
+         "hi": "सही: तीन जोड़े।"
+        },
+        {
+         "en": "Four is the number of sides of one face.",
+         "hi": "चार एक फलक की भुजाएँ हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c04-t03-q03",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many edges has a cuboid?",
+       "hi": "घनाभ में कितने किनारे हैं?"
+      },
+      "options": [
+       {
+        "en": "8 edges",
+        "hi": "8 किनारे"
+       },
+       {
+        "en": "9 edges",
+        "hi": "9 किनारे"
+       },
+       {
+        "en": "12 edges",
+        "hi": "12 किनारे"
+       },
+       {
+        "en": "6 edges",
+        "hi": "6 किनारे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight is the number of vertices.",
+        "hi": "आठ शीर्षों की संख्या है।"
+       },
+       {
+        "en": "Four is one face's sides.",
+        "hi": "चार एक फलक की भुजाएँ हैं।"
+       },
+       {
+        "en": "Right: four round the top, four round the bottom, four upright.",
+        "hi": "सही: ऊपर चार, नीचे चार, खड़े चार।"
+       },
+       {
+        "en": "Six is the number of faces.",
+        "hi": "छह फलकों की संख्या है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Count the edges round the top, round the bottom, and upright.",
+      "hi": "ऊपर के, नीचे के और खड़े किनारे गिनो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any arrangement of six squares folds into a cube.",
+      "hi": "छह वर्गों की कोई भी जमावट घन बन जाती है।"
+     },
+     "right": {
+      "en": "Only eleven arrangements fold into a cube; others overlap or leave a gap.",
+      "hi": "सिर्फ़ ग्यारह जमावटें घन बनती हैं; बाक़ी ऊपर चढ़ जाती हैं या खाली जगह छोड़ती हैं।"
+     },
+     "why": {
+      "en": "Six squares in a straight row cannot close: the two end squares would land on the same face. A square sitting on top of another in the wrong place overlaps as well. Folding is the test, not the count of squares, which is why the eleven nets of a cube are worked out one by one and not guessed from the number six.",
+      "hi": "सीधी कतार में छह वर्ग बंद नहीं हो सकते: दोनों सिरे के वर्ग एक ही फलक पर पहुँच जाएँगे। ग़लत जगह पर दूसरे के ऊपर बैठा वर्ग भी चढ़ जाता है। जाँच मोड़ना है, वर्गों की गिनती नहीं, इसीलिए घन के ग्यारह जाल एक-एक करके निकाले जाते हैं, छह से अंदाज़ा नहीं लगाया जाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A cuboid has 6 faces, 12 edges and 8 vertices.",
+       "hi": "घनाभ में 6 फलक, 12 किनारे और 8 शीर्ष हैं।"
+      },
+      {
+       "en": "A net is the solid unfolded along its edges.",
+       "hi": "जाल ठोस को उसके किनारों पर खोलकर मिलता है।"
+      },
+      {
+       "en": "Opposite faces of a cuboid are equal, so they pair in the net.",
+       "hi": "घनाभ के आमने-सामने के फलक बराबर हैं, इसलिए जाल में वे जोड़े बनाते हैं।"
+      },
+      {
+       "en": "A cube has eleven different nets.",
+       "hi": "घन के ग्यारह अलग जाल हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how does a flat piece of card remember the shape of the box it came from?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: गत्ते का सपाट टुकड़ा उस डिब्बे की आकृति कैसे याद रखता है जिससे वह आया?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c04-t03-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many faces has a cuboid?",
+       "hi": "घनाभ में कितने फलक हैं?"
+      },
+      "options": [
+       {
+        "en": "8 faces",
+        "hi": "8 फलक"
+       },
+       {
+        "en": "3 faces",
+        "hi": "3 फलक"
+       },
+       {
+        "en": "6 faces",
+        "hi": "6 फलक"
+       },
+       {
+        "en": "4 faces",
+        "hi": "4 फलक"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight is the vertices.",
+        "hi": "आठ शीर्ष हैं।"
+       },
+       {
+        "en": "Twelve is the edges.",
+        "hi": "बारह किनारे हैं।"
+       },
+       {
+        "en": "Right: three pairs.",
+        "hi": "सही: तीन जोड़े।"
+       },
+       {
+        "en": "Four is one face's sides.",
+        "hi": "चार एक फलक की भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many edges has a cuboid?",
+       "hi": "घनाभ में कितने किनारे हैं?"
+      },
+      "options": [
+       {
+        "en": "8 edges",
+        "hi": "8 किनारे"
+       },
+       {
+        "en": "9 edges",
+        "hi": "9 किनारे"
+       },
+       {
+        "en": "12 edges",
+        "hi": "12 किनारे"
+       },
+       {
+        "en": "6 edges",
+        "hi": "6 किनारे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight is the vertices.",
+        "hi": "आठ शीर्ष हैं।"
+       },
+       {
+        "en": "Four is one face's sides.",
+        "hi": "चार एक फलक की भुजाएँ हैं।"
+       },
+       {
+        "en": "Right: four plus four plus four.",
+        "hi": "सही: चार जमा चार जमा चार।"
+       },
+       {
+        "en": "Six is the faces.",
+        "hi": "छह फलक हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c3",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many vertices has a cuboid?",
+       "hi": "घनाभ में कितने शीर्ष हैं?"
+      },
+      "options": [
+       {
+        "en": "4 vertices",
+        "hi": "4 शीर्ष"
+       },
+       {
+        "en": "9 vertices",
+        "hi": "9 शीर्ष"
+       },
+       {
+        "en": "8 vertices",
+        "hi": "8 शीर्ष"
+       },
+       {
+        "en": "6 vertices",
+        "hi": "6 शीर्ष"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Twelve is the edges.",
+        "hi": "बारह किनारे हैं।"
+       },
+       {
+        "en": "Four is one face's corners.",
+        "hi": "चार एक फलक के कोने हैं।"
+       },
+       {
+        "en": "Right: four on top, four below.",
+        "hi": "सही: ऊपर चार, नीचे चार।"
+       },
+       {
+        "en": "Six is the faces.",
+        "hi": "छह फलक हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A net of a solid is …",
+       "hi": "किसी ठोस का जाल है …"
+      },
+      "options": [
+       {
+        "en": "flat shadow",
+        "hi": "सपाट छाया"
+       },
+       {
+        "en": "solid edge",
+        "hi": "ठोस किनारा"
+       },
+       {
+        "en": "unfolded solid",
+        "hi": "खुला ठोस"
+       },
+       {
+        "en": "folded solid",
+        "hi": "मुड़ा ठोस"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A shadow is a profile, not a net.",
+        "hi": "छाया रूपरेखा है, जाल नहीं।"
+       },
+       {
+        "en": "One edge is not six faces.",
+        "hi": "एक किनारा छह फलक नहीं है।"
+       },
+       {
+        "en": "Right: every face laid flat.",
+        "hi": "सही: हर फलक समतल।"
+       },
+       {
+        "en": "Folding is what you do to the net.",
+        "hi": "मोड़ना जाल के साथ करते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A net of a cube has how many squares?",
+       "hi": "घन के जाल में कितने वर्ग होते हैं?"
+      },
+      "options": [
+       {
+        "en": "eight squares",
+        "hi": "आठ वर्ग"
+       },
+       {
+        "en": "nine squares",
+        "hi": "नौ वर्ग"
+       },
+       {
+        "en": "six squares",
+        "hi": "छह वर्ग"
+       },
+       {
+        "en": "four squares",
+        "hi": "चार वर्ग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight is the number of corners.",
+        "hi": "आठ कोनों की संख्या है।"
+       },
+       {
+        "en": "Twelve is the number of edges.",
+        "hi": "बारह किनारों की संख्या है।"
+       },
+       {
+        "en": "Right: one for each face.",
+        "hi": "सही: हर फलक के लिए एक।"
+       },
+       {
+        "en": "Four would leave the cube open.",
+        "hi": "चार से घन खुला रह जाएगा।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c6",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many different nets has a cube?",
+       "hi": "घन के कितने अलग जाल हैं?"
+      },
+      "options": [
+       {
+        "en": "8 nets",
+        "hi": "8 जाल"
+       },
+       {
+        "en": "9 nets",
+        "hi": "9 जाल"
+       },
+       {
+        "en": "11 nets",
+        "hi": "11 जाल"
+       },
+       {
+        "en": "12 nets",
+        "hi": "12 जाल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight is the corners.",
+        "hi": "आठ कोने हैं।"
+       },
+       {
+        "en": "Nine is not the count.",
+        "hi": "नौ गिनती नहीं है।"
+       },
+       {
+        "en": "Right: eleven, worked out one by one.",
+        "hi": "सही: ग्यारह, एक-एक करके निकाले गए।"
+       },
+       {
+        "en": "Six is the faces, not the nets.",
+        "hi": "छह फलक हैं, जाल नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The flaps added to a paper net are for …",
+       "hi": "काग़ज़ के जाल में जोड़े गए पंख किसके लिए हैं …"
+      },
+      "options": [
+       {
+        "en": "marking folds",
+        "hi": "मोड़ चिह्नित"
+       },
+       {
+        "en": "counting faces",
+        "hi": "फलक गिनना"
+       },
+       {
+        "en": "sticking faces",
+        "hi": "फलक जोड़ना"
+       },
+       {
+        "en": "adding strength",
+        "hi": "मज़बूती देना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Folds are marked by creases.",
+        "hi": "मोड़ दबाव की रेखाओं से चिह्नित होते हैं।"
+       },
+       {
+        "en": "The faces are counted already.",
+        "hi": "फलक पहले से गिने जाते हैं।"
+       },
+       {
+        "en": "Right: they glue to the neighbouring face.",
+        "hi": "सही: वे बग़ल के फलक से चिपकते हैं।"
+       },
+       {
+        "en": "Sturdiness comes from the card, not the flap.",
+        "hi": "मज़बूती गत्ते से आती है, पंख से नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t03-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The two end faces of a prism are …",
+       "hi": "प्रिज़्म के दोनों सिरे के फलक …"
+      },
+      "options": [
+       {
+        "en": "equal triangles",
+        "hi": "बराबर त्रिभुज"
+       },
+       {
+        "en": "equal squares",
+        "hi": "बराबर वर्ग"
+       },
+       {
+        "en": "equal polygons",
+        "hi": "बराबर बहुभुज"
+       },
+       {
+        "en": "parallel circles",
+        "hi": "समांतर वृत्त"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A triangular prism is one kind only.",
+        "hi": "त्रिभुजाकार प्रिज़्म एक ही तरह है।"
+       },
+       {
+        "en": "Squares are one shape only.",
+        "hi": "वर्ग एक ही आकार हैं।"
+       },
+       {
+        "en": "Right: two equal polygons, any shape.",
+        "hi": "सही: दो बराबर बहुभुज, किसी भी आकार के।"
+       },
+       {
+        "en": "Circles belong to a cylinder.",
+        "hi": "वृत्त बेलन के होते हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "The shortest path on a cuboid",
+    "hi": "घनाभ पर सबसे छोटा रास्ता"
+   },
+   "short": {
+    "en": "On a flat sheet the shortest path between two points is the straight line between them. On the surface of a box you cannot draw that line, because the surface is bent. Unfold the faces the path crosses into one flat net, and the path unrolls to a path of the same length. The shortest path on the box is then the straight line on that net. Different unfoldings give different lengths, so every unfolding has to be checked: on a 30 cm by 12 cm by 12 cm box one unfolding gives 42 cm and another gives a right triangle with legs 24 cm and 32 cm, so the shortest path is 40 cm.",
+    "hi": "समतल काग़ज़ पर दो बिंदुओं के बीच सबसे छोटा रास्ता उन्हें जोड़ने वाली सीधी रेखा है। डिब्बे की सतह पर वह रेखा खींची नहीं जा सकती, क्योंकि सतह मुड़ी हुई है। जिन फलकों से रास्ता गुज़रता है उन्हें एक साथ खोलकर एक समतल जाल बनाओ, तो रास्ता उसी लंबाई के रास्ते में खुल जाता है। तब डिब्बे पर सबसे छोटा रास्ता उस जाल पर सीधी रेखा है। अलग-अलग जाल अलग-अलग लंबाई देते हैं, इसलिए हर जाल देखना पड़ता है: 30 सेमी गुणा 12 सेमी गुणा 12 सेमी के डिब्बे पर एक जाल 42 सेमी देता है और दूसरे पर 24 सेमी और 32 सेमी की भुजाओं वाला समकोण त्रिभुज बनता है, इसलिए सबसे छोटा रास्ता 40 सेमी है।"
+   },
+   "minutes": 15,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain why a path on a box is found on its net.",
+     "hi": "बताना कि डिब्बे का रास्ता उसके जाल पर क्यों मिलता है।"
+    },
+    {
+     "en": "Unfold the faces a path crosses into one flat piece.",
+     "hi": "रास्ते के फलकों को एक समतल टुकड़े में खोलना।"
+    },
+    {
+     "en": "Work out the shortest path with the Baudhayana theorem.",
+     "hi": "बौधायन प्रमेय से सबसे छोटा रास्ता निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "shortest path",
+     "hi": "सबसे छोटा रास्ता",
+     "gloss": {
+      "en": "the least distance along the surface",
+      "hi": "सतह पर सबसे कम दूरी"
+     }
+    },
+    {
+     "en": "net",
+     "hi": "जाल",
+     "gloss": {
+      "en": "the solid opened flat",
+      "hi": "समतल खोला हुआ ठोस"
+     }
+    },
+    {
+     "en": "unfolding",
+     "hi": "खोलना",
+     "gloss": {
+      "en": "opening the solid flat along its edges",
+      "hi": "ठोस को किनारों पर समतल खोलना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c04-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "On a flat sheet of paper, the shortest path between two points is …",
+       "hi": "समतल काग़ज़ पर दो बिंदुओं के बीच सबसे छोटा रास्ता है …"
+      },
+      "options": [
+       {
+        "en": "a zigzag line",
+        "hi": "टेढ़ी रेखा"
+       },
+       {
+        "en": "a circle arc",
+        "hi": "वृत्त चाप"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सीधी रेखा"
+       },
+       {
+        "en": "a curved line",
+        "hi": "मुड़ी रेखा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Every extra bend adds length.",
+        "hi": "हर अतिरिक्त मोड़ लंबाई बढ़ाता है।"
+       },
+       {
+        "en": "An arc is longer than its chord.",
+        "hi": "चाप अपनी जीवा से लंबा है।"
+       },
+       {
+        "en": "Right: the straight segment joining them.",
+        "hi": "सही: उन्हें जोड़ने वाला सीधा टुकड़ा।"
+       },
+       {
+        "en": "A curve is longer than the straight line.",
+        "hi": "मुड़ी रेखा सीधी से लंबी है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.2 Visualising solids",
+      "hi": "4.2 ठोस की कल्पना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "An ant sits on the right face of a closed cardboard box, 1 cm below the top edge and 6 cm from the right edge. A laddu is stuck on the back of the same box, 1 cm above the bottom edge and 6 cm from the left edge. The box is 30 cm long, 12 cm high and 12 cm deep. The ant cannot fly and cannot bite through the card, so it has to crawl over the surface.",
+      "hi": "एक बंद गत्ते के डिब्बे के दाएँ फलक पर एक चींटी बैठी है, ऊपरी किनारे से 1 सेमी नीचे और दाएँ किनारे से 6 सेमी अंदर। उसी डिब्बे के पीछे एक लड्डू चिपका है, निचले किनारे से 1 सेमी ऊपर और बाएँ किनारे से 6 सेमी अंदर। डिब्बा 30 सेमी लंबा, 12 सेमी ऊँचा और 12 सेमी गहरा है। चींटी उड़ नहीं सकती और गत्ता कुतर नहीं सकती, इसलिए उसे सतह पर रेंगकर जाना है।"
+     },
+     "question": {
+      "en": "How long is the ant's shortest crawl?",
+      "hi": "चींटी का सबसे छोटा रास्ता कितना लंबा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Why the net answers it",
+      "hi": "जाल जवाब क्यों देता है"
+     },
+     "plain": {
+      "en": "In my own sentence: a path on the box and the same path on the net have the same length, so the shortest path on the box is the straight line on the net.",
+      "hi": "मेरे अपने वाक्य में: डिब्बे पर का रास्ता और जाल पर वही रास्ता एक ही लंबाई के होते हैं, इसलिए डिब्बे पर सबसे छोटा रास्ता जाल पर सीधी रेखा है।"
+     },
+     "body": [
+      {
+       "en": "The surface of a box is made of flat faces, and each face is a rectangle. A path that crosses from one face to the next is a bent line in space, but it is not bent on the card itself.",
+       "hi": "डिब्बे की सतह सपाट फलकों से बनी है, और हर फलक एक आयत है। एक फलक से दूसरे पर जाता रास्ता अंतरिक्ष में मुड़ा दिखता है, पर गत्ते पर वह मुड़ा नहीं है।"
+      },
+      {
+       "en": "Unfolding does not stretch the card, so every length on the surface stays the same on the net, including the length of the path.",
+       "hi": "खोलने से गत्ता खिंचता नहीं, इसलिए सतह की हर लंबाई जाल पर वही रहती है, रास्ते की लंबाई भी।"
+      },
+      {
+       "en": "On the flat net the shortest path between the ant and the laddu is the straight line joining them, and that line is the shortest path on the box.",
+       "hi": "समतल जाल पर चींटी और लड्डू के बीच सबसे छोटा रास्ता उन्हें जोड़ने वाली सीधी रेखा है, और वही डिब्बे पर सबसे छोटा रास्ता है।"
+      },
+      {
+       "en": "The straight line on the net usually crosses a shared edge, and that crossing point is where the path turns on the box. A path that looks short on the box may bend at the edge on the net, and a bend is longer than the straight line.",
+       "hi": "जाल पर सीधी रेखा आमतौर पर साझा किनारे को पार करती है, और वही जगह डिब्बे पर रास्ते का मोड़ है। डिब्बे पर छोटा दिखने वाला रास्ता जाल पर किनारे पर मुड़ सकता है, और मोड़ सीधी रेखा से लंबा होता है।"
+      },
+      {
+       "en": "There is more than one way to unfold a box, and the unfoldings do not give the same length. So the answer is the least of the straight lines over all the unfoldings, not the first one you draw.",
+       "hi": "डिब्बे को खोलने के एक से ज़्यादा तरीक़े हैं, और अलग जाल एक ही लंबाई नहीं देते। इसलिए जवाब सारे जालों की सीधी रेखाओं में सबसे छोटी है, पहली खींची गई रेखा नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Unfold, then draw a straight line",
+      "hi": "पहले खोलो, फिर सीधी रेखा खींचो"
+     },
+     "svg": "<svg viewBox=\"0 0 360 296\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"24,74 134,74 174,44 64,44\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><polygon points=\"134,74 174,44 174,116 134,146\" fill=\"#E6EDF9\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"24\" y=\"74\" width=\"110\" height=\"72\" rx=\"2\" fill=\"#FFFDF7\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><circle cx=\"101\" cy=\"58\" r=\"3.4\" fill=\"#8A5A0B\"/><circle cx=\"152\" cy=\"92\" r=\"3.4\" fill=\"#1C6B4A\"/><text data-t=\"l\" x=\"101\" y=\"40\" font-size=\"12\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"a\" x=\"160\" y=\"88\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"box\" x=\"92\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"196\" y=\"44\" width=\"130\" height=\"96\" rx=\"2\" fill=\"#FFFDF7\" stroke=\"#8C8271\" stroke-width=\"1.3\"/><line x1=\"196\" y1=\"92\" x2=\"326\" y2=\"92\" stroke=\"#C9BFA8\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/><circle cx=\"206\" cy=\"128\" r=\"3.2\" fill=\"#8A5A0B\"/><circle cx=\"316\" cy=\"56\" r=\"3.2\" fill=\"#1C6B4A\"/><line x1=\"206\" y1=\"128\" x2=\"316\" y2=\"56\" stroke=\"#8C3B2A\" stroke-width=\"2.0\"/><text data-t=\"hyp\" x=\"236\" y=\"84\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"leg1\" x=\"261\" y=\"160\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"leg2\" x=\"261\" y=\"180\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"net\" x=\"180\" y=\"206\" font-size=\"12\" font-weight=\"800\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"232\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"sum\" x=\"180\" y=\"256\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"other\" x=\"180\" y=\"280\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "the box and its net",
+       "hi": "डिब्बा और उसका जाल"
+      },
+      "a": {
+       "en": "ant",
+       "hi": "चींटी"
+      },
+      "l": {
+       "en": "laddu",
+       "hi": "लड्डू"
+      },
+      "box": {
+       "en": "30 x 12 x 12 cm",
+       "hi": "30 x 12 x 12 सेमी"
+      },
+      "net": {
+       "en": "unfolding: two faces flat",
+       "hi": "खोलना: दो फलक समतल"
+      },
+      "leg1": {
+       "en": "32 cm across",
+       "hi": "32 सेमी आड़ा"
+      },
+      "leg2": {
+       "en": "24 cm down",
+       "hi": "24 सेमी नीचे"
+      },
+      "hyp": {
+       "en": "40 cm",
+       "hi": "40 सेमी"
+      },
+      "rule": {
+       "en": "shortest path = straight line on the net",
+       "hi": "सबसे छोटा रास्ता = जाल पर सीधी रेखा"
+      },
+      "sum": {
+       "en": "d² = 24² + 32² = 1600",
+       "hi": "d² = 24² + 32² = 1600"
+      },
+      "other": {
+       "en": "another unfolding gives 42 cm",
+       "hi": "दूसरा जाल 42 सेमी देता है"
+      }
+     },
+     "caption": {
+      "en": "On the left a 30 cm by 12 cm by 12 cm box with a laddu on top and an ant on the right face; on the right the two faces opened flat, with a straight red line from the laddu to the ant, 40 cm long, and its two legs of 32 cm across and 24 cm down written below the net.",
+      "hi": "बाईं ओर 30 सेमी गुणा 12 सेमी गुणा 12 सेमी का डिब्बा, ऊपर लड्डू और दाएँ फलक पर चींटी; दाईं ओर दो फलक समतल खोले, जिन पर लड्डू से चींटी तक 40 सेमी की सीधी लाल रेखा है, और जाल के नीचे उसकी दो भुजाएँ 32 सेमी आड़ी और 24 सेमी नीचे लिखी हैं।"
+     },
+     "alt": {
+      "en": "A box with an ant and a laddu, beside its net with a straight line of 40 cm between them.",
+      "hi": "चींटी और लड्डू वाला डिब्बा, और उसका जाल जिस पर उनके बीच 40 सेमी की सीधी रेखा है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch04-ant",
+     "before": {
+      "en": "Tie a thread to a point on one face of a box and take it to a point on another face, keeping it tight. Mark where it crosses the edge, then open the box flat and lay the thread on the net.",
+      "hi": "डिब्बे के एक फलक पर बिंदु से धागा बाँधो और दूसरे फलक के बिंदु तक कसा हुआ ले जाओ। जहाँ वह किनारे को पार करता है वहाँ निशान लगाओ, फिर डिब्बा खोलकर धागा जाल पर रखो।"
+     },
+     "after": {
+      "en": "The tight thread on the box lay as a straight line on the net, and the length marked on the thread was the length of that straight line. Threads tied along other routes came out longer.",
+      "hi": "डिब्बे पर कसा धागा जाल पर सीधी रेखा बन गया, और धागे पर नापी लंबाई उस सीधी रेखा की लंबाई थी। दूसरे रास्तों से बाँधे धागे ज़्यादा लंबे निकले।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The box is 30 cm by 12 cm by 12 cm. On one unfolding the laddu and the ant come out in a straight line 42 cm long. On another the two faces open into one rectangle, and the ant is 32 cm across from the laddu and 24 cm down. Which unfolding gives the shortest path, and how long is it?",
+      "hi": "डिब्बा 30 सेमी गुणा 12 सेमी गुणा 12 सेमी है। एक जाल पर लड्डू और चींटी 42 सेमी की सीधी रेखा में आ जाते हैं। दूसरे पर दोनों फलक एक आयत बन जाते हैं, और चींटी लड्डू से 32 सेमी आड़ी और 24 सेमी नीचे है। कौन-सा जाल सबसे छोटा रास्ता देता है, और वह कितना लंबा है?"
+     },
+     "steps": [
+      {
+       "en": "Unfold only the faces the path crosses, so the path lies on one flat rectangle.",
+       "hi": "सिर्फ़ वही फलक खोलो जिनसे रास्ता गुज़रता है, ताकि रास्ता एक समतल आयत पर आ जाए।"
+      },
+      {
+       "en": "On that net the two points are 32 cm apart one way and 24 cm the other, so the straight line is the hypotenuse of a right triangle.",
+       "hi": "उस जाल पर दोनों बिंदु एक दिशा में 32 सेमी और दूसरी में 24 सेमी दूर हैं, इसलिए सीधी रेखा समकोण त्रिभुज की कर्ण है।"
+      },
+      {
+       "en": "By the Baudhayana theorem, d² = 24² + 32² = 576 + 1024 = 1600.",
+       "hi": "बौधायन प्रमेय से, d² = 24² + 32² = 576 + 1024 = 1600।"
+      },
+      {
+       "en": "So d = 40 cm, and 40 cm is shorter than the 42 cm of the other unfolding.",
+       "hi": "इसलिए d = 40 सेमी, और 40 सेमी दूसरे जाल के 42 सेमी से छोटा है।"
+      }
+     ],
+     "answer": {
+      "en": "The 40 cm path; the unfolding that gives 42 cm is longer.",
+      "hi": "40 सेमी का रास्ता; 42 सेमी वाला जाल लंबा है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the distance alone.",
+       "hi": "अब सिर्फ़ दूरी।"
+      },
+      "shown": [
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       },
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "36 cm",
+        "hi": "36 सेमी"
+       },
+       {
+        "en": "48 cm",
+        "hi": "48 सेमी"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c04-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A right triangle on the net has legs 24 cm and 32 cm. How long is its hypotenuse?",
+        "hi": "जाल पर एक समकोण त्रिभुज की भुजाएँ 24 सेमी और 32 सेमी हैं। उसकी कर्ण कितनी लंबी है?"
+       },
+       "options": [
+        {
+         "en": "36 cm",
+         "hi": "36 सेमी"
+        },
+        {
+         "en": "48 cm",
+         "hi": "48 सेमी"
+        },
+        {
+         "en": "40 cm",
+         "hi": "40 सेमी"
+        },
+        {
+         "en": "42 cm",
+         "hi": "42 सेमी"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "36 would need legs that square to 1296.",
+         "hi": "36 के लिए भुजाओं का वर्ग 1296 चाहिए।"
+        },
+        {
+         "en": "48 is longer than both legs added.",
+         "hi": "48 दोनों भुजाओं के जोड़ से भी लंबा है।"
+        },
+        {
+         "en": "Right: 24² + 32² = 1600, and √1600 = 40.",
+         "hi": "सही: 24² + 32² = 1600, और √1600 = 40।"
+        },
+        {
+         "en": "42 is the other unfolding, a single straight line.",
+         "hi": "42 दूसरा जाल है, एक सीधी रेखा।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c04-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One unfolding of the box gives 42 cm and another gives 40 cm. Which is the shortest path?",
+       "hi": "डिब्बे का एक जाल 42 सेमी देता है और दूसरा 40 सेमी। सबसे छोटा रास्ता कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "42 cm is a real path, but not the shortest.",
+        "hi": "42 सेमी असली रास्ता है, पर सबसे छोटा नहीं।"
+       },
+       {
+        "en": "32 cm is one leg, not the path.",
+        "hi": "32 सेमी एक भुजा है, रास्ता नहीं।"
+       },
+       {
+        "en": "24 cm is the other leg.",
+        "hi": "24 सेमी दूसरी भुजा है।"
+       },
+       {
+        "en": "Right: the least of the unfoldings.",
+        "hi": "सही: सारे जालों में सबसे छोटा।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A path is shortest only if it beats every unfolding, not just the first one.",
+      "hi": "रास्ता तभी सबसे छोटा है जब वह हर जाल से छोटा हो, सिर्फ़ पहले से नहीं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The shortest crawl is the straight line you would draw straight through the box.",
+      "hi": "सबसे छोटा रास्ता वह सीधी रेखा है जो डिब्बे के अंदर से खींची जाए।"
+     },
+     "right": {
+      "en": "The ant must stay on the surface, so the path is found on the net, not through the solid.",
+      "hi": "चींटी को सतह पर ही रहना है, इसलिए रास्ता जाल पर मिलता है, ठोस के अंदर से नहीं।"
+     },
+     "why": {
+      "en": "A line through the inside of the box is shorter, but it is not a path the ant can take, because the card is in the way. The problem says the ant crawls over the surface, so the length we want is measured on the card. Unfolding keeps every surface length unchanged and turns the bent surface into a flat sheet, where the straight line is the shortest path. That is why the answer comes from the net and never from the space diagonal.",
+      "hi": "डिब्बे के अंदर से जाती रेखा छोटी है, पर वह रास्ता चींटी नहीं ले सकती, क्योंकि गत्ता बीच में है। सवाल कहता है कि चींटी सतह पर रेंगती है, इसलिए जो लंबाई चाहिए वह गत्ते पर नापी जाती है। खोलने से सतह की हर लंबाई वही रहती है और मुड़ी सतह समतल हो जाती है, जहाँ सीधी रेखा सबसे छोटा रास्ता है। इसीलिए जवाब जाल से आता है, अंतरिक्ष के विकर्ण से कभी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A path on the surface has the same length on the net.",
+       "hi": "सतह का रास्ता जाल पर उतनी ही लंबाई का होता है।"
+      },
+      {
+       "en": "So the shortest path on a box is the straight line on its net.",
+       "hi": "इसलिए डिब्बे पर सबसे छोटा रास्ता उसके जाल पर सीधी रेखा है।"
+      },
+      {
+       "en": "Different unfoldings give different lengths, so check each one.",
+       "hi": "अलग जाल अलग लंबाई देते हैं, इसलिए हर एक देखो।"
+      },
+      {
+       "en": "The straight line is worked out with the Baudhayana theorem.",
+       "hi": "सीधी रेखा बौधायन प्रमेय से निकाली जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how long is the ant's shortest crawl?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: चींटी का सबसे छोटा रास्ता कितना लंबा है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c04-t04-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "On a flat sheet, the shortest path between two points is …",
+       "hi": "समतल काग़ज़ पर दो बिंदुओं के बीच सबसे छोटा रास्ता है …"
+      },
+      "options": [
+       {
+        "en": "a curved line",
+        "hi": "मुड़ी रेखा"
+       },
+       {
+        "en": "a zigzag line",
+        "hi": "टेढ़ी रेखा"
+       },
+       {
+        "en": "a circle arc",
+        "hi": "वृत्त चाप"
+       },
+       {
+        "en": "a straight line",
+        "hi": "सीधी रेखा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A curve is longer.",
+        "hi": "मुड़ी रेखा लंबी है।"
+       },
+       {
+        "en": "Each bend adds length.",
+        "hi": "हर मोड़ लंबाई बढ़ाता है।"
+       },
+       {
+        "en": "An arc beats only its chord.",
+        "hi": "चाप अपनी जीवा से लंबा है।"
+       },
+       {
+        "en": "Right: the segment joining them.",
+        "hi": "सही: उन्हें जोड़ने वाला टुकड़ा।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To find the shortest path on a cuboid you first …",
+       "hi": "घनाभ पर सबसे छोटा रास्ता ढूँढने के लिए पहले …"
+      },
+      "options": [
+       {
+        "en": "measure it twice",
+        "hi": "दो बार नापो"
+       },
+       {
+        "en": "tilt it over",
+        "hi": "तिरछा करो"
+       },
+       {
+        "en": "cut a corner",
+        "hi": "कोना काटो"
+       },
+       {
+        "en": "unfold it flat",
+        "hi": "जाल में खोलो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Measuring twice does not change the path.",
+        "hi": "दो बार नापने से रास्ता नहीं बदलता।"
+       },
+       {
+        "en": "Tilting changes nothing on the card.",
+        "hi": "तिरछा करने से गत्ते पर कुछ नहीं बदलता।"
+       },
+       {
+        "en": "Cutting a corner makes a new surface.",
+        "hi": "कोना काटने से नई सतह बनती है।"
+       },
+       {
+        "en": "Right: then draw the straight line.",
+        "hi": "सही: फिर सीधी रेखा खींचो।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A path on the surface of a box, unrolled onto the net, has …",
+       "hi": "डिब्बे की सतह का रास्ता जाल पर खुलने पर रखता है …"
+      },
+      "options": [
+       {
+        "en": "twice the length",
+        "hi": "दुगुनी लंबाई"
+       },
+       {
+        "en": "half the length",
+        "hi": "आधी लंबाई"
+       },
+       {
+        "en": "no fixed length",
+        "hi": "कोई तय लंबाई"
+       },
+       {
+        "en": "the same length",
+        "hi": "वही लंबाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Nothing is doubled by unfolding.",
+        "hi": "खोलने से कुछ दुगुना नहीं होता।"
+       },
+       {
+        "en": "Nothing is halved either.",
+        "hi": "आधा भी कुछ नहीं होता।"
+       },
+       {
+        "en": "The length is fixed by the card.",
+        "hi": "लंबाई गत्ते से तय है।"
+       },
+       {
+        "en": "Right: unfolding does not stretch the card.",
+        "hi": "सही: खोलने से गत्ता खिंचता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 24² + 32²?",
+       "hi": "24² + 32² कितना है?"
+      },
+      "options": [
+       {
+        "en": "1500",
+        "hi": "1500"
+       },
+       {
+        "en": "1700",
+        "hi": "1700"
+       },
+       {
+        "en": "1400",
+        "hi": "1400"
+       },
+       {
+        "en": "1600",
+        "hi": "1600"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1500 is not a sum of these squares.",
+        "hi": "1500 इन वर्गों का जोड़ नहीं है।"
+       },
+       {
+        "en": "1700 is too much by 100.",
+        "hi": "1700 सौ ज़्यादा है।"
+       },
+       {
+        "en": "1400 is too little by 200.",
+        "hi": "1400 दो सौ कम है।"
+       },
+       {
+        "en": "Right: 576 + 1024 = 1600.",
+        "hi": "सही: 576 + 1024 = 1600।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "On an opened-out box, the straight path is the longest side of a right triangle with other sides 24 cm and 32 cm. How long is the path?",
+       "hi": "खुले हुए डिब्बे पर सीधी रेखा एक समकोण त्रिभुज की सबसे लंबी भुजा है, बाक़ी भुजाएँ 24 सेमी और 32 सेमी हैं। रेखा कितनी लंबी है?"
+      },
+      "options": [
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       },
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "48 cm",
+        "hi": "48 सेमी"
+       },
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "32 is a leg, not the line.",
+        "hi": "32 भुजा है, रेखा नहीं।"
+       },
+       {
+        "en": "42 squared is 1764, not 1600.",
+        "hi": "42 का वर्ग 1764 है, 1600 नहीं।"
+       },
+       {
+        "en": "48 squared is 2304, not 1600.",
+        "hi": "48 का वर्ग 2304 है, 1600 नहीं।"
+       },
+       {
+        "en": "Right: √1600 = 40.",
+        "hi": "सही: √1600 = 40।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c6",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "On another unfolding of a box, the path is one straight line in three parts: 1 cm, 30 cm and 11 cm. How long is it?",
+       "hi": "डिब्बे के दूसरे जाल पर रास्ता एक सीधी रेखा है, तीन हिस्सों में: 1 सेमी, 30 सेमी और 11 सेमी। यह कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       },
+       {
+        "en": "30 cm",
+        "hi": "30 सेमी"
+       },
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 + 30 + 11 is not 40.",
+        "hi": "1 + 30 + 11, 40 नहीं होता।"
+       },
+       {
+        "en": "32 leaves out part of the path.",
+        "hi": "32 में रास्ते का एक हिस्सा छूट गया।"
+       },
+       {
+        "en": "30 is only the middle part.",
+        "hi": "30 सिर्फ़ बीच का हिस्सा है।"
+       },
+       {
+        "en": "Right: 1 + 30 + 11 = 42 cm.",
+        "hi": "सही: 1 + 30 + 11 = 42 सेमी।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is the shortest path, 40 cm or 42 cm?",
+       "hi": "सबसे छोटा रास्ता कौन-सा है, 40 सेमी या 42 सेमी?"
+      },
+      "options": [
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "same",
+        "hi": "बराबर"
+       },
+       {
+        "en": "unsure",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "42 is a path, but longer.",
+        "hi": "42 रास्ता है, पर लंबा।"
+       },
+       {
+        "en": "They differ by 2 cm.",
+        "hi": "दोनों में 2 सेमी का अंतर है।"
+       },
+       {
+        "en": "Both lengths are known.",
+        "hi": "दोनों लंबाइयाँ पता हैं।"
+       },
+       {
+        "en": "Right: the shorter of the unfoldings.",
+        "hi": "सही: जालों में छोटा वाला।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t04-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two unfoldings give different lengths, so you must …",
+       "hi": "दो जाल अलग लंबाई देते हैं, इसलिए तुम्हें …"
+      },
+      "options": [
+       {
+        "en": "use the first net",
+        "hi": "पहला जाल लो"
+       },
+       {
+        "en": "unfold it once",
+        "hi": "एक बार खोलो"
+       },
+       {
+        "en": "add the lengths",
+        "hi": "लंबाई जोड़ो"
+       },
+       {
+        "en": "check each net",
+        "hi": "हर जाल देखो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The first net may not be the best.",
+        "hi": "पहला जाल सबसे अच्छा न हो।"
+       },
+       {
+        "en": "One unfolding can miss the shortest path.",
+        "hi": "एक जाल सबसे छोटा रास्ता चूक सकता है।"
+       },
+       {
+        "en": "Adding lengths gives no path.",
+        "hi": "लंबाई जोड़ने से रास्ता नहीं मिलता।"
+       },
+       {
+        "en": "Right: the least over all unfoldings wins.",
+        "hi": "सही: सारे जालों में सबसे छोटा जीतता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  },
+  {
+   "title": {
+    "en": "Front, top and side views, and isometric drawing",
+    "hi": "सामने, ऊपर और बग़ल के दृश्य, और समानमापी चित्र"
+   },
+   "short": {
+    "en": "A projection of a point on a plane is the foot of the perpendicular from the point to the plane, and the projection of an object is the set of the projections of all its points. A projection loses one length: a line's projection p is never longer than the line l, and it equals l only when the line is parallel to the plane. One projection does not fix an object, because different objects can cast the same one, so three views are taken: the front view on the vertical plane, the top view on the horizontal plane and the side view on the side plane. A shadow is a projection made by light, and it grows as the torch comes closer to the object.",
+    "hi": "किसी बिंदु का समतल पर प्रक्षेप वह पाद है जहाँ से उस बिंदु से समतल पर डाला गया लंब गिरता है, और किसी वस्तु का प्रक्षेप उसके सारे बिंदुओं के प्रक्षेपों का समूह है। प्रक्षेप में एक लंबाई छूट जाती है: रेखा का प्रक्षेप p उस रेखा l से कभी लंबा नहीं होता, और वह l के बराबर तभी होता है जब रेखा समतल के समांतर हो। एक प्रक्षेप वस्तु तय नहीं करता, क्योंकि अलग-अलग वस्तुएँ एक ही प्रक्षेप दे सकती हैं, इसलिए तीन दृश्य लिए जाते हैं: खड़े समतल पर सामने का दृश्य, आड़े समतल पर ऊपर का दृश्य और बग़ल के समतल पर बग़ल का दृश्य। छाया प्रकाश से बना प्रक्षेप है, और टॉर्च वस्तु के पास आने पर वह बड़ी होती जाती है।"
+   },
+   "minutes": 15,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what the projection of a point or a line is.",
+     "hi": "बताना कि बिंदु या रेखा का प्रक्षेप क्या है।"
+    },
+    {
+     "en": "Draw the front, top and side views of a block.",
+     "hi": "ब्लॉक के सामने, ऊपर और बग़ल के दृश्य बनाना।"
+    },
+    {
+     "en": "Explain why three views are needed, and how a shadow changes.",
+     "hi": "बताना कि तीन दृश्य क्यों चाहिए, और छाया कैसे बदलती है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "front view",
+     "hi": "सामने का दृश्य",
+     "gloss": {
+      "en": "the projection on the vertical plane",
+      "hi": "खड़े समतल पर प्रक्षेप"
+     }
+    },
+    {
+     "en": "top view",
+     "hi": "ऊपर का दृश्य",
+     "gloss": {
+      "en": "the projection on the horizontal plane",
+      "hi": "आड़े समतल पर प्रक्षेप"
+     }
+    },
+    {
+     "en": "side view",
+     "hi": "बग़ल का दृश्य",
+     "gloss": {
+      "en": "the projection on the side plane",
+      "hi": "बग़ल के समतल पर प्रक्षेप"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c04-t05-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which theorem gives the length of the straight line on a net?",
+       "hi": "जाल पर सीधी रेखा की लंबाई कौन-सी प्रमेय देती है?"
+      },
+      "options": [
+       {
+        "en": "Ptolemy's theorem",
+        "hi": "टॉलेमी प्रमेय"
+       },
+       {
+        "en": "Heron's formula",
+        "hi": "हीरोन सूत्र"
+       },
+       {
+        "en": "Euler's formula",
+        "hi": "ऑयलर सूत्र"
+       },
+       {
+        "en": "Baudhayana theorem",
+        "hi": "बौधायन प्रमेय"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Ptolemy works with cyclic quadrilaterals.",
+        "hi": "टॉलेमी चक्रीय चतुर्भुजों पर काम करता है।"
+       },
+       {
+        "en": "Heron gives a triangle's area.",
+        "hi": "हीरोन त्रिभुज का क्षेत्रफल देता है।"
+       },
+       {
+        "en": "Euler counts faces, edges and vertices.",
+        "hi": "ऑयलर फलक, किनारे और शीर्ष गिनता है।"
+       },
+       {
+        "en": "Right: the right triangle rule.",
+        "hi": "सही: समकोण त्रिभुज का नियम।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.4 The shortest path on a cuboid",
+      "hi": "4.4 घनाभ पर सबसे छोटा रास्ता"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In a dark room a torch is held behind a hand, and the hand throws a shadow on the wall. The shadow is a flat outline of the hand. When the torch is moved closer to the hand, the shadow on the wall grows; when the torch is moved away, it shrinks. The hand has not changed at all.",
+      "hi": "अंधेरे कमरे में हाथ के पीछे टॉर्च पकड़ी जाती है, और हाथ दीवार पर छाया डालता है। छाया हाथ की सपाट रूपरेखा है। टॉर्च हाथ के पास लाने पर दीवार की छाया बड़ी हो जाती है; दूर ले जाने पर छोटी। हाथ में कुछ नहीं बदला।"
+     },
+     "question": {
+      "en": "Why does one hand make shadows of different sizes?",
+      "hi": "एक ही हाथ अलग-अलग नाप की छाया क्यों बनाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What a projection keeps and what it loses",
+      "hi": "प्रक्षेप क्या रखता है और क्या खोता है"
+     },
+     "plain": {
+      "en": "In my own sentence: a projection drops every point straight down onto a plane, so it keeps the outline from one direction and loses the length along that direction.",
+      "hi": "मेरे अपने वाक्य में: प्रक्षेप हर बिंदु को सीधा समतल पर गिरा देता है, इसलिए वह एक दिशा से रूपरेखा रखता है और उस दिशा की लंबाई खो देता है।"
+     },
+     "body": [
+      {
+       "en": "Take a point P and a plane M. The line through P that is perpendicular to M meets M at one point O, and O is the projection of P on M.",
+       "hi": "बिंदु P और समतल M लो। P से जाती और M पर लंब वाली रेखा M से एक बिंदु O पर मिलती है, और O ही P का M पर प्रक्षेप है।"
+      },
+      {
+       "en": "The projection of a whole object is the set of the projections of all its points, so the projection of a line is a line and the projection of a solid is a flat region.",
+       "hi": "पूरी वस्तु का प्रक्षेप उसके सारे बिंदुओं के प्रक्षेपों का समूह है, इसलिए रेखा का प्रक्षेप रेखा है और ठोस का प्रक्षेप सपाट क्षेत्र है।"
+      },
+      {
+       "en": "If l is the length of a line and p the length of its projection, then p is never more than l. They are equal only when the line is parallel to the plane; a slanted line projects shorter.",
+       "hi": "अगर रेखा की लंबाई l है और उसके प्रक्षेप की p, तो p कभी l से ज़्यादा नहीं होता। दोनों बराबर तभी हैं जब रेखा समतल के समांतर हो; तिरछी रेखा का प्रक्षेप छोटा होता है।"
+      },
+      {
+       "en": "One projection does not fix the object: a cube and a long cuboid can both throw the same rectangle. That is why three mutually perpendicular projections are taken, on a vertical plane in front, a horizontal plane below and a side plane beside the object.",
+       "hi": "एक प्रक्षेप वस्तु तय नहीं करता: घन और लंबा घनाभ दोनों एक ही आयत का प्रक्षेप दे सकते हैं। इसीलिए तीन परस्पर लंबवत प्रक्षेप लिए जाते हैं: सामने खड़ा समतल, नीचे आड़ा समतल और बग़ल का समतल।"
+      },
+      {
+       "en": "The projection on the vertical plane is the front view, on the horizontal plane the top view and on the side plane the side view. Each view shows two of the three lengths: front gives length and height, top gives length and width, side gives width and height.",
+       "hi": "खड़े समतल पर प्रक्षेप सामने का दृश्य है, आड़े समतल पर ऊपर का दृश्य और बग़ल के समतल पर बग़ल का दृश्य। हर दृश्य तीन लंबाइयों में से दो दिखाता है: सामने का लंबाई और ऊँचाई, ऊपर का लंबाई और चौड़ाई, बग़ल का चौड़ाई और ऊँचाई।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three views of one block",
+      "hi": "एक ब्लॉक के तीन दृश्य"
+     },
+     "svg": "<svg viewBox=\"0 0 360 248\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"20\" y=\"46\" width=\"90\" height=\"60\" rx=\"2\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><text data-t=\"front\" x=\"65\" y=\"80\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"fdim\" x=\"65\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"120\" y=\"46\" width=\"90\" height=\"40\" rx=\"2\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><text data-t=\"top\" x=\"165\" y=\"70\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"tdim\" x=\"165\" y=\"102\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><rect x=\"220\" y=\"46\" width=\"86\" height=\"60\" rx=\"2\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.3\"/><text data-t=\"side\" x=\"263\" y=\"80\" font-size=\"12\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"sdim\" x=\"263\" y=\"124\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><polygon points=\"292,152 340,152 356,140 308,140\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"292\" y=\"152\" width=\"48\" height=\"34\" rx=\"2\" fill=\"#FFFDF7\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"blk\" x=\"316\" y=\"174\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><line x1=\"256\" y1=\"168\" x2=\"288\" y2=\"168\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><text data-t=\"eye\" x=\"244\" y=\"152\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"208\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"shadow\" x=\"180\" y=\"232\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a block 4 cm by 2 cm by 3 cm",
+       "hi": "4 सेमी गुणा 2 सेमी गुणा 3 सेमी का ब्लॉक"
+      },
+      "front": {
+       "en": "front view",
+       "hi": "सामने का दृश्य"
+      },
+      "fdim": {
+       "en": "4 cm by 3 cm",
+       "hi": "4 सेमी गुणा 3 सेमी"
+      },
+      "top": {
+       "en": "top view",
+       "hi": "ऊपर का दृश्य"
+      },
+      "tdim": {
+       "en": "4 cm by 2 cm",
+       "hi": "4 सेमी गुणा 2 सेमी"
+      },
+      "side": {
+       "en": "side view",
+       "hi": "बग़ल का दृश्य"
+      },
+      "sdim": {
+       "en": "2 cm by 3 cm",
+       "hi": "2 सेमी गुणा 3 सेमी"
+      },
+      "blk": {
+       "en": "block",
+       "hi": "ब्लॉक"
+      },
+      "eye": {
+       "en": "eye",
+       "hi": "आँख"
+      },
+      "note": {
+       "en": "the three views together fix the solid",
+       "hi": "तीनों दृश्य मिलकर ठोस तय करते हैं"
+      },
+      "shadow": {
+       "en": "a shadow is a projection too",
+       "hi": "छाया भी एक प्रक्षेप है"
+      }
+     },
+     "caption": {
+      "en": "Three flat views of a 4 cm by 2 cm by 3 cm block: the front view is a 4 by 3 rectangle, the top view a 4 by 2 rectangle and the side view a 2 by 3 rectangle, with a small sketch of the block and an eye beside it.",
+      "hi": "4 सेमी गुणा 2 सेमी गुणा 3 सेमी के ब्लॉक के तीन सपाट दृश्य: सामने का दृश्य 4 गुणा 3 का आयत, ऊपर का दृश्य 4 गुणा 2 का आयत और बग़ल का दृश्य 2 गुणा 3 का आयत, साथ में ब्लॉक और आँख का छोटा चित्र।"
+     },
+     "alt": {
+      "en": "Three rectangles labelled front view 4 cm by 3 cm, top view 4 cm by 2 cm and side view 2 cm by 3 cm, beside a block and an eye.",
+      "hi": "तीन आयत, जिन पर सामने का दृश्य 4 गुणा 3, ऊपर का दृश्य 4 गुणा 2 और बग़ल का दृश्य 2 गुणा 3 लिखा है, पास में ब्लॉक और आँख।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch04-views",
+     "before": {
+      "en": "Turn the block to look at it from the front, from the top and from the side, and read off the rectangle you see each time.",
+      "hi": "ब्लॉक को घुमाकर सामने से, ऊपर से और बग़ल से देखो, और हर बार दिखने वाला आयत पढ़ो।"
+     },
+     "after": {
+      "en": "The front view was 4 by 3, the top view 4 by 2 and the side view 2 by 3, and no two views were the same rectangle, so the three together told the block's three lengths.",
+      "hi": "सामने का दृश्य 4 गुणा 3, ऊपर का 4 गुणा 2 और बग़ल का 2 गुणा 3 निकला, और कोई दो दृश्य एक जैसे आयत नहीं थे, इसलिए तीनों मिलकर ब्लॉक की तीनों लंबाइयाँ बता गए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A sweet box is 4 cm long, 2 cm wide and 3 cm tall. Write down its front view, top view and side view, and find the area of the front view.",
+      "hi": "मिठाई का डिब्बा 4 सेमी लंबा, 2 सेमी चौड़ा और 3 सेमी ऊँचा है। उसके सामने का दृश्य, ऊपर का दृश्य और बग़ल का दृश्य लिखो, और सामने के दृश्य का क्षेत्रफल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The front view is seen from the front, so it shows length and height: a 4 cm by 3 cm rectangle.",
+       "hi": "सामने का दृश्य सामने से दिखता है, इसलिए वह लंबाई और ऊँचाई दिखाता है: 4 सेमी गुणा 3 सेमी का आयत।"
+      },
+      {
+       "en": "The top view is seen from above, so it shows length and width: a 4 cm by 2 cm rectangle.",
+       "hi": "ऊपर का दृश्य ऊपर से दिखता है, इसलिए वह लंबाई और चौड़ाई दिखाता है: 4 सेमी गुणा 2 सेमी का आयत।"
+      },
+      {
+       "en": "The side view is seen from the side, so it shows width and height: a 2 cm by 3 cm rectangle.",
+       "hi": "बग़ल का दृश्य बग़ल से दिखता है, इसलिए वह चौड़ाई और ऊँचाई दिखाता है: 2 सेमी गुणा 3 सेमी का आयत।"
+      },
+      {
+       "en": "The area of the front view is 4 × 3 = 12 square centimetres.",
+       "hi": "सामने के दृश्य का क्षेत्रफल 4 × 3 = 12 वर्ग सेंटीमीटर है।"
+      }
+     ],
+     "answer": {
+      "en": "4 by 3, 4 by 2 and 2 by 3 centimetres; the front view is 12 square centimetres.",
+      "hi": "4 गुणा 3, 4 गुणा 2 और 2 गुणा 3 सेंटीमीटर; सामने का दृश्य 12 वर्ग सेंटीमीटर।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the front view alone.",
+       "hi": "अब सिर्फ़ सामने का दृश्य।"
+      },
+      "shown": [
+       {
+        "en": "4 by 3",
+        "hi": "4 गुणा 3"
+       },
+       {
+        "en": "4 by 2",
+        "hi": "4 गुणा 2"
+       },
+       {
+        "en": "2 by 3",
+        "hi": "2 गुणा 3"
+       },
+       {
+        "en": "6 by 3",
+        "hi": "6 गुणा 3"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c04-t05-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A block is 4 cm long, 2 cm wide and 3 cm tall. What shape is its front view?",
+        "hi": "ब्लॉक 4 सेमी लंबा, 2 सेमी चौड़ा और 3 सेमी ऊँचा है। उसका सामने का दृश्य कैसा है?"
+       },
+       "options": [
+        {
+         "en": "4 by 2",
+         "hi": "4 गुणा 2"
+        },
+        {
+         "en": "2 by 3",
+         "hi": "2 गुणा 3"
+        },
+        {
+         "en": "6 by 3",
+         "hi": "6 गुणा 3"
+        },
+        {
+         "en": "4 by 3",
+         "hi": "4 गुणा 3"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "4 by 2 is the top view.",
+         "hi": "4 गुणा 2 ऊपर का दृश्य है।"
+        },
+        {
+         "en": "2 by 3 is the side view.",
+         "hi": "2 गुणा 3 बग़ल का दृश्य है।"
+        },
+        {
+         "en": "6 is not a length of the box.",
+         "hi": "6 डिब्बे की कोई लंबाई नहीं है।"
+        },
+        {
+         "en": "Right: length and height.",
+         "hi": "सही: लंबाई और ऊँचाई।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c04-t05-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A solid looks like a circle from the top and a rectangle from the front. What is it?",
+       "hi": "कोई ठोस ऊपर से वृत्त और सामने से आयत दिखता है। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "a party cap",
+        "hi": "पार्टी टोपी"
+       },
+       {
+        "en": "a cricket ball",
+        "hi": "क्रिकेट गेंद"
+       },
+       {
+        "en": "an unbaked brick",
+        "hi": "ईंट का टुकड़ा"
+       },
+       {
+        "en": "a steel glass",
+        "hi": "स्टील गिलास"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A party cap shows a triangle from the front.",
+        "hi": "पार्टी टोपी सामने से त्रिभुज दिखाती है।"
+       },
+       {
+        "en": "A cricket ball shows a circle from every side.",
+        "hi": "क्रिकेट गेंद हर ओर से वृत्त दिखाती है।"
+       },
+       {
+        "en": "A brick shows a rectangle from above.",
+        "hi": "ईंट ऊपर से आयत दिखाती है।"
+       },
+       {
+        "en": "Right: a steel glass is a cylinder, round above and rectangular in front.",
+        "hi": "सही: स्टील का गिलास बेलन है, ऊपर से गोल और सामने से आयताकार।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Ask which two lengths each view would show before you choose.",
+      "hi": "चुनने से पहले सोचो कि हर दृश्य कौन-सी दो लंबाइयाँ दिखाएगा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The projection of a line is always the same length as the line.",
+      "hi": "रेखा का प्रक्षेप हमेशा रेखा जितना लंबा होता है।"
+     },
+     "right": {
+      "en": "The projection equals the line only when the line is parallel to the plane; a slanted line projects shorter.",
+      "hi": "प्रक्षेप रेखा के बराबर तभी होता है जब रेखा समतल के समांतर हो; तिरछी रेखा का प्रक्षेप छोटा होता है।"
+     },
+     "why": {
+      "en": "Projecting drops each point straight onto the plane, and the along-the-plane part of the line is all that survives. If the line leans away from the plane, part of its length goes into the leaning and is lost, so the projection is shorter. Only a line lying parallel to the plane keeps its full length. That is also why a shadow on a wall is not a copy of the object's size unless the light is far away and the object is flat against the wall.",
+      "hi": "प्रक्षेप हर बिंदु को सीधा समतल पर गिराता है, और रेखा का जो भाग समतल के साथ है वही बचता है। अगर रेखा समतल से हटकर तिरछी है, तो उसकी लंबाई का कुछ भाग तिरछेपन में चला जाता है और छूट जाता है, इसलिए प्रक्षेप छोटा होता है। पूरी लंबाई सिर्फ़ उस रेखा की बचती है जो समतल के समांतर है। इसीलिए दीवार पर छाया वस्तु के नाप की नक़ल तभी होती है जब प्रकाश दूर हो और वस्तु दीवार से सटी हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A projection drops each point straight onto the plane.",
+       "hi": "प्रक्षेप हर बिंदु को सीधा समतल पर गिराता है।"
+      },
+      {
+       "en": "A line's projection is never longer than the line.",
+       "hi": "रेखा का प्रक्षेप रेखा से लंबा नहीं होता।"
+      },
+      {
+       "en": "One view does not fix an object, so three views are taken.",
+       "hi": "एक दृश्य वस्तु तय नहीं करता, इसलिए तीन दृश्य लिए जाते हैं।"
+      },
+      {
+       "en": "Front, top and side views show two of the three lengths each.",
+       "hi": "सामने, ऊपर और बग़ल के दृश्य तीन में से दो-दो लंबाइयाँ दिखाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why does one hand make shadows of different sizes?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: एक ही हाथ अलग-अलग नाप की छाया क्यों बनाता है?"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Now the chapter's own question: what single idea links a pattern that copies itself, a solid opened flat, the shortest crawl across a box, and the shadow of a hand?",
+      "hi": "अब अध्याय का अपना सवाल: कौन-सा एक विचार अपनी नक़ल बनाते पैटर्न, समतल खुले ठोस, डिब्बे पर सबसे छोटे रास्ते और हाथ की छाया को जोड़ता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c04-t05-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A block is 4 cm long, 2 cm wide and 3 cm tall. Its front view is …",
+       "hi": "ब्लॉक 4 सेमी लंबा, 2 सेमी चौड़ा और 3 सेमी ऊँचा है। उसका सामने का दृश्य है …"
+      },
+      "options": [
+       {
+        "en": "4 by 2",
+        "hi": "4 गुणा 2"
+       },
+       {
+        "en": "2 by 3",
+        "hi": "2 गुणा 3"
+       },
+       {
+        "en": "6 by 3",
+        "hi": "6 गुणा 3"
+       },
+       {
+        "en": "4 by 3",
+        "hi": "4 गुणा 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the top view.",
+        "hi": "वह ऊपर का दृश्य है।"
+       },
+       {
+        "en": "That is the side view.",
+        "hi": "वह बग़ल का दृश्य है।"
+       },
+       {
+        "en": "6 is not a length here.",
+        "hi": "6 यहाँ कोई लंबाई नहीं है।"
+       },
+       {
+        "en": "Right: length and height.",
+        "hi": "सही: लंबाई और ऊँचाई।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The top view of the same block is …",
+       "hi": "उसी ब्लॉक का ऊपर का दृश्य है …"
+      },
+      "options": [
+       {
+        "en": "4 by 3",
+        "hi": "4 गुणा 3"
+       },
+       {
+        "en": "2 by 3",
+        "hi": "2 गुणा 3"
+       },
+       {
+        "en": "6 by 2",
+        "hi": "6 गुणा 2"
+       },
+       {
+        "en": "4 by 2",
+        "hi": "4 गुणा 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the front view.",
+        "hi": "वह सामने का दृश्य है।"
+       },
+       {
+        "en": "That is the side view.",
+        "hi": "वह बग़ल का दृश्य है।"
+       },
+       {
+        "en": "6 is not a length here.",
+        "hi": "6 यहाँ कोई लंबाई नहीं है।"
+       },
+       {
+        "en": "Right: length and width.",
+        "hi": "सही: लंबाई और चौड़ाई।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The side view of the same block is …",
+       "hi": "उसी ब्लॉक का बग़ल का दृश्य है …"
+      },
+      "options": [
+       {
+        "en": "4 by 3",
+        "hi": "4 गुणा 3"
+       },
+       {
+        "en": "4 by 2",
+        "hi": "4 गुणा 2"
+       },
+       {
+        "en": "6 by 2",
+        "hi": "6 गुणा 2"
+       },
+       {
+        "en": "2 by 3",
+        "hi": "2 गुणा 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the front view.",
+        "hi": "वह सामने का दृश्य है।"
+       },
+       {
+        "en": "That is the top view.",
+        "hi": "वह ऊपर का दृश्य है।"
+       },
+       {
+        "en": "6 is not a length here.",
+        "hi": "6 यहाँ कोई लंबाई नहीं है।"
+       },
+       {
+        "en": "Right: width and height.",
+        "hi": "सही: चौड़ाई और ऊँचाई।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the area of the front view of that block?",
+       "hi": "उस ब्लॉक के सामने के दृश्य का क्षेत्रफल कितना है?"
+      },
+      "options": [
+       {
+        "en": "8 sq cm",
+        "hi": "8 वर्ग सेमी"
+       },
+       {
+        "en": "6 sq cm",
+        "hi": "6 वर्ग सेमी"
+       },
+       {
+        "en": "24 sq cm",
+        "hi": "24 वर्ग सेमी"
+       },
+       {
+        "en": "12 sq cm",
+        "hi": "12 वर्ग सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 is 4 × 2, the top view.",
+        "hi": "8 यानी 4 × 2, ऊपर का दृश्य।"
+       },
+       {
+        "en": "6 is 2 × 3, the side view.",
+        "hi": "6 यानी 2 × 3, बग़ल का दृश्य।"
+       },
+       {
+        "en": "24 is the whole surface of the box.",
+        "hi": "24 डिब्बे की पूरी सतह है।"
+       },
+       {
+        "en": "Right: 4 × 3.",
+        "hi": "सही: 4 × 3।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these looks like a circle from above and a rectangle from the front?",
+       "hi": "इनमें से कौन ऊपर से वृत्त और सामने से आयत जैसा दिखता है?"
+      },
+      "options": [
+       {
+        "en": "a party cap",
+        "hi": "पार्टी टोपी"
+       },
+       {
+        "en": "a cricket ball",
+        "hi": "क्रिकेट गेंद"
+       },
+       {
+        "en": "an unbaked brick",
+        "hi": "ईंट का टुकड़ा"
+       },
+       {
+        "en": "a steel glass",
+        "hi": "स्टील गिलास"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A party cap is a cone: a triangle from the front.",
+        "hi": "पार्टी टोपी शंकु है: सामने से त्रिभुज।"
+       },
+       {
+        "en": "A cricket ball is a sphere: a circle from every side.",
+        "hi": "क्रिकेट गेंद गोला है: हर ओर से वृत्त।"
+       },
+       {
+        "en": "A brick is a cuboid: a rectangle from above.",
+        "hi": "ईंट घनाभ है: ऊपर से आयत।"
+       },
+       {
+        "en": "Right: round above, rectangular in front.",
+        "hi": "सही: ऊपर से गोल, सामने से आयताकार।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A line's projection equals the line only when the line is …",
+       "hi": "रेखा का प्रक्षेप रेखा के बराबर तभी होता है जब रेखा …"
+      },
+      "options": [
+       {
+        "en": "slanted to it",
+        "hi": "इस पर तिरछी"
+       },
+       {
+        "en": "lying inside",
+        "hi": "इसके अंदर"
+       },
+       {
+        "en": "going across",
+        "hi": "आर-पार जाती"
+       },
+       {
+        "en": "parallel to it",
+        "hi": "इसके समांतर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A slant loses part of the length.",
+        "hi": "तिरछापन लंबाई का भाग खो देता है।"
+       },
+       {
+        "en": "A line inside the plane is parallel to it.",
+        "hi": "समतल के अंदर की रेखा उसके समांतर होती है।"
+       },
+       {
+        "en": "Across the plane means a slant.",
+        "hi": "आर-पार का अर्थ तिरछा है।"
+       },
+       {
+        "en": "Right: no leaning, so nothing is lost.",
+        "hi": "सही: कोई तिरछापन नहीं, कुछ नहीं छूटता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Different objects can give the same projection, so we take …",
+       "hi": "अलग-अलग वस्तुएँ एक ही प्रक्षेप दे सकती हैं, इसलिए हम लेते हैं …"
+      },
+      "options": [
+       {
+        "en": "three views",
+        "hi": "तीन दृश्य"
+       },
+       {
+        "en": "one view",
+        "hi": "एक दृश्य"
+       },
+       {
+        "en": "two views",
+        "hi": "दो दृश्य"
+       },
+       {
+        "en": "four views",
+        "hi": "चार दृश्य"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: front, top and side.",
+        "hi": "सही: सामने, ऊपर और बग़ल।"
+       },
+       {
+        "en": "One view leaves the depth unknown.",
+        "hi": "एक दृश्य गहराई अज्ञात छोड़ता है।"
+       },
+       {
+        "en": "Two still leave one length loose.",
+        "hi": "दो में भी एक लंबाई छूट जाती है।"
+       },
+       {
+        "en": "Three are enough, a fourth adds nothing.",
+        "hi": "तीन काफ़ी हैं, चौथा कुछ नहीं जोड़ता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c04-t05-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "As the torch is brought closer to the object, its shadow on the wall …",
+       "hi": "टॉर्च वस्तु के पास आने पर दीवार की छाया …"
+      },
+      "options": [
+       {
+        "en": "grows bigger",
+        "hi": "बड़ी होती है"
+       },
+       {
+        "en": "stays equal",
+        "hi": "वही रहती है"
+       },
+       {
+        "en": "shrinks down",
+        "hi": "छोटी होती है"
+       },
+       {
+        "en": "turns round",
+        "hi": "पलट जाती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the light spreads wider from a near source.",
+        "hi": "सही: पास के स्रोत से प्रकाश ज़्यादा फैलता है।"
+       },
+       {
+        "en": "It changes with the distance.",
+        "hi": "वह दूरी से बदलती है।"
+       },
+       {
+        "en": "Shrinking happens as the torch moves away.",
+        "hi": "छोटी टॉर्च दूर जाने पर होती है।"
+       },
+       {
+        "en": "The shadow does not turn over.",
+        "hi": "छाया पलटती नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t05"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h2c04-test-q01",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The carpet starts from one square. How many squares are shaded after step 3?",
+     "hi": "कालीन एक वर्ग से शुरू होता है। चरण 3 के बाद कितने वर्ग रंगे हैं?"
+    },
+    "options": [
+     {
+      "en": "512 squares",
+      "hi": "512 वर्ग"
+     },
+     {
+      "en": "64 squares",
+      "hi": "64 वर्ग"
+     },
+     {
+      "en": "243 squares",
+      "hi": "243 वर्ग"
+     },
+     {
+      "en": "729 squares",
+      "hi": "729 वर्ग"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 8 × 8 × 8.",
+      "hi": "सही: 8 × 8 × 8।"
+     },
+     {
+      "en": "64 is step 2.",
+      "hi": "64 चरण 2 है।"
+     },
+     {
+      "en": "243 is a power of 3.",
+      "hi": "243, 3 की घात है।"
+     },
+     {
+      "en": "729 is 9³, the squares before cutting.",
+      "hi": "729, 9³ है, काटने से पहले के वर्ग।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The carpet starts as a 9 by 9 grid. After step 2, how many of the smallest squares have been removed in all?",
+     "hi": "कालीन 9 गुणा 9 की जाली से शुरू होता है। चरण 2 के बाद कुल कितने सबसे छोटे वर्ग हट चुके हैं?"
+    },
+    "options": [
+     {
+      "en": "17",
+      "hi": "17"
+     },
+     {
+      "en": "16",
+      "hi": "16"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "64",
+      "hi": "64"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 9 in step 1 and 8 in step 2 make 17, and 81 − 64 = 17.",
+      "hi": "सही: चरण 1 में 9 और चरण 2 में 8, कुल 17, और 81 − 64 = 17।"
+     },
+     {
+      "en": "16 counts 8 for each step, but step 1 removes 9 of the smallest squares.",
+      "hi": "16 में हर चरण के 8 गिने गए हैं, पर चरण 1 में 9 सबसे छोटे वर्ग हटते हैं।"
+     },
+     {
+      "en": "8 is only what step 2 removes.",
+      "hi": "8 सिर्फ़ चरण 2 में हटने वाले वर्ग हैं।"
+     },
+     {
+      "en": "64 is the number of squares that remain.",
+      "hi": "64 बचे हुए वर्गों की गिनती है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q03",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many sides has the Koch snowflake after step 3?",
+     "hi": "चरण 3 के बाद कोच स्नोफ्लेक की कितनी भुजाएँ हैं?"
+    },
+    "options": [
+     {
+      "en": "192 sides",
+      "hi": "192 भुजाएँ"
+     },
+     {
+      "en": "48 sides",
+      "hi": "48 भुजाएँ"
+     },
+     {
+      "en": "256 sides",
+      "hi": "256 भुजाएँ"
+     },
+     {
+      "en": "64 sides",
+      "hi": "64 भुजाएँ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 3 × 4³.",
+      "hi": "सही: 3 × 4³।"
+     },
+     {
+      "en": "48 is step 2.",
+      "hi": "48 चरण 2 है।"
+     },
+     {
+      "en": "256 is 4⁴, without the first three.",
+      "hi": "256, 4⁴ है, शुरू के तीन बिना।"
+     },
+     {
+      "en": "64 is 4³, without the 3.",
+      "hi": "64, 4³ है, 3 बिना।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q04",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The perimeter of the snowflake after n steps is …",
+     "hi": "n चरणों के बाद स्नोफ्लेक का परिमाप है …"
+    },
+    "options": [
+     {
+      "en": "3(4/3)ⁿ",
+      "hi": "3(4/3)ⁿ"
+     },
+     {
+      "en": "3(3/4)ⁿ",
+      "hi": "3(3/4)ⁿ"
+     },
+     {
+      "en": "4(3/4)ⁿ",
+      "hi": "4(3/4)ⁿ"
+     },
+     {
+      "en": "4(4/3)ⁿ",
+      "hi": "4(4/3)ⁿ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: three sides, each growing by 4/3.",
+      "hi": "सही: तीन भुजाएँ, हर एक 4/3 से बढ़ती।"
+     },
+     {
+      "en": "3/4 would shrink the edge.",
+      "hi": "3/4 किनारा छोटा कर देगा।"
+     },
+     {
+      "en": "4/3 with four sides starts from a square.",
+      "hi": "चार भुजाओं के साथ 4/3 वर्ग से शुरू होता है।"
+     },
+     {
+      "en": "Four sides is the carpet's story, not this one.",
+      "hi": "चार भुजाएँ कालीन की कहानी हैं, इसकी नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q05",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "The snowflake's edge grows without end, but its area …",
+     "hi": "स्नोफ्लेक का किनारा बिना अंत बढ़ता है, पर उसका क्षेत्रफल …"
+    },
+    "options": [
+     {
+      "en": "stays finite",
+      "hi": "सीमित रहता"
+     },
+     {
+      "en": "stays endless",
+      "hi": "असीम रहता"
+     },
+     {
+      "en": "falls to zero",
+      "hi": "शून्य होता"
+     },
+     {
+      "en": "keeps doubling",
+      "hi": "दुगुना होता"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it fits inside a small circle.",
+      "hi": "सही: वह छोटे वृत्त के अंदर रहता है।"
+     },
+     {
+      "en": "An infinite area cannot fit in a circle.",
+      "hi": "असीमित क्षेत्रफल वृत्त में नहीं समाता।"
+     },
+     {
+      "en": "Some area is always left.",
+      "hi": "कुछ क्षेत्रफल हमेशा बचता है।"
+     },
+     {
+      "en": "It grows, but it does not double each step.",
+      "hi": "वह बढ़ता है, पर हर चरण दुगुना नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q06",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A shape is self-similar when it is made of …",
+     "hi": "आकृति स्व-समरूप है जब वह बनी हो …"
+    },
+    "options": [
+     {
+      "en": "smaller copies",
+      "hi": "छोटी प्रतियाँ"
+     },
+     {
+      "en": "equal copies",
+      "hi": "बराबर प्रतियाँ"
+     },
+     {
+      "en": "bigger copies",
+      "hi": "बड़ी प्रतियाँ"
+     },
+     {
+      "en": "random copies",
+      "hi": "बेतरतीब प्रतियाँ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: each part copies the whole at a smaller size.",
+      "hi": "सही: हर भाग पूरे की छोटी प्रतिलिपि है।"
+     },
+     {
+      "en": "Equal copies would not change scale.",
+      "hi": "बराबर प्रतियाँ नाप नहीं बदलतीं।"
+     },
+     {
+      "en": "Bigger copies cannot fit inside.",
+      "hi": "बड़ी प्रतियाँ अंदर नहीं समातीं।"
+     },
+     {
+      "en": "A rule is needed, not chance.",
+      "hi": "नियम चाहिए, संयोग नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q07",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A regular tetrahedron has how many different nets?",
+     "hi": "समचतुष्फलक के कितने अलग जाल हैं?"
+    },
+    "options": [
+     {
+      "en": "2 nets",
+      "hi": "2 जाल"
+     },
+     {
+      "en": "4 nets",
+      "hi": "4 जाल"
+     },
+     {
+      "en": "1 net",
+      "hi": "1 जाल"
+     },
+     {
+      "en": "6 nets",
+      "hi": "6 जाल"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: two, and no more.",
+      "hi": "सही: दो, उससे ज़्यादा नहीं।"
+     },
+     {
+      "en": "Four is its number of faces.",
+      "hi": "चार उसके फलक हैं।"
+     },
+     {
+      "en": "One misses the second arrangement.",
+      "hi": "एक में दूसरी जमावट छूट जाती है।"
+     },
+     {
+      "en": "Six belongs to the cube's faces.",
+      "hi": "छह घन के फलकों का आँकड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q08",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The net of a cylinder has two circles and …",
+     "hi": "बेलन के जाल में दो वृत्त और …"
+    },
+    "options": [
+     {
+      "en": "one rectangle",
+      "hi": "एक आयत"
+     },
+     {
+      "en": "two rectangles",
+      "hi": "दो आयत"
+     },
+     {
+      "en": "three rectangles",
+      "hi": "तीन आयत"
+     },
+     {
+      "en": "four rectangles",
+      "hi": "चार आयत"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the curved surface opens into one rectangle.",
+      "hi": "सही: मुड़ी सतह एक आयत बन जाती है।"
+     },
+     {
+      "en": "Two would double the curved surface.",
+      "hi": "दो मुड़ी सतह को दुगुना कर देंगे।"
+     },
+     {
+      "en": "Three has no place to fold.",
+      "hi": "तीन के लिए मोड़ नहीं बचता।"
+     },
+     {
+      "en": "Four is a cuboid's count.",
+      "hi": "चार घनाभ का आँकड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q09",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "On a cube of side 1, the shortest path over two faces from one corner to the opposite corner is …",
+     "hi": "भुजा 1 वाले घन पर एक कोने से उल्टे कोने तक दो फलकों से सबसे छोटा रास्ता है …"
+    },
+    "options": [
+     {
+      "en": "√5 units",
+      "hi": "√5 इकाई"
+     },
+     {
+      "en": "3 units",
+      "hi": "3 इकाई"
+     },
+     {
+      "en": "√3 units",
+      "hi": "√3 इकाई"
+     },
+     {
+      "en": "2 units",
+      "hi": "2 इकाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: legs 2 and 1 on the net.",
+      "hi": "सही: जाल पर भुजाएँ 2 और 1।"
+     },
+     {
+      "en": "3 is the walk along three edges.",
+      "hi": "3 तीन किनारों का रास्ता है।"
+     },
+     {
+      "en": "√3 goes through the inside.",
+      "hi": "√3 अंदर से जाता है।"
+     },
+     {
+      "en": "2 is one face's diagonal.",
+      "hi": "2 एक फलक का विकर्ण है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A block is 6 cm long, 4 cm wide and 2 cm tall. Its top view is …",
+     "hi": "ब्लॉक 6 सेमी लंबा, 4 सेमी चौड़ा और 2 सेमी ऊँचा है। उसका ऊपर का दृश्य है …"
+    },
+    "options": [
+     {
+      "en": "6 by 2",
+      "hi": "6 गुणा 2"
+     },
+     {
+      "en": "6 by 4",
+      "hi": "6 गुणा 4"
+     },
+     {
+      "en": "4 by 2",
+      "hi": "4 गुणा 2"
+     },
+     {
+      "en": "8 by 2",
+      "hi": "8 गुणा 2"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "6 by 2 is the front view: length and height.",
+      "hi": "6 गुणा 2 सामने का दृश्य है: लंबाई और ऊँचाई।"
+     },
+     {
+      "en": "Right: from the top you see the length and the width.",
+      "hi": "सही: ऊपर से लंबाई और चौड़ाई दिखती है।"
+     },
+     {
+      "en": "4 by 2 is the side view.",
+      "hi": "4 गुणा 2 बग़ल का दृश्य है।"
+     },
+     {
+      "en": "8 is not a length of the block.",
+      "hi": "8 ब्लॉक की कोई लंबाई नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The side view of that same block is …",
+     "hi": "उसी ब्लॉक का बग़ल का दृश्य है …"
+    },
+    "options": [
+     {
+      "en": "4 by 2",
+      "hi": "4 गुणा 2"
+     },
+     {
+      "en": "6 by 4",
+      "hi": "6 गुणा 4"
+     },
+     {
+      "en": "6 by 2",
+      "hi": "6 गुणा 2"
+     },
+     {
+      "en": "8 by 4",
+      "hi": "8 गुणा 4"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: width and height.",
+      "hi": "सही: चौड़ाई और ऊँचाई।"
+     },
+     {
+      "en": "6 by 4 is the front view.",
+      "hi": "6 गुणा 4 सामने का दृश्य है।"
+     },
+     {
+      "en": "6 by 2 is the top view.",
+      "hi": "6 गुणा 2 ऊपर का दृश्य है।"
+     },
+     {
+      "en": "8 is not a length of the block.",
+      "hi": "8 ब्लॉक की कोई लंबाई नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A block is 6 cm long, 4 cm wide and 2 cm tall. What is the area of its front view?",
+     "hi": "एक ब्लॉक 6 सेमी लंबा, 4 सेमी चौड़ा और 2 सेमी ऊँचा है। उसके सामने के दृश्य का क्षेत्रफल कितना है?"
+    },
+    "options": [
+     {
+      "en": "24 sq cm",
+      "hi": "24 वर्ग सेमी"
+     },
+     {
+      "en": "12 sq cm",
+      "hi": "12 वर्ग सेमी"
+     },
+     {
+      "en": "16 sq cm",
+      "hi": "16 वर्ग सेमी"
+     },
+     {
+      "en": "48 sq cm",
+      "hi": "48 वर्ग सेमी"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "24 is the top view, 6 × 4.",
+      "hi": "24 ऊपर का दृश्य है, 6 × 4।"
+     },
+     {
+      "en": "Right: the front view shows the length and the height, 6 × 2 = 12.",
+      "hi": "सही: सामने के दृश्य में लंबाई और ऊँचाई दिखती है, 6 × 2 = 12।"
+     },
+     {
+      "en": "16 is 4 × 4.",
+      "hi": "16 यानी 4 × 4।"
+     },
+     {
+      "en": "48 is 6 × 4 × 2, the volume of the block, not the area of a view.",
+      "hi": "48 यानी 6 × 4 × 2, ब्लॉक का आयतन है, किसी दृश्य का क्षेत्रफल नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q13",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A cone seen from the front looks like …",
+     "hi": "शंकु सामने से कैसा दिखता है …"
+    },
+    "options": [
+     {
+      "en": "a triangle",
+      "hi": "त्रिभुज दिखता"
+     },
+     {
+      "en": "a circle",
+      "hi": "वृत्त दिखता"
+     },
+     {
+      "en": "a rectangle",
+      "hi": "आयत दिखता"
+     },
+     {
+      "en": "a square",
+      "hi": "वर्ग दिखता"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: two slant sides meeting at the top.",
+      "hi": "सही: दो तिरछी भुजाएँ ऊपर मिलती हैं।"
+     },
+     {
+      "en": "A circle is its top view.",
+      "hi": "वृत्त उसका ऊपरी दृश्य है।"
+     },
+     {
+      "en": "A rectangle is a cylinder's front view.",
+      "hi": "आयत बेलन का सामने का दृश्य है।"
+     },
+     {
+      "en": "A square would need equal sides.",
+      "hi": "वर्ग के लिए बराबर भुजाएँ चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q14",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In the Sierpinski gasket, each shaded triangle becomes …",
+     "hi": "सिएरपिंस्की गैस्केट में हर रंगा त्रिभुज बनता है …"
+    },
+    "options": [
+     {
+      "en": "3 triangles",
+      "hi": "3 त्रिभुज"
+     },
+     {
+      "en": "2 triangles",
+      "hi": "2 त्रिभुज"
+     },
+     {
+      "en": "4 triangles",
+      "hi": "4 त्रिभुज"
+     },
+     {
+      "en": "9 triangles",
+      "hi": "9 त्रिभुज"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the middle one is removed.",
+      "hi": "सही: बीच वाला हट जाता है।"
+     },
+     {
+      "en": "2 would not fill the corners.",
+      "hi": "2 कोने नहीं भरेंगे।"
+     },
+     {
+      "en": "4 is the count before removing one.",
+      "hi": "4 हटाने से पहले की गिनती है।"
+     },
+     {
+      "en": "9 belongs to the carpet.",
+      "hi": "9 कालीन का आँकड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q15",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A path on the surface of a box, unrolled onto the net, keeps …",
+     "hi": "डिब्बे की सतह का रास्ता जाल पर खुलने पर रखता है …"
+    },
+    "options": [
+     {
+      "en": "its length",
+      "hi": "इसकी लंबाई"
+     },
+     {
+      "en": "its volume",
+      "hi": "इसका आयतन"
+     },
+     {
+      "en": "its width",
+      "hi": "इसकी चौड़ाई"
+     },
+     {
+      "en": "its area",
+      "hi": "इसका क्षेत्र"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: unfolding does not stretch the card.",
+      "hi": "सही: खोलने से गत्ता खिंचता नहीं।"
+     },
+     {
+      "en": "A path has no area to keep.",
+      "hi": "रास्ते का क्षेत्रफल नहीं होता।"
+     },
+     {
+      "en": "Volume belongs to the solid.",
+      "hi": "आयतन ठोस का होता है।"
+     },
+     {
+      "en": "Width is a face's measure, not a path's.",
+      "hi": "चौड़ाई फलक की नाप है, रास्ते की नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-q16",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The first Koch triangle has sides of 9 cm. After one step its perimeter is …",
+     "hi": "पहले कोच त्रिभुज की भुजाएँ 9 सेमी हैं। एक चरण बाद उसका परिमाप है …"
+    },
+    "options": [
+     {
+      "en": "36 cm",
+      "hi": "36 सेमी"
+     },
+     {
+      "en": "27 cm",
+      "hi": "27 सेमी"
+     },
+     {
+      "en": "108 cm",
+      "hi": "108 सेमी"
+     },
+     {
+      "en": "48 cm",
+      "hi": "48 सेमी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 12 sides of 3 cm.",
+      "hi": "सही: 3 सेमी की 12 भुजाएँ।"
+     },
+     {
+      "en": "27 is where it started.",
+      "hi": "27 शुरू की संख्या है।"
+     },
+     {
+      "en": "108 counts 12 sides of 9 cm.",
+      "hi": "108 में 9 सेमी की 12 भुजाएँ हैं।"
+     },
+     {
+      "en": "48 counts sides, not centimetres.",
+      "hi": "48 भुजाएँ गिनता है, सेंटीमीटर नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A tiler starts with a square tile of area 1 square metre. He cuts it into 9 equal squares, removes the middle one, and repeats the same cut on every square that is left.",
+     "hi": "एक टाइल वाला 1 वर्ग मीटर क्षेत्रफल की वर्गाकार टाइल से शुरू करता है। वह उसे 9 बराबर वर्गों में काटता है, बीच वाला हटाता है, और बचे हर वर्ग पर वही कटाई दोहराता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many squares are left after step 2?",
+       "hi": "चरण 2 के बाद कितने वर्ग बचते हैं?"
+      },
+      "options": [
+       {
+        "en": "64 squares",
+        "hi": "64 वर्ग"
+       },
+       {
+        "en": "81 squares",
+        "hi": "81 वर्ग"
+       },
+       {
+        "en": "17 squares",
+        "hi": "17 वर्ग"
+       },
+       {
+        "en": "73 squares",
+        "hi": "73 वर्ग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 8² = 64.",
+        "hi": "सही: 8² = 64।"
+       },
+       {
+        "en": "81 is before any square is removed.",
+        "hi": "81 कुछ हटाने से पहले है।"
+       },
+       {
+        "en": "17 is what has been removed.",
+        "hi": "17 हट चुके वर्ग हैं।"
+       },
+       {
+        "en": "73 adds 9 and 64.",
+        "hi": "73 में 9 और 64 जोड़े गए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What area is left after step 1?",
+       "hi": "चरण 1 के बाद कितना क्षेत्रफल बचता है?"
+      },
+      "options": [
+       {
+        "en": "8/9 m²",
+        "hi": "8/9 वर्ग मी"
+       },
+       {
+        "en": "1/9 m²",
+        "hi": "1/9 वर्ग मी"
+       },
+       {
+        "en": "3/4 m²",
+        "hi": "3/4 वर्ग मी"
+       },
+       {
+        "en": "1/3 m²",
+        "hi": "1/3 वर्ग मी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 8 of the 9 squares stay.",
+        "hi": "सही: 9 में से 8 वर्ग बचते हैं।"
+       },
+       {
+        "en": "1/9 is the part removed.",
+        "hi": "1/9 हटाया गया भाग है।"
+       },
+       {
+        "en": "3/4 belongs to the gasket.",
+        "hi": "3/4 गैस्केट का आँकड़ा है।"
+       },
+       {
+        "en": "1/3 has no place here.",
+        "hi": "1/3 का यहाँ कोई जगह नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What area is left after step 2?",
+       "hi": "चरण 2 के बाद कितना क्षेत्रफल बचता है?"
+      },
+      "options": [
+       {
+        "en": "64/81 m²",
+        "hi": "64/81 वर्ग मी"
+       },
+       {
+        "en": "8/81 m²",
+        "hi": "8/81 वर्ग मी"
+       },
+       {
+        "en": "16/81 m²",
+        "hi": "16/81 वर्ग मी"
+       },
+       {
+        "en": "1/81 m²",
+        "hi": "1/81 वर्ग मी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: (8/9)².",
+        "hi": "सही: (8/9)²।"
+       },
+       {
+        "en": "8/81 keeps one square's share.",
+        "hi": "8/81 एक वर्ग का हिस्सा रखता है।"
+       },
+       {
+        "en": "16/81 is 8/81 doubled.",
+        "hi": "16/81, 8/81 का दुगुना है।"
+       },
+       {
+        "en": "1/81 is a single small square.",
+        "hi": "1/81 एक छोटा वर्ग है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A closed box is 30 cm long, 12 cm wide and 12 cm tall. An ant sits on one face and a laddu is stuck on another face, and the ant can only crawl over the surface.",
+     "hi": "एक बंद डिब्बा 30 सेमी लंबा, 12 सेमी चौड़ा और 12 सेमी ऊँचा है। एक फलक पर चींटी बैठी है और दूसरे फलक पर लड्डू चिपका है, और चींटी सिर्फ़ सतह पर रेंग सकती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "One unfolding gives a straight line of 42 cm and another gives a right triangle with legs 24 cm and 32 cm. Which unfolding gives the shortest path?",
+       "hi": "एक जाल 42 सेमी की सीधी रेखा देता है और दूसरा 24 सेमी और 32 सेमी भुजाओं वाला समकोण त्रिभुज। कौन-सा जाल सबसे छोटा रास्ता देता है?"
+      },
+      "options": [
+       {
+        "en": "the 24 and 32 one",
+        "hi": "24 और 32 वाला"
+       },
+       {
+        "en": "the 42 cm one",
+        "hi": "42 सेमी वाला"
+       },
+       {
+        "en": "both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "neither of them",
+        "hi": "इनमें से कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: its straight line comes out shorter.",
+        "hi": "सही: उसकी सीधी रेखा छोटी निकलती है।"
+       },
+       {
+        "en": "42 cm is the longer of the two.",
+        "hi": "42 सेमी दोनों में लंबा है।"
+       },
+       {
+        "en": "They differ by 2 cm.",
+        "hi": "दोनों में 2 सेमी का अंतर है।"
+       },
+       {
+        "en": "Both are real paths on the box.",
+        "hi": "दोनों डिब्बे के असली रास्ते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How long is that shortest path?",
+       "hi": "वह सबसे छोटा रास्ता कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       },
+       {
+        "en": "42 cm",
+        "hi": "42 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: √1600 = 40.",
+        "hi": "सही: √1600 = 40।"
+       },
+       {
+        "en": "42 is the other unfolding.",
+        "hi": "42 दूसरा जाल है।"
+       },
+       {
+        "en": "32 is one leg.",
+        "hi": "32 एक भुजा है।"
+       },
+       {
+        "en": "24 is the other leg.",
+        "hi": "24 दूसरी भुजा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the front view of the box?",
+       "hi": "डिब्बे का सामने का दृश्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "30 by 12",
+        "hi": "30 गुणा 12"
+       },
+       {
+        "en": "12 by 12",
+        "hi": "12 गुणा 12"
+       },
+       {
+        "en": "30 by 24",
+        "hi": "30 गुणा 24"
+       },
+       {
+        "en": "24 by 12",
+        "hi": "24 गुणा 12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: length and height.",
+        "hi": "सही: लंबाई और ऊँचाई।"
+       },
+       {
+        "en": "12 by 12 is the side view.",
+        "hi": "12 गुणा 12 बग़ल का दृश्य है।"
+       },
+       {
+        "en": "24 is not a length of the box.",
+        "hi": "24 डिब्बे की लंबाई नहीं है।"
+       },
+       {
+        "en": "24 by 12 mixes two numbers.",
+        "hi": "24 गुणा 12 दो आँकड़े मिला देता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Why is the projection of a line never longer than the line, and when are the two equal?",
+     "hi": "रेखा का प्रक्षेप रेखा से लंबा क्यों नहीं होता, और दोनों बराबर कब होते हैं?"
+    },
+    "model": {
+     "en": "Projecting drops every point of the line straight onto the plane along the perpendicular, so the part of the line's length that leans away from the plane is lost and only the along-the-plane part survives. That is why the projection p can be shorter than l but never longer: the perpendicular drop can only remove the lean, it cannot add length. The two are equal exactly when the line is parallel to the plane, because then there is no lean to lose. In the book's figure, AE is drawn perpendicular to BC, AECD is a rectangle so AE = DC = p, and the right angle at E shows that p is one leg of a right triangle whose hypotenuse is l, so p ≤ l.",
+     "hi": "प्रक्षेप रेखा के हर बिंदु को लंब के साथ सीधा समतल पर गिराता है, इसलिए रेखा की लंबाई का जो भाग समतल से हटकर तिरछा है वह छूट जाता है और सिर्फ़ समतल के साथ वाला भाग बचता है। इसीलिए प्रक्षेप p, l से छोटा हो सकता है पर लंबा कभी नहीं: लंब गिराना सिर्फ़ तिरछापन हटा सकता है, लंबाई जोड़ नहीं सकता। दोनों बराबर ठीक तब होते हैं जब रेखा समतल के समांतर हो, क्योंकि तब हटाने को कोई तिरछापन नहीं बचता। किताब के चित्र में AE, BC पर लंब खींचा गया है, AECD आयत है इसलिए AE = DC = p, और E पर का समकोण दिखाता है कि p उस समकोण त्रिभुज की एक भुजा है जिसका कर्ण l है, इसलिए p ≤ l।"
+    },
+    "rubric": [
+     {
+      "en": "Says the perpendicular drop keeps only the along-the-plane part of the length.",
+      "hi": "कहा कि लंब गिराने से लंबाई का सिर्फ़ समतल के साथ वाला भाग बचता है।"
+     },
+     {
+      "en": "Says p = l exactly when the line is parallel to the plane.",
+      "hi": "कहा कि p = l ठीक तब जब रेखा समतल के समांतर हो।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c04-test-s2",
+    "type": "short",
+    "bloom": "analyse",
+    "marks": 3,
+    "q": {
+     "en": "Explain how to find the shortest path between two points on a cuboid, and why more than one unfolding has to be checked. Use the box 30 cm by 12 cm by 12 cm with the 42 cm and 40 cm unfoldings.",
+     "hi": "समझाओ कि घनाभ पर दो बिंदुओं के बीच सबसे छोटा रास्ता कैसे निकाला जाए, और एक से ज़्यादा जाल क्यों देखने पड़ते हैं। 30 सेमी गुणा 12 सेमी गुणा 12 सेमी के डिब्बे और 42 सेमी और 40 सेमी वाले जालों का उपयोग करो।"
+    },
+    "model": {
+     "en": "A path that stays on the surface has the same length on the net, because unfolding does not stretch the card, so the shortest path on the box is the straight line between the two points on the net. Unfold only the faces the path crosses, join the two points with a straight line, and work out its length with the Baudhayana theorem. The catch is that a box can be unfolded in several ways and each unfolding gives a different straight line: on this box one unfolding gives a single straight line of 42 cm, and another opens the two faces into one rectangle where the points are 32 cm apart across and 24 cm down, so d² = 24² + 32² = 576 + 1024 = 1600 and d = 40 cm. Since 40 cm is less than 42 cm, the shortest path is 40 cm, and the only way to be sure of it is to list the possible unfoldings and take the least of their straight lines.",
+     "hi": "सतह पर रहने वाले रास्ते की लंबाई जाल पर वही रहती है, क्योंकि खोलने से गत्ता खिंचता नहीं, इसलिए डिब्बे पर सबसे छोटा रास्ता जाल पर दोनों बिंदुओं के बीच की सीधी रेखा है। सिर्फ़ वही फलक खोलो जिनसे रास्ता गुज़रता है, दोनों बिंदुओं को सीधी रेखा से जोड़ो, और बौधायन प्रमेय से उसकी लंबाई निकालो। पेच यह है कि डिब्बा कई तरह से खुल सकता है और हर जाल अलग सीधी रेखा देता है: इस डिब्बे पर एक जाल 42 सेमी की एक सीधी रेखा देता है, और दूसरा दोनों फलकों को एक आयत में खोलता है जहाँ बिंदु 32 सेमी आड़े और 24 सेमी नीचे हैं, इसलिए d² = 24² + 32² = 576 + 1024 = 1600 और d = 40 सेमी। चूँकि 40 सेमी, 42 सेमी से कम है, सबसे छोटा रास्ता 40 सेमी है, और इसका पक्का होना सिर्फ़ तभी मुमकिन है जब सारे जाल गिनकर उनकी सीधी रेखाओं में सबसे छोटी ली जाए।"
+    },
+    "rubric": [
+     {
+      "en": "Says a surface path keeps its length on the net, so the answer is a straight line on the net.",
+      "hi": "कहा कि सतह का रास्ता जाल पर लंबाई रखता है, इसलिए उत्तर जाल पर सीधी रेखा है।"
+     },
+     {
+      "en": "Works out the 40 cm path from 24² + 32² = 1600 and compares it with 42 cm.",
+      "hi": "24² + 32² = 1600 से 40 सेमी निकाला और 42 सेमी से तुलना की।"
+     },
+     {
+      "en": "Says several unfoldings must be listed and the least straight line taken.",
+      "hi": "कहा कि कई जाल गिनने पड़ते हैं और सबसे छोटी सीधी रेखा लेनी होती है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp204"
+ },
+ "minutes": 72
+}

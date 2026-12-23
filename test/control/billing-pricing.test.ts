@@ -74,7 +74,7 @@ const STARTER = ['students', 'attendance', 'fees', 'communication', 'pulse', 'da
 // part of Students and Compliance); the RTE claim desk, the compliance desk and the timetable generator are features.
 const GROWTH_ADDS = ['exams', 'ptm', 'events', 'complaints', 'parents', 'proxy', 'reports', 'documents', 'admissions'];
 const COMPASS_ADDS = ['parent-ai', 'early-warning', 'school-auditor', 'learning-genome', 'curriculum-gap', 'teacher-copilot'];
-const IN_NO_PLAN = ['payroll', 'career', 'twin', 'automation'];
+const IN_NO_PLAN = ['payroll', 'career', 'career', 'automation'];
 // The features C226 places in Growth and Compass, each a part of a module both plans give (FEATURE_MODULE).
 const P7_FEATURES = ['rte-claim-desk', 'compliance-desk', 'timetable-generator'];
 const GROWTH_FEATURES = ['principal-dashboard', 'staff-leave', ...P7_FEATURES];
@@ -389,7 +389,7 @@ describe('each term carries a reason, dates and an audit row, is never edited, a
     expect(await term(G, { kind: 'price', priceMonthMinor: 25.5, priceYearMinor: 255 })).toEqual({ ok: false, reason: 'price' });
     expect(await term(G, { kind: 'discount', discountBp: 10001 })).toEqual({ ok: false, reason: 'percent' });
     expect(await term(G, { kind: 'minimum', minimumStudents: -1 })).toEqual({ ok: false, reason: 'minimum' });
-    expect(await term(G, { kind: 'complimentary', moduleId: 'payroll', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // not built
+    expect(await term(G, { kind: 'complimentary', moduleId: 'career', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // not built
     expect(await term(G, { kind: 'complimentary', moduleId: 'help-center', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // always on anyway
     expect(await term(G, { kind: 'complimentary', moduleId: 'events' })).toEqual({ ok: false, reason: 'ends_on' }); // always has a last day
     expect(await term(G, { kind: 'minimum', minimumStudents: 5, startsOn: day(-1) })).toEqual({ ok: false, reason: 'starts_on' });

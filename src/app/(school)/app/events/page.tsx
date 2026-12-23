@@ -11,7 +11,7 @@ import { EVENTS_SHOW } from '@/lib/insights/screens';
 // School events (docs/25 slice 7l, C194).
 // ?show=coming comes from the dashboard's "Events coming" and lists those events first (C203). The screen below is
 // told that a list is drawn above it, so a change made there has that list read again (C210).
-export default async function EventsPage({ searchParams = {} }: { searchParams?: { show?: string } }) {
+export default async function EventsPage({ searchParams = {} }: { searchParams?: { show?: string; tab?: string } }) {
   const off = await moduleOffReason('events');
   if (off) return <ModuleOffPage moduleId="events" reason={off} />;
   const session = await getServerSession();
@@ -20,7 +20,7 @@ export default async function EventsPage({ searchParams = {} }: { searchParams?:
   return (
     <ModulePage moduleId="events" help="invite-to-an-event" tour="events" title={t(lang, 'evt.page.title')} purpose={t(lang, 'evt.page.purpose')}>
       {shown && <EventsShown />}
-      <EventsView shownAbove={shown} />
+      <EventsView shownAbove={shown} tab={searchParams.tab} />
     </ModulePage>
   );
 }

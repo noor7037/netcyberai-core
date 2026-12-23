@@ -4,10 +4,10 @@ import { isPrePrimary, listChildren } from './children';
 import { readFamilySwitches, switchOn } from './flags';
 import { dayPlan, type PlanKind } from './plan';
 import { consentState } from './consent';
-import { quizCards } from './quiz';
+import { servedQuizCards } from './quiz-served';
 import { courseLessons, lessonStates } from './english/progress';
 import { courseUnits, doneSet, lessonsDone, newLessonsOn, publishedVersion, readEnrolment } from './english/store';
-import { activeLinks, linkedSchool, type FamilySchoolLink } from './school';
+import { activeLinks, linkedSchool, schoolBooksFor, type FamilySchoolLink } from './school';
 import type { FamilyClaims } from './db';
 import { familyHashKey } from './secret';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
@@ -167,7 +167,7 @@ async function englishPending(db: Db, child: { childId: string; language: 'en' |
 // quiz whose review day is today and not yet retaken. A take is recorded as an attempt and moves the quiz out of both
 // states, so the item goes when the child does it. An older untaken quiz is not "today's".
 async function quizPending(db: Db, accountId: string, child: { childId: string; language: 'en' | 'hi' }, day: string): Promise<FocusPending[]> {
-  const cards = await quizCards(db, { accountId, childId: child.childId }, day, { all: true });
+  const cards = await servedQuizCards(db, { accountId, childId: child.childId }, day, { all: true });
   return cards
     .filter((c) => (c.state === 'ready' && c.day === day) || (c.state === 'review' && c.due === day))
     .map((c) => ({ key: `quiz.${c.quizId}`, title: labelled('quiz', child.language, c.title), subject: c.subject, kind: 'quiz' as const }));
@@ -216,11 +216,21 @@ const homeworkPending = (child: { language: 'en' | 'hi' }, list: readonly FocusH
       kind: 'homework' as const,
     }));
 
+// The school books of each matched child (C561), read outside the family's transaction like the homework: the plan's
+// lessons come from them (C648). A school that cannot be read now gives none: the plan then takes the board's book.
+export async function readFocusBooks(claims: FamilyClaims, school: FocusSchoolLinks | null): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  for (const id of new Set((school?.links ?? []).flatMap((l) => l.children.map((c) => c.childId)))) {
+    out.set(id, await schoolBooksFor(claims, school!.links, id).catch(() => []));
+  }
+  return out;
+}
+
 // For each child set for the phone (in the order the family added them): today's plan (dayPlan), then, for each module
 // switched on, what it sets for the child today (above). Done only when everything listed is done; a day with nothing
 // listed counts as done: the lock never holds a child with nothing to do (review of C305). The day is India's, from
 // the server. `homework` comes from readFocusHomework, read outside this transaction.
-export async function focusStatus(db: Db, accountId: string, device: string, day: string, homework: ReadonlyMap<string, readonly FocusHomework[]> = new Map()): Promise<FocusStatus> {
+export async function focusStatus(db: Db, accountId: string, device: string, day: string, homework: ReadonlyMap<string, readonly FocusHomework[]> = new Map(), books: ReadonlyMap<string, readonly string[]> = new Map()): Promise<FocusStatus> {
   const set = new Set(
     (await db.query(`select child_id from family.focus_device_children where account_id = $1 and device_id = $2`, [accountId, device])).rows.map((r) => String(r.child_id))
   );
@@ -230,7 +240,7 @@ export async function focusStatus(db: Db, accountId: string, device: string, day
   const quiz = switchOn(switches, 'tutor_quiz');
   const out: FocusChildStatus[] = [];
   for (const child of children) {
-    const plan = await dayPlan(db, accountId, child, day, child.language);
+    const plan = await dayPlan(db, accountId, { ...child, schoolBooks: books.get(child.childId) ?? [] }, day, child.language);
     const pending: FocusPending[] = plan.items.filter((i) => !i.done).map((i) => ({ key: i.topicKey, title: i.title, subject: i.subject, kind: i.kind }));
     if (!isPrePrimary(child.classLevel)) {
       if (english) pending.push(...(await englishPending(db, child, day)));
@@ -321,7 +331,7 @@ export function focusTimeLabel(at: string, lang: 'en' | 'hi'): string {
 }
 
 // ---- the Focus app's pass (C538) ------------------------------------------------------------------------------------
-// The lock runs in its own app, NetCyberAI Focus, beside the Family app on the same phone. The parent connects it from
+// The lock runs in its own app, Focus Lock, beside the Family app on the same phone. The parent connects it from
 // the parent area (parent mode, the PIN) without typing a code: the Family app reads the Focus app's own phone id from
 // it on the phone (only an app signed with the same key may ask), sets the phone up (PUT devices), asks this pass and
 // hands it to the Focus app on the phone. The Focus app trades it for its own family session (POST redeem). The

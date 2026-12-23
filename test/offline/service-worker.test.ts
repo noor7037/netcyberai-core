@@ -244,7 +244,7 @@ describe('C539: Family screens on a weak network', () => {
   });
 
   it('keeps only the child’s screens: never Understand, the parent area, results, the call, settings or sign-in', () => {
-    for (const p of ['/family', '/family/', '/family/study', '/family/study?subject=science', '/family/study/chapter/cbse.c6.science.ch01', '/family/english/lesson/a', '/family/progress', '/family/future/exams', '/family/draw', '/family/tutors']) expect(fam.familyKey(O + p, 'family-page'), p).not.toBeNull();
+    for (const p of ['/family', '/family/', '/family/study', '/family/study?subject=science', '/family/ask', '/family/ask?subject=science', '/family/study/chapter/cbse.c6.science.ch01', '/family/english/lesson/a', '/family/progress', '/family/future/exams', '/family/draw', '/family/tutors']) expect(fam.familyKey(O + p, 'family-page'), p).not.toBeNull();
     for (const p of ['/family/understand?kind=topic&key=a.t01', '/family/parent', '/family/parent/results', '/family/results/1', '/family/call', '/family/settings', '/family/profile', '/family/children', '/family/notifications', '/family/welcome', '/family/sign-in', '/family/sign-out', '/family/link', '/family/offline', '/family/learn/reader/index.html', '/family/studyx', '/api/family/check']) expect(fam.familyKey(O + p, 'family-page'), p).toBeNull();
     // A page by its path and query; the page data by its full address, `_rsc` and all, and only with it.
     expect(fam.familyKey(O + '/family/study?subject=science&_rsc=x1', 'family-page')).toBe('/family/study?subject=science');

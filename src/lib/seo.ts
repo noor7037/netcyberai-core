@@ -1,13 +1,23 @@
 import type { Metadata } from 'next';
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 import {
+  brandByline,
+  companyContactEmail,
   companyName,
+  companyUrl,
   contactEmail,
+  focusAppName,
   ogLocale,
+  productName,
   serviceRegion,
+  siteDescription,
   siteLanguage,
   siteTagline,
   siteUrl,
+  studentAppName,
+  teacherAppName,
 } from './site-config';
+import { products } from '@/content/catalog';
 import { plans } from '@/content/pricing';
 import pageDates from '@/content/page-dates.json';
 
@@ -20,13 +30,13 @@ export const ogCards = {
     route: '/opengraph-image',
     eyebrow: 'Not another school ERP',
     title: siteTagline,
-    alt: `${companyName}: ${siteTagline}`,
+    alt: `${productName}: ${siteTagline}`,
   },
   feature: {
     route: '/features/opengraph-image',
     eyebrow: 'Product feature',
-    title: `How ${companyName} works for Indian schools`,
-    alt: `${companyName} product feature`,
+    title: `How ${productName} works for schools`,
+    alt: `${productName} product feature`,
   },
 } as const;
 
@@ -41,9 +51,9 @@ export interface PageMetaInput {
 export const pageMeta = {
   home: {
     path: '/',
-    title: 'NetCyberAI — The Connected School Platform for India',
+    title: 'SchoolingRoot: Smarter Schooling. Brighter Futures.',
     description:
-      'NetCyberAI: a school app for principals and teachers, and a Family app with an AI tutor for children and parents, connected on one validated record in India.',
+      'SchoolingRoot: a school app for principals and teachers, and TopperRoot, an AI tutor for children and parents, joined on one validated record for each school.',
     absoluteTitle: true,
   },
   feeRecovery: {
@@ -54,7 +64,7 @@ export const pageMeta = {
   },
   dailyPulse: {
     path: '/features/daily-learning-pulse-hinglish',
-    title: 'Daily Learning Pulse: Hinglish WhatsApp Updates',
+    title: 'Daily Learning Pulse in Hinglish on WhatsApp',
     description:
       'See how the Daily Learning Pulse sends a short Hinglish WhatsApp update to parents every school day, including honest delayed, partial, or not-taught flags.',
   },
@@ -63,6 +73,11 @@ export const pageMeta = {
     title: 'Digital TC & Character Certificate Pipeline',
     description:
       'Track transfer certificate, character, and bonafide requests through a clear five-stage pipeline, from application to signed WhatsApp delivery, for schools.',
+  },
+  aiAssistants: {
+    path: '/features/connect-ai-assistant',
+    title: `Connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} to Your School`,
+    description: `Principals ask ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} about attendance, fees and children who need help. No child’s name leaves the school, and every change waits for approval.`,
   },
   teacherImpact: {
     path: '/features/teacher-impact-card-principal-only',
@@ -87,25 +102,25 @@ export const pageMeta = {
     path: '/security/data-ownership',
     title: 'Data Ownership & Security',
     description:
-      'How NetCyberAI handles school data: consent gating, WhatsApp privacy, data residency, and export rights, explained plainly for a principal, not a lawyer.',
+      'How SchoolingRoot handles school data: consent gating, WhatsApp privacy, data residency, and export rights, explained plainly for a principal, not a lawyer.',
   },
   privacy: {
     path: '/privacy',
     title: 'Privacy Policy',
     description:
-      'NetCyberAI’s privacy policy: what data this website collects today, what a future school deployment will process, and your rights under India’s DPDP Act.',
+      'SchoolingRoot’s privacy policy: what data this website collects today, what a future school deployment will process, and your rights under India’s DPDP Act.',
   },
   terms: {
     path: '/terms',
     title: 'Terms of Use',
     description:
-      'Terms of use for the NetCyberAI website and demos, covering acceptable use, intellectual property, limitation of liability, and governing law in India.',
+      'Terms of use for the SchoolingRoot website and demos, covering acceptable use, intellectual property, limitation of liability, and governing law in India.',
   },
   pricing: {
     path: '/pricing',
     title: 'Pricing',
     description:
-      'NetCyberAI pricing per student: Free tools, then Starter, Growth and Compass plans, monthly or yearly with two months free, compared module by module here.',
+      'SchoolingRoot pricing per student: Free tools, then Starter, Growth and Compass plans, monthly or yearly with two months free, compared module by module here.',
   },
   blog: {
     path: '/blog',
@@ -117,53 +132,53 @@ export const pageMeta = {
     path: '/get-started',
     title: 'Get Started',
     description:
-      'Tell us about your school and we will reach out to take you live on NetCyberAI — no invented pricing, a real request reaching our team, not a dead-end form.',
+      'Tell us about your school and we will reach out to take you live on SchoolingRoot — no invented pricing, a real request reaching our team, not a dead-end form.',
   },
   registerSchool: {
     path: '/register-school',
     title: 'Register Your School',
     description:
-      'Register your school on NetCyberAI: tell us about it, confirm the principal’s email with a code, and our team reviews it and invites the principal to sign in.',
+      'Register your school on SchoolingRoot: tell us about it, confirm the principal’s email with a code; our team reviews it and invites the principal to sign in.',
   },
   bookDemo: {
     path: '/book-demo',
     title: 'Book a Demo',
     description:
-      'Pick a preferred date and time, tell us what to cover, and our team will confirm a real product walkthrough of NetCyberAI for your school, no automated reply.',
+      'Pick a preferred date and time, tell us what to cover, and our team will confirm a real product walkthrough of SchoolingRoot for your school; no auto-reply.',
   },
   products: {
     path: '/products',
     title: 'Products',
     description:
-      'Everything NetCyberAI covers for an Indian school: School Management, AI Insights, Parent Engagement, Fees, Attendance, Academics, Communication, Reports.',
+      'Everything SchoolingRoot covers for every school: School Management, AI Insights, Parent Engagement, Fees, Attendance, Academics, Communication, Reports.',
   },
   solutions: {
     path: '/solutions',
     title: 'Solutions',
     description:
-      'NetCyberAI by role and school type: Principal, School Admin, Teacher, Finance, Admissions, Multi-school groups, CBSE schools, budget-conscious private schools.',
+      'SchoolingRoot by role and school type: Principal, School Admin, Teacher, Finance, Admissions, Multi-school groups, CBSE schools, budget private schools.',
   },
   resources: {
     path: '/resources',
     title: 'Resources',
     description:
-      'Guides, FAQs, case studies, and compliance resources for Indian school leaders evaluating NetCyberAI and WhatsApp-native parent engagement for their school.',
+      'Guides, FAQs, case studies, and compliance resources for school leaders evaluating SchoolingRoot and WhatsApp-native parent engagement for their school.',
   },
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${companyName} exists, and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for Indian schools, not an ERP replacement.`,
+    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for schools, not an ERP replacement.`,
   },
   contact: {
     path: '/contact',
     title: 'Contact',
-    description: `Reach the ${companyName} team directly for a demo, a pilot enquiry, or a question about how the WhatsApp parent-engagement platform actually works day to day.`,
+    description: `Reach the ${productName} team directly for a demo, a pilot enquiry, or a question about how the WhatsApp parent-engagement platform actually works day to day.`,
   },
   features: {
     path: '/features',
     title: 'Features',
     description:
-      'NetCyberAI features for Indian schools: the Daily Learning Pulse, WhatsApp fee recovery, Personal Best, Teacher Impact Card, digital certificates and more.',
+      'SchoolingRoot features for schools: the Daily Learning Pulse, WhatsApp fee recovery, Personal Best, Teacher Impact Card, digital certificates and more.',
   },
   freeTools: {
     path: '/free-tools',
@@ -175,43 +190,49 @@ export const pageMeta = {
     path: '/product-tour',
     title: 'Product Tour',
     description:
-      'Explore NetCyberAI hands-on: every principal dashboard module, the teacher staff app and the parent WhatsApp menu, and see which modules are live today.',
+      'Explore SchoolingRoot hands-on: every principal dashboard module, the teacher staff app and the parent WhatsApp menu, and see which modules are live today.',
   },
   startPilot: {
     path: '/start-pilot',
     title: 'Start a Pilot',
     description:
-      'Start a NetCyberAI pilot at your school: outbound WhatsApp stays off until you are ready, records are imported and checked, and a real person guides setup.',
+      'Start a SchoolingRoot pilot at your school: outbound WhatsApp stays off until you are ready, records are imported and checked, and a real person guides setup.',
   },
   brochure: {
     path: '/brochure',
     title: 'Brochure',
     description:
-      'The NetCyberAI brochure: what the connected school platform does for principals, teachers, parents and finance, in one printable page you can save as a PDF.',
+      'The SchoolingRoot brochure: what the connected school platform does for principals, teachers, parents and finance, in one printable page you can save as a PDF.',
   },
   support: {
     path: '/support',
     title: 'Support',
     description:
-      'NetCyberAI support: reach a real person by email or WhatsApp, see how onboarding works, and find answers for schools already on a pilot or on a full rollout.',
+      'SchoolingRoot support: reach a real person by email or WhatsApp, see how onboarding works, and find answers for schools already on a pilot or on a full rollout.',
   },
   schoolInstall: {
     path: '/school-app',
-    title: 'Install NetCyberAI School',
+    title: 'Install SchoolingRoot School',
     description:
-      'Install the NetCyberAI School app on your phone: the principal’s dashboard, every module and the Ask assistant, opened from your home screen like any app.',
+      'Install the SchoolingRoot School app on your phone: the principal’s dashboard, every module and the Ask assistant, opened from your home screen like any app.',
   },
   teacherInstall: {
     path: '/teacher-app',
-    title: 'Install NetCyberAI Teacher',
+    title: 'Install SchoolingRoot Teacher',
     description:
-      'Teachers install the NetCyberAI School app from this page: your day, attendance and classes on your phone’s home screen, opened with your own school login.',
+      'Teachers install the SchoolingRoot School app from this page: your day, attendance and classes on your phone’s home screen, opened with your own school login.',
   },
   familyInstall: {
     path: '/family/install',
-    title: 'Install NetCyberAI Family',
+    title: 'Install TopperRoot',
     description:
-      'Install the NetCyberAI Family app on your phone from this page: an AI tutor, study chapters and practice for your child, and a parent area, on your home screen.',
+      'Install TopperRoot on your phone from this page: an AI tutor, study chapters and practice for your child, and a parent area, on your home screen.',
+  },
+  compareSchoolDay: {
+    path: '/compare/school-day',
+    title: 'A school day vs. SchoolingRoot',
+    description:
+      'Compare how an Indian school handles attendance, homework, marks, report cards, fees and parent updates on paper and chat groups versus SchoolingRoot.',
   },
 } satisfies Record<string, PageMetaInput>;
 
@@ -224,9 +245,9 @@ export function buildMetadata(
 ): Metadata {
   const { path, title, description, absoluteTitle = false, type = 'website', publishedTime } = input;
   const url = absoluteUrl(path);
-  const shared = { title, description, url, siteName: companyName, locale: ogLocale };
+  const shared = { title, description, url, siteName: productName, locale: ogLocale };
   // The page's own card (C471): /og plus the page's path, drawn at build by src/app/og/[[...path]]/route.tsx.
-  const ogImage = { url: path === '/' ? '/og' : `/og${path}`, ...ogImageSize, alt: `${companyName}: ${title}` };
+  const ogImage = { url: path === '/' ? '/og' : `/og${path}`, ...ogImageSize, alt: `${productName}: ${title}` };
 
   // Every page gets the full openGraph/twitter objects: Next.js replaces
   // (not merges) these per segment, so partial objects would silently
@@ -262,17 +283,37 @@ export function serializeJsonLd(data: JsonLd): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-const organizationRef = { '@type': 'Organization', name: companyName, url: siteUrl };
+const organizationRef = { '@type': 'Organization', name: productName, url: siteUrl };
+const companyRef = { '@type': 'Organization', name: companyName, url: companyUrl };
 
 export function organizationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     ...organizationRef,
+    alternateName: brandByline,
+    logo: absoluteUrl('/icons/512'),
     email: contactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
+    parentOrganization: companyRef,
     // Stays empty until real, owned profile URLs exist. A guessed
     // social URL here is a fabricated claim like any other.
+    sameAs: [] as string[],
+  };
+}
+
+export function netcyberaiOrganizationJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: companyName,
+    url: companyUrl,
+    logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
+    email: companyContactEmail,
+    address: { '@type': 'PostalAddress', ...serviceRegion },
+    areaServed: serviceRegion.addressCountry,
+    brand: { '@type': 'Brand', name: productName, url: siteUrl },
+    subOrganization: organizationRef,
     sameAs: [] as string[],
   };
 }
@@ -286,7 +327,7 @@ export function websiteJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: companyName,
+    name: productName,
     url: siteUrl,
     inLanguage: siteLanguage,
   };
@@ -300,6 +341,7 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
     products: 'Products',
     solutions: 'Solutions',
     resources: 'Resources',
+    compare: 'Compare',
     'free-tools': 'Free tools',
   };
   const segments = page.path.split('/').filter(Boolean);
@@ -319,6 +361,82 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export type AppKey = 'school' | 'teacher' | 'family' | 'focus';
+
+const APP_SPECS: Record<AppKey, { name: string; path: string; operatingSystem: string; description: () => string }> = {
+  school: {
+    name: productName,
+    path: '/school-app',
+    operatingSystem: 'Web',
+    description: () => pageMeta.schoolInstall.description,
+  },
+  teacher: {
+    name: teacherAppName,
+    path: '/teacher-app',
+    operatingSystem: 'Web',
+    description: () => pageMeta.teacherInstall.description,
+  },
+  family: {
+    name: studentAppName,
+    path: '/products/family-app',
+    operatingSystem: 'Web, Android',
+    description: () => products.find((p) => p.slug === 'family-app')?.description ?? siteDescription,
+  },
+  focus: {
+    name: focusAppName,
+    path: '/products/focus-lock',
+    operatingSystem: 'Android',
+    description: () => products.find((p) => p.slug === 'focus-lock')?.description ?? siteDescription,
+  },
+};
+
+export function appJsonLd(app: AppKey): JsonLd {
+  const spec = APP_SPECS[app];
+  const related = (Object.keys(APP_SPECS) as AppKey[])
+    .filter((k) => k !== app)
+    .map((k) => ({
+      '@type': 'SoftwareApplication',
+      name: APP_SPECS[k].name,
+      url: absoluteUrl(APP_SPECS[k].path),
+    }));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: spec.name,
+    description: spec.description(),
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: spec.operatingSystem,
+    url: absoluteUrl(spec.path),
+    publisher: organizationRef,
+    creator: companyRef,
+    isPartOf: { '@type': 'SoftwareApplication', name: productName, url: siteUrl },
+    isRelatedTo: related,
+  };
+}
+
+export interface VideoJsonLdInput {
+  youtubeId: string;
+  name: string;
+  description: string;
+  uploadDate: string;
+  duration: string;
+}
+
+// Ready for when public product videos exist. Keep unused until a verified URL is provided: [GAP: first YouTube video URL].
+export function videoJsonLd(input: VideoJsonLdInput): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${input.youtubeId}/hqdefault.jpg`,
+    uploadDate: input.uploadDate,
+    duration: input.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${input.youtubeId}`,
+    publisher: organizationRef,
   };
 }
 
@@ -348,10 +466,14 @@ export function softwareApplicationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: companyName,
-    applicationCategory: 'BusinessApplication',
+    name: productName,
+    description: siteDescription,
+    applicationCategory: 'EducationalApplication',
+    // [GAP: Play Store URL for TopperRoot] — SchoolingRoot itself runs on the web; add MobileApplication once TopperRoot's Play Store URL exists.
     operatingSystem: 'Web',
     url: siteUrl,
+    publisher: organizationRef,
+    creator: companyRef,
     offers: pricingTiers.map((tier) => {
       const monthly = plans.find((p) => p.name === tier.name)?.price?.monthly;
       return {

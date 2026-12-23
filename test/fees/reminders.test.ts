@@ -24,7 +24,7 @@ describe('the reminder email', () => {
     const after = renderEmail('fee_reminder', { ...data, kind: 'after_7', payUrl: '' });
     expect(after.subject).toMatch(/^Fees overdue: /);
     expect(after.text).toContain('Please pay at the school office.');
-    expect(after.html).not.toContain('<a ');
+    expect(after.html).not.toContain('/pay/'); // no pay link without a payUrl (the footer's site links are expected)
     expect(renderEmail('fee_reminder', { ...data, kind: 'due_day', total: '3,000.00' }).text).toContain('₹3,000.00 in all');
     expect(before.text).not.toContain('in all');
   });

@@ -41,122 +41,101 @@
   {
    "id": "c07-sanskrit-gsde1-ch04-story",
    "topic": "4.1",
-   "template": "sequence",
+   "template": "reader",
    "title": {
-    "en": "The fox and the grapes in order",
-    "hi": "लोमड़ी और अंगूर की कहानी क्रम से"
+    "en": "The fox and the grapes in pictures",
+    "hi": "लोमड़ी और अंगूर: चित्रों में"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "go",
-      "text": {
-       "en": "शृगालः वनं गच्छति — a hungry, thirsty fox goes to the forest",
-       "hi": "शृगालः वनं गच्छति — भूखी-प्यासी लोमड़ी वन में जाती है"
-      }
+    "mode": "panels",
+    "lang": "sa",
+    "passage": {
+     "title": {
+      "en": "The fox and the grapes",
+      "hi": "लोमड़ी और अंगूर"
      },
-     {
-      "id": "none",
-      "text": {
-       "en": "सः किमपि न लभते — he finds nothing to eat",
-       "hi": "सः किमपि न लभते — उसे कुछ नहीं मिलता"
-      }
-     },
-     {
-      "id": "tired",
-      "text": {
-       "en": "सः श्रान्तः जायते — he becomes tired and sad",
-       "hi": "सः श्रान्तः जायते — वह थक जाता है और उदास हो जाता है"
-      }
-     },
-     {
-      "id": "look",
-      "text": {
-       "en": "वामतः पश्यति — he looks left, right, front and back",
-       "hi": "वामतः पश्यति — वह बाएँ, दाएँ, आगे और पीछे देखता है"
-      }
-     },
-     {
-      "id": "see",
-      "text": {
-       "en": "सः द्राक्षाफलं पश्यति — he sees grapes high on a vine",
-       "hi": "सः द्राक्षाफलं पश्यति — उसे ऊपर बेल पर अंगूर दिखते हैं"
-      }
-     },
-     {
-      "id": "jump",
-      "text": {
-       "en": "एकवारम् उत्पतति — he jumps once, twice, thrice",
-       "hi": "एकवारम् उत्पतति — वह एक बार, दो बार, तीन बार कूदता है"
-      }
-     },
-     {
-      "id": "sour",
-      "text": {
-       "en": "आम्लं द्राक्षाफलम् — he says the grapes are sour",
-       "hi": "आम्लं द्राक्षाफलम् — वह कहता है कि अंगूर खट्टे हैं"
-      }
-     },
-     {
-      "id": "run",
-      "text": {
-       "en": "सः पलायते — and he runs away",
-       "hi": "सः पलायते — और वह भाग जाता है"
-      }
-     }
-    ]
+     "lines": [
+      "एकः शृगालः वनं गच्छति ।",
+      "सः बहु अटति, परन्तु किमपि न लभते ।",
+      "सः श्रान्तः जायते ।",
+      "सः वामतः दक्षिणतः अग्रतः पृष्ठतः च पश्यति ।",
+      "उपरि लतायां द्राक्षाफलानि सन्ति ।",
+      "सः एकवारं द्विवारं त्रिवारम् उत्पतति ।",
+      "परन्तु सः द्राक्षाफलं न लभते ।",
+      "सः वदति, \"आम्लं द्राक्षाफलम्\" ।",
+      "ततः सः पलायते ।"
+     ]
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:go",
-     "expect": "placed:go",
+     "target": "line:0",
+     "expect": "line:0",
      "say": {
-      "en": "Put the first event of the story in its place.",
-      "hi": "कहानी की पहली घटना को उसकी जगह रखो।"
+      "en": "Tap the first panel and hear its line.",
+      "hi": "पहली पट्टी छुओ और उसकी पंक्ति सुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:3",
+     "expect": "line:3",
+     "say": {
+      "en": "Tap the fourth panel: where does the fox look?",
+      "hi": "चौथी पट्टी छुओ: लोमड़ी कहाँ-कहाँ देखती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:4",
+     "expect": "line:4",
+     "say": {
+      "en": "Tap the fifth panel: what does it see?",
+      "hi": "पाँचवीं पट्टी छुओ: उसे क्या दिखता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The fox jumps again and again but cannot reach the grapes. What does he say at the end?",
-      "hi": "लोमड़ी बार-बार कूदती है पर अंगूर तक नहीं पहुँच पाती। अंत में वह क्या कहती है?"
+      "en": "The fox jumps three times and cannot reach the grapes. What do you think it says?",
+      "hi": "लोमड़ी तीन बार उछलती है पर अंगूर तक नहीं पहुँचती। तुम्हें क्या लगता है, वह क्या कहेगी?"
      },
      "options": [
       {
        "id": "a",
-       "en": "The grapes are sour",
-       "hi": "अंगूर खट्टे हैं"
+       "en": "The grapes are sour anyway",
+       "hi": "अंगूर तो खट्टे हैं"
       },
       {
        "id": "b",
-       "en": "The grapes are sweet",
-       "hi": "अंगूर मीठे हैं"
+       "en": "Let me ask for help",
+       "hi": "मैं मदद माँगती हूँ"
       },
       {
        "id": "c",
-       "en": "I will come tomorrow",
-       "hi": "मैं कल आऊँगा"
+       "en": "I will wait here all day",
+       "hi": "मैं दिन भर यहीं रुकूँगी"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "line:7",
+     "expect": "line:7",
      "say": {
-      "en": "Arrange the whole story, then press Check.",
-      "hi": "पूरी कहानी क्रम में लगाओ, फिर जाँचो दबाओ।"
+      "en": "Tap the eighth panel and read what the fox says.",
+      "hi": "आठवीं पट्टी छुओ और पढ़ो कि लोमड़ी क्या कहती है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In the story the fox goes to the forest, grows tired, sees the grapes, jumps and fails, and then says आम्लं द्राक्षाफलम्, the grapes are sour. The lesson title says: if the grape is not got, it is called sour.",
-      "hi": "कहानी में लोमड़ी वन जाती है, थक जाती है, अंगूर देखती है, कूदती है और असफल होती है, फिर कहती है आम्लं द्राक्षाफलम्, यानी अंगूर खट्टे हैं। पाठ के शीर्षक का भाव है: जो चीज़ न मिले, उसे खट्टा कह देना।"
+      "en": "The fox jumps एकवारम्, द्विवारम्, त्रिवारम् (once, twice, three times). When it cannot get the grapes it says आम्लं द्राक्षाफलम्, \"the grapes are sour\". We say this of anyone who calls a thing bad only because they could not get it.",
+      "hi": "लोमड़ी एकवारम्, द्विवारम्, त्रिवारम् (एक बार, दो बार, तीन बार) उछलती है। अंगूर न मिलने पर वह कहती है आम्लं द्राक्षाफलम्, \"अंगूर खट्टे हैं\"। यह बात उसके लिए कही जाती है जो चीज़ न मिलने पर उसे ही बुरा बताने लगे।"
      }
     },
     {
@@ -164,47 +143,83 @@
      "items": [
       {
        "q": {
-        "en": "Why does the fox say the grapes are sour?",
-        "hi": "लोमड़ी अंगूरों को खट्टा क्यों कहती है?"
+        "en": "What does त्रिवारम् mean?",
+        "hi": "त्रिवारम् का क्या अर्थ है?"
        },
        "options": [
         {
-         "en": "He cannot reach them and feels sad",
-         "hi": "वह उन तक पहुँच नहीं पाती और दुखी है"
+         "en": "Three times",
+         "hi": "तीन बार"
         },
         {
-         "en": "He has tasted them",
-         "hi": "उसने उन्हें चखा है"
+         "en": "Three grapes",
+         "hi": "तीन अंगूर"
         },
         {
-         "en": "They are really green and hard",
-         "hi": "वे सचमुच कच्चे हैं"
+         "en": "Three foxes",
+         "hi": "तीन लोमड़ियाँ"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He could not get the fruit, so he blames the fruit.",
-        "hi": "फल नहीं मिला, इसलिए वह फल को ही दोष देती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "He never tasted them; the story says he only jumped for them.",
-         "hi": "उसने उन्हें चखा ही नहीं; कहानी में वह केवल कूदता है।"
+         "en": "वारम् means a time or turn, not a fruit.",
+         "hi": "वारम् का अर्थ बार है, फल नहीं।"
         },
         {
-         "en": "The story does not say the grapes were unripe; it shows his feelings, not the fruit.",
-         "hi": "कहानी यह नहीं बताती कि अंगूर कच्चे थे; यह उसके मन की बात है, फल की नहीं।"
+         "en": "There is one fox; वारम् counts turns.",
+         "hi": "लोमड़ी एक है; वारम् बार गिनता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "त्रि = three, वारम् = time: त्रिवारम् = three times.",
+        "hi": "त्रि = तीन, वारम् = बार: त्रिवारम् = तीन बार।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does the fox call the grapes आम्लम् (sour)?",
+        "hi": "लोमड़ी अंगूरों को आम्लम् (खट्टा) क्यों कहती है?"
+       },
+       "options": [
+        {
+         "en": "It could not reach them",
+         "hi": "वह उन तक पहुँच नहीं पाई"
+        },
+        {
+         "en": "It tasted them",
+         "hi": "उसने उन्हें चखा"
+        },
+        {
+         "en": "They were green",
+         "hi": "वे हरे थे"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "It never got a grape, so it never tasted one.",
+         "hi": "उसे एक भी अंगूर नहीं मिला, तो चखा भी नहीं।"
+        },
+        {
+         "en": "The story does not say their colour; the fox just gives up.",
+         "hi": "कहानी रंग नहीं बताती; लोमड़ी बस हार मान लेती है।"
+        }
+       ],
+       "why": {
+        "en": "It failed to get them, so it pretends they were not worth having.",
+        "hi": "अंगूर न मिलने पर वह दिखाती है कि वे लेने लायक ही नहीं थे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Retell the story in your own words using the Sanskrit lines as your clues.",
-      "hi": "संस्कृत पंक्तियों को संकेत मानकर कहानी अपने शब्दों में सुनाओ।"
+      "en": "Press Play the story to watch it all. Then read each line aloud and act out the jumps: एकवारम्, द्विवारम्, त्रिवारम्!",
+      "hi": "कहानी चलाओ दबाकर पूरी कहानी देखो। फिर हर पंक्ति ज़ोर से पढ़ो और उछलकर दिखाओ: एकवारम्, द्विवारम्, त्रिवारम्!"
      }
     }
    ]
@@ -212,134 +227,120 @@
   {
    "id": "c07-sanskrit-gsde1-ch04-verbs",
    "topic": "4.2",
-   "template": "grammar",
+   "template": "rupa",
    "title": {
-    "en": "Who does what: noun or verb?",
-    "hi": "कौन क्या करता है: संज्ञा या क्रिया?"
+    "en": "Verb forms: who does it, and when",
+    "hi": "क्रिया के रूप: कौन करता है, और कब"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "tag",
+    "mode": "dhatu",
     "lang": "sa",
-    "tagset": [
-     "संज्ञा",
-     "सर्वनाम",
-     "क्रिया",
-     "अव्यय"
+    "roots": [
+     "gam",
+     "drsh",
+     "utpat"
     ],
-    "items": [
-     {
-      "id": "t1",
-      "sentence": "शृगालः वनं गच्छति",
-      "tags": [
-       "संज्ञा",
-       "संज्ञा",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "शृगालः (fox) and वनम् (forest) are nouns; गच्छति (goes) is the action word.",
-       "hi": "शृगालः (लोमड़ी) और वनम् (जंगल) संज्ञा हैं; गच्छति (जाता है) क्रिया है।"
-      }
-     },
-     {
-      "id": "t2",
-      "sentence": "सः द्राक्षाफलं पश्यति",
-      "tags": [
-       "सर्वनाम",
-       "संज्ञा",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "सः (he) stands for the fox, so it is a pronoun; पश्यति (sees) is the action.",
-       "hi": "सः (वह) लोमड़ी की जगह आया है, इसलिए सर्वनाम है; पश्यति (देखता है) क्रिया है।"
-      }
-     },
-     {
-      "id": "t3",
-      "sentence": "शृगालः उपरि उत्पतति",
-      "tags": [
-       "संज्ञा",
-       "अव्यय",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "उपरि (above) never changes its form, so it is an avyaya; उत्पतति (jumps up) is the action.",
-       "hi": "उपरि (ऊपर) का रूप कभी नहीं बदलता, इसलिए वह अव्यय है; उत्पतति (उछलता है) क्रिया है।"
-      }
-     },
-     {
-      "id": "t4",
-      "sentence": "सः पलायते",
-      "tags": [
-       "सर्वनाम",
-       "क्रिया"
-      ],
-      "rule": {
-       "en": "सः is a pronoun and पलायते (runs away) is the action.",
-       "hi": "सः सर्वनाम है और पलायते (भाग जाता है) क्रिया है।"
-      }
-     }
+    "lakaras": [
+     "lat",
+     "lrt"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "word:2",
-     "expect": "tagged:t1",
+     "target": "cell:1-1",
+     "expect": "formed:gam-lat-1-1",
      "say": {
-      "en": "Tag each word of शृगालः वनं गच्छति. Start with the action word.",
-      "hi": "शृगालः वनं गच्छति के हर शब्द को पहचानो। क्रिया वाले शब्द से शुरू करो।"
+      "en": "Tap the first box: सः गच्छति, \"he goes\".",
+      "hi": "पहला खाना छुओ: सः गच्छति, \"वह जाता है\"।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In सः द्राक्षाफलं पश्यति, the word सः stands in place of the fox. What kind of word is it?",
-      "hi": "सः द्राक्षाफलं पश्यति में सः लोमड़ी की जगह आया है। यह किस प्रकार का शब्द है?"
+      "en": "सः गच्छति, but what will \"we go\" (वयम्) be?",
+      "hi": "सः गच्छति होता है, तो \"हम जाते हैं\" (वयम्) क्या होगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Pronoun (सर्वनाम)",
-       "hi": "सर्वनाम"
+       "en": "गच्छामः",
+       "hi": "गच्छामः"
       },
       {
        "id": "b",
-       "en": "Verb (क्रिया)",
-       "hi": "क्रिया"
+       "en": "गच्छन्ति",
+       "hi": "गच्छन्ति"
       },
       {
        "id": "c",
-       "en": "Noun (संज्ञा)",
-       "hi": "संज्ञा"
+       "en": "गच्छथ",
+       "hi": "गच्छथ"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "tagged:t2",
+     "target": "cell:3-3",
+     "expect": "formed:gam-lat-3-3",
      "say": {
-      "en": "Now tag the words of the second sentence.",
-      "hi": "अब दूसरे वाक्य के शब्द पहचानो।"
+      "en": "Tap the last box: उत्तमपुरुष, बहुवचन.",
+      "hi": "आख़िरी खाना छुओ: उत्तमपुरुष, बहुवचन।"
      }
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "done",
+     "target": "root:drsh",
+     "expect": "root:drsh",
      "say": {
-      "en": "Finish the other sentences.",
-      "hi": "बाकी वाक्य पूरे करो।"
+      "en": "Switch to the root दृश् (to see).",
+      "hi": "दृश् (देखना) धातु पर बदलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:1-3",
+     "expect": "formed:drsh-lat-1-3",
+     "say": {
+      "en": "Tap \"they see\".",
+      "hi": "\"वे देखते हैं\" वाला खाना छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "lakara:lrt",
+     "expect": "lakara:lrt",
+     "say": {
+      "en": "Now switch to लृट्, the future.",
+      "hi": "अब लृट् (भविष्यत् काल) पर बदलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:1-1",
+     "expect": "formed:drsh-lrt-1-1",
+     "say": {
+      "en": "Tap \"he will see\".",
+      "hi": "\"वह देखेगा\" वाला खाना छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "root:utpat",
+     "expect": "root:utpat",
+     "say": {
+      "en": "Last, pick उत् + पत् (to jump up), the fox's action.",
+      "hi": "आख़िर में उत् + पत् (उछलना) चुनो, लोमड़ी का काम।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every Sanskrit sentence in this story has a doer (a noun or pronoun) and an action word. The action words end in -ति or -ते: गच्छति, पश्यति, उत्पतति, पलायते. Words like उपरि never change their form; we call them अव्यय.",
-      "hi": "इस कहानी के हर वाक्य में करने वाला (संज्ञा या सर्वनाम) और क्रिया है। क्रिया के अंत में -ति या -ते आता है: गच्छति, पश्यति, उत्पतति, पलायते। उपरि जैसे शब्दों का रूप कभी नहीं बदलता; इन्हें अव्यय कहते हैं।"
+      "en": "The ending shows the person and the number: -ति he, -तः two, -न्ति they; -सि you; -आमि I, -आमः we. दृश् uses the stem पश्य in लट् (पश्यति) and द्रक्ष्य in लृट् (द्रक्ष्यति). A prefix like उत् changes the meaning: पतति falls, उत्पतति jumps up.",
+      "hi": "अंत पुरुष और वचन बताता है: -ति वह, -तः दो, -न्ति वे; -सि तुम; -आमि मैं, -आमः हम। दृश् लट् में पश्य बनता है (पश्यति) और लृट् में द्रक्ष्य (द्रक्ष्यति)। उत् जैसा उपसर्ग अर्थ बदल देता है: पतति गिरता है, उत्पतति उछलता है।"
      }
     },
     {
@@ -347,38 +348,83 @@
      "items": [
       {
        "q": {
-        "en": "Which word is the action in सः वनं गच्छति?",
-        "hi": "सः वनं गच्छति में क्रिया कौन-सा शब्द है?"
+        "en": "त्वं किं पश्यसि? Which person is पश्यसि?",
+        "hi": "त्वं किं पश्यसि? पश्यसि कौन-सा पुरुष है?"
        },
        "options": [
-        "गच्छति",
-        "सः",
-        "वनम्"
+        {
+         "en": "मध्यमपुरुषः (you)",
+         "hi": "मध्यमपुरुषः (तुम)"
+        },
+        {
+         "en": "प्रथमपुरुषः (he)",
+         "hi": "प्रथमपुरुषः (वह)"
+        },
+        {
+         "en": "उत्तमपुरुषः (I)",
+         "hi": "उत्तमपुरुषः (मैं)"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "गच्छति means goes; it ends in -ति.",
-        "hi": "गच्छति का अर्थ जाता है; इसके अंत में -ति है।"
-       },
        "wrong": [
         "",
         {
-         "en": "सः is a pronoun, the doer, not the action.",
-         "hi": "सः सर्वनाम है, करने वाला है, क्रिया नहीं।"
+         "en": "प्रथमपुरुष would be पश्यति.",
+         "hi": "प्रथम पुरुष में पश्यति होता।"
         },
         {
-         "en": "वनम् is the forest, a noun.",
-         "hi": "वनम् जंगल है, संज्ञा है।"
+         "en": "उत्तमपुरुष would be पश्यामि.",
+         "hi": "उत्तम पुरुष में पश्यामि होता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "-सि goes with त्वम्, the मध्यमपुरुष एकवचन.",
+        "hi": "-सि त्वम् के साथ आता है, मध्यम पुरुष एकवचन।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"I will go\" is",
+        "hi": "\"मैं जाऊँगा\" है"
+       },
+       "options": [
+        {
+         "en": "गमिष्यामि",
+         "hi": "गमिष्यामि"
+        },
+        {
+         "en": "गच्छामि",
+         "hi": "गच्छामि"
+        },
+        {
+         "en": "गमिष्यति",
+         "hi": "गमिष्यति"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "गच्छामि is \"I go\", the present (लट्).",
+         "hi": "गच्छामि \"मैं जाता हूँ\" है, लट्।"
+        },
+        {
+         "en": "गमिष्यति is \"he will go\".",
+         "hi": "गमिष्यति \"वह जाएगा\" है।"
+        }
+       ],
+       "why": {
+        "en": "Future stem गमिष्य + -आमि for \"I\" gives गमिष्यामि.",
+        "hi": "भविष्यत् का रूप गमिष्य + \"मैं\" का -आमि = गमिष्यामि।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make your own sentence using a doer, a place and the action गच्छति.",
-      "hi": "करने वाला, स्थान और क्रिया गच्छति लेकर अपना एक वाक्य बनाओ।"
+      "en": "Try all three roots in both lakaras. Say a sentence with each form you tap.",
+      "hi": "तीनों धातुओं को दोनों लकारों में आज़माओ। हर रूप से एक वाक्य बोलो।"
      }
     }
    ]
@@ -539,7 +585,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch04-where",
    "topic": "4.3",
-   "template": "match",
+   "template": "rupa",
    "title": {
     "en": "Where is the fox looking?",
     "hi": "लोमड़ी कहाँ देख रही है?"
@@ -547,164 +593,113 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "left",
-      "left": {
-       "en": "वामतः",
-       "hi": "वामतः"
-      },
-      "right": {
-       "en": "Towards the left",
-       "hi": "बायीं ओर"
-      },
-      "why": {
-       "en": "वामतः is from वाम, left.",
-       "hi": "वामतः वाम यानी बायाँ से बना है।"
-      }
+    "mode": "dir",
+    "lang": "sa",
+    "things": {
+     "vamatah": {
+      "w": "वृक्षः",
+      "en": "a tree",
+      "hi": "एक पेड़"
      },
-     {
-      "id": "right",
-      "left": {
-       "en": "दक्षिणतः",
-       "hi": "दक्षिणतः"
-      },
-      "right": {
-       "en": "Towards the right",
-       "hi": "दाहिनी ओर"
-      },
-      "why": {
-       "en": "दक्षिणतः means on the right side.",
-       "hi": "दक्षिणतः का अर्थ दाहिनी ओर है।"
-      }
+     "dakshinatah": {
+      "w": "कूपः",
+      "en": "a well",
+      "hi": "एक कुआँ"
      },
-     {
-      "id": "front",
-      "left": {
-       "en": "अग्रतः",
-       "hi": "अग्रतः"
-      },
-      "right": {
-       "en": "In front",
-       "hi": "आगे"
-      },
-      "why": {
-       "en": "अग्रतः is in front.",
-       "hi": "अग्रतः यानी आगे।"
-      }
+     "agratah": {
+      "w": "मार्गः",
+      "en": "a path",
+      "hi": "एक रास्ता"
      },
-     {
-      "id": "back",
-      "left": {
-       "en": "पृष्ठतः",
-       "hi": "पृष्ठतः"
-      },
-      "right": {
-       "en": "Behind",
-       "hi": "पीछे"
-      },
-      "why": {
-       "en": "पृष्ठतः is behind, at the back.",
-       "hi": "पृष्ठतः यानी पीछे।"
-      }
+     "prshthatah": {
+      "w": "शिला",
+      "en": "a rock",
+      "hi": "एक चट्टान"
      },
-     {
-      "id": "above",
-      "left": {
-       "en": "उपरि",
-       "hi": "उपरि"
-      },
-      "right": {
-       "en": "Above",
-       "hi": "ऊपर"
-      },
-      "why": {
-       "en": "उपरि means above; the grapes were above.",
-       "hi": "उपरि का अर्थ ऊपर है; अंगूर ऊपर थे।"
-      }
-     },
-     {
-      "id": "thirst",
-      "left": {
-       "en": "पिपासा",
-       "hi": "पिपासा"
-      },
-      "right": {
-       "en": "Thirst",
-       "hi": "प्यास"
-      },
-      "why": {
-       "en": "पिपासा is the wish to drink.",
-       "hi": "पिपासा पीने की इच्छा है।"
-      }
-     },
-     {
-      "id": "hunger",
-      "left": {
-       "en": "बुभुक्षा",
-       "hi": "बुभुक्षा"
-      },
-      "right": {
-       "en": "Hunger",
-       "hi": "भूख"
-      },
-      "why": {
-       "en": "बुभुक्षा is the wish to eat.",
-       "hi": "बुभुक्षा खाने की इच्छा है।"
-      }
+     "upari": {
+      "w": "द्राक्षाफलानि",
+      "n": 3,
+      "en": "grapes",
+      "hi": "अंगूर"
      }
-    ]
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:left",
-     "expect": "matched:left",
+     "target": "dir:vamatah",
+     "expect": "dir:vamatah",
      "say": {
-      "en": "Match वामतः with its meaning.",
-      "hi": "वामतः को उसके अर्थ से मिलाओ।"
+      "en": "Tap वामतः. Where does the fox turn?",
+      "hi": "वामतः छुओ। लोमड़ी किस ओर मुड़ती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dir:dakshinatah",
+     "expect": "dir:dakshinatah",
+     "say": {
+      "en": "Now tap दक्षिणतः.",
+      "hi": "अब दक्षिणतः छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dir:agratah",
+     "expect": "dir:agratah",
+     "say": {
+      "en": "Tap अग्रतः: what is in front?",
+      "hi": "अग्रतः छुओ: आगे क्या है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which direction word is the opposite of वामतः (left)?",
-      "hi": "वामतः (बायीं ओर) का उलटा कौन-सा दिशा शब्द है?"
+      "en": "The fox looks up and sees the grapes. Which word will you tap?",
+      "hi": "लोमड़ी ऊपर देखती है और उसे अंगूर दिखते हैं। तुम कौन-सा शब्द छुओगे?"
      },
      "options": [
       {
        "id": "a",
-       "en": "दक्षिणतः",
-       "hi": "दक्षिणतः"
+       "en": "उपरि",
+       "hi": "उपरि"
       },
       {
        "id": "b",
-       "en": "अग्रतः",
-       "hi": "अग्रतः"
+       "en": "पृष्ठतः",
+       "hi": "पृष्ठतः"
       },
       {
        "id": "c",
-       "en": "उपरि",
-       "hi": "उपरि"
+       "en": "वामतः",
+       "hi": "वामतः"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:hunger",
-     "expect": "all-matched",
+     "target": "dir:upari",
+     "expect": "dir:upari",
      "say": {
-      "en": "Match all the words.",
-      "hi": "सारे शब्द मिलाओ।"
+      "en": "Tap उपरि.",
+      "hi": "उपरि छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dir:prshthatah",
+     "expect": "dir:prshthatah",
+     "say": {
+      "en": "Last, tap पृष्ठतः: what is behind?",
+      "hi": "आख़िर में पृष्ठतः छुओ: पीछे क्या है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The ending -तः after a word often tells us the side or direction: वामतः (from the left side), दक्षिणतः (right), अग्रतः (front) and पृष्ठतः (behind). The fox looked all around before spotting the grapes above him (उपरि).",
-      "hi": "शब्द के अंत में -तः अक्सर दिशा या ओर बताता है: वामतः (बायीं ओर), दक्षिणतः (दाहिनी ओर), अग्रतः (आगे) और पृष्ठतः (पीछे)। लोमड़ी ने चारों ओर देखा, तब उसे ऊपर (उपरि) अंगूर दिखे।"
+      "en": "वामतः (left), दक्षिणतः (right), अग्रतः (in front), पृष्ठतः (behind) and उपरि (above) never change their form: they are अव्यय. In the story the fox is hungry (बुभुक्षा) and thirsty (पिपासा), so it looks all around for food.",
+      "hi": "वामतः (बाएँ), दक्षिणतः (दाएँ), अग्रतः (आगे), पृष्ठतः (पीछे) और उपरि (ऊपर) का रूप कभी नहीं बदलता: ये अव्यय हैं। कहानी में लोमड़ी को भूख (बुभुक्षा) और प्यास (पिपासा) है, इसलिए वह भोजन के लिए चारों ओर देखती है।"
      }
     },
     {
@@ -712,38 +707,83 @@
      "items": [
       {
        "q": {
-        "en": "Which word means behind?",
-        "hi": "कौन-सा शब्द पीछे का अर्थ देता है?"
+        "en": "पृष्ठतः means",
+        "hi": "पृष्ठतः का अर्थ है"
        },
        "options": [
-        "पृष्ठतः",
-        "अग्रतः",
-        "उपरि"
+        {
+         "en": "behind",
+         "hi": "पीछे"
+        },
+        {
+         "en": "in front",
+         "hi": "आगे"
+        },
+        {
+         "en": "above",
+         "hi": "ऊपर"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "पृष्ठ is the back, so पृष्ठतः is behind.",
-        "hi": "पृष्ठ का अर्थ पीठ या पिछला भाग है, इसलिए पृष्ठतः पीछे है।"
-       },
        "wrong": [
         "",
         {
-         "en": "अग्रतः is in front, the opposite.",
-         "hi": "अग्रतः आगे है, यह उलटा है।"
+         "en": "In front is अग्रतः.",
+         "hi": "आगे के लिए अग्रतः है।"
         },
         {
-         "en": "उपरि means above, not behind.",
-         "hi": "उपरि का अर्थ ऊपर है, पीछे नहीं।"
+         "en": "Above is उपरि.",
+         "hi": "ऊपर के लिए उपरि है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "पृष्ठ means the back, so पृष्ठतः is \"at the back, behind\".",
+        "hi": "पृष्ठ का अर्थ पीठ है, इसलिए पृष्ठतः = पीछे।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which sentence says \"There is a tree on the left\"?",
+        "hi": "\"बाईं ओर एक पेड़ है\" किस वाक्य में है?"
+       },
+       "options": [
+        {
+         "en": "वामतः वृक्षः अस्ति ।",
+         "hi": "वामतः वृक्षः अस्ति ।"
+        },
+        {
+         "en": "दक्षिणतः वृक्षः अस्ति ।",
+         "hi": "दक्षिणतः वृक्षः अस्ति ।"
+        },
+        {
+         "en": "उपरि वृक्षः अस्ति ।",
+         "hi": "उपरि वृक्षः अस्ति ।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "दक्षिणतः is the right side.",
+         "hi": "दक्षिणतः दाईं ओर है।"
+        },
+        {
+         "en": "उपरि means above.",
+         "hi": "उपरि का अर्थ ऊपर है।"
+        }
+       ],
+       "why": {
+        "en": "वामतः = on the left.",
+        "hi": "वामतः = बाईं ओर।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Stand in the room and say aloud where things are using these words.",
-      "hi": "कमरे में खड़े होकर इन शब्दों से बताओ कि चीज़ें कहाँ रखी हैं।"
+      "en": "Tap the words in any order and make a sentence for each: वामतः वृक्षः अस्ति ...",
+      "hi": "शब्दों को किसी भी क्रम में छुओ और हर एक से वाक्य बनाओ: वामतः वृक्षः अस्ति ..."
      }
     }
    ]

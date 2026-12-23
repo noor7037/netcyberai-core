@@ -6,6 +6,7 @@ import { RaiseTicketForm } from './RaiseTicketForm';
 import { TicketDetail } from './TicketDetail';
 import { TicketList } from './TicketList';
 import { httpTicketsApi, type TicketRoutes } from './tickets-api';
+import type { TicketStatus } from '@/lib/contracts/tickets';
 
 // The ticket screens wired to the real APIs: the school's own tickets under
 // /app/help/ticket, and the founder's queue under /control/tickets.
@@ -17,9 +18,9 @@ export function SchoolTicketList() {
   return <TicketList api={api} routes={SCHOOL_TICKET_ROUTES} raiseInHeader />;
 }
 
-export function SchoolRaiseTicket() {
+export function SchoolRaiseTicket({ steps }: { steps?: readonly [string, string, string, string] }) {
   const api = useMemo(() => httpTicketsApi('school'), []);
-  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} />;
+  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} steps={steps} />;
 }
 
 // After a change to the ticket the router reads this page again, which also drops what it kept of the pages opened
@@ -31,9 +32,9 @@ export function SchoolTicketDetail({ ticketId }: { ticketId: string }) {
   return <TicketDetail api={api} routes={SCHOOL_TICKET_ROUTES} ticketId={ticketId} onChanged={() => router.refresh()} />;
 }
 
-export function ControlTicketQueue() {
+export function ControlTicketQueue({ initialStatus = '' }: { initialStatus?: TicketStatus | '' }) {
   const api = useMemo(() => httpTicketsApi('platform'), []);
-  return <TicketList api={api} routes={CONTROL_TICKET_ROUTES} />;
+  return <TicketList api={api} routes={CONTROL_TICKET_ROUTES} initialStatus={initialStatus} />;
 }
 
 export function ControlTicketDetail({ ticketId }: { ticketId: string }) {

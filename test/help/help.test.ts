@@ -18,7 +18,7 @@ const texts = (a: (typeof HELP_ARTICLES)[number]): L[] => [a.title, a.summary, .
 describe('the guides', () => {
   it('cover every live flow the brief lists, one task each', () => {
     expect(HELP_ARTICLES.map((a) => a.slug)).toEqual([
-      'sign-in', 'forgot-password', 'set-up-authenticator', 'send-staff-reset-code',
+      'sign-in', 'forgot-password', 'set-up-authenticator', 'connect-an-assistant', 'send-staff-reset-code',
       'add-a-student', 'import-students-csv', 'link-siblings', 'student-id-cards',
       'mark-attendance', 'use-my-day', 'student-page', 'taught-today', 'timetable', 'daily-pulse-message', 'needs-help-queue', 'set-homework', 'homework-recovery', 'teacher-copilot', 'ask-the-assistant', 'fee-structures', 'raise-fee-dues', 'take-fee-payment', 'compliance-screen', 'fees-overdue-late-fee', 'verify-upi-payment', 'upload-bank-statement', 'follow-up-unpaid-fees', 'see-a-guardian', 'message-states', 'send-a-notice', 'plan-a-ptm', 'invite-to-an-event', 'handle-a-complaint', 'what-to-do-at-home', 'answer-a-parent', 'whatsapp-settings', 'make-a-certificate', 'raise-a-ticket', 'register-your-school',
       // --- P5 (docs/26): one block a slice. A slice's lines go between its own two marker lines, nowhere else. ---
@@ -26,7 +26,12 @@ describe('the guides', () => {
       // p5-8a end
       // p5-8b begin
       'staff-leave',
+      'staff-check-in',
       // p5-8b end
+      // c573 begin
+      'run-payroll',
+      'read-my-payslip',
+      // c573 end
       // p5-8c begin
       'cover-a-class',
       // p5-8c end
@@ -45,9 +50,15 @@ describe('the guides', () => {
       // p5-8i begin
       'school-check-up',
       // p5-8i end
+      // c571-twin begin
+      'twin-what-if',
+      // c571-twin end
       // p5-8j begin
       'early-warning-flags',
       // p5-8j end
+      // c574 begin
+      'career-graph',
+      // c574 end
       // c210-rls begin
       // c210-rls end
       // c210-leave begin
@@ -106,6 +117,9 @@ describe('the guides', () => {
       // c225 end
       // c226 begin
       // c226 end
+      // c570 begin
+      'automation-approvals',
+      // c570 end
       // c235d begin
       'attach-documents',
       // c235d end

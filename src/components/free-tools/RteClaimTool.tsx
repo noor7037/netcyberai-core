@@ -414,10 +414,10 @@ export function RteClaimTool() {
       <p className="flex items-start gap-2 text-sm text-slate/70">
         <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" />
         {!canStore
-          ? 'This browser does not allow saving, so the rates and documents work on this page only. Nothing is sent to NetCyberAI.'
+          ? 'This browser does not allow saving, so the rates and documents work on this page only. Nothing is sent to SchoolingRoot.'
           : fromExample
-            ? 'Example figures are not remembered. Nothing is sent to NetCyberAI.'
-            : 'The year, rate, fees, document list and claims are remembered in this browser; children’s details are not. Nothing is sent to NetCyberAI.'}
+            ? 'Example figures are not remembered. Nothing is sent to SchoolingRoot.'
+            : 'The year, rate, fees, document list and claims are remembered in this browser; children’s details are not. Nothing is sent to SchoolingRoot.'}
       </p>
 
       <div className="flex min-w-0 flex-col gap-4" aria-live="polite">

@@ -258,3 +258,96 @@ describe('4. unlinking', () => {
     expect(await withGuardianContext(claims, body.linkId, async (c) => (await c.query(`select 1 from syllabus_units`)).rows.length)).toBe(0);
   });
 });
+
+// C569: one school, one link. A second code for a school the account already has closes the older link when its
+// guardian is an orphan or has only children the new guardian also has; otherwise both stay.
+describe('5. the same school twice (C569)', () => {
+  const id = (n: number) => `d2000000-0000-4000-8000-0000000009${String(n).padStart(2, '0')}`;
+  const S3 = id(1);
+  const S4 = id(2);
+  const [GA, GB, GD, GE, GF, GG, GH, GI] = [id(11), id(12), id(13), id(14), id(15), id(16), id(17), id(18)];
+  const [X1, X2, X3, X4, X5] = [id(21), id(22), id(23), id(24), id(25)]; // family accounts
+  const CH = (n: number) => id(30 + n);
+  const open = async (account: string) => (await q(`select link_id, parent_id from family.school_links where account_id = $1 and school_id = $2 and revoked_at is null order by linked_at, link_id`, [account, A])) as { link_id: string; parent_id: string }[];
+  const redeem = async (account: string, parent: string) => {
+    const { code } = await issue(parent);
+    const { connectSchool } = await import('@/lib/family/school');
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    return withFamilyContext({ accountId: account, tokenVersion: 0 }, (c) => connectSchool(c, account, code, '2026-12-06'));
+  };
+
+  beforeAll(async () => {
+    await db.pg.exec(`
+      insert into students (student_id, school_id, admission_no, name, class_id, status) values ('${S3}', '${A}', 'A-3', 'Chitra Rao', '${C6A}', 'active'), ('${S4}', '${A}', 'A-4', 'Dev Rao', '${C6A}', 'active');
+      insert into parents (parent_id, school_id, name, phone, relation) values
+        ('${GA}', '${A}', 'Old Record', '9800000011', 'Father'), ('${GB}', '${A}', 'New Record', '9800000011', 'Father'),
+        ('${GD}', '${A}', 'Same One', '9800000012', 'Mother'), ('${GE}', '${A}', 'Same Two', '9800000012', 'Mother'),
+        ('${GF}', '${A}', 'Diff One', '9800000013', 'Mother'), ('${GG}', '${A}', 'Diff Two', '9800000013', 'Father'),
+        ('${GH}', '${A}', 'Clean Orphan', '9800000014', 'Mother'), ('${GI}', '${A}', 'Clean Kept', '9800000014', 'Mother');
+      insert into parent_student_map (school_id, parent_id, student_id) values
+        ('${A}', '${GB}', '${S3}'), ('${A}', '${GD}', '${S3}'), ('${A}', '${GE}', '${S3}'), ('${A}', '${GF}', '${S3}'),
+        ('${A}', '${GG}', '${S4}'), ('${A}', '${GI}', '${S3}');
+      insert into family.accounts (account_id, email) values ('${X1}', 'x1@example.org'), ('${X2}', 'x2@example.org'), ('${X3}', 'x3@example.org'), ('${X4}', 'x4@example.org'), ('${X5}', 'x5@example.org');
+      insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values
+        ('${CH(2)}', '${X2}', 'Chitra', 6, 'CBSE', 'en', 'en', 'IN-HR'), ('${CH(3)}', '${X3}', 'Chitra', 6, 'CBSE', 'en', 'en', 'IN-HR');
+    `);
+  }, 60_000);
+
+  it('an orphan guardian’s link is replaced by the new guardian’s: one open link, replaced 1', async () => {
+    const first = await redeem(X1, GA);
+    expect(first).toMatchObject({ ok: true, replaced: 0 });
+    const second = await redeem(X1, GB);
+    expect(second).toMatchObject({ ok: true, replaced: 1 });
+    expect((await open(X1)).map((l) => l.parent_id)).toEqual([GB]);
+    expect(await q(`select revoked_by from family.school_links where account_id = $1 and parent_id = $2`, [X1, GA])).toEqual([{ revoked_by: 'family' }]);
+  });
+
+  it('the same children under another guardian: one open link, the child link moved, nothing lost', async () => {
+    const first = (await redeem(X2, GD)) as { linkId: string };
+    await q(`insert into family.child_links (child_id, link_id, account_id, student_id) values ($1, $2, $3, $4)`, [CH(2), first.linkId, X2, S3]);
+    const second = (await redeem(X2, GE)) as { linkId: string; replaced: number };
+    expect(second.replaced).toBe(1);
+    expect((await open(X2)).map((l) => l.link_id)).toEqual([second.linkId]);
+    expect(await q(`select link_id, student_id from family.child_links where account_id = $1`, [X2])).toEqual([{ link_id: second.linkId, student_id: S3 }]);
+  });
+
+  it('different children: both links stay open and keep their child links', async () => {
+    const first = (await redeem(X3, GF)) as { linkId: string };
+    await q(`insert into family.child_links (child_id, link_id, account_id, student_id) values ($1, $2, $3, $4)`, [CH(3), first.linkId, X3, S3]);
+    const second = (await redeem(X3, GG)) as { linkId: string; replaced: number };
+    expect(second.replaced).toBe(0);
+    expect((await open(X3)).map((l) => l.parent_id).sort()).toEqual([GF, GG].sort());
+    expect(await q(`select link_id from family.child_links where account_id = $1`, [X3])).toEqual([{ link_id: first.linkId }]);
+    const { activeLinks } = await import('@/lib/family/school');
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    const links = await withFamilyContext({ accountId: X3, tokenVersion: 0 }, (c) => activeLinks(c, X3));
+    expect(links.map((l) => l.schoolId)).toEqual([A, A]);
+  });
+
+  it('a second code for the same guardian keeps the one link: no new link, replaced 0', async () => {
+    const before = (await open(X1)).map((l) => l.link_id);
+    const again = await redeem(X1, GB);
+    expect(again).toMatchObject({ ok: true, replaced: 0, linkId: before[0] });
+    expect((await open(X1)).map((l) => l.link_id)).toEqual(before);
+  });
+
+  it('the one-off cleanup closes an old duplicate once and a second run closes none', async () => {
+    // Two open links made the way the old function allowed: an orphan, then a guardian with a child.
+    const [old] = (await q(`insert into family.school_links (account_id, school_id, parent_id, linked_at) values ($1, $2, $3, now() - interval '2 days') returning link_id`, [X4, A, GH])) as { link_id: string }[];
+    const [kept] = (await q(`insert into family.school_links (account_id, school_id, parent_id) values ($1, $2, $3) returning link_id`, [X4, A, GI])) as { link_id: string }[];
+    const sql = (await import('node:fs')).readFileSync('supabase/migrations/20261206090000_c569_family_link_same_school.sql', 'utf8');
+    const cleanup = sql.slice(sql.indexOf('do $$'));
+    await db.pg.exec(cleanup);
+    expect((await open(X4)).map((l) => l.link_id)).toEqual([kept.link_id]);
+    expect(await q(`select revoked_by from family.school_links where link_id = $1`, [old.link_id])).toEqual([{ revoked_by: 'family' }]);
+    const stamp = await q(`select revoked_at from family.school_links where link_id = $1`, [old.link_id]);
+    await db.pg.exec(cleanup);
+    expect(await q(`select revoked_at from family.school_links where link_id = $1`, [old.link_id])).toEqual(stamp);
+    expect((await open(X4)).map((l) => l.link_id)).toEqual([kept.link_id]);
+  });
+
+  it('the family role cannot call the helper', async () => {
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    await expect(withFamilyContext({ accountId: X5, tokenVersion: 0 }, (c) => c.query(`select family.supersede_same_school_links($1, $2, $3)`, [X5, A, X5]))).rejects.toThrow();
+  });
+});

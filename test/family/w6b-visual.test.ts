@@ -93,7 +93,7 @@ describe('the shared pieces', () => {
     expect(html).not.toMatch(/wrong|mistake|teacher/i);
     expect(html).toContain('href="/family/about-ai"');
     const checked = renderToStaticMarkup(h(AiNotice, { w, made: 'checked' }));
-    expect(checked).toContain('checked by NetCyberAI');
+    expect(checked).toContain('checked by SchoolingRoot');
   });
 
   it('the band can carry one action on its right', () => {

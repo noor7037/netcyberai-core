@@ -105,7 +105,7 @@ export function LeadForm({ source }: { source: Source }) {
               ? "Thanks — our team will confirm your demo slot shortly, on the phone number you shared."
               : source === 'start_pilot'
                 ? "Thanks — our team will call you to agree the pilot scope, the classes involved, and the WhatsApp numbers to whitelist before anything is sent."
-                : "Thanks — our team will reach out shortly to take your school live on NetCyberAI."}
+                : "Thanks — our team will reach out shortly to take your school live on SchoolingRoot."}
         </p>
       </div>
     );

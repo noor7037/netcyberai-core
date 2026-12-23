@@ -6,6 +6,7 @@ import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { ModuleIcon } from '@/components/app-ui/ModuleIcon';
 import { Badge } from '@/components/ui/Badge';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import { AUDITOR_RULE_VERSION, CHECK_META, checkKey, summarise, type CheckResult, type CheckState, type CheckUpLine, type StoredCheckUp } from '@/lib/auditor/rules';
 import { moduleById } from '@/lib/contracts/modules';
 import { tCount as countWords, type Lang, type MessageKey } from '@/lib/i18n';
@@ -107,6 +108,19 @@ export function AuditorScreen({ data, busy, note, onRun }: { data: AuditorData; 
   return (
     <div lang={lang} data-auditor="run" className="flex flex-col gap-4 text-sm text-slate">
       {shown}
+      <AiToolShell
+        id="aud"
+        line={t('c578i.line.aud')}
+        label={t('c578i.tabs.aud')}
+        stats={[
+          { id: 'attention', label: t('aud.attention.title'), value: of('needs_attention').length, tab: 'check', attention: of('needs_attention').length > 0 },
+          { id: 'notChecked', label: t('aud.notChecked.title'), value: sum.notChecked, tab: 'check' },
+          { id: 'passes', label: t('aud.passes.title'), value: of('passes').length, tab: 'passing' },
+          { id: 'notSetUp', label: t('aud.notSetUp.title'), value: sum.notSetUp, tab: 'passing' },
+        ]}
+        tabs={[
+          { id: 'check', label: t('c578i.aud.checkTab'), count: of('needs_attention').length, content: (
+            <>
       <section data-auditor-summary className={BOX}>
         <h2 data-auditor-result className="text-xl font-extrabold text-slate">
           {latest.applicable === 0 ? t('aud.summary.none') : t('aud.summary', { passed: latest.passed, applicable: latest.applicable })}
@@ -133,9 +147,16 @@ export function AuditorScreen({ data, busy, note, onRun }: { data: AuditorData; 
       <Group id="attention" title={t('aud.attention.title')} results={of('needs_attention')} ruleVersion={latest.ruleVersion}
         none={latest.applicable > 0 && sum.notChecked === 0 ? t('aud.attention.none') : null} />
       <Group id="not-checked" title={t('aud.notChecked.title')} results={of('could_not_check')} ruleVersion={latest.ruleVersion} />
+            </>
+          ) },
+          { id: 'passing', label: t('c578i.aud.passingTab'), content: (
+            <>
       <Group id="passes" title={t('aud.passes.title')} results={of('passes')} ruleVersion={latest.ruleVersion} />
       <Group id="not-set-up" title={t('aud.notSetUp.title')} how={t('aud.notSetUp.how')} results={of('not_set_up')} ruleVersion={latest.ruleVersion} />
 
+            </>
+          ) },
+          { id: 'history', label: t('aud.history.title'), content: (
       <section data-auditor-history className={BOX}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold text-slate">{t('aud.history.title')}</h2>
@@ -150,6 +171,9 @@ export function AuditorScreen({ data, busy, note, onRun }: { data: AuditorData; 
           ))}
         </ul>
       </section>
+          ) },
+        ]}
+      />
     </div>
   );
 }

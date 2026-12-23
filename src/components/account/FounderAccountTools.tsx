@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 // WhatsApp or in person, a temporary password, removing a lost authenticator,
 // signing out everywhere.
 const ERROR_TEXT: Record<string, string> = {
-  setup_required: 'Needs the one-time setup in the “Sign-in setup” box above (founder tools off).',
+  setup_required: 'Needs the one-time setup on the “Sign-in setup” tab (founder tools off).',
   no_email: 'This account has no email.',
   password_invalid: 'Use 8 to 72 characters, with no space at the start or end.',
   password_rejected: 'Supabase did not accept that password. Try a longer one.',
@@ -63,13 +63,13 @@ export function FounderAccountTools({ userId, name, isSelf = false }: { userId: 
 
   const whatsapp = result?.kind === 'link'
     ? `https://wa.me/?text=${encodeURIComponent(
-        `NetCyberAI sign-in for ${name}: open this link within 1 hour (works once): ${result.link}` +
+        `SchoolingRoot sign-in for ${name}: open this link within 1 hour (works once): ${result.link}` +
           (result.code ? `\nOr enter this code on the login page: ${result.code}` : '')
       )}`
     : null;
 
   return (
-    <div className="flex w-full flex-col gap-3 rounded-md border border-slate/15 bg-off-white p-3">
+    <div data-founder-tools-open className="flex w-full flex-col gap-3 rounded-md border border-slate/15 bg-off-white p-3">
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" disabled={busy} onClick={() => act('signin_link')}>
           Sign-in link

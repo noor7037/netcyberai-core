@@ -2,6 +2,14 @@
 // Foundational classes use short, play-led topics and formative checks without pass gates or chapter exams.
 // Older classes retain their current reader flow. English or Hindi, read aloud, offline-friendly, progress on this device.
 (() => {
+  // C657: the lesson fonts load beside the reader, not in front of it (a stylesheet in the page's head held this script
+  // back until Google's servers answered); the text shows at once in the phone's font and changes when they arrive.
+  try {
+    const fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap';
+    document.head.appendChild(fonts);
+  } catch (e) {}
   const app = document.getElementById('app');
   const ROOT = 'content/';
   const STORE = 'nca.reader.v1.';
@@ -110,6 +118,7 @@
     chRead: { en: 'Chapter read so far', hi: 'चैप्टर अब तक' },
     yourTurn: { en: 'Your turn. Answer, then tap the speaker to go on.', hi: 'अब तुम्हारी बारी। जवाब दो, फिर आगे सुनने के लिए स्पीकर दबाओ।' },
     endTopic: { en: 'That is the whole topic. Try the check below.', hi: 'पूरा टॉपिक हो गया। अब नीचे चेक करके देखो।' },
+    wrong: { en: 'Found a mistake? Tell our teacher', hi: 'कोई गलती दिखी? हमारे टीचर को बताओ' }, wrongSent: { en: 'Thank you. Our teacher can see which lesson it is.', hi: 'धन्यवाद। हमारे टीचर देख सकते हैं कि यह कौन सा पाठ है।' }, wrongFailed: { en: 'That did not send. Please try again later.', hi: 'यह भेजा नहीं जा सका। थोड़ी देर बाद फिर कोशिश करो।' },
     noVoice: { en: 'This phone cannot read aloud right now.', hi: 'इस फ़ोन पर अभी पढ़कर सुनाना नहीं हो पा रहा।' },
     pauseRead: { en: 'Pause reading', hi: 'पढ़ना रोको' },
   });
@@ -467,15 +476,42 @@
 
   // ---------- items ----------
   const letters = ['A', 'B', 'C', 'D'];
-  function optsHTML(o, id, chosen) {
-    return `<div class="opts" role="group">${o.options.map((op, i) => {
-      const cls = chosen == null ? '' : i === o.answer ? 'right' : i === chosen ? 'wrong' : '';
-      return `<button type="button" class="opt ${cls}" data-item="${esc(id)}" data-o="${i}" ${chosen != null ? 'disabled' : ''}><span class="k" aria-hidden="true">${letters[i]}</span><span ${L()}>${rt(op)}</span></button>`;
-    }).join('')}</div>${chosen != null ? whyHTML(o, chosen) : ''}`;
+  // choice order: start
+  // The choices of an item in an order of its own. Authors often put the right answers A, B, C, D in turn down a check,
+  // and a child learns to read the answer off its place. The order comes from the item's id with the check's attempt,
+  // so it holds while the child answers and changes with a fresh check. Each button keeps the choice's place in the file
+  // (data-o), so the answer kept, scored and sent to the app is the file's own. Choices that point at the others ("all of
+  // the above", "A and C", "इनमें से कोई नहीं"), the fixed assertion–reason choices and a pair stay as written.
+  const CHOICE_FIXED = /\b(all|none|both|neither|any) of (the )?(above|these|them|those)\b|\b[a-d] (and|&|or) [a-d]\b|उपर्युक्त|उपरोक्त|ऊपर के|ऊपर दि|इनमें से|इन सभी|इन दोनों/i;
+  function choiceOrder(options, id, fixed) {
+    const at = options.map((_, i) => i);
+    const words = (op) => (op && typeof op === 'object' ? Object.values(op).join(' ') : String(op == null ? '' : op));
+    if (fixed || at.length < 3 || options.some((op) => CHOICE_FIXED.test(words(op)))) return at;
+    let h = 2166136261;
+    for (let k = 0; k < id.length; k++) { h ^= id.charCodeAt(k); h = Math.imul(h, 16777619); }
+    const next = () => {
+      h = (h + 0x9e3779b9) | 0;
+      let z = h;
+      z = Math.imul(z ^ (z >>> 16), 0x85ebca6b); z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35); z ^= z >>> 16;
+      return (z >>> 0) / 4294967296;
+    };
+    for (let i = at.length - 1; i > 0; i--) {
+      const j = Math.floor(next() * (i + 1));
+      const x = at[i]; at[i] = at[j]; at[j] = x;
+    }
+    return at;
   }
-  function whyHTML(o, chosen) {
+  // choice order: end
+  function optsHTML(o, id, chosen) {
+    const at = choiceOrder(o.options, id, o.options === U.arOpts);
+    return `<div class="opts" role="group">${at.map((i, k) => {
+      const cls = chosen == null ? '' : i === o.answer ? 'right' : i === chosen ? 'wrong' : '';
+      return `<button type="button" class="opt ${cls}" data-item="${esc(id)}" data-o="${i}" ${chosen != null ? 'disabled' : ''}><span class="k" aria-hidden="true">${letters[k]}</span><span ${L()}>${rt(o.options[i])}</span></button>`;
+    }).join('')}</div>${chosen != null ? whyHTML(o, chosen, at) : ''}`;
+  }
+  function whyHTML(o, chosen, at) {
     const ok = chosen === o.answer;
-    return `<div class="why" aria-live="polite"><p class="${ok ? 'ok' : 'no'}">${esc(t(ok ? U.right : U.notQuite))}</p>${ok ? '' : `<p><b>${esc(t(U.yourPick))} (${letters[chosen]}):</b> ${rt(o.why[chosen])}</p>`}<p><b>${esc(t(U.correctIs))} (${letters[o.answer]}):</b> ${rt(o.why[o.answer])}</p></div>`;
+    return `<div class="why" aria-live="polite"><p class="${ok ? 'ok' : 'no'}">${esc(t(ok ? U.right : U.notQuite))}</p>${ok ? '' : `<p><b>${esc(t(U.yourPick))} (${letters[at.indexOf(chosen)]}):</b> ${rt(o.why[chosen])}</p>`}<p><b>${esc(t(U.correctIs))} (${letters[at.indexOf(o.answer)]}):</b> ${rt(o.why[o.answer])}</p></div>`;
   }
   function itemHTML(it, ns) {
     const id = `${ns}:${it.id}`;
@@ -493,6 +529,15 @@
     return `<div class="item written" data-box="${esc(id)}"><p class="qq" ${L()}>${rt(it.q)} <span class="chip">${it.marks} ${esc(t(U.marks))}</span></p>
       <label class="sr" for="ta-${esc(id)}">${esc(t(U.writeHere))}</label><textarea id="ta-${esc(id)}" data-ta="${esc(id)}" placeholder="${esc(t(U.writeHere))}">${esc(st.text || '')}</textarea>
       ${st.shown ? `<div class="answer"><b>${esc(t(U.model))}:</b> <span ${L()}>${rt(it.model)}</span></div><div class="rubric"><p class="mini">${esc(t(U.tick))}</p>${it.rubric.map((r, i) => `<label><input type="checkbox" data-rub="${esc(id)}" data-i="${i}" ${st.ticks && st.ticks[i] ? 'checked' : ''}><span ${L()}>${rt(r)}</span></label>`).join('')}</div>` : `<div class="row"><button type="button" class="btn" data-model="${esc(id)}">${esc(t(U.showModel))}</button></div>`}</div>`;
+  }
+  // The chosen option of each choice item (and each case part) of a check: numbers only, never a written answer.
+  function checkAnswers(c) {
+    const out = [];
+    c.items.forEach((it) => {
+      if (it.type === 'mcq' || it.type === 'ar') out.push({ id: it.id, choice: S.answers[`${c.ns}:${it.id}`] });
+      else if (it.type === 'case') it.parts.forEach((p, i) => out.push({ id: `${it.id}#${i}`, choice: S.answers[`${c.ns}:${it.id}#${i}`] }));
+    });
+    return out.filter((a) => Number.isInteger(a.choice));
   }
   function itemScore(it, ns) {
     const id = `${ns}:${it.id}`;
@@ -647,7 +692,8 @@
 
   // ---------- gates ----------
   const passed = (id) => !!P().passed[id];
-  const unlocked = (i) => S.ch.class <= 2 || S.parentOpen || i === 0 || passed(S.ch.topics[i - 1].id);
+  // The lesson the app's link names (today's plan, a search, a lesson coming back) opens even when the one before it is not passed.
+  const unlocked = (i) => S.ch.class <= 2 || S.parentOpen || i === 0 || passed(S.ch.topics[i - 1].id) || S.asked === `${S.ch.chapter_key}~${S.ch.topics[i].id}`;
   const allPassed = () => S.ch.topics.every((x) => passed(x.id));
 
   // ---------- views ----------
@@ -768,10 +814,26 @@
     const body = `<header class="card"><div class="eyebrow">${esc(t(U.topic))} ${S.ti + 1} · ${tp.minutes} ${esc(t(U.min))}</div><h1 style="font-size:1.45rem" ${L()}>${esc(t(tp.title))}</h1><details class="outc"><summary>${esc(t(U.bigIdea))}</summary><ul class="pts">${tp.outcomes.map((o) => `<li ${L()}>${rt(o)}</li>`).join('')}</ul></details>
         <div class="row"><div class="lang" role="group" aria-label="mode" style="border-color:var(--line)"><button type="button" data-mode="teach" aria-pressed="${S.mode === 'teach'}" style="color:var(--ink)">${esc(t(U.teach))}</button><button type="button" data-mode="read" aria-pressed="${S.mode === 'read'}" style="color:var(--ink)">${esc(t(U.read))}</button></div></div>${readBar(tp.id, topicShare(tp))}</header>
       ${tp.steps.slice(0, n).map((s, si) => stepHTML(s, si, tp)).join('')}
-      ${allShown ? checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}`;
+      ${allShown ? checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}${wrongHTML(tp)}`;
     const y = window.scrollY;
     layout(body, tp);
     if (!top) window.scrollTo({ top: y, behavior: 'auto' });
+  }
+  // "Found a mistake?" (C649): one tap, only where the Family app's page is there to send it. The page answers 'wrongsent'.
+  // Kept by chapter and lesson: every chapter has a t01.
+  function wrongHTML(tp) {
+    if (!S.host || !S.canReport) return '';
+    return `<div class="row" data-wrongbox aria-live="polite" style="margin-top:16px">${wrongInner(tp)}</div>`;
+  }
+  function wrongInner(tp) {
+    const st = (S.wrong || {})[`${S.ch.chapter_key}.${tp.id}`];
+    if (st === 'sent') return `<p class="mini">${esc(t(U.wrongSent))}</p>`;
+    return `<button type="button" class="btn" data-wrong ${st === 'sending' ? 'disabled' : ''}>${esc(t(U.wrong))}</button>${st === 'failed' ? `<p class="mini">${esc(t(U.wrongFailed))}</p>` : ''}`;
+  }
+  function setWrong(chapter, id, st) {
+    S.wrong = Object.assign({}, S.wrong, { [`${chapter}.${id}`]: st });
+    const tp = S.view === 'topic' && S.ch ? S.ch.topics[S.ti] : null, box = document.querySelector('[data-wrongbox]');
+    if (tp && box) box.innerHTML = wrongInner(tp);
   }
   function revealNext() {
     const tp = S.ch.topics[S.ti];
@@ -811,6 +873,9 @@
     const got = scores.reduce((a, s) => a + s.got, 0);
     let res = '';
     if (finished) {
+      // The library link (docs/50 §1a): framed in the Family app, the finished check's chosen options go to the app once,
+      // which has the server score them from this chapter's file and keep them as the child's checked answers.
+      if (S.host && !c.sent) { c.sent = true; post({ type: 'checked', chapter: S.ch.chapter_key, topic: tp.id, answers: checkAnswers(c) }); }
       const ok = got >= tp.check.pass;
       if ((foundation || ok) && !passed(tp.id)) { P().passed[tp.id] = Date.now(); save(); }
       const message = foundation ? U.formativeDone : (ok ? U.passed : U.again);
@@ -929,6 +994,7 @@
     if (d.nexttopic !== undefined) return openTopic(S.ti + 1);
     if (d.prevtopic !== undefined) return openTopic(S.ti - 1);
     if (d.mode) { sayHalt(); S.mode = d.mode; renderTopic(false); return sayStart(); }
+    if (d.wrong !== undefined) { const id = S.ch.topics[S.ti].id; setWrong(S.ch.chapter_key, id, 'sending'); return post({ type: 'wrong', chapter: S.ch.chapter_key, topic: id }); }
     if (d.continue !== undefined) return revealNext();
     if (d.listen !== undefined) return sayToggle();
     if (d.jump !== undefined) { closeSheet(); const tgt = d.jump === 'check' ? document.getElementById('check') : document.getElementById(`step-${d.jump}`); if (tgt) tgt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); else if (d.jump === 'check') { S.mode = 'read'; renderTopic(false); const c = document.getElementById('check'); if (c) c.scrollIntoView(); } return; }
@@ -981,10 +1047,12 @@
       if (m.type === 'hello') {
         S.host = true; S.tutor = !!m.tutor;
         const nm = cleanName(m.name);
-        if (nm !== S.name) { S.name = nm; if (S.view === 'overview') overview(); else if (S.view === 'topic') renderTopic(false); }
+        const canReport = m.report === true;
+        if (nm !== S.name || canReport !== !!S.canReport) { S.name = nm; S.canReport = canReport; if (S.view === 'overview') overview(); else if (S.view === 'topic') renderTopic(false); }
         if (S.bar) topbar(S.bar); whereAmI(); postState();
       }
       else if (m.type === 'now') onNow(m.id, m.i, m.word || null);
+      else if (m.type === 'wrongsent' && typeof m.chapter === 'string' && typeof m.topic === 'string') setWrong(m.chapter, m.topic, m.ok === true ? 'sent' : 'failed');
       else if (m.type === 'end') onEnd(m.id);
       else if (m.type === 'novoice') { if (Say.on) sayHalt(true); toast(U.noVoice); }
       else if (m.type === 'stopped') { if (m.id === Say.id && Say.on) sayHalt(true); }
@@ -1013,10 +1081,11 @@
   const h = decodeURIComponent(location.hash.slice(1));
   if (h) {
     const [file, sub] = h.split('~');
-    loadIndex().then(() => openChapter(file + '.json', null)).then(() => {
+    // C657: the book's list and the chapter are asked for together; the chapter does not wait for the list.
+    Promise.all([loadIndex().catch(() => null), openChapter(file + '.json', null)]).then(() => {
       if (!S.ch) return;
       if (sub === 'test') openTest();
-      else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0 && unlocked(i)) openTopic(i); }
+      else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0) { S.asked = `${S.ch.chapter_key}~${sub}`; openTopic(i); } }
     }).catch(() => home());
   } else home();
 })();

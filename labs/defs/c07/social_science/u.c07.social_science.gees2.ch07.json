@@ -93,67 +93,60 @@
   {
    "id": "c07-social_science-gees2-ch07-types",
    "topic": "7.1",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
     "en": "Kinds of infrastructure",
     "hi": "बुनियादी ढाँचे के प्रकार"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "assign",
+    "desks": [
      {
       "id": "transport",
       "label": {
        "en": "Transport",
        "hi": "परिवहन"
-      }
+      },
+      "icon": "rail"
      },
      {
       "id": "comm",
       "label": {
        "en": "Communication",
        "hi": "संचार"
-      }
+      },
+      "icon": "tower"
      },
      {
       "id": "energy",
       "label": {
        "en": "Energy and water",
        "hi": "ऊर्जा और जल"
-      }
+      },
+      "icon": "bolt"
      },
      {
       "id": "social",
       "label": {
        "en": "Social",
        "hi": "सामाजिक"
-      }
+      },
+      "icon": "school"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "metro",
       "text": {
        "en": "A metro train line",
        "hi": "मेट्रो रेल लाइन"
       },
-      "bin": "transport",
+      "desk": "transport",
       "why": {
        "en": "Metros and railways carry people and goods from place to place.",
        "hi": "मेट्रो और रेल लोगों और सामान को एक जगह से दूसरी जगह ले जाती हैं।"
-      }
-     },
-     {
-      "id": "bridge",
-      "text": {
-       "en": "A bridge over a river",
-       "hi": "नदी पर पुल"
-      },
-      "bin": "transport",
-      "why": {
-       "en": "Bridges are part of the transport network that joins places.",
-       "hi": "पुल उस परिवहन तंत्र का भाग हैं जो स्थानों को जोड़ता है।"
       }
      },
      {
@@ -162,22 +155,10 @@
        "en": "A mobile phone tower",
        "hi": "मोबाइल फ़ोन टावर"
       },
-      "bin": "comm",
+      "desk": "comm",
       "why": {
        "en": "Towers carry calls and data, so they belong to communication.",
        "hi": "टावर कॉल और डेटा पहुँचाते हैं, इसलिए वे संचार का भाग हैं।"
-      }
-     },
-     {
-      "id": "fibre",
-      "text": {
-       "en": "Fibre cables under the road",
-       "hi": "सड़क के नीचे फ़ाइबर केबल"
-      },
-      "bin": "comm",
-      "why": {
-       "en": "Cables carry internet and messages across the country.",
-       "hi": "केबल पूरे देश में इंटरनेट और संदेश पहुँचाते हैं।"
       }
      },
      {
@@ -186,22 +167,10 @@
        "en": "A solar power park",
        "hi": "सौर ऊर्जा पार्क"
       },
-      "bin": "energy",
+      "desk": "energy",
       "why": {
        "en": "Solar parks make electricity, which is part of energy infrastructure.",
        "hi": "सौर पार्क बिजली बनाते हैं, जो ऊर्जा ढाँचे का भाग है।"
-      }
-     },
-     {
-      "id": "pipe",
-      "text": {
-       "en": "A pipeline that brings drinking water",
-       "hi": "पीने का पानी लाने वाली पाइपलाइन"
-      },
-      "bin": "energy",
-      "why": {
-       "en": "Water pipelines are utilities, like power lines.",
-       "hi": "पानी की पाइपलाइनें बिजली की लाइनों की तरह उपयोगिताएँ हैं।"
       }
      },
      {
@@ -210,10 +179,46 @@
        "en": "A government school",
        "hi": "सरकारी स्कूल"
       },
-      "bin": "social",
+      "desk": "social",
       "why": {
        "en": "Schools support the wellbeing and growth of people, so they are social infrastructure.",
        "hi": "स्कूल लोगों की भलाई और विकास में मदद करते हैं, इसलिए वे सामाजिक ढाँचा हैं।"
+      }
+     },
+     {
+      "id": "bridge",
+      "text": {
+       "en": "A bridge over a river",
+       "hi": "नदी पर पुल"
+      },
+      "desk": "transport",
+      "why": {
+       "en": "Bridges are part of the transport network that joins places.",
+       "hi": "पुल उस परिवहन तंत्र का भाग हैं जो स्थानों को जोड़ता है।"
+      }
+     },
+     {
+      "id": "fibre",
+      "text": {
+       "en": "Fibre cables under the road",
+       "hi": "सड़क के नीचे फ़ाइबर केबल"
+      },
+      "desk": "comm",
+      "why": {
+       "en": "Cables carry internet and messages across the country.",
+       "hi": "केबल पूरे देश में इंटरनेट और संदेश पहुँचाते हैं।"
+      }
+     },
+     {
+      "id": "pipe",
+      "text": {
+       "en": "A pipeline that brings drinking water",
+       "hi": "पीने का पानी लाने वाली पाइपलाइन"
+      },
+      "desk": "energy",
+      "why": {
+       "en": "Water pipelines are utilities, like power lines.",
+       "hi": "पानी की पाइपलाइनें बिजली की लाइनों की तरह उपयोगिताएँ हैं।"
       }
      },
      {
@@ -222,67 +227,80 @@
        "en": "A health centre",
        "hi": "स्वास्थ्य केंद्र"
       },
-      "bin": "social",
+      "desk": "social",
       "why": {
        "en": "Hospitals and health centres are social infrastructure.",
        "hi": "अस्पताल और स्वास्थ्य केंद्र सामाजिक ढाँचा हैं।"
       }
      }
-    ]
+    ],
+    "title": {
+     "en": "What kind of infrastructure?",
+     "hi": "किस तरह का बुनियादी ढाँचा?"
+    }
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Infrastructure is the basic systems a country needs: transport, communication, energy and water, and social services like schools and hospitals.",
+      "hi": "बुनियादी ढाँचा वे बुनियादी व्यवस्थाएँ हैं जो देश को चाहिए: परिवहन, संचार, ऊर्जा और पानी, और स्कूल-अस्पताल जैसी सामाजिक सेवाएँ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:transport",
+     "expect": "placed:metro",
+     "say": {
+      "en": "A metro train line.",
+      "hi": "मेट्रो रेल लाइन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:comm",
+     "expect": "placed:tower",
+     "say": {
+      "en": "A mobile phone tower.",
+      "hi": "मोबाइल फ़ोन टावर।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Imagine waking up with no roads, no power, no phone signal and no water in the tap. What are you missing?",
-      "hi": "सोचो कि उठने पर न सड़क है, न बिजली, न फ़ोन सिग्नल, न नल में पानी। तुम किस चीज़ की कमी महसूस कर रहे हो?"
+      "en": "A solar power park: which kind is it?",
+      "hi": "सौर ऊर्जा पार्क: यह किस तरह का है?"
      },
      "options": [
       {
-       "id": "infra",
-       "en": "Infrastructure",
-       "hi": "बुनियादी ढाँचा (इन्फ्रास्ट्रक्चर)"
+       "id": "energy",
+       "en": "Energy and water",
+       "hi": "ऊर्जा और पानी"
       },
       {
-       "id": "luck",
-       "en": "Just a little luck",
-       "hi": "बस थोड़ी क़िस्मत"
+       "id": "social",
+       "en": "Social",
+       "hi": "सामाजिक"
       }
      ],
-     "answer": "infra"
+     "answer": "energy"
     },
     {
      "kind": "do",
-     "target": "card:metro",
-     "expect": "correct:metro",
+     "target": "put:energy",
+     "expect": "placed:solar",
      "say": {
-      "en": "Place the metro card.",
-      "hi": "मेट्रो का कार्ड रखो।"
+      "en": "Send the solar park to its board.",
+      "hi": "सौर पार्क को उसके बोर्ड पर भेजो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:tower",
-     "expect": "correct:tower",
+     "target": "put:social",
+     "expect": "placed:school",
      "say": {
-      "en": "Place the phone tower card.",
-      "hi": "फ़ोन टावर का कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the other cards and press check.",
-      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Infrastructure is the network of structures that keeps cities and villages working. Transport joins places, communication joins people, energy and water supply keep life running, and schools and hospitals are social infrastructure that support wellbeing. Good infrastructure helps trade, jobs, tourism, emergencies and defence.",
-      "hi": "बुनियादी ढाँचा उन संरचनाओं का जाल है जो शहरों और गाँवों को चलाता है। परिवहन स्थानों को जोड़ता है, संचार लोगों को, ऊर्जा और जल जीवन चलाते हैं, और स्कूल-अस्पताल सामाजिक ढाँचा हैं जो भलाई बढ़ाते हैं। अच्छा ढाँचा व्यापार, रोज़गार, पर्यटन, आपदा-सहायता और सुरक्षा में मदद करता है।"
+      "en": "A government school.",
+      "hi": "एक सरकारी स्कूल।"
      }
     },
     {
@@ -290,83 +308,47 @@
      "items": [
       {
        "q": {
-        "en": "A new highway is built near a village. What is one likely benefit?",
-        "hi": "गाँव के पास नया राजमार्ग बनता है। एक संभावित लाभ क्या है?"
+        "en": "Why are schools and hospitals called social infrastructure?",
+        "hi": "स्कूल और अस्पताल को सामाजिक बुनियादी ढाँचा क्यों कहते हैं?"
        },
        "options": [
         {
-         "en": "Farmers can reach markets faster",
-         "hi": "किसान जल्दी बाज़ार पहुँच सकते हैं"
+         "en": "They build people’s health and skills",
+         "hi": "ये लोगों का स्वास्थ्य और कौशल बनाते हैं"
         },
         {
-         "en": "Markets move farther away",
-         "hi": "बाज़ार और दूर चले जाते हैं"
+         "en": "They carry goods",
+         "hi": "ये सामान ढोते हैं"
         },
         {
-         "en": "Crops spoil sooner",
-         "hi": "फ़सलें जल्दी ख़राब होती हैं"
+         "en": "They make electricity",
+         "hi": "ये बिजली बनाते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Good roads cut travel time, so goods reach markets fresher and people reach hospitals sooner.",
-        "hi": "अच्छी सड़कें यात्रा का समय घटाती हैं, इसलिए सामान ताज़ा पहुँचता है और लोग जल्दी अस्पताल पहुँचते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "A road brings markets closer in time, not farther.",
-         "hi": "सड़क बाज़ारों को समय में पास लाती है, दूर नहीं।"
+         "en": "Carrying goods is transport.",
+         "hi": "सामान ढोना परिवहन है।"
         },
         {
-         "en": "Faster transport reduces spoiling.",
-         "hi": "तेज़ परिवहन से ख़राब होना घटता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which one is social infrastructure?",
-        "hi": "सामाजिक ढाँचा कौन-सा है?"
-       },
-       "options": [
-        {
-         "en": "A library",
-         "hi": "पुस्तकालय"
-        },
-        {
-         "en": "A fibre cable",
-         "hi": "फ़ाइबर केबल"
-        },
-        {
-         "en": "A cargo ship",
-         "hi": "मालवाहक जहाज़"
+         "en": "Making electricity is energy.",
+         "hi": "बिजली बनाना ऊर्जा है।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "Libraries, schools and hospitals serve people's learning and health.",
-        "hi": "पुस्तकालय, स्कूल और अस्पताल लोगों की शिक्षा और सेहत की सेवा करते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A cable carries data; it is communication infrastructure.",
-         "hi": "केबल डेटा ले जाता है; वह संचार ढाँचा है।"
-        },
-        {
-         "en": "A ship carries goods; it is transport.",
-         "hi": "जहाज़ सामान ले जाता है; वह परिवहन है।"
-        }
-       ]
+        "en": "Social infrastructure serves people directly, through education and health care.",
+        "hi": "सामाजिक बुनियादी ढाँचा शिक्षा और स्वास्थ्य के ज़रिए सीधे लोगों की सेवा करता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Walk through your area in your mind. Name one thing in each of the four boxes that you saw this week.",
-      "hi": "अपने इलाक़े में मन से घूमो। इस हफ़्ते देखी हुई हर खाने की एक-एक चीज़ बताओ।"
+      "en": "Sort the remaining cards.",
+      "hi": "बाक़ी कार्ड छाँटो।"
      }
     }
    ]
@@ -374,60 +356,52 @@
   {
    "id": "c07-social_science-gees2-ch07-roads",
    "topic": "7.2",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
     "en": "Local roads, state highways and national highways",
     "hi": "स्थानीय सड़कें, राज्य राजमार्ग और राष्ट्रीय राजमार्ग"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "assign",
+    "desks": [
      {
       "id": "local",
       "label": {
        "en": "Local road",
        "hi": "स्थानीय सड़क"
-      }
+      },
+      "icon": "road"
      },
      {
       "id": "state",
       "label": {
        "en": "State highway",
        "hi": "राज्य राजमार्ग"
-      }
+      },
+      "icon": "map"
      },
      {
       "id": "national",
       "label": {
        "en": "National highway or expressway",
        "hi": "राष्ट्रीय राजमार्ग या एक्सप्रेसवे"
-      }
+      },
+      "icon": "highway"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "school",
       "text": {
        "en": "The lane to school and the hospital",
        "hi": "स्कूल और अस्पताल जाने वाली गली"
       },
-      "bin": "local",
+      "desk": "local",
       "why": {
        "en": "Local roads near our homes serve everyday needs.",
        "hi": "घरों के पास की स्थानीय सड़कें रोज़ की ज़रूरतें पूरी करती हैं।"
-      }
-     },
-     {
-      "id": "farm",
-      "text": {
-       "en": "The road a farmer uses to carry crops to the nearby market",
-       "hi": "वह सड़क जिससे किसान फ़सल पास के बाज़ार ले जाता है"
-      },
-      "bin": "local",
-      "why": {
-       "en": "Local roads link fields to markets.",
-       "hi": "स्थानीय सड़कें खेतों को बाज़ारों से जोड़ती हैं।"
       }
      },
      {
@@ -436,34 +410,46 @@
        "en": "Joins towns and districts inside one state",
        "hi": "एक राज्य के भीतर कस्बों और ज़िलों को जोड़ता है"
       },
-      "bin": "state",
+      "desk": "state",
       "why": {
        "en": "State highways link places within a state.",
        "hi": "राज्य राजमार्ग राज्य के भीतर के स्थानों को जोड़ते हैं।"
       }
      },
      {
-      "id": "pwd",
-      "text": {
-       "en": "Built and kept up by the State's public works department",
-       "hi": "राज्य के लोक निर्माण विभाग द्वारा बना और संभाला जाता है"
-      },
-      "bin": "state",
-      "why": {
-       "en": "States build and maintain their highways through public works departments.",
-       "hi": "राज्य अपने राजमार्ग लोक निर्माण विभागों से बनवाते और संभालते हैं।"
-      }
-     },
-     {
       "id": "nh44",
       "text": {
-       "en": "NH44: 4,112 km from Srinagar to Kanyakumari",
-       "hi": "एन.एच.44: श्रीनगर से कन्याकुमारी तक 4,112 किमी"
+       "en": "NH44, the longest national highway, from Srinagar to Kanyakumari",
+       "hi": "एनएच44, सबसे लंबा राष्ट्रीय राजमार्ग, श्रीनगर से कन्याकुमारी तक"
       },
-      "bin": "national",
+      "desk": "national",
       "why": {
        "en": "NH44 is the longest national highway in India.",
        "hi": "एन.एच.44 भारत का सबसे लंबा राष्ट्रीय राजमार्ग है।"
+      }
+     },
+     {
+      "id": "farm",
+      "text": {
+       "en": "The road a farmer uses to carry crops to the nearby market",
+       "hi": "वह सड़क जिससे किसान फ़सल पास के बाज़ार ले जाता है"
+      },
+      "desk": "local",
+      "why": {
+       "en": "Local roads link fields to markets.",
+       "hi": "स्थानीय सड़कें खेतों को बाज़ारों से जोड़ती हैं।"
+      }
+     },
+     {
+      "id": "pwd",
+      "text": {
+       "en": "Built and kept up by the State's public works department",
+       "hi": "राज्य के लोक निर्माण विभाग के ज़रिए बना और संभाला जाता है"
+      },
+      "desk": "state",
+      "why": {
+       "en": "States build and maintain their highways through public works departments.",
+       "hi": "राज्य अपने राजमार्ग लोक निर्माण विभागों से बनवाते और संभालते हैं।"
       }
      },
      {
@@ -472,7 +458,7 @@
        "en": "Golden Quadrilateral: Delhi, Mumbai, Chennai, Kolkata",
        "hi": "स्वर्णिम चतुर्भुज: दिल्ली, मुंबई, चेन्नई, कोलकाता"
       },
-      "bin": "national",
+      "desk": "national",
       "why": {
        "en": "It connects four of India's major cities.",
        "hi": "यह भारत के चार प्रमुख शहरों को जोड़ता है।"
@@ -482,9 +468,9 @@
       "id": "central",
       "text": {
        "en": "Built and maintained by the central government",
-       "hi": "केंद्र सरकार द्वारा बनाया और संभाला जाता है"
+       "hi": "केंद्र सरकार के ज़रिए बनाया और संभाला जाता है"
       },
-      "bin": "national",
+      "desk": "national",
       "why": {
        "en": "National highways and expressways are a Union responsibility.",
        "hi": "राष्ट्रीय राजमार्ग और एक्सप्रेसवे केंद्र की ज़िम्मेदारी हैं।"
@@ -496,67 +482,71 @@
        "en": "A super-fast road linking cities across states",
        "hi": "राज्यों के पार शहरों को जोड़ने वाली अति तीव्र सड़क"
       },
-      "bin": "national",
+      "desk": "national",
       "why": {
        "en": "Expressways are like super-fast roads across states.",
        "hi": "एक्सप्रेसवे राज्यों के पार जाने वाली अति तीव्र सड़कें हैं।"
       }
      }
-    ]
+    ],
+    "title": {
+     "en": "Which kind of road?",
+     "hi": "कौन-सी सड़क?"
+    }
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Roads form a network: local roads inside villages and towns, state highways across a state, and national highways and expressways across the country.",
+      "hi": "सड़कें एक जाल बनाती हैं: गाँवों और कस्बों के अंदर स्थानीय सड़कें, राज्य के अंदर राज्य राजमार्ग, और पूरे देश में राष्ट्रीय राजमार्ग और एक्सप्रेसवे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:local",
+     "expect": "placed:school",
+     "say": {
+      "en": "The lane to school and the hospital.",
+      "hi": "स्कूल और अस्पताल की गली।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:state",
+     "expect": "placed:districts",
+     "say": {
+      "en": "A road joining towns and districts inside one state.",
+      "hi": "एक राज्य के अंदर कस्बों और ज़िलों को जोड़ने वाली सड़क।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Who do you think builds and looks after the big highways that join cities in different states?",
-      "hi": "अलग-अलग राज्यों के शहरों को जोड़ने वाले बड़े राजमार्ग कौन बनाता और संभालता है?"
+      "en": "NH44 runs from Srinagar to Kanyakumari. Who builds and maintains it?",
+      "hi": "एनएच44 श्रीनगर से कन्याकुमारी तक जाता है। इसे कौन बनाता और रखता है?"
      },
      "options": [
       {
-       "id": "centre",
+       "id": "central",
        "en": "The central government",
        "hi": "केंद्र सरकार"
       },
       {
-       "id": "school",
-       "en": "Your school",
-       "hi": "तुम्हारा स्कूल"
+       "id": "village",
+       "en": "The village panchayat",
+       "hi": "ग्राम पंचायत"
       }
      ],
-     "answer": "centre"
+     "answer": "central"
     },
     {
      "kind": "do",
-     "target": "card:school",
-     "expect": "correct:school",
+     "target": "put:national",
+     "expect": "placed:nh44",
      "say": {
-      "en": "Place the card about the school lane.",
-      "hi": "स्कूल की गली वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:pwd",
-     "expect": "correct:pwd",
-     "say": {
-      "en": "Place the public works department card.",
-      "hi": "लोक निर्माण विभाग वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort all the cards and press check.",
-      "hi": "सारे कार्ड छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "India has the second-largest road network in the world. Local roads serve homes and fields. State highways join towns and districts of a state. National highways and expressways join cities across states and connect with railway stations, airports and ports. Highways cannot go everywhere, so bridges and tunnels help in forests, rivers and mountains.",
-      "hi": "भारत का सड़क जाल दुनिया में दूसरा सबसे बड़ा है। स्थानीय सड़कें घरों और खेतों की सेवा करती हैं। राज्य राजमार्ग राज्य के कस्बों और ज़िलों को जोड़ते हैं। राष्ट्रीय राजमार्ग और एक्सप्रेसवे राज्यों के पार शहरों को जोड़ते हैं और रेलवे स्टेशनों, हवाई अड्डों और बंदरगाहों से मिलते हैं। राजमार्ग हर जगह नहीं जा सकते, इसलिए जंगल, नदी और पहाड़ में पुल और सुरंगें मदद करती हैं।"
+      "en": "Send NH44 to its board.",
+      "hi": "एनएच44 को उसके बोर्ड पर भेजो।"
      }
     },
     {
@@ -564,83 +554,47 @@
      "items": [
       {
        "q": {
-        "en": "Which road would an ambulance use to get from a lane to the main road?",
-        "hi": "एम्बुलेंस गली से मुख्य सड़क तक जाने के लिए कौन-सी सड़क लेगी?"
+        "en": "Which four cities does the Golden Quadrilateral join?",
+        "hi": "स्वर्णिम चतुर्भुज किन चार शहरों को जोड़ता है?"
        },
        "options": [
         {
-         "en": "A local road",
-         "hi": "स्थानीय सड़क"
+         "en": "Delhi, Mumbai, Chennai, Kolkata",
+         "hi": "दिल्ली, मुंबई, चेन्नई, कोलकाता"
         },
         {
-         "en": "Only an expressway",
-         "hi": "केवल एक्सप्रेसवे"
+         "en": "Delhi, Jaipur, Agra, Lucknow",
+         "hi": "दिल्ली, जयपुर, आगरा, लखनऊ"
         },
         {
-         "en": "A railway track",
-         "hi": "रेल की पटरी"
+         "en": "Pune, Goa, Kochi, Madurai",
+         "hi": "पुणे, गोवा, कोच्चि, मदुरै"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Local roads begin every journey and connect to bigger roads.",
-        "hi": "हर यात्रा स्थानीय सड़क से शुरू होती है, जो बड़ी सड़कों से जुड़ती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Expressways do not reach every lane; local roads link to them.",
-         "hi": "एक्सप्रेसवे हर गली तक नहीं पहुँचते; स्थानीय सड़कें उनसे जोड़ती हैं।"
+         "en": "These are all in the north.",
+         "hi": "ये सब उत्तर में हैं।"
         },
         {
-         "en": "Ambulances are road vehicles.",
-         "hi": "एम्बुलेंस सड़क का वाहन है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who builds and maintains state highways?",
-        "hi": "राज्य राजमार्ग कौन बनाता और संभालता है?"
-       },
-       "options": [
-        {
-         "en": "The State, through its public works department",
-         "hi": "राज्य, अपने लोक निर्माण विभाग के ज़रिए"
-        },
-        {
-         "en": "Each villager separately",
-         "hi": "हर ग्रामीण अलग-अलग"
-        },
-        {
-         "en": "Only private companies",
-         "hi": "केवल निजी कंपनियाँ"
+         "en": "These are all in the west and south.",
+         "hi": "ये सब पश्चिम और दक्षिण में हैं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "States look after their own highways through public works departments.",
-        "hi": "राज्य अपने राजमार्गों की देखभाल लोक निर्माण विभागों से करते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A highway is too big for individuals to build.",
-         "hi": "राजमार्ग इतना बड़ा है कि व्यक्ति नहीं बना सकते।"
-        },
-        {
-         "en": "The book names the State's public works department as the builder.",
-         "hi": "पुस्तक राज्य के लोक निर्माण विभाग को निर्माता बताती है।"
-        }
-       ]
+        "en": "The Golden Quadrilateral links the four big metros: Delhi, Mumbai, Chennai and Kolkata.",
+        "hi": "स्वर्णिम चतुर्भुज चार बड़े महानगरों को जोड़ता है: दिल्ली, मुंबई, चेन्नई और कोलकाता।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find one local road, one state highway and one national highway near you. How do they connect?",
-      "hi": "अपने पास की एक स्थानीय सड़क, एक राज्य राजमार्ग और एक राष्ट्रीय राजमार्ग खोजो। वे कैसे जुड़ते हैं?"
+      "en": "Sort the remaining roads.",
+      "hi": "बाक़ी सड़कें छाँटो।"
      }
     }
    ]
@@ -648,146 +602,89 @@
   {
    "id": "c07-social_science-gees2-ch07-bridges",
    "topic": "7.3",
-   "template": "match",
+   "template": "map",
    "title": {
-    "en": "Bridges that join places",
-    "hi": "स्थानों को जोड़ने वाले पुल"
+    "en": "Remarkable bridges of India",
+    "hi": "भारत के अनोखे पुल"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "dhola",
-      "left": {
-       "en": "Dhola Sadiya Bridge (Bhupen Hazarika Setu)",
-       "hi": "ढोला सादिया पुल (भूपेन हज़ारिका सेतु)"
-      },
-      "right": {
-       "en": "Joins Assam and Arunachal Pradesh over the Lohit river",
-       "hi": "लोहित नदी पर असम और अरुणाचल प्रदेश को जोड़ता है"
-      },
-      "why": {
-       "en": "Before it, ferries stopped in floods. Now people travel all year, and four hours are saved.",
-       "hi": "इससे पहले बाढ़ में नावें बंद हो जाती थीं। अब साल भर यात्रा होती है और चार घंटे बचते हैं।"
-      }
-     },
-     {
-      "id": "root",
-      "left": {
-       "en": "Living root bridge",
-       "hi": "जीवित जड़ों का पुल"
-      },
-      "right": {
-       "en": "Grown from tree roots by the Khasi and Jaintia in Meghalaya",
-       "hi": "मेघालय में खासी और जैंतिया लोगों द्वारा पेड़ की जड़ों से उगाया गया"
-      },
-      "why": {
-       "en": "The roots are guided across streams and grow stronger over years. Some last hundreds of years.",
-       "hi": "जड़ों को धाराओं के पार मोड़ा जाता है और वे सालों में मज़बूत होती हैं। कुछ सैकड़ों साल टिकते हैं।"
-      }
-     },
-     {
-      "id": "chenab",
-      "left": {
-       "en": "Chenab Rail Bridge",
-       "hi": "चिनाब रेल पुल"
-      },
-      "right": {
-       "en": "The world's highest railway bridge, in Jammu & Kashmir",
-       "hi": "जम्मू-कश्मीर में दुनिया का सबसे ऊँचा रेलवे पुल"
-      },
-      "why": {
-       "en": "It carries trains across a deep river gorge.",
-       "hi": "यह गहरी नदी घाटी के ऊपर से रेलगाड़ियाँ ले जाता है।"
-      }
-     },
-     {
-      "id": "atal",
-      "left": {
-       "en": "Atal Setu",
-       "hi": "अटल सेतु"
-      },
-      "right": {
-       "en": "India's longest sea bridge, in Maharashtra",
-       "hi": "महाराष्ट्र में भारत का सबसे लंबा समुद्री पुल"
-      },
-      "why": {
-       "en": "It crosses the sea instead of going around it.",
-       "hi": "यह घूमकर जाने की जगह समुद्र के ऊपर से जाता है।"
-      }
-     },
-     {
-      "id": "tunnel",
-      "left": {
-       "en": "A tunnel",
-       "hi": "सुरंग"
-      },
-      "right": {
-       "en": "Lets a road or train pass through a mountain",
-       "hi": "पहाड़ के भीतर से सड़क या रेल निकालती है"
-      },
-      "why": {
-       "en": "Where highways cannot be built over steep mountains, tunnels give a way through.",
-       "hi": "जहाँ खड़े पहाड़ों पर राजमार्ग नहीं बन सकते, वहाँ सुरंगें रास्ता देती हैं।"
-      }
-     }
+    "base": "india",
+    "layers": [
+     "railways",
+     "rivers",
+     "states"
+    ],
+    "places": [
+     "chenab-bridge",
+     "meghalaya",
+     "assam",
+     "maharashtra"
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:chenab-bridge",
+     "expect": "located:chenab-bridge",
+     "say": {
+      "en": "Tap the Chenab bridge in Jammu and Kashmir, the highest railway bridge in the world.",
+      "hi": "जम्मू और कश्मीर में चिनाब पुल छुओ, दुनिया का सबसे ऊँचा रेल पुल।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:meghalaya",
+     "expect": "located:meghalaya",
+     "say": {
+      "en": "Tap Meghalaya, where Khasi and Jaintia people grow living bridges from tree roots.",
+      "hi": "मेघालय छुओ, जहाँ खासी और जैंतिया लोग पेड़ की जड़ों से जीवित पुल उगाते हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "A river floods every year and ferries stop. What could keep the road open all year?",
-      "hi": "नदी हर साल बाढ़ में आ जाती है और नावें बंद हो जाती हैं। साल भर रास्ता खुला रखने के लिए क्या हो सकता है?"
+      "en": "The Dhola Sadiya bridge crosses the Lohit river. Which two states does it join?",
+      "hi": "ढोला सादिया पुल लोहित नदी पार करता है। यह किन दो राज्यों को जोड़ता है?"
      },
      "options": [
       {
-       "id": "bridge",
-       "en": "A strong bridge",
-       "hi": "मज़बूत पुल"
+       "id": "ne",
+       "en": "Assam and Arunachal Pradesh",
+       "hi": "असम और अरुणाचल प्रदेश"
       },
       {
-       "id": "wait",
-       "en": "Wait for the flood to end",
-       "hi": "बाढ़ ख़त्म होने का इंतज़ार"
+       "id": "w",
+       "en": "Gujarat and Rajasthan",
+       "hi": "गुजरात और राजस्थान"
       }
      ],
-     "answer": "bridge"
+     "answer": "ne"
     },
     {
      "kind": "do",
-     "target": "left:dhola",
-     "expect": "matched:dhola",
+     "target": "place:assam",
+     "expect": "located:assam",
      "say": {
-      "en": "Match the Dhola Sadiya Bridge.",
-      "hi": "ढोला सादिया पुल को मिलाओ।"
+      "en": "Tap Assam. Before the bridge, ferries stopped during floods; now people can cross all year.",
+      "hi": "असम छुओ। पुल से पहले बाढ़ में नावें बंद हो जाती थीं; अब लोग साल भर पार जा सकते हैं।"
      }
     },
     {
      "kind": "do",
-     "target": "left:root",
-     "expect": "matched:root",
+     "target": "place:maharashtra",
+     "expect": "located:maharashtra",
      "say": {
-      "en": "Match the living root bridge.",
-      "hi": "जीवित जड़ों वाले पुल को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest and press check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Tap Maharashtra, where the Atal Setu, India’s longest sea bridge, crosses the sea at Mumbai.",
+      "hi": "महाराष्ट्र छुओ, जहाँ भारत का सबसे लंबा समुद्री पुल, अटल सेतु, मुंबई में समुद्र पार करता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Where highways cannot go, bridges and tunnels give access. The Dhola Sadiya Bridge keeps people, farmers' produce and medicines moving even during floods. Meghalaya's living root bridges are grown by local tribes from roots over many years, so they also carry cultural meaning across generations.",
-      "hi": "जहाँ राजमार्ग नहीं जा सकते वहाँ पुल और सुरंगें रास्ता देते हैं। ढोला सादिया पुल बाढ़ में भी लोगों, किसानों की उपज और दवाओं की आवाजाही चालू रखता है। मेघालय के जीवित जड़ों के पुल स्थानीय जनजातियाँ कई वर्षों में जड़ों से उगाती हैं, इसलिए वे पीढ़ियों को जोड़ने वाला सांस्कृतिक अर्थ भी रखते हैं।"
+      "en": "Bridges and tunnels save hours of travel and join places that rivers, valleys and the sea once cut off.",
+      "hi": "पुल और सुरंगें घंटों का सफ़र बचाते हैं और उन जगहों को जोड़ते हैं जिन्हें नदियाँ, घाटियाँ और समुद्र अलग कर देते थे।"
      }
     },
     {
@@ -795,83 +692,47 @@
      "items": [
       {
        "q": {
-        "en": "How did the Dhola Sadiya Bridge help farmers?",
-        "hi": "ढोला सादिया पुल से किसानों को क्या लाभ हुआ?"
+        "en": "What is special about the bridges of Meghalaya?",
+        "hi": "मेघालय के पुलों में क्या ख़ास है?"
        },
        "options": [
         {
-         "en": "Vegetables and fruits reach markets before they spoil",
-         "hi": "सब्ज़ियाँ और फल ख़राब होने से पहले बाज़ार पहुँचते हैं"
+         "en": "They are grown from living tree roots",
+         "hi": "ये पेड़ की जीवित जड़ों से उगाए जाते हैं"
         },
         {
-         "en": "It made the river flow faster",
-         "hi": "इससे नदी तेज़ बहने लगी"
+         "en": "They are made of glass",
+         "hi": "ये काँच के बने हैं"
         },
         {
-         "en": "It closed the road in floods",
-         "hi": "इससे बाढ़ में सड़क बंद हो गई"
+         "en": "They float on boats",
+         "hi": "ये नावों पर तैरते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The bridge cuts travel time and works all year, so fresh produce reaches the market.",
-        "hi": "पुल यात्रा का समय घटाता है और साल भर चलता है, इसलिए ताज़ी उपज बाज़ार पहुँचती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A bridge crosses a river; it does not change how the river flows.",
-         "hi": "पुल नदी को पार कराता है; उसके बहाव को नहीं बदलता।"
+         "en": "They are living, not glass.",
+         "hi": "ये जीवित हैं, काँच के नहीं।"
         },
         {
-         "en": "It keeps the road open in floods; ferries were the ones that stopped.",
-         "hi": "यह बाढ़ में सड़क खुली रखता है; नावें बंद होती थीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What is special about a living root bridge?",
-        "hi": "जीवित जड़ों वाले पुल की ख़ास बात क्या है?"
-       },
-       "options": [
-        {
-         "en": "It is grown from live tree roots and gets stronger with time",
-         "hi": "यह जीवित पेड़ की जड़ों से उगाया जाता है और समय के साथ मज़बूत होता है"
-        },
-        {
-         "en": "It is made of concrete in one day",
-         "hi": "यह एक दिन में कंक्रीट से बनता है"
-        },
-        {
-         "en": "It is built only by machines",
-         "hi": "यह केवल मशीनों से बनता है"
+         "en": "They are rooted to the river banks.",
+         "hi": "ये नदी के किनारों पर जड़े हैं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "The Khasi and Jaintia guide the roots with bamboo and palm trunks, and the bridge grows over years.",
-        "hi": "खासी और जैंतिया बाँस और ताड़ के तनों से जड़ों को राह देते हैं और पुल सालों में उगता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "It takes decades, not a day, and uses no concrete.",
-         "hi": "इसमें दशक लगते हैं, एक दिन नहीं, और कंक्रीट नहीं लगता।"
-        },
-        {
-         "en": "People nurture it by hand with local knowledge.",
-         "hi": "लोग स्थानीय ज्ञान से इसे हाथों से सँवारते हैं।"
-        }
-       ]
+        "en": "Local people guide tree roots across streams for years until they form strong bridges.",
+        "hi": "स्थानीय लोग सालों तक जड़ों को धारा के पार ले जाते हैं, जब तक वे मज़बूत पुल न बन जाएँ।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Why might a tunnel or a bridge matter more during floods, landslides or earthquakes?",
-      "hi": "बाढ़, भूस्खलन या भूकंप के समय पुल या सुरंग अधिक ज़रूरी क्यों हो सकते हैं?"
+      "en": "Switch on the railway layer and follow the lines.",
+      "hi": "रेल की परत चालू करो और लाइनों के साथ चलो।"
      }
     }
    ]
@@ -882,7 +743,7 @@
    "template": "timeline",
    "title": {
     "en": "From steam to Vande Bharat",
-    "hi": "भाप इंजन से वंदे भारत तक"
+    "hi": "भाप से वंदे भारत तक"
    },
    "minutes": 6,
    "level": "core",
@@ -959,14 +820,14 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which kind of engine came first in Indian railways?",
-      "hi": "भारतीय रेल में कौन-सा इंजन सबसे पहले आया?"
+      "en": "Which came first in India: diesel or electric locomotives?",
+      "hi": "भारत में पहले क्या आया: डीज़ल या बिजली के इंजन?"
      },
      "options": [
       {
-       "id": "steam",
-       "en": "Steam",
-       "hi": "भाप"
+       "id": "diesel",
+       "en": "Diesel",
+       "hi": "डीज़ल"
       },
       {
        "id": "electric",
@@ -974,15 +835,15 @@
        "hi": "बिजली"
       }
      ],
-     "answer": "steam"
+     "answer": "diesel"
     },
     {
      "kind": "do",
      "target": "event:start",
      "expect": "placed:start",
      "say": {
-      "en": "Place the start of railways in India first.",
-      "hi": "सबसे पहले भारत में रेलवे की शुरुआत रखो।"
+      "en": "Start with 1853, when the first passenger train ran in India.",
+      "hi": "1853 से शुरू करो, जब भारत में पहली यात्री रेल चली।"
      }
     },
     {
@@ -990,8 +851,8 @@
      "target": "event:steam",
      "expect": "placed:steam",
      "say": {
-      "en": "Next place the steam locomotive.",
-      "hi": "फिर भाप इंजन रखो।"
+      "en": "Then the steam locomotive F-734.",
+      "hi": "फिर भाप का इंजन एफ़-734।"
      }
     },
     {
@@ -999,8 +860,8 @@
      "target": "event:diesel",
      "expect": "placed:diesel",
      "say": {
-      "en": "Then the diesel locomotive.",
-      "hi": "फिर डीज़ल इंजन रखो।"
+      "en": "Then the diesel locomotive WDM-1.",
+      "hi": "फिर डीज़ल इंजन डब्ल्यूडीएम-1।"
      }
     },
     {
@@ -1008,24 +869,33 @@
      "target": "event:electric",
      "expect": "placed:electric",
      "say": {
-      "en": "Then the electric locomotive.",
-      "hi": "फिर बिजली का इंजन रखो।"
+      "en": "Then the electric locomotive WAM-4.",
+      "hi": "फिर बिजली का इंजन डब्ल्यूएएम-4।"
      }
     },
     {
      "kind": "do",
      "target": "event:vande",
+     "expect": "placed:vande",
+     "say": {
+      "en": "Last, the Vande Bharat train.",
+      "hi": "आख़िर में, वंदे भारत ट्रेन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
      "expect": "ordered",
      "say": {
-      "en": "Finish with the Vande Bharat train.",
-      "hi": "वंदे भारत ट्रेन के साथ पूरा करो।"
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Indian railways began in 1853 and moved from steam to diesel to electricity. Electric trains cause less pollution, and India aims to run all trains on electricity. Railways carry millions of passengers daily, give jobs to many people, and cargo trains use far less energy than road transport.",
-      "hi": "भारतीय रेल 1853 में शुरू हुई और भाप से डीज़ल और फिर बिजली तक पहुँची। बिजली की गाड़ियाँ कम प्रदूषण करती हैं, और भारत सभी गाड़ियाँ बिजली से चलाना चाहता है। रेल रोज़ करोड़ों यात्रियों को ले जाती है, बहुतों को रोज़गार देती है, और मालगाड़ियाँ सड़क परिवहन से कहीं कम ऊर्जा लेती हैं।"
+      "en": "Indian Railways grew from one short line to one of the largest networks in the world, carrying crores of people and huge loads of goods.",
+      "hi": "भारतीय रेल एक छोटी लाइन से बढ़कर दुनिया के सबसे बड़े जालों में से एक बनी, जो करोड़ों लोगों और भारी माल को ढोती है।"
      }
     },
     {
@@ -1033,83 +903,47 @@
      "items": [
       {
        "q": {
-        "en": "Why is switching to electric trains good for the environment?",
-        "hi": "बिजली की गाड़ियों पर जाना पर्यावरण के लिए अच्छा क्यों है?"
+        "en": "In which year did the first passenger train run in India?",
+        "hi": "भारत में पहली यात्री रेल किस साल चली?"
        },
        "options": [
         {
-         "en": "They cause less pollution than coal and diesel",
-         "hi": "वे कोयले और डीज़ल से कम प्रदूषण करती हैं"
+         "en": "1853",
+         "hi": "सन् 1853"
         },
         {
-         "en": "They make more smoke",
-         "hi": "वे ज़्यादा धुआँ करती हैं"
+         "en": "1957",
+         "hi": "सन् 1957"
         },
         {
-         "en": "They need no power at all",
-         "hi": "उन्हें बिल्कुल बिजली नहीं चाहिए"
+         "en": "2019",
+         "hi": "सन् 2019"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Burning coal and diesel pollutes the air, while electric trains avoid that smoke.",
-        "hi": "कोयला और डीज़ल जलाने से हवा प्रदूषित होती है, जबकि बिजली की गाड़ियों में वह धुआँ नहीं होता।"
-       },
        "wrong": [
         "",
         {
-         "en": "The opposite is true: electric trains make less smoke.",
-         "hi": "उलटा है: बिजली की गाड़ियाँ कम धुआँ करती हैं।"
+         "en": "1957 is the diesel locomotive.",
+         "hi": "1957 डीज़ल इंजन का साल है।"
         },
         {
-         "en": "They run on electricity, which still has to be produced.",
-         "hi": "वे बिजली से चलती हैं, जिसे बनाना पड़ता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why did the British introduce railways in 1853?",
-        "hi": "अंग्रेज़ों ने 1853 में रेलवे क्यों शुरू की?"
-       },
-       "options": [
-        {
-         "en": "To carry raw materials like cotton and tea to ports and to hold tighter control",
-         "hi": "कपास और चाय जैसे कच्चे माल को बंदरगाहों तक ले जाने और कड़ा नियंत्रण रखने के लिए"
-        },
-        {
-         "en": "Only to help Indian farmers",
-         "hi": "केवल भारतीय किसानों की मदद के लिए"
-        },
-        {
-         "en": "To stop trade",
-         "hi": "व्यापार रोकने के लिए"
+         "en": "2019 is Vande Bharat.",
+         "hi": "2019 वंदे भारत का साल है।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "Railways moved raw materials for export, carried British goods to Indian markets and helped move troops.",
-        "hi": "रेल ने निर्यात के लिए कच्चा माल पहुँचाया, ब्रिटिश सामान भारतीय बाज़ारों में पहुँचाया और सेना को तेज़ी से भेजा।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The main aim was British trade and control, though Indians later benefited.",
-         "hi": "मुख्य उद्देश्य ब्रिटिश व्यापार और नियंत्रण था, हालाँकि बाद में भारतीयों को लाभ हुआ।"
-        },
-        {
-         "en": "Railways increased trade; they did not stop it.",
-         "hi": "रेल ने व्यापार बढ़ाया, रोका नहीं।"
-        }
-       ]
+        "en": "The first passenger train in India ran in 1853.",
+        "hi": "भारत में पहली यात्री रेल 1853 में चली।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask an elder about their first train journey. Which engine pulled it?",
-      "hi": "किसी बड़े से उनकी पहली रेल यात्रा के बारे में पूछो। उसे कौन-सा इंजन खींच रहा था?"
+      "en": "Tap each event to read more.",
+      "hi": "हर घटना को छूकर और पढ़ो।"
      }
     }
    ]
@@ -1117,196 +951,157 @@
   {
    "id": "c07-social_science-gees2-ch07-modes",
    "topic": "7.5",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
-    "en": "Which transport suits the job?",
-    "hi": "किस काम के लिए कौन-सा परिवहन?"
+    "en": "Choosing the right transport",
+    "hi": "सही परिवहन चुनना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "air",
-      "label": {
-       "en": "Air",
-       "hi": "वायु"
-      }
-     },
-     {
-      "id": "ship",
-      "label": {
-       "en": "Ship",
-       "hi": "जहाज़"
-      }
-     },
-     {
-      "id": "rail",
-      "label": {
-       "en": "Train or metro",
-       "hi": "रेल या मेट्रो"
-      }
-     },
-     {
-      "id": "road",
-      "label": {
-       "en": "Road",
-       "hi": "सड़क"
-      }
-     }
-    ],
-    "cards": [
+    "mode": "transport",
+    "trips": [
      {
       "id": "vaccine",
       "text": {
-       "en": "Vaccines that must reach a far city in hours",
-       "hi": "टीके जो कुछ घंटों में दूर के शहर पहुँचने हैं"
+       "en": "Vaccines that must reach a city 2,000 km away within hours",
+       "hi": "टीके जिन्हें कुछ ही घंटों में 2,000 किमी दूर शहर पहुँचना है"
       },
-      "bin": "air",
+      "km": 2000,
+      "can": [
+       "air",
+       "rail",
+       "road"
+      ],
+      "best": "air",
       "why": {
-       "en": "Air cargo is fast, so it suits high-value or perishable goods like vaccines.",
-       "hi": "हवाई माल तेज़ है, इसलिए टीकों जैसे क़ीमती या जल्दी ख़राब होने वाले सामान के लिए ठीक है।"
+       "en": "Air is the fastest, and vaccines cannot wait.",
+       "hi": "हवाई रास्ता सबसे तेज़ है, और टीके इंतज़ार नहीं कर सकते।"
       }
      },
      {
-      "id": "flood",
+      "id": "cars",
       "text": {
-       "en": "Relief supplies for a flood-hit mountain area",
-       "hi": "बाढ़ग्रस्त पहाड़ी इलाक़े के लिए राहत सामग्री"
+       "en": "Hundreds of new cars sent to a country across the ocean",
+       "hi": "सैकड़ों नई गाड़ियाँ समुद्र पार के देश भेजनी हैं"
       },
-      "bin": "air",
+      "km": 6000,
+      "can": [
+       "ship",
+       "air"
+      ],
+      "best": "ship",
       "why": {
-       "en": "Aircraft can reach high mountains and hard terrain in disasters.",
-       "hi": "आपदा में विमान ऊँचे पहाड़ों और कठिन इलाक़ों तक पहुँच सकते हैं।"
+       "en": "Ships are slow but carry huge, heavy loads at the lowest cost.",
+       "hi": "जहाज़ धीमे हैं पर बहुत भारी माल सबसे कम ख़र्च में ले जाते हैं।"
       }
      },
      {
       "id": "coal",
       "text": {
-       "en": "Heavy goods like cars and cement sent overseas",
-       "hi": "कार और सीमेंट जैसा भारी सामान विदेश भेजना"
+       "en": "Coal for a power plant 900 km away",
+       "hi": "900 किमी दूर बिजलीघर के लिए कोयला"
       },
-      "bin": "ship",
+      "km": 900,
+      "can": [
+       "rail",
+       "road"
+      ],
+      "best": "rail",
       "why": {
-       "en": "Ships are the cheaper way to move heavy goods over long distances.",
-       "hi": "भारी सामान लंबी दूरी तक ले जाने का जहाज़ सस्ता तरीक़ा हैं।"
-      }
-     },
-     {
-      "id": "export",
-      "text": {
-       "en": "Coal sent to ports for other countries",
-       "hi": "दूसरे देशों के लिए बंदरगाह पर भेजा गया कोयला"
-      },
-      "bin": "ship",
-      "why": {
-       "en": "Ports load and unload bulk goods onto ships.",
-       "hi": "बंदरगाह भारी माल को जहाज़ों पर चढ़ाते-उतारते हैं।"
-      }
-     },
-     {
-      "id": "grain",
-      "text": {
-       "en": "Coal and grain carried by cargo trains",
-       "hi": "मालगाड़ी से ढोया गया कोयला और अनाज"
-      },
-      "bin": "rail",
-      "why": {
-       "en": "Cargo trains use 75 to 90 per cent less energy than road transport.",
-       "hi": "मालगाड़ियाँ सड़क परिवहन से 75 से 90 प्रतिशत कम ऊर्जा लेती हैं।"
-      }
-     },
-     {
-      "id": "commute",
-      "text": {
-       "en": "Daily office travel in a big city without traffic jams",
-       "hi": "बड़े शहर में जाम के बिना रोज़ दफ़्तर जाना"
-      },
-      "bin": "rail",
-      "why": {
-       "en": "Metro trains are fast and reliable and reduce road traffic.",
-       "hi": "मेट्रो तेज़ और भरोसेमंद है और सड़क का जाम घटाती है।"
+       "en": "Goods trains carry heavy loads over land cheaply.",
+       "hi": "मालगाड़ियाँ ज़मीन पर भारी माल सस्ते में ढोती हैं।"
       }
      },
      {
       "id": "veg",
       "text": {
-       "en": "A farmer takes vegetables to the nearby market",
-       "hi": "किसान पास के बाज़ार में सब्ज़ी ले जाता है"
+       "en": "A farmer takes vegetables to a market 30 km away",
+       "hi": "किसान 30 किमी दूर बाज़ार सब्ज़ियाँ ले जाता है"
       },
-      "bin": "road",
+      "km": 30,
+      "can": [
+       "road"
+      ],
+      "best": "road",
       "why": {
-       "en": "For short trips from door to door, roads are the most flexible.",
-       "hi": "छोटी दूरी में घर-घर तक पहुँचने के लिए सड़कें सबसे लचीली हैं।"
-      }
-     },
-     {
-      "id": "ambulance",
-      "text": {
-       "en": "An ambulance rushing a patient to the hospital",
-       "hi": "मरीज़ को अस्पताल पहुँचाती एम्बुलेंस"
-      },
-      "bin": "road",
-      "why": {
-       "en": "Ambulances need to go right to the hospital door.",
-       "hi": "एम्बुलेंस को अस्पताल के द्वार तक जाना होता है।"
+       "en": "Roads reach right to the farm and the market.",
+       "hi": "सड़कें सीधे खेत और बाज़ार तक पहुँचती हैं।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Each kind of transport has its strengths: air is fastest, ships carry the most for the least cost, trains move heavy loads over land, and roads reach every door.",
+      "hi": "हर परिवहन की अपनी ख़ूबी है: हवाई सबसे तेज़, जहाज़ सबसे कम ख़र्च में सबसे ज़्यादा माल, रेल ज़मीन पर भारी माल, और सड़क हर दरवाज़े तक।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which is cheapest for carrying heavy coal over a very long distance?",
-      "hi": "बहुत लंबी दूरी तक भारी कोयला ले जाने का सबसे सस्ता तरीक़ा कौन-सा है?"
+      "en": "Vaccines must reach a far city within hours. Which way?",
+      "hi": "टीकों को कुछ घंटों में दूर शहर पहुँचना है। कौन-सा रास्ता?"
      },
      "options": [
       {
-       "id": "ship",
-       "en": "A ship",
-       "hi": "जहाज़"
+       "id": "air",
+       "en": "By air",
+       "hi": "हवाई"
       },
       {
-       "id": "plane",
-       "en": "An aeroplane",
-       "hi": "हवाई जहाज़"
+       "id": "road",
+       "en": "By road",
+       "hi": "सड़क"
       }
      ],
-     "answer": "ship"
+     "answer": "air"
     },
     {
      "kind": "do",
-     "target": "card:vaccine",
-     "expect": "correct:vaccine",
+     "target": "mode:air",
+     "expect": "best:vaccine",
      "say": {
-      "en": "Place the vaccine card.",
-      "hi": "टीकों वाला कार्ड रखो।"
+      "en": "Send the vaccines by air and compare the time.",
+      "hi": "टीके हवाई रास्ते भेजो और समय देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:coal",
-     "expect": "correct:coal",
+     "target": "next",
+     "expect": "trip:cars",
      "say": {
-      "en": "Place the heavy goods card.",
-      "hi": "भारी सामान वाला कार्ड रखो।"
+      "en": "Press Next for the next trip.",
+      "hi": "अगली यात्रा के लिए आगे दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "mode:ship",
+     "expect": "best:cars",
      "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "New cars to a country across the ocean: try a ship.",
+      "hi": "समुद्र पार के देश में नई गाड़ियाँ: जहाज़ आज़माओ।"
      }
     },
     {
-     "kind": "explain",
+     "kind": "do",
+     "target": "next",
+     "expect": "trip:coal",
      "say": {
-      "en": "Each kind of transport has its strength. Air is the fastest and reaches difficult terrain. Ships are the cheapest way to move heavy goods over long distances. Trains carry people and cargo with less energy. Roads reach every door. A good network uses them together.",
-      "hi": "हर परिवहन की अपनी ख़ूबी है। हवाई मार्ग सबसे तेज़ है और कठिन इलाक़ों तक पहुँचता है। जहाज़ भारी सामान लंबी दूरी तक ले जाने का सबसे सस्ता तरीक़ा हैं। रेल कम ऊर्जा में लोग और माल ढोती है। सड़कें हर दरवाज़े तक पहुँचती हैं। अच्छा जाल इन सबको साथ जोड़ता है।"
+      "en": "Next trip.",
+      "hi": "अगली यात्रा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "mode:rail",
+     "expect": "best:coal",
+     "say": {
+      "en": "Coal for a far power plant: try a goods train.",
+      "hi": "दूर बिजलीघर का कोयला: मालगाड़ी आज़माओ।"
      }
     },
     {
@@ -1314,47 +1109,47 @@
      "items": [
       {
        "q": {
-        "en": "Why are planes used to carry fresh seafood and vaccines?",
-        "hi": "ताज़ी समुद्री मछली और टीके ले जाने के लिए हवाई जहाज़ क्यों इस्तेमाल होते हैं?"
+        "en": "Why are ships used for most of India’s trade with other countries?",
+        "hi": "भारत का दूसरे देशों से ज़्यादातर व्यापार जहाज़ों से क्यों होता है?"
        },
        "options": [
         {
-         "en": "They are fast, so perishable goods do not spoil",
-         "hi": "वे तेज़ हैं, इसलिए जल्दी ख़राब होने वाला सामान सुरक्षित रहता है"
+         "en": "They carry huge loads at low cost",
+         "hi": "ये भारी माल कम ख़र्च में ढोते हैं"
         },
         {
-         "en": "They are the cheapest way",
-         "hi": "वे सबसे सस्ता तरीक़ा हैं"
+         "en": "They are the fastest",
+         "hi": "ये सबसे तेज़ हैं"
         },
         {
-         "en": "They can carry unlimited weight",
-         "hi": "वे असीमित भार ढो सकते हैं"
+         "en": "They can reach any village",
+         "hi": "ये किसी भी गाँव पहुँच सकते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Speed matters when goods spoil quickly or are very valuable.",
-        "hi": "जब सामान जल्दी ख़राब होता है या बहुत क़ीमती है तब गति मायने रखती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Air cargo is costly; ships are cheaper for heavy goods.",
-         "hi": "हवाई माल महँगा है; भारी सामान के लिए जहाज़ सस्ते हैं।"
+         "en": "Ships are slow; planes are fastest.",
+         "hi": "जहाज़ धीमे हैं; हवाई जहाज़ सबसे तेज़ हैं।"
         },
         {
-         "en": "Every vehicle has a weight limit.",
-         "hi": "हर वाहन की भार-सीमा होती है।"
+         "en": "Ships need ports on the coast.",
+         "hi": "जहाज़ों को तट पर बंदरगाह चाहिए।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Ships are slow but carry the heaviest loads for the lowest cost.",
+        "hi": "जहाज़ धीमे हैं पर सबसे भारी माल सबसे कम ख़र्च में ले जाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which transport brought the last parcel or food item to your home? Did more than one type help?",
-      "hi": "आख़िरी पार्सल या खाने का सामान तुम्हारे घर कौन-से परिवहन से आया? क्या एक से ज़्यादा ने मदद की?"
+      "en": "Finish the last trip, then press Again and try the slow or costly ways.",
+      "hi": "आख़िरी यात्रा पूरी करो, फिर दोबारा दबाकर धीमे या महँगे तरीक़े आज़माओ।"
      }
     }
    ]
@@ -1364,86 +1159,99 @@
    "topic": "7.6",
    "template": "map",
    "title": {
-    "en": "Major sea ports of India",
-    "hi": "भारत के प्रमुख समुद्री बंदरगाह"
+    "en": "Major ports on India’s coasts",
+    "hi": "भारत के तटों के बड़े बंदरगाह"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
     "layers": [
      "ports"
     ],
-    "task": "label",
+    "show": [
+     "ports"
+    ],
     "places": [
      "mumbai-port",
+     "jnpa",
      "kochi-port",
      "chennai-port",
-     "vizag-port"
+     "vizag-port",
+     "paradip"
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:mumbai-port",
+     "expect": "located:mumbai-port",
+     "say": {
+      "en": "Tap Mumbai port on the west coast.",
+      "hi": "पश्चिमी तट पर मुंबई बंदरगाह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:jnpa",
+     "expect": "located:jnpa",
+     "say": {
+      "en": "Tap the Jawaharlal Nehru port nearby, one of India’s busiest container ports.",
+      "hi": "पास का जवाहरलाल नेहरू बंदरगाह छुओ, भारत के सबसे व्यस्त कंटेनर बंदरगाहों में से एक।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:kochi-port",
+     "expect": "located:kochi-port",
+     "say": {
+      "en": "Tap Kochi, further south on the Arabian Sea.",
+      "hi": "अरब सागर पर और दक्षिण में कोच्चि छुओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "India has about 11,100 km of coastline. Where would you expect its ports to be?",
-      "hi": "भारत का तट लगभग 11,100 किमी लंबा है। बंदरगाह कहाँ होने चाहिए?"
+      "en": "Will Chennai port be on the Arabian Sea or the Bay of Bengal?",
+      "hi": "चेन्नई बंदरगाह अरब सागर पर होगा या बंगाल की खाड़ी पर?"
      },
      "options": [
       {
-       "id": "coast",
-       "en": "On the coast",
-       "hi": "तट पर"
+       "id": "bay",
+       "en": "The Bay of Bengal",
+       "hi": "बंगाल की खाड़ी"
       },
       {
-       "id": "inland",
-       "en": "Far from the sea",
-       "hi": "समुद्र से दूर"
+       "id": "arab",
+       "en": "The Arabian Sea",
+       "hi": "अरब सागर"
       }
      ],
-     "answer": "coast"
+     "answer": "bay"
     },
     {
      "kind": "do",
-     "target": "label:mumbai-port",
-     "expect": "located:mumbai-port",
-     "say": {
-      "en": "Label Mumbai Port on the west coast.",
-      "hi": "पश्चिमी तट पर मुंबई बंदरगाह का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:kochi-port",
-     "expect": "located:kochi-port",
-     "say": {
-      "en": "Label Kochi Port in the south-west.",
-      "hi": "दक्षिण-पश्चिम में कोच्चि बंदरगाह का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:chennai-port",
+     "target": "place:chennai-port",
      "expect": "located:chennai-port",
      "say": {
-      "en": "Label Chennai Port on the east coast.",
-      "hi": "पूर्वी तट पर चेन्नई बंदरगाह का लेबल लगाओ।"
+      "en": "Tap Chennai on the east coast.",
+      "hi": "पूर्वी तट पर चेन्नई छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "label:vizag-port",
-     "expect": "labelled",
+     "target": "place:vizag-port",
+     "expect": "located:vizag-port",
      "say": {
-      "en": "Finish with Visakhapatnam Port.",
-      "hi": "विशाखापत्तनम बंदरगाह से पूरा करो।"
+      "en": "Tap Visakhapatnam, further north on the east coast.",
+      "hi": "पूर्वी तट पर और उत्तर में विशाखापत्तनम छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Ports are where ships dock and goods are loaded and unloaded. India has 12 major ports and 217 minor ports on both its west and east coasts. Ships carry heavy goods like coal, cars and cement, and the cargo handled has grown by 50 per cent in a decade.",
-      "hi": "बंदरगाह वे जगहें हैं जहाँ जहाज़ रुकते हैं और माल चढ़ाया-उतारा जाता है। भारत में पश्चिमी और पूर्वी दोनों तटों पर 12 प्रमुख और 217 छोटे बंदरगाह हैं। जहाज़ कोयला, कार और सीमेंट जैसा भारी सामान ले जाते हैं, और दस वर्षों में संभाला जाने वाला माल 50 प्रतिशत बढ़ा है।"
+      "en": "Ports link India to the world. Ships load and unload goods there, which then travel inland by road and rail.",
+      "hi": "बंदरगाह भारत को दुनिया से जोड़ते हैं। वहाँ जहाज़ों में माल चढ़ता-उतरता है, जो फिर सड़क और रेल से अंदर जाता है।"
      }
     },
     {
@@ -1451,83 +1259,39 @@
      "items": [
       {
        "q": {
-        "en": "Which coast is Chennai Port on?",
-        "hi": "चेन्नई बंदरगाह किस तट पर है?"
+        "en": "Which coast are Mumbai and Kochi on?",
+        "hi": "मुंबई और कोच्चि किस तट पर हैं?"
        },
        "options": [
-        {
-         "en": "The east coast",
-         "hi": "पूर्वी तट"
-        },
         {
          "en": "The west coast",
          "hi": "पश्चिमी तट"
         },
         {
-         "en": "It is inland",
-         "hi": "यह भीतरी भाग में है"
+         "en": "The east coast",
+         "hi": "पूर्वी तट"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Chennai faces the Bay of Bengal on the east coast.",
-        "hi": "चेन्नई पूर्वी तट पर बंगाल की खाड़ी के सामने है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Mumbai and Kochi are on the west; Chennai is on the other side.",
-         "hi": "मुंबई और कोच्चि पश्चिम में हैं; चेन्नई दूसरी ओर है।"
-        },
-        {
-         "en": "A port must be on the sea.",
-         "hi": "बंदरगाह समुद्र पर ही होता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do ports matter for the economy?",
-        "hi": "बंदरगाह अर्थव्यवस्था के लिए क्यों ज़रूरी हैं?"
-       },
-       "options": [
-        {
-         "en": "They connect India's goods to markets in other countries",
-         "hi": "वे भारत के माल को दूसरे देशों के बाज़ारों से जोड़ते हैं"
-        },
-        {
-         "en": "They stop trade",
-         "hi": "वे व्यापार रोकते हैं"
-        },
-        {
-         "en": "They only decorate the coast",
-         "hi": "वे केवल तट की शोभा हैं"
+         "en": "Chennai and Visakhapatnam are on the east coast.",
+         "hi": "चेन्नई और विशाखापत्तनम पूर्वी तट पर हैं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "Goods go out and come in through ports, and ports create jobs too.",
-        "hi": "माल बंदरगाहों से जाता और आता है, और बंदरगाह रोज़गार भी देते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Ports make trade possible.",
-         "hi": "बंदरगाह व्यापार संभव करते हैं।"
-        },
-        {
-         "en": "Ports do real work: loading, unloading and storing cargo.",
-         "hi": "बंदरगाह असली काम करते हैं: माल चढ़ाना, उतारना और रखना।"
-        }
-       ]
+        "en": "Mumbai and Kochi face the Arabian Sea, on the west coast.",
+        "hi": "मुंबई और कोच्चि अरब सागर की ओर, पश्चिमी तट पर हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch on the ports layer and look for other ports. Which state has the most?",
-      "hi": "बंदरगाह वाली परत चालू करो और दूसरे बंदरगाह ढूँढो। किस राज्य में सबसे ज़्यादा हैं?"
+      "en": "Tap the other ports, like Paradip in Odisha.",
+      "hi": "दूसरे बंदरगाह छुओ, जैसे ओडिशा में पारादीप।"
      }
     }
    ]
@@ -1535,96 +1299,145 @@
   {
    "id": "c07-social_science-gees2-ch07-voicenote",
    "topic": "7.7",
-   "template": "sequence",
+   "template": "civicworks",
    "title": {
-    "en": "The journey of a voice note",
-    "hi": "एक वॉइस नोट की यात्रा"
+    "en": "Follow a voice note across India",
+    "hi": "पूरे भारत में वॉइस नोट के पीछे चलो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "signal",
+    "hops": [
      {
-      "id": "send",
-      "text": {
-       "en": "Rani in a Madhya Pradesh village records a voice note and taps send",
-       "hi": "मध्य प्रदेश के गाँव में रानी वॉइस नोट रिकॉर्ड करके भेजती है"
+      "id": "phone",
+      "label": {
+       "en": "Rani’s phone",
+       "hi": "रानी का फ़ोन"
+      },
+      "detail": {
+       "en": "Rani, in a village in Madhya Pradesh, records a voice note and taps Send.",
+       "hi": "मध्य प्रदेश के एक गाँव में रानी वॉइस नोट रिकॉर्ड करके भेजो दबाती है।"
       }
      },
      {
       "id": "tower",
-      "text": {
-       "en": "Electricity powers the mobile tower near her village",
-       "hi": "बिजली से उसके गाँव के पास का मोबाइल टावर चलता है"
-      }
+      "label": {
+       "en": "Mobile tower",
+       "hi": "मोबाइल टावर"
+      },
+      "detail": {
+       "en": "The tower near her village picks up the signal. It needs electricity to work.",
+       "hi": "उसके गाँव के पास का टावर सिग्नल पकड़ता है। इसे चलने के लिए बिजली चाहिए।"
+      },
+      "power": true
      },
      {
       "id": "fibre",
-      "text": {
-       "en": "The message zips through fibre cables under fields and roads",
-       "hi": "संदेश खेतों और सड़कों के नीचे की फ़ाइबर केबल से दौड़ता है"
+      "label": {
+       "en": "Fibre cables",
+       "hi": "फ़ाइबर केबल"
+      },
+      "detail": {
+       "en": "The message zips as light through fibre cables under fields and roads.",
+       "hi": "संदेश खेतों और सड़कों के नीचे फ़ाइबर केबलों में रोशनी बनकर दौड़ता है।"
       }
      },
      {
-      "id": "sat",
-      "text": {
-       "en": "It is sent on through satellites and big servers in distant cities",
-       "hi": "वह उपग्रहों और दूर शहरों के बड़े सर्वरों से आगे बढ़ता है"
+      "id": "server",
+      "label": {
+       "en": "Big servers",
+       "hi": "बड़े सर्वर"
+      },
+      "detail": {
+       "en": "Large computers called servers find where to send it next.",
+       "hi": "सर्वर कहलाने वाले बड़े कंप्यूटर तय करते हैं कि इसे आगे कहाँ भेजना है।"
       }
      },
      {
-      "id": "phone",
-      "text": {
-       "en": "It pops up on her cousin's phone in Tamil Nadu",
-       "hi": "वह तमिलनाडु में उसके चचेरे भाई के फ़ोन पर आ जाता है"
+      "id": "tower2",
+      "label": {
+       "en": "Tower in Tamil Nadu",
+       "hi": "तमिलनाडु का टावर"
+      },
+      "detail": {
+       "en": "A tower near her cousin’s home sends it out by radio waves.",
+       "hi": "उसकी चचेरी बहन के घर के पास का टावर इसे रेडियो तरंगों से भेजता है।"
+      }
+     },
+     {
+      "id": "phone2",
+      "label": {
+       "en": "Cousin’s phone",
+       "hi": "चचेरी बहन का फ़ोन"
+      },
+      "detail": {
+       "en": "The voice note pops up on her cousin’s phone in Tamil Nadu.",
+       "hi": "वॉइस नोट तमिलनाडु में उसकी चचेरी बहन के फ़ोन पर आ जाता है।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "predict",
+     "kind": "explain",
      "say": {
-      "en": "When Rani sends a voice note, which part of its trip do you think you can see in real life?",
-      "hi": "जब रानी वॉइस नोट भेजती है तो उसकी यात्रा का कौन-सा भाग तुम असल में देख सकते हो?"
-     },
-     "options": [
-      {
-       "id": "tower",
-       "en": "The mobile tower",
-       "hi": "मोबाइल टावर"
-      },
-      {
-       "id": "cables",
-       "en": "The cables under the ground",
-       "hi": "ज़मीन के नीचे की केबल"
-      }
-     ],
-     "answer": "tower"
-    },
-    {
-     "kind": "do",
-     "target": "item:tower",
-     "expect": "placed:tower",
-     "say": {
-      "en": "Place the step where the tower gets electricity.",
-      "hi": "वह चरण रखो जहाँ टावर को बिजली मिलती है।"
+      "en": "A message from a phone passes through towers, cables and servers. This chain is communication infrastructure.",
+      "hi": "फ़ोन का संदेश टावरों, केबलों और सर्वरों से होकर जाता है। यही कड़ी संचार का बुनियादी ढाँचा है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "send",
+     "expect": "delivered",
      "say": {
-      "en": "Put all steps in order and press check.",
-      "hi": "सारे चरण क्रम में लगाओ और जाँचो दबाओ।"
+      "en": "Press Send and watch the voice note travel.",
+      "hi": "भेजो दबाओ और वॉइस नोट का सफ़र देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What happens if there is a power cut at the village tower?",
+      "hi": "अगर गाँव के टावर की बिजली चली जाए तो क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "stuck",
+       "en": "The message gets stuck",
+       "hi": "संदेश अटक जाएगा"
+      },
+      {
+       "id": "fine",
+       "en": "It still goes through",
+       "hi": "फिर भी पहुँच जाएगा"
+      }
+     ],
+     "answer": "stuck"
+    },
+    {
+     "kind": "do",
+     "target": "toggle:power",
+     "expect": "power-off",
+     "say": {
+      "en": "Switch off the electricity.",
+      "hi": "बिजली बंद करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "send",
+     "expect": "stuck",
+     "say": {
+      "en": "Press Send again.",
+      "hi": "फिर से भेजो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A tiny voice note makes a long invisible journey. Power runs the tower, fibre cables carry the message, satellites and servers pass it on, and it appears on the other phone. Communication infrastructure includes cables, towers, satellites and data centres, and it makes e-governance, online classes and emergency alerts possible.",
-      "hi": "छोटा-सा वॉइस नोट लंबी अदृश्य यात्रा करता है। बिजली टावर चलाती है, फ़ाइबर केबल संदेश ले जाती है, उपग्रह और सर्वर उसे आगे भेजते हैं, और वह दूसरे फ़ोन पर आ जाता है। संचार ढाँचे में केबल, टावर, उपग्रह और डेटा केंद्र आते हैं, और इसी से ई-शासन, ऑनलाइन कक्षाएँ और आपात चेतावनियाँ संभव होती हैं।"
+      "en": "Communication depends on other infrastructure too, especially a steady supply of electricity.",
+      "hi": "संचार दूसरे बुनियादी ढाँचे पर भी निर्भर है, ख़ासकर बिजली की लगातार आपूर्ति पर।"
      }
     },
     {
@@ -1632,47 +1445,47 @@
      "items": [
       {
        "q": {
-        "en": "Which part of the journey would stop first in a power cut?",
-        "hi": "बिजली जाने पर यात्रा का कौन-सा भाग सबसे पहले रुकेगा?"
+        "en": "What carries the message as light under the ground?",
+        "hi": "ज़मीन के नीचे संदेश को रोशनी बनाकर कौन ले जाता है?"
        },
        "options": [
         {
-         "en": "The tower that needs electricity",
-         "hi": "बिजली चाहिए वाला टावर"
+         "en": "Fibre cables",
+         "hi": "फ़ाइबर केबल"
         },
         {
-         "en": "The cousin's thoughts",
-         "hi": "चचेरे भाई के विचार"
+         "en": "Water pipes",
+         "hi": "पानी के पाइप"
         },
         {
-         "en": "The sky",
-         "hi": "आसमान"
+         "en": "Railway tracks",
+         "hi": "रेल की पटरियाँ"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Different infrastructure depends on each other. Without power the tower cannot work.",
-        "hi": "अलग-अलग ढाँचे एक-दूसरे पर निर्भर हैं। बिजली के बिना टावर काम नहीं करेगा।"
-       },
        "wrong": [
         "",
         {
-         "en": "Thoughts are not part of the network.",
-         "hi": "विचार नेटवर्क का भाग नहीं हैं।"
+         "en": "Pipes carry water, not messages.",
+         "hi": "पाइप पानी ले जाते हैं, संदेश नहीं।"
         },
         {
-         "en": "The sky is not infrastructure; satellites are.",
-         "hi": "आसमान ढाँचा नहीं है; उपग्रह हैं।"
+         "en": "Tracks carry trains.",
+         "hi": "पटरियाँ रेलगाड़ी ले जाती हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Fibre cables carry data as flashes of light, very fast.",
+        "hi": "फ़ाइबर केबल डेटा को रोशनी की चमक के रूप में बहुत तेज़ी से ले जाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of one thing you do online each week. Which parts of this chain does it use?",
-      "hi": "हर हफ़्ते तुम ऑनलाइन क्या करते हो? उसमें इस कड़ी के कौन-से भाग लगते हैं?"
+      "en": "Switch the power back on, send again and tap each step.",
+      "hi": "बिजली फिर चालू करो, फिर भेजो और हर कदम को छुओ।"
      }
     }
    ]
@@ -1682,10 +1495,10 @@
    "topic": "7.8",
    "template": "timeline",
    "title": {
-    "en": "How messages got faster",
-    "hi": "संदेश तेज़ कैसे हुए"
+    "en": "How communication changed",
+    "hi": "संचार कैसे बदला"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "range": [
@@ -1711,7 +1524,7 @@
       "year": 1843,
       "label": {
        "en": "The first fax machine, by Alexander Bain",
-       "hi": "पहली फ़ैक्स मशीन, अलेक्ज़ेंडर बेन द्वारा"
+       "hi": "पहली फ़ैक्स मशीन, अलेक्ज़ेंडर बेन के ज़रिए"
       },
       "detail": {
        "en": "It paved the way for sending images.",
@@ -1735,7 +1548,7 @@
       "year": 1876,
       "label": {
        "en": "Telephone invented by Alexander Graham Bell",
-       "hi": "अलेक्ज़ेंडर ग्राहम बेल द्वारा टेलीफ़ोन का आविष्कार"
+       "hi": "अलेक्ज़ेंडर ग्राहम बेल के ज़रिए टेलीफ़ोन का आविष्कार"
       },
       "detail": {
        "en": "Voices could now travel by wire.",
@@ -1748,14 +1561,14 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which came first: a printed newspaper in India or the telephone?",
-      "hi": "पहले क्या आया: भारत में छपा अख़बार या टेलीफ़ोन?"
+      "en": "Which came first: the telephone or the telegraph?",
+      "hi": "पहले क्या आया: टेलीफ़ोन या टेलीग्राफ़?"
      },
      "options": [
       {
-       "id": "paper",
-       "en": "The newspaper",
-       "hi": "अख़बार"
+       "id": "telegraph",
+       "en": "The telegraph",
+       "hi": "टेलीग्राफ़"
       },
       {
        "id": "phone",
@@ -1763,15 +1576,15 @@
        "hi": "टेलीफ़ोन"
       }
      ],
-     "answer": "paper"
+     "answer": "telegraph"
     },
     {
      "kind": "do",
      "target": "event:gazette",
      "expect": "placed:gazette",
      "say": {
-      "en": "Place the Bengal Gazette first.",
-      "hi": "सबसे पहले बंगाल गज़ट रखो।"
+      "en": "Start with India’s first printed newspaper.",
+      "hi": "भारत के पहले छपे अख़बार से शुरू करो।"
      }
     },
     {
@@ -1779,8 +1592,8 @@
      "target": "event:fax",
      "expect": "placed:fax",
      "say": {
-      "en": "Place the fax machine next.",
-      "hi": "फिर फ़ैक्स मशीन रखो।"
+      "en": "Then the first fax machine.",
+      "hi": "फिर पहली फ़ैक्स मशीन।"
      }
     },
     {
@@ -1788,24 +1601,33 @@
      "target": "event:telegraph",
      "expect": "placed:telegraph",
      "say": {
-      "en": "Place the telegraph.",
-      "hi": "टेलीग्राफ़ रखो।"
+      "en": "Then the first telegraph message.",
+      "hi": "फिर टेलीग्राफ़ का पहला संदेश।"
      }
     },
     {
      "kind": "do",
      "target": "event:phone",
+     "expect": "placed:phone",
+     "say": {
+      "en": "Last, the telephone.",
+      "hi": "आख़िर में, टेलीफ़ोन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
      "expect": "ordered",
      "say": {
-      "en": "Finish with the telephone.",
-      "hi": "टेलीफ़ोन के साथ पूरा करो।"
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Communication has moved from pigeons, runners and printed paper to the telegraph, the telephone and today's mobile phones and internet. Each step made messages faster. Today India has some of the world's cheapest mobile and internet rates.",
-      "hi": "संचार कबूतरों, हरकारों और छपे काग़ज़ से टेलीग्राफ़, टेलीफ़ोन और आज के मोबाइल-इंटरनेट तक पहुँचा। हर क़दम ने संदेश तेज़ किए। आज भारत में दुनिया की सबसे सस्ती मोबाइल और इंटरनेट दरों में से कुछ हैं।"
+      "en": "Each new invention made messages travel faster. Today a message crosses India in about a second.",
+      "hi": "हर नई खोज ने संदेशों को तेज़ बनाया। आज एक संदेश लगभग एक पल में भारत पार कर लेता है।"
      }
     },
     {
@@ -1813,47 +1635,47 @@
      "items": [
       {
        "q": {
-        "en": "What did the telephone allow people to do that the telegraph could not?",
-        "hi": "टेलीफ़ोन ने ऐसा क्या संभव किया जो टेलीग्राफ़ नहीं कर सका?"
+        "en": "Which was India’s first printed newspaper?",
+        "hi": "भारत का पहला छपा अख़बार कौन-सा था?"
        },
        "options": [
         {
-         "en": "Talk to each other's voices over a distance",
-         "hi": "दूर बैठे एक-दूसरे की आवाज़ में बात करना"
+         "en": "The Bengal Gazette",
+         "hi": "बंगाल गज़ट"
         },
         {
-         "en": "Print newspapers",
-         "hi": "अख़बार छापना"
+         "en": "A fax sheet",
+         "hi": "फ़ैक्स का पन्ना"
         },
         {
-         "en": "Travel by train",
-         "hi": "रेल से यात्रा"
+         "en": "A telegram",
+         "hi": "तार (टेलीग्राम)"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The telegraph sent dots and dashes. The telephone carried voices.",
-        "hi": "टेलीग्राफ़ बिंदु-रेखाएँ भेजता था। टेलीफ़ोन आवाज़ ले जाता था।"
-       },
        "wrong": [
         "",
         {
-         "en": "Newspapers were printed long before the telephone.",
-         "hi": "अख़बार टेलीफ़ोन से बहुत पहले छपने लगे थे।"
+         "en": "Fax came much later.",
+         "hi": "फ़ैक्स बहुत बाद में आया।"
         },
         {
-         "en": "A train is transport, not communication.",
-         "hi": "रेल परिवहन है, संचार नहीं।"
+         "en": "The telegraph came in the 1840s.",
+         "hi": "टेलीग्राफ़ 1840 के दशक में आया।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Bengal Gazette was first printed in 1780.",
+        "hi": "बंगाल गज़ट पहली बार 1780 में छपा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask an elder how they sent long-distance messages before mobile phones.",
-      "hi": "किसी बड़े से पूछो कि मोबाइल से पहले वे दूर संदेश कैसे भेजते थे।"
+      "en": "Tap each event to read more.",
+      "hi": "हर घटना को छूकर और पढ़ो।"
      }
     }
    ]
@@ -1863,8 +1685,8 @@
    "topic": "7.9",
    "template": "scenario",
    "title": {
-    "en": "Looking after what we all share",
-    "hi": "जो सबका है उसकी देखभाल"
+    "en": "Looking after what belongs to all of us",
+    "hi": "जो हम सबका है उसकी देखभाल"
    },
    "minutes": 6,
    "level": "core",
@@ -1962,48 +1784,46 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:litter:pickup",
-     "expect": "chose:pickup",
+     "kind": "explain",
      "say": {
-      "en": "Choose to pick up the wrapper and ask your friend to help.",
-      "hi": "रैपर उठाना और दोस्त से मदद माँगना चुनो।"
+      "en": "Roads, parks, buses and walls are public property, built with everyone’s money. Looking after them is everyone’s job.",
+      "hi": "सड़कें, पार्क, बसें और दीवारें सार्वजनिक संपत्ति हैं, सबके पैसे से बनीं। इनकी देखभाल सबका काम है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A pothole and a broken streetlight make the lane unsafe. Whose job is it to look after them?",
-      "hi": "गड्ढा और टूटी स्ट्रीटलाइट गली को असुरक्षित बनाते हैं। इनकी देखभाल किसका काम है?"
+      "en": "Your friend drops a wrapper on the road. What is the best thing to do?",
+      "hi": "तुम्हारा दोस्त सड़क पर रैपर गिराता है। सबसे अच्छा क्या करोगे?"
      },
      "options": [
       {
-       "id": "all",
-       "en": "The authorities and every citizen together",
-       "hi": "प्राधिकारी और हर नागरिक मिलकर"
+       "id": "pickup",
+       "en": "Pick it up and ask your friend to help",
+       "hi": "उठाओ और दोस्त से मदद माँगो"
       },
       {
-       "id": "none",
-       "en": "Nobody's",
-       "hi": "किसी का नहीं"
+       "id": "laugh",
+       "en": "Laugh and do the same",
+       "hi": "हँसो और वैसा ही करो"
       }
      ],
-     "answer": "all"
+     "answer": "pickup"
     },
     {
      "kind": "do",
-     "target": "choice:report:tell",
-     "expect": "chose:tell",
+     "target": "choice:litter:pickup",
+     "expect": "chose:pickup",
      "say": {
-      "en": "Choose to tell your teacher and report it.",
-      "hi": "शिक्षक को बताना और शिकायत करना चुनो।"
+      "en": "Make your choice.",
+      "hi": "अपना चुनाव करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "India has built great infrastructure, but it only helps if we take care of it. Littering, scribbling on monuments and damaging roads hurt everyone. The government makes rules and repairs, and citizens must use things responsibly and report damage such as potholes or broken streetlights.",
-      "hi": "भारत ने बड़ा बुनियादी ढाँचा बनाया है, पर वह तभी काम आता है जब हम उसकी देखभाल करें। गंदगी, स्मारकों पर लिखना और सड़कें बिगाड़ना सबको नुक़सान पहुँचाता है। सरकार नियम बनाती और मरम्मत करती है, और नागरिकों को चीज़ें ज़िम्मेदारी से बरतनी और गड्ढे या टूटी बत्ती जैसी क्षति की सूचना देनी चाहिए।"
+      "en": "Small actions add up: keeping public places clean and reporting damage helps everyone.",
+      "hi": "छोटे काम मिलकर बड़ा फ़र्क़ लाते हैं: सार्वजनिक जगहें साफ़ रखना और नुकसान की सूचना देना सबकी मदद करता है।"
      }
     },
     {
@@ -2011,47 +1831,47 @@
      "items": [
       {
        "q": {
-        "en": "Why is caring for public infrastructure a collective responsibility?",
-        "hi": "सार्वजनिक ढाँचे की देखभाल सामूहिक ज़िम्मेदारी क्यों है?"
+        "en": "You see a broken streetlight near school. What should you do?",
+        "hi": "तुम्हें स्कूल के पास ख़राब स्ट्रीटलाइट दिखती है। क्या करना चाहिए?"
        },
        "options": [
         {
-         "en": "It is shared by all and damage becomes a burden on every citizen",
-         "hi": "वह सबका है और नुक़सान हर नागरिक पर बोझ बनता है"
+         "en": "Tell a teacher and report it to the local authority",
+         "hi": "शिक्षक को बताओ और स्थानीय प्रशासन को सूचना दो"
         },
         {
-         "en": "Because only the government uses it",
-         "hi": "क्योंकि उसे केवल सरकार इस्तेमाल करती है"
+         "en": "Scribble a complaint on the wall",
+         "hi": "दीवार पर शिकायत लिख दो"
         },
         {
-         "en": "Because it never gets damaged",
-         "hi": "क्योंकि वह कभी ख़राब नहीं होता"
+         "en": "Wait for someone else",
+         "hi": "किसी और का इंतज़ार करो"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Everyone uses public roads, parks and lights, so everyone must protect them.",
-        "hi": "सार्वजनिक सड़कें, पार्क और बत्तियाँ सब इस्तेमाल करते हैं, इसलिए सबको उनकी रक्षा करनी चाहिए।"
-       },
        "wrong": [
         "",
         {
-         "en": "Citizens use it every day.",
-         "hi": "नागरिक उसे रोज़ इस्तेमाल करते हैं।"
+         "en": "That damages more public property.",
+         "hi": "इससे और सार्वजनिक संपत्ति ख़राब होती है।"
         },
         {
-         "en": "Infrastructure does get damaged, which is why care is needed.",
-         "hi": "ढाँचा ख़राब होता है, इसीलिए देखभाल ज़रूरी है।"
+         "en": "If everyone waits, nothing gets fixed.",
+         "hi": "अगर सब इंतज़ार करें, तो कुछ ठीक नहीं होगा।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Reporting it through the right people gets it fixed and keeps the lane safe.",
+        "hi": "सही लोगों तक सूचना पहुँचाने से यह ठीक होती है और गली सुरक्षित रहती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write one line for a 'Community Responsibility Pact' for your class board.",
-      "hi": "अपनी कक्षा के बोर्ड के लिए 'सामुदायिक ज़िम्मेदारी संकल्प' की एक पंक्ति लिखो।"
+      "en": "Press Next and play the rest of the story.",
+      "hi": "आगे दबाओ और बाक़ी कहानी खेलो।"
      }
     }
    ]

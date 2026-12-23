@@ -21,13 +21,12 @@ export function PrincipalSection({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
       <div className="nca-shell flex flex-col gap-5 py-10 lg:py-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex max-w-3xl flex-col gap-2">
-            <Eyebrow tone="trust">For the principal · desktop</Eyebrow>
             <H id="principal-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
               The principal’s dashboard. Try every module.
             </H>
             <p className="text-slate/70">
-              Attendance, fees, admissions, staff, exams, communication and the AI modules, with search, the “+ Add” forms for
-              every role and a page for each module. Click anything: it is a working preview with example data.
+              Attendance, fees, admissions, staff, exams, communication and the AI modules, each with its own page. Click
+              anything and see the school&apos;s day from the principal&apos;s chair.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -48,9 +47,6 @@ export function PrincipalSection({ headingLevel = 'h2' }: { headingLevel?: 'h1' 
             <PrincipalDashboard />
           </ScaledStage>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate/70">Buttons that would save or send show what would happen and change nothing.</p>
-        </div>
       </div>
     </section>
   );
@@ -61,16 +57,6 @@ export function AppsSection({ withParent = true }: { withParent?: boolean }) {
     <section aria-labelledby="apps-title" className="bg-off-white">
       <div className="nca-shell flex flex-col gap-8 py-10 lg:py-12">
         <div className="flex max-w-3xl flex-col gap-2">
-          <Eyebrow tone="success">
-            {withParent ? (
-              'For teachers and parents · mobile'
-            ) : (
-              <>
-                <span className="lg:hidden">For teachers · mobile</span>
-                <span className="hidden lg:inline">Teachers and parents · in sync</span>
-              </>
-            )}
-          </Eyebrow>
           <h2 id="apps-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
             {withParent ? (
               'Teachers get a staff app. Parents just use WhatsApp.'
@@ -103,7 +89,7 @@ export function AppsSection({ withParent = true }: { withParent?: boolean }) {
           {[
             {
               key: 'teacher',
-              title: 'Teacher staff app',
+              title: 'TeacherRoot',
               tone: 'product' as Tone,
               points: ['Today: periods, cover requests and the Copilot brief', 'Attendance in one screen, homework, marks with Personal Best', 'Daily Pulse, Early Warning, PTM, leave and a private Impact Card'],
               phone: <TeacherApp />,
@@ -159,7 +145,6 @@ export function ModuleIndex() {
     <section id="modules" aria-labelledby="modules-title" className="scroll-mt-20 bg-white">
       <div className="nca-shell flex flex-col gap-6 py-10 lg:py-12">
         <div className="flex max-w-3xl flex-col gap-2">
-          <Eyebrow tone="trust">Every module, stated honestly</Eyebrow>
           <h2 id="modules-title" className="text-3xl font-extrabold tracking-tight text-slate">
             What each module does, and whether you can use it today
           </h2>

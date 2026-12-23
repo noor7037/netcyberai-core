@@ -66,10 +66,10 @@
    "topic": "3.1",
    "template": "timeline",
    "title": {
-    "en": "Harsha, travellers and new powers",
-    "hi": "हर्ष, यात्री और नई शक्तियाँ"
+    "en": "From Harṣha to the Pālas: a timeline",
+    "hi": "हर्ष से पालों तक: समय-रेखा"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
     "range": [
@@ -154,32 +154,68 @@
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "Which happened first: Harṣha's rule beginning or the Pāla dynasty beginning?",
-      "hi": "पहले क्या हुआ: हर्ष के शासन की शुरुआत या पाल वंश की शुरुआत?"
-     },
-     "options": [
-      {
-       "id": "harsha",
-       "en": "Harṣha's rule beginning",
-       "hi": "हर्ष के शासन की शुरुआत"
-      },
-      {
-       "id": "pala",
-       "en": "The Pāla dynasty beginning",
-       "hi": "पाल वंश की शुरुआत"
-      }
-     ],
-     "answer": "harsha"
-    },
-    {
      "kind": "do",
      "target": "event:harsha",
      "expect": "placed:harsha",
      "say": {
-      "en": "Place the start of Harṣha's rule on the timeline.",
-      "hi": "हर्ष के शासन की शुरुआत को समयरेखा पर रखो।"
+      "en": "Start with the earliest: Harṣhavardhana begins to rule in 606 CE.",
+      "hi": "सबसे पहली घटना से शुरू करो: 606 ईसवी में हर्षवर्धन का शासन शुरू होता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:xuanzang",
+     "expect": "placed:xuanzang",
+     "say": {
+      "en": "Next, Xuanzang starts his travels in India.",
+      "hi": "फिर, ह्वेनसांग भारत में अपनी यात्राएँ शुरू करता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Harṣha died in 647 CE. Did the Arab conquest of Sindh come before or after that?",
+      "hi": "हर्ष की मृत्यु 647 ईसवी में हुई। सिंध पर अरबों का क़ब्ज़ा उससे पहले हुआ या बाद में?"
+     },
+     "options": [
+      {
+       "id": "after",
+       "en": "After, in 712 CE",
+       "hi": "बाद में, 712 ईसवी में"
+      },
+      {
+       "id": "before",
+       "en": "Before",
+       "hi": "पहले"
+      }
+     ],
+     "answer": "after"
+    },
+    {
+     "kind": "do",
+     "target": "event:thana",
+     "expect": "placed:thana",
+     "say": {
+      "en": "Then the first Arab attack by sea, pushed back at Thana.",
+      "hi": "फिर समुद्र से पहला अरब हमला, जिसे ठाणे में रोका गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:death",
+     "expect": "placed:death",
+     "say": {
+      "en": "Then Harṣha’s death, after which Kannauj became a prize.",
+      "hi": "फिर हर्ष की मृत्यु, जिसके बाद कन्नौज के लिए होड़ शुरू हुई।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:sindh",
+     "expect": "placed:sindh",
+     "say": {
+      "en": "Next, the Arabs conquer Sindh.",
+      "hi": "अब, अरब सिंध जीतते हैं।"
      }
     },
     {
@@ -187,24 +223,24 @@
      "target": "event:pala",
      "expect": "placed:pala",
      "say": {
-      "en": "Now place the Pāla dynasty.",
-      "hi": "अब पाल वंश को रखो।"
+      "en": "Last, Gopāla is chosen king and the Pāla dynasty begins.",
+      "hi": "आख़िर में, गोपाल राजा चुने जाते हैं और पाल वंश शुरू होता है।"
      }
     },
     {
      "kind": "do",
-     "target": "event:sindh",
+     "target": "answer",
      "expect": "ordered",
      "say": {
-      "en": "Place the rest so all the events are in order.",
-      "hi": "बाक़ी घटनाओं को ऐसे रखो कि सब क्रम में हों।"
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In 606 Harṣhavardhana began to rule at Kannauj. Soon the Chinese pilgrim Xuanzang came and wrote about India. After Harṣha died in 647, no single king held the north, and the Pālas, Gurjara-Pratīhāras and Rāṣhṭrakūṭas began to struggle for Kannauj. The Arabs also tried to enter India, and took Sindh in 712.",
-      "hi": "606 में हर्षवर्धन ने कन्नौज में शासन शुरू किया। जल्दी ही चीनी तीर्थयात्री ह्वेनसांग आए और भारत के बारे में लिखा। 647 में हर्ष के निधन के बाद उत्तर पर कोई एक राजा नहीं रहा, और पाल, गुर्जर-प्रतिहार और राष्ट्रकूट कन्नौज के लिए संघर्ष करने लगे। अरबों ने भी भारत में प्रवेश करने की कोशिश की और 712 में सिंध ले लिया।"
+      "en": "In about 150 years north India saw a great empire, its break-up, the first Arab attacks and new dynasties rising in the east.",
+      "hi": "लगभग 150 साल में उत्तर भारत ने एक बड़ा साम्राज्य, उसका टूटना, पहले अरब हमले और पूर्व में नए वंशों का उदय देखा।"
      }
     },
     {
@@ -212,47 +248,47 @@
      "items": [
       {
        "q": {
-        "en": "Which of these came last?",
-        "hi": "इनमें से कौन-सा सबसे बाद में हुआ?"
+        "en": "Why did Kannauj become a prize after Harṣha?",
+        "hi": "हर्ष के बाद कन्नौज होड़ का केंद्र क्यों बना?"
        },
        "options": [
         {
-         "en": "The Pāla dynasty begins (750)",
-         "hi": "पाल वंश की शुरुआत (750)"
+         "en": "It was a great, rich city of north India",
+         "hi": "यह उत्तर भारत का बड़ा, समृद्ध नगर था"
         },
         {
-         "en": "Xuanzang starts travelling (630)",
-         "hi": "ह्वेनसांग की यात्रा शुरू (630)"
+         "en": "It was by the sea",
+         "hi": "यह समुद्र के किनारे था"
         },
         {
-         "en": "Harṣha dies (647)",
-         "hi": "हर्ष का निधन (647)"
+         "en": "No one lived there",
+         "hi": "वहाँ कोई नहीं रहता था"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "750 is later than 630 and 647.",
-        "hi": "750, 630 और 647 से बाद का वर्ष है।"
-       },
        "wrong": [
         "",
         {
-         "en": "630 is earlier than 750, so it is not the last.",
-         "hi": "630, 750 से पहले है, इसलिए यह अंतिम नहीं।"
+         "en": "Kannauj is on the Ganga plain, far from the sea.",
+         "hi": "कन्नौज गंगा के मैदान में है, समुद्र से दूर।"
         },
         {
-         "en": "647 is earlier than 750, so it is not the last.",
-         "hi": "647, 750 से पहले है, इसलिए यह अंतिम नहीं।"
+         "en": "It was a busy capital.",
+         "hi": "यह एक व्यस्त राजधानी थी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Kannauj was Harṣha’s capital, so whoever held it could claim to rule north India.",
+        "hi": "कन्नौज हर्ष की राजधानी था, इसलिए जिसके पास वह होता वह उत्तर भारत पर दावा कर सकता था।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Zoom in on the line. Which two events are only a few years apart?",
-      "hi": "रेखा को ज़ूम करो। कौन-सी दो घटनाएँ केवल कुछ वर्ष के अंतर पर हैं?"
+      "en": "Tap the events to read their details.",
+      "hi": "घटनाओं को छूकर उनका विवरण पढ़ो।"
      }
     }
    ]
@@ -260,166 +296,98 @@
   {
    "id": "c07-social_science-gees2-ch03-powers",
    "topic": "3.2",
-   "template": "match",
+   "template": "map",
    "title": {
-    "en": "Dynasties and what they are remembered for",
-    "hi": "राजवंश और उनकी पहचान"
+    "en": "Where the great powers ruled",
+    "hi": "बड़ी शक्तियाँ कहाँ राज करती थीं"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "pushya",
-      "left": {
-       "en": "Harṣhavardhana (Puṣhyabhūti dynasty)",
-       "hi": "हर्षवर्धन (पुष्यभूति वंश)"
-      },
-      "right": {
-       "en": "Ruled from Kannauj; a poet and patron of Bāṇa",
-       "hi": "कन्नौज से शासन किया; कवि और बाण के संरक्षक"
-      },
-      "why": {
-       "en": "Kannauj became the great city of north India.",
-       "hi": "कन्नौज उत्तर भारत का प्रमुख नगर बन गया।"
-      }
-     },
-     {
-      "id": "pallava",
-      "left": {
-       "en": "Pallavas",
-       "hi": "पल्लव"
-      },
-      "right": {
-       "en": "Rock-cut temples at Māmallapuram, with capital at Kānchī",
-       "hi": "मामल्लपुरम के चट्टान काटकर बने मंदिर; राजधानी कांची"
-      },
-      "why": {
-       "en": "The Shore Temple was built in their time.",
-       "hi": "तट मंदिर उनके समय में बना।"
-      }
-     },
-     {
-      "id": "chalukya",
-      "left": {
-       "en": "Chālukyas",
-       "hi": "चालुक्य"
-      },
-      "right": {
-       "en": "Capital at Vātāpi (Badami); temples at Aihole",
-       "hi": "वातापि (बादामी) राजधानी; ऐहोल के मंदिर"
-      },
-      "why": {
-       "en": "Pulakeśhin II stopped Harṣha moving south of the Narmada.",
-       "hi": "पुलकेशिन द्वितीय ने हर्ष को नर्मदा के दक्षिण बढ़ने से रोका।"
-      }
-     },
-     {
-      "id": "rashtrakuta",
-      "left": {
-       "en": "Rāṣhṭrakūṭas",
-       "hi": "राष्ट्रकूट"
-      },
-      "right": {
-       "en": "Built the Kailaśhanātha temple at Ellora",
-       "hi": "एलोरा में कैलाशनाथ मंदिर बनवाया"
-      },
-      "why": {
-       "en": "It is the largest rock-cut temple in India.",
-       "hi": "यह भारत का सबसे बड़ा चट्टान काटकर बना मंदिर है।"
-      }
-     },
-     {
-      "id": "pala",
-      "left": {
-       "en": "Pālas",
-       "hi": "पाल"
-      },
-      "right": {
-       "en": "Founded Vikramaśhilā and supported Nālandā",
-       "hi": "विक्रमशिला की स्थापना की और नालंदा को सहारा दिया"
-      },
-      "why": {
-       "en": "These monasteries were like universities.",
-       "hi": "ये मठ विश्वविद्यालयों जैसे थे।"
-      }
-     },
-     {
-      "id": "chola",
-      "left": {
-       "en": "Cholas (reborn under Vijayālaya)",
-       "hi": "चोल (विजयालय के अधीन पुनर्जन्म)"
-      },
-      "right": {
-       "en": "Capital at Tanjāvūr; a strong navy and temples",
-       "hi": "तंजावुर राजधानी; शक्तिशाली नौसेना और मंदिर"
-      },
-      "why": {
-       "en": "They rose in the 9th century and ruled a large empire.",
-       "hi": "वे 9वीं सदी में उभरे और बड़ा साम्राज्य चलाया।"
-      }
-     }
+    "base": "india",
+    "layers": [
+     "states",
+     "rivers"
+    ],
+    "places": [
+     "uttar-pradesh",
+     "bihar",
+     "karnataka",
+     "maharashtra",
+     "tamil-nadu"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Today’s state names help us find where old kingdoms were. The old kingdoms had different borders from today’s states.",
+      "hi": "आज के राज्यों के नाम पुराने राज्यों की जगह खोजने में मदद करते हैं। पुराने राज्यों की सीमाएँ आज के राज्यों से अलग थीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:uttar-pradesh",
+     "expect": "located:uttar-pradesh",
+     "say": {
+      "en": "Harṣha ruled from Kannauj, in today’s Uttar Pradesh. Tap it.",
+      "hi": "हर्ष कन्नौज से राज करते थे, जो आज के उत्तर प्रदेश में है। उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:bihar",
+     "expect": "located:bihar",
+     "say": {
+      "en": "The Pālas of the east supported the great monastery-university of Nālandā, in today’s Bihar. Tap it.",
+      "hi": "पूर्व के पालों ने नालंदा के बड़े महाविहार को सहारा दिया, जो आज के बिहार में है। उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:karnataka",
+     "expect": "located:karnataka",
+     "say": {
+      "en": "The Chālukyas ruled from Vātāpi (Badami) and built temples at Aihole, in today’s Karnataka.",
+      "hi": "चालुक्य वातापी (बादामी) से राज करते थे और ऐहोल में मंदिर बनवाए, जो आज के कर्नाटक में हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which dynasty built a gigantic rock-cut temple at Ellora?",
-      "hi": "किस राजवंश ने एलोरा में विशाल चट्टान काटकर मंदिर बनवाया?"
+      "en": "The Kailāśhanātha temple at Ellora was cut out of one rock. Which state is Ellora in today?",
+      "hi": "एलोरा का कैलाशनाथ मंदिर एक ही चट्टान काटकर बना। एलोरा आज किस राज्य में है?"
      },
      "options": [
       {
-       "id": "rashtrakuta",
-       "en": "Rāṣhṭrakūṭas",
-       "hi": "राष्ट्रकूट"
+       "id": "mh",
+       "en": "Maharashtra",
+       "hi": "महाराष्ट्र"
       },
       {
-       "id": "pala",
-       "en": "Pālas",
-       "hi": "पाल"
-      },
-      {
-       "id": "chola",
-       "en": "Cholas",
-       "hi": "चोल"
+       "id": "tn",
+       "en": "Tamil Nadu",
+       "hi": "तमिलनाडु"
       }
      ],
-     "answer": "rashtrakuta"
+     "answer": "mh"
     },
     {
      "kind": "do",
-     "target": "left:rashtrakuta",
-     "expect": "matched:rashtrakuta",
+     "target": "place:maharashtra",
+     "expect": "located:maharashtra",
      "say": {
-      "en": "Match the Rāṣhṭrakūṭas with their great temple.",
-      "hi": "राष्ट्रकूटों को उनके महान मंदिर से मिलाओ।"
+      "en": "Tap Maharashtra, where the Rāṣhṭrakūṭas carved the temple at Ellora.",
+      "hi": "महाराष्ट्र को छुओ, जहाँ राष्ट्रकूटों ने एलोरा का मंदिर तराशा।"
      }
     },
     {
      "kind": "do",
-     "target": "left:pala",
-     "expect": "matched:pala",
+     "target": "place:tamil-nadu",
+     "expect": "located:tamil-nadu",
      "say": {
-      "en": "Now match the Pālas.",
-      "hi": "अब पालों को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "After the Guptas there were many strong kingdoms instead of one big empire. Harṣha ruled the north from Kannauj, the Pālas the east, the Gurjara-Pratīhāras the west and the Rāṣhṭrakūṭas the Deccan; the Chālukyas, Pallavas and Cholas ruled in the south. Each left great buildings and learning.",
-      "hi": "गुप्तों के बाद एक बड़े साम्राज्य की जगह कई शक्तिशाली राज्य थे। हर्ष ने कन्नौज से उत्तर पर, पालों ने पूर्व पर, गुर्जर-प्रतिहारों ने पश्चिम पर और राष्ट्रकूटों ने दक्कन पर शासन किया; दक्षिण में चालुक्य, पल्लव और चोल थे। हर किसी ने महान इमारतें और विद्या छोड़ी।"
+      "en": "Tap Tamil Nadu: the Pallavas ruled from Kānchī, and the Cholas later from Tanjāvūr.",
+      "hi": "तमिलनाडु को छुओ: पल्लव कांची से राज करते थे, और बाद में चोल तंजावुर से।"
      }
     },
     {
@@ -427,47 +395,47 @@
      "items": [
       {
        "q": {
-        "en": "Why is this period seen as lively even without one big empire?",
-        "hi": "एक बड़े साम्राज्य के बिना भी यह काल जीवंत क्यों माना जाता है?"
+        "en": "Which dynasty built rock-cut temples at Māmallapuram?",
+        "hi": "मामल्लपुरम में चट्टान काटकर मंदिर किस वंश ने बनाए?"
        },
        "options": [
         {
-         "en": "Many regional kingdoms built temples, universities and new art",
-         "hi": "कई क्षेत्रीय राज्यों ने मंदिर, विश्वविद्यालय और नई कला बनाई"
+         "en": "The Pallavas",
+         "hi": "पल्लव"
         },
         {
-         "en": "Because nothing happened",
-         "hi": "क्योंकि कुछ नहीं हुआ"
+         "en": "The Pālas",
+         "hi": "पाल"
         },
         {
-         "en": "Because only one king ruled",
-         "hi": "क्योंकि केवल एक राजा शासन करता था"
+         "en": "The Chālukyas",
+         "hi": "चालुक्य"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Each region developed its own art, ideas and buildings.",
-        "hi": "हर क्षेत्र ने अपनी कला, विचार और इमारतें विकसित कीं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Much happened: new temples, universities and ideas.",
-         "hi": "बहुत कुछ हुआ: नए मंदिर, विश्वविद्यालय और विचार।"
+         "en": "The Pālas ruled in the east, in Bengal and Bihar.",
+         "hi": "पाल पूर्व में, बंगाल और बिहार में राज करते थे।"
         },
         {
-         "en": "Several kings ruled, in different regions.",
-         "hi": "अलग-अलग क्षेत्रों में कई राजा शासन करते थे।"
+         "en": "The Chālukyas built at Aihole and Badami.",
+         "hi": "चालुक्यों ने ऐहोल और बादामी में बनवाया।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Pallavas, whose capital was Kānchī, carved the temples at Māmallapuram.",
+        "hi": "पल्लवों ने, जिनकी राजधानी कांची थी, मामल्लपुरम के मंदिर तराशे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Pick one dynasty and draw a picture of the building it is known for.",
-      "hi": "एक राजवंश चुनो और उसकी प्रसिद्ध इमारत का चित्र बनाओ।"
+      "en": "Tap other states and rivers.",
+      "hi": "दूसरे राज्य और नदियाँ छुओ।"
      }
     }
    ]
@@ -475,206 +443,88 @@
   {
    "id": "c07-social_science-gees2-ch03-tripartite",
    "topic": "3.2",
-   "template": "sort",
+   "template": "map",
    "title": {
-    "en": "The struggle for Kannauj",
-    "hi": "कन्नौज के लिए संघर्ष"
+    "en": "Three powers and the prize of Kannauj",
+    "hi": "तीन शक्तियाँ और कन्नौज की होड़"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "pala",
-      "label": {
-       "en": "Pālas (east)",
-       "hi": "पाल (पूर्व)"
-      }
-     },
-     {
-      "id": "pratihara",
-      "label": {
-       "en": "Gurjara-Pratīhāras (west)",
-       "hi": "गुर्जर-प्रतिहार (पश्चिम)"
-      }
-     },
-     {
-      "id": "rashtrakuta",
-      "label": {
-       "en": "Rāṣhṭrakūṭas (Deccan)",
-       "hi": "राष्ट्रकूट (दक्कन)"
-      }
-     }
+    "base": "india",
+    "layers": [
+     "states",
+     "rivers"
     ],
-    "cards": [
-     {
-      "id": "gopala",
-      "text": {
-       "en": "Gopāla was chosen king in 750",
-       "hi": "गोपाल 750 में राजा चुने गए"
-      },
-      "bin": "pala",
-      "why": {
-       "en": "The Pāla dynasty began when the people of Bengal chose Gopāla.",
-       "hi": "पाल वंश तब शुरू हुआ जब बंगाल के लोगों ने गोपाल को चुना।"
-      }
-     },
-     {
-      "id": "vikram",
-      "text": {
-       "en": "Founded the Vikramaśhilā university",
-       "hi": "विक्रमशिला विश्वविद्यालय की स्थापना की"
-      },
-      "bin": "pala",
-      "why": {
-       "en": "Dharmapāla founded Vikramaśhilā in the late 8th century.",
-       "hi": "धर्मपाल ने 8वीं सदी के अंत में विक्रमशिला की स्थापना की।"
-      }
-     },
-     {
-      "id": "somapura",
-      "text": {
-       "en": "Founded the monastery at Somapura",
-       "hi": "सोमपुर का मठ स्थापित किया"
-      },
-      "bin": "pala",
-      "why": {
-       "en": "Dharmapāla also founded Somapura, in today's Bangladesh.",
-       "hi": "धर्मपाल ने आज के बांग्लादेश में सोमपुर भी स्थापित किया।"
-      }
-     },
-     {
-      "id": "bhoja",
-      "text": {
-       "en": "King Bhoja's empire from Punjab to Kannauj",
-       "hi": "राजा भोज का पंजाब से कन्नौज तक साम्राज्य"
-      },
-      "bin": "pratihara",
-      "why": {
-       "en": "Bhoja was the celebrated Pratīhāra king of the 9th century.",
-       "hi": "भोज 9वीं सदी के प्रसिद्ध प्रतिहार राजा थे।"
-      }
-     },
-     {
-      "id": "arab",
-      "text": {
-       "en": "Pushed back Arab invasions in the north-west",
-       "hi": "उत्तर-पश्चिम में अरब आक्रमणों को पीछे धकेला"
-      },
-      "bin": "pratihara",
-      "why": {
-       "en": "The Pratīhāras gained fame for pushing back the Arabs.",
-       "hi": "प्रतिहार अरबों को पीछे धकेलने के लिए प्रसिद्ध हुए।"
-      }
-     },
-     {
-      "id": "bhillamala",
-      "text": {
-       "en": "Early capital at Bhillamāla, later Ujjayinī",
-       "hi": "आरंभिक राजधानी भिल्लमाल, बाद में उज्जयिनी"
-      },
-      "bin": "pratihara",
-      "why": {
-       "en": "Their capital shifted from Bhillamāla to Ujjayinī.",
-       "hi": "उनकी राजधानी भिल्लमाल से उज्जयिनी गई।"
-      }
-     },
-     {
-      "id": "kailasa",
-      "text": {
-       "en": "Krishna I built the Kailaśhanātha temple",
-       "hi": "कृष्ण प्रथम ने कैलाशनाथ मंदिर बनवाया"
-      },
-      "bin": "rashtrakuta",
-      "why": {
-       "en": "It was carved out of a hillside at Ellora.",
-       "hi": "इसे एलोरा में पहाड़ी को काटकर बनाया गया।"
-      }
-     },
-     {
-      "id": "amogha",
-      "text": {
-       "en": "Amoghavarṣha ruled for 64 years",
-       "hi": "अमोघवर्ष ने 64 वर्ष शासन किया"
-      },
-      "bin": "rashtrakuta",
-      "why": {
-       "en": "His long reign brought peace and stability.",
-       "hi": "उनके लंबे शासन से शांति और स्थिरता आई।"
-      }
-     },
-     {
-      "id": "manyakheta",
-      "text": {
-       "en": "Capital at Mānyakheṭa",
-       "hi": "मान्यखेट राजधानी"
-      },
-      "bin": "rashtrakuta",
-      "why": {
-       "en": "The capital was at Mānyakheṭa, modern Malkheda.",
-       "hi": "राजधानी मान्यखेट थी, आज का मलखेड।"
-      }
-     }
+    "places": [
+     "west-bengal",
+     "rajasthan",
+     "karnataka",
+     "uttar-pradesh"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "After Harṣha, three powers fought for about two hundred years to control Kannauj. Historians call it the tripartite struggle: a struggle among three.",
+      "hi": "हर्ष के बाद तीन शक्तियाँ लगभग दो सौ साल कन्नौज पर क़ब्ज़े के लिए लड़ीं। इतिहासकार इसे त्रिपक्षीय संघर्ष कहते हैं: तीन के बीच संघर्ष।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:west-bengal",
+     "expect": "located:west-bengal",
+     "say": {
+      "en": "The Pālas came from the east, from Bengal. Tap West Bengal.",
+      "hi": "पाल पूर्व से, बंगाल से आए। पश्चिम बंगाल को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:rajasthan",
+     "expect": "located:rajasthan",
+     "say": {
+      "en": "The Gurjara-Pratīhāras had an early capital at Bhillamāla, in today’s Rajasthan. Tap it.",
+      "hi": "गुर्जर-प्रतीहारों की शुरुआती राजधानी भिल्लमाल थी, जो आज के राजस्थान में है। उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:karnataka",
+     "expect": "located:karnataka",
+     "say": {
+      "en": "The Rāṣhṭrakūṭas of the Deccan ruled from Mānyakheṭa, in today’s Karnataka.",
+      "hi": "दक्कन के राष्ट्रकूट मान्यखेट से राज करते थे, जो आज के कर्नाटक में है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Three kingdoms fought for Kannauj. Which of them came from the Deccan?",
-      "hi": "तीन राज्यों ने कन्नौज के लिए युद्ध किया। उनमें दक्कन से कौन आया था?"
+      "en": "All three wanted Kannauj. Which way is Kannauj from Rajasthan?",
+      "hi": "तीनों को कन्नौज चाहिए था। राजस्थान से कन्नौज किस दिशा में है?"
      },
      "options": [
       {
-       "id": "rashtrakuta",
-       "en": "Rāṣhṭrakūṭas",
-       "hi": "राष्ट्रकूट"
+       "id": "east",
+       "en": "East, on the Ganga plain",
+       "hi": "पूर्व में, गंगा के मैदान में"
       },
       {
-       "id": "pala",
-       "en": "Pālas",
-       "hi": "पाल"
-      },
-      {
-       "id": "pratihara",
-       "en": "Gurjara-Pratīhāras",
-       "hi": "गुर्जर-प्रतिहार"
+       "id": "south",
+       "en": "South, in the Deccan",
+       "hi": "दक्षिण में, दक्कन में"
       }
      ],
-     "answer": "rashtrakuta"
+     "answer": "east"
     },
     {
      "kind": "do",
-     "target": "card:gopala",
-     "expect": "correct:gopala",
+     "target": "place:uttar-pradesh",
+     "expect": "located:uttar-pradesh",
      "say": {
-      "en": "Place the king chosen in 750.",
-      "hi": "750 में चुने गए राजा को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:kailasa",
-     "expect": "correct:kailasa",
-     "say": {
-      "en": "Now place the temple at Ellora.",
-      "hi": "अब एलोरा के मंदिर को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "After Harṣha, three powers fought again and again over Kannauj: the Pālas from the east, the Gurjara-Pratīhāras from the west and the Rāṣhṭrakūṭas from the Deccan. For two centuries none won for good, but each built wonders and supported learning.",
-      "hi": "हर्ष के बाद तीन शक्तियाँ कन्नौज के लिए बार-बार लड़ीं: पूर्व से पाल, पश्चिम से गुर्जर-प्रतिहार और दक्कन से राष्ट्रकूट। दो सदियों तक कोई भी स्थायी रूप से नहीं जीता, पर हर एक ने अद्भुत निर्माण कराए और विद्या को सहारा दिया।"
+      "en": "Tap Uttar Pradesh, where Kannauj stands near the Ganga.",
+      "hi": "उत्तर प्रदेश को छुओ, जहाँ गंगा के पास कन्नौज है।"
      }
     },
     {
@@ -682,47 +532,47 @@
      "items": [
       {
        "q": {
-        "en": "What is a tripartite struggle?",
-        "hi": "त्रिपक्षीय संघर्ष क्या है?"
+        "en": "Which power pushed back Arab attacks in the north-west?",
+        "hi": "उत्तर-पश्चिम में अरब हमलों को किसने रोका?"
        },
        "options": [
         {
-         "en": "A struggle between three parties",
-         "hi": "तीन पक्षों के बीच संघर्ष"
+         "en": "The Gurjara-Pratīhāras",
+         "hi": "गुर्जर-प्रतीहार"
         },
         {
-         "en": "A struggle between two kings",
-         "hi": "दो राजाओं के बीच संघर्ष"
+         "en": "The Pālas",
+         "hi": "पाल"
         },
         {
-         "en": "A struggle that ended in one day",
-         "hi": "एक दिन में समाप्त हुआ संघर्ष"
+         "en": "The Rāṣhṭrakūṭas",
+         "hi": "राष्ट्रकूट"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Tri means three; here the three parties were the Pālas, the Pratīhāras and the Rāṣhṭrakūṭas.",
-        "hi": "त्रि का अर्थ तीन है; यहाँ तीन पक्ष थे पाल, प्रतिहार और राष्ट्रकूट।"
-       },
        "wrong": [
         "",
         {
-         "en": "Two kings would be a bipartite struggle.",
-         "hi": "दो राजाओं का होता तो वह द्विपक्षीय संघर्ष होता।"
+         "en": "The Pālas were in the far east.",
+         "hi": "पाल सुदूर पूर्व में थे।"
         },
         {
-         "en": "It lasted through the 8th and 9th centuries, not one day.",
-         "hi": "यह 8वीं और 9वीं सदी तक चला, एक दिन नहीं।"
+         "en": "The Rāṣhṭrakūṭas were in the Deccan.",
+         "hi": "राष्ट्रकूट दक्कन में थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Pratīhāras, in the west and north-west, held back the Arab armies.",
+        "hi": "पश्चिम और उत्तर-पश्चिम के प्रतीहारों ने अरब सेनाओं को रोका।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Why was Kannauj so attractive to all three powers? Look at its place on a map of the Ganga plains.",
-      "hi": "कन्नौज तीनों शक्तियों को इतना आकर्षक क्यों लगा? गंगा के मैदान के नक़्शे में उसकी स्थिति देखो।"
+      "en": "Tap the rivers that join these regions.",
+      "hi": "इन क्षेत्रों को जोड़ने वाली नदियाँ छुओ।"
      }
     }
    ]
@@ -732,10 +582,10 @@
    "topic": "3.3",
    "template": "map",
    "title": {
-    "en": "Pallava and Chola places on the map",
-    "hi": "नक़्शे पर पल्लव और चोल स्थान"
+    "en": "Temple towns of the south",
+    "hi": "दक्षिण के मंदिर नगर"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
@@ -746,7 +596,6 @@
     "show": [
      "historic:cholas"
     ],
-    "task": "label",
     "places": [
      "kanchipuram",
      "mamallapuram",
@@ -755,57 +604,57 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:kanchipuram",
+     "expect": "located:kanchipuram",
+     "say": {
+      "en": "Tap Kānchīpuram, the Pallava capital and a great centre of learning.",
+      "hi": "कांचीपुरम को छुओ, पल्लवों की राजधानी और शिक्षा का बड़ा केंद्र।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mamallapuram",
+     "expect": "located:mamallapuram",
+     "say": {
+      "en": "Tap Māmallapuram on the coast, with its rock-cut temples.",
+      "hi": "तट पर मामल्लपुरम को छुओ, जहाँ चट्टान काटकर बने मंदिर हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which place is the Pallava capital: Kānchī (Kanchipuram) or Tanjāvūr?",
-      "hi": "पल्लवों की राजधानी कौन-सी है: कांची (कांचीपुरम) या तंजावुर?"
+      "en": "Thanjavur was the later Chola capital. Is it on a river or in a desert?",
+      "hi": "तंजावुर बाद में चोलों की राजधानी बना। यह नदी के पास है या रेगिस्तान में?"
      },
      "options": [
       {
-       "id": "kanchi",
-       "en": "Kānchī (Kanchipuram)",
-       "hi": "कांची (कांचीपुरम)"
+       "id": "river",
+       "en": "On the fertile Kaveri delta",
+       "hi": "उपजाऊ कावेरी डेल्टा पर"
       },
       {
-       "id": "tanjavur",
-       "en": "Tanjāvūr",
-       "hi": "तंजावुर"
+       "id": "desert",
+       "en": "In a desert",
+       "hi": "रेगिस्तान में"
       }
      ],
-     "answer": "kanchi"
+     "answer": "river"
     },
     {
      "kind": "do",
-     "target": "label:kanchipuram",
-     "expect": "located:kanchipuram",
+     "target": "place:thanjavur",
+     "expect": "located:thanjavur",
      "say": {
-      "en": "Put the label for Kanchipuram, the Pallava capital.",
-      "hi": "पल्लवों की राजधानी कांचीपुरम का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:mamallapuram",
-     "expect": "located:mamallapuram",
-     "say": {
-      "en": "Now label Māmallapuram, the Pallava port with rock-cut temples.",
-      "hi": "अब मामल्लपुरम का लेबल लगाओ, जो चट्टान के मंदिरों वाला पल्लव बंदरगाह है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:thanjavur",
-     "expect": "labelled",
-     "say": {
-      "en": "Label Thanjavur, the Chola capital.",
-      "hi": "चोल राजधानी तंजावुर का लेबल लगाओ।"
+      "en": "Tap Thanjavur on the Kaveri delta.",
+      "hi": "कावेरी डेल्टा पर तंजावुर को छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Pallavas ruled from Kānchī (Kanchipuram) and traded through the port of Māmallapuram, where they carved temples out of rock. Later the Cholas, reborn under Vijayālaya in the 9th century, made Tanjāvūr their capital in the fertile Kāveri delta. Aditya I defeated the Pallavas in the late 9th century.",
-      "hi": "पल्लव कांची (कांचीपुरम) से शासन करते थे और मामल्लपुरम बंदरगाह से व्यापार करते थे, जहाँ उन्होंने चट्टानों को काटकर मंदिर बनाए। बाद में 9वीं सदी में विजयालय के अधीन फिर उभरे चोलों ने उपजाऊ कावेरी डेल्टा में तंजावुर को अपनी राजधानी बनाया। आदित्य प्रथम ने 9वीं सदी के अंत में पल्लवों को हराया।"
+      "en": "Rich river valleys fed big populations. Kings there could build great temples and keep large armies.",
+      "hi": "उपजाऊ नदी घाटियाँ बड़ी आबादी का पेट भरती थीं। वहाँ के राजा बड़े मंदिर बनवा सकते थे और बड़ी सेनाएँ रख सकते थे।"
      }
     },
     {
@@ -813,8 +662,8 @@
      "items": [
       {
        "q": {
-        "en": "Where did the Pallavas carve temples out of rock?",
-        "hi": "पल्लवों ने चट्टानों से मंदिर कहाँ तराशे?"
+        "en": "Which of these is on the coast?",
+        "hi": "इनमें से कौन तट पर है?"
        },
        "options": [
         {
@@ -822,38 +671,30 @@
          "hi": "मामल्लपुरम"
         },
         {
-         "en": "Ellora",
-         "hi": "एलोरा"
-        },
-        {
-         "en": "Vikramaśhilā",
-         "hi": "विक्रमशिला"
+         "en": "Thanjavur",
+         "hi": "तंजावुर"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Māmallapuram (Mahabalipuram) has the Pallava rock-cut caves and monolithic temples, and the Shore Temple.",
-        "hi": "मामल्लपुरम (महाबलीपुरम) में पल्लवों की चट्टान गुफाएँ, एकाश्म मंदिर और तट मंदिर हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Ellora is famous for the Rāṣhṭrakūṭa temple.",
-         "hi": "एलोरा राष्ट्रकूट मंदिर के लिए प्रसिद्ध है।"
-        },
-        {
-         "en": "Vikramaśhilā was a Pāla university, not a rock temple.",
-         "hi": "विक्रमशिला पाल विश्वविद्यालय था, चट्टान का मंदिर नहीं।"
+         "en": "Thanjavur is inland, on the Kaveri delta.",
+         "hi": "तंजावुर अंदर की ओर, कावेरी डेल्टा पर है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Māmallapuram was a Pallava port on the Bay of Bengal.",
+        "hi": "मामल्लपुरम बंगाल की खाड़ी पर पल्लवों का बंदरगाह था।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the rivers layer on and off. Which river nourished the Chola heartland?",
-      "hi": "नदियों की परत चालू-बंद करो। चोलों के क्षेत्र को किस नदी ने सींचा?"
+      "en": "Tap the other Chola places and the rivers.",
+      "hi": "चोलों की दूसरी जगहें और नदियाँ छुओ।"
      }
     }
    ]
@@ -863,10 +704,10 @@
    "topic": "3.3",
    "template": "scenario",
    "title": {
-    "en": "The historian and the inscription",
-    "hi": "इतिहासकार और शिलालेख"
+    "en": "Reading an inscription like a historian",
+    "hi": "इतिहासकार की तरह अभिलेख पढ़ना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "setting": "old temple",
@@ -888,7 +729,7 @@
          "en": "Compare it with other inscriptions and travellers' accounts",
          "hi": "इसकी तुलना दूसरे शिलालेखों और यात्रियों के विवरणों से करो"
         },
-        "next": "conclude",
+        "next": "end",
         "feedback": {
          "en": "Good method. Different sources let you check each other.",
          "hi": "अच्छा तरीक़ा। अलग-अलग स्रोत एक-दूसरे की जाँच करने देते हैं।"
@@ -901,7 +742,7 @@
          "en": "Accept every claim because it is carved in stone",
          "hi": "हर दावा मान लो क्योंकि वह पत्थर पर खुदा है"
         },
-        "next": "end",
+        "next": "conclude",
         "feedback": {
          "en": "Risky. The poet wrote to praise his king, and some of his facts are contradicted by other inscriptions.",
          "hi": "जोखिम भरा। कवि ने अपने राजा की प्रशंसा में लिखा, और उसके कुछ तथ्य दूसरे शिलालेखों से मेल नहीं खाते।"
@@ -947,7 +788,7 @@
         "id": "copy",
         "text": {
          "en": "Write only what the inscription says",
-         "hi": "केवल वही लिखो जो शिलालेख में है"
+         "hi": "सिर्फ़ वही लिखो जो शिलालेख में है"
         },
         "next": "end",
         "feedback": {
@@ -962,26 +803,28 @@
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Kings had poets write inscriptions praising them. Historians use them, but they check the claims against other sources.",
+      "hi": "राजा कवियों से अपनी प्रशंसा में अभिलेख लिखवाते थे। इतिहासकार उनका उपयोग करते हैं, पर दावों को दूसरे स्रोतों से मिलाकर देखते हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "A poet at a king's court writes a poem about the king's victories. How reliable is it alone?",
-      "hi": "राजा के दरबार का कवि राजा की जीतों पर कविता लिखता है। अकेले यह कितनी भरोसेमंद है?"
+      "en": "A court poet praises his own king. Should you believe every word?",
+      "hi": "एक दरबारी कवि अपने ही राजा की प्रशंसा करता है। क्या हर शब्द पर भरोसा करना चाहिए?"
      },
      "options": [
       {
        "id": "check",
-       "en": "Useful, but check it against other sources",
-       "hi": "उपयोगी, पर इसे दूसरे स्रोतों से जाँचो"
+       "en": "No, check it against other sources",
+       "hi": "नहीं, दूसरे स्रोतों से मिलाओ"
       },
       {
-       "id": "full",
-       "en": "Completely reliable",
-       "hi": "पूरी तरह भरोसेमंद"
-      },
-      {
-       "id": "none",
-       "en": "Not useful at all",
-       "hi": "बिल्कुल उपयोगी नहीं"
+       "id": "trust",
+       "en": "Yes, it is carved in stone",
+       "hi": "हाँ, यह पत्थर पर खुदा है"
       }
      ],
      "answer": "check"
@@ -991,24 +834,17 @@
      "target": "choice:read:cross",
      "expect": "chose:cross",
      "say": {
-      "en": "Choose how to use the inscription.",
-      "hi": "शिलालेख का उपयोग करने का तरीक़ा चुनो।"
+      "en": "Choose how you will use the Aihole inscription.",
+      "hi": "चुनो कि तुम ऐहोल अभिलेख का उपयोग कैसे करोगे।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:conclude:balanced",
-     "expect": "chose:balanced",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Decide what to write in your history.",
-      "hi": "अपने इतिहास में क्या लिखना है, तय करो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Inscriptions, coins, buildings and travellers' accounts are the sources historians use. A court poet like Ravikīrti may praise his king too much, so a good historian compares his claims with other sources, such as other inscriptions and the Chinese pilgrim Xuanzang, and weighs what is likely true.",
-      "hi": "शिलालेख, सिक्के, इमारतें और यात्रियों के विवरण वे स्रोत हैं जिनका इतिहासकार उपयोग करते हैं। रविकीर्ति जैसा दरबारी कवि अपने राजा की बहुत प्रशंसा कर सकता है, इसलिए अच्छा इतिहासकार उसके दावों की तुलना अन्य स्रोतों से करता है, जैसे दूसरे शिलालेख और चीनी तीर्थयात्री ह्वेनसांग, और तय करता है कि क्या सही होने की संभावना है।"
+      "en": "Press Next.",
+      "hi": "आगे दबाओ।"
      }
     },
     {
@@ -1016,47 +852,47 @@
      "items": [
       {
        "q": {
-        "en": "Why compare many sources?",
-        "hi": "कई स्रोतों की तुलना क्यों करें?"
+        "en": "Why might a royal inscription exaggerate?",
+        "hi": "राजकीय अभिलेख बढ़ा-चढ़ाकर क्यों लिख सकता है?"
        },
        "options": [
         {
-         "en": "To find which claims are likely true and which are exaggerated",
-         "hi": "यह जानने के लिए कि कौन-से दावे सही लगते हैं और कौन-से बढ़ा-चढ़ाकर"
+         "en": "It was written to praise the king",
+         "hi": "यह राजा की प्रशंसा के लिए लिखा गया"
         },
         {
-         "en": "To make the history longer",
-         "hi": "इतिहास को लंबा करने के लिए"
+         "en": "Stone cannot hold true words",
+         "hi": "पत्थर पर सच नहीं लिखा जा सकता"
         },
         {
-         "en": "Because one source is always wrong",
-         "hi": "क्योंकि एक स्रोत हमेशा ग़लत होता है"
+         "en": "Poets could not count",
+         "hi": "कवि गिनती नहीं जानते थे"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Sources can check each other and show where a writer exaggerates.",
-        "hi": "स्रोत एक-दूसरे की जाँच कर सकते हैं और दिखाते हैं कि लेखक कहाँ बढ़ा-चढ़ाकर कहता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The point is accuracy, not length.",
-         "hi": "उद्देश्य सटीकता है, लंबाई नहीं।"
+         "en": "Stone can carry true or false claims.",
+         "hi": "पत्थर पर सच्चे या झूठे, दोनों दावे लिखे जा सकते हैं।"
         },
         {
-         "en": "One source is not always wrong; it just needs checking.",
-         "hi": "एक स्रोत हमेशा ग़लत नहीं होता; उसे बस जाँचना होता है।"
+         "en": "That is not the reason.",
+         "hi": "यह कारण नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Court poets wrote for the king, so they showed him in the best light. Comparing sources gives a fairer picture.",
+        "hi": "दरबारी कवि राजा के लिए लिखते थे, इसलिए उसे सबसे अच्छा दिखाते थे। स्रोतों की तुलना से सही तस्वीर मिलती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a school notice or a news item you read. Is there another source to check it?",
-      "hi": "स्कूल की कोई सूचना या ख़बर सोचो। क्या उसे जाँचने के लिए कोई और स्रोत है?"
+      "en": "Play again and see what happens if you believe everything.",
+      "hi": "फिर खेलो और देखो कि सब मान लेने पर क्या होता है।"
      }
     }
    ]
@@ -1064,166 +900,141 @@
   {
    "id": "c07-social_science-gees2-ch03-scholars",
    "topic": "3.4",
-   "template": "match",
+   "template": "timeline",
    "title": {
-    "en": "Scholars and writers of the age",
-    "hi": "इस युग के विद्वान और लेखक"
+    "en": "Scholars of the age: a timeline",
+    "hi": "उस युग के विद्वान: समय-रेखा"
    },
-   "minutes": 5,
-   "level": "stretch",
+   "minutes": 6,
+   "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "range": [
+     600,
+     1200
+    ],
+    "task": "order",
+    "events": [
      {
       "id": "brahma",
-      "left": {
-       "en": "Brahmagupta",
-       "hi": "ब्रह्मगुप्त"
+      "year": 628,
+      "label": {
+       "en": "Brahmagupta writes the Brāhmasphuṭasiddhānta",
+       "hi": "ब्रह्मगुप्त ब्राह्मस्फुटसिद्धांत लिखते हैं"
       },
-      "right": {
-       "en": "Rules for zero, negative numbers and fractions in the Brahmasphutasiddhānta",
-       "hi": "ब्रह्मस्फुटसिद्धांत में शून्य, ऋणात्मक संख्याओं और भिन्नों के नियम"
-      },
-      "why": {
-       "en": "He is seen as one of the founders of modern algebra.",
-       "hi": "उन्हें आधुनिक बीजगणित के संस्थापकों में गिना जाता है।"
+      "detail": {
+       "en": "It gives rules for working with zero, negative numbers and fractions.",
+       "hi": "इसमें शून्य, ऋण संख्याओं और भिन्नों के साथ काम करने के नियम हैं।"
       }
      },
      {
       "id": "bhaskara1",
-      "left": {
-       "en": "Bhāskara I",
-       "hi": "भास्कर प्रथम"
+      "year": 629,
+      "label": {
+       "en": "Bhāskara I writes his commentary on the Āryabhaṭīya",
+       "hi": "भास्कर प्रथम आर्यभटीय पर टीका लिखते हैं"
       },
-      "right": {
-       "en": "Pioneering work in trigonometry; commentary on the Āryabhaṭīya",
-       "hi": "त्रिकोणमिति में अग्रणी कार्य; आर्यभटीय पर टीका"
-      },
-      "why": {
-       "en": "He built on the work of Āryabhaṭa.",
-       "hi": "उन्होंने आर्यभट के कार्य को आगे बढ़ाया।"
-      }
-     },
-     {
-      "id": "viraha",
-      "left": {
-       "en": "Virahāṅka",
-       "hi": "वीरहांक"
-      },
-      "right": {
-       "en": "First to set out the Virahāṅka-Fibonacci sequence",
-       "hi": "वीरहांक-फ़िबोनाची अनुक्रम सबसे पहले बताया"
-      },
-      "why": {
-       "en": "You meet this number pattern in maths.",
-       "hi": "यह संख्या-क्रम आप गणित में भी देखते हैं।"
+      "detail": {
+       "en": "He also did early work in trigonometry.",
+       "hi": "उन्होंने त्रिकोणमिति में भी शुरुआती काम किया।"
       }
      },
      {
       "id": "mahavira",
-      "left": {
-       "en": "Mahāvīra (the mathematician)",
-       "hi": "महावीर (गणितज्ञ)"
+      "year": 850,
+      "label": {
+       "en": "Mahāvīra writes a book of mathematics (about)",
+       "hi": "महावीर गणित की एक किताब लिखते हैं (लगभग)"
       },
-      "right": {
-       "en": "Wrote the first maths book independent of astronomy",
-       "hi": "खगोल से स्वतंत्र पहली गणित की पुस्तक लिखी"
-      },
-      "why": {
-       "en": "He lived at the court of Amoghavarṣha.",
-       "hi": "वे अमोघवर्ष के दरबार में रहते थे।"
-      }
-     },
-     {
-      "id": "bana",
-      "left": {
-       "en": "Bāṇabhaṭṭa",
-       "hi": "बाणभट्ट"
-      },
-      "right": {
-       "en": "Wrote Kādambarī, one of the first novels, and Harṣhacharita",
-       "hi": "कादंबरी, पहले उपन्यासों में से एक, और हर्षचरित लिखा"
-      },
-      "why": {
-       "en": "He lived at King Harṣha's court.",
-       "hi": "वे राजा हर्ष के दरबार में रहते थे।"
+      "detail": {
+       "en": "It was a mathematics book on its own, separate from astronomy.",
+       "hi": "यह खगोलशास्त्र से अलग, अपने आप में गणित की किताब थी।"
       }
      },
      {
       "id": "kalhana",
-      "left": {
-       "en": "Kalhaṇa",
-       "hi": "कल्हण"
+      "year": 1148,
+      "label": {
+       "en": "Kalhaṇa begins the Rājataraṅgiṇī",
+       "hi": "कल्हण राजतरंगिणी शुरू करते हैं"
       },
-      "right": {
-       "en": "Wrote the Rājatarangiṇī, a history of Kashmir's kings",
-       "hi": "राजतरंगिणी लिखी, जो कश्मीर के राजाओं का इतिहास है"
-      },
-      "why": {
-       "en": "He used inscriptions and earlier chronicles, and wrote in the 12th century.",
-       "hi": "उन्होंने शिलालेखों और पुराने इतिवृत्तों का उपयोग किया और 12वीं सदी में लिखा।"
+      "detail": {
+       "en": "A history of the kings of Kashmir, written in verse.",
+       "hi": "कश्मीर के राजाओं का इतिहास, पद्य में लिखा हुआ।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Even while kingdoms fought, scholars kept writing great works in mathematics, astronomy and history.",
+      "hi": "राज्यों के आपसी युद्धों के बीच भी विद्वान गणित, खगोलशास्त्र और इतिहास पर बड़े ग्रंथ लिखते रहे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:brahma",
+     "expect": "placed:brahma",
+     "say": {
+      "en": "Tap the earliest: Brahmagupta’s great work of 628 CE.",
+      "hi": "सबसे पहला छुओ: 628 ईसवी का ब्रह्मगुप्त का बड़ा ग्रंथ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:bhaskara1",
+     "expect": "placed:bhaskara1",
+     "say": {
+      "en": "Just a year later, Bhāskara I explains Āryabhaṭa’s work.",
+      "hi": "सिर्फ़ एक साल बाद, भास्कर प्रथम आर्यभट के काम को समझाते हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Who first wrote the rules for using zero in arithmetic among these?",
-      "hi": "इनमें से अंकगणित में शून्य के उपयोग के नियम सबसे पहले किसने लिखे?"
+      "en": "Kalhaṇa wrote a history of Kashmir in the 12th century. Is that before or after Mahāvīra (about 850 CE)?",
+      "hi": "कल्हण ने 12वीं सदी में कश्मीर का इतिहास लिखा। यह महावीर (लगभग 850 ईसवी) से पहले है या बाद में?"
      },
      "options": [
       {
-       "id": "brahma",
-       "en": "Brahmagupta",
-       "hi": "ब्रह्मगुप्त"
+       "id": "after",
+       "en": "After",
+       "hi": "बाद में"
       },
       {
-       "id": "bana",
-       "en": "Bāṇabhaṭṭa",
-       "hi": "बाणभट्ट"
-      },
-      {
-       "id": "kalhana",
-       "en": "Kalhaṇa",
-       "hi": "कल्हण"
+       "id": "before",
+       "en": "Before",
+       "hi": "पहले"
       }
      ],
-     "answer": "brahma"
+     "answer": "after"
     },
     {
      "kind": "do",
-     "target": "left:brahma",
-     "expect": "matched:brahma",
+     "target": "event:mahavira",
+     "expect": "placed:mahavira",
      "say": {
-      "en": "Match Brahmagupta with his big idea.",
-      "hi": "ब्रह्मगुप्त को उनके बड़े विचार से मिलाओ।"
+      "en": "Now Mahāvīra, about 850 CE.",
+      "hi": "अब महावीर, लगभग 850 ईसवी।"
      }
     },
     {
      "kind": "do",
-     "target": "left:bana",
-     "expect": "matched:bana",
+     "target": "event:kalhana",
+     "expect": "placed:kalhana",
      "say": {
-      "en": "Now match Bāṇabhaṭṭa.",
-      "hi": "अब बाणभट्ट को मिलाओ।"
+      "en": "Last, Kalhaṇa in 1148 CE.",
+      "hi": "आख़िर में, 1148 ईसवी में कल्हण।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "answer",
+     "expect": "ordered",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Indian scholars of this period made big advances. Brahmagupta gave rules for zero and negative numbers, which reached the Arab world and later Europe. Bhāskara I, Virahāṅka and Mahāvīra added to mathematics, Bāṇa wrote a novel and Kalhaṇa wrote the history of Kashmir. Royal support made such learning possible.",
-      "hi": "इस काल के भारतीय विद्वानों ने बड़ी प्रगति की। ब्रह्मगुप्त ने शून्य और ऋणात्मक संख्याओं के नियम दिए, जो अरब जगत और बाद में यूरोप पहुँचे। भास्कर प्रथम, वीरहांक और महावीर ने गणित को आगे बढ़ाया, बाण ने उपन्यास लिखा और कल्हण ने कश्मीर का इतिहास लिखा। राजाओं के सहारे से ऐसी विद्या संभव हुई।"
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
      }
     },
     {
@@ -1231,47 +1042,47 @@
      "items": [
       {
        "q": {
-        "en": "Brahmagupta's rules about zero and negative numbers later reached Europe. How?",
-        "hi": "ब्रह्मगुप्त के शून्य और ऋणात्मक संख्याओं के नियम बाद में यूरोप कैसे पहुँचे?"
+        "en": "Whose work gave rules for zero and negative numbers?",
+        "hi": "किसके ग्रंथ में शून्य और ऋण संख्याओं के नियम थे?"
        },
        "options": [
         {
-         "en": "His works were translated into Persian and later Latin",
-         "hi": "उनकी रचनाओं का फ़ारसी और बाद में लैटिन में अनुवाद हुआ"
+         "en": "Brahmagupta",
+         "hi": "ब्रह्मगुप्त"
         },
         {
-         "en": "He travelled there in person",
-         "hi": "वे स्वयं वहाँ गए"
+         "en": "Kalhaṇa",
+         "hi": "कल्हण"
         },
         {
-         "en": "They were never written down",
-         "hi": "उन्हें कभी लिखा ही नहीं गया"
+         "en": "Bāṇabhaṭṭa",
+         "hi": "बाणभट्ट"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Translations carried his ideas to the Arab world and then to Europe.",
-        "hi": "अनुवादों से उनके विचार अरब जगत और फिर यूरोप पहुँचे।"
-       },
        "wrong": [
         "",
         {
-         "en": "The book does not say he travelled; his works were translated.",
-         "hi": "पुस्तक में नहीं कहा कि वे गए; उनकी रचनाओं का अनुवाद हुआ।"
+         "en": "Kalhaṇa wrote history.",
+         "hi": "कल्हण ने इतिहास लिखा।"
         },
         {
-         "en": "He wrote the Brahmasphutasiddhānta, so they were written down.",
-         "hi": "उन्होंने ब्रह्मस्फुटसिद्धांत लिखा, इसलिए वे लिखे गए थे।"
+         "en": "Bāṇabhaṭṭa wrote stories and the life of Harṣha.",
+         "hi": "बाणभट्ट ने कहानियाँ और हर्ष की जीवनी लिखी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Brahmagupta set out rules for zero, negative numbers and fractions.",
+        "hi": "ब्रह्मगुप्त ने शून्य, ऋण संख्याओं और भिन्नों के नियम बताए।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a number line with negatives. Where does zero sit, and why do we need rules for it?",
-      "hi": "ऋणात्मक संख्याओं वाली संख्या रेखा देखो। शून्य कहाँ है, और उसके नियमों की ज़रूरत क्यों है?"
+      "en": "Tap each scholar to read more.",
+      "hi": "हर विद्वान को छूकर और पढ़ो।"
      }
     }
    ]
@@ -1279,98 +1090,144 @@
   {
    "id": "c07-social_science-gees2-ch03-admin",
    "topic": "3.5",
-   "template": "sequence",
+   "template": "civicworks",
    "title": {
-    "en": "From the king to the village",
-    "hi": "राजा से गाँव तक"
+    "en": "From king to village: running a kingdom",
+    "hi": "राजा से गाँव तक: राज्य चलाना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "ladder",
+    "title": {
+     "en": "How a kingdom was run",
+     "hi": "एक राज्य कैसे चलता था"
+    },
+    "levels": [
      {
       "id": "king",
-      "text": {
-       "en": "The king and his capital rule the kingdom",
-       "hi": "राजा और उसकी राजधानी राज्य पर शासन करते हैं"
+      "label": {
+       "en": "King and capital",
+       "hi": "राजा और राजधानी"
+      },
+      "detail": {
+       "en": "The king ruled from the capital with his ministers. Officers carried his orders to the provinces.",
+       "hi": "राजा मंत्रियों के साथ राजधानी से राज करता था। अधिकारी उसके आदेश प्रांतों तक पहुँचाते थे।"
+      },
+      "many": {
+       "en": "one",
+       "hi": "एक"
       }
      },
      {
       "id": "province",
-      "text": {
-       "en": "Provinces (bhuktis or rāṣhṭras) under officials",
-       "hi": "अधिकारियों के अधीन प्रांत (भुक्ति या राष्ट्र)"
+      "label": {
+       "en": "Provinces",
+       "hi": "प्रांत"
+      },
+      "detail": {
+       "en": "The kingdom was split into provinces, called bhuktis or rāṣhṭras, each under an official.",
+       "hi": "राज्य प्रांतों में बँटा था, जिन्हें भुक्ति या राष्ट्र कहते थे, हर एक एक अधिकारी के अधीन।"
+      },
+      "many": {
+       "en": "a few",
+       "hi": "कुछ"
       }
      },
      {
       "id": "district",
-      "text": {
-       "en": "Districts (maṇḍalas) within each province",
-       "hi": "हर प्रांत के भीतर ज़िले (मंडल)"
+      "label": {
+       "en": "Districts",
+       "hi": "ज़िले"
+      },
+      "detail": {
+       "en": "Each province had districts, called maṇḍalas, run by local officers.",
+       "hi": "हर प्रांत में ज़िले होते थे, जिन्हें मंडल कहते थे, जिन्हें स्थानीय अधिकारी चलाते थे।"
+      },
+      "many": {
+       "en": "many",
+       "hi": "कई"
       }
      },
      {
       "id": "village",
-      "text": {
-       "en": "Villages run by a headman, accountants and local committees",
-       "hi": "गाँव, जिन्हें मुखिया, लेखाकार और स्थानीय समितियाँ चलाती हैं"
+      "label": {
+       "en": "Villages",
+       "hi": "गाँव"
+      },
+      "detail": {
+       "en": "At the bottom were villages, run by a headman, accountants and local committees.",
+       "hi": "सबसे नीचे गाँव थे, जिन्हें मुखिया, लेखाकार और स्थानीय समितियाँ चलाती थीं।"
+      },
+      "many": {
+       "en": "hundreds",
+       "hi": "सैकड़ों"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "One king could not look after every village himself. So the kingdom was divided into smaller and smaller parts.",
+      "hi": "एक राजा ख़ुद हर गाँव की देखभाल नहीं कर सकता था। इसलिए राज्य छोटे-छोटे हिस्सों में बँटा था।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "level:king",
+     "expect": "opened:king",
+     "say": {
+      "en": "Tap the top level: the king and his capital.",
+      "hi": "सबसे ऊपर का स्तर छुओ: राजा और उसकी राजधानी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "level:province",
+     "expect": "opened:province",
+     "say": {
+      "en": "Now open the provinces.",
+      "hi": "अब प्रांत खोलो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which level did people meet most in daily life: the king's court or the village?",
-      "hi": "रोज़ के जीवन में लोग किससे सबसे ज़्यादा मिलते थे: राजा के दरबार से या गाँव से?"
+      "en": "Which level has the most units?",
+      "hi": "किस स्तर पर सबसे ज़्यादा इकाइयाँ होंगी?"
      },
      "options": [
       {
        "id": "village",
-       "en": "The village",
+       "en": "Villages",
        "hi": "गाँव"
       },
       {
-       "id": "court",
-       "en": "The king's court",
-       "hi": "राजा का दरबार"
+       "id": "province",
+       "en": "Provinces",
+       "hi": "प्रांत"
       }
      ],
      "answer": "village"
     },
     {
      "kind": "do",
-     "target": "item:king",
-     "expect": "placed:king",
+     "target": "level:district",
+     "expect": "opened:district",
      "say": {
-      "en": "Place the top of the system first.",
-      "hi": "व्यवस्था के शिखर को पहले रखो।"
+      "en": "Open the districts.",
+      "hi": "ज़िले खोलो।"
      }
     },
     {
      "kind": "do",
-     "target": "item:village",
-     "expect": "placed:village",
+     "target": "level:village",
+     "expect": "opened:village",
      "say": {
-      "en": "Place the lowest unit last.",
-      "hi": "सबसे निचली इकाई को आख़िर में रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Fill the middle places, then press Check.",
-      "hi": "बीच की जगहें भरो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Kings ruled their core regions directly and governed other areas through subordinate rulers called sāmantas. The directly ruled land was divided into provinces, districts and villages, with officials at each level. Villages were the lowest unit and were largely self-governed. In the south, assemblies like the one at Uttaramerur chose members by a set process.",
-      "hi": "राजा अपने मुख्य क्षेत्रों पर सीधे शासन करते थे और बाक़ी क्षेत्र सामंत नामक अधीन शासकों से चलाते थे। सीधे शासित भूमि प्रांतों, ज़िलों और गाँवों में बँटी थी और हर स्तर पर अधिकारी थे। गाँव सबसे निचली इकाई थे और काफ़ी हद तक स्वशासित थे। दक्षिण में उत्तरमेरूर जैसी सभाएँ तय प्रक्रिया से सदस्य चुनती थीं।"
+      "en": "Open the villages.",
+      "hi": "गाँव खोलो।"
      }
     },
     {
@@ -1378,47 +1235,47 @@
      "items": [
       {
        "q": {
-        "en": "Who were the sāmantas?",
-        "hi": "सामंत कौन थे?"
+        "en": "Who ran a village?",
+        "hi": "गाँव कौन चलाता था?"
        },
        "options": [
         {
-         "en": "Subordinate rulers who led armies and managed local administration",
-         "hi": "अधीन शासक जो सेनाएँ चलाते और स्थानीय प्रशासन सँभालते थे"
+         "en": "A headman with accountants and committees",
+         "hi": "लेखाकारों और समितियों के साथ मुखिया"
         },
         {
-         "en": "The farmers of a village",
-         "hi": "गाँव के किसान"
+         "en": "The king himself",
+         "hi": "ख़ुद राजा"
         },
         {
-         "en": "Foreign traders",
-         "hi": "विदेशी व्यापारी"
+         "en": "A foreign ruler",
+         "hi": "एक विदेशी शासक"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Sāmantas were vassals; kings needed them but their loyalty could be fragile.",
-        "hi": "सामंत अधीन शासक थे; राजा को उनकी ज़रूरत थी पर उनकी निष्ठा कमज़ोर हो सकती थी।"
-       },
        "wrong": [
         "",
         {
-         "en": "Farmers were not the sāmantas.",
-         "hi": "किसान सामंत नहीं थे।"
+         "en": "The king was far away in the capital.",
+         "hi": "राजा दूर राजधानी में था।"
         },
         {
-         "en": "Foreign traders were outsiders to this system.",
-         "hi": "विदेशी व्यापारी इस व्यवस्था के बाहर के लोग थे।"
+         "en": "Villages were run locally.",
+         "hi": "गाँव स्थानीय तौर पर चलते थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Villages had their own headman, accountants and committees.",
+        "hi": "गाँवों के अपने मुखिया, लेखाकार और समितियाँ होती थीं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which of these levels matches your own: a village panchayat or a city ward? Ask what it looks after.",
-      "hi": "इनमें से कौन-सा स्तर तुम्हारे अपने स्तर से मिलता है: गाँव की पंचायत या शहर का वार्ड? पूछो कि वह किसकी देखभाल करता है।"
+      "en": "Tap any level again to read about it.",
+      "hi": "किसी भी स्तर को फिर छूकर उसके बारे में पढ़ो।"
      }
     }
    ]

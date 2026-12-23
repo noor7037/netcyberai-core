@@ -1,0 +1,5026 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh2.ch10",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh2",
+ "number": 10,
+ "title": {
+  "en": "How Quantities Combine: Understanding Data",
+  "hi": "मात्राएँ कैसे मिलती हैं: आँकड़ों को समझना"
+ },
+ "big_idea": {
+  "en": "When quantities combine, each part counts as much as its size or weight; and the right picture makes totals or shares easy to compare.",
+  "hi": "जब मात्राएँ मिलती हैं, तो हर हिस्सा अपने माप या भार जितना गिनता है; और सही चित्र कुल या हिस्सों की तुलना आसान बनाता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Combine group means correctly and spot a misleading average of averages.",
+   "hi": "समूह-माध्य सही तरह मिलाना और गलत औसतों के औसत को पकड़ना।"
+  },
+  {
+   "en": "Find the price or strength of a mixture, and the ratio for a target price.",
+   "hi": "मिश्रण का दाम या ताक़त, और लक्ष्य दाम के लिए अनुपात निकालना।"
+  },
+  {
+   "en": "Compute weighted averages and explain how weights change a result.",
+   "hi": "भारित औसत निकालना और समझाना कि भार नतीजा कैसे बदलते हैं।"
+  },
+  {
+   "en": "Read and choose between stacked, 100% stacked, pie and bar charts.",
+   "hi": "स्टैक्ड, 100% स्टैक्ड, पाई और बार चार्ट पढ़ना और उनमें से चुनना।"
+  }
+ ],
+ "minutes": 66,
+ "hook": {
+  "scene": {
+   "en": "The principal announces: section 9A (40 students) averaged 70 and 9B (20 students) averaged 85, \"so Class 9 averaged 77.5\".",
+   "hi": "प्रिंसिपल घोषणा करती हैं: सेक्शन 9A (40 छात्र) का औसत 70 और 9B (20 छात्र) का 85 रहा, \"इसलिए Class 9 का औसत 77.5\"।"
+  },
+  "question": {
+   "en": "Is 77.5 the true average of all 60 students?",
+   "hi": "क्या 77.5 सभी 60 छात्रों का सही औसत है?"
+  },
+  "answered_in": "t03"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Average of averages",
+    "hi": "औसतों का औसत"
+   },
+   "short": {
+    "en": "The mean of two group means is the overall mean only when the groups are the same size; otherwise add all the values and divide by the total count.",
+    "hi": "दो समूहों के माध्य का औसत कुल माध्य तभी होता है जब समूह एक जितने बड़े हों; वरना सारे मान जोड़कर कुल गिनती से भाग दो।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "10.1.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the overall mean of two groups from their sizes and means.",
+     "hi": "दो समूहों के माप और माध्य से कुल माध्य निकालना।"
+    },
+    {
+     "en": "Explain when an average of averages misleads.",
+     "hi": "समझाना कि औसतों का औसत कब धोखा देता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "माध्य (औसत)",
+     "gloss": {
+      "en": "total of the values ÷ how many values",
+      "hi": "मानों का योग ÷ कितने मान"
+     }
+    },
+    {
+     "en": "group mean",
+     "hi": "समूह का माध्य",
+     "gloss": {
+      "en": "the mean of one group",
+      "hi": "एक समूह का माध्य"
+     }
+    },
+    {
+     "en": "overall mean",
+     "hi": "कुल माध्य",
+     "gloss": {
+      "en": "the mean of all values together",
+      "hi": "सारे मानों का एक साथ माध्य"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q001",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 4, 6, 8 and 10?",
+       "hi": "4, 6, 8 और 10 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9.3",
+        "hi": "9.3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 28 ÷ 4.",
+        "hi": "सही: 28 ÷ 4।"
+       },
+       {
+        "en": "That is the total, not the mean.",
+        "hi": "यह योग है, माध्य नहीं।"
+       },
+       {
+        "en": "That is the middle of 4 and 8 only.",
+        "hi": "यह सिर्फ़ 4 और 8 का बीच है।"
+       },
+       {
+        "en": "That divides by 3.",
+        "hi": "यह 3 से भाग देता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 7: mean of data",
+      "hi": "Class 7: आँकड़ों का माध्य"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "In a quiz, Aman's group of 4 averaged 8 marks and Diya's group of 2 averaged 5. Aman says the class average is (8 + 5) ÷ 2 = 6.5.",
+      "hi": "एक क्विज़ में अमन के 4 लोगों के समूह का औसत 8 अंक था और दिया के 2 लोगों के समूह का 5। अमन कहता है कि क्लास का औसत (8 + 5) ÷ 2 = 6.5 है।"
+     },
+     "question": {
+      "en": "Is 6.5 the mean mark of all six students?",
+      "hi": "क्या 6.5 सभी छह छात्रों का माध्य अंक है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Go back to the totals",
+      "hi": "योग पर वापस जाओ"
+     },
+     "plain": {
+      "en": "A mean is total ÷ count. To combine groups, rebuild each group's total as mean × size, add the totals, and divide by the total size.",
+      "hi": "माध्य = योग ÷ गिनती। समूहों को मिलाने के लिए हर समूह का योग माध्य × माप से दोबारा बनाओ, योग जोड़ो, और कुल माप से भाग दो।"
+     },
+     "body": [
+      {
+       "en": "Group A: 4 × 8 = 32 marks. Group B: 2 × 5 = 10 marks. Overall: (32 + 10) ÷ 6 = 7.",
+       "hi": "समूह A: 4 × 8 = 32 अंक। समूह B: 2 × 5 = 10 अंक। कुल: (32 + 10) ÷ 6 = 7।"
+      },
+      {
+       "en": "(8 + 5) ÷ 2 = 6.5 treats both groups as equal, but group A has twice as many students, so it should count twice as much.",
+       "hi": "(8 + 5) ÷ 2 = 6.5 दोनों समूहों को बराबर मानता है, पर समूह A में दोगुने छात्र हैं, इसलिए उसे दोगुना गिनना चाहिए।"
+      },
+      {
+       "en": "Overall mean = (n₁ × mean₁ + n₂ × mean₂) ÷ (n₁ + n₂).",
+       "hi": "कुल माध्य = (n₁ × माध्य₁ + n₂ × माध्य₂) ÷ (n₁ + n₂)।"
+      },
+      {
+       "en": "The overall mean always lies between the two group means, nearer the mean of the bigger group. Only for equal sizes is it exactly halfway.",
+       "hi": "कुल माध्य हमेशा दोनों समूह-माध्यों के बीच होता है, बड़े समूह के माध्य के पास। सिर्फ़ बराबर माप पर यह ठीक बीच में होता है।"
+      }
+     ],
+     "board": {
+      "en": "The combined mean of two groups is (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂), not the mean of x̄₁ and x̄₂ unless n₁ = n₂.",
+      "hi": "दो समूहों का संयुक्त माध्य (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂) है, x̄₁ और x̄₂ का औसत नहीं, जब तक n₁ = n₂ न हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "An average of averages can mislead",
+      "hi": "औसतों का औसत धोखा दे सकता है"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 421\"><style>.e1g{animation:e1gr 3s ease-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes e1gr{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}.e1a{animation:e1d 1.2s linear infinite}@keyframes e1d{to{stroke-dashoffset:-14}}</style><rect width=\"360\" height=\"421\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"20\" y1=\"196\" x2=\"330\" y2=\"196\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><rect class=\"e1g\" x=\"30\" y=\"84\" width=\"32\" height=\"112\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"46\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">8</text><rect class=\"e1g\" x=\"78\" y=\"70\" width=\"32\" height=\"126\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"94\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">9</text><rect class=\"e1g\" x=\"126\" y=\"98\" width=\"32\" height=\"98\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"142\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">7</text><rect class=\"e1g\" x=\"174\" y=\"84\" width=\"32\" height=\"112\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"190\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">8</text><rect class=\"e1g\" x=\"222\" y=\"140\" width=\"32\" height=\"56\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"238\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">4</text><rect class=\"e1g\" x=\"270\" y=\"112\" width=\"32\" height=\"84\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"286\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">6</text><line x1=\"26\" y1=\"84\" x2=\"218\" y2=\"84\" stroke=\"#0F766E\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"218\" y1=\"126\" x2=\"322\" y2=\"126\" stroke=\"#E8702A\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"22\" y1=\"98\" x2=\"330\" y2=\"98\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-dasharray=\"3 3\" class=\"e1a\"/><text data-t=\"l1\" x=\"180\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"l2\" x=\"180\" y=\"256\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\"/><text data-t=\"l3\" x=\"180\" y=\"278\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"l4\" x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\"/><rect x=\"8\" y=\"316\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"336\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"357\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"378\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"399\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "An average of averages can mislead",
+       "hi": "औसतों का औसत धोखा दे सकता है"
+      },
+      "l1": {
+       "en": "group A: 4 students, mean 8",
+       "hi": "समूह A: 4 छात्र, माध्य 8"
+      },
+      "l2": {
+       "en": "group B: 2 students, mean 5",
+       "hi": "समूह B: 2 छात्र, माध्य 5"
+      },
+      "l3": {
+       "en": "overall mean (32 + 10) ÷ 6 = 7",
+       "hi": "कुल माध्य (32 + 10) ÷ 6 = 7"
+      },
+      "l4": {
+       "en": "(8 + 5) ÷ 2 = 6.5 ignores group size",
+       "hi": "(8 + 5) ÷ 2 = 6.5 समूह का माप भूलता है"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "mean: total ÷ how many",
+       "hi": "माध्य (औसत): कुल योग ÷ कितने"
+      },
+      "k1": {
+       "en": "group mean: the mean of one group only",
+       "hi": "समूह का माध्य: सिर्फ़ एक समूह का माध्य"
+      },
+      "k2": {
+       "en": "overall mean: all values together ÷ all of them",
+       "hi": "कुल माध्य: सारे मान मिलाकर ÷ कुल गिनती"
+      }
+     },
+     "caption": {
+      "en": "Six bars of quiz marks: four green bars for group A around a dashed line at 8, two orange bars for group B around a dashed line at 5, and a purple dashed line at 7 across all six.",
+      "hi": "क्विज़ अंकों की छह पट्टियाँ: समूह A की चार हरी पट्टियाँ 8 पर टूटी रेखा के आसपास, समूह B की दो नारंगी पट्टियाँ 5 पर टूटी रेखा के आसपास, और सब छह के पार 7 पर बैंगनी टूटी रेखा।"
+     },
+     "alt": {
+      "en": "Two groups of different sizes with their means, the true overall mean, the wrong average of averages, and a key-terms box.",
+      "hi": "अलग माप के दो समूह, उनके माध्य, सही कुल माध्य, गलत औसतों का औसत, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "The purple line sits nearer the green line, because green has more students.",
+       "hi": "बैंगनी रेखा हरी रेखा के पास है, क्योंकि हरे में ज़्यादा छात्र हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch10-average-of-averages",
+     "before": {
+      "en": "Add the two group B students to the graph and find the mean of all six. Predict first: is it 6.5?",
+      "hi": "समूह B के दोनों छात्र ग्राफ़ पर जोड़ो और सब छह का माध्य निकालो। पहले अंदाज़ा लगाओ: क्या यह 6.5 है?"
+     },
+     "after": {
+      "en": "The mean of all six marks came out 7, not 6.5: the bigger group pulled it towards 8.",
+      "hi": "सब छह अंकों का माध्य 7 आया, 6.5 नहीं: बड़े समूह ने उसे 8 की तरफ़ खींचा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Section 9A has 30 students with mean 60 and section 9B has 10 students with mean 80. Find the mean of all 40.",
+      "hi": "सेक्शन 9A में 30 छात्र हैं, माध्य 60, और 9B में 10 छात्र, माध्य 80। सभी 40 का माध्य निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total for 9A: 30 × 60 = 1800. Total for 9B: 10 × 80 = 800.",
+       "hi": "9A का योग: 30 × 60 = 1800। 9B का योग: 10 × 80 = 800।"
+      },
+      {
+       "en": "All marks: 1800 + 800 = 2600, for 40 students.",
+       "hi": "सारे अंक: 1800 + 800 = 2600, 40 छात्रों के।"
+      },
+      {
+       "en": "Mean: 2600 ÷ 40 = 65. The average of averages, 70, is too high.",
+       "hi": "माध्य: 2600 ÷ 40 = 65। औसतों का औसत, 70, बहुत ज़्यादा है।"
+      }
+     ],
+     "answer": {
+      "en": "The overall mean is 65.",
+      "hi": "कुल माध्य 65 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "20 students have mean 50 and 30 students have mean 70.",
+       "hi": "20 छात्रों का माध्य 50 है और 30 छात्रों का माध्य 70।"
+      },
+      "shown": [
+       {
+        "en": "Totals: 20 × 50 = 1000 and 30 × 70 = 2100.",
+        "hi": "योग: 20 × 50 = 1000 और 30 × 70 = 2100।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch10-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the mean of all 50?",
+        "hi": "सभी 50 का माध्य क्या है?"
+       },
+       "options": [
+        {
+         "en": "60",
+         "hi": "60"
+        },
+        {
+         "en": "62",
+         "hi": "62"
+        },
+        {
+         "en": "3100",
+         "hi": "3100"
+        },
+        {
+         "en": "64",
+         "hi": "64"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the average of 50 and 70.",
+         "hi": "यह 50 और 70 का औसत है।"
+        },
+        {
+         "en": "Right: 3100 ÷ 50.",
+         "hi": "सही: 3100 ÷ 50।"
+        },
+        {
+         "en": "That is the total, not the mean.",
+         "hi": "यह योग है, माध्य नहीं।"
+        },
+        {
+         "en": "That divides by the wrong count.",
+         "hi": "यह गलत गिनती से भाग देता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two sections of 25 students each have means 72 and 80. What is the overall mean?",
+       "hi": "25-25 छात्रों के दो सेक्शनों के माध्य 72 और 80 हैं। कुल माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "152",
+        "hi": "152"
+       },
+       {
+        "en": "78",
+        "hi": "78"
+       },
+       {
+        "en": "76",
+        "hi": "76"
+       },
+       {
+        "en": "74",
+        "hi": "74"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the means.",
+        "hi": "यह माध्य जोड़ता है।"
+       },
+       {
+        "en": "With equal groups it must be exactly halfway.",
+        "hi": "बराबर समूहों में यह ठीक बीच में होना चाहिए।"
+       },
+       {
+        "en": "Right: equal sizes, so here the plain average works.",
+        "hi": "सही: माप बराबर हैं, इसलिए यहाँ सीधा औसत चलता है।"
+       },
+       {
+        "en": "With equal groups it must be exactly halfway.",
+        "hi": "बराबर समूहों में यह ठीक बीच में होना चाहिए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Are the groups the same size?",
+      "hi": "क्या समूह एक जितने बड़े हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The mean of all students is always the average of the group means.",
+      "hi": "सब छात्रों का माध्य हमेशा समूह-माध्यों का औसत होता है।"
+     },
+     "right": {
+      "en": "That works only when the groups have the same size.",
+      "hi": "यह तभी चलता है जब समूह एक जितने बड़े हों।"
+     },
+     "why": {
+      "en": "Each student counts once. A bigger group has more students, so its mean must count more.",
+      "hi": "हर छात्र एक बार गिना जाता है। बड़े समूह में ज़्यादा छात्र हैं, इसलिए उसका माध्य ज़्यादा गिनना चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Rebuild totals: group total = mean × size.",
+       "hi": "योग फिर से बनाओ: समूह का योग = माध्य × माप।"
+      },
+      {
+       "en": "Overall mean = all totals ÷ all sizes.",
+       "hi": "कुल माध्य = सारे योग ÷ सारे माप।"
+      },
+      {
+       "en": "The overall mean lies nearer the bigger group's mean.",
+       "hi": "कुल माध्य बड़े समूह के माध्य के पास रहता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. Group A has 4 × 8 = 32 marks and group B has 2 × 5 = 10, so all six average (32 + 10) ÷ 6 = 7. Aman's 6.5 counted the small group as much as the big one.",
+      "hi": "नहीं। समूह A के 4 × 8 = 32 अंक और समूह B के 2 × 5 = 10, इसलिए सब छह का औसत (32 + 10) ÷ 6 = 7 है। अमन के 6.5 ने छोटे समूह को बड़े जितना गिना।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch10-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "10 students have mean 6 and 40 students have mean 9. What is the overall mean?",
+       "hi": "10 छात्रों का माध्य 6 और 40 छात्रों का माध्य 9 है। कुल माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "7.5",
+        "hi": "7.5"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8.4",
+        "hi": "8.4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the average of 6 and 9.",
+        "hi": "यह 6 और 9 का औसत है।"
+       },
+       {
+        "en": "That adds the means.",
+        "hi": "यह माध्य जोड़ता है।"
+       },
+       {
+        "en": "The small group still pulls it below 9.",
+        "hi": "छोटा समूह भी इसे 9 से नीचे खींचता है।"
+       },
+       {
+        "en": "Right: (60 + 360) ÷ 50.",
+        "hi": "सही: (60 + 360) ÷ 50।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q005",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "When is the overall mean equal to the average of two group means?",
+       "hi": "कुल माध्य दो समूह-माध्यों के औसत के बराबर कब होता है?"
+      },
+      "options": [
+       {
+        "en": "When the groups are the same size",
+        "hi": "जब समूह एक जितने बड़े हों"
+       },
+       {
+        "en": "Always",
+        "hi": "हमेशा"
+       },
+       {
+        "en": "When the means are equal",
+        "hi": "जब माध्य बराबर हों"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: then each group counts equally.",
+        "hi": "सही: तब हर समूह बराबर गिना जाता है।"
+       },
+       {
+        "en": "Unequal groups break it.",
+        "hi": "असमान समूह इसे तोड़ते हैं।"
+       },
+       {
+        "en": "That is true but only a special case.",
+        "hi": "यह सही है पर सिर्फ़ एक ख़ास केस।"
+       },
+       {
+        "en": "Equal sizes make it work.",
+        "hi": "बराबर माप पर यह चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A group of 5 has mean 12. What is the group total?",
+       "hi": "5 के समूह का माध्य 12 है। समूह का योग क्या है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "2.4",
+        "hi": "2.4"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds 5 and 12.",
+        "hi": "यह 5 और 12 जोड़ता है।"
+       },
+       {
+        "en": "Right: 5 × 12.",
+        "hi": "सही: 5 × 12।"
+       },
+       {
+        "en": "That divides 12 by 5.",
+        "hi": "यह 12 को 5 से भाग देता है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यह माध्य है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "30 boys have mean height 150 cm and 20 girls have mean height 145 cm. Mean height of all 50?",
+       "hi": "30 लड़कों की औसत ऊँचाई 150 cm और 20 लड़कियों की 145 cm है। सभी 50 की औसत ऊँचाई?"
+      },
+      "options": [
+       {
+        "en": "147.5 cm",
+        "hi": "147.5 cm"
+       },
+       {
+        "en": "150 cm",
+        "hi": "150 cm"
+       },
+       {
+        "en": "148 cm",
+        "hi": "148 cm"
+       },
+       {
+        "en": "295 cm",
+        "hi": "295 cm"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the plain average of the two means.",
+        "hi": "यह दोनों माध्यों का सीधा औसत है।"
+       },
+       {
+        "en": "The girls pull the mean down.",
+        "hi": "लड़कियाँ माध्य नीचे खींचती हैं।"
+       },
+       {
+        "en": "Right: (4500 + 2900) ÷ 50 = 148.",
+        "hi": "सही: (4500 + 2900) ÷ 50 = 148।"
+       },
+       {
+        "en": "That adds the means.",
+        "hi": "यह माध्य जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Group P has 100 people with mean 40, and group Q has 2 people with mean 90. Where is the overall mean?",
+       "hi": "समूह P में 100 लोग हैं, माध्य 40, और समूह Q में 2 लोग, माध्य 90। कुल माध्य कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "Exactly 65",
+        "hi": "ठीक 65"
+       },
+       {
+        "en": "Just below 90",
+        "hi": "90 से थोड़ा नीचे"
+       },
+       {
+        "en": "Above 90",
+        "hi": "90 से ऊपर"
+       },
+       {
+        "en": "Just above 40",
+        "hi": "40 से थोड़ा ऊपर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That treats the groups as equal.",
+        "hi": "यह समूहों को बराबर मानता है।"
+       },
+       {
+        "en": "Q is tiny, so it hardly moves the mean.",
+        "hi": "Q बहुत छोटा है, इसलिए माध्य मुश्किल से हिलता है।"
+       },
+       {
+        "en": "It must lie between 40 and 90.",
+        "hi": "यह 40 और 90 के बीच होना चाहिए।"
+       },
+       {
+        "en": "Right: the huge group P dominates; it is 4180 ÷ 102, about 41.",
+        "hi": "सही: बहुत बड़ा समूह P हावी है; यह 4180 ÷ 102, लगभग 41 है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q009",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A cricket team says, \"Our batters averaged 30 in Test matches and 50 in one-day matches, so 40 overall.\" What is missing?",
+       "hi": "एक टीम कहती है, \"हमारे बल्लेबाज़ों का औसत टेस्ट में 30 और वनडे में 50 था, तो कुल 40।\" क्या छूट गया?"
+      },
+      "options": [
+       {
+        "en": "How many innings were played in each",
+        "hi": "हर एक में कितनी पारियाँ खेलीं"
+       },
+       {
+        "en": "Nothing, 40 is right",
+        "hi": "कुछ नहीं, 40 सही है"
+       },
+       {
+        "en": "The highest score",
+        "hi": "सबसे बड़ा स्कोर"
+       },
+       {
+        "en": "The team name",
+        "hi": "टीम का नाम"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the means need their counts to combine.",
+        "hi": "सही: मिलाने के लिए माध्यों के साथ गिनती चाहिए।"
+       },
+       {
+        "en": "Only true if the innings counts are equal.",
+        "hi": "यह तभी सही है जब पारियाँ बराबर हों।"
+       },
+       {
+        "en": "The highest score does not combine means.",
+        "hi": "सबसे बड़ा स्कोर माध्य नहीं मिलाता।"
+       },
+       {
+        "en": "That has no effect on the mean.",
+        "hi": "इसका माध्य पर कोई असर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a010",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The overall mean of two groups lies between their two means.",
+       "hi": "दो समूहों का कुल माध्य उनके दोनों माध्यों के बीच होता है।"
+      },
+      "reason": {
+       "en": "The overall mean is a weighted average of the group means, with the group sizes as weights.",
+       "hi": "कुल माध्य समूह-माध्यों का भारित औसत है, जिसमें समूह के माप भार हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and a weighted average of two numbers always lies between them.",
+        "hi": "दोनों सही, और दो संख्याओं का भारित औसत हमेशा उनके बीच होता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a011",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "For groups of 4 with mean 8 and 2 with mean 5, the overall mean is 6.5.",
+       "hi": "4 के समूह (माध्य 8) और 2 के समूह (माध्य 5) का कुल माध्य 6.5 है।"
+      },
+      "reason": {
+       "en": "Group totals are found by multiplying each mean by its group size.",
+       "hi": "समूह का योग हर माध्य को उसके समूह-माप से गुणा करके मिलता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, the mean is 42 ÷ 6 = 7; the reason is true.",
+        "hi": "दावा गलत है, माध्य 42 ÷ 6 = 7 है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Mixtures",
+    "hi": "मिश्रण"
+   },
+   "short": {
+    "en": "The price of a mixture is total cost ÷ total amount; it always lies between the two prices, nearer the one there is more of.",
+    "hi": "मिश्रण का दाम = कुल लागत ÷ कुल मात्रा; यह हमेशा दोनों दामों के बीच होता है, उसके पास जो ज़्यादा मात्रा में है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "10.1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the price or strength of a mixture.",
+     "hi": "मिश्रण का दाम या ताक़त (सांद्रता) निकालना।"
+    },
+    {
+     "en": "Find the ratio in which to mix two kinds to get a given price.",
+     "hi": "दिया दाम पाने के लिए दो चीज़ें किस अनुपात में मिलाएँ, यह निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mixture",
+     "hi": "मिश्रण",
+     "gloss": {
+      "en": "two or more lots put together",
+      "hi": "दो या ज़्यादा माल एक साथ"
+     }
+    },
+    {
+     "en": "rate",
+     "hi": "दर",
+     "gloss": {
+      "en": "price of one unit, such as one kg",
+      "hi": "एक इकाई का दाम, जैसे एक kg"
+     }
+    },
+    {
+     "en": "total cost",
+     "hi": "कुल लागत",
+     "gloss": {
+      "en": "amount × rate, added up",
+      "hi": "मात्रा × दर, सबका योग"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "6 students have mean 7 and 4 have mean 2. What is the overall mean?",
+       "hi": "6 छात्रों का माध्य 7 और 4 का माध्य 2 है। कुल माध्य?"
+      },
+      "options": [
+       {
+        "en": "4.5",
+        "hi": "4.5"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the average of 7 and 2.",
+        "hi": "यह 7 और 2 का औसत है।"
+       },
+       {
+        "en": "Right: (42 + 8) ÷ 10.",
+        "hi": "सही: (42 + 8) ÷ 10।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह योग है।"
+       },
+       {
+        "en": "That adds the means.",
+        "hi": "यह माध्य जोड़ता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: average of averages",
+      "hi": "टॉपिक 1: औसतों का औसत"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A grocer mixes 3 kg of rice at ₹40 a kg with 1 kg of rice at ₹60 a kg and sells the mix. Ravi thinks the fair price is ₹50 a kg.",
+      "hi": "एक दुकानदार ₹40 प्रति kg वाला 3 kg चावल और ₹60 प्रति kg वाला 1 kg चावल मिलाकर बेचता है। रवि सोचता है कि सही दाम ₹50 प्रति kg है।"
+     },
+     "question": {
+      "en": "Is ₹50 a fair price for the mix?",
+      "hi": "क्या मिश्रण के लिए ₹50 सही दाम है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Each part counts as much as its amount",
+      "hi": "हर हिस्सा अपनी मात्रा जितना गिनता है"
+     },
+     "plain": {
+      "en": "A mixture is an average where the amounts are the weights. Price of the mix = total cost ÷ total amount.",
+      "hi": "मिश्रण एक औसत है जिसमें मात्राएँ भार हैं। मिश्रण का दाम = कुल लागत ÷ कुल मात्रा।"
+     },
+     "body": [
+      {
+       "en": "3 kg at ₹40 costs ₹120 and 1 kg at ₹60 costs ₹60. Together: ₹180 for 4 kg, so ₹45 a kg.",
+       "hi": "₹40 वाला 3 kg ₹120 का और ₹60 वाला 1 kg ₹60 का। मिलाकर: 4 kg के ₹180, यानी ₹45 प्रति kg।"
+      },
+      {
+       "en": "The answer always lies between the two rates, and nearer the rate you have more of, like a see-saw balancing near the heavier side.",
+       "hi": "उत्तर हमेशा दोनों दरों के बीच होता है, और उस दर के पास जो ज़्यादा मात्रा में है, जैसे झूला भारी तरफ़ के पास संतुलित होता है।"
+      },
+      {
+       "en": "Strength works the same way: 2 L of juice with 10% sugar and 3 L with 20% sugar hold 0.2 + 0.6 = 0.8 L of sugar in 5 L, so 16%.",
+       "hi": "ताक़त भी ऐसे ही: 10% चीनी वाला 2 L जूस और 20% चीनी वाला 3 L, 5 L में 0.2 + 0.6 = 0.8 L चीनी रखते हैं, यानी 16%।"
+      },
+      {
+       "en": "To reach a target rate, mix in the ratio of the distances the other way round: for ₹52 from ₹40 and ₹60, use (60 − 52) : (52 − 40) = 8 : 12 = 2 : 3.",
+       "hi": "किसी लक्ष्य दर के लिए दूरियों के उल्टे अनुपात में मिलाओ: ₹40 और ₹60 से ₹52 के लिए (60 − 52) : (52 − 40) = 8 : 12 = 2 : 3।"
+      }
+     ],
+     "board": {
+      "en": "Rate of a mixture = (q₁r₁ + q₂r₂)/(q₁ + q₂), a weighted mean of the rates with the quantities as weights.",
+      "hi": "मिश्रण की दर = (q₁r₁ + q₂r₂)/(q₁ + q₂), दरों का भारित माध्य जिसमें मात्राएँ भार हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A mixture balances like a see-saw",
+      "hi": "मिश्रण झूले की तरह संतुलित होता है"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 387\"><style>.e2p{animation:e2pu 2.4s ease-in-out infinite}@keyframes e2pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"387\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"48\" y1=\"120\" x2=\"312\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><polygon points=\"120,122 106,148 134,148\" fill=\"#6D28D9\" class=\"e2p\"/><rect x=\"48\" y=\"100\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><rect x=\"48\" y=\"80\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><rect x=\"48\" y=\"60\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><rect x=\"288\" y=\"100\" width=\"24\" height=\"18\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text data-t=\"x1\" x=\"30\" y=\"52\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"x2\" x=\"330\" y=\"88\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\"/><line x1=\"60\" y1=\"172\" x2=\"300\" y2=\"172\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"60\" y1=\"166\" x2=\"60\" y2=\"178\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"60\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">₹40</text><line x1=\"120\" y1=\"166\" x2=\"120\" y2=\"178\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"120\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">₹45</text><line x1=\"180\" y1=\"166\" x2=\"180\" y2=\"178\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"180\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">₹50</text><line x1=\"240\" y1=\"166\" x2=\"240\" y2=\"178\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"240\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">₹55</text><line x1=\"300\" y1=\"166\" x2=\"300\" y2=\"178\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"300\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">₹60</text><text data-t=\"x3\" x=\"180\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"180\" y=\"244\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">(3 × 40 + 1 × 60) ÷ 4 = 45</text><text data-t=\"x4\" x=\"180\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><rect x=\"8\" y=\"282\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"302\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"323\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"344\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"365\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "A mixture balances like a see-saw",
+       "hi": "मिश्रण झूले की तरह संतुलित होता है"
+      },
+      "x1": {
+       "en": "3 kg at ₹40",
+       "hi": "₹40 वाला 3 kg"
+      },
+      "x2": {
+       "en": "1 kg at ₹60",
+       "hi": "₹60 वाला 1 kg"
+      },
+      "x3": {
+       "en": "price of mix = total cost ÷ total kg",
+       "hi": "मिश्रण का दाम = कुल लागत ÷ कुल kg"
+      },
+      "x4": {
+       "en": "it sits nearer the price you have more of",
+       "hi": "जो ज़्यादा है, दाम उसके पास रहता है"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "mixture: two or more lots put together",
+       "hi": "मिश्रण: दो या ज़्यादा माल एक साथ"
+      },
+      "k1": {
+       "en": "rate: price for one kg",
+       "hi": "दर: एक kg का दाम"
+      },
+      "k2": {
+       "en": "total cost: amount × rate, added up",
+       "hi": "कुल लागत: मात्रा × दर, सबका योग"
+      }
+     },
+     "caption": {
+      "en": "A beam with three green 1 kg blocks at ₹40 on the left and one orange block at ₹60 on the right, balanced on a purple point above ₹45 on a price line.",
+      "hi": "एक डंडा जिसके बाईं तरफ़ ₹40 के तीन हरे 1 kg ब्लॉक और दाईं तरफ़ ₹60 का एक नारंगी ब्लॉक है, दाम की रेखा पर ₹45 के ऊपर बैंगनी बिंदु पर संतुलित।"
+     },
+     "alt": {
+      "en": "A see-saw picture of a mixture with its price worked out, and a key-terms box.",
+      "hi": "मिश्रण का झूले वाला चित्र, उसका दाम हल किया हुआ, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "3 blocks × 5 rupees away = 1 block × 15 rupees away.",
+       "hi": "3 ब्लॉक × 5 रुपये दूर = 1 ब्लॉक × 15 रुपये दूर।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch10-mixtures",
+     "before": {
+      "en": "Match each mixture with its price per kg. Predict first: is 3 kg at ₹40 with 1 kg at ₹60 more or less than ₹50?",
+      "hi": "हर मिश्रण को उसके प्रति kg दाम से मिलाओ। पहले अंदाज़ा लगाओ: ₹40 वाला 3 kg और ₹60 वाला 1 kg, ₹50 से ज़्यादा या कम?"
+     },
+     "after": {
+      "en": "Every mix price came out between the two rates, nearer the one with more kg; equal amounts gave the plain average.",
+      "hi": "हर मिश्रण का दाम दोनों दरों के बीच आया, ज़्यादा kg वाले के पास; बराबर मात्रा पर सीधा औसत आया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "2 kg of dal at ₹50 a kg is mixed with 3 kg at ₹80 a kg. Find the price per kg of the mix.",
+      "hi": "₹50 प्रति kg वाली 2 kg दाल को ₹80 प्रति kg वाली 3 kg दाल से मिलाया। मिश्रण का प्रति kg दाम निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Costs: 2 × 50 = ₹100 and 3 × 80 = ₹240.",
+       "hi": "लागत: 2 × 50 = ₹100 और 3 × 80 = ₹240।"
+      },
+      {
+       "en": "Total: ₹340 for 5 kg.",
+       "hi": "कुल: 5 kg के ₹340।"
+      },
+      {
+       "en": "340 ÷ 5 = ₹68 a kg, nearer ₹80 because there is more of it.",
+       "hi": "340 ÷ 5 = ₹68 प्रति kg, ₹80 के पास क्योंकि वह ज़्यादा है।"
+      }
+     ],
+     "answer": {
+      "en": "₹68 per kg.",
+      "hi": "₹68 प्रति kg।"
+     },
+     "faded": {
+      "problem": {
+       "en": "4 kg of sugar at ₹30 a kg is mixed with 1 kg at ₹55 a kg.",
+       "hi": "₹30 प्रति kg वाली 4 kg चीनी को ₹55 प्रति kg वाली 1 kg से मिलाया।"
+      },
+      "shown": [
+       {
+        "en": "Total cost: 120 + 55 = ₹175 for 5 kg.",
+        "hi": "कुल लागत: 5 kg के 120 + 55 = ₹175।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch10-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Price per kg of the mix?",
+        "hi": "मिश्रण का प्रति kg दाम?"
+       },
+       "options": [
+        {
+         "en": "₹42.50",
+         "hi": "₹42.50"
+        },
+        {
+         "en": "₹175",
+         "hi": "₹175"
+        },
+        {
+         "en": "₹35",
+         "hi": "₹35"
+        },
+        {
+         "en": "₹43.75",
+         "hi": "₹43.75"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is the plain average of 30 and 55.",
+         "hi": "यह 30 और 55 का सीधा औसत है।"
+        },
+        {
+         "en": "That is the total cost.",
+         "hi": "यह कुल लागत है।"
+        },
+        {
+         "en": "Right: 175 ÷ 5.",
+         "hi": "सही: 175 ÷ 5।"
+        },
+        {
+         "en": "That divides by 4.",
+         "hi": "यह 4 से भाग देता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In what ratio should rice at ₹40 and rice at ₹60 be mixed to get ₹52 a kg?",
+       "hi": "₹40 और ₹60 वाले चावल को किस अनुपात में मिलाएँ कि ₹52 प्रति kg बने?"
+      },
+      "options": [
+       {
+        "en": "3 : 2",
+        "hi": "3 : 2"
+       },
+       {
+        "en": "1 : 1",
+        "hi": "1 : 1"
+       },
+       {
+        "en": "12 : 8",
+        "hi": "12 : 8"
+       },
+       {
+        "en": "2 : 3",
+        "hi": "2 : 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That puts more of the cheap rice in, giving ₹48.",
+        "hi": "यह सस्ता चावल ज़्यादा डालता है, जिससे ₹48 बनता है।"
+       },
+       {
+        "en": "That gives ₹50.",
+        "hi": "इससे ₹50 बनता है।"
+       },
+       {
+        "en": "That is 3 : 2, the wrong way round.",
+        "hi": "यह 3 : 2 है, उल्टा।"
+       },
+       {
+        "en": "Right: (60 − 52) : (52 − 40) = 8 : 12. Check: (80 + 180) ÷ 5 = 52.",
+        "hi": "सही: (60 − 52) : (52 − 40) = 8 : 12। जाँच: (80 + 180) ÷ 5 = 52।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The target is nearer ₹60, so you need more of the ₹60 rice.",
+      "hi": "लक्ष्य ₹60 के पास है, इसलिए ₹60 वाला ज़्यादा चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The price of a mix is always the average of the two prices.",
+      "hi": "मिश्रण का दाम हमेशा दोनों दामों का औसत होता है।"
+     },
+     "right": {
+      "en": "It is the average only when equal amounts are mixed; otherwise use total cost ÷ total amount.",
+      "hi": "यह औसत तभी है जब बराबर मात्रा मिलाई जाए; वरना कुल लागत ÷ कुल मात्रा लो।"
+     },
+     "why": {
+      "en": "3 kg at ₹40 and 1 kg at ₹60 give ₹45, not ₹50, because three quarters of the mix is the cheaper rice.",
+      "hi": "₹40 वाला 3 kg और ₹60 वाला 1 kg ₹45 देते हैं, ₹50 नहीं, क्योंकि मिश्रण का तीन-चौथाई सस्ता चावल है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Mix rate = total cost ÷ total amount.",
+       "hi": "मिश्रण दर = कुल लागत ÷ कुल मात्रा।"
+      },
+      {
+       "en": "It lies between the two rates, nearer the larger amount.",
+       "hi": "यह दोनों दरों के बीच है, ज़्यादा मात्रा के पास।"
+      },
+      {
+       "en": "Strengths of solutions mix the same way.",
+       "hi": "घोलों की ताक़त भी ऐसे ही मिलती है।"
+      },
+      {
+       "en": "Target ratio = distances to the target, swapped.",
+       "hi": "लक्ष्य अनुपात = लक्ष्य से दूरियाँ, उलटकर।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. The mix costs ₹180 for 4 kg, which is ₹45 a kg. Selling at ₹50 would overcharge, because most of the mix is the ₹40 rice.",
+      "hi": "नहीं। मिश्रण 4 kg के ₹180 का है, यानी ₹45 प्रति kg। ₹50 पर बेचना ज़्यादा दाम लेना होगा, क्योंकि मिश्रण का ज़्यादातर हिस्सा ₹40 वाला चावल है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch10-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "1 kg of rice at ₹40 is mixed with 1 kg at ₹60. Price per kg?",
+       "hi": "₹40 वाला 1 kg चावल ₹60 वाले 1 kg से मिलाया। प्रति kg दाम?"
+      },
+      "options": [
+       {
+        "en": "₹50",
+        "hi": "₹50"
+       },
+       {
+        "en": "₹100",
+        "hi": "₹100"
+       },
+       {
+        "en": "₹45",
+        "hi": "₹45"
+       },
+       {
+        "en": "₹55",
+        "hi": "₹55"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: equal amounts, so the plain average.",
+        "hi": "सही: बराबर मात्रा, इसलिए सीधा औसत।"
+       },
+       {
+        "en": "That adds the prices.",
+        "hi": "यह दाम जोड़ता है।"
+       },
+       {
+        "en": "That would need more of the ₹40 rice.",
+        "hi": "इसके लिए ₹40 वाला ज़्यादा चाहिए।"
+       },
+       {
+        "en": "That would need more of the ₹60 rice.",
+        "hi": "इसके लिए ₹60 वाला ज़्यादा चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "1 kg of tea at ₹300 is mixed with 2 kg at ₹450. Price per kg?",
+       "hi": "₹300 वाली 1 kg चाय ₹450 वाली 2 kg से मिलाई। प्रति kg दाम?"
+      },
+      "options": [
+       {
+        "en": "₹375",
+        "hi": "₹375"
+       },
+       {
+        "en": "₹400",
+        "hi": "₹400"
+       },
+       {
+        "en": "₹1200",
+        "hi": "₹1200"
+       },
+       {
+        "en": "₹350",
+        "hi": "₹350"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "Right: (300 + 900) ÷ 3.",
+        "hi": "सही: (300 + 900) ÷ 3।"
+       },
+       {
+        "en": "That is the total cost.",
+        "hi": "यह कुल लागत है।"
+       },
+       {
+        "en": "That leans the wrong way.",
+        "hi": "यह गलत तरफ़ झुकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q017",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Rice at ₹40 and at ₹60 is mixed in some amounts. Which price is impossible for the mix?",
+       "hi": "₹40 और ₹60 वाला चावल किसी मात्रा में मिलाया। मिश्रण का कौन-सा दाम नामुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "₹42",
+        "hi": "₹42"
+       },
+       {
+        "en": "₹50",
+        "hi": "₹50"
+       },
+       {
+        "en": "₹65",
+        "hi": "₹65"
+       },
+       {
+        "en": "₹58",
+        "hi": "₹58"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Possible with much more of the ₹40 rice.",
+        "hi": "₹40 वाला बहुत ज़्यादा हो तो मुमकिन।"
+       },
+       {
+        "en": "Possible with equal amounts.",
+        "hi": "बराबर मात्रा पर मुमकिन।"
+       },
+       {
+        "en": "Right: a mix cannot cost more than its dearer part.",
+        "hi": "सही: मिश्रण अपने महँगे हिस्से से ज़्यादा का नहीं हो सकता।"
+       },
+       {
+        "en": "Possible with much more of the ₹60 rice.",
+        "hi": "₹60 वाला बहुत ज़्यादा हो तो मुमकिन।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2 L of juice with 10% sugar is mixed with 3 L with 20% sugar. What percent sugar is the mix?",
+       "hi": "10% चीनी वाला 2 L जूस 20% चीनी वाले 3 L से मिलाया। मिश्रण में कितने प्रतिशत चीनी है?"
+      },
+      "options": [
+       {
+        "en": "15%",
+        "hi": "15%"
+       },
+       {
+        "en": "30%",
+        "hi": "30%"
+       },
+       {
+        "en": "14%",
+        "hi": "14%"
+       },
+       {
+        "en": "16%",
+        "hi": "16%"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "That adds the percents.",
+        "hi": "यह प्रतिशत जोड़ता है।"
+       },
+       {
+        "en": "That leans towards the smaller amount.",
+        "hi": "यह कम मात्रा की तरफ़ झुकता है।"
+       },
+       {
+        "en": "Right: 0.8 L of sugar in 5 L.",
+        "hi": "सही: 5 L में 0.8 L चीनी।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "5 kg at ₹42 a kg is mixed with 3 kg at ₹50 a kg. Price per kg?",
+       "hi": "₹42 प्रति kg वाला 5 kg, ₹50 प्रति kg वाले 3 kg से मिलाया। प्रति kg दाम?"
+      },
+      "options": [
+       {
+        "en": "₹45",
+        "hi": "₹45"
+       },
+       {
+        "en": "₹46",
+        "hi": "₹46"
+       },
+       {
+        "en": "₹360",
+        "hi": "₹360"
+       },
+       {
+        "en": "₹48",
+        "hi": "₹48"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: (210 + 150) ÷ 8.",
+        "hi": "सही: (210 + 150) ÷ 8।"
+       },
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "That is the total cost.",
+        "hi": "यह कुल लागत है।"
+       },
+       {
+        "en": "That leans the wrong way.",
+        "hi": "यह गलत तरफ़ झुकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q020",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two mixes use ₹40 and ₹60 rice. Mix X has 3 kg of the cheap and 1 kg of the dear; mix Y has 1 kg cheap and 3 kg dear. Which is true?",
+       "hi": "दो मिश्रण ₹40 और ₹60 वाले चावल से बने। X में 3 kg सस्ता और 1 kg महँगा; Y में 1 kg सस्ता और 3 kg महँगा। क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "Both cost ₹50",
+        "hi": "दोनों ₹50 के"
+       },
+       {
+        "en": "X costs ₹45 and Y costs ₹55",
+        "hi": "X ₹45 का और Y ₹55 का"
+       },
+       {
+        "en": "X costs ₹55 and Y costs ₹45",
+        "hi": "X ₹55 का और Y ₹45 का"
+       },
+       {
+        "en": "Both cost ₹45",
+        "hi": "दोनों ₹45 के"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That ignores the amounts.",
+        "hi": "यह मात्राओं को भूलता है।"
+       },
+       {
+        "en": "Right: each leans towards its larger part.",
+        "hi": "सही: हर एक अपने बड़े हिस्से की तरफ़ झुकता है।"
+       },
+       {
+        "en": "That is the wrong way round.",
+        "hi": "यह उल्टा है।"
+       },
+       {
+        "en": "Y has more of the dear rice.",
+        "hi": "Y में महँगा चावल ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a021",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The price of a mixture lies between the prices of its parts.",
+       "hi": "मिश्रण का दाम उसके हिस्सों के दामों के बीच होता है।"
+      },
+      "reason": {
+       "en": "The mixture price is a weighted average of the part prices.",
+       "hi": "मिश्रण का दाम हिस्सों के दामों का भारित औसत है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and a weighted average always lies between the values.",
+        "hi": "दोनों सही, और भारित औसत हमेशा मानों के बीच होता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a022",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Mixing 3 kg at ₹40 with 1 kg at ₹60 gives ₹50 a kg.",
+       "hi": "₹40 वाले 3 kg को ₹60 वाले 1 kg से मिलाने पर ₹50 प्रति kg बनता है।"
+      },
+      "reason": {
+       "en": "Price of a mixture = total cost ÷ total amount.",
+       "hi": "मिश्रण का दाम = कुल लागत ÷ कुल मात्रा।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, the price is ₹180 ÷ 4 = ₹45; the reason is true.",
+        "hi": "दावा गलत है, दाम ₹180 ÷ 4 = ₹45 है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Custom weights: the weighted average",
+    "hi": "अपने भार: भारित औसत"
+   },
+   "short": {
+    "en": "A weighted average lets each part count as much as we decide: multiply each value by its weight, add, and divide by the sum of the weights.",
+    "hi": "भारित औसत हर हिस्से को उतना गिनने देता है जितना हम तय करें: हर मान को उसके भार से गुणा करो, जोड़ो, और भारों के योग से भाग दो।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "10.1.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Compute a weighted average with whole-number or percentage weights.",
+     "hi": "पूर्ण-संख्या या प्रतिशत भारों से भारित औसत निकालना।"
+    },
+    {
+     "en": "Explain how weights change a result, and see the plain mean as equal weights.",
+     "hi": "समझाना कि भार नतीजा कैसे बदलते हैं, और सीधे माध्य को बराबर भार की तरह देखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "weighted average",
+     "hi": "भारित औसत",
+     "gloss": {
+      "en": "Σ(value × weight) ÷ Σ weight",
+      "hi": "Σ(मान × भार) ÷ Σ भार"
+     }
+    },
+    {
+     "en": "weight",
+     "hi": "भार",
+     "gloss": {
+      "en": "how much a part counts",
+      "hi": "कोई हिस्सा कितना गिना जाए"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2 kg at ₹30 and 2 kg at ₹50 are mixed. Price per kg?",
+       "hi": "₹30 वाला 2 kg और ₹50 वाला 2 kg मिलाया। प्रति kg दाम?"
+      },
+      "options": [
+       {
+        "en": "₹80",
+        "hi": "₹80"
+       },
+       {
+        "en": "₹160",
+        "hi": "₹160"
+       },
+       {
+        "en": "₹40",
+        "hi": "₹40"
+       },
+       {
+        "en": "₹35",
+        "hi": "₹35"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the prices.",
+        "hi": "यह दाम जोड़ता है।"
+       },
+       {
+        "en": "That is the total cost.",
+        "hi": "यह कुल लागत है।"
+       },
+       {
+        "en": "Right: equal amounts give the plain average.",
+        "hi": "सही: बराबर मात्रा सीधा औसत देती है।"
+       },
+       {
+        "en": "That leans to the cheaper side.",
+        "hi": "यह सस्ती तरफ़ झुकता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2: mixtures",
+      "hi": "टॉपिक 2: मिश्रण"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ishaan scored 80 in the exam, 60 in the project and 90 for attendance. His school says the exam counts three times as much as each of the other two.",
+      "hi": "इशान को परीक्षा में 80, प्रोजेक्ट में 60 और उपस्थिति में 90 मिले। स्कूल कहता है कि परीक्षा बाक़ी दोनों में से हर एक से तीन गुना गिनी जाएगी।"
+     },
+     "question": {
+      "en": "What is his final score, and is it above or below the plain average?",
+      "hi": "उसका आख़िरी स्कोर क्या है, और क्या यह सीधे औसत से ऊपर है या नीचे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply, add, divide by the weights",
+      "hi": "गुणा करो, जोड़ो, भारों से भाग दो"
+     },
+     "plain": {
+      "en": "In a weighted average each value x has a weight w that says how much it counts. Weighted average = (w₁x₁ + w₂x₂ + …) ÷ (w₁ + w₂ + …).",
+      "hi": "भारित औसत में हर मान x का एक भार w होता है जो बताता है कि वह कितना गिने। भारित औसत = (w₁x₁ + w₂x₂ + …) ÷ (w₁ + w₂ + …)।"
+     },
+     "body": [
+      {
+       "en": "Ishaan: (3 × 80 + 1 × 60 + 1 × 90) ÷ (3 + 1 + 1) = 390 ÷ 5 = 78.",
+       "hi": "इशान: (3 × 80 + 1 × 60 + 1 × 90) ÷ (3 + 1 + 1) = 390 ÷ 5 = 78।"
+      },
+      {
+       "en": "The plain average is 230 ÷ 3 ≈ 76.7. The weighted score moves towards 80 because the exam carries the biggest weight.",
+       "hi": "सीधा औसत 230 ÷ 3 ≈ 76.7 है। भारित स्कोर 80 की तरफ़ जाता है क्योंकि परीक्षा का भार सबसे बड़ा है।"
+      },
+      {
+       "en": "Weights can be percentages that add to 100%: 50% theory, 30% practical and 20% project. Then just multiply and add: no division needed, as the weights add to 1.",
+       "hi": "भार प्रतिशत भी हो सकते हैं जिनका योग 100% हो: 50% थ्योरी, 30% प्रैक्टिकल और 20% प्रोजेक्ट। तब बस गुणा करके जोड़ो: भाग की ज़रूरत नहीं, क्योंकि भारों का योग 1 है।"
+      },
+      {
+       "en": "A plain mean is a weighted average with all weights equal. Group sizes in topic 1 and amounts in topic 2 were weights too.",
+       "hi": "सीधा माध्य ऐसा भारित औसत है जिसमें सारे भार बराबर हों। टॉपिक 1 के समूह-माप और टॉपिक 2 की मात्राएँ भी भार ही थे।"
+      }
+     ],
+     "board": {
+      "en": "The weighted mean of x₁, x₂, …, xₙ with weights w₁, w₂, …, wₙ is Σwᵢxᵢ / Σwᵢ.",
+      "hi": "भार w₁, w₂, …, wₙ के साथ x₁, x₂, …, xₙ का भारित माध्य Σwᵢxᵢ / Σwᵢ है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Weights decide how much each part counts",
+      "hi": "भार तय करते हैं कि हर हिस्सा कितना गिने"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 380\"><style>.e3g{animation:e3gr 3s ease-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes e3gr{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}.e3a{animation:e3d 1.2s linear infinite}@keyframes e3d{to{stroke-dashoffset:-14}}</style><rect width=\"360\" height=\"380\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"30\" y1=\"196\" x2=\"310\" y2=\"196\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><rect class=\"e3g\" x=\"40\" y=\"76.0\" width=\"150\" height=\"120.0\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"115.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">80</text><text x=\"115.0\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">E × 3</text><rect class=\"e3g\" x=\"190\" y=\"106.0\" width=\"50\" height=\"90.0\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"215.0\" y=\"140.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">60</text><text x=\"215.0\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">P × 1</text><rect class=\"e3g\" x=\"240\" y=\"61.0\" width=\"50\" height=\"135.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"265.0\" y=\"95.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369A1\">90</text><text x=\"265.0\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369A1\">A × 1</text><line x1=\"32\" y1=\"79.0\" x2=\"300\" y2=\"79.0\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\" class=\"e3a\"/><text x=\"316\" y=\"84.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">78</text><text data-t=\"w1\" x=\"180\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"180\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">(80 × 3 + 60 × 1 + 90 × 1) ÷ 5 = 78</text><text data-t=\"w2\" x=\"180\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\"/><rect x=\"8\" y=\"296\" width=\"344\" height=\"72\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"316\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"337\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"358\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Weights decide how much each part counts",
+       "hi": "भार तय करते हैं कि हर हिस्सा कितना गिने"
+      },
+      "w1": {
+       "en": "E exam, P project, A attendance; width = weight",
+       "hi": "E परीक्षा, P प्रोजेक्ट, A उपस्थिति; चौड़ाई = भार"
+      },
+      "w2": {
+       "en": "the plain average 76.7 ignores the weights",
+       "hi": "सीधा औसत 76.7 भारों को भूल जाता है"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "weighted average: Σ(score × weight) ÷ Σ weight",
+       "hi": "भारित औसत: Σ(अंक × भार) ÷ Σ भार"
+      },
+      "k1": {
+       "en": "weight: how much a part counts",
+       "hi": "भार: कोई हिस्सा कितना गिना जाए"
+      }
+     },
+     "caption": {
+      "en": "Three bars whose widths are the weights 3, 1 and 1 and whose heights are the marks 80, 60 and 90; a purple dashed line at 78 is the level they would share if poured out evenly.",
+      "hi": "तीन पट्टियाँ जिनकी चौड़ाई भार 3, 1 और 1 है और ऊँचाई अंक 80, 60 और 90; बैंगनी टूटी रेखा 78 पर है, वह स्तर जो बराबर फैलाने पर सबका होता।"
+     },
+     "alt": {
+      "en": "An area picture of a weighted average with its working, and a key-terms box.",
+      "hi": "भारित औसत का क्षेत्रफल वाला चित्र, उसका हल, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "The wide exam bar holds most of the area, so it pulls the level up.",
+       "hi": "चौड़ी परीक्षा वाली पट्टी में ज़्यादातर क्षेत्रफल है, इसलिए वह स्तर ऊपर खींचती है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch10-weights",
+     "before": {
+      "en": "Put the steps of the weighted score in order. Predict first: will the final score be above or below the plain average 76.7?",
+      "hi": "भारित स्कोर के स्टेप क्रम में लगाओ। पहले अंदाज़ा लगाओ: आख़िरी स्कोर सीधे औसत 76.7 से ऊपर होगा या नीचे?"
+     },
+     "after": {
+      "en": "Write, multiply, add and divide gave 78, above 76.7, pulled towards the heavily weighted exam.",
+      "hi": "लिखना, गुणा, जोड़ और भाग से 78 आया, 76.7 से ऊपर, भारी भार वाली परीक्षा की तरफ़ खिंचा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A course counts theory 50%, practical 30% and project 20%. Mira scores 70, 90 and 80. Find her final score.",
+      "hi": "एक कोर्स में थ्योरी 50%, प्रैक्टिकल 30% और प्रोजेक्ट 20% गिना जाता है। मीरा को 70, 90 और 80 मिले। उसका आख़िरी स्कोर निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The weights add to 100%, so multiply and add.",
+       "hi": "भारों का योग 100% है, इसलिए गुणा करके जोड़ो।"
+      },
+      {
+       "en": "0.5 × 70 = 35, 0.3 × 90 = 27, 0.2 × 80 = 16.",
+       "hi": "0.5 × 70 = 35, 0.3 × 90 = 27, 0.2 × 80 = 16।"
+      },
+      {
+       "en": "35 + 27 + 16 = 78.",
+       "hi": "35 + 27 + 16 = 78।"
+      }
+     ],
+     "answer": {
+      "en": "Mira's final score is 78.",
+      "hi": "मीरा का आख़िरी स्कोर 78 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Theory counts 60% and practical 40%. Dev scores 60 in theory and 90 in practical.",
+       "hi": "थ्योरी 60% और प्रैक्टिकल 40% गिना जाता है। देव को थ्योरी में 60 और प्रैक्टिकल में 90 मिले।"
+      },
+      "shown": [
+       {
+        "en": "0.6 × 60 = 36 and 0.4 × 90 = 36.",
+        "hi": "0.6 × 60 = 36 और 0.4 × 90 = 36।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch10-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is Dev's final score?",
+        "hi": "देव का आख़िरी स्कोर क्या है?"
+       },
+       "options": [
+        {
+         "en": "75",
+         "hi": "75"
+        },
+        {
+         "en": "150",
+         "hi": "150"
+        },
+        {
+         "en": "78",
+         "hi": "78"
+        },
+        {
+         "en": "72",
+         "hi": "72"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is the plain average.",
+         "hi": "यह सीधा औसत है।"
+        },
+        {
+         "en": "That adds the marks.",
+         "hi": "यह अंक जोड़ता है।"
+        },
+        {
+         "en": "That swaps the weights.",
+         "hi": "यह भार बदल देता है।"
+        },
+        {
+         "en": "Right: 36 + 36.",
+         "hi": "सही: 36 + 36।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A value 4 has weight 2 and a value 7 has weight 1. What is the weighted average?",
+       "hi": "मान 4 का भार 2 और मान 7 का भार 1 है। भारित औसत क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "5.5",
+        "hi": "5.5"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "7.5",
+        "hi": "7.5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: (8 + 7) ÷ 3.",
+        "hi": "सही: (8 + 7) ÷ 3।"
+       },
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "That forgets to divide by the weights.",
+        "hi": "यह भारों से भाग देना भूल गया।"
+       },
+       {
+        "en": "That divides by 2 only.",
+        "hi": "यह सिर्फ़ 2 से भाग देता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Multiply each value by its weight, add, then divide by 2 + 1.",
+      "hi": "हर मान को उसके भार से गुणा करो, जोड़ो, फिर 2 + 1 से भाग दो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In a weighted average you divide by the number of values.",
+      "hi": "भारित औसत में मानों की गिनती से भाग देते हैं।"
+     },
+     "right": {
+      "en": "You divide by the sum of the weights.",
+      "hi": "भारों के योग से भाग देते हैं।"
+     },
+     "why": {
+      "en": "Ishaan has 3 values but the weights add to 5. Dividing 390 by 3 gives 130, more than any of his marks.",
+      "hi": "इशान के 3 मान हैं पर भारों का योग 5 है। 390 को 3 से भाग देने पर 130 आता है, जो उसके किसी भी अंक से ज़्यादा है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Weighted average = Σ(value × weight) ÷ Σ weight.",
+       "hi": "भारित औसत = Σ(मान × भार) ÷ Σ भार।"
+      },
+      {
+       "en": "With percentage weights that add to 100%, just multiply and add.",
+       "hi": "100% योग वाले प्रतिशत भारों में बस गुणा करके जोड़ो।"
+      },
+      {
+       "en": "A plain mean is a weighted average with equal weights.",
+       "hi": "सीधा माध्य बराबर भारों वाला भारित औसत है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "(3 × 80 + 60 + 90) ÷ 5 = 78. It is above the plain average 76.7, because the exam, his strong 80, carries three of the five shares.",
+      "hi": "(3 × 80 + 60 + 90) ÷ 5 = 78। यह सीधे औसत 76.7 से ऊपर है, क्योंकि परीक्षा, उसका अच्छा 80, पाँच में से तीन हिस्से रखती है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The principal's 77.5 is the average of 70 and 85, but 9A has twice as many students. With sizes as weights, (40 × 70 + 20 × 85) ÷ 60 = 4500 ÷ 60 = 75. Every combined average is a weighted average.",
+      "hi": "प्रिंसिपल का 77.5, 70 और 85 का औसत है, पर 9A में दोगुने छात्र हैं। माप को भार मानकर (40 × 70 + 20 × 85) ÷ 60 = 4500 ÷ 60 = 75। हर मिला हुआ औसत एक भारित औसत है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch10-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Exam 80 (weight 3), project 60 (weight 1), attendance 90 (weight 1). Weighted score?",
+       "hi": "परीक्षा 80 (भार 3), प्रोजेक्ट 60 (भार 1), उपस्थिति 90 (भार 1)। भारित स्कोर?"
+      },
+      "options": [
+       {
+        "en": "76.7",
+        "hi": "76.7"
+       },
+       {
+        "en": "78",
+        "hi": "78"
+       },
+       {
+        "en": "130",
+        "hi": "130"
+       },
+       {
+        "en": "390",
+        "hi": "390"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "Right: 390 ÷ 5.",
+        "hi": "सही: 390 ÷ 5।"
+       },
+       {
+        "en": "That divides by 3.",
+        "hi": "यह 3 से भाग देता है।"
+       },
+       {
+        "en": "That forgets to divide.",
+        "hi": "यह भाग देना भूल गया।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Unit tests count 20% and the final exam 80%. Tara scores 50 and 75. Final score?",
+       "hi": "यूनिट टेस्ट 20% और फ़ाइनल परीक्षा 80% गिनी जाती है। तारा को 50 और 75 मिले। आख़िरी स्कोर?"
+      },
+      "options": [
+       {
+        "en": "62.5",
+        "hi": "62.5"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "125",
+        "hi": "125"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "That swaps the weights.",
+        "hi": "यह भार बदल देता है।"
+       },
+       {
+        "en": "Right: 10 + 60.",
+        "hi": "सही: 10 + 60।"
+       },
+       {
+        "en": "That adds the marks.",
+        "hi": "यह अंक जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q028",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "All weights are equal. What does the weighted average become?",
+       "hi": "सारे भार बराबर हैं। भारित औसत क्या बन जाता है?"
+      },
+      "options": [
+       {
+        "en": "The largest value",
+        "hi": "सबसे बड़ा मान"
+       },
+       {
+        "en": "Zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "The sum of the values",
+        "hi": "मानों का योग"
+       },
+       {
+        "en": "The plain mean",
+        "hi": "सीधा माध्य"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Equal weights do not favour any value.",
+        "hi": "बराबर भार किसी मान का पक्ष नहीं लेते।"
+       },
+       {
+        "en": "The values still count.",
+        "hi": "मान फिर भी गिनते हैं।"
+       },
+       {
+        "en": "We still divide.",
+        "hi": "हम फिर भी भाग देते हैं।"
+       },
+       {
+        "en": "Right: each value counts the same.",
+        "hi": "सही: हर मान बराबर गिनता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Ishaan scored 80 in the exam (weight 3), 60 in the project (1) and 90 in attendance (1). Why is his weighted score, 78, closer to 80 than the plain average, 76.7?",
+       "hi": "इशान के परीक्षा में 80 (भार 3), project में 60 (1) और उपस्थिति में 90 (1) अंक हैं। उसका भारित स्कोर 78 सीधे औसत 76.7 से 80 के ज़्यादा पास क्यों है?"
+      },
+      "options": [
+       {
+        "en": "The exam had the biggest weight",
+        "hi": "परीक्षा का भार सबसे बड़ा था"
+       },
+       {
+        "en": "80 is the biggest mark",
+        "hi": "80 सबसे बड़ा अंक है"
+       },
+       {
+        "en": "Attendance was ignored",
+        "hi": "उपस्थिति गिनी नहीं गई"
+       },
+       {
+        "en": "The plain average was wrong",
+        "hi": "सीधा औसत गलत था"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: heavy weights pull the average.",
+        "hi": "सही: भारी भार औसत को खींचते हैं।"
+       },
+       {
+        "en": "90 is bigger; it was the weight that mattered.",
+        "hi": "90 बड़ा है; भार ने फ़र्क डाला।"
+       },
+       {
+        "en": "Attendance counted with weight 1.",
+        "hi": "उपस्थिति भार 1 के साथ गिनी गई।"
+       },
+       {
+        "en": "The plain average is correct; it is a different measure.",
+        "hi": "सीधा औसत सही है; यह अलग माप है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A test has Part A, which counts twice as much as Part B. Ana scores 60 in A and 90 in B. Weighted score?",
+       "hi": "एक टेस्ट का Part A, Part B से दोगुना गिना जाता है। आना को A में 60 और B में 90 मिले। भारित स्कोर?"
+      },
+      "options": [
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "105",
+        "hi": "105"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "Right: (120 + 90) ÷ 3.",
+        "hi": "सही: (120 + 90) ÷ 3।"
+       },
+       {
+        "en": "That doubles Part B instead.",
+        "hi": "यह Part B को दोगुना कर देता है।"
+       },
+       {
+        "en": "That divides by 2.",
+        "hi": "यह 2 से भाग देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q031",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two students have the same plain average. Can their weighted averages differ?",
+       "hi": "दो छात्रों का सीधा औसत बराबर है। क्या उनके भारित औसत अलग हो सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "No, never",
+        "hi": "नहीं, कभी नहीं"
+       },
+       {
+        "en": "Only if their marks are equal",
+        "hi": "तभी अगर उनके अंक बराबर हों"
+       },
+       {
+        "en": "Yes, if they are strong in parts with different weights",
+        "hi": "हाँ, अगर वे अलग भार वाले हिस्सों में अच्छे हों"
+       },
+       {
+        "en": "Only with negative weights",
+        "hi": "सिर्फ़ ऋणात्मक भारों से"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Different spreads of marks give different weighted results.",
+        "hi": "अंकों का अलग फैलाव अलग भारित नतीजे देता है।"
+       },
+       {
+        "en": "Then they would be the same, not different.",
+        "hi": "तब वे एक जैसे होते, अलग नहीं।"
+       },
+       {
+        "en": "Right: weights reward the heavily counted part.",
+        "hi": "सही: भार ज़्यादा गिने जाने वाले हिस्से को इनाम देते हैं।"
+       },
+       {
+        "en": "Ordinary positive weights are enough.",
+        "hi": "सामान्य धनात्मक भार काफ़ी हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a032",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "With weights that add to 100%, the weighted score is the sum of value × weight.",
+       "hi": "100% योग वाले भारों में भारित स्कोर मान × भार का योग है।"
+      },
+      "reason": {
+       "en": "Dividing by a sum of weights equal to 1 changes nothing.",
+       "hi": "भारों के योग, जो 1 है, से भाग देने से कुछ नहीं बदलता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and the reason is why no division is needed.",
+        "hi": "दोनों सही, और कारण ही वजह है कि भाग की ज़रूरत नहीं।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a033",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "In a weighted average, we divide by the number of values.",
+       "hi": "भारित औसत में मानों की गिनती से भाग देते हैं।"
+      },
+      "reason": {
+       "en": "In a weighted average, each value is multiplied by its weight.",
+       "hi": "भारित औसत में हर मान को उसके भार से गुणा करते हैं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, we divide by the sum of the weights; the reason is true.",
+        "hi": "दावा गलत है, हम भारों के योग से भाग देते हैं; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Stacked columns and 100% stacked columns",
+    "hi": "स्टैक्ड कॉलम और 100% स्टैक्ड कॉलम"
+   },
+   "short": {
+    "en": "A stacked column piles the parts of a total into one column, so totals can be compared; a 100% stacked column makes every column the same height, so shares can be compared.",
+    "hi": "स्टैक्ड कॉलम किसी कुल के हिस्सों को एक कॉलम में ऊपर-नीचे रखता है, ताकि कुल की तुलना हो सके; 100% स्टैक्ड कॉलम हर कॉलम एक जितना ऊँचा करता है, ताकि हिस्सों की तुलना हो सके।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "10.2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Read and draw stacked and 100% stacked column charts.",
+     "hi": "स्टैक्ड और 100% स्टैक्ड कॉलम चार्ट पढ़ना और बनाना।"
+    },
+    {
+     "en": "Choose the chart that answers a question about totals or about shares.",
+     "hi": "कुल या हिस्सों वाले सवाल के लिए सही चार्ट चुनना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "stacked column",
+     "hi": "स्टैक्ड कॉलम",
+     "gloss": {
+      "en": "parts piled into one column",
+      "hi": "हिस्से एक कॉलम में ऊपर-नीचे"
+     }
+    },
+    {
+     "en": "100% stacked column",
+     "hi": "100% स्टैक्ड कॉलम",
+     "gloss": {
+      "en": "each column is 100%, split into shares",
+      "hi": "हर कॉलम 100%, हिस्सों में बँटा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q034",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 24 out of 40 as a percentage?",
+       "hi": "40 में से 24 कितने प्रतिशत है?"
+      },
+      "options": [
+       {
+        "en": "24%",
+        "hi": "24%"
+       },
+       {
+        "en": "40%",
+        "hi": "40%"
+       },
+       {
+        "en": "16%",
+        "hi": "16%"
+       },
+       {
+        "en": "60%",
+        "hi": "60%"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets to divide by 40.",
+        "hi": "यह 40 से भाग देना भूल गया।"
+       },
+       {
+        "en": "That is 16 out of 40.",
+        "hi": "यह 40 में से 16 है।"
+       },
+       {
+        "en": "That is the difference.",
+        "hi": "यह अंतर है।"
+       },
+       {
+        "en": "Right: 24 ÷ 40 × 100.",
+        "hi": "सही: 24 ÷ 40 × 100।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8: percentages",
+      "hi": "Class 8: प्रतिशत"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The class teacher has the numbers of girls and boys in 9A, 9B and 9C: 18 and 22, 24 and 16, 15 and 20. She wants one picture for the notice board.",
+      "hi": "क्लास टीचर के पास 9A, 9B और 9C में लड़कियों और लड़कों की गिनती है: 18 और 22, 24 और 16, 15 और 20। वह नोटिस बोर्ड के लिए एक चित्र चाहती हैं।"
+     },
+     "question": {
+      "en": "Which picture shows which section is biggest, and which shows where girls are the largest share?",
+      "hi": "कौन-सा चित्र दिखाएगा कि कौन-सा सेक्शन सबसे बड़ा है, और कौन-सा दिखाएगा कि लड़कियों का हिस्सा कहाँ सबसे बड़ा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two quantities in one column",
+      "hi": "एक कॉलम में दो मात्राएँ"
+     },
+     "plain": {
+      "en": "Side-by-side bars compare girls with boys. A stacked column puts the girls' bar and the boys' bar on top of each other, so the column height is the section total.",
+      "hi": "साथ-साथ की पट्टियाँ लड़कियों की लड़कों से तुलना करती हैं। स्टैक्ड कॉलम लड़कियों और लड़कों की पट्टी एक-दूसरे के ऊपर रखता है, इसलिए कॉलम की ऊँचाई सेक्शन का कुल है।"
+     },
+     "body": [
+      {
+       "en": "Totals: 9A 18 + 22 = 40, 9B 24 + 16 = 40, 9C 15 + 20 = 35. 9A and 9B tie as the biggest.",
+       "hi": "कुल: 9A 18 + 22 = 40, 9B 24 + 16 = 40, 9C 15 + 20 = 35। 9A और 9B बराबर सबसे बड़े।"
+      },
+      {
+       "en": "A 100% stacked column stretches every column to the same height, 100%, and cuts it by share. Girls' share: 9A 18 ÷ 40 = 45%, 9B 60%, 9C 15 ÷ 35 ≈ 43%.",
+       "hi": "100% स्टैक्ड कॉलम हर कॉलम को एक जितनी ऊँचाई, 100%, तक खींचता है और हिस्से से काटता है। लड़कियों का हिस्सा: 9A 18 ÷ 40 = 45%, 9B 60%, 9C 15 ÷ 35 ≈ 43%।"
+      },
+      {
+       "en": "Use a stacked column for \"how many in all\"; use a 100% stacked column for \"what fraction\".",
+       "hi": "\"कुल कितने\" के लिए स्टैक्ड कॉलम; \"कितना हिस्सा\" के लिए 100% स्टैक्ड कॉलम।"
+      },
+      {
+       "en": "The 100% chart hides the totals: a small section and a big one look the same height.",
+       "hi": "100% वाला चार्ट कुल छिपा देता है: छोटा और बड़ा सेक्शन एक जितने ऊँचे दिखते हैं।"
+      }
+     ],
+     "board": {
+      "en": "In a stacked column chart the column height shows the total; in a 100% stacked column chart each column shows the percentage composition of its total.",
+      "hi": "स्टैक्ड कॉलम चार्ट में कॉलम की ऊँचाई कुल दिखाती है; 100% स्टैक्ड कॉलम चार्ट में हर कॉलम अपने कुल की प्रतिशत बनावट दिखाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Totals or shares?",
+      "hi": "कुल या हिस्से?"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 403\"><style>.e4g{animation:e4gr 3s ease-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes e4gr{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}</style><rect width=\"360\" height=\"403\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"20\" y1=\"196\" x2=\"160\" y2=\"196\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"196\" y1=\"196\" x2=\"340\" y2=\"196\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text data-t=\"s1\" x=\"90\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"s2\" x=\"268\" y=\"54\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><rect class=\"e4g\" x=\"30\" y=\"142\" width=\"30\" height=\"54\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect class=\"e4g\" x=\"30\" y=\"76\" width=\"30\" height=\"66\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"45\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">40</text><text x=\"45\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9A</text><rect x=\"208\" y=\"142.0\" width=\"30\" height=\"54.0\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect x=\"208\" y=\"76\" width=\"30\" height=\"66.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"223\" y=\"174.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">45%</text><text x=\"223\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9A</text><rect class=\"e4g\" x=\"75\" y=\"124\" width=\"30\" height=\"72\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect class=\"e4g\" x=\"75\" y=\"76\" width=\"30\" height=\"48\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"90\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">40</text><text x=\"90\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9B</text><rect x=\"253\" y=\"124.0\" width=\"30\" height=\"72.0\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect x=\"253\" y=\"76\" width=\"30\" height=\"48.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"268\" y=\"165.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">60%</text><text x=\"268\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9B</text><rect class=\"e4g\" x=\"120\" y=\"151\" width=\"30\" height=\"45\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect class=\"e4g\" x=\"120\" y=\"91\" width=\"30\" height=\"60\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"135\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">35</text><text x=\"135\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9C</text><rect x=\"298\" y=\"144.6\" width=\"30\" height=\"51.4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\"/><rect x=\"298\" y=\"76\" width=\"30\" height=\"68.6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"313\" y=\"175.3\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">43%</text><text x=\"313\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">9C</text><text data-t=\"lg\" x=\"180\" y=\"236\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"n1\" x=\"180\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"n2\" x=\"180\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6D28D9\"/><rect x=\"8\" y=\"298\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"318\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"339\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"360\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1b\" x=\"36\" y=\"381\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Totals or shares?",
+       "hi": "कुल या हिस्से?"
+      },
+      "s1": {
+       "en": "stacked: totals",
+       "hi": "स्टैक्ड: कुल"
+      },
+      "s2": {
+       "en": "100% stacked: shares",
+       "hi": "100% स्टैक्ड: हिस्से"
+      },
+      "lg": {
+       "en": "purple = girls, blue = boys",
+       "hi": "बैंगनी = लड़कियाँ, नीला = लड़के"
+      },
+      "n1": {
+       "en": "9A and 9B tie on totals: 40 each",
+       "hi": "9A और 9B का कुल बराबर: 40-40"
+      },
+      "n2": {
+       "en": "9B has the biggest share of girls: 60%",
+       "hi": "9B में लड़कियों का हिस्सा सबसे बड़ा: 60%"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "stacked column: parts piled into one column",
+       "hi": "स्टैक्ड कॉलम: हिस्से एक कॉलम में ऊपर-नीचे"
+      },
+      "k1": {
+       "en": "100% stacked column:",
+       "hi": "100% स्टैक्ड कॉलम:"
+      },
+      "k1b": {
+       "en": "every column is 100%, split by share",
+       "hi": "हर कॉलम 100%, हिस्सों में बँटा"
+      }
+     },
+     "caption": {
+      "en": "Left: three stacked columns for 9A, 9B and 9C with totals 40, 40 and 35, girls in purple below and boys in blue above. Right: the same sections as 100% columns of equal height, with girls' shares 45%, 60% and 43%.",
+      "hi": "बाएँ: 9A, 9B और 9C के तीन स्टैक्ड कॉलम, कुल 40, 40 और 35, नीचे बैंगनी में लड़कियाँ और ऊपर नीले में लड़के। दाएँ: वही सेक्शन बराबर ऊँचाई के 100% कॉलम में, लड़कियों के हिस्से 45%, 60% और 43%।"
+     },
+     "alt": {
+      "en": "A stacked chart and a 100% stacked chart of the same data side by side, with what each shows, and a key-terms box.",
+      "hi": "एक ही आँकड़ों का स्टैक्ड चार्ट और 100% स्टैक्ड चार्ट साथ-साथ, हर एक क्या दिखाता है, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "9C is the shortest on the left but looks as tall as the others on the right.",
+       "hi": "9C बाईं तरफ़ सबसे छोटा है पर दाईं तरफ़ बाक़ियों जितना ऊँचा दिखता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch10-stacking",
+     "before": {
+      "en": "Tap section 9B to read its numbers, then answer the question. Predict first: stacking each section's two bars, which column is tallest?",
+      "hi": "सेक्शन 9B दबाकर उसकी संख्याएँ पढ़ो, फिर सवाल का उत्तर दो। पहले अंदाज़ा लगाओ: हर सेक्शन की दोनों पट्टियाँ ऊपर-नीचे रखने पर कौन-सा कॉलम सबसे ऊँचा होगा?"
+     },
+     "after": {
+      "en": "Stacking gave totals 40, 40 and 35; the shares of girls were 45%, 60% and about 43%.",
+      "hi": "स्टैक करने पर कुल 40, 40 और 35 आए; लड़कियों के हिस्से 45%, 60% और लगभग 43% थे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In 9B there are 24 girls and 16 boys. Find the girls' share for a 100% stacked column, and the height of the girls' part on a 120 mm column.",
+      "hi": "9B में 24 लड़कियाँ और 16 लड़के हैं। 100% स्टैक्ड कॉलम के लिए लड़कियों का हिस्सा, और 120 mm के कॉलम पर लड़कियों के भाग की ऊँचाई निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total = 24 + 16 = 40.",
+       "hi": "कुल = 24 + 16 = 40।"
+      },
+      {
+       "en": "Share = 24 ÷ 40 = 0.6 = 60%.",
+       "hi": "हिस्सा = 24 ÷ 40 = 0.6 = 60%।"
+      },
+      {
+       "en": "Girls' part = 60% of 120 mm = 72 mm.",
+       "hi": "लड़कियों का भाग = 120 mm का 60% = 72 mm।"
+      }
+     ],
+     "answer": {
+      "en": "60%, drawn as 72 mm of the 120 mm column.",
+      "hi": "60%, 120 mm कॉलम में 72 mm।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In 9C there are 15 girls and 20 boys.",
+       "hi": "9C में 15 लड़कियाँ और 20 लड़के हैं।"
+      },
+      "shown": [
+       {
+        "en": "Total = 35, so the share is 15 ÷ 35.",
+        "hi": "कुल = 35, इसलिए हिस्सा 15 ÷ 35 है।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch10-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the girls' share in 9C, to the nearest percent?",
+        "hi": "9C में लड़कियों का हिस्सा, निकटतम प्रतिशत तक?"
+       },
+       "options": [
+        {
+         "en": "43%",
+         "hi": "43%"
+        },
+        {
+         "en": "15%",
+         "hi": "15%"
+        },
+        {
+         "en": "75%",
+         "hi": "75%"
+        },
+        {
+         "en": "57%",
+         "hi": "57%"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: 15 ÷ 35 ≈ 0.43.",
+         "hi": "सही: 15 ÷ 35 ≈ 0.43।"
+        },
+        {
+         "en": "That is the count, not the share.",
+         "hi": "यह गिनती है, हिस्सा नहीं।"
+        },
+        {
+         "en": "That is 15 ÷ 20, girls over boys.",
+         "hi": "यह 15 ÷ 20 है, लड़कियाँ बटा लड़के।"
+        },
+        {
+         "en": "That is the boys' share.",
+         "hi": "यह लड़कों का हिस्सा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q036",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which chart answers \"Which section has the most students?\"",
+       "hi": "कौन-सा चार्ट बताएगा कि \"किस सेक्शन में सबसे ज़्यादा छात्र हैं?\""
+      },
+      "options": [
+       {
+        "en": "The 100% stacked column chart",
+        "hi": "100% स्टैक्ड कॉलम चार्ट"
+       },
+       {
+        "en": "The stacked column chart",
+        "hi": "स्टैक्ड कॉलम चार्ट"
+       },
+       {
+        "en": "Neither chart",
+        "hi": "कोई भी नहीं"
+       },
+       {
+        "en": "A chart of girls only",
+        "hi": "सिर्फ़ लड़कियों का चार्ट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "All its columns are the same height.",
+        "hi": "इसके सारे कॉलम एक जितने ऊँचे हैं।"
+       },
+       {
+        "en": "Right: its column heights are the totals.",
+        "hi": "सही: इसके कॉलम की ऊँचाई कुल है।"
+       },
+       {
+        "en": "The stacked chart shows it.",
+        "hi": "स्टैक्ड चार्ट दिखाता है।"
+       },
+       {
+        "en": "That leaves out the boys.",
+        "hi": "यह लड़कों को छोड़ देता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Totals or shares? Then pick the chart.",
+      "hi": "कुल या हिस्से? फिर चार्ट चुनो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The tallest part in a 100% stacked column means the most people.",
+      "hi": "100% स्टैक्ड कॉलम में सबसे ऊँचा भाग मतलब सबसे ज़्यादा लोग।"
+     },
+     "right": {
+      "en": "It means the largest share of that column, not the largest number.",
+      "hi": "इसका मतलब उस कॉलम का सबसे बड़ा हिस्सा है, सबसे बड़ी गिनती नहीं।"
+     },
+     "why": {
+      "en": "9B's girls are 60% of 40 = 24, but 45% of a section of 100 would be 45 girls: a smaller share can still be more people.",
+      "hi": "9B की लड़कियाँ 40 का 60% = 24 हैं, पर 100 वाले सेक्शन का 45% 45 लड़कियाँ होगा: छोटा हिस्सा भी ज़्यादा लोग हो सकते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Stacked column: height = total.",
+       "hi": "स्टैक्ड कॉलम: ऊँचाई = कुल।"
+      },
+      {
+       "en": "100% stacked column: every column is 100%; parts show shares.",
+       "hi": "100% स्टैक्ड कॉलम: हर कॉलम 100%; हिस्से भाग दिखाते हैं।"
+      },
+      {
+       "en": "Totals → stacked; shares → 100% stacked.",
+       "hi": "कुल → स्टैक्ड; हिस्से → 100% स्टैक्ड।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The stacked chart shows 9A and 9B tie as the biggest, with 40 each. The 100% stacked chart shows girls make the largest share in 9B, 60%.",
+      "hi": "स्टैक्ड चार्ट दिखाता है कि 9A और 9B बराबर सबसे बड़े हैं, 40-40। 100% स्टैक्ड चार्ट दिखाता है कि लड़कियों का सबसे बड़ा हिस्सा 9B में है, 60%।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch10-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "9C has 15 girls and 20 boys. How tall is its stacked column?",
+       "hi": "9C में 15 लड़कियाँ और 20 लड़के हैं। उसका स्टैक्ड कॉलम कितना ऊँचा है?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is boys only.",
+        "hi": "यह सिर्फ़ लड़के हैं।"
+       },
+       {
+        "en": "That is a 100% column.",
+        "hi": "यह 100% कॉलम है।"
+       },
+       {
+        "en": "Right: 15 + 20.",
+        "hi": "सही: 15 + 20।"
+       },
+       {
+        "en": "That is the difference.",
+        "hi": "यह अंतर है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q038",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a 100% stacked column chart, how tall are the columns?",
+       "hi": "100% स्टैक्ड कॉलम चार्ट में कॉलम कितने ऊँचे होते हैं?"
+      },
+      "options": [
+       {
+        "en": "As tall as the totals",
+        "hi": "कुल जितने"
+       },
+       {
+        "en": "As tall as the largest part",
+        "hi": "सबसे बड़े हिस्से जितने"
+       },
+       {
+        "en": "Different for each section",
+        "hi": "हर सेक्शन के लिए अलग"
+       },
+       {
+        "en": "All the same",
+        "hi": "सब एक जितने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the ordinary stacked chart.",
+        "hi": "यह सामान्य स्टैक्ड चार्ट है।"
+       },
+       {
+        "en": "The whole column is used.",
+        "hi": "पूरा कॉलम इस्तेमाल होता है।"
+       },
+       {
+        "en": "Shares always add to 100%.",
+        "hi": "हिस्सों का योग हमेशा 100% है।"
+       },
+       {
+        "en": "Right: each is 100%.",
+        "hi": "सही: हर एक 100% है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "9A has 18 girls and 22 boys. What is the boys' share?",
+       "hi": "9A में 18 लड़कियाँ और 22 लड़के हैं। लड़कों का हिस्सा?"
+      },
+      "options": [
+       {
+        "en": "55%",
+        "hi": "55%"
+       },
+       {
+        "en": "45%",
+        "hi": "45%"
+       },
+       {
+        "en": "22%",
+        "hi": "22%"
+       },
+       {
+        "en": "122%",
+        "hi": "122%"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 22 ÷ 40.",
+        "hi": "सही: 22 ÷ 40।"
+       },
+       {
+        "en": "That is the girls' share.",
+        "hi": "यह लड़कियों का हिस्सा है।"
+       },
+       {
+        "en": "That forgets to divide.",
+        "hi": "यह भाग देना भूल गया।"
+       },
+       {
+        "en": "That is 22 ÷ 18.",
+        "hi": "यह 22 ÷ 18 है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which question does a 100% stacked column chart answer best?",
+       "hi": "100% स्टैक्ड कॉलम चार्ट किस सवाल का सबसे अच्छा उत्तर देता है?"
+      },
+      "options": [
+       {
+        "en": "Which section has the most students?",
+        "hi": "किस सेक्शन में सबसे ज़्यादा छात्र हैं?"
+       },
+       {
+        "en": "In which section are girls the largest fraction?",
+        "hi": "किस सेक्शन में लड़कियाँ सबसे बड़ा हिस्सा हैं?"
+       },
+       {
+        "en": "How many boys are in 9A?",
+        "hi": "9A में कितने लड़के हैं?"
+       },
+       {
+        "en": "What is the school's total?",
+        "hi": "स्कूल का कुल कितना है?"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It hides the totals.",
+        "hi": "यह कुल छिपा देता है।"
+       },
+       {
+        "en": "Right: it compares shares.",
+        "hi": "सही: यह हिस्सों की तुलना करता है।"
+       },
+       {
+        "en": "It shows shares, not counts.",
+        "hi": "यह हिस्से दिखाता है, गिनती नहीं।"
+       },
+       {
+        "en": "Totals are not shown.",
+        "hi": "कुल नहीं दिखता।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A shop sells 30 cups of tea and 10 of coffee on Monday. On a 100% stacked column of height 80 mm, how tall is the tea part?",
+       "hi": "एक दुकान सोमवार को 30 कप चाय और 10 कप कॉफ़ी बेचती है। 80 mm ऊँचे 100% स्टैक्ड कॉलम में चाय वाला भाग कितना ऊँचा?"
+      },
+      "options": [
+       {
+        "en": "30 mm",
+        "hi": "30 mm"
+       },
+       {
+        "en": "20 mm",
+        "hi": "20 mm"
+       },
+       {
+        "en": "60 mm",
+        "hi": "60 mm"
+       },
+       {
+        "en": "75 mm",
+        "hi": "75 mm"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That uses the count as millimetres.",
+        "hi": "यह गिनती को mm मान लेता है।"
+       },
+       {
+        "en": "That is the coffee part.",
+        "hi": "यह कॉफ़ी वाला भाग है।"
+       },
+       {
+        "en": "Right: 75% of 80.",
+        "hi": "सही: 80 का 75%।"
+       },
+       {
+        "en": "That uses the percent as millimetres.",
+        "hi": "यह प्रतिशत को mm मान लेता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q042",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Section P has 40% girls and section Q has 60% girls. Must Q have more girls than P?",
+       "hi": "सेक्शन P में 40% लड़कियाँ और Q में 60% हैं। क्या Q में P से ज़्यादा लड़कियाँ होनी ही चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Yes, 60 is more than 40",
+        "hi": "हाँ, 60, 40 से ज़्यादा है"
+       },
+       {
+        "en": "Yes, always",
+        "hi": "हाँ, हमेशा"
+       },
+       {
+        "en": "They must be equal",
+        "hi": "बराबर ही होंगी"
+       },
+       {
+        "en": "No, P may be a much bigger section",
+        "hi": "नहीं, P बहुत बड़ा सेक्शन हो सकता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Shares hide the totals.",
+        "hi": "हिस्से कुल छिपा देते हैं।"
+       },
+       {
+        "en": "Not when P is bigger.",
+        "hi": "तब नहीं जब P बड़ा हो।"
+       },
+       {
+        "en": "Nothing forces that.",
+        "hi": "ऐसा कुछ ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right: 40% of 100 is 40, more than 60% of 40, which is 24.",
+        "hi": "सही: 100 का 40% = 40, जो 40 के 60% यानी 24 से ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a043",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "All columns in a 100% stacked column chart have the same height.",
+       "hi": "100% स्टैक्ड कॉलम चार्ट के सारे कॉलम एक जितने ऊँचे होते हैं।"
+      },
+      "reason": {
+       "en": "Each column shows the shares of its parts, which add up to 100%.",
+       "hi": "हर कॉलम अपने हिस्सों के भाग दिखाता है, जिनका योग 100% है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and 100% for every column is why they match.",
+        "hi": "दोनों सही, और हर कॉलम का 100% होना ही वजह है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a044",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A 100% stacked column chart shows which section has the most students.",
+       "hi": "100% स्टैक्ड कॉलम चार्ट दिखाता है कि किस सेक्शन में सबसे ज़्यादा छात्र हैं।"
+      },
+      "reason": {
+       "en": "A stacked column chart shows totals by column height.",
+       "hi": "स्टैक्ड कॉलम चार्ट कॉलम की ऊँचाई से कुल दिखाता है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, the 100% chart hides totals; the reason is true.",
+        "hi": "दावा गलत है, 100% चार्ट कुल छिपाता है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "An alternative to the pie chart",
+    "hi": "पाई चार्ट का एक विकल्प"
+   },
+   "short": {
+    "en": "A pie chart shows parts of one whole as angles (share × 360°), but eyes judge lengths better than angles, so bars or one 100% bar often compare shares more clearly.",
+    "hi": "पाई चार्ट एक पूरे के हिस्सों को कोणों (हिस्सा × 360°) से दिखाता है, पर आँखें कोणों से बेहतर लंबाई पहचानती हैं, इसलिए पट्टियाँ या एक 100% पट्टी अक्सर हिस्सों की तुलना ज़्यादा साफ़ करती हैं।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "10.2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the sector angle of each part of a pie chart.",
+     "hi": "पाई चार्ट के हर हिस्से का त्रिज्यखंड कोण निकालना।"
+    },
+    {
+     "en": "Draw the same data as a 100% bar and explain when it reads better.",
+     "hi": "वही आँकड़े 100% पट्टी में बनाना और समझाना कि वह कब बेहतर पढ़ी जाती है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "pie chart",
+     "hi": "पाई चार्ट",
+     "gloss": {
+      "en": "a circle cut into slices of a whole",
+      "hi": "पूरे के हिस्सों में कटा वृत्त"
+     }
+    },
+    {
+     "en": "sector angle",
+     "hi": "त्रिज्यखंड का कोण",
+     "gloss": {
+      "en": "share × 360°",
+      "hi": "हिस्सा × 360°"
+     }
+    },
+    {
+     "en": "100% bar",
+     "hi": "100% पट्टी",
+     "gloss": {
+      "en": "one bar cut into lengths by share",
+      "hi": "हिस्सों के हिसाब से लंबाइयों में कटी एक पट्टी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A section has 18 girls out of 40. What is the girls' share?",
+       "hi": "एक सेक्शन में 40 में से 18 लड़कियाँ हैं। लड़कियों का हिस्सा?"
+      },
+      "options": [
+       {
+        "en": "45%",
+        "hi": "45%"
+       },
+       {
+        "en": "18%",
+        "hi": "18%"
+       },
+       {
+        "en": "55%",
+        "hi": "55%"
+       },
+       {
+        "en": "22%",
+        "hi": "22%"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 18 ÷ 40.",
+        "hi": "सही: 18 ÷ 40।"
+       },
+       {
+        "en": "That is the count.",
+        "hi": "यह गिनती है।"
+       },
+       {
+        "en": "That is the boys' share.",
+        "hi": "यह लड़कों का हिस्सा है।"
+       },
+       {
+        "en": "That is the number of boys as a percent.",
+        "hi": "यह लड़कों की गिनती प्रतिशत में है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4: shares in a 100% column",
+      "hi": "टॉपिक 4: 100% कॉलम में हिस्से"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Zoya's family spends ₹20,000 a month: food ₹6000, rent ₹5000, travel ₹2000, school ₹3000, and they save ₹4000. On a pie chart, rent and savings look almost the same.",
+      "hi": "ज़ोया का परिवार महीने में ₹20,000 ख़र्च करता है: खाना ₹6000, किराया ₹5000, यात्रा ₹2000, पढ़ाई ₹3000, और ₹4000 बचाता है। पाई चार्ट पर किराया और बचत लगभग बराबर दिखते हैं।"
+     },
+     "question": {
+      "en": "How can the picture make the difference between ₹5000 and ₹4000 easy to see?",
+      "hi": "चित्र ₹5000 और ₹4000 का फ़र्क आसानी से कैसे दिखाए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Angles from shares, and a better way",
+      "hi": "हिस्सों से कोण, और बेहतर तरीक़ा"
+     },
+     "plain": {
+      "en": "A pie chart cuts a circle into sectors, one per part. Each sector's angle is its share of 360°: sector angle = (part ÷ whole) × 360°.",
+      "hi": "पाई चार्ट एक वृत्त को त्रिज्यखंडों में काटता है, हर हिस्से का एक। हर त्रिज्यखंड का कोण 360° में उसका हिस्सा है: त्रिज्यखंड का कोण = (हिस्सा ÷ पूरा) × 360°।"
+     },
+     "body": [
+      {
+       "en": "Food: 6000 ÷ 20000 = 30%, so 0.3 × 360° = 108°. Rent: 25%, 90°. Savings: 20%, 72°. School: 15%, 54°. Travel: 10%, 36°. They add to 360°.",
+       "hi": "खाना: 6000 ÷ 20000 = 30%, इसलिए 0.3 × 360° = 108°। किराया: 25%, 90°। बचत: 20%, 72°। पढ़ाई: 15%, 54°। यात्रा: 10%, 36°। योग 360°।"
+      },
+      {
+       "en": "Our eyes compare lengths well but angles poorly, so 90° and 72° slices are hard to tell apart.",
+       "hi": "हमारी आँखें लंबाई अच्छी तरह पर कोण कमज़ोर तरीक़े से मिलाती हैं, इसलिए 90° और 72° के टुकड़े पहचानना मुश्किल है।"
+      },
+      {
+       "en": "A 100% bar cuts one long bar into lengths by share. On a 320 mm bar, rent is 80 mm and savings 64 mm: the gap is plain to see.",
+       "hi": "100% पट्टी एक लंबी पट्टी को हिस्सों के हिसाब से लंबाइयों में काटती है। 320 mm की पट्टी पर किराया 80 mm और बचत 64 mm: फ़र्क साफ़ दिखता है।"
+      },
+      {
+       "en": "Ordinary bars, one per part, also work and also show the order of the parts at a glance.",
+       "hi": "हर हिस्से की एक सामान्य पट्टी भी चलती है और एक नज़र में हिस्सों का क्रम भी दिखाती है।"
+      }
+     ],
+     "board": {
+      "en": "In a pie chart, the central angle of a sector = (value of the component ÷ total value) × 360°.",
+      "hi": "पाई चार्ट में किसी त्रिज्यखंड का केंद्रीय कोण = (घटक का मान ÷ कुल मान) × 360°।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A ₹20,000 monthly budget",
+      "hi": "₹20,000 का मासिक बजट"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 383\"><style>.e5p{animation:e5pu 3s ease-in-out infinite}@keyframes e5pu{50%{opacity:.75}}</style><rect width=\"360\" height=\"383\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><path d=\"M78 116 L78.0 60.0 A56 56 0 0 1 131.3 133.3 Z\" fill=\"#E8702A\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><path d=\"M78 116 L131.3 133.3 A56 56 0 0 1 60.7 169.3 Z\" fill=\"#0F766E\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><path d=\"M78 116 L60.7 169.3 A56 56 0 0 1 32.7 148.9 Z\" fill=\"#0369A1\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><path d=\"M78 116 L32.7 148.9 A56 56 0 0 1 24.7 98.7 Z\" fill=\"#6D28D9\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><path d=\"M78 116 L24.7 98.7 A56 56 0 0 1 78.0 60.0 Z\" fill=\"#B42318\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><rect x=\"156\" y=\"55\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#E8702A\"/><text data-t=\"food\" x=\"176\" y=\"66\" text-anchor=\"start\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"300\" y=\"66\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">30%</text><text x=\"344\" y=\"66\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">108°</text><rect x=\"156\" y=\"78\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#0F766E\"/><text data-t=\"rent\" x=\"176\" y=\"89\" text-anchor=\"start\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"300\" y=\"89\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">25%</text><text x=\"344\" y=\"89\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">90°</text><rect x=\"156\" y=\"101\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#0369A1\"/><text data-t=\"travel\" x=\"176\" y=\"112\" text-anchor=\"start\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"300\" y=\"112\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369A1\">10%</text><text x=\"344\" y=\"112\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">36°</text><rect x=\"156\" y=\"124\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#6D28D9\"/><text data-t=\"school\" x=\"176\" y=\"135\" text-anchor=\"start\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"300\" y=\"135\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">15%</text><text x=\"344\" y=\"135\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">54°</text><rect x=\"156\" y=\"147\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#B42318\"/><text data-t=\"savings\" x=\"176\" y=\"158\" text-anchor=\"start\" font-size=\"13\" fill=\"#1C1B1A\"/><text x=\"300\" y=\"158\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">20%</text><text x=\"344\" y=\"158\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">72°</text><rect x=\"20\" y=\"192\" width=\"96.0\" height=\"26\" fill=\"#E8702A\" class=\"e5p\"/><text x=\"68.0\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFDF9\">30%</text><rect x=\"116.0\" y=\"192\" width=\"80.0\" height=\"26\" fill=\"#0F766E\" class=\"e5p\"/><text x=\"156.0\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFDF9\">25%</text><rect x=\"196.0\" y=\"192\" width=\"32.0\" height=\"26\" fill=\"#0369A1\" class=\"e5p\"/><text x=\"212.0\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFDF9\">10%</text><rect x=\"228.0\" y=\"192\" width=\"48.0\" height=\"26\" fill=\"#6D28D9\" class=\"e5p\"/><text x=\"252.0\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFDF9\">15%</text><rect x=\"276.0\" y=\"192\" width=\"64.0\" height=\"26\" fill=\"#B42318\" class=\"e5p\"/><text x=\"308.0\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFDF9\">20%</text><text data-t=\"p0\" x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"p1\" x=\"180\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><text data-t=\"p2\" x=\"180\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"278\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"298\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"319\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"340\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"361\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "A ₹20,000 monthly budget",
+       "hi": "₹20,000 का मासिक बजट"
+      },
+      "food": {
+       "en": "Food",
+       "hi": "खाना"
+      },
+      "rent": {
+       "en": "Rent",
+       "hi": "किराया"
+      },
+      "travel": {
+       "en": "Travel",
+       "hi": "यात्रा"
+      },
+      "school": {
+       "en": "School",
+       "hi": "पढ़ाई"
+      },
+      "savings": {
+       "en": "Savings",
+       "hi": "बचत"
+      },
+      "p0": {
+       "en": "the same budget as one 100% bar",
+       "hi": "वही बजट एक 100% पट्टी में"
+      },
+      "p1": {
+       "en": "lengths are easier to compare than angles",
+       "hi": "कोणों से आसान है लंबाई की तुलना"
+      },
+      "p2": {
+       "en": "share × 360° = sector angle",
+       "hi": "हिस्सा × 360° = त्रिज्यखंड का कोण"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "pie chart: a circle cut into slices of a whole",
+       "hi": "पाई चार्ट: पूरे के हिस्सों में कटा वृत्त"
+      },
+      "k1": {
+       "en": "sector angle: share × 360°",
+       "hi": "त्रिज्यखंड का कोण: हिस्सा × 360°"
+      },
+      "k2": {
+       "en": "100% bar: one bar split by share",
+       "hi": "100% पट्टी: हिस्सों में बँटी एक पट्टी"
+      }
+     },
+     "caption": {
+      "en": "A pie chart of five parts with a legend giving each share and its angle, and below it the same budget as a single 100% bar cut into five coloured lengths.",
+      "hi": "पाँच हिस्सों का पाई चार्ट, हर हिस्से का प्रतिशत और कोण बताती सूची, और नीचे वही बजट एक 100% पट्टी में पाँच रंगीन लंबाइयों में कटा।"
+     },
+     "alt": {
+      "en": "A pie chart and a 100% bar of the same data, the angle rule, and a key-terms box.",
+      "hi": "एक ही आँकड़ों का पाई चार्ट और 100% पट्टी, कोण का नियम, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "On the strip, the 25% and 20% lengths are easy to compare.",
+       "hi": "पट्टी पर 25% और 20% की लंबाइयाँ आसानी से मिलाई जा सकती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch10-pie-alternative",
+     "before": {
+      "en": "Tap the food slice, then switch to the bar view. Predict first: on the pie, can you tell whether rent or savings is bigger?",
+      "hi": "खाने वाला टुकड़ा दबाओ, फिर बार व्यू पर जाओ। पहले अंदाज़ा लगाओ: पाई पर क्या बता सकते हो कि किराया बड़ा है या बचत?"
+     },
+     "after": {
+      "en": "Food was 30% and 108°; in the bar view the 25% and 20% shares were easy to compare by length.",
+      "hi": "खाना 30% और 108° था; बार व्यू में 25% और 20% हिस्से लंबाई से आसानी से मिल गए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Of the ₹20,000 budget, rent is ₹5000. Find its share and its sector angle.",
+      "hi": "₹20,000 के बजट में किराया ₹5000 है। उसका हिस्सा और त्रिज्यखंड कोण निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Share = 5000 ÷ 20000 = ¼ = 25%.",
+       "hi": "हिस्सा = 5000 ÷ 20000 = ¼ = 25%।"
+      },
+      {
+       "en": "Angle = ¼ × 360° = 90°.",
+       "hi": "कोण = ¼ × 360° = 90°।"
+      }
+     ],
+     "answer": {
+      "en": "25% of the budget, drawn as a 90° sector.",
+      "hi": "बजट का 25%, 90° के त्रिज्यखंड में।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Savings are ₹4000 of the ₹20,000.",
+       "hi": "₹20,000 में से बचत ₹4000 है।"
+      },
+      "shown": [
+       {
+        "en": "Share = 4000 ÷ 20000 = 20%.",
+        "hi": "हिस्सा = 4000 ÷ 20000 = 20%।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch10-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the sector angle for savings?",
+        "hi": "बचत का त्रिज्यखंड कोण कितना है?"
+       },
+       "options": [
+        {
+         "en": "20°",
+         "hi": "20°"
+        },
+        {
+         "en": "72°",
+         "hi": "72°"
+        },
+        {
+         "en": "90°",
+         "hi": "90°"
+        },
+        {
+         "en": "40°",
+         "hi": "40°"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That uses the percent as degrees.",
+         "hi": "यह प्रतिशत को डिग्री मान लेता है।"
+        },
+        {
+         "en": "Right: 0.2 × 360°.",
+         "hi": "सही: 0.2 × 360°।"
+        },
+        {
+         "en": "That is rent.",
+         "hi": "यह किराया है।"
+        },
+        {
+         "en": "That uses 4000 ÷ 100.",
+         "hi": "यह 4000 ÷ 100 लेता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch10-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A family spends ₹4500 of ₹18,000 on rent. What is the sector angle for rent?",
+       "hi": "एक परिवार ₹18,000 में से ₹4500 किराये पर ख़र्च करता है। किराये का त्रिज्यखंड कोण?"
+      },
+      "options": [
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That uses 4500 ÷ 100.",
+        "hi": "यह 4500 ÷ 100 लेता है।"
+       },
+       {
+        "en": "That uses the percent as degrees.",
+        "hi": "यह प्रतिशत को डिग्री मान लेता है।"
+       },
+       {
+        "en": "Right: 4500 ÷ 18000 = ¼, and ¼ × 360° = 90°.",
+        "hi": "सही: 4500 ÷ 18000 = ¼, और ¼ × 360° = 90°।"
+       },
+       {
+        "en": "That is a third, not a quarter.",
+        "hi": "यह एक-तिहाई है, चौथाई नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find the share first, then multiply by 360°.",
+      "hi": "पहले हिस्सा निकालो, फिर 360° से गुणा करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A pie chart is the best way to compare any shares.",
+      "hi": "हिस्सों की तुलना के लिए पाई चार्ट हमेशा सबसे अच्छा है।"
+     },
+     "right": {
+      "en": "A pie shows \"parts of one whole\" well, but close shares are easier to compare as lengths.",
+      "hi": "पाई \"एक पूरे के हिस्से\" अच्छा दिखाता है, पर पास-पास के हिस्से लंबाई में आसानी से मिलते हैं।"
+     },
+     "why": {
+      "en": "25% and 20% look alike as slices; as 80 mm and 64 mm on a bar the difference is clear.",
+      "hi": "25% और 20% टुकड़ों में एक जैसे दिखते हैं; पट्टी पर 80 mm और 64 mm में फ़र्क साफ़ है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Sector angle = share × 360°; all angles add to 360°.",
+       "hi": "त्रिज्यखंड कोण = हिस्सा × 360°; सब कोणों का योग 360°।"
+      },
+      {
+       "en": "Eyes compare lengths better than angles.",
+       "hi": "आँखें कोणों से बेहतर लंबाई मिलाती हैं।"
+      },
+      {
+       "en": "A 100% bar or plain bars show close shares more clearly.",
+       "hi": "100% पट्टी या सामान्य पट्टियाँ पास-पास के हिस्से ज़्यादा साफ़ दिखाती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Draw the budget as one 100% bar: rent takes 25% of its length and savings 20%. On a 320 mm bar that is 80 mm against 64 mm, a difference anyone can see.",
+      "hi": "बजट को एक 100% पट्टी में बनाओ: किराया उसकी लंबाई का 25% और बचत 20% लेते हैं। 320 mm की पट्टी पर यह 80 mm बनाम 64 mm है, जो फ़र्क कोई भी देख सकता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch10-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Travel is ₹2000 of ₹20,000. What is its sector angle?",
+       "hi": "₹20,000 में से यात्रा ₹2000 है। उसका त्रिज्यखंड कोण?"
+      },
+      "options": [
+       {
+        "en": "10°",
+        "hi": "10°"
+       },
+       {
+        "en": "20°",
+        "hi": "20°"
+       },
+       {
+        "en": "72°",
+        "hi": "72°"
+       },
+       {
+        "en": "36°",
+        "hi": "36°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That uses the percent as degrees.",
+        "hi": "यह प्रतिशत को डिग्री मान लेता है।"
+       },
+       {
+        "en": "That uses 2000 ÷ 100.",
+        "hi": "यह 2000 ÷ 100 लेता है।"
+       },
+       {
+        "en": "That is double.",
+        "hi": "यह दोगुना है।"
+       },
+       {
+        "en": "Right: 10% of 360°.",
+        "hi": "सही: 360° का 10%।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q049",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What do all the sector angles of a pie chart add up to?",
+       "hi": "पाई चार्ट के सारे त्रिज्यखंड कोणों का योग कितना होता है?"
+      },
+      "options": [
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a full turn.",
+        "hi": "सही: पूरा चक्कर।"
+       },
+       {
+        "en": "That is half a circle.",
+        "hi": "यह आधा वृत्त है।"
+       },
+       {
+        "en": "Percents add to 100, not degrees.",
+        "hi": "प्रतिशत 100 बनाते हैं, डिग्री नहीं।"
+       },
+       {
+        "en": "That is a quarter.",
+        "hi": "यह चौथाई है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A sector angle is 54°. What share of the whole is it?",
+       "hi": "एक त्रिज्यखंड कोण 54° है। यह पूरे का कितना हिस्सा है?"
+      },
+      "options": [
+       {
+        "en": "54%",
+        "hi": "54%"
+       },
+       {
+        "en": "15%",
+        "hi": "15%"
+       },
+       {
+        "en": "25%",
+        "hi": "25%"
+       },
+       {
+        "en": "5.4%",
+        "hi": "5.4%"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That uses degrees as percent.",
+        "hi": "यह डिग्री को प्रतिशत मान लेता है।"
+       },
+       {
+        "en": "Right: 54 ÷ 360 = 0.15.",
+        "hi": "सही: 54 ÷ 360 = 0.15।"
+       },
+       {
+        "en": "That is 90°.",
+        "hi": "यह 90° है।"
+       },
+       {
+        "en": "That divides by 1000.",
+        "hi": "यह 1000 से भाग देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why can a bar chart beat a pie chart for close shares?",
+       "hi": "पास-पास के हिस्सों के लिए बार चार्ट पाई चार्ट से बेहतर क्यों हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "Bars use more colours",
+        "hi": "पट्टियाँ ज़्यादा रंग इस्तेमाल करती हैं"
+       },
+       {
+        "en": "Pies cannot show percents",
+        "hi": "पाई प्रतिशत नहीं दिखा सकता"
+       },
+       {
+        "en": "Eyes judge lengths better than angles",
+        "hi": "आँखें कोणों से बेहतर लंबाई पहचानती हैं"
+       },
+       {
+        "en": "Bars always show totals",
+        "hi": "पट्टियाँ हमेशा कुल दिखाती हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Colour is not the reason.",
+        "hi": "रंग वजह नहीं।"
+       },
+       {
+        "en": "They can; they are just harder to compare.",
+        "hi": "दिखा सकता है; बस मिलाना मुश्किल है।"
+       },
+       {
+        "en": "Right: small gaps in length are easy to see.",
+        "hi": "सही: लंबाई के छोटे फ़र्क आसानी से दिखते हैं।"
+       },
+       {
+        "en": "That is not why they compare shares well.",
+        "hi": "इससे हिस्से अच्छे नहीं मिलते।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "On a 320 mm 100% bar, how long is the food part (30%)?",
+       "hi": "320 mm की 100% पट्टी पर खाने वाला भाग (30%) कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "30 mm",
+        "hi": "30 mm"
+       },
+       {
+        "en": "108 mm",
+        "hi": "108 mm"
+       },
+       {
+        "en": "64 mm",
+        "hi": "64 mm"
+       },
+       {
+        "en": "96 mm",
+        "hi": "96 mm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That uses the percent as millimetres.",
+        "hi": "यह प्रतिशत को mm मान लेता है।"
+       },
+       {
+        "en": "That uses the angle as millimetres.",
+        "hi": "यह कोण को mm मान लेता है।"
+       },
+       {
+        "en": "That is savings.",
+        "hi": "यह बचत है।"
+       },
+       {
+        "en": "Right: 0.3 × 320.",
+        "hi": "सही: 0.3 × 320।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-q053",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A family spends ₹20,000 a month: ₹4000 goes to savings and ₹3000 to school. On a pie chart, how many degrees bigger is the savings sector than the school sector?",
+       "hi": "एक परिवार का महीने का बजट ₹20,000 है: ₹4000 बचत और ₹3000 पढ़ाई। pie chart में बचत का त्रिज्यखंड पढ़ाई वाले से कितनी डिग्री बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "18°",
+        "hi": "18°"
+       },
+       {
+        "en": "5°",
+        "hi": "5°"
+       },
+       {
+        "en": "1000°",
+        "hi": "1000°"
+       },
+       {
+        "en": "126°",
+        "hi": "126°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 72° − 54°.",
+        "hi": "सही: 72° − 54°।"
+       },
+       {
+        "en": "That uses percent points.",
+        "hi": "यह प्रतिशत अंक लेता है।"
+       },
+       {
+        "en": "That uses rupees.",
+        "hi": "यह रुपये लेता है।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "यह उन्हें जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a054",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "In a pie chart, a part that is 25% of the whole has a 90° sector.",
+       "hi": "पाई चार्ट में पूरे का 25% वाला हिस्सा 90° का त्रिज्यखंड होता है।"
+      },
+      "reason": {
+       "en": "Sector angle = share × 360°.",
+       "hi": "त्रिज्यखंड कोण = हिस्सा × 360°।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and 0.25 × 360° = 90°.",
+        "hi": "दोनों सही, और 0.25 × 360° = 90°।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch10-a055",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A pie chart is the clearest way to compare shares of 25% and 20%.",
+       "hi": "25% और 20% के हिस्सों की तुलना का सबसे साफ़ तरीक़ा पाई चार्ट है।"
+      },
+      "reason": {
+       "en": "Eyes judge lengths more accurately than angles.",
+       "hi": "आँखें कोणों से ज़्यादा सही लंबाई पहचानती हैं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, a bar shows it more clearly; the reason is true.",
+        "hi": "दावा गलत है, पट्टी इसे ज़्यादा साफ़ दिखाती है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c09-mat-emh2-ch10-c056",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Section 9A has 40 students whose mean mark is 70. Section 9B has 20 students whose mean mark is 85.",
+     "hi": "सेक्शन 9A में 40 छात्र हैं जिनका माध्य अंक 70 है। सेक्शन 9B में 20 छात्र हैं जिनका माध्य 85 है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the total of 9A's marks?",
+       "hi": "9A के अंकों का योग क्या है?"
+      },
+      "options": [
+       {
+        "en": "110",
+        "hi": "110"
+       },
+       {
+        "en": "2800",
+        "hi": "2800"
+       },
+       {
+        "en": "1700",
+        "hi": "1700"
+       },
+       {
+        "en": "1.75",
+        "hi": "1.75"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds 40 and 70.",
+        "hi": "यह 40 और 70 जोड़ता है।"
+       },
+       {
+        "en": "Right: 40 × 70.",
+        "hi": "सही: 40 × 70।"
+       },
+       {
+        "en": "That is 9B's total.",
+        "hi": "यह 9B का योग है।"
+       },
+       {
+        "en": "That divides 70 by 40.",
+        "hi": "यह 70 को 40 से भाग देता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the mean of all 60 students?",
+       "hi": "सभी 60 छात्रों का माध्य?"
+      },
+      "options": [
+       {
+        "en": "77.5",
+        "hi": "77.5"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "4500",
+        "hi": "4500"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the average of averages.",
+        "hi": "यह औसतों का औसत है।"
+       },
+       {
+        "en": "That leans the wrong way.",
+        "hi": "यह गलत तरफ़ झुकता है।"
+       },
+       {
+        "en": "Right: 4500 ÷ 60.",
+        "hi": "सही: 4500 ÷ 60।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह योग है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why is (70 + 85) ÷ 2 wrong here?",
+       "hi": "यहाँ (70 + 85) ÷ 2 गलत क्यों है?"
+      },
+      "options": [
+       {
+        "en": "85 is too high",
+        "hi": "85 बहुत ज़्यादा है"
+       },
+       {
+        "en": "Means cannot be added",
+        "hi": "माध्य जोड़े नहीं जा सकते"
+       },
+       {
+        "en": "It is not wrong",
+        "hi": "यह गलत नहीं"
+       },
+       {
+        "en": "The sections are of different sizes",
+        "hi": "सेक्शनों के माप अलग हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The marks are fine; the sizes matter.",
+        "hi": "अंक ठीक हैं; माप मायने रखते हैं।"
+       },
+       {
+        "en": "They can, with weights.",
+        "hi": "जोड़े जा सकते हैं, भारों के साथ।"
+       },
+       {
+        "en": "It gives 77.5, not 75.",
+        "hi": "इससे 77.5 आता है, 75 नहीं।"
+       },
+       {
+        "en": "Right: 9A should count twice as much.",
+        "hi": "सही: 9A को दोगुना गिनना चाहिए।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "2 kg at ₹50 a kg is mixed with 3 kg at ₹80 a kg. Price per kg of the mix?",
+     "hi": "₹50 प्रति kg वाला 2 kg, ₹80 प्रति kg वाले 3 kg से मिलाया। मिश्रण का प्रति kg दाम?"
+    },
+    "options": [
+     {
+      "en": "₹68",
+      "hi": "₹68"
+     },
+     {
+      "en": "₹65",
+      "hi": "₹65"
+     },
+     {
+      "en": "₹340",
+      "hi": "₹340"
+     },
+     {
+      "en": "₹62",
+      "hi": "₹62"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 340 ÷ 5.",
+      "hi": "सही: 340 ÷ 5।"
+     },
+     {
+      "en": "That is the plain average.",
+      "hi": "यह सीधा औसत है।"
+     },
+     {
+      "en": "That is the total cost.",
+      "hi": "यह कुल लागत है।"
+     },
+     {
+      "en": "That leans the wrong way.",
+      "hi": "यह गलत तरफ़ झुकता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-a058",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "The average of two group means equals the overall mean only when the groups are of equal size.",
+     "hi": "दो समूह-माध्यों का औसत कुल माध्य के बराबर तभी होता है जब समूह एक जितने बड़े हों।"
+    },
+    "reason": {
+     "en": "The overall mean weights each group mean by the size of its group.",
+     "hi": "कुल माध्य हर समूह-माध्य को उसके समूह के माप से भार देता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and equal weights are the only case where the plain average matches.",
+      "hi": "दोनों सही, और बराबर भार ही वह केस है जहाँ सीधा औसत मिलता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-c059",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school's final score is 40% term 1 and 60% term 2. Riya scores 70 and 85; Kabir scores 90 and 70.",
+     "hi": "एक स्कूल का आख़िरी स्कोर 40% टर्म 1 और 60% टर्म 2 है। रिया को 70 और 85 मिले; कबीर को 90 और 70।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Riya's final score?",
+       "hi": "रिया का आख़िरी स्कोर?"
+      },
+      "options": [
+       {
+        "en": "77.5",
+        "hi": "77.5"
+       },
+       {
+        "en": "79",
+        "hi": "79"
+       },
+       {
+        "en": "76",
+        "hi": "76"
+       },
+       {
+        "en": "155",
+        "hi": "155"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "Right: 28 + 51.",
+        "hi": "सही: 28 + 51।"
+       },
+       {
+        "en": "That swaps the weights.",
+        "hi": "यह भार बदल देता है।"
+       },
+       {
+        "en": "That adds the marks.",
+        "hi": "यह अंक जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Kabir's final score?",
+       "hi": "कबीर का आख़िरी स्कोर?"
+      },
+      "options": [
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "82",
+        "hi": "82"
+       },
+       {
+        "en": "78",
+        "hi": "78"
+       },
+       {
+        "en": "160",
+        "hi": "160"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the plain average.",
+        "hi": "यह सीधा औसत है।"
+       },
+       {
+        "en": "That swaps the weights.",
+        "hi": "यह भार बदल देता है।"
+       },
+       {
+        "en": "Right: 36 + 42.",
+        "hi": "सही: 36 + 42।"
+       },
+       {
+        "en": "That adds the marks.",
+        "hi": "यह अंक जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Who is ahead, and why?",
+       "hi": "कौन आगे है, और क्यों?"
+      },
+      "options": [
+       {
+        "en": "Kabir, because 90 is the top mark",
+        "hi": "कबीर, क्योंकि 90 सबसे बड़ा अंक है"
+       },
+       {
+        "en": "They tie",
+        "hi": "बराबर हैं"
+       },
+       {
+        "en": "Kabir, by the plain average",
+        "hi": "कबीर, सीधे औसत से"
+       },
+       {
+        "en": "Riya, because term 2 counts more",
+        "hi": "रिया, क्योंकि टर्म 2 ज़्यादा गिनता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "90 is in the lighter term.",
+        "hi": "90 हल्के टर्म में है।"
+       },
+       {
+        "en": "79 is not 78.",
+        "hi": "79, 78 नहीं।"
+       },
+       {
+        "en": "The school uses weights, not the plain average.",
+        "hi": "स्कूल भार इस्तेमाल करता है, सीधा औसत नहीं।"
+       },
+       {
+        "en": "Right: her strong term 2 carries 60%.",
+        "hi": "सही: उसका अच्छा टर्म 2 60% रखता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A part is 15% of a whole. What is its sector angle in a pie chart?",
+     "hi": "कोई हिस्सा पूरे का 15% है। पाई चार्ट में उसका त्रिज्यखंड कोण?"
+    },
+    "options": [
+     {
+      "en": "54°",
+      "hi": "54°"
+     },
+     {
+      "en": "15°",
+      "hi": "15°"
+     },
+     {
+      "en": "36°",
+      "hi": "36°"
+     },
+     {
+      "en": "45°",
+      "hi": "45°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 0.15 × 360°.",
+      "hi": "सही: 0.15 × 360°।"
+     },
+     {
+      "en": "That uses the percent as degrees.",
+      "hi": "यह प्रतिशत को डिग्री मान लेता है।"
+     },
+     {
+      "en": "That is 10%.",
+      "hi": "यह 10% है।"
+     },
+     {
+      "en": "That is 12.5%.",
+      "hi": "यह 12.5% है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-s061",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A shopkeeper mixes 5 kg of rice at ₹42 a kg with 3 kg at ₹50 a kg. Find the price per kg of the mixture.",
+     "hi": "एक दुकानदार ₹42 प्रति kg वाला 5 kg चावल ₹50 प्रति kg वाले 3 kg से मिलाता है। मिश्रण का प्रति kg दाम निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Total cost = 5 × 42 + 3 × 50 = 210 + 150 = ₹360 for 8 kg. Price per kg = 360 ÷ 8 = ₹45.",
+     "hi": "कुल लागत = 5 × 42 + 3 × 50 = 210 + 150 = 8 kg के ₹360। प्रति kg दाम = 360 ÷ 8 = ₹45।"
+    },
+    "rubric": [
+     {
+      "en": "Total cost ₹360 for 8 kg.",
+      "hi": "8 kg की कुल लागत ₹360।"
+     },
+     {
+      "en": "₹45 per kg.",
+      "hi": "₹45 प्रति kg।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-c062",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Members of three school clubs: Chess has 12 girls and 18 boys, Art has 20 girls and 5 boys, Music has 14 girls and 14 boys.",
+     "hi": "स्कूल के तीन क्लबों के सदस्य: शतरंज में 12 लड़कियाँ और 18 लड़के, आर्ट में 20 लड़कियाँ और 5 लड़के, संगीत में 14 लड़कियाँ और 14 लड़के।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which club has the tallest stacked column?",
+       "hi": "किस क्लब का स्टैक्ड कॉलम सबसे ऊँचा है?"
+      },
+      "options": [
+       {
+        "en": "Music, 28",
+        "hi": "संगीत, 28"
+       },
+       {
+        "en": "Chess, 30",
+        "hi": "शतरंज, 30"
+       },
+       {
+        "en": "Art, 25",
+        "hi": "आर्ट, 25"
+       },
+       {
+        "en": "All equal",
+        "hi": "सब बराबर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "28 is less than 30.",
+        "hi": "28, 30 से कम है।"
+       },
+       {
+        "en": "Right: 12 + 18.",
+        "hi": "सही: 12 + 18।"
+       },
+       {
+        "en": "25 is the smallest total.",
+        "hi": "25 सबसे छोटा कुल है।"
+       },
+       {
+        "en": "Totals differ.",
+        "hi": "कुल अलग हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What share of the Art club is girls?",
+       "hi": "आर्ट क्लब में लड़कियों का हिस्सा?"
+      },
+      "options": [
+       {
+        "en": "20%",
+        "hi": "20%"
+       },
+       {
+        "en": "400%",
+        "hi": "400%"
+       },
+       {
+        "en": "80%",
+        "hi": "80%"
+       },
+       {
+        "en": "25%",
+        "hi": "25%"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the boys' share.",
+        "hi": "यह लड़कों का हिस्सा है।"
+       },
+       {
+        "en": "That is 20 ÷ 5.",
+        "hi": "यह 20 ÷ 5 है।"
+       },
+       {
+        "en": "Right: 20 ÷ 25.",
+        "hi": "सही: 20 ÷ 25।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In a 100% stacked chart, which club's girls part is exactly half?",
+       "hi": "100% स्टैक्ड चार्ट में किस क्लब में लड़कियों का भाग ठीक आधा है?"
+      },
+      "options": [
+       {
+        "en": "Chess",
+        "hi": "शतरंज"
+       },
+       {
+        "en": "Art",
+        "hi": "आर्ट"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Music",
+        "hi": "संगीत"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 40%.",
+        "hi": "यह 40% है।"
+       },
+       {
+        "en": "That is 80%.",
+        "hi": "यह 80% है।"
+       },
+       {
+        "en": "Music is exactly half.",
+        "hi": "संगीत ठीक आधा है।"
+       },
+       {
+        "en": "Right: 14 of 28.",
+        "hi": "सही: 28 में से 14।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "10 students have mean 6 and 40 students have mean 9. Overall mean?",
+     "hi": "10 छात्रों का माध्य 6 और 40 का माध्य 9। कुल माध्य?"
+    },
+    "options": [
+     {
+      "en": "8.4",
+      "hi": "8.4"
+     },
+     {
+      "en": "7.5",
+      "hi": "7.5"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "6.6",
+      "hi": "6.6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 420 ÷ 50.",
+      "hi": "सही: 420 ÷ 50।"
+     },
+     {
+      "en": "That is the average of averages.",
+      "hi": "यह औसतों का औसत है।"
+     },
+     {
+      "en": "That adds the means.",
+      "hi": "यह माध्य जोड़ता है।"
+     },
+     {
+      "en": "That leans the wrong way.",
+      "hi": "यह गलत तरफ़ झुकता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-a064",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "In a 100% stacked column chart all columns have the same height.",
+     "hi": "100% स्टैक्ड कॉलम चार्ट में सारे कॉलम एक जितने ऊँचे होते हैं।"
+    },
+    "reason": {
+     "en": "Each column shows shares of its parts, which add up to 100%.",
+     "hi": "हर कॉलम अपने हिस्सों के भाग दिखाता है, जिनका योग 100% है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and the reason explains the equal heights.",
+      "hi": "दोनों सही, और कारण बराबर ऊँचाई समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-s065",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Part A of a test counts twice as much as Part B. Ana scores 60 in Part A and 90 in Part B. Find her weighted score.",
+     "hi": "एक टेस्ट का Part A, Part B से दोगुना गिना जाता है। आना को Part A में 60 और Part B में 90 मिले। उसका भारित स्कोर निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Weights 2 and 1. Weighted score = (2 × 60 + 1 × 90) ÷ (2 + 1) = 210 ÷ 3 = 70.",
+     "hi": "भार 2 और 1। भारित स्कोर = (2 × 60 + 1 × 90) ÷ (2 + 1) = 210 ÷ 3 = 70।"
+    },
+    "rubric": [
+     {
+      "en": "Weights 2 and 1 with Σ(score × weight) = 210.",
+      "hi": "भार 2 और 1, Σ(अंक × भार) = 210।"
+     },
+     {
+      "en": "Divides by 3: 70.",
+      "hi": "3 से भाग: 70।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-c066",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A family's monthly budget of ₹20,000: food ₹6000, rent ₹5000, travel ₹2000, school ₹3000, savings ₹4000.",
+     "hi": "एक परिवार का ₹20,000 का मासिक बजट: खाना ₹6000, किराया ₹5000, यात्रा ₹2000, पढ़ाई ₹3000, बचत ₹4000।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What share of the budget is rent?",
+       "hi": "बजट में किराये का हिस्सा?"
+      },
+      "options": [
+       {
+        "en": "50%",
+        "hi": "50%"
+       },
+       {
+        "en": "25%",
+        "hi": "25%"
+       },
+       {
+        "en": "5%",
+        "hi": "5%"
+       },
+       {
+        "en": "20%",
+        "hi": "20%"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 5000 ÷ 10000.",
+        "hi": "यह 5000 ÷ 10000 है।"
+       },
+       {
+        "en": "Right: 5000 ÷ 20000.",
+        "hi": "सही: 5000 ÷ 20000।"
+       },
+       {
+        "en": "That drops a zero.",
+        "hi": "यह एक शून्य छोड़ देता है।"
+       },
+       {
+        "en": "That is savings.",
+        "hi": "यह बचत है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the sector angle for food?",
+       "hi": "खाने का त्रिज्यखंड कोण?"
+      },
+      "options": [
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "108°",
+        "hi": "108°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That uses the percent.",
+        "hi": "यह प्रतिशत लेता है।"
+       },
+       {
+        "en": "That uses 6000 ÷ 100.",
+        "hi": "यह 6000 ÷ 100 लेता है।"
+       },
+       {
+        "en": "Right: 0.3 × 360°.",
+        "hi": "सही: 0.3 × 360°।"
+       },
+       {
+        "en": "That is a third.",
+        "hi": "यह एक-तिहाई है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "By how many degrees does the savings sector exceed the school sector?",
+       "hi": "बचत का त्रिज्यखंड पढ़ाई वाले से कितनी डिग्री बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "5°",
+        "hi": "5°"
+       },
+       {
+        "en": "36°",
+        "hi": "36°"
+       },
+       {
+        "en": "126°",
+        "hi": "126°"
+       },
+       {
+        "en": "18°",
+        "hi": "18°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That uses percent points.",
+        "hi": "यह प्रतिशत अंक लेता है।"
+       },
+       {
+        "en": "That is travel.",
+        "hi": "यह यात्रा है।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "यह जोड़ता है।"
+       },
+       {
+        "en": "Right: 72° − 54°.",
+        "hi": "सही: 72° − 54°।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q067",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Rice at ₹40 and at ₹60 is mixed. Which price per kg is impossible?",
+     "hi": "₹40 और ₹60 वाला चावल मिलाया गया। कौन-सा प्रति kg दाम नामुमकिन है?"
+    },
+    "options": [
+     {
+      "en": "₹65",
+      "hi": "₹65"
+     },
+     {
+      "en": "₹45",
+      "hi": "₹45"
+     },
+     {
+      "en": "₹50",
+      "hi": "₹50"
+     },
+     {
+      "en": "₹55",
+      "hi": "₹55"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it cannot exceed the dearer rate.",
+      "hi": "सही: यह महँगी दर से ज़्यादा नहीं हो सकता।"
+     },
+     {
+      "en": "Possible with more cheap rice.",
+      "hi": "ज़्यादा सस्ते चावल से मुमकिन।"
+     },
+     {
+      "en": "Possible with equal amounts.",
+      "hi": "बराबर मात्रा से मुमकिन।"
+     },
+     {
+      "en": "Possible with more dear rice.",
+      "hi": "ज़्यादा महँगे चावल से मुमकिन।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-s068",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "2 L of juice with 10% sugar is mixed with 3 L of juice with 20% sugar. What percent of the mixture is sugar?",
+     "hi": "10% चीनी वाले 2 L जूस को 20% चीनी वाले 3 L जूस से मिलाया। मिश्रण में कितने प्रतिशत चीनी है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Sugar = 0.1 × 2 + 0.2 × 3 = 0.2 + 0.6 = 0.8 L in 5 L. Percent = 0.8 ÷ 5 × 100 = 16%.",
+     "hi": "चीनी = 0.1 × 2 + 0.2 × 3 = 0.2 + 0.6 = 5 L में 0.8 L। प्रतिशत = 0.8 ÷ 5 × 100 = 16%।"
+    },
+    "rubric": [
+     {
+      "en": "Sugar 0.8 L in 5 L of mixture.",
+      "hi": "मिश्रण के 5 L में 0.8 L चीनी।"
+     },
+     {
+      "en": "16%.",
+      "hi": "16%।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-c069",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Dev scored 200 runs in 10 innings in season 1 (average 20) and 360 runs in 6 innings in season 2 (average 60).",
+     "hi": "देव ने सीज़न 1 में 10 पारियों में 200 रन बनाए (औसत 20) और सीज़न 2 में 6 पारियों में 360 रन (औसत 60)।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is his overall batting average?",
+       "hi": "उसका कुल बल्लेबाज़ी औसत?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "560",
+        "hi": "560"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the average of averages.",
+        "hi": "यह औसतों का औसत है।"
+       },
+       {
+        "en": "Right: 560 runs ÷ 16 innings.",
+        "hi": "सही: 560 रन ÷ 16 पारियाँ।"
+       },
+       {
+        "en": "That is total runs.",
+        "hi": "यह कुल रन है।"
+       },
+       {
+        "en": "That adds the averages.",
+        "hi": "यह औसत जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the average of the two averages give?",
+       "hi": "दोनों औसतों का औसत क्या देता है?"
+      },
+      "options": [
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the true overall average.",
+        "hi": "यह सही कुल औसत है।"
+       },
+       {
+        "en": "That leans to season 1.",
+        "hi": "यह सीज़न 1 की तरफ़ झुकता है।"
+       },
+       {
+        "en": "Right: (20 + 60) ÷ 2.",
+        "hi": "सही: (20 + 60) ÷ 2।"
+       },
+       {
+        "en": "That leans to season 2.",
+        "hi": "यह सीज़न 2 की तरफ़ झुकता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why is 35 the right one to report?",
+       "hi": "बताने के लिए 35 सही क्यों है?"
+      },
+      "options": [
+       {
+        "en": "It is smaller",
+        "hi": "यह छोटा है"
+       },
+       {
+        "en": "Season 2 does not count",
+        "hi": "सीज़न 2 नहीं गिनता"
+       },
+       {
+        "en": "It ignores season 1",
+        "hi": "यह सीज़न 1 को भूलता है"
+       },
+       {
+        "en": "It counts every innings once",
+        "hi": "यह हर पारी को एक बार गिनता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size is not the reason.",
+        "hi": "छोटा होना वजह नहीं।"
+       },
+       {
+        "en": "Both seasons count.",
+        "hi": "दोनों सीज़न गिनते हैं।"
+       },
+       {
+        "en": "It includes season 1.",
+        "hi": "इसमें सीज़न 1 शामिल है।"
+       },
+       {
+        "en": "Right: total runs ÷ total innings.",
+        "hi": "सही: कुल रन ÷ कुल पारियाँ।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q070",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which chart best shows how the share of girls compares across sections of different sizes?",
+     "hi": "अलग माप के सेक्शनों में लड़कियों का हिस्सा कैसे बदलता है, यह कौन-सा चार्ट सबसे अच्छा दिखाता है?"
+    },
+    "options": [
+     {
+      "en": "A 100% stacked column chart",
+      "hi": "100% स्टैक्ड कॉलम चार्ट"
+     },
+     {
+      "en": "A stacked column chart",
+      "hi": "स्टैक्ड कॉलम चार्ट"
+     },
+     {
+      "en": "One pie for the whole school",
+      "hi": "पूरे स्कूल का एक पाई"
+     },
+     {
+      "en": "A table of totals only",
+      "hi": "सिर्फ़ कुल की टेबल"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it puts every section on the same 100% scale.",
+      "hi": "सही: यह हर सेक्शन को एक ही 100% पैमाने पर रखता है।"
+     },
+     {
+      "en": "Different heights make shares hard to compare.",
+      "hi": "अलग ऊँचाइयों से हिस्से मिलाना मुश्किल है।"
+     },
+     {
+      "en": "That loses the sections.",
+      "hi": "इसमें सेक्शन खो जाते हैं।"
+     },
+     {
+      "en": "Totals do not show shares.",
+      "hi": "कुल हिस्से नहीं दिखाते।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q071",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Exam 80 (weight 3), project 60 (weight 1), attendance 90 (weight 1). Weighted score?",
+     "hi": "परीक्षा 80 (भार 3), प्रोजेक्ट 60 (भार 1), उपस्थिति 90 (भार 1)। भारित स्कोर?"
+    },
+    "options": [
+     {
+      "en": "76.7",
+      "hi": "76.7"
+     },
+     {
+      "en": "78",
+      "hi": "78"
+     },
+     {
+      "en": "130",
+      "hi": "130"
+     },
+     {
+      "en": "80",
+      "hi": "80"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the plain average.",
+      "hi": "यह सीधा औसत है।"
+     },
+     {
+      "en": "Right: 390 ÷ 5.",
+      "hi": "सही: 390 ÷ 5।"
+     },
+     {
+      "en": "That divides by 3.",
+      "hi": "यह 3 से भाग देता है।"
+     },
+     {
+      "en": "That takes only the exam.",
+      "hi": "यह सिर्फ़ परीक्षा लेता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-a072",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "A pie chart is the clearest way to compare shares of 25% and 20%.",
+     "hi": "25% और 20% हिस्सों की तुलना का सबसे साफ़ तरीक़ा पाई चार्ट है।"
+    },
+    "reason": {
+     "en": "Eyes judge lengths more accurately than angles.",
+     "hi": "आँखें कोणों से ज़्यादा सही लंबाई पहचानती हैं।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both statements are true and the reason explains the assertion.",
+      "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false; the reason is true and in fact argues for bars.",
+      "hi": "दावा गलत है; कारण सही है और असल में पट्टियों के पक्ष में है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-q073",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A tea stall's record: Monday 20 cups at ₹10 each, Tuesday 30 cups at ₹15 each. What was the average price of a cup sold over the two days?",
+     "hi": "एक चाय की दुकान का रिकॉर्ड: सोमवार ₹10 वाले 20 कप, मंगलवार ₹15 वाले 30 कप। दोनों दिनों में बिके एक कप का औसत दाम?"
+    },
+    "options": [
+     {
+      "en": "₹12.50",
+      "hi": "₹12.50"
+     },
+     {
+      "en": "₹650",
+      "hi": "₹650"
+     },
+     {
+      "en": "₹13",
+      "hi": "₹13"
+     },
+     {
+      "en": "₹12",
+      "hi": "₹12"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is the plain average of the prices.",
+      "hi": "यह दामों का सीधा औसत है।"
+     },
+     {
+      "en": "That is the total takings.",
+      "hi": "यह कुल कमाई है।"
+     },
+     {
+      "en": "Right: (200 + 450) ÷ 50.",
+      "hi": "सही: (200 + 450) ÷ 50।"
+     },
+     {
+      "en": "That leans the wrong way.",
+      "hi": "यह गलत तरफ़ झुकता है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "c09-mat-emh2-ch10-s074",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A family spends ₹4500 of its ₹18,000 monthly budget on rent. Find the sector angle for rent in a pie chart.",
+     "hi": "एक परिवार अपने ₹18,000 के मासिक बजट में से ₹4500 किराये पर ख़र्च करता है। पाई चार्ट में किराये का त्रिज्यखंड कोण निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Share = 4500 ÷ 18000 = ¼. Sector angle = ¼ × 360° = 90°.",
+     "hi": "हिस्सा = 4500 ÷ 18000 = ¼। त्रिज्यखंड कोण = ¼ × 360° = 90°।"
+    },
+    "rubric": [
+     {
+      "en": "Share = ¼.",
+      "hi": "हिस्सा = ¼।"
+     },
+     {
+      "en": "Angle = 90°.",
+      "hi": "कोण = 90°।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch10-l075",
+    "type": "long",
+    "bloom": "evaluate",
+    "q": {
+     "en": "A school's final score is 25% unit tests, 25% project and 50% final exam. Zoya scores 80, 60 and 70; Kabir scores 60, 90 and 62. Find both final scores and both plain averages, and explain why the order of the two students changes.",
+     "hi": "एक स्कूल का आख़िरी स्कोर 25% यूनिट टेस्ट, 25% प्रोजेक्ट और 50% फ़ाइनल परीक्षा है। ज़ोया को 80, 60 और 70 मिले; कबीर को 60, 90 और 62। दोनों के आख़िरी स्कोर और सीधे औसत निकालो, और समझाओ कि दोनों छात्रों का क्रम क्यों बदलता है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Zoya: 0.25 × 80 + 0.25 × 60 + 0.5 × 70 = 20 + 15 + 35 = 70. Kabir: 0.25 × 60 + 0.25 × 90 + 0.5 × 62 = 15 + 22.5 + 31 = 68.5. Plain averages: Zoya (80 + 60 + 70) ÷ 3 = 70; Kabir (60 + 90 + 62) ÷ 3 ≈ 70.7. By plain average Kabir is ahead, but by the school's weights Zoya is ahead, because the final exam carries half the weight and Zoya did better in it (70 against 62), while Kabir's strong project counts only 25%.",
+     "hi": "ज़ोया: 0.25 × 80 + 0.25 × 60 + 0.5 × 70 = 20 + 15 + 35 = 70। कबीर: 0.25 × 60 + 0.25 × 90 + 0.5 × 62 = 15 + 22.5 + 31 = 68.5। सीधे औसत: ज़ोया (80 + 60 + 70) ÷ 3 = 70; कबीर (60 + 90 + 62) ÷ 3 ≈ 70.7। सीधे औसत से कबीर आगे है, पर स्कूल के भारों से ज़ोया आगे है, क्योंकि फ़ाइनल परीक्षा का भार आधा है और उसमें ज़ोया बेहतर रही (70 बनाम 62), जबकि कबीर का अच्छा प्रोजेक्ट सिर्फ़ 25% गिनता है।"
+    },
+    "rubric": [
+     {
+      "en": "Zoya's weighted score 70.",
+      "hi": "ज़ोया का भारित स्कोर 70।"
+     },
+     {
+      "en": "Kabir's weighted score 68.5.",
+      "hi": "कबीर का भारित स्कोर 68.5।"
+     },
+     {
+      "en": "Plain averages 70 and about 70.7.",
+      "hi": "सीधे औसत 70 और लगभग 70.7।"
+     },
+     {
+      "en": "States the order flips: Kabir ahead by plain, Zoya by weighted.",
+      "hi": "लिखा कि क्रम पलटता है: सीधे में कबीर, भारित में ज़ोया आगे।"
+     },
+     {
+      "en": "Explains it by the 50% weight on the final exam.",
+      "hi": "फ़ाइनल परीक्षा के 50% भार से समझाया।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh202"
+ }
+}

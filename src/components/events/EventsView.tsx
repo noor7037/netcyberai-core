@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { useShownRefresh } from '@/components/dashboards/useShownRefresh';
+import { ListHeader, TabLinks } from '@/components/engagement/parts';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -23,13 +24,14 @@ const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-se
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const sayTime = (t: string) => `${((Number(t.slice(0, 2)) + 11) % 12) + 1}:${t.slice(3, 5)} ${Number(t.slice(0, 2)) < 12 ? 'am' : 'pm'}`;
 
-export function EventsView({ shownAbove = false }: { shownAbove?: boolean }) {
+export function EventsView({ shownAbove = false, tab }: { shownAbove?: boolean; tab?: string }) {
   const { t, lang } = useT();
   const refreshShown = useShownRefresh(shownAbove);
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [form, setForm] = useState({ title: '', heldOn: '', startsAt: '', details: '', all: true, classIds: [] as string[] });
   const [busy, setBusy] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const load = useCallback(async () => {
@@ -50,7 +52,10 @@ export function EventsView({ shownAbove = false }: { shownAbove?: boolean }) {
     setBusy(false);
     if (!res?.ok) return setNote({ ok: false, text: ERRORS.includes(got?.code) ? t(`evt.err.${got.code}` as MessageKey) : t('evt.err.other') });
     setNote({ ok: true, text: done(got ?? {}) });
-    if (clear) setForm({ title: '', heldOn: '', startsAt: '', details: '', all: true, classIds: [] });
+    if (clear) {
+      setForm({ title: '', heldOn: '', startsAt: '', details: '', all: true, classIds: [] });
+      setCreating(false);
+    }
     await load();
     // The events coming, drawn above this list, are read again too: an event just made is among them, one just
     // cancelled is not.
@@ -60,12 +65,24 @@ export function EventsView({ shownAbove = false }: { shownAbove?: boolean }) {
   if (failed) return <p role="alert" className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('evt.failed')}</p>;
   if (!data) return null;
   const day = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const today = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+  const isComing = (e: Event) => e.status !== 'cancelled' && e.held_on >= today;
+  const view = tab === 'past' ? 'past' : 'coming';
+  const comingCount = data.events.filter(isComing).length;
+  // The ones coming are in date order, the ones past newest first.
+  const shownEvents = data.events.filter((e) => (view === 'coming') === isComing(e)).sort((a, b) => (view === 'coming' ? a.held_on.localeCompare(b.held_on) : b.held_on.localeCompare(a.held_on)));
 
   return (
     <div lang={lang} data-events className="flex flex-col gap-4 text-sm text-slate">
       {note && <p role="status" data-events-note className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
 
-      {data.mayManage && (
+      <TabLinks
+        label={t('c578f.tabs.label')}
+        current={view}
+        tabs={(['coming', 'past'] as const).map((id) => ({ id, label: t(id === 'coming' ? 'c578f.evt.tab.coming' : 'c578f.evt.tab.past'), count: id === 'coming' ? comingCount : null, href: `/app/events?tab=${id}${shownAbove ? '&show=coming' : ''}` }))}
+      />
+
+      {data.mayManage && creating && (
         <section data-event-new className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-base font-bold">{t('evt.new.title')}</h2>
@@ -93,12 +110,19 @@ export function EventsView({ shownAbove = false }: { shownAbove?: boolean }) {
       )}
 
       <section className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
-        <h2 className="text-base font-bold">{t('evt.list.title')}</h2>
+        <ListHeader
+          title={t('evt.list.title')}
+          action={data.mayManage && (
+            <button type="button" data-event-create aria-expanded={creating} className={PRIMARY} onClick={() => setCreating(!creating)}>
+              {t('c578f.evt.create')}
+            </button>
+          )}
+        />
         {data.events.length === 0 ? (
           <p data-events-empty className="rounded-md bg-off-white px-3 py-2">{t(data.mayManage ? 'evt.none' : 'evt.noneTeacher')}</p>
         ) : (
-          <ul className="flex flex-col gap-2">
-            {data.events.map((e) => (
+          <ul className="grid items-start gap-2 lg:grid-cols-2 2xl:grid-cols-3">
+            {shownEvents.map((e) => (
               <li key={e.event_id} data-event={e.status} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={VARIANT[e.status]}>{t(`evt.status.${e.status}` as MessageKey)}</Badge>
@@ -123,6 +147,7 @@ export function EventsView({ shownAbove = false }: { shownAbove?: boolean }) {
             ))}
           </ul>
         )}
+        {data.events.length > 0 && shownEvents.length === 0 && <p className="rounded-md bg-off-white px-3 py-2">{t('c578f.evt.noneHere')}</p>}
       </section>
     </div>
   );

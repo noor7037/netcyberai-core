@@ -1,7 +1,7 @@
 import { writeAuditLog } from '@/lib/audit/log';
 import type { StaffRole } from '@/lib/auth/types';
 import type { JobQueue, Sql } from '@/lib/jobs/types';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 import { readUpiSettings, schoolCalendar, workingDaysBetween, type UpiSettings } from './upi';
@@ -38,7 +38,7 @@ async function send(db: Sql, queue: JobQueue, schoolId: string, kind: 'new' | 'd
   if (to.length === 0 || reports.length === 0) return false;
   const school = (await db.query(`select name from schools where school_id = $1`, [schoolId])).rows[0]?.name as string;
   const total = reports.reduce((t, r) => t + Number(r.amount_minor), 0);
-  await queue.enqueue(db, { type: 'email.send', idempotencyKey: key, schoolId, maxAttempts: 4, payload: { to, template: 'upi_waiting', data: { schoolName: school, kind, count: String(reports.length), amount: rupees(total), url: `${siteUrl}/app/fees` } } });
+  await queue.enqueue(db, { type: 'email.send', idempotencyKey: key, schoolId, maxAttempts: 4, payload: { to, template: 'upi_waiting', data: { schoolName: school, kind, count: String(reports.length), amount: rupees(total), url: `${appUrl}/app/fees` } } });
   return true;
 }
 

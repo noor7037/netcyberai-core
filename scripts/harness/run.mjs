@@ -331,6 +331,7 @@ const copilotApprove = async (page) => {
   await page.locator('[data-approve]').click();
   if ((await db.pg.query(`select count(*)::int as n from teaching_notes`)).rows[0].n !== 0) throw new Error('approving the words kept a note before "Keep as my lesson plan"');
   await page.locator('[data-keep]').click();
+  await page.locator('#cp-tab-saved').click();
   await page.locator('[data-notes]').waitFor({ timeout: 15000 });
   const { rows } = await db.pg.query(`select (select count(*)::int from teaching_notes where ai_assisted and approved_by = $1 and body like '%(checked)%') as notes, (select count(*)::int from ai_usage where user_id = $1) as uses`, [PEOPLE.teacher.sub]);
   await db.pg.exec(`delete from teaching_notes; delete from ai_usage;`);
@@ -391,7 +392,8 @@ const feesDues = async (page) => {
   }, { session, classId: CLASS_5A });
   if (made.join() !== '201,201') throw new Error(`the head or the structure was not saved: ${made}`);
   duesStudents = (await db.pg.query(`select count(*)::int as n from students where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent')`, [SCHOOL, CLASS_5A])).rows[0].n;
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
   await page.selectOption('#due-class', { label: '5-A' });
   await page.selectOption('#due-session', { label: 'Harness session' });
   await page.locator('#due-date').waitFor({ timeout: 15000 });
@@ -428,6 +430,7 @@ const clearPayments = async () => {
 const feesPay = async (page) => {
   await clearPayments();
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -490,6 +493,7 @@ const payOnline = async (page) => {
   await clearOnline();
   await clearPayments();
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -707,10 +711,10 @@ const feesOneCall = async (page) => {
     if (u.pathname.startsWith('/api/app/fees/') && r.method() === 'GET') seen.push(u.pathname);
   };
   page.on('request', note);
-  await page.reload({ waitUntil: 'networkidle' });
+  // C578: the fee screens are tabs; Dues holds the summary strip and the recovery list (the bank list is on Payments).
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-fee-overdue]').waitFor({ timeout: 20000 });
   await page.locator('[data-recovery]').waitFor({ timeout: 20000 });
-  await page.locator('[data-bank]').waitFor({ timeout: 20000 });
   page.off('request', note);
   feesCalls = seen;
 };
@@ -811,6 +815,8 @@ const messageTemplatesDone = async () => {
 // screen says so in plain words, nothing can be saved, and Meta's webhook address does not exist yet.
 let whatsappSeen = null;
 const whatsappAccount = async (page) => {
+  // The keys are typed on the Credentials tab.
+  await page.goto(`${base}/control/whatsapp?tab=credentials`, { waitUntil: 'networkidle' });
   await page.locator('[data-whatsapp-account]').waitFor({ timeout: 20000 });
   const noKey = await page.locator('[data-wa-no-key]').count();
   await page.locator('#wa-phoneNumberId').fill('106540352242922');
@@ -930,6 +936,7 @@ const classNotice = async (page) => {
   await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, 'class_notice', 1, 'en', '{{school}}: Notice for {{class}}. {{notice}}', '{school,class,notice}', 'utility', 1440, 'approved', 'harness-7i')`);
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('[data-notices]').waitFor({ timeout: 20000 });
+  await page.locator('[data-notice-create]').click();
   await page.selectOption('#notice-class', { label: '5-A' });
   await page.locator('#notice-body').fill('The parent meeting is on Saturday at 10 am in the school hall.');
   await page.locator('[data-notice-write]').click();
@@ -967,7 +974,10 @@ const parentsScreen = async (page) => {
   parentTouched = (await db.pg.query(`select parent_id, preferred_language from parents where school_id = $1 and name = $2 order by parent_id limit 1`, [SCHOOL, name])).rows[0];
   await page.selectOption('#guardian-language', 'hi');
   await page.locator('[data-guardian-language="hi"]').waitFor({ timeout: 20000 });
-  parentsSeen = { purposes: await page.locator('[data-guardian-child]').first().locator('[data-consent]').count(), requests: await page.locator('[data-guardian-requests]').count() };
+  const purposes = await page.locator('[data-guardian-child]').first().locator('[data-consent]').count();
+  // The data requests are their own tab on the guardian (C578).
+  await page.locator('[data-tab="requests"]').click();
+  parentsSeen = { purposes, requests: await page.locator('[data-guardian-requests]').count() };
 };
 const parentsScreenDone = async () => {
   const now = (await db.pg.query(`select preferred_language from parents where parent_id = $1`, [parentTouched.parent_id])).rows[0].preferred_language;
@@ -1002,6 +1012,7 @@ const ptmScreen = async (page) => {
   await db.pg.query(`update schools set pilot_allow_outbound = true where school_id = $1`, [SCHOOL]);
   for (const [name, variables] of Object.entries(PTM_TEMPLATES)) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7k')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-ptm-create]').click();
   await page.locator('[data-ptm-new]').waitFor({ timeout: 20000 });
   await page.locator('#ptm-title').fill('Term meeting');
   await page.locator('#ptm-date').fill(new Date(Date.now() + 5.5 * 3600000 + 3 * 86400000).toISOString().slice(0, 10));
@@ -1046,6 +1057,7 @@ const eventsScreen = async (page) => {
   await db.pg.query(`update schools set pilot_allow_outbound = true where school_id = $1`, [SCHOOL]);
   for (const [name, variables] of Object.entries({ event_invitation: '{school,title,when,details}', event_cancelled: '{school,title,when}' })) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7l')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-event-create]').click();
   await page.locator('[data-event-new]').waitFor({ timeout: 20000 });
   await page.locator('#event-title').fill('Sports day');
   await page.locator('#event-date').fill(new Date(Date.now() + 5.5 * 3600000 + 4 * 86400000).toISOString().slice(0, 10));
@@ -1084,6 +1096,7 @@ const complaintsScreen = async (page) => {
   await clearComplaints();
   for (const [name, variables] of Object.entries({ complaint_received: '{school,ref,owner,due}', complaint_closed: '{school,ref,note}' })) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7m')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-complaint-create]').click();
   await page.locator('[data-complaint-new]').waitFor({ timeout: 20000 });
   await page.locator('#complaint-guardian').fill('Example');
   await page.locator('[data-complaint-guardian]').first().click();
@@ -1095,6 +1108,7 @@ const complaintsScreen = async (page) => {
   const closeDisabledWithoutWords = await page.locator('[data-complaint-close]').first().isDisabled();
   await page.locator('[data-complaint="open"] input').first().fill('The bus now leaves ten minutes earlier.');
   await page.locator('[data-complaint-close]').first().click();
+  await page.locator('[data-engagement-tab="closed"]').click();
   await page.locator('[data-complaint="closed"]').waitFor({ timeout: 20000 });
   complaintsSeen = { closeDisabledWithoutWords, steps: await page.locator('[data-complaint="closed"] [data-complaint-step]').evaluateAll((els) => els.map((e) => e.getAttribute('data-complaint-step')).join()) };
 };
@@ -1123,14 +1137,17 @@ const parentAiScreen = async (page) => {
   await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, 'home_help', 1, 'en', '{{school}}: What you can do at home for {{child}}. {{answer}}', '{school,child,answer}', 'utility', 1440, 'approved', 'harness-7n')`);
   await db.pg.query(`insert into pulse_messages (school_id, class_id, topic, body_en, body_hi, body_hinglish, sent_on, status, created_by) select $1, c.class_id, 'Fractions (harness 7n)', 'x', 'हिन्दी', 'x', (now() at time zone 'Asia/Kolkata')::date, 'ready', $2 from classes c where c.school_id = $1 and c.name = '5-A'`, [SCHOOL, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#pai-tab-new').click();
   await page.locator('[data-parent-ai-new]').waitFor({ timeout: 20000 });
   await page.locator('#parent-ai-guardian').fill('Example');
   await page.locator('[data-parent-ai-guardian]').first().click();
   await page.locator('[data-parent-ai-draft]').click();
+  await page.locator('#pai-tab-waiting').click();
   await page.locator('[data-answer="draft"]').waitFor({ timeout: 20000 });
   const sentAsDraft = (await db.pg.query(`select count(*)::int as n from communication_log where dedupe_key like 'parent-ai:%'`)).rows[0].n;
   const cited = await page.locator('[data-answer="draft"] [data-answer-sources] li').count();
   await page.locator('[data-answer-approve]').click();
+  await page.locator('#pai-tab-sent').click();
   await page.locator('[data-answer="sent"]').waitFor({ timeout: 20000 });
   parentAiSeen = { sentAsDraft, cited: cited > 0 };
 };
@@ -1157,13 +1174,16 @@ const clearCost = async () => {
 const messagingCost = async (page) => {
   await clearCost();
   budgetsBefore = (await db.pg.query(`select school_id, monthly_budget_paise from schools`)).rows;
-  await page.reload({ waitUntil: 'networkidle' });
+  // The rate form is on the Rates tab and the schools' limits on the Limits tab.
+  await page.goto(`${base}/control/messaging-cost?tab=rates`, { waitUntil: 'networkidle' });
   await page.locator('[data-cost-rate-form]').waitFor({ timeout: 20000 });
   await page.locator('#rate-rupees').fill('0.11');
   await page.locator('#rate-source').fill('https://developers.facebook.com/docs/whatsapp/pricing?harness-7o');
   await page.locator('[data-cost-rate-add]').click();
   await page.waitForFunction(() => /Added/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const school = page.locator('[data-cost-school]').first();
+  await school.waitFor({ timeout: 20000 });
   await school.locator('input').nth(0).fill('500');
   await school.locator('input').nth(1).fill('Agreed with the principal.');
   await school.locator('[data-cost-budget-save]').click();
@@ -1232,6 +1252,8 @@ const staffLeave = async (page) => {
   await page.locator('[data-leave-refuse]').first().click();
   await page.waitForFunction(() => document.querySelectorAll('[data-leave-waiting-row="theirs"]').length === 0, null, { timeout: 20000 });
   // The school admin phoned in this morning: recorded, and approved at once in the principal's name.
+  // C578: the form to record leave opens from its button.
+  await page.locator('[data-leave-record-open]').click();
   await page.selectOption('#leave-record-who', PEOPLE.office.sub);
   await page.locator('#leave-record-from').fill(await leaveDay(0));
   await page.locator('#leave-record-reason').fill('Phoned in unwell this morning.');
@@ -1269,12 +1291,114 @@ const staffLeaveDone = async () => {
   if (JSON.stringify(staffLeaveSeen) !== JSON.stringify(seen)) throw new Error(`leave on the Staff screen: ${JSON.stringify(staffLeaveSeen)}`);
 };
 let accountLeaveSeen = null;
+// Staff MCP (docs/45, Slice 1): the consent page an assistant opens, and Connected assistants on the account page.
+// The platform switch is turned on and an assistant registered for these screens only, then put back. Every value is
+// made up; the assistant's return address is Claude's own callback, which the page only names and never follows.
+const MCP_CLIENT = 'mcp_' + 'H'.repeat(32);
+const MCP_GRANTS = ['00000000-0000-4000-8000-0000000c0d01', '00000000-0000-4000-8000-0000000c0d02'];
+const mcpOn = async () => {
+  await db.pg.query(`update control.settings set value = '"on"'::jsonb where key = 'mcp.enabled'`);
+  await db.pg.query(`insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ($1, 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing`, [MCP_CLIENT]);
+};
+const mcpOff = async () => {
+  await db.pg.query(`delete from mcp_calls where grant_id = any($1::uuid[])`, [MCP_GRANTS]);
+  await db.pg.query(`delete from mcp_grants where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`delete from mcp_clients where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`update control.settings set value = '"off"'::jsonb where key = 'mcp.enabled'`);
+};
+const mcpConsent = async (page) => {
+  await mcpOn();
+  const q = new URLSearchParams({ response_type: 'code', client_id: MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read draft' });
+  await page.goto(new URL(`/oauth/authorize?${q}`, page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-mcp-consent]').waitFor({ timeout: 20000 });
+};
+const mcpAssistants = async (page) => {
+  await mcpOn();
+  const people = [[MCP_GRANTS[0], PEOPLE.principal, 'principal'], [MCP_GRANTS[1], PEOPLE.office, 'school_admin']];
+  for (const [id, who, role] of people) {
+    // C625: the principal's own connection is paused and limited to three parts of the school.
+    const own = id === MCP_GRANTS[0];
+    await db.pg.query(
+      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at, paused_at, areas) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now(), $7, $8) on conflict do nothing`,
+      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT, own ? new Date().toISOString() : null, own ? ['students', 'attendance', 'fees'] : null]
+    );
+  }
+  // C622: a few made-up lookups, so the Activity list has rows (one refused).
+  await db.pg.query(
+    `insert into mcp_calls (grant_id, school_id, tool, routes, outcome, rows_sent, bytes_sent, ms, created_at) values
+       ($1, $3, 'context', '{}', 'ok', 0, 300, 20, now() - interval '50 minutes'),
+       ($1, $3, 'read', array['GET attendance/today', 'GET classes'], 'ok', 18, 4200, 180, now() - interval '40 minutes'),
+       ($2, $3, 'read', array['GET fees/overdue'], 'ok', 25, 6100, 220, now() - interval '30 minutes'),
+       ($1, $3, 'school_draft_change', array['POST timetable/periods'], 'ok', 0, 900, 400, now() - interval '20 minutes'),
+       ($2, $3, 'read', array['GET payroll/runs'], 'refused', 0, 120, 15, now() - interval '10 minutes')`,
+    [MCP_GRANTS[0], MCP_GRANTS[1], SCHOOL]
+  );
+  // C620: the AI assistants tab (Connect card, then the list).
+  await page.goto(new URL('/app/account?tab=assistants', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-live]').waitFor({ timeout: 20000 });
+  // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
+  await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
+  // C625: the paused connection's controls, opened.
+  await page.locator('[data-connection-paused]').waitFor({ timeout: 20000 });
+  await page.locator(`[data-connection-controls="${MCP_GRANTS[0]}"] button[aria-expanded]`).click();
+  await page.locator('[data-connection-area]').first().waitFor({ timeout: 20000 });
+};
+// C623: two changes waiting for the principal (one from a connected assistant's kind of work), so the top bar shows
+// "2 changes to check" on every screen; it opens the list on Ask.
+const CHANGES = ['5c623000-0000-4000-8000-000000000001', '5c623000-0000-4000-8000-000000000002'];
+const changesWaitingRows = async () => {
+  for (const [id, title] of [[CHANGES[0], 'Move Class 6 maths to period 2 on Mondays'], [CHANGES[1], 'Add a reminder rule for overdue fees']]) {
+    await db.pg.query(
+      `insert into agent_requests (request_id, school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role) values ($1, $2, $3, '', '[{"endpoint":"PUT settings/:moduleId"}]', 1, '{}', repeat('a', 64), $4, 'principal') on conflict do nothing`,
+      [id, SCHOOL, title, PEOPLE.principal.sub]
+    );
+  }
+};
+const changesWaiting = async (page) => {
+  await changesWaitingRows();
+  await page.goto(new URL('/app/my-day', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-changes-waiting="2"]').first().waitFor({ timeout: 20000 });
+};
+// C626: the evening summary page. Two changes waiting for the principal, so the "Waiting for you" section has a line beside My Day's cards.
+const summaryPage = async (page) => {
+  await changesWaitingRows();
+  await page.goto(new URL('/app/summary', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-evening-switch]').waitFor({ timeout: 20000 });
+};
+const changesOff = async () => {
+  await db.pg.query(`delete from agent_requests where request_id = any($1::uuid[])`, [CHANGES]);
+};
+// C624: the change timeline on Ask, with a class-teacher change made by hand, and its Undo opened inline.
+const undoTimeline = async (page) => {
+  const { rows } = await db.pg.query(`select c.class_id, c.name, (select user_id from users where school_id = $1 and role = 'teacher' and is_active order by user_id limit 1) as teacher from classes c where c.school_id = $1 order by c.name limit 1`, [SCHOOL]);
+  const c = rows[0];
+  await db.pg.query(`update classes set class_teacher_id = $2 where school_id = $1 and class_id = $3`, [SCHOOL, c.teacher, c.class_id]);
+  await db.pg.query(
+    `insert into audit_log (school_id, actor_user_id, actor_role, event_action, target_type, target_id, before_state, after_state) values ($1, $2, 'principal', 'class.class_teacher', 'classes', $3, '{"class_teacher_id": null}', $4)`,
+    [SCHOOL, PEOPLE.principal.sub, c.class_id, JSON.stringify({ class_teacher_id: c.teacher })]
+  );
+  await page.goto(new URL('/app/ask', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Undo this/ }).first().click();
+  await page.getByRole('button', { name: /Undo now/ }).waitFor({ timeout: 30000 });
+};
+const undoTimelineDone = async () => {
+  await db.pg.query(`delete from agent_requests where school_id = $1 and title like 'Undo:%'`, [SCHOOL]);
+};
+// C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
+const mcpConnectPick = async (page) => {
+  await mcpAssistants(page);
+  await page.locator('[data-connect-start="openai"]').click();
+  await page.locator('[data-connect-steps="openai"]').waitFor({ timeout: 20000 });
+};
 const accountLeave = async (page) => {
   await clearLeave();
   leaveAuditBefore = await leaveAudit();
   // An earlier request, already answered by the principal.
   await putLeave(PEOPLE.teacher.sub, 20, 21, 'casual', 'A wedding in the family.', PEOPLE.principal.sub);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-tab-link="leave"]').click();
   await page.locator('[data-my-leave]').waitFor({ timeout: 20000 });
   const sendNeedsDaysAndReason = await page.locator('[data-my-leave-send]').isDisabled();
   await page.locator('#my-leave-from').fill(await leaveDay(5));
@@ -1308,12 +1432,15 @@ const accountLeaveDone = async () => {
 // principal is the only one who decides leave, and nobody decides their own. "My leave" must say so, and say what
 // changes it. The account is switched back on after, whatever happened.
 let aloneLeaveSeen = null;
+// C578: the AI tools keep their parts in tabs; a step that reads several parts shows them all at once.
+const showAllPanels = (page) => page.evaluate(() => document.querySelectorAll('[data-ai-panel]').forEach((p) => { p.hidden = false; p.classList.remove('hidden'); p.classList.add('flex'); }));
 const accountLeaveAlone = async (page) => {
   await clearLeave();
   await db.pg.query(`update users set is_active = false where user_id = $1`, [PEOPLE.office.sub]);
   await page.reload({ waitUntil: 'networkidle' });
   // The words are folded under the ⓘ beside "My leave" (C235-C), in the page but hidden: open it, as a reader would, so
   // they are on the picture.
+  await page.locator('[data-tab-link="leave"]').click();
   const how = page.locator('[data-my-leave-how]');
   await how.waitFor({ state: 'attached', timeout: 20000 });
   const tip = await page.locator('[data-info-panel]:has([data-my-leave-how])').getAttribute('id');
@@ -1883,6 +2010,9 @@ const billingPlans = async (page) => {
   await page.locator('#plan-grace').fill('10');
   await page.locator('[data-billing-plan-save]').click();
   await page.waitForFunction(() => /plan is added/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  // The plans and the schools are two tabs (C576): the price is read on the plans tab, then the schools tab is opened.
+  const price = await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent();
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
   const school = page.locator(`[data-billing-school="${SCHOOL}"]`);
   await school.locator('[data-billing-pay]').click();
   await page.locator(`#pay-amount-${SCHOOL}`).fill('12500');
@@ -1896,7 +2026,7 @@ const billingPlans = async (page) => {
   billingSeen = {
     paidNote,
     access: await school.locator('dd', { hasText: /^Full access$/ }).count(),
-    price: await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent(),
+    price,
     state: await school.locator('[data-billing-state]').getAttribute('data-billing-state'),
     payments: await school.locator('[data-billing-payment]').count(),
     payment: await school.locator('[data-billing-payment]').first().textContent(),
@@ -1996,15 +2126,17 @@ const costMonth = async (page) => {
       ${row(6, 'sent', false, at(`${thisMonthStarts} - interval '2 days'`))};
     insert into communication_log (school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, provider_used, purpose, created_at) values
       ('${SCHOOL}', '+919000000001', 'whatsapp', 'class_notice', 'utility', false, 0, 0, 'not_billable', 'blocked_budget', 'harness-8f-7', 'platform_default', 'operational_communication', ${at(`${thisMonthStarts} - interval '1 day'`)});`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const form = page.locator('[data-cost-school]').filter({ hasText: 'Illustrative Public School' });
   await form.locator('input').nth(0).fill('9');
   await form.locator('input').nth(1).fill('harness-8f: a made-up limit.');
   await form.locator('[data-cost-budget-save]').click();
   await page.waitForFunction(() => /limit is set/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
-  // Read at once, with no waiting: the list drawn on the server and the line beside the form.
-  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
+  // Read at once, with no waiting: the line beside the form, then the list drawn on the server (the Spend tab).
   const limitBelow = await form.locator('p').nth(1).textContent();
+  await page.locator('[data-console-tab="spend"]').click();
+  await page.locator(`[data-cost-list-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
+  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
   // One step back and one forward by the links, which change the month without loading the page afresh: each time the
   // month switch must name the month now shown, or "Show month" would jump back to the month it still names.
   const thisMonth = await page.locator('[data-cost-month]').getAttribute('data-cost-month');
@@ -2019,6 +2151,16 @@ const costMonth = async (page) => {
   await page.locator(`[data-cost-month="${month}"]`).waitFor({ timeout: 20000 });
   await page.waitForLoadState('networkidle');
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.locator('[data-cost-export]').click()]);
+  const spendView = {
+    address: new URL(page.url()).search,
+    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
+    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
+    sentences: await page.locator('[data-cost-counts]').count(),
+    limitNote: await page.locator('[data-cost-limit-then]').count(),
+  };
+  // Six months of each school's spend is on its own tab.
+  await page.locator('[data-console-tab="trend"]').click();
+  await page.locator(`[data-cost-history-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
   costMonthSeen = {
     month,
     limitAbove,
@@ -2026,11 +2168,7 @@ const costMonth = async (page) => {
     thisMonth,
     pickerEarlier,
     pickerLater,
-    address: new URL(page.url()).search,
-    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
-    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
-    sentences: await page.locator('[data-cost-counts]').count(),
-    limitNote: await page.locator('[data-cost-limit-then]').count(),
+    ...spendView,
     history: await page.locator(`[data-cost-history-row="${SCHOOL}"] td`).allTextContents(),
     later: await page.locator('[data-cost-month-later]').count(),
     fileName: download.suggestedFilename(),
@@ -2091,7 +2229,8 @@ const clearMonitoring = async () => {
     delete from fees_ledger where gateway_order_id = '${MONITORING_KEY}-due';
     set session_replication_role = origin;`);
 };
-const readMonitoring = async (page) => ({
+const monitoringAt = (tab) => `${base}/control/monitoring${tab === 'health' ? '' : `?tab=${tab}`}`;
+const readMonitoringTab = async (page) => ({
   facts: Object.fromEntries(await page.locator('[data-monitoring-fact]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-fact'), Number(e.querySelector('dd').textContent.replace(/,/g, ''))]))),
   states: Object.fromEntries(await page.locator('[data-monitoring-section]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-section'), e.getAttribute('data-monitoring-state')]))),
   groups: Object.fromEntries(await page.locator('[data-monitoring-group]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-group'), e.textContent]))),
@@ -2099,6 +2238,21 @@ const readMonitoring = async (page) => ({
   todo: await page.locator('[data-monitoring-do]').evaluateAll((els) => els.map((e) => e.getAttribute('data-monitoring-do'))),
   text: await page.locator('[data-monitoring]').innerText(),
 });
+// The page shows one view at a time (Health, Jobs, Messages, Schools): read each and put them together.
+const readMonitoring = async (page) => {
+  const all = { facts: {}, states: {}, groups: {}, missing: [], todo: [], text: '' };
+  for (const tab of ['health', 'jobs', 'messages', 'schools']) {
+    await page.goto(monitoringAt(tab), { waitUntil: 'networkidle' });
+    const one = await readMonitoringTab(page);
+    Object.assign(all.facts, one.facts);
+    Object.assign(all.states, one.states);
+    Object.assign(all.groups, one.groups);
+    all.missing.push(...one.missing);
+    all.todo.push(...one.todo);
+    all.text += `\n${one.text}`;
+  }
+  return all;
+};
 const monitoringProblems = async (page) => {
   await clearMonitoring();
   monitoringSeen = null;
@@ -2125,6 +2279,7 @@ const monitoringProblems = async (page) => {
       ('${SCHOOL}', '${STUDENT}', 100000, 0, 100000, (now() at time zone 'Asia/Kolkata')::date + 30, '${MONITORING_KEY}-due', now() - interval '6 days');`);
   await page.reload({ waitUntil: 'networkidle' });
   const after = await readMonitoring(page);
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   const dead = (await db.pg.query(`select job_id from jobs where idempotency_key = $1`, [`${MONITORING_KEY}-dead`])).rows[0].job_id;
   const line = page.locator(`[data-monitoring-job="${dead}"]`);
   const errorShown = await line.locator('[data-monitoring-job-error]').textContent();
@@ -2471,11 +2626,14 @@ const earlyWarningScreen = async (page) => {
     set session_replication_role = origin;`);
   earlyWarningBefore = { sending: await sendingRows(), audit: await earlyWarningAudit() };
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#ew-tab-check').click();
   await page.locator('[data-ew-check-now]').waitFor({ timeout: 20000 });
   const openBeforeCheck = await page.locator('[data-ew-flag="open"]').count();
   await page.locator('[data-ew-check-now]').click();
+  await page.locator('#ew-tab-flags').click();
   const flag = page.locator('[data-ew-flag="open"]', { hasText: 'Aarav Example A' });
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   const checkNote = await page.locator('[data-ew-note]').getAttribute('data-ew-note');
   // Why this: what the flag rests on, the rule and its version.
   await flag.locator('[data-ew-why] summary').click();
@@ -2568,6 +2726,7 @@ const earlyWarningTeacher = async (page) => {
   await page.locator('[data-early-warning="teacher"]').waitFor({ timeout: 20000 });
   const flag = page.locator('[data-ew-flag="open"]').first();
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   await flag.locator('[data-ew-why] summary').click();
   await flag.locator('[data-ew-add-open]').click();
   await flag.locator('[data-ew-kind]').selectOption('extra_help');
@@ -2676,6 +2835,7 @@ const accountLeaveSelf = async (page) => {
   ownLeaveAuditBefore = await countWhere(`audit_log where event_action = 'leave.self_recorded'`);
   await db.pg.query(`update users set is_active = false where user_id = $1`, [PEOPLE.office.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-tab-link="leave"]').click();
   const button = page.locator('[data-my-leave-self]');
   await button.waitFor({ timeout: 20000 });
   const why = await page.locator('[data-my-leave-self-why]').innerText();
@@ -2933,7 +3093,7 @@ const monitoringSchoolChecks = async (page) => {
       ('early_warning.nightly', '{}', 'early_warning.nightly:${SCHOOL}:' || ${SCHOOL_CHECKS_NIGHT}, '${SCHOOL}', 'succeeded', 1, 5, now() - interval '9 hours', null),
       ('early_warning.nightly', '{}', 'early_warning.nightly:b0000000-0000-4000-8000-000000000002:' || ${SCHOOL_CHECKS_NIGHT}, 'b0000000-0000-4000-8000-000000000002', 'dead', 5, 5, now() - interval '8 hours', 'early_warning.nightly: the check was refused (not_allowed)');
     set session_replication_role = origin;`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle' });
   const block = page.locator('[data-monitoring-school-checks]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3054,7 +3214,7 @@ const removeMaskedInvite = () => db.pg.exec(`set session_replication_role = repl
 const monitoringMasked = async (page) => {
   await removeMaskedInvite();
   await db.pg.query(`insert into staff_invitations (invitation_id, school_id, email, email_key, display_name, role, status, source, invited_by) values ($1, $2, $3, $3, 'Harness Staff', 'teacher', 'needs_founder', 'staff', $4)`, [MASKED_INVITE, SCHOOL, MASKED_EMAIL, PEOPLE.principal.sub]);
-  const res = await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
+  const res = await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle', timeout: 90000 });
   const sent = res ? await res.text() : '';
   const line = page.locator('[data-monitoring-invitation]', { hasText: 'h…@staff.example' });
   await line.first().waitFor({ timeout: 30000 });
@@ -3116,6 +3276,8 @@ const examsPutBackOnly = async () => {
 const settingsExams = async (page) => {
   await examsOn();
   await page.reload({ waitUntil: 'networkidle' });
+  // C578: Settings opens on a home page; each module's rules are under ?tab=rules&module=<id>.
+  await page.goto(new URL('/app/settings?tab=rules&module=exams', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-settings-module="exams"]').scrollIntoViewIfNeeded();
 };
 // AM-5 (C351): "Tell parents on WhatsApp" on a published class's result. The AI-marked 5-A paper published, the
@@ -3453,10 +3615,10 @@ const controlBoardsDone = async () => {
 };
 // Control → a school → Exams: the founder records the school's board.
 // W13: the four read-only school tabs; each waits for its panel's table, tiles or empty state before the picture.
-const controlSchoolTab = (name) => async (page) => {
-  await page.getByRole('tab', { name }).click();
+// The school page's tabs are links (?tab=…&sub=…, C576): the flow opens the address, so this only waits for the panel.
+const controlSchoolTab = () => async (page) => {
   await page.waitForLoadState('networkidle');
-  await page.locator('[role="tabpanel"] table, [role="tabpanel"] h2, [role="tabpanel"] h3').first().waitFor({ timeout: 20000 });
+  await page.locator('main table, main h2, main h3').first().waitFor({ timeout: 20000 });
 };
 // W15-D: Control → a school → Modules & access, the Exams row's AI marking page limit: the plan's number beside the
 // school's own (set by hand). Seeds an Exams row with its own number and a plan number, and puts both back.
@@ -3474,7 +3636,6 @@ const controlSchoolAiPages = async (page) => {
     [SCHOOL]
   );
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   const block = page.locator('[data-ai-pages-limit]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3490,7 +3651,6 @@ const controlSchoolAiPagesDone = async () => {
 const controlSchoolBoard = async (page) => {
   await clearGrading();
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Exams' }).click();
   await page.locator('[data-school-board]').waitFor({ timeout: 15000 });
   await page.locator('#school-board').selectOption('cisce');
   await page.locator('[data-school-board-save]').click();
@@ -3614,7 +3774,7 @@ const examsPutBack = async () => {
 let examsMadeSeen = null;
 const examsMake = async (page) => {
   await examsFixture();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   await page.locator('#exam-name').fill('Half-yearly (harness)');
   await page.locator('#exam-term').selectOption('Term 1');
@@ -3630,11 +3790,14 @@ const examsMake = async (page) => {
   await page.locator('[data-exam-make-save]').click();
   await page.locator('[data-exams-note="ok"]').waitFor({ timeout: 20000 });
   await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
-  examsMadeSeen = {
-    exams: await page.locator('[data-exam]').count(),
-    waiting: await page.locator('[data-to-enter]').count(),
-    englishEntered: await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered'),
-  };
+  const exams = await page.locator('[data-exam]').count();
+  const waiting = await page.locator('[data-to-enter]').count();
+  // A paper's own state shows on its exam's Papers step (C578: one exam opens on its steps).
+  await page.goto(new URL(`/app/exams?exam=${X_EXAM}&step=papers`, page.url()).href, { waitUntil: 'networkidle' });
+  const englishEntered = await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered', { timeout: 20000 });
+  examsMadeSeen = { exams, waiting, englishEntered };
+  await page.goto(new URL('/app/exams', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
   await page.evaluate(() => window.scrollTo(0, 0));
 };
 const examsMakeDone = async () => {
@@ -3669,7 +3832,9 @@ const examsResult = async (page) => {
   const order = await page.locator('[data-result-cards] [data-result-child]').evaluateAll((els) => els.map((e) => e.getAttribute('data-result-child')));
   const wide = (await page.viewportSize()).width >= 768;
   const first = wide ? page.locator('[data-result-table] tbody tr').first() : page.locator('[data-result-cards] > li').first();
-  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), ranked: /\brank|position|topper/i.test((await page.locator('[data-module-page]').innerText()).replace(/No child is ranked/g, '')), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), places: await page.locator(wide ? '[data-result-table] [data-result-place]' : '[data-result-cards] [data-result-place]').count(), topper: /position|topper|merit/i.test(await page.locator('[data-module-page]').innerText()), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  // The picture shows the rank order (C640), after the roll order above is checked.
+  await page.locator('[data-result-order-by="rank"]').click();
 };
 const examsResultDone = async () => {
   const seen = resultSeen ?? {};
@@ -3677,7 +3842,8 @@ const examsResultDone = async () => {
   if (JSON.stringify(seen.order) !== JSON.stringify(want)) throw new Error(`the result is not in roll order: ${JSON.stringify(seen.order)}`);
   if (!/54%/.test(seen.first ?? '') || !/60%/.test(seen.first ?? '') || !/57%/.test(seen.first ?? '') || !/Grade B/.test(seen.first ?? '')) throw new Error(`roll 1 on the screen: ${seen.first}`);
   if (!/not entered yet/.test(seen.last ?? '')) throw new Error(`roll 9 on the screen: ${seen.last}`);
-  if (seen.ranked !== false) throw new Error('the result screen says rank, position or topper');
+  // C640: each child shows their place in the class, in roll order until the rank order is chosen; never a topper or merit list.
+  if (!seen.places || seen.topper !== false) throw new Error(`the class places on the screen: ${JSON.stringify(seen)}`);
 };
 // A teacher's exams: the paper waiting for her marks (5-A Mathematics), not the one that is entered.
 let teacherExamsSeen = null;
@@ -4289,10 +4455,13 @@ const earlyWarningMarks = async (page) => {
   await earlyWarningMarksFixture();
   ewmBefore = { sending: await sendingRows() };
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#ew-tab-check').click();
   await page.locator('[data-ew-check-now]').waitFor({ timeout: 20000 });
   await page.locator('[data-ew-check-now]').click();
+  await page.locator('#ew-tab-flags').click();
   const flag = page.locator('[data-ew-flag="open"]', { hasText: 'Aarav Example A' });
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   await flag.locator('[data-ew-why] summary').click();
   await page.locator('[data-ew-rule-now] summary').click();
   const why = await flag.locator('[data-ew-evidence="marks"]').innerText();
@@ -4912,7 +5081,7 @@ const form6AsAccountant = async (page) => {
     { name: 'nca_access', value: cookie, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
     { name: 'nca_tours', value: `${C241}1.${TOUR_IDS.join(',')}`, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
   ]);
-  await page.goto(`${base}/app/fees`, { waitUntil: 'networkidle', timeout: 90000 });
+  await page.goto(`${base}/app/fees?tab=more`, { waitUntil: 'networkidle', timeout: 90000 });
   // Read-only for the accountant: the card is there, with no "enter" button.
   await page.locator('[data-cdk-form6="fees"]').waitFor({ timeout: 30000 });
   if (await page.locator('[data-cdk-form6="fees"] [data-cdk-f6-enter]').count()) throw new Error('the accountant is offered to enter a Form 6 figure');
@@ -5930,16 +6099,19 @@ const trialControl = async (page) => {
   await school.locator('[data-billing-trial-extend-save]').click();
   await page.waitForFunction(() => /free month is extended/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
   await school.locator('[data-billing-trial-event="extended"]').waitFor({ timeout: 20000 });
+  // The schools, the free months and the plans are three tabs (C576): each part is read on its own tab.
+  const cardLine = await school.locator('[data-billing-school-trial]').textContent();
+  const events = await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join());
+  const panel = await school.locator('[data-billing-trial-panel]').textContent();
+  await page.goto(new URL('/control/billing-plans?tab=trials', page.url()).href, { waitUntil: 'networkidle' });
+  const listLine = await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent();
+  await page.goto(new URL('/control/billing-plans?tab=plans', page.url()).href, { waitUntil: 'networkidle' });
   const growth = page.locator('[data-billing-plan="growth"]');
-  trialSeen = {
-    prefilled,
-    listLine: await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent(),
-    cardLine: await school.locator('[data-billing-school-trial]').textContent(),
-    events: await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join()),
-    panel: await school.locator('[data-billing-trial-panel]').textContent(),
-    growthFeatures: await growth.locator('[data-billing-features]').textContent(),
-    growthCard: await growth.textContent(),
-  };
+  const growthFeatures = await growth.locator('[data-billing-features]').textContent();
+  const growthCard = await growth.textContent();
+  trialSeen = { prefilled, listLine, cardLine, events, panel, growthFeatures, growthCard };
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
+  await school.locator('[data-billing-trial-open]').click();
   await school.locator('[data-billing-trial-panel]').scrollIntoViewIfNeeded();
 };
 const trialControlDone = async () => {
@@ -6246,6 +6418,7 @@ const payByUpi = async (page) => {
   await clearUpi();
   await db.pg.query(`insert into payment_methods (school_id, method, enabled, sort_order, settings, updated_by) values ($1, 'direct_upi', true, 1, $2, $3)`, [SCHOOL, JSON.stringify(UPI_SETUP), PEOPLE.principal.sub]);
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -6317,6 +6490,7 @@ const siblingRule = async (page) => {
   await db.pg.query(`insert into academic_sessions (school_id, label, start_date, end_date, is_current) select $1, 'Harness session', ${TODAY_SQL} - 30, ${TODAY_SQL} + 300, not exists (select 1 from academic_sessions where school_id = $1 and is_current) where not exists (select 1 from academic_sessions where school_id = $1 and label = 'Harness session')`, [SCHOOL]);
   await db.pg.query(`insert into school_settings (school_id, module_id, schema_version, setting_values, revision, updated_by) values ($1, 'fees', 3, '{"sibling_enabled": true, "sibling_percent": 10}', 1, $2)`, [SCHOOL, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
   await page.locator('[data-sibling-check]').click();
   await page.locator('[data-concession="proposed"]').first().waitFor({ timeout: 20000 });
 };
@@ -6416,7 +6590,7 @@ const viewAsDone = async (page) => {
   const started = (await db.pg.query(`select i.target_user_id, i.target_school_id, i.reason, i.ended_at, u.display_name from impersonation_sessions i join users u on u.user_id = i.target_user_id where i.actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   await page.locator('[data-view-as-end]').click();
   await page.waitForURL(/\/control\/schools\//, { timeout: 30000 });
-  await page.locator('[data-school-people]').waitFor({ timeout: 20000 });
+  await page.locator('[data-onb-stage]').waitFor({ timeout: 20000 });
   const ended = (await db.pg.query(`select ended_at from impersonation_sessions where actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   const audit = (await db.pg.query(`select event_action from audit_log where school_id = $1 and event_action in ('ImpersonationStarted', 'ImpersonationEnded') and occurred_at > now() - interval '5 minutes' order by audit_id desc limit 2`, [SCHOOL])).rows.map((r) => r.event_action);
   await clearViewAs();
@@ -6583,7 +6757,6 @@ const skipAndCheck = (who, thenEnglish = false) => async (page) => {
   await page.context().addCookies([seenAllCookie(who)]);
 };
 const openModulesTab = async (page) => {
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   await page.locator('[data-module-off]').first().waitFor({ state: 'attached', timeout: 15000 });
 };
 // A module switched off for the school (C140): its page shows the "module off" state.
@@ -6747,6 +6920,8 @@ const menuState = (page) =>
       hscroll: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
+// Control's sidebar is narrower (208 px) than the school app's (256 px), C576.
+const railPx = (page) => (new URL(page.url()).pathname.startsWith('/control') ? 208 : 256);
 const menuToggle = async (page) => {
   const phone = page.viewportSize().width < 768;
   const button = page.locator('[data-shell-menu-button]');
@@ -6799,7 +6974,7 @@ const menuToggle = async (page) => {
     await page.waitForTimeout(150);
     await open();
   } else {
-    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== 256 || st.mainLeft !== 256) menuFail('on a wide screen it starts with the sidebar shown', st);
+    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== railPx(page) || st.mainLeft !== railPx(page)) menuFail('on a wide screen it starts with the sidebar shown', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6825,7 +7000,7 @@ const menuToggle = async (page) => {
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256) menuFail('with the store refusing, the button did not show the sidebar', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page)) menuFail('with the store refusing, the button did not show the sidebar', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6843,7 +7018,7 @@ const menuToggleDone = async (page) => {
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256 || st.stored !== null) menuFail('the sidebar was not shown again', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page) || st.stored !== null) menuFail('the sidebar was not shown again', st);
   }
 };
 // Settings, as the principal: the school's name changed and saved (the bar follows with no reload, one audit row by
@@ -6937,6 +7112,36 @@ const QUEUE_BLOCKS = JSON.stringify([
   { type: 'practice', items: [{ id: 'p1', question: 'What is 2/7 + 3/7?', options: ['5/14', '5/7', '6/7', '1/7'], answer: 1, hint: 'The bottom number stays.', why: '2 + 3 = 5.', wrong: ['', '', '', ''] }] },
 ]);
 let queueSeen = null;
+// C649: what children marked wrong: two lessons (one marked by two children) and one tutor answer, opened to read, and
+// the first lesson dealt with. Illustrative words only; the rows are removed after.
+const MARKED_CHAT = 'f0000000-0000-4000-8000-0000000fa649';
+const marksGone = () => db.pg.exec(`delete from family.content_reports; delete from family.tutor_conversations where conversation_id = '${MARKED_CHAT}';`);
+const marksScreen = async (page) => {
+  await marksGone();
+  await db.pg.exec(`
+    insert into family.tutor_conversations (conversation_id, account_id, child_id, subject, title, turn_count, status, updated_at, last_at)
+      select '${MARKED_CHAT}', account_id, child_id, 'science', 'A question', 1, 'open', now(), now() from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.tutor_messages (message_id, conversation_id, account_id, child_id, role, blocks)
+      select '${MARKED_CHAT}', '${MARKED_CHAT}', account_id, child_id, 'tutor', '[{"type":"explanation","title":"How leaves make food","idea":"Green leaves make food from sunlight, water and air.","paragraphs":["Leaves take in carbon dioxide from the air and water from the roots."]}]'::jsonb
+        from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, message_id, lang) select account_id, child_id, '${MARKED_CHAT}', 'en' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch09.t01', 'en' from family.children where child_id in ('f0000000-0000-4000-8000-0000000fc001', 'f0000000-0000-4000-8000-0000000fc002');
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch01.t03', 'hi' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-marked-answer] summary').first().click();
+  await page.locator('[data-marked-answer] [data-queue-block]').first().waitFor({ timeout: 20000 });
+};
+const marksScreenDone = async (page) => {
+  const first = page.locator('[data-marked-lesson]').first();
+  const key = await first.getAttribute('data-marked-lesson');
+  const left = (await page.locator('[data-marked-lesson]').count()) - 1;
+  await first.locator('[data-report-done]').click();
+  await page.waitForFunction((n) => document.querySelectorAll('[data-marked-lesson]').length === n, left, { timeout: 15000 });
+  const { rows } = await db.pg.query(`select count(*)::int as n from family.content_reports where topic_key = $1`, [key]);
+  await marksGone();
+  if (key !== 'u.c10.science.jesc1.ch09.t01' || rows[0].n !== 0) throw new Error(`expected the lesson two children marked on top, then gone: ${key} ${rows[0].n}`);
+};
 const queueScreen = async (page) => {
   await db.pg.query(`delete from content.responses where model = $1`, [QUEUE_TAG]);
   await db.pg.query(
@@ -7139,7 +7344,7 @@ const am6Monitor = (hindi) => async (page) => {
     `insert into jobs (school_id, type, idempotency_key, status, attempts, max_attempts, last_error, completed_at, updated_at) values ($1, 'marking.mark', $2, 'dead', 3, 3, $3, now() - interval '25 minutes', now() - interval '25 minutes')`,
     [SCHOOL, AM6_JOB_KEY, 'The AI provider did not accept the request: the key was refused (401)']
   );
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   await page.locator('[data-monitoring-section="marking"]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
   const seen = await page.evaluate(() => {
@@ -7215,7 +7420,7 @@ let aj2Made = null;
 const aj2ExamMake = async (page) => {
   await examsFixture();
   await aj2SeedTypes();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   const offered = await page.locator('#exam-type option').allTextContents();
   await page.locator('#exam-name').fill('Olympiad (harness)');
@@ -7372,25 +7577,84 @@ const w16b4Done = async () => {
   `);
 };
 // w16-b4 end
+// tutor-health begin
+// Control → AI → Tutor health: a few days of the tutor's answers, one failed and one cut, checked answers with their
+// first-word times, cost, unanswered topics asked and the paid route against its limit; removed afterwards.
+const TH = { school: 'f6470000-0000-4000-8000-0000000000c1' };
+const thSeed = async (page) => {
+  await db.pg.exec(`
+    insert into control.ai_usage_ledger (day, profile_id, provider_id, model, route_position, outcome, latency_ms, cost_usd, paid) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 1800, 0.12, true),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2600, 0.09, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'upstream_timeout', 20000, null, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'cut_short', 3100, 0.02, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 1, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2200, 0.1, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 9, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2900, 0.11, false);
+    insert into control.ai_qc_results (day, profile_id, ok, problems, first_text_ms, whole_ms) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', true, '{}', 900, 2600),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', false, '{too_short}', 1400, 1800);
+    insert into control.ai_usage (day, profile_id, provider_id, model, requests, failures, cap_refusals) values ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 5, 1, 2);
+    insert into content.topic_asks (board_id, class_level, subject, topic_key, language, day, asks) values
+      ('CBSE', 7, 'science', 'cbse.c7.sci.ch97.t01', 'en', (now() at time zone 'Asia/Kolkata')::date, 6),
+      ('CBSE', 8, 'maths', '*', 'hi', (now() at time zone 'Asia/Kolkata')::date - 3, 4);
+    insert into schools (school_id, name, jurisdiction) values ('${TH.school}', 'Harness Health School', 'IN-HR');
+    insert into control.ai_paid_customers (kind, customer_id, set_by) select 'school', '${TH.school}', user_id from users where role = 'super_admin' limit 1;
+    insert into control.settings (key, value) values ('ai.paid_limit_usd_per_month', '5'::jsonb) on conflict (key) do update set value = excluded.value;
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-health-window="7"]').waitFor({ timeout: 20000 });
+  const rows = await page.locator('[data-health-day]').count();
+  const unmet = await page.locator('[data-health-unmet-row]').count();
+  if (rows !== 30 || unmet < 3 || (await page.locator('[data-health-paid-line]').count()) !== 1) throw new Error(`Tutor health: ${rows} days, ${unmet} topics`);
+};
+const thDone = async () => {
+  await db.pg.exec(`
+    delete from control.ai_paid_customers where customer_id = '${TH.school}';
+    delete from schools where school_id = '${TH.school}';
+    delete from control.settings where key = 'ai.paid_limit_usd_per_month';
+    delete from content.topic_asks where topic_key in ('cbse.c7.sci.ch97.t01') or (topic_key = '*' and subject = 'maths');
+    set session_replication_role = replica;
+    delete from control.ai_usage_ledger where model = 'harness-health';
+    delete from control.ai_qc_results where profile_id = 'family.resolver';
+    delete from control.ai_usage where model = 'harness-health';
+    set session_replication_role = origin;
+  `);
+};
+// tutor-health end
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
-  await page.reload({ waitUntil: 'networkidle' });
+  // C576: the page is in tabs; each part of the check opens the tab it is on.
+  const tab = async (id) => {
+    await page.goto(new URL(`/control/ai?tab=${id}`, page.url()).href, { waitUntil: 'networkidle' });
+  };
+  await tab('usage');
   await page.locator('[data-ai-ledger]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
-  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
-  // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
-  const seen = await page.evaluate((profile) => ({
-    route: [...document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-slot]`)].length,
-    promote: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-promote]`).length,
-    revisions: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-revision]`).length,
-    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
-    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+  const usage = await page.evaluate(() => ({
     fellBack: document.querySelectorAll('[data-ai-request-fellback="yes"]').length,
     requests: document.querySelectorAll('[data-ai-request]').length,
     cost: document.querySelectorAll('[data-ai-ledger-cost="unknown"]').length,
+  }));
+  await tab('services');
+  await page.locator('[data-ai-providers]').waitFor({ timeout: 20000 });
+  const services = await page.evaluate(() => ({
+    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
     keys: [...document.querySelectorAll('[data-ai-key-meta]')].map((e) => e.textContent ?? ''),
+  }));
+  await tab('features');
+  await page.locator(`[data-ai-profile="${G3.profile}"]`).waitFor({ timeout: 20000 });
+  // C575: the route editor folds behind "Change"; open it first.
+  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-edit] > summary`).click();
+  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
+  // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
+  const features = await page.evaluate((profile) => ({
+    route: [...document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-slot]`)].length,
+    promote: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-promote]`).length,
+    revisions: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-revision]`).length,
   }), G3.profile);
+  const seen = { ...features, ...services, ...usage };
   // Two attempts written together are one request; the skipped one stands alone (no Primary attempt beside it).
   if (seen.route !== 2 || seen.promote !== 1 || seen.revisions < 3 || seen.openai !== 'circuit_open' || seen.anthropic !== 'degraded' || seen.fellBack !== 1 || seen.requests !== 4 || seen.cost !== 2 || seen.keys.some((k) => k.includes('harness')))
     throw new Error(`Control → AI: ${JSON.stringify(seen)}`);
@@ -7428,7 +7692,7 @@ const SCREENS = [
   ['principal', 'app-student-empty', `/app/students/${STUDENT_NO_GUARDIAN}`],
   ['principal', 'app-student-empty-hindi', `/app/students/${STUDENT_NO_GUARDIAN}`, speak('हिन्दी'), backToEnglish],
   ['principal', 'app-settings-hindi', '/app/settings', speak('हिन्दी'), backToEnglish],
-  ['founder', 'control-modules', `/control/schools/${SCHOOL}`, openModulesTab],
+  ['founder', 'control-modules', `/control/schools/${SCHOOL}?tab=settings`, openModulesTab],
   ['principal', 'app-module-off', '/app/attendance', attendanceOff, attendanceOn],
   ['founder', 'control-messaging-cost', '/control/messaging-cost', messagingCost, messagingCostDone],
   ['founder', 'control-whatsapp', '/control/whatsapp', whatsappAccount, whatsappAccountDone],
@@ -7445,26 +7709,26 @@ const SCREENS = [
   ['principal', 'app-student-id-cards-class', `/app/students/id-cards?class=${CLASS_5A}`, classIdCards],
   ['principal', 'app-admissions', '/app/admissions'],
   ['principal', 'app-attendance', '/app/attendance', chooseClass],
-  ['principal', 'app-fees', '/app/fees', feesSetup, feesSetupDone],
-  ['principal', 'app-fees-dues', '/app/fees', feesDues, feesDuesDone],
-  ['principal', 'app-fees-receipt', '/app/fees', feesPay, feesPayDone],
+  ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
+  ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
+  ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
   ['principal', 'app-fees-overdue', '/app/fees', feesOverdue, feesOverdueDone],
-  ['principal', 'app-fees-sibling', '/app/fees', siblingRule, siblingRuleDone],
-  ['principal', 'app-fees-pay-online', '/app/fees', payOnline, payOnlineDone],
-  ['principal', 'app-fees-pay-upi', '/app/fees', payByUpi, payByUpiDone],
-  ['principal', 'app-fees-recovery', '/app/fees', feeRecovery, feeRecoveryDone],
-  ['principal', 'app-fees-clearance', '/app/fees', feeClearanceScreen, feeClearanceScreenDone],
+  ['principal', 'app-fees-sibling', '/app/fees?tab=dues', siblingRule, siblingRuleDone],
+  ['principal', 'app-fees-pay-online', '/app/fees?tab=collect', payOnline, payOnlineDone],
+  ['principal', 'app-fees-pay-upi', '/app/fees?tab=collect', payByUpi, payByUpiDone],
+  ['principal', 'app-fees-recovery', '/app/fees?tab=dues', feeRecovery, feeRecoveryDone],
+  ['principal', 'app-fees-clearance', '/app/fees?tab=collect', feeClearanceScreen, feeClearanceScreenDone],
   ['principal', 'app-fees-one-call', '/app/fees', feesOneCall, feesOneCallDone],
-  ['principal', 'app-fees-bank', '/app/fees', bankStatement, bankStatementDone],
+  ['principal', 'app-fees-bank', '/app/fees?tab=payments', bankStatement, bankStatementDone],
   ['principal', 'app-attendance-corrections', '/app/attendance', officeCorrections, officeCorrectionsDone],
   ['principal', 'app-timetable', '/app/timetable', chooseClass],
   ['principal', 'app-timetable-clash', '/app/timetable', timetableClash],
   ['principal', 'app-timetable-teachers', '/app/timetable/teachers', timetableTeachers, timetableTeachersDone],
   ['principal', 'app-staff', '/app/staff'],
   ['principal', 'app-compliance', '/app/compliance'],
-  ['principal', 'app-communication', '/app/communication', messageStates, messageStatesDone],
+  ['principal', 'app-communication', '/app/communication?tab=delivery', messageStates, messageStatesDone],
   ['principal', 'app-communication-replies', '/app/communication', parentReplies, parentRepliesDone],
-  ['principal', 'app-communication-notices', '/app/communication', classNotice, classNoticeDone],
+  ['principal', 'app-communication-notices', '/app/communication?tab=notices', classNotice, classNoticeDone],
   ['principal', 'app-parents', '/app/parents', parentsScreen, parentsScreenDone],
   ['principal', 'app-ptm', '/app/ptm', ptmScreen, ptmScreenDone],
   ['principal', 'app-events', '/app/events', eventsScreen, eventsScreenDone],
@@ -7479,6 +7743,12 @@ const SCREENS = [
   ['principal', 'app-settings-holidays', '/app/settings', addHoliday, addHolidayDone],
   ['principal', 'app-settings-payments', '/app/settings', saveGatewayKeys, saveGatewayKeysDone],
   ['principal', 'app-account', '/app/account'],
+  ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
+  ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
+  ['principal', 'app-changes-waiting', '/app/my-day', changesWaiting, changesOff],
+  ['principal', 'app-summary', '/app/summary', summaryPage, changesOff],
+  ['principal', 'app-undo-timeline', '/app/ask', undoTimeline, undoTimelineDone],
+  ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],
   ['principal', 'app-ticket-new', '/app/help/ticket/new'],
@@ -7497,7 +7767,7 @@ const SCREENS = [
   ['teacher', 'teacher-homework', '/app/homework', homeworkFlow, homeworkFlowDone],
   ['teacher', 'teacher-copilot', '/app/teacher-copilot', copilotDraft, copilotApprove],
   ['teacher', 'teacher-recovery', '/app/recovery', recoveryList, recoveryApprove],
-  ['teacher', 'teacher-needs-help', '/app/pulse', needsHelp, needsHelpDone],
+  ['teacher', 'teacher-needs-help', '/app/pulse?tab=help', needsHelp, needsHelpDone],
   ['teacher', 'teacher-pulse-message', '/app/pulse', pulseMessage, pulseMessageDone],
   ['teacher', 'teacher-pulse-send', '/app/pulse', pulseSend, pulseSendDone],
   ['teacher', 'teacher-taught-one-tap', '/app/syllabus', oneTapTaught, oneTapTaughtDone],
@@ -7506,18 +7776,18 @@ const SCREENS = [
   ['parent', 'family-home', '/parent', familyHome, familyHomeDone],
   ['founder', 'control-schools', '/control/schools'],
   ['founder', 'control-school', `/control/schools/${SCHOOL}`],
-  ['founder', 'control-school-students', `/control/schools/${SCHOOL}`, controlSchoolTab('Students')],
-  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}`, controlSchoolTab('Staff')],
-  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}`, controlSchoolTab('Attendance')],
-  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}`, controlSchoolTab('Fees')],
-  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}`, controlSchoolAiPages, controlSchoolAiPagesDone],
+  ['founder', 'control-school-students', `/control/schools/${SCHOOL}?tab=people`, controlSchoolTab('Students')],
+  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}?tab=people&sub=staff`, controlSchoolTab('Staff')],
+  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}?tab=attendance`, controlSchoolTab('Attendance')],
+  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}?tab=fees`, controlSchoolTab('Fees')],
+  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}?tab=settings`, controlSchoolAiPages, controlSchoolAiPagesDone],
   ['founder', 'control-audit-logs', '/control/audit-logs'],
   ['founder', 'control-system-settings', '/control/system-settings'],
   // W21-M6: the three Control pages that were stubs, now acting.
   ['founder', 'control-analytics', '/control/analytics'],
   ['founder', 'control-compliance', '/control/compliance'],
   ['founder', 'control-integrations', '/control/integrations'],
-  ['founder', 'control-view-as', `/control/schools/${SCHOOL}`, viewAs, viewAsDone],
+  ['founder', 'control-view-as', `/control/schools/${SCHOOL}?tab=people&sub=logins`, viewAs, viewAsDone],
   ['founder', 'control-users', '/control/users'],
   ['founder', 'control-onboarding', '/control/onboarding'],
   ['founder', 'control-leads', '/control/leads'],
@@ -7532,7 +7802,7 @@ const SCREENS = [
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
-  ['principal', 'app-staff-leave', '/app/staff', staffLeave, staffLeaveDone],
+  ['principal', 'app-staff-leave', '/app/staff?tab=leave', staffLeave, staffLeaveDone],
   ['teacher', 'app-account-leave', '/app/account', accountLeave, accountLeaveDone],
   ['principal', 'app-account-leave-alone', '/app/account', accountLeaveAlone, accountLeaveAloneDone],
   // p5-8b end
@@ -7566,7 +7836,7 @@ const SCREENS = [
   ['principal', 'app-proxy-rows', '/app/proxy?show=needs-cover', proxyRows, proxyRowsDone],
   // p5-8d end
   // p5-8e begin
-  ['founder', 'control-billing-plans', '/control/billing-plans', billingPlans, billingPlansDone],
+  ['founder', 'control-billing-plans', '/control/billing-plans?tab=plans', billingPlans, billingPlansDone],
   ['principal', 'app-paid-until', '/app/my-day', schoolInGrace, schoolInGraceDone],
   // p5-8e end
   // p5-8f begin
@@ -7597,7 +7867,7 @@ const SCREENS = [
   // c210-rls end
   // c210-leave begin
   ['principal', 'app-account-leave-self', '/app/account', accountLeaveSelf, accountLeaveSelfDone],
-  ['principal', 'app-staff-leave-releases', '/app/staff', staffLeaveReleases, staffLeaveReleasesDone],
+  ['principal', 'app-staff-leave-releases', '/app/staff?tab=leave', staffLeaveReleases, staffLeaveReleasesDone],
   ['teacher', 'teacher-my-day-released', '/app/my-day', releasedShownAt('[data-today-card="covers-released"]', ['2 covers you had were released: the teacher is back', 'See your covers']), releasedShownDone('[data-today-card="covers-released"]')],
   ['teacher', 'teacher-proxy-released', '/app/proxy', releasedShownAt('[data-proxy-released]', ['Covers released', 'Period 4 · 6-A · English: released', 'Period 5 · 6-A · Mathematics: released']), releasedShownDone('[data-proxy-released]')],
   // c210-leave end
@@ -7624,8 +7894,8 @@ const SCREENS = [
   ['principal', 'app-exams-scheme', '/app/exams/scheme', gradingScheme, gradingSchemeDone],
   ['principal', 'app-exams-scheme-cisce', '/app/exams/scheme', gradingCisce, gradingCisceDone],
   ['founder', 'control-boards', '/control/boards', controlBoards, controlBoardsDone],
-  ['founder', 'control-school-board', `/control/schools/${SCHOOL}`, controlSchoolBoard, controlSchoolBoardDone],
-  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}`, controlSchoolStepUp, controlSchoolStepUpDone],
+  ['founder', 'control-school-board', `/control/schools/${SCHOOL}?tab=academics`, controlSchoolBoard, controlSchoolBoardDone],
+  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}?tab=people&sub=logins`, controlSchoolStepUp, controlSchoolStepUpDone],
   // p6-9a end
   // aj-2 begin
   ['principal', 'aj2-settings-exam-types', '/app/settings', aj2Settings, aj2SettingsDone],
@@ -7675,7 +7945,7 @@ const SCREENS = [
   ['teacher', 'teacher-early-warning-marks', '/app/early-warning', earlyWarningMarksTeacher, earlyWarningMarksTeacherDone],
   // p6-9f end
   // c212-pricing begin
-  ['founder', 'control-billing-plan-form', '/control/billing-plans', pricingForm, pricingFormDone],
+  ['founder', 'control-billing-plan-form', '/control/billing-plans?tab=plans', pricingForm, pricingFormDone],
   ['founder', 'control-billing-terms', '/control/billing-plans', pricingTerms, pricingTermsDone],
   // c212-pricing end
   // p7-10a begin
@@ -7772,7 +8042,7 @@ const SCREENS = [
   ['teacher', 'shell-menu-toggle-teacher', '/app/my-day', menuToggle, menuToggleDone],
   ['principal', 'brand-app-settings', '/app/settings', settingsBranding, settingsBrandingDone],
   ['teacher', 'brand-teacher-settings', '/app/settings', teacherNoBranding, teacherNoBrandingDone],
-  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}`, controlBranding, controlBrandingDone],
+  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}?tab=settings&sub=branding`, controlBranding, controlBrandingDone],
   ['parent', 'brand-family', '/parent', familyBranded, familyBrandedDone],
   // c235-b end
   // c235d begin
@@ -7802,16 +8072,17 @@ const SCREENS = [
   ['founder', 'control-ai', '/control/ai', controlAi(false), g3PutBack],
   ['founder', 'control-ai-hindi', '/control/ai', controlAi(true), async (page) => { await g3PutBack(); await backToEnglish(page); }],
   // w16-b4 begin
-  ['founder', 'control-ai-tutor-use', '/control/ai', w16b4Use, w16b4Done],
+  ['founder', 'control-ai-tutor-use', '/control/ai?tab=usage', w16b4Use, w16b4Done],
   // w16-b4 end
   // C386: the server voice's card (Reading aloud), its route editor open: only OpenAI and Google Cloud Text-to-Speech
   // are offered; Google Cloud Text-to-Speech listed as a provider of its own.
-  ['founder', 'control-ai-tts', '/control/ai', controlAiTts(false), async () => {}],
-  ['founder', 'control-ai-tts-hindi', '/control/ai', controlAiTts(true), async (page) => { await backToEnglish(page); }],
+  ['founder', 'control-ai-tts', '/control/ai?tab=features', controlAiTts(false), async () => {}],
+  ['founder', 'control-ai-tts-hindi', '/control/ai?tab=features', controlAiTts(true), async (page) => { await backToEnglish(page); }],
   // m1-3 end
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
   ['founder', 'control-ai-lab', '/control/ai/lab'],
+  ['founder', 'control-ai-health', '/control/ai/health', thSeed, thDone],
   ['founder', 'control-ai-lab-run', '/control/ai/lab', labRunOpen, labDone],
   // g4 end
   // m1-4 begin
@@ -7839,8 +8110,9 @@ const SCREENS = [
   // m2-12 begin
   // Control → Content (C286): the catalog import from a board's PDF (the form, filled; the reading itself needs a
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
-  ['founder', 'control-content-pdf-import', '/control/content', pdfImportForm],
+  ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
+  ['founder', 'control-content-reports', '/control/content/reports', marksScreen, marksScreenDone],
   // m2-12 end
   // am-3 begin
   // AI answer-sheet marking (C347, C348): a paper's four steps, one script beside its pages, approving, the exam's
@@ -7980,6 +8252,8 @@ const childEnv = {
   // One connection: the in-memory database is one session, so requests take turns (see src/lib/auth/db.ts).
   DB_POOL_MAX: '1',
   APP_SESSION_SECRET: secret,
+  // The staff MCP's own secret (docs/45), made for this run only and different from the session secret.
+  MCP_JWT_SECRET: `${secret}-mcp-harness-secret-0123456789`,
   NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:9',
   NEXT_PUBLIC_SUPABASE_ANON_KEY: 'harness-not-a-key',
   SUPABASE_SERVICE_ROLE_KEY: '',

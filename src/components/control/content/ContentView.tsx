@@ -16,7 +16,7 @@ import { PdfImportView } from './PdfImportView';
 // that imported it) to staff preview, look at it as a family will, compare it with the version before, release it to
 // everyone, and roll back in one step. Titles and structure only; no child's data is ever on this screen.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const LINK = 'inline-flex min-h-[44px] items-center self-start font-semibold text-sapphire underline';
 
 type Note = { ok: boolean; text: string };
@@ -26,7 +26,8 @@ const statusKey = (v: ControlVersion): MessageKey =>
   v.status === 'published' ? (v.audience === 'everyone' ? 'control.content.status.everyone' : 'control.content.status.staff_preview') : (`control.content.status.${v.status}` as MessageKey);
 const statusVariant = (v: ControlVersion) => (v.status === 'published' ? (v.audience === 'everyone' ? 'success' : 'warning') : v.status === 'rejected' || v.status === 'withdrawn' ? 'danger' : 'neutral');
 
-export function ContentView({ initial }: { initial: ControlVersion[] }) {
+// `section` picks one part of the screen for a tab: the imports, or the versions with their review; omitted, both.
+export function ContentView({ initial, section = 'all' }: { initial: ControlVersion[]; section?: 'all' | 'import' | 'versions' }) {
   const { t, tCount, lang } = useWords();
   const [versions, setVersions] = useState<ControlVersion[]>(initial);
   const [csv, setCsv] = useState('');
@@ -146,6 +147,8 @@ export function ContentView({ initial }: { initial: ControlVersion[] }) {
         </p>
       )}
 
+      {section !== 'versions' && (
+      <>
       <section className={SECTION} data-content-import>
         <h2 className="text-base font-bold">{t('control.content.csv.title')}</h2>
         <p>{t('control.content.csv.how')}</p>
@@ -194,14 +197,10 @@ export function ContentView({ initial }: { initial: ControlVersion[] }) {
       </section>
 
       <PdfImportView onImported={load} />
+      </>
+      )}
 
-      <section className={SECTION} data-content-queue-link>
-        <a href="/control/content/responses" className={LINK}>
-          {t('control.queue.link')}
-        </a>
-        <p>{t('control.queue.linkHow')}</p>
-      </section>
-
+      {section !== 'import' && (
       <section className={SECTION} data-content-versions>
         <h2 className="text-base font-bold">{t('control.content.versions.title')}</h2>
         <p>{t('control.content.versions.how')}</p>
@@ -339,6 +338,7 @@ export function ContentView({ initial }: { initial: ControlVersion[] }) {
           {t('control.content.history')}
         </a>
       </section>
+      )}
     </div>
   );
 }

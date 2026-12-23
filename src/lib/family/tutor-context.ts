@@ -94,6 +94,9 @@ export type TutorScope = {
   // What a kept question is filed under: the book chapter and, for a topic, its id.
   chapterKey: string | null;
   blockId: string | null;
+  // Slice 0: the text carries our own published lesson or lab text (a book chapter, topic or lab), not only where the
+  // window was opened. Only then may the tutor answer with no library passage (resolver.ts, the evidence gate).
+  grounded: boolean;
 };
 
 type T = { en?: unknown; hi?: unknown } | string | null | undefined;
@@ -123,9 +126,9 @@ type IndexLab = {
   class: number;
   subject_id: string;
   chapter_key: string;
-  chapter_title: string;
+  chapter_title: T;
   topic?: string;
-  topic_title?: string;
+  topic_title?: T;
   file: string;
 };
 let indexCache: Promise<IndexLab[]> | null = null;
@@ -398,7 +401,7 @@ export async function labsFor(
   const offer = (l: IndexLab): LabOffer => ({
     id: l.id,
     title: clip(title(l), 80),
-    aim: clip(squash(l.topic_title ?? l.chapter_title ?? ""), 100),
+    aim: clip(tx(l.topic_title ?? l.chapter_title, q.lang) || tx(l.topic_title ?? l.chapter_title, "en"), 100),
   });
   const mine = q.chapterKey
     ? all.filter((l) => l.chapter_key === q.chapterKey)
@@ -417,7 +420,7 @@ export async function labsFor(
       score: [
         ...new Set(
           words(
-            `${tx(l.title, "en")} ${l.topic_title ?? ""} ${l.chapter_title ?? ""}`,
+            `${tx(l.title, "en")} ${tx(l.topic_title, "en")} ${tx(l.chapter_title, "en")}`,
           ),
         ),
       ].filter((w) => near(w, ask)).length,
@@ -481,6 +484,7 @@ export async function buildScope(
       }),
       chapterKey: null,
       blockId: null,
+      grounded: false,
     };
   }
 
@@ -503,6 +507,7 @@ export async function buildScope(
       }),
       chapterKey: null,
       blockId: null,
+      grounded: false,
     };
   }
 
@@ -558,13 +563,13 @@ export async function buildScope(
     const first: LabOffer = {
       id: entry.id,
       title: clip(tx(entry.title, lang) || tx(entry.title, "en"), 80),
-      aim: clip(squash(entry.topic_title ?? entry.chapter_title ?? ""), 100),
+      aim: clip(tx(entry.topic_title ?? entry.chapter_title, lang) || tx(entry.topic_title ?? entry.chapter_title, "en"), 100),
     };
+    const body = [labText(def, lang), topic ? topicText(topic, lang) : ""];
     const text = within(
       [
         `The child opened the tutor from a lab: "${first.title}" (${head.slice(0, -1)}). Its aim: ${first.aim}.`,
-        labText(def, lang),
-        topic ? topicText(topic, lang) : "",
+        ...body,
       ],
       LAB_CHARS + 1200,
     );
@@ -577,25 +582,30 @@ export async function buildScope(
       ),
       chapterKey: found.chapter.key,
       blockId: where.topicId ?? null,
+      grounded: body.some((b) => b.trim().length > 0),
     };
   }
 
   if (where.kind === "book_topic") {
     if (!topic) return null;
+    const body = topicText(topic, lang);
     return {
       about,
-      text: within([head, topicText(topic, lang)], BOOK_TOPIC_CHARS + 200),
+      text: within([head, body], BOOK_TOPIC_CHARS + 200),
       labs,
       chapterKey: found.chapter.key,
       blockId: where.topicId ?? null,
+      grounded: body.trim().length > 0,
     };
   }
+  const body = chapterText(ch, lang);
   return {
     about,
-    text: within([head, chapterText(ch, lang)], BOOK_CHAPTER_CHARS + 200),
+    text: within([head, body], BOOK_CHAPTER_CHARS + 200),
     labs,
     chapterKey: found.chapter.key,
     blockId: null,
+    grounded: body.trim().length > 0,
   };
 }
 

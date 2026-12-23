@@ -1,19 +1,26 @@
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
 import { ptmDay, ptmTime } from '@/lib/time/ptm-words';
 import { PermanentJobError } from '@/lib/jobs/types';
-import { displayPhone, whatsappLink } from '@/lib/site-config';
+import {
+  companyAddress,
+  contactEmail,
+  displayPhone,
+  productName,
+  siteUrl,
+  whatsappLink,
+} from '@/lib/site-config';
 
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'ai_paid_limit' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'ai_paid_limit', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
 // What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School Record module
 // (src/content/catalog.ts; test/control/lead-reply.test.ts checks it is still there). No numbers, no claims.
-export const WHAT_WE_DO = 'NetCyberAI keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
+export const WHAT_WE_DO = 'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
 // Devanagari anywhere in the text: the lead wrote in Hindi (or Marathi, Nepali), so the reply offers Hindi.
 export const hasDevanagari = (text: string) => /[\u0900-\u097F]/.test(text);
 
@@ -23,10 +30,60 @@ export function escapeHtml(value: string): string {
 
 type Rendered = { subject: string; html: string; text: string };
 
-export const wrap = (inner: string) =>
-  `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1e293b">` +
-  `<p style="font-size:20px;font-weight:800;color:#0b1f4d;margin:0 0 16px">NetCyberAI</p>${inner}` +
-  `<p style="font-size:12px;color:#64748b;margin-top:32px">NetCyberAI · Gurugram, Haryana, India</p></div>`;
+export const wrap = (inner: string, options?: { automated?: boolean }) => {
+  const host = siteUrl.replace(/^https?:\/\//, '');
+  const links = `<a href="${escapeHtml(siteUrl)}" style="color:#0b1f4d;text-decoration:none">${escapeHtml(host)}</a> &middot; <a href="mailto:${escapeHtml(contactEmail)}" style="color:#0b1f4d;text-decoration:none">${escapeHtml(contactEmail)}</a>`;
+  const footerMeta = options?.automated
+    ? `<p style="margin:6px 0 0;color:#64748b">Automated notification &middot; ${links}</p>`
+    : `<p style="margin:6px 0 0;color:#64748b">${links}</p>`;
+  return (
+    `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:16px;color:#1e293b">` +
+    `<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#ffffff">` +
+    `<div style="background:#0b1f4d;padding:18px 24px">` +
+    `<p style="font-size:20px;font-weight:800;color:#ffffff;margin:0;letter-spacing:-0.2px">${escapeHtml(productName)}</p>` +
+    `</div>` +
+    `<div style="padding:24px;font-size:15px;line-height:1.6;color:#1e293b">${inner}</div>` +
+    `<div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:14px 24px;font-size:12px;color:#64748b">` +
+    `<p style="margin:0">${escapeHtml(productName)} &middot; ${escapeHtml(companyAddress)}</p>` +
+    footerMeta +
+    `<p style="margin:6px 0 0;color:#64748b">Search ${escapeHtml(productName)} on Google</p>` +
+    `</div></div></div>`
+  );
+};
+
+export type OtpEmailInput = {
+  code: string;
+  subject: string;
+  introHtml: string;
+  expiryMinutes?: number;
+  ignoreHtml: string;
+  text: string;
+  lang?: Lang;
+};
+
+export function renderOtpEmail(input: OtpEmailInput): Rendered {
+  const lang: Lang = input.lang ?? 'en';
+  const expiry = input.expiryMinutes ?? 15;
+  const label = escapeHtml(t(lang, 'fam.email.otp.label'));
+  const securityNote = escapeHtml(
+    t(lang, 'fam.email.otp.security', { minutes: String(expiry), product: productName })
+  );
+  const textNote = t(lang, 'fam.email.otp.automated', { contact: contactEmail });
+  return {
+    subject: input.subject,
+    html: wrap(
+      `<p style="margin:0 0 16px">${input.introHtml}</p>` +
+        `<div style="margin:20px 0;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;text-align:center">` +
+        `<span style="display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;margin-bottom:6px">${label}</span>` +
+        `<span style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:32px;font-weight:800;letter-spacing:8px;color:#0b1f4d">${escapeHtml(input.code)}</span>` +
+        `</div>` +
+        `<p style="margin:0 0 8px;font-size:13px;color:#334155">${securityNote}</p>` +
+        `<p style="margin:0 0 12px;font-size:13px;color:#475569">${input.ignoreHtml}</p>`,
+      { automated: true }
+    ),
+    text: `${input.text}\n\n${textNote}`,
+  };
+}
 
 function str(data: Record<string, unknown>, key: string): string {
   const v = data[key];
@@ -39,15 +96,14 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
     case 'application_code': {
       const code = str(secret, 'code');
       const school = str(data, 'schoolName');
-      return {
-        subject: `${code} is your NetCyberAI code`,
-        html: wrap(
-          `<p>Use this 6-digit code to confirm your email for <strong>${escapeHtml(school)}</strong>'s registration:</p>` +
-            `<p style="font-size:32px;font-weight:800;letter-spacing:6px;margin:16px 0">${escapeHtml(code)}</p>` +
-            `<p>It works for 15 minutes. If you did not register a school on NetCyberAI, ignore this email.</p>`
-        ),
-        text: `Your NetCyberAI code for ${school}'s registration: ${code}\nIt works for 15 minutes. If you did not register a school, ignore this email.`,
-      };
+      return renderOtpEmail({
+        code,
+        subject: `${code} is your ${productName} verification code`,
+        introHtml: `Use this 6-digit code to confirm your email for <strong>${escapeHtml(school)}</strong>'s registration:`,
+        expiryMinutes: 15,
+        ignoreHtml: `If you did not register a school on ${escapeHtml(productName)}, you can safely ignore this email.`,
+        text: `Your ${productName} verification code for ${school}'s registration: ${code}\nIt works for 15 minutes. If you did not register a school, ignore this email.`,
+      });
     }
     // A website lead's confirmation (W7-L): the request arrived, a person replies. No claims, no numbers.
     case 'lead_received': {
@@ -72,7 +128,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const wa = whatsappLink();
       const hindi = data.hindi === true;
       const lines = {
-        thanks: `Thank you for asking about NetCyberAI for ${school}.`,
+        thanks: `Thank you for asking about SchoolingRoot for ${school}.`,
         steps: 'There are two easy next steps. Choose whichever suits you:',
         call: 'A 20-minute call, at a time that works for you.',
         pilot: 'A pilot on one class, so your teachers can try it first.',
@@ -142,7 +198,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const body = str(data, 'body');
       const cls = typeof data.className === 'string' && data.className ? data.className : '';
       const head = cls ? `Notice for ${cls} from ${school}` : `Notice from ${school}`;
-      const after = 'This notice was sent through NetCyberAI for the school. For any question, please contact the school office.';
+      const after = 'This notice was sent through SchoolingRoot for the school. For any question, please contact the school office.';
       return {
         subject: head,
         html: wrap(`<p><strong>${escapeHtml(head)}</strong></p>${body.split(/\n{2,}/).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}<p>${escapeHtml(school)}</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
@@ -163,8 +219,8 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const after = t(lang, 'fam.report.email.after');
       return {
         subject: `${head} · ${when}`,
-        html: wrap(`<p><strong>${escapeHtml(head)}</strong><br><span style="color:#64748b">${escapeHtml(when)}</span></p><p>${escapeHtml(sentences.join(' '))}</p><p>${escapeHtml(open)}</p><p>NetCyberAI</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
-        text: `${head}\n${when}\n\n${sentences.join(' ')}\n\n${open}\n\nNetCyberAI\n${after}`,
+        html: wrap(`<p><strong>${escapeHtml(head)}</strong><br><span style="color:#64748b">${escapeHtml(when)}</span></p><p>${escapeHtml(sentences.join(' '))}</p><p>${escapeHtml(open)}</p><p>SchoolingRoot</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
+        text: `${head}\n${when}\n\n${sentences.join(' ')}\n\n${open}\n\nSchoolingRoot\n${after}`,
       };
     }
     // w16-b3 end
@@ -186,12 +242,12 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const school = str(data, 'schoolName');
       const link = str(data, 'loginUrl');
       return {
-        subject: `You have been added to ${school} on NetCyberAI`,
+        subject: `You have been added to ${school} on SchoolingRoot`,
         html: wrap(
-          `<p>You now have access to <strong>${escapeHtml(school)}</strong> with your existing NetCyberAI account.</p>` +
+          `<p>You now have access to <strong>${escapeHtml(school)}</strong> with your existing SchoolingRoot account.</p>` +
             `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Sign in</a> and choose the school.</p>`
         ),
-        text: `You now have access to ${school} on NetCyberAI with your existing account. Sign in: ${link}`,
+        text: `You now have access to ${school} on SchoolingRoot with your existing account. Sign in: ${link}`,
       };
     }
     // To the founder (C127): which school, what kind, and the link. Never
@@ -225,7 +281,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const lead = data.kind === 'after_7' ? `School fees of ₹${amount} were due on ${due} at ${school} and are still unpaid.` : data.kind === 'due_day' ? `School fees of ₹${amount} are due today (${due}) at ${school}.` : `School fees of ₹${amount} are due on ${due} at ${school}.`;
       const total = typeof data.total === 'string' && data.total ? ` With other fees due soon, ₹${data.total} in all.` : '';
       const how = payUrl ? 'You can pay with any UPI app from the link below. Your receipt is issued once the school has seen the payment in its bank account.' : 'Please pay at the school office.';
-      const after = 'If you have already paid, or need more time, please tell the school office. This is an automatic reminder sent by NetCyberAI for the school.';
+      const after = 'If you have already paid, or need more time, please tell the school office. This is an automatic reminder sent by SchoolingRoot for the school.';
       return {
         subject: `${data.kind === 'after_7' ? 'Fees overdue' : 'Fee reminder'}: ₹${amount}, ${school}`,
         html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(total)}</p><p>${escapeHtml(how)}</p>${payUrl ? `<p><a href="${escapeHtml(payUrl)}" style="color:#1d4ed8">See what is due and pay</a></p>` : ''}<p>${escapeHtml(after)}</p>`),
@@ -248,6 +304,24 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
         text: `${lead}${more}\nNothing has been switched off. To change the alert or the daily cap, open Control → AI.\nOpen: ${link}`,
       };
     }
+    // To the founders, from the AI upkeep job: this India month's paid-route spend reached the limit set in Control → AI.
+    // Once a month. The paid spend is pooled (the ledger does not say which customer an attempt was for), so the mail
+    // names the paying customers as a group.
+    case 'ai_paid_limit': {
+      const month = str(data, 'month');
+      const spent = str(data, 'spentUsd');
+      const limit = str(data, 'limitUsd');
+      const customers = typeof data.customers === 'string' ? data.customers : '';
+      const link = str(data, 'url');
+      const lead = `The paid AI route has used US$${spent} of its US$${limit} limit for ${month} (India month).`;
+      const who = customers ? ` Paying customers: ${customers}.` : '';
+      const rest = 'Families and schools on it now use the free route until the month turns over, or until you raise the limit in Control → AI.';
+      return {
+        subject: `Paid AI limit reached for ${month}`,
+        html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(who)}</p><p>${escapeHtml(rest)}</p><p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open Control → AI</a></p>`),
+        text: `${lead}${who}\n${rest}\nOpen: ${link}`,
+      };
+    }
     case 'ticket_raised': {
       const school = str(data, 'schoolName');
       const category = str(data, 'category');
@@ -260,6 +334,35 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
             `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open it in the Control Plane</a></p>`
         ),
         text: `New support ticket from ${school}: ${category}\nOpen: ${link}`,
+      };
+    }
+    // To the principal each evening (C626): the school's day in the principal's language. The sections are already words (counts,
+    // class labels, the school's own terms); no student is named.
+    // To a person who just connected an AI assistant (C628): which one, which school, and where to disconnect it. The words
+    // come already in the person's language.
+    case 'assistant_connected': {
+      const url = str(data, 'url');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(`<p>${escapeHtml(str(data, 'lead'))}</p><p>${escapeHtml(str(data, 'notYou'))}</p><p><a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(str(data, 'open'))}</a></p>`, { automated: true }),
+        text: `${str(data, 'lead')}\n${str(data, 'notYou')}\n${str(data, 'open')}: ${url}`,
+      };
+    }
+    case 'evening_summary': {
+      const sections = Array.isArray(data.sections) ? (data.sections as { title?: unknown; lines?: unknown }[]) : [];
+      if (!sections.every((s) => typeof s.title === 'string' && Array.isArray(s.lines) && s.lines.every((l) => typeof l === 'string'))) throw new PermanentJobError('email data has bad sections');
+      const parts = sections.map((s) => ({ title: s.title as string, lines: s.lines as string[] }));
+      const link = (url: string, label: string) => `<a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(label)}</a>`;
+      const body = parts.map((s) => `<h3 style="margin:18px 0 6px;font-size:15px;color:#0b1f4d">${escapeHtml(s.title)}</h3><ul style="margin:0;padding-left:20px">${s.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`).join('');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(
+          `<p><strong>${escapeHtml(str(data, 'heading'))}</strong></p><p>${escapeHtml(str(data, 'intro'))}</p>${body}` +
+            `<p style="margin-top:20px">${link(str(data, 'myDayUrl'), str(data, 'openMyDay'))} &middot; ${link(str(data, 'summaryUrl'), str(data, 'openSummary'))}</p>` +
+            `<p style="color:#64748b;font-size:13px">${escapeHtml(str(data, 'footer'))}</p>`,
+          { automated: true }
+        ),
+        text: [str(data, 'heading'), str(data, 'intro'), ...parts.map((s) => `\n${s.title}\n${s.lines.map((l) => `- ${l}`).join('\n')}`), `\n${str(data, 'openMyDay')}: ${str(data, 'myDayUrl')}`, `${str(data, 'openSummary')}: ${str(data, 'summaryUrl')}`, `\n${str(data, 'footer')}`].join('\n'),
       };
     }
     // To a Family app parent (M2b-1, C305), queued by family.focus_sweep(): what happened to the Focus Lock on one of the

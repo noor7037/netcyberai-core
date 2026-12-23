@@ -2,6 +2,7 @@ import type { ModuleId } from '@/lib/contracts/modules';
 import type { ModuleSettingsSchema } from '@/lib/contracts/settings';
 import { DEFAULT_EXAM_TYPES, EXAM_TYPE_KEY, OTHER_EXAM_TYPE } from '@/lib/contracts/exam-types';
 import { blueprintProblems, DEFAULT_BLUEPRINT_ROWS, DEFAULT_SECTION_ROWS } from '@/lib/papers/blueprint';
+import { studentAppName } from '@/lib/site-config';
 
 // Every module's settings schema, in one registry (17 §1a, C112). A module
 // adds its schema here when it is built (part of the module definition of
@@ -20,7 +21,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       {
         key: 'accent_color',
         label: 'Accent colour',
-        help: 'One colour from the NetCyberAI palette, used for your school’s highlights in the app.',
+        help: 'One colour from the SchoolingRoot palette, used for your school’s highlights in the app.',
         section: 'Branding',
         type: 'color_token',
         default: 'royal',
@@ -106,6 +107,52 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
         default: 7,
         min: 0,
         max: 60,
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+    ],
+  },
+  // Staff presence (C572): when the school day starts for staff, and when a check-in is late or a person is shown
+  // absent. In the school's own time zone. The switch, the point and the radius are on the Staff presence screen.
+  {
+    moduleId: 'staff',
+    version: 1,
+    check: (v) => (Number(v.late_after_min) > Number(v.absent_after_min) ? [{ key: 'late_after_min', message: 'cannot be more than the minutes after which a person is shown absent' }] : []),
+    fields: [
+      {
+        key: 'start_time',
+        label: 'Staff start time',
+        help: 'When the school day starts for staff, in the school’s own time. A check-in after this time and the grace below is late.',
+        section: 'Staff presence',
+        type: 'time',
+        default: '08:00',
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+      {
+        key: 'late_after_min',
+        label: 'Minutes of grace before late',
+        help: 'A check-in up to this many minutes after the start time is still on time, from 0 to 120.',
+        section: 'Staff presence',
+        type: 'number',
+        default: 0,
+        min: 0,
+        max: 120,
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+      {
+        key: 'absent_after_min',
+        label: 'Minutes after start before absent',
+        help: 'A member of staff with no check-in and no approved leave is shown absent this many minutes after the start time, from 15 to 480, and is marked absent when the day closes at night. A day the school is closed is never marked.',
+        section: 'Staff presence',
+        type: 'number',
+        default: 120,
+        min: 15,
+        max: 480,
         required: true,
         editableBy: OFFICE,
         affectsExistingRecords: false,
@@ -631,7 +678,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'children_see_results',
-        label: 'Children see their own published results in the Family app',
+        label: `Children see their own published results in ${studentAppName}`,
         help: 'On: a linked child’s own view shows their published results, checked answer sheets (when families see them) and what to practise. Off: only the parent sees them.',
         section: 'Families',
         type: 'boolean',

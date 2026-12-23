@@ -1,17 +1,20 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
+import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { useT } from '@/components/app-shell/LangContext';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useToast } from '@/components/ui/Toast';
 import { SiblingSuggestions } from './SiblingSuggestions';
+import { SummaryStrip, type StripItem } from './SummaryStrip';
+import type { StudentGaps } from '@/lib/students/gaps';
 import { ListExport } from '@/components/export/ListExport';
 import type { SiblingSuggestion } from '@/lib/contracts/families';
 import { ModulePage, PRIMARY_ACTION, QUIET_ACTION } from '@/components/app-ui/ModulePage';
@@ -71,12 +74,15 @@ type Props = {
   openNew?: boolean;
   // Arrived from the School Health Auditor's class-teacher check (?classes=1): the list of classes opens by itself (C210).
   openClasses?: boolean;
+  // What is missing on the roll (C578), worked out on the server; null when it could not be read.
+  gaps?: StudentGaps | null;
 };
 
-export function StudentsView({ title, description, statusFilter, openNew = false, openClasses = false }: Props) {
+export function StudentsView({ title, description, statusFilter, openNew = false, openClasses = false, gaps = null }: Props) {
   const router = useRouter();
-  const { t, tCount } = useT();
+  const { t, tCount, lang } = useT();
   const [students, setStudents] = useState<Student[] | null>(null);
+  const [changesOf, setChangesOf] = useState<string | null>(null);
   // How many students the list has in all: the number a dashboard tile opened this screen for (C203).
   const [total, setTotal] = useState(0);
   // What the list shows (W14-H): the active students by default, or the ones who left or were withdrawn, or the one
@@ -131,6 +137,8 @@ export function StudentsView({ title, description, statusFilter, openNew = false
   const [importResult, setImportResult] = useState<ImportResult | null>(null);
   const [importing, setImporting] = useState(false);
   const [search, setSearch] = useState('');
+  // The roster's class filter (C578): one class or section, or every one.
+  const [classFilter, setClassFilter] = useState('');
   // The principal or the school admin (the list says so): they record a child's gender and open the student data
   // check (C222, C224). Anyone else is offered neither.
   const [office, setOffice] = useState(false);
@@ -144,6 +152,7 @@ export function StudentsView({ title, description, statusFilter, openNew = false
       qs.set('status', listed);
       qs.set('limit', '200');
       if (search) qs.set('search', search);
+      if (classFilter) qs.set('classId', classFilter);
       const [studentsRes, classesRes] = await Promise.all([
         fetch(`/api/app/students?${qs.toString()}`),
         fetch('/api/app/classes'),
@@ -170,7 +179,18 @@ export function StudentsView({ title, description, statusFilter, openNew = false
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [statusFilter, view]);
+  }, [statusFilter, view, classFilter]);
+  // Typing in the search box looks the list up after a short pause; Enter does it at once.
+  const typed = useRef(false);
+  useEffect(() => {
+    if (!typed.current) {
+      typed.current = true;
+      return;
+    }
+    const wait = setTimeout(() => void load(), 300);
+    return () => clearTimeout(wait);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search]);
 
   async function handleCreate(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -366,6 +386,22 @@ export function StudentsView({ title, description, statusFilter, openNew = false
     },
   ];
 
+  // The strip over the roster (C578): the same counts the list's query makes, so they cannot differ from the rows. "Without a
+  // class" counts the rows on the screen, and says so when the list is cut short.
+  const listComplete = students !== null && total <= students.length;
+  const stripItems: StripItem[] = [
+    { id: 'active', label: t('c578g.sr.onRoll'), value: counts?.active ?? null, pressed: view === 'active', onClick: () => setView('active') },
+    { id: 'waiting', label: t('c578g.sr.waiting'), value: counts?.pending_consent ?? null, href: '/app/admissions', attention: (counts?.pending_consent ?? 0) > 0 },
+    { id: 'left', label: t('c578g.sr.left'), value: counts?.left ?? null, pressed: view === 'left', onClick: () => setView('left') },
+    { id: 'noClass', label: t('c578g.sr.noClass'), value: listComplete && students ? students.filter((s) => !s.class_id).length : null, note: listComplete ? undefined : t('c578g.sr.noClass.cut'), attention: listComplete && Boolean(students?.some((s) => !s.class_id)) },
+    ...(gaps
+      ? [
+          { id: 'noGuardian', label: t('c578g.sr.noGuardian'), value: gaps.noGuardian, attention: gaps.noGuardian > 0 },
+          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, attention: gaps.noConsent > 0 },
+        ]
+      : []),
+  ];
+
   return (
     <ModulePage
       moduleId={statusFilter === 'pending_consent' ? 'admissions' : 'students'}
@@ -395,51 +431,34 @@ export function StudentsView({ title, description, statusFilter, openNew = false
         </>
       }
       search={
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              load();
-            }}
-            className="flex max-w-sm gap-2"
-          >
-            <Input
-              id="search"
-              label="Search"
-              placeholder="Name or admission no."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="flex-1"
-            />
-          </form>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            load();
+          }}
+          data-roster-toolbar
+          className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] lg:max-w-3xl"
+        >
+          <Input id="search" label="Search" placeholder="Name or admission no." value={search} onChange={(e) => setSearch(e.target.value)} />
+          {classesLoaded && classes.length > 0 && (
+            <Select id="roster-class" label={t('c578g.sr.class')} value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
+              <option value="">{t('c578g.sr.allClasses')}</option>
+              {classes.map((c) => (
+                <option key={c.class_id} value={c.class_id}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
+          )}
+        </form>
       }
     >
 
-      {state === 'ready' && counts && statusFilter !== 'pending_consent' && (
-        <p data-students-count={total} className="flex flex-wrap items-center gap-x-2 text-sm text-slate">
-          {([['active', 'students.counts.active', counts.active], ['left', 'students.counts.left', counts.left]] as const).map(([id, key, n], i) => (
-            <span key={id} className="inline-flex items-center gap-x-2">
-              {i > 0 && <span aria-hidden="true">·</span>}
-              {view === id ? (
-                <strong data-students-view={id}>{t(key, { count: n })}</strong>
-              ) : (
-                <span>
-                  {t(key, { count: n })}{' '}
-                  <button type="button" data-students-show={id} onClick={() => setView(id)} className="min-h-[44px] px-1 font-semibold text-sapphire underline">
-                    ({t('students.counts.show')})
-                  </button>
-                </span>
-              )}
-            </span>
-          ))}
-          {counts.pending_consent > 0 && (
-            <span className="inline-flex items-center gap-x-2">
-              <span aria-hidden="true">·</span>
-              <Link href="/app/admissions" className="inline-flex min-h-[44px] items-center font-semibold text-sapphire underline">
-                {t('students.counts.waiting', { count: counts.pending_consent })}
-              </Link>
-            </span>
-          )}
-          {total > (students?.length ?? 0) && <span>{t('students.list.more', { shown: students?.length ?? 0 })}</span>}
+      {counts && statusFilter !== 'pending_consent' && <SummaryStrip label={t('c578g.sr.strip')} items={stripItems} />}
+      {state === 'ready' && statusFilter !== 'pending_consent' && (
+        <p data-students-count={total} className="text-sm text-slate">
+          {tCount('students.list.count', total)}
+          {total > (students?.length ?? 0) && ` ${t('students.list.more', { shown: students?.length ?? 0 })}`}
         </p>
       )}
       {state === 'ready' && students && students.length > 0 && statusFilter === 'pending_consent' && (
@@ -602,6 +621,10 @@ export function StudentsView({ title, description, statusFilter, openNew = false
                   ) : (
                     <span>{c.class_teacher_name ? t('cls.teacher.is', { name: c.class_teacher_name }) : t('cls.teacher.isNone')}</span>
                   )}
+                  <button type="button" aria-expanded={changesOf === c.class_id} onClick={() => setChangesOf(changesOf === c.class_id ? null : c.class_id)} className="flex min-h-[44px] items-center self-start text-royal underline">
+                    {t('c624.class.changes')}
+                  </button>
+                  {changesOf === c.class_id && <ChangeTimeline lang={lang} targetType="classes" targetId={c.class_id} />}
                 </li>
               ))}
             </ul>

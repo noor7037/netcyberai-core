@@ -61,6 +61,10 @@ describe('steps', () => {
 });
 
 describe('what the model sees', () => {
+  it('drops admission and roll numbers, which also identify a child', () => {
+    const row = { name: 'Meera Sharma', admission_no: 'ADM-0042', admissionNo: 'ADM-0043', roll_no: 'R-17', rollNo: 'R-18', from_roll_no: 'R-19', admissionNumber: 'ADM-0044', apaar_id: 'APR-1' };
+    expect(JSON.stringify(redact({ students: [row] }, newNameBook()))).not.toMatch(/ADM-|R-1|APR-/);
+  });
   it('drops contact details and identity numbers, and turns students into tokens', () => {
     const book = newNameBook();
     const out = redact({ students: [{ student_id: 's1', name: 'Meera Sharma', phone: '9999999999', dob: '2015-01-01', class_name: '6-A' }], guardian_email: 'x@y.z' }, book) as Record<string, unknown>;

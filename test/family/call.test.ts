@@ -112,6 +112,11 @@ beforeAll(async () => {
     update control.ai_profiles set provider_id = 'stand-in', model = 'talk', fallback = '[]', enabled = true where profile_id = 'family.voice_input';
     update control.settings set value = '200'::jsonb where key = 'family.ai.daily_requests';
     update control.settings set value = '20000'::jsonb where key = 'family.voice.daily_characters';
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.mathematics.fractions', 1, 'mathematics', 'CBSE', 9, 'Fractions', 'पाठ', '{"en": [{"type": "explanation", "title": "Fractions", "idea": "Equal fractions: why is 1/2 the same as 2/4? Show it with a roti cut in parts. So 5/10 is a half too. Question 3 to question 7 practise this.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.science.photosynthesis', 1, 'science', 'CBSE', 9, 'Photosynthesis', 'पाठ', '{"en": [{"type": "explanation", "title": "Photosynthesis", "idea": "Photosynthesis is how a plant makes food from sunlight, water and air.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
   vi.spyOn(standInVoiceAdapter, 'synthesize').mockImplementation(async (r) => {
     spoken.push(r.text);
@@ -344,6 +349,20 @@ describe('the realtime slot', () => {
     mint.mockResolvedValue({ ok: false, failure: 'http', status: 401 });
     expect((await post('voice/call/token', 'voice/call/token', {})).status).toBe(503);
     expect(Number((await q(`select voice_seconds from family.day_counts where child_id = $1 and day = $2`, [CHILD, day]))[0].voice_seconds)).toBe(100);
+    await q(`update family.day_counts set voice_seconds = 0 where child_id = $1 and day = $2`, [CHILD, day]);
+    // docs/51 C1: with a parent's study priority, the live voice is told the same day as the typed tutor (the coach's
+    // brain), after the rules, and never the child's name.
+    await q(`insert into family.study_priorities (account_id, child_id, subject, skill) values ($1, $2, 'science', 'revision')`, [ACCOUNT, CHILD]);
+    mint.mockClear();
+    mint.mockResolvedValue({ ok: true, token: 'ek_test_token', expiresAt, url: 'https://realtime.example.invalid/v1', model: 'gpt-realtime-test' });
+    expect((await post('voice/call/token', 'voice/call/token', {})).status).toBe(200);
+    const sent = mint.mock.calls[0][0];
+    expect(sent.context).toContain('The parent asked for extra time on: science: revision.');
+    const { realtimeInstructions } = await import('@/lib/ai/adapters/realtime-safety');
+    expect(realtimeInstructions('en', sent.context)).toMatch(/^Rules that come before everything else/);
+    const names = (await q(`select first_name from family.children where account_id = $1`, [ACCOUNT])).map((r: { first_name: string }) => String(r.first_name));
+    for (const n of names) expect(sent.context).not.toContain(n);
+    await q(`delete from family.study_priorities where child_id = $1`, [CHILD]);
     await q(`update family.day_counts set voice_seconds = 0 where child_id = $1 and day = $2`, [CHILD, day]);
     mint.mockRestore();
     await q(`update control.ai_profiles set provider_id = null, model = null, fallback = '[]' where profile_id = 'family.voice_call'`);

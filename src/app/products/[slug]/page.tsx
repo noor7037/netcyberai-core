@@ -1,7 +1,12 @@
 import { notFound } from 'next/navigation';
 import { CatalogPageView } from '@/components/catalog/CatalogPageView';
 import { findProduct, products } from '@/content/catalog';
-import { breadcrumbListJsonLd, buildMetadata, serializeJsonLd } from '@/lib/seo';
+import { appJsonLd, breadcrumbListJsonLd, buildMetadata, serializeJsonLd, type AppKey } from '@/lib/seo';
+
+const APP_BY_SLUG: Readonly<Record<string, AppKey>> = {
+  'family-app': 'family',
+  'focus-lock': 'focus',
+};
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -19,6 +24,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const page = findProduct(params.slug);
   if (!page) notFound();
   const related = page.related.map((slug) => ({ page: findProduct(slug)!, href: `/products/${slug}` }));
+  const appKey = APP_BY_SLUG[page.slug];
   return (
     <>
       <CatalogPageView page={page} kind="Product" related={related} />
@@ -26,6 +32,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd({ path: `/products/${page.slug}`, title: page.name })) }}
       />
+      {appKey ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(appJsonLd(appKey)) }}
+        />
+      ) : null}
     </>
   );
 }

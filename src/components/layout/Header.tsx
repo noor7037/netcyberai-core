@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -10,36 +11,27 @@ import { featurePages, products, solutions } from '@/content/catalog';
 import { KIND_LABELS, freeTools, toolsOfKind, type FreeToolKind } from '@/content/free-tools';
 import { tones } from '@/lib/semantic';
 import { useFinePointer } from '@/lib/hooks';
-import { companyName } from '@/lib/site-config';
+import { productName } from '@/lib/site-config';
 
 type MenuKey = 'products' | 'solutions' | 'features' | 'tools';
 
 // `xlOnly` links drop out of the desktop bar between 1024 and 1279px so
-// the bar never wraps; they stay in the mobile menu and the footer.
+// the bar never wraps; they stay in the mobile menu and the footer. The three app links (`wide`) wait for 1536px,
+// so the larger logo (C604) never crowds the bar.
 const PLAIN_LINKS = [
   { href: '/pricing', label: 'Pricing', xlOnly: false },
   { href: '/resources', label: 'Resources', xlOnly: false },
   { href: '/about', label: 'About', xlOnly: true },
   { href: '/contact', label: 'Contact', xlOnly: true },
-  { href: '/family/install', label: 'Family app', xlOnly: true },
-  { href: '/school-app', label: 'School app', xlOnly: true },
-  { href: '/teacher-app', label: 'Teacher app', xlOnly: true },
+  { href: '/family/install', label: 'TopperRoot', xlOnly: true, wide: true },
+  { href: '/school-app', label: 'School app', xlOnly: true, wide: true },
+  { href: '/teacher-app', label: 'TeacherRoot', xlOnly: true, wide: true },
 ];
 
 const ROLE_SLUGS = ['principal', 'school-admin', 'teacher', 'finance', 'admissions', 'families'];
 
 function Wordmark() {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- the founder's raster wordmark at 1x/2x; next/image adds nothing for a fixed-size logo.
-    <img
-      src="/brand/wordmark.webp"
-      srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x"
-      alt={companyName}
-      width={168}
-      height={32}
-      className="h-8 w-auto"
-    />
-  );
+  return <BrandWordmark />;
 }
 
 function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {
@@ -276,7 +268,7 @@ export function Header({ features }: { features: FeatureMenu }) {
   // chrome doesn't belong above the internal /control and /app shells
   // (nor the development-only shell preview, C121), nor above the parent's /family app (C230-D).
   // nor above a family's private result link (C351), which stays one child's page with nothing else on it.
-  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/')) {
+  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/') || pathname === '/company') {
     return null;
   }
 
@@ -309,7 +301,7 @@ export function Header({ features }: { features: FeatureMenu }) {
   return (
     <header className="nca-site-header sticky top-0 z-50 border-b border-slate/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 print:hidden" onMouseLeave={hoverClose}>
       <Container className="flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${companyName} home`}>
+        <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${productName} home`}>
           <Wordmark />
         </Link>
 
@@ -350,7 +342,7 @@ export function Header({ features }: { features: FeatureMenu }) {
               key={l.href}
               href={l.href}
               onMouseEnter={hoverClose}
-              className={`${l.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'} min-h-[44px] items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3`}
+              className={`${'wide' in l ? 'hidden 2xl:inline-flex' : l.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'} min-h-[44px] items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3`}
             >
               {l.label}
             </Link>

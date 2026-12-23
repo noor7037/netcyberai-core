@@ -22,6 +22,9 @@ export type FeesSummary = {
   overdueMinor: number; // still owed and past its date
   overdueCount: number;
   waivedMinor: number;
+  // Still owed, not yet past its date, and due by the end of this month (India's calendar) (C578).
+  dueThisMonthMinor: number;
+  dueThisMonthCount: number;
 };
 
 type Sql = { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
@@ -48,7 +51,9 @@ export async function loadFeesSummary(db: Sql, schoolId: string): Promise<FeesSu
        coalesce(sum(x.amount_minor - x.paid) filter (where ${feeIsPendingSql('x.')}), 0) as pending_minor,
        coalesce(sum(x.amount_minor - x.paid) filter (where ${feeIsOverdueSql('x.')}), 0) as overdue_minor,
        count(*) filter (where ${feeIsOverdueSql('x.')} and x.amount_minor > x.paid) as overdue_count,
-       coalesce(sum(x.amount_minor) filter (where x.status::text = 'waived'), 0) as waived_minor
+       coalesce(sum(x.amount_minor) filter (where x.status::text = 'waived'), 0) as waived_minor,
+       coalesce(sum(x.amount_minor - x.paid) filter (where ${feeIsPendingSql('x.')} and x.due_date < (date_trunc('month', ${INDIA_TODAY_SQL}) + interval '1 month')::date), 0) as due_month_minor,
+       count(*) filter (where ${feeIsPendingSql('x.')} and x.due_date < (date_trunc('month', ${INDIA_TODAY_SQL}) + interval '1 month')::date and x.amount_minor > x.paid) as due_month_count
      from (${ENTRIES_WITH_PAID}) x`,
     [schoolId]
   );
@@ -59,6 +64,8 @@ export async function loadFeesSummary(db: Sql, schoolId: string): Promise<FeesSu
     overdueMinor: Number(r.overdue_minor ?? 0),
     overdueCount: Number(r.overdue_count ?? 0),
     waivedMinor: Number(r.waived_minor ?? 0),
+    dueThisMonthMinor: Number(r.due_month_minor ?? 0),
+    dueThisMonthCount: Number(r.due_month_count ?? 0),
   };
 }
 

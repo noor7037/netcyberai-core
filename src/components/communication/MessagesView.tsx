@@ -90,12 +90,12 @@ export function MessagesView({ mayRead, initialState, range, initial }: { mayRea
         )}
       </div>
       {usesStandIn && <p data-messages-standin className="rounded-md border border-tangerine/40 bg-off-white px-3 py-2 text-sm font-semibold text-slate">{t('msg.standIn')}</p>}
-      <div role="group" aria-label={t('msg.filter')} className="flex flex-wrap gap-2">
-        <button type="button" data-state-all aria-pressed={state === ''} className={`min-h-[44px] rounded-md border px-4 text-sm font-semibold ${state === '' ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState('')}>
+      <div role="group" aria-label={t('msg.filter')} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap">
+        <button type="button" data-state-all aria-pressed={state === ''} className={`min-h-[44px] shrink-0 rounded-md border px-4 text-sm font-semibold ${state === '' ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState('')}>
           {t('msg.state.all', { count: total })}
         </button>
         {STATES.map((s) => (
-          <button key={s} type="button" data-state={s} aria-pressed={state === s} className={`min-h-[44px] rounded-md border px-4 text-sm font-semibold ${state === s ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState(s)}>
+          <button key={s} type="button" data-state={s} aria-pressed={state === s} className={`min-h-[44px] shrink-0 rounded-md border px-4 text-sm font-semibold ${state === s ? 'border-midnight bg-midnight text-white' : 'border-slate/20 text-slate'}`} onClick={() => setState(s)}>
             {t(`msg.state.${s}` as MessageKey)} · {data.counts[s] ?? 0}
           </button>
         ))}
@@ -109,7 +109,7 @@ export function MessagesView({ mayRead, initialState, range, initial }: { mayRea
       {data.messages.length === 0 ? (
         <p data-messages-empty className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t(total === 0 ? 'msg.none' : 'msg.noneInState')}</p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="grid items-start gap-2 md:grid-cols-2 xl:grid-cols-3">
           {data.messages.map((m, i) => {
             const s = stateOf(m.status);
             const at = s === 'read' ? m.read_at : s === 'delivered' ? m.delivered_at : s === 'failed' ? m.failed_at : null;
@@ -122,7 +122,7 @@ export function MessagesView({ mayRead, initialState, range, initial }: { mayRea
             const stampDay = dayOf.format(stamp);
             return (
               <Fragment key={m.log_id}>
-              {newDay && <li data-message-day className="pt-2 text-sm font-bold text-slate">{written}</li>}
+              {newDay && <li data-message-day className="col-span-full pt-2 text-sm font-bold text-slate">{written}</li>}
               <li data-message={s} className="flex flex-col gap-1 rounded-md border border-slate/10 p-3 text-sm text-slate">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={VARIANT[s]}>{t(`msg.state.${s}` as MessageKey)}</Badge>

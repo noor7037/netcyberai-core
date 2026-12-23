@@ -30,8 +30,10 @@
   {
    "n": "6.3.2",
    "title": "Hard and soft materials",
-   "labs": [],
-   "why_no_lab": "Hardness is felt by scratching and pressing real things; a screen cannot let a child feel it."
+   "labs": [
+    "c06-science-fecu1-ch06-hardness"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.3.3",
@@ -133,18 +135,6 @@
       }
      },
      {
-      "id": "pencil",
-      "text": {
-       "en": "Pencil body",
-       "hi": "पेंसिल का बाहरी भाग"
-      },
-      "bin": "wood",
-      "why": {
-       "en": "The outside of a pencil is wood.",
-       "hi": "पेंसिल का बाहरी भाग लकड़ी का है।"
-      }
-     },
-     {
       "id": "spoon",
       "text": {
        "en": "Steel spoon",
@@ -154,18 +144,6 @@
       "why": {
        "en": "Steel is a metal.",
        "hi": "स्टील एक धातु है।"
-      }
-     },
-     {
-      "id": "lota",
-      "text": {
-       "en": "Copper lota",
-       "hi": "ताँबे का लोटा"
-      },
-      "bin": "metal",
-      "why": {
-       "en": "Copper is a metal.",
-       "hi": "ताँबा एक धातु है।"
       }
      },
      {
@@ -181,18 +159,6 @@
       }
      },
      {
-      "id": "pen",
-      "text": {
-       "en": "Ball pen body",
-       "hi": "बॉल पेन का बाहरी भाग"
-      },
-      "bin": "plastic",
-      "why": {
-       "en": "Most pen bodies are plastic.",
-       "hi": "ज़्यादातर पेन का बाहरी भाग प्लास्टिक का होता है।"
-      }
-     },
-     {
       "id": "tumbler",
       "text": {
        "en": "Drinking glass",
@@ -202,18 +168,6 @@
       "why": {
        "en": "It is made of glass, which we can see through.",
        "hi": "यह काँच का है, जिसके आर-पार देख सकते हैं।"
-      }
-     },
-     {
-      "id": "mirror",
-      "text": {
-       "en": "Mirror",
-       "hi": "दर्पण"
-      },
-      "bin": "glass",
-      "why": {
-       "en": "A mirror is glass with a shiny coat behind.",
-       "hi": "दर्पण काँच है जिसके पीछे चमकीली परत होती है।"
       }
      },
      {
@@ -229,15 +183,39 @@
       }
      },
      {
-      "id": "kurta",
+      "id": "pencil",
       "text": {
-       "en": "Cotton kurta",
-       "hi": "सूती कुर्ता"
+       "en": "Pencil body",
+       "hi": "पेंसिल का बाहरी भाग"
       },
-      "bin": "cloth",
+      "bin": "wood",
       "why": {
-       "en": "It is sewn from cotton cloth.",
-       "hi": "यह सूती कपड़े से सिला है।"
+       "en": "The outside of a pencil is wood.",
+       "hi": "पेंसिल का बाहरी भाग लकड़ी का है।"
+      }
+     },
+     {
+      "id": "lota",
+      "text": {
+       "en": "Copper lota",
+       "hi": "ताँबे का लोटा"
+      },
+      "bin": "metal",
+      "why": {
+       "en": "Copper is a metal.",
+       "hi": "ताँबा एक धातु है।"
+      }
+     },
+     {
+      "id": "mirror",
+      "text": {
+       "en": "Mirror",
+       "hi": "दर्पण"
+      },
+      "bin": "glass",
+      "why": {
+       "en": "A mirror is glass with a shiny coat behind.",
+       "hi": "दर्पण काँच है जिसके पीछे चमकीली परत होती है।"
       }
      }
     ]
@@ -265,29 +243,82 @@
     },
     {
      "kind": "do",
+     "target": "card:chair",
+     "then": "bin:wood",
+     "expect": "correct:chair",
+     "say": {
+      "en": "Tap the card \"Wooden chair\", then the group \"Wood\".",
+      "hi": "कार्ड \"लकड़ी की कुर्सी\" छुओ, फिर समूह \"लकड़ी\"."
+     }
+    },
+    {
+     "kind": "do",
      "target": "card:spoon",
+     "then": "bin:metal",
      "expect": "correct:spoon",
      "say": {
-      "en": "Tap the steel spoon, then the material it is made of.",
-      "hi": "स्टील का चम्मच छुओ, फिर वह पदार्थ जिससे वह बना है।"
+      "en": "Tap the card \"Steel spoon\", then the group \"Metal\".",
+      "hi": "कार्ड \"स्टील का चम्मच\" छुओ, फिर समूह \"धातु\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:bucket",
+     "then": "bin:plastic",
+     "expect": "correct:bucket",
+     "say": {
+      "en": "Tap the card \"Plastic bucket\", then the group \"Plastic\".",
+      "hi": "कार्ड \"प्लास्टिक की बाल्टी\" छुओ, फिर समूह \"प्लास्टिक\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:tumbler",
+     "then": "bin:glass",
+     "expect": "correct:tumbler",
+     "say": {
+      "en": "Tap the card \"Drinking glass\", then the group \"Glass\".",
+      "hi": "कार्ड \"पानी का गिलास\" छुओ, फिर समूह \"काँच\"."
      }
     },
     {
      "kind": "do",
      "target": "card:towel",
+     "then": "bin:cloth",
      "expect": "correct:towel",
      "say": {
-      "en": "Now sort the towel.",
-      "hi": "अब तौलिया छाँटो।"
+      "en": "Tap the card \"Towel\", then the group \"Cotton or cloth\".",
+      "hi": "कार्ड \"तौलिया\" छुओ, फिर समूह \"सूती या कपड़ा\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:pencil",
+     "then": "bin:wood",
+     "expect": "correct:pencil",
+     "say": {
+      "en": "Tap the card \"Pencil body\", then the group \"Wood\".",
+      "hi": "कार्ड \"पेंसिल का बाहरी भाग\" छुओ, फिर समूह \"लकड़ी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:lota",
+     "then": "bin:metal",
+     "expect": "correct:lota",
+     "say": {
+      "en": "Tap the card \"Copper lota\", then the group \"Metal\".",
+      "hi": "कार्ड \"ताँबे का लोटा\" छुओ, फिर समूह \"धातु\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:mirror",
+     "then": "bin:glass",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Mirror\", then the group \"Glass\".",
+      "hi": "कार्ड \"दर्पण\" छुओ, फिर समूह \"काँच\"."
      }
     },
     {
@@ -388,42 +419,6 @@
       }
      },
      {
-      "id": "foil",
-      "text": {
-       "en": "Aluminium foil",
-       "hi": "ऐलुमिनियम की पन्नी"
-      },
-      "bin": "lus",
-      "why": {
-       "en": "Aluminium is a metal with a bright lustre.",
-       "hi": "ऐलुमिनियम चमकीली द्युति वाली धातु है।"
-      }
-     },
-     {
-      "id": "gold",
-      "text": {
-       "en": "Gold earring",
-       "hi": "सोने की बाली"
-      },
-      "bin": "lus",
-      "why": {
-       "en": "Gold keeps its shine for a very long time.",
-       "hi": "सोना बहुत लंबे समय तक चमकीला रहता है।"
-      }
-     },
-     {
-      "id": "steel",
-      "text": {
-       "en": "Steel plate",
-       "hi": "स्टील की थाली"
-      },
-      "bin": "lus",
-      "why": {
-       "en": "Steel is shiny when clean.",
-       "hi": "साफ़ स्टील चमकीला होता है।"
-      }
-     },
-     {
       "id": "wood",
       "text": {
        "en": "Wooden block",
@@ -433,6 +428,18 @@
       "why": {
        "en": "Wood has no metallic shine.",
        "hi": "लकड़ी में धातु जैसी चमक नहीं होती।"
+      }
+     },
+     {
+      "id": "foil",
+      "text": {
+       "en": "Aluminium foil",
+       "hi": "ऐलुमिनियम की पन्नी"
+      },
+      "bin": "lus",
+      "why": {
+       "en": "Aluminium is a metal with a bright lustre.",
+       "hi": "ऐलुमिनियम चमकीली द्युति वाली धातु है।"
       }
      },
      {
@@ -448,6 +455,18 @@
       }
      },
      {
+      "id": "gold",
+      "text": {
+       "en": "Gold earring",
+       "hi": "सोने की बाली"
+      },
+      "bin": "lus",
+      "why": {
+       "en": "Gold keeps its shine for a very long time.",
+       "hi": "सोना बहुत लंबे समय तक चमकीला रहता है।"
+      }
+     },
+     {
       "id": "cloth",
       "text": {
        "en": "Cotton cloth",
@@ -457,6 +476,18 @@
       "why": {
        "en": "Cotton cloth is non-lustrous.",
        "hi": "सूती कपड़ा अद्युतिमान है।"
+      }
+     },
+     {
+      "id": "steel",
+      "text": {
+       "en": "Steel plate",
+       "hi": "स्टील की थाली"
+      },
+      "bin": "lus",
+      "why": {
+       "en": "Steel is shiny when clean.",
+       "hi": "साफ़ स्टील चमकीला होता है।"
       }
      },
      {
@@ -497,28 +528,81 @@
     {
      "kind": "do",
      "target": "card:copper",
+     "then": "bin:lus",
      "expect": "correct:copper",
      "say": {
-      "en": "Tap the copper wire, then its group.",
-      "hi": "ताँबे का तार छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"New copper wire\", then the group \"Lustrous (shiny)\".",
+      "hi": "कार्ड \"नया ताँबे का तार\" छुओ, फिर समूह \"चमकीला (द्युतिमान)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:wood",
+     "then": "bin:dull",
+     "expect": "correct:wood",
+     "say": {
+      "en": "Tap the card \"Wooden block\", then the group \"Non-lustrous (dull)\".",
+      "hi": "कार्ड \"लकड़ी का गुटका\" छुओ, फिर समूह \"धुँधला (अद्युतिमान)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:foil",
+     "then": "bin:lus",
+     "expect": "correct:foil",
+     "say": {
+      "en": "Tap the card \"Aluminium foil\", then the group \"Lustrous (shiny)\".",
+      "hi": "कार्ड \"ऐलुमिनियम की पन्नी\" छुओ, फिर समूह \"चमकीला (द्युतिमान)\"."
      }
     },
     {
      "kind": "do",
      "target": "card:chalk",
+     "then": "bin:dull",
      "expect": "correct:chalk",
      "say": {
-      "en": "Now sort the chalk.",
-      "hi": "अब चॉक को छाँटो।"
+      "en": "Tap the card \"Chalk\", then the group \"Non-lustrous (dull)\".",
+      "hi": "कार्ड \"चॉक\" छुओ, फिर समूह \"धुँधला (अद्युतिमान)\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:gold",
+     "then": "bin:lus",
+     "expect": "correct:gold",
+     "say": {
+      "en": "Tap the card \"Gold earring\", then the group \"Lustrous (shiny)\".",
+      "hi": "कार्ड \"सोने की बाली\" छुओ, फिर समूह \"चमकीला (द्युतिमान)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:cloth",
+     "then": "bin:dull",
+     "expect": "correct:cloth",
+     "say": {
+      "en": "Tap the card \"Cotton cloth\", then the group \"Non-lustrous (dull)\".",
+      "hi": "कार्ड \"सूती कपड़ा\" छुओ, फिर समूह \"धुँधला (अद्युतिमान)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:steel",
+     "then": "bin:lus",
+     "expect": "correct:steel",
+     "say": {
+      "en": "Tap the card \"Steel plate\", then the group \"Lustrous (shiny)\".",
+      "hi": "कार्ड \"स्टील की थाली\" छुओ, फिर समूह \"चमकीला (द्युतिमान)\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:clay",
+     "then": "bin:dull",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Clay pot (matka)\", then the group \"Non-lustrous (dull)\".",
+      "hi": "कार्ड \"मिट्टी का मटका\" छुओ, फिर समूह \"धुँधला (अद्युतिमान)\"."
      }
     },
     {
@@ -626,27 +710,15 @@
       }
      },
      {
-      "id": "water",
+      "id": "wood",
       "text": {
-       "en": "Clean water",
-       "hi": "साफ़ पानी"
+       "en": "Wooden door",
+       "hi": "लकड़ी का दरवाज़ा"
       },
-      "bin": "clear",
+      "bin": "none",
       "why": {
-       "en": "Clean water lets us see clearly through it.",
-       "hi": "साफ़ पानी के आर-पार साफ़ दिखता है।"
-      }
-     },
-     {
-      "id": "cello",
-      "text": {
-       "en": "Cellophane sheet",
-       "hi": "सेलोफ़ेन की शीट"
-      },
-      "bin": "clear",
-      "why": {
-       "en": "Clear cellophane is transparent.",
-       "hi": "साफ़ सेलोफ़ेन पारदर्शी है।"
+       "en": "No light passes through wood.",
+       "hi": "लकड़ी में से प्रकाश नहीं निकलता।"
       }
      },
      {
@@ -662,6 +734,30 @@
       }
      },
      {
+      "id": "steel",
+      "text": {
+       "en": "Steel plate",
+       "hi": "स्टील की थाली"
+      },
+      "bin": "none",
+      "why": {
+       "en": "Metals are opaque.",
+       "hi": "धातुएँ अपारदर्शी होती हैं।"
+      }
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "Clean water",
+       "hi": "साफ़ पानी"
+      },
+      "bin": "clear",
+      "why": {
+       "en": "Clean water lets us see clearly through it.",
+       "hi": "साफ़ पानी के आर-पार साफ़ दिखता है।"
+      }
+     },
+     {
       "id": "frosted",
       "text": {
        "en": "Frosted glass",
@@ -671,30 +767,6 @@
       "why": {
        "en": "Bathroom frosted glass lets light in but hides what is behind.",
        "hi": "बाथरूम का घिसा काँच प्रकाश आने देता है पर पीछे की चीज़ छिपा देता है।"
-      }
-     },
-     {
-      "id": "oiled",
-      "text": {
-       "en": "Paper with oil on it",
-       "hi": "तेल लगा काग़ज़"
-      },
-      "bin": "part",
-      "why": {
-       "en": "Oil makes paper let some light through.",
-       "hi": "तेल से काग़ज़ में से कुछ प्रकाश निकलने लगता है।"
-      }
-     },
-     {
-      "id": "wood",
-      "text": {
-       "en": "Wooden door",
-       "hi": "लकड़ी का दरवाज़ा"
-      },
-      "bin": "none",
-      "why": {
-       "en": "No light passes through wood.",
-       "hi": "लकड़ी में से प्रकाश नहीं निकलता।"
       }
      },
      {
@@ -710,15 +782,15 @@
       }
      },
      {
-      "id": "steel",
+      "id": "oiled",
       "text": {
-       "en": "Steel plate",
-       "hi": "स्टील की थाली"
+       "en": "Paper with oil on it",
+       "hi": "तेल लगा काग़ज़"
       },
-      "bin": "none",
+      "bin": "part",
       "why": {
-       "en": "Metals are opaque.",
-       "hi": "धातुएँ अपारदर्शी होती हैं।"
+       "en": "Oil makes paper let some light through.",
+       "hi": "तेल से काग़ज़ में से कुछ प्रकाश निकलने लगता है।"
       }
      }
     ]
@@ -751,29 +823,82 @@
     },
     {
      "kind": "do",
-     "target": "card:butter",
-     "expect": "correct:butter",
-     "say": {
-      "en": "Tap the butter paper, then its group.",
-      "hi": "बटर पेपर छुओ, फिर उसका समूह।"
-     }
-    },
-    {
-     "kind": "do",
      "target": "card:glass",
+     "then": "bin:clear",
      "expect": "correct:glass",
      "say": {
-      "en": "Now sort the window glass.",
-      "hi": "अब खिड़की का काँच छाँटो।"
+      "en": "Tap the card \"Window glass\", then the group \"Transparent\".",
+      "hi": "कार्ड \"खिड़की का काँच\" छुओ, फिर समूह \"पारदर्शी\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:wood",
+     "then": "bin:none",
+     "expect": "correct:wood",
+     "say": {
+      "en": "Tap the card \"Wooden door\", then the group \"Opaque\".",
+      "hi": "कार्ड \"लकड़ी का दरवाज़ा\" छुओ, फिर समूह \"अपारदर्शी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:butter",
+     "then": "bin:part",
+     "expect": "correct:butter",
+     "say": {
+      "en": "Tap the card \"Butter paper\", then the group \"Translucent\".",
+      "hi": "कार्ड \"बटर पेपर\" छुओ, फिर समूह \"पारभासी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:steel",
+     "then": "bin:none",
+     "expect": "correct:steel",
+     "say": {
+      "en": "Tap the card \"Steel plate\", then the group \"Opaque\".",
+      "hi": "कार्ड \"स्टील की थाली\" छुओ, फिर समूह \"अपारदर्शी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:water",
+     "then": "bin:clear",
+     "expect": "correct:water",
+     "say": {
+      "en": "Tap the card \"Clean water\", then the group \"Transparent\".",
+      "hi": "कार्ड \"साफ़ पानी\" छुओ, फिर समूह \"पारदर्शी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:frosted",
+     "then": "bin:part",
+     "expect": "correct:frosted",
+     "say": {
+      "en": "Tap the card \"Frosted glass\", then the group \"Translucent\".",
+      "hi": "कार्ड \"घिसा हुआ काँच\" छुओ, फिर समूह \"पारभासी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:cardboard",
+     "then": "bin:none",
+     "expect": "correct:cardboard",
+     "say": {
+      "en": "Tap the card \"Cardboard\", then the group \"Opaque\".",
+      "hi": "कार्ड \"गत्ता\" छुओ, फिर समूह \"अपारदर्शी\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:oiled",
+     "then": "bin:part",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Paper with oil on it\", then the group \"Translucent\".",
+      "hi": "कार्ड \"तेल लगा काग़ज़\" छुओ, फिर समूह \"पारभासी\"."
      }
     },
     {
@@ -855,6 +980,36 @@
    },
    "steps": [
     {
+     "kind": "predict",
+     "say": {
+      "en": "Salt disappeared when it was stirred into water. Which of these will disappear in water too?",
+      "hi": "नमक पानी में हिलाने पर ग़ायब हो गया। इनमें से कौन पानी में भी ग़ायब होगा?"
+     },
+     "options": [
+      {
+       "id": "both",
+       "en": "Sugar and salt",
+       "hi": "चीनी और नमक"
+      },
+      {
+       "id": "sand",
+       "en": "Sand",
+       "hi": "रेत"
+      },
+      {
+       "id": "none",
+       "en": "None of them",
+       "hi": "इनमें से कोई नहीं"
+      },
+      {
+       "id": "all",
+       "en": "All three",
+       "hi": "तीनों"
+      }
+     ],
+     "answer": "both"
+    },
+    {
      "kind": "do",
      "target": "pick:water",
      "expect": "pick:water",
@@ -868,7 +1023,7 @@
      "target": "beaker",
      "expect": "add:water",
      "say": {
-      "en": "Pour water into the beaker.",
+      "en": "Pour the water into the beaker.",
       "hi": "बीकर में पानी डालो।"
      }
     },
@@ -886,37 +1041,17 @@
      "target": "beaker",
      "expect": "reacted",
      "say": {
-      "en": "Add the salt to the water and stir. Watch what happens.",
-      "hi": "नमक पानी में डालकर हिलाओ। देखो क्या होता है।"
+      "en": "Add the salt and stir. Watch what happens to it.",
+      "hi": "नमक डालकर हिलाओ। देखो उसका क्या होता है।"
      }
     },
     {
-     "kind": "predict",
-     "say": {
-      "en": "Now you will add sand. Will it disappear like the salt?",
-      "hi": "अब तुम रेत डालोगे। क्या वह नमक की तरह ग़ायब हो जाएगी?"
-     },
-     "options": [
-      {
-       "id": "no",
-       "en": "No, it stays at the bottom",
-       "hi": "नहीं, वह तली में रहेगी"
-      },
-      {
-       "id": "yes",
-       "en": "Yes, it disappears",
-       "hi": "हाँ, वह ग़ायब हो जाएगी"
-      }
-     ],
-     "answer": "no"
-    },
-    {
      "kind": "do",
-     "target": "pick:sand",
-     "expect": "pick:sand",
+     "target": "pick:sugar",
+     "expect": "pick:sugar",
      "say": {
-      "en": "Pick up the sand.",
-      "hi": "रेत उठाओ।"
+      "en": "Now pick up the sugar.",
+      "hi": "अब चीनी उठाओ।"
      }
     },
     {
@@ -924,15 +1059,33 @@
      "target": "beaker",
      "expect": "reacted",
      "say": {
-      "en": "Add the sand and stir.",
-      "hi": "रेत डालकर हिलाओ।"
+      "en": "Add the sugar and stir. Does it disappear like the salt?",
+      "hi": "चीनी डालकर हिलाओ। क्या वह नमक की तरह ग़ायब होती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:sand",
+     "expect": "pick:sand",
+     "say": {
+      "en": "Now pick up the sand.",
+      "hi": "अब रेत उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "beaker",
+     "expect": "reacted",
+     "say": {
+      "en": "Add the sand and stir. Look at the bottom of the beaker.",
+      "hi": "रेत डालकर हिलाओ। बीकर की तली देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Salt dissolved: it spread evenly through the water and we cannot see it, though it is still there. Materials that dissolve in water are soluble. Sand stayed at the bottom: it is insoluble.",
-      "hi": "नमक घुल गया: वह पूरे पानी में बराबर फैल गया और दिखता नहीं, पर वह अब भी मौजूद है। जो पदार्थ पानी में घुल जाते हैं वे घुलनशील हैं। रेत तली में रह गई: वह अघुलनशील है।"
+      "en": "Salt and sugar dissolved: they spread evenly through the water and we cannot see them, though they are still there. Materials that dissolve in water are soluble. Sand stayed at the bottom and could be seen: it is insoluble. Stirring and warming help a material dissolve faster, but they do not make sand dissolve.",
+      "hi": "नमक और चीनी घुल गए: वे पूरे पानी में बराबर फैल गए और दिखते नहीं, पर वे अब भी मौजूद हैं। जो पदार्थ पानी में घुल जाते हैं वे घुलनशील हैं। रेत तली में रह गई और दिखती रही: वह अघुलनशील है। हिलाने और गरम करने से घुलना तेज़ होता है, पर रेत घुलती नहीं।"
      }
     },
     {
@@ -1015,8 +1168,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Clean the beaker. Try sugar, chalk and oil in water, one at a time. Which are soluble? What does oil do?",
-      "hi": "बीकर साफ़ करो। चीनी, चॉक और तेल को एक-एक करके पानी में आज़माओ। कौन घुलनशील हैं? तेल क्या करता है?"
+      "en": "Clean the beaker, then try chalk and oil in water, one at a time. Chalk turns the water cloudy and settles; oil floats and does not mix. Then look at home for one thing that dissolves and one that does not.",
+      "hi": "बीकर साफ़ करो, फिर एक-एक करके चॉक और तेल पानी में डालो। चॉक पानी को धुँधला कर देती है और नीचे बैठ जाती है; तेल ऊपर तैरता है और मिलता नहीं। फिर घर में एक चीज़ ढूँढ़ो जो घुलती है और एक जो नहीं।"
      }
     }
    ]
@@ -1062,42 +1215,6 @@
       }
      },
      {
-      "id": "water",
-      "text": {
-       "en": "Water in a glass",
-       "hi": "गिलास में पानी"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Water has mass and takes up space.",
-       "hi": "पानी में द्रव्यमान है और वह जगह घेरता है।"
-      }
-     },
-     {
-      "id": "stone",
-      "text": {
-       "en": "A stone",
-       "hi": "एक पत्थर"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "A stone has mass and takes up space.",
-       "hi": "पत्थर में द्रव्यमान है और वह जगह घेरता है।"
-      }
-     },
-     {
-      "id": "smoke",
-      "text": {
-       "en": "Smoke from an agarbatti",
-       "hi": "अगरबत्ती का धुआँ"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Smoke is made of tiny particles and gases: it is matter.",
-       "hi": "धुआँ छोटे कणों और गैसों से बना है: वह द्रव्य है।"
-      }
-     },
-     {
       "id": "light",
       "text": {
        "en": "Sunlight",
@@ -1107,6 +1224,18 @@
       "why": {
        "en": "Light has no mass and does not take up space.",
        "hi": "प्रकाश में द्रव्यमान नहीं होता और वह जगह नहीं घेरता।"
+      }
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "Water in a glass",
+       "hi": "गिलास में पानी"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Water has mass and takes up space.",
+       "hi": "पानी में द्रव्यमान है और वह जगह घेरता है।"
       }
      },
      {
@@ -1122,6 +1251,18 @@
       }
      },
      {
+      "id": "stone",
+      "text": {
+       "en": "A stone",
+       "hi": "एक पत्थर"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "A stone has mass and takes up space.",
+       "hi": "पत्थर में द्रव्यमान है और वह जगह घेरता है।"
+      }
+     },
+     {
       "id": "happy",
       "text": {
        "en": "Feeling happy",
@@ -1131,6 +1272,18 @@
       "why": {
        "en": "A feeling has no mass and fills no space.",
        "hi": "भावना में न द्रव्यमान है, न वह जगह घेरती है।"
+      }
+     },
+     {
+      "id": "smoke",
+      "text": {
+       "en": "Smoke from an agarbatti",
+       "hi": "अगरबत्ती का धुआँ"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Smoke is made of tiny particles and gases: it is matter.",
+       "hi": "धुआँ छोटे कणों और गैसों से बना है: वह द्रव्य है।"
       }
      },
      {
@@ -1171,28 +1324,81 @@
     {
      "kind": "do",
      "target": "card:air",
+     "then": "bin:yes",
      "expect": "correct:air",
      "say": {
-      "en": "Tap \"Air in a balloon\", then its group.",
-      "hi": "\"गुब्बारे में हवा\" छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"Air in a balloon\", then the group \"Matter\".",
+      "hi": "कार्ड \"गुब्बारे में हवा\" छुओ, फिर समूह \"द्रव्य\"."
      }
     },
     {
      "kind": "do",
      "target": "card:light",
+     "then": "bin:no",
      "expect": "correct:light",
      "say": {
-      "en": "Now sort Sunlight.",
-      "hi": "अब सूर्य का प्रकाश छाँटो।"
+      "en": "Tap the card \"Sunlight\", then the group \"Not matter\".",
+      "hi": "कार्ड \"सूर्य का प्रकाश\" छुओ, फिर समूह \"द्रव्य नहीं\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:water",
+     "then": "bin:yes",
+     "expect": "correct:water",
+     "say": {
+      "en": "Tap the card \"Water in a glass\", then the group \"Matter\".",
+      "hi": "कार्ड \"गिलास में पानी\" छुओ, फिर समूह \"द्रव्य\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:sound",
+     "then": "bin:no",
+     "expect": "correct:sound",
+     "say": {
+      "en": "Tap the card \"The sound of a bell\", then the group \"Not matter\".",
+      "hi": "कार्ड \"घंटी की आवाज़\" छुओ, फिर समूह \"द्रव्य नहीं\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:stone",
+     "then": "bin:yes",
+     "expect": "correct:stone",
+     "say": {
+      "en": "Tap the card \"A stone\", then the group \"Matter\".",
+      "hi": "कार्ड \"एक पत्थर\" छुओ, फिर समूह \"द्रव्य\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:happy",
+     "then": "bin:no",
+     "expect": "correct:happy",
+     "say": {
+      "en": "Tap the card \"Feeling happy\", then the group \"Not matter\".",
+      "hi": "कार्ड \"ख़ुशी महसूस करना\" छुओ, फिर समूह \"द्रव्य नहीं\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:smoke",
+     "then": "bin:yes",
+     "expect": "correct:smoke",
+     "say": {
+      "en": "Tap the card \"Smoke from an agarbatti\", then the group \"Matter\".",
+      "hi": "कार्ड \"अगरबत्ती का धुआँ\" छुओ, फिर समूह \"द्रव्य\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:heat",
+     "then": "bin:no",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Warmth of the Sun\", then the group \"Not matter\".",
+      "hi": "कार्ड \"सूर्य की गर्मी\" छुओ, फिर समूह \"द्रव्य नहीं\"."
      }
     },
     {
@@ -1248,6 +1454,213 @@
      "say": {
       "en": "Press Start again. Think of three more things around you and decide: matter or not matter?",
       "hi": "\"फिर से शुरू\" दबाओ। अपने आसपास की तीन और चीज़ें सोचो और तय करो: द्रव्य है या नहीं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-science-fecu1-ch06-hardness",
+   "topic": "6.3.2",
+   "template": "sort",
+   "title": {
+    "en": "Hard or soft?",
+    "hi": "कठोर या नरम?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "hard",
+      "label": {
+       "en": "Hard",
+       "hi": "कठोर"
+      }
+     },
+     {
+      "id": "soft",
+      "label": {
+       "en": "Soft",
+       "hi": "नरम"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Iron nail",
+       "hi": "लोहे की कील"
+      },
+      "bin": "hard",
+      "why": {
+       "en": "It does not dent when pressed and is hard to scratch.",
+       "hi": "दबाने पर इसमें गड्ढा नहीं पड़ता और इसे खरोंचना मुश्किल है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Cotton ball",
+       "hi": "रुई का गोला"
+      },
+      "bin": "soft",
+      "why": {
+       "en": "It squashes easily when pressed.",
+       "hi": "दबाने पर यह आसानी से दब जाता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Stone",
+       "hi": "पत्थर"
+      },
+      "bin": "hard",
+      "why": {
+       "en": "A fingernail cannot scratch it.",
+       "hi": "नाख़ून से इस पर खरोंच नहीं पड़ती।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Sponge",
+       "hi": "स्पंज"
+      },
+      "bin": "soft",
+      "why": {
+       "en": "It squeezes and then springs back.",
+       "hi": "यह दबता है और फिर वापस फूल जाता है।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "Wooden block",
+       "hi": "लकड़ी का गुटका"
+      },
+      "bin": "hard",
+      "why": {
+       "en": "It does not squash in the hand.",
+       "hi": "यह हाथ में दबाने से नहीं दबता।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "Wet clay",
+       "hi": "गीली मिट्टी"
+      },
+      "bin": "soft",
+      "why": {
+       "en": "A finger can press a mark into it.",
+       "hi": "उंगली से इसमें निशान बन जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the first card, then tap the group it belongs to.",
+      "hi": "पहला कार्ड छुओ, फिर उसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You press a sponge and it squashes. Is it hard or soft?",
+      "hi": "स्पंज दबाने पर दब जाता है। वह कठोर है या नरम?"
+     },
+     "options": [
+      {
+       "id": "soft",
+       "en": "Soft",
+       "hi": "नरम"
+      },
+      {
+       "id": "hard",
+       "en": "Hard",
+       "hi": "कठोर"
+      }
+     ],
+     "answer": "soft"
+    },
+    {
+     "kind": "do",
+     "target": "card:d",
+     "expect": "correct:d",
+     "say": {
+      "en": "Place the card sponge.",
+      "hi": "कार्ड स्पंज रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A material that is difficult to press or scratch is hard, like iron or stone. A material that can be pressed or squashed easily is soft, like cotton or a sponge. Try it for real by pressing and scratching things at home.",
+      "hi": "जिस पदार्थ को दबाना या खरोंचना मुश्किल हो, वह कठोर है, जैसे लोहा या पत्थर। जिसे आसानी से दबाया या पिचकाया जा सके, वह नरम है, जैसे रुई या स्पंज। घर की चीज़ों को दबाकर और खरोंचकर सच में देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How can you tell that a material is hard?",
+        "hi": "कैसे पता चलेगा कि पदार्थ कठोर है?"
+       },
+       "options": [
+        {
+         "en": "It is difficult to press or scratch",
+         "hi": "उसे दबाना या खरोंचना मुश्किल है"
+        },
+        {
+         "en": "It is shiny",
+         "hi": "वह चमकीला है"
+        },
+        {
+         "en": "It is heavy",
+         "hi": "वह भारी है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Hardness is about pressing and scratching.",
+        "hi": "कठोरता का पता दबाने और खरोंचने से चलता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Shine tells about lustre, not hardness.",
+         "hi": "चमक से चमकीलेपन का पता चलता है, कठोरता का नहीं।"
+        },
+        {
+         "en": "A heavy thing can still be soft, like a big pillow of wet cotton.",
+         "hi": "भारी चीज़ भी नरम हो सकती है, जैसे गीली रुई का बड़ा तकिया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find three things at home that are hard and three that are soft, and say how you tested each one.",
+      "hi": "घर में तीन कठोर और तीन नरम चीज़ें खोजो, और बताओ कि हर एक को कैसे जाँचा।"
      }
     }
    ]

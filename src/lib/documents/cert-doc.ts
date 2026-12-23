@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 import type { CertDoc, CertImage } from '@/lib/certificates/definitions';
 import { approxMeasure, renderCertificateSvg, type Measure } from '@/lib/certificates/render';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { certDef, type CertificateType } from './certificate-rules';
 import { isResultCertType, resultCertDef, type ResultCertType } from './result-certificate-rules';
 
@@ -15,7 +15,7 @@ export type IssuedForPrint = { certificateId: string; type: CertificateType | Re
 export type Marks = { seal?: CertImage; signatures?: Record<string, CertImage> };
 
 // The address the QR code opens: the token only, never the number or an id.
-export const verifyUrl = (token: string): string => `${siteUrl}/verify/${encodeURIComponent(token)}`;
+export const verifyUrl = (token: string): string => `${appUrl}/verify/${encodeURIComponent(token)}`;
 
 export function certDocFor(c: IssuedForPrint, marks: Marks): CertDoc {
   // A merit or participation certificate (AJ-5) is drawn with the studio's achievement certificate; its `kind` is in what it printed.

@@ -12,7 +12,8 @@ import type { Sql } from '@/lib/jobs/types';
 // note on the request row (where a data request's own erasure reaches it), and writes one audit row in that school.
 // A deletion request is never closed here: it closes only through its authorised erasure, as in the school app.
 
-export const RETENTION_JOBS = [PICTURES_SWEEP_JOB, RESULT_PDFS_SWEEP_JOB, AI_UPKEEP_JOB] as const;
+// 'family.chat_retention' (C652): a child's tutor turns older than the keep days; named here by its type, as Control reads no family code.
+export const RETENTION_JOBS = [PICTURES_SWEEP_JOB, RESULT_PDFS_SWEEP_JOB, AI_UPKEEP_JOB, 'family.chat_retention'] as const;
 export const DSR_NOTE_MIN = 3;
 export const DSR_NOTE_MAX = 500;
 
@@ -88,7 +89,7 @@ export async function markDsrDone(db: Sql, by: { userId: string }, raw: { reques
   if (r.status !== 'logged' && r.status !== 'in_progress') return { ok: false, code: 'closed' };
   await db.query(
     `update data_subject_requests set status = 'completed', notes = concat_ws(E'\\n', notes, $2::text), updated_at = now() where request_id = $1::uuid`,
-    [raw.requestId, `NetCyberAI: ${note}`]
+    [raw.requestId, `SchoolingRoot: ${note}`]
   );
   await writeAuditLog(db, {
     schoolId: r.school_id,

@@ -2,7 +2,7 @@ import type { Sql } from './types';
 
 // Deploy safety for scheduled jobs (C210). A migration reaches the database before the code that runs its jobs,
 // and a job with no handler dies at once. So the deployed runner writes down the job types it can run, and the
-// database's enqueue functions for the school checks (early_warning_nightly_enqueue, auditor_weekly_enqueue) queue
+// database's enqueue functions for the school checks (early_warning_nightly_enqueue, auditor_weekly_enqueue, automation_nightly_enqueue) queue
 // a job only when its type is on that list. The row exists from the migration on ('[]'). The runner only ever
 // changes it and never makes it, so a database without the row queues nothing.
 

@@ -13,7 +13,7 @@ describe('resource sections', () => {
       expect(r.description.length, `${r.slug} description`).toBeLessThanOrEqual(160);
       expect(words(r.heroLead), `${r.slug} lead words`).toBeGreaterThanOrEqual(40);
       expect(words(r.heroLead), `${r.slug} lead words`).toBeLessThanOrEqual(60);
-      expect(`${r.title} | NetCyberAI`.length).toBeLessThanOrEqual(60);
+      expect(`${r.title} | SchoolingRoot`.length).toBeLessThanOrEqual(60);
       if (r.faqs) {
         expect(r.faqs.length).toBeGreaterThanOrEqual(4);
         expect(r.faqs.length).toBeLessThanOrEqual(6);

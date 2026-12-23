@@ -19,7 +19,7 @@ export const automateSchoolFeeRemindersWhatsappUpiIndia: BlogPost = {
     },
     {
       type: 'paragraph',
-      text: 'A fee reminder that goes out every single day until payment reads as harassment, and parents tune it out within a week. A sequence with a small, fixed number of touchpoints holds attention without becoming noise. [NetCyberAI’s fee recovery flow](/features/whatsapp-fee-recovery-upi) uses four: three days before the due date (a gentle heads-up), on the due date itself (a repeat of the same link, since paying should take one tap), two days after if still unpaid (a follow-up, not a warning), and seven days after if it remains unpaid, which is when it becomes a human follow-up rather than another automated message.',
+      text: 'A fee reminder that goes out every single day until payment reads as harassment, and parents tune it out within a week. A sequence with a small, fixed number of touchpoints holds attention without becoming noise. [SchoolingRoot’s fee recovery flow](/features/whatsapp-fee-recovery-upi) uses four: three days before the due date (a gentle heads-up), on the due date itself (a repeat of the same link, since paying should take one tap), two days after if still unpaid (a follow-up, not a warning), and seven days after if it remains unpaid, which is when it becomes a human follow-up rather than another automated message.',
     },
     {
       type: 'list',

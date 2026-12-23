@@ -205,7 +205,9 @@ describe('the persona', () => {
   const ask = async (persona?: { name: string; style: string; language: 'en' | 'hi' | 'both' }) => {
     sent = null;
     const { prepareResolve } = await import('@/lib/family/resolver');
-    await prepareResolve({ query: async () => ({ rows: [] }) } as never, ctx(persona), { kind: 'question', text: 'What is a fraction?', subject: null }, null, () => {});
+    // The library's one passage (Slice 0: an answer is asked for only where there is something to teach from).
+    const passage = { chapter_key: 'cbse.c6.mathematics.fractions', title_en: 'Fractions', title_hi: null, passage: 'A fraction is a part of a whole.', score: 1 };
+    await prepareResolve({ query: async (sql: string) => ({ rows: sql.includes('content.chapter_contents') ? [passage] : [] }) } as never, ctx(persona), { kind: 'question', text: 'What is a fraction?', subject: null }, null, () => {});
     return sent as AiRequest | null;
   };
 

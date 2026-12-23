@@ -22,7 +22,7 @@ import { sameInkOnBothSides } from '@/lib/family/day-text';
 // by guess), and the school's part shows. Disconnecting takes the school's part away at once; the app's own learning
 // stays.
 
-export type SchoolLinkView = { linkId: string; school: LinkedSchool; pairs: { studentId: string; childId: string }[] };
+export type SchoolLinkView = { linkId: string; schoolId?: string; school: LinkedSchool; pairs: { studentId: string; childId: string }[] };
 
 const rupees = (minor: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(minor / 100);
 // A due day (yyyy-mm-dd) as "24 Oct" / "24 अक्टू॰", read as a calendar day (no time zone moves it).
@@ -319,7 +319,7 @@ function Results({ w, lang, items, childId }: { w: Words; lang: 'en' | 'hi'; ite
   );
 }
 
-function LinkCard({ w, lang, link, children }: { w: Words; lang: 'en' | 'hi'; link: SchoolLinkView; children: { childId: string; firstName: string }[] }) {
+function LinkCard({ w, lang, link, children, heading = true }: { w: Words; lang: 'en' | 'hi'; link: SchoolLinkView; heading?: boolean; children: { childId: string; firstName: string }[] }) {
   const router = useRouter();
   const initial = Object.fromEntries(link.school.children.map((c) => [c.studentId, link.pairs.find((p) => p.studentId === c.studentId)?.childId ?? '']));
   const [choice, setChoice] = useState<Record<string, string>>(initial);
@@ -346,15 +346,17 @@ function LinkCard({ w, lang, link, children }: { w: Words; lang: 'en' | 'hi'; li
   const usedElsewhere = (studentId: string) => new Set(Object.entries(choice).filter(([s, c]) => s !== studentId && c).map(([, c]) => c));
   return (
     <div data-school-link={link.linkId} className="flex flex-col gap-3 rounded-2xl bg-off-white p-3">
-      <p className="text-base font-bold text-slate">
-        {/* The school's name in its own words, inside the app's sentence. */}
-        {(w['fam.school.connected'] ?? '').split('{school}').map((part, i) => (
-          <span key={i}>
-            {i > 0 && <SchoolText text={link.school.schoolName} />}
-            {part}
-          </span>
-        ))}
-      </p>
+      {heading && (
+        <p className="text-base font-bold text-slate">
+          {/* The school's name in its own words, inside the app's sentence. */}
+          {(w['fam.school.connected'] ?? '').split('{school}').map((part, i) => (
+            <span key={i}>
+              {i > 0 && <SchoolText text={link.school.schoolName} />}
+              {part}
+            </span>
+          ))}
+        </p>
+      )}
       {link.school.children.length === 0 ? (
         <p className="text-sm text-slate">{w['fam.school.noChildren']}</p>
       ) : (
@@ -443,13 +445,37 @@ function LinkCard({ w, lang, link, children }: { w: Words; lang: 'en' | 'hi'; li
   );
 }
 
+function groupBySchool(links: SchoolLinkView[]): SchoolLinkView[][] {
+  const groups = new Map<string, SchoolLinkView[]>();
+  for (const l of links) groups.set(l.schoolId ?? l.linkId, [...(groups.get(l.schoolId ?? l.linkId) ?? []), l]);
+  return [...groups.values()];
+}
+
 export function SchoolSection({ w, lang, links, children }: { w: Words; lang: 'en' | 'hi'; links: SchoolLinkView[]; children: { childId: string; firstName: string }[] }) {
   return (
     <section data-school-section className="fam-card fam-section fam-rise bg-white">
       <h2 className="fam-h2 text-slate">{w['fam.school.title']}</h2>
-      {links.map((l) => (
-        <LinkCard key={l.linkId} w={w} lang={lang} link={l} children={children} />
-      ))}
+      {groupBySchool(links).map((group) =>
+        group.length === 1 ? (
+          <LinkCard key={group[0].linkId} w={w} lang={lang} link={group[0]} children={children} />
+        ) : (
+          // C569: two open links to one school (two guardians with different children) show the school once, with the
+          // children of both; each link keeps its own save and disconnect.
+          <div key={group[0].linkId} data-school-group className="flex flex-col gap-3 rounded-2xl bg-off-white p-3">
+            <p className="text-base font-bold text-slate">
+              {(w['fam.school.connected'] ?? '').split('{school}').map((part, i) => (
+                <span key={i}>
+                  {i > 0 && <SchoolText text={group[0].school.schoolName} />}
+                  {part}
+                </span>
+              ))}
+            </p>
+            {group.map((l) => (
+              <LinkCard key={l.linkId} w={w} lang={lang} link={l} children={children} heading={false} />
+            ))}
+          </div>
+        )
+      )}
       <ConnectForm w={w} again={links.length > 0} />
     </section>
   );

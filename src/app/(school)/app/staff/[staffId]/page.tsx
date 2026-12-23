@@ -6,11 +6,11 @@ import { canAccessApp } from '@/lib/auth/guards';
 import { getServerSession } from '@/lib/auth/server-session';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import { loadStaffProfile, mayOpenStaffProfile } from '@/lib/staff/profile';
-import { STAFF_PROFILE_TABS, type StaffProfileTab } from '@/lib/staff/profile-rules';
+import { profileViewOf } from '@/lib/staff/profile-tabs';
 
-// A member of staff's profile (C235-D, C238): nine tabs. The staff list's own rule (the principal and the school
+// A member of staff's profile (C235-D, C238): five tabs (Profile, Presence, Leave, Classes and subjects, ID card; C578). The staff list's own rule (the principal and the school
 // admin), and a member of staff their own profile; anyone else gets what the staff list gives them.
-// ?tab=<id> opens that tab (the header's Documents and Biodata buttons, a tile's drill-down).
+// ?tab=<id> opens that tab (the header's Documents and Biodata buttons, a tile's drill-down; the old tab names still work).
 export default async function StaffProfilePage({ params, searchParams = {} }: { params: { staffId: string }; searchParams?: { tab?: string } }) {
   const session = await getServerSession();
   if (!session || !canAccessApp(session)) notFound();
@@ -25,6 +25,6 @@ export default async function StaffProfilePage({ params, searchParams = {} }: { 
   });
   if (!found) notFound();
   const office = session.role === 'principal' || session.role === 'school_admin';
-  const tab = (STAFF_PROFILE_TABS as readonly string[]).includes(searchParams.tab ?? '') ? (searchParams.tab as StaffProfileTab) : 'overview';
+  const tab = profileViewOf(searchParams.tab);
   return <StaffProfileView profile={found.profile} tab={tab} office={office} schoolName={found.school} />;
 }

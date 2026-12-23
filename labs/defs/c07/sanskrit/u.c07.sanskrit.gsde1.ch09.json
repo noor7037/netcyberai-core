@@ -32,15 +32,17 @@
   {
    "n": "9.4",
    "title": "Food keeps all beings alive",
-   "labs": [],
-   "why_no_lab": "The link between food and life is best seen in photographs of crops and meals."
+   "labs": [
+    "c07-sanskrit-gsde1-ch09-plural"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-sanskrit-gsde1-ch09-order",
    "topic": "9.2",
-   "template": "sequence",
+   "template": "pada",
    "title": {
     "en": "How the world came to be: the order",
     "hi": "सृष्टि का क्रम"
@@ -48,6 +50,7 @@
    "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "order",
     "items": [
      {
       "id": "brahma",
@@ -103,7 +106,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:brahma",
+     "target": "c:brahma",
      "expect": "placed:brahma",
      "say": {
       "en": "Put the very first thing in its place.",
@@ -137,11 +140,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "c:*",
      "expect": "ordered",
      "say": {
-      "en": "Arrange the whole order of creation, then press Check.",
-      "hi": "सृष्टि का पूरा क्रम लगाओ, फिर जाँचो दबाओ।"
+      "en": "Arrange the whole order of creation.",
+      "hi": "सृष्टि का पूरा क्रम लगाओ।"
      }
     },
     {
@@ -195,7 +198,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch09-from",
    "topic": "9.3",
-   "template": "match",
+   "template": "pada",
    "title": {
     "en": "\"From\" words: आकाशात्, वायोः, अग्नेः...",
     "hi": "\"से\" वाले शब्द: आकाशात्, वायोः, अग्नेः..."
@@ -203,14 +206,11 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
     "pairs": [
      {
       "id": "akash",
-      "left": {
-       "en": "आकाशात्",
-       "hi": "आकाशात्"
-      },
+      "left": "आकाशात्",
       "right": {
        "en": "From space",
        "hi": "आकाश से"
@@ -222,10 +222,7 @@
      },
      {
       "id": "vayu",
-      "left": {
-       "en": "वायोः",
-       "hi": "वायोः"
-      },
+      "left": "वायोः",
       "right": {
        "en": "From air",
        "hi": "वायु से"
@@ -237,10 +234,7 @@
      },
      {
       "id": "agni",
-      "left": {
-       "en": "अग्नेः",
-       "hi": "अग्नेः"
-      },
+      "left": "अग्नेः",
       "right": {
        "en": "From fire",
        "hi": "अग्नि से"
@@ -252,10 +246,7 @@
      },
      {
       "id": "jala",
-      "left": {
-       "en": "जलात्",
-       "hi": "जलात्"
-      },
+      "left": "जलात्",
       "right": {
        "en": "From water",
        "hi": "जल से"
@@ -267,10 +258,7 @@
      },
      {
       "id": "prithvi",
-      "left": {
-       "en": "पृथिव्याः",
-       "hi": "पृथिव्याः"
-      },
+      "left": "पृथिव्याः",
       "right": {
        "en": "From the earth",
        "hi": "पृथ्वी से"
@@ -285,7 +273,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:akash",
+     "target": "r:akash",
      "expect": "matched:akash",
      "say": {
       "en": "Match आकाशात् with its meaning.",
@@ -319,7 +307,7 @@
     },
     {
      "kind": "do",
-     "target": "left:prithvi",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
       "en": "Match all the \"from\" forms.",
@@ -377,7 +365,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch09-born",
    "topic": "9.3",
-   "template": "grammar",
+   "template": "pada",
    "title": {
     "en": "\"उत्पन्न\" changes with what was born",
     "hi": "उत्पन्न बदलता है, जो उत्पन्न हुआ उसके अनुसार"
@@ -386,19 +374,19 @@
    "level": "core",
    "config": {
     "mode": "build",
-    "lang": "sa",
     "items": [
      {
       "id": "u1",
-      "words": [
-       "आकाशात्",
-       "वायुः",
-       "उत्पन्नः",
-       "उत्पन्नम्"
-      ],
-      "answer": [
-       "आकाशात् वायुः उत्पन्नः",
-       "वायुः आकाशात् उत्पन्नः"
+      "answer": "आकाशात् वायुः उत्पन्नः",
+      "free": true,
+      "extra": [
+       {
+        "w": "उत्पन्नम्",
+        "why": {
+         "en": "उत्पन्नम् is the neuter form; वायुः is masculine, so उत्पन्नः.",
+         "hi": "उत्पन्नम् नपुंसकलिंग रूप है; वायुः पुल्लिंग है, इसलिए उत्पन्नः।"
+        }
+       }
       ],
       "rule": {
        "en": "वायुः is male in Sanskrit grammar, so the word for born is उत्पन्नः.",
@@ -407,15 +395,16 @@
      },
      {
       "id": "u2",
-      "words": [
-       "वायोः",
-       "अग्निः",
-       "उत्पन्नः",
-       "उत्पन्ना"
-      ],
-      "answer": [
-       "वायोः अग्निः उत्पन्नः",
-       "अग्निः वायोः उत्पन्नः"
+      "answer": "वायोः अग्निः उत्पन्नः",
+      "free": true,
+      "extra": [
+       {
+        "w": "उत्पन्ना",
+        "why": {
+         "en": "उत्पन्ना is the feminine form; अग्निः is masculine.",
+         "hi": "उत्पन्ना स्त्रीलिंग रूप है; अग्निः पुल्लिंग है।"
+        }
+       }
       ],
       "rule": {
        "en": "अग्निः is male too, so उत्पन्नः.",
@@ -424,15 +413,16 @@
      },
      {
       "id": "u3",
-      "words": [
-       "अग्नेः",
-       "जलम्",
-       "उत्पन्नम्",
-       "उत्पन्नः"
-      ],
-      "answer": [
-       "अग्नेः जलम् उत्पन्नम्",
-       "जलम् अग्नेः उत्पन्नम्"
+      "answer": "अग्नेः जलम् उत्पन्नम्",
+      "free": true,
+      "extra": [
+       {
+        "w": "उत्पन्नः",
+        "why": {
+         "en": "उत्पन्नः is masculine; जलम् is neuter, so उत्पन्नम्.",
+         "hi": "उत्पन्नः पुल्लिंग है; जलम् नपुंसकलिंग है, इसलिए उत्पन्नम्।"
+        }
+       }
       ],
       "rule": {
        "en": "जलम् is neuter, so the word for born is उत्पन्नम्.",
@@ -441,15 +431,16 @@
      },
      {
       "id": "u4",
-      "words": [
-       "जलात्",
-       "पृथिवी",
-       "उत्पन्ना",
-       "उत्पन्नः"
-      ],
-      "answer": [
-       "जलात् पृथिवी उत्पन्ना",
-       "पृथिवी जलात् उत्पन्ना"
+      "answer": "जलात् पृथिवी उत्पन्ना",
+      "free": true,
+      "extra": [
+       {
+        "w": "उत्पन्नः",
+        "why": {
+         "en": "उत्पन्नः is masculine; पृथिवी is feminine, so उत्पन्ना.",
+         "hi": "उत्पन्नः पुल्लिंग है; पृथिवी स्त्रीलिंग है, इसलिए उत्पन्ना।"
+        }
+       }
       ],
       "rule": {
        "en": "पृथिवी is female, so the word for born is उत्पन्ना.",
@@ -461,7 +452,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "word:0",
+     "target": "t:*",
      "expect": "built:u1",
      "say": {
       "en": "Build: air was born from space.",
@@ -495,16 +486,16 @@
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "built:u3",
+     "target": "t:*",
+     "expect": "built:u2",
      "say": {
-      "en": "Build the sentence for water.",
-      "hi": "जल वाला वाक्य बनाओ।"
+      "en": "Build the next one: fire was born from air.",
+      "hi": "अगला वाक्य बनाओ: वायु से अग्नि उत्पन्न हुई।"
      }
     },
     {
      "kind": "do",
-     "target": "word:0",
+     "target": "t:*",
      "expect": "done",
      "say": {
       "en": "Build the rest of the sentences.",
@@ -730,6 +721,247 @@
      "say": {
       "en": "Ask an elder a question beginning with कथम् (how) about nature.",
       "hi": "किसी बड़े से प्रकृति के बारे में कथम् (कैसे) से शुरू होने वाला प्रश्न पूछो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch09-plural",
+   "topic": "9.4",
+   "template": "pada",
+   "title": {
+    "en": "From one to many: neuter words",
+    "hi": "एक से कई: नपुंसकलिंग शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "choose",
+    "items": [
+     {
+      "id": "p1",
+      "sentence": "___ पतन्ति",
+      "task": {
+       "en": "Fruits fall. Fill in the word for fruits.",
+       "hi": "फल गिरते हैं। \"फल\" (कई) वाला शब्द भरो।"
+      },
+      "options": [
+       "फलाः",
+       "फलानि",
+       "फलम्"
+      ],
+      "answer": 1,
+      "why": {
+       "en": "फलम् is neuter, and neuter -अम् words end in -आनि for many: फलानि.",
+       "hi": "फलम् नपुंसकलिंग है; -अम् वाले नपुंसकलिंग शब्द बहुवचन में -आनि लेते हैं: फलानि।"
+      },
+      "wrong": [
+       {
+        "en": "-आः is the masculine plural, like बालकाः.",
+        "hi": "-आः पुल्लिंग का बहुवचन है, जैसे बालकाः।"
+       },
+       "",
+       {
+        "en": "फलम् is one fruit, but पतन्ति is for many.",
+        "hi": "फलम् एक फल है, पर पतन्ति कई के लिए है।"
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "sentence": "पुस्तकानि ___",
+      "task": {
+       "en": "The books are here. Fill in the verb.",
+       "hi": "किताबें यहाँ हैं। क्रिया भरो।"
+      },
+      "options": [
+       "अस्ति",
+       "स्तः",
+       "सन्ति"
+      ],
+      "answer": 2,
+      "why": {
+       "en": "पुस्तकानि is many, so the verb is सन्ति (are).",
+       "hi": "पुस्तकानि बहुवचन है, इसलिए क्रिया सन्ति (हैं)।"
+      },
+      "wrong": [
+       {
+        "en": "अस्ति is for one thing.",
+        "hi": "अस्ति एक के लिए है।"
+       },
+       {
+        "en": "स्तः is for two things.",
+        "hi": "स्तः दो के लिए है।"
+       },
+       ""
+      ]
+     },
+     {
+      "id": "p3",
+      "sentence": "अन्नाद् ___ भवन्ति",
+      "task": {
+       "en": "From food come living beings. Fill in \"living beings\".",
+       "hi": "अन्न से प्राणी होते हैं। \"प्राणी\" (कई) वाला शब्द भरो।"
+      },
+      "options": [
+       "भूतानि",
+       "भूताः",
+       "भूतम्"
+      ],
+      "answer": 0,
+      "why": {
+       "en": "भूतम् (a living being) is neuter, so many is भूतानि, the word in the lesson title.",
+       "hi": "भूतम् (प्राणी) नपुंसकलिंग है, इसलिए बहुवचन भूतानि, जो पाठ के नाम में है।"
+      },
+      "wrong": [
+       "",
+       {
+        "en": "-आः is the masculine plural; भूतम् is neuter.",
+        "hi": "-आः पुल्लिंग का बहुवचन है; भूतम् नपुंसकलिंग है।"
+       },
+       {
+        "en": "भूतम् is one, but भवन्ति is for many.",
+        "hi": "भूतम् एक है, पर भवन्ति कई के लिए है।"
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "sentence": "वृक्षात् ___ पतन्ति",
+      "task": {
+       "en": "Leaves fall from the tree. Fill in \"leaves\".",
+       "hi": "पेड़ से पत्ते गिरते हैं। \"पत्ते\" वाला शब्द भरो।"
+      },
+      "options": [
+       "पत्रानि",
+       "पत्रम्",
+       "पत्राणि"
+      ],
+      "answer": 2,
+      "why": {
+       "en": "पत्रम् → पत्राणि. After र in the same word, the न of -आनि becomes ण.",
+       "hi": "पत्रम् → पत्राणि। उसी शब्द में र के बाद -आनि का न, ण बन जाता है।"
+      },
+      "wrong": [
+       {
+        "en": "Close, but after र the न turns into ण.",
+        "hi": "क़रीब है, पर र के बाद न, ण बन जाता है।"
+       },
+       {
+        "en": "पत्रम् is one leaf.",
+        "hi": "पत्रम् एक पत्ता है।"
+       },
+       ""
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "o:0",
+     "expect": "answered:p1",
+     "say": {
+      "en": "Fruits fall: tap the word for fruits that fits the gap.",
+      "hi": "फल गिरते हैं: ख़ाली जगह में \"फल\" वाला सही शब्द छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "पुस्तकम् (a book) is neuter. What is \"books\"?",
+      "hi": "पुस्तकम् नपुंसकलिंग है। \"कई किताबें\" क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "पुस्तकानि",
+       "hi": "पुस्तकानि"
+      },
+      {
+       "id": "b",
+       "en": "पुस्तकाः",
+       "hi": "पुस्तकाः"
+      },
+      {
+       "id": "c",
+       "en": "पुस्तके",
+       "hi": "पुस्तके"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "o:*",
+     "expect": "answered:p2",
+     "say": {
+      "en": "Now fill in the verb for many books.",
+      "hi": "अब कई किताबों के लिए क्रिया भरो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "o:*",
+     "expect": "done",
+     "say": {
+      "en": "Fill the last two gaps, one of them from the lesson title.",
+      "hi": "आख़िरी दो जगहें भरो; एक पाठ के नाम से है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Neuter words like फलम्, पुस्तकम्, भूतम् and पत्रम् end in -आनि when many. That is why the title says भूतानि: many living beings come from food. After र or ष in the same word, न becomes ण: पत्राणि, पुष्पाणि.",
+      "hi": "फलम्, पुस्तकम्, भूतम् और पत्रम् जैसे नपुंसकलिंग शब्द बहुवचन में -आनि पर ख़त्म होते हैं। इसीलिए पाठ के नाम में भूतानि है: अन्न से बहुत-से प्राणी होते हैं। उसी शब्द में र या ष के बाद न, ण बन जाता है: पत्राणि, पुष्पाणि।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the plural of मित्रम् (a friend)?",
+        "hi": "मित्रम् (मित्र) का बहुवचन क्या है?"
+       },
+       "options": [
+        {
+         "en": "मित्राणि",
+         "hi": "मित्राणि"
+        },
+        {
+         "en": "मित्रानि",
+         "hi": "मित्रानि"
+        },
+        {
+         "en": "मित्राः",
+         "hi": "मित्राः"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "After र the न becomes ण.",
+         "hi": "र के बाद न, ण बन जाता है।"
+        },
+        {
+         "en": "-आः is the masculine plural; मित्रम् is neuter.",
+         "hi": "-आः पुल्लिंग का बहुवचन है; मित्रम् नपुंसकलिंग है।"
+        }
+       ],
+       "why": {
+        "en": "Neuter -अम् → -आनि, and after र it is -आणि.",
+        "hi": "नपुंसकलिंग -अम् → -आनि, और र के बाद -आणि।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find three neuter words that end in -अम् and say their plurals aloud.",
+      "hi": "-अम् पर ख़त्म होने वाले तीन नपुंसकलिंग शब्द ढूँढो और उनका बहुवचन बोलो।"
      }
     }
    ]

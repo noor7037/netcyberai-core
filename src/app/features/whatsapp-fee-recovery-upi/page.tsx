@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { AnswerFirst } from '@/components/content/AnswerFirst';
 import { StepDiagram } from '@/components/content/StepDiagram';
 import { FaqBlock } from '@/components/content/FaqBlock';
-import { companyName, whatsappLink } from '@/lib/site-config';
+import { productName, whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.feeRecovery);
@@ -83,7 +83,7 @@ export default function WhatsappFeeRecoveryPage() {
           WhatsApp Fee Reminders with UPI, on a D-3 to D+7 Sequence
         </h1>
         <AnswerFirst>
-          {companyName} sends fee reminders straight to a parent&rsquo;s WhatsApp with a
+          {productName} sends fee reminders straight to a parent&rsquo;s WhatsApp with a
           one-tap UPI payment link, on a fixed D-3 / D-Day / D+2 / D+7 sequence. Paid amounts
           update the fee ledger automatically from real payment records, never from a reminder
           being sent, so the balance shown is always correct.

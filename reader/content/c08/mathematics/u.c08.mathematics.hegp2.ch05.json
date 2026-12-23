@@ -1,0 +1,5129 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp2.ch05",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp2",
+ "number": 5,
+ "title": {
+  "en": "Tales by Dots and Lines",
+  "hi": "बिंदुओं और रेखाओं की कहानियाँ"
+ },
+ "big_idea": {
+  "en": "One set of numbers can be told as a story in several ways. The mean is the point where the data balances, the value at which the total gap below equals the total gap above, so it is not always halfway between the ends, and it is the fair share every value would get. The mean follows the total, which is why a value above it pulls it up and one below pulls it down, why adding a fixed number to every value adds that number to the mean, and why multiplying every value multiplies the mean. The median follows positions instead, the middle value once the data is in order, so a single huge value barely moves it. Working backwards from a mean gives the total, and the total minus the known values gives whatever is missing, which is how a smudged entry or a miscounted harvest is recovered. Put the values in time order and join them, and the same numbers become a line graph whose height is the value and whose slope is the speed of change.",
+  "hi": "संख्याओं का एक ही समूह कई तरह से कहानी बनकर सुनाया जा सकता है। माध्य वह बिंदु है जहाँ डेटा संतुलित होता है, वह मान जहाँ नीचे का कुल अंतर ऊपर के कुल अंतर के बराबर होता है, इसलिए वह सिरों के बीच हमेशा नहीं होता, और वही बराबर हिस्सा है जो हर मान को मिलता। माध्य कुल जोड़ के पीछे चलता है, इसीलिए उससे ऊपर का मान उसे ऊपर खींचता है और नीचे का नीचे, इसीलिए हर मान में एक तय संख्या जोड़ने पर माध्य में वही संख्या जुड़ती है, और इसीलिए हर मान को गुणा करने पर माध्य भी उतना गुणा होता है। माध्यिका इसके उलट जगह गिनती है, क्रम में लगाने पर बीच का मान, इसलिए एक बहुत बड़ा मान उसे मुश्किल से हिलाता है। माध्य से उलटी दिशा में चलने पर कुल मिलता है, और कुल में से ज्ञात मान घटाने पर जो छूटा है वह मिल जाता है, इसी तरह मिटी हुई प्रविष्टि या ग़लत गिनी फ़सल सुधरती है। मानों को समय के क्रम में लगाकर जोड़ दो, और वही संख्याएँ रेखा-चित्र बन जाती हैं जिसकी ऊँचाई मान है और ढाल बदलाव की रफ़्तार।"
+ },
+ "outcomes": [
+  {
+   "en": "Read the mean as a balance point and use it to judge new values.",
+   "hi": "माध्य को संतुलन बिंदु के रूप में पढ़ना और नए मानों को आँकना।"
+  },
+  {
+   "en": "Find the median of a set and from a frequency table.",
+   "hi": "समूह और बारंबारता तालिका से माध्यिका निकालना।"
+  },
+  {
+   "en": "Recover a missing value from a mean.",
+   "hi": "माध्य से छूटा मान निकालना।"
+  },
+  {
+   "en": "Read a line graph and say what its trend means.",
+   "hi": "रेखा-चित्र पढ़ना और उसके रुझान का अर्थ बताना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A coach works out a mean weight from a list with one smudged entry; a see-saw plank stays level when the gaps on both sides add to the same total; a class counts the people in 36 homes and asks what size the middle family is; and a hill town's twelve monthly temperatures, written as a list, hide a climb that a line makes obvious.",
+   "hi": "एक कोच मिटी हुई प्रविष्टि वाली सूची से माध्य भार निकालता है; तख़्ता सीधा रहता है जब दोनों ओर के अंतरालों का जोड़ बराबर हो; एक कक्षा 36 घरों के लोग गिनकर पूछती है कि बीच का परिवार किस आकार का है; और पहाड़ी शहर के बारह महीनों के तापमान सूची में छिपी चढ़ाई को रेखा साफ़ दिखा देती है।"
+  },
+  "question": {
+   "en": "What do a balance point, a middle value and a line through time tell you that a bare list of numbers cannot?",
+   "hi": "संतुलन बिंदु, बीच का मान और समय के साथ खींची रेखा वह क्या बताते हैं जो संख्याओं की खाली सूची नहीं बता सकती?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "The mean as a balance point",
+    "hi": "संतुलन बिंदु के रूप में माध्य"
+   },
+   "short": {
+    "en": "The mean of a set of values is their sum divided by how many there are, and it sits where the data balances: the total distance from the values below it equals the total distance from the values above it. For two values it lands halfway between them, 3 and 7 giving 5, but with three or more it need not be halfway between the smallest and the largest: 2, 4 and 9 have mean 5, and the gap below is 3 + 1 = 4 while the gap above is 4. Only one value balances a set, because moving the balance point up makes every gap below longer and every gap above shorter.",
+    "hi": "कुछ मानों का माध्य उनका जोड़ बाँटकर निकलता है, और वह वहाँ बैठता है जहाँ डेटा संतुलित होता है: उससे नीचे के मानों की कुल दूरी उससे ऊपर के मानों की कुल दूरी के बराबर होती है। दो मानों के लिए वह उनके बीच ठीक बीच में आता है, 3 और 7 का 5, पर तीन या ज़्यादा मानों में वह सबसे छोटे और सबसे बड़े के बीच में ज़रूरी नहीं होता: 2, 4 और 9 का माध्य 5 है, नीचे का अंतर 3 + 1 = 4 और ऊपर का अंतर 4। किसी समूह को सिर्फ़ एक ही मान संतुलित करता है, क्योंकि संतुलन बिंदु ऊपर खिसकाने से नीचे का हर अंतर लंबा और ऊपर का हर अंतर छोटा हो जाता है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the mean of a small set of values.",
+     "hi": "कुछ मानों का माध्य निकालना।"
+    },
+    {
+     "en": "Show that the mean balances the gaps on both sides.",
+     "hi": "दिखाना कि माध्य दोनों ओर के अंतरालों को संतुलित करता है।"
+    },
+    {
+     "en": "Say why a set has only one balancing point.",
+     "hi": "बताना कि किसी समूह का संतुलन बिंदु एक ही क्यों होता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "माध्य",
+     "gloss": {
+      "en": "the sum divided by the count",
+      "hi": "जोड़ बाँटा गया संख्या से"
+     }
+    },
+    {
+     "en": "balance point",
+     "hi": "संतुलन बिंदु",
+     "gloss": {
+      "en": "where the gaps on both sides are equal",
+      "hi": "जहाँ दोनों ओर के अंतर बराबर हों"
+     }
+    },
+    {
+     "en": "dot plot",
+     "hi": "बिंदु-चित्र",
+     "gloss": {
+      "en": "values marked as dots on a line",
+      "hi": "रेखा पर बिंदुओं के रूप में मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c05-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: a cone looks like a triangle from the front. What is its top view?",
+       "hi": "पिछला अध्याय: शंकु सामने से त्रिभुज जैसा दिखता है। उसका ऊपर का दृश्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "a rectangle",
+        "hi": "आयताकार"
+       },
+       {
+        "en": "a circle",
+        "hi": "गोल आकार"
+       },
+       {
+        "en": "a triangle",
+        "hi": "त्रिभुज"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्गाकार"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A rectangle is a cylinder's front view.",
+        "hi": "आयत बेलन का सामने का दृश्य है।"
+       },
+       {
+        "en": "Right: the base is round.",
+        "hi": "सही: आधार गोल है।"
+       },
+       {
+        "en": "A triangle is the front view.",
+        "hi": "त्रिभुज सामने का दृश्य है।"
+       },
+       {
+        "en": "A square is a cube's view.",
+        "hi": "वर्ग घन का दृश्य है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.5 Front, top and side views",
+      "hi": "4.5 सामने, ऊपर और बग़ल के दृश्य"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A plank rests on a pivot. Two 1 kg weights hang at 10 cm from the pivot on the left and two more on the right, and the plank stays level. Four mangoes weigh 10 g, 10 g, 11 g and 17 g. Hung on the same plank, the only pivot that keeps it level sits at 12 g.",
+      "hi": "एक तख़्ता कीलक पर टिका है। बाईं ओर 10 सेमी पर दो 1 किलो के बाट लटके हैं और दाईं ओर भी दो, और तख़्ता सीधा रहता है। चार आम 10 ग्राम, 10 ग्राम, 11 ग्राम और 17 ग्राम के हैं। उसी तख़्ते पर लटकाने पर सिर्फ़ 12 ग्राम वाला कीलक तख़्ता सीधा रखता है।"
+     },
+     "question": {
+      "en": "Why does the data balance at 12 when the middle of 10 and 17 is 13.5?",
+      "hi": "जब 10 और 17 का बीच 13.5 है, तो डेटा 12 पर क्यों संतुलित होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Where the mean sits",
+      "hi": "माध्य कहाँ बैठता है"
+     },
+     "plain": {
+      "en": "In my own sentence: the mean is the value where the gaps below it add up to the same total as the gaps above it, which is why it is not always halfway between the smallest and the largest.",
+      "hi": "मेरे अपने वाक्य में: माध्य वह मान है जहाँ उससे नीचे के अंतरालों का जोड़ ऊपर के अंतरालों के जोड़ के बराबर होता है, इसीलिए वह सबसे छोटे और सबसे बड़े के ठीक बीच में हमेशा नहीं होता।"
+     },
+     "body": [
+      {
+       "en": "The mean of n values is their sum divided by n. For 3 and 7 that is 10 ÷ 2 = 5, exactly halfway, because the two gaps are equal.",
+       "hi": "n मानों का माध्य उनका जोड़ n से बाँटकर आता है। 3 और 7 के लिए वह 10 ÷ 2 = 5 है, ठीक बीच में, क्योंकि दोनों अंतर बराबर हैं।"
+      },
+      {
+       "en": "With more values the balancing still holds. For 2, 4 and 9 the mean is 15 ÷ 3 = 5: the gaps below are 3 and 1, totalling 4, and the gap above is 4.",
+       "hi": "ज़्यादा मानों पर भी संतुलन बना रहता है। 2, 4 और 9 का माध्य 15 ÷ 3 = 5 है: नीचे के अंतर 3 और 1 हैं, जोड़ 4, और ऊपर का अंतर 4।"
+      },
+      {
+       "en": "So the mean is not the midpoint of the two extremes: 2 and 9 have midpoint 5.5, but the mean is 5, because the value 4 pulls it towards the low side.",
+       "hi": "इसलिए माध्य दोनों सिरों का मध्य-बिंदु नहीं है: 2 और 9 का मध्य-बिंदु 5.5 है, पर माध्य 5 है, क्योंकि मान 4 उसे नीचे की ओर खींचता है।"
+      },
+      {
+       "en": "There is only one balancing point. Move it up and every gap below grows while every gap above shrinks, so the two totals can no longer match; move it down and the opposite happens.",
+       "hi": "संतुलन बिंदु एक ही है। उसे ऊपर खिसकाओ तो नीचे का हर अंतर बढ़ता है और ऊपर का हर अंतर घटता है, इसलिए दोनों जोड़ फिर बराबर नहीं रह सकते; नीचे खिसकाओ तो उलटा होता है।"
+      },
+      {
+       "en": "The mean can also be read as a fair share: if all the values were levelled out, every one of them would sit at the mean.",
+       "hi": "माध्य को बराबर बाँटने के रूप में भी पढ़ा जा सकता है: अगर सारे मान बराबर कर दिए जाएँ, तो हर एक माध्य पर आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A dot plot: the mean as a balance point",
+      "hi": "बिंदु-चित्र: संतुलन बिंदु के रूप में माध्य"
+     },
+     "svg": "<svg viewBox=\"0 0 360 240\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"30\" y1=\"150\" x2=\"336\" y2=\"150\" stroke=\"#8C8271\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"150\" x2=\"30\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"60\" y1=\"150\" x2=\"60\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"90\" y1=\"150\" x2=\"90\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"120\" y1=\"150\" x2=\"120\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"180\" y1=\"150\" x2=\"180\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"210\" y1=\"150\" x2=\"210\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"240\" y1=\"150\" x2=\"240\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"270\" y1=\"150\" x2=\"270\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"300\" y1=\"150\" x2=\"300\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><line x1=\"330\" y1=\"150\" x2=\"330\" y2=\"156\" stroke=\"#8C8271\" stroke-width=\"1.1\"/><text data-t=\"a8\" x=\"30\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"a10\" x=\"90\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"a12\" x=\"150\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"a14\" x=\"210\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"a16\" x=\"270\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"a18\" x=\"330\" y=\"172\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"150\" y1=\"62\" x2=\"150\" y2=\"146\" stroke=\"#8C3B2A\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><circle cx=\"90\" cy=\"138\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"90\" cy=\"124\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"120\" cy=\"138\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"300\" cy=\"138\" r=\"4.2\" fill=\"#3B5BA5\"/><text data-t=\"mean\" x=\"150\" y=\"52\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"lhs\" x=\"92\" y=\"196\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"rhs\" x=\"268\" y=\"196\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"d10\" x=\"90\" y=\"116\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"d11\" x=\"120\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"d17\" x=\"300\" y=\"132\" font-size=\"12\" font-weight=\"700\" fill=\"#3B5BA5\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"222\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "10, 10, 11 and 17: mean 12",
+       "hi": "10, 10, 11 और 17: माध्य 12"
+      },
+      "mean": {
+       "en": "mean = 12",
+       "hi": "माध्य = 12"
+      },
+      "lhs": {
+       "en": "below: 2+2+1 = 5",
+       "hi": "नीचे: 2+2+1 = 5"
+      },
+      "rhs": {
+       "en": "above: 5",
+       "hi": "ऊपर: 5"
+      },
+      "d10": {
+       "en": "10",
+       "hi": "10"
+      },
+      "d11": {
+       "en": "11",
+       "hi": "11"
+      },
+      "d17": {
+       "en": "17",
+       "hi": "17"
+      },
+      "a8": {
+       "en": "8",
+       "hi": "8"
+      },
+      "a10": {
+       "en": "10",
+       "hi": "10"
+      },
+      "a12": {
+       "en": "12",
+       "hi": "12"
+      },
+      "a14": {
+       "en": "14",
+       "hi": "14"
+      },
+      "a16": {
+       "en": "16",
+       "hi": "16"
+      },
+      "a18": {
+       "en": "18",
+       "hi": "18"
+      },
+      "note": {
+       "en": "dot plot; the balance point is 12",
+       "hi": "बिंदु-चित्र; संतुलन बिंदु 12 है"
+      }
+     },
+     "caption": {
+      "en": "A dot plot of the values 10, 10, 11 and 17 on a number line from 8 to 18, with a dashed line at the mean 12, the total gap below the mean marked 2+2+1 = 5 and the gap above marked 5.",
+      "hi": "8 से 18 तक की संख्या रेखा पर 10, 10, 11 और 17 का बिंदु-चित्र, माध्य 12 पर बिंदुदार रेखा, माध्य के नीचे का कुल अंतर 2+2+1 = 5 और ऊपर का अंतर 5 लिखा।"
+     },
+     "alt": {
+      "en": "A dot plot of four values with the mean line at 12 and equal total gaps of 5 on each side.",
+      "hi": "चार मानों का बिंदु-चित्र, माध्य रेखा 12 पर और दोनों ओर 5 का बराबर कुल अंतर।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch05-mean",
+     "before": {
+      "en": "Kabir scored 12, 18, 25 and 15 in four matches. Find where the mean sits, then add a fifth score of 40 and find the new mean.",
+      "hi": "कबीर ने चार मैचों में 12, 18, 25 और 15 रन बनाए। माध्य कहाँ बैठता है वह निकालो, फिर पाँचवाँ स्कोर 40 जोड़कर नया माध्य निकालो।"
+     },
+     "after": {
+      "en": "The four scores total 70, so the mean was 17.5, with the gaps below (5.5 and 2.5) balancing the gap above (7.5). Adding 40 made the total 110 over five scores, so the mean rose to 22, and dragging that bar down to 10 pulled the mean back below 17.5.",
+      "hi": "चारों स्कोर का जोड़ 70 है, इसलिए माध्य 17.5 था, नीचे के अंतर (5.5 और 2.5) ऊपर के अंतर (7.5) को संतुलित करते थे। 40 जोड़ने पर जोड़ 110 और स्कोर पाँच हो गए, इसलिए माध्य 22 तक बढ़ा, और उस दंड को 10 तक नीचे खींचने पर माध्य फिर 17.5 से नीचे आ गया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Kabir's four scores are 12, 18, 25 and 15. Find the mean, then find the mean after a fifth score of 40.",
+      "hi": "कबीर के चार स्कोर 12, 18, 25 और 15 हैं। माध्य निकालो, फिर 40 का पाँचवाँ स्कोर जोड़ने के बाद का माध्य निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Add the four scores: 12 + 18 + 25 + 15 = 70.",
+       "hi": "चारों स्कोर जोड़ो: 12 + 18 + 25 + 15 = 70।"
+      },
+      {
+       "en": "Divide by the count: 70 ÷ 4 = 17.5.",
+       "hi": "संख्या से बाँटो: 70 ÷ 4 = 17.5।"
+      },
+      {
+       "en": "Add the fifth score: 70 + 40 = 110, and 110 ÷ 5 = 22.",
+       "hi": "पाँचवाँ स्कोर जोड़ो: 70 + 40 = 110, और 110 ÷ 5 = 22।"
+      },
+      {
+       "en": "40 is far above 17.5, so it pulls the mean up from 17.5 to 22.",
+       "hi": "40, 17.5 से बहुत ऊपर है, इसलिए वह माध्य को 17.5 से 22 तक ऊपर खींचता है।"
+      }
+     ],
+     "answer": {
+      "en": "17.5 for the four matches, then 22 for the five.",
+      "hi": "चार मैचों के लिए 17.5, फिर पाँच के लिए 22।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the four-match mean alone.",
+       "hi": "अब सिर्फ़ चार मैचों का माध्य।"
+      },
+      "shown": [
+       {
+        "en": "17.5 runs",
+        "hi": "17.5 रन"
+       },
+       {
+        "en": "17 runs",
+        "hi": "17 रन"
+       },
+       {
+        "en": "18 runs",
+        "hi": "18 रन"
+       },
+       {
+        "en": "22 runs",
+        "hi": "22 रन"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c05-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the mean of 12, 18, 25 and 15?",
+        "hi": "12, 18, 25 और 15 का माध्य क्या है?"
+       },
+       "options": [
+        {
+         "en": "22.0",
+         "hi": "22.0"
+        },
+        {
+         "en": "17.5",
+         "hi": "17.5"
+        },
+        {
+         "en": "17.0",
+         "hi": "17.0"
+        },
+        {
+         "en": "18.0",
+         "hi": "18.0"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "22 is the mean after adding 40.",
+         "hi": "22, 40 जोड़ने के बाद का माध्य है।"
+        },
+        {
+         "en": "Right: 70 ÷ 4.",
+         "hi": "सही: 70 ÷ 4।"
+        },
+        {
+         "en": "17 rounds the mean down.",
+         "hi": "17 माध्य को नीचे गोल करता है।"
+        },
+        {
+         "en": "18 rounds it up.",
+         "hi": "18 उसे ऊपर गोल करता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c05-t01-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 2, 4 and 9?",
+       "hi": "2, 4 और 9 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 is the largest value.",
+        "hi": "9 सबसे बड़ा मान है।"
+       },
+       {
+        "en": "Right: 15 ÷ 3 = 5.",
+        "hi": "सही: 15 ÷ 3 = 5।"
+       },
+       {
+        "en": "6 is the middle of 3 and 9.",
+        "hi": "6, 3 और 9 का बीच है।"
+       },
+       {
+        "en": "7 is the middle of 5 and 9.",
+        "hi": "7, 5 और 9 का बीच है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Add the three values, then divide by three.",
+      "hi": "तीनों मान जोड़ो, फिर तीन से बाँटो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The mean is always halfway between the smallest and the largest value.",
+      "hi": "माध्य हमेशा सबसे छोटे और सबसे बड़े मान के ठीक बीच में होता है।"
+     },
+     "right": {
+      "en": "That holds for two values, and for sets that are symmetric, but not in general: 2, 4 and 9 have mean 5, not 5.5.",
+      "hi": "यह दो मानों पर और सममित समूहों पर सही है, पर हमेशा नहीं: 2, 4 और 9 का माध्य 5 है, 5.5 नहीं।"
+     },
+     "why": {
+      "en": "The mean is fixed by the total, not by the two ends. In 2, 4 and 9 the value 4 sits close below the middle, so the balance point has to move down to keep the gaps equal: below it are 3 and 1, four in all, and above it is the single gap of 4. Change only the largest value and the mean does move halfway with it, which is why the halfway rule feels right for two values and fails once a third value crowds one side.",
+      "hi": "माध्य कुल जोड़ से तय होता है, दोनों सिरों से नहीं। 2, 4 और 9 में मान 4 बीच के थोड़ा नीचे है, इसलिए अंतर बराबर रखने के लिए संतुलन बिंदु नीचे आना पड़ता है: उसके नीचे 3 और 1 हैं, कुल चार, और ऊपर 4 का एक अंतर। सिर्फ़ सबसे बड़ा मान बदलो तो माध्य उसके साथ आधा खिसकता है, इसीलिए आधे-आधे का नियम दो मानों पर ठीक लगता है और तीसरा मान एक ओर भीड़ बना दे तो टूट जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Mean = sum ÷ count.",
+       "hi": "माध्य = जोड़ ÷ संख्या।"
+      },
+      {
+       "en": "At the mean the gaps below and above have equal totals.",
+       "hi": "माध्य पर नीचे और ऊपर के अंतरालों के जोड़ बराबर होते हैं।"
+      },
+      {
+       "en": "The mean is not always halfway between the extremes.",
+       "hi": "माध्य सिरों के बीच हमेशा नहीं होता।"
+      },
+      {
+       "en": "Only one value balances a set of data.",
+       "hi": "किसी डेटा को सिर्फ़ एक ही मान संतुलित करता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why does the data balance at 12 when the middle of 10 and 17 is 13.5?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: जब 10 और 17 का बीच 13.5 है, तो डेटा 12 पर क्यों संतुलित होता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c05-t01-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 3 and 7?",
+       "hi": "3 और 7 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "8 is the gap, not the mean.",
+        "hi": "8 अंतर है, माध्य नहीं।"
+       },
+       {
+        "en": "Right: 10 ÷ 2.",
+        "hi": "सही: 10 ÷ 2।"
+       },
+       {
+        "en": "4 is one below.",
+        "hi": "4 एक कम है।"
+       },
+       {
+        "en": "6 is one above.",
+        "hi": "6 एक ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 2, 4 and 9?",
+       "hi": "2, 4 और 9 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 is the largest value.",
+        "hi": "9 सबसे बड़ा मान है।"
+       },
+       {
+        "en": "Right: 15 ÷ 3.",
+        "hi": "सही: 15 ÷ 3।"
+       },
+       {
+        "en": "6 is not the balance point.",
+        "hi": "6 संतुलन बिंदु नहीं है।"
+       },
+       {
+        "en": "7 is halfway between 5 and 9.",
+        "hi": "7, 5 और 9 का बीच है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Is the mean always halfway between the smallest and the largest value?",
+       "hi": "क्या माध्य हमेशा सबसे छोटे और सबसे बड़े मान के ठीक बीच में होता है?"
+      },
+      "options": [
+       {
+        "en": "only for 3",
+        "hi": "सिर्फ़ 3 के"
+       },
+       {
+        "en": "not always",
+        "hi": "हमेशा नहीं"
+       },
+       {
+        "en": "yes always",
+        "hi": "हाँ हमेशा"
+       },
+       {
+        "en": "only for 2",
+        "hi": "सिर्फ़ 2 के"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Three values often break it.",
+        "hi": "तीन मान अक्सर इसे तोड़ देते हैं।"
+       },
+       {
+        "en": "Right: 2, 4 and 9 have mean 5.",
+        "hi": "सही: 2, 4 और 9 का माध्य 5 है।"
+       },
+       {
+        "en": "A third value can crowd one side.",
+        "hi": "तीसरा मान एक ओर भीड़ बना सकता है।"
+       },
+       {
+        "en": "It also holds for symmetric sets.",
+        "hi": "सममित समूहों पर भी सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For 10, 10, 11 and 17 the mean is 12. The total gap below 12 is …",
+       "hi": "10, 10, 11 और 17 का माध्य 12 है। 12 के नीचे का कुल अंतर है …"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "7 is not a gap total.",
+        "hi": "7 कोई अंतर-जोड़ नहीं है।"
+       },
+       {
+        "en": "Right: 2 + 2 + 1.",
+        "hi": "सही: 2 + 2 + 1।"
+       },
+       {
+        "en": "4 leaves out one of the 10s.",
+        "hi": "4 में एक 10 छूट जाता है।"
+       },
+       {
+        "en": "6 is the gap above the mean.",
+        "hi": "6 माध्य के ऊपर का अंतर है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "And the gap above 12 is …",
+       "hi": "और 12 के ऊपर का अंतर है …"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "7 is not a gap total.",
+        "hi": "7 कोई अंतर-जोड़ नहीं है।"
+       },
+       {
+        "en": "Right: 17 − 12 = 5.",
+        "hi": "सही: 17 − 12 = 5।"
+       },
+       {
+        "en": "4 is the gap below.",
+        "hi": "4 नीचे का अंतर है।"
+       },
+       {
+        "en": "6 is the distance to the far end.",
+        "hi": "6 दूर के सिरे की दूरी है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Is there a second value that balances 10, 10, 11 and 17?",
+       "hi": "क्या कोई दूसरा मान 10, 10, 11 और 17 को संतुलित करता है?"
+      },
+      "options": [
+       {
+        "en": "yes, many do",
+        "hi": "हाँ, कई हैं"
+       },
+       {
+        "en": "no, only one",
+        "hi": "नहीं, एक ही"
+       },
+       {
+        "en": "yes, 11 also",
+        "hi": "हाँ, 11 भी"
+       },
+       {
+        "en": "yes, 13 also",
+        "hi": "हाँ, 13 भी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only one value works.",
+        "hi": "सिर्फ़ एक ही मान काम करता है।"
+       },
+       {
+        "en": "Right: moving the pivot breaks the balance.",
+        "hi": "सही: कीलक खिसकाने से संतुलन टूटता है।"
+       },
+       {
+        "en": "At 11 the gaps are 2 below and 6 above.",
+        "hi": "11 पर नीचे 2 और ऊपर 6 का अंतर है।"
+       },
+       {
+        "en": "At 13 the gaps are 6.5 below and 4 above.",
+        "hi": "13 पर नीचे 6.5 और ऊपर 4 का अंतर है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 4, 11 and 15?",
+       "hi": "4, 11 और 15 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "30 is the total, not the mean.",
+        "hi": "30 जोड़ है, माध्य नहीं।"
+       },
+       {
+        "en": "Right: 30 ÷ 3.",
+        "hi": "सही: 30 ÷ 3।"
+       },
+       {
+        "en": "12 is the middle of 9 and 15.",
+        "hi": "12, 9 और 15 का बीच है।"
+       },
+       {
+        "en": "15 is the largest value.",
+        "hi": "15 सबसे बड़ा मान है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t01-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If every value in a set is the same, the mean is …",
+       "hi": "अगर किसी समूह का हर मान एक जैसा हो, तो माध्य है …"
+      },
+      "options": [
+       {
+        "en": "double it",
+        "hi": "दुगुना"
+       },
+       {
+        "en": "that value",
+        "hi": "वही मान"
+       },
+       {
+        "en": "nothing",
+        "hi": "शून्य"
+       },
+       {
+        "en": "the count",
+        "hi": "संख्या"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nothing doubles here.",
+        "hi": "यहाँ कुछ दुगुना नहीं होता।"
+       },
+       {
+        "en": "Right: the gaps are all zero.",
+        "hi": "सही: सारे अंतर शून्य हैं।"
+       },
+       {
+        "en": "Zero is only the gaps.",
+        "hi": "शून्य सिर्फ़ अंतर हैं।"
+       },
+       {
+        "en": "The count is how many values.",
+        "hi": "संख्या यह बताती है कि कितने मान हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "How new values change the mean and the median",
+    "hi": "नए मान माध्य और माध्यिका को कैसे बदलते हैं"
+   },
+   "short": {
+    "en": "A new value above the mean pulls the mean up, a value below pulls it down, and a value equal to the mean leaves it where it was. Two new values that are equally far above and below the mean cancel out and leave it unchanged. Adding the same fixed number to every value adds that number to the mean, and multiplying every value multiplies the mean. The median reacts differently: it only moves when the new value crosses the middle, so adding a value above the median raises it to the average of the two middle values, while adding a very large value barely moves it.",
+    "hi": "माध्य से ऊपर का नया मान माध्य को ऊपर खींचता है, नीचे का नीचे, और माध्य के बराबर मान उसे जहाँ था वहीं छोड़ देता है। माध्य से उतने ही ऊपर और उतने ही नीचे के दो मान एक-दूसरे को काटकर माध्य को वही रखते हैं। हर मान में एक ही तय संख्या जोड़ने पर माध्य में वही संख्या जुड़ जाती है, और हर मान को गुणा करने पर माध्य भी उतना गुणा हो जाता है। माध्यिका अलग तरह से हिलती है: वह तभी खिसकती है जब नया मान बीच को पार करे, इसलिए माध्यिका से ऊपर का मान उसे दो बीच के मानों के औसत तक बढ़ा देता है, जबकि बहुत बड़ा मान उसे मुश्किल से हिलाता है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Predict whether a new value raises, lowers or keeps the mean.",
+     "hi": "बताना कि नया मान माध्य को बढ़ाएगा, घटाएगा या वही रखेगा।"
+    },
+    {
+     "en": "Say what adding or multiplying every value does to the mean.",
+     "hi": "बताना कि हर मान में जोड़ने या गुणा करने से माध्य को क्या होता है।"
+    },
+    {
+     "en": "Say when a new value moves the median and by how much.",
+     "hi": "बताना कि नया मान माध्यिका को कब और कितना हिलाता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "माध्य",
+     "gloss": {
+      "en": "the sum divided by the count",
+      "hi": "जोड़ बाँटा गया संख्या से"
+     }
+    },
+    {
+     "en": "median",
+     "hi": "माध्यिका",
+     "gloss": {
+      "en": "the middle value in order",
+      "hi": "क्रम में बीच का मान"
+     }
+    },
+    {
+     "en": "dot plot",
+     "hi": "बिंदु-चित्र",
+     "gloss": {
+      "en": "values marked as dots on a line",
+      "hi": "रेखा पर बिंदुओं के रूप में मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c05-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "For 10, 10, 11 and 17 the mean is 12. What is the total gap above 12?",
+       "hi": "10, 10, 11 और 17 का माध्य 12 है। 12 के ऊपर का कुल अंतर क्या है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "7 is not a gap here.",
+        "hi": "7 यहाँ कोई अंतर नहीं है।"
+       },
+       {
+        "en": "Right: 17 − 12.",
+        "hi": "सही: 17 − 12।"
+       },
+       {
+        "en": "4 is the gap below.",
+        "hi": "4 नीचे का अंतर है।"
+       },
+       {
+        "en": "6 is not a gap here.",
+        "hi": "6 यहाँ कोई अंतर नहीं है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.1 The mean as a balance point",
+      "hi": "5.1 संतुलन बिंदु के रूप में माध्य"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Three children have 4, 6 and 8 marbles, so the mean is 6 and the median is also 6. A friend gives them 12 more marbles to one child and none to another. The mean stays exactly where it was, because 12 above the mean and 0 below it cancel out, but the median does not stay put.",
+      "hi": "तीन बच्चों के पास 4, 6 और 8 कंचे हैं, इसलिए माध्य 6 है और माध्यिका भी 6। एक दोस्त एक बच्चे को 12 कंचे और देता है और दूसरे को कोई नहीं। माध्य ठीक वहीं रहता है, क्योंकि माध्य से 12 ऊपर और 0 नीचे एक-दूसरे को काट देते हैं, पर माध्यिका वहीं नहीं रुकती।"
+     },
+     "question": {
+      "en": "How can the mean stay still while the median moves?",
+      "hi": "माध्य कैसे वहीं रह सकता है जबकि माध्यिका हिल जाए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two measures, two habits",
+      "hi": "दो माप, दो आदतें"
+     },
+     "plain": {
+      "en": "In my own sentence: the mean follows the total, so any value far from it moves it, while the median only counts positions, so it moves only when the middle of the order changes.",
+      "hi": "मेरे अपने वाक्य में: माध्य कुल जोड़ के पीछे चलता है, इसलिए उससे दूर का कोई भी मान उसे हिला देता है, जबकि माध्यिका सिर्फ़ जगह गिनती है, इसलिए वह तभी हिलती है जब क्रम का बीच बदले।"
+     },
+     "body": [
+      {
+       "en": "The mean is the total divided by the count, so a new value above the mean raises the total by more than it raises the count, and the mean goes up. A value below the mean does the opposite.",
+       "hi": "माध्य कुल जोड़ बाँटा गया संख्या से है, इसलिए माध्य से ऊपर का नया मान जोड़ को संख्या से ज़्यादा बढ़ाता है और माध्य ऊपर जाता है। माध्य से नीचे का मान उलटा करता है।"
+      },
+      {
+       "en": "A value equal to the mean leaves the mean unchanged, and two new values equally far above and below the mean cancel: one raises the total by d and the other lowers it by d.",
+       "hi": "माध्य के बराबर मान माध्य को वही रखता है, और माध्य से उतने ही ऊपर और उतने ही नीचे के दो मान एक-दूसरे को काट देते हैं: एक जोड़ को d से बढ़ाता है और दूसरा d से घटाता है।"
+      },
+      {
+       "en": "Adding a fixed number to every value adds that number to the mean, because the total grows by that number times the count. Multiplying every value multiplies the mean by the same factor.",
+       "hi": "हर मान में एक तय संख्या जोड़ने पर माध्य में वही संख्या जुड़ जाती है, क्योंकि जोड़ उस संख्या गुणा संख्या-भर बढ़ता है। हर मान को गुणा करने पर माध्य भी उतने ही गुणक से गुणा हो जाता है।"
+      },
+      {
+       "en": "The median counts positions, not sizes. With five values in order the median is the third; add a value above the old median and the old median is no longer in the middle, so the median becomes the average of the two middle values.",
+       "hi": "माध्यिका नाप नहीं, जगह गिनती है। क्रम में पाँच मानों की माध्यिका तीसरा मान है; पुरानी माध्यिका से ऊपर का मान जोड़ो तो पुरानी माध्यिका बीच में नहीं रहती, इसलिए माध्यिका दो बीच के मानों का औसत बन जाती है।"
+      },
+      {
+       "en": "That is why one very large value can drag the mean a long way while the median hardly moves: the mean feels the size, the median only feels the position.",
+       "hi": "इसीलिए एक बहुत बड़ा मान माध्य को बहुत दूर खींच सकता है जबकि माध्यिका मुश्किल से हिलती है: माध्य नाप महसूस करता है, माध्यिका सिर्फ़ जगह।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two dot plots: adding 17 moves the mean",
+      "hi": "दो बिंदु-चित्र: 17 जोड़ने से माध्य खिसकता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 284\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"30\" y1=\"104\" x2=\"336\" y2=\"104\" stroke=\"#8C8271\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"204\" x2=\"336\" y2=\"204\" stroke=\"#8C8271\" stroke-width=\"1.5\"/><line x1=\"30.0\" y1=\"204\" x2=\"30.0\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x0\" x=\"30.0\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"92.5\" y1=\"204\" x2=\"92.5\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x5\" x=\"92.5\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"155.0\" y1=\"204\" x2=\"155.0\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x10\" x=\"155.0\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"217.5\" y1=\"204\" x2=\"217.5\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x15\" x=\"217.5\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"280.0\" y1=\"204\" x2=\"280.0\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x20\" x=\"280.0\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"342.5\" y1=\"204\" x2=\"342.5\" y2=\"210\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><text data-t=\"x25\" x=\"342.5\" y=\"226\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><line x1=\"167.5\" y1=\"56\" x2=\"167.5\" y2=\"100\" stroke=\"#8C3B2A\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><circle cx=\"92.5\" cy=\"94\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"92.5\" cy=\"82\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"155\" cy=\"94\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"330\" cy=\"94\" r=\"4.2\" fill=\"#3B5BA5\"/><line x1=\"182.5\" y1=\"156\" x2=\"182.5\" y2=\"200\" stroke=\"#8C3B2A\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><circle cx=\"92.5\" cy=\"194\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"92.5\" cy=\"182\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"155\" cy=\"194\" r=\"4.2\" fill=\"#3B5BA5\"/><circle cx=\"242.5\" cy=\"194\" r=\"4.2\" fill=\"#1C6B4A\"/><circle cx=\"330\" cy=\"194\" r=\"4.2\" fill=\"#3B5BA5\"/><text data-t=\"m1\" x=\"167.5\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"m2\" x=\"182.5\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"new\" x=\"242.5\" y=\"182\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"med\" x=\"180\" y=\"246\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"270\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "dot plots, same scale",
+       "hi": "बिंदु-चित्र, एक ही पैमाना"
+      },
+      "m1": {
+       "en": "mean 11",
+       "hi": "माध्य 11"
+      },
+      "m2": {
+       "en": "mean 12.2",
+       "hi": "माध्य 12.2"
+      },
+      "new": {
+       "en": "17 added",
+       "hi": "17 जोड़ा"
+      },
+      "med": {
+       "en": "median 7.5 then 10",
+       "hi": "माध्यिका 7.5, फिर 10"
+      },
+      "note": {
+       "en": "a value above the mean pulls it up",
+       "hi": "माध्य से ऊपर का मान उसे ऊपर खींचता है"
+      },
+      "x0": {
+       "en": "0",
+       "hi": "0"
+      },
+      "x5": {
+       "en": "5",
+       "hi": "5"
+      },
+      "x10": {
+       "en": "10",
+       "hi": "10"
+      },
+      "x15": {
+       "en": "15",
+       "hi": "15"
+      },
+      "x20": {
+       "en": "20",
+       "hi": "20"
+      },
+      "x25": {
+       "en": "25",
+       "hi": "25"
+      }
+     },
+     "caption": {
+      "en": "Two dot plots on the same scale. The upper one shows 5, 5, 10 and 24 with the mean marked at 11; the lower one adds a green 17 and the mean has moved right to 12.2.",
+      "hi": "एक ही पैमाने पर दो बिंदु-चित्र। ऊपर 5, 5, 10 और 24 हैं और माध्य 11 पर अंकित है; नीचे हरा 17 जुड़ा है और माध्य दाईं ओर 12.2 पर चला गया है।"
+     },
+     "alt": {
+      "en": "Two dot plots showing the mean shift from 11 to 12.2 when a value of 17 is added.",
+      "hi": "दो बिंदु-चित्र, जिनमें 17 जोड़ने पर माध्य 11 से 12.2 पर खिसकता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch05-effect",
+     "before": {
+      "en": "Three children have 4, 6 and 8 marbles, mean 6. Sort each card: does the mean go up, go down or stay the same?",
+      "hi": "तीन बच्चों के पास 4, 6 और 8 कंचे हैं, माध्य 6। हर कार्ड छाँटो: माध्य बढ़ता है, घटता है या वही रहता है?"
+     },
+     "after": {
+      "en": "Add 10 raised the mean to 8, add 12 and 0 kept it at 6 because the two changes cancelled, and adding a value equal to 6 also kept it at 6. Every card was sorted by comparing its new value with the mean 6, not with the largest value.",
+      "hi": "10 जोड़ने पर माध्य 8 हो गया, 12 और 0 जोड़ने पर वह 6 ही रहा क्योंकि दोनों बदलाव कट गए, और 6 के बराबर मान जोड़ने पर भी वह 6 ही रहा। हर कार्ड नए मान की तुलना माध्य 6 से करके छाँटा गया, सबसे बड़े मान से नहीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The values 5, 5, 10 and 24 have mean 11. A value 17 is added. Find the new mean, and say what happens to the median.",
+      "hi": "मान 5, 5, 10 और 24 का माध्य 11 है। 17 जोड़ा जाता है। नया माध्य निकालो, और बताओ माध्यिका को क्या होता है।"
+     },
+     "steps": [
+      {
+       "en": "The old total is 5 + 5 + 10 + 24 = 44, and 44 ÷ 4 = 11.",
+       "hi": "पुराना जोड़ 5 + 5 + 10 + 24 = 44 है, और 44 ÷ 4 = 11।"
+      },
+      {
+       "en": "Add 17 to the total: 44 + 17 = 61, and there are now five values.",
+       "hi": "जोड़ में 17 जोड़ो: 44 + 17 = 61, और अब पाँच मान हैं।"
+      },
+      {
+       "en": "61 ÷ 5 = 12.2, so the mean rose from 11 to 12.2 because 17 is above 11.",
+       "hi": "61 ÷ 5 = 12.2, इसलिए माध्य 11 से 12.2 हो गया क्योंकि 17, 11 से ऊपर है।"
+      },
+      {
+       "en": "The median was 7.5, the average of 5 and 10; in order 5, 5, 10, 17, 24 the middle is now 10, so the median rose too, but to a different place.",
+       "hi": "माध्यिका 7.5 थी, 5 और 10 का औसत; क्रम 5, 5, 10, 17, 24 में बीच का मान अब 10 है, इसलिए माध्यिका भी बढ़ी, पर अलग जगह तक।"
+      }
+     ],
+     "answer": {
+      "en": "The mean becomes 12.2 and the median becomes 10.",
+      "hi": "माध्य 12.2 हो जाता है और माध्यिका 10।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the mean alone.",
+       "hi": "अब सिर्फ़ माध्य।"
+      },
+      "shown": [
+       {
+        "en": "12.2",
+        "hi": "12.2"
+       },
+       {
+        "en": "11.0",
+        "hi": "11.0"
+       },
+       {
+        "en": "13.0",
+        "hi": "13.0"
+       },
+       {
+        "en": "12.0",
+        "hi": "12.0"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c05-t02-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "5, 5, 10 and 24 have mean 11. Add 17. What is the new mean?",
+        "hi": "5, 5, 10 और 24 का माध्य 11 है। 17 जोड़ो। नया माध्य क्या है?"
+       },
+       "options": [
+        {
+         "en": "12.0",
+         "hi": "12.0"
+        },
+        {
+         "en": "12.2",
+         "hi": "12.2"
+        },
+        {
+         "en": "11.0",
+         "hi": "11.0"
+        },
+        {
+         "en": "13.0",
+         "hi": "13.0"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "12 ignores the fifth value's share.",
+         "hi": "12 पाँचवें मान का हिस्सा छोड़ देता है।"
+        },
+        {
+         "en": "Right: 61 ÷ 5.",
+         "hi": "सही: 61 ÷ 5।"
+        },
+        {
+         "en": "11 would mean nothing changed.",
+         "hi": "11 का अर्थ है कुछ नहीं बदला।"
+        },
+        {
+         "en": "13 rounds it too far up.",
+         "hi": "13 इसे ज़्यादा ऊपर गोल करता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c05-t02-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Every value in a set is increased by 10. The mean …",
+       "hi": "समूह के हर मान में 10 जोड़ा जाता है। माध्य …"
+      },
+      "options": [
+       {
+        "en": "doubles exactly",
+        "hi": "दुगुना होता"
+       },
+       {
+        "en": "increases by 10",
+        "hi": "10 से बढ़ता"
+       },
+       {
+        "en": "increases by 20",
+        "hi": "20 से बढ़ता"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Doubling needs multiplication.",
+        "hi": "दुगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Right: the total grows by 10 per value.",
+        "hi": "सही: जोड़ हर मान पर 10 बढ़ता है।"
+       },
+       {
+        "en": "20 would need 20 added each time.",
+        "hi": "20 के लिए हर बार 20 जोड़ना पड़े।"
+       },
+       {
+        "en": "The values moved, so the mean moves.",
+        "hi": "मान हिले हैं, इसलिए माध्य भी हिलता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Compare the new total with the old total before dividing.",
+      "hi": "बाँटने से पहले नए जोड़ की पुराने जोड़ से तुलना करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A single very large value moves the mean and the median by about the same amount.",
+      "hi": "एक बहुत बड़ा मान माध्य और माध्यिका दोनों को लगभग उतना ही हिलाता है।"
+     },
+     "right": {
+      "en": "The mean can move a long way while the median barely moves, because the median counts positions and not sizes.",
+      "hi": "माध्य बहुत दूर जा सकता है जबकि माध्यिका मुश्किल से हिलती है, क्योंकि माध्यिका नाप नहीं, जगह गिनती है।"
+     },
+     "why": {
+      "en": "Take 4, 6 and 8: the mean is 6 and the median is 6. Replace 8 with 100 and the mean jumps to 36.7, while the median stays 6, because the middle of 4, 6, 100 is still 6. The mean carries the size of every value, so one huge value changes it a lot; the median only asks which value sits in the middle, and one huge value at the end does not change that. This is why a report of incomes or house prices usually gives the median as well as the mean.",
+      "hi": "4, 6 और 8 लो: माध्य 6 है और माध्यिका 6। 8 की जगह 100 रखो तो माध्य 36.7 पर कूद जाता है, जबकि माध्यिका 6 ही रहती है, क्योंकि 4, 6, 100 का बीच का मान अब भी 6 है। माध्य हर मान की नाप ढोता है, इसलिए एक बहुत बड़ा मान उसे बहुत बदल देता है; माध्यिका सिर्फ़ पूछती है कि बीच में कौन बैठा है, और सिरे पर पड़ा बहुत बड़ा मान उसे नहीं बदलता। इसीलिए आय या मकानों के दाम की रिपोर्ट में माध्य के साथ माध्यिका भी दी जाती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Above the mean pulls it up; below pulls it down.",
+       "hi": "माध्य से ऊपर ऊपर खींचता है; नीचे नीचे।"
+      },
+      {
+       "en": "Equal amounts above and below leave the mean unchanged.",
+       "hi": "ऊपर और नीचे बराबर मात्रा माध्य को वही रखती है।"
+      },
+      {
+       "en": "Adding 10 to every value adds 10 to the mean.",
+       "hi": "हर मान में 10 जोड़ने पर माध्य में 10 जुड़ता है।"
+      },
+      {
+       "en": "The median moves only when the middle of the order changes.",
+       "hi": "माध्यिका तभी हिलती है जब क्रम का बीच बदले।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can the mean stay still while the median moves?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: माध्य वहीं कैसे रह सकता है जबकि माध्यिका हिल जाए?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c05-t02-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of 5, 5, 10 and 24?",
+       "hi": "5, 5, 10 और 24 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 is too low.",
+        "hi": "9 बहुत कम है।"
+       },
+       {
+        "en": "Right: 44 ÷ 4.",
+        "hi": "सही: 44 ÷ 4।"
+       },
+       {
+        "en": "12 is the new mean after 17.",
+        "hi": "12, 17 के बाद का नया माध्य है।"
+       },
+       {
+        "en": "10 is the middle of 6 and 14.",
+        "hi": "10, 6 और 14 का बीच है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A value equal to the mean is added. The mean …",
+       "hi": "माध्य के बराबर मान जोड़ा जाता है। माध्य …"
+      },
+      "options": [
+       {
+        "en": "doubles itself",
+        "hi": "दुगुना हो"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहता"
+       },
+       {
+        "en": "goes up by it",
+        "hi": "बढ़ जाता"
+       },
+       {
+        "en": "goes down by it",
+        "hi": "घट जाता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Doubling needs multiplication.",
+        "hi": "दुगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Right: the new value adds its own share.",
+        "hi": "सही: नया मान अपना हिस्सा जोड़ता है।"
+       },
+       {
+        "en": "Nothing is above the mean.",
+        "hi": "कुछ भी माध्य से ऊपर नहीं है।"
+       },
+       {
+        "en": "Nothing is below the mean.",
+        "hi": "कुछ भी माध्य से नीचे नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Every value in a set is doubled. The mean …",
+       "hi": "समूह के हर मान को दुगुना किया जाता है। माध्य …"
+      },
+      "options": [
+       {
+        "en": "rises by two",
+        "hi": "दो से बढ़ता"
+       },
+       {
+        "en": "doubles too",
+        "hi": "दुगुना होता"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहता"
+       },
+       {
+        "en": "halves itself",
+        "hi": "आधा होता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two is added, not doubled.",
+        "hi": "दो जोड़ा जाता है, दुगुना नहीं।"
+       },
+       {
+        "en": "Right: the total doubles.",
+        "hi": "सही: जोड़ दुगुना होता है।"
+       },
+       {
+        "en": "The values changed, so the mean changes.",
+        "hi": "मान बदले हैं, इसलिए माध्य बदलता है।"
+       },
+       {
+        "en": "Halving needs division.",
+        "hi": "आधा होने के लिए भाग चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the median of 4, 7, 8, 12 and 14?",
+       "hi": "4, 7, 8, 12 और 14 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 is the gap at the low end.",
+        "hi": "5 नीचे का अंतर है।"
+       },
+       {
+        "en": "9 is the mean of 8 and 10.",
+        "hi": "9, 8 और 10 का माध्य है।"
+       },
+       {
+        "en": "Right: the third of five.",
+        "hi": "सही: पाँच में तीसरा।"
+       },
+       {
+        "en": "7 is the second value.",
+        "hi": "7 दूसरा मान है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Now 11 is added to that set. The median becomes …",
+       "hi": "अब उस समूह में 11 जोड़ा जाता है। माध्यिका हो जाती है …"
+      },
+      "options": [
+       {
+        "en": "8.5",
+        "hi": "8.5"
+       },
+       {
+        "en": "9.0",
+        "hi": "9.0"
+       },
+       {
+        "en": "9.5",
+        "hi": "9.5"
+       },
+       {
+        "en": "8.0",
+        "hi": "8.0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "11 is the new value, not the median.",
+        "hi": "11 नया मान है, माध्यिका नहीं।"
+       },
+       {
+        "en": "9 is not an average here.",
+        "hi": "9 यहाँ औसत नहीं है।"
+       },
+       {
+        "en": "Right: the average of 8 and 11.",
+        "hi": "सही: 8 और 11 का औसत।"
+       },
+       {
+        "en": "8 was the median before.",
+        "hi": "8 पहले माध्यिका थी।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The median of 4, 6 and 8 is 6. A bigger value, 20, is added. The median …",
+       "hi": "4, 6 और 8 की माध्यिका 6 है। एक बड़ा मान 20 जोड़ा जाता है। माध्यिका …"
+      },
+      "options": [
+       {
+        "en": "stays put",
+        "hi": "वही रहता"
+       },
+       {
+        "en": "is doubled",
+        "hi": "दुगुना हो"
+       },
+       {
+        "en": "goes up",
+        "hi": "बढ़ जाता"
+       },
+       {
+        "en": "goes down",
+        "hi": "घट जाता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The middle of the order has moved.",
+        "hi": "क्रम का बीच बदल गया है।"
+       },
+       {
+        "en": "Doubling needs multiplication.",
+        "hi": "दुगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Right: the middle shifts towards the new value.",
+        "hi": "सही: बीच नए मान की ओर खिसकता है।"
+       },
+       {
+        "en": "A large value cannot lower it.",
+        "hi": "बड़ा मान उसे घटा नहीं सकता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "One value 3 above the mean and one 3 below are both added. The mean …",
+       "hi": "माध्य से 3 ऊपर और 3 नीचे के दो मान जोड़े जाते हैं। माध्य …"
+      },
+      "options": [
+       {
+        "en": "goes down by 3",
+        "hi": "घट जाता"
+       },
+       {
+        "en": "gets doubled",
+        "hi": "दुगुना हो"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहता"
+       },
+       {
+        "en": "goes up by 3",
+        "hi": "बढ़ जाता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The upper value pulls up too.",
+        "hi": "ऊपर का मान भी ऊपर खींचता है।"
+       },
+       {
+        "en": "Doubling needs multiplication.",
+        "hi": "दुगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Right: the two changes cancel.",
+        "hi": "सही: दोनों बदलाव कट जाते हैं।"
+       },
+       {
+        "en": "The lower value pulls down too.",
+        "hi": "नीचे का मान भी नीचे खींचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t02-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Replace 8 with 100 in the set 4, 6, 8. Which measure changes most?",
+       "hi": "समूह 4, 6, 8 में 8 की जगह 100 रखो। कौन-सा माप सबसे ज़्यादा बदलता है?"
+      },
+      "options": [
+       {
+        "en": "both equally",
+        "hi": "दोनों ही"
+       },
+       {
+        "en": "neither one",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "the mean",
+        "hi": "माध्य ही"
+       },
+       {
+        "en": "the median",
+        "hi": "माध्यिका"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only the mean carries the size.",
+        "hi": "सिर्फ़ माध्य नाप ढोता है।"
+       },
+       {
+        "en": "The mean certainly moves.",
+        "hi": "माध्य ज़रूर हिलता है।"
+       },
+       {
+        "en": "Right: 6 becomes 36.7.",
+        "hi": "सही: 6 से 36.7 हो जाता है।"
+       },
+       {
+        "en": "The median stays 6.",
+        "hi": "माध्यिका 6 ही रहती है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "Finding the middle: the median",
+    "hi": "बीच का मान ढूँढना: माध्यिका"
+   },
+   "short": {
+    "en": "The median is the middle value once the data is in order. With an odd count it is the one value in the middle: seven heights in order put the fourth at 147 cm, with three shorter and three taller. With an even count there is no single middle, so the median is the average of the two middle values: 2, 4, 6 and 10 give 5. A frequency table shortens the work: the 36 family sizes have their median at the average of the 18th and 19th values, and adding frequencies 3 + 11 = 14 then + 9 = 23 shows those positions both hold 5, so the median is 5 without writing out 36 numbers.",
+    "hi": "क्रम में लगाने के बाद बीच का मान माध्यिका है। विषम संख्या में वह बीच का एक मान होता है: सात लंबाइयाँ क्रम में लगाने पर चौथी 147 सेमी आती है, तीन उससे छोटी और तीन बड़ी। सम संख्या में बीच का एक मान नहीं होता, इसलिए माध्यिका दो बीच के मानों का औसत होती है: 2, 4, 6 और 10 का 5। बारंबारता तालिका काम छोटा कर देती है: 36 परिवारों की माध्यिका 18वें और 19वें मान का औसत है, और बारंबारताएँ जोड़ते हुए 3 + 11 = 14 फिर + 9 = 23 दिखाता है कि ये दोनों जगह 5 पर हैं, इसलिए 36 संख्याएँ लिखे बिना माध्यिका 5 है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the median of an odd or even set of values.",
+     "hi": "विषम या सम संख्या के मानों की माध्यिका निकालना।"
+    },
+    {
+     "en": "Read a median from a frequency table.",
+     "hi": "बारंबारता तालिका से माध्यिका पढ़ना।"
+    },
+    {
+     "en": "Say what does and does not move the median.",
+     "hi": "बताना कि माध्यिका को क्या हिलाता है और क्या नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "median",
+     "hi": "माध्यिका",
+     "gloss": {
+      "en": "the middle value in order",
+      "hi": "क्रम में बीच का मान"
+     }
+    },
+    {
+     "en": "frequency",
+     "hi": "बारंबारता",
+     "gloss": {
+      "en": "how often a value occurs",
+      "hi": "मान कितनी बार आता है"
+     }
+    },
+    {
+     "en": "sorted data",
+     "hi": "क्रम में लगा डेटा",
+     "gloss": {
+      "en": "values put in order of size",
+      "hi": "नाप के क्रम में रखे मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c05-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A value equal to the mean is added to a set. The mean …",
+       "hi": "समूह में माध्य के बराबर मान जोड़ा जाता है। माध्य …"
+      },
+      "options": [
+       {
+        "en": "goes down by it",
+        "hi": "घट जाता"
+       },
+       {
+        "en": "doubles itself",
+        "hi": "दुगुना हो"
+       },
+       {
+        "en": "stays the same",
+        "hi": "वही रहता"
+       },
+       {
+        "en": "goes up by it",
+        "hi": "बढ़ जाता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Nothing is below the mean.",
+        "hi": "कुछ भी माध्य से नीचे नहीं है।"
+       },
+       {
+        "en": "Doubling needs multiplication.",
+        "hi": "दुगुना होने के लिए गुणा चाहिए।"
+       },
+       {
+        "en": "Right: it adds its own share.",
+        "hi": "सही: वह अपना हिस्सा जोड़ता है।"
+       },
+       {
+        "en": "Nothing is above the mean.",
+        "hi": "कुछ भी माध्य से ऊपर नहीं है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.2 How new values change the mean and the median",
+      "hi": "5.2 नए मान माध्य और माध्यिका को कैसे बदलते हैं"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Seven friends measure their heights: 142, 138, 150, 147, 155, 144 and 160 cm. Nobody is exactly average in the sense of the mean, but one of them is the middle of the group: stand them in order and the fourth friend has three shorter and three taller beside her.",
+      "hi": "सात दोस्त अपनी लंबाई नापते हैं: 142, 138, 150, 147, 155, 144 और 160 सेमी। माध्य के अर्थ में कोई ठीक औसत नहीं है, पर एक उनमें से समूह का बीच है: उन्हें क्रम में खड़ा करो तो चौथे दोस्त के एक ओर तीन छोटे और दूसरी ओर तीन लंबे हैं।"
+     },
+     "question": {
+      "en": "Which friend stands in the middle, and what happens when an eighth friend joins?",
+      "hi": "कौन-सा दोस्त बीच में खड़ा है, और आठवाँ दोस्त जुड़ने पर क्या होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The value in the middle of the order",
+      "hi": "क्रम के बीच का मान"
+     },
+     "plain": {
+      "en": "In my own sentence: the median is the value that splits the sorted data into two equal halves, so it counts positions rather than sizes.",
+      "hi": "मेरे अपने वाक्य में: माध्यिका वह मान है जो क्रम में लगे डेटा को दो बराबर हिस्सों में बाँटता है, इसलिए वह नाप नहीं, जगह गिनती है।"
+     },
+     "body": [
+      {
+       "en": "Put the values in order first. Without sorting, the middle of the list means nothing.",
+       "hi": "पहले मानों को क्रम में लगाओ। बिना क्रम की सूची के बीच का कोई अर्थ नहीं।"
+      },
+      {
+       "en": "With an odd number of values the median is the single middle one. Seven values in order make the fourth the median.",
+       "hi": "विषम संख्या में माध्यिका बीच का एक ही मान है। क्रम में सात मानों की चौथी माध्यिका है।"
+      },
+      {
+       "en": "With an even number there are two middle values, and the median is their average: for 2, 4, 6, 10 the middles are 4 and 6, so the median is 5.",
+       "hi": "सम संख्या में दो बीच के मान होते हैं, और माध्यिका उनका औसत है: 2, 4, 6, 10 में बीच के 4 और 6 हैं, इसलिए माध्यिका 5।"
+      },
+      {
+       "en": "A frequency table holds the same data in a shorter form. With 36 values the median sits between the 18th and 19th, and running totals of the frequencies find those positions without listing every value.",
+       "hi": "बारंबारता तालिका वही डेटा छोटे रूप में रखती है। 36 मानों में माध्यिका 18वें और 19वें के बीच है, और बारंबारताओं के जोड़ते हुए कुल वे जगहें हर मान लिखे बिना मिल जाती हैं।"
+      },
+      {
+       "en": "Because the median only counts positions, one very large value at the end does not move it: in 4, 6, 8 the median is 6, and in 4, 6, 100 it is still 6.",
+       "hi": "माध्यिका सिर्फ़ जगह गिनती है, इसलिए सिरे पर पड़ा एक बहुत बड़ा मान उसे नहीं हिलाता: 4, 6, 8 में माध्यिका 6 है, और 4, 6, 100 में भी 6 ही है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Seven heights, the middle one marked",
+      "hi": "सात लंबाइयाँ, बीच वाली अंकित"
+     },
+     "svg": "<svg viewBox=\"0 0 360 236\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"30\" y1=\"118\" x2=\"340\" y2=\"118\" stroke=\"#8C8271\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"118\" x2=\"66\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"66\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"114\" y1=\"118\" x2=\"114\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"114\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"138\" y1=\"118\" x2=\"138\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"138\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"174\" y1=\"118\" x2=\"174\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"174\" cy=\"108\" r=\"4.4\" fill=\"#1C6B4A\"/><line x1=\"210\" y1=\"118\" x2=\"210\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"210\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"270\" y1=\"118\" x2=\"270\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"270\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"330\" y1=\"118\" x2=\"330\" y2=\"124\" stroke=\"#8C8271\" stroke-width=\"1.0\"/><circle cx=\"330\" cy=\"108\" r=\"4.4\" fill=\"#3B5BA5\"/><line x1=\"174\" y1=\"60\" x2=\"174\" y2=\"104\" stroke=\"#8C3B2A\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text data-t=\"med\" x=\"174\" y=\"52\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"lo\" x=\"66\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"mid\" x=\"174\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"hi\" x=\"330\" y=\"142\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"pos\" x=\"180\" y=\"172\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"198\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"freq\" x=\"180\" y=\"222\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "heights of seven friends, in cm",
+       "hi": "सात दोस्तों की लंबाई, सेमी में"
+      },
+      "med": {
+       "en": "median 147",
+       "hi": "माध्यिका 147"
+      },
+      "lo": {
+       "en": "138 cm",
+       "hi": "138 सेमी"
+      },
+      "mid": {
+       "en": "147 cm",
+       "hi": "147 सेमी"
+      },
+      "hi": {
+       "en": "160 cm",
+       "hi": "160 सेमी"
+      },
+      "pos": {
+       "en": "3 values below, 3 above",
+       "hi": "नीचे 3 मान, ऊपर 3"
+      },
+      "kind": {
+       "en": "sorted data",
+       "hi": "क्रम में लगा डेटा"
+      },
+      "freq": {
+       "en": "frequency: how often a value occurs",
+       "hi": "बारंबारता: मान कितनी बार आता है"
+      }
+     },
+     "caption": {
+      "en": "Seven dots on a number line for the heights 138, 142, 144, 147, 150, 155 and 160 cm, with the middle dot at 147 marked by a dashed line and three dots on each side.",
+      "hi": "संख्या रेखा पर सात बिंदु, लंबाइयाँ 138, 142, 144, 147, 150, 155 और 160 सेमी, बीच का बिंदु 147 पर बिंदुदार रेखा से अंकित और दोनों ओर तीन-तीन बिंदु।"
+     },
+     "alt": {
+      "en": "Seven heights on a line with the middle height 147 cm marked as the median.",
+      "hi": "रेखा पर सात लंबाइयाँ, बीच की लंबाई 147 सेमी माध्यिका के रूप में अंकित।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch05-median",
+     "before": {
+      "en": "Sort the seven heights and read the middle one. Then drag the tallest bar much higher and see whether the median moves.",
+      "hi": "सात लंबाइयाँ क्रम में लगाओ और बीच वाली पढ़ो। फिर सबसे लंबे दंड को बहुत ऊपर खींचो और देखो कि माध्यिका हिलती है या नहीं।"
+     },
+     "after": {
+      "en": "In order the heights were 138, 142, 144, 147, 150, 155, 160, so the median was 147 cm. Raising the tallest bar left the median at 147, and adding an eighth friend of 152 cm moved it to the average of 147 and 150, which is 148.5.",
+      "hi": "क्रम में लंबाइयाँ 138, 142, 144, 147, 150, 155, 160 थीं, इसलिए माध्यिका 147 सेमी थी। सबसे लंबा दंड ऊपर करने पर माध्यिका 147 ही रही, और 152 सेमी का आठवाँ दोस्त जोड़ने पर वह 147 और 150 का औसत, यानी 148.5 हो गई।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Seven friends have heights 138, 142, 144, 147, 150, 155 and 160 cm. Find the median. Then an eighth friend of 152 cm joins. Find the new median.",
+      "hi": "सात दोस्तों की लंबाइयाँ 138, 142, 144, 147, 150, 155 और 160 सेमी हैं। माध्यिका निकालो। फिर 152 सेमी का आठवाँ दोस्त जुड़ता है। नई माध्यिका निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The values are already in order and there are seven of them, so the median is the fourth.",
+       "hi": "मान पहले से क्रम में हैं और सात हैं, इसलिए माध्यिका चौथा मान है।"
+      },
+      {
+       "en": "Counting four places in gives 147 cm, with three heights below it and three above.",
+       "hi": "चार जगह गिनने पर 147 सेमी आता है, उससे नीचे तीन और ऊपर तीन लंबाइयाँ हैं।"
+      },
+      {
+       "en": "With eight values there are two middles, the fourth and the fifth: 147 and 150.",
+       "hi": "आठ मानों में दो बीच के मान हैं, चौथा और पाँचवाँ: 147 और 150।"
+      },
+      {
+       "en": "The median is their average: (147 + 150) ÷ 2 = 148.5 cm.",
+       "hi": "माध्यिका उनका औसत है: (147 + 150) ÷ 2 = 148.5 सेमी।"
+      }
+     ],
+     "answer": {
+      "en": "147 cm, then 148.5 cm once the eighth friend joins.",
+      "hi": "147 सेमी, आठवाँ दोस्त जुड़ने पर 148.5 सेमी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the seven heights alone.",
+       "hi": "अब सिर्फ़ सात लंबाइयाँ।"
+      },
+      "shown": [
+       {
+        "en": "147 cm",
+        "hi": "147 सेमी"
+       },
+       {
+        "en": "144 cm",
+        "hi": "144 सेमी"
+       },
+       {
+        "en": "150 cm",
+        "hi": "150 सेमी"
+       },
+       {
+        "en": "145 cm",
+        "hi": "145 सेमी"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c05-t03-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the median of 138, 142, 144, 147, 150, 155 and 160 cm?",
+        "hi": "138, 142, 144, 147, 150, 155 और 160 सेमी की माध्यिका क्या है?"
+       },
+       "options": [
+        {
+         "en": "150 cm",
+         "hi": "150 सेमी"
+        },
+        {
+         "en": "145 cm",
+         "hi": "145 सेमी"
+        },
+        {
+         "en": "147 cm",
+         "hi": "147 सेमी"
+        },
+        {
+         "en": "144 cm",
+         "hi": "144 सेमी"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "150 is the fifth.",
+         "hi": "150 पाँचवाँ है।"
+        },
+        {
+         "en": "145 is the average of 142 and 148.",
+         "hi": "145, 142 और 148 का औसत है।"
+        },
+        {
+         "en": "Right: the fourth of seven.",
+         "hi": "सही: सात में चौथा।"
+        },
+        {
+         "en": "144 is the third.",
+         "hi": "144 तीसरा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c05-t03-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the median of 2, 6, 4 and 10?",
+       "hi": "2, 6, 4 और 10 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 is the other middle.",
+        "hi": "6 दूसरा बीच का मान है।"
+       },
+       {
+        "en": "8 is not a middle value.",
+        "hi": "8 बीच का मान नहीं है।"
+       },
+       {
+        "en": "Right: the average of 4 and 6.",
+        "hi": "सही: 4 और 6 का औसत।"
+       },
+       {
+        "en": "4 is one of the two middles.",
+        "hi": "4 दो बीच के मानों में एक है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Put the four values in order first, then average the two middles.",
+      "hi": "पहले चारों मान क्रम में लगाओ, फिर दो बीच के मानों का औसत लो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The median of an even set is the lower of the two middle values.",
+      "hi": "सम संख्या वाले समूह की माध्यिका दो बीच के मानों में से निचला होती है।"
+     },
+     "right": {
+      "en": "With an even count the median is the average of the two middle values, which may sit between them rather than on either.",
+      "hi": "सम संख्या में माध्यिका दो बीच के मानों का औसत होती है, जो उनके बीच में हो सकती है, किसी एक पर नहीं।"
+     },
+     "why": {
+      "en": "Half the values must fall below the median and half above. With an even count, picking one of the two middles leaves that value's own side with one more than the other, so the split is not even. Averaging them puts the median between the two, and then the counts match. For 2, 4, 6, 10 the middles are 4 and 6, and the median is 5, which is not one of the data values at all.",
+      "hi": "आधे मान माध्यिका से नीचे और आधे ऊपर होने चाहिए। सम संख्या में दो बीच के मानों में से एक चुनने पर उसी ओर एक मान ज़्यादा रह जाता है, इसलिए बँटवारा बराबर नहीं होता। दोनों का औसत लेने पर माध्यिका उनके बीच आ जाती है और गिनती मिल जाती है। 2, 4, 6, 10 में बीच के 4 और 6 हैं, और माध्यिका 5 है, जो डेटा का कोई मान ही नहीं है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Sort the data before finding the median.",
+       "hi": "माध्यिका निकालने से पहले डेटा क्रम में लगाओ।"
+      },
+      {
+       "en": "Odd count: the middle value.",
+       "hi": "विषम संख्या: बीच का मान।"
+      },
+      {
+       "en": "Even count: the average of the two middles.",
+       "hi": "सम संख्या: दो बीच के मानों का औसत।"
+      },
+      {
+       "en": "A frequency table finds the middle by running totals.",
+       "hi": "बारंबारता तालिका जोड़ते कुल से बीच ढूँढती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: which friend stands in the middle, and what happens when an eighth friend joins?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: कौन-सा दोस्त बीच में खड़ा है, और आठवाँ दोस्त जुड़ने पर क्या होता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c05-t03-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the median of 3, 8, 5, 9 and 4?",
+       "hi": "3, 8, 5, 9 और 4 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 is the fourth in order.",
+        "hi": "8 क्रम में चौथा है।"
+       },
+       {
+        "en": "9 is the largest.",
+        "hi": "9 सबसे बड़ा है।"
+       },
+       {
+        "en": "Right: in order 3, 4, 5, 8, 9.",
+        "hi": "सही: क्रम में 3, 4, 5, 8, 9।"
+       },
+       {
+        "en": "4 is the second in order.",
+        "hi": "4 क्रम में दूसरा है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "With an even number of values, the median is …",
+       "hi": "सम संख्या के मानों में माध्यिका है …"
+      },
+      "options": [
+       {
+        "en": "the higher middle",
+        "hi": "ऊपरी बीच वाला"
+       },
+       {
+        "en": "the very first one",
+        "hi": "सबसे पहला मान"
+       },
+       {
+        "en": "average of middles",
+        "hi": "बीच वालों का औसत"
+       },
+       {
+        "en": "the lower middle",
+        "hi": "निचला बीच वाला"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That also leaves them uneven.",
+        "hi": "उससे भी असमान रह जाते हैं।"
+       },
+       {
+        "en": "The first value is not the middle.",
+        "hi": "पहला मान बीच नहीं है।"
+       },
+       {
+        "en": "Right: it may sit between them.",
+        "hi": "सही: वह उनके बीच हो सकती है।"
+       },
+       {
+        "en": "That leaves the halves uneven.",
+        "hi": "उससे दोनों आधे असमान रह जाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For 36 values in order, the median is the average of positions …",
+       "hi": "क्रम में 36 मानों की माध्यिका किन जगहों का औसत है …"
+      },
+      "options": [
+       {
+        "en": "19th and 20th",
+        "hi": "19वाँ और 20वाँ"
+       },
+       {
+        "en": "the 18th alone",
+        "hi": "सिर्फ़ 18वाँ ही"
+       },
+       {
+        "en": "18th and 19th",
+        "hi": "18वाँ और 19वाँ"
+       },
+       {
+        "en": "17th and 18th",
+        "hi": "17वाँ और 18वाँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Those are both in the upper half.",
+        "hi": "वे दोनों ऊपरी आधे में हैं।"
+       },
+       {
+        "en": "An even count has two middles.",
+        "hi": "सम संख्या में दो बीच के मान होते हैं।"
+       },
+       {
+        "en": "Right: the two middles of 36.",
+        "hi": "सही: 36 के दो बीच के मान।"
+       },
+       {
+        "en": "Those are both in the lower half.",
+        "hi": "वे दोनों निचले आधे में हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "36 family sizes are in order. Size 3 comes 3 times, then size 4 comes 11 times, then size 5 comes 9 times. Positions 15 to 23 all hold …",
+       "hi": "36 परिवार-आकार क्रम में हैं। आकार 3 तीन बार, फिर आकार 4 ग्यारह बार, फिर आकार 5 नौ बार आता है। 15 से 23 तक की जगहों पर है …"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Bigger sizes start only at position 24.",
+        "hi": "बड़े आकार चौबीसवीं जगह से ही शुरू होते हैं।"
+       },
+       {
+        "en": "3 covers only the first three.",
+        "hi": "3 सिर्फ़ पहले तीन को ढकता है।"
+       },
+       {
+        "en": "Right: 3 + 11 + 9 = 23 covers them.",
+        "hi": "सही: 3 + 11 + 9 = 23 उन्हें ढक लेता है।"
+       },
+       {
+        "en": "4 stops at position 14.",
+        "hi": "4 चौदहवीं जगह पर रुकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The median is hardly moved by …",
+       "hi": "माध्यिका मुश्किल से हिलती है …"
+      },
+      "options": [
+       {
+        "en": "the smallest one",
+        "hi": "सबसे छोटा मान"
+       },
+       {
+        "en": "the order of data",
+        "hi": "डेटा का क्रम"
+       },
+       {
+        "en": "one huge value",
+        "hi": "एक बहुत बड़ा मान"
+       },
+       {
+        "en": "the number of them",
+        "hi": "मानों की संख्या"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A new smallest value changes the positions.",
+        "hi": "नया सबसे छोटा मान जगहें बदल देता है।"
+       },
+       {
+        "en": "Sorting is what makes the middle meaningful.",
+        "hi": "क्रम में लगाना ही बीच को अर्थ देता है।"
+       },
+       {
+        "en": "Right: it counts positions, not sizes.",
+        "hi": "सही: वह जगह गिनती है, नाप नहीं।"
+       },
+       {
+        "en": "The count decides which position is middle.",
+        "hi": "संख्या तय करती है कौन-सी जगह बीच है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the median of 10, 20, 30, 40, 50 and 60?",
+       "hi": "10, 20, 30, 40, 50 और 60 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "40 is the fourth value.",
+        "hi": "40 चौथा मान है।"
+       },
+       {
+        "en": "45 is the average of 40 and 50.",
+        "hi": "45, 40 और 50 का औसत है।"
+       },
+       {
+        "en": "Right: the average of 30 and 40.",
+        "hi": "सही: 30 और 40 का औसत।"
+       },
+       {
+        "en": "30 is the third value.",
+        "hi": "30 तीसरा मान है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What is the median of 4, 6 and 100?",
+       "hi": "4, 6 और 100 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "36.7 is the mean, not the median.",
+        "hi": "36.7 माध्य है, माध्यिका नहीं।"
+       },
+       {
+        "en": "55 is the average of 10 and 100.",
+        "hi": "55, 10 और 100 का औसत है।"
+       },
+       {
+        "en": "Right: the middle of three.",
+        "hi": "सही: तीन में बीच का।"
+       },
+       {
+        "en": "100 is the largest, not the middle.",
+        "hi": "100 सबसे बड़ा है, बीच का नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t03-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The median of 2, 4, 6 and 10 is 5. Add 12, a bigger value. The median moves …",
+       "hi": "2, 4, 6 और 10 की माध्यिका 5 है। एक बड़ा मान 12 जोड़ो। माध्यिका हिलती है …"
+      },
+      "options": [
+       {
+        "en": "not at all",
+        "hi": "हिलती नहीं"
+       },
+       {
+        "en": "to the mean",
+        "hi": "माध्य तक"
+       },
+       {
+        "en": "up a little",
+        "hi": "थोड़ा ऊपर"
+       },
+       {
+        "en": "down a lot",
+        "hi": "बहुत नीचे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The middle of the order has shifted.",
+        "hi": "क्रम का बीच खिसक गया है।"
+       },
+       {
+        "en": "The median and mean are different measures.",
+        "hi": "माध्यिका और माध्य अलग माप हैं।"
+       },
+       {
+        "en": "Right: it goes from 5 to 6, the new middle value.",
+        "hi": "सही: वह 5 से 6 हो जाती है, नया बीच का मान।"
+       },
+       {
+        "en": "A larger value cannot pull it down.",
+        "hi": "बड़ा मान उसे नीचे नहीं खींच सकता।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "Finding an unknown value from the mean",
+    "hi": "माध्य से अज्ञात मान निकालना"
+   },
+   "short": {
+    "en": "The mean is the total divided by the count, so the total is the mean multiplied by the count. That turns a mean into a fact you can use: ten kushti players with mean weight 39.2 kg weigh 392 kg altogether, and since the nine known weights add to 349, the smudged one is 392 − 349 = 43 kg. The same step works when only the average is given: an average harvest of 25.6 coconuts over 15 trees means 384 coconuts, and if one tree's count was 3 too many, the true total is 381 and the true average 381 ÷ 15 = 25.4.",
+    "hi": "माध्य कुल जोड़ बाँटा गया संख्या से है, इसलिए कुल जोड़ माध्य गुणा संख्या है। इससे माध्य एक काम की बात बन जाता है: 39.2 किलोग्राम माध्य भार वाले दस कुश्ती खिलाड़ियों का कुल भार 392 किलोग्राम है, और चूँकि नौ ज्ञात भारों का जोड़ 349 है, मिटा हुआ भार 392 − 349 = 43 किलोग्राम है। यही कदम तब भी चलता है जब सिर्फ़ औसत दिया हो: 15 पेड़ों पर 25.6 नारियल का औसत मतलब 384 नारियल, और अगर एक पेड़ की गिनती 3 ज़्यादा लिखी गई थी, तो सही कुल 381 और सही औसत 381 ÷ 15 = 25.4 है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Turn a mean back into the total.",
+     "hi": "माध्य से कुल जोड़ निकालना।"
+    },
+    {
+     "en": "Find one missing value from the mean and the rest.",
+     "hi": "माध्य और बाक़ी मानों से एक छूटा मान निकालना।"
+    },
+    {
+     "en": "Correct a mean after a value is found to be wrong.",
+     "hi": "ग़लत मान पकड़ में आने पर माध्य सुधारना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "माध्य",
+     "gloss": {
+      "en": "the sum divided by the count",
+      "hi": "जोड़ बाँटा गया संख्या से"
+     }
+    },
+    {
+     "en": "unknown",
+     "hi": "अज्ञात",
+     "gloss": {
+      "en": "the value you have to find",
+      "hi": "जो मान निकालना है"
+     }
+    },
+    {
+     "en": "total",
+     "hi": "कुल",
+     "gloss": {
+      "en": "the sum of all the values",
+      "hi": "सारे मानों का जोड़"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c05-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the median of 4, 6 and 100?",
+       "hi": "4, 6 और 100 की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "36.7 is the mean.",
+        "hi": "36.7 माध्य है।"
+       },
+       {
+        "en": "55 is the average of 10 and 100.",
+        "hi": "55, 10 और 100 का औसत है।"
+       },
+       {
+        "en": "Right: the middle of three.",
+        "hi": "सही: तीन में बीच का।"
+       },
+       {
+        "en": "100 is the largest.",
+        "hi": "100 सबसे बड़ा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.3 Finding the middle: the median",
+      "hi": "5.3 बीच का मान: माध्यिका"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Coach Balwan writes down the weights of his ten kushti players and works out that the mean is 39.2 kg. One entry is smudged and cannot be read. He knows nine of the weights: 42, 40, 39, 33, 48, 38, 42, 35 and 32 kg. The tenth is the one he needs for his record sheet.",
+      "hi": "कोच बलवान अपने दस कुश्ती खिलाड़ियों के भार लिखते हैं और निकालते हैं कि माध्य 39.2 किलोग्राम है। एक प्रविष्टि मिट गई है और पढ़ी नहीं जा सकती। उन्हें नौ भार पता हैं: 42, 40, 39, 33, 48, 38, 42, 35 और 32 किलोग्राम। दसवाँ भार उन्हें अपनी तख़्ती के लिए चाहिए।"
+     },
+     "question": {
+      "en": "Can the smudged weight be recovered from the mean alone?",
+      "hi": "क्या मिटा हुआ भार सिर्फ़ माध्य से निकाला जा सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "From the mean back to the total",
+      "hi": "माध्य से कुल तक"
+     },
+     "plain": {
+      "en": "In my own sentence: because the mean is the total shared out equally, multiplying the mean by the count gives back the total, and the missing value is whatever the known values leave over.",
+      "hi": "मेरे अपने वाक्य में: चूँकि माध्य कुल जोड़ को बराबर बाँटकर मिलता है, माध्य को संख्या से गुणा करने पर कुल जोड़ वापस मिल जाता है, और छूटा मान वही बचता है जो ज्ञात मानों के बाद रह जाए।"
+     },
+     "body": [
+      {
+       "en": "Mean = total ÷ count, so total = mean × count. Nothing else is needed to get the total from the mean.",
+       "hi": "माध्य = कुल ÷ संख्या, इसलिए कुल = माध्य × संख्या। माध्य से कुल निकालने के लिए इसके अलावा कुछ नहीं चाहिए।"
+      },
+      {
+       "en": "Once the total is known, subtract the values you do have. What remains is the unknown value.",
+       "hi": "कुल पता होने पर जो मान तुम्हारे पास हैं उन्हें घटाओ। जो बचे वही अज्ञात मान है।"
+      },
+      {
+       "en": "The same step corrects a wrong entry: if one value was written 3 too high, the total is 3 too high, so take 3 off the total before dividing again.",
+       "hi": "यही कदम ग़लत प्रविष्टि भी सुधारता है: अगर कोई मान 3 ज़्यादा लिखा गया, तो कुल 3 ज़्यादा है, इसलिए दोबारा बाँटने से पहले कुल से 3 घटाओ।"
+      },
+      {
+       "en": "A mean of 0 or a count of 0 breaks the rule, because dividing by the count is part of it; with no values there is no mean.",
+       "hi": "0 का माध्य या 0 की संख्या नियम तोड़ देती है, क्योंकि संख्या से बाँटना उसका हिस्सा है; मान ही न हों तो माध्य नहीं होता।"
+      },
+      {
+       "en": "Checking is easy: put the value you found back into the list and work out the mean again. If it comes out right, the value is right.",
+       "hi": "जाँच आसान है: जो मान निकाला उसे सूची में वापस रखो और माध्य फिर निकालो। सही आया तो मान सही है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The smudged weight in the list",
+      "hi": "सूची में मिटा हुआ भार"
+     },
+     "svg": "<svg viewBox=\"0 0 360 214\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n0\" x=\"33\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"51\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n1\" x=\"66\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"84\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n2\" x=\"99\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"117\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n3\" x=\"132\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"150\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n4\" x=\"165\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"183\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n5\" x=\"198\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n6\" x=\"231\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"249\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n7\" x=\"264\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"282\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n8\" x=\"297\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"315\" y=\"46\" width=\"30\" height=\"26\" rx=\"3\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n9\" x=\"330\" y=\"64\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"unk\" x=\"180\" y=\"92\" font-size=\"12\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"mean\" x=\"180\" y=\"120\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"count\" x=\"180\" y=\"144\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"total\" x=\"180\" y=\"172\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"sum\" x=\"180\" y=\"198\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "ten kushti players, weights in kg",
+       "hi": "दस कुश्ती खिलाड़ी, भार किलो में"
+      },
+      "n0": {
+       "en": "42",
+       "hi": "42"
+      },
+      "n1": {
+       "en": "40",
+       "hi": "40"
+      },
+      "n2": {
+       "en": "39",
+       "hi": "39"
+      },
+      "n3": {
+       "en": "33",
+       "hi": "33"
+      },
+      "n4": {
+       "en": "48",
+       "hi": "48"
+      },
+      "n5": {
+       "en": "38",
+       "hi": "38"
+      },
+      "n6": {
+       "en": "42",
+       "hi": "42"
+      },
+      "n7": {
+       "en": "35",
+       "hi": "35"
+      },
+      "n8": {
+       "en": "32",
+       "hi": "32"
+      },
+      "n9": {
+       "en": "w",
+       "hi": "w"
+      },
+      "unk": {
+       "en": "the unknown value is w",
+       "hi": "अज्ञात मान w है"
+      },
+      "mean": {
+       "en": "mean of the ten = 39.2",
+       "hi": "दस का माध्य = 39.2"
+      },
+      "count": {
+       "en": "count = 10 players",
+       "hi": "संख्या = 10 खिलाड़ी"
+      },
+      "total": {
+       "en": "total = 39.2 × 10 = 392",
+       "hi": "कुल = 39.2 × 10 = 392"
+      },
+      "sum": {
+       "en": "349 + w = 392, so w = 43",
+       "hi": "349 + w = 392, इसलिए w = 43"
+      }
+     },
+     "caption": {
+      "en": "Ten boxes of weights in kilograms, 42, 40, 39, 33, 48, 38, 42, 35, 32 and an unknown w, with the mean 39.2, the count 10, the total 392 and the equation 349 + w = 392 below.",
+      "hi": "किलोग्राम में दस भार-बक्से, 42, 40, 39, 33, 48, 38, 42, 35, 32 और अज्ञात w, नीचे माध्य 39.2, संख्या 10, कुल 392 और समीकरण 349 + w = 392।"
+     },
+     "alt": {
+      "en": "Ten weights with one unknown, and the mean 39.2 giving a total of 392 so the unknown is 43.",
+      "hi": "दस भार, एक अज्ञात, और माध्य 39.2 से कुल 392, इसलिए अज्ञात 43 है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch05-unknown",
+     "before": {
+      "en": "Venu's four trees gave a mean of 7 mangoes, and he remembers 5, 6 and 9 from three of them. Find the fourth, using the balance to keep both sides equal.",
+      "hi": "वेणु के चार पेड़ों का माध्य 7 आम था, और उसे तीन पेड़ों के 5, 6 और 9 याद हैं। चौथा निकालो, दोनों पक्ष बराबर रखने के लिए तराज़ू का उपयोग करो।"
+     },
+     "after": {
+      "en": "Mean 7 over four trees means 28 mangoes in all. The known three add to 20, so the fourth tree gave 8, and taking 20 off both sides of x + 20 = 28 kept the balance level.",
+      "hi": "चार पेड़ों पर माध्य 7 का अर्थ कुल 28 आम। ज्ञात तीन का जोड़ 20 है, इसलिए चौथे पेड़ पर 8 आम थे, और x + 20 = 28 के दोनों पक्षों से 20 घटाने पर तराज़ू बराबर रहा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Ten players have mean weight 39.2 kg. Nine of them weigh 42, 40, 39, 33, 48, 38, 42, 35 and 32 kg. Find the tenth.",
+      "hi": "दस खिलाड़ियों का माध्य भार 39.2 किलोग्राम है। उनमें नौ का भार 42, 40, 39, 33, 48, 38, 42, 35 और 32 किलोग्राम है। दसवाँ निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total = mean × count = 39.2 × 10 = 392 kg.",
+       "hi": "कुल = माध्य × संख्या = 39.2 × 10 = 392 किलोग्राम।"
+      },
+      {
+       "en": "Add the nine known weights: 42 + 40 + 39 + 33 + 48 + 38 + 42 + 35 + 32 = 349 kg.",
+       "hi": "नौ ज्ञात भार जोड़ो: 42 + 40 + 39 + 33 + 48 + 38 + 42 + 35 + 32 = 349 किलोग्राम।"
+      },
+      {
+       "en": "The unknown weight is what is left: 392 − 349 = 43 kg.",
+       "hi": "अज्ञात भार वही बचता है: 392 − 349 = 43 किलोग्राम।"
+      },
+      {
+       "en": "Check: 349 + 43 = 392, and 392 ÷ 10 = 39.2, the mean we were given.",
+       "hi": "जाँच: 349 + 43 = 392, और 392 ÷ 10 = 39.2, वही माध्य जो दिया था।"
+      }
+     ],
+     "answer": {
+      "en": "The smudged weight is 43 kg.",
+      "hi": "मिटा हुआ भार 43 किलोग्राम है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the total alone.",
+       "hi": "अब सिर्फ़ कुल।"
+      },
+      "shown": [
+       {
+        "en": "392 kg",
+        "hi": "392 किलो"
+       },
+       {
+        "en": "349 kg",
+        "hi": "349 किलो"
+       },
+       {
+        "en": "390 kg",
+        "hi": "390 किलो"
+       },
+       {
+        "en": "400 kg",
+        "hi": "400 किलो"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c05-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Mean 39.2 kg over 10 players. What is the total weight?",
+        "hi": "10 खिलाड़ियों का माध्य 39.2 किलोग्राम। कुल भार क्या है?"
+       },
+       "options": [
+        {
+         "en": "390 kg",
+         "hi": "390 किलो"
+        },
+        {
+         "en": "400 kg",
+         "hi": "400 किलो"
+        },
+        {
+         "en": "392 kg",
+         "hi": "392 किलो"
+        },
+        {
+         "en": "349 kg",
+         "hi": "349 किलो"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "390 drops the 2 in the tenths.",
+         "hi": "390 दहाई के 2 को छोड़ देता है।"
+        },
+        {
+         "en": "400 is a round guess.",
+         "hi": "400 गोल अंदाज़ा है।"
+        },
+        {
+         "en": "Right: 39.2 × 10.",
+         "hi": "सही: 39.2 × 10।"
+        },
+        {
+         "en": "349 is the sum of the nine known weights.",
+         "hi": "349 नौ ज्ञात भारों का जोड़ है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c05-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mean 7 mangoes over 4 trees. How many mangoes in all?",
+       "hi": "4 पेड़ों पर माध्य 7 आम। कुल कितने आम?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 is the sum of the three known trees.",
+        "hi": "20 तीन ज्ञात पेड़ों का जोड़ है।"
+       },
+       {
+        "en": "21 is 7 × 3.",
+        "hi": "21 यानी 7 × 3।"
+       },
+       {
+        "en": "35 is 7 × 5.",
+        "hi": "35 यानी 7 × 5।"
+       },
+       {
+        "en": "Right: 7 × 4.",
+        "hi": "सही: 7 × 4।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Mean times count gives the total before you subtract anything.",
+      "hi": "माध्य गुणा संख्या कुछ घटाने से पहले कुल देता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The mean itself is the missing value.",
+      "hi": "अज्ञात मान माध्य ही होता है।"
+     },
+     "right": {
+      "en": "The mean is the total shared out; the missing value is only equal to the mean when every other value is also equal to it.",
+      "hi": "माध्य कुल का बराबर बँटवारा है; अज्ञात मान माध्य के बराबर तभी होता है जब बाक़ी सारे मान भी उसके बराबर हों।"
+     },
+     "why": {
+      "en": "Here the nine known weights are not all 39.2: some are above and some below, so they pull the missing one away from the mean. Working with the total keeps the account exact: 392 in all, 349 already counted, 43 left. Answering 39.2 would make the total 391.2 and the mean 39.12, which is not the mean we were given.",
+      "hi": "यहाँ नौ ज्ञात भार सब 39.2 नहीं हैं: कुछ ऊपर हैं और कुछ नीचे, इसलिए वे अज्ञात मान को माध्य से दूर खींचते हैं। कुल के साथ हिसाब सटीक रहता है: कुल 392, गिने जा चुके 349, बचे 43। 39.2 कहने पर कुल 391.2 और माध्य 39.12 हो जाता, जो दिया हुआ माध्य नहीं है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Total = mean × count.",
+       "hi": "कुल = माध्य × संख्या।"
+      },
+      {
+       "en": "The unknown value is the total minus the known values.",
+       "hi": "अज्ञात मान कुल में से ज्ञात मान घटाकर मिलता है।"
+      },
+      {
+       "en": "A value written 3 too high makes the total 3 too high.",
+       "hi": "3 ज़्यादा लिखा मान कुल को 3 ज़्यादा कर देता है।"
+      },
+      {
+       "en": "Put the answer back and recompute the mean to check.",
+       "hi": "उत्तर वापस रखकर माध्य फिर निकालो और जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: can the smudged weight be recovered from the mean alone?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: क्या मिटा हुआ भार सिर्फ़ माध्य से निकाला जा सकता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c05-t04-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Total = mean × count. For mean 39.2 and count 10 the total is …",
+       "hi": "कुल = माध्य × संख्या। माध्य 39.2 और संख्या 10 के लिए कुल है …"
+      },
+      "options": [
+       {
+        "en": "349 kg",
+        "hi": "349 किलो"
+       },
+       {
+        "en": "390 kg",
+        "hi": "390 किलो"
+       },
+       {
+        "en": "400 kg",
+        "hi": "400 किलो"
+       },
+       {
+        "en": "392 kg",
+        "hi": "392 किलो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "349 is the known part only.",
+        "hi": "349 सिर्फ़ ज्ञात हिस्सा है।"
+       },
+       {
+        "en": "390 loses the 2.",
+        "hi": "390 में 2 छूट जाता है।"
+       },
+       {
+        "en": "400 is a round guess.",
+        "hi": "400 गोल अंदाज़ा है।"
+       },
+       {
+        "en": "Right: 39.2 × 10.",
+        "hi": "सही: 39.2 × 10।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The nine known weights add to 349 kg and the total is 392 kg. The tenth is …",
+       "hi": "नौ ज्ञात भारों का जोड़ 349 किलोग्राम है और कुल 392 किलोग्राम। दसवाँ है …"
+      },
+      "options": [
+       {
+        "en": "42 kg",
+        "hi": "42 किलो"
+       },
+       {
+        "en": "44 kg",
+        "hi": "44 किलो"
+       },
+       {
+        "en": "39 kg",
+        "hi": "39 किलो"
+       },
+       {
+        "en": "43 kg",
+        "hi": "43 किलो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "42 appears twice already.",
+        "hi": "42 पहले ही दो बार है।"
+       },
+       {
+        "en": "44 would push the total to 393.",
+        "hi": "44 कुल को 393 कर देगा।"
+       },
+       {
+        "en": "39 is the mean, not the value.",
+        "hi": "39 माध्य है, मान नहीं।"
+       },
+       {
+        "en": "Right: 392 − 349.",
+        "hi": "सही: 392 − 349।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mean 12 over 5 values. What is the total?",
+       "hi": "5 मानों का माध्य 12। कुल क्या है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "17 adds instead of multiplying.",
+        "hi": "17 गुणा की जगह जोड़ देता है।"
+       },
+       {
+        "en": "5 is the count.",
+        "hi": "5 संख्या है।"
+       },
+       {
+        "en": "12 is the mean.",
+        "hi": "12 माध्य है।"
+       },
+       {
+        "en": "Right: 12 × 5.",
+        "hi": "सही: 12 × 5।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mean 7 over 4 values, and three of them are 5, 6 and 9. The fourth is …",
+       "hi": "4 मानों का माध्य 7, और उनमें तीन 5, 6 और 9 हैं। चौथा है …"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "9 is already in the list.",
+        "hi": "9 पहले ही सूची में है।"
+       },
+       {
+        "en": "7 is the mean, not the value.",
+        "hi": "7 माध्य है, मान नहीं।"
+       },
+       {
+        "en": "10 would make the total 30.",
+        "hi": "10 से कुल 30 हो जाएगा।"
+       },
+       {
+        "en": "Right: 28 − 20.",
+        "hi": "सही: 28 − 20।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Average harvest 25.6 coconuts over 15 trees. How many coconuts in all?",
+       "hi": "15 पेड़ों पर औसत 25.6 नारियल। कुल कितने नारियल?"
+      },
+      "options": [
+       {
+        "en": "380",
+        "hi": "380"
+       },
+       {
+        "en": "390",
+        "hi": "390"
+       },
+       {
+        "en": "375",
+        "hi": "375"
+       },
+       {
+        "en": "384",
+        "hi": "384"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "380 drops the 4.",
+        "hi": "380 में 4 छूट जाता है।"
+       },
+       {
+        "en": "390 is 6 too many.",
+        "hi": "390 छह ज़्यादा है।"
+       },
+       {
+        "en": "375 is 25 × 15.",
+        "hi": "375 यानी 25 × 15।"
+       },
+       {
+        "en": "Right: 25.6 × 15.",
+        "hi": "सही: 25.6 × 15।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "One tree's count was 3 too many. The corrected average is …",
+       "hi": "एक पेड़ की गिनती 3 ज़्यादा थी। सुधरा हुआ औसत है …"
+      },
+      "options": [
+       {
+        "en": "25.6",
+        "hi": "25.6"
+       },
+       {
+        "en": "25.2",
+        "hi": "25.2"
+       },
+       {
+        "en": "24.6",
+        "hi": "24.6"
+       },
+       {
+        "en": "25.4",
+        "hi": "25.4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "25.6 is the uncorrected average.",
+        "hi": "25.6 बिना सुधार का औसत है।"
+       },
+       {
+        "en": "25.2 would need 6 fewer.",
+        "hi": "25.2 के लिए 6 कम चाहिए।"
+       },
+       {
+        "en": "24.6 would need 15 fewer.",
+        "hi": "24.6 के लिए 15 कम चाहिए।"
+       },
+       {
+        "en": "Right: 381 ÷ 15.",
+        "hi": "सही: 381 ÷ 15।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To turn a mean into the total you …",
+       "hi": "माध्य से कुल निकालने के लिए तुम …"
+      },
+      "options": [
+       {
+        "en": "divide by the count",
+        "hi": "संख्या से भाग"
+       },
+       {
+        "en": "add the count to it",
+        "hi": "संख्या जोड़ो"
+       },
+       {
+        "en": "take the count away",
+        "hi": "संख्या घटाओ"
+       },
+       {
+        "en": "multiply by the count",
+        "hi": "संख्या से गुणा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Dividing goes the wrong way.",
+        "hi": "भाग उलटी दिशा में जाता है।"
+       },
+       {
+        "en": "Adding the count mixes two things.",
+        "hi": "संख्या जोड़ना दो चीज़ें मिला देता है।"
+       },
+       {
+        "en": "Subtracting the count also mixes them.",
+        "hi": "संख्या घटाना भी उन्हें मिला देता है।"
+       },
+       {
+        "en": "Right: mean × count.",
+        "hi": "सही: माध्य × संख्या।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t04-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "10 players have a mean weight of 39.2 kg. A player of 43 kg joins them. The new mean, to 1 decimal place, is …",
+       "hi": "10 खिलाड़ियों का माध्य वज़न 39.2 किलो है। 43 किलो का एक खिलाड़ी जुड़ता है। नया माध्य, 1 दशमलव तक, है …"
+      },
+      "options": [
+       {
+        "en": "43.0 kg",
+        "hi": "43.0 किलो"
+       },
+       {
+        "en": "39.2 kg",
+        "hi": "39.2 किलो"
+       },
+       {
+        "en": "40.0 kg",
+        "hi": "40.0 किलो"
+       },
+       {
+        "en": "39.5 kg",
+        "hi": "39.5 किलो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "43 is one value, not the mean.",
+        "hi": "43 एक मान है, माध्य नहीं।"
+       },
+       {
+        "en": "39.2 was the old mean.",
+        "hi": "39.2 पुराना माध्य था।"
+       },
+       {
+        "en": "40.0 rounds it too far.",
+        "hi": "40.0 इसे ज़्यादा ऊपर गोल करता है।"
+       },
+       {
+        "en": "Right: 435 ÷ 11.",
+        "hi": "सही: 435 ÷ 11।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  },
+  {
+   "title": {
+    "en": "Line graphs: reading change over time",
+    "hi": "रेखा-चित्र: समय के साथ बदलाव पढ़ना"
+   },
+   "short": {
+    "en": "A line graph marks each value at its point in time and joins the points in time order, so the slope between two points shows how fast the value changed. Reading one has two steps: first say what is given, the axes, the scale and the pattern of each line; then infer what it means. In the 2023 monthly maximum temperatures, Punjab climbs from 19 °C in January to a peak of 38 °C in June, drops to just under 35 °C in July, stays near 35 °C to September and falls to 23.5 °C in December, while Kerala stays almost flat between 29 °C and 33 °C. The line's direction is the story: rising means increasing, falling means decreasing, flat means steady.",
+    "hi": "रेखा-चित्र हर मान को उसके समय पर अंकित करता है और बिंदुओं को समय के क्रम में जोड़ता है, इसलिए दो बिंदुओं के बीच ढाल बताती है कि मान कितनी तेज़ी से बदला। उसे पढ़ने के दो कदम हैं: पहले बताओ कि क्या दिया है, अक्ष, पैमाना और हर रेखा का ढर्रा; फिर निकालो कि उसका अर्थ क्या है। 2023 के मासिक अधिकतम तापमान में पंजाब जनवरी के 19 °C से चढ़कर जून में 38 °C के शिखर तक जाता है, जुलाई में 35 °C से थोड़ा नीचे आता है, सितंबर तक 35 °C के आसपास रहता है और दिसंबर में 23.5 °C तक गिरता है, जबकि केरल 29 °C और 33 °C के बीच लगभग सपाट रहता है। रेखा की दिशा ही कहानी है: चढ़ती रेखा बढ़ना, गिरती रेखा घटना, सपाट रेखा स्थिर रहना।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Read a value off a line graph at a given time.",
+     "hi": "रेखा-चित्र से किसी समय का मान पढ़ना।"
+    },
+    {
+     "en": "Compare the steepness of two parts of a line.",
+     "hi": "रेखा के दो हिस्सों की ढाल की तुलना करना।"
+    },
+    {
+     "en": "Say what the trend of a line means in words.",
+     "hi": "रेखा के रुझान का अर्थ शब्दों में बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "line graph",
+     "hi": "रेखा-चित्र",
+     "gloss": {
+      "en": "points joined in time order",
+      "hi": "समय के क्रम में जुड़े बिंदु"
+     }
+    },
+    {
+     "en": "trend",
+     "hi": "रुझान",
+     "gloss": {
+      "en": "the overall direction of the line",
+      "hi": "रेखा की कुल दिशा"
+     }
+    },
+    {
+     "en": "peak",
+     "hi": "शिखर",
+     "gloss": {
+      "en": "the highest point on the graph",
+      "hi": "चित्र का सबसे ऊँचा बिंदु"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c05-t05-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Mean 12 over 5 values. What is the total?",
+       "hi": "5 मानों का माध्य 12। कुल क्या है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "17 adds instead of multiplying.",
+        "hi": "17 गुणा की जगह जोड़ देता है।"
+       },
+       {
+        "en": "5 is the count.",
+        "hi": "5 संख्या है।"
+       },
+       {
+        "en": "12 is the mean.",
+        "hi": "12 माध्य है।"
+       },
+       {
+        "en": "Right: 12 × 5.",
+        "hi": "सही: 12 × 5।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.4 Finding an unknown value from the mean",
+      "hi": "5.4 माध्य से अज्ञात मान निकालना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hill town's average temperature is written on a board each month: January 10 °C, February 11 °C, March 15 °C, April 18 °C, May 21 °C and June 20 °C. Written as a list, the climb is hard to see. Joined as a line, the eye catches at once that the sharpest rise is the four degrees between February and March, and that the year turns over in June.",
+      "hi": "एक पहाड़ी शहर का औसत तापमान हर महीने तख़्ते पर लिखा जाता है: जनवरी 10 °C, फरवरी 11 °C, मार्च 15 °C, अप्रैल 18 °C, मई 21 °C और जून 20 °C। सूची के रूप में चढ़ाई दिखती नहीं। रेखा से जोड़ने पर आँख तुरंत पकड़ लेती है कि सबसे तेज़ बढ़त फरवरी और मार्च के बीच चार अंश की है, और साल जून में पलटता है।"
+     },
+     "question": {
+      "en": "What does joining the points in order show that the list does not?",
+      "hi": "बिंदुओं को क्रम में जोड़ने से वह क्या दिखता है जो सूची नहीं दिखाती?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "How to read a line graph",
+      "hi": "रेखा-चित्र कैसे पढ़ें"
+     },
+     "plain": {
+      "en": "In my own sentence: the height of a point gives the value at that time, and the slope between two points gives how fast it changed, so a steeper line means a faster change.",
+      "hi": "मेरे अपने वाक्य में: बिंदु की ऊँचाई उस समय का मान देती है, और दो बिंदुओं के बीच ढाल बताती है कि बदलाव कितना तेज़ था, इसलिए ज़्यादा तिरछी रेखा तेज़ बदलाव दिखाती है।"
+     },
+     "body": [
+      {
+       "en": "Step 1 is to say what is given: what the horizontal axis measures, what the vertical axis measures, what scale each uses, and how many lines there are.",
+       "hi": "पहला कदम है यह बताना कि क्या दिया है: आड़ा अक्ष क्या नापता है, खड़ा अक्ष क्या, दोनों का पैमाना क्या, और कितनी रेखाएँ हैं।"
+      },
+      {
+       "en": "Step 2 is to infer: a rising line means the value is increasing, a falling line that it is decreasing, a flat line that it is steady, and a steep stretch means a fast change.",
+       "hi": "दूसरा कदम है अर्थ निकालना: चढ़ती रेखा का अर्थ मान बढ़ रहा है, गिरती का घट रहा है, सपाट का स्थिर है, और तिरछा हिस्सा तेज़ बदलाव दिखाता है।"
+      },
+      {
+       "en": "The highest point is the peak and the lowest the trough. Naming them with their month and value is what a good reading sounds like.",
+       "hi": "सबसे ऊँचा बिंदु शिखर है और सबसे नीचा गर्त। उन्हें महीने और मान के साथ नाम देना ही अच्छी पढ़ाई है।"
+      },
+      {
+       "en": "Two lines on one graph must share a scale, or the comparison is false. Markers such as circles and triangles keep the lines apart in print, not only in colour.",
+       "hi": "एक ही चित्र की दो रेखाओं का पैमाना एक होना चाहिए, वरना तुलना झूठी हो जाती है। गोल और त्रिभुज जैसे चिह्न छपाई में रेखाओं को अलग रखते हैं, सिर्फ़ रंग से नहीं।"
+      },
+      {
+       "en": "A line graph suits data across time. For parts of a whole a pie chart is better, and for counts of separate things a bar graph is better.",
+       "hi": "रेखा-चित्र समय के साथ बदलते डेटा के लिए ठीक है। पूरे के भागों के लिए पाई चार्ट बेहतर है, और अलग-अलग चीज़ों की गिनती के लिए दंड-चित्र।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Monthly maximum temperature, 2023",
+      "hi": "मासिक अधिकतम तापमान, 2023"
+     },
+     "svg": "<svg viewBox=\"0 0 360 254\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"30\" y1=\"190\" x2=\"336\" y2=\"190\" stroke=\"#8C8271\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"60\" x2=\"30\" y2=\"190\" stroke=\"#8C8271\" stroke-width=\"1.5\"/><path d=\"M 30 112 L 57 108 L 84 102 L 111 100 L 138 105 L 165 112 L 192 120 L 219 118 L 246 118 L 273 115 L 300 110 L 327 110\" fill=\"none\" stroke=\"#1C4E8A\" stroke-width=\"2.0\"/><path d=\"M 30 170 L 57 135 L 84 120 L 111 95 L 138 80 L 165 75 L 192 92 L 219 88 L 246 88 L 273 100 L 300 125 L 327 148\" fill=\"none\" stroke=\"#8C3B2A\" stroke-width=\"2.0\"/><circle cx=\"30\" cy=\"112.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"57\" cy=\"107.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"84\" cy=\"102.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"111\" cy=\"100\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"138\" cy=\"105\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"165\" cy=\"112.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"192\" cy=\"120\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"219\" cy=\"117.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"246\" cy=\"117.5\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"273\" cy=\"115\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"300\" cy=\"110\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"327\" cy=\"110\" r=\"3.0\" fill=\"#1C4E8A\"/><circle cx=\"30\" cy=\"170\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"57\" cy=\"135\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"84\" cy=\"120\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"111\" cy=\"95\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"138\" cy=\"80\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"165\" cy=\"75\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"192\" cy=\"92.5\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"219\" cy=\"87.5\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"246\" cy=\"87.5\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"273\" cy=\"100\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"300\" cy=\"125\" r=\"3.0\" fill=\"#8C3B2A\"/><circle cx=\"327\" cy=\"147.5\" r=\"3.0\" fill=\"#8C3B2A\"/><text data-t=\"k\" x=\"300\" y=\"96\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"p\" x=\"300\" y=\"168\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"peak\" x=\"168\" y=\"64\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"low\" x=\"206\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"212\" font-size=\"12\" font-weight=\"800\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"trend\" x=\"180\" y=\"238\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Kerala and Punjab, month by month",
+       "hi": "केरल और पंजाब, महीने दर महीने"
+      },
+      "k": {
+       "en": "Kerala",
+       "hi": "केरल"
+      },
+      "p": {
+       "en": "Punjab",
+       "hi": "पंजाब"
+      },
+      "peak": {
+       "en": "peak: 38 °C in June",
+       "hi": "शिखर: जून में 38 °C"
+      },
+      "low": {
+       "en": "29 °C in July",
+       "hi": "जुलाई में 29 °C"
+      },
+      "kind": {
+       "en": "line graph",
+       "hi": "रेखा-चित्र"
+      },
+      "trend": {
+       "en": "trend: the overall direction",
+       "hi": "रुझान: कुल दिशा"
+      }
+     },
+     "caption": {
+      "en": "A line graph of the monthly maximum temperature through 2023, with a blue Kerala line staying near 30 °C and a red Punjab line rising from 19 °C in January to a peak of 38 °C in June and falling to 23.5 °C in December.",
+      "hi": "2023 के मासिक अधिकतम तापमान का रेखा-चित्र, नीली केरल रेखा 30 °C के आसपास रहती है और लाल पंजाब रेखा जनवरी के 19 °C से जून में 38 °C के शिखर तक चढ़कर दिसंबर में 23.5 °C तक गिरती है।"
+     },
+     "alt": {
+      "en": "Two lines across twelve months, Kerala nearly flat and Punjab rising to a June peak then falling.",
+      "hi": "बारह महीनों में दो रेखाएँ, केरल लगभग सपाट और पंजाब जून के शिखर तक चढ़कर फिर गिरती हुई।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch05-temperature",
+     "before": {
+      "en": "Read the hill town's line month by month, find the steepest climb, and read the value for March.",
+      "hi": "पहाड़ी शहर की रेखा महीने दर महीने पढ़ो, सबसे तेज़ बढ़त ढूँढो, और मार्च का मान पढ़ो।"
+     },
+     "after": {
+      "en": "March read 15 °C, and the steepest climb was the four degrees from 11 °C to 15 °C between February and March, one month's rise. After the peak at 21 °C in May the line fell, and a falling line means the value is going down.",
+      "hi": "मार्च 15 °C पढ़ा गया, और सबसे तेज़ बढ़त फरवरी और मार्च के बीच 11 °C से 15 °C तक के चार अंश की थी, एक महीने की चढ़ाई। मई में 21 °C के शिखर के बाद रेखा गिरी, और गिरती रेखा का अर्थ है मान घट रहा है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In 2023 Punjab's monthly maximum temperature was 19 °C in January, 38 °C in June and 23.5 °C in December. Find the rise from January to June, and say what the line does after June.",
+      "hi": "2023 में पंजाब का मासिक अधिकतम तापमान जनवरी में 19 °C, जून में 38 °C और दिसंबर में 23.5 °C था। जनवरी से जून तक की बढ़त निकालो, और बताओ कि जून के बाद रेखा क्या करती है।"
+     },
+     "steps": [
+      {
+       "en": "Read the two values off the line: 19 °C in January and 38 °C in June.",
+       "hi": "रेखा से दोनों मान पढ़ो: जनवरी में 19 °C और जून में 38 °C।"
+      },
+      {
+       "en": "The rise is the difference: 38 − 19 = 19 °C over five months.",
+       "hi": "बढ़त अंतर है: पाँच महीनों में 38 − 19 = 19 °C।"
+      },
+      {
+       "en": "After June the line falls to just under 35 °C in July, stays near 35 °C until September, then falls steadily to 23.5 °C in December.",
+       "hi": "जून के बाद रेखा जुलाई में 35 °C से थोड़ा नीचे आती है, सितंबर तक 35 °C के आसपास रहती है, फिर लगातार गिरकर दिसंबर में 23.5 °C तक जाती है।"
+      },
+      {
+       "en": "So the trend is a rise to a June peak and a fall afterwards, and June is the peak month.",
+       "hi": "इसलिए रुझान जून के शिखर तक चढ़ाई और उसके बाद गिरावट है, और जून शिखर का महीना है।"
+      }
+     ],
+     "answer": {
+      "en": "A rise of 19 °C to a June peak of 38 °C, then a fall to 23.5 °C.",
+      "hi": "जून के 38 °C शिखर तक 19 °C की बढ़त, फिर 23.5 °C तक गिरावट।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the rise alone.",
+       "hi": "अब सिर्फ़ बढ़त।"
+      },
+      "shown": [
+       {
+        "en": "19 °C",
+        "hi": "19 °C"
+       },
+       {
+        "en": "38 °C",
+        "hi": "38 °C"
+       },
+       {
+        "en": "23.5 °C",
+        "hi": "23.5 °C"
+       },
+       {
+        "en": "57 °C",
+        "hi": "57 °C"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c05-t05-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Punjab read 19 °C in January and 38 °C in June. How much did it rise?",
+        "hi": "पंजाब जनवरी में 19 °C और जून में 38 °C था। कितना बढ़ा?"
+       },
+       "options": [
+        {
+         "en": "38 °C",
+         "hi": "38 °C"
+        },
+        {
+         "en": "24 °C",
+         "hi": "24 °C"
+        },
+        {
+         "en": "57 °C",
+         "hi": "57 °C"
+        },
+        {
+         "en": "19 °C",
+         "hi": "19 °C"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "38 is the June value, not the rise.",
+         "hi": "38 जून का मान है, बढ़त नहीं।"
+        },
+        {
+         "en": "23.5 is December's value.",
+         "hi": "23.5 दिसंबर का मान है।"
+        },
+        {
+         "en": "57 adds the two values.",
+         "hi": "57 दोनों मान जोड़ देता है।"
+        },
+        {
+         "en": "Right: 38 − 19.",
+         "hi": "सही: 38 − 19।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c05-t05-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the graph, the Punjab line between January and June …",
+       "hi": "चित्र में जनवरी से जून के बीच पंजाब की रेखा …"
+      },
+      "options": [
+       {
+        "en": "falls steadily",
+        "hi": "लगातार घटती"
+       },
+       {
+        "en": "stays flat",
+        "hi": "सपाट रहती"
+       },
+       {
+        "en": "jumps about",
+        "hi": "उछलती रहती"
+       },
+       {
+        "en": "rises steadily",
+        "hi": "लगातार बढ़ती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The values go up, not down.",
+        "hi": "मान ऊपर जाते हैं, नीचे नहीं।"
+       },
+       {
+        "en": "A flat line would keep one height.",
+        "hi": "सपाट रेखा एक ही ऊँचाई रखती।"
+       },
+       {
+        "en": "There is no up-and-down in that stretch.",
+        "hi": "उस हिस्से में उठा-पड़ा नहीं है।"
+       },
+       {
+        "en": "Right: 19 up to 38 without a dip.",
+        "hi": "सही: 19 से 38 तक बिना गिरे।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Look at the height of the line in January, then in June.",
+      "hi": "पहले जनवरी में रेखा की ऊँचाई देखो, फिर जून में।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A steeper line on a graph always means a bigger value.",
+      "hi": "चित्र में ज़्यादा तिरछी रेखा का अर्थ हमेशा बड़ा मान है।"
+     },
+     "right": {
+      "en": "Steepness shows how fast the value changed, not how large it is; a low line can be steeper than a high one.",
+      "hi": "तिरछापन बताता है कि मान कितनी तेज़ी से बदला, यह नहीं कि वह कितना बड़ा है; नीची रेखा ऊँची से ज़्यादा तिरछी हो सकती है।"
+     },
+     "why": {
+      "en": "Height and steepness answer two different questions. The height at a point is the value at that time; the slope between two points is the change divided by the time it took. In the same graph, Punjab's line sits above Kerala's for most of the year, yet Kerala's line is flatter, so its temperature is changing more slowly. A line that plunges from a high value is steep while still being high, and a line that creeps up from a low value is gentle while being low. Read the height for the value and the slope for the speed.",
+      "hi": "ऊँचाई और तिरछापन दो अलग सवालों के जवाब हैं। किसी बिंदु की ऊँचाई उस समय का मान है; दो बिंदुओं के बीच ढाल बदलाव बाँटा गया समय है। उसी चित्र में पंजाब की रेखा साल के ज़्यादातर हिस्से में केरल से ऊपर रहती है, फिर भी केरल की रेखा ज़्यादा सपाट है, इसलिए उसका तापमान धीरे बदलता है। ऊँचे मान से नीचे गिरती रेखा तिरछी होती है और ऊँची भी रहती है, और नीचे से धीरे चढ़ती रेखा हल्की होती है और नीची भी। मान के लिए ऊँचाई पढ़ो और रफ़्तार के लिए ढाल।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Points are joined in time order.",
+       "hi": "बिंदु समय के क्रम में जुड़ते हैं।"
+      },
+      {
+       "en": "Height gives the value; slope gives how fast it changed.",
+       "hi": "ऊँचाई मान देती है; ढाल बताती है बदलाव कितना तेज़ था।"
+      },
+      {
+       "en": "The highest point is the peak, the lowest the trough.",
+       "hi": "सबसे ऊँचा बिंदु शिखर है, सबसे नीचा गर्त।"
+      },
+      {
+       "en": "Read what is given before you interpret it.",
+       "hi": "अर्थ निकालने से पहले पढ़ो कि क्या दिया है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: what does joining the points in order show that the list does not?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: बिंदुओं को क्रम में जोड़ने से वह क्या दिखता है जो सूची नहीं दिखाती?"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Now the chapter's own question: what do a balance point, a middle value and a line through time tell you that a bare list of numbers cannot?",
+      "hi": "अब अध्याय का अपना सवाल: संतुलन बिंदु, बीच का मान और समय के साथ खींची रेखा वह क्या बताते हैं जो संख्याओं की खाली सूची नहीं बता सकती?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c05-t05-c1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A line graph is used mainly to show …",
+       "hi": "रेखा-चित्र मुख्य रूप से दिखाने के लिए होता है …"
+      },
+      "options": [
+       {
+        "en": "parts of a whole",
+        "hi": "पूरे के भाग"
+       },
+       {
+        "en": "exact counts",
+        "hi": "सटीक गिनती"
+       },
+       {
+        "en": "a single value",
+        "hi": "एक अकेला मान"
+       },
+       {
+        "en": "change over time",
+        "hi": "समय के साथ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Parts of a whole suit a pie chart.",
+        "hi": "पूरे के हिस्से पाई चार्ट में ठीक हैं।"
+       },
+       {
+        "en": "Separate counts suit a bar graph.",
+        "hi": "अलग गिनतियाँ दंड-चित्र में ठीक हैं।"
+       },
+       {
+        "en": "One value needs no graph.",
+        "hi": "एक मान के लिए चित्र नहीं चाहिए।"
+       },
+       {
+        "en": "Right: points in time order.",
+        "hi": "सही: समय के क्रम में बिंदु।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Punjab's monthly maximum in 2023: April 34 °C, May 37 °C, June 38 °C, July 34.5 °C. All other months were below 36 °C. The peak month was …",
+       "hi": "2023 में पंजाब का मासिक अधिकतम: अप्रैल 34 °C, मई 37 °C, जून 38 °C, जुलाई 34.5 °C। बाक़ी सब महीने 36 °C से कम थे। शिखर महीना था …"
+      },
+      "options": [
+       {
+        "en": "in May",
+        "hi": "मई का महीना"
+       },
+       {
+        "en": "in July",
+        "hi": "जुलाई महीना"
+       },
+       {
+        "en": "in April",
+        "hi": "अप्रैल महीना"
+       },
+       {
+        "en": "in June",
+        "hi": "जून का महीना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "May was 37 °C, one below.",
+        "hi": "मई 37 °C था, एक कम।"
+       },
+       {
+        "en": "July had already fallen.",
+        "hi": "जुलाई तक गिर चुका था।"
+       },
+       {
+        "en": "April was 34 °C.",
+        "hi": "अप्रैल 34 °C था।"
+       },
+       {
+        "en": "Right: 38 °C, the highest point.",
+        "hi": "सही: 38 °C, सबसे ऊँचा बिंदु।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Punjab's monthly maximum from January to June: 19, 26, 29, 34, 37, 38 °C. On a line graph, this line …",
+       "hi": "जनवरी से जून तक पंजाब का मासिक अधिकतम: 19, 26, 29, 34, 37, 38 °C। रेखा-चित्र में यह रेखा …"
+      },
+      "options": [
+       {
+        "en": "falls steadily",
+        "hi": "लगातार घटती"
+       },
+       {
+        "en": "stays flat",
+        "hi": "सपाट रहती"
+       },
+       {
+        "en": "jumps about",
+        "hi": "उछलती रहती"
+       },
+       {
+        "en": "rises steadily",
+        "hi": "लगातार बढ़ती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The values go up.",
+        "hi": "मान ऊपर जाते हैं।"
+       },
+       {
+        "en": "A flat line keeps one height.",
+        "hi": "सपाट रेखा एक ऊँचाई रखती।"
+       },
+       {
+        "en": "There is no up-and-down there.",
+        "hi": "वहाँ उठा-पड़ा नहीं है।"
+       },
+       {
+        "en": "Right: 19 up to 38.",
+        "hi": "सही: 19 से 38 तक।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Over 2023, Kerala's monthly maximum stayed between 29 and 33 °C. Punjab's went from 19 to 38 °C. Which state's temperature varies more?",
+       "hi": "2023 में केरल का मासिक अधिकतम 29 से 33 °C के बीच रहा। पंजाब का 19 से 38 °C तक गया। किस राज्य का तापमान ज़्यादा बदलता है?"
+      },
+      "options": [
+       {
+        "en": "it is Kerala",
+        "hi": "केरल में"
+       },
+       {
+        "en": "both equally",
+        "hi": "दोनों में"
+       },
+       {
+        "en": "neither one",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "it is Punjab",
+        "hi": "पंजाब में"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Kerala stays between 29 and 33.",
+        "hi": "केरल 29 से 33 के बीच रहता है।"
+       },
+       {
+        "en": "The two ranges are very different.",
+        "hi": "दोनों के फ़र्क़ बहुत अलग हैं।"
+       },
+       {
+        "en": "Both do change a little.",
+        "hi": "दोनों थोड़ा बदलते ज़रूर हैं।"
+       },
+       {
+        "en": "Right: 19 to 38, a range of 19.",
+        "hi": "सही: 19 से 38, फ़र्क़ 19।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Kerala's monthly maximum stayed between 29 and 33 °C all year. On a line graph, its line is …",
+       "hi": "केरल का मासिक अधिकतम साल भर 29 से 33 °C के बीच रहा। रेखा-चित्र में उसकी रेखा है …"
+      },
+      "options": [
+       {
+        "en": "rising fast",
+        "hi": "तेज़ बढ़ती"
+       },
+       {
+        "en": "falling fast",
+        "hi": "तेज़ घटती"
+       },
+       {
+        "en": "zigzag lines",
+        "hi": "टेढ़ी-मेढ़ी"
+       },
+       {
+        "en": "mostly flat",
+        "hi": "लगभग सपाट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It barely rises at all.",
+        "hi": "वह मुश्किल से बढ़ती है।"
+       },
+       {
+        "en": "It barely falls at all.",
+        "hi": "वह मुश्किल से घटती है।"
+       },
+       {
+        "en": "The line is smooth, not jagged.",
+        "hi": "रेखा चिकनी है, टेढ़ी नहीं।"
+       },
+       {
+        "en": "Right: 29 to 33 all year.",
+        "hi": "सही: साल भर 29 से 33।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "After the June peak, Punjab's July value was …",
+       "hi": "जून के शिखर के बाद पंजाब का जुलाई मान था …"
+      },
+      "options": [
+       {
+        "en": "about 38 °C",
+        "hi": "लगभग 38 डिग्री"
+       },
+       {
+        "en": "about 23 °C",
+        "hi": "लगभग 23 डिग्री"
+       },
+       {
+        "en": "about 29 °C",
+        "hi": "लगभग 29 डिग्री"
+       },
+       {
+        "en": "just under 35",
+        "hi": "35 से थोड़ा कम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "38 is June, before the fall.",
+        "hi": "38 जून है, गिरावट से पहले।"
+       },
+       {
+        "en": "23 is December.",
+        "hi": "23 दिसंबर है।"
+       },
+       {
+        "en": "29 is Kerala's July value.",
+        "hi": "29 केरल का जुलाई मान है।"
+       },
+       {
+        "en": "Right: the line drops to 34.5.",
+        "hi": "सही: रेखा 34.5 तक गिरती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "On a line graph the points are joined …",
+       "hi": "रेखा-चित्र में बिंदु जोड़े जाते हैं …"
+      },
+      "options": [
+       {
+        "en": "in time order",
+        "hi": "समय के क्रम में"
+       },
+       {
+        "en": "in size order",
+        "hi": "नाप के क्रम में"
+       },
+       {
+        "en": "in any order",
+        "hi": "किसी भी क्रम में"
+       },
+       {
+        "en": "in two groups",
+        "hi": "दो समूहों में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the order carries the time.",
+        "hi": "सही: क्रम समय ढोता है।"
+       },
+       {
+        "en": "Sorting by size would break the timeline.",
+        "hi": "नाप से क्रम बदलने पर समय-रेखा टूट जाती है।"
+       },
+       {
+        "en": "Any order would draw a meaningless line.",
+        "hi": "कोई भी क्रम बेमतलब रेखा बना देगा।"
+       },
+       {
+        "en": "Two groups would split the timeline.",
+        "hi": "दो समूह समय-रेखा बाँट देंगे।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c05-t05-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A line graph shows a town's temperature, month by month, for one year. Which question can it answer?",
+       "hi": "एक रेखा-चित्र किसी शहर का साल भर का तापमान महीने दर महीने दिखाता है। यह कौन-सा सवाल हल कर सकता है?"
+      },
+      "options": [
+       {
+        "en": "which month is hottest",
+        "hi": "सबसे गरम महीना"
+       },
+       {
+        "en": "why it is hot there",
+        "hi": "गरम क्यों है"
+       },
+       {
+        "en": "who took the readings",
+        "hi": "किसने नापा"
+       },
+       {
+        "en": "how much rain fell",
+        "hi": "कितनी बारिश"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the peak month is on the line.",
+        "hi": "सही: शिखर महीना रेखा पर है।"
+       },
+       {
+        "en": "A graph of temperature cannot give a reason.",
+        "hi": "तापमान का चित्र कारण नहीं बता सकता।"
+       },
+       {
+        "en": "The readings carry no names.",
+        "hi": "रीडिंग में नाम नहीं हैं।"
+       },
+       {
+        "en": "Rainfall is a different measure.",
+        "hi": "बारिश अलग माप है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t05"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h2c05-test-q01",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the mean of 4, 9, 14 and 21?",
+     "hi": "4, 9, 14 और 21 का माध्य क्या है?"
+    },
+    "options": [
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "48",
+      "hi": "48"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 48 ÷ 4.",
+      "hi": "सही: 48 ÷ 4।"
+     },
+     {
+      "en": "11 is one below the balance point.",
+      "hi": "11 संतुलन बिंदु से एक कम है।"
+     },
+     {
+      "en": "13 is one above it.",
+      "hi": "13 उससे एक ज़्यादा है।"
+     },
+     {
+      "en": "48 is the total, not the mean.",
+      "hi": "48 जोड़ है, माध्य नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the mean of 2, 4 and 9?",
+     "hi": "2, 4 और 9 का माध्य क्या है?"
+    },
+    "options": [
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 15 ÷ 3.",
+      "hi": "सही: 15 ÷ 3।"
+     },
+     {
+      "en": "6 is not the balance point.",
+      "hi": "6 संतुलन बिंदु नहीं है।"
+     },
+     {
+      "en": "7 is halfway between 5 and 9.",
+      "hi": "7, 5 और 9 का बीच है।"
+     },
+     {
+      "en": "9 is the largest value.",
+      "hi": "9 सबसे बड़ा मान है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q03",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A value above the mean is added to a set. The mean …",
+     "hi": "समूह में माध्य से ऊपर का मान जोड़ा जाता है। माध्य …"
+    },
+    "options": [
+     {
+      "en": "it rises",
+      "hi": "बढ़ जाता"
+     },
+     {
+      "en": "it falls",
+      "hi": "घट जाता"
+     },
+     {
+      "en": "it stays",
+      "hi": "वही रहता"
+     },
+     {
+      "en": "it doubles",
+      "hi": "दुगुना हो"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the total grows by more than the count.",
+      "hi": "सही: जोड़ संख्या से ज़्यादा बढ़ता है।"
+     },
+     {
+      "en": "A high value cannot lower it.",
+      "hi": "ऊँचा मान उसे घटा नहीं सकता।"
+     },
+     {
+      "en": "It would stay only if the value equalled the mean.",
+      "hi": "वह तभी रुकता जब मान माध्य के बराबर हो।"
+     },
+     {
+      "en": "Doubling needs multiplication.",
+      "hi": "दुगुना होने के लिए गुणा चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q04",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Every value in a set is increased by 5. The mean goes …",
+     "hi": "समूह के हर मान में 5 जोड़ा जाता है। माध्य जाता है …"
+    },
+    "options": [
+     {
+      "en": "up by 5",
+      "hi": "5 से बढ़ता"
+     },
+     {
+      "en": "up by 10",
+      "hi": "10 से बढ़ता"
+     },
+     {
+      "en": "stays put",
+      "hi": "वही रहता"
+     },
+     {
+      "en": "five times",
+      "hi": "पाँच गुना"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the total grows by 5 per value.",
+      "hi": "सही: जोड़ हर मान पर 5 बढ़ता है।"
+     },
+     {
+      "en": "10 would need 10 added each time.",
+      "hi": "10 के लिए हर बार 10 जोड़ना पड़े।"
+     },
+     {
+      "en": "The values moved, so the mean moves.",
+      "hi": "मान हिले हैं, इसलिए माध्य भी हिलता है।"
+     },
+     {
+      "en": "Five times needs multiplication.",
+      "hi": "पाँच गुना के लिए गुणा चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q05",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Every value in a set is tripled. The mean becomes …",
+     "hi": "समूह के हर मान को तीन गुना किया जाता है। माध्य हो जाता है …"
+    },
+    "options": [
+     {
+      "en": "three times it",
+      "hi": "तीन गुना हो"
+     },
+     {
+      "en": "up by 3 units",
+      "hi": "तीन से बढ़े"
+     },
+     {
+      "en": "stays the same",
+      "hi": "वही रहे"
+     },
+     {
+      "en": "one third of it",
+      "hi": "एक तिहाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the total triples.",
+      "hi": "सही: जोड़ तीन गुना होता है।"
+     },
+     {
+      "en": "Adding 3 is not tripling.",
+      "hi": "3 जोड़ना तीन गुना करना नहीं है।"
+     },
+     {
+      "en": "The values changed, so the mean changes.",
+      "hi": "मान बदले हैं, इसलिए माध्य बदलता है।"
+     },
+     {
+      "en": "A third would need division.",
+      "hi": "एक तिहाई के लिए भाग चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q06",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the median of 5, 9, 2, 7 and 4?",
+     "hi": "5, 9, 2, 7 और 4 की माध्यिका क्या है?"
+    },
+    "options": [
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: in order 2, 4, 5, 7, 9.",
+      "hi": "सही: क्रम में 2, 4, 5, 7, 9।"
+     },
+     {
+      "en": "4 is the second in order.",
+      "hi": "4 क्रम में दूसरा है।"
+     },
+     {
+      "en": "7 is the fourth in order.",
+      "hi": "7 क्रम में चौथा है।"
+     },
+     {
+      "en": "9 is the largest.",
+      "hi": "9 सबसे बड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q07",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Heights of 3 cm, 8 cm, 10 cm and 12 cm. What is the median?",
+     "hi": "लंबाइयाँ 3 सेमी, 8 सेमी, 10 सेमी और 12 सेमी। माध्यिका क्या है?"
+    },
+    "options": [
+     {
+      "en": "9 cm",
+      "hi": "9 सेमी"
+     },
+     {
+      "en": "8 cm",
+      "hi": "8 सेमी"
+     },
+     {
+      "en": "10 cm",
+      "hi": "10 सेमी"
+     },
+     {
+      "en": "11 cm",
+      "hi": "11 सेमी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the average of 8 and 10.",
+      "hi": "सही: 8 और 10 का औसत।"
+     },
+     {
+      "en": "8 is the lower middle.",
+      "hi": "8 निचला बीच का मान है।"
+     },
+     {
+      "en": "10 is the upper middle.",
+      "hi": "10 ऊपरी बीच का मान है।"
+     },
+     {
+      "en": "11 is the average of 10 and 12.",
+      "hi": "11, 10 और 12 का औसत है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q08",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For 20 values in order the median is the average of positions …",
+     "hi": "क्रम में 20 मानों की माध्यिका किन जगहों का औसत है …"
+    },
+    "options": [
+     {
+      "en": "10th and 11th",
+      "hi": "10वाँ और 11वाँ"
+     },
+     {
+      "en": "9th and 10th",
+      "hi": "9वाँ और 10वाँ"
+     },
+     {
+      "en": "11th and 12th",
+      "hi": "11वाँ और 12वाँ"
+     },
+     {
+      "en": "the 10th alone",
+      "hi": "सिर्फ़ 10वाँ ही"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the two middles of 20.",
+      "hi": "सही: 20 के दो बीच के मान।"
+     },
+     {
+      "en": "Those sit in the lower half.",
+      "hi": "वे निचले आधे में हैं।"
+     },
+     {
+      "en": "Those sit in the upper half.",
+      "hi": "वे ऊपरी आधे में हैं।"
+     },
+     {
+      "en": "An even count has two middles.",
+      "hi": "सम संख्या में दो बीच के मान होते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q09",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Mean 8.5 over 12 values. The total is …",
+     "hi": "12 मानों का माध्य 8.5। कुल है …"
+    },
+    "options": [
+     {
+      "en": "102",
+      "hi": "102"
+     },
+     {
+      "en": "85",
+      "hi": "85"
+     },
+     {
+      "en": "96",
+      "hi": "96"
+     },
+     {
+      "en": "120",
+      "hi": "120"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 8.5 × 12.",
+      "hi": "सही: 8.5 × 12।"
+     },
+     {
+      "en": "85 is 8.5 × 10.",
+      "hi": "85 यानी 8.5 × 10।"
+     },
+     {
+      "en": "96 is 8 × 12.",
+      "hi": "96 यानी 8 × 12।"
+     },
+     {
+      "en": "120 is 10 × 12.",
+      "hi": "120 यानी 10 × 12।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Six values have mean 15 and five of them add to 68. The sixth is …",
+     "hi": "छह मानों का माध्य 15 है और उनमें पाँच का जोड़ 68 है। छठा है …"
+    },
+    "options": [
+     {
+      "en": "22",
+      "hi": "22"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "17",
+      "hi": "17"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 90 − 68.",
+      "hi": "सही: 90 − 68।"
+     },
+     {
+      "en": "15 is the mean, not the value.",
+      "hi": "15 माध्य है, मान नहीं।"
+     },
+     {
+      "en": "20 would make the total 88.",
+      "hi": "20 से कुल 88 हो जाएगा।"
+     },
+     {
+      "en": "17 would make the total 85.",
+      "hi": "17 से कुल 85 हो जाएगा।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q11",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Average 25.6 over 15 counts, one count 3 too many. The corrected average is …",
+     "hi": "15 गिनतियों का औसत 25.6, एक गिनती 3 ज़्यादा। सुधरा औसत है …"
+    },
+    "options": [
+     {
+      "en": "25.4",
+      "hi": "25.4"
+     },
+     {
+      "en": "25.6",
+      "hi": "25.6"
+     },
+     {
+      "en": "25.2",
+      "hi": "25.2"
+     },
+     {
+      "en": "24.6",
+      "hi": "24.6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 381 ÷ 15.",
+      "hi": "सही: 381 ÷ 15।"
+     },
+     {
+      "en": "25.6 is uncorrected.",
+      "hi": "25.6 बिना सुधार है।"
+     },
+     {
+      "en": "25.2 would need 6 fewer.",
+      "hi": "25.2 के लिए 6 कम चाहिए।"
+     },
+     {
+      "en": "24.6 would need 15 fewer.",
+      "hi": "24.6 के लिए 15 कम चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q12",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "On a line graph the points are joined …",
+     "hi": "रेखा-चित्र में बिंदु जोड़े जाते हैं …"
+    },
+    "options": [
+     {
+      "en": "in time order",
+      "hi": "समय के क्रम में"
+     },
+     {
+      "en": "in size order",
+      "hi": "नाप के क्रम में"
+     },
+     {
+      "en": "in any order",
+      "hi": "किसी भी क्रम में"
+     },
+     {
+      "en": "in two groups",
+      "hi": "दो समूहों में"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the order carries the time.",
+      "hi": "सही: क्रम समय ढोता है।"
+     },
+     {
+      "en": "Sorting by size breaks the timeline.",
+      "hi": "नाप से क्रम बदलने पर समय-रेखा टूटती है।"
+     },
+     {
+      "en": "Any order draws a meaningless line.",
+      "hi": "कोई भी क्रम बेमतलब रेखा बनाता है।"
+     },
+     {
+      "en": "Two groups split the timeline.",
+      "hi": "दो समूह समय-रेखा बाँट देते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q13",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In 2023 Punjab's maximum was: April 34 °C, May 37 °C, June 38 °C, July 34.5 °C, and below 36 °C in all other months. It peaked …",
+     "hi": "2023 में पंजाब का अधिकतम तापमान था: अप्रैल 34 °C, मई 37 °C, जून 38 °C, जुलाई 34.5 °C, और बाक़ी महीनों में 36 °C से कम। शिखर पर पहुँचा …"
+    },
+    "options": [
+     {
+      "en": "in June",
+      "hi": "जून का महीना"
+     },
+     {
+      "en": "in May",
+      "hi": "मई का महीना"
+     },
+     {
+      "en": "in July",
+      "hi": "जुलाई महीना"
+     },
+     {
+      "en": "in April",
+      "hi": "अप्रैल महीना"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 38 °C.",
+      "hi": "सही: 38 °C।"
+     },
+     {
+      "en": "May was 37 °C.",
+      "hi": "मई 37 °C था।"
+     },
+     {
+      "en": "July had fallen to 34.5 °C.",
+      "hi": "जुलाई तक 34.5 °C हो गया।"
+     },
+     {
+      "en": "April was 34 °C.",
+      "hi": "अप्रैल 34 °C था।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q14",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In every month of 2023, Kerala's maximum was between 29 and 33 °C. So Kerala's line graph is …",
+     "hi": "2023 के हर महीने केरल का अधिकतम 29 से 33 °C के बीच था। इसलिए केरल की रेखा है …"
+    },
+    "options": [
+     {
+      "en": "mostly flat",
+      "hi": "लगभग सपाट"
+     },
+     {
+      "en": "rising fast",
+      "hi": "तेज़ बढ़ती"
+     },
+     {
+      "en": "falling fast",
+      "hi": "तेज़ घटती"
+     },
+     {
+      "en": "zigzag lines",
+      "hi": "टेढ़ी-मेढ़ी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: between 29 and 33 all year.",
+      "hi": "सही: साल भर 29 से 33 के बीच।"
+     },
+     {
+      "en": "It barely rises.",
+      "hi": "वह मुश्किल से बढ़ती है।"
+     },
+     {
+      "en": "It barely falls.",
+      "hi": "वह मुश्किल से घटती है।"
+     },
+     {
+      "en": "The line is smooth.",
+      "hi": "रेखा चिकनी है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q15",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Punjab's maximum: February 26, March 29, April 34, May 37, June 38 °C. Between which two of these months did the line climb most steeply?",
+     "hi": "पंजाब का अधिकतम: फरवरी 26, मार्च 29, अप्रैल 34, मई 37, जून 38 °C। इनमें किन दो महीनों के बीच रेखा सबसे तेज़ चढ़ी?"
+    },
+    "options": [
+     {
+      "en": "Mar to Apr",
+      "hi": "मार्च से अप्रैल"
+     },
+     {
+      "en": "Apr to May",
+      "hi": "अप्रैल से मई"
+     },
+     {
+      "en": "May to Jun",
+      "hi": "मई से जून तक"
+     },
+     {
+      "en": "Feb to Mar",
+      "hi": "फरवरी से मार्च"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 29 to 34, a rise of 5.",
+      "hi": "सही: 29 से 34, पाँच की बढ़त।"
+     },
+     {
+      "en": "That rise was 3 degrees.",
+      "hi": "वह बढ़त 3 अंश की थी।"
+     },
+     {
+      "en": "That rise was 1 degree.",
+      "hi": "वह बढ़त 1 अंश की थी।"
+     },
+     {
+      "en": "That rise was 3 degrees.",
+      "hi": "वह बढ़त 3 अंश की थी।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-q16",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which measure is less affected by one huge value?",
+     "hi": "एक बहुत बड़े मान से कौन-सा माप कम प्रभावित होता है?"
+    },
+    "options": [
+     {
+      "en": "the median",
+      "hi": "माध्यिका ही"
+     },
+     {
+      "en": "the mean",
+      "hi": "माध्य ही"
+     },
+     {
+      "en": "both equally",
+      "hi": "दोनों बराबर"
+     },
+     {
+      "en": "neither one",
+      "hi": "कोई नहीं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it counts positions, not sizes.",
+      "hi": "सही: वह जगह गिनती है, नाप नहीं।"
+     },
+     {
+      "en": "The mean carries every value's size.",
+      "hi": "माध्य हर मान की नाप ढोता है।"
+     },
+     {
+      "en": "They react very differently.",
+      "hi": "दोनों बहुत अलग बर्ताव करते हैं।"
+     },
+     {
+      "en": "Both move at least a little.",
+      "hi": "दोनों थोड़ा बहुत हिलते ज़रूर हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Kabir's scores in five matches are 12, 18, 25, 15 and 40 runs.",
+     "hi": "कबीर के पाँच मैचों के स्कोर 12, 18, 25, 15 और 40 रन हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the mean of the five scores?",
+       "hi": "पाँचों स्कोर का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "22 runs",
+        "hi": "22 रन"
+       },
+       {
+        "en": "20 runs",
+        "hi": "20 रन"
+       },
+       {
+        "en": "17 runs",
+        "hi": "17 रन"
+       },
+       {
+        "en": "25 runs",
+        "hi": "25 रन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 110 ÷ 5.",
+        "hi": "सही: 110 ÷ 5।"
+       },
+       {
+        "en": "20 ignores the last share.",
+        "hi": "20 आख़िरी हिस्सा छोड़ देता है।"
+       },
+       {
+        "en": "17.5 is the mean of the first four.",
+        "hi": "17.5 पहले चार का माध्य है।"
+       },
+       {
+        "en": "25 is one score, not the mean.",
+        "hi": "25 एक स्कोर है, माध्य नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the median of the five scores?",
+       "hi": "पाँचों स्कोर की माध्यिका क्या है?"
+      },
+      "options": [
+       {
+        "en": "18 runs",
+        "hi": "18 रन"
+       },
+       {
+        "en": "15 runs",
+        "hi": "15 रन"
+       },
+       {
+        "en": "22 runs",
+        "hi": "22 रन"
+       },
+       {
+        "en": "25 runs",
+        "hi": "25 रन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the third of five.",
+        "hi": "सही: पाँच में तीसरा।"
+       },
+       {
+        "en": "15 is the second in order.",
+        "hi": "15 क्रम में दूसरा है।"
+       },
+       {
+        "en": "22 is the mean, not the median.",
+        "hi": "22 माध्य है, माध्यिका नहीं।"
+       },
+       {
+        "en": "25 is the fourth in order.",
+        "hi": "25 क्रम में चौथा है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the 40 had been 0 instead, the mean would be …",
+       "hi": "अगर 40 की जगह 0 होता, तो माध्य होता …"
+      },
+      "options": [
+       {
+        "en": "14 runs",
+        "hi": "14 रन"
+       },
+       {
+        "en": "22 runs",
+        "hi": "22 रन"
+       },
+       {
+        "en": "17 runs",
+        "hi": "17 रन"
+       },
+       {
+        "en": "12 runs",
+        "hi": "12 रन"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 70 ÷ 5.",
+        "hi": "सही: 70 ÷ 5।"
+       },
+       {
+        "en": "22 is the mean with the 40.",
+        "hi": "22, 40 के साथ का माध्य है।"
+       },
+       {
+        "en": "17.5 is the first four's mean.",
+        "hi": "17.5 पहले चार का माध्य है।"
+       },
+       {
+        "en": "12 is the lowest score.",
+        "hi": "12 सबसे कम स्कोर है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A class counted how many people live in each student's home: 3 in 3 homes, 4 in 11, 5 in 9, 6 in 7, 7 in 3, 8 in 1, 9 in 1 and 10 in 1.",
+     "hi": "एक कक्षा ने गिना कि हर छात्र के घर में कितने लोग रहते हैं: 3 लोग 3 घरों में, 4 लोग 11 में, 5 लोग 9 में, 6 लोग 7 में, 7 लोग 3 में, 8 लोग 1 में, 9 लोग 1 में और 10 लोग 1 में।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many homes are counted in all?",
+       "hi": "कुल कितने घर गिने गए?"
+      },
+      "options": [
+       {
+        "en": "36 homes",
+        "hi": "36 घर"
+       },
+       {
+        "en": "8 homes",
+        "hi": "8 घर"
+       },
+       {
+        "en": "10 homes",
+        "hi": "10 घर"
+       },
+       {
+        "en": "188 homes",
+        "hi": "188 घर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the frequencies add to 36.",
+        "hi": "सही: बारंबारताओं का जोड़ 36 है।"
+       },
+       {
+        "en": "8 is the number of different sizes.",
+        "hi": "8 अलग-अलग आकारों की संख्या है।"
+       },
+       {
+        "en": "10 is the largest size.",
+        "hi": "10 सबसे बड़ा आकार है।"
+       },
+       {
+        "en": "188 is the number of people, not homes.",
+        "hi": "188 लोगों की संख्या है, घरों की नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many people are counted in all?",
+       "hi": "कुल कितने लोग गिने गए?"
+      },
+      "options": [
+       {
+        "en": "188 members",
+        "hi": "188 लोग"
+       },
+       {
+        "en": "52 members",
+        "hi": "52 लोग"
+       },
+       {
+        "en": "36 members",
+        "hi": "36 लोग"
+       },
+       {
+        "en": "180 members",
+        "hi": "180 लोग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 3×3 + 4×11 + 5×9 + 6×7 + 7×3 + 8 + 9 + 10.",
+        "hi": "सही: 3×3 + 4×11 + 5×9 + 6×7 + 7×3 + 8 + 9 + 10।"
+       },
+       {
+        "en": "52 adds the sizes alone.",
+        "hi": "52 सिर्फ़ आकार जोड़ता है।"
+       },
+       {
+        "en": "36 is the number of homes.",
+        "hi": "36 घरों की संख्या है।"
+       },
+       {
+        "en": "180 leaves out the eight single homes.",
+        "hi": "180 में आठ अकेले घर छूट जाते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the mean family size?",
+       "hi": "औसत परिवार का आकार क्या है?"
+      },
+      "options": [
+       {
+        "en": "5.22",
+        "hi": "5.22"
+       },
+       {
+        "en": "6.5",
+        "hi": "6.5"
+       },
+       {
+        "en": "5.00",
+        "hi": "5.00"
+       },
+       {
+        "en": "4.00",
+        "hi": "4.00"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 188 ÷ 36.",
+        "hi": "सही: 188 ÷ 36।"
+       },
+       {
+        "en": "6.5 ignores the frequencies.",
+        "hi": "6.5 बारंबारताएँ छोड़ देता है।"
+       },
+       {
+        "en": "5.00 is the median, not the mean.",
+        "hi": "5.00 माध्यिका है, माध्य नहीं।"
+       },
+       {
+        "en": "4.00 is the commonest size.",
+        "hi": "4.00 सबसे आम आकार है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-s1",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A mean of 39.2 kg is given for ten players and nine weights are known. Explain how to find the tenth.",
+     "hi": "दस खिलाड़ियों का माध्य 39.2 किलोग्राम दिया है और नौ भार पता हैं। दसवाँ कैसे निकालें, समझाओ।"
+    },
+    "model": {
+     "en": "The mean is the total divided by the count, so the total is the mean multiplied by the count: 39.2 × 10 = 392 kg. Add the nine known weights, which come to 349 kg. The tenth weight is what the total still needs: 392 − 349 = 43 kg. The check is to put 43 back: 349 + 43 = 392, and 392 ÷ 10 = 39.2, the mean that was given. The same step corrects a wrong entry: if one weight had been written 3 kg too high, the total would be 3 too high, so take 3 off the total before dividing.",
+     "hi": "माध्य कुल जोड़ बाँटा गया संख्या से है, इसलिए कुल माध्य गुणा संख्या है: 39.2 × 10 = 392 किलोग्राम। नौ ज्ञात भार जोड़ो, उनका जोड़ 349 किलोग्राम आता है। दसवाँ भार वही है जो कुल को अब भी चाहिए: 392 − 349 = 43 किलोग्राम। जाँच यह है कि 43 वापस रखो: 349 + 43 = 392, और 392 ÷ 10 = 39.2, वही माध्य जो दिया था। यही कदम ग़लत प्रविष्टि भी सुधारता है: अगर कोई भार 3 किलोग्राम ज़्यादा लिखा गया होता, तो कुल 3 ज़्यादा होता, इसलिए बाँटने से पहले कुल से 3 घटाओ।"
+    },
+    "rubric": [
+     {
+      "en": "Says total = mean × count and finds 392 kg.",
+      "hi": "कहा कि कुल = माध्य × संख्या और 392 किलोग्राम निकाला।"
+     },
+     {
+      "en": "Subtracts the known 349 to get 43 kg, with a check.",
+      "hi": "ज्ञात 349 घटाकर 43 किलोग्राम निकाला, जाँच के साथ।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c05-test-s2",
+    "type": "short",
+    "bloom": "analyse",
+    "marks": 3,
+    "q": {
+     "en": "Explain how to read a line graph, and use the 2023 Kerala and Punjab monthly maximum temperatures to show what the two lines say.",
+     "hi": "रेखा-चित्र कैसे पढ़ें, समझाओ, और 2023 के केरल और पंजाब के मासिक अधिकतम तापमान से दिखाओ कि दोनों रेखाएँ क्या कहती हैं।"
+    },
+    "model": {
+     "en": "Reading a line graph has two steps. First say what is given: the horizontal axis is the month, the vertical axis is the temperature in degrees Celsius, and there are two lines, one for each state, each marked with its own shape so they can be told apart in print. Then infer: a rising line means the value is increasing, a falling line that it is decreasing, a flat line that it is steady, and a steeper stretch means a faster change. In 2023 Punjab's monthly maximum rises from about 19 °C in January to a peak of 38 °C in June, a rise of 19 degrees over five months; the steepest single month is March to April, when it goes from 29 °C to 34 °C. After June it falls to just under 35 °C in July, stays near 35 °C until September, and then drops steadily to about 23.5 °C in December. Kerala's line is almost flat, moving only between about 29 °C in July and 33 °C in April. So Punjab varies much more over the year, while Kerala's maximum is nearly the same in summer and in winter.",
+     "hi": "रेखा-चित्र पढ़ने के दो कदम हैं। पहले बताओ कि क्या दिया है: आड़ा अक्ष महीना है, खड़ा अक्ष तापमान सेल्सियस में, और दो रेखाएँ हैं, हर राज्य की एक, हर एक अपने चिह्न के साथ ताकि छपाई में भी पहचानी जा सकें। फिर अर्थ निकालो: चढ़ती रेखा का अर्थ मान बढ़ रहा है, गिरती का घट रहा है, सपाट का स्थिर है, और तिरछा हिस्सा तेज़ बदलाव दिखाता है। 2023 में पंजाब का मासिक अधिकतम जनवरी के लगभग 19 °C से चढ़कर जून में 38 °C के शिखर तक जाता है, पाँच महीनों में 19 अंश की बढ़त; सबसे तेज़ एक महीना मार्च से अप्रैल है, जब वह 29 °C से 34 °C तक जाता है। जून के बाद वह जुलाई में 35 °C से थोड़ा नीचे आता है, सितंबर तक 35 °C के आसपास रहता है, और फिर लगातार गिरकर दिसंबर में लगभग 23.5 °C तक जाता है। केरल की रेखा लगभग सपाट है, सिर्फ़ जुलाई के लगभग 29 °C और अप्रैल के 33 °C के बीच हिलती है। इसलिए पंजाब साल भर में बहुत ज़्यादा बदलता है, जबकि केरल का अधिकतम गर्मी और सर्दी में लगभग एक जैसा रहता है।"
+    },
+    "rubric": [
+     {
+      "en": "Names both steps: what is given, then what it means.",
+      "hi": "दोनों कदम बताए: क्या दिया है, फिर उसका अर्थ।"
+     },
+     {
+      "en": "Reads the Punjab peak of 38 °C in June and the fall to 23.5 °C in December.",
+      "hi": "जून में पंजाब का 38 °C शिखर और दिसंबर में 23.5 °C तक गिरावट पढ़ी।"
+     },
+     {
+      "en": "Contrasts it with Kerala's nearly flat line between 29 and 33 °C.",
+      "hi": "इसकी तुलना केरल की 29 से 33 °C के बीच लगभग सपाट रेखा से की।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp205"
+ },
+ "minutes": 69
+}

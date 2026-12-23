@@ -133,7 +133,8 @@ export function WhyThis({ fact, lang, others = [], className = '' }: { fact: Fac
 // group's colour ABOVE the number, the number large, the label under it, one muted line for the detail and the
 // days, the info button in the corner.
 // `todayShown`: the dashboard shows today, so a fact about today does not say "Today" again on its tile.
-export function FactTile({ fact, tone, lang, todayShown = false }: { fact: FactResult; tone: ColorToken; lang: Lang; todayShown?: boolean }) {
+// `change`: the change against the days before, for a number that is about days (C578 school b).
+export function FactTile({ fact, tone, lang, todayShown = false, change }: { fact: FactResult; tone: ColorToken; lang: Lang; todayShown?: boolean; change?: ReactNode }) {
   const detail = fact.state === 'not_set_up' ? sayNotSetUp(lang, fact) : sayDetail(lang, fact);
   // The days of the range the dashboard shows are said once, by the range switch (C235-C), not on every tile.
   const period = fact.period === 'range' || (todayShown && fact.period === 'today') ? '' : sayPeriod(lang, fact);
@@ -144,6 +145,7 @@ export function FactTile({ fact, tone, lang, todayShown = false }: { fact: FactR
         {sayValue(lang, fact)}
       </span>
       <span className="text-sm font-medium text-slate/70">{say(lang, `fact.${fact.id}.label`)}</span>
+      {change}
       <span className="mt-auto pt-1 text-xs text-slate/70">{[detail, period].filter(Boolean).join(' · ')}</span>
     </>
   );

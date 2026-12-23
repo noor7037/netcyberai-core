@@ -8,7 +8,9 @@ import type { PoolClient } from 'pg';
 //
 // Inside it nothing may leave the transaction: a context that opens its own connection or reaches the network throws
 // (assertNoAgentTx), so a route that would write elsewhere or send something simply fails in the check.
-export type AgentTx = { client: PoolClient; userId: string; schoolId: string; mode: 'check' | 'preview' | 'apply'; savepoints: number };
+// channel: 'mcp' when an assistant connected over the staff MCP opened it (docs/45): a route joins only a transaction of
+// its own channel, so a person's session never runs inside an assistant's transaction or the other way round.
+export type AgentTx = { client: PoolClient; userId: string; schoolId: string; mode: 'check' | 'preview' | 'apply'; savepoints: number; channel?: 'mcp' };
 export const agentTx = new AsyncLocalStorage<AgentTx>();
 
 export class AgentTxEscape extends Error {
@@ -46,6 +48,10 @@ if (!g[FETCH_GUARD] && typeof g.fetch === 'function') {
   }) as typeof fetch;
   g[FETCH_GUARD] = true;
 }
+
+// An assistant's draft (docs/46, Slice 2): set only by draftPlan around its rolled-back check and by saveDraft around
+// the one insert of the change request. Inside it, and only there, an assistant's transaction is not read only.
+export const mcpDraft = new AsyncLocalStorage<'check' | 'save'>();
 
 // The agent's own work never runs inside someone's Preview: its checks and its going live start from the live school.
 export const agentNoPreview = new AsyncLocalStorage<true>();

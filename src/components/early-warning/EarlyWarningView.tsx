@@ -6,6 +6,7 @@ import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { AiToolShell, useOpenAiTab } from '@/components/ai-tools/AiToolShell';
 import { ACTION_KINDS, ACTION_TEXT_MAX, CLOSED_SHOWN_DAYS, openEmptyState, type ClassCount, type EarlyWarningSettings, type Flag, type LastCheck, type MarksExam } from '@/lib/early-warning/rules';
 import { explainError } from '@/lib/errors/catalogue';
 import type { MessageKey } from '@/lib/i18n';
@@ -40,6 +41,7 @@ const EMPTY = 'flex flex-col items-start gap-2 rounded-xl border border-dashed b
 
 export function EarlyWarningView() {
   const { t, lang } = useT();
+  const openTab = useOpenAiTab('flags');
   const [data, setData] = useState<Data | null>(null);
   // What the server answered when the screen could not be read: said in the person's language when drawn.
   const [failed, setFailed] = useState<{ body: unknown; status?: number } | null>(null);
@@ -324,14 +326,7 @@ export function EarlyWarningView() {
   const attendanceUsed = last && last.students > 0 && last.attendanceUsed !== null && last.minDays !== null && last.windowDays !== null ? { used: last.attendanceUsed, students: last.students, min: last.minDays, days: last.windowDays } : null;
   // An empty list is an all-clear only when attendance could be used for every student looked at.
   const empty = openEmptyState(d.mayCheck, last);
-  return (
-    <div lang={lang} data-early-warning={d.mayCheck ? 'office' : 'teacher'} className="flex flex-col gap-4 text-sm text-slate">
-      {note && (
-        <p role="status" data-ew-note={note.ok ? 'ok' : 'refused'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>
-          {note.text}
-        </p>
-      )}
-
+  const whatSec = (
       <section data-ew-what className={BOX}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('ew.what.title')}</h2>
@@ -342,8 +337,8 @@ export function EarlyWarningView() {
         </div>
         <p className="max-w-prose font-semibold">{t('ew.what.staffOnly')}</p>
       </section>
-
-      {d.mayCheck && (
+  );
+  const checkSec = d.mayCheck ? (
         <section data-ew-check className={BOX}>
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-base font-bold">{t('ew.check.title')}</h2>
@@ -382,9 +377,8 @@ export function EarlyWarningView() {
             </details>
           )}
         </section>
-      )}
-
-      {d.summary.length > 0 && (
+  ) : null;
+  const summarySec = d.summary.length > 0 ? (
         <section data-ew-summary className={BOX}>
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-base font-bold">{t('ew.summary.title')}</h2>
@@ -398,21 +392,23 @@ export function EarlyWarningView() {
             ))}
           </ul>
         </section>
-      )}
-
+  ) : null;
+  const openSec = (
       <section data-ew-open className={BOX}>
         <h2 className="text-base font-bold">{t('ew.open.title')}</h2>
         {d.open.length === 0 ? (
           <div data-ew-empty={empty} className={EMPTY}>
             <p className="text-base font-bold">{t(`ew.open.empty.${empty}.title` as MessageKey)}</p>
             <p className="max-w-prose">{t(`ew.open.empty.${empty}.do` as MessageKey, attendanceUsed ?? undefined)}</p>
+            {d.mayCheck && <button type="button" data-ew-go-check className={TAP} onClick={() => openTab('check')}>{t('ew.check.title')}</button>}
           </div>
         ) : (
           <ul className="flex flex-col gap-3">{d.open.map(card)}</ul>
         )}
         {d.truncated && <p className={SOFT}>{t('ew.truncated', { count: d.open.length + d.closed.length })}</p>}
       </section>
-
+  );
+  const closedSec = (
       <section data-ew-closed className={BOX}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('ew.closed.title', { days: CLOSED_SHOWN_DAYS })}</h2>
@@ -420,6 +416,32 @@ export function EarlyWarningView() {
         </div>
         {d.closed.length === 0 ? <p className={SOFT}>{t('ew.closed.none', { days: CLOSED_SHOWN_DAYS })}</p> : <ul className="flex flex-col gap-3">{d.closed.map(card)}</ul>}
       </section>
+  );
+  const lastWhen = d.lastCheck ? when(d.lastCheck.at) : null;
+  return (
+    <div lang={lang} data-early-warning={d.mayCheck ? 'office' : 'teacher'} className="flex flex-col gap-4 text-sm text-slate">
+      {note && (
+        <p role="status" data-ew-note={note.ok ? 'ok' : 'refused'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>
+          {note.text}
+        </p>
+      )}
+      <AiToolShell
+        id="ew"
+        line={t('c578i.line.ew')}
+        label={t('c578i.tabs.ew')}
+        stats={[
+          { id: 'open', label: t('c578i.ew.open'), value: d.open.length, tab: 'flags', attention: d.open.length > 0 },
+          { id: 'classes', label: t('c578i.ew.classes'), value: d.summary.filter((c) => c.open > 0).length, tab: d.mayCheck ? 'check' : 'flags' },
+          { id: 'closed', label: t('c578i.ew.closed', { days: CLOSED_SHOWN_DAYS }), value: d.closed.length, tab: 'closed' },
+          ...(d.mayCheck ? [{ id: 'last', label: t('c578i.ew.last'), value: lastWhen ?? t('c578i.ew.never'), tab: 'check' }] : []),
+        ]}
+        tabs={[
+          { id: 'flags', label: t('ew.open.title'), count: d.open.length, content: openSec },
+          ...(d.mayCheck ? [{ id: 'check', label: t('ew.check.title'), content: <>{checkSec}{summarySec}</> }] : summarySec ? [{ id: 'classes', label: t('ew.summary.title'), content: summarySec }] : []),
+          { id: 'closed', label: t('c578i.ew.closedTab'), content: closedSec },
+          { id: 'how', label: t('c578i.tab.how'), content: whatSec },
+        ]}
+      />
     </div>
   );
 }

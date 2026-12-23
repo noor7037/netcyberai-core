@@ -286,7 +286,7 @@ export function lessonReport(l: Lesson): ToolReport {
       `The period starts split into warm-up, teaching, practice and review in the proportion ${parts}, then as the teacher set it. The last phase takes up any rounding, so the minutes always add up to the period.`,
       'Every objective, activity, question and answer is as the teacher typed it. The tool lays them out; it does not write or check them.',
     ],
-    disclaimer: 'Made with the free lesson plan and worksheet maker. Nothing typed here is sent to NetCyberAI. Review the plan before the lesson.',
+    disclaimer: 'Made with the free lesson plan and worksheet maker. Nothing typed here is sent to SchoolingRoot. Review the plan before the lesson.',
   };
 }
 

@@ -2,231 +2,279 @@
  "chapter_key": "u.c06.english.fepr1.ch07",
  "class": 6,
  "subject_id": "english",
- "title": "Neem Baba",
+ "title": {
+  "en": "Neem Baba",
+  "hi": "नीम बाबा"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/fepr1.pdf",
  "topics": [
   {
    "n": "7.1",
-   "title": "What neem is and how its parts are used",
+   "title": {
+    "en": "What neem is and how its parts are used",
+    "hi": "नीम क्या है और उसके भाग कैसे काम आते हैं"
+   },
    "labs": [
     "c06-english-fepr1-ch07-uses"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "7.2",
-   "title": "Compound words: open, closed and hyphenated",
+   "title": {
+    "en": "Compound words: open, closed and hyphenated",
+    "hi": "यौगिक शब्द: खुले, जुड़े और योजक चिह्न वाले"
+   },
    "labs": [
     "c06-english-fepr1-ch07-compounds"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "7.3",
-   "title": "Personification: when a tree or the wind talks",
+   "title": {
+    "en": "Personification: when a tree or the wind talks",
+    "hi": "मानवीकरण: जब पेड़ या हवा बोलती है"
+   },
    "labs": [
     "c06-english-fepr1-ch07-personification"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "7.4",
-   "title": "Present and past forms of verbs (become/became, find/found)",
-   "labs": [],
-   "why_no_lab": "Pairing verbs works as a quick reader exercise; the grammar of past forms is practised in the labs of the next chapters"
+   "title": {
+    "en": "Present and past forms of verbs (become/became, find/found)",
+    "hi": "क्रिया के वर्तमान और भूतकाल रूप (become/became, find/found)"
+   },
+   "labs": [
+    "c06-english-fepr1-ch07-verb-forms"
+   ]
   },
   {
    "n": "7.5",
-   "title": "Listening to Peepal Baba; making a leaf card and speaking",
-   "labs": [],
-   "why_no_lab": "Needs audio, real leaves and talking to the class"
+   "title": {
+    "en": "Listening to Peepal Baba; making a leaf card and speaking",
+    "hi": "पीपल बाबा को सुनना; पत्ती का कार्ड बनाना और बोलना"
+   },
+   "labs": [
+    "c06-english-fepr1-ch07-peepal-talk"
+   ]
   },
   {
    "n": "7.6",
-   "title": "Write a paragraph about a tree near you; names of neem in Indian languages",
-   "labs": [],
-   "why_no_lab": "A personal writing and research task"
+   "title": {
+    "en": "Write a paragraph about a tree near you; names of neem in Indian languages",
+    "hi": "अपने पास के पेड़ पर एक पैराग्राफ़ लिखो; भारतीय भाषाओं में नीम के नाम"
+   },
+   "labs": [
+    "c06-english-fepr1-ch07-tree-paragraph"
+   ]
   }
  ],
  "labs": [
   {
    "id": "c06-english-fepr1-ch07-uses",
    "topic": "7.1",
-   "template": "match",
+   "template": "partmap",
    "title": {
     "en": "What each part of the neem gives us",
     "hi": "नीम का हर भाग हमें क्या देता है"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "art": "tree",
+    "subject": {
+     "en": "the neem tree",
+     "hi": "नीम का पेड़"
+    },
+    "parts": [
      {
       "id": "twig",
-      "left": {
+      "label": {
        "en": "twigs",
-       "hi": "twigs (टहनियाँ)"
+       "hi": "टहनियाँ"
       },
-      "right": {
-       "en": "used to clean teeth",
-       "hi": "दाँत साफ़ करने में काम आती हैं"
-      },
-      "why": {
-       "en": "People have used neem twigs as brushes for cleaning teeth.",
-       "hi": "लोग नीम की टहनियों को दाँत साफ़ करने के ब्रश की तरह इस्तेमाल करते आए हैं।"
-      }
+      "slot": "twig"
      },
      {
       "id": "leaf",
-      "left": {
+      "label": {
        "en": "leaves",
-       "hi": "leaves (पत्तियाँ)"
+       "hi": "पत्तियाँ"
       },
-      "right": {
-       "en": "keep germs away and soothe itching",
-       "hi": "कीटाणुओं को दूर रखती हैं और खुजली से आराम देती हैं"
-      },
-      "why": {
-       "en": "Neem leaves have chemicals that destroy germs, so they bring comfort in measles.",
-       "hi": "नीम की पत्तियों में कीटाणुओं को नष्ट करने वाले रसायन होते हैं, इसलिए खसरे में आराम देती हैं।"
-      }
-     },
-     {
-      "id": "bark",
-      "left": {
-       "en": "bark",
-       "hi": "bark (छाल)"
-      },
-      "right": {
-       "en": "medicine for a cough",
-       "hi": "खाँसी की दवा"
-      },
-      "why": {
-       "en": "Amber's grandmother used a medicine made from neem bark for her cough.",
-       "hi": "एंबर की दादी ने उसकी खाँसी के लिए नीम की छाल से बनी दवा दी थी।"
-      }
+      "slot": "leaf"
      },
      {
       "id": "flower",
-      "left": {
+      "label": {
        "en": "flowers",
-       "hi": "flowers (फूल)"
+       "hi": "फूल"
       },
-      "right": {
-       "en": "kajal for itchy eyes",
-       "hi": "आँखों की खुजली के लिए काजल"
-      },
-      "why": {
-       "en": "A kajal made from neem flowers cured Amber's father's itching eyes.",
-       "hi": "नीम के फूलों से बने काजल ने एंबर के पिता की आँखों की खुजली ठीक की।"
-      }
+      "slot": "flower"
      },
      {
       "id": "seed",
-      "left": {
-       "en": "seed powder",
-       "hi": "seed powder (बीज का चूर्ण)"
+      "label": {
+       "en": "seeds",
+       "hi": "बीज"
       },
-      "right": {
-       "en": "protects crops and stored grains from insects",
-       "hi": "फसलों और रखे अनाज को कीड़ों से बचाता है"
-      },
-      "why": {
-       "en": "Mixed in water and sprayed, or added to grains, it keeps insects away.",
-       "hi": "पानी में मिलाकर छिड़कने या अनाज में डालने से यह कीड़ों को दूर रखता है।"
-      }
+      "slot": "fruit"
      },
      {
-      "id": "oil",
-      "left": {
-       "en": "oil",
-       "hi": "oil (तेल)"
+      "id": "bark",
+      "label": {
+       "en": "bark",
+       "hi": "छाल"
       },
-      "right": {
-       "en": "used to make soap and toothpaste",
-       "hi": "साबुन और टूथपेस्ट बनाने में काम आता है"
-      },
-      "why": {
-       "en": "Neem oil is an ingredient in soaps and toothpastes.",
-       "hi": "नीम का तेल साबुन और टूथपेस्ट की एक सामग्री है।"
-      }
+      "slot": "bark"
      },
      {
       "id": "wood",
-      "left": {
+      "label": {
        "en": "wood",
-       "hi": "wood (लकड़ी)"
+       "hi": "लकड़ी"
       },
-      "right": {
-       "en": "makes furniture that termites do not eat",
-       "hi": "ऐसा फ़र्नीचर बनाती है जिसे दीमक नहीं खाती"
+      "slot": "branch"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "r1",
+      "part": "twig",
+      "ask": {
+       "en": "Which part is used to clean the teeth?",
+       "hi": "दाँत साफ़ करने में कौन-सा भाग काम आता है?"
       },
       "why": {
-       "en": "Termites avoid neem wood, so furniture made from it lasts longer.",
-       "hi": "दीमक नीम की लकड़ी से बचती है, इसलिए उसका फ़र्नीचर ज़्यादा चलता है।"
+       "en": "Amber says people clean their teeth with neem twigs.",
+       "hi": "अंबर कहती है कि लोग नीम की टहनियों से दाँत साफ़ करते हैं।"
+      }
+     },
+     {
+      "id": "r2",
+      "part": "leaf",
+      "ask": {
+       "en": "Which part destroys germs and soothes the itching of measles?",
+       "hi": "कौन-सा भाग कीटाणु नष्ट करता है और खसरे की खुजली शांत करता है?"
+      },
+      "why": {
+       "en": "Neem leaves have chemicals that destroy germs and give comfort in measles.",
+       "hi": "नीम की पत्तियों में कीटाणु नष्ट करने वाले रसायन होते हैं और खसरे में आराम देती हैं।"
+      }
+     },
+     {
+      "id": "r3",
+      "part": "bark",
+      "ask": {
+       "en": "Which part gave Amber’s grandmother the cough medicine?",
+       "hi": "अंबर की दादी ने खाँसी की दवा किस भाग से बनाई?"
+      },
+      "why": {
+       "en": "Her medicine for a cough was made from neem bark.",
+       "hi": "खाँसी की दवा नीम की छाल से बनी थी।"
+      }
+     },
+     {
+      "id": "r4",
+      "part": "flower",
+      "ask": {
+       "en": "Which part is made into a kajal for eyes that itch?",
+       "hi": "आँखों की खुजली का काजल किस भाग से बनता है?"
+      },
+      "why": {
+       "en": "A kajal prepared from neem flowers cured Amber’s father.",
+       "hi": "नीम के फूलों से बना काजल अंबर के पिता को ठीक कर गया।"
+      }
+     },
+     {
+      "id": "r5",
+      "part": "seed",
+      "ask": {
+       "en": "Which part, powdered, saves stored grain from insects?",
+       "hi": "कौन-सा भाग चूर्ण बनाकर रखे अनाज को कीड़ों से बचाता है?"
+      },
+      "why": {
+       "en": "Neem seed powder added to grains keeps insects away.",
+       "hi": "अनाज में नीम के बीज का चूर्ण मिलाने से कीड़े दूर रहते हैं।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:twig",
-     "expect": "matched:twig",
-     "say": {
-      "en": "Tap twigs, then tap what they are used for.",
-      "hi": "twigs को दबाओ, फिर वह उपयोग दबाओ जिसमें वे काम आती हैं।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Neem seed powder is sprayed on crops. What do you think it does?",
-      "hi": "नीम के बीज का चूर्ण फसलों पर छिड़का जाता है। तुम्हें क्या लगता है यह क्या करता है?"
+      "en": "Before you tap anything: which part of the neem tree is used to clean teeth?",
+      "hi": "कुछ भी छूने से पहले: नीम के पेड़ का कौन-सा भाग दाँत साफ़ करने में काम आता है?"
      },
      "options": [
       {
-       "id": "insects",
-       "en": "Keeps insects away from the crop",
-       "hi": "फसल से कीड़ों को दूर रखता है"
+       "id": "twig",
+       "en": "twigs",
+       "hi": "टहनियाँ"
       },
       {
-       "id": "sweet",
-       "en": "Makes the crop sweet",
-       "hi": "फसल को मीठा बनाता है"
+       "id": "leaf",
+       "en": "leaves",
+       "hi": "पत्तियाँ"
       },
       {
-       "id": "tall",
-       "en": "Makes the crop grow in a day",
-       "hi": "फसल को एक दिन में उगा देता है"
+       "id": "bark",
+       "en": "bark",
+       "hi": "छाल"
       }
      ],
-     "answer": "insects"
+     "answer": "twig"
     },
     {
      "kind": "do",
-     "target": "left:seed",
-     "expect": "matched:seed",
+     "target": "part:twig",
+     "expect": "found:r1",
      "say": {
-      "en": "Match seed powder with its use.",
-      "hi": "seed powder को उसके उपयोग से मिलाओ।"
+      "en": "Tap the part the question asks about: the thin branches people brush with.",
+      "hi": "सवाल जिस भाग के बारे में है उसे छुओ: वे पतली टहनियाँ जिनसे लोग दाँत साफ़ करते हैं।"
      }
     },
     {
      "kind": "do",
-     "target": "left:wood",
-     "expect": "all-matched",
+     "target": "part:leaf",
+     "expect": "found:r2",
      "say": {
-      "en": "Match all the other parts.",
-      "hi": "बाकी सब भाग मिलाओ।"
+      "en": "Now the part that destroys germs and soothes measles itching.",
+      "hi": "अब वह भाग जो कीटाणु नष्ट करता है और खसरे की खुजली शांत करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:bark",
+     "expect": "found:r3",
+     "say": {
+      "en": "Tap the part Amber’s grandmother used for the cough medicine.",
+      "hi": "जिस भाग से अंबर की दादी ने खाँसी की दवा बनाई, उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:flower",
+     "expect": "found:r4",
+     "say": {
+      "en": "Tap the part that becomes a kajal for itching eyes.",
+      "hi": "जिस भाग से आँखों की खुजली का काजल बनता है उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:seed",
+     "expect": "found:r5",
+     "say": {
+      "en": "Last: tap the part that is powdered and mixed into stored grain.",
+      "hi": "आख़िर में: जिस भाग का चूर्ण बनाकर अनाज में मिलाया जाता है उसे छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Almost every part of the neem tree is useful: twigs, leaves, bark, flowers, seeds, oil and wood. The bitter neem chemicals destroy germs and keep insects away. Remember, neem medicines are to be made and used only by well-trained, experienced people, and you should always ask an elder.",
-      "hi": "नीम के लगभग हर भाग का उपयोग है: टहनियाँ, पत्तियाँ, छाल, फूल, बीज, तेल और लकड़ी। नीम के कड़वे रसायन कीटाणुओं को नष्ट करते हैं और कीड़ों को दूर रखते हैं। याद रखो, नीम की दवाएँ केवल प्रशिक्षित और अनुभवी लोग ही बनाएँ और इस्तेमाल करें, और हमेशा किसी बड़े से पूछो।"
+      "en": "Every chip names a real part of the neem tree, and the plate says what that part gives us. Twigs clean teeth, leaves destroy germs, bark makes cough medicine, flowers make kajal, seeds protect grain, and wood makes furniture that termites do not eat. Neem Baba names no part that the drawing does not show.",
+      "hi": "हर चिट नीम के पेड़ के किसी सच्चे भाग का नाम है, और पट्टी बताती है कि वह भाग हमें क्या देता है। टहनियाँ दाँत साफ़ करती हैं, पत्तियाँ कीटाणु नष्ट करती हैं, छाल से खाँसी की दवा बनती है, फूलों से काजल, बीज अनाज बचाते हैं, और लकड़ी से ऐसा फ़र्नीचर बनता है जिसे दीमक नहीं खाती। नीम बाबा कोई ऐसा भाग नहीं बताते जो चित्र में न हो।"
      }
     },
     {
@@ -234,73 +282,89 @@
      "items": [
       {
        "q": {
-        "en": "How is neem useful to farmers?",
-        "hi": "नीम किसानों के लिए कैसे उपयोगी है?"
+        "en": "Which part of the neem tree do doctors say to put on the bed of a child with measles?",
+        "hi": "डॉक्टर खसरे वाले बच्चे के बिस्तर पर नीम का कौन-सा भाग बिछाने को कहते हैं?"
        },
        "options": [
         {
-         "en": "It keeps insects and termites away",
-         "hi": "यह कीड़ों और दीमक को दूर रखता है"
+         "en": "The twigs",
+         "hi": "टहनियाँ"
         },
         {
-         "en": "It makes water sweet",
-         "hi": "यह पानी को मीठा बनाता है"
+         "en": "The leaves",
+         "hi": "पत्तियाँ"
         },
         {
-         "en": "It brings rain",
-         "hi": "यह बारिश लाता है"
+         "en": "The wood",
+         "hi": "लकड़ी"
+        },
+        {
+         "en": "The bark",
+         "hi": "छाल"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Neem seed powder protects crops from locusts, termites and mosquitoes breeding in the fields.",
-        "hi": "नीम के बीज का चूर्ण फसलों को टिड्डियों, दीमक और खेतों में पनपने वाले मच्छरों से बचाता है।"
+        "en": "Leaves destroy germs and soothe the itching all over the body.",
+        "hi": "पत्तियाँ कीटाणु नष्ट करती हैं और पूरे शरीर की खुजली शांत करती हैं।"
        },
        "wrong": [
+        {
+         "en": "Twigs are used for cleaning teeth.",
+         "hi": "टहनियाँ दाँत साफ़ करने के लिए हैं।"
+        },
         "",
         {
-         "en": "Neem is bitter, and it does not sweeten water.",
-         "hi": "नीम कड़वा होता है, वह पानी को मीठा नहीं करता।"
+         "en": "Wood is used for furniture, not for a sick child’s bed.",
+         "hi": "लकड़ी फ़र्नीचर के लिए है, बीमार बच्चे के बिस्तर के लिए नहीं।"
         },
         {
-         "en": "Trees do not make rain fall on demand.",
-         "hi": "पेड़ अपनी मर्ज़ी से बारिश नहीं करवाते।"
+         "en": "Bark is used for a cough.",
+         "hi": "छाल खाँसी के लिए काम आती है।"
         }
        ]
       },
       {
        "q": {
-        "en": "Who should make medicines from neem?",
-        "hi": "नीम से दवाएँ कौन बनाए?"
+        "en": "Furniture made from which part is not eaten by termites?",
+        "hi": "किस भाग से बना फ़र्नीचर दीमक नहीं खाती?"
        },
        "options": [
         {
-         "en": "Well-trained, experienced people",
-         "hi": "प्रशिक्षित और अनुभवी लोग"
+         "en": "The seeds",
+         "hi": "बीज"
         },
         {
-         "en": "Any child at home",
-         "hi": "घर का कोई भी बच्चा"
+         "en": "The leaves",
+         "hi": "पत्तियाँ"
         },
         {
-         "en": "Anyone who is curious",
-         "hi": "कोई भी जिज्ञासु"
+         "en": "The wood",
+         "hi": "लकड़ी"
+        },
+        {
+         "en": "The flowers",
+         "hi": "फूल"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Neem Baba tells Amber that these remedies are for trained people only.",
-        "hi": "नीम बाबा एंबर को बताते हैं कि ये उपाय केवल प्रशिक्षित लोगों के लिए हैं।"
+        "en": "Neem wood is avoided by termites, so furniture made from it lasts.",
+        "hi": "दीमक नीम की लकड़ी से बचती है, इसलिए उसका फ़र्नीचर टिकता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Children should never prepare medicines alone.",
-         "hi": "बच्चों को कभी अकेले दवाएँ नहीं बनानी चाहिए।"
+         "en": "Seeds protect grain.",
+         "hi": "बीज अनाज बचाते हैं।"
         },
         {
-         "en": "Being curious is good, but medicine needs expert knowledge.",
-         "hi": "जिज्ञासु होना अच्छा है, पर दवा के लिए विशेषज्ञ का ज्ञान चाहिए।"
+         "en": "Leaves are medicine, not timber.",
+         "hi": "पत्तियाँ दवा हैं, लकड़ी नहीं।"
+        },
+        "",
+        {
+         "en": "Flowers make kajal.",
+         "hi": "फूलों से काजल बनता है।"
         }
        ]
       }
@@ -309,8 +373,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask an elder at home which neem uses they know. Do not make any medicine yourself.",
-      "hi": "घर के किसी बड़े से पूछो कि वे नीम के कौन-से उपयोग जानते हैं। खुद कोई दवा मत बनाना।"
+      "en": "Every part is found. Tap any chip again and say one more thing that part gives us, then name the part Neem Baba calls the one that purifies the air.",
+      "hi": "हर भाग मिल गया। कोई भी चिट दोबारा छुओ और उस भाग के एक और फ़ायदे का नाम बताओ, फिर वह भाग बताओ जिसके बारे में नीम बाबा कहते हैं कि वह हवा साफ़ करता है।"
      }
     }
    ]
@@ -318,218 +382,213 @@
   {
    "id": "c06-english-fepr1-ch07-compounds",
    "topic": "7.2",
-   "template": "sort",
+   "template": "shelves",
    "title": {
     "en": "Open, closed and hyphenated compounds",
     "hi": "खुले, जुड़े और योजक चिह्न वाले यौगिक शब्द"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
+    "ask": {
+     "en": "Which kind of compound is this word? Tap the shelf it belongs on.",
+     "hi": "यह शब्द किस तरह का यौगिक है? जिस खाने में यह जाता है उसे छुओ।"
+    },
+    "shelves": [
      {
       "id": "open",
       "label": {
-       "en": "Open (with a space)",
-       "hi": "खुले (बीच में जगह)"
+       "en": "Open",
+       "hi": "खुले"
+      },
+      "note": {
+       "en": "two words, a space",
+       "hi": "दो शब्द, बीच में जगह"
       }
      },
      {
       "id": "closed",
       "label": {
-       "en": "Closed (joined)",
-       "hi": "जुड़े हुए"
+       "en": "Closed",
+       "hi": "जुड़े"
+      },
+      "note": {
+       "en": "joined, no space",
+       "hi": "जुड़े, बिना जगह"
       }
      },
      {
       "id": "hyph",
       "label": {
-       "en": "Hyphenated (with -)",
-       "hi": "योजक चिह्न (-) वाले"
+       "en": "Hyphenated",
+       "hi": "योजक चिह्न"
+      },
+      "note": {
+       "en": "joined by a hyphen",
+       "hi": "योजक चिह्न से जुड़े"
       }
      }
     ],
     "cards": [
      {
-      "id": "neemoil",
-      "text": {
-       "en": "neem oil",
-       "hi": "neem oil (नीम का तेल)"
-      },
-      "bin": "open",
-      "why": {
-       "en": "Two words written with a space between them.",
-       "hi": "दो शब्द जिनके बीच जगह छोड़कर लिखा जाता है।"
-      }
-     },
-     {
-      "id": "seedpowder",
-      "text": {
-       "en": "seed powder",
-       "hi": "seed powder (बीज का चूर्ण)"
-      },
-      "bin": "open",
-      "why": {
-       "en": "A space separates seed and powder.",
-       "hi": "seed और powder के बीच जगह है।"
-      }
-     },
-     {
-      "id": "postoffice",
-      "text": {
-       "en": "post office",
-       "hi": "post office (डाकघर)"
-      },
-      "bin": "open",
-      "why": {
-       "en": "It is an open compound written as two words.",
-       "hi": "यह खुला यौगिक शब्द है जो दो शब्दों में लिखा जाता है।"
-      }
-     },
-     {
-      "id": "grandmother",
-      "text": {
-       "en": "grandmother",
-       "hi": "grandmother (दादी/नानी)"
-      },
-      "bin": "closed",
-      "why": {
-       "en": "Grand and mother are joined without a space.",
-       "hi": "grand और mother बिना जगह के जुड़े हैं।"
-      }
-     },
-     {
       "id": "childhood",
-      "text": {
+      "word": {
        "en": "childhood",
        "hi": "childhood (बचपन)"
       },
-      "bin": "closed",
-      "why": {
+      "shelf": "closed",
+      "note": {
        "en": "Child and hood are written as one word.",
-       "hi": "child और hood एक शब्द की तरह लिखे जाते हैं।"
+       "hi": "child और hood एक ही शब्द की तरह लिखे जाते हैं।"
       }
      },
      {
-      "id": "something",
-      "text": {
-       "en": "something",
-       "hi": "something (कुछ)"
+      "id": "neemoil",
+      "word": {
+       "en": "neem oil",
+       "hi": "neem oil (नीम का तेल)"
       },
-      "bin": "closed",
-      "why": {
-       "en": "Some and thing are joined into one word.",
-       "hi": "some और thing जुड़कर एक शब्द बनते हैं।"
+      "shelf": "open",
+      "note": {
+       "en": "Neem and oil are two words with a space.",
+       "hi": "neem और oil दो शब्द हैं, बीच में जगह है।"
       }
      },
      {
-      "id": "sunlight",
-      "text": {
-       "en": "sunlight",
-       "hi": "sunlight (धूप)"
+      "id": "thought",
+      "word": {
+       "en": "thought-provoking",
+       "hi": "thought-provoking (सोचने पर मजबूर करने वाला)"
       },
-      "bin": "closed",
-      "why": {
-       "en": "Sun and light are joined.",
-       "hi": "sun और light जुड़े हैं।"
+      "shelf": "hyph",
+      "note": {
+       "en": "A hyphen joins thought and provoking.",
+       "hi": "योजक चिह्न thought और provoking को जोड़ता है।"
       }
      },
      {
       "id": "wellknown",
-      "text": {
-       "en": "well-known",
-       "hi": "well-known (प्रसिद्ध)"
+      "word": {
+       "en": "well known",
+       "hi": "well known (प्रसिद्ध)"
       },
-      "bin": "hyph",
-      "why": {
-       "en": "A hyphen joins well and known.",
-       "hi": "योजक चिह्न well और known को जोड़ता है।"
+      "shelf": "open",
+      "note": {
+       "en": "Well and known keep a space between them.",
+       "hi": "well और known के बीच जगह रहती है।"
       }
      },
      {
-      "id": "welltrained",
-      "text": {
-       "en": "well-trained",
-       "hi": "well-trained (प्रशिक्षित)"
+      "id": "grandmother",
+      "word": {
+       "en": "grandmother",
+       "hi": "grandmother (दादी या नानी)"
       },
-      "bin": "hyph",
-      "why": {
-       "en": "A hyphen joins the two parts.",
-       "hi": "योजक चिह्न दोनों भागों को जोड़ता है।"
+      "shelf": "closed",
+      "note": {
+       "en": "Grand and mother are joined with no space.",
+       "hi": "grand और mother बिना जगह के जुड़े हैं।"
       }
      },
      {
-      "id": "thoughtprov",
-      "text": {
-       "en": "thought-provoking",
-       "hi": "thought-provoking (विचारोत्तेजक)"
+      "id": "cleanliness",
+      "word": {
+       "en": "cleanliness-parting",
+       "hi": "cleanliness-parting (सफ़ाई करने वाला)"
       },
-      "bin": "hyph",
-      "why": {
-       "en": "This describing word has a hyphen between its two parts.",
-       "hi": "इस विशेषण के दोनों भागों के बीच योजक चिह्न है।"
+      "shelf": "hyph",
+      "note": {
+       "en": "A hyphen joins cleanliness and parting.",
+       "hi": "योजक चिह्न cleanliness और parting को जोड़ता है।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:grandmother",
-     "expect": "placed:grandmother",
-     "say": {
-      "en": "Pick the card grandmother and put it in its group.",
-      "hi": "grandmother कार्ड उठाओ और उसके समूह में रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Well-known is written with a dash between the words. Which group is that?",
-      "hi": "well-known शब्दों के बीच योजक चिह्न के साथ लिखा जाता है। यह कौन-सा समूह है?"
+      "en": "Before you sort: which of these is written as one word with no space and no hyphen?",
+      "hi": "छाँटने से पहले: इनमें से कौन-सा बिना जगह और बिना योजक चिह्न के, एक ही शब्द की तरह लिखा जाता है?"
      },
      "options": [
       {
-       "id": "hyph",
-       "en": "Hyphenated",
-       "hi": "योजक चिह्न वाले"
+       "id": "childhood",
+       "en": "childhood",
+       "hi": "childhood (बचपन)"
       },
       {
-       "id": "open",
-       "en": "Open",
-       "hi": "खुले"
+       "id": "neem oil",
+       "en": "neem oil",
+       "hi": "neem oil (नीम का तेल)"
       },
       {
-       "id": "closed",
-       "en": "Closed",
-       "hi": "जुड़े हुए"
+       "id": "thought-provoking",
+       "en": "thought-provoking",
+       "hi": "thought-provoking (सोचने पर मजबूर करने वाला)"
       }
      ],
-     "answer": "hyph"
+     "answer": "childhood"
     },
     {
      "kind": "do",
-     "target": "card:wellknown",
-     "expect": "placed:wellknown",
+     "target": "shelf:closed",
+     "expect": "placed:childhood",
      "say": {
-      "en": "Place well-known in its group.",
-      "hi": "well-known को उसके समूह में रखो।"
+      "en": "Tap the shelf for a word joined into one: childhood.",
+      "hi": "एक शब्द में जुड़े शब्द का खाना छुओ: childhood।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "shelf:open",
+     "expect": "placed:neemoil",
      "say": {
-      "en": "Sort all the other cards and press Check.",
-      "hi": "बाकी सब कार्ड छाँटो और जाँचो दबाओ।"
+      "en": "Now the shelf for neem oil, which keeps a space.",
+      "hi": "अब neem oil के लिए खाना, जिसमें जगह रहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:hyph",
+     "expect": "placed:thought",
+     "say": {
+      "en": "Tap the shelf for thought-provoking.",
+      "hi": "thought-provoking के लिए खाना छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:open",
+     "expect": "placed:wellknown",
+     "say": {
+      "en": "Well known keeps a space. Which shelf?",
+      "hi": "well known में जगह रहती है। कौन-सा खाना?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:closed",
+     "expect": "placed:grandmother",
+     "say": {
+      "en": "Grandmother next: which shelf takes a word written as one?",
+      "hi": "अब grandmother: एक शब्द की तरह लिखा शब्द कौन-सा खाना लेता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:hyph",
+     "expect": "placed:cleanliness",
+     "say": {
+      "en": "Last slip: cleanliness-parting. Which shelf?",
+      "hi": "आख़िरी पर्ची: cleanliness-parting। कौन-सा खाना?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Compound words are made of two or more words joined together. Open compounds keep a space, like neem oil. Closed compounds are written as one word, like grandmother. Hyphenated compounds have a dash, like well-known. A dictionary tells you which one to use.",
-      "hi": "यौगिक शब्द दो या अधिक शब्दों से मिलकर बनते हैं। खुले यौगिकों में जगह रहती है, जैसे neem oil। जुड़े यौगिक एक शब्द की तरह लिखे जाते हैं, जैसे grandmother। योजक चिह्न वाले यौगिकों में डैश होता है, जैसे well-known। कौन-सा रूप सही है यह शब्दकोश बताता है।"
+      "en": "The book names three kinds of compound word by how the two words are separated. An open compound keeps a space, a closed compound is written as one word, and a hyphenated compound is joined by a hyphen. The same two words can even change kind over time, so what decides is the spelling on the page.",
+      "hi": "किताब दो शब्दों को अलग करने के तरीक़े से तीन तरह के यौगिक शब्द बताती है। खुले यौगिक में जगह रहती है, जुड़ा यौगिक एक ही शब्द की तरह लिखा जाता है, और योजक चिह्न वाले यौगिक में दोनों भाग योजक चिह्न से जुड़े होते हैं। एक ही दो शब्द समय के साथ तरह भी बदल सकते हैं, इसलिए फ़ैसला पन्ने पर लिखी वर्तनी करती है।"
      }
     },
     {
@@ -537,28 +596,89 @@
      "items": [
       {
        "q": {
-        "en": "Which of these is a closed compound?",
-        "hi": "इनमें से कौन-सा जुड़ा हुआ यौगिक शब्द है?"
+        "en": "Which of these is an open compound word?",
+        "hi": "इनमें से कौन-सा खुला यौगिक शब्द है?"
        },
        "options": [
-        "childhood",
-        "neem oil",
-        "well-trained"
+        {
+         "en": "seed powder",
+         "hi": "seed powder (बीज का चूर्ण)"
+        },
+        {
+         "en": "something",
+         "hi": "something (कुछ)"
+        },
+        {
+         "en": "cost-effective",
+         "hi": "cost-effective (कम ख़र्च में काम का)"
+        },
+        {
+         "en": "grandmother",
+         "hi": "grandmother (दादी या नानी)"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "Childhood is written as one word with no space or dash.",
-        "hi": "childhood बिना जगह और डैश के एक शब्द की तरह लिखा जाता है।"
+        "en": "Seed and powder are two words with a space between them.",
+        "hi": "seed और powder दो शब्द हैं, बीच में जगह है।"
        },
        "wrong": [
         "",
         {
-         "en": "Neem oil has a space, so it is open.",
-         "hi": "neem oil में जगह है, इसलिए यह खुला है।"
+         "en": "Something is written as one word, so it is closed.",
+         "hi": "something एक ही शब्द की तरह लिखा है, इसलिए वह जुड़ा है।"
         },
         {
-         "en": "Well-trained has a dash, so it is hyphenated.",
-         "hi": "well-trained में डैश है, इसलिए यह योजक चिह्न वाला है।"
+         "en": "Cost-effective carries a hyphen.",
+         "hi": "cost-effective में योजक चिह्न है।"
+        },
+        {
+         "en": "Grandmother is closed.",
+         "hi": "grandmother जुड़ा हुआ है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A hyphenated compound word is one where the two words are joined by...",
+        "hi": "योजक चिह्न वाला यौगिक शब्द वह है जिसमें दो शब्द जुड़े होते हैं..."
+       },
+       "options": [
+        {
+         "en": "a space",
+         "hi": "जगह से"
+        },
+        {
+         "en": "a hyphen",
+         "hi": "योजक चिह्न से"
+        },
+        {
+         "en": "a full stop",
+         "hi": "पूर्ण विराम से"
+        },
+        {
+         "en": "a capital letter",
+         "hi": "बड़े अक्षर से"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A hyphen is the short line between the two parts.",
+        "hi": "योजक चिह्न दोनों भागों के बीच की छोटी रेखा है।"
+       },
+       "wrong": [
+        {
+         "en": "A space makes it open.",
+         "hi": "जगह से खुला यौगिक बनता है।"
+        },
+        "",
+        {
+         "en": "A full stop ends a sentence.",
+         "hi": "पूर्ण विराम वाक्य ख़त्म करता है।"
+        },
+        {
+         "en": "A capital letter says nothing about the join.",
+         "hi": "बड़ा अक्षर जोड़ के बारे में कुछ नहीं बताता।"
         }
        ]
       }
@@ -567,8 +687,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Look around your room and find three compound words, such as notebook or pencil box. Which kind is each?",
-      "hi": "अपने कमरे में तीन यौगिक शब्द ढूँढो, जैसे notebook या pencil box। हर एक किस प्रकार का है?"
+      "en": "All nine slips are on their shelves. Say one more open compound and one more closed compound from your own reading, then say which shelf would take the word ‘well-trained’.",
+      "hi": "सारी नौ पर्चियाँ अपने खानों में हैं। अपने पढ़े हुए से एक और खुला यौगिक और एक और जुड़ा यौगिक बताओ, फिर बताओ कि ‘well-trained’ किस खाने में जाएगा।"
      }
     }
    ]
@@ -576,182 +696,183 @@
   {
    "id": "c06-english-fepr1-ch07-personification",
    "topic": "7.3",
-   "template": "sort",
+   "template": "personify",
    "title": {
     "en": "Does the tree talk like a person?",
     "hi": "क्या पेड़ इंसान की तरह बोलता है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "thing": {
+     "en": "Neem Baba, the tree",
+     "hi": "नीम बाबा, पेड़"
+    },
+    "art": "tree",
+    "rounds": [
      {
-      "id": "pers",
-      "label": {
-       "en": "Personification",
-       "hi": "मानवीकरण"
+      "id": "r1",
+      "answer": "w2",
+      "face": "talk",
+      "words": [
+       {
+        "id": "w1",
+        "w": {
+         "en": "Neem Baba",
+         "hi": "नीम बाबा"
+        }
+       },
+       {
+        "id": "w2",
+        "w": {
+         "en": "spoke",
+         "hi": "बोले"
+        }
+       },
+       {
+        "id": "w3",
+        "w": {
+         "en": "to Amber.",
+         "hi": "अंबर से।"
+        }
+       }
+      ],
+      "why": {
+       "en": "A tree cannot speak. The moment the story gives it speech it acts like a person, and that is personification.",
+       "hi": "पेड़ बोल नहीं सकता। कहानी जैसे ही उसे बोलना देती है, वह इंसान की तरह काम करने लगता है, और यही मानवीकरण है।"
       }
      },
      {
-      "id": "plain",
-      "label": {
-       "en": "Plain fact",
-       "hi": "सीधा तथ्य"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "talk",
-      "text": {
-       "en": "Neem Baba spoke to Amber.",
-       "hi": "नीम बाबा ने एंबर से बात की।"
-      },
-      "bin": "pers",
+      "id": "r2",
+      "answer": "w5",
+      "face": "whisper",
+      "words": [
+       {
+        "id": "w4",
+        "w": {
+         "en": "The leaves",
+         "hi": "पत्तियाँ"
+        }
+       },
+       {
+        "id": "w5",
+        "w": {
+         "en": "whispered",
+         "hi": "फुसफुसाईं"
+        }
+       },
+       {
+        "id": "w6",
+        "w": {
+         "en": "in the wind.",
+         "hi": "हवा में।"
+        }
+       }
+      ],
       "why": {
-       "en": "A tree cannot speak, so giving it speech makes it like a person.",
-       "hi": "पेड़ बोल नहीं सकता, इसलिए उसे बोलना देना उसे इंसान जैसा बनाता है।"
-      }
-     },
-     {
-      "id": "whisper",
-      "text": {
-       "en": "The leaves whispered in the wind.",
-       "hi": "पत्तियाँ हवा में फुसफुसाईं।"
-      },
-      "bin": "pers",
-      "why": {
-       "en": "Whispering is something people do.",
-       "hi": "फुसफुसाना इंसानों का काम है।"
-      }
-     },
-     {
-      "id": "dance",
-      "text": {
-       "en": "The flowers danced merrily in the breeze.",
-       "hi": "फूल हवा में खुशी से नाचे।"
-      },
-      "bin": "pers",
-      "why": {
-       "en": "Flowers cannot dance like people.",
-       "hi": "फूल इंसानों की तरह नाच नहीं सकते।"
+       "en": "Leaves rustle. Whispering is something only a person does, so the leaves are given a human action.",
+       "hi": "पत्तियाँ खड़खड़ाती हैं। फुसफुसाना सिर्फ़ इंसान का काम है, इसलिए पत्तियों को इंसानी काम दिया गया है।"
       }
      },
      {
-      "id": "old",
-      "text": {
-       "en": "The neem tree is very old.",
-       "hi": "नीम का पेड़ बहुत पुराना है।"
-      },
-      "bin": "plain",
+      "id": "r3",
+      "answer": "w8",
+      "face": "dance",
+      "words": [
+       {
+        "id": "w7",
+        "w": {
+         "en": "The flowers",
+         "hi": "फूल"
+        }
+       },
+       {
+        "id": "w8",
+        "w": {
+         "en": "danced",
+         "hi": "नाचे"
+        }
+       },
+       {
+        "id": "w9",
+        "w": {
+         "en": "merrily",
+         "hi": "खुशी से"
+        }
+       },
+       {
+        "id": "w10",
+        "w": {
+         "en": "in the breeze.",
+         "hi": "हवा में।"
+        }
+       }
+      ],
       "why": {
-       "en": "This simply states a fact about the tree.",
-       "hi": "यह पेड़ के बारे में सिर्फ़ तथ्य बताता है।"
-      }
-     },
-     {
-      "id": "germs",
-      "text": {
-       "en": "Neem leaves destroy germs.",
-       "hi": "नीम की पत्तियाँ कीटाणुओं को नष्ट करती हैं।"
-      },
-      "bin": "plain",
-      "why": {
-       "en": "It is a true fact about neem leaves.",
-       "hi": "यह नीम की पत्तियों के बारे में सच्चा तथ्य है।"
-      }
-     },
-     {
-      "id": "shade",
-      "text": {
-       "en": "The tree gives shade in summer.",
-       "hi": "पेड़ गर्मियों में छाया देता है।"
-      },
-      "bin": "plain",
-      "why": {
-       "en": "Trees really do give shade; this is a plain fact.",
-       "hi": "पेड़ सच में छाया देते हैं; यह सीधा तथ्य है।"
-      }
-     },
-     {
-      "id": "wind",
-      "text": {
-       "en": "The wind laughed as it ran through the trees.",
-       "hi": "हवा हँसती हुई पेड़ों के बीच दौड़ी।"
-      },
-      "bin": "pers",
-      "why": {
-       "en": "Wind cannot laugh or run like a person.",
-       "hi": "हवा इंसान की तरह हँस या दौड़ नहीं सकती।"
-      }
-     },
-     {
-      "id": "termite",
-      "text": {
-       "en": "Termites do not eat neem wood.",
-       "hi": "दीमक नीम की लकड़ी नहीं खाती।"
-      },
-      "bin": "plain",
-      "why": {
-       "en": "It states how neem wood behaves, no human actions.",
-       "hi": "यह नीम की लकड़ी के बारे में बताता है, इसमें इंसानी काम नहीं हैं।"
+       "en": "Flowers sway, but they do not dance and they are not merry. Both are human, so both personify.",
+       "hi": "फूल हिलते हैं, पर नाचते नहीं और खुश भी नहीं होते। दोनों इंसानी बातें हैं, इसलिए दोनों मानवीकरण करते हैं।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:talk",
-     "expect": "placed:talk",
-     "say": {
-      "en": "Pick Neem Baba spoke to Amber and put it in its group.",
-      "hi": "Neem Baba spoke to Amber कार्ड उठाओ और उसके समूह में रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Can a tree really speak? What does that make the sentence?",
-      "hi": "क्या पेड़ सच में बोल सकता है? तब यह वाक्य क्या बनता है?"
+      "en": "Before you tap: in ‘Neem Baba spoke to Amber’, what makes the sentence personification?",
+      "hi": "छूने से पहले: ‘नीम बाबा अंबर से बोले’ में मानवीकरण किस बात से है?"
      },
      "options": [
       {
-       "id": "pers",
-       "en": "Personification",
-       "hi": "मानवीकरण"
+       "id": "a",
+       "en": "A tree is given a human action",
+       "hi": "पेड़ को इंसानी काम दिया गया है"
       },
       {
-       "id": "fact",
-       "en": "A plain fact",
-       "hi": "सीधा तथ्य"
+       "id": "b",
+       "en": "The tree is very old",
+       "hi": "पेड़ बहुत पुराना है"
+      },
+      {
+       "id": "c",
+       "en": "The sentence is short",
+       "hi": "वाक्य छोटा है"
       }
      ],
-     "answer": "pers"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "card:whisper",
-     "expect": "placed:whisper",
+     "target": "word:w2",
+     "expect": "found:r1",
      "say": {
-      "en": "Place The leaves whispered in the wind.",
-      "hi": "The leaves whispered in the wind. को रखो।"
+      "en": "Tap the word that only a person can do.",
+      "hi": "वह शब्द छुओ जो सिर्फ़ इंसान कर सकता है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "word:w5",
+     "expect": "found:r2",
      "say": {
-      "en": "Sort the remaining cards and press Check.",
-      "hi": "बाकी कार्ड छाँटो और जाँचो दबाओ।"
+      "en": "Next sentence: tap the human action in ‘The leaves whispered in the wind’.",
+      "hi": "अगला वाक्य: ‘पत्तियाँ हवा में फुसफुसाईं’ में इंसानी काम छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:w8",
+     "expect": "found:r3",
+     "say": {
+      "en": "Last sentence: tap the human action in ‘The flowers danced merrily in the breeze’.",
+      "hi": "आख़िरी वाक्य: ‘फूल हवा में खुशी से नाचे’ में इंसानी काम छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Personification gives human qualities to things that are not human. Amber talks to the neem tree as if it were a person. When flowers dance or the wind laughs, we are using personification. A plain fact says only what really happens.",
-      "hi": "मानवीकरण में निर्जीव या ग़ैर-इंसानी चीज़ों को इंसानी गुण दिए जाते हैं। एंबर नीम के पेड़ से ऐसे बात करती है मानो वह इंसान हो। जब फूल नाचते हैं या हवा हँसती है, तब हम मानवीकरण इस्तेमाल करते हैं। सीधा तथ्य वही बताता है जो सच में होता है।"
+      "en": "Personification gives a thing that is not a person an action or a feeling only a person has. The tree speaks, the leaves whisper, the flowers dance merrily. Each time, the drawing grows a face because a thing has just been made to act like a person.",
+      "hi": "मानवीकरण किसी ऐसी चीज़ को, जो इंसान नहीं है, ऐसा काम या भाव देता है जो सिर्फ़ इंसान का होता है। पेड़ बोलता है, पत्तियाँ फुसफुसाती हैं, फूल खुशी से नाचते हैं। हर बार चित्र को चेहरा मिल जाता है, क्योंकि अभी-अभी उस चीज़ को इंसान की तरह काम करते दिखाया गया है।"
      }
     },
     {
@@ -759,28 +880,89 @@
      "items": [
       {
        "q": {
-        "en": "Which sentence uses personification?",
-        "hi": "किस वाक्य में मानवीकरण है?"
+        "en": "Which of these is personification?",
+        "hi": "इनमें से कौन-सा मानवीकरण है?"
        },
        "options": [
-        "The moon smiled at the sleeping village.",
-        "The moon is round tonight.",
-        "The moon is far from Earth."
+        {
+         "en": "Neem leaves destroy germs.",
+         "hi": "नीम की पत्तियाँ कीटाणु नष्ट करती हैं।"
+        },
+        {
+         "en": "The tree gives shade in summer.",
+         "hi": "पेड़ गर्मियों में छाया देता है।"
+        },
+        {
+         "en": "The neem tree is very old.",
+         "hi": "नीम का पेड़ बहुत पुराना है।"
+        },
+        {
+         "en": "The wind laughed as it ran through the trees.",
+         "hi": "हवा हँसती हुई पेड़ों के बीच दौड़ी।"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Wind cannot laugh or run. A human action is given to a thing, which is personification.",
+        "hi": "हवा हँस या दौड़ नहीं सकती। किसी चीज़ को इंसानी काम दिया गया है, यही मानवीकरण है।"
+       },
+       "wrong": [
+        {
+         "en": "Destroying germs is a true fact about leaves.",
+         "hi": "कीटाणु नष्ट करना पत्तियों की सच्ची बात है।"
+        },
+        {
+         "en": "Giving shade is something trees really do.",
+         "hi": "छाया देना पेड़ सचमुच करते हैं।"
+        },
+        {
+         "en": "Being old is a plain fact about the tree.",
+         "hi": "पुराना होना पेड़ के बारे में सीधी बात है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "In ‘The flowers danced merrily’, which two words are the human ones?",
+        "hi": "‘फूल खुशी से नाचे’ में कौन-से दो शब्द इंसानी हैं?"
+       },
+       "options": [
+        {
+         "en": "danced and merrily",
+         "hi": "नाचे और खुशी से"
+        },
+        {
+         "en": "flowers and danced",
+         "hi": "फूल और नाचे"
+        },
+        {
+         "en": "merrily and breeze",
+         "hi": "खुशी से और हवा"
+        },
+        {
+         "en": "flowers and breeze",
+         "hi": "फूल और हवा"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "The moon cannot smile, so giving it a smile is personification.",
-        "hi": "चाँद मुस्कुरा नहीं सकता, इसलिए उसे मुस्कान देना मानवीकरण है।"
+        "en": "Dancing and feeling merry are both human; flowers can only sway.",
+        "hi": "नाचना और खुश होना दोनों इंसानी हैं; फूल सिर्फ़ हिल सकते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "This states a fact about how the moon looks.",
-         "hi": "यह चाँद के दिखने का तथ्य बताता है।"
+         "en": "Flowers is the thing being personified, not the human action.",
+         "hi": "फूल वह चीज़ है जिसका मानवीकरण हुआ है, इंसानी काम नहीं।"
         },
         {
-         "en": "This is a true fact about distance.",
-         "hi": "यह दूरी के बारे में सच्चा तथ्य है।"
+         "en": "Breeze is part of the scene, not a human action.",
+         "hi": "हवा दृश्य का हिस्सा है, इंसानी काम नहीं।"
+        },
+        {
+         "en": "Flowers and breeze are the things, not the human words.",
+         "hi": "फूल और हवा चीज़ें हैं, इंसानी शब्द नहीं।"
         }
        ]
       }
@@ -789,8 +971,916 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write one sentence in which a river, a cloud or a school bell does something only people can do.",
-      "hi": "एक वाक्य लिखो जिसमें नदी, बादल या स्कूल की घंटी वह काम करे जो केवल इंसान करते हैं।"
+      "en": "All three sentences are done. In my own sentence, ‘The neem tree welcomed the rain’, point out the human word, then make up one personification of your own about the wind.",
+      "hi": "तीनों वाक्य पूरे हुए। मेरे अपने वाक्य ‘नीम का पेड़ बारिश का स्वागत करता है’ में इंसानी शब्द बताओ, फिर हवा के बारे में अपना एक मानवीकरण बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch07-verb-forms",
+   "topic": "7.4",
+   "template": "shelves",
+   "title": {
+    "en": "Present and past forms of the same verb",
+    "hi": "एक ही क्रिया के वर्तमान और भूतकाल रूप"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Does this verb happen now, or did it happen before? Tap the right shelf.",
+     "hi": "यह क्रिया अभी होती है, या पहले हुई थी? सही खाना छुओ।"
+    },
+    "shelves": [
+     {
+      "id": "now",
+      "label": {
+       "en": "Happens now",
+       "hi": "अभी होती है"
+      },
+      "note": {
+       "en": "present form",
+       "hi": "वर्तमान रूप"
+      }
+     },
+     {
+      "id": "before",
+      "label": {
+       "en": "Happened before",
+       "hi": "पहले हुई"
+      },
+      "note": {
+       "en": "past form",
+       "hi": "भूतकाल रूप"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "find",
+      "word": {
+       "en": "find",
+       "hi": "find (पाना)"
+      },
+      "shelf": "now",
+      "note": {
+       "en": "Find is the present: today I find. Its past is found.",
+       "hi": "find वर्तमान है: आज मैं पाता हूँ। इसका भूतकाल found है।"
+      }
+     },
+     {
+      "id": "became",
+      "word": {
+       "en": "became",
+       "hi": "became (बना)"
+      },
+      "shelf": "before",
+      "note": {
+       "en": "Became is the past of become.",
+       "hi": "became, become का भूतकाल है।"
+      }
+     },
+     {
+      "id": "discover",
+      "word": {
+       "en": "discover",
+       "hi": "discover (खोजना)"
+      },
+      "shelf": "now",
+      "note": {
+       "en": "Discover is the present. Its past adds -ed.",
+       "hi": "discover वर्तमान है। इसका भूतकाल -ed जोड़कर बनता है।"
+      }
+     },
+     {
+      "id": "told",
+      "word": {
+       "en": "told",
+       "hi": "told (बताया)"
+      },
+      "shelf": "before",
+      "note": {
+       "en": "Told is the past of tell.",
+       "hi": "told, tell का भूतकाल है।"
+      }
+     },
+     {
+      "id": "give",
+      "word": {
+       "en": "give",
+       "hi": "give (देना)"
+      },
+      "shelf": "now",
+      "note": {
+       "en": "Give is the present. Its past is gave.",
+       "hi": "give वर्तमान है। इसका भूतकाल gave है।"
+      }
+     },
+     {
+      "id": "made",
+      "word": {
+       "en": "made",
+       "hi": "made (बनाया)"
+      },
+      "shelf": "before",
+      "note": {
+       "en": "Made is the past of make.",
+       "hi": "made, make का भूतकाल है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: which of these tells us something happened before?",
+      "hi": "छाँटने से पहले: इनमें से कौन बताता है कि कुछ पहले हुआ था?"
+     },
+     "options": [
+      {
+       "id": "became",
+       "en": "became",
+       "hi": "became (बना)"
+      },
+      {
+       "id": "give",
+       "en": "give",
+       "hi": "give (देना)"
+      },
+      {
+       "id": "find",
+       "en": "find",
+       "hi": "find (पाना)"
+      }
+     ],
+     "answer": "became"
+    },
+    {
+     "kind": "do",
+     "target": "shelf:now",
+     "expect": "placed:find",
+     "say": {
+      "en": "Tap the shelf for a verb that happens now: find.",
+      "hi": "अभी होने वाली क्रिया का खाना छुओ: find।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:before",
+     "expect": "placed:became",
+     "say": {
+      "en": "Now the shelf for became, which has already happened.",
+      "hi": "अब became के लिए खाना, जो पहले हो चुका है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:now",
+     "expect": "placed:discover",
+     "say": {
+      "en": "Tap the shelf for discover.",
+      "hi": "discover के लिए खाना छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:before",
+     "expect": "placed:told",
+     "say": {
+      "en": "And the shelf for told.",
+      "hi": "और told के लिए खाना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:now",
+     "expect": "placed:give",
+     "say": {
+      "en": "Give happens now. Which shelf?",
+      "hi": "give अभी होता है। कौन-सा खाना?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "shelf:before",
+     "expect": "placed:made",
+     "say": {
+      "en": "Last one: made. Which shelf?",
+      "hi": "आख़िरी: made। कौन-सा खाना?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The book gives six verbs in the present and six in the past: become and became, find and found, make and made, discover and discovered, tell and told, give and gave. Some change their middle vowel, some add -ed, and one keeps the same letters with a different ending. What never changes is the job: the present says it happens now, the past says it happened before.",
+      "hi": "किताब छह क्रियाएँ वर्तमान में और छह भूतकाल में देती है: become और became, find और found, make और made, discover और discovered, tell और told, give और gave। कुछ बीच का स्वर बदलती हैं, कुछ -ed जोड़ती हैं, और एक में अक्षर वही रहते हैं बस अंत बदलता है। जो कभी नहीं बदलता वह काम है: वर्तमान कहता है अभी होता है, भूतकाल कहता है पहले हुआ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the past form of ‘give’?",
+        "hi": "‘give’ का भूतकाल रूप क्या है?"
+       },
+       "options": [
+        {
+         "en": "giving",
+         "hi": "giving (देते हुए)"
+        },
+        {
+         "en": "gived",
+         "hi": "gived (ऐसा रूप नहीं होता)"
+        },
+        {
+         "en": "gave",
+         "hi": "gave (बना)"
+        },
+        {
+         "en": "given",
+         "hi": "given (दिया गया)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Give becomes gave, the way the book’s table shows.",
+        "hi": "give का रूप gave है, जैसा किताब की तालिका में है।"
+       },
+       "wrong": [
+        {
+         "en": "Giving is the -ing form, not the past.",
+         "hi": "giving -ing वाला रूप है, भूतकाल नहीं।"
+        },
+        {
+         "en": "Give does not take -ed in the past.",
+         "hi": "give भूतकाल में -ed नहीं लेता।"
+        },
+        "",
+        {
+         "en": "Given is the third form, used after has or had.",
+         "hi": "given तीसरा रूप है, जो has या had के बाद आता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "In ‘I want to become a teacher when I grow up’, why is become in the present?",
+        "hi": "‘मैं बड़ा होकर शिक्षक बनना चाहता हूँ’ में become वर्तमान में क्यों है?"
+       },
+       "options": [
+        {
+         "en": "Because it is a long word",
+         "hi": "क्योंकि यह लंबा शब्द है"
+        },
+        {
+         "en": "Because it is in a table",
+         "hi": "क्योंकि यह तालिका में है"
+        },
+        {
+         "en": "Because it already happened",
+         "hi": "क्योंकि यह पहले हो चुका है"
+        },
+        {
+         "en": "Because it is what he wants now",
+         "hi": "क्योंकि यह अभी उसकी चाह है"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "He wants it now, so the present form become is the one that fits.",
+        "hi": "वह अभी चाहता है, इसलिए वर्तमान रूप become सही बैठता है।"
+       },
+       "wrong": [
+        {
+         "en": "Length has nothing to do with time.",
+         "hi": "लंबाई का समय से कोई संबंध नहीं।"
+        },
+        {
+         "en": "Being in a table does not change the tense.",
+         "hi": "तालिका में होना काल नहीं बदलता।"
+        },
+        {
+         "en": "Nothing has happened yet.",
+         "hi": "अभी कुछ हुआ नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "All six forms are on their shelves. Say the past of discover and the present of told, then make one sentence with became about something in the story.",
+      "hi": "सारे छह रूप अपने खानों में हैं। discover का भूतकाल और told का वर्तमान बताओ, फिर कहानी की किसी बात पर became से एक वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch07-peepal-talk",
+   "topic": "7.5",
+   "template": "trueline",
+   "title": {
+    "en": "What the talk about Peepal Baba really says",
+    "hi": "पीपल बाबा वाली बातचीत में सचमुच क्या कहा गया"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Rahul told his mother about Peepal Baba. Does the talk really say this?",
+     "hi": "राहुल ने अपनी माँ को पीपल बाबा के बारे में बताया। क्या बातचीत में यह सचमुच कहा गया?"
+    },
+    "labels": {
+     "yes": {
+      "en": "The talk says this",
+      "hi": "बातचीत में यह कहा गया"
+     },
+     "no": {
+      "en": "The talk does not say this",
+      "hi": "बातचीत में यह नहीं कहा गया"
+     }
+    },
+    "statements": [
+     {
+      "id": "s1",
+      "verdict": "yes",
+      "text": {
+       "en": "His English teacher gave him the idea of planting trees.",
+       "hi": "पेड़ लगाने का विचार उन्हें उनके अंग्रेज़ी शिक्षक ने दिया।"
+      },
+      "why": {
+       "en": "Rahul says his English teacher in Pune gave him the idea when he was eleven.",
+       "hi": "राहुल कहता है कि पुणे में उनके अंग्रेज़ी शिक्षक ने यह विचार दिया, जब वे ग्यारह साल के थे।"
+      }
+     },
+     {
+      "id": "s2",
+      "verdict": "no",
+      "text": {
+       "en": "The mother disliked the work Peepal Baba is doing.",
+       "hi": "माँ को पीपल बाबा का काम पसंद नहीं आया।"
+      },
+      "why": {
+       "en": "She calls it wonderful and says we should learn from him.",
+       "hi": "वह इसे अच्छा काम कहती हैं और कहती हैं कि हमें उनसे सीखना चाहिए।"
+      }
+     },
+     {
+      "id": "s3",
+      "verdict": "yes",
+      "text": {
+       "en": "The mother wanted to know more about Peepal Baba.",
+       "hi": "माँ पीपल बाबा के बारे में और जानना चाहती थीं।"
+      },
+      "why": {
+       "en": "She keeps asking who he is, where the idea came from and how he got the name.",
+       "hi": "वह बार-बार पूछती हैं कि वे कौन हैं, विचार कहाँ से आया और नाम कैसे मिला।"
+      }
+     },
+     {
+      "id": "s4",
+      "verdict": "no",
+      "text": {
+       "en": "The boy was worried about what his teacher had told him.",
+       "hi": "लड़का परेशान था कि उसके शिक्षक ने उसे क्या बताया।"
+      },
+      "why": {
+       "en": "He is pleased, and he ends by saying they must tell others to plant trees too.",
+       "hi": "वह खुश है, और आख़िर में कहता है कि सबको भी पेड़ लगाने के लिए कहना चाहिए।"
+      }
+     },
+     {
+      "id": "s5",
+      "verdict": "yes",
+      "text": {
+       "en": "He planted trees in every new city his family moved to.",
+       "hi": "जिस नए शहर में उनका परिवार जाता, वहाँ वे पेड़ लगाते।"
+      },
+      "why": {
+       "en": "Rahul says exactly that: whenever they were moved to a new city, he planted more trees.",
+       "hi": "राहुल यही कहता है: जब भी परिवार नए शहर जाता, वे और पेड़ लगाते।"
+      }
+     },
+     {
+      "id": "s6",
+      "verdict": "yes",
+      "text": {
+       "en": "The boy decided to take care of trees after hearing about him.",
+       "hi": "सुनने के बाद लड़के ने पेड़ों की देखभाल करने का फ़ैसला किया।"
+      },
+      "why": {
+       "en": "His last line is that they must tell others to do the same.",
+       "hi": "उसकी आख़िरी बात यही है कि सबको भी ऐसा करने के लिए कहना चाहिए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you judge any statement: the boy’s mother hears about Peepal Baba for the first time. How does she answer him?",
+      "hi": "किसी बात को तय करने से पहले: लड़के की माँ पहली बार पीपल बाबा के बारे में सुनती हैं। वे क्या जवाब देती हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "She says the work is wonderful",
+       "hi": "वे कहती हैं कि यह काम बहुत अच्छा है"
+      },
+      {
+       "id": "b",
+       "en": "She says the work is a waste",
+       "hi": "वे कहती हैं कि यह काम बेकार है"
+      },
+      {
+       "id": "c",
+       "en": "She says nothing at all",
+       "hi": "वे कुछ नहीं कहतीं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "verdict:yes",
+     "expect": "judged:s1",
+     "say": {
+      "en": "His English teacher gave him the idea. Tap the key that says the talk says this.",
+      "hi": "विचार उनके अंग्रेज़ी शिक्षक ने दिया। वह कुंजी छुओ जो कहती है कि बातचीत में यह कहा गया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:no",
+     "expect": "judged:s2",
+     "say": {
+      "en": "The mother disliked the work. Which key?",
+      "hi": "माँ को काम पसंद नहीं आया। कौन-सी कुंजी?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:yes",
+     "expect": "judged:s3",
+     "say": {
+      "en": "The mother wanted to know more. Which key?",
+      "hi": "माँ और जानना चाहती थीं। कौन-सी कुंजी?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:no",
+     "expect": "judged:s4",
+     "say": {
+      "en": "The boy was worried. Which key does that statement take?",
+      "hi": "लड़का परेशान था। यह बात कौन-सी कुंजी लेती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:yes",
+     "expect": "judged:s5",
+     "say": {
+      "en": "He planted trees in every new city. Which key?",
+      "hi": "हर नए शहर में उन्होंने पेड़ लगाए। कौन-सी कुंजी?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:yes",
+     "expect": "judged:s6",
+     "say": {
+      "en": "Last card: the boy decided to take care of trees. Which key?",
+      "hi": "आख़िरी कार्ड: लड़के ने पेड़ों की देखभाल का फ़ैसला किया। कौन-सी कुंजी?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The talk is a conversation between Rahul and his mother. She is surprised and pleased, she asks who Peepal Baba is, where the idea came from and how he got the name, and Rahul ends by saying they must tell others to plant trees too. Nothing in the talk says she disliked the work, and nothing says the boy was worried, so those two statements are not in it.",
+      "hi": "बातचीत राहुल और उसकी माँ के बीच है। वे हैरान भी हैं और खुश भी, वे पूछती हैं कि पीपल बाबा कौन हैं, विचार कहाँ से आया और नाम कैसे मिला, और राहुल आख़िर में कहता है कि सबको भी पेड़ लगाने के लिए कहना चाहिए। बातचीत में कहीं नहीं है कि माँ को काम पसंद नहीं आया, और कहीं नहीं है कि लड़का परेशान था, इसलिए वे दो बातें उसमें नहीं हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where did Peepal Baba get the idea of planting trees?",
+        "hi": "पीपल बाबा को पेड़ लगाने का विचार कहाँ से मिला?"
+       },
+       "options": [
+        {
+         "en": "From his mother",
+         "hi": "अपनी माँ से"
+        },
+        {
+         "en": "From his English teacher in Pune",
+         "hi": "पुणे में अपने अंग्रेज़ी शिक्षक से"
+        },
+        {
+         "en": "From a book about forests",
+         "hi": "जंगलों की एक किताब से"
+        },
+        {
+         "en": "From the army",
+         "hi": "सेना से"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Rahul says his English teacher in Pune gave him the idea when he was eleven.",
+        "hi": "राहुल कहता है कि पुणे में उनके अंग्रेज़ी शिक्षक ने यह विचार दिया, जब वे ग्यारह साल के थे।"
+       },
+       "wrong": [
+        {
+         "en": "His mother hears about it from him, years later.",
+         "hi": "उनकी माँ यह बात सालों बाद उनसे सुनती हैं।"
+        },
+        "",
+        {
+         "en": "No book is named in the talk.",
+         "hi": "बातचीत में कोई किताब नहीं बताई गई।"
+        },
+        {
+         "en": "His father was in the army, but the idea came from the teacher.",
+         "hi": "उनके पिता सेना में थे, पर विचार शिक्षक से आया।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why did people first call him Peepal Baba?",
+        "hi": "लोगों ने पहले उन्हें पीपल बाबा क्यों कहा?"
+       },
+       "options": [
+        {
+         "en": "Because that was his real name",
+         "hi": "क्योंकि यह उनका असली नाम था"
+        },
+        {
+         "en": "Because he lived in a peepal tree",
+         "hi": "क्योंकि वे पीपल के पेड़ में रहते थे"
+        },
+        {
+         "en": "To make fun of him",
+         "hi": "उनका मज़ाक बनाने के लिए"
+        },
+        {
+         "en": "To honour him",
+         "hi": "उनका सम्मान करने के लिए"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "At first it was teasing, and only later did everyone say it lovingly.",
+        "hi": "पहले यह चिढ़ाने के लिए था, बाद में सब प्यार से यही नाम लेने लगे।"
+       },
+       "wrong": [
+        {
+         "en": "His name is not given as Peepal Baba.",
+         "hi": "उनका असली नाम पीपल बाबा नहीं बताया गया।"
+        },
+        {
+         "en": "The talk never says he lived in a tree.",
+         "hi": "बातचीत में कहीं नहीं है कि वे पेड़ में रहते थे।"
+        },
+        "",
+        {
+         "en": "The honour came later, not at the start.",
+         "hi": "सम्मान बाद में मिला, शुरू में नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "All six statements are judged. Say one more true statement about the talk that is not on any card, then say what the mother promises at the end.",
+      "hi": "सारी छह बातें तय हो गईं। बातचीत के बारे में एक और सच्ची बात बताओ जो किसी कार्ड पर नहीं है, फिर बताओ कि अंत में माँ क्या वादा करती हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch07-tree-paragraph",
+   "topic": "7.6",
+   "template": "papersheet",
+   "title": {
+    "en": "Write a paragraph about a tree",
+    "hi": "किसी पेड़ पर एक पैराग्राफ़ लिखो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "describe",
+    "subject": {
+     "en": "A tree I like",
+     "hi": "एक पेड़ जो मुझे पसंद है"
+    },
+    "art": "tree",
+    "parts": [
+     {
+      "id": "where",
+      "label": {
+       "en": "Where it is",
+       "hi": "यह कहाँ है"
+      },
+      "hint": {
+       "en": "roadside, park, school",
+       "hi": "सड़क किनारे, पार्क, स्कूल"
+      }
+     },
+     {
+      "id": "looks",
+      "label": {
+       "en": "How it looks",
+       "hi": "यह कैसा दिखता है"
+      },
+      "hint": {
+       "en": "height, trunk, leaves, flowers",
+       "hi": "ऊँचाई, तना, पत्तियाँ, फूल"
+      }
+     },
+     {
+      "id": "why",
+      "label": {
+       "en": "Why I like it",
+       "hi": "मुझे यह क्यों पसंद है"
+      },
+      "hint": {
+       "en": "shade, medicine, shelter, beauty",
+       "hi": "छाया, दवा, आसरा, सुंदरता"
+      }
+     }
+    ],
+    "lines": [
+     {
+      "id": "l1",
+      "text": {
+       "en": "It stands on the road outside my school gate.",
+       "hi": "यह मेरे स्कूल के गेट के बाहर सड़क पर खड़ा है।"
+      },
+      "part": "where",
+      "note": {
+       "en": "Where it is comes first, so the reader can see it.",
+       "hi": "पहले यह बताओ कि वह कहाँ है, ताकि पढ़ने वाला उसे देख सके।"
+      }
+     },
+     {
+      "id": "l2",
+      "text": {
+       "en": "It is in the park behind our houses.",
+       "hi": "यह हमारे घरों के पीछे वाले पार्क में है।"
+      },
+      "part": "where",
+      "note": {
+       "en": "A second place sentence also belongs under where it is.",
+       "hi": "जगह वाला दूसरा वाक्य भी इसी हिस्से में जाता है।"
+      }
+     },
+     {
+      "id": "l3",
+      "text": {
+       "en": "It is taller than the school roof, with a thick brown trunk.",
+       "hi": "यह स्कूल की छत से ऊँचा है, मोटे भूरे तने वाला।"
+      },
+      "part": "looks",
+      "note": {
+       "en": "Height and trunk are how it looks.",
+       "hi": "ऊँचाई और तना, यह कैसा दिखता है, यही बताते हैं।"
+      }
+     },
+     {
+      "id": "l4",
+      "text": {
+       "en": "Its leaves are small and green, and it has tiny white flowers.",
+       "hi": "इसकी पत्तियाँ छोटी और हरी हैं, और इसमें छोटे सफ़ेद फूल हैं।"
+      },
+      "part": "looks",
+      "note": {
+       "en": "Leaves and flowers are also how it looks.",
+       "hi": "पत्तियाँ और फूल भी इसी हिस्से में आते हैं।"
+      }
+     },
+     {
+      "id": "l5",
+      "text": {
+       "en": "I like it because it gives shade at noon and its leaves cure itching.",
+       "hi": "मुझे यह पसंद है क्योंकि दोपहर में यह छाया देता है और इसकी पत्तियाँ खुजली ठीक करती हैं।"
+      },
+      "part": "why",
+      "note": {
+       "en": "The reason you like it belongs under why.",
+       "hi": "पसंद होने की वजह इसी हिस्से में जाती है।"
+      }
+     },
+     {
+      "id": "l6",
+      "text": {
+       "en": "Birds build their nests in it, so it is a home too.",
+       "hi": "पक्षी इसमें अपने घोंसले बनाते हैं, इसलिए यह आसरा भी है।"
+      },
+      "part": "why",
+      "note": {
+       "en": "Shelter for birds is one more reason to like it.",
+       "hi": "पक्षियों का आसरा भी पसंद होने की एक और वजह है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The book asks for four things in this paragraph. Which one of these is one of them?",
+      "hi": "किताब इस पैराग्राफ़ में चार बातें माँगती है। इनमें से कौन एक है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Why you like the tree",
+       "hi": "तुम्हें पेड़ क्यों पसंद है"
+      },
+      {
+       "id": "b",
+       "en": "Who planted it and when",
+       "hi": "इसे किसने और कब लगाया"
+      },
+      {
+       "id": "c",
+       "en": "How many leaves it has",
+       "hi": "इस पर कितनी पत्तियाँ हैं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "part:where",
+     "expect": "put:l1",
+     "say": {
+      "en": "Tap the part that says where the tree is, and the first line is written there.",
+      "hi": "जिस हिस्से में पता चले कि पेड़ कहाँ है उसे छुओ, और पहली पंक्ति वहीं लिखी जाएगी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:where",
+     "expect": "put:l2",
+     "say": {
+      "en": "Tap where it is again for the second place line.",
+      "hi": "दूसरी जगह वाली पंक्ति के लिए फिर वही हिस्सा छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:looks",
+     "expect": "put:l3",
+     "say": {
+      "en": "Now tap how it looks, for the line about its height and trunk.",
+      "hi": "अब 'यह कैसा दिखता है' वाला हिस्सा छुओ, ऊँचाई और तने वाली पंक्ति के लिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:looks",
+     "expect": "put:l4",
+     "say": {
+      "en": "Tap how it looks again, for the leaves and flowers.",
+      "hi": "फिर 'यह कैसा दिखता है' वाला हिस्सा छुओ, पत्तियों और फूलों के लिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:why",
+     "expect": "put:l5",
+     "say": {
+      "en": "Tap why you like it, for the shade and the medicine.",
+      "hi": "जिस हिस्से में पसंद होने की वजह आती है उसे छुओ, छाया और दवा वाली पंक्ति के लिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:why",
+     "expect": "put:l6",
+     "say": {
+      "en": "Last line: the birds build their nests in it. Which part?",
+      "hi": "आख़िरी पंक्ति: पक्षी इसमें घोंसले बनाते हैं। कौन-सा हिस्सा?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The book gives four things to put in this paragraph: where the tree is, how it looks, why you like it, and a title. Each sentence here is written under the part it belongs to, so the sheet fills into a real paragraph and the drawing beside it is the tree you are describing.",
+      "hi": "किताब इस पैराग्राफ़ में चार बातें देती है: पेड़ कहाँ है, वह कैसा दिखता है, तुम्हें वह क्यों पसंद है, और एक शीर्षक। यहाँ हर वाक्य उसी हिस्से के नीचे लिखा जाता है जिसमें वह जाता है, इसलिए शीट सचमुच एक पैराग्राफ़ बन जाती है और पास का चित्र वही पेड़ है जिसका तुम बखान कर रहे हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In my own sentence, ‘It has small green leaves’: which part does it belong under?",
+        "hi": "मेरे अपने वाक्य ‘इसकी पत्तियाँ छोटी और हरी हैं’: यह किस हिस्से में जाता है?"
+       },
+       "options": [
+        {
+         "en": "How it looks",
+         "hi": "यह कैसा दिखता है"
+        },
+        {
+         "en": "Why I like it",
+         "hi": "मुझे यह क्यों पसंद है"
+        },
+        {
+         "en": "The title",
+         "hi": "शीर्षक"
+        },
+        {
+         "en": "Where it is",
+         "hi": "यह कहाँ है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Leaves tell the reader how the tree looks.",
+        "hi": "पत्तियाँ बताती हैं कि पेड़ कैसा दिखता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Why is about your reason, not its leaves.",
+         "hi": "वजह वाला हिस्सा तुम्हारी वजह के बारे में है, पत्तियों के बारे में नहीं।"
+        },
+        {
+         "en": "A title names the paragraph; it does not describe leaves.",
+         "hi": "शीर्षक पैराग्राफ़ का नाम रखता है, पत्तियाँ नहीं बताता।"
+        },
+        {
+         "en": "Where is about the place, not the leaves.",
+         "hi": "जगह वाला हिस्सा जगह के बारे में है, पत्तियों के बारे में नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which sentence gives the paragraph its title?",
+        "hi": "कौन-सा वाक्य पैराग्राफ़ को शीर्षक देता है?"
+       },
+       "options": [
+        {
+         "en": "It stands on the road outside my school gate.",
+         "hi": "यह मेरे स्कूल के गेट के बाहर सड़क पर खड़ा है।"
+        },
+        {
+         "en": "A tree I like",
+         "hi": "एक पेड़ जो मुझे पसंद है"
+        },
+        {
+         "en": "Birds build their nests in it.",
+         "hi": "पक्षी इसमें घोंसले बनाते हैं।"
+        },
+        {
+         "en": "It is taller than the school roof.",
+         "hi": "यह स्कूल की छत से ऊँचा है।"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A title is a short name for the whole paragraph, not one of its sentences.",
+        "hi": "शीर्षक पूरे पैराग्राफ़ का छोटा नाम है, उसका कोई वाक्य नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "That is a sentence about where it is.",
+         "hi": "यह एक वाक्य है कि पेड़ कहाँ है।"
+        },
+        "",
+        {
+         "en": "That is a sentence about why you like it.",
+         "hi": "यह वाक्य है कि तुम्हें यह क्यों पसंद है।"
+        },
+        {
+         "en": "That is a sentence about how it looks.",
+         "hi": "यह वाक्य है कि यह कैसा दिखता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "The sheet is written. Read your paragraph back and give it a title of your own, then say the name of the neem tree in one Indian language other than Hindi.",
+      "hi": "शीट पूरी लिखी गई। अपना पैराग्राफ़ पढ़कर उसे अपना शीर्षक दो, फिर हिंदी के अलावा किसी एक भारतीय भाषा में नीम का नाम बताओ।"
      }
     }
    ]

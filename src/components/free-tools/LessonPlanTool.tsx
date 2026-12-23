@@ -473,7 +473,7 @@ export function LessonPlanTool() {
         </section>
       </form>
       <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to NetCyberAI. The lesson is kept in this browser only
+        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. Nothing you type is sent to SchoolingRoot. The lesson is kept in this browser only
         if you save it.
       </p>
 

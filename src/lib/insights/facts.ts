@@ -14,6 +14,7 @@ import { CONVERSION_HREF, FUNNEL, conversion } from '@/lib/admissions/conversion
 import { countAssignmentsIn } from '@/lib/homework/homework';
 import { listAnswers } from '@/lib/parent-ai/answers';
 import { waitingReports } from '@/lib/payments/upi';
+import { presenceEnabled, todayCounts } from '@/lib/staff/presence';
 import { PROXY_ARRANGERS, needsCover, periodsToCover } from '@/lib/proxy/proxy';
 import { listPtms } from '@/lib/ptm/ptm';
 import { sentTotals } from '@/lib/pulse/drafts';
@@ -340,7 +341,7 @@ export const FACTS: readonly FactDefinition[] = [
     id: 'followups.open', moduleId: 'pulse', roles: TEACHING, unit: 'count', period: 'now', drill: 'rows', version: 1, sources: ['pulse_followups'],
     load: async (db, ctx) => {
       const open = (await listFollowups(db as never, ctx.schoolId)).open.length;
-      return { value: open, href: '/app/pulse', attention: open > 0 };
+      return { value: open, href: '/app/pulse?tab=help', attention: open > 0 };
     },
   },
 
@@ -407,8 +408,8 @@ export const FACTS: readonly FactDefinition[] = [
     id: 'whatsapp.spend', moduleId: 'communication', roles: OFFICE, unit: 'inr_paise', period: 'month', drill: 'figure', version: 1, sources: ['communication_log', 'schools'],
     load: async (db, ctx) => {
       const s = await schoolSpend(db as never, ctx.schoolId);
-      if (s.budgetPaise === null) return { ...NOT_SET_UP, href: '/app/communication' };
-      return { value: s.spentPaise, total: s.budgetPaise, href: '/app/communication', parts: [{ key: 'delivered', value: s.delivered }, { key: 'on_its_way', value: s.onItsWay }, { key: 'on_its_way_cost', value: s.onItsWayPaise, unit: 'inr_paise' }, { key: 'held_for_budget', value: s.heldForBudget }] };
+      if (s.budgetPaise === null) return { ...NOT_SET_UP, href: '/app/communication?tab=budget' };
+      return { value: s.spentPaise, total: s.budgetPaise, href: '/app/communication?tab=budget', parts: [{ key: 'delivered', value: s.delivered }, { key: 'on_its_way', value: s.onItsWay }, { key: 'on_its_way_cost', value: s.onItsWayPaise, unit: 'inr_paise' }, { key: 'held_for_budget', value: s.heldForBudget }] };
     },
   },
 
@@ -489,6 +490,25 @@ export const FACTS: readonly FactDefinition[] = [
     // (staff_on_leave). The list /app/staff?show=on-leave-today shows, counted.
     id: 'staff.on_leave_today', moduleId: 'staff', roles: OFFICE, unit: 'count', period: 'today', drill: 'rows', version: 1, sources: ['staff_leave'],
     load: async (db, ctx) => ({ value: (await onLeave(db as never, ctx.schoolId, ctx.today)).length, href: screenFor.staffLeave('on-leave-today') }),
+  },
+  {
+    // Staff presence (C572): the staff in school today (present or late) out of those expected (a working day, not on
+    // approved leave), with late, absent, on leave and not yet marked as its parts. The register page opens on the
+    // same rows (registerOn), so a tile and its list cannot disagree. Off until the principal has pinned the school's
+    // point and switched it on: until then "not set up", never zero. Counts only; nothing here ranks a person.
+    id: 'staff.presence_today', moduleId: 'staff', roles: OFFICE, unit: 'count', period: 'today', drill: 'rows', version: 1, sources: ['staff_presence_config', 'staff_presence_days', 'staff_leave'],
+    load: async (db, ctx) => {
+      const href = screenFor.staffPresence();
+      // The register is the office's: asked as anyone else it answers nothing before the database is asked (as leaveWaiting does).
+      if (!OFFICE.includes(ctx.role as SchoolRole)) return { ...NOT_SET_UP, href };
+      if (!(await presenceEnabled(db as never, ctx.schoolId))) return { ...NOT_SET_UP, href };
+      const { counts } = await todayCounts(db as never, ctx.schoolId);
+      const parts = [
+        { key: 'present', value: counts.present, href }, { key: 'late', value: counts.late, href }, { key: 'absent', value: counts.absent, href },
+        { key: 'on_leave', value: counts.onLeave, href }, { key: 'not_marked', value: counts.notMarked, href },
+      ];
+      return { value: counts.present + counts.late, total: counts.expected, href, parts };
+    },
   },
   {
     // Today's periods of teachers on approved leave that have no teacher, out of all of today's periods of

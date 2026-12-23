@@ -189,7 +189,7 @@ export const TILE_GROUPS: TileGroup[] = [
         total: 14,
         attention: { count: 1, text: 'period has no teacher today', action: 'Arrange cover', why: 'Today’s periods of teachers on approved leave that have no teacher: no cover is assigned yet, or the teacher who was given the cover cannot take it now.' },
       },
-      { id: 'whatsapp_spend', label: 'WhatsApp spend this month', icon: 'chat', module: 'communication', unit: 'rupees', value: same(0), notSetUp: true, detail: 'No monthly budget is set yet, so WhatsApp messages are held back. NetCyberAI sets it with your school.' },
+      { id: 'whatsapp_spend', label: 'WhatsApp spend this month', icon: 'chat', module: 'communication', unit: 'rupees', value: same(0), notSetUp: true, detail: 'No monthly budget is set yet, so WhatsApp messages are held back. SchoolingRoot sets it with your school.' },
       { id: 'tickets_open', label: 'Support tickets open', icon: 'ticket', module: 'help-center', unit: 'count', value: same(1), period: 'As of now' },
     ],
   },

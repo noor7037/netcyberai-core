@@ -34,8 +34,14 @@ vi.mock('@/lib/auth/db', async (importOriginal) => {
         return Number(rows[0].token_version);
       }),
     emailForPhone: async () => null,
+    // The assistant grants live in the real database (test/mcp/revocation.test.ts); here only the call is recorded.
+    endAssistantConnections: async (userId: string) => {
+      assistantsEnded.push(userId);
+      return 0;
+    },
   };
 });
+const assistantsEnded: string[] = vi.hoisted(() => []);
 
 import { changePassword, completeEmailStep, loginWithEmailCode, passwordLogin, resetPasswordWithCode } from '@/lib/auth/account';
 import { signAccessToken, signDeviceToken, signPendingToken } from '@/lib/auth/jwt';
@@ -474,6 +480,8 @@ describe('F1-1: trust this browser for 30 days, and keep me signed in', () => {
     await changePassword(t.user.id, SESSION_ID, PASSWORD, 'test-only password 2', fake.codeFor(t.factor));
     expect(fake.sessionsRevoked.at(-1)).toEqual({ userId: t.user.id, keep: SESSION_ID });
     expect([...fake.devices.values()].every((d) => d.revoked_at)).toBe(true);
+    // Every connected AI assistant of the person is disconnected too (C642).
+    expect(assistantsEnded.at(-1)).toBe(t.user.id);
     const res = await loginRoute(post('/api/auth/login', { identifier: t.user.email, password: 'test-only password 2' }, t.device));
     expect(await res.json()).toEqual({ status: 'mfa_required' });
   });

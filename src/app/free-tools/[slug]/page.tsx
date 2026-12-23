@@ -180,7 +180,7 @@ export default function FreeToolPage({ params }: { params: { slug: string } }) {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex max-w-2xl flex-col gap-2">
               <h2 id="tool-more-title" className="text-2xl font-extrabold text-slate">
-                How NetCyberAI does this for you
+                How SchoolingRoot does this for you
               </h2>
               <p className="text-slate/80">{t.product.text}</p>
             </div>

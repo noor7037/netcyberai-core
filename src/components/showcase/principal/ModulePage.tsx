@@ -42,7 +42,7 @@ export function ModulePage({ id, onAdd, toast }: { id: ModuleId; onAdd: () => vo
       <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3">
         <div className="flex flex-col gap-2 rounded-xl bg-slate p-4 text-white">
           <p className="text-base font-extrabold">{m.title}</p>
-          <p className="text-xs opacity-90">{`${m.desc} The screen below connects workflow records to the NetCyberAI intelligence layer.`}</p>
+          <p className="text-xs opacity-90">{`${m.desc} The screen below connects workflow records to the SchoolingRoot intelligence layer.`}</p>
           <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Platform stack">
             {TECH_STRIP.map((t) => (
               <li key={t} className="rounded-full border border-white/25 px-2 py-0.5 text-[10px] font-semibold">
@@ -186,7 +186,7 @@ export function ModulePage({ id, onAdd, toast }: { id: ModuleId; onAdd: () => vo
                     <Icon name="play" className="h-4 w-4" /> Run workflow
                   </button>
                 </Card>
-                <Card title="Evidence → Action → Outcome" sub="NetCyberAI keeps evidence, action, approval and outcome feedback connected." aside={<Chip tone="intelligence">Tenant scoped · Audit logged</Chip>}>
+                <Card title="Evidence → Action → Outcome" sub="SchoolingRoot keeps evidence, action, approval and outcome feedback connected." aside={<Chip tone="intelligence">Tenant scoped · Audit logged</Chip>}>
                   <ol className="grid grid-cols-5 gap-1.5">
                     {WORKFLOW_STEPS.map((s, i) => (
                       <li key={s} className="nca-lift flex flex-col rounded-lg bg-grape/10 px-2 py-2 text-center">

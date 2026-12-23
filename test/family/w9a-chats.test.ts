@@ -84,6 +84,11 @@ beforeAll(async () => {
     insert into family.child_devices (device_id, account_id, child_id) values ('${DEVICE}', '${ACCOUNT}', '${SIBLING}');
     insert into content.syllabus_versions (version_id, board_id, class_level, subject, academic_year, version_no, status, audience, import_source, import_ref, approved_by, approved_at)
       values ('${VERSION}', 'CBSE', 9, 'mathematics', '2026-27', 1, 'published', 'everyone', 'repository', 'test', 'f9a00000-0000-4000-8000-0000000000f1', now());
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.mathematics.fractions', 1, 'mathematics', 'CBSE', 9, 'Fractions', 'पाठ', '{"en": [{"type": "explanation", "title": "Fractions", "idea": "Equal fractions: why is 1/2 the same as 2/4? Show it with a roti cut in parts. So 5/10 is a half too, and how many halves make one? Two. What about 3/6? And 4/8? Question 3 to question 7 practise this.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.science.photosynthesis', 1, 'science', 'CBSE', 9, 'Photosynthesis', 'पाठ', '{"en": [{"type": "explanation", "title": "Photosynthesis", "idea": "Photosynthesis is how a plant makes food from sunlight, water and air.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
 }, 120_000);
 afterAll(async () => {

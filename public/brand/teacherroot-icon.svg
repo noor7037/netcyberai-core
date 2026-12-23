@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 196 577 577" role="img" aria-label="TeacherRoot">
+  <defs>
+    <linearGradient id="tr-tile" x1="128" y1="196" x2="705" y2="773" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14B8A6"/><stop offset="0.35" stop-color="#0F766E"/><stop offset="1" stop-color="#083B37"/>
+    </linearGradient>
+    <linearGradient id="tr-bar" x1="180" y1="0" x2="632" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#02CFF9"/><stop offset="0.45" stop-color="#22C55E"/><stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+    <linearGradient id="tr-stem" x1="0" y1="392" x2="0" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#F5820B"/>
+    </linearGradient>
+    <linearGradient id="tr-wire" x1="0" y1="245" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+    <linearGradient id="tr-root" x1="0" y1="580" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#F5820B"/>
+    </linearGradient>
+    <linearGradient id="tr-body" x1="340" y1="600" x2="470" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#CBD5E1"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="132" y="200" width="569" height="569" rx="124" fill="url(#tr-tile)"/>
+  <rect x="132" y="200" width="569" height="569" rx="124" fill="none" stroke="#F5B90A" stroke-opacity="0.55" stroke-width="7"/>
+
+  <!-- neural branches -->
+  <g fill="none" stroke="url(#tr-wire)" stroke-width="9" stroke-linecap="round">
+    <path d="M416 360 L416 262"/>
+    <path d="M410 360 C400 320 380 300 360 284"/>
+    <path d="M422 360 C432 320 452 300 472 284"/>
+    <path d="M404 362 C380 335 350 318 326 312"/>
+    <path d="M428 362 C452 335 482 318 506 312"/>
+  </g>
+  <g fill="#0A4A45" stroke-width="9">
+    <circle cx="416" cy="246" r="15" stroke="#02CFF9"/>
+    <circle cx="350" cy="273" r="14" stroke="#22D3EE"/>
+    <circle cx="482" cy="273" r="14" stroke="#A3E635"/>
+    <circle cx="312" cy="306" r="14" stroke="#22D3EE"/>
+    <circle cx="520" cy="306" r="14" stroke="#FFD23F"/>
+  </g>
+
+  <!-- roots -->
+  <g fill="none" stroke="url(#tr-root)" stroke-width="20" stroke-linecap="round">
+    <path d="M405 590 C390 640 290 625 248 650" stroke="#22D3EE"/>
+    <path d="M410 595 C400 645 335 640 318 676" stroke="#84CC16"/>
+    <path d="M416 590 L416 690"/>
+    <path d="M422 595 C432 645 497 640 514 676"/>
+    <path d="M427 590 C442 640 542 625 584 650"/>
+  </g>
+  <path d="M410 560 L422 560 L428 690 L404 690 Z" fill="url(#tr-root)"/>
+  <g fill="#0A4A45" stroke-width="11">
+    <circle cx="232" cy="660" r="19" stroke="#02CFF9"/>
+    <circle cx="315" cy="692" r="19" stroke="#22C55E"/>
+    <circle cx="416" cy="708" r="21" stroke="#F5B90A"/>
+    <circle cx="517" cy="692" r="19" stroke="#FF7A1A"/>
+    <circle cx="600" cy="660" r="19" stroke="#F5820B"/>
+  </g>
+  <g fill="#FFFFFF"><circle cx="232" cy="660" r="6"/><circle cx="315" cy="692" r="6"/><circle cx="416" cy="708" r="7"/><circle cx="517" cy="692" r="6"/><circle cx="600" cy="660" r="6"/></g>
+
+  <!-- the T: a ribbon bar that curls at the left, and its stem -->
+  <rect x="290" y="400" width="54" height="206" rx="10" fill="url(#tr-stem)"/>
+  <path fill="url(#tr-bar)" d="M206 340 C260 328 420 334 530 330 C578 328 614 322 640 312 C626 362 592 400 540 406 L276 410 C252 411 242 420 242 432 C242 446 252 452 266 452 L210 452 C186 452 176 432 176 406 C176 372 186 348 206 340 Z"/>
+
+  <!-- the board with lesson lines and a tick -->
+  <rect x="436" y="414" width="200" height="158" rx="16" fill="#0B4F4A" stroke="#E6FFFA" stroke-width="10"/>
+  <g stroke="#99F6E4" stroke-width="8" stroke-linecap="round">
+    <path d="M520 452 L600 452"/><path d="M520 478 L600 478"/><path d="M520 504 L562 504"/>
+  </g>
+  <circle cx="588" cy="532" r="22" fill="#22C55E"/>
+  <path d="M577 532 L586 541 L601 524" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- the teacher, pointing at the board -->
+  <path d="M474 488 L506 452" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="506" cy="452" r="6" fill="#FFFFFF"/>
+  <path fill="url(#tr-body)" d="M342 604 C352 548 372 512 404 504 L470 484 C480 481 486 494 476 499 L424 526 C398 540 382 572 374 604 Z"/>
+  <circle cx="396" cy="462" r="27" fill="#FFF4DC"/>
+</svg>

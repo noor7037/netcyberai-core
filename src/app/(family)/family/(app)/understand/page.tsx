@@ -2,10 +2,15 @@ import { redirect } from 'next/navigation';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { UnderstandView } from '@/components/family/UnderstandView';
 import { DataSaverSwitch } from '@/components/family/offline/DataSaverSwitch';
+import { bookChapter, bookHref } from '@/lib/family/books';
 import { ownSyllabusLine } from '@/lib/family/child-syllabus';
+import { familyClaims } from '@/lib/family/db';
 import { fill } from '@/lib/family/fill';
 import { familyModuleOn } from '@/lib/family/flags';
+import { lessonParts, topicHref } from '@/lib/family/lesson-link';
+import { childBook } from '@/lib/family/lessons';
 import { libraryResponse, syllabusLine } from '@/lib/family/resolver';
+import { requestSchoolBooks } from '@/lib/family/school';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { OFFLINE_KEYS } from '@/lib/family/offline-words';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
@@ -40,6 +45,9 @@ export default async function FamilyUnderstandPage({ searchParams }: { searchPar
   }
   const kind = searchParams.kind === 'topic' ? 'topic' : 'chapter';
   const key = searchParams.key ?? '';
+  // A lesson or a chapter named by the book's own key opens the book (C648); the book page checks it is this child's.
+  if (lessonParts(key)) redirect(topicHref(key));
+  if (bookChapter(key)) redirect(bookHref(key));
   const child = page.child!;
   const found = await familyPageRead(page, async (db) => {
     const line = await syllabusLine(db, child, { kind, key });
@@ -50,6 +58,13 @@ export default async function FamilyUnderstandPage({ searchParams }: { searchPar
   });
   if (!found) redirect('/family/study');
   const { line, initial, offline } = found;
+  // "Explain this chapter" of a chapter the child's book teaches opens that chapter: it is written already. A single
+  // syllabus line keeps the tutor's answer, made from the same book (C644): its words are not a lesson's title.
+  if (kind === 'chapter') {
+    const schoolBooks = await requestSchoolBooks(familyClaims(page.session), child.childId).catch(() => [] as string[]);
+    const written = childBook({ ...child, schoolBooks }, line.subject)?.chapters.find((c) => c.catalogKey === line.key);
+    if (written) redirect(bookHref(written.key));
+  }
   const lang = page.childLang;
   const w = familyWords(lang, offline ? [...UNDERSTAND_KEYS, ...OFFLINE_KEYS] : UNDERSTAND_KEYS);
   return (

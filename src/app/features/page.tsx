@@ -59,7 +59,7 @@ export default function FeaturesPage() {
             The features that make a school feel connected
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
-            These are the NetCyberAI features schools ask about most: a Daily Learning Pulse parents actually read,
+            These are the SchoolingRoot features schools ask about most: a Daily Learning Pulse parents actually read,
             WhatsApp fee reminders with a UPI link, Personal Best recognition every student can earn, a private Teacher
             Impact Card, and certificates issued only after clearance. Each one runs on the same validated school record.
           </p>

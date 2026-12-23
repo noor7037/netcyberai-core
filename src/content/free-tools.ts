@@ -42,7 +42,7 @@ export interface FreeTool {
 export const FREE_TOOLS_UPDATED = '14 October 2026';
 
 export const TRIAL_CTA = {
-  text: 'NetCyberAI can automate all these types of requests. Book your free 1-month trial session instantly to streamline your workflows.',
+  text: 'SchoolingRoot can automate all these types of requests. Book your free 1-month trial session instantly to streamline your workflows.',
   href: '/start-pilot',
   button: 'Book your free trial session',
 };
@@ -53,7 +53,7 @@ export const TRIAL_CTA = {
 // to check which parts are live for them today.
 export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { title: string; text: string }[] }> = {
   certificate: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'Certificates straight from your records', text: 'A whole class made from the student record, with no list to prepare and numbers issued in sequence.' },
       { title: 'Auto-send to parents', text: 'The signed PDF goes to each family on WhatsApp the moment it is approved.' },
@@ -64,7 +64,7 @@ export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { 
     ],
   },
   decision: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'Numbers that fill themselves', text: 'Attendance, fees, marks and timetables come straight from the school record, not retyped.' },
       { title: 'Automatic reminders and alerts', text: 'Fee reminders and attendance alerts go to each family on WhatsApp, one family at a time.' },
@@ -75,7 +75,7 @@ export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { 
     ],
   },
   data: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'One-step import', text: 'Every valid row saved at once; every problem row reported back, never dropped.' },
       { title: 'We load your data for you', text: 'Send your Excel sheet, or even paper registers, and our team does the upload free.' },
@@ -86,7 +86,7 @@ export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { 
     ],
   },
   compliance: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'Evidence filed as you go', text: 'Each RTE child’s documents are attached to the student record from admission onward.' },
       { title: 'Claims from your own records', text: 'Enrolment, attendance and fee records fill the claim sheet, so nothing is retyped.' },
@@ -97,7 +97,7 @@ export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { 
     ],
   },
   office: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'Enquiries straight from WhatsApp', text: 'A parent’s message becomes an enquiry with an owner and a follow-up date.' },
       { title: 'Reminders for every follow-up', text: 'Staff see the calls and visits due today without opening a register.' },
@@ -108,7 +108,7 @@ export const NETCYBERAI_UNLOCKS: Record<FreeToolKind, { title: string; items: { 
     ],
   },
   teaching: {
-    title: 'Unlocked with NetCyberAI',
+    title: 'Unlocked with SchoolingRoot',
     items: [
       { title: 'Drafts from the class record', text: 'Remarks drafted from marks and attendance already in the system, for the teacher to edit.' },
       { title: 'Plans against the syllabus', text: 'Lesson plans laid out across the term, showing what is done and what is left.' },
@@ -137,7 +137,7 @@ const certSteps = (doc: string): FreeTool['steps'] => [
 const certFaqs = (doc: string): FreeTool['faqs'] => [
   {
     question: `Is my ${doc} data uploaded or stored anywhere?`,
-    answer: 'No. Nothing is sent to NetCyberAI and the PDF is made on your device. Only your school’s own details and logo, the design and the next certificate number are saved, in this browser. Student details stay in the tab and are cleared when you close it.',
+    answer: 'No. Nothing is sent to SchoolingRoot and the PDF is made on your device. Only your school’s own details and logo, the design and the next certificate number are saved, in this browser. Student details stay in the tab and are cleared when you close it.',
   },
   {
     question: 'How many certificates can I make for free?',
@@ -149,7 +149,7 @@ const certFaqs = (doc: string): FreeTool['faqs'] => [
   },
   {
     question: 'Does the QR code verify the certificate online?',
-    answer: 'No. Because nothing is stored, the optional QR code holds the certificate’s key details as text so anyone can compare it with the printed page. Online verification needs a school system that keeps records, such as NetCyberAI.',
+    answer: 'No. Because nothing is stored, the optional QR code holds the certificate’s key details as text so anyone can compare it with the printed page. Online verification needs a school system that keeps records, such as SchoolingRoot.',
   },
 ];
 
@@ -183,7 +183,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school fee structure calculator', 'fee instalment plan for school', 'school fee collection forecast', 'sibling discount school fees'],
     blogSlug: 'school-fee-instalment-plan-and-collection-forecast',
-    product: { text: 'In NetCyberAI the fee plan becomes each family’s schedule, reminders go to one family at a time on WhatsApp, and collection is tracked against the forecast every week.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
+    product: { text: 'In SchoolingRoot the fee plan becomes each family’s schedule, reminders go to one family at a time on WhatsApp, and collection is tracked against the forecast every week.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
   },
   {
     slug: 'attendance-recovery-planner',
@@ -209,11 +209,11 @@ export const freeTools: FreeTool[] = [
       { question: 'How are the days needed calculated?', answer: 'The planner finds the smallest number of remaining days that brings present days to the target share of all working days in the term, using exact whole-number arithmetic.' },
       { question: 'What if the target cannot be reached?', answer: 'It says so plainly and shows the best possible final attendance, so the family can speak to the school about medical certificates or any condonation rule the board allows.' },
       { question: 'Is 75 the rule for every board?', answer: 'Many boards use 75, but rules and exemptions differ and change. Enter the rule your board and school apply today.' },
-      { question: 'Can I use it for a whole class?', answer: 'It plans one student at a time. NetCyberAI tracks every student against the target automatically and flags those drifting towards it.' },
+      { question: 'Can I use it for a whole class?', answer: 'It plans one student at a time. SchoolingRoot tracks every student against the target automatically and flags those drifting towards it.' },
     ],
     keywords: ['attendance percentage calculator', '75 attendance calculator for students', 'how many days to attend to reach attendance', 'exam eligibility attendance'],
     blogSlug: 'attendance-recovery-plan-for-exam-eligibility',
-    product: { text: 'In NetCyberAI attendance is marked once by the class teacher, and students drifting towards the target line show up for the principal early, with an owner assigned.', href: '/products/attendance-safety', cta: 'See Attendance & Safety' },
+    product: { text: 'In SchoolingRoot attendance is marked once by the class teacher, and students drifting towards the target line show up for the principal early, with an owner assigned.', href: '/products/attendance-safety', cta: 'See Attendance & Safety' },
   },
   {
     slug: 'school-capacity-planner',
@@ -243,7 +243,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school classroom capacity calculator', 'cbse classroom size norms', 'how many sections does my school need', 'students per classroom calculation'],
     blogSlug: 'school-capacity-and-section-planning',
-    product: { text: 'NetCyberAI keeps classes, sections and enrollment in one record, so the admissions team sees seats left per class before confirming a family.', href: '/solutions/admissions', cta: 'See Admissions' },
+    product: { text: 'SchoolingRoot keeps classes, sections and enrollment in one record, so the admissions team sees seats left per class before confirming a family.', href: '/solutions/admissions', cta: 'See Admissions' },
   },
   {
     slug: 'timetable-clash-checker',
@@ -273,7 +273,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school timetable clash checker', 'teacher timetable workload', 'substitute teacher arrangement', 'school timetable in excel checker'],
     blogSlug: 'timetable-clashes-and-substitution',
-    product: { text: 'NetCyberAI keeps teachers, classes and subjects in one place, so the principal sees the day’s substitutions from the attendance of staff, not a phone round.', href: '/solutions/principal', cta: 'See the principal’s view' },
+    product: { text: 'SchoolingRoot keeps teachers, classes and subjects in one place, so the principal sees the day’s substitutions from the attendance of staff, not a phone round.', href: '/solutions/principal', cta: 'See the principal’s view' },
   },
   {
     slug: 'exam-marks-analyzer',
@@ -303,7 +303,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['marks analysis excel for teachers', 'result analysis of class', 'grade calculator cbse', 'exam result analysis format'],
     blogSlug: 'exam-result-analysis-for-teachers',
-    product: { text: 'In NetCyberAI marks are entered once, report cards and parent updates come from the same record, and at-risk students reach the class teacher’s list automatically.', href: '/products/academics', cta: 'See Academics' },
+    product: { text: 'In SchoolingRoot marks are entered once, report cards and parent updates come from the same record, and at-risk students reach the class teacher’s list automatically.', href: '/products/academics', cta: 'See Academics' },
   },
   {
     slug: 'school-payroll-planner',
@@ -333,7 +333,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school salary budget calculator', 'teacher salary cost per student', 'school payroll excel', 'staff cost planning school'],
     blogSlug: 'school-payroll-budget-planning',
-    product: { text: 'NetCyberAI brings staff, fees and expenses into one view so the principal and owner see cost per student move as decisions are made.', href: '/solutions/finance', cta: 'See Finance' },
+    product: { text: 'SchoolingRoot brings staff, fees and expenses into one view so the principal and owner see cost per student move as decisions are made.', href: '/solutions/finance', cta: 'See Finance' },
   },
   {
     slug: 'fee-leakage-calculator',
@@ -359,11 +359,11 @@ export const freeTools: FreeTool[] = [
       { question: 'Is unreceipted cash really leakage?', answer: 'Yes. Cash without a numbered receipt cannot be matched to a family or a bank deposit. Receipting every payment the same day closes the leak.' },
       { question: 'What is a good reminder sequence?', answer: 'A private reminder to each family three days before the due date, on the date and seven days after. Never name a family in a group or on a notice board.' },
       { question: 'Where do the recovery rates come from?', answer: 'From you. They are your estimates, and the three scenarios show how much the answer depends on them.' },
-      { question: 'Can I write a reminder message here?', answer: 'The action checklist gives the sequence. NetCyberAI sends the reminders itself, one family at a time, in each family’s chosen language.' },
+      { question: 'Can I write a reminder message here?', answer: 'The action checklist gives the sequence. SchoolingRoot sends the reminders itself, one family at a time, in each family’s chosen language.' },
     ],
     keywords: ['school fee collection problems', 'fee recovery strategy for schools', 'how to reduce fee defaulters', 'school fee reminder'],
     blogSlug: 'fee-recovery-sequence-d3-to-d7-playbook',
-    product: { text: 'NetCyberAI is built so each family gets its own reminder and payment link on WhatsApp, receipts follow the payment, and the overdue list updates itself. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
+    product: { text: 'SchoolingRoot is built so each family gets its own reminder and payment link on WhatsApp, receipts follow the payment, and the overdue list updates itself. Ask us which parts are live for your school today.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
   },
   {
     slug: 'admission-revenue-planner',
@@ -393,7 +393,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school admission enquiry conversion', 'school admission planning', 'school revenue forecast', 'admission follow up tracker'],
     blogSlug: 'admission-season-capacity-and-revenue',
-    product: { text: 'NetCyberAI tracks every enquiry to admission with an owner and a next step, so follow-ups happen on time and seats are never promised twice.', href: '/solutions/admissions', cta: 'See Admissions' },
+    product: { text: 'SchoolingRoot tracks every enquiry to admission with an owner and a next step, so follow-ups happen on time and seats are never promised twice.', href: '/solutions/admissions', cta: 'See Admissions' },
   },
   {
     slug: 'teacher-workload-planner',
@@ -402,7 +402,7 @@ export const freeTools: FreeTool[] = [
     menuBlurb: 'Hours, free periods, overload and substitutes.',
     icon: 'teacher',
     tone: 'communication',
-    title: 'Free Teacher Workload and Substitution Planner',
+    title: 'Free Teacher Workload and Substitute Planner',
     description:
       'Compare each teacher’s weekly teaching, preparation, correction and meeting hours, flag overload against your limits, and list fair substitutes for leave.',
     heroLead:
@@ -423,7 +423,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['teacher workload calculator', 'substitute teacher allocation', 'teacher periods per week', 'teacher arrangement register'],
     blogSlug: 'fair-teacher-workload-and-substitution',
-    product: { text: 'NetCyberAI gives teachers a Today screen and gives the principal a fair view of load, built from what is actually scheduled and taught.', href: '/solutions/teacher', cta: 'See the teacher’s view' },
+    product: { text: 'SchoolingRoot gives teachers a Today screen and gives the principal a fair view of load, built from what is actually scheduled and taught.', href: '/solutions/teacher', cta: 'See the teacher’s view' },
   },
   {
     slug: 'school-operations-cost-calculator',
@@ -453,7 +453,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school running cost calculator', 'cost per student calculation', 'school budget template', 'break even fee for private school'],
     blogSlug: 'school-cost-per-student-and-break-even-fee',
-    product: { text: 'NetCyberAI puts fees, collections and expenses side by side for the owner, so cost per student and the surplus are visible every month.', href: '/solutions/budget-private-schools', cta: 'See NetCyberAI for budget private schools' },
+    product: { text: 'SchoolingRoot puts fees, collections and expenses side by side for the owner, so cost per student and the surplus are visible every month.', href: '/solutions/budget-private-schools', cta: 'See SchoolingRoot for budget private schools' },
   },
 
   // ---- certificates and receipts ----------------------------------------------
@@ -475,7 +475,7 @@ export const freeTools: FreeTool[] = [
     faqs: certFaqs('transfer certificate'),
     keywords: ['transfer certificate format', 'school leaving certificate format', 'tc format for school', 'transfer certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In NetCyberAI a TC request moves through finance clearance, remarks and the principal’s signature, and the signed PDF reaches the family on WhatsApp.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
+    product: { text: 'In SchoolingRoot a TC request moves through finance clearance, remarks and the principal’s signature, and the signed PDF reaches the family on WhatsApp.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
   },
   {
     slug: 'bonafide-certificate-generator',
@@ -495,7 +495,7 @@ export const freeTools: FreeTool[] = [
     faqs: certFaqs('bonafide certificate'),
     keywords: ['bonafide certificate format', 'bonafide certificate for bank account', 'student bonafide certificate', 'bonafide certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In NetCyberAI bonafide and study certificates are made from the student’s record, so names and dates are never retyped.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
+    product: { text: 'In SchoolingRoot bonafide and study certificates are made from the student’s record, so names and dates are never retyped.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
   },
   {
     slug: 'character-certificate-generator',
@@ -515,7 +515,7 @@ export const freeTools: FreeTool[] = [
     faqs: certFaqs('character certificate'),
     keywords: ['character certificate format for school', 'school character certificate', 'conduct certificate format', 'character certificate generator'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In NetCyberAI character certificates follow one school-approved wording and carry the principal’s sign-off, with every issue recorded.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
+    product: { text: 'In SchoolingRoot character certificates follow one school-approved wording and carry the principal’s sign-off, with every issue recorded.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
   },
   {
     slug: 'report-card-generator',
@@ -539,7 +539,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['report card format', 'marksheet format for school', 'report card generator', 'progress report card format'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In NetCyberAI marks entered once produce the report card, the parent update and the class analysis together.', href: '/products/academics', cta: 'See Academics' },
+    product: { text: 'In SchoolingRoot marks entered once produce the report card, the parent update and the class analysis together.', href: '/products/academics', cta: 'See Academics' },
   },
   {
     slug: 'study-certificate-generator',
@@ -559,7 +559,7 @@ export const freeTools: FreeTool[] = [
     faqs: certFaqs('study certificate'),
     keywords: ['study certificate format', 'enrollment certificate for school', 'study certificate for passport', 'student study certificate'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'In NetCyberAI study certificates come from the enrollment record, with the right class and year every time.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
+    product: { text: 'In SchoolingRoot study certificates come from the enrollment record, with the right class and year every time.', href: '/features/digital-tc-character-bonafide-pipeline', cta: 'See the certificate pipeline' },
   },
   {
     slug: 'fee-receipt-generator',
@@ -584,7 +584,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['school fee receipt format', 'fee receipt generator', 'fee receipt in word format', 'tuition fee receipt'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'NetCyberAI is built so the receipt follows the payment itself and the fee record updates at the same moment. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
+    product: { text: 'SchoolingRoot is built so the receipt follows the payment itself and the fee record updates at the same moment. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
   },
   {
     slug: 'achievement-certificate-generator',
@@ -593,7 +593,7 @@ export const freeTools: FreeTool[] = [
     menuBlurb: 'Colourful certificates for prizes, merit and participation.',
     icon: 'trophy',
     tone: 'achievement',
-    title: 'Free Achievement and Participation Certificate',
+    title: 'Free Achievement & Participation Certificate',
     description:
       'Design colourful achievement, merit, improvement and participation certificates for students or teachers, with your logo, two signatures and optional QR.',
     heroLead:
@@ -603,13 +603,13 @@ export const freeTools: FreeTool[] = [
     steps: certSteps('an Achievement Certificate'),
     faqs: [
       certFaqs('achievement certificate')[0],
-      { question: 'Can I make certificates for a whole class at once?', answer: 'Yes. Open a CSV of up to 200 names and the tool makes one PDF with a page for each, numbered in sequence. In NetCyberAI the list comes from your student records and each certificate reaches the family on WhatsApp.' },
+      { question: 'Can I make certificates for a whole class at once?', answer: 'Yes. Open a CSV of up to 200 names and the tool makes one PDF with a page for each, numbered in sequence. In SchoolingRoot the list comes from your student records and each certificate reaches the family on WhatsApp.' },
       certFaqs('achievement certificate')[1],
       certFaqs('achievement certificate')[3],
     ],
     keywords: ['certificate of achievement for students', 'participation certificate format', 'merit certificate template', 'school certificate maker'],
     blogSlug: 'school-certificate-formats-guide',
-    product: { text: 'NetCyberAI celebrates each child’s personal best with parents on WhatsApp, not only the top three.', href: '/features/parent-weekly-confidence-brief', cta: 'See the weekly confidence brief' },
+    product: { text: 'SchoolingRoot celebrates each child’s personal best with parents on WhatsApp, not only the top three.', href: '/features/parent-weekly-confidence-brief', cta: 'See the weekly confidence brief' },
   },
 
   // ---- data checks ----------------------------------------------------------------
@@ -641,7 +641,7 @@ export const freeTools: FreeTool[] = [
     ],
     keywords: ['student data import template', 'check duplicate admission numbers', 'student list excel format', 'school data migration'],
     blogSlug: 'onboarding-500-students-without-dpdp-problem',
-    product: { text: 'In NetCyberAI the same checks run when a school imports its list: every valid row is saved in one step, and every problem row is reported back instead of silently dropped.', href: '/products/school-management', cta: 'See School Management' },
+    product: { text: 'In SchoolingRoot the same checks run when a school imports its list: every valid row is saved in one step, and every problem row is reported back instead of silently dropped.', href: '/products/school-management', cta: 'See School Management' },
   },
   {
     slug: 'student-data-check',
@@ -664,14 +664,14 @@ export const freeTools: FreeTool[] = [
       { name: 'Correct and check again', text: 'Fix the school record or ask the family to correct Aadhaar, then run the check again until every row matches.' },
     ],
     faqs: [
-      { question: 'Is the student list uploaded?', answer: 'No. The file is read in your browser and nothing is sent to NetCyberAI. Closing the tab clears it. Save your corrected list as a CSV on your own computer.' },
+      { question: 'Is the student list uploaded?', answer: 'No. The file is read in your browser and nothing is sent to SchoolingRoot. Closing the tab clears it. Save your corrected list as a CSV on your own computer.' },
       { question: 'Why do mismatches stop APAAR IDs?', answer: 'APAAR ID creation checks the name, date of birth and gender in the school’s UDISE+ record against Aadhaar. When they differ, the ID is not created until one of the two records is corrected.' },
       { question: 'Which record should be corrected?', answer: 'The one that is wrong. A school record error is corrected in UDISE+, which may need approval from the block or district office. An Aadhaar error is corrected by the family with UIDAI.' },
       { question: 'Does it catch small spelling differences?', answer: 'Yes. It separates differences of spacing or capitals, a single changed letter, and names written in another order from real differences, so a person can decide each one quickly.' },
       { question: 'What does the parent letter say?', answer: 'It names the student and class, shows the school’s and Aadhaar’s versions side by side, and asks the family to confirm the right one and bring proof. You print or share each letter yourself.' },
     ],
     keywords: ['apaar id name mismatch', 'udise plus student data correction', 'aadhaar name mismatch in school records', 'apaar id not generated'],
-    product: { text: 'NetCyberAI is built to check each student record as it is entered, list mismatches for the office with an owner, and ask families on WhatsApp to confirm corrections. Ask us which parts are live for your school today.', href: '/products/school-management', cta: 'See School Management' },
+    product: { text: 'SchoolingRoot is built to check each student record as it is entered, list mismatches for the office with an owner, and ask families on WhatsApp to confirm corrections. Ask us which parts are live for your school today.', href: '/products/school-management', cta: 'See School Management' },
   },
 
   // ---- compliance and claims ------------------------------------------------------
@@ -704,7 +704,7 @@ export const freeTools: FreeTool[] = [
       { question: 'Is any child’s data stored?', answer: 'No. The children’s details stay in this browser tab only. Save the list as a CSV file on your computer to continue later. The rates and document list you set are remembered in this browser.' },
     ],
     keywords: ['rte reimbursement claim format', 'rte 12(1)(c) reimbursement calculation', 'rte fee reimbursement for private schools', 'rte claim documents checklist'],
-    product: { text: 'NetCyberAI is built to keep each RTE child’s documents on the student record, fill the claim from enrolment and fee records, and track every unpaid claim by age. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
+    product: { text: 'SchoolingRoot is built to keep each RTE child’s documents on the student record, fill the claim from enrolment and fee records, and track every unpaid claim by age. Ask us which parts are live for your school today.', href: '/products/fees-billing', cta: 'See Fees & Billing' },
   },
   {
     slug: 'teacher-qualification-register',
@@ -733,7 +733,7 @@ export const freeTools: FreeTool[] = [
       { question: 'Can I print it for an inspection?', answer: 'Yes. The register prints on A4 with your school’s name and codes at the top, one row per teacher, with gaps and expiry dates shown clearly.' },
     ],
     keywords: ['teacher qualification register format', 'tet and ctet status of teachers', 'staff qualification record for school', 'teacher eligibility test record'],
-    product: { text: 'NetCyberAI is built to keep each teacher’s qualifications on the staff record and tell the principal before a certificate or approval runs out. Ask us which parts are live for your school today.', href: '/solutions/principal', cta: 'See NetCyberAI for principals' },
+    product: { text: 'SchoolingRoot is built to keep each teacher’s qualifications on the staff record and tell the principal before a certificate or approval runs out. Ask us which parts are live for your school today.', href: '/solutions/principal', cta: 'See SchoolingRoot for principals' },
   },
 
   // ---- follow-up trackers -----------------------------------------------------------
@@ -758,13 +758,13 @@ export const freeTools: FreeTool[] = [
       { name: 'Read the numbers', text: 'Enquiries by stage and by source, and how many became admissions, as a PDF or CSV.' },
     ],
     faqs: [
-      { question: 'Where is the enquiry list kept?', answer: 'In this tab, and only on this device if you tick Keep on this device, which suits a computer used only by school staff. Nothing is sent to NetCyberAI. Save the list as a CSV at any time.' },
+      { question: 'Where is the enquiry list kept?', answer: 'In this tab, and only on this device if you tick Keep on this device, which suits a computer used only by school staff. Nothing is sent to SchoolingRoot. Save the list as a CSV at any time.' },
       { question: 'Which stages does it use?', answer: 'Enquiry, visit booked, visited, form taken, form submitted, admitted and not joining. The not joining reason is kept so you can see why families chose elsewhere.' },
       { question: 'Does it send messages to parents?', answer: 'No. It opens WhatsApp on your own phone or computer with a short follow-up message you can edit before sending. Nothing is sent automatically.' },
       { question: 'How is conversion worked out?', answer: 'Admitted families divided by all enquiries in the list, and the same for each source, so you can see which sources bring families who actually join.' },
     ],
     keywords: ['school admission enquiry register', 'admission enquiry follow up format', 'school admission tracker', 'admission conversion rate for schools'],
-    product: { text: 'NetCyberAI is built to turn each WhatsApp enquiry into a record with an owner and a follow-up date, and a confirmed admission into a student and a fee plan. Ask us which parts are live for your school today.', href: '/solutions/admissions', cta: 'See NetCyberAI for admissions' },
+    product: { text: 'SchoolingRoot is built to turn each WhatsApp enquiry into a record with an owner and a follow-up date, and a confirmed admission into a student and a fee plan. Ask us which parts are live for your school today.', href: '/solutions/admissions', cta: 'See SchoolingRoot for admissions' },
   },
   {
     slug: 'fee-promise-tracker',
@@ -790,10 +790,10 @@ export const freeTools: FreeTool[] = [
       { question: 'When is a promise kept or broken?', answer: 'Kept when the amount promised is recorded as paid by the promised date. Broken when the date passes without it. A part payment shows as partly kept, with the balance still due.' },
       { question: 'How are hardship cases handled?', answer: 'They are kept apart, with a named staff member, and never appear in the reminder list. A person decides on extra time, instalments or a concession, as your school’s policy allows.' },
       { question: 'Does it send fee reminders?', answer: 'No. It opens WhatsApp on your own phone with a short, polite message you can edit before sending, and never for a family marked as needing help.' },
-      { question: 'Is the list stored anywhere?', answer: 'Only in this tab, or on this device if you tick Keep on this device on a computer used only by staff. Nothing is sent to NetCyberAI. Save the list as a CSV at any time.' },
+      { question: 'Is the list stored anywhere?', answer: 'Only in this tab, or on this device if you tick Keep on this device on a computer used only by staff. Nothing is sent to SchoolingRoot. Save the list as a CSV at any time.' },
     ],
     keywords: ['school fee follow up register', 'fee defaulter list format', 'promise to pay tracker', 'school fee recovery follow up'],
-    product: { text: 'In NetCyberAI a promise to pay is matched to the payment when it reaches the school’s bank, reminders go one family at a time, and hardship requests go to a named person.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
+    product: { text: 'In SchoolingRoot a promise to pay is matched to the payment when it reaches the school’s bank, reminders go one family at a time, and hardship requests go to a named person.', href: '/features/whatsapp-fee-recovery-upi', cta: 'See WhatsApp fee recovery' },
   },
 
   // ---- teacher help -------------------------------------------------------------------
@@ -824,7 +824,7 @@ export const freeTools: FreeTool[] = [
       { question: 'Is student data saved?', answer: 'No. The class stays in this tab and is cleared when you close it. Download a CSV to keep your remarks on your own computer.' },
     ],
     keywords: ['report card remarks for students', 'teacher remarks for report card', 'positive remarks for students', 'progress report comments for teachers'],
-    product: { text: 'NetCyberAI is built to draft remarks from the marks and attendance already in the system, for the teacher to edit and approve. Ask us which parts are live for your school today.', href: '/solutions/teacher', cta: 'See NetCyberAI for teachers' },
+    product: { text: 'SchoolingRoot is built to draft remarks from the marks and attendance already in the system, for the teacher to edit and approve. Ask us which parts are live for your school today.', href: '/solutions/teacher', cta: 'See SchoolingRoot for teachers' },
   },
   {
     slug: 'lesson-plan-worksheet-maker',
@@ -847,13 +847,13 @@ export const freeTools: FreeTool[] = [
       { name: 'Print both', text: 'Print or download the lesson plan and the worksheet, with the answer key on a separate page.' },
     ],
     faqs: [
-      { question: 'Does it write the lesson for me?', answer: 'No. It lays out what you type into a clear, timed plan and a clean worksheet. Drafting plans and worksheets from your syllabus is what NetCyberAI’s teacher tools are built for.' },
+      { question: 'Does it write the lesson for me?', answer: 'No. It lays out what you type into a clear, timed plan and a clean worksheet. Drafting plans and worksheets from your syllabus is what SchoolingRoot’s teacher tools are built for.' },
       { question: 'Which question types can I use?', answer: 'Short answer, fill in the blank, multiple choice with up to four options, and true or false. Each question carries its answer for the key.' },
       { question: 'Is the answer key printed with the worksheet?', answer: 'It prints on its own page after the worksheet, so you can hand out the questions and keep the answers.' },
-      { question: 'Is my lesson saved?', answer: 'Yes, if you choose. A lesson plan holds no student’s details, so you can keep it in this browser and open it again. Nothing is sent to NetCyberAI.' },
+      { question: 'Is my lesson saved?', answer: 'Yes, if you choose. A lesson plan holds no student’s details, so you can keep it in this browser and open it again. Nothing is sent to SchoolingRoot.' },
     ],
     keywords: ['lesson plan format for teachers', 'worksheet maker for school', 'daily lesson plan template', 'printable worksheet generator'],
-    product: { text: 'NetCyberAI is built to lay lesson plans out across the term against your syllabus and draft worksheets for the teacher to review. Ask us which parts are live for your school today.', href: '/solutions/teacher', cta: 'See NetCyberAI for teachers' },
+    product: { text: 'SchoolingRoot is built to lay lesson plans out across the term against your syllabus and draft worksheets for the teacher to review. Ask us which parts are live for your school today.', href: '/solutions/teacher', cta: 'See SchoolingRoot for teachers' },
   },
 ];
 

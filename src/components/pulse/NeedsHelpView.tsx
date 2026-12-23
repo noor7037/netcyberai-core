@@ -37,6 +37,7 @@ export function NeedsHelpView() {
   const [kind, setKind] = useState<Kind>('did_not_understand');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -82,6 +83,7 @@ export function NeedsHelpView() {
     toast.show(t(body.already ? 'help2.add.already' : 'help2.add.done'), 'success');
     setReason('');
     setStudentId('');
+    setAdding(false);
     void load();
   }
 
@@ -104,51 +106,8 @@ export function NeedsHelpView() {
   const kindWord = (k: Kind) => t(`help2.kind.${k}` as MessageKey);
   const day = (iso: string) => new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 
-  return (
-    <section lang={lang} className="flex flex-col gap-5">
-      {state === 'loading' && (
-        <p role="status" className="text-sm text-slate/70">
-          {t('help2.loading')}
-        </p>
-      )}
-      {state === 'failed' && <TeachEmpty id="not-loaded" />}
-
-      {state === 'ready' && (
-        <>
-          <div className="flex flex-wrap items-center gap-x-1">
-            <h2 className="text-base font-bold text-slate">{tCount('help2.open', open.length)}</h2>
-            <InfoTip>{t('help2.whenParents')}</InfoTip>
-          </div>
-          {open.length === 0 && <TeachEmpty id="needs-help" />}
-          <ul className="flex flex-col gap-3">
-            {open.map((f) => (
-              <li key={f.followup_id} data-followup className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-base font-semibold">{`${f.student_name} · ${f.class_name}`}</p>
-                  <span className="text-xs text-slate/70">{t(f.source === 'parent_reply' ? 'help2.from.parent' : 'help2.from.staff', { date: day(f.created_at) })}</span>
-                </div>
-                <p>
-                  <span className="font-semibold">{kindWord(f.kind)}</span>
-                  {f.reason ? `: ${f.reason}` : ''}
-                </p>
-                <div className="flex flex-wrap items-center gap-x-1 rounded-md bg-off-white px-3 py-1">
-                  <span className="font-semibold">{t('help2.suggested')}</span>
-                  <InfoTip label={t('help2.suggested')}>{t(`help2.suggest.${f.kind}` as MessageKey)}</InfoTip>
-                </div>
-                <Input id={`outcome-${f.followup_id}`} label={t('help2.outcome')} value={outcomes[f.followup_id] ?? ''} onChange={(e) => setOutcomes((o) => ({ ...o, [f.followup_id]: e.target.value }))} />
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" className="min-h-[48px] rounded-md bg-sapphire px-4 text-sm font-semibold text-white" onClick={() => void decide(f, 'done')}>
-                    {t('help2.done')}
-                  </button>
-                  <button type="button" className={`${TAP} border-slate/20 text-slate`} onClick={() => void decide(f, 'not_needed')}>
-                    {t('help2.notNeeded')}
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div data-add-followup className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
+  const addForm = (
+          <div data-add-followup className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4 lg:max-w-3xl">
             <h2 className="text-base font-bold text-slate">{t('help2.add.title')}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <Select id="followup-class" label={t('help2.add.class')} value={classId} onChange={(e) => setClassId(e.target.value)}>
@@ -180,6 +139,57 @@ export function NeedsHelpView() {
               {t('help2.add.go')}
             </button>
           </div>
+  );
+
+  return (
+    <section lang={lang} className="flex flex-col gap-5">
+      {state === 'loading' && (
+        <p role="status" className="text-sm text-slate/70">
+          {t('help2.loading')}
+        </p>
+      )}
+      {state === 'failed' && <TeachEmpty id="not-loaded" />}
+
+      {state === 'ready' && (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-1">
+              <h2 className="text-base font-bold text-slate">{tCount('help2.open', open.length)}</h2>
+              <InfoTip>{t('help2.whenParents')}</InfoTip>
+            </div>
+            <button type="button" data-followup-create aria-expanded={adding} className="min-h-[48px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white" onClick={() => setAdding(!adding)}>
+              {t('c578f.help.create')}
+            </button>
+          </div>
+          {adding && addForm}
+          {open.length === 0 && <TeachEmpty id="needs-help" />}
+          <ul className="grid items-start gap-3 lg:grid-cols-2">
+            {open.map((f) => (
+              <li key={f.followup_id} data-followup className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-base font-semibold">{`${f.student_name} · ${f.class_name}`}</p>
+                  <span className="text-xs text-slate/70">{t(f.source === 'parent_reply' ? 'help2.from.parent' : 'help2.from.staff', { date: day(f.created_at) })}</span>
+                </div>
+                <p>
+                  <span className="font-semibold">{kindWord(f.kind)}</span>
+                  {f.reason ? `: ${f.reason}` : ''}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-1 rounded-md bg-off-white px-3 py-1">
+                  <span className="font-semibold">{t('help2.suggested')}</span>
+                  <InfoTip label={t('help2.suggested')}>{t(`help2.suggest.${f.kind}` as MessageKey)}</InfoTip>
+                </div>
+                <Input id={`outcome-${f.followup_id}`} label={t('help2.outcome')} value={outcomes[f.followup_id] ?? ''} onChange={(e) => setOutcomes((o) => ({ ...o, [f.followup_id]: e.target.value }))} />
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="min-h-[48px] rounded-md bg-sapphire px-4 text-sm font-semibold text-white" onClick={() => void decide(f, 'done')}>
+                    {t('help2.done')}
+                  </button>
+                  <button type="button" className={`${TAP} border-slate/20 text-slate`} onClick={() => void decide(f, 'not_needed')}>
+                    {t('help2.notNeeded')}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
 
           {decided.length > 0 && (
             <details data-followups-decided className="rounded-lg border border-slate/10 bg-white p-4">

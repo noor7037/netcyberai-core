@@ -19,6 +19,12 @@ const BANNED: { pattern: RegExp; why: string }[] = [
   { pattern: /Phase 0/, why: 'the platform is past Phase 0' },
   { pattern: /no live (?:school )?database/i, why: 'the database is live' },
   { pattern: /(?:web|parent) portal exists/i, why: 'there is no parent portal (Decision Log C13)' },
+  // C621: other school systems already connect AI assistants (docs/49 §3), and no ranking has been measured, so a
+  // "first", "only" or "leading" claim is unproven. Say what the product does instead.
+  {
+    pattern: /\b(?:world|industry)(?:['’]s)?[- ]first\b|\b(?:india|country)['’]s first\b|\bfirst[- ]of[- ]its[- ]kind\b|\bfirst (?:in|of) (?:india|the world)\b|\bmarket[- ]leading\b|\bthe only (?:school )?(?:erp|platform|app|software)\b|#1 school/i,
+    why: 'a first, only or leading claim is unproven (C621)',
+  },
 ];
 
 function files(dir: string): string[] {

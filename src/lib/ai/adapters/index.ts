@@ -8,6 +8,7 @@ import { nvidiaAdapter } from './nvidia';
 import { openaiAdapter, openaiSpeechAdapter, openaiVoiceAdapter } from './openai';
 import { openaiCompatibleAdapter } from './openai-compatible';
 import { openaiRealtimeAdapter } from './openai-realtime';
+import { vertexRealtimeAdapter } from './vertex-live';
 import { openrouterAdapter, openrouterSpeechAdapter, openrouterVoiceAdapter } from './openrouter';
 import { sarvamAdapter, sarvamSpeechAdapter, sarvamVoiceAdapter } from './sarvam';
 import { vertexAiAdapter } from './vertex-ai';
@@ -137,7 +138,7 @@ export function voiceAdapterFor(providerId: string, env: Record<string, string |
 
 // No stand-in: a realtime session is a live connection to a vendor, so there is nothing to stand in for. Until a provider
 // is chosen in Control for family.voice_call (and a key exists) the call uses the listen, answer, speak chain.
-const REAL_REALTIME: readonly RealtimeAdapter[] = [openaiRealtimeAdapter, geminiRealtimeAdapter];
+const REAL_REALTIME: readonly RealtimeAdapter[] = [openaiRealtimeAdapter, geminiRealtimeAdapter, vertexRealtimeAdapter];
 
 export function realtimeAdapterFor(providerId: string): RealtimeAdapter | null {
   return REAL_REALTIME.find((a) => a.providerId === providerId) ?? null;

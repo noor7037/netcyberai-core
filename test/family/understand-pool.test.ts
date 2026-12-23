@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
-import { standInAdapter } from '@/lib/ai/adapters';
+import { standInAdapter, standInModerationAdapter } from '@/lib/ai/adapters';
 import type { AdapterRequest, AdapterResult } from '@/lib/ai/adapters';
 
 // F1-3: no database connection is held while the AI answers. Understand runs on the real AI platform here, through the
@@ -51,6 +51,9 @@ beforeAll(async () => {
     update control.ai_profiles set provider_id = 'stand-in', model = 'slow', fallback = '[]', enabled = true where profile_id = 'family.resolver';
     update control.ai_profiles set provider_id = 'stand-in', model = 'guard', fallback = '[]', enabled = true where profile_id = 'family.moderation';
     update control.settings set value = '20'::jsonb where key = 'family.ai.daily_requests';
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('${CHAPTER}', 1, 'mathematics', 'CBSE', 9, 'Number System', 'पाठ', '{"en": [{"type": "explanation", "title": "Number System", "idea": "Rational numbers can be written as a fraction; the number system holds them all.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${FOUNDER}', '${FOUNDER}', now(), '${FOUNDER}', now());
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' }), ncf_child: CHILD };
@@ -112,6 +115,8 @@ describe('no database connection is held while the AI answers', () => {
   });
 
   it('a library hit is served without asking the AI', async () => {
+    // Slice 0: only a checked response is a library hit for a family.
+    await db.pg.query(`update content.responses set status = 'checked', checked_by = '${FOUNDER}', checked_at = now()`);
     const res: Response = await R.understand.POST(post({ kind: 'topic', key: TOPIC }));
     const ev = (await res.text()).trim().split('\n').map((l) => JSON.parse(l));
     expect(ev[0]).toMatchObject({ t: 'meta', cached: true });
@@ -137,5 +142,33 @@ describe('no database connection is held while the AI answers', () => {
     expect(ev.at(-1)).toMatchObject({ t: 'refused', reason: 'not_found' });
     expect((await db.pg.query(`select count(*)::int n from content.responses where topic_key = $1`, [CHAPTER])).rows[0].n).toBe(0);
     expect(await usage()).toEqual({ requests: 3, failures: 1, tokens_in: 60 });
+  });
+});
+
+describe('a question with no lesson text (Slice 0)', () => {
+  it('is safety-checked with no transaction open: the pool connection is free while the check waits, and the check is still counted', async () => {
+    const { withFamilyContext } = await import('@/lib/family/db');
+    const { en } = await import('@/lib/i18n/messages/en');
+    // The test before signed the family out everywhere: a fresh session at the account's current token version.
+    const { signFamilySession } = await import('@/lib/family/session');
+    const tokenVersion = Number((await db.pg.query(`select token_version from family.accounts where account_id = $1`, [ACCOUNT])).rows[0].token_version);
+    jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion, sessionId: 's2' }), ncf_child: CHILD };
+    const before = await checks();
+    const gate = { started: () => {}, release: () => {} };
+    const started = new Promise<void>((r) => (gate.started = r));
+    const spy = vi.spyOn(standInModerationAdapter, 'moderate').mockImplementationOnce(async () => {
+      gate.started();
+      await new Promise<void>((r) => (gate.release = r));
+      return { ok: true, safe: true, categories: [], tokensIn: 0, tokensOut: 0 };
+    });
+    const res: Response = await R.understand.POST(post({ kind: 'question', text: 'Who won the cricket match yesterday?', subject: 'mathematics' }));
+    const answer = res.text().then((t) => t.trim().split('\n').map((l) => JSON.parse(l)));
+    await started;
+    // The check is pending: the pool's only connection is free.
+    await within(withFamilyContext({ accountId: ACCOUNT, tokenVersion }, (c) => c.query('select 1')));
+    gate.release();
+    expect((await answer).at(-1)).toEqual({ t: 'refused', reason: 'not_found', message: en['fam.understand.noLesson'] });
+    expect(await checks()).toBe(before + 1);
+    spy.mockRestore();
   });
 });

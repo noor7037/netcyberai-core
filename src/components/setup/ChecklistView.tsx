@@ -9,7 +9,7 @@ import { t, tCount, type Lang, type MessageKey } from '@/lib/i18n';
 // reads it, the school does the work). No hooks, so it renders on the server and in the browser alike; the words
 // come from the message files in the language it is given.
 
-function words(lang: Lang, it: ChecklistItem): string {
+export function checkWords(lang: Lang, it: ChecklistItem): string {
   const base = `setup.check.${it.id}`;
   if (it.id === 'session') {
     if (it.done) return t(lang, 'setup.check.session.done');
@@ -38,12 +38,12 @@ function Mark({ done, n }: { done: boolean; n: number }) {
   );
 }
 
-export function ChecklistView({ items, lang, linked = true, titleKey = 'setup.check.title' }: { items: readonly ChecklistItem[]; lang: Lang; linked?: boolean; titleKey?: MessageKey }) {
+export function ChecklistView({ items, lang, linked = true, titleKey = 'setup.check.title', wide = false }: { items: readonly ChecklistItem[]; lang: Lang; linked?: boolean; titleKey?: MessageKey; wide?: boolean }) {
   const { done, total, complete } = checklistProgress(items);
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
   const progress = t(lang, 'setup.check.progress', { done, total });
   return (
-    <section lang={lang} data-setup-checklist data-done={done} data-total={total} aria-labelledby="setup-checklist-title" className="flex max-w-3xl flex-col gap-3 rounded-2xl border border-slate/10 bg-white p-4 shadow-sm md:p-5">
+    <section lang={lang} data-setup-checklist data-done={done} data-total={total} aria-labelledby="setup-checklist-title" className={`flex ${wide ? '' : 'max-w-3xl'} flex-col gap-3 rounded-2xl border border-slate/10 bg-white p-4 shadow-sm md:p-5`}>
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 id="setup-checklist-title" className="text-base font-bold text-slate">
@@ -68,7 +68,7 @@ export function ChecklistView({ items, lang, linked = true, titleKey = 'setup.ch
               <Mark done={it.done} n={i + 1} />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-slate md:text-base">{title}</span>
-                <span className="block text-sm text-slate/70">{words(lang, it)}</span>
+                <span className="block text-sm text-slate/70">{checkWords(lang, it)}</span>
               </span>
               <span className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-sm font-semibold text-slate ${it.done ? 'bg-emerald/10' : it.optional ? 'bg-slate/10' : 'bg-amber/15'}`}>{t(lang, it.done ? 'setup.check.done' : it.optional ? 'setup.check.optional' : 'setup.check.todo')}</span>
               {linked && <Icon name="chevronRight" className="h-5 w-5 shrink-0 text-slate/70" aria-hidden="true" />}

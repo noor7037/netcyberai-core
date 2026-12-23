@@ -64,7 +64,7 @@ export function GapDetection() {
           eyebrow="Gap detection"
           tone="alert"
           title="Detect. Act. Verify."
-          lead="Small gaps become big problems when nobody owns them. NetCyberAI notices, routes each gap to the right person, and checks that it was actually closed."
+          lead="Small gaps become big problems when nobody owns them. SchoolingRoot notices, routes each gap to the right person, and checks that it was actually closed."
         />
         <div ref={ref} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="hidden sm:block">

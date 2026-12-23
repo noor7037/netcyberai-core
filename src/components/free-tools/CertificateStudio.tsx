@@ -495,7 +495,7 @@ export function CertificateStudio({ initialType }: { initialType: CertType }) {
         <Icon name="lock" className="h-6 w-6 shrink-0 text-emerald-text" />
         <p className="text-sm text-slate">
           <strong>Nothing is uploaded.</strong> Student details, signatures and stamps stay in this browser tab only: they are not stored in the browser and are
-          never sent to NetCyberAI. Close or refresh the tab, or press “Clear everything”, and they are gone. Only your school’s own details and logo are kept in
+          never sent to SchoolingRoot. Close or refresh the tab, or press “Clear everything”, and they are gone. Only your school’s own details and logo are kept in
           this browser, if you save them, with the design and the next certificate number. The PDF is made on your device.
         </p>
       </div>

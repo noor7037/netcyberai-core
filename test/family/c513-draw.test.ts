@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { FAMILY_MODULES, TABS, visibleTabs } from '@/lib/family/modules';
+import { FAMILY_MODULES, SECTIONS, TABS, visibleSections, visibleTabs } from '@/lib/family/modules';
 import { familyModuleRows } from '@/lib/control/apps';
 import { EDITABLE_SETTINGS, SETTING_SCREENS } from '@/lib/control/system-settings';
 import { DRAW_DAILY_DEFAULT, DRAW_DAILY_SETTING } from '@/lib/family/draw-contract';
@@ -19,6 +19,7 @@ import { floodFill, hexToRgba } from '@/lib/family/sketch';
 import { readDayCount } from '@/lib/family/sketch-store';
 import { artColors, lessonColors } from '@/lib/design-tokens';
 import { FamilyTabs } from '@/components/family/FamilyTabs';
+import { StudySections } from '@/components/family/StudySections';
 import { DrawTemplatesSlot } from '@/components/family/draw/templates/Slot';
 import { DrawLimit } from '@/components/family/draw/DrawLimit';
 import { setDrawDaily } from '@/lib/control/family-settings';
@@ -42,10 +43,10 @@ describe('the Draw module', () => {
     expect(familyModuleRows([]).find((r) => r.flag.module === 'draw')?.flag.enabled).toBe(true);
     expect(en['control.apps.module.label.draw' as keyof typeof en]).toBeTruthy();
   });
-  it('sits between English and Future, and its switch hides the tab', () => {
-    expect(TABS).toEqual(['home', 'study', 'english', 'tech', 'draw', 'future']);
-    expect(visibleTabs(() => true)).toContain('draw');
-    expect(visibleTabs((f) => f !== 'draw')).not.toContain('draw');
+  it('is an area of Study between Tech Lab and Future (C651), and its switch hides it', () => {
+    expect(SECTIONS).toEqual(['english', 'tech', 'draw', 'future']);
+    expect(visibleSections(() => true)).toContain('draw');
+    expect(visibleSections((f) => f !== 'draw')).toEqual(['english', 'tech', 'future']);
   });
   it('gates its page on the switch, pre-primary included, and keeps the templates slot', () => {
     const page = SRC('src/app/(family)/family/(app)/draw/page.tsx');
@@ -60,26 +61,36 @@ describe('the Draw module', () => {
   });
 });
 
-describe('the dock with six tabs', () => {
-  const labels = { home: 'Home', study: 'Study', english: 'English', tech: 'Tech Lab', draw: 'Draw', future: 'Future' };
-  it('shows Tech Lab after English and Draw before Future, each tab a link with its name', () => {
-    const html = renderToStaticMarkup(h(FamilyTabs, { tabs: [...TABS], navLabel: 'Main menu', labels }));
-    expect(html.match(/class="fam-press fam-tab"/g)?.length).toBe(6);
-    const order = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    expect(order).toEqual(['/family', '/family/study', '/family/english', '/family/tech', '/family/draw', '/family/future']);
-    expect(html).toContain('>Draw<');
-    expect(html).toContain('>Tech Lab<');
-    expect(html).toContain('data-count="6"');
+describe('the dock with three tabs (C651)', () => {
+  const labels = { home: 'Home', study: 'Study', ask: 'Ask' };
+  const dock = () => renderToStaticMarkup(h(FamilyTabs, { tabs: [...TABS], navLabel: 'Main menu', labels }));
+  it('is Home, Study and Ask, each a link with its name', () => {
+    const html = dock();
+    expect([...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(['/family', '/family/study', '/family/ask']);
+    expect(html.match(/class="fam-press fam-tab"/g)?.length).toBe(3);
+    expect(html).toContain('data-count="3"');
+    for (const name of Object.values(labels)) expect(html).toContain(`>${name}<`);
   });
-  // 17 Nov 2026: edge to edge on a phone, equal columns, each its icon over its name.
-  // 27 Nov 2026: six tabs, about 58 px each on a 360 px phone, still at least 56 px tall.
-  it('fits a 360 px phone with six equal tabs of 56 px and more', () => {
+  // 17 Nov 2026: edge to edge on a phone, equal columns, each its icon over its name, at least 56 px tall.
+  it('has three equal tabs of 56 px and more', () => {
     const css = SRC('src/app/(family)/family/family.css');
     expect(css).toMatch(/\.fam-tab \{[^}]*flex-direction: column/);
     expect(css).toMatch(/\.fam-tab \{[^}]*min-height: 56px/);
-    const html = renderToStaticMarkup(h(FamilyTabs, { tabs: [...TABS], navLabel: 'Main menu', labels }));
-    expect(html.match(/class="min-w-0 flex-1"/g)?.length).toBe(6);
-    expect((360 - 2 * 4) / 6).toBeGreaterThan(56);
+    expect(dock().match(/class="min-w-0 flex-1"/g)?.length).toBe(3);
+  });
+  it('shows Study while an area inside it is on, and Ask only with the tutor on and a class that has one', () => {
+    expect(visibleTabs(() => true)).toEqual(['home', 'study', 'ask']);
+    expect(visibleTabs((f) => f === 'draw')).toEqual(['home', 'study']);
+    expect(visibleTabs(() => false)).toEqual(['home']);
+    expect(visibleTabs(() => true, { prePrimary: true })).toEqual(['home', 'study']);
+  });
+  it('the areas are one tap each at the top of Study, only those that are on, and nothing when none is', () => {
+    const names = { english: 'Speak English', tech: 'Tech Lab', draw: 'Draw', future: 'Future' };
+    const html = renderToStaticMarkup(h(StudySections, { label: 'More to learn', sections: ['english', 'draw'], names }));
+    expect([...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(['/family/english', '/family/draw']);
+    expect(html).toContain('min-h-[84px]');
+    expect(html).not.toContain('Tech Lab');
+    expect(renderToStaticMarkup(h(StudySections, { label: 'More to learn', sections: [], names }))).toBe('');
   });
 });
 

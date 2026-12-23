@@ -35,7 +35,7 @@ const HELD = ['blocked_pilot', 'blocked_consent', 'blocked_budget', 'blocked_qui
 type Note = { ok: boolean; text: string };
 type Printable = { list: IssuedForPrint[]; marks: Marks & { unavailable: string[] } };
 
-export function CertificatesView() {
+export function CertificatesView({ part = 'issue' }: { part?: 'issue' | 'register' | 'setup' }) {
   const { t, tCount, lang } = useT();
   const [home, setHome] = useState<CertificateHome | null>(null);
   const [failed, setFailed] = useState<'failed' | 'notYours' | null>(null);
@@ -251,6 +251,7 @@ export function CertificatesView() {
     <div lang={lang} data-certificates className="flex flex-col gap-4 text-sm text-slate">
       {note && <p role="status" data-certificates-note={note.ok ? 'ok' : 'refused'} className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
 
+      {part === 'issue' && (
       <section data-certificates-issue className={CARD}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('crt.issue.title')}</h2>
@@ -379,7 +380,9 @@ export function CertificatesView() {
           </div>
         )}
       </section>
+      )}
 
+      {part === 'register' && (
       <section data-certificates-register className={CARD}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('crt.register.title')}</h2>
@@ -450,7 +453,10 @@ export function CertificatesView() {
           </ul>
         )}
       </section>
+      )}
 
+      {part === 'setup' && (
+        <>
       <section data-certificates-numbering={num.fixed ? 'fixed' : num.set ? 'open' : 'default'} className={CARD}>
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('crt.num.title')}</h2>
@@ -535,6 +541,8 @@ export function CertificatesView() {
             </ul>
           )}
         </section>
+      )}
+        </>
       )}
     </div>
   );

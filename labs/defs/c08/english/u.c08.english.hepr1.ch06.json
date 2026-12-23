@@ -38,8 +38,10 @@
   {
    "n": "6.5",
    "title": "Synonyms and expressions from the letter",
-   "labs": [],
-   "why_no_lab": "Learned best by reading the sentences in the letter in context, not by a drag-and-drop."
+   "labs": [
+    "c08-english-hepr1-ch06-words"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.6",
@@ -670,6 +672,287 @@
      "say": {
       "en": "Write your own letter to someone whose advice you value, and post it.",
       "hi": "जिसकी सलाह तुम्हें मूल्यवान लगती है, उसे अपना पत्र लिखकर भेजो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-english-hepr1-ch06-words",
+   "topic": "6.5",
+   "template": "sort",
+   "title": {
+    "en": "A word you can swap, a phrase you cannot",
+    "hi": "जिस शब्द को बदला जा सके, जिस वाक्यांश को नहीं"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "swap",
+      "label": {
+       "en": "A word you can swap",
+       "hi": "जिस शब्द को बदला जा सके"
+      }
+     },
+     {
+      "id": "keep",
+      "label": {
+       "en": "A phrase you cannot swap",
+       "hi": "जिस वाक्यांश को बदला न जा सके"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "ess",
+      "text": {
+       "en": "essential",
+       "hi": "essential"
+      },
+      "bin": "swap",
+      "why": {
+       "en": "Swap it for 'needed' and the sentence still says the same thing.",
+       "hi": "'needed' रख दो तो वाक्य वही कहता रहता है।"
+      }
+     },
+     {
+      "id": "hum",
+      "text": {
+       "en": "in all humility",
+       "hi": "in all humility"
+      },
+      "bin": "keep",
+      "why": {
+       "en": "It means the writer claims no praise; 'humbly' does not carry that.",
+       "hi": "इसका अर्थ है लेखक कोई बड़ाई नहीं करता; 'humbly' वह अर्थ नहीं देता।"
+      }
+     },
+     {
+      "id": "swift",
+      "text": {
+       "en": "swift",
+       "hi": "swift"
+      },
+      "bin": "swap",
+      "why": {
+       "en": "Swap it for 'very fast' and nothing is lost.",
+       "hi": "'very fast' रख दो तो कुछ नहीं बिगड़ता।"
+      }
+     },
+     {
+      "id": "deep",
+      "text": {
+       "en": "somewhere deep down",
+       "hi": "somewhere deep down"
+      },
+      "bin": "keep",
+      "why": {
+       "en": "It names a place inside you that has no address, so the words cannot be traded.",
+       "hi": "यह भीतर की ऐसी जगह बताता है जिसका कोई पता नहीं, इसलिए शब्द बदले नहीं जा सकते।"
+      }
+     },
+     {
+      "id": "life",
+      "text": {
+       "en": "lifelong",
+       "hi": "lifelong"
+      },
+      "bin": "swap",
+      "why": {
+       "en": "Swap it for 'for a lifetime' and the sentence stands.",
+       "hi": "'for a lifetime' रख दो तो वाक्य बना रहता है।"
+      }
+     },
+     {
+      "id": "heads",
+      "text": {
+       "en": "hold their heads high",
+       "hi": "hold their heads high"
+      },
+      "bin": "keep",
+      "why": {
+       "en": "It means to be proud without shame, not to stand straight.",
+       "hi": "इसका अर्थ है बिना शर्म के गर्व, सीधे खड़े होना नहीं।"
+      }
+     },
+     {
+      "id": "spl",
+      "text": {
+       "en": "splendid",
+       "hi": "splendid"
+      },
+      "bin": "swap",
+      "why": {
+       "en": "Swap it for 'fine and grand' and the praise survives.",
+       "hi": "'fine and grand' रख दो तो तारीफ़ बची रहती है।"
+      }
+     },
+     {
+      "id": "hon",
+      "text": {
+       "en": "to be quite honest",
+       "hi": "to be quite honest"
+      },
+      "bin": "keep",
+      "why": {
+       "en": "It announces that plain truth follows, which 'truthfully' only half says.",
+       "hi": "यह बताता है कि आगे सीधी सच्चाई है, जो 'truthfully' आधा ही कहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:ess",
+     "expect": "placed:ess",
+     "say": {
+      "en": "Place the first card.",
+      "hi": "पहला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:swift",
+     "expect": "placed:swift",
+     "say": {
+      "en": "Place the second word card.",
+      "hi": "दूसरा शब्द वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will 'in all humility' go?",
+      "hi": "‘in all humility’ कहाँ जाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "In the swap bin, because it has four words",
+       "hi": "बदलने वाली ट्रे में, क्योंकि उसमें चार शब्द हैं"
+      },
+      {
+       "id": "b",
+       "en": "In the keep bin, because the phrase is the meaning",
+       "hi": "न बदलने वाली ट्रे में, क्योंकि अर्थ वाक्यांश में ही है"
+      },
+      {
+       "id": "c",
+       "en": "In the keep bin, because it is hard to spell",
+       "hi": "न बदलने वाली ट्रे में, क्योंकि वह लिखना मुश्किल है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:hum",
+     "expect": "placed:hum",
+     "say": {
+      "en": "Now place 'in all humility'.",
+      "hi": "अब 'in all humility' रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:deep",
+     "expect": "placed:deep",
+     "say": {
+      "en": "Place the last phrase card.",
+      "hi": "आख़िरी वाक्यांश वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every word in the swap bin has a plainer twin that fits the same sentence. Every phrase in the keep bin carries its meaning whole: take it apart and the meaning leaves.",
+      "hi": "बदलने वाली ट्रे के हर शब्द का एक आसान जुड़वाँ है जो उसी वाक्य में बैठता है। न बदलने वाली ट्रे का हर वाक्यांश अपना अर्थ पूरा ढोता है: उसे तोड़ो तो अर्थ चला जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which meaning belongs to 'swift'?",
+        "hi": "‘swift’ का अर्थ कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "very fast",
+         "hi": "बहुत तेज़"
+        },
+        {
+         "en": "fine and grand",
+         "hi": "भव्य और अच्छा"
+        },
+        {
+         "en": "lasting a whole life",
+         "hi": "ज़िंदगी भर चलने वाला"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Swift means very fast, so it swaps for 'very fast' with no loss.",
+        "hi": "swift का अर्थ बहुत तेज़ है, इसलिए 'very fast' से बिना नुक़सान बदला जा सकता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is what 'splendid' means.",
+         "hi": "यह 'splendid' का अर्थ है।"
+        },
+        {
+         "en": "That is what 'lifelong' means.",
+         "hi": "यह 'lifelong' का अर्थ है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why can 'somewhere deep down' not be swapped?",
+        "hi": "‘somewhere deep down’ क्यों नहीं बदला जा सकता?"
+       },
+       "options": [
+        {
+         "en": "The phrase is the meaning",
+         "hi": "अर्थ उसी में है"
+        },
+        {
+         "en": "It has too many words",
+         "hi": "उसमें बहुत शब्द हैं"
+        },
+        {
+         "en": "It is a spelling rule",
+         "hi": "वह वर्तनी का नियम है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A word-for-word swap keeps the words and loses the meaning.",
+        "hi": "शब्द-दर-शब्द बदलाव शब्द बचाता है और अर्थ खो देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Length is not the reason.",
+         "hi": "लंबाई कारण नहीं।"
+        },
+        {
+         "en": "No spelling rule is involved.",
+         "hi": "कोई वर्तनी नियम बीच में नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then pick one phrase and use it in a sentence of your own about someone you know.",
+      "hi": "बाक़ी सब छाँटो, फिर एक वाक्यांश चुनकर किसी जाने-पहचाने व्यक्ति के बारे में अपने वाक्य में लगाओ।"
      }
     }
    ]

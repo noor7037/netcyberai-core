@@ -41,8 +41,10 @@ export function GenomeChild({ genome }: { genome: Genome }) {
         )}
       </section>
 
-      <FindingList kind="strengths" list={g.strengths} />
-      <FindingList kind="gaps" list={g.gaps} />
+      <div className="grid gap-4 xl:grid-cols-2">
+        <FindingList kind="strengths" list={g.strengths} />
+        <FindingList kind="gaps" list={g.gaps} />
+      </div>
 
       <section className={SECTION} data-genome-subjects>
         <h2 className="text-base font-bold">{t('gn.subjects.title')}</h2>

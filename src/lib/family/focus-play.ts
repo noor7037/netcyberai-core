@@ -1,4 +1,4 @@
-// Whether NetCyberAI Focus is on the Play Store for everyone yet (C541). Until Control's setting family.focus_on_play is
+// Whether Focus Lock is on the Play Store for everyone yet (C541). Until Control's setting family.focus_on_play is
 // true, the parent area does not send parents to a Play page that does not exist; it says the app is coming soon. A
 // phone that already has the app (a test install) still connects as before.
 type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };

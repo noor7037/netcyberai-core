@@ -12,7 +12,7 @@ import type { MessageKey } from '@/lib/i18n';
 // as syllabus versions: approve to staff preview, read every lesson, release to everyone, roll back in one step, or
 // reject with a note. Course content only; no child's data is on this screen.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 type Unit = { key: string; position: number; titleEn: string; titleHi: string; canDoEn: string; canDoHi: string; pic: string; lessons: Record<string, unknown>[] };
 
 const statusKey = (v: EnglishControlVersion): MessageKey =>

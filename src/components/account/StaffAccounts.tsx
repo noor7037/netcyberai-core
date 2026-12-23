@@ -200,7 +200,7 @@ export function StaffAccounts({
         {shown.map((a) => (
           <li key={a.userId}>
             <Card className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <div className="min-w-0">
+              <div className="min-w-0 sm:flex-1">
                 <p className="font-semibold text-slate">
                   {profileBase && a.role !== 'parent' ? (
                     <Link href={`${profileBase}/${a.userId}`} data-staff-profile-link={a.userId} aria-label={t('sprof.open', { name: a.displayName })} className="inline-flex min-h-[44px] items-center text-sapphire underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
@@ -222,7 +222,7 @@ export function StaffAccounts({
                   </p>
                 )}
               </div>
-              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+              <div className="flex shrink-0 flex-col gap-2 sm:order-2 sm:items-end">
                 <Button type="button" variant="outline" disabled={!a.email || busy !== null} onClick={() => sendReset(a)}>
                   {busy === a.userId && !asking ? 'Sending…' : 'Email reset code'}
                 </Button>
@@ -239,7 +239,7 @@ export function StaffAccounts({
                 )}
               </div>
               {asking?.userId === a.userId && (
-                <div role="group" aria-label={t(`staff.logins.${asking.act}` as MessageKey)} data-login-confirm={asking.act} className="flex w-full flex-col gap-2 rounded-md border-2 border-red-800 p-3 sm:basis-full">
+                <div role="group" aria-label={t(`staff.logins.${asking.act}` as MessageKey)} data-login-confirm={asking.act} className="flex w-full flex-col gap-2 rounded-md border-2 border-red-800 p-3 sm:order-3 sm:basis-full">
                   <p className="text-sm font-medium text-slate">{t(`staff.logins.${asking.act}.ask` as MessageKey, { name: a.displayName })}</p>
                   <div className="flex flex-wrap gap-2">
                     {asking.act === 'on' ? (
@@ -258,7 +258,8 @@ export function StaffAccounts({
                 </div>
               )}
               {founderTools && (
-                <div className="w-full sm:basis-full">
+                // Closed, "Founder tools" sits beside "Email reset code"; open, its panel takes the full row below.
+                <div className="w-full sm:order-1 sm:w-auto sm:has-[[data-founder-tools-open]]:order-3 sm:has-[[data-founder-tools-open]]:basis-full">
                   <FounderAccountTools userId={a.userId} name={a.displayName} isSelf={a.userId === currentUserId} />
                 </div>
               )}

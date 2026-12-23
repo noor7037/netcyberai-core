@@ -62,6 +62,9 @@ const nextConfig = {
       // pages, scripts, chapter data and images. W23-C: lab data for every class 1-12 (about 48 MB in all; Class 10 is
       // about 6 MB of it), not only the classes that have a book: the tutor can show a lab of the child's class
       // anywhere, and the lab page loads its definition from here (/family/learn/labs/defs/...).
+      // C657: the book and Study pages name the reader's script and style by their own bytes (reader-assets.ts).
+      '/family/study': ['./reader/reader.js', './reader/reader.css'],
+      '/family/study/book/*': ['./reader/reader.js', './reader/reader.css'],
       '/family/learn/**/*': [
         './reader/index.html',
         './reader/reader.js',
@@ -75,11 +78,20 @@ const nextConfig = {
       // W23-C: the tutor's answer reads the chapter reader's content and the lab definitions on the server (where the
       // window was opened, and the labs it may show: src/lib/family/tutor-context.ts), by a computed path.
       '/api/family/understand': ['./reader/content/**', './labs/index.json', './labs/defs/**'],
+      // The library link (docs/50 §1a): a finished topic check is scored from the chapter file, read by a computed path.
+      // A route that later runs the coach's pack (src/lib/family/coach/pack.ts reads every chapter of the child's books)
+      // needs the same line.
+      '/api/family/book/check': ['./reader/content/**/*.json'],
       // Tech Lab lessons and the lab pages are read from disk (content/tech), not imported.
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],
       '/api/family/tech/**/*': ['./content/tech/**'],
-      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/meta.json'],
+      // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines. One
+      // key per route: a second key for the same route would replace the first.
+      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/meta.json', './reader/content/**', './reader/reader.js'],
+      // The live tutor call (C656): the open chapter's text for its brief, and the book search its tool asks for.
+      '/api/family/voice/call/token': ['./reader/content/**/search.json'],
+      '/api/family/voice/call/tool': ['./reader/content/**/search.json'],
     },
   },
   // PDF.js's worker (AI marking's upload screen, C350) is a file the build copies into /_next/static/media. It is
@@ -129,6 +141,15 @@ const nextConfig = {
         source: '/family/:path*',
         headers: [{ key: 'Content-Security-Policy', value: `frame-src 'self' blob: data: ${FAMILY_FRAME_HOSTS.map((h) => `https://${h}`).join(' ')}` }],
       },
+      // The assistant sign-in page (C628): Allow is one tap, so no other site may show it inside a frame and steer the tap.
+      {
+        source: '/oauth/authorize',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+        ],
+      },
       {
         source: '/results/:path*',
         headers: [
@@ -139,8 +160,70 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    const netcyberaiHost = [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }];
+    return {
+      beforeFiles: [
+        // Serve NetCyberAI's own sitemap and robots.txt on netcyberai.com so Search Console never sees SchoolingRoot URLs.
+        {
+          source: '/sitemap.xml',
+          has: netcyberaiHost,
+          destination: '/company-sitemap.xml',
+        },
+        {
+          source: '/robots.txt',
+          has: netcyberaiHost,
+          destination: '/company-robots.txt',
+        },
+      ],
+    };
+  },
   async redirects() {
+    const netcyberaiHost = [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }];
+    const schoolingRootMarketingRedirects = [
+      '/pricing',
+      '/features',
+      '/features/:path*',
+      '/products',
+      '/products/:path*',
+      '/solutions',
+      '/solutions/:path*',
+      '/free-tools',
+      '/free-tools/:path*',
+      '/blog',
+      '/blog/:path*',
+      '/resources',
+      '/resources/:path*',
+      '/about',
+      '/brochure',
+      '/product-tour',
+      '/book-demo',
+      '/start-pilot',
+      '/compare',
+      '/compare/:path*',
+      '/school-app',
+      '/teacher-app',
+      '/get-started',
+      '/register-school',
+      '/contact',
+      '/enquire',
+      '/enquire/:path*',
+      '/support',
+    ].map((source) => ({
+      source,
+      has: netcyberaiHost,
+      destination: `https://www.schoolingroot.com${source}`,
+      permanent: true,
+    }));
+
     return [
+      // NetCyberAI's own home (C602): on netcyberai.com the front page is the company's page, which leads to
+      // SchoolingRoot; every other app path on that host (sign-in, /family, /app, links already sent) is unchanged.
+      { source: '/', has: netcyberaiHost, destination: '/company', permanent: false },
+      { source: '/demo', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/product-tour', permanent: true },
+      { source: '/security', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/data-ownership', permanent: true },
+      { source: '/security/:path*', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/:path*', permanent: true },
+      ...schoolingRootMarketingRedirects,
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },

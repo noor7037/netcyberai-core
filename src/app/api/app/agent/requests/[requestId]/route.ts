@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAppSession } from '@/lib/auth/require-app-session';
 import { sessionErrorResponse } from '@/lib/auth/session-error-response';
 import { AGENT_PREVIEW_COOKIE } from '@/lib/auth/db';
+import { prepareUndo } from '@/lib/agent/changes';
 import { agentTurn } from '@/lib/agent/loop';
 import { authFrom, discard, getRequest, goLive, linkReverse, undoAsk } from '@/lib/agent/requests';
 
@@ -10,7 +11,8 @@ import { authFrom, discard, getRequest, goLive, linkReverse, undoAsk } from '@/l
 //   discard     — never make it live;
 //   preview_on  — "See it live": every screen this person opens shows the school with it applied, nothing kept;
 //   preview_off — back to the live school;
-//   undo        — the agent prepares the reverse as a new change request to review.
+//   undo        — the reverse as a new change request to review: made at once by rule where the change can be
+//                 reversed that way (src/lib/agent/undo.ts), otherwise the agent prepares it.
 export const maxDuration = 300;
 const ID = /^[0-9a-f-]{36}$/;
 
@@ -55,6 +57,9 @@ export async function POST(req: NextRequest, { params }: { params: { requestId: 
     if (action === 'undo') {
       const v = await getRequest(guard.claims, params.requestId);
       if (!v || v.status !== 'live') return NextResponse.json({ error: 'only a live change can be undone' }, { status: 409 });
+      const instant = await prepareUndo(guard.claims, authFrom(req), { requestId: v.requestId });
+      if (instant.ok) return NextResponse.json({ request: instant.view, instant: true });
+      if (instant.error === 'changed_since' || instant.error === 'not_yours_to_approve') return NextResponse.json({ error: instant.error }, { status: instant.status });
       const reply = await agentTurn(guard.claims, (book) => undoAsk(v, book), authFrom(req));
       if (reply.requestId) await linkReverse(guard.claims, reply.requestId, v.requestId);
       return NextResponse.json(reply);

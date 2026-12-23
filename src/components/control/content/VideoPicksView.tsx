@@ -14,7 +14,7 @@ import type { MessageKey } from '@/lib/i18n';
 // searched first and ranked higher; a blocked channel is never shown (blocking it rejects its picks). Provider data and
 // review states only; no child's data is on this screen.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const KINDS: VideoChannelKind[] = ['official', 'approved', 'blocked'];
 const length = (s: number) => {
   const h = Math.floor(s / 3600);

@@ -83,6 +83,17 @@ export const CHANNELS: { id: Channel; label: string; icon: 'attendance' | 'homew
   { id: 'messages', label: 'Messages', icon: 'chat' },
 ];
 
+// What each side shows once a day has run (founder, C604): the board starts full, the way the built apps look, and the
+// loop then replays the day over it. Example words only; the phones write the live ones.
+export const SYNC_SAMPLE: Partial<Record<Channel, { teacher: string; parent: string; from: 'teacher' | 'parent' }>> = {
+  attendance: { teacher: 'Class 6-A marked for today', parent: 'Aarav is present today', from: 'teacher' },
+  homework: { teacher: 'Fractions worksheet set', parent: 'Homework seen, due Friday', from: 'teacher' },
+  pulse: { teacher: 'Today’s lesson recorded', parent: 'Daily Pulse on WhatsApp', from: 'teacher' },
+  marks: { teacher: 'Unit test marks saved', parent: 'A new Personal Best', from: 'teacher' },
+  ptm: { teacher: 'Saturday slots opened', parent: 'A slot booked', from: 'parent' },
+  messages: { teacher: 'Reply sent to the parent', parent: 'Thanks, noted', from: 'parent' },
+};
+
 // One school day, compressed: each teacher action followed by the
 // parent's response on the same channel.
 export type LoopStep = { side: 'teacher'; channel: Channel; act: TeacherAction } | { side: 'parent'; channel: Channel; act: ParentAction };

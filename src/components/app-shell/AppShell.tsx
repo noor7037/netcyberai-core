@@ -13,6 +13,7 @@ import type { Lang, MessageKey } from '@/lib/i18n';
 import { fillWord, type Words } from '@/lib/i18n/words';
 import { clearScanOutbox, scanPagesOnPhone } from '@/lib/marking/outbox-clear';
 import { brandInitials } from '@/lib/school/logo-file';
+import { placeForSignOut } from '@/lib/staff/presence-client';
 import { GlobalSearch } from './GlobalSearch';
 import { QuickAdd } from './QuickAdd';
 import type { TourId } from '@/lib/contracts/tours';
@@ -24,6 +25,7 @@ import { OfflineProvider, useOffline } from './OfflineContext';
 import { SchoolLogo } from './SchoolLogo';
 import { readSidebarHidden, writeSidebarHidden } from './sidebar-preference';
 import { SyncLine } from './SyncLine';
+import { ChangesWaiting } from './ChangesWaiting';
 import { activeHref, type ShellGroup, type ShellItem } from './shell-active';
 
 type Values = Record<string, string>;
@@ -204,7 +206,13 @@ function Footer({ accountHref }: { accountHref: string }) {
           // Scanned answer-sheet pages not sent yet are children's work: the person is told, and they go with the sign-out (C230-AJ).
           const pages = await scanPagesOnPhone();
           if (pages > 0 && !window.confirm(t('mk.scan.signOutWaiting', { n: pages }))) return;
-          await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
+          // Staff presence (C572): a person who is checked in sends the place of this tap, once; a good reading inside the
+          // school counts as their check-out. SIGNING OUT IS NEVER BLOCKED: with location off the person is only told
+          // that it will not count, and signs out all the same.
+          const { place, failed } = await placeForSignOut();
+          if (failed && !window.confirm(t('pres.btn.signOutNoPlace'))) return;
+          const sent = place ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geo: place }) } : {};
+          await fetch('/api/auth/logout', { method: 'POST', ...sent }).catch(() => undefined);
           await clear();
           await clearScanOutbox();
           router.push('/login');
@@ -333,6 +341,8 @@ export function AppShell({
     wasOpen.current = drawerOpen;
   }, [drawerOpen]);
 
+  // Control's rail is narrower (C576): its longest label fits in 13rem, and the page gets the room.
+  const rail = scope === 'control' ? { w: 'w-52', mdW: 'md:w-52', pl: 'md:pl-52' } : { w: 'w-64', mdW: 'md:w-64', pl: 'md:pl-64' };
   const menu = (onNavigate?: () => void) => <Menu home={home} frequent={frequent} groups={groups} active={active} onNavigate={onNavigate} />;
 
   return (
@@ -344,7 +354,7 @@ export function AppShell({
       {/* The branded bar (C235-B). On wide screens: one sticky, translucent bar the width of the page. On phones its
           parts stand on their own: the brand row sticks to the top, the tools below it scroll away. */}
       <header lang={lang} data-shell-header className="contents md:sticky md:top-0 md:z-40 md:flex md:h-16 md:items-center md:border-b md:border-slate/10 md:bg-white/90 md:backdrop-blur print:hidden">
-        <div data-shell-brand className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full md:w-64 md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none">
+        <div data-shell-brand className={`sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full ${rail.mdW} md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none`}>
           <button
             ref={toggleRef}
             type="button"
@@ -368,16 +378,19 @@ export function AppShell({
               {whoLine}
             </p>
           </div>
-          {action && (
-            <div className="flex shrink-0 items-center md:hidden">
-              <span lang="en">{action}</span>
-            </div>
-          )}
         </div>
         <div data-shell-lang={lang} role="region" aria-label={t('shell.tools')} className="flex flex-wrap items-center gap-2 border-b border-slate/10 bg-white px-4 py-2 md:h-full md:min-w-0 md:flex-1 md:flex-nowrap md:border-b-0 md:bg-transparent md:py-0">
           <GlobalSearch scope={scope} />
+          {/* On a phone the person's tools (check in, Ask, Scan, light or dark) sit in this row, not the top bar, so the
+              school's and the person's names are never cut short. On wide screens they head the menu. */}
+          {action && (
+            <div lang="en" className="flex shrink-0 items-center md:hidden">
+              {action}
+            </div>
+          )}
           <QuickAdd items={quickAdd} />
           {device && <SyncLine />}
+          <ChangesWaiting />
           <div className="ml-auto">
             <LanguageSwitch known={langKnown} saved={langSaved} />
           </div>
@@ -398,7 +411,7 @@ export function AppShell({
         </Link>
       </header>
 
-      <aside id={sidebarId} lang={lang} data-shell-sidebar={sidebarHidden ? 'hidden' : 'shown'} className={`fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col bg-midnight ${sidebarHidden ? '' : 'md:flex'} print:hidden`}>
+      <aside id={sidebarId} lang={lang} data-shell-sidebar={sidebarHidden ? 'hidden' : 'shown'} className={`fixed bottom-0 left-0 top-16 z-30 hidden ${rail.w} flex-col bg-midnight ${sidebarHidden ? '' : 'md:flex'} print:hidden`}>
         <span aria-hidden="true" className="nca-spectrum-bar block h-1" />
         {action && (
           <div lang="en" className="px-3 pb-2 pt-3">
@@ -415,7 +428,7 @@ export function AppShell({
         <>
           {/* A tap anywhere outside the drawer closes it. Both sit below the bar, so the button stays in reach. */}
           <div aria-hidden="true" data-shell-scrim onClick={() => setDrawer(false)} className="fixed inset-x-0 bottom-0 top-14 z-40 bg-midnight/60" />
-          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-[85vw] max-w-xs animate-drawer-in flex-col bg-midnight motion-reduce:animate-none">
+          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-max min-w-[15rem] max-w-[80vw] animate-drawer-in flex-col bg-midnight motion-reduce:animate-none">
             <nav aria-label={navLabel} className="flex-1 overflow-y-auto px-2 pb-2 pt-2">
               {menu(() => setDrawer(false))}
             </nav>
@@ -424,7 +437,7 @@ export function AppShell({
         </>
       )}
 
-      <main className={`${sidebarHidden ? '' : 'md:pl-64'} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>{children}</main>
+      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>{children}</main>
 
       {bottomItems && bottomItems.length > 0 && (
         <nav lang={lang} aria-label={t('shell.nav.quick')} className="fixed inset-x-0 bottom-0 z-30 grid border-t border-white/10 bg-midnight md:hidden" style={{ gridTemplateColumns: `repeat(${bottomItems.length + 1}, minmax(0, 1fr))` }}>

@@ -155,7 +155,7 @@ export function isPendingTotpFactor(factors: readonly FactorSummary[], factorId:
 // Supabase requires a distinct name per enrolment of the same account; the
 // time to the second keeps it distinct and tells the person which one it is.
 export function authenticatorFriendlyName(at: Date): string {
-  return `NetCyberAI ${at.toISOString().slice(0, 19).replace('T', ' ')} UTC`;
+  return `SchoolingRoot ${at.toISOString().slice(0, 19).replace('T', ' ')} UTC`;
 }
 
 // Supabase returns the QR code as `data:image/svg+xml;utf-8,<svg ...>` with

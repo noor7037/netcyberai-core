@@ -391,9 +391,13 @@ export function ProviderList({
                         type="password"
                         autoComplete="off"
                         spellCheck={false}
-                        maxLength={400}
+                        maxLength={p.providerId === "vertex_ai" ? 8000 : 400}
                         label={t("control.ai.key.new")}
-                        helperText={t("control.ai.key.help")}
+                        helperText={t(
+                          p.providerId === "vertex_ai"
+                            ? "control.ai.key.vertexHelp"
+                            : "control.ai.key.help",
+                        )}
                         disabled={!data.keyReady}
                         value={keys[p.providerId] ?? ""}
                         onChange={(e) =>

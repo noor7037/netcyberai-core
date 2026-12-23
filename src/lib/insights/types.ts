@@ -32,7 +32,8 @@ export const FACT_IDS = [
   'complaints.open', 'complaints.overdue', 'notices.waiting', 'ptm.coming', 'events.coming', 'parent_ai.drafts',
   'tickets.open', 'tickets.waiting',
   // Staff leave and covers (slices 8b and 8c): for running the day, counts only (docs/26 §3 rule 4).
-  'staff.leave_waiting', 'staff.on_leave_today', 'proxy.uncovered_today',
+  // Staff presence (C572, 'staff.presence_today'): who is in school today, with late, absent, on leave and not yet marked as its parts.
+  'staff.leave_waiting', 'staff.on_leave_today', 'staff.presence_today', 'proxy.uncovered_today',
 ] as const;
 export type FactId = (typeof FACT_IDS)[number];
 export const isFactId = (v: unknown): v is FactId => typeof v === 'string' && (FACT_IDS as readonly string[]).includes(v);

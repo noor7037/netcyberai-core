@@ -91,7 +91,7 @@ describe('the conversation history', () => {
     ]);
   });
   it("opens a chapter's conversation on its book page, a subject's on Study", () => {
-    expect(conversationHref({ subject: 'science', chapterKey: null })).toBe('/family/study?subject=science');
+    expect(conversationHref({ subject: 'science', chapterKey: null })).toBe('/family/ask?subject=science');
     expect(conversationHref({ subject: 'science', chapterKey: 'u.c10.science.jesc1.ch01' })).toBe('/family/study/book/u.c10.science.jesc1.ch01');
   });
   it('dates in India time', () => {

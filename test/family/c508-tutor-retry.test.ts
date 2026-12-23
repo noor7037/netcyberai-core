@@ -56,6 +56,10 @@ beforeAll(async () => {
     insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values ('${ACCOUNT}', 'study_core', true, 'parent_tap', 'v1');
     insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values
       ('${YOUNG}', '${ACCOUNT}', 'Anu', 1, 'CBSE', 'en', 'en', 'IN-UP'), ('${OLDER}', '${ACCOUNT}', 'Dev', 6, 'CBSE', 'en', 'en', 'IN-UP');
+    -- Made-up published lesson text holding the words these questions use (Slice 0: the model is asked only where the
+    -- library has something to teach from), so the model's own refusals and redirects are still reached.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c6.mathematics.test-words', 1, 'mathematics', 'CBSE', 6, 'Test words', 'पाठ', '{"en": [{"type": "explanation", "title": "Test words", "idea": "Tell me a joke about cricket. A half is one of two equal parts.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   const s = await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' });

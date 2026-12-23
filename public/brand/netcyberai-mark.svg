@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 50 580 580" role="img" aria-label="NetCyberAI">
+  <defs>
+    <clipPath id="nca-disc"><circle cx="340" cy="340" r="285"/></clipPath>
+    <linearGradient id="nca-blue" x1="80" y1="260" x2="400" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+    <linearGradient id="nca-purple" x1="330" y1="60" x2="620" y2="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+    <linearGradient id="nca-green" x1="60" y1="200" x2="200" y2="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#84CC16"/></linearGradient>
+    <linearGradient id="nca-teal" x1="130" y1="420" x2="380" y2="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#0891B2"/></linearGradient>
+    <linearGradient id="nca-orange" x1="320" y1="600" x2="620" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#EA580C"/><stop offset="1" stop-color="#F5B90A"/></linearGradient>
+    <linearGradient id="nca-n" x1="230" y1="240" x2="470" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#C4B5FD"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  </defs>
+
+  <g clip-path="url(#nca-disc)">
+    <circle cx="340" cy="340" r="285" fill="#1E1B8C"/>
+    <ellipse cx="130" cy="330" rx="125" ry="185" transform="rotate(-12 130 330)" fill="url(#nca-green)"/>
+    <ellipse cx="560" cy="330" rx="110" ry="170" fill="#2E1FB8"/>
+    <ellipse cx="470" cy="165" rx="190" ry="105" transform="rotate(28 470 165)" fill="url(#nca-purple)"/>
+    <ellipse cx="225" cy="150" rx="205" ry="105" transform="rotate(-24 225 150)" fill="url(#nca-blue)"/>
+    <ellipse cx="475" cy="540" rx="185" ry="100" transform="rotate(-24 475 540)" fill="url(#nca-orange)"/>
+    <ellipse cx="250" cy="520" rx="165" ry="108" transform="rotate(-16 250 520)" fill="url(#nca-teal)"/>
+    <ellipse cx="335" cy="330" rx="150" ry="125" transform="rotate(-20 335 330)" fill="#0B1440"/>
+  </g>
+
+  <!-- the N ribbon -->
+  <path d="M242 405 L242 290 C242 238 292 232 318 266 L392 372 C414 402 462 392 462 346 L462 258" fill="none" stroke="url(#nca-n)" stroke-width="48" stroke-linejoin="round"/>
+
+  <!-- the six lines of work, in white -->
+  <g fill="#FFFFFF" stroke="#FFFFFF">
+    <!-- education: a graduation cap -->
+    <path d="M250 98 L306 120 L250 142 L194 120 Z" stroke="none"/>
+    <path d="M218 130 L218 152 C236 166 264 166 282 152 L282 130 L250 143 Z" stroke="none"/>
+    <path d="M300 122 L300 152" fill="none" stroke-width="4"/>
+    <!-- AI: a chip -->
+    <rect x="425" y="152" width="62" height="58" rx="6" fill="none" stroke-width="6"/>
+    <path d="M437 152 v-12 M451 152 v-12 M465 152 v-12 M479 152 v-12 M437 210 v12 M451 210 v12 M465 210 v12 M479 210 v12 M425 166 h-12 M425 181 h-12 M425 196 h-12 M487 166 h12 M487 181 h12 M487 196 h12" fill="none" stroke-width="5"/>
+    <text x="456" y="192" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="800" stroke="none">AI</text>
+    <!-- security: a shield with a lock -->
+    <path d="M548 290 L582 304 L582 334 C582 360 566 376 548 384 C530 376 514 360 514 334 L514 304 Z" fill="none" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="535" y="332" width="26" height="22" rx="3" stroke="none"/>
+    <path d="M541 332 v-8 a7 7 0 0 1 14 0 v8" fill="none" stroke-width="5"/>
+    <!-- software: code -->
+    <path d="M412 490 L388 512 L412 534 M470 490 L494 512 L470 534 M452 484 L430 540" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cloud: an upload -->
+    <path d="M200 530 C176 530 170 500 194 494 C194 470 226 462 238 482 C252 466 282 476 280 498 C300 500 300 530 278 530 Z" fill="none" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M237 548 L237 502 M222 516 L237 500 L252 516" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- growth: a bar chart with an arrow -->
+    <rect x="98" y="322" width="13" height="26" stroke="none"/><rect x="118" y="308" width="13" height="40" stroke="none"/>
+    <rect x="138" y="292" width="13" height="56" stroke="none"/><rect x="158" y="274" width="13" height="74" stroke="none"/>
+    <path d="M98 300 C120 296 146 284 170 262 M156 262 L172 260 L170 276" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

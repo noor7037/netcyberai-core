@@ -632,18 +632,6 @@
       }
      },
      {
-      "id": "timber",
-      "text": {
-       "en": "Timber from a forest that is allowed to regrow",
-       "hi": "जंगल की लकड़ी, जिसे फिर उगने दिया जाए"
-      },
-      "bin": "ren",
-      "why": {
-       "en": "Forests renew themselves if we cut slower than they grow.",
-       "hi": "यदि हम जंगल के उगने से धीमे काटें, तो वह स्वयं नया हो जाता है।"
-      }
-     },
-     {
       "id": "coal",
       "text": {
        "en": "Coal",
@@ -678,18 +666,6 @@
        "en": "Minerals and metals are created over long periods and cannot be refilled at our speed.",
        "hi": "खनिज और धातुएँ लंबे समय में बनते हैं और हमारी गति से दोबारा नहीं भरते।"
       }
-     },
-     {
-      "id": "gold",
-      "text": {
-       "en": "Gold",
-       "hi": "सोना"
-      },
-      "bin": "non",
-      "why": {
-       "en": "Gold in the ground is a fixed store.",
-       "hi": "धरती में सोना एक तय भंडार है।"
-      }
      }
     ]
    },
@@ -706,36 +682,27 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Timber is renewable only if one thing is true. Which?",
-      "hi": "लकड़ी तभी नवीकरणीय है जब एक बात सच हो। कौन-सी?"
+      "en": "Coal is non-renewable. Which reason fits?",
+      "hi": "कोयला अनवीकरणीय है। कौन-सा कारण बैठता है?"
      },
      "options": [
       {
        "id": "slow",
-       "en": "We cut trees no faster than the forest regrows",
-       "hi": "हम पेड़ उतनी ही गति से काटें जितनी गति से जंगल फिर उगता है"
+       "en": "It formed over millions of years and cannot be refilled",
+       "hi": "वह लाखों साल में बना और दोबारा नहीं भर सकता"
       },
       {
        "id": "fast",
-       "en": "We cut as fast as we can",
-       "hi": "हम जितनी तेज़ हो सके काटें"
+       "en": "It is burnt as fast as we can burn it",
+       "hi": "हम उसे जितनी तेज़ हो सके जलाते हैं"
       },
       {
        "id": "none",
-       "en": "Nothing, timber is always renewable",
-       "hi": "कुछ नहीं, लकड़ी हमेशा नवीकरणीय है"
+       "en": "Nothing, coal is renewable too",
+       "hi": "कुछ नहीं, कोयला भी नवीकरणीय है"
       }
      ],
      "answer": "slow"
-    },
-    {
-     "kind": "do",
-     "target": "card:timber",
-     "expect": "placed:timber",
-     "say": {
-      "en": "Place the timber card and read why.",
-      "hi": "लकड़ी वाला कार्ड रखो और कारण पढ़ो।"
-     }
     },
     {
      "kind": "do",

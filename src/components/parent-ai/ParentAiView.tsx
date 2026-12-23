@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { useShownRefresh } from '@/components/dashboards/useShownRefresh';
@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { AiToolShell, AiToolEmpty, useOpenAiTab } from '@/components/ai-tools/AiToolShell';
 import type { MessageKey } from '@/lib/i18n';
 
 // Parent AI v1 (docs/25 slice 7n, C196): "What can I do at home?". Choose a guardian and their child; a draft is put
@@ -26,9 +27,10 @@ const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-se
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const MAX = 700;
 
-export function ParentAiView({ shownAbove = false }: { shownAbove?: boolean }) {
+export function ParentAiView({ shownAbove = false, tutor }: { shownAbove?: boolean; tutor?: ReactNode }) {
   const { t, lang } = useT();
   const refreshShown = useShownRefresh(shownAbove);
+  const open = useOpenAiTab('waiting');
   const [answers, setAnswers] = useState<Answer[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
@@ -83,59 +85,16 @@ export function ParentAiView({ shownAbove = false }: { shownAbove?: boolean }) {
   const child = studentId || who?.children[0]?.student_id || '';
   const cite = (s: Source) => (s.kind === 'taught' ? (s.subject ? t('pai.source.taught', { topic: s.topic, subject: s.subject, when: sayDay(s.on) }) : t('pai.source.taughtPlain', { topic: s.topic, when: sayDay(s.on) })) : s.kind === 'homework' ? t('pai.source.homework', { title: s.title, subject: s.subject, when: sayDay(s.due) }) : t('pai.source.followup'));
 
-  return (
-    <div lang={lang} data-parent-ai className="flex flex-col gap-4 text-sm text-slate">
-      {note && <p role="status" data-parent-ai-note className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
-
-      <section data-parent-ai-new className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
-        <div className="flex flex-wrap items-center gap-x-1">
-          <h2 className="text-base font-bold">{t('pai.new.title')}</h2>
-          <InfoTip>{t('pai.new.how')}</InfoTip>
-        </div>
-        {!who ? (
-          <>
-            <Input id="parent-ai-guardian" label={t('pai.new.find')} maxLength={80} value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul className="flex flex-col gap-2">
-              {found.map((g) => (
-                <li key={g.parent_id}>
-                  <button type="button" data-parent-ai-guardian className={`${TAP} w-full text-left`} onClick={() => { setWho(g); setQ(''); setStudentId(''); }}>
-                    {g.name} · {g.children.map((c) => c.name).join(', ')}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <>
-            <p className="flex flex-wrap items-center gap-2">
-              <span className="font-bold">{t('pai.new.for', { guardian: who.name })}</span>
-              <button type="button" className={TAP} onClick={() => setWho(null)}>{t('pai.new.other')}</button>
-            </p>
-            {who.children.length === 0 ? (
-              <p className="rounded-md bg-off-white px-3 py-2">{t('pai.new.noChild')}</p>
-            ) : (
-              <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
-                <Select id="parent-ai-child" label={t('pai.new.child')} value={child} onChange={(e) => setStudentId(e.target.value)}>
-                  {who.children.map((c) => (
-                    <option key={c.student_id} value={c.student_id}>{c.name}{c.class_name ? ` (${c.class_name})` : ''}</option>
-                  ))}
-                </Select>
-                <button type="button" data-parent-ai-draft disabled={busy || !child} className={PRIMARY} onClick={() => void send('/api/app/parent-ai', { studentId: child, parentId: who.parent_id }, () => t('pai.drafted'))}>
-                  {t('pai.new.draft')}
-                </button>
-              </div>
-            )}
-          </>
-        )}
-      </section>
-
+  const waiting = answers.filter((a) => a.status === 'draft');
+  const sent = answers.filter((a) => a.status === 'sent');
+  const list = (rows: Answer[], title: string, empty: ReactNode) => (
       <section className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
-        <h2 className="text-base font-bold">{t('pai.list.title')}</h2>
-        {answers.length === 0 ? (
-          <p data-parent-ai-empty className="rounded-md bg-off-white px-3 py-2">{t('pai.none')}</p>
+        <h2 className="text-base font-bold">{title}</h2>
+        {rows.length === 0 ? (
+          empty
         ) : (
           <ul className="flex flex-col gap-3">
-            {answers.map((a) => {
+            {rows.map((a) => {
               const text = words[a.answer_id] ?? a.body;
               return (
                 <li key={a.answer_id} data-answer={a.status} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3">
@@ -178,6 +137,73 @@ export function ParentAiView({ shownAbove = false }: { shownAbove?: boolean }) {
           </ul>
         )}
       </section>
+  );
+  return (
+    <div lang={lang} data-parent-ai className="flex flex-col gap-4 text-sm text-slate">
+      {note && <p role="status" data-parent-ai-note className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
+
+      <AiToolShell
+        id="pai"
+        line={t('c578i.line.pai')}
+        label={t('c578i.tabs.pai')}
+        stats={[
+          { id: 'waiting', label: t('c578i.pai.waiting'), value: waiting.length, tab: 'waiting', attention: waiting.length > 0 },
+          { id: 'sent', label: t('c578i.pai.sent'), value: sent.length, tab: 'sent' },
+        ]}
+        tabs={[
+          { id: 'waiting', label: t('c578i.pai.waitingTab'), count: waiting.length, content: (
+            <>
+              {list(waiting, t('c578i.pai.waitingTitle'), <AiToolEmpty title={t('c578i.pai.noneWaiting')} step={t('c578i.pai.noneWaitingStep')} action={<button type="button" data-parent-ai-open className={PRIMARY} onClick={() => open('new')}>{t('pai.new.title')}</button>} />)}
+            </>
+          ) },
+          { id: 'new', label: t('pai.new.title'), content: (
+      <section data-parent-ai-new className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
+        <div className="flex flex-wrap items-center gap-x-1">
+          <h2 className="text-base font-bold">{t('pai.new.title')}</h2>
+          <InfoTip>{t('pai.new.how')}</InfoTip>
+        </div>
+        {!who ? (
+          <>
+            <Input id="parent-ai-guardian" label={t('pai.new.find')} maxLength={80} value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul className="flex flex-col gap-2">
+              {found.map((g) => (
+                <li key={g.parent_id}>
+                  <button type="button" data-parent-ai-guardian className={`${TAP} w-full text-left`} onClick={() => { setWho(g); setQ(''); setStudentId(''); }}>
+                    {g.name} · {g.children.map((c) => c.name).join(', ')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <p className="flex flex-wrap items-center gap-2">
+              <span className="font-bold">{t('pai.new.for', { guardian: who.name })}</span>
+              <button type="button" className={TAP} onClick={() => setWho(null)}>{t('pai.new.other')}</button>
+            </p>
+            {who.children.length === 0 ? (
+              <p className="rounded-md bg-off-white px-3 py-2">{t('pai.new.noChild')}</p>
+            ) : (
+              <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+                <Select id="parent-ai-child" label={t('pai.new.child')} value={child} onChange={(e) => setStudentId(e.target.value)}>
+                  {who.children.map((c) => (
+                    <option key={c.student_id} value={c.student_id}>{c.name}{c.class_name ? ` (${c.class_name})` : ''}</option>
+                  ))}
+                </Select>
+                <button type="button" data-parent-ai-draft disabled={busy || !child} className={PRIMARY} onClick={() => void send('/api/app/parent-ai', { studentId: child, parentId: who.parent_id }, () => t('pai.drafted'))}>
+                  {t('pai.new.draft')}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+          ) },
+          { id: 'sent', label: t('c578i.pai.sentTab'), count: sent.length, content: list(sent, t('c578i.pai.sentTab'), <p data-parent-ai-empty className="rounded-md bg-off-white px-3 py-2">{t('pai.none')}</p>) },
+          ...(tutor ? [{ id: 'tutor', label: t('c578i.pai.tutorTab'), content: tutor }] : []),
+        ]}
+      />
     </div>
   );
 }

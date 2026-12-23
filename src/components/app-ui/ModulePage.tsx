@@ -6,6 +6,8 @@ import { ShowMeHow } from '@/components/app-shell/ShowMeHow';
 import type { TourId } from '@/lib/contracts/tours';
 import { Breadcrumbs } from './Breadcrumbs';
 import { PageBanner } from './PageHeader';
+import { ConsoleTitle } from './ConsoleTitle';
+import { ModuleIcon } from './ModuleIcon';
 import type { Crumb } from '@/lib/nav/breadcrumbs';
 
 // The one layout every working screen shares (docs/19 rule 1): learn one
@@ -49,6 +51,7 @@ export function ModulePage({
   help,
   tour,
   crumbs,
+  compact = false,
   children,
 }: {
   moduleId?: ModuleId;
@@ -69,6 +72,8 @@ export function ModulePage({
   help?: string; // slug of the Help Center guide for this screen's task
   tour?: TourId; // the first-visit tour of this screen
   crumbs?: Crumb[]; // the named levels between the module and this page; a last one with no href is this page
+  // The Control console's header (C576): one compact row on the page instead of the gradient banner, so the work starts higher up.
+  compact?: boolean;
   children: ReactNode;
 }) {
   const mod = moduleId ? moduleById(moduleId) : null;
@@ -79,6 +84,20 @@ export function ModulePage({
   return (
     <div data-module-page={moduleId ?? 'page'} className="flex flex-col gap-4 p-4 md:p-6">
       <Breadcrumbs current={title} crumbs={crumbs} />
+      {compact ? (
+        <header lang={headerLang} data-page-banner={colour} data-console-header className={`flex flex-wrap items-start justify-between gap-3 ${hideHeaderInPrint ? 'print:hidden' : ''}`}>
+          <div className="flex min-w-0 flex-1 basis-72 items-start gap-3">
+            {glyph && <ModuleIcon name={glyph} tone={colour} size="md" className="mt-1" />}
+            <ConsoleTitle eyebrow={over} title={title} subtitle={purpose} about={about} />
+          </div>
+          {(help || primary) && (
+            <div data-banner-actions className="flex flex-wrap items-center gap-2">
+              {help && <ShowMeHow slug={help} />}
+              {primary && <div data-slot="primary">{primary}</div>}
+            </div>
+          )}
+        </header>
+      ) : (
       <PageBanner
         lang={headerLang}
         className={hideHeaderInPrint ? 'print:hidden' : ''}
@@ -97,6 +116,7 @@ export function ModulePage({
           )
         }
       />
+      )}
       {tour && <FirstVisitTour id={tour} />}
       {more && (
         <div data-slot="more" className="flex flex-wrap items-center gap-2">

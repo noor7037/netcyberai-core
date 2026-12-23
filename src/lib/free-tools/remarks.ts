@@ -210,7 +210,7 @@ export function remarksReport(students: RemarkStudent[], remarks: Record<string,
       `Overall percentage bands for the first sentence: ${bandText(PERFORMANCE_BANDS)}.`,
       `Attendance bands: ${bandText(ATTENDANCE_BANDS)}.`,
     ],
-    disclaimer: 'Every remark is a draft for the teacher to read and edit before it goes on a report card. Made in your browser; nothing is sent to NetCyberAI.',
+    disclaimer: 'Every remark is a draft for the teacher to read and edit before it goes on a report card. Made in your browser; nothing is sent to SchoolingRoot.',
   };
 }
 
