@@ -103,6 +103,11 @@ the ledger, before any price is set. A 500k brief would cost about 30 times as m
 
 ## 7. Decisions for the founder
 
+**Decided (founder, 23 Dec): Vertex AI, and the call stays open to every child while testing (no premium lock).** The
+premium gate of S3 waits until the real cost a minute is measured. Built as C654–C657 (PRs #568–#572).
+
+The questions as first asked:
+
 1. **The Google account.** Live voice needs a paid Google account, for two reasons. The free tier is rate-limited (the
    call's voice already fails about half the time), and under the free tier's terms Google may use what is sent to
    improve its products. Two ways:
