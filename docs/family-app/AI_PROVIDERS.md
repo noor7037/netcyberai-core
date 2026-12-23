@@ -38,7 +38,7 @@ The existing AI platform (`src/lib/ai/platform.ts`) stays as it is. Each feature
 | `copilot.draft`, `content.syllabus_extract` | Teachers, staff | Workers AI | Anthropic, or Gemini if Google confirms |
 | `parent_ai.home_help` | Parents, inside a school app | Workers AI | Same |
 
-**Gemini** is registered (C230-AO, C368). The founder's direction: during testing it may be cleared for children's words only on a **paid-tier key** and only with **synthetic personas**; before a real child's words go to it, Google's written confirmation or another provider. Control's note beside its switch says so.
+**Gemini** is registered (C230-AO, C368). The founder's direction: during testing it may be cleared for children's words only on a **paid-tier key** and only with **synthetic personas**; before a real child's words go to it, Google's written confirmation or another provider. Control's note beside its switch says so. **Pre-production gate (C618):** TEST has it cleared while only test children use it; it is revisited before the first real school.
 
 **Changed in code (C230-U):**
 - New adapters `workers-ai` (text, photos, speech) and `gemini` (text), on one shared Chat Completions core (`src/lib/ai/adapters/chat-completions.ts`).

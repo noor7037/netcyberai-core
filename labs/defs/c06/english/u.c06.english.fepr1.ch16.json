@@ -554,10 +554,19 @@
     {
      "kind": "do",
      "target": "left:flame",
-     "expect": "all-matched",
+     "expect": "matched:flame",
      "say": {
       "en": "Match the remaining pairs.",
       "hi": "बाकी जोड़े मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the pairs.",
+      "hi": "अब बाक़ी जोड़ियाँ मिलाओ।"
      }
     },
     {

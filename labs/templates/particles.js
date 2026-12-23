@@ -30,7 +30,7 @@
     wax: { name: tx('Wax (paraffin)', 'मोम (पैराफ़िन)'), forms: [tx('solid wax', 'ठोस मोम'), tx('molten wax', 'पिघला मोम'), null], mp: 58, bp: null, range: [20, 100], start: 25, step: 1, c: [2.5, 2.9], Lf: 210, col: '#F59E0B',
       note: tx('Paraffin wax melts at about 58 °C. Wax catches fire long before it boils, so this jar only goes up to 100 °C.', 'पैराफ़िन मोम लगभग 58 °C पर पिघलता है। मोम उबलने से बहुत पहले जल उठता है, इसलिए यह जार 100 °C तक ही गर्म होता है।') },
     salt: { name: tx('Common salt', 'साधारण नमक'), forms: [tx('salt crystal', 'नमक का क्रिस्टल'), tx('molten salt', 'पिघला नमक'), tx('salt vapour', 'नमक की वाष्प')], mp: 801, bp: 1465, range: [25, 1600], start: 25, step: 5, c: [0.88, 1.14, 0.6], Lf: 482, Lv: 2930, ions: true, col: '#A78BFA',
-      note: tx('Salt melts at 801 °C and boils at 1465 °C; only a furnace gets this hot. Its particles (sodium and chloride ions) hold each other very strongly.', 'नमक 801 °C पर पिघलता है और 1465 °C पर उबलता है; इतनी गर्मी केवल भट्ठी में मिलती है। इसके कण (सोडियम और क्लोराइड आयन) एक-दूसरे को बहुत मज़बूती से पकड़े रहते हैं।') },
+      note: tx('Salt melts at 801 °C and boils at 1465 °C; only a furnace gets this hot. Its particles (sodium and chloride ions) hold each other very strongly.', 'नमक 801 °C पर पिघलता है और 1465 °C पर उबलता है; इतनी गर्मी सिर्फ़ भट्ठी में मिलती है। इसके कण (सोडियम और क्लोराइड आयन) एक-दूसरे को बहुत मज़बूती से पकड़े रहते हैं।') },
     air: { name: tx('Nitrogen, the main gas in air', 'नाइट्रोजन, हवा की मुख्य गैस'), forms: [tx('solid nitrogen', 'ठोस नाइट्रोजन'), tx('liquid nitrogen', 'द्रव नाइट्रोजन'), tx('nitrogen gas', 'नाइट्रोजन गैस')], mp: -210, bp: -196, range: [-225, -180], start: -220, step: 1, c: [1.5, 2.04, 1.04], Lf: 25.7, Lv: 199, col: '#818CF8',
       note: tx('Air is a mixture of gases. Its main gas, nitrogen, turns liquid below −196 °C and solid below −210 °C.', 'हवा गैसों का मिश्रण है। इसकी मुख्य गैस नाइट्रोजन −196 °C से नीचे द्रव और −210 °C से नीचे ठोस बन जाती है।') },
   };
@@ -79,7 +79,7 @@
     decant: { name: tx('Decantation', 'निथारना'), how: tx('Let the heavy bits settle at the bottom, then gently pour the top layer into another beaker.', 'भारी कणों को तली में बैठने दो, फिर ऊपर की परत को धीरे से दूसरे बीकर में डालो।') },
     evaporate: { name: tx('Evaporation', 'वाष्पन'), how: tx('Heat it in a china dish. The liquid turns into vapour and leaves; what was in it stays behind.', 'इसे चीनी मिट्टी की प्याली में गर्म करो। द्रव वाष्प बनकर उड़ जाता है; उसमें जो था, वह पीछे रह जाता है।') },
     distil: { name: tx('Distillation', 'आसवन'), how: tx('Boil it in a flask, cool the vapour in a condenser and collect the pure liquid.', 'इसे फ़्लास्क में उबालो, वाष्प को संघनित्र में ठंडा करो और शुद्ध द्रव इकट्ठा करो।') },
-    magnet: { name: tx('Magnet', 'चुंबक'), how: tx('Move a magnet over the mixture. Only things made of iron, nickel or cobalt stick to it.', 'मिश्रण के ऊपर चुंबक घुमाओ। केवल लोहे, निकल या कोबाल्ट की चीज़ें उससे चिपकती हैं।') },
+    magnet: { name: tx('Magnet', 'चुंबक'), how: tx('Move a magnet over the mixture. Only things made of iron, nickel or cobalt stick to it.', 'मिश्रण के ऊपर चुंबक घुमाओ। सिर्फ़ लोहे, निकल या कोबाल्ट की चीज़ें उससे चिपकती हैं।') },
     sieve: { name: tx('Sieving', 'चालना (छलनी)'), how: tx('Shake the mixture in a sieve. Small bits fall through the holes; big bits stay on top.', 'मिश्रण को छलनी में हिलाओ। छोटे कण छेदों से नीचे गिरते हैं; बड़े कण ऊपर रह जाते हैं।') },
     chromatography: { name: tx('Chromatography', 'क्रोमैटोग्राफ़ी'), how: tx('Put a dot of ink on paper above the water. Water climbs the paper and carries each colour a different distance.', 'पानी से ऊपर कागज़ पर स्याही का बिंदु लगाओ। पानी कागज़ पर चढ़ता है और हर रंग को अलग दूरी तक ले जाता है।') },
     centrifuge: { name: tx('Centrifuge', 'अपकेंद्रण'), how: tx('Spin the tube very fast. Heavier particles are pushed to the bottom; lighter ones stay on top.', 'नली को बहुत तेज़ घुमाओ। भारी कण तली में चले जाते हैं; हल्के कण ऊपर रहते हैं।') },
@@ -688,7 +688,7 @@
       return dissolvedG() + D.g > maxG() + 1e-9 ? 'sat' : 'going';
     }
     const statusText = (s) => ({
-      empty: tx('Only water so far. Add a spoonful.', 'अभी केवल पानी है। एक चम्मच डालो।'),
+      empty: tx('Only water so far. Add a spoonful.', 'अभी सिर्फ़ पानी है। एक चम्मच डालो।'),
       going: tx('Dissolving…', 'घुल रहा है…'),
       done: tx('All dissolved', 'सब घुल गया'),
       sat: tx('Saturated', 'संतृप्त'),
@@ -1164,7 +1164,7 @@
           ctx.restore();
           glassBeaker(ctx, 250, 110, 390, 396);
           if (t > 0.1) label(ctx, h, api.t(tx('water rises', 'पानी ऊपर चढ़ता है')), 460, fy, { col: '#BAE6FD', size: 12, align: 'left' });
-          label(ctx, h, api.t(tx('start line', 'आरंभ रेखा')), 400, 336, { col: '#CBD5E1', size: 11, align: 'left', weight: 600 });
+          label(ctx, h, api.t(tx('start line', 'शुरुआती रेखा')), 400, 336, { col: '#CBD5E1', size: 11, align: 'left', weight: 600 });
         },
       },
       centrifuge: {

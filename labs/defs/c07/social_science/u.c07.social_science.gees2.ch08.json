@@ -102,15 +102,16 @@
   {
    "id": "c07-social_science-gees2-ch08-deploan",
    "topic": "8.1",
-   "template": "sort",
+   "template": "bankdesk",
    "title": {
-    "en": "Deposit or loan?",
-    "hi": "जमा या ऋण?"
+    "en": "At the bank: deposits and loans",
+    "hi": "बैंक में: जमा और क़र्ज़"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "desk",
+    "desks": [
      {
       "id": "dep",
       "label": {
@@ -126,41 +127,17 @@
       }
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "navdeep",
       "text": {
-       "en": "Navdeep puts Rs 3,000 of his salary in the bank each month",
+       "en": "Navdeep puts ₹3,000 of his salary in the bank each month",
        "hi": "नवदीप हर महीने वेतन के 3,000 रुपये बैंक में रखता है"
       },
-      "bin": "dep",
+      "desk": "dep",
       "why": {
        "en": "Keeping money in the bank is a deposit; it is safer than a cupboard.",
-       "hi": "बैंक में पैसा रखना जमा है; यह अलमारी से अधिक सुरक्षित है।"
-      }
-     },
-     {
-      "id": "interest",
-      "text": {
-       "en": "The bank pays you interest on your money",
-       "hi": "बैंक तुम्हें तुम्हारे पैसे पर ब्याज देता है"
-      },
-      "bin": "dep",
-      "why": {
-       "en": "Banks pay depositors interest so their savings grow.",
-       "hi": "बैंक जमाकर्ताओं को ब्याज देते हैं ताकि बचत बढ़े।"
-      }
-     },
-     {
-      "id": "kept",
-      "text": {
-       "en": "A farmer keeps savings in the bank, not at home",
-       "hi": "किसान बचत घर पर नहीं, बैंक में रखता है"
-      },
-      "bin": "dep",
-      "why": {
-       "en": "The bank keeps the money safe and lets it earn.",
-       "hi": "बैंक पैसा सुरक्षित रखता है और उसे बढ़ने देता है।"
+       "hi": "बैंक में पैसा रखना जमा है; यह अलमारी से ज़्यादा सुरक्षित है।"
       }
      },
      {
@@ -169,10 +146,22 @@
        "en": "A business owner borrows to buy new machinery",
        "hi": "व्यवसायी नई मशीन ख़रीदने के लिए उधार लेता है"
       },
-      "bin": "loan",
+      "desk": "loan",
       "why": {
        "en": "Businesses borrow for machines, raw materials and new products.",
        "hi": "व्यवसाय मशीनों, कच्चे माल और नए उत्पादों के लिए उधार लेते हैं।"
+      }
+     },
+     {
+      "id": "interest",
+      "text": {
+       "en": "The bank pays you interest on your money",
+       "hi": "बैंक तुम्हें तुम्हारे पैसे पर ब्याज देता है"
+      },
+      "desk": "dep",
+      "why": {
+       "en": "Banks pay depositors interest so their savings grow.",
+       "hi": "बैंक जमाकर्ताओं को ब्याज देते हैं ताकि बचत बढ़े।"
       }
      },
      {
@@ -181,10 +170,22 @@
        "en": "A family borrows money to buy a house",
        "hi": "परिवार घर ख़रीदने के लिए उधार लेता है"
       },
-      "bin": "loan",
+      "desk": "loan",
       "why": {
        "en": "Banks lend for specific purposes like buying a house or vehicle.",
        "hi": "बैंक घर या वाहन ख़रीदने जैसे ख़ास कामों के लिए उधार देते हैं।"
+      }
+     },
+     {
+      "id": "kept",
+      "text": {
+       "en": "A farmer keeps savings in the bank, not at home",
+       "hi": "किसान बचत घर पर नहीं, बैंक में रखता है"
+      },
+      "desk": "dep",
+      "why": {
+       "en": "The bank keeps the money safe and lets it earn.",
+       "hi": "बैंक पैसा सुरक्षित रखता है और उसे बढ़ने देता है।"
       }
      },
      {
@@ -193,7 +194,7 @@
        "en": "A student borrows to pay for education",
        "hi": "विद्यार्थी पढ़ाई के लिए उधार लेता है"
       },
-      "bin": "loan",
+      "desk": "loan",
       "why": {
        "en": "Funding education is another purpose of a loan.",
        "hi": "शिक्षा के लिए पैसा जुटाना ऋण का एक और उद्देश्य है।"
@@ -205,7 +206,7 @@
        "en": "Pays back the amount plus interest after some time",
        "hi": "कुछ समय बाद रक़म ब्याज सहित लौटाता है"
       },
-      "bin": "loan",
+      "desk": "loan",
       "why": {
        "en": "A borrower repays the loan along with interest.",
        "hi": "उधार लेने वाला ऋण ब्याज सहित लौटाता है।"
@@ -217,67 +218,71 @@
        "en": "Rima borrows to buy material for her bamboo products",
        "hi": "रीमा बाँस के उत्पादों के लिए सामान ख़रीदने उधार लेती है"
       },
-      "bin": "loan",
+      "desk": "loan",
       "why": {
        "en": "Small businesses borrow so they can make and sell more.",
        "hi": "छोटे व्यवसाय उधार लेते हैं ताकि ज़्यादा बना और बेच सकें।"
       }
      }
-    ]
+    ],
+    "title": {
+     "en": "Deposit or loan?",
+     "hi": "जमा या क़र्ज़?"
+    }
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Banks do two main jobs: they keep people’s savings safe as deposits, and they lend money as loans.",
+      "hi": "बैंक दो मुख्य काम करते हैं: लोगों की बचत को जमा के रूप में सुरक्षित रखते हैं, और क़र्ज़ के रूप में पैसा उधार देते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:dep",
+     "expect": "placed:navdeep",
+     "say": {
+      "en": "Navdeep puts part of his salary in the bank each month. Which counter?",
+      "hi": "नवदीप हर महीने अपनी तनख़्वाह का कुछ हिस्सा बैंक में रखता है। कौन-सा काउंटर?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:loan",
+     "expect": "placed:machine",
+     "say": {
+      "en": "A business owner borrows to buy new machinery.",
+      "hi": "एक व्यापारी नई मशीनें ख़रीदने के लिए उधार लेता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Is it safer to keep your savings in a cupboard or in a bank?",
-      "hi": "बचत अलमारी में रखना ज़्यादा सुरक्षित है या बैंक में?"
+      "en": "The bank pays you interest on your money. Is that about deposits or loans?",
+      "hi": "बैंक तुम्हारे पैसे पर तुम्हें ब्याज देता है। यह जमा की बात है या क़र्ज़ की?"
      },
      "options": [
       {
-       "id": "bank",
-       "en": "In a bank",
-       "hi": "बैंक में"
+       "id": "dep",
+       "en": "Deposits",
+       "hi": "जमा"
       },
       {
-       "id": "cupboard",
-       "en": "In a cupboard",
-       "hi": "अलमारी में"
+       "id": "loan",
+       "en": "Loans",
+       "hi": "क़र्ज़"
       }
      ],
-     "answer": "bank"
+     "answer": "dep"
     },
     {
      "kind": "do",
-     "target": "card:navdeep",
-     "expect": "correct:navdeep",
+     "target": "put:dep",
+     "expect": "placed:interest",
      "say": {
-      "en": "Place Navdeep's card.",
-      "hi": "नवदीप का कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:machine",
-     "expect": "correct:machine",
-     "say": {
-      "en": "Place the machinery card.",
-      "hi": "मशीन वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A bank collects money from people as deposits and lends it to others as loans. Depositors get interest, which helps their savings grow. Borrowers use loans for homes, education and business, and repay with interest. In this way the bank connects people who save with people who need money.",
-      "hi": "बैंक लोगों से जमा के रूप में पैसा लेता है और दूसरों को ऋण के रूप में उधार देता है। जमाकर्ताओं को ब्याज मिलता है, जिससे बचत बढ़ती है। उधार लेने वाले घर, शिक्षा और व्यवसाय के लिए ऋण लेते हैं और ब्याज सहित लौटाते हैं। इस तरह बैंक बचाने वालों को ज़रूरतमंदों से जोड़ता है।"
+      "en": "Send it to the right counter.",
+      "hi": "इसे सही काउंटर पर भेजो।"
      }
     },
     {
@@ -285,47 +290,47 @@
      "items": [
       {
        "q": {
-        "en": "What does a bank do with the money people deposit?",
-        "hi": "लोगों के जमा किए पैसे का बैंक क्या करता है?"
+        "en": "Where does the bank get the money it lends?",
+        "hi": "बैंक उधार देने का पैसा कहाँ से लाता है?"
        },
        "options": [
         {
-         "en": "Keeps it safe and lends part of it as loans",
-         "hi": "उसे सुरक्षित रखता और उसका कुछ भाग ऋण देता है"
+         "en": "Mostly from people’s deposits",
+         "hi": "ज़्यादातर लोगों की जमा राशि से"
         },
         {
-         "en": "Burns it",
-         "hi": "उसे जला देता है"
+         "en": "It prints its own notes",
+         "hi": "अपने नोट छापकर"
         },
         {
-         "en": "Gives it all to the RBI",
-         "hi": "सारा आरबीआई को दे देता है"
+         "en": "From nowhere",
+         "hi": "कहीं से नहीं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Banks lend, but they also keep some reserve money and do not lend all the deposits.",
-        "hi": "बैंक उधार देते हैं पर कुछ रिज़र्व भी रखते हैं और सारी जमा रक़म उधार नहीं देते।"
-       },
        "wrong": [
         "",
         {
-         "en": "Banks use deposits to earn and to lend.",
-         "hi": "बैंक जमा पैसे का उपयोग कमाने और उधार देने में करते हैं।"
+         "en": "Only the Reserve Bank of India issues notes.",
+         "hi": "नोट सिर्फ़ भारतीय रिज़र्व बैंक जारी करता है।"
         },
         {
-         "en": "Banks keep their own accounts and lend to people and businesses.",
-         "hi": "बैंक अपने खाते रखते हैं और लोगों व व्यवसायों को उधार देते हैं।"
+         "en": "Loans come from the savings people keep in the bank.",
+         "hi": "क़र्ज़ उस बचत से आते हैं जो लोग बैंक में रखते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Banks lend out part of the money that depositors keep with them.",
+        "hi": "बैंक जमाकर्ताओं के रखे पैसे का एक हिस्सा उधार देते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask your family if they have borrowed from a bank or kept savings in one. What was the reason?",
-      "hi": "परिवार से पूछो कि क्या उन्होंने बैंक से उधार लिया या बचत रखी। कारण क्या था?"
+      "en": "Sort the rest of the customers.",
+      "hi": "बाक़ी ग्राहकों को छाँटो।"
      }
     }
    ]
@@ -333,15 +338,16 @@
   {
    "id": "c07-social_science-gees2-ch08-accounts",
    "topic": "8.2",
-   "template": "sort",
+   "template": "bankdesk",
    "title": {
-    "en": "Which account suits whom?",
-    "hi": "किसके लिए कौन-सा खाता?"
+    "en": "Savings, current or fixed deposit?",
+    "hi": "बचत, चालू या सावधि जमा?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "desk",
+    "desks": [
      {
       "id": "sav",
       "label": {
@@ -364,29 +370,17 @@
       }
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "student",
       "text": {
        "en": "A student who saves a little every month",
        "hi": "हर महीने थोड़ा बचाने वाला विद्यार्थी"
       },
-      "bin": "sav",
+      "desk": "sav",
       "why": {
        "en": "Savings accounts are for people who save regularly and earn interest.",
        "hi": "बचत खाते नियमित बचत करने वालों के लिए हैं और उन पर ब्याज मिलता है।"
-      }
-     },
-     {
-      "id": "limits",
-      "text": {
-       "en": "Money can be added or taken out, with limits on withdrawals",
-       "hi": "पैसा जमा या निकाल सकते हैं, निकासी की सीमा के साथ"
-      },
-      "bin": "sav",
-      "why": {
-       "en": "Savings accounts limit how often you can withdraw each month.",
-       "hi": "बचत खाते में हर महीने निकासी की संख्या सीमित होती है।"
       }
      },
      {
@@ -395,34 +389,10 @@
        "en": "A trader who pays and receives money many times a day",
        "hi": "व्यापारी जो दिन में कई बार पैसा देता और पाता है"
       },
-      "bin": "cur",
+      "desk": "cur",
       "why": {
        "en": "Current accounts are for businesses and traders with many transactions.",
        "hi": "चालू खाते व्यवसायियों और व्यापारियों के लिए हैं जिनके लेन-देन बहुत होते हैं।"
-      }
-     },
-     {
-      "id": "nolimit",
-      "text": {
-       "en": "No limit on deposits or withdrawals; no interest",
-       "hi": "जमा-निकासी की सीमा नहीं; ब्याज नहीं"
-      },
-      "bin": "cur",
-      "why": {
-       "en": "Current accounts usually earn no interest.",
-       "hi": "चालू खाते पर आम तौर पर ब्याज नहीं मिलता।"
-      }
-     },
-     {
-      "id": "shop",
-      "text": {
-       "en": "A small shop that gets payments all day",
-       "hi": "छोटी दुकान जिसे दिन भर भुगतान मिलता है"
-      },
-      "bin": "cur",
-      "why": {
-       "en": "A shop needs an account that allows frequent transactions.",
-       "hi": "दुकान को ऐसा खाता चाहिए जिसमें बार-बार लेन-देन हो सके।"
       }
      },
      {
@@ -431,22 +401,58 @@
        "en": "A one-time deposit kept for 3 or 5 years",
        "hi": "3 या 5 साल के लिए रखी एकमुश्त जमा"
       },
-      "bin": "fd",
+      "desk": "fd",
       "why": {
        "en": "A fixed deposit is kept for a fixed period.",
        "hi": "सावधि जमा तय अवधि के लिए रखी जाती है।"
       }
      },
      {
+      "id": "limits",
+      "text": {
+       "en": "Money can be added or taken out, with limits on withdrawals",
+       "hi": "पैसा जमा या निकाल सकते हैं, निकासी की सीमा के साथ"
+      },
+      "desk": "sav",
+      "why": {
+       "en": "Savings accounts limit how often you can withdraw each month.",
+       "hi": "बचत खाते में हर महीने निकासी की संख्या सीमित होती है।"
+      }
+     },
+     {
+      "id": "nolimit",
+      "text": {
+       "en": "No limit on deposits or withdrawals; no interest",
+       "hi": "जमा-निकासी की सीमा नहीं; ब्याज नहीं"
+      },
+      "desk": "cur",
+      "why": {
+       "en": "Current accounts usually earn no interest.",
+       "hi": "चालू खाते पर आम तौर पर ब्याज नहीं मिलता।"
+      }
+     },
+     {
       "id": "higher",
       "text": {
        "en": "Interest is usually higher than a savings account",
-       "hi": "ब्याज आम तौर पर बचत खाते से अधिक"
+       "hi": "ब्याज आम तौर पर बचत खाते से ज़्यादा"
       },
-      "bin": "fd",
+      "desk": "fd",
       "why": {
        "en": "Money is locked in for a fixed time, so the bank pays more.",
-       "hi": "पैसा तय समय के लिए बँधा रहता है, इसलिए बैंक अधिक ब्याज देता है।"
+       "hi": "पैसा तय समय के लिए बँधा रहता है, इसलिए बैंक ज़्यादा ब्याज देता है।"
+      }
+     },
+     {
+      "id": "shop",
+      "text": {
+       "en": "A small shop that gets payments all day",
+       "hi": "छोटी दुकान जिसे दिन भर भुगतान मिलता है"
+      },
+      "desk": "cur",
+      "why": {
+       "en": "A shop needs an account that allows frequent transactions.",
+       "hi": "दुकान को ऐसा खाता चाहिए जिसमें बार-बार लेन-देन हो सके।"
       }
      },
      {
@@ -455,20 +461,49 @@
        "en": "Bank returns the original amount plus interest at the end",
        "hi": "अवधि पूरी होने पर बैंक मूलधन ब्याज सहित लौटाता है"
       },
-      "bin": "fd",
+      "desk": "fd",
       "why": {
        "en": "You get your deposit and its interest at the end of the term.",
        "hi": "अवधि के अंत में जमा रक़म और उसका ब्याज मिलता है।"
       }
      }
-    ]
+    ],
+    "title": {
+     "en": "Which account suits them?",
+     "hi": "उनके लिए कौन-सा खाता ठीक है?"
+    }
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Banks offer different accounts for different needs: savings for everyday savers, current for busy businesses, and fixed deposits for money kept untouched for a time.",
+      "hi": "बैंक अलग ज़रूरतों के लिए अलग खाते देते हैं: रोज़ बचत करने वालों के लिए बचत खाता, व्यस्त कारोबार के लिए चालू खाता, और कुछ समय तक न छुए जाने वाले पैसे के लिए सावधि जमा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:sav",
+     "expect": "placed:student",
+     "say": {
+      "en": "A student who saves a little every month.",
+      "hi": "एक विद्यार्थी जो हर महीने थोड़ा बचाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:cur",
+     "expect": "placed:trader",
+     "say": {
+      "en": "A trader who pays and receives money many times a day.",
+      "hi": "एक व्यापारी जो दिन में कई बार पैसे देता-लेता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which account would usually give the highest interest?",
-      "hi": "किस खाते पर आम तौर पर सबसे अधिक ब्याज मिलता है?"
+      "en": "Someone wants to keep a lump sum untouched for 5 years and earn more interest. Which account?",
+      "hi": "कोई एक बड़ी रक़म 5 साल तक बिना छुए रखकर ज़्यादा ब्याज कमाना चाहता है। कौन-सा खाता?"
      },
      "options": [
       {
@@ -486,36 +521,11 @@
     },
     {
      "kind": "do",
-     "target": "card:student",
-     "expect": "correct:student",
+     "target": "put:fd",
+     "expect": "placed:lump",
      "say": {
-      "en": "Place the student card.",
-      "hi": "विद्यार्थी का कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:lump",
-     "expect": "correct:lump",
-     "say": {
-      "en": "Place the one-time deposit card.",
-      "hi": "एकमुश्त जमा वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "There are three common accounts. A savings account is for regular savers and earns interest. A current account is for traders and businesses who make many payments; it usually earns no interest. A fixed deposit holds money for a fixed time and pays higher interest.",
-      "hi": "तीन आम खाते हैं। बचत खाता नियमित बचत करने वालों के लिए है और उस पर ब्याज मिलता है। चालू खाता व्यापारियों और व्यवसायों के लिए है जो कई भुगतान करते हैं; उस पर आम तौर पर ब्याज नहीं मिलता। सावधि जमा पैसा तय समय के लिए रखती है और अधिक ब्याज देती है।"
+      "en": "Send it to the right counter.",
+      "hi": "इसे सही काउंटर पर भेजो।"
      }
     },
     {
@@ -523,83 +533,47 @@
      "items": [
       {
        "q": {
-        "en": "Why does a fixed deposit usually pay higher interest than a savings account?",
-        "hi": "सावधि जमा पर बचत खाते से अधिक ब्याज क्यों मिलता है?"
+        "en": "Which account usually pays no interest?",
+        "hi": "किस खाते पर आम तौर पर ब्याज नहीं मिलता?"
        },
        "options": [
         {
-         "en": "The money stays with the bank for a fixed period",
-         "hi": "पैसा तय अवधि तक बैंक के पास रहता है"
-        },
-        {
-         "en": "Because the bank likes the depositor",
-         "hi": "क्योंकि बैंक को जमाकर्ता पसंद है"
-        },
-        {
-         "en": "Because you can withdraw it anytime",
-         "hi": "क्योंकि कभी भी निकाल सकते हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The bank can use the money for the whole period, so it rewards you with more interest.",
-        "hi": "बैंक पूरी अवधि तक पैसा इस्तेमाल कर सकता है, इसलिए अधिक ब्याज देता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Interest follows rules, not likes.",
-         "hi": "ब्याज नियमों से तय होता है, पसंद से नहीं।"
-        },
-        {
-         "en": "Easy withdrawal is a feature of savings accounts, which pay less.",
-         "hi": "आसान निकासी बचत खाते की ख़ूबी है, जो कम ब्याज देता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which account suits a vegetable trader who deals with money all day?",
-        "hi": "दिन भर पैसे का लेन-देन करने वाले सब्ज़ी व्यापारी के लिए कौन-सा खाता ठीक है?"
-       },
-       "options": [
-        {
-         "en": "A current account",
+         "en": "Current account",
          "hi": "चालू खाता"
         },
         {
-         "en": "A fixed deposit",
-         "hi": "सावधि जमा"
+         "en": "Savings account",
+         "hi": "बचत खाता"
         },
         {
-         "en": "None",
-         "hi": "कोई नहीं"
+         "en": "Fixed deposit",
+         "hi": "सावधि जमा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Current accounts have no limit on how often money is deposited or withdrawn.",
-        "hi": "चालू खाते में जमा-निकासी की संख्या की सीमा नहीं होती।"
-       },
        "wrong": [
         "",
         {
-         "en": "Money in a fixed deposit stays locked for the period.",
-         "hi": "सावधि जमा का पैसा अवधि तक बँधा रहता है।"
+         "en": "Savings accounts pay some interest.",
+         "hi": "बचत खाते पर कुछ ब्याज मिलता है।"
         },
         {
-         "en": "An account keeps business money safe and recorded.",
-         "hi": "खाता व्यवसाय के पैसे को सुरक्षित और दर्ज रखता है।"
+         "en": "Fixed deposits pay the most interest of the three.",
+         "hi": "तीनों में सावधि जमा पर सबसे ज़्यादा ब्याज मिलता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A current account allows unlimited deposits and withdrawals but usually pays no interest.",
+        "hi": "चालू खाते में बिना सीमा जमा और निकासी होती है पर आम तौर पर ब्याज नहीं मिलता।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which account would you open for yourself, and which for your uncle's shop? Say why.",
-      "hi": "अपने लिए कौन-सा खाता खोलोगे, और चाचा की दुकान के लिए कौन-सा? कारण बताओ।"
+      "en": "Sort the rest of the cards.",
+      "hi": "बाक़ी कार्ड छाँटो।"
      }
     }
    ]
@@ -903,38 +877,25 @@
   {
    "id": "c07-social_science-gees2-ch08-passbook",
    "topic": "8.5",
-   "template": "sort",
+   "template": "bankdesk",
    "title": {
-    "en": "Reading a passbook: debit or credit?",
-    "hi": "पासबुक पढ़ना: डेबिट या क्रेडिट?"
+    "en": "Fill in the passbook: credit or debit?",
+    "hi": "पासबुक भरो: क्रेडिट या डेबिट?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "debit",
-      "label": {
-       "en": "Debit (money out)",
-       "hi": "डेबिट (पैसा बाहर)"
-      }
-     },
-     {
-      "id": "credit",
-      "label": {
-       "en": "Credit (money in)",
-       "hi": "क्रेडिट (पैसा अंदर)"
-      }
-     }
-    ],
-    "cards": [
+    "mode": "passbook",
+    "opening": 2000,
+    "rows": [
      {
       "id": "salary",
       "text": {
        "en": "Salary arrives in the account",
-       "hi": "वेतन खाते में आया"
+       "hi": "खाते में तनख़्वाह आई"
       },
-      "bin": "credit",
+      "amount": 12000,
+      "type": "credit",
       "why": {
        "en": "Money coming in is a credit.",
        "hi": "आने वाला पैसा क्रेडिट है।"
@@ -946,70 +907,37 @@
        "en": "Cash taken out at an ATM",
        "hi": "एटीएम से नकद निकाला"
       },
-      "bin": "debit",
+      "amount": 3000,
+      "type": "debit",
       "why": {
        "en": "Money going out is a debit.",
        "hi": "जाने वाला पैसा डेबिट है।"
       }
      },
      {
-      "id": "interest",
+      "id": "bill",
       "text": {
-       "en": "The bank adds interest",
-       "hi": "बैंक ने ब्याज जोड़ा"
+       "en": "Electricity bill paid online",
+       "hi": "बिजली का बिल ऑनलाइन भरा"
       },
-      "bin": "credit",
+      "amount": 1500,
+      "type": "debit",
       "why": {
-       "en": "Interest paid by the bank is money coming in.",
-       "hi": "बैंक का दिया ब्याज आने वाला पैसा है।"
-      }
-     },
-     {
-      "id": "rent",
-      "text": {
-       "en": "Rent paid by cheque",
-       "hi": "चेक से किराया दिया"
-      },
-      "bin": "debit",
-      "why": {
-       "en": "A cheque payment takes money out of your account.",
-       "hi": "चेक का भुगतान खाते से पैसा निकालता है।"
+       "en": "Paying a bill takes money out.",
+       "hi": "बिल भरने से पैसा जाता है।"
       }
      },
      {
       "id": "scholar",
       "text": {
        "en": "A scholarship is paid into the account",
-       "hi": "छात्रवृत्ति खाते में आई"
+       "hi": "खाते में छात्रवृत्ति आई"
       },
-      "bin": "credit",
+      "amount": 2000,
+      "type": "credit",
       "why": {
-       "en": "Scholarships come as direct credits.",
-       "hi": "छात्रवृत्ति सीधे क्रेडिट के रूप में आती है।"
-      }
-     },
-     {
-      "id": "bill",
-      "text": {
-       "en": "Electricity bill paid online",
-       "hi": "बिजली का बिल ऑनलाइन चुकाया"
-      },
-      "bin": "debit",
-      "why": {
-       "en": "Paying a bill sends money out.",
-       "hi": "बिल चुकाने से पैसा बाहर जाता है।"
-      }
-     },
-     {
-      "id": "cashin",
-      "text": {
-       "en": "Cash deposited at the counter",
-       "hi": "काउंटर पर नकद जमा किया"
-      },
-      "bin": "credit",
-      "why": {
-       "en": "A deposit adds money to the account.",
-       "hi": "जमा करने से खाते में पैसा बढ़ता है।"
+       "en": "A scholarship is money in.",
+       "hi": "छात्रवृत्ति आने वाला पैसा है।"
       }
      },
      {
@@ -1018,67 +946,90 @@
        "en": "Money sent to a friend through UPI",
        "hi": "यूपीआई से दोस्त को पैसे भेजे"
       },
-      "bin": "debit",
+      "amount": 500,
+      "type": "debit",
       "why": {
-       "en": "Your account is debited when you send money.",
-       "hi": "पैसे भेजने पर तुम्हारा खाता डेबिट होता है।"
+       "en": "Sending money is a debit.",
+       "hi": "पैसा भेजना डेबिट है।"
+      }
+     },
+     {
+      "id": "interest",
+      "text": {
+       "en": "The bank adds interest",
+       "hi": "बैंक ने ब्याज जोड़ा"
+      },
+      "amount": 120,
+      "type": "credit",
+      "why": {
+       "en": "Interest from the bank is money in.",
+       "hi": "बैंक का ब्याज आने वाला पैसा है।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "A passbook lists every transaction. Money in is a credit; money out is a debit. The balance is what is left.",
+      "hi": "पासबुक हर लेन-देन दिखाती है। आने वाला पैसा क्रेडिट है; जाने वाला डेबिट। बची रक़म बैलेंस है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cr",
+     "expect": "entered:salary",
+     "say": {
+      "en": "Salary arrives: enter it as a credit or a debit.",
+      "hi": "तनख़्वाह आई: इसे क्रेडिट या डेबिट में लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dr",
+     "expect": "entered:atm",
+     "say": {
+      "en": "Cash taken out at an ATM.",
+      "hi": "एटीएम से नकद निकाला।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "When money is taken out of an account, is it called a debit or a credit?",
-      "hi": "खाते से पैसा निकलने को डेबिट कहते हैं या क्रेडिट?"
+      "en": "An electricity bill is paid online. Will the balance go up or down?",
+      "hi": "बिजली का बिल ऑनलाइन भरा। बैलेंस बढ़ेगा या घटेगा?"
      },
      "options": [
       {
-       "id": "debit",
-       "en": "Debit",
-       "hi": "डेबिट"
+       "id": "down",
+       "en": "Down: it is a debit",
+       "hi": "घटेगा: यह डेबिट है"
       },
       {
-       "id": "credit",
-       "en": "Credit",
-       "hi": "क्रेडिट"
+       "id": "up",
+       "en": "Up: it is a credit",
+       "hi": "बढ़ेगा: यह क्रेडिट है"
       }
      ],
-     "answer": "debit"
+     "answer": "down"
     },
     {
      "kind": "do",
-     "target": "card:salary",
-     "expect": "correct:salary",
+     "target": "dr",
+     "expect": "entered:bill",
      "say": {
-      "en": "Place the salary card.",
-      "hi": "वेतन वाला कार्ड रखो।"
+      "en": "Enter the bill.",
+      "hi": "बिल लिखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:atm",
-     "expect": "correct:atm",
+     "target": "cr",
+     "expect": "entered:scholar",
      "say": {
-      "en": "Place the ATM card.",
-      "hi": "एटीएम वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A passbook is a diary of the account that records every receipt and payment. Taking money out is a debit and receiving money is a credit. Keeping such records helps you know your balance, plan spending and spot mistakes or fraud.",
-      "hi": "पासबुक खाते की डायरी है जिसमें हर प्राप्ति और भुगतान दर्ज होता है। पैसा निकालना डेबिट और पैसा पाना क्रेडिट है। ऐसे रिकॉर्ड से शेष राशि पता चलती है, ख़र्च की योजना बनती है और ग़लती या धोखाधड़ी पकड़ी जाती है।"
+      "en": "A scholarship is paid in.",
+      "hi": "छात्रवृत्ति आई।"
      }
     },
     {
@@ -1086,83 +1037,47 @@
      "items": [
       {
        "q": {
-        "en": "Your pocket money comes into your account. In the passbook it appears as:",
-        "hi": "तुम्हारा जेब-ख़र्च खाते में आता है। पासबुक में वह क्या दिखेगा?"
+        "en": "The balance is ₹2,000. ₹500 is sent by UPI. What is the new balance?",
+        "hi": "बैलेंस ₹2,000 है। यूपीआई से ₹500 भेजे। नया बैलेंस क्या है?"
        },
        "options": [
         {
-         "en": "A credit",
-         "hi": "क्रेडिट"
+         "en": "₹1,500",
+         "hi": "1,500 रुपये"
         },
         {
-         "en": "A debit",
-         "hi": "डेबिट"
+         "en": "₹2,500",
+         "hi": "2,500 रुपये"
         },
         {
-         "en": "Nothing",
-         "hi": "कुछ नहीं"
+         "en": "₹500",
+         "hi": "500 रुपये"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Money received into an account is a credit.",
-        "hi": "खाते में पाया गया पैसा क्रेडिट है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A debit is money going out.",
-         "hi": "डेबिट जाने वाला पैसा है।"
+         "en": "Sending money takes it out, so subtract.",
+         "hi": "पैसा भेजने से वह जाता है, इसलिए घटाओ।"
         },
         {
-         "en": "Every receipt is recorded.",
-         "hi": "हर प्राप्ति दर्ज होती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is keeping a record of transactions important?",
-        "hi": "लेन-देन का रिकॉर्ड रखना क्यों ज़रूरी है?"
-       },
-       "options": [
-        {
-         "en": "To know the balance and notice mistakes",
-         "hi": "शेष राशि जानने और ग़लतियाँ पकड़ने के लिए"
-        },
-        {
-         "en": "To hide spending",
-         "hi": "ख़र्च छिपाने के लिए"
-        },
-        {
-         "en": "It is not important",
-         "hi": "यह ज़रूरी नहीं है"
+         "en": "Only ₹500 went out, not ₹1,500.",
+         "hi": "सिर्फ़ ₹500 गए, ₹1,500 नहीं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "A clear record lets you check that every entry is right.",
-        "hi": "साफ़ रिकॉर्ड से तुम जाँच सकते हो कि हर प्रविष्टि सही है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Records make spending visible.",
-         "hi": "रिकॉर्ड ख़र्च को दिखाते हैं।"
-        },
-        {
-         "en": "Without records you cannot spot errors or fraud.",
-         "hi": "रिकॉर्ड के बिना ग़लती या धोखा नहीं पकड़ सकते।"
-        }
-       ]
+        "en": "A debit is subtracted: ₹2,000 − ₹500 = ₹1,500.",
+        "hi": "डेबिट घटाया जाता है: ₹2,000 − ₹500 = ₹1,500।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make a tiny passbook of your own pocket money for one week, with credits and debits.",
-      "hi": "एक हफ़्ते के अपने जेब-ख़र्च की छोटी पासबुक बनाओ, क्रेडिट और डेबिट के साथ।"
+      "en": "Enter the last rows and check the final balance.",
+      "hi": "आख़िरी पंक्तियाँ भरो और आख़िरी बैलेंस देखो।"
      }
     }
    ]
@@ -1170,15 +1085,16 @@
   {
    "id": "c07-social_science-gees2-ch08-rbi",
    "topic": "8.7",
-   "template": "sort",
+   "template": "bankdesk",
    "title": {
-    "en": "RBI or your local bank?",
-    "hi": "आरबीआई या तुम्हारा स्थानीय बैंक?"
+    "en": "The Reserve Bank of India and other banks",
+    "hi": "भारतीय रिज़र्व बैंक और दूसरे बैंक"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "desk",
+    "desks": [
      {
       "id": "rbi",
       "label": {
@@ -1194,53 +1110,17 @@
       }
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "notes",
       "text": {
        "en": "Prints and distributes Indian banknotes",
        "hi": "भारतीय नोट छापता और बँटवाता है"
       },
-      "bin": "rbi",
+      "desk": "rbi",
       "why": {
        "en": "Only the RBI has the sole right to issue currency.",
-       "hi": "मुद्रा जारी करने का एकमात्र अधिकार केवल आरबीआई के पास है।"
-      }
-     },
-     {
-      "id": "rate",
-      "text": {
-       "en": "Fixes the benchmark interest rate",
-       "hi": "मानक ब्याज दर तय करता है"
-      },
-      "bin": "rbi",
-      "why": {
-       "en": "The RBI sets the base rate at which it lends to banks.",
-       "hi": "आरबीआई वह आधार दर तय करता है जिस पर वह बैंकों को उधार देता है।"
-      }
-     },
-     {
-      "id": "bankers",
-      "text": {
-       "en": "Keeps accounts of other banks",
-       "hi": "दूसरे बैंकों के खाते रखता है"
-      },
-      "bin": "rbi",
-      "why": {
-       "en": "It is the banker to banks.",
-       "hi": "यह बैंकों का बैंक है।"
-      }
-     },
-     {
-      "id": "rules",
-      "text": {
-       "en": "Supervises banks and sets rules for them",
-       "hi": "बैंकों की निगरानी करता और उनके नियम बनाता है"
-      },
-      "bin": "rbi",
-      "why": {
-       "en": "As the central bank, it supervises the banking system.",
-       "hi": "केंद्रीय बैंक के रूप में यह बैंकिंग व्यवस्था की निगरानी करता है।"
+       "hi": "मुद्रा जारी करने का एकमात्र अधिकार सिर्फ़ आरबीआई के पास है।"
       }
      },
      {
@@ -1249,10 +1129,22 @@
        "en": "Opens a savings account for you",
        "hi": "तुम्हारे लिए बचत खाता खोलता है"
       },
-      "bin": "bank",
+      "desk": "bank",
       "why": {
        "en": "People and businesses open accounts at banks.",
        "hi": "लोग और व्यवसाय बैंकों में खाते खोलते हैं।"
+      }
+     },
+     {
+      "id": "rate",
+      "text": {
+       "en": "Fixes the benchmark interest rate",
+       "hi": "मानक ब्याज दर तय करता है"
+      },
+      "desk": "rbi",
+      "why": {
+       "en": "The RBI sets the base rate at which it lends to banks.",
+       "hi": "आरबीआई वह आधार दर तय करता है जिस पर वह बैंकों को उधार देता है।"
       }
      },
      {
@@ -1261,10 +1153,22 @@
        "en": "Gives a family a home loan",
        "hi": "परिवार को गृह ऋण देता है"
       },
-      "bin": "bank",
+      "desk": "bank",
       "why": {
        "en": "Banks lend to people and businesses.",
        "hi": "बैंक लोगों और व्यवसायों को उधार देते हैं।"
+      }
+     },
+     {
+      "id": "bankers",
+      "text": {
+       "en": "Keeps accounts of other banks",
+       "hi": "दूसरे बैंकों के खाते रखता है"
+      },
+      "desk": "rbi",
+      "why": {
+       "en": "It is the banker to banks.",
+       "hi": "यह बैंकों का बैंक है।"
       }
      },
      {
@@ -1273,10 +1177,22 @@
        "en": "Issues a debit card to a customer",
        "hi": "ग्राहक को डेबिट कार्ड जारी करता है"
       },
-      "bin": "bank",
+      "desk": "bank",
       "why": {
        "en": "Debit cards come from the customer's own bank.",
        "hi": "डेबिट कार्ड ग्राहक के अपने बैंक से मिलता है।"
+      }
+     },
+     {
+      "id": "rules",
+      "text": {
+       "en": "Supervises banks and sets rules for them",
+       "hi": "बैंकों की निगरानी करता और उनके नियम बनाता है"
+      },
+      "desk": "rbi",
+      "why": {
+       "en": "As the central bank, it supervises the banking system.",
+       "hi": "केंद्रीय बैंक के रूप में यह बैंकिंग व्यवस्था की निगरानी करता है।"
       }
      },
      {
@@ -1285,20 +1201,49 @@
        "en": "Accepts a child's savings",
        "hi": "बच्चे की बचत जमा लेता है"
       },
-      "bin": "bank",
+      "desk": "bank",
       "why": {
        "en": "Banks take deposits from the public.",
        "hi": "बैंक आम जनता से जमा लेते हैं।"
       }
      }
-    ]
+    ],
+    "title": {
+     "en": "Reserve Bank or your bank?",
+     "hi": "रिज़र्व बैंक या तुम्हारा बैंक?"
+    }
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "The Reserve Bank of India (RBI) is the banker to banks. It issues currency notes and sets rules for all banks. Ordinary banks serve people like us.",
+      "hi": "भारतीय रिज़र्व बैंक (आरबीआई) बैंकों का बैंक है। यह नोट जारी करता है और सब बैंकों के लिए नियम बनाता है। आम बैंक हम जैसे लोगों की सेवा करते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:rbi",
+     "expect": "placed:notes",
+     "say": {
+      "en": "Who prints and issues Indian banknotes?",
+      "hi": "भारतीय नोट कौन छापता और जारी करता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:bank",
+     "expect": "placed:open",
+     "say": {
+      "en": "Who opens a savings account for you?",
+      "hi": "तुम्हारा बचत खाता कौन खोलता है?"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Who do you think is the 'banker to banks' in India?",
-      "hi": "भारत में 'बैंकों का बैंक' कौन है?"
+      "en": "Who fixes the benchmark interest rate for the whole country?",
+      "hi": "पूरे देश के लिए आधार ब्याज दर कौन तय करता है?"
      },
      "options": [
       {
@@ -1307,45 +1252,20 @@
        "hi": "भारतीय रिज़र्व बैंक"
       },
       {
-       "id": "shop",
-       "en": "The nearest shop",
-       "hi": "सबसे पास की दुकान"
+       "id": "bank",
+       "en": "The bank near you",
+       "hi": "तुम्हारे पास का बैंक"
       }
      ],
      "answer": "rbi"
     },
     {
      "kind": "do",
-     "target": "card:notes",
-     "expect": "correct:notes",
+     "target": "put:rbi",
+     "expect": "placed:rate",
      "say": {
-      "en": "Place the banknotes card.",
-      "hi": "नोट छापने वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:open",
-     "expect": "correct:open",
-     "say": {
-      "en": "Place the card about opening your account.",
-      "hi": "तुम्हारा खाता खोलने वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Reserve Bank of India, set up in 1935, is India's central bank. It prints currency, fixes the benchmark interest rate, supervises and makes rules for banks, keeps their accounts and lends to banks and to the government. Ordinary banks take deposits, give loans and serve people like you.",
-      "hi": "भारतीय रिज़र्व बैंक की स्थापना 1935 में हुई; यह भारत का केंद्रीय बैंक है। यह मुद्रा छापता है, मानक ब्याज दर तय करता है, बैंकों की निगरानी करता और नियम बनाता है, उनके खाते रखता है और बैंकों व सरकार को उधार देता है। आम बैंक जमा लेते हैं, ऋण देते हैं और तुम जैसे लोगों की सेवा करते हैं।"
+      "en": "Send it to the right desk.",
+      "hi": "इसे सही डेस्क पर भेजो।"
      }
     },
     {
@@ -1353,47 +1273,47 @@
      "items": [
       {
        "q": {
-        "en": "Who has the sole right to issue Indian currency notes?",
-        "hi": "भारतीय नोट जारी करने का एकमात्र अधिकार किसके पास है?"
+        "en": "Why is the RBI called the banker to banks?",
+        "hi": "आरबीआई को बैंकों का बैंक क्यों कहते हैं?"
        },
        "options": [
         {
-         "en": "The RBI",
-         "hi": "आरबीआई"
+         "en": "Banks keep accounts with it and follow its rules",
+         "hi": "बैंक उसमें खाते रखते हैं और उसके नियम मानते हैं"
         },
         {
-         "en": "Every bank",
-         "hi": "हर बैंक"
+         "en": "It gives loans to every family",
+         "hi": "यह हर परिवार को क़र्ज़ देता है"
         },
         {
-         "en": "Any shopkeeper",
-         "hi": "कोई भी दुकानदार"
+         "en": "It runs ATMs in villages",
+         "hi": "यह गाँवों में एटीएम चलाता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "One central authority issues notes so that money is trusted everywhere.",
-        "hi": "एक ही केंद्रीय संस्था नोट जारी करती है ताकि मुद्रा पर हर जगह भरोसा रहे।"
-       },
        "wrong": [
         "",
         {
-         "en": "Commercial banks keep and lend notes but do not print them.",
-         "hi": "सामान्य बैंक नोट रखते और उधार देते हैं, छापते नहीं।"
+         "en": "Families borrow from ordinary banks.",
+         "hi": "परिवार आम बैंकों से उधार लेते हैं।"
         },
         {
-         "en": "Shopkeepers only accept notes.",
-         "hi": "दुकानदार केवल नोट लेते हैं।"
+         "en": "ATMs belong to ordinary banks.",
+         "hi": "एटीएम आम बैंकों के होते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Banks keep their own accounts with the RBI, and it supervises them.",
+        "hi": "बैंक अपने खाते आरबीआई में रखते हैं, और यह उनकी निगरानी करता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a banknote. Find the signature and promise printed on it, and the name of the issuer.",
-      "hi": "किसी नोट को देखो। उस पर छपे हस्ताक्षर और वचन तथा जारीकर्ता का नाम ढूँढो।"
+      "en": "Sort the remaining jobs.",
+      "hi": "बाक़ी काम छाँटो।"
      }
     }
    ]
@@ -1401,146 +1321,106 @@
   {
    "id": "c07-social_science-gees2-ch08-cheque",
    "topic": "8.8",
-   "template": "match",
+   "template": "bankdesk",
    "title": {
-    "en": "Filling in a cheque",
-    "hi": "चेक भरना"
+    "en": "Fill in a cheque",
+    "hi": "चेक भरो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
-     {
-      "id": "date",
-      "left": {
-       "en": "Date",
-       "hi": "तारीख़"
-      },
-      "right": {
-       "en": "The day on which you wish to issue the cheque",
-       "hi": "वह दिन जब तुम चेक जारी करना चाहते हो"
-      },
-      "why": {
-       "en": "The date shows when the cheque is issued.",
-       "hi": "तारीख़ बताती है कि चेक कब जारी हुआ।"
-      }
-     },
-     {
-      "id": "payee",
-      "left": {
-       "en": "Pay (payee)",
-       "hi": "भुगतान पाने वाले का नाम"
-      },
-      "right": {
-       "en": "The name of the person you want to pay",
-       "hi": "जिस व्यक्ति को भुगतान करना है उसका नाम"
-      },
-      "why": {
-       "en": "Only that person can receive the money.",
-       "hi": "पैसा वही व्यक्ति पा सकता है।"
-      }
-     },
-     {
-      "id": "words",
-      "left": {
-       "en": "Amount in words",
-       "hi": "शब्दों में रक़म"
-      },
-      "right": {
-       "en": "The sum written in words, such as five thousand rupees",
-       "hi": "शब्दों में लिखी रक़म, जैसे पाँच हज़ार रुपये"
-      },
-      "why": {
-       "en": "Writing it twice helps avoid mistakes.",
-       "hi": "दो बार लिखने से ग़लती से बचाव होता है।"
-      }
-     },
-     {
-      "id": "figures",
-      "left": {
-       "en": "Amount in figures",
-       "hi": "अंकों में रक़म"
-      },
-      "right": {
-       "en": "The same sum written in numbers",
-       "hi": "वही रक़म अंकों में"
-      },
-      "why": {
-       "en": "It must match the words exactly.",
-       "hi": "यह शब्दों से ठीक मिलनी चाहिए।"
-      }
-     },
-     {
-      "id": "sign",
-      "left": {
-       "en": "Signature",
-       "hi": "हस्ताक्षर"
-      },
-      "right": {
-       "en": "Where the account holder signs to approve the payment",
-       "hi": "जहाँ खाताधारक भुगतान की मंज़ूरी के लिए हस्ताक्षर करता है"
-      },
-      "why": {
-       "en": "The signature shows that the account holder agreed.",
-       "hi": "हस्ताक्षर दिखाता है कि खाताधारक ने सहमति दी है।"
-      }
-     }
-    ]
+    "mode": "cheque",
+    "payee": {
+     "en": "Ravi Kumar",
+     "hi": "रवि कुमार"
+    },
+    "amount": 2500,
+    "words": {
+     "en": "Two thousand five hundred rupees",
+     "hi": "दो हज़ार पाँच सौ रुपये"
+    },
+    "date": "15-01-2027"
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "A cheque is a written order to your bank to pay someone from your account. This is a pretend cheque for practice.",
+      "hi": "चेक तुम्हारे बैंक को लिखा आदेश है कि तुम्हारे खाते से किसी को पैसे दे। यह अभ्यास के लिए नक़ली चेक है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "field:date",
+     "expect": "filled:date",
+     "say": {
+      "en": "Fill in the date.",
+      "hi": "तारीख़ भरो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "field:payee",
+     "expect": "filled:payee",
+     "say": {
+      "en": "Fill in the name of the person to be paid.",
+      "hi": "जिसे पैसे देने हैं उसका नाम भरो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "To pay Rs 5,000 to a friend by cheque, what must you write besides the amount?",
-      "hi": "चेक से दोस्त को 5,000 रुपये देने के लिए रक़म के अलावा क्या लिखना होगा?"
+      "en": "Why is the amount written in both words and figures?",
+      "hi": "रक़म शब्दों और अंकों, दोनों में क्यों लिखी जाती है?"
      },
      "options": [
       {
-       "id": "name",
-       "en": "Date, your friend's name and your signature",
-       "hi": "तारीख़, दोस्त का नाम और तुम्हारे हस्ताक्षर"
+       "id": "safe",
+       "en": "So no one can change it easily",
+       "hi": "ताकि कोई उसे आसानी से बदल न सके"
       },
       {
-       "id": "none",
-       "en": "Nothing else",
-       "hi": "और कुछ नहीं"
+       "id": "pretty",
+       "en": "To make it look nice",
+       "hi": "ताकि सुंदर लगे"
       }
      ],
-     "answer": "name"
+     "answer": "safe"
     },
     {
      "kind": "do",
-     "target": "left:payee",
-     "expect": "matched:payee",
+     "target": "field:words",
+     "expect": "filled:words",
      "say": {
-      "en": "Match the payee line.",
-      "hi": "भुगतान पाने वाले की पंक्ति को मिलाओ।"
+      "en": "Write the amount in words.",
+      "hi": "रक़म शब्दों में लिखो।"
      }
     },
     {
      "kind": "do",
-     "target": "left:sign",
-     "expect": "matched:sign",
+     "target": "field:figures",
+     "expect": "filled:figures",
      "say": {
-      "en": "Match the signature.",
-      "hi": "हस्ताक्षर को मिलाओ।"
+      "en": "Write the amount in figures.",
+      "hi": "रक़म अंकों में लिखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "field:sign",
+     "expect": "filled:sign",
      "say": {
-      "en": "Match the rest and press check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Add the account holder’s signature.",
+      "hi": "खाताधारक के हस्ताक्षर जोड़ो।"
      }
     },
     {
-     "kind": "explain",
+     "kind": "do",
+     "target": "present",
+     "expect": "paid",
      "say": {
-      "en": "A cheque is a paper order to the bank to pay money from your account. You write the date, the payee's name, the amount in words and in numbers, and sign. The receiver deposits it, and the amount is debited from your account and credited to theirs. It takes time because it needs a visit to the bank, while electronic payments are instant.",
-      "hi": "चेक बैंक को लिखित आदेश है कि तुम्हारे खाते से पैसा दिया जाए। तुम तारीख़, पाने वाले का नाम, शब्दों और अंकों में रक़म लिखते हो और हस्ताक्षर करते हो। पाने वाला उसे जमा करता है और रक़म तुम्हारे खाते से डेबिट होकर उसके खाते में क्रेडिट होती है। इसमें समय लगता है क्योंकि बैंक जाना पड़ता है, जबकि इलेक्ट्रॉनिक भुगतान तुरंत होते हैं।"
+      "en": "Present the cheque at the bank.",
+      "hi": "चेक बैंक में जमा करो।"
      }
     },
     {
@@ -1548,83 +1428,47 @@
      "items": [
       {
        "q": {
-        "en": "Why should the amount in words and in figures match?",
-        "hi": "शब्दों और अंकों की रक़म क्यों मिलनी चाहिए?"
+        "en": "What happens if the cheque has no signature?",
+        "hi": "अगर चेक पर हस्ताक्षर न हों तो क्या होगा?"
        },
        "options": [
         {
-         "en": "To avoid mistakes or tampering",
-         "hi": "ग़लती या हेरफेर से बचने के लिए"
+         "en": "The bank will not pay it",
+         "hi": "बैंक भुगतान नहीं करेगा"
         },
         {
-         "en": "Only for decoration",
-         "hi": "केवल सजावट के लिए"
+         "en": "The bank pays anyway",
+         "hi": "बैंक फिर भी भुगतान करेगा"
         },
         {
-         "en": "Because the bank likes long cheques",
-         "hi": "क्योंकि बैंक को लंबा चेक पसंद है"
+         "en": "The amount doubles",
+         "hi": "रक़म दोगुनी हो जाएगी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Two matching entries make it hard to change the amount or make an error.",
-        "hi": "दो मेल खाती प्रविष्टियाँ रक़म बदलना या ग़लती करना कठिन बनाती हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "It has a real safety purpose.",
-         "hi": "इसका असली सुरक्षा-उद्देश्य है।"
+         "en": "The signature is the account holder’s approval.",
+         "hi": "हस्ताक्षर खाताधारक की मंज़ूरी है।"
         },
         {
-         "en": "Banks care about accuracy, not length.",
-         "hi": "बैंक को सटीकता चाहिए, लंबाई नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "When Rohan deposits your cheque, what happens to the money?",
-        "hi": "जब रोहन तुम्हारा चेक जमा करता है तो पैसे का क्या होता है?"
-       },
-       "options": [
-        {
-         "en": "It is debited from your account and credited to his",
-         "hi": "तुम्हारे खाते से डेबिट होकर उसके खाते में क्रेडिट होता है"
-        },
-        {
-         "en": "It disappears",
-         "hi": "ग़ायब हो जाता है"
-        },
-        {
-         "en": "It is added to both accounts",
-         "hi": "दोनों खातों में जुड़ जाता है"
+         "en": "Nothing doubles on a cheque.",
+         "hi": "चेक पर कुछ दोगुना नहीं होता।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "The amount moves from the payer's account to the receiver's.",
-        "hi": "रक़म देने वाले के खाते से पाने वाले के खाते में जाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Money is transferred, not destroyed.",
-         "hi": "पैसा स्थानांतरित होता है, नष्ट नहीं।"
-        },
-        {
-         "en": "It leaves one account and enters the other.",
-         "hi": "वह एक खाते से निकलकर दूसरे में जाता है।"
-        }
-       ]
+        "en": "The bank checks the signature before paying; without it, the cheque is not valid.",
+        "hi": "बैंक भुगतान से पहले हस्ताक्षर जाँचता है; इसके बिना चेक मान्य नहीं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Practise filling in a cheque for Rs 2,500 on paper. Check that words and numbers match.",
-      "hi": "काग़ज़ पर 2,500 रुपये का चेक भरने का अभ्यास करो। जाँचो कि शब्द और अंक मिलते हैं।"
+      "en": "Press Again and try presenting the cheque with a field missing.",
+      "hi": "दोबारा दबाओ और कोई ख़ाना ख़ाली छोड़कर चेक जमा करके देखो।"
      }
     }
    ]
@@ -1632,103 +1476,96 @@
   {
    "id": "c07-social_science-gees2-ch08-upi",
    "topic": "8.9",
-   "template": "sequence",
+   "template": "bankdesk",
    "title": {
-    "en": "A UPI payment, step by step",
-    "hi": "यूपीआई भुगतान, चरण दर चरण"
+    "en": "Paying by UPI, step by step",
+    "hi": "यूपीआई से भुगतान, कदम दर कदम"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "scan",
-      "text": {
-       "en": "Kumar scans Piyush's QR code, types the amount and his UPI PIN",
-       "hi": "कुमार पीयूष का क्यूआर कोड स्कैन करता है, रक़म और अपना यूपीआई पिन डालता है"
-      }
-     },
-     {
-      "id": "app",
-      "text": {
-       "en": "The app sends a payment request to Kumar's bank",
-       "hi": "ऐप कुमार के बैंक को भुगतान का अनुरोध भेजता है"
-      }
-     },
-     {
-      "id": "npci",
-      "text": {
-       "en": "The bank forwards the request to NPCI",
-       "hi": "बैंक अनुरोध एनपीसीआई को भेजता है"
-      }
-     },
-     {
-      "id": "check",
-      "text": {
-       "en": "NPCI checks the PIN and processes the transfer",
-       "hi": "एनपीसीआई पिन जाँचता है और लेन-देन पूरा करता है"
-      }
-     },
-     {
-      "id": "bank2",
-      "text": {
-       "en": "Piyush's bank receives the funds",
-       "hi": "पीयूष के बैंक को रक़म मिलती है"
-      }
-     },
-     {
-      "id": "done",
-      "text": {
-       "en": "Piyush sees the money in his account",
-       "hi": "पीयूष को अपने खाते में पैसे दिखते हैं"
-      }
-     }
-    ]
+    "mode": "upi",
+    "payer": {
+     "en": "Kumar",
+     "hi": "कुमार"
+    },
+    "payee": {
+     "en": "Piyush",
+     "hi": "पीयूष"
+    },
+    "amount": 250
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "UPI lets people send money from one bank account to another in seconds, using a phone.",
+      "hi": "यूपीआई से लोग फ़ोन से कुछ ही पल में एक बैंक खाते से दूसरे में पैसे भेज सकते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:scan",
+     "expect": "did:scan",
+     "say": {
+      "en": "Kumar scans Piyush’s QR code.",
+      "hi": "कुमार पीयूष का क्यूआर कोड स्कैन करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:amount",
+     "expect": "did:amount",
+     "say": {
+      "en": "He types the amount.",
+      "hi": "वह रक़म लिखता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:check",
+     "expect": "did:check",
+     "say": {
+      "en": "He checks the name and amount carefully.",
+      "hi": "वह नाम और रक़म ध्यान से जाँचता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "In a UPI payment, who checks that the PIN is right before the money moves?",
-      "hi": "यूपीआई भुगतान में पैसा जाने से पहले पिन सही है, यह कौन जाँचता है?"
+      "en": "Who should know Kumar’s UPI PIN?",
+      "hi": "कुमार का यूपीआई पिन किसे पता होना चाहिए?"
      },
      "options": [
       {
-       "id": "npci",
-       "en": "NPCI",
-       "hi": "एनपीसीआई"
+       "id": "only",
+       "en": "Only Kumar",
+       "hi": "सिर्फ़ कुमार"
       },
       {
-       "id": "shop",
-       "en": "The shopkeeper",
-       "hi": "दुकानदार"
+       "id": "friend",
+       "en": "Kumar and his friends",
+       "hi": "कुमार और उसके दोस्त"
       }
      ],
-     "answer": "npci"
+     "answer": "only"
     },
     {
      "kind": "do",
-     "target": "item:scan",
-     "expect": "placed:scan",
+     "target": "step:pin",
+     "expect": "did:pin",
      "say": {
-      "en": "Place the first step: Kumar scans the QR code.",
-      "hi": "पहला चरण रखो: कुमार क्यूआर कोड स्कैन करता है।"
+      "en": "He enters his secret PIN.",
+      "hi": "वह अपना गुप्त पिन डालता है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "pay",
+     "expect": "paid",
      "say": {
-      "en": "Put all the steps in order and press check.",
-      "hi": "सारे चरण क्रम में लगाओ और जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "UPI, launched in 2016 by NPCI, lets money move from one bank account to another in seconds using a phone number or QR code. The buyer's app asks the buyer's bank, the request goes to NPCI which verifies the PIN, and the seller's bank receives the money. It reduced cash use and works in many languages.",
-      "hi": "यूपीआई 2016 में एनपीसीआई ने शुरू किया; इससे फ़ोन नंबर या क्यूआर कोड से कुछ सेकंड में एक बैंक खाते से दूसरे में पैसा जाता है। ख़रीदार का ऐप उसके बैंक से अनुरोध करता है, अनुरोध एनपीसीआई तक जाता है जो पिन जाँचता है, और विक्रेता के बैंक को पैसा मिलता है। इससे नकद का उपयोग घटा और यह कई भाषाओं में चलता है।"
+      "en": "Press Pay and watch the money travel through the banks.",
+      "hi": "भुगतान दबाओ और पैसे को बैंकों से होकर जाते देखो।"
      }
     },
     {
@@ -1736,83 +1573,47 @@
      "items": [
       {
        "q": {
-        "en": "Why is UPI called convenient compared with a cheque?",
-        "hi": "चेक की तुलना में यूपीआई सुविधाजनक क्यों कहलाता है?"
+        "en": "Which organisation connects the banks so that UPI works?",
+        "hi": "कौन-सी संस्था बैंकों को जोड़ती है ताकि यूपीआई चले?"
        },
        "options": [
         {
-         "en": "The transfer is instant and needs no visit to the bank",
-         "hi": "लेन-देन तुरंत होता है और बैंक जाने की ज़रूरत नहीं"
+         "en": "NPCI",
+         "hi": "एनपीसीआई"
         },
         {
-         "en": "It needs paper and a pen",
-         "hi": "इसमें काग़ज़ और क़लम चाहिए"
+         "en": "The post office",
+         "hi": "डाकघर"
         },
         {
-         "en": "It takes several days",
-         "hi": "इसमें कई दिन लगते हैं"
+         "en": "The stock exchange",
+         "hi": "शेयर बाज़ार"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A cheque must be physically deposited and cleared. UPI moves money at once.",
-        "hi": "चेक को ख़ुद जमा कराना और पास कराना पड़ता है। यूपीआई पैसा तुरंत भेजता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Paper is for cheques, not UPI.",
-         "hi": "काग़ज़-क़लम चेक के लिए हैं, यूपीआई के लिए नहीं।"
+         "en": "The post office is a separate service.",
+         "hi": "डाकघर अलग सेवा है।"
         },
         {
-         "en": "UPI is quick; slowness belongs to cheques.",
-         "hi": "यूपीआई तेज़ है; धीमापन चेक में है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Whom should you share your UPI PIN with?",
-        "hi": "अपना यूपीआई पिन तुम किसे बताओगे?"
-       },
-       "options": [
-        {
-         "en": "Nobody",
-         "hi": "किसी को नहीं"
-        },
-        {
-         "en": "A caller from 'the bank'",
-         "hi": "'बैंक' से आए फ़ोन करने वाले को"
-        },
-        {
-         "en": "Any friend who asks",
-         "hi": "माँगने वाले किसी भी दोस्त को"
+         "en": "The stock exchange is for buying and selling shares.",
+         "hi": "शेयर बाज़ार शेयर ख़रीदने-बेचने के लिए है।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "The PIN is a secret that protects your money; no genuine bank asks for it.",
-        "hi": "पिन तुम्हारे पैसे की रक्षा करने वाला रहस्य है; असली बैंक उसे कभी नहीं माँगता।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Fraudsters pretend to be from the bank to get your PIN.",
-         "hi": "ठग बैंक वाले बनकर तुम्हारा पिन लेना चाहते हैं।"
-        },
-        {
-         "en": "Even friends should not know your PIN.",
-         "hi": "दोस्तों को भी तुम्हारा पिन नहीं पता होना चाहिए।"
-        }
-       ]
+        "en": "The National Payments Corporation of India (NPCI) runs UPI and links the banks.",
+        "hi": "भारतीय राष्ट्रीय भुगतान निगम (एनपीसीआई) यूपीआई चलाता है और बैंकों को जोड़ता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Trace a UPI payment at a vegetable stall near you. Which banks and which systems are involved?",
-      "hi": "अपने पास की सब्ज़ी की दुकान पर यूपीआई भुगतान को ध्यान से देखो। कौन-से बैंक और कौन-सी व्यवस्थाएँ जुड़ी हैं?"
+      "en": "Press Again and pay once more.",
+      "hi": "दोबारा दबाओ और फिर से भुगतान करो।"
      }
     }
    ]
@@ -1820,131 +1621,92 @@
   {
    "id": "c07-social_science-gees2-ch08-shares",
    "topic": "8.10",
-   "template": "match",
+   "template": "bankdesk",
    "title": {
-    "en": "Shares and the stock market",
-    "hi": "शेयर और शेयर बाज़ार"
+    "en": "A share is a piece of a company",
+    "hi": "शेयर कंपनी का एक टुकड़ा है"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "share",
-      "left": {
-       "en": "Share",
-       "hi": "शेयर"
-      },
-      "right": {
-       "en": "A part-ownership in a company",
-       "hi": "किसी कंपनी में आंशिक स्वामित्व"
-      },
-      "why": {
-       "en": "If a company is a big chapati, a share is one piece.",
-       "hi": "यदि कंपनी बड़ी रोटी है तो शेयर उसका एक टुकड़ा है।"
-      }
-     },
-     {
-      "id": "exchange",
-      "left": {
-       "en": "Stock exchange",
-       "hi": "शेयर बाज़ार (स्टॉक एक्सचेंज)"
-      },
-      "right": {
-       "en": "A marketplace where shares are bought and sold",
-       "hi": "वह बाज़ार जहाँ शेयर ख़रीदे-बेचे जाते हैं"
-      },
-      "why": {
-       "en": "The Bombay Stock Exchange began in 1875.",
-       "hi": "बॉम्बे स्टॉक एक्सचेंज 1875 में शुरू हुआ।"
-      }
-     },
-     {
-      "id": "boom",
-      "left": {
-       "en": "Market boom",
-       "hi": "बाज़ार में उछाल"
-      },
-      "right": {
-       "en": "Prices of many companies' shares rise together",
-       "hi": "कई कंपनियों के शेयरों के दाम साथ बढ़ते हैं"
-      },
-      "why": {
-       "en": "A broad rise in share prices is called a boom.",
-       "hi": "शेयर दामों में व्यापक वृद्धि को उछाल कहते हैं।"
-      }
-     },
-     {
-      "id": "crash",
-      "left": {
-       "en": "Market crash",
-       "hi": "बाज़ार में गिरावट"
-      },
-      "right": {
-       "en": "Prices of many companies' shares fall together",
-       "hi": "कई कंपनियों के शेयरों के दाम साथ गिरते हैं"
-      },
-      "why": {
-       "en": "A broad fall in share prices is a crash.",
-       "hi": "शेयर दामों में व्यापक गिरावट को गिरावट या क्रैश कहते हैं।"
-      }
-     }
-    ]
+    "mode": "shares",
+    "company": {
+     "en": "Chapati Foods (pretend)",
+     "hi": "चपाती फ़ूड्स (नक़ली)"
+    },
+    "pieces": 10,
+    "price": 100,
+    "cash": 300
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Think of a company as a big chapati cut into pieces. Each piece is a share. Owning a share means owning a small part of the company.",
+      "hi": "कंपनी को टुकड़ों में कटी एक बड़ी चपाती समझो। हर टुकड़ा एक शेयर है। शेयर रखने का मतलब कंपनी का छोटा हिस्सा रखना है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "buy",
+     "expect": "bought",
+     "say": {
+      "en": "Buy one share with your pretend money.",
+      "hi": "अपने नक़ली पैसों से एक शेयर ख़रीदो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "You buy a share of a company. What do you become?",
-      "hi": "तुम किसी कंपनी का शेयर ख़रीदते हो। तुम क्या बन जाते हो?"
+      "en": "The company has a very good year. What happens to the share price?",
+      "hi": "कंपनी का साल बहुत अच्छा रहा। शेयर के दाम का क्या होगा?"
      },
      "options": [
       {
-       "id": "owner",
-       "en": "A part-owner of the company",
-       "hi": "कंपनी के आंशिक मालिक"
+       "id": "up",
+       "en": "It usually rises",
+       "hi": "आम तौर पर बढ़ता है"
       },
       {
-       "id": "worker",
-       "en": "Its permanent manager",
-       "hi": "उसके स्थायी प्रबंधक"
+       "id": "down",
+       "en": "It always falls",
+       "hi": "हमेशा गिरता है"
       }
      ],
-     "answer": "owner"
+     "answer": "up"
     },
     {
      "kind": "do",
-     "target": "left:share",
-     "expect": "matched:share",
+     "target": "news:good",
+     "expect": "rose",
      "say": {
-      "en": "Match 'Share' to its meaning.",
-      "hi": "'शेयर' को उसके अर्थ से मिलाओ।"
+      "en": "Good news arrives. Watch the price.",
+      "hi": "अच्छी ख़बर आई। दाम देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "left:exchange",
-     "expect": "matched:exchange",
+     "target": "news:bad",
+     "expect": "fell",
      "say": {
-      "en": "Match the stock exchange.",
-      "hi": "शेयर बाज़ार को मिलाओ।"
+      "en": "Now bad news arrives.",
+      "hi": "अब बुरी ख़बर आई।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "sell",
+     "expect": "sold",
      "say": {
-      "en": "Match the rest and press check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Sell your share.",
+      "hi": "अपना शेयर बेचो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A share is a part-ownership in a company. Companies issue shares to raise money, and people buy them hoping the price will rise. Shares are bought and sold at the stock exchange, and prices can go up or down, so trading can bring gains or losses.",
-      "hi": "शेयर कंपनी में आंशिक स्वामित्व है। कंपनियाँ पैसा जुटाने के लिए शेयर जारी करती हैं, और लोग दाम बढ़ने की आशा में उन्हें ख़रीदते हैं। शेयर स्टॉक एक्सचेंज में ख़रीदे-बेचे जाते हैं, और दाम चढ़-उतर सकते हैं, इसलिए व्यापार से लाभ या हानि हो सकती है।"
+      "en": "Share prices rise and fall with news and with how many people want to buy or sell. You can gain, and you can also lose.",
+      "hi": "शेयर के दाम ख़बरों और ख़रीदने-बेचने वालों की संख्या के साथ ऊपर-नीचे होते हैं। फ़ायदा भी हो सकता है, और नुकसान भी।"
      }
     },
     {
@@ -1952,83 +1714,47 @@
      "items": [
       {
        "q": {
-        "en": "Why do companies issue shares?",
-        "hi": "कंपनियाँ शेयर क्यों जारी करती हैं?"
+        "en": "Where are shares bought and sold?",
+        "hi": "शेयर कहाँ ख़रीदे-बेचे जाते हैं?"
        },
        "options": [
         {
-         "en": "To raise money for their work",
-         "hi": "अपने काम के लिए पैसा जुटाने के लिए"
+         "en": "At a stock exchange",
+         "hi": "शेयर बाज़ार (स्टॉक एक्सचेंज) में"
         },
         {
-         "en": "To give away their buildings",
-         "hi": "अपनी इमारतें बाँटने के लिए"
+         "en": "At a post office",
+         "hi": "डाकघर में"
         },
         {
-         "en": "To stop people investing",
-         "hi": "लोगों को निवेश से रोकने के लिए"
+         "en": "At the RBI counter",
+         "hi": "आरबीआई के काउंटर पर"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Selling shares brings in funds that a company can use to grow.",
-        "hi": "शेयर बेचने से मिला धन कंपनी बढ़ने के लिए इस्तेमाल करती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Shares do not give away buildings; they give part-ownership.",
-         "hi": "शेयर इमारतें नहीं देते; वे आंशिक स्वामित्व देते हैं।"
+         "en": "Post offices offer savings, not shares.",
+         "hi": "डाकघर बचत देते हैं, शेयर नहीं।"
         },
         {
-         "en": "They invite investment, not stop it.",
-         "hi": "वे निवेश को बुलाते हैं, रोकते नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why can share prices fall?",
-        "hi": "शेयरों के दाम क्यों गिर सकते हैं?"
-       },
-       "options": [
-        {
-         "en": "The company has problems, or there are economic shocks or policy changes",
-         "hi": "कंपनी में समस्या हो, या आर्थिक झटके या नीतिगत बदलाव हों"
-        },
-        {
-         "en": "Because prices must always rise",
-         "hi": "क्योंकि दाम हमेशा बढ़ने ही चाहिए"
-        },
-        {
-         "en": "Because shares are free",
-         "hi": "क्योंकि शेयर मुफ़्त हैं"
+         "en": "The RBI looks after banks; it does not sell shares to you.",
+         "hi": "आरबीआई बैंकों की देखभाल करता है; यह तुम्हें शेयर नहीं बेचता।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "Bad news about a company, wars, disasters or new tax rules can reduce what people will pay.",
-        "hi": "कंपनी की बुरी ख़बर, युद्ध, आपदाएँ या नए कर-नियम लोगों की चुकाने की इच्छा घटा सकते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Prices move both ways, which is why investing has risk.",
-         "hi": "दाम दोनों तरफ़ चलते हैं, इसीलिए निवेश में जोखिम है।"
-        },
-        {
-         "en": "Shares have prices set by buyers and sellers.",
-         "hi": "शेयरों के दाम ख़रीदार और विक्रेता तय करते हैं।"
-        }
-       ]
+        "en": "Shares are traded at stock exchanges such as the Bombay Stock Exchange, which began in 1875.",
+        "hi": "शेयर बॉम्बे स्टॉक एक्सचेंज जैसे शेयर बाज़ारों में बिकते हैं, जो 1875 में शुरू हुआ।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Why might it be risky to put all your savings in shares of just one company?",
-      "hi": "सारी बचत एक ही कंपनी के शेयरों में लगाना जोखिम भरा क्यों हो सकता है?"
+      "en": "Try good and bad news a few times and see how the price moves.",
+      "hi": "कुछ बार अच्छी और बुरी ख़बर आज़माओ और देखो दाम कैसे बदलता है।"
      }
     }
    ]
@@ -2036,180 +1762,196 @@
   {
    "id": "c07-social_science-gees2-ch08-safe",
    "topic": "8.11",
-   "template": "scenario",
+   "template": "bankdesk",
    "title": {
-    "en": "Spot the digital fraud",
-    "hi": "डिजिटल धोखाधड़ी पहचानो"
+    "en": "Spot the scam",
+    "hi": "धोखा पहचानो"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "your phone",
-    "role": {
-     "en": "A UPI user",
-     "hi": "यूपीआई उपयोगकर्ता"
+    "mode": "fraud",
+    "title": {
+     "en": "Safe or a scam?",
+     "hi": "सुरक्षित या धोखा?"
     },
-    "scenes": [
+    "desks": [
      {
-      "id": "call",
-      "text": {
-       "en": "A caller says, 'I am from your bank. Your account will close. Tell me the OTP you just got.' What do you do?",
-       "hi": "एक फ़ोन करने वाला कहता है, 'मैं आपके बैंक से हूँ। आपका खाता बंद हो जाएगा। अभी आया ओटीपी बताइए।' तुम क्या करोगे?"
-      },
-      "choices": [
-       {
-        "id": "share",
-        "text": {
-         "en": "Read out the OTP",
-         "hi": "ओटीपी बता दो"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Sharing an OTP lets the fraudster take money from your account.",
-         "hi": "ओटीपी बताने से ठग तुम्हारे खाते से पैसा निकाल सकता है।"
-        }
-       },
-       {
-        "id": "refuse",
-        "text": {
-         "en": "Refuse and hang up",
-         "hi": "मना करके फ़ोन काट दो"
-        },
-        "next": "link",
-        "good": true,
-        "feedback": {
-         "en": "Correct. A bank never asks for your OTP or PIN.",
-         "hi": "सही। बैंक कभी ओटीपी या पिन नहीं माँगता।"
-        }
-       }
-      ]
+      "id": "safe",
+      "label": {
+       "en": "Safe to do",
+       "hi": "करना सुरक्षित"
+      }
      },
      {
-      "id": "link",
+      "id": "fraud",
+      "label": {
+       "en": "Scam: do not do it",
+       "hi": "धोखा: मत करो"
+      }
+     }
+    ],
+    "cases": [
+     {
+      "id": "otp",
       "text": {
-       "en": "Later a message says, 'Your KYC has expired. Click this link to update.' You do not know the sender.",
-       "hi": "बाद में एक संदेश आता है, 'आपका केवाईसी समाप्त हो गया है। अपडेट के लिए इस लिंक पर क्लिक करें।' भेजने वाले को तुम नहीं जानते।"
+       "en": "A caller says he is from your bank and asks for the OTP you just got",
+       "hi": "फ़ोन करने वाला कहता है कि वह बैंक से है और अभी आया ओटीपी माँगता है"
       },
-      "choices": [
-       {
-        "id": "click",
-        "text": {
-         "en": "Click the link quickly",
-         "hi": "जल्दी से लिंक पर क्लिक करो"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Unknown links can install harmful apps and steal data.",
-         "hi": "अनजान लिंक हानिकारक ऐप डालकर डेटा चुरा सकते हैं।"
-        }
-       },
-       {
-        "id": "delete",
-        "text": {
-         "en": "Do not click; delete it and tell a trusted adult",
-         "hi": "क्लिक मत करो; मिटा दो और किसी भरोसेमंद बड़े को बताओ"
-        },
-        "next": "report",
-        "good": true,
-        "feedback": {
-         "en": "Right. Avoid clicking unknown links and ask someone you trust.",
-         "hi": "सही। अनजान लिंक पर क्लिक न करो और भरोसेमंद व्यक्ति से पूछो।"
-        }
-       }
-      ]
+      "desk": "fraud",
+      "why": {
+       "en": "Banks never ask for your OTP or PIN. Hang up.",
+       "hi": "बैंक कभी ओटीपी या पिन नहीं माँगते। फ़ोन काट दो।"
+      }
      },
      {
-      "id": "report",
+      "id": "callback",
       "text": {
-       "en": "Your neighbour says she lost money to a similar scam. What should she do?",
-       "hi": "तुम्हारी पड़ोसन कहती हैं कि ऐसे ही ठगी में उनका पैसा चला गया। उन्हें क्या करना चाहिए?"
+       "en": "You hang up and call the number printed on your bank card",
+       "hi": "तुम फ़ोन काटकर अपने बैंक कार्ड पर छपे नंबर पर फ़ोन करते हो"
       },
-      "choices": [
-       {
-        "id": "helpline",
-        "text": {
-         "en": "Report at once on helpline 1930 or the cybercrime portal",
-         "hi": "तुरंत हेल्पलाइन 1930 या साइबर अपराध पोर्टल पर शिकायत करें"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Quick reporting gives the best chance of stopping the fraud.",
-         "hi": "जल्दी शिकायत करने से ठगी रोकने की सबसे अच्छी संभावना रहती है।"
-        }
-       },
-       {
-        "id": "silent",
-        "text": {
-         "en": "Stay silent out of shame",
-         "hi": "शर्म से चुप रहें"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Silence helps the fraudster. Reporting protects others too.",
-         "hi": "चुप रहना ठग की मदद करता है। शिकायत से दूसरे भी बचते हैं।"
-        }
-       }
-      ]
+      "desk": "safe",
+      "why": {
+       "en": "The number on your card or the bank’s own website is the real one.",
+       "hi": "तुम्हारे कार्ड या बैंक की अपनी वेबसाइट वाला नंबर असली होता है।"
+      }
+     },
+     {
+      "id": "kyc",
+      "text": {
+       "en": "A message from an unknown number says “KYC expired, click this link”",
+       "hi": "अनजान नंबर से संदेश आता है: “केवाईसी ख़त्म, यह लिंक दबाओ”"
+      },
+      "desk": "fraud",
+      "why": {
+       "en": "Do not click links from unknown senders; delete the message and tell an adult.",
+       "hi": "अनजान भेजने वालों के लिंक मत दबाओ; संदेश मिटाओ और किसी बड़े को बताओ।"
+      }
+     },
+     {
+      "id": "helpline",
+      "text": {
+       "en": "Someone lost money to a scam and reports it at once on helpline 1930",
+       "hi": "किसी के साथ धोखा हुआ और वह तुरंत हेल्पलाइन 1930 पर सूचना देता है"
+      },
+      "desk": "safe",
+      "why": {
+       "en": "Reporting quickly on 1930 or the cybercrime portal can help stop the money.",
+       "hi": "1930 या साइबर अपराध पोर्टल पर जल्दी सूचना देने से पैसा रुक सकता है।"
+      }
+     },
+     {
+      "id": "prize",
+      "text": {
+       "en": "A message says you won a prize but must first pay a fee",
+       "hi": "संदेश कहता है कि तुमने इनाम जीता है पर पहले शुल्क भरना होगा"
+      },
+      "desk": "fraud",
+      "why": {
+       "en": "Real prizes do not ask you to pay first.",
+       "hi": "असली इनाम पहले पैसे नहीं माँगते।"
+      }
+     },
+     {
+      "id": "pin",
+      "text": {
+       "en": "You cover the keypad while typing your PIN at an ATM",
+       "hi": "एटीएम पर पिन डालते समय तुम कीपैड ढक लेते हो"
+      },
+      "desk": "safe",
+      "why": {
+       "en": "Keeping your PIN hidden protects your account.",
+       "hi": "पिन छिपाकर रखने से खाता सुरक्षित रहता है।"
+      }
+     },
+     {
+      "id": "qr",
+      "text": {
+       "en": "A stranger asks you to scan a QR code to “receive” money",
+       "hi": "एक अजनबी पैसे “पाने” के लिए क्यूआर कोड स्कैन करने को कहता है"
+      },
+      "desk": "fraud",
+      "why": {
+       "en": "Scanning a QR code is for paying, not receiving. This is a trick.",
+       "hi": "क्यूआर कोड स्कैन करना भुगतान के लिए है, पैसे पाने के लिए नहीं। यह चाल है।"
+      }
+     },
+     {
+      "id": "lock",
+      "text": {
+       "en": "You lose your debit card and block it at once in the bank’s official app",
+       "hi": "तुम्हारा डेबिट कार्ड खो जाता है और तुम तुरंत बैंक के आधिकारिक ऐप में उसे बंद करते हो"
+      },
+      "desk": "safe",
+      "why": {
+       "en": "Blocking a lost card quickly stops anyone from using it.",
+       "hi": "खोया कार्ड जल्दी बंद करने से कोई उसका इस्तेमाल नहीं कर पाता।"
+      }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:call:refuse",
-     "expect": "chose:refuse",
+     "kind": "explain",
      "say": {
-      "en": "Refuse to share the OTP and hang up.",
-      "hi": "ओटीपी बताने से मना करो और फ़ोन काट दो।"
+      "en": "Scammers pretend to be banks or offer fake prizes to trick people into sharing an OTP or PIN. Knowing the signs keeps your money safe.",
+      "hi": "धोखेबाज़ बैंक बनकर या नक़ली इनाम का लालच देकर लोगों से ओटीपी या पिन निकलवाते हैं। निशान पहचानने से पैसा सुरक्षित रहता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:fraud",
+     "expect": "placed:otp",
+     "say": {
+      "en": "A caller asks for your OTP. Safe or scam?",
+      "hi": "फ़ोन करने वाला तुम्हारा ओटीपी माँगता है। सुरक्षित या धोखा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:safe",
+     "expect": "placed:callback",
+     "say": {
+      "en": "You hang up and call the number on your bank card.",
+      "hi": "तुम फ़ोन काटकर बैंक कार्ड पर छपे नंबर पर फ़ोन करते हो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A message with a link asks you to update your bank details. Is it safe to click?",
-      "hi": "एक संदेश में लिंक देकर बैंक विवरण अपडेट करने को कहा गया है। क्या क्लिक करना सुरक्षित है?"
+      "en": "A message from an unknown number says your KYC has expired and gives a link. What is it?",
+      "hi": "अनजान नंबर से संदेश कहता है कि तुम्हारा केवाईसी ख़त्म हो गया और एक लिंक देता है। यह क्या है?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, do not click unknown links",
-       "hi": "नहीं, अनजान लिंक पर क्लिक न करो"
+       "id": "fraud",
+       "en": "Probably a scam",
+       "hi": "शायद धोखा"
       },
       {
-       "id": "yes",
-       "en": "Yes, it is always genuine",
-       "hi": "हाँ, वह हमेशा असली होता है"
+       "id": "safe",
+       "en": "Safe to click",
+       "hi": "दबाना सुरक्षित"
       }
      ],
-     "answer": "no"
+     "answer": "fraud"
     },
     {
      "kind": "do",
-     "target": "choice:link:delete",
-     "expect": "chose:delete",
+     "target": "put:fraud",
+     "expect": "placed:kyc",
      "say": {
-      "en": "Delete the message and tell a trusted adult.",
-      "hi": "संदेश मिटाओ और किसी भरोसेमंद बड़े को बताओ।"
+      "en": "Sort the KYC message.",
+      "hi": "केवाईसी संदेश छाँटो।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:report:helpline",
-     "expect": "chose:helpline",
+     "target": "put:safe",
+     "expect": "placed:helpline",
      "say": {
-      "en": "Advise your neighbour to report to 1930.",
-      "hi": "पड़ोसन को 1930 पर शिकायत करने की सलाह दो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Digital payments are convenient, but fraudsters trick people through fake calls and messages to get OTPs, PINs and bank details. Never share these, avoid unknown links, do not store sensitive details on your phone, and report fraud on helpline 1930 or the National Cybercrime Reporting Portal.",
-      "hi": "डिजिटल भुगतान सुविधाजनक हैं, पर ठग नक़ली फ़ोन और संदेशों से ओटीपी, पिन और बैंक विवरण निकलवाते हैं। ये कभी साझा न करो, अनजान लिंक से बचो, संवेदनशील जानकारी फ़ोन में न रखो, और ठगी की शिकायत हेल्पलाइन 1930 या राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल पर करो।"
+      "en": "Reporting a scam on helpline 1930.",
+      "hi": "हेल्पलाइन 1930 पर धोखे की सूचना देना।"
      }
     },
     {
@@ -2217,83 +1959,47 @@
      "items": [
       {
        "q": {
-        "en": "What does OTP stand for?",
-        "hi": "ओटीपी का पूरा नाम क्या है?"
+        "en": "Who can you safely share your OTP with?",
+        "hi": "तुम अपना ओटीपी सुरक्षित रूप से किसे बता सकते हो?"
        },
        "options": [
         {
-         "en": "One-Time Password",
-         "hi": "वन-टाइम पासवर्ड (एक बार का पासवर्ड)"
+         "en": "No one",
+         "hi": "किसी को नहीं"
         },
         {
-         "en": "Only Tap Payment",
-         "hi": "ओनली टैप पेमेंट"
+         "en": "A caller from the bank",
+         "hi": "बैंक से फ़ोन करने वाले को"
         },
         {
-         "en": "Online Transfer Plan",
-         "hi": "ऑनलाइन ट्रांसफ़र प्लान"
+         "en": "Anyone who asks politely",
+         "hi": "जो भी विनम्रता से पूछे"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "It is a temporary code that proves it is you. Sharing it gives your access away.",
-        "hi": "यह अस्थायी कोड है जो साबित करता है कि तुम ही हो। इसे बताने से तुम्हारी पहुँच दूसरे को मिल जाती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "That is not what OTP means.",
-         "hi": "ओटीपी का यह अर्थ नहीं है।"
+         "en": "Real banks never ask for an OTP.",
+         "hi": "असली बैंक कभी ओटीपी नहीं माँगते।"
         },
         {
-         "en": "That is not what OTP means.",
-         "hi": "ओटीपी का यह अर्थ नहीं है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which habit is safe?",
-        "hi": "कौन-सी आदत सुरक्षित है?"
-       },
-       "options": [
-        {
-         "en": "Never sharing your PIN or OTP",
-         "hi": "पिन या ओटीपी कभी साझा न करना"
-        },
-        {
-         "en": "Saving your PIN in your phone notes",
-         "hi": "पिन फ़ोन के नोट्स में सहेजना"
-        },
-        {
-         "en": "Clicking every link you receive",
-         "hi": "मिले हर लिंक पर क्लिक करना"
+         "en": "Being polite does not make someone honest.",
+         "hi": "विनम्र होने से कोई ईमानदार नहीं हो जाता।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "Keeping secrets secret is the best protection.",
-        "hi": "रहस्य को रहस्य रखना सबसे अच्छा बचाव है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A stolen phone would then give away your PIN.",
-         "hi": "फ़ोन चोरी होने पर पिन भी चला जाएगा।"
-        },
-        {
-         "en": "Unknown links can steal your data.",
-         "hi": "अनजान लिंक डेटा चुरा सकते हैं।"
-        }
-       ]
+        "en": "An OTP is a secret key for you alone. Never share it with anyone.",
+        "hi": "ओटीपी सिर्फ़ तुम्हारी गुप्त चाबी है। इसे कभी किसी को मत बताओ।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make a safety poster with three 'don'ts' and the helpline number 1930.",
-      "hi": "तीन 'क्या न करें' और हेल्पलाइन नंबर 1930 के साथ सुरक्षा पोस्टर बनाओ।"
+      "en": "Sort the rest of the cases.",
+      "hi": "बाक़ी केस छाँटो।"
      }
     }
    ]

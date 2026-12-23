@@ -22,8 +22,10 @@
   {
    "n": "x02.3",
    "title": "Speaking Activity: describing the assets of your village, town or city",
-   "labs": [],
-   "why_no_lab": "This is live pair talk about the child's own place."
+   "labs": [
+    "c09-english-iebe1-x02-assets"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "x02.4",
@@ -123,18 +125,23 @@
      "options": [
       {
        "id": "a",
-       "en": "An ordinary pencil",
-       "hi": "एक साधारण पेंसिल"
+       "en": "A plain pencil used every day",
+       "hi": "रोज़ काम आने वाली एक सादी पेंसिल"
       },
       {
        "id": "b",
-       "en": "A champion who is better than everyone",
-       "hi": "एक चैंपियन जो सबसे बेहतर है"
+       "en": "A champion better than anyone",
+       "hi": "सबसे बेहतर निकलने वाला चैंपियन"
       },
       {
        "id": "c",
-       "en": "A broken chair",
-       "hi": "एक टूटी कुर्सी"
+       "en": "A chair with one broken leg",
+       "hi": "एक टाँग से टूटी पुरानी कुर्सी"
+      },
+      {
+       "id": "d",
+       "en": "A shop that opens every morning",
+       "hi": "हर सुबह खुलने वाली एक दुकान"
       }
      ],
      "answer": "b"
@@ -183,31 +190,31 @@
        },
        "options": [
         {
-         "en": "matchless",
-         "hi": "matchless (बेजोड़)"
+         "en": "matchless, with no equal",
+         "hi": "matchless, कोई बराबर नहीं"
         },
         {
-         "en": "incomparable",
-         "hi": "incomparable (अतुलनीय)"
+         "en": "incomparable, beyond compare",
+         "hi": "incomparable, तुलना से परे"
         },
         {
-         "en": "ordinary",
-         "hi": "ordinary (साधारण)"
+         "en": "ordinary, plain and common",
+         "hi": "ordinary, बहुत आम और सादा"
         }
        ],
        "answer": 2,
        "why": {
         "en": "'Ordinary' means common and plain. 'Matchless' and 'incomparable' both mean there is no equal.",
-        "hi": "'Ordinary' का अर्थ है आम और साधारण। 'Matchless' और 'incomparable' दोनों का अर्थ है कि कोई बराबरी नहीं।"
+        "hi": "'ordinary' का अर्थ है आम और सादा। 'matchless' और 'incomparable' दोनों का अर्थ है कि कोई बराबरी नहीं।"
        },
        "wrong": [
         {
          "en": "'Matchless' means nothing can match it, the same as peerless.",
-         "hi": "'Matchless' यानी कोई उसकी बराबरी नहीं कर सकता, peerless जैसा ही।"
+         "hi": "'matchless' यानी कोई उसकी बराबरी नहीं कर सकता, peerless जैसा ही।"
         },
         {
          "en": "'Incomparable' means it cannot be compared, the same as peerless.",
-         "hi": "'Incomparable' यानी उसकी तुलना नहीं हो सकती, peerless जैसा ही।"
+         "hi": "'incomparable' यानी उसकी तुलना नहीं हो सकती, peerless जैसा ही।"
         },
         ""
        ]
@@ -219,6 +226,306 @@
      "say": {
       "en": "Make your own sentence about your village, town or city using 'peerless' or 'auspicious'. Say it aloud to someone at home.",
       "hi": "अपने गाँव, कस्बे या शहर के बारे में 'peerless' या 'auspicious' से अपना वाक्य बनाओ। घर पर किसी को ज़ोर से सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-english-iebe1-x02-assets",
+   "topic": "x02.3",
+   "template": "sort",
+   "title": {
+    "en": "Heritage, living work or everyday nature?",
+    "hi": "विरासत, जीता काम या रोज़ की प्रकृति?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "heritage",
+      "label": {
+       "en": "Left by people before us",
+       "hi": "पहले के लोगों ने छोड़ा"
+      }
+     },
+     {
+      "id": "living",
+      "label": {
+       "en": "Work that still runs today",
+       "hi": "काम जो आज भी चलता है"
+      }
+     },
+     {
+      "id": "nature",
+      "label": {
+       "en": "Nature used every day",
+       "hi": "रोज़ काम आने वाली प्रकृति"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "gate",
+      "text": {
+       "en": "A fort wall with a carved gateway",
+       "hi": "नक़्क़ाशीदार दरवाज़े वाली किले की दीवार"
+      },
+      "bin": "heritage",
+      "why": {
+       "en": "The wall was built by people long ago and nobody works in it now.",
+       "hi": "दीवार बहुत पहले के लोगों ने बनाई और अब उसमें कोई काम नहीं करता।"
+      }
+     },
+     {
+      "id": "pots",
+      "text": {
+       "en": "Broken pots dug out of a mound",
+       "hi": "टीले से निकले टूटे बर्तन"
+      },
+      "bin": "heritage",
+      "why": {
+       "en": "These were made and used long ago and came out of the ground, not from a workshop today.",
+       "hi": "ये बहुत पहले बने और चले, और ज़मीन से निकले, आज की कारीगरी से नहीं।"
+      }
+     },
+     {
+      "id": "stone",
+      "text": {
+       "en": "A worn stone inscription by the road",
+       "hi": "सड़क किनारे घिसा पत्थर का शिलालेख"
+      },
+      "bin": "heritage",
+      "why": {
+       "en": "Someone carved it centuries back to record a gift, and the carving is all that is left.",
+       "hi": "किसी ने सदियों पहले उसे दान दर्ज करने के लिए तराशा, और अब सिर्फ़ वह तराश ही बचा है।"
+      }
+     },
+     {
+      "id": "potter",
+      "text": {
+       "en": "A potter's wheel turning this morning",
+       "hi": "आज सुबह चलता कुम्हार का चाक"
+      },
+      "bin": "living",
+      "why": {
+       "en": "A potter is at the wheel today and sells what he makes, so the work is alive.",
+       "hi": "कुम्हार आज चाक पर है और जो बनाता है बेचता है, तो काम जीता है।"
+      }
+     },
+     {
+      "id": "market",
+      "text": {
+       "en": "The Tuesday market in the square",
+       "hi": "चौक में मंगलवार का बाज़ार"
+      },
+      "bin": "living",
+      "why": {
+       "en": "Traders set up every Tuesday and earn there, so it is work that still runs.",
+       "hi": "हर मंगलवार दुकानदार वहाँ बैठते और कमाते हैं, तो यह काम अब भी चलता है।"
+      }
+     },
+     {
+      "id": "loom",
+      "text": {
+       "en": "A weaver's loom with a half-made shawl",
+       "hi": "आधी बनी शॉल वाला बुनकर का करघा"
+      },
+      "bin": "living",
+      "why": {
+       "en": "The weaver is mid-way through a shawl, which means the craft is being used now.",
+       "hi": "बुनकर आधी शॉल बना चुका है, यानी कारीगरी अभी काम में है।"
+      }
+     },
+     {
+      "id": "pond",
+      "text": {
+       "en": "The pond where buffaloes are washed",
+       "hi": "तालाब, जहाँ भैंसें नहलाई जाती हैं"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "Nobody built the pond for a trade; the village uses it every day for its animals.",
+       "hi": "तालाब किसी काम-धंधे के लिए नहीं बना; गाँव रोज़ अपने जानवरों के लिए उसे काम में लेता है।"
+      }
+     },
+     {
+      "id": "grove",
+      "text": {
+       "en": "The grove where the village sits in shade",
+       "hi": "पेड़ों का झुरमुट, जहाँ गाँव छाँव में बैठता है"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "It grew on its own and gives shade daily, so it is nature the village uses.",
+       "hi": "वह अपने आप उगा और रोज़ छाँव देता है, तो यह गाँव के काम की प्रकृति है।"
+      }
+     },
+     {
+      "id": "neem",
+      "text": {
+       "en": "The neem tree at the crossing",
+       "hi": "चौराहे पर खड़ा नीम का पेड़"
+      },
+      "bin": "nature",
+      "why": {
+       "en": "A tree at the crossing is used by everyone who passes, and no one earns from it.",
+       "hi": "चौराहे का पेड़ हर राहगीर के काम आता है, और उससे कोई कमाता नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:potter",
+     "expect": "placed:potter",
+     "say": {
+      "en": "Tap the potter card and drop it in the group it belongs to.",
+      "hi": "कुम्हार वाला कार्ड छुओ और जिस समूह का है उसमें रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which group will the broken pots from the mound go into?",
+      "hi": "टीले से निकले टूटे बर्तन किस समूह में जाएँगे?"
+     },
+     "options": [
+      {
+       "id": "heritage",
+       "en": "Heritage, left behind us",
+       "hi": "विरासत, जो पीछे छूटी"
+      },
+      {
+       "id": "living",
+       "en": "Living work, still going",
+       "hi": "जीता काम, अब भी चलता"
+      },
+      {
+       "id": "nature",
+       "en": "Everyday nature, in daily use",
+       "hi": "रोज़ की प्रकृति, काम में"
+      }
+     ],
+     "answer": "heritage"
+    },
+    {
+     "kind": "do",
+     "target": "card:pots",
+     "expect": "placed:pots",
+     "say": {
+      "en": "Now place the card about the broken pots.",
+      "hi": "अब टूटे बर्तनों वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:market",
+     "expect": "placed:market",
+     "say": {
+      "en": "Place the card about the Tuesday market.",
+      "hi": "मंगलवार के बाज़ार वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all nine cards, then press Check.",
+      "hi": "नौ कार्ड छाँट लो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Heritage is what people before us left, and nobody works in it now. Living work is work someone still does and earns from this morning. Everyday nature was not built and is not a trade, but the village uses it daily. A visitor can go and see all three, which is why all three count as assets.",
+      "hi": "विरासत वह है जो हमसे पहले के लोगों ने छोड़ा और जिसमें अब कोई काम नहीं करता। जीता काम वह है जो कोई आज भी करता है और उससे कमाता है। रोज़ की प्रकृति न बनी है न कोई धंधा, पर गाँव उसे रोज़ काम में लेता है। आगंतुक तीनों को जाकर देख सकता है, इसीलिए तीनों पूँजी हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is the potter's wheel a living asset and not heritage?",
+        "hi": "कुम्हार का चाक विरासत नहीं, जीती पूँजी क्यों है?"
+       },
+       "options": [
+        {
+         "en": "Someone earns from it this morning",
+         "hi": "आज सुबह कोई उससे कुछ कमाता है"
+        },
+        {
+         "en": "It is very old and made of dark wood",
+         "hi": "वह बहुत पुराना और लकड़ी का है"
+        },
+        {
+         "en": "It stands beside the old fort",
+         "hi": "वह पुराने किले के पास खड़ा है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Living work still runs and pays someone today; age alone does not make a thing heritage.",
+        "hi": "जीता काम आज भी चलता है और किसी को कमाई देता है; सिर्फ़ पुराना होना किसी चीज़ को विरासत नहीं बनाता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Age alone does not make a thing heritage; what matters is whether the work still runs.",
+         "hi": "सिर्फ़ पुराना होना विरासत नहीं बनाता; देखना यह है कि काम अब भी चलता है या नहीं।"
+        },
+        {
+         "en": "Standing near an old building says nothing about the wheel.",
+         "hi": "पुरानी इमारत के पास खड़ा होना चाक के बारे में कुछ नहीं कहता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A visitor has two hours. Which pair gives her one heritage place and one living work?",
+        "hi": "आगंतुक के पास दो घंटे हैं। कौन-सी जोड़ी उसे एक विरासत की जगह और एक जीता काम देती है?"
+       },
+       "options": [
+        {
+         "en": "first the pond, then the neem tree",
+         "hi": "पहले तालाब, फिर नीम का पेड़"
+        },
+        {
+         "en": "first the gate, then the market",
+         "hi": "पहले दरवाज़ा, फिर बाज़ार"
+        },
+        {
+         "en": "first the mound, then the grove",
+         "hi": "पहले टीला, फिर झुरमुट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The carved gate was left by people before us, and the market still runs every Tuesday.",
+        "hi": "नक़्क़ाशीदार दरवाज़ा हमसे पहले के लोगों ने छोड़ा, और बाज़ार हर मंगलवार अब भी चलता है।"
+       },
+       "wrong": [
+        {
+         "en": "Both of those are everyday nature, so neither is heritage or work.",
+         "hi": "दोनों रोज़ की प्रकृति हैं, तो कोई विरासत या काम नहीं।"
+        },
+        "",
+        {
+         "en": "That pair is an old site and nature, so no living work is in it.",
+         "hi": "वह जोड़ी एक पुरानी जगह और प्रकृति है, उसमें कोई जीता काम नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one card that could fit two groups, and say what extra fact would settle it.",
+      "hi": "ऐसा एक कार्ड ढूँढो जो दो समूहों में बैठ सके, और बताओ कौन-सी बात उसे तय कर देगी।"
      }
     }
    ]

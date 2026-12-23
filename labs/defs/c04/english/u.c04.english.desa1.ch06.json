@@ -16,8 +16,10 @@
   {
    "n": "6.2",
    "title": "How Braille works",
-   "labs": [],
-   "why_no_lab": "Braille is best felt with real raised dots; the photo and the reader teach it."
+   "labs": [
+    "c04-english-desa1-ch06-braille-dots"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "6.3",
@@ -38,8 +40,10 @@
   {
    "n": "6.5",
    "title": "Listening: the spl sound",
-   "labs": [],
-   "why_no_lab": "Sounds are best learned by listening to the teacher."
+   "labs": [
+    "c04-english-desa1-ch06-spl-words"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -577,6 +581,429 @@
      "say": {
       "en": "Sort the rest. Then write one more eye-safety rule for your class.",
       "hi": "बाकी भी छाँटो। फिर अपनी कक्षा के लिए आँखों की सुरक्षा का एक और नियम लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch06-braille-dots",
+   "topic": "6.2",
+   "template": "match",
+   "title": {
+    "en": "Words from the Braille story",
+    "hi": "Braille की कहानी के शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "blacksmith",
+      "left": {
+       "en": "blacksmith",
+       "hi": "blacksmith, यानी लोहार"
+      },
+      "right": {
+       "en": "a person who works with hot iron",
+       "hi": "जो गरम लोहे का काम करता है"
+      },
+      "why": {
+       "en": "A blacksmith makes and mends things of iron.",
+       "hi": "लोहार लोहे की चीज़ें बनाता और ठीक करता है।"
+      }
+     },
+     {
+      "id": "blind",
+      "left": {
+       "en": "blind",
+       "hi": "blind, यानी जो देख न सके"
+      },
+      "right": {
+       "en": "not able to see",
+       "hi": "जो आँखों से देख न सके"
+      },
+      "why": {
+       "en": "Louis became blind after the accident.",
+       "hi": "हादसे के बाद लुई देख नहीं सकता था।"
+      }
+     },
+     {
+      "id": "pincushions",
+      "left": {
+       "en": "pincushions",
+       "hi": "pincushions, यानी पिन रखने के गद्दे"
+      },
+      "right": {
+       "en": "small pads that hold pins",
+       "hi": "छोटे गद्दे जिनमें पिन रखी जाती है"
+      },
+      "why": {
+       "en": "Louis learnt letters by arranging pins in pincushions.",
+       "hi": "लुई ने गद्दों में पिन लगाकर अक्षर सीखे।"
+      }
+     },
+     {
+      "id": "invented",
+      "left": {
+       "en": "invented",
+       "hi": "invented, यानी नया बनाया"
+      },
+      "right": {
+       "en": "made something new for the first time",
+       "hi": "पहली बार कोई नई चीज़ बनाई"
+      },
+      "why": {
+       "en": "Captain Barbier invented Night Writing.",
+       "hi": "कैप्टन बार्बिए ने Night Writing बनाई।"
+      }
+     },
+     {
+      "id": "raised",
+      "left": {
+       "en": "raised dots",
+       "hi": "raised dots, यानी उभरे बिंदु"
+      },
+      "right": {
+       "en": "dots that stand up above the paper",
+       "hi": "काग़ज़ से ऊपर उभरे बिंदु"
+      },
+      "why": {
+       "en": "Fingers can feel raised dots, so they can be read by touch.",
+       "hi": "उभरे बिंदु उँगलियों को महसूस होते हैं, इसलिए उन्हें छूकर पढ़ा जाता है।"
+      }
+     },
+     {
+      "id": "thicker",
+      "left": {
+       "en": "thicker book",
+       "hi": "thicker book, यानी मोटी किताब"
+      },
+      "right": {
+       "en": "a book with more pages in it",
+       "hi": "ऐसी किताब जिसमें ज़्यादा पन्ने हों"
+      },
+      "why": {
+       "en": "Braille letters need more space, so a Braille book is thicker.",
+       "hi": "Braille अक्षरों को ज़्यादा जगह चाहिए, इसलिए Braille किताब मोटी होती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:blacksmith",
+     "expect": "matched:blacksmith",
+     "say": {
+      "en": "Tap 'blacksmith', then tap what it means.",
+      "hi": "'blacksmith' दबाओ, फिर उसका मतलब दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'blind' mean someone who cannot see?",
+      "hi": "क्या 'blind' का मतलब है जो देख न सके?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "yes, it means cannot see",
+       "hi": "हाँ, देख न सकना"
+      },
+      {
+       "id": "no",
+       "en": "no, it means cannot hear",
+       "hi": "नहीं, सुन न सकना"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "left:blind",
+     "expect": "matched:blind",
+     "say": {
+      "en": "Now match 'blind'.",
+      "hi": "अब 'blind' मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Louis learnt letters by touch, using pins in a pincushion, and Captain Barbier's raised dots became the Braille alphabet.",
+      "hi": "लुई ने गद्दे में पिन लगाकर छूकर अक्षर सीखे, और कैप्टन बार्बिए के उभरे बिंदुओं से Braille वर्णमाला बनी।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does 'invented' mean?",
+        "hi": "'invented' का मतलब क्या है?"
+       },
+       "options": [
+        {
+         "en": "made something new for the first time",
+         "hi": "पहली बार कोई नई चीज़ बनाई"
+        },
+        {
+         "en": "found something that was lost",
+         "hi": "खोई चीज़ मिली"
+        },
+        {
+         "en": "copied something old",
+         "hi": "पुरानी चीज़ की नकल की"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "An invention is a new thing that did not exist before.",
+        "hi": "invention वो नई चीज़ है जो पहले नहीं थी।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Finding a lost thing is not inventing.",
+         "hi": "खोई चीज़ मिलना invention नहीं है।"
+        },
+        {
+         "en": "Copying is the opposite of inventing.",
+         "hi": "नकल करना invention का उलटा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest, then find three raised surfaces near you and feel them with your eyes closed.",
+      "hi": "बाकी मिलाओ, फिर अपने पास तीन उभरी चीज़ें ढूँढ़ो और आँखें बंद करके महसूस करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch06-spl-words",
+   "topic": "6.5",
+   "template": "sort",
+   "title": {
+    "en": "Words that start with spl",
+    "hi": "spl से शुरू होने वाले शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "spl",
+      "label": {
+       "en": "starts with spl",
+       "hi": "spl से शुरू"
+      }
+     },
+     {
+      "id": "sp",
+      "label": {
+       "en": "starts with sp",
+       "hi": "sp से शुरू"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "splash",
+      "text": {
+       "en": "splash",
+       "hi": "splash, यानी छपाक"
+      },
+      "bin": "spl",
+      "why": {
+       "en": "The three sounds s-p-l come together at the start.",
+       "hi": "शुरू में तीन आवाज़ें s-p-l साथ आती हैं।"
+      }
+     },
+     {
+      "id": "splinter",
+      "text": {
+       "en": "splinter",
+       "hi": "splinter, यानी लकड़ी का काँटा"
+      },
+      "bin": "spl",
+      "why": {
+       "en": "It opens with the spl sound.",
+       "hi": "यह spl की आवाज़ से खुलता है।"
+      }
+     },
+     {
+      "id": "splendid",
+      "text": {
+       "en": "splendid",
+       "hi": "splendid, यानी शानदार"
+      },
+      "bin": "spl",
+      "why": {
+       "en": "Say it slowly: s-p-l-e-n-d-i-d.",
+       "hi": "धीरे बोलो: s-p-l-e-n-d-i-d।"
+      }
+     },
+     {
+      "id": "split",
+      "text": {
+       "en": "split",
+       "hi": "split, यानी चीरना"
+      },
+      "bin": "spl",
+      "why": {
+       "en": "The l is said clearly after the p.",
+       "hi": "p के बाद l साफ़ बोला जाता है।"
+      }
+     },
+     {
+      "id": "spin",
+      "text": {
+       "en": "spin",
+       "hi": "spin, यानी घूमना"
+      },
+      "bin": "sp",
+      "why": {
+       "en": "There is no l sound here.",
+       "hi": "यहाँ l की आवाज़ नहीं है।"
+      }
+     },
+     {
+      "id": "speak",
+      "text": {
+       "en": "speak",
+       "hi": "speak, यानी बोलना"
+      },
+      "bin": "sp",
+      "why": {
+       "en": "It starts with sp, not spl.",
+       "hi": "यह sp से शुरू होता है, spl से नहीं।"
+      }
+     },
+     {
+      "id": "space",
+      "text": {
+       "en": "space",
+       "hi": "space, यानी जगह"
+      },
+      "bin": "sp",
+      "why": {
+       "en": "Only two sounds come before the vowel.",
+       "hi": "स्वर से पहले सिर्फ़ दो आवाज़ें हैं।"
+      }
+     },
+     {
+      "id": "spoon",
+      "text": {
+       "en": "spoon",
+       "hi": "spoon, यानी चम्मच"
+      },
+      "bin": "sp",
+      "why": {
+       "en": "Say it: s-p-oo-n. No l.",
+       "hi": "बोलो: s-p-oo-n। l नहीं है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:splash",
+     "expect": "placed:splash",
+     "say": {
+      "en": "Say 'splash' slowly and put it under spl.",
+      "hi": "'splash' धीरे बोलो और spl के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'spin' have the l sound?",
+      "hi": "क्या 'spin' में l की आवाज़ है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, it is sp",
+       "hi": "नहीं, यह sp है"
+      },
+      {
+       "id": "yes",
+       "en": "yes, it is spl",
+       "hi": "हाँ, यह spl है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:spin",
+     "expect": "placed:spin",
+     "say": {
+      "en": "Now put 'spin' under sp.",
+      "hi": "अब 'spin' को sp के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In spl words the tongue taps l before the rest of the word. In sp words there is no l sound at all.",
+      "hi": "spl वाले शब्दों में बाक़ी शब्द से पहले जीभ l को छूती है। sp वाले शब्दों में l की आवाज़ ही नहीं आती।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word starts with spl?",
+        "hi": "कौन-सा शब्द spl से शुरू होता है?"
+       },
+       "options": [
+        {
+         "en": "splendid",
+         "hi": "splendid, यानी शानदार"
+        },
+        {
+         "en": "speak",
+         "hi": "speak, यानी बोलना"
+        },
+        {
+         "en": "space",
+         "hi": "space, यानी जगह"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Say it slowly: s-p-l-e-n-d-i-d.",
+        "hi": "धीरे बोलो: s-p-l-e-n-d-i-d।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Speak has no l sound.",
+         "hi": "speak में l की आवाज़ नहीं है।"
+        },
+        {
+         "en": "Space has no l sound.",
+         "hi": "space में l की आवाज़ नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then find two more spl words and say them aloud.",
+      "hi": "बाकी छाँटो, फिर दो और spl शब्द ढूँढ़कर ज़ोर से बोलो।"
      }
     }
    ]

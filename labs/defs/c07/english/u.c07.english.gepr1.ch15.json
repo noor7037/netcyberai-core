@@ -40,15 +40,17 @@
   {
    "n": "15.5",
    "title": "Silent letters and the idiom 'laugh'",
-   "labs": [],
-   "why_no_lab": "Silent letters and idioms are learnt best with a dictionary page and spoken sentences in class."
+   "labs": [
+    "c07-english-gepr1-ch15-silent-letters"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-english-gepr1-ch15-story",
    "topic": "15.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "Rani Abbakka's story in order",
     "hi": "रानी अब्बक्का की कहानी क्रम से"
@@ -56,7 +58,12 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "Rani Abbakka's story in order",
+     "hi": "रानी अब्बक्का की कहानी क्रम से"
+    },
+    "cards": [
      {
       "id": "envoy",
       "text": {
@@ -104,11 +111,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:envoy",
+     "target": "card:envoy",
      "expect": "placed:envoy",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "The story begins with a demand from the Portuguese. Tap that event.",
+      "hi": "कहानी पुर्तगालियों की एक माँग से शुरू होती है। वो घटना छुओ।"
      }
     },
     {
@@ -138,20 +145,47 @@
     },
     {
      "kind": "do",
-     "target": "item:refuse",
+     "target": "card:refuse",
      "expect": "placed:refuse",
      "say": {
-      "en": "Put her answer in place 2.",
-      "hi": "उसका उत्तर स्थान 2 पर रखो।"
+      "en": "Event 2: tap it and check your guess.",
+      "hi": "घटना 2: उसे छुओ और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:ships",
+     "expect": "placed:ships",
      "say": {
-      "en": "Fill every place, then press Check.",
-      "hi": "सारे स्थान भरो, फिर जाँचो दबाओ।"
+      "en": "Event 3: tap the card that comes next.",
+      "hi": "घटना 3: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:trade",
+     "expect": "placed:trade",
+     "say": {
+      "en": "Event 4: tap the card that comes next.",
+      "hi": "घटना 4: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:anger",
+     "expect": "placed:anger",
+     "say": {
+      "en": "Event 5: tap the card that comes next.",
+      "hi": "घटना 5: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:fight",
+     "expect": "placed:fight",
+     "say": {
+      "en": "Event 6: tap the card that comes next.",
+      "hi": "घटना 6: अगला कार्ड छुओ।"
      }
     },
     {
@@ -250,7 +284,7 @@
   {
    "id": "c07-english-gepr1-ch15-story-words",
    "topic": "15.2",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Words from the story",
     "hi": "कहानी के शब्द"
@@ -258,33 +292,67 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Words from the story",
+     "hi": "कहानी के शब्द"
+    },
+    "ask": {
+     "en": "Read the meaning on the card. Tap the word that has this meaning.",
+     "hi": "कार्ड पर लिखा मतलब पढ़ो। वो शब्द छुओ जिसका ये मतलब है।"
+    },
+    "bins": [
      {
       "id": "tribute",
-      "left": {
+      "label": {
        "en": "tribute",
        "hi": "tribute"
-      },
-      "right": {
-       "en": "money paid to a stronger ruler",
-       "hi": "ताक़तवर शासक को दिया जाने वाला धन"
-      },
-      "why": {
-       "en": "'tribute' means money paid to a stronger ruler.",
-       "hi": "'tribute' का अर्थ है: ताक़तवर शासक को दिया जाने वाला धन।"
       }
      },
      {
       "id": "sovereign",
-      "left": {
+      "label": {
        "en": "sovereign",
        "hi": "sovereign"
-      },
-      "right": {
+      }
+     },
+     {
+      "id": "envoy",
+      "label": {
+       "en": "envoy",
+       "hi": "envoy"
+      }
+     },
+     {
+      "id": "successor",
+      "label": {
+       "en": "successor",
+       "hi": "successor"
+      }
+     },
+     {
+      "id": "avenge",
+      "label": {
+       "en": "avenge",
+       "hi": "avenge"
+      }
+     },
+     {
+      "id": "decisive",
+      "label": {
+       "en": "decisive",
+       "hi": "decisive"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "sovereign",
+      "text": {
        "en": "free and ruling itself",
        "hi": "स्वतंत्र और अपना शासन ख़ुद चलाने वाला"
       },
+      "bin": "sovereign",
       "why": {
        "en": "'sovereign' means free and ruling itself.",
        "hi": "'sovereign' का अर्थ है: स्वतंत्र और अपना शासन ख़ुद चलाने वाला।"
@@ -292,29 +360,35 @@
      },
      {
       "id": "envoy",
-      "left": {
-       "en": "envoy",
-       "hi": "envoy"
-      },
-      "right": {
+      "text": {
        "en": "a messenger sent by a ruler",
        "hi": "शासक द्वारा भेजा गया संदेशवाहक"
       },
+      "bin": "envoy",
       "why": {
        "en": "'envoy' means a messenger sent by a ruler.",
        "hi": "'envoy' का अर्थ है: शासक द्वारा भेजा गया संदेशवाहक।"
       }
      },
      {
-      "id": "successor",
-      "left": {
-       "en": "successor",
-       "hi": "successor"
+      "id": "tribute",
+      "text": {
+       "en": "money paid to a stronger ruler",
+       "hi": "ताक़तवर शासक को दिया जाने वाला धन"
       },
-      "right": {
+      "bin": "tribute",
+      "why": {
+       "en": "'tribute' means money paid to a stronger ruler.",
+       "hi": "'tribute' का अर्थ है: ताक़तवर शासक को दिया जाने वाला धन।"
+      }
+     },
+     {
+      "id": "successor",
+      "text": {
        "en": "a person who takes the place of another",
        "hi": "दूसरे की जगह लेने वाला व्यक्ति"
       },
+      "bin": "successor",
       "why": {
        "en": "'successor' means a person who takes the place of another.",
        "hi": "'successor' का अर्थ है: दूसरे की जगह लेने वाला व्यक्ति।"
@@ -322,14 +396,11 @@
      },
      {
       "id": "avenge",
-      "left": {
-       "en": "avenge",
-       "hi": "avenge"
-      },
-      "right": {
+      "text": {
        "en": "to take revenge for a wrong",
        "hi": "किसी ग़लत के लिए बदला लेना"
       },
+      "bin": "avenge",
       "why": {
        "en": "'avenge' means to take revenge for a wrong.",
        "hi": "'avenge' का अर्थ है: किसी ग़लत के लिए बदला लेना।"
@@ -337,14 +408,11 @@
      },
      {
       "id": "decisive",
-      "left": {
-       "en": "decisive",
-       "hi": "decisive"
-      },
-      "right": {
+      "text": {
        "en": "able to make firm choices quickly",
        "hi": "जल्दी और पक्के निर्णय ले सकने वाला"
       },
+      "bin": "decisive",
       "why": {
        "en": "'decisive' means able to make firm choices quickly.",
        "hi": "'decisive' का अर्थ है: जल्दी और पक्के निर्णय ले सकने वाला।"
@@ -355,11 +423,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:sovereign",
-     "expect": "matched:sovereign",
+     "target": "bin:sovereign",
+     "expect": "correct:sovereign",
      "say": {
-      "en": "Tap a word, then tap its meaning.",
-      "hi": "एक शब्द छुओ, फिर उसका अर्थ छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -389,20 +457,47 @@
     },
     {
      "kind": "do",
-     "target": "left:envoy",
-     "expect": "matched:envoy",
+     "target": "bin:envoy",
+     "expect": "correct:envoy",
      "say": {
-      "en": "Match 'envoy'.",
-      "hi": "'envoy' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:tribute",
+     "expect": "correct:tribute",
      "say": {
-      "en": "Match all the words, then press Check.",
-      "hi": "सारे शब्द मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:successor",
+     "expect": "correct:successor",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:avenge",
+     "expect": "correct:avenge",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:decisive",
+     "expect": "correct:decisive",
+     "say": {
+      "en": "Card 6: read it and tap the box where it belongs.",
+      "hi": "कार्ड 6: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -504,9 +599,9 @@
    "template": "grammar",
    "title": {
     "en": "From speech to report",
-    "hi": "सीधे कथन से अप्रत्यक्ष कथन"
+    "hi": "सीधे कथन से reported speech तक"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "mode": "transform",
@@ -521,11 +616,11 @@
       ],
       "task": {
        "en": "Write it as reported speech.",
-       "hi": "इसे अप्रत्यक्ष कथन में लिखो।"
+       "hi": "इसे reported speech में लिखो।"
       },
       "rule": {
        "en": "In reported speech the verb moves back in time (do becomes did) and 'we' becomes 'they'. We drop the quotation marks and add 'that'.",
-       "hi": "अप्रत्यक्ष कथन में क्रिया बीते समय में जाती है (do से did) और 'we' 'they' बन जाता है। उद्धरण-चिह्न हटते हैं और 'that' जुड़ता है।"
+       "hi": "Reported speech में क्रिया एक क़दम पीछे के समय में जाती है (do से did) और 'we' बदलकर 'they' हो जाता है। उद्धरण-चिह्न हटते हैं और 'that' जुड़ता है।"
       }
      },
      {
@@ -534,7 +629,7 @@
       "answer": "The merchants said that they would visit them again.",
       "task": {
        "en": "Write it as reported speech.",
-       "hi": "इसे अप्रत्यक्ष कथन में लिखो।"
+       "hi": "इसे reported speech में लिखो।"
       },
       "rule": {
        "en": "'Will' changes to 'would', 'we' to 'they' and 'you' to 'them'.",
@@ -547,73 +642,55 @@
       "answer": "The envoy said that the Governor had sent him.",
       "task": {
        "en": "Write it as reported speech.",
-       "hi": "इसे अप्रत्यक्ष कथन में लिखो।"
+       "hi": "इसे reported speech में लिखो।"
       },
       "rule": {
        "en": "'Has sent' moves back to 'had sent', and 'me' becomes 'him', because we now speak about the envoy.",
-       "hi": "'Has sent' बदलकर 'had sent' होता है, और 'me' 'him' बन जाता है क्योंकि अब हम दूत के बारे में बोल रहे हैं।"
+       "hi": "'Has sent' बदलकर 'had sent' होता है, और 'me' बदलकर 'him', क्योंकि अब हम दूत के बारे में बोल रहे हैं।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Type the sentence in reported speech, then press the check button.",
-      "hi": "वाक्य को अप्रत्यक्ष कथन में लिखो, फिर जाँचने का बटन दबाओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "In reported speech, what does 'will' change to?",
-      "hi": "अप्रत्यक्ष कथन में 'will' किसमें बदलता है?"
+      "en": "In the sentence Rani Abbakka said, \"We do not pay tribute.\", what does 'do' become when we report it?",
+      "hi": "Rani Abbakka said, \"We do not pay tribute.\" को report करने पर 'do' क्या बन जाता है?"
      },
      "options": [
       {
-       "id": "would",
-       "en": "would",
-       "hi": "would (करता / करेगा)"
+       "id": "did",
+       "en": "did",
+       "hi": "शब्द: did"
       },
       {
-       "id": "shall",
-       "en": "shall",
-       "hi": "shall (करेंगे)"
+       "id": "does",
+       "en": "does",
+       "hi": "शब्द: does"
       },
       {
-       "id": "is",
-       "en": "is",
-       "hi": "is (है)"
+       "id": "done",
+       "en": "done",
+       "hi": "शब्द: done"
       }
      ],
-     "answer": "would"
+     "answer": "did"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Do the second sentence in the same way.",
-      "hi": "दूसरा वाक्य इसी तरह करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "done",
-     "say": {
-      "en": "Do the last sentence to finish.",
-      "hi": "पूरा करने के लिए आख़िरी वाक्य करो।"
+      "en": "Type the first sentence in reported speech, then press Check. Start with: Rani Abbakka said that...",
+      "hi": "पहला वाक्य reported speech में लिखो, फिर Check दबाओ। ऐसे शुरू करो: Rani Abbakka said that..."
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Direct speech repeats the exact words in quotation marks. Reported speech tells what was said. When we report, the verb goes one step back (do to did, will to would, has to had), and pronouns change to fit the new speaker.",
-      "hi": "सीधा कथन उद्धरण-चिह्नों में ठीक वही शब्द दोहराता है। अप्रत्यक्ष कथन बताता है कि क्या कहा गया। रिपोर्ट करते समय क्रिया एक क़दम पीछे जाती है (do से did, will से would, has से had), और सर्वनाम नए वक्ता के अनुसार बदल जाते हैं।"
+      "en": "Direct speech repeats the exact words in quotation marks. Reported speech tells what was said. When we report, the verb goes one step back (do to did, will to would, has to had), and pronouns change to fit the new speaker: we becomes they, me becomes him or her.",
+      "hi": "Direct speech में बोले गए असली शब्द उद्धरण-चिह्नों में दोहराए जाते हैं। Reported speech बताती है कि क्या कहा गया। Report करते समय क्रिया एक क़दम पीछे जाती है (do से did, will से would, has से had), और सर्वनाम नए बोलने वाले के हिसाब से बदलते हैं: we से they, me से him या her।"
      }
     },
     {
@@ -622,82 +699,82 @@
       {
        "q": {
         "en": "'He said, \"I am tired.\"' How is it reported?",
-        "hi": "'He said, \"I am tired.\"' का अप्रत्यक्ष रूप क्या है?"
+        "hi": "'He said, \"I am tired.\"' इसे कैसे report करेंगे?"
        },
        "options": [
         {
          "en": "He said that he was tired.",
-         "hi": "He said that he was tired. (उसने कहा कि वह थका था।)"
+         "hi": "वाक्य: He said that he was tired."
         },
         {
          "en": "He said that I am tired.",
-         "hi": "He said that I am tired. (ग़लत सर्वनाम और काल)"
+         "hi": "वाक्य: He said that I am tired."
         },
         {
          "en": "He said, that he is tired.",
-         "hi": "He said, that he is tired. (ग़लत चिह्न और काल)"
+         "hi": "वाक्य: He said, that he is tired."
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'I' becomes 'he' and 'am' becomes 'was'.",
-        "hi": "'I' बदलकर 'he' और 'am' बदलकर 'was' हो जाता है।"
-       },
        "wrong": [
         "",
         {
          "en": "'I' must change to 'he' and 'am' to 'was'.",
-         "hi": "'I' को 'he' और 'am' को 'was' होना चाहिए।"
+         "hi": "'I' को 'he' और 'am' को 'was' बनना होगा।"
         },
         {
-         "en": "A comma and a present-tense 'is' are wrong here.",
-         "hi": "यहाँ अल्पविराम और वर्तमान 'is' ग़लत हैं।"
+         "en": "A comma and a present-tense \"is\" are wrong here.",
+         "hi": "यहाँ comma और present tense वाला \"is\" ग़लत है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "'I' becomes 'he' and 'am' becomes 'was'.",
+        "hi": "'I' बदलकर 'he' और 'am' बदलकर 'was' होता है।"
+       }
       },
       {
        "q": {
-        "en": "Which word joins the report to the speaker's words?",
-        "hi": "कौन-सा शब्द रिपोर्ट को वक्ता के शब्दों से जोड़ता है?"
+        "en": "In reported speech, what does 'will' change to?",
+        "hi": "Reported speech में 'will' बदलकर क्या बनता है?"
        },
        "options": [
         {
-         "en": "that",
-         "hi": "that (कि)"
+         "en": "would",
+         "hi": "शब्द: would"
         },
         {
-         "en": "but",
-         "hi": "but (लेकिन)"
+         "en": "shall",
+         "hi": "शब्द: shall"
         },
         {
-         "en": "or",
-         "hi": "or (या)"
+         "en": "is",
+         "hi": "शब्द: is"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "We use 'that' to report what was said.",
-        "hi": "जो कहा गया उसे बताने के लिए 'that' लगाते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "'but' shows a contrast, not a report.",
-         "hi": "'but' विरोध दिखाता है, रिपोर्ट नहीं।"
+         "en": "'Shall' is not the past form of 'will'.",
+         "hi": "'Shall', 'will' का past रूप नहीं है।"
         },
         {
-         "en": "'or' shows a choice, not a report.",
-         "hi": "'or' विकल्प दिखाता है, रिपोर्ट नहीं।"
+         "en": "'Is' is a different verb altogether.",
+         "hi": "'Is' बिल्कुल अलग क्रिया है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "'Will' moves one step back to 'would'.",
+        "hi": "'Will' एक क़दम पीछे जाकर 'would' बनता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask a friend to say one sentence. Write it in direct and then in reported speech.",
-      "hi": "किसी दोस्त से एक वाक्य कहलवाओ। उसे पहले सीधे और फिर अप्रत्यक्ष कथन में लिखो।"
+      "en": "Now do the other two sentences with Next. Then ask a friend to say one sentence and write it in direct and reported speech.",
+      "hi": "अब Next से बाक़ी दो वाक्य करो। फिर किसी दोस्त से एक वाक्य बुलवाओ और उसे direct और reported speech दोनों में लिखो।"
      }
     }
    ]
@@ -883,6 +960,205 @@
      "say": {
       "en": "Find three more words with ie or ei in your reader and sort them by the rule.",
       "hi": "अपनी पुस्तक में ie या ei वाले तीन और शब्द ढूँढो और उन्हें नियम से छाँटो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-english-gepr1-ch15-silent-letters",
+   "topic": "15.5",
+   "template": "words",
+   "title": {
+    "en": "Spell words with silent letters",
+    "hi": "Silent letters वाले शब्दों की स्पेलिंग"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "spelling",
+    "lang": "en",
+    "words": [
+     {
+      "w": "knife",
+      "meaning": {
+       "en": "A tool with a sharp blade for cutting",
+       "hi": "काटने के लिए धार वाला औज़ार"
+      }
+     },
+     {
+      "w": "write",
+      "meaning": {
+       "en": "To put words on paper",
+       "hi": "काग़ज़ पर शब्द लिखना"
+      }
+     },
+     {
+      "w": "climb",
+      "meaning": {
+       "en": "To go up something, such as a hill or a tree",
+       "hi": "किसी चीज़ पर ऊपर चढ़ना, जैसे पहाड़ी या पेड़"
+      }
+     },
+     {
+      "w": "honest",
+      "meaning": {
+       "en": "Always telling the truth",
+       "hi": "हमेशा सच बोलने वाला"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "listen",
+     "expect": "listen",
+     "say": {
+      "en": "Press Listen. You hear \"nife\", but the word has one more letter at the start that you cannot hear.",
+      "hi": "Listen दबाओ। तुम्हें \"नाइफ़\" सुनाई देता है, पर शब्द की शुरुआत में एक अक्षर और है जो सुनाई नहीं देता।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which letter is silent in \"knife\"?",
+      "hi": "\"knife\" में कौन-सा अक्षर बोला नहीं जाता?"
+     },
+     "options": [
+      {
+       "id": "k",
+       "en": "k",
+       "hi": "अक्षर k"
+      },
+      {
+       "id": "n",
+       "en": "n",
+       "hi": "अक्षर n"
+      },
+      {
+       "id": "f",
+       "en": "f",
+       "hi": "अक्षर f"
+      }
+     ],
+     "answer": "k"
+    },
+    {
+     "kind": "do",
+     "target": "tiles",
+     "expect": "word:knife",
+     "say": {
+      "en": "Spell knife. Do not forget the silent k at the start.",
+      "hi": "knife की स्पेलिंग बनाओ। शुरू का silent k मत भूलना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Go to the next word.",
+      "hi": "अगले शब्द पर जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tiles",
+     "expect": "word:write",
+     "say": {
+      "en": "Spell write. Here the w at the start is silent.",
+      "hi": "write की स्पेलिंग बनाओ। यहाँ शुरू का w बोला नहीं जाता।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A silent letter is written but not spoken. Common patterns: k before n (knife, knee, know), w before r (write, wrong, wrist), b after m (climb, comb, thumb), and h at the start of some words (honest, hour). Silent letters are why we must learn some spellings by heart and check them in a dictionary.",
+      "hi": "Silent letter लिखा जाता है पर बोला नहीं जाता। आम पैटर्न: n से पहले k (knife, knee, know), r से पहले w (write, wrong, wrist), m के बाद b (climb, comb, thumb), और कुछ शब्दों की शुरुआत का h (honest, hour)। Silent letters की वजह से कुछ स्पेलिंग याद करनी पड़ती हैं और डिक्शनरी में जाँचनी पड़ती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which letter is silent in \"climb\"?",
+        "hi": "\"climb\" में कौन-सा अक्षर बोला नहीं जाता?"
+       },
+       "options": [
+        {
+         "en": "b",
+         "hi": "अक्षर b"
+        },
+        {
+         "en": "c",
+         "hi": "अक्षर c"
+        },
+        {
+         "en": "m",
+         "hi": "अक्षर m"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "You can hear the c: it sounds like k in \"climb\".",
+         "hi": "c सुनाई देता है: \"climb\" में यह k जैसा बोला जाता है।"
+        },
+        {
+         "en": "You can hear the m at the end of \"climb\".",
+         "hi": "\"climb\" के आख़िर में m सुनाई देता है।"
+        }
+       ],
+       "why": {
+        "en": "After m, the b is silent: climb, comb, thumb.",
+        "hi": "m के बाद b बोला नहीं जाता: climb, comb, thumb।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which word has a silent h?",
+        "hi": "किस शब्द में h बोला नहीं जाता?"
+       },
+       "options": [
+        {
+         "en": "honest",
+         "hi": "शब्द: honest"
+        },
+        {
+         "en": "happy",
+         "hi": "शब्द: happy"
+        },
+        {
+         "en": "house",
+         "hi": "शब्द: house"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "In \"happy\" we hear the h.",
+         "hi": "\"happy\" में h सुनाई देता है।"
+        },
+        {
+         "en": "In \"house\" we hear the h.",
+         "hi": "\"house\" में h सुनाई देता है।"
+        }
+       ],
+       "why": {
+        "en": "\"Honest\" begins with the sound \"o\", so the h is silent.",
+        "hi": "\"Honest\" की शुरुआत \"ऑ\" की आवाज़ से होती है, इसलिए h बोला नहीं जाता।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Spell climb and honest too. Then find three more words with a silent letter and say which letter is silent.",
+      "hi": "climb और honest की स्पेलिंग भी बनाओ। फिर silent letter वाले तीन और शब्द ढूँढो और बताओ कि कौन-सा अक्षर बोला नहीं जाता।"
      }
     }
    ]

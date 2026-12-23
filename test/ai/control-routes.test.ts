@@ -505,10 +505,16 @@ describe('backups for a route whose Primary was saved in testing mode (W10)', ()
   const route = (fallback: unknown[]) => ({ action: 'profile', profileId: 'family.summary', providerId: 'nvidia', model: NEMO, promptVersion: 'v1', enabled: true, fallback });
 
   it('the refusal names the service it is about (the Primary), not "that service"; once it is cleared the backups save', async () => {
-    // A Primary on a service not cleared for children, saved while testing mode let every service through.
+    // A Primary on a service not cleared for children, saved while testing mode let every service through (before
+    // Slice 0; the database now refuses that save in testing mode too, so the old row is put in place directly).
     expect(await post({ action: 'testing_mode', on: true })).toEqual({ status: 200, body: { ok: true } });
-    expect(await post(route([]))).toEqual({ status: 200, body: { ok: true } });
+    expect((await post(route([]))).body).toMatchObject({ code: 'not_cleared_for_minors', provider: 'nvidia' });
     expect(await post({ action: 'testing_mode', on: false })).toEqual({ status: 200, body: { ok: true } });
+    await h.db.pg.transaction(async (raw: unknown) => {
+      const tx = raw as { query: (s: string, p?: unknown[]) => Promise<unknown> };
+      await tx.query(`set local session_replication_role = replica`);
+      await tx.query(`update control.ai_profiles set provider_id = 'nvidia', model = $1, enabled = true, fallback = '[]' where profile_id = 'family.summary'`, [NEMO]);
+    });
     // Testing mode off: adding a cleared backup is refused for the uncleared Primary, and the answer says which.
     expect(await post({ action: 'clearance', providerId: 'workers-ai', cleared: true, termsUrl: 'https://example.org/workers-terms' })).toEqual({ status: 200, body: { ok: true } });
     const refused = await post(route([{ provider: 'workers-ai', model: SCOUT }]));

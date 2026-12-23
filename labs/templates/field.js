@@ -51,6 +51,23 @@
 .fd-gauge { font: 800 11px var(--font-body); fill: #1E293B; }
 .fd-narrow .fd-title { font-size: 34px; } .fd-narrow .fd-tag { font-size: 20px; } .fd-narrow .fd-small { font-size: 17px; } .fd-narrow .fd-sub { font-size: 20px; } .fd-narrow .fd-gauge { font-size: 16px; }
 .fd-narrow .fd-views { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .fd-narrow .fd-views button { min-height: 44px; }
+/* At phone width the stage is the phone's own height and the player clips, so the drawing takes a fixed SHARE - a flex
+   basis, never a max-height, because a max-height is only a ceiling and the controls with flex-grow take the rest -
+   and the controls, sliders and readout share what is left, each scrolling if it needs to. The magnets and the compass
+   are drawn INSIDE the svg, so moving the drawing down would move the drag targets down with it: this is the beaker
+   shape, not the art shape. */
+@media (max-width: 760px) {
+  .fd-wrap { height: 100%; min-height: 0; gap: 6px; }
+  /* The readout is the teaching sentence, so it gets a real share and the drawing gives up a little: at 55% the
+     drawing was fine and the sentence ended at the border mid-word, which reads as a broken card rather than as more
+     text. The drawing still holds the magnet and its field lines. */
+  .fd-svg { flex: 0 0 38%; min-height: 0; max-height: 38%; }
+  /* One row that scrolls: at this height the mode's buttons, the view switcher and the readout cannot all be on
+     screen at once, and a two-column grid made it worse by wrapping the long labels onto two lines. */
+  .fd-controls { flex: 0 0 auto; max-height: 26%; overflow-y: auto; overscroll-behavior: contain; }
+  .fd-sliders { flex: 0 0 auto; max-height: 10%; overflow-y: auto; }
+  .fd-read { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+}
 @media (prefers-reduced-motion: reduce) { .fd-btn, .fd-glow { transition: none; } }`;
 
   // ---------- words (every visible word has English and Hindi) ----------
@@ -485,7 +502,7 @@
     function sceneOver() {
       const I = curI(S);
       if (mode === 'bar-magnet') return magnetSVG(S.mag, t(T.magnetTap), 'magnet', t({ en: 'tap: turn · drag: move', hi: 'टैप: घुमाओ · खींचो: हिलाओ' }));
-      if (mode === 'two-magnets') return magnetSVG(S.magA) + magnetSVG(S.mag, t(T.magnet), 'magnet', t(T.dragMe));
+      if (mode === 'two-magnets') return magnetSVG(S.magA) + magnetSVG(S.mag, t(T.magnet), 'magnet', t({ en: 'tap: bring close · drag: move', hi: 'टैप: पास लाओ · खींचो: हिलाओ' }));
       if (mode === 'wire') { const [sx, sy] = toS({ x: 0, y: 0 }); return dotCross(sx, sy, 17, I) + `<text x="${sx + 22}" y="${sy + 26}" class="fd-tag" style="paint-order:stroke;stroke:#F4F7FD;stroke-width:5px">I ${I ? (I > 0 ? '⊙' : '⊗') : '= 0'}</text>` + circuitSVG(90, H - 44, S.on, S.sign, t); }
       if (mode === 'loop') { const [sx, sy1] = toS({ x: 0, y: 95 }), [, sy2] = toS({ x: 0, y: -95 }); return dotCross(sx, sy1, 13, I) + dotCross(sx, sy2, 13, -I) + circuitSVG(90, H - 44, S.on, S.sign, t); }
       if (mode === 'solenoid') {
@@ -767,7 +784,7 @@
       if (!S.drag) return;
       const d = S.drag; S.drag = null;
       try { svg.releasePointerCapture(e.pointerId); } catch (_) { /* fine */ }
-      if (!d.moved) { if (d.id === 'magnet' && mode === 'bar-magnet') rotateMagnet(); render(); return; }
+      if (!d.moved) { if (d.id === 'magnet' && mode === 'bar-magnet') rotateMagnet(); else if (d.id === 'magnet' && mode === 'two-magnets') bringClose(); render(); return; }
       render();
       api.record(t({ en: 'Moved the ', hi: 'हिलाया: ' }) + t(d.id === 'magnet' ? { en: 'magnet', hi: 'चुंबक' } : d.id === 'compass' ? { en: 'compass', hi: 'कंपास' } : d.id === 'coil' ? { en: 'coil', hi: 'कुंडली' } : T.charge));
       afterMove(d.id);
@@ -775,6 +792,16 @@
     };
     svg.addEventListener('pointerup', endDrag);
     svg.addEventListener('pointercancel', endDrag);
+    // Two magnets can only demonstrate attraction if a child can get them close, and a drag depends on the finger
+    // travelling far enough - a distance that changes with the drawing's scale. So a TAP on the loose magnet brings it
+    // close: the action sits on the thing it acts on, and the hint beside the magnet says so.
+    function bringClose() {
+      if (mode !== 'two-magnets') return;
+      S.mag.x = S.magA.x + 170; S.mag.y = S.magA.y;
+      render();
+      api.record(t({ en: 'Brought the magnets close', hi: 'चुंबक पास लाए' }));
+      afterMove('magnet');
+    }
     function rotateMagnet() { const before = hasCompass ? needleAt(S.compass) : 0; S.mag.ang += Math.PI / 2; render(); api.emit('rotated'); api.record(t({ en: 'Turned the magnet', hi: 'चुंबक घुमाया' })); if (hasCompass) checkDeflect(before); }
     // keyboard: Enter/Space turns the bar magnet; arrow keys move any draggable thing
     svg.addEventListener('keydown', (e) => {
@@ -802,6 +829,7 @@
       if (key === 'switch') setSwitch(!S.on);
       else if (key === 'reverse') reverse();
       else if (key === 'sprinkle') sprinkle();
+
       else if (key.startsWith('view:')) { S.view = key.slice(5); render(); if (S.view === 'lines') api.emit('lines'); api.record(t({ en: 'View: ', hi: 'दृश्य: ' }) + t(T.views[S.view])); }
     };
     root.addEventListener('click', onClick);

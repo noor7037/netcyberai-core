@@ -1,4 +1,4 @@
-import { withPlatformService } from '@/lib/auth/db';
+import { withBackendConnection, withPlatformService } from '@/lib/auth/db';
 import { requestEmailCode } from '@/lib/auth/account';
 import { inviteUserToSchool } from '@/lib/auth/admin-actions';
 import { emailSenderFromEnv } from '@/lib/email/sender';
@@ -16,6 +16,7 @@ import { whatsappSendHandler, WHATSAPP_SEND_JOB } from '@/lib/whatsapp/gate';
 import { AI_SMOKE_JOB, CONTENT_PREPARE_JOB, aiSmokeHandler, contentPrepareHandler } from './ai-jobs';
 import { AI_HEALTH_PROBE_JOB, aiHealthProbeHandler } from '@/lib/ai/gateway/probe';
 import { AI_UPKEEP_JOB, aiUpkeepHandler } from '@/lib/ai/gateway/upkeep';
+import { CHAT_RETENTION_JOB, chatRetentionHandler } from '@/lib/family/chat-retention';
 import { AI_OPS_DAILY_JOB, TUTOR_PARENT_REPORT_JOB, TUTOR_QUIZ_JOB } from '@/lib/ai/agents/jobs';
 import { aiOpsDailyHandler } from '@/lib/ai/ops-daily';
 import { FUTURE_EXPIRE_JOB, futureExpireHandler } from '@/lib/future/expire';
@@ -24,6 +25,7 @@ import { log } from '@/lib/observability/log';
 import { DEMO_SETUP_JOB, demoSetupHandler } from './demo-setup';
 import { PUSH_SCAN_JOB, pushScanHandler } from '@/lib/family/push';
 import { quizJobHandler } from '@/lib/family/quiz';
+import { AI_SESSION_QUIZ_SERVED } from '@/lib/family/quiz-served';
 import { CERTIFICATE_READY_JOB_TYPE, certificateReadyHandler } from '@/lib/family/certificate-ready';
 import { markingGroupHandler, markingMarkHandler, markingReadHandler } from '@/lib/marking/pipeline';
 import { MARKING_GROUP_JOB, MARKING_MARK_JOB, MARKING_READ_JOB } from '@/lib/marking/queue';
@@ -41,8 +43,9 @@ import { runJobs, KICK_BUDGET_MS, RUN_BATCH_CAP, type RunSummary } from './runne
 import { AUTOMATION_NIGHTLY_JOB, automationNightlyHandler } from '@/lib/automation/job';
 import { NIGHTLY_CHECK_JOB, PRESENCE_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHandler, earlyWarningNightlyHandler, staffPresenceCloseHandler } from './school-checks';
 import { asSchool } from './school-context';
+import { EVENING_JOB, assistantDay, eveningSummaryHandler } from '@/lib/summary/job';
 import { PENDING_SWEEP_JOB, pendingSweepHandler } from './pending-sweep';
-import { supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
+import { familyTutorFileStorage, supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
 import { storageHealth } from '@/lib/observability/storage-health';
 import type { JobHandler, Sql } from './types';
 
@@ -98,6 +101,8 @@ export function productionHandlers(): Record<string, JobHandler> {
     [AUTOMATION_NIGHTLY_JOB]: automationNightlyHandler({ asSchool }),
     // C572: each night after midnight in India, one job a school with staff presence on: the day just ended is closed (absent and on-leave rows), never on a day the school does not work.
     [PRESENCE_JOB]: staffPresenceCloseHandler({ asSchool }),
+    // C626: each evening at 19:00 in India, one job a school: the principal's evening summary by email, counted in the school's own session with no person.
+    [EVENING_JOB]: eveningSummaryHandler({ asSchool, platform, queue: jobQueue, assistants: (schoolId, now) => withBackendConnection((db) => assistantDay(db, schoolId, now)) }),
     // Each hour: every school's record documents sent and never confirmed, older than 15 minutes, are removed (C237).
     [PENDING_SWEEP_JOB]: pendingSweepHandler({ platform, storage: supabaseFileStorage, storageWorks: async () => (await storageHealth()) === 'ok' }),
     // W2 (C316): the AI smoke test, and preparing chapters' explanations for review one line per run.
@@ -106,6 +111,13 @@ export function productionHandlers(): Record<string, JobHandler> {
     [AI_HEALTH_PROBE_JOB]: aiHealthProbeHandler({ platform }),
     // W5-7 (C394): each hour, the AI spend alert to the founders and the ledger's 90-day retention.
     [AI_UPKEEP_JOB]: aiUpkeepHandler({ platform, queue: jobQueue }),
+    // C652 (C645): each day at 03:00 in India, a child's tutor turns older than 90 days go, their files first.
+    [CHAT_RETENTION_JOB]: chatRetentionHandler({
+      platform,
+      storage: familyTutorFileStorage,
+      storageWorks: async () => (await storageHealth()) === 'ok',
+      note: (c) => log(c.deferred ? 'warn' : 'info', 'family.chat_retention', { turns: c.turns, turnsWithFiles: c.filesTurns, filesDeferred: c.deferred }),
+    }),
     [CONTENT_PREPARE_JOB]: contentPrepareHandler({ platform, queue: jobQueue }),
     // W16-A1: the Tutor's slow work (src/lib/ai/agents/jobs.ts); the parent report is a long job (./runner.ts).
     // W16-B3: the weekly parent report, one job an account, in the family's own session (src/lib/family/parent-report.ts).
@@ -118,7 +130,8 @@ export function productionHandlers(): Record<string, JobHandler> {
     [FUTURE_EXPIRE_JOB]: futureExpireHandler({ platform }),
     // W16-B1: a quiz from a session at its end, in the conversation's own family session (src/lib/family/quiz.ts). The log
     // line holds the outcome and the attempt, nothing of the child's.
-    [TUTOR_QUIZ_JOB]: quizJobHandler({ platform, note: (facts) => log('info', 'tutor.quiz', facts) }),
+    // C636: while the Quick quiz is stopped its job ends at once and asks no model (no child's words leave for it).
+    [TUTOR_QUIZ_JOB]: AI_SESSION_QUIZ_SERVED ? quizJobHandler({ platform, note: (facts) => log('info', 'tutor.quiz', facts) }) : async () => log('info', 'tutor.quiz', { outcome: 'stopped' }),
     // W2 item 1 (C324): the internal demo pilot's school on the test database, built through the app's own functions.
     [DEMO_SETUP_JOB]: demoSetupHandler({ platform, queue: jobQueue }),
     // Every ten minutes: a linked family's browsers hear of new homework, notices and results, and tonight's practice

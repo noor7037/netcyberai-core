@@ -158,6 +158,9 @@ describe('the identity on every Family screen (W10-4)', () => {
   const SCREENS = [
     'src/app/(family)/family/(app)/page.tsx',
     'src/app/(family)/family/(app)/study/page.tsx',
+    'src/app/(family)/family/(app)/ask/page.tsx',
+    'src/components/family/SubjectStrip.tsx',
+    'src/components/family/StudySections.tsx',
     'src/app/(family)/family/(app)/parent/page.tsx',
     'src/components/family/SubPageHeader.tsx',
     'src/components/family/FamilyHeader.tsx',

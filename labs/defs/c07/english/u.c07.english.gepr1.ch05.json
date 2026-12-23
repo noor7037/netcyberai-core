@@ -46,15 +46,20 @@
   {
    "id": "c07-english-gepr1-ch05-funny-visit",
    "topic": "5.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "What the funny man did",
     "hi": "अजीब आदमी ने क्या किया"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "What the funny man did",
+     "hi": "अजीब आदमी ने क्या किया"
+    },
+    "cards": [
      {
       "id": "walk",
       "text": {
@@ -80,14 +85,14 @@
       "id": "bun",
       "text": {
        "en": "He offers a 'rose' but holds out a currant bun to the poet's nose",
-       "hi": "वह 'गुलाब' देने की बात करता है पर मेरी नाक के पास किशमिश वाला बन रख देता है"
+       "hi": "वह 'गुलाब' देने की बात करता है पर कविता सुनाने वाली लड़की की नाक के पास किशमिश वाला बन रख देता है"
       }
      },
      {
       "id": "stagger",
       "text": {
-       "en": "The poet staggers back and says it is a funny looking smell",
-       "hi": "कवयित्री डगमगाकर पीछे हटती है और कहती है यह अजीब-सी महक है"
+       "en": "The speaker staggers back and says it is a funny looking smell",
+       "hi": "कविता सुनाने वाली लड़की डगमगाकर पीछे हटती है और कहती है यह अजीब-सी महक है"
       }
      },
      {
@@ -109,18 +114,36 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:walk",
+     "target": "card:walk",
      "expect": "placed:walk",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "The poem opens with the man coming down the street. Tap that card.",
+      "hi": "कविता उस आदमी के सड़क पर आने से शुरू होती है। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:hats",
+     "expect": "placed:hats",
+     "say": {
+      "en": "What is odd about his feet? Tap that card.",
+      "hi": "उसके पैरों में क्या अजीब है? वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:bow",
+     "expect": "placed:bow",
+     "say": {
+      "en": "He greets the speaker in a funny polite way. Tap that card.",
+      "hi": "वह कविता सुनाने वाली को अजीब, शिष्ट तरीक़े से नमस्ते करता है। वह कार्ड छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does the funny man hold up to the poet's nose instead of a rose?",
-      "hi": "गुलाब की जगह अजीब आदमी कवयित्री की नाक के पास क्या रखता है?"
+      "en": "He says he will offer a rose. What do you think he really holds out?",
+      "hi": "वह कहता है कि वह गुलाब देगा। तुम्हें क्या लगता है, वह असल में क्या आगे करता है?"
      },
      "options": [
       {
@@ -129,41 +152,59 @@
        "hi": "किशमिश वाला बन"
       },
       {
-       "id": "flower",
+       "id": "rose",
        "en": "A real rose",
        "hi": "असली गुलाब"
       },
       {
        "id": "hat",
-       "en": "A hat",
-       "hi": "एक टोपी"
+       "en": "His hat",
+       "hi": "अपनी टोपी"
       }
      ],
      "answer": "bun"
     },
     {
      "kind": "do",
-     "target": "item:bun",
+     "target": "card:bun",
      "expect": "placed:bun",
      "say": {
-      "en": "Put the bun card in place 4.",
-      "hi": "बन वाला कार्ड स्थान 4 पर रखो।"
+      "en": "Tap the card with the \"rose\" and check your guess.",
+      "hi": "\"गुलाब\" वाला कार्ड छुओ और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:stagger",
+     "expect": "placed:stagger",
      "say": {
-      "en": "Fill every place, then press Check.",
-      "hi": "सारे स्थान भरो, फिर जाँचो दबाओ।"
+      "en": "How does the speaker react? Tap that card.",
+      "hi": "कविता सुनाने वाली कैसा बर्ताव करती है? वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:song",
+     "expect": "placed:song",
+     "say": {
+      "en": "Tap the card about the song.",
+      "hi": "गाने वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:home",
+     "expect": "placed:home",
+     "say": {
+      "en": "Tap the last card: how does he go home?",
+      "hi": "आख़िरी कार्ड छुओ: वह घर कैसे जाता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "This is a nonsense poem. Everything the funny man does is the opposite of what we expect: a shoe on the head, hats on the feet, a bun for a rose and a hop on the head. The surprise at each step makes us laugh.",
-      "hi": "यह बेतुकी कविता है। अजीब आदमी जो भी करता है वह हमारी उम्मीद से उलटा है: सिर पर जूता, पैरों में टोपी, गुलाब की जगह बन और सिर के बल उछलना। हर क़दम की हैरानी हमें हँसाती है।"
+      "en": "This is a nonsense poem: everything is the wrong way round. A shoe goes on the head, hats on the feet, a bun is called a rose, and a smell is \"funny looking\". The fun comes from these mix-ups, and the poem keeps them in a clear order from his arrival to his going home on his head.",
+      "hi": "यह बेतुकी कविता (nonsense poem) है: सब कुछ उल्टा है। जूता सिर पर, टोपियाँ पैरों में, बन को गुलाब कहा गया, और महक \"देखने में अजीब\" है। मज़ा इन्हीं उलट-पुलट बातों में है, और कविता इन्हें उसके आने से लेकर सिर के बल घर जाने तक साफ़ क्रम में रखती है।"
      }
     },
     {
@@ -171,83 +212,83 @@
      "items": [
       {
        "q": {
-        "en": "Why is the poem funny?",
-        "hi": "यह कविता मज़ेदार क्यों है?"
+        "en": "Why is \"a funny looking smell\" funny?",
+        "hi": "\"a funny looking smell\" मज़ेदार क्यों है?"
        },
        "options": [
         {
-         "en": "The man does things the opposite of what we expect",
-         "hi": "आदमी हमारी उम्मीद से उलटे काम करता है"
+         "en": "We cannot look at a smell; we smell it",
+         "hi": "महक देखी नहीं जाती; सूँघी जाती है"
         },
         {
-         "en": "The man is angry with the poet",
-         "hi": "आदमी कवयित्री से नाराज़ है"
+         "en": "The bun was very old",
+         "hi": "बन बहुत पुराना था"
         },
         {
-         "en": "The poet is afraid of him",
-         "hi": "कवयित्री उससे डरती है"
+         "en": "The man was rude",
+         "hi": "आदमी बदतमीज़ था"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Hats on the feet and a shoe on the head are silly and unexpected, so we laugh.",
-        "hi": "पैरों में टोपी और सिर पर जूता बेतुका और अनपेक्षित है, इसलिए हँसी आती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "He is polite and cheerful. He is not angry.",
-         "hi": "वह विनम्र और ख़ुश है। वह नाराज़ नहीं है।"
+         "en": "The poem does not say the bun was old.",
+         "hi": "कविता में बन के पुराने होने की बात नहीं है।"
         },
         {
-         "en": "The poet is surprised, but she calls him 'my friend'. She is not afraid.",
-         "hi": "कवयित्री हैरान है, पर वह उसे 'my friend' कहती है। वह डरती नहीं।"
+         "en": "He is polite: he raises his shoe and smiles.",
+         "hi": "वह शिष्ट है: जूता उठाकर मुस्कुराता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "It mixes up two senses, sight and smell, just like the man mixes up everything.",
+        "hi": "यह दो इंद्रियों, देखना और सूँघना, को मिला देता है, जैसे आदमी सब कुछ मिला देता है।"
+       }
       },
       {
        "q": {
-        "en": "How does the funny man go home?",
-        "hi": "अजीब आदमी घर कैसे जाता है?"
+        "en": "What is the last thing the funny man does?",
+        "hi": "अजीब आदमी आख़िर में क्या करता है?"
        },
        "options": [
         {
-         "en": "He hops on his head",
-         "hi": "सिर के बल उछलकर"
+         "en": "He sings a song",
+         "hi": "गाना गाता है"
         },
         {
-         "en": "He rides a bus",
-         "hi": "बस में बैठकर"
+         "en": "He hops home on his head",
+         "hi": "सिर के बल उछलकर घर जाता है"
         },
         {
-         "en": "He walks backwards",
-         "hi": "उलटा चलकर"
+         "en": "He offers a rose",
+         "hi": "गुलाब देता है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "The last line says he hopped home on his head.",
-        "hi": "आख़िरी पंक्ति कहती है कि वह सिर के बल उछलता हुआ घर गया।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "He sings before he goes home.",
+         "hi": "वह घर जाने से पहले गाता है।"
+        },
         "",
         {
-         "en": "No bus is mentioned in the poem.",
-         "hi": "कविता में किसी बस का ज़िक्र नहीं है।"
-        },
-        {
-         "en": "He turns the other way about, but the poem says he hops on his head.",
-         "hi": "वह उलटी तरफ़ मुड़ता है, पर कविता कहती है कि वह सिर के बल उछलता है।"
+         "en": "This comes in the middle.",
+         "hi": "यह बीच में आता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The poem ends as he hops home on his head.",
+        "hi": "कविता उसके सिर के बल घर जाने पर ख़त्म होती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Invent your own funny man. What strange thing will he wear or do?",
-      "hi": "अपना अजीब आदमी बनाओ। वह क्या अजीब पहनेगा या करेगा?"
+      "en": "Press Start again and build the map yourself. Then invent one more silly thing the funny man could do, and write it as two rhyming lines.",
+      "hi": "Start again दबाओ और ख़ुद नक्शा बनाओ। फिर अजीब आदमी की एक और बेतुकी हरकत सोचो और उसे तुक वाली दो पंक्तियों में लिखो।"
      }
     }
    ]
@@ -255,151 +296,205 @@
   {
    "id": "c07-english-gepr1-ch05-phrasal-verbs",
    "topic": "5.2",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Phrasal verbs with 'take'",
     "hi": "'take' वाले वाक्यांश-क्रियाएँ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "What does \"take\" mean here?",
+     "hi": "यहाँ \"take\" का क्या अर्थ है?"
+    },
+    "bins": [
      {
-      "id": "takeup",
-      "left": {
+      "id": "up",
+      "label": {
+       "en": "take up: start a hobby or subject",
+       "hi": "take up: कोई शौक़ या विषय शुरू करना"
+      },
+      "short": {
        "en": "take up",
        "hi": "take up"
-      },
-      "right": {
-       "en": "to start a hobby or a subject",
-       "hi": "कोई शौक़ या विषय शुरू करना"
-      },
-      "why": {
-       "en": "'take up' means to start a hobby or a subject.",
-       "hi": "'take up' का अर्थ है: कोई शौक़ या विषय शुरू करना।"
       }
      },
      {
-      "id": "takeafter",
-      "left": {
+      "id": "after",
+      "label": {
+       "en": "take after: be like an older relative",
+       "hi": "take after: किसी बड़े रिश्तेदार जैसा होना"
+      },
+      "short": {
        "en": "take after",
        "hi": "take after"
-      },
-      "right": {
-       "en": "to look or behave like an older relative",
-       "hi": "किसी बड़े रिश्तेदार जैसा दिखना या बर्ताव करना"
-      },
-      "why": {
-       "en": "'take after' means to look or behave like an older relative.",
-       "hi": "'take after' का अर्थ है: किसी बड़े रिश्तेदार जैसा दिखना या बर्ताव करना।"
       }
      },
      {
-      "id": "takein",
-      "left": {
+      "id": "in",
+      "label": {
+       "en": "take in: understand",
+       "hi": "take in: समझना"
+      },
+      "short": {
        "en": "take in",
        "hi": "take in"
-      },
-      "right": {
-       "en": "to understand something",
-       "hi": "कोई बात समझ लेना"
-      },
-      "why": {
-       "en": "'take in' means to understand something.",
-       "hi": "'take in' का अर्थ है: कोई बात समझ लेना।"
       }
      },
      {
-      "id": "takeover",
-      "left": {
+      "id": "over",
+      "label": {
+       "en": "take over: take control",
+       "hi": "take over: ज़िम्मेदारी या क़ाबू अपने हाथ में लेना"
+      },
+      "short": {
        "en": "take over",
        "hi": "take over"
-      },
-      "right": {
-       "en": "to start controlling something",
-       "hi": "किसी चीज़ का नियंत्रण संभाल लेना"
-      },
-      "why": {
-       "en": "'take over' means to start controlling something.",
-       "hi": "'take over' का अर्थ है: किसी चीज़ का नियंत्रण संभाल लेना।"
       }
      },
      {
-      "id": "takeoff",
-      "left": {
+      "id": "off",
+      "label": {
+       "en": "take off: leave the ground",
+       "hi": "take off: ज़मीन छोड़कर उड़ना"
+      },
+      "short": {
        "en": "take off",
        "hi": "take off"
-      },
-      "right": {
-       "en": "to leave the ground and fly, or to become popular quickly",
-       "hi": "ज़मीन छोड़कर उड़ना, या जल्दी लोकप्रिय हो जाना"
-      },
-      "why": {
-       "en": "'take off' means to leave the ground and fly, or to become popular quickly.",
-       "hi": "'take off' का अर्थ है: ज़मीन छोड़कर उड़ना, या जल्दी लोकप्रिय हो जाना।"
       }
+     }
+    ],
+    "cards": [
+     {
+      "id": "paint",
+      "text": "Riya wants to take up painting this summer.",
+      "bin": "up",
+      "why": {
+       "en": "Take up means to start a new hobby: painting.",
+       "hi": "Take up का अर्थ है नया शौक़ शुरू करना: painting।"
+      },
+      "tag": "take up painting"
+     },
+     {
+      "id": "grandpa",
+      "text": "Ishaan takes after Grandpa; both love old maps.",
+      "bin": "after",
+      "why": {
+       "en": "Take after means to be like an older relative.",
+       "hi": "Take after का अर्थ है किसी बड़े रिश्तेदार जैसा होना।"
+      },
+      "tag": "takes after"
+     },
+     {
+      "id": "lesson",
+      "text": "The lesson was so fast that I could not take it all in.",
+      "bin": "in",
+      "why": {
+       "en": "Take in means to understand.",
+       "hi": "Take in का अर्थ है समझना।"
+      },
+      "tag": "take it all in"
+     },
+     {
+      "id": "monitor",
+      "text": "Kabir will take over as class monitor next week.",
+      "bin": "over",
+      "why": {
+       "en": "Take over means to take control of a job.",
+       "hi": "Take over का अर्थ है किसी काम की ज़िम्मेदारी अपने हाथ में लेना।"
+      },
+      "tag": "take over"
+     },
+     {
+      "id": "plane",
+      "text": "Our plane will take off at six in the morning.",
+      "bin": "off",
+      "why": {
+       "en": "Take off means to leave the ground and fly.",
+       "hi": "Take off का अर्थ है ज़मीन छोड़कर उड़ना।"
+      },
+      "tag": "take off"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:takeafter",
-     "expect": "matched:takeafter",
+     "target": "bin:up",
+     "expect": "correct:paint",
      "say": {
-      "en": "Tap 'take after' on the left, then tap its meaning on the right.",
-      "hi": "बाईं ओर 'take after' छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "Card 1: \"Riya wants to take up painting.\" Riya plans to start something new. Which meaning?",
+      "hi": "कार्ड 1: \"Riya wants to take up painting.\" बात कुछ नया शुरू करने की है। कौन-सा अर्थ?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "'Arjun has his father's smile. He takes ___ his father.' Which word fits?",
-      "hi": "'Arjun के पास पिता जैसी मुस्कान है। He takes ___ his father.' कौन-सा शब्द आएगा?"
+      "en": "Card 2: \"Ishaan takes after Grandpa.\" What does it mean?",
+      "hi": "कार्ड 2: \"Ishaan takes after Grandpa.\" इसका क्या अर्थ है?"
      },
      "options": [
       {
        "id": "after",
-       "en": "after",
-       "hi": "after (बाद / जैसा)"
+       "en": "Ishaan is like Grandpa",
+       "hi": "ईशान का स्वभाव दादाजी जैसा"
       },
       {
-       "id": "off",
-       "en": "off",
-       "hi": "off (दूर / बंद)"
+       "id": "follow",
+       "en": "Ishaan walks behind Grandpa",
+       "hi": "दादाजी के पीछे-पीछे चलना"
       },
       {
-       "id": "up",
-       "en": "up",
-       "hi": "up (ऊपर)"
+       "id": "carry",
+       "en": "Ishaan carries Grandpa",
+       "hi": "दादाजी को गोद में उठाना"
       }
      ],
      "answer": "after"
     },
     {
      "kind": "do",
-     "target": "left:takein",
-     "expect": "matched:takein",
+     "target": "bin:after",
+     "expect": "correct:grandpa",
      "say": {
-      "en": "Match 'take in'.",
-      "hi": "'take in' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:in",
+     "expect": "correct:lesson",
      "say": {
-      "en": "Match all the pairs, then press Check.",
-      "hi": "सारी जोड़ियाँ मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: the lesson was too fast to ... ? Sort it.",
+      "hi": "कार्ड 3: पाठ इतना तेज़ था कि ... ? इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:over",
+     "expect": "correct:monitor",
+     "say": {
+      "en": "Card 4: Kabir gets a new job in class. Sort it.",
+      "hi": "कार्ड 4: कबीर को क्लास में नई ज़िम्मेदारी मिलती है। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:off",
+     "expect": "correct:plane",
+     "say": {
+      "en": "Card 5: what does a plane do at the start of a flight?",
+      "hi": "कार्ड 5: उड़ान की शुरुआत में हवाई जहाज़ क्या करता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A phrasal verb is a verb with a small word like up, off or in. Together they make one meaning that is often new. 'Take up' is not about lifting. It means to start something. The same verb 'take' changes meaning with each small word.",
-      "hi": "वाक्यांश-क्रिया में क्रिया के साथ up, off या in जैसा छोटा शब्द होता है। दोनों मिलकर एक नया अर्थ देते हैं। 'Take up' उठाने की बात नहीं है। इसका अर्थ कुछ शुरू करना है। एक ही क्रिया 'take' हर छोटे शब्द के साथ अलग अर्थ देती है।"
+      "en": "A phrasal verb is a verb plus a small word such as up, in, off or after. Together they make a new meaning that you often cannot guess from the two words. \"Take up\" has nothing to do with lifting: it means to start. Learn each phrasal verb in a sentence, not alone.",
+      "hi": "Phrasal verb एक क्रिया और up, in, off या after जैसे छोटे शब्द से बनता है। दोनों मिलकर नया अर्थ बनाते हैं, जो अक्सर दोनों शब्दों से अंदाज़ा नहीं लगता। \"Take up\" का उठाने से कोई लेना-देना नहीं: इसका अर्थ है शुरू करना। हर phrasal verb को अकेले नहीं, वाक्य में सीखो।"
      }
     },
     {
@@ -407,83 +502,83 @@
      "items": [
       {
        "q": {
-        "en": "'She decided to take up painting.' What does it mean?",
-        "hi": "'She decided to take up painting.' का क्या अर्थ है?"
+        "en": "\"Diya has taken up chess.\" What has Diya done?",
+        "hi": "\"Diya has taken up chess.\" दीया ने क्या किया है?"
        },
        "options": [
         {
-         "en": "She started painting as a hobby",
-         "hi": "उसने चित्रकारी का शौक़ शुरू किया"
+         "en": "Started playing chess",
+         "hi": "शतरंज खेलना शुरू किया"
         },
         {
-         "en": "She lifted a painting",
-         "hi": "उसने एक चित्र उठाया"
+         "en": "Picked the chessboard up",
+         "hi": "शतरंज का बोर्ड उठाया"
         },
         {
-         "en": "She stopped painting",
-         "hi": "उसने चित्रकारी बंद कर दी"
+         "en": "Stopped playing chess",
+         "hi": "शतरंज खेलना छोड़ा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'Take up' means to begin a hobby or a subject.",
-        "hi": "'Take up' का अर्थ शौक़ या विषय शुरू करना है।"
-       },
        "wrong": [
         "",
         {
-         "en": "'Take up' is not about lifting. It is a phrasal verb with a new meaning.",
-         "hi": "'Take up' उठाने के बारे में नहीं है। यह नए अर्थ वाली वाक्यांश-क्रिया है।"
+         "en": "Take up does not mean lifting here.",
+         "hi": "यहाँ take up का अर्थ उठाना नहीं है।"
         },
         {
-         "en": "Stopping would need 'give up', not 'take up'.",
-         "hi": "बंद करने के लिए 'give up' आएगा, 'take up' नहीं।"
+         "en": "That would be \"given up\", the opposite.",
+         "hi": "वह \"given up\" होगा, इसका उल्टा।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Take up means to start a hobby.",
+        "hi": "Take up का अर्थ है कोई शौक़ शुरू करना।"
+       }
       },
       {
        "q": {
-        "en": "What is the meaning of 'The plane took off'?",
-        "hi": "'The plane took off' का क्या अर्थ है?"
+        "en": "\"The new captain will take over tomorrow.\" What will the captain do?",
+        "hi": "\"The new captain will take over tomorrow.\" नया कप्तान क्या करेगा?"
        },
        "options": [
         {
-         "en": "It left the ground and flew",
-         "hi": "वह ज़मीन छोड़कर उड़ा"
+         "en": "Fly away",
+         "hi": "उड़ जाएगा"
         },
         {
-         "en": "It landed",
-         "hi": "वह उतर गया"
+         "en": "Take charge of the team",
+         "hi": "टीम की ज़िम्मेदारी लेगा"
         },
         {
-         "en": "It broke down",
-         "hi": "वह ख़राब हो गया"
+         "en": "Look like an uncle",
+         "hi": "चाचा जैसा दिखेगा"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "'Take off' for a plane means to rise from the ground.",
-        "hi": "विमान के लिए 'take off' का अर्थ ज़मीन से ऊपर उठना है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "That would be \"take off\".",
+         "hi": "वह \"take off\" होगा।"
+        },
         "",
         {
-         "en": "Landing is the opposite and uses a different phrase.",
-         "hi": "उतरना इसका उलटा है और उसके लिए अलग शब्द आता है।"
-        },
-        {
-         "en": "Breaking down is 'break down'. It is a different phrasal verb.",
-         "hi": "ख़राब होना 'break down' है। वह अलग वाक्यांश-क्रिया है।"
+         "en": "That would be \"take after\".",
+         "hi": "वह \"take after\" होगा।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Take over means to take control.",
+        "hi": "Take over का अर्थ है क़ाबू अपने हाथ में लेना।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Use 'take after' and 'take in' in two sentences about your own family.",
-      "hi": "अपने परिवार के बारे में 'take after' और 'take in' से दो वाक्य बनाओ।"
+      "en": "Press Start again and sort the cards on your own. Then make one sentence each with take up and take after about your family.",
+      "hi": "Start again दबाओ और ख़ुद कार्ड रखो। फिर अपने परिवार के बारे में take up और take after से एक-एक वाक्य बनाओ।"
      }
     }
    ]
@@ -525,61 +620,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "line:2",
-     "expect": "line:2",
+     "target": "line:3",
+     "expect": "line:3",
      "say": {
-      "en": "Tap line 3, where the girl staggers back.",
-      "hi": "पंक्ति 3 छुओ, जहाँ लड़की डगमगाकर पीछे हटती है।"
+      "en": "Read all five lines. Now tap line 4, where the man sings and sits on the ground.",
+      "hi": "पाँचों पंक्तियाँ पढ़ो। अब पंक्ति 4 छुओ, जहाँ आदमी गाता है और ज़मीन पर बैठता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "How does the girl feel when she smells a bun instead of a rose?",
-      "hi": "गुलाब की जगह बन सूँघकर लड़की को कैसा लगता है?"
+      "en": "A man sings a song and sits down on the ground in the street. How would a child watching feel?",
+      "hi": "एक आदमी सड़क पर गाना गाता है और ज़मीन पर बैठ जाता है। देखने वाले बच्चे को कैसा लगेगा?"
      },
      "options": [
       {
-       "id": "surprise",
-       "en": "Surprise",
-       "hi": "हैरानी"
-      },
-      {
-       "id": "anger",
-       "en": "Anger",
-       "hi": "ग़ुस्सा"
+       "id": "joy",
+       "en": "Amused and happy",
+       "hi": "मज़ा आएगा, ख़ुशी होगी"
       },
       {
        "id": "fear",
-       "en": "Fear",
-       "hi": "डर"
+       "en": "Afraid",
+       "hi": "डर लगेगा"
+      },
+      {
+       "id": "anger",
+       "en": "Angry",
+       "hi": "ग़ुस्सा आएगा"
       }
      ],
-     "answer": "surprise"
+     "answer": "joy"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Choose the feeling for that line.",
-      "hi": "उस पंक्ति के लिए भावना चुनो।"
+      "en": "Pick the feeling for line 4.",
+      "hi": "पंक्ति 4 के लिए भाव चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:4",
+     "expect": "line:4",
+     "say": {
+      "en": "Now tap line 5, the last line of the poem.",
+      "hi": "अब पंक्ति 5 छुओ, कविता की आख़िरी पंक्ति।"
      }
     },
     {
      "kind": "do",
      "target": "answer",
-     "expect": "map-done",
+     "expect": "answered:right",
      "say": {
-      "en": "Give a feeling to every line to finish the map.",
-      "hi": "नक़्शा पूरा करने के लिए हर पंक्ति को एक भावना दो।"
+      "en": "The girl is left smiling. Pick the feeling for line 5.",
+      "hi": "लड़की मुस्कुराती रह जाती है। पंक्ति 5 के लिए भाव चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Feelings change as a poem goes on. Here the mood starts with surprise and ends in joy. The funny man is odd, but he is polite and cheerful, so the poem never becomes scary. It only makes us smile.",
-      "hi": "कविता में आगे बढ़ते हुए भावनाएँ बदलती हैं। यहाँ हैरानी से शुरू होकर आनंद पर बात ख़त्म होती है। अजीब आदमी बेतुका है पर विनम्र और ख़ुश है, इसलिए कविता कभी डरावनी नहीं होती। वह बस हमें मुस्कुराने देती है।"
+      "en": "The mood of a poem is the feeling it leaves. Look for clue words: staggers back shows surprise, smiling shows joy. In this poem the feelings move from surprise and wonder at the odd man to joy at the end. Nothing in it is sad or scary, so the whole mood is light and funny.",
+      "hi": "कविता का mood वह भाव है जो वह छोड़ जाती है। संकेत वाले शब्द देखो: staggers back हैरानी दिखाता है, smiling ख़ुशी। इस कविता में भाव अजीब आदमी पर हैरानी और अचरज से आख़िर में ख़ुशी तक जाते हैं। इसमें कुछ भी दुखी या डरावना नहीं, इसलिए पूरा mood हल्का और मज़ेदार है।"
      }
     },
     {
@@ -587,83 +691,83 @@
      "items": [
       {
        "q": {
-        "en": "What is the mood at the end of the poem?",
-        "hi": "कविता के अंत में माहौल कैसा है?"
+        "en": "Which word in the poem is a clue for surprise?",
+        "hi": "कविता में कौन-सा शब्द हैरानी का संकेत है?"
        },
        "options": [
         {
-         "en": "Cheerful",
-         "hi": "ख़ुशनुमा"
+         "en": "staggers back",
+         "hi": "शब्द: staggers back"
         },
         {
-         "en": "Sad",
-         "hi": "उदास"
+         "en": "smiling",
+         "hi": "शब्द: smiling"
         },
         {
-         "en": "Angry",
-         "hi": "ग़ुस्से-भरा"
+         "en": "sings",
+         "hi": "शब्द: sings"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The funny man hops off happily and the girl smiles.",
-        "hi": "अजीब आदमी ख़ुशी से उछलता चला जाता है और लड़की मुस्कुराती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Nobody is crying or hurt. The poem is not sad.",
-         "hi": "कोई रो नहीं रहा या चोटिल नहीं है। कविता उदास नहीं है।"
+         "en": "Smiling shows joy.",
+         "hi": "Smiling ख़ुशी दिखाता है।"
         },
         {
-         "en": "Nobody is angry. Even the poet's 'Well!' is surprise.",
-         "hi": "कोई नाराज़ नहीं है। कवयित्री का 'Well!' भी हैरानी है।"
+         "en": "Singing is what the man does, not a clue for surprise.",
+         "hi": "गाना आदमी का काम है, हैरानी का संकेत नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Stepping back suddenly shows surprise.",
+        "hi": "अचानक पीछे हटना हैरानी दिखाता है।"
+       }
       },
       {
        "q": {
-        "en": "Which line shows surprise?",
-        "hi": "कौन-सी पंक्ति हैरानी दिखाती है?"
+        "en": "What is the mood of the whole poem?",
+        "hi": "पूरी कविता का mood क्या है?"
        },
        "options": [
         {
-         "en": "The girl staggers back",
-         "hi": "लड़की डगमगाकर पीछे हटती है"
+         "en": "Sad and quiet",
+         "hi": "उदास और शांत"
         },
         {
-         "en": "He sits on the ground",
-         "hi": "वह ज़मीन पर बैठता है"
+         "en": "Light and funny",
+         "hi": "हल्का और मज़ेदार"
         },
         {
-         "en": "He hops away",
-         "hi": "वह उछलकर चला जाता है"
+         "en": "Scary",
+         "hi": "डरावना"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Staggering back is what we do when we are surprised.",
-        "hi": "पीछे हट जाना वही है जो हम हैरान होने पर करते हैं।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Nothing in the poem is sad.",
+         "hi": "कविता में कुछ भी उदास नहीं है।"
+        },
         "",
         {
-         "en": "Sitting down is a calm action.",
-         "hi": "बैठ जाना शांत काम है।"
-        },
-        {
-         "en": "Hopping away is playful, not surprised.",
-         "hi": "उछलकर जाना खिलंदड़ा है, हैरानी वाला नहीं।"
+         "en": "The man is odd but friendly, not scary.",
+         "hi": "आदमी अजीब है पर दोस्ताना, डरावना नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The mix-ups make the reader smile.",
+        "hi": "उलट-पुलट बातें पढ़ने वाले को मुस्कुरा देती हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Read the poem aloud in a cheerful voice, then in a bored voice. How does the feeling change?",
-      "hi": "कविता पहले ख़ुशनुमा आवाज़ में और फिर ऊबी आवाज़ में पढ़ो। भावना कैसे बदलती है?"
+      "en": "Pick the feelings for lines 1 to 3 to finish the feelings line. Which line is the biggest surprise?",
+      "hi": "पंक्ति 1 से 3 के भाव चुनकर भाव-रेखा पूरी करो। सबसे बड़ी हैरानी किस पंक्ति में है?"
      }
     }
    ]

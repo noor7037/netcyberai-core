@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { ChapterTestView } from '@/components/family/blocks/ChapterTestView';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { classText } from '@/lib/family/fill';
-import { loadQuiz } from '@/lib/family/quiz';
+import { servedQuiz } from '@/lib/family/quiz-served';
 import { publicQuiz } from '@/lib/family/quiz-play';
 import { QUIZ_PAGE_KEYS } from '@/lib/family/quiz-words';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
@@ -23,7 +23,7 @@ export default async function FamilyQuizPage({ params }: { params: { quizId: str
   const child = page.child!;
   const lang = page.childLang;
   const who = { accountId: page.session.accountId, childId: child.childId };
-  const quiz = await familyPageRead(page, (db) => loadQuiz(db, who, params.quizId));
+  const quiz = await familyPageRead(page, (db) => servedQuiz(db, who, params.quizId));
   const kicker = classText((k) => t(lang, k), child.classLevel);
   if (!quiz) {
     return (

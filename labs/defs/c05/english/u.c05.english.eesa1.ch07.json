@@ -46,8 +46,10 @@
   {
    "n": "7.6",
    "title": "Dictionary meanings and sentences",
-   "labs": [],
-   "why_no_lab": "Dictionary work needs a real dictionary in the child's hand."
+   "labs": [
+    "c05-english-eesa1-ch07-abc"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -848,6 +850,204 @@
      "say": {
       "en": "Write three questions about a game you like. Use different question words.",
       "hi": "अपने पसंदीदा खेल के बारे में तीन प्रश्न लिखो। अलग-अलग प्रश्नवाचक शब्द इस्तेमाल करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch07-abc",
+   "topic": "7.6",
+   "template": "sequence",
+   "title": {
+    "en": "Words in dictionary order",
+    "hi": "dictionary के क्रम में शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "ball",
+      "text": {
+       "en": "ball",
+       "hi": "ball (गेंद)"
+      }
+     },
+     {
+      "id": "danda",
+      "text": {
+       "en": "danda",
+       "hi": "danda (डंडा)"
+      }
+     },
+     {
+      "id": "game",
+      "text": {
+       "en": "game",
+       "hi": "game (खेल)"
+      }
+     },
+     {
+      "id": "gilli",
+      "text": {
+       "en": "gilli",
+       "hi": "gilli (गिल्ली)"
+      }
+     },
+     {
+      "id": "play",
+      "text": {
+       "en": "play",
+       "hi": "play (खेलना)"
+      }
+     },
+     {
+      "id": "team",
+      "text": {
+       "en": "team",
+       "hi": "team (टीम)"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "item:ball",
+     "expect": "placed:ball",
+     "say": {
+      "en": "Which word comes first in a dictionary? Tap 'ball' and put it first.",
+      "hi": "dictionary में सबसे पहले कौन-सा शब्द आएगा? 'ball' पर टैप करो और उसे पहले रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'game' and 'gilli' both start with g. Which one comes first?",
+      "hi": "'game' और 'gilli' दोनों g से शुरू होते हैं। पहले कौन आएगा?"
+     },
+     "options": [
+      {
+       "id": "game",
+       "en": "'game', because a comes before i",
+       "hi": "'game', क्योंकि a, i से पहले आता है"
+      },
+      {
+       "id": "gilli",
+       "en": "'gilli', because it is a shorter word",
+       "hi": "'gilli', क्योंकि वो छोटा शब्द है"
+      }
+     ],
+     "answer": "game"
+    },
+    {
+     "kind": "do",
+     "target": "item:game",
+     "expect": "placed:game",
+     "say": {
+      "en": "Put 'game' in its place.",
+      "hi": "'game' को उसकी जगह पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:gilli",
+     "expect": "placed:gilli",
+     "say": {
+      "en": "Now put 'gilli' right after it.",
+      "hi": "अब 'gilli' को उसके ठीक बाद रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Place the other words, then tap Check.",
+      "hi": "बाक़ी शब्द लगाओ, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A dictionary lists words in alphabetical order, from a to z. First look at the first letter. If two words share the first letter, look at the second letter: game comes before gilli because a comes before i.",
+      "hi": "dictionary में शब्द alphabetical order में होते हैं, a से z तक। पहले पहला अक्षर देखो। अगर दो शब्दों का पहला अक्षर एक जैसा है, तो दूसरा अक्षर देखो: game, gilli से पहले आता है क्योंकि a, i से पहले आता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word comes first in a dictionary?",
+        "hi": "dictionary में सबसे पहले कौन-सा शब्द आएगा?"
+       },
+       "options": [
+        {
+         "en": "bat",
+         "hi": "शब्द: bat"
+        },
+        {
+         "en": "apple",
+         "hi": "शब्द: apple"
+        },
+        {
+         "en": "cat",
+         "hi": "शब्द: cat"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "b comes after a, so bat comes after apple.",
+         "hi": "b, a के बाद आता है, इसलिए bat, apple के बाद आएगा।"
+        },
+        "",
+        {
+         "en": "c comes after a and b.",
+         "hi": "c, a और b के बाद आता है।"
+        }
+       ],
+       "why": {
+        "en": "apple starts with a, the first letter of the alphabet.",
+        "hi": "apple, a से शुरू होता है, जो alphabet का पहला अक्षर है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which comes first: 'run' or 'rope'?",
+        "hi": "पहले कौन आएगा: 'run' या 'rope'?"
+       },
+       "options": [
+        {
+         "en": "rope",
+         "hi": "शब्द: rope"
+        },
+        {
+         "en": "run",
+         "hi": "शब्द: run"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Both start with r, so look at the second letter: o comes before u.",
+         "hi": "दोनों r से शुरू होते हैं, तो दूसरा अक्षर देखो: o, u से पहले आता है।"
+        }
+       ],
+       "why": {
+        "en": "The second letters are o and u, and o comes first.",
+        "hi": "दूसरे अक्षर o और u हैं, और o पहले आता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick five words from your English book. Write them in dictionary order, then find one of them in a real dictionary.",
+      "hi": "अपनी English की किताब से पाँच शब्द चुनो। उन्हें dictionary के क्रम में लिखो, फिर उनमें से एक को असली dictionary में ढूँढो।"
      }
     }
    ]

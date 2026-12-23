@@ -53,46 +53,41 @@
    },
    "steps": [
     {
+     "kind": "predict",
+     "say": {
+      "en": "Who decides the work of a village?",
+      "hi": "गाँव का काम कौन तय करता है?"
+     },
+     "options": [
+      {
+       "id": "voters",
+       "en": "The voters of the village together",
+       "hi": "गाँव के मतदाता मिलकर"
+      },
+      {
+       "id": "one",
+       "en": "One officer sent from the city",
+       "hi": "शहर से भेजा गया एक अधिकारी"
+      }
+     ],
+     "answer": "voters"
+    },
+    {
      "kind": "do",
      "target": "stage:gram-sabha",
      "expect": "opened:gram-sabha",
      "say": {
-      "en": "Tap the Gram Sabha and read who its members are.",
-      "hi": "ग्राम सभा पर टैप करो और पढ़ो कि उसके सदस्य कौन हैं।"
+      "en": "Open Gram Sabha: all the voters of the village meet.",
+      "hi": "ग्राम सभा खोलो: गाँव के सारे मतदाता मिलते हैं।"
      }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Who are the members of the Gram Sabha?",
-      "hi": "ग्राम सभा के सदस्य कौन होते हैं?"
-     },
-     "options": [
-      {
-       "id": "all",
-       "en": "All the adult voters of the village",
-       "hi": "गाँव के सभी वयस्क मतदाता"
-      },
-      {
-       "id": "few",
-       "en": "Only the Sarpanch",
-       "hi": "केवल सरपंच"
-      },
-      {
-       "id": "govt",
-       "en": "Officers sent by the State",
-       "hi": "राज्य से भेजे अधिकारी"
-      }
-     ],
-     "answer": "all"
     },
     {
      "kind": "do",
      "target": "stage:gram-panchayat",
      "expect": "opened:gram-panchayat",
      "say": {
-      "en": "Tap the Gram Panchayat. See who runs it.",
-      "hi": "ग्राम पंचायत पर टैप करो। देखो कि उसे कौन चलाता है।"
+      "en": "Open Gram Panchayat: the elected body of the village.",
+      "hi": "ग्राम पंचायत खोलो: गाँव की चुनी हुई संस्था।"
      }
     },
     {
@@ -100,8 +95,8 @@
      "target": "stage:panchayat-samiti",
      "expect": "opened:panchayat-samiti",
      "say": {
-      "en": "Now tap the Panchayat Samiti, the middle tier at block level.",
-      "hi": "अब खंड स्तर की बीच की कड़ी पंचायत समिति पर टैप करो।"
+      "en": "Open Panchayat Samiti: the block level.",
+      "hi": "पंचायत समिति खोलो: ब्लॉक स्तर।"
      }
     },
     {
@@ -109,89 +104,125 @@
      "target": "stage:zila-parishad",
      "expect": "opened:zila-parishad",
      "say": {
-      "en": "Finally tap the Zila Parishad at the top.",
-      "hi": "अंत में सबसे ऊपर की ज़िला परिषद पर टैप करो।"
+      "en": "Open Zila Parishad: the district level.",
+      "hi": "ज़िला परिषद खोलो: ज़िला स्तर।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Panchayati Raj is government at the village level and above. The Gram Sabha is all the adult voters of a village. The Gram Panchayat is chosen by them, with ward members and a Sarpanch, for five years. The Panchayat Samiti works at the block level and the Zila Parishad at the district level. Together they bring government close to people.",
-      "hi": "पंचायती राज गाँव के स्तर और उससे ऊपर की सरकार है। ग्राम सभा गाँव के सभी वयस्क मतदाताओं की होती है। ग्राम पंचायत उन्हीं द्वारा पाँच साल के लिए चुनी जाती है, जिसमें वार्ड सदस्य और सरपंच होते हैं। पंचायत समिति खंड स्तर पर और ज़िला परिषद ज़िला स्तर पर काम करती है। मिलकर ये सरकार को लोगों के पास लाती हैं।"
-     }
+      "en": "Panchayati Raj has three tiers. The Gram Sabha is every voter of the village. The Gram Panchayat is the elected body that does the village work. Above it sit the Panchayat Samiti at the block and the Zila Parishad at the district.",
+      "hi": "पंचायती राज के तीन स्तर हैं। ग्राम सभा गाँव के सारे मतदाता हैं। ग्राम पंचायत चुनी हुई संस्था है जो गाँव का काम करती है। उसके ऊपर ब्लॉक पर पंचायत समिति और ज़िले पर ज़िला परिषद है।"
+     },
+     "points": [
+      {
+       "en": "Gram Sabha: all the voters of the village.",
+       "hi": "ग्राम सभा: गाँव के सारे मतदाता।"
+      },
+      {
+       "en": "Gram Panchayat: the elected body of the village.",
+       "hi": "ग्राम पंचायत: गाँव की चुनी हुई संस्था।"
+      },
+      {
+       "en": "Panchayat Samiti: the block level.",
+       "hi": "पंचायत समिति: ब्लॉक स्तर।"
+      },
+      {
+       "en": "Zila Parishad: the district level.",
+       "hi": "ज़िला परिषद: ज़िला स्तर।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch11-111-q1",
        "q": {
-        "en": "Which tier works at the district level?",
-        "hi": "कौन-सा स्तर ज़िले के स्तर पर काम करता है?"
+        "en": "Who is in the Gram Sabha?",
+        "hi": "ग्राम सभा में कौन होते हैं?"
        },
        "options": [
         {
-         "en": "Zila Parishad",
-         "hi": "ज़िला परिषद"
+         "en": "All the voters of the village",
+         "hi": "गाँव के सारे मतदाता"
         },
         {
-         "en": "Gram Panchayat",
-         "hi": "ग्राम पंचायत"
+         "en": "Only the elected members",
+         "hi": "सिर्फ़ चुने हुए सदस्य"
         },
         {
-         "en": "Gram Sabha",
-         "hi": "ग्राम सभा"
+         "en": "Only the Sarpanch",
+         "hi": "सिर्फ़ सरपंच"
+        },
+        {
+         "en": "Only the district officer",
+         "hi": "सिर्फ़ ज़िले का अधिकारी"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Zila Parishad is the top tier, at the district.",
-        "hi": "ज़िला परिषद सबसे ऊपर की कड़ी है, ज़िले पर।"
+        "en": "Right. Every voter of the village is a member of the Gram Sabha.",
+        "hi": "सही। गाँव का हर मतदाता ग्राम सभा का सदस्य है।"
        },
        "wrong": [
         "",
         {
-         "en": "The Gram Panchayat works for one village or a few villages.",
-         "hi": "ग्राम पंचायत एक गाँव या कुछ गाँवों के लिए काम करती है।"
+         "en": "Elected members form the Gram Panchayat.",
+         "hi": "चुने हुए सदस्य ग्राम पंचायत बनाते हैं।"
         },
         {
-         "en": "The Gram Sabha is the village meeting of all adult voters.",
-         "hi": "ग्राम सभा सभी वयस्क मतदाताओं की गाँव की बैठक है।"
+         "en": "The Sarpanch leads the Panchayat.",
+         "hi": "सरपंच पंचायत का नेतृत्व करते हैं।"
+        },
+        {
+         "en": "An officer is not a member of the Sabha.",
+         "hi": "अधिकारी सभा का सदस्य नहीं होता।"
         }
        ]
       },
       {
+       "id": "c06-ss-ch11-111-q2",
        "q": {
-        "en": "For how many years are the members of a Gram Panchayat elected?",
-        "hi": "ग्राम पंचायत के सदस्य कितने साल के लिए चुने जाते हैं?"
+        "en": "Which tier works at the district level?",
+        "hi": "ज़िला स्तर पर कौन-सा स्तर काम करता है?"
        },
        "options": [
         {
-         "en": "5",
-         "hi": "पाँच"
+         "en": "The Gram Sabha",
+         "hi": "ग्राम सभा"
         },
         {
-         "en": "2",
-         "hi": "दो"
+         "en": "The Zila Parishad",
+         "hi": "ज़िला परिषद"
         },
         {
-         "en": "10",
-         "hi": "दस"
+         "en": "The Gram Panchayat",
+         "hi": "ग्राम पंचायत"
+        },
+        {
+         "en": "The Panchayat Samiti",
+         "hi": "पंचायत समिति"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The term of a Panchayat is five years.",
-        "hi": "पंचायत का कार्यकाल पाँच साल का होता है।"
+        "en": "Right. The Zila Parishad is the district tier.",
+        "hi": "सही। ज़िला परिषद ज़िला स्तर है।"
        },
        "wrong": [
+        {
+         "en": "The Gram Sabha is the village meeting.",
+         "hi": "ग्राम सभा गाँव की बैठक है।"
+        },
         "",
         {
-         "en": "Two years is too short for planning village work.",
-         "hi": "दो साल गाँव के काम की योजना के लिए बहुत कम है।"
+         "en": "The Gram Panchayat is the village body.",
+         "hi": "ग्राम पंचायत गाँव की संस्था है।"
         },
         {
-         "en": "Ten years is too long. People vote again after five years.",
-         "hi": "दस साल बहुत लंबा है। पाँच साल बाद लोग फिर मतदान करते हैं।"
+         "en": "The Panchayat Samiti is the block tier.",
+         "hi": "पंचायत समिति ब्लॉक स्तर है।"
         }
        ]
       }
@@ -200,15 +231,15 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Which tier is nearest to your home? Ask an elder whether they have ever spoken at a Gram Sabha.",
-      "hi": "कौन-सा स्तर तुम्हारे घर के सबसे पास है? किसी बड़े से पूछो कि क्या उन्होंने कभी ग्राम सभा में बात रखी है।"
+      "en": "Find out the name of the Gram Panchayat of your area and one work it did this year.",
+      "hi": "अपने इलाक़े की ग्राम पंचायत का नाम और इस वर्ष उसका किया एक काम पता करो।"
      }
     }
    ]
   },
   {
    "id": "c06-social_science-fees1-ch11-sabha",
-   "topic": "11.2",
+   "topic": "11.1",
    "template": "sort",
    "title": {
     "en": "Gram Sabha or Gram Panchayat?",
@@ -281,30 +312,6 @@
        "en": "The Gram Panchayat is the elected body.",
        "hi": "ग्राम पंचायत चुनी हुई संस्था है।"
       }
-     },
-     {
-      "id": "lanes",
-      "text": {
-       "en": "Mends lanes and street lights",
-       "hi": "गलियाँ और बत्तियाँ ठीक करती है"
-      },
-      "bin": "panch",
-      "why": {
-       "en": "Running village services is the work of the Gram Panchayat.",
-       "hi": "गाँव की सेवाएँ चलाना ग्राम पंचायत का काम है।"
-      }
-     },
-     {
-      "id": "water",
-      "text": {
-       "en": "Looks after drinking water supply",
-       "hi": "पीने के पानी की व्यवस्था देखती है"
-      },
-      "bin": "panch",
-      "why": {
-       "en": "The Panchayat sees that every home gets safe water.",
-       "hi": "पंचायत देखती है कि हर घर को साफ़ पानी मिले।"
-      }
      }
     ]
    },
@@ -312,94 +319,207 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Who elects the Sarpanch?",
-      "hi": "सरपंच को कौन चुनता है?"
+      "en": "Is the Gram Sabha the same thing as the Gram Panchayat?",
+      "hi": "क्या ग्राम सभा और ग्राम पंचायत एक ही हैं?"
      },
      "options": [
       {
-       "id": "villagers",
-       "en": "The villagers",
-       "hi": "गाँव के लोग"
+       "id": "yes",
+       "en": "Yes, the same body",
+       "hi": "हाँ, एक ही संस्था"
       },
       {
-       "id": "minister",
-       "en": "A minister",
-       "hi": "एक मंत्री"
+       "id": "no",
+       "en": "No, one is all the voters and one is elected",
+       "hi": "नहीं, एक सारे मतदाता हैं और एक चुनी हुई"
       }
      ],
-     "answer": "villagers"
+     "answer": "no"
     },
     {
      "kind": "do",
      "target": "card:all",
-     "expect": "correct:all",
+     "expect": "tapped:card:all",
      "say": {
-      "en": "Place 'All adult voters are members' in its group.",
-      "hi": "'सभी वयस्क मतदाता सदस्य होते हैं' को उसके समूह में रखो।"
+      "en": "Tap the card: Every voter of the village meets",
+      "hi": "कार्ड छुओ: गाँव का हर मतदाता मिलता है"
      }
     },
     {
      "kind": "do",
-     "target": "card:lanes",
-     "expect": "correct:lanes",
+     "target": "bin:sabha",
+     "expect": "placed:all",
      "say": {
-      "en": "Now place 'Mends lanes and street lights'.",
-      "hi": "अब 'गलियाँ और बत्तियाँ ठीक करती है' रखो।"
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "card:ask",
+     "expect": "tapped:card:ask",
      "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो पर टैप करो।"
+      "en": "Tap the card: Asks questions about the village accounts",
+      "hi": "कार्ड छुओ: गाँव के हिसाब पर सवाल पूछती है"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:sabha",
+     "expect": "placed:ask",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:plan",
+     "expect": "tapped:card:plan",
+     "say": {
+      "en": "Tap the card: Approves the plan of work for the village",
+      "hi": "कार्ड छुओ: गाँव के काम की योजना मंज़ूर करती है"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:sabha",
+     "expect": "placed:plan",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:elected",
+     "expect": "tapped:card:elected",
+     "say": {
+      "en": "Tap the card: Its members are elected",
+      "hi": "कार्ड छुओ: इसके सदस्य चुने जाते हैं"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:panch",
+     "expect": "placed:elected",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Gram Sabha is every adult voter of the village. It meets to talk about plans and to question the Panchayat. The Gram Panchayat is the smaller elected body that does the daily work: lanes, water, lights. The Sabha watches and guides the Panchayat, so the village stays in charge.",
-      "hi": "ग्राम सभा गाँव का हर वयस्क मतदाता है। वह योजनाओं पर चर्चा करने और पंचायत से सवाल पूछने के लिए मिलती है। ग्राम पंचायत छोटी, चुनी हुई संस्था है जो रोज़ का काम करती है: गलियाँ, पानी, बत्तियाँ। सभा पंचायत पर नज़र रखती और मार्गदर्शन करती है, इसलिए गाँव ही सबसे ऊपर रहता है।"
-     }
+      "en": "The Gram Sabha is every voter of the village: it asks questions and approves the plan. The Gram Panchayat is the smaller elected body that carries the work out.",
+      "hi": "ग्राम सभा गाँव के सारे मतदाता हैं: वह सवाल पूछती है और योजना मंज़ूर करती है। ग्राम पंचायत छोटी चुनी हुई संस्था है जो काम करती है।"
+     },
+     "points": [
+      {
+       "en": "Gram Sabha: all the voters, questions, approval.",
+       "hi": "ग्राम सभा: सारे मतदाता, सवाल, मंज़ूरी।"
+      },
+      {
+       "en": "Gram Panchayat: elected members, carries out the work.",
+       "hi": "ग्राम पंचायत: चुने सदस्य, काम करती है।"
+      },
+      {
+       "en": "The Sabha is wider than the Panchayat.",
+       "hi": "सभा पंचायत से बड़ी है।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch11-111-q3",
        "q": {
-        "en": "Who can ask the Gram Panchayat questions at the Gram Sabha?",
-        "hi": "ग्राम सभा में ग्राम पंचायत से सवाल कौन पूछ सकता है?"
+        "en": "Which body approves the plan of work for the village?",
+        "hi": "गाँव के काम की योजना कौन-सी संस्था मंज़ूर करती है?"
        },
        "options": [
         {
-         "en": "Any adult voter of the village",
-         "hi": "गाँव का कोई भी वयस्क मतदाता"
+         "en": "The Gram Panchayat",
+         "hi": "ग्राम पंचायत"
         },
         {
-         "en": "Only the Sarpanch",
-         "hi": "केवल सरपंच"
+         "en": "The Zila Parishad",
+         "hi": "ज़िला परिषद"
         },
         {
-         "en": "Only people from other villages",
-         "hi": "केवल दूसरे गाँव के लोग"
+         "en": "The Gram Sabha",
+         "hi": "ग्राम सभा"
+        },
+        {
+         "en": "The Panchayat Samiti",
+         "hi": "पंचायत समिति"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Every adult voter is a member and has a right to ask.",
-        "hi": "हर वयस्क मतदाता सदस्य है और उसे पूछने का अधिकार है।"
+        "en": "Right. The Sabha of all voters approves the plan.",
+        "hi": "सही। सारे मतदाताओं की सभा योजना मंज़ूर करती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "The Sarpanch answers; he is not the one who asks.",
-         "hi": "सरपंच जवाब देता है; वह पूछने वाला नहीं है।"
+         "en": "The Panchayat carries the work out.",
+         "hi": "पंचायत काम करती है।"
         },
         {
-         "en": "People of other villages belong to their own Gram Sabha.",
-         "hi": "दूसरे गाँव के लोग अपनी ग्राम सभा के सदस्य हैं।"
+         "en": "The Zila Parishad is the district tier.",
+         "hi": "ज़िला परिषद ज़िला स्तर है।"
+        },
+        "",
+        {
+         "en": "The Samiti is the block tier.",
+         "hi": "समिति ब्लॉक स्तर है।"
         }
+       ]
+      },
+      {
+       "id": "c06-ss-ch11-111-q4",
+       "q": {
+        "en": "Who carries out the work the village has approved?",
+        "hi": "गाँव का मंज़ूर किया काम कौन करता है?"
+       },
+       "options": [
+        {
+         "en": "The Gram Sabha",
+         "hi": "ग्राम सभा"
+        },
+        {
+         "en": "Every voter separately",
+         "hi": "हर मतदाता अलग-अलग"
+        },
+        {
+         "en": "The Zila Parishad",
+         "hi": "ज़िला परिषद"
+        },
+        {
+         "en": "The Gram Panchayat",
+         "hi": "ग्राम पंचायत"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right. The elected Panchayat does the work.",
+        "hi": "सही। चुनी हुई पंचायत काम करती है।"
+       },
+       "wrong": [
+        {
+         "en": "The Sabha approves; the Panchayat does.",
+         "hi": "सभा मंज़ूर करती है; पंचायत करती है।"
+        },
+        {
+         "en": "Voters do not each do the work.",
+         "hi": "मतदाता अलग-अलग काम नहीं करते।"
+        },
+        {
+         "en": "The Zila Parishad is the district tier.",
+         "hi": "ज़िला परिषद ज़िला स्तर है।"
+        },
+        ""
        ]
       }
      ]
@@ -407,15 +527,15 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Imagine your colony had a Sabha. What question would you ask about cleanliness or water?",
-      "hi": "मान लो तुम्हारी कॉलोनी में सभा होती। सफ़ाई या पानी के बारे में तुम क्या सवाल पूछते?"
+      "en": "Ask an elder when the Gram Sabha last met in your area and what was decided.",
+      "hi": "किसी बड़े से पूछो कि तुम्हारे इलाक़े में ग्राम सभा पिछली बार कब बैठी और क्या तय हुआ।"
      }
     }
    ]
   },
   {
    "id": "c06-social_science-fees1-ch11-sarpanch",
-   "topic": "11.3",
+   "topic": "11.2",
    "template": "scenario",
    "title": {
     "en": "Be the Sarpanch",
@@ -517,6 +637,26 @@
    },
    "steps": [
     {
+     "kind": "predict",
+     "say": {
+      "en": "The Sarpanch has to decide how the village money is spent. Who should be asked?",
+      "hi": "सरपंच को तय करना है कि गाँव का धन कहाँ लगे। किससे पूछा जाना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "sabha",
+       "en": "The Gram Sabha",
+       "hi": "ग्राम सभा"
+      },
+      {
+       "id": "alone",
+       "en": "The Sarpanch alone",
+       "hi": "अकेले सरपंच"
+      }
+     ],
+     "answer": "sabha"
+    },
+    {
      "kind": "do",
      "target": "choice:start:sabha",
      "expect": "chose:sabha",
@@ -524,26 +664,6 @@
       "en": "Choose how to begin. Think about who should decide.",
       "hi": "चुनो कि शुरुआत कैसे करोगे। सोचो कि निर्णय किसे लेना चाहिए।"
      }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "What should a good Sarpanch do with the village's money?",
-      "hi": "गाँव के पैसे का अच्छा सरपंच क्या करे?"
-     },
-     "options": [
-      {
-       "id": "open",
-       "en": "Spend it openly with a record",
-       "hi": "खुलकर और रिकॉर्ड के साथ ख़र्च करे"
-      },
-      {
-       "id": "secret",
-       "en": "Spend it in secret",
-       "hi": "चुपचाप ख़र्च करे"
-      }
-     ],
-     "answer": "open"
     },
     {
      "kind": "do",
@@ -629,19 +749,19 @@
     {
      "kind": "predict",
      "say": {
-      "en": "When rain falls on soil, where does some of the water go?",
-      "hi": "जब मिट्टी पर बारिश गिरती है तो कुछ पानी कहाँ जाता है?"
+      "en": "If a village pumps more water from its wells than the rain puts back, what happens to the water table?",
+      "hi": "अगर गाँव अपने कुओं से उतना पानी निकाले जितना बारिश लौटाती है, उससे ज़्यादा, तो भौम जल स्तर का क्या होता है?"
      },
      "options": [
       {
-       "id": "down",
-       "en": "It soaks down and fills the ground below",
-       "hi": "वह नीचे रिसकर ज़मीन के भीतर भर जाता है"
+       "id": "up",
+       "en": "It goes up",
+       "hi": "वह ऊपर जाता है"
       },
       {
-       "id": "vanish",
-       "en": "It disappears",
-       "hi": "वह ग़ायब हो जाता है"
+       "id": "down",
+       "en": "It goes down",
+       "hi": "वह नीचे जाता है"
       }
      ],
      "answer": "down"
@@ -649,7 +769,7 @@
     {
      "kind": "do",
      "target": "drop",
-     "expect": "revealed:water-table",
+     "expect": "rained",
      "say": {
       "en": "Press the drop button and watch the rain soak down to the water table.",
       "hi": "बूँद वाला बटन दबाओ और देखो कि बारिश रिसकर भूजल-स्तर तक पहुँचती है।"
@@ -672,29 +792,29 @@
        },
        "options": [
         {
-         "en": "Collect rainwater and not pump out too much",
-         "hi": "वर्षा-जल इकट्ठा करे और बहुत पानी न निकाले"
-        },
-        {
          "en": "Pave every open space",
          "hi": "हर खुली जगह पक्की कर दे"
+        },
+        {
+         "en": "Collect rainwater and not pump out too much",
+         "hi": "वर्षा-जल इकट्ठा करे और बहुत पानी न निकाले"
         },
         {
          "en": "Dig more borewells without limit",
          "hi": "बिना सीमा के और बोरवेल खोदे"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Rainwater harvesting refills the ground, and careful use stops the water table from falling.",
         "hi": "वर्षा-जल संचय ज़मीन को फिर भर देता है और सावधानी से उपयोग जल-स्तर को गिरने से रोकता है।"
        },
        "wrong": [
-        "",
         {
          "en": "Paving stops rain from soaking into the ground.",
          "hi": "पक्का करने से बारिश ज़मीन में रिस नहीं पाती।"
         },
+        "",
         {
          "en": "Unlimited digging lowers the water table and the wells dry up.",
          "hi": "असीमित खुदाई से जल-स्तर गिरता है और कुएँ सूख जाते हैं।"

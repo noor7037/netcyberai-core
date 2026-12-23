@@ -621,10 +621,19 @@
     {
      "kind": "do",
      "target": "left:badminton",
-     "expect": "all-matched",
+     "expect": "matched:badminton",
      "say": {
       "en": "Match the other riddles.",
       "hi": "बाकी पहेलियाँ मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the pairs.",
+      "hi": "अब बाक़ी जोड़ियाँ मिलाओ।"
      }
     },
     {

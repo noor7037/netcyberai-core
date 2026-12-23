@@ -200,7 +200,8 @@ export interface VoiceAdapter {
 // connect details the phone needs; the token is the only secret and it expires in about a minute.
 // `maxSeconds` (W19-B, the lead): the most the session may last, from the child's speaking time left today, so the token
 // itself expires with it and a client that skips posting its seconds cannot talk past the day's cap.
-export type RealtimeRequest = { apiKey: string; model: string; language: 'en' | 'hi'; maxSeconds?: number };
+// `context`: the child's day as the coach's brain gives it (docs/51 C1): facts with no name, already cut to safe characters.
+export type RealtimeRequest = { apiKey: string; model: string; language: 'en' | 'hi'; maxSeconds?: number; context?: string | null };
 // `url` is the vendor's connect address. For Gemini the phone must append `?access_token=<token>` (the minted token's
 // name) and never the API key; OpenAI's uses the token as a bearer instead.
 export type RealtimeToken = { token: string; expiresAt: number; url: string; model: string };

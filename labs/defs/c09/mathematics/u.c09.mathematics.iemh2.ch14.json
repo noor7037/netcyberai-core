@@ -94,24 +94,24 @@
     {
      "kind": "predict",
      "say": {
-      "en": "A box is 5 cm by 3 cm by 2 cm. How many faces, and how many different sizes of face?",
-      "hi": "एक डिब्बा 5 सेमी × 3 सेमी × 2 सेमी है। कितने फलक हैं, और फलकों के कितने अलग आकार?"
+      "en": "The curved surface of a box unrolls into a flat net. A box is 5 cm by 3 cm by 2 cm. How many faces, and how many different sizes of face?",
+      "hi": "डिब्बे की सतह खुलकर सपाट जाल बनती है। एक डिब्बा 5 सेमी × 3 सेमी × 2 सेमी है। कितने फलक हैं, और फलकों के कितने अलग आकार?"
      },
      "options": [
       {
-       "id": "63",
-       "en": "6 faces, 3 sizes in pairs",
-       "hi": "6 फलक, जोड़ों में 3 आकार"
+       "en": "Six faces and three sizes of face",
+       "hi": "छह फलक और तीन तरह के आकार",
+       "id": "63"
       },
       {
-       "id": "66",
-       "en": "6 faces, all different",
-       "hi": "6 फलक, सब अलग"
+       "en": "Six faces, but only two sizes",
+       "hi": "छह फलक, पर सिर्फ़ दो आकार",
+       "id": "66"
       },
       {
-       "id": "43",
-       "en": "4 faces, 3 sizes",
-       "hi": "4 फलक, 3 आकार"
+       "en": "Four faces and three sizes of face",
+       "hi": "चार फलक और तीन तरह के आकार",
+       "id": "43"
       }
      ],
      "answer": "63"
@@ -160,29 +160,29 @@
        },
        "options": [
         {
-         "en": "600 cm²",
-         "hi": "600 वर्ग सेमी"
-        },
-        {
          "en": "1000 cm²",
          "hi": "1000 वर्ग सेमी"
+        },
+        {
+         "en": "600 cm²",
+         "hi": "600 वर्ग सेमी"
         },
         {
          "en": "400 cm²",
          "hi": "400 वर्ग सेमी"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "6 faces × 10 × 10 = 600.",
         "hi": "6 फलक × 10 × 10 = 600।"
        },
        "wrong": [
-        "",
         {
          "en": "1000 cm³ is the volume, the space inside, not the paper outside.",
          "hi": "1000 घन सेमी आयतन है, अंदर की जगह, बाहर का काग़ज़ नहीं।"
         },
+        "",
         {
          "en": "400 covers only the four side walls, not the top and bottom.",
          "hi": "400 केवल चार दीवारें ढकता है, ऊपर और नीचे नहीं।"
@@ -228,11 +228,6 @@
      },
      "options": [
       {
-       "id": "24",
-       "en": "24 cubes",
-       "hi": "24 घन"
-      },
-      {
        "id": "12",
        "en": "12 cubes",
        "hi": "12 घन"
@@ -241,6 +236,11 @@
        "id": "9",
        "en": "9 cubes",
        "hi": "9 घन"
+      },
+      {
+       "id": "24",
+       "en": "24 cubes",
+       "hi": "24 घन"
       }
      ],
      "answer": "24"
@@ -280,32 +280,32 @@
        },
        "options": [
         {
-         "en": "3000 L",
-         "hi": "3000 लीटर"
+         "en": "1500 litres would fill it",
+         "hi": "1500 लीटर से भर जाएगी"
         },
         {
-         "en": "4.5 L",
-         "hi": "4.5 लीटर"
+         "en": "The tank holds 3000 litres",
+         "hi": "टंकी में 3000 लीटर आएँगे"
         },
         {
-         "en": "300 L",
-         "hi": "300 लीटर"
+         "en": "Filling it takes 6000 litres",
+         "hi": "भरने में 6000 लीटर लगेंगे"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "2 × 1.5 × 1 = 3 m³ = 3000 L.",
-        "hi": "2 × 1.5 × 1 = 3 घन मी = 3000 लीटर।"
+        "en": "3 m³ is 3 × 1000 = 3000 litres.",
+        "hi": "3 घन मीटर 3 × 1000 = 3000 लीटर है।"
        },
        "wrong": [
+        {
+         "en": "1500 L is half the volume: 1.5 m³.",
+         "hi": "1500 लीटर आधा आयतन है: 1.5 घन मीटर।"
+        },
         "",
         {
-         "en": "4.5 adds the lengths; volume multiplies them.",
-         "hi": "4.5 लंबाइयाँ जोड़ता है; आयतन में गुणा होता है।"
-        },
-        {
-         "en": "Each m³ is 1000 L, not 100 L.",
-         "hi": "हर घन मी 1000 लीटर है, 100 नहीं।"
+         "en": "6000 L is double the volume: 6 m³.",
+         "hi": "6000 लीटर दोगुना आयतन है: 6 घन मीटर।"
         }
        ]
       }
@@ -343,24 +343,24 @@
     {
      "kind": "predict",
      "say": {
-      "en": "A can's label is unrolled. What shape is it?",
-      "hi": "डिब्बे का लेबल खोला जाता है। वह किस आकार का होगा?"
+      "en": "Unroll the curved surface of the cylinder. How long is the rectangle you get?",
+      "hi": "बेलन की वक्र सतह खोलो। जो आयत मिलता है, उसकी लंबाई कितनी है?"
      },
      "options": [
       {
-       "id": "rect",
-       "en": "A rectangle",
-       "hi": "आयत"
+       "en": "equal to 2πr",
+       "hi": "2πr के बराबर",
+       "id": "rect"
       },
       {
-       "id": "circle",
-       "en": "A circle",
-       "hi": "वृत्त"
+       "en": "equal to πr",
+       "hi": "πr के बराबर",
+       "id": "circle"
       },
       {
-       "id": "tri",
-       "en": "A triangle",
-       "hi": "त्रिभुज"
+       "en": "equal to 4πr",
+       "hi": "4πr के बराबर",
+       "id": "tri"
       }
      ],
      "answer": "rect"
@@ -409,25 +409,24 @@
        },
        "options": [
         {
-         "en": "594 m²",
-         "hi": "594 वर्ग मी"
+         "en": "Tin of 440 square metres",
+         "hi": "करीब 440 वर्ग मीटर टिन"
         },
         {
-         "en": "748 m²",
-         "hi": "748 वर्ग मी"
+         "en": "Tin covering 748 square metres",
+         "hi": "748 वर्ग मीटर टिन चाहिए"
         },
         {
-         "en": "440 m²",
-         "hi": "440 वर्ग मी"
+         "en": "It needs 594 square metres",
+         "hi": "594 वर्ग मीटर टिन लगेगी"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Curved part 440 + one base 154 = 594.",
         "hi": "घुमावदार भाग 440 + एक आधार 154 = 594।"
        },
        "wrong": [
-        "",
         {
          "en": "748 also counts a lid, but the tank is open.",
          "hi": "748 में ढक्कन भी गिना, पर टंकी खुली है।"
@@ -435,7 +434,8 @@
         {
          "en": "440 leaves out the bottom.",
          "hi": "440 में तली छूट गई।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -472,19 +472,19 @@
      },
      "options": [
       {
-       "id": "3",
-       "en": "3 cones",
-       "hi": "3 शंकु"
-      },
-      {
        "id": "2",
-       "en": "2 cones",
-       "hi": "2 शंकु"
+       "en": "Two cones would fill it",
+       "hi": "दो शंकु इसे भर देंगे"
       },
       {
        "id": "4",
-       "en": "4 cones",
-       "hi": "4 शंकु"
+       "en": "Filling it takes six cones",
+       "hi": "भरने को छह शंकु लगेंगे"
+      },
+      {
+       "id": "3",
+       "en": "Three cones would fill it",
+       "hi": "तीन शंकु इसे भर देंगे"
       }
      ],
      "answer": "3"
@@ -524,29 +524,29 @@
        },
        "options": [
         {
-         "en": "154 cm³",
-         "hi": "154 घन सेमी"
-        },
-        {
          "en": "462 cm³",
          "hi": "462 घन सेमी"
+        },
+        {
+         "en": "154 cm³",
+         "hi": "154 घन सेमी"
         },
         {
          "en": "77 cm³",
          "hi": "77 घन सेमी"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "⅓ × 22/7 × 3.5 × 3.5 × 12 = 154.",
         "hi": "⅓ × 22/7 × 3.5 × 3.5 × 12 = 154।"
        },
        "wrong": [
-        "",
         {
          "en": "462 is the cylinder; the cone is one third of it.",
          "hi": "462 बेलन है; शंकु उसका एक-तिहाई है।"
         },
+        "",
         {
          "en": "That halves instead of taking one third.",
          "hi": "इसमें एक-तिहाई की जगह आधा लिया।"
@@ -588,18 +588,18 @@
      "options": [
       {
        "id": "3",
-       "en": "3 pyramids",
-       "hi": "3 पिरामिड"
+       "en": "Three pyramids would fill it",
+       "hi": "तीन पिरामिड इसे भर देंगे"
       },
       {
        "id": "2",
-       "en": "2 pyramids",
-       "hi": "2 पिरामिड"
+       "en": "Two pyramids would fill it",
+       "hi": "दो पिरामिड इसे भर देंगे"
       },
       {
        "id": "6",
-       "en": "6 pyramids",
-       "hi": "6 पिरामिड"
+       "en": "Filling it takes six pyramids",
+       "hi": "भरने में छह पिरामिड लगेंगे"
       }
      ],
      "answer": "3"
@@ -639,16 +639,16 @@
        },
        "options": [
         {
-         "en": "120 m³",
-         "hi": "120 घन मी"
+         "en": "Its volume is 120 m³ exactly",
+         "hi": "आयतन ठीक 120 घन मीटर है"
         },
         {
-         "en": "360 m³",
-         "hi": "360 घन मी"
+         "en": "The volume works out at 360 m³",
+         "hi": "आयतन 360 घन मीटर है"
         },
         {
-         "en": "180 m³",
-         "hi": "180 घन मी"
+         "en": "The volume is 180 m³ here",
+         "hi": "आयतन 180 घन मीटर निकलेगा"
         }
        ],
        "answer": 0,
@@ -706,11 +706,6 @@
      },
      "options": [
       {
-       "id": "4",
-       "en": "4 circles",
-       "hi": "4 वृत्त"
-      },
-      {
        "id": "2",
        "en": "2 circles",
        "hi": "2 वृत्त"
@@ -719,6 +714,11 @@
        "id": "1",
        "en": "1 circle",
        "hi": "1 वृत्त"
+      },
+      {
+       "id": "4",
+       "en": "4 circles",
+       "hi": "4 वृत्त"
       }
      ],
      "answer": "4"
@@ -767,32 +767,32 @@
        },
        "options": [
         {
-         "en": "It becomes 4 times",
-         "hi": "4 गुना हो जाएगा"
+         "en": "It becomes two times bigger",
+         "hi": "यह दो गुना हो जाता है"
         },
         {
-         "en": "It doubles",
-         "hi": "दुगुना हो जाएगा"
+         "en": "It becomes four times bigger",
+         "hi": "यह चार गुना हो जाता है"
         },
         {
-         "en": "It becomes 8 times",
-         "hi": "8 गुना हो जाएगा"
+         "en": "It becomes eight times bigger",
+         "hi": "यह आठ गुना बड़ा हो जाता है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Area depends on r², and 2² = 4.",
-        "hi": "क्षेत्रफल r² पर निर्भर है, और 2² = 4।"
+        "en": "Surface area is 4πr². Doubling r gives 4π(2r)² = 16πr², four times as large.",
+        "hi": "पृष्ठीय क्षेत्रफल 4πr² है। r दोगुना करने पर 4π(2r)² = 16πr², यानी चार गुना।"
        },
        "wrong": [
+        {
+         "en": "Only the radius doubled. The surface uses r², so it becomes four times.",
+         "hi": "सिर्फ़ त्रिज्या दोगुनी हुई। पृष्ठ में r² है, इसलिए वह चार गुना हो जाता है।"
+        },
         "",
         {
-         "en": "Doubling holds for lengths, not areas.",
-         "hi": "दुगुना लंबाइयों पर लागू होता है, क्षेत्रफल पर नहीं।"
-        },
-        {
-         "en": "8 times is what happens to the volume, which depends on r³.",
-         "hi": "8 गुना आयतन के साथ होता है, जो r³ पर निर्भर है।"
+         "en": "8 times is the volume factor, because the volume uses r³.",
+         "hi": "8 गुना आयतन का गुणक है, क्योंकि आयतन में r³ आता है।"
         }
        ]
       }
@@ -834,19 +834,19 @@
      },
      "options": [
       {
-       "id": "3",
-       "en": "3πr²",
-       "hi": "3πr² (यानी 2 + 1)"
-      },
-      {
        "id": "2",
-       "en": "2πr²",
-       "hi": "2πr² (केवल घुमावदार)"
+       "en": "Two πr², the curved part",
+       "hi": "दो πr², सिर्फ़ घुमावदार भाग"
       },
       {
        "id": "4",
-       "en": "4πr²",
-       "hi": "4πr² (पूरा गोला)"
+       "en": "Four πr², as for a whole sphere",
+       "hi": "चार πr², जितना पूरा गोला"
+      },
+      {
+       "id": "3",
+       "en": "Three πr², curved plus flat",
+       "hi": "तीन πr², घुमावदार और सपाट"
       }
      ],
      "answer": "3"
@@ -895,16 +895,16 @@
        },
        "options": [
         {
-         "en": "308 mL",
-         "hi": "308 मिली"
+         "en": "Exactly 308 mL of paint",
+         "hi": "ठीक 308 मिली रंग लगेगा"
         },
         {
-         "en": "462 mL",
-         "hi": "462 मिली"
+         "en": "About 462 mL of paint",
+         "hi": "लगभग 462 मिली रंग लगे"
         },
         {
-         "en": "616 mL",
-         "hi": "616 मिली"
+         "en": "As much as 616 mL of paint",
+         "hi": "पूरे 616 मिली रंग लगेंगे"
         }
        ],
        "answer": 0,

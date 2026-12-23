@@ -45,8 +45,10 @@
   {
    "n": "3.6",
    "title": "Food miles: from farm to our plate",
-   "labs": [],
-   "why_no_lab": "An idea about distance and local food best shown by a photo journey of one vegetable and talk at home."
+   "labs": [
+    "c06-science-fecu1-ch03-miles"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -56,7 +58,7 @@
    "template": "sort",
    "title": {
     "en": "What does this food mostly give us?",
-    "hi": "यह भोजन हमें मुख्य रूप से क्या देता है?"
+    "hi": "यह खाना हमें मुख्य रूप से क्या देता है?"
    },
    "minutes": 6,
    "level": "core",
@@ -65,29 +67,29 @@
      {
       "id": "carb",
       "label": {
-       "en": "Carbohydrates (energy)",
-       "hi": "कार्बोहाइड्रेट (ऊर्जा)"
+       "en": "Energy foods",
+       "hi": "ऊर्जा वाले"
       }
      },
      {
       "id": "protein",
       "label": {
-       "en": "Proteins (growth)",
-       "hi": "प्रोटीन (वृद्धि)"
+       "en": "Growth foods",
+       "hi": "बढ़ने वाले"
       }
      },
      {
       "id": "fat",
       "label": {
-       "en": "Fats (energy)",
-       "hi": "वसा (ऊर्जा)"
+       "en": "Fats",
+       "hi": "वसा"
       }
      },
      {
       "id": "vit",
       "label": {
-       "en": "Vitamins and minerals",
-       "hi": "विटामिन और खनिज"
+       "en": "Vitamins",
+       "hi": "विटामिन"
       }
      }
     ],
@@ -117,18 +119,6 @@
       }
      },
      {
-      "id": "potato",
-      "text": {
-       "en": "Potato",
-       "hi": "आलू"
-      },
-      "bin": "carb",
-      "why": {
-       "en": "Potato is rich in starch.",
-       "hi": "आलू में स्टार्च भरपूर है।"
-      }
-     },
-     {
       "id": "dal",
       "text": {
        "en": "Moong dal",
@@ -150,18 +140,6 @@
       "why": {
        "en": "Paneer is made from milk protein.",
        "hi": "पनीर दूध के प्रोटीन से बनता है।"
-      }
-     },
-     {
-      "id": "egg",
-      "text": {
-       "en": "Boiled egg",
-       "hi": "उबला अंडा"
-      },
-      "bin": "protein",
-      "why": {
-       "en": "Egg is rich in protein.",
-       "hi": "अंडे में प्रोटीन भरपूर है।"
       }
      },
      {
@@ -197,7 +175,7 @@
       "bin": "vit",
       "why": {
        "en": "Amla is very rich in vitamin C.",
-       "hi": "आँवले में विटामिन C बहुत अधिक है।"
+       "hi": "आँवले में विटामिन C बहुत ज़्यादा है।"
       }
      },
      {
@@ -211,6 +189,30 @@
        "en": "Spinach gives iron and vitamins.",
        "hi": "पालक से आयरन और विटामिन मिलते हैं।"
       }
+     },
+     {
+      "id": "potato",
+      "text": {
+       "en": "Potato",
+       "hi": "आलू"
+      },
+      "bin": "carb",
+      "why": {
+       "en": "Potato is mostly starch, a carbohydrate.",
+       "hi": "आलू ज़्यादातर स्टार्च है, एक कार्बोहाइड्रेट।"
+      }
+     },
+     {
+      "id": "egg",
+      "text": {
+       "en": "Egg",
+       "hi": "अंडा"
+      },
+      "bin": "protein",
+      "why": {
+       "en": "An egg is rich in protein.",
+       "hi": "अंडे में भरपूर प्रोटीन है।"
+      }
      }
     ]
    },
@@ -219,7 +221,7 @@
      "kind": "predict",
      "say": {
       "en": "Which nutrient do rice and potato give us the most?",
-      "hi": "चावल और आलू हमें सबसे अधिक कौन-सा पोषक देते हैं?"
+      "hi": "चावल और आलू हमें सबसे ज़्यादा कौन-सा पोषक देते हैं?"
      },
      "options": [
       {
@@ -243,44 +245,87 @@
     {
      "kind": "do",
      "target": "card:rice",
+     "then": "bin:carb",
      "expect": "correct:rice",
      "say": {
-      "en": "Tap the Rice card, then its group.",
-      "hi": "चावल का कार्ड छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"Rice\", then the group \"Energy foods\".",
+      "hi": "कार्ड \"चावल\" छुओ, फिर समूह \"ऊर्जा वाले\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:ragi",
+     "then": "bin:carb",
+     "expect": "correct:ragi",
+     "say": {
+      "en": "Tap the card \"Ragi (finger millet)\", then the group \"Energy foods\".",
+      "hi": "कार्ड \"रागी\" छुओ, फिर समूह \"ऊर्जा वाले\"."
      }
     },
     {
      "kind": "do",
      "target": "card:dal",
+     "then": "bin:protein",
      "expect": "correct:dal",
      "say": {
-      "en": "Now sort the Moong dal.",
-      "hi": "अब मूँग दाल को छाँटो।"
+      "en": "Tap the card \"Moong dal\", then the group \"Growth foods\".",
+      "hi": "कार्ड \"मूँग दाल\" छुओ, फिर समूह \"बढ़ने वाले\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:paneer",
+     "then": "bin:protein",
+     "expect": "correct:paneer",
+     "say": {
+      "en": "Tap the card \"Paneer\", then the group \"Growth foods\".",
+      "hi": "कार्ड \"पनीर\" छुओ, फिर समूह \"बढ़ने वाले\"."
      }
     },
     {
      "kind": "do",
      "target": "card:ghee",
+     "then": "bin:fat",
      "expect": "correct:ghee",
      "say": {
-      "en": "Now sort the Ghee.",
-      "hi": "अब घी को छाँटो।"
+      "en": "Tap the card \"Ghee\", then the group \"Fats\".",
+      "hi": "कार्ड \"घी\" छुओ, फिर समूह \"वसा\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:groundnut",
+     "then": "bin:fat",
+     "expect": "correct:groundnut",
+     "say": {
+      "en": "Tap the card \"Groundnuts\", then the group \"Fats\".",
+      "hi": "कार्ड \"मूँगफली\" छुओ, फिर समूह \"वसा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:amla",
+     "then": "bin:vit",
+     "expect": "correct:amla",
+     "say": {
+      "en": "Tap the card \"Amla\", then the group \"Vitamins\".",
+      "hi": "कार्ड \"आँवला\" छुओ, फिर समूह \"विटामिन\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Sort any card that is still in the tray into its group, until the tray is empty.",
+      "hi": "जो कार्ड अभी भी ट्रे में बचे हैं, उन्हें उनके समूह में छाँटो, जब तक ट्रे ख़ाली न हो जाए।"
      }
     },
     {
      "kind": "explain",
      "say": {
       "en": "Food has nutrients. Carbohydrates and fats give energy. Proteins help us grow and repair the body. Vitamins and minerals protect us from diseases. Most foods have more than one nutrient; we sort by the main one.",
-      "hi": "भोजन में पोषक तत्व होते हैं। कार्बोहाइड्रेट और वसा ऊर्जा देते हैं। प्रोटीन शरीर को बढ़ने और मरम्मत में मदद करते हैं। विटामिन और खनिज रोगों से बचाते हैं। ज़्यादातर भोजन में एक से अधिक पोषक होते हैं; हम मुख्य पोषक से छाँटते हैं।"
+      "hi": "खाना में पोषक तत्व होते हैं। कार्बोहाइड्रेट और वसा ऊर्जा देते हैं। प्रोटीन शरीर को बढ़ने और मरम्मत में मदद करते हैं। विटामिन और खनिज रोगों से बचाते हैं। ज़्यादातर खाना में एक से ज़्यादा पोषक होते हैं; हम मुख्य पोषक से छाँटते हैं।"
      }
     },
     {
@@ -338,13 +383,13 @@
         },
         {
          "en": "Water only",
-         "hi": "केवल पानी"
+         "hi": "सिर्फ़ पानी"
         }
        ],
        "answer": 1,
        "why": {
         "en": "Proteins are body-building food: they help growth and repair.",
-        "hi": "प्रोटीन शरीर बनाने वाले भोजन हैं: ये वृद्धि और मरम्मत में मदद करते हैं।"
+        "hi": "प्रोटीन शरीर बनाने वाले खाना हैं: ये वृद्धि और मरम्मत में मदद करते हैं।"
        },
        "wrong": [
         {
@@ -364,7 +409,7 @@
      "kind": "explore",
      "say": {
       "en": "Press Start again. Then write down your lunch today. Which groups did it cover, and which one was missing?",
-      "hi": "\"फिर से शुरू\" दबाओ। फिर आज का अपना दोपहर का भोजन लिखो। उसमें कौन-से समूह थे, और कौन-सा छूट गया?"
+      "hi": "\"फिर से शुरू\" दबाओ। फिर आज का अपना दोपहर का खाना लिखो। उसमें कौन-से समूह थे, और कौन-सा छूट गया?"
      }
     }
    ]
@@ -501,7 +546,7 @@
      "kind": "explore",
      "say": {
       "en": "Clean the beaker. Test the starch solution and the sugar solution with iodine. Which one turns blue-black? (Iodine is not for tasting: adults only handle the bottle.)",
-      "hi": "बीकर साफ़ करो। स्टार्च के घोल और चीनी के घोल को आयोडीन से जाँचो। कौन-सा नीला-काला होता है? (आयोडीन चखने की चीज़ नहीं है: बोतल केवल बड़े ही सँभालें।)"
+      "hi": "बीकर साफ़ करो। स्टार्च के घोल और चीनी के घोल को आयोडीन से जाँचो। कौन-सा नीला-काला होता है? (आयोडीन चखने की चीज़ नहीं है: बोतल सिर्फ़ बड़े ही सँभालें।)"
      }
     }
    ]
@@ -617,7 +662,7 @@
       {
        "q": {
         "en": "Which test shows protein in a food?",
-        "hi": "कौन-सी जाँच भोजन में प्रोटीन बताती है?"
+        "hi": "कौन-सी जाँच खाना में प्रोटीन बताती है?"
        },
        "options": [
         {
@@ -656,7 +701,7 @@
      "kind": "explore",
      "say": {
       "en": "Clean the beaker and test milk the same way. Is there protein in milk? (Caustic soda burns skin: in real life only an adult adds it, with gloves.)",
-      "hi": "बीकर साफ़ करो और इसी तरह दूध की जाँच करो। क्या दूध में प्रोटीन है? (कॉस्टिक सोडा त्वचा जलाता है: असल में इसे केवल बड़े, दस्ताने पहनकर डालें।)"
+      "hi": "बीकर साफ़ करो और इसी तरह दूध की जाँच करो। क्या दूध में प्रोटीन है? (कॉस्टिक सोडा त्वचा जलाता है: असल में इसे सिर्फ़ बड़े, दस्ताने पहनकर डालें।)"
      }
     }
    ]
@@ -682,7 +727,7 @@
       "id": "start",
       "text": {
        "en": "You have a long school day with games after lunch. What will you pack as the main food?",
-       "hi": "आज स्कूल का लंबा दिन है और भोजन के बाद खेल भी है। मुख्य भोजन में क्या रखोगे?"
+       "hi": "आज स्कूल का लंबा दिन है और खाना के बाद खेल भी है। मुख्य खाना में क्या रखोगे?"
       },
       "choices": [
        {
@@ -755,7 +800,7 @@
      "kind": "predict",
      "say": {
       "en": "A balanced meal has…",
-      "hi": "संतुलित भोजन में होता है…"
+      "hi": "संतुलित खाना में होता है…"
      },
      "options": [
       {
@@ -766,12 +811,12 @@
       {
        "id": "lots",
        "en": "As much food as you can eat",
-       "hi": "जितना खा सको उतना भोजन"
+       "hi": "जितना खा सको उतना खाना"
       },
       {
        "id": "one",
        "en": "Only the food you like best",
-       "hi": "केवल सबसे पसंदीदा भोजन"
+       "hi": "सिर्फ़ सबसे पसंदीदा खाना"
       }
      ],
      "answer": "all"
@@ -803,11 +848,11 @@
        "options": [
         {
          "en": "It helps food move and helps us get rid of waste",
-         "hi": "यह भोजन को आगे बढ़ाने और मल त्यागने में मदद करता है"
+         "hi": "यह खाना को आगे बढ़ाने और मल त्यागने में मदद करता है"
         },
         {
          "en": "It gives the most energy",
-         "hi": "यह सबसे अधिक ऊर्जा देता है"
+         "hi": "यह सबसे ज़्यादा ऊर्जा देता है"
         },
         {
          "en": "It builds muscles",
@@ -838,6 +883,248 @@
      "say": {
       "en": "Press Next and finish your tiffin. Then play again and try the chips and the cold drink. What does the app say?",
       "hi": "\"आगे\" दबाओ और टिफ़िन पूरा करो। फिर से खेलो और चिप्स और ठंडा पेय चुनकर देखो। ऐप क्या कहता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-science-fecu1-ch03-miles",
+   "topic": "3.6",
+   "template": "scenewalk",
+   "title": {
+    "en": "From field to your plate",
+    "hi": "खेत से थाली तक"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "wonder",
+    "frame": {
+     "en": "The rice on your plate did not grow in your kitchen. Touch the four places it passed through.",
+     "hi": "चावल तुम्हारी रसोई में नहीं उगा। उन चार जगहों को छुओ जिनसे वह आया।"
+    },
+    "stops": [
+     {
+      "id": "field",
+      "label": {
+       "en": "The paddy field",
+       "hi": "धान का खेत"
+      },
+      "note": {
+       "en": "Which state did this grain grow in? How far is that from your home?",
+       "hi": "यह अनाज किस राज्य में उगा? तुम्हारे घर से वह कितनी दूर है?"
+      },
+      "art": "tree"
+     },
+     {
+      "id": "mill",
+      "label": {
+       "en": "The mill",
+       "hi": "मिल"
+      },
+      "note": {
+       "en": "The husk is taken off here. What is left, and how is it packed?",
+       "hi": "यहाँ भूसी हटती है। बचता क्या है, और उसे कैसे पैक करते हैं?"
+      },
+      "art": "pot"
+     },
+     {
+      "id": "mandi",
+      "label": {
+       "en": "The mandi and the truck",
+       "hi": "मंडी और ट्रक"
+      },
+      "note": {
+       "en": "How many hands and how many kilometres before it reaches your shop?",
+       "hi": "तुम्हारी दुकान तक पहुँचने से पहले कितने हाथ और कितने किलोमीटर?"
+      },
+      "art": "wall"
+     },
+     {
+      "id": "plate",
+      "label": {
+       "en": "Your plate",
+       "hi": "तुम्हारी थाली"
+      },
+      "note": {
+       "en": "One spoonful of rice: how many places has it been through?",
+       "hi": "चावल का एक चम्मच: वह कितनी जगहों से होकर आया है?"
+      },
+      "art": "star"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two foods for lunch: a millet roti made from grain grown in your own district, and rice grown in another state. Which one travelled farther to reach you?",
+      "hi": "दोपहर के खाने में दो चीज़ें: अपने ही ज़िले में उगे अनाज की मोटे अनाज की रोटी, और दूसरे राज्य में उगा चावल। इनमें से कौन तुम तक पहुँचने में ज़्यादा दूर चला?"
+     },
+     "options": [
+      {
+       "id": "roti",
+       "en": "The millet roti",
+       "hi": "मोटे अनाज की रोटी"
+      },
+      {
+       "id": "rice",
+       "en": "The rice from another state",
+       "hi": "दूसरे राज्य का चावल"
+      },
+      {
+       "id": "same",
+       "en": "Both travelled the same",
+       "hi": "दोनों बराबर दूर चले"
+      }
+     ],
+     "answer": "rice"
+    },
+    {
+     "kind": "do",
+     "target": "stop:field",
+     "expect": "at:field",
+     "say": {
+      "en": "Touch the field and read its question.",
+      "hi": "खेत को छुओ और उसका सवाल पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:mill",
+     "expect": "at:mill",
+     "say": {
+      "en": "Now touch the mill.",
+      "hi": "अब मिल छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:mandi",
+     "expect": "at:mandi",
+     "say": {
+      "en": "Now touch the mandi and the truck.",
+      "hi": "अब मंडी और ट्रक छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:plate",
+     "expect": "at:plate",
+     "say": {
+      "en": "Now touch your plate.",
+      "hi": "अब अपनी थाली छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Food miles are the distance your food travels from where it is grown to your plate. Rice that comes from another state has more food miles than millet grown nearby. More distance means more truck fuel, more cold storage and more packing. Buying what grows close to home keeps food fresher and costs the earth less.",
+      "hi": "खाने की दूरी यानी वह फ़ासला जो तुम्हारा खाना उगने की जगह से तुम्हारी थाली तक तय करता है। दूसरे राज्य का चावल पास में उगे मोटे अनाज से ज़्यादा दूरी तय करता है। ज़्यादा दूरी यानी ज़्यादा डीज़ल, ज़्यादा ठंडा भंडार और ज़्यादा पैकिंग। जो पास में उगता है वह ख़रीदने से खाना ज़्यादा ताज़ा रहता है और धरती पर कम बोझ पड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Rice grown in Punjab reaches a shop in Kerala. Rice grown in Kerala reaches the same shop. Which one has more food miles?",
+        "hi": "पंजाब में उगा चावल केरल की दुकान तक पहुँचता है। केरल में उगा चावल भी उसी दुकान तक पहुँचता है। किसकी खाने की दूरी ज़्यादा है?"
+       },
+       "options": [
+        {
+         "en": "The rice from Punjab",
+         "hi": "पंजाब का चावल"
+        },
+        {
+         "en": "The rice from Kerala",
+         "hi": "केरल का चावल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Punjab is much farther from Kerala than the fields inside Kerala. Farther means more food miles.",
+        "hi": "केरल से पंजाब बहुत दूर है, केरल के खेतों से नहीं। ज़्यादा दूर यानी ज़्यादा खाने की दूरी।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Rice from Kerala's own fields travels only a short way to a Kerala shop.",
+         "hi": "केरल के अपने खेतों का चावल केरल की दुकान तक थोड़ी ही दूर चलता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A millet grows well in dry land near your town and needs very little water. What is one reason to eat more of it?",
+        "hi": "एक मोटा अनाज तुम्हारे क़स्बे के पास की सूखी ज़मीन में अच्छा उगता है और बहुत कम पानी माँगता है। उसे ज़्यादा खाने की एक वजह क्या है?"
+       },
+       "options": [
+        {
+         "en": "It travels a short way and needs little water",
+         "hi": "वह थोड़ी दूर चलता है और कम पानी माँगता है"
+        },
+        {
+         "en": "It grows only in cold stores",
+         "hi": "वह सिर्फ़ ठंडे भंडार में उगता है"
+        },
+        {
+         "en": "It has no food miles at all",
+         "hi": "उसकी खाने की दूरी बिलकुल नहीं होती"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Local grain has short food miles and dry-land millets ask for little water, so both the distance and the water cost are small.",
+        "hi": "स्थानीय अनाज की खाने की दूरी कम होती है और सूखी ज़मीन का मोटा अनाज कम पानी माँगता है, इसलिए दूरी और पानी दोनों का ख़र्च कम है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Millets grow in fields, not in cold stores.",
+         "hi": "मोटे अनाज खेतों में उगते हैं, ठंडे भंडार में नहीं।"
+        },
+        {
+         "en": "Every food travels at least from the field to your kitchen.",
+         "hi": "हर खाना कम से कम खेत से रसोई तक तो चलता ही है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Two shops sell the same dal. One packet says grown in your state, the other says grown 1,500 km away. Which packet has the shorter food miles?",
+        "hi": "दो दुकानें एक ही दाल बेचती हैं। एक पैकेट पर लिखा है तुम्हारे राज्य में उगी, दूसरे पर 1,500 किलोमीटर दूर उगी। किस पैकेट की खाने की दूरी कम है?"
+       },
+       "options": [
+        {
+         "en": "The packet grown in your state",
+         "hi": "तुम्हारे राज्य में उगी दाल का पैकेट"
+        },
+        {
+         "en": "The packet grown 1,500 km away",
+         "hi": "1,500 किलोमीटर दूर उगी दाल का पैकेट"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Food grown in your own state travels a shorter way to your shop, so it has fewer food miles.",
+        "hi": "अपने राज्य में उगा खाना तुम्हारी दुकान तक कम दूर चलता है, इसलिए उसकी खाने की दूरी कम है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "1,500 km is a long way for a packet of dal.",
+         "hi": "दाल के एक पैकेट के लिए 1,500 किलोमीटर बहुत लंबा रास्ता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "With an adult, read the packet of any one grain or dal in your kitchen. Write where it was grown. Then find one food in your kitchen that was grown in your own district.",
+      "hi": "किसी बड़े के साथ रसोई के किसी एक अनाज या दाल का पैकेट पढ़ो। लिखो कि वह कहाँ उगा। फिर रसोई में एक ऐसा खाना ढूँढ़ो जो तुम्हारे ही ज़िले में उगा हो।"
      }
     }
    ]

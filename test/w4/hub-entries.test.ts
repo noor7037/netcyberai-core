@@ -141,7 +141,7 @@ describe('what a family sees', () => {
     const { HubShell } = await import('@/components/family/HubShell');
     for (const lang of ['en', 'hi'] as const) {
       const child = { childId: u(9), firstName: 'Asha', classLevel: 8, board: 'CBSE', language: lang, style: lang, stateCode: 'IN-UP', freeSubject: null };
-      state.page = { session: { accountId: ACCOUNT, tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true }, children: [child], child, parentMode: false, childLang: lang, parentLang: 'en' };
+      state.page = { session: { accountId: ACCOUNT, tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true }, children: [child], child, childChosen: true, parentMode: false, childLang: lang, parentLang: 'en' };
       const html = renderToStaticMarkup(await HubShell({ module: 'careers' }));
       // Founder (12 Nov 2026, C501): no link leaves the app; the source's site is named as words.
       expect(html).not.toContain('href="https://example.invalid');
@@ -162,7 +162,7 @@ describe('what a family sees', () => {
     }
     // A section with nothing keeps its honest line.
     const child = { childId: u(9), firstName: 'Asha', classLevel: 8, board: 'CBSE', language: 'en', style: 'en', stateCode: 'IN-UP', freeSubject: null };
-    state.page = { session: { accountId: ACCOUNT, tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true }, children: [child], child, parentMode: false, childLang: 'en', parentLang: 'en' };
+    state.page = { session: { accountId: ACCOUNT, tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true }, children: [child], child, childChosen: true, parentMode: false, childLang: 'en', parentLang: 'en' };
     expect(renderToStaticMarkup(await HubShell({ module: 'exams_portal' }))).toContain('data-hub-empty');
   });
 

@@ -56,7 +56,24 @@
     g.document.head.appendChild(el);
   }
   // "pick:*" matches "pick:zinc"; exact strings match themselves.
-  const matches = (pattern, s) => (pattern.endsWith('*') ? s.startsWith(pattern.slice(0, -1)) : pattern === s);
+  // A colon is a namespace separator, not a character: a template that groups its board by stanza emits
+  // "s1:picked:0:6", and a step that declares "picked:*" must match it. So a wildcard pattern matches at a segment
+  // boundary, with any number of leading namespace segments - "picked:*" matches "picked:0:6" and "s1:picked:0:6",
+  // and "s1:picked:*" matches only the second. Same shape as the step:* wildcard, one level out.
+  const matches = (pattern, s) => {
+    if (typeof pattern !== 'string' || typeof s !== 'string') return false;
+    if (!pattern.endsWith('*')) return pattern === s;
+    const head = pattern.slice(0, -1);
+    if (s.startsWith(head)) return true;
+    const seg = head.replace(/:$/, '').split(':').filter(Boolean);
+    if (!seg.length) return true;
+    const val = s.split(':');
+    if (val.length <= seg.length) return false;
+    for (let i = 1; i + seg.length <= val.length; i++) {
+      if (seg.every((x, j) => val[i + j] === x)) return true;
+    }
+    return false;
+  };
 
   const templates = {};
   const NCA_T = {

@@ -217,7 +217,7 @@ export default function LoginPage() {
       const role = data.role as string;
       setStep({ kind: 'done', role, schoolId: (data.schoolId as string | null) ?? null });
       // Each role lands on its own home (C230-D): the founder on Control, a parent on the family app, staff on the school app.
-      window.location.href = role === 'super_admin' ? '/control' : role === 'parent' ? '/parent' : '/app';
+      window.location.href = role === 'super_admin' ? '/control' : role === 'parent' ? '/parent' : (consentReturn() ?? '/app');
     }
   }
 
@@ -426,7 +426,7 @@ export default function LoginPage() {
       const { ok, data } = await post('/api/auth/select-school', { membershipId });
       if (!ok) return setError(humanError(data.error, 'We could not open that school. Please try again.'));
       setStep({ kind: 'done', role: data.role as string, schoolId: (data.schoolId as string | null) ?? null });
-      window.location.href = data.role === 'parent' ? '/parent' : '/app';
+      window.location.href = data.role === 'parent' ? '/parent' : (consentReturn() ?? '/app');
     });
 
   // Where the emailed code went: the masked address from the server, or
@@ -808,6 +808,15 @@ function GuideBody({ guide }: { guide: Guidance }) {
 // "Remember my email or mobile number on this device" (F1-1, C257): only the identifier, in this browser's storage,
 // never a password. Storage can be missing or blocked (a private window); then nothing is remembered.
 const IDENTIFIER_KEY = 'nca.signin.identifier';
+// Where sign-in returns: only the staff MCP's consent page on this same site (docs/45 §2), never any other address, so
+// a crafted link cannot send a person elsewhere after they sign in.
+function consentReturn(): string | null {
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next || !next.startsWith('/oauth/authorize?')) return null;
+  const url = new URL(next, window.location.origin);
+  return url.origin === window.location.origin && url.pathname === '/oauth/authorize' ? `${url.pathname}${url.search}` : null;
+}
+
 function readRememberedIdentifier(): string | null {
   try {
     return window.localStorage.getItem(IDENTIFIER_KEY);

@@ -177,8 +177,8 @@ export function ChildSyllabusEditor({ w, childList, syllabi: initial, studyCore 
   const topicCount = (s: StoredSyllabus) => s.chapters.reduce((n, c) => n + c.topics.length, 0);
 
   return (
-    <section data-child-syllabus aria-labelledby="fam-child-syllabus" className="fam-card fam-section fam-rise bg-white">
-      <h2 id="fam-child-syllabus" className="fam-h2 text-slate">
+    <section data-child-syllabus aria-labelledby="fam-child-syllabus" className="flex flex-col gap-3">
+      <h2 id="fam-child-syllabus" className="sr-only">
         {w['fam.syllabus.title']}
       </h2>
       <p className="text-sm text-slate">{w['fam.syllabus.lead']}</p>

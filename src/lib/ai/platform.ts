@@ -8,7 +8,7 @@ import { searchVideoIds, videoDetails, type VideoCandidate, type VideoKind } fro
 import { watchYoutubeVideo, type VideoScores } from './adapters/gemini-video';
 import { VIDEO_REVIEW_MIN, videoReviewHides } from './video-review-rule';
 import { aiEncryptionKey, unsealAiKey, type SealedRow } from './credentials';
-import { UNCAPPED_LEFT, countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
+import { countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
 import { takeTextTurn, tutorLimits } from '@/lib/family/tutor-meter';
 import { scrubRequest } from './preprocess';
 import { admit, type Admission } from './gateway/circuit';
@@ -37,9 +37,9 @@ import { CALL_TIMEOUT_MS, SPEECH_TIMEOUT_MS, MODERATION_TIMEOUT_MS, VOICE_TEXT_M
 //      (control.ai_usage_ledger, src/lib/ai/gateway/ledger.ts) that also moves the provider's circuit. No prompt or
 //      answer is stored or logged.
 //
-// Testing mode (W8-AI, Control's 'ai.testing_mode', src/lib/ai/daily-cap.ts): while it is on, step 2 reads every
-// provider as cleared, step 4 counts without refusing, the safety pre-check (family.moderation) is skipped, and a text
-// call gets the profile's max_output_tokens as saved. Off, every step is exactly as above.
+// Testing mode (W8-AI, Control's 'ai.testing_mode', src/lib/ai/daily-cap.ts): while it is on, step 4 counts without
+// refusing for a profile that carries no child's words, and a text call gets the profile's max_output_tokens as saved.
+// Slice 0: it lifts nothing that protects a child: the minors check, the safety pre-check and a child's caps always hold.
 //
 // `db` is the caller's family_app client, inside withFamilyContext. The answer is data, never code: callers parse it
 // against their schema and drop anything outside it. The key opened in 3 lives only inside the prepared call (a closure,
@@ -351,6 +351,11 @@ function attemptOf(r: { link: Link; position: number }, result: { ok: true; toke
   if (typeof result.status === 'number') vendorStatus.set(attempt, result.status);
   return { attempt, retryable: c.retryable };
 }
+// C653: an answer the caller's check found empty. Cut short, with the tokens it cost, and a failure for the circuit (a
+// model that keeps answering with nothing is routed round, as one that is down); tried again only when nothing was shown.
+function emptyAttempt(r: { link: Link; position: number }, result: { tokensIn: number; tokensOut: number }, at: { streamed: boolean; elapsedMs: number }): { attempt: Attempt; retryable: boolean } {
+  return { attempt: { provider: r.link.provider, model: r.link.model, position: r.position, latencyMs: at.elapsedMs, streamed: at.streamed, outcome: 'cut_short', circuit: 'failure', tokensIn: result.tokensIn, tokensOut: result.tokensOut }, retryable: !at.streamed };
+}
 
 // Usage to add to Control's counts once the call is over (counts and tokens only).
 type Counts = { requests?: number; failures?: number; capRefusals?: number; tokensIn?: number; tokensOut?: number };
@@ -359,7 +364,11 @@ type Counts = { requests?: number; failures?: number; capRefusals?: number; toke
 // `request` (W9-B): the request to send instead of the one prepared, built after an earlier call answered (the resolver's
 // prompt is written from the teaching plan). It is cleaned the same way; one with photos goes only where the prepared
 // one had photos (the providers were chosen for them).
-export type PreparedText = { send: (onDelta?: (text: string) => void, request?: AiRequest) => Promise<SentText> };
+// `check.answered` (C653): the caller's test of a finished answer. An answer it finds empty (the tutor's subject line
+// and nothing a child would see) is not an answer: it is counted as cut short, with its tokens, and the next provider
+// is asked when none of it was shown. A provider that answers in one piece is held until it passes, so it never is.
+export type AnswerCheck = { answered: (text: string) => boolean };
+export type PreparedText = { send: (onDelta?: (text: string) => void, request?: AiRequest, check?: AnswerCheck) => Promise<SentText> };
 // A call that went out: its result, and the metering to write in the caller's next transaction. Each record() adds
 // the counts again, so a caller records once, or again only when its transaction was refused before anything ran.
 export type SentText = { result: AiResult; record: (db: Sql) => Promise<void> };
@@ -395,8 +404,8 @@ async function gateChain(db: Sql, profile: AiProfile, row: ProfileRow, chain: Li
     // Every provider in the chain must be cleared in Control (C368: the founder's switch is the one gate). A text
     // provider needs its adapter (as before); a provider with no speech adapter is not refused for that alone: it is
     // skipped at step 3.
-    // Testing mode reads every provider as cleared; the founder's switch in Control keeps its own value for later.
-    const cleared = chain.every((l) => (testing || providers.get(l.provider)?.cleared_for_minors === true) && (capability !== 'text' || capableAdapter(profile.id, l.provider, env) !== null));
+    // Slice 0: testing mode no longer reads an uncleared provider as cleared for a profile that carries a child's words.
+    const cleared = chain.every((l) => providers.get(l.provider)?.cleared_for_minors === true && (capability !== 'text' || capableAdapter(profile.id, l.provider, env) !== null));
     if (!cleared) return { ok: false, reason: 'not_cleared_for_minors' };
   }
   // The capability check (G1, C369), on the whole chain: a provider whose adapter lacks what the profile needs is a
@@ -445,8 +454,6 @@ export async function profileReady(db: Sql, ctx: AiContext, profileId: ProfileId
   const profile = profileById(profileId);
   if (!profile) return 'failed';
   const testing = await testingModeOn(db);
-  // Testing mode skips the safety pre-check, so it never stands in a child's way.
-  if (testing && profile.id === 'family.moderation') return 'ready';
   const checked = await checkProfile(db, ctx, profileId, profile.capability, env, testing);
   if (!checked.ok) return checked.reason;
   const find = (p: string) => capableAdapter(profile.id, p, env);
@@ -454,10 +461,9 @@ export async function profileReady(db: Sql, ctx: AiContext, profileId: ProfileId
   return usable.length > 0 ? 'ready' : 'not_switched_on';
 }
 
-// The family's daily requests left today (Control's cap less what the account has used); 0 when the setting is missing;
-// uncapped while testing mode is on.
+// The family's daily requests left today (Control's cap less what the account has used); 0 when the setting is missing.
+// Slice 0: testing mode no longer lifts it.
 export async function dailyRequestsLeft(db: Sql, accountId: string, day: string): Promise<number> {
-  if (await testingModeOn(db)) return UNCAPPED_LEFT;
   const limit = await dailyLimit(db);
   if (limit === null || !UUID.test(accountId) || !DAY.test(day)) return 0;
   return Math.max(0, limit - (await dailyRequestsUsed(db, accountId, day)));
@@ -470,8 +476,8 @@ const isTutorTextTurn = (profile: AiProfile, ctx: AiContext): ctx is AiContext &
 // 4. The family's daily cap, counted before the request leaves.
 async function takeCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link, testing: boolean): Promise<boolean> {
   if (profile.audience !== 'family' || profile.besideCall) return true;
-  // Testing mode: the request is counted, never refused.
-  if (testing) {
+  // Testing mode counts and never refuses, except for a profile that carries a child's words: its caps always hold.
+  if (testing && !profile.carriesChildWords) {
     await countDailyRequest(db, ctx.accountId, ctx.day);
     if (isTutorTextTurn(profile, ctx)) await takeTextTurn(db, ctx.accountId, ctx.childId, ctx.day, null);
     return true;
@@ -500,8 +506,8 @@ async function takeCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link,
 // 4, for a line to speak: the family's voice allowance in characters (C388) instead of a request place.
 async function takeVoiceCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link, chars: number, testing: boolean): Promise<boolean> {
   if (profile.audience !== 'family') return true;
-  // Testing mode: the characters are counted, never refused.
-  if (testing) return countVoiceChars(db, ctx.accountId, ctx.day, chars);
+  // As above: a child's voice allowance always holds.
+  if (testing && !profile.carriesChildWords) return countVoiceChars(db, ctx.accountId, ctx.day, chars);
   const limit = await voiceCharLimit(db);
   if (limit === null || !(await takeVoiceChars(db, ctx.accountId, ctx.day, chars, limit))) {
     await count(db, ctx.day, profile.id, first, { capRefusals: 1 });
@@ -610,7 +616,7 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
   const prepared = cleanOf(request);
 
   let sent = false;
-  const send = async (onDelta: (text: string) => void = () => {}, late?: AiRequest): Promise<SentText> => {
+  const send = async (onDelta: (text: string) => void = () => {}, late?: AiRequest, check?: AnswerCheck): Promise<SentText> => {
     const usage: { link: Link; counts: Counts }[] = [];
     const attempts: Attempt[] = [];
     run.watch?.(attempts);
@@ -672,6 +678,9 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
         const sendMs = watchMs !== null ? left : limitMs;
         let streamed = false;
         let gaveUp = false;
+        // C653: a one-piece answer under a check waits here until it passes; nothing of it is shown before.
+        const hold = check !== undefined && !adapter.capabilities.stream;
+        const held: string[] = [];
         let result: AdapterResult | { ok: false; failure: 'timeout' };
         const began = Date.now();
         const abort = new AbortController();
@@ -681,6 +690,10 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
           const call = adapter.streamText({ apiKey, model: link.model, system: clean.system, messages: clean.messages, maxTokens, responseFormat, ...(typeof temperature === 'number' && Number.isFinite(temperature) ? { temperature } : {}), ...timeout, ...(baseUrl ? { baseUrl } : {}), ...(watchMs !== null ? { signal: abort.signal } : {}) }, (piece) => {
             // Words from an attempt already given up never reach the caller (an adapter that ignores the abort).
             if (gaveUp) return;
+            if (hold) {
+              held.push(piece);
+              return;
+            }
             // W10: only words count as text shown (and as the first text); blank pieces a model sends first do not.
             if (watchMs === null || piece.trim()) streamed = true;
             onDelta(piece);
@@ -701,13 +714,20 @@ async function textRun(db: Sql, ctx: AiContext, profileId: ProfileId, request: A
         } finally {
           clearTimeout(timer);
         }
-        const tried = attemptOf(r, result, { streamed, elapsedMs: Date.now() - began, limitMs: sendMs ?? CALL_TIMEOUT_MS });
+        const elapsedMs = Date.now() - began;
+        const empty = result.ok && check !== undefined && !check.answered(result.text);
+        const tried = result.ok && empty ? emptyAttempt(r, result, { streamed, elapsedMs }) : attemptOf(r, result, { streamed, elapsedMs, limitMs: sendMs ?? CALL_TIMEOUT_MS });
         attempts.push(tried.attempt);
-        if (result.ok) {
+        if (result.ok && !empty) {
           usage.push({ link, counts: { requests: 1, tokensIn: result.tokensIn, tokensOut: result.tokensOut } });
+          // A held answer passed its check: the caller now gets it, in the pieces it came in. Its own handler failing
+          // here changes nothing already counted.
+          try {
+            for (const piece of held) onDelta(piece);
+          } catch {}
           return { answer: { ok: true, text: result.text, tokensIn: result.tokensIn, tokensOut: result.tokensOut, provider: link.provider, model: link.model, ...(result.finish ? { finish: result.finish } : {}) } };
         }
-        usage.push({ link, counts: { requests: 1, failures: 1 } });
+        usage.push({ link, counts: { requests: 1, failures: 1, ...(result.ok ? { tokensIn: result.tokensIn, tokensOut: result.tokensOut } : {}) } });
         // A refusal, a wrong key or request, or text already shown (a second provider's answer would be stitched onto
         // it): the answer ends here.
         if (!tried.retryable) {
@@ -911,10 +931,10 @@ export type PreparedRealtime = { ok: true; session: { send: () => Promise<SentRe
 // session is a request); 6 (mint, no database) down the chain; 7 (record) counts and the ledger. Only the token and the
 // provider's connect details go back; the audio never touches this server. A profile with no provider answers
 // 'not_switched_on' before anything is taken, and the call then uses the chain.
-export async function prepareRealtimeToken(db: Sql, ctx: AiContext, profileId: ProfileId, input: { language: 'en' | 'hi'; maxSeconds?: number }): Promise<PreparedRealtime> {
+export async function prepareRealtimeToken(db: Sql, ctx: AiContext, profileId: ProfileId, input: { language: 'en' | 'hi'; maxSeconds?: number; context?: string | null }): Promise<PreparedRealtime> {
   return realtimeRun(db, ctx, profileId, input, LIVE);
 }
-async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input: { language: 'en' | 'hi'; maxSeconds?: number }, run: Run): Promise<PreparedRealtime> {
+async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input: { language: 'en' | 'hi'; maxSeconds?: number; context?: string | null }, run: Run): Promise<PreparedRealtime> {
   const env = process.env;
   if (input.language !== 'en' && input.language !== 'hi') return { ok: false, reason: 'failed' };
   const testing = await testingModeOn(db);
@@ -948,7 +968,7 @@ async function realtimeRun(db: Sql, ctx: AiContext, profileId: ProfileId, input:
       const start = Date.now();
       let minted: Awaited<ReturnType<RealtimeAdapter['mintToken']>>;
       try {
-        minted = await adapter.mintToken({ apiKey, model: link.model, language: input.language, maxSeconds: input.maxSeconds });
+        minted = await adapter.mintToken({ apiKey, model: link.model, language: input.language, maxSeconds: input.maxSeconds, ...(input.context ? { context: input.context } : {}) });
       } catch {
         minted = { ok: false, failure: 'network' };
       }
@@ -985,9 +1005,7 @@ export async function prepareModeration(db: Sql, ctx: AiContext, replyProfile: P
 async function moderationRun(db: Sql, ctx: AiContext, replyProfile: ProfileId | null, run: Run): Promise<ModerationReady> {
   const env = process.env;
   const testing = await testingModeOn(db);
-  // Testing mode skips the safety pre-check: nothing is sent, nothing is counted, every check reads as safe. Try it
-  // still calls the provider (the founder asked to see it answer), with the minors check read as testing reads it.
-  if (testing && run.source === 'live') return { ok: true, moderation: { check: async () => ({ safe: true, categories: [] }), record: async () => {} } };
+  // Slice 0: the safety pre-check runs whether or not testing mode is on.
   const checked = await checkProfile(db, ctx, 'family.moderation', 'moderation', env, testing);
   if (!checked.ok) return checked;
   const { profile, row, chain, providers } = checked;

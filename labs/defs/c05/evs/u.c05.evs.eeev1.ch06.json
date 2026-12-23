@@ -2,44 +2,44 @@
  "chapter_key": "u.c05.evs.eeev1.ch06",
  "class": 5,
  "subject_id": "evs",
- "title": "Some Unique Places",
+ "title": {"en": "Some Unique Places", "hi": "कुछ अनोखी जगहें"},
  "source": "https://ncert.nic.in/textbook/pdf/eeev106.pdf",
  "topics": [
   {
    "n": "6.1",
-   "title": "Islands of India: Andaman and Nicobar",
+   "title": {"en": "Islands of India: Andaman and Nicobar", "hi": "भारत के द्वीप: अंडमान और निकोबार"},
    "labs": [
-    "c5-evs-eeev1-ch06-islands"
+    "c5-evs-eeev1-ch06-island"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.2",
-   "title": "Island forests, roots that support trees and marine life",
+   "title": {"en": "Island forests: roots that support trees and marine life", "hi": "द्वीप के जंगल: जड़ें जो पेड़ों और समुद्री जीवन को थामती हैं"},
    "labs": [
-    "c5-evs-eeev1-ch06-sealife"
+    "c5-evs-eeev1-ch06-forest"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.3",
-   "title": "Sundarbans: home of the mangroves",
+   "title": {"en": "Sundarbans: home of the mangroves", "hi": "सुंदरबन: मैंग्रोव का घर"},
    "labs": [
-    "c5-evs-eeev1-ch06-mangrove"
+    "c5-evs-eeev1-ch06-sundar"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.4",
-   "title": "Northeast India: green hills and great traditions",
+   "title": {"en": "Northeast India: green hills and great traditions", "hi": "पूर्वोत्तर भारत: हरी पहाड़ियाँ और बड़ी परंपराएँ"},
    "labs": [
-    "c5-evs-eeev1-ch06-neast"
+    "c5-evs-eeev1-ch06-bridge"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.5",
-   "title": "Ferry safety and life jackets",
+   "title": {"en": "Ferry safety and life jackets", "hi": "नाव की सुरक्षा और लाइफ जैकेट"},
    "labs": [
     "c5-evs-eeev1-ch06-ferry"
    ],
@@ -47,604 +47,118 @@
   },
   {
    "n": "6.6",
-   "title": "Local fruits and vegetables of your state",
+   "title": {"en": "Local fruits and vegetables of your state", "hi": "आपके राज्य के स्थानीय फल और सब्ज़ियाँ"},
    "labs": [
-    "c5-evs-eeev1-ch06-produce"
+    "c5-evs-eeev1-ch06-market"
    ],
    "why_no_lab": null
   },
   {
    "n": "6.7",
-   "title": "Making models: an island and a bird's nest",
+   "title": {"en": "Making models: an island and a bird's nest", "hi": "नमूने बनाना: एक द्वीप और चिड़िया का घोंसला"},
    "labs": [],
-   "why_no_lab": "Models of an island and a nest are made by hand with paper, twigs and cotton; the making is the learning."
+   "why_no_lab": {
+    "en": "The making is the learning. A model island or nest is built with paper, twigs and cotton in the child's own hands, and a screen lab would replace the making rather than teach it.",
+    "hi": "बनाना ही सीखना है। काग़ज़, टहनियों और रुई से द्वीप या घोंसला बच्चे के अपने हाथों से बनता है, और स्क्रीन पर बनी चीज़ बनाने की जगह ले लेगी, सिखाएगी नहीं।"
+   }
   }
  ],
  "labs": [
   {
-   "id": "c5-evs-eeev1-ch06-islands",
+   "id": "c5-evs-eeev1-ch06-island",
    "topic": "6.1",
-   "template": "map",
+   "template": "islandmap",
    "title": {
-    "en": "Islands of India",
-    "hi": "भारत के द्वीप"
+    "en": "Sail south to Indira Point",
+    "hi": "दक्षिण में इंदिरा पॉइंट तक नाव चलाओ"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "base": "india",
-    "layers": [
-     "states"
-    ],
-    "places": [
-     "andaman-nicobar",
-     "sri-vijaya-puram",
-     "indira-point"
+    "route": [
+     "portblair",
+     "barren",
+     "channel",
+     "greatnicobar",
+     "indirapoint"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "place:andaman-nicobar",
-     "expect": "located:andaman-nicobar",
-     "say": {
-      "en": "Tap the Andaman and Nicobar Islands, far from the mainland in the sea.",
-      "hi": "अंडमान और निकोबार द्वीपसमूह छुओ, जो मुख्य भूमि से दूर समुद्र में हैं।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "An island has water on how many sides?",
-      "hi": "द्वीप के कितनी ओर पानी होता है?"
+      "en": "Our boat is at Port Blair. To reach the last island of India, which way does it sail?",
+      "hi": "हमारी नाव पोर्ट ब्लेयर पर है। भारत के आख़िरी द्वीप तक पहुँचने के लिए नाव किस तरफ़ जाएगी?"
      },
      "options": [
       {
-       "id": "all",
-       "en": "All sides",
-       "hi": "चारों ओर"
+       "id": "south",
+       "en": "South, down the chain",
+       "hi": "दक्षिण, द्वीपों की कतार में नीचे"
       },
       {
-       "id": "one",
-       "en": "One side",
-       "hi": "एक ओर"
+       "id": "north",
+       "en": "North, towards the mainland",
+       "hi": "उत्तर, मुख्य भूमि की ओर"
       },
-      {
-       "id": "two",
-       "en": "Two sides",
-       "hi": "दो ओर"
-      }
-     ],
-     "answer": "all"
-    },
-    {
-     "kind": "do",
-     "target": "place:sri-vijaya-puram",
-     "expect": "located:sri-vijaya-puram",
-     "say": {
-      "en": "Tap Sri Vijaya Puram, the capital city of the islands.",
-      "hi": "श्री विजय पुरम छुओ, जो द्वीपों की राजधानी है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "place:indira-point",
-     "expect": "located:indira-point",
-     "say": {
-      "en": "Tap Indira Point, the southernmost tip of India.",
-      "hi": "इंदिरा पॉइंट छुओ, जो भारत का सबसे दक्षिणी सिरा है।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "An island is a piece of land with water all around it. The Andaman and Nicobar Islands lie in the Bay of Bengal, a long way from the mainland. Their forests have trees, birds and animals found nowhere else, such as the Andaman wood pigeon and the Andaman hornbill, so they are very special and must be protected.",
-      "hi": "द्वीप ज़मीन का वह टुकड़ा है जिसके चारों ओर पानी हो। अंडमान और निकोबार द्वीपसमूह बंगाल की खाड़ी में मुख्य भूमि से बहुत दूर हैं। उनके जंगलों में ऐसे पेड़, पक्षी और जानवर हैं जो और कहीं नहीं मिलते, जैसे अंडमान वुड पिजन और अंडमान हॉर्नबिल, इसलिए वे बहुत ख़ास हैं और उन्हें बचाना ज़रूरी है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "In which sea are the Andaman and Nicobar Islands?",
-        "hi": "अंडमान और निकोबार द्वीप किस समुद्र में हैं?"
-       },
-       "options": [
-        {
-         "en": "Bay of Bengal",
-         "hi": "बंगाल की खाड़ी"
-        },
-        {
-         "en": "Arabian Sea",
-         "hi": "अरब सागर"
-        },
-        {
-         "en": "On the Ganga",
-         "hi": "गंगा पर"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "They lie in the Bay of Bengal, to the east of the mainland.",
-        "hi": "वे मुख्य भूमि के पूर्व में बंगाल की खाड़ी में हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The Arabian Sea is on the west side of India.",
-         "hi": "अरब सागर भारत के पश्चिम में है।"
-        },
-        {
-         "en": "A river is not wide enough to hold an island group like this.",
-         "hi": "कोई नदी इतने बड़े द्वीपसमूह को नहीं समा सकती।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why are the island forests special?",
-        "hi": "द्वीप के जंगल ख़ास क्यों हैं?"
-       },
-       "options": [
-        {
-         "en": "Some trees and birds live only there",
-         "hi": "कुछ पेड़ और पक्षी केवल वहीं मिलते हैं"
-        },
-        {
-         "en": "They have no animals",
-         "hi": "वहाँ कोई जानवर नहीं हैं"
-        },
-        {
-         "en": "They are in a desert",
-         "hi": "वे रेगिस्तान में हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Being far from the mainland, islands have living things found nowhere else.",
-        "hi": "मुख्य भूमि से दूर होने के कारण द्वीपों पर ऐसे जीव हैं जो और कहीं नहीं मिलते।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The islands have many animals and birds, such as the Andaman hornbill.",
-         "hi": "द्वीपों पर कई जानवर और पक्षी हैं, जैसे अंडमान हॉर्नबिल।"
-        },
-        {
-         "en": "The islands are in the sea, with green forests, not in a desert.",
-         "hi": "द्वीप समुद्र में हैं और हरे जंगलों वाले हैं, रेगिस्तान में नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Zoom in and look at the islands. How would you travel from the mainland to the islands, by ship or by plane?",
-      "hi": "नक़्शे को बड़ा करके द्वीपों को देखो। मुख्य भूमि से द्वीपों तक तुम कैसे जाओगे: जहाज़ से या हवाई जहाज़ से?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch06-sealife",
-   "topic": "6.2",
-   "template": "eco",
-   "title": {
-    "en": "Who lives in the sea?",
-    "hi": "समुद्र में कौन रहता है?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "habitat",
-    "habitat": "sea"
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:turtle",
-     "expect": "picked:turtle",
-     "say": {
-      "en": "Tap the sea turtle and read about it.",
-      "hi": "समुद्री कछुआ छुओ और उसके बारे में पढ़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "sorted",
-     "say": {
-      "en": "Press the button to put it in the sea.",
-      "hi": "इसे समुद्र में रखने के लिए बटन दबाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Does a tiger or a camel live in the sea?",
-      "hi": "क्या बाघ या ऊँट समुद्र में रहता है?"
-     },
-     "options": [
-      {
-       "id": "no",
-       "en": "No, they live on land",
-       "hi": "नहीं, वे ज़मीन पर रहते हैं"
-      },
-      {
-       "id": "yes",
-       "en": "Yes, in the deep water",
-       "hi": "हाँ, गहरे पानी में"
-      }
-     ],
-     "answer": "no"
-    },
-    {
-     "kind": "do",
-     "target": "card:shark",
-     "expect": "picked:shark",
-     "say": {
-      "en": "Tap the shark.",
-      "hi": "शार्क छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "sorted",
-     "say": {
-      "en": "Place it in the sea. Then place all the other sea creatures.",
-      "hi": "इसे समुद्र में रखो। फिर बाक़ी सारे समुद्री जीव रखो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The sea is full of life: tiny floating plants, seaweed, fish like sardines, sea turtles and sharks. Tiny corals build reefs that give shelter to many creatures. Life under the sea is as important as life in the forests, because the sea gives food and oxygen to the whole Earth.",
-      "hi": "समुद्र जीवन से भरा है: तैरते छोटे पौधे, समुद्री शैवाल, सार्डिन जैसी मछलियाँ, समुद्री कछुए और शार्क। नन्हे मूँगे चट्टानें बनाते हैं जो कई जीवों को आश्रय देती हैं। समुद्र के नीचे का जीवन जंगल के जीवन जितना ही ज़रूरी है, क्योंकि समुद्र पूरी पृथ्वी को भोजन और ऑक्सीजन देता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which of these lives in the sea?",
-        "hi": "इनमें से कौन समुद्र में रहता है?"
-       },
-       "options": [
-        {
-         "en": "Sea turtle",
-         "hi": "समुद्री कछुआ"
-        },
-        {
-         "en": "Camel",
-         "hi": "ऊँट"
-        },
-        {
-         "en": "Tiger",
-         "hi": "बाघ"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A sea turtle swims in the sea and comes to the beach to lay eggs.",
-        "hi": "समुद्री कछुआ समुद्र में तैरता है और अंडे देने किनारे पर आता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A camel is a desert animal.",
-         "hi": "ऊँट रेगिस्तान का जानवर है।"
-        },
-        {
-         "en": "A tiger lives in forests and grasslands.",
-         "hi": "बाघ जंगलों और घास के मैदानों में रहता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What do corals do for sea creatures?",
-        "hi": "मूँगे समुद्री जीवों के लिए क्या करते हैं?"
-       },
-       "options": [
-        {
-         "en": "Their reefs give shelter",
-         "hi": "उनकी चट्टानें आश्रय देती हैं"
-        },
-        {
-         "en": "They eat all the fish",
-         "hi": "वे सारी मछलियाँ खा जाते हैं"
-        },
-        {
-         "en": "They make the water salty",
-         "hi": "वे पानी खारा करते हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Coral reefs are like underwater homes and hiding places for many creatures.",
-        "hi": "मूँगे की चट्टानें पानी के नीचे घरों और छिपने की जगहों जैसी हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Corals do not eat fish. They give a home to them.",
-         "hi": "मूँगे मछलियाँ नहीं खाते। वे उन्हें घर देते हैं।"
-        },
-        {
-         "en": "Corals do not make the sea salty. Salt is already dissolved in sea water.",
-         "hi": "मूँगे समुद्र को खारा नहीं करते। नमक पहले से समुद्र के पानी में घुला है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Draw your favourite sea animal and write three things it needs to live.",
-      "hi": "अपना पसंदीदा समुद्री जीव बनाओ और उसे जीने के लिए चाहिए ऐसी तीन चीज़ें लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch06-mangrove",
-   "topic": "6.3",
-   "template": "eco",
-   "title": {
-    "en": "Mangroves: trees that breathe through their roots",
-    "hi": "मैंग्रोव: जड़ों से साँस लेने वाले पेड़"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "mode": "adaptation",
-    "habitat": "sea",
-    "organisms": [
-     "mangrove",
-     "turtle",
-     "shark"
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:mangrove",
-     "expect": "picked:mangrove",
-     "say": {
-      "en": "Tap the mangrove tree. It grows in muddy salty water.",
-      "hi": "मैंग्रोव का पेड़ छुओ। यह कीचड़ वाले खारे पानी में उगता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Why do mangrove roots stand up out of the mud?",
-      "hi": "मैंग्रोव की जड़ें कीचड़ से बाहर क्यों निकली रहती हैं?"
-     },
-     "options": [
-      {
-       "id": "air",
-       "en": "To get air in the muddy, salty water",
-       "hi": "कीचड़ वाले खारे पानी में हवा लेने के लिए"
-      },
-      {
-       "id": "play",
-       "en": "To play with the waves",
-       "hi": "लहरों के साथ खेलने के लिए"
-      },
-      {
-       "id": "hide",
-       "en": "To hide from the Sun",
-       "hi": "धूप से छिपने के लिए"
-      }
-     ],
-     "answer": "air"
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose the right answer about the mangrove.",
-      "hi": "मैंग्रोव के बारे में सही उत्तर चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:turtle",
-     "expect": "picked:turtle",
-     "say": {
-      "en": "Now tap the sea turtle.",
-      "hi": "अब समुद्री कछुआ छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose the right answer about the turtle.",
-      "hi": "कछुए के बारे में सही उत्तर चुनो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The Sundarbans is the largest mangrove forest in the world, where the Ganga meets the sea and the land is muddy and salty. Mangrove roots stick out of the mud to breathe, and they hold the soil together and stop waves from washing the land away. Many people live near the forest and depend on it for their daily needs.",
-      "hi": "सुंदरबन दुनिया का सबसे बड़ा मैंग्रोव वन है, जहाँ गंगा समुद्र से मिलती है और ज़मीन कीचड़ वाली और खारी है। मैंग्रोव की जड़ें साँस लेने के लिए कीचड़ से बाहर निकली रहती हैं, मिट्टी को बाँधे रखती हैं और लहरों को ज़मीन बहाने से रोकती हैं। कई लोग इस वन के पास रहते हैं और अपनी रोज़ की ज़रूरतों के लिए उस पर निर्भर हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "How do mangrove roots help the land?",
-        "hi": "मैंग्रोव की जड़ें ज़मीन की कैसे मदद करती हैं?"
-       },
-       "options": [
-        {
-         "en": "They hold the soil and stop waves washing it away",
-         "hi": "वे मिट्टी को बाँधती हैं और लहरों को उसे बहाने से रोकती हैं"
-        },
-        {
-         "en": "They make the land sink",
-         "hi": "वे ज़मीन को डुबो देती हैं"
-        },
-        {
-         "en": "They make the water fresh",
-         "hi": "वे पानी को मीठा करती हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The thick roots hold the mud together, so the coast is protected.",
-        "hi": "घनी जड़ें कीचड़ को बाँधे रखती हैं, इसलिए तट सुरक्षित रहता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Mangroves protect land. They do not make it sink.",
-         "hi": "मैंग्रोव ज़मीन को बचाते हैं। उसे डुबोते नहीं।"
-        },
-        {
-         "en": "The water around mangroves stays salty or mixed.",
-         "hi": "मैंग्रोव के पानी में खारापन बना रहता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Where is the Sundarbans?",
-        "hi": "सुंदरबन कहाँ है?"
-       },
-       "options": [
-        {
-         "en": "Where the Ganga meets the sea",
-         "hi": "जहाँ गंगा समुद्र से मिलती है"
-        },
-        {
-         "en": "On a high mountain",
-         "hi": "एक ऊँचे पहाड़ पर"
-        },
-        {
-         "en": "In a desert",
-         "hi": "एक रेगिस्तान में"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The Sundarbans lies at the delta where the Ganga meets the sea.",
-        "hi": "सुंदरबन उस डेल्टा में है जहाँ गंगा समुद्र से मिलती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Mangroves cannot grow on a dry high mountain; they need muddy salty water.",
-         "hi": "मैंग्रोव सूखे ऊँचे पहाड़ पर नहीं उग सकते; उन्हें कीचड़ वाला खारा पानी चाहिए।"
-        },
-        {
-         "en": "A desert is dry. Mangroves need wet, muddy places.",
-         "hi": "रेगिस्तान सूखा होता है। मैंग्रोव को गीली, कीचड़ वाली जगह चाहिए।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Look around you. Find one plant or animal with something special that helps it live where it does. What is it?",
-      "hi": "अपने आसपास देखो। कोई ऐसा पौधा या जानवर खोजो जिसमें कोई ख़ास बात है जो उसे वहाँ रहने में मदद करती है। वह क्या है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch06-neast",
-   "topic": "6.4",
-   "template": "map",
-   "title": {
-    "en": "The Seven Sisters of the Northeast",
-    "hi": "पूर्वोत्तर की सात बहनें"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "base": "india",
-    "layers": [
-     "states"
-    ],
-    "task": "label",
-    "places": [
-     "arunachal-pradesh",
-     "assam",
-     "manipur",
-     "meghalaya",
-     "mizoram",
-     "nagaland",
-     "tripura"
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "label:assam",
-     "expect": "located:assam",
-     "say": {
-      "en": "Tap the name Assam, then tap the pin where Assam is.",
-      "hi": "\"असम\" नाम छुओ, फिर नक़्शे पर उस पिन को छुओ जहाँ असम है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "The Northeast has seven states, called the Seven Sisters. Is it in the east or the west of India?",
-      "hi": "पूर्वोत्तर में सात राज्य हैं, जिन्हें सात बहनें कहते हैं। क्या यह भारत के पूर्व में है या पश्चिम में?"
-     },
-     "options": [
       {
        "id": "east",
-       "en": "The east",
-       "hi": "पूर्व में"
-      },
-      {
-       "id": "west",
-       "en": "The west",
-       "hi": "पश्चिम में"
+       "en": "East, into the open sea",
+       "hi": "पूर्व, खुले समुद्र में"
       }
      ],
-     "answer": "east"
+     "answer": "south"
     },
     {
      "kind": "do",
-     "target": "label:manipur",
-     "expect": "located:manipur",
+     "target": "stop:portblair",
+     "expect": "sailed:portblair",
      "say": {
-      "en": "Label Manipur.",
-      "hi": "मणिपुर को नाम दो।"
+      "en": "Start at Port Blair and sail to the next stop, Barren Island.",
+      "hi": "पोर्ट ब्लेयर से चलो और अगले पड़ाव, बैरन द्वीप तक जाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "label:tripura",
-     "expect": "labelled",
+     "target": "stop:barren",
+     "expect": "sailed:barren",
      "say": {
-      "en": "Label all the other states to finish.",
-      "hi": "बाक़ी सारे राज्यों को नाम देकर पूरा करो।"
+      "en": "Barren Island is the only place in India with an active volcano. Sail on south.",
+      "hi": "बैरन द्वीप भारत का अकेला जगह है जहाँ ज्वालामुखी चालू है। दक्षिण में आगे बढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:channel",
+     "expect": "sailed:channel",
+     "say": {
+      "en": "Cross the channel between the two groups of islands.",
+      "hi": "द्वीपों के दो समूहों के बीच की खाड़ी पार करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:greatnicobar",
+     "expect": "sailed:greatnicobar",
+     "say": {
+      "en": "Great Nicobar is the biggest island of the southern group. Keep going.",
+      "hi": "ग्रेट निकोबार दक्षिणी समूह का सबसे बड़ा द्वीप है। आगे बढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:indirapoint",
+     "expect": "sailed:indirapoint",
+     "say": {
+      "en": "Sail to the very last stop at the bottom of the map.",
+      "hi": "नक़्शे के सबसे नीचे वाले आख़िरी पड़ाव तक जाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The seven Northeast states are Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland and Tripura, called the Seven Sisters. With Sikkim they make up Northeast India. It is a land of green hills, forests and rivers, where people live close to nature and keep their crafts, music and festivals alive.",
-      "hi": "पूर्वोत्तर के सात राज्य हैं: अरुणाचल प्रदेश, असम, मणिपुर, मेघालय, मिज़ोरम, नागालैंड और त्रिपुरा, जिन्हें सात बहनें कहते हैं। सिक्किम के साथ मिलकर ये पूर्वोत्तर भारत बनाते हैं। यह हरी पहाड़ियों, जंगलों और नदियों की भूमि है, जहाँ लोग प्रकृति के क़रीब रहते हैं और अपनी कलाएँ, संगीत और त्योहार सँजोए रखते हैं।"
+      "en": "The Andaman and Nicobar Islands lie in a long line from north to south, far out in the Bay of Bengal. Port Blair is in the north, Barren Island has India's only active volcano, and Indira Point in the south is the southernmost tip of India. That is why the boat only ever sails south.",
+      "hi": "अंडमान और निकोबार द्वीप उत्तर से दक्षिण तक एक लंबी कतार में, बंगाल की खाड़ी में दूर बसे हैं। पोर्ट ब्लेयर उत्तर में है, बैरन द्वीप पर भारत का अकेला चालू ज्वालामुखी है, और दक्षिण में इंदिरा पॉइंट भारत का सबसे दक्षिणी सिरा है। इसलिए नाव हमेशा दक्षिण की ओर जाती है।"
      }
     },
     {
@@ -652,73 +166,89 @@
      "items": [
       {
        "q": {
-        "en": "How many states are called the Seven Sisters?",
-        "hi": "कितने राज्य सात बहनें कहलाते हैं?"
+        "en": "Which island of India has an active volcano?",
+        "hi": "भारत के किस द्वीप पर चालू ज्वालामुखी है?"
        },
        "options": [
         {
-         "en": "Seven",
-         "hi": "सात"
+         "en": "Barren Island",
+         "hi": "बैरन द्वीप"
         },
         {
-         "en": "Five",
-         "hi": "पाँच"
+         "en": "Port Blair",
+         "hi": "पोर्ट ब्लेयर"
         },
         {
-         "en": "Ten",
-         "hi": "दस"
+         "en": "Great Nicobar",
+         "hi": "ग्रेट निकोबार"
+        },
+        {
+         "en": "Sriharikota",
+         "hi": "श्रीहरिकोटा"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The name tells us: seven states in the Northeast.",
-        "hi": "नाम ही बताता है: पूर्वोत्तर के सात राज्य।"
+        "en": "Barren Island is the only active volcano in India.",
+        "hi": "बैरन द्वीप भारत का अकेला चालू ज्वालामुखी है।"
        },
        "wrong": [
         "",
         {
-         "en": "Five is too few. Seven Sisters means seven states.",
-         "hi": "पाँच बहुत कम है। सात बहनों का मतलब सात राज्य है।"
+         "en": "Port Blair is the main town, not a volcano.",
+         "hi": "पोर्ट ब्लेयर मुख्य क़स्बा है, ज्वालामुखी नहीं।"
         },
         {
-         "en": "Ten is too many. There are seven.",
-         "hi": "दस बहुत ज़्यादा हैं। सात ही हैं।"
+         "en": "Great Nicobar is a large island but has no volcano.",
+         "hi": "ग्रेट निकोबार बड़ा द्वीप है पर वहाँ ज्वालामुखी नहीं।"
+        },
+        {
+         "en": "Sriharikota is on the mainland coast.",
+         "hi": "श्रीहरिकोटा मुख्य भूमि के किनारे है।"
         }
        ]
       },
       {
        "q": {
-        "en": "Which of these is a Northeast state?",
-        "hi": "इनमें से कौन पूर्वोत्तर का राज्य है?"
+        "en": "Indira Point lies at which end of India?",
+        "hi": "इंदिरा पॉइंट भारत के किस सिरे पर है?"
        },
        "options": [
         {
-         "en": "Assam",
-         "hi": "असम"
+         "en": "The north",
+         "hi": "उत्तर में"
         },
         {
-         "en": "Punjab",
-         "hi": "पंजाब"
+         "en": "The south",
+         "hi": "दक्षिण में"
         },
         {
-         "en": "Kerala",
-         "hi": "केरल"
+         "en": "The west",
+         "hi": "पश्चिम में"
+        },
+        {
+         "en": "The east",
+         "hi": "पूर्व में"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Assam is one of the Seven Sisters.",
-        "hi": "असम सात बहनों में से एक है।"
+        "en": "Indira Point is the southernmost tip of India.",
+        "hi": "इंदिरा पॉइंट भारत का सबसे दक्षिणी सिरा है।"
        },
        "wrong": [
+        {
+         "en": "The northern end is the Himalaya.",
+         "hi": "उत्तरी सिरा हिमालय है।"
+        },
         "",
         {
-         "en": "Punjab is in the north-west.",
-         "hi": "पंजाब उत्तर-पश्चिम में है।"
+         "en": "The west has the deserts of Rajasthan.",
+         "hi": "पश्चिम में राजस्थान के रेगिस्तान हैं।"
         },
         {
-         "en": "Kerala is in the far south-west.",
-         "hi": "केरल सुदूर दक्षिण-पश्चिम में है।"
+         "en": "The east has the hills of the north east.",
+         "hi": "पूर्व में पूर्वोत्तर की पहाड़ियाँ हैं।"
         }
        ]
       }
@@ -727,8 +257,571 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the task off and tap each state to read about it. Which one is the smallest on the map?",
-      "hi": "हर राज्य को छूकर उसके बारे में पढ़ो। नक़्शे पर सबसे छोटा कौन-सा है?"
+      "en": "On a map of India, put a finger on Port Blair and another on Indira Point, and see how far south the islands run.",
+      "hi": "भारत के नक़्शे पर एक उँगली पोर्ट ब्लेयर पर और दूसरी इंदिरा पॉइंट पर रखो, और देखो द्वीप कितनी दूर दक्षिण तक जाते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch06-forest",
+   "topic": "6.2",
+   "template": "islandforest",
+   "title": {
+    "en": "Roots that hold an island",
+    "hi": "जड़ें जो द्वीप थामती हैं"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "spots": [
+     "tide",
+     "roots",
+     "fish",
+     "reset"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two banks face the same tide. One has trees on tall roots, the other is bare sand. Which one loses its soil?",
+      "hi": "एक ही ज्वार के सामने दो किनारे हैं। एक पर ऊँची जड़ों वाले पेड़ हैं, दूसरा खुली रेत है। किसकी मिट्टी बह जाएगी?"
+     },
+     "options": [
+      {
+       "id": "bare",
+       "en": "The bare sandy one",
+       "hi": "खुली रेतीली वाली"
+      },
+      {
+       "id": "rooted",
+       "en": "The one with roots",
+       "hi": "जड़ों वाली"
+      },
+      {
+       "id": "both",
+       "en": "Both of them",
+       "hi": "दोनों"
+      }
+     ],
+     "answer": "bare"
+    },
+    {
+     "kind": "do",
+     "target": "roots",
+     "expect": "roots-hold",
+     "say": {
+      "en": "Tap the stilt roots and see where they go.",
+      "hi": "ऊँची जड़ों को दबाओ और देखो वे कहाँ जाती हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tide",
+     "expect": "tide-high",
+     "say": {
+      "en": "Now raise the tide.",
+      "hi": "अब ज्वार बढ़ाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "fish",
+     "expect": "fish-shelter",
+     "say": {
+      "en": "Look in the water among the roots. Tap what you find there.",
+      "hi": "जड़ों के बीच पानी में देखो। जो दिखे उसे दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Mangroves stand on stilt roots that arch out of the trunk and grip the mud. When the tide rises, the roots hold the soil so it cannot slide into the sea, while bare sand washes away. Fish and crabs shelter among the roots, so the roots are a nursery for the sea as well as a hold for the land.",
+      "hi": "मैंग्रोव ऊँची जड़ों पर खड़े होते हैं जो तने से निकलकर कीचड़ को पकड़ती हैं। ज्वार बढ़ने पर जड़ें मिट्टी थाम लेती हैं, इसलिए वह समुद्र में नहीं खिसकती, जबकि खुली रेत बह जाती है। मछलियाँ और केकड़े जड़ों में छिपते हैं, इसलिए जड़ें ज़मीन थामती भी हैं और समुद्र का पालना भी हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why do island trees grow such tall roots?",
+        "hi": "द्वीप के पेड़ इतनी ऊँची जड़ें क्यों बनाते हैं?"
+       },
+       "options": [
+        {
+         "en": "To hold the soil against the tide",
+         "hi": "ज्वार से मिट्टी थामने के लिए"
+        },
+        {
+         "en": "To reach the sunlight",
+         "hi": "धूप तक पहुँचने के लिए"
+        },
+        {
+         "en": "To store fruit",
+         "hi": "फल जमा करने के लिए"
+        },
+        {
+         "en": "To keep birds away",
+         "hi": "चिड़ियों को दूर रखने के लिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The roots spread out and grip the mud, so the soil stays when the water rises.",
+        "hi": "जड़ें फैलकर कीचड़ पकड़ती हैं, इसलिए पानी बढ़ने पर मिट्टी टिकी रहती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The leaves do the work of reaching sunlight.",
+         "hi": "धूप तक पहुँचने का काम पत्ते करते हैं।"
+        },
+        {
+         "en": "Fruit has nothing to do with the roots.",
+         "hi": "फल का जड़ों से कोई ताल्लुक़ नहीं।"
+        },
+        {
+         "en": "Birds are not the reason for tall roots.",
+         "hi": "चिड़ियाँ ऊँची जड़ों की वजह नहीं हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What lives among the roots under the water?",
+        "hi": "पानी के नीचे जड़ों के बीच क्या रहता है?"
+       },
+       "options": [
+        {
+         "en": "Fish and crabs",
+         "hi": "मछलियाँ और केकड़े"
+        },
+        {
+         "en": "Only sand",
+         "hi": "सिर्फ़ रेत"
+        },
+        {
+         "en": "Cactus plants",
+         "hi": "कैक्टस के पौधे"
+        },
+        {
+         "en": "Mango trees",
+         "hi": "आम के पेड़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Small fish and crabs shelter in the roots, which makes the roots a nursery.",
+        "hi": "छोटी मछलियाँ और केकड़े जड़ों में छिपते हैं, इसलिए जड़ें पालना बनती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "There is more than sand down there.",
+         "hi": "वहाँ सिर्फ़ रेत नहीं है।"
+        },
+        {
+         "en": "Cactus grows in dry places, not in the sea.",
+         "hi": "कैक्टस सूखी जगह उगता है, समुद्र में नहीं।"
+        },
+        {
+         "en": "Mango trees grow on land, not under water.",
+         "hi": "आम के पेड़ ज़मीन पर उगते हैं, पानी में नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a tree near your home and look at how its roots meet the ground. Are they deep down or spread out wide?",
+      "hi": "अपने घर के पास कोई पेड़ देखो और देखो उसकी जड़ें ज़मीन से कैसे मिलती हैं। वे नीचे गहरी हैं या चारों तरफ़ फैली हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch06-sundar",
+   "topic": "6.3",
+   "template": "sundarban",
+   "title": {
+    "en": "Who lives where in the Sundarbans",
+    "hi": "सुंदरबन में कौन कहाँ रहता है"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "animals": [
+     "fish",
+     "crocodile",
+     "crab",
+     "deer",
+     "tiger"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The Royal Bengal Tiger lives in the Sundarbans. Which strip of the forest is its home?",
+      "hi": "रॉयल बंगाल टाइगर सुंदरबन में रहता है। जंगल की कौन सी पट्टी उसका घर है?"
+     },
+     "options": [
+      {
+       "id": "land",
+       "en": "The land",
+       "hi": "ज़मीन"
+      },
+      {
+       "id": "mud",
+       "en": "The mud among the roots",
+       "hi": "जड़ों की कीचड़"
+      },
+      {
+       "id": "water",
+       "en": "The creek water",
+       "hi": "खाड़ी का पानी"
+      }
+     ],
+     "answer": "land"
+    },
+    {
+     "kind": "do",
+     "target": "fish",
+     "expect": "placed:fish",
+     "say": {
+      "en": "Put the fish in the strip where it lives.",
+      "hi": "मछली को उसकी पट्टी में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "crab",
+     "expect": "placed:crab",
+     "say": {
+      "en": "Now the crab. Look at the roots before you choose.",
+      "hi": "अब केकड़ा। चुनने से पहले जड़ें देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "deer",
+     "expect": "placed:deer",
+     "say": {
+      "en": "Where does the deer go?",
+      "hi": "हिरण कहाँ जाएगा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tiger",
+     "expect": "placed:tiger",
+     "say": {
+      "en": "And the tiger.",
+      "hi": "और बाघ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "crocodile",
+     "expect": "placed:crocodile",
+     "say": {
+      "en": "Last one: the crocodile.",
+      "hi": "आख़िरी: मगरमच्छ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Sundarbans is a forest in the delta of the Ganga and the Brahmaputra, where the tide floods the roots twice a day. The land holds deer and the Royal Bengal Tiger, the mud among the stilt roots holds crabs, and the creek water holds fish and crocodiles. Each animal keeps to the strip where it can feed and stay safe.",
+      "hi": "सुंदरबन गंगा और ब्रह्मपुत्र के डेल्टा का जंगल है, जहाँ ज्वार दिन में दो बार जड़ों तक आता है। ज़मीन पर हिरण और रॉयल बंगाल टाइगर रहते हैं, ऊँची जड़ों की कीचड़ में केकड़े, और खाड़ी के पानी में मछलियाँ और मगरमच्छ। हर जानवर अपनी उसी पट्टी में रहता है जहाँ उसे खाना और सुरक्षा मिलती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does a crab live in the Sundarbans?",
+        "hi": "सुंदरबन में केकड़ा कहाँ रहता है?"
+       },
+       "options": [
+        {
+         "en": "In the mud among the roots",
+         "hi": "जड़ों की कीचड़ में"
+        },
+        {
+         "en": "High in the tree tops",
+         "hi": "पेड़ों की चोटी पर"
+        },
+        {
+         "en": "On the open grass",
+         "hi": "खुली घास पर"
+        },
+        {
+         "en": "In the dry sand",
+         "hi": "सूखी रेत में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Crabs burrow in the wet mud around the stilt roots.",
+        "hi": "केकड़े ऊँची जड़ों के आसपास की गीली कीचड़ में बिल बनाते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Crabs do not climb to the tree tops.",
+         "hi": "केकड़े पेड़ों की चोटी तक नहीं चढ़ते।"
+        },
+        {
+         "en": "The open grass is where deer graze.",
+         "hi": "खुली घास में हिरण चरते हैं।"
+        },
+        {
+         "en": "The Sundarbans mud is wet, not dry sand.",
+         "hi": "सुंदरबन की कीचड़ गीली है, सूखी रेत नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is the Sundarbans special?",
+        "hi": "सुंदरबन ख़ास क्यों है?"
+       },
+       "options": [
+        {
+         "en": "It is a mangrove forest that the tide floods",
+         "hi": "यह मैंग्रोव जंगल है जहाँ ज्वार आता है"
+        },
+        {
+         "en": "It never gets any rain",
+         "hi": "वहाँ कभी बारिश नहीं होती"
+        },
+        {
+         "en": "It has no animals",
+         "hi": "वहाँ कोई जानवर नहीं है"
+        },
+        {
+         "en": "It is a desert",
+         "hi": "वह रेगिस्तान है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Mangroves grow in the salty mud, and the tide floods them twice a day.",
+        "hi": "मैंग्रोव खारी कीचड़ में उगते हैं, और ज्वार दिन में दो बार उन्हें डुबोता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The delta gets heavy rain.",
+         "hi": "डेल्टा में खूब बारिश होती है।"
+        },
+        {
+         "en": "Tigers, deer, crocodiles and fish all live there.",
+         "hi": "वहाँ बाघ, हिरण, मगरमच्छ और मछलियाँ सब रहते हैं।"
+        },
+        {
+         "en": "A delta is wet, not a desert.",
+         "hi": "डेल्टा गीला होता है, रेगिस्तान नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one animal you would expect to see if you stood on a boat in a Sundarbans creek, and one you would not.",
+      "hi": "सोचो, सुंदरबन की खाड़ी में नाव पर खड़े होकर तुम कौन सा जानवर देखने की उम्मीद करोगे, और कौन सा नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch06-bridge",
+   "topic": "6.4",
+   "template": "rootbridge",
+   "title": {
+    "en": "The bridge that grows",
+    "hi": "पुल जो बढ़ता है"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "stage": 0
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "People in the north east train tree roots into a bridge. How long does one take to be ready to walk on?",
+      "hi": "पूर्वोत्तर में लोग पेड़ की जड़ों को साधकर पुल बनाते हैं। चलने लायक बनने में कितना समय लगता है?"
+     },
+     "options": [
+      {
+       "id": "week",
+       "en": "About a week",
+       "hi": "क़रीब एक हफ़्ते"
+      },
+      {
+       "id": "ten",
+       "en": "About ten years",
+       "hi": "क़रीब दस साल"
+      },
+      {
+       "id": "fifty",
+       "en": "About fifty years",
+       "hi": "क़रीब पचास साल"
+      }
+     ],
+     "answer": "fifty"
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "grown:10",
+     "say": {
+      "en": "Let ten years pass.",
+      "hi": "दस साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "grown:30",
+     "say": {
+      "en": "Let thirty years pass.",
+      "hi": "तीस साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "grown:50",
+     "say": {
+      "en": "Let fifty years pass.",
+      "hi": "पचास साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "crossed",
+     "say": {
+      "en": "Now send someone across.",
+      "hi": "अब किसी को पार भेजो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In the Khasi and Jaintia hills of Meghalaya, people tie the young roots of a fig tree to bamboo laid across a stream. Over thirty or fifty years the roots reach the far bank, thicken, and join into a bridge. Because it is alive, it keeps growing stronger instead of wearing out.",
+      "hi": "मेघालय की खासी और जयंतिया पहाड़ियों में लोग अंजीर के पेड़ की नई जड़ें नदी के पार रखे बाँस से बाँधते हैं। तीस या पचास साल में जड़ें दूसरे किनारे तक पहुँचकर मोटी हो जाती हैं और पुल बन जाती हैं। वह जीवित है, इसलिए घिसने की जगह और मज़बूत होता जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is a living root bridge made of?",
+        "hi": "जीवित जड़ों का पुल किससे बना होता है?"
+       },
+       "options": [
+        {
+         "en": "Roots of a fig tree",
+         "hi": "अंजीर के पेड़ की जड़ों से"
+        },
+        {
+         "en": "Steel cables",
+         "hi": "स्टील की तारों से"
+        },
+        {
+         "en": "Cement and bricks",
+         "hi": "सीमेंट और ईंटों से"
+        },
+        {
+         "en": "Bamboo alone",
+         "hi": "सिर्फ़ बाँस से"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The roots themselves form the bridge; bamboo only guides them at first.",
+        "hi": "पुल जड़ों से ही बनता है; बाँस शुरू में सिर्फ़ रास्ता दिखाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "There is no steel in a root bridge.",
+         "hi": "जड़ों के पुल में स्टील नहीं होता।"
+        },
+        {
+         "en": "No cement is used.",
+         "hi": "सीमेंट नहीं लगता।"
+        },
+        {
+         "en": "Bamboo only trains the young roots.",
+         "hi": "बाँस सिर्फ़ नई जड़ों को साधता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does a root bridge get stronger with age?",
+        "hi": "जड़ों का पुल उम्र के साथ मज़बूत क्यों होता है?"
+       },
+       "options": [
+        {
+         "en": "The roots are alive and keep growing",
+         "hi": "जड़ें जीवित हैं और बढ़ती रहती हैं"
+        },
+        {
+         "en": "Someone repairs it every year",
+         "hi": "हर साल कोई उसे ठीक करता है"
+        },
+        {
+         "en": "It is painted",
+         "hi": "उस पर पेंट किया जाता है"
+        },
+        {
+         "en": "It is made of stone",
+         "hi": "वह पत्थर का बना है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Living roots thicken and join, so the bridge keeps growing.",
+        "hi": "जीवित जड़ें मोटी होकर जुड़ती जाती हैं, इसलिए पुल बढ़ता रहता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No one has to repair it every year.",
+         "hi": "हर साल उसे ठीक करने की ज़रूरत नहीं।"
+        },
+        {
+         "en": "Paint would harm the roots.",
+         "hi": "पेंट जड़ों को नुक़सान देगा।"
+        },
+        {
+         "en": "It is made of roots, not stone.",
+         "hi": "वह पत्थर का नहीं, जड़ों का है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at a creeper or a tree root near your home and imagine it being trained along a rope for fifty years.",
+      "hi": "अपने घर के पास कोई लता या पेड़ की जड़ देखो और सोचो अगर उसे पचास साल तक रस्सी के साथ साधा जाए तो क्या बनेगा।"
      }
     }
    ]
@@ -736,180 +829,87 @@
   {
    "id": "c5-evs-eeev1-ch06-ferry",
    "topic": "6.5",
-   "template": "scenario",
+   "template": "ferrycheck",
    "title": {
-    "en": "Safe on the ferry",
-    "hi": "फ़ेरी पर सुरक्षित"
+    "en": "Before the ferry casts off",
+    "hi": "नाव खुलने से पहले"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "setting": "ferry",
-    "role": {
-     "en": "A child on a family trip to an island",
-     "hi": "द्वीप की पारिवारिक यात्रा पर एक बच्चा"
-    },
-    "scenes": [
-     {
-      "id": "dock",
-      "text": {
-       "en": "Your family is about to board a ferry. A crew member hands out life jackets and says everyone must wear one. You can swim well.",
-       "hi": "आपका परिवार फ़ेरी पर चढ़ने वाला है। एक कर्मचारी लाइफ़ जैकेट बाँट रहा है और कह रहा है कि सबको पहनना है। आप अच्छा तैर लेते हो।"
-      },
-      "choices": [
-       {
-        "id": "wear",
-        "text": {
-         "en": "Wear the life jacket properly",
-         "hi": "लाइफ़ जैकेट ठीक से पहनो"
-        },
-        "next": "deck",
-        "good": true,
-        "feedback": {
-         "en": "Right. A life jacket keeps you afloat even if you fall in, and even good swimmers need it.",
-         "hi": "सही। लाइफ़ जैकेट गिरने पर भी तैरता रखती है और अच्छे तैराकों को भी इसकी ज़रूरत है।"
-        }
-       },
-       {
-        "id": "skip",
-        "text": {
-         "en": "Skip it because you can swim",
-         "hi": "तैरना आता है, इसलिए छोड़ दो"
-        },
-        "next": "deck",
-        "good": false,
-        "feedback": {
-         "en": "Waves, cold water and shock can tire even strong swimmers. Always wear the jacket.",
-         "hi": "लहरें, ठंडा पानी और घबराहट मज़बूत तैराकों को भी थका सकती है। जैकेट हमेशा पहनो।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "deck",
-      "text": {
-       "en": "The ferry is moving. You see dolphins far away and want a better view.",
-       "hi": "फ़ेरी चल रही है। दूर आपको डॉल्फ़िन दिखती हैं और आप बेहतर नज़ारा देखना चाहते हो।"
-      },
-      "choices": [
-       {
-        "id": "seat",
-        "text": {
-         "en": "Stay behind the railing and point them out to your family",
-         "hi": "रेलिंग के पीछे रहो और परिवार को डॉल्फ़िन दिखाओ"
-        },
-        "next": "landing",
-        "good": true,
-        "feedback": {
-         "en": "Good. You enjoy the view and stay safe.",
-         "hi": "अच्छा। आप नज़ारे का मज़ा भी लेते हो और सुरक्षित भी रहते हो।"
-        }
-       },
-       {
-        "id": "lean",
-        "text": {
-         "en": "Lean far over the railing",
-         "hi": "रेलिंग के ऊपर से दूर तक झुक जाओ"
-        },
-        "next": "landing",
-        "good": false,
-        "feedback": {
-         "en": "Leaning over can make you fall into the water. Stay behind the railing.",
-         "hi": "झुकने से आप पानी में गिर सकते हो। रेलिंग के पीछे ही रहो।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "landing",
-      "text": {
-       "en": "The ferry reaches the island jetty. Everyone is in a hurry to get off.",
-       "hi": "फ़ेरी द्वीप के घाट पर पहुँचती है। सब उतरने की जल्दी में हैं।"
-      },
-      "choices": [
-       {
-        "id": "wait",
-        "text": {
-         "en": "Wait for the crew and get off in turn, holding an adult's hand",
-         "hi": "कर्मचारी का इंतज़ार करो और बारी से, किसी बड़े का हाथ पकड़कर उतरो"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Well done. Getting off slowly and in turn keeps everyone safe on the jetty.",
-         "hi": "बहुत अच्छे। धीरे और बारी से उतरना घाट पर सबको सुरक्षित रखता है।"
-        }
-       },
-       {
-        "id": "push",
-        "text": {
-         "en": "Push ahead to get off first",
-         "hi": "आगे धक्का देकर पहले उतरो"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Pushing on a wet jetty can make someone slip into the water.",
-         "hi": "गीले घाट पर धक्का देने से कोई पानी में फिसल सकता है।"
-        }
-       }
-      ]
-     }
+    "checks": [
+     "jackets",
+     "wait",
+     "flag"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:dock:wear",
-     "expect": "chose:wear",
-     "say": {
-      "en": "Read the story. What do you do at the dock?",
-      "hi": "कहानी पढ़ो। घाट पर तुम क्या करोगे?"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Even if you swim well, should you wear a life jacket on a ferry?",
-      "hi": "तुम अच्छा तैरते हो, फिर भी क्या फ़ेरी पर लाइफ़ जैकेट पहननी चाहिए?"
+      "en": "The ferry is ready to leave the ghat. What must be true before it casts off?",
+      "hi": "नाव घाट से खुलने को तैयार है। खुलने से पहले क्या सही होना चाहिए?"
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, always",
-       "hi": "हाँ, हमेशा"
+       "id": "all",
+       "en": "Everyone in a jacket, no extra load, no storm flag",
+       "hi": "सबको जैकेट, न ज़्यादा बोझ, न आँधी का झंडा"
       },
       {
-       "id": "no",
-       "en": "No, only non-swimmers",
-       "hi": "नहीं, सिर्फ़ तैरना न जानने वाले"
+       "id": "pay",
+       "en": "Only that the fare is paid",
+       "hi": "सिर्फ़ किराया चुका हो"
+      },
+      {
+       "id": "fast",
+       "en": "That it leaves as fast as it can",
+       "hi": "कि वह जल्द से जल्द निकले"
       }
      ],
-     "answer": "yes"
+     "answer": "all"
     },
     {
      "kind": "do",
-     "target": "choice:deck:seat",
-     "expect": "chose:seat",
+     "target": "jackets",
+     "expect": "jackets-on",
      "say": {
-      "en": "Now choose how to enjoy the dolphins safely.",
-      "hi": "अब चुनो कि डॉल्फ़िन को सुरक्षित तरीक़े से कैसे देखोगे।"
+      "en": "First check: life jackets.",
+      "hi": "पहली जाँच: लाइफ जैकेट।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:landing:wait",
-     "expect": "ended:good",
+     "target": "wait",
+     "expect": "two-wait",
      "say": {
-      "en": "Choose how to get off the ferry.",
-      "hi": "चुनो कि फ़ेरी से कैसे उतरोगे।"
+      "en": "Second check: the boat is carrying too many. What do the two extra children do?",
+      "hi": "दूसरी जाँच: नाव में लोग ज़्यादा हैं। दो अतिरिक्त बच्चे क्या करें?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "flag",
+     "expect": "flag-down",
+     "say": {
+      "en": "Third check: look at the flag on the mast.",
+      "hi": "तीसरी जाँच: मस्तूल पर लगा झंडा देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cast",
+     "expect": "cast-off",
+     "say": {
+      "en": "Now cast off.",
+      "hi": "अब नाव खोलो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "On a ferry everyone must wear a life jacket, even good swimmers, because it keeps you afloat if you fall. Stay behind the railing, listen to the crew, and get on and off slowly and in turn. Being careful lets you enjoy the trip and the sea.",
-      "hi": "फ़ेरी पर सबको लाइफ़ जैकेट पहननी चाहिए, अच्छे तैराकों को भी, क्योंकि गिरने पर वह आपको तैरता रखती है। रेलिंग के पीछे रहो, कर्मचारियों की बात सुनो और धीरे-धीरे, बारी से चढ़ो-उतरो। सावधानी से यात्रा और समुद्र का मज़ा पूरा मिलता है।"
+      "en": "A ferry is safe only when every person aboard wears a life jacket, when the boat carries no more people than it has seats, and when the weather flag is clear. If any one of those is missing, the boat turns back. The checks come first; the crossing comes after.",
+      "hi": "नाव तभी सुरक्षित है जब हर सवार ने लाइफ जैकेट पहनी हो, नाव में सीटों से ज़्यादा लोग न हों, और मौसम का झंडा साफ़ हो। इनमें से कुछ भी बाकी रहे तो नाव लौट आती है। पहले जाँच, फिर पार।"
      }
     },
     {
@@ -917,73 +917,89 @@
      "items": [
       {
        "q": {
-        "en": "Why wear a life jacket if you can swim?",
-        "hi": "तैरना आता हो तो भी लाइफ़ जैकेट क्यों पहनें?"
+        "en": "Why must every person on a ferry wear a life jacket?",
+        "hi": "नाव पर हर व्यक्ति को लाइफ जैकेट क्यों पहननी चाहिए?"
        },
        "options": [
         {
-         "en": "It keeps you afloat if you fall in",
-         "hi": "गिरने पर वह आपको तैरता रखती है"
+         "en": "So they stay afloat if the boat turns over",
+         "hi": "ताकि नाव पलटे तो वे पानी पर तैरते रहें"
         },
         {
-         "en": "It looks nice",
-         "hi": "वह अच्छी दिखती है"
+         "en": "To stay warm",
+         "hi": "गर्म रहने के लिए"
         },
         {
-         "en": "It keeps you warm only",
-         "hi": "वह सिर्फ़ गर्म रखती है"
+         "en": "Because it looks smart",
+         "hi": "क्योंकि वह अच्छी लगती है"
+        },
+        {
+         "en": "To keep the jacket dry",
+         "hi": "जैकेट सूखी रहे इसलिए"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Falling suddenly into deep water can tire anyone. The jacket keeps you up.",
-        "hi": "अचानक गहरे पानी में गिरने से कोई भी थक सकता है। जैकेट आपको ऊपर रखती है।"
+        "en": "A jacket keeps a person floating until help reaches them.",
+        "hi": "जैकेट व्यक्ति को तैरता रखती है जब तक मदद न पहुँचे।"
        },
        "wrong": [
         "",
         {
-         "en": "Looks are not the reason. Safety is.",
-         "hi": "दिखावा कारण नहीं है। सुरक्षा कारण है।"
+         "en": "Warmth is not the reason for a life jacket.",
+         "hi": "गर्मी के लिए जैकेट नहीं पहनी जाती।"
         },
         {
-         "en": "The main job of the jacket is to keep you afloat, not just warm.",
-         "hi": "जैकेट का मुख्य काम तैरता रखना है, सिर्फ़ गर्म रखना नहीं।"
+         "en": "Safety matters, not looks.",
+         "hi": "सुरक्षा मायने रखती है, दिखावा नहीं।"
+        },
+        {
+         "en": "It is meant to get wet.",
+         "hi": "वह तो गीली होने के लिए ही है।"
         }
        ]
       },
       {
        "q": {
-        "en": "Where should you stand on a moving ferry?",
-        "hi": "चलती फ़ेरी पर कहाँ खड़े रहना चाहिए?"
+        "en": "The boat has four seats and six children are waiting. What is safe?",
+        "hi": "नाव में चार सीटें हैं और छह बच्चे इंतज़ार कर रहे हैं। सुरक्षित क्या है?"
        },
        "options": [
         {
-         "en": "Behind the railing",
-         "hi": "रेलिंग के पीछे"
+         "en": "Four go now, two wait for the next boat",
+         "hi": "चार अभी जाएँ, दो अगली नाव का इंतज़ार करें"
         },
         {
-         "en": "On the railing",
-         "hi": "रेलिंग के ऊपर"
+         "en": "All six go together",
+         "hi": "छहों साथ जाएँ"
         },
         {
-         "en": "At the very edge",
-         "hi": "बिलकुल किनारे पर"
+         "en": "Two sit on the roof",
+         "hi": "दो छत पर बैठ जाएँ"
+        },
+        {
+         "en": "Everyone stands",
+         "hi": "सब खड़े हो जाएँ"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Behind the railing you cannot fall into the water.",
-        "hi": "रेलिंग के पीछे आप पानी में गिर नहीं सकते।"
+        "en": "No more people than seats: the extra children wait.",
+        "hi": "सीटों से ज़्यादा लोग नहीं: अतिरिक्त बच्चे रुक जाते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Sitting on a railing is dangerous because it can tip you over.",
-         "hi": "रेलिंग पर बैठना ख़तरनाक है क्योंकि आप गिर सकते हो।"
+         "en": "Six in four seats is an overload.",
+         "hi": "चार सीटों में छह लोग बोझ हैं।"
         },
         {
-         "en": "The edge of the deck is the easiest place to slip.",
-         "hi": "डेक का किनारा फिसलने की सबसे आसान जगह है।"
+         "en": "Sitting on the roof is dangerous.",
+         "hi": "छत पर बैठना ख़तरनाक है।"
+        },
+        {
+         "en": "Standing makes the boat less steady.",
+         "hi": "खड़े होने से नाव और डगमगाती है।"
         }
        ]
       }
@@ -992,175 +1008,80 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make a list of three safety rules for a boat, bus or train journey. Compare it with a friend's list.",
-      "hi": "नाव, बस या रेल की यात्रा के तीन सुरक्षा नियम लिखो। अपनी सूची दोस्त की सूची से मिलाओ।"
+      "en": "Next time you see a boat or a bus filling up, count the seats and the people and see whether the numbers match.",
+      "hi": "अगली बार नाव या बस भरते देखो, सीटें और लोग गिनो और देखो दोनों बराबर हैं या नहीं।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch06-produce",
+   "id": "c5-evs-eeev1-ch06-market",
    "topic": "6.6",
-   "template": "match",
+   "template": "marketmonths",
    "title": {
-    "en": "A taste of many states",
-    "hi": "कई राज्यों का स्वाद"
+    "en": "What the market brings",
+    "hi": "बाज़ार क्या लाता है"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "apple",
-      "left": {
-       "en": "Apples",
-       "hi": "सेब"
-      },
-      "right": {
-       "en": "Himachal Pradesh",
-       "hi": "हिमाचल प्रदेश"
-      },
-      "why": {
-       "en": "The cool hills of Himachal grow many apples.",
-       "hi": "हिमाचल की ठंडी पहाड़ियों में बहुत सेब उगते हैं।"
-      }
-     },
-     {
-      "id": "coconut",
-      "left": {
-       "en": "Coconuts",
-       "hi": "नारियल"
-      },
-      "right": {
-       "en": "Kerala",
-       "hi": "केरल"
-      },
-      "why": {
-       "en": "Kerala's warm, wet coast is full of coconut palms.",
-       "hi": "केरल का गर्म और नम तट नारियल के पेड़ों से भरा है।"
-      }
-     },
-     {
-      "id": "litchi",
-      "left": {
-       "en": "Litchi",
-       "hi": "लीची"
-      },
-      "right": {
-       "en": "Bihar",
-       "hi": "बिहार"
-      },
-      "why": {
-       "en": "Bihar is well known for its sweet litchis.",
-       "hi": "बिहार अपनी मीठी लीचियों के लिए प्रसिद्ध है।"
-      }
-     },
-     {
-      "id": "alphonso",
-      "left": {
-       "en": "Alphonso mango",
-       "hi": "अल्फ़ांसो आम"
-      },
-      "right": {
-       "en": "Maharashtra",
-       "hi": "महाराष्ट्र"
-      },
-      "why": {
-       "en": "Alphonso mangoes are grown on the Konkan coast of Maharashtra.",
-       "hi": "अल्फ़ांसो आम महाराष्ट्र के कोंकण तट पर उगाए जाते हैं।"
-      }
-     },
-     {
-      "id": "kinnow",
-      "left": {
-       "en": "Kinnow orange",
-       "hi": "किन्नू संतरा"
-      },
-      "right": {
-       "en": "Punjab",
-       "hi": "पंजाब"
-      },
-      "why": {
-       "en": "Punjab is famous for its juicy kinnow oranges.",
-       "hi": "पंजाब रसीले किन्नू संतरों के लिए मशहूर है।"
-      }
-     },
-     {
-      "id": "bhut",
-      "left": {
-       "en": "Bhut Jolokia chilli",
-       "hi": "भूत जोलोकिया मिर्च"
-      },
-      "right": {
-       "en": "Northeast India",
-       "hi": "पूर्वोत्तर भारत"
-      },
-      "why": {
-       "en": "This very hot chilli grows in the Northeast and is used in pickles and chutneys.",
-       "hi": "यह बहुत तीखी मिर्च पूर्वोत्तर में उगती है और अचार-चटनी में इस्तेमाल होती है।"
-      }
-     }
+    "crops": [
+     "palak",
+     "matar",
+     "aam",
+     "lauki",
+     "amrud"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:apple",
-     "expect": "matched:apple",
-     "say": {
-      "en": "Match apples with the state that grows them.",
-      "hi": "सेब को उस राज्य से जोड़ो जहाँ वे उगते हैं।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Why are different fruits grown in different states?",
-      "hi": "अलग-अलग राज्यों में अलग-अलग फल क्यों उगते हैं?"
+      "en": "Think of the market near your home. When do fresh mangoes arrive?",
+      "hi": "अपने घर के पास के बाज़ार के बारे में सोचो। ताज़े आम कब आते हैं?"
      },
      "options": [
       {
-       "id": "clim",
-       "en": "Each place has its own soil, weather and land",
-       "hi": "हर जगह की अपनी मिट्टी, मौसम और ज़मीन है"
+       "id": "hot",
+       "en": "In the hot months",
+       "hi": "गर्मी के महीनों में"
       },
       {
-       "id": "lucky",
-       "en": "It is only luck",
-       "hi": "बस क़िस्मत की बात है"
+       "id": "cold",
+       "en": "In the cold months",
+       "hi": "सर्दी के महीनों में"
       },
       {
-       "id": "name",
-       "en": "Because of the names of states",
-       "hi": "राज्यों के नामों की वजह से"
+       "id": "all",
+       "en": "All year round",
+       "hi": "साल भर"
       }
      ],
-     "answer": "clim"
+     "answer": "hot"
     },
     {
      "kind": "do",
-     "target": "left:coconut",
-     "expect": "matched:coconut",
+     "target": "aam",
+     "expect": "picked:aam",
      "say": {
-      "en": "Match coconuts with their state.",
-      "hi": "नारियल को उसके राज्य से जोड़ो।"
+      "en": "Tap the mango and see which months light up.",
+      "hi": "आम को दबाओ और देखो कौन से महीने जगमगाते हैं।"
      }
     },
     {
      "kind": "do",
-     "target": "left:bhut",
-     "expect": "all-matched",
+     "target": "palak",
+     "expect": "picked:palak",
      "say": {
-      "en": "Match the rest.",
-      "hi": "बाक़ी जोड़ो।"
+      "en": "Now tap the spinach.",
+      "hi": "अब पालक दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Different places grow different fruits and vegetables because their soil, weather and land are different. Cool hills grow apples, warm wet coasts grow coconuts, and the Northeast grows the very hot Bhut Jolokia chilli. Eating local and seasonal produce is fresh and tasty, and supports farmers near us.",
-      "hi": "अलग-अलग जगहों पर अलग फल और सब्ज़ियाँ इसलिए उगती हैं क्योंकि उनकी मिट्टी, मौसम और ज़मीन अलग हैं। ठंडी पहाड़ियों में सेब, गर्म नम तटों पर नारियल और पूर्वोत्तर में बहुत तीखी भूत जोलोकिया मिर्च उगती है। स्थानीय और मौसमी चीज़ें खाना ताज़ा और स्वादिष्ट होता है और पास के किसानों की मदद करता है।"
+      "en": "Every fruit and vegetable has its own months. Spinach and peas come in the cold months, mangoes in the hot ones, gourds through the warmer half of the year. Buying what is in season means fresher food, grown close to home.",
+      "hi": "हर फल और सब्ज़ी के अपने महीने होते हैं। पालक और मटर सर्दी में आते हैं, आम गर्मी में, लौकी साल के गर्म हिस्से में। मौसम की चीज़ खरीदने का मतलब है ताज़ा खाना, जो पास ही उगा हो।"
      }
     },
     {
@@ -1168,73 +1089,89 @@
      "items": [
       {
        "q": {
-        "en": "Which fruit grows well in the cool hills of Himachal?",
-        "hi": "हिमाचल की ठंडी पहाड़ियों में कौन-सा फल अच्छा उगता है?"
+        "en": "Spinach and peas come to the market in which months?",
+        "hi": "पालक और मटर बाज़ार में किन महीनों में आते हैं?"
        },
        "options": [
         {
-         "en": "Apple",
-         "hi": "सेब"
+         "en": "November to February",
+         "hi": "नवंबर से फ़रवरी"
         },
         {
-         "en": "Coconut",
-         "hi": "नारियल"
+         "en": "May to July",
+         "hi": "मई से जुलाई"
         },
         {
-         "en": "Pineapple",
-         "hi": "अनानास"
+         "en": "Only in October",
+         "hi": "सिर्फ़ अक्टूबर में"
+        },
+        {
+         "en": "All twelve months",
+         "hi": "सारे बारह महीने"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Apple trees like cool hill climate.",
-        "hi": "सेब के पेड़ को ठंडी पहाड़ी जलवायु पसंद है।"
+        "en": "They grow in the cold months, from November to February.",
+        "hi": "वे ठंड के महीनों में, नवंबर से फ़रवरी तक उगते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Coconut palms grow on warm coasts such as Kerala.",
-         "hi": "नारियल के पेड़ केरल जैसे गर्म तटों पर उगते हैं।"
+         "en": "May to July is mango weather.",
+         "hi": "मई से जुलाई आम का मौसम है।"
         },
         {
-         "en": "Pineapples like warm, wet places, not cool hills.",
-         "hi": "अनानास को गर्म और नम जगहें चाहिए, ठंडी पहाड़ियाँ नहीं।"
+         "en": "They last longer than one month.",
+         "hi": "वे एक महीने से ज़्यादा रहते हैं।"
+        },
+        {
+         "en": "They do not grow all year.",
+         "hi": "वे साल भर नहीं उगते।"
         }
        ]
       },
       {
        "q": {
-        "en": "Why is local seasonal fruit a good choice?",
-        "hi": "स्थानीय मौसमी फल अच्छा विकल्प क्यों है?"
+        "en": "Why is it better to buy what is in season?",
+        "hi": "मौसम की चीज़ खरीदना बेहतर क्यों है?"
        },
        "options": [
         {
-         "en": "It is fresh because it does not travel far",
-         "hi": "वह ताज़ा होता है क्योंकि दूर से नहीं आता"
+         "en": "It is fresher and grown nearby",
+         "hi": "वह ताज़ा होती है और पास ही उगी होती है"
         },
         {
-         "en": "It is always sour",
-         "hi": "वह हमेशा खट्टा होता है"
+         "en": "It is always cheaper to grow in a greenhouse",
+         "hi": "ग्रीनहाउस में उगाना हमेशा सस्ता है"
         },
         {
-         "en": "It never ripens",
-         "hi": "वह कभी पकता नहीं"
+         "en": "It has no taste",
+         "hi": "उसका कोई स्वाद नहीं होता"
+        },
+        {
+         "en": "It never spoils",
+         "hi": "वह कभी ख़राब नहीं होती"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Fruit that grows nearby reaches us quickly and tastes fresh.",
-        "hi": "पास में उगा फल जल्दी हम तक पहुँचता है और ताज़ा लगता है।"
+        "en": "In-season food is picked ripe and travels a short way.",
+        "hi": "मौसम की चीज़ पककर टूटती है और कम दूर जाती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Taste depends on the fruit and how ripe it is, not on being local.",
-         "hi": "स्वाद फल और उसके पकने पर निर्भर है, स्थानीय होने पर नहीं।"
+         "en": "Greenhouses cost more, not less.",
+         "hi": "ग्रीनहाउस महँगा पड़ता है, सस्ता नहीं।"
         },
         {
-         "en": "Fruit has to ripen to be eaten. Local fruit is picked when ready.",
-         "hi": "फल पकने पर ही खाया जाता है। स्थानीय फल तैयार होने पर तोड़ा जाता है।"
+         "en": "In-season food tastes best.",
+         "hi": "मौसम की चीज़ का स्वाद सबसे अच्छा होता है।"
+        },
+        {
+         "en": "All fresh food spoils in time.",
+         "hi": "हर ताज़ी चीज़ समय के साथ ख़राब होती है।"
         }
        ]
       }
@@ -1243,8 +1180,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Find one fruit or vegetable special to your state. Ask a farmer or elder how it is grown and when it is in season.",
-      "hi": "अपने राज्य का कोई ख़ास फल या सब्ज़ी खोजो। किसी किसान या बुज़ुर्ग से पूछो कि वह कैसे उगती है और किस मौसम में मिलती है।"
+      "en": "At the next market visit, ask the seller which of the vegetables came from nearby and which came from far away.",
+      "hi": "अगली बार बाज़ार जाओ तो दुकानदार से पूछो कौन सी सब्ज़ी पास से आई है और कौन सी दूर से।"
      }
     }
    ]
@@ -1253,63 +1190,73 @@
  "images": [
   {
    "n": 1,
-   "kind": "SCN",
+   "kind": "MAP",
    "topic": "6.1",
    "use": "Opens the chapter",
-   "shows": "A real Andaman island beach seen from a small boat, clear green water and forest to the edge",
-   "view": "16:9, soft morning light",
-   "right": "Tropical forest meets the sea; water is clear turquoise",
-   "avoid": "People in focus, resort buildings"
+   "shows": "The Andaman and Nicobar Islands in a long line from north to south, with Port Blair in the north and Indira Point at the southern tip",
+   "view": "1:1, flat drawing",
+   "right": "The chain running north to south, and the Bay of Bengal around it",
+   "avoid": "Political borders, other countries' names"
   },
   {
    "n": 2,
-   "kind": "OBJ",
-   "topic": "6.1",
-   "use": "Island birds",
-   "shows": "Andaman wood pigeon and Andaman hornbill as separate cut-outs",
-   "view": "PNG with transparency",
-   "right": "Species look as in the field, in natural colours",
-   "avoid": "Using a different pigeon or hornbill species"
+   "kind": "CUT",
+   "topic": "6.2",
+   "use": "Shows the roots",
+   "shows": "A shore cut open: a mangrove on arching stilt roots in brown mud on one side, bare sand on the other, water and fish between them",
+   "view": "1:1, flat drawing",
+   "right": "Roots arching out of the trunk and into the mud, fish among them",
+   "avoid": "Faces, tiny labels"
   },
   {
    "n": 3,
-   "kind": "CUT",
+   "kind": "SCN",
    "topic": "6.3",
-   "use": "Mangrove roots",
-   "shows": "A cut-away of a mangrove tree standing in mud and shallow water with roots sticking out of the mud",
-   "view": "4:3, neutral background",
-   "right": "Stilt and breathing roots shown clearly above the mud",
-   "avoid": "Tree on dry ground"
+   "use": "Sets the Sundarbans",
+   "shows": "A tidal creek in the Sundarbans with mangrove roots at the water line, a deer on the mud and a tiger further back on the land",
+   "view": "16:9, soft daylight",
+   "right": "Mangroves standing in the water, animals in the right strip",
+   "avoid": "People, boats, place names"
   },
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "6.3",
-   "use": "Sundarbans",
-   "shows": "A narrow channel in the Sundarbans with mangrove trees on both banks, at low tide",
-   "view": "16:9, quiet morning light",
-   "right": "Muddy banks, tall mangroves, no tiger",
-   "avoid": "A tiger photographed close up"
+   "topic": "6.4",
+   "use": "Shows the north east",
+   "shows": "A living root bridge across a small stream in green hills, roots knitted into a walkway",
+   "view": "16:9, green light",
+   "right": "Roots forming the deck and the sides of the bridge",
+   "avoid": "Modern buildings, signs"
   },
   {
    "n": 5,
-   "kind": "SCN",
-   "topic": "6.4",
-   "use": "Northeast",
-   "shows": "A hill market in the Northeast with bamboo houses on stilts, local vegetables and a green hill behind",
-   "view": "16:9, daylight",
-   "right": "Bamboo and stilt houses, local produce",
-   "avoid": "Faces in focus, labels or shop names"
+   "kind": "OBJ",
+   "topic": "6.5",
+   "use": "Shows the safety kit",
+   "shows": "An orange life jacket with its straps and buckle, laid flat",
+   "view": "1:1, flat drawing",
+   "right": "Straps and buckle clearly drawn",
+   "avoid": "Brand names, logos"
   },
   {
    "n": 6,
    "kind": "OBJ",
-   "topic": "6.5",
-   "use": "Life jacket",
-   "shows": "An orange adult and a child life jacket, front and back, as separate cut-outs",
-   "view": "PNG with transparency, two views",
-   "right": "Straps and buckles clearly visible",
-   "avoid": "Brand names, wrong colour"
+   "topic": "6.6",
+   "use": "Shows local produce",
+   "shows": "A basket of local fruit and vegetables: spinach, peas, mango, gourd and guava",
+   "view": "1:1, flat drawing",
+   "right": "Five kinds, each clearly different in shape",
+   "avoid": "Price tags, shop names"
+  },
+  {
+   "n": 7,
+   "kind": "OBJ",
+   "topic": "6.7",
+   "use": "Shows the two models",
+   "shows": "A paper island model with a hill and a nest of twigs and cotton, side by side on a table",
+   "view": "1:1, flat drawing",
+   "right": "Paper, twigs and cotton visibly the materials",
+   "avoid": "Faces, classroom clutter"
   }
  ]
 }

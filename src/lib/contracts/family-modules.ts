@@ -53,6 +53,9 @@ export const FAMILY_MODULES: readonly FamilyModule[] = [
   // after a session (B1); the weekly report (B3). The last two may be listed before their screens are.
   { id: 'tutor_hall', tab: 'study', flag: 'tutor_hall', entitlement: 'public', built: true, milestone: 'W16' },
   { id: 'tutor_call', tab: 'study', flag: 'tutor_call', entitlement: 'learning', built: true, milestone: 'W16' },
+  // Slice 3 (docs/48): the Android voice benchmark, the phone's own speech recognizer before the server's. Off until
+  // Control switches it on (the phone's recognizer may use the phone maker's service).
+  { id: 'phone_hear', tab: 'study', flag: 'phone_hear', entitlement: 'learning', built: true, milestone: 'S3', addOn: true, offByDefault: true },
   { id: 'tutor_board', tab: 'study', flag: 'tutor_board', entitlement: 'learning', built: true, milestone: 'W16' },
   { id: 'tutor_quiz', tab: 'study', flag: 'tutor_quiz', entitlement: 'learning', built: true, milestone: 'W16' },
   { id: 'tutor_reports', tab: 'family', flag: 'tutor_reports', entitlement: 'public', built: true, milestone: 'W16' },

@@ -26,7 +26,7 @@ export const UNDERSTAND_KEYS: MessageKey[] = [
   'fam.lab.title', 'fam.lab.open', 'fam.lab.close', 'fam.lab.done', 'fam.lab.frame',
   // W19-D: the 3D model of what the answer explains.
   'fam.mdl.parts', 'fam.mdl.hint', 'fam.mdl.hint2d', 'fam.mdl.ask', 'fam.mdl.aria', 'fam.mdl.saver', 'fam.mdl.credit', 'fam.model.see3d', 'fam.model.back2d', 'fam.model.noGl', 'fam.model.loading', 'fam.model.failed',
-  'fam.followUp.differently', 'fam.followUp.practise_more', 'fam.err.network', 'fam.plan.comesBack',
+  'fam.followUp.differently', 'fam.followUp.practise_more', 'fam.err.network', 'fam.understand.chooseChild', 'fam.tutor.notSaved', 'fam.tutor.notSavedAsk', 'fam.tutor.notSavedKeep', 'fam.tutor.noLastLine', 'fam.plan.comesBack',
   // §8 maths: a sum's solution and its quick replies.
   'fam.solve.title', 'fam.solve.given', 'fam.solve.find', 'fam.solve.steps', 'fam.solve.because', 'fam.solve.answer', 'fam.solve.check', 'fam.solve.understood', 'fam.solve.reply.yes', 'fam.solve.reply.differently', 'fam.solve.reply.simpler', 'fam.solve.reply.similar', 'fam.solve.ask.yes', 'fam.solve.ask.differently', 'fam.solve.ask.simpler', 'fam.solve.ask.similar',
   ...INTERACTIVE_KEYS,

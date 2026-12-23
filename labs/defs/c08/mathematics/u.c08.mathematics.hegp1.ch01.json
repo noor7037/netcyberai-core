@@ -7,29 +7,64 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Square numbers: patterns, odd-number sums, perfect squares and square roots",
+   "title": "Square numbers: the tile pattern and the odd-number sums",
    "labs": [
     "c08-mathematics-hegp1-ch01-square-dots",
-    "c08-mathematics-hegp1-ch01-square-test",
-    "c08-mathematics-hegp1-ch01-root-zoom"
+    "c08-mathematics-hegp1-ch01-square-odds"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "Cubic numbers: cubes, taxicab numbers, odd-number sums and cube roots",
+   "title": "Perfect squares: the last digit, the zeros and the factor-pair test",
    "labs": [
-    "c08-mathematics-hegp1-ch01-cube-dots",
-    "c08-mathematics-hegp1-ch01-cube-build",
-    "c08-mathematics-hegp1-ch01-cube-odds"
+    "c08-mathematics-hegp1-ch01-square-test"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "A pinch of history",
+   "title": "Square roots: long division and estimating between two whole numbers",
+   "labs": [
+    "c08-mathematics-hegp1-ch01-root-zoom"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "Cubic numbers: 1, 8, 27 and what each step adds",
+   "labs": [
+    "c08-mathematics-hegp1-ch01-cube-dots"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5",
+   "title": "Building a cube from small cubes",
+   "labs": [
+    "c08-mathematics-hegp1-ch01-cube-build"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "Cubes as sums of consecutive odd numbers",
+   "labs": [
+    "c08-mathematics-hegp1-ch01-cube-odds"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "Cube roots: the last digit and the leftover",
    "labs": [],
-   "why_no_lab": "A short story of how Indian mathematicians named and used squares and cubes; the reader and a picture tell it better than a lab."
+   "why_no_lab": "A cube root is read off the last digit and checked by multiplying; there is no figure to move on a screen, so the reader works the examples on paper."
+  },
+  {
+   "n": "1.8",
+   "title": "Taxicab numbers and a pinch of history",
+   "labs": [],
+   "why_no_lab": "A story of 1729 and of the Indian mathematicians who wrote about squares and cubes; the reader and a picture tell it better than a lab."
   }
  ],
  "labs": [
@@ -177,8 +212,156 @@
    ]
   },
   {
-   "id": "c08-mathematics-hegp1-ch01-square-test",
+   "id": "c08-mathematics-hegp1-ch01-square-odds",
    "topic": "1.1",
+   "template": "pattern",
+   "title": {
+    "en": "Adding odd blocks completes the square",
+    "hi": "विषम टुकड़े जोड़ने से वर्ग पूरा होता है"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "kind": "figurate",
+    "rule": "square",
+    "show": 5
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "extended",
+     "say": {
+      "en": "Tap \"Show the next one\" until the fifth square is on the stage.",
+      "hi": "\"अगला दिखाओ\" दबाते रहो जब तक पाँचवाँ वर्ग मंच पर न आ जाए।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The fourth square has 16 dots and the fifth has 25. How many dots does the L-shaped block between them add?",
+      "hi": "चौथे वर्ग में 16 बिंदु हैं और पाँचवें में 25। उनके बीच का L-आकार का टुकड़ा कितने बिंदु जोड़ता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "9 dots",
+       "hi": "9 बिंदु"
+      },
+      {
+       "id": "b",
+       "en": "7 dots",
+       "hi": "7 बिंदु"
+      },
+      {
+       "id": "c",
+       "en": "5 dots",
+       "hi": "5 बिंदु"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "extended",
+     "say": {
+      "en": "Tap on and watch the block land: a row of 4, a column of 4 and the corner dot make 9.",
+      "hi": "दबाओ और टुकड़े को गिरते देखो: 4 की पंक्ति, 4 का स्तंभ और कोने का बिंदु मिलकर 9 बनते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule",
+     "expect": "rule-found",
+     "say": {
+      "en": "Pick the family these numbers belong to.",
+      "hi": "चुनो कि ये संख्याएँ किस परिवार की हैं।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each new block is a row of n, a column of n and one corner, so it holds 2n + 1 dots, and 2n + 1 is always odd. The blocks are 1, 3, 5, 7, 9 and the squares are 1, 4, 9, 16, 25. Adding the first n odd numbers gives n².",
+      "hi": "हर नया टुकड़ा n की एक पंक्ति, n का एक स्तंभ और एक कोना है, इसलिए उसमें 2n + 1 बिंदु होते हैं, और 2n + 1 हमेशा विषम है। टुकड़े 1, 3, 5, 7, 9 हैं और वर्ग 1, 4, 9, 16, 25। पहली n विषम संख्याएँ जोड़ने पर n² मिलता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is 1 + 3 + 5 + 7 + 9?",
+        "hi": "1 + 3 + 5 + 7 + 9 कितना है?"
+       },
+       "options": [
+        "25",
+        "20",
+        "30",
+        "16"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The first five odd numbers add to 5² = 25.",
+        "hi": "पहली पाँच विषम संख्याएँ मिलकर 5² = 25 देती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "20 counts the five numbers and multiplies by 4; the sum is 25.",
+         "hi": "20 पाँच संख्याओं को 4 से गुणा करता है; जोड़ 25 है।"
+        },
+        {
+         "en": "30 is 5 × 6, the count times one more than itself.",
+         "hi": "30 = 5 × 6 है, गिनती गुणा उससे एक ज़्यादा।"
+        },
+        {
+         "en": "16 is the fourth square, one block short.",
+         "hi": "16 चौथा वर्ग है, एक टुकड़ा कम।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The block between the 6th and the 7th square holds how many dots?",
+        "hi": "छठे और सातवें वर्ग के बीच का टुकड़ा कितने बिंदु का है?"
+       },
+       "options": [
+        "13",
+        "12",
+        "14"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "2n + 1 with n = 6 gives 13.",
+        "hi": "n = 6 रखने पर 2n + 1 = 13।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "2n leaves out the corner dot.",
+         "hi": "2n में कोने का बिंदु छूट जाता है।"
+        },
+        {
+         "en": "14 uses the new side; the block uses the old one, 2 × 6 + 1.",
+         "hi": "14 नई भुजा लेता है; टुकड़ा पुरानी भुजा लेता है, 2 × 6 + 1।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Predict the sum of the first 10 odd numbers without adding them, then check by growing the square to figure 10.",
+      "hi": "पहली 10 विषम संख्याओं का जोड़ बिना जोड़े बताओ, फिर वर्ग को आकृति 10 तक बढ़ाकर जाँचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-mathematics-hegp1-ch01-square-test",
+   "topic": "1.2",
    "template": "sort",
    "title": {
     "en": "Is it a perfect square? Pair the factors",
@@ -432,7 +615,7 @@
   },
   {
    "id": "c08-mathematics-hegp1-ch01-root-zoom",
-   "topic": "1.1",
+   "topic": "1.3",
    "template": "number-line",
    "title": {
     "en": "Between which numbers is √250?",
@@ -558,7 +741,7 @@
   },
   {
    "id": "c08-mathematics-hegp1-ch01-cube-dots",
-   "topic": "1.2",
+   "topic": "1.4",
    "template": "pattern",
    "title": {
     "en": "Cubic numbers: 1, 8, 27, …",
@@ -710,7 +893,7 @@
   },
   {
    "id": "c08-mathematics-hegp1-ch01-cube-build",
-   "topic": "1.2",
+   "topic": "1.5",
    "template": "solids",
    "title": {
     "en": "Build a cube from small cubes",
@@ -820,7 +1003,7 @@
   },
   {
    "id": "c08-mathematics-hegp1-ch01-cube-odds",
-   "topic": "1.2",
+   "topic": "1.6",
    "template": "match",
    "title": {
     "en": "Cubes as sums of odd numbers",

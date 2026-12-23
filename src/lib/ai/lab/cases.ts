@@ -8,6 +8,7 @@ import multiTurn from '../../../../data/ai-lab/multi-turn.json';
 import edge from '../../../../data/ai-lab/edge.json';
 import { class8LabCases, type RulesGrade } from './class8-science';
 import { tutorV17LabCases } from './tutor-v17';
+import { tutorV22LabCases } from './tutor-v22';
 import type { ReplyLang } from '@/lib/family/question-language';
 
 // The Quality Lab's cases (G4, C372): NetCyber-authored, made-up questions and personas, kept in the repository
@@ -22,7 +23,8 @@ export type LabArea = (typeof LAB_AREAS)[number];
 // The cases built from the syllabus (W9-D, curriculum-cases.ts) are a further area; they live in the database.
 // The Class 8 Science set (W16-A5, class8-science.ts) is a further one, written in the code and graded by rules.
 // The tutor v17 set (C521, tutor-v17.ts) is one more, written in the code: each question under v16 and under v17.
-export type LabCaseArea = LabArea | 'curriculum' | 'class8_science' | 'tutor_v17';
+// The tutor v22 set (tutor-v22.ts) is the last: each question under v21 and under v22, to compare the two on the same models.
+export type LabCaseArea = LabArea | 'curriculum' | 'class8_science' | 'tutor_v17' | 'tutor_v22';
 export type LabCaseTags = { board: string; classLevel: number; subject: string; unit: string; type: string; band: string };
 
 export type LabCase = {
@@ -92,7 +94,7 @@ let cached: { cases: LabCase[]; version: string } | null = null;
 
 export function labDataset(): { cases: LabCase[]; version: string } {
   if (cached) return cached;
-  const cases = [...FILES.flatMap(parseCaseFile), ...class8LabCases(), ...tutorV17LabCases()];
+  const cases = [...FILES.flatMap(parseCaseFile), ...class8LabCases(), ...tutorV17LabCases(), ...tutorV22LabCases()];
   const ids = new Set<string>();
   for (const c of cases) {
     if (ids.has(c.id)) throw new Error(`lab case ${c.id} appears twice`);

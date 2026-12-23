@@ -7,7 +7,7 @@ import { familyTutorFileStorage } from '@/lib/storage/supabase-file-storage';
 import type { Block } from './blocks';
 import { parseStoredBlockLine } from './blocks';
 import { chapterView, showcaseChapter } from './chapters';
-import { activeChild, isPrePrimary, listChildren, type FamilyChild } from './children';
+import { chosenChild, isPrePrimary, listChildren, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { photoGate } from './photo-gate';
 import { isSubject } from './subjects';
@@ -336,7 +336,7 @@ export function readFeed(db: Db, accountId: string, childId: string, subject: st
 // The rolling feed (W10-4, C413): the child turns of a subject beyond its newest FEED_TURNS go, each with what follows
 // it in its own chat up to that chat's oldest kept turn (its answer), and their files (the cascade takes the rows; the
 // files are removed from the bucket here, best effort: a file left behind is never shown, its row being gone). An
-// archived chat left empty goes too. Runs in the caller's transaction, right after a child turn is written.
+// archived chat left empty goes too, unless it still has a summary, a quiz or a file (the 90-day retention leaves such chats). Runs in the caller's transaction, right after a child turn is written.
 async function trimFeed(db: Db, accountId: string, childId: string, subject: string, storage: DirectUploadStorage | null): Promise<number> {
   const { rows: gone } = await db.query(
     `select m.message_id from family.tutor_messages m join family.tutor_conversations c on c.conversation_id = m.conversation_id
@@ -354,7 +354,10 @@ async function trimFeed(db: Db, accountId: string, childId: string, subject: str
   await db.query(`delete from family.tutor_messages where message_id = any($1::uuid[])`, [ids]);
   await db.query(
     `delete from family.tutor_conversations c where c.account_id = $1 and c.child_id = $2 and c.subject = $3 and c.status = 'archived'
-        and not exists (select 1 from family.tutor_messages m where m.conversation_id = c.conversation_id)`,
+        and not exists (select 1 from family.tutor_messages m where m.conversation_id = c.conversation_id)
+        and c.summary is null
+        and not exists (select 1 from family.session_quizzes q where q.conversation_id = c.conversation_id)
+        and not exists (select 1 from family.tutor_attachments x where x.conversation_id = c.conversation_id)`,
     [accountId, childId, subject]
   );
   if (storage && files.length) await removeFiles(storage, keysOf(files)).catch(() => undefined);
@@ -777,7 +780,9 @@ const keysOf = (rows: Record<string, unknown>[]) => rows.flatMap((r) => [String(
 
 // ---- the Learning Vault (parent mode) ------------------------------------------------------------------------------
 
-export type VaultConversation = { conversationId: string; childId: string; subject: string; turns: number; files: number; updatedAt: string; questions: { text: string; at: string }[] };
+// `removed`: the chat's turns are gone (after the keep days, src/lib/family/chat-retention.ts, or beyond the feed's limit); what stays is its day
+// (lastAt) and its short summary, which may be null.
+export type VaultConversation = { conversationId: string; childId: string; subject: string; turns: number; files: number; updatedAt: string; lastAt: string; removed: boolean; summary: string | null; questions: { text: string; at: string }[] };
 
 // Every conversation of the account, each with its child's questions (newest first, at most twenty).
 export function vaultConversations(db: Db, accountId: string): Promise<VaultConversation[]> {
@@ -785,7 +790,7 @@ export function vaultConversations(db: Db, accountId: string): Promise<VaultConv
     db,
     async () => {
       const { rows } = await db.query(
-        `select c.conversation_id, c.child_id, c.subject, c.updated_at,
+        `select c.conversation_id, c.child_id, c.subject, c.updated_at, c.last_at, c.turn_count, c.summary,
                 (select count(*)::int from family.tutor_messages m where m.conversation_id = c.conversation_id and m.role = 'child') as turns,
                 (select count(*)::int from family.tutor_attachments a where a.conversation_id = c.conversation_id) as files,
                 coalesce((select json_agg(json_build_object('text', q.body, 'at', q.created_at) order by q.created_at desc)
@@ -795,7 +800,7 @@ export function vaultConversations(db: Db, accountId: string): Promise<VaultConv
         [accountId]
       );
       return rows
-        .filter((r) => Number(r.turns) > 0 || Number(r.files) > 0)
+        .filter((r) => Number(r.turns) > 0 || Number(r.files) > 0 || Number(r.turn_count) > 0)
         .map((r) => ({
           conversationId: String(r.conversation_id),
           childId: String(r.child_id),
@@ -803,6 +808,9 @@ export function vaultConversations(db: Db, accountId: string): Promise<VaultConv
           turns: Number(r.turns),
           files: Number(r.files),
           updatedAt: new Date(r.updated_at as string).toISOString(),
+          lastAt: new Date((r.last_at ?? r.updated_at) as string).toISOString(),
+          removed: Number(r.turns) === 0 && Number(r.turn_count) > 0,
+          summary: typeof r.summary === 'string' && r.summary.trim() ? r.summary.trim() : null,
           questions: ((r.questions as { text: string; at: string }[]) ?? []).map((q) => ({ text: String(q.text), at: new Date(q.at).toISOString() })),
         }));
     },
@@ -851,7 +859,9 @@ export async function removeTutorFilesOf(db: Db, storage: DirectUploadStorage, a
 // that child only); never one a request names. Refused for no child, Nursery to UKG (no Study), or no study consent.
 // `files`: attaching a file also needs the parent's photo consent.
 export async function tutorChild(db: Db, accountId: string, chosen: string | undefined, files = false): Promise<{ ok: true; child: FamilyChild } | { ok: false; status: number; error: string }> {
-  const child = activeChild(await listChildren(db as never, accountId), chosen);
+  const who = chosenChild(await listChildren(db as never, accountId), chosen);
+  if (!who.child && who.choose) return { ok: false, status: 409, error: 'choose_child' };
+  const child = who.child;
   if (!child || isPrePrimary(child.classLevel)) return { ok: false, status: 404, error: 'not_found' };
   const consents = await consentState(db as never, accountId);
   if (!consents.study_core) return { ok: false, status: 403, error: 'consent_required' };

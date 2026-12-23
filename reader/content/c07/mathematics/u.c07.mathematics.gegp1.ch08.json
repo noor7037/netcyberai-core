@@ -1,0 +1,4770 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch08",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 8,
+ "title": {
+  "en": "Working with Fractions",
+  "hi": "Working with Fractions: भिन्नों के साथ काम"
+ },
+ "big_idea": {
+  "en": "Multiplying by a fraction takes a part of an amount, and dividing by a fraction counts how many pieces fit; area models and number lines explain both rules.",
+  "hi": "भिन्न से गुणा किसी मात्रा का हिस्सा लेता है, और भिन्न से भाग गिनता है कि कितने टुकड़े समाते हैं; क्षेत्रफल मॉडल और संख्या रेखा दोनों नियम समझाते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Multiply fractions by whole numbers and by fractions, and explain the rule with an area model.",
+   "hi": "भिन्न को पूर्ण संख्या और भिन्न से गुणा करना, और क्षेत्रफल मॉडल से नियम समझाना।"
+  },
+  {
+   "en": "Predict whether a product or quotient is bigger or smaller.",
+   "hi": "अंदाज़ा लगाना कि गुणनफल या भागफल बड़ा है या छोटा।"
+  },
+  {
+   "en": "Divide by a fraction using \"how many fit\" and the reciprocal.",
+   "hi": "\"कितने समाते हैं\" और व्युत्क्रम से भिन्न से भाग देना।"
+  },
+  {
+   "en": "Choose multiplication or division in word problems.",
+   "hi": "सवालों में गुणा या भाग चुनना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "Riya is making half of a recipe that needs 3/4 cup of sugar, and her only scoop holds 1/8 cup.",
+   "hi": "रिया एक रेसिपी का आधा बना रही है जिसमें 3/4 कप चीनी चाहिए, और उसका इकलौता स्कूप 1/8 कप का है।"
+  },
+  "question": {
+   "en": "How much sugar does she need, and how many scoops will it take?",
+   "hi": "उसे कितनी चीनी चाहिए, और कितने स्कूप लगेंगे?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Multiplying a fraction by a whole number",
+    "hi": "भिन्न को पूर्ण संख्या से गुणा करना"
+   },
+   "short": {
+    "en": "Whole × fraction",
+    "hi": "पूर्ण × भिन्न"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Multiply a fraction by a whole number using repeated addition and the number line.",
+     "hi": "बार-बार जोड़ और संख्या रेखा से भिन्न को पूर्ण संख्या से गुणा करना।"
+    },
+    {
+     "en": "Find a fraction of a quantity, such as 3/4 of 12.",
+     "hi": "किसी मात्रा का भिन्न निकालना, जैसे 12 का 3/4।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "repeated addition",
+     "hi": "बार-बार जोड़",
+     "gloss": {
+      "en": "adding the same number again and again, which is what multiplying means",
+      "hi": "एक ही संख्या बार-बार जोड़ना, गुणा का यही मतलब है"
+     }
+    },
+    {
+     "en": "numerator",
+     "hi": "अंश",
+     "gloss": {
+      "en": "the top number of a fraction: how many parts",
+      "hi": "भिन्न की ऊपर की संख्या: कितने हिस्से"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch08-q001",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From Class 6: 1/5 + 1/5 + 1/5 = ?",
+       "hi": "Class 6 से: 1/5 + 1/5 + 1/5 = ?"
+      },
+      "options": [
+       {
+        "en": "3/5",
+        "hi": "3/5"
+       },
+       {
+        "en": "3/15",
+        "hi": "3/15"
+       },
+       {
+        "en": "1/15",
+        "hi": "1/15"
+       },
+       {
+        "en": "1/5",
+        "hi": "1/5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Three fifths.",
+        "hi": "सही। तीन पाँचवें हिस्से।"
+       },
+       {
+        "en": "Add the numerators; the denominator stays 5.",
+        "hi": "अंश जोड़ो; हर 5 ही रहता है।"
+       },
+       {
+        "en": "We are adding, not dividing.",
+        "hi": "हम जोड़ रहे हैं, भाग नहीं।"
+       },
+       {
+        "en": "There are three of them.",
+        "hi": "ये तीन हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, fractions",
+      "hi": "Class 6, भिन्न"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Zoya walks 2/3 km to school and the same back each day. Over two days she walks it four times.",
+      "hi": "ज़ोया हर दिन 2/3 km स्कूल जाती है और उतना ही वापस आती है। दो दिनों में वह यह दूरी चार बार चलती है।"
+     },
+     "question": {
+      "en": "How far does she walk in all, and is it more or less than 3 km?",
+      "hi": "वह कुल कितना चलती है, और यह 3 km से ज़्यादा है या कम?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiplying is adding equal groups",
+      "hi": "गुणा यानी बराबर समूह जोड़ना"
+     },
+     "plain": {
+      "en": "4 × 2/3 means four groups of 2/3, that is 2/3 + 2/3 + 2/3 + 2/3. Each 2/3 is 2 thirds, so together they make 8 thirds, written 8/3 = 2 2/3. In general, whole number × fraction = (whole number × numerator)/denominator.",
+      "hi": "4 × 2/3 यानी 2/3 के चार समूह, यानी 2/3 + 2/3 + 2/3 + 2/3। हर 2/3, 2 तिहाई है, तो मिलकर 8 तिहाई, लिखते हैं 8/3 = 2 2/3। आम तौर पर, पूर्ण संख्या × भिन्न = (पूर्ण संख्या × अंश)/हर।"
+     },
+     "body": [
+      {
+       "en": "5 × 3/4 = 15/4 = 3 3/4.",
+       "hi": "5 × 3/4 = 15/4 = 3 3/4।"
+      },
+      {
+       "en": "3/4 of 12 means 3/4 × 12: one quarter of 12 is 3, so three quarters is 9.",
+       "hi": "12 का 3/4 यानी 3/4 × 12: 12 का एक चौथाई 3, तो तीन चौथाई 9।"
+      },
+      {
+       "en": "Order does not matter: 4 × 2/3 = 2/3 × 4.",
+       "hi": "क्रम से फ़र्क़ नहीं: 4 × 2/3 = 2/3 × 4।"
+      }
+     ],
+     "board": {
+      "en": "Whole number × fraction: multiply the numerator by the whole number and keep the denominator.",
+      "hi": "पूर्ण संख्या × भिन्न: अंश को पूर्ण संख्या से गुणा करो और हर वही रखो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Multiplying a fraction by a whole number",
+      "hi": "भिन्न को पूर्ण संख्या से गुणा"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m8as0{animation:m8aq0 7s ease-in-out infinite}@keyframes m8aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m8as1{animation:m8aq1 7s ease-in-out infinite}@keyframes m8aq1{0%,19%{opacity:0.18}25%,100%{opacity:1}}.m8as2{animation:m8aq2 7s ease-in-out infinite}@keyframes m8aq2{0%,33%{opacity:0.18}39%,100%{opacity:1}}.m8as3{animation:m8aq3 7s ease-in-out infinite}@keyframes m8aq3{0%,47%{opacity:0.18}53%,100%{opacity:1}}.m8as4{animation:m8aq4 7s ease-in-out infinite}@keyframes m8aq4{0%,61%{opacity:0.18}67%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"22\" y1=\"120\" x2=\"338\" y2=\"120\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"111\" x2=\"30.0\" y2=\"129\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"30\" y=\"146\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><line x1=\"63.3\" y1=\"115\" x2=\"63.3\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"96.7\" y1=\"115\" x2=\"96.7\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"130.0\" y1=\"111\" x2=\"130.0\" y2=\"129\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"130\" y=\"146\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><line x1=\"163.3\" y1=\"115\" x2=\"163.3\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"196.7\" y1=\"115\" x2=\"196.7\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"230.0\" y1=\"111\" x2=\"230.0\" y2=\"129\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"230\" y=\"146\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><line x1=\"263.3\" y1=\"115\" x2=\"263.3\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"296.7\" y1=\"115\" x2=\"296.7\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"330.0\" y1=\"111\" x2=\"330.0\" y2=\"129\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"330\" y=\"146\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><path class=\"m8as0\" d=\"M30.0 116Q63.3 72 96.7 116\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"63.3333\" y=\"86\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8as0\">2/3</text><path class=\"m8as1\" d=\"M96.7 116Q130.0 72 163.3 116\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"130\" y=\"86\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8as1\">2/3</text><path class=\"m8as2\" d=\"M163.3 116Q196.7 72 230.0 116\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"196.667\" y=\"86\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8as2\">2/3</text><path class=\"m8as3\" d=\"M230.0 116Q263.3 72 296.7 116\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"263.333\" y=\"86\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8as3\">2/3</text><circle class=\"m8as4\" cx=\"296.7\" cy=\"120\" r=\"7\" fill=\"#C2410C\"/><text x=\"296.667\" y=\"146\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8as4\">8/3</text><rect x=\"12\" y=\"170\" width=\"336\" height=\"122\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k11\" x=\"180\" y=\"192\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"218\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2/3 + 2/3 + 2/3 + 2/3 = 8/3</text><text x=\"180\" y=\"244\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4 × 2/3 = (4 × 2)/3 = 8/3 = 2 2/3</text><text data-t=\"k14\" x=\"180\" y=\"272\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "4 × 2/3: four hops of 2/3",
+       "hi": "4 × 2/3: 2/3 की चार छलाँगें"
+      },
+      "k11": {
+       "en": "repeated addition",
+       "hi": "बार-बार जोड़ (repeated addition)"
+      },
+      "k14": {
+       "en": "multiply the numerator by the whole number",
+       "hi": "अंश को पूर्ण संख्या से गुणा करो"
+      }
+     },
+     "caption": {
+      "en": "Four hops of 2/3 on the number line land at 8/3, which is 2 2/3. So 4 × 2/3 = 8/3: multiply the numerator by 4 and keep the denominator.",
+      "hi": "संख्या रेखा पर 2/3 की चार छलाँगें 8/3 पर पहुँचती हैं, जो 2 2/3 है। तो 4 × 2/3 = 8/3: अंश को 4 से गुणा करो और हर वही रखो।"
+     },
+     "alt": {
+      "en": "A number line from 0 to 3 marked in thirds. Four coloured hops, each labelled 2/3, appear one after another from 0, and a dot lands at 8/3, between 2 and 3. A box: repeated addition, 2/3 + 2/3 + 2/3 + 2/3 = 8/3; 4 × 2/3 = (4 × 2)/3 = 8/3 = 2 2/3; multiply the numerator by the whole number.",
+      "hi": "0 से 3 तक संख्या रेखा, तिहाई में बँटी। 0 से एक के बाद एक चार रंगीन छलाँगें, हर एक पर 2/3, और एक बिंदु 8/3 पर, 2 और 3 के बीच। बॉक्स: बार-बार जोड़, 2/3 + 2/3 + 2/3 + 2/3 = 8/3; 4 × 2/3 = (4 × 2)/3 = 8/3 = 2 2/3; अंश को पूर्ण संख्या से गुणा करो।"
+     },
+     "notice": [
+      {
+       "en": "Each hop is 2 thirds, so 4 hops are 8 thirds.",
+       "hi": "हर छलाँग 2 तिहाई है, तो 4 छलाँगें 8 तिहाई।"
+      },
+      {
+       "en": "The denominator stays 3: we are still counting thirds.",
+       "hi": "हर 3 ही रहता है: हम अभी भी तिहाई गिन रहे हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Zoya walks 2/3 km four times. How far is that?",
+      "hi": "ज़ोया 2/3 km चार बार चलती है। यह कितना हुआ?"
+     },
+     "steps": [
+      {
+       "en": "4 × 2/3 = (4 × 2)/3 = 8/3.",
+       "hi": "4 × 2/3 = (4 × 2)/3 = 8/3।"
+      },
+      {
+       "en": "8/3 = 2 2/3, since 3 thirds make 1 and 8 = 2 × 3 + 2.",
+       "hi": "8/3 = 2 2/3, क्योंकि 3 तिहाई से 1 बनता है और 8 = 2 × 3 + 2।"
+      }
+     ],
+     "answer": {
+      "en": "2 2/3 km, which is less than 3 km.",
+      "hi": "2 2/3 km, जो 3 km से कम है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A tap fills 3/5 of a bucket every minute. How much does it fill in 4 minutes?",
+       "hi": "एक नल हर मिनट बाल्टी का 3/5 भरता है। 4 मिनट में कितना भरेगा?"
+      },
+      "shown": [
+       {
+        "en": "Multiply the numerator: 4 × 3 = 12, keep the fifths.",
+        "hi": "अंश गुणा करो: 4 × 3 = 12, पाँचवें हिस्से वही रखो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch08-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So it fills…",
+        "hi": "तो भरेगा…"
+       },
+       "options": [
+        {
+         "en": "12/20 buckets",
+         "hi": "12/20 बाल्टी"
+        },
+        {
+         "en": "12/5 = 2 2/5 buckets",
+         "hi": "12/5 = 2 2/5 बाल्टी"
+        },
+        {
+         "en": "7/5 buckets",
+         "hi": "7/5 बाल्टी"
+        },
+        {
+         "en": "3/20 buckets",
+         "hi": "3/20 बाल्टी"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Do not multiply the denominator.",
+         "hi": "हर को गुणा मत करो।"
+        },
+        {
+         "en": "Right. 4 × 3/5.",
+         "hi": "सही। 4 × 3/5।"
+        },
+        {
+         "en": "Multiply, do not add 4.",
+         "hi": "गुणा करो, 4 मत जोड़ो।"
+        },
+        {
+         "en": "That divides by 4.",
+         "hi": "यह 4 से भाग है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch08-times-less",
+     "before": {
+      "en": "Make hops of 3/4 on the number line to show 2 × 3/4. Predict first whether you will land before or after 2.",
+      "hi": "संख्या रेखा पर 3/4 की छलाँगों से 2 × 3/4 दिखाओ। पहले अंदाज़ा लगाओ कि 2 से पहले पहुँचोगे या बाद में।"
+     },
+     "after": {
+      "en": "Two hops of 3/4 landed at 1 1/2, before 2: multiplying 2 by a fraction less than 1 made it smaller.",
+      "hi": "3/4 की दो छलाँगें 1 1/2 पर पहुँचीं, 2 से पहले: 2 को 1 से छोटे भिन्न से गुणा करने पर वह छोटा हुआ।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch08-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 3/4 of 20?",
+       "hi": "20 का 3/4 क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "80/3",
+        "hi": "80/3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 1/4.",
+        "hi": "यह 1/4 है।"
+       },
+       {
+        "en": "That is 3 × 20.",
+        "hi": "यह 3 × 20 है।"
+       },
+       {
+        "en": "Right. 1/4 of 20 is 5, so 3/4 is 15.",
+        "hi": "सही। 20 का 1/4 है 5, तो 3/4 है 15।"
+       },
+       {
+        "en": "That is 20 ÷ 3/4.",
+        "hi": "यह 20 ÷ 3/4 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find one quarter first.",
+      "hi": "पहले एक चौथाई निकालो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "To multiply 4 × 2/3, multiply both the top and the bottom by 4.",
+      "hi": "4 × 2/3 के लिए ऊपर और नीचे दोनों को 4 से गुणा करो।"
+     },
+     "right": {
+      "en": "Only the numerator is multiplied: 4 × 2/3 = 8/3, not 8/12.",
+      "hi": "सिर्फ़ अंश गुणा होता है: 4 × 2/3 = 8/3, 8/12 नहीं।"
+     },
+     "why": {
+      "en": "8/12 equals 2/3 again: multiplying top and bottom does not change the size.",
+      "hi": "8/12 फिर से 2/3 है: ऊपर और नीचे दोनों गुणा करने से साइज़ नहीं बदलता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Whole × fraction = (whole × numerator)/denominator.",
+       "hi": "पूर्ण × भिन्न = (पूर्ण × अंश)/हर।"
+      },
+      {
+       "en": "It is repeated addition of the fraction.",
+       "hi": "यह भिन्न का बार-बार जोड़ है।"
+      },
+      {
+       "en": "3/4 of 12 = 3/4 × 12 = 9.",
+       "hi": "12 का 3/4 = 3/4 × 12 = 9।"
+      },
+      {
+       "en": "Write improper answers as mixed numbers: 8/3 = 2 2/3.",
+       "hi": "बड़े भिन्न को मिश्र संख्या में लिखो: 8/3 = 2 2/3।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "4 × 2/3 = 8/3 = 2 2/3 km. That is 1/3 km short of 3 km, so Zoya walks less than 3 km.",
+      "hi": "4 × 2/3 = 8/3 = 2 2/3 km। यह 3 km से 1/3 km कम है, तो ज़ोया 3 km से कम चलती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch08-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "5 × 2/7 = ?",
+       "hi": "5 × 2/7 = ?"
+      },
+      "options": [
+       {
+        "en": "10/35",
+        "hi": "10/35"
+       },
+       {
+        "en": "7/7",
+        "hi": "7/7"
+       },
+       {
+        "en": "2/35",
+        "hi": "2/35"
+       },
+       {
+        "en": "10/7",
+        "hi": "10/7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Keep the denominator 7.",
+        "hi": "हर 7 ही रखो।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "That divides by 5.",
+        "hi": "यह 5 से भाग है।"
+       },
+       {
+        "en": "Right. 5 × 2 = 10 sevenths.",
+        "hi": "सही। 5 × 2 = 10 सातवें हिस्से।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3 × 5/6 as a mixed number?",
+       "hi": "3 × 5/6 मिश्र संख्या में?"
+      },
+      "options": [
+       {
+        "en": "2 1/2",
+        "hi": "2 1/2"
+       },
+       {
+        "en": "2 3/6 = 2 5/6",
+        "hi": "2 3/6 = 2 5/6"
+       },
+       {
+        "en": "15/18",
+        "hi": "15/18"
+       },
+       {
+        "en": "1 1/2",
+        "hi": "1 1/2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 15/6 = 5/2.",
+        "hi": "सही। 15/6 = 5/2।"
+       },
+       {
+        "en": "15/6 = 2 3/6 = 2 1/2.",
+        "hi": "15/6 = 2 3/6 = 2 1/2।"
+       },
+       {
+        "en": "Keep the denominator 6.",
+        "hi": "हर 6 ही रखो।"
+       },
+       {
+        "en": "15/6 is more than 2.",
+        "hi": "15/6, 2 से ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2/5 of 30 = ?",
+       "hi": "30 का 2/5 = ?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 1/5.",
+        "hi": "यह 1/5 है।"
+       },
+       {
+        "en": "Right. 1/5 of 30 is 6.",
+        "hi": "सही। 30 का 1/5 है 6।"
+       },
+       {
+        "en": "That is 1/2.",
+        "hi": "यह 1/2 है।"
+       },
+       {
+        "en": "That is 30 ÷ 2/5.",
+        "hi": "यह 30 ÷ 2/5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A ribbon piece is 3/4 m. How long are 6 such pieces?",
+       "hi": "फ़ीते का एक टुकड़ा 3/4 m है। ऐसे 6 टुकड़े कितने लंबे?"
+      },
+      "options": [
+       {
+        "en": "18/24 m",
+        "hi": "18/24 m"
+       },
+       {
+        "en": "6 3/4 m",
+        "hi": "6 3/4 m"
+       },
+       {
+        "en": "4 1/2 m",
+        "hi": "4 1/2 m"
+       },
+       {
+        "en": "3 1/2 m",
+        "hi": "3 1/2 m"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Keep the denominator 4.",
+        "hi": "हर 4 ही रखो।"
+       },
+       {
+        "en": "Multiply, do not add 6.",
+        "hi": "गुणा करो, 6 मत जोड़ो।"
+       },
+       {
+        "en": "Right. 18/4 = 9/2.",
+        "hi": "सही। 18/4 = 9/2।"
+       },
+       {
+        "en": "18/4 = 4 2/4.",
+        "hi": "18/4 = 4 2/4।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the same as 4 × 2/3?",
+       "hi": "4 × 2/3 किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "2/3 + 4",
+        "hi": "2/3 + 4"
+       },
+       {
+        "en": "8/12",
+        "hi": "8/12"
+       },
+       {
+        "en": "4/3 + 2/3",
+        "hi": "4/3 + 2/3"
+       },
+       {
+        "en": "2/3 + 2/3 + 2/3 + 2/3",
+        "hi": "2/3 + 2/3 + 2/3 + 2/3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds 4.",
+        "hi": "इसमें 4 जोड़ा।"
+       },
+       {
+        "en": "That is 2/3 again.",
+        "hi": "यह फिर 2/3 है।"
+       },
+       {
+        "en": "That is 2.",
+        "hi": "यह 2 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Is 7 × 3/4 more or less than 7?",
+       "hi": "7 × 3/4, 7 से ज़्यादा है या कम?"
+      },
+      "options": [
+       {
+        "en": "less",
+        "hi": "कम"
+       },
+       {
+        "en": "more",
+        "hi": "ज़्यादा"
+       },
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 3/4 is less than 1. (21/4 = 5 1/4)",
+        "hi": "सही: 3/4, 1 से कम। (21/4 = 5 1/4)"
+       },
+       {
+        "en": "Multiplying by less than 1 makes it smaller.",
+        "hi": "1 से कम से गुणा छोटा करता है।"
+       },
+       {
+        "en": "Only × 1 keeps it equal.",
+        "hi": "सिर्फ़ × 1 बराबर रखता है।"
+       },
+       {
+        "en": "Compare 3/4 with 1.",
+        "hi": "3/4 की 1 से तुलना करो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "How many times must you add 2/9 to get 2?",
+       "hi": "2 पाने के लिए 2/9 को कितनी बार जोड़ना होगा?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 × 2/9 = 4/9.",
+        "hi": "2 × 2/9 = 4/9।"
+       },
+       {
+        "en": "Right. 9 × 2/9 = 18/9 = 2.",
+        "hi": "सही। 9 × 2/9 = 18/9 = 2।"
+       },
+       {
+        "en": "18 × 2/9 = 4.",
+        "hi": "18 × 2/9 = 4।"
+       },
+       {
+        "en": "4 × 2/9 = 8/9.",
+        "hi": "4 × 2/9 = 8/9।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Aman says 6 × 2/3 = 12/18. Which correction is right?",
+       "hi": "अमन कहता है 6 × 2/3 = 12/18। कौन-सा सुधार सही है?"
+      },
+      "options": [
+       {
+        "en": "It is 8/9",
+        "hi": "यह 8/9 है"
+       },
+       {
+        "en": "He is right",
+        "hi": "वह सही है"
+       },
+       {
+        "en": "It is 12/3 = 4",
+        "hi": "यह 12/3 = 4 है"
+       },
+       {
+        "en": "It is 6 2/3",
+        "hi": "यह 6 2/3 है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       },
+       {
+        "en": "12/18 = 2/3, unchanged.",
+        "hi": "12/18 = 2/3, बदला नहीं।"
+       },
+       {
+        "en": "Right: only the numerator is multiplied.",
+        "hi": "सही: सिर्फ़ अंश गुणा होता है।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "A fraction of a fraction",
+    "hi": "भिन्न का भिन्न"
+   },
+   "short": {
+    "en": "Fraction of a fraction",
+    "hi": "भिन्न का भिन्न"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find a fraction of a fraction using an area model.",
+     "hi": "क्षेत्रफल मॉडल से भिन्न का भिन्न निकालना।"
+    },
+    {
+     "en": "See why the product of fractions is (numerator × numerator)/(denominator × denominator).",
+     "hi": "समझना कि भिन्नों का गुणनफल (अंश × अंश)/(हर × हर) क्यों होता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "area model",
+     "hi": "क्षेत्रफल मॉडल",
+     "gloss": {
+      "en": "a square cut into equal parts to show fractions and their products",
+      "hi": "भिन्न और उनके गुणनफल दिखाने के लिए बराबर हिस्सों में कटा वर्ग"
+     }
+    },
+    {
+     "en": "denominator",
+     "hi": "हर",
+     "gloss": {
+      "en": "the bottom number of a fraction: how many equal parts make a whole",
+      "hi": "भिन्न की नीचे की संख्या: कितने बराबर हिस्सों से एक पूरा बनता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch08-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From topic 1: 3/4 of 8 = ?",
+       "hi": "टॉपिक 1 से: 8 का 3/4 = ?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "32/3",
+        "hi": "32/3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 1/4.",
+        "hi": "यह 1/4 है।"
+       },
+       {
+        "en": "That is 3 × 8.",
+        "hi": "यह 3 × 8 है।"
+       },
+       {
+        "en": "That is 8 ÷ 3/4.",
+        "hi": "यह 8 ÷ 3/4 है।"
+       },
+       {
+        "en": "Right. 1/4 of 8 is 2.",
+        "hi": "सही। 8 का 1/4 है 2।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Three quarters of a pizza is left. Dev eats half of what is left.",
+      "hi": "पिज़्ज़ा का तीन चौथाई बचा है। देव बचे हुए का आधा खाता है।"
+     },
+     "question": {
+      "en": "What fraction of the whole pizza did Dev eat?",
+      "hi": "देव ने पूरे पिज़्ज़ा का कितना भाग खाया?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cutting twice",
+      "hi": "दो बार काटना"
+     },
+     "plain": {
+      "en": "\"1/2 of 3/4\" means 1/2 × 3/4. In an area model, cut a square into 4 columns and shade 3. Then cut the square across into 2 rows and take one row. The square now has 4 × 2 = 8 equal parts, and the overlap is 3 × 1 = 3 parts. So 1/2 × 3/4 = 3/8.",
+      "hi": "\"3/4 का 1/2\" यानी 1/2 × 3/4। क्षेत्रफल मॉडल में एक वर्ग को 4 कॉलम में काटकर 3 रंगो। फिर वर्ग को आड़ा 2 लाइनों में काटो और एक लाइन लो। वर्ग में अब 4 × 2 = 8 बराबर हिस्से हैं, और साझा हिस्सा 3 × 1 = 3 हिस्से। तो 1/2 × 3/4 = 3/8।"
+     },
+     "body": [
+      {
+       "en": "The denominators multiply to give the number of small parts.",
+       "hi": "हर का गुणा छोटे हिस्सों की गिनती देता है।"
+      },
+      {
+       "en": "The numerators multiply to give the number of parts in the overlap.",
+       "hi": "अंश का गुणा साझा हिस्से के हिस्सों की गिनती देता है।"
+      },
+      {
+       "en": "2/3 × 4/5 = 8/15: a 3 by 5 grid of 15 parts, with a 2 by 4 overlap of 8.",
+       "hi": "2/3 × 4/5 = 8/15: 15 हिस्सों की 3 गुणा 5 ग्रिड, 8 का 2 गुणा 4 साझा हिस्सा।"
+      }
+     ],
+     "board": {
+      "en": "a/b × c/d = (a × c)/(b × d).",
+      "hi": "a/b × c/d = (a × c)/(b × d)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Half of three quarters",
+      "hi": "तीन चौथाई का आधा"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m8bs0{animation:m8bq0 7s ease-in-out infinite}@keyframes m8bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m8bs1{animation:m8bq1 7s ease-in-out infinite}@keyframes m8bq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m8bs2{animation:m8bq2 7s ease-in-out infinite}@keyframes m8bq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"40\" y=\"44\" width=\"160\" height=\"160\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><rect class=\"m8bs0\" x=\"40\" y=\"44\" width=\"120.0\" height=\"160\" fill=\"#0369A1\" fill-opacity=\".30\"/><rect class=\"m8bs1\" x=\"40\" y=\"124.0\" width=\"160\" height=\"80.0\" fill=\"#E8702A\" fill-opacity=\".30\"/><line x1=\"80.0\" y1=\"44\" x2=\"80.0\" y2=\"204\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"120.0\" y1=\"44\" x2=\"120.0\" y2=\"204\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"160.0\" y1=\"44\" x2=\"160.0\" y2=\"204\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line class=\"m8bs1\" x1=\"40\" y1=\"124.0\" x2=\"200\" y2=\"124.0\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><rect class=\"m8bs2\" x=\"40\" y=\"124.0\" width=\"120.0\" height=\"80.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3.5\"/><text x=\"100\" y=\"226\" font-size=\"14\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs0\">3/4</text><path class=\"m8bs0\" d=\"M40 212h120.0\" stroke=\"#0369A1\" stroke-width=\"2\"/><text x=\"24\" y=\"169\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs1\">1/2</text><text data-t=\"k4\" x=\"282\" y=\"70\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs0\"/><text data-t=\"k5\" x=\"282\" y=\"104\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs1\"/><text data-t=\"k6\" x=\"282\" y=\"140\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs2\"/><text x=\"282\" y=\"172\" font-size=\"15\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8bs2\">1/2 × 3/4 = 3/8</text><rect x=\"12\" y=\"236\" width=\"336\" height=\"56\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"180\" y=\"258\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">(1 × 3)/(2 × 4) = 3/8</text><text data-t=\"k9\" x=\"180\" y=\"280\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "1/2 of 3/4: an area model",
+       "hi": "3/4 का 1/2: क्षेत्रफल मॉडल (area model)"
+      },
+      "k4": {
+       "en": "shade 3/4",
+       "hi": "3/4 रंगो"
+      },
+      "k5": {
+       "en": "take half of it",
+       "hi": "उसका आधा लो"
+      },
+      "k6": {
+       "en": "overlap: 3 of 8",
+       "hi": "साझा हिस्सा: 8 में से 3"
+      },
+      "k9": {
+       "en": "numerators multiply; denominators multiply",
+       "hi": "अंश का गुणा; हर का गुणा"
+      }
+     },
+     "caption": {
+      "en": "Shade 3/4 of a square, then take half of the shaded part. The square is now cut into 8 equal parts, and 3 of them are in both: 1/2 of 3/4 = 3/8.",
+      "hi": "एक वर्ग का 3/4 रंगो, फिर रंगे हिस्से का आधा लो। वर्ग अब 8 बराबर हिस्सों में कटा है, और उनमें से 3 दोनों में हैं: 3/4 का 1/2 = 3/8।"
+     },
+     "alt": {
+      "en": "A square is cut into 4 columns and the first 3 columns shade blue: 3/4. Then the bottom half of the square shades orange. A purple outline marks the 3 small cells that are both blue and orange, out of 8 equal cells. Notes: shade 3/4; take half of it; overlap: 3 of 8; 1/2 × 3/4 = 3/8. A box: (1 × 3)/(2 × 4) = 3/8; numerators multiply, denominators multiply.",
+      "hi": "एक वर्ग 4 कॉलम में कटा है और पहले 3 कॉलम नीले रंगते हैं: 3/4। फिर वर्ग का निचला आधा नारंगी रंगता है। बैंगनी घेरा उन 3 छोटे खानों को दिखाता है जो नीले भी हैं और नारंगी भी, 8 बराबर खानों में से। नोट: 3/4 रंगो; उसका आधा लो; साझा हिस्सा: 8 में से 3; 1/2 × 3/4 = 3/8। बॉक्स: (1 × 3)/(2 × 4) = 3/8; अंश का गुणा, हर का गुणा।"
+     },
+     "notice": [
+      {
+       "en": "Cutting into 4 and then into 2 makes 4 × 2 = 8 small parts.",
+       "hi": "4 में और फिर 2 में काटने से 4 × 2 = 8 छोटे हिस्से।"
+      },
+      {
+       "en": "The overlap is 3 × 1 = 3 of those parts.",
+       "hi": "साझा हिस्सा उनमें से 3 × 1 = 3।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 2/3 of 4/5.",
+      "hi": "4/5 का 2/3 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "\"Of\" means multiply: 2/3 × 4/5.",
+       "hi": "\"का\" यानी गुणा: 2/3 × 4/5।"
+      },
+      {
+       "en": "Numerators: 2 × 4 = 8. Denominators: 3 × 5 = 15.",
+       "hi": "अंश: 2 × 4 = 8। हर: 3 × 5 = 15।"
+      }
+     ],
+     "answer": {
+      "en": "8/15.",
+      "hi": "8/15।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Dev eats 1/2 of the 3/4 of a pizza that is left. Ana eats 1/3 of the same 3/4. What fraction of the whole pizza does Ana eat?",
+       "hi": "देव बचे 3/4 पिज़्ज़ा का 1/2 खाता है। आना उसी 3/4 का 1/3 खाती है। आना पूरे पिज़्ज़ा का कितना भाग खाती है?"
+      },
+      "shown": [
+       {
+        "en": "Ana eats 1/3 × 3/4.",
+        "hi": "आना 1/3 × 3/4 खाती है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch08-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So Ana eats…",
+        "hi": "तो आना खाती है…"
+       },
+       "options": [
+        {
+         "en": "1/4",
+         "hi": "1/4"
+        },
+        {
+         "en": "3/7",
+         "hi": "3/7"
+        },
+        {
+         "en": "4/3",
+         "hi": "4/3"
+        },
+        {
+         "en": "1/12",
+         "hi": "1/12"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 3/12 = 1/4.",
+         "hi": "सही। 3/12 = 1/4।"
+        },
+        {
+         "en": "Multiply, do not add.",
+         "hi": "गुणा करो, जोड़ो मत।"
+        },
+        {
+         "en": "That is 1/3 × 4.",
+         "hi": "यह 1/3 × 4 है।"
+        },
+        {
+         "en": "The numerator is 1 × 3 = 3.",
+         "hi": "अंश 1 × 3 = 3 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch08-of-fraction",
+     "before": {
+      "en": "Shade 3/4 of a square as columns, then take 1/2 of the shaded part as rows. Predict how much of the whole square that is.",
+      "hi": "एक वर्ग का 3/4 स्तंभों में रंगो, फिर रंगे हिस्से का 1/2 पंक्तियों में लो। अंदाज़ा लगाओ कि यह पूरे वर्ग का कितना है।"
+     },
+     "after": {
+      "en": "3 of the 8 equal pieces were in both, so 1/2 of 3/4 = 3/8. Multiply the tops and multiply the bottoms.",
+      "hi": "8 बराबर टुकड़ों में से 3 दोनों में थे, इसलिए 3/4 का 1/2 = 3/8। अंश से अंश और हर से हर गुणा करो।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch08-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3/5 × 2/7 = ?",
+       "hi": "3/5 × 2/7 = ?"
+      },
+      "options": [
+       {
+        "en": "5/12",
+        "hi": "5/12"
+       },
+       {
+        "en": "6/35",
+        "hi": "6/35"
+       },
+       {
+        "en": "6/7",
+        "hi": "6/7"
+       },
+       {
+        "en": "21/10",
+        "hi": "21/10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Right. 3 × 2 over 5 × 7.",
+        "hi": "सही। 3 × 2 बटा 5 × 7।"
+       },
+       {
+        "en": "Multiply the denominators too.",
+        "hi": "हर भी गुणा करो।"
+       },
+       {
+        "en": "That is 3/5 ÷ 2/7.",
+        "hi": "यह 3/5 ÷ 2/7 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Top times top, bottom times bottom.",
+      "hi": "ऊपर गुणा ऊपर, नीचे गुणा नीचे।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "To multiply fractions, find a common denominator first, as in addition.",
+      "hi": "भिन्नों के गुणा में जोड़ की तरह पहले बराबर हर बनाओ।"
+     },
+     "right": {
+      "en": "Multiplying needs no common denominator: multiply tops and bottoms directly.",
+      "hi": "गुणा में बराबर हर नहीं चाहिए: ऊपर और नीचे सीधे गुणा करो।"
+     },
+     "why": {
+      "en": "1/2 × 3/4 = 3/8 directly; making 2/4 × 3/4 would give 6/16 = 3/8, the same answer by a longer road.",
+      "hi": "1/2 × 3/4 = 3/8 सीधे; 2/4 × 3/4 बनाने से 6/16 = 3/8, वही उत्तर लंबे रास्ते से।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "\"Of\" means multiply.",
+       "hi": "\"का\" यानी गुणा।"
+      },
+      {
+       "en": "a/b × c/d = (a × c)/(b × d).",
+       "hi": "a/b × c/d = (a × c)/(b × d)।"
+      },
+      {
+       "en": "The area model shows it: denominators give the parts, numerators give the overlap.",
+       "hi": "क्षेत्रफल मॉडल यही दिखाता है: हर से हिस्से, अंश से साझा हिस्सा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Dev ate 1/2 × 3/4 = 3/8 of the whole pizza: cutting into quarters and then halves makes 8 slices, and 3 of them are in the half he ate.",
+      "hi": "देव ने पूरे पिज़्ज़ा का 1/2 × 3/4 = 3/8 खाया: चौथाई और फिर आधे में काटने से 8 टुकड़े, और उनमें से 3 उसके खाए आधे में।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch08-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "1/3 × 1/4 = ?",
+       "hi": "1/3 × 1/4 = ?"
+      },
+      "options": [
+       {
+        "en": "2/7",
+        "hi": "2/7"
+       },
+       {
+        "en": "1/7",
+        "hi": "1/7"
+       },
+       {
+        "en": "1/12",
+        "hi": "1/12"
+       },
+       {
+        "en": "4/3",
+        "hi": "4/3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Multiply the denominators.",
+        "hi": "हर का गुणा करो।"
+       },
+       {
+        "en": "Right. 1 × 1 over 3 × 4.",
+        "hi": "सही। 1 × 1 बटा 3 × 4।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2/5 × 3/4 = ?",
+       "hi": "2/5 × 3/4 = ?"
+      },
+      "options": [
+       {
+        "en": "5/9",
+        "hi": "5/9"
+       },
+       {
+        "en": "6/9",
+        "hi": "6/9"
+       },
+       {
+        "en": "8/15",
+        "hi": "8/15"
+       },
+       {
+        "en": "3/10",
+        "hi": "3/10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Multiply the denominators too.",
+        "hi": "हर भी गुणा करो।"
+       },
+       {
+        "en": "That is 2/5 ÷ 3/4.",
+        "hi": "यह 2/5 ÷ 3/4 है।"
+       },
+       {
+        "en": "Right. 6/20 = 3/10.",
+        "hi": "सही। 6/20 = 3/10।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "1/2 of 1/2 = ?",
+       "hi": "1/2 का 1/2 = ?"
+      },
+      "options": [
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "2/4",
+        "hi": "2/4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Half of a half.",
+        "hi": "सही। आधे का आधा।"
+       },
+       {
+        "en": "That is 1/2 + 1/2.",
+        "hi": "यह 1/2 + 1/2 है।"
+       },
+       {
+        "en": "Taking half changes it.",
+        "hi": "आधा लेने से बदलता है।"
+       },
+       {
+        "en": "Numerator 1 × 1 = 1.",
+        "hi": "अंश 1 × 1 = 1।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the area model for 2/3 × 4/5, how many small parts does the square have?",
+       "hi": "2/3 × 4/5 के क्षेत्रफल मॉडल में वर्ग के कितने छोटे हिस्से हैं?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the overlap.",
+        "hi": "यह साझा हिस्सा है।"
+       },
+       {
+        "en": "Right: 3 × 5.",
+        "hi": "सही: 3 × 5।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "3 × 5 = 15.",
+        "hi": "3 × 5 = 15।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does \"3/4 of 2/3\" mean?",
+       "hi": "\"2/3 का 3/4\" का मतलब क्या है?"
+      },
+      "options": [
+       {
+        "en": "3/4 + 2/3",
+        "hi": "3/4 + 2/3"
+       },
+       {
+        "en": "3/4 ÷ 2/3",
+        "hi": "3/4 ÷ 2/3"
+       },
+       {
+        "en": "3/4 × 2/3",
+        "hi": "3/4 × 2/3"
+       },
+       {
+        "en": "2/3 − 3/4",
+        "hi": "2/3 − 3/4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "\"Of\" means multiply.",
+        "hi": "\"का\" यानी गुणा।"
+       },
+       {
+        "en": "\"Of\" means multiply.",
+        "hi": "\"का\" यानी गुणा।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "\"Of\" means multiply.",
+        "hi": "\"का\" यानी गुणा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3/4 of 2/3 = ?",
+       "hi": "2/3 का 3/4 = ?"
+      },
+      "options": [
+       {
+        "en": "5/7",
+        "hi": "5/7"
+       },
+       {
+        "en": "9/8",
+        "hi": "9/8"
+       },
+       {
+        "en": "6/7",
+        "hi": "6/7"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "That is 3/4 ÷ 2/3.",
+        "hi": "यह 3/4 ÷ 2/3 है।"
+       },
+       {
+        "en": "Multiply the denominators.",
+        "hi": "हर का गुणा करो।"
+       },
+       {
+        "en": "Right. 6/12 = 1/2.",
+        "hi": "सही। 6/12 = 1/2।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A field is 2/3 planted. 3/5 of the planted part is wheat. What fraction of the field is wheat?",
+       "hi": "एक खेत का 2/3 हिस्सा बोया है। बोए हिस्से का 3/5 गेहूँ है। खेत का कितना भाग गेहूँ है?"
+      },
+      "options": [
+       {
+        "en": "2/5",
+        "hi": "2/5"
+       },
+       {
+        "en": "3/5",
+        "hi": "3/5"
+       },
+       {
+        "en": "5/8",
+        "hi": "5/8"
+       },
+       {
+        "en": "10/9",
+        "hi": "10/9"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6/15 = 2/5.",
+        "hi": "सही। 6/15 = 2/5।"
+       },
+       {
+        "en": "That is of the planted part only.",
+        "hi": "यह सिर्फ़ बोए हिस्से का है।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "That is 2/3 ÷ 3/5.",
+        "hi": "यह 2/3 ÷ 3/5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ishaan says 1/2 × 3/4 = 4/6 because he added. Mira says 3/8. Who is right?",
+       "hi": "ईशान कहता है 1/2 × 3/4 = 4/6, क्योंकि उसने जोड़ा। मीरा कहती है 3/8। कौन सही है?"
+      },
+      "options": [
+       {
+        "en": "Ishaan",
+        "hi": "ईशान"
+       },
+       {
+        "en": "Mira: multiply tops and bottoms",
+        "hi": "मीरा: ऊपर और नीचे गुणा"
+       },
+       {
+        "en": "Both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "Neither: it is 3/4",
+        "hi": "कोई नहीं: यह 3/4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Adding tops and bottoms is wrong for any operation.",
+        "hi": "ऊपर और नीचे जोड़ना किसी भी क्रिया में ग़लत।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "4/6 is not 3/8.",
+        "hi": "4/6, 3/8 नहीं है।"
+       },
+       {
+        "en": "Half of 3/4 is less than 3/4.",
+        "hi": "3/4 का आधा 3/4 से कम है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Multiplying fractions: the rule and the size of the product",
+    "hi": "भिन्नों का गुणा: नियम और गुणनफल का साइज़"
+   },
+   "short": {
+    "en": "Product size",
+    "hi": "गुणनफल का साइज़"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Multiply fractions and mixed numbers, cancelling common factors first.",
+     "hi": "भिन्न और मिश्र संख्याओं का गुणा करना, पहले साझा गुणनखंड काटकर।"
+    },
+    {
+     "en": "Predict whether a product is bigger or smaller than the numbers multiplied.",
+     "hi": "अंदाज़ा लगाना कि गुणनफल गुणा की गई संख्याओं से बड़ा है या छोटा।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "गुणनफल",
+     "gloss": {
+      "en": "the answer to a multiplication",
+      "hi": "गुणा का उत्तर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch08-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From topic 2: 2/3 × 3/5 = ?",
+       "hi": "टॉपिक 2 से: 2/3 × 3/5 = ?"
+      },
+      "options": [
+       {
+        "en": "5/8",
+        "hi": "5/8"
+       },
+       {
+        "en": "6/8",
+        "hi": "6/8"
+       },
+       {
+        "en": "2/5",
+        "hi": "2/5"
+       },
+       {
+        "en": "10/9",
+        "hi": "10/9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Multiply the denominators.",
+        "hi": "हर का गुणा करो।"
+       },
+       {
+        "en": "Right. 6/15 = 2/5.",
+        "hi": "सही। 6/15 = 2/5।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ravi learnt that \"multiplying makes things bigger.\" Then he works out 1/2 × 1/3 and gets 1/6, which is smaller than both.",
+      "hi": "रवि ने सीखा था कि \"गुणा से चीज़ें बड़ी होती हैं।\" फिर वह 1/2 × 1/3 निकालता है और 1/6 पाता है, जो दोनों से छोटा है।"
+     },
+     "question": {
+      "en": "When does multiplying make a number bigger, and when smaller?",
+      "hi": "गुणा से संख्या कब बड़ी होती है, और कब छोटी?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cancel first, and think about size",
+      "hi": "पहले काटो, और साइज़ सोचो"
+     },
+     "plain": {
+      "en": "To multiply fractions, multiply the numerators and the denominators. To keep numbers small, cancel a factor shared by any numerator and any denominator first. For mixed numbers, change them to improper fractions. Multiplying by a number less than 1 gives less than you started with; by more than 1 gives more.",
+      "hi": "भिन्नों के गुणा में अंश और हर गुणा करो। संख्याएँ छोटी रखने के लिए, किसी अंश और किसी हर में साझा गुणनखंड पहले काटो। मिश्र संख्याओं को बड़े भिन्न में बदलो। 1 से कम से गुणा करने पर शुरुआत से कम मिलता है; 1 से ज़्यादा से, ज़्यादा।"
+     },
+     "body": [
+      {
+       "en": "4/9 × 3/8: cancel 4 with 8 (leaves 1 and 2) and 3 with 9 (leaves 1 and 3): 1/6.",
+       "hi": "4/9 × 3/8: 4 को 8 से काटो (1 और 2 बचे) और 3 को 9 से (1 और 3 बचे): 1/6।"
+      },
+      {
+       "en": "1 1/2 × 2 2/3 = 3/2 × 8/3 = 24/6 = 4.",
+       "hi": "1 1/2 × 2 2/3 = 3/2 × 8/3 = 24/6 = 4।"
+      },
+      {
+       "en": "6 × 3/4 = 4 1/2 is less than 6; 6 × 5/4 = 7 1/2 is more than 6.",
+       "hi": "6 × 3/4 = 4 1/2, 6 से कम; 6 × 5/4 = 7 1/2, 6 से ज़्यादा।"
+      }
+     ],
+     "board": {
+      "en": "Cancel, then multiply; a factor less than 1 shrinks the other number, a factor more than 1 grows it.",
+      "hi": "काटो, फिर गुणा करो; 1 से कम गुणक दूसरी संख्या को छोटा करता है, 1 से ज़्यादा बड़ा।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Cancelling first and comparing sizes",
+      "hi": "पहले काटना और साइज़ की तुलना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m8cs0{animation:m8cq0 7s ease-in-out infinite}@keyframes m8cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m8cs1{animation:m8cq1 7s ease-in-out infinite}@keyframes m8cq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m8cs2{animation:m8cq2 7s ease-in-out infinite}@keyframes m8cq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"58\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4/9 × 3/8</text><g class=\"m8cs0\"><line x1=\"134\" y1=\"62\" x2=\"154\" y2=\"40\" stroke=\"#B42318\" stroke-width=\"2\"/><line x1=\"212\" y1=\"62\" x2=\"232\" y2=\"40\" stroke=\"#B42318\" stroke-width=\"2\"/><line x1=\"156\" y1=\"62\" x2=\"176\" y2=\"40\" stroke=\"#6D28D9\" stroke-width=\"2\"/><line x1=\"189\" y1=\"62\" x2=\"209\" y2=\"40\" stroke=\"#6D28D9\" stroke-width=\"2\"/></g><text x=\"180\" y=\"92\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8cs0\">= (1 × 1)/(3 × 2) = 1/6</text><text data-t=\"k4\" x=\"180\" y=\"116\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8cs0\"/><rect class=\"m8cs0\" x=\"100\" y=\"152\" width=\"240.0\" height=\"18\" rx=\"4\" fill=\"#1C1B1A\" fill-opacity=\".75\"/><rect class=\"m8cs1\" x=\"100\" y=\"178\" width=\"180.0\" height=\"18\" rx=\"4\" fill=\"#0369A1\" fill-opacity=\".75\"/><rect class=\"m8cs2\" x=\"100\" y=\"204\" width=\"120.0\" height=\"18\" rx=\"4\" fill=\"#6D28D9\" fill-opacity=\".75\"/><text x=\"88\" y=\"166\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">1</text><text x=\"88\" y=\"192\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"end\" font-weight=\"bold\" class=\"m8cs1\">3/4</text><text x=\"88\" y=\"218\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"end\" font-weight=\"bold\" class=\"m8cs2\">1/2</text><text data-t=\"k8\" x=\"228\" y=\"218\" font-size=\"11\" fill=\"#6D28D9\" font-weight=\"bold\" class=\"m8cs2\"/><rect x=\"12\" y=\"236\" width=\"336\" height=\"56\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k9\" x=\"180\" y=\"258\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"180\" y=\"280\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Multiplying fractions: cancel, then multiply",
+       "hi": "भिन्नों का गुणा: पहले काटो, फिर गुणा"
+      },
+      "k4": {
+       "en": "4 and 8 share 4; 3 and 9 share 3",
+       "hi": "4 और 8 में 4 साझा; 3 और 9 में 3 साझा"
+      },
+      "k8": {
+       "en": "2/3 × 3/4",
+       "hi": "2/3 × 3/4"
+      },
+      "k9": {
+       "en": "both fractions less than 1: the product is smaller",
+       "hi": "दोनों भिन्न 1 से कम: गुणनफल छोटा"
+      },
+      "k10": {
+       "en": "multiply the tops; multiply the bottoms",
+       "hi": "अंश × अंश; हर × हर"
+      }
+     },
+     "caption": {
+      "en": "In 4/9 × 3/8, cancel 4 with 8 and 3 with 9 before multiplying, giving 1/6. Bars show that 2/3 of 3/4 is 1/2, shorter than both 3/4 and 1.",
+      "hi": "4/9 × 3/8 में गुणा से पहले 4 को 8 से और 3 को 9 से काटो, 1/6 मिलता है। पट्टियाँ दिखाती हैं कि 3/4 का 2/3 है 1/2, जो 3/4 और 1 दोनों से छोटा है।"
+     },
+     "alt": {
+      "en": "At the top, 4/9 × 3/8. Red slashes cancel the 4 with the 8 and the 3 with the 9, giving (1 × 1)/(3 × 2) = 1/6; a note says 4 and 8 share 4, 3 and 9 share 3. Below, three bars: a full bar for 1, a blue bar for 3/4, and a shorter purple bar for 2/3 × 3/4 = 1/2. A box: when both fractions are less than 1, the product is smaller; product = numerator × numerator over denominator × denominator.",
+      "hi": "ऊपर 4/9 × 3/8। लाल तिरछी लकीरें 4 को 8 से और 3 को 9 से काटती हैं, मिलता है (1 × 1)/(3 × 2) = 1/6; नोट: 4 और 8 में 4 साझा, 3 और 9 में 3 साझा। नीचे तीन पट्टियाँ: 1 की पूरी पट्टी, 3/4 की नीली पट्टी, और 2/3 × 3/4 = 1/2 की छोटी बैंगनी पट्टी। बॉक्स: जब दोनों भिन्न 1 से कम हों, गुणनफल छोटा होता है; गुणनफल = अंश × अंश बटा हर × हर।"
+     },
+     "notice": [
+      {
+       "en": "Cancel a numerator with any denominator that shares a factor.",
+       "hi": "किसी अंश को किसी भी हर से काटो जिनमें साझा गुणनखंड हो।"
+      },
+      {
+       "en": "Taking a part of a part gives less than either part.",
+       "hi": "हिस्से का हिस्सा लेने से दोनों हिस्सों से कम मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 1 1/2 × 2 2/3.",
+      "hi": "1 1/2 × 2 2/3 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Change to improper fractions: 3/2 × 8/3.",
+       "hi": "बड़े भिन्न में बदलो: 3/2 × 8/3।"
+      },
+      {
+       "en": "Cancel 3 with 3 and 8 with 2 (8 ÷ 2 = 4): 1/1 × 4/1 = 4.",
+       "hi": "3 को 3 से और 8 को 2 से काटो (8 ÷ 2 = 4): 1/1 × 4/1 = 4।"
+      }
+     ],
+     "answer": {
+      "en": "4.",
+      "hi": "4।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 2 1/4 × 2/3.",
+       "hi": "2 1/4 × 2/3 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "2 1/4 = 9/4. Cancel 9 with 3 and 2 with 4.",
+        "hi": "2 1/4 = 9/4। 9 को 3 से और 2 को 4 से काटो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch08-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the product is…",
+        "hi": "तो गुणनफल है…"
+       },
+       "options": [
+        {
+         "en": "2 2/12",
+         "hi": "2 2/12"
+        },
+        {
+         "en": "4 1/2",
+         "hi": "4 1/2"
+        },
+        {
+         "en": "18/4",
+         "hi": "18/4"
+        },
+        {
+         "en": "1 1/2",
+         "hi": "1 1/2"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Change the mixed number first.",
+         "hi": "पहले मिश्र संख्या बदलो।"
+        },
+        {
+         "en": "That is 2 1/4 ÷ 1/2.",
+         "hi": "यह 2 1/4 ÷ 1/2 है।"
+        },
+        {
+         "en": "That forgets the 3 below.",
+         "hi": "इसमें नीचे का 3 भूल गए।"
+        },
+        {
+         "en": "Right. 3/2.",
+         "hi": "सही। 3/2।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch08-q025",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Without working it out: is 5/6 × 7/8 more or less than 7/8?",
+       "hi": "हल किए बिना: 5/6 × 7/8, 7/8 से ज़्यादा है या कम?"
+      },
+      "options": [
+       {
+        "en": "less",
+        "hi": "कम"
+       },
+       {
+        "en": "more",
+        "hi": "ज़्यादा"
+       },
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 5/6 is less than 1. (35/48)",
+        "hi": "सही: 5/6, 1 से कम। (35/48)"
+       },
+       {
+        "en": "Multiplying by less than 1 shrinks it.",
+        "hi": "1 से कम से गुणा छोटा करता है।"
+       },
+       {
+        "en": "Only × 1 keeps it equal.",
+        "hi": "सिर्फ़ × 1 बराबर रखता है।"
+       },
+       {
+        "en": "Compare 5/6 with 1.",
+        "hi": "5/6 की 1 से तुलना करो।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Compare the other factor with 1.",
+      "hi": "दूसरे गुणक की 1 से तुलना करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Multiplying always makes a number bigger.",
+      "hi": "गुणा से संख्या हमेशा बड़ी होती है।"
+     },
+     "right": {
+      "en": "Multiplying by a number less than 1 makes it smaller.",
+      "hi": "1 से कम संख्या से गुणा करने पर संख्या छोटी होती है।"
+     },
+     "why": {
+      "en": "1/2 × 1/3 = 1/6, smaller than both: half of a third.",
+      "hi": "1/2 × 1/3 = 1/6, दोनों से छोटा: तिहाई का आधा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Cancel common factors before multiplying.",
+       "hi": "गुणा से पहले साझा गुणनखंड काटो।"
+      },
+      {
+       "en": "Change mixed numbers to improper fractions first.",
+       "hi": "मिश्र संख्याओं को पहले बड़े भिन्न में बदलो।"
+      },
+      {
+       "en": "× a number less than 1 makes it smaller; × more than 1 makes it bigger.",
+       "hi": "1 से कम से गुणा छोटा करता है; 1 से ज़्यादा से बड़ा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Multiplying makes a number bigger only when the other factor is more than 1. With 1/2 × 1/3, both factors are less than 1, so the product 1/6 is smaller than either.",
+      "hi": "गुणा संख्या को तभी बड़ा करता है जब दूसरा गुणक 1 से ज़्यादा हो। 1/2 × 1/3 में दोनों गुणक 1 से कम हैं, तो गुणनफल 1/6 दोनों से छोटा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch08-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "5/12 × 4/15 = ?",
+       "hi": "5/12 × 4/15 = ?"
+      },
+      "options": [
+       {
+        "en": "20/180",
+        "hi": "20/180"
+       },
+       {
+        "en": "1/9",
+        "hi": "1/9"
+       },
+       {
+        "en": "9/27",
+        "hi": "9/27"
+       },
+       {
+        "en": "1/3",
+        "hi": "1/3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Right value, but not in lowest terms.",
+        "hi": "मान सही, पर सबसे छोटे रूप में नहीं।"
+       },
+       {
+        "en": "Right. Cancel 5 with 15 and 4 with 12.",
+        "hi": "सही। 5 को 15 से और 4 को 12 से काटो।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Check the cancelling: 4/12 = 1/3 and 5/15 = 1/3.",
+        "hi": "काटना जाँचो: 4/12 = 1/3 और 5/15 = 1/3।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2 1/2 × 1 1/5 = ?",
+       "hi": "2 1/2 × 1 1/5 = ?"
+      },
+      "options": [
+       {
+        "en": "2 1/10",
+        "hi": "2 1/10"
+       },
+       {
+        "en": "3 7/10",
+        "hi": "3 7/10"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Change to improper fractions first.",
+        "hi": "पहले बड़े भिन्न में बदलो।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       },
+       {
+        "en": "Right. 5/2 × 6/5 = 3.",
+        "hi": "सही। 5/2 × 6/5 = 3।"
+       },
+       {
+        "en": "5/2 × 6/5 = 30/10.",
+        "hi": "5/2 × 6/5 = 30/10।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3/4 × 8/9 = ?",
+       "hi": "3/4 × 8/9 = ?"
+      },
+      "options": [
+       {
+        "en": "11/13",
+        "hi": "11/13"
+       },
+       {
+        "en": "24/9",
+        "hi": "24/9"
+       },
+       {
+        "en": "27/32",
+        "hi": "27/32"
+       },
+       {
+        "en": "2/3",
+        "hi": "2/3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Multiply the denominators too.",
+        "hi": "हर भी गुणा करो।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       },
+       {
+        "en": "Right. Cancel 3 with 9 and 8 with 4.",
+        "hi": "सही। 3 को 9 से और 8 को 4 से काटो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which product is more than 10?",
+       "hi": "कौन-सा गुणनफल 10 से ज़्यादा है?"
+      },
+      "options": [
+       {
+        "en": "10 × 7/6",
+        "hi": "10 × 7/6"
+       },
+       {
+        "en": "10 × 6/7",
+        "hi": "10 × 6/7"
+       },
+       {
+        "en": "10 × 1/2",
+        "hi": "10 × 1/2"
+       },
+       {
+        "en": "10 × 1",
+        "hi": "10 × 1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 7/6 is more than 1.",
+        "hi": "सही: 7/6, 1 से ज़्यादा।"
+       },
+       {
+        "en": "6/7 is less than 1.",
+        "hi": "6/7, 1 से कम।"
+       },
+       {
+        "en": "That is 5.",
+        "hi": "यह 5 है।"
+       },
+       {
+        "en": "That is exactly 10.",
+        "hi": "यह ठीक 10 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which product is smaller than both its factors?",
+       "hi": "कौन-सा गुणनफल अपने दोनों गुणकों से छोटा है?"
+      },
+      "options": [
+       {
+        "en": "3 × 2/5",
+        "hi": "3 × 2/5"
+       },
+       {
+        "en": "2/5 × 3/7",
+        "hi": "2/5 × 3/7"
+       },
+       {
+        "en": "4/3 × 3/2",
+        "hi": "4/3 × 3/2"
+       },
+       {
+        "en": "5 × 1",
+        "hi": "5 × 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "6/5 is more than 2/5.",
+        "hi": "6/5, 2/5 से ज़्यादा।"
+       },
+       {
+        "en": "Right: both are less than 1.",
+        "hi": "सही: दोनों 1 से कम।"
+       },
+       {
+        "en": "That is 2, bigger than both.",
+        "hi": "यह 2 है, दोनों से बड़ा।"
+       },
+       {
+        "en": "That is 5.",
+        "hi": "यह 5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rope is 3 1/3 m long. What is 3/5 of it?",
+       "hi": "एक रस्सी 3 1/3 m लंबी है। उसका 3/5 कितना?"
+      },
+      "options": [
+       {
+        "en": "1 1/3 m",
+        "hi": "1 1/3 m"
+       },
+       {
+        "en": "3 1/5 m",
+        "hi": "3 1/5 m"
+       },
+       {
+        "en": "2 m",
+        "hi": "2 m"
+       },
+       {
+        "en": "5 5/9 m",
+        "hi": "5 5/9 m"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Change 3 1/3 to 10/3 first.",
+        "hi": "पहले 3 1/3 को 10/3 बनाओ।"
+       },
+       {
+        "en": "That multiplies only the fraction part.",
+        "hi": "इसमें सिर्फ़ भिन्न वाला हिस्सा गुणा हुआ।"
+       },
+       {
+        "en": "Right. 10/3 × 3/5 = 2.",
+        "hi": "सही। 10/3 × 3/5 = 2।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Rina multiplies a number by 3/4, then by 4/3. What does she get?",
+       "hi": "रीना एक संख्या को 3/4 से, फिर 4/3 से गुणा करती है। उसे क्या मिलता है?"
+      },
+      "options": [
+       {
+        "en": "A bigger number",
+        "hi": "बड़ी संख्या"
+       },
+       {
+        "en": "A smaller number",
+        "hi": "छोटी संख्या"
+       },
+       {
+        "en": "Zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "The number she started with",
+        "hi": "शुरुआत वाली संख्या"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The two cancel out.",
+        "hi": "दोनों कट जाते हैं।"
+       },
+       {
+        "en": "The two cancel out.",
+        "hi": "दोनों कट जाते हैं।"
+       },
+       {
+        "en": "Nothing is multiplied by 0.",
+        "hi": "किसी को 0 से गुणा नहीं किया।"
+       },
+       {
+        "en": "Right: 3/4 × 4/3 = 1.",
+        "hi": "सही: 3/4 × 4/3 = 1।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Kabir says: \"Cancelling 3/4 × 8/9 into 1/1 × 2/3 is cheating; it changes the answer.\" Is he right?",
+       "hi": "कबीर कहता है: \"3/4 × 8/9 को काटकर 1/1 × 2/3 बनाना धोखा है; उत्तर बदल जाता है।\" क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: both give 2/3; cancelling divides a top and a bottom by the same number",
+        "hi": "नहीं: दोनों से 2/3; काटने में ऊपर और नीचे एक ही संख्या से भाग होता है"
+       },
+       {
+        "en": "Yes: the numbers change",
+        "hi": "हाँ: संख्याएँ बदलती हैं"
+       },
+       {
+        "en": "Yes: you may only cancel within one fraction",
+        "hi": "हाँ: सिर्फ़ एक भिन्न के अंदर काट सकते हैं"
+       },
+       {
+        "en": "No: cancelling always makes it 1",
+        "hi": "नहीं: काटने से हमेशा 1 बनता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 24/36 = 2/3.",
+        "hi": "सही: 24/36 = 2/3।"
+       },
+       {
+        "en": "The value stays the same.",
+        "hi": "मान वही रहता है।"
+       },
+       {
+        "en": "Across is fine when multiplying.",
+        "hi": "गुणा में आर-पार काटना ठीक है।"
+       },
+       {
+        "en": "It gives 2/3 here.",
+        "hi": "यहाँ 2/3 मिलता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "The rule and cancelling are practised with pencil and paper; topic 2's lab already shows a product of fractions shrinking.",
+    "hi": "नियम और काटना पेंसिल-काग़ज़ से अभ्यास होते हैं; टॉपिक 2 की लैब पहले ही भिन्नों का गुणनफल छोटा होते दिखाती है।"
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Dividing by a fraction",
+    "hi": "भिन्न से भाग"
+   },
+   "short": {
+    "en": "Dividing",
+    "hi": "भाग"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Divide a whole number or a fraction by a fraction by asking \"how many fit?\".",
+     "hi": "\"कितने समाते हैं?\" पूछकर पूर्ण संख्या या भिन्न को भिन्न से भाग देना।"
+    },
+    {
+     "en": "Use the reciprocal: dividing by a/b is multiplying by b/a.",
+     "hi": "व्युत्क्रम काम में लेना: a/b से भाग यानी b/a से गुणा।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "reciprocal",
+     "hi": "व्युत्क्रम",
+     "gloss": {
+      "en": "the fraction turned upside down; a number times its reciprocal is 1",
+      "hi": "उलटा किया हुआ भिन्न; संख्या × उसका व्युत्क्रम = 1"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch08-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: 12 ÷ 3 asks…",
+       "hi": "Class 6 से: 12 ÷ 3 पूछता है…"
+      },
+      "options": [
+       {
+        "en": "what is 12 more than 3",
+        "hi": "12, 3 से कितना ज़्यादा"
+       },
+       {
+        "en": "how many 3s fit in 12",
+        "hi": "12 में कितने 3 समाते हैं"
+       },
+       {
+        "en": "what is 12 × 3",
+        "hi": "12 × 3 क्या है"
+       },
+       {
+        "en": "how many 12s fit in 3",
+        "hi": "3 में कितने 12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is subtraction.",
+        "hi": "यह घटाना है।"
+       },
+       {
+        "en": "Right: 4.",
+        "hi": "सही: 4।"
+       },
+       {
+        "en": "That is multiplication.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "The other way round.",
+        "hi": "उलटा।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, division",
+      "hi": "Class 6, भाग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Meher has 3 cups of rice and a scoop that holds 1/4 cup. She wonders how many scoops she can fill.",
+      "hi": "मेहर के पास 3 कप चावल और 1/4 कप का एक स्कूप है। वह सोचती है कि कितने स्कूप भर सकती है।"
+     },
+     "question": {
+      "en": "Will dividing 3 by 1/4 give more or less than 3?",
+      "hi": "क्या 3 को 1/4 से भाग देने पर 3 से ज़्यादा मिलेगा या कम?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "How many fit, and the flip",
+      "hi": "कितने समाते हैं, और उलटना"
+     },
+     "plain": {
+      "en": "3 ÷ 1/4 asks how many quarters fit in 3. Each whole holds 4 quarters, so 3 holds 3 × 4 = 12. In the same way, 2 ÷ 2/3 asks how many 2/3 fit in 2: there are 6 thirds in 2 and each piece uses 2 thirds, so 3 pieces. This is 2 × 3/2 = 3. To divide by a fraction, multiply by its reciprocal.",
+      "hi": "3 ÷ 1/4 पूछता है कि 3 में कितने चौथाई समाते हैं। हर पूरे में 4 चौथाई, तो 3 में 3 × 4 = 12। ऐसे ही 2 ÷ 2/3 पूछता है कि 2 में कितने 2/3 समाते हैं: 2 में 6 तिहाई हैं और हर टुकड़ा 2 तिहाई लेता है, तो 3 टुकड़े। यह 2 × 3/2 = 3 है। भिन्न से भाग के लिए उसके व्युत्क्रम से गुणा करो।"
+     },
+     "body": [
+      {
+       "en": "The reciprocal of 2/3 is 3/2; the reciprocal of 5 is 1/5.",
+       "hi": "2/3 का व्युत्क्रम 3/2; 5 का व्युत्क्रम 1/5।"
+      },
+      {
+       "en": "3/4 ÷ 1/8 = 3/4 × 8 = 6: six eighths fit in three quarters.",
+       "hi": "3/4 ÷ 1/8 = 3/4 × 8 = 6: तीन चौथाई में छह आठवें।"
+      },
+      {
+       "en": "Dividing by a fraction less than 1 gives more than you started with.",
+       "hi": "1 से कम भिन्न से भाग देने पर शुरुआत से ज़्यादा मिलता है।"
+      }
+     ],
+     "board": {
+      "en": "a ÷ (b/c) = a × (c/b).",
+      "hi": "a ÷ (b/c) = a × (c/b)।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting quarters in 3",
+      "hi": "3 में चौथाई गिनना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m8ds0{animation:m8dq0 7s ease-in-out infinite}@keyframes m8dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m8ds1{animation:m8dq1 7s ease-in-out infinite}@keyframes m8dq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m8ds2{animation:m8dq2 7s ease-in-out infinite}@keyframes m8dq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m8ds3{animation:m8dq3 7s ease-in-out infinite}@keyframes m8dq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"22\" y1=\"116\" x2=\"338\" y2=\"116\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"107\" x2=\"30.0\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"30\" y=\"142\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><line x1=\"55.0\" y1=\"111\" x2=\"55.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"80.0\" y1=\"111\" x2=\"80.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"105.0\" y1=\"111\" x2=\"105.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"130.0\" y1=\"107\" x2=\"130.0\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"130\" y=\"142\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><line x1=\"155.0\" y1=\"111\" x2=\"155.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"180.0\" y1=\"111\" x2=\"180.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"205.0\" y1=\"111\" x2=\"205.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"230.0\" y1=\"107\" x2=\"230.0\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"230\" y=\"142\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><line x1=\"255.0\" y1=\"111\" x2=\"255.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"280.0\" y1=\"111\" x2=\"280.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"305.0\" y1=\"111\" x2=\"305.0\" y2=\"121\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"330.0\" y1=\"107\" x2=\"330.0\" y2=\"125\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"330\" y=\"142\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><path class=\"m8ds0\" d=\"M30.0 112Q42.5 86 55.0 112\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds0\" d=\"M55.0 112Q67.5 86 80.0 112\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds0\" d=\"M80.0 112Q92.5 86 105.0 112\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds0\" d=\"M105.0 112Q117.5 86 130.0 112\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"80\" y=\"76\" font-size=\"14\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8ds0\">4</text><path class=\"m8ds1\" d=\"M130.0 112Q142.5 86 155.0 112\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds1\" d=\"M155.0 112Q167.5 86 180.0 112\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds1\" d=\"M180.0 112Q192.5 86 205.0 112\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds1\" d=\"M205.0 112Q217.5 86 230.0 112\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"180\" y=\"76\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8ds1\">4</text><path class=\"m8ds2\" d=\"M230.0 112Q242.5 86 255.0 112\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds2\" d=\"M255.0 112Q267.5 86 280.0 112\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds2\" d=\"M280.0 112Q292.5 86 305.0 112\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"m8ds2\" d=\"M305.0 112Q317.5 86 330.0 112\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"280\" y=\"76\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8ds2\">4</text><rect x=\"12\" y=\"160\" width=\"336\" height=\"132\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"180\" y=\"184\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8ds3\">4 + 4 + 4 = 12</text><text x=\"180\" y=\"212\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8ds3\">3 ÷ 1/4 = 3 × 4 = 12</text><text data-t=\"k11\" x=\"180\" y=\"240\" font-size=\"11\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"120\" y=\"266\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2/3 → 3/2</text><text x=\"240\" y=\"266\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1/4 → 4/1</text><text data-t=\"k14\" x=\"180\" y=\"286\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "3 ÷ 1/4: how many quarters fit in 3?",
+       "hi": "3 ÷ 1/4: 3 में कितने चौथाई?"
+      },
+      "k11": {
+       "en": "dividing by a fraction = multiplying by its reciprocal",
+       "hi": "भिन्न से भाग = उसके व्युत्क्रम (reciprocal) से गुणा"
+      },
+      "k14": {
+       "en": "flip the fraction",
+       "hi": "भिन्न उलट दो"
+      }
+     },
+     "caption": {
+      "en": "Each whole holds 4 quarters, so 3 wholes hold 12. That is 3 ÷ 1/4 = 12, the same as 3 × 4: dividing by 1/4 is multiplying by 4, its reciprocal.",
+      "hi": "हर पूरे में 4 चौथाई हैं, तो 3 पूरों में 12। यानी 3 ÷ 1/4 = 12, जो 3 × 4 जैसा है: 1/4 से भाग यानी उसके व्युत्क्रम 4 से गुणा।"
+     },
+     "alt": {
+      "en": "A number line from 0 to 3 marked in quarters. Small hops of 1/4 fill the first whole in orange, the second in teal and the third in purple, with a 4 above each whole. A box: 4 + 4 + 4 = 12; 3 ÷ 1/4 = 3 × 4 = 12; dividing by a fraction is multiplying by its reciprocal; 2/3 becomes 3/2 and 1/4 becomes 4/1: flip the fraction.",
+      "hi": "0 से 3 तक संख्या रेखा, चौथाई में बँटी। 1/4 की छोटी छलाँगें पहला पूरा नारंगी, दूसरा हरा और तीसरा बैंगनी भरती हैं, हर पूरे के ऊपर 4। बॉक्स: 4 + 4 + 4 = 12; 3 ÷ 1/4 = 3 × 4 = 12; भिन्न से भाग यानी उसके व्युत्क्रम से गुणा; 2/3 बनता है 3/2 और 1/4 बनता है 4/1: भिन्न उलट दो।"
+     },
+     "notice": [
+      {
+       "en": "Dividing asks \"how many of these fit?\"",
+       "hi": "भाग पूछता है \"इनमें से कितने समाते हैं?\""
+      },
+      {
+       "en": "Small pieces fit many times, so the answer is bigger than 3.",
+       "hi": "छोटे टुकड़े कई बार समाते हैं, तो उत्तर 3 से बड़ा है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 2 ÷ 2/3.",
+      "hi": "2 ÷ 2/3 निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The reciprocal of 2/3 is 3/2.",
+       "hi": "2/3 का व्युत्क्रम 3/2।"
+      },
+      {
+       "en": "2 × 3/2 = 6/2 = 3. Check: 3 × 2/3 = 2.",
+       "hi": "2 × 3/2 = 6/2 = 3। जाँच: 3 × 2/3 = 2।"
+      }
+     ],
+     "answer": {
+      "en": "3.",
+      "hi": "3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Meher has 3/4 cup of rice and a scoop of 1/8 cup. How many scoops?",
+       "hi": "मेहर के पास 3/4 कप चावल और 1/8 कप का स्कूप है। कितने स्कूप?"
+      },
+      "shown": [
+       {
+        "en": "Divide: 3/4 ÷ 1/8 = 3/4 × 8.",
+        "hi": "भाग: 3/4 ÷ 1/8 = 3/4 × 8।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch08-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So she fills…",
+        "hi": "तो वह भरती है…"
+       },
+       "options": [
+        {
+         "en": "3/32 scoops",
+         "hi": "3/32 स्कूप"
+        },
+        {
+         "en": "8 scoops",
+         "hi": "8 स्कूप"
+        },
+        {
+         "en": "6 scoops",
+         "hi": "6 स्कूप"
+        },
+        {
+         "en": "2 scoops",
+         "hi": "2 स्कूप"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That multiplies by 1/8.",
+         "hi": "यह 1/8 से गुणा है।"
+        },
+        {
+         "en": "She has only 3/4 cup.",
+         "hi": "उसके पास सिर्फ़ 3/4 कप है।"
+        },
+        {
+         "en": "Right. 24/4 = 6.",
+         "hi": "सही। 24/4 = 6।"
+        },
+        {
+         "en": "Eighths are small; many fit.",
+         "hi": "आठवें छोटे हैं; कई समाते हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch08-how-many",
+     "before": {
+      "en": "Fit pieces of 1/4 into a bar 3 wholes long and count them. Predict the count first.",
+      "hi": "3 पूरे लंबी पट्टी में 1/4 के टुकड़े रखो और गिनो। पहले गिनती का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "12 quarters fit, so 3 ÷ 1/4 = 12. Pieces of 3/4 fit 4 times, so 3 ÷ 3/4 = 4.",
+      "hi": "12 चौथाई समाए, इसलिए 3 ÷ 1/4 = 12। 3/4 के टुकड़े 4 बार समाए, इसलिए 3 ÷ 3/4 = 4।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch08-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "5 ÷ 1/3 = ?",
+       "hi": "5 ÷ 1/3 = ?"
+      },
+      "options": [
+       {
+        "en": "5/3",
+        "hi": "5/3"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "1 2/3",
+        "hi": "1 2/3"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 5 × 1/3.",
+        "hi": "यह 5 × 1/3 है।"
+       },
+       {
+        "en": "Multiply by 3, do not add.",
+        "hi": "3 से गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "That is 5 ÷ 3.",
+        "hi": "यह 5 ÷ 3 है।"
+       },
+       {
+        "en": "Right. 5 × 3.",
+        "hi": "सही। 5 × 3।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "How many thirds are in 5 wholes?",
+      "hi": "5 पूरों में कितने तिहाई हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Dividing always makes a number smaller.",
+      "hi": "भाग से संख्या हमेशा छोटी होती है।"
+     },
+     "right": {
+      "en": "Dividing by a number less than 1 makes it bigger: 3 ÷ 1/4 = 12.",
+      "hi": "1 से कम संख्या से भाग देने पर बड़ी होती है: 3 ÷ 1/4 = 12।"
+     },
+     "why": {
+      "en": "Small pieces fit many times into 3.",
+      "hi": "छोटे टुकड़े 3 में कई बार समाते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Dividing asks \"how many fit?\".",
+       "hi": "भाग पूछता है \"कितने समाते हैं?\""
+      },
+      {
+       "en": "To divide by a fraction, multiply by its reciprocal.",
+       "hi": "भिन्न से भाग के लिए उसके व्युत्क्रम से गुणा करो।"
+      },
+      {
+       "en": "Reciprocal of b/c is c/b; a number × its reciprocal = 1.",
+       "hi": "b/c का व्युत्क्रम c/b; संख्या × व्युत्क्रम = 1।"
+      },
+      {
+       "en": "÷ a number less than 1 gives a bigger answer.",
+       "hi": "1 से कम से भाग बड़ा उत्तर देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "More. Each cup holds 4 scoops of 1/4 cup, so 3 ÷ 1/4 = 3 × 4 = 12 scoops. Dividing by a fraction less than 1 gives more than 3.",
+      "hi": "ज़्यादा। हर कप में 1/4 कप के 4 स्कूप, तो 3 ÷ 1/4 = 3 × 4 = 12 स्कूप। 1 से कम भिन्न से भाग 3 से ज़्यादा देता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch08-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "4 ÷ 1/2 = ?",
+       "hi": "4 ÷ 1/2 = ?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4 1/2",
+        "hi": "4 1/2"
+       },
+       {
+        "en": "1/8",
+        "hi": "1/8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 4 × 2.",
+        "hi": "सही। 4 × 2।"
+       },
+       {
+        "en": "That is 4 × 1/2.",
+        "hi": "यह 4 × 1/2 है।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       },
+       {
+        "en": "Upside down.",
+        "hi": "उलटा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "6 ÷ 3/4 = ?",
+       "hi": "6 ÷ 3/4 = ?"
+      },
+      "options": [
+       {
+        "en": "4 1/2",
+        "hi": "4 1/2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 6 × 3/4.",
+        "hi": "यह 6 × 3/4 है।"
+       },
+       {
+        "en": "Right. 6 × 4/3.",
+        "hi": "सही। 6 × 4/3।"
+       },
+       {
+        "en": "That is 6 ÷ 3.",
+        "hi": "यह 6 ÷ 3 है।"
+       },
+       {
+        "en": "That is 6 × 4.",
+        "hi": "यह 6 × 4 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2/5 ÷ 1/10 = ?",
+       "hi": "2/5 ÷ 1/10 = ?"
+      },
+      "options": [
+       {
+        "en": "1/25",
+        "hi": "1/25"
+       },
+       {
+        "en": "2/50",
+        "hi": "2/50"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5/2",
+        "hi": "5/2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "Use the reciprocal.",
+        "hi": "व्युत्क्रम लो।"
+       },
+       {
+        "en": "Right. 2/5 × 10.",
+        "hi": "सही। 2/5 × 10।"
+       },
+       {
+        "en": "Flip the second fraction, not the first.",
+        "hi": "दूसरा भिन्न उलटो, पहला नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q040",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The reciprocal of 5/8 is…",
+       "hi": "5/8 का व्युत्क्रम है…"
+      },
+      "options": [
+       {
+        "en": "5/8",
+        "hi": "5/8"
+       },
+       {
+        "en": "−5/8",
+        "hi": "−5/8"
+       },
+       {
+        "en": "3/8",
+        "hi": "3/8"
+       },
+       {
+        "en": "8/5",
+        "hi": "8/5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the same fraction.",
+        "hi": "यह वही भिन्न है।"
+       },
+       {
+        "en": "Reciprocal is not the negative.",
+        "hi": "व्युत्क्रम ऋणात्मक नहीं।"
+       },
+       {
+        "en": "That is 1 − 5/8.",
+        "hi": "यह 1 − 5/8 है।"
+       },
+       {
+        "en": "Right. Flip it.",
+        "hi": "सही। उलट दो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3/4 ÷ 3/8 = ?",
+       "hi": "3/4 ÷ 3/8 = ?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9/32",
+        "hi": "9/32"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "3/8",
+        "hi": "3/8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 3/4 × 8/3.",
+        "hi": "सही। 3/4 × 8/3।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "Upside down: flip the divisor.",
+        "hi": "उलटा: भाजक उलटो।"
+       },
+       {
+        "en": "Use the reciprocal.",
+        "hi": "व्युत्क्रम लो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Is 10 ÷ 2/5 more or less than 10?",
+       "hi": "10 ÷ 2/5, 10 से ज़्यादा है या कम?"
+      },
+      "options": [
+       {
+        "en": "less",
+        "hi": "कम"
+       },
+       {
+        "en": "more",
+        "hi": "ज़्यादा"
+       },
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Dividing by less than 1 makes it bigger.",
+        "hi": "1 से कम से भाग बड़ा करता है।"
+       },
+       {
+        "en": "Right: 2/5 is less than 1. (25)",
+        "hi": "सही: 2/5, 1 से कम। (25)"
+       },
+       {
+        "en": "Only ÷ 1 keeps it equal.",
+        "hi": "सिर्फ़ ÷ 1 बराबर रखता है।"
+       },
+       {
+        "en": "Compare 2/5 with 1.",
+        "hi": "2/5 की 1 से तुलना करो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q043",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 4 1/2 m ribbon is cut into pieces of 3/4 m. How many pieces?",
+       "hi": "4 1/2 m का फ़ीता 3/4 m के टुकड़ों में कटता है। कितने टुकड़े?"
+      },
+      "options": [
+       {
+        "en": "3 3/8",
+        "hi": "3 3/8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "Change 4 1/2 to 9/2 first.",
+        "hi": "पहले 4 1/2 को 9/2 बनाओ।"
+       },
+       {
+        "en": "Right. 9/2 × 4/3 = 6.",
+        "hi": "सही। 9/2 × 4/3 = 6।"
+       },
+       {
+        "en": "9/2 ÷ 3/4 = 6.",
+        "hi": "9/2 ÷ 3/4 = 6।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Tara says 2 ÷ 2/3 = 4/3 because she multiplied by 2/3. What is the mistake?",
+       "hi": "तारा कहती है 2 ÷ 2/3 = 4/3, क्योंकि उसने 2/3 से गुणा किया। ग़लती क्या है?"
+      },
+      "options": [
+       {
+        "en": "There is no mistake",
+        "hi": "कोई ग़लती नहीं"
+       },
+       {
+        "en": "She should flip the 2",
+        "hi": "2 को उलटना था"
+       },
+       {
+        "en": "The answer is 1/3",
+        "hi": "उत्तर 1/3 है"
+       },
+       {
+        "en": "She must multiply by the reciprocal 3/2: the answer is 3",
+        "hi": "व्युत्क्रम 3/2 से गुणा करना था: उत्तर 3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4/3 × 2/3 is not 2.",
+        "hi": "4/3 × 2/3, 2 नहीं।"
+       },
+       {
+        "en": "Flip the divisor 2/3.",
+        "hi": "भाजक 2/3 उलटो।"
+       },
+       {
+        "en": "That is 2/3 ÷ 2.",
+        "hi": "यह 2/3 ÷ 2 है।"
+       },
+       {
+        "en": "Right: 3 × 2/3 = 2.",
+        "hi": "सही: 3 × 2/3 = 2।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Multiply or divide? Fractions in problems",
+    "hi": "गुणा या भाग? सवालों में भिन्न"
+   },
+   "short": {
+    "en": "Which operation",
+    "hi": "कौन-सी क्रिया"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Decide whether a word problem with fractions needs multiplication or division.",
+     "hi": "तय करना कि भिन्न वाले सवाल में गुणा चाहिए या भाग।"
+    },
+    {
+     "en": "Solve two-step problems with fractions and check that the answer makes sense.",
+     "hi": "भिन्नों वाले दो-क़दम सवाल हल करना और जाँचना कि उत्तर समझ में आता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "bar model",
+     "hi": "बार मॉडल",
+     "gloss": {
+      "en": "a strip drawn to show amounts and their parts",
+      "hi": "मात्राएँ और उनके हिस्से दिखाने के लिए खींची पट्टी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch08-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From topic 4: 2 ÷ 1/3 = ?",
+       "hi": "टॉपिक 4 से: 2 ÷ 1/3 = ?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "2/3",
+        "hi": "2/3"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "1/6",
+        "hi": "1/6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 2 × 3.",
+        "hi": "सही। 2 × 3।"
+       },
+       {
+        "en": "That is 2 × 1/3.",
+        "hi": "यह 2 × 1/3 है।"
+       },
+       {
+        "en": "Multiply by 3, do not add.",
+        "hi": "3 से गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Upside down.",
+        "hi": "उलटा।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Riya is baking. The recipe needs 3/4 cup of sugar, but she is making half the recipe. Her only measuring scoop holds 1/8 cup.",
+      "hi": "रिया केक बना रही है। रेसिपी में 3/4 कप चीनी चाहिए, पर वह आधी रेसिपी बना रही है। उसका इकलौता नापने का स्कूप 1/8 कप का है।"
+     },
+     "question": {
+      "en": "How much sugar does she need, and how many scoops is that?",
+      "hi": "उसे कितनी चीनी चाहिए, और वह कितने स्कूप हुई?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Part of, or how many in",
+      "hi": "का हिस्सा, या कितने समाते हैं"
+     },
+     "plain": {
+      "en": "When a problem asks for a fraction of an amount, multiply. When it asks how many pieces of one size fit into an amount, divide. A quick bar model helps you see which, and a size check catches mistakes: a part of an amount is smaller than the amount; the number of small pieces in an amount can be large.",
+      "hi": "जब सवाल किसी मात्रा का भिन्न पूछे, गुणा करो। जब पूछे कि एक साइज़ के कितने टुकड़े किसी मात्रा में समाते हैं, भाग दो। जल्दी बना बार मॉडल यह देखने में मदद करता है, और साइज़ की जाँच ग़लतियाँ पकड़ती है: मात्रा का हिस्सा मात्रा से छोटा होता है; छोटे टुकड़ों की गिनती बड़ी हो सकती है।"
+     },
+     "body": [
+      {
+       "en": "Half of 3/4 cup: 1/2 × 3/4 = 3/8 cup (multiply).",
+       "hi": "3/4 कप का आधा: 1/2 × 3/4 = 3/8 कप (गुणा)।"
+      },
+      {
+       "en": "Scoops of 1/8 cup in 3/8 cup: 3/8 ÷ 1/8 = 3 (divide).",
+       "hi": "3/8 कप में 1/8 कप के स्कूप: 3/8 ÷ 1/8 = 3 (भाग)।"
+      },
+      {
+       "en": "A 1 1/2 m stick shared equally by 3 children: 3/2 ÷ 3 = 1/2 m each (divide).",
+       "hi": "1 1/2 m की छड़ी 3 बच्चों में बराबर: 3/2 ÷ 3 = 1/2 m हर एक (भाग)।"
+      }
+     ],
+     "board": {
+      "en": "\"Fraction of\" means multiply; \"how many fit\" or \"share equally\" means divide.",
+      "hi": "\"का भिन्न\" यानी गुणा; \"कितने समाते हैं\" या \"बराबर बाँटो\" यानी भाग।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Choosing the operation with a bar model",
+      "hi": "बार मॉडल से क्रिया चुनना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m8es0{animation:m8eq0 7s ease-in-out infinite}@keyframes m8eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m8es1{animation:m8eq1 7s ease-in-out infinite}@keyframes m8eq1{0%,40%{opacity:0.18}46%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k2\" x=\"180\" y=\"48\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"30\" y=\"58\" width=\"300\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"67.5\" y1=\"58\" x2=\"67.5\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"105.0\" y1=\"58\" x2=\"105.0\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"142.5\" y1=\"58\" x2=\"142.5\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"180.0\" y1=\"58\" x2=\"180.0\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"217.5\" y1=\"58\" x2=\"217.5\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"255.0\" y1=\"58\" x2=\"255.0\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><line x1=\"292.5\" y1=\"58\" x2=\"292.5\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><rect x=\"30\" y=\"58\" width=\"225.0\" height=\"28\" rx=\"4\" fill=\"#0369A1\" fill-opacity=\".30\"/><rect class=\"m8es0\" x=\"30\" y=\"58\" width=\"112.5\" height=\"28\" rx=\"4\" fill=\"#E8702A\" fill-opacity=\".7\"/><text x=\"86.25\" y=\"77\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8es0\">3/8</text><text x=\"198.75\" y=\"77\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">3/8</text><text data-t=\"k5\" x=\"180\" y=\"108\" font-size=\"14\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8es0\"/><text data-t=\"k6\" x=\"180\" y=\"128\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8es0\"/><text data-t=\"k7\" x=\"180\" y=\"152\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><rect class=\"m8es1\" x=\"31.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"56.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"81.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"106.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"131.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.45\"/><rect class=\"m8es1\" x=\"156.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.45\"/><rect class=\"m8es1\" x=\"181.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.45\"/><rect class=\"m8es1\" x=\"206.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.45\"/><rect class=\"m8es1\" x=\"231.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"256.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"281.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><rect class=\"m8es1\" x=\"306.0\" y=\"162\" width=\"23.0\" height=\"28\" rx=\"3\" fill=\"#0F766E\" fill-opacity=\"0.75\"/><line x1=\"130.0\" y1=\"158\" x2=\"130.0\" y2=\"194\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"230.0\" y1=\"158\" x2=\"230.0\" y2=\"194\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><rect x=\"30\" y=\"162\" width=\"300\" height=\"28\" rx=\"4\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"180\" y=\"214\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8es1\">3 ÷ 1/4 = 12</text><text data-t=\"k9\" x=\"180\" y=\"234\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m8es1\"/><rect x=\"12\" y=\"246\" width=\"336\" height=\"46\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k10\" x=\"180\" y=\"266\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k11\" x=\"180\" y=\"284\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Multiply or divide? Draw a bar model",
+       "hi": "गुणा या भाग? बार मॉडल (bar model) बनाओ"
+      },
+      "k2": {
+       "en": "half of 3/4 cup of sugar",
+       "hi": "3/4 कप चीनी का आधा"
+      },
+      "k5": {
+       "en": "1/2 × 3/4 = 3/8 cup",
+       "hi": "1/2 × 3/4 = 3/8 कप"
+      },
+      "k6": {
+       "en": "part of an amount: multiply",
+       "hi": "किसी मात्रा का हिस्सा: गुणा"
+      },
+      "k7": {
+       "en": "scoops of 1/4 cup from 3 cups",
+       "hi": "3 कप में से 1/4 कप के स्कूप"
+      },
+      "k9": {
+       "en": "how many fit: divide",
+       "hi": "कितने समाते हैं: भाग"
+      },
+      "k10": {
+       "en": "\"of\" a quantity: multiply",
+       "hi": "मात्रा \"का\": गुणा"
+      },
+      "k11": {
+       "en": "\"how many … in\": divide",
+       "hi": "\"… में कितने\": भाग"
+      }
+     },
+     "caption": {
+      "en": "Half of 3/4 cup is a part of an amount, so multiply: 1/2 × 3/4 = 3/8 cup. Filling 1/4-cup scoops from 3 cups asks how many fit, so divide: 3 ÷ 1/4 = 12.",
+      "hi": "3/4 कप का आधा किसी मात्रा का हिस्सा है, तो गुणा: 1/2 × 3/4 = 3/8 कप। 3 कप से 1/4 कप के स्कूप भरना पूछता है कि कितने समाते हैं, तो भाग: 3 ÷ 1/4 = 12।"
+     },
+     "alt": {
+      "en": "Top bar: a cup in eighths with 3/4 shaded blue; half of the shaded part fills orange and is labelled 3/8, with the line 1/2 × 3/4 = 3/8 cup, part of an amount: multiply. Bottom bar: 3 cups split by thick lines into 3 wholes, each holding 4 teal quarter-cup blocks, 12 in all, with the line 3 ÷ 1/4 = 12, how many fit: divide. A box: \"of\" a quantity, multiply; \"how many … in\", divide.",
+      "hi": "ऊपर की पट्टी: आठवें हिस्सों में एक कप, 3/4 नीला; रंगे हिस्से का आधा नारंगी, उस पर 3/8, और लाइन 1/2 × 3/4 = 3/8 कप, किसी मात्रा का हिस्सा: गुणा। नीचे की पट्टी: मोटी लकीरों से 3 पूरों में बँटे 3 कप, हर एक में 4 हरे चौथाई-कप ब्लॉक, कुल 12, और लाइन 3 ÷ 1/4 = 12, कितने समाते हैं: भाग। बॉक्स: मात्रा \"का\", गुणा; \"… में कितने\", भाग।"
+     },
+     "notice": [
+      {
+       "en": "Ask what the question wants: a part of something, or a count of pieces.",
+       "hi": "पूछो कि सवाल क्या चाहता है: किसी चीज़ का हिस्सा, या टुकड़ों की गिनती।"
+      },
+      {
+       "en": "Check the size: a part is smaller; a count of small pieces is bigger.",
+       "hi": "साइज़ जाँचो: हिस्सा छोटा होता है; छोटे टुकड़ों की गिनती बड़ी।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Riya needs half of 3/4 cup of sugar, measured with a 1/8-cup scoop. How many scoops?",
+      "hi": "रिया को 3/4 कप चीनी का आधा चाहिए, 1/8 कप के स्कूप से नापकर। कितने स्कूप?"
+     },
+     "steps": [
+      {
+       "en": "Sugar needed: 1/2 × 3/4 = 3/8 cup.",
+       "hi": "ज़रूरी चीनी: 1/2 × 3/4 = 3/8 कप।"
+      },
+      {
+       "en": "Scoops: 3/8 ÷ 1/8 = 3/8 × 8 = 3.",
+       "hi": "स्कूप: 3/8 ÷ 1/8 = 3/8 × 8 = 3।"
+      }
+     ],
+     "answer": {
+      "en": "3/8 cup, which is 3 scoops.",
+      "hi": "3/8 कप, यानी 3 स्कूप।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A jug holds 2 1/4 litres. Glasses hold 3/8 litre each. How many glasses can be filled?",
+       "hi": "एक जग में 2 1/4 लीटर आता है। हर गिलास में 3/8 लीटर। कितने गिलास भरेंगे?"
+      },
+      "shown": [
+       {
+        "en": "How many glasses fit in the jug: divide 9/4 by 3/8.",
+        "hi": "जग में कितने गिलास समाते हैं: 9/4 को 3/8 से भाग दो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch08-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the number of glasses is…",
+        "hi": "तो गिलासों की गिनती है…"
+       },
+       "options": [
+        {
+         "en": "27/32",
+         "hi": "27/32"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "2 5/8",
+         "hi": "2 5/8"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That multiplies.",
+         "hi": "यह गुणा है।"
+        },
+        {
+         "en": "Right. 9/4 × 8/3 = 6.",
+         "hi": "सही। 9/4 × 8/3 = 6।"
+        },
+        {
+         "en": "Divide, do not add.",
+         "hi": "भाग दो, जोड़ो मत।"
+        },
+        {
+         "en": "9/4 × 8/3 = 72/12.",
+         "hi": "9/4 × 8/3 = 72/12।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch08-which-op",
+     "before": {
+      "en": "Sort each problem as multiply or divide, then check one answer by its size.",
+      "hi": "हर सवाल को गुणा या भाग में छाँटो, फिर एक उत्तर को उसके साइज़ से जाँचो।"
+     },
+     "after": {
+      "en": "Problems asking for a part of an amount needed multiplying; problems asking how many fit needed dividing.",
+      "hi": "किसी मात्रा का हिस्सा पूछने वाले सवालों में गुणा चाहिए था; कितने समाते हैं पूछने वालों में भाग।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch08-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 5 km trail; Arjun has walked 2/5 of it. Which gives the distance walked?",
+       "hi": "5 km का रास्ता; अर्जुन ने उसका 2/5 चल लिया। चली दूरी कौन-सा देता है?"
+      },
+      "options": [
+       {
+        "en": "5 ÷ 2/5 = 12 1/2 km",
+        "hi": "5 ÷ 2/5 = 12 1/2 km"
+       },
+       {
+        "en": "5 − 2/5 = 4 3/5 km",
+        "hi": "5 − 2/5 = 4 3/5 km"
+       },
+       {
+        "en": "2/5 × 5 = 2 km",
+        "hi": "2/5 × 5 = 2 km"
+       },
+       {
+        "en": "5 + 2/5 = 5 2/5 km",
+        "hi": "5 + 2/5 = 5 2/5 km"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "He cannot walk more than 5 km of it.",
+        "hi": "वह 5 km से ज़्यादा नहीं चल सकता।"
+       },
+       {
+        "en": "That subtracts a fraction, not a part.",
+        "hi": "यह भिन्न घटाता है, हिस्सा नहीं।"
+       },
+       {
+        "en": "Right: part of an amount.",
+        "hi": "सही: मात्रा का हिस्सा।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "\"2/5 of\" means multiply.",
+      "hi": "\"का 2/5\" यानी गुणा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If a problem has the word \"of\" and a fraction, always divide.",
+      "hi": "सवाल में \"का\" और भिन्न हो तो हमेशा भाग दो।"
+     },
+     "right": {
+      "en": "\"A fraction of an amount\" means multiply, and a size check confirms it.",
+      "hi": "\"मात्रा का भिन्न\" यानी गुणा, और साइज़ की जाँच पक्का करती है।"
+     },
+     "why": {
+      "en": "2/5 of 5 km is 2 km; dividing would give 12 1/2 km, more than the whole trail.",
+      "hi": "5 km का 2/5 है 2 km; भाग से 12 1/2 km आता, पूरे रास्ते से ज़्यादा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Fraction of an amount: multiply.",
+       "hi": "मात्रा का भिन्न: गुणा।"
+      },
+      {
+       "en": "How many pieces fit, or sharing equally: divide.",
+       "hi": "कितने टुकड़े समाते हैं, या बराबर बाँटना: भाग।"
+      },
+      {
+       "en": "Draw a bar model when unsure.",
+       "hi": "शक हो तो बार मॉडल बनाओ।"
+      },
+      {
+       "en": "Check the size of the answer.",
+       "hi": "उत्तर का साइज़ जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Half of 3/4 cup is 1/2 × 3/4 = 3/8 cup. With a 1/8-cup scoop that is 3/8 ÷ 1/8 = 3 scoops: first a multiplication, then a division.",
+      "hi": "3/4 कप का आधा = 1/2 × 3/4 = 3/8 कप। 1/8 कप के स्कूप से यह 3/8 ÷ 1/8 = 3 स्कूप: पहले गुणा, फिर भाग।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Multiplying by a fraction takes a part of an amount and divides by a fraction counts how many pieces fit. The area model and number line explain the rules: multiply tops and bottoms, and divide by multiplying by the reciprocal. Factors less than 1 shrink a product, and divisors less than 1 grow a quotient.",
+      "hi": "भिन्न से गुणा किसी मात्रा का हिस्सा लेता है और भिन्न से भाग गिनता है कि कितने टुकड़े समाते हैं। क्षेत्रफल मॉडल और संख्या रेखा नियम समझाते हैं: ऊपर और नीचे गुणा करो, और व्युत्क्रम से गुणा करके भाग दो। 1 से कम गुणक गुणनफल छोटा करते हैं, और 1 से कम भाजक भागफल बड़ा।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch08-q048",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "\"How many 1/3 m pieces can be cut from 4 m?\" needs…",
+       "hi": "\"4 m से 1/3 m के कितने टुकड़े कटेंगे?\" में चाहिए…"
+      },
+      "options": [
+       {
+        "en": "4 × 1/3",
+        "hi": "4 × 1/3"
+       },
+       {
+        "en": "4 − 1/3",
+        "hi": "4 − 1/3"
+       },
+       {
+        "en": "1/3 ÷ 4",
+        "hi": "1/3 ÷ 4"
+       },
+       {
+        "en": "4 ÷ 1/3",
+        "hi": "4 ÷ 1/3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a third of 4 m.",
+        "hi": "यह 4 m का तिहाई है।"
+       },
+       {
+        "en": "That removes one piece.",
+        "hi": "यह एक टुकड़ा हटाता है।"
+       },
+       {
+        "en": "The other way round.",
+        "hi": "उलटा।"
+       },
+       {
+        "en": "Right: how many fit. (12)",
+        "hi": "सही: कितने समाते हैं। (12)"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q049",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "\"What is 2/3 of 18 apples?\" needs…",
+       "hi": "\"18 सेबों का 2/3 कितना?\" में चाहिए…"
+      },
+      "options": [
+       {
+        "en": "2/3 × 18",
+        "hi": "2/3 × 18"
+       },
+       {
+        "en": "18 ÷ 2/3",
+        "hi": "18 ÷ 2/3"
+       },
+       {
+        "en": "18 + 2/3",
+        "hi": "18 + 2/3"
+       },
+       {
+        "en": "2/3 ÷ 18",
+        "hi": "2/3 ÷ 18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: part of an amount. (12)",
+        "hi": "सही: मात्रा का हिस्सा। (12)"
+       },
+       {
+        "en": "That gives 27, more than 18.",
+        "hi": "इससे 27 आता है, 18 से ज़्यादा।"
+       },
+       {
+        "en": "\"Of\" means multiply.",
+        "hi": "\"का\" यानी गुणा।"
+       },
+       {
+        "en": "\"Of\" means multiply.",
+        "hi": "\"का\" यानी गुणा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A car uses 3/4 litre of petrol every 10 km. How much does it use for 40 km?",
+       "hi": "एक कार 10 km में 3/4 लीटर पेट्रोल लेती है। 40 km में कितना?"
+      },
+      "options": [
+       {
+        "en": "3/16 litre",
+        "hi": "3/16 लीटर"
+       },
+       {
+        "en": "3 litres",
+        "hi": "3 लीटर"
+       },
+       {
+        "en": "30 litres",
+        "hi": "30 लीटर"
+       },
+       {
+        "en": "4 3/4 litres",
+        "hi": "4 3/4 लीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That divides by 4.",
+        "hi": "यह 4 से भाग है।"
+       },
+       {
+        "en": "Right. 4 × 3/4.",
+        "hi": "सही। 4 × 3/4।"
+       },
+       {
+        "en": "40 × 3/4 treats it as per km.",
+        "hi": "40 × 3/4 इसे हर km का मान लेता है।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "5 friends share 2 1/2 pizzas equally. How much does each get?",
+       "hi": "5 दोस्त 2 1/2 पिज़्ज़ा बराबर बाँटते हैं। हर एक को कितना?"
+      },
+      "options": [
+       {
+        "en": "12 1/2 pizzas",
+        "hi": "12 1/2 पिज़्ज़ा"
+       },
+       {
+        "en": "2 pizzas",
+        "hi": "2 पिज़्ज़ा"
+       },
+       {
+        "en": "1/2 pizza",
+        "hi": "1/2 पिज़्ज़ा"
+       },
+       {
+        "en": "5/2 pizza",
+        "hi": "5/2 पिज़्ज़ा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "There is not enough for 2 each.",
+        "hi": "हर एक को 2 के लिए काफ़ी नहीं।"
+       },
+       {
+        "en": "Right. 5/2 ÷ 5.",
+        "hi": "सही। 5/2 ÷ 5।"
+       },
+       {
+        "en": "Share among 5.",
+        "hi": "5 में बाँटो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 3/4 kg bag of dal is split into packets of 1/8 kg. How many packets?",
+       "hi": "3/4 kg दाल का थैला 1/8 kg के पैकेटों में बँटता है। कितने पैकेट?"
+      },
+      "options": [
+       {
+        "en": "3/32",
+        "hi": "3/32"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "There is only 3/4 kg.",
+        "hi": "सिर्फ़ 3/4 kg है।"
+       },
+       {
+        "en": "3/4 ÷ 1/8 = 6.",
+        "hi": "3/4 ÷ 1/8 = 6।"
+       },
+       {
+        "en": "Right. 3/4 × 8.",
+        "hi": "सही। 3/4 × 8।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Diya reads 1/4 of a 120-page book on Monday and 1/3 of the rest on Tuesday. How many pages on Tuesday?",
+       "hi": "दीया सोमवार को 120 पन्नों की किताब का 1/4 पढ़ती है और मंगलवार को बाक़ी का 1/3। मंगलवार को कितने पन्ने?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Rest is 90; 1/3 of 90.",
+        "hi": "सही। बाक़ी 90; 90 का 1/3।"
+       },
+       {
+        "en": "That is 1/3 of 120, not of the rest.",
+        "hi": "यह 120 का 1/3 है, बाक़ी का नहीं।"
+       },
+       {
+        "en": "That is the rest.",
+        "hi": "यह बाक़ी है।"
+       },
+       {
+        "en": "Monday took 30 pages first.",
+        "hi": "सोमवार ने पहले 30 पन्ने लिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which answer is surely wrong by its size? \"3/5 of 40 kg of rice\"",
+       "hi": "साइज़ से कौन-सा उत्तर पक्का ग़लत है? \"40 kg चावल का 3/5\""
+      },
+      "options": [
+       {
+        "en": "24 kg",
+        "hi": "24 kg"
+       },
+       {
+        "en": "66 2/3 kg",
+        "hi": "66 2/3 kg"
+       },
+       {
+        "en": "Both are fine",
+        "hi": "दोनों ठीक"
+       },
+       {
+        "en": "Neither can be checked",
+        "hi": "कोई जाँचा नहीं जा सकता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the right answer.",
+        "hi": "यह सही उत्तर है।"
+       },
+       {
+        "en": "Right: a part cannot exceed 40 kg.",
+        "hi": "सही: हिस्सा 40 kg से ज़्यादा नहीं हो सकता।"
+       },
+       {
+        "en": "66 2/3 is more than the whole.",
+        "hi": "66 2/3 पूरे से ज़्यादा है।"
+       },
+       {
+        "en": "Size checks it.",
+        "hi": "साइज़ जाँचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch08-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ana works out \"how many 1/2 L bottles fill from 6 L\" as 6 × 1/2 = 3. Is she right?",
+       "hi": "आना \"6 L से 1/2 L की कितनी बोतलें भरेंगी\" को 6 × 1/2 = 3 निकालती है। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "No: it is 6 1/2",
+        "hi": "नहीं: यह 6 1/2"
+       },
+       {
+        "en": "No: divide, 6 ÷ 1/2 = 12",
+        "hi": "नहीं: भाग दो, 6 ÷ 1/2 = 12"
+       },
+       {
+        "en": "No: it is 1/12",
+        "hi": "नहीं: यह 1/12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 bottles hold only 1 1/2 L.",
+        "hi": "3 बोतलों में सिर्फ़ 1 1/2 L।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       },
+       {
+        "en": "Right: two bottles per litre.",
+        "hi": "सही: हर लीटर में दो बोतलें।"
+       },
+       {
+        "en": "Upside down.",
+        "hi": "उलटा।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch08-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "7 × 3/5 = ?",
+     "hi": "7 × 3/5 = ?"
+    },
+    "options": [
+     {
+      "en": "21/35",
+      "hi": "21/35"
+     },
+     {
+      "en": "7 3/5",
+      "hi": "7 3/5"
+     },
+     {
+      "en": "3/35",
+      "hi": "3/35"
+     },
+     {
+      "en": "4 1/5",
+      "hi": "4 1/5"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Keep the denominator 5.",
+      "hi": "हर 5 ही रखो।"
+     },
+     {
+      "en": "Multiply, do not add.",
+      "hi": "गुणा करो, जोड़ो मत।"
+     },
+     {
+      "en": "That divides by 7.",
+      "hi": "यह 7 से भाग है।"
+     },
+     {
+      "en": "Right. 21/5.",
+      "hi": "सही। 21/5।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "3/8 of 32 = ?",
+     "hi": "32 का 3/8 = ?"
+    },
+    "options": [
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "96",
+      "hi": "96"
+     },
+     {
+      "en": "85 1/3",
+      "hi": "85 1/3"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 1/8 of 32 is 4.",
+      "hi": "सही। 32 का 1/8 है 4।"
+     },
+     {
+      "en": "That is 1/8.",
+      "hi": "यह 1/8 है।"
+     },
+     {
+      "en": "That is 3 × 32.",
+      "hi": "यह 3 × 32 है।"
+     },
+     {
+      "en": "That is 32 ÷ 3/8.",
+      "hi": "यह 32 ÷ 3/8 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "2/3 × 3/7 = ?",
+     "hi": "2/3 × 3/7 = ?"
+    },
+    "options": [
+     {
+      "en": "5/10",
+      "hi": "5/10"
+     },
+     {
+      "en": "2/7",
+      "hi": "2/7"
+     },
+     {
+      "en": "14/9",
+      "hi": "14/9"
+     },
+     {
+      "en": "6/10",
+      "hi": "6/10"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Multiply, do not add.",
+      "hi": "गुणा करो, जोड़ो मत।"
+     },
+     {
+      "en": "Right. 6/21 = 2/7.",
+      "hi": "सही। 6/21 = 2/7।"
+     },
+     {
+      "en": "That divides.",
+      "hi": "यह भाग है।"
+     },
+     {
+      "en": "Multiply the denominators.",
+      "hi": "हर का गुणा करो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "1 1/3 × 3/8 = ?",
+     "hi": "1 1/3 × 3/8 = ?"
+    },
+    "options": [
+     {
+      "en": "1 1/8",
+      "hi": "1 1/8"
+     },
+     {
+      "en": "3/24",
+      "hi": "3/24"
+     },
+     {
+      "en": "1/2",
+      "hi": "1/2"
+     },
+     {
+      "en": "32/9",
+      "hi": "32/9"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Change 1 1/3 to 4/3 first.",
+      "hi": "पहले 1 1/3 को 4/3 बनाओ।"
+     },
+     {
+      "en": "Use 4/3, not 1/3.",
+      "hi": "1/3 नहीं, 4/3 लो।"
+     },
+     {
+      "en": "Right. 4/3 × 3/8 = 1/2.",
+      "hi": "सही। 4/3 × 3/8 = 1/2।"
+     },
+     {
+      "en": "That divides.",
+      "hi": "यह भाग है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "9 ÷ 3/4 = ?",
+     "hi": "9 ÷ 3/4 = ?"
+    },
+    "options": [
+     {
+      "en": "6 3/4",
+      "hi": "6 3/4"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That multiplies.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "That is 9 ÷ 3.",
+      "hi": "यह 9 ÷ 3 है।"
+     },
+     {
+      "en": "That is 9 × 4.",
+      "hi": "यह 9 × 4 है।"
+     },
+     {
+      "en": "Right. 9 × 4/3.",
+      "hi": "सही। 9 × 4/3।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "5/6 ÷ 5/12 = ?",
+     "hi": "5/6 ÷ 5/12 = ?"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "1/2",
+      "hi": "1/2"
+     },
+     {
+      "en": "25/72",
+      "hi": "25/72"
+     },
+     {
+      "en": "12/6",
+      "hi": "12/6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 5/6 × 12/5.",
+      "hi": "सही। 5/6 × 12/5।"
+     },
+     {
+      "en": "Flip the divisor.",
+      "hi": "भाजक उलटो।"
+     },
+     {
+      "en": "That multiplies.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "Right value 2, but simplify it.",
+      "hi": "मान 2 सही, पर छोटा करो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q062",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The reciprocal of 7 is…",
+     "hi": "7 का व्युत्क्रम है…"
+    },
+    "options": [
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "1/7",
+      "hi": "1/7"
+     },
+     {
+      "en": "−7",
+      "hi": "−7"
+     },
+     {
+      "en": "0.7",
+      "hi": "0.7"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the same number.",
+      "hi": "यह वही संख्या है।"
+     },
+     {
+      "en": "Right. 7 = 7/1, flipped.",
+      "hi": "सही। 7 = 7/1, उलटा।"
+     },
+     {
+      "en": "Not the negative.",
+      "hi": "ऋणात्मक नहीं।"
+     },
+     {
+      "en": "That is 7 ÷ 10.",
+      "hi": "यह 7 ÷ 10 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q063",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is the largest?",
+     "hi": "सबसे बड़ा कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "8 × 1/2",
+      "hi": "8 × 1/2"
+     },
+     {
+      "en": "8 × 1",
+      "hi": "8 × 1"
+     },
+     {
+      "en": "8 ÷ 1/2",
+      "hi": "8 ÷ 1/2"
+     },
+     {
+      "en": "8 ÷ 2",
+      "hi": "8 ÷ 2"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is 4.",
+      "hi": "यह 4 है।"
+     },
+     {
+      "en": "That is 8.",
+      "hi": "यह 8 है।"
+     },
+     {
+      "en": "Right: 16.",
+      "hi": "सही: 16।"
+     },
+     {
+      "en": "That is 4.",
+      "hi": "यह 4 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q064",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Without working out: 3/7 × 5/9 is…",
+     "hi": "हल किए बिना: 3/7 × 5/9 है…"
+    },
+    "options": [
+     {
+      "en": "more than both",
+      "hi": "दोनों से ज़्यादा"
+     },
+     {
+      "en": "between them",
+      "hi": "दोनों के बीच"
+     },
+     {
+      "en": "equal to 1",
+      "hi": "1 के बराबर"
+     },
+     {
+      "en": "less than both 3/7 and 5/9",
+      "hi": "3/7 और 5/9 दोनों से कम"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both factors are less than 1.",
+      "hi": "दोनों गुणक 1 से कम।"
+     },
+     {
+      "en": "It is less than both.",
+      "hi": "यह दोनों से कम है।"
+     },
+     {
+      "en": "They are not reciprocals.",
+      "hi": "ये व्युत्क्रम नहीं।"
+     },
+     {
+      "en": "Right: both are less than 1.",
+      "hi": "सही: दोनों 1 से कम।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q065",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the area model of 3/5 × 2/3, the overlap has how many of the 15 small parts?",
+     "hi": "3/5 × 2/3 के क्षेत्रफल मॉडल में 15 छोटे हिस्सों में से साझा हिस्से में कितने?"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 3 × 2.",
+      "hi": "सही: 3 × 2।"
+     },
+     {
+      "en": "Multiply the numerators.",
+      "hi": "अंश का गुणा करो।"
+     },
+     {
+      "en": "That is the whole square.",
+      "hi": "यह पूरा वर्ग है।"
+     },
+     {
+      "en": "3 × 2 = 6.",
+      "hi": "3 × 2 = 6।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A 2 1/4 m plank is cut into pieces of 3/4 m. How many pieces?",
+     "hi": "2 1/4 m का तख़्ता 3/4 m के टुकड़ों में कटता है। कितने टुकड़े?"
+    },
+    "options": [
+     {
+      "en": "1 11/16",
+      "hi": "1 11/16"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That multiplies.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "Right. 9/4 × 4/3.",
+      "hi": "सही। 9/4 × 4/3।"
+     },
+     {
+      "en": "9/4 ÷ 3/4 = 3.",
+      "hi": "9/4 ÷ 3/4 = 3।"
+     },
+     {
+      "en": "Only 9/4 m.",
+      "hi": "सिर्फ़ 9/4 m।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A number is multiplied by 5/4. Is the result bigger or smaller than the number (for numbers above 0)?",
+     "hi": "एक संख्या को 5/4 से गुणा किया। नतीजा संख्या से बड़ा है या छोटा (0 से बड़ी संख्याओं के लिए)?"
+    },
+    "options": [
+     {
+      "en": "smaller",
+      "hi": "छोटा"
+     },
+     {
+      "en": "the same",
+      "hi": "वही"
+     },
+     {
+      "en": "bigger",
+      "hi": "बड़ा"
+     },
+     {
+      "en": "it depends on the number",
+      "hi": "संख्या पर निर्भर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "5/4 is more than 1.",
+      "hi": "5/4, 1 से ज़्यादा।"
+     },
+     {
+      "en": "Only × 1 keeps it.",
+      "hi": "सिर्फ़ × 1 वही रखता है।"
+     },
+     {
+      "en": "Right: 5/4 is more than 1.",
+      "hi": "सही: 5/4, 1 से ज़्यादा।"
+     },
+     {
+      "en": "For numbers above 0 it always grows.",
+      "hi": "0 से बड़ी संख्याओं के लिए हमेशा बढ़ता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which situation needs division?",
+     "hi": "किस स्थिति में भाग चाहिए?"
+    },
+    "options": [
+     {
+      "en": "2/5 of 4 kg of flour",
+      "hi": "4 kg आटे का 2/5"
+     },
+     {
+      "en": "4 bags of 2/5 kg each",
+      "hi": "2/5 kg के 4 थैले"
+     },
+     {
+      "en": "Half of 2/5 kg",
+      "hi": "2/5 kg का आधा"
+     },
+     {
+      "en": "How many 2/5 kg bags from 4 kg of flour",
+      "hi": "4 kg आटे से 2/5 kg के कितने थैले"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is multiplication.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "That is multiplication.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "That is multiplication.",
+      "hi": "यह गुणा है।"
+     },
+     {
+      "en": "Right: how many fit. (10)",
+      "hi": "सही: कितने समाते हैं। (10)"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-q069",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "To divide by a fraction, you…",
+     "hi": "भिन्न से भाग देने के लिए तुम…"
+    },
+    "options": [
+     {
+      "en": "multiply by its reciprocal",
+      "hi": "उसके व्युत्क्रम से गुणा करते हो"
+     },
+     {
+      "en": "divide tops and bottoms",
+      "hi": "ऊपर और नीचे भाग देते हो"
+     },
+     {
+      "en": "find a common denominator and add",
+      "hi": "बराबर हर बनाकर जोड़ते हो"
+     },
+     {
+      "en": "flip the first fraction",
+      "hi": "पहला भिन्न उलटते हो"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Use the reciprocal.",
+      "hi": "व्युत्क्रम लो।"
+     },
+     {
+      "en": "That is addition.",
+      "hi": "यह जोड़ है।"
+     },
+     {
+      "en": "Flip the divisor.",
+      "hi": "भाजक उलटो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Kabir's school garden is 3/4 of an acre. 2/3 of the garden grows vegetables, and 1/2 of the vegetable part grows tomatoes.",
+     "hi": "कबीर के स्कूल का बग़ीचा 3/4 एकड़ है। बग़ीचे के 2/3 में सब्ज़ियाँ हैं, और सब्ज़ी वाले हिस्से के 1/2 में टमाटर।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How much land grows vegetables?",
+       "hi": "सब्ज़ियाँ कितनी ज़मीन में हैं?"
+      },
+      "options": [
+       {
+        "en": "5/7 acre",
+        "hi": "5/7 एकड़"
+       },
+       {
+        "en": "1/2 acre",
+        "hi": "1/2 एकड़"
+       },
+       {
+        "en": "9/8 acre",
+        "hi": "9/8 एकड़"
+       },
+       {
+        "en": "2/3 acre",
+        "hi": "2/3 एकड़"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       },
+       {
+        "en": "Right: 2/3 × 3/4.",
+        "hi": "सही: 2/3 × 3/4।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       },
+       {
+        "en": "That is the fraction of the garden, not acres.",
+        "hi": "यह बग़ीचे का भिन्न है, एकड़ नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How much land grows tomatoes?",
+       "hi": "टमाटर कितनी ज़मीन में हैं?"
+      },
+      "options": [
+       {
+        "en": "1/2 acre",
+        "hi": "1/2 एकड़"
+       },
+       {
+        "en": "3/8 acre",
+        "hi": "3/8 एकड़"
+       },
+       {
+        "en": "1/4 acre",
+        "hi": "1/4 एकड़"
+       },
+       {
+        "en": "1 acre",
+        "hi": "1 एकड़"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Take half of the vegetable part.",
+        "hi": "सब्ज़ी वाले हिस्से का आधा लो।"
+       },
+       {
+        "en": "That is half of the whole garden.",
+        "hi": "यह पूरे बग़ीचे का आधा है।"
+       },
+       {
+        "en": "Right: 1/2 × 1/2.",
+        "hi": "सही: 1/2 × 1/2।"
+       },
+       {
+        "en": "The garden is only 3/4 acre.",
+        "hi": "बग़ीचा सिर्फ़ 3/4 एकड़ है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-c071",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A bottle holds 1 1/2 litres of juice. Tara pours it into glasses that hold 1/4 litre each.",
+     "hi": "एक बोतल में 1 1/2 लीटर जूस है। तारा इसे 1/4 लीटर वाले गिलासों में डालती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many glasses can she fill?",
+       "hi": "वह कितने गिलास भर सकती है?"
+      },
+      "options": [
+       {
+        "en": "3/8",
+        "hi": "3/8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1 3/4",
+        "hi": "1 3/4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That multiplies.",
+        "hi": "यह गुणा है।"
+       },
+       {
+        "en": "1 1/2 litres hold more than 4 glasses.",
+        "hi": "1 1/2 लीटर में 4 से ज़्यादा गिलास।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       },
+       {
+        "en": "Right: 3/2 × 4.",
+        "hi": "सही: 3/2 × 4।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "She drinks 2/3 of one glass. How much juice is that?",
+       "hi": "वह एक गिलास का 2/3 पीती है। वह कितना जूस है?"
+      },
+      "options": [
+       {
+        "en": "1/6 litre",
+        "hi": "1/6 लीटर"
+       },
+       {
+        "en": "3/8 litre",
+        "hi": "3/8 लीटर"
+       },
+       {
+        "en": "2/3 litre",
+        "hi": "2/3 लीटर"
+       },
+       {
+        "en": "11/12 litre",
+        "hi": "11/12 लीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2/3 × 1/4.",
+        "hi": "सही: 2/3 × 1/4।"
+       },
+       {
+        "en": "That divides.",
+        "hi": "यह भाग है।"
+       },
+       {
+        "en": "It is 2/3 of a quarter litre.",
+        "hi": "यह चौथाई लीटर का 2/3 है।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-c072",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Dev says: \"When I multiply 12 by a fraction, I always get less than 12, and when I divide 12 by a fraction, I always get more than 12.\"",
+     "hi": "देव कहता है: \"जब मैं 12 को भिन्न से गुणा करता हूँ, हमेशा 12 से कम मिलता है, और जब भिन्न से भाग देता हूँ, हमेशा 12 से ज़्यादा।\""
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is 12 × 3/2?",
+       "hi": "12 × 3/2 क्या है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 12 × 2/3.",
+        "hi": "यह 12 × 2/3 है।"
+       },
+       {
+        "en": "Right: more than 12.",
+        "hi": "सही: 12 से ज़्यादा।"
+       },
+       {
+        "en": "That is 12 × 2.",
+        "hi": "यह 12 × 2 है।"
+       },
+       {
+        "en": "That is 12 × 1/2.",
+        "hi": "यह 12 × 1/2 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "So when is Dev right?",
+       "hi": "तो देव कब सही है?"
+      },
+      "options": [
+       {
+        "en": "Always",
+        "hi": "हमेशा"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       },
+       {
+        "en": "Only for fractions less than 1",
+        "hi": "सिर्फ़ 1 से कम भिन्नों के लिए"
+       },
+       {
+        "en": "Only for 12",
+        "hi": "सिर्फ़ 12 के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 × 3/2 = 18.",
+        "hi": "12 × 3/2 = 18।"
+       },
+       {
+        "en": "12 × 1/2 = 6 fits his rule.",
+        "hi": "12 × 1/2 = 6 उसके नियम में बैठता है।"
+       },
+       {
+        "en": "Right: 3/2 breaks his rule.",
+        "hi": "सही: 3/2 उसका नियम तोड़ता है।"
+       },
+       {
+        "en": "It depends on the fraction, not 12.",
+        "hi": "यह भिन्न पर निर्भर है, 12 पर नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Use an area model to explain why 2/3 × 3/4 = 1/2.",
+     "hi": "क्षेत्रफल मॉडल से समझाओ कि 2/3 × 3/4 = 1/2 क्यों।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Cut a square into 4 columns and shade 3 (3/4). Cut it into 3 rows and take 2 (2/3 of it). There are 12 small parts and the overlap has 2 × 3 = 6, so 6/12 = 1/2.",
+     "hi": "एक वर्ग को 4 कॉलम में काटकर 3 रंगो (3/4)। उसे 3 लाइनों में काटकर 2 लो (उसका 2/3)। 12 छोटे हिस्से हैं और साझा हिस्से में 2 × 3 = 6, तो 6/12 = 1/2।"
+    },
+    "rubric": [
+     {
+      "en": "Correct grid of 12",
+      "hi": "12 की सही ग्रिड"
+     },
+     {
+      "en": "Overlap 6 of 12 = 1/2",
+      "hi": "साझा 12 में 6 = 1/2"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-s074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why 2 ÷ 1/3 = 6 using \"how many fit\".",
+     "hi": "\"कितने समाते हैं\" से समझाओ कि 2 ÷ 1/3 = 6 क्यों।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "2 ÷ 1/3 asks how many thirds fit in 2. Each whole has 3 thirds, so 2 wholes have 6 thirds. This is the same as 2 × 3, the reciprocal of 1/3.",
+     "hi": "2 ÷ 1/3 पूछता है कि 2 में कितने तिहाई समाते हैं। हर पूरे में 3 तिहाई, तो 2 पूरों में 6 तिहाई। यह 2 × 3 जैसा है, 1/3 का व्युत्क्रम।"
+    },
+    "rubric": [
+     {
+      "en": "Counts thirds in 2",
+      "hi": "2 में तिहाई गिने"
+     },
+     {
+      "en": "Links to × 3",
+      "hi": "× 3 से जोड़ा"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch08-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Zoya says 3/4 ÷ 1/2 = 3/8. Check her answer with a size argument and give the correct value.",
+     "hi": "ज़ोया कहती है 3/4 ÷ 1/2 = 3/8। साइज़ के तर्क से उसका उत्तर जाँचो और सही मान दो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Dividing by 1/2 asks how many halves fit in 3/4; since 3/4 is more than 1/2, the answer must be more than 1, so 3/8 is wrong. 3/4 ÷ 1/2 = 3/4 × 2 = 3/2 = 1 1/2. She multiplied instead of dividing.",
+     "hi": "1/2 से भाग पूछता है कि 3/4 में कितने आधे समाते हैं; 3/4, 1/2 से ज़्यादा है, तो उत्तर 1 से ज़्यादा होना चाहिए, तो 3/8 ग़लत है। 3/4 ÷ 1/2 = 3/4 × 2 = 3/2 = 1 1/2। उसने भाग की जगह गुणा किया।"
+    },
+    "rubric": [
+     {
+      "en": "Size argument: answer must exceed 1",
+      "hi": "साइज़ का तर्क: उत्तर 1 से ज़्यादा"
+     },
+     {
+      "en": "Correct value 1 1/2",
+      "hi": "सही मान 1 1/2"
+     },
+     {
+      "en": "Names the mistake",
+      "hi": "ग़लती बताई"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp108"
+ }
+}

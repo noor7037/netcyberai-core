@@ -32,8 +32,10 @@
   {
    "n": "12.4",
    "title": "Antakshari with yoga words; words from a letter grid",
-   "labs": [],
-   "why_no_lab": "A group game played aloud in class"
+   "labs": [
+    "c06-english-fepr1-ch12-chain"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "12.5",
@@ -216,10 +218,19 @@
     {
      "kind": "do",
      "target": "left:june",
-     "expect": "all-matched",
+     "expect": "matched:june",
      "say": {
       "en": "Match the rest of the pairs.",
       "hi": "बाकी जोड़े मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now join the rest of the pairs.",
+      "hi": "अब बाक़ी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -681,6 +692,209 @@
      "say": {
       "en": "Write your own short article on The Benefits of Sports or The Benefits of Sleep, in four short paragraphs.",
       "hi": "अपना छोटा लेख लिखो: खेलों के लाभ या नींद के लाभ, चार छोटे अनुच्छेदों में।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch12-chain",
+   "topic": "12.4",
+   "template": "sort",
+   "title": {
+    "en": "Which word can come next?",
+    "hi": "अगला शब्द कौन-सा आ सकता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "yes",
+      "label": {
+       "en": "Can follow ASANA",
+       "hi": "ASANA के बाद आ सकता है"
+      }
+     },
+     {
+      "id": "no",
+      "label": {
+       "en": "Cannot follow ASANA",
+       "hi": "ASANA के बाद नहीं आ सकता"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "ankle",
+       "hi": "ankle"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "ASANA ends in A, and ankle starts with A.",
+       "hi": "ASANA, A पर ख़त्म होता है, और ankle, A से शुरू होता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "breath",
+       "hi": "breath"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Breath starts with B, not A.",
+       "hi": "breath, B से शुरू होता है, A से नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "arm",
+       "hi": "arm"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Arm starts with A, the last letter of ASANA.",
+       "hi": "arm, A से शुरू होता है, जो ASANA का आख़िरी अक्षर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "pose",
+       "hi": "pose"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Pose starts with P.",
+       "hi": "pose, P से शुरू होता है।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "air",
+       "hi": "air"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Air starts with A.",
+       "hi": "air, A से शुरू होता है।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "mat",
+       "hi": "mat"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Mat starts with M.",
+       "hi": "mat, M से शुरू होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the first card, then tap the group it belongs to.",
+      "hi": "पहला कार्ड छुओ, फिर उसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In antakshari, which letter of ASANA decides the next word?",
+      "hi": "अंताक्षरी में ASANA का कौन-सा अक्षर अगला शब्द तय करता है?"
+     },
+     "options": [
+      {
+       "id": "last",
+       "en": "The last letter, A",
+       "hi": "आख़िरी अक्षर, A"
+      },
+      {
+       "id": "first",
+       "en": "The first letter, A",
+       "hi": "पहला अक्षर, A"
+      },
+      {
+       "id": "any",
+       "en": "Any letter in it",
+       "hi": "उसका कोई भी अक्षर"
+      }
+     ],
+     "answer": "last"
+    },
+    {
+     "kind": "do",
+     "target": "card:b",
+     "expect": "correct:b",
+     "say": {
+      "en": "Place the card breath.",
+      "hi": "कार्ड breath रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Antakshari chains words by their last letter: each new word must start with the letter the last word ended with. So the game is won by watching letters, not meanings.",
+      "hi": "अंताक्षरी में शब्द आख़िरी अक्षर से जुड़ते हैं: हर नया शब्द उसी अक्षर से शुरू होना चाहिए जिस पर पिछला शब्द ख़त्म हुआ। इसलिए खेल अक्षरों पर ध्यान देने से जीता जाता है, अर्थ से नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word can follow YOGA?",
+        "hi": "YOGA के बाद कौन-सा शब्द आ सकता है?"
+       },
+       "options": [
+        "asana",
+        "yoga",
+        "breathe"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "YOGA ends in A, and asana starts with A.",
+        "hi": "YOGA, A पर ख़त्म होता है, और asana, A से शुरू होता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The next word must start with A, not Y.",
+         "hi": "अगला शब्द A से शुरू होना चाहिए, Y से नहीं।"
+        },
+        {
+         "en": "Breathe starts with B, not A.",
+         "hi": "breathe, B से शुरू होता है, A से नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a chain of five yoga words, each starting with the last letter of the one before.",
+      "hi": "योग के पाँच शब्दों की एक कड़ी बनाओ, हर शब्द पिछले शब्द के आख़िरी अक्षर से शुरू हो।"
      }
     }
    ]

@@ -24,7 +24,7 @@ export default async function FamilyEnglishPage() {
   const live = switchOn(switches, 'voice_input') && page.consents.english_programme && page.consents.voice_practice && !!page.child && !isPrePrimary(page.child.classLevel);
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
-      <SubPageHeader back="/family" backLabel={t(lang, 'fam.nav.home')} kicker={t(lang, 'fam.english.course')} title={t(lang, 'fam.english.title')} />
+      <SubPageHeader back="/family/study" backLabel={t(lang, 'fam.tab.study')} kicker={t(lang, 'fam.english.course')} title={t(lang, 'fam.english.title')} />
       <main className="fam-page">
         {live && (
           <Link href="/family/english/live" data-live-entry className="fam-card fam-press fam-rise flex min-h-[64px] items-center gap-3 bg-white p-4 text-slate">

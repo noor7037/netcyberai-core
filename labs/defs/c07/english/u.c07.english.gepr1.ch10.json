@@ -32,8 +32,10 @@
   {
    "n": "10.4",
    "title": "Brackets, semicolons and colons",
-   "labs": [],
-   "why_no_lab": "These marks are learnt best by writing in a notebook, using the lesson's own sentences."
+   "labs": [
+    "c07-english-gepr1-ch10-punctuation"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "10.5",
@@ -46,7 +48,7 @@
   {
    "id": "c07-english-gepr1-ch10-story",
    "topic": "10.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "The tunnel story in order",
     "hi": "सुरंग की कहानी क्रम से"
@@ -54,7 +56,12 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "The tunnel story in order",
+     "hi": "सुरंग की कहानी क्रम से"
+    },
+    "cards": [
      {
       "id": "train",
       "text": {
@@ -109,11 +116,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:train",
+     "target": "card:train",
      "expect": "placed:train",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "Tap the event that comes first.",
+      "hi": "वो घटना छुओ जो सबसे पहले आती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:walk",
+     "expect": "placed:walk",
+     "say": {
+      "en": "Event 2: tap the card that comes next.",
+      "hi": "घटना 2: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:meet",
+     "expect": "placed:meet",
+     "say": {
+      "en": "Event 3: tap the card that comes next.",
+      "hi": "घटना 3: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:invite",
+     "expect": "placed:invite",
+     "say": {
+      "en": "Event 4: tap the card that comes next.",
+      "hi": "घटना 4: अगला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:sound",
+     "expect": "placed:sound",
+     "say": {
+      "en": "Event 5: tap the card that comes next.",
+      "hi": "घटना 5: अगला कार्ड छुओ।"
      }
     },
     {
@@ -143,20 +186,20 @@
     },
     {
      "kind": "do",
-     "target": "item:shout",
+     "target": "card:shout",
      "expect": "placed:shout",
      "say": {
-      "en": "Put the shouting card in place 6.",
-      "hi": "चिल्लाने वाला कार्ड स्थान 6 पर रखो।"
+      "en": "Event 6: tap it and check your guess.",
+      "hi": "घटना 6: उसे छुओ और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:mail",
+     "expect": "placed:mail",
      "say": {
-      "en": "Fill every place, then press Check.",
-      "hi": "सारे स्थान भरो, फिर जाँचो दबाओ।"
+      "en": "Event 7: tap the card that comes next.",
+      "hi": "घटना 7: अगला कार्ड छुओ।"
      }
     },
     {
@@ -255,7 +298,7 @@
   {
    "id": "c07-english-gepr1-ch10-sound-words",
    "topic": "10.2",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Sounds of the jungle and the train",
     "hi": "जंगल और रेलगाड़ी की आवाज़ें"
@@ -263,48 +306,60 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Sounds of the jungle and the train",
+     "hi": "जंगल और रेलगाड़ी की आवाज़ें"
+    },
+    "ask": {
+     "en": "Read the meaning on the card. Tap the word that has this meaning.",
+     "hi": "कार्ड पर लिखा मतलब पढ़ो। वो शब्द छुओ जिसका ये मतलब है।"
+    },
+    "bins": [
      {
       "id": "creaking",
-      "left": {
+      "label": {
        "en": "creaking",
        "hi": "creaking"
-      },
-      "right": {
-       "en": "a long, low sound of wood moving",
-       "hi": "लकड़ी के हिलने की लंबी, धीमी चरमराहट"
-      },
-      "why": {
-       "en": "'creaking' means a long, low sound of wood moving.",
-       "hi": "'creaking' का अर्थ है: लकड़ी के हिलने की लंबी, धीमी चरमराहट।"
       }
      },
      {
       "id": "chatter",
-      "left": {
+      "label": {
        "en": "chatter",
        "hi": "chatter"
-      },
-      "right": {
-       "en": "quick, high sounds made by birds or monkeys",
-       "hi": "पक्षियों या बंदरों की तेज़, ऊँची चहचहाहट"
-      },
-      "why": {
-       "en": "'chatter' means quick, high sounds made by birds or monkeys.",
-       "hi": "'chatter' का अर्थ है: पक्षियों या बंदरों की तेज़, ऊँची चहचहाहट।"
       }
      },
      {
       "id": "hissing",
-      "left": {
+      "label": {
        "en": "hissing",
        "hi": "hissing"
-      },
-      "right": {
+      }
+     },
+     {
+      "id": "rustle",
+      "label": {
+       "en": "rustle",
+       "hi": "rustle"
+      }
+     },
+     {
+      "id": "puffing",
+      "label": {
+       "en": "puffing",
+       "hi": "puffing"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "hissing",
+      "text": {
        "en": "a long 's' sound like a snake or steam",
        "hi": "साँप या भाप जैसी लंबी 'स्स' की आवाज़"
       },
+      "bin": "hissing",
       "why": {
        "en": "'hissing' means a long 's' sound like a snake or steam.",
        "hi": "'hissing' का अर्थ है: साँप या भाप जैसी लंबी 'स्स' की आवाज़।"
@@ -312,29 +367,47 @@
      },
      {
       "id": "rustle",
-      "left": {
-       "en": "rustle",
-       "hi": "rustle"
-      },
-      "right": {
+      "text": {
        "en": "a soft, dry sound of leaves or paper moving",
        "hi": "पत्तों या काग़ज़ के हिलने की हल्की, सूखी आवाज़"
       },
+      "bin": "rustle",
       "why": {
        "en": "'rustle' means a soft, dry sound of leaves or paper moving.",
        "hi": "'rustle' का अर्थ है: पत्तों या काग़ज़ के हिलने की हल्की, सूखी आवाज़।"
       }
      },
      {
-      "id": "puffing",
-      "left": {
-       "en": "puffing",
-       "hi": "puffing"
+      "id": "creaking",
+      "text": {
+       "en": "a long, low sound of wood moving",
+       "hi": "लकड़ी के हिलने की लंबी, धीमी चरमराहट"
       },
-      "right": {
+      "bin": "creaking",
+      "why": {
+       "en": "'creaking' means a long, low sound of wood moving.",
+       "hi": "'creaking' का अर्थ है: लकड़ी के हिलने की लंबी, धीमी चरमराहट।"
+      }
+     },
+     {
+      "id": "chatter",
+      "text": {
+       "en": "quick, high sounds made by birds or monkeys",
+       "hi": "पक्षियों या बंदरों की तेज़, ऊँची चहचहाहट"
+      },
+      "bin": "chatter",
+      "why": {
+       "en": "'chatter' means quick, high sounds made by birds or monkeys.",
+       "hi": "'chatter' का अर्थ है: पक्षियों या बंदरों की तेज़, ऊँची चहचहाहट।"
+      }
+     },
+     {
+      "id": "puffing",
+      "text": {
        "en": "short, quick blasts of smoke or breath",
        "hi": "धुएँ या साँस के छोटे, तेज़ झोंके"
       },
+      "bin": "puffing",
       "why": {
        "en": "'puffing' means short, quick blasts of smoke or breath.",
        "hi": "'puffing' का अर्थ है: धुएँ या साँस के छोटे, तेज़ झोंके।"
@@ -345,11 +418,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:hissing",
-     "expect": "matched:hissing",
+     "target": "bin:hissing",
+     "expect": "correct:hissing",
      "say": {
-      "en": "Tap a sound word, then tap its meaning.",
-      "hi": "एक ध्वनि-शब्द छुओ, फिर उसका अर्थ छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -379,20 +452,38 @@
     },
     {
      "kind": "do",
-     "target": "left:rustle",
-     "expect": "matched:rustle",
+     "target": "bin:rustle",
+     "expect": "correct:rustle",
      "say": {
-      "en": "Match 'rustle'.",
-      "hi": "'rustle' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:creaking",
+     "expect": "correct:creaking",
      "say": {
-      "en": "Match all the words, then press Check.",
-      "hi": "सारे शब्द मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:chatter",
+     "expect": "correct:chatter",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:puffing",
+     "expect": "correct:puffing",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -491,7 +582,7 @@
   {
    "id": "c07-english-gepr1-ch10-would-used-to",
    "topic": "10.3",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "'Would' or 'used to'?",
     "hi": "'would' या 'used to'?"
@@ -499,6 +590,15 @@
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "'Would' or 'used to'?",
+     "hi": "'would' या 'used to'?"
+    },
+    "ask": {
+     "en": "Read the sentence on the card. Tap the group it belongs to.",
+     "hi": "कार्ड का वाक्य पढ़ो। वो group छुओ जिसमें ये आता है।"
+    },
     "bins": [
      {
       "id": "used",
@@ -516,6 +616,18 @@
      }
     ],
     "cards": [
+     {
+      "id": "flag",
+      "text": {
+       "en": "He ___ wave a red flag every evening.",
+       "hi": "वह हर शाम लाल झंडा हिलाया करता था। (___)"
+      },
+      "bin": "both",
+      "why": {
+       "en": "Waving a flag is a repeated action, so 'would' or 'used to' both work.",
+       "hi": "झंडा हिलाना दोहराया जाने वाला काम है, इसलिए 'would' और 'used to' दोनों चलते हैं।"
+      }
+     },
      {
       "id": "afraid",
       "text": {
@@ -553,18 +665,6 @@
       }
      },
      {
-      "id": "flag",
-      "text": {
-       "en": "He ___ wave a red flag every evening.",
-       "hi": "वह हर शाम लाल झंडा हिलाया करता था। (___)"
-      },
-      "bin": "both",
-      "why": {
-       "en": "Waving a flag is a repeated action, so 'would' or 'used to' both work.",
-       "hi": "झंडा हिलाना दोहराया जाने वाला काम है, इसलिए 'would' और 'used to' दोनों चलते हैं।"
-      }
-     },
-     {
       "id": "lamp",
       "text": {
        "en": "The watchman ___ light the lamp at dusk.",
@@ -593,11 +693,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:flag",
+     "target": "bin:both",
      "expect": "correct:flag",
      "say": {
-      "en": "Tap the card, then tap the group that fits.",
-      "hi": "कार्ड छुओ, फिर सही समूह छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -622,20 +722,47 @@
     },
     {
      "kind": "do",
-     "target": "card:afraid",
+     "target": "bin:used",
      "expect": "correct:afraid",
      "say": {
-      "en": "Place the 'afraid' card.",
-      "hi": "'afraid' वाला कार्ड रखो।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:used",
+     "expect": "correct:cycle",
      "say": {
-      "en": "Sort every card, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:used",
+     "expect": "correct:forest",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:both",
+     "expect": "correct:lamp",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:both",
+     "expect": "correct:story",
+     "say": {
+      "en": "Card 6: read it and tap the box where it belongs.",
+      "hi": "कार्ड 6: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -727,6 +854,180 @@
      "say": {
       "en": "Write three sentences about what you used to do when you were five.",
       "hi": "पाँच साल की उम्र में तुम क्या किया करते थे, इस पर तीन वाक्य लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-english-gepr1-ch10-punctuation",
+   "topic": "10.4",
+   "template": "grammar",
+   "title": {
+    "en": "Colon, semicolon and brackets",
+    "hi": "Colon, semicolon और brackets"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "punctuate",
+    "lang": "en",
+    "items": [
+     {
+      "id": "list",
+      "sentence": "the train stops at three stations Agra Gwalior and Jhansi",
+      "answer": [
+       "The train stops at three stations: Agra, Gwalior and Jhansi.",
+       "The train stops at three stations: Agra, Gwalior, and Jhansi."
+      ],
+      "rule": {
+       "en": "A colon (:) comes before a list that explains the words just before it. Commas separate the items in the list.",
+       "hi": "Colon (:) उस list से पहले आता है जो ठीक पहले के शब्दों को समझाती है। List की चीज़ें comma से अलग होती हैं।"
+      }
+     },
+     {
+      "id": "semi",
+      "sentence": "it was dark inside the tunnel we walked slowly",
+      "answer": "It was dark inside the tunnel; we walked slowly.",
+      "rule": {
+       "en": "A semicolon (;) joins two full sentences that are closely linked, without and or but.",
+       "hi": "Semicolon (;) दो पूरे वाक्यों को जोड़ता है जिनका आपस में गहरा लेना-देना हो, and या but के बिना।"
+      }
+     },
+     {
+      "id": "brackets",
+      "sentence": "Diya's grandfather a retired engine driver told us about steam trains",
+      "answer": "Diya's grandfather (a retired engine driver) told us about steam trains.",
+      "rule": {
+       "en": "Brackets ( ) hold extra information. The sentence still makes sense if you take the bracketed words out.",
+       "hi": "Brackets ( ) में अतिरिक्त जानकारी रहती है। Brackets वाले शब्द हटा दो, तब भी वाक्य का मतलब पूरा रहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The sentence is: \"The train stops at three stations ___ Agra, Gwalior and Jhansi.\" Which mark goes in the gap?",
+      "hi": "वाक्य है: \"The train stops at three stations ___ Agra, Gwalior and Jhansi.\" ख़ाली जगह में कौन-सा चिह्न आएगा?"
+     },
+     "options": [
+      {
+       "id": "colon",
+       "en": "A colon (:)",
+       "hi": "कोलन (:)"
+      },
+      {
+       "id": "semicolon",
+       "en": "A semicolon (;)",
+       "hi": "सेमीकोलन (;)"
+      },
+      {
+       "id": "bracket",
+       "en": "A bracket (",
+       "hi": "ब्रैकेट ("
+      }
+     ],
+     "answer": "colon"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Add a capital letter, a colon, commas and a full stop to the first sentence. Then press Check.",
+      "hi": "पहले वाक्य में capital letter, colon, commas और full stop लगाओ। फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Three marks do three jobs. A colon (:) opens a list or an explanation. A semicolon (;) joins two complete sentences that belong together. Brackets ( ) wrap extra information that the sentence can do without. Read each sentence aloud: a colon makes you pause and point ahead, a semicolon makes a medium pause, and brackets feel like a quick side remark.",
+      "hi": "तीन चिह्न, तीन काम। Colon (:) एक list या समझाने वाली बात शुरू करता है। Semicolon (;) दो पूरे वाक्यों को जोड़ता है जो साथ में आते हैं। Brackets ( ) अतिरिक्त जानकारी को घेरते हैं, जिसके बिना भी वाक्य चल जाता है। हर वाक्य ज़ोर से पढ़ो: colon पर रुककर आगे की ओर इशारा होता है, semicolon पर बीच का ठहराव, और brackets किनारे से कही गई छोटी बात जैसे लगते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence uses a semicolon correctly?",
+        "hi": "किस वाक्य में semicolon सही लगा है?"
+       },
+       "options": [
+        {
+         "en": "The bell rang; the class went out.",
+         "hi": "वाक्य: The bell rang; the class went out."
+        },
+        {
+         "en": "I bought; a pen and a book.",
+         "hi": "वाक्य: I bought; a pen and a book."
+        },
+        {
+         "en": "We; went home early.",
+         "hi": "वाक्य: We; went home early."
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "\"a pen and a book\" is not a full sentence, and a list after \"bought\" needs no mark.",
+         "hi": "\"a pen and a book\" पूरा वाक्य नहीं है, और \"bought\" के बाद की list में कोई चिह्न नहीं चाहिए।"
+        },
+        {
+         "en": "\"We\" alone is not a full sentence, so no semicolon here.",
+         "hi": "अकेला \"We\" पूरा वाक्य नहीं है, इसलिए यहाँ semicolon नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Both sides, \"The bell rang\" and \"the class went out\", are full sentences.",
+        "hi": "दोनों तरफ़, \"The bell rang\" और \"the class went out\", पूरे वाक्य हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why are the words in brackets in \"Riya (my cousin) loves trains.\"?",
+        "hi": "\"Riya (my cousin) loves trains.\" में कुछ शब्द brackets में क्यों हैं?"
+       },
+       "options": [
+        {
+         "en": "They add extra information",
+         "hi": "वे अतिरिक्त जानकारी जोड़ते हैं"
+        },
+        {
+         "en": "They start a list",
+         "hi": "वे list शुरू करते हैं"
+        },
+        {
+         "en": "They end the sentence",
+         "hi": "वे वाक्य ख़त्म करते हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A list starts after a colon, not inside brackets.",
+         "hi": "List colon के बाद शुरू होती है, brackets के अंदर नहीं।"
+        },
+        {
+         "en": "A full stop ends the sentence, not brackets.",
+         "hi": "वाक्य full stop से ख़त्म होता है, brackets से नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Take out \"(my cousin)\" and the sentence still works: Riya loves trains.",
+        "hi": "\"(my cousin)\" हटा दो, फिर भी वाक्य ठीक है: Riya loves trains."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now do the other two sentences: one needs a semicolon, one needs brackets. Then write one sentence of your own with a colon.",
+      "hi": "अब बाक़ी दो वाक्य करो: एक में semicolon लगेगा, एक में brackets। फिर colon वाला अपना एक वाक्य लिखो।"
      }
     }
    ]

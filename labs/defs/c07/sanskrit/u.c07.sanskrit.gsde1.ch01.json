@@ -23,8 +23,10 @@
   {
    "n": "1.3",
    "title": "Holy places and old cities of India",
-   "labs": [],
-   "why_no_lab": "Names of towns are best met with photographs and the map in the reader."
+   "labs": [
+    "c07-sanskrit-gsde1-ch01-places"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "1.4",
@@ -58,7 +60,6 @@
      "mountains",
      "rivers"
     ],
-    "task": "locate",
     "places": [
      "himalaya",
      "ganga",
@@ -102,11 +103,11 @@
     },
     {
      "kind": "do",
-     "target": "answer",
+     "target": "place:himalaya",
      "expect": "located:himalaya",
      "say": {
-      "en": "Drop a pin where you think the हिमालयः is, then press Check.",
-      "hi": "जहाँ तुम्हें हिमालयः लगता है वहाँ पिन गिराओ, फिर जाँचो दबाओ।"
+      "en": "Tap the हिमालयः on the map.",
+      "hi": "नक्शे पर हिमालयः को छुओ।"
      }
     },
     {
@@ -120,11 +121,20 @@
     },
     {
      "kind": "do",
-     "target": "answer",
+     "target": "place:ganga",
      "expect": "located:ganga",
      "say": {
-      "en": "Find the river गङ्गा. Drop a pin and press Check.",
-      "hi": "गङ्गा नदी ढूँढो। पिन गिराओ और जाँचो दबाओ।"
+      "en": "Find the river गङ्गा and tap it.",
+      "hi": "गङ्गा नदी ढूँढो और उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:godavari",
+     "expect": "located:godavari",
+     "say": {
+      "en": "Now tap गोदावरी, a great river of the south.",
+      "hi": "अब दक्षिण की बड़ी नदी गोदावरी को छुओ।"
      }
     },
     {
@@ -169,8 +179,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the layers on and off and say each river and mountain name aloud in Sanskrit.",
-      "hi": "परतें चालू-बंद करो और हर नदी और पर्वत का नाम संस्कृत में ज़ोर से बोलो।"
+      "en": "Tap other places on the map and say each name in Sanskrit, like हिमालयः, गङ्गा, गोदावरी.",
+      "hi": "नक्शे पर दूसरी जगहें छुओ और हर नाम संस्कृत में बोलो, जैसे हिमालयः, गङ्गा, गोदावरी।"
      }
     }
    ]
@@ -506,6 +516,246 @@
      "say": {
       "en": "Think of another ...आलय word at home or school, for example पुस्तकालय, and split it into two.",
       "hi": "घर या विद्यालय का कोई और ...आलय शब्द सोचो, जैसे पुस्तकालय, और उसे दो भागों में तोड़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch01-places",
+   "topic": "1.3",
+   "template": "rupa",
+   "title": {
+    "en": "In the city, on the mountain: the सप्तमी",
+    "hi": "नगर में, पर्वत पर: सप्तमी विभक्ति"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "shabda",
+    "lang": "sa",
+    "stems": [
+     {
+      "id": "nagara",
+      "stem": "नगर",
+      "type": "a-n",
+      "en": "city",
+      "hi": "नगर",
+      "enPl": "cities",
+      "hiPl": "नगरों",
+      "hiPlDir": "नगर",
+      "examples": {
+       "7-1": {
+        "sa": "नगरे बहवः जनाः वसन्ति ।",
+        "en": "Many people live in the city.",
+        "hi": "नगर में बहुत लोग रहते हैं।"
+       }
+      }
+     },
+     {
+      "id": "nadi",
+      "stem": "नदी",
+      "type": "ii-f",
+      "en": "river",
+      "hi": "नदी",
+      "enPl": "rivers",
+      "hiPl": "नदियों",
+      "hiPlDir": "नदियाँ",
+      "examples": {
+       "7-1": {
+        "sa": "नद्याम् उदकं वहति ।",
+        "en": "Water flows in the river.",
+        "hi": "नदी में पानी बहता है।"
+       }
+      }
+     },
+     {
+      "id": "parvata",
+      "stem": "पर्वत",
+      "type": "a-m",
+      "en": "mountain",
+      "hi": "पर्वत",
+      "enPl": "mountains",
+      "hiPl": "पर्वतों",
+      "hiPlDir": "पर्वत",
+      "examples": {
+       "7-3": {
+        "sa": "पर्वतेषु हिमं भवति ।",
+        "en": "There is snow on the mountains.",
+        "hi": "पर्वतों पर बर्फ़ होती है।"
+       }
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "case:7",
+     "expect": "case:7",
+     "say": {
+      "en": "Tap the row सप्तमी. Its three forms light up.",
+      "hi": "सप्तमी वाली पंक्ति छुओ। उसके तीनों रूप चमक उठेंगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:7-1",
+     "expect": "formed:nagara-7-1",
+     "say": {
+      "en": "Tap the first box of that row: one city.",
+      "hi": "उसी पंक्ति का पहला खाना छुओ: एक नगर।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "नगर becomes नगरे, \"in the city\". The word नदी ends in ई. What will \"in the river\" be?",
+      "hi": "नगर से नगरे बना, \"नगर में\"। नदी शब्द के अंत में ई है। \"नदी में\" क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "नद्याम्",
+       "hi": "नद्याम्"
+      },
+      {
+       "id": "b",
+       "en": "नदे",
+       "hi": "नदे"
+      },
+      {
+       "id": "c",
+       "en": "नदीम्",
+       "hi": "नदीम्"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "stem:nadi",
+     "expect": "stem:nadi",
+     "say": {
+      "en": "Switch the table to नदी.",
+      "hi": "तालिका को नदी पर बदलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:7-1",
+     "expect": "formed:nadi-7-1",
+     "say": {
+      "en": "Tap सप्तमी, one: see the form for \"in the river\".",
+      "hi": "सप्तमी, एकवचन छुओ: \"नदी में\" का रूप देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stem:parvata",
+     "expect": "stem:parvata",
+     "say": {
+      "en": "Now pick पर्वत.",
+      "hi": "अब पर्वत चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:7-3",
+     "expect": "formed:parvata-7-3",
+     "say": {
+      "en": "Tap सप्तमी, many: \"on the mountains\".",
+      "hi": "सप्तमी, बहुवचन छुओ: \"पर्वतों पर\"।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The सप्तमी tells where something is: in, on or at. A word ending in -अ takes -ए (नगरे, पर्वते); a word ending in -आ takes -आयाम् (अयोध्यायाम् = in Ayodhya); a word ending in -ई takes -याम् (नद्याम्, काश्याम् = in Kashi).",
+      "hi": "सप्तमी बताती है कि कोई चीज़ कहाँ है: में या पर। अकारान्त शब्द में -ए लगता है (नगरे, पर्वते); आकारान्त में -आयाम् (अयोध्यायाम् = अयोध्या में); ईकारान्त में -याम् (नद्याम्, काश्याम् = काशी में)।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word means \"in Kashi\"?",
+        "hi": "\"काशी में\" किस शब्द का अर्थ है?"
+       },
+       "options": [
+        {
+         "en": "काश्याम्",
+         "hi": "काश्याम्"
+        },
+        {
+         "en": "काशी",
+         "hi": "काशी"
+        },
+        {
+         "en": "काशीम्",
+         "hi": "काशीम्"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "काशी is the plain name, the doer form; it does not say \"in\".",
+         "hi": "काशी सादा नाम है, कर्ता का रूप; इसमें \"में\" नहीं है।"
+        },
+        {
+         "en": "काशीम् is the object form (द्वितीया), \"Kashi\" as the thing seen or reached.",
+         "hi": "काशीम् द्वितीया का रूप है, कर्म के लिए।"
+        }
+       ],
+       "why": {
+        "en": "A word ending in ई takes -याम् in the सप्तमी: काशी becomes काश्याम्.",
+        "hi": "ईकारान्त शब्द सप्तमी में -याम् लेता है: काशी से काश्याम्।"
+       }
+      },
+      {
+       "q": {
+        "en": "पर्वतेषु means",
+        "hi": "पर्वतेषु का अर्थ है"
+       },
+       "options": [
+        {
+         "en": "on the mountains",
+         "hi": "पर्वतों पर"
+        },
+        {
+         "en": "on one mountain",
+         "hi": "एक पर्वत पर"
+        },
+        {
+         "en": "of the mountains",
+         "hi": "पर्वतों का"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "One mountain would be पर्वते; -एषु is for many.",
+         "hi": "एक पर्वत के लिए पर्वते होगा; -एषु कई के लिए है।"
+        },
+        {
+         "en": "\"Of the mountains\" is पर्वतानाम्, the षष्ठी.",
+         "hi": "\"पर्वतों का\" पर्वतानाम् है, षष्ठी।"
+        }
+       ],
+       "why": {
+        "en": "-एषु is the सप्तमी बहुवचन ending of a word in -अ.",
+        "hi": "-एषु अकारान्त शब्द का सप्तमी बहुवचन है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap other rows for each word and say the form aloud with its meaning.",
+      "hi": "हर शब्द की दूसरी पंक्तियाँ भी छुओ और रूप को उसके अर्थ के साथ बोलो।"
      }
     }
    ]

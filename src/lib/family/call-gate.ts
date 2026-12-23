@@ -1,4 +1,4 @@
-import { activeChild, isPrePrimary, listChildren, type FamilyChild } from './children';
+import { chosenChild, isPrePrimary, listChildren, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { familyModuleOn } from './flags';
 
@@ -9,12 +9,13 @@ import { familyModuleOn } from './flags';
 
 type Db = Parameters<typeof listChildren>[0];
 
-export type CallGate = { ok: true; child: FamilyChild; children: FamilyChild[]; language: 'en' | 'hi' } | { ok: false; status: number; error: 'not_found' | 'not_for_class' | 'consent_required' | 'off' };
+export type CallGate = { ok: true; child: FamilyChild; children: FamilyChild[]; language: 'en' | 'hi' } | { ok: false; status: number; error: 'not_found' | 'choose_child' | 'not_for_class' | 'consent_required' | 'off' };
 
 export async function callGate(db: Db, accountId: string, chosen: string | undefined): Promise<CallGate> {
   const children = await listChildren(db, accountId);
-  const child = activeChild(children, chosen);
-  if (!child) return { ok: false, status: 404, error: 'not_found' };
+  const who = chosenChild(children, chosen);
+  if (!who.child) return who.choose ? { ok: false, status: 409, error: 'choose_child' } : { ok: false, status: 404, error: 'not_found' };
+  const child = who.child;
   if (isPrePrimary(child.classLevel)) return { ok: false, status: 403, error: 'not_for_class' };
   const consents = await consentState(db, accountId);
   if (!consents.study_core || !consents.voice_practice) return { ok: false, status: 403, error: 'consent_required' };

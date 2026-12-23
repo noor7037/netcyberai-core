@@ -992,6 +992,7 @@ export function findSolution(slug: string) {
 
 // Feature landing pages that already exist under /features.
 export const featurePages: { href: string; name: string; blurb: string; tone: Tone; icon: IconName }[] = [
+  { href: '/features/connect-ai-assistant', name: 'Connect an AI assistant', blurb: 'Ask your school in plain words', tone: 'intelligence', icon: 'link' },
   { href: '/features/daily-learning-pulse-hinglish', name: 'Daily Learning Pulse', blurb: 'What was taught today, on WhatsApp', tone: 'intelligence', icon: 'pulse' },
   { href: '/features/whatsapp-fee-recovery-upi', name: 'WhatsApp Fee Recovery', blurb: 'Reminders with a UPI link', tone: 'action', icon: 'fees' },
   { href: '/features/parent-weekly-confidence-brief', name: 'Weekly Confidence Brief', blurb: 'Questions to ask at home', tone: 'communication', icon: 'chat' },

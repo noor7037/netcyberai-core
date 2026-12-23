@@ -13,8 +13,8 @@ import {
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'ai_paid_limit' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'ai_paid_limit', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
@@ -304,6 +304,24 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
         text: `${lead}${more}\nNothing has been switched off. To change the alert or the daily cap, open Control → AI.\nOpen: ${link}`,
       };
     }
+    // To the founders, from the AI upkeep job: this India month's paid-route spend reached the limit set in Control → AI.
+    // Once a month. The paid spend is pooled (the ledger does not say which customer an attempt was for), so the mail
+    // names the paying customers as a group.
+    case 'ai_paid_limit': {
+      const month = str(data, 'month');
+      const spent = str(data, 'spentUsd');
+      const limit = str(data, 'limitUsd');
+      const customers = typeof data.customers === 'string' ? data.customers : '';
+      const link = str(data, 'url');
+      const lead = `The paid AI route has used US$${spent} of its US$${limit} limit for ${month} (India month).`;
+      const who = customers ? ` Paying customers: ${customers}.` : '';
+      const rest = 'Families and schools on it now use the free route until the month turns over, or until you raise the limit in Control → AI.';
+      return {
+        subject: `Paid AI limit reached for ${month}`,
+        html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(who)}</p><p>${escapeHtml(rest)}</p><p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open Control → AI</a></p>`),
+        text: `${lead}${who}\n${rest}\nOpen: ${link}`,
+      };
+    }
     case 'ticket_raised': {
       const school = str(data, 'schoolName');
       const category = str(data, 'category');
@@ -316,6 +334,35 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
             `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open it in the Control Plane</a></p>`
         ),
         text: `New support ticket from ${school}: ${category}\nOpen: ${link}`,
+      };
+    }
+    // To the principal each evening (C626): the school's day in the principal's language. The sections are already words (counts,
+    // class labels, the school's own terms); no student is named.
+    // To a person who just connected an AI assistant (C628): which one, which school, and where to disconnect it. The words
+    // come already in the person's language.
+    case 'assistant_connected': {
+      const url = str(data, 'url');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(`<p>${escapeHtml(str(data, 'lead'))}</p><p>${escapeHtml(str(data, 'notYou'))}</p><p><a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(str(data, 'open'))}</a></p>`, { automated: true }),
+        text: `${str(data, 'lead')}\n${str(data, 'notYou')}\n${str(data, 'open')}: ${url}`,
+      };
+    }
+    case 'evening_summary': {
+      const sections = Array.isArray(data.sections) ? (data.sections as { title?: unknown; lines?: unknown }[]) : [];
+      if (!sections.every((s) => typeof s.title === 'string' && Array.isArray(s.lines) && s.lines.every((l) => typeof l === 'string'))) throw new PermanentJobError('email data has bad sections');
+      const parts = sections.map((s) => ({ title: s.title as string, lines: s.lines as string[] }));
+      const link = (url: string, label: string) => `<a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(label)}</a>`;
+      const body = parts.map((s) => `<h3 style="margin:18px 0 6px;font-size:15px;color:#0b1f4d">${escapeHtml(s.title)}</h3><ul style="margin:0;padding-left:20px">${s.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`).join('');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(
+          `<p><strong>${escapeHtml(str(data, 'heading'))}</strong></p><p>${escapeHtml(str(data, 'intro'))}</p>${body}` +
+            `<p style="margin-top:20px">${link(str(data, 'myDayUrl'), str(data, 'openMyDay'))} &middot; ${link(str(data, 'summaryUrl'), str(data, 'openSummary'))}</p>` +
+            `<p style="color:#64748b;font-size:13px">${escapeHtml(str(data, 'footer'))}</p>`,
+          { automated: true }
+        ),
+        text: [str(data, 'heading'), str(data, 'intro'), ...parts.map((s) => `\n${s.title}\n${s.lines.map((l) => `- ${l}`).join('\n')}`), `\n${str(data, 'openMyDay')}: ${str(data, 'myDayUrl')}`, `${str(data, 'openSummary')}: ${str(data, 'summaryUrl')}`, `\n${str(data, 'footer')}`].join('\n'),
       };
     }
     // To a Family app parent (M2b-1, C305), queued by family.focus_sweep(): what happened to the Focus Lock on one of the

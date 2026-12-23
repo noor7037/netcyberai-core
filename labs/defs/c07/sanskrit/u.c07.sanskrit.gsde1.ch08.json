@@ -366,7 +366,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch08-time",
    "topic": "8.3",
-   "template": "grammar",
+   "template": "pada",
    "title": {
     "en": "Use every moment and every bit",
     "hi": "हर क्षण और हर कण का उपयोग"
@@ -375,19 +375,11 @@
    "level": "core",
    "config": {
     "mode": "build",
-    "lang": "sa",
     "items": [
      {
       "id": "g1",
-      "words": [
-       "क्षणशः",
-       "विद्याम्",
-       "साधयेत्"
-      ],
-      "answer": [
-       "क्षणशः विद्याम् साधयेत्",
-       "विद्याम् क्षणशः साधयेत्"
-      ],
+      "answer": "क्षणशः विद्याम् साधयेत्",
+      "free": true,
       "rule": {
        "en": "Moment by moment one should gain learning. साधयेत् means should achieve.",
        "hi": "क्षण-क्षण में विद्या पानी चाहिए। साधयेत् का अर्थ है प्राप्त करना चाहिए।"
@@ -395,15 +387,8 @@
      },
      {
       "id": "g2",
-      "words": [
-       "कणशः",
-       "अर्थम्",
-       "साधयेत्"
-      ],
-      "answer": [
-       "कणशः अर्थम् साधयेत्",
-       "अर्थम् कणशः साधयेत्"
-      ],
+      "answer": "कणशः अर्थम् साधयेत्",
+      "free": true,
       "rule": {
        "en": "Bit by bit one should gain wealth.",
        "hi": "कण-कण करके धन कमाना चाहिए।"
@@ -411,15 +396,16 @@
      },
      {
       "id": "g3",
-      "words": [
-       "मधुरं",
-       "सत्यं",
-       "वदेत्",
-       "वदति"
-      ],
-      "answer": [
-       "मधुरं सत्यं वदेत्",
-       "सत्यं मधुरं वदेत्"
+      "answer": "मधुरं सत्यं वदेत्",
+      "free": true,
+      "extra": [
+       {
+        "w": "वदति",
+        "why": {
+         "en": "वदति says what someone does; the saying asks what one should do: वदेत्.",
+         "hi": "वदति बताता है कि कोई क्या करता है; सूक्ति बताती है कि क्या करना चाहिए: वदेत्।"
+        }
+       }
       ],
       "rule": {
        "en": "One should speak the truth sweetly. वदेत् means should speak.",
@@ -428,13 +414,8 @@
      },
      {
       "id": "g4",
-      "words": [
-       "सूक्तिः",
-       "सुन्दरं",
-       "वचनम्",
-       "अस्ति"
-      ],
       "answer": "सूक्तिः सुन्दरं वचनम् अस्ति",
+      "free": false,
       "rule": {
        "en": "A सूक्ति is a beautiful saying.",
        "hi": "सूक्ति सुंदर वचन है।"
@@ -445,7 +426,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "word:0",
+     "target": "t:*",
      "expect": "built:g1",
      "say": {
       "en": "Build: moment by moment one should gain learning.",
@@ -479,7 +460,7 @@
     },
     {
      "kind": "do",
-     "target": "word:0",
+     "target": "t:*",
      "expect": "built:g2",
      "say": {
       "en": "Build: bit by bit one should gain wealth.",
@@ -488,7 +469,7 @@
     },
     {
      "kind": "do",
-     "target": "word:0",
+     "target": "t:*",
      "expect": "done",
      "say": {
       "en": "Build the last two sentences.",

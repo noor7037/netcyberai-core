@@ -27,7 +27,8 @@
    "title": "Kingdoms and life in the South: Cholas, Cheras, Pandyas",
    "labs": [
     "c07-social_science-gees1-ch06-map",
-    "c07-social_science-gees1-ch06-dynasties"
+    "c07-social_science-gees1-ch06-dynasties",
+    "c07-social_science-gees1-ch06-south"
    ],
    "why_no_lab": null
   },
@@ -50,8 +51,10 @@
   {
    "n": "6.6",
    "title": "Making your own timeline of the period",
-   "labs": [],
-   "why_no_lab": "Drawing a timeline on a sheet of paper, as the book asks, is a better activity than a screen; the Chapter 5 timeline lab shows how."
+   "labs": [
+    "c07-social_science-gees1-ch06-timeline"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -63,91 +66,114 @@
     "en": "Where the new powers arose",
     "hi": "नई शक्तियाँ कहाँ उभरीं"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
     "base": "india",
     "layers": [
-     "rivers",
-     "states"
+     "rivers"
     ],
-    "task": "label",
     "places": [
+     "sanchi",
+     "bhubaneswar",
      "taxila",
      "mathura",
-     "amaravati",
-     "bhubaneswar",
      "uraiyur",
      "madurai"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "After the Mauryan empire broke up (about 185 BCE), many kingdoms rose across India. Each dot marks a place linked to one of these new powers.",
+      "hi": "मौर्य साम्राज्य टूटने (लगभग 185 ई.पू.) के बाद पूरे भारत में कई राज्य उभरे। हर बिंदु इन नई शक्तियों में से किसी एक से जुड़ी जगह है।"
+     }
+    },
+    {
      "kind": "do",
-     "target": "label:mathura",
+     "target": "place:sanchi",
+     "expect": "located:sanchi",
+     "say": {
+      "en": "Tap Sanchi. Under the Shungas and Satavahanas its great stupa got stone railings and carved gateways.",
+      "hi": "साँची पर टैप करो। शुंगों और सातवाहनों के समय इसके महान स्तूप में पत्थर की रेलिंग और नक्काशीदार तोरण बने।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:bhubaneswar",
+     "expect": "located:bhubaneswar",
+     "say": {
+      "en": "Tap Bhubaneswar. Nearby, at Udayagiri, King Khāravela of Kalinga left a long inscription about his deeds.",
+      "hi": "भुवनेश्वर पर टैप करो। पास में उदयगिरि में कलिंग के राजा खारवेल ने अपने कामों के बारे में लंबा शिलालेख छोड़ा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:taxila",
+     "expect": "located:taxila",
+     "say": {
+      "en": "Tap Taxila in the north-west. Indo-Greek, Shaka and Kushana rulers came through this region.",
+      "hi": "उत्तर-पश्चिम में तक्षशिला पर टैप करो। हिंद-यूनानी, शक और कुषाण शासक इसी इलाक़े से आए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mathura",
      "expect": "located:mathura",
      "say": {
-      "en": "Tap Mathura, famous for a school of sculpture, then its pin on the map.",
-      "hi": "मूर्तिकला की एक शैली के लिए प्रसिद्ध मथुरा पर टैप करो, फिर उसका पिन चुनो।"
+      "en": "Tap Mathura, a great centre of the Kushanas and of sculpture in red sandstone.",
+      "hi": "मथुरा पर टैप करो, जो कुषाणों और लाल बलुआ पत्थर की मूर्तियों का बड़ा केंद्र था।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The Pandyas ruled from Madurai. Is Madurai in the north or the far south?",
-      "hi": "पांड्य मदुरै से शासन करते थे। मदुरै उत्तर में है या सुदूर दक्षिण में?"
+      "en": "The Cholas, Cheras and Pandyas were three ruling families of this time. Which part of India did they rule?",
+      "hi": "चोल, चेर और पांड्य इस समय के तीन शासक परिवार थे। उन्होंने भारत के किस हिस्से पर राज किया?"
      },
      "options": [
       {
        "id": "south",
-       "en": "In the far south",
-       "hi": "सुदूर दक्षिण में"
+       "en": "The far south",
+       "hi": "सुदूर दक्षिण"
       },
       {
        "id": "north",
-       "en": "In the north",
-       "hi": "उत्तर में"
+       "en": "The far north",
+       "hi": "सुदूर उत्तर"
       },
       {
        "id": "west",
-       "en": "In the Thar",
-       "hi": "थार में"
+       "en": "The Thar Desert",
+       "hi": "थार रेगिस्तान"
       }
      ],
      "answer": "south"
     },
     {
      "kind": "do",
-     "target": "label:madurai",
+     "target": "place:uraiyur",
+     "expect": "located:uraiyur",
+     "say": {
+      "en": "Tap Uraiyur, an early Chola capital on the Kaveri.",
+      "hi": "कावेरी पर चोलों की शुरुआती राजधानी उरैयूर पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:madurai",
      "expect": "located:madurai",
      "say": {
-      "en": "Label Madurai, the Pandya capital.",
-      "hi": "पांड्यों की राजधानी मदुरै को नाम दो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:taxila",
-     "expect": "located:taxila",
-     "say": {
-      "en": "Label Taxila in the north-west, where the invaders came in.",
-      "hi": "उत्तर-पश्चिम के तक्षशिला को नाम दो, जहाँ से आक्रमणकारी आए।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:uraiyur",
-     "expect": "labelled",
-     "say": {
-      "en": "Label the rest: Amaravati, Bhubaneswar and Uraiyur.",
-      "hi": "बाकी नाम लगाओ: अमरावती, भुवनेश्वर और उरैयूर।"
+      "en": "Tap Madurai, the capital of the Pandyas.",
+      "hi": "पांड्यों की राजधानी मदुरै पर टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "After the Mauryas, India broke into many kingdoms. In the Deccan the Satavahanas had Amaravati as a capital. In Kalinga, near Bhubaneswar, the Chedis rose. In the far south the three crowned kings, the Cholas, Cheras and Pandyas, ruled. In the north-west, outsiders such as the Indo-Greeks and Kushanas came through the passes. Kings competed, traded and mixed cultures.",
-      "hi": "मौर्यों के बाद भारत अनेक राज्यों में बँट गया। दक्कन में सातवाहनों की एक राजधानी अमरावती थी। कलिंग में भुवनेश्वर के पास चेदि उभरे। सुदूर दक्षिण में तीन मुकुटधारी राजा, चोल, चेर और पांड्य, शासन करते थे। उत्तर-पश्चिम में हिंद-यवन और कुषाण जैसे बाहरी लोग दर्रों से आए। राजा आपस में होड़ करते, व्यापार करते और संस्कृतियाँ मिलाते थे।"
+      "en": "After the Mauryas, power was shared among many kingdoms: the Shungas in the Ganga plains, the Satavahanas in the Deccan, the Chedis in Kalinga, rulers from the north-west such as the Indo-Greeks, Shakas and Kushanas, and the Cholas, Cheras and Pandyas in the south.",
+      "hi": "मौर्यों के बाद ताक़त कई राज्यों में बँट गई: गंगा के मैदानों में शुंग, दक्कन में सातवाहन, कलिंग में चेदि, उत्तर-पश्चिम से आए हिंद-यूनानी, शक और कुषाण जैसे शासक, और दक्षिण में चोल, चेर और पांड्य।"
      }
     },
     {
@@ -155,47 +181,83 @@
      "items": [
       {
        "q": {
-        "en": "Which city was a capital of the Pandyas?",
-        "hi": "पांड्यों की राजधानी कौन-सा नगर था?"
+        "en": "Which ruler is known from a long inscription near Bhubaneswar?",
+        "hi": "भुवनेश्वर के पास एक लंबे शिलालेख से कौन-सा शासक जाना जाता है?"
        },
        "options": [
         {
-         "en": "Madurai",
-         "hi": "मदुरै"
+         "en": "Khāravela",
+         "hi": "खारवेल"
         },
         {
-         "en": "Taxila",
-         "hi": "तक्षशिला"
+         "en": "Kanishka",
+         "hi": "कनिष्क"
         },
         {
-         "en": "Mathura",
-         "hi": "मथुरा"
+         "en": "Ashoka",
+         "hi": "अशोक"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Madurai was the Pandya capital in the far south.",
-        "hi": "मदुरै सुदूर दक्षिण में पांड्यों की राजधानी था।"
-       },
        "wrong": [
         "",
         {
-         "en": "Taxila is in the north-west, far from the Pandyas.",
-         "hi": "तक्षशिला उत्तर-पश्चिम में है, पांड्यों से बहुत दूर।"
+         "en": "Kanishka was a Kushana king in the north-west.",
+         "hi": "कनिष्क उत्तर-पश्चिम का कुषाण राजा था।"
         },
         {
-         "en": "Mathura is in the north and is known for art.",
-         "hi": "मथुरा उत्तर में है और कला के लिए जाना जाता है।"
+         "en": "Ashoka's edict in Odisha is at Dhauli; the long Udayagiri inscription is Khāravela's.",
+         "hi": "ओडिशा में अशोक का शिलालेख धौली में है; उदयगिरि का लंबा शिलालेख खारवेल का है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Khāravela's Hathigumpha inscription at Udayagiri tells of his wars and public works.",
+        "hi": "उदयगिरि में खारवेल का हाथीगुंफा शिलालेख उसके युद्धों और जनता के कामों के बारे में बताता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Madurai was the capital of the...",
+        "hi": "मदुरै किसकी राजधानी थी..."
+       },
+       "options": [
+        {
+         "en": "Cholas",
+         "hi": "चोलों की"
+        },
+        {
+         "en": "Pandyas",
+         "hi": "पांड्यों की"
+        },
+        {
+         "en": "Kushanas",
+         "hi": "कुषाणों की"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "An early Chola capital was Uraiyur.",
+         "hi": "चोलों की शुरुआती राजधानी उरैयूर थी।"
+        },
+        "",
+        {
+         "en": "The Kushanas ruled in the north.",
+         "hi": "कुषाण उत्तर में राज करते थे।"
+        }
+       ],
+       "why": {
+        "en": "Madurai, on the Vaigai, was the Pandya capital.",
+        "hi": "वैगई पर बसा मदुरै पांड्यों की राजधानी था।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Using the physical map, think about why invaders came by the north-west. What did the passes in the mountains offer them?",
-      "hi": "भौतिक मानचित्र देखकर सोचो कि आक्रमणकारी उत्तर-पश्चिम से क्यों आए। पहाड़ों के दर्रे उन्हें क्या सुविधा देते थे?"
+      "en": "Switch the rivers layer on and off. Which rivers are Mathura, Uraiyur and Madurai on?",
+      "hi": "नदियों की परत चालू-बंद करो। मथुरा, उरैयूर और मदुरै किन नदियों पर हैं?"
      }
     }
    ]
@@ -448,182 +510,228 @@
   {
    "id": "c07-social_science-gees1-ch06-art",
    "topic": "6.4",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
     "en": "Gāndhāra art or Mathurā art?",
     "hi": "गांधार कला या मथुरा कला?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "assign",
+    "title": {
+     "en": "Which school of art is this?",
+     "hi": "ये कला की कौन-सी शैली है?"
+    },
+    "desks": [
      {
       "id": "gandhara",
       "label": {
        "en": "Gāndhāra style",
        "hi": "गांधार शैली"
-      }
+      },
+      "icon": "map"
      },
      {
       "id": "mathura",
       "label": {
        "en": "Mathurā style",
        "hi": "मथुरा शैली"
-      }
+      },
+      "icon": "land"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "schist",
       "text": {
-       "en": "Made of grey-black schist stone",
-       "hi": "धूसर-काले शिस्ट पत्थर से बनी"
+       "en": "Carved in grey or bluish schist stone",
+       "hi": "स्लेटी या नीले रंग के शिस्ट पत्थर में तराशी"
       },
-      "bin": "gandhara",
+      "desk": "gandhara",
       "why": {
-       "en": "Gāndhāra sculptors used grey-black schist.",
-       "hi": "गांधार के मूर्तिकार धूसर-काला शिस्ट पत्थर उपयोग करते थे।"
+       "en": "Gāndhāra sculptors used grey schist.",
+       "hi": "गांधार के मूर्तिकार स्लेटी शिस्ट पत्थर इस्तेमाल करते थे।"
       }
      },
      {
       "id": "red",
       "text": {
-       "en": "Made of red sandstone",
-       "hi": "लाल बलुआ पत्थर से बनी"
+       "en": "Carved in red sandstone with cream spots",
+       "hi": "मटमैले धब्बों वाले लाल बलुआ पत्थर में तराशी"
       },
-      "bin": "mathura",
+      "desk": "mathura",
       "why": {
-       "en": "Mathurā sculptures are carved from red sandstone.",
-       "hi": "मथुरा की मूर्तियाँ लाल बलुआ पत्थर से बनती थीं।"
+       "en": "Mathurā sculptures are carved from spotted red sandstone.",
+       "hi": "मथुरा की मूर्तियाँ धब्बेदार लाल बलुआ पत्थर से तराशी जाती थीं।"
       }
      },
      {
       "id": "greek",
       "text": {
-       "en": "Greek and Roman looks blended with Indian ones",
-       "hi": "यूनानी-रोमन रूप भारतीय रूप से मिला हुआ"
+       "en": "Greek and Roman styles mixed with Indian ideas",
+       "hi": "यूनानी और रोमन शैली भारतीय विचारों के साथ मिली हुई"
       },
-      "bin": "gandhara",
+      "desk": "gandhara",
       "why": {
-       "en": "This fusion came from the contact with the Indo-Greeks and others.",
-       "hi": "यह मेल हिंद-यवनों आदि से संपर्क के कारण आया।"
+       "en": "Contact with Greek and Roman art shaped this style.",
+       "hi": "यूनानी और रोमन कला के संपर्क ने इस शैली को आकार दिया।"
       }
      },
      {
       "id": "indian",
       "text": {
-       "en": "A distinctly Indian look with less Greek influence",
-       "hi": "अलग भारतीय रूप, यूनानी असर कम"
+       "en": "A strongly Indian look, with little Greek influence",
+       "hi": "गहरा भारतीय रूप, यूनानी असर बहुत कम"
       },
-      "bin": "mathura",
+      "desk": "mathura",
       "why": {
-       "en": "Mathurā is known for its Indian style.",
-       "hi": "मथुरा अपनी भारतीय शैली के लिए जानी जाती है।"
+       "en": "Mathurā art grew out of older Indian traditions.",
+       "hi": "मथुरा कला पुरानी भारतीय परंपराओं से निकली।"
       }
      },
      {
-      "id": "punjab",
+      "id": "north",
       "text": {
-       "en": "Emerged in western Punjab",
-       "hi": "पश्चिमी पंजाब में उभरी"
+       "en": "Grew in Gandhara, in the north-west (today in Pakistan and Afghanistan)",
+       "hi": "उत्तर-पश्चिम के गांधार में विकसित (आज पाकिस्तान और अफ़ग़ानिस्तान में)"
       },
-      "bin": "gandhara",
+      "desk": "gandhara",
       "why": {
-       "en": "The Gāndhāra style began in the west of Punjab.",
-       "hi": "गांधार शैली पंजाब के पश्चिमी भाग में शुरू हुई।"
+       "en": "The style is named after the Gandhara region.",
+       "hi": "ये शैली गांधार इलाक़े के नाम पर है।"
       }
      },
      {
       "id": "up",
       "text": {
-       "en": "Developed around Mathura in Uttar Pradesh",
-       "hi": "उत्तर प्रदेश में मथुरा के आसपास विकसित हुई"
+       "en": "Grew around Mathura, on the Yamuna",
+       "hi": "यमुना पर बसे मथुरा के आसपास विकसित"
       },
-      "bin": "mathura",
+      "desk": "mathura",
       "why": {
-       "en": "It grew in the Mathura region of today's Uttar Pradesh.",
-       "hi": "यह आज के उत्तर प्रदेश के मथुरा क्षेत्र में पनपी।"
+       "en": "It is named after the city of Mathura.",
+       "hi": "इसका नाम मथुरा नगर पर है।"
       }
      },
      {
       "id": "robes",
       "text": {
-       "en": "Realistic bodies and flowing robes",
-       "hi": "यथार्थ शरीर और लहराते वस्त्र"
+       "en": "Wavy hair and robes with deep, heavy folds",
+       "hi": "लहरदार बाल और गहरी, भारी सिलवटों वाले वस्त्र"
       },
-      "bin": "gandhara",
+      "desk": "gandhara",
       "why": {
-       "en": "Sculptors showed realistic bodies and folds of robes.",
-       "hi": "मूर्तिकार यथार्थ शरीर और वस्त्रों की सिलवटें दिखाते थे।"
+       "en": "Gāndhāra Buddhas look like Greek statues in their hair and robes.",
+       "hi": "गांधार के बुद्ध बालों और वस्त्रों में यूनानी मूर्तियों जैसे दिखते हैं।"
       }
      },
      {
       "id": "deities",
       "text": {
-       "en": "Kubera, Lakshmi, Shiva, yakshas and the Buddha",
-       "hi": "कुबेर, लक्ष्मी, शिव, यक्ष और बुद्ध"
+       "en": "Images of the Buddha, the Jinas, Shiva, Lakshmi and yakshas",
+       "hi": "बुद्ध, जिन, शिव, लक्ष्मी और यक्षों की मूर्तियाँ"
       },
-      "bin": "mathura",
+      "desk": "mathura",
       "why": {
-       "en": "Mathurā artists made many Indian deities and yakshas.",
-       "hi": "मथुरा के कलाकारों ने कई भारतीय देवता और यक्ष बनाए।"
+       "en": "Mathurā workshops made images for Buddhist, Jain and Hindu worshippers.",
+       "hi": "मथुरा की कार्यशालाएँ बौद्ध, जैन और हिंदू उपासकों के लिए मूर्तियाँ बनाती थीं।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Under the Kushanas, two great schools of sculpture flourished: one in Gandhara in the north-west, one at Mathura. Send each card to the right school.",
+      "hi": "कुषाणों के समय मूर्तिकला की दो बड़ी शैलियाँ फली-फूलीं: एक उत्तर-पश्चिम के गांधार में, एक मथुरा में। हर कार्ड को सही शैली के पास भेजो।"
+     }
+    },
+    {
      "kind": "do",
-     "target": "card:schist",
+     "target": "put:gandhara",
      "expect": "placed:schist",
      "say": {
-      "en": "Tap the schist stone card, then choose a style.",
-      "hi": "शिस्ट पत्थर वाला कार्ड चुनो, फिर कोई शैली चुनो।"
+      "en": "Card 1: grey schist stone.",
+      "hi": "कार्ड 1: स्लेटी शिस्ट पत्थर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:mathura",
+     "expect": "placed:red",
+     "say": {
+      "en": "Card 2: red sandstone.",
+      "hi": "कार्ड 2: लाल बलुआ पत्थर।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which style, you think, was made where Greek rulers had settled?",
-      "hi": "तुम्हारे अनुसार कौन-सी शैली वहाँ बनी जहाँ यूनानी शासक बस गए थे?"
+      "en": "Gandhara is close to lands where Greek rulers had lived. Which school do you think shows more Greek influence?",
+      "hi": "गांधार उन ज़मीनों के पास है जहाँ यूनानी शासक रहे थे। तुम्हें क्या लगता है, किस शैली में यूनानी असर ज़्यादा दिखता है?"
      },
      "options": [
       {
-       "id": "gandhara",
+       "id": "g",
        "en": "Gāndhāra",
        "hi": "गांधार"
       },
       {
-       "id": "mathura",
+       "id": "m",
        "en": "Mathurā",
        "hi": "मथुरा"
+      },
+      {
+       "id": "none",
+       "en": "Neither",
+       "hi": "किसी में नहीं"
       }
      ],
-     "answer": "gandhara"
+     "answer": "g"
     },
     {
      "kind": "do",
-     "target": "card:red",
-     "expect": "placed:red",
+     "target": "put:gandhara",
+     "expect": "placed:greek",
      "say": {
-      "en": "Place the red sandstone card.",
-      "hi": "लाल बलुआ पत्थर वाला कार्ड रखो।"
+      "en": "Card 3: Greek and Roman styles.",
+      "hi": "कार्ड 3: यूनानी और रोमन शैली।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "put:mathura",
+     "expect": "placed:indian",
      "say": {
-      "en": "Place the others and press Check.",
-      "hi": "बाकी रखो और जाँचो दबाओ।"
+      "en": "Card 4: a strongly Indian look.",
+      "hi": "कार्ड 4: गहरा भारतीय रूप।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:gandhara",
+     "expect": "placed:north",
+     "say": {
+      "en": "Card 5: the north-west.",
+      "hi": "कार्ड 5: उत्तर-पश्चिम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:mathura",
+     "expect": "placed:up",
+     "say": {
+      "en": "Card 6: on the Yamuna.",
+      "hi": "कार्ड 6: यमुना पर।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Under the Kushanas two great styles of sculpture grew. Gāndhāra in the north-west used grey-black schist and mixed Indian and Greco-Roman features. Mathurā used red sandstone and kept a strongly Indian look. Both show how people and ideas mixed in India, yet Indian themes stayed strong.",
-      "hi": "कुषाणों के समय मूर्तिकला की दो महान शैलियाँ पनपीं। उत्तर-पश्चिम की गांधार शैली ने धूसर-काले शिस्ट पत्थर का उपयोग किया और भारतीय व यूनानी-रोमन तत्त्व मिलाए। मथुरा शैली ने लाल बलुआ पत्थर लिया और भारतीय रूप को प्रबल रखा। दोनों बताती हैं कि भारत में लोग और विचार कैसे मिले, फिर भी भारतीय विषय मज़बूत बने रहे।"
+      "en": "Both schools made some of the earliest images of the Buddha in human form. Gāndhāra art mixed Greek and Roman styles with Indian ideas and used grey schist; Mathurā art used local red sandstone and kept a strongly Indian look.",
+      "hi": "दोनों शैलियों ने बुद्ध की इंसानी रूप वाली कुछ सबसे पुरानी मूर्तियाँ बनाईं। गांधार कला ने यूनानी और रोमन शैली को भारतीय विचारों से मिलाया और स्लेटी शिस्ट इस्तेमाल किया; मथुरा कला ने स्थानीय लाल बलुआ पत्थर इस्तेमाल किया और गहरा भारतीय रूप बनाए रखा।"
      }
     },
     {
@@ -631,47 +739,83 @@
      "items": [
       {
        "q": {
-        "en": "Which stone was typical of Mathurā sculptures?",
-        "hi": "मथुरा की मूर्तियों का विशिष्ट पत्थर कौन-सा था?"
+        "en": "A statue of the Buddha has wavy hair and robes with deep folds, and it is made of grey stone. Which school is it most likely from?",
+        "hi": "बुद्ध की एक मूर्ति के बाल लहरदार हैं, वस्त्रों में गहरी सिलवटें हैं, और वो स्लेटी पत्थर की है। ये सबसे ज़्यादा किस शैली की होगी?"
        },
        "options": [
         {
-         "en": "Red sandstone",
-         "hi": "लाल बलुआ पत्थर"
+         "en": "Mathurā",
+         "hi": "मथुरा"
         },
         {
-         "en": "Grey-black schist",
-         "hi": "धूसर-काला शिस्ट"
+         "en": "Gāndhāra",
+         "hi": "गांधार"
         },
         {
-         "en": "White marble only",
-         "hi": "केवल सफ़ेद संगमरमर"
+         "en": "Neither",
+         "hi": "किसी की नहीं"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Mathurā used red sandstone.",
+         "hi": "मथुरा लाल बलुआ पत्थर इस्तेमाल करता था।"
+        },
+        "",
+        {
+         "en": "These are clear Gāndhāra features.",
+         "hi": "ये गांधार की साफ़ पहचान हैं।"
+        }
+       ],
+       "why": {
+        "en": "Grey schist and Greek-style hair and robes point to Gāndhāra.",
+        "hi": "स्लेटी शिस्ट और यूनानी शैली के बाल और वस्त्र गांधार की ओर इशारा करते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Under which rulers did both schools flourish?",
+        "hi": "दोनों शैलियाँ किन शासकों के समय फली-फूलीं?"
+       },
+       "options": [
+        {
+         "en": "The Kushanas",
+         "hi": "कुषाण"
+        },
+        {
+         "en": "The Cholas",
+         "hi": "चोल"
+        },
+        {
+         "en": "The Harappans",
+         "hi": "हड़प्पा के लोग"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Mathurā sculptors worked mostly in red sandstone.",
-        "hi": "मथुरा के मूर्तिकार ज़्यादातर लाल बलुआ पत्थर पर काम करते थे।"
-       },
        "wrong": [
         "",
         {
-         "en": "Schist is the stone of Gāndhāra.",
-         "hi": "शिस्ट गांधार का पत्थर है।"
+         "en": "The Cholas were in the far south.",
+         "hi": "चोल सुदूर दक्षिण में थे।"
         },
         {
-         "en": "Marble is not what the chapter names for Mathurā.",
-         "hi": "पाठ मथुरा के लिए संगमरमर का नाम नहीं लेता।"
+         "en": "The Harappans lived much earlier.",
+         "hi": "हड़प्पा के लोग बहुत पहले रहते थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Kushana empire included both Gandhara and Mathura.",
+        "hi": "कुषाण साम्राज्य में गांधार और मथुरा दोनों थे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a picture of each style in a book or museum site. How would you tell them apart in 10 seconds?",
-      "hi": "किसी पुस्तक या संग्रहालय की साइट पर दोनों शैलियों के चित्र देखो। 10 सेकंड में अंतर कैसे पहचानोगे?"
+      "en": "Sort the last two cards. Then look closely at a picture of a Buddha image and decide which school it belongs to.",
+      "hi": "आख़िरी दो कार्ड छाँटो। फिर बुद्ध की किसी मूर्ति की तस्वीर ध्यान से देखो और तय करो कि वो किस शैली की है।"
      }
     }
    ]
@@ -838,6 +982,610 @@
      "say": {
       "en": "Tell the story of Kannagi to someone at home in your own words.",
       "hi": "घर में किसी को कण्णगी की कहानी अपने शब्दों में सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch06-south",
+   "topic": "6.3",
+   "template": "civicworks",
+   "title": {
+    "en": "Cholas, Cheras or Pandyas?",
+    "hi": "चोल, चेर या पांड्य?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "assign",
+    "title": {
+     "en": "Which ruling family is this?",
+     "hi": "ये कौन-सा शासक परिवार है?"
+    },
+    "desks": [
+     {
+      "id": "chola",
+      "label": {
+       "en": "Cholas",
+       "hi": "चोल"
+      },
+      "icon": "water"
+     },
+     {
+      "id": "chera",
+      "label": {
+       "en": "Cheras",
+       "hi": "चेर"
+      },
+      "icon": "ship"
+     },
+     {
+      "id": "pandya",
+      "label": {
+       "en": "Pandyas",
+       "hi": "पांड्य"
+      },
+      "icon": "scroll"
+     }
+    ],
+    "cases": [
+     {
+      "id": "tiger",
+      "text": {
+       "en": "A tiger on the royal emblem",
+       "hi": "राजकीय चिह्न पर बाघ"
+      },
+      "desk": "chola",
+      "why": {
+       "en": "The tiger was the emblem of the Cholas.",
+       "hi": "बाघ चोलों का चिह्न था।"
+      }
+     },
+     {
+      "id": "bow",
+      "text": {
+       "en": "A bow on the royal emblem",
+       "hi": "राजकीय चिह्न पर धनुष"
+      },
+      "desk": "chera",
+      "why": {
+       "en": "The bow was the emblem of the Cheras.",
+       "hi": "धनुष चेरों का चिह्न था।"
+      }
+     },
+     {
+      "id": "fish",
+      "text": {
+       "en": "A fish on the royal emblem",
+       "hi": "राजकीय चिह्न पर मछली"
+      },
+      "desk": "pandya",
+      "why": {
+       "en": "The fish was the emblem of the Pandyas.",
+       "hi": "मछली पांड्यों का चिह्न था।"
+      }
+     },
+     {
+      "id": "madurai",
+      "text": {
+       "en": "Capital at Madurai, on the Vaigai",
+       "hi": "वैगई पर मदुरै में राजधानी"
+      },
+      "desk": "pandya",
+      "why": {
+       "en": "Madurai was the Pandya capital.",
+       "hi": "मदुरै पांड्यों की राजधानी था।"
+      }
+     },
+     {
+      "id": "muziris",
+      "text": {
+       "en": "Pepper sent to Rome from the port of Muziris",
+       "hi": "मुज़िरिस बंदरगाह से रोम भेजी गई काली मिर्च"
+      },
+      "desk": "chera",
+      "why": {
+       "en": "The Cheras ruled the pepper coast of today's Kerala.",
+       "hi": "चेर आज के केरल के काली मिर्च वाले तट पर राज करते थे।"
+      }
+     },
+     {
+      "id": "uraiyur",
+      "text": {
+       "en": "Early capitals at Uraiyur and the port of Puhar",
+       "hi": "उरैयूर में और पुहार बंदरगाह पर शुरुआती राजधानियाँ"
+      },
+      "desk": "chola",
+      "why": {
+       "en": "Uraiyur and Puhar were Chola centres in the Kaveri delta.",
+       "hi": "उरैयूर और पुहार कावेरी डेल्टा में चोलों के केंद्र थे।"
+      }
+     },
+     {
+      "id": "kaveri",
+      "text": {
+       "en": "Fertile rice fields of the Kaveri delta",
+       "hi": "कावेरी डेल्टा के उपजाऊ धान के खेत"
+      },
+      "desk": "chola",
+      "why": {
+       "en": "The Cholas ruled the rich Kaveri delta.",
+       "hi": "चोल समृद्ध कावेरी डेल्टा पर राज करते थे।"
+      }
+     },
+     {
+      "id": "vanji",
+      "text": {
+       "en": "Capital at Vanji, on the west coast side",
+       "hi": "पश्चिमी तट की ओर वंजी में राजधानी"
+      },
+      "desk": "chera",
+      "why": {
+       "en": "Vanji was the Chera capital.",
+       "hi": "वंजी चेरों की राजधानी थी।"
+      }
+     },
+     {
+      "id": "sangam",
+      "text": {
+       "en": "Tamil tradition places the Sangam gatherings of poets in their capital",
+       "hi": "तमिल परंपरा कवियों के संगम सभाओं को इनकी राजधानी में बताती है"
+      },
+      "desk": "pandya",
+      "why": {
+       "en": "Tradition links the Sangam assemblies with Madurai.",
+       "hi": "परंपरा संगम सभाओं को मदुरै से जोड़ती है।"
+      }
+     },
+     {
+      "id": "karikala",
+      "text": {
+       "en": "King Karikala, remembered for an early dam on the Kaveri",
+       "hi": "राजा करिकाल, जिन्हें कावेरी पर शुरुआती बाँध के लिए याद किया जाता है"
+      },
+      "desk": "chola",
+      "why": {
+       "en": "Tradition credits the Chola king Karikala with the Kallanai on the Kaveri.",
+       "hi": "परंपरा कावेरी पर कल्लनई का श्रेय चोल राजा करिकाल को देती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Three ruling families shared the far south: the Cholas, the Cheras and the Pandyas. Tamil Sangam poems describe them. Send each card to the right family.",
+      "hi": "तीन शासक परिवार सुदूर दक्षिण में थे: चोल, चेर और पांड्य। तमिल संगम कविताएँ इनके बारे में बताती हैं। हर कार्ड को सही परिवार के पास भेजो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:chola",
+     "expect": "placed:tiger",
+     "say": {
+      "en": "Card 1: the tiger emblem.",
+      "hi": "कार्ड 1: बाघ वाला चिह्न।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:chera",
+     "expect": "placed:bow",
+     "say": {
+      "en": "Card 2: the bow emblem.",
+      "hi": "कार्ड 2: धनुष वाला चिह्न।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:pandya",
+     "expect": "placed:fish",
+     "say": {
+      "en": "Card 3: the fish emblem.",
+      "hi": "कार्ड 3: मछली वाला चिह्न।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:pandya",
+     "expect": "placed:madurai",
+     "say": {
+      "en": "Card 4: the capital at Madurai.",
+      "hi": "कार्ड 4: मदुरै में राजधानी।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Roman coins have been found in large numbers in the far south. What were the Romans most likely buying?",
+      "hi": "सुदूर दक्षिण में बहुत सारे रोमन सिक्के मिले हैं। रोमन सबसे ज़्यादा क्या ख़रीद रहे होंगे?"
+     },
+     "options": [
+      {
+       "id": "spice",
+       "en": "Pepper and other spices",
+       "hi": "काली मिर्च और दूसरे मसाले"
+      },
+      {
+       "id": "snow",
+       "en": "Snow",
+       "hi": "बर्फ़"
+      },
+      {
+       "id": "coal",
+       "en": "Coal",
+       "hi": "कोयला"
+      }
+     ],
+     "answer": "spice"
+    },
+    {
+     "kind": "do",
+     "target": "put:chera",
+     "expect": "placed:muziris",
+     "say": {
+      "en": "Card 5: pepper from Muziris.",
+      "hi": "कार्ड 5: मुज़िरिस से काली मिर्च।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:chola",
+     "expect": "placed:uraiyur",
+     "say": {
+      "en": "Card 6: Uraiyur and Puhar.",
+      "hi": "कार्ड 6: उरैयूर और पुहार।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Cholas held the Kaveri delta, the Cheras the west coast of today's Kerala, and the Pandyas the far south around Madurai. They often fought one another, but they also traded far and wide by sea, with Rome to the west and South-East Asia to the east.",
+      "hi": "चोलों के पास कावेरी डेल्टा था, चेरों के पास आज के केरल का पश्चिमी तट, और पांड्यों के पास मदुरै के आसपास का सुदूर दक्षिण। वो अक्सर आपस में लड़ते थे, पर समुद्र के रास्ते दूर-दूर तक व्यापार भी करते थे, पश्चिम में रोम से और पूर्व में दक्षिण-पूर्व एशिया से।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which family ruled the pepper coast, with the port of Muziris?",
+        "hi": "मुज़िरिस बंदरगाह वाले काली मिर्च के तट पर किस परिवार का राज था?"
+       },
+       "options": [
+        {
+         "en": "Cholas",
+         "hi": "चोल"
+        },
+        {
+         "en": "Cheras",
+         "hi": "चेर"
+        },
+        {
+         "en": "Pandyas",
+         "hi": "पांड्य"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "The Cholas held the Kaveri delta on the east.",
+         "hi": "चोलों के पास पूर्व में कावेरी डेल्टा था।"
+        },
+        "",
+        {
+         "en": "The Pandyas were around Madurai.",
+         "hi": "पांड्य मदुरै के आसपास थे।"
+        }
+       ],
+       "why": {
+        "en": "The Cheras ruled the west coast, where pepper grew.",
+        "hi": "चेर पश्चिमी तट पर राज करते थे, जहाँ काली मिर्च उगती थी।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which emblem belongs to the Cholas?",
+        "hi": "चोलों का चिह्न कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "A fish",
+         "hi": "मछली"
+        },
+        {
+         "en": "A bow",
+         "hi": "धनुष"
+        },
+        {
+         "en": "A tiger",
+         "hi": "बाघ"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "The fish was Pandya.",
+         "hi": "मछली पांड्यों की थी।"
+        },
+        {
+         "en": "The bow was Chera.",
+         "hi": "धनुष चेरों का था।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "The tiger was the Chola emblem.",
+        "hi": "बाघ चोलों का चिह्न था।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the last four cards: the Kaveri delta, Vanji, the Sangam gatherings and King Karikala.",
+      "hi": "आख़िरी चार कार्ड छाँटो: कावेरी डेल्टा, वंजी, संगम सभाएँ और राजा करिकाल।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch06-timeline",
+   "topic": "6.6",
+   "template": "timeline",
+   "title": {
+    "en": "From the Mauryas to the Kushanas",
+    "hi": "मौर्यों से कुषाणों तक"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "range": [
+     -200,
+     200
+    ],
+    "task": "order",
+    "events": [
+     {
+      "id": "shunga",
+      "year": -185,
+      "label": {
+       "en": "The Mauryas end; Pushyamitra Shunga takes power (about 185 BCE)",
+       "hi": "मौर्यों का अंत; पुष्यमित्र शुंग ने सत्ता ली (लगभग 185 ई.पू.)"
+      },
+      "detail": {
+       "en": "The Shungas ruled parts of the Ganga plains and central India.",
+       "hi": "शुंगों ने गंगा के मैदानों और मध्य भारत के कुछ हिस्सों पर राज किया।"
+      }
+     },
+     {
+      "id": "menander",
+      "year": -150,
+      "label": {
+       "en": "The Indo-Greek king Menander rules in the north-west (about 150 BCE)",
+       "hi": "हिंद-यूनानी राजा मिनांडर उत्तर-पश्चिम में राज करता है (लगभग 150 ई.पू.)"
+      },
+      "detail": {
+       "en": "Menander, called Milinda in Buddhist texts, is remembered for his questions to the monk Nagasena.",
+       "hi": "बौद्ध ग्रंथों में मिलिंद कहलाने वाले मिनांडर को भिक्षु नागसेन से पूछे सवालों के लिए याद किया जाता है।"
+      }
+     },
+     {
+      "id": "shaka",
+      "year": 78,
+      "label": {
+       "en": "The Shaka era begins (78 CE)",
+       "hi": "शक संवत शुरू होता है (78 ई.)"
+      },
+      "detail": {
+       "en": "India's national calendar still counts its years from 78 CE.",
+       "hi": "भारत का राष्ट्रीय पंचांग आज भी अपने साल 78 ई. से गिनता है।"
+      }
+     },
+     {
+      "id": "kanishka",
+      "year": 127,
+      "label": {
+       "en": "Kanishka becomes the Kushana king (about 127 CE)",
+       "hi": "कनिष्क कुषाण राजा बनता है (लगभग 127 ई.)"
+      },
+      "detail": {
+       "en": "Under Kanishka the Kushana empire stretched from Central Asia to the Ganga plains.",
+       "hi": "कनिष्क के समय कुषाण साम्राज्य मध्य एशिया से गंगा के मैदानों तक फैला।"
+      }
+     },
+     {
+      "id": "rudradaman",
+      "year": 150,
+      "label": {
+       "en": "The Shaka ruler Rudradaman's inscription at Junagadh (about 150 CE)",
+       "hi": "जूनागढ़ में शक शासक रुद्रदामन का शिलालेख (लगभग 150 ई.)"
+      },
+      "detail": {
+       "en": "It is one of the earliest long inscriptions in Sanskrit and tells of the repair of a great lake.",
+       "hi": "ये संस्कृत के सबसे पुराने लंबे शिलालेखों में से है और एक बड़ी झील की मरम्मत के बारे में बताता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "explain",
+     "say": {
+      "en": "These five events run from BCE into CE. Tap them from the earliest to the latest. BCE years count down towards year 1; CE years count up from it.",
+      "hi": "ये पाँच घटनाएँ ई.पू. से ई. तक जाती हैं। इन्हें सबसे पुरानी से सबसे नई तक टैप करो। ई.पू. के साल 1 की ओर घटते हैं; ई. के साल उससे बढ़ते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:shunga",
+     "expect": "placed:shunga",
+     "say": {
+      "en": "Tap the earliest event: the end of the Mauryas.",
+      "hi": "सबसे पुरानी घटना पर टैप करो: मौर्यों का अंत।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:menander",
+     "expect": "placed:menander",
+     "say": {
+      "en": "Tap the next one: Menander in the north-west.",
+      "hi": "अगली पर टैप करो: उत्तर-पश्चिम में मिनांडर।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The Shaka era begins in 78 CE. Did that come before or after Menander (about 150 BCE)?",
+      "hi": "शक संवत 78 ई. में शुरू होता है। क्या वो मिनांडर (लगभग 150 ई.पू.) से पहले आया या बाद में?"
+     },
+     "options": [
+      {
+       "id": "after",
+       "en": "After",
+       "hi": "बाद में"
+      },
+      {
+       "id": "before",
+       "en": "Before",
+       "hi": "पहले"
+      },
+      {
+       "id": "same",
+       "en": "In the same year",
+       "hi": "उसी साल"
+      }
+     ],
+     "answer": "after"
+    },
+    {
+     "kind": "do",
+     "target": "event:shaka",
+     "expect": "placed:shaka",
+     "say": {
+      "en": "Tap the start of the Shaka era.",
+      "hi": "शक संवत की शुरुआत पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:kanishka",
+     "expect": "placed:kanishka",
+     "say": {
+      "en": "Tap Kanishka.",
+      "hi": "कनिष्क पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:rudradaman",
+     "expect": "placed:rudradaman",
+     "say": {
+      "en": "Tap the last event.",
+      "hi": "आख़िरी घटना पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "ordered",
+     "say": {
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "From about 185 BCE to 150 CE, power moved between many rulers: the Shungas, the Indo-Greeks, the Shakas and the Kushanas, while the Satavahanas ruled the Deccan. From 150 BCE to 78 CE is about 227 years, because there is no year 0.",
+      "hi": "लगभग 185 ई.पू. से 150 ई. तक ताक़त कई शासकों के बीच घूमती रही: शुंग, हिंद-यूनानी, शक और कुषाण, जबकि दक्कन में सातवाहन राज करते थे। 150 ई.पू. से 78 ई. तक लगभग 227 साल होते हैं, क्योंकि कोई साल 0 नहीं है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is later: 150 BCE or 78 CE?",
+        "hi": "कौन-सा बाद का है: 150 ई.पू. या 78 ई.?"
+       },
+       "options": [
+        {
+         "en": "150 BCE",
+         "hi": "150 ई.पू."
+        },
+        {
+         "en": "78 CE",
+         "hi": "78 ई."
+        },
+        {
+         "en": "They are the same",
+         "hi": "दोनों एक ही"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Every BCE year comes before every CE year.",
+         "hi": "हर ई.पू. साल हर ई. साल से पहले आता है।"
+        },
+        "",
+        {
+         "en": "One is BCE and one is CE.",
+         "hi": "एक ई.पू. है और एक ई.।"
+        }
+       ],
+       "why": {
+        "en": "CE years come after all BCE years.",
+        "hi": "ई. के साल सभी ई.पू. सालों के बाद आते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "India's national calendar counts its years from...",
+        "hi": "भारत का राष्ट्रीय पंचांग अपने साल कब से गिनता है..."
+       },
+       "options": [
+        {
+         "en": "the start of the Shaka era in 78 CE",
+         "hi": "78 ई. में शक संवत की शुरुआत से"
+        },
+        {
+         "en": "the end of the Mauryas",
+         "hi": "मौर्यों के अंत से"
+        },
+        {
+         "en": "the year Kanishka died",
+         "hi": "कनिष्क की मृत्यु के साल से"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That was about 185 BCE.",
+         "hi": "वो लगभग 185 ई.पू. था।"
+        },
+        {
+         "en": "That is not the starting point.",
+         "hi": "वो शुरुआत नहीं है।"
+        }
+       ],
+       "why": {
+        "en": "The Shaka (Saka) calendar starts in 78 CE.",
+        "hi": "शक संवत 78 ई. से शुरू होता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Reset and order the events again. Then draw your own timeline on paper, with one more event you have read about in this chapter.",
+      "hi": "Reset दबाओ और घटनाओं को फिर क्रम में लगाओ। फिर काग़ज़ पर अपनी समयरेखा बनाओ, इस चैप्टर में पढ़ी एक और घटना के साथ।"
      }
     }
    ]

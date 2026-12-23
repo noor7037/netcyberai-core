@@ -9,7 +9,7 @@
 // Usage: node reader/scripts/check_books.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, READER, bookFolders, buildAll } from './books-lib.mjs';
+import { ROOT, READER, bookFolders, buildAll, bookCodes } from './books-lib.mjs';
 
 const P = [];
 const bad = (m) => P.push(m);
@@ -48,9 +48,11 @@ for (const f of folders) {
   else for (const b of meta.boards) if (!boards.has(b)) bad(`${where}/book.json: unknown board ${b} (known: ${[...boards].sort().join(', ')})`);
   metas.set(f.rel, meta);
 
+  if (meta.parts !== undefined && (!Array.isArray(meta.parts) || meta.parts.some((p) => !/^[a-z0-9]+$/.test(p) || p === code))) bad(`${where}/book.json: parts, when given, lists the later parts' book codes`);
   const prefix = `u.${f.cls}.${f.subject}.${code}.ch`;
+  const codes = bookCodes(meta).join('|');
   for (const file of chapterFiles) {
-    if (!new RegExp(`^${prefix.replace(/\./g, '\\.')}\\d\\d\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
+    if (!new RegExp(`^u\\.${f.cls}\\.${f.subject}\\.(${codes})\\.(ch|x)\\d\\d\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
     const key = file.replace(/\.json$/, '');
     const defFile = path.join(ROOT, 'labs/defs', f.cls, f.subject, file);
     let labIds = null;

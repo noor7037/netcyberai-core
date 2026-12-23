@@ -30,8 +30,10 @@
   {
    "n": "4.4",
    "title": "Phrases in a paragraph (stepped out, came across, look after)",
-   "labs": [],
-   "why_no_lab": "Filling phrases into a paragraph is a short written exercise; the phrases are best discussed with the teacher."
+   "labs": [
+    "c05-english-eesa1-ch04-phrases"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.5",
@@ -924,6 +926,186 @@
      "say": {
       "en": "Write two sentences about what you have done today, using 'have' or 'has'.",
       "hi": "आज तुमने क्या-क्या कर लिया है, इस पर 'have' या 'has' से दो वाक्य लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch04-phrases",
+   "topic": "4.4",
+   "template": "match",
+   "title": {
+    "en": "What does the phrase mean?",
+    "hi": "phrase का मतलब क्या है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "stepped",
+      "left": {
+       "en": "stepped out",
+       "hi": "stepped out"
+      },
+      "right": {
+       "en": "went outside",
+       "hi": "बाहर गया"
+      },
+      "why": {
+       "en": "Riya stepped out of the house: she went outside.",
+       "hi": "Riya stepped out of the house: वह घर से बाहर गई।"
+      }
+     },
+     {
+      "id": "came",
+      "left": {
+       "en": "came across",
+       "hi": "came across"
+      },
+      "right": {
+       "en": "found or met by chance",
+       "hi": "अचानक मिल गया"
+      },
+      "why": {
+       "en": "Dev came across an old coin: he found it without looking for it.",
+       "hi": "Dev came across an old coin: उसे बिना ढूँढे सिक्का मिल गया।"
+      }
+     },
+     {
+      "id": "look",
+      "left": {
+       "en": "look after",
+       "hi": "look after"
+      },
+      "right": {
+       "en": "take care of",
+       "hi": "देखभाल करना"
+      },
+      "why": {
+       "en": "Zoya looks after her baby brother: she takes care of him.",
+       "hi": "Zoya looks after her baby brother: वह उसकी देखभाल करती है।"
+      }
+     },
+     {
+      "id": "free",
+      "left": {
+       "en": "set free",
+       "hi": "set free"
+      },
+      "right": {
+       "en": "let go, out of a cage",
+       "hi": "पिंजरे से छोड़ देना"
+      },
+      "why": {
+       "en": "The parrot wanted to be set free from its cage.",
+       "hi": "तोता अपने पिंजरे से आज़ाद होना चाहता था।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:stepped",
+     "expect": "matched:stepped",
+     "say": {
+      "en": "Tap 'stepped out', then tap its meaning.",
+      "hi": "'stepped out' पर टैप करो, फिर उसके मतलब पर।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'look after' has the word look in it. Does it mean to look at something?",
+      "hi": "'look after' में look शब्द है। क्या इसका मतलब किसी चीज़ को देखना है?"
+     },
+     "options": [
+      {
+       "id": "care",
+       "en": "No, it means take care of",
+       "hi": "नहीं, इसका मतलब देखभाल करना है"
+      },
+      {
+       "id": "see",
+       "en": "Yes, it means to look at",
+       "hi": "हाँ, इसका मतलब देखना है"
+      }
+     ],
+     "answer": "care"
+    },
+    {
+     "kind": "do",
+     "target": "left:look",
+     "expect": "matched:look",
+     "say": {
+      "en": "Now match 'look after'.",
+      "hi": "अब 'look after' मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest, then tap Check.",
+      "hi": "बाक़ी मिलाओ, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A phrase like came across has a meaning of its own. You cannot find it by adding the two words. Came across does not mean walking across a road; it means finding by chance. Learn the phrase as one piece.",
+      "hi": "came across जैसे phrase का अपना अलग मतलब होता है। दोनों शब्द जोड़कर मतलब नहीं निकलता। came across का मतलब सड़क पार करना नहीं; अचानक मिल जाना है। phrase को एक पूरे टुकड़े की तरह सीखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "'Please ___ my plant while I am away.' Which phrase fits?",
+        "hi": "'Please ___ my plant while I am away.' कौन-सा phrase ठीक है?"
+       },
+       "options": [
+        {
+         "en": "look after",
+         "hi": "look after (देखभाल करना)"
+        },
+        {
+         "en": "came across",
+         "hi": "came across (अचानक मिलना)"
+        },
+        {
+         "en": "stepped out",
+         "hi": "stepped out (बाहर गया)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Came across means found by chance; a plant needs care.",
+         "hi": "came across का मतलब अचानक मिलना; पौधे को देखभाल चाहिए।"
+        },
+        {
+         "en": "Stepped out means went outside; it does not fit with a plant.",
+         "hi": "stepped out का मतलब बाहर गया; यह पौधे के साथ ठीक नहीं।"
+        }
+       ],
+       "why": {
+        "en": "A plant needs someone to take care of it: look after.",
+        "hi": "पौधे को देखभाल चाहिए: look after।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Use came across in a sentence about something you found at home.",
+      "hi": "घर में मिली किसी चीज़ के बारे में came across से एक वाक्य बनाओ।"
      }
     }
    ]

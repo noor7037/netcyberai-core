@@ -27,6 +27,14 @@
    "title": "Living without greed and sharing what we have",
    "labs": [],
    "why_no_lab": "This is a value to be talked over and lived, not tapped on a screen."
+  },
+  {
+   "n": "7.4",
+   "title": "Present and future verb forms: who does it and when",
+   "labs": [
+    "c07-sanskrit-gsde1-ch07-tense"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -118,20 +126,20 @@
     },
     {
      "kind": "do",
-     "target": "part:महा",
-     "expect": "part:महा",
+     "target": "part:देव",
+     "expect": "part:देव",
      "say": {
-      "en": "Now tap महा (great).",
-      "hi": "अब महा (बड़ा) छुओ।"
+      "en": "Next word: tap देव.",
+      "hi": "अगला शब्द: देव छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "part:आत्मा",
-     "expect": "joined:महात्मा",
+     "target": "part:आलय",
+     "expect": "joined:देवालय",
      "say": {
-      "en": "Tap आत्मा (soul) to make a great soul.",
-      "hi": "आत्मा छुओ और महात्मा बनाओ।"
+      "en": "Now tap आलय and watch अ + आ become आ.",
+      "hi": "अब आलय छुओ और देखो कैसे अ + आ मिलकर आ बनते हैं।"
      }
     },
     {
@@ -367,7 +375,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch07-words",
    "topic": "7.2",
-   "template": "match",
+   "template": "pada",
    "title": {
     "en": "Beings and actions of worship",
     "hi": "पूजा के पात्र और क्रियाएँ"
@@ -375,14 +383,11 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
     "pairs": [
      {
       "id": "yaksha",
-      "left": {
-       "en": "यक्षाः",
-       "hi": "यक्षाः"
-      },
+      "left": "यक्षाः",
       "right": {
        "en": "Attendants of Kubera, god of wealth",
        "hi": "कुबेर के सेवक"
@@ -394,10 +399,7 @@
      },
      {
       "id": "gandharva",
-      "left": {
-       "en": "गन्धर्वाः",
-       "hi": "गन्धर्वाः"
-      },
+      "left": "गन्धर्वाः",
       "right": {
        "en": "Heavenly singers",
        "hi": "स्वर्ग के गायक"
@@ -409,10 +411,7 @@
      },
      {
       "id": "kinnara",
-      "left": {
-       "en": "किन्नराः",
-       "hi": "किन्नराः"
-      },
+      "left": "किन्नराः",
       "right": {
        "en": "A kind of heavenly beings",
        "hi": "देवताओं की एक जाति"
@@ -424,10 +423,7 @@
      },
      {
       "id": "vijay",
-      "left": {
-       "en": "विजयताम्",
-       "hi": "विजयताम्"
-      },
+      "left": "विजयताम्",
       "right": {
        "en": "May he be victorious",
        "hi": "वह विजयी हो"
@@ -439,10 +435,7 @@
      },
      {
       "id": "dasyanti",
-      "left": {
-       "en": "दास्यन्ति",
-       "hi": "दास्यन्ति"
-      },
+      "left": "दास्यन्ति",
       "right": {
        "en": "They will give",
        "hi": "वे देंगे"
@@ -454,10 +447,7 @@
      },
      {
       "id": "dhyana",
-      "left": {
-       "en": "ध्यायन्ति",
-       "hi": "ध्यायन्ति"
-      },
+      "left": "ध्यायन्ति",
       "right": {
        "en": "They meditate",
        "hi": "वे ध्यान करते हैं"
@@ -472,7 +462,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:yaksha",
+     "target": "r:yaksha",
      "expect": "matched:yaksha",
      "say": {
       "en": "Match यक्षाः with its meaning.",
@@ -506,7 +496,7 @@
     },
     {
      "kind": "do",
-     "target": "left:dhyana",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
       "en": "Match all the words.",
@@ -557,6 +547,156 @@
      "say": {
       "en": "Listen for words ending in -न्ति in a Sanskrit song or prayer and count them.",
       "hi": "किसी संस्कृत गीत या प्रार्थना में -न्ति पर अंत होने वाले शब्द सुनो और गिनो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch07-tense",
+   "topic": "7.4",
+   "template": "rupa",
+   "title": {
+    "en": "Now and later: the verb grid",
+    "hi": "अभी और बाद में: क्रिया की तालिका"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "dhatu",
+    "lang": "sa",
+    "roots": [
+     "path",
+     "vand"
+    ],
+    "lakaras": [
+     "lat",
+     "lrt"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "cell:1-3",
+     "expect": "formed:path-lat-1-3",
+     "say": {
+      "en": "This is पठ् (to read) in लट्, the present. Tap the box in the सः row under बहुवचन: they read.",
+      "hi": "यह पठ् (पढ़ना) धातु लट् (वर्तमान) में है। सः वाली पंक्ति में बहुवचन का खाना छुओ: वे पढ़ते हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "पठन्ति means they read. Which form means they will read?",
+      "hi": "पठन्ति का अर्थ है वे पढ़ते हैं। किस रूप का अर्थ है वे पढ़ेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "पठिष्यन्ति",
+       "hi": "पठिष्यन्ति"
+      },
+      {
+       "id": "b",
+       "en": "पठन्ति",
+       "hi": "पठन्ति"
+      },
+      {
+       "id": "c",
+       "en": "पठिष्यति",
+       "hi": "पठिष्यति"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "lakara:lrt",
+     "expect": "lakara:lrt",
+     "say": {
+      "en": "Switch to लृट्, the future, and watch -इष्य- come into every box.",
+      "hi": "लृट् (भविष्यत्) चुनो और देखो कैसे हर खाने में -इष्य- आ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:1-3",
+     "expect": "formed:path-lrt-1-3",
+     "say": {
+      "en": "Tap the same box again: they will read.",
+      "hi": "वही खाना फिर छुओ: वे पढ़ेंगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "root:vand",
+     "expect": "root:vand",
+     "say": {
+      "en": "Now pick वन्द् (to bow, to worship). It takes a different set of endings.",
+      "hi": "अब वन्द् (प्रणाम करना) चुनो। इसके अंत अलग होते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:3-1",
+     "expect": "formed:vand-lrt-3-1",
+     "say": {
+      "en": "Tap the box for अहम् (I): I will bow.",
+      "hi": "अहम् (मैं) वाला खाना छुओ: मैं प्रणाम करूँगा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each ending tells two things at once: who (person) and how many (number). लट् is now: पठति, पठन्ति, पठामि. In लृट् the sign -इष्य- (or -स्य-) comes before the ending: पठिष्यति, पठिष्यन्ति, पठिष्यामि. A root like वन्द् takes the आत्मनेपद endings: वन्दते, वन्दिष्यते, वन्दिष्ये.",
+      "hi": "हर अंत एक साथ दो बातें बताता है: कौन (पुरुष) और कितने (वचन)। लट् अभी का काल है: पठति, पठन्ति, पठामि। लृट् में अंत से पहले -इष्य- (या -स्य-) आता है: पठिष्यति, पठिष्यन्ति, पठिष्यामि। वन्द् जैसी धातु आत्मनेपद के अंत लेती है: वन्दते, वन्दिष्यते, वन्दिष्ये।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which form means \"we will read\"?",
+        "hi": "किस रूप का अर्थ \"हम पढ़ेंगे\" है?"
+       },
+       "options": [
+        {
+         "en": "पठिष्यामः",
+         "hi": "पठिष्यामः"
+        },
+        {
+         "en": "पठामः",
+         "hi": "पठामः"
+        },
+        {
+         "en": "पठिष्यन्ति",
+         "hi": "पठिष्यन्ति"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "पठामः is we read, now.",
+         "hi": "पठामः = हम पढ़ते हैं, अभी।"
+        },
+        {
+         "en": "पठिष्यन्ति is they will read.",
+         "hi": "पठिष्यन्ति = वे पढ़ेंगे।"
+        }
+       ],
+       "why": {
+        "en": "-इष्य- shows the future and -आमः shows \"we\".",
+        "hi": "-इष्य- भविष्यत् दिखाता है और -आमः \"हम\"।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say three things you will do tomorrow, like अहं पठिष्यामि and अहं क्रीडिष्यामि.",
+      "hi": "कल तुम जो तीन काम करोगे, उन्हें संस्कृत में बोलो, जैसे अहं पठिष्यामि और अहं क्रीडिष्यामि।"
      }
     }
    ]

@@ -44,182 +44,118 @@
   {
    "id": "c07-mathematics-gegp2-ch05-stat-questions",
    "topic": "5.1",
-   "template": "sort",
+   "template": "data",
    "title": {
-    "en": "Is it a statistical question?",
-    "hi": "क्या यह सांख्यिकीय प्रश्न है?"
+    "en": "A question that needs data",
+    "hi": "वह सवाल जिसके लिए आँकड़े चाहिए"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
+    "chart": "bar",
+    "title": {
+     "en": "How 29 students of Class 7 come to school (sample data)",
+     "hi": "कक्षा 7 के 29 बच्चे स्कूल कैसे आते हैं (नमूना आँकड़े)"
+    },
+    "xlabel": {
+     "en": "Way",
+     "hi": "तरीका"
+    },
+    "ylabel": {
+     "en": "Students",
+     "hi": "बच्चे"
+    },
+    "data": [
      {
-      "id": "stat",
       "label": {
-       "en": "Statistical: needs data",
-       "hi": "सांख्यिकीय: आँकड़े चाहिए"
-      }
+       "en": "Walk",
+       "hi": "पैदल"
+      },
+      "value": 12
      },
      {
-      "id": "one",
       "label": {
-       "en": "Not statistical: one answer",
-       "hi": "सांख्यिकीय नहीं: एक ही उत्तर"
-      }
+       "en": "Bus",
+       "hi": "बस"
+      },
+      "value": 8
+     },
+     {
+      "label": {
+       "en": "Cycle",
+       "hi": "साइकिल"
+      },
+      "value": 6
+     },
+     {
+      "label": {
+       "en": "Car",
+       "hi": "कार"
+      },
+      "value": 3
      }
     ],
-    "cards": [
-     {
-      "id": "sleep",
-      "text": {
-       "en": "How many hours do children in our class sleep?",
-       "hi": "हमारी कक्षा के बच्चे कितने घंटे सोते हैं?"
-      },
-      "bin": "stat",
-      "why": {
-       "en": "Each child sleeps a different time, so we must collect data from many children.",
-       "hi": "हर बच्चा अलग समय सोता है, इसलिए कई बच्चों से आँकड़े लेने होंगे।"
-      }
-     },
-     {
-      "id": "capital",
-      "text": {
-       "en": "What is the capital of India?",
-       "hi": "भारत की राजधानी क्या है?"
-      },
-      "bin": "one",
-      "why": {
-       "en": "It has one fixed answer, New Delhi. No data needs to be collected.",
-       "hi": "इसका एक तय उत्तर है, नई दिल्ली। आँकड़े इकट्ठा करने की ज़रूरत नहीं।"
-      }
-     },
-     {
-      "id": "tomato",
-      "text": {
-       "en": "Usual price of tomatoes in our market this month?",
-       "hi": "इस महीने बाज़ार में टमाटर का आम भाव?"
-      },
-      "bin": "stat",
-      "why": {
-       "en": "The price changes from day to day and shop to shop, so we need many prices.",
-       "hi": "भाव हर दिन और हर दुकान पर बदलता है, इसलिए कई भाव चाहिए।"
-      }
-     },
-     {
-      "id": "pages",
-      "text": {
-       "en": "How many pages does this notebook have?",
-       "hi": "इस कॉपी में कितने पन्ने हैं?"
-      },
-      "bin": "one",
-      "why": {
-       "en": "Count once and you have the answer. There is nothing that varies.",
-       "hi": "एक बार गिनो और उत्तर मिल गया। इसमें कुछ बदलता नहीं।"
-      }
-     },
-     {
-      "id": "walk",
-      "text": {
-       "en": "How long do students take to reach our school?",
-       "hi": "हमारे स्कूल पहुँचने में बच्चों को कितना समय लगता है?"
-      },
-      "bin": "stat",
-      "why": {
-       "en": "Every student lives at a different distance, so the times vary.",
-       "hi": "हर बच्चा अलग दूरी पर रहता है, इसलिए समय अलग-अलग होगा।"
-      }
-     },
-     {
-      "id": "likeme",
-      "text": {
-       "en": "Do you like mangoes?",
-       "hi": "क्या तुम्हें आम पसंद है?"
-      },
-      "bin": "one",
-      "why": {
-       "en": "It is asked to one person, who gives one answer.",
-       "hi": "यह एक व्यक्ति से पूछा गया है, जो एक ही उत्तर देगा।"
-      }
-     },
-     {
-      "id": "fruit",
-      "text": {
-       "en": "Which fruit do most children in our colony like?",
-       "hi": "हमारी कॉलोनी के ज़्यादातर बच्चों को कौन-सा फल पसंद है?"
-      },
-      "bin": "stat",
-      "why": {
-       "en": "We must ask many children and count their answers.",
-       "hi": "हमें कई बच्चों से पूछकर उनके उत्तर गिनने होंगे।"
-      }
-     },
-     {
-      "id": "bricks",
-      "text": {
-       "en": "About how many bricks are in this school wall?",
-       "hi": "स्कूल की इस दीवार में लगभग कितनी ईंटें हैं?"
-      },
-      "bin": "one",
-      "why": {
-       "en": "It is one wall with one true count; we can estimate it without asking many people.",
-       "hi": "यह एक ही दीवार है, जिसकी एक सही गिनती है; बिना कई लोगों से पूछे अनुमान लगा सकते हैं।"
-      }
-     }
-    ]
+    "ask": "max",
+    "show": 2
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:sleep",
-     "expect": "correct:sleep",
-     "say": {
-      "en": "Tap the card about sleep, then tap the group it belongs to.",
-      "hi": "नींद वाले कार्ड को छुओ, फिर उसका सही समूह छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:capital",
-     "expect": "correct:capital",
-     "say": {
-      "en": "Now sort the card about the capital of India.",
-      "hi": "अब भारत की राजधानी वाला कार्ड छाँटो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Is \"Do you like mangoes?\" a statistical question?",
-      "hi": "क्या \"क्या तुम्हें आम पसंद है?\" सांख्यिकीय प्रश्न है?"
+      "en": "Which of these is a statistical question?",
+      "hi": "इनमें से कौन-सा सांख्यिकीय सवाल है?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No: one person gives one answer",
-       "hi": "नहीं: एक व्यक्ति एक उत्तर देगा"
+       "id": "class",
+       "en": "How do the students of my class come to school?",
+       "hi": "मेरी कक्षा के बच्चे स्कूल कैसे आते हैं?"
       },
       {
-       "id": "yes",
-       "en": "Yes: it is about fruit",
-       "hi": "हाँ: यह फल के बारे में है"
+       "id": "me",
+       "en": "How did I come to school today?",
+       "hi": "आज मैं स्कूल कैसे आया?"
+      },
+      {
+       "id": "time",
+       "en": "What time does school start?",
+       "hi": "स्कूल कितने बजे शुरू होता है?"
       }
      ],
-     "answer": "no"
+     "answer": "class"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "add-row",
+     "expect": "plotted",
      "say": {
-      "en": "Sort the other cards, then tap Check.",
-      "hi": "बाकी कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "The answers vary from student to student, so we collect data. Plot the next row.",
+      "hi": "जवाब हर बच्चे के लिए अलग हैं, इसलिए हम आँकड़े इकट्ठा करते हैं। अगली पंक्ति प्लॉट करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Plot the last row.",
+      "hi": "आख़िरी पंक्ति प्लॉट करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question from the graph: which way do most students come?",
+      "hi": "ग्राफ़ से सवाल का जवाब दो: ज़्यादातर बच्चे किस तरह आते हैं?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A statistical question is answered by collecting data, because the answers vary. \"Do you like mangoes?\" has one answer. \"Which fruit do most children like?\" needs many answers. Statistics is collecting, organising and reading such data.",
-      "hi": "सांख्यिकीय प्रश्न का उत्तर आँकड़े इकट्ठा करके मिलता है, क्योंकि उत्तर अलग-अलग होते हैं। \"क्या तुम्हें आम पसंद है?\" का एक उत्तर है। \"ज़्यादातर बच्चों को कौन-सा फल पसंद है?\" के लिए कई उत्तर चाहिए। ऐसे आँकड़े इकट्ठा करना, सजाना और पढ़ना ही सांख्यिकी है।"
+      "en": "A statistical question expects answers that vary, so you need data to answer it. \"How did I come today?\" has one answer. The data here says 12 of the 29 walk, more than any other way.",
+      "hi": "सांख्यिकीय सवाल के जवाब अलग-अलग होते हैं, इसलिए उसके लिए आँकड़े चाहिए। \"आज मैं कैसे आया?\" का एक ही जवाब है। यहाँ आँकड़े कहते हैं कि 29 में से 12 बच्चे पैदल आते हैं, किसी और तरीके से ज़्यादा।"
      }
     },
     {
@@ -227,83 +163,47 @@
      "items": [
       {
        "q": {
-        "en": "Which one is a statistical question?",
-        "hi": "इनमें से सांख्यिकीय प्रश्न कौन-सा है?"
+        "en": "Which is a statistical question?",
+        "hi": "कौन-सा सांख्यिकीय सवाल है?"
        },
        "options": [
         {
-         "en": "How tall are the Class 7 students in our school?",
-         "hi": "हमारे स्कूल के कक्षा 7 के बच्चे कितने लंबे हैं?"
+         "en": "How many hours do Class 7 students sleep?",
+         "hi": "कक्षा 7 के बच्चे कितने घंटे सोते हैं?"
         },
         {
-         "en": "How tall is Ravi today?",
-         "hi": "आज रवि कितना लंबा है?"
+         "en": "How many days are in a week?",
+         "hi": "एक हफ़्ते में कितने दिन होते हैं?"
         },
         {
-         "en": "How tall is the Qutub Minar?",
-         "hi": "क़ुतुब मीनार कितनी ऊँची है?"
+         "en": "What is my height?",
+         "hi": "मेरी लंबाई कितनी है?"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Heights of many students vary, so we must collect data.",
-        "hi": "कई बच्चों की लंबाई अलग-अलग है, इसलिए आँकड़े इकट्ठा करने होंगे।"
-       },
        "wrong": [
         "",
         {
-         "en": "Ravi is one person with one height today.",
-         "hi": "रवि एक व्यक्ति है, जिसकी आज एक ही लंबाई है।"
+         "en": "This has one fixed answer: 7.",
+         "hi": "इसका एक ही तय जवाब है: 7।"
         },
         {
-         "en": "The tower has one fixed height; nothing varies.",
-         "hi": "मीनार की एक तय ऊँचाई है; कुछ नहीं बदलता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which is a statistical statement?",
-        "hi": "सांख्यिकीय कथन कौन-सा है?"
-       },
-       "options": [
-        {
-         "en": "I usually take about 15 minutes to cycle home.",
-         "hi": "मुझे साइकिल से घर पहुँचने में आमतौर पर लगभग 15 मिनट लगते हैं।"
-        },
-        {
-         "en": "My cycle is red.",
-         "hi": "मेरी साइकिल लाल है।"
-        },
-        {
-         "en": "Today is Monday.",
-         "hi": "आज सोमवार है।"
+         "en": "This is about one person and has one answer.",
+         "hi": "यह एक व्यक्ति के बारे में है और इसका एक ही जवाब है।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "\"Usually about 15 minutes\" sums up many trips in one number.",
-        "hi": "\"आमतौर पर लगभग 15 मिनट\" कई सफ़रों को एक संख्या में बताता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A colour is a single fact, not a summary of data.",
-         "hi": "रंग एक अकेला तथ्य है, आँकड़ों का सार नहीं।"
-        },
-        {
-         "en": "The day is a single fact; no data is summed up.",
-         "hi": "दिन एक अकेला तथ्य है; कोई आँकड़ा नहीं जोड़ा गया।"
-        }
-       ]
+        "en": "Sleep hours vary from student to student, so you need data.",
+        "hi": "सोने के घंटे हर बच्चे के अलग होते हैं, इसलिए आँकड़े चाहिए।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: make up two questions about your family, one statistical and one not, and sort them in your head.",
-      "hi": "आज़माओ: अपने परिवार के बारे में दो प्रश्न बनाओ, एक सांख्यिकीय और एक नहीं, और मन में छाँटो।"
+      "en": "Explore: think of one statistical question about your class and the data you would collect.",
+      "hi": "आज़माओ: अपनी कक्षा के बारे में एक सांख्यिकीय सवाल सोचो और कौन-से आँकड़े इकट्ठा करोगे।"
      }
     }
    ]
@@ -313,16 +213,16 @@
    "topic": "5.2",
    "template": "data",
    "title": {
-    "en": "The mean: sharing out the runs",
-    "hi": "माध्य: रनों को बराबर बाँटना"
+    "en": "Mira's runs: the mean",
+    "hi": "मीरा के रन: माध्य"
    },
    "minutes": 5,
    "level": "core",
    "config": {
     "chart": "bar",
     "title": {
-     "en": "Meena's runs in 5 matches (sample data)",
-     "hi": "5 मैचों में मीना के रन (नमूना आँकड़े)"
+     "en": "Mira's runs in 5 matches (sample data)",
+     "hi": "5 मैचों में मीरा के रन (नमूना आँकड़े)"
     },
     "xlabel": {
      "en": "Match",
@@ -378,49 +278,49 @@
      "target": "add-row",
      "expect": "plotted",
      "say": {
-      "en": "Tap \"Plot next row\" to add Meena's runs in match 5.",
-      "hi": "मैच 5 में मीना के रन जोड़ने के लिए \"अगली पंक्ति आलेखित करो\" दबाओ।"
+      "en": "Plot the runs of match 5.",
+      "hi": "मैच 5 के रन प्लॉट करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Meena made 12, 30, 45, 8 and 25 runs. If she had made the same score every match, what would it be?",
-      "hi": "मीना ने 12, 30, 45, 8 और 25 रन बनाए। अगर हर मैच में उसका स्कोर बराबर होता, तो कितना होता?"
+      "en": "Mira scored 120 runs in 5 matches. What is the mean?",
+      "hi": "मीरा ने 5 मैचों में 120 रन बनाए। माध्य कितना है?"
      },
      "options": [
       {
        "id": "24",
-       "en": "24 runs",
-       "hi": "24 रन"
+       "en": "24",
+       "hi": "उत्तर: 24"
+      },
+      {
+       "id": "25",
+       "en": "25",
+       "hi": "उत्तर: 25"
       },
       {
        "id": "45",
-       "en": "45 runs, her best",
-       "hi": "45 रन, उसका सबसे अच्छा"
-      },
-      {
-       "id": "120",
-       "en": "120 runs",
-       "hi": "120 रन"
+       "en": "45",
+       "hi": "उत्तर: 45"
       }
      ],
      "answer": "24"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "slider:3",
+     "expect": "changed",
      "say": {
-      "en": "Add the runs, divide by the number of matches, type the mean and tap Check.",
-      "hi": "रन जोड़ो, मैचों की संख्या से भाग दो, माध्य लिखो और जाँचो दबाओ।"
+      "en": "Look at the mean in the box. Now move the slider for match 4 and watch the mean change.",
+      "hi": "बॉक्स में माध्य देखो। अब मैच 4 का स्लाइडर खिसकाओ और माध्य बदलते देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The total is 12 + 30 + 45 + 8 + 25 = 120 runs in 5 matches. Sharing 120 equally over 5 matches gives 120 ÷ 5 = 24. This equal share is the mean, or average. High scores and low scores balance out around it.",
-      "hi": "कुल रन 12 + 30 + 45 + 8 + 25 = 120 हैं, 5 मैचों में। 120 को 5 मैचों में बराबर बाँटें तो 120 ÷ 5 = 24। यही बराबर हिस्सा माध्य या औसत है। बड़े और छोटे स्कोर इसके आसपास संतुलित हो जाते हैं।"
+      "en": "Mean = total ÷ number of values = (12 + 30 + 45 + 8 + 25) ÷ 5 = 120 ÷ 5 = 24. If one score goes up by 5, the total goes up by 5 and the mean goes up by 5 ÷ 5 = 1.",
+      "hi": "माध्य = कुल ÷ मानों की संख्या = (12 + 30 + 45 + 8 + 25) ÷ 5 = 120 ÷ 5 = 24। अगर एक स्कोर 5 बढ़े, तो कुल 5 बढ़ता है और माध्य 5 ÷ 5 = 1 बढ़ता है।"
      }
     },
     {
@@ -428,83 +328,38 @@
      "items": [
       {
        "q": {
-        "en": "Arjun made 96 runs in 4 matches and Kabir made 110 runs in 5 matches. Who has the higher mean?",
-        "hi": "अर्जुन ने 4 मैचों में 96 रन और कबीर ने 5 मैचों में 110 रन बनाए। किसका माध्य अधिक है?"
+        "en": "Marks of 4 friends: 6, 8, 9, 5. What is the mean?",
+        "hi": "4 दोस्तों के अंक: 6, 8, 9, 5। माध्य कितना है?"
        },
        "options": [
-        {
-         "en": "Arjun, 24 runs a match",
-         "hi": "अर्जुन, हर मैच 24 रन"
-        },
-        {
-         "en": "Kabir, because 110 is more",
-         "hi": "कबीर, क्योंकि 110 अधिक है"
-        },
-        {
-         "en": "Both are equal",
-         "hi": "दोनों बराबर"
-        }
+        "7",
+        "28",
+        "8"
        ],
        "answer": 0,
-       "why": {
-        "en": "96 ÷ 4 = 24 and 110 ÷ 5 = 22, so Arjun's mean is higher.",
-        "hi": "96 ÷ 4 = 24 और 110 ÷ 5 = 22, इसलिए अर्जुन का माध्य अधिक है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Kabir played one more match; compare totals only when the number of matches is the same.",
-         "hi": "कबीर ने एक मैच ज़्यादा खेला; कुल तभी तुलना करो जब मैचों की संख्या बराबर हो।"
+         "en": "28 is the total; divide it by 4.",
+         "hi": "28 कुल है; इसे 4 से भाग दो।"
         },
         {
-         "en": "24 and 22 are not equal.",
-         "hi": "24 और 22 बराबर नहीं हैं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Meena scores 0 in a sixth match. What happens to her mean of 24?",
-        "hi": "मीना छठे मैच में 0 बनाती है। उसके 24 के माध्य का क्या होगा?"
-       },
-       "options": [
-        {
-         "en": "It goes down to 20",
-         "hi": "घटकर 20 हो जाएगा"
-        },
-        {
-         "en": "It stays 24, since 0 adds nothing",
-         "hi": "24 ही रहेगा, क्योंकि 0 कुछ नहीं जोड़ता"
-        },
-        {
-         "en": "It goes up",
-         "hi": "बढ़ जाएगा"
+         "en": "8 is one of the marks, not the mean.",
+         "hi": "8 एक अंक है, माध्य नहीं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "The total stays 120, but it is now shared over 6 matches: 120 ÷ 6 = 20.",
-        "hi": "कुल 120 ही रहता है, पर अब 6 मैचों में बँटता है: 120 ÷ 6 = 20।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "0 adds no runs, but it adds a match, so we divide by 6, not 5.",
-         "hi": "0 कोई रन नहीं जोड़ता, पर एक मैच जोड़ता है, इसलिए 5 नहीं, 6 से भाग देंगे।"
-        },
-        {
-         "en": "A score below the mean always pulls the mean down, never up.",
-         "hi": "माध्य से कम स्कोर माध्य को हमेशा नीचे खींचता है, ऊपर नहीं।"
-        }
-       ]
+        "en": "6 + 8 + 9 + 5 = 28, and 28 ÷ 4 = 7.",
+        "hi": "6 + 8 + 9 + 5 = 28, और 28 ÷ 4 = 7।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: drag the bar of match 3 up and down. Watch the mean move. Can you make the mean exactly 30?",
-      "hi": "आज़माओ: मैच 3 के दंड को ऊपर-नीचे खींचो। माध्य को बदलते देखो। क्या तुम माध्य ठीक 30 बना सकते हो?"
+      "en": "Explore: change the scores so that the mean becomes exactly 30. Type it in the answer box to check.",
+      "hi": "आज़माओ: स्कोर ऐसे बदलो कि माध्य ठीक 30 हो जाए। जाँचने के लिए उत्तर के डिब्बे में लिखो।"
      }
     }
    ]
@@ -514,10 +369,10 @@
    "topic": "5.2",
    "template": "data",
    "title": {
-    "en": "The median and the odd one out",
-    "hi": "माध्यिका और अलग-थलग संख्या"
+    "en": "One very late friend: median or mean?",
+    "hi": "एक बहुत देर से आने वाला दोस्त: माध्यिका या माध्य?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "chart": "bar",
@@ -535,31 +390,52 @@
     },
     "data": [
      {
-      "label": "Asha",
+      "label": {
+       "en": "Riya",
+       "hi": "रिया"
+      },
       "value": 10
      },
      {
-      "label": "Bunty",
+      "label": {
+       "en": "Ishaan",
+       "hi": "ईशान"
+      },
       "value": 12
      },
      {
-      "label": "Chetan",
+      "label": {
+       "en": "Kabir",
+       "hi": "कबीर"
+      },
       "value": 9
      },
      {
-      "label": "Divya",
+      "label": {
+       "en": "Tara",
+       "hi": "तारा"
+      },
       "value": 11
      },
      {
-      "label": "Ehsan",
+      "label": {
+       "en": "Meher",
+       "hi": "मेहर"
+      },
       "value": 13
      },
      {
-      "label": "Farah",
+      "label": {
+       "en": "Arjun",
+       "hi": "अर्जुन"
+      },
       "value": 10
      },
      {
-      "label": "Gopal",
+      "label": {
+       "en": "Zoya",
+       "hi": "ज़ोया"
+      },
       "value": 45
      }
     ],
@@ -571,49 +447,58 @@
      "target": "sort",
      "expect": "sorted",
      "say": {
-      "en": "Tap \"Sort small to big\" to put the times in order.",
-      "hi": "समय को क्रम में लगाने के लिए \"छोटे से बड़े क्रम में लगाओ\" दबाओ।"
+      "en": "Sort the bars from smallest to biggest.",
+      "hi": "बार को सबसे छोटे से सबसे बड़े तक क्रम में लगाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Gopal lives far away and takes 45 minutes. What is the middle time of the 7 friends?",
-      "hi": "गोपाल दूर रहता है और 45 मिनट लेता है। 7 दोस्तों का बीच वाला समय कितना है?"
+      "en": "There are 7 values. Which one is the median?",
+      "hi": "7 मान हैं। माध्यिका कौन-सा है?"
      },
      "options": [
       {
-       "id": "11",
-       "en": "11 minutes",
-       "hi": "11 मिनट"
+       "id": "4th",
+       "en": "The 4th one: 11",
+       "hi": "चौथा: 11"
       },
       {
-       "id": "13",
-       "en": "13 minutes",
-       "hi": "13 मिनट"
+       "id": "mean",
+       "en": "The mean: about 15.7",
+       "hi": "माध्य: लगभग 15.7"
       },
       {
-       "id": "45",
-       "en": "45 minutes",
-       "hi": "45 मिनट"
+       "id": "last",
+       "en": "The biggest: 45",
+       "hi": "सबसे बड़ा: 45"
       }
      ],
-     "answer": "11"
+     "answer": "4th"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "bar:3",
+     "expect": "selected:3",
      "say": {
-      "en": "Count to the middle bar, type the median and tap Check.",
-      "hi": "बीच वाले दंड तक गिनो, माध्यिका लिखो और जाँचो दबाओ।"
+      "en": "Tap the middle bar, the 4th one.",
+      "hi": "बीच वाले बार, चौथे, को दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:6",
+     "expect": "changed",
+     "say": {
+      "en": "Zoya's 45 minutes is an outlier. Move that slider down and watch the mean and the median.",
+      "hi": "ज़ोया के 45 मिनट बाक़ी से बहुत अलग (outlier) हैं। वह स्लाइडर नीचे करो और माध्य व माध्यिका देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In order the times are 9, 10, 10, 11, 12, 13, 45. The 4th of 7 is in the middle, so the median is 11. The mean is 110 ÷ 7, about 15.7, pulled up by Gopal's 45. A value far from the rest is an outlier. The median hardly notices it, so here the median describes the group better.",
-      "hi": "क्रम में समय हैं 9, 10, 10, 11, 12, 13, 45। 7 में से चौथी संख्या बीच में है, इसलिए माध्यिका 11 है। माध्य 110 ÷ 7, लगभग 15.7 है, जिसे गोपाल के 45 ने ऊपर खींच लिया। बाकी से बहुत दूर की संख्या को बाहरी मान (आउटलायर) कहते हैं। माध्यिका पर इसका असर बहुत कम होता है, इसलिए यहाँ माध्यिका समूह को बेहतर बताती है।"
+      "en": "Sorted: 9, 10, 10, 11, 12, 13, 45. The median is the middle value, 11. The mean is 110 ÷ 7, about 15.7, pulled up by the one outlier. When Zoya's time changes, the mean moves but the median stays 11.",
+      "hi": "क्रम से: 9, 10, 10, 11, 12, 13, 45। माध्यिका बीच का मान है, 11। माध्य 110 ÷ 7, लगभग 15.7 है, जो एक अलग मान से ऊपर खिंच गया। ज़ोया का समय बदलने पर माध्य बदलता है, पर माध्यिका 11 ही रहती है।"
      }
     },
     {
@@ -621,79 +506,47 @@
      "items": [
       {
        "q": {
-        "en": "Find the median of 6 numbers: 4, 7, 8, 10, 12, 15.",
-        "hi": "6 संख्याओं की माध्यिका निकालो: 4, 7, 8, 10, 12, 15।"
-       },
-       "options": [
-        "9",
-        "8",
-        "10",
-        "56 ÷ 6"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "With an even count there are two middle numbers, 8 and 10. The median is halfway: (8 + 10) ÷ 2 = 9.",
-        "hi": "सम संख्या में बीच की दो संख्याएँ होती हैं, 8 और 10। माध्यिका उनका आधा-आधा: (8 + 10) ÷ 2 = 9।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "8 is only one of the two middle numbers; take halfway between 8 and 10.",
-         "hi": "8 बीच की दो संख्याओं में से सिर्फ़ एक है; 8 और 10 के ठीक बीच लो।"
-        },
-        {
-         "en": "10 is the other middle number; the median lies halfway between them.",
-         "hi": "10 दूसरी बीच वाली संख्या है; माध्यिका इनके ठीक बीच है।"
-        },
-        {
-         "en": "That is the mean (total ÷ count), not the middle value.",
-         "hi": "यह माध्य (कुल ÷ गिनती) है, बीच वाला मान नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "An outlier is very high. Where will the mean be?",
-        "hi": "एक बाहरी मान बहुत बड़ा है। माध्य कहाँ होगा?"
+        "en": "Values: 3, 4, 4, 5, 40. Which value describes them better?",
+        "hi": "मान: 3, 4, 4, 5, 40। कौन-सा मान इन्हें बेहतर बताता है?"
        },
        "options": [
         {
-         "en": "Above the median",
-         "hi": "माध्यिका से ऊपर"
+         "en": "The median, 4",
+         "hi": "माध्यिका, 4"
         },
         {
-         "en": "Below the median",
-         "hi": "माध्यिका से नीचे"
+         "en": "The mean, 11.2",
+         "hi": "माध्य, 11.2"
         },
         {
-         "en": "Always equal to the median",
-         "hi": "हमेशा माध्यिका के बराबर"
+         "en": "The biggest, 40",
+         "hi": "सबसे बड़ा, 40"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The big value adds a lot to the total, so the mean shifts towards it; the middle value barely moves.",
-        "hi": "बड़ा मान कुल में बहुत जोड़ता है, इसलिए माध्य उसकी ओर खिसकता है; बीच वाला मान लगभग नहीं हिलता।"
-       },
        "wrong": [
         "",
         {
-         "en": "That happens when the outlier is very low, not very high.",
-         "hi": "ऐसा तब होता है जब बाहरी मान बहुत छोटा हो, बड़ा नहीं।"
+         "en": "The mean is pulled up by 40; four of the five values are 5 or less.",
+         "hi": "माध्य 40 की वजह से ऊपर खिंच गया; पाँच में से चार मान 5 या कम हैं।"
         },
         {
-         "en": "They are close only when the data is evenly spread; an outlier pulls them apart.",
-         "hi": "ये तभी पास होते हैं जब आँकड़े बराबर फैले हों; बाहरी मान इन्हें दूर कर देता है।"
+         "en": "40 is the outlier, not a typical value.",
+         "hi": "40 तो अलग मान है, आम मान नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "With an outlier, the median 4 is closer to most values.",
+        "hi": "अलग मान होने पर माध्यिका 4 ज़्यादातर मानों के पास है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: drag Gopal's bar down to 14. Does the median change? Does the mean change? Then make one time very small.",
-      "hi": "आज़माओ: गोपाल के दंड को 14 तक नीचे खींचो। क्या माध्यिका बदली? क्या माध्य बदला? फिर एक समय बहुत छोटा करके देखो।"
+      "en": "Explore: what happens to the median if you add an eighth friend? Think, then type the median to check.",
+      "hi": "आज़माओ: आठवाँ दोस्त जुड़ जाए तो माध्यिका का क्या होगा? सोचो, फिर माध्यिका लिखकर जाँचो।"
      }
     }
    ]
@@ -703,8 +556,8 @@
    "topic": "5.2",
    "template": "data",
    "title": {
-    "en": "How spread out? The range",
-    "hi": "कितना फैलाव? परिसर"
+    "en": "Onion prices: highest, lowest, range",
+    "hi": "प्याज़ के भाव: सबसे ऊँचा, सबसे नीचा, परिसर"
    },
    "minutes": 5,
    "level": "core",
@@ -780,7 +633,7 @@
       "value": 42
      }
     ],
-    "ask": "range",
+    "ask": "max",
     "show": 7
    },
    "steps": [
@@ -789,58 +642,58 @@
      "target": "add-row",
      "expect": "plotted",
      "say": {
-      "en": "Tap \"Plot next row\" to add the August price.",
-      "hi": "अगस्त का भाव जोड़ने के लिए \"अगली पंक्ति आलेखित करो\" दबाओ।"
+      "en": "Plot August.",
+      "hi": "अगस्त प्लॉट करो।"
      }
-    },
-    {
-     "kind": "do",
-     "target": "bar:6",
-     "expect": "selected:6",
-     "say": {
-      "en": "Tap the tallest bar to read its price.",
-      "hi": "सबसे ऊँचे दंड को छूकर उसका भाव पढ़ो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "The highest price is ₹45 and the lowest is ₹25. How far apart are they?",
-      "hi": "सबसे ऊँचा भाव ₹45 और सबसे कम ₹25 है। दोनों में कितना अंतर है?"
-     },
-     "options": [
-      {
-       "id": "20",
-       "en": "₹20",
-       "hi": "20 रुपये"
-      },
-      {
-       "id": "70",
-       "en": "₹70",
-       "hi": "70 रुपये"
-      },
-      {
-       "id": "35",
-       "en": "₹35",
-       "hi": "35 रुपये"
-      }
-     ],
-     "answer": "20"
     },
     {
      "kind": "do",
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Type the range, highest minus lowest, and tap Check.",
-      "hi": "परिसर लिखो, सबसे बड़े में से सबसे छोटा घटाकर, और जाँचो दबाओ।"
+      "en": "Which month had the highest price?",
+      "hi": "किस महीने भाव सबसे ऊँचा था?"
      }
+    },
+    {
+     "kind": "do",
+     "target": "bar:2",
+     "expect": "selected:2",
+     "say": {
+      "en": "Now tap the lowest bar, March.",
+      "hi": "अब सबसे छोटे बार, मार्च, को दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The highest is ₹45 and the lowest is ₹25. What is the range?",
+      "hi": "सबसे ऊँचा ₹45 और सबसे नीचा ₹25 है। परिसर कितना है?"
+     },
+     "options": [
+      {
+       "id": "20",
+       "en": "₹20",
+       "hi": "उत्तर: ₹20"
+      },
+      {
+       "id": "70",
+       "en": "₹70",
+       "hi": "उत्तर: ₹70"
+      },
+      {
+       "id": "35",
+       "en": "₹35",
+       "hi": "उत्तर: ₹35"
+      }
+     ],
+     "answer": "20"
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The range is the highest value minus the lowest: 45 − 25 = 20. It tells how spread out the prices are. A small range means the price stayed steady; a big range means it jumped around. Two towns can have the same mean price but very different ranges.",
-      "hi": "परिसर सबसे बड़े मान में से सबसे छोटा घटाने पर मिलता है: 45 − 25 = 20। यह बताता है कि भाव कितने फैले हुए हैं। छोटा परिसर यानी भाव स्थिर रहा; बड़ा परिसर यानी भाव ऊपर-नीचे होता रहा। दो कस्बों का औसत भाव बराबर हो सकता है, पर परिसर बहुत अलग।"
+      "en": "Range = highest − lowest = 45 − 25 = ₹20. The range tells how spread out the data is: the price changed by up to ₹20 over these months.",
+      "hi": "परिसर = सबसे बड़ा − सबसे छोटा = 45 − 25 = ₹20। परिसर बताता है कि आँकड़े कितने फैले हैं: इन महीनों में भाव ₹20 तक बदला।"
      }
     },
     {
@@ -848,47 +701,38 @@
      "items": [
       {
        "q": {
-        "en": "Town P's prices: 30, 31, 29, 30. Town Q's: 15, 45, 20, 40. Both have mean ₹30. Which is steadier?",
-        "hi": "कस्बा P के भाव: 30, 31, 29, 30। कस्बा Q के: 15, 45, 20, 40। दोनों का माध्य ₹30 है। किसका भाव ज़्यादा स्थिर है?"
+        "en": "Scores: 14, 9, 21, 17. What is the range?",
+        "hi": "स्कोर: 14, 9, 21, 17। परिसर कितना है?"
        },
        "options": [
-        {
-         "en": "Town P, range 2",
-         "hi": "कस्बा P, परिसर 2"
-        },
-        {
-         "en": "Town Q, range 30",
-         "hi": "कस्बा Q, परिसर 30"
-        },
-        {
-         "en": "Both the same, as the means are equal",
-         "hi": "दोनों एक जैसे, क्योंकि माध्य बराबर हैं"
-        }
+        "12",
+        "7",
+        "30"
        ],
        "answer": 0,
-       "why": {
-        "en": "P's range is 31 − 29 = 2, Q's is 45 − 15 = 30. A smaller range means steadier prices.",
-        "hi": "P का परिसर 31 − 29 = 2 है, Q का 45 − 15 = 30। छोटा परिसर यानी ज़्यादा स्थिर भाव।"
-       },
        "wrong": [
         "",
         {
-         "en": "A range of 30 shows big jumps, the opposite of steady.",
-         "hi": "30 का परिसर बड़े उछाल दिखाता है, जो स्थिर का उलटा है।"
+         "en": "7 = 21 − 14 uses the wrong lowest value.",
+         "hi": "7 = 21 − 14, सबसे छोटा मान ग़लत लिया।"
         },
         {
-         "en": "The mean hides the spread; the range shows it.",
-         "hi": "माध्य फैलाव को छिपा देता है; परिसर उसे दिखाता है।"
+         "en": "30 = 21 + 9 adds instead of subtracting.",
+         "hi": "30 = 21 + 9, घटाने की जगह जोड़ दिया।"
         }
-       ]
+       ],
+       "why": {
+        "en": "21 − 9 = 12.",
+        "hi": "21 − 9 = 12।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: drag the bars so that the range becomes 5. Is the mean the same as before?",
-      "hi": "आज़माओ: दंडों को खींचकर परिसर 5 बनाओ। क्या माध्य पहले जैसा है?"
+      "en": "Explore: drag one bar so that the range becomes ₹25.",
+      "hi": "आज़माओ: एक बार को खिसकाओ ताकि परिसर ₹25 हो जाए।"
      }
     }
    ]
@@ -1120,173 +964,132 @@
   {
    "id": "c07-mathematics-gegp2-ch05-data-detective",
    "topic": "5.4",
-   "template": "sort",
+   "template": "data",
    "title": {
-    "en": "Data detective: what can the data prove?",
-    "hi": "आँकड़ा जासूस: आँकड़े क्या साबित कर सकते हैं?"
+    "en": "Umbrella sales: what the data can tell",
+    "hi": "छाते की बिक्री: आँकड़े क्या बता सकते हैं"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
+    "chart": "bar",
+    "title": {
+     "en": "Umbrellas sold by a shop (sample data)",
+     "hi": "एक दुकान पर बिके छाते (नमूना आँकड़े)"
+    },
+    "xlabel": {
+     "en": "Month",
+     "hi": "महीना"
+    },
+    "ylabel": {
+     "en": "Umbrellas",
+     "hi": "छाते"
+    },
+    "data": [
      {
-      "id": "yes",
       "label": {
-       "en": "The data supports this",
-       "hi": "आँकड़े इसका समर्थन करते हैं"
-      }
+       "en": "Jan",
+       "hi": "जन"
+      },
+      "value": 4
      },
      {
-      "id": "no",
       "label": {
-       "en": "The data cannot tell this",
-       "hi": "आँकड़े यह नहीं बता सकते"
-      }
+       "en": "Mar",
+       "hi": "मार्च"
+      },
+      "value": 6
+     },
+     {
+      "label": {
+       "en": "May",
+       "hi": "मई"
+      },
+      "value": 9
+     },
+     {
+      "label": {
+       "en": "Jul",
+       "hi": "जुला"
+      },
+      "value": 38
+     },
+     {
+      "label": {
+       "en": "Sep",
+       "hi": "सितं"
+      },
+      "value": 20
+     },
+     {
+      "label": {
+       "en": "Nov",
+       "hi": "नवं"
+      },
+      "value": 5
      }
     ],
-    "cards": [
-     {
-      "id": "c1",
-      "text": {
-       "en": "Mean height is 145 cm, so every child is 145 cm.",
-       "hi": "औसत लंबाई 145 सेमी, तो हर बच्चा 145 सेमी का है।"
-      },
-      "bin": "no",
-      "why": {
-       "en": "A mean is a summary; most children are taller or shorter than it.",
-       "hi": "माध्य एक सार है; ज़्यादातर बच्चे इससे लंबे या छोटे होते हैं।"
-      }
-     },
-     {
-      "id": "c2",
-      "text": {
-       "en": "Median is 11 min, so about half take 11 min or less.",
-       "hi": "माध्यिका 11 मिनट, तो लगभग आधे 11 मिनट या कम लेते हैं।"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "That is exactly what the median means: half the values are at or below it.",
-       "hi": "माध्यिका का यही अर्थ है: आधे मान उसके बराबर या कम हैं।"
-      }
-     },
-     {
-      "id": "c3",
-      "text": {
-       "en": "Our town's onions cost more in July than in March.",
-       "hi": "हमारे कस्बे में प्याज़ मार्च से जुलाई में महँगा था।"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Read the two bars for that town and compare them.",
-       "hi": "उस कस्बे के दोनों दंड पढ़कर तुलना करो।"
-      }
-     },
-     {
-      "id": "c4",
-      "text": {
-       "en": "Costlier this July, so costlier every July.",
-       "hi": "इस जुलाई महँगा, तो हर जुलाई महँगा होगा।"
-      },
-      "bin": "no",
-      "why": {
-       "en": "One year of data cannot promise the future; we would need many years.",
-       "hi": "एक साल के आँकड़े भविष्य का वादा नहीं कर सकते; कई सालों के आँकड़े चाहिए।"
-      }
-     },
-     {
-      "id": "c5",
-      "text": {
-       "en": "Our class girls are taller, so girls everywhere are.",
-       "hi": "कक्षा में लड़कियाँ लंबी, तो हर जगह लड़कियाँ लंबी।"
-      },
-      "bin": "no",
-      "why": {
-       "en": "One class is too small a group to say anything about all children.",
-       "hi": "एक कक्षा इतना छोटा समूह है कि सब बच्चों के बारे में कुछ नहीं कह सकते।"
-      }
-     },
-     {
-      "id": "c6",
-      "text": {
-       "en": "Mean 24 vs 22, so Arjun scored more per match.",
-       "hi": "माध्य 24 बनाम 22, तो अर्जुन ने प्रति मैच ज़्यादा बनाए।"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "The mean is runs per match, so a higher mean means more runs per match on average.",
-       "hi": "माध्य यानी प्रति मैच रन, इसलिए बड़ा माध्य यानी औसतन प्रति मैच ज़्यादा रन।"
-      }
-     },
-     {
-      "id": "c7",
-      "text": {
-       "en": "Bigger range, so Sitapur's prices jumped around more.",
-       "hi": "परिसर बड़ा, तो सीतापुर के भाव ज़्यादा ऊपर-नीचे हुए।"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "A bigger range means the values are more spread out.",
-       "hi": "बड़ा परिसर यानी मान ज़्यादा फैले हुए हैं।"
-      }
-     },
-     {
-      "id": "c8",
-      "text": {
-       "en": "Average sleep is 8 hours, so no one sleeps 6 hours.",
-       "hi": "औसत नींद 8 घंटे, तो कोई 6 घंटे नहीं सोता।"
-      },
-      "bin": "no",
-      "why": {
-       "en": "An average of 8 can include some who sleep 6 and some who sleep 10.",
-       "hi": "8 के औसत में कुछ 6 घंटे और कुछ 10 घंटे सोने वाले हो सकते हैं।"
-      }
-     }
-    ]
+    "ask": "max",
+    "show": 5
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:c1",
-     "expect": "correct:c1",
+     "target": "add-row",
+     "expect": "plotted",
      "say": {
-      "en": "Tap the first card about mean height and put it in a group.",
-      "hi": "औसत लंबाई वाले पहले कार्ड को छुओ और उसे एक समूह में रखो।"
+      "en": "Plot November.",
+      "hi": "नवंबर प्लॉट करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sort",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the months by sales.",
+      "hi": "महीनों को बिक्री के क्रम में लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "In which month did the shop sell the most umbrellas?",
+      "hi": "दुकान ने किस महीने सबसे ज़्यादा छाते बेचे?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "\"Onions were costlier in July, so they will be costlier every July.\" Can one year of data prove this?",
-      "hi": "\"जुलाई में प्याज़ महँगा था, इसलिए हर जुलाई महँगा होगा।\" क्या एक साल के आँकड़े यह साबित कर सकते हैं?"
+      "en": "Which claim does this data support?",
+      "hi": "ये आँकड़े किस दावे का समर्थन करते हैं?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, it needs many years",
-       "hi": "नहीं, कई सालों के आँकड़े चाहिए"
+       "id": "jul",
+       "en": "Most umbrellas were sold in July",
+       "hi": "सबसे ज़्यादा छाते जुलाई में बिके"
       },
       {
-       "id": "yes",
-       "en": "Yes, the graph shows it",
-       "hi": "हाँ, ग्राफ़ यह दिखाता है"
+       "id": "rain",
+       "en": "It rained more in July than in any other year",
+       "hi": "जुलाई में किसी और साल से ज़्यादा बारिश हुई"
+      },
+      {
+       "id": "price",
+       "en": "Umbrellas were cheapest in July",
+       "hi": "जुलाई में छाते सबसे सस्ते थे"
       }
      ],
-     "answer": "no"
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort all the cards, then tap Check.",
-      "hi": "सब कार्ड छाँटो, फिर जाँचो दबाओ।"
-     }
+     "answer": "jul"
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A good data detective first reads what the data really shows, then asks what it cannot show. Means and medians sum up a group but do not describe each member. Data from one class or one year cannot be stretched to everyone or to every year.",
-      "hi": "अच्छा आँकड़ा जासूस पहले यह पढ़ता है कि आँकड़े सच में क्या दिखाते हैं, फिर पूछता है कि वे क्या नहीं दिखा सकते। माध्य और माध्यिका समूह का सार बताते हैं, हर सदस्य का नहीं। एक कक्षा या एक साल के आँकड़ों को सब लोगों या हर साल पर नहीं खींचा जा सकता।"
+      "en": "The data shows how many umbrellas were sold, and nothing else. It cannot tell the price, or compare with other years. Rain is a likely reason for July, but this data alone does not prove it.",
+      "hi": "आँकड़े सिर्फ़ यह दिखाते हैं कि कितने छाते बिके, और कुछ नहीं। इनसे भाव या दूसरे सालों से तुलना पता नहीं चलती। जुलाई में बारिश एक संभव वजह है, पर सिर्फ़ इन आँकड़ों से यह साबित नहीं होता।"
      }
     },
     {
@@ -1294,47 +1097,47 @@
      "items": [
       {
        "q": {
-        "en": "A survey of 30 children in one school finds most like cricket. What can we say?",
-        "hi": "एक स्कूल के 30 बच्चों के सर्वे में ज़्यादातर को क्रिकेट पसंद है। हम क्या कह सकते हैं?"
+        "en": "A graph shows more ice-creams sold in May than in January. Which conclusion is fair?",
+        "hi": "एक ग्राफ़ दिखाता है कि जनवरी से ज़्यादा आइसक्रीम मई में बिकी। कौन-सा निष्कर्ष ठीक है?"
        },
        "options": [
         {
-         "en": "Most of these 30 children like cricket",
-         "hi": "इन 30 में से ज़्यादातर बच्चों को क्रिकेट पसंद है"
+         "en": "More ice-creams were sold in May than in January",
+         "hi": "जनवरी से ज़्यादा आइसक्रीम मई में बिकी"
         },
         {
-         "en": "Most children in India like cricket",
-         "hi": "भारत के ज़्यादातर बच्चों को क्रिकेट पसंद है"
+         "en": "Everyone likes ice-cream more in May",
+         "hi": "मई में सबको आइसक्रीम ज़्यादा पसंद है"
         },
         {
-         "en": "Every child in that school likes cricket",
-         "hi": "उस स्कूल के हर बच्चे को क्रिकेट पसंद है"
+         "en": "Ice-cream costs less in May",
+         "hi": "मई में आइसक्रीम सस्ती होती है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The data is about these 30 children only, so the claim must stay with them.",
-        "hi": "आँकड़े सिर्फ़ इन 30 बच्चों के हैं, इसलिए दावा भी उन्हीं तक रहना चाहिए।"
-       },
        "wrong": [
         "",
         {
-         "en": "30 children from one school are far too few to speak for all of India.",
-         "hi": "एक स्कूल के 30 बच्चे पूरे भारत की बात कहने के लिए बहुत कम हैं।"
+         "en": "The data counts sales, not what people like.",
+         "hi": "आँकड़े बिक्री गिनते हैं, पसंद नहीं।"
         },
         {
-         "en": "\"Most\" is not \"every\", and the other children were not even asked.",
-         "hi": "\"ज़्यादातर\" का अर्थ \"हर\" नहीं है, और बाकी बच्चों से पूछा भी नहीं गया।"
+         "en": "The graph says nothing about price.",
+         "hi": "ग्राफ़ भाव के बारे में कुछ नहीं कहता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Only say what the data shows: the number sold.",
+        "hi": "सिर्फ़ वही कहो जो आँकड़े दिखाते हैं: कितनी बिकी।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: tap any sorted card to read why again. Then write one true and one stretched claim about your own class.",
-      "hi": "आज़माओ: किसी भी छँटे कार्ड को छूकर कारण फिर पढ़ो। फिर अपनी कक्षा के बारे में एक सही और एक खींचा हुआ दावा लिखो।"
+      "en": "Explore: what extra data would you collect to check whether rain causes the July sales?",
+      "hi": "आज़माओ: यह जाँचने के लिए कि जुलाई की बिक्री बारिश से है, तुम और कौन-से आँकड़े इकट्ठा करोगे?"
      }
     }
    ]

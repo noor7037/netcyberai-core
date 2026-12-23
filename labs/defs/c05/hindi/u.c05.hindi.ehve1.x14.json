@@ -7,192 +7,211 @@
   "topics": [
     {
       "n": "1",
-      "title": "Loktak Lake in Manipur and Coorg in Karnataka",
+      "title": {
+        "en": "The lake that floats",
+        "hi": "तैरती झील"
+      },
       "labs": [
-        "c05-hindi-ehve1-x14-places"
+        "c05-hindi-ehve1-x14-lake"
       ],
       "why_no_lab": null
     },
     {
       "n": "2",
-      "title": "Facts to match",
+      "title": {
+        "en": "The green hills of Coorg",
+        "hi": "कूर्ग की हरी पहाड़ियाँ"
+      },
       "labs": [
-        "c05-hindi-ehve1-x14-facts"
+        "c05-hindi-ehve1-x14-coorg"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3",
+      "title": {
+        "en": "Write your trip in a diary",
+        "hi": "अपनी सैर डायरी में लिखो"
+      },
+      "labs": [
+        "c05-hindi-ehve1-x14-diary"
       ],
       "why_no_lab": null
     }
   ],
   "labs": [
     {
-      "id": "c05-hindi-ehve1-x14-places",
+      "id": "c05-hindi-ehve1-x14-lake",
       "topic": "1",
-      "template": "sort",
+      "template": "sort-desk",
       "title": {
-        "en": "Which place is it?",
-        "hi": "यह कौन-सी जगह है?"
+        "en": "What floats, what stays on the bank",
+        "hi": "क्या तैरता है, क्या किनारे रहता है"
       },
       "minutes": 5,
       "level": "core",
       "config": {
+        "mode": "sort",
+        "title": {
+          "en": "Where does each thing belong?",
+          "hi": "हर चीज़ कहाँ की है?"
+        },
+        "prompt": {
+          "en": "File each card where it belongs",
+          "hi": "हर कार्ड उसकी जगह रखो"
+        },
         "bins": [
           {
-            "id": "lok",
+            "id": "float",
             "label": {
-              "en": "Loktak Lake, Manipur",
-              "hi": "लोकतक झील, मणिपुर"
+              "en": "Floats on the lake",
+              "hi": "झील पर तैरता है"
             }
           },
           {
-            "id": "coorg",
+            "id": "bank",
             "label": {
-              "en": "Coorg, Karnataka",
-              "hi": "कूर्ग, कर्नाटक"
+              "en": "Stays on the bank",
+              "hi": "किनारे रहता है"
             }
           }
         ],
         "cards": [
           {
-            "id": "phum",
+            "id": "mat",
             "text": {
-              "en": "Floating mats of grass (phumdi)",
-              "hi": "तैरती घास की परतें (फुमदी)"
+              "en": "A mat of grass and roots",
+              "hi": "घास और जड़ों की परत"
             },
-            "bin": "lok",
+            "bin": "float",
             "why": {
-              "en": "Phumdis float on Loktak Lake.",
-              "hi": "फुमदी लोकतक झील पर तैरती हैं।"
+              "en": "The phumdi mat floats.",
+              "hi": "फुमदी परत तैरती है।"
             }
           },
           {
-            "id": "park",
+            "id": "hut",
             "text": {
-              "en": "A national park that floats",
-              "hi": "तैरता हुआ राष्ट्रीय उद्यान"
+              "en": "A hut built on a mat",
+              "hi": "परत पर बनी झोंपड़ी"
             },
-            "bin": "lok",
+            "bin": "float",
             "why": {
-              "en": "Keibul Lamjao is the floating park on a phumdi.",
-              "hi": "केईबुल लामजाओ फुमदी पर बना तैरता उद्यान है।"
+              "en": "The hut rides on the mat.",
+              "hi": "झोंपड़ी परत पर चलती है।"
             }
           },
           {
             "id": "sangai",
             "text": {
-              "en": "Sangai deer, state animal",
-              "hi": "राज्य पशु संगई हिरण"
+              "en": "A sangai deer standing on grass",
+              "hi": "घास पर खड़ा संगई हिरण"
             },
-            "bin": "lok",
+            "bin": "float",
             "why": {
-              "en": "The sangai is the state animal of Manipur.",
-              "hi": "संगई मणिपुर का राज्य पशु है।"
+              "en": "It stands on the floating park.",
+              "hi": "वह तैरते उद्यान पर खड़ा है।"
             }
           },
           {
-            "id": "fisher",
+            "id": "boat",
             "text": {
-              "en": "Fishermen's huts on the mats",
-              "hi": "फुमदी पर मछुआरों की झोंपड़ियाँ"
+              "en": "A fisherman's boat",
+              "hi": "मछुआरे की नाव"
             },
-            "bin": "lok",
+            "bin": "float",
             "why": {
-              "en": "Fishermen live on floating mats.",
-              "hi": "मछुआरे तैरती परतों पर रहते हैं।"
+              "en": "A boat rides on the water.",
+              "hi": "नाव पानी पर चलती है।"
             }
           },
           {
-            "id": "coffee",
+            "id": "road",
             "text": {
-              "en": "Tea, coffee and spice estates",
-              "hi": "चाय, कॉफ़ी और मसालों के बागान"
+              "en": "The road along the lake",
+              "hi": "झील के किनारे की सड़क"
             },
-            "bin": "coorg",
+            "bin": "bank",
             "why": {
-              "en": "Coorg's green hills are covered with plantations.",
-              "hi": "कूर्ग के हरे पहाड़ बागानों से भरे हैं।"
+              "en": "A road is built on land.",
+              "hi": "सड़क ज़मीन पर बनती है।"
             }
           },
           {
-            "id": "kaveri",
+            "id": "office",
             "text": {
-              "en": "Where the river Kaveri begins",
-              "hi": "कावेरी नदी का उद्गम"
+              "en": "The park office",
+              "hi": "उद्यान का दफ़्तर"
             },
-            "bin": "coorg",
+            "bin": "bank",
             "why": {
-              "en": "The Kaveri rises in Coorg.",
-              "hi": "कावेरी नदी कूर्ग से निकलती है।"
+              "en": "The office stands on the shore.",
+              "hi": "दफ़्तर किनारे पर है।"
             }
           },
           {
-            "id": "cloud",
+            "id": "trees",
             "text": {
-              "en": "Clouds seen close from a hilltop",
-              "hi": "पहाड़ी से पास दिखते बादल"
+              "en": "Trees on the shore",
+              "hi": "किनारे के पेड़"
             },
-            "bin": "coorg",
+            "bin": "bank",
             "why": {
-              "en": "Mandalpatti hill lets you watch clouds from near.",
-              "hi": "मंडलपट्टी पहाड़ी से बादल पास दिखते हैं।"
+              "en": "Trees grow in soil on land.",
+              "hi": "पेड़ ज़मीन की मिट्टी में उगते हैं।"
             }
           },
           {
-            "id": "sambar",
+            "id": "hill",
             "text": {
-              "en": "Sambar and elephants in sanctuaries",
-              "hi": "अभयारण्य में सांभर और हाथी"
+              "en": "The hill behind the lake",
+              "hi": "झील के पीछे की पहाड़ी"
             },
-            "bin": "coorg",
+            "bin": "bank",
             "why": {
-              "en": "Brahmagiri and Pushpagiri sanctuaries have them.",
-              "hi": "ब्रह्मगिरि और पुष्पगिरि अभयारण्यों में ये मिलते हैं।"
+              "en": "A hill is solid ground.",
+              "hi": "पहाड़ी ठोस ज़मीन है।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "card:phum",
-          "expect": "placed:phum",
-          "say": {
-            "en": "Tap the phumdi card and put it with its place.",
-            "hi": "फुमदी का कार्ड चुनकर उसकी जगह पर रखो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Which place has hills with coffee estates?",
-            "hi": "किस जगह के पहाड़ों पर कॉफ़ी के बागान हैं?"
+            "en": "Does a hut on a phumdi float or stay on the bank?",
+            "hi": "फुमदी पर बनी झोंपड़ी तैरती है या किनारे रहती है?"
           },
           "options": [
             {
-              "id": "coorg",
-              "en": "Coorg",
-              "hi": "कूर्ग"
+              "id": "float",
+              "en": "It floats",
+              "hi": "वह तैरती है"
             },
             {
-              "id": "lok",
-              "en": "Loktak Lake",
-              "hi": "लोकतक झील"
+              "id": "bank",
+              "en": "It stays on the bank",
+              "hi": "वह किनारे रहती है"
             }
           ],
-          "answer": "coorg"
+          "answer": "float"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "sorted",
+          "target": "bin:float",
+          "expect": "filed:mat",
           "say": {
-            "en": "Sort all eight cards and press Check.",
-            "hi": "आठों कार्ड छाँटो और जाँचो दबाओ।"
+            "en": "File the card about the grass mat.",
+            "hi": "घास की परत वाला कार्ड रखो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "bin:bank",
+          "expect": "filed:road",
           "say": {
-            "en": "India has surprising places. Loktak is a freshwater lake with floating islands of grass and the only floating national park. Coorg is a cool hill land of plantations, forests and the source of the Kaveri.",
-            "hi": "भारत में अनोखी जगहें हैं। लोकतक ताज़े पानी की झील है जिसमें घास के तैरते द्वीप और दुनिया का अकेला तैरता राष्ट्रीय उद्यान है। कूर्ग बागानों, जंगलों और कावेरी के उद्गम वाली ठंडी पहाड़ी भूमि है।"
+            "en": "Now the road.",
+            "hi": "अब सड़क।"
           }
         },
         {
@@ -200,60 +219,59 @@
           "items": [
             {
               "q": {
-                "en": "What is a phumdi?",
-                "hi": "फुमदी क्या है?"
+                "en": "Which of these floats?",
+                "hi": "इनमें से कौन तैरता है?"
               },
               "options": [
                 {
-                  "en": "A mat of floating plants on a lake",
-                  "hi": "झील पर तैरती वनस्पति की परत"
+                  "en": "A phumdi mat",
+                  "hi": "फुमदी परत"
                 },
                 {
-                  "en": "A kind of deer",
-                  "hi": "एक प्रकार का हिरण"
-                },
-                {
-                  "en": "A hill in Coorg",
-                  "hi": "कूर्ग की एक पहाड़ी"
+                  "en": "The park office",
+                  "hi": "उद्यान का दफ़्तर"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "Phumdis are thick floating mats of plants on Loktak Lake.",
-                "hi": "फुमदी लोकतक झील पर तैरती वनस्पति की मोटी परतें हैं।"
+                "en": "The mat holds air in its roots.",
+                "hi": "परत की जड़ों में हवा रहती है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "The deer is the sangai.",
-                  "hi": "हिरण का नाम संगई है।"
-                },
-                {
-                  "en": "The hill in Coorg is Mandalpatti.",
-                  "hi": "कूर्ग की पहाड़ी का नाम मंडलपट्टी है।"
+                  "en": "The office is built on land.",
+                  "hi": "दफ़्तर ज़मीन पर बना है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "The mats, the huts, the deer and the boat all ride on the water; the road, the office, the trees and the hill stay on land.",
+            "hi": "परतें, झोंपड़ियाँ, हिरण और नाव सब पानी पर चलते हैं; सड़क, दफ़्तर, पेड़ और पहाड़ी ज़मीन पर रहते हैं।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Choose a place near you that is surprising and write two lines about it.",
-            "hi": "अपने पास की किसी अनोखी जगह को चुनो और उसके बारे में दो पंक्तियाँ लिखो।"
+            "en": "Try a card in the other tray and read why it is refused.",
+            "hi": "कोई कार्ड दूसरी ट्रे में डालो और देखो वह क्यों नहीं रुकता।"
           }
         }
       ]
     },
     {
-      "id": "c05-hindi-ehve1-x14-facts",
+      "id": "c05-hindi-ehve1-x14-coorg",
       "topic": "2",
       "template": "match",
       "title": {
-        "en": "Match the facts",
-        "hi": "तथ्य मिलाओ"
+        "en": "Join each fact to its name",
+        "hi": "हर बात को उसके नाम से जोड़ो"
       },
-      "minutes": 4,
+      "minutes": 5,
       "level": "core",
       "config": {
         "style": "cards",
@@ -265,12 +283,12 @@
               "hi": "फुमदी"
             },
             "right": {
-              "en": "Floating mats of grass on Loktak",
-              "hi": "लोकतक पर तैरती घास की परतें"
+              "en": "A floating mat of grass",
+              "hi": "घास की तैरती परत"
             },
             "why": {
-              "en": "Phumdi means a floating plant mat.",
-              "hi": "फुमदी तैरती वनस्पति की परत है।"
+              "en": "Phumdi is the mat on Loktak.",
+              "hi": "फुमदी लोकतक की परत है।"
             }
           },
           {
@@ -280,12 +298,12 @@
               "hi": "संगई"
             },
             "right": {
-              "en": "State animal of Manipur",
-              "hi": "मणिपुर का राज्य पशु"
+              "en": "The deer of the floating park",
+              "hi": "तैरते उद्यान का हिरण"
             },
             "why": {
-              "en": "The sangai is a rare deer.",
-              "hi": "संगई एक दुर्लभ हिरण है।"
+              "en": "It lives only on those mats.",
+              "hi": "वह सिर्फ़ उन परतों पर रहता है।"
             }
           },
           {
@@ -295,90 +313,83 @@
               "hi": "कावेरी"
             },
             "right": {
-              "en": "River that begins in Coorg",
+              "en": "The river that begins in Coorg",
               "hi": "कूर्ग से निकलने वाली नदी"
             },
             "why": {
-              "en": "The Kaveri rises in Coorg.",
-              "hi": "कावेरी कूर्ग से निकलती है।"
+              "en": "It rises at Talakaveri.",
+              "hi": "वह तलकावेरी से निकलती है।"
             }
           },
           {
-            "id": "mandal",
+            "id": "mandalpatti",
             "left": {
               "en": "Mandalpatti",
               "hi": "मंडलपट्टी"
             },
             "right": {
-              "en": "Hill to see clouds from close",
-              "hi": "बादल पास से देखने वाली पहाड़ी"
+              "en": "The hill to see clouds from above",
+              "hi": "बादल ऊपर से देखने की पहाड़ी"
             },
             "why": {
-              "en": "From its height one watches clouds drift by.",
-              "hi": "इसकी ऊँचाई से बादल पास बहते दिखते हैं।"
+              "en": "From its top clouds lie below.",
+              "hi": "उसकी चोटी से बादल नीचे रहते हैं।"
             }
           },
           {
-            "id": "keibul",
+            "id": "coffee",
             "left": {
-              "en": "Keibul Lamjao",
-              "hi": "केईबुल लामजाओ"
+              "en": "Coffee",
+              "hi": "कॉफ़ी"
             },
             "right": {
-              "en": "The floating national park",
-              "hi": "तैरता हुआ राष्ट्रीय उद्यान"
+              "en": "The crop of the Coorg slopes",
+              "hi": "कूर्ग की ढलानों की फ़सल"
             },
             "why": {
-              "en": "It sits on the largest phumdi island.",
-              "hi": "यह फुमदी के सबसे बड़े द्वीप पर बना है।"
+              "en": "Coffee bushes grow in rows there.",
+              "hi": "वहाँ कतार में कॉफ़ी के पौधे उगते हैं।"
             }
           }
         ]
       },
       "steps": [
         {
+          "kind": "predict",
+          "say": {
+            "en": "Which one is a mat on a lake: phumdi or Mandalpatti?",
+            "hi": "झील की परत कौन है: फुमदी या मंडलपट्टी?"
+          },
+          "options": [
+            {
+              "id": "phumdi",
+              "en": "Phumdi",
+              "hi": "फुमदी"
+            },
+            {
+              "id": "mandal",
+              "en": "Mandalpatti",
+              "hi": "मंडलपट्टी"
+            }
+          ],
+          "answer": "phumdi"
+        },
+        {
           "kind": "do",
           "target": "left:phumdi",
           "expect": "matched:phumdi",
           "say": {
-            "en": "Tap फुमदी, then tap its meaning.",
-            "hi": "फुमदी पर टैप करो, फिर उसका अर्थ चुनो।"
+            "en": "Join phumdi to what it is.",
+            "hi": "फुमदी को उसकी बात से जोड़ो।"
           }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Which river begins in Coorg?",
-            "hi": "कौन-सी नदी कूर्ग से निकलती है?"
-          },
-          "options": [
-            {
-              "id": "kaveri",
-              "en": "Kaveri",
-              "hi": "कावेरी"
-            },
-            {
-              "id": "ganga",
-              "en": "Ganga",
-              "hi": "गंगा"
-            }
-          ],
-          "answer": "kaveri"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
+          "target": "left:kaveri",
+          "expect": "matched:kaveri",
           "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Each name hides a fact: phumdi is a floating mat, sangai the state animal of Manipur, Kaveri a river that begins in Coorg. Facts and places go together.",
-            "hi": "हर नाम में एक तथ्य छिपा है: फुमदी तैरती परत है, संगई मणिपुर का राज्य पशु है और कावेरी कूर्ग से निकलने वाली नदी है। तथ्य और जगहें साथ-साथ चलते हैं।"
+            "en": "Now join Kaveri.",
+            "hi": "अब कावेरी जोड़ो।"
           }
         },
         {
@@ -386,99 +397,206 @@
           "items": [
             {
               "q": {
-                "en": "What is the state animal of Manipur?",
-                "hi": "मणिपुर का राज्य पशु कौन-सा है?"
+                "en": "Which deer lives on the mats?",
+                "hi": "परतों पर कौन-सा हिरण रहता है?"
               },
               "options": [
                 {
-                  "en": "संगई हिरण",
-                  "hi": "संगई हिरण"
+                  "en": "The sangai",
+                  "hi": "संगई"
                 },
                 {
-                  "en": "गैंडा",
-                  "hi": "गैंडा"
-                },
-                {
-                  "en": "हाथी",
-                  "hi": "हाथी"
+                  "en": "The sambar",
+                  "hi": "सांभर"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "The sangai deer is Manipur's state animal.",
-                "hi": "संगई हिरण मणिपुर का राज्य पशु है।"
+                "en": "The sangai lives on the phumdi park.",
+                "hi": "संगई फुमदी उद्यान पर रहता है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "The rhino is known from Kaziranga in Assam.",
-                  "hi": "गैंडा असम के काजीरंगा के लिए जाना जाता है।"
-                },
-                {
-                  "en": "The elephant is not Manipur's state animal.",
-                  "hi": "हाथी मणिपुर का राज्य पशु नहीं है।"
+                  "en": "Sambar live in forests.",
+                  "hi": "सांभर जंगलों में रहते हैं।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Each name belongs to one place: phumdi and sangai to Loktak, Kaveri, Mandalpatti and coffee to Coorg.",
+            "hi": "हर नाम एक जगह का है: फुमदी और संगई लोकतक के, कावेरी, मंडलपट्टी और कॉफ़ी कूर्ग के।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Look up one more place in India with a special feature and share one fact.",
-            "hi": "भारत की किसी और खास जगह के बारे में पता करो और एक तथ्य बताओ।"
+            "en": "Join the rest and say aloud which place each name belongs to.",
+            "hi": "बाक़ी जोड़ो और बोलो हर नाम किस जगह का है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c05-hindi-ehve1-x14-diary",
+      "topic": "3",
+      "template": "writing",
+      "title": {
+        "en": "Build a diary entry",
+        "hi": "डायरी की प्रविष्टि बनाओ"
+      },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "kind": "diary",
+        "lang": "hi",
+        "task": {
+          "en": "Put each piece where it belongs on the page",
+          "hi": "हर टुकड़ा पन्ने पर उसकी जगह रखो"
+        },
+        "parts": [
+          {
+            "id": "date",
+            "text": {
+              "en": "15 August, Monday, 7 in the evening",
+              "hi": "15 अगस्त, सोमवार, शाम 7 बजे"
+            },
+            "slot": "date"
+          },
+          {
+            "id": "greet",
+            "text": {
+              "en": "Dear Diary,",
+              "hi": "प्रिय डायरी,"
+            },
+            "slot": "greeting"
+          },
+          {
+            "id": "b1",
+            "text": {
+              "en": "Today we went to see Loktak Lake.",
+              "hi": "आज हम लोकतक झील देखने गए।"
+            },
+            "slot": "body"
+          },
+          {
+            "id": "b2",
+            "text": {
+              "en": "Huts stand on the floating grass, and a sangai walked past us.",
+              "hi": "तैरती घास पर झोंपड़ियाँ हैं, और एक संगई हमारे पास से चला।"
+            },
+            "slot": "body"
+          },
+          {
+            "id": "b3",
+            "text": {
+              "en": "My heart was happy all the way back.",
+              "hi": "लौटते समय मेरा मन ख़ुश था।"
+            },
+            "slot": "body"
+          },
+          {
+            "id": "sign",
+            "text": {
+              "en": "Aarav",
+              "hi": "आरव"
+            },
+            "slot": "signoff"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "What goes at the very top of the page?",
+            "hi": "पन्ने पर सबसे ऊपर क्या जाता है?"
+          },
+          "options": [
+            {
+              "id": "date",
+              "en": "The date",
+              "hi": "दिनांक"
+            },
+            {
+              "id": "name",
+              "en": "Your name",
+              "hi": "तुम्हारा नाम"
+            }
+          ],
+          "answer": "date"
+        },
+        {
+          "kind": "do",
+          "target": "part:date",
+          "expect": "placed:date",
+          "say": {
+            "en": "Put the date in its place at the top.",
+            "hi": "दिनांक उसकी ऊपर वाली जगह रखो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "part:greet",
+          "expect": "placed:greet",
+          "say": {
+            "en": "Now the greeting.",
+            "hi": "अब संबोधन।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Where does the name go?",
+                "hi": "नाम कहाँ जाता है?"
+              },
+              "options": [
+                {
+                  "en": "At the end, on the right",
+                  "hi": "अंत में, दाईं ओर"
+                },
+                {
+                  "en": "Above the date",
+                  "hi": "दिनांक के ऊपर"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The name closes the entry.",
+                "hi": "नाम प्रविष्टि पूरी करता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The top holds the date.",
+                  "hi": "ऊपर दिनांक होता है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The page fills as a diary fills: date, greeting, the day in order, then your name.",
+            "hi": "पन्ना वैसे भरता है जैसे डायरी भरती है: दिनांक, संबोधन, क्रम से दिन, फिर नाम।"
+          }
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write your own entry about a trip you took, in the same four parts.",
+            "hi": "अपनी किसी सैर की प्रविष्टि इन्हीं चार हिस्सों में लिखो।"
           }
         }
       ]
     }
   ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens: Loktak Lake with floating phumdis",
-      "shows": "Green floating mats on a calm lake with a fisher's hut and mountains behind",
-      "view": "Aerial or high-bank 16:9",
-      "right": "Phumdi mats visible as green patches, real Manipur",
-      "avoid": "Faces"
-    },
-    {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort card: sangai deer",
-      "shows": "A brow-antlered sangai deer standing in marsh grass",
-      "view": "Side view",
-      "right": "Brow antlers distinctly curved"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sort card: Coorg hills with plantations",
-      "shows": "Rolling green hills with rows of coffee and misty clouds",
-      "view": "Wide 16:9",
-      "right": "Distinct rows of crops, real hill terrain"
-    },
-    {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Match: clouds from a hilltop",
-      "shows": "Clouds drifting at eye level from a hill railing",
-      "view": "Wide",
-      "right": "Soft white clouds at eye level"
-    },
-    {
-      "n": 5,
-      "kind": "MAP",
-      "topic": "2",
-      "use": "Context: India map base for Manipur and Karnataka",
-      "shows": "A plain India relief map with two soft markers",
-      "view": "Top-down",
-      "right": "Correct outline of India as per Government of India",
-      "avoid": "Names"
-    }
-  ]
+  "images": []
 }

@@ -72,9 +72,9 @@ export function groupConversations(list: readonly TutorConversation[]): Conversa
   return [...groups.values()];
 }
 
-// Where a conversation opens: its book chapter's page (the chapter's own feed), else the subject's Study feed.
+// Where a conversation opens: its book chapter's page (the chapter's own feed), else the subject's own feed in Ask.
 export function conversationHref(c: Pick<TutorConversation, 'subject' | 'chapterKey'>): string {
-  return c.chapterKey ? `/family/study/book/${encodeURIComponent(c.chapterKey)}` : `/family/study?subject=${encodeURIComponent(c.subject)}`;
+  return c.chapterKey ? `/family/study/book/${encodeURIComponent(c.chapterKey)}` : `/family/ask?subject=${encodeURIComponent(c.subject)}`;
 }
 
 // A day (and, for a turn, its time) in India time, in the child's language.

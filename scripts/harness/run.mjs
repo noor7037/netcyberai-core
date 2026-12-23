@@ -1291,6 +1291,107 @@ const staffLeaveDone = async () => {
   if (JSON.stringify(staffLeaveSeen) !== JSON.stringify(seen)) throw new Error(`leave on the Staff screen: ${JSON.stringify(staffLeaveSeen)}`);
 };
 let accountLeaveSeen = null;
+// Staff MCP (docs/45, Slice 1): the consent page an assistant opens, and Connected assistants on the account page.
+// The platform switch is turned on and an assistant registered for these screens only, then put back. Every value is
+// made up; the assistant's return address is Claude's own callback, which the page only names and never follows.
+const MCP_CLIENT = 'mcp_' + 'H'.repeat(32);
+const MCP_GRANTS = ['00000000-0000-4000-8000-0000000c0d01', '00000000-0000-4000-8000-0000000c0d02'];
+const mcpOn = async () => {
+  await db.pg.query(`update control.settings set value = '"on"'::jsonb where key = 'mcp.enabled'`);
+  await db.pg.query(`insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ($1, 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing`, [MCP_CLIENT]);
+};
+const mcpOff = async () => {
+  await db.pg.query(`delete from mcp_calls where grant_id = any($1::uuid[])`, [MCP_GRANTS]);
+  await db.pg.query(`delete from mcp_grants where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`delete from mcp_clients where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`update control.settings set value = '"off"'::jsonb where key = 'mcp.enabled'`);
+};
+const mcpConsent = async (page) => {
+  await mcpOn();
+  const q = new URLSearchParams({ response_type: 'code', client_id: MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read draft' });
+  await page.goto(new URL(`/oauth/authorize?${q}`, page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-mcp-consent]').waitFor({ timeout: 20000 });
+};
+const mcpAssistants = async (page) => {
+  await mcpOn();
+  const people = [[MCP_GRANTS[0], PEOPLE.principal, 'principal'], [MCP_GRANTS[1], PEOPLE.office, 'school_admin']];
+  for (const [id, who, role] of people) {
+    // C625: the principal's own connection is paused and limited to three parts of the school.
+    const own = id === MCP_GRANTS[0];
+    await db.pg.query(
+      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at, paused_at, areas) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now(), $7, $8) on conflict do nothing`,
+      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT, own ? new Date().toISOString() : null, own ? ['students', 'attendance', 'fees'] : null]
+    );
+  }
+  // C622: a few made-up lookups, so the Activity list has rows (one refused).
+  await db.pg.query(
+    `insert into mcp_calls (grant_id, school_id, tool, routes, outcome, rows_sent, bytes_sent, ms, created_at) values
+       ($1, $3, 'context', '{}', 'ok', 0, 300, 20, now() - interval '50 minutes'),
+       ($1, $3, 'read', array['GET attendance/today', 'GET classes'], 'ok', 18, 4200, 180, now() - interval '40 minutes'),
+       ($2, $3, 'read', array['GET fees/overdue'], 'ok', 25, 6100, 220, now() - interval '30 minutes'),
+       ($1, $3, 'school_draft_change', array['POST timetable/periods'], 'ok', 0, 900, 400, now() - interval '20 minutes'),
+       ($2, $3, 'read', array['GET payroll/runs'], 'refused', 0, 120, 15, now() - interval '10 minutes')`,
+    [MCP_GRANTS[0], MCP_GRANTS[1], SCHOOL]
+  );
+  // C620: the AI assistants tab (Connect card, then the list).
+  await page.goto(new URL('/app/account?tab=assistants', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-live]').waitFor({ timeout: 20000 });
+  // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
+  await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
+  // C625: the paused connection's controls, opened.
+  await page.locator('[data-connection-paused]').waitFor({ timeout: 20000 });
+  await page.locator(`[data-connection-controls="${MCP_GRANTS[0]}"] button[aria-expanded]`).click();
+  await page.locator('[data-connection-area]').first().waitFor({ timeout: 20000 });
+};
+// C623: two changes waiting for the principal (one from a connected assistant's kind of work), so the top bar shows
+// "2 changes to check" on every screen; it opens the list on Ask.
+const CHANGES = ['5c623000-0000-4000-8000-000000000001', '5c623000-0000-4000-8000-000000000002'];
+const changesWaitingRows = async () => {
+  for (const [id, title] of [[CHANGES[0], 'Move Class 6 maths to period 2 on Mondays'], [CHANGES[1], 'Add a reminder rule for overdue fees']]) {
+    await db.pg.query(
+      `insert into agent_requests (request_id, school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role) values ($1, $2, $3, '', '[{"endpoint":"PUT settings/:moduleId"}]', 1, '{}', repeat('a', 64), $4, 'principal') on conflict do nothing`,
+      [id, SCHOOL, title, PEOPLE.principal.sub]
+    );
+  }
+};
+const changesWaiting = async (page) => {
+  await changesWaitingRows();
+  await page.goto(new URL('/app/my-day', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-changes-waiting="2"]').first().waitFor({ timeout: 20000 });
+};
+// C626: the evening summary page. Two changes waiting for the principal, so the "Waiting for you" section has a line beside My Day's cards.
+const summaryPage = async (page) => {
+  await changesWaitingRows();
+  await page.goto(new URL('/app/summary', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-evening-switch]').waitFor({ timeout: 20000 });
+};
+const changesOff = async () => {
+  await db.pg.query(`delete from agent_requests where request_id = any($1::uuid[])`, [CHANGES]);
+};
+// C624: the change timeline on Ask, with a class-teacher change made by hand, and its Undo opened inline.
+const undoTimeline = async (page) => {
+  const { rows } = await db.pg.query(`select c.class_id, c.name, (select user_id from users where school_id = $1 and role = 'teacher' and is_active order by user_id limit 1) as teacher from classes c where c.school_id = $1 order by c.name limit 1`, [SCHOOL]);
+  const c = rows[0];
+  await db.pg.query(`update classes set class_teacher_id = $2 where school_id = $1 and class_id = $3`, [SCHOOL, c.teacher, c.class_id]);
+  await db.pg.query(
+    `insert into audit_log (school_id, actor_user_id, actor_role, event_action, target_type, target_id, before_state, after_state) values ($1, $2, 'principal', 'class.class_teacher', 'classes', $3, '{"class_teacher_id": null}', $4)`,
+    [SCHOOL, PEOPLE.principal.sub, c.class_id, JSON.stringify({ class_teacher_id: c.teacher })]
+  );
+  await page.goto(new URL('/app/ask', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Undo this/ }).first().click();
+  await page.getByRole('button', { name: /Undo now/ }).waitFor({ timeout: 30000 });
+};
+const undoTimelineDone = async () => {
+  await db.pg.query(`delete from agent_requests where school_id = $1 and title like 'Undo:%'`, [SCHOOL]);
+};
+// C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
+const mcpConnectPick = async (page) => {
+  await mcpAssistants(page);
+  await page.locator('[data-connect-start="openai"]').click();
+  await page.locator('[data-connect-steps="openai"]').waitFor({ timeout: 20000 });
+};
 const accountLeave = async (page) => {
   await clearLeave();
   leaveAuditBefore = await leaveAudit();
@@ -3731,7 +3832,9 @@ const examsResult = async (page) => {
   const order = await page.locator('[data-result-cards] [data-result-child]').evaluateAll((els) => els.map((e) => e.getAttribute('data-result-child')));
   const wide = (await page.viewportSize()).width >= 768;
   const first = wide ? page.locator('[data-result-table] tbody tr').first() : page.locator('[data-result-cards] > li').first();
-  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), ranked: /\brank|position|topper/i.test((await page.locator('[data-module-page]').innerText()).replace(/No child is ranked/g, '')), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), places: await page.locator(wide ? '[data-result-table] [data-result-place]' : '[data-result-cards] [data-result-place]').count(), topper: /position|topper|merit/i.test(await page.locator('[data-module-page]').innerText()), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  // The picture shows the rank order (C640), after the roll order above is checked.
+  await page.locator('[data-result-order-by="rank"]').click();
 };
 const examsResultDone = async () => {
   const seen = resultSeen ?? {};
@@ -3739,7 +3842,8 @@ const examsResultDone = async () => {
   if (JSON.stringify(seen.order) !== JSON.stringify(want)) throw new Error(`the result is not in roll order: ${JSON.stringify(seen.order)}`);
   if (!/54%/.test(seen.first ?? '') || !/60%/.test(seen.first ?? '') || !/57%/.test(seen.first ?? '') || !/Grade B/.test(seen.first ?? '')) throw new Error(`roll 1 on the screen: ${seen.first}`);
   if (!/not entered yet/.test(seen.last ?? '')) throw new Error(`roll 9 on the screen: ${seen.last}`);
-  if (seen.ranked !== false) throw new Error('the result screen says rank, position or topper');
+  // C640: each child shows their place in the class, in roll order until the rank order is chosen; never a topper or merit list.
+  if (!seen.places || seen.topper !== false) throw new Error(`the class places on the screen: ${JSON.stringify(seen)}`);
 };
 // A teacher's exams: the paper waiting for her marks (5-A Mathematics), not the one that is entered.
 let teacherExamsSeen = null;
@@ -7008,6 +7112,36 @@ const QUEUE_BLOCKS = JSON.stringify([
   { type: 'practice', items: [{ id: 'p1', question: 'What is 2/7 + 3/7?', options: ['5/14', '5/7', '6/7', '1/7'], answer: 1, hint: 'The bottom number stays.', why: '2 + 3 = 5.', wrong: ['', '', '', ''] }] },
 ]);
 let queueSeen = null;
+// C649: what children marked wrong: two lessons (one marked by two children) and one tutor answer, opened to read, and
+// the first lesson dealt with. Illustrative words only; the rows are removed after.
+const MARKED_CHAT = 'f0000000-0000-4000-8000-0000000fa649';
+const marksGone = () => db.pg.exec(`delete from family.content_reports; delete from family.tutor_conversations where conversation_id = '${MARKED_CHAT}';`);
+const marksScreen = async (page) => {
+  await marksGone();
+  await db.pg.exec(`
+    insert into family.tutor_conversations (conversation_id, account_id, child_id, subject, title, turn_count, status, updated_at, last_at)
+      select '${MARKED_CHAT}', account_id, child_id, 'science', 'A question', 1, 'open', now(), now() from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.tutor_messages (message_id, conversation_id, account_id, child_id, role, blocks)
+      select '${MARKED_CHAT}', '${MARKED_CHAT}', account_id, child_id, 'tutor', '[{"type":"explanation","title":"How leaves make food","idea":"Green leaves make food from sunlight, water and air.","paragraphs":["Leaves take in carbon dioxide from the air and water from the roots."]}]'::jsonb
+        from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, message_id, lang) select account_id, child_id, '${MARKED_CHAT}', 'en' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch09.t01', 'en' from family.children where child_id in ('f0000000-0000-4000-8000-0000000fc001', 'f0000000-0000-4000-8000-0000000fc002');
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch01.t03', 'hi' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-marked-answer] summary').first().click();
+  await page.locator('[data-marked-answer] [data-queue-block]').first().waitFor({ timeout: 20000 });
+};
+const marksScreenDone = async (page) => {
+  const first = page.locator('[data-marked-lesson]').first();
+  const key = await first.getAttribute('data-marked-lesson');
+  const left = (await page.locator('[data-marked-lesson]').count()) - 1;
+  await first.locator('[data-report-done]').click();
+  await page.waitForFunction((n) => document.querySelectorAll('[data-marked-lesson]').length === n, left, { timeout: 15000 });
+  const { rows } = await db.pg.query(`select count(*)::int as n from family.content_reports where topic_key = $1`, [key]);
+  await marksGone();
+  if (key !== 'u.c10.science.jesc1.ch09.t01' || rows[0].n !== 0) throw new Error(`expected the lesson two children marked on top, then gone: ${key} ${rows[0].n}`);
+};
 const queueScreen = async (page) => {
   await db.pg.query(`delete from content.responses where model = $1`, [QUEUE_TAG]);
   await db.pg.query(
@@ -7443,6 +7577,50 @@ const w16b4Done = async () => {
   `);
 };
 // w16-b4 end
+// tutor-health begin
+// Control → AI → Tutor health: a few days of the tutor's answers, one failed and one cut, checked answers with their
+// first-word times, cost, unanswered topics asked and the paid route against its limit; removed afterwards.
+const TH = { school: 'f6470000-0000-4000-8000-0000000000c1' };
+const thSeed = async (page) => {
+  await db.pg.exec(`
+    insert into control.ai_usage_ledger (day, profile_id, provider_id, model, route_position, outcome, latency_ms, cost_usd, paid) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 1800, 0.12, true),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2600, 0.09, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'upstream_timeout', 20000, null, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'cut_short', 3100, 0.02, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 1, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2200, 0.1, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 9, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2900, 0.11, false);
+    insert into control.ai_qc_results (day, profile_id, ok, problems, first_text_ms, whole_ms) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', true, '{}', 900, 2600),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', false, '{too_short}', 1400, 1800);
+    insert into control.ai_usage (day, profile_id, provider_id, model, requests, failures, cap_refusals) values ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 5, 1, 2);
+    insert into content.topic_asks (board_id, class_level, subject, topic_key, language, day, asks) values
+      ('CBSE', 7, 'science', 'cbse.c7.sci.ch97.t01', 'en', (now() at time zone 'Asia/Kolkata')::date, 6),
+      ('CBSE', 8, 'maths', '*', 'hi', (now() at time zone 'Asia/Kolkata')::date - 3, 4);
+    insert into schools (school_id, name, jurisdiction) values ('${TH.school}', 'Harness Health School', 'IN-HR');
+    insert into control.ai_paid_customers (kind, customer_id, set_by) select 'school', '${TH.school}', user_id from users where role = 'super_admin' limit 1;
+    insert into control.settings (key, value) values ('ai.paid_limit_usd_per_month', '5'::jsonb) on conflict (key) do update set value = excluded.value;
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-health-window="7"]').waitFor({ timeout: 20000 });
+  const rows = await page.locator('[data-health-day]').count();
+  const unmet = await page.locator('[data-health-unmet-row]').count();
+  if (rows !== 30 || unmet < 3 || (await page.locator('[data-health-paid-line]').count()) !== 1) throw new Error(`Tutor health: ${rows} days, ${unmet} topics`);
+};
+const thDone = async () => {
+  await db.pg.exec(`
+    delete from control.ai_paid_customers where customer_id = '${TH.school}';
+    delete from schools where school_id = '${TH.school}';
+    delete from control.settings where key = 'ai.paid_limit_usd_per_month';
+    delete from content.topic_asks where topic_key in ('cbse.c7.sci.ch97.t01') or (topic_key = '*' and subject = 'maths');
+    set session_replication_role = replica;
+    delete from control.ai_usage_ledger where model = 'harness-health';
+    delete from control.ai_qc_results where profile_id = 'family.resolver';
+    delete from control.ai_usage where model = 'harness-health';
+    set session_replication_role = origin;
+  `);
+};
+// tutor-health end
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
@@ -7565,6 +7743,12 @@ const SCREENS = [
   ['principal', 'app-settings-holidays', '/app/settings', addHoliday, addHolidayDone],
   ['principal', 'app-settings-payments', '/app/settings', saveGatewayKeys, saveGatewayKeysDone],
   ['principal', 'app-account', '/app/account'],
+  ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
+  ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
+  ['principal', 'app-changes-waiting', '/app/my-day', changesWaiting, changesOff],
+  ['principal', 'app-summary', '/app/summary', summaryPage, changesOff],
+  ['principal', 'app-undo-timeline', '/app/ask', undoTimeline, undoTimelineDone],
+  ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],
   ['principal', 'app-ticket-new', '/app/help/ticket/new'],
@@ -7898,6 +8082,7 @@ const SCREENS = [
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
   ['founder', 'control-ai-lab', '/control/ai/lab'],
+  ['founder', 'control-ai-health', '/control/ai/health', thSeed, thDone],
   ['founder', 'control-ai-lab-run', '/control/ai/lab', labRunOpen, labDone],
   // g4 end
   // m1-4 begin
@@ -7927,6 +8112,7 @@ const SCREENS = [
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
   ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
+  ['founder', 'control-content-reports', '/control/content/reports', marksScreen, marksScreenDone],
   // m2-12 end
   // am-3 begin
   // AI answer-sheet marking (C347, C348): a paper's four steps, one script beside its pages, approving, the exam's
@@ -8066,6 +8252,8 @@ const childEnv = {
   // One connection: the in-memory database is one session, so requests take turns (see src/lib/auth/db.ts).
   DB_POOL_MAX: '1',
   APP_SESSION_SECRET: secret,
+  // The staff MCP's own secret (docs/45), made for this run only and different from the session secret.
+  MCP_JWT_SECRET: `${secret}-mcp-harness-secret-0123456789`,
   NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:9',
   NEXT_PUBLIC_SUPABASE_ANON_KEY: 'harness-not-a-key',
   SUPABASE_SERVICE_ROLE_KEY: '',

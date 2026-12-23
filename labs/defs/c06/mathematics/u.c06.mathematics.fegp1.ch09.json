@@ -17,17 +17,15 @@
   {
    "n": "9.2",
    "title": "Rotational symmetry",
-   "labs": [
-    "c06-mathematics-fegp1-ch09-turn"
-   ],
-   "why_no_lab": null
+   "labs": [],
+   "why_no_lab": "Rotational symmetry needs a turn control with an angle readout and a rotated-figure renderer, which the symmetry template does not build yet; the lab is stated as absent rather than relabelled as folding."
   }
  ],
  "labs": [
   {
    "id": "c06-mathematics-fegp1-ch09-fold-lines",
    "topic": "9.1",
-   "template": "shapes",
+   "template": "fold",
    "title": {
     "en": "Fold to find lines of symmetry",
     "hi": "मोड़कर सममिति रेखाएँ ढूँढो"
@@ -47,11 +45,6 @@
      },
      "options": [
       {
-       "id": "top",
-       "en": "A fold from the top corner straight down",
-       "hi": "ऊपर के कोने से सीधा नीचे का मोड़"
-      },
-      {
        "id": "flat",
        "en": "A flat fold across the middle",
        "hi": "बीच से आड़ा मोड़"
@@ -60,6 +53,11 @@
        "id": "slant",
        "en": "A slanting fold",
        "hi": "तिरछा मोड़"
+      },
+      {
+       "id": "top",
+       "en": "A fold from the top corner straight down",
+       "hi": "ऊपर के कोने से सीधा नीचे का मोड़"
       }
      ],
      "answer": "top"
@@ -71,15 +69,6 @@
      "say": {
       "en": "Tap the dashed lines to fold the shape. Find a fold where the halves match.",
       "hi": "आकृति मोड़ने के लिए बिंदुदार रेखाओं पर टैप करो। ऐसा मोड़ ढूँढो जिसमें आधे भाग मिल जाएँ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "How many lines of symmetry does this triangle have? Choose.",
-      "hi": "इस त्रिभुज में सममिति की कितनी रेखाएँ हैं? चुनो।"
      }
     },
     {
@@ -98,25 +87,25 @@
         "hi": "वर्ग में सममिति की कितनी रेखाएँ होती हैं?"
        },
        "options": [
-        "4",
         "2",
-        "1"
+        "1",
+        "4"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Two through the middles of opposite sides and two along the diagonals.",
         "hi": "दो सम्मुख भुजाओं के बीच से और दो विकर्णों के साथ-साथ।"
        },
        "wrong": [
-        "",
         {
          "en": "2 counts only the straight folds; the diagonal folds work too.",
-         "hi": "2 में केवल सीधे मोड़ गिने गए; विकर्ण वाले मोड़ भी काम करते हैं।"
+         "hi": "2 में सिर्फ़ सीधे मोड़ गिने गए; विकर्ण वाले मोड़ भी काम करते हैं।"
         },
         {
          "en": "A square folds onto itself in more than one way.",
          "hi": "वर्ग एक से ज़्यादा तरह से अपने ऊपर मुड़ जाता है।"
-        }
+        },
+        ""
        ]
       },
       {
@@ -126,25 +115,25 @@
        },
        "options": [
         {
-         "en": "No",
-         "hi": "नहीं"
-        },
-        {
          "en": "Yes",
          "hi": "हाँ"
+        },
+        {
+         "en": "No",
+         "hi": "नहीं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Folding on a diagonal makes the corners stick out, so the halves do not match. A rectangle has 2 lines of symmetry.",
         "hi": "विकर्ण पर मोड़ने से कोने बाहर निकल आते हैं, इसलिए आधे भाग नहीं मिलते। आयत में 2 सममिति रेखाएँ हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "A diagonal cuts it into two equal triangles, but they do not lie on each other after folding.",
          "hi": "विकर्ण उसे दो बराबर त्रिभुजों में बाँटता है, पर मोड़ने पर वे एक-दूसरे पर नहीं बैठते।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -204,18 +193,10 @@
      "target": "canvas",
      "expect": "drawn",
      "say": {
-      "en": "Tap two points on the board to draw a line between them.",
-      "hi": "बोर्ड पर दो बिंदुओं पर टैप करके उनके बीच रेखा खींचो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "canvas",
-     "expect": "drawn",
-     "say": {
-      "en": "Draw another line anywhere on the board.",
-      "hi": "बोर्ड पर कहीं भी एक और रेखा खींचो।"
-     }
+      "en": "Tap two points on the board to draw a line between them. The board copies it into every mirror image, so one line becomes four.",
+      "hi": "बोर्ड पर दो बिंदु छूकर उनके बीच रेखा खींचो। बोर्ड उसे हर दर्पण-प्रतिबिंब में दोहरा देता है, इसलिए एक रेखा चार बन जाती है।"
+     },
+     "then": "canvas"
     },
     {
      "kind": "explain",
@@ -233,24 +214,24 @@
         "hi": "तुम ठीक दर्पण-रेखा पर एक बिंदु लगाते हो। तुम्हें कितनी प्रतियाँ दिखेंगी?"
        },
        "options": [
+        "1",
         "2",
-        "4",
-        "1"
+        "4"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Its reflection in that line falls on itself, so only the other mirror makes a copy.",
-        "hi": "उस रेखा में उसका प्रतिबिंब उसी पर पड़ता है, इसलिए केवल दूसरा दर्पण एक प्रति बनाता है।"
+        "hi": "उस रेखा में उसका प्रतिबिंब उसी पर पड़ता है, इसलिए सिर्फ़ दूसरा दर्पण एक प्रति बनाता है।"
        },
        "wrong": [
+        {
+         "en": "It is still reflected in the other mirror line.",
+         "hi": "वह दूसरी दर्पण-रेखा में अब भी प्रतिबिंबित होता है।"
+        },
         "",
         {
          "en": "4 copies need the dot away from both lines.",
          "hi": "4 प्रतियों के लिए बिंदु दोनों रेखाओं से दूर होना चाहिए।"
-        },
-        {
-         "en": "It is still reflected in the other mirror line.",
-         "hi": "वह दूसरी दर्पण-रेखा में अब भी प्रतिबिंबित होता है।"
         }
        ]
       }
@@ -261,112 +242,6 @@
      "say": {
       "en": "Explore on your own. Change the symmetry with the symmetry tool and make a new design.",
       "hi": "अब ख़ुद आज़माओ। सममिति वाले औज़ार से सममिति बदलो और नया डिज़ाइन बनाओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c06-mathematics-fegp1-ch09-turn",
-   "topic": "9.2",
-   "template": "shapes",
-   "title": {
-    "en": "Rotational symmetry of a square",
-    "hi": "वर्ग की घूर्णन सममिति"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "mode": "symmetry",
-    "task": "rotation"
-   },
-   "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "You turn a square about its centre. After how many degrees will it first fit its outline again?",
-      "hi": "तुम वर्ग को उसके केंद्र के चारों ओर घुमाते हो। कितने अंश पर वह पहली बार फिर अपनी रूपरेखा पर बैठेगा?"
-     },
-     "options": [
-      {
-       "id": "90",
-       "en": "90°",
-       "hi": "90 अंश"
-      },
-      {
-       "id": "180",
-       "en": "180°",
-       "hi": "180 अंश"
-      },
-      {
-       "id": "45",
-       "en": "45°",
-       "hi": "45 अंश"
-      }
-     ],
-     "answer": "90"
-    },
-    {
-     "kind": "do",
-     "target": "slider:turn",
-     "expect": "symmetric",
-     "say": {
-      "en": "Move the turn slider until the square fits its outline.",
-      "hi": "घुमाव का स्लाइडर तब तक खिसकाओ जब तक वर्ग अपनी रूपरेखा पर न बैठ जाए।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "In one full turn, how many times does it fit? Choose.",
-      "hi": "एक पूरे चक्कर में यह कितनी बार बैठता है? चुनो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "The square fits at 90°, 180°, 270° and 360°: 4 times in a full turn. So its order of rotational symmetry is 4 and its smallest angle of symmetry is 360 ÷ 4 = 90°.",
-      "hi": "वर्ग 90°, 180°, 270° और 360° पर बैठता है: एक पूरे चक्कर में 4 बार। इसलिए उसकी घूर्णन सममिति का क्रम 4 है और सबसे छोटा सममिति कोण 360 ÷ 4 = 90° है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A windmill with 3 blades fits after which smallest turn?",
-        "hi": "3 पंखों वाली पवनचक्की सबसे छोटे किस घुमाव पर बैठती है?"
-       },
-       "options": [
-        "120°",
-        "90°",
-        "180°"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "3 equal blades share the full turn: 360 ÷ 3 = 120°.",
-        "hi": "3 बराबर पंख पूरा चक्कर बाँटते हैं: 360 ÷ 3 = 120°।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "90° works for 4 equal parts, not 3.",
-         "hi": "90° चार बराबर भागों के लिए है, 3 के लिए नहीं।"
-        },
-        {
-         "en": "After 180° the blades point between their old places.",
-         "hi": "180° के बाद पंख अपनी पुरानी जगहों के बीच में होते हैं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Explore on your own. Tap Next for other shapes. Which one fits only after a full turn?",
-      "hi": "अब ख़ुद आज़माओ। दूसरी आकृतियों के लिए अगला दबाओ। कौन-सी आकृति केवल पूरे चक्कर पर बैठती है?"
      }
     }
    ]

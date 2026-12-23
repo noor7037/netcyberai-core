@@ -16,7 +16,7 @@ const locale = (lang: Lang) => (lang === 'hi' ? 'hi-IN' : 'en-IN');
 const date = (lang: Lang, iso: string) => new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso));
 const NOTE = 'max-w-prose text-sm text-slate/70';
 // The consents shown, in the order a parent meets them; offers last, since it decides who may be contacted about offers.
-const SHOWN_CONSENTS = ['study_core', 'english_programme', 'photo_input', 'voice_practice', 'offers'] as const;
+const SHOWN_CONSENTS = ['study_core', 'school_link', 'english_programme', 'photo_input', 'voice_practice', 'offers'] as const;
 
 function classWords(lang: Lang, n: number): string {
   if (n === -2) return t(lang, 'fam.class.nursery');

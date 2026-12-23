@@ -663,28 +663,81 @@
     {
      "kind": "do",
      "target": "card:sun",
+     "then": "bin:fast",
      "expect": "correct:sun",
      "say": {
-      "en": "Tap \"Wet clothes in the sun\", then its group.",
-      "hi": "\"धूप में गीले कपड़े\" छुओ, फिर उसका समूह।"
+      "en": "Tap the card \"Wet clothes in the sun\", then the group \"Dries faster\".",
+      "hi": "कार्ड \"धूप में गीले कपड़े\" छुओ, फिर समूह \"जल्दी सूखेगा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:spread",
+     "then": "bin:fast",
+     "expect": "correct:spread",
+     "say": {
+      "en": "Tap the card \"A sari spread out wide\", then the group \"Dries faster\".",
+      "hi": "कार्ड \"फैलाकर सुखाई गई साड़ी\" छुओ, फिर समूह \"जल्दी सूखेगा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:breeze",
+     "then": "bin:fast",
+     "expect": "correct:breeze",
+     "say": {
+      "en": "Tap the card \"Clothes in a breeze\", then the group \"Dries faster\".",
+      "hi": "कार्ड \"हवा में कपड़े\" छुओ, फिर समूह \"जल्दी सूखेगा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:plate",
+     "then": "bin:fast",
+     "expect": "correct:plate",
+     "say": {
+      "en": "Tap the card \"Water in a wide plate\", then the group \"Dries faster\".",
+      "hi": "कार्ड \"चौड़ी थाली में पानी\" छुओ, फिर समूह \"जल्दी सूखेगा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:shade",
+     "then": "bin:slow",
+     "expect": "correct:shade",
+     "say": {
+      "en": "Tap the card \"Wet clothes in the shade\", then the group \"Dries slower\".",
+      "hi": "कार्ड \"छाया में गीले कपड़े\" छुओ, फिर समूह \"देर से सूखेगा\"."
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:folded",
+     "then": "bin:slow",
+     "expect": "correct:folded",
+     "say": {
+      "en": "Tap the card \"A sari left folded\", then the group \"Dries slower\".",
+      "hi": "कार्ड \"तह करके रखी साड़ी\" छुओ, फिर समूह \"देर से सूखेगा\"."
      }
     },
     {
      "kind": "do",
      "target": "card:humid",
+     "then": "bin:slow",
      "expect": "correct:humid",
      "say": {
-      "en": "Now sort the humid monsoon day.",
-      "hi": "अब उमस भरे बरसाती दिन को छाँटो।"
+      "en": "Tap the card \"Clothes on a humid monsoon day\", then the group \"Dries slower\".",
+      "hi": "कार्ड \"उमस भरे बरसाती दिन कपड़े\" छुओ, फिर समूह \"देर से सूखेगा\"."
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:glass",
+     "then": "bin:slow",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी को छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Tap the card \"Water in a narrow glass\", then the group \"Dries slower\".",
+      "hi": "कार्ड \"पतले गिलास में पानी\" छुओ, फिर समूह \"देर से सूखेगा\"."
      }
     },
     {

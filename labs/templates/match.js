@@ -98,6 +98,40 @@
 @keyframes mt-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes mt-hint{0%,100%{box-shadow:0 2px 6px rgba(6,18,51,.1)}50%{box-shadow:0 0 0 5px rgba(245,185,10,.7)}}
 @keyframes mt-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* Narrow width: the stage box is about 334 px tall on a phone and the board alone ran 262 to 670 px, so on a five-pair
+   def the partner card sat below the fold and the child had to remember the left card while hunting the right one.
+   Above 560 px nothing changes. Below it the head, the tray and the buttons keep their height and each column becomes
+   its own scroller, so a step that names a pair can put the card and its partner on screen together. The connector
+   lines are hidden at this width because one overlay cannot follow two independently scrolled panes (18 Dec 2026). */
+.mt.mt-narrow { display: flex; flex-direction: column; gap: 6px; }
+.mt-narrow .mt-head { padding: 6px 10px; gap: 6px; }
+.mt-narrow .mt-head p { font-size: .92rem; flex: 1 1 100%; }
+.mt-narrow .mt-tray { margin: 4px 0 0; gap: 4px; }
+.mt-narrow .mt-chip > span { padding: 5px 8px; font-size: .9rem; }
+.mt-narrow .mt-board { margin: 4px 0 0; column-gap: 8px; flex: 1 1 auto; min-height: 96px; overflow: hidden; align-items: stretch; grid-template-rows: 100%; }
+/* minmax(0, 1fr), not 1fr: a 1fr track will not shrink below its content's min-content width, so one long right-hand
+   label took 262 of 334 px and left the left column 36 px wide with its cards stacked 250 px tall. In lines style that
+   made every left card untappable - elementFromPoint on its centre returned the board itself (18 Dec 2026). */
+.mt.mt-narrow .mt-board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 100%; }
+/* Pin the two panes to the two tracks. The board has three children - the connector overlay, then the two columns - and
+   in lines style the overlay's grid area still took a track, so the right column was pushed into a third, zero-width one
+   and the left cards stacked 250 px tall in a 36 px column (18 Dec 2026). */
+.mt.mt-narrow .mt-col.l { grid-column: 1; grid-row: 1; }
+.mt.mt-narrow .mt-col.r { grid-column: 2; grid-row: 1; }
+.mt-narrow .mt-lines { display: none; }
+.mt-narrow .mt-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.mt-narrow .mt-card { flex: 0 0 auto; min-height: 34px; padding: 4px 8px; font-size: .88rem; }
+.mt-narrow .mt-pic { width: 28px; height: 28px; }
+.mt-narrow .mt-say { padding: 6px 10px; }
+.mt-narrow .mt-actions { margin: 4px 0 0; }
+.mt-narrow .mt-btn { min-height: 40px; }
+/* Short box: 370x421 leaves 167 px, so the board shares the leftover space instead of holding a 96 px floor. */
+@media (max-height: 560px) {
+  .mt.mt-narrow { gap: 4px; }
+  .mt-narrow .mt-board { min-height: 56px; }
+  .mt-narrow .mt-say { padding: 4px 8px; }
+  .mt-narrow .mt-head { padding: 4px 8px; }
+}
 @keyframes mt-leave{to{opacity:0;transform:scale(.85)}}
 @media (prefers-reduced-motion:reduce){.mt *{animation:none!important;transition:none!important}}
 `;
@@ -170,11 +204,16 @@
           return `<div class="mt-chip ${S.fresh === id ? 'fresh' : ''}" role="listitem" style="--c:${colourOf(id)}"><span lang="${lang}">${esc(api.t(p.left))}</span><b aria-hidden="true">\u21C4</b><span lang="${lang}">${esc(api.t(p.right))}</span></div>`;
         }).join('');
       }
-      const sayBox = S.say || { cls: '', ic: 'i', html: esc(A('Pick any card to begin.', 'कोई भी कार्ड छुओ और शुरू करो।')) };
+      // The idle line invited a card tap, and during a predict step the cards are locked - the lab printed an instruction
+      // it would not honour. It now shows only when the cards are live (api.allowed is the engine's own answer, and it is
+      // always true in explore mode); on a predict step the guide is asking the question and the strip stays quiet.
+      const sayBox = S.say || (pairs.some((q) => api.allowed('left:' + q.id)) ? { cls: '', ic: 'i', html: esc(A('Pick any card to begin.', 'कोई भी कार्ड छुओ और शुरू करो।')) } : { cls: '', ic: 'i', html: '' });
       say.className = 'mt-say ' + (sayBox.cls || '');
       if (sayBox.c) say.style.setProperty('--c', sayBox.c); else say.style.removeProperty('--c');
       say.querySelector('.ic').textContent = sayBox.ic;
       say.querySelector('p').innerHTML = sayBox.html;
+      // A silent strip should not hold 56 px of a 167 px box: when there is nothing to say, it takes no room.
+      say.hidden = !sayBox.html;
       drawLines();
       if (focusKey) { const f = root.querySelector(`[data-key="${focusKey}"]`); if (f && !f.classList.contains('gone')) f.focus({ preventScroll: true }); focusKey = null; }
     }
@@ -254,7 +293,11 @@
       const b = e.target.closest('[data-key]');
       if (!b || !root.contains(b) || b.disabled) return;
       const key = b.dataset.key;
-      if (!api.allowed(key)) { api.nudge(key); return; }
+      // Every gesture emits: the left tap selects and must be assertable, not only the right tap that matches it.
+      api.emit('tapped:' + key);
+      // A guided step names one side; once that card is chosen, the tap on its partner must go through too.
+      const partnerOk = (key.startsWith('right:') && S.selL != null && api.allowed('left:' + S.selL)) || (key.startsWith('left:') && S.selR != null && api.allowed('right:' + S.selR));
+      if (!api.allowed(key) && !partnerOk) { api.nudge(key); return; }
       if (key === 'check') {
         const left = n - total();
         if (!left) {
@@ -305,10 +348,37 @@
     }
     root.addEventListener('click', onClick);
 
+    // A step names a pair, not one card: the child needs the left card and its partner on screen at once, so both panes
+    // are scrolled to that pair rather than the child remembering one while hunting the other (18 Dec 2026).
+    function keepPair() {
+      const el0 = [...el.querySelectorAll('[data-key]')].find((x) => { try { return api.allowed(x.dataset.key); } catch (e) { return false; } });
+      const id = el0 && el0.dataset.id;
+      if (!id) return;
+      [colL, colR].forEach((col) => {
+        const c = col.querySelector(`[data-id="${CSS_ESC(id)}"]`);
+        if (!c) return;
+        // Set the pane's scroll absolutely, clamped, with the card centred, rather than by a delta from its current
+        // rect: this runs again on every guide re-render, and a delta applied twice from stale rects walks the card
+        // out of the pane the other side. The pane moves, not the page - scrollIntoView would also scroll the lab
+        // root and take the head off the top (18 Dec 2026).
+        const want = c.offsetTop - Math.max(0, (col.clientHeight - c.offsetHeight) / 2);
+        col.scrollTop = Math.max(0, Math.min(col.scrollHeight - col.clientHeight, want));
+      });
+    }
+    root.addEventListener('click', () => { keepPair(); setTimeout(keepPair, 900); });
+    // The engine advances a step 750 ms after the tap by re-rendering the GUIDE, not by anything on the stage, so a
+    // listener on the stage never fires after an advance and the pair the new step names was never brought into its
+    // pane - it sat 128 px below it, measured on c05-english-eesa1-ch09-tools at 370x700 (18 Dec 2026).
+    if (typeof MutationObserver !== 'undefined') {
+      const guide = document.getElementById('guide');
+      if (guide) { const mo = new MutationObserver(() => setTimeout(keepPair, 30)); mo.observe(guide, { childList: true, subtree: true }); }
+    }
+
     const fit = () => { const w = root.clientWidth || 800; const nw = w < 560; if (el.classList.contains('mt-narrow') !== nw) { el.classList.toggle('mt-narrow', nw); } drawLines(); };
     if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(fit); ro.observe(root); }
     el.classList.toggle('mt-narrow', (root.clientWidth || 800) < 560);
     render();
+    keepPair();
     root.addEventListener('load', drawLines, true);
 
     return { destroy() { timers.forEach(clearTimeout); if (ro) ro.disconnect(); root.removeEventListener('click', onClick); root.removeEventListener('load', drawLines, true); } };
@@ -351,16 +421,16 @@
     keys(c) {
       const ids = ((c && Array.isArray(c.pairs) && c.pairs) || []).map((p) => p && p.id).filter((x) => typeof x === 'string');
       return {
-        targets: ids.map((id) => 'left:' + id).concat(ids.map((id) => 'right:' + id), ['check', 'reset']),
-        events: ids.map((id) => 'matched:' + id).concat(['mismatch', 'all-matched']),
+        targets: ['left:*', 'right:*'].concat(ids.map((id) => 'left:' + id), ids.map((id) => 'right:' + id), ['check', 'reset']),
+        events: ids.map((id) => 'tapped:left:' + id).concat(ids.map((id) => 'tapped:right:' + id), ['tapped:check', 'tapped:reset'], ids.map((id) => 'matched:' + id), ['mismatch', 'all-matched']),
       };
     },
     demo: {
       style: 'lines',
       pairs: [
         { id: 'root', left: T2('Root', 'जड़'), right: T2('Takes in water and minerals from the soil', 'मिट्टी से पानी और खनिज सोखती है'), why: T2('Roots hold the plant in the soil and take in water and minerals.', 'जड़ें पौधे को मिट्टी में थामती हैं और पानी व खनिज सोखती हैं।') },
-        { id: 'stem', left: T2('Stem', 'तना'), right: T2('Carries water and food to every part', 'पानी और भोजन को हर भाग तक पहुँचाता है'), why: T2('The stem holds the plant up and carries water and food up and down.', 'तना पौधे को सीधा रखता है और पानी व भोजन को ऊपर-नीचे पहुँचाता है।') },
-        { id: 'leaf', left: T2('Leaf', 'पत्ती'), right: T2('Makes food using sunlight', 'सूर्य के प्रकाश से भोजन बनाती है'), why: T2('Leaves make food by photosynthesis, using sunlight, water and carbon dioxide.', 'पत्तियाँ सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड से प्रकाश-संश्लेषण द्वारा भोजन बनाती हैं।') },
+        { id: 'stem', left: T2('Stem', 'तना'), right: T2('Carries water and food to every part', 'पानी और खाना को हर भाग तक पहुँचाता है'), why: T2('The stem holds the plant up and carries water and food up and down.', 'तना पौधे को सीधा रखता है और पानी व खाना को ऊपर-नीचे पहुँचाता है।') },
+        { id: 'leaf', left: T2('Leaf', 'पत्ती'), right: T2('Makes food using sunlight', 'सूर्य के प्रकाश से खाना बनाती है'), why: T2('Leaves make food by photosynthesis, using sunlight, water and carbon dioxide.', 'पत्तियाँ सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड से प्रकाश-संश्लेषण से खाना बनाती हैं।') },
         { id: 'flower', left: T2('Flower', 'फूल'), right: T2('Makes seeds for new plants', 'नए पौधों के लिए बीज बनाता है'), why: T2('The flower is the part of the plant that makes fruits and seeds.', 'फूल पौधे का वह भाग है जिससे फल और बीज बनते हैं।') },
         { id: 'fruit', left: T2('Fruit', 'फल'), right: T2('Protects the seeds inside it', 'अंदर के बीजों की रक्षा करता है'), why: T2('A fruit grows from the flower and keeps the seeds safe until they are ready to grow.', 'फल फूल से बनता है और बीजों को सुरक्षित रखता है।') },
       ],

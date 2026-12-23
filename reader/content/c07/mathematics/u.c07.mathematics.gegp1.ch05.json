@@ -1,0 +1,5553 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch05",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 5,
+ "title": {
+  "en": "Parallel and Intersecting Lines",
+  "hi": "Parallel and Intersecting Lines: समांतर और प्रतिच्छेदी रेखाएँ"
+ },
+ "big_idea": {
+  "en": "Lines on a flat surface either cross or are parallel; the angles they make follow simple rules, and equal corresponding or alternate angles tell us when lines are parallel.",
+  "hi": "समतल पर रेखाएँ या तो काटती हैं या समांतर होती हैं; उनसे बने कोण आसान नियम मानते हैं, और बराबर संगत या एकांतर कोण बताते हैं कि रेखाएँ कब समांतर हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Find angles made by intersecting lines using linear pairs and vertically opposite angles.",
+   "hi": "रैखिक युग्म और शीर्षाभिमुख कोणों से प्रतिच्छेदी रेखाओं के कोण निकालना।"
+  },
+  {
+   "en": "Recognise perpendicular and parallel lines.",
+   "hi": "लंब और समांतर रेखाएँ पहचानना।"
+  },
+  {
+   "en": "Use corresponding and alternate angles with a transversal.",
+   "hi": "तिर्यक रेखा के साथ संगत और एकांतर कोण काम में लेना।"
+  },
+  {
+   "en": "Draw parallel lines and test whether lines are parallel.",
+   "hi": "समांतर रेखाएँ खींचना और जाँचना कि रेखाएँ समांतर हैं या नहीं।"
+  }
+ ],
+ "minutes": 73,
+ "hook": {
+  "scene": {
+   "en": "Window grills, railway tracks and the lines of a notebook all look parallel. But a line drawn just a little crooked can look parallel too.",
+   "hi": "खिड़की की ग्रिल, रेल की पटरियाँ और कॉपी की लाइनें सब समांतर दिखती हैं। पर ज़रा-सी टेढ़ी खींची रेखा भी समांतर दिख सकती है।"
+  },
+  "question": {
+   "en": "How can angles tell us for sure whether two lines are parallel?",
+   "hi": "कोण पक्का कैसे बता सकते हैं कि दो रेखाएँ समांतर हैं या नहीं?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Intersecting lines and vertically opposite angles",
+    "hi": "प्रतिच्छेदी रेखाएँ और शीर्षाभिमुख कोण"
+   },
+   "short": {
+    "en": "Crossing lines",
+    "hi": "काटती रेखाएँ"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the four angles made by two intersecting lines.",
+     "hi": "दो प्रतिच्छेदी रेखाओं से बने चार कोण पहचानना।"
+    },
+    {
+     "en": "Use \"vertically opposite angles are equal\" and \"angles on a line add to 180°\" to find unknown angles.",
+     "hi": "\"शीर्षाभिमुख कोण बराबर\" और \"रेखा पर कोणों का योग 180°\" से अनजान कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "intersecting lines",
+     "hi": "प्रतिच्छेदी रेखाएँ",
+     "gloss": {
+      "en": "lines that cross each other at a point",
+      "hi": "वो रेखाएँ जो एक बिंदु पर एक-दूसरे को काटती हैं"
+     }
+    },
+    {
+     "en": "vertically opposite angles",
+     "hi": "शीर्षाभिमुख कोण",
+     "gloss": {
+      "en": "the pairs of angles facing each other where two lines cross",
+      "hi": "दो रेखाओं के कटने पर आमने-सामने के कोणों के जोड़े"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: how many degrees make a straight angle?",
+       "hi": "Class 6 से: सीधी रेखा वाला कोण (straight angle) कितने डिग्री का होता है?"
+      },
+      "options": [
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: half a full turn.",
+        "hi": "सही: पूरे चक्कर का आधा।"
+       },
+       {
+        "en": "That is a right angle.",
+        "hi": "यह समकोण है।"
+       },
+       {
+        "en": "That is a full turn.",
+        "hi": "यह पूरा चक्कर है।"
+       },
+       {
+        "en": "A straight angle is half of 360°.",
+        "hi": "सीधा कोण 360° का आधा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, angles",
+      "hi": "Class 6, कोण"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two roads cross near Ana's school. A map says one corner of the crossing is 50°. Ana wants to know the other three corners without measuring.",
+      "hi": "आना के स्कूल के पास दो सड़कें काटती हैं। नक़्शे में चौराहे का एक कोना 50° लिखा है। आना बिना नापे बाक़ी तीन कोने जानना चाहती है।"
+     },
+     "question": {
+      "en": "How can one angle tell us all four?",
+      "hi": "एक कोण से चारों कैसे पता चलें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four angles, two pairs",
+      "hi": "चार कोण, दो जोड़े"
+     },
+     "plain": {
+      "en": "When two lines cross, they make four angles. Angles next to each other sit on one straight line, so they add to 180°. Angles facing each other are vertically opposite angles, and they are always equal.",
+      "hi": "जब दो रेखाएँ काटती हैं, तो चार कोण बनते हैं। पास-पास के कोण एक सीधी रेखा पर होते हैं, तो उनका योग 180° होता है। आमने-सामने के कोण शीर्षाभिमुख कोण हैं, और ये हमेशा बराबर होते हैं।"
+     },
+     "body": [
+      {
+       "en": "If one angle is 50°, its neighbour is 180° − 50° = 130°.",
+       "hi": "अगर एक कोण 50° है, तो उसका पड़ोसी 180° − 50° = 130° है।"
+      },
+      {
+       "en": "The angle opposite 50° is also 50°: both are 180° minus the same neighbour, 130°.",
+       "hi": "50° के सामने वाला कोण भी 50° है: दोनों, एक ही पड़ोसी 130° को 180° में से घटाकर बनते हैं।"
+      },
+      {
+       "en": "So the four angles are 50°, 130°, 50°, 130°, adding to 360°.",
+       "hi": "तो चारों कोण 50°, 130°, 50°, 130° हैं, जिनका योग 360°।"
+      }
+     ],
+     "board": {
+      "en": "Where two lines cross: opposite angles are equal; neighbouring angles add to 180°.",
+      "hi": "जहाँ दो रेखाएँ काटें: आमने-सामने के कोण बराबर; पड़ोसी कोणों का योग 180°।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Angles where two lines cross",
+      "hi": "जहाँ दो रेखाएँ काटें, वहाँ के कोण"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5as0{animation:m5aq0 6s ease-in-out infinite}@keyframes m5aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m5as1{animation:m5aq1 6s ease-in-out infinite}@keyframes m5aq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m5as2{animation:m5aq2 6s ease-in-out infinite}@keyframes m5aq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><path class=\"m5as0\" d=\"M180.0 118.0L214.0 118.0A34 34 0 0 0 201.9 92.0Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path class=\"m5as1\" d=\"M180.0 118.0L146.0 118.0A34 34 0 0 0 158.1 144.0Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path class=\"m5as2\" d=\"M180.0 118.0L195.4 99.6A24 24 0 0 0 156.0 118.0Z\" fill=\"#0F766E\" fill-opacity=\".25\" stroke=\"#0F766E\" stroke-width=\"1.6\"/><path class=\"m5as2\" d=\"M180.0 118.0L164.6 136.4A24 24 0 0 0 204.0 118.0Z\" fill=\"#0F766E\" fill-opacity=\".25\" stroke=\"#0F766E\" stroke-width=\"1.6\"/><line x1=\"330.0\" y1=\"118.0\" x2=\"30.0\" y2=\"118.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"243.0\" y1=\"42.9\" x2=\"117.0\" y2=\"193.1\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"180\" cy=\"118\" r=\"3.5\" fill=\"#1C1B1A\"/><text x=\"228.941\" y=\"100.179\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5as0\">50°</text><text x=\"131.059\" y=\"145.821\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5as1\">50°</text><text x=\"161.405\" y=\"83.1225\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5as2\">130°</text><text x=\"198.595\" y=\"162.878\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5as2\">130°</text><rect x=\"12\" y=\"200\" width=\"336\" height=\"92\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k6\" x=\"180\" y=\"222\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k7\" x=\"180\" y=\"248\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"276\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">50° + 130° = 180°</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Two intersecting lines make four angles",
+       "hi": "intersecting lines: चार कोण बनते हैं"
+      },
+      "k6": {
+       "en": "vertically opposite angles are equal",
+       "hi": "शीर्षाभिमुख कोण (vertically opposite angles) बराबर"
+      },
+      "k7": {
+       "en": "neighbours on a line add to 180°",
+       "hi": "एक रेखा पर पड़ोसी कोणों का योग 180°"
+      }
+     },
+     "caption": {
+      "en": "Two lines cross at 50°. The angle opposite is also 50°, and each neighbour is 180° − 50° = 130°.",
+      "hi": "दो रेखाएँ 50° पर काटती हैं। सामने वाला कोण भी 50° है, और हर पड़ोसी कोण 180° − 50° = 130° है।"
+     },
+     "alt": {
+      "en": "A horizontal line and a slanting line cross at a point. One orange angle of 50° fills in, then the angle opposite it, also 50°, then the two teal angles of 130° on the other sides. A box: vertically opposite angles are equal; neighbours on a line add to 180°; 50° + 130° = 180°.",
+      "hi": "एक आड़ी रेखा और एक तिरछी रेखा एक बिंदु पर काटती हैं। पहले 50° का एक नारंगी कोण भरता है, फिर उसके सामने वाला, वह भी 50°, फिर बाक़ी दो तरफ़ 130° के दो हरे कोण। बॉक्स: शीर्षाभिमुख कोण बराबर; एक रेखा पर पड़ोसी कोणों का योग 180°; 50° + 130° = 180°।"
+     },
+     "notice": [
+      {
+       "en": "Opposite angles match; neighbouring angles fill a straight line.",
+       "hi": "सामने वाले कोण बराबर; पड़ोसी कोण मिलकर सीधी रेखा भरते हैं।"
+      },
+      {
+       "en": "All four angles add to 360°: 50 + 130 + 50 + 130.",
+       "hi": "चारों कोणों का योग 360°: 50 + 130 + 50 + 130।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two lines cross. One angle is 50°. Find the other three.",
+      "hi": "दो रेखाएँ काटती हैं। एक कोण 50° है। बाक़ी तीन निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Each neighbour: 180° − 50° = 130°.",
+       "hi": "हर पड़ोसी: 180° − 50° = 130°।"
+      },
+      {
+       "en": "The opposite angle equals 50°.",
+       "hi": "सामने वाला कोण 50° के बराबर।"
+      }
+     ],
+     "answer": {
+      "en": "50°, 130°, 130° (with the given 50°).",
+      "hi": "50°, 130°, 130° (दिए गए 50° के साथ)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Two lines cross. One angle is 72°. Find its neighbour.",
+       "hi": "दो रेखाएँ काटती हैं। एक कोण 72° है। उसका पड़ोसी निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Neighbours on a straight line add to 180°.",
+        "hi": "सीधी रेखा पर पड़ोसी कोणों का योग 180°।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the neighbour is…",
+        "hi": "तो पड़ोसी कोण है…"
+       },
+       "options": [
+        {
+         "en": "72°",
+         "hi": "72°"
+        },
+        {
+         "en": "108°",
+         "hi": "108°"
+        },
+        {
+         "en": "18°",
+         "hi": "18°"
+        },
+        {
+         "en": "288°",
+         "hi": "288°"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is the opposite angle, not the neighbour.",
+         "hi": "यह सामने वाला कोण है, पड़ोसी नहीं।"
+        },
+        {
+         "en": "Right. 180 − 72 = 108.",
+         "hi": "सही। 180 − 72 = 108।"
+        },
+        {
+         "en": "That is 90 − 72; a line is 180°.",
+         "hi": "यह 90 − 72 है; रेखा 180° की है।"
+        },
+        {
+         "en": "That is 360 − 72.",
+         "hi": "यह 360 − 72 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-vertical",
+     "before": {
+      "en": "Drag point B to turn one line. Predict what the angle opposite does when one angle grows.",
+      "hi": "बिंदु B को खिसकाकर एक रेखा घुमाओ। अंदाज़ा लगाओ कि एक कोण बढ़ने पर सामने वाला क्या करता है।"
+     },
+     "after": {
+      "en": "However the line turned, the opposite angles stayed equal and the neighbours always made 180°.",
+      "hi": "रेखा जैसे भी घूमी, सामने वाले कोण बराबर रहे और पड़ोसी हमेशा 180° बनाते रहे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines cross and one angle is 115°. What is the angle opposite it?",
+       "hi": "दो रेखाएँ काटती हैं और एक कोण 115° है। उसके सामने वाला कोण क्या है?"
+      },
+      "options": [
+       {
+        "en": "65°",
+        "hi": "65°"
+       },
+       {
+        "en": "245°",
+        "hi": "245°"
+       },
+       {
+        "en": "115°",
+        "hi": "115°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "Angles here are less than 180°.",
+        "hi": "यहाँ कोण 180° से कम हैं।"
+       },
+       {
+        "en": "Right. Vertically opposite angles are equal.",
+        "hi": "सही। शीर्षाभिमुख कोण बराबर होते हैं।"
+       },
+       {
+        "en": "That is the straight line.",
+        "hi": "यह सीधी रेखा है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Opposite, not next to.",
+      "hi": "सामने वाला, पास वाला नहीं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The angle opposite 50° is 130°, because opposite means \"the rest of 180°\".",
+      "hi": "50° के सामने वाला कोण 130° है, क्योंकि सामने का मतलब \"180° का बाक़ी\"।"
+     },
+     "right": {
+      "en": "The angle opposite 50° is 50°. The neighbour is 130°.",
+      "hi": "50° के सामने वाला कोण 50° है। पड़ोसी 130° है।"
+     },
+     "why": {
+      "en": "Neighbours share a line and add to 180°; opposite angles face each other and are equal.",
+      "hi": "पड़ोसी एक रेखा साझा करते हैं और जुड़कर 180°; सामने वाले कोण आमने-सामने होते हैं और बराबर।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Two intersecting lines make four angles.",
+       "hi": "दो प्रतिच्छेदी रेखाएँ चार कोण बनाती हैं।"
+      },
+      {
+       "en": "Vertically opposite angles are equal.",
+       "hi": "शीर्षाभिमुख कोण बराबर होते हैं।"
+      },
+      {
+       "en": "Neighbouring angles on a line add to 180°.",
+       "hi": "रेखा पर पड़ोसी कोणों का योग 180°।"
+      },
+      {
+       "en": "All four angles add to 360°.",
+       "hi": "चारों कोणों का योग 360°।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "One angle is enough. The opposite corner is also 50°, and the other two are 180° − 50° = 130° each.",
+      "hi": "एक कोण काफ़ी है। सामने वाला कोना भी 50° है, और बाक़ी दो 180° − 50° = 130° के।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines cross. One angle is 40°. What is its neighbour?",
+       "hi": "दो रेखाएँ काटती हैं। एक कोण 40° है। उसका पड़ोसी क्या है?"
+      },
+      "options": [
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "320°",
+        "hi": "320°"
+       },
+       {
+        "en": "140°",
+        "hi": "140°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the opposite angle.",
+        "hi": "यह सामने वाला कोण है।"
+       },
+       {
+        "en": "That is 90 − 40.",
+        "hi": "यह 90 − 40 है।"
+       },
+       {
+        "en": "That is 360 − 40.",
+        "hi": "यह 360 − 40 है।"
+       },
+       {
+        "en": "Right. 180 − 40.",
+        "hi": "सही। 180 − 40।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines cross. One angle is 155°. What is the angle opposite it?",
+       "hi": "दो रेखाएँ काटती हैं। एक कोण 155° है। उसके सामने वाला क्या है?"
+      },
+      "options": [
+       {
+        "en": "155°",
+        "hi": "155°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "205°",
+        "hi": "205°"
+       },
+       {
+        "en": "35°",
+        "hi": "35°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Opposite angles are equal.",
+        "hi": "सही। सामने वाले कोण बराबर।"
+       },
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 360 − 155.",
+        "hi": "यह 360 − 155 है।"
+       },
+       {
+        "en": "Opposite angles are equal.",
+        "hi": "सामने वाले कोण बराबर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q006",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What do all four angles at a crossing add to?",
+       "hi": "काटने वाली जगह पर चारों कोणों का योग कितना है?"
+      },
+      "options": [
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "270°",
+        "hi": "270°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is two neighbours.",
+        "hi": "यह दो पड़ोसियों का योग है।"
+       },
+       {
+        "en": "Right. A full turn.",
+        "hi": "सही। पूरा चक्कर।"
+       },
+       {
+        "en": "That is a right angle.",
+        "hi": "यह समकोण है।"
+       },
+       {
+        "en": "Add all four.",
+        "hi": "चारों जोड़ो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At a crossing, one angle is 90°. What are the other three?",
+       "hi": "एक जगह रेखाएँ काटती हैं, एक कोण 90° है। बाक़ी तीन क्या हैं?"
+      },
+      "options": [
+       {
+        "en": "90°, 180°, 90°",
+        "hi": "90°, 180°, 90°"
+       },
+       {
+        "en": "45°, 45°, 90°",
+        "hi": "45°, 45°, 90°"
+       },
+       {
+        "en": "90°, 90°, 90°",
+        "hi": "90°, 90°, 90°"
+       },
+       {
+        "en": "90°, 270°, 90°",
+        "hi": "90°, 270°, 90°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No angle here is 180°.",
+        "hi": "यहाँ कोई कोण 180° नहीं।"
+       },
+       {
+        "en": "Neighbours add to 180°.",
+        "hi": "पड़ोसियों का योग 180°।"
+       },
+       {
+        "en": "Right. 180 − 90 = 90 for each.",
+        "hi": "सही। हर एक 180 − 90 = 90।"
+       },
+       {
+        "en": "All four add to 360°.",
+        "hi": "चारों का योग 360°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why are vertically opposite angles equal?",
+       "hi": "शीर्षाभिमुख कोण बराबर क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because they look the same",
+        "hi": "क्योंकि वो एक जैसे दिखते हैं"
+       },
+       {
+        "en": "Because all angles are 90°",
+        "hi": "क्योंकि सब कोण 90° के होते हैं"
+       },
+       {
+        "en": "Only when the lines are long",
+        "hi": "सिर्फ़ जब रेखाएँ लंबी हों"
+       },
+       {
+        "en": "Each is 180° minus the same neighbour",
+        "hi": "हर एक, उसी पड़ोसी को 180° में से घटाकर बनता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Looks are not a reason.",
+        "hi": "दिखना वजह नहीं है।"
+       },
+       {
+        "en": "Not every crossing is at 90°.",
+        "hi": "हर कटान 90° पर नहीं होता।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines cross. The bigger of two neighbouring angles is 135°. What is the smaller?",
+       "hi": "दो रेखाएँ काटती हैं। दो पड़ोसी कोणों में बड़ा 135° है। छोटा कितना है?"
+      },
+      "options": [
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "135°",
+        "hi": "135°"
+       },
+       {
+        "en": "55°",
+        "hi": "55°"
+       },
+       {
+        "en": "225°",
+        "hi": "225°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 180 − 135.",
+        "hi": "सही। 180 − 135।"
+       },
+       {
+        "en": "That is the opposite of the bigger one.",
+        "hi": "यह बड़े वाले का सामने वाला है।"
+       },
+       {
+        "en": "180 − 135 is 45.",
+        "hi": "180 − 135 = 45।"
+       },
+       {
+        "en": "That is 360 − 135.",
+        "hi": "यह 360 − 135 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Kabir says the angles at a crossing are 60°, 120°, 60° and 130°. Can he be right?",
+       "hi": "कबीर कहता है एक कटान पर कोण 60°, 120°, 60° और 130° हैं। क्या वह सही हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "No: the last must be 120°",
+        "hi": "नहीं: आख़िरी 120° होना चाहिए"
+       },
+       {
+        "en": "No: all must be 60°",
+        "hi": "नहीं: सब 60° होने चाहिए"
+       },
+       {
+        "en": "Only if the lines are curved",
+        "hi": "सिर्फ़ टेढ़ी रेखाओं में"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sum would be 370°.",
+        "hi": "योग 370° होता।"
+       },
+       {
+        "en": "Right: it is opposite 120°.",
+        "hi": "सही: यह 120° के सामने है।"
+       },
+       {
+        "en": "Neighbours add to 180°.",
+        "hi": "पड़ोसियों का योग 180°।"
+       },
+       {
+        "en": "Lines are straight.",
+        "hi": "रेखाएँ सीधी हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q011",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two lines cross. One angle is 4 times its neighbour. What is the smaller angle?",
+       "hi": "दो रेखाएँ काटती हैं। एक कोण अपने पड़ोसी का 4 गुना है। छोटा कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "72°",
+        "hi": "72°"
+       },
+       {
+        "en": "36°",
+        "hi": "36°"
+       },
+       {
+        "en": "144°",
+        "hi": "144°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "45 × 4 = 180, so 45 + 180 is too much.",
+        "hi": "45 × 4 = 180, तो 45 + 180 बहुत ज़्यादा।"
+       },
+       {
+        "en": "That is 360 ÷ 5.",
+        "hi": "यह 360 ÷ 5 है।"
+       },
+       {
+        "en": "Right: x + 4x = 180, x = 36.",
+        "hi": "सही: x + 4x = 180, x = 36।"
+       },
+       {
+        "en": "That is the bigger angle.",
+        "hi": "यह बड़ा कोण है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Linear pairs and perpendicular lines",
+    "hi": "रैखिक युग्म और लंब रेखाएँ"
+   },
+   "short": {
+    "en": "Perpendicular lines",
+    "hi": "लंब रेखाएँ"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Use the fact that a linear pair adds to 180° to find a missing angle.",
+     "hi": "रैखिक युग्म का योग 180° होने से छूटा कोण निकालना।"
+    },
+    {
+     "en": "Recognise perpendicular lines and explain why all four angles are 90°.",
+     "hi": "लंब रेखाएँ पहचानना और समझाना कि चारों कोण 90° क्यों हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "linear pair",
+     "hi": "रैखिक युग्म",
+     "gloss": {
+      "en": "two neighbouring angles that together make a straight line, 180°",
+      "hi": "दो पड़ोसी कोण जो मिलकर सीधी रेखा, 180°, बनाते हैं"
+     }
+    },
+    {
+     "en": "perpendicular",
+     "hi": "लंब",
+     "gloss": {
+      "en": "lines that cross at a right angle, 90°",
+      "hi": "रेखाएँ जो समकोण, 90°, पर काटती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: two lines cross and one angle is 65°. What is the angle opposite it?",
+       "hi": "पिछले टॉपिक से: दो रेखाएँ काटती हैं और एक कोण 65° है। सामने वाला कोण?"
+      },
+      "options": [
+       {
+        "en": "115°",
+        "hi": "115°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "295°",
+        "hi": "295°"
+       },
+       {
+        "en": "65°",
+        "hi": "65°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 65.",
+        "hi": "यह 90 − 65 है।"
+       },
+       {
+        "en": "That is 360 − 65.",
+        "hi": "यह 360 − 65 है।"
+       },
+       {
+        "en": "Right. Opposite angles are equal.",
+        "hi": "सही। सामने वाले कोण बराबर।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ravi folds a sheet of paper in half, then folds it in half again the other way. When he opens it, the two creases cross. He thinks all four corners where they meet look the same.",
+      "hi": "रवि एक काग़ज़ को आधा मोड़ता है, फिर दूसरी तरफ़ से फिर आधा। खोलने पर दोनों तह-निशान एक-दूसरे को काटते हैं। उसे लगता है कि मिलने वाली जगह के चारों कोने एक जैसे दिखते हैं।"
+     },
+     "question": {
+      "en": "Are all four angles really equal, and how big are they?",
+      "hi": "क्या चारों कोण सच में बराबर हैं, और कितने बड़े हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two angles that make a line",
+      "hi": "दो कोण जो रेखा बनाते हैं"
+     },
+     "plain": {
+      "en": "Two neighbouring angles that together make a straight line form a linear pair; they add to 180°. If two lines cross so that one angle is 90°, every angle there is 90°, and we call the lines perpendicular.",
+      "hi": "दो पड़ोसी कोण जो मिलकर सीधी रेखा बनाते हैं, रैखिक युग्म कहलाते हैं; उनका योग 180°। अगर दो रेखाएँ ऐसे काटें कि एक कोण 90° हो, तो वहाँ हर कोण 90° होता है, और हम रेखाओं को लंब कहते हैं।"
+     },
+     "body": [
+      {
+       "en": "A linear pair with one angle 35° has the other 180° − 35° = 145°.",
+       "hi": "रैखिक युग्म में एक कोण 35° हो तो दूसरा 180° − 35° = 145°।"
+      },
+      {
+       "en": "If one angle of a linear pair is 40° more than the other, the two are 70° and 110°: take 40 off 180, then halve.",
+       "hi": "अगर रैखिक युग्म का एक कोण दूसरे से 40° ज़्यादा हो, तो दोनों 70° और 110°: 180 में से 40 हटाओ, फिर आधा।"
+      },
+      {
+       "en": "Perpendicular lines: one angle is 90°, its neighbour 180° − 90° = 90°, and opposite angles match, so all four are 90°.",
+       "hi": "लंब रेखाएँ: एक कोण 90°, उसका पड़ोसी 180° − 90° = 90°, और सामने वाले बराबर, तो चारों 90°।"
+      }
+     ],
+     "board": {
+      "en": "A linear pair adds to 180°. Perpendicular lines meet at 90°, making four right angles.",
+      "hi": "रैखिक युग्म का योग 180°। लंब रेखाएँ 90° पर मिलती हैं, चार समकोण बनाती हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Linear pairs and perpendicular lines",
+      "hi": "रैखिक युग्म और लंब रेखाएँ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5bry{transform-origin:100px 118px;animation:m5brk 6s ease-in-out infinite}@keyframes m5brk{0%,15%{transform:rotate(30deg)}50%,65%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20\" y1=\"118\" x2=\"180\" y2=\"118\" stroke=\"#1C1B1A\" stroke-width=\"2.2\"/><g class=\"m5bry\"><line x1=\"100\" y1=\"118\" x2=\"100.0\" y2=\"48.0\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"100.0\" cy=\"48.0\" r=\"5\" fill=\"#E8702A\"/></g><circle cx=\"100\" cy=\"118\" r=\"3.5\" fill=\"#1C1B1A\"/><text x=\"60\" y=\"138\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">x</text><text x=\"140\" y=\"138\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">y</text><text x=\"100\" y=\"162\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">x + y = 180°</text><text data-t=\"k5\" x=\"100\" y=\"184\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\"/><line x1=\"338.0\" y1=\"108.0\" x2=\"206.0\" y2=\"108.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"272.0\" y1=\"42.0\" x2=\"272.0\" y2=\"174.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M284.0 108.0L284.0 96.0L272.0 96.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"1.6\"/><path d=\"M272.0 96.0L260.0 96.0L260.0 108.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"1.6\"/><path d=\"M260.0 108.0L260.0 120.0L272.0 120.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"1.6\"/><path d=\"M272.0 120.0L284.0 120.0L284.0 108.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"1.6\"/><text x=\"302\" y=\"90\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">90°</text><text data-t=\"k7\" x=\"272\" y=\"196\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"214\" width=\"336\" height=\"78\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k8\" x=\"180\" y=\"238\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k9\" x=\"180\" y=\"264\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A linear pair always makes 180°",
+       "hi": "रैखिक युग्म (linear pair) हमेशा 180° बनाता है"
+      },
+      "k5": {
+       "en": "the ray turns, the sum stays",
+       "hi": "किरण घूमती है, योग वही"
+      },
+      "k7": {
+       "en": "perpendicular lines",
+       "hi": "लंब रेखाएँ (perpendicular)"
+      },
+      "k8": {
+       "en": "neighbour of 90° is 180° − 90° = 90°",
+       "hi": "90° का पड़ोसी 180° − 90° = 90°"
+      },
+      "k9": {
+       "en": "so all four angles are right angles",
+       "hi": "तो चारों कोण समकोण"
+      }
+     },
+     "caption": {
+      "en": "A ray turns on a straight line: the two angles x and y change, but they always add to 180°. When one is 90°, so is the other, and the lines are perpendicular.",
+      "hi": "एक किरण सीधी रेखा पर घूमती है: दोनों कोण x और y बदलते हैं, पर उनका योग हमेशा 180°। जब एक 90° हो, तो दूसरा भी, और रेखाएँ लंब होती हैं।"
+     },
+     "alt": {
+      "en": "Left: an orange ray swings back and forth on a straight line, making angles x and y; the label says x + y = 180°, and that the ray turns but the sum stays. Right: two lines crossing at right angles, with four small square corner marks and the label 90°, named perpendicular lines. A box: if one angle is 90°, its neighbour is 180° − 90° = 90°, so all four angles are right angles.",
+      "hi": "बाएँ: एक नारंगी किरण सीधी रेखा पर आगे-पीछे झूलती है, कोण x और y बनाती है; लेबल: x + y = 180°, किरण घूमती है पर योग वही। दाएँ: समकोण पर काटती दो रेखाएँ, चार छोटे चौकोर निशानों और 90° लेबल के साथ, नाम लंब रेखाएँ। बॉक्स: एक कोण 90° हो तो पड़ोसी 180° − 90° = 90°, तो चारों कोण समकोण।"
+     },
+     "notice": [
+      {
+       "en": "x grows exactly as much as y shrinks.",
+       "hi": "x जितना बढ़ता है, y ठीक उतना घटता है।"
+      },
+      {
+       "en": "Perpendicular is the special case where x = y = 90°.",
+       "hi": "लंब वह ख़ास स्थिति है जहाँ x = y = 90°।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "One angle of a linear pair is 40° more than the other. Find both.",
+      "hi": "रैखिक युग्म का एक कोण दूसरे से 40° ज़्यादा है। दोनों निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Together they make 180°. Remove the extra 40°: 180 − 40 = 140.",
+       "hi": "दोनों मिलकर 180°। अतिरिक्त 40° हटाओ: 180 − 40 = 140।"
+      },
+      {
+       "en": "Halve to get the smaller angle: 140 ÷ 2 = 70. The bigger is 70 + 40 = 110.",
+       "hi": "छोटा कोण पाने के लिए आधा: 140 ÷ 2 = 70। बड़ा 70 + 40 = 110।"
+      }
+     ],
+     "answer": {
+      "en": "70° and 110° (check: 70 + 110 = 180).",
+      "hi": "70° और 110° (जाँच: 70 + 110 = 180)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "One angle of a linear pair is 118°. Find the other.",
+       "hi": "रैखिक युग्म का एक कोण 118° है। दूसरा निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The two must add to 180°.",
+        "hi": "दोनों का योग 180° होना चाहिए।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the other angle is…",
+        "hi": "तो दूसरा कोण है…"
+       },
+       "options": [
+        {
+         "en": "62°",
+         "hi": "62°"
+        },
+        {
+         "en": "72°",
+         "hi": "72°"
+        },
+        {
+         "en": "118°",
+         "hi": "118°"
+        },
+        {
+         "en": "242°",
+         "hi": "242°"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 180 − 118.",
+         "hi": "सही। 180 − 118।"
+        },
+        {
+         "en": "180 − 118 is 62.",
+         "hi": "180 − 118 = 62।"
+        },
+        {
+         "en": "That would be the opposite angle.",
+         "hi": "यह सामने वाला कोण होता।"
+        },
+        {
+         "en": "That is 360 − 118.",
+         "hi": "यह 360 − 118 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-perpendicular",
+     "before": {
+      "en": "Drag point B to swing the ray. Predict when the two angles on the line will be equal.",
+      "hi": "बिंदु B खिसकाकर किरण घुमाओ। अंदाज़ा लगाओ कि रेखा पर दोनों कोण कब बराबर होंगे।"
+     },
+     "after": {
+      "en": "The two angles always added to 180°, and they were equal only at 90° each: the ray was then perpendicular.",
+      "hi": "दोनों कोणों का योग हमेशा 180° रहा, और वो सिर्फ़ 90°-90° पर बराबर थे: तब किरण लंब थी।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a linear pair, the two angles are equal. How big is each?",
+       "hi": "रैखिक युग्म में दोनों कोण बराबर हैं। हर एक कितना है?"
+      },
+      "options": [
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Each is half of 180°.",
+        "hi": "हर एक 180° का आधा।"
+       },
+       {
+        "en": "Right. 180 ÷ 2.",
+        "hi": "सही। 180 ÷ 2।"
+       },
+       {
+        "en": "That is half of 90°.",
+        "hi": "यह 90° का आधा है।"
+       },
+       {
+        "en": "Two of them make 180°.",
+        "hi": "दो मिलकर 180°।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Two equal parts of 180°.",
+      "hi": "180° के दो बराबर हिस्से।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any two angles that add to 180° form a linear pair.",
+      "hi": "जिन दो कोणों का योग 180° हो, वो रैखिक युग्म हैं।"
+     },
+     "right": {
+      "en": "A linear pair must also be neighbours that share a side and make a straight line.",
+      "hi": "रैखिक युग्म के कोण पड़ोसी भी होने चाहिए, जो एक भुजा साझा करें और सीधी रेखा बनाएँ।"
+     },
+     "why": {
+      "en": "Two separate angles of 100° and 80° add to 180° but form a linear pair only if they sit side by side on a line.",
+      "hi": "100° और 80° के दो अलग कोणों का योग 180° है, पर रैखिक युग्म तभी जब वो रेखा पर साथ-साथ हों।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A linear pair: neighbouring angles on a straight line, adding to 180°.",
+       "hi": "रैखिक युग्म: सीधी रेखा पर पड़ोसी कोण, योग 180°।"
+      },
+      {
+       "en": "Perpendicular lines meet at 90°.",
+       "hi": "लंब रेखाएँ 90° पर मिलती हैं।"
+      },
+      {
+       "en": "If one angle at a crossing is 90°, all four are 90°.",
+       "hi": "कटान पर एक कोण 90° हो, तो चारों 90°।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. Each fold halves a straight angle, so the creases meet at 90°: they are perpendicular, and all four angles are right angles.",
+      "hi": "हाँ। हर मोड़ सीधे कोण को आधा करता है, तो तह-निशान 90° पर मिलते हैं: वो लंब हैं, और चारों कोण समकोण हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a linear pair, one angle is 25°. Find the other.",
+       "hi": "रैखिक युग्म में एक कोण 25° है। दूसरा निकालो।"
+      },
+      "options": [
+       {
+        "en": "65°",
+        "hi": "65°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "155°",
+        "hi": "155°"
+       },
+       {
+        "en": "335°",
+        "hi": "335°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 90 − 25.",
+        "hi": "यह 90 − 25 है।"
+       },
+       {
+        "en": "They add to 180°.",
+        "hi": "इनका योग 180°।"
+       },
+       {
+        "en": "Right. 180 − 25.",
+        "hi": "सही। 180 − 25।"
+       },
+       {
+        "en": "That is 360 − 25.",
+        "hi": "यह 360 − 25 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a linear pair, one angle is 30° more than the other. What is the smaller?",
+       "hi": "रैखिक युग्म में एक कोण दूसरे से 30° ज़्यादा है। छोटा कितना है?"
+      },
+      "options": [
+       {
+        "en": "105°",
+        "hi": "105°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "75°",
+        "hi": "75°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the bigger one.",
+        "hi": "यह बड़ा वाला है।"
+       },
+       {
+        "en": "Then they would be equal.",
+        "hi": "तब ये बराबर होते।"
+       },
+       {
+        "en": "60 + 90 is not 180.",
+        "hi": "60 + 90, 180 नहीं।"
+       },
+       {
+        "en": "Right. (180 − 30) ÷ 2.",
+        "hi": "सही। (180 − 30) ÷ 2।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q017",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Perpendicular lines meet at…",
+       "hi": "लंब रेखाएँ मिलती हैं…"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. A right angle.",
+        "hi": "सही। समकोण।"
+       },
+       {
+        "en": "That is a straight line.",
+        "hi": "यह सीधी रेखा है।"
+       },
+       {
+        "en": "That is half a right angle.",
+        "hi": "यह समकोण का आधा है।"
+       },
+       {
+        "en": "Not a right angle.",
+        "hi": "समकोण नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is a pair of perpendicular lines?",
+       "hi": "कौन-सा जोड़ा लंब रेखाओं का है?"
+      },
+      "options": [
+       {
+        "en": "The two rails of a railway line",
+        "hi": "रेल पटरी की दो लाइनें"
+       },
+       {
+        "en": "The edges at a corner of a page",
+        "hi": "पन्ने के कोने के किनारे"
+       },
+       {
+        "en": "The hands of a clock at 2 o'clock",
+        "hi": "2 बजे घड़ी की सुइयाँ"
+       },
+       {
+        "en": "The two sides of the letter V",
+        "hi": "अक्षर V की दो भुजाएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They never meet.",
+        "hi": "ये कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Right: they meet at 90°.",
+        "hi": "सही: ये 90° पर मिलते हैं।"
+       },
+       {
+        "en": "They make 60°.",
+        "hi": "ये 60° बनाती हैं।"
+       },
+       {
+        "en": "They meet at a sharp angle.",
+        "hi": "ये नुकीले कोण पर मिलती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three angles at a point on a line are 50°, 60° and x. What is x?",
+       "hi": "एक रेखा पर एक बिंदु पर तीन कोण 50°, 60° और x हैं। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "250°",
+        "hi": "250°"
+       },
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "80°",
+        "hi": "80°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "All three make the line.",
+        "hi": "तीनों मिलकर रेखा बनाते हैं।"
+       },
+       {
+        "en": "That uses 360.",
+        "hi": "इसमें 360 लिया।"
+       },
+       {
+        "en": "Right. 50 + 60 + x = 180.",
+        "hi": "सही। 50 + 60 + x = 180।"
+       },
+       {
+        "en": "180 − 110 = 70.",
+        "hi": "180 − 110 = 70।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A ray stands on a line making angles 2x and x. What is x?",
+       "hi": "एक किरण रेखा पर 2x और x कोण बनाती है। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Then 2x + x = 270.",
+        "hi": "तब 2x + x = 270।"
+       },
+       {
+        "en": "Then the sum is 135.",
+        "hi": "तब योग 135।"
+       },
+       {
+        "en": "That is 2x.",
+        "hi": "यह 2x है।"
+       },
+       {
+        "en": "Right. 3x = 180.",
+        "hi": "सही। 3x = 180।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two lines cross. One angle is 89°. Are the lines perpendicular?",
+       "hi": "दो रेखाएँ काटती हैं। एक कोण 89° है। क्या रेखाएँ लंब हैं?"
+      },
+      "options": [
+       {
+        "en": "No, but nearly: the angles are 89° and 91°",
+        "hi": "नहीं, पर लगभग: कोण 89° और 91° हैं"
+       },
+       {
+        "en": "Yes, 89° is close enough",
+        "hi": "हाँ, 89° काफ़ी पास है"
+       },
+       {
+        "en": "Yes, all angles are 89°",
+        "hi": "हाँ, सब कोण 89°"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: perpendicular needs exactly 90°.",
+        "hi": "सही: लंब के लिए ठीक 90° चाहिए।"
+       },
+       {
+        "en": "It must be exactly 90°.",
+        "hi": "ठीक 90° होना चाहिए।"
+       },
+       {
+        "en": "Neighbours are 91°.",
+        "hi": "पड़ोसी 91° हैं।"
+       },
+       {
+        "en": "We can tell: it is not 90°.",
+        "hi": "पता है: यह 90° नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q022",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Meher says: \"If two neighbouring angles at a crossing are equal, the lines are perpendicular.\" Is she right?",
+       "hi": "मेहर कहती है: \"कटान पर दो पड़ोसी कोण बराबर हों, तो रेखाएँ लंब हैं।\" क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: they could be 60° each",
+        "hi": "नहीं: वो 60°-60° हो सकते हैं"
+       },
+       {
+        "en": "Yes: equal angles adding to 180° are 90° each",
+        "hi": "हाँ: बराबर कोण जिनका योग 180° हो, 90°-90° के"
+       },
+       {
+        "en": "Only if the lines are equal in length",
+        "hi": "सिर्फ़ अगर रेखाएँ बराबर लंबी हों"
+       },
+       {
+        "en": "No: opposite angles must be equal instead",
+        "hi": "नहीं: सामने वाले बराबर होने चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Neighbours add to 180°.",
+        "hi": "पड़ोसियों का योग 180°।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Opposite angles are always equal; that does not decide it.",
+        "hi": "सामने वाले तो हमेशा बराबर; उससे फ़ैसला नहीं होता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Parallel lines",
+    "hi": "समांतर रेखाएँ"
+   },
+   "short": {
+    "en": "Parallel lines",
+    "hi": "समांतर रेखाएँ"
+   },
+   "minutes": 11,
+   "ncert": [
+    "5.3",
+    "5.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Describe parallel lines as lines in a plane that never meet and stay the same distance apart.",
+     "hi": "समांतर रेखाओं को ऐसी रेखाएँ बताना जो एक तल में कभी नहीं मिलतीं और बराबर दूरी पर रहती हैं।"
+    },
+    {
+     "en": "Tell parallel, perpendicular and other intersecting lines apart in everyday objects.",
+     "hi": "रोज़ की चीज़ों में समांतर, लंब और बाक़ी काटती रेखाएँ अलग पहचानना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "parallel lines",
+     "hi": "समांतर रेखाएँ",
+     "gloss": {
+      "en": "lines in the same flat surface that never meet",
+      "hi": "एक ही समतल पर ऐसी रेखाएँ जो कभी नहीं मिलतीं"
+     }
+    },
+    {
+     "en": "distance",
+     "hi": "दूरी",
+     "gloss": {
+      "en": "here, the gap between two lines measured straight across at 90°",
+      "hi": "यहाँ, दो रेखाओं के बीच का फ़ासला, सीधा आर-पार 90° पर नापा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: perpendicular lines meet at what angle?",
+       "hi": "पिछले टॉपिक से: लंब रेखाएँ किस कोण पर मिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "0°",
+        "hi": "0°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a straight line.",
+        "hi": "यह सीधी रेखा है।"
+       },
+       {
+        "en": "They do meet.",
+        "hi": "वो मिलती हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is half a right angle.",
+        "hi": "यह समकोण का आधा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Standing on a long straight railway platform, Ishaan looks along the tracks. Far away the two rails seem to come together, yet trains run on them safely for hundreds of kilometres.",
+      "hi": "एक लंबे सीधे रेलवे प्लेटफ़ॉर्म पर खड़ा ईशान पटरियों की ओर देखता है। दूर जाकर दोनों पटरियाँ मिलती-सी लगती हैं, फिर भी रेलगाड़ियाँ उन पर सैकड़ों किलोमीटर सुरक्षित चलती हैं।"
+     },
+     "question": {
+      "en": "Do the rails really meet? How could we check?",
+      "hi": "क्या पटरियाँ सच में मिलती हैं? हम कैसे जाँचें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Lines that never meet",
+      "hi": "रेखाएँ जो कभी नहीं मिलतीं"
+     },
+     "plain": {
+      "en": "Two lines on the same flat surface either cross or never meet. Lines that never meet are parallel. The distance between them, measured straight across, is the same everywhere. We write l ∥ m for \"l is parallel to m\".",
+      "hi": "एक ही समतल पर दो रेखाएँ या तो काटती हैं या कभी नहीं मिलतीं। जो कभी नहीं मिलतीं, वो समांतर हैं। उनके बीच की दूरी, सीधा आर-पार नापने पर, हर जगह बराबर होती है। \"l, m के समांतर है\" को l ∥ m लिखते हैं।"
+     },
+     "body": [
+      {
+       "en": "Rails of a track, lines of a notebook and opposite edges of a ruler are parallel.",
+       "hi": "रेल की पटरियाँ, कॉपी की लाइनें और स्केल के आमने-सामने के किनारे समांतर हैं।"
+      },
+      {
+       "en": "To check, measure the gap at two places: 2 cm and 2 cm means parallel; 2.4 cm and 1.8 cm means the lines are closing in.",
+       "hi": "जाँचने के लिए दो जगह फ़ासला नापो: 2 cm और 2 cm यानी समांतर; 2.4 cm और 1.8 cm यानी रेखाएँ पास आ रही हैं।"
+      },
+      {
+       "en": "Far-off rails only look as if they meet; the gap stays the same.",
+       "hi": "दूर की पटरियाँ सिर्फ़ मिलती दिखती हैं; फ़ासला वही रहता है।"
+      }
+     ],
+     "board": {
+      "en": "Parallel lines never meet and keep the same distance apart: l ∥ m.",
+      "hi": "समांतर रेखाएँ कभी नहीं मिलतीं और बराबर दूरी रखती हैं: l ∥ m।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same gap everywhere",
+      "hi": "हर जगह बराबर फ़ासला"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5cs0{animation:m5cq0 6s ease-in-out infinite}@keyframes m5cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m5cs1{animation:m5cq1 6s ease-in-out infinite}@keyframes m5cq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m5cs2{animation:m5cq2 6s ease-in-out infinite}@keyframes m5cq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m5cs3{animation:m5cq3 6s ease-in-out infinite}@keyframes m5cq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20\" y1=\"54\" x2=\"340\" y2=\"54\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><line x1=\"20\" y1=\"102\" x2=\"340\" y2=\"102\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"k2\" x=\"30\" y=\"46\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"30\" y=\"118\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><g class=\"m5cs0\"><line x1=\"80\" y1=\"56\" x2=\"80\" y2=\"100\" stroke=\"#E8702A\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><rect x=\"80\" y=\"90\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.2\"/></g><text x=\"102\" y=\"84\" font-size=\"11\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5cs0\">2 cm</text><g class=\"m5cs1\"><line x1=\"170\" y1=\"56\" x2=\"170\" y2=\"100\" stroke=\"#E8702A\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><rect x=\"170\" y=\"90\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.2\"/></g><text x=\"192\" y=\"84\" font-size=\"11\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5cs1\">2 cm</text><g class=\"m5cs2\"><line x1=\"260\" y1=\"56\" x2=\"260\" y2=\"100\" stroke=\"#E8702A\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><rect x=\"260\" y=\"90\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.2\"/></g><text x=\"282\" y=\"84\" font-size=\"11\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5cs2\">2 cm</text><text data-t=\"k7\" x=\"180\" y=\"136\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#6D28D9\" stroke-width=\"2.6\"/><line x1=\"20\" y1=\"222.4\" x2=\"340\" y2=\"196.8\" stroke=\"#6D28D9\" stroke-width=\"2.6\"/><g class=\"m5cs3\"><line x1=\"80\" y1=\"162\" x2=\"80\" y2=\"215.6\" stroke=\"#B42318\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/></g><text x=\"106\" y=\"192\" font-size=\"11\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5cs3\">2.4 cm</text><g class=\"m5cs3\"><line x1=\"260\" y1=\"162\" x2=\"260\" y2=\"201.2\" stroke=\"#B42318\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/></g><text x=\"286\" y=\"184\" font-size=\"11\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5cs3\">1.8 cm</text><text data-t=\"k10\" x=\"180\" y=\"244\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"256\" width=\"336\" height=\"38\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k11\" x=\"180\" y=\"280\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Parallel lines stay the same distance apart",
+       "hi": "समांतर रेखाएँ बराबर दूरी पर रहती हैं"
+      },
+      "k2": {
+       "en": "l",
+       "hi": "l"
+      },
+      "k3": {
+       "en": "m",
+       "hi": "m"
+      },
+      "k7": {
+       "en": "parallel lines: l ∥ m, they never meet",
+       "hi": "समांतर रेखाएँ (parallel lines): l ∥ m, कभी नहीं मिलतीं"
+      },
+      "k10": {
+       "en": "distance changes: these lines will meet",
+       "hi": "दूरी (distance) बदलती है: ये रेखाएँ मिलेंगी"
+      },
+      "k11": {
+       "en": "Examples: rails of a track, lines in a notebook",
+       "hi": "उदाहरण: रेल की पटरियाँ, कॉपी की लाइनें"
+      }
+     },
+     "caption": {
+      "en": "Lines l and m are 2 cm apart at every place we measure, so they never meet: they are parallel. The purple pair is 2.4 cm apart at one end and 1.8 cm at the other, so they get closer and will meet.",
+      "hi": "रेखाएँ l और m जहाँ भी नापो, 2 cm दूर हैं, तो कभी नहीं मिलतीं: ये समांतर हैं। बैंगनी जोड़ा एक तरफ़ 2.4 cm और दूसरी तरफ़ 1.8 cm दूर है, तो ये पास आती जाती हैं और मिलेंगी।"
+     },
+     "alt": {
+      "en": "Two teal lines l and m with three dashed gap markers appearing one by one, each 2 cm, each meeting m at a right angle. A note: parallel lines, l ∥ m, they never meet. Below, two purple lines that slant towards each other, with gaps 2.4 cm and 1.8 cm; a note says the distance changes, so these lines will meet. A box gives examples: rails of a track, lines in a notebook.",
+      "hi": "दो हरी रेखाएँ l और m, जिनके बीच तीन डैश वाले फ़ासले के निशान एक-एक करके आते हैं, हर एक 2 cm, हर एक m से समकोण पर। नोट: समांतर रेखाएँ, l ∥ m, कभी नहीं मिलतीं। नीचे दो बैंगनी रेखाएँ जो एक-दूसरे की ओर झुकी हैं, फ़ासले 2.4 cm और 1.8 cm; नोट: दूरी बदलती है, तो ये रेखाएँ मिलेंगी। बॉक्स में उदाहरण: रेल की पटरियाँ, कॉपी की लाइनें।"
+     },
+     "notice": [
+      {
+       "en": "Measure the gap straight across, at a right angle.",
+       "hi": "फ़ासला सीधा आर-पार, समकोण पर नापो।"
+      },
+      {
+       "en": "One equal gap is not enough; check at two or more places.",
+       "hi": "एक बराबर फ़ासला काफ़ी नहीं; दो या ज़्यादा जगह जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two lines are 3 cm apart at one place and 3 cm apart 20 cm further along. Are they parallel?",
+      "hi": "दो रेखाएँ एक जगह 3 cm दूर हैं और 20 cm आगे भी 3 cm दूर। क्या ये समांतर हैं?"
+     },
+     "steps": [
+      {
+       "en": "Both gaps are measured straight across, at 90° to the lines.",
+       "hi": "दोनों फ़ासले सीधा आर-पार, रेखाओं से 90° पर नापे गए।"
+      },
+      {
+       "en": "The gap is 3 cm at both places, so it does not change.",
+       "hi": "दोनों जगह फ़ासला 3 cm, तो बदलता नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, they are parallel.",
+      "hi": "हाँ, ये समांतर हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Two lines are 4 cm apart at one place and 3.5 cm apart further along. Are they parallel?",
+       "hi": "दो रेखाएँ एक जगह 4 cm दूर हैं और आगे 3.5 cm। क्या ये समांतर हैं?"
+      },
+      "shown": [
+       {
+        "en": "The gap is getting smaller.",
+        "hi": "फ़ासला घट रहा है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the lines…",
+        "hi": "तो रेखाएँ…"
+       },
+       "options": [
+        {
+         "en": "are parallel",
+         "hi": "समांतर हैं"
+        },
+        {
+         "en": "are perpendicular",
+         "hi": "लंब हैं"
+        },
+        {
+         "en": "never meet",
+         "hi": "कभी नहीं मिलेंगी"
+        },
+        {
+         "en": "are not parallel; they will meet",
+         "hi": "समांतर नहीं; मिलेंगी"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The gap changed.",
+         "hi": "फ़ासला बदला।"
+        },
+        {
+         "en": "They have not met at 90°.",
+         "hi": "वो 90° पर नहीं मिलीं।"
+        },
+        {
+         "en": "A shrinking gap means they meet.",
+         "hi": "घटता फ़ासला यानी मिलेंगी।"
+        },
+        {
+         "en": "Right: the gap shrinks.",
+         "hi": "सही: फ़ासला घटता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-which-lines",
+     "before": {
+      "en": "Sort each everyday picture as parallel, perpendicular or crossing at another angle.",
+      "hi": "रोज़ की हर तस्वीर को समांतर, लंब या किसी और कोण पर काटती में छाँटो।"
+     },
+     "after": {
+      "en": "Lines that never meet were parallel; lines meeting at 90° were perpendicular; the rest just crossed.",
+      "hi": "जो कभी नहीं मिलीं वो समांतर; जो 90° पर मिलीं वो लंब; बाक़ी बस काटती थीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q025",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair is parallel?",
+       "hi": "कौन-सा जोड़ा समांतर है?"
+      },
+      "options": [
+       {
+        "en": "Opposite edges of a door",
+        "hi": "दरवाज़े के आमने-सामने के किनारे"
+       },
+       {
+        "en": "Two edges meeting at a door corner",
+        "hi": "दरवाज़े के कोने पर मिलते दो किनारे"
+       },
+       {
+        "en": "The hands of a clock at 4 o'clock",
+        "hi": "4 बजे घड़ी की सुइयाँ"
+       },
+       {
+        "en": "The sides of a slice of pizza",
+        "hi": "पिज़्ज़ा के टुकड़े की भुजाएँ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: same gap all along.",
+        "hi": "सही: पूरे में बराबर फ़ासला।"
+       },
+       {
+        "en": "Those are perpendicular.",
+        "hi": "वो लंब हैं।"
+       },
+       {
+        "en": "They meet at the centre.",
+        "hi": "वो बीच में मिलती हैं।"
+       },
+       {
+        "en": "They meet at the tip.",
+        "hi": "वो सिरे पर मिलती हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Do the two edges ever meet?",
+      "hi": "क्या दोनों किनारे कभी मिलते हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Lines are parallel if they do not meet on the page.",
+      "hi": "अगर रेखाएँ पन्ने पर नहीं मिलतीं, तो समांतर हैं।"
+     },
+     "right": {
+      "en": "Lines are parallel only if they never meet, however far they are drawn: the gap must stay the same.",
+      "hi": "रेखाएँ तभी समांतर हैं जब कितना भी बढ़ाओ, कभी न मिलें: फ़ासला बराबर रहना चाहिए।"
+     },
+     "why": {
+      "en": "Two short lines may not meet on the page but meet when extended. Check the gap at two places.",
+      "hi": "दो छोटी रेखाएँ पन्ने पर न मिलें, पर बढ़ाने पर मिल सकती हैं। दो जगह फ़ासला जाँचो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Parallel lines never meet.",
+       "hi": "समांतर रेखाएँ कभी नहीं मिलतीं।"
+      },
+      {
+       "en": "The distance between parallel lines is the same everywhere.",
+       "hi": "समांतर रेखाओं के बीच की दूरी हर जगह बराबर।"
+      },
+      {
+       "en": "We write l ∥ m.",
+       "hi": "हम l ∥ m लिखते हैं।"
+      },
+      {
+       "en": "Two lines on a flat surface either cross or are parallel.",
+       "hi": "समतल पर दो रेखाएँ या तो काटती हैं या समांतर हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The rails never meet: measured straight across, the gap is the same everywhere, so they are parallel. They only look as if they meet far away.",
+      "hi": "पटरियाँ कभी नहीं मिलतीं: सीधा आर-पार नापने पर फ़ासला हर जगह बराबर, तो ये समांतर हैं। दूर जाकर सिर्फ़ मिलती दिखती हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Parallel lines…",
+       "hi": "समांतर रेखाएँ…"
+      },
+      "options": [
+       {
+        "en": "meet at 90°",
+        "hi": "90° पर मिलती हैं"
+       },
+       {
+        "en": "never meet",
+        "hi": "कभी नहीं मिलतीं"
+       },
+       {
+        "en": "meet far away",
+        "hi": "दूर जाकर मिलती हैं"
+       },
+       {
+        "en": "meet at one point",
+        "hi": "एक बिंदु पर मिलती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Those are perpendicular.",
+        "hi": "वो लंब हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They never meet.",
+        "hi": "कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Those are intersecting.",
+        "hi": "वो प्रतिच्छेदी हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q027",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How do we write \"p is parallel to q\"?",
+       "hi": "\"p, q के समांतर है\" कैसे लिखते हैं?"
+      },
+      "options": [
+       {
+        "en": "p ⊥ q",
+        "hi": "p ⊥ q"
+       },
+       {
+        "en": "p = q",
+        "hi": "p = q"
+       },
+       {
+        "en": "p ∥ q",
+        "hi": "p ∥ q"
+       },
+       {
+        "en": "p > q",
+        "hi": "p > q"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That means perpendicular.",
+        "hi": "इसका मतलब लंब।"
+       },
+       {
+        "en": "That means equal.",
+        "hi": "इसका मतलब बराबर।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That compares sizes.",
+        "hi": "यह साइज़ मिलाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two lines are 5 cm apart at both ends. They are…",
+       "hi": "दो रेखाएँ दोनों सिरों पर 5 cm दूर हैं। ये हैं…"
+      },
+      "options": [
+       {
+        "en": "perpendicular",
+        "hi": "लंब"
+       },
+       {
+        "en": "crossing",
+        "hi": "काटती"
+       },
+       {
+        "en": "the same line",
+        "hi": "एक ही रेखा"
+       },
+       {
+        "en": "parallel",
+        "hi": "समांतर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They do not meet.",
+        "hi": "ये मिलती नहीं।"
+       },
+       {
+        "en": "The gap is the same.",
+        "hi": "फ़ासला बराबर है।"
+       },
+       {
+        "en": "They are 5 cm apart.",
+        "hi": "ये 5 cm दूर हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which object has parallel edges?",
+       "hi": "किस चीज़ के किनारे समांतर हैं?"
+      },
+      "options": [
+       {
+        "en": "A ladder's two side rails",
+        "hi": "सीढ़ी की दो बग़ल वाली छड़ें"
+       },
+       {
+        "en": "A triangle's sides",
+        "hi": "त्रिभुज की भुजाएँ"
+       },
+       {
+        "en": "An open pair of scissors",
+        "hi": "खुली कैंची"
+       },
+       {
+        "en": "The letter X",
+        "hi": "अक्षर X"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They all meet.",
+        "hi": "सब मिलती हैं।"
+       },
+       {
+        "en": "The blades meet.",
+        "hi": "फलक मिलते हैं।"
+       },
+       {
+        "en": "The lines cross.",
+        "hi": "रेखाएँ काटती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why measure the gap at two places, not one?",
+       "hi": "फ़ासला एक नहीं, दो जगह क्यों नापें?"
+      },
+      "options": [
+       {
+        "en": "To get a bigger number",
+        "hi": "बड़ी संख्या पाने के लिए"
+       },
+       {
+        "en": "Crossing lines can have the same gap at one place too",
+        "hi": "काटती रेखाओं का भी एक जगह फ़ासला वही हो सकता है"
+       },
+       {
+        "en": "Because rulers are short",
+        "hi": "क्योंकि स्केल छोटे होते हैं"
+       },
+       {
+        "en": "There is no reason",
+        "hi": "कोई वजह नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The size of the gap is not the point.",
+        "hi": "फ़ासले का साइज़ मुद्दा नहीं।"
+       },
+       {
+        "en": "Right: only an unchanging gap shows parallel.",
+        "hi": "सही: सिर्फ़ न बदलने वाला फ़ासला समांतर दिखाता है।"
+       },
+       {
+        "en": "The idea is to see if the gap changes.",
+        "hi": "मक़सद यह देखना है कि फ़ासला बदलता है या नहीं।"
+       },
+       {
+        "en": "There is a reason.",
+        "hi": "वजह है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Gaps between two lines: 3 cm, 3 cm, 3 cm at three places. Are they parallel?",
+       "hi": "दो रेखाओं के बीच तीन जगह फ़ासले: 3 cm, 3 cm, 3 cm। क्या ये समांतर हैं?"
+      },
+      "options": [
+       {
+        "en": "No",
+        "hi": "नहीं"
+       },
+       {
+        "en": "Only if they are 3 cm long",
+        "hi": "सिर्फ़ अगर 3 cm लंबी हों"
+       },
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "They are perpendicular",
+        "hi": "ये लंब हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The gap does not change.",
+        "hi": "फ़ासला नहीं बदलता।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They do not meet.",
+        "hi": "ये नहीं मिलतीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Line a ∥ line b, and line b ∥ line c. What about a and c?",
+       "hi": "रेखा a ∥ रेखा b, और रेखा b ∥ रेखा c। a और c का क्या?"
+      },
+      "options": [
+       {
+        "en": "a ⊥ c",
+        "hi": "a ⊥ c"
+       },
+       {
+        "en": "They must cross",
+        "hi": "ये ज़रूर काटेंगी"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "a ∥ c",
+        "hi": "a ∥ c"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They never meet.",
+        "hi": "ये कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Each keeps a fixed gap from b.",
+        "hi": "हर एक b से तय फ़ासला रखती है।"
+       },
+       {
+        "en": "We can tell.",
+        "hi": "पता चल सकता है।"
+       },
+       {
+        "en": "Right: lines parallel to the same line are parallel.",
+        "hi": "सही: एक ही रेखा के समांतर रेखाएँ आपस में समांतर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q033",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Line p ⊥ line r, and line q ⊥ line r. What can you say about p and q?",
+       "hi": "रेखा p ⊥ रेखा r, और रेखा q ⊥ रेखा r। p और q के बारे में क्या कह सकते हो?"
+      },
+      "options": [
+       {
+        "en": "p ∥ q",
+        "hi": "p ∥ q"
+       },
+       {
+        "en": "p ⊥ q",
+        "hi": "p ⊥ q"
+       },
+       {
+        "en": "p and q meet at 45°",
+        "hi": "p और q 45° पर मिलती हैं"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: like rungs of a ladder.",
+        "hi": "सही: सीढ़ी के डंडों की तरह।"
+       },
+       {
+        "en": "They both stand straight on r, so they do not cross.",
+        "hi": "दोनों r पर सीधी खड़ी हैं, तो काटती नहीं।"
+       },
+       {
+        "en": "They do not meet.",
+        "hi": "ये नहीं मिलतीं।"
+       },
+       {
+        "en": "They are parallel.",
+        "hi": "ये समांतर हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Transversals and corresponding angles",
+    "hi": "तिर्यक रेखा और संगत कोण"
+   },
+   "short": {
+    "en": "Corresponding angles",
+    "hi": "संगत कोण"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.5",
+    "5.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Identify a transversal and the corresponding angles it makes with two lines.",
+     "hi": "तिर्यक रेखा और उससे दो रेखाओं के साथ बने संगत कोण पहचानना।"
+    },
+    {
+     "en": "Use \"corresponding angles are equal when the lines are parallel\" to find all eight angles.",
+     "hi": "\"रेखाएँ समांतर हों तो संगत कोण बराबर\" से आठों कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "transversal",
+     "hi": "तिर्यक रेखा",
+     "gloss": {
+      "en": "a line that cuts two or more lines at different points",
+      "hi": "एक रेखा जो दो या ज़्यादा रेखाओं को अलग-अलग बिंदुओं पर काटे"
+     }
+    },
+    {
+     "en": "corresponding angles",
+     "hi": "संगत कोण",
+     "gloss": {
+      "en": "angles in the same position at each crossing of a transversal",
+      "hi": "तिर्यक रेखा के हर कटान पर एक ही जगह वाले कोण"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: what is true of parallel lines?",
+       "hi": "पिछले टॉपिक से: समांतर रेखाओं के बारे में क्या सच है?"
+      },
+      "options": [
+       {
+        "en": "They meet at 90°",
+        "hi": "वो 90° पर मिलती हैं"
+       },
+       {
+        "en": "They never meet",
+        "hi": "वो कभी नहीं मिलतीं"
+       },
+       {
+        "en": "They are always vertical",
+        "hi": "वो हमेशा खड़ी होती हैं"
+       },
+       {
+        "en": "They have the same length",
+        "hi": "उनकी लंबाई बराबर होती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is perpendicular.",
+        "hi": "यह लंब है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They can point any way.",
+        "hi": "वो किसी भी दिशा में हो सकती हैं।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A straight road crosses two parallel railway tracks. Tara measures the angle where the road meets the first track: 65°. Her friend wants the angle at the second track.",
+      "hi": "एक सीधी सड़क दो समांतर रेल पटरियों को काटती है। तारा पहली पटरी पर सड़क का कोण नापती है: 65°। उसकी दोस्त दूसरी पटरी वाला कोण जानना चाहती है।"
+     },
+     "question": {
+      "en": "Must Tara measure again at the second track?",
+      "hi": "क्या तारा को दूसरी पटरी पर फिर नापना पड़ेगा?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Matching corners",
+      "hi": "मिलते-जुलते कोने"
+     },
+     "plain": {
+      "en": "A line that cuts two lines is a transversal. It makes four angles at each crossing, eight in all. Angles in the same position at the two crossings, such as \"above the line, right of the transversal\", are corresponding angles. When the two lines are parallel, corresponding angles are equal.",
+      "hi": "जो रेखा दो रेखाओं को काटे, वह तिर्यक रेखा है। यह हर कटान पर चार कोण बनाती है, कुल आठ। दोनों कटानों पर एक ही जगह वाले कोण, जैसे \"रेखा के ऊपर, तिर्यक रेखा के दाईं ओर\", संगत कोण हैं। जब दोनों रेखाएँ समांतर हों, तो संगत कोण बराबर होते हैं।"
+     },
+     "body": [
+      {
+       "en": "Parallel lines point the same way, so the transversal meets both at the same slant.",
+       "hi": "समांतर रेखाएँ एक ही दिशा में होती हैं, तो तिर्यक रेखा दोनों से एक ही झुकाव पर मिलती है।"
+      },
+      {
+       "en": "If one angle is 65°, its corresponding angle is 65°, and the neighbours are 180° − 65° = 115°.",
+       "hi": "अगर एक कोण 65° है, तो उसका संगत कोण 65°, और पड़ोसी 180° − 65° = 115°।"
+      },
+      {
+       "en": "So the eight angles have only two sizes: four of 65° and four of 115°.",
+       "hi": "तो आठ कोणों के सिर्फ़ दो साइज़: चार 65° के और चार 115° के।"
+      }
+     ],
+     "board": {
+      "en": "A transversal cuts two lines. If they are parallel, corresponding angles are equal.",
+      "hi": "तिर्यक रेखा दो रेखाओं को काटती है। अगर वो समांतर हैं, तो संगत कोण बराबर।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Corresponding angles",
+      "hi": "संगत कोण"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5dsd{animation:m5dsk 5s ease-in-out infinite}@keyframes m5dsk{0%,25%{transform:translate(0,0)}65%,100%{transform:translate(-42.0px,90px)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20\" y1=\"70\" x2=\"340\" y2=\"70\" stroke=\"#0F766E\" stroke-width=\"2.4\"/><line x1=\"20\" y1=\"160\" x2=\"340\" y2=\"160\" stroke=\"#0F766E\" stroke-width=\"2.4\"/><text data-t=\"k2\" x=\"30\" y=\"62\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"30\" y=\"152\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><path d=\"M158.0 160.0L184.0 160.0A26 26 0 0 0 169.0 136.4Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><g class=\"m5dsd\"><path d=\"M200.0 70.0L226.0 70.0A26 26 0 0 0 211.0 46.4Z\" fill=\"#E8702A\" fill-opacity=\".55\" stroke=\"#E8702A\" stroke-width=\"1.6\"/></g><line x1=\"221.1\" y1=\"24.7\" x2=\"132.7\" y2=\"214.4\" stroke=\"#1C1B1A\" stroke-width=\"2.4\"/><text x=\"243.109\" y=\"50.3588\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">65°</text><text x=\"201.142\" y=\"140.359\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">65°</text><text x=\"172.657\" y=\"41.6379\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\">115°</text><text data-t=\"k7\" x=\"285\" y=\"120\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"200\" width=\"336\" height=\"92\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k8\" x=\"180\" y=\"222\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k9\" x=\"180\" y=\"248\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"276\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">65° = 65°,   65° + 115° = 180°</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "A transversal cuts two parallel lines",
+       "hi": "तिर्यक रेखा (transversal) दो समांतर रेखाओं को काटती है"
+      },
+      "k2": {
+       "en": "l",
+       "hi": "l"
+      },
+      "k3": {
+       "en": "m",
+       "hi": "m"
+      },
+      "k7": {
+       "en": "slide the angle down",
+       "hi": "कोण को नीचे खिसकाओ"
+      },
+      "k8": {
+       "en": "corresponding angles sit in matching corners",
+       "hi": "संगत कोण (corresponding angles) मिलते-जुलते कोनों में"
+      },
+      "k9": {
+       "en": "if l ∥ m, corresponding angles are equal",
+       "hi": "अगर l ∥ m, तो संगत कोण बराबर"
+      }
+     },
+     "caption": {
+      "en": "A transversal cuts parallel lines l and m. The 65° angle at l slides down the transversal and fits exactly onto the angle in the same corner at m: corresponding angles are equal.",
+      "hi": "एक तिर्यक रेखा समांतर रेखाओं l और m को काटती है। l पर 65° का कोण तिर्यक रेखा के साथ नीचे खिसकता है और m पर उसी कोने वाले कोण पर ठीक बैठ जाता है: संगत कोण बराबर हैं।"
+     },
+     "alt": {
+      "en": "Two horizontal parallel lines l and m are cut by a slanting transversal. At the crossing with l, an orange angle of 65° sits above l and right of the transversal; a copy slides down along the transversal and lands on the matching angle at m, also 65°. The neighbouring angle at l is marked 115°. A box: corresponding angles sit in matching corners; if l ∥ m, corresponding angles are equal; 65° = 65°, 65° + 115° = 180°.",
+      "hi": "दो आड़ी समांतर रेखाएँ l और m को एक तिरछी तिर्यक रेखा काटती है। l वाले कटान पर l के ऊपर और तिर्यक रेखा के दाईं ओर 65° का नारंगी कोण है; उसकी एक कॉपी तिर्यक रेखा के साथ नीचे खिसककर m के मिलते-जुलते कोण पर बैठती है, वह भी 65°। l पर पड़ोसी कोण 115° लिखा है। बॉक्स: संगत कोण मिलते-जुलते कोनों में; अगर l ∥ m, तो संगत कोण बराबर; 65° = 65°, 65° + 115° = 180°।"
+     },
+     "notice": [
+      {
+       "en": "Both crossings look the same because the lines point the same way.",
+       "hi": "दोनों कटान एक जैसे दिखते हैं क्योंकि रेखाएँ एक ही दिशा में हैं।"
+      },
+      {
+       "en": "8 angles appear, but only two sizes: 65° and 115°.",
+       "hi": "8 कोण बनते हैं, पर सिर्फ़ दो साइज़: 65° और 115°।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Parallel lines l and m are cut by a transversal. The angle above l, right of the transversal, is 65°. Find the angle above m, right of the transversal, and its neighbour on m.",
+      "hi": "समांतर रेखाओं l और m को एक तिर्यक रेखा काटती है। l के ऊपर, तिर्यक रेखा के दाईं ओर कोण 65° है। m के ऊपर, तिर्यक रेखा के दाईं ओर कोण और m पर उसका पड़ोसी निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Same position at the other crossing: corresponding angles, equal because l ∥ m. So 65°.",
+       "hi": "दूसरे कटान पर एक ही जगह: संगत कोण, l ∥ m होने से बराबर। तो 65°।"
+      },
+      {
+       "en": "Its neighbour on line m: 180° − 65° = 115°.",
+       "hi": "रेखा m पर उसका पड़ोसी: 180° − 65° = 115°।"
+      }
+     ],
+     "answer": {
+      "en": "65° and 115°.",
+      "hi": "65° और 115°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Parallel lines are cut by a transversal. One angle is 110°. What is its corresponding angle?",
+       "hi": "समांतर रेखाओं को एक तिर्यक रेखा काटती है। एक कोण 110° है। उसका संगत कोण क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Corresponding angles are equal when the lines are parallel.",
+        "hi": "रेखाएँ समांतर हों तो संगत कोण बराबर।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the corresponding angle is…",
+        "hi": "तो संगत कोण है…"
+       },
+       "options": [
+        {
+         "en": "70°",
+         "hi": "70°"
+        },
+        {
+         "en": "250°",
+         "hi": "250°"
+        },
+        {
+         "en": "110°",
+         "hi": "110°"
+        },
+        {
+         "en": "20°",
+         "hi": "20°"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is the neighbour.",
+         "hi": "यह पड़ोसी है।"
+        },
+        {
+         "en": "That is 360 − 110.",
+         "hi": "यह 360 − 110 है।"
+        },
+        {
+         "en": "Right. Equal to 110°.",
+         "hi": "सही। 110° के बराबर।"
+        },
+        {
+         "en": "That is 110 − 90.",
+         "hi": "यह 110 − 90 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-corresponding",
+     "before": {
+      "en": "Tap \"Corresponding angles\" and compare them. Then tilt line m and predict what happens to the pair.",
+      "hi": "\"संगत कोण\" छुओ और उन्हें मिलाओ। फिर रेखा m झुकाओ और अंदाज़ा लगाओ कि जोड़े का क्या होता है।"
+     },
+     "after": {
+      "en": "With l ∥ m the corresponding angles were equal; once m tilted, they stopped being equal.",
+      "hi": "l ∥ m होने पर संगत कोण बराबर थे; m झुकते ही बराबर नहीं रहे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines cut by a transversal: one angle is 48°. How many of the eight angles are 48°?",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा से कटी: एक कोण 48° है। आठ में से कितने कोण 48° के हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Each crossing has two 48° angles.",
+        "hi": "हर कटान पर दो 48° के कोण।"
+       },
+       {
+        "en": "The others are 132°.",
+        "hi": "बाक़ी 132° के हैं।"
+       },
+       {
+        "en": "Corresponding and opposite angles match it.",
+        "hi": "संगत और सामने वाले कोण इसके बराबर।"
+       },
+       {
+        "en": "Right. Two at each crossing: the angle and its opposite.",
+        "hi": "सही। हर कटान पर दो: कोण और उसका सामने वाला।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "At one crossing, which angles equal 48°? Then copy to the other crossing.",
+      "hi": "एक कटान पर कौन-से कोण 48° के? फिर दूसरे कटान पर लो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Corresponding angles are always equal.",
+      "hi": "संगत कोण हमेशा बराबर होते हैं।"
+     },
+     "right": {
+      "en": "Corresponding angles are equal only when the two lines are parallel.",
+      "hi": "संगत कोण तभी बराबर जब दोनों रेखाएँ समांतर हों।"
+     },
+     "why": {
+      "en": "If line m is tilted, the transversal meets it at a different slant, so the angles differ.",
+      "hi": "अगर रेखा m झुकी हो, तो तिर्यक रेखा उससे अलग झुकाव पर मिलती है, तो कोण अलग।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A transversal cuts two lines, making 8 angles.",
+       "hi": "तिर्यक रेखा दो रेखाओं को काटती है, 8 कोण बनते हैं।"
+      },
+      {
+       "en": "Corresponding angles are in the same position at each crossing.",
+       "hi": "संगत कोण हर कटान पर एक ही जगह होते हैं।"
+      },
+      {
+       "en": "If the lines are parallel, corresponding angles are equal.",
+       "hi": "अगर रेखाएँ समांतर हैं, तो संगत कोण बराबर।"
+      },
+      {
+       "en": "Then the 8 angles take only two sizes, adding to 180°.",
+       "hi": "तब 8 कोणों के सिर्फ़ दो साइज़, जिनका योग 180°।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "No. The tracks are parallel, so the angle at the second track is the corresponding angle: also 65°. The other corners there are 115°.",
+      "hi": "नहीं। पटरियाँ समांतर हैं, तो दूसरी पटरी वाला कोण संगत कोण है: वह भी 65°। वहाँ बाक़ी कोने 115° के।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. One angle is 75°. Its corresponding angle is…",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 75° है। उसका संगत कोण…"
+      },
+      "options": [
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "105°",
+        "hi": "105°"
+       },
+       {
+        "en": "15°",
+        "hi": "15°"
+       },
+       {
+        "en": "285°",
+        "hi": "285°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Equal.",
+        "hi": "सही। बराबर।"
+       },
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 75.",
+        "hi": "यह 90 − 75 है।"
+       },
+       {
+        "en": "That is 360 − 75.",
+        "hi": "यह 360 − 75 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. One angle is 75°. Its neighbour on the same line is…",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 75° है। उसी रेखा पर उसका पड़ोसी…"
+      },
+      "options": [
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "105°",
+        "hi": "105°"
+       },
+       {
+        "en": "15°",
+        "hi": "15°"
+       },
+       {
+        "en": "95°",
+        "hi": "95°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the corresponding angle.",
+        "hi": "यह संगत कोण है।"
+       },
+       {
+        "en": "Right. 180 − 75.",
+        "hi": "सही। 180 − 75।"
+       },
+       {
+        "en": "A line is 180°.",
+        "hi": "रेखा 180° की है।"
+       },
+       {
+        "en": "180 − 75 = 105.",
+        "hi": "180 − 75 = 105।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q039",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many angles does a transversal make with two lines?",
+       "hi": "तिर्यक रेखा दो रेखाओं के साथ कितने कोण बनाती है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There are two crossings.",
+        "hi": "दो कटान हैं।"
+       },
+       {
+        "en": "Count all corners.",
+        "hi": "सब कोने गिनो।"
+       },
+       {
+        "en": "Right. 4 at each crossing.",
+        "hi": "सही। हर कटान पर 4।"
+       },
+       {
+        "en": "4 + 4.",
+        "hi": "4 + 4।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is a transversal?",
+       "hi": "तिर्यक रेखा क्या है?"
+      },
+      "options": [
+       {
+        "en": "A line parallel to another",
+        "hi": "दूसरी के समांतर रेखा"
+       },
+       {
+        "en": "Any slanting line",
+        "hi": "कोई भी तिरछी रेखा"
+       },
+       {
+        "en": "The longest line",
+        "hi": "सबसे लंबी रेखा"
+       },
+       {
+        "en": "A line that cuts two or more lines",
+        "hi": "एक रेखा जो दो या ज़्यादा रेखाओं को काटे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It crosses the lines.",
+        "hi": "यह रेखाओं को काटती है।"
+       },
+       {
+        "en": "It must cut the lines.",
+        "hi": "इसे रेखाओं को काटना चाहिए।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. One angle is 90°. What are all eight angles?",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 90° है। आठों कोण क्या हैं?"
+      },
+      "options": [
+       {
+        "en": "All 90°",
+        "hi": "सब 90°"
+       },
+       {
+        "en": "Four 90°, four 180°",
+        "hi": "चार 90°, चार 180°"
+       },
+       {
+        "en": "Two 90°, six 45°",
+        "hi": "दो 90°, छह 45°"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. The transversal is perpendicular to both.",
+        "hi": "सही। तिर्यक रेखा दोनों पर लंब।"
+       },
+       {
+        "en": "No angle here is 180°.",
+        "hi": "यहाँ कोई कोण 180° नहीं।"
+       },
+       {
+        "en": "Neighbours add to 180°.",
+        "hi": "पड़ोसियों का योग 180°।"
+       },
+       {
+        "en": "We can tell.",
+        "hi": "पता चल सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In which case are corresponding angles equal?",
+       "hi": "किस स्थिति में संगत कोण बराबर होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Always",
+        "hi": "हमेशा"
+       },
+       {
+        "en": "When the two lines cut are parallel",
+        "hi": "जब कटी हुई दोनों रेखाएँ समांतर हों"
+       },
+       {
+        "en": "When the transversal is long",
+        "hi": "जब तिर्यक रेखा लंबी हो"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not if the lines are tilted.",
+        "hi": "रेखाएँ झुकी हों तो नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "They are equal for parallel lines.",
+        "hi": "समांतर रेखाओं में बराबर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A transversal cuts lines p and q. Corresponding angles are 70° and 75°. What does this tell you?",
+       "hi": "एक तिर्यक रेखा p और q को काटती है। संगत कोण 70° और 75° हैं। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "p and q are parallel",
+        "hi": "p और q समांतर"
+       },
+       {
+        "en": "p and q are perpendicular",
+        "hi": "p और q लंब"
+       },
+       {
+        "en": "p and q are not parallel",
+        "hi": "p और q समांतर नहीं"
+       },
+       {
+        "en": "The transversal is curved",
+        "hi": "तिर्यक रेखा टेढ़ी है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The angles differ.",
+        "hi": "कोण अलग हैं।"
+       },
+       {
+        "en": "Nothing says 90°.",
+        "hi": "कहीं 90° नहीं।"
+       },
+       {
+        "en": "Right: for parallel lines they would be equal.",
+        "hi": "सही: समांतर में बराबर होते।"
+       },
+       {
+        "en": "It is straight.",
+        "hi": "यह सीधी है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q044",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Parallel lines, transversal. Angles x and y are corresponding, and x = 2y − 50. What is x?",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। कोण x और y संगत हैं, और x = 2y − 50। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "100°",
+        "hi": "100°"
+       },
+       {
+        "en": "130°",
+        "hi": "130°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Then y would be 75, not equal to x.",
+        "hi": "तब y = 75 होता, x के बराबर नहीं।"
+       },
+       {
+        "en": "Corresponding angles are equal: x = y.",
+        "hi": "संगत कोण बराबर: x = y।"
+       },
+       {
+        "en": "Check: 2 × 25 − 50 = 0.",
+        "hi": "जाँच: 2 × 25 − 50 = 0।"
+       },
+       {
+        "en": "Right: x = y, so y = 2y − 50, y = 50.",
+        "hi": "सही: x = y, तो y = 2y − 50, y = 50।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Drawing parallel lines",
+    "hi": "समांतर रेखाएँ खींचना"
+   },
+   "short": {
+    "en": "Drawing parallel lines",
+    "hi": "समांतर रेखाएँ खींचना"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.7"
+   ],
+   "outcomes": [
+    {
+     "en": "Draw a line parallel to a given line through a given point using a ruler and set square.",
+     "hi": "स्केल और set square से दी गई रेखा के समांतर, दिए गए बिंदु से रेखा खींचना।"
+    },
+    {
+     "en": "Explain the method using \"equal corresponding angles mean parallel lines\".",
+     "hi": "\"बराबर संगत कोण यानी समांतर रेखाएँ\" से तरीक़ा समझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "set square",
+     "hi": "set square",
+     "gloss": {
+      "en": "a triangle-shaped drawing tool with a right angle",
+      "hi": "समकोण वाला त्रिभुज के आकार का ड्राइंग औज़ार। हिंदी किताब में: सेट स्क्वेयर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: parallel lines, transversal, one angle 52°. Its corresponding angle?",
+       "hi": "पिछले टॉपिक से: समांतर रेखाएँ, तिर्यक रेखा, एक कोण 52°। संगत कोण?"
+      },
+      "options": [
+       {
+        "en": "52°",
+        "hi": "52°"
+       },
+       {
+        "en": "128°",
+        "hi": "128°"
+       },
+       {
+        "en": "38°",
+        "hi": "38°"
+       },
+       {
+        "en": "308°",
+        "hi": "308°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Equal.",
+        "hi": "सही। बराबर।"
+       },
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 52.",
+        "hi": "यह 90 − 52 है।"
+       },
+       {
+        "en": "That is 360 − 52.",
+        "hi": "यह 360 − 52 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Zoya is drawing a ladder for a poster. She wants every rung to be exactly parallel, but drawing by eye makes some rungs tilt.",
+      "hi": "ज़ोया पोस्टर के लिए सीढ़ी बना रही है। वह चाहती है कि हर डंडा ठीक समांतर हो, पर अंदाज़े से बनाने पर कुछ डंडे झुक जाते हैं।"
+     },
+     "question": {
+      "en": "How can she draw lines that are surely parallel?",
+      "hi": "वह ऐसी रेखाएँ कैसे खींचे जो पक्का समांतर हों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The reverse rule",
+      "hi": "उलटा नियम"
+     },
+     "plain": {
+      "en": "We learnt that parallel lines make equal corresponding angles. The reverse is also true: if a transversal makes equal corresponding angles with two lines, the lines are parallel. A ruler and a set square use this.",
+      "hi": "हमने सीखा कि समांतर रेखाएँ बराबर संगत कोण बनाती हैं। उलटा भी सच है: अगर तिर्यक रेखा दो रेखाओं के साथ बराबर संगत कोण बनाए, तो रेखाएँ समांतर हैं। स्केल और set square इसी का फ़ायदा उठाते हैं।"
+     },
+     "body": [
+      {
+       "en": "Place a set square with one edge on line l, and a ruler against its other edge.",
+       "hi": "set square का एक किनारा रेखा l पर रखो, और उसके दूसरे किनारे से स्केल सटाओ।"
+      },
+      {
+       "en": "Hold the ruler still and slide the set square along it until its edge reaches the point P. Draw along that edge.",
+       "hi": "स्केल स्थिर रखो और set square को उसके साथ खिसकाओ, जब तक उसका किनारा बिंदु P तक न पहुँचे। उस किनारे के साथ रेखा खींचो।"
+      },
+      {
+       "en": "The set square keeps the same angle with the ruler, so the corresponding angles are equal and the new line is parallel to l.",
+       "hi": "set square स्केल के साथ एक ही कोण रखता है, तो संगत कोण बराबर और नई रेखा l के समांतर।"
+      }
+     ],
+     "board": {
+      "en": "Equal corresponding angles mean the lines are parallel. Sliding a set square along a still ruler keeps the angle the same.",
+      "hi": "बराबर संगत कोण यानी रेखाएँ समांतर। स्थिर स्केल के साथ set square खिसकाने से कोण वही रहता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Drawing a parallel line",
+      "hi": "समांतर रेखा खींचना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5esq{animation:m5esk 6s ease-in-out infinite}@keyframes m5esk{0%,20%{transform:translateX(0)}60%,100%{transform:translateX(150px)}}.m5enl{animation:m5enk 6s linear infinite}@keyframes m5enk{0%,62%{opacity:0}70%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"14\" y=\"196\" width=\"332\" height=\"26\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><path d=\"M20 196v12M36 196v8M52 196v12M68 196v8M84 196v12M100 196v8M116 196v12M132 196v8M148 196v12M164 196v8M180 196v12M196 196v8M212 196v12M228 196v8M244 196v12M260 196v8M276 196v12M292 196v8M308 196v12M324 196v8M340 196v12\" stroke=\"#E8702A\" stroke-width=\"1\"/><text data-t=\"k2\" x=\"180\" y=\"214\" font-size=\"11\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"40,196 40,70 120,196\" fill=\"#0369A1\" fill-opacity=\".35\" stroke=\"#0369A1\" stroke-width=\"2\"/><line x1=\"40\" y1=\"60\" x2=\"40\" y2=\"196\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><g class=\"m5esq\"><polygon points=\"40,196 40,70 120,196\" fill=\"#0369A1\" fill-opacity=\".35\" stroke=\"#0369A1\" stroke-width=\"2\"/></g><line class=\"m5enl\" x1=\"190\" y1=\"60\" x2=\"190\" y2=\"196\" stroke=\"#0F766E\" stroke-width=\"2.6\"/><text data-t=\"k3\" x=\"40\" y=\"52\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k4\" x=\"190\" y=\"52\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"64\" y=\"186\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">90°</text><rect x=\"12\" y=\"232\" width=\"336\" height=\"60\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k6\" x=\"180\" y=\"254\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k7\" x=\"180\" y=\"278\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Slide a set square along a ruler",
+       "hi": "set square को स्केल के साथ खिसकाओ"
+      },
+      "k2": {
+       "en": "ruler held still",
+       "hi": "स्केल स्थिर"
+      },
+      "k3": {
+       "en": "l",
+       "hi": "l"
+      },
+      "k4": {
+       "en": "new line",
+       "hi": "नई रेखा"
+      },
+      "k6": {
+       "en": "same angle with the ruler at both places",
+       "hi": "दोनों जगह स्केल के साथ एक ही कोण"
+      },
+      "k7": {
+       "en": "equal corresponding angles: lines are parallel",
+       "hi": "संगत कोण बराबर: रेखाएँ समांतर"
+      }
+     },
+     "caption": {
+      "en": "The set square slides along a ruler that is held still, so its edge makes the same angle with the ruler at both places. Equal corresponding angles make the new line parallel to l.",
+      "hi": "set square एक स्थिर स्केल के साथ खिसकता है, तो उसका किनारा दोनों जगह स्केल के साथ एक ही कोण बनाता है। बराबर संगत कोणों से नई रेखा, l के समांतर बनती है।"
+     },
+     "alt": {
+      "en": "A ruler lies along the bottom, marked \"ruler held still\". A blue set square stands on it with its upright edge along a teal line l and a 90° corner at the ruler. A copy of the set square slides 150 pixels to the right along the ruler, and a new teal line appears along its upright edge. A box: same angle with the ruler at both places; equal corresponding angles, so the lines are parallel.",
+      "hi": "नीचे एक स्केल रखा है, जिस पर लिखा है \"स्केल स्थिर\"। उस पर एक नीला set square खड़ा है, जिसका सीधा किनारा हरी रेखा l के साथ है और स्केल पर 90° का कोना। set square की एक कॉपी स्केल के साथ दाईं ओर खिसकती है, और उसके सीधे किनारे के साथ एक नई हरी रेखा दिखती है। बॉक्स: दोनों जगह स्केल के साथ एक ही कोण; संगत कोण बराबर, तो रेखाएँ समांतर।"
+     },
+     "notice": [
+      {
+       "en": "The ruler acts as the transversal.",
+       "hi": "स्केल, तिर्यक रेखा का काम करता है।"
+      },
+      {
+       "en": "If the ruler moved, the angle could change.",
+       "hi": "स्केल हिले, तो कोण बदल सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A transversal makes corresponding angles of 70° and 70° with lines a and b. Are a and b parallel? What if they were 70° and 72°?",
+      "hi": "एक तिर्यक रेखा रेखाओं a और b के साथ 70° और 70° के संगत कोण बनाती है। क्या a और b समांतर हैं? अगर 70° और 72° होते तो?"
+     },
+     "steps": [
+      {
+       "en": "Equal corresponding angles mean parallel: 70° = 70°, so a ∥ b.",
+       "hi": "बराबर संगत कोण यानी समांतर: 70° = 70°, तो a ∥ b।"
+      },
+      {
+       "en": "70° and 72° are not equal, so the lines are not parallel: they slowly come together and meet.",
+       "hi": "70° और 72° बराबर नहीं, तो रेखाएँ समांतर नहीं: वो धीरे-धीरे पास आकर मिलती हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Yes for 70° and 70°; no for 70° and 72°.",
+      "hi": "70° और 70° पर हाँ; 70° और 72° पर नहीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Corresponding angles are 85° and 85°. Are the lines parallel?",
+       "hi": "संगत कोण 85° और 85° हैं। क्या रेखाएँ समांतर हैं?"
+      },
+      "shown": [
+       {
+        "en": "Compare the two corresponding angles.",
+        "hi": "दोनों संगत कोण मिलाओ।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the lines…",
+        "hi": "तो रेखाएँ…"
+       },
+       "options": [
+        {
+         "en": "meet at 85°",
+         "hi": "85° पर मिलती हैं"
+        },
+        {
+         "en": "are parallel",
+         "hi": "समांतर हैं"
+        },
+        {
+         "en": "are perpendicular",
+         "hi": "लंब हैं"
+        },
+        {
+         "en": "cannot be judged",
+         "hi": "पता नहीं चल सकता"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Equal corresponding angles mean they never meet.",
+         "hi": "बराबर संगत कोण यानी कभी नहीं मिलतीं।"
+        },
+        {
+         "en": "Right: equal corresponding angles.",
+         "hi": "सही: संगत कोण बराबर।"
+        },
+        {
+         "en": "That needs 90°.",
+         "hi": "इसके लिए 90° चाहिए।"
+        },
+        {
+         "en": "Equal corresponding angles decide it.",
+         "hi": "बराबर संगत कोण फ़ैसला करते हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-draw-parallel",
+     "before": {
+      "en": "Put the steps for drawing a parallel line with a set square in order. Think about why the ruler must stay still.",
+      "hi": "set square से समांतर रेखा खींचने के क़दम क्रम में लगाओ। सोचो कि स्केल स्थिर क्यों रहना चाहिए।"
+     },
+     "after": {
+      "en": "Keeping the ruler still kept the set square's angle the same, so the new line was parallel.",
+      "hi": "स्केल स्थिर रखने से set square का कोण वही रहा, तो नई रेखा समांतर बनी।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q047",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "While drawing a parallel line, Arjun lets the ruler slip. What may go wrong?",
+       "hi": "समांतर रेखा खींचते समय अर्जुन का स्केल फिसल जाता है। क्या गड़बड़ हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "Nothing: the set square fixes it",
+        "hi": "कुछ नहीं: set square ठीक कर देता है"
+       },
+       {
+        "en": "The line becomes longer",
+        "hi": "रेखा लंबी हो जाती है"
+       },
+       {
+        "en": "The angle changes, so the new line may not be parallel",
+        "hi": "कोण बदलता है, तो नई रेखा शायद समांतर न हो"
+       },
+       {
+        "en": "The line becomes perpendicular",
+        "hi": "रेखा लंब हो जाती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The set square only keeps its angle to the ruler.",
+        "hi": "set square सिर्फ़ स्केल के साथ अपना कोण रखता है।"
+       },
+       {
+        "en": "Length is not the problem.",
+        "hi": "लंबाई की समस्या नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It just tilts by some amount.",
+        "hi": "यह बस कुछ झुक जाती है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The ruler is the transversal.",
+      "hi": "स्केल ही तिर्यक रेखा है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two lines that look parallel are parallel.",
+      "hi": "जो दो रेखाएँ समांतर दिखें, वो समांतर हैं।"
+     },
+     "right": {
+      "en": "Check with angles: equal corresponding angles show the lines are parallel.",
+      "hi": "कोणों से जाँचो: बराबर संगत कोण दिखाते हैं कि रेखाएँ समांतर हैं।"
+     },
+     "why": {
+      "en": "A tilt of 1° or 2° is hard to see, but such lines meet if drawn long enough.",
+      "hi": "1° या 2° का झुकाव दिखना मुश्किल है, पर ऐसी रेखाएँ लंबी खींचने पर मिलती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Equal corresponding angles mean the lines are parallel.",
+       "hi": "बराबर संगत कोण यानी रेखाएँ समांतर।"
+      },
+      {
+       "en": "Hold the ruler still; slide the set square along it.",
+       "hi": "स्केल स्थिर रखो; set square उसके साथ खिसकाओ।"
+      },
+      {
+       "en": "The ruler works as the transversal.",
+       "hi": "स्केल, तिर्यक रेखा का काम करता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Zoya can hold a ruler still and slide a set square along it, drawing each rung along the same edge. The corresponding angles stay equal, so every rung is parallel.",
+      "hi": "ज़ोया स्केल स्थिर रखकर set square उसके साथ खिसका सकती है, और हर डंडा उसी किनारे से खींच सकती है। संगत कोण बराबर रहते हैं, तो हर डंडा समांतर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q048",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "If corresponding angles are equal, the two lines are…",
+       "hi": "अगर संगत कोण बराबर हों, तो दोनों रेखाएँ…"
+      },
+      "options": [
+       {
+        "en": "perpendicular",
+        "hi": "लंब"
+       },
+       {
+        "en": "crossing",
+        "hi": "काटती"
+       },
+       {
+        "en": "equal in length",
+        "hi": "बराबर लंबी"
+       },
+       {
+        "en": "parallel",
+        "hi": "समांतर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That needs 90°.",
+        "hi": "इसके लिए 90° चाहिए।"
+       },
+       {
+        "en": "They never meet.",
+        "hi": "वो कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Corresponding angles are 64° and 66°. The lines are…",
+       "hi": "संगत कोण 64° और 66° हैं। रेखाएँ…"
+      },
+      "options": [
+       {
+        "en": "not parallel",
+        "hi": "समांतर नहीं"
+       },
+       {
+        "en": "parallel",
+        "hi": "समांतर"
+       },
+       {
+        "en": "perpendicular",
+        "hi": "लंब"
+       },
+       {
+        "en": "the same line",
+        "hi": "एक ही रेखा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The angles differ.",
+        "hi": "कोण अलग हैं।"
+       },
+       {
+        "en": "Nothing is 90°.",
+        "hi": "कुछ 90° नहीं।"
+       },
+       {
+        "en": "They are two lines.",
+        "hi": "ये दो रेखाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q050",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In drawing a parallel line with a set square, what plays the part of the transversal?",
+       "hi": "set square से समांतर रेखा खींचने में तिर्यक रेखा का काम कौन करता है?"
+      },
+      "options": [
+       {
+        "en": "The pencil",
+        "hi": "पेंसिल"
+       },
+       {
+        "en": "The ruler",
+        "hi": "स्केल"
+       },
+       {
+        "en": "The point P",
+        "hi": "बिंदु P"
+       },
+       {
+        "en": "The new line",
+        "hi": "नई रेखा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It only draws.",
+        "hi": "यह सिर्फ़ खींचती है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "P only shows where to draw.",
+        "hi": "P सिर्फ़ जगह बताता है।"
+       },
+       {
+        "en": "That is one of the two lines.",
+        "hi": "यह दो रेखाओं में से एक है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must the ruler stay still?",
+       "hi": "स्केल स्थिर क्यों रहना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So the line is longer",
+        "hi": "ताकि रेखा लंबी हो"
+       },
+       {
+        "en": "To save time",
+        "hi": "समय बचाने के लिए"
+       },
+       {
+        "en": "So the set square keeps the same angle to it",
+        "hi": "ताकि set square उसके साथ वही कोण रखे"
+       },
+       {
+        "en": "It does not matter",
+        "hi": "फ़र्क़ नहीं पड़ता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Length is not the point.",
+        "hi": "लंबाई मुद्दा नहीं।"
+       },
+       {
+        "en": "It is about angles.",
+        "hi": "बात कोणों की है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It does.",
+        "hi": "पड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which step comes first when drawing a line through P parallel to l?",
+       "hi": "P से l के समांतर रेखा खींचने में पहला क़दम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Draw the line through P",
+        "hi": "P से रेखा खींचो"
+       },
+       {
+        "en": "Slide the set square to P",
+        "hi": "set square को P तक खिसकाओ"
+       },
+       {
+        "en": "Remove the ruler",
+        "hi": "स्केल हटाओ"
+       },
+       {
+        "en": "Place one edge of the set square on l",
+        "hi": "set square का एक किनारा l पर रखो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is last.",
+        "hi": "यह आख़िर में है।"
+       },
+       {
+        "en": "First line it up with l.",
+        "hi": "पहले l के साथ मिलाओ।"
+       },
+       {
+        "en": "The ruler is needed.",
+        "hi": "स्केल चाहिए।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A transversal makes corresponding angles x and 58° with two parallel lines. What is x?",
+       "hi": "तिर्यक रेखा दो समांतर रेखाओं के साथ संगत कोण x और 58° बनाती है। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "58°",
+        "hi": "58°"
+       },
+       {
+        "en": "122°",
+        "hi": "122°"
+       },
+       {
+        "en": "32°",
+        "hi": "32°"
+       },
+       {
+        "en": "302°",
+        "hi": "302°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Equal.",
+        "hi": "सही। बराबर।"
+       },
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 58.",
+        "hi": "यह 90 − 58 है।"
+       },
+       {
+        "en": "That is 360 − 58.",
+        "hi": "यह 360 − 58 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Diya draws rungs of a ladder each making 90° with the same side rail. Are the rungs parallel?",
+       "hi": "दीया सीढ़ी के डंडे ऐसे बनाती है कि हर एक बग़ल वाली छड़ से 90° बनाए। क्या डंडे समांतर हैं?"
+      },
+      "options": [
+       {
+        "en": "No: 90° makes them perpendicular to each other",
+        "hi": "नहीं: 90° से ये आपस में लंब"
+       },
+       {
+        "en": "Yes: equal corresponding angles of 90°",
+        "hi": "हाँ: 90° के बराबर संगत कोण"
+       },
+       {
+        "en": "Only if they are the same length",
+        "hi": "सिर्फ़ अगर बराबर लंबे हों"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They are perpendicular to the rail, not to each other.",
+        "hi": "ये छड़ पर लंब हैं, आपस में नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "We can tell.",
+        "hi": "पता चल सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q055",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Lines a and b make corresponding angles of 100° and 80° with a transversal. Which is true?",
+       "hi": "रेखाएँ a और b एक तिर्यक रेखा के साथ 100° और 80° के संगत कोण बनाती हैं। क्या सच है?"
+      },
+      "options": [
+       {
+        "en": "a and b are parallel because 100 + 80 = 180",
+        "hi": "a और b समांतर क्योंकि 100 + 80 = 180"
+       },
+       {
+        "en": "a ⊥ b",
+        "hi": "a ⊥ b"
+       },
+       {
+        "en": "a and b are not parallel",
+        "hi": "a और b समांतर नहीं"
+       },
+       {
+        "en": "The transversal is parallel to a",
+        "hi": "तिर्यक रेखा a के समांतर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Corresponding angles must be equal, not add to 180.",
+        "hi": "संगत कोण बराबर होने चाहिए, जुड़कर 180 नहीं।"
+       },
+       {
+        "en": "Nothing shows 90°.",
+        "hi": "कुछ 90° नहीं दिखाता।"
+       },
+       {
+        "en": "Right: 100 ≠ 80.",
+        "hi": "सही: 100 ≠ 80।"
+       },
+       {
+        "en": "It cuts a.",
+        "hi": "यह a को काटती है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Alternate angles and finding unknown angles",
+    "hi": "एकांतर कोण और अनजान कोण निकालना"
+   },
+   "short": {
+    "en": "Alternate angles",
+    "hi": "एकांतर कोण"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.8",
+    "5.9"
+   ],
+   "outcomes": [
+    {
+     "en": "Identify alternate angles and explain why they are equal when the lines are parallel.",
+     "hi": "एकांतर कोण पहचानना और समझाना कि रेखाएँ समांतर हों तो ये बराबर क्यों हैं।"
+    },
+    {
+     "en": "Find all eight angles from one, and use angles to decide whether lines are parallel.",
+     "hi": "एक कोण से आठों कोण निकालना, और कोणों से तय करना कि रेखाएँ समांतर हैं या नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "alternate angles",
+     "hi": "एकांतर कोण",
+     "gloss": {
+      "en": "angles between two lines, on opposite sides of the transversal, forming a Z",
+      "hi": "दो रेखाओं के बीच, तिर्यक रेखा के उलटी ओर के कोण, जो Z बनाते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch05-q056",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From topic 1: two lines cross and one angle is 55°. The angle opposite it?",
+       "hi": "टॉपिक 1 से: दो रेखाएँ काटती हैं और एक कोण 55° है। सामने वाला?"
+      },
+      "options": [
+       {
+        "en": "125°",
+        "hi": "125°"
+       },
+       {
+        "en": "35°",
+        "hi": "35°"
+       },
+       {
+        "en": "305°",
+        "hi": "305°"
+       },
+       {
+        "en": "55°",
+        "hi": "55°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 55.",
+        "hi": "यह 90 − 55 है।"
+       },
+       {
+        "en": "That is 360 − 55.",
+        "hi": "यह 360 − 55 है।"
+       },
+       {
+        "en": "Right. Vertically opposite angles are equal.",
+        "hi": "सही। शीर्षाभिमुख कोण बराबर।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Rina looks at a gate with two parallel bars and one slanting bar between them. The slanting bar makes a Z with the two parallel bars. She thinks the two inside corners of the Z are equal.",
+      "hi": "रीना एक गेट देखती है जिसमें दो समांतर छड़ें और उनके बीच एक तिरछी छड़ है। तिरछी छड़ दोनों समांतर छड़ों के साथ Z बनाती है। उसे लगता है कि Z के अंदर के दोनों कोने बराबर हैं।"
+     },
+     "question": {
+      "en": "Is Rina right, and why?",
+      "hi": "क्या रीना सही है, और क्यों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The Z angles",
+      "hi": "Z वाले कोण"
+     },
+     "plain": {
+      "en": "Alternate angles lie between the two lines and on opposite sides of the transversal; they form a Z. When the lines are parallel, alternate angles are equal. We can prove it: one alternate angle equals a corresponding angle, which equals the other by being vertically opposite.",
+      "hi": "एकांतर कोण दोनों रेखाओं के बीच और तिर्यक रेखा के उलटी ओर होते हैं; ये Z बनाते हैं। रेखाएँ समांतर हों तो एकांतर कोण बराबर होते हैं। इसे साबित कर सकते हैं: एक एकांतर कोण किसी संगत कोण के बराबर है, और वह दूसरे के बराबर, शीर्षाभिमुख होने से।"
+     },
+     "body": [
+      {
+       "en": "If one angle is 55°, then four angles are 55° and four are 180° − 55° = 125°.",
+       "hi": "अगर एक कोण 55° है, तो चार कोण 55° के और चार 180° − 55° = 125° के।"
+      },
+      {
+       "en": "Interior angles on the same side of the transversal add to 180°: 55° + 125°.",
+       "hi": "तिर्यक रेखा के एक ही ओर के अंदर वाले कोणों का योग 180°: 55° + 125°।"
+      },
+      {
+       "en": "The reverse works too: if alternate angles are equal, the lines are parallel.",
+       "hi": "उलटा भी चलता है: अगर एकांतर कोण बराबर हैं, तो रेखाएँ समांतर हैं।"
+      }
+     ],
+     "board": {
+      "en": "For parallel lines: alternate angles are equal; corresponding angles are equal; interior angles on one side add to 180°.",
+      "hi": "समांतर रेखाओं में: एकांतर कोण बराबर; संगत कोण बराबर; एक ओर के अंदर वाले कोणों का योग 180°।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Alternate angles",
+      "hi": "एकांतर कोण"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m5fs0{animation:m5fq0 6s ease-in-out infinite}@keyframes m5fq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m5fs1{animation:m5fq1 6s ease-in-out infinite}@keyframes m5fq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m5fs2{animation:m5fq2 6s ease-in-out infinite}@keyframes m5fq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20\" y1=\"64\" x2=\"340\" y2=\"64\" stroke=\"#0F766E\" stroke-width=\"2.4\"/><line x1=\"20\" y1=\"150\" x2=\"340\" y2=\"150\" stroke=\"#0F766E\" stroke-width=\"2.4\"/><text data-t=\"k2\" x=\"30\" y=\"56\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"30\" y=\"142\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\"/><line x1=\"236.4\" y1=\"26.3\" x2=\"121.1\" y2=\"191.0\" stroke=\"#1C1B1A\" stroke-width=\"2.4\"/><path class=\"m5fs0\" d=\"M149.8 150.0L173.8 150.0A24 24 0 0 0 163.5 130.3Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><path class=\"m5fs1\" d=\"M210.0 64.0L186.0 64.0A24 24 0 0 0 196.2 83.7Z\" fill=\"#6D28D9\" fill-opacity=\".25\" stroke=\"#6D28D9\" stroke-width=\"1.6\"/><path class=\"m5fs2\" d=\"M210.0 64.0L228.0 64.0A18 18 0 0 0 220.3 49.3Z\" fill=\"#0369A1\" fill-opacity=\".2\" stroke=\"#0369A1\" stroke-width=\"1.6\"/><path class=\"m5fs1\" d=\"M150 64L210 64L149.78215171396496 150L209.78215171396496 150\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"191.263\" y=\"135.53\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">55°</text><text x=\"170.52\" y=\"86.4699\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">55°</text><text x=\"251.932\" y=\"47.377\" font-size=\"11\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">55°</text><rect x=\"12\" y=\"176\" width=\"336\" height=\"116\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k7\" x=\"180\" y=\"198\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k8\" x=\"180\" y=\"222\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" class=\"m5fs2\"/><text data-t=\"k9\" x=\"180\" y=\"244\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" class=\"m5fs2\"/><text data-t=\"k10\" x=\"180\" y=\"270\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m5fs2\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Alternate angles make a Z shape",
+       "hi": "एकांतर कोण (alternate angles) Z आकार बनाते हैं"
+      },
+      "k2": {
+       "en": "l",
+       "hi": "l"
+      },
+      "k3": {
+       "en": "m",
+       "hi": "m"
+      },
+      "k7": {
+       "en": "Why they are equal (l ∥ m):",
+       "hi": "ये बराबर क्यों हैं (l ∥ m):"
+      },
+      "k8": {
+       "en": "orange 55° = blue 55° (corresponding)",
+       "hi": "नारंगी 55° = नीला 55° (संगत)"
+      },
+      "k9": {
+       "en": "blue 55° = purple 55° (vertically opposite)",
+       "hi": "नीला 55° = बैंगनी 55° (शीर्षाभिमुख)"
+      },
+      "k10": {
+       "en": "so alternate angles are equal",
+       "hi": "तो एकांतर कोण बराबर"
+      }
+     },
+     "caption": {
+      "en": "Between the parallel lines, on opposite sides of the transversal, the two 55° angles form a Z. They are equal because each equals the blue angle: one as its corresponding angle, the other as its vertically opposite angle.",
+      "hi": "समांतर रेखाओं के बीच, तिर्यक रेखा के उलटी ओर, दोनों 55° कोण Z बनाते हैं। ये बराबर हैं क्योंकि हर एक नीले कोण के बराबर है: एक उसका संगत कोण है, दूसरा उसका शीर्षाभिमुख कोण।"
+     },
+     "alt": {
+      "en": "Parallel lines l and m are cut by a slanting transversal. An orange 55° angle appears at m, above the line and right of the transversal. Then a purple 55° angle appears at l, below the line and left of the transversal, with a dashed red Z joining them. Then a small blue 55° angle at l, above and right. A box explains: orange 55° = blue 55° (corresponding); blue 55° = purple 55° (vertically opposite); so alternate angles are equal.",
+      "hi": "समांतर रेखाओं l और m को एक तिरछी तिर्यक रेखा काटती है। m पर, रेखा के ऊपर और तिर्यक रेखा के दाईं ओर, नारंगी 55° का कोण आता है। फिर l पर, रेखा के नीचे और तिर्यक रेखा के बाईं ओर, बैंगनी 55° का कोण, और दोनों को जोड़ता डैश वाला लाल Z। फिर l पर ऊपर-दाईं ओर छोटा नीला 55° का कोण। बॉक्स समझाता है: नारंगी 55° = नीला 55° (संगत); नीला 55° = बैंगनी 55° (शीर्षाभिमुख); तो एकांतर कोण बराबर।"
+     },
+     "notice": [
+      {
+       "en": "Look for the Z (or a backwards Z) between the lines.",
+       "hi": "रेखाओं के बीच Z (या उलटा Z) ढूँढो।"
+      },
+      {
+       "en": "Two facts we already knew combine into a new one.",
+       "hi": "दो पुरानी बातें मिलकर एक नई बात बनाती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Parallel lines are cut by a transversal. One angle between the lines is 55°. Find its alternate angle and the interior angle on the same side.",
+      "hi": "समांतर रेखाओं को एक तिर्यक रेखा काटती है। रेखाओं के बीच एक कोण 55° है। उसका एकांतर कोण और उसी ओर का अंदर वाला कोण निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Alternate angles are equal for parallel lines: 55°.",
+       "hi": "समांतर रेखाओं में एकांतर कोण बराबर: 55°।"
+      },
+      {
+       "en": "The interior angle on the same side is the neighbour of the alternate angle: 180° − 55° = 125°.",
+       "hi": "उसी ओर का अंदर वाला कोण, एकांतर कोण का पड़ोसी है: 180° − 55° = 125°।"
+      }
+     ],
+     "answer": {
+      "en": "55° and 125°.",
+      "hi": "55° और 125°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Parallel lines, transversal. One alternate angle is 128°. Find the other alternate angle and its neighbour.",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक एकांतर कोण 128° है। दूसरा एकांतर कोण और उसका पड़ोसी निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Alternate angles are equal, so the other is 128°.",
+        "hi": "एकांतर कोण बराबर, तो दूसरा 128°।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch05-q057",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So its neighbour is…",
+        "hi": "तो उसका पड़ोसी है…"
+       },
+       "options": [
+        {
+         "en": "52°",
+         "hi": "52°"
+        },
+        {
+         "en": "128°",
+         "hi": "128°"
+        },
+        {
+         "en": "62°",
+         "hi": "62°"
+        },
+        {
+         "en": "232°",
+         "hi": "232°"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 180 − 128.",
+         "hi": "सही। 180 − 128।"
+        },
+        {
+         "en": "That is the alternate angle itself.",
+         "hi": "यह ख़ुद एकांतर कोण है।"
+        },
+        {
+         "en": "180 − 128 = 52.",
+         "hi": "180 − 128 = 52।"
+        },
+        {
+         "en": "That is 360 − 128.",
+         "hi": "यह 360 − 128 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch05-alternate",
+     "before": {
+      "en": "Tap \"Alternate interior angles\" to compare them. Tilt line m and predict whether they stay equal.",
+      "hi": "मिलाने के लिए \"एकांतर अंतः कोण\" छुओ। रेखा m झुकाओ और अंदाज़ा लगाओ कि ये बराबर रहेंगे या नहीं।"
+     },
+     "after": {
+      "en": "The Z angles matched only while l and m were parallel.",
+      "hi": "Z वाले कोण तभी मिले जब तक l और m समांतर थीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch05-q058",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Lines p and q are cut by a transversal. Alternate angles are 47° and 47°. What can you say?",
+       "hi": "रेखाएँ p और q एक तिर्यक रेखा से कटती हैं। एकांतर कोण 47° और 47° हैं। क्या कह सकते हो?"
+      },
+      "options": [
+       {
+        "en": "p ⊥ q",
+        "hi": "p ⊥ q"
+       },
+       {
+        "en": "p ∥ q",
+        "hi": "p ∥ q"
+       },
+       {
+        "en": "p and q meet at 47°",
+        "hi": "p और q 47° पर मिलती हैं"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nothing is 90°.",
+        "hi": "कुछ 90° नहीं।"
+       },
+       {
+        "en": "Right: equal alternate angles mean parallel.",
+        "hi": "सही: बराबर एकांतर कोण यानी समांतर।"
+       },
+       {
+        "en": "Equal alternate angles mean they never meet.",
+        "hi": "बराबर एकांतर कोण यानी कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "The equal angles tell us.",
+        "hi": "बराबर कोण बताते हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Use the reverse rule.",
+      "hi": "उलटा नियम लगाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Alternate angles are on the same side of the transversal.",
+      "hi": "एकांतर कोण तिर्यक रेखा के एक ही ओर होते हैं।"
+     },
+     "right": {
+      "en": "Alternate angles are on opposite sides of the transversal, between the two lines.",
+      "hi": "एकांतर कोण तिर्यक रेखा के उलटी ओर, दोनों रेखाओं के बीच होते हैं।"
+     },
+     "why": {
+      "en": "\"Alternate\" means taking turns: one on each side, forming a Z.",
+      "hi": "\"एकांतर\" का मतलब बारी-बारी: हर ओर एक, Z बनाते हुए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Alternate angles form a Z between the lines.",
+       "hi": "एकांतर कोण रेखाओं के बीच Z बनाते हैं।"
+      },
+      {
+       "en": "For parallel lines, alternate angles are equal.",
+       "hi": "समांतर रेखाओं में एकांतर कोण बराबर।"
+      },
+      {
+       "en": "Interior angles on the same side add to 180°.",
+       "hi": "एक ओर के अंदर वाले कोणों का योग 180°।"
+      },
+      {
+       "en": "Equal alternate (or corresponding) angles show lines are parallel.",
+       "hi": "बराबर एकांतर (या संगत) कोण दिखाते हैं कि रेखाएँ समांतर हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes, Rina is right. The bars are parallel, and the inside corners of the Z are alternate angles, so they are equal.",
+      "hi": "हाँ, रीना सही है। छड़ें समांतर हैं, और Z के अंदर के कोने एकांतर कोण हैं, तो बराबर हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Angles tell us whether lines are parallel. If a transversal makes equal corresponding angles, or equal alternate angles, the lines are parallel; if those angles differ even a little, the lines will meet somewhere.",
+      "hi": "कोण बताते हैं कि रेखाएँ समांतर हैं या नहीं। अगर तिर्यक रेखा बराबर संगत कोण, या बराबर एकांतर कोण बनाए, तो रेखाएँ समांतर हैं; अगर ये कोण थोड़े भी अलग हों, तो रेखाएँ कहीं-न-कहीं मिलेंगी।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch05-q059",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. One alternate angle is 62°. The other is…",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक एकांतर कोण 62° है। दूसरा…"
+      },
+      "options": [
+       {
+        "en": "118°",
+        "hi": "118°"
+       },
+       {
+        "en": "28°",
+        "hi": "28°"
+       },
+       {
+        "en": "62°",
+        "hi": "62°"
+       },
+       {
+        "en": "298°",
+        "hi": "298°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 62.",
+        "hi": "यह 90 − 62 है।"
+       },
+       {
+        "en": "Right. Equal.",
+        "hi": "सही। बराबर।"
+       },
+       {
+        "en": "That is 360 − 62.",
+        "hi": "यह 360 − 62 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q060",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. Interior angles on the same side: one is 70°. The other is…",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक ओर के अंदर वाले कोण: एक 70° है। दूसरा…"
+      },
+      "options": [
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "20°",
+        "hi": "20°"
+       },
+       {
+        "en": "290°",
+        "hi": "290°"
+       },
+       {
+        "en": "110°",
+        "hi": "110°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Those would be alternate angles.",
+        "hi": "वो एकांतर कोण होते।"
+       },
+       {
+        "en": "They add to 180°, not 90°.",
+        "hi": "योग 180°, 90° नहीं।"
+       },
+       {
+        "en": "That is 360 − 70.",
+        "hi": "यह 360 − 70 है।"
+       },
+       {
+        "en": "Right. They add to 180°.",
+        "hi": "सही। योग 180°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q061",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Alternate angles lie…",
+       "hi": "एकांतर कोण होते हैं…"
+      },
+      "options": [
+       {
+        "en": "between the lines, on opposite sides of the transversal",
+        "hi": "रेखाओं के बीच, तिर्यक रेखा के उलटी ओर"
+       },
+       {
+        "en": "outside the lines, on the same side",
+        "hi": "रेखाओं के बाहर, एक ही ओर"
+       },
+       {
+        "en": "at the same crossing",
+        "hi": "एक ही कटान पर"
+       },
+       {
+        "en": "anywhere",
+        "hi": "कहीं भी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They are between the lines.",
+        "hi": "वो रेखाओं के बीच होते हैं।"
+       },
+       {
+        "en": "They are at different crossings.",
+        "hi": "वो अलग कटानों पर होते हैं।"
+       },
+       {
+        "en": "Their place is fixed.",
+        "hi": "उनकी जगह तय है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q062",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Parallel lines, transversal. One angle is 40°. How many of the eight angles are 140°?",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 40° है। आठ में से कितने कोण 140° के हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two at each crossing.",
+        "hi": "हर कटान पर दो।"
+       },
+       {
+        "en": "Right. Four are 40° and four are 140°.",
+        "hi": "सही। चार 40° के और चार 140° के।"
+       },
+       {
+        "en": "Only two sizes, four each.",
+        "hi": "सिर्फ़ दो साइज़, चार-चार।"
+       },
+       {
+        "en": "Two at each crossing.",
+        "hi": "हर कटान पर दो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q063",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Alternate angles are 81° and 79°. The lines are…",
+       "hi": "एकांतर कोण 81° और 79° हैं। रेखाएँ…"
+      },
+      "options": [
+       {
+        "en": "parallel",
+        "hi": "समांतर"
+       },
+       {
+        "en": "perpendicular",
+        "hi": "लंब"
+       },
+       {
+        "en": "not parallel",
+        "hi": "समांतर नहीं"
+       },
+       {
+        "en": "cannot be judged",
+        "hi": "पता नहीं चल सकता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The angles differ.",
+        "hi": "कोण अलग हैं।"
+       },
+       {
+        "en": "Nothing is 90°.",
+        "hi": "कुछ 90° नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Unequal angles tell us.",
+        "hi": "असमान कोण बताते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q064",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which two facts prove that alternate angles are equal?",
+       "hi": "कौन-सी दो बातें साबित करती हैं कि एकांतर कोण बराबर हैं?"
+      },
+      "options": [
+       {
+        "en": "All angles are 90°",
+        "hi": "सब कोण 90° के"
+       },
+       {
+        "en": "The lines are the same length",
+        "hi": "रेखाएँ बराबर लंबी"
+       },
+       {
+        "en": "A triangle has 180°",
+        "hi": "त्रिभुज में 180°"
+       },
+       {
+        "en": "Corresponding angles are equal, and vertically opposite angles are equal",
+        "hi": "संगत कोण बराबर, और शीर्षाभिमुख कोण बराबर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not in general.",
+        "hi": "आमतौर पर नहीं।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "We did not use triangles.",
+        "hi": "हमने त्रिभुज नहीं लिए।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q065",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Parallel lines, transversal. Interior angles on the same side are x and 2x. What is x?",
+       "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक ओर के अंदर वाले कोण x और 2x हैं। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 3x = 180.",
+        "hi": "सही: 3x = 180।"
+       },
+       {
+        "en": "Then 2x = 180.",
+        "hi": "तब 2x = 180।"
+       },
+       {
+        "en": "Then the sum is 135.",
+        "hi": "तब योग 135।"
+       },
+       {
+        "en": "That is 2x.",
+        "hi": "यह 2x है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch05-q066",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ana says: \"Interior angles on the same side are equal for parallel lines.\" Is she right?",
+       "hi": "आना कहती है: \"समांतर रेखाओं में एक ओर के अंदर वाले कोण बराबर होते हैं।\" क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, always",
+        "hi": "हाँ, हमेशा"
+       },
+       {
+        "en": "No: they add to 180°; they are equal only when both are 90°",
+        "hi": "नहीं: इनका योग 180°; बराबर तभी जब दोनों 90° हों"
+       },
+       {
+        "en": "Yes, if the transversal is long",
+        "hi": "हाँ, अगर तिर्यक रेखा लंबी हो"
+       },
+       {
+        "en": "No: they add to 360°",
+        "hi": "नहीं: इनका योग 360°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Try 55° and 125°.",
+        "hi": "55° और 125° लेकर देखो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Length does not matter.",
+        "hi": "लंबाई से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "They add to 180°.",
+        "hi": "इनका योग 180°।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch05-q067",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Two lines cross. One angle is 35°. Its neighbour is…",
+     "hi": "दो रेखाएँ काटती हैं। एक कोण 35° है। उसका पड़ोसी…"
+    },
+    "options": [
+     {
+      "en": "35°",
+      "hi": "35°"
+     },
+     {
+      "en": "55°",
+      "hi": "55°"
+     },
+     {
+      "en": "145°",
+      "hi": "145°"
+     },
+     {
+      "en": "325°",
+      "hi": "325°"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is the opposite angle.",
+      "hi": "यह सामने वाला कोण है।"
+     },
+     {
+      "en": "That is 90 − 35.",
+      "hi": "यह 90 − 35 है।"
+     },
+     {
+      "en": "Right. 180 − 35.",
+      "hi": "सही। 180 − 35।"
+     },
+     {
+      "en": "That is 360 − 35.",
+      "hi": "यह 360 − 35 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q068",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Two lines cross. One angle is 142°. The angle opposite is…",
+     "hi": "दो रेखाएँ काटती हैं। एक कोण 142° है। सामने वाला…"
+    },
+    "options": [
+     {
+      "en": "38°",
+      "hi": "38°"
+     },
+     {
+      "en": "218°",
+      "hi": "218°"
+     },
+     {
+      "en": "52°",
+      "hi": "52°"
+     },
+     {
+      "en": "142°",
+      "hi": "142°"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the neighbour.",
+      "hi": "यह पड़ोसी है।"
+     },
+     {
+      "en": "That is 360 − 142.",
+      "hi": "यह 360 − 142 है।"
+     },
+     {
+      "en": "That is 142 − 90.",
+      "hi": "यह 142 − 90 है।"
+     },
+     {
+      "en": "Right. Equal.",
+      "hi": "सही। बराबर।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q069",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a linear pair, one angle is 3 times the other. The smaller is…",
+     "hi": "रैखिक युग्म में एक कोण दूसरे का 3 गुना है। छोटा…"
+    },
+    "options": [
+     {
+      "en": "45°",
+      "hi": "45°"
+     },
+     {
+      "en": "60°",
+      "hi": "60°"
+     },
+     {
+      "en": "135°",
+      "hi": "135°"
+     },
+     {
+      "en": "90°",
+      "hi": "90°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 4 parts = 180, 1 part = 45.",
+      "hi": "सही। 4 हिस्से = 180, 1 हिस्सा = 45।"
+     },
+     {
+      "en": "60 + 180 is too much.",
+      "hi": "60 + 180 बहुत ज़्यादा।"
+     },
+     {
+      "en": "That is the bigger one.",
+      "hi": "यह बड़ा वाला है।"
+     },
+     {
+      "en": "Then they would be equal.",
+      "hi": "तब ये बराबर होते।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q070",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Lines that meet at 90° are…",
+     "hi": "जो रेखाएँ 90° पर मिलें, वो हैं…"
+    },
+    "options": [
+     {
+      "en": "parallel",
+      "hi": "समांतर"
+     },
+     {
+      "en": "perpendicular",
+      "hi": "लंब"
+     },
+     {
+      "en": "a linear pair",
+      "hi": "रैखिक युग्म"
+     },
+     {
+      "en": "transversals",
+      "hi": "तिर्यक रेखाएँ"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Parallel lines never meet.",
+      "hi": "समांतर रेखाएँ कभी नहीं मिलतीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That is a pair of angles.",
+      "hi": "यह कोणों का जोड़ा है।"
+     },
+     {
+      "en": "A transversal cuts two lines.",
+      "hi": "तिर्यक रेखा दो रेखाओं को काटती है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q071",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which pair of lines is parallel?",
+     "hi": "कौन-सी रेखाओं का जोड़ा समांतर है?"
+    },
+    "options": [
+     {
+      "en": "Lines that meet at 90°",
+      "hi": "90° पर मिलती रेखाएँ"
+     },
+     {
+      "en": "Lines 2 cm apart at one end and 3 cm at the other",
+      "hi": "एक सिरे पर 2 cm और दूसरे पर 3 cm दूर रेखाएँ"
+     },
+     {
+      "en": "Lines 2.5 cm apart at every point",
+      "hi": "हर जगह 2.5 cm दूर रेखाएँ"
+     },
+     {
+      "en": "Lines that cross at 45°",
+      "hi": "45° पर काटती रेखाएँ"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Those are perpendicular.",
+      "hi": "वो लंब हैं।"
+     },
+     {
+      "en": "The gap changes.",
+      "hi": "फ़ासला बदलता है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "They meet.",
+      "hi": "ये मिलती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q072",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Parallel lines, transversal. One angle is 68°. Its corresponding angle is…",
+     "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 68° है। उसका संगत कोण…"
+    },
+    "options": [
+     {
+      "en": "112°",
+      "hi": "112°"
+     },
+     {
+      "en": "22°",
+      "hi": "22°"
+     },
+     {
+      "en": "292°",
+      "hi": "292°"
+     },
+     {
+      "en": "68°",
+      "hi": "68°"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the neighbour.",
+      "hi": "यह पड़ोसी है।"
+     },
+     {
+      "en": "That is 90 − 68.",
+      "hi": "यह 90 − 68 है।"
+     },
+     {
+      "en": "That is 360 − 68.",
+      "hi": "यह 360 − 68 है।"
+     },
+     {
+      "en": "Right. Equal.",
+      "hi": "सही। बराबर।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q073",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Parallel lines, transversal. One alternate angle is 105°. The other is…",
+     "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक एकांतर कोण 105° है। दूसरा…"
+    },
+    "options": [
+     {
+      "en": "105°",
+      "hi": "105°"
+     },
+     {
+      "en": "75°",
+      "hi": "75°"
+     },
+     {
+      "en": "255°",
+      "hi": "255°"
+     },
+     {
+      "en": "15°",
+      "hi": "15°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. Equal.",
+      "hi": "सही। बराबर।"
+     },
+     {
+      "en": "That is the neighbour.",
+      "hi": "यह पड़ोसी है।"
+     },
+     {
+      "en": "That is 360 − 105.",
+      "hi": "यह 360 − 105 है।"
+     },
+     {
+      "en": "That is 105 − 90.",
+      "hi": "यह 105 − 90 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q074",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Parallel lines, transversal. Interior angles on the same side: one is 96°. The other is…",
+     "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक ओर के अंदर वाले कोण: एक 96° है। दूसरा…"
+    },
+    "options": [
+     {
+      "en": "96°",
+      "hi": "96°"
+     },
+     {
+      "en": "84°",
+      "hi": "84°"
+     },
+     {
+      "en": "264°",
+      "hi": "264°"
+     },
+     {
+      "en": "94°",
+      "hi": "94°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "They add to 180°.",
+      "hi": "योग 180°।"
+     },
+     {
+      "en": "Right. 180 − 96.",
+      "hi": "सही। 180 − 96।"
+     },
+     {
+      "en": "That is 360 − 96.",
+      "hi": "यह 360 − 96 है।"
+     },
+     {
+      "en": "180 − 96 = 84.",
+      "hi": "180 − 96 = 84।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q075",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Corresponding angles are 73° and 73°. The lines are…",
+     "hi": "संगत कोण 73° और 73° हैं। रेखाएँ…"
+    },
+    "options": [
+     {
+      "en": "perpendicular",
+      "hi": "लंब"
+     },
+     {
+      "en": "meeting at 73°",
+      "hi": "73° पर मिलती"
+     },
+     {
+      "en": "parallel",
+      "hi": "समांतर"
+     },
+     {
+      "en": "cannot be judged",
+      "hi": "पता नहीं चल सकता"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Nothing is 90°.",
+      "hi": "कुछ 90° नहीं।"
+     },
+     {
+      "en": "Equal corresponding angles mean they never meet.",
+      "hi": "बराबर संगत कोण यानी कभी नहीं मिलतीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Equal angles decide it.",
+      "hi": "बराबर कोण फ़ैसला करते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q076",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "When drawing a parallel line with a set square, what must stay still?",
+     "hi": "set square से समांतर रेखा खींचते समय क्या स्थिर रहना चाहिए?"
+    },
+    "options": [
+     {
+      "en": "The set square",
+      "hi": "set square"
+     },
+     {
+      "en": "The pencil",
+      "hi": "पेंसिल"
+     },
+     {
+      "en": "The paper only",
+      "hi": "सिर्फ़ काग़ज़"
+     },
+     {
+      "en": "The ruler",
+      "hi": "स्केल"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "It slides.",
+      "hi": "यह खिसकता है।"
+     },
+     {
+      "en": "It draws.",
+      "hi": "यह खींचती है।"
+     },
+     {
+      "en": "The ruler is key.",
+      "hi": "स्केल ज़रूरी है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q077",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Three angles on a straight line are 45°, x and 75°. What is x?",
+     "hi": "सीधी रेखा पर तीन कोण 45°, x और 75° हैं। x क्या है?"
+    },
+    "options": [
+     {
+      "en": "60°",
+      "hi": "60°"
+     },
+     {
+      "en": "120°",
+      "hi": "120°"
+     },
+     {
+      "en": "240°",
+      "hi": "240°"
+     },
+     {
+      "en": "30°",
+      "hi": "30°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 180 − 120.",
+      "hi": "सही। 180 − 120।"
+     },
+     {
+      "en": "That is 45 + 75.",
+      "hi": "यह 45 + 75 है।"
+     },
+     {
+      "en": "That uses 360.",
+      "hi": "इसमें 360 लिया।"
+     },
+     {
+      "en": "180 − 45 − 75 = 60.",
+      "hi": "180 − 45 − 75 = 60।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q078",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A transversal cuts lines a and b. Alternate angles are 50° and 130°. What is true?",
+     "hi": "एक तिर्यक रेखा a और b को काटती है। एकांतर कोण 50° और 130° हैं। क्या सच है?"
+    },
+    "options": [
+     {
+      "en": "a ∥ b because 50 + 130 = 180",
+      "hi": "a ∥ b क्योंकि 50 + 130 = 180"
+     },
+     {
+      "en": "a and b are not parallel",
+      "hi": "a और b समांतर नहीं"
+     },
+     {
+      "en": "a ⊥ b",
+      "hi": "a ⊥ b"
+     },
+     {
+      "en": "Cannot tell",
+      "hi": "पता नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Alternate angles must be equal.",
+      "hi": "एकांतर कोण बराबर होने चाहिए।"
+     },
+     {
+      "en": "Right: for parallel lines alternate angles are equal.",
+      "hi": "सही: समांतर में एकांतर कोण बराबर।"
+     },
+     {
+      "en": "Nothing shows 90°.",
+      "hi": "कुछ 90° नहीं दिखाता।"
+     },
+     {
+      "en": "We can tell.",
+      "hi": "पता चल सकता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q079",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Lines p and q are both perpendicular to line r. What is the angle between p and q?",
+     "hi": "रेखाएँ p और q दोनों रेखा r पर लंब हैं। p और q के बीच कोण कितना है?"
+    },
+    "options": [
+     {
+      "en": "90°",
+      "hi": "90°"
+     },
+     {
+      "en": "180°",
+      "hi": "180°"
+     },
+     {
+      "en": "They are parallel, so they do not meet",
+      "hi": "ये समांतर हैं, तो मिलती नहीं"
+     },
+     {
+      "en": "45°",
+      "hi": "45°"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "They do not meet at all.",
+      "hi": "ये मिलती ही नहीं।"
+     },
+     {
+      "en": "They do not meet.",
+      "hi": "ये नहीं मिलतीं।"
+     },
+     {
+      "en": "Right: corresponding angles of 90° are equal.",
+      "hi": "सही: 90° के संगत कोण बराबर।"
+     },
+     {
+      "en": "They are parallel.",
+      "hi": "ये समांतर हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-q080",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Parallel lines, transversal. One angle is 90°. How many right angles are there in all?",
+     "hi": "समांतर रेखाएँ, तिर्यक रेखा। एक कोण 90° है। कुल कितने समकोण हैं?"
+    },
+    "options": [
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Both crossings have four.",
+      "hi": "दोनों कटानों पर चार-चार।"
+     },
+     {
+      "en": "Neighbours of 90° are also 90°.",
+      "hi": "90° के पड़ोसी भी 90°।"
+     },
+     {
+      "en": "Every angle is 90°.",
+      "hi": "हर कोण 90° है।"
+     },
+     {
+      "en": "Right. All eight are 90°.",
+      "hi": "सही। आठों 90° के।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-c081",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A road crosses two parallel canals. The road makes an angle of 58° with the first canal, measured above the canal and to the right of the road.",
+     "hi": "एक सड़क दो समांतर नहरों को काटती है। पहली नहर के ऊपर और सड़क के दाईं ओर सड़क का कोण 58° है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the angle above the second canal, right of the road?",
+       "hi": "दूसरी नहर के ऊपर, सड़क के दाईं ओर कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "58°",
+        "hi": "58°"
+       },
+       {
+        "en": "122°",
+        "hi": "122°"
+       },
+       {
+        "en": "32°",
+        "hi": "32°"
+       },
+       {
+        "en": "302°",
+        "hi": "302°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: corresponding angles.",
+        "hi": "सही: संगत कोण।"
+       },
+       {
+        "en": "That is the neighbour.",
+        "hi": "यह पड़ोसी है।"
+       },
+       {
+        "en": "That is 90 − 58.",
+        "hi": "यह 90 − 58 है।"
+       },
+       {
+        "en": "That is 360 − 58.",
+        "hi": "यह 360 − 58 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the angle above the second canal, left of the road?",
+       "hi": "दूसरी नहर के ऊपर, सड़क के बाईं ओर कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "58°",
+        "hi": "58°"
+       },
+       {
+        "en": "122°",
+        "hi": "122°"
+       },
+       {
+        "en": "32°",
+        "hi": "32°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is on the right.",
+        "hi": "वह दाईं ओर है।"
+       },
+       {
+        "en": "Right: 180 − 58.",
+        "hi": "सही: 180 − 58।"
+       },
+       {
+        "en": "A line is 180°.",
+        "hi": "रेखा 180° की है।"
+       },
+       {
+        "en": "That is the whole line.",
+        "hi": "यह पूरी रेखा है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-c082",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Kabir draws two lines and a transversal. He measures corresponding angles of 76° and 79°. He says, \"Close enough: my lines are parallel.\"",
+     "hi": "कबीर दो रेखाएँ और एक तिर्यक रेखा खींचता है। वह संगत कोण 76° और 79° नापता है। वह कहता है, \"काफ़ी पास: मेरी रेखाएँ समांतर हैं।\""
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Is Kabir right?",
+       "hi": "क्या कबीर सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: 3° does not matter",
+        "hi": "हाँ: 3° से फ़र्क़ नहीं"
+       },
+       {
+        "en": "Yes: they look parallel",
+        "hi": "हाँ: समांतर दिखती हैं"
+       },
+       {
+        "en": "No: the angles must be exactly equal",
+        "hi": "नहीं: कोण ठीक बराबर होने चाहिए"
+       },
+       {
+        "en": "No: they are perpendicular",
+        "hi": "नहीं: लंब हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Unequal angles mean the lines meet.",
+        "hi": "असमान कोण यानी रेखाएँ मिलती हैं।"
+       },
+       {
+        "en": "Looks can mislead.",
+        "hi": "दिखना धोखा दे सकता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Nothing is 90°.",
+        "hi": "कुछ 90° नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What would happen if he made the lines very long?",
+       "hi": "अगर वह रेखाएँ बहुत लंबी करे तो क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "They would stay the same gap apart",
+        "hi": "फ़ासला वही रहेगा"
+       },
+       {
+        "en": "They would become perpendicular",
+        "hi": "लंब बन जाएँगी"
+       },
+       {
+        "en": "Nothing can be said",
+        "hi": "कुछ नहीं कह सकते"
+       },
+       {
+        "en": "They would meet",
+        "hi": "वो मिल जाएँगी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The gap changes when angles differ.",
+        "hi": "कोण अलग हों तो फ़ासला बदलता है।"
+       },
+       {
+        "en": "The angle between them stays small.",
+        "hi": "उनके बीच का कोण छोटा ही रहता है।"
+       },
+       {
+        "en": "They meet.",
+        "hi": "वो मिलती हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-c083",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Two lines cross at point O. One angle is (2x + 10)° and the angle opposite it is 70°.",
+     "hi": "दो रेखाएँ बिंदु O पर काटती हैं। एक कोण (2x + 10)° है और उसका सामने वाला 70°।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is x?",
+       "hi": "x क्या है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2x + 10 = 70, 2x = 60.",
+        "hi": "सही: 2x + 10 = 70, 2x = 60।"
+       },
+       {
+        "en": "Then 2x + 10 = 90.",
+        "hi": "तब 2x + 10 = 90।"
+       },
+       {
+        "en": "Then 2x + 10 = 80.",
+        "hi": "तब 2x + 10 = 80।"
+       },
+       {
+        "en": "That is 2x.",
+        "hi": "यह 2x है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the neighbour of the 70° angle?",
+       "hi": "70° कोण का पड़ोसी क्या है?"
+      },
+      "options": [
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "20°",
+        "hi": "20°"
+       },
+       {
+        "en": "290°",
+        "hi": "290°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the opposite angle.",
+        "hi": "यह सामने वाला है।"
+       },
+       {
+        "en": "Right: 180 − 70.",
+        "hi": "सही: 180 − 70।"
+       },
+       {
+        "en": "That is 90 − 70.",
+        "hi": "यह 90 − 70 है।"
+       },
+       {
+        "en": "That is 360 − 70.",
+        "hi": "यह 360 − 70 है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-s084",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Parallel lines l and m are cut by a transversal. One angle is 64°. Find all eight angles and say how many of each size there are.",
+     "hi": "समांतर रेखाओं l और m को एक तिर्यक रेखा काटती है। एक कोण 64° है। आठों कोण निकालो और बताओ कि हर साइज़ के कितने हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Four angles are 64° (the angle, its opposite, and their corresponding angles) and four are 180° − 64° = 116°.",
+     "hi": "चार कोण 64° के (कोण, उसका सामने वाला, और उनके संगत कोण) और चार 180° − 64° = 116° के।"
+    },
+    "rubric": [
+     {
+      "en": "Finds 116°",
+      "hi": "116° निकाला"
+     },
+     {
+      "en": "Says four of each",
+      "hi": "बताया कि हर एक के चार"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-s085",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why alternate angles are equal when two lines are parallel.",
+     "hi": "समझाओ कि दो रेखाएँ समांतर हों तो एकांतर कोण बराबर क्यों होते हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "One alternate angle equals a corresponding angle at the other crossing, because the lines are parallel. That corresponding angle is vertically opposite the second alternate angle, so they are equal too. So the two alternate angles are equal.",
+     "hi": "एक एकांतर कोण दूसरे कटान के एक संगत कोण के बराबर है, क्योंकि रेखाएँ समांतर हैं। वह संगत कोण दूसरे एकांतर कोण का शीर्षाभिमुख है, तो वो भी बराबर हैं। तो दोनों एकांतर कोण बराबर हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Uses corresponding angles",
+      "hi": "संगत कोण काम में लिए"
+     },
+     {
+      "en": "Uses vertically opposite angles",
+      "hi": "शीर्षाभिमुख कोण काम में लिए"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch05-s086",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Diya says: \"Two lines cross. One angle is 90°, so the other three must be 90°, 90° and 180°.\" Check her claim and correct it.",
+     "hi": "दीया कहती है: \"दो रेखाएँ काटती हैं। एक कोण 90° है, तो बाक़ी तीन 90°, 90° और 180° होंगे।\" उसकी बात जाँचो और सुधारो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "She is wrong. Neighbours add to 180°, so each neighbour is 90°, and the opposite angle is also 90°. All four are 90°; together they make 360°, while her angles add to 450°.",
+     "hi": "वह ग़लत है। पड़ोसियों का योग 180°, तो हर पड़ोसी 90°, और सामने वाला भी 90°। चारों 90° के; मिलकर 360°, जबकि उसके कोणों का योग 450° है।"
+    },
+    "rubric": [
+     {
+      "en": "Says she is wrong",
+      "hi": "बताया कि वह ग़लत है"
+     },
+     {
+      "en": "Says all four are 90°",
+      "hi": "बताया कि चारों 90°"
+     },
+     {
+      "en": "Gives a reason (linear pair or 360°)",
+      "hi": "वजह दी (रैखिक युग्म या 360°)"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp105"
+ }
+}

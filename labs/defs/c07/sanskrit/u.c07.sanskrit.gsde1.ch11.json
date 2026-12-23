@@ -28,6 +28,14 @@
    "title": "Beaches, forests and the beauty of the islands",
    "labs": [],
    "why_no_lab": "Beauty is understood by looking; photographs in the reader do this better than a task."
+  },
+  {
+   "n": "11.4",
+   "title": "Saying where: the locative case",
+   "labs": [
+    "c07-sanskrit-gsde1-ch11-where"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -44,9 +52,12 @@
    "config": {
     "base": "india",
     "layers": [
+     "states",
+     "latitude"
+    ],
+    "show": [
      "states"
     ],
-    "task": "locate",
     "places": [
      "andaman-nicobar"
     ]
@@ -54,11 +65,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "layer:states",
-     "expect": "layer:states",
+     "target": "layer:latitude",
+     "expect": "layer:latitude",
      "say": {
-      "en": "Switch on the States layer.",
-      "hi": "राज्य वाली परत चालू करो।"
+      "en": "Switch on the latitude lines. They show how far south the islands lie.",
+      "hi": "अक्षांश रेखाएँ चालू करो। इनसे दिखता है कि द्वीप कितने दक्षिण में हैं।"
      }
     },
     {
@@ -88,11 +99,11 @@
     },
     {
      "kind": "do",
-     "target": "answer",
+     "target": "place:andaman-nicobar",
      "expect": "located:andaman-nicobar",
      "say": {
-      "en": "Drop a pin on the Andaman and Nicobar Islands, then press Check.",
-      "hi": "अंडमान और निकोबार द्वीपसमूह पर पिन गिराओ, फिर जाँचो दबाओ।"
+      "en": "Find the Andaman and Nicobar Islands in the Bay of Bengal and tap them.",
+      "hi": "बंगाल की खाड़ी में अंडमान और निकोबार द्वीपसमूह ढूँढो और उन पर टैप करो।"
      }
     },
     {
@@ -146,7 +157,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch11-names",
    "topic": "11.1",
-   "template": "sequence",
+   "template": "pada",
    "title": {
     "en": "The island's names through time",
     "hi": "द्वीप के नाम समय के साथ"
@@ -154,6 +165,7 @@
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "order",
     "items": [
      {
       "id": "hand",
@@ -195,7 +207,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:hand",
+     "target": "c:hand",
      "expect": "placed:hand",
      "say": {
       "en": "Put the oldest name first.",
@@ -229,11 +241,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "c:*",
      "expect": "ordered",
      "say": {
-      "en": "Arrange all five names from oldest to newest, then press Check.",
-      "hi": "पाँचों नाम सबसे पुराने से सबसे नए क्रम में लगाओ, फिर जाँचो दबाओ।"
+      "en": "Arrange all five names from oldest to newest.",
+      "hi": "पाँचों नाम सबसे पुराने से सबसे नए क्रम में लगाओ।"
      }
     },
     {
@@ -287,7 +299,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch11-facts",
    "topic": "11.2",
-   "template": "match",
+   "template": "pada",
    "title": {
     "en": "People and places of the islands",
     "hi": "द्वीपों के लोग और स्थान"
@@ -295,14 +307,11 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
     "pairs": [
      {
       "id": "capital",
-      "left": {
-       "en": "श्रीविजयपुरम्",
-       "hi": "श्रीविजयपुरम्"
-      },
+      "left": "श्रीविजयपुरम्",
       "right": {
        "en": "The capital of the islands today",
        "hi": "द्वीपों की आज की राजधानी"
@@ -314,10 +323,7 @@
      },
      {
       "id": "port",
-      "left": {
-       "en": "पोर्ट-ब्लेयर्",
-       "hi": "पोर्ट-ब्लेयर्"
-      },
+      "left": "पोर्ट-ब्लेयर्",
       "right": {
        "en": "The British name of the capital",
        "hi": "राजधानी का अंग्रेज़ों वाला नाम"
@@ -329,10 +335,7 @@
      },
      {
       "id": "kala",
-      "left": {
-       "en": "कालापानी",
-       "hi": "कालापानी"
-      },
+      "left": "कालापानी",
       "right": {
        "en": "Another name of the Cellular Jail",
        "hi": "सेल्युलर जेल का दूसरा नाम"
@@ -344,10 +347,7 @@
      },
      {
       "id": "jail",
-      "left": {
-       "en": "कारागारम्",
-       "hi": "कारागारम्"
-      },
+      "left": "कारागारम्",
       "right": {
        "en": "A prison",
        "hi": "जेल"
@@ -359,10 +359,7 @@
      },
      {
       "id": "savarkar",
-      "left": {
-       "en": "सावरकरः",
-       "hi": "सावरकरः"
-      },
+      "left": "सावरकरः",
       "right": {
        "en": "A freedom fighter who suffered there",
        "hi": "एक स्वतंत्रता सेनानी जिसने वहाँ कष्ट सहे"
@@ -374,10 +371,7 @@
      },
      {
       "id": "tribes",
-      "left": {
-       "en": "जनजातयः",
-       "hi": "जनजातयः"
-      },
+      "left": "जनजातयः",
       "right": {
        "en": "Tribal communities of the islands",
        "hi": "द्वीपों के आदिवासी समुदाय"
@@ -392,7 +386,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:capital",
+     "target": "r:capital",
      "expect": "matched:capital",
      "say": {
       "en": "Match श्रीविजयपुरम् with its meaning.",
@@ -426,7 +420,7 @@
     },
     {
      "kind": "do",
-     "target": "left:tribes",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
       "en": "Match all the pairs.",
@@ -659,6 +653,217 @@
      "say": {
       "en": "Say one respectful sentence about the people who live on the islands.",
       "hi": "द्वीपों में रहने वाले लोगों के बारे में एक सम्मानजनक वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch11-where",
+   "topic": "11.4",
+   "template": "pada",
+   "title": {
+    "en": "Find the \"in\" word",
+    "hi": "\"में\" वाला शब्द ढूँढो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "vibhakti",
+    "tagset": [
+     "प्रथमा",
+     "द्वितीया",
+     "षष्ठी",
+     "सप्तमी",
+     "क्रिया"
+    ],
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "समुद्रे",
+       "द्वीपाः",
+       "सन्ति"
+      ],
+      "tags": [
+       "सप्तमी",
+       "प्रथमा",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "There are islands in the sea.",
+       "hi": "समुद्र में द्वीप हैं।"
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "द्वीपेषु",
+       "वृक्षाः",
+       "वर्धन्ते"
+      ],
+      "tags": [
+       "सप्तमी",
+       "प्रथमा",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "Trees grow on the islands.",
+       "hi": "द्वीपों पर पेड़ बढ़ते हैं।"
+      }
+     },
+     {
+      "id": "s3",
+      "words": [
+       "पर्यटकाः",
+       "तटे",
+       "क्रीडन्ति"
+      ],
+      "tags": [
+       "प्रथमा",
+       "सप्तमी",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "Tourists play on the shore.",
+       "hi": "पर्यटक किनारे पर खेलते हैं।"
+      }
+     },
+     {
+      "id": "s4",
+      "words": [
+       "बालकः",
+       "तटे",
+       "शुक्तिं",
+       "पश्यति"
+      ],
+      "tags": [
+       "प्रथमा",
+       "सप्तमी",
+       "द्वितीया",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "The boy sees a shell on the shore.",
+       "hi": "बालक किनारे पर सीप देखता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "k:सप्तमी",
+     "expect": "case:सप्तमी",
+     "say": {
+      "en": "The lit word समुद्रे says where: in the sea. Tap सप्तमी.",
+      "hi": "चमकता शब्द समुद्रे बताता है कहाँ: समुद्र में। सप्तमी छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "tagged:s1",
+     "say": {
+      "en": "Now name the job of the other two words.",
+      "hi": "अब बाक़ी दो शब्दों का काम बताओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "द्वीपः is one island. How do we say \"on the islands\" (many)?",
+      "hi": "द्वीपः एक द्वीप है। \"द्वीपों पर\" (कई) कैसे कहेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "द्वीपेषु",
+       "hi": "द्वीपेषु"
+      },
+      {
+       "id": "b",
+       "en": "द्वीपे",
+       "hi": "द्वीपे"
+      },
+      {
+       "id": "c",
+       "en": "द्वीपाः",
+       "hi": "द्वीपाः"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "tagged:s2",
+     "say": {
+      "en": "Name the jobs in the second sentence.",
+      "hi": "दूसरे वाक्य के शब्दों का काम बताओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "done",
+     "say": {
+      "en": "Finish the last two sentences.",
+      "hi": "आख़िरी दो वाक्य पूरे करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "सप्तमी (the locative) tells where: in or on. Masculine words in -अ take -ए for one (द्वीपे, तटे, समुद्रे) and -एषु for many (द्वीपेषु). The doer stays in प्रथमा and the thing seen is in द्वितीया.",
+      "hi": "सप्तमी बताती है कहाँ: में या पर। -अ वाले पुल्लिंग शब्द एकवचन में -ए (द्वीपे, तटे, समुद्रे) और बहुवचन में -एषु (द्वीपेषु) लेते हैं। कर्ता प्रथमा में रहता है और देखी गई चीज़ द्वितीया में।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In which word is the सप्तमी? नौका जले चलति",
+        "hi": "किस शब्द में सप्तमी है? नौका जले चलति"
+       },
+       "options": [
+        {
+         "en": "जले",
+         "hi": "जले"
+        },
+        {
+         "en": "नौका",
+         "hi": "नौका"
+        },
+        {
+         "en": "चलति",
+         "hi": "चलति"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "नौका is the doer (प्रथमा).",
+         "hi": "नौका कर्ता है (प्रथमा)।"
+        },
+        {
+         "en": "चलति is the verb.",
+         "hi": "चलति क्रिया है।"
+        }
+       ],
+       "why": {
+        "en": "जले = in the water; -ए shows the सप्तमी.",
+        "hi": "जले = पानी में; -ए सप्तमी दिखाता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say where things are in your classroom: पुस्तकं पीठे अस्ति, बालकाः कक्षायां सन्ति.",
+      "hi": "अपनी कक्षा की चीज़ें कहाँ हैं, बोलो: पुस्तकं पीठे अस्ति, बालकाः कक्षायां सन्ति।"
      }
     }
    ]

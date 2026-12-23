@@ -1,808 +1,976 @@
 {
-  "chapter_key": "u.c06.sanskrit.fsde1.ch05",
-  "class": 6,
-  "subject_id": "sanskrit",
-  "title": "संख्यागणना ननु सरला",
-  "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
-  "topics": [
+ "chapter_key": "u.c06.sanskrit.fsde1.ch05",
+ "class": 6,
+ "subject_id": "sanskrit",
+ "title": "संख्यागणना ननु सरला",
+ "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
+ "topics": [
+  {
+   "n": "5.1",
+   "title": "Numbers one to six",
+   "labs": [
+    "c06-sanskrit-fsde1-ch05-count"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.2",
+   "title": "The teens, eleven to twenty",
+   "labs": [
+    "c06-sanskrit-fsde1-ch05-teens"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5.3",
+   "title": "Counting inside a sentence",
+   "labs": [
+    "c06-sanskrit-fsde1-ch05-sentence"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-sanskrit-fsde1-ch05-count",
+   "topic": "5.1",
+   "template": "match",
+   "title": {
+    "en": "Count one to six",
+    "hi": "एक से छह तक गिनो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "n1",
+      "left": {
+       "en": "१",
+       "hi": "१"
+      },
+      "right": {
+       "en": "एकम्",
+       "hi": "एकम्"
+      },
+      "why": {
+       "en": "१ is एकम्.",
+       "hi": "१ है एकम्।"
+      }
+     },
+     {
+      "id": "n2",
+      "left": {
+       "en": "२",
+       "hi": "२"
+      },
+      "right": {
+       "en": "द्वे",
+       "hi": "द्वे"
+      },
+      "why": {
+       "en": "२ is द्वे.",
+       "hi": "२ है द्वे।"
+      }
+     },
+     {
+      "id": "n3",
+      "left": {
+       "en": "३",
+       "hi": "३"
+      },
+      "right": {
+       "en": "त्रीणि",
+       "hi": "त्रीणि"
+      },
+      "why": {
+       "en": "३ is त्रीणि.",
+       "hi": "३ है त्रीणि।"
+      }
+     },
+     {
+      "id": "n4",
+      "left": {
+       "en": "४",
+       "hi": "४"
+      },
+      "right": {
+       "en": "चत्वारि",
+       "hi": "चत्वारि"
+      },
+      "why": {
+       "en": "४ is चत्वारि.",
+       "hi": "४ है चत्वारि।"
+      }
+     },
+     {
+      "id": "n5",
+      "left": {
+       "en": "५",
+       "hi": "५"
+      },
+      "right": {
+       "en": "पञ्च",
+       "hi": "पञ्च"
+      },
+      "why": {
+       "en": "५ is पञ्च.",
+       "hi": "५ है पञ्च।"
+      }
+     },
+     {
+      "id": "n6",
+      "left": {
+       "en": "६",
+       "hi": "६"
+      },
+      "right": {
+       "en": "षट्",
+       "hi": "षट्"
+      },
+      "why": {
+       "en": "६ is षट्.",
+       "hi": "६ है षट्।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "5.1",
-      "title": "Counting words 1 to 10",
-      "labs": [
-        "c06-sanskrit-fsde1-ch05-digits",
-        "c06-sanskrit-fsde1-ch05-order"
-      ],
-      "why_no_lab": null
+     "kind": "predict",
+     "say": {
+      "en": "Sanskrit uses द्वे for two and एकम् for one. Which word is for two things?",
+      "hi": "संस्कृत में दो के लिए द्वे आता है और एक के लिए एकम्। दो चीज़ों के लिए कौन शब्द है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "द्वे",
+       "hi": "द्वे"
+      },
+      {
+       "id": "1",
+       "en": "त्रीणि",
+       "hi": "त्रीणि"
+      },
+      {
+       "id": "2",
+       "en": "एकम्",
+       "hi": "एकम्"
+      }
+     ],
+     "answer": "0"
     },
     {
-      "n": "5.2",
-      "title": "Counting things around us in the song",
-      "labs": [
-        "c06-sanskrit-fsde1-ch05-song"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "left:n1",
+     "then": "right:n1",
+     "expect": "matched:n1",
+     "say": {
+      "en": "Tap १, then the word for it.",
+      "hi": "१ दबाओ, फिर उसका शब्द।"
+     }
     },
     {
-      "n": "5.3",
-      "title": "Reading the attendance sheet",
-      "labs": [],
-      "why_no_lab": "Counting the real class register aloud works better with classmates than on a screen."
-    }
-  ],
-  "labs": [
+     "kind": "do",
+     "target": "left:n2",
+     "then": "right:n2",
+     "expect": "matched:n2",
+     "say": {
+      "en": "Tap २, then the word for it.",
+      "hi": "२ दबाओ, फिर उसका शब्द।"
+     }
+    },
     {
-      "id": "c06-sanskrit-fsde1-ch05-digits",
-      "topic": "5.1",
-      "template": "match",
-      "title": {
-        "en": "Numbers 1 to 10 in Sanskrit",
-        "hi": "संस्कृत में 1 से 10 तक की संख्याएँ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "n1",
-            "left": {
-              "en": "1",
-              "hi": "१"
-            },
-            "right": {
-              "en": "एकम्",
-              "hi": "एकम्"
-            },
-            "why": {
-              "en": "एकम् means 1.",
-              "hi": "एकम् का अर्थ १ है।"
-            }
-          },
-          {
-            "id": "n2",
-            "left": {
-              "en": "2",
-              "hi": "२"
-            },
-            "right": {
-              "en": "द्वे",
-              "hi": "द्वे"
-            },
-            "why": {
-              "en": "द्वे means 2.",
-              "hi": "द्वे का अर्थ २ है।"
-            }
-          },
-          {
-            "id": "n3",
-            "left": {
-              "en": "3",
-              "hi": "३"
-            },
-            "right": {
-              "en": "त्रीणि",
-              "hi": "त्रीणि"
-            },
-            "why": {
-              "en": "त्रीणि means 3.",
-              "hi": "त्रीणि का अर्थ ३ है।"
-            }
-          },
-          {
-            "id": "n4",
-            "left": {
-              "en": "4",
-              "hi": "४"
-            },
-            "right": {
-              "en": "चत्वारि",
-              "hi": "चत्वारि"
-            },
-            "why": {
-              "en": "चत्वारि means 4.",
-              "hi": "चत्वारि का अर्थ ४ है।"
-            }
-          },
-          {
-            "id": "n5",
-            "left": {
-              "en": "5",
-              "hi": "५"
-            },
-            "right": {
-              "en": "पञ्च",
-              "hi": "पञ्च"
-            },
-            "why": {
-              "en": "पञ्च means 5.",
-              "hi": "पञ्च का अर्थ ५ है।"
-            }
-          },
-          {
-            "id": "n6",
-            "left": {
-              "en": "6",
-              "hi": "६"
-            },
-            "right": {
-              "en": "षट्",
-              "hi": "षट्"
-            },
-            "why": {
-              "en": "षट् means 6.",
-              "hi": "षट् का अर्थ ६ है।"
-            }
-          },
-          {
-            "id": "n7",
-            "left": {
-              "en": "7",
-              "hi": "७"
-            },
-            "right": {
-              "en": "सप्त",
-              "hi": "सप्त"
-            },
-            "why": {
-              "en": "सप्त means 7.",
-              "hi": "सप्त का अर्थ ७ है।"
-            }
-          },
-          {
-            "id": "n8",
-            "left": {
-              "en": "8",
-              "hi": "८"
-            },
-            "right": {
-              "en": "अष्ट",
-              "hi": "अष्ट"
-            },
-            "why": {
-              "en": "अष्ट means 8.",
-              "hi": "अष्ट का अर्थ ८ है।"
-            }
-          },
-          {
-            "id": "n9",
-            "left": {
-              "en": "9",
-              "hi": "९"
-            },
-            "right": {
-              "en": "नव",
-              "hi": "नव"
-            },
-            "why": {
-              "en": "नव means 9.",
-              "hi": "नव का अर्थ ९ है।"
-            }
-          },
-          {
-            "id": "n10",
-            "left": {
-              "en": "10",
-              "hi": "१०"
-            },
-            "right": {
-              "en": "दश",
-              "hi": "दश"
-            },
-            "why": {
-              "en": "दश means 10.",
-              "hi": "दश का अर्थ १० है।"
-            }
-          }
-        ]
-      },
-      "steps": [
+     "kind": "do",
+     "target": "left:n3",
+     "then": "right:n3",
+     "expect": "matched:n3",
+     "say": {
+      "en": "Tap ३, then the word for it.",
+      "hi": "३ दबाओ, फिर उसका शब्द।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:n4",
+     "then": "right:n4",
+     "expect": "matched:n4",
+     "say": {
+      "en": "Tap ४, then the word for it.",
+      "hi": "४ दबाओ, फिर उसका शब्द।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:n5",
+     "then": "right:n5",
+     "expect": "matched:n5",
+     "say": {
+      "en": "Tap ५, then the word for it.",
+      "hi": "५ दबाओ, फिर उसका शब्द।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:n6",
+     "then": "right:n6",
+     "expect": "matched:n6",
+     "say": {
+      "en": "Tap ६, then the word for it.",
+      "hi": "६ दबाओ, फिर उसका शब्द।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The counting words one to six are एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्. एकम् is one, द्वे is two, and from three on the word is neuter: त्रीणि, चत्वारि.",
+      "hi": "एक से छह तक के गिनती-शब्द हैं एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्। एकम् एक है, द्वे दो है, और तीन से आगे शब्द नपुंसक होता है: त्रीणि, चत्वारि।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word means three?",
+        "hi": "कौन-सा शब्द तीन का है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "left:n1",
-          "expect": "matched:n1",
-          "say": {
-            "en": "Tap 1, then tap the card that goes with it.",
-            "hi": "१ छुओ, फिर उसके साथ जाने वाला कार्ड छुओ।"
-          }
+         "en": "त्रीणि",
+         "hi": "त्रीणि"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "What is \"five\" in Sanskrit?",
-            "hi": "पाँच को संस्कृत में क्या कहते हैं?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "पञ्च",
-              "hi": "पञ्च"
-            },
-            {
-              "id": "b",
-              "en": "षट्",
-              "hi": "षट्"
-            },
-            {
-              "id": "c",
-              "en": "सप्त",
-              "hi": "सप्त"
-            }
-          ],
-          "answer": "a"
+         "en": "द्वे",
+         "hi": "द्वे"
         },
         {
-          "kind": "do",
-          "target": "left:n10",
-          "expect": "all-matched",
-          "say": {
-            "en": "Now match all the rest of the cards.",
-            "hi": "अब बाकी सारे कार्ड भी मिलाओ।"
-          }
+         "en": "चत्वारि",
+         "hi": "चत्वारि"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "The Sanskrit counting words are एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्, सप्त, अष्ट, नव, दश. From पञ्च (5) upwards the word is the same for any noun, but for 1 to 4 the word changes with gender.",
-            "hi": "संस्कृत की गिनती है: एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्, सप्त, अष्ट, नव, दश। पञ्च (5) से आगे संख्या-शब्द हर संज्ञा के लिए एक-सा रहता है, पर 1 से 4 तक लिङ्ग के अनुसार बदलता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which word means 8?",
-                "hi": "कौन-सा शब्द 8 है?"
-              },
-              "options": [
-                "अष्ट",
-                "नव",
-                "सप्त"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "अष्ट is eight.",
-                "hi": "अष्ट आठ है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "नव is nine.",
-                  "hi": "नव नौ है।"
-                },
-                {
-                  "en": "सप्त is seven.",
-                  "hi": "सप्त सात है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "दश means:",
-                "hi": "दश का अर्थ है:"
-              },
-              "options": [
-                "10",
-                "6",
-                "9"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "दश is ten.",
-                "hi": "दश दस है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "षट् is six.",
-                  "hi": "षट् छह है।"
-                },
-                {
-                  "en": "नव is nine.",
-                  "hi": "नव नौ है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Count the fingers on your hands in Sanskrit, from एकम् to दश.",
-            "hi": "अपनी उँगलियाँ संस्कृत में एकम् से दश तक गिनो।"
-          }
+         "en": "षट्",
+         "hi": "षट्"
         }
-      ]
-    },
-    {
-      "id": "c06-sanskrit-fsde1-ch05-order",
-      "topic": "5.1",
-      "template": "sequence",
-      "title": {
-        "en": "Put the counting words in order",
-        "hi": "गिनती के शब्द क्रम में लगाओ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "s1",
-            "text": {
-              "en": "एकम्",
-              "hi": "एकम्"
-            }
-          },
-          {
-            "id": "s2",
-            "text": {
-              "en": "द्वे",
-              "hi": "द्वे"
-            }
-          },
-          {
-            "id": "s3",
-            "text": {
-              "en": "त्रीणि",
-              "hi": "त्रीणि"
-            }
-          },
-          {
-            "id": "s4",
-            "text": {
-              "en": "चत्वारि",
-              "hi": "चत्वारि"
-            }
-          },
-          {
-            "id": "s5",
-            "text": {
-              "en": "पञ्च",
-              "hi": "पञ्च"
-            }
-          },
-          {
-            "id": "s6",
-            "text": {
-              "en": "षट्",
-              "hi": "षट्"
-            }
-          },
-          {
-            "id": "s7",
-            "text": {
-              "en": "सप्त",
-              "hi": "सप्त"
-            }
-          },
-          {
-            "id": "s8",
-            "text": {
-              "en": "अष्ट",
-              "hi": "अष्ट"
-            }
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 0,
+       "why": {
+        "en": "त्रीणि is three.",
+        "hi": "त्रीणि तीन है।"
+       },
+       "wrong": [
+        "",
         {
-          "kind": "do",
-          "target": "item:s1",
-          "expect": "placed:s1",
-          "say": {
-            "en": "Tap the card that comes FIRST, then tap place 1.",
-            "hi": "जो कार्ड सबसे पहले आता है उसे छुओ, फिर स्थान 1 छुओ।"
-          }
+         "en": "द्वे is two.",
+         "hi": "द्वे दो है।"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "What comes just after पञ्च (5)?",
-            "hi": "पञ्च (5) के ठीक बाद क्या आता है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "षट्",
-              "hi": "षट्"
-            },
-            {
-              "id": "b",
-              "en": "अष्ट",
-              "hi": "अष्ट"
-            },
-            {
-              "id": "c",
-              "en": "द्वे",
-              "hi": "द्वे"
-            }
-          ],
-          "answer": "a"
+         "en": "चत्वारि is four.",
+         "hi": "चत्वारि चार है।"
         },
         {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Fill all the places in order, then press Check.",
-            "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The order is एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्, सप्त, अष्ट. Saying it often, like the counting song, helps you remember.",
-            "hi": "क्रम है: एकम्, द्वे, त्रीणि, चत्वारि, पञ्च, षट्, सप्त, अष्ट। गिनती के गीत की तरह बार-बार बोलने से याद रहता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "What comes between त्रीणि (3) and पञ्च (5)?",
-                "hi": "त्रीणि (3) और पञ्च (5) के बीच क्या आता है?"
-              },
-              "options": [
-                "चत्वारि",
-                "षट्",
-                "द्वे"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "चत्वारि is four.",
-                "hi": "चत्वारि चार है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "षट् is after पञ्च.",
-                  "hi": "षट् तो पञ्च के बाद आता है।"
-                },
-                {
-                  "en": "द्वे is before त्रीणि.",
-                  "hi": "द्वे तो त्रीणि से पहले आता है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Which is the biggest here?",
-                "hi": "यहाँ सबसे बड़ी संख्या कौन-सी है?"
-              },
-              "options": [
-                "अष्ट",
-                "सप्त",
-                "षट्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "अष्ट is eight, the last in this row.",
-                "hi": "अष्ट आठ है, इस पंक्ति में सबसे अन्त में।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "सप्त is seven, one less.",
-                  "hi": "सप्त सात है, एक कम।"
-                },
-                {
-                  "en": "षट् is six, two less.",
-                  "hi": "षट् छह है, दो कम।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Say the words in order with your eyes closed.",
-            "hi": "आँखें बंद करके शब्द क्रम से बोलो।"
-          }
+         "en": "षट् is six.",
+         "hi": "षट् छह है।"
         }
-      ]
-    },
-    {
-      "id": "c06-sanskrit-fsde1-ch05-song",
-      "topic": "5.2",
-      "template": "match",
-      "title": {
-        "en": "Counting things in the song",
-        "hi": "गीत की चीज़ें गिनो"
+       ]
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "eyes",
-            "left": {
-              "en": "Our eyes",
-              "hi": "हमारी आँखें"
-            },
-            "right": {
-              "en": "द्वे",
-              "hi": "द्वे"
-            },
-            "why": {
-              "en": "नयने are two, so द्वे.",
-              "hi": "नयने दो हैं, इसलिए द्वे।"
-            }
-          },
-          {
-            "id": "fing",
-            "left": {
-              "en": "Fingers on one hand",
-              "hi": "एक हाथ की उँगलियाँ"
-            },
-            "right": {
-              "en": "पञ्च",
-              "hi": "पञ्च"
-            },
-            "why": {
-              "en": "Five fingers: पञ्चाङ्गुलयः.",
-              "hi": "पाँच उँगलियाँ: पञ्चाङ्गुलयः।"
-            }
-          },
-          {
-            "id": "face",
-            "left": {
-              "en": "Faces of Kartikeya",
-              "hi": "कार्तिकेय के मुख"
-            },
-            "right": {
-              "en": "षट्",
-              "hi": "षट्"
-            },
-            "why": {
-              "en": "षण्मुख has six faces.",
-              "hi": "षण्मुख के छह मुख हैं।"
-            }
-          },
-          {
-            "id": "week",
-            "left": {
-              "en": "Days in a week",
-              "hi": "सप्ताह के दिन"
-            },
-            "right": {
-              "en": "सप्त",
-              "hi": "सप्त"
-            },
-            "why": {
-              "en": "सप्त वासराः: seven days.",
-              "hi": "सप्त वासराः: सात दिन।"
-            }
-          },
-          {
-            "id": "dig",
-            "left": {
-              "en": "Elephants that hold up the directions",
-              "hi": "दिशाओं को थामने वाले हाथी"
-            },
-            "right": {
-              "en": "अष्ट",
-              "hi": "अष्ट"
-            },
-            "why": {
-              "en": "अष्ट दिग्गजाः: eight.",
-              "hi": "अष्ट दिग्गजाः: आठ।"
-            }
-          },
-          {
-            "id": "plan",
-            "left": {
-              "en": "Planets in the song",
-              "hi": "गीत में ग्रह"
-            },
-            "right": {
-              "en": "नव",
-              "hi": "नव"
-            },
-            "why": {
-              "en": "नव ग्रहाः: nine.",
-              "hi": "नव ग्रहाः: नौ।"
-            }
-          },
-          {
-            "id": "dirs",
-            "left": {
-              "en": "Directions of a house (with up and down)",
-              "hi": "घर की दिशाएँ (ऊपर-नीचे सहित)"
-            },
-            "right": {
-              "en": "दश",
-              "hi": "दश"
-            },
-            "why": {
-              "en": "दश दिशाः: ten.",
-              "hi": "दश दिशाः: दस।"
-            }
-          }
-        ]
-      },
-      "steps": [
+      {
+       "q": {
+        "en": "A child says पञ्च for four. What went wrong?",
+        "hi": "एक बच्चा चार के लिए पञ्च कहता है। क्या ग़लत हुआ?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "left:eyes",
-          "expect": "matched:eyes",
-          "say": {
-            "en": "Tap Our eyes, then tap the card that goes with it.",
-            "hi": "हमारी आँखें छुओ, फिर उसके साथ जाने वाला कार्ड छुओ।"
-          }
+         "en": "Nothing, पञ्च is four",
+         "hi": "कुछ नहीं, पञ्च चार है"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "How many days are in a week, in Sanskrit?",
-            "hi": "सप्ताह में कितने दिन हैं, संस्कृत में?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "सप्त",
-              "hi": "सप्त"
-            },
-            {
-              "id": "b",
-              "en": "अष्ट",
-              "hi": "अष्ट"
-            },
-            {
-              "id": "c",
-              "en": "नव",
-              "hi": "नव"
-            }
-          ],
-          "answer": "a"
+         "en": "पञ्च is five; four is चत्वारि",
+         "hi": "पञ्च पाँच है; चार चत्वारि है"
         },
         {
-          "kind": "do",
-          "target": "left:dirs",
-          "expect": "all-matched",
-          "say": {
-            "en": "Now match all the rest of the cards.",
-            "hi": "अब बाकी सारे कार्ड भी मिलाओ।"
-          }
+         "en": "पञ्च is six",
+         "hi": "पञ्च छह है"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "The counting song counts things around us: two eyes, five fingers, seven days, eight direction-elephants, nine planets, ten directions. Numbers are everywhere in the world.",
-            "hi": "गिनती के गीत में हमारे आसपास की चीज़ें गिनी गई हैं: दो आँखें, पाँच उँगलियाँ, सात दिन, आठ दिग्गज, नौ ग्रह, दस दिशाएँ। संख्याएँ हर जगह हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "How many planets does the song mention?",
-                "hi": "गीत में कितने ग्रह बताए हैं?"
-              },
-              "options": [
-                "नव",
-                "सप्त",
-                "दश"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "नव ग्रहाः, nine.",
-                "hi": "नव ग्रहाः, नौ।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "सप्त is the days of the week.",
-                  "hi": "सप्त सप्ताह के दिन हैं।"
-                },
-                {
-                  "en": "दश is the directions of a house.",
-                  "hi": "दश घर की दिशाएँ हैं।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "द्वे नयने: how many eyes?",
-                "hi": "द्वे नयने: कितनी आँखें?"
-              },
-              "options": [
-                "two",
-                "one",
-                "three"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "द्वे is two.",
-                "hi": "द्वे दो है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "One eye would be एकं नयनम्.",
-                  "hi": "एक आँख होती तो एकं नयनम्।"
-                },
-                {
-                  "en": "Three would be त्रीणि.",
-                  "hi": "तीन होते तो त्रीणि।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Count three more things in your classroom in Sanskrit.",
-            "hi": "कक्षा की तीन और चीज़ें संस्कृत में गिनो।"
-          }
+         "en": "Four is द्वे",
+         "hi": "चार द्वे है"
         }
-      ]
+       ],
+       "answer": 1,
+       "why": {
+        "en": "पञ्च is five, चत्वारि is four.",
+        "hi": "पञ्च पाँच है, चत्वारि चार।"
+       },
+       "wrong": [
+        {
+         "en": "पञ्च is five.",
+         "hi": "पञ्च पाँच है।"
+        },
+        "",
+        {
+         "en": "Six is षट्.",
+         "hi": "छह षट् है।"
+        },
+        {
+         "en": "द्वे is two.",
+         "hi": "द्वे दो है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do the six pairs again in another order.",
+      "hi": "छहों जोड़ियाँ दूसरे क्रम में फिर करो।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch05-teens",
+   "topic": "5.2",
+   "template": "sort",
+   "title": {
+    "en": "Eleven to twenty",
+    "hi": "ग्यारह से बीस तक"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "lo",
+      "label": {
+       "en": "११ to १५",
+       "hi": "११ से १५"
+      }
+     },
+     {
+      "id": "hi",
+      "label": {
+       "en": "१६ to २०",
+       "hi": "१६ से २०"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "t1",
+      "text": {
+       "en": "एकादश",
+       "hi": "एकादश"
+      },
+      "bin": "lo",
+      "why": {
+       "en": "एकादश is 11.",
+       "hi": "एकादश 11 है।"
+      }
+     },
+     {
+      "id": "t2",
+      "text": {
+       "en": "द्वादश",
+       "hi": "द्वादश"
+      },
+      "bin": "lo",
+      "why": {
+       "en": "द्वादश is 12.",
+       "hi": "द्वादश 12 है।"
+      }
+     },
+     {
+      "id": "t3",
+      "text": {
+       "en": "त्रयोदश",
+       "hi": "त्रयोदश"
+      },
+      "bin": "lo",
+      "why": {
+       "en": "त्रयोदश is 13.",
+       "hi": "त्रयोदश 13 है।"
+      }
+     },
+     {
+      "id": "t4",
+      "text": {
+       "en": "चतुर्दश",
+       "hi": "चतुर्दश"
+      },
+      "bin": "lo",
+      "why": {
+       "en": "चतुर्दश is 14.",
+       "hi": "चतुर्दश 14 है।"
+      }
+     },
+     {
+      "id": "t5",
+      "text": {
+       "en": "पञ्चदश",
+       "hi": "पञ्चदश"
+      },
+      "bin": "lo",
+      "why": {
+       "en": "पञ्चदश is 15.",
+       "hi": "पञ्चदश 15 है।"
+      }
+     },
+     {
+      "id": "t6",
+      "text": {
+       "en": "षोडश",
+       "hi": "षोडश"
+      },
+      "bin": "hi",
+      "why": {
+       "en": "षोडश is 16.",
+       "hi": "षोडश 16 है।"
+      }
+     },
+     {
+      "id": "t7",
+      "text": {
+       "en": "सप्तदश",
+       "hi": "सप्तदश"
+      },
+      "bin": "hi",
+      "why": {
+       "en": "सप्तदश is 17.",
+       "hi": "सप्तदश 17 है।"
+      }
+     },
+     {
+      "id": "t8",
+      "text": {
+       "en": "अष्टादश",
+       "hi": "अष्टादश"
+      },
+      "bin": "hi",
+      "why": {
+       "en": "अष्टादश is 18.",
+       "hi": "अष्टादश 18 है।"
+      }
+     },
+     {
+      "id": "t9",
+      "text": {
+       "en": "नवदश",
+       "hi": "नवदश"
+      },
+      "bin": "hi",
+      "why": {
+       "en": "नवदश is 19.",
+       "hi": "नवदश 19 है।"
+      }
+     },
+     {
+      "id": "t10",
+      "text": {
+       "en": "विंशतिः",
+       "hi": "विंशतिः"
+      },
+      "bin": "hi",
+      "why": {
+       "en": "विंशतिः is 20.",
+       "hi": "विंशतिः 20 है।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "5.1",
-      "use": "Opens the chapter",
-      "shows": "A classroom of Indian children raising hands to be counted, seen from behind",
-      "view": "Wide 16:9",
-      "right": "Clearly countable group",
-      "avoid": "Faces"
+     "kind": "predict",
+     "say": {
+      "en": "एकादश starts like एक. Which number is it?",
+      "hi": "एकादश एक जैसा शुरू होता है। यह कौन संख्या है?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "११",
+       "hi": "११"
+      },
+      {
+       "id": "1",
+       "en": "१",
+       "hi": "१"
+      },
+      {
+       "id": "2",
+       "en": "१०",
+       "hi": "१०"
+      }
+     ],
+     "answer": "0"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "5.1",
-      "use": "Counting objects",
-      "shows": "Sets of 1 to 10 identical pencils, each set a separate cut-out",
-      "view": "Top-down, even spacing",
-      "right": "Exact counts",
-      "avoid": "Text"
+     "kind": "do",
+     "target": "card:t1",
+     "then": "bin:lo",
+     "expect": "correct:t1",
+     "say": {
+      "en": "Tap एकादश, then its bin.",
+      "hi": "एकादश दबाओ, फिर उसका खाना।"
+     }
     },
     {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "5.2",
-      "use": "Seven days",
-      "shows": "A wall calendar-like row of seven different coloured pots on a shelf",
-      "view": "Front, even light",
-      "right": "Exactly seven",
-      "avoid": "Text"
+     "kind": "explain",
+     "say": {
+      "en": "The teens are made on the same pattern: एकादश, द्वादश, त्रयोदश, चतुर्दश, पञ्चदश, then षोडश, सप्तदश, अष्टादश, नवदश, and twenty is विंशतिः.",
+      "hi": "दस से बीस तक वही ढाँचा चलता है: एकादश, द्वादश, त्रयोदश, चतुर्दश, पञ्चदश, फिर षोडश, सप्तदश, अष्टादश, नवदश, और बीस विंशतिः है।"
+     }
     },
     {
-      "n": 4,
-      "kind": "OBJ",
-      "topic": "5.2",
-      "use": "Nine planets",
-      "shows": "Nine coloured balls of different sizes arranged in a row",
-      "view": "Front view",
-      "right": "Exactly nine",
-      "avoid": "Text"
+     "kind": "do",
+     "target": "card:t3",
+     "then": "bin:lo",
+     "expect": "correct:t3",
+     "say": {
+      "en": "Tap त्रयोदश, then its bin.",
+      "hi": "त्रयोदश दबाओ, फिर उसका खाना।"
+     }
     },
     {
-      "n": 5,
-      "kind": "DIA",
-      "topic": "5.2",
-      "use": "Compass base",
-      "shows": "A clean ten-direction compass frame with a house in the centre",
-      "view": "Flat, white",
-      "right": "Eight horizontal plus up and down arrows",
-      "avoid": "Words"
+     "kind": "do",
+     "target": "card:t6",
+     "then": "bin:hi",
+     "expect": "correct:t6",
+     "say": {
+      "en": "Tap षोडश, then its bin.",
+      "hi": "षोडश दबाओ, फिर उसका खाना।"
+     }
     },
     {
-      "n": 6,
-      "kind": "SCN",
-      "topic": "5.3",
-      "use": "Attendance",
-      "shows": "A teacher checking a class register at a desk, back view",
-      "view": "Eye level",
-      "right": "Register is blank",
-      "avoid": "Names"
+     "kind": "do",
+     "target": "card:t10",
+     "then": "bin:hi",
+     "expect": "correct:t10",
+     "say": {
+      "en": "Tap विंशतिः, then its bin.",
+      "hi": "विंशतिः दबाओ, फिर उसका खाना।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Now put every card in its bin.",
+      "hi": "अब हर कार्ड को उसके खाने में डालो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word is thirteen?",
+        "hi": "कौन-सा शब्द तेरह है?"
+       },
+       "options": [
+        {
+         "en": "त्रयोदश",
+         "hi": "त्रयोदश"
+        },
+        {
+         "en": "त्रिंशत्",
+         "hi": "त्रिंशत्"
+        },
+        {
+         "en": "द्वादश",
+         "hi": "द्वादश"
+        },
+        {
+         "en": "चतुर्दश",
+         "hi": "चतुर्दश"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "त्रयोदश is thirteen.",
+        "hi": "त्रयोदश तेरह है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "त्रिंशत् is thirty.",
+         "hi": "त्रिंशत् तीस है।"
+        },
+        {
+         "en": "द्वादश is twelve.",
+         "hi": "द्वादश बारह है।"
+        },
+        {
+         "en": "चतुर्दश is fourteen.",
+         "hi": "चतुर्दश चौदह है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What is twenty called?",
+        "hi": "बीस को क्या कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "विंशतिः",
+         "hi": "विंशतिः"
+        },
+        {
+         "en": "नवदश",
+         "hi": "नवदश"
+        },
+        {
+         "en": "पञ्चदश",
+         "hi": "पञ्चदश"
+        },
+        {
+         "en": "अष्टादश",
+         "hi": "अष्टादश"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "विंशतिः is twenty.",
+        "hi": "विंशतिः बीस है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "नवदश is nineteen.",
+         "hi": "नवदश उन्नीस है।"
+        },
+        {
+         "en": "पञ्चदश is fifteen.",
+         "hi": "पञ्चदश पंद्रह है।"
+        },
+        {
+         "en": "अष्टादश is eighteen.",
+         "hi": "अष्टादश अठारह है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put the rest of the cards in their bins.",
+      "hi": "बाकी कार्ड अपने खानों में रखो।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch05-sentence",
+   "topic": "5.3",
+   "template": "match",
+   "title": {
+    "en": "How many? Count in a sentence",
+    "hi": "कितने? वाक्य में गिनो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "s1",
+      "left": {
+       "en": "मम हस्ते ... अङ्गुलयः",
+       "hi": "मम हस्ते ... अङ्गुलयः"
+      },
+      "right": {
+       "en": "पञ्च",
+       "hi": "पञ्च"
+      },
+      "why": {
+       "en": "my hand has five fingers: मम हस्ते पञ्च अङ्गुलयः.",
+       "hi": "my hand has five fingers: मम हस्ते पञ्च अङ्गुलयः।"
+      }
+     },
+     {
+      "id": "s2",
+      "left": {
+       "en": "सप्ताहे ... वासराः",
+       "hi": "सप्ताहे ... वासराः"
+      },
+      "right": {
+       "en": "सप्त",
+       "hi": "सप्त"
+      },
+      "why": {
+       "en": "a week has seven days: सप्ताहे सप्त वासराः.",
+       "hi": "a week has seven days: सप्ताहे सप्त वासराः।"
+      }
+     },
+     {
+      "id": "s3",
+      "left": {
+       "en": "गगने ... ग्रहाः",
+       "hi": "गगने ... ग्रहाः"
+      },
+      "right": {
+       "en": "नव",
+       "hi": "नव"
+      },
+      "why": {
+       "en": "the sky has nine planets: गगने नव ग्रहाः.",
+       "hi": "the sky has nine planets: गगने नव ग्रहाः।"
+      }
+     },
+     {
+      "id": "s4",
+      "left": {
+       "en": "व्याकरणे ... वचनानि",
+       "hi": "व्याकरणे ... वचनानि"
+      },
+      "right": {
+       "en": "त्रीणि",
+       "hi": "त्रीणि"
+      },
+      "why": {
+       "en": "grammar has three numbers: व्याकरणे त्रीणि वचनानि.",
+       "hi": "grammar has three numbers: व्याकरणे त्रीणि वचनानि।"
+      }
+     },
+     {
+      "id": "s5",
+      "left": {
+       "en": "पूर्वाद्या ... दिशः",
+       "hi": "पूर्वाद्या ... दिशः"
+      },
+      "right": {
+       "en": "दश",
+       "hi": "दश"
+      },
+      "why": {
+       "en": "there are ten directions: पूर्वाद्या दश दिशः.",
+       "hi": "there are ten directions: पूर्वाद्या दश दिशः।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In मम हस्ते पञ्च अङ्गुलयः, which word tells how many?",
+      "hi": "मम हस्ते पञ्च अङ्गुलयः में कौन शब्द बताता है कि कितने हैं?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "पञ्च",
+       "hi": "पञ्च"
+      },
+      {
+       "id": "1",
+       "en": "हस्ते",
+       "hi": "हस्ते"
+      },
+      {
+       "id": "2",
+       "en": "अङ्गुलयः",
+       "hi": "अङ्गुलयः"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "left:s1",
+     "then": "right:s1",
+     "expect": "matched:s1",
+     "say": {
+      "en": "Tap the sentence, then the number that fills it.",
+      "hi": "वाक्य दबाओ, फिर वह संख्या जो उसमें आती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:s2",
+     "then": "right:s2",
+     "expect": "matched:s2",
+     "say": {
+      "en": "Tap the sentence, then the number that fills it.",
+      "hi": "वाक्य दबाओ, फिर वह संख्या जो उसमें आती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:s3",
+     "then": "right:s3",
+     "expect": "matched:s3",
+     "say": {
+      "en": "Tap the sentence, then the number that fills it.",
+      "hi": "वाक्य दबाओ, फिर वह संख्या जो उसमें आती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:s4",
+     "then": "right:s4",
+     "expect": "matched:s4",
+     "say": {
+      "en": "Tap the sentence, then the number that fills it.",
+      "hi": "वाक्य दबाओ, फिर वह संख्या जो उसमें आती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:s5",
+     "then": "right:s5",
+     "expect": "matched:s5",
+     "say": {
+      "en": "Tap the sentence, then the number that fills it.",
+      "hi": "वाक्य दबाओ, फिर वह संख्या जो उसमें आती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The number goes with the thing counted: पञ्च अङ्गुलयः, सप्त वासराः, नव ग्रहाः, त्रीणि वचनानि, दश दिशः.",
+      "hi": "संख्या उसी चीज़ के साथ आती है जो गिनी जा रही है: पञ्च अङ्गुलयः, सप्त वासराः, नव ग्रहाः, त्रीणि वचनानि, दश दिशः।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many days are in a week?",
+        "hi": "एक सप्ताह में कितने दिन हैं?"
+       },
+       "options": [
+        {
+         "en": "सप्त",
+         "hi": "सप्त"
+        },
+        {
+         "en": "नव",
+         "hi": "नव"
+        },
+        {
+         "en": "पञ्च",
+         "hi": "पञ्च"
+        },
+        {
+         "en": "दश",
+         "hi": "दश"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "सप्त वासराः, seven days.",
+        "hi": "सप्त वासराः, सात दिन।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "नव is nine, the planets.",
+         "hi": "नव नौ है, ग्रह।"
+        },
+        {
+         "en": "पञ्च is five, the fingers.",
+         "hi": "पञ्च पाँच है, अङ्गुलियाँ।"
+        },
+        {
+         "en": "दश is ten, the directions.",
+         "hi": "दश दश है, दिशाएँ।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many numbers does grammar have?",
+        "hi": "व्याकरण में कितने वचन हैं?"
+       },
+       "options": [
+        {
+         "en": "त्रीणि",
+         "hi": "त्रीणि"
+        },
+        {
+         "en": "पञ्च",
+         "hi": "पञ्च"
+        },
+        {
+         "en": "सप्त",
+         "hi": "सप्त"
+        },
+        {
+         "en": "नव",
+         "hi": "नव"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "त्रीणि वचनानि, three numbers.",
+        "hi": "त्रीणि वचनानि, तीन वचन।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पञ्च is five.",
+         "hi": "पञ्च पाँच है।"
+        },
+        {
+         "en": "सप्त is seven.",
+         "hi": "सप्त सात है।"
+        },
+        {
+         "en": "नव is nine.",
+         "hi": "नव नौ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do the five pairs again in another order.",
+      "hi": "पाँचों जोड़ियाँ दूसरे क्रम में फिर करो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "5.1",
+   "use": "Opens the chapter",
+   "shows": "A classroom of children counting together aloud, one finger raised",
+   "view": "Wide 16:9",
+   "right": "Children counting in a circle",
+   "avoid": "Faces"
+  },
+  {
+   "n": 2,
+   "kind": "SCN",
+   "topic": "5.2",
+   "use": "Shows the teens",
+   "shows": "A calendar page with the days numbered and a week of seven squares",
+   "view": "Wide 16:9",
+   "right": "Numbers only, no brand",
+   "avoid": "Text in the image"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "5.3",
+   "use": "Counting things",
+   "shows": "A hand with five fingers, nine small planets in a row, ten arrows pointing in ten directions",
+   "view": "Wide 16:9",
+   "right": "Each group countable at a glance",
+   "avoid": "Faces"
+  }
+ ]
 }

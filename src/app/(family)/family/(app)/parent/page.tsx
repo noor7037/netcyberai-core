@@ -2,7 +2,7 @@ import { familyClaims } from '@/lib/family/db';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ChapterRequestPanel } from '@/components/family/ChapterRequestPanel';
-import { ChildSyllabusEditor } from '@/components/family/ChildSyllabusEditor';
+import { ChildSyllabusEditor } from '@/components/family/parent/LazyLearning';
 import { listRequests, readSourceModes } from '@/lib/family/chapter-requests';
 import { FamIcon } from '@/components/family/FamIcon';
 import { GateFrame } from '@/components/family/GateFrame';
@@ -18,7 +18,10 @@ import { NotifySection } from '@/components/family/NotifySection';
 import { vapidPublicKey } from '@/lib/family/web-push';
 import { SchoolSection } from '@/components/family/SchoolSection';
 import { SCHOOL_FEES_KEYS } from '@/lib/family/school-fees-words';
-import { activeLinks, linkedSchool, notifyOff, schoolOverview } from '@/lib/family/school';
+import { activeLinks, linkedSchool, notifyOff, schoolOverview, studyBrainFor } from '@/lib/family/school';
+import { StudyPrioritiesSection, type PriorityChild } from '@/components/family/StudyPrioritiesSection';
+import { STUDY_PRIORITY_KEYS } from '@/lib/family/study-priority-words';
+import { listPriorities } from '@/lib/family/study-priorities';
 import { PinGate } from '@/components/family/PinGate';
 import { TutorToday, type TutorTodayRow } from '@/components/family/TutorToday';
 import { tutorDay } from '@/lib/family/tutor-meter';
@@ -39,10 +42,12 @@ import { readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { focusTimeLabel, parentFocus } from '@/lib/family/focus';
 import { focusOnPlay } from '@/lib/family/focus-play';
 import { parentHabit } from '@/lib/family/habit';
-import { consentsToRenew } from '@/lib/family/consent';
+import { answeredPurposes, consentsToRenew } from '@/lib/family/consent';
 import { familyPageRead, requireFamilyPage } from '@/lib/family/server';
 import { indiaDate } from '@/lib/time/india';
 import { familyStates } from '@/lib/family/states';
+import { AssistantLogo } from '@/components/mcp/AssistantLogo';
+import { ASSISTANTS } from '@/lib/mcp/assistant-names';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
 
@@ -55,6 +60,7 @@ const GATE_KEYS: MessageKey[] = [
   'fam.err.email_unavailable', 'fam.err.network', 'fam.err.no_pin', 'fam.err.not_signed_in',
 ];
 const PLAN_KEYS: MessageKey[] = [
+  'fam.homePlan.allNights',
   'fam.homePlan.title', 'fam.homePlan.lead', 'fam.homePlan.notes', 'fam.homePlan.notesHelp', 'fam.homePlan.subject', 'fam.homePlan.chosen', 'fam.homePlan.make',
   'fam.homePlan.noTopics', 'fam.homePlan.errTopics', 'fam.homePlan.errNote', 'fam.homePlan.night', 'fam.homePlan.done', 'fam.homePlan.tonight',
   'fam.homePlan.yourNotes', 'fam.homePlan.stop', 'fam.homePlan.stopNote', 'fam.homePlan.stopYes', 'fam.homePlan.ask', 'fam.homePlan.asked',
@@ -69,17 +75,18 @@ const NOTIFY_KEYS: MessageKey[] = [
   'fam.push.title', 'fam.push.unsupported', 'fam.push.blocked', 'fam.push.isOn', 'fam.push.turnOn', 'fam.push.turnOff',
 ];
 const AREA_KEYS: MessageKey[] = [
+  'fam.notify.on', 'fam.notify.off',
   'fam.parent.title', 'fam.parent.back', 'fam.parent.children', 'fam.parent.edit', 'fam.parent.childSaved', 'fam.parent.remove', 'fam.parent.removeConfirm', 'fam.parent.removeYes',
   'fam.parent.answersShow', 'fam.parent.answersNone', 'fam.parent.answerRight', 'fam.parent.answerWrong', 'fam.parent.delete', 'fam.parent.deleteAll',
   'fam.parent.privacy', 'fam.parent.privacyIntro',
-  'fam.parent.tab.learning', ...PARENT_APP_KEYS,
+  'fam.parent.tab.learning', 'fam.parent.tab.account', 'fam.parent.view.settings', 'fam.notify.center.title', ...PARENT_APP_KEYS,
   'fam.parent.needs.title', 'fam.parent.needs.none', 'fam.parent.needs.open', 'fam.parent.needs.requestsDeclined', 'fam.parent.needs.requestsOpen', 'fam.parent.needs.renew', 'fam.parent.needs.consent', 'fam.parent.needs.meeting',
   'fam.parent.learningEmpty', 'fam.parent.goChildren',
   ...SCHOOL_PTM_KEYS,
   'fam.school.title', 'fam.school.lead', 'fam.school.code', 'fam.school.another', 'fam.school.codeHelp', 'fam.school.connect', 'fam.school.badCode', 'fam.school.tooMany', 'fam.school.connected', 'fam.school.noChildren', 'fam.school.today', 'fam.school.homework', 'fam.school.homeworkNone', 'fam.school.homeworkDue', 'fam.school.homeworkDone', 'fam.school.notices', 'fam.school.noticesNone', 'fam.school.noticeSent', 'fam.school.events', 'fam.school.eventsNone', 'fam.school.eventCancelled', 'fam.school.timetable', 'fam.school.timetableNone', 'fam.school.results', 'fam.school.resultsNone', 'fam.school.resultPublished', 'fam.school.resultOverall', 'fam.school.resultRemark', 'fam.school.resultNotComplete', 'fam.rc.title', 'fam.rc.get', 'fam.rc.getFor', 'fam.rc.notYet', 'fam.w21m4.pb', 'fam.w21m4.mi', 'fam.marks.open', 'fam.marks.openSubject', 'fam.schoolProgress.open', 'fam.marks.timetable', 'fam.marks.timetableNone', 'fam.marks.seat', 'fam.school.pulse', 'fam.school.pulseNone', 'fam.school.pulseFor', 'fam.school.pulseUnderstood', 'fam.school.pulseNeedsHelp', 'fam.school.pulseAnswered', 'fam.school.pulseHelpNote', 'fam.school.pulseReadOnly', 'fam.school.pulseClosed', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none', 'fam.school.present', 'fam.school.due', 'fam.school.whichChild', 'fam.school.notLinked', 'fam.school.awaiting', 'fam.school.addChildFirst', 'fam.school.saveError', 'fam.school.saved', 'fam.school.save', 'fam.school.disconnect', 'fam.school.disconnectNote', 'fam.school.disconnectYes', 'fam.consent.more', 'fam.parent.withdrawNote',
   ...SCHOOL_CERTIFICATE_KEYS,
   'fam.school.title', 'fam.school.lead', 'fam.school.code', 'fam.school.another', 'fam.school.codeHelp', 'fam.school.connect', 'fam.school.badCode', 'fam.school.tooMany', 'fam.school.connected', 'fam.school.noChildren', 'fam.school.today', 'fam.school.homework', 'fam.school.homeworkNone', 'fam.school.homeworkDue', 'fam.school.homeworkDone', 'fam.school.notices', 'fam.school.noticesNone', 'fam.school.noticeSent', 'fam.school.events', 'fam.school.eventsNone', 'fam.school.eventCancelled', 'fam.school.timetable', 'fam.school.timetableNone', 'fam.school.results', 'fam.school.resultsNone', 'fam.school.resultPublished', 'fam.school.resultOverall', 'fam.school.resultRemark', 'fam.school.resultNotComplete', 'fam.rc.title', 'fam.rc.get', 'fam.rc.getFor', 'fam.rc.notYet', 'fam.marks.open', 'fam.marks.openSubject', 'fam.schoolProgress.open', 'fam.marks.timetable', 'fam.marks.timetableNone', 'fam.marks.seat', 'fam.school.pulse', 'fam.school.pulseNone', 'fam.school.pulseFor', 'fam.school.pulseUnderstood', 'fam.school.pulseNeedsHelp', 'fam.school.pulseAnswered', 'fam.school.pulseHelpNote', 'fam.school.pulseReadOnly', 'fam.school.pulseClosed', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none', 'fam.school.present', 'fam.school.due', 'fam.school.whichChild', 'fam.school.notLinked', 'fam.school.awaiting', 'fam.school.addChildFirst', 'fam.school.saveError', 'fam.school.saved', 'fam.school.save', 'fam.school.disconnect', 'fam.school.disconnectNote', 'fam.school.disconnectYes', 'fam.consent.more', 'fam.parent.withdrawNote',
-  'fam.consent.short.study_core', 'fam.consent.short.english_programme', 'fam.consent.short.photo_input', 'fam.consent.short.voice_practice', 'fam.consent.short.offers',
+  'fam.consent.short.study_core', 'fam.consent.short.english_programme', 'fam.consent.short.photo_input', 'fam.consent.short.voice_practice', 'fam.consent.short.offers', 'fam.consent.short.school_link', 'fam.parent.needs.schoolLink', 'fam.parent.needs.yes', 'fam.parent.needs.notNow',
   'fam.parent.language', 'fam.parent.signOutTitle', 'fam.parent.signOut', 'fam.parent.signOutAll', 'fam.parent.deleteAccount', 'fam.parent.deleteAccountLead',
   'fam.parent.deleteAccountWord', 'fam.parent.deleteAccountYes', 'fam.consent.purpose.study_core', 'fam.class.label', 'fam.class.nursery', 'fam.class.lkg', 'fam.class.ukg', 'fam.common.cancel', 'fam.lang.label',
   ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.parent.ov.title', 'fam.parent.ov.from', 'fam.parent.ov.attendance', 'fam.parent.ov.attendanceNone', 'fam.parent.ov.fees', 'fam.parent.ov.feesNone', 'fam.parent.ov.results', 'fam.parent.ov.resultsNone', 'fam.parent.ov.homework', 'fam.parent.ov.homeworkNone',
@@ -180,6 +187,7 @@ export default async function FamilyParentPage() {
   const habit = switches && switchOn(switches, 'habit') ? await familyPageRead(page, (db) => Promise.all(page.children.map((c) => parentHabit(db, page.session.accountId, c.childId, indiaDate(), lang)))) : null;
   // Your school (C230-AA): each active link read as the guardian; a link the school has closed meanwhile is not shown.
   const links = await familyPageRead(page, (db) => activeLinks(db, page.session.accountId));
+  const schoolAnswered = links.length > 0 && (await familyPageRead(page, (db) => answeredPurposes(db, page.session.accountId))).has('school_link');
   // Children's own phones (M2b-2, C342).
   const phones = await familyPageRead(page, (db) => listChildPhones(db, page.session.accountId));
   const phoneLinking = !!switches && switchOn(switches, 'focus_lock');
@@ -254,12 +262,35 @@ export default async function FamilyParentPage() {
     for (const c of page.children) out.push({ childId: c.childId, firstName: c.firstName, autoPlay: (await loadChildSettings(db, page.session.accountId, c.childId)).autoPlay });
     return out;
   });
+  // Slice 3 (docs/48): each child's study priorities and the school's part of the Daily Brain (counts and subject names).
+  const priorityKids: PriorityChild[] = [];
+  if (page.consents.study_core) {
+    const own = await familyPageRead(page, async (db) => {
+      const out: { c: (typeof page.children)[number]; subjects: Subject[]; priorities: Awaited<ReturnType<typeof listPriorities>> }[] = [];
+      for (const c of page.children.filter((k) => !isPrePrimary(k.classLevel))) {
+        out.push({ c, subjects: (await classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream })) as Subject[], priorities: await listPriorities(db, page.session.accountId, c.childId) });
+      }
+      return out;
+    });
+    for (const k of own) {
+      const day = await studyBrainFor(claims, links, k.c.childId).catch(() => null);
+      priorityKids.push({
+        childId: k.c.childId,
+        firstName: k.c.firstName,
+        subjects: k.subjects,
+        priorities: k.priorities,
+        school: day ? { missed: day.missed.length, weak: [...new Set(day.needsWork.map((n) => n.subject))].slice(0, 4) } : null,
+      });
+    }
+  }
   // What needs the parent now (W6-F): one line and one action each.
   const needs: ParentNeed[] = [];
   const declined = own.requests.filter((r) => r.status === 'declined').length;
   const preparing = own.requests.filter((r) => r.status === 'received' || r.status === 'digitizing').length;
   if (!page.consents.study_core) needs.push({ kind: 'consent' });
   if (renew) needs.push({ kind: 'renew' });
+  // C617: a linked family is asked once, Yes / Not now, before the tutor uses school days and marks.
+  if (page.consents.study_core && links.length > 0 && !schoolAnswered) needs.push({ kind: 'school_link' });
   if (declined > 0) needs.push({ kind: 'requests_declined', n: declined });
   if (preparing > 0) needs.push({ kind: 'requests_open', n: preparing });
   for (const c of plans ?? []) if (c.linked && c.plan && !c.plan.followupAsked) needs.push({ kind: 'meeting', name: c.firstName });
@@ -271,6 +302,7 @@ export default async function FamilyParentPage() {
         photo={photo}
         voice={voice}
         offers={{ granted: page.consents.offers }}
+        schoolLink={links.length > 0 ? { granted: page.consents.school_link } : null}
         habit={habit}
         calm={calm}
         weeks={weeks}
@@ -283,27 +315,55 @@ export default async function FamilyParentPage() {
         needs={needs}
         schoolNumbers={schoolOverview(schools, indiaDate())}
         slots={{
-          overview: (
-            <>
-            <TutorToday rows={tutorToday} lang={lang} />
-            {/* S2 (C375): the Learning Vault, each child's questions to the tutor and their files, with a clear. */}
-            {page.children.length > 0 && (
-              <Link href="/family/parent/vault" data-vault-link className="fam-card fam-press flex min-h-[56px] items-center gap-3 bg-white p-4">
-                <span aria-hidden="true" className="fam-chip-icon bg-ink text-white">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="5" width="18" height="15" rx="2" />
-                    <path d="M3 10h18M10 14h4" />
-                  </svg>
+          // 2026-12-16 redesign: the assistant and the Learning Vault on Home, side by side on a wide screen.
+          tools: (
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {/* docs/51 (C635): the parent's own assistant, read only, one child per connection, on its own page. */}
+              <Link href="/family/parent/assistants" data-assistants-link className="fam-card fam-press flex flex-col gap-3 bg-white p-4">
+                <span className="flex items-center gap-2" aria-hidden="true">
+                  {ASSISTANTS.map((a) => (
+                    <span key={a.id} className="flex h-10 w-10 items-center justify-center rounded-full bg-white ring-1 ring-slate/10">
+                      <AssistantLogo id={a.id} className="h-5 w-5" />
+                    </span>
+                  ))}
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-base font-bold text-slate">{t(lang, 'fam.vault.open')}</span>
-                  <span className="text-sm text-slate/80">{t(lang, 'fam.vault.openLead')}</span>
+                <span className="flex items-center gap-3">
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-base font-bold text-slate">{t(lang, 'fam.mcp.title')}</span>
+                    <span className="text-sm text-slate">
+                      {ASSISTANTS.filter((a) => a.status === 'open').map((a, i) => (
+                        <span key={a.id}>
+                          {i > 0 && ', '}
+                          <span data-host>{a.name}</span>
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <FamIcon name="next" className="h-5 w-5 shrink-0 text-slate" />
                 </span>
-                <FamIcon name="next" className="h-5 w-5 shrink-0 text-ink" />
               </Link>
-            )}
-            </>
+              {/* S2 (C375): the Learning Vault, each child's questions to the tutor and their files, with a clear. */}
+              {page.children.length > 0 && (
+                <Link href="/family/parent/vault" data-vault-link className="fam-card fam-press flex flex-col gap-3 bg-white p-4">
+                  <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-lesson-butter text-lesson-butter-deep">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="5" width="18" height="15" rx="2" />
+                      <path d="M3 10h18M10 14h4" />
+                    </svg>
+                  </span>
+                  <span className="flex items-center gap-3">
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-base font-bold text-slate">{t(lang, 'fam.vault.open')}</span>
+                      <span className="text-sm text-slate">{t(lang, 'fam.vault.openLead')}</span>
+                    </span>
+                    <FamIcon name="next" className="h-5 w-5 shrink-0 text-slate" />
+                  </span>
+                </Link>
+              )}
+            </div>
           ),
+          week: <TutorToday rows={tutorToday} lang={lang} />,
+          childSettings: <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />,
           // The phones row shows only when there is something in it.
           children:
             (page.children.length > 0 && (phoneLinking || phones.length > 0)) || focus ? (
@@ -328,20 +388,20 @@ export default async function FamilyParentPage() {
           school: (
             <>
             <SchoolSection w={familyWords(lang, [...AREA_KEYS, ...CHILD_FORM_KEYS, ...SCHOOL_FEES_KEYS])} lang={lang} links={schools} children={page.children.map((c) => ({ childId: c.childId, firstName: c.firstName }))} />
-            {(schools.length > 0 || (plans && plans.length > 0)) && <NotifySection w={familyWords(lang, NOTIFY_KEYS)} off={off} publicKey={vapidPublicKey()} />}
             {plans && plans.length > 0 && <HomePlanSection w={familyWords(lang, PLAN_KEYS)} lang={lang} children={plans} />}
             </>
           ),
-          learning:
-            own.childList.length > 0 || page.children.length > 0 ? (
-              <>
-            {page.children.length > 0 && <AutoPlaySection w={familyWords(lang, AUTOPLAY_KEYS)} children={autoPlay} />}
-            {own.childList.length > 0 && page.consents.study_core && (
-              <ChapterRequestPanel w={familyWords(lang, [...REQUEST_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey)])} childList={own.childList} requests={own.requests} modes={own.modes} />
-            )}
-            {own.childList.length > 0 && <ChildSyllabusEditor w={familyWords(lang, [...SYLLABUS_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.common.cancel'])} childList={own.childList} syllabi={own.syllabi} studyCore={page.consents.study_core} />}
-              </>
-            ) : null,
+          notify: schools.length > 0 || (plans && plans.length > 0) ? <NotifySection w={familyWords(lang, NOTIFY_KEYS)} off={off} publicKey={vapidPublicKey()} /> : null,
+          // One row each on Me (2026-12-16): reading answers aloud, asking for a chapter, and the child's own syllabus.
+          learning: [
+            ...(page.children.length > 0 ? [{ id: 'autoplay', title: t(lang, 'fam.parent.autoPlay.title'), icon: 'chat' as const, body: <AutoPlaySection w={familyWords(lang, AUTOPLAY_KEYS)} children={autoPlay} /> }] : []),
+            ...(own.childList.length > 0 && page.consents.study_core
+              ? [{ id: 'requests', title: t(lang, 'fam.request.title'), icon: 'book' as const, body: <ChapterRequestPanel w={familyWords(lang, [...REQUEST_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey)])} childList={own.childList} requests={own.requests} modes={own.modes} /> }]
+              : []),
+            ...(own.childList.length > 0
+              ? [{ id: 'syllabus', title: t(lang, 'fam.syllabus.title'), icon: 'check' as const, body: <ChildSyllabusEditor w={familyWords(lang, [...SYLLABUS_KEYS, ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.common.cancel'])} childList={own.childList} syllabi={own.syllabi} studyCore={page.consents.study_core} /> }]
+              : []),
+          ],
         }}
       />
     </div>

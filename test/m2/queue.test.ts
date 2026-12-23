@@ -86,6 +86,9 @@ beforeAll(async () => {
     insert into content.topics (version_id, chapter_id, topic_key, position, title_en, source_url, source_page, checked_on) values
       ('${VERSION}', 'c7000000-0000-4000-8000-0000000000d1', '${TOPIC}', 1, 'Rational numbers', 'https://cbseacademic.nic.in/', '4', '2026-10-21'),
       ('${VERSION}', 'c7000000-0000-4000-8000-0000000000d1', '${OTHER_TOPIC}', 2, 'Irrational numbers', 'https://cbseacademic.nic.in/', '4', '2026-10-21');
+    -- Made-up published lesson text: Slice 0 answers a topic live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.mathematics.u1.ch01', 1, 'mathematics', 'CBSE', 9, 'Number System', 'संख्या पद्धति', '{"en": [{"type": "explanation", "title": "Number System", "idea": "Rational numbers can be written as a fraction. Irrational numbers cannot.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${FOUNDER}', '${FOUNDER}', now(), '${FOUNDER}', now());
   `);
   const token = await signAccessToken({ sub: FOUNDER, role: 'super_admin', schoolId: null, membershipId: null, tokenVersion: 0, aal: 'aal2', sessionId: randomUUID() });
   founder = `${ACCESS_COOKIE}=${token}`;
@@ -110,17 +113,20 @@ const asksOf = async (topic = TOPIC) => (await h.db.pg.query(`select asks, statu
 const at = (responseId: string) => ({ params: { responseId } });
 
 describe('counting asks', () => {
-  it('a fresh AI answer adds no ask; each serving from the library adds one', async () => {
+  it('a fresh AI answer adds no ask; each later ask for that topic adds one to the response waiting for review', async () => {
     ai.lines = GOOD.map((g) => JSON.stringify(g));
     const fresh = await understand();
     expect(fresh[0]).toMatchObject({ t: 'meta', cached: false });
     expect(await asksOf()).toEqual({ asks: 0, status: 'ai_made' });
+    // Slice 0: an AI-made response is never served to a family, so each ask is answered live and counted on the one
+    // waiting (Control's queue still sees the most asked first). No second response is kept.
     const callsBefore = ai.calls;
-    expect((await understand())[0]).toMatchObject({ t: 'meta', cached: true, label: 'ai_made' });
+    expect((await understand())[0]).toMatchObject({ t: 'meta', cached: false, label: 'ai_made' });
     expect(await asksOf()).toEqual({ asks: 1, status: 'ai_made' });
     await understand();
     expect(await asksOf()).toEqual({ asks: 2, status: 'ai_made' });
-    expect(ai.calls).toBe(callsBefore);
+    expect(ai.calls).toBe(callsBefore + 2);
+    expect((await h.db.pg.query(`select count(*)::int n from content.responses where topic_key = $1`, [TOPIC])).rows[0].n).toBe(1);
   });
 });
 

@@ -4,7 +4,7 @@ import type { PoolClient } from 'pg';
 import { withGuardianContext, withPlatformService, SchoolLinkGoneError, type FamilyClaims } from '@/lib/auth/db';
 import { writeAuditLog } from '@/lib/audit/log';
 import { loadFamilyHome } from '@/lib/parent-home/home';
-import { CONNECT_CODE_ALPHABET, CONNECT_CODE_DAYS, type LinkedSchool, type PulseAnswer, type SchoolDayMark, type SchoolEvent, type SchoolExamPaper, type SchoolHomework, type SchoolNotice, type SchoolPeriod, type SchoolPulse, type SchoolResult, type FamilyRecognition, type SchoolSyllabus, type SchoolTaught, type SchoolTutors } from '@/lib/contracts/school-link';
+import { CONNECT_CODE_ALPHABET, CONNECT_CODE_DAYS, type LinkedSchool, type PulseAnswer, type SchoolDayMark, type SchoolEvent, type SchoolExamPaper, type SchoolHomework, type SchoolNotice, type SchoolPeriod, type SchoolPulse, type SchoolResult, type FamilyRecognition, type SchoolSyllabus, type SchoolTaught, type SchoolTutors, type SchoolDatedTopic, type SchoolStudyBrain } from '@/lib/contracts/school-link';
 import type { Mark, MarkKind, PaperComponent } from '@/lib/exams/papers';
 import { childResult, type ResultPaper, type Shown } from '@/lib/exams/results';
 import type { GradingScheme } from '@/lib/exams/scheme';
@@ -556,6 +556,49 @@ async function hasOwnResults(db: Sql, studentId: string): Promise<boolean> {
 // What one student's class covered today (C335, L10): the teacher's record, taught or in part, never delayed or not
 // taught, never the teacher's note. In the guardian's session the school's rules (school_link_tonight.sql) let through
 // only the guardian's own consented children's classes; the join keeps it to this child's class and school.
+// Slice 3 (docs/48): the tutor's view of school for one linked child (SchoolStudyBrain), as the guardian, only while the
+// school holds the consent for the child's records; null otherwise. Bounded: 12 missed topics, 15 recent ones.
+export const BRAIN_MISSED_DAYS = 14;
+export const BRAIN_RECENT_DAYS = 7;
+export const BRAIN_NEEDS_WORK_BELOW = 50;
+export async function readStudyBrain(claims: Claims, linkId: string, studentId: string, today = indiaDate()): Promise<SchoolStudyBrain | null> {
+  return withGuardianContext(claims, linkId, async (db, link) => {
+    if (!(await consented(db, link.schoolId, studentId))) return null;
+    const student = (await db.query(`select 1 from students where student_id = $1 and status = 'active'`, [studentId])).rows[0];
+    if (!student) return null;
+    const mark = (await db.query(`select status::text as status from attendance where student_id = $1 and date = $2::date limit 1`, [studentId, today])).rows[0] as { status: string } | undefined;
+    const m = mark?.status === 'on_leave' ? 'leave' : mark?.status;
+    const dated = async (sql: string, params: unknown[]): Promise<SchoolDatedTopic[]> =>
+      ((await db.query(sql, params)).rows as { date: string; subject: string | null; topic: string | null; chapter: string | null }[])
+        .filter((r) => r.subject && r.topic)
+        .map((r) => ({ date: r.date, subject: r.subject as string, topic: r.topic as string, chapter: r.chapter }));
+    // The school's own syllabus topic first (catalogue words), the teacher's typed topic only when none was picked.
+    const TAUGHT = `select p.date::text as date, sub.name as subject, coalesce(u.topic, nullif(btrim(p.topic), '')) as topic, u.chapter
+                      from students s
+                      join syllabus_progress p on p.school_id = s.school_id and p.class_id = s.class_id and p.status in ('taught', 'partial')
+                      left join syllabus_units u on u.school_id = p.school_id and u.unit_id = p.unit_id
+                      left join subjects sub on sub.school_id = p.school_id and sub.subject_id = p.subject_id`;
+    const missed = await dated(
+      `${TAUGHT}
+        join attendance a on a.student_id = s.student_id and a.date = p.date and a.status::text in ('absent', 'leave', 'on_leave')
+       where s.student_id = $1 and p.date < $2::date and p.date >= $2::date - $3::int
+       order by p.date desc, sub.name limit 12`,
+      [studentId, today, BRAIN_MISSED_DAYS]
+    );
+    const recent = await dated(
+      `${TAUGHT}
+       where s.student_id = $1 and p.date < $2::date and p.date >= $2::date - $3::int
+       order by p.date desc, sub.name limit 15`,
+      [studentId, today, BRAIN_RECENT_DAYS]
+    );
+    const results = (await publishedResults(db, studentId)).sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)).slice(0, 2);
+    const needsWork = results.flatMap((r) =>
+      r.subjects.filter((x) => x.percent !== null && x.percent < BRAIN_NEEDS_WORK_BELOW).map((x) => ({ subject: x.name, percent: Math.round(x.percent as number), exam: r.exam, publishedOn: r.publishedOn }))
+    );
+    return { today: { date: today, mark: (m === 'present' || m === 'absent' || m === 'late' || m === 'leave' ? m : null) as SchoolDayMark | null, taught: await taughtToday(db, studentId, today) }, missed, recent, needsWork };
+  });
+}
+
 async function taughtToday(db: Sql, studentId: string, today: string): Promise<SchoolTaught[]> {
   const { rows } = await db.query(
     `select sub.name as subject, coalesce(nullif(btrim(p.topic), ''), u.topic) as topic, u.chapter

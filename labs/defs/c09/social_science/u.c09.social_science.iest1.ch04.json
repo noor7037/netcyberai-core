@@ -30,7 +30,7 @@
    "n": "4.4",
    "title": "Neolithic period in the Indian subcontinent",
    "labs": [
-    "c09-social_science-iest1-ch04-long-road"
+    "c09-social_science-iest1-ch04-subcontinent-sites"
    ],
    "why_no_lab": null
   },
@@ -123,24 +123,24 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which came first in time: a farming village, copper tools, writing, or cities?",
-      "hi": "समय में पहले क्या आया: कृषि गाँव, ताँबे के औज़ार, लेखन या नगर?"
+      "en": "Which came first in time: a farming village, copper tools, or cities?",
+      "hi": "समय में पहले क्या आया: कृषि गाँव, ताँबे के औज़ार या नगर?"
      },
      "options": [
       {
        "id": "village",
-       "en": "A farming village",
-       "hi": "कृषि गाँव"
+       "en": "a farming village",
+       "hi": "एक कृषि गाँव"
       },
       {
        "id": "city",
-       "en": "Cities",
-       "hi": "नगर"
+       "en": "first copper tools",
+       "hi": "ताँबे के औज़ार"
       },
       {
        "id": "write",
-       "en": "Writing",
-       "hi": "लेखन"
+       "en": "the first cities",
+       "hi": "पहले के नगर"
       }
      ],
      "answer": "village"
@@ -215,8 +215,12 @@
          "hi": "7000 ई.पू."
         },
         {
-         "en": "They are the same age",
-         "hi": "दोनों समान पुराने हैं"
+         "en": "5000 BCE",
+         "hi": "5000 ई.पू."
+        },
+        {
+         "en": "3000 BCE",
+         "hi": "3000 ई.पू."
         }
        ],
        "answer": 1,
@@ -231,8 +235,12 @@
         },
         "",
         {
-         "en": "The dates are 4,400 years apart, so they are not the same age.",
-         "hi": "दोनों तारीख़ों में 4,400 वर्ष का अंतर है, इसलिए वे समान पुरानी नहीं हैं।"
+         "en": "5000 BCE is later than 7000 BCE, not earlier.",
+         "hi": "5000 ई.पू. 7000 ई.पू. से बाद है, पहले नहीं।"
+        },
+        {
+         "en": "3000 BCE is later still, so it is the newest of the four.",
+         "hi": "3000 ई.पू. और भी बाद है, यानी चारों में सबसे नया।"
         }
        ]
       }
@@ -285,17 +293,17 @@
      "options": [
       {
        "id": "river",
-       "en": "Near rivers",
-       "hi": "नदियों के पास"
+       "en": "Beside the great rivers",
+       "hi": "बड़ी नदियों के किनारे"
       },
       {
        "id": "desert",
-       "en": "Far from any river",
-       "hi": "किसी नदी से दूर"
+       "en": "Far away from any river",
+       "hi": "किसी भी नदी से बहुत दूर"
       },
       {
        "id": "peak",
-       "en": "On the highest mountain tops",
+       "en": "On the highest mountains",
        "hi": "सबसे ऊँची चोटियों पर"
       }
      ],
@@ -336,25 +344,24 @@
        },
        "options": [
         {
-         "en": "Rich soil, water and easy travel",
-         "hi": "उपजाऊ मिट्टी, पानी और आसान यात्रा"
-        },
-        {
          "en": "Because there were no floods at all",
          "hi": "क्योंकि वहाँ बाढ़ कभी नहीं आती"
         },
         {
          "en": "Because rivers are always dry",
          "hi": "क्योंकि नदियाँ हमेशा सूखी रहती हैं"
+        },
+        {
+         "en": "Rich soil, water and easy travel",
+         "hi": "उपजाऊ मिट्टी, पानी और आसान यात्रा"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Rivers bring fertile silt and water for crops, and they let traders move goods.",
         "hi": "नदियाँ उपजाऊ गाद और फ़सलों के लिए पानी लाती हैं और व्यापारियों को माल ले जाने देती हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "Rivers can flood. People settled there anyway because the benefits were greater.",
          "hi": "नदियों में बाढ़ आ सकती है। लाभ ज़्यादा थे, इसलिए लोग फिर भी वहीं बसे।"
@@ -362,7 +369,8 @@
         {
          "en": "Cities grew beside rivers that carry water, not dry ones.",
          "hi": "नगर पानी ढोने वाली नदियों के पास बसे, सूखी नदियों के पास नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -477,12 +485,12 @@
       {
        "id": "river",
        "en": "Each grew along a great river",
-       "hi": "हर एक किसी बड़ी नदी के किनारे पनपी"
+       "hi": "हर एक बड़ी नदी के किनारे"
       },
       {
        "id": "sea",
        "en": "Each grew on a mountain top",
-       "hi": "हर एक पर्वत की चोटी पर पनपी"
+       "hi": "हर एक पर्वत की चोटी पर"
       },
       {
        "id": "forest",
@@ -536,32 +544,40 @@
        },
        "options": [
         {
+         "en": "Egyptian and Chinese, both old",
+         "hi": "मिस्र और चीन, दोनों पुराने"
+        },
+        {
          "en": "Harappan and Mesopotamian",
          "hi": "हड़प्पा और मेसोपोटामिया"
         },
         {
-         "en": "Egyptian and Chinese",
-         "hi": "मिस्र और चीन"
+         "en": "Chinese and Mesopotamian",
+         "hi": "चीन और मेसोपोटामिया दोनों"
         },
         {
-         "en": "Chinese and Mesopotamian",
-         "hi": "चीन और मेसोपोटामिया"
+         "en": "Egyptian and Mesopotamian",
+         "hi": "मिस्र और मेसोपोटामिया"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "The Indus valley and Mesopotamia were geographically closer, which helped trade and contact.",
         "hi": "सिंधु घाटी और मेसोपोटामिया भौगोलिक रूप से पास थीं, जिससे व्यापार और संपर्क हुआ।"
        },
        "wrong": [
-        "",
         {
          "en": "Egypt and China have little proof of direct contact with the Harappans or with each other.",
          "hi": "मिस्र और चीन के हड़प्पा या आपस में सीधे संपर्क के प्रमाण बहुत कम हैं।"
         },
+        "",
         {
          "en": "China lay far to the east of Mesopotamia, with little direct evidence of contact.",
          "hi": "चीन मेसोपोटामिया से बहुत पूर्व में था, और सीधे संपर्क के प्रमाण कम हैं।"
+        },
+        {
+         "en": "Egypt and Mesopotamia were both river civilisations, but the evidence for heavy trade between them is thin.",
+         "hi": "मिस्र और मेसोपोटामिया दोनों नदी-सभ्यताएँ थीं, पर उनके बीच खूब व्यापार के प्रमाण कम हैं।"
         }
        ]
       }
@@ -721,13 +737,18 @@
      "options": [
       {
        "id": "farm",
-       "en": "Farming",
-       "hi": "खेती"
+       "en": "Farming the land",
+       "hi": "खेती करके जीना"
       },
       {
        "id": "hunt",
-       "en": "Hunting and gathering",
+       "en": "Hunting-gathering",
        "hi": "शिकार और संग्रहण"
+      },
+      {
+       "id": "herd",
+       "en": "Herding animals",
+       "hi": "पशु चराकर जीना"
       }
      ],
      "answer": "farm"
@@ -767,32 +788,40 @@
        },
        "options": [
         {
-         "en": "It changed how people lived: villages, stored food, new tools",
-         "hi": "इसने जीने का तरीका बदल दिया: गाँव, संचित भोजन, नए औज़ार"
+         "en": "It happened in a single day",
+         "hi": "यह एक ही दिन में हुआ था"
         },
         {
-         "en": "It happened in a single day everywhere",
-         "hi": "यह हर जगह एक ही दिन में हुआ"
+         "en": "It changed how people lived",
+         "hi": "इसने लोगों का जीवन बदल दिया"
         },
         {
          "en": "It ended the need for food",
-         "hi": "इससे भोजन की ज़रूरत ख़त्म हो गई"
+         "hi": "इससे खाने की ज़रूरत ख़त्म हो"
+        },
+        {
+         "en": "It changed only what people ate",
+         "hi": "इसने सिर्फ़ खाना बदला है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Settled farming changed work, homes, tools and society, though it spread slowly and at different times in different places.",
         "hi": "बसी खेती ने काम, घर, औज़ार और समाज बदल दिए, हालाँकि यह अलग-अलग जगह अलग समय पर धीरे फैली।"
        },
        "wrong": [
-        "",
         {
          "en": "The chapter says the change did not happen at the same time everywhere.",
          "hi": "अध्याय बताता है कि यह बदलाव हर जगह एक ही समय पर नहीं हुआ।"
         },
+        "",
         {
          "en": "People always need food. Farming only changed how they got it.",
          "hi": "लोगों को हमेशा भोजन चाहिए। खेती ने केवल उसे पाने का तरीका बदला।"
+        },
+        {
+         "en": "Food stayed the centre of life; what changed was where people lived and how they stored it.",
+         "hi": "खाना जीवन का केंद्र रहा; बदला यह कि लोग कहाँ रहते थे और कैसे जमा करते थे।"
         }
        ]
       }
@@ -803,6 +832,243 @@
      "say": {
       "en": "List one thing at home that comes from farming and one that comes from a skill that grew out of surplus food.",
       "hi": "घर की एक चीज़ बताओ जो खेती से आती है और एक ऐसी चीज़ जो अधिशेष भोजन से उपजे किसी कौशल से बनी।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-social_science-iest1-ch04-subcontinent-sites",
+   "topic": "4.4",
+   "template": "match",
+   "title": {
+    "en": "Sites and what they show",
+    "hi": "साइटें और वे क्या दिखाती हैं"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "mehrgarh",
+      "left": {
+       "en": "Mehrgarh",
+       "hi": "मेहरगढ़"
+      },
+      "right": {
+       "en": "Wheat, barley and kept sheep",
+       "hi": "गेहूँ, जौ और पाली भेड़"
+      },
+      "why": {
+       "en": "This Baluchistan village farmed grain and herded animals from about 7000 BCE.",
+       "hi": "बलूचिस्तान का यह गाँव लगभग 7000 ई.पू. से अनाज उगाता और पशु पालता था।"
+      }
+     },
+     {
+      "id": "burzahom",
+      "left": {
+       "en": "Burzahom",
+       "hi": "बुर्ज़होम"
+      },
+      "right": {
+       "en": "Pithouses in a cold valley",
+       "hi": "ठंडी घाटी में गड्ढा-घर"
+      },
+      "why": {
+       "en": "In Kashmir people dug their houses into the ground, which keeps the cold out.",
+       "hi": "कश्मीर में लोगों ने घर ज़मीन में खोदे, जिससे ठंड बाहर रहती है।"
+      }
+     },
+     {
+      "id": "ground",
+      "left": {
+       "en": "Ground stone tool",
+       "hi": "घिसा पत्थर औज़ार"
+      },
+      "right": {
+       "en": "Polished axe for clearing wood",
+       "hi": "लकड़ी साफ़ करने का पॉलिश कुल्हाड़ा"
+      },
+      "why": {
+       "en": "Grinding and polishing give a strong edge for cutting trees and wood.",
+       "hi": "घिसने और पॉलिश करने से मज़बूत धार मिलती है, पेड़ और लकड़ी काटने के लिए।"
+      }
+     },
+     {
+      "id": "village",
+      "left": {
+       "en": "Neolithic village",
+       "hi": "नवपाषाण गाँव"
+      },
+      "right": {
+       "en": "Stored grain and built houses",
+       "hi": "जमा अनाज और बने घर"
+      },
+      "why": {
+       "en": "A village stays put, so it stores food and builds to last.",
+       "hi": "गाँव टिकता है, इसलिए खाना जमा करता है और पक्का बनाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Four finds from the subcontinent's Neolithic are below. What do all farming villages share?",
+      "hi": "नीचे उपमहाद्वीप के नवपाषाण की चार चीज़ें हैं। सभी कृषि गाँवों में क्या समान है?"
+     },
+     "options": [
+      {
+       "id": "store",
+       "en": "They store food and stay in one place",
+       "hi": "वे खाना जमा करते हैं और एक जगह टिकते हैं"
+      },
+      {
+       "id": "move",
+       "en": "They move camp every season with the herds",
+       "hi": "वे हर मौसम में पशुओं के साथ डेरा बदलते हैं"
+      },
+      {
+       "id": "write",
+       "en": "They keep written records of grain",
+       "hi": "वे अनाज का लिखित रिकॉर्ड रखते हैं"
+      }
+     ],
+     "answer": "store"
+    },
+    {
+     "kind": "do",
+     "target": "left:mehrgarh",
+     "expect": "matched:mehrgarh",
+     "say": {
+      "en": "Tap Mehrgarh, then tap what it is known for.",
+      "hi": "मेहरगढ़ छुओ, फिर वह चीज़ छुओ जिसके लिए वह जाना जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:burzahom",
+     "expect": "matched:burzahom",
+     "say": {
+      "en": "Now match Burzahom in the Kashmir valley.",
+      "hi": "अब कश्मीर घाटी का बुर्ज़होम मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest, then press Check.",
+      "hi": "बाकी मिलाओ, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which site is known for pithouses dug into the ground?",
+        "hi": "कौन-सी साइट ज़मीन में खोदे गड्ढा-घरों के लिए जानी जाती है?"
+       },
+       "options": [
+        {
+         "en": "Mehrgarh in Baluchistan",
+         "hi": "मेहरगढ़ बलूचिस्तान में"
+        },
+        {
+         "en": "Burzahom in Kashmir",
+         "hi": "बुर्ज़होम कश्मीर में"
+        },
+        {
+         "en": "Kot Diji on the Indus",
+         "hi": "कोट दीजी सिंधु पर"
+        },
+        {
+         "en": "Lothal near the sea",
+         "hi": "लोथल समुद्र के पास"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The cold of the Kashmir valley is kept out by building into the earth.",
+        "hi": "कश्मीर घाटी की ठंड ज़मीन में बनाकर बाहर रखी जाती है।"
+       },
+       "wrong": [
+        {
+         "en": "Mehrgarh is a farming village with mud-brick houses.",
+         "hi": "मेहरगढ़ मिट्टी-ईंट के घरों वाला कृषि गाँव है।"
+        },
+        "",
+        {
+         "en": "Kot Diji is a walled settlement on the Indus.",
+         "hi": "कोट दीजी सिंधु पर किलेबंद बस्ती है।"
+        },
+        {
+         "en": "Lothal is a coastal town with a dockyard.",
+         "hi": "लोथल गोदी वाला तटीय नगर है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What do stored grain and built houses show together?",
+        "hi": "जमा अनाज और बने घर साथ में क्या दिखाते हैं?"
+       },
+       "options": [
+        {
+         "en": "A hunting trip",
+         "hi": "शिकार की यात्रा"
+        },
+        {
+         "en": "A moving camp",
+         "hi": "चलता हुआ डेरा"
+        },
+        {
+         "en": "A settled life",
+         "hi": "टिका हुआ जीवन"
+        },
+        {
+         "en": "A metal workshop",
+         "hi": "धातु की कारीगरी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Storage and permanent houses only make sense where people stay.",
+        "hi": "भंडारण और पक्के घर वहीं मायने रखते हैं जहाँ लोग टिकते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A hunting trip leaves no granary or house.",
+         "hi": "शिकार की यात्रा न भंडार छोड़ती है न घर।"
+        },
+        {
+         "en": "A moving camp carries nothing heavy and builds nothing lasting.",
+         "hi": "चलता डेरा भारी कुछ नहीं ढोता और पक्का कुछ नहीं बनाता।"
+        },
+        "",
+        {
+         "en": "A workshop shows slag and moulds, not grain.",
+         "hi": "कारीगरी में मैल और साँचे दिखते हैं, अनाज नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every one of these is a settled, food-producing site: grain and animals at Mehrgarh, dug-in houses at Burzahom, ground stone axes for clearing land, and pits of stored grain beside built houses.",
+      "hi": "ये सब टिकी हुई, खाना उगाने वाली साइटें हैं: मेहरगढ़ में अनाज और जानवर, बुर्ज़होम में ज़मीन में खोदे घर, ज़मीन साफ़ करने के घिसे पत्थर के कुल्हाड़े, और बने घरों के पास जमा अनाज के गड्ढे।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the map lab next and see where these sites sit on the rivers.",
+      "hi": "अगला नक़्शा-लैब चलाओ और देखो ये साइटें नदियों पर कहाँ हैं।"
      }
     }
    ]

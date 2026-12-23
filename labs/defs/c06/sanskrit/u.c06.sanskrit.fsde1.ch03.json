@@ -1,886 +1,776 @@
 {
-  "chapter_key": "u.c06.sanskrit.fsde1.ch03",
-  "class": 6,
-  "subject_id": "sanskrit",
-  "title": "एषः कः ? एषा का ? एतत् किम् ?",
-  "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
-  "topics": [
+ "chapter_key": "u.c06.sanskrit.fsde1.ch03",
+ "class": 6,
+ "subject_id": "sanskrit",
+ "title": "एषः कः ? एषा का ? एतत् किम् ?",
+ "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
+ "topics": [
+  {
+   "n": "3.1",
+   "title": "Three genders",
+   "labs": [
+    "c06-sanskrit-fsde1-ch03-gender"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.2",
+   "title": "Singular, dual and plural",
+   "labs": [
+    "c06-sanskrit-fsde1-ch03-number"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.3",
+   "title": "Verbs पठति, पठतः, पठन्ति in sentences",
+   "labs": [
+    "c06-sanskrit-fsde1-ch03-agree"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.4",
+   "title": "Question and answer on who reads or writes",
+   "labs": [
+    "c06-sanskrit-fsde1-ch03-prashna"
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-sanskrit-fsde1-ch03-prashna",
+   "topic": "3.4",
+   "template": "prashna",
+   "title": {
+    "en": "Ask and answer: who is it?",
+    "hi": "पूछो और उत्तर दो: यह कौन है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "word": "बालकः",
+      "en": "boy",
+      "hi": "लड़का"
+     },
+     {
+      "word": "बालिका",
+      "en": "girl",
+      "hi": "लड़की"
+     },
+     {
+      "word": "पत्रम्",
+      "en": "letter",
+      "hi": "पत्र"
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "3.1",
-      "title": "Three genders",
-      "labs": [
-        "c06-sanskrit-fsde1-ch03-gender"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "3.2",
-      "title": "Singular, dual and plural",
-      "labs": [
-        "c06-sanskrit-fsde1-ch03-number"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "3.3",
-      "title": "Verbs पठति, पठतः, पठन्ति in sentences",
-      "labs": [
-        "c06-sanskrit-fsde1-ch03-agree"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "3.4",
-      "title": "Question and answer on who reads or writes",
-      "labs": [],
-      "why_no_lab": "This is pair speaking practice with the dialogues in the book."
-    }
-  ],
-  "labs": [
-    {
-      "id": "c06-sanskrit-fsde1-ch03-gender",
-      "topic": "3.1",
-      "template": "sort",
-      "title": {
-        "en": "Boys, girls and things: the three genders",
-        "hi": "लिङ्ग के तीन भेद"
+     "kind": "predict",
+     "say": {
+      "en": "Three words end in ः, आ and म्. Which pair will the word ending in आ take?",
+      "hi": "तीन शब्द ः, आ और म् पर समाप्त होते हैं। आ पर समाप्त होने वाला शब्द कौन जोड़ी लेगा?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "एषः कः",
+       "hi": "एषः कः"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "m",
-            "label": {
-              "en": "Masculine (पुंलिङ्गम्)",
-              "hi": "पुंलिङ्गम्"
-            }
-          },
-          {
-            "id": "f",
-            "label": {
-              "en": "Feminine (स्त्रीलिङ्गम्)",
-              "hi": "स्त्रीलिङ्गम्"
-            }
-          },
-          {
-            "id": "n",
-            "label": {
-              "en": "Neuter (नपुंसकलिङ्गम्)",
-              "hi": "नपुंसकलिङ्गम्"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "bal",
-            "text": {
-              "en": "बालकः (boy)",
-              "hi": "बालकः (लड़का)"
-            },
-            "bin": "m",
-            "why": {
-              "en": "A boy: masculine, the word ends in ः.",
-              "hi": "लड़का: पुंलिङ्ग, शब्द ः पर समाप्त होता है।"
-            }
-          },
-          {
-            "id": "vrk",
-            "text": {
-              "en": "वृक्षः (tree)",
-              "hi": "वृक्षः (पेड़)"
-            },
-            "bin": "m",
-            "why": {
-              "en": "वृक्षः is a masculine word.",
-              "hi": "वृक्षः पुंलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "gaj",
-            "text": {
-              "en": "गजः (elephant)",
-              "hi": "गजः (हाथी)"
-            },
-            "bin": "m",
-            "why": {
-              "en": "गजः is a masculine word.",
-              "hi": "गजः पुंलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "shik",
-            "text": {
-              "en": "शिक्षकः (teacher)",
-              "hi": "शिक्षकः (शिक्षक)"
-            },
-            "bin": "m",
-            "why": {
-              "en": "A male teacher: masculine.",
-              "hi": "पुरुष शिक्षक: पुंलिङ्ग।"
-            }
-          },
-          {
-            "id": "bali",
-            "text": {
-              "en": "बालिका (girl)",
-              "hi": "बालिका (लड़की)"
-            },
-            "bin": "f",
-            "why": {
-              "en": "A girl: feminine, the word ends in ा.",
-              "hi": "लड़की: स्त्रीलिङ्ग, शब्द ा पर समाप्त होता है।"
-            }
-          },
-          {
-            "id": "vaid",
-            "text": {
-              "en": "वैद्या (woman doctor)",
-              "hi": "वैद्या (महिला वैद्य)"
-            },
-            "bin": "f",
-            "why": {
-              "en": "वैद्या is a feminine word.",
-              "hi": "वैद्या स्त्रीलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "aja",
-            "text": {
-              "en": "अजा (she-goat)",
-              "hi": "अजा (बकरी)"
-            },
-            "bin": "f",
-            "why": {
-              "en": "अजा is a feminine word.",
-              "hi": "अजा स्त्रीलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "lata",
-            "text": {
-              "en": "लता (creeper)",
-              "hi": "लता (बेल)"
-            },
-            "bin": "f",
-            "why": {
-              "en": "लता is a feminine word.",
-              "hi": "लता स्त्रीलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "patr",
-            "text": {
-              "en": "पत्रम् (leaf)",
-              "hi": "पत्रम् (पत्ता)"
-            },
-            "bin": "n",
-            "why": {
-              "en": "Neuter words like पत्रम् end in म्.",
-              "hi": "पत्रम् जैसे नपुंसकलिङ्ग शब्द म् पर समाप्त होते हैं।"
-            }
-          },
-          {
-            "id": "chak",
-            "text": {
-              "en": "चक्रम् (wheel)",
-              "hi": "चक्रम् (पहिया)"
-            },
-            "bin": "n",
-            "why": {
-              "en": "चक्रम् is a neuter word.",
-              "hi": "चक्रम् नपुंसकलिङ्ग शब्द है।"
-            }
-          },
-          {
-            "id": "pust",
-            "text": {
-              "en": "पुस्तकम् (book)",
-              "hi": "पुस्तकम् (किताब)"
-            },
-            "bin": "n",
-            "why": {
-              "en": "पुस्तकम् is a neuter word.",
-              "hi": "पुस्तकम् नपुंसकलिङ्ग शब्द है।"
-            }
-          }
-        ]
+      {
+       "id": "1",
+       "en": "एषा का",
+       "hi": "एषा का"
       },
-      "steps": [
+      {
+       "id": "2",
+       "en": "एतत् किम्",
+       "hi": "एतत् किम्"
+      }
+     ],
+     "answer": "1"
+    },
+    {
+     "kind": "do",
+     "target": "pick:0:m",
+     "expect": "answered",
+     "say": {
+      "en": "बालकः ends in ः. Pick its pair.",
+      "hi": "बालकः ः पर समाप्त होता है। उसकी जोड़ी चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:1:f",
+     "expect": "answered",
+     "say": {
+      "en": "Now बालिका. Its ending is different.",
+      "hi": "अब बालिका। उसका अंत दूसरा है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The last letter of a noun tells its gender: ः is masculine, आ is feminine, म् is neuter. The pronoun and the question word both follow it: एषः कः, एषा का, एतत् किम्. So the answer is the pronoun with the noun: एषः बालकः, एषा बालिका, एतत् पत्रम्.",
+      "hi": "संज्ञा का आख़िरी अक्षर उसका लिंग बताता है: ः पुल्लिङ्ग, आ स्त्रीलिङ्ग, म् नपुंसकलिङ्ग। सर्वनाम और प्रश्न-शब्द दोनों उसी के पीछे चलते हैं: एषः कः, एषा का, एतत् किम्। इसलिए उत्तर सर्वनाम और संज्ञा मिलाकर बनता है: एषः बालकः, एषा बालिका, एतत् पत्रम्।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:2:n",
+     "expect": "answered",
+     "say": {
+      "en": "Last one: पत्रम्.",
+      "hi": "आख़िरी: पत्रम्।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which question word goes with a feminine noun?",
+        "hi": "स्त्रीलिङ्ग संज्ञा के साथ कौन प्रश्न-शब्द आता है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "card:bal",
-          "expect": "placed:bal",
-          "say": {
-            "en": "Tap the card बालकः (boy), then tap the group where it belongs.",
-            "hi": "कार्ड बालकः (लड़का) छुओ, फिर वह समूह छुओ जहाँ वह आता है।"
-          }
+         "en": "का",
+         "hi": "का"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "Which gender do you think पुस्तकम् (a book) has?",
-            "hi": "तुम्हारे विचार से पुस्तकम् किस लिङ्ग का है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "Masculine",
-              "hi": "पुंलिङ्ग"
-            },
-            {
-              "id": "b",
-              "en": "Feminine",
-              "hi": "स्त्रीलिङ्ग"
-            },
-            {
-              "id": "c",
-              "en": "Neuter",
-              "hi": "नपुंसकलिङ्ग"
-            }
-          ],
-          "answer": "c"
+         "en": "किम्",
+         "hi": "किम्"
         },
         {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Put every card in a group, then press Check.",
-            "hi": "सारे कार्ड समूहों में रखो, फिर जाँचो दबाओ।"
-          }
+         "en": "कुतः",
+         "hi": "कुतः"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "Sanskrit nouns have three genders: पुंलिङ्गम् (masculine), स्त्रीलिङ्गम् (feminine) and नपुंसकलिङ्गम् (neuter). In this lesson masculine words end in ः, feminine words in ा, and neuter words in म्. A thing can be masculine or feminine in Sanskrit, so the gender is a rule of the word.",
-            "hi": "संस्कृत में संज्ञा के तीन लिङ्ग हैं: पुंलिङ्ग, स्त्रीलिङ्ग और नपुंसकलिङ्ग। इस पाठ में पुंलिङ्ग शब्द ः पर, स्त्रीलिङ्ग शब्द ा पर और नपुंसकलिङ्ग शब्द म् पर समाप्त होते हैं। लिङ्ग शब्द का नियम है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which word is feminine?",
-                "hi": "कौन-सा शब्द स्त्रीलिङ्ग है?"
-              },
-              "options": [
-                "अजा",
-                "गजः",
-                "चक्रम्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "अजा, a she-goat, is feminine.",
-                "hi": "अजा, यानी बकरी, स्त्रीलिङ्ग है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "गजः is masculine.",
-                  "hi": "गजः पुंलिङ्ग है।"
-                },
-                {
-                  "en": "चक्रम् is neuter.",
-                  "hi": "चक्रम् नपुंसकलिङ्ग है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "पत्रम्, चक्रम्, पुस्तकम् all end in म्. They are:",
-                "hi": "पत्रम्, चक्रम्, पुस्तकम् सब म् पर समाप्त होते हैं। ये हैं:"
-              },
-              "options": [
-                "neuter",
-                "masculine",
-                "feminine"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "These lesson words ending in म् are neuter.",
-                "hi": "इस पाठ के म् पर समाप्त शब्द नपुंसकलिङ्ग हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Masculine words here end in ः.",
-                  "hi": "यहाँ पुंलिङ्ग शब्द ः पर समाप्त होते हैं।"
-                },
-                {
-                  "en": "Feminine words here end in ा.",
-                  "hi": "यहाँ स्त्रीलिङ्ग शब्द ा पर समाप्त होते हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Look at three things in your room. Say a Sanskrit word for each if you know it.",
-            "hi": "कमरे की तीन चीज़ें देखो। जिनका संस्कृत नाम जानते हो, बोलो।"
-          }
+         "en": "कः",
+         "hi": "कः"
         }
-      ]
-    },
-    {
-      "id": "c06-sanskrit-fsde1-ch03-number",
-      "topic": "3.2",
-      "template": "sort",
-      "title": {
-        "en": "One, two or many",
-        "hi": "एक, दो या अनेक"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "one",
-            "label": {
-              "en": "One (एकवचनम्)",
-              "hi": "एकवचनम्"
-            }
-          },
-          {
-            "id": "two",
-            "label": {
-              "en": "Two (द्विवचनम्)",
-              "hi": "द्विवचनम्"
-            }
-          },
-          {
-            "id": "many",
-            "label": {
-              "en": "Many (बहुवचनम्)",
-              "hi": "बहुवचनम्"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "b1",
-            "text": {
-              "en": "बालकः",
-              "hi": "बालकः"
-            },
-            "bin": "one",
-            "why": {
-              "en": "One boy.",
-              "hi": "एक लड़का।"
-            }
-          },
-          {
-            "id": "b2",
-            "text": {
-              "en": "बालकौ",
-              "hi": "बालकौ"
-            },
-            "bin": "two",
-            "why": {
-              "en": "Two boys.",
-              "hi": "दो लड़के।"
-            }
-          },
-          {
-            "id": "b3",
-            "text": {
-              "en": "बालकाः",
-              "hi": "बालकाः"
-            },
-            "bin": "many",
-            "why": {
-              "en": "Many boys.",
-              "hi": "कई लड़के।"
-            }
-          },
-          {
-            "id": "g1",
-            "text": {
-              "en": "बालिका",
-              "hi": "बालिका"
-            },
-            "bin": "one",
-            "why": {
-              "en": "One girl.",
-              "hi": "एक लड़की।"
-            }
-          },
-          {
-            "id": "g2",
-            "text": {
-              "en": "बालिके",
-              "hi": "बालिके"
-            },
-            "bin": "two",
-            "why": {
-              "en": "Two girls.",
-              "hi": "दो लड़कियाँ।"
-            }
-          },
-          {
-            "id": "g3",
-            "text": {
-              "en": "बालिकाः",
-              "hi": "बालिकाः"
-            },
-            "bin": "many",
-            "why": {
-              "en": "Many girls.",
-              "hi": "कई लड़कियाँ।"
-            }
-          },
-          {
-            "id": "p1",
-            "text": {
-              "en": "पत्रम्",
-              "hi": "पत्रम्"
-            },
-            "bin": "one",
-            "why": {
-              "en": "One leaf.",
-              "hi": "एक पत्ता।"
-            }
-          },
-          {
-            "id": "p2",
-            "text": {
-              "en": "पत्रे",
-              "hi": "पत्रे"
-            },
-            "bin": "two",
-            "why": {
-              "en": "Two leaves.",
-              "hi": "दो पत्ते।"
-            }
-          },
-          {
-            "id": "p3",
-            "text": {
-              "en": "पत्राणि",
-              "hi": "पत्राणि"
-            },
-            "bin": "many",
-            "why": {
-              "en": "Many leaves.",
-              "hi": "कई पत्ते।"
-            }
-          },
-          {
-            "id": "v1",
-            "text": {
-              "en": "पठति",
-              "hi": "पठति"
-            },
-            "bin": "one",
-            "why": {
-              "en": "One person reads.",
-              "hi": "एक पढ़ता है।"
-            }
-          },
-          {
-            "id": "v2",
-            "text": {
-              "en": "पठतः",
-              "hi": "पठतः"
-            },
-            "bin": "two",
-            "why": {
-              "en": "Two people read.",
-              "hi": "दो पढ़ते हैं।"
-            }
-          },
-          {
-            "id": "v3",
-            "text": {
-              "en": "पठन्ति",
-              "hi": "पठन्ति"
-            },
-            "bin": "many",
-            "why": {
-              "en": "Many people read.",
-              "hi": "कई पढ़ते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
+        "",
         {
-          "kind": "do",
-          "target": "card:b1",
-          "expect": "placed:b1",
-          "say": {
-            "en": "Tap the card बालकः, then tap the group where it belongs.",
-            "hi": "कार्ड बालकः छुओ, फिर वह समूह छुओ जहाँ वह आता है।"
-          }
+         "en": "किम् is for a neuter noun.",
+         "hi": "किम् नपुंसक के लिए है।"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "The verb पठतः tells us how many are reading?",
-            "hi": "क्रियापद पठतः बताता है कि कितने पढ़ रहे हैं?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "One",
-              "hi": "एक"
-            },
-            {
-              "id": "b",
-              "en": "Two",
-              "hi": "दो"
-            },
-            {
-              "id": "c",
-              "en": "Many",
-              "hi": "अनेक"
-            }
-          ],
-          "answer": "b"
+         "en": "कुतः means from where.",
+         "hi": "कुतः का अर्थ है कहाँ से।"
         },
         {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Put every card in a group, then press Check.",
-            "hi": "सारे कार्ड समूहों में रखो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Sanskrit has three numbers: एकवचनम् (one), द्विवचनम् (two) and बहुवचनम् (many). Nouns and verbs both change: बालकः पठति, बालकौ पठतः, बालकाः पठन्ति. The verb endings -ति, -तः and -न्ति match one, two and many.",
-            "hi": "संस्कृत में तीन वचन हैं: एकवचन (एक), द्विवचन (दो) और बहुवचन (अनेक)। संज्ञा और क्रिया दोनों बदलती हैं: बालकः पठति, बालकौ पठतः, बालकाः पठन्ति। क्रिया के अन्त -ति, -तः और -न्ति एक, दो और अनेक से मेल खाते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which verb goes with ते बालकाः (those boys)?",
-                "hi": "ते बालकाः के साथ कौन-सी क्रिया आएगी?"
-              },
-              "options": [
-                "पठन्ति",
-                "पठति",
-                "पठतः"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Many boys: पठन्ति.",
-                "hi": "कई लड़के: पठन्ति।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "पठति is for one doer.",
-                  "hi": "पठति एक कर्ता के लिए है।"
-                },
-                {
-                  "en": "पठतः is for two doers.",
-                  "hi": "पठतः दो कर्ताओं के लिए है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "बालिके means:",
-                "hi": "बालिके का अर्थ है:"
-              },
-              "options": [
-                "two girls",
-                "one girl",
-                "many girls"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "The -े ending shows two girls.",
-                "hi": "अन्त का -े दो लड़कियाँ बताता है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "One girl is बालिका.",
-                  "hi": "एक लड़की बालिका है।"
-                },
-                {
-                  "en": "Many girls is बालिकाः.",
-                  "hi": "कई लड़कियाँ बालिकाः है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Say पठति, पठतः, पठन्ति slowly. Clap once, twice or many times for each.",
-            "hi": "पठति, पठतः, पठन्ति धीरे-धीरे बोलो। हर एक पर एक बार, दो बार या कई बार ताली बजाओ।"
-          }
+         "en": "कः is for a masculine noun.",
+         "hi": "कः पुल्लिङ्ग के लिए है।"
         }
-      ]
+       ]
+      }
+     ]
     },
     {
-      "id": "c06-sanskrit-fsde1-ch03-agree",
-      "topic": "3.3",
-      "template": "grammar",
-      "title": {
-        "en": "Build sentences: who does it, how many",
-        "hi": "वाक्य बनाओ: कौन करता है, कितने"
+     "kind": "explore",
+     "say": {
+      "en": "Clear the rows and do all three again in another order. Say the full sentence out loud each time.",
+      "hi": "कतारें साफ़ करके तीनों फिर दूसरे क्रम में करो। हर बार पूरा वाक्य ज़ोर से बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch03-gender",
+   "topic": "3.1",
+   "template": "rupam",
+   "title": {
+    "en": "One stem, three numbers",
+    "hi": "एक प्रातिपदिक, तीन वचन"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "stems": [
+     {
+      "stem": "बालक",
+      "g": "m",
+      "en": "boy",
+      "hi": "लड़का"
+     },
+     {
+      "stem": "बालिका",
+      "g": "f",
+      "en": "girl",
+      "hi": "लड़की"
+     },
+     {
+      "stem": "पत्र",
+      "g": "n",
+      "en": "letter",
+      "hi": "पत्र"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "बालक is masculine. Which ending will its singular take?",
+      "hi": "बालक पुल्लिङ्ग है। उसका एकवचन कौन अंत लेगा?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "म्",
+       "hi": "म्"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "build",
-        "lang": "sa",
-        "items": [
-          {
-            "id": "a1",
-            "words": [
-              "सः",
-              "बालकः",
-              "पठति",
-              "पठतः"
-            ],
-            "answer": "सः बालकः पठति",
-            "rule": {
-              "en": "One boy: the verb ends in -ति.",
-              "hi": "एक लड़का: क्रिया -ति पर समाप्त होती है।"
-            }
-          },
-          {
-            "id": "a2",
-            "words": [
-              "तौ",
-              "बालकौ",
-              "पठतः",
-              "पठति"
-            ],
-            "answer": "तौ बालकौ पठतः",
-            "rule": {
-              "en": "Two boys: the verb ends in -तः.",
-              "hi": "दो लड़के: क्रिया -तः पर समाप्त होती है।"
-            }
-          },
-          {
-            "id": "a3",
-            "words": [
-              "ते",
-              "बालकाः",
-              "पठन्ति",
-              "पठतः"
-            ],
-            "answer": "ते बालकाः पठन्ति",
-            "rule": {
-              "en": "Many boys: the verb ends in -न्ति.",
-              "hi": "कई लड़के: क्रिया -न्ति पर समाप्त होती है।"
-            }
-          },
-          {
-            "id": "a4",
-            "words": [
-              "सा",
-              "बालिका",
-              "खादति",
-              "खादन्ति"
-            ],
-            "answer": "सा बालिका खादति",
-            "rule": {
-              "en": "One girl: सा goes with the verb ending -ति.",
-              "hi": "एक लड़की: सा के साथ -ति वाली क्रिया आती है।"
-            }
-          },
-          {
-            "id": "a5",
-            "words": [
-              "ताः",
-              "महिलाः",
-              "धावन्ति",
-              "धावति"
-            ],
-            "answer": "ताः महिलाः धावन्ति",
-            "rule": {
-              "en": "Many women: ताः goes with the verb ending -न्ति.",
-              "hi": "कई महिलाएँ: ताः के साथ -न्ति वाली क्रिया आती है।"
-            }
-          }
-        ]
+      {
+       "id": "2",
+       "en": "the आ sign",
+       "hi": "आ का चिह्न"
       },
-      "steps": [
+      {
+       "id": "0",
+       "en": "ः",
+       "hi": "ः"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "picked",
+     "say": {
+      "en": "Tap the singular form of बालक.",
+      "hi": "बालक का एकवचन रूप दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "picked",
+     "say": {
+      "en": "Now its dual.",
+      "hi": "अब उसका द्विवचन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "picked",
+     "say": {
+      "en": "And its plural.",
+      "hi": "और उसका बहुवचन।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A masculine अ-stem ends in ः for one, the औ sign for two and आः for many: बालकः, बालकौ, बालकाः. A feminine आ-stem keeps its आ for one, takes the ए sign for two and आः for many: बालिका, बालिके, बालिकाः. A neuter अ-stem takes म्, the ए sign and आनि: पत्रम्, पत्रे, पत्राणि. The gender picks the row of endings; the number picks the place in that row.",
+      "hi": "पुल्लिङ्ग अ-कारान्त एक के लिए ः, दो के लिए औ का चिह्न और बहुत के लिए आः लेता है: बालकः, बालकौ, बालकाः। स्त्रीलिङ्ग आ-कारान्त एक के लिए अपना आ रखता है, दो के लिए ए का चिह्न और बहुत के लिए आः लेता है: बालिका, बालिके, बालिकाः। नपुंसक अ-कारान्त म्, ए का चिह्न और आनि लेता है: पत्रम्, पत्रे, पत्राणि। लिंग अंतों की कतार चुनता है; वचन उस कतार में जगह चुनता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "picked",
+     "say": {
+      "en": "Now बालिका, feminine. Tap its singular.",
+      "hi": "अब बालिका, स्त्रीलिङ्ग। उसका एकवचन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "picked",
+     "say": {
+      "en": "Its dual.",
+      "hi": "उसका द्विवचन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "picked",
+     "say": {
+      "en": "Its plural.",
+      "hi": "उसका बहुवचन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "picked",
+     "say": {
+      "en": "Last stem, पत्र, neuter. Tap its singular.",
+      "hi": "आख़िरी प्रातिपदिक, पत्र, नपुंसक। उसका एकवचन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "picked",
+     "say": {
+      "en": "Its dual.",
+      "hi": "उसका द्विवचन।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the dual of पत्र?",
+        "hi": "पत्र का द्विवचन कौन है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "word:0",
-          "expect": "built:a1",
-          "say": {
-            "en": "Tap the word tiles one by one to build the first sentence.",
-            "hi": "शब्द-पट्टियाँ एक-एक करके छूकर पहला वाक्य बनाओ।"
-          }
+         "en": "पत्रे",
+         "hi": "पत्रे"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "In तौ बालकौ ___, which verb fits?",
-            "hi": "तौ बालकौ ___ में कौन-सी क्रिया ठीक है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "पठतः",
-              "hi": "पठतः"
-            },
-            {
-              "id": "b",
-              "en": "पठति",
-              "hi": "पठति"
-            },
-            {
-              "id": "c",
-              "en": "पठन्ति",
-              "hi": "पठन्ति"
-            }
-          ],
-          "answer": "a"
+         "en": "पत्राणि",
+         "hi": "पत्राणि"
         },
         {
-          "kind": "do",
-          "target": "word:0",
-          "expect": "done",
-          "say": {
-            "en": "Build the rest of the sentences.",
-            "hi": "बाकी वाक्य भी बनाओ।"
-          }
+         "en": "पत्राः",
+         "hi": "पत्राः"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "A Sanskrit sentence has a doer and an action, and they must agree in number. सः goes with one, तौ with two, ते with many boys. The extra tile in each puzzle is a wrong verb ending.",
-            "hi": "संस्कृत वाक्य में कर्ता और क्रिया वचन में मेल खाते हैं। एक के साथ सः, दो के साथ तौ, कई लड़कों के साथ ते। हर पहेली में एक अतिरिक्त पट्टी गलत क्रिया-रूप की है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which sentence is right?",
-                "hi": "कौन-सा वाक्य सही है?"
-              },
-              "options": [
-                "ते बालकाः पठन्ति",
-                "ते बालकाः पठति",
-                "ते बालकाः पठतः"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Many doers take -न्ति.",
-                "hi": "अनेक कर्ता -न्ति लेते हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "पठति is for one doer.",
-                  "hi": "पठति एक कर्ता के लिए है।"
-                },
-                {
-                  "en": "पठतः is for two doers.",
-                  "hi": "पठतः दो कर्ताओं के लिए है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "सा बालिका खादति means:",
-                "hi": "सा बालिका खादति का अर्थ है:"
-              },
-              "options": [
-                "That girl eats",
-                "Those girls eat",
-                "That boy eats"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "सा is she, बालिका is girl, खादति is eats.",
-                "hi": "सा वह (स्त्री), बालिका लड़की, खादति खाती है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Many girls would be ताः बालिकाः खादन्ति.",
-                  "hi": "कई लड़कियाँ होतीं तो ताः बालिकाः खादन्ति।"
-                },
-                {
-                  "en": "A boy is बालकः, not बालिका.",
-                  "hi": "लड़का बालकः है, बालिका नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Say each sentence aloud, then clap the number of doers.",
-            "hi": "हर वाक्य ज़ोर से बोलो, फिर कर्ताओं की संख्या के बराबर ताली बजाओ।"
-          }
+         "en": "पत्रम्",
+         "hi": "पत्रम्"
         }
-      ]
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पत्राणि is the plural.",
+         "hi": "पत्राणि बहुवचन है।"
+        },
+        {
+         "en": "पत्राः would be a masculine plural.",
+         "hi": "पत्राः पुल्लिङ्ग बहुवचन होता।"
+        },
+        {
+         "en": "पत्रम् is the singular.",
+         "hi": "पत्रम् एकवचन है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do all three stems again in another order and say each form out loud with its number. Say the plural of पत्र out loud too.",
+      "hi": "तीनों प्रातिपदिक दूसरे क्रम में फिर करो और हर रूप उसके वचन के साथ ज़ोर से बोलो। पत्र का बहुवचन भी ज़ोर से बोलो।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch03-number",
+   "topic": "3.2",
+   "template": "vachana",
+   "title": {
+    "en": "One, two or many",
+    "hi": "एक, दो या अनेक"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "stems": [
+     {
+      "stem": "बालिका",
+      "g": "f",
+      "en": "girl",
+      "hi": "लड़की"
+     },
+     {
+      "stem": "पत्र",
+      "g": "n",
+      "en": "letter",
+      "hi": "पत्र"
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "3.1",
-      "use": "Opens the chapter",
-      "shows": "A village school courtyard with a teacher, boys and girls reading and writing in small groups, seen from far",
-      "view": "Wide 16:9, golden light",
-      "right": "Calm learning, Indian uniforms",
-      "avoid": "Faces"
+     "kind": "predict",
+     "say": {
+      "en": "बालिका is the singular of that stem. What will its plural end in?",
+      "hi": "बालिका उस प्रातिपदिक का एकवचन है। उसका बहुवचन किस पर समाप्त होगा?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "आः",
+       "hi": "आः"
+      },
+      {
+       "id": "1",
+       "en": "आनि",
+       "hi": "आनि"
+      },
+      {
+       "id": "2",
+       "en": "औ",
+       "hi": "औ"
+      }
+     ],
+     "answer": "0"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "3.1",
-      "use": "Sort cards",
-      "shows": "Cut-outs: a boy reading, a girl reading, a tree, an elephant, a she-goat, a leaf, a wheel, a book",
-      "view": "Front view, one file each",
-      "right": "Clear simple shapes",
-      "avoid": "Text"
+     "kind": "do",
+     "target": "num:1",
+     "expect": "right",
+     "say": {
+      "en": "Read the form and tap its number.",
+      "hi": "रूप पढ़ो और उसका वचन दबाओ।"
+     }
     },
     {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "3.2",
-      "use": "Two peacocks",
-      "shows": "Two peacocks dancing in a garden",
-      "view": "Eye level, daylight",
-      "right": "Exactly two birds",
-      "avoid": "Extra birds"
+     "kind": "do",
+     "target": "num:2",
+     "expect": "right",
+     "say": {
+      "en": "Next form.",
+      "hi": "अगला रूप।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "3.2",
-      "use": "Many children",
-      "shows": "A group of many children playing in a park",
-      "view": "Wide, back and side views",
-      "right": "Clearly more than three",
-      "avoid": "Faces"
+     "kind": "do",
+     "target": "num:3",
+     "expect": "right",
+     "say": {
+      "en": "Next form.",
+      "hi": "अगला रूप।"
+     }
     },
     {
-      "n": 5,
-      "kind": "SEQ",
-      "topic": "3.3",
-      "use": "One, two, many",
-      "shows": "One girl, then two, then many girls drinking water at a water cooler, three frames",
-      "view": "Same camera and light",
-      "right": "Same place",
-      "avoid": "Faces"
+     "kind": "explain",
+     "say": {
+      "en": "The ending carries the number: ः, म् and आ at the end are one; the औ sign and the ए sign are two; आः and आनि are many. So बालिका is one, बालिके two and बालिकाः many; पत्रम् is one, पत्रे two and पत्राणि many. You never count the things, you read the ending.",
+      "hi": "अंत वचन लिए चलता है: ः, म् और अंत का आ एक हैं; औ का चिह्न और ए का चिह्न दो हैं; आः और आनि अनेक हैं। इसलिए बालिका एक है, बालिके दो और बालिकाः अनेक; पत्रम् एक है, पत्रे दो और पत्राणि अनेक। तुम चीज़ें नहीं गिनते, अंत पढ़ते हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "num:1",
+     "expect": "right",
+     "say": {
+      "en": "A new stem starts now. Tap its number.",
+      "hi": "अब नया प्रातिपदिक शुरू होता है। उसका वचन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "num:2",
+     "expect": "right",
+     "say": {
+      "en": "Next form.",
+      "hi": "अगला रूप।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "num:3",
+     "expect": "right",
+     "say": {
+      "en": "And the last one.",
+      "hi": "और आख़िरी।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which form is dual?",
+        "hi": "कौन रूप द्विवचन है?"
+       },
+       "options": [
+        {
+         "en": "बालिके",
+         "hi": "बालिके"
+        },
+        {
+         "en": "बालिकाः",
+         "hi": "बालिकाः"
+        },
+        {
+         "en": "पत्राणि",
+         "hi": "पत्राणि"
+        },
+        {
+         "en": "बालिका",
+         "hi": "बालिका"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The ए sign marks two.",
+        "hi": "ए का चिह्न दो का है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "बालिकाः is plural.",
+         "hi": "बालिकाः बहुवचन है।"
+        },
+        {
+         "en": "पत्राणि is a neuter plural.",
+         "hi": "पत्राणि नपुंसक बहुवचन है।"
+        },
+        {
+         "en": "बालिका is singular.",
+         "hi": "बालिका एकवचन है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say each form out loud with its number, then do the queue again.",
+      "hi": "हर रूप उसके वचन के साथ ज़ोर से बोलो, फिर कतार दोबारा करो।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch03-agree",
+   "topic": "3.3",
+   "template": "kriya",
+   "title": {
+    "en": "Who does it, how many",
+    "hi": "कौन करता है, कितने"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "roots": [
+     {
+      "root": "पठ",
+      "en": "reads",
+      "hi": "पढ़ता है"
+     },
+     {
+      "root": "क्रीड",
+      "en": "plays",
+      "hi": "खेलता है"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "सः is one person. Which ending will the verb take?",
+      "hi": "सः एक व्यक्ति है। क्रिया कौन अंत लेगी?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "तः",
+       "hi": "तः"
+      },
+      {
+       "id": "2",
+       "en": "न्ति",
+       "hi": "न्ति"
+      },
+      {
+       "id": "0",
+       "en": "ति",
+       "hi": "ति"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "right",
+     "say": {
+      "en": "Tap the form that agrees with सः.",
+      "hi": "वह रूप दबाओ जो सः से मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "right",
+     "say": {
+      "en": "Now तौ, two people.",
+      "hi": "अब तौ, दो व्यक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "right",
+     "say": {
+      "en": "And ते, many.",
+      "hi": "और ते, अनेक।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The verb follows the one who does it. One takes ति, two take तः and many take न्ति, on the same root: पठति, पठतः, पठन्ति. The subject pronoun carries the same number, सः for one, तौ for two, ते for many, so a sentence stays in step with itself.",
+      "hi": "क्रिया करने वाले के पीछे चलती है। एक ति लेता है, दो तः और अनेक न्ति, उसी मूल पर: पठति, पठतः, पठन्ति। कर्ता-सर्वनाम भी वही वचन रखता है, एक के लिए सः, दो के लिए तौ, अनेक के लिए ते, इसलिए वाक्य अपने साथ मिला रहता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:1",
+     "expect": "right",
+     "say": {
+      "en": "A new root starts now. Tap the form for सः.",
+      "hi": "अब नया मूल शुरू होता है। सः के लिए रूप दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:2",
+     "expect": "right",
+     "say": {
+      "en": "For तौ.",
+      "hi": "तौ के लिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "form:3",
+     "expect": "right",
+     "say": {
+      "en": "For ते. Now both roots have all three forms.",
+      "hi": "ते के लिए। अब दोनों मूलों के तीनों रूप हो गए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which form agrees with तौ?",
+        "hi": "तौ से कौन रूप मिलता है?"
+       },
+       "options": [
+        {
+         "en": "पठन्ति",
+         "hi": "पठन्ति"
+        },
+        {
+         "en": "पठ",
+         "hi": "पठ"
+        },
+        {
+         "en": "पठति",
+         "hi": "पठति"
+        },
+        {
+         "en": "पठतः",
+         "hi": "पठतः"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
+        {
+         "en": "पठन्ति is for many.",
+         "hi": "पठन्ति अनेक के लिए है।"
+        },
+        {
+         "en": "पठ is only the root.",
+         "hi": "पठ सिर्फ़ मूल है।"
+        },
+        {
+         "en": "पठति is for one.",
+         "hi": "पठति एक के लिए है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do both roots again and say each sentence out loud with its number.",
+      "hi": "दोनों मूल फिर करो और हर वाक्य उसके वचन के साथ ज़ोर से बोलो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "3.1",
+   "use": "Opens the chapter",
+   "shows": "A village school courtyard with a teacher, boys and girls reading and writing in small groups, seen from far",
+   "view": "Wide 16:9, golden light",
+   "right": "Calm learning, Indian uniforms",
+   "avoid": "Faces"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "3.1",
+   "use": "Sort cards",
+   "shows": "Cut-outs: a boy reading, a girl reading, a tree, an elephant, a she-goat, a leaf, a wheel, a book",
+   "view": "Front view, one file each",
+   "right": "Clear simple shapes",
+   "avoid": "Text"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "3.2",
+   "use": "Two peacocks",
+   "shows": "Two peacocks dancing in a garden",
+   "view": "Eye level, daylight",
+   "right": "Exactly two birds",
+   "avoid": "Extra birds"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "3.2",
+   "use": "Many children",
+   "shows": "A group of many children playing in a park",
+   "view": "Wide, back and side views",
+   "right": "Clearly more than three",
+   "avoid": "Faces"
+  },
+  {
+   "n": 5,
+   "kind": "SEQ",
+   "topic": "3.3",
+   "use": "One, two, many",
+   "shows": "One girl, then two, then many girls drinking water at a water cooler, three frames",
+   "view": "Same camera and light",
+   "right": "Same place",
+   "avoid": "Faces"
+  }
+ ]
 }

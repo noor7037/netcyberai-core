@@ -46,13 +46,13 @@
     const n = c && Array.isArray(c.items) ? c.items.length : 0;
     const slots = []; for (let i = 1; i <= n; i++) slots.push('slot:' + i);
     return {
-      targets: items.map((i) => 'item:' + i).concat(slots, ['check', 'reset']),
-      events: items.map((i) => 'placed:' + i).concat(['ordered', 'wrong-order']),
+      targets: ['item:*'].concat(items.map((i) => 'item:' + i), slots, ['check', 'reset']),
+      events: items.map((i) => 'tapped:item:' + i).concat(items.map((i) => 'tapped:slot:' + i), ['tapped:check', 'tapped:reset'], items.map((i) => 'placed:' + i), ['ordered', 'wrong-order']),
     };
   }
 
   const css = `
-.sq { --sq-r: 16px; display: grid; gap: 12px; font-family: var(--font-body, system-ui, sans-serif); color: var(--ink); min-width: 0; }
+.sq { --sq-r: 16px; display: grid; gap: 12px; font-family: var(--font-body, system-ui, sans-serif); color: var(--ink); min-width: 0; height: 100%; max-height: 100%; overflow-y: auto; overflow-x: hidden; }
 .sq * { box-sizing: border-box; }
 .sq-top { display: flex; align-items: center; gap: 12px; }
 .sq-prog { flex: 1; height: 12px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); overflow: hidden; }
@@ -119,7 +119,7 @@
   .sq-ring { width: 190px; }
 }
 @media (prefers-reduced-motion: reduce) { .sq *, .sq *::before, .sq *::after { animation: none !important; transition: none !important; } }
-@media (max-width: 420px) { .sq-ring { width: 128px; } .sq-btn { flex: 1; min-width: 0; } .sq-slot { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; } .sq-num { width: 34px; height: 34px; font-size: 1rem; } .sq-slot:not(:last-child)::after { left: 16px; top: 39px; } .sq-back { margin-left: 42px; } }
+@media (max-width: 420px) { .sq-top { order: -3; } .sq-hint { order: -2; } .sq-actions { order: -1; } .sq-ring { width: 128px; } .sq-btn { flex: 1; min-width: 0; } .sq-slot { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; } .sq-num { width: 34px; height: 34px; font-size: 1rem; } .sq-slot:not(:last-child)::after { left: 16px; top: 39px; } .sq-back { margin-left: 42px; } }
 `;
 
   // ---------------------------------------------------------------- logic (pure)
@@ -230,7 +230,8 @@
 
     function put(id, slot) {
       if (st.done || !by[id] || slot < 0 || slot >= n) return;
-      if (!api.allowed('slot:' + (slot + 1))) { api.nudge('slot:' + (slot + 1)); return; }
+      // A guided step may name the card or the place: either one lets the move through.
+      if (!api.allowed('slot:' + (slot + 1)) && !api.allowed('item:' + id)) { api.nudge('slot:' + (slot + 1)); return; }
       const from = where(id), other = st.slots[slot];
       if (from === slot) { st.sel = null; render(); return; }
       if (from >= 0) st.slots[from] = other || null; // swap with the card that was there (or leave a gap)
@@ -239,6 +240,13 @@
       st.msg = null;
       api.record(T(txt(id) + ' put in place ' + (slot + 1), txt(id) + ' को स्थान ' + (slot + 1) + ' पर रखा'));
       api.emit('placed:' + id);
+      // The board now says when the order is complete, not only the Check button. A guided step can then name `item:*`
+      // and wait for `ordered` - the safe shape for a whole-board expect - instead of needing one named step per item.
+      // Without this the only path to `ordered` was a Check press, which the gate refuses at any step that names an
+      // item, so a lab with more items than steps it can afford had no completable shape at all. Two emits in one tick
+      // is safe: api.emit re-reads the current step, so a step expecting placed:<id> takes the first and ignores this,
+      // and a step expecting ordered ignores the first and takes this. (18 Dec 2026)
+      if (!st.done && filled() === n && grade(order, st.slots, cyclic).total === n) api.emit('ordered');
       render();
     }
     function toTray(id) {
@@ -294,6 +302,8 @@
       const keyEl = t.closest('[data-key]');
       if (!keyEl || !root.contains(keyEl)) { const tr = t.closest('[data-tray]'); if (tr && st.sel && where(st.sel) >= 0) toTray(st.sel); return; }
       const key = keyEl.getAttribute('data-key');
+      // Every gesture emits: a card tap selects and must be assertable, not only the slot tap that places it.
+      api.emit('tapped:' + key);
       if (key === 'check') return doCheck();
       if (key === 'reset') return doReset();
       const cardEl = t.closest('[data-item]');

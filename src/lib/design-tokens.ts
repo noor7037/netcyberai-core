@@ -224,3 +224,21 @@ export const schoolDark = {
   chartText: '#CBD5E1',
   textTints: { emerald: '#5EEAD4', grape: '#C4B5FD', tangerine: '#FDBA74', coral: '#FCA5A5', violet: '#C4B5FD', turquoise: '#5EEAD4', cyan: '#67E8F9', amber: '#FCD34D', gold: '#FCD34D' },
 } as const;
+
+// One attendance code for every screen (C640): a student's month, a teacher's class, a parent's view and a staff
+// member's own days. Each mark has a tint, an ink that passes AA on it, and a short code, so it never rests on colour
+// alone. Late is yellow; leave is blue; a holiday or a day the person does not work is grey.
+export type DayMark = 'present' | 'absent' | 'late' | 'leave' | 'holiday' | 'unmarked';
+export const attendanceColors: Record<DayMark, { tint: string; ink: string }> = {
+  present: { tint: '#E4F3EA', ink: '#0F766E' },
+  absent: { tint: '#FBE6E3', ink: '#B42318' },
+  late: { tint: '#FBF1D3', ink: '#8A5300' },
+  leave: { tint: '#E3EEF9', ink: '#0369A1' },
+  holiday: { tint: '#EEF0F2', ink: '#4B5563' },
+  unmarked: { tint: '#FFFFFF', ink: '#4B5563' },
+};
+
+// Subject colours for charts (C640): one colour each, in this order, the same subject keeping the same colour on every
+// chart of a screen. A bar or a slice always sits beside its subject's name, so colour is never the only label.
+export const subjectPalette = ['#1D4ED8', '#E8702A', '#0F766E', '#7C3AED', '#B45309', '#0284C7', '#BE185D', '#4D7C0F'] as const;
+export const subjectColor = (index: number) => subjectPalette[((index % subjectPalette.length) + subjectPalette.length) % subjectPalette.length];

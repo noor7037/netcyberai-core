@@ -50,7 +50,7 @@
   {
    "id": "c07-mathematics-gegp1-ch07-equilateral",
    "topic": "7.1",
-   "template": "sequence",
+   "template": "expr-scale",
    "title": {
     "en": "Construct an equilateral triangle",
     "hi": "समबाहु त्रिभुज की रचना करो"
@@ -58,12 +58,17 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "chain",
+    "steps": [
      {
       "id": "e1",
       "text": {
        "en": "Draw a line segment AB of 5 cm with the ruler",
        "hi": "रूलर से 5 सेमी का रेखाखंड AB खींचो"
+      },
+      "why": {
+       "en": "Every construction starts from the base AB.",
+       "hi": "हर रचना आधार AB से शुरू होती है।"
       }
      },
      {
@@ -71,6 +76,10 @@
       "text": {
        "en": "Open the compass to exactly 5 cm, the length of AB",
        "hi": "परकार को ठीक 5 सेमी, यानी AB की लंबाई, तक खोलो"
+      },
+      "why": {
+       "en": "The compass must hold the same length as AB.",
+       "hi": "परकार में AB जितनी ही लंबाई होनी चाहिए।"
       }
      },
      {
@@ -78,6 +87,10 @@
       "text": {
        "en": "With the point on A, draw an arc above AB",
        "hi": "नोक A पर रखकर AB के ऊपर एक चाप खींचो"
+      },
+      "why": {
+       "en": "Every point on this arc is 5 cm from A.",
+       "hi": "इस चाप का हर बिंदु A से 5 सेमी दूर है।"
       }
      },
      {
@@ -85,6 +98,10 @@
       "text": {
        "en": "With the same opening and the point on B, draw an arc cutting the first one at C",
        "hi": "उसी खुलाव से, नोक B पर रखकर, ऐसा चाप खींचो जो पहले चाप को C पर काटे"
+      },
+      "why": {
+       "en": "Every point on this arc is 5 cm from B, so C is 5 cm from both.",
+       "hi": "इस चाप का हर बिंदु B से 5 सेमी दूर है, इसलिए C दोनों से 5 सेमी दूर है।"
       }
      },
      {
@@ -92,18 +109,30 @@
       "text": {
        "en": "Join CA and CB",
        "hi": "CA और CB को मिलाओ"
+      },
+      "why": {
+       "en": "All three sides are now 5 cm.",
+       "hi": "अब तीनों भुजाएँ 5 सेमी हैं।"
       }
      }
-    ]
+    ],
+    "show": [
+     "e4",
+     "e2",
+     "e5",
+     "e1",
+     "e3"
+    ],
+    "picture": "equilateral"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:e1",
-     "expect": "placed:e1",
+     "target": "take:*",
+     "expect": "next:1",
      "say": {
-      "en": "Put the first step of the construction in place 1.",
-      "hi": "रचना का पहला चरण स्थान 1 पर रखो।"
+      "en": "Read all five steps. Tap the one you would do first.",
+      "hi": "पाँचों क़दम पढ़ो। जो क़दम तुम सबसे पहले करोगे उसे छुओ।"
      }
     },
     {
@@ -133,11 +162,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "take:*",
      "expect": "ordered",
      "say": {
-      "en": "Put all the steps in order and tap Check.",
-      "hi": "सारे चरण क्रम में लगाओ और जाँचो दबाओ।"
+      "en": "Tap the other steps in the order you would do them.",
+      "hi": "बाक़ी क़दम उसी क्रम में छुओ जिसमें तुम उन्हें करोगे।"
      }
     },
     {
@@ -191,8 +220,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: construct one on paper with sides 6 cm. Measure its angles. What do you find?",
-      "hi": "आज़माओ: काग़ज़ पर 6 सेमी भुजाओं वाला त्रिभुज बनाओ। उसके कोण नापो। क्या पाते हो?"
+      "en": "Explore: Put the steps in order again without a wrong tap. construct one on paper with sides 6 cm. Measure its angles. What do you find?",
+      "hi": "आज़माओ: क़दमों को फिर से बिना ग़लत टैप के क्रम में लगाओ। काग़ज़ पर 6 सेमी भुजाओं वाला त्रिभुज बनाओ। उसके कोण नापो। क्या पाते हो?"
      }
     }
    ]

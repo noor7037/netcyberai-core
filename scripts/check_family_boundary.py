@@ -57,7 +57,22 @@ FAMILY_DOORS = {
     "@/lib/auth/db": {"src/lib/family/db.ts"},
     "@/lib/auth/jwt": {"src/lib/family/session.ts"},
     "@/lib/auth/env": {"src/lib/family/secret.ts"},
-    "@/lib/email/sender": {"src/lib/family/sign-in.ts"},
+    "@/lib/email/sender": {"src/lib/family/sign-in.ts", "src/app/api/family/oauth/consent/route.ts"},
+    # The parent MCP (docs/51, C635): its grants, its server and the shared request check live with the staff MCP (their
+    # tables are platform tables); the family pages and routes that connect, list and disconnect reach them here, and the
+    # parent card names the assistants from the shared list (constants).
+    "@/lib/mcp/family-oauth": {
+        "src/app/api/family/oauth/consent/route.ts",
+        "src/app/api/family/assistants/route.ts",
+        "src/app/api/family/mcp/route.ts",
+        "src/app/(family)/family/(app)/connect-assistant/page.tsx",
+        "src/app/(family)/family/(app)/parent/assistants/page.tsx",
+        "src/app/(family)/family/(app)/assistant/page.tsx",
+    },
+    "@/lib/mcp/family-server": {"src/app/api/family/mcp/route.ts"},
+    "@/lib/mcp/assistant-names": {"src/components/family/assistants/FamilyAssistantsSection.tsx", "src/app/(family)/family/(app)/parent/page.tsx"},
+    # The assistants' own marks (C620), beside their names on the parent's assistant card (2026-12-16).
+    "@/components/mcp/AssistantLogo": {"src/app/(family)/family/(app)/parent/page.tsx", "src/components/family/assistants/FamilyAssistantsSection.tsx"},
     # The homework helper screens a photo with the upload screen every stored file uses (M2-6, C280).
     "@/lib/privacy/upload-check": {"src/lib/family/homework.ts", "src/lib/family/tutor.ts"},
     # The shared tutor window's files (S2, C375): the private family-tutor bucket, through this one family file, which
@@ -80,7 +95,10 @@ FAMILY_DOORS = {
     # read-aloud button speak through the shell's TextToSpeech plugin, from this one file.
     # C538: the parent area connects NetCyberAI Focus on the same phone through the shell's FocusLink plugin, from this
     # one file.
-    "@capacitor/core": {"src/components/family/english/speech.ts", "src/components/family/focus-link.ts"},
+    # Slice 3 (C614): the Android voice benchmark hears through the shell's SpeechRecognition plugin, from this one file
+    # (behind Control's phone_hear, off by default).
+    "@capacitor/core": {"src/components/family/english/speech.ts", "src/components/family/focus-link.ts", "src/components/family/voice/phoneHear.ts"},
+    "@capgo/capacitor-speech-recognition": {"src/components/family/voice/phoneHear.ts"},
     # School Link (C230-AA): the school's records, read as the guardian, only through this one family file.
     "@/lib/school-link": {"src/lib/family/school.ts"},
     # Online tests (AQ-4, C365): School Link's guardian functions for sitting a test in child mode, as the guardian, only
@@ -93,7 +111,7 @@ FAMILY_DOORS = {
     # fetches through the family's own route.
     "@/lib/marking/checked-pdf": {"src/components/family/CheckedPaperPdf.tsx"},
     # The call's latency marks (W16-A4): one structured log line of numbers, from this one route; no account, child or words.
-    "@/lib/observability/log": {"src/app/api/family/voice/call/marks/route.ts"},
+    "@/lib/observability/log": {"src/app/api/family/voice/call/marks/route.ts", "src/app/api/family/understand/route.ts"},
     # Tutor videos (C522; C530 records it): the hide rule for a reviewed video, the same rule as content.video_hidden.
     # Constants and one pure function, no server code, so the phone's bundle can use it.
     "@/lib/ai/video-review-rule": {"src/lib/family/videos.ts"},
@@ -107,6 +125,8 @@ EXTERNAL_OK = re.compile(r"^(react|react-dom|next|jose|crypto|util|pg$|node:|pdf
 # Outside the family area, these files may import exactly these family modules.
 OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/middleware.ts": {"@/lib/family/session"},
+    # The parent MCP (docs/51, C635) reads the grant's child only through the family's own reader.
+    "src/lib/mcp/family-server.ts": {"@/lib/family/assistant-read"},
     # The preparing job (C316) runs the prepare tool's step with no browser open; staff only, see the file.
     "src/lib/jobs/ai-jobs.ts": {"@/lib/family/prepare"},
     # Future tab (15 Nov 2026): the review queue, the seed importer and the daily expiry work on the same listing rows the family
@@ -121,12 +141,14 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/app/(admin)/control/content/careers/page.tsx": {"@/lib/family/careers/catalog", "@/lib/family/careers/labels"},
     "src/app/api/control/content/careers/route.ts": {"@/lib/family/careers/catalog", "@/lib/family/careers/importer"},
     # The push job (M3-8b, C339) is registered with the others; it runs inside each account's own family session.
-    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/certificate-ready"},
+    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention"},
     # W16-B4: the gateway meters and caps a child's text turns by the family's cap numbers; Control's Family settings write them.
     "src/lib/ai/platform.ts": {"@/lib/family/tutor-meter"},
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},
     # The school's view of the tutor (W16-B3) names a chapter and a topic from the showcase chapters' titles (data only).
     "src/lib/parent-ai/doubts.ts": {"@/lib/family/chapters"},
+    # C649: Control names a lesson a child marked wrong from the book list (titles only, no family table).
+    "src/lib/control/content-reports.ts": {"@/lib/family/lessons"},
     # The content studio (S3, C376): chapters are the family's one block schema, checked by the family's own checker, and
     # the reviewer's preview is the family's own reader (the same component, with its place-keeping off).
     "src/lib/content/chapter-studio.ts": {"@/lib/family/blocks", "@/lib/family/chapters"},
@@ -138,6 +160,10 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/lib/ai/lab/tutor-v17.ts": {"@/lib/family/question-language", "@/lib/family/languages"},
     # Tutor prompt v20 (C530 records it) names the answer's language with the tutor's own detector (a pure function).
     "src/lib/ai/prompts/family.resolver/v20.ts": {"@/lib/family/question-language"},
+    # Tutor prompt v22: the intent classifier reads a sum with the tutor's own detector, and the Lab's v21 and v22 set reads a
+    # question's language the same way as the v17 set (pure functions: no data, no SQL).
+    "src/lib/ai/teaching/intent.ts": {"@/lib/family/maths-solve"},
+    "src/lib/ai/lab/tutor-v22.ts": {"@/lib/family/question-language"},
     "src/app/(admin)/control/content/studio/page.tsx": {
         "@/components/family/reader/ChapterReader",
         "@/lib/family/chapter-test-shape",
@@ -166,6 +192,9 @@ OUTSIDE_MAY_NAME_FAMILY_TABLE = {
     # Control's door to the people (C230-V) returns parents' emails and children's names: only its one reader, which
     # audits every read, may call it.
     "src/lib/control/family-people.ts": {"control_accounts"},
+    # C649: what children marked wrong. No name, account or question, but a tutor's answer is read here: only its one
+    # reader, which audits every read, may call these two.
+    "src/lib/control/content-reports.ts": {"control_content_reports", "control_close_content_report"},
 }
 
 # C230-D's school parent home moved out of the family area to /parent (M1-2, C248): nothing is exempt any more.

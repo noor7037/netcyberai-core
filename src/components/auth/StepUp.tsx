@@ -6,7 +6,7 @@ import { useWords } from '@/components/app-shell/Words';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
-import type { MessageKey } from '@/lib/i18n';
+import { STEP_UP_KEYS } from './step-up-keys';
 
 // Step-up for sensitive actions (F1-1b, C260). A screen that saves a credential, opens a school as someone, or acts
 // on another person's sign-in sends its request with stepUpFetch instead of fetch. When the server answers
@@ -17,22 +17,7 @@ import type { MessageKey } from '@/lib/i18n';
 // fixed layer sat under that one's top layer, out of reach, and Escape closed both.
 
 type Method = 'authenticator' | 'email';
-const KEYS = [
-  'stepup.title',
-  'stepup.lead.authenticator',
-  'stepup.lead.email',
-  'stepup.password',
-  'stepup.showPassword',
-  'stepup.code.authenticator',
-  'stepup.code.email',
-  'stepup.send',
-  'stepup.sent',
-  'stepup.confirm',
-  'stepup.cancel',
-  'stepup.wrong',
-  'stepup.network',
-] as const satisfies readonly MessageKey[];
-type Words = Record<(typeof KEYS)[number], string>;
+type Words = Record<(typeof STEP_UP_KEYS)[number], string>;
 
 function StepUpDialog({ method: asked, w, onDone }: { method: Method; w: Words; onDone: (ok: boolean) => void }) {
   // The server has the last word: an account that has an authenticator is asked for it, whatever the session said.
@@ -131,7 +116,7 @@ export function useStepUp() {
   // Its words come with the shell's (shellWords, C401), so a screen that asks for the authenticator stays light.
   const { t } = useWords();
   const words = useRef<Words | null>(null);
-  words.current = Object.fromEntries(KEYS.map((k) => [k, t(k)])) as Words;
+  words.current = Object.fromEntries(STEP_UP_KEYS.map((k) => [k, t(k)])) as Words;
   const stepUpFetch = useCallback(async (input: string, init?: RequestInit): Promise<Response> => {
     let res = await fetch(input, init);
     // The 15-minute sign-in runs out on a page left open: API calls never renew it (only a page load does), so the

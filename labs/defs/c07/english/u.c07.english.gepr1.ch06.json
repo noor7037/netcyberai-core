@@ -135,58 +135,67 @@
      "target": "character:mary",
      "expect": "picked:mary",
      "say": {
-      "en": "Tap Mary to meet her and read her clues.",
-      "hi": "मैरी को छुओ और उसके सुराग़ पढ़ो।"
+      "en": "Read the lines. Tap Mary to see what she is like.",
+      "hi": "पंक्तियाँ पढ़ो। मैरी को छुओ और देखो वह कैसी है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who gives Mary advice before the guests arrive?",
-      "hi": "मेहमान आने से पहले मैरी को सलाह कौन देती है?"
+      "en": "Mary talks without thinking. What will happen when guests arrive?",
+      "hi": "मैरी बिना सोचे बोलती है। मेहमान आने पर क्या होगा?"
      },
      "options": [
       {
-       "id": "shaw",
-       "en": "Mrs. Shaw",
-       "hi": "मिसेज़ शॉ"
+       "id": "trouble",
+       "en": "She will say the wrong things",
+       "hi": "वह ग़लत बातें बोलेगी"
       },
       {
-       "id": "lee",
-       "en": "Mrs. Lee",
-       "hi": "मिसेज़ ली"
+       "id": "quiet",
+       "en": "She will stay quiet all day",
+       "hi": "वह पूरे दिन चुप रहेगी"
       },
       {
-       "id": "harding",
-       "en": "Mrs. Harding",
-       "hi": "मिसेज़ हार्डिंग"
+       "id": "cook",
+       "en": "She will cook dinner",
+       "hi": "वह खाना बनाएगी"
       }
      ],
-     "answer": "shaw"
+     "answer": "trouble"
     },
     {
      "kind": "do",
      "target": "character:shaw",
      "expect": "picked:shaw",
      "say": {
-      "en": "Now meet Mrs. Shaw.",
-      "hi": "अब मिसेज़ शॉ से मिलो।"
+      "en": "Tap Mrs. Shaw, Mary's mother.",
+      "hi": "मिसेज़ शॉ, मैरी की माँ, को छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "character:harding",
+     "expect": "picked:harding",
      "say": {
-      "en": "Read the clue and choose the right character.",
-      "hi": "सुराग़ पढ़ो और सही पात्र चुनो।"
+      "en": "Tap Mrs. Harding, the first guest.",
+      "hi": "मिसेज़ हार्डिंग, पहली मेहमान, को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "character:lee",
+     "expect": "picked:lee",
+     "say": {
+      "en": "Tap Mrs. Lee, the second guest.",
+      "hi": "मिसेज़ ली, दूसरी मेहमान, को छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The play is funny because Mary does the opposite of what her mother wanted. Mrs. Shaw is a gentle host who wants friends. The two guests are polite, even when Mary's words hurt them. Knowing each character makes the jokes clear.",
-      "hi": "नाटक इसलिए मज़ेदार है कि मैरी वही करती है जो उसकी माँ ने मना किया था। मिसेज़ शॉ नरम स्वभाव की मेज़बान हैं जो दोस्त बनाना चाहती हैं। दोनों मेहमान विनम्र रहते हैं, तब भी जब मैरी की बातें चुभती हैं। हर पात्र को जानने से मज़ाक़ साफ़ समझ आता है।"
+      "en": "The humour of the play comes from the characters. Mrs. Shaw wants to make new friends, so she asks Mary to be kind. Mary talks without thinking, and each unkind remark she makes turns out to be about something linked to a guest: a rich man's wife with a dog, and her husband's sister. The more Mary tries, the worse it gets.",
+      "hi": "नाटक का मज़ा पात्रों से आता है। मिसेज़ शॉ नए दोस्त बनाना चाहती हैं, इसलिए मैरी से अच्छा बोलने को कहती हैं। मैरी बिना सोचे बोलती है, और उसकी हर बुरी बात किसी मेहमान से जुड़ी निकलती है: एक अमीर आदमी की पत्नी जिसका कुत्ता है, और उस आदमी की बहन। मैरी जितनी कोशिश करती है, बात उतनी बिगड़ती है।"
      }
     },
     {
@@ -194,83 +203,83 @@
      "items": [
       {
        "q": {
-        "en": "Why does Mary hurt the guests' feelings?",
-        "hi": "मैरी मेहमानों का दिल क्यों दुखाती है?"
+        "en": "Why does Mrs. Shaw ask Mary to say pleasant things?",
+        "hi": "मिसेज़ शॉ मैरी से अच्छी बातें बोलने को क्यों कहती हैं?"
        },
        "options": [
         {
-         "en": "She speaks without thinking who is listening",
-         "hi": "वह यह सोचे बिना बोलती है कि कौन सुन रहा है"
+         "en": "She wants to make new friends in Lanfield",
+         "hi": "वह Lanfield में नए दोस्त बनाना चाहती हैं"
         },
         {
-         "en": "She wants to be unkind",
-         "hi": "वह जान-बूझकर बुरा बोलना चाहती है"
+         "en": "Mary is going on a stage show",
+         "hi": "मैरी स्टेज पर जा रही है"
         },
         {
-         "en": "She cannot talk well",
-         "hi": "उसे बोलना ही नहीं आता"
+         "en": "The guests are her teachers",
+         "hi": "मेहमान उसकी टीचर हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "She says whatever comes to her mind, so she criticises things that belong to her guests.",
-        "hi": "जो मन में आता है वह बोल देती है, इसलिए मेहमानों की चीज़ों की बुराई कर देती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Mary does not mean to be unkind. She just does not think first.",
-         "hi": "मैरी जान-बूझकर बुरा नहीं बोलती। वह पहले सोचती ही नहीं।"
+         "en": "There is no stage show in the play.",
+         "hi": "नाटक में कोई स्टेज शो नहीं है।"
         },
         {
-         "en": "Mary talks a lot, so she can talk. Her problem is what she says.",
-         "hi": "मैरी बहुत बोलती है। समस्या यह है कि वह क्या बोलती है।"
+         "en": "The guests are new neighbours, not teachers.",
+         "hi": "मेहमान नए पड़ोसी हैं, टीचर नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "She hopes to make friends with the guests.",
+        "hi": "वह मेहमानों से दोस्ती करना चाहती हैं।"
+       }
       },
       {
        "q": {
-        "en": "What did Mrs. Shaw want from the visit?",
-        "hi": "मिसेज़ शॉ इस मुलाक़ात से क्या चाहती थीं?"
+        "en": "Why is it a problem when Mary talks badly about dogs?",
+        "hi": "मैरी का कुत्तों के बारे में बुरा बोलना परेशानी क्यों है?"
        },
        "options": [
         {
-         "en": "New friends in Lanfield",
-         "hi": "लैनफ़ील्ड में नए दोस्त"
+         "en": "Mary has a dog",
+         "hi": "मैरी के पास कुत्ता है"
         },
         {
-         "en": "A quarrel",
-         "hi": "झगड़ा"
+         "en": "Mrs. Harding owns a dog called Towzer",
+         "hi": "मिसेज़ हार्डिंग का कुत्ता Towzer है"
         },
         {
-         "en": "A new dog",
-         "hi": "एक नया कुत्ता"
+         "en": "Mrs. Lee is a vet",
+         "hi": "मिसेज़ ली जानवरों की डॉक्टर हैं"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "She said she wanted more friends in Lanfield.",
-        "hi": "उसने कहा था कि वह लैनफ़ील्ड में और दोस्त चाहती है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "The dog belongs to a guest, not to Mary.",
+         "hi": "कुत्ता मेहमान का है, मैरी का नहीं।"
+        },
         "",
         {
-         "en": "She never wanted a quarrel. She asked Mary to say kind things.",
-         "hi": "वह कभी झगड़ा नहीं चाहती थी। उसने मैरी को अच्छी बातें कहने को कहा था।"
-        },
-        {
-         "en": "The dog Towzer belongs to Mrs. Harding.",
-         "hi": "टॉज़र कुत्ता मिसेज़ हार्डिंग का है।"
+         "en": "The play does not say this.",
+         "hi": "नाटक में यह नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Her remark hurts a guest who loves her dog.",
+        "hi": "उसकी बात उस मेहमान को चुभती है जिसे अपना कुत्ता प्यारा है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a time when you said something and later wished you had thought first. What would you say now?",
-      "hi": "कोई समय याद करो जब तुमने कुछ कहा और बाद में सोचा कि पहले सोच लेना चाहिए था। अब क्या कहोगे?"
+      "en": "Tap each character again and read the clues. Then think: what should Mary have said instead about dogs?",
+      "hi": "हर पात्र को फिर छुओ और संकेत पढ़ो। फिर सोचो: मैरी को कुत्तों के बारे में क्या कहना चाहिए था?"
      }
     }
    ]
@@ -452,99 +461,201 @@
   {
    "id": "c07-english-gepr1-ch06-say-tell",
    "topic": "6.3",
-   "template": "grammar",
+   "template": "langbox",
    "title": {
     "en": "Say or tell?",
     "hi": "say या tell?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "fix",
-    "lang": "en",
-    "items": [
+    "mode": "sort",
+    "title": {
+     "en": "Say or tell?",
+     "hi": "Say या tell?"
+    },
+    "ask": {
+     "en": "Read the sentence. Which word fills the gap?",
+     "hi": "वाक्य पढ़ो। ख़ाली जगह में कौन-सा शब्द आएगा?"
+    },
+    "bins": [
      {
-      "id": "tell1",
-      "sentence": "Mother said me to sit down.",
-      "answer": "Mother told me to sit down.",
-      "rule": {
-       "en": "'Tell' needs a listener right after it: told me. 'Say' does not take a listener directly.",
-       "hi": "'Tell' के ठीक बाद सुनने वाला आता है: told me। 'Say' के सीधे बाद सुनने वाला नहीं आता।"
+      "id": "say",
+      "label": {
+       "en": "say / said",
+       "hi": "say / said"
+      },
+      "tip": {
+       "en": "Say is followed by the words or the message, not by the listener.",
+       "hi": "Say के बाद बोले गए शब्द या संदेश आते हैं, सुनने वाला नहीं।"
       }
      },
      {
-      "id": "say1",
-      "sentence": "He told that he was tired.",
-      "answer": "He said that he was tired.",
-      "rule": {
-       "en": "When there is no listener named, we use 'said'. 'Said that' reports the message.",
-       "hi": "जब सुनने वाले का नाम न हो तब 'said' आता है। 'Said that' संदेश बताता है।"
+      "id": "tell",
+      "label": {
+       "en": "tell / told",
+       "hi": "tell / told"
+      },
+      "tip": {
+       "en": "Tell usually has a listener right after it: tell me, told us.",
+       "hi": "Tell के ठीक बाद अक्सर सुनने वाला आता है: tell me, told us।"
       }
+     }
+    ],
+    "cards": [
+     {
+      "id": "sit",
+      "text": "Mother ___ me to sit down.",
+      "bin": "tell",
+      "why": {
+       "en": "\"me\" is the listener right after the gap, so we use told: Mother told me to sit down.",
+       "hi": "ख़ाली जगह के ठीक बाद \"me\" सुनने वाला है, इसलिए told: Mother told me to sit down।"
+      },
+      "tag": "told me"
      },
      {
-      "id": "tell2",
-      "sentence": "Please say me the way to the station.",
-      "answer": "Please tell me the way to the station.",
-      "rule": {
-       "en": "We 'tell' someone the way. 'Tell' always has a person who listens.",
-       "hi": "हम किसी को रास्ता 'tell' करते हैं। 'Tell' में हमेशा कोई सुनने वाला होता है।"
-      }
+      "id": "tired",
+      "text": "He ___ that he was tired.",
+      "bin": "say",
+      "why": {
+       "en": "No listener comes after the gap, only the message, so we use said.",
+       "hi": "ख़ाली जगह के बाद सुनने वाला नहीं, सिर्फ़ संदेश है, इसलिए said।"
+      },
+      "tag": "said that"
+     },
+     {
+      "id": "way",
+      "text": "Please ___ me the way to the station.",
+      "bin": "tell",
+      "why": {
+       "en": "We tell someone the way: tell me the way.",
+       "hi": "हम किसी को रास्ता tell करते हैं: tell me the way।"
+      },
+      "tag": "tell me the way"
+     },
+     {
+      "id": "hello",
+      "text": "Mary ___ \"Hello!\" to the guests.",
+      "bin": "say",
+      "why": {
+       "en": "We say a word: say \"Hello\".",
+       "hi": "हम कोई शब्द say करते हैं: say \"Hello\"।"
+      },
+      "tag": "say \"Hello\""
+     },
+     {
+      "id": "story",
+      "text": "Can you ___ us a story?",
+      "bin": "tell",
+      "why": {
+       "en": "We tell a story, and \"us\" is the listener.",
+       "hi": "हम कहानी tell करते हैं, और \"us\" सुनने वाला है।"
+      },
+      "tag": "tell a story"
+     },
+     {
+      "id": "truth",
+      "text": "Always ___ the truth.",
+      "bin": "tell",
+      "why": {
+       "en": "We always say \"tell the truth\".",
+       "hi": "हम हमेशा \"tell the truth\" कहते हैं।"
+      },
+      "tag": "tell the truth"
+     },
+     {
+      "id": "sorry",
+      "text": "___ sorry to your friend.",
+      "bin": "say",
+      "why": {
+       "en": "We say sorry to someone: the listener comes after \"to\".",
+       "hi": "हम किसी से sorry say करते हैं: सुनने वाला \"to\" के बाद आता है।"
+      },
+      "tag": "say sorry"
+     },
+     {
+      "id": "teacher",
+      "text": "What did the teacher ___?",
+      "bin": "say",
+      "why": {
+       "en": "We ask about the words: what did she say?",
+       "hi": "हम बोले गए शब्दों के बारे में पूछते हैं: what did she say?"
+      },
+      "tag": "did ... say"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "bin:tell",
+     "expect": "correct:sit",
      "say": {
-      "en": "Type the correct sentence, then press the check button.",
-      "hi": "सही वाक्य लिखो, फिर जाँचने का बटन दबाओ।"
+      "en": "Card 1: \"Mother ___ me to sit down.\" Who comes right after the gap? Sort it.",
+      "hi": "कार्ड 1: \"Mother ___ me to sit down.\" ख़ाली जगह के ठीक बाद कौन है? इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:say",
+     "expect": "correct:tired",
+     "say": {
+      "en": "Card 2: \"He ___ that he was tired.\" Is there a listener after the gap?",
+      "hi": "कार्ड 2: \"He ___ that he was tired.\" क्या ख़ाली जगह के बाद कोई सुनने वाला है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which fits: 'She ___ me a secret'?",
-      "hi": "कौन-सा ठीक है: 'She ___ me a secret'?"
+      "en": "Card 3: \"Please ___ me the way to the station.\" Which word fits?",
+      "hi": "कार्ड 3: \"Please ___ me the way to the station.\" कौन-सा शब्द आएगा?"
      },
      "options": [
       {
-       "id": "told",
-       "en": "told",
-       "hi": "told (बताया)"
+       "id": "tell",
+       "en": "tell",
+       "hi": "शब्द: tell"
       },
       {
-       "id": "said",
-       "en": "said",
-       "hi": "said (कहा)"
+       "id": "say",
+       "en": "say",
+       "hi": "शब्द: say"
       }
      ],
-     "answer": "told"
+     "answer": "tell"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "bin:tell",
+     "expect": "correct:way",
      "say": {
-      "en": "Fix the next sentence in the same way.",
-      "hi": "अगला वाक्य भी इसी तरह ठीक करो।"
+      "en": "Sort card 3 and check your guess.",
+      "hi": "कार्ड 3 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "done",
+     "target": "bin:say",
+     "expect": "correct:hello",
      "say": {
-      "en": "Fix the last sentence to finish.",
-      "hi": "पूरा करने के लिए आख़िरी वाक्य ठीक करो।"
+      "en": "Card 4: Mary and a word in quotation marks. Sort it.",
+      "hi": "कार्ड 4: मैरी और उद्धरण-चिह्नों में एक शब्द। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:tell",
+     "expect": "correct:story",
+     "say": {
+      "en": "Card 5: \"Can you ___ us a story?\" Sort it.",
+      "hi": "कार्ड 5: \"Can you ___ us a story?\" इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "'Say' and 'tell' are close, but they work differently. We say words or a message, and we tell a person something. 'Tell' always has a listener right after it: tell me, tell him. 'Say' focuses on what is said.",
-      "hi": "'Say' और 'tell' पास-पास हैं पर अलग तरह से काम करते हैं। हम शब्द या संदेश say करते हैं, और किसी व्यक्ति को कुछ tell करते हैं। 'Tell' के बाद सीधे सुनने वाला आता है: tell me, tell him। 'Say' इस पर ज़ोर देता है कि क्या कहा गया।"
+      "en": "Say and tell both report speech, but they work differently. Tell needs a listener straight after it: tell me, told us, tell Riya. Say is followed by the words or the message: say hello, said that he was tired. If you want a listener with say, add \"to\": say sorry to your friend. Some groups are fixed: tell a story, tell the truth, tell the way.",
+      "hi": "Say और tell दोनों किसी की बात बताते हैं, लेकिन अलग तरह से। Tell के ठीक बाद सुनने वाला चाहिए: tell me, told us, tell Riya। Say के बाद शब्द या संदेश आता है: say hello, said that he was tired। Say के साथ सुनने वाला चाहिए तो \"to\" लगाओ: say sorry to your friend। कुछ जोड़ तय हैं: tell a story, tell the truth, tell the way।"
      }
     },
     {
@@ -557,78 +668,70 @@
        },
        "options": [
         {
-         "en": "He told me the answer.",
-         "hi": "उसने मुझे उत्तर बताया।"
+         "en": "She told me a joke.",
+         "hi": "वाक्य: She told me a joke."
         },
         {
-         "en": "He said me the answer.",
-         "hi": "He said me the answer. (ग़लत वाक्य)"
+         "en": "She said me a joke.",
+         "hi": "वाक्य: She said me a joke."
         },
         {
-         "en": "He told the answer me.",
-         "hi": "He told the answer me. (ग़लत क्रम)"
+         "en": "She told that it was late.",
+         "hi": "वाक्य: She told that it was late."
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'Told' is followed by the listener 'me', then the thing told.",
-        "hi": "'Told' के बाद सुनने वाला 'me' आता है, फिर बताई गई बात।"
-       },
        "wrong": [
         "",
         {
-         "en": "'Said' cannot be followed directly by 'me'.",
-         "hi": "'Said' के ठीक बाद 'me' नहीं आ सकता।"
+         "en": "Say cannot take the listener \"me\" right after it.",
+         "hi": "Say के ठीक बाद सुनने वाला \"me\" नहीं आता।"
         },
         {
-         "en": "The word order is wrong: the listener comes first.",
-         "hi": "शब्दों का क्रम ग़लत है: सुनने वाला पहले आता है।"
+         "en": "With no listener, use said: She said that it was late.",
+         "hi": "सुनने वाला नहीं है तो said: She said that it was late।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Tell + listener + thing: told me a joke.",
+        "hi": "Tell + सुनने वाला + बात: told me a joke।"
+       }
       },
       {
        "q": {
-        "en": "Pick the right word: 'The teacher ___, Be quiet.'",
-        "hi": "सही शब्द चुनो: 'The teacher ___, Be quiet.'"
+        "en": "Fill the gap: \"Aman ___ goodbye and left.\"",
+        "hi": "ख़ाली जगह भरो: \"Aman ___ goodbye and left.\""
        },
        "options": [
         {
-         "en": "said",
-         "hi": "said (कहा)"
-        },
-        {
          "en": "told",
-         "hi": "told (बताया)"
+         "hi": "शब्द: told"
         },
         {
-         "en": "talked",
-         "hi": "talked (बात की)"
+         "en": "said",
+         "hi": "शब्द: said"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "We use 'said' before the exact words that someone speaks.",
-        "hi": "बोले गए शब्दों से पहले 'said' आता है।"
-       },
+       "answer": 1,
        "wrong": [
-        "",
         {
-         "en": "'Told' needs a listener such as 'told us'.",
-         "hi": "'Told' के साथ 'told us' जैसा सुनने वाला चाहिए।"
+         "en": "There is no listener after the gap, only a word.",
+         "hi": "ख़ाली जगह के बाद सुनने वाला नहीं, सिर्फ़ एक शब्द है।"
         },
-        {
-         "en": "'Talked' is about a conversation, not about exact words.",
-         "hi": "'Talked' बातचीत के बारे में है, ठीक-ठीक शब्दों के बारे में नहीं।"
-        }
-       ]
+        ""
+       ],
+       "why": {
+        "en": "We say a word: said goodbye.",
+        "hi": "हम कोई शब्द say करते हैं: said goodbye।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make two sentences: one with 'say' and one with 'tell' about a message from your teacher.",
-      "hi": "अपने शिक्षक के संदेश पर दो वाक्य बनाओ: एक 'say' से और एक 'tell' से।"
+      "en": "Sort the last three cards. Then write two sentences about your day: one with said and one with told.",
+      "hi": "बाक़ी तीन कार्ड रखो। फिर अपने दिन पर दो वाक्य लिखो: एक said से, एक told से।"
      }
     }
    ]

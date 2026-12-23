@@ -23,8 +23,10 @@
   {
    "n": "11.2.1",
    "title": "How meiosis creates variation",
-   "labs": [],
-   "why_no_lab": "The bead model of chromosome pairing is a hands-on class activity; photos of it and the reader explain meiosis, which is studied in depth later."
+   "labs": [
+    "c09-science-iesc1-ch11-meiosis"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "11.2.2",
@@ -1202,6 +1204,120 @@
      "say": {
       "en": "Explore: switch on the labels and find the cervix and the urethra. If you have questions, talk to a parent, teacher or doctor you trust.",
       "hi": "आज़माओ: नाम चालू करो और गर्भाशय ग्रीवा और मूत्रमार्ग ढूँढो। कोई प्रश्न हो तो किसी भरोसेमंद माता-पिता, शिक्षक या डॉक्टर से बात करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-science-iesc1-ch11-meiosis",
+   "topic": "11.2.1",
+   "template": "cross",
+   "title": {
+    "en": "Same parents, different children",
+    "hi": "एक ही माता-पिता, अलग-अलग संतान"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "monohybrid",
+    "trait": "height",
+    "parents": [
+     "Tt",
+     "Tt"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Both parents are Tt. Can two children of these same parents come out different?",
+      "hi": "दोनों जनक Tt हैं। क्या इन्हीं जनकों की दो संतानें अलग-अलग हो सकती हैं?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, they can differ",
+       "hi": "हाँ, अलग हो सकती हैं"
+      },
+      {
+       "id": "no",
+       "en": "No, they will all be the same",
+       "hi": "नहीं, सब एक जैसी होंगी"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "cross",
+     "expect": "crossed",
+     "say": {
+      "en": "Tap Cross to join a gamete from each parent.",
+      "hi": "हर जनक से एक युग्मक जोड़ने के लिए \"संकरण कराओ\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "ratio",
+     "say": {
+      "en": "Tap Grow to raise sixteen children and compare them.",
+      "hi": "16 संतानें उगाने और उनकी तुलना करने के लिए \"16 संतति उगाओ\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In meiosis each parent puts only one of its two copies, T or t, into a gamete, and which one goes in is a matter of chance. So the children of the same parents get different mixes: some TT, some Tt, some tt. This reshuffling in every generation is the variation that sexual reproduction makes.",
+      "hi": "अर्धसूत्री विभाजन में हर जनक अपनी दो कॉपियों, T या t, में से केवल एक युग्मक में डालता है, और कौन-सी जाएगी यह संयोग है। इसलिए एक ही जनकों की संतानों को अलग-अलग मेल मिलते हैं: कुछ TT, कुछ Tt, कुछ tt। हर पीढ़ी में यही फेर-बदल लैंगिक जनन से होने वाली विविधता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are the children of two Tt parents not all alike?",
+        "hi": "दो Tt जनकों की सभी संतानें एक जैसी क्यों नहीं होतीं?"
+       },
+       "options": [
+        {
+         "en": "Each gamete gets T or t by chance in meiosis",
+         "hi": "अर्धसूत्री विभाजन में हर युग्मक को संयोग से T या t मिलता है"
+        },
+        {
+         "en": "The parents change their genes for each child",
+         "hi": "जनक हर संतान के लिए अपने जीन बदल लेते हैं"
+        },
+        {
+         "en": "Only the mother's genes reach the child",
+         "hi": "संतान तक सिर्फ़ माँ के जीन पहुँचते हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Meiosis halves the copies, and which copy goes into a gamete is random.",
+        "hi": "अर्धसूत्री विभाजन कॉपियाँ आधी करता है, और युग्मक में कौन-सी कॉपी जाए यह संयोग है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The parents' genes stay the same; only the mix passed on changes.",
+         "hi": "जनकों के जीन वही रहते हैं; बस आगे जाने वाला मेल बदलता है।"
+        },
+        {
+         "en": "Each child gets one copy from each parent.",
+         "hi": "हर संतान को हर जनक से एक कॉपी मिलती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap a parent to make it TT and cross again. Do the children still differ?",
+      "hi": "किसी जनक को TT करने के लिए उस पर टैप करो और फिर संकरण करो। क्या संतानें अब भी अलग हैं?"
      }
     }
    ]

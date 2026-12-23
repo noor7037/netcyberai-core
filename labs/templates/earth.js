@@ -178,7 +178,7 @@
   const LAYERS = [
     { id: 'crust', from: 0, to: 35, n: T2('Crust', 'भूपर्पटी'), col: ['#B07A44', '#7A4E26'], dot: '#A0703C', dens: '2.7–3.0',
       state: T2('Solid rock', 'ठोस चट्टान'), made: T2('Silica and alumina (sial); silica and magnesium under oceans (sima)', 'सिलिका और ऐलुमिना (सियाल); महासागरों के नीचे सिलिका और मैग्नीशियम (सीमा)'),
-      note: T2('The thin, rocky outer skin we live on. It is about 35 km thick under the continents, only about 5 km under the oceans, and up to about 70 km under high mountains like the Himalaya.', 'वह पतली, चट्टानी बाहरी परत जिस पर हम रहते हैं। यह महाद्वीपों के नीचे लगभग 35 किमी मोटी, महासागरों के नीचे केवल लगभग 5 किमी, और हिमालय जैसे ऊँचे पर्वतों के नीचे लगभग 70 किमी तक मोटी है।') },
+      note: T2('The thin, rocky outer skin we live on. It is about 35 km thick under the continents, only about 5 km under the oceans, and up to about 70 km under high mountains like the Himalaya.', 'वह पतली, चट्टानी बाहरी परत जिस पर हम रहते हैं। यह महाद्वीपों के नीचे लगभग 35 किमी मोटी, महासागरों के नीचे सिर्फ़ लगभग 5 किमी, और हिमालय जैसे ऊँचे पर्वतों के नीचे लगभग 70 किमी तक मोटी है।') },
     { id: 'mantle', from: 35, to: 2900, n: T2('Mantle', 'मैंटल'), col: ['#F2893C', '#A8251A'], dot: '#E0592F', dens: '3.3–5.7',
       state: T2('Solid, but soft and slowly flowing near the top', 'ठोस, पर ऊपर की ओर नरम और धीरे बहने वाला'), made: T2('Hot rocks rich in iron and magnesium', 'लोहे और मैग्नीशियम से भरपूर गर्म चट्टानें'),
       note: T2('The thickest layer: about 84% of the Earth’s volume. Its soft upper part, the asthenosphere (to about 400 km), flows very slowly and is where the magma of volcanoes comes from. The crust and the hard top of the mantle together make the lithosphere.', 'सबसे मोटी परत: पृथ्वी के आयतन का लगभग 84%। इसका नरम ऊपरी भाग, दुर्बलतामंडल (लगभग 400 किमी तक), बहुत धीरे बहता है और ज्वालामुखियों का मैग्मा यहीं से आता है। भूपर्पटी और मैंटल का कठोर ऊपरी भाग मिलकर स्थलमंडल बनाते हैं।') },
@@ -303,11 +303,11 @@
       india: T2('Slate from Himachal Pradesh roofs many hill houses; old school slates were made of it.', 'हिमाचल प्रदेश की स्लेट से पहाड़ी घरों की छतें बनती हैं; पुरानी स्कूली स्लेटें इसी से बनती थीं।'),
       world: T2('Wales in the UK has huge old slate quarries.', 'ब्रिटेन के वेल्स में स्लेट की बड़ी पुरानी खदानें हैं।') },
     schist: { fam: 'metamorphic', col: '#8F99A5', n: T2('Schist', 'शिस्ट'), sed: 'mud', meta: 'gneiss',
-      how: T2('Slate, shale or basalt changed by more heat and pressure. Flat, shiny flakes of mica line up in wavy layers.', 'अधिक ऊष्मा और दबाव से बदली स्लेट, शेल या बेसाल्ट। अभ्रक के चपटे, चमकीले टुकड़े लहरदार परतों में सज जाते हैं।'),
+      how: T2('Slate, shale or basalt changed by more heat and pressure. Flat, shiny flakes of mica line up in wavy layers.', 'ज़्यादा ऊष्मा और दबाव से बदली स्लेट, शेल या बेसाल्ट। अभ्रक के चपटे, चमकीले टुकड़े लहरदार परतों में सज जाते हैं।'),
       india: T2('Schist is common in the Himalaya, where rocks were squeezed as the mountains rose.', 'शिस्ट हिमालय में आम है, जहाँ पर्वत उठते समय चट्टानें दबीं।'),
       world: T2('Schist is common in old mountain belts such as the Alps.', 'शिस्ट आल्प्स जैसी पुरानी पर्वत-श्रेणियों में आम है।') },
     gneiss: { fam: 'metamorphic', col: '#BDB2A7', n: T2('Gneiss', 'नीस'), sed: 'sand', meta: 'gneiss',
-      how: T2('Granite or schist changed by very great heat and pressure. Its minerals separate into light and dark bands.', 'बहुत अधिक ऊष्मा और दबाव से बदला ग्रेनाइट या शिस्ट। इसके खनिज हल्की और गहरी पट्टियों में अलग हो जाते हैं।'),
+      how: T2('Granite or schist changed by very great heat and pressure. Its minerals separate into light and dark bands.', 'बहुत ज़्यादा ऊष्मा और दबाव से बदला ग्रेनाइट या शिस्ट। इसके खनिज हल्की और गहरी पट्टियों में अलग हो जाते हैं।'),
       india: T2('Some of India’s oldest rocks, in Karnataka and Tamil Nadu, are gneiss more than 3 billion years old.', 'भारत की कुछ सबसे पुरानी चट्टानें, कर्नाटक और तमिलनाडु में, 3 अरब साल से भी पुरानी नीस हैं।'),
       world: T2('The Acasta gneiss in Canada, about 4 billion years old, is among the oldest rocks on Earth.', 'कनाडा की लगभग 4 अरब साल पुरानी अकास्टा नीस पृथ्वी की सबसे पुरानी चट्टानों में है।') },
     quartzite: { fam: 'metamorphic', col: '#E8D0C8', n: T2('Quartzite', 'क्वार्ट्ज़ाइट'), sed: 'sand', meta: 'quartzite',
@@ -397,7 +397,7 @@
         return become('magma', null, p, T2(`Deep underground, at about 700–1,200 °C, the ${nm.en.toLowerCase()} melts into magma.`, `ज़मीन के अंदर गहराई में, लगभग 700–1,200 °C पर, ${nm.hi} पिघलकर मैग्मा बन जाता है।`));
       }
       if (p === 'cool-slow' || p === 'cool-fast') {
-        if (cur !== 'magma') return no(T2('Only molten magma can cool into igneous rock. Melt the rock first.', 'केवल पिघला मैग्मा ठंडा होकर आग्नेय चट्टान बनता है। पहले चट्टान को पिघलाओ।'));
+        if (cur !== 'magma') return no(T2('Only molten magma can cool into igneous rock. Melt the rock first.', 'सिर्फ़ पिघला मैग्मा ठंडा होकर आग्नेय चट्टान बनता है। पहले चट्टान को पिघलाओ।'));
         return become(p === 'cool-slow' ? 'granite' : 'basalt', null, p);
       }
       if (p === 'weather') {
@@ -407,7 +407,7 @@
         return become('sediment', k, p, k === 'shells' ? T2('Rain slowly dissolves the rock. Rivers carry the lime to the sea, where shells and corals use it, and their remains pile up.', 'वर्षा धीरे-धीरे चट्टान को घोल देती है। नदियाँ चूना समुद्र तक ले जाती हैं, जहाँ सीपियाँ और प्रवाल इसका उपयोग करते हैं और उनके अवशेष जमा होते हैं।') : T2(`Sun, rain, frost and plant roots break the ${nm.en.toLowerCase()} into bits; rivers and wind carry them away and drop them in layers.`, `धूप, वर्षा, पाला और पौधों की जड़ें ${nm.hi} को टुकड़ों में तोड़ती हैं; नदियाँ और हवा उन्हें बहा ले जाती हैं और परतों में जमा करती हैं।`));
       }
       if (p === 'compact') {
-        if (cur !== 'sediment') return no(T2('Only loose sediments can be buried and pressed into sedimentary rock. Weather the rock first.', 'केवल ढीले अवसाद दबकर अवसादी चट्टान बनते हैं। पहले चट्टान का अपक्षय करो।'));
+        if (cur !== 'sediment') return no(T2('Only loose sediments can be buried and pressed into sedimentary rock. Weather the rock first.', 'सिर्फ़ ढीले अवसाद दबकर अवसादी चट्टान बनते हैं। पहले चट्टान का अपक्षय करो।'));
         return become(SEDROCK[S.sed], null, p, T2('Over thousands of years, new layers press down on the old ones; water leaves minerals that glue the grains together.', 'हज़ारों सालों में नई परतें पुरानी परतों को दबाती हैं; पानी खनिज छोड़ता है जो कणों को आपस में जोड़ देते हैं।'));
       }
       if (p === 'heat') {
@@ -473,7 +473,7 @@
         const s = S.cur;
         const head = S.msg ? `<p class="ea-warn">${esc(c.t(S.msg))}</p>` : '';
         if (s === 'magma') return head + c.card({ title: T2('Magma', 'मैग्मा'), dot: FAMCOL.magma, paras: [T2('Molten rock deep underground, at about 700 to 1,200 °C. When it pours out of a volcano it is called lava. Cool it slowly underground, or let it erupt and cool fast.', 'ज़मीन के अंदर गहराई में लगभग 700 से 1,200 °C पर पिघली चट्टान। ज्वालामुखी से बाहर आने पर इसे लावा कहते हैं। इसे ज़मीन के अंदर धीरे ठंडा करो, या फूटकर जल्दी ठंडा होने दो।')], facts: [[T2('Rock types made', 'बने चट्टान प्रकार'), `${S.made.size} / 3`]] });
-        if (s === 'sediment') return head + c.card({ title: SEDN[S.sed], dot: FAMCOL.sediment, paras: [T2('Loose bits of rock carried by rivers, wind, ice and waves and dropped in layers, often in lakes and the sea. Bury and press them to make sedimentary rock.', 'नदियों, हवा, बर्फ़ और लहरों द्वारा लाए गए चट्टान के ढीले टुकड़े, जो परतों में जमा होते हैं, अक्सर झीलों और समुद्र में। इन्हें दबाकर अवसादी चट्टान बनाओ।')], facts: [[T2('Will become', 'बनेगा'), ROCK[SEDROCK[S.sed]].n], [T2('Rock types made', 'बने चट्टान प्रकार'), `${S.made.size} / 3`]] });
+        if (s === 'sediment') return head + c.card({ title: SEDN[S.sed], dot: FAMCOL.sediment, paras: [T2('Loose bits of rock carried by rivers, wind, ice and waves and dropped in layers, often in lakes and the sea. Bury and press them to make sedimentary rock.', 'नदियों, हवा, बर्फ़ और लहरों से लाए गए चट्टान के ढीले टुकड़े, जो परतों में जमा होते हैं, अक्सर झीलों और समुद्र में। इन्हें दबाकर अवसादी चट्टान बनाओ।')], facts: [[T2('Will become', 'बनेगा'), ROCK[SEDROCK[S.sed]].n], [T2('Rock types made', 'बने चट्टान प्रकार'), `${S.made.size} / 3`]] });
         const R0 = ROCK[s];
         return head + c.card({ title: R0.n, dot: R0.col, paras: [R0.how], ex: c.region === 'india' ? R0.india : R0.world, facts: [[T2('Type', 'प्रकार'), FAM[R0.fam]], [T2('Heat and squeeze it', 'गर्म करके दबाने पर'), R0.meta === s ? T2('no further change', 'और बदलाव नहीं') : ROCK[R0.meta].n], [T2('Weather it', 'अपक्षय करने पर'), SEDN[R0.sed]], [T2('Rock types made', 'बने चट्टान प्रकार'), `${S.made.size} / 3`]] });
       },
@@ -487,7 +487,7 @@
     { id: 'topsoil', y0: 94, y1: 172, n: T2('Topsoil (A)', 'ऊपरी मृदा (A)'), col: '#6B4A2F',
       about: T2('Soft and dark, full of humus, roots, earthworms and tiny living things. Most plant roots grow here, so this is the most precious layer.', 'नरम और गहरी, ह्यूमस, जड़ों, केंचुओं और सूक्ष्म जीवों से भरी। ज़्यादातर पौधों की जड़ें यहीं रहती हैं, इसलिए यह सबसे क़ीमती परत है।') },
     { id: 'subsoil', y0: 172, y1: 252, n: T2('Subsoil (B)', 'अवमृदा (B)'), col: '#A0703C',
-      about: T2('Less humus and more minerals, so it is harder and lighter in colour. Only deep roots reach it.', 'ह्यूमस कम और खनिज ज़्यादा, इसलिए यह कठोर और हल्के रंग की होती है। केवल गहरी जड़ें यहाँ पहुँचती हैं।') },
+      about: T2('Less humus and more minerals, so it is harder and lighter in colour. Only deep roots reach it.', 'ह्यूमस कम और खनिज ज़्यादा, इसलिए यह कठोर और हल्के रंग की होती है। सिर्फ़ गहरी जड़ें यहाँ पहुँचती हैं।') },
     { id: 'weathered-rock', y0: 252, y1: 332, n: T2('Weathered rock (C)', 'अपक्षयित चट्टान (C)'), col: '#B39A7C',
       about: T2('Lumps of rock with cracks, slowly breaking down. This is where new soil begins to form.', 'दरारों वाले चट्टान के टुकड़े, जो धीरे-धीरे टूट रहे हैं। यहीं से नई मृदा बनना शुरू होती है।') },
     { id: 'bedrock', y0: 332, y1: 440, n: T2('Bedrock', 'आधार शैल'), col: '#7A808A',
@@ -505,7 +505,7 @@
   const TEX_IDS = Object.keys(TEX);
   const INSOIL = {
     alluvial: { n: T2('Alluvial soil', 'जलोढ़ मृदा'), top: '#8C6A4A', sub: '#A88763',
-      about: T2('Silt, sand and clay laid down by the Indus, Ganga and Brahmaputra. The most widespread soil in India, across the northern plains and the deltas. Very fertile: rice, wheat, sugarcane and pulses.', 'सिंधु, गंगा और ब्रह्मपुत्र द्वारा बिछाई गई गाद, रेत और मिट्टी। भारत में सबसे ज़्यादा फैली मृदा, उत्तरी मैदानों और डेल्टाओं में। बहुत उपजाऊ: चावल, गेहूँ, गन्ना और दालें।') },
+      about: T2('Silt, sand and clay laid down by the Indus, Ganga and Brahmaputra. The most widespread soil in India, across the northern plains and the deltas. Very fertile: rice, wheat, sugarcane and pulses.', 'सिंधु, गंगा और ब्रह्मपुत्र से बिछाई गई गाद, रेत और मिट्टी। भारत में सबसे ज़्यादा फैली मृदा, उत्तरी मैदानों और डेल्टाओं में। बहुत उपजाऊ: चावल, गेहूँ, गन्ना और दालें।') },
     black: { n: T2('Black soil (regur)', 'काली मृदा (रेगुर)'), top: '#2F2A26', sub: '#4A433D',
       about: T2('Formed from the lava rock (basalt) of the Deccan. Clayey, it holds water well and cracks deeply when dry. Maharashtra, Gujarat and Madhya Pradesh. Famous for cotton.', 'दक्कन की लावा चट्टान (बेसाल्ट) से बनी। मृण्मय, पानी अच्छी तरह रोकती है और सूखने पर गहरी दरारें पड़ती हैं। महाराष्ट्र, गुजरात और मध्य प्रदेश। कपास के लिए प्रसिद्ध।') },
     red: { n: T2('Red and yellow soil', 'लाल और पीली मृदा'), top: '#A6432B', sub: '#C9893B',
@@ -596,7 +596,7 @@
     'magma-chamber': { n: T2('Magma chamber', 'मैग्मा कक्ष'), about: T2('A pool of molten rock a few kilometres under the volcano. Gas dissolved in the magma builds up pressure, like the fizz in a shaken bottle.', 'ज्वालामुखी के कुछ किलोमीटर नीचे पिघली चट्टान का भंडार। मैग्मा में घुली गैस दबाव बढ़ाती है, जैसे हिलाई गई बोतल में झाग।') },
     vent: { n: T2('Vent', 'निकास नली'), about: T2('The pipe through which magma rises to the surface. Once it comes out, magma is called lava.', 'वह नली जिससे मैग्मा ऊपर सतह तक आता है। बाहर निकलने पर मैग्मा को लावा कहते हैं।') },
     crater: { n: T2('Crater', 'क्रेटर (ज्वालामुख)'), about: T2('The bowl-shaped opening at the top, where lava, gas and ash come out.', 'ऊपर कटोरे जैसा मुख, जहाँ से लावा, गैस और राख बाहर आती है।') },
-    cone: { n: T2('Cone', 'शंकु'), about: T2('The mountain itself, built up layer by layer from cooled lava and ash over many eruptions.', 'स्वयं पर्वत, जो कई उद्गारों में ठंडे लावा और राख की परत-दर-परत बना।') },
+    cone: { n: T2('Cone', 'शंकु'), about: T2('The mountain itself, built up layer by layer from cooled lava and ash over many eruptions.', 'ख़ुद पर्वत, जो कई उद्गारों में ठंडे लावा और राख की परत-दर-परत बना।') },
   };
   const VPART_IDS = Object.keys(VPART);
   IMPL.volcano = (c) => {
@@ -692,7 +692,7 @@
         const part = S.sel ? `<p><b>${esc(c.t(VPART[S.sel].n))}:</b> ${esc(c.t(VPART[S.sel].about))}</p>` : '';
         const facts = [[T2('Lava temperature', 'लावा का तापमान'), `${c.t(T2('about', 'लगभग'))} ${num(lavaT(S.si))} °C`], [T2('How runny', 'कितना पतला'), m.runny], [T2('Thicker than water', 'पानी से गाढ़ा'), `${c.t(T2('about', 'लगभग'))} ${sup10(visc(S.si))} ×`], [T2('Volcano shape', 'ज्वालामुखी का आकार'), m.shape], [T2('Eruption style', 'उद्गार का प्रकार'), m.style]];
         if (S.last) facts.push([T2('Last ash or lava column', 'पिछला राख/लावा स्तंभ'), `${c.t(T2('about', 'लगभग'))} ${num(S.last.km, 1)} ${c.t(T2('km high', 'किमी ऊँचा'))}`]);
-        return part + c.card({ title: m.n, dot: '#FF7A1A', paras: [T2('More silica makes magma stickier. Sticky magma traps its gas until it bursts out violently; runny magma lets gas escape gently.', 'अधिक सिलिका मैग्मा को चिपचिपा बनाता है। चिपचिपा मैग्मा गैस को रोके रखता है जब तक वह ज़ोर से फट न जाए; पतला मैग्मा गैस को आराम से निकलने देता है।')], ex: c.region === 'india' ? m.india : m.world, facts, warn: S.gas < 40 ? T2('The gas pressure is too low to erupt. Push it to 40% or more.', 'उद्गार के लिए गैस का दबाव कम है। इसे 40% या ज़्यादा करो।') : null });
+        return part + c.card({ title: m.n, dot: '#FF7A1A', paras: [T2('More silica makes magma stickier. Sticky magma traps its gas until it bursts out violently; runny magma lets gas escape gently.', 'ज़्यादा सिलिका मैग्मा को चिपचिपा बनाता है। चिपचिपा मैग्मा गैस को रोके रखता है जब तक वह ज़ोर से फट न जाए; पतला मैग्मा गैस को आराम से निकलने देता है।')], ex: c.region === 'india' ? m.india : m.world, facts, warn: S.gas < 40 ? T2('The gas pressure is too low to erupt. Push it to 40% or more.', 'उद्गार के लिए गैस का दबाव कम है। इसे 40% या ज़्यादा करो।') : null });
       },
     };
   };
@@ -748,7 +748,7 @@
         <path d="M${cx} ${cy - R - 4}l-10 -14h20z" fill="#FFD23F"/>${lbl(cx, cy - R - 22, c.t(T2('Earthquake', 'भूकंप')), 'middle', 'sm')}
         ${lbl(cx + 196, cy - 80, c.t(T2('P and S arrive', 'P और S पहुँचती हैं')), 'start', 'sm')}
         ${lbl(cx + 196, cy + 90, c.t(T2('Shadow zone', 'छाया क्षेत्र')), 'start', 'sm')}${lbl(cx + 196, cy + 108, '105°–145°', 'start', 'sm')}
-        ${lbl(cx, cy + R + 26, c.t(T2('Only P waves (through the liquid core)', 'केवल P तरंगें (द्रव क्रोड से होकर)')), 'middle', 'sm')}
+        ${lbl(cx, cy + R + 26, c.t(T2('Only P waves (through the liquid core)', 'सिर्फ़ P तरंगें (द्रव क्रोड से होकर)')), 'middle', 'sm')}
         ${lbl(cx, cy + 6, c.t(T2('liquid outer core', 'द्रव बाह्य क्रोड')), 'middle', 'sm dk')}`;
     }
     return {
@@ -795,7 +795,7 @@
           ${t > 0 ? lbl(586, 318, `${Math.round(t)} s`, 'end', 'sm') : ''}<path d="M${X(STA)} ${SURF + 2}V326" stroke="#FFFDF5" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/>${cloud(250, 60, 0.8, '#fff', 0.9)}<circle cx="40" cy="40" r="18" fill="#FFD23F"/>`;
       },
       panel() {
-        if (S.shadow) return c.card({ title: T2('The shadow zone', 'छाया क्षेत्र'), dot: '#94A3B8', paras: [T2('P waves pass through solids and liquids; S waves pass only through solids. Between about 105° and 145° from an earthquake no direct P or S waves arrive: the shadow zone. S waves never reach beyond 105°, which tells us the outer core is liquid.', 'P तरंगें ठोस और द्रव दोनों से गुज़रती हैं; S तरंगें केवल ठोस से। भूकंप से लगभग 105° और 145° के बीच कोई सीधी P या S तरंग नहीं पहुँचती: यह छाया क्षेत्र है। S तरंगें 105° से आगे कभी नहीं पहुँचतीं, इससे पता चलता है कि बाह्य क्रोड द्रव है।')] });
+        if (S.shadow) return c.card({ title: T2('The shadow zone', 'छाया क्षेत्र'), dot: '#94A3B8', paras: [T2('P waves pass through solids and liquids; S waves pass only through solids. Between about 105° and 145° from an earthquake no direct P or S waves arrive: the shadow zone. S waves never reach beyond 105°, which tells us the outer core is liquid.', 'P तरंगें ठोस और द्रव दोनों से गुज़रती हैं; S तरंगें सिर्फ़ ठोस से। भूकंप से लगभग 105° और 145° के बीच कोई सीधी P या S तरंग नहीं पहुँचती: यह छाया क्षेत्र है। S तरंगें 105° से आगे कभी नहीं पहुँचतीं, इससे पता चलता है कि बाह्य क्रोड द्रव है।')] });
         const a = arrivals(STA), lag = a.s - a.p, est = lag * ((VP * VS) / (VP - VS));
         const sTown = level(S.M, hyp(TOWN)), eRel = Math.pow(10, 1.5 * (S.M - 5));
         const head = S.sel === 'focus' ? T2('The focus (hypocentre) is the point deep in the ground where the rocks break and slip, and the waves start.', 'उद्गम केंद्र ज़मीन के अंदर वह बिंदु है जहाँ चट्टानें टूटकर खिसकती हैं और तरंगें शुरू होती हैं।') : S.sel === 'epicentre' ? T2('The epicentre is the place on the surface right above the focus. Shaking is usually strongest here.', 'अधिकेंद्र सतह पर उद्गम केंद्र के ठीक ऊपर का स्थान है। यहाँ कंपन आमतौर पर सबसे तेज़ होता है।') : T2('Rocks along a fault get stuck, strain builds up, and then they slip suddenly. P waves (fastest, push–pull) arrive first, then S waves (side-to-side), then surface waves, which do the most damage.', 'भ्रंश के साथ चट्टानें अटक जाती हैं, तनाव बढ़ता है और फिर वे अचानक खिसकती हैं। पहले P तरंगें (सबसे तेज़, धक्का-खिंचाव) पहुँचती हैं, फिर S तरंगें (दाएँ-बाएँ), फिर सतही तरंगें, जो सबसे ज़्यादा नुक़सान करती हैं।');
@@ -803,7 +803,7 @@
           [T2('Shaking in the town', 'शहर में कंपन'), levWord(sTown)], [T2('Energy compared with magnitude 5', 'परिमाण 5 की तुलना में ऊर्जा'), `${num(sig(eRel, 2), eRel < 1 ? 3 : 0)} ×`],
           [T2('P reaches the station', 'P केंद्र तक पहुँचती है'), `${num(a.p, 0)} s`], [T2('S reaches the station', 'S केंद्र तक पहुँचती है'), `${num(a.s, 0)} s`],
           [T2('Distance from S − P', 'S − P से दूरी'), `${num(lag, 0)} s × 8.4 ≈ ${num(est, 0)} ${c.t(T2('km', 'किमी'))}`], [T2('Focus', 'उद्गम केंद्र'), S.depth < 70 ? T2('shallow (under 70 km)', 'उथला (70 किमी से कम)') : T2('intermediate (70–300 km)', 'मध्यम (70–300 किमी)')],
-        ], ex: c.region === 'india' ? T2('In India: Bhuj, Gujarat 2001 (magnitude 7.7); Latur, Maharashtra 1993 (6.2); Nepal 2015 (7.8), felt across north India. The Himalaya, the north-east, Kutch and the Andaman and Nicobar Islands are in the highest-risk zone (Zone V).', 'भारत में: भुज, गुजरात 2001 (परिमाण 7.7); लातूर, महाराष्ट्र 1993 (6.2); नेपाल 2015 (7.8), पूरे उत्तर भारत में महसूस हुआ। हिमालय, पूर्वोत्तर, कच्छ और अंडमान-निकोबार द्वीप सबसे अधिक ख़तरे वाले क्षेत्र (ज़ोन V) में हैं।') : T2('The largest ever recorded: Chile 1960 (magnitude 9.5). The Indian Ocean earthquake of 2004 (9.1) made a tsunami that struck many countries.', 'अब तक का सबसे बड़ा दर्ज भूकंप: चिली 1960 (परिमाण 9.5)। 2004 के हिंद महासागर भूकंप (9.1) से उठी सुनामी ने कई देशों को प्रभावित किया।'),
+        ], ex: c.region === 'india' ? T2('In India: Bhuj, Gujarat 2001 (magnitude 7.7); Latur, Maharashtra 1993 (6.2); Nepal 2015 (7.8), felt across north India. The Himalaya, the north-east, Kutch and the Andaman and Nicobar Islands are in the highest-risk zone (Zone V).', 'भारत में: भुज, गुजरात 2001 (परिमाण 7.7); लातूर, महाराष्ट्र 1993 (6.2); नेपाल 2015 (7.8), पूरे उत्तर भारत में महसूस हुआ। हिमालय, पूर्वोत्तर, कच्छ और अंडमान-निकोबार द्वीप सबसे ज़्यादा ख़तरे वाले क्षेत्र (ज़ोन V) में हैं।') : T2('The largest ever recorded: Chile 1960 (magnitude 9.5). The Indian Ocean earthquake of 2004 (9.1) made a tsunami that struck many countries.', 'अब तक का सबसे बड़ा दर्ज भूकंप: चिली 1960 (परिमाण 9.5)। 2004 के हिंद महासागर भूकंप (9.1) से उठी सुनामी ने कई देशों को प्रभावित किया।'),
           warn: T2('If the ground shakes: Drop, Cover and Hold on under a strong table, away from windows.', 'अगर ज़मीन हिले: झुको, ढको और पकड़ो — किसी मज़बूत मेज़ के नीचे, खिड़कियों से दूर।') });
       },
     };
@@ -1019,7 +1019,7 @@
 
   // ================================================================ weather
   const INSTR = {
-    thermometer: { n: T2('Thermometer', 'तापमापी'), about: T2('Kept in a white, slatted box (a Stevenson screen) in the shade, so it measures the air, not the sunshine. A maximum–minimum thermometer records the day’s highest and lowest. A wet-and-dry bulb pair inside measures humidity.', 'छाया में सफ़ेद, झिरीदार बक्से (स्टीवेन्सन स्क्रीन) में रखा जाता है, ताकि यह धूप नहीं, हवा का तापमान मापे। अधिकतम-न्यूनतम तापमापी दिन का सबसे अधिक और सबसे कम तापमान दर्ज करता है। अंदर गीले और सूखे बल्ब की जोड़ी आर्द्रता मापती है।') },
+    thermometer: { n: T2('Thermometer', 'तापमापी'), about: T2('Kept in a white, slatted box (a Stevenson screen) in the shade, so it measures the air, not the sunshine. A maximum–minimum thermometer records the day’s highest and lowest. A wet-and-dry bulb pair inside measures humidity.', 'छाया में सफ़ेद, झिरीदार बक्से (स्टीवेन्सन स्क्रीन) में रखा जाता है, ताकि यह धूप नहीं, हवा का तापमान मापे। अधिकतम-न्यूनतम तापमापी दिन का सबसे ज़्यादा और सबसे कम तापमान दर्ज करता है। अंदर गीले और सूखे बल्ब की जोड़ी आर्द्रता मापती है।') },
     'rain-gauge': { n: T2('Rain gauge', 'वर्षामापी'), about: T2('A funnel and a measuring jar. Rainfall is the depth of water that would cover flat ground, in millimetres.', 'एक कीप और नापने का जार। वर्षा को उस पानी की गहराई से मापते हैं जो समतल ज़मीन को ढक दे, मिलीमीटर में।') },
     'wind-vane': { n: T2('Wind vane', 'वायु दिशा सूचक'), about: T2('It turns to point into the wind and shows the direction the wind comes from. A wind is named after where it blows from: a west wind blows from the west.', 'यह घूमकर हवा की ओर इशारा करता है और बताता है कि हवा किस दिशा से आ रही है। पवन का नाम उस दिशा से होता है जहाँ से वह आती है: पश्चिमी पवन पश्चिम से आती है।') },
     anemometer: { n: T2('Anemometer', 'पवनवेगमापी'), about: T2('Cups catch the wind and spin; the faster they spin, the stronger the wind. It measures wind speed.', 'कप हवा पकड़कर घूमते हैं; जितना तेज़ घूमें, हवा उतनी तेज़। यह पवन की गति मापता है।') },
@@ -1435,7 +1435,7 @@
     soil: { n: T2('Soil', 'मृदा'), about: T2('Rain soaks into the soil first. Plant roots and loose soil help water sink in.', 'वर्षा पहले मृदा में रिसती है। पौधों की जड़ें और भुरभुरी मृदा पानी को अंदर जाने में मदद करती हैं।') },
     aquifer: { n: T2('Aquifer', 'जलभृत'), about: T2('A layer of sand, gravel or cracked rock whose spaces hold water, like a sponge. Wells take water from it.', 'रेत, बजरी या दरार वाली चट्टान की परत जिसके छिद्रों में पानी भरा रहता है, स्पंज की तरह। कुएँ इसी से पानी लेते हैं।') },
     'water-table': { n: T2('Water table', 'जल स्तर'), about: T2('The top of the zone where every space in the ground is full of water. It rises after good rain and falls when we pump out more than the rain puts back.', 'उस क्षेत्र की ऊपरी सीमा जहाँ ज़मीन का हर छिद्र पानी से भरा है। अच्छी वर्षा के बाद यह ऊपर आता है और जब हम वर्षा से भरे पानी से ज़्यादा निकालते हैं तो नीचे गिरता है।') },
-    impermeable: { n: T2('Hard clay and rock', 'कठोर मिट्टी और चट्टान'), about: T2('A layer that water cannot pass through. Water collects above it; below it lies a deeper aquifer that only a borewell can reach.', 'ऐसी परत जिससे पानी नहीं गुज़र सकता। पानी इसके ऊपर जमा होता है; इसके नीचे एक गहरा जलभृत है जिस तक केवल नलकूप पहुँचता है।') },
+    impermeable: { n: T2('Hard clay and rock', 'कठोर मिट्टी और चट्टान'), about: T2('A layer that water cannot pass through. Water collects above it; below it lies a deeper aquifer that only a borewell can reach.', 'ऐसी परत जिससे पानी नहीं गुज़र सकता। पानी इसके ऊपर जमा होता है; इसके नीचे एक गहरा जलभृत है जिस तक सिर्फ़ नलकूप पहुँचता है।') },
     well: { n: T2('Dug well', 'खुदा कुआँ'), about: T2('An open well 15 m deep. It gives water only while the water table is above its bottom.', '15 मीटर गहरा खुला कुआँ। यह तभी पानी देता है जब जल स्तर इसके तल से ऊपर हो।') },
   };
   const GPART_IDS = Object.keys(GPART);
@@ -1511,7 +1511,7 @@
         const p = S.sel ? GPART[S.sel] : null, L0 = S.last;
         const facts = [[T2('Soaks in = rain × share', 'रिसता पानी = वर्षा × हिस्सा'), `${num(S.rain)} × ${num(f() * 100)}% = ${num(recharge())} mm`], [T2('Pumped out', 'निकाला गया'), `${num(S.pump)} mm`], [T2('Water table moves each year', 'हर साल जल स्तर बदलता है'), `${dWT() <= 0 ? '▲' : '▼'} ${num(Math.abs(dWT()), 2)} m`], [T2('Water table depth', 'जल स्तर की गहराई'), `${num(S.wt, 1)} m`]];
         return c.card({ title: p ? p.n : T2('Water under the ground', 'ज़मीन के नीचे पानी'), dot: '#2F8FEA', paras: [p ? p.about : T2('Some rain soaks down and refills the aquifer (recharge). When we pump out more water than the rain puts back, the water table falls and wells dry up.', 'कुछ वर्षा रिसकर नीचे जाती है और जलभृत को फिर भरती है (पुनर्भरण)। जब हम वर्षा से भरे पानी से ज़्यादा पानी निकालते हैं, तो जल स्तर गिरता है और कुएँ सूख जाते हैं।'),
-          T2('Each 1 mm of water spread over the ground raises the water table by about 8 mm here, because water fills only the spaces between the grains (about 12%).', 'ज़मीन पर फैला हर 1 मिमी पानी यहाँ जल स्तर को लगभग 8 मिमी ऊपर उठाता है, क्योंकि पानी केवल कणों के बीच के छिद्र (लगभग 12%) भरता है।')],
+          T2('Each 1 mm of water spread over the ground raises the water table by about 8 mm here, because water fills only the spaces between the grains (about 12%).', 'ज़मीन पर फैला हर 1 मिमी पानी यहाँ जल स्तर को लगभग 8 मिमी ऊपर उठाता है, क्योंकि पानी सिर्फ़ कणों के बीच के छिद्र (लगभग 12%) भरता है।')],
           facts, warn: S.wt > WELL ? T2('The dug well is dry. Pump less, or harvest rainwater to recharge the ground.', 'खुदा कुआँ सूखा है। कम पानी निकालो, या ज़मीन को फिर भरने के लिए वर्षा जल का संचयन करो।') : null,
           ex: c.region === 'india' ? T2('India uses more groundwater than any other country. Rooftop rainwater harvesting and recharge pits help refill it.', 'भारत किसी भी देश से ज़्यादा भौम जल उपयोग करता है। छत पर वर्षा जल संचयन और पुनर्भरण गड्ढे इसे फिर भरने में मदद करते हैं।') : T2('Groundwater gives about half of the world’s drinking water.', 'दुनिया का लगभग आधा पीने का पानी भौम जल से आता है।') });
       },

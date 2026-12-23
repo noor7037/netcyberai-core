@@ -136,7 +136,7 @@
       intro: T2('Tap an institution on the left and the work it does on the right, then press "Link them".', 'बाईं ओर की संस्था और दाईं ओर उसका काम छुओ, फिर "इन्हें जोड़ो" दबाओ।'),
       columns: [T2('Institution', 'संस्था'), T2('What it does', 'वह क्या करती है')],
       nodes: [
-        N('family', 'Family', 'परिवार', 'house'), N('school', 'School', 'विद्यालय', 'school'), N('panchayat', 'Gram Panchayat', 'ग्राम पंचायत', 'building'),
+        N('family', 'Family', 'परिवार', 'house'), N('school', 'School', 'स्कूल', 'school'), N('panchayat', 'Gram Panchayat', 'ग्राम पंचायत', 'building'),
         N('market', 'Market', 'बाज़ार', 'market'), N('hospital', 'Hospital', 'अस्पताल', 'hospital'), N('court', 'Court', 'न्यायालय', 'court'),
         N('f-care', 'Gives first care, language and values', 'पहली देखभाल, भाषा और संस्कार देता है', 'heart'),
         N('f-learn', 'Teaches reading, writing and skills', 'पढ़ना, लिखना और हुनर सिखाता है', 'book'),
@@ -471,6 +471,8 @@
     let R;
     try { R = resolve(c); } catch (err) { return { targets, events }; }
     if (R.mode !== 'survey') { R.nodes.forEach((n) => { if (n && typeof n.id === 'string') targets.push('node:' + n.id); }); targets.push('link', 'reset'); events.push('linked'); }
+    // A node tap must be assertable on its own: declare tapped:<target> for every target a child can press.
+    if (R.mode !== 'survey') { R.nodes.forEach((n) => { if (n && typeof n.id === 'string') events.push('tapped:node:' + n.id); }); events.push('tapped:link', 'tapped:reset'); }
     R.questions.forEach((q) => q.options.forEach((o) => targets.push('option:' + o.id)));
     if (R.questions.length) {
       targets.push('answer'); events.push('answered');
@@ -497,7 +499,7 @@
 .sc-stage { position: relative; height: var(--sc-h, 460px); border-radius: var(--sc-r); overflow: hidden; container-type: inline-size;
   background: radial-gradient(circle at 12% 10%, color-mix(in srgb, #FFD23F 22%, transparent), transparent 40%), radial-gradient(circle at 90% 90%, color-mix(in srgb, #02CFF9 20%, transparent), transparent 42%), linear-gradient(160deg, color-mix(in srgb, #BE185D 8%, var(--surface)), color-mix(in srgb, #8B3DFF 8%, var(--surface)));
   border: 2px solid var(--line); box-shadow: inset 0 2px 10px rgba(6,18,51,.06); }
-.sc-colh { position: absolute; top: 8px; z-index: 5; margin: 0; width: 42%; text-align: center; font-family: var(--font-display, inherit); font-weight: 800; font-size: .9rem; color: var(--ink-2); pointer-events: none; }
+.sc-colh { position: absolute; top: 8px; z-index: 5; margin: 0; width: 42%; text-align: center; font-family: var(--font-display, inherit); font-weight: 800; font-size: 1rem; color: var(--ink-2); pointer-events: none; }
 .sc-bip { padding-top: 26px; }
 .sc-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
 .sc-lines path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -510,21 +512,21 @@
 .sc-node[aria-pressed="true"] { background: var(--surface); border-color: var(--sc-acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sc-acc) 30%, transparent), 0 10px 20px rgba(6,18,51,.16); transform: translateY(-3px) scale(1.04); }
 .sc-av { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, var(--c2), var(--c)); color: var(--tc); box-shadow: 0 4px 10px rgba(6,18,51,.22), inset 0 2px 0 rgba(255,255,255,.35); }
 .sc-av svg { width: 26px; height: 26px; }
-.sc-nl { font-weight: 700; font-size: .78rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 8px; padding: 1px 4px; }
+.sc-nl { font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 8px; padding: 1px 4px; }
 .sc-dots { display: flex; gap: 3px; min-height: 8px; }
 .sc-dots i { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--sc-acc); }
 .sc-dots i.on { background: var(--sc-acc); }
-.sc-ok { position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; border-radius: 50%; background: #22C55E; color: #1E293B; font-size: .75rem; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--surface); }
+.sc-ok { position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; border-radius: 50%; background: #22C55E; color: #1E293B; font-size: .95rem; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--surface); }
 .sc-tree .sc-node { width: calc(100% / var(--m) - 4px); max-width: 124px; }
 .sc-web .sc-node { width: 96px; }
 .sc-bip .sc-node { width: 42%; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 6px 8px; background: var(--surface); border-color: var(--line); box-shadow: 0 3px 8px rgba(6,18,51,.10); text-align: left; }
 .sc-bip .sc-av { width: 38px; height: 38px; } .sc-bip .sc-av svg { width: 22px; height: 22px; }
-.sc-bip .sc-nl { text-align: left; background: none; padding: 0; font-size: .8rem; flex: 1; min-width: 0; }
+.sc-bip .sc-nl { text-align: left; background: none; padding: 0; font-size: 1rem; flex: 1; min-width: 0; }
 .sc-bip .sc-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .sc-bip .sc-node[aria-pressed="true"] { transform: translateY(-2px) scale(1.03); }
 .sc-bd { position: absolute; z-index: 4; translate: -50% -50%; display: inline-flex; align-items: center; gap: 5px; max-width: 46%; pointer-events: none; animation: sc-pop .5s cubic-bezier(.3,1.6,.5,1); }
-.sc-bd b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-acc); color: var(--sc-on); font-size: .78rem; font-weight: 800; border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(6,18,51,.3); }
-.sc-bd i { display: none; font-style: normal; font-size: .72rem; font-weight: 700; line-height: 1.15; padding: 3px 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--sc-acc); box-shadow: 0 2px 6px rgba(6,18,51,.15); }
+.sc-bd b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-acc); color: var(--sc-on); font-size: .95rem; font-weight: 800; border: 2px solid var(--surface); box-shadow: 0 2px 6px rgba(6,18,51,.3); }
+.sc-bd i { display: none; font-style: normal; font-size: .95rem; font-weight: 700; line-height: 1.15; padding: 3px 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--sc-acc); box-shadow: 0 2px 6px rgba(6,18,51,.15); }
 @container (min-width: 620px) { .sc-web .sc-bd i, .sc-tree .sc-bd i { display: inline-block; } }
 .sc-fb { display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px 14px; border-radius: var(--sc-r); background: var(--sunk); border: 1px solid var(--line); line-height: 1.45; }
 .sc-fb-i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--royal-t); color: var(--royal); }
@@ -541,7 +543,7 @@
 .sc-btn[aria-disabled="true"] { opacity: .55; }
 .sc-h4 { margin: 0 0 6px; font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.02rem; color: var(--ink-2); }
 .sc-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.sc-found li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; line-height: 1.35; animation: sc-fade .4s ease-out; }
+.sc-found li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 1rem; line-height: 1.35; animation: sc-fade .4s ease-out; }
 .sc-found li > b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-acc); color: var(--sc-on); font-size: .78rem; }
 .sc-found li > span { min-width: 0; overflow-wrap: anywhere; } .sc-found em { font-style: normal; color: var(--ink-2); }
 .sc-q { display: grid; gap: 10px; padding: 14px; border-radius: var(--sc-r); background: var(--surface); border: 2px solid var(--line); box-shadow: 0 3px 10px rgba(6,18,51,.07); }
@@ -574,8 +576,8 @@
 @keyframes sc-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes sc-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
 @media (prefers-reduced-motion: reduce) { .sc *, .sc *::before { animation: none !important; transition: none !important; } }
-@media (max-width: 420px) { .sc-title { font-size: 1.15rem; } .sc-av { width: 40px; height: 40px; } .sc-av svg { width: 23px; height: 23px; } .sc-nl { font-size: .72rem; } .sc-web .sc-node { width: 82px; } .sc-btn { flex: 1; min-width: 0; padding: 10px 12px; }
-  .sc-bip .sc-node { padding: 5px 6px; gap: 6px; } .sc-bip .sc-av { width: 32px; height: 32px; } .sc-bip .sc-av svg { width: 19px; height: 19px; } .sc-bip .sc-nl { font-size: .72rem; } }
+@media (max-width: 420px) { .sc-title { font-size: 1.15rem; } .sc-av { width: 40px; height: 40px; } .sc-av svg { width: 23px; height: 23px; } .sc-nl { font-size: .95rem; } .sc-web .sc-node { width: 82px; } .sc-btn { flex: 1; min-width: 0; padding: 10px 12px; }
+  .sc-bip .sc-node { padding: 5px 6px; gap: 6px; } .sc-bip .sc-av { width: 32px; height: 32px; } .sc-bip .sc-av svg { width: 19px; height: 19px; } .sc-bip .sc-nl { font-size: .95rem; } }
 `;
 
   // ---------------------------------------------------------------- the interactive part
@@ -677,7 +679,7 @@
       const h = isSurvey ? '' : `<p class="sc-h4">${esc(m('Think about it', 'ज़रा सोचो'))}</p>`;
       let extra = '';
       if (isSurvey) {
-        extra = `<p class="sc-note"><span aria-hidden="true">🔒</span><span>${esc(m('Answers stay on this device only. Nothing is sent anywhere.', 'उत्तर केवल इसी उपकरण पर रहते हैं। कहीं कुछ भेजा नहीं जाता।'))}</span></p>`;
+        extra = `<p class="sc-note"><span aria-hidden="true">🔒</span><span>${esc(m('Answers stay on this device only. Nothing is sent anywhere.', 'उत्तर सिर्फ़ इसी उपकरण पर रहते हैं। कहीं कुछ भेजा नहीं जाता।'))}</span></p>`;
         if (cur < 0) extra += `<div class="sc-fb sc-win" role="status"><span class="sc-fb-i" aria-hidden="true">★</span><div class="sc-fb-t"><strong>${esc(m('Survey complete!', 'सर्वेक्षण पूरा हुआ!'))}</strong> ${esc(m('Now ask a friend to answer too and watch the bars change.', 'अब किसी दोस्त से भी उत्तर दिलवाओ और देखो पट्टियाँ कैसे बदलती हैं।'))}</div></div>`;
         extra += `<div class="sc-act"><button type="button" class="sc-btn sc-main" data-key="again">${esc(m('Ask another person', 'किसी और से पूछो'))}</button><button type="button" class="sc-btn" data-key="clear">${esc(st.confirmClear ? m('Press again to erase', 'मिटाने के लिए फिर दबाओ') : m('Erase answers', 'उत्तर मिटाओ'))}</button></div>`;
       }
@@ -814,6 +816,8 @@
       const k = ev.target.closest('[data-key]');
       if (!k || !root.contains(k)) return;
       const key = k.getAttribute('data-key');
+      // Every gesture emits: a node tap must be assertable, not only the link it eventually makes.
+      api.emit('tapped:' + key);
       if (k.hasAttribute('data-node')) pickNode(k.getAttribute('data-node'));
       else if (k.hasAttribute('data-opt')) pickOption(curQ(), +k.getAttribute('data-opt'));
       else if (key === 'link') tryLink();

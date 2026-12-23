@@ -25,6 +25,7 @@ import { OfflineProvider, useOffline } from './OfflineContext';
 import { SchoolLogo } from './SchoolLogo';
 import { readSidebarHidden, writeSidebarHidden } from './sidebar-preference';
 import { SyncLine } from './SyncLine';
+import { ChangesWaiting } from './ChangesWaiting';
 import { activeHref, type ShellGroup, type ShellItem } from './shell-active';
 
 type Values = Record<string, string>;
@@ -389,6 +390,7 @@ export function AppShell({
           )}
           <QuickAdd items={quickAdd} />
           {device && <SyncLine />}
+          <ChangesWaiting />
           <div className="ml-auto">
             <LanguageSwitch known={langKnown} saved={langSaved} />
           </div>

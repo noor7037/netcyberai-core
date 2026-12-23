@@ -7,6 +7,7 @@ import { Table, type TableColumn } from '@/components/ui/Table';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
+import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { useT } from '@/components/app-shell/LangContext';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
@@ -79,8 +80,9 @@ type Props = {
 
 export function StudentsView({ title, description, statusFilter, openNew = false, openClasses = false, gaps = null }: Props) {
   const router = useRouter();
-  const { t, tCount } = useT();
+  const { t, tCount, lang } = useT();
   const [students, setStudents] = useState<Student[] | null>(null);
+  const [changesOf, setChangesOf] = useState<string | null>(null);
   // How many students the list has in all: the number a dashboard tile opened this screen for (C203).
   const [total, setTotal] = useState(0);
   // What the list shows (W14-H): the active students by default, or the ones who left or were withdrawn, or the one
@@ -619,6 +621,10 @@ export function StudentsView({ title, description, statusFilter, openNew = false
                   ) : (
                     <span>{c.class_teacher_name ? t('cls.teacher.is', { name: c.class_teacher_name }) : t('cls.teacher.isNone')}</span>
                   )}
+                  <button type="button" aria-expanded={changesOf === c.class_id} onClick={() => setChangesOf(changesOf === c.class_id ? null : c.class_id)} className="flex min-h-[44px] items-center self-start text-royal underline">
+                    {t('c624.class.changes')}
+                  </button>
+                  {changesOf === c.class_id && <ChangeTimeline lang={lang} targetType="classes" targetId={c.class_id} />}
                 </li>
               ))}
             </ul>

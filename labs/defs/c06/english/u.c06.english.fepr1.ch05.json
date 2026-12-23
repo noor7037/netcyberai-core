@@ -30,8 +30,10 @@
   {
    "n": "5.4",
    "title": "Write how your friendship began",
-   "labs": [],
-   "why_no_lab": "A personal writing task, done on paper"
+   "labs": [
+    "c06-english-fepr1-ch05-begin"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.5",
@@ -248,7 +250,7 @@
         "",
         {
          "en": "The poem has no story, only wishes.",
-         "hi": "कविता में कहानी नहीं है, केवल कामनाएँ हैं।"
+         "hi": "कविता में कहानी नहीं है, सिर्फ़़ कामनाएँ हैं।"
         },
         {
          "en": "The poem does not teach a game.",
@@ -348,7 +350,7 @@
       },
       "right": {
        "en": "never lies to me, even when the truth is hard",
-       "hi": "मुझसे झूठ नहीं बोलता, भले ही सच कठिन हो"
+       "hi": "मुझसे झूठ नहीं बोलता, भले ही सच मुश्किल हो"
       },
       "why": {
        "en": "An honest friend tells the truth and can be trusted.",
@@ -418,11 +420,38 @@
     },
     {
      "kind": "do",
+     "target": "left:helpful",
+     "expect": "matched:helpful",
+     "say": {
+      "en": "Match helpful with its meaning.",
+      "hi": "helpful को उसके अर्थ से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:kind",
+     "expect": "matched:kind",
+     "say": {
+      "en": "Match kind with its meaning.",
+      "hi": "kind को उसके अर्थ से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:caring",
+     "expect": "matched:caring",
+     "say": {
+      "en": "Match caring with its meaning.",
+      "hi": "caring को उसके अर्थ से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "left:respectful",
      "expect": "all-matched",
      "say": {
-      "en": "Match all the other qualities.",
-      "hi": "बाकी सब गुण मिलाओ।"
+      "en": "Last one: match respectful with its meaning.",
+      "hi": "आख़िरी: respectful को उसके अर्थ से मिलाओ।"
      }
     },
     {
@@ -478,6 +507,225 @@
      "say": {
       "en": "Choose the quality you want to show most to your friends this week. Tell one thing you will do.",
       "hi": "इस सप्ताह अपने दोस्तों के लिए जो गुण सबसे ज़्यादा दिखाना चाहते हो, उसे चुनो। बताओ कि तुम क्या करोगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch05-begin",
+   "topic": "5.4",
+   "template": "sort",
+   "title": {
+    "en": "When, where or how?",
+    "hi": "कब, कहाँ या कैसे?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "when",
+      "label": {
+       "en": "When",
+       "hi": "कब"
+      }
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "Where",
+       "hi": "कहाँ"
+      }
+     },
+     {
+      "id": "how",
+      "label": {
+       "en": "How",
+       "hi": "कैसे"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "On my first day in Class 3",
+       "hi": "Class 3 के मेरे पहले दिन"
+      },
+      "bin": "when",
+      "why": {
+       "en": "It gives the day, so it answers when.",
+       "hi": "यह दिन बताता है, इसलिए यह 'कब' का जवाब है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "In the school bus",
+       "hi": "स्कूल बस में"
+      },
+      "bin": "where",
+      "why": {
+       "en": "It gives the place, so it answers where.",
+       "hi": "यह जगह बताता है, इसलिए यह 'कहाँ' का जवाब है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "She shared her lunch with me",
+       "hi": "उसने अपना खाना मेरे साथ बाँटा"
+      },
+      "bin": "how",
+      "why": {
+       "en": "It is the act that started the friendship.",
+       "hi": "यही वह काम है जिससे दोस्ती शुरू हुई।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Last summer",
+       "hi": "पिछली गर्मियों में"
+      },
+      "bin": "when",
+      "why": {
+       "en": "It is a time, not a place or an act.",
+       "hi": "यह समय है, जगह या काम नहीं।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "At the park near my house",
+       "hi": "मेरे घर के पास के पार्क में"
+      },
+      "bin": "where",
+      "why": {
+       "en": "It names a place.",
+       "hi": "यह एक जगह का नाम बताता है।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "He helped me find my lost book",
+       "hi": "उसने मेरी खोई किताब ढूँढने में मदद की"
+      },
+      "bin": "how",
+      "why": {
+       "en": "It tells what happened between the two friends.",
+       "hi": "यह बताता है कि दोनों दोस्तों के बीच क्या हुआ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the first card, then tap the question it answers.",
+      "hi": "पहला कार्ड छुओ, फिर वह सवाल छुओ जिसका यह जवाब है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "'In the school bus' answers which question?",
+      "hi": "'स्कूल बस में' किस सवाल का जवाब है?"
+     },
+     "options": [
+      {
+       "id": "where",
+       "en": "Where",
+       "hi": "कहाँ"
+      },
+      {
+       "id": "when",
+       "en": "When",
+       "hi": "कब"
+      },
+      {
+       "id": "how",
+       "en": "How",
+       "hi": "कैसे"
+      }
+     ],
+     "answer": "where"
+    },
+    {
+     "kind": "do",
+     "target": "card:b",
+     "expect": "correct:b",
+     "say": {
+      "en": "Place the card about the school bus.",
+      "hi": "स्कूल बस वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A beginning has three parts: when it happened, where you both were, and how it started. Put them in that order and you already have a paragraph.",
+      "hi": "शुरुआत के तीन हिस्से होते हैं: कब हुआ, तुम दोनों कहाँ थे, और कैसे शुरू हुआ। इसी क्रम में रखो तो एक पैराग्राफ़ बन जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which one tells how a friendship began?",
+        "hi": "कौन-सा बताता है कि दोस्ती कैसे शुरू हुई?"
+       },
+       "options": [
+        {
+         "en": "We both laughed at the same joke",
+         "hi": "हम दोनों एक ही चुटकुले पर हँसे"
+        },
+        {
+         "en": "In the library",
+         "hi": "लाइब्रेरी में"
+        },
+        {
+         "en": "Two years ago",
+         "hi": "दो साल पहले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It is the act that started the friendship.",
+        "hi": "यही वह काम है जिससे दोस्ती शुरू हुई।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is where, not how.",
+         "hi": "यह 'कहाँ' है, 'कैसे' नहीं।"
+        },
+        {
+         "en": "That is when, not how.",
+         "hi": "यह 'कब' है, 'कैसे' नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one when, one where and one how about your own best friend, then join them into a paragraph.",
+      "hi": "अपने सबसे अच्छे दोस्त के बारे में एक कब, एक कहाँ और एक कैसे लिखो, फिर उन्हें जोड़कर पैराग्राफ़ बनाओ।"
      }
     }
    ]

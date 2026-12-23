@@ -5,6 +5,7 @@ import { useT } from '@/components/app-shell/LangContext';
 import { ResultCertificates } from '@/components/documents/ResultCertificates';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import type { ClassRecognition } from '@/lib/exams/class-recognition';
+import { classPlaces, type Place } from '@/lib/rank/class-rank';
 import type { ClassResult, Shown } from '@/lib/exams/results';
 import type { WeightedNames } from '@/lib/exams/weighted-view';
 import { gradeWords, markWords, numberWords, percentWords as percentOf } from './exam-format';
@@ -14,8 +15,8 @@ import { TellParentsWhatsApp } from './TellParentsWhatsApp';
 
 // The class result of an exam (docs/27 row 9b, C214): each child of the class in roll order, with their marks in
 // every paper, and each subject's percent and grade and their overall, by the grading scheme in force. Worked out on
-// the server by percent() and grade(); absent and exempt are left out, never counted as zero. Never sorted by marks,
-// and no rank or position is shown (docs/27 section 3 rule 2). A phone shows one card a child; a wide screen a table.
+// the server by percent() and grade(); absent and exempt are left out, never counted as zero. In roll order, or (C640)
+// in rank order with each child's place in the class, for staff only. A phone shows one card a child; a wide screen a table.
 
 type Got = ClassResult & { weightedNames?: WeightedNames; recognition?: ClassRecognition | null };
 
@@ -23,6 +24,7 @@ export function ClassResultView({ examId, classId }: { examId: string; classId: 
   const { t, lang } = useT();
   const [data, setData] = useState<Got | null>(null);
   const [failed, setFailed] = useState(false);
+  const [order, setOrder] = useState<'roll' | 'rank'>('roll');
 
   const load = useCallback(async () => {
     const res = await fetch(`/api/app/exams/${examId}/classes/${classId}`, { cache: 'no-store' }).catch(() => null);
@@ -43,6 +45,15 @@ export function ClassResultView({ examId, classId }: { examId: string; classId: 
   const weightWords = data.weighted ? data.weighted.weights.map((w) => t('wt.type', { name: typeName(w.type), weight: numberWords(w.weight, lang) })).join(', ') : '';
   const counted = (s: Shown) => `${percentWords(t, lang, s)} · ${gradeWords(t, s)}`;
   const countedOf = (c: ClassResult['children'][number], subjectName: string) => c.weighted?.subjects.find((x) => x.subjectName === subjectName)?.result;
+  // C640: the place each child holds, from the counted overall when the scheme weighs exam types, else this exam's.
+  const places = classPlaces(data.children, (c) => c.studentId, (c) => c.weighted?.overall.percent ?? c.overall.percent);
+  const placeOf = (id: string): Place | undefined => places.get(id);
+  const placeWords = (id: string) => {
+    const p = placeOf(id);
+    return p ? t('ex.result.place', { place: numberWords(p.place, lang), of: numberWords(p.of, lang) }) : '—';
+  };
+  const byPlace = (a: ClassResult['children'][number], b: ClassResult['children'][number]) => (placeOf(a.studentId)?.place ?? Infinity) - (placeOf(b.studentId)?.place ?? Infinity);
+  const kids = order === 'rank' ? [...data.children].sort(byPlace) : data.children;
 
   return (
     <div lang={lang} data-class-result-view className="flex flex-col gap-4 text-sm text-slate">
@@ -75,12 +86,24 @@ export function ClassResultView({ examId, classId }: { examId: string; classId: 
       {data.publication && <TellParentsWhatsApp examId={examId} classId={classId} mode="outputs" />}
       {data.publication && <ResultCertificates examId={examId} classId={classId} />}
       {!data.children.length && <p className="rounded-md bg-off-white px-3 py-2">{t('ex.entry.noChildren')}</p>}
+      {data.children.length > 1 && (
+        <div role="group" aria-label={t('ex.result.orderLabel')} data-result-order className="flex self-start rounded-full bg-slate/[0.06] p-1">
+          {(['roll', 'rank'] as const).map((o) => (
+            <button key={o} type="button" aria-pressed={order === o} data-result-order-by={o} onClick={() => setOrder(o)} className={`min-h-[44px] rounded-full px-4 text-sm font-bold ${order === o ? 'bg-white text-slate shadow-sm ring-1 ring-slate/10' : 'text-slate/80'}`}>
+              {t(o === 'roll' ? 'ex.result.byRoll' : 'ex.result.byRank')}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* A phone: one card a child, in roll order. */}
       <ol className="flex flex-col gap-3 md:hidden" data-result-cards>
-        {data.children.map((c) => (
+        {kids.map((c) => (
           <li key={c.studentId} data-result-child={c.studentId} className="rounded-lg border border-slate/10 bg-white p-3">
-            <p className="font-bold">{who(c)}</p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-bold">{who(c)}</p>
+              <span data-result-place className="shrink-0 rounded-full bg-off-white px-2.5 py-1 text-xs font-bold">{t('ex.result.placeLabel')}: {placeWords(c.studentId)}</span>
+            </div>
             {data.publication && <ProgressLink studentId={c.studentId} name={c.name} />}
             <ul className="mt-2 flex flex-col gap-2">
               {data.papers.map((p, i) => (
@@ -109,10 +132,11 @@ export function ClassResultView({ examId, classId }: { examId: string; classId: 
                 <th key={p.paperId} scope="col" className="p-3">{p.subjectName}</th>
               ))}
               <th scope="col" className="p-3">{t('ex.result.overall')}</th>
+              <th scope="col" className="p-3">{t('ex.result.placeLabel')}</th>
             </tr>
           </thead>
           <tbody>
-            {data.children.map((c) => (
+            {kids.map((c) => (
               <tr key={c.studentId} data-result-row={c.studentId} className="border-b border-slate/10 align-top">
                 <th scope="row" className="p-3 font-semibold">
                   {who(c)}
@@ -129,6 +153,7 @@ export function ClassResultView({ examId, classId }: { examId: string; classId: 
                   {percentWords(t, lang, c.overall)} · {gradeWords(t, c.overall)}
                   {c.weighted && <span data-result-counted-overall className="block">{t('wt.result', { value: counted(c.weighted.overall) })}</span>}
                 </td>
+                <td data-result-place className="p-3 font-semibold tabular-nums">{placeWords(c.studentId)}</td>
               </tr>
             ))}
           </tbody>

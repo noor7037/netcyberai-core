@@ -18,31 +18,53 @@
    "title": "Reciting a flag song with rhythm",
    "labs": [],
    "why_no_lab": "A song of this kind is best sung by the whole class together; the app only shows the flag meanings."
+  },
+  {
+   "n": "x3",
+   "title": "Naming qualities (भाववाचक संज्ञा)",
+   "labs": [
+    "c07-hindi-ghml1-x14-bhav"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "x4",
+   "title": "Writing a notice (सूचना लेखन)",
+   "labs": [
+    "c07-hindi-ghml1-x14-soochna"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-x14-flag",
    "topic": "x1",
-   "template": "match",
+   "template": "bhasha",
    "title": {
-    "en": "Colours of our flag",
+    "en": "The colours of our flag",
     "hi": "हमारे झंडे के रंग"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
+    "task": {
+     "en": "Join each part of the flag with what it stands for",
+     "hi": "झंडे के हर हिस्से को उसके अर्थ से जोड़ो"
+    },
     "pairs": [
      {
       "id": "saffron",
-      "left": {
-       "en": "केसरिया रंग",
-       "hi": "केसरिया रंग"
+      "a": {
+       "word": "केसरिया रंग"
       },
-      "right": {
-       "en": "Courage and sacrifice",
-       "hi": "साहस और बलिदान"
+      "b": {
+       "text": {
+        "en": "Courage and sacrifice",
+        "hi": "साहस और बलिदान"
+       },
+       "word": "साहस और बलिदान"
       },
       "why": {
        "en": "The top band is saffron.",
@@ -51,13 +73,15 @@
      },
      {
       "id": "white",
-      "left": {
-       "en": "सफ़ेद रंग",
-       "hi": "सफ़ेद रंग"
+      "a": {
+       "word": "सफ़ेद रंग"
       },
-      "right": {
-       "en": "Truth and peace",
-       "hi": "सच्चाई और शांति"
+      "b": {
+       "text": {
+        "en": "Truth and peace",
+        "hi": "सच्चाई और शांति"
+       },
+       "word": "सच्चाई और शांति"
       },
       "why": {
        "en": "The middle band is white.",
@@ -66,13 +90,15 @@
      },
      {
       "id": "green",
-      "left": {
-       "en": "हरा रंग",
-       "hi": "हरा रंग"
+      "a": {
+       "word": "हरा रंग"
       },
-      "right": {
-       "en": "Faith and the fertile land",
-       "hi": "विश्वास और उपजाऊ धरती"
+      "b": {
+       "text": {
+        "en": "Faith and the fertile land",
+        "hi": "विश्वास और उपजाऊ धरती"
+       },
+       "word": "विश्वास और उपजाऊ धरती"
       },
       "why": {
        "en": "The bottom band is green.",
@@ -81,28 +107,32 @@
      },
      {
       "id": "chakra",
-      "left": {
-       "en": "अशोक चक्र",
-       "hi": "अशोक चक्र"
+      "a": {
+       "word": "अशोक चक्र"
       },
-      "right": {
-       "en": "Wheel with 24 spokes at the centre, showing movement and progress",
-       "hi": "बीच का 24 तीलियों वाला चक्र, गति और प्रगति का प्रतीक"
+      "b": {
+       "text": {
+        "en": "A wheel of 24 spokes: movement and progress",
+        "hi": "24 तीलियों वाला चक्र: गति और तरक़्क़ी"
+       },
+       "word": "24 तीलियों वाला चक्र: गति और तरक़्क़ी"
       },
       "why": {
-       "en": "The blue wheel stands in the white band.",
-       "hi": "नीला चक्र सफ़ेद पट्टी के बीच में रहता है।"
+       "en": "The blue wheel sits in the white band.",
+       "hi": "नीला चक्र सफ़ेद पट्टी के बीच में है।"
       }
      },
      {
       "id": "name",
-      "left": {
-       "en": "तिरंगा",
-       "hi": "तिरंगा"
+      "a": {
+       "word": "तिरंगा"
       },
-      "right": {
-       "en": "The flag with three bands of colour",
-       "hi": "तीन रंगों की पट्टियों वाला झंडा"
+      "b": {
+       "text": {
+        "en": "The flag of three colours",
+        "hi": "तीन रंगों वाला झंडा"
+       },
+       "word": "तीन रंगों वाला झंडा"
       },
       "why": {
        "en": "The name itself means three colours.",
@@ -114,52 +144,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:saffron",
+     "target": "r:saffron",
      "expect": "matched:saffron",
      "say": {
-      "en": "Tap a flag word on the left, then tap what it stands for on the right.",
-      "hi": "बाईं ओर झंडे का कोई शब्द छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "The top colour, saffron, is lit. What does it stand for? Tap it.",
+      "hi": "सबसे ऊपर का केसरिया रंग चमक रहा है। यह किसका प्रतीक है? उसे छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which band is at the top of the flag?",
-      "hi": "झंडे में सबसे ऊपर कौन-सी पट्टी होती है?"
+      "en": "How many spokes does the Ashoka Chakra have?",
+      "hi": "अशोक चक्र में कितनी तीलियाँ हैं?"
      },
      "options": [
       {
-       "id": "saffron",
-       "en": "Saffron",
-       "hi": "केसरिया"
+       "id": "24",
+       "en": "Twenty-four",
+       "hi": "चौबीस"
       },
       {
-       "id": "green",
-       "en": "Green",
-       "hi": "हरी"
+       "id": "12",
+       "en": "Twelve",
+       "hi": "बारह"
       },
       {
-       "id": "white",
-       "en": "White",
-       "hi": "सफ़ेद"
+       "id": "8",
+       "en": "Eight",
+       "hi": "आठ"
       }
      ],
-     "answer": "saffron"
+     "answer": "24"
     },
     {
      "kind": "do",
-     "target": "left:name",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest.",
-      "hi": "बाक़ी मिलाओ।"
+      "en": "Join the rest.",
+      "hi": "बाक़ी जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Our national flag, the Tiranga, has three bands: saffron, white and green, with a blue Ashoka Chakra at the centre. Each part has a meaning. The song in this reading wishes that our flag may always fly high.",
-      "hi": "हमारे राष्ट्रीय ध्वज तिरंगे में तीन पट्टियाँ होती हैं: केसरिया, सफ़ेद और हरी, और बीच में नीला अशोक चक्र। हर भाग का अर्थ है। इस पाठ का गीत कामना करता है कि हमारा झंडा सदा ऊँचा रहे।"
+      "en": "Our flag has three bands: saffron on top for courage and sacrifice, white in the middle for truth and peace, and green below for faith and the fertile land. The blue Ashoka Chakra with 24 spokes in the white band stands for movement and progress.",
+      "hi": "हमारे झंडे में तीन पट्टियाँ हैं: ऊपर केसरिया, साहस और बलिदान के लिए; बीच में सफ़ेद, सच्चाई और शांति के लिए; और नीचे हरी, विश्वास और उपजाऊ धरती के लिए। सफ़ेद पट्टी में 24 तीलियों वाला नीला अशोक चक्र गति और तरक़्क़ी का प्रतीक है।"
      }
     },
     {
@@ -167,47 +197,631 @@
      "items": [
       {
        "q": {
-        "en": "How many spokes does the Ashoka Chakra have?",
-        "hi": "अशोक चक्र में कितनी तीलियाँ होती हैं?"
+        "en": "Which band is in the middle?",
+        "hi": "बीच में कौन-सी पट्टी है?"
        },
        "options": [
         {
-         "en": "24",
-         "hi": "24 (चौबीस)"
+         "en": "White",
+         "hi": "सफ़ेद"
         },
         {
-         "en": "12",
-         "hi": "12 (बारह)"
+         "en": "Saffron",
+         "hi": "केसरिया"
         },
         {
-         "en": "48",
-         "hi": "48 (अड़तालीस)"
+         "en": "Green",
+         "hi": "हरी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The Ashoka Chakra in the middle of the flag has 24 spokes.",
-        "hi": "झंडे के बीच के अशोक चक्र में 24 तीलियाँ होती हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The wheel has twice that number, 24.",
-         "hi": "चक्र में इससे दुगुनी, यानी 24 तीलियाँ होती हैं।"
+         "en": "Saffron is at the top.",
+         "hi": "केसरिया सबसे ऊपर है।"
         },
         {
-         "en": "That is double the real number; the wheel has 24.",
-         "hi": "यह असली संख्या से दुगुनी है; चक्र में 24 तीलियाँ हैं।"
+         "en": "Green is at the bottom.",
+         "hi": "हरी सबसे नीचे है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "White is in the middle, with the chakra on it.",
+        "hi": "बीच में सफ़ेद है, जिस पर चक्र है।"
+       }
+      },
+      {
+       "q": {
+        "en": "What does the Ashoka Chakra stand for?",
+        "hi": "अशोक चक्र किसका प्रतीक है?"
+       },
+       "options": [
+        {
+         "en": "Movement and progress",
+         "hi": "गति और तरक़्क़ी"
+        },
+        {
+         "en": "Rain",
+         "hi": "बारिश"
+        },
+        {
+         "en": "Sleep",
+         "hi": "नींद"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Rain is not one of the meanings.",
+         "hi": "बारिश इसका अर्थ नहीं है।"
+        },
+        {
+         "en": "A wheel moves; it does not sleep.",
+         "hi": "चक्र चलता है, सोता नहीं।"
+        }
+       ],
+       "why": {
+        "en": "A turning wheel shows a nation that keeps moving forward.",
+        "hi": "घूमता चक्र आगे बढ़ते देश को दिखाता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Draw the flag with the right colours in the right order. Ask your family how they celebrate Independence Day.",
-      "hi": "सही रंगों को सही क्रम में रखकर झंडा बनाओ। परिवार से पूछो कि वे स्वतंत्रता दिवस कैसे मनाते हैं।"
+      "en": "Draw the flag in your notebook in the right order and write one meaning beside each part.",
+      "hi": "अपनी कॉपी में सही क्रम से झंडा बनाओ और हर हिस्से के पास उसका अर्थ लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-x14-bhav",
+   "topic": "x3",
+   "template": "bhasha",
+   "title": {
+    "en": "Words that name a quality",
+    "hi": "भाववाचक संज्ञा"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "task": {
+     "en": "Join each word with the noun that names its quality",
+     "hi": "हर शब्द को उसकी भाववाचक संज्ञा से जोड़ो"
+    },
+    "pairs": [
+     {
+      "id": "sach",
+      "a": {
+       "word": "सच्चा",
+       "text": {
+        "en": "true",
+        "hi": "सच बोलने वाला"
+       }
+      },
+      "b": {
+       "word": "सच्चाई",
+       "text": {
+        "en": "truth",
+        "hi": "सच होने का भाव"
+       }
+      },
+      "why": {
+       "en": "Sachcha + aai = sachchaai, the quality of being true.",
+       "hi": "सच्चा से सच्चाई: सच्चे होने का भाव।"
+      }
+     },
+     {
+      "id": "veer",
+      "a": {
+       "word": "वीर",
+       "text": {
+        "en": "brave",
+        "hi": "बहादुर"
+       }
+      },
+      "b": {
+       "word": "वीरता",
+       "text": {
+        "en": "bravery",
+        "hi": "बहादुरी"
+       }
+      },
+      "why": {
+       "en": "Veer + ta = veerta, the quality of being brave.",
+       "hi": "वीर + ता = वीरता: वीर होने का भाव।"
+      }
+     },
+     {
+      "id": "ek",
+      "a": {
+       "word": "एक",
+       "text": {
+        "en": "one",
+        "hi": "गिनती का पहला"
+       }
+      },
+      "b": {
+       "word": "एकता",
+       "text": {
+        "en": "unity",
+        "hi": "मिलकर एक होना"
+       }
+      },
+      "why": {
+       "en": "Ek + ta = ekta, being one together.",
+       "hi": "एक + ता = एकता: सबके एक होने का भाव।"
+      }
+     },
+     {
+      "id": "uncha",
+      "a": {
+       "word": "ऊँचा",
+       "text": {
+        "en": "high",
+        "hi": "ऊपर तक उठा"
+       }
+      },
+      "b": {
+       "word": "ऊँचाई",
+       "text": {
+        "en": "height",
+        "hi": "कितना ऊँचा है, यह"
+       }
+      },
+      "why": {
+       "en": "Ooncha + aai = oonchaai.",
+       "hi": "ऊँचा से ऊँचाई: ऊँचे होने का भाव।"
+      }
+     },
+     {
+      "id": "bachcha",
+      "a": {
+       "word": "बच्चा",
+       "text": {
+        "en": "child",
+        "hi": "छोटा बालक"
+       }
+      },
+      "b": {
+       "word": "बचपन",
+       "text": {
+        "en": "childhood",
+        "hi": "बच्चा होने का समय"
+       }
+      },
+      "why": {
+       "en": "Bachcha becomes bachpan with -pan.",
+       "hi": "\"-पन\" से बच्चा का बचपन बनता है।"
+      }
+     },
+     {
+      "id": "mitra",
+      "a": {
+       "word": "मित्र",
+       "text": {
+        "en": "friend",
+        "hi": "दोस्त"
+       }
+      },
+      "b": {
+       "word": "मित्रता",
+       "text": {
+        "en": "friendship",
+        "hi": "दोस्ती"
+       }
+      },
+      "why": {
+       "en": "Mitra + ta = mitrata.",
+       "hi": "मित्र + ता = मित्रता: दोस्ती का भाव।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "r:sach",
+     "expect": "matched:sach",
+     "say": {
+      "en": "सच्चा is lit. Which word names the quality of being true? Tap it.",
+      "hi": "\"सच्चा\" चमक रहा है। सच्चे होने के भाव का नाम कौन-सा शब्द है? उसे छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which ending turns \"वीर\" into a quality?",
+      "hi": "कौन-सा अंत \"वीर\" को भाव में बदलता है?"
+     },
+     "options": [
+      {
+       "id": "ta",
+       "en": "-ता (वीरता)",
+       "hi": "-ता (वीरता)"
+      },
+      {
+       "id": "wala",
+       "en": "-वाला (वीरवाला)",
+       "hi": "-वाला (वीरवाला)"
+      }
+     ],
+     "answer": "ta"
+    },
+    {
+     "kind": "do",
+     "target": "r:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Join the rest.",
+      "hi": "बाक़ी जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A भाववाचक संज्ञा names a quality or feeling we cannot touch: sachchaai, veerta, ekta, oonchaai, bachpan, mitrata. Endings like -ta, -aai and -pan make them. A flag song is full of such words.",
+      "hi": "भाववाचक संज्ञा किसी गुण या भाव का नाम है, जिसे छू नहीं सकते: सच्चाई, वीरता, एकता, ऊँचाई, बचपन, मित्रता। \"-ता\", \"-आई\" और \"-पन\" जैसे अंत इन्हें बनाते हैं। झंडा गीत ऐसे शब्दों से भरा होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a भाववाचक संज्ञा?",
+        "hi": "कौन-सा शब्द भाववाचक संज्ञा है?"
+       },
+       "options": [
+        {
+         "en": "एकता",
+         "hi": "एकता"
+        },
+        {
+         "en": "झंडा",
+         "hi": "झंडा"
+        },
+        {
+         "en": "मैदान",
+         "hi": "मैदान"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A flag is a thing you can touch.",
+         "hi": "झंडा वह चीज़ है जिसे छू सकते हैं।"
+        },
+        {
+         "en": "A ground is a place.",
+         "hi": "मैदान एक जगह है।"
+        }
+       ],
+       "why": {
+        "en": "Ekta, unity, is a quality, not a thing.",
+        "hi": "एकता एक भाव है, चीज़ नहीं।"
+       }
+      },
+      {
+       "q": {
+        "en": "बच्चा → ?",
+        "hi": "बच्चा → ?"
+       },
+       "options": [
+        {
+         "en": "बचपन",
+         "hi": "बचपन"
+        },
+        {
+         "en": "बच्चाता",
+         "hi": "बच्चाता"
+        },
+        {
+         "en": "बच्चाई",
+         "hi": "बच्चाई"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "This word does not exist.",
+         "hi": "ऐसा शब्द नहीं होता।"
+        },
+        {
+         "en": "This word does not exist.",
+         "hi": "ऐसा शब्द नहीं होता।"
+        }
+       ],
+       "why": {
+        "en": "With -pan, bachcha becomes bachpan.",
+        "hi": "\"-पन\" से बच्चा का बचपन बनता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make the quality words for \"मीठा\", \"अच्छा\" and \"देशभक्त\". Use one in a line about the flag.",
+      "hi": "\"मीठा\", \"अच्छा\" और \"देशभक्त\" की भाववाचक संज्ञा बनाओ। एक को झंडे वाली पंक्ति में लगाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-x14-soochna",
+   "topic": "x4",
+   "template": "bhasha",
+   "title": {
+    "en": "Write a notice",
+    "hi": "सूचना लिखो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "task": {
+     "en": "Build a school notice about flag hoisting on Independence Day",
+     "hi": "स्वतंत्रता दिवस पर झंडा फहराने की स्कूल-सूचना बनाओ"
+    },
+    "kind": {
+     "en": "Notice (सूचना)",
+     "hi": "सूचना"
+    },
+    "slots": [
+     {
+      "id": "school",
+      "name": {
+       "en": "Name of the school",
+       "hi": "संस्था का नाम"
+      }
+     },
+     {
+      "id": "word",
+      "name": {
+       "en": "The word \"Notice\"",
+       "hi": "शब्द \"सूचना\""
+      }
+     },
+     {
+      "id": "date",
+      "name": {
+       "en": "Date",
+       "hi": "दिनांक"
+      }
+     },
+     {
+      "id": "subject",
+      "name": {
+       "en": "Subject",
+       "hi": "विषय"
+      }
+     },
+     {
+      "id": "body",
+      "name": {
+       "en": "Main message",
+       "hi": "मुख्य बात"
+      }
+     },
+     {
+      "id": "sign",
+      "name": {
+       "en": "Name and post",
+       "hi": "नाम और पद"
+      }
+     }
+    ],
+    "parts": [
+     {
+      "id": "school",
+      "slot": "school",
+      "text": {
+       "en": "Hariyali Public School",
+       "hi": "हरियाली पब्लिक स्कूल"
+      },
+      "word": "हरियाली पब्लिक स्कूल"
+     },
+     {
+      "id": "word",
+      "slot": "word",
+      "text": {
+       "en": "NOTICE",
+       "hi": "सूचना"
+      },
+      "word": "सूचना"
+     },
+     {
+      "id": "date",
+      "slot": "date",
+      "text": {
+       "en": "Date: 10 August",
+       "hi": "दिनांक: 10 अगस्त"
+      },
+      "word": "दिनांक: 10 अगस्त"
+     },
+     {
+      "id": "subject",
+      "slot": "subject",
+      "text": {
+       "en": "Flag hoisting on Independence Day",
+       "hi": "स्वतंत्रता दिवस पर झंडा फहराना"
+      },
+      "word": "स्वतंत्रता दिवस पर झंडा फहराना"
+     },
+     {
+      "id": "b1",
+      "slot": "body",
+      "text": {
+       "en": "All students are told that the flag will be hoisted on the school ground at 8 in the morning on 15 August.",
+       "hi": "सभी विद्यार्थियों को बताया जाता है कि 15 अगस्त को सुबह 8 बजे स्कूल के मैदान में झंडा फहराया जाएगा।"
+      },
+      "why": {
+       "en": "The main message says what, when and where.",
+       "hi": "मुख्य बात बताती है: क्या, कब और कहाँ।"
+      },
+      "word": "सभी विद्यार्थियों को बताया जाता है कि 15 अगस्त को सुबह 8 बजे स्कूल के मैदान में झंडा फहराया जाएगा।"
+     },
+     {
+      "id": "b2",
+      "slot": "body",
+      "text": {
+       "en": "Please come on time in white clothes. We will sing the flag song together.",
+       "hi": "सब सफ़ेद कपड़ों में समय पर आएँ। झंडा गीत हम सब मिलकर गाएँगे।"
+      },
+      "word": "सब सफ़ेद कपड़ों में समय पर आएँ। झंडा गीत हम सब मिलकर गाएँगे।"
+     },
+     {
+      "id": "sign",
+      "slot": "sign",
+      "text": {
+       "en": "Riya, Student Secretary",
+       "hi": "रिया, छात्र-सचिव"
+      },
+      "word": "रिया, छात्र-सचिव"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:school",
+     "expect": "put:school",
+     "say": {
+      "en": "A notice starts with the name of the school. Tap that piece.",
+      "hi": "सूचना संस्था के नाम से शुरू होती है। वह टुकड़ा छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What must the main message of a notice tell?",
+      "hi": "सूचना की मुख्य बात में क्या ज़रूर होना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "www",
+       "en": "What, when and where",
+       "hi": "क्या, कब और कहाँ"
+      },
+      {
+       "id": "story",
+       "en": "A long story",
+       "hi": "एक लंबी कहानी"
+      },
+      {
+       "id": "poem",
+       "en": "A poem",
+       "hi": "एक कविता"
+      }
+     ],
+     "answer": "www"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Build the rest of the notice. The lit box shows the part it needs.",
+      "hi": "बाक़ी सूचना बनाओ। चमकता ख़ाना बताता है कि उसे कौन-सा हिस्सा चाहिए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A notice is short and clear. It has the name of the school, the word \"Notice\", the date, a subject, the main message (what, when, where, and what to bring or wear), and the name and post of the writer.",
+      "hi": "सूचना छोटी और साफ़ होती है। उसमें संस्था का नाम, शब्द \"सूचना\", दिनांक, विषय, मुख्य बात (क्या, कब, कहाँ, और क्या लाना या पहनना है), और लिखने वाले का नाम और पद होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does the writer's name go in a notice?",
+        "hi": "सूचना में लिखने वाले का नाम कहाँ आता है?"
+       },
+       "options": [
+        {
+         "en": "At the end, with the post",
+         "hi": "अंत में, पद के साथ"
+        },
+        {
+         "en": "At the very top",
+         "hi": "सबसे ऊपर"
+        },
+        {
+         "en": "In the subject",
+         "hi": "विषय में"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The top has the school's name.",
+         "hi": "सबसे ऊपर संस्था का नाम होता है।"
+        },
+        {
+         "en": "The subject says what the notice is about.",
+         "hi": "विषय बताता है कि सूचना किस बारे में है।"
+        }
+       ],
+       "why": {
+        "en": "Name and post close the notice.",
+        "hi": "नाम और पद सूचना के अंत में आते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which line is the subject of this notice?",
+        "hi": "इस सूचना का विषय कौन-सी पंक्ति है?"
+       },
+       "options": [
+        {
+         "en": "Flag hoisting on Independence Day",
+         "hi": "स्वतंत्रता दिवस पर झंडा फहराना"
+        },
+        {
+         "en": "Date: 10 August",
+         "hi": "दिनांक: 10 अगस्त"
+        },
+        {
+         "en": "Riya, Student Secretary",
+         "hi": "रिया, छात्र-सचिव"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is the date.",
+         "hi": "यह दिनांक है।"
+        },
+        {
+         "en": "That is the name and post.",
+         "hi": "यह नाम और पद है।"
+        }
+       ],
+       "why": {
+        "en": "The subject names the event in a few words.",
+        "hi": "विषय कुछ शब्दों में कार्यक्रम का नाम बताता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write your own notice for a class sports day with the same six parts.",
+      "hi": "इन्हीं छह हिस्सों के साथ कक्षा के खेल-दिवस की अपनी सूचना लिखो।"
      }
     }
    ]

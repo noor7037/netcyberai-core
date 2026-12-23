@@ -31,8 +31,8 @@
    "topic": "2.1",
    "template": "number-line",
    "title": {
-    "en": "Subtracting past zero",
-    "hi": "शून्य के पार घटाना"
+    "en": "3 − 8 in two hops",
+    "hi": "3 − 8 दो छलाँगों में"
    },
    "minutes": 5,
    "level": "core",
@@ -42,32 +42,41 @@
     "max": 10,
     "start": 3,
     "jumps": [
-     1
+     4
     ],
     "ask": "3-8"
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "jump:-",
+     "expect": "landed:-1",
+     "say": {
+      "en": "You start at 3. Taking away 8 is the same as two hops of 4 to the left. Tap −4 once.",
+      "hi": "तुम 3 पर हो। 8 घटाना बाईं ओर 4 की दो छलाँगों जैसा है। −4 एक बार दबाओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "The temperature in Leh is 3 °C at sunset and falls by 8 °C at night. What will it be?",
-      "hi": "लेह में सूर्यास्त पर तापमान 3 °C है और रात में 8 °C गिरता है। तापमान कितना होगा?"
+      "en": "Where will one more hop of −4 take you?",
+      "hi": "−4 की एक और छलाँग तुम्हें कहाँ ले जाएगी?"
      },
      "options": [
       {
        "id": "m5",
-       "en": "−5 °C",
-       "hi": "−5 °C होगा"
+       "en": "To −5",
+       "hi": "−5 पर"
       },
       {
        "id": "p5",
-       "en": "5 °C",
-       "hi": "5 °C होगा"
+       "en": "To 5",
+       "hi": "5 पर"
       },
       {
-       "id": "m11",
-       "en": "−11 °C",
-       "hi": "−11 °C होगा"
+       "id": "m4",
+       "en": "To −4",
+       "hi": "−4 पर"
       }
      ],
      "answer": "m5"
@@ -75,19 +84,10 @@
     {
      "kind": "do",
      "target": "jump:-",
-     "expect": "landed:0",
-     "say": {
-      "en": "You are on 3. Hop −1 until you reach 0.",
-      "hi": "तुम 3 पर हो। −1 की छलाँग 0 तक लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "jump:-",
      "expect": "landed:-5",
      "say": {
-      "en": "That used 3 of the 8. Hop 5 more times.",
-      "hi": "8 में से 3 हो गए। 5 छलाँग और लगाओ।"
+      "en": "Hop −4 again.",
+      "hi": "फिर से −4 की छलाँग लगाओ।"
      }
     },
     {
@@ -95,15 +95,15 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Tap Check.",
-      "hi": "जाँचो दबाओ।"
+      "en": "Tap Check: is 3 − 8 where you landed?",
+      "hi": "जाँचो दबाओ: क्या 3 − 8 वहीं है जहाँ तुम पहुँचे?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Subtracting moves left on the number line. From 3, the first 3 steps reach 0 and the other 5 go below zero, to −5. So 3 − 8 = −5. Subtracting a number is the same as adding its opposite: 3 − 8 = 3 + (−8).",
-      "hi": "घटाने पर संख्या रेखा पर बाईं ओर जाते हैं। 3 से पहले 3 क़दम 0 तक पहुँचते हैं और बाक़ी 5 शून्य से नीचे, −5 तक। इसलिए 3 − 8 = −5। किसी संख्या को घटाना उसकी विपरीत संख्या जोड़ने जैसा है: 3 − 8 = 3 + (−8)।"
+      "en": "3 − 8 = −5. Subtracting 8 is the same as adding −8: 3 + (−8) = −5. When you go past 0 to the left, the answer becomes negative.",
+      "hi": "3 − 8 = −5। 8 घटाना −8 जोड़ने जैसा है: 3 + (−8) = −5। बाईं ओर 0 को पार करने पर उत्तर ऋणात्मक हो जाता है।"
      }
     },
     {
@@ -111,38 +111,38 @@
      "items": [
       {
        "q": {
-        "en": "What is 3 − (−4)?",
-        "hi": "3 − (−4) कितना है?"
+        "en": "The temperature is 3 °C and falls by 8 °C. What is it now?",
+        "hi": "तापमान 3 °C है और 8 °C गिरता है। अब कितना है?"
        },
        "options": [
-        "7",
-        "−1",
-        "−7"
+        "−5 °C",
+        "5 °C",
+        "−11 °C"
        ],
        "answer": 0,
-       "why": {
-        "en": "Subtracting −4 is adding its opposite, +4: 3 + 4 = 7.",
-        "hi": "−4 घटाना उसकी विपरीत संख्या +4 जोड़ना है: 3 + 4 = 7।"
-       },
        "wrong": [
         "",
         {
-         "en": "−1 is 3 − 4; but here we subtract −4, not 4.",
-         "hi": "−1 = 3 − 4; पर यहाँ −4 घटाया जा रहा है, 4 नहीं।"
+         "en": "5 is 8 − 3; the fall goes below 0.",
+         "hi": "5 तो 8 − 3 है; गिरावट 0 से नीचे जाती है।"
         },
         {
-         "en": "Both signs were made negative; taking away a negative makes the number bigger.",
-         "hi": "दोनों चिह्न ऋण कर दिए; ऋण संख्या घटाने से संख्या बड़ी होती है।"
+         "en": "This subtracts 8 from −3, not from 3.",
+         "hi": "इसमें 8 को −3 से घटाया, 3 से नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "3 − 8 = −5, so it is 5 degrees below zero.",
+        "hi": "3 − 8 = −5, यानी शून्य से 5 डिग्री नीचे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: start at −2 and find −2 + 7 and −2 − 7 by hopping.",
-      "hi": "आज़माओ: −2 से शुरू करो और छलाँग लगाकर −2 + 7 और −2 − 7 निकालो।"
+      "en": "Explore: press Reset. Find −2 − 4 and −2 + 4 by hopping.",
+      "hi": "आज़माओ: रीसेट दबाओ। छलाँग लगाकर −2 − 4 और −2 + 4 निकालो।"
      }
     }
    ]
@@ -273,8 +273,8 @@
    "topic": "2.2",
    "template": "pattern",
    "title": {
-    "en": "Follow the pattern below zero",
-    "hi": "शून्य से नीचे पैटर्न चलाओ"
+    "en": "4 × 3, 4 × 2, 4 × 1 … keep going",
+    "hi": "4 × 3, 4 × 2, 4 × 1 … आगे बढ़ो"
    },
    "minutes": 5,
    "level": "core",
@@ -292,45 +292,45 @@
    "steps": [
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "extended",
      "say": {
-      "en": "These are 4 × 3, 4 × 2, 4 × 1 and 4 × 0. Type the next number, 4 × (−1), and tap Check.",
-      "hi": "ये 4 × 3, 4 × 2, 4 × 1 और 4 × 0 हैं। अगली संख्या, 4 × (−1), लिखो और जाँचो दबाओ।"
+      "en": "These are 4 × 3, 4 × 2, 4 × 1 and 4 × 0. Tap Next to see the next term.",
+      "hi": "ये 4 × 3, 4 × 2, 4 × 1 और 4 × 0 हैं। अगला पद देखने के लिए Next दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What will 4 × (−2) be?",
-      "hi": "4 × (−2) कितना होगा?"
+      "en": "The next term is 4 × (−1). The one after it is 4 × (−2). What is it?",
+      "hi": "अगला पद 4 × (−1) है। उसके बाद वाला 4 × (−2) है। वह कितना है?"
      },
      "options": [
       {
        "id": "m8",
        "en": "−8",
-       "hi": "−8 होगा"
+       "hi": "उत्तर: −8"
       },
       {
        "id": "p8",
        "en": "8",
-       "hi": "8 होगा"
+       "hi": "उत्तर: 8"
       },
       {
-       "id": "m6",
-       "en": "−6",
-       "hi": "−6 होगा"
+       "id": "m2",
+       "en": "−2",
+       "hi": "उत्तर: −2"
       }
      ],
      "answer": "m8"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "extended",
      "say": {
-      "en": "Type 4 × (−2) and check.",
-      "hi": "4 × (−2) लिखो और जाँचो।"
+      "en": "Tap Next again and check.",
+      "hi": "फिर से Next दबाओ और जाँचो।"
      }
     },
     {
@@ -338,15 +338,15 @@
      "target": "rule",
      "expect": "rule-found",
      "say": {
-      "en": "Pick the rule of the pattern.",
-      "hi": "पैटर्न का नियम चुनो।"
+      "en": "Pick the rule that makes each term from the one before.",
+      "hi": "वह नियम चुनो जो पिछले पद से अगला पद बनाता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each time the second number goes down by 1, the product goes down by 4. The pattern does not stop at 0: it continues to −4, −8, −12. So 4 × (−1) = −4 and 4 × (−2) = −8. A positive times a negative is negative.",
-      "hi": "हर बार दूसरी संख्या 1 घटने पर गुणनफल 4 घटता है। पैटर्न 0 पर नहीं रुकता: यह −4, −8, −12 तक चलता है। इसलिए 4 × (−1) = −4 और 4 × (−2) = −8। धनात्मक × ऋणात्मक = ऋणात्मक।"
+      "en": "Each time the second number goes down by 1, the product goes down by 4. So 4 × (−1) = −4 and 4 × (−2) = −8: a positive number times a negative number is negative.",
+      "hi": "हर बार दूसरी संख्या 1 घटती है, तो गुणनफल 4 घटता है। इसलिए 4 × (−1) = −4 और 4 × (−2) = −8: धनात्मक संख्या × ऋणात्मक संख्या = ऋणात्मक।"
      }
     },
     {
@@ -354,38 +354,38 @@
      "items": [
       {
        "q": {
-        "en": "Following the same idea, what is 7 × (−3)?",
-        "hi": "इसी विचार से 7 × (−3) कितना है?"
+        "en": "What is 5 × (−3)?",
+        "hi": "5 × (−3) कितना है?"
        },
        "options": [
-        "−21",
-        "21",
-        "−10"
+        "−15",
+        "15",
+        "−8"
        ],
        "answer": 0,
-       "why": {
-        "en": "7 × 3 = 21, and a positive times a negative is negative.",
-        "hi": "7 × 3 = 21, और धनात्मक × ऋणात्मक = ऋणात्मक।"
-       },
        "wrong": [
         "",
         {
-         "en": "21 is 7 × 3; multiplying by a negative makes it negative.",
-         "hi": "21 = 7 × 3; ऋणात्मक से गुणा करने पर यह ऋणात्मक हो जाता है।"
+         "en": "One of the two numbers is negative, so the product is negative.",
+         "hi": "दोनों में से एक संख्या ऋणात्मक है, इसलिए गुणनफल ऋणात्मक है।"
         },
         {
-         "en": "−10 adds 7 and 3 instead of multiplying.",
-         "hi": "−10 में गुणा की जगह 7 और 3 जोड़े गए।"
+         "en": "−8 is −5 − 3, a subtraction, not a product.",
+         "hi": "−8 तो −5 − 3 है, घटाना, गुणा नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "5 × 3 = 15, and one number is negative, so 5 × (−3) = −15.",
+        "hi": "5 × 3 = 15, और एक संख्या ऋणात्मक है, इसलिए 5 × (−3) = −15।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: extend the pattern further. What is 4 × (−5)?",
-      "hi": "आज़माओ: पैटर्न और आगे बढ़ाओ। 4 × (−5) कितना है?"
+      "en": "Explore: tap Next a few more times. Which multiplication fact is each new term?",
+      "hi": "आज़माओ: कुछ बार और Next दबाओ। हर नया पद कौन-सा गुणा है?"
      }
     }
    ]
@@ -395,8 +395,8 @@
    "topic": "2.2",
    "template": "pattern",
    "title": {
-    "en": "Why negative times negative is positive",
-    "hi": "ऋणात्मक × ऋणात्मक धनात्मक क्यों है"
+    "en": "Why (−3) × (−1) is positive",
+    "hi": "(−3) × (−1) धनात्मक क्यों है"
    },
    "minutes": 6,
    "level": "stretch",
@@ -414,45 +414,45 @@
    "steps": [
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "extended",
      "say": {
-      "en": "These are (−3) × 3, (−3) × 2, (−3) × 1 and (−3) × 0. Type the next one, (−3) × (−1).",
-      "hi": "ये (−3) × 3, (−3) × 2, (−3) × 1 और (−3) × 0 हैं। अगला, (−3) × (−1), लिखो।"
+      "en": "These are (−3) × 3, (−3) × 2, (−3) × 1 and (−3) × 0. Tap Next.",
+      "hi": "ये (−3) × 3, (−3) × 2, (−3) × 1 और (−3) × 0 हैं। Next दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What will (−3) × (−2) be?",
-      "hi": "(−3) × (−2) कितना होगा?"
+      "en": "The new term is (−3) × (−1). Is it positive or negative?",
+      "hi": "नया पद (−3) × (−1) है। यह धनात्मक है या ऋणात्मक?"
      },
      "options": [
       {
-       "id": "p6",
-       "en": "6",
-       "hi": "6 होगा"
+       "id": "pos",
+       "en": "Positive: 3",
+       "hi": "धनात्मक: 3"
       },
       {
-       "id": "m6",
-       "en": "−6",
-       "hi": "−6 होगा"
+       "id": "neg",
+       "en": "Negative: −3",
+       "hi": "ऋणात्मक: −3"
       },
       {
-       "id": "m5",
-       "en": "−5",
-       "hi": "−5 होगा"
+       "id": "zero",
+       "en": "Zero",
+       "hi": "शून्य"
       }
      ],
-     "answer": "p6"
+     "answer": "pos"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "next",
+     "expect": "extended",
      "say": {
-      "en": "Type (−3) × (−2) and check.",
-      "hi": "(−3) × (−2) लिखो और जाँचो।"
+      "en": "Tap Next once more: this is (−3) × (−2).",
+      "hi": "एक बार और Next दबाओ: यह (−3) × (−2) है।"
      }
     },
     {
@@ -467,8 +467,8 @@
     {
      "kind": "explain",
      "say": {
-      "en": "Each time the second number goes down by 1, the product goes up by 3. So after 0 comes 3, then 6. That is why (−3) × (−1) = 3 and (−3) × (−2) = 6. A negative times a negative is positive; the pattern makes it so.",
-      "hi": "हर बार दूसरी संख्या 1 घटने पर गुणनफल 3 बढ़ता है। इसलिए 0 के बाद 3, फिर 6 आता है। इसीलिए (−3) × (−1) = 3 और (−3) × (−2) = 6। ऋणात्मक × ऋणात्मक धनात्मक होता है; पैटर्न ही ऐसा बनाता है।"
+      "en": "The terms go up by 3 each time: −9, −6, −3, 0, 3, 6. To keep the pattern, (−3) × (−1) = 3 and (−3) × (−2) = 6. A negative times a negative is positive.",
+      "hi": "पद हर बार 3 बढ़ते हैं: −9, −6, −3, 0, 3, 6। पैटर्न बनाए रखने के लिए (−3) × (−1) = 3 और (−3) × (−2) = 6। ऋणात्मक × ऋणात्मक = धनात्मक।"
      }
     },
     {
@@ -476,8 +476,8 @@
      "items": [
       {
        "q": {
-        "en": "What is (−5) × (−4)?",
-        "hi": "(−5) × (−4) कितना है?"
+        "en": "What is (−4) × (−5)?",
+        "hi": "(−4) × (−5) कितना है?"
        },
        "options": [
         "20",
@@ -485,57 +485,29 @@
         "−9"
        ],
        "answer": 0,
-       "why": {
-        "en": "5 × 4 = 20, and two negatives give a positive.",
-        "hi": "5 × 4 = 20, और दो ऋणात्मक मिलकर धनात्मक देते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "−20 would come from one negative and one positive.",
-         "hi": "−20 एक ऋणात्मक और एक धनात्मक से आता।"
+         "en": "Both numbers are negative, so the product is positive.",
+         "hi": "दोनों संख्याएँ ऋणात्मक हैं, इसलिए गुणनफल धनात्मक है।"
         },
         {
-         "en": "−9 adds the numbers instead of multiplying.",
-         "hi": "−9 में गुणा की जगह संख्याएँ जोड़ी गईं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Is (−2) × (−2) × (−2) positive or negative?",
-        "hi": "(−2) × (−2) × (−2) धनात्मक है या ऋणात्मक?"
-       },
-       "options": [
-        {
-         "en": "Negative",
-         "hi": "ऋणात्मक"
-        },
-        {
-         "en": "Positive",
-         "hi": "धनात्मक"
+         "en": "−9 is (−4) + (−5), a sum, not a product.",
+         "hi": "−9 तो (−4) + (−5) है, जोड़, गुणा नहीं।"
         }
        ],
-       "answer": 0,
        "why": {
-        "en": "(−2) × (−2) = 4, then 4 × (−2) = −8.",
-        "hi": "(−2) × (−2) = 4, फिर 4 × (−2) = −8।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Two negatives make a positive, but the third negative makes it negative again.",
-         "hi": "दो ऋणात्मक से धनात्मक बनता है, पर तीसरा ऋणात्मक उसे फिर ऋणात्मक बना देता है।"
-        }
-       ]
+        "en": "4 × 5 = 20, and negative × negative is positive.",
+        "hi": "4 × 5 = 20, और ऋणात्मक × ऋणात्मक धनात्मक होता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: extend the pattern to (−3) × (−5). Check it with the sign rule.",
-      "hi": "आज़माओ: पैटर्न को (−3) × (−5) तक बढ़ाओ। चिह्न के नियम से जाँचो।"
+      "en": "Explore: what would (−3) × (−10) be if the pattern carries on?",
+      "hi": "आज़माओ: अगर पैटर्न चलता रहे तो (−3) × (−10) कितना होगा?"
      }
     }
    ]
@@ -543,170 +515,81 @@
   {
    "id": "c07-mathematics-gegp2-ch02-divide-signs",
    "topic": "2.2",
-   "template": "sort",
+   "template": "number-line",
    "title": {
-    "en": "Sign of the quotient",
-    "hi": "भागफल का चिह्न"
+    "en": "(−12) ÷ 3 as equal hops",
+    "hi": "(−12) ÷ 3 बराबर छलाँगों में"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "pos",
-      "label": {
-       "en": "Positive",
-       "hi": "धनात्मक"
-      }
-     },
-     {
-      "id": "neg",
-      "label": {
-       "en": "Negative",
-       "hi": "ऋणात्मक"
-      }
-     },
-     {
-      "id": "zero",
-      "label": {
-       "en": "Zero",
-       "hi": "शून्य"
-      }
-     }
+    "mode": "integers",
+    "min": -15,
+    "max": 15,
+    "start": 0,
+    "jumps": [
+     4
     ],
-    "cards": [
-     {
-      "id": "a",
-      "text": {
-       "en": "(−12) ÷ 3",
-       "hi": "(−12) ÷ 3"
-      },
-      "bin": "neg",
-      "why": {
-       "en": "3 × (−4) = −12, so the answer is −4.",
-       "hi": "3 × (−4) = −12, इसलिए उत्तर −4।"
-      }
-     },
-     {
-      "id": "b",
-      "text": {
-       "en": "(−20) ÷ (−4)",
-       "hi": "(−20) ÷ (−4)"
-      },
-      "bin": "pos",
-      "why": {
-       "en": "(−4) × 5 = −20, so the answer is 5.",
-       "hi": "(−4) × 5 = −20, इसलिए उत्तर 5।"
-      }
-     },
-     {
-      "id": "c",
-      "text": {
-       "en": "18 ÷ (−6)",
-       "hi": "18 ÷ (−6)"
-      },
-      "bin": "neg",
-      "why": {
-       "en": "(−6) × (−3) = 18, so the answer is −3.",
-       "hi": "(−6) × (−3) = 18, इसलिए उत्तर −3।"
-      }
-     },
-     {
-      "id": "d",
-      "text": {
-       "en": "0 ÷ (−5)",
-       "hi": "0 ÷ (−5)"
-      },
-      "bin": "zero",
-      "why": {
-       "en": "(−5) × 0 = 0, so the answer is 0.",
-       "hi": "(−5) × 0 = 0, इसलिए उत्तर 0।"
-      }
-     },
-     {
-      "id": "e",
-      "text": {
-       "en": "35 ÷ 7",
-       "hi": "35 ÷ 7"
-      },
-      "bin": "pos",
-      "why": {
-       "en": "Both positive: 5.",
-       "hi": "दोनों धनात्मक: 5।"
-      }
-     },
-     {
-      "id": "f",
-      "text": {
-       "en": "(−36) ÷ (−9)",
-       "hi": "(−36) ÷ (−9)"
-      },
-      "bin": "pos",
-      "why": {
-       "en": "(−9) × 4 = −36, so the answer is 4.",
-       "hi": "(−9) × 4 = −36, इसलिए उत्तर 4।"
-      }
-     }
-    ]
+    "ask": "3*(-4)"
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:a",
-     "expect": "correct:a",
-     "say": {
-      "en": "Tap (−12) ÷ 3. Think: 3 times what gives −12?",
-      "hi": "(−12) ÷ 3 छुओ। सोचो: 3 गुणा क्या करने पर −12 आता है?"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:b",
-     "expect": "correct:b",
-     "say": {
-      "en": "Now (−20) ÷ (−4). Think: −4 times what gives −20?",
-      "hi": "अब (−20) ÷ (−4)। सोचो: −4 गुणा क्या करने पर −20 आता है?"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "What sign will 18 ÷ (−6) have?",
-      "hi": "18 ÷ (−6) का चिह्न क्या होगा?"
+      "en": "(−12) ÷ 3 asks: which hop, taken 3 times, gets from 0 to −12?",
+      "hi": "(−12) ÷ 3 पूछता है: कौन-सी छलाँग 3 बार लगाने पर 0 से −12 तक पहुँचाती है?"
      },
      "options": [
       {
-       "id": "neg",
-       "en": "Negative",
-       "hi": "ऋणात्मक"
+       "id": "m4",
+       "en": "−4",
+       "hi": "उत्तर: −4"
       },
       {
-       "id": "pos",
-       "en": "Positive",
-       "hi": "धनात्मक"
+       "id": "p4",
+       "en": "4",
+       "hi": "उत्तर: 4"
       },
       {
-       "id": "zero",
-       "en": "Zero",
-       "hi": "शून्य"
+       "id": "m9",
+       "en": "−9",
+       "hi": "उत्तर: −9"
       }
      ],
-     "answer": "neg"
+     "answer": "m4"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "jump:-",
+     "expect": "landed:-4",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Hop −4 once.",
+      "hi": "−4 की एक छलाँग लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:-",
+     "expect": "landed:-12",
+     "say": {
+      "en": "Hop −4 two more times.",
+      "hi": "−4 की दो छलाँगें और लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Tap Check: is 3 × (−4) where you are?",
+      "hi": "जाँचो दबाओ: क्या 3 × (−4) वहीं है जहाँ तुम हो?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Division undoes multiplication, so the signs follow the same rule. Same signs give a positive quotient; different signs give a negative quotient. Zero divided by any non-zero integer is zero; dividing by zero has no answer.",
-      "hi": "भाग गुणा को उलटता है, इसलिए चिह्न उसी नियम पर चलते हैं। एक जैसे चिह्न से धनात्मक भागफल; अलग चिह्नों से ऋणात्मक भागफल। शून्य को किसी भी शून्येतर पूर्णांक से भाग देने पर शून्य मिलता है; शून्य से भाग देने का कोई उत्तर नहीं।"
+      "en": "3 × (−4) = −12, so (−12) ÷ 3 = −4 and (−12) ÷ (−4) = 3. Division undoes multiplication, so the sign rules are the same: same signs give a positive answer, different signs give a negative answer. So (−12) ÷ (−3) = 4.",
+      "hi": "3 × (−4) = −12, इसलिए (−12) ÷ 3 = −4 और (−12) ÷ (−4) = 3। भाग, गुणा का उल्टा है, इसलिए चिह्न के नियम वही हैं: एक जैसे चिह्न हों तो उत्तर धनात्मक, अलग चिह्न हों तो ऋणात्मक। इसलिए (−12) ÷ (−3) = 4।"
      }
     },
     {
@@ -714,38 +597,65 @@
      "items": [
       {
        "q": {
-        "en": "What is (−45) ÷ 5?",
-        "hi": "(−45) ÷ 5 कितना है?"
+        "en": "What is (−20) ÷ (−5)?",
+        "hi": "(−20) ÷ (−5) कितना है?"
        },
        "options": [
-        "−9",
-        "9",
-        "−40"
+        "4",
+        "−4",
+        "−25"
        ],
        "answer": 0,
-       "why": {
-        "en": "Different signs give a negative answer, and 45 ÷ 5 = 9.",
-        "hi": "अलग चिह्नों से ऋणात्मक उत्तर, और 45 ÷ 5 = 9।"
-       },
        "wrong": [
         "",
         {
-         "en": "A negative divided by a positive is negative.",
-         "hi": "ऋणात्मक को धनात्मक से भाग देने पर ऋणात्मक।"
+         "en": "Both numbers are negative, so the answer is positive.",
+         "hi": "दोनों संख्याएँ ऋणात्मक हैं, इसलिए उत्तर धनात्मक है।"
         },
         {
-         "en": "−40 subtracts 5 instead of dividing.",
-         "hi": "−40 में भाग की जगह 5 घटाया।"
+         "en": "−25 adds the two numbers; we need to divide.",
+         "hi": "−25 में दोनों को जोड़ दिया; हमें भाग देना है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "(−5) × 4 = −20, so (−20) ÷ (−5) = 4.",
+        "hi": "(−5) × 4 = −20, इसलिए (−20) ÷ (−5) = 4।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which of these is negative?",
+        "hi": "इनमें से कौन-सा ऋणात्मक है?"
+       },
+       "options": [
+        "18 ÷ (−6)",
+        "(−18) ÷ (−6)",
+        "18 ÷ 6"
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Two negatives give a positive answer: 3.",
+         "hi": "दो ऋणात्मक से उत्तर धनात्मक: 3।"
+        },
+        {
+         "en": "Both are positive, so the answer is 3.",
+         "hi": "दोनों धनात्मक हैं, उत्तर 3 है।"
+        }
+       ],
+       "why": {
+        "en": "Different signs give a negative answer: 18 ÷ (−6) = −3.",
+        "hi": "अलग चिह्न से उत्तर ऋणात्मक: 18 ÷ (−6) = −3।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: write two division facts that come from (−7) × 6 = −42.",
-      "hi": "आज़माओ: (−7) × 6 = −42 से बनने वाले दो भाग के तथ्य लिखो।"
+      "en": "Explore: press Reset and show (−15) ÷ 3 with hops. Which hop size works?",
+      "hi": "आज़माओ: रीसेट दबाओ और छलाँगों से (−15) ÷ 3 दिखाओ। कौन-सी छलाँग काम करती है?"
      }
     }
    ]

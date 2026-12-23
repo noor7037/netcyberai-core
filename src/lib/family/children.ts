@@ -3,7 +3,7 @@ import { isStream, STREAM_FROM_CLASS, stageSubjects, type Stream, type Subject }
 
 // A family's children (docs/family-app/03 §5; M1-2, C248). A child is a first name, the class, the board, the app's
 // language (English or Hindi), the explanation style (English, Hindi or Hinglish) and the state, which the parent
-// chooses: there is no default. Never a surname, a photo, a phone number or an Aadhaar number. The database holds the
+// chooses: there is no default. The state may be empty (C650), except for the state board. Never a surname, a photo, a phone number or an Aadhaar number. The database holds the
 // same rules (C247, C263); these give the parent a plain answer first.
 //
 // Wave A (C263): every class from Nursery to Class 12, and every board. Nursery, LKG and UKG are -2, -1 and 0.
@@ -22,7 +22,7 @@ export const isPrePrimary = (classLevel: number) => classLevel <= PRE_PRIMARY_UP
 
 // The board whose syllabus the child follows: the board itself, or for "our state's board" that state's own board.
 export function syllabusBoardOf(child: { board: string; stateCode: string }): string {
-  return child.board === 'STATE' ? `ST-${child.stateCode.slice(3)}` : child.board;
+  return child.board === 'STATE' ? `ST-${(child.stateCode ?? '').slice(3)}` : child.board;
 }
 
 // The board as the AI request names it (English, never the child's details).
@@ -80,13 +80,15 @@ export function checkChild(raw: unknown, boards: readonly string[] | 'shape' = C
   if (boards === 'shape' ? typeof b.board !== 'string' || !/^[A-Z][A-Z0-9-]{1,15}$/.test(b.board) : !(boards as readonly unknown[]).includes(b.board)) problems.push('board');
   if (!(CHILD_LANGUAGES as readonly unknown[]).includes(b.language)) problems.push('language');
   if (!(CHILD_STYLES as readonly unknown[]).includes(b.style)) problems.push('style');
-  if (!isIndianState(b.stateCode)) problems.push('state');
+  // The state is optional (C650): required only for the state board, and when sent it must be a state.
+  const hasState = typeof b.stateCode === 'string' && b.stateCode !== '';
+  if (b.board === 'STATE' ? !isIndianState(b.stateCode) : hasState && !isIndianState(b.stateCode)) problems.push('state');
   // A stream is for Classes 11 and 12 and optional there; below Class 11 any value sent is dropped.
   const hasStream = b.stream !== undefined && b.stream !== null && b.stream !== '';
   if (hasStream && classLevel >= STREAM_FROM_CLASS && !isStream(b.stream)) problems.push('stream');
   if (problems.length) return { ok: false, problems };
   const stream = hasStream && classLevel >= STREAM_FROM_CLASS ? (b.stream as Stream) : null;
-  return { ok: true, child: { firstName, classLevel, board: String(b.board), language: b.language as ChildLanguage, style: b.style as ChildStyle, stateCode: String(b.stateCode), stream } };
+  return { ok: true, child: { firstName, classLevel, board: String(b.board), language: b.language as ChildLanguage, style: b.style as ChildStyle, stateCode: hasState ? String(b.stateCode) : '', stream } };
 }
 
 type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[]; rowCount?: number | null }> };
@@ -98,7 +100,7 @@ const toChild = (r: Record<string, unknown>): FamilyChild => ({
   board: String(r.board_id),
   language: r.language as ChildLanguage,
   style: r.style as ChildStyle,
-  stateCode: String(r.state_code),
+  stateCode: r.state_code == null ? '' : String(r.state_code),
   freeSubject: (r.free_subject as FamilyChild['freeSubject']) ?? null,
   stream: isStream(r.stream) ? r.stream : null,
 });
@@ -118,7 +120,7 @@ export async function addChild(db: Db, accountId: string, c: ChildInput): Promis
     `insert into family.children (account_id, first_name, class_level, board_id, language, style, state_code, stream)
      values ($1, $2, $3, $4, $5, $6, $7, $8)
      returning child_id, first_name, class_level, board_id, language, style, state_code, free_subject, stream`,
-    [accountId, c.firstName, c.classLevel, c.board, c.language, c.style, c.stateCode, c.stream ?? null]
+    [accountId, c.firstName, c.classLevel, c.board, c.language, c.style, c.stateCode || null, c.stream ?? null]
   );
   return toChild(rows[0]);
 }
@@ -130,7 +132,7 @@ export async function updateChild(db: Db, accountId: string, childId: string, c:
             free_subject = case when free_subject = any ($9::text[]) then free_subject end
       where account_id = $1 and child_id = $2
       returning child_id, first_name, class_level, board_id, language, style, state_code, free_subject, stream`,
-    [accountId, childId, c.firstName, c.classLevel, c.language, c.style, c.stateCode, c.board, stageSubjects(c.classLevel, c.board, c.stream), c.stream ?? null]
+    [accountId, childId, c.firstName, c.classLevel, c.language, c.style, c.stateCode || null, c.board, stageSubjects(c.classLevel, c.board, c.stream), c.stream ?? null]
   );
   return rows[0] ? toChild(rows[0]) : null;
 }
@@ -144,4 +146,14 @@ export async function removeChild(db: Db, accountId: string, childId: string): P
 // The child using the app now: the one the switcher chose, if it is still this account's; otherwise the first.
 export function activeChild(children: FamilyChild[], chosen: string | undefined): FamilyChild | null {
   return children.find((c) => c.childId === chosen) ?? children[0] ?? null;
+}
+
+// The child a tutor or voice request is for, never a guess: the chosen one if it is still this account's; the only child
+// of an account with just one; with two or more and no valid choice, `choose` (the caller says "choose who is learning").
+// Pages keep activeChild's fallback; an answer given to the wrong child is worse than a question asked first.
+export function chosenChild(children: FamilyChild[], chosen: string | undefined): { child: FamilyChild } | { child: null; choose: boolean } {
+  const picked = children.find((c) => c.childId === chosen);
+  if (picked) return { child: picked };
+  if (children.length === 1) return { child: children[0] };
+  return { child: null, choose: children.length > 1 };
 }

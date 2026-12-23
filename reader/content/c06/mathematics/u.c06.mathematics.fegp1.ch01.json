@@ -1,0 +1,5750 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch01",
+ "class": 6,
+ "subject_id": "mathematics",
+ "book": "fegp1",
+ "number": 1,
+ "title": {
+  "en": "Patterns in Mathematics",
+  "hi": "गणित में पैटर्न"
+ },
+ "big_idea": {
+  "en": "Mathematics begins when you notice a pattern and find the rule that explains it. The same sequences come back in dots, in shapes and in the world around us, so one small rule can carry you a long way.",
+  "hi": "गणित वहीं शुरू होता है जब तुम कोई पैटर्न देखते हो और वह नियम ढूँढते हो जो उसे समझाए। वही क्रम बिंदुओं में, आकृतियों में और आस-पास की दुनिया में लौटकर आते हैं, इसलिए एक छोटा नियम तुम्हें बहुत दूर तक ले जाता है।"
+ },
+ "outcomes": [
+  {
+   "en": "I can find the rule in a number sequence and write the next terms.",
+   "hi": "मैं संख्या-क्रम में नियम ढूँढ सकता हूँ और अगले पद लिख सकता हूँ।"
+  },
+  {
+   "en": "I can build triangular and square numbers with dots and say how many dots come next.",
+   "hi": "मैं बिंदुओं से त्रिभुजाकार और वर्ग संख्याएँ बना सकता हूँ और बता सकता हूँ कि आगे कितने बिंदु आएँगे।"
+  },
+  {
+   "en": "I can show why the odd numbers 1, 3, 5, 7 add up to a square.",
+   "hi": "मैं दिखा सकता हूँ कि विषम संख्याएँ 1, 3, 5, 7 मिलकर वर्ग क्यों बनाती हैं।"
+  },
+  {
+   "en": "I can count the lines that join every pair of corners of a shape.",
+   "hi": "मैं आकृति के हर जोड़े कोनों को जोड़ने वाली रेखाएँ गिन सकता हूँ।"
+  }
+ ],
+ "minutes": 80,
+ "hook": {
+  "scene": {
+   "en": "For a rangoli, Meera puts five dots on a circle and joins every dot to every other dot with one chalk line. She counts 10 lines. Her brother joins four dots the same way and counts 6.",
+   "hi": "रंगोली के लिए मीरा वृत्त पर पाँच बिंदु रखती है और हर बिंदु को बाक़ी हर बिंदु से एक चॉक की रेखा से जोड़ती है। वह 10 रेखाएँ गिनती है। उसका भाई इसी तरह चार बिंदु जोड़ता है और 6 गिनता है।"
+  },
+  "question": {
+   "en": "Why do 5 dots always give 10 lines and 4 dots always give 6, however the dots are placed?",
+   "hi": "5 बिंदु हमेशा 10 रेखाएँ और 4 बिंदु हमेशा 6 रेखाएँ क्यों देते हैं, चाहे बिंदु कैसे भी रखे जाएँ?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "What is Mathematics? Finding and explaining patterns",
+    "hi": "गणित क्या है? पैटर्न ढूँढना और उसे समझाना"
+   },
+   "short": {
+    "en": "Finding and explaining patterns",
+    "hi": "पैटर्न ढूँढना और समझाना"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "I can say what a pattern is and find the rule behind it.",
+     "hi": "मैं बता सकता हूँ कि पैटर्न क्या है और उसके पीछे का नियम ढूँढ सकता हूँ।"
+    },
+    {
+     "en": "I can tell the difference between the numbers I can see and the rule that makes them.",
+     "hi": "मैं फ़र्क़ बता सकता हूँ कि जो संख्याएँ दिख रही हैं और जो नियम उन्हें बनाता है, वे अलग-अलग बातें हैं।"
+    }
+   ],
+   "ncert": [
+    "1.1"
+   ],
+   "terms": [
+    {
+     "en": "pattern",
+     "hi": "पैटर्न",
+     "gloss": {
+      "en": "an arrangement that repeats or grows in a regular way",
+      "hi": "ऐसी चीज़ जो एक ही तरीक़े से दोहराती या बढ़ती जाए"
+     }
+    },
+    {
+     "en": "rule",
+     "hi": "नियम",
+     "gloss": {
+      "en": "the short instruction that produces the whole pattern",
+      "hi": "वह छोटा-सा निर्देश जिससे पूरा पैटर्न बनता है"
+     }
+    },
+    {
+     "en": "sequence",
+     "hi": "क्रम",
+     "gloss": {
+      "en": "numbers or shapes written one after another in order",
+      "hi": "संख्याएँ या आकृतियाँ, एक के बाद एक क्रम में"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Class 5, where you counted in 2s: 2, 4, 6, 8, 10",
+      "hi": "क्लास 5, जहाँ तुम 2-2 करके गिनते थे: 2, 4, 6, 8, 10"
+     },
+     "item": {
+      "id": "t01-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What comes next: 2, 4, 6, 8, ...?",
+       "hi": "2, 4, 6, 8, ... के बाद क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each number is 2 more than the one before, so 8 + 2 = 10.",
+        "hi": "हर संख्या पिछली से 2 ज़्यादा है, इसलिए 8 + 2 = 10।"
+       },
+       {
+        "en": "9 is odd, and every number here is even.",
+        "hi": "9 विषम है, और यहाँ हर संख्या सम है।"
+       },
+       {
+        "en": "12 skips a step: 10 comes before 12.",
+        "hi": "12 एक स्टेप छोड़ देता है: 10 पहले आएगा।"
+       },
+       {
+        "en": "16 is two steps ahead, not the next one.",
+        "hi": "16 दो स्टेप आगे है, अगला नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "On a calendar page the numbers in one column read 3, 10, 17, 24, 31.",
+      "hi": "कैलेंडर के एक पन्ने पर एक ही कॉलम में संख्याएँ लिखी हैं: 3, 10, 17, 24, 31।"
+     },
+     "question": {
+      "en": "Why is every number in that column exactly 7 more than the one above it?",
+      "hi": "उस कॉलम की हर संख्या ऊपर वाली से ठीक 7 ज़्यादा क्यों है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "First notice, then explain",
+      "hi": "पहले देखो, फिर समझाओ"
+     },
+     "plain": {
+      "en": "Mathematics starts the moment you notice a pattern and then find the rule that makes it happen.",
+      "hi": "गणित वहीं शुरू होता है जब तुम कोई पैटर्न देखते हो और फिर वह नियम ढूँढते हो जिससे वह बनता है।"
+     },
+     "body": [
+      {
+       "en": "A pattern is an arrangement that repeats or grows in a regular way. 2, 4, 6, 8, 10 is a pattern.",
+       "hi": "पैटर्न ऐसी चीज़ है जो एक ही तरीक़े से दोहराती या बढ़ती है। 2, 4, 6, 8, 10 एक पैटर्न है।"
+      },
+      {
+       "en": "The rule is the shortest instruction that gives the whole pattern: start at 2 and keep adding 2.",
+       "hi": "नियम वह सबसे छोटा निर्देश है जिससे पूरा पैटर्न बन जाए: 2 से शुरू करो और हर बार 2 जोड़ते जाओ।"
+      },
+      {
+       "en": "Explaining is the last step. You show why the rule works for the numbers you have not written yet.",
+       "hi": "समझाना आख़िरी स्टेप है। तुम दिखाते हो कि नियम उन संख्याओं के लिए भी क्यों चलेगा जो अभी लिखी नहीं हैं।"
+      },
+      {
+       "en": "Once you have the rule you can jump far ahead: the 20th even number is 40, without writing the 19 before it.",
+       "hi": "नियम मिल जाए तो तुम सीधे दूर तक पहुँच सकते हो: बीसवीं सम संख्या 40 है, बीच की 19 लिखने की ज़रूरत नहीं।"
+      }
+     ],
+     "board": {
+      "en": "notice a pattern → find the rule → explain why it holds",
+      "hi": "पैटर्न देखो → नियम ढूँढो → समझाओ कि वह क्यों चलता है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One pattern, one rule, four groups of dots",
+      "hi": "एक पैटर्न, एक नियम, बिंदुओं के चार समूह"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#8a7a5f\"/></marker></defs><rect x=\"12\" y=\"44\" width=\"78\" height=\"96\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><circle cx=\"41.0\" cy=\"89.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"61.0\" cy=\"89.0\" r=\"7\" fill=\"#2f6b57\"/><text data-t=\"n0\" x=\"51\" y=\"166\" font-size=\"20\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"92\" y1=\"92\" x2=\"98\" y2=\"92\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"100\" y=\"44\" width=\"78\" height=\"96\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><circle cx=\"129.0\" cy=\"79.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"149.0\" cy=\"79.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"129.0\" cy=\"99.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"149.0\" cy=\"99.0\" r=\"7\" fill=\"#2f6b57\"/><text data-t=\"n1\" x=\"139\" y=\"166\" font-size=\"20\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"180\" y1=\"92\" x2=\"186\" y2=\"92\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"188\" y=\"44\" width=\"78\" height=\"96\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><circle cx=\"217.0\" cy=\"69.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"237.0\" cy=\"69.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"217.0\" cy=\"89.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"237.0\" cy=\"89.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"217.0\" cy=\"109.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"237.0\" cy=\"109.0\" r=\"7\" fill=\"#2f6b57\"/><text data-t=\"n2\" x=\"227\" y=\"166\" font-size=\"20\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"268\" y1=\"92\" x2=\"274\" y2=\"92\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"276\" y=\"44\" width=\"78\" height=\"96\" rx=\"12\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><circle cx=\"305.0\" cy=\"59.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"325.0\" cy=\"59.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"305.0\" cy=\"79.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"325.0\" cy=\"79.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"305.0\" cy=\"99.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"325.0\" cy=\"99.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"305.0\" cy=\"119.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"325.0\" cy=\"119.0\" r=\"7\" fill=\"#2f6b57\"/><text data-t=\"n3\" x=\"315\" y=\"166\" font-size=\"20\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"head\" x=\"180\" y=\"26\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"rule\" x=\"180\" y=\"200\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"name\" x=\"180\" y=\"228\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "pattern",
+       "hi": "पैटर्न"
+      },
+      "rule": {
+       "en": "rule: keep adding 2",
+       "hi": "नियम: हर बार 2 जोड़ते जाओ"
+      },
+      "name": {
+       "en": "sequence of even numbers",
+       "hi": "सम संख्याओं का क्रम"
+      },
+      "n0": {
+       "en": "2",
+       "hi": "2"
+      },
+      "n1": {
+       "en": "4",
+       "hi": "4"
+      },
+      "n2": {
+       "en": "6",
+       "hi": "6"
+      },
+      "n3": {
+       "en": "8",
+       "hi": "8"
+      }
+     },
+     "caption": {
+      "en": "The four groups hold 2, 4, 6 and 8 dots. The rule is what carries you from one group to the next.",
+      "hi": "चारों समूहों में 2, 4, 6 और 8 बिंदु हैं। नियम वही है जो तुम्हें एक समूह से अगले तक ले जाता है।"
+     },
+     "alt": {
+      "en": "Four white panels with 2, 4, 6 and 8 dots, joined by arrows, with the words pattern, rule and sequence.",
+      "hi": "चार सफ़ेद डिब्बे जिनमें 2, 4, 6 और 8 बिंदु हैं, बीच में तीर, और शब्द पैटर्न, नियम और क्रम।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Look at 5, 10, 15, 20. Find the rule and write the next two numbers.",
+      "hi": "5, 10, 15, 20 को देखो। नियम ढूँढो और अगली दो संख्याएँ लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Check the jump each time: 10 - 5 = 5, 15 - 10 = 5, 20 - 15 = 5. Every jump is 5.",
+       "hi": "हर बार का जंप देखो: 10 - 5 = 5, 15 - 10 = 5, 20 - 15 = 5। हर जंप 5 है।"
+      },
+      {
+       "en": "So the rule is: start at 5 and keep adding 5.",
+       "hi": "तो नियम है: 5 से शुरू करो और हर बार 5 जोड़ते जाओ।"
+      },
+      {
+       "en": "Next: 20 + 5 = 25, then 25 + 5 = 30.",
+       "hi": "अब: 20 + 5 = 25, फिर 25 + 5 = 30।"
+      }
+     ],
+     "answer": {
+      "en": "25 and 30",
+      "hi": "25 और 30"
+     },
+     "faded": {
+      "problem": {
+       "en": "Look at 3, 6, 9, 12. Find the rule and write the next two numbers.",
+       "hi": "3, 6, 9, 12 को देखो। नियम ढूँढो और अगली दो संख्याएँ लिखो।"
+      },
+      "shown": [
+       {
+        "en": "The jumps are all the same: 6 - 3 = 3.",
+        "hi": "हर जंप एक जैसा है: 6 - 3 = 3।"
+       },
+       {
+        "en": "So the rule is: keep adding 3.",
+        "hi": "तो नियम है: हर बार 3 जोड़ते जाओ।"
+       }
+      ],
+      "item": {
+       "id": "t01-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What are the next two numbers after 12?",
+        "hi": "12 के बाद अगली दो संख्याएँ कौन-सी हैं?"
+       },
+       "options": [
+        {
+         "en": "18 and 24",
+         "hi": "18 और 24"
+        },
+        {
+         "en": "15 and 20",
+         "hi": "15 और 20"
+        },
+        {
+         "en": "15 and 18",
+         "hi": "15 और 18"
+        },
+        {
+         "en": "13 and 14",
+         "hi": "13 और 14"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "18 and 24 jump by 6, twice the rule.",
+         "hi": "18 और 24 में 6 का जंप है, नियम से दोगुना।"
+        },
+        {
+         "en": "15 and 20 are not the next two in this pattern.",
+         "hi": "15 और 20 इस पैटर्न की अगली दो संख्याएँ नहीं हैं।"
+        },
+        {
+         "en": "12 + 3 = 15, then 15 + 3 = 18.",
+         "hi": "12 + 3 = 15, फिर 15 + 3 = 18।"
+        },
+        {
+         "en": "13 and 14 add 1 each time, not 3.",
+         "hi": "13 और 14 में हर बार 1 जुड़ता है, 3 नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Find one jump first: subtract a number from the one just after it.",
+      "hi": "पहले एक जंप निकालो: किसी संख्या को उसके बाद वाली संख्या से घटाओ।"
+     },
+     "item": {
+      "id": "t01-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 10 and adds 4 each time: 10, 14, 18, ... What comes next?",
+       "hi": "एक पैटर्न 10 से शुरू होता है और हर बार 4 जोड़ता है: 10, 14, 18, ... अगली संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 skips one step of the pattern.",
+        "hi": "24 एक स्टेप छोड़ देता है।"
+       },
+       {
+        "en": "26 is two steps ahead.",
+        "hi": "26 दो स्टेप आगे है।"
+       },
+       {
+        "en": "18 + 4 = 22.",
+        "hi": "18 + 4 = 22।"
+       },
+       {
+        "en": "21 adds 3, not 4.",
+        "hi": "21 में 3 जुड़ता है, 4 नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A pattern is only the numbers you can see, so 2, 4, 6, 8 is the whole pattern.",
+      "hi": "पैटर्न सिर्फ़ वही संख्याएँ हैं जो दिख रही हैं, इसलिए 2, 4, 6, 8 ही पूरा पैटर्न है।"
+     },
+     "right": {
+      "en": "The rule comes first. 'Add 2' also gives 10, 12 and 100, so the pattern never stops.",
+      "hi": "पहले नियम आता है। '2 जोड़ो' से 10, 12 और 100 भी बनते हैं, इसलिए पैटर्न कभी ख़त्म नहीं होता।"
+     },
+     "why": {
+      "en": "The numbers you see are examples of the rule. The rule decides every term, including the ones you have not written yet.",
+      "hi": "जो संख्याएँ दिख रही हैं वे नियम के उदाहरण हैं। नियम हर पद तय करता है, वे भी जो अभी लिखे नहीं हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A pattern repeats or grows by a regular step.",
+       "hi": "पैटर्न किसी एक ही स्टेप से दोहराता या बढ़ता है।"
+      },
+      {
+       "en": "The rule is the instruction that produces the whole pattern, not just the terms on the page.",
+       "hi": "नियम वह निर्देश है जिससे पूरा पैटर्न बनता है, सिर्फ़ पन्ने पर लिखे पद नहीं।"
+      },
+      {
+       "en": "To find the rule, look at the jump between neighbouring terms.",
+       "hi": "नियम ढूँढने के लिए पास-पास के पदों का जंप देखो।"
+      },
+      {
+       "en": "Explaining means showing why the rule must give the next term too.",
+       "hi": "समझाने का मतलब है यह दिखाना कि नियम अगला पद भी क्यों देगा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "A calendar puts the same weekday seven days apart, so each row down a column is one week later. That is why every number is 7 more than the one above it.",
+      "hi": "कैलेंडर में एक ही वार 7 दिन के फ़ासले पर आता है, इसलिए कॉलम में हर नीचे वाली संख्या एक हफ़्ते बाद की है। इसीलिए हर संख्या ऊपर वाली से 7 ज़्यादा है।"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "This topic is about noticing a rule and saying why it holds, which you do with paper and a calendar, so no screen lab is needed.",
+    "hi": "यह टॉपिक नियम देखने और यह बताने का है कि वह क्यों चलता है, जो तुम काग़ज़ और कैलेंडर से करते हो, इसलिए स्क्रीन लैब की ज़रूरत नहीं।"
+   },
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is a pattern?",
+       "hi": "पैटर्न क्या है?"
+      },
+      "options": [
+       {
+        "en": "An arrangement that repeats or grows in a regular way",
+        "hi": "ऐसी चीज़ जो एक ही तरीक़े से दोहराती या बढ़ती है"
+       },
+       {
+        "en": "A single number written on its own with nothing around it",
+        "hi": "अकेली संख्या, जो अपने आप लिखी हो और उसके आगे-पीछे कुछ न हो"
+       },
+       {
+        "en": "A drawing with no rule that any two people would agree on",
+        "hi": "ऐसा चित्र जिसमें कोई नियम न हो जिस पर दो लोग सहमत हों"
+       },
+       {
+        "en": "Only the terms already written, with nothing after them",
+        "hi": "सिर्फ़ वे पद जो लिखे जा चुके हैं, उनके बाद कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "That is what a pattern is: a regular step repeated.",
+        "hi": "यही पैटर्न है: एक ही स्टेप बार-बार।"
+       },
+       {
+        "en": "One number alone does not repeat or grow.",
+        "hi": "अकेली संख्या न दोहराती है न बढ़ती है।"
+       },
+       {
+        "en": "Without a rule there is nothing to repeat.",
+        "hi": "नियम के बिना दोहराने को कुछ नहीं।"
+       },
+       {
+        "en": "The written terms are only a part of the pattern.",
+        "hi": "लिखे पद पैटर्न का एक हिस्सा भर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 4, 8, 12, 16, what is the rule?",
+       "hi": "4, 8, 12, 16 में नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Add 2 each time",
+        "hi": "हर बार 2 जोड़ो"
+       },
+       {
+        "en": "Add 4 each time",
+        "hi": "हर बार 4 जोड़ो"
+       },
+       {
+        "en": "Add 8 each time",
+        "hi": "हर बार 8 जोड़ो"
+       },
+       {
+        "en": "Multiply by 2 each time",
+        "hi": "हर बार 2 से गुणा करो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Adding 2 would give 4, 6, 8.",
+        "hi": "2 जोड़ने पर 4, 6, 8 बनते।"
+       },
+       {
+        "en": "8 - 4 = 4 and 12 - 8 = 4, so the jump is 4.",
+        "hi": "8 - 4 = 4 और 12 - 8 = 4, इसलिए जंप 4 है।"
+       },
+       {
+        "en": "Adding 8 would give 4, 12, 20.",
+        "hi": "8 जोड़ने पर 4, 12, 20 बनते।"
+       },
+       {
+        "en": "Doubling would give 4, 8, 16.",
+        "hi": "दोगुना करने पर 4, 8, 16 बनते।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern is 7, 14, 21, 28. What comes next?",
+       "hi": "पैटर्न है 7, 14, 21, 28। अगला क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "29",
+        "hi": "29"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "42 skips one step.",
+        "hi": "42 एक स्टेप छोड़ देता है।"
+       },
+       {
+        "en": "32 adds 4, half the rule.",
+        "hi": "32 में 4 जुड़ता है, नियम का आधा।"
+       },
+       {
+        "en": "28 + 7 = 35.",
+        "hi": "28 + 7 = 35।"
+       },
+       {
+        "en": "29 adds 1, not 7.",
+        "hi": "29 में 1 जुड़ता है, 7 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is NOT a pattern?",
+       "hi": "इनमें से कौन पैटर्न नहीं है?"
+      },
+      "options": [
+       {
+        "en": "1, 3, 5, 7",
+        "hi": "1, 3, 5, 7"
+       },
+       {
+        "en": "10, 20, 30, 40",
+        "hi": "10, 20, 30, 40"
+       },
+       {
+        "en": "3, 11, 6, 20, 4",
+        "hi": "3, 11, 6, 20, 4"
+       },
+       {
+        "en": "5, 10, 15, 20",
+        "hi": "5, 10, 15, 20"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Add 2 each time, so it is a pattern.",
+        "hi": "हर बार 2 जुड़ता है, यह पैटर्न है।"
+       },
+       {
+        "en": "Add 10 each time, so it is a pattern.",
+        "hi": "हर बार 10 जुड़ता है, यह पैटर्न है।"
+       },
+       {
+        "en": "No regular step carries you from one term to the next.",
+        "hi": "कोई एक जैसा स्टेप नहीं है जो एक पद से अगले तक ले जाए।"
+       },
+       {
+        "en": "Add 5 each time, so it is a pattern.",
+        "hi": "हर बार 5 जुड़ता है, यह पैटर्न है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The rule is 'start at 6, add 5'. What is the 4th number?",
+       "hi": "नियम है '6 से शुरू करो, 5 जोड़ो'। चौथी संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6, 11, 16, 21: the 4th is 21.",
+        "hi": "6, 11, 16, 21: चौथी 21 है।"
+       },
+       {
+        "en": "16 is the 3rd number.",
+        "hi": "16 तीसरी संख्या है।"
+       },
+       {
+        "en": "26 would be the 5th number.",
+        "hi": "26 पाँचवीं संख्या होती।"
+       },
+       {
+        "en": "11 is the 2nd number.",
+        "hi": "11 दूसरी संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two patterns are 2, 4, 6, 8 and 1, 3, 5, 7. What is the same about their rules?",
+       "hi": "दो पैटर्न हैं 2, 4, 6, 8 और 1, 3, 5, 7। उनके नियमों में क्या एक जैसा है?"
+      },
+      "options": [
+       {
+        "en": "Both add 2 each time",
+        "hi": "दोनों में हर बार 2 जुड़ता है"
+       },
+       {
+        "en": "Both double each time",
+        "hi": "दोनों में हर बार दोगुना होता है"
+       },
+       {
+        "en": "Both subtract 2 each time",
+        "hi": "दोनों में हर बार 2 घटता है"
+       },
+       {
+        "en": "Both add a different amount each time",
+        "hi": "दोनों में हर बार अलग मात्रा जुड़ती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 - 2 = 2 and 3 - 1 = 2, so both rules are 'add 2'.",
+        "hi": "4 - 2 = 2 और 3 - 1 = 2, इसलिए दोनों नियम '2 जोड़ो' हैं।"
+       },
+       {
+        "en": "Doubling would give 2, 4, 8.",
+        "hi": "दोगुना करने पर 2, 4, 8 बनते।"
+       },
+       {
+        "en": "Subtracting would make the numbers smaller.",
+        "hi": "घटाने पर संख्याएँ छोटी होतीं।"
+       },
+       {
+        "en": "The jump is 2 every time, so it is the same amount.",
+        "hi": "जंप हर बार 2 है, इसलिए मात्रा एक ही है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The 1st even number is 2. What is the 10th even number?",
+       "hi": "पहली सम संख्या 2 है। दसवीं सम संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 is the 5th even number.",
+        "hi": "10 पाँचवीं सम संख्या है।"
+       },
+       {
+        "en": "22 is the 11th even number.",
+        "hi": "22 ग्यारहवीं सम संख्या है।"
+       },
+       {
+        "en": "18 is the 9th even number.",
+        "hi": "18 नौवीं सम संख्या है।"
+       },
+       {
+        "en": "The nth even number is 2 × n, so the 10th is 20.",
+        "hi": "nवीं सम संख्या 2 × n है, इसलिए दसवीं 20 है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does knowing the rule help more than knowing five terms?",
+       "hi": "नियम जानना पाँच पद जानने से ज़्यादा काम का क्यों है?"
+      },
+      "options": [
+       {
+        "en": "The rule is shorter to write than five separate numbers would be",
+        "hi": "पाँच अलग संख्याओं से नियम लिखना छोटा रहता है"
+       },
+       {
+        "en": "The rule works only for the five terms that you have already written",
+        "hi": "नियम सिर्फ़ उन पाँच पदों के लिए चलता है जो लिखे हैं"
+       },
+       {
+        "en": "Five terms are enough to guess any term you are asked for",
+        "hi": "पाँच पद किसी भी पूछे गए पद का अंदाज़ा लगाने के लिए काफ़ी हैं"
+       },
+       {
+        "en": "The rule gives every term, even ones you have not written",
+        "hi": "नियम हर पद देता है, वे भी जो तुमने लिखे नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Being short is a help, but the power is that it gives every term.",
+        "hi": "छोटा होना फ़ायदा है, पर ताक़त यह है कि वह हर पद देता है।"
+       },
+       {
+        "en": "A rule that stopped at five terms would not be a rule.",
+        "hi": "पाँच पदों पर रुकने वाला नियम, नियम नहीं होता।"
+       },
+       {
+        "en": "Five terms can fit more than one rule, so they are not enough.",
+        "hi": "पाँच पदों पर एक से ज़्यादा नियम बैठ सकते हैं, इसलिए वे काफ़ी नहीं।"
+       },
+       {
+        "en": "With the rule you can jump straight to the 100th term.",
+        "hi": "नियम से तुम सीधे सौवें पद तक पहुँच सकते हो।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Patterns in numbers: two famous sequences",
+    "hi": "संख्याओं के पैटर्न: दो मशहूर क्रम"
+   },
+   "short": {
+    "en": "Doubling and Virahanka numbers",
+    "hi": "दोगुना और विरहांक संख्याएँ"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "I can write the next terms of a doubling sequence and of the Virahanka numbers.",
+     "hi": "मैं दोगुने वाले क्रम और विरहांक संख्याओं के अगले पद लिख सकता हूँ।"
+    },
+    {
+     "en": "I can say which rule each sequence follows and why doubling runs away so fast.",
+     "hi": "मैं बता सकता हूँ कि कौन-सा क्रम किस नियम से चलता है और दोगुना इतनी तेज़ी से क्यों बढ़ता है।"
+    }
+   ],
+   "ncert": [
+    "1.2"
+   ],
+   "terms": [
+    {
+     "en": "doubling",
+     "hi": "दोगुना",
+     "gloss": {
+      "en": "multiplying a number by 2 to get the next one",
+      "hi": "किसी संख्या को 2 से गुणा करके अगली संख्या पाना"
+     }
+    },
+    {
+     "en": "Virahanka numbers",
+     "hi": "विरहांक संख्याएँ",
+     "gloss": {
+      "en": "numbers where each term is the sum of the two before it",
+      "hi": "ऐसी संख्याएँ जिनमें हर पद पिछले दो का जोड़ है"
+     }
+    },
+    {
+     "en": "powers of 2",
+     "hi": "2 की घातें",
+     "gloss": {
+      "en": "the numbers you get by starting at 1 and doubling: 1, 2, 4, 8, 16",
+      "hi": "1 से शुरू करके दोगुना करते जाने पर मिलने वाली संख्याएँ: 1, 2, 4, 8, 16"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1, where the rule came before the terms",
+      "hi": "टॉपिक 1, जहाँ पदों से पहले नियम आता था"
+     },
+     "item": {
+      "id": "t02-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In 5, 10, 15, 20 the rule is...",
+       "hi": "5, 10, 15, 20 में नियम है..."
+      },
+      "options": [
+       {
+        "en": "add 5 each time",
+        "hi": "हर बार 5 जोड़ो"
+       },
+       {
+        "en": "add 10 each time",
+        "hi": "हर बार 10 जोड़ो"
+       },
+       {
+        "en": "multiply by 2 each time",
+        "hi": "हर बार 2 से गुणा करो"
+       },
+       {
+        "en": "add 15 each time",
+        "hi": "हर बार 15 जोड़ो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "10 - 5 = 5, so the jump is 5.",
+        "hi": "10 - 5 = 5, जंप 5 है।"
+       },
+       {
+        "en": "Adding 10 would give 5, 15, 25.",
+        "hi": "10 जोड़ने पर 5, 15, 25 बनते।"
+       },
+       {
+        "en": "Doubling would give 5, 10, 20.",
+        "hi": "दोगुना करने पर 5, 10, 20 बनते।"
+       },
+       {
+        "en": "Adding 15 would give 5, 20, 35.",
+        "hi": "15 जोड़ने पर 5, 20, 35 बनते।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A rumour reaches 1 child, then 2, then 4, then 8. By the end of the day it has reached 512 children.",
+      "hi": "एक अफ़वाह 1 बच्चे तक पहुँचती है, फिर 2 तक, फिर 4 तक, फिर 8 तक। दिन ख़त्म होते-होते वह 512 बच्चों तक पहुँच जाती है।"
+     },
+     "question": {
+      "en": "Why does this list grow so much faster than 1, 2, 3, 4, 5?",
+      "hi": "यह सूची 1, 2, 3, 4, 5 से इतनी ज़्यादा तेज़ी से क्यों बढ़ती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two rules that make two famous sequences",
+      "hi": "दो नियम, दो मशहूर क्रम"
+     },
+     "plain": {
+      "en": "Some sequences add the same amount every time. These two do something stronger: they multiply, or they add the last two terms.",
+      "hi": "कुछ क्रमों में हर बार एक ही मात्रा जुड़ती है। ये दो क्रम कुछ ज़्यादा करते हैं: या तो गुणा करते हैं, या पिछले दो पदों को जोड़ते हैं।"
+     },
+     "body": [
+      {
+       "en": "In 1, 2, 4, 8, 16, 32 each term is the one before it times 2. These are the powers of 2.",
+       "hi": "1, 2, 4, 8, 16, 32 में हर पद पिछले पद का दोगुना है। ये 2 की घातें हैं।"
+      },
+      {
+       "en": "In 1, 2, 3, 5, 8, 13 each term is the sum of the two before it: 3 = 1 + 2, 5 = 2 + 3, 8 = 3 + 5.",
+       "hi": "1, 2, 3, 5, 8, 13 में हर पद पिछले दो का जोड़ है: 3 = 1 + 2, 5 = 2 + 3, 8 = 3 + 5।"
+      },
+      {
+       "en": "Virahanka, a scholar of poetry and music in India, wrote these numbers down more than 1300 years ago while counting the rhythms of verse.",
+       "hi": "विरहांक, भारत में कविता और संगीत के विद्वान, ने ये संख्याएँ 1300 साल से भी पहले छंदों की लय गिनते हुए लिखीं।"
+      },
+      {
+       "en": "Doubling runs away fast: 1 doubled ten times is 1024, already past a thousand.",
+       "hi": "दोगुना बहुत तेज़ भागता है: 1 को दस बार दोगुना करो तो 1024 होता है, हज़ार से भी ऊपर।"
+      }
+     ],
+     "board": {
+      "en": "1, 2, 4, 8, 16, 32 → multiply by 2   |   1, 2, 3, 5, 8, 13 → add the two before",
+      "hi": "1, 2, 4, 8, 16, 32 → 2 से गुणा   |   1, 2, 3, 5, 8, 13 → पिछली दो को जोड़ो"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The same shape of rule, two different speeds",
+      "hi": "नियम का एक ही ढाँचा, रफ़्तार दो अलग"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#8a7a5f\"/></marker></defs><text data-t=\"l1\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"22.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-0\" x=\"45.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"69.0\" y1=\"51\" x2=\"75.0\" y2=\"51\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"76.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-1\" x=\"99.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"123.0\" y1=\"51\" x2=\"129.0\" y2=\"51\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"130.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-2\" x=\"153.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"177.0\" y1=\"51\" x2=\"183.0\" y2=\"51\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"184.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-3\" x=\"207.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"231.0\" y1=\"51\" x2=\"237.0\" y2=\"51\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"238.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-4\" x=\"261.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"285.0\" y1=\"51\" x2=\"291.0\" y2=\"51\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"292.0\" y=\"34\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s34-5\" x=\"315.0\" y=\"57\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l2\" x=\"180\" y=\"112\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"22.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-0\" x=\"45.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"69.0\" y1=\"141\" x2=\"75.0\" y2=\"141\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"76.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-1\" x=\"99.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"123.0\" y1=\"141\" x2=\"129.0\" y2=\"141\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"130.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-2\" x=\"153.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"177.0\" y1=\"141\" x2=\"183.0\" y2=\"141\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"184.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-3\" x=\"207.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"231.0\" y1=\"141\" x2=\"237.0\" y2=\"141\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"238.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-4\" x=\"261.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"285.0\" y1=\"141\" x2=\"291.0\" y2=\"141\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><rect x=\"292.0\" y=\"124\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d9cdb6\" stroke-width=\"2\"/><text data-t=\"s124-5\" x=\"315.0\" y=\"147\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l3\" x=\"180\" y=\"190\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"l4\" x=\"180\" y=\"220\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "l1": {
+       "en": "doubling: powers of 2",
+       "hi": "दोगुना: 2 की घातें"
+      },
+      "l2": {
+       "en": "Virahanka numbers",
+       "hi": "विरहांक संख्याएँ"
+      },
+      "l3": {
+       "en": "top row: multiply by 2",
+       "hi": "ऊपर की पंक्ति: 2 से गुणा करो"
+      },
+      "l4": {
+       "en": "bottom row: add the two before",
+       "hi": "नीचे की पंक्ति: पिछली दो को जोड़ो"
+      },
+      "s34-0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "s34-1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "s34-2": {
+       "en": "4",
+       "hi": "4"
+      },
+      "s34-3": {
+       "en": "8",
+       "hi": "8"
+      },
+      "s34-4": {
+       "en": "16",
+       "hi": "16"
+      },
+      "s34-5": {
+       "en": "32",
+       "hi": "32"
+      },
+      "s124-0": {
+       "en": "1",
+       "hi": "1"
+      },
+      "s124-1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "s124-2": {
+       "en": "3",
+       "hi": "3"
+      },
+      "s124-3": {
+       "en": "5",
+       "hi": "5"
+      },
+      "s124-4": {
+       "en": "8",
+       "hi": "8"
+      },
+      "s124-5": {
+       "en": "13",
+       "hi": "13"
+      }
+     },
+     "caption": {
+      "en": "The top row doubles, so the jumps get bigger: 1, 2, 4, 8. The bottom row adds the two terms before it, so its jumps grow more slowly.",
+      "hi": "ऊपर की पंक्ति दोगुनी होती है, इसलिए जंप बड़े होते जाते हैं: 1, 2, 4, 8। नीचे की पंक्ति पिछले दो पद जोड़ती है, इसलिए उसके जंप धीरे बढ़ते हैं।"
+     },
+     "alt": {
+      "en": "Two rows of number boxes joined by arrows: 1, 2, 4, 8, 16, 32 above and 1, 2, 3, 5, 8, 13 below.",
+      "hi": "संख्याओं के दो डिब्बों की पंक्तियाँ, बीच में तीर: ऊपर 1, 2, 4, 8, 16, 32 और नीचे 1, 2, 3, 5, 8, 13।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-doubling",
+     "before": {
+      "en": "Predict the number after 8 in 1, 2, 4, 8, then type it and check.",
+      "hi": "1, 2, 4, 8 में 8 के बाद वाली संख्या का अंदाज़ा लगाओ, फिर लिखकर जाँचो।"
+     },
+     "after": {
+      "en": "Each check doubled the last number: 16, then 32, and the rule you picked was 'multiply by 2'.",
+      "hi": "हर जाँच में पिछली संख्या दोगुनी हुई: 16, फिर 32, और तुमने नियम चुना '2 से गुणा करो'।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-virahanka",
+     "before": {
+      "en": "Now predict the number after 5 in 1, 2, 3, 5.",
+      "hi": "अब 1, 2, 3, 5 में 5 के बाद वाली संख्या का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The lab added the two terms before: 3 + 5 = 8, then 5 + 8 = 13. This is the Virahanka rule.",
+      "hi": "लैब ने पिछले दो पद जोड़े: 3 + 5 = 8, फिर 5 + 8 = 13। यही विरहांक का नियम है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the next two Virahanka numbers after 13.",
+      "hi": "13 के बाद अगली दो विरहांक संख्याएँ लिखो।"
+     },
+     "steps": [
+      {
+       "en": "The last two terms are 8 and 13.",
+       "hi": "पिछले दो पद 8 और 13 हैं।"
+      },
+      {
+       "en": "Add them: 8 + 13 = 21.",
+       "hi": "उन्हें जोड़ो: 8 + 13 = 21।"
+      },
+      {
+       "en": "Now add the last two again: 13 + 21 = 34.",
+       "hi": "अब फिर पिछले दो जोड़ो: 13 + 21 = 34।"
+      }
+     ],
+     "answer": {
+      "en": "21 and 34",
+      "hi": "21 और 34"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write the next two powers of 2 after 32.",
+       "hi": "32 के बाद 2 की अगली दो घातें लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Each term is the one before times 2: 16 × 2 = 32.",
+        "hi": "हर पद पिछले का दोगुना है: 16 × 2 = 32।"
+       },
+       {
+        "en": "So the next one is 32 × 2.",
+        "hi": "तो अगला 32 × 2 है।"
+       }
+      ],
+      "item": {
+       "id": "t02-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 32 × 2?",
+        "hi": "32 × 2 कितना है?"
+       },
+       "options": [
+        {
+         "en": "34",
+         "hi": "34"
+        },
+        {
+         "en": "66",
+         "hi": "66"
+        },
+        {
+         "en": "32",
+         "hi": "32"
+        },
+        {
+         "en": "64",
+         "hi": "64"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "34 adds 2 instead of doubling.",
+         "hi": "34 में 2 जुड़ता है, दोगुना नहीं होता।"
+        },
+        {
+         "en": "66 adds 34, which is not the rule.",
+         "hi": "66 में 34 जुड़ता है, यह नियम नहीं।"
+        },
+        {
+         "en": "32 is the term before, not the next one.",
+         "hi": "32 पिछला पद है, अगला नहीं।"
+        },
+        {
+         "en": "32 doubled is 64.",
+         "hi": "32 का दोगुना 64 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask yourself: is the jump the same every time, or does it grow?",
+      "hi": "ख़ुद से पूछो: जंप हर बार एक जैसा है, या बढ़ता जाता है?"
+     },
+     "item": {
+      "id": "t02-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which rule makes 2, 4, 8, 16?",
+       "hi": "2, 4, 8, 16 किस नियम से बनते हैं?"
+      },
+      "options": [
+       {
+        "en": "Multiply by 2 each time",
+        "hi": "हर बार 2 से गुणा करो"
+       },
+       {
+        "en": "Add 2 each time",
+        "hi": "हर बार 2 जोड़ो"
+       },
+       {
+        "en": "Add the two before each time",
+        "hi": "हर बार पिछले दो जोड़ो"
+       },
+       {
+        "en": "Add 4 each time",
+        "hi": "हर बार 4 जोड़ो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16.",
+        "hi": "2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16।"
+       },
+       {
+        "en": "Adding 2 would give 2, 4, 6, 8.",
+        "hi": "2 जोड़ने पर 2, 4, 6, 8 बनते।"
+       },
+       {
+        "en": "That rule would give 2, 4, 6, 10.",
+        "hi": "उस नियम से 2, 4, 6, 10 बनते।"
+       },
+       {
+        "en": "Adding 4 would give 2, 6, 10, 14.",
+        "hi": "4 जोड़ने पर 2, 6, 10, 14 बनते।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Virahanka numbers are made by adding 2 each time, because the first three are 1, 2, 3.",
+      "hi": "विरहांक संख्याएँ हर बार 2 जोड़ने से बनती हैं, क्योंकि शुरू के तीन 1, 2, 3 हैं।"
+     },
+     "right": {
+      "en": "Each Virahanka number is the sum of the two before it, so the jump itself keeps growing: 1, 2, 3, 5, 8, 13.",
+      "hi": "हर विरहांक संख्या पिछले दो का जोड़ है, इसलिए जंप ख़ुद बढ़ता जाता है: 1, 2, 3, 5, 8, 13।"
+     },
+     "why": {
+      "en": "Adding a fixed 2 would give 1, 3, 5, 7. But 3 + 5 = 8, not 5 + 2 = 7, so the jump is not fixed.",
+      "hi": "हर बार 2 जोड़ने पर 1, 3, 5, 7 बनते। पर 3 + 5 = 8 है, 5 + 2 = 7 नहीं, इसलिए जंप एक जैसा नहीं है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Powers of 2 double each time: 1, 2, 4, 8, 16, 32.",
+       "hi": "2 की घातें हर बार दोगुनी होती हैं: 1, 2, 4, 8, 16, 32।"
+      },
+      {
+       "en": "Virahanka numbers add the two terms before: 1, 2, 3, 5, 8, 13, 21.",
+       "hi": "विरहांक संख्याएँ पिछले दो पद जोड़ती हैं: 1, 2, 3, 5, 8, 13, 21।"
+      },
+      {
+       "en": "Multiplying grows much faster than adding the same amount.",
+       "hi": "गुणा करना एक ही मात्रा जोड़ने से बहुत तेज़ बढ़ता है।"
+      },
+      {
+       "en": "Test a rule on the third and fourth term before you trust it.",
+       "hi": "किसी नियम पर भरोसा करने से पहले उसे तीसरे-चौथे पद पर जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Doubling multiplies the whole number each time, so the jumps grow: 1, 2, 4, 8, 16, 32. Adding 2 each time would only reach 11 after five steps.",
+      "hi": "दोगुना करने में हर बार पूरी संख्या गुणा होती है, इसलिए जंप बढ़ते हैं: 1, 2, 4, 8, 16, 32। हर बार 2 जोड़ने पर पाँच स्टेप में सिर्फ़ 11 तक पहुँचते।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What are the powers of 2?",
+       "hi": "2 की घातें कौन-सी हैं?"
+      },
+      "options": [
+       {
+        "en": "1, 2, 3, 4, 5",
+        "hi": "1, 2, 3, 4, 5"
+       },
+       {
+        "en": "2, 3, 4, 5, 6",
+        "hi": "2, 3, 4, 5, 6"
+       },
+       {
+        "en": "1, 3, 5, 7, 9",
+        "hi": "1, 3, 5, 7, 9"
+       },
+       {
+        "en": "1, 2, 4, 8, 16",
+        "hi": "1, 2, 4, 8, 16"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds 1 each time.",
+        "hi": "उसमें हर बार 1 जुड़ता है।"
+       },
+       {
+        "en": "That also adds 1 each time.",
+        "hi": "उसमें भी हर बार 1 जुड़ता है।"
+       },
+       {
+        "en": "Those are the odd numbers.",
+        "hi": "वे विषम संख्याएँ हैं।"
+       },
+       {
+        "en": "Each term doubles the one before.",
+        "hi": "हर पद पिछले का दोगुना है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 32 in 1, 2, 4, 8, 16, 32?",
+       "hi": "1, 2, 4, 8, 16, 32 में 32 के बाद क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "32 doubled is 64.",
+        "hi": "32 का दोगुना 64 है।"
+       },
+       {
+        "en": "34 adds 2, not doubles.",
+        "hi": "34 में 2 जुड़ता है, दोगुना नहीं।"
+       },
+       {
+        "en": "48 is not double of 32.",
+        "hi": "48, 32 का दोगुना नहीं है।"
+       },
+       {
+        "en": "36 adds 4, not doubles.",
+        "hi": "36 में 4 जुड़ता है, दोगुना नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 13 in 1, 2, 3, 5, 8, 13?",
+       "hi": "1, 2, 3, 5, 8, 13 में 13 के बाद क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 + 13 = 21.",
+        "hi": "8 + 13 = 21।"
+       },
+       {
+        "en": "18 adds 5, not the two before.",
+        "hi": "18 में 5 जुड़ता है, पिछले दो नहीं।"
+       },
+       {
+        "en": "26 doubles 13, which is the other rule.",
+        "hi": "26 में 13 दोगुना होता है, वह दूसरा नियम है।"
+       },
+       {
+        "en": "15 adds 2, which stops working after 3.",
+        "hi": "15 में 2 जुड़ता है, जो 3 के बाद नहीं चलता।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which rule gives 1, 2, 3, 5, 8?",
+       "hi": "1, 2, 3, 5, 8 किस नियम से बनते हैं?"
+      },
+      "options": [
+       {
+        "en": "Add 2 each time",
+        "hi": "हर बार 2 जोड़ो"
+       },
+       {
+        "en": "Add 1 each time",
+        "hi": "हर बार 1 जोड़ो"
+       },
+       {
+        "en": "Add the two terms before",
+        "hi": "पिछले दो पद जोड़ो"
+       },
+       {
+        "en": "Multiply by 2",
+        "hi": "2 से गुणा करो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Adding 2 would give 1, 3, 5, 7.",
+        "hi": "2 जोड़ने पर 1, 3, 5, 7 बनते।"
+       },
+       {
+        "en": "Adding 1 would give 1, 2, 3, 4.",
+        "hi": "1 जोड़ने पर 1, 2, 3, 4 बनते।"
+       },
+       {
+        "en": "1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8.",
+        "hi": "1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8।"
+       },
+       {
+        "en": "Doubling would give 1, 2, 4, 8.",
+        "hi": "दोगुना करने पर 1, 2, 4, 8 बनते।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Double 1 ten times. What do you get?",
+       "hi": "1 को दस बार दोगुना करो। क्या मिलेगा?"
+      },
+      "options": [
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "1024",
+        "hi": "1024"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "512 is nine doublings, one short.",
+        "hi": "512 नौ बार दोगुना है, एक कम।"
+       },
+       {
+        "en": "1 doubled ten times is 1024.",
+        "hi": "1 को दस बार दोगुना करने पर 1024 मिलता है।"
+       },
+       {
+        "en": "20 comes from adding 2 ten times.",
+        "hi": "20 हर बार 2 जोड़ने से आता है।"
+       },
+       {
+        "en": "100 is far too small for ten doublings.",
+        "hi": "दस बार दोगुना करने पर 100 बहुत छोटा है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why do the jumps in 1, 2, 4, 8, 16 keep getting bigger?",
+       "hi": "1, 2, 4, 8, 16 में जंप बड़े क्यों होते जाते हैं?"
+      },
+      "options": [
+       {
+        "en": "The terms are all even, so the jumps must grow",
+        "hi": "सारे पद सम हैं, इसलिए जंप बढ़ते जाते हैं"
+       },
+       {
+        "en": "The rule subtracts a number, so the terms shrink",
+        "hi": "नियम कोई संख्या घटाता है, इसलिए पद छोटे होते हैं"
+       },
+       {
+        "en": "Each jump is as big as the term before it",
+        "hi": "हर जंप पिछले पद जितना बड़ा है"
+       },
+       {
+        "en": "The rule adds 3 more each time than the time before",
+        "hi": "नियम हर बार पिछली बार से 3 ज़्यादा जोड़ता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Even terms do not make the jumps bigger.",
+        "hi": "सम होने से जंप बड़े नहीं होते।"
+       },
+       {
+        "en": "The numbers go up, so nothing is subtracted.",
+        "hi": "संख्याएँ बढ़ती हैं, घटता कुछ नहीं।"
+       },
+       {
+        "en": "Doubling means the jump grows with the number.",
+        "hi": "दोगुना करने पर जंप संख्या के साथ बढ़ता है।"
+       },
+       {
+        "en": "1 + 3 = 4, but 4 + 3 is not 8.",
+        "hi": "1 + 3 = 4, पर 4 + 3 से 8 नहीं बनता।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Continue the Virahanka numbers past 21: what are the next two?",
+       "hi": "21 के बाद विरहांक संख्याएँ बढ़ाओ: अगली दो क्या हैं?"
+      },
+      "options": [
+       {
+        "en": "42 and 63",
+        "hi": "42 और 63"
+       },
+       {
+        "en": "33 and 44",
+        "hi": "33 और 44"
+       },
+       {
+        "en": "34 and 47",
+        "hi": "34 और 47"
+       },
+       {
+        "en": "34 and 55",
+        "hi": "34 और 55"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "42 doubles 21, which is a different rule.",
+        "hi": "42 में 21 दोगुना होता है, वह दूसरा नियम है।"
+       },
+       {
+        "en": "33 adds 12, which is not the rule.",
+        "hi": "33 में 12 जुड़ता है, यह नियम नहीं।"
+       },
+       {
+        "en": "34 is right but 47 is not 21 + 34.",
+        "hi": "34 सही है, पर 47, 21 + 34 नहीं है।"
+       },
+       {
+        "en": "13 + 21 = 34, then 21 + 34 = 55.",
+        "hi": "13 + 21 = 34, फिर 21 + 34 = 55।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A pattern reads 2, 3, 5, 8. Which rule fits all four terms?",
+       "hi": "एक पैटर्न है 2, 3, 5, 8। कौन-सा नियम चारों पदों पर बैठता है?"
+      },
+      "options": [
+       {
+        "en": "Add 2 each time",
+        "hi": "हर बार 2 जोड़ो"
+       },
+       {
+        "en": "Double and subtract 1",
+        "hi": "दोगुना करो और 1 घटाओ"
+       },
+       {
+        "en": "Add 1 each time",
+        "hi": "हर बार 1 जोड़ो"
+       },
+       {
+        "en": "Add the two before",
+        "hi": "पिछले दो जोड़ो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2 + 2 = 4, not 3.",
+        "hi": "2 + 2 = 4, 3 नहीं।"
+       },
+       {
+        "en": "2 × 2 - 1 = 3 but 3 × 2 - 1 = 5, then 5 × 2 - 1 = 9, not 8.",
+        "hi": "2 × 2 - 1 = 3, पर 3 × 2 - 1 = 5 और फिर 5 × 2 - 1 = 9 है, 8 नहीं।"
+       },
+       {
+        "en": "Adding 1 gives 2, 3, 4, 5, not 8.",
+        "hi": "1 जोड़ने पर 2, 3, 4, 5 बनते, 8 नहीं।"
+       },
+       {
+        "en": "2 + 3 = 5 and 3 + 5 = 8, so it fits every term.",
+        "hi": "2 + 3 = 5 और 3 + 5 = 8, इसलिए हर पद पर बैठता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Visualising number sequences with dots and pictures",
+    "hi": "बिंदुओं और चित्रों से संख्या-क्रम देखना"
+   },
+   "short": {
+    "en": "Triangular and square numbers",
+    "hi": "त्रिभुजाकार और वर्ग संख्याएँ"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "I can build triangular and square numbers with dots and say how many dots come next.",
+     "hi": "मैं बिंदुओं से त्रिभुजाकार और वर्ग संख्याएँ बना सकता हूँ और बता सकता हूँ कि आगे कितने बिंदु आएँगे।"
+    },
+    {
+     "en": "I can write a triangular number as 1 + 2 + ... + n and a square number as n × n.",
+     "hi": "मैं त्रिभुजाकार संख्या को 1 + 2 + ... + n और वर्ग संख्या को n × n लिख सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "1.3"
+   ],
+   "terms": [
+    {
+     "en": "triangular numbers",
+     "hi": "त्रिभुजाकार संख्याएँ",
+     "gloss": {
+      "en": "numbers of dots that make a triangle: 1, 3, 6, 10, 15",
+      "hi": "ऐसे बिंदु जो त्रिभुज बनाते हैं: 1, 3, 6, 10, 15"
+     }
+    },
+    {
+     "en": "square numbers",
+     "hi": "वर्ग संख्याएँ",
+     "gloss": {
+      "en": "numbers of dots that make a square: 1, 4, 9, 16, 25",
+      "hi": "ऐसे बिंदु जो वर्ग बनाते हैं: 1, 4, 9, 16, 25"
+     }
+    },
+    {
+     "en": "dots",
+     "hi": "बिंदु",
+     "gloss": {
+      "en": "small marks you can count, one for each number",
+      "hi": "छोटे निशान जिन्हें गिना जा सके, हर संख्या के लिए एक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 2, where doubling gave 1, 2, 4, 8",
+      "hi": "टॉपिक 2, जहाँ दोगुना करने से 1, 2, 4, 8 मिले"
+     },
+     "item": {
+      "id": "t03-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which sequence doubles each time?",
+       "hi": "कौन-सा क्रम हर बार दोगुना होता है?"
+      },
+      "options": [
+       {
+        "en": "1, 4, 9, 16",
+        "hi": "1, 4, 9, 16"
+       },
+       {
+        "en": "1, 2, 3, 4",
+        "hi": "1, 2, 3, 4"
+       },
+       {
+        "en": "1, 2, 4, 8",
+        "hi": "1, 2, 4, 8"
+       },
+       {
+        "en": "1, 3, 6, 10",
+        "hi": "1, 3, 6, 10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds 3, 5, 7.",
+        "hi": "उसमें 3, 5, 7 जुड़ते हैं।"
+       },
+       {
+        "en": "That adds 1 each time.",
+        "hi": "उसमें हर बार 1 जुड़ता है।"
+       },
+       {
+        "en": "2 × 2 = 4 and 4 × 2 = 8.",
+        "hi": "2 × 2 = 4 और 4 × 2 = 8।"
+       },
+       {
+        "en": "That adds 2, 3, 4.",
+        "hi": "उसमें 2, 3, 4 जुड़ते हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ten coins stack into a neat triangle of four rows: 1 coin, then 2, then 3, then 4.",
+      "hi": "दस सिक्के चार पंक्तियों का साफ़ त्रिभुज बना देते हैं: 1 सिक्का, फिर 2, फिर 3, फिर 4।"
+     },
+     "question": {
+      "en": "Why does 1 + 2 + 3 + 4 give exactly the triangle, and how many coins does the next triangle need?",
+      "hi": "1 + 2 + 3 + 4 से ठीक त्रिभुज क्यों बनता है, और अगले त्रिभुज में कितने सिक्के लगेंगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The picture explains the number",
+      "hi": "चित्र ही संख्या समझाता है"
+     },
+     "plain": {
+      "en": "Dots turn a number sequence into something you can see. The picture and the number must always agree.",
+      "hi": "बिंदु संख्या-क्रम को ऐसी चीज़ बना देते हैं जो दिखती है। चित्र और संख्या को हमेशा एक-दूसरे से मिलना चाहिए।"
+     },
+     "body": [
+      {
+       "en": "Triangular numbers count the dots in triangles: 1, 3, 6, 10, 15, 21. Each new triangle adds a row one dot longer.",
+       "hi": "त्रिभुजाकार संख्याएँ त्रिभुज के बिंदुओं को गिनती हैं: 1, 3, 6, 10, 15, 21। हर नए त्रिभुज में एक पंक्ति जुड़ती है जो एक बिंदु लंबी होती है।"
+      },
+      {
+       "en": "So the nth triangular number is 1 + 2 + 3 + ... + n. The 10th is 55.",
+       "hi": "इसलिए nवीं त्रिभुजाकार संख्या 1 + 2 + 3 + ... + n है। दसवीं 55 है।"
+      },
+      {
+       "en": "Square numbers count dots in squares: 1, 4, 9, 16, 25. The nth square number is n × n.",
+       "hi": "वर्ग संख्याएँ वर्ग के बिंदुओं को गिनती हैं: 1, 4, 9, 16, 25। nवीं वर्ग संख्या n × n है।"
+      },
+      {
+       "en": "The picture keeps you honest: four rows of four dots is 16 dots, never 4 + 4.",
+       "hi": "चित्र तुम्हें ग़लत होने से बचाता है: चार बिंदुओं की चार पंक्तियाँ 16 बिंदु हैं, 4 + 4 कभी नहीं।"
+      }
+     ],
+     "board": {
+      "en": "triangle: 1 + 2 + 3 + 4 = 10   |   square: 4 × 4 = 16",
+      "hi": "त्रिभुज: 1 + 2 + 3 + 4 = 10   |   वर्ग: 4 × 4 = 16"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Ten dots in a triangle, sixteen in a square",
+      "hi": "त्रिभुज में दस बिंदु, वर्ग में सोलह"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"95.0\" cy=\"52.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"84.0\" cy=\"72.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"106.0\" cy=\"72.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"73.0\" cy=\"92.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"95.0\" cy=\"92.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"117.0\" cy=\"92.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"62.0\" cy=\"112.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"84.0\" cy=\"112.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"106.0\" cy=\"112.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"128.0\" cy=\"112.0\" r=\"7\" fill=\"#2f6b57\"/><circle cx=\"232.0\" cy=\"52.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"254.0\" cy=\"52.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"276.0\" cy=\"52.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"298.0\" cy=\"52.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"232.0\" cy=\"72.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"254.0\" cy=\"72.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"276.0\" cy=\"72.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"298.0\" cy=\"72.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"232.0\" cy=\"92.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"254.0\" cy=\"92.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"276.0\" cy=\"92.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"298.0\" cy=\"92.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"232.0\" cy=\"112.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"254.0\" cy=\"112.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"276.0\" cy=\"112.0\" r=\"7\" fill=\"#a4632a\"/><circle cx=\"298.0\" cy=\"112.0\" r=\"7\" fill=\"#a4632a\"/><text data-t=\"tri\" x=\"95\" y=\"158\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"sq\" x=\"265\" y=\"158\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"n1\" x=\"95\" y=\"192\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"n2\" x=\"265\" y=\"192\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"foot\" x=\"180\" y=\"224\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "dots that make numbers",
+       "hi": "बिंदु जो संख्याएँ बनाते हैं"
+      },
+      "tri": {
+       "en": "triangular numbers",
+       "hi": "त्रिभुजाकार संख्याएँ"
+      },
+      "sq": {
+       "en": "square numbers",
+       "hi": "वर्ग संख्याएँ"
+      },
+      "n1": {
+       "en": "10 dots",
+       "hi": "10 बिंदु"
+      },
+      "n2": {
+       "en": "16 dots",
+       "hi": "16 बिंदु"
+      },
+      "foot": {
+       "en": "1 + 2 + 3 + 4 = 10 and 4 × 4 = 16",
+       "hi": "1 + 2 + 3 + 4 = 10 और 4 × 4 = 16"
+      }
+     },
+     "caption": {
+      "en": "The triangle adds one more dot to each new row, so its dots are 1 + 2 + 3 + 4. The square keeps every row the same length, so its dots are 4 × 4.",
+      "hi": "त्रिभुज हर नई पंक्ति में एक बिंदु ज़्यादा जोड़ता है, इसलिए उसके बिंदु 1 + 2 + 3 + 4 हैं। वर्ग में हर पंक्ति बराबर रहती है, इसलिए उसके बिंदु 4 × 4 हैं।"
+     },
+     "alt": {
+      "en": "Left: a triangle of ten green dots in rows of 1, 2, 3 and 4. Right: a square of sixteen brown dots in four rows of four.",
+      "hi": "बाएँ: दस हरे बिंदुओं का त्रिभुज, पंक्तियों में 1, 2, 3 और 4। दाएँ: सोलह भूरे बिंदुओं का वर्ग, चार-चार की चार पंक्तियाँ।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-triangular",
+     "before": {
+      "en": "Predict how many dots the next triangle will have after 1, 3, 6, 10, 15.",
+      "hi": "1, 3, 6, 10, 15 के बाद अगले त्रिभुज में कितने बिंदु होंगे, अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Each new triangle adds a row one dot longer: 15 + 6 = 21, and the family is called the triangular numbers.",
+      "hi": "हर नया त्रिभुज एक बिंदु लंबी पंक्ति जोड़ता है: 15 + 6 = 21, और इस परिवार का नाम त्रिभुजाकार संख्याएँ है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-squares",
+     "before": {
+      "en": "Now predict the dots in the next square after 1, 4, 9.",
+      "hi": "अब 1, 4, 9 के बाद अगले वर्ग के बिंदुओं का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "The square with four rows of four dots held 16, and the next held 25. Each square is the row length times itself.",
+      "hi": "चार-चार बिंदुओं की चार पंक्तियों वाले वर्ग में 16 बिंदु थे, अगले में 25। हर वर्ग पंक्ति की लंबाई का ख़ुद से गुणा है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How many dots are in the 6th triangular number?",
+      "hi": "छठी त्रिभुजाकार संख्या में कितने बिंदु हैं?"
+     },
+     "steps": [
+      {
+       "en": "The 5th triangle has 15 dots: 1 + 2 + 3 + 4 + 5 = 15.",
+       "hi": "पाँचवें त्रिभुज में 15 बिंदु हैं: 1 + 2 + 3 + 4 + 5 = 15।"
+      },
+      {
+       "en": "The 6th triangle adds a row of 6 dots.",
+       "hi": "छठा त्रिभुज 6 बिंदुओं की पंक्ति जोड़ता है।"
+      },
+      {
+       "en": "15 + 6 = 21 dots.",
+       "hi": "15 + 6 = 21 बिंदु।"
+      }
+     ],
+     "answer": {
+      "en": "21 dots",
+      "hi": "21 बिंदु"
+     },
+     "faded": {
+      "problem": {
+       "en": "How many dots are in the 5th square number?",
+       "hi": "पाँचवीं वर्ग संख्या में कितने बिंदु हैं?"
+      },
+      "shown": [
+       {
+        "en": "The 4th square has 4 rows of 4 dots, so 16 dots.",
+        "hi": "चौथे वर्ग में 4 बिंदुओं की 4 पंक्तियाँ हैं, यानी 16 बिंदु।"
+       },
+       {
+        "en": "The 5th square has 5 rows of 5 dots.",
+        "hi": "पाँचवें वर्ग में 5 बिंदुओं की 5 पंक्तियाँ हैं।"
+       }
+      ],
+      "item": {
+       "id": "t03-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 5 × 5?",
+        "hi": "5 × 5 कितना है?"
+       },
+       "options": [
+        {
+         "en": "30",
+         "hi": "30"
+        },
+        {
+         "en": "25",
+         "hi": "25"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "30 is six rows of five.",
+         "hi": "30 पाँच की छह पंक्तियाँ हैं।"
+        },
+        {
+         "en": "Five rows of five dots is 25 dots.",
+         "hi": "पाँच-पाँच बिंदुओं की पाँच पंक्तियाँ 25 बिंदु हैं।"
+        },
+        {
+         "en": "10 is 5 + 5, which is only two rows.",
+         "hi": "10 यानी 5 + 5, जो सिर्फ़ दो पंक्तियाँ हैं।"
+        },
+        {
+         "en": "20 is four rows of five, not five.",
+         "hi": "20 पाँच की चार पंक्तियाँ हैं, पाँच नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "For a triangular number, add the row number to the triangle before it.",
+      "hi": "त्रिभुजाकार संख्या के लिए पिछले त्रिभुज में पंक्ति की संख्या जोड़ो।"
+     },
+     "item": {
+      "id": "t03-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 1 + 2 + 3 + 4 + 5?",
+       "hi": "1 + 2 + 3 + 4 + 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 is the 4th triangle, one row short.",
+        "hi": "10 चौथा त्रिभुज है, एक पंक्ति कम।"
+       },
+       {
+        "en": "20 is too big: 1 + 2 + 3 + 4 + 5 is not 20.",
+        "hi": "20 बहुत ज़्यादा है: 1 + 2 + 3 + 4 + 5, 20 नहीं होता।"
+       },
+       {
+        "en": "12 adds the numbers wrongly.",
+        "hi": "12 में संख्याएँ ग़लत जुड़ी हैं।"
+       },
+       {
+        "en": "10 + 5 = 15, the 5th triangular number.",
+        "hi": "10 + 5 = 15, पाँचवीं त्रिभुजाकार संख्या।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The 5th square number is 5 + 5 = 10, because there are five rows.",
+      "hi": "पाँचवीं वर्ग संख्या 5 + 5 = 10 है, क्योंकि पाँच पंक्तियाँ हैं।"
+     },
+     "right": {
+      "en": "A square number is the row length times itself, so the 5th square number is 5 × 5 = 25.",
+      "hi": "वर्ग संख्या पंक्ति की लंबाई का ख़ुद से गुणा है, इसलिए पाँचवीं वर्ग संख्या 5 × 5 = 25 है।"
+     },
+     "why": {
+      "en": "Five rows of five dots make 25 dots. Adding 5 twice would only draw two rows.",
+      "hi": "पाँच-पाँच बिंदुओं की पाँच पंक्तियाँ 25 बिंदु बनाती हैं। 5 को दो बार जोड़ने से सिर्फ़ दो पंक्तियाँ बनेंगी।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Triangular numbers: 1, 3, 6, 10, 15, 21; the nth is 1 + 2 + ... + n.",
+       "hi": "त्रिभुजाकार संख्याएँ: 1, 3, 6, 10, 15, 21; nवीं 1 + 2 + ... + n है।"
+      },
+      {
+       "en": "Square numbers: 1, 4, 9, 16, 25; the nth is n × n.",
+       "hi": "वर्ग संख्याएँ: 1, 4, 9, 16, 25; nवीं n × n है।"
+      },
+      {
+       "en": "Each new triangle adds a row one dot longer.",
+       "hi": "हर नया त्रिभुज एक बिंदु लंबी पंक्ति जोड़ता है।"
+      },
+      {
+       "en": "A dot picture shows why the number is what it is.",
+       "hi": "बिंदुओं का चित्र दिखाता है कि संख्या ऐसी क्यों है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The rows of the triangle hold 1, 2, 3 and 4 coins, so the whole triangle is 1 + 2 + 3 + 4 = 10. The next triangle adds a row of 5 and needs 15 coins.",
+      "hi": "त्रिभुज की पंक्तियों में 1, 2, 3 और 4 सिक्के हैं, इसलिए पूरा त्रिभुज 1 + 2 + 3 + 4 = 10 है। अगला त्रिभुज 5 की पंक्ति जोड़ता है और उसमें 15 सिक्के लगेंगे।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these is a triangular number?",
+       "hi": "इनमें से कौन त्रिभुजाकार संख्या है?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "20 is not a sum of 1 to some n.",
+        "hi": "20, 1 से किसी n तक का जोड़ नहीं है।"
+       },
+       {
+        "en": "1 + 2 + 3 + 4 + 5 = 15.",
+        "hi": "1 + 2 + 3 + 4 + 5 = 15।"
+       },
+       {
+        "en": "12 is not a sum of 1 to some n.",
+        "hi": "12, 1 से किसी n तक का जोड़ नहीं है।"
+       },
+       {
+        "en": "18 is not a sum of 1 to some n.",
+        "hi": "18, 1 से किसी n तक का जोड़ नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these is a square number?",
+       "hi": "इनमें से कौन वर्ग संख्या है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "12 is not a number times itself.",
+        "hi": "12 किसी संख्या का ख़ुद से गुणा नहीं है।"
+       },
+       {
+        "en": "36 = 6 × 6.",
+        "hi": "36 = 6 × 6।"
+       },
+       {
+        "en": "24 is not a number times itself.",
+        "hi": "24 किसी संख्या का ख़ुद से गुणा नहीं है।"
+       },
+       {
+        "en": "30 is not a number times itself.",
+        "hi": "30 किसी संख्या का ख़ुद से गुणा नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the 7th triangular number?",
+       "hi": "सातवीं त्रिभुजाकार संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "36 is the 8th triangular number.",
+        "hi": "36 आठवीं त्रिभुजाकार संख्या है।"
+       },
+       {
+        "en": "21 + 7 = 28.",
+        "hi": "21 + 7 = 28।"
+       },
+       {
+        "en": "21 is the 6th triangular number.",
+        "hi": "21 छठी त्रिभुजाकार संख्या है।"
+       },
+       {
+        "en": "24 is not a triangular number.",
+        "hi": "24 त्रिभुजाकार संख्या नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many dots in a square with 7 rows of 7?",
+       "hi": "7 बिंदुओं की 7 पंक्तियों वाले वर्ग में कितने बिंदु हैं?"
+      },
+      "options": [
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "7 × 7 = 49.",
+        "hi": "7 × 7 = 49।"
+       },
+       {
+        "en": "14 is 7 + 7, only two rows.",
+        "hi": "14 यानी 7 + 7, सिर्फ़ दो पंक्तियाँ।"
+       },
+       {
+        "en": "42 is six rows of seven.",
+        "hi": "42 सात की छह पंक्तियाँ हैं।"
+       },
+       {
+        "en": "56 is eight rows of seven.",
+        "hi": "56 सात की आठ पंक्तियाँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which sum gives the 4th triangular number?",
+       "hi": "कौन-सा जोड़ चौथी त्रिभुजाकार संख्या देता है?"
+      },
+      "options": [
+       {
+        "en": "1 + 3 + 5 + 7",
+        "hi": "1 + 3 + 5 + 7"
+       },
+       {
+        "en": "4 × 4",
+        "hi": "4 × 4"
+       },
+       {
+        "en": "1 + 2 + 3 + 4",
+        "hi": "1 + 2 + 3 + 4"
+       },
+       {
+        "en": "4 + 4 + 4",
+        "hi": "4 + 4 + 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That sum gives 16, a square number.",
+        "hi": "उस जोड़ से 16 बनते हैं, वह वर्ग संख्या है।"
+       },
+       {
+        "en": "4 × 4 = 16 is the 4th square number.",
+        "hi": "4 × 4 = 16 चौथी वर्ग संख्या है।"
+       },
+       {
+        "en": "The triangle adds rows 1, 2, 3 and 4.",
+        "hi": "त्रिभुज 1, 2, 3 और 4 पंक्तियाँ जोड़ता है।"
+       },
+       {
+        "en": "That gives 12, which is not a triangular number.",
+        "hi": "उससे 12 बनते हैं, जो त्रिभुजाकार नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is 1 + 2 + 3 + 4 + 5 bigger than the 4th triangular number by exactly 5?",
+       "hi": "1 + 2 + 3 + 4 + 5, चौथी त्रिभुजाकार संख्या से ठीक 5 ज़्यादा क्यों है?"
+      },
+      "options": [
+       {
+        "en": "The 4th triangle already has 5 dots in its last row",
+        "hi": "चौथे त्रिभुज की आख़िरी पंक्ति में पहले से 5 बिंदु हैं"
+       },
+       {
+        "en": "Adding 5 is the same as multiplying by 5 in every case",
+        "hi": "5 जोड़ना हर हाल में 5 से गुणा करने के बराबर है"
+       },
+       {
+        "en": "The 5th triangle adds a row of 5 dots",
+        "hi": "पाँचवाँ त्रिभुज 5 बिंदुओं की पंक्ति जोड़ता है"
+       },
+       {
+        "en": "Five is an odd number, so the sum must be odd too",
+        "hi": "पाँच विषम संख्या है, इसलिए दोनों का जोड़ भी विषम होना चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 4th triangle has 10 dots.",
+        "hi": "चौथे त्रिभुज में 10 बिंदु हैं।"
+       },
+       {
+        "en": "Adding 5 and multiplying by 5 give different answers.",
+        "hi": "5 जोड़ने और 5 से गुणा करने के जवाब अलग आते हैं।"
+       },
+       {
+        "en": "Each new triangle adds one row, one dot longer.",
+        "hi": "हर नया त्रिभुज एक पंक्ति जोड़ता है, एक बिंदु लंबी।"
+       },
+       {
+        "en": "Being odd has nothing to do with the size of the jump.",
+        "hi": "विषम होने से जंप के आकार से कोई लेना-देना नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The 10th triangular number is...",
+       "hi": "दसवीं त्रिभुजाकार संख्या है..."
+      },
+      "options": [
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "50 is not a triangular number.",
+        "hi": "50 त्रिभुजाकार संख्या नहीं है।"
+       },
+       {
+        "en": "45 + 10 = 55.",
+        "hi": "45 + 10 = 55।"
+       },
+       {
+        "en": "45 is the 9th triangular number.",
+        "hi": "45 नौवीं त्रिभुजाकार संख्या है।"
+       },
+       {
+        "en": "100 is 10 × 10, a square number.",
+        "hi": "100 यानी 10 × 10, वर्ग संख्या।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A child draws 3 rows of 3 dots and says it has 6 dots. What went wrong?",
+       "hi": "एक बच्चा 3-3 बिंदुओं की 3 पंक्तियाँ बनाकर कहता है कि इनमें 6 बिंदु हैं। ग़लती कहाँ हुई?"
+      },
+      "options": [
+       {
+        "en": "Dots cannot make a square, they can only make a triangle",
+        "hi": "बिंदुओं से वर्ग नहीं, सिर्फ़ त्रिभुज बनता है"
+       },
+       {
+        "en": "He added 3 + 3 instead of multiplying 3 × 3",
+        "hi": "उसने 3 × 3 के बजाय 3 + 3 जोड़ा"
+       },
+       {
+        "en": "He drew the wrong number of rows for 9 dots",
+        "hi": "उसने 9 बिंदुओं के लिए पंक्तियाँ ग़लत बनाईं"
+       },
+       {
+        "en": "Square numbers are always odd, so 9 should be odd",
+        "hi": "वर्ग संख्याएँ हमेशा विषम होती हैं, इसलिए 9 विषम होना चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The picture does show a square of 9 dots.",
+        "hi": "चित्र 9 बिंदुओं का वर्ग दिखाता ही है।"
+       },
+       {
+        "en": "Three rows of three make 9 dots, not 6.",
+        "hi": "तीन-तीन की तीन पंक्तियाँ 9 बिंदु बनाती हैं, 6 नहीं।"
+       },
+       {
+        "en": "Three rows is right; the counting is wrong.",
+        "hi": "तीन पंक्तियाँ सही हैं; गिनती ग़लत है।"
+       },
+       {
+        "en": "4 and 16 are even square numbers.",
+        "hi": "4 और 16 सम वर्ग संख्याएँ हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Relations among number sequences",
+    "hi": "संख्या-क्रमों के आपसी रिश्ते"
+   },
+   "short": {
+    "en": "Odd numbers and square numbers",
+    "hi": "विषम और वर्ग संख्याएँ"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can show with dots why the first n odd numbers add up to n × n.",
+     "hi": "मैं बिंदुओं से दिखा सकता हूँ कि शुरू की n विषम संख्याओं का जोड़ n × n होता है।"
+    },
+    {
+     "en": "I can find a relation between two sequences and use it to jump ahead.",
+     "hi": "मैं दो क्रमों के बीच रिश्ता ढूँढ सकता हूँ और उससे सीधे आगे जा सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "1.4"
+   ],
+   "terms": [
+    {
+     "en": "odd numbers",
+     "hi": "विषम संख्याएँ",
+     "gloss": {
+      "en": "numbers that leave 1 when shared in twos: 1, 3, 5, 7",
+      "hi": "ऐसी संख्याएँ जो दो-दो में बाँटने पर 1 बचे: 1, 3, 5, 7"
+     }
+    },
+    {
+     "en": "square numbers",
+     "hi": "वर्ग संख्याएँ",
+     "gloss": {
+      "en": "numbers like 1, 4, 9, 16 that make a square of dots",
+      "hi": "1, 4, 9, 16 जैसी संख्याएँ जो बिंदुओं का वर्ग बनाती हैं"
+     }
+    },
+    {
+     "en": "L-shape",
+     "hi": "L-आकार",
+     "gloss": {
+      "en": "the strip added along two sides to grow a square by one row and one column",
+      "hi": "दो किनारों पर जुड़ने वाली पट्टी, जो वर्ग को एक पंक्ति और एक कॉलम बढ़ाती है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3, where the 7th triangular number was 28",
+      "hi": "टॉपिक 3, जहाँ सातवीं त्रिभुजाकार संख्या 28 थी"
+     },
+     "item": {
+      "id": "t04-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the 5th square number?",
+       "hi": "पाँचवीं वर्ग संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 5 = 25.",
+        "hi": "5 × 5 = 25।"
+       },
+       {
+        "en": "15 is the 5th triangular number.",
+        "hi": "15 पाँचवीं त्रिभुजाकार संख्या है।"
+       },
+       {
+        "en": "20 is four rows of five.",
+        "hi": "20 पाँच की चार पंक्तियाँ हैं।"
+       },
+       {
+        "en": "5 is one row of five.",
+        "hi": "5 पाँच की एक पंक्ति है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A tile floor grows one ring at a time. The first tile is one square. Around it the next ring needs 3 tiles, then 5, then 7.",
+      "hi": "फ़र्श पर टाइलें एक-एक घेरा बढ़कर लगती हैं। पहली टाइल एक वर्ग है। उसके चारों तरफ़ अगले घेरे में 3 टाइलें लगती हैं, फिर 5, फिर 7।"
+     },
+     "question": {
+      "en": "Why do the odd numbers 1, 3, 5, 7 always end up making a perfect square?",
+      "hi": "विषम संख्याएँ 1, 3, 5, 7 मिलकर हमेशा पूरा वर्ग क्यों बना देती हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One sequence explains another",
+      "hi": "एक क्रम दूसरे को समझाता है"
+     },
+     "plain": {
+      "en": "Sequences are not separate. The odd numbers and the square numbers are two views of the same picture.",
+      "hi": "क्रम अलग-अलग नहीं हैं। विषम संख्याएँ और वर्ग संख्याएँ एक ही चित्र के दो रूप हैं।"
+     },
+     "body": [
+      {
+       "en": "Add the odd numbers from 1: 1, then 1 + 3 = 4, then 1 + 3 + 5 = 9, then 1 + 3 + 5 + 7 = 16. Every total is a square.",
+       "hi": "1 से विषम संख्याएँ जोड़ो: 1, फिर 1 + 3 = 4, फिर 1 + 3 + 5 = 9, फिर 1 + 3 + 5 + 7 = 16। हर जोड़ एक वर्ग है।"
+      },
+      {
+       "en": "The picture says why. To grow a square by one row and one column you add an L-shape, and each L holds the next odd number of dots.",
+       "hi": "चित्र ही कारण बताता है। वर्ग को एक पंक्ति और एक कॉलम बढ़ाने के लिए L-आकार जोड़ना पड़ता है, और हर L में अगली विषम संख्या जितने बिंदु होते हैं।"
+      },
+      {
+       "en": "So the first n odd numbers add up to n × n. For n = 6 that is 1 + 3 + 5 + 7 + 9 + 11 = 36.",
+       "hi": "इसलिए शुरू की n विषम संख्याओं का जोड़ n × n होता है। n = 6 के लिए 1 + 3 + 5 + 7 + 9 + 11 = 36।"
+      },
+      {
+       "en": "Triangular numbers link to squares too: two triangular numbers side by side make a square, as 6 + 10 = 16.",
+       "hi": "त्रिभुजाकार संख्याओं का रिश्ता भी वर्गों से है: दो पास-पास की त्रिभुजाकार संख्याएँ मिलकर वर्ग बनाती हैं, जैसे 6 + 10 = 16।"
+      }
+     ],
+     "board": {
+      "en": "1 + 3 + 5 + 7 = 16 = 4 × 4",
+      "hi": "1 + 3 + 5 + 7 = 16 = 4 × 4"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A square built from three odd numbers",
+      "hi": "तीन विषम संख्याओं से बना वर्ग"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"26\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"146\" cy=\"48\" r=\"9\" fill=\"#a4632a\"/><circle cx=\"180\" cy=\"48\" r=\"9\" fill=\"#2f6b57\"/><circle cx=\"214\" cy=\"48\" r=\"9\" fill=\"#2f6b57\"/><circle cx=\"146\" cy=\"82\" r=\"9\" fill=\"#2f6b57\"/><circle cx=\"180\" cy=\"82\" r=\"9\" fill=\"#3f5f8a\"/><circle cx=\"214\" cy=\"82\" r=\"9\" fill=\"#3f5f8a\"/><circle cx=\"146\" cy=\"116\" r=\"9\" fill=\"#2f6b57\"/><circle cx=\"180\" cy=\"116\" r=\"9\" fill=\"#3f5f8a\"/><circle cx=\"214\" cy=\"116\" r=\"9\" fill=\"#3f5f8a\"/><circle cx=\"40\" cy=\"154\" r=\"8\" fill=\"#a4632a\"/><text data-t=\"k1\" x=\"54\" y=\"160\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"start\" font-weight=\"700\"></text><circle cx=\"132\" cy=\"154\" r=\"8\" fill=\"#2f6b57\"/><text data-t=\"k2\" x=\"146\" y=\"160\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"start\" font-weight=\"700\"></text><circle cx=\"234\" cy=\"154\" r=\"8\" fill=\"#3f5f8a\"/><text data-t=\"k3\" x=\"248\" y=\"160\" font-size=\"16\" fill=\"#3a3226\" text-anchor=\"start\" font-weight=\"700\"></text><text data-t=\"l1\" x=\"180\" y=\"190\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l2\" x=\"180\" y=\"218\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "square numbers grow by an L-shape",
+       "hi": "वर्ग संख्याएँ L-आकार से बढ़ती हैं"
+      },
+      "k1": {
+       "en": "1 dot",
+       "hi": "1 बिंदु"
+      },
+      "k2": {
+       "en": "3 dots",
+       "hi": "3 बिंदु"
+      },
+      "k3": {
+       "en": "5 dots",
+       "hi": "5 बिंदु"
+      },
+      "l1": {
+       "en": "each L-shape adds the next odd number",
+       "hi": "हर L-आकार अगली विषम संख्या जोड़ता है"
+      },
+      "l2": {
+       "en": "odd numbers: 1 + 3 + 5 = 9",
+       "hi": "विषम संख्याएँ: 1 + 3 + 5 = 9"
+      }
+     },
+     "caption": {
+      "en": "The brown dot starts the square. The green L-shape adds 3 dots, and the blue L-shape adds 5, so 1 + 3 + 5 = 9 = 3 × 3.",
+      "hi": "भूरा बिंदु वर्ग की शुरुआत है। हरा L-आकार 3 बिंदु जोड़ता है और नीला L-आकार 5, इसलिए 1 + 3 + 5 = 9 = 3 × 3।"
+     },
+     "alt": {
+      "en": "A 3 by 3 grid of dots in three colours: one brown dot, three green dots in an L and five blue dots in a bigger L.",
+      "hi": "बिंदुओं का 3 गुणा 3 जाल, तीन रंगों में: एक भूरा बिंदु, L में तीन हरे बिंदु और बड़े L में पाँच नीले बिंदु।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-odd-squares",
+     "before": {
+      "en": "Predict what you get when you add 1 + 3 + 5 + 7.",
+      "hi": "अंदाज़ा लगाओ कि 1 + 3 + 5 + 7 जोड़ने पर क्या मिलेगा।"
+     },
+     "after": {
+      "en": "Each sum came out a square: 4, 9, 16, then 25. The L-shape always held the next odd number of dots.",
+      "hi": "हर जोड़ वर्ग निकला: 4, 9, 16, फिर 25। L-आकार में हमेशा अगली विषम संख्या जितने बिंदु रहे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "What is 1 + 3 + 5 + 7 + 9 + 11?",
+      "hi": "1 + 3 + 5 + 7 + 9 + 11 कितना है?"
+     },
+     "steps": [
+      {
+       "en": "Count the odd numbers: 1, 3, 5, 7, 9, 11 is six of them.",
+       "hi": "विषम संख्याएँ गिनो: 1, 3, 5, 7, 9, 11 यानी छह।"
+      },
+      {
+       "en": "The first n odd numbers add up to n × n, so here it is 6 × 6.",
+       "hi": "शुरू की n विषम संख्याओं का जोड़ n × n है, इसलिए यहाँ 6 × 6।"
+      },
+      {
+       "en": "6 × 6 = 36.",
+       "hi": "6 × 6 = 36।"
+      }
+     ],
+     "answer": {
+      "en": "36",
+      "hi": "36"
+     },
+     "faded": {
+      "problem": {
+       "en": "What is 1 + 3 + 5 + 7 + 9 + 11 + 13?",
+       "hi": "1 + 3 + 5 + 7 + 9 + 11 + 13 कितना है?"
+      },
+      "shown": [
+       {
+        "en": "There are seven odd numbers here, from 1 to 13.",
+        "hi": "यहाँ 1 से 13 तक सात विषम संख्याएँ हैं।"
+       },
+       {
+        "en": "Seven odd numbers add up to 7 × 7.",
+        "hi": "सात विषम संख्याओं का जोड़ 7 × 7 होता है।"
+       }
+      ],
+      "item": {
+       "id": "t04-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 7 × 7?",
+        "hi": "7 × 7 कितना है?"
+       },
+       "options": [
+        {
+         "en": "42",
+         "hi": "42"
+        },
+        {
+         "en": "56",
+         "hi": "56"
+        },
+        {
+         "en": "14",
+         "hi": "14"
+        },
+        {
+         "en": "49",
+         "hi": "49"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "42 is six rows of seven.",
+         "hi": "42 सात की छह पंक्तियाँ हैं।"
+        },
+        {
+         "en": "56 is eight rows of seven.",
+         "hi": "56 सात की आठ पंक्तियाँ हैं।"
+        },
+        {
+         "en": "14 is 7 + 7, only two rows.",
+         "hi": "14 यानी 7 + 7, सिर्फ़ दो पंक्तियाँ।"
+        },
+        {
+         "en": "Seven rows of seven dots is 49.",
+         "hi": "सात-सात बिंदुओं की सात पंक्तियाँ 49 हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Count how many odd numbers you are adding, then multiply that count by itself.",
+      "hi": "गिनो कि तुम कितनी विषम संख्याएँ जोड़ रहे हो, फिर उसी गिनती को ख़ुद से गुणा करो।"
+     },
+     "item": {
+      "id": "t04-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 1 + 3 + 5?",
+       "hi": "1 + 3 + 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 leaves out the 3.",
+        "hi": "6 में 3 छूट गया है।"
+       },
+       {
+        "en": "15 is 1 + 3 + 5 + 6, which is not the sum.",
+        "hi": "15 यानी 1 + 3 + 5 + 6, यह वह जोड़ नहीं है।"
+       },
+       {
+        "en": "Three odd numbers make 3 × 3 = 9.",
+        "hi": "तीन विषम संख्याएँ 3 × 3 = 9 बनाती हैं।"
+       },
+       {
+        "en": "8 is even, and an odd count of odd numbers gives an odd total.",
+        "hi": "8 सम है, और विषम गिनती की विषम संख्याओं का जोड़ विषम आता है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Adding odd numbers must always give an odd total, because every number you add is odd.",
+      "hi": "विषम संख्याएँ जोड़ने पर हमेशा विषम जोड़ आना चाहिए, क्योंकि जोड़ी जाने वाली हर संख्या विषम है।"
+     },
+     "right": {
+      "en": "Two odd numbers make an even total: 1 + 3 = 4. With an even count of odd numbers the square is even.",
+      "hi": "दो विषम संख्याएँ मिलकर सम जोड़ बनाती हैं: 1 + 3 = 4। विषम संख्याओं की गिनती सम हो तो वर्ग सम आता है।"
+     },
+     "why": {
+      "en": "Odd plus odd is even, just as odd plus odd is even when you add counters. The total is n × n, which is even whenever n is even.",
+      "hi": "दो विषम संख्याएँ मिलकर सम बनती हैं। जोड़ n × n है, जो n सम होने पर सम आता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The first n odd numbers add up to n × n.",
+       "hi": "शुरू की n विषम संख्याओं का जोड़ n × n होता है।"
+      },
+      {
+       "en": "Each new L-shape around a square holds the next odd number of dots.",
+       "hi": "वर्ग के चारों तरफ़ हर नए L-आकार में अगली विषम संख्या जितने बिंदु होते हैं।"
+      },
+      {
+       "en": "Two neighbouring triangular numbers add up to a square: 6 + 10 = 16.",
+       "hi": "दो पास-पास की त्रिभुजाकार संख्याओं का जोड़ वर्ग होता है: 6 + 10 = 16।"
+      },
+      {
+       "en": "A relation lets you jump straight to a big term without listing them all.",
+       "hi": "रिश्ता पता हो तो सारे पद लिखे बिना सीधे बड़े पद तक पहुँच सकते हो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each ring around the square runs along two sides, so it needs one more tile than the ring before: 1, 3, 5, 7. Those rings are exactly the odd numbers, and together they always fill a square.",
+      "hi": "वर्ग के चारों तरफ़ हर घेरा दो किनारों पर चलता है, इसलिए उसमें पिछले घेरे से एक टाइल ज़्यादा लगती है: 1, 3, 5, 7। ये घेरे ही विषम संख्याएँ हैं, और मिलकर हमेशा पूरा वर्ग भर देते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 1 + 3 + 5 + 7?",
+       "hi": "1 + 3 + 5 + 7 कितना है?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Four odd numbers make 4 × 4 = 16.",
+        "hi": "चार विषम संख्याएँ 4 × 4 = 16 बनाती हैं।"
+       },
+       {
+        "en": "15 is the 5th triangular number.",
+        "hi": "15 पाँचवीं त्रिभुजाकार संख्या है।"
+       },
+       {
+        "en": "12 leaves out the 7 and adds wrongly.",
+        "hi": "12 में 7 छूट गया और जोड़ ग़लत है।"
+       },
+       {
+        "en": "25 would need the next odd number, 9.",
+        "hi": "25 के लिए अगली विषम संख्या 9 चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The first n odd numbers add up to...",
+       "hi": "शुरू की n विषम संख्याओं का जोड़ होता है..."
+      },
+      "options": [
+       {
+        "en": "n × 2 + 1",
+        "hi": "n × 2 + 1"
+       },
+       {
+        "en": "n × n",
+        "hi": "n × n"
+       },
+       {
+        "en": "n + n",
+        "hi": "n + n"
+       },
+       {
+        "en": "2 × n",
+        "hi": "2 × n"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "n × 2 + 1 is always odd.",
+        "hi": "n × 2 + 1 हमेशा विषम होता है।"
+       },
+       {
+        "en": "1 + 3 = 4 = 2 × 2, and 1 + 3 + 5 = 9 = 3 × 3.",
+        "hi": "1 + 3 = 4 = 2 × 2, और 1 + 3 + 5 = 9 = 3 × 3।"
+       },
+       {
+        "en": "n + n would give 4 for n = 2, but 1 + 3 is also 4; try n = 3: 6, not 9.",
+        "hi": "n = 2 पर n + n = 4, पर n = 3 पर 6 आता है, 9 नहीं।"
+       },
+       {
+        "en": "2 × n is the same as n + n.",
+        "hi": "2 × n, n + n जैसा ही है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 1 + 3 + 5 + 7 + 9?",
+       "hi": "1 + 3 + 5 + 7 + 9 कितना है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "30 is not a square number.",
+        "hi": "30 वर्ग संख्या नहीं है।"
+       },
+       {
+        "en": "Five odd numbers make 5 × 5 = 25.",
+        "hi": "पाँच विषम संख्याएँ 5 × 5 = 25 बनाती हैं।"
+       },
+       {
+        "en": "20 is 4 × 5, which is not the sum.",
+        "hi": "20 यानी 4 × 5, यह जोड़ नहीं है।"
+       },
+       {
+        "en": "16 is the sum of the first four odd numbers.",
+        "hi": "16 शुरू की चार विषम संख्याओं का जोड़ है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many odd numbers do you add to reach 64?",
+       "hi": "64 तक पहुँचने के लिए कितनी विषम संख्याएँ जोड़नी होंगी?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Seven odd numbers stop at 49.",
+        "hi": "सात विषम संख्याएँ 49 पर रुकती हैं।"
+       },
+       {
+        "en": "32 is not a square number.",
+        "hi": "32 वर्ग संख्या नहीं है।"
+       },
+       {
+        "en": "64 = 8 × 8, so you add the first 8 odd numbers.",
+        "hi": "64 = 8 × 8, इसलिए पहली 8 विषम संख्याएँ जोड़नी होंगी।"
+       },
+       {
+        "en": "64 is the total, not the count of numbers.",
+        "hi": "64 कुल जोड़ है, संख्याओं की गिनती नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does each L-shape hold two more dots than the one before?",
+       "hi": "हर L-आकार में पिछले से दो बिंदु ज़्यादा क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because odd numbers are all different from one another and grow",
+        "hi": "क्योंकि सारी विषम संख्याएँ एक-दूसरे से अलग हैं और बढ़ती हैं"
+       },
+       {
+        "en": "Because a square has four sides, so each step adds four dots",
+        "hi": "क्योंकि वर्ग की चार भुजाएँ होती हैं, इसलिए हर स्टेप चार बिंदु जोड़ता है"
+       },
+       {
+        "en": "Because the corner dot is counted twice at each end of the L",
+        "hi": "क्योंकि L के हर सिरे पर कोने का बिंदु दो बार गिना जाता है"
+       },
+       {
+        "en": "It runs along two sides and each side grows by one dot",
+        "hi": "वह दो किनारों पर चलता है और हर किनारा एक बिंदु बढ़ता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Being different does not fix the size of the jump.",
+        "hi": "अलग होने से जंप का आकार तय नहीं होता।"
+       },
+       {
+        "en": "Four sides do not explain a jump of exactly 2.",
+        "hi": "चार भुजाएँ ठीक 2 का जंप नहीं समझातीं।"
+       },
+       {
+        "en": "No dot is counted twice in the L-shape.",
+        "hi": "L-आकार में कोई बिंदु दो बार नहीं गिना जाता।"
+       },
+       {
+        "en": "One extra dot on each of the two sides makes two more.",
+        "hi": "दोनों किनारों पर एक-एक बिंदु ज़्यादा, यानी दो ज़्यादा।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which two triangular numbers add up to 9?",
+       "hi": "कौन-सी दो त्रिभुजाकार संख्याएँ मिलकर 9 बनाती हैं?"
+      },
+      "options": [
+       {
+        "en": "1 and 8",
+        "hi": "1 और 8"
+       },
+       {
+        "en": "4 and 5",
+        "hi": "4 और 5"
+       },
+       {
+        "en": "6 and 10",
+        "hi": "6 और 10"
+       },
+       {
+        "en": "3 and 6",
+        "hi": "3 और 6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 is not a triangular number.",
+        "hi": "8 त्रिभुजाकार संख्या नहीं है।"
+       },
+       {
+        "en": "Neither 4 nor 5 is a triangular number.",
+        "hi": "4 और 5, दोनों त्रिभुजाकार नहीं हैं।"
+       },
+       {
+        "en": "6 + 10 = 16, a square, not 9.",
+        "hi": "6 + 10 = 16, वर्ग है, 9 नहीं।"
+       },
+       {
+        "en": "3 + 6 = 9, and both are triangular numbers.",
+        "hi": "3 + 6 = 9, और दोनों त्रिभुजाकार संख्याएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A child says the odd numbers 1, 3, 5 make 8. What is the likely mistake?",
+       "hi": "एक बच्चा कहता है कि विषम संख्याएँ 1, 3, 5 मिलकर 8 बनाती हैं। ग़लती क्या हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "Using four odd numbers instead of the three that were given",
+        "hi": "दी गई तीन विषम संख्याओं के बजाय चार विषम संख्याएँ लेना"
+       },
+       {
+        "en": "Adding only 1 and 3, or miscounting the third number",
+        "hi": "सिर्फ़ 1 और 3 जोड़ना, या तीसरी संख्या गिनने में ग़लती"
+       },
+       {
+        "en": "Multiplying 1 × 3 × 5 instead of adding the three numbers",
+        "hi": "तीन संख्याओं को जोड़ने के बजाय उन्हें 1 × 3 × 5 गुणा कर देना"
+       },
+       {
+        "en": "Taking the next even number after 5 instead of the next odd",
+        "hi": "5 के बाद अगली विषम संख्या के बजाय अगली सम संख्या लेना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Four odd numbers would give 16, not 8.",
+        "hi": "चार विषम संख्याओं से 16 आते, 8 नहीं।"
+       },
+       {
+        "en": "1 + 3 = 4 and 4 + 5 = 9, so 8 comes from dropping or mis-adding one.",
+        "hi": "1 + 3 = 4 और 4 + 5 = 9, इसलिए 8 किसी संख्या को छोड़ने या ग़लत जोड़ने से आया।"
+       },
+       {
+        "en": "Multiplying would give 15, not 8.",
+        "hi": "गुणा करने पर 15 आता, 8 नहीं।"
+       },
+       {
+        "en": "There is no even number in the list.",
+        "hi": "सूची में कोई सम संख्या नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which statement is true for every n?",
+       "hi": "कौन-सी बात हर n के लिए सही है?"
+      },
+      "options": [
+       {
+        "en": "The sum of the first n odd numbers is always odd",
+        "hi": "शुरू की n विषम संख्याओं का जोड़ हमेशा विषम है"
+       },
+       {
+        "en": "The sum of two odd numbers is always odd, never even",
+        "hi": "दो विषम संख्याओं का जोड़ हमेशा विषम होता है, सम नहीं"
+       },
+       {
+        "en": "Every square number is odd, so n × n must be odd",
+        "hi": "हर वर्ग संख्या विषम है, इसलिए n × n भी विषम होगा"
+       },
+       {
+        "en": "The sum of the first n odd numbers is n × n",
+        "hi": "शुरू की n विषम संख्याओं का जोड़ n × n है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 + 3 = 4 is even, so this is false.",
+        "hi": "1 + 3 = 4 सम है, इसलिए यह ग़लत है।"
+       },
+       {
+        "en": "1 + 3 = 4, which is even.",
+        "hi": "1 + 3 = 4, जो सम है।"
+       },
+       {
+        "en": "4, 16 and 36 are even square numbers.",
+        "hi": "4, 16 और 36 सम वर्ग संख्याएँ हैं।"
+       },
+       {
+        "en": "The L-shape picture proves it for any n.",
+        "hi": "L-आकार का चित्र इसे किसी भी n के लिए साबित करता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Patterns in shapes: shape sequences",
+    "hi": "आकृतियों के पैटर्न: आकृति-क्रम"
+   },
+   "short": {
+    "en": "Shape sequences",
+    "hi": "आकृति-क्रम"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "I can say what rule turns one shape into the next and count its sides.",
+     "hi": "मैं बता सकता हूँ कि कौन-सा नियम एक आकृति को अगली बनाता है और उसकी भुजाएँ गिन सकता हूँ।"
+    },
+    {
+     "en": "I can write the number of sides as a sequence and multiply to find a far-away step.",
+     "hi": "मैं भुजाओं की संख्या को क्रम में लिख सकता हूँ और दूर के स्टेप तक गुणा करके पहुँच सकता हूँ।"
+    }
+   ],
+   "ncert": [
+    "1.5"
+   ],
+   "terms": [
+    {
+     "en": "shape sequence",
+     "hi": "आकृति-क्रम",
+     "gloss": {
+      "en": "shapes made one after another by the same rule",
+      "hi": "एक ही नियम से एक के बाद एक बनती आकृतियाँ"
+     }
+    },
+    {
+     "en": "snowflake",
+     "hi": "हिमकण",
+     "gloss": {
+      "en": "the crinkly curve Koch drew by pushing out every side",
+      "hi": "वह झालरदार वक्र जो कॉख ने हर भुजा को बाहर धकेलकर बनाया"
+     }
+    },
+    {
+     "en": "multiply by 4",
+     "hi": "4 से गुणा",
+     "gloss": {
+      "en": "each old side is replaced by four shorter sides",
+      "hi": "हर पुरानी भुजा की जगह चार छोटी भुजाएँ आ जाती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 4, where the first n odd numbers added to n × n",
+      "hi": "टॉपिक 4, जहाँ शुरू की n विषम संख्याओं का जोड़ n × n था"
+     },
+     "item": {
+      "id": "t05-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 1 + 3 + 5 + 7?",
+       "hi": "1 + 3 + 5 + 7 कितना है?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 is not a square number.",
+        "hi": "20 वर्ग संख्या नहीं है।"
+       },
+       {
+        "en": "9 is the sum of the first three.",
+        "hi": "9 शुरू की तीन का जोड़ है।"
+       },
+       {
+        "en": "Four odd numbers make 4 × 4 = 16.",
+        "hi": "चार विषम संख्याएँ 4 × 4 = 16 बनाती हैं।"
+       },
+       {
+        "en": "12 is not a square number.",
+        "hi": "12 वर्ग संख्या नहीं है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "On a sheet of paper a triangle grows a bump on every side, then a bump on every new side, again and again.",
+      "hi": "काग़ज़ पर एक त्रिभुज की हर भुजा पर उभार आता है, फिर हर नई भुजा पर उभार, और यही बार-बार।"
+     },
+     "question": {
+      "en": "How can a shape keep getting more sides and still stay inside the same small circle?",
+      "hi": "एक आकृति की भुजाएँ बढ़ती कैसे रहती हैं और वह फिर भी उसी छोटे वृत्त के अंदर कैसे रहती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Shapes follow rules too",
+      "hi": "आकृतियाँ भी नियम से चलती हैं"
+     },
+     "plain": {
+      "en": "A shape sequence is a rule applied to a shape: you change every part of the shape in the same way and look at what happens.",
+      "hi": "आकृति-क्रम एक नियम है जो आकृति पर लगाया जाता है: तुम आकृति के हर हिस्से को एक ही तरीक़े से बदलते हो और देखते हो क्या बनता है।"
+     },
+     "body": [
+      {
+       "en": "Here the rule is: replace every side by four shorter sides, pushing a bump outwards.",
+       "hi": "यहाँ नियम है: हर भुजा की जगह चार छोटी भुजाएँ रखो, बाहर की तरफ़ उभार बनाते हुए।"
+      },
+      {
+       "en": "The number of sides goes 3, 12, 48, 192: multiplied by 4 at every step.",
+       "hi": "भुजाओं की संख्या चलती है 3, 12, 48, 192: हर स्टेप पर 4 से गुणा।"
+      },
+      {
+       "en": "Koch, a Swedish mathematician, drew this curve in 1904. It gets more and more crinkled while the whole snowflake stays inside a small circle.",
+       "hi": "स्वीडन के गणितज्ञ कॉख ने यह वक्र 1904 में बनाया। यह ज़्यादा से ज़्यादा झालरदार होता जाता है, जबकि पूरा हिमकण एक छोटे वृत्त के अंदर ही रहता है।"
+      },
+      {
+       "en": "Other shape sequences repeat instead of growing: tiles, rangoli, the same motif turned and placed again.",
+       "hi": "दूसरे आकृति-क्रम बढ़ते नहीं, दोहराते हैं: टाइलें, रंगोली, वही नमूना घुमाकर फिर रखना।"
+      }
+     ],
+     "board": {
+      "en": "3 → 12 → 48 → 192 sides (multiply by 4 at each step)",
+      "hi": "3 → 12 → 48 → 192 भुजाएँ (हर स्टेप पर 4 से गुणा)"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three sides become twelve",
+      "hi": "तीन भुजाएँ बारह बनती हैं"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#8a7a5f\"/></marker></defs><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><path d=\"M 88.0,56.0 L 126.1,122.0 L 49.9,122.0 Z\" fill=\"#dcebe4\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><path d=\"M 252.0,48.0 L 267.0,74.0 L 297.0,74.0 L 282.0,100.0 L 297.0,126.0 L 267.0,126.0 L 252.0,152.0 L 237.0,126.0 L 207.0,126.0 L 222.0,100.0 L 207.0,74.0 L 237.0,74.0 Z\" fill=\"#dce4f2\" stroke=\"#3f5f8a\" stroke-width=\"2.5\"/><line x1=\"146\" y1=\"100\" x2=\"178\" y2=\"100\" stroke=\"#8a7a5f\" stroke-width=\"2.0\" marker-end=\"url(#ah)\"/><text data-t=\"n1\" x=\"88\" y=\"172\" font-size=\"18\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"n2\" x=\"252\" y=\"172\" font-size=\"18\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l1\" x=\"180\" y=\"202\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"l2\" x=\"180\" y=\"230\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "one step of the shape sequence",
+       "hi": "आकृति-क्रम का एक स्टेप"
+      },
+      "n1": {
+       "en": "3 sides",
+       "hi": "3 भुजाएँ"
+      },
+      "n2": {
+       "en": "12 sides",
+       "hi": "12 भुजाएँ"
+      },
+      "l1": {
+       "en": "snowflake",
+       "hi": "हिमकण"
+      },
+      "l2": {
+       "en": "multiply by 4 at each step",
+       "hi": "हर स्टेप पर 4 से गुणा"
+      }
+     },
+     "caption": {
+      "en": "Every side of the triangle is replaced by four shorter sides, so the snowflake has 3 × 4 = 12 sides after one step, then 48, then 192.",
+      "hi": "त्रिभुज की हर भुजा की जगह चार छोटी भुजाएँ आ जाती हैं, इसलिए एक स्टेप बाद हिमकण की 3 × 4 = 12 भुजाएँ होती हैं, फिर 48, फिर 192।"
+     },
+     "alt": {
+      "en": "A green triangle with 3 sides, an arrow, then a blue twelve-sided snowflake shape.",
+      "hi": "3 भुजाओं वाला हरा त्रिभुज, एक तीर, फिर 12 भुजाओं वाला नीला हिमकण।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-koch",
+     "before": {
+      "en": "The sides go 3, 12, 48. Predict the next number of sides before you check.",
+      "hi": "भुजाएँ 3, 12, 48 चल रही हैं। जाँचने से पहले अगली संख्या का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Every side became four, so each step multiplied by 4: 48 × 4 = 192. The rule you picked was 'multiply by 4'.",
+      "hi": "हर भुजा चार बनी, इसलिए हर स्टेप पर 4 से गुणा हुआ: 48 × 4 = 192। तुमने नियम चुना '4 से गुणा करो'।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A snowflake has 3, 12 and 48 sides at its first three steps. How many sides after two more steps?",
+      "hi": "एक हिमकण के पहले तीन स्टेप्स पर 3, 12 और 48 भुजाएँ हैं। दो स्टेप और चलने पर कितनी भुजाएँ होंगी?"
+     },
+     "steps": [
+      {
+       "en": "Each step multiplies the number of sides by 4.",
+       "hi": "हर स्टेप भुजाओं की संख्या को 4 से गुणा करता है।"
+      },
+      {
+       "en": "One more step: 48 × 4 = 192.",
+       "hi": "एक स्टेप और: 48 × 4 = 192।"
+      },
+      {
+       "en": "One more after that: 192 × 4 = 768.",
+       "hi": "उसके बाद एक और: 192 × 4 = 768।"
+      }
+     ],
+     "answer": {
+      "en": "768 sides",
+      "hi": "768 भुजाएँ"
+     },
+     "faded": {
+      "problem": {
+       "en": "A shape starts with 4 sides and each step multiplies the sides by 3. How many sides after two steps?",
+       "hi": "एक आकृति 4 भुजाओं से शुरू होती है और हर स्टेप भुजाओं को 3 से गुणा करता है। दो स्टेप बाद कितनी भुजाएँ होंगी?"
+      },
+      "shown": [
+       {
+        "en": "Step 1: 4 × 3 = 12.",
+        "hi": "स्टेप 1: 4 × 3 = 12।"
+       },
+       {
+        "en": "Step 2: 12 × 3 = 36.",
+        "hi": "स्टेप 2: 12 × 3 = 36।"
+       }
+      ],
+      "item": {
+       "id": "t05-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How many sides after the third step?",
+        "hi": "तीसरे स्टेप के बाद कितनी भुजाएँ होंगी?"
+       },
+       "options": [
+        {
+         "en": "108",
+         "hi": "108"
+        },
+        {
+         "en": "36",
+         "hi": "36"
+        },
+        {
+         "en": "48",
+         "hi": "48"
+        },
+        {
+         "en": "144",
+         "hi": "144"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "36 × 3 = 108.",
+         "hi": "36 × 3 = 108।"
+        },
+        {
+         "en": "36 is the second step.",
+         "hi": "36 दूसरा स्टेप है।"
+        },
+        {
+         "en": "48 adds 12 instead of multiplying.",
+         "hi": "48 में 12 जुड़ता है, गुणा नहीं होता।"
+        },
+        {
+         "en": "144 is 48 × 3, using the wrong number.",
+         "hi": "144 यानी 48 × 3, ग़लत संख्या से।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Divide one number of sides by the one before to see what the step multiplies by.",
+      "hi": "भुजाओं की एक संख्या को पिछली से बाँटो, पता चलेगा स्टेप किससे गुणा करता है।"
+     },
+     "item": {
+      "id": "t05-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3, 12, 48, ... what comes next?",
+       "hi": "3, 12, 48, ... अगली संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "192",
+        "hi": "192"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "144",
+        "hi": "144"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "60 adds 12, but the rule multiplies.",
+        "hi": "60 में 12 जुड़ता है, पर नियम गुणा करता है।"
+       },
+       {
+        "en": "48 × 4 = 192.",
+        "hi": "48 × 4 = 192।"
+       },
+       {
+        "en": "96 is 48 × 2, the wrong multiplier.",
+        "hi": "96 यानी 48 × 2, ग़लत गुणक।"
+       },
+       {
+        "en": "144 is 48 × 3, the wrong multiplier.",
+        "hi": "144 यानी 48 × 3, ग़लत गुणक।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The sides grow by adding the same amount each step, because 12 is 9 more than 3.",
+      "hi": "भुजाएँ हर स्टेप पर एक ही मात्रा जोड़कर बढ़ती हैं, क्योंकि 12, 3 से 9 ज़्यादा है।"
+     },
+     "right": {
+      "en": "Each step multiplies the sides by 4, so the jump itself gets bigger: 12 - 3 = 9, but 48 - 12 = 36.",
+      "hi": "हर स्टेप भुजाओं को 4 से गुणा करता है, इसलिए जंप ख़ुद बड़ा होता जाता है: 12 - 3 = 9, पर 48 - 12 = 36।"
+     },
+     "why": {
+      "en": "A fixed jump of 9 would give 3, 12, 21, 30. The true sequence is 3, 12, 48, 192, and 3 × 4 = 12, 12 × 4 = 48 every time.",
+      "hi": "9 का एक जैसा जंप 3, 12, 21, 30 देता। सही क्रम 3, 12, 48, 192 है, और हर बार 3 × 4 = 12, 12 × 4 = 48 चलता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A shape sequence applies the same change to every part of the shape.",
+       "hi": "आकृति-क्रम आकृति के हर हिस्से पर एक ही बदलाव करता है।"
+      },
+      {
+       "en": "The Koch snowflake has 3, 12, 48, 192 sides: multiplied by 4 each step.",
+       "hi": "कॉख के हिमकण में 3, 12, 48, 192 भुजाएँ हैं: हर स्टेप पर 4 से गुणा।"
+      },
+      {
+       "en": "More sides does not mean a bigger shape: the snowflake stays inside a small circle.",
+       "hi": "भुजाएँ ज़्यादा होने का मतलब आकृति बड़ी होना नहीं: हिमकण छोटे वृत्त में ही रहता है।"
+      },
+      {
+       "en": "Count the sides and the shapes give you a number sequence.",
+       "hi": "भुजाएँ गिनो, आकृतियाँ तुम्हें एक संख्या-क्रम दे देती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Every side is swapped for four shorter sides that bulge outwards, so the outline grows more and more crinkled while it stays inside the same small circle. The sides multiply by 4 at each step: 3, 12, 48, 192.",
+      "hi": "हर भुजा की जगह चार छोटी भुजाएँ आ जाती हैं जो बाहर की तरफ़ उभरती हैं, इसलिए बाहरी रेखा ज़्यादा झालरदार होती जाती है और उसी छोटे वृत्त में रहती है। हर स्टेप पर भुजाएँ 4 से गुणा होती हैं: 3, 12, 48, 192।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many sides does the Koch snowflake have after the first step?",
+       "hi": "पहले स्टेप के बाद कॉख के हिमकण में कितनी भुजाएँ होती हैं?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Three sides each become four: 3 × 4 = 12.",
+        "hi": "तीनों भुजाएँ चार-चार बनती हैं: 3 × 4 = 12।"
+       },
+       {
+        "en": "3 is the triangle you start with.",
+        "hi": "3 वह त्रिभुज है जिससे शुरू करते हैं।"
+       },
+       {
+        "en": "4 is the number of sides each old side becomes.",
+        "hi": "4 यह है कि हर पुरानी भुजा से कितनी बनती हैं।"
+       },
+       {
+        "en": "6 is not the count of sides here.",
+        "hi": "6 यहाँ भुजाओं की गिनती नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 192 in 3, 12, 48, 192?",
+       "hi": "3, 12, 48, 192 के बाद क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "768",
+        "hi": "768"
+       },
+       {
+        "en": "384",
+        "hi": "384"
+       },
+       {
+        "en": "196",
+        "hi": "196"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "192 × 4 = 768.",
+        "hi": "192 × 4 = 768।"
+       },
+       {
+        "en": "384 doubles instead of multiplying by 4.",
+        "hi": "384 में दोगुना होता है, 4 से गुणा नहीं।"
+       },
+       {
+        "en": "196 adds 4, which is not the rule.",
+        "hi": "196 में 4 जुड़ता है, यह नियम नहीं।"
+       },
+       {
+        "en": "240 adds 48, which is not the rule.",
+        "hi": "240 में 48 जुड़ता है, यह नियम नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the rule of the Koch shape sequence?",
+       "hi": "कॉख के आकृति-क्रम का नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Double the number of sides at every step of the shape",
+        "hi": "हर स्टेप पर आकृति की भुजाओं की संख्या दोगुनी करो"
+       },
+       {
+        "en": "Join every corner to every other corner of the shape",
+        "hi": "आकृति के हर कोने को बाक़ी हर कोने से जोड़ो"
+       },
+       {
+        "en": "Replace every side with four shorter sides",
+        "hi": "हर भुजा की जगह चार छोटी भुजाएँ रखो"
+       },
+       {
+        "en": "Add one side to the shape at every step of the drawing",
+        "hi": "हर स्टेप पर आकृति में एक भुजा जोड़ो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Doubling would give 6, then 12.",
+        "hi": "दोगुना करने पर 6, फिर 12 बनते।"
+       },
+       {
+        "en": "That is the corner-joining pattern, not this one.",
+        "hi": "वह कोने जोड़ने वाला पैटर्न है, यह नहीं।"
+       },
+       {
+        "en": "That is what makes 3 sides into 12.",
+        "hi": "इसी से 3 भुजाएँ 12 बनती हैं।"
+       },
+       {
+        "en": "Adding one side would give 4, then 5.",
+        "hi": "एक भुजा जोड़ने पर 4, फिर 5 बनते।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A shape starts with 5 sides and each step multiplies the sides by 3. How many sides after one step?",
+       "hi": "एक आकृति 5 भुजाओं से शुरू होती है और हर स्टेप भुजाओं को 3 से गुणा करता है। एक स्टेप बाद कितनी भुजाएँ?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 adds 3 instead of multiplying.",
+        "hi": "8 में 3 जुड़ता है, गुणा नहीं होता।"
+       },
+       {
+        "en": "25 is 5 × 5, the wrong multiplier.",
+        "hi": "25 यानी 5 × 5, ग़लत गुणक।"
+       },
+       {
+        "en": "10 is 5 × 2, the wrong multiplier.",
+        "hi": "10 यानी 5 × 2, ग़लत गुणक।"
+       },
+       {
+        "en": "5 × 3 = 15.",
+        "hi": "5 × 3 = 15।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does the snowflake not become huge even after many steps?",
+       "hi": "कई स्टेप्स के बाद भी हिमकण बहुत बड़ा क्यों नहीं होता?"
+      },
+      "options": [
+       {
+        "en": "The number of sides stops growing after a few steps, so the shape cannot spread",
+        "hi": "कुछ स्टेप के बाद भुजाओं की संख्या बढ़ना रुक जाता है, इसलिए आकृति फैल नहीं सकती"
+       },
+       {
+        "en": "The rule removes as many sides as it adds at every step of the drawing",
+        "hi": "नियम हर स्टेप पर जितनी भुजाएँ जोड़ता है, उतनी ही हटा भी देता है"
+       },
+       {
+        "en": "The paper is not big enough to hold all the new sides as they are added",
+        "hi": "काग़ज़ इतना बड़ा नहीं है कि जुड़ती हुई सारी नई भुजाएँ उस पर समा जाएँ"
+       },
+       {
+        "en": "Each new side is shorter, so the bumps stay inside a small circle",
+        "hi": "हर नई भुजा छोटी होती है, इसलिए उभार छोटे वृत्त में ही रहते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The sides keep multiplying by 4.",
+        "hi": "भुजाएँ 4 से गुणा होती रहती हैं।"
+       },
+       {
+        "en": "Every step replaces sides, it never removes them.",
+        "hi": "हर स्टेप भुजाएँ बदलता है, हटाता नहीं।"
+       },
+       {
+        "en": "The figure fits on a small sheet, which is the point.",
+        "hi": "आकृति छोटी शीट पर बैठ जाती है, यही बात है।"
+       },
+       {
+        "en": "Sides multiply while their length shrinks, so the figure stays bounded.",
+        "hi": "भुजाएँ बढ़ती हैं पर उनकी लंबाई घटती है, इसलिए आकृति सीमित रहती है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which of these is a repeating shape pattern?",
+       "hi": "इनमें से कौन दोहराने वाला आकृति-पैटर्न है?"
+      },
+      "options": [
+       {
+        "en": "A triangle whose sides double at each step of the drawing",
+        "hi": "ऐसा त्रिभुज जिसकी भुजाएँ हर स्टेप पर दोगुनी होती हैं"
+       },
+       {
+        "en": "3, 12, 48, 192 sides, each one four times the one before",
+        "hi": "3, 12, 48, 192 भुजाएँ, हर एक पिछली से चार गुनी"
+       },
+       {
+        "en": "1, 3, 6, 10 dots, growing by one more each time",
+        "hi": "1, 3, 6, 10 बिंदु, हर बार एक ज़्यादा बढ़ते हुए"
+       },
+       {
+        "en": "The same tile turned and placed again and again",
+        "hi": "वही टाइल घुमाकर बार-बार रखी जाए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That one grows, it does not repeat.",
+        "hi": "वह बढ़ता है, दोहराता नहीं।"
+       },
+       {
+        "en": "That is a growing sequence of sides.",
+        "hi": "वह भुजाओं का बढ़ता क्रम है।"
+       },
+       {
+        "en": "That is a growing number sequence.",
+        "hi": "वह बढ़ता संख्या-क्रम है।"
+       },
+       {
+        "en": "The same motif returns, so the pattern repeats.",
+        "hi": "वही नमूना लौटता है, इसलिए पैटर्न दोहराता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sides go 2, 8, 32, ... by multiplying by 4. What comes next?",
+       "hi": "भुजाएँ 2, 8, 32, ... 4 से गुणा करके चलती हैं। अगली क्या होगी?"
+      },
+      "options": [
+       {
+        "en": "128",
+        "hi": "128"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "160",
+        "hi": "160"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "32 × 4 = 128.",
+        "hi": "32 × 4 = 128।"
+       },
+       {
+        "en": "36 adds 4, which is not the rule.",
+        "hi": "36 में 4 जुड़ता है, यह नियम नहीं।"
+       },
+       {
+        "en": "64 doubles instead of multiplying by 4.",
+        "hi": "64 में दोगुना होता है, 4 से गुणा नहीं।"
+       },
+       {
+        "en": "160 adds 128, which is not the rule.",
+        "hi": "160 में 128 जुड़ता है, यह नियम नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "A child says 'the shape with more sides must be bigger'. Is that right?",
+       "hi": "एक बच्चा कहता है 'जिस आकृति में भुजाएँ ज़्यादा हैं वह बड़ी होगी'। क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: more sides add length all the way round the shape",
+        "hi": "हाँ: ज़्यादा भुजाएँ आकृति के चारों ओर की लंबाई बढ़ा देती हैं"
+       },
+       {
+        "en": "No: a triangle always has more sides than a square does",
+        "hi": "नहीं: त्रिभुज में हमेशा वर्ग से ज़्यादा भुजाएँ होती हैं और वह बड़ा होता है"
+       },
+       {
+        "en": "No: the Koch snowflake has 192 sides but stays small",
+        "hi": "नहीं: कॉख के हिमकण में 192 भुजाएँ हैं पर वह छोटा ही रहता है"
+       },
+       {
+        "en": "Yes: more sides always means more area inside the shape",
+        "hi": "हाँ: ज़्यादा भुजाओं का मतलब हमेशा आकृति के भीतर ज़्यादा क्षेत्रफल"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Shorter sides can add up to less length.",
+        "hi": "छोटी भुजाएँ मिलकर कम लंबाई भी बना सकती हैं।"
+       },
+       {
+        "en": "A triangle has 3 sides and a square has 4.",
+        "hi": "त्रिभुज में 3 भुजाएँ हैं और वर्ग में 4।"
+       },
+       {
+        "en": "Sides can multiply while the figure stays inside a small circle.",
+        "hi": "भुजाएँ बढ़ सकती हैं और आकृति छोटे वृत्त में रह सकती है।"
+       },
+       {
+        "en": "The snowflake is the counter-example.",
+        "hi": "हिमकण इसका उलटा उदाहरण है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Relation of shape sequences to number sequences",
+    "hi": "आकृति-क्रमों का संख्या-क्रमों से रिश्ता"
+   },
+   "short": {
+    "en": "Joining every corner",
+    "hi": "हर कोने को जोड़ना"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "I can count the lines that join every pair of corners of a shape.",
+     "hi": "मैं आकृति के हर जोड़े कोनों को जोड़ने वाली रेखाएँ गिन सकता हूँ।"
+    },
+    {
+     "en": "I can show why those counts are the triangular numbers.",
+     "hi": "मैं दिखा सकता हूँ कि वे गिनती त्रिभुजाकार संख्याएँ क्यों हैं।"
+    }
+   ],
+   "ncert": [
+    "1.6"
+   ],
+   "terms": [
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a line joining two corners that are not next to each other",
+      "hi": "ऐसी रेखा जो दो ऐसे कोनों को जोड़े जो पास-पास न हों"
+     }
+    },
+    {
+     "en": "triangular numbers",
+     "hi": "त्रिभुजाकार संख्याएँ",
+     "gloss": {
+      "en": "1, 3, 6, 10, 15: each is the one before plus the next whole number",
+      "hi": "1, 3, 6, 10, 15: हर एक पिछली में अगली पूरी संख्या जोड़कर बनती है"
+     }
+    },
+    {
+     "en": "complete graph",
+     "hi": "पूरा ग्राफ़",
+     "gloss": {
+      "en": "a shape in which every pair of corners is joined by a line",
+      "hi": "ऐसी आकृति जिसमें हर जोड़ा कोनों का एक रेखा से जुड़ा हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 5, where the sides multiplied by 4 at each step",
+      "hi": "टॉपिक 5, जहाँ हर स्टेप पर भुजाएँ 4 से गुणा होती थीं"
+     },
+     "item": {
+      "id": "t06-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which sequence did the Koch snowflake give?",
+       "hi": "कॉख के हिमकण से कौन-सा क्रम मिला?"
+      },
+      "options": [
+       {
+        "en": "3, 6, 9, 12",
+        "hi": "3, 6, 9, 12"
+       },
+       {
+        "en": "3, 4, 5, 6",
+        "hi": "3, 4, 5, 6"
+       },
+       {
+        "en": "1, 3, 6, 10",
+        "hi": "1, 3, 6, 10"
+       },
+       {
+        "en": "3, 12, 48, 192",
+        "hi": "3, 12, 48, 192"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds 3 each time.",
+        "hi": "उसमें हर बार 3 जुड़ता है।"
+       },
+       {
+        "en": "That adds 1 each time.",
+        "hi": "उसमें हर बार 1 जुड़ता है।"
+       },
+       {
+        "en": "Those are the triangular numbers.",
+        "hi": "वे त्रिभुजाकार संख्याएँ हैं।"
+       },
+       {
+        "en": "Every side became four, so the sides multiplied by 4.",
+        "hi": "हर भुजा चार बनी, इसलिए भुजाएँ 4 से गुणा हुईं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counting the lines that join every pair",
+      "hi": "हर जोड़े को जोड़ने वाली रेखाएँ गिनना"
+     },
+     "plain": {
+      "en": "Join every corner of a shape to every other corner and count all the lines, the sides included. Those counts are numbers you already know.",
+      "hi": "आकृति के हर कोने को बाक़ी हर कोने से जोड़ो और सारी रेखाएँ गिनो, भुजाएँ भी। वे गिनती वही संख्याएँ हैं जिन्हें तुम पहले से जानते हो।"
+     },
+     "body": [
+      {
+       "en": "With 1, 2, 3, 4, 5 corners the counts are 0, 1, 3, 6, 10 lines.",
+       "hi": "1, 2, 3, 4, 5 कोनों पर गिनती है 0, 1, 3, 6, 10 रेखाएँ।"
+      },
+      {
+       "en": "A shape with every pair of corners joined is called a complete graph. A diagonal joins two corners that are not next to each other.",
+       "hi": "जिस आकृति में हर जोड़ा कोना जुड़ा हो, उसे पूरा ग्राफ़ कहते हैं। विकर्ण दो ऐसे कोनों को जोड़ता है जो पास-पास नहीं हैं।"
+      },
+      {
+       "en": "Why the count is what it is: each of the n corners joins to n - 1 others, so n × (n - 1) counts every line twice.",
+       "hi": "गिनती ऐसी क्यों है: n कोनों में से हर कोना n - 1 दूसरे कोनों से जुड़ता है, इसलिए n × (n - 1) हर रेखा को दो बार गिनता है।"
+      },
+      {
+       "en": "Halve it: the number of lines is n × (n - 1) ÷ 2. For 5 corners, 5 × 4 ÷ 2 = 10, which is the 4th triangular number.",
+       "hi": "आधा करो: रेखाओं की संख्या n × (n - 1) ÷ 2 है। 5 कोनों के लिए 5 × 4 ÷ 2 = 10, जो चौथी त्रिभुजाकार संख्या है।"
+      }
+     ],
+     "board": {
+      "en": "5 corners → 5 × 4 ÷ 2 = 10 lines",
+      "hi": "5 कोने → 5 × 4 ÷ 2 = 10 रेखाएँ"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Five corners, ten lines",
+      "hi": "पाँच कोने, दस रेखाएँ"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"250\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"24\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"180.0\" y1=\"42.0\" x2=\"239.0\" y2=\"84.8\" stroke=\"#2f6b57\" stroke-width=\"3\"/><line x1=\"180.0\" y1=\"42.0\" x2=\"216.4\" y2=\"154.2\" stroke=\"#a4632a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"180.0\" y1=\"42.0\" x2=\"143.6\" y2=\"154.2\" stroke=\"#a4632a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"180.0\" y1=\"42.0\" x2=\"121.0\" y2=\"84.8\" stroke=\"#2f6b57\" stroke-width=\"3\"/><line x1=\"239.0\" y1=\"84.8\" x2=\"216.4\" y2=\"154.2\" stroke=\"#2f6b57\" stroke-width=\"3\"/><line x1=\"239.0\" y1=\"84.8\" x2=\"143.6\" y2=\"154.2\" stroke=\"#a4632a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"239.0\" y1=\"84.8\" x2=\"121.0\" y2=\"84.8\" stroke=\"#a4632a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"216.4\" y1=\"154.2\" x2=\"143.6\" y2=\"154.2\" stroke=\"#2f6b57\" stroke-width=\"3\"/><line x1=\"216.4\" y1=\"154.2\" x2=\"121.0\" y2=\"84.8\" stroke=\"#a4632a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"143.6\" y1=\"154.2\" x2=\"121.0\" y2=\"84.8\" stroke=\"#2f6b57\" stroke-width=\"3\"/><circle cx=\"180.0\" cy=\"42.0\" r=\"6\" fill=\"#3a3226\"/><circle cx=\"239.0\" cy=\"84.8\" r=\"6\" fill=\"#3a3226\"/><circle cx=\"216.4\" cy=\"154.2\" r=\"6\" fill=\"#3a3226\"/><circle cx=\"143.6\" cy=\"154.2\" r=\"6\" fill=\"#3a3226\"/><circle cx=\"121.0\" cy=\"84.8\" r=\"6\" fill=\"#3a3226\"/><line x1=\"104\" y1=\"124\" x2=\"152\" y2=\"120\" stroke=\"#8a7a5f\" stroke-width=\"1.5\"/><text data-t=\"dg\" x=\"62\" y=\"128\" font-size=\"13\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"cg\" x=\"180\" y=\"196\" font-size=\"14\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"tn\" x=\"180\" y=\"222\" font-size=\"14\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "5 corners, 10 lines",
+       "hi": "5 कोने, 10 रेखाएँ"
+      },
+      "dg": {
+       "en": "diagonal",
+       "hi": "विकर्ण"
+      },
+      "cg": {
+       "en": "complete graph",
+       "hi": "पूरा ग्राफ़"
+      },
+      "tn": {
+       "en": "the counts are triangular numbers",
+       "hi": "गिनती त्रिभुजाकार संख्याएँ हैं"
+      }
+     },
+     "caption": {
+      "en": "The five solid lines are the sides and the five dashed lines are the diagonals. Together they make 10 lines, the 4th triangular number.",
+      "hi": "पाँच ठोस रेखाएँ भुजाएँ हैं और पाँच टूटी रेखाएँ विकर्ण। मिलकर वे 10 रेखाएँ बनाती हैं, चौथी त्रिभुजाकार संख्या।"
+     },
+     "alt": {
+      "en": "A pentagon with all its sides in green and all five diagonals dashed in brown, with dots at the corners.",
+      "hi": "एक पंचभुज, सारी भुजाएँ हरी और पाँचों विकर्ण भूरे टूटे, कोनों पर बिंदु।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch01-complete-graph",
+     "before": {
+      "en": "Predict how many lines join all 5 corners of a pentagon, sides included.",
+      "hi": "अंदाज़ा लगाओ कि पंचभुज के पाँचों कोनों को मिलाकर, भुजाएँ भी गिनते हुए, कितनी रेखाएँ बनेंगी।"
+     },
+     "after": {
+      "en": "The lab drew 5 sides and 5 diagonals: 10 lines. For 1, 2, 3, 4, 5 corners the counts were 0, 1, 3, 6, 10, the triangular numbers.",
+      "hi": "लैब ने 5 भुजाएँ और 5 विकर्ण बनाए: 10 रेखाएँ। 1, 2, 3, 4, 5 कोनों पर गिनती 0, 1, 3, 6, 10 थी, यानी त्रिभुजाकार संख्याएँ।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How many lines join every pair of corners of a hexagon (6 corners)?",
+      "hi": "षट्भुज (6 कोने) के हर जोड़े कोनों को जोड़ने वाली कितनी रेखाएँ होंगी?"
+     },
+     "steps": [
+      {
+       "en": "6 corners, and each joins to the other 5: 6 × 5 = 30.",
+       "hi": "6 कोने, और हर एक बाक़ी 5 से जुड़ता है: 6 × 5 = 30।"
+      },
+      {
+       "en": "Every line has been counted twice, once from each end.",
+       "hi": "हर रेखा दो बार गिनी गई, दोनों सिरों से एक-एक बार।"
+      },
+      {
+       "en": "30 ÷ 2 = 15 lines.",
+       "hi": "30 ÷ 2 = 15 रेखाएँ।"
+      }
+     ],
+     "answer": {
+      "en": "15 lines",
+      "hi": "15 रेखाएँ"
+     },
+     "faded": {
+      "problem": {
+       "en": "How many lines join every pair of corners of a square (4 corners)?",
+       "hi": "वर्ग (4 कोने) के हर जोड़े कोनों को जोड़ने वाली कितनी रेखाएँ होंगी?"
+      },
+      "shown": [
+       {
+        "en": "4 corners, each joined to the other 3: 4 × 3 = 12.",
+        "hi": "4 कोने, हर एक बाक़ी 3 से जुड़ता है: 4 × 3 = 12।"
+       },
+       {
+        "en": "Every line is counted twice, so halve the 12.",
+        "hi": "हर रेखा दो बार गिनी गई, इसलिए 12 को आधा करो।"
+       }
+      ],
+      "item": {
+       "id": "t06-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 12 ÷ 2?",
+        "hi": "12 ÷ 2 कितना है?"
+       },
+       "options": [
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "12",
+         "hi": "12"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "4 counts only the sides.",
+         "hi": "4 सिर्फ़ भुजाएँ गिनता है।"
+        },
+        {
+         "en": "12 counted every line twice.",
+         "hi": "12 में हर रेखा दो बार गिनी गई।"
+        },
+        {
+         "en": "8 is not half of 12.",
+         "hi": "8, 12 का आधा नहीं है।"
+        },
+        {
+         "en": "Half of 12 is 6, the 4 sides and 2 diagonals.",
+         "hi": "12 का आधा 6 है, 4 भुजाएँ और 2 विकर्ण।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Multiply the corners by one less, then divide by 2.",
+      "hi": "कोनों की संख्या को उससे एक कम से गुणा करो, फिर 2 से बाँटो।"
+     },
+     "item": {
+      "id": "t06-g",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many lines join every pair of corners of a triangle (3 corners)?",
+       "hi": "त्रिभुज (3 कोने) के हर जोड़े कोनों को जोड़ने वाली कितनी रेखाएँ होंगी?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 is 3 × 3, which counts a corner to itself.",
+        "hi": "9 यानी 3 × 3, जिसमें कोना ख़ुद से भी जुड़ जाता है।"
+       },
+       {
+        "en": "1 is far too few for a triangle.",
+        "hi": "त्रिभुज के लिए 1 बहुत कम है।"
+       },
+       {
+        "en": "3 × 2 ÷ 2 = 3, the three sides.",
+        "hi": "3 × 2 ÷ 2 = 3, यानी तीनों भुजाएँ।"
+       },
+       {
+        "en": "6 is 3 × 2 before halving.",
+        "hi": "6, आधा करने से पहले का 3 × 2 है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "5 corners joined every way give 5 × 4 = 20 lines.",
+      "hi": "5 कोनों को हर तरह जोड़ने पर 5 × 4 = 20 रेखाएँ बनती हैं।"
+     },
+     "right": {
+      "en": "20 counts every line twice, so there are 20 ÷ 2 = 10 lines.",
+      "hi": "20 में हर रेखा दो बार गिनी जाती है, इसलिए 20 ÷ 2 = 10 रेखाएँ हैं।"
+     },
+     "why": {
+      "en": "The line from corner A to corner B is the same line as from B to A, so it must not be counted twice.",
+      "hi": "कोने A से कोने B तक की रेखा वही है जो B से A तक, इसलिए उसे दो बार नहीं गिनना चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Joining every pair of corners gives 0, 1, 3, 6, 10, 15 lines for 1, 2, 3, 4, 5, 6 corners.",
+       "hi": "हर जोड़ा कोना जोड़ने पर 1, 2, 3, 4, 5, 6 कोनों के लिए 0, 1, 3, 6, 10, 15 रेखाएँ मिलती हैं।"
+      },
+      {
+       "en": "The number of lines is n × (n - 1) ÷ 2.",
+       "hi": "रेखाओं की संख्या n × (n - 1) ÷ 2 है।"
+      },
+      {
+       "en": "Dividing by 2 is needed because each line is counted from both ends.",
+       "hi": "2 से बाँटना ज़रूरी है क्योंकि हर रेखा दोनों सिरों से गिनी जाती है।"
+      },
+      {
+       "en": "Those counts are the triangular numbers, so a shape sequence gives a number sequence.",
+       "hi": "वे गिनती त्रिभुजाकार संख्याएँ हैं, इसलिए आकृति-क्रम से संख्या-क्रम मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Five dots give 10 lines because each dot joins 4 others, 5 × 4 = 20, and every line is counted twice, so 20 ÷ 2 = 10. Four dots give 4 × 3 ÷ 2 = 6. The counts 0, 1, 3, 6, 10 are the triangular numbers, so the number of lines depends only on how many dots there are, not on where they are placed.",
+      "hi": "पाँच बिंदु 10 रेखाएँ देते हैं क्योंकि हर बिंदु 4 औरों से जुड़ता है, 5 × 4 = 20, और हर रेखा दो बार गिनी जाती है, इसलिए 20 ÷ 2 = 10। चार बिंदु 4 × 3 ÷ 2 = 6 देते हैं। गिनती 0, 1, 3, 6, 10 त्रिभुजाकार संख्याएँ हैं, इसलिए रेखाओं की संख्या सिर्फ़ इस पर है कि कितने बिंदु हैं, इस पर नहीं कि वे कहाँ रखे हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is a diagonal?",
+       "hi": "विकर्ण क्या है?"
+      },
+      "options": [
+       {
+        "en": "Any side of a shape, drawn straight from one corner to the next",
+        "hi": "आकृति की कोई भी भुजा, एक कोने से अगले तक सीधी खींची गई"
+       },
+       {
+        "en": "A line through the middle of a circle, from one edge to the other",
+        "hi": "वृत्त के बीच से जाने वाली रेखा, एक किनारे से दूसरे तक"
+       },
+       {
+        "en": "A corner of a shape, the point where two of its sides meet up",
+        "hi": "आकृति का कोना, वह बिंदु जहाँ उसकी दो भुजाएँ मिलती हैं"
+       },
+       {
+        "en": "A line joining two corners that are not next to each other",
+        "hi": "दो ऐसे कोनों को जोड़ने वाली रेखा जो पास-पास न हों"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A side joins corners that are next to each other.",
+        "hi": "भुजा पास-पास वाले कोनों को जोड़ती है।"
+       },
+       {
+        "en": "That is a diameter, a different line.",
+        "hi": "वह व्यास है, अलग रेखा।"
+       },
+       {
+        "en": "A corner is a point, not a line.",
+        "hi": "कोना एक बिंदु है, रेखा नहीं।"
+       },
+       {
+        "en": "That is what a diagonal is.",
+        "hi": "विकर्ण यही होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many lines join every pair of corners of a pentagon?",
+       "hi": "पंचभुज के हर जोड़े कोनों को जोड़ने वाली कितनी रेखाएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "15 is for a hexagon.",
+        "hi": "15 षट्भुज के लिए है।"
+       },
+       {
+        "en": "5 × 4 ÷ 2 = 10.",
+        "hi": "5 × 4 ÷ 2 = 10।"
+       },
+       {
+        "en": "5 counts only the sides.",
+        "hi": "5 सिर्फ़ भुजाएँ गिनता है।"
+       },
+       {
+        "en": "20 forgot to halve.",
+        "hi": "20 में आधा करना भूल गए।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many lines join every pair of corners of a hexagon?",
+       "hi": "षट्भुज के हर जोड़े कोनों को जोड़ने वाली कितनी रेखाएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 × 5 ÷ 2 = 15.",
+        "hi": "6 × 5 ÷ 2 = 15।"
+       },
+       {
+        "en": "12 counts only the sides.",
+        "hi": "12 सिर्फ़ भुजाएँ गिनता है।"
+       },
+       {
+        "en": "30 forgot to halve.",
+        "hi": "30 में आधा करना भूल गए।"
+       },
+       {
+        "en": "18 is not n × (n - 1) ÷ 2 for any whole n here.",
+        "hi": "18 यहाँ किसी पूरे n के लिए n × (n - 1) ÷ 2 नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we divide by 2?",
+       "hi": "हम 2 से क्यों बाँटते हैं?"
+      },
+      "options": [
+       {
+        "en": "Because there are two kinds of line in every shape",
+        "hi": "क्योंकि हर आकृति में दो तरह की रेखाएँ होती हैं"
+       },
+       {
+        "en": "Because every shape has two sides to count from",
+        "hi": "क्योंकि हर आकृति की दो भुजाएँ होती हैं जिनसे गिनते हैं"
+       },
+       {
+        "en": "Because 2 is the smallest number of corners a shape can have",
+        "hi": "क्योंकि 2 सबसे छोटी कोनों की गिनती है जो आकृति में हो सकती है"
+       },
+       {
+        "en": "Each line is counted from both of its ends",
+        "hi": "हर रेखा अपने दोनों सिरों से गिनी जाती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There is only one kind of straight line here.",
+        "hi": "यहाँ एक ही तरह की सीधी रेखा है।"
+       },
+       {
+        "en": "Shapes here have many more than two sides.",
+        "hi": "यहाँ आकृतियों की भुजाएँ दो से बहुत ज़्यादा हैं।"
+       },
+       {
+        "en": "The halving comes from double counting, not from the count of corners.",
+        "hi": "आधा करना दोहरी गिनती से आता है, कोनों की गिनती से नहीं।"
+       },
+       {
+        "en": "A to B and B to A are the same line.",
+        "hi": "A से B और B से A वही रेखा है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Four corners joined every way give how many lines?",
+       "hi": "चार कोनों को हर तरह जोड़ने पर कितनी रेखाएँ बनती हैं?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 forgot to halve.",
+        "hi": "12 में आधा करना भूल गए।"
+       },
+       {
+        "en": "8 is not a triangular number.",
+        "hi": "8 त्रिभुजाकार संख्या नहीं है।"
+       },
+       {
+        "en": "4 × 3 ÷ 2 = 6: four sides and two diagonals.",
+        "hi": "4 × 3 ÷ 2 = 6: चार भुजाएँ और दो विकर्ण।"
+       },
+       {
+        "en": "4 counts only the sides.",
+        "hi": "4 सिर्फ़ भुजाएँ गिनता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The counts 0, 1, 3, 6, 10 for 1, 2, 3, 4, 5 corners are the triangular numbers. What does that tell you?",
+       "hi": "1, 2, 3, 4, 5 कोनों पर गिनती 0, 1, 3, 6, 10 त्रिभुजाकार संख्याएँ हैं। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "Counting lines is not mathematics, only counting numbers is",
+        "hi": "रेखाएँ गिनना गणित नहीं है, सिर्फ़ संख्याएँ गिनना गणित है"
+       },
+       {
+        "en": "A shape rule and a number rule can be the same rule",
+        "hi": "आकृति का नियम और संख्या का नियम एक ही हो सकते हैं"
+       },
+       {
+        "en": "Shapes always have more lines than numbers in the same figure",
+        "hi": "आकृतियों में हमेशा संख्याओं से ज़्यादा रेखाएँ होती हैं"
+       },
+       {
+        "en": "Triangular numbers only come from triangles, never from dots",
+        "hi": "त्रिभुजाकार संख्याएँ सिर्फ़ त्रिभुजों से आती हैं, बिंदुओं से नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Counting and explaining is what mathematics is.",
+        "hi": "गिनना और समझाना ही गणित है।"
+       },
+       {
+        "en": "The same sequence appears from a dot picture and from counting lines.",
+        "hi": "वही क्रम बिंदुओं के चित्र से और रेखाएँ गिनने से भी आता है।"
+       },
+       {
+        "en": "There is no such rule.",
+        "hi": "ऐसा कोई नियम नहीं है।"
+       },
+       {
+        "en": "They also come from joining corners of any shape.",
+        "hi": "वे किसी भी आकृति के कोने जोड़ने से भी आती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Seven corners joined every way give how many lines?",
+       "hi": "सात कोनों को हर तरह जोड़ने पर कितनी रेखाएँ बनती हैं?"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "7 × 6 ÷ 2 = 21.",
+        "hi": "7 × 6 ÷ 2 = 21।"
+       },
+       {
+        "en": "14 counts only the sides.",
+        "hi": "14 सिर्फ़ भुजाएँ गिनता है।"
+       },
+       {
+        "en": "42 forgot to halve.",
+        "hi": "42 में आधा करना भूल गए।"
+       },
+       {
+        "en": "28 is for eight corners.",
+        "hi": "28 आठ कोनों के लिए है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Two rangolis have five dots each, placed very differently. In both, every dot is joined to every other dot. Is the number of lines the same?",
+       "hi": "दो रंगोलियों में पाँच-पाँच बिंदु बहुत अलग तरह रखे हैं। दोनों में हर बिंदु बाक़ी हर बिंदु से जुड़ा है। क्या रेखाओं की संख्या एक जैसी होगी?"
+      },
+      "options": [
+       {
+        "en": "No, the spread-out one has more lines between its dots than the tight one",
+        "hi": "नहीं, फैली हुई वाली में पास-पास वाली से ज़्यादा रेखाएँ होंगी"
+       },
+       {
+        "en": "No, the tighter one has more lines because its dots are close together",
+        "hi": "नहीं, पास-पास वाली में ज़्यादा रेखाएँ होंगी क्योंकि उसके बिंदु पास हैं"
+       },
+       {
+        "en": "Only if all the dots are placed on one circle and joined in order",
+        "hi": "सिर्फ़ तब जब सारे बिंदु एक वृत्त पर हों और क्रम से जोड़े जाएँ"
+       },
+       {
+        "en": "Yes, because the count depends only on how many dots there are",
+        "hi": "हाँ, क्योंकि गिनती सिर्फ़ इस पर है कि कितने बिंदु हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Position does not change the count of pairs.",
+        "hi": "जगह बदलने से जोड़ों की गिनती नहीं बदलती।"
+       },
+       {
+        "en": "Position does not change the count of pairs.",
+        "hi": "जगह बदलने से जोड़ों की गिनती नहीं बदलती।"
+       },
+       {
+        "en": "Any five dots give the same count.",
+        "hi": "कोई भी पाँच बिंदु वही गिनती देते हैं।"
+       },
+       {
+        "en": "n × (n - 1) ÷ 2 uses only n, the number of dots.",
+        "hi": "n × (n - 1) ÷ 2 में सिर्फ़ n आता है, यानी बिंदुओं की संख्या।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What comes next in 3, 6, 9, 12?",
+     "hi": "3, 6, 9, 12 में अगला क्या आएगा?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "16",
+      "hi": "16"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "12 + 3 = 15.",
+      "hi": "12 + 3 = 15।"
+     },
+     {
+      "en": "13 adds 1, not 3.",
+      "hi": "13 में 1 जुड़ता है, 3 नहीं।"
+     },
+     {
+      "en": "18 skips one step.",
+      "hi": "18 एक स्टेप छोड़ देता है।"
+     },
+     {
+      "en": "16 adds 4, which is not the rule.",
+      "hi": "16 में 4 जुड़ता है, यह नियम नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which rule makes 1, 3, 6, 10?",
+     "hi": "1, 3, 6, 10 किस नियम से बनते हैं?"
+    },
+    "options": [
+     {
+      "en": "Multiply by 2 each time",
+      "hi": "हर बार 2 से गुणा करो"
+     },
+     {
+      "en": "Add 1 each time",
+      "hi": "हर बार 1 जोड़ो"
+     },
+     {
+      "en": "Add 2, then 3, then 4",
+      "hi": "2, फिर 3, फिर 4 जोड़ो"
+     },
+     {
+      "en": "Add 3 each time",
+      "hi": "हर बार 3 जोड़ो"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Doubling gives 1, 2, 4, 8.",
+      "hi": "दोगुना करने पर 1, 2, 4, 8 बनते।"
+     },
+     {
+      "en": "Adding 1 gives 1, 2, 3, 4.",
+      "hi": "1 जोड़ने पर 1, 2, 3, 4 बनते।"
+     },
+     {
+      "en": "These are the triangular numbers: 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10.",
+      "hi": "ये त्रिभुजाकार संख्याएँ हैं: 1 + 2 = 3, 3 + 3 = 6, 6 + 4 = 10।"
+     },
+     {
+      "en": "Adding 3 gives 1, 4, 7, 10.",
+      "hi": "3 जोड़ने पर 1, 4, 7, 10 बनते।"
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What comes next in 1, 4, 9, 16?",
+     "hi": "1, 4, 9, 16 में अगला क्या आएगा?"
+    },
+    "options": [
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "25",
+      "hi": "25"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "24 is not a square number.",
+      "hi": "24 वर्ग संख्या नहीं है।"
+     },
+     {
+      "en": "36 is the square after 25.",
+      "hi": "36, 25 के बाद वाला वर्ग है।"
+     },
+     {
+      "en": "These are square numbers: 5 × 5 = 25.",
+      "hi": "ये वर्ग संख्याएँ हैं: 5 × 5 = 25।"
+     },
+     {
+      "en": "20 is not a square number.",
+      "hi": "20 वर्ग संख्या नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which of these is the Virahanka sequence?",
+     "hi": "इनमें से कौन विरहांक क्रम है?"
+    },
+    "options": [
+     {
+      "en": "1, 2, 3, 4, 5",
+      "hi": "1, 2, 3, 4, 5"
+     },
+     {
+      "en": "2, 4, 6, 8, 10",
+      "hi": "2, 4, 6, 8, 10"
+     },
+     {
+      "en": "1, 3, 5, 7, 9",
+      "hi": "1, 3, 5, 7, 9"
+     },
+     {
+      "en": "1, 2, 3, 5, 8",
+      "hi": "1, 2, 3, 5, 8"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That adds 1 each time.",
+      "hi": "उसमें हर बार 1 जुड़ता है।"
+     },
+     {
+      "en": "That adds 2 each time.",
+      "hi": "उसमें हर बार 2 जुड़ता है।"
+     },
+     {
+      "en": "Those are the odd numbers.",
+      "hi": "वे विषम संख्याएँ हैं।"
+     },
+     {
+      "en": "Each term is the sum of the two before it.",
+      "hi": "हर पद पिछले दो का जोड़ है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 1 + 3 + 5 + 7 + 9 + 11 + 13?",
+     "hi": "1 + 3 + 5 + 7 + 9 + 11 + 13 कितना है?"
+    },
+    "options": [
+     {
+      "en": "49",
+      "hi": "49"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "56",
+      "hi": "56"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Seven odd numbers make 7 × 7 = 49.",
+      "hi": "सात विषम संख्याएँ 7 × 7 = 49 बनाती हैं।"
+     },
+     {
+      "en": "36 is the sum of the first six.",
+      "hi": "36 शुरू की छह का जोड़ है।"
+     },
+     {
+      "en": "42 is not a square number.",
+      "hi": "42 वर्ग संख्या नहीं है।"
+     },
+     {
+      "en": "56 is not a square number.",
+      "hi": "56 वर्ग संख्या नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many diagonals does a pentagon have?",
+     "hi": "पंचभुज में कितने विकर्ण होते हैं?"
+    },
+    "options": [
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "4 would leave one corner unjoined.",
+      "hi": "4 में एक कोना जुड़ा नहीं रहेगा।"
+     },
+     {
+      "en": "It has 10 lines in all and 5 of them are sides.",
+      "hi": "उसमें कुल 10 रेखाएँ हैं और उनमें 5 भुजाएँ हैं।"
+     },
+     {
+      "en": "10 counts the sides too.",
+      "hi": "10 में भुजाएँ भी गिन ली गईं।"
+     },
+     {
+      "en": "3 is the number of diagonals in a square.",
+      "hi": "3 वर्ग के विकर्णों की संख्या है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which rule fits every term of 2, 4, 8, 16, 32?",
+     "hi": "2, 4, 8, 16, 32 के हर पद पर कौन-सा नियम बैठता है?"
+    },
+    "options": [
+     {
+      "en": "Add the two before",
+      "hi": "पिछले दो जोड़ो"
+     },
+     {
+      "en": "Add 4",
+      "hi": "4 जोड़ो"
+     },
+     {
+      "en": "Multiply by 2",
+      "hi": "2 से गुणा करो"
+     },
+     {
+      "en": "Add 2",
+      "hi": "2 जोड़ो"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That gives 2, 4, 6, 10.",
+      "hi": "उससे 2, 4, 6, 10 बनते।"
+     },
+     {
+      "en": "That gives 2, 6, 10, 14.",
+      "hi": "उससे 2, 6, 10, 14 बनते।"
+     },
+     {
+      "en": "2 × 2 = 4, 4 × 2 = 8, and so on.",
+      "hi": "2 × 2 = 4, 4 × 2 = 8, और ऐसे ही।"
+     },
+     {
+      "en": "2 + 2 = 4 but 4 + 2 is not 8.",
+      "hi": "2 + 2 = 4, पर 4 + 2 से 8 नहीं बनता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the 20th even number?",
+     "hi": "बीसवीं सम संख्या क्या है?"
+    },
+    "options": [
+     {
+      "en": "38",
+      "hi": "38"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "40",
+      "hi": "40"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "38 is the 19th even number.",
+      "hi": "38 उन्नीसवीं सम संख्या है।"
+     },
+     {
+      "en": "42 is the 21st even number.",
+      "hi": "42 इक्कीसवीं सम संख्या है।"
+     },
+     {
+      "en": "The nth even number is 2 × n, so the 20th is 40.",
+      "hi": "nवीं सम संख्या 2 × n है, इसलिए बीसवीं 40 है।"
+     },
+     {
+      "en": "20 is the 10th even number.",
+      "hi": "20 दसवीं सम संख्या है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the 8th triangular number?",
+     "hi": "आठवीं त्रिभुजाकार संख्या क्या है?"
+    },
+    "options": [
+     {
+      "en": "45",
+      "hi": "45"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "28",
+      "hi": "28"
+     },
+     {
+      "en": "32",
+      "hi": "32"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "45 is the 9th triangular number.",
+      "hi": "45 नौवीं त्रिभुजाकार संख्या है।"
+     },
+     {
+      "en": "28 + 8 = 36.",
+      "hi": "28 + 8 = 36।"
+     },
+     {
+      "en": "28 is the 7th triangular number.",
+      "hi": "28 सातवीं त्रिभुजाकार संख्या है।"
+     },
+     {
+      "en": "32 is not a triangular number.",
+      "hi": "32 त्रिभुजाकार संख्या नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A snowflake has 3 sides, and each step multiplies the sides by 4. How many sides after two steps?",
+     "hi": "हिमकण में 3 भुजाएँ हैं और हर स्टेप भुजाओं को 4 से गुणा करता है। दो स्टेप बाद कितनी भुजाएँ?"
+    },
+    "options": [
+     {
+      "en": "48",
+      "hi": "48"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "192",
+      "hi": "192"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "3 × 4 = 12, then 12 × 4 = 48.",
+      "hi": "3 × 4 = 12, फिर 12 × 4 = 48।"
+     },
+     {
+      "en": "12 is after one step.",
+      "hi": "12 एक स्टेप बाद है।"
+     },
+     {
+      "en": "24 doubles instead of multiplying by 4.",
+      "hi": "24 में दोगुना होता है, 4 से गुणा नहीं।"
+     },
+     {
+      "en": "192 is after three steps.",
+      "hi": "192 तीन स्टेप बाद है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Why is 1 + 3 + 5 + 7 + 9 a square number?",
+     "hi": "1 + 3 + 5 + 7 + 9 वर्ग संख्या क्यों है?"
+    },
+    "options": [
+     {
+      "en": "Because the sum of any five numbers always comes out to a square number",
+      "hi": "क्योंकि किन्हीं पाँच संख्याओं का जोड़ हमेशा एक वर्ग संख्या होता है"
+     },
+     {
+      "en": "Because it is the sum of the first 5 odd numbers, so it is 5 × 5",
+      "hi": "क्योंकि यह शुरू की 5 विषम संख्याओं का जोड़ है, इसलिए 5 × 5 है"
+     },
+     {
+      "en": "Because every odd number is also a square number when you add one",
+      "hi": "क्योंकि हर विषम संख्या एक जोड़ने पर वर्ग संख्या भी बन जाती है"
+     },
+     {
+      "en": "Because five is an odd number, and odd numbers always make squares",
+      "hi": "क्योंकि पाँच विषम संख्या है, और विषम संख्याएँ हमेशा वर्ग बनाती हैं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "1 + 2 + 3 + 4 + 5 is 15, not a square.",
+      "hi": "1 + 2 + 3 + 4 + 5 = 15, वर्ग नहीं।"
+     },
+     {
+      "en": "The L-shape picture shows it: five rings make a 5 by 5 square.",
+      "hi": "L-आकार का चित्र यही दिखाता है: पाँच घेरे 5 गुणा 5 का वर्ग बनाते हैं।"
+     },
+     {
+      "en": "3, 5 and 7 are odd but not square.",
+      "hi": "3, 5 और 7 विषम हैं, पर वर्ग नहीं।"
+     },
+     {
+      "en": "Being odd does not make a sum a square.",
+      "hi": "विषम होने से जोड़ वर्ग नहीं बनता।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "A pentagon and a five-pointed star each have 5 corners. Joined every way, do they give the same number of lines?",
+     "hi": "पंचभुज और पाँच कोनों वाले तारे, दोनों में 5 कोने हैं। हर तरह जोड़ने पर क्या दोनों में रेखाओं की संख्या एक जैसी होगी?"
+    },
+    "options": [
+     {
+      "en": "Yes, both give 5 × 4 ÷ 2 = 10",
+      "hi": "हाँ, दोनों 5 × 4 ÷ 2 = 10 देते हैं"
+     },
+     {
+      "en": "No, the star gives more because its sides cross",
+      "hi": "नहीं, तारे में ज़्यादा होंगी क्योंकि उसकी भुजाएँ काटती हैं"
+     },
+     {
+      "en": "No, the pentagon gives more because its sides do not cross",
+      "hi": "नहीं, पंचभुज में ज़्यादा होंगी क्योंकि उसकी भुजाएँ नहीं काटतीं"
+     },
+     {
+      "en": "Only if both are drawn on the same circle first",
+      "hi": "सिर्फ़ तब जब दोनों पहले एक ही वृत्त पर बनाए जाएँ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The count depends only on the number of corners.",
+      "hi": "गिनती सिर्फ़ कोनों की संख्या पर है।"
+     },
+     {
+      "en": "Position changes the drawing, not the count.",
+      "hi": "जगह से चित्र बदलता है, गिनती नहीं।"
+     },
+     {
+      "en": "Position changes the drawing, not the count.",
+      "hi": "जगह से चित्र बदलता है, गिनती नहीं।"
+     },
+     {
+      "en": "Any five corners give ten lines.",
+      "hi": "कोई भी पाँच कोने दस रेखाएँ देते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 1 + 2 + 3 + ... + 10?",
+     "hi": "1 + 2 + 3 + ... + 10 कितना है?"
+    },
+    "options": [
+     {
+      "en": "100",
+      "hi": "100"
+     },
+     {
+      "en": "50",
+      "hi": "50"
+     },
+     {
+      "en": "55",
+      "hi": "55"
+     },
+     {
+      "en": "45",
+      "hi": "45"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "100 is 10 × 10, not this sum.",
+      "hi": "100 यानी 10 × 10, यह जोड़ नहीं।"
+     },
+     {
+      "en": "50 is not a triangular number.",
+      "hi": "50 त्रिभुजाकार संख्या नहीं है।"
+     },
+     {
+      "en": "The 10th triangular number is 55.",
+      "hi": "दसवीं त्रिभुजाकार संख्या 55 है।"
+     },
+     {
+      "en": "45 stops at 9.",
+      "hi": "45 नौ तक जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-c1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A calendar page shows the numbers in one column: 2, 9, 16, 23, 30.",
+     "hi": "कैलेंडर के एक पन्ने पर एक ही कॉलम में संख्याएँ हैं: 2, 9, 16, 23, 30।"
+    },
+    "parts": [
+     {
+      "id": "test-c1a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the next number in that column?",
+       "hi": "उस कॉलम में अगली संख्या क्या है?"
+      },
+      "options": [
+       {
+        "en": "38",
+        "hi": "38"
+       },
+       {
+        "en": "37",
+        "hi": "37"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "38 adds 8.",
+        "hi": "38 में 8 जुड़ता है।"
+       },
+       {
+        "en": "30 + 7 = 37.",
+        "hi": "30 + 7 = 37।"
+       },
+       {
+        "en": "31 adds 1, not 7.",
+        "hi": "31 में 1 जुड़ता है, 7 नहीं।"
+       },
+       {
+        "en": "36 adds 6.",
+        "hi": "36 में 6 जुड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "test-c1b",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the column go up by 7 each time?",
+       "hi": "कॉलम हर बार 7 क्यों बढ़ता है?"
+      },
+      "options": [
+       {
+        "en": "The same weekday comes 7 days later",
+        "hi": "वही वार 7 दिन बाद आता है"
+       },
+       {
+        "en": "7 is the biggest one-digit number there is",
+        "hi": "7 सबसे बड़ी एक अंक की संख्या है जो होती है"
+       },
+       {
+        "en": "The column has seven numbers in it altogether",
+        "hi": "कॉलम में कुल सात संख्याएँ हैं"
+       },
+       {
+        "en": "The month has seven weeks in it, so the rows add seven",
+        "hi": "महीने में सात हफ़्ते होते हैं, इसलिए पंक्तियाँ सात जोड़ती हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One week has 7 days, so the same weekday returns 7 days later.",
+        "hi": "एक हफ़्ते में 7 दिन हैं, इसलिए वही वार 7 दिन बाद लौटता है।"
+       },
+       {
+        "en": "Being the biggest digit has nothing to do with the jump.",
+        "hi": "सबसे बड़ा अंक होने से जंप का कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "The column may have four or five numbers.",
+        "hi": "कॉलम में चार या पाँच संख्याएँ भी हो सकती हैं।"
+       },
+       {
+        "en": "A month is not exactly seven weeks.",
+        "hi": "महीना ठीक सात हफ़्तों का नहीं होता।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Ravi puts 6 dots on a circle and joins every dot to every other dot.",
+     "hi": "रवि वृत्त पर 6 बिंदु रखता है और हर बिंदु को बाक़ी हर बिंदु से जोड़ता है।"
+    },
+    "parts": [
+     {
+      "id": "test-c2a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many lines does he draw?",
+       "hi": "वह कितनी रेखाएँ खींचता है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "18 is 6 × 3, the wrong count.",
+        "hi": "18 यानी 6 × 3, ग़लत गिनती।"
+       },
+       {
+        "en": "6 × 5 ÷ 2 = 15.",
+        "hi": "6 × 5 ÷ 2 = 15।"
+       },
+       {
+        "en": "30 forgot to halve.",
+        "hi": "30 में आधा करना भूल गए।"
+       },
+       {
+        "en": "12 counts only the sides.",
+        "hi": "12 सिर्फ़ भुजाएँ गिनता है।"
+       }
+      ]
+     },
+     {
+      "id": "test-c2b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The counts for 3, 4, 5 and 6 dots are 3, 6, 10, 15. Which family of numbers is this?",
+       "hi": "3, 4, 5 और 6 बिंदुओं पर गिनती 3, 6, 10, 15 है। यह किस परिवार की संख्याएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "Square numbers",
+        "hi": "वर्ग संख्याएँ"
+       },
+       {
+        "en": "Odd numbers",
+        "hi": "विषम संख्याएँ"
+       },
+       {
+        "en": "Powers of 2",
+        "hi": "2 की घातें"
+       },
+       {
+        "en": "Triangular numbers",
+        "hi": "त्रिभुजाकार संख्याएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Square numbers are 1, 4, 9, 16.",
+        "hi": "वर्ग संख्याएँ 1, 4, 9, 16 हैं।"
+       },
+       {
+        "en": "Odd numbers are 1, 3, 5, 7.",
+        "hi": "विषम संख्याएँ 1, 3, 5, 7 हैं।"
+       },
+       {
+        "en": "Powers of 2 are 1, 2, 4, 8.",
+        "hi": "2 की घातें 1, 2, 4, 8 हैं।"
+       },
+       {
+        "en": "Each count adds the next whole number: 3 + 3 = 6, 6 + 4 = 10.",
+        "hi": "हर गिनती में अगली पूरी संख्या जुड़ती है: 3 + 3 = 6, 6 + 4 = 10।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c3",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A kitchen floor is tiled in growing squares: 1 tile, then 4, then 9, then 16.",
+     "hi": "रसोई का फ़र्श बढ़ते वर्गों में टाइल होता है: 1 टाइल, फिर 4, फिर 9, फिर 16।"
+    },
+    "parts": [
+     {
+      "id": "test-c3a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many tiles in the next square?",
+       "hi": "अगले वर्ग में कितनी टाइलें होंगी?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 is not a square number.",
+        "hi": "24 वर्ग संख्या नहीं है।"
+       },
+       {
+        "en": "32 is not a square number.",
+        "hi": "32 वर्ग संख्या नहीं है।"
+       },
+       {
+        "en": "5 × 5 = 25.",
+        "hi": "5 × 5 = 25।"
+       },
+       {
+        "en": "20 is four rows of five.",
+        "hi": "20 पाँच की चार पंक्तियाँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "test-c3b",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Each count is a number times itself. What are such numbers called?",
+       "hi": "हर गिनती किसी संख्या का ख़ुद से गुणा है। ऐसी संख्याएँ क्या कहलाती हैं?"
+      },
+      "options": [
+       {
+        "en": "Prime numbers",
+        "hi": "अभाज्य संख्याएँ"
+       },
+       {
+        "en": "Square numbers",
+        "hi": "वर्ग संख्याएँ"
+       },
+       {
+        "en": "Triangular numbers",
+        "hi": "त्रिभुजाकार संख्याएँ"
+       },
+       {
+        "en": "Even numbers",
+        "hi": "सम संख्याएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 and 16 are not prime.",
+        "hi": "9 और 16 अभाज्य नहीं हैं।"
+       },
+       {
+        "en": "A square number is n × n.",
+        "hi": "वर्ग संख्या n × n है।"
+       },
+       {
+        "en": "Triangular numbers are 1, 3, 6, 10.",
+        "hi": "त्रिभुजाकार संख्याएँ 1, 3, 6, 10 हैं।"
+       },
+       {
+        "en": "9 and 25 are odd, so even is wrong.",
+        "hi": "9 और 25 विषम हैं, इसलिए सम ग़लत है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c4",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A message reaches 1 child on the first minute, 2 on the next, then 4, then 8.",
+     "hi": "एक संदेश पहले मिनट 1 बच्चे तक, अगले मिनट 2 तक, फिर 4 तक, फिर 8 तक पहुँचता है।"
+    },
+    "parts": [
+     {
+      "id": "test-c4a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many children get it in the next minute?",
+       "hi": "अगले मिनट कितने बच्चों तक पहुँचेगा?"
+      },
+      "options": [
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "32 is two minutes later.",
+        "hi": "32 दो मिनट बाद है।"
+       },
+       {
+        "en": "8 doubled is 16.",
+        "hi": "8 का दोगुना 16 है।"
+       },
+       {
+        "en": "9 adds 1, which is not the rule.",
+        "hi": "9 में 1 जुड़ता है, यह नियम नहीं।"
+       },
+       {
+        "en": "12 adds 4, which is not the rule.",
+        "hi": "12 में 4 जुड़ता है, यह नियम नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "test-c4b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "After 10 such minutes, how many children have been reached?",
+       "hi": "ऐसे 10 मिनट बाद कितने बच्चों तक पहुँच चुका होगा?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "1024",
+        "hi": "1024"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 comes from adding 2 each time.",
+        "hi": "20 हर बार 2 जोड़ने से आता है।"
+       },
+       {
+        "en": "100 is far too small for ten doublings.",
+        "hi": "दस बार दोगुना करने पर 100 बहुत छोटा है।"
+       },
+       {
+        "en": "512 is nine doublings.",
+        "hi": "512 नौ बार दोगुना है।"
+       },
+       {
+        "en": "Ten doublings of 1 give 1024.",
+        "hi": "1 को दस बार दोगुना करने पर 1024 मिलता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-s1",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Find the rule in 7, 14, 21, 28 and write the next two numbers.",
+     "hi": "7, 14, 21, 28 में नियम ढूँढो और अगली दो संख्याएँ लिखो।"
+    },
+    "model": {
+     "en": "The jump is 7 every time, so the rule is 'add 7'. 28 + 7 = 35, then 35 + 7 = 42.",
+     "hi": "हर बार जंप 7 है, इसलिए नियम है '7 जोड़ो'। 28 + 7 = 35, फिर 35 + 7 = 42।"
+    },
+    "rubric": [
+     {
+      "en": "Says the rule is to add 7 each time.",
+      "hi": "कहता है कि नियम हर बार 7 जोड़ना है।"
+     },
+     {
+      "en": "Writes both next numbers, 35 and 42.",
+      "hi": "अगली दोनों संख्याएँ 35 और 42 लिखता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-s2",
+    "type": "short",
+    "bloom": "analyse",
+    "marks": 3,
+    "q": {
+     "en": "Use a dot picture to explain why 1 + 3 + 5 + 7 = 16.",
+     "hi": "बिंदुओं का चित्र बनाकर समझाओ कि 1 + 3 + 5 + 7 = 16 क्यों है।"
+    },
+    "model": {
+     "en": "Draw a square of 4 rows of 4 dots. The first dot is 1, then an L of 3 dots wraps it, then an L of 5, then an L of 7. Four rings fill the 4 by 4 square, so the sum is 4 × 4 = 16.",
+     "hi": "4-4 बिंदुओं की 4 पंक्तियों वाला वर्ग बनाओ। पहला बिंदु 1 है, फिर 3 बिंदुओं का L उसे घेरता है, फिर 5 का, फिर 7 का। चार घेरे 4 गुणा 4 का वर्ग भर देते हैं, इसलिए जोड़ 4 × 4 = 16 है।"
+    },
+    "rubric": [
+     {
+      "en": "Draws or describes a square of 4 rows of 4 dots.",
+      "hi": "4-4 बिंदुओं की 4 पंक्तियों वाला वर्ग बनाता या बताता है।"
+     },
+     {
+      "en": "Shows the L-shapes of 1, 3, 5 and 7 dots.",
+      "hi": "1, 3, 5 और 7 बिंदुओं के L-आकार दिखाता है।"
+     },
+     {
+      "en": "Says the four odd numbers fill the square, so the sum is 4 × 4 = 16.",
+      "hi": "कहता है कि चारों विषम संख्याएँ वर्ग भर देती हैं, इसलिए जोड़ 4 × 4 = 16 है।"
+     }
+    ]
+   },
+   {
+    "id": "test-s3",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A shape starts with 5 sides and each step multiplies the sides by 4. How many sides after three steps? Show your steps.",
+     "hi": "एक आकृति 5 भुजाओं से शुरू होती है और हर स्टेप भुजाओं को 4 से गुणा करता है। तीन स्टेप बाद कितनी भुजाएँ? अपने स्टेप दिखाओ।"
+    },
+    "model": {
+     "en": "5 × 4 = 20, then 20 × 4 = 80, then 80 × 4 = 320. So there are 320 sides.",
+     "hi": "5 × 4 = 20, फिर 20 × 4 = 80, फिर 80 × 4 = 320। यानी 320 भुजाएँ।"
+    },
+    "rubric": [
+     {
+      "en": "Multiplies by 4 at each step: 20, then 80, then 320.",
+      "hi": "हर स्टेप पर 4 से गुणा करता है: 20, फिर 80, फिर 320।"
+     },
+     {
+      "en": "Gives the answer 320 sides.",
+      "hi": "उत्तर 320 भुजाएँ देता है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "fegp101"
+ }
+}

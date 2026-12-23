@@ -127,7 +127,7 @@
      "kind": "explain",
      "say": {
       "en": "The Sun lights only the half of the Earth that faces it: that half has day, the other half has night. The Earth spins on its axis from West to East once in about 24 hours. So each place turns into sunlight (sunrise in the East) and out of it (sunset in the West). The Sun only seems to move across the sky, like trees seem to move when you ride a merry-go-round.",
-      "hi": "सूरज पृथ्वी के केवल उस आधे भाग को रोशन करता है जो उसकी ओर है: वहाँ दिन होता है, बाक़ी आधे में रात। पृथ्वी अपने अक्ष पर पश्चिम से पूर्व की ओर लगभग 24 घंटे में एक बार घूमती है। इसलिए हर जगह घूमकर धूप में आती है (पूर्व में सूर्योदय) और उससे बाहर जाती है (पश्चिम में सूर्यास्त)। सूरज आकाश में बस चलता हुआ लगता है, जैसे झूले (मेरी-गो-राउंड) पर बैठे हुए पेड़ चलते लगते हैं।"
+      "hi": "सूरज पृथ्वी के सिर्फ़ उस आधे भाग को रोशन करता है जो उसकी ओर है: वहाँ दिन होता है, बाक़ी आधे में रात। पृथ्वी अपने अक्ष पर पश्चिम से पूर्व की ओर लगभग 24 घंटे में एक बार घूमती है। इसलिए हर जगह घूमकर धूप में आती है (पूर्व में सूर्योदय) और उससे बाहर जाती है (पश्चिम में सूर्यास्त)। सूरज आकाश में बस चलता हुआ लगता है, जैसे झूले (मेरी-गो-राउंड) पर बैठे हुए पेड़ चलते लगते हैं।"
      }
     },
     {
@@ -201,7 +201,7 @@
         },
         {
          "en": "12 hours is only the daytime part on a day like 21 March, not a whole spin.",
-         "hi": "12 घंटे 21 मार्च जैसे दिन का केवल दिन वाला भाग है, पूरा चक्कर नहीं।"
+         "hi": "12 घंटे 21 मार्च जैसे दिन का सिर्फ़ दिन वाला भाग है, पूरा चक्कर नहीं।"
         }
        ]
       }
@@ -353,182 +353,76 @@
   {
    "id": "c07-science-gecu1-ch12-rotate-revolve",
    "topic": "12.2",
-   "template": "sort",
+   "template": "sky",
    "title": {
-    "en": "Spinning or going round?",
-    "hi": "अपनी धुरी पर घूमना या चक्कर लगाना?"
+    "en": "Spinning or going round? One trip round the Sun",
+    "hi": "घूमना या चक्कर लगाना? सूरज का एक चक्कर"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "rot",
-      "label": {
-       "en": "Rotation: Earth spins on its axis",
-       "hi": "घूर्णन: पृथ्वी अक्ष पर घूमती है"
-      }
-     },
-     {
-      "id": "rev",
-      "label": {
-       "en": "Revolution: Earth goes round the Sun",
-       "hi": "परिक्रमण: पृथ्वी सूरज का चक्कर"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "daynight",
-      "text": {
-       "en": "Day and night",
-       "hi": "दिन और रात"
-      },
-      "bin": "rot",
-      "why": {
-       "en": "As the Earth spins, each place turns towards and away from the Sun.",
-       "hi": "पृथ्वी के घूमने से हर जगह सूरज की ओर आती और उससे दूर जाती है।"
-      }
-     },
-     {
-      "id": "24h",
-      "text": {
-       "en": "Takes about 24 hours",
-       "hi": "लगभग 24 घंटे लगते हैं"
-      },
-      "bin": "rot",
-      "why": {
-       "en": "One spin on its axis takes about a day.",
-       "hi": "अक्ष पर एक चक्कर में लगभग एक दिन लगता है।"
-      }
-     },
-     {
-      "id": "sunrise",
-      "text": {
-       "en": "The Sun rises in the East and sets in the West",
-       "hi": "सूरज पूर्व में उगता और पश्चिम में डूबता है"
-      },
-      "bin": "rot",
-      "why": {
-       "en": "The Earth spins West to East, so the Sun seems to move East to West.",
-       "hi": "पृथ्वी पश्चिम से पूर्व घूमती है, इसलिए सूरज पूर्व से पश्चिम चलता लगता है।"
-      }
-     },
-     {
-      "id": "stars",
-      "text": {
-       "en": "Saptarishi circles the Pole Star in one night",
-       "hi": "एक रात में सप्तर्षि ध्रुव तारे का चक्कर लगाता है"
-      },
-      "bin": "rot",
-      "why": {
-       "en": "The spinning Earth makes the whole night sky seem to turn.",
-       "hi": "घूमती पृथ्वी के कारण पूरा रात का आकाश घूमता लगता है।"
-      }
-     },
-     {
-      "id": "365",
-      "text": {
-       "en": "Takes about 365 days and 6 hours",
-       "hi": "लगभग 365 दिन और 6 घंटे लगते हैं"
-      },
-      "bin": "rev",
-      "why": {
-       "en": "That is one trip round the Sun, one year.",
-       "hi": "यह सूरज का एक चक्कर है, यानी एक साल।"
-      }
-     },
-     {
-      "id": "seasons",
-      "text": {
-       "en": "Summer and winter come in turn",
-       "hi": "गर्मी और सर्दी बारी-बारी से आती हैं"
-      },
-      "bin": "rev",
-      "why": {
-       "en": "Seasons come from the tilted Earth going round the Sun.",
-       "hi": "ऋतुएँ झुकी हुई पृथ्वी के सूरज का चक्कर लगाने से आती हैं।"
-      }
-     },
-     {
-      "id": "nightsky",
-      "text": {
-       "en": "Different stars are seen in the evening in different months",
-       "hi": "अलग-अलग महीनों में शाम को अलग तारे दिखते हैं"
-      },
-      "bin": "rev",
-      "why": {
-       "en": "As the Earth moves along its orbit, our night side faces a different part of space.",
-       "hi": "कक्षा पर आगे बढ़ते हुए पृथ्वी का रात वाला भाग अंतरिक्ष के अलग भाग की ओर होता है।"
-      }
-     },
-     {
-      "id": "leap",
-      "text": {
-       "en": "An extra day, 29 February, every four years",
-       "hi": "हर चार साल में एक दिन ज़्यादा, 29 फ़रवरी"
-      },
-      "bin": "rev",
-      "why": {
-       "en": "The extra 6 hours each year add up to one day in four years.",
-       "hi": "हर साल के 6 अतिरिक्त घंटे चार साल में जुड़कर एक दिन बनते हैं।"
-      }
-     }
-    ]
+    "mode": "seasons",
+    "startDay": 80,
+    "place": "delhi"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:daynight",
-     "expect": "correct:daynight",
+     "target": "play",
+     "expect": "season:june-solstice",
      "say": {
-      "en": "Tap Day and night, then the motion that causes it.",
-      "hi": "'दिन और रात' छुओ, फिर वह गति जो इसका कारण है।"
+      "en": "The Earth is at 21 March. Press Play a whole year and watch the Earth travel along its path round the Sun.",
+      "hi": "पृथ्वी 21 मार्च पर है। \"पूरा साल चलाओ\" दबाओ और देखो कि पृथ्वी सूरज के चारों ओर अपने रास्ते पर कैसे चलती है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why is the evening sky in December different from the one in June?",
-      "hi": "दिसंबर की शाम का आकाश जून से अलग क्यों होता है?"
+      "en": "How long does the Earth take to go once round the Sun?",
+      "hi": "पृथ्वी को सूरज का एक चक्कर लगाने में कितना समय लगता है?"
      },
      "options": [
       {
-       "id": "rev",
-       "en": "Because the Earth has moved along its orbit",
-       "hi": "क्योंकि पृथ्वी अपनी कक्षा पर आगे बढ़ गई है"
+       "id": "year",
+       "en": "About 365 days: one year",
+       "hi": "लगभग 365 दिन: एक साल"
       },
       {
-       "id": "rot",
-       "en": "Because the Earth spins faster in December",
-       "hi": "क्योंकि दिसंबर में पृथ्वी तेज़ घूमती है"
+       "id": "day",
+       "en": "About 24 hours: one day",
+       "hi": "लगभग 24 घंटे: एक दिन"
+      },
+      {
+       "id": "month",
+       "en": "About 30 days: one month",
+       "hi": "लगभग 30 दिन: एक महीना"
       }
      ],
-     "answer": "rev"
+     "answer": "year"
     },
     {
      "kind": "do",
-     "target": "card:nightsky",
-     "expect": "correct:nightsky",
+     "target": "slider",
+     "expect": "season:december-solstice",
      "say": {
-      "en": "Sort the card about different stars in different months.",
-      "hi": "अलग महीनों में अलग तारों वाला कार्ड छाँटो।"
+      "en": "Move the Day of the year slider to 22 December. The Earth is now on the far side of the Sun.",
+      "hi": "\"साल का दिन\" वाला स्लाइडर 22 दिसंबर तक खिसकाओ। अब पृथ्वी सूरज के दूसरी तरफ़ है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider",
+     "expect": "season:march-equinox",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Now move the slider to 21 March again. The Earth is back where it started: one trip round the Sun, one year.",
+      "hi": "अब स्लाइडर फिर से 21 मार्च पर लाओ। पृथ्वी वहीं लौट आई जहाँ से चली थी: सूरज का एक चक्कर, एक साल।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Earth has two motions at the same time. Rotation is spinning on its own axis, once in about 24 hours: it gives day and night and makes the Sun and stars seem to move. Revolution is going round the Sun in a nearly circular orbit, once in about 365 days and 6 hours: it gives the year, the seasons and the changing evening sky.",
-      "hi": "पृथ्वी एक साथ दो गतियाँ करती है। घूर्णन यानी अपने अक्ष पर घूमना, लगभग 24 घंटे में एक बार: इससे दिन-रात होते हैं और सूरज व तारे चलते लगते हैं। परिक्रमण यानी लगभग गोल कक्षा में सूरज का चक्कर, लगभग 365 दिन 6 घंटे में एक बार: इससे साल, ऋतुएँ और बदलता शाम का आकाश बनते हैं।"
+      "en": "The Earth does two things at once. It spins on its tilted axis once in about 24 hours: this is rotation, and it gives day and night. It also goes round the Sun along its orbit once in about 365 days and 6 hours: this is revolution, and it gives the year. During one revolution the Earth rotates about 365 times. Because the tilted Earth goes round the Sun, the seasons change and we see different stars at night in different months.",
+      "hi": "पृथ्वी एक साथ दो काम करती है। ये अपने झुके हुए अक्ष पर लगभग 24 घंटे में एक बार घूमती है: इसे घूर्णन कहते हैं, और इससे दिन-रात होते हैं। ये अपनी कक्षा पर सूरज का एक चक्कर लगभग 365 दिन और 6 घंटे में भी लगाती है: इसे परिक्रमण कहते हैं, और इससे साल बनता है। एक परिक्रमण में पृथ्वी लगभग 365 बार घूमती है। झुकी हुई पृथ्वी के सूरज का चक्कर लगाने से ऋतुएँ बदलती हैं और अलग-अलग महीनों में रात को अलग तारे दिखते हैं।"
      }
     },
     {
@@ -536,39 +430,75 @@
      "items": [
       {
        "q": {
-        "en": "A top spins on the floor and also moves round in a big circle. Which part is like revolution?",
-        "hi": "एक लट्टू ज़मीन पर घूमता है और साथ ही एक बड़े घेरे में भी चलता है। कौन-सा भाग परिक्रमण जैसा है?"
+        "en": "Which motion of the Earth gives us day and night?",
+        "hi": "पृथ्वी की कौन-सी गति से दिन और रात होते हैं?"
        },
        "options": [
         {
-         "en": "Moving round the big circle",
-         "hi": "बड़े घेरे में चलना"
+         "en": "Rotation: spinning on its axis",
+         "hi": "घूर्णन: अपने अक्ष पर घूमना"
         },
         {
-         "en": "Spinning on its tip",
-         "hi": "अपनी नोक पर घूमना"
+         "en": "Revolution: going round the Sun",
+         "hi": "परिक्रमण: सूरज का चक्कर लगाना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Revolution is going round another point or object along a path (an orbit).",
-        "hi": "परिक्रमण किसी दूसरे बिंदु या वस्तु के चारों ओर एक रास्ते (कक्षा) पर चलना है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Spinning on its own tip is rotation, like the Earth on its axis.",
-         "hi": "अपनी नोक पर घूमना घूर्णन है, जैसे पृथ्वी अपने अक्ष पर।"
+         "en": "One trip round the Sun takes a whole year. Day and night come every 24 hours, from the spin.",
+         "hi": "सूरज का एक चक्कर पूरे साल में होता है। दिन-रात हर 24 घंटे में घूर्णन से आते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "As the Earth spins, each place turns towards the Sun (day) and away from it (night).",
+        "hi": "पृथ्वी के घूमने से हर जगह सूरज की ओर (दिन) और उससे दूर (रात) जाती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why do we add an extra day, 29 February, every four years?",
+        "hi": "हर चार साल में एक दिन ज़्यादा, 29 फ़रवरी, क्यों जोड़ते हैं?"
+       },
+       "options": [
+        {
+         "en": "One revolution takes about 365 days and 6 hours",
+         "hi": "एक परिक्रमण में लगभग 365 दिन और 6 घंटे लगते हैं"
+        },
+        {
+         "en": "The Earth spins slower in February",
+         "hi": "फ़रवरी में पृथ्वी धीमी घूमती है"
+        },
+        {
+         "en": "The Moon adds a day",
+         "hi": "चाँद एक दिन जोड़ देता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The spin stays steady all year; February is just a name in our calendar.",
+         "hi": "घूर्णन पूरे साल एक-सा रहता है; फ़रवरी सिर्फ़ हमारे कैलेंडर का नाम है।"
+        },
+        {
+         "en": "Our calendar year follows the Sun, not the Moon.",
+         "hi": "हमारा कैलेंडर साल सूरज के हिसाब से चलता है, चाँद के नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Four extra quarter-days make one whole day, so every fourth year gets 366 days.",
+        "hi": "चार बार के चौथाई दिन मिलकर एक पूरा दिन बनते हैं, इसलिए हर चौथे साल में 366 दिन होते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again. With a friend, act it out: one is the Sun, the other walks round slowly while also turning round on the spot.",
-      "hi": "'फिर से शुरू' दबाओ। एक दोस्त के साथ इसका अभिनय करो: एक सूरज बने, दूसरा उसके चारों ओर धीरे चले और साथ ही अपनी जगह पर घूमे।"
+      "en": "Press Play again and read the date as the Earth goes round. Turn the Orbit and Labels buttons off and on.",
+      "hi": "\"पूरा साल चलाओ\" फिर दबाओ और पृथ्वी के चलते समय तारीख़ पढ़ो। \"कक्षा\" और \"नाम\" बटन बंद-चालू करके देखो।"
      }
     }
    ]
@@ -739,7 +669,7 @@
      "expect": "phase:waning_crescent",
      "say": {
       "en": "Drag the Moon round the Earth until only a thin crescent is lit.",
-      "hi": "चाँद को पृथ्वी के चारों ओर खींचो, जब तक केवल पतला हँसिया चाँद न दिखे।"
+      "hi": "चाँद को पृथ्वी के चारों ओर खींचो, जब तक सिर्फ़ पतला हँसिया चाँद न दिखे।"
      }
     },
     {
@@ -849,7 +779,7 @@
        "answer": 0,
        "why": {
         "en": "Only when new moon comes in an eclipse season are the three exactly in line.",
-        "hi": "केवल ग्रहण के मौसम की अमावस्या पर तीनों ठीक एक सीध में होते हैं।"
+        "hi": "सिर्फ़ ग्रहण के मौसम की अमावस्या पर तीनों ठीक एक सीध में होते हैं।"
        },
        "wrong": [
         "",
@@ -873,189 +803,78 @@
   {
    "id": "c07-science-gecu1-ch12-eclipse-day",
    "topic": "12.3.1",
-   "template": "scenario",
+   "template": "lightbox",
    "title": {
-    "en": "Eclipse day: safe and fearless",
-    "hi": "ग्रहण का दिन: सुरक्षित और निडर"
+    "en": "Eclipse day: watch safely, without fear",
+    "hi": "ग्रहण का दिन: सुरक्षित देखो, बिना डरे"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "school",
-    "role": {
-     "en": "A Class 7 student on eclipse day",
-     "hi": "ग्रहण के दिन कक्षा 7 का एक विद्यार्थी"
-    },
-    "scenes": [
-     {
-      "id": "start",
-      "text": {
-       "en": "A partial solar eclipse will be seen from your town this afternoon. Your friend Kabir wants to watch it. How will you look at the Sun?",
-       "hi": "आज दोपहर तुम्हारे शहर से आंशिक सूर्य ग्रहण दिखेगा। तुम्हारा दोस्त कबीर इसे देखना चाहता है। तुम सूरज को कैसे देखोगे?"
-      },
-      "choices": [
-       {
-        "id": "event",
-        "text": {
-         "en": "Go to the eclipse event run by the science club, with proper solar viewers",
-         "hi": "विज्ञान क्लब के ग्रहण कार्यक्रम में जाओ, जहाँ सही सौर चश्मे मिलते हैं"
-        },
-        "next": "myth",
-        "feedback": {
-         "en": "Wise. Organisers give safe eye protection and explain what you see.",
-         "hi": "समझदारी। आयोजक आँखों की सुरक्षा देते हैं और समझाते हैं कि क्या दिख रहा है।"
-        },
-        "good": true
-       },
-       {
-        "id": "sunglasses",
-        "text": {
-         "en": "Wear dark sunglasses and look up",
-         "hi": "गहरा धूप का चश्मा पहनकर ऊपर देखो"
-        },
-        "next": "redo",
-        "feedback": {
-         "en": "Sunglasses are far too weak. The Sun can still burn the eye and even cause blindness.",
-         "hi": "धूप का चश्मा बहुत कमज़ोर है। सूरज तब भी आँख जला सकता है और अंधापन तक हो सकता है।"
-        },
-        "good": false
-       },
-       {
-        "id": "binoculars",
-        "text": {
-         "en": "Look through binoculars to see it bigger",
-         "hi": "बड़ा देखने के लिए दूरबीन से देखो"
-        },
-        "next": "redo",
-        "feedback": {
-         "en": "Binoculars gather even more sunlight into the eye. Never do this.",
-         "hi": "दूरबीन और भी ज़्यादा धूप आँख में भेजती है। ऐसा कभी मत करो।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "redo",
-      "text": {
-       "en": "Your teacher stops you and explains the danger. What safe way can you choose instead?",
-       "hi": "शिक्षक तुम्हें रोककर ख़तरा समझाते हैं। इसके बदले तुम कौन-सा सुरक्षित तरीक़ा चुन सकते हो?"
-      },
-      "choices": [
-       {
-        "id": "projection",
-        "text": {
-         "en": "Watch the Sun's image on a wall, made by the teacher's small mirror",
-         "hi": "शिक्षक के छोटे दर्पण से दीवार पर बना सूरज का प्रतिबिंब देखो"
-        },
-        "next": "myth",
-        "feedback": {
-         "en": "Safe. A projected image lets everyone watch without looking at the Sun.",
-         "hi": "सुरक्षित। दीवार पर बने प्रतिबिंब से सब बिना सूरज को देखे ग्रहण देख सकते हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "quickpeek",
-        "text": {
-         "en": "Take just a quick peek at the Sun",
-         "hi": "सूरज को बस एक झलक देखो"
-        },
-        "next": "myth",
-        "feedback": {
-         "en": "Even a short look can harm the eye. Use a projection or a proper viewer.",
-         "hi": "थोड़ी देर देखना भी आँख को नुक़सान दे सकता है। दीवार पर प्रतिबिंब या सही चश्मा अपनाओ।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "myth",
-      "text": {
-       "en": "At home, a neighbour says that eating or going out during an eclipse is unlucky and everyone should stay hidden indoors. What do you say?",
-       "hi": "घर पर एक पड़ोसी कहते हैं कि ग्रहण में खाना या बाहर जाना अशुभ है और सबको घर में छिपे रहना चाहिए। तुम क्या कहोगे?"
-      },
-      "choices": [
-       {
-        "id": "explain",
-        "text": {
-         "en": "Politely explain that it is only the Moon's shadow; just do not look at the Sun directly",
-         "hi": "विनम्रता से समझाओ कि यह बस चाँद की छाया है; केवल सूरज को सीधे मत देखो"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Well said. Knowing the cause removes the fear. Scientists even travel to watch eclipses.",
-         "hi": "बहुत अच्छा। कारण जानने से डर दूर होता है। वैज्ञानिक तो ग्रहण देखने दूर-दूर जाते हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "afraid",
-        "text": {
-         "en": "Agree and hide, because an eclipse is dangerous in every way",
-         "hi": "मान जाओ और छिप जाओ, क्योंकि ग्रहण हर तरह से ख़तरनाक है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "The only real danger is looking at the Sun. Eating, cooking and going out are safe.",
-         "hi": "असली ख़तरा केवल सूरज को सीधे देखना है। खाना, पकाना और बाहर जाना सुरक्षित है।"
-        },
-        "good": false
-       }
-      ]
-     }
-    ]
+    "mode": "eclipse-view"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "choice:start:event",
-     "expect": "chose:event",
+     "target": "slider:progress",
+     "expect": "moved",
      "say": {
-      "en": "Read the scene. Choose the safe way to watch the eclipse.",
-      "hi": "दृश्य पढ़ो। ग्रहण देखने का सुरक्षित तरीक़ा चुनो।"
+      "en": "Move the time slider. Watch the Moon cover part of the Sun.",
+      "hi": "समय वाला स्लाइडर खिसकाओ। देखो चाँद सूरज का कुछ हिस्सा कैसे ढकता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What is the one real danger on eclipse day?",
-      "hi": "ग्रहण के दिन असली ख़तरा क्या है?"
+      "en": "Is it safe to watch the eclipse through dark sunglasses?",
+      "hi": "क्या धूप के काले चश्मे से ग्रहण देखना सुरक्षित है?"
      },
      "options": [
       {
-       "id": "look",
-       "en": "Looking straight at the Sun",
-       "hi": "सूरज को सीधे देखना"
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
       },
       {
-       "id": "food",
-       "en": "Eating food",
-       "hi": "खाना खाना"
-      },
-      {
-       "id": "outside",
-       "en": "Going outside",
-       "hi": "बाहर जाना"
+       "id": "yes",
+       "en": "Yes, they are dark enough",
+       "hi": "हाँ, वो काफ़ी काले हैं"
       }
      ],
-     "answer": "look"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "choice:myth:explain",
-     "expect": "chose:explain",
+     "target": "view:sunglasses",
+     "expect": "unsafe",
      "say": {
-      "en": "Choose what you say to the neighbour.",
-      "hi": "चुनो कि तुम पड़ोसी से क्या कहोगे।"
+      "en": "Choose sunglasses and read what happens.",
+      "hi": "धूप का चश्मा चुनो और पढ़ो क्या होता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "view:pinhole",
+     "expect": "projected",
+     "say": {
+      "en": "Now choose the pinhole projector.",
+      "hi": "अब पिनहोल प्रोजेक्टर चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A solar eclipse is the Moon's shadow falling on the Earth; it has a clear scientific cause. The Sun is still bright enough to damage the eye, so never look at it directly, or through sunglasses, binoculars or a telescope. Watch at an event with proper solar viewers, or as an image projected on a wall. Ancient Indian texts like the Surya Siddhanta even predicted eclipses.",
-      "hi": "सूर्य ग्रहण पृथ्वी पर पड़ने वाली चाँद की छाया है; इसका साफ़ वैज्ञानिक कारण है। सूरज तब भी इतना तेज़ होता है कि आँख को नुक़सान दे, इसलिए उसे कभी सीधे, या धूप के चश्मे, दूरबीन या टेलीस्कोप से मत देखो। सही सौर चश्मे वाले कार्यक्रम में देखो, या दीवार पर बना प्रतिबिंब देखो। सूर्य सिद्धांत जैसे प्राचीन भारतीय ग्रंथ तो ग्रहण का पहले से अनुमान लगा लेते थे।"
+      "en": "Even a thin crescent of the Sun can burn the back of the eye, and it does not hurt while it happens. Ordinary sunglasses are not enough. A pinhole projector is safe because you look at the screen, not at the Sun. The picture is upside down because light travels in straight lines through the hole.",
+      "hi": "सूरज का पतला-सा हिस्सा भी आँख के पिछले हिस्से को जला सकता है, और उस समय दर्द भी नहीं होता। साधारण धूप का चश्मा काफ़ी नहीं है। पिनहोल प्रोजेक्टर सुरक्षित है क्योंकि तुम पर्दे को देखते हो, सूरज को नहीं। तस्वीर उलटी बनती है क्योंकि रोशनी छेद से सीधी रेखा में जाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "view:filter",
+     "expect": "safe-filter",
+     "say": {
+      "en": "Choose a proper solar filter.",
+      "hi": "सही सोलर फ़िल्टर चुनो।"
      }
     },
     {
@@ -1063,47 +882,83 @@
      "items": [
       {
        "q": {
-        "en": "Which is a safe way to watch a solar eclipse?",
-        "hi": "सूर्य ग्रहण देखने का सुरक्षित तरीक़ा कौन-सा है?"
+        "en": "Someone says food cooked during an eclipse turns bad. What is true?",
+        "hi": "कोई कहता है कि ग्रहण में बना खाना ख़राब हो जाता है। सच क्या है?"
        },
        "options": [
         {
-         "en": "Looking through sunglasses",
-         "hi": "धूप के चश्मे से देखना"
+         "en": "An eclipse is only a shadow; food is fine",
+         "hi": "ग्रहण बस एक परछाई है; खाना ठीक रहता है"
         },
         {
-         "en": "Watching the Sun's image projected on a wall",
-         "hi": "दीवार पर बना सूरज का प्रतिबिंब देखना"
+         "en": "Food turns poisonous",
+         "hi": "खाना ज़हरीला हो जाता है"
         },
         {
-         "en": "Looking for just a few seconds",
-         "hi": "बस कुछ सेकंड देखना"
+         "en": "Food must be thrown away",
+         "hi": "खाना फेंक देना चाहिए"
         }
        ],
-       "answer": 1,
-       "why": {
-        "en": "A projected image lets you watch without any sunlight entering your eyes from the Sun.",
-        "hi": "दीवार के प्रतिबिंब से सूरज की सीधी धूप आँखों में गए बिना ग्रहण देख सकते हो।"
-       },
+       "answer": 0,
        "wrong": [
-        {
-         "en": "Sunglasses cut only a little light; the eye can still be harmed.",
-         "hi": "धूप का चश्मा थोड़ा ही प्रकाश रोकता है; आँख को फिर भी नुक़सान हो सकता है।"
-        },
         "",
         {
-         "en": "Even a few seconds of direct sunlight can damage the eye.",
-         "hi": "कुछ सेकंड की सीधी धूप भी आँख को नुक़सान दे सकती है।"
+         "en": "Nothing reaches the food. The Moon only blocks some sunlight.",
+         "hi": "खाने तक कुछ नहीं पहुँचता। चाँद बस कुछ धूप रोकता है।"
+        },
+        {
+         "en": "There is no reason to waste food.",
+         "hi": "खाना फेंकने की कोई वजह नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A solar eclipse is the Moon's shadow falling on Earth.",
+        "hi": "सूर्य ग्रहण धरती पर पड़ने वाली चाँद की परछाई है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does a pinhole show the Sun upside down?",
+        "hi": "पिनहोल में सूरज उलटा क्यों दिखता है?"
+       },
+       "options": [
+        {
+         "en": "Rays cross as they go straight through the hole",
+         "hi": "किरणें छेद से सीधी जाते हुए एक-दूसरे को काटती हैं"
+        },
+        {
+         "en": "The box is upside down",
+         "hi": "डिब्बा उलटा रखा है"
+        },
+        {
+         "en": "The Moon flips the Sun",
+         "hi": "चाँद सूरज को उलट देता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Turning the box does not change it. The rays cross at the hole.",
+         "hi": "डिब्बा घुमाने से कुछ नहीं बदलता। किरणें छेद पर कटती हैं।"
+        },
+        {
+         "en": "A pinhole flips anything, eclipse or not.",
+         "hi": "पिनहोल हर चीज़ को उलटता है, ग्रहण हो या न हो।"
+        }
+       ],
+       "why": {
+        "en": "Light from the top of the Sun goes to the bottom of the screen, and the other way round.",
+        "hi": "सूरज के ऊपर वाले हिस्से की रोशनी पर्दे के नीचे जाती है, और नीचे वाले की ऊपर।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and try the other choices to read the feedback. Find out when the next solar eclipse will be seen from India.",
-      "hi": "'फिर से शुरू' दबाओ और दूसरे विकल्प चुनकर देखो। पता करो कि भारत से अगला सूर्य ग्रहण कब दिखेगा।"
+      "en": "Move the time slider to see the crescent grow and shrink. Make a pinhole viewer at home from two sheets of card, with an adult.",
+      "hi": "समय वाला स्लाइडर खिसकाकर अर्धचंद्र को बढ़ते-घटते देखो। घर पर किसी बड़े के साथ दो कार्ड से पिनहोल व्यूअर बनाओ।"
      }
     }
    ]
@@ -1207,7 +1062,7 @@
        "answer": 0,
        "why": {
         "en": "Only at full moon is the Earth between the Sun and the Moon.",
-        "hi": "केवल पूर्णिमा पर पृथ्वी सूरज और चाँद के बीच होती है।"
+        "hi": "सिर्फ़ पूर्णिमा पर पृथ्वी सूरज और चाँद के बीच होती है।"
        },
        "wrong": [
         "",

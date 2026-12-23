@@ -1,3 +1,4 @@
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 // Help Center guides (C129): one task per guide, 3 to 7 steps, written from
 // the screens as they are today. Button and field names are quoted exactly
 // as the screen shows them (the app's screens are in English, so the Hindi
@@ -7,6 +8,8 @@
 // HINDI_REVIEWED stays false, and every Hindi page says so, until Noor
 // approves it. test/help/help.test.ts checks every guide has both
 // languages, 3 to 7 steps, and related guides that exist.
+
+const GPT = ASSISTANT_NAMES.openai;
 
 export type HelpLang = 'en' | 'hi';
 export const HELP_LANGS: readonly HelpLang[] = ['en', 'hi'];
@@ -117,6 +120,30 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
     related: ['sign-in', 'forgot-password', 'raise-a-ticket'],
     keywords: ['2fa', 'mfa', 'totp', 'google authenticator', 'microsoft authenticator', 'qr', 'two step', 'security', 'सुरक्षा', 'ऑथेंटिकेटर'],
+  },
+  {
+    slug: 'connect-an-assistant',
+    category: 'account',
+    audience: 'office',
+    title: { en: `Connect Claude or ${GPT} to your school`, hi: `Claude या ${GPT} को अपने स्कूल से जोड़ें` },
+    summary: {
+      en: 'Paste one address into your assistant, sign in and approve. It can look things up and prepare changes; a person approves every change here.',
+      hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
+    },
+    steps: [
+      { en: `Easiest: in “My account”, open “AI assistants” and press Connect next to your assistant. The address is copied for you.`, hi: `सबसे आसान: “My account” में “AI assistants” खोलें और अपने असिस्टेंट के आगे Connect दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
+      { en: 'Or copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'या यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
+      { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
+      { en: 'Your assistant opens SchoolingRoot. If you are already signed in on this phone or computer, just press Allow and it is connected. We email you each time an assistant is connected.', hi: 'आपका असिस्टेंट SchoolingRoot खोलता है। अगर आप इस फ़ोन या कंप्यूटर पर पहले से साइन-इन हैं, तो बस अनुमति दें दबाएँ, जुड़ जाएगा। हर बार कोई असिस्टेंट जुड़ने पर हम आपको ईमेल करते हैं।' },
+      { en: 'It now shows under “Connected assistants” in “My account”. Disconnect it there at any time.', hi: 'अब यह “My account” में “Connected assistants” के नीचे दिखता है। वहाँ से इसे कभी भी हटा सकते हैं।' },
+    ],
+    tips: [
+      { en: 'Opening the address in a web browser brings you to this guide: it works only inside an assistant.', hi: 'यह पता वेब ब्राउज़र में खोलने पर यह गाइड खुलती है: यह केवल असिस्टेंट के अंदर काम करता है।' },
+      { en: 'Students appear to the assistant as codes, never by name.', hi: 'असिस्टेंट को छात्र कोड के रूप में दिखते हैं, नाम से कभी नहीं।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['set-up-authenticator', 'sign-in'],
+    keywords: ['mcp', 'claude', GPT.toLowerCase(), 'connector', 'assistant', 'ai', 'connect', 'असिस्टेंट', 'कनेक्टर'],
   },
   {
     slug: 'send-staff-reset-code',
@@ -1763,13 +1790,13 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     title: { en: 'Add your school’s own tutor', hi: 'अपने स्कूल का अपना ट्यूटर जोड़ें' },
     summary: {
       en: 'AI Tutors lists SchoolingRoot’s tutors, which you can switch on or off for your school, and lets you add tutors of your own. Both reach TopperRoot of a family linked to your school.',
-      hi: 'AI Tutors में SchoolingRoot के ट्यूटर दिखते हैं, जिन्हें आप अपने स्कूल के लिए चालू या बंद कर सकते हैं, और आप अपने ट्यूटर भी जोड़ सकते हैं। दोनों आपके स्कूल से जुड़े परिवार के Family ऐप में पहुँचते हैं।',
+      hi: 'AI Tutors में SchoolingRoot के ट्यूटर दिखते हैं, जिन्हें आप अपने स्कूल के लिए चालू या बंद कर सकते हैं, और आप अपने ट्यूटर भी जोड़ सकते हैं। दोनों आपके स्कूल से जुड़े परिवार के TopperRoot ऐप में पहुँचते हैं।',
     },
     steps: [
       { en: 'Open “AI Tutors” from the menu.', hi: 'मेनू से “AI Tutors” खोलें।' },
       { en: 'Under the platform’s tutors, switch a tutor off if you do not want families of your school to see it. Switch it on again at any time.', hi: 'प्लेटफ़ॉर्म के ट्यूटर में, किसी ट्यूटर को बंद करें अगर आप नहीं चाहते कि आपके स्कूल के परिवार उसे देखें। कभी भी उसे फिर चालू करें।' },
       { en: 'Under your school’s tutors, press “Add a tutor”. Type a name, choose the subject, write one line on how this tutor teaches, and choose the language.', hi: 'अपने स्कूल के ट्यूटर में “Add a tutor” दबाएँ। नाम लिखें, विषय चुनें, एक पंक्ति में लिखें कि यह ट्यूटर कैसे पढ़ाता है, और भाषा चुनें।' },
-      { en: 'Press “Save”. The tutor shows in TopperRoot of a family that has linked to your school, under your school’s name.', hi: '“Save” दबाएँ। ट्यूटर आपके स्कूल से जुड़े परिवार के Family ऐप में आपके स्कूल के नाम के नीचे दिखता है।' },
+      { en: 'Press “Save”. The tutor shows in TopperRoot of a family that has linked to your school, under your school’s name.', hi: '“Save” दबाएँ। ट्यूटर आपके स्कूल से जुड़े परिवार के TopperRoot ऐप में आपके स्कूल के नाम के नीचे दिखता है।' },
       { en: 'To change a tutor, press “Edit”. To stop showing it, switch it off: it stays in the list and can be switched on again.', hi: 'ट्यूटर बदलने के लिए “Edit” दबाएँ। उसे दिखाना रोकने के लिए बंद करें: वह सूची में रहता है और फिर चालू हो सकता है।' },
     ],
     tips: [

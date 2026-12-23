@@ -16,8 +16,10 @@
   {
    "n": "x06.2",
    "title": "Vocabulary in Context: the language of colour and gardening",
-   "labs": [],
-   "why_no_lab": "The key words are met inside the reading lab above."
+   "labs": [
+    "c09-english-iebe1-x06-colours"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "x06.3",
@@ -231,6 +233,278 @@
      "say": {
       "en": "Close your eyes and picture a garden or a field near your home. Call one part of it by the name of something else, as the poem does. Say your metaphor aloud.",
       "hi": "आँखें बंद करके अपने घर के पास का कोई बगीचा या खेत सोचो। उसके एक भाग को किसी और चीज़ का नाम दो, जैसे कविता करती है। अपना रूपक ज़ोर से बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-english-iebe1-x06-colours",
+   "topic": "x06.2",
+   "template": "sort",
+   "title": {
+    "en": "Colour words and gardening words",
+    "hi": "रंग के शब्द और बाग़बानी के शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "colour",
+      "label": {
+       "en": "A colour word",
+       "hi": "रंग का शब्द"
+      }
+     },
+     {
+      "id": "garden",
+      "label": {
+       "en": "A gardening word",
+       "hi": "बाग़बानी का शब्द"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "crimson",
+      "text": {
+       "en": "crimson",
+       "hi": "crimson: गहरा लाल"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Crimson is a deep red, so it names a colour.",
+       "hi": "Crimson गहरा लाल है, इसलिए यह रंग का नाम है।"
+      }
+     },
+     {
+      "id": "emerald",
+      "text": {
+       "en": "emerald",
+       "hi": "emerald: चमकीला हरा"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Emerald is a bright green, like the gem.",
+       "hi": "Emerald चमकीला हरा है, उस रत्न की तरह।"
+      }
+     },
+     {
+      "id": "saffron",
+      "text": {
+       "en": "saffron",
+       "hi": "saffron: केसरिया"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Saffron is a warm orange-yellow.",
+       "hi": "Saffron गरम नारंगी-पीला रंग है।"
+      }
+     },
+     {
+      "id": "azure",
+      "text": {
+       "en": "azure",
+       "hi": "azure: आसमानी नीला"
+      },
+      "bin": "colour",
+      "why": {
+       "en": "Azure is the clear blue of the sky.",
+       "hi": "Azure आसमान का साफ़ नीला रंग है।"
+      }
+     },
+     {
+      "id": "till",
+      "text": {
+       "en": "till",
+       "hi": "till: ज़मीन जोतना"
+      },
+      "bin": "garden",
+      "why": {
+       "en": "To till is to prepare the soil for planting.",
+       "hi": "Till का मतलब है बुआई के लिए मिट्टी तैयार करना।"
+      }
+     },
+     {
+      "id": "sow",
+      "text": {
+       "en": "sow",
+       "hi": "sow: बीज बोना"
+      },
+      "bin": "garden",
+      "why": {
+       "en": "To sow is to put seeds into the soil.",
+       "hi": "Sow का मतलब है मिट्टी में बीज डालना।"
+      }
+     },
+     {
+      "id": "prune",
+      "text": {
+       "en": "prune",
+       "hi": "prune: छँटाई करना"
+      },
+      "bin": "garden",
+      "why": {
+       "en": "To prune is to cut back a plant so it grows well.",
+       "hi": "Prune का मतलब है पौधे की छँटाई ताकि वह अच्छे से बढ़े।"
+      }
+     },
+     {
+      "id": "trowel",
+      "text": {
+       "en": "trowel",
+       "hi": "trowel: खुरपी"
+      },
+      "bin": "garden",
+      "why": {
+       "en": "A trowel is a small hand tool for digging.",
+       "hi": "Trowel खोदने का छोटा हाथ का औज़ार है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:crimson",
+     "expect": "placed:crimson",
+     "say": {
+      "en": "Tap the card that says crimson.",
+      "hi": "crimson वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort, which group will saffron go into?",
+      "hi": "छाँटने से पहले बताओ, saffron किस समूह में जाएगा?"
+     },
+     "options": [
+      {
+       "id": "colour",
+       "en": "the colour words",
+       "hi": "रंग वाले शब्दों में"
+      },
+      {
+       "id": "garden",
+       "en": "the gardening words",
+       "hi": "बाग़बानी वाले शब्दों में"
+      },
+      {
+       "id": "both",
+       "en": "it fits both equally",
+       "hi": "दोनों में बराबर"
+      }
+     ],
+     "answer": "colour"
+    },
+    {
+     "kind": "do",
+     "target": "bin:colour",
+     "expect": "correct:crimson",
+     "say": {
+      "en": "Drop crimson into the colour group.",
+      "hi": "crimson को रंग वाले समूह में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी कार्ड भी लगाओ, फिर जाँचो पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem paints with two kinds of words. Colour words, like crimson and azure, give the picture. Gardening words, like till, sow and prune, give the work that makes the picture. A good description of a garden uses both: what it looks like and what was done to it.",
+      "hi": "कविता दो तरह के शब्दों से चित्र बनाती है। रंग के शब्द, जैसे crimson और azure, तस्वीर देते हैं। बाग़बानी के शब्द, जैसे till, sow और prune, वह मेहनत देते हैं जिससे तस्वीर बनती है। बगीचे का अच्छा बखान दोनों इस्तेमाल करता है: वह कैसा दिखता है और उसके साथ क्या किया गया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word names the work of putting seeds into the soil?",
+        "hi": "मिट्टी में बीज डालने के काम का शब्द कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "crimson",
+         "hi": "क्रिमसन (crimson)"
+        },
+        {
+         "en": "sow",
+         "hi": "सो (sow)"
+        },
+        {
+         "en": "azure",
+         "hi": "एज़्योर (azure)"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Crimson is a colour, not a job in the garden.",
+         "hi": "Crimson रंग है, बगीचे का काम नहीं।"
+        },
+        "",
+        {
+         "en": "Azure is a colour of the sky.",
+         "hi": "Azure आसमान का रंग है।"
+        }
+       ],
+       "why": {
+        "en": "To sow is to put seeds into the soil.",
+        "hi": "Sow का मतलब है मिट्टी में बीज डालना।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which word could replace \"deep red\" in a description?",
+        "hi": "बखान में \"गहरा लाल\" की जगह कौन-सा शब्द आ सकता है?"
+       },
+       "options": [
+        {
+         "en": "prune",
+         "hi": "प्रून (prune)"
+        },
+        {
+         "en": "trowel",
+         "hi": "ट्रॉवेल (trowel)"
+        },
+        {
+         "en": "crimson",
+         "hi": "क्रिमसन (crimson)"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "Prune is cutting a plant back.",
+         "hi": "Prune पौधे की छँटाई है।"
+        },
+        {
+         "en": "A trowel is a digging tool.",
+         "hi": "Trowel खोदने का औज़ार है।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Crimson means a deep red.",
+        "hi": "Crimson का मतलब गहरा लाल है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at a garden, a park or a row of pots near you. Describe it in two sentences: one with a colour word and one with a gardening word.",
+      "hi": "अपने पास का कोई बगीचा, पार्क या गमलों की कतार देखो। दो वाक्यों में बखान करो: एक में रंग का शब्द और एक में बाग़बानी का शब्द।"
      }
     }
    ]

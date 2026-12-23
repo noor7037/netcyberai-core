@@ -55,10 +55,18 @@ describe('the parent area in four tabs', () => {
     const html = render({
       english: { granted: true },
       habit: [{ childId: 'c1', goal: 4, jar: null, summary: { done: 1, goal: 4, masteredCount: 0, masteredTitles: [], support: null }, talk: null }],
-      slots: { overview: h('p', { 'data-slot-overview': true }), children: h('p', { 'data-slot-phones': true }), school: h('p', { 'data-slot-school': true }), learning: h('p', { 'data-slot-learning': true }) },
+      slots: {
+        tools: h('p', { 'data-slot-tools': true }),
+        week: h('p', { 'data-slot-week': true }),
+        childSettings: h('p', { 'data-slot-child-settings': true }),
+        children: h('p', { 'data-slot-phones': true }),
+        school: h('p', { 'data-slot-school': true }),
+        notify: h('p', { 'data-slot-notify': true }),
+        learning: [{ id: 'requests', title: 'Ask for a chapter', icon: 'book', body: h('p', { 'data-slot-learning': true }) }],
+      },
     });
     const me = panel(html, 'me');
-    for (const r of ['learning', 'privacy', 'language', 'signout', 'delete']) expect(me).toContain(`data-parent-row="${r}"`);
+    for (const r of ['requests', 'privacy', 'language', 'signout', 'delete']) expect(me).toContain(`data-parent-row="${r}"`);
     expect(me).toContain('data-slot-learning');
     expect(me).toContain(words['fam.parent.signOutAll']);
     expect(me).toContain(words['fam.parent.deleteAccountYes']);
@@ -66,9 +74,14 @@ describe('the parent area in four tabs', () => {
     for (const r of ['manage', 'habit', 'phones']) expect(kids).toContain(`data-parent-row="${r}"`);
     expect(kids).toContain('data-child-edit');
     expect(kids).toContain('data-parent-english');
-    expect(kids).toContain('data-slot-overview');
+    // 2026-12-16: a child is one view at a time (week, settings); tools are on Home; School has its notifications view.
+    expect(kids).toContain('data-parent-view="week"');
+    expect(kids).toContain('data-slot-week');
+    expect(kids).toContain('data-slot-child-settings');
     expect(kids).toContain('data-slot-phones');
+    expect(panel(html, 'home')).toContain('data-slot-tools');
     expect(panel(html, 'school')).toContain('data-slot-school');
+    expect(panel(html, 'school')).toContain('data-slot-notify');
   });
 
   it('lists what needs the parent as cards with one action each, or says nothing does', () => {
@@ -132,7 +145,7 @@ describe('the parent area in four tabs', () => {
     const html = render({ slots: {} });
     expect(panel(html, 'me')).toContain(words['fam.parent.learningEmpty']);
     expect(panel(html, 'me')).toContain(words['fam.parent.goChildren']);
-    expect(panel(render({ slots: { learning: h('p', { 'data-learning-body': true }, 'x') } }), 'me')).not.toContain('data-parent-empty');
+    expect(panel(render({ slots: { learning: [{ id: 'autoplay', title: 'x', icon: 'chat', body: h('p', { 'data-learning-body': true }, 'x') }] } }), 'me')).not.toContain('data-parent-empty');
   });
 
   it('has every new word in English and Hindi', () => {

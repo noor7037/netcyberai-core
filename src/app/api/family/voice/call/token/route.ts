@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { callGate } from '@/lib/family/call-gate';
+import { callContext, callScope, callWhere } from '@/lib/family/call-context';
+import { coachBrain } from '@/lib/family/coach/pack';
+import { requestSchoolBooks, requestStudyBrain } from '@/lib/family/school';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { familyModuleOn } from '@/lib/family/flags';
 import { liveAiContext } from '@/lib/family/english/live';
@@ -17,6 +20,10 @@ import { indiaDate } from '@/lib/time/india';
 // realtime voice, the answer is 503 `{ error: 'not_switched_on' }` and the phone uses the chain (listen, answer, speak).
 // A refusal reads the same on every path, so the screen never says why a provider is missing. No database connection is
 // held while the provider mints (F1-3). The token is never cached, stored or logged.
+// The chapter the child has open (`{ where: { kind: 'book_chapter' | 'book_topic', key, topicId? } }`, the ids the chapter
+// reader's tutor sends) is checked here as chat checks it (call-context.ts): only a chapter of this child's own book
+// counts, and its lesson text, read on the server, goes first in the voice's context. Anything else is ignored: no body,
+// a bad shape or another child's chapter mints the same token as before.
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
 
@@ -34,6 +41,13 @@ export async function POST(req: NextRequest) {
   // The block goes back to the day when the provider does not mint (nothing was spoken on it).
   const refund = () => withFamilyContext(claims, (db) => giveBackVoiceSeconds(db, session.accountId, childId, indiaDate(), grant)).catch(() => undefined);
   try {
+    // docs/51 C1: the school's day (with the parent's school-link consent), read before the transaction as the
+    // understand route reads it, so the live voice is told the same day as the typed tutor.
+    const school = await requestStudyBrain(claims, chosen).catch(() => null);
+    const body = (await req.json().catch(() => null)) as { where?: unknown } | null;
+    const where = body && typeof body === 'object' ? callWhere(body.where) : null;
+    // C561: the school's books are read only for a chapter named (as the understand route reads them for a place).
+    const schoolBooks = where ? await requestSchoolBooks(claims, chosen).catch(() => [] as string[]) : [];
     const plan = await withFamilyContext(claims, async (db): Promise<Extract<PreparedRealtime, { ok: true }> | NextResponse> => {
       if (!(await familyModuleOn(db, 'tutor_call', session.accountId))) return fail('off', 403);
       const call = await callGate(db, session.accountId, chosen);
@@ -49,7 +63,9 @@ export async function POST(req: NextRequest) {
       left = Math.max(0, day.limit - used);
       childId = call.child.childId;
       const ctx = await liveAiContext(db, session.accountId, call.children.map((c) => c.firstName));
-      const prepared = await prepareRealtimeToken(db, ctx, 'family.voice_call', { language: call.language, maxSeconds: grant });
+      const { brain } = await coachBrain(db, session.accountId, call.child, school);
+      const scope = where ? await callScope(call.child, schoolBooks, where).catch(() => null) : null;
+      const prepared = await prepareRealtimeToken(db, ctx, 'family.voice_call', { language: call.language, maxSeconds: grant, context: callContext(scope, brain) });
       if (prepared.ok) return prepared;
       await giveBackVoiceSeconds(db, session.accountId, call.child.childId, today, grant);
       if (prepared.reason === 'cap_reached') return fail('ai_cap_reached', 429);

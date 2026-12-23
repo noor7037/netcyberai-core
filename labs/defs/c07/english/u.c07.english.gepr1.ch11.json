@@ -262,7 +262,7 @@
   {
    "id": "c07-english-gepr1-ch11-rhymes",
    "topic": "11.2",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Rhyming pairs in the poem",
     "hi": "कविता के तुक वाले जोड़े"
@@ -270,33 +270,91 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Rhyming pairs in the poem",
+     "hi": "कविता के तुक वाले जोड़े"
+    },
+    "ask": {
+     "en": "Read the word on the card. Tap the word it rhymes with.",
+     "hi": "कार्ड का शब्द पढ़ो। वो शब्द छुओ जिससे इसकी तुक मिलती है।"
+    },
+    "bins": [
      {
       "id": "away",
-      "left": {
+      "label": {
        "en": "away",
        "hi": "away"
-      },
-      "right": {
+      }
+     },
+     {
+      "id": "speaking",
+      "label": {
+       "en": "speaking",
+       "hi": "speaking"
+      }
+     },
+     {
+      "id": "dreaming",
+      "label": {
+       "en": "dreaming",
+       "hi": "dreaming"
+      }
+     },
+     {
+      "id": "make",
+      "label": {
+       "en": "make",
+       "hi": "make"
+      }
+     },
+     {
+      "id": "knowing",
+      "label": {
+       "en": "knowing",
+       "hi": "knowing"
+      }
+     },
+     {
+      "id": "by",
+      "label": {
+       "en": "by",
+       "hi": "by"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "away",
+      "text": {
        "en": "day",
        "hi": "day"
       },
+      "bin": "away",
       "why": {
        "en": "'away' and 'day' end with the same sound.",
        "hi": "'away' और 'day' की आख़िरी ध्वनि एक-सी है।"
       }
      },
      {
-      "id": "speaking",
-      "left": {
-       "en": "speaking",
-       "hi": "speaking"
+      "id": "by",
+      "text": {
+       "en": "sky",
+       "hi": "sky"
       },
-      "right": {
+      "bin": "by",
+      "why": {
+       "en": "'by' and 'sky' end with the same sound.",
+       "hi": "'by' और 'sky' की आख़िरी ध्वनि एक-सी है।"
+      }
+     },
+     {
+      "id": "speaking",
+      "text": {
        "en": "shrieking",
        "hi": "shrieking"
       },
+      "bin": "speaking",
       "why": {
        "en": "'speaking' and 'shrieking' end with the same sound.",
        "hi": "'speaking' और 'shrieking' की आख़िरी ध्वनि एक-सी है।"
@@ -304,14 +362,11 @@
      },
      {
       "id": "dreaming",
-      "left": {
-       "en": "dreaming",
-       "hi": "dreaming"
-      },
-      "right": {
+      "text": {
        "en": "steaming",
        "hi": "steaming"
       },
+      "bin": "dreaming",
       "why": {
        "en": "'dreaming' and 'steaming' end with the same sound.",
        "hi": "'dreaming' और 'steaming' की आख़िरी ध्वनि एक-सी है।"
@@ -319,14 +374,11 @@
      },
      {
       "id": "make",
-      "left": {
-       "en": "make",
-       "hi": "make"
-      },
-      "right": {
+      "text": {
        "en": "take",
        "hi": "take"
       },
+      "bin": "make",
       "why": {
        "en": "'make' and 'take' end with the same sound.",
        "hi": "'make' और 'take' की आख़िरी ध्वनि एक-सी है।"
@@ -334,32 +386,14 @@
      },
      {
       "id": "knowing",
-      "left": {
-       "en": "knowing",
-       "hi": "knowing"
-      },
-      "right": {
+      "text": {
        "en": "going",
        "hi": "going"
       },
+      "bin": "knowing",
       "why": {
        "en": "'knowing' and 'going' end with the same sound.",
        "hi": "'knowing' और 'going' की आख़िरी ध्वनि एक-सी है।"
-      }
-     },
-     {
-      "id": "by",
-      "left": {
-       "en": "by",
-       "hi": "by"
-      },
-      "right": {
-       "en": "sky",
-       "hi": "sky"
-      },
-      "why": {
-       "en": "'by' and 'sky' end with the same sound.",
-       "hi": "'by' और 'sky' की आख़िरी ध्वनि एक-सी है।"
       }
      }
     ]
@@ -367,11 +401,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:away",
-     "expect": "matched:away",
+     "target": "bin:away",
+     "expect": "correct:away",
      "say": {
-      "en": "Tap a word, then tap the word that rhymes with it.",
-      "hi": "एक शब्द छुओ, फिर उसका तुक वाला शब्द छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -401,20 +435,47 @@
     },
     {
      "kind": "do",
-     "target": "left:by",
-     "expect": "matched:by",
+     "target": "bin:by",
+     "expect": "correct:by",
      "say": {
-      "en": "Match 'by'.",
-      "hi": "'by' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:speaking",
+     "expect": "correct:speaking",
      "say": {
-      "en": "Match every word, then press Check.",
-      "hi": "सारे शब्द मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:dreaming",
+     "expect": "correct:dreaming",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:make",
+     "expect": "correct:make",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:knowing",
+     "expect": "correct:knowing",
+     "say": {
+      "en": "Card 6: read it and tap the box where it belongs.",
+      "hi": "कार्ड 6: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -513,7 +574,7 @@
   {
    "id": "c07-english-gepr1-ch11-cry-words",
    "topic": "11.3",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Words for loud and soft sounds",
     "hi": "तेज़ और धीमी आवाज़ों के शब्द"
@@ -521,18 +582,91 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Words for loud and soft sounds",
+     "hi": "तेज़ और धीमी आवाज़ों के शब्द"
+    },
+    "ask": {
+     "en": "Read the meaning on the card. Tap the word that has this meaning.",
+     "hi": "कार्ड पर लिखा मतलब पढ़ो। वो शब्द छुओ जिसका ये मतलब है।"
+    },
+    "bins": [
      {
       "id": "yelling",
-      "left": {
+      "label": {
        "en": "yelling",
        "hi": "yelling"
+      }
+     },
+     {
+      "id": "screaming",
+      "label": {
+       "en": "screaming",
+       "hi": "screaming"
+      }
+     },
+     {
+      "id": "wailing",
+      "label": {
+       "en": "wailing",
+       "hi": "wailing"
+      }
+     },
+     {
+      "id": "screeching",
+      "label": {
+       "en": "screeching",
+       "hi": "screeching"
+      }
+     },
+     {
+      "id": "hollering",
+      "label": {
+       "en": "hollering",
+       "hi": "hollering"
+      }
+     },
+     {
+      "id": "whimpering",
+      "label": {
+       "en": "whimpering",
+       "hi": "whimpering"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "wailing",
+      "text": {
+       "en": "crying loudly with sorrow",
+       "hi": "दुख में ज़ोर से रोना"
       },
-      "right": {
+      "bin": "wailing",
+      "why": {
+       "en": "'wailing' means crying loudly with sorrow.",
+       "hi": "'wailing' का अर्थ है: दुख में ज़ोर से रोना।"
+      }
+     },
+     {
+      "id": "whimpering",
+      "text": {
+       "en": "crying softly in a low, broken voice",
+       "hi": "धीमी, टूटी आवाज़ में हल्का रोना"
+      },
+      "bin": "whimpering",
+      "why": {
+       "en": "'whimpering' means crying softly in a low, broken voice.",
+       "hi": "'whimpering' का अर्थ है: धीमी, टूटी आवाज़ में हल्का रोना।"
+      }
+     },
+     {
+      "id": "yelling",
+      "text": {
        "en": "shouting loudly, often from anger or excitement",
        "hi": "ग़ुस्से या उत्साह में ज़ोर से चिल्लाना"
       },
+      "bin": "yelling",
       "why": {
        "en": "'yelling' means shouting loudly, often from anger or excitement.",
        "hi": "'yelling' का अर्थ है: ग़ुस्से या उत्साह में ज़ोर से चिल्लाना।"
@@ -540,44 +674,23 @@
      },
      {
       "id": "screaming",
-      "left": {
-       "en": "screaming",
-       "hi": "screaming"
-      },
-      "right": {
+      "text": {
        "en": "crying out in fear or great excitement",
        "hi": "डर या बहुत उत्साह में चीख़ना"
       },
+      "bin": "screaming",
       "why": {
        "en": "'screaming' means crying out in fear or great excitement.",
        "hi": "'screaming' का अर्थ है: डर या बहुत उत्साह में चीख़ना।"
       }
      },
      {
-      "id": "wailing",
-      "left": {
-       "en": "wailing",
-       "hi": "wailing"
-      },
-      "right": {
-       "en": "crying loudly with sorrow",
-       "hi": "दुख में ज़ोर से रोना"
-      },
-      "why": {
-       "en": "'wailing' means crying loudly with sorrow.",
-       "hi": "'wailing' का अर्थ है: दुख में ज़ोर से रोना।"
-      }
-     },
-     {
       "id": "screeching",
-      "left": {
-       "en": "screeching",
-       "hi": "screeching"
-      },
-      "right": {
+      "text": {
        "en": "making a high, piercing sound",
        "hi": "ऊँची, कान चीरने वाली आवाज़ निकालना"
       },
+      "bin": "screeching",
       "why": {
        "en": "'screeching' means making a high, piercing sound.",
        "hi": "'screeching' का अर्थ है: ऊँची, कान चीरने वाली आवाज़ निकालना।"
@@ -585,32 +698,14 @@
      },
      {
       "id": "hollering",
-      "left": {
-       "en": "hollering",
-       "hi": "hollering"
-      },
-      "right": {
+      "text": {
        "en": "calling out loudly in an easy, informal way",
        "hi": "सहजता से ज़ोर से पुकारना"
       },
+      "bin": "hollering",
       "why": {
        "en": "'hollering' means calling out loudly in an easy, informal way.",
        "hi": "'hollering' का अर्थ है: सहजता से ज़ोर से पुकारना।"
-      }
-     },
-     {
-      "id": "whimpering",
-      "left": {
-       "en": "whimpering",
-       "hi": "whimpering"
-      },
-      "right": {
-       "en": "crying softly in a low, broken voice",
-       "hi": "धीमी, टूटी आवाज़ में हल्का रोना"
-      },
-      "why": {
-       "en": "'whimpering' means crying softly in a low, broken voice.",
-       "hi": "'whimpering' का अर्थ है: धीमी, टूटी आवाज़ में हल्का रोना।"
       }
      }
     ]
@@ -618,11 +713,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:wailing",
-     "expect": "matched:wailing",
+     "target": "bin:wailing",
+     "expect": "correct:wailing",
      "say": {
-      "en": "Tap a word, then tap its meaning.",
-      "hi": "एक शब्द छुओ, फिर उसका अर्थ छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -652,20 +747,47 @@
     },
     {
      "kind": "do",
-     "target": "left:whimpering",
-     "expect": "matched:whimpering",
+     "target": "bin:whimpering",
+     "expect": "correct:whimpering",
      "say": {
-      "en": "Match 'whimpering'.",
-      "hi": "'whimpering' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:yelling",
+     "expect": "correct:yelling",
      "say": {
-      "en": "Match all the words, then press Check.",
-      "hi": "सारे शब्द मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:screaming",
+     "expect": "correct:screaming",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:screeching",
+     "expect": "correct:screeching",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:hollering",
+     "expect": "correct:hollering",
+     "say": {
+      "en": "Card 6: read it and tap the box where it belongs.",
+      "hi": "कार्ड 6: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {

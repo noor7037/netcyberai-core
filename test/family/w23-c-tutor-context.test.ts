@@ -73,6 +73,7 @@ describe('what the server reads', () => {
     expect(s!.text).toMatch(/The lab's steps: 1\. /);
     expect(s!.labs[0].id).toBe(id);
     expect(s!.chapterKey).toBe(CH);
+    expect(s!.grounded).toBe(true);
   });
   it('a subject and a topic: what the code already knows, no book needed', async () => {
     const sub = await ask({ kind: 'study_subject', key: 'science' });
@@ -84,6 +85,14 @@ describe('what the server reads', () => {
 });
 
 describe('what this child may open', () => {
+  it('Slice 0: only a book chapter, topic or lab carries our lesson text (grounded); the Study page and a syllabus topic do not', async () => {
+    expect((await ask({ kind: 'book_topic', key: CH, topicId: 't07' }))?.grounded).toBe(true);
+    expect((await ask({ kind: 'book_chapter', key: CH }))?.grounded).toBe(true);
+    expect((await ask({ kind: 'study_subject', key: 'science' }))?.grounded).toBe(false);
+    const topic = await buildScope({ kind: 'topic', key: 'k' }, child, 'science', 'acids and bases', { files: diskFiles, topicLine: async () => ({ subject: 'science', chapterEn: 'Acids, Bases and Salts', topicEn: 'Indicators' }) });
+    expect(topic?.grounded).toBe(false);
+  });
+
   it('another class, another board, another subject, an unknown chapter or topic or lab: refused', async () => {
     expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, classLevel: 9 })).toBeNull();
     expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, board: 'CISCE', boardId: 'CISCE' })).toBeNull();
@@ -122,6 +131,17 @@ describe('the labs on offer', () => {
   it('only labs of the child\'s own class and subject', async () => {
     const labs = await labsFor(diskFiles, { classLevel: 10, subject: 'science', lang: 'en', chapterKey: null, about: '', question: 'electromagnet magnetic field' });
     expect(labs.every((l) => l.id.startsWith('c10-science-'))).toBe(true);
+  });
+  it('a lab whose chapter and topic titles are English and Hindi gives a plain aim in the child\'s language', async () => {
+    const base = { classLevel: 5, subject: 'evs', chapterKey: 'u.c05.evs.eeev1.ch01', topicLabs: ['c5-evs-eeev1-ch01-sources'], about: '', question: 'water' };
+    const en = await labsFor(diskFiles, { ...base, lang: 'en' });
+    const hi = await labsFor(diskFiles, { ...base, lang: 'hi' });
+    expect(en[0].id).toBe('c5-evs-eeev1-ch01-sources');
+    expect(en[0].aim).toBe('Sources of water: freshwater and salty water');
+    expect(hi[0].aim).toBe('पानी के स्रोत: मीठा और खारा पानी');
+    expect([...en, ...hi].every((l) => typeof l.aim === 'string' && !l.aim.includes('[object'))).toBe(true);
+    const loose = await labsFor(diskFiles, { ...base, lang: 'en', chapterKey: null, topicLabs: [], question: 'freshwater salty' });
+    expect(loose.some((l) => l.id === 'c5-evs-eeev1-ch01-sources')).toBe(true);
   });
 });
 

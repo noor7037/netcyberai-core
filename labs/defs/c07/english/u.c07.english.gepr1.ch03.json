@@ -46,89 +46,60 @@
   {
    "id": "c07-english-gepr1-ch03-three-days",
    "topic": "3.1",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Her three days",
     "hi": "उसके तीन दिन"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "order",
+    "title": {
+     "en": "Three days to see",
+     "hi": "देखने के तीन दिन"
+    },
+    "cards": [
+     {
+      "id": "imagine",
+      "text": {
+       "en": "The writer, who cannot see, imagines three days with sight",
+       "hi": "लेखिका देख नहीं सकती, वह दृष्टि वाले तीन दिनों की कल्पना करती है"
+      }
+     },
      {
       "id": "day1",
-      "left": {
-       "en": "Day 1",
-       "hi": "पहला दिन"
-      },
-      "right": {
-       "en": "See the people she loves",
-       "hi": "उन लोगों को देखना जिन्हें वह चाहती है"
-      },
-      "why": {
-       "en": "Day 1: See the people she loves.",
-       "hi": "पहला दिन: उन लोगों को देखना जिन्हें वह चाहती है।"
+      "text": {
+       "en": "Day 1: she looks at the people she loves",
+       "hi": "पहला दिन: वह उन लोगों को देखती है जिन्हें वह प्यार करती है"
       }
      },
      {
       "id": "day2",
-      "left": {
-       "en": "Day 2",
-       "hi": "दूसरा दिन"
-      },
-      "right": {
-       "en": "Watch the dawn and visit museums",
-       "hi": "भोर देखना और संग्रहालय जाना"
-      },
-      "why": {
-       "en": "Day 2: Watch the dawn and visit museums.",
-       "hi": "दूसरा दिन: भोर देखना और संग्रहालय जाना।"
+      "text": {
+       "en": "Day 2: she watches the dawn and visits museums",
+       "hi": "दूसरा दिन: वह भोर देखती है और museum जाती है"
       }
      },
      {
       "id": "day3",
-      "left": {
-       "en": "Day 3",
-       "hi": "तीसरा दिन"
-      },
-      "right": {
-       "en": "Watch people in the busy city",
-       "hi": "व्यस्त शहर में लोगों को देखना"
-      },
-      "why": {
-       "en": "Day 3: Watch people in the busy city.",
-       "hi": "तीसरा दिन: व्यस्त शहर में लोगों को देखना।"
+      "text": {
+       "en": "Day 3: she watches people in the busy city",
+       "hi": "तीसरा दिन: वह भीड़ वाले शहर में लोगों को देखती है"
       }
      },
      {
       "id": "night",
-      "left": {
-       "en": "At midnight",
-       "hi": "आधी रात को"
-      },
-      "right": {
-       "en": "Darkness comes back again",
-       "hi": "फिर से अँधेरा लौट आता है"
-      },
-      "why": {
-       "en": "At midnight: Darkness comes back again.",
-       "hi": "आधी रात को: फिर से अँधेरा लौट आता है।"
+      "text": {
+       "en": "At midnight, darkness comes back again",
+       "hi": "आधी रात को अँधेरा फिर लौट आता है"
       }
      },
      {
-      "id": "hint",
-      "left": {
-       "en": "Her hint to us",
-       "hi": "हमारे लिए उसकी सीख"
-      },
-      "right": {
-       "en": "Use your senses as if you might lose them tomorrow",
-       "hi": "अपनी इंद्रियों का ऐसे उपयोग करो जैसे कल उन्हें खो दोगे"
-      },
-      "why": {
-       "en": "Her hint to us: Use your senses as if you might lose them tomorrow.",
-       "hi": "हमारे लिए उसकी सीख: अपनी इंद्रियों का ऐसे उपयोग करो जैसे कल उन्हें खो दोगे।"
+      "id": "lesson",
+      "text": {
+       "en": "Her advice: use your senses as if you might lose them tomorrow",
+       "hi": "उसकी सलाह: अपनी इंद्रियों को ऐसे इस्तेमाल करो जैसे कल उन्हें खो दोगे"
       }
      }
     ]
@@ -136,61 +107,88 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:day1",
-     "expect": "matched:day1",
+     "target": "card:imagine",
+     "expect": "placed:imagine",
      "say": {
-      "en": "Tap 'Day 1', then tap what she wants to do on that day.",
-      "hi": "'पहला दिन' छुओ, फिर वह छुओ जो वह उस दिन करना चाहती है।"
+      "en": "The essay starts with a wish. Tap the card where the writer imagines having sight.",
+      "hi": "निबंध एक इच्छा से शुरू होता है। वह कार्ड छुओ जिसमें लेखिका देख पाने की कल्पना करती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:day1",
+     "expect": "placed:day1",
+     "say": {
+      "en": "What does she want to see first of all? Tap Day 1.",
+      "hi": "वह सबसे पहले क्या देखना चाहती है? पहला दिन छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "On which day would she go to the museums?",
-      "hi": "वह किस दिन संग्रहालय जाएगी?"
+      "en": "After the people she loves, what does she choose for Day 2?",
+      "hi": "प्यारे लोगों के बाद, दूसरे दिन के लिए वह क्या चुनती है?"
      },
      "options": [
       {
-       "id": "day2",
-       "en": "Day 2",
-       "hi": "दूसरा दिन"
+       "id": "dawn",
+       "en": "The dawn and museums",
+       "hi": "भोर और museum"
       },
       {
-       "id": "day1",
-       "en": "Day 1",
-       "hi": "पहला दिन"
+       "id": "sleep",
+       "en": "A long sleep",
+       "hi": "लंबी नींद"
       },
       {
-       "id": "day3",
-       "en": "Day 3",
-       "hi": "तीसरा दिन"
+       "id": "city",
+       "en": "Only the busy city",
+       "hi": "सिर्फ़ भीड़ वाला शहर"
       }
      ],
-     "answer": "day2"
+     "answer": "dawn"
     },
     {
      "kind": "do",
-     "target": "left:day2",
-     "expect": "matched:day2",
+     "target": "card:day2",
+     "expect": "placed:day2",
      "say": {
-      "en": "Match Day 2.",
-      "hi": "दूसरे दिन को मिलाओ।"
+      "en": "Tap Day 2 and check.",
+      "hi": "दूसरा दिन छुओ और जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "card:day3",
+     "expect": "placed:day3",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी भी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Day 3 is about everyday life. Tap it.",
+      "hi": "तीसरा दिन रोज़ की ज़िंदगी के बारे में है। उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:night",
+     "expect": "placed:night",
+     "say": {
+      "en": "What happens when the three days end? Tap that card.",
+      "hi": "तीन दिन ख़त्म होने पर क्या होता है? वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:lesson",
+     "expect": "placed:lesson",
+     "say": {
+      "en": "The essay ends with advice for us. Tap the last card.",
+      "hi": "निबंध हमारे लिए सलाह पर ख़त्म होता है। आख़िरी कार्ड छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The writer cannot see, so she imagines three days with sight. She plans for friends first, then the wonder of dawn and the story of the world, and last the everyday life of people. She ends with a lesson for all of us: do not take your senses for granted.",
-      "hi": "लेखिका देख नहीं सकती, इसलिए वह दृष्टि के साथ तीन दिनों की कल्पना करती है। पहले दोस्त, फिर भोर का चमत्कार और दुनिया की कहानी, और अंत में लोगों की रोज़ की ज़िंदगी। अंत में वह सबको सीख देती है: अपनी इंद्रियों को हल्के में मत लो।"
+      "en": "The essay moves from the nearest things to the widest world. Day 1 is for the people she loves, Day 2 for the dawn and the story of the world in museums, Day 3 for ordinary people in the city. Then darkness returns, and she gives us her advice: do not take your senses for granted.",
+      "hi": "निबंध पास की चीज़ों से बड़ी दुनिया की ओर बढ़ता है। पहला दिन प्यारे लोगों के लिए, दूसरा भोर और museum में दुनिया की कहानी के लिए, तीसरा शहर के आम लोगों के लिए। फिर अँधेरा लौटता है, और वह सलाह देती है: अपनी इंद्रियों को हल्के में मत लो।"
      }
     },
     {
@@ -198,83 +196,83 @@
      "items": [
       {
        "q": {
-        "en": "How does the writer know her friends?",
-        "hi": "लेखिका अपने दोस्तों को कैसे पहचानती है?"
+        "en": "Why does the writer plan to see the people she loves on the first day?",
+        "hi": "लेखिका पहले दिन प्यारे लोगों को देखने की योजना क्यों बनाती है?"
        },
        "options": [
         {
-         "en": "By feeling their faces",
-         "hi": "उनके चेहरों को छूकर"
+         "en": "They matter most to her",
+         "hi": "वे उसके लिए सबसे ज़रूरी हैं"
         },
         {
-         "en": "By their voices alone",
-         "hi": "सिर्फ़ उनकी आवाज़ से"
+         "en": "Museums are closed on Day 1",
+         "hi": "पहले दिन museum बंद होते हैं"
         },
         {
-         "en": "By their clothes",
-         "hi": "उनके कपड़ों से"
+         "en": "The city is far away",
+         "hi": "शहर बहुत दूर है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "She says she knows her friends from the feel of their faces.",
-        "hi": "वह कहती है कि वह दोस्तों को उनके चेहरों के स्पर्श से पहचानती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Voices help, but the lesson says she knows them by touch.",
-         "hi": "आवाज़ मदद करती है, पर पाठ बताता है कि वह उन्हें स्पर्श से पहचानती है।"
+         "en": "The essay does not say this. Think about what matters most to her.",
+         "hi": "निबंध में यह नहीं है। सोचो उसके लिए क्या सबसे ज़रूरी है।"
         },
         {
-         "en": "Clothes are not mentioned. She feels the outline of a face.",
-         "hi": "कपड़ों का ज़िक्र नहीं है। वह चेहरे की बनावट को छूती है।"
+         "en": "Distance is not the reason. Think about her feelings.",
+         "hi": "दूरी वजह नहीं है। उसके भावों के बारे में सोचो।"
         }
-       ]
+       ],
+       "why": {
+        "en": "She chooses the most important things first: the people she loves.",
+        "hi": "वह सबसे ज़रूरी चीज़ पहले चुनती है: प्यारे लोग।"
+       }
       },
       {
        "q": {
-        "en": "What is her last hint to people who can see?",
-        "hi": "देख सकने वालों के लिए उसकी आख़िरी सीख क्या है?"
+        "en": "What is the main message of the essay?",
+        "hi": "निबंध का मुख्य संदेश क्या है?"
        },
        "options": [
         {
-         "en": "Value every sense as if you may lose it",
-         "hi": "हर इंद्रिय की क़द्र करो जैसे उसे खो सकते हो"
+         "en": "Visit as many museums as you can",
+         "hi": "जितने हो सकें उतने museum जाओ"
         },
         {
-         "en": "Sleep more at night",
-         "hi": "रात में ज़्यादा सोओ"
+         "en": "Value your senses and use them fully",
+         "hi": "अपनी इंद्रियों की क़द्र करो और उन्हें पूरी तरह इस्तेमाल करो"
         },
         {
-         "en": "Visit museums often",
-         "hi": "अक्सर संग्रहालय जाओ"
+         "en": "Stay awake till midnight",
+         "hi": "आधी रात तक जागते रहो"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "She asks us to use our eyes, ears, touch, smell and taste fully.",
-        "hi": "वह हमसे आँख, कान, स्पर्श, गंध और स्वाद का पूरा उपयोग करने को कहती है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Museums are one part of Day 2, not the message.",
+         "hi": "Museum दूसरे दिन का एक हिस्सा है, संदेश नहीं।"
+        },
         "",
         {
-         "en": "Sleep is not part of her advice.",
-         "hi": "नींद उसकी सलाह का हिस्सा नहीं है।"
-        },
-        {
-         "en": "Museums were her Day 2 plan, not her main message.",
-         "hi": "संग्रहालय उसकी दूसरे दिन की योजना थी, मुख्य संदेश नहीं।"
+         "en": "Midnight is when darkness returns, not the lesson.",
+         "hi": "आधी रात को अँधेरा लौटता है, यह सीख नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "She asks us to use our senses as if we might lose them tomorrow.",
+        "hi": "वह कहती है कि इंद्रियों को ऐसे इस्तेमाल करो जैसे कल खो दोगे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which of your senses do you value most? Say why in three sentences.",
-      "hi": "तुम्हारी कौन-सी इंद्रिय तुम्हारे लिए सबसे क़ीमती है? तीन वाक्यों में बताओ।"
+      "en": "Press Start again and build the map yourself. Then plan your own \"three days\": what would you most like to see, hear or touch?",
+      "hi": "Start again दबाओ और ख़ुद नक्शा बनाओ। फिर अपने \"तीन दिन\" सोचो: तुम सबसे ज़्यादा क्या देखना, सुनना या छूना चाहोगे?"
      }
     }
    ]
@@ -282,14 +280,19 @@
   {
    "id": "c07-english-gepr1-ch03-sensory-words",
    "topic": "3.2",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "Sensory words",
     "hi": "इंद्रियों के शब्द"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Which sense does the word use?",
+     "hi": "शब्द किस इंद्रिय से जुड़ा है?"
+    },
     "bins": [
      {
       "id": "see",
@@ -330,184 +333,182 @@
     "cards": [
      {
       "id": "bright",
-      "text": {
-       "en": "bright",
-       "hi": "चमकीला"
-      },
+      "text": "a bright lamp",
       "bin": "see",
       "why": {
-       "en": "'bright' tells us what we see.",
-       "hi": "'चमकीला' हमें बताता है कि हम क्या देखते हैं।"
-      }
-     },
-     {
-      "id": "flicker",
-      "text": {
-       "en": "flicker",
-       "hi": "टिमटिमाना"
+       "en": "\"bright\" tells us what we see.",
+       "hi": "\"bright\" बताता है कि हम क्या देखते हैं।"
       },
-      "bin": "see",
-      "why": {
-       "en": "'flicker' tells us what we see.",
-       "hi": "'टिमटिमाना' हमें बताता है कि हम क्या देखते हैं।"
-      }
+      "tag": "bright"
      },
      {
       "id": "chirp",
-      "text": {
-       "en": "chirp",
-       "hi": "चहचहाना"
-      },
+      "text": "birds chirp at dawn",
       "bin": "hear",
       "why": {
-       "en": "'chirp' tells us what we hear.",
-       "hi": "'चहचहाना' हमें बताता है कि हम क्या सुनते हैं।"
-      }
-     },
-     {
-      "id": "thunder",
-      "text": {
-       "en": "thunder",
-       "hi": "गरज"
+       "en": "\"chirp\" tells us what we hear.",
+       "hi": "\"chirp\" बताता है कि हम क्या सुनते हैं।"
       },
-      "bin": "hear",
-      "why": {
-       "en": "'thunder' tells us what we hear.",
-       "hi": "'गरज' हमें बताता है कि हम क्या सुनते हैं।"
-      }
+      "tag": "chirp"
      },
      {
       "id": "fragrant",
-      "text": {
-       "en": "fragrant",
-       "hi": "ख़ुशबूदार"
-      },
+      "text": "fragrant jasmine flowers",
       "bin": "smell",
       "why": {
-       "en": "'fragrant' tells us what we smell.",
-       "hi": "'ख़ुशबूदार' हमें बताता है कि हम क्या सूँघते हैं।"
-      }
-     },
-     {
-      "id": "smoky",
-      "text": {
-       "en": "smoky",
-       "hi": "धुएँ जैसा"
+       "en": "\"fragrant\" tells us what we smell.",
+       "hi": "\"fragrant\" बताता है कि हम क्या सूँघते हैं।"
       },
-      "bin": "smell",
-      "why": {
-       "en": "'smoky' tells us what we smell.",
-       "hi": "'धुएँ जैसा' हमें बताता है कि हम क्या सूँघते हैं।"
-      }
+      "tag": "fragrant"
      },
      {
       "id": "sweet",
-      "text": {
-       "en": "sweet",
-       "hi": "मीठा"
-      },
+      "text": "a sweet, ripe mango",
       "bin": "taste",
       "why": {
-       "en": "'sweet' tells us what we taste.",
-       "hi": "'मीठा' हमें बताता है कि हम क्या चखते हैं।"
-      }
-     },
-     {
-      "id": "spicy",
-      "text": {
-       "en": "spicy",
-       "hi": "तीखा-मसालेदार"
+       "en": "\"sweet\" tells us what we taste.",
+       "hi": "\"sweet\" बताता है कि हम क्या चखते हैं।"
       },
-      "bin": "taste",
-      "why": {
-       "en": "'spicy' tells us what we taste.",
-       "hi": "'तीखा-मसालेदार' हमें बताता है कि हम क्या चखते हैं।"
-      }
+      "tag": "sweet"
      },
      {
       "id": "rough",
-      "text": {
-       "en": "rough",
-       "hi": "खुरदरा"
-      },
+      "text": "the rough bark of a tree",
       "bin": "touch",
       "why": {
-       "en": "'rough' tells us what we touch.",
-       "hi": "'खुरदरा' हमें बताता है कि हम क्या छूकर महसूस करते हैं।"
-      }
+       "en": "\"rough\" tells us what we feel when we touch.",
+       "hi": "\"rough\" बताता है कि हम क्या छूकर महसूस करते हैं।"
+      },
+      "tag": "rough"
+     },
+     {
+      "id": "thunder",
+      "text": "the thunder in the sky",
+      "bin": "hear",
+      "why": {
+       "en": "\"thunder\" tells us what we hear.",
+       "hi": "\"thunder\" बताता है कि हम क्या सुनते हैं।"
+      },
+      "tag": "thunder"
+     },
+     {
+      "id": "smoky",
+      "text": "a smoky kitchen fire",
+      "bin": "smell",
+      "why": {
+       "en": "\"smoky\" tells us what we smell.",
+       "hi": "\"smoky\" बताता है कि हम क्या सूँघते हैं।"
+      },
+      "tag": "smoky"
+     },
+     {
+      "id": "spicy",
+      "text": "spicy green chutney",
+      "bin": "taste",
+      "why": {
+       "en": "\"spicy\" tells us what we taste.",
+       "hi": "\"spicy\" बताता है कि हम क्या चखते हैं।"
+      },
+      "tag": "spicy"
      },
      {
       "id": "silky",
-      "text": {
-       "en": "silky",
-       "hi": "रेशमी"
-      },
+      "text": "a silky scarf",
       "bin": "touch",
       "why": {
-       "en": "'silky' tells us what we touch.",
-       "hi": "'रेशमी' हमें बताता है कि हम क्या छूकर महसूस करते हैं।"
-      }
+       "en": "\"silky\" tells us what we feel when we touch.",
+       "hi": "\"silky\" बताता है कि हम क्या छूकर महसूस करते हैं।"
+      },
+      "tag": "silky"
+     },
+     {
+      "id": "flicker",
+      "text": "candles flicker in the wind",
+      "bin": "see",
+      "why": {
+       "en": "\"flicker\" tells us what we see.",
+       "hi": "\"flicker\" बताता है कि हम क्या देखते हैं।"
+      },
+      "tag": "flicker"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:chirp",
+     "target": "bin:see",
+     "expect": "correct:bright",
+     "say": {
+      "en": "Card 1: \"a bright lamp\". Which sense tells you a lamp is bright?",
+      "hi": "कार्ड 1: \"a bright lamp\"। कौन-सी इंद्रिय बताती है कि दीया तेज़ चमक रहा है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:hear",
      "expect": "correct:chirp",
      "say": {
-      "en": "Tap 'chirp', then tap the sense we use for it.",
-      "hi": "'chirp' छुओ, फिर वह इंद्रिय छुओ जिससे हम उसे जानते हैं।"
+      "en": "Card 2: \"birds chirp at dawn\". Sort it.",
+      "hi": "कार्ड 2: \"birds chirp at dawn\"। इसे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which sense do we use for the word 'silky'?",
-      "hi": "'silky' शब्द के लिए हम कौन-सी इंद्रिय इस्तेमाल करते हैं?"
+      "en": "Card 3: \"fragrant jasmine flowers\". Which sense?",
+      "hi": "कार्ड 3: \"fragrant jasmine flowers\"। कौन-सी इंद्रिय?"
      },
      "options": [
+      {
+       "id": "smell",
+       "en": "Smell",
+       "hi": "सूँघना"
+      },
+      {
+       "id": "see",
+       "en": "See",
+       "hi": "देखना"
+      },
       {
        "id": "touch",
        "en": "Touch",
        "hi": "छूना"
-      },
-      {
-       "id": "taste",
-       "en": "Taste",
-       "hi": "चखना"
-      },
-      {
-       "id": "hear",
-       "en": "Hear",
-       "hi": "सुनना"
       }
      ],
-     "answer": "touch"
+     "answer": "smell"
     },
     {
      "kind": "do",
-     "target": "card:silky",
-     "expect": "correct:silky",
+     "target": "bin:smell",
+     "expect": "correct:fragrant",
      "say": {
-      "en": "Place the word 'silky'.",
-      "hi": "'silky' शब्द को रखो।"
+      "en": "Fragrant means having a sweet smell. Sort it.",
+      "hi": "Fragrant का अर्थ है अच्छी ख़ुशबू वाला। इसे रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:taste",
+     "expect": "correct:sweet",
      "say": {
-      "en": "Sort every word, then press Check.",
-      "hi": "हर शब्द छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 4: \"a sweet, ripe mango\". Sort it.",
+      "hi": "कार्ड 4: \"a sweet, ripe mango\"। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:touch",
+     "expect": "correct:rough",
+     "say": {
+      "en": "Card 5: \"the rough bark of a tree\". The writer of the essay feels bark with her hands. Sort it.",
+      "hi": "कार्ड 5: \"the rough bark of a tree\"। निबंध की लेखिका हाथों से छाल महसूस करती है। इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Sensory words help the reader see, hear, smell, taste or feel what you describe. The writer touches a rough bark and a smooth birch, and imagines the perfume of flowers. Rich sensory words make a paragraph come alive.",
-      "hi": "इंद्रियों के शब्द पाठक को वह देखने, सुनने, सूँघने, चखने या महसूस करने में मदद करते हैं जो आप बताते हैं। लेखिका खुरदरी छाल और चिकने तने को छूती है और फूलों की ख़ुशबू की कल्पना करती है। ऐसे शब्द लेखन को जीवंत बनाते हैं।"
+      "en": "Sensory words bring writing to life because the reader can see, hear, smell, taste or feel the thing. The writer of the essay cannot see, so she knows the world through touch, smell and sound: rough bark, smooth skin, the scent of flowers. Use at least three senses when you describe a place.",
+      "hi": "इंद्रियों वाले शब्द लेखन को जीवंत बनाते हैं, क्योंकि पाठक चीज़ को देख, सुन, सूँघ, चख या महसूस कर पाता है। निबंध की लेखिका देख नहीं सकती, इसलिए वह दुनिया को छूकर, सूँघकर और सुनकर जानती है: खुरदरी छाल, चिकनी त्वचा, फूलों की ख़ुशबू। किसी जगह का वर्णन करते समय कम से कम तीन इंद्रियों के शब्द लगाओ।"
      }
     },
     {
@@ -515,83 +516,83 @@
      "items": [
       {
        "q": {
-        "en": "Which word is for the sense of smell?",
-        "hi": "कौन-सा शब्द सूँघने की इंद्रिय का है?"
+        "en": "Which word belongs to touch?",
+        "hi": "कौन-सा शब्द छूने से जुड़ा है?"
        },
        "options": [
         {
+         "en": "silky",
+         "hi": "शब्द: silky"
+        },
+        {
          "en": "fragrant",
-         "hi": "fragrant (ख़ुशबूदार)"
+         "hi": "शब्द: fragrant"
         },
         {
-         "en": "rough",
-         "hi": "rough (खुरदरा)"
-        },
-        {
-         "en": "thunder",
-         "hi": "thunder (बादल की गरज)"
+         "en": "chirp",
+         "hi": "शब्द: chirp"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A fragrant flower has a sweet smell.",
-        "hi": "ख़ुशबूदार फूल की गंध अच्छी होती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Rough tells how a surface feels to the hand.",
-         "hi": "Rough बताता है कि सतह हाथ को कैसी लगती है।"
+         "en": "Fragrant is about smell.",
+         "hi": "Fragrant सूँघने से जुड़ा है।"
         },
         {
-         "en": "Thunder is a sound we hear.",
-         "hi": "Thunder वह आवाज़ है जो हम सुनते हैं।"
+         "en": "Chirp is a sound.",
+         "hi": "Chirp एक आवाज़ है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Silky tells how something feels: soft and smooth.",
+        "hi": "Silky बताता है कोई चीज़ छूने में कैसी है: मुलायम और चिकनी।"
+       }
       },
       {
        "q": {
-        "en": "'The soup was spicy.' Which sense is used?",
-        "hi": "'The soup was spicy.' यहाँ कौन-सी इंद्रिय है?"
+        "en": "\"The market was loud, colourful and full of the smell of fried snacks.\" How many senses does it use?",
+        "hi": "\"The market was loud, colourful and full of the smell of fried snacks.\" इसमें कितनी इंद्रियाँ हैं?"
        },
        "options": [
         {
-         "en": "Taste",
-         "hi": "स्वाद"
+         "en": "One",
+         "hi": "एक"
         },
         {
-         "en": "Sight",
-         "hi": "दृष्टि"
+         "en": "Three: hearing, sight and smell",
+         "hi": "तीन: सुनना, देखना और सूँघना"
         },
         {
-         "en": "Hearing",
-         "hi": "सुनना"
+         "en": "Five",
+         "hi": "पाँच"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "We find out whether food is spicy by tasting it.",
-        "hi": "खाना तीखा है या नहीं, यह हम चखकर जानते हैं।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Look again: loud, colourful and smell are three senses.",
+         "hi": "फिर देखो: loud, colourful और smell तीन इंद्रियाँ हैं।"
+        },
         "",
         {
-         "en": "We do not use eyes to know that soup is spicy.",
-         "hi": "सूप तीखा है, यह आँखों से नहीं पता चलता।"
-        },
-        {
-         "en": "We cannot hear whether soup is spicy.",
-         "hi": "सूप तीखा है, यह सुनकर नहीं जाना जा सकता।"
+         "en": "There is no taste or touch word here.",
+         "hi": "इसमें चखने या छूने का कोई शब्द नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Loud is hearing, colourful is sight, smell is smell.",
+        "hi": "Loud सुनना है, colourful देखना, smell सूँघना।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Describe your lunch using one word for each of the five senses.",
-      "hi": "अपने दोपहर के खाने को पाँचों इंद्रियों के लिए एक-एक शब्द से बताओ।"
+      "en": "Sort the other five cards. Then describe your school canteen in three sentences, using a different sense in each.",
+      "hi": "बाक़ी पाँच कार्ड रखो। फिर अपनी स्कूल कैंटीन का तीन वाक्यों में वर्णन करो, हर वाक्य में अलग इंद्रिय।"
      }
     }
    ]
@@ -599,41 +600,62 @@
   {
    "id": "c07-english-gepr1-ch03-modal-jobs",
    "topic": "3.3",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "What does the helping verb do?",
     "hi": "सहायक क्रिया क्या काम करती है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "What job does the modal verb do?",
+     "hi": "Modal verb क्या काम करता है?"
+    },
     "bins": [
      {
       "id": "ability",
       "label": {
        "en": "Ability",
        "hi": "क्षमता"
+      },
+      "tip": {
+       "en": "Ability means someone is able to do it: can.",
+       "hi": "क्षमता का अर्थ है कोई यह कर सकता है: can।"
       }
      },
      {
       "id": "permission",
       "label": {
        "en": "Permission",
-       "hi": "अनुमति"
+       "hi": "इजाज़त"
+      },
+      "tip": {
+       "en": "Permission means asking or giving leave: may.",
+       "hi": "इजाज़त का अर्थ है अनुमति माँगना या देना: may।"
       }
      },
      {
       "id": "must",
       "label": {
        "en": "Must do",
-       "hi": "करना ज़रूरी"
+       "hi": "ज़रूर करना"
+      },
+      "tip": {
+       "en": "Must shows a rule or duty: it has to be done.",
+       "hi": "Must नियम या ज़िम्मेदारी दिखाता है: यह करना ही है।"
       }
      },
      {
       "id": "polite",
       "label": {
        "en": "Polite request",
-       "hi": "विनम्र अनुरोध"
+       "hi": "शिष्ट अनुरोध"
+      },
+      "tip": {
+       "en": "A polite request asks someone gently: would you, could you.",
+       "hi": "शिष्ट अनुरोध किसी से नरमी से कहता है: would you, could you।"
       }
      },
      {
@@ -641,166 +663,172 @@
       "label": {
        "en": "Possibility",
        "hi": "संभावना"
+      },
+      "tip": {
+       "en": "Possibility means it may happen, but it is not sure: might.",
+       "hi": "संभावना का अर्थ है ऐसा हो सकता है, पर पक्का नहीं: might।"
       }
      }
     ],
     "cards": [
      {
       "id": "swim",
-      "text": {
-       "en": "I can swim across the pond.",
-       "hi": "मैं तालाब तैरकर पार कर सकता हूँ।"
-      },
+      "text": "I can swim across the pond.",
       "bin": "ability",
       "why": {
        "en": "'can' shows that the person is able to do it.",
-       "hi": "'can' बताता है कि व्यक्ति यह कर सकता है।"
-      }
+       "hi": "'can' बताता है कि कोई यह कर सकता है।"
+      },
+      "tag": "can"
      },
      {
       "id": "pencil",
-      "text": {
-       "en": "May I borrow your pencil?",
-       "hi": "क्या मैं तुम्हारी पेंसिल ले सकता हूँ?"
-      },
+      "text": "May I borrow your pencil?",
       "bin": "permission",
       "why": {
        "en": "'May I' asks if something is allowed.",
        "hi": "'May I' पूछता है कि क्या अनुमति है।"
-      }
+      },
+      "tag": "May I"
      },
      {
       "id": "helmet",
-      "text": {
-       "en": "You must wear a helmet.",
-       "hi": "तुम्हें हेलमेट पहनना ही चाहिए।"
-      },
+      "text": "You must wear a helmet.",
       "bin": "must",
       "why": {
        "en": "'must' shows something that has to be done.",
        "hi": "'must' बताता है कि यह करना ज़रूरी है।"
-      }
+      },
+      "tag": "must"
      },
      {
       "id": "window",
-      "text": {
-       "en": "Would you open the window, please?",
-       "hi": "क्या आप खिड़की खोलेंगे, कृपया?"
-      },
+      "text": "Would you open the window, please?",
       "bin": "polite",
       "why": {
        "en": "'Would you ... please' is a polite request.",
        "hi": "'Would you ... please' विनम्र अनुरोध है।"
-      }
+      },
+      "tag": "Would you"
      },
      {
       "id": "rain",
-      "text": {
-       "en": "It might rain this evening.",
-       "hi": "आज शाम बारिश हो सकती है।"
-      },
+      "text": "It might rain this evening.",
       "bin": "maybe",
       "why": {
        "en": "'might' shows that it is possible, but not sure.",
        "hi": "'might' बताता है कि संभव है, पर पक्का नहीं।"
-      }
+      },
+      "tag": "might"
      },
      {
       "id": "speak",
-      "text": {
-       "en": "She can speak three languages.",
-       "hi": "वह तीन भाषाएँ बोल सकती है।"
-      },
+      "text": "She can speak three languages.",
       "bin": "ability",
       "why": {
        "en": "'can' shows that she is able to do it.",
        "hi": "'can' बताता है कि वह यह कर सकती है।"
-      }
+      },
+      "tag": "can"
      },
      {
       "id": "play",
-      "text": {
-       "en": "You may go out to play now.",
-       "hi": "तुम अब खेलने जा सकते हो।"
-      },
+      "text": "You may go out to play now.",
       "bin": "permission",
       "why": {
        "en": "'may' here gives permission.",
        "hi": "यहाँ 'may' अनुमति देता है।"
-      }
+      },
+      "tag": "may"
      },
      {
       "id": "river",
-      "text": {
-       "en": "We must keep the river clean.",
-       "hi": "हमें नदी साफ़ रखनी ही चाहिए।"
-      },
+      "text": "We must keep the river clean.",
       "bin": "must",
       "why": {
        "en": "'must' shows a duty that has to be done.",
        "hi": "'must' ऐसा कर्तव्य बताता है जो करना ज़रूरी है।"
-      }
+      },
+      "tag": "must"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:pencil",
+     "target": "bin:ability",
+     "expect": "correct:swim",
+     "say": {
+      "en": "Card 1: \"I can swim across the pond.\" Can shows what someone is able to do. Sort it.",
+      "hi": "कार्ड 1: \"I can swim across the pond.\" Can बताता है कि कोई क्या कर सकता है। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:permission",
      "expect": "correct:pencil",
      "say": {
-      "en": "Tap the card, then tap the job of its helping verb.",
-      "hi": "कार्ड छुओ, फिर उसकी सहायक क्रिया का काम छुओ।"
+      "en": "Card 2: \"May I borrow your pencil?\" Is it asking to be allowed? Sort it.",
+      "hi": "कार्ड 2: \"May I borrow your pencil?\" क्या यह इजाज़त माँग रहा है? इसे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In 'It might rain', what does 'might' show?",
-      "hi": "'It might rain' में 'might' क्या बताता है?"
+      "en": "Card 3: \"You must wear a helmet.\" What job does \"must\" do?",
+      "hi": "कार्ड 3: \"You must wear a helmet.\" \"must\" क्या काम करता है?"
      },
      "options": [
       {
+       "id": "must",
+       "en": "It shows a rule: it has to be done",
+       "hi": "नियम दिखाता है: यह करना ही है"
+      },
+      {
        "id": "maybe",
-       "en": "Possibility",
-       "hi": "संभावना"
+       "en": "It shows it might happen",
+       "hi": "दिखाता है कि ऐसा हो सकता है"
       },
       {
        "id": "ability",
-       "en": "Ability",
-       "hi": "क्षमता"
-      },
-      {
-       "id": "must",
-       "en": "Must do",
-       "hi": "करना ज़रूरी"
+       "en": "It shows ability",
+       "hi": "क्षमता दिखाता है"
       }
      ],
-     "answer": "maybe"
+     "answer": "must"
     },
     {
      "kind": "do",
-     "target": "card:rain",
-     "expect": "correct:rain",
+     "target": "bin:must",
+     "expect": "correct:helmet",
      "say": {
-      "en": "Place the 'might' card.",
-      "hi": "'might' वाला कार्ड रखो।"
+      "en": "Sort card 3 and check your guess.",
+      "hi": "कार्ड 3 रखो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:polite",
+     "expect": "correct:window",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 4: \"Would you open the window, please?\" Is it an order or a gentle request?",
+      "hi": "कार्ड 4: \"Would you open the window, please?\" यह आदेश है या नरमी से किया गया अनुरोध?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:maybe",
+     "expect": "correct:rain",
+     "say": {
+      "en": "Card 5: \"It might rain this evening.\" Is it sure to happen? Sort it.",
+      "hi": "कार्ड 5: \"It might rain this evening.\" क्या यह पक्का होगा? इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Modal verbs such as can, may, must, might and would go before the main verb and add a meaning: ability, permission, duty, possibility or politeness. The writer uses 'should' to say what she would like to do.",
-      "hi": "can, may, must, might और would जैसी सहायक क्रियाएँ मुख्य क्रिया से पहले आती हैं और एक अर्थ जोड़ती हैं: क्षमता, अनुमति, कर्तव्य, संभावना या विनम्रता। लेखिका 'should' से बताती है कि वह क्या करना चाहेगी।"
+      "en": "Modal verbs come before the main verb and add a meaning to it. Can shows ability, may asks or gives permission, must shows a rule or duty, might shows that something is possible, and would or could make a polite request. The main verb after a modal stays in its simple form: can swim, must wear.",
+      "hi": "Modal verb मुख्य क्रिया से पहले आते हैं और उसमें एक अर्थ जोड़ते हैं। Can क्षमता दिखाता है, may इजाज़त माँगता या देता है, must नियम या ज़िम्मेदारी दिखाता है, might संभावना दिखाता है, और would या could शिष्ट अनुरोध बनाते हैं। Modal के बाद मुख्य क्रिया अपने सादे रूप में रहती है: can swim, must wear।"
      }
     },
     {
@@ -808,83 +836,83 @@
      "items": [
       {
        "q": {
-        "en": "'You must finish your homework.' What does must show?",
-        "hi": "'You must finish your homework.' में must क्या बताता है?"
+        "en": "Which sentence asks for permission?",
+        "hi": "कौन-सा वाक्य इजाज़त माँगता है?"
        },
        "options": [
         {
-         "en": "A duty",
-         "hi": "कर्तव्य"
+         "en": "May I come in?",
+         "hi": "वाक्य: May I come in?"
         },
         {
-         "en": "A wish",
-         "hi": "इच्छा"
+         "en": "I can come in.",
+         "hi": "वाक्य: I can come in."
         },
         {
-         "en": "A guess",
-         "hi": "अनुमान"
+         "en": "It might rain.",
+         "hi": "शब्द: It might rain."
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'Must' shows that the thing has to be done.",
-        "hi": "'Must' बताता है कि यह काम करना ही है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A wish would use 'would like to', not 'must'.",
-         "hi": "इच्छा के लिए 'would like to' आता है, 'must' नहीं।"
+         "en": "This shows ability, not asking.",
+         "hi": "यह क्षमता दिखाता है, इजाज़त माँगना नहीं।"
         },
         {
-         "en": "A guess would use 'might', not 'must'.",
-         "hi": "अनुमान के लिए 'might' आता है, 'must' नहीं।"
+         "en": "This shows a possibility.",
+         "hi": "यह संभावना दिखाता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "\"May I\" asks if something is allowed.",
+        "hi": "\"May I\" पूछता है कि क्या इजाज़त है।"
+       }
       },
       {
        "q": {
-        "en": "Which sentence asks politely?",
-        "hi": "कौन-सा वाक्य विनम्रता से पूछता है?"
+        "en": "Which is correct?",
+        "hi": "कौन-सा सही है?"
        },
        "options": [
         {
-         "en": "Could you help me, please?",
-         "hi": "Could you help me, please? (क्या आप मेरी मदद करेंगे, कृपया?)"
+         "en": "She must to go home.",
+         "hi": "वाक्य: She must to go home."
         },
         {
-         "en": "Help me now.",
-         "hi": "Help me now. (अभी मेरी मदद करो।)"
+         "en": "She must go home.",
+         "hi": "वाक्य: She must go home."
         },
         {
-         "en": "You help me.",
-         "hi": "You help me. (तुम मेरी मदद करो।)"
+         "en": "She must going home.",
+         "hi": "वाक्य: She must going home."
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "'Could you ... please' is a gentle, polite request.",
-        "hi": "'Could you ... please' नरम, विनम्र अनुरोध है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "No \"to\" after must.",
+         "hi": "Must के बाद \"to\" नहीं आता।"
+        },
         "",
         {
-         "en": "'Help me now.' is an order, not a polite request.",
-         "hi": "'Help me now.' आदेश है, विनम्र अनुरोध नहीं।"
-        },
-        {
-         "en": "'You help me.' is a command and has no polite word.",
-         "hi": "'You help me.' आदेश है और इसमें कोई विनम्र शब्द नहीं।"
+         "en": "After a modal the verb is in its simple form: go.",
+         "hi": "Modal के बाद क्रिया सादे रूप में आती है: go।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Modal + simple verb: must go.",
+        "hi": "Modal + सादी क्रिया: must go।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write one sentence each with can, may and must about your classroom rules.",
-      "hi": "अपनी कक्षा के नियमों पर can, may और must से एक-एक वाक्य लिखो।"
+      "en": "Sort the remaining cards. Then write five sentences about your school day, one with each modal job.",
+      "hi": "बाक़ी कार्ड रखो। फिर अपने स्कूल के दिन पर पाँच वाक्य लिखो, हर modal के काम के लिए एक।"
      }
     }
    ]

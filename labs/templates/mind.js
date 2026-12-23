@@ -240,7 +240,7 @@
       illusion: {
         what: T2('An illusion is not a trick on your eyes, it is how your brain normally works, pushed into a case where its guess is wrong. You will judge, then check with real measurements.',
           'भ्रम आँखों की चाल नहीं है। यह तुम्हारे दिमाग़ के सामान्य काम करने का वह मामला है जहाँ उसका अनुमान ग़लत हो जाता है। तुम पहले अनुमान लगाओगे, फिर असली माप से जाँचोगे।'),
-        steps: [T2('Look at the picture and answer by eye.', 'चित्र देखो और आँख से अनुमान लगाकर उत्तर दो।'), T2('The lab then shows the true measurement.', 'फिर प्रयोगशाला असली माप दिखाएगी।'), T2('At the end, use the slider to make it look right.', 'अंत में स्लाइडर से उसे सही दिखने लायक बनाओ।')],
+        steps: [T2('Look at the picture and answer by eye.', 'चित्र देखो और आँख से अनुमान लगाकर उत्तर दो।'), T2('The lab then shows the true measurement.', 'फिर प्रयोग कक्ष असली माप दिखाएगी।'), T2('At the end, use the slider to make it look right.', 'अंत में स्लाइडर से उसे सही दिखने लायक बनाओ।')],
       },
       'attention-split': {
         what: T2('Attention is limited. Psychologists test it by giving a person one task, then two at once. If the second task makes the first one worse, the person was really switching, not doing both.',
@@ -249,7 +249,7 @@
       },
       'learning-curve': {
         what: T2('Practice improves skill quickly at first and then slowly. Plotting time against attempt gives a learning curve. You will tap the numbers 1 to 9 in order, on a new layout each time.',
-          'अभ्यास से कौशल पहले तेज़ी से और फिर धीरे-धीरे बढ़ता है। प्रयास के सामने समय का आलेख अधिगम वक्र कहलाता है। तुम हर बार नई जगहों पर रखे 1 से 9 तक के अंक क्रम से दबाओगे।'),
+          'अभ्यास से कौशल पहले तेज़ी से और फिर धीरे-धीरे बढ़ता है। कोशिश के सामने समय का आलेख अधिगम वक्र कहलाता है। तुम हर बार नई जगहों पर रखे 1 से 9 तक के अंक क्रम से दबाओगे।'),
         steps: [T2('Find 1, then 2, then 3, up to 9.', 'पहले 1 ढूँढो, फिर 2, फिर 3, 9 तक।'), T2('The clock starts at your first tap.', 'घड़ी पहले दबाने पर शुरू होती है।'), T2('Repeat. Does your time go down?', 'दोहराओ। क्या तुम्हारा समय घटता है?')],
       },
       survey: {
@@ -295,7 +295,7 @@
       }
       const left = N;
       const units = { 'memory-span': T2('rounds', 'दौर'), 'serial-position': T2('words', 'शब्द'), stroop: T2('words in each round', 'हर दौर में शब्द'), 'reaction-time': T2('taps', 'बार'),
-        illusion: T2('questions plus one slider task', 'सवाल और एक स्लाइडर-कार्य'), 'attention-split': T2('lamps in each round', 'हर दौर में दीये'), 'learning-curve': T2('attempts', 'प्रयास'), survey: T2('topics, two questions each', 'विषय, हर एक पर दो सवाल') }[base];
+        illusion: T2('questions plus one slider task', 'सवाल और एक स्लाइडर-कार्य'), 'attention-split': T2('lamps in each round', 'हर दौर में दीये'), 'learning-curve': T2('attempts', 'कोशिश'), survey: T2('topics, two questions each', 'विषय, हर एक पर दो सवाल') }[base];
       return `${fig}<p class="md-p">${TX(I.what)}</p>
         <h3 class="md-h">${X('How it works', 'यह कैसे चलता है')}</h3>
         <ol class="md-steps">${I.steps.map((s) => `<li>${TX(s)}</li>`).join('')}</ol>
@@ -483,7 +483,7 @@
           why.push(dl > 0 ? T2(`With the counting break the last words dropped by ${dl} percentage points: the break pushed them out of short-term memory.`, `गिनती के विराम के बाद आख़िरी शब्द ${dl} प्रतिशत अंक घट गए: विराम ने उन्हें अल्पकालिक स्मृति से बाहर कर दिया।`)
             : T2('This time the last words did not drop after the break. One person and one list are noisy; scientists average many people.', 'इस बार विराम के बाद आख़िरी शब्द नहीं घटे। एक व्यक्ति और एक सूची में उतार-चढ़ाव होता है; वैज्ञानिक कई लोगों का औसत लेते हैं।'));
         } else {
-          why.push(T2('Do it again: the next time there is a short counting break before you recall. The last words should be harder to recall.', 'फिर से करो: अगली बार याद करने से पहले गिनती का छोटा विराम होगा। तब आख़िरी शब्द याद करना कठिन होना चाहिए।'));
+          why.push(T2('Do it again: the next time there is a short counting break before you recall. The last words should be harder to recall.', 'फिर से करो: अगली बार याद करने से पहले गिनती का छोटा विराम होगा। तब आख़िरी शब्द याद करना मुश्किल होना चाहिए।'));
         }
         finish({ body, why, again: runs.immediate && runs.delayed ? T2('Try again', 'फिर से करो') : T2('Try with a counting break', 'गिनती के विराम के साथ करो'),
           rec: `Serial position (${cond}): recalled ${hits.filter(Boolean).length} of ${hits.length}; first3 ${Math.round(rg[cond].first)}%, middle ${Math.round(rg[cond].mid)}%, last3 ${Math.round(rg[cond].last)}%; ${fa} false.`,
@@ -594,7 +594,7 @@
           <p class="md-tt">${X('Each column is one tap, in milliseconds (1000 ms = 1 second).', 'हर स्तंभ एक बार दबाना है, मिली-सेकंड में (1000 मिली-सेकंड = 1 सेकंड)।')}</p>`;
         finish({ body, rec: `Reaction time: mean ${Math.round(m)} ms, median ${Math.round(md)} ms, best ${Math.round(best)} ms over ${ts.length} taps, ${st.early} false starts.`,
           sr: R(`Your average reaction time was ${Math.round(m)} milliseconds.`, `तुम्हारा औसत प्रतिक्रिया-समय ${Math.round(m)} मिली-सेकंड रहा।`),
-          why: [T2('A simple visual reaction usually takes about 200 to 300 milliseconds on a screen. Part of it is the nerve signal and the brain’s decision; part is the screen and device delay.', 'पर्दे पर सरल दृश्य प्रतिक्रिया में आम तौर पर लगभग 200 से 300 मिली-सेकंड लगते हैं। इसका कुछ भाग तंत्रिका-संकेत और दिमाग़ का निर्णय है; कुछ भाग पर्दे और उपकरण की देरी है।'),
+          why: [T2('A simple visual reaction usually takes about 200 to 300 milliseconds on a screen. Part of it is the nerve signal and the brain’s decision; part is the screen and device delay.', 'पर्दे पर आसान दृश्य प्रतिक्रिया में आम तौर पर लगभग 200 से 300 मिली-सेकंड लगते हैं। इसका कुछ भाग तंत्रिका-संकेत और दिमाग़ का निर्णय है; कुछ भाग पर्दे और उपकरण की देरी है।'),
             T2('In sprint races a start under 100 ms is called a false start, because no human can react that fast. It must be a guess. The same rule was used here.', 'दौड़ में 100 मिली-सेकंड से कम की शुरुआत ग़लत शुरुआत मानी जाती है, क्योंकि कोई इंसान इतनी तेज़ प्रतिक्रिया नहीं दे सकता। वह अंदाज़ा ही होगा। यहाँ भी यही नियम लगाया गया।')],
           think: T2('Why should a driver keep a gap from the vehicle in front? Use your own time to work it out.', 'चालक को आगे वाले वाहन से दूरी क्यों रखनी चाहिए? अपने समय का उपयोग करके सोचो।') });
       }
@@ -800,7 +800,7 @@
         st.cur = { hits: 0, miss: 0, wrong: 0, rts: [], sumRight: 0, sumTotal: 0 };
         st.data[mode()] = st.cur;
         st.k = 0; st.lit = -1; st.sum = null; st.stage = 'play';
-        S.prog = { i: 0, total: N, label: `${mode() === 'single' ? R('Round: lamps only', 'दौर: केवल दीये') : R('Round: lamps and sums', 'दौर: दीये और जोड़-घटाव')}` };
+        S.prog = { i: 0, total: N, label: `${mode() === 'single' ? R('Round: lamps only', 'दौर: सिर्फ़ दीये') : R('Round: lamps and sums', 'दौर: दीये और जोड़-घटाव')}` };
         render();
         later(event, 1000);
       }
@@ -827,11 +827,11 @@
         const s = st.data.single, d = st.data.dual;
         const rt = (x) => (x.rts.length ? Math.round(mean(x.rts)) : 0);
         const row = (lab, x) => `<h3 class="md-h">${lab}</h3>${bar(R('Lamps hit', 'सही दीये'), x.hits, N, `${x.hits}/${N}`, 'g')}${bar(R('Average speed', 'औसत गति'), rt(x), 2000, x.rts.length ? rt(x) + ' ms' : '–')}${x === d ? bar(R('Sums right', 'जोड़-घटाव सही'), x.sumRight, N, `${x.sumRight}/${N}`) : ''}`;
-        const body = row(R('Lamps only', 'केवल दीये'), s) + row(R('Lamps and sums together', 'दीये और जोड़-घटाव साथ'), d);
+        const body = row(R('Lamps only', 'सिर्फ़ दीये'), s) + row(R('Lamps and sums together', 'दीये और जोड़-घटाव साथ'), d);
         const slower = s.rts.length && d.rts.length ? rt(d) - rt(s) : 0, lost = s.hits - d.hits;
         const verdict = (lost > 0 || slower > 40 || d.sumRight < N)
           ? T2(`With two tasks you ${lost > 0 ? `missed ${lost} more lamp${lost > 1 ? 's' : ''}` : 'hit as many lamps'}${slower > 40 ? ` and were ${slower} ms slower` : ''}, and got ${d.sumRight} of ${N} sums right. Attention is shared, so each job gets less.`, `दो काम करने पर तुमने ${lost > 0 ? `${lost} दीये ज़्यादा चूके` : 'उतने ही दीये पकड़े'}${slower > 40 ? ` और ${slower} मिली-सेकंड धीमे रहे` : ''}, और ${N} में से ${d.sumRight} जोड़-घटाव सही किए। ध्यान बँट जाता है, इसलिए हर काम को कम मिलता है।`)
-          : T2('This time you kept up in both rounds. Try again with harder sums, because the sums here were easy. Scientists look for a cost when the second task is demanding.', 'इस बार तुम दोनों दौर में बराबर रहे। कठिन जोड़-घटाव से फिर करो, क्योंकि यहाँ के सवाल आसान थे। वैज्ञानिक तब कीमत ढूँढते हैं जब दूसरा काम कठिन हो।');
+          : T2('This time you kept up in both rounds. Try again with harder sums, because the sums here were easy. Scientists look for a cost when the second task is demanding.', 'इस बार तुम दोनों दौर में बराबर रहे। मुश्किल जोड़-घटाव से फिर करो, क्योंकि यहाँ के सवाल आसान थे। वैज्ञानिक तब कीमत ढूँढते हैं जब दूसरा काम मुश्किल हो।');
         finish({ body: body + `<p class="md-p">${TX(verdict)}</p>`, rec: `Divided attention: single ${s.hits}/${N} hits at ${rt(s)} ms; dual ${d.hits}/${N} hits at ${rt(d)} ms, sums ${d.sumRight}/${N}.`,
           sr: R('Both rounds are done.', 'दोनों दौर पूरे हुए।'),
           why: [T2('The brain can run well-practised jobs together, like walking and talking, but two jobs that both need thinking compete for limited attention. We switch quickly between them and lose some speed or accuracy.', 'दिमाग़ अच्छी तरह सीखे हुए काम एक साथ कर सकता है, जैसे चलना और बोलना, लेकिन सोच माँगने वाले दो काम सीमित ध्यान के लिए आपस में होड़ करते हैं। हम तेज़ी से उनके बीच बदलते हैं और कुछ गति या शुद्धता खो देते हैं।'),
@@ -855,7 +855,7 @@
       return {
         begin: phase,
         view() {
-          if (st.stage === 'between') return `<div class="md-stim"><div style="text-align:center"><div class="md-word" style="font-size:2rem">${X('Round done.', 'दौर पूरा।')}</div><p style="max-width:34ch">${mode() === 'single' ? X('Next round: tap the lamp AND solve the sum. Do both!', 'अगला दौर: दीया दबाओ और जोड़-घटाव भी हल करो। दोनों करो!') : X('Next round: only the lamps again.', 'अगला दौर: फिर से केवल दीये।')}</p></div></div><div class="md-row c">${btn('next', R('Go', 'चलो'), 'go')}</div>`;
+          if (st.stage === 'between') return `<div class="md-stim"><div style="text-align:center"><div class="md-word" style="font-size:2rem">${X('Round done.', 'दौर पूरा।')}</div><p style="max-width:34ch">${mode() === 'single' ? X('Next round: tap the lamp AND solve the sum. Do both!', 'अगला दौर: दीया दबाओ और जोड़-घटाव भी हल करो। दोनों करो!') : X('Next round: only the lamps again.', 'अगला दौर: फिर से सिर्फ़ दीये।')}</p></div></div><div class="md-row c">${btn('next', R('Go', 'चलो'), 'go')}</div>`;
           const lamps = [0, 1, 2].map((i) => `<button type="button" class="md-lamp ${st.lit === i ? (st.tapped ? 'hit' : 'on') : ''}" data-key="respond" data-i="${i}" aria-label="${R('Lamp', 'दीया')} ${i + 1}${st.lit === i ? ' (' + R('lit', 'जला') + ')' : ''}">${i + 1}</button>`).join('');
           let sum = '';
           if (mode() === 'dual') {
@@ -877,7 +877,7 @@
       const st = { a: 0, nums: [], need: 1, t0: 0, err: 0, times: [], errs: [], stage: 'play', done: new Set() };
       function attempt() {
         st.nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]); st.need = 1; st.t0 = 0; st.err = 0; st.done = new Set(); st.stage = 'play';
-        S.prog = { i: st.a, total: N, label: `${R('Try', 'प्रयास')} ${st.a + 1}/${N}` };
+        S.prog = { i: st.a, total: N, label: `${R('Try', 'कोशिश')} ${st.a + 1}/${N}` };
         render();
       }
       function tap(n, el) {
@@ -897,19 +897,19 @@
         const X0 = (i) => pl + (ts.length > 1 ? (i / (ts.length - 1)) * (W - pl - pr) : (W - pl - pr) / 2), Y0 = (v) => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
         const pts = ts.map((v, i) => `${X0(i).toFixed(1)},${Y0(v).toFixed(1)}`).join(' ');
         const grid = [0, 0.5, 1].map((f) => { const v = mx * f, y = Y0(v); return `<path d="M${pl} ${y}H${W - pr}" stroke="currentColor" opacity=".15"/><text x="${pl - 5}" y="${y + 4}" font-size="11" text-anchor="end" fill="currentColor" opacity=".75">${mx < 5 ? v.toFixed(1) : v.toFixed(0)}</text>`; }).join('');
-        return `<svg viewBox="0 0 ${W} ${H}" class="md-fig" role="img" aria-label="${X('Time for each attempt, in seconds', 'हर प्रयास का समय, सेकंड में')}" style="color:var(--ink,#0f172a)">${grid}
+        return `<svg viewBox="0 0 ${W} ${H}" class="md-fig" role="img" aria-label="${X('Time for each attempt, in seconds', 'हर कोशिश का समय, सेकंड में')}" style="color:var(--ink,#0f172a)">${grid}
           <polyline points="${pts}" fill="none" stroke="#8B3DFF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
           ${ts.map((v, i) => `<circle cx="${X0(i).toFixed(1)}" cy="${Y0(v).toFixed(1)}" r="5" fill="${st.errs[i] ? '#FF7A1A' : '#14B8A6'}" stroke="#fff" stroke-width="2"/><text x="${X0(i).toFixed(1)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".75">${i + 1}</text>`).join('')}
           <text x="${pl - 24}" y="${pt + 4}" font-size="10" fill="currentColor" opacity=".7">s</text></svg>`;
       }
       function done() {
         const ts = st.times, first = ts[0], last = ts[ts.length - 1], best = Math.min.apply(null, ts), imp = ((first - last) / first) * 100;
-        const body = `<div class="md-stat">${stat((first / 1000).toFixed(1) + ' s', R('first try', 'पहला प्रयास'))}${stat((last / 1000).toFixed(1) + ' s', R('last try', 'आख़िरी प्रयास'))}${stat((imp >= 0 ? '' : '+') + Math.abs(Math.round(imp)) + '%', imp >= 0 ? R('faster', 'तेज़') : R('slower', 'धीमे'))}</div>
+        const body = `<div class="md-stat">${stat((first / 1000).toFixed(1) + ' s', R('first try', 'पहला कोशिश'))}${stat((last / 1000).toFixed(1) + ' s', R('last try', 'आख़िरी कोशिश'))}${stat((imp >= 0 ? '' : '+') + Math.abs(Math.round(imp)) + '%', imp >= 0 ? R('faster', 'तेज़') : R('slower', 'धीमे'))}</div>
           ${chart()}<div class="md-leg"><span><i style="background:#14B8A6"></i>${X('no mistakes', 'कोई ग़लती नहीं')}</span><span><i style="background:#FF7A1A"></i>${X('with a mistake', 'ग़लती के साथ')}</span><span>${X('Best:', 'सबसे अच्छा:')} ${(best / 1000).toFixed(1)} s</span></div>`;
         finish({ body, rec: `Learning curve: first ${(first / 1000).toFixed(1)} s, last ${(last / 1000).toFixed(1)} s over ${ts.length} tries (${Math.round(imp)}% change).`,
           sr: R(`Your first time was ${(first / 1000).toFixed(1)} seconds and your last was ${(last / 1000).toFixed(1)} seconds.`, `तुम्हारा पहला समय ${(first / 1000).toFixed(1)} सेकंड और आख़िरी ${(last / 1000).toFixed(1)} सेकंड था।`),
           why: [imp > 5 ? T2('Your times came down with practice. Early on you learned where to scan and which numbers to find next; later, gains get smaller. This shape is the learning curve. Gains usually follow a power law: big at first, then small.', 'अभ्यास से तुम्हारे समय घटे। शुरुआत में तुमने सीखा कि कहाँ देखना है और अगला अंक कैसे ढूँढना है; बाद में लाभ छोटे होते जाते हैं। यह आकार ही अधिगम वक्र है। लाभ अक्सर घात-नियम का पालन करते हैं: पहले बड़े, फिर छोटे।')
-            : T2('Your times did not fall this time. Tiredness, a slip or losing focus can hide learning in a short run. Real learning curves are clearer when many people are averaged or many more tries are made.', 'इस बार तुम्हारे समय नहीं घटे। थकान, कोई चूक या ध्यान भटकना छोटे दौर में सीखने को छिपा सकता है। जब कई लोगों का औसत लिया जाए या बहुत ज़्यादा प्रयास हों, तब वक्र साफ़ दिखता है।'),
+            : T2('Your times did not fall this time. Tiredness, a slip or losing focus can hide learning in a short run. Real learning curves are clearer when many people are averaged or many more tries are made.', 'इस बार तुम्हारे समय नहीं घटे। थकान, कोई चूक या ध्यान भटकना छोटे दौर में सीखने को छिपा सकता है। जब कई लोगों का औसत लिया जाए या बहुत ज़्यादा कोशिश हों, तब वक्र साफ़ दिखता है।'),
             T2('The layout changed every time, so a better time means a better search skill, not remembering where the numbers sat.', 'हर बार नक्शा बदला, इसलिए बेहतर समय का मतलब ढूँढने का बेहतर कौशल है, अंकों की जगह याद रखना नहीं।')],
           think: T2('Think of cycling or a new game. Where were the biggest gains: at the start, or later?', 'साइकिल चलाना या कोई नया खेल सोचो। सबसे बड़ा सुधार कहाँ हुआ: शुरू में या बाद में?') });
       }
@@ -917,7 +917,7 @@
         begin: attempt,
         view() {
           const cells = st.nums.map((n) => `<button type="button" class="md-cell ${st.done.has(n) ? 'done' : ''}" data-key="respond" data-n="${n}" aria-label="${n}" ${st.stage === 'done' ? 'tabindex="-1"' : ''}>${n}</button>`).join('');
-          const info = st.stage === 'done' ? `<div class="md-fb ok"><b>${(st.times[st.times.length - 1] / 1000).toFixed(1)} s</b><span>${st.err ? X(`${st.err} wrong tap${st.err > 1 ? 's' : ''}.`, `${st.err} ग़लत बार दबाया।`) : X('No mistakes.', 'कोई ग़लती नहीं।')}</span></div><div class="md-row c">${btn('next', st.a + 1 >= N ? R('See result', 'परिणाम देखो') : R('Next try', 'अगला प्रयास'), 'go')}</div>`
+          const info = st.stage === 'done' ? `<div class="md-fb ok"><b>${(st.times[st.times.length - 1] / 1000).toFixed(1)} s</b><span>${st.err ? X(`${st.err} wrong tap${st.err > 1 ? 's' : ''}.`, `${st.err} ग़लत बार दबाया।`) : X('No mistakes.', 'कोई ग़लती नहीं।')}</span></div><div class="md-row c">${btn('next', st.a + 1 >= N ? R('See result', 'परिणाम देखो') : R('Next try', 'अगला कोशिश'), 'go')}</div>`
             : `<p class="md-p" style="text-align:center;font-weight:700">${X('Tap', 'दबाओ')} <span style="font-size:1.6rem;color:var(--mp)">${st.need}</span></p>`;
           return `<div class="md-grid3" role="group" aria-label="${X('Number grid', 'अंकों की तालिका')}">${cells}</div>${info}`;
         },

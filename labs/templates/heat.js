@@ -173,7 +173,7 @@
       const fixed = FIXED.map((f) => { const y = yB(f.C); return `<line x1="420" x2="476" y1="${y}" y2="${y}" stroke="${f.col}" stroke-width="2" stroke-dasharray="4 3" opacity=".0"/><g><circle cx="494" cy="${y}" r="5" fill="${f.col}"/><text x="504" y="${y + 5}" class="ht-lb2" fill="${f.col}" style="fill:${f.col}">${esc(t(f.n))}</text></g>`; }).join('');
       const bubs = Array.from({ length: 9 }, (_, i) => `<circle class="ht-bub" data-r="bub" cx="${96 + i * 17}" cy="${290 - (i % 3) * 8}" r="${3 + (i % 3)}" fill="#fff" stroke="#9CCCE8" style="animation-delay:${(i * 0.17).toFixed(2)}s"/>`).join('');
       const steam = Array.from({ length: 5 }, (_, i) => `<path class="ht-steam" data-r="steam" d="M${80 + i * 34} 150 q-9 -14 0 -26 q9 -12 0 -24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0" style="animation-delay:${(i * 0.45).toFixed(2)}s"/>`).join('');
-      const scene = `<svg viewBox="0 0 600 410" class="ht-svg" role="img" aria-label="${esc(t(T2('A beaker of water with a thermometer, and a large thermometer with Celsius and Fahrenheit scales.', 'पानी का बीकर और थर्मामीटर, तथा सेल्सियस और फ़ारेनहाइट पैमाने वाला बड़ा थर्मामीटर।')))}">
+      const scene = `<svg viewBox="0 0 600 410" class="ht-svg" role="img" aria-label="${esc(t(T2('A beaker of water with a thermometer, and a large thermometer with Celsius and Fahrenheit scales.', 'पानी का बीकर और थर्मामीटर, और सेल्सियस और फ़ारेनहाइट पैमाने वाला बड़ा थर्मामीटर।')))}">
 <defs><linearGradient id="${c.u}gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#DCEBF7" stop-opacity=".5"/></linearGradient>
 <clipPath id="${c.u}bk"><path d="M62 96 V312 Q62 328 78 328 H222 Q238 328 238 312 V96 Z"/></clipPath>
 <radialGradient id="${c.u}bulb" cx=".35" cy=".35"><stop offset="0" stop-color="#FF8A7A"/><stop offset="1" stop-color="#C2271A"/></radialGradient></defs>
@@ -264,7 +264,7 @@ ${card(`<div class="ht-sls">${slider('slider:temp', t(T2('Water temperature', '�
     if (T < 15) return T2('Cold water: its particles move slowly.', 'ठंडा पानी: इसके कण धीरे चलते हैं।');
     if (T < 33) return T2('This is about room temperature.', 'यह लगभग कमरे का तापमान है।');
     if (T < 60) return T2('Warm water. Hotter than your body.', 'गुनगुना पानी। शरीर से ज़्यादा गर्म।');
-    return T2('Very hot water: it can burn you. Only adults heat water.', 'बहुत गर्म पानी: इससे जलन हो सकती है। पानी केवल बड़े गर्म करते हैं।');
+    return T2('Very hot water: it can burn you. Only adults heat water.', 'बहुत गर्म पानी: इससे जलन हो सकती है। पानी सिर्फ़ बड़े गर्म करते हैं।');
   }
 
   // ======================================================================================= CONDUCTION MODE
@@ -452,7 +452,7 @@ ${card('', 'ht-eq', 'info')}`;
           if (ti && document.activeElement !== ti) ti.value = st.Th;
           R('o-temp').textContent = st.Th + ' °C';
           const a = rhoW(st.Th), b = rhoW(20);
-          R('info').innerHTML = `<p>${esc(t(T2('Hot water is less dense, so it rises. Cold water is denser, so it sinks.', 'गर्म पानी कम घना होता है, इसलिए ऊपर उठता है। ठंडा पानी अधिक घना होता है, इसलिए नीचे बैठता है।')))}</p><p>${esc(t(T2('Density at the heater', 'हीटर के पास घनत्व')))}: <mark>${fx(a, 1)}</mark> kg/m${sup(3)} &nbsp; ${esc(t(T2('at 20 °C', '20 °C पर')))}: <mark>${fx(b, 1)}</mark> kg/m${sup(3)}</p><p>${esc(t(T2('Flow strength', 'प्रवाह की तेज़ी')))}: <b>${Math.round(st.h * 100)}%</b></p>`;
+          R('info').innerHTML = `<p>${esc(t(T2('Hot water is less dense, so it rises. Cold water is denser, so it sinks.', 'गर्म पानी कम घना होता है, इसलिए ऊपर उठता है। ठंडा पानी ज़्यादा घना होता है, इसलिए नीचे बैठता है।')))}</p><p>${esc(t(T2('Density at the heater', 'हीटर के पास घनत्व')))}: <mark>${fx(a, 1)}</mark> kg/m${sup(3)} &nbsp; ${esc(t(T2('at 20 °C', '20 °C पर')))}: <mark>${fx(b, 1)}</mark> kg/m${sup(3)}</p><p>${esc(t(T2('Flow strength', 'प्रवाह की तेज़ी')))}: <b>${Math.round(st.h * 100)}%</b></p>`;
           convectionMode.draw(c);
         },
       };
@@ -554,7 +554,7 @@ ${card('', 'ht-eq', 'info')}`;
   // ======================================================================================= RADIATION MODE
   const SURF = {
     black: { n: T2('Dull black', 'काला खुरदरा'), a: 0.95, tauC: 160, fill: '#1B1F2A', ink: '#fff', note: T2('absorbs about 95% of the heat rays that reach it, and gives heat out quickly', 'पहुँचने वाली ऊष्मा-किरणों का लगभग 95% सोखता है और गर्मी जल्दी छोड़ता भी है') },
-    white: { n: T2('White', 'सफ़ेद'), a: 0.3, tauC: 150, fill: '#F6F7F9', ink: '#1E293B', note: T2('reflects most of the rays, absorbing only about 30%', 'अधिकांश किरणें लौटा देता है, केवल लगभग 30% सोखता है') },
+    white: { n: T2('White', 'सफ़ेद'), a: 0.3, tauC: 150, fill: '#F6F7F9', ink: '#1E293B', note: T2('reflects most of the rays, absorbing only about 30%', 'अधिकांश किरणें लौटा देता है, सिर्फ़ लगभग 30% सोखता है') },
     silver: { n: T2('Shiny silver', 'चमकीला चाँदी-सा'), a: 0.1, tauC: 420, fill: '#C9D1DB', ink: '#1E293B', note: T2('reflects about 90% of the rays, and also loses heat slowly (like the shiny lining of a flask)', 'लगभग 90% किरणें लौटा देता है और गर्मी धीरे गँवाता भी है (थर्मस की चमकीली परत की तरह)') },
   };
   const SIDS = Object.keys(SURF);
@@ -724,7 +724,7 @@ ${card('', 'ht-eq', 'info')}${card('', '', 'tbl')}`;
           const hb = c.root.querySelector('[data-key="heat"]'); if (hb) hb.setAttribute('aria-pressed', st.heating);
           const M = MATS[st.sel], dL = M.alpha * dT * 1000;
           R('info').innerHTML = `<h3>${esc(t(M.n))}</h3><p><b>ΔL = α × L${'<sub>0</sub>'} × ΔT</b></p><p>α = ${fx(M.alpha * 1e6, 0)} × 10${sup('−6')} /°C, L${'<sub>0</sub>'} = 1 m = 1000 mm, ΔT = ${fx(dT, 0)} °C</p><p>ΔL = ${fx(M.alpha * 1e6, 0)} × 10${sup('−6')} × 1000 × ${fx(dT, 0)} = <mark>${fx(dL, 2)} mm</mark></p>`;
-          R('tbl').innerHTML = `<table class="ht-tbl"><caption style="text-align:left;font-weight:700">${esc(t(T2('Which grows most?', 'किसकी वृद्धि सबसे अधिक?')))}</caption><tr><th>${esc(t(T2('Material', 'पदार्थ')))}</th><th>α (10${sup('−6')}/°C)</th><th>ΔL (mm)</th></tr>${st.mats.slice().sort((a, b) => MATS[b].alpha - MATS[a].alpha).map((m) => `<tr><td>${esc(t(MATS[m].n))}</td><td>${fx(MATS[m].alpha * 1e6, 0)}</td><td>${fx(MATS[m].alpha * dT * 1000, 2)}</td></tr>`).join('')}</table>`;
+          R('tbl').innerHTML = `<table class="ht-tbl"><caption style="text-align:left;font-weight:700">${esc(t(T2('Which grows most?', 'किसकी वृद्धि सबसे ज़्यादा?')))}</caption><tr><th>${esc(t(T2('Material', 'पदार्थ')))}</th><th>α (10${sup('−6')}/°C)</th><th>ΔL (mm)</th></tr>${st.mats.slice().sort((a, b) => MATS[b].alpha - MATS[a].alpha).map((m) => `<tr><td>${esc(t(MATS[m].n))}</td><td>${fx(MATS[m].alpha * 1e6, 0)}</td><td>${fx(MATS[m].alpha * dT * 1000, 2)}</td></tr>`).join('')}</table>`;
         },
       };
     },
@@ -739,7 +739,7 @@ ${card('', 'ht-eq', 'info')}${card('', '', 'tbl')}`;
     },
     check(c, before) {
       const st = c.st;
-      if (before < 40 && st.T >= 40 && !st.up) { st.up = true; c.emit('expanded'); c.say(T2('The rods have grown longer! Plastic grew the most and wood the least. Metals grow a little, but the change is too small to see without a magnifier.', 'छड़ें लंबी हो गईं! प्लास्टिक सबसे अधिक बढ़ा और लकड़ी सबसे कम। धातुएँ थोड़ी बढ़ती हैं, पर यह बदलाव बिना आवर्धन के दिखता नहीं।')); }
+      if (before < 40 && st.T >= 40 && !st.up) { st.up = true; c.emit('expanded'); c.say(T2('The rods have grown longer! Plastic grew the most and wood the least. Metals grow a little, but the change is too small to see without a magnifier.', 'छड़ें लंबी हो गईं! प्लास्टिक सबसे ज़्यादा बढ़ा और लकड़ी सबसे कम। धातुएँ थोड़ी बढ़ती हैं, पर यह बदलाव बिना आवर्धन के दिखता नहीं।')); }
       if (st.T < 30) st.up = false;
     },
     act(c, key) {
@@ -839,7 +839,7 @@ ${card('', 'ht-eq', 'info')}`;
           let html = `<table class="ht-tbl"><tr><th></th><th>m (kg)</th><th>c (J/kg·°C)</th><th>T (°C)</th></tr><tr><td>${esc(t(s.n))}</td><td>${kg(st.m1)}</td><td>${s.c}</td><td>${st.T1}</td></tr><tr><td>${esc(t(WATER.n))}</td><td>${kg(st.m2)}</td><td>${WATER.c}</td><td>${st.T2}</td></tr></table>`;
           if (st.phase === 'mixed') {
             const Q = cc.Q / 1000;
-            html += `<p><b>${esc(t(T2('Heat lost by the hot sample', 'गर्म नमूने ने गर्मी खोई')))}</b><br>Q = m c (T${'<sub>1</sub>'} − T) = ${kg(st.m1)} × ${s.c} × (${st.T1} − ${fx(cc.Tf, 1)}) = <mark>${fx(Q, 2)} kJ</mark></p><p><b>${esc(t(T2('Heat gained by the cold water', 'ठंडे पानी ने गर्मी पाई')))}</b><br>Q = m c (T − T${'<sub>2</sub>'}) = ${kg(st.m2)} × ${WATER.c} × (${fx(cc.Tf, 1)} − ${st.T2}) = <mark>${fx(Q, 2)} kJ</mark></p><p><b>${esc(t(T2('Final temperature', 'अंतिम तापमान')))}</b>: T = (m${'<sub>1</sub>'}c${'<sub>1</sub>'}T${'<sub>1</sub>'} + m${'<sub>2</sub>'}c${'<sub>2</sub>'}T${'<sub>2</sub>'}) / (m${'<sub>1</sub>'}c${'<sub>1</sub>'} + m${'<sub>2</sub>'}c${'<sub>2</sub>'}) = <mark>${fx(cc.Tf, 1)} °C</mark></p><p>${esc(t(T2('Heat lost = heat gained. Heat only moved from hot to cold.', 'खोई गर्मी = पाई गर्मी। गर्मी केवल गर्म से ठंडे की ओर गई।')))}</p>`;
+            html += `<p><b>${esc(t(T2('Heat lost by the hot sample', 'गर्म नमूने ने गर्मी खोई')))}</b><br>Q = m c (T${'<sub>1</sub>'} − T) = ${kg(st.m1)} × ${s.c} × (${st.T1} − ${fx(cc.Tf, 1)}) = <mark>${fx(Q, 2)} kJ</mark></p><p><b>${esc(t(T2('Heat gained by the cold water', 'ठंडे पानी ने गर्मी पाई')))}</b><br>Q = m c (T − T${'<sub>2</sub>'}) = ${kg(st.m2)} × ${WATER.c} × (${fx(cc.Tf, 1)} − ${st.T2}) = <mark>${fx(Q, 2)} kJ</mark></p><p><b>${esc(t(T2('Final temperature', 'अंतिम तापमान')))}</b>: T = (m${'<sub>1</sub>'}c${'<sub>1</sub>'}T${'<sub>1</sub>'} + m${'<sub>2</sub>'}c${'<sub>2</sub>'}T${'<sub>2</sub>'}) / (m${'<sub>1</sub>'}c${'<sub>1</sub>'} + m${'<sub>2</sub>'}c${'<sub>2</sub>'}) = <mark>${fx(cc.Tf, 1)} °C</mark></p><p>${esc(t(T2('Heat lost = heat gained. Heat only moved from hot to cold.', 'खोई गर्मी = पाई गर्मी। गर्मी सिर्फ़ गर्म से ठंडे की ओर गई।')))}</p>`;
           } else html += `<p>${esc(t(T2('Guess the final temperature, then press Mix.', 'अंतिम तापमान का अनुमान लगाओ, फिर "मिलाओ" दबाओ।')))}</p>`;
           R('info').innerHTML = html;
         },
@@ -956,7 +956,7 @@ ${cols.map((cl, i) => `<path d="${curve(i, i + 0.9999)}" fill="none" stroke="${c
           R('stage').innerHTML = `<h3>${esc(t(CYST[stg].n))}</h3><p>${esc(t(CYST[stg].d))}</p>`;
           const eta = 1 - st.Tc / st.Th, full = cycleAt(3.9999, st.Th, st.Tc);
           void full;
-          R('info').innerHTML = `<table class="ht-tbl"><tr><th>${esc(t(T2('So far', 'अब तक')))}</th><th>J</th></tr><tr><td>${esc(t(T2('Heat taken in, Qh', 'ली गई ऊष्मा, Qh')))}</td><td>${fx(cur.Qh, 1)}</td></tr><tr><td>${esc(t(T2('Heat given out, Qc', 'दी गई ऊष्मा, Qc')))}</td><td>${fx(cur.Qc, 1)}</td></tr><tr><td>${esc(t(T2('Work done by gas', 'गैस द्वारा किया कार्य')))}</td><td>${fx(cur.W, 1)}</td></tr></table>
+          R('info').innerHTML = `<table class="ht-tbl"><tr><th>${esc(t(T2('So far', 'अब तक')))}</th><th>J</th></tr><tr><td>${esc(t(T2('Heat taken in, Qh', 'ली गई ऊष्मा, Qh')))}</td><td>${fx(cur.Qh, 1)}</td></tr><tr><td>${esc(t(T2('Heat given out, Qc', 'दी गई ऊष्मा, Qc')))}</td><td>${fx(cur.Qc, 1)}</td></tr><tr><td>${esc(t(T2('Work done by gas', 'गैस से किया कार्य')))}</td><td>${fx(cur.W, 1)}</td></tr></table>
 <p>${esc(t(T2('Full cycle', 'पूरा चक्र')))}: Qh = ${fx(cur.QhFull, 1)} J, Qc = ${fx(cur.QcFull, 1)} J, W = Qh − Qc = <mark>${fx(cur.QhFull - cur.QcFull, 1)} J</mark></p><p>η = W/Qh = <mark>${fx(((cur.QhFull - cur.QcFull) / cur.QhFull) * 100, 1)}%</mark> = 1 − Tc/Th = 1 − ${st.Tc}/${st.Th} = ${fx(eta * 100, 1)}%</p><p style="font-size:14px;color:var(--ink-2,#475569)">${esc(t(T2('Ideal gas (air, γ = 1.4), 0.1 mol, volume doubles in the isothermal expansion.', 'आदर्श गैस (वायु, γ = 1.4), 0.1 मोल; समतापी प्रसार में आयतन दोगुना होता है।')))}</p>`;
           const hb = c.root.querySelector('[data-key="heat"]'); if (hb) { hb.setAttribute('aria-pressed', st.playing); hb.lastChild.textContent = st.playing ? t(T2('Pause', 'रोको')) : t(T2('Run the engine', 'इंजन चलाओ')); hb.firstChild.outerHTML = st.playing ? ICON.pause : ICON.play; }
           const a = c.root.querySelector('[data-key="slider:temp"]'), b = c.root.querySelector('[data-key="slider:cold"]');
@@ -1013,7 +1013,7 @@ ${card(`<div class="ht-sls">${slider('slider:time', t(T2('Time of day', 'दि�
 <div class="ht-chips" role="group" aria-label="${esc(t(T2('Temperatures', 'तापमान')))}"><div class="ht-chip" style="background:#FFD9B8"><b data-r="vL">--</b><span>${esc(t(T2('land °C', 'ज़मीन °C')))}</span></div><div class="ht-chip" style="background:#BFEFFA"><b data-r="vS">--</b><span>${esc(t(T2('sea °C', 'समुद्र °C')))}</span></div><div class="ht-chip" style="background:#E6D6FF"><b data-r="vD">--</b><span>${esc(t(T2('land − sea', 'ज़मीन − समुद्र')))}</span></div></div>
 <div class="ht-row">${btn('heat', ICON.play, t(T2('Run the day', 'दिन चलाओ')), 'ht-hot', 'aria-pressed="false"')}${btn('thermometer', ICON.thermo, t(T2('Read both', 'दोनों पढ़ो')), 'ht-plain')}</div>
 ${card('', 'ht-eq', 'info')}
-${card(`<h3>${esc(t(T2('Why do they differ?', 'अंतर क्यों?')))}</h3><p>${esc(t(T2('Specific heat: water 4186 J/(kg·°C), dry sand about 830 J/(kg·°C). The same sunshine warms sand about five times as much. The sea also mixes heat down into deep water.', 'विशिष्ट ऊष्मा: पानी 4186 J/(kg·°C), सूखी रेत लगभग 830 J/(kg·°C)। उतनी ही धूप रेत को लगभग पाँच गुना अधिक गर्म करती है। समुद्र गर्मी को गहराई तक भी बाँट देता है।')))}</p>`)}`;
+${card(`<h3>${esc(t(T2('Why do they differ?', 'अंतर क्यों?')))}</h3><p>${esc(t(T2('Specific heat: water 4186 J/(kg·°C), dry sand about 830 J/(kg·°C). The same sunshine warms sand about five times as much. The sea also mixes heat down into deep water.', 'विशिष्ट ऊष्मा: पानी 4186 J/(kg·°C), सूखी रेत लगभग 830 J/(kg·°C)। उतनी ही धूप रेत को लगभग पाँच गुना ज़्यादा गर्म करती है। समुद्र गर्मी को गहराई तक भी बाँट देता है।')))}</p>`)}`;
       return {
         scene, side,
         bind() { st.ctx = mkCanvas(c, c.root.querySelector('.ht-scene'), 600, 400); },
@@ -1024,7 +1024,7 @@ ${card(`<h3>${esc(t(T2('Why do they differ?', 'अंतर क्यों?')))
           R('o-time').textContent = clock(st.h, t);
           const hb = c.root.querySelector('[data-key="heat"]'); if (hb) { hb.setAttribute('aria-pressed', st.playing); hb.lastChild.textContent = st.playing ? t(T2('Pause', 'रोको')) : t(T2('Run the day', 'दिन चलाओ')); }
           const w = S_.A > 0.02 ? T2('Sea breeze: cool air blows from the sea to the land.', 'समुद्री पवन: ठंडी हवा समुद्र से ज़मीन की ओर चलती है।') : S_.A < -0.02 ? T2('Land breeze: cool air blows from the land to the sea.', 'स्थल पवन: ठंडी हवा ज़मीन से समुद्र की ओर चलती है।') : T2('Calm: land and sea are almost equally warm, so there is little wind.', 'शांत: ज़मीन और समुद्र लगभग बराबर गर्म हैं, इसलिए हवा कम है।');
-          const why = S_.A > 0.02 ? T2('Land is warmer. Its air warms, expands and rises. Cooler, denser air from the sea rushes in to take its place.', 'ज़मीन अधिक गर्म है। उसकी हवा गर्म होकर फैलती और ऊपर उठती है। समुद्र की ठंडी, घनी हवा उसकी जगह लेने दौड़ती है।') : S_.A < -0.02 ? T2('Land has cooled quickly but the sea is still warm. Warm air rises over the sea, and cooler air from the land flows out to replace it.', 'ज़मीन जल्दी ठंडी हो गई पर समुद्र अब भी गर्म है। समुद्र के ऊपर गर्म हवा उठती है और ज़मीन की ठंडी हवा उसकी जगह लेने बहती है।') : T2('Same temperature on both sides, so no loop forms.', 'दोनों ओर एक-सा तापमान है, इसलिए कोई चक्र नहीं बनता।');
+          const why = S_.A > 0.02 ? T2('Land is warmer. Its air warms, expands and rises. Cooler, denser air from the sea rushes in to take its place.', 'ज़मीन ज़्यादा गर्म है। उसकी हवा गर्म होकर फैलती और ऊपर उठती है। समुद्र की ठंडी, घनी हवा उसकी जगह लेने दौड़ती है।') : S_.A < -0.02 ? T2('Land has cooled quickly but the sea is still warm. Warm air rises over the sea, and cooler air from the land flows out to replace it.', 'ज़मीन जल्दी ठंडी हो गई पर समुद्र अब भी गर्म है। समुद्र के ऊपर गर्म हवा उठती है और ज़मीन की ठंडी हवा उसकी जगह लेने बहती है।') : T2('Same temperature on both sides, so no loop forms.', 'दोनों ओर एक-सा तापमान है, इसलिए कोई चक्र नहीं बनता।');
           R('info').innerHTML = `<h3>${esc(t(w))}</h3><p>${esc(t(why))}</p>`;
           seaMode.draw(c);
         },
@@ -1045,7 +1045,7 @@ ${card(`<h3>${esc(t(T2('Why do they differ?', 'अंतर क्यों?')))
         if (st.flow > 1.2) {
           const kind = st.A > 0 ? 'sea' : 'land';
           if (!st.fired.c) { st.fired.c = 1; c.emit('convected'); }
-          if (!st.fired[kind]) { st.fired[kind] = 1; c.emit('breeze:' + kind); c.say(kind === 'sea' ? T2('A sea breeze has started. Land is warmer than the sea, so air rises over the land and cooler sea air moves in.', 'समुद्री पवन शुरू हो गई। ज़मीन समुद्र से अधिक गर्म है, इसलिए ज़मीन पर हवा ऊपर उठती है और समुद्र की ठंडी हवा आती है।') : T2('A land breeze has started. At night land cools faster than the sea, so the wind turns round and blows out to sea.', 'स्थल पवन शुरू हो गई। रात में ज़मीन समुद्र से जल्दी ठंडी होती है, इसलिए हवा पलटकर समुद्र की ओर चलती है।')); }
+          if (!st.fired[kind]) { st.fired[kind] = 1; c.emit('breeze:' + kind); c.say(kind === 'sea' ? T2('A sea breeze has started. Land is warmer than the sea, so air rises over the land and cooler sea air moves in.', 'समुद्री पवन शुरू हो गई। ज़मीन समुद्र से ज़्यादा गर्म है, इसलिए ज़मीन पर हवा ऊपर उठती है और समुद्र की ठंडी हवा आती है।') : T2('A land breeze has started. At night land cools faster than the sea, so the wind turns round and blows out to sea.', 'स्थल पवन शुरू हो गई। रात में ज़मीन समुद्र से जल्दी ठंडी होती है, इसलिए हवा पलटकर समुद्र की ओर चलती है।')); }
         }
       } else st.flow = 0;
       return true;
@@ -1111,7 +1111,7 @@ ${card(`<h3>${esc(t(T2('Why do they differ?', 'अंतर क्यों?')))
       if (key === 'heat') { st.playing = !st.playing; if (st.playing) { c.emit('heated'); c.api.record(c.t(T2('Ran the day', 'दिन चलाया'))); } }
       else if (key === 'thermometer') {
         const S_ = seaMode.state(st.h);
-        c.say(T2(`At ${clock(st.h, (x) => x.en)}: land ${fx(S_.L, 1)} °C, sea ${fx(S_.S, 1)} °C. The land is ${fx(Math.abs(S_.d), 1)} °C ${S_.d >= 0 ? 'warmer' : 'cooler'} than the sea.`, `${clock(st.h, (x) => x.hi)} पर: ज़मीन ${fx(S_.L, 1)} °C, समुद्र ${fx(S_.S, 1)} °C। ज़मीन समुद्र से ${fx(Math.abs(S_.d), 1)} °C ${S_.d >= 0 ? 'अधिक गर्म' : 'अधिक ठंडी'} है।`));
+        c.say(T2(`At ${clock(st.h, (x) => x.en)}: land ${fx(S_.L, 1)} °C, sea ${fx(S_.S, 1)} °C. The land is ${fx(Math.abs(S_.d), 1)} °C ${S_.d >= 0 ? 'warmer' : 'cooler'} than the sea.`, `${clock(st.h, (x) => x.hi)} पर: ज़मीन ${fx(S_.L, 1)} °C, समुद्र ${fx(S_.S, 1)} °C। ज़मीन समुद्र से ${fx(Math.abs(S_.d), 1)} °C ${S_.d >= 0 ? 'ज़्यादा गर्म' : 'ज़्यादा ठंडी'} है।`));
         c.emit('reading');
       }
     },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 import {
   brandByline,
   companyContactEmail,
@@ -72,6 +73,11 @@ export const pageMeta = {
     title: 'Digital TC & Character Certificate Pipeline',
     description:
       'Track transfer certificate, character, and bonafide requests through a clear five-stage pipeline, from application to signed WhatsApp delivery, for schools.',
+  },
+  aiAssistants: {
+    path: '/features/connect-ai-assistant',
+    title: `Connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} to Your School`,
+    description: `Principals ask ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} about attendance, fees and children who need help. No child’s name leaves the school, and every change waits for approval.`,
   },
   teacherImpact: {
     path: '/features/teacher-impact-card-principal-only',

@@ -81,8 +81,9 @@ beforeAll(async () => {
     insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values
       ('${A}', 'study_core', true, 'parent_tap', 'v1'), ('${A}', 'english_programme', true, 'parent_tap', 'v1'),
       ('${B}', 'study_core', true, 'parent_tap', 'v1'), ('${B}', 'english_programme', true, 'parent_tap', 'v1');
+    -- A board with no book and no catalog yet: the plan is empty (C648), so only the tasks beyond it are listed.
     insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values
-      ('${KA}', '${A}', 'Meera', 2, 'CBSE', 'hi', 'hi', 'IN-UP'), ('${KA2}', '${A}', 'Neel', 2, 'CBSE', 'en', 'en', 'IN-UP'), ('${KB}', '${B}', 'Kabir', 2, 'CBSE', 'en', 'en', 'IN-RJ');
+      ('${KA}', '${A}', 'Meera', 2, 'CISCE', 'hi', 'hi', 'IN-UP'), ('${KA2}', '${A}', 'Neel', 2, 'CISCE', 'en', 'en', 'IN-UP'), ('${KB}', '${B}', 'Kabir', 2, 'CISCE', 'en', 'en', 'IN-RJ');
     insert into content.english_versions (version_id, track, version_no, status, audience, import_source, import_ref, approved_by, approved_at, released_at)
       values ('${VERSION}', 'b', 1, 'published', 'everyone', 'repository', 'test', 'f9500000-0000-4000-8000-0000000000f1', now(), now());
     insert into content.english_units (version_id, unit_key, position, title_en, title_hi, can_do_en, can_do_hi, pic) values
@@ -167,31 +168,17 @@ describe('what the block screen lists beyond the plan (C540)', () => {
     expect(kinds(await child(KA2))).toEqual(['english']);
   });
 
-  it('quiz: today’s untaken quiz and a review due today appear; a taken, older or switched-off one does not', async () => {
+  it('quiz: stopped (C636): today’s untaken quiz and a review due today are not listed, with the module on', async () => {
     await q(`insert into family.tutor_conversations (conversation_id, account_id, child_id, subject) values
       ('f9500000-0000-4000-8000-0000000007a1', $1, $2, 'science'), ('f9500000-0000-4000-8000-0000000007a2', $1, $2, 'science'), ('f9500000-0000-4000-8000-0000000007a3', $1, $2, 'science')`, [A, KA]);
     const quiz = (conv: string, sessionDay: string, due: string[], title: string) =>
       q(`insert into family.session_quizzes (account_id, child_id, conversation_id, session_day, subject, title, items, review_due_on) values ($1, $2, $3, $4, 'science', $5, '[{"q":1}]'::jsonb, $6::date[]) returning quiz_id`, [A, KA, conv, sessionDay, title, due]).then((r) => String(r[0].quiz_id));
-    const fresh = await quiz('f9500000-0000-4000-8000-0000000007a1', today, [day(1), day(3), day(7)], 'Plants and light');
-    const old = await quiz('f9500000-0000-4000-8000-0000000007a2', day(-5), [day(-4), day(-2), day(2)], 'Old untaken quiz');
-    expect(old).toBeTruthy();
-    let meera = await child(KA);
-    expect(meera.pending).toEqual([{ key: `quiz.${fresh}`, title: 'क्विज़: Plants and light', subject: 'science', kind: 'quiz' }]);
-    expect(meera.done).toBe(false);
-    // Switched off in Control: nothing.
-    await setSwitch('tutor_quiz', false);
-    expect(await child(KA)).toMatchObject({ done: true, pending: [] });
+    await quiz('f9500000-0000-4000-8000-0000000007a1', today, [day(1), day(3), day(7)], 'Plants and light');
+    await quiz('f9500000-0000-4000-8000-0000000007a2', day(-1), [today, day(2), day(6)], 'Review due today');
     await setSwitch('tutor_quiz', true);
-    // Taken (an attempt is recorded): it leaves the list; its review comes back on its day, not before.
-    await q(`insert into family.chapter_test_attempts (account_id, child_id, chapter_key, block_id, mcq_total, mcq_correct) values ($1, $2, 'session-quiz', $3, 3, 2)`, [A, KA, fresh]);
+    // A quiz a model wrote from the child's session is never listed while it is stopped: nothing a model writes reaches a
+    // child before a person approves it (C610, C631).
     expect(await child(KA)).toMatchObject({ done: true, pending: [] });
-    await q(`update family.session_quizzes set session_day = $2::date - 1, review_due_on = array[$2::date, $2::date + 2, $2::date + 6] where quiz_id = $1`, [fresh, today]);
-    meera = await child(KA);
-    expect(meera.pending.map((p) => p.key)).toEqual([`quiz.${fresh}`]);
-    await q(`insert into family.chapter_test_attempts (account_id, child_id, chapter_key, block_id, mcq_total, mcq_correct) values ($1, $2, 'session-quiz', $3, 3, 3)`, [A, KA, fresh]);
-    expect(await child(KA)).toMatchObject({ done: true, pending: [] });
-    // Another child of the same family has none of it.
-    expect(await child(KA2)).toMatchObject({ pending: [{ kind: 'english' }] });
   });
 
   it('school homework: only what is due today, for the matched child, listed until the teacher marks it done, never holding the lock', async () => {
@@ -213,18 +200,13 @@ describe('what the block screen lists beyond the plan (C540)', () => {
 
   it('done is true only when every listed item is done, and the response keeps its shape', async () => {
     await q(`delete from family.english_lessons_done where child_id = $1`, [KA]);
-    const fresh = String((await q(`select quiz_id from family.session_quizzes limit 1`))[0].quiz_id);
-    await q(`delete from family.chapter_test_attempts where block_id = $1`, [fresh]);
-    await q(`update family.session_quizzes set session_day = $2::date, review_due_on = array[$2::date + 1, $2::date + 3, $2::date + 7] where quiz_id = $1`, [fresh, today]);
     const all = await child(KA);
-    expect(all.pending.map((p) => p.kind).sort()).toEqual(['english', 'homework', 'quiz']);
+    expect(all.pending.map((p) => p.kind).sort()).toEqual(['english', 'homework']);
     expect(all.done).toBe(false);
     expect(Object.keys(all).sort()).toEqual(['childId', 'done', 'firstName', 'pending']);
     expect(Object.keys(all.pending[0]).sort()).toEqual(['key', 'kind', 'subject', 'title']);
     // One by one: the list shrinks, and done turns true only with the last.
     await q(`insert into family.english_lessons_done (account_id, child_id, lesson_key, tries, best_score, stars, done_on, last_on) values ($1, $2, 'b.u01.l1', 1, 90, 2, $3, $3)`, [A, KA, today]);
-    expect((await child(KA)).pending.map((p) => p.kind).sort()).toEqual(['homework', 'quiz']);
-    await q(`insert into family.chapter_test_attempts (account_id, child_id, chapter_key, block_id, mcq_total, mcq_correct) values ($1, $2, 'session-quiz', $3, 3, 2)`, [A, KA, fresh]);
     expect(await child(KA)).toMatchObject({ done: true, pending: [{ kind: 'homework' }] });
     await q(`insert into homework_status (school_id, target_id, class_id, student_id, done, checked_by, checked_at) values ($1, $2, $3, $4, true, $5, now())`, [SCHOOL, HW_TARGET_TODAY, CLASS, STUDENT, TEACHER]);
     expect(await child(KA)).toMatchObject({ done: true, pending: [] });

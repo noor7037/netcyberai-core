@@ -1,0 +1,5714 @@
+{
+ "chapter_key": "u.c06.mathematics.fegp1.ch08",
+ "class": 6,
+ "subject_id": "mathematics",
+ "book": "fegp1",
+ "number": 8,
+ "title": {
+  "en": "Playing with Constructions",
+  "hi": "रचनाओं के साथ खेल"
+ },
+ "big_idea": {
+  "en": "A few promises decide a whole shape. A compass draws circles, so every point on them is one distance from a centre, and a set square fixes a right angle. With those two tools a square, a rectangle and the line of points equally far from two places can all be built and then checked.",
+  "hi": "कुछ ही वादे पूरी आकृति तय कर देते हैं। परकार वृत्त खींचती है, इसलिए उसका हर बिंदु केंद्र से एक ही दूरी पर होता है, और गुनिया समकोण तय करती है। इन दो यंत्रों से वर्ग, आयत और दो जगहों से बराबर दूरी वाली रेखा, सब बनाई और जाँची जा सकती हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "I can use a compass to draw a circle and name its centre, radius and diameter.",
+   "hi": "मैं परकार से वृत्त खींचकर उसका केंद्र, त्रिज्या और व्यास बता सकता हूँ।"
+  },
+  {
+   "en": "I can name the properties of squares and rectangles and use them to build the shapes.",
+   "hi": "मैं वर्ग और आयत के गुण बताकर उनसे आकृतियाँ बना सकता हूँ।"
+  },
+  {
+   "en": "I can say what is true of the diagonals of these shapes.",
+   "hi": "मैं इन आकृतियों के विकर्णों के बारे में सच बातें बता सकता हूँ।"
+  },
+  {
+   "en": "I can draw the line of points equally far from two given points.",
+   "hi": "मैं दो दिए हुए बिंदुओं से बराबर दूरी वाले बिंदुओं की रेखा खींच सकता हूँ।"
+  }
+ ],
+ "minutes": 76,
+ "hook": {
+  "scene": {
+   "en": "A gardener has a rectangular lawn with a tap at each of the two front corners. She wants a bench that the hose reaches from either tap, so the bench must be the same distance from both.",
+   "hi": "एक माली के पास आयताकार लॉन है जिसके दो सामने के कोनों पर नल हैं। वे ऐसी बेंच चाहती हैं जहाँ पाइप किसी भी नल से पहुँच जाए, यानी बेंच दोनों से बराबर दूरी पर हो।"
+  },
+  "question": {
+   "en": "Without measuring every spot on the lawn, how can she find all the places that are the same distance from both taps?",
+   "hi": "लॉन की हर जगह नापे बिना वे ऐसी सारी जगहें कैसे ढूँढेंगी जो दोनों नलों से बराबर दूरी पर हों?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Artwork with circles and a compass",
+    "hi": "परकार और वृत्तों से कलाकृति"
+   },
+   "short": {
+    "en": "Circles with a compass",
+    "hi": "परकार से वृत्त"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.1"
+   ],
+   "outcomes": [
+    {
+     "en": "I can name the centre, radius and diameter of a circle and draw one with a compass.",
+     "hi": "मैं वृत्त का केंद्र, त्रिज्या और व्यास बता सकता हूँ और परकार से वृत्त खींच सकता हूँ।"
+    },
+    {
+     "en": "I can make a simple pattern by drawing circles of the same radius from different centres.",
+     "hi": "मैं अलग-अलग केंद्रों से बराबर त्रिज्या के वृत्त खींचकर सादा नमूना बना सकता हूँ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "centre",
+     "hi": "केंद्र",
+     "gloss": {
+      "en": "the point a circle is drawn around",
+      "hi": "जिस बिंदु के चारों ओर वृत्त खींचा जाता है"
+     }
+    },
+    {
+     "en": "radius",
+     "hi": "त्रिज्या",
+     "gloss": {
+      "en": "the distance from the centre to the circle",
+      "hi": "केंद्र से वृत्त तक की दूरी"
+     }
+    },
+    {
+     "en": "diameter",
+     "hi": "व्यास",
+     "gloss": {
+      "en": "the distance right across a circle through its centre",
+      "hi": "केंद्र से होकर वृत्त के आर-पार की दूरी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Earlier classes, where a compass was used to draw circles",
+      "hi": "पिछली कक्षाओं में, जहाँ परकार से वृत्त खींचे गए थे"
+     },
+     "item": {
+      "id": "t01-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does the opening of a compass measure?",
+       "hi": "परकार का खुलाव क्या नापता है?"
+      },
+      "options": [
+       {
+        "en": "The area",
+        "hi": "क्षेत्रफल"
+       },
+       {
+        "en": "The radius of the circle",
+        "hi": "वृत्त की त्रिज्या"
+       },
+       {
+        "en": "The diameter",
+        "hi": "व्यास"
+       },
+       {
+        "en": "The centre",
+        "hi": "केंद्र"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Area is not measured by the opening.",
+        "hi": "खुलाव से क्षेत्रफल नहीं नापा जाता।"
+       },
+       {
+        "en": "The needle to the pencil is one radius.",
+        "hi": "सुई से पेंसिल तक एक त्रिज्या है।"
+       },
+       {
+        "en": "The diameter is twice the opening.",
+        "hi": "व्यास खुलाव का दुगना है।"
+       },
+       {
+        "en": "The centre is a point, not a length.",
+        "hi": "केंद्र बिंदु है, लंबाई नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A rangoli is being drawn with a compass. The first circle is drawn, then six more circles of exactly the same size, each with its centre on the first circle.",
+      "hi": "परकार से रंगोली बनाई जा रही है। पहला वृत्त खींचा जाता है, फिर ठीक उसी नाप के छह और वृत्त, हर एक का केंद्र पहले वृत्त पर।"
+     },
+     "question": {
+      "en": "Why does keeping the compass at one opening make the pattern come out even?",
+      "hi": "परकार को एक ही खुलाव पर रखने से नमूना बराबर क्यों बनता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One point, one distance",
+      "hi": "एक बिंदु, एक दूरी"
+     },
+     "plain": {
+      "en": "A circle is every point that is one fixed distance from a centre. The compass holds that distance, which is why it draws a circle so neatly.",
+      "hi": "वृत्त वे सारे बिंदु हैं जो केंद्र से एक तय दूरी पर हैं। परकार वही दूरी पकड़े रहती है, इसीलिए वह वृत्त इतने साफ़ खींचती है।"
+     },
+     "body": [
+      {
+       "en": "Put the needle on the centre and the pencil on the paper. The distance between them is the radius, and turning the compass keeps the pencil at exactly that distance all the way round.",
+       "hi": "सुई को केंद्र पर और पेंसिल को काग़ज़ पर रखो। दोनों के बीच की दूरी त्रिज्या है, और परकार घुमाने पर पेंसिल पूरे रास्ते ठीक उतनी ही दूरी पर रहती है।"
+      },
+      {
+       "en": "A line right across the circle through the centre is the diameter. It is two radii end to end, so the diameter is always twice the radius, and the radius is half the diameter.",
+       "hi": "केंद्र से होकर वृत्त के आर-पार जाती रेखा व्यास है। वह दो त्रिज्याएँ जोड़कर बनती है, इसलिए व्यास हमेशा त्रिज्या का दुगना है, और त्रिज्या व्यास का आधा।"
+      },
+      {
+       "en": "For a pattern, set the opening once and move only the needle. Every circle then has the same radius, so the places where they cross come out even and the pattern looks regular.",
+       "hi": "नमूने के लिए खुलाव एक बार तय करो और सिर्फ़ सुई को आगे बढ़ाओ। तब हर वृत्त की त्रिज्या बराबर होती है, इसलिए उनके मिलने की जगहें बराबर आती हैं और नमूना नियमित दिखता है।"
+      }
+     ],
+     "board": {
+      "en": "circle: every point one radius from the centre | diameter = 2 × radius | keep the opening, move the needle",
+      "hi": "वृत्त: केंद्र से एक त्रिज्या पर हर बिंदु | व्यास = 2 × त्रिज्या | खुलाव वही, सुई आगे बढ़ाओ"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Centre, radius and diameter",
+      "hi": "केंद्र, त्रिज्या और व्यास"
+     },
+     "svg": "<svg viewBox=\"0 0 360 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"232\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"120\" cy=\"100\" r=\"54\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><circle cx=\"120\" cy=\"100\" r=\"3\" fill=\"#1f4a3a\"/><line x1=\"120\" y1=\"100\" x2=\"158\" y2=\"62\" stroke=\"#a8802a\" stroke-width=\"2\"/><line x1=\"66\" y1=\"100\" x2=\"174\" y2=\"100\" stroke=\"#8a3a3a\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text data-t=\"centre\" x=\"120\" y=\"80\" font-size=\"11\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"radius\" x=\"164\" y=\"54\" font-size=\"11\" fill=\"#6b4f14\" text-anchor=\"start\" font-weight=\"400\"></text><text data-t=\"diameter\" x=\"120\" y=\"116\" font-size=\"11\" fill=\"#8a3a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><circle cx=\"292\" cy=\"62\" r=\"6\" fill=\"#3a3226\"/><line x1=\"292\" y1=\"62\" x2=\"272\" y2=\"150\" stroke=\"#3a3226\" stroke-width=\"3\"/><line x1=\"292\" y1=\"62\" x2=\"308\" y2=\"146\" stroke=\"#3a3226\" stroke-width=\"3\"/><circle cx=\"272\" cy=\"152\" r=\"2.6\" fill=\"#8a3a3a\"/><circle cx=\"308\" cy=\"148\" r=\"2.6\" fill=\"#2f6b57\"/><text data-t=\"compass\" x=\"286\" y=\"168\" font-size=\"11\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"194\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"216\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "centre, radius, diameter",
+       "hi": "केंद्र, त्रिज्या, व्यास"
+      },
+      "centre": {
+       "en": "centre",
+       "hi": "केंद्र"
+      },
+      "radius": {
+       "en": "radius",
+       "hi": "त्रिज्या"
+      },
+      "diameter": {
+       "en": "diameter",
+       "hi": "व्यास"
+      },
+      "compass": {
+       "en": "a compass draws the circle",
+       "hi": "परकार वृत्त खींचता है"
+      },
+      "note": {
+       "en": "the diameter is twice the radius",
+       "hi": "व्यास त्रिज्या का दुगना है"
+      },
+      "terms": {
+       "en": "circle, centre, radius, diameter",
+       "hi": "वृत्त, केंद्र, त्रिज्या, व्यास"
+      }
+     },
+     "caption": {
+      "en": "The needle sits at the centre and the pencil draws the circle. The line from the centre to the circle is the radius; the line right across through the centre is the diameter, which is two radii long. The compass beside it is set to that same radius.",
+      "hi": "सुई केंद्र पर बैठती है और पेंसिल वृत्त खींचती है। केंद्र से वृत्त तक की रेखा त्रिज्या है; केंद्र से होकर आर-पार जाती रेखा व्यास है, जो दो त्रिज्याओं जितना लंबा है। बग़ल में परकार उसी त्रिज्या पर खुली है।"
+     },
+     "alt": {
+      "en": "A circle with its centre dot marked, a line from the centre to the edge labelled radius, a dashed line right across labelled diameter, and a small drawing of a compass.",
+      "hi": "एक वृत्त जिसके केंद्र पर बिंदु है, केंद्र से किनारे तक रेखा पर त्रिज्या लिखा, आर-पार बिंदुदार रेखा पर व्यास लिखा, और साथ में परकार का छोटा चित्र।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch08-circle-parts",
+     "before": {
+      "en": "Predict what happens to the circle if the compass opening is doubled.",
+      "hi": "अंदाज़ा लगाओ कि परकार का खुलाव दुगना करने पर वृत्त का क्या होगा।"
+     },
+     "after": {
+      "en": "Doubling the opening doubled the distance from the centre to the edge, so the diameter doubled too. The centre stayed where the needle was, and every point of the new circle was still one distance from it.",
+      "hi": "खुलाव दुगना करने से केंद्र से किनारे तक की दूरी दुगनी हो गई, इसलिए व्यास भी दुगना हुआ। केंद्र वहीं रहा जहाँ सुई थी, और नए वृत्त का हर बिंदु उससे एक ही दूरी पर रहा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A circle is drawn with the compass opened 4 cm. What is its radius and what is its diameter?",
+      "hi": "एक वृत्त परकार को 4 सेमी खोलकर खींचा गया। उसकी त्रिज्या और व्यास कितना है?"
+     },
+     "steps": [
+      {
+       "en": "The opening is the distance from the needle to the pencil, so the radius is 4 cm.",
+       "hi": "खुलाव सुई से पेंसिल तक की दूरी है, इसलिए त्रिज्या 4 सेमी है।"
+      },
+      {
+       "en": "The diameter is two radii: 4 + 4 = 8 cm.",
+       "hi": "व्यास दो त्रिज्याएँ है: 4 + 4 = 8 सेमी।"
+      },
+      {
+       "en": "So the circle is 8 cm across through its centre.",
+       "hi": "इसलिए वृत्त केंद्र से होकर 8 सेमी चौड़ा है।"
+      }
+     ],
+     "answer": {
+      "en": "Radius 4 cm, diameter 8 cm",
+      "hi": "त्रिज्या 4 सेमी, व्यास 8 सेमी"
+     },
+     "faded": {
+      "problem": {
+       "en": "A circle has a diameter of 14 cm. What radius draws it?",
+       "hi": "एक वृत्त का व्यास 14 सेमी है। उसे कौन-सी त्रिज्या खींचेगी?"
+      },
+      "shown": [
+       {
+        "en": "The diameter is twice the radius.",
+        "hi": "व्यास त्रिज्या का दुगना है।"
+       },
+       {
+        "en": "So the radius is the diameter halved.",
+        "hi": "इसलिए त्रिज्या व्यास का आधा है।"
+       }
+      ],
+      "item": {
+       "id": "t01-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is the radius?",
+        "hi": "तो त्रिज्या कितनी है?"
+       },
+       "options": [
+        {
+         "en": "7 cm",
+         "hi": "7 सेमी"
+        },
+        {
+         "en": "14 cm",
+         "hi": "14 सेमी"
+        },
+        {
+         "en": "28 cm",
+         "hi": "28 सेमी"
+        },
+        {
+         "en": "2 cm",
+         "hi": "2 सेमी"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "14 ÷ 2 = 7.",
+         "hi": "14 ÷ 2 = 7।"
+        },
+        {
+         "en": "14 cm is the diameter.",
+         "hi": "14 सेमी व्यास है।"
+        },
+        {
+         "en": "28 cm is double the diameter.",
+         "hi": "28 सेमी व्यास का दुगना है।"
+        },
+        {
+         "en": "2 cm does not halve 14.",
+         "hi": "2 सेमी 14 को आधा नहीं करता।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Think of the needle and the pencil: the gap between them is the radius.",
+      "hi": "सुई और पेंसिल को सोचो: उनके बीच का फ़ासला त्रिज्या है।"
+     },
+     "item": {
+      "id": "t01-g",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does the compass needle go when drawing a circle?",
+       "hi": "वृत्त खींचते समय परकार की सुई कहाँ रखी जाती है?"
+      },
+      "options": [
+       {
+        "en": "At the centre",
+        "hi": "केंद्र पर"
+       },
+       {
+        "en": "On the circle",
+        "hi": "वृत्त पर"
+       },
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       },
+       {
+        "en": "Outside the circle",
+        "hi": "वृत्त के बाहर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The needle marks the centre of the circle.",
+        "hi": "सुई वृत्त का केंद्र अंकित करती है।"
+       },
+       {
+        "en": "The pencil draws on the circle.",
+        "hi": "वृत्त पर पेंसिल चलती है।"
+       },
+       {
+        "en": "The needle must be fixed for a circle.",
+        "hi": "वृत्त के लिए सुई स्थिर चाहिए।"
+       },
+       {
+        "en": "Outside would draw a different circle.",
+        "hi": "बाहर रखने पर दूसरा वृत्त बनेगा।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A bigger circle has a bigger centre.",
+      "hi": "बड़े वृत्त का केंद्र भी बड़ा होता है।"
+     },
+     "right": {
+      "en": "The centre is always a single point. Only the radius changes with the size of the circle.",
+      "hi": "केंद्र हमेशा एक बिंदु है। वृत्त के नाप के साथ सिर्फ़ त्रिज्या बदलती है।"
+     },
+     "why": {
+      "en": "A centre is a place, not a length, so it cannot grow. A wide circle and a small one drawn from the same point share the same centre and differ only in how far the edge is from it.",
+      "hi": "केंद्र जगह है, लंबाई नहीं, इसलिए वह बड़ा नहीं हो सकता। एक ही बिंदु से खींचा बड़ा और छोटा वृत्त एक ही केंद्र रखते हैं, फ़र्क़ सिर्फ़ किनारे की दूरी में है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A circle is every point one radius from the centre.",
+       "hi": "वृत्त वे सारे बिंदु हैं जो केंद्र से एक त्रिज्या पर हैं।"
+      },
+      {
+       "en": "The compass opening is the radius.",
+       "hi": "परकार का खुलाव त्रिज्या है।"
+      },
+      {
+       "en": "The diameter is twice the radius and passes through the centre.",
+       "hi": "व्यास त्रिज्या का दुगना है और केंद्र से होकर जाता है।"
+      },
+      {
+       "en": "Keep the opening and move the needle to make an even pattern.",
+       "hi": "बराबर नमूने के लिए खुलाव वही रखो और सुई आगे बढ़ाओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Every circle in the rangoli is drawn at the same opening, so every one is the same distance from its own centre. That is what keeps the crossings evenly spaced and the pattern regular: one opening, many centres.",
+      "hi": "रंगोली का हर वृत्त एक ही खुलाव से खींचा जाता है, इसलिए हर एक अपने केंद्र से एक ही दूरी पर है। इसी से मिलन बराबर फ़ासले पर आते हैं और नमूना नियमित रहता है: एक खुलाव, कई केंद्र।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the distance from the centre to the circle called?",
+       "hi": "केंद्र से वृत्त तक की दूरी को क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "Arc",
+        "hi": "चाप"
+       },
+       {
+        "en": "Radius",
+        "hi": "त्रिज्या"
+       },
+       {
+        "en": "Diameter",
+        "hi": "व्यास"
+       },
+       {
+        "en": "Centre",
+        "hi": "केंद्र"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An arc is part of the circle.",
+        "hi": "चाप वृत्त का भाग है।"
+       },
+       {
+        "en": "That distance is the radius.",
+        "hi": "वह दूरी त्रिज्या है।"
+       },
+       {
+        "en": "The diameter goes right across.",
+        "hi": "व्यास आर-पार जाता है।"
+       },
+       {
+        "en": "The centre is the point itself.",
+        "hi": "केंद्र ख़ुद बिंदु है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A compass is opened 6 cm. What is the diameter of the circle?",
+       "hi": "परकार 6 सेमी खोली गई। वृत्त का व्यास कितना?"
+      },
+      "options": [
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "36 cm",
+        "hi": "36 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "6 cm is the radius.",
+        "hi": "6 सेमी त्रिज्या है।"
+       },
+       {
+        "en": "3 cm is half the radius.",
+        "hi": "3 सेमी त्रिज्या का आधा है।"
+       },
+       {
+        "en": "36 is 6 × 6.",
+        "hi": "36 यानी 6 × 6।"
+       },
+       {
+        "en": "2 × 6 = 12.",
+        "hi": "2 × 6 = 12।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is longer in a circle?",
+       "hi": "वृत्त में कौन लंबा होता है?"
+      },
+      "options": [
+       {
+        "en": "The diameter",
+        "hi": "व्यास"
+       },
+       {
+        "en": "The radius",
+        "hi": "त्रिज्या"
+       },
+       {
+        "en": "They are equal",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Neither can be compared",
+        "hi": "तुलना नहीं हो सकती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The diameter is two radii.",
+        "hi": "व्यास दो त्रिज्याएँ है।"
+       },
+       {
+        "en": "The radius is half the diameter.",
+        "hi": "त्रिज्या व्यास का आधा है।"
+       },
+       {
+        "en": "They are not equal.",
+        "hi": "वे बराबर नहीं हैं।"
+       },
+       {
+        "en": "Two radii always exceed one.",
+        "hi": "दो त्रिज्याएँ एक से बड़ी होती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A circle has a diameter of 20 cm. What is its radius?",
+       "hi": "वृत्त का व्यास 20 सेमी है। त्रिज्या कितनी?"
+      },
+      "options": [
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 cm is a quarter.",
+        "hi": "5 सेमी चौथाई है।"
+       },
+       {
+        "en": "20 ÷ 2 = 10.",
+        "hi": "20 ÷ 2 = 10।"
+       },
+       {
+        "en": "20 cm is the diameter.",
+        "hi": "20 सेमी व्यास है।"
+       },
+       {
+        "en": "40 cm is double.",
+        "hi": "40 सेमी दुगना है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does a compass draw a circle and not some other curve?",
+       "hi": "परकार वृत्त क्यों खींचती है, कोई और घुमावदार रेखा क्यों नहीं?"
+      },
+      "options": [
+       {
+        "en": "It is held in the right hand, so the turn comes out even and smooth",
+        "hi": "उसे दाएँ हाथ से पकड़ा जाता है, इसलिए घुमाव बराबर और साफ़ बनता है"
+       },
+       {
+        "en": "Its opening stays the same while the pencil turns",
+        "hi": "घूमते समय उसका खुलाव एक ही रहता है"
+       },
+       {
+        "en": "Its pencil is sharp, so the line comes out thin and clear all the way round",
+        "hi": "उसकी पेंसिल तेज़ है, इसलिए रेखा चारों ओर पतली और साफ़ आती है"
+       },
+       {
+        "en": "Its needle is long, so it reaches further round before it has to be moved",
+        "hi": "उसकी सुई लंबी है, इसलिए वह हिलाने से पहले और दूर तक पहुँचती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Which hand holds it changes nothing.",
+        "hi": "कौन-सा हाथ पकड़े, इससे कुछ नहीं बदलता।"
+       },
+       {
+        "en": "A fixed distance from a fixed point is a circle.",
+        "hi": "एक स्थिर बिंदु से स्थिर दूरी वृत्त बनाती है।"
+       },
+       {
+        "en": "Sharpness makes a clean line, not a circle.",
+        "hi": "तेज़ी साफ़ रेखा देती है, वृत्त नहीं।"
+       },
+       {
+        "en": "The needle's length does not fix the distance.",
+        "hi": "सुई की लंबाई दूरी तय नहीं करती।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Six circles of the same radius are drawn with their centres on one circle. Why do they look even?",
+       "hi": "एक ही त्रिज्या के छह वृत्त एक वृत्त पर केंद्र रखकर खींचे गए। वे बराबर क्यों दिखते हैं?"
+      },
+      "options": [
+       {
+        "en": "Every circle keeps the same radius from its own centre",
+        "hi": "हर वृत्त अपने केंद्र से वही त्रिज्या रखता है"
+       },
+       {
+        "en": "They are all drawn in one colour, so the eye reads them as one pattern",
+        "hi": "वे सब एक ही रंग में खींचे गए, इसलिए आँख उन्हें एक ही नमूना समझती है"
+       },
+       {
+        "en": "Their centres are on a straight line, so the circles cannot drift apart",
+        "hi": "उनके केंद्र एक सीधी रेखा पर हैं, इसलिए वृत्त एक-दूसरे से हट नहीं सकते"
+       },
+       {
+        "en": "They all pass through the same point, so the spacing stays even all the way round",
+        "hi": "वे सब एक ही बिंदु से गुजरते हैं, इसलिए चारों ओर की दूरी बराबर रहती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One opening gives equal circles.",
+        "hi": "एक खुलाव बराबर वृत्त देता है।"
+       },
+       {
+        "en": "Colour does not change size.",
+        "hi": "रंग नाप नहीं बदलता।"
+       },
+       {
+        "en": "The centres are on a circle, not a line.",
+        "hi": "केंद्र वृत्त पर हैं, रेखा पर नहीं।"
+       },
+       {
+        "en": "They need not share a point.",
+        "hi": "ज़रूरी नहीं कि वे एक बिंदु साझा करें।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does the pencil of the compass draw?",
+       "hi": "परकार की पेंसिल कहाँ खींचती है?"
+      },
+      "options": [
+       {
+        "en": "Nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "On the circle itself",
+        "hi": "वृत्त पर ही"
+       },
+       {
+        "en": "At the centre",
+        "hi": "केंद्र पर"
+       },
+       {
+        "en": "Outside the circle",
+        "hi": "वृत्त के बाहर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It draws the whole circle.",
+        "hi": "वह पूरा वृत्त खींचती है।"
+       },
+       {
+        "en": "The pencil traces the circle.",
+        "hi": "पेंसिल वृत्त की रेखा बनाती है।"
+       },
+       {
+        "en": "The needle is at the centre.",
+        "hi": "सुई केंद्र पर है।"
+       },
+       {
+        "en": "Outside would be a different radius.",
+        "hi": "बाहर होने पर दूसरी त्रिज्या होगी।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rangoli circle is 16 cm across through the centre. What opening draws it?",
+       "hi": "रंगोली का वृत्त केंद्र से होकर 16 सेमी चौड़ा है। कौन-सा खुलाव उसे खींचेगा?"
+      },
+      "options": [
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 सेमी"
+       },
+       {
+        "en": "16 cm",
+        "hi": "16 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 cm is a quarter.",
+        "hi": "4 सेमी चौथाई है।"
+       },
+       {
+        "en": "The opening is the radius, half of 16.",
+        "hi": "खुलाव त्रिज्या है, 16 का आधा।"
+       },
+       {
+        "en": "16 cm is the diameter.",
+        "hi": "16 सेमी व्यास है।"
+       },
+       {
+        "en": "32 cm is double the diameter.",
+        "hi": "32 सेमी व्यास का दुगना है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Squares and rectangles: their properties",
+    "hi": "वर्ग और आयत: उनके गुण"
+   },
+   "short": {
+    "en": "Squares and rectangles",
+    "hi": "वर्ग और आयत"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.2"
+   ],
+   "outcomes": [
+    {
+     "en": "I can name the properties that every square and every rectangle has.",
+     "hi": "मैं वे गुण बता सकता हूँ जो हर वर्ग और हर आयत में होते हैं।"
+    },
+    {
+     "en": "I can tell from a figure whether it is a square, a rectangle, or neither.",
+     "hi": "मैं चित्र देखकर बता सकता हूँ कि वह वर्ग है, आयत है, या दोनों नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "square",
+     "hi": "वर्ग",
+     "gloss": {
+      "en": "a shape with four equal sides and four right angles",
+      "hi": "चार बराबर भुजाओं और चार समकोणों वाली आकृति"
+     }
+    },
+    {
+     "en": "rectangle",
+     "hi": "आयत",
+     "gloss": {
+      "en": "a shape with four right angles and opposite sides equal",
+      "hi": "चार समकोणों और आमने-सामने बराबर भुजाओं वाली आकृति"
+     }
+    },
+    {
+     "en": "right angle",
+     "hi": "समकोण",
+     "gloss": {
+      "en": "a corner that is a quarter turn, like the corner of a page",
+      "hi": "चौथाई घूमने जैसा कोना, जैसे काग़ज़ का कोना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Chapter 2, where angles were sorted by size",
+      "hi": "चैप्टर 2, जहाँ कोणों को आकार से छाँटा था"
+     },
+     "item": {
+      "id": "t02-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which angle is exactly a quarter turn?",
+       "hi": "कौन-सा कोण ठीक चौथाई घुमाव है?"
+      },
+      "options": [
+       {
+        "en": "An obtuse angle",
+        "hi": "ओब्ट्यूस कोण"
+       },
+       {
+        "en": "A straight angle",
+        "hi": "आधा घुमाव वाला कोण"
+       },
+       {
+        "en": "A right angle",
+        "hi": "समकोण"
+       },
+       {
+        "en": "An acute angle",
+        "hi": "न्यून कोण"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An obtuse angle is more than a quarter turn.",
+        "hi": "ओब्ट्यूस कोण चौथाई घुमाव से ज़्यादा है।"
+       },
+       {
+        "en": "A straight angle is a half turn.",
+        "hi": "सीधा कोण आधा घुमाव है।"
+       },
+       {
+        "en": "A quarter turn is a right angle.",
+        "hi": "चौथाई घुमाव समकोण होता है।"
+       },
+       {
+        "en": "An acute angle is less than a quarter turn.",
+        "hi": "न्यून कोण चौथाई घुमाव से कम है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A tailor cuts a tablecloth. She checks one corner with a set square, then measures only two sides and says the cloth is right.",
+      "hi": "एक दर्ज़ी मेज़पोश काटती है। वे एक कोने को गुनिया से जाँचती हैं, फिर सिर्फ़ दो भुजाएँ नापकर कहती हैं कि कपड़ा ठीक है।"
+     },
+     "question": {
+      "en": "Why was checking one corner and two sides enough to be sure of all four corners and all four sides?",
+      "hi": "सिर्फ़ एक कोना और दो भुजाएँ जाँचकर चारों कोनों और चारों भुजाओं के बारे में क्यों पक्का हो गया?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One shape, four promises",
+      "hi": "एक आकृति, चार वादे"
+     },
+     "plain": {
+      "en": "A rectangle promises four right angles and opposite sides of equal length. A square promises the same and also that all four sides are equal.",
+      "hi": "आयत वादा करता है चार समकोणों का और आमने-सामने बराबर भुजाओं का। वर्ग वही सब वादा करता है और यह भी कि चारों भुजाएँ बराबर हों।"
+     },
+     "body": [
+      {
+       "en": "Measure the four corners of a rectangle and each is a right angle. That is what makes the top and bottom sides parallel, so the shape does not lean.",
+       "hi": "आयत के चारों कोने नापो, हर एक समकोण है। इसी से ऊपर और नीचे की भुजाएँ समानांतर रहती हैं, इसलिए आकृति झुकती नहीं।"
+      },
+      {
+       "en": "Opposite sides are equal: the top equals the bottom, the left equals the right. Next to each other, sides can differ, and in a long rectangle they differ a lot.",
+       "hi": "आमने-सामने की भुजाएँ बराबर: ऊपर बराबर नीचे, बाएँ बराबर दाएँ। पास-पास की भुजाएँ अलग हो सकती हैं, और लंबे आयत में बहुत अलग होती हैं।"
+      },
+      {
+       "en": "A square is the rectangle where even the neighbouring sides match. So every square is a rectangle, but a rectangle with one long side is not a square.",
+       "hi": "वर्ग वह आयत है जिसमें पास-पास की भुजाएँ भी बराबर हैं। इसलिए हर वर्ग आयत है, पर जिस आयत की एक भुजा लंबी है वह वर्ग नहीं।"
+      }
+     ],
+     "board": {
+      "en": "rectangle: four right angles, opposite sides equal | square: four right angles, all sides equal | every square is a rectangle",
+      "hi": "आयत: चार समकोण, आमने-सामने की भुजाएँ बराबर | वर्ग: चार समकोण, चारों भुजाएँ बराबर | हर वर्ग एक आयत है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What each shape promises",
+      "hi": "हर आकृति क्या वादा करती है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 230\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"230\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"34\" y=\"52\" width=\"76\" height=\"76\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><rect x=\"30\" y=\"48\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"106\" y=\"48\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"30\" y=\"124\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"106\" y=\"124\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><text data-t=\"sq\" x=\"72\" y=\"148\" font-size=\"12\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"sqnote\" x=\"72\" y=\"166\" font-size=\"11\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><rect x=\"196\" y=\"64\" width=\"122\" height=\"64\" fill=\"#f3e7cf\" stroke=\"#8a6a2a\" stroke-width=\"2.5\"/><rect x=\"192\" y=\"60\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"314\" y=\"60\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"192\" y=\"124\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><rect x=\"314\" y=\"124\" width=\"8\" height=\"8\" fill=\"#a8802a\"/><text data-t=\"rc\" x=\"257\" y=\"148\" font-size=\"12\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"rcnote\" x=\"257\" y=\"166\" font-size=\"11\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"corner\" x=\"180\" y=\"192\" font-size=\"12\" fill=\"#8a3a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"214\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "a square and a rectangle",
+       "hi": "वर्ग और आयत"
+      },
+      "sq": {
+       "en": "square",
+       "hi": "वर्ग"
+      },
+      "sqnote": {
+       "en": "all four sides equal",
+       "hi": "चारों भुजाएँ बराबर"
+      },
+      "rc": {
+       "en": "rectangle",
+       "hi": "आयत"
+      },
+      "rcnote": {
+       "en": "opposite sides equal",
+       "hi": "आमने-सामने की भुजाएँ बराबर"
+      },
+      "corner": {
+       "en": "each corner is a right angle",
+       "hi": "हर कोना समकोण है"
+      },
+      "terms": {
+       "en": "square, rectangle, side, right angle",
+       "hi": "वर्ग, आयत, भुजा, समकोण"
+      }
+     },
+     "caption": {
+      "en": "The square has all four sides equal, so it also has opposite sides equal. The rectangle has opposite sides equal but its neighbouring sides are different lengths. Every corner of both is a right angle.",
+      "hi": "वर्ग की चारों भुजाएँ बराबर हैं, इसलिए आमने-सामने की भुजाएँ भी बराबर हैं। आयत की आमने-सामने की भुजाएँ बराबर हैं पर पास-पास की भुजाएँ अलग लंबाई की हैं। दोनों का हर कोना समकोण है।"
+     },
+     "alt": {
+      "en": "A square with its four sides marked equal beside a longer rectangle, both with square corner marks.",
+      "hi": "चारों भुजाओं पर बराबरी का निशान लगा एक वर्ग, और उसके पास एक लंबा आयत, दोनों के कोनों पर समकोण के निशान।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch08-square-props",
+     "before": {
+      "en": "Predict what happens to a rectangle when you make one side longer and longer.",
+      "hi": "अंदाज़ा लगाओ कि आयत की एक भुजा को लंबा करते जाने पर क्या होगा।"
+     },
+     "after": {
+      "en": "Dragging one side kept the four corners at right angles and kept opposite sides equal, while the neighbouring sides grew apart. The square stayed the case where all four matched.",
+      "hi": "एक भुजा खींचने पर चारों कोने समकोण बने रहे और आमने-सामने की भुजाएँ बराबर रहीं, जबकि पास-पास की भुजाओं का फ़र्क़ बढ़ता गया। वर्ग वही स्थिति रहा जहाँ चारों बराबर थीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rectangle has a top side of 7 cm and a left side of 4 cm. What are the other two sides?",
+      "hi": "एक आयत की ऊपर की भुजा 7 सेमी और बाईं भुजा 4 सेमी है। बाकी दो भुजाएँ कितनी हैं?"
+     },
+     "steps": [
+      {
+       "en": "In a rectangle the bottom equals the top, so the bottom is 7 cm.",
+       "hi": "आयत में नीचे की भुजा ऊपर के बराबर, इसलिए नीचे 7 सेमी।"
+      },
+      {
+       "en": "The right side equals the left, so the right side is 4 cm.",
+       "hi": "दाईं भुजा बाईं के बराबर, इसलिए दाईं भुजा 4 सेमी।"
+      },
+      {
+       "en": "Check the corners: all four are right angles, so the shape is a rectangle.",
+       "hi": "कोने जाँचो: चारों समकोण हैं, इसलिए आकृति आयत है।"
+      }
+     ],
+     "answer": {
+      "en": "7 cm and 4 cm",
+      "hi": "7 सेमी और 4 सेमी"
+     },
+     "faded": {
+      "problem": {
+       "en": "A square has one side of 5 cm. What are the other three sides?",
+       "hi": "एक वर्ग की एक भुजा 5 सेमी है। बाकी तीन भुजाएँ कितनी हैं?"
+      },
+      "shown": [
+       {
+        "en": "In a square all four sides are equal.",
+        "hi": "वर्ग में चारों भुजाएँ बराबर होती हैं।"
+       },
+       {
+        "en": "The given side is 5 cm.",
+        "hi": "दी गई भुजा 5 सेमी है।"
+       }
+      ],
+      "item": {
+       "id": "t02-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is each of the other three sides?",
+        "hi": "तो बाकी तीन भुजाएँ कितनी-कितनी हैं?"
+       },
+       "options": [
+        {
+         "en": "5 cm each",
+         "hi": "हर एक 5 सेमी"
+        },
+        {
+         "en": "4 cm each",
+         "hi": "हर एक 4 सेमी"
+        },
+        {
+         "en": "10 cm each",
+         "hi": "हर एक 10 सेमी"
+        },
+        {
+         "en": "They cannot be known",
+         "hi": "पता नहीं चल सकता"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "All sides of a square are equal.",
+         "hi": "वर्ग की सारी भुजाएँ बराबर हैं।"
+        },
+        {
+         "en": "4 cm is one less than the given side.",
+         "hi": "4 सेमी दी गई भुजा से एक कम है।"
+        },
+        {
+         "en": "10 cm is double the side.",
+         "hi": "10 सेमी भुजा का दुगना है।"
+        },
+        {
+         "en": "The square fixes all four sides.",
+         "hi": "वर्ग चारों भुजाएँ तय कर देता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Check the corners first, then compare the sides that face each other.",
+      "hi": "पहले कोने जाँचो, फिर आमने-सामने की भुजाएँ तुलना करो।"
+     },
+     "item": {
+      "id": "t02-g",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A shape has four right angles, a top of 6 cm, a bottom of 6 cm, a left of 3 cm and a right of 4 cm. What is it?",
+       "hi": "एक आकृति के चार समकोण हैं, ऊपर 6 सेमी, नीचे 6 सेमी, बाएँ 3 सेमी और दाएँ 4 सेमी। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "A square, because all four corners are right angles",
+        "hi": "वर्ग, क्योंकि चारों कोने समकोण हैं"
+       },
+       {
+        "en": "A rectangle, because the top and the bottom are both 6 cm",
+        "hi": "आयत, क्योंकि ऊपर और नीचे दोनों 6 सेमी हैं"
+       },
+       {
+        "en": "A triangle, because only three of the four sides were given",
+        "hi": "त्रिभुज, क्योंकि चार में से सिर्फ़ तीन भुजाएँ दी गई हैं"
+       },
+       {
+        "en": "Neither a square nor a rectangle",
+        "hi": "न वर्ग, न आयत"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A square needs all four sides equal.",
+        "hi": "वर्ग में चारों भुजाएँ बराबर चाहिए।"
+       },
+       {
+        "en": "A rectangle needs opposite sides equal, and 3 is not 4.",
+        "hi": "आयत में आमने-सामने की भुजाएँ बराबर चाहिए, और 3, 4 नहीं है।"
+       },
+       {
+        "en": "Four sides make a quadrilateral, not a triangle.",
+        "hi": "चार भुजाएँ चतुर्भुज बनाती हैं, त्रिभुज नहीं।"
+       },
+       {
+        "en": "The left and right sides must be equal in a rectangle, and 3 is not 4.",
+        "hi": "आयत में बाएँ और दाएँ बराबर होते हैं, और 3, 4 नहीं है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A shape with four equal sides is always a square.",
+      "hi": "चार बराबर भुजाओं वाली आकृति हमेशा वर्ग होती है।"
+     },
+     "right": {
+      "en": "A square needs four equal sides and four right angles. A shape with four equal sides but leaning corners is not a square.",
+      "hi": "वर्ग के लिए चार बराबर भुजाएँ और चार समकोण चाहिए। चार बराबर भुजाएँ पर झुके कोने वाली आकृति वर्ग नहीं।"
+     },
+     "why": {
+      "en": "Push the top of a square sideways and the sides stay equal while the corners stop being right angles. The right angles are as much a promise of a square as the equal sides.",
+      "hi": "वर्ग के ऊपर को बग़ल में धकेलो तो भुजाएँ बराबर रहती हैं पर कोने समकोण नहीं रहते। समकोण वर्ग का उतना ही वादा हैं जितनी बराबर भुजाएँ।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A rectangle has four right angles and opposite sides equal.",
+       "hi": "आयत में चार समकोण और आमने-सामने बराबर भुजाएँ होती हैं।"
+      },
+      {
+       "en": "A square has four right angles and all four sides equal.",
+       "hi": "वर्ग में चार समकोण और चारों बराबर भुजाएँ होती हैं।"
+      },
+      {
+       "en": "Every square is a rectangle, but not every rectangle is a square.",
+       "hi": "हर वर्ग आयत है, पर हर आयत वर्ग नहीं।"
+      },
+      {
+       "en": "Knowing one side of a square gives all four; knowing two neighbouring sides of a rectangle gives all four.",
+       "hi": "वर्ग की एक भुजा से चारों मिल जाती हैं; आयत की दो पास-पास की भुजाओं से चारों।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Checking one corner proves the angles, and measuring two neighbouring sides fixes the rest, because opposite sides must match and the right angles force the shape to stay square. One corner and two sides carry all four of each.",
+      "hi": "एक कोना जाँचने से कोण पक्के हो जाते हैं, और दो पास-पास की भुजाएँ नापने से बाकी तय हो जाती हैं, क्योंकि आमने-सामने की भुजाएँ मिलनी चाहिए और समकोण आकृति को सीधा रखते हैं। एक कोना और दो भुजाएँ चारों कोनों और चारों भुजाओं की जानकारी दे देते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many right angles does a rectangle have?",
+       "hi": "आयत में कितने समकोण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Three corners cannot all be right in a closed shape.",
+        "hi": "बंद आकृति में तीन कोने समकोण नहीं हो सकते।"
+       },
+       {
+        "en": "All four corners are right angles.",
+        "hi": "चारों कोने समकोण हैं।"
+       },
+       {
+        "en": "Two is the number of pairs of sides.",
+        "hi": "दो तो भुजाओं के जोड़े हैं।"
+       },
+       {
+        "en": "One corner is not the whole story.",
+        "hi": "एक कोना पूरी बात नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is true of every square?",
+       "hi": "वर्ग के बारे में कौन-सी बात सच है?"
+      },
+      "options": [
+       {
+        "en": "It has two long sides",
+        "hi": "उसकी दो लंबी भुजाएँ हैं"
+       },
+       {
+        "en": "Its corners are acute",
+        "hi": "उसके कोने न्यून हैं"
+       },
+       {
+        "en": "Its opposite sides differ",
+        "hi": "उसकी आमने-सामने की भुजाएँ अलग हैं"
+       },
+       {
+        "en": "It is also a rectangle",
+        "hi": "वह आयत भी है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All four sides are equal.",
+        "hi": "चारों भुजाएँ बराबर हैं।"
+       },
+       {
+        "en": "Its corners are right angles.",
+        "hi": "उसके कोने समकोण हैं।"
+       },
+       {
+        "en": "Opposite sides are equal.",
+        "hi": "आमने-सामने की भुजाएँ बराबर हैं।"
+       },
+       {
+        "en": "A square keeps every promise of a rectangle.",
+        "hi": "वर्ग आयत का हर वादा निभाता है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle is 9 cm by 3 cm. What is the length of all four sides together?",
+       "hi": "एक आयत 9 सेमी × 3 सेमी है। चारों भुजाओं की कुल लंबाई कितनी?"
+      },
+      "options": [
+       {
+        "en": "18 cm",
+        "hi": "18 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "27 cm",
+        "hi": "27 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "18 adds the long sides only.",
+        "hi": "18 में सिर्फ़ लंबी भुजाएँ जोड़ी गईं।"
+       },
+       {
+        "en": "9 + 3 + 9 + 3 = 24.",
+        "hi": "9 + 3 + 9 + 3 = 24।"
+       },
+       {
+        "en": "27 is 9 × 3, an area.",
+        "hi": "27 यानी 9 × 3, क्षेत्रफल।"
+       },
+       {
+        "en": "12 is only two sides.",
+        "hi": "12 सिर्फ़ दो भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A shape has four equal sides but its corners are not right angles. What is it?",
+       "hi": "एक आकृति की चारों भुजाएँ बराबर हैं पर कोने समकोण नहीं। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "A square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "A rectangle",
+        "hi": "आयत"
+       },
+       {
+        "en": "A circle",
+        "hi": "वृत्त"
+       },
+       {
+        "en": "Not a square",
+        "hi": "वर्ग नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Its corners are not right angles.",
+        "hi": "उसके कोने समकोण नहीं हैं।"
+       },
+       {
+        "en": "A rectangle needs right angles as well.",
+        "hi": "आयत के लिए भी समकोण चाहिए।"
+       },
+       {
+        "en": "A circle has no straight sides.",
+        "hi": "वृत्त की कोई सीधी भुजा नहीं।"
+       },
+       {
+        "en": "A square needs right angles too.",
+        "hi": "वर्ग के लिए समकोण भी चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a rectangle, which pair of sides must be equal?",
+       "hi": "आयत में कौन-सी भुजाएँ बराबर होनी चाहिए?"
+      },
+      "options": [
+       {
+        "en": "No two sides, because every side of a rectangle is a different length",
+        "hi": "कोई दो भुजाएँ नहीं, क्योंकि आयत की हर भुजा अलग लंबाई की होती है"
+       },
+       {
+        "en": "The sides facing each other",
+        "hi": "आमने-सामने की भुजाएँ"
+       },
+       {
+        "en": "Any two sides, because the four sides can be paired in six ways",
+        "hi": "कोई भी दो भुजाएँ, क्योंकि चार भुजाओं के छह जोड़े बनते हैं"
+       },
+       {
+        "en": "Only the two long sides, because the short ones are always different",
+        "hi": "सिर्फ़ दो लंबी भुजाएँ, क्योंकि छोटी भुजाएँ हमेशा अलग होती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "At least the facing pairs are equal.",
+        "hi": "कम से कम आमने-सामने के जोड़े बराबर हैं।"
+       },
+       {
+        "en": "Top equals bottom, left equals right.",
+        "hi": "ऊपर बराबर नीचे, बाएँ बराबर दाएँ।"
+       },
+       {
+        "en": "Neighbouring sides can differ.",
+        "hi": "पास-पास की भुजाएँ अलग हो सकती हैं।"
+       },
+       {
+        "en": "The short sides are equal to each other too.",
+        "hi": "छोटी भुजाएँ भी आपस में बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has a side of 12 cm. What is the total length of its four sides?",
+       "hi": "एक वर्ग की भुजा 12 सेमी है। उसकी चारों भुजाओं की कुल लंबाई कितनी?"
+      },
+      "options": [
+       {
+        "en": "48 cm",
+        "hi": "48 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "144 cm",
+        "hi": "144 सेमी"
+       },
+       {
+        "en": "36 cm",
+        "hi": "36 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 × 12 = 48.",
+        "hi": "4 × 12 = 48।"
+       },
+       {
+        "en": "24 is only two sides.",
+        "hi": "24 सिर्फ़ दो भुजाएँ हैं।"
+       },
+       {
+        "en": "144 is 12 × 12, an area.",
+        "hi": "144 यानी 12 × 12, क्षेत्रफल।"
+       },
+       {
+        "en": "36 is three sides.",
+        "hi": "36 तीन भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A door is 2 m wide and 2 m tall. What shape is it, and why?",
+       "hi": "एक दरवाज़ा 2 मीटर चौड़ा और 2 मीटर ऊँचा है। वह कौन-सी आकृति है, और क्यों?"
+      },
+      "options": [
+       {
+        "en": "Neither, because a shape only counts when it is drawn on paper and measured",
+        "hi": "दोनों नहीं, क्योंकि आकृति तभी गिनी जाती है जब वह काग़ज़ पर बनाई और नापी गई हो"
+       },
+       {
+        "en": "A square, because doors are usually made square so that they swing evenly",
+        "hi": "वर्ग, क्योंकि दरवाज़े अकसर वर्गाकार बनाए जाते हैं ताकि वे बराबर खुलें"
+       },
+       {
+        "en": "A square, because all sides are equal and the corners are right angles",
+        "hi": "वर्ग, क्योंकि सब भुजाएँ बराबर और कोने समकोण हैं"
+       },
+       {
+        "en": "A rectangle, because a door is taller than it is wide when it is standing open",
+        "hi": "आयत, क्योंकि खुला दरवाज़ा चौड़ाई से ज़्यादा ऊँचा होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A shape is decided by its sides and angles, not by a drawing.",
+        "hi": "आकृति भुजाओं और कोणों से तय होती है, चित्र से नहीं।"
+       },
+       {
+        "en": "Its measurements decide, not the word door.",
+        "hi": "उसकी नाप तय करती है, 'दरवाज़ा' शब्द नहीं।"
+       },
+       {
+        "en": "Equal sides and right angles make a square.",
+        "hi": "बराबर भुजाएँ और समकोण वर्ग बनाते हैं।"
+       },
+       {
+        "en": "A rectangle may have unequal neighbouring sides; here they are equal.",
+        "hi": "आयत की पास-पास की भुजाएँ अलग हो सकती हैं; यहाँ बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rectangle's left side is 5 cm. What is its right side?",
+       "hi": "आयत की बाईं भुजा 5 सेमी है। उसकी दाईं भुजा कितनी?"
+      },
+      "options": [
+       {
+        "en": "2.5 cm",
+        "hi": "2.5 सेमी"
+       },
+       {
+        "en": "It depends on the top",
+        "hi": "यह ऊपर की भुजा पर निर्भर है"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Half is not a property of rectangles.",
+        "hi": "आधा होना आयत का गुण नहीं।"
+       },
+       {
+        "en": "The facing side is fixed by the left side.",
+        "hi": "सामने की भुजा बाईं से तय होती है।"
+       },
+       {
+        "en": "Left and right are opposite sides, so equal.",
+        "hi": "बाएँ और दाएँ आमने-सामने हैं, इसलिए बराबर।"
+       },
+       {
+        "en": "10 would be double.",
+        "hi": "10 दुगना होता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Constructing squares and rectangles",
+    "hi": "वर्ग और आयत बनाना"
+   },
+   "short": {
+    "en": "Constructing shapes",
+    "hi": "आकृतियाँ बनाना"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.3"
+   ],
+   "outcomes": [
+    {
+     "en": "I can draw a square on a given side using a ruler and a set square.",
+     "hi": "मैं पट्टी और गुनिया से दी गई भुजा पर वर्ग खींच सकता हूँ।"
+    },
+    {
+     "en": "I can draw a rectangle from two neighbouring sides and check that it is right.",
+     "hi": "मैं दो पास-पास की भुजाओं से आयत खींचकर जाँच सकता हूँ कि वह ठीक है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "construction",
+     "hi": "रचना",
+     "gloss": {
+      "en": "drawing a shape exactly, step by step, with instruments",
+      "hi": "यंत्रों से कदम-दर-कदम आकृति ठीक-ठीक खींचना"
+     }
+    },
+    {
+     "en": "set square",
+     "hi": "गुनिया",
+     "gloss": {
+      "en": "a drawing tool with a right angle in it",
+      "hi": "समकोण वाला बनावटी यंत्र"
+     }
+    },
+    {
+     "en": "side",
+     "hi": "भुजा",
+     "gloss": {
+      "en": "one straight edge of a shape",
+      "hi": "आकृति का एक सीधा किनारा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.2, where the properties of squares and rectangles were named",
+      "hi": "टॉपिक 8.2, जहाँ वर्ग और आयत के गुण बताए गए थे"
+     },
+     "item": {
+      "id": "t03-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What must be true of all four corners of a rectangle?",
+       "hi": "आयत के चारों कोनों के बारे में क्या सच होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "They are obtuse",
+        "hi": "वे ओब्ट्यूस हैं"
+       },
+       {
+        "en": "They add to 90 degrees",
+        "hi": "उनका जोड़ 90 अंश है"
+       },
+       {
+        "en": "They are right angles",
+        "hi": "वे समकोण हैं"
+       },
+       {
+        "en": "They are acute",
+        "hi": "वे न्यून हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Obtuse corners would make it lean the other way.",
+        "hi": "ओब्ट्यूस कोने इसे दूसरी ओर झुका देंगे।"
+       },
+       {
+        "en": "Each corner alone is 90 degrees.",
+        "hi": "हर कोना अकेला 90 अंश है।"
+       },
+       {
+        "en": "Every corner of a rectangle is a right angle.",
+        "hi": "आयत का हर कोना समकोण है।"
+       },
+       {
+        "en": "Acute corners would make it lean.",
+        "hi": "न्यून कोने इसे झुका देंगे।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter has to cut a square table top from a plank. He has a ruler, a pencil and a set square, and no printed square to copy.",
+      "hi": "एक बढ़ई को तख़्ते से वर्गाकार मेज़ बनानी है। उसके पास पट्टी, पेंसिल और गुनिया है, नक़ल करने के लिए कोई छपा वर्ग नहीं।"
+     },
+     "question": {
+      "en": "How can three tools make a shape whose four sides and four corners are all exactly right?",
+      "hi": "तीन यंत्र मिलकर ऐसी आकृति कैसे बना सकते हैं जिसकी चारों भुजाएँ और चारों कोने ठीक-ठीक सही हों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Build from a right angle",
+      "hi": "समकोण से बनाओ"
+     },
+     "plain": {
+      "en": "You do not need a finished square to draw one. Draw one side, raise a right angle at each end, mark the same length, and join the ends.",
+      "hi": "वर्ग खींचने के लिए तैयार वर्ग की ज़रूरत नहीं। एक भुजा खींचो, दोनों सिरों पर समकोण खड़ा करो, वही लंबाई नापो, और सिरों को जोड़ो।"
+     },
+     "body": [
+      {
+       "en": "Draw the side AB with a ruler. Its length is the size of the square, so every other side will be that length too.",
+       "hi": "पट्टी से भुजा AB खींचो। उसकी लंबाई ही वर्ग का नाप है, इसलिए बाकी सारी भुजाएँ भी उतनी ही होंगी।"
+      },
+      {
+       "en": "At A, place the set square so its right angle sits on the corner and draw a line upward. At B do the same. Each line is at 90 degrees to AB, so the two new lines are parallel to each other.",
+       "hi": "A पर गुनिया ऐसे रखो कि उसका समकोण कोने पर बैठे और ऊपर की ओर रेखा खींचो। B पर भी वही करो। दोनों रेखाएँ AB से 90 अंश पर हैं, इसलिए नई रेखाएँ आपस में समानांतर हैं।"
+      },
+      {
+       "en": "Mark the same length as AB on each of the two upright lines, then join those two marks. The four sides are equal and all four corners are right angles, which is exactly what makes it a square.",
+       "hi": "दोनों खड़ी रेखाओं पर AB जितनी ही लंबाई नापो, फिर उन दो निशानों को जोड़ो। चारों भुजाएँ बराबर और चारों कोने समकोण, यही इसे वर्ग बनाता है।"
+      }
+     ],
+     "board": {
+      "en": "draw a side | right angle at each end | mark the same length | join the marks | check the corners",
+      "hi": "एक भुजा खींचो | दोनों सिरों पर समकोण | वही लंबाई नापो | निशान जोड़ो | कोने जाँचो"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A square in three moves",
+      "hi": "तीन कदमों में वर्ग"
+     },
+     "svg": "<svg viewBox=\"0 0 380 214\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"380\" height=\"214\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"s1\" x=\"70\" y=\"46\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><line x1=\"30\" y1=\"66\" x2=\"110\" y2=\"66\" stroke=\"#2f6b57\" stroke-width=\"3\"/><text data-t=\"ab\" x=\"70\" y=\"84\" font-size=\"13\" fill=\"#2f6b57\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"s2\" x=\"212\" y=\"46\" font-size=\"12\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><line x1=\"160\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#2f6b57\" stroke-width=\"3\"/><line x1=\"160\" y1=\"100\" x2=\"160\" y2=\"40\" stroke=\"#8a3a3a\" stroke-width=\"3\"/><path d=\"M160 88 L172 88 L172 100\" fill=\"none\" stroke=\"#a8802a\" stroke-width=\"2\"/><text data-t=\"sq\" x=\"206\" y=\"78\" font-size=\"13\" fill=\"#a8802a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"set\" x=\"222\" y=\"116\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"s3\" x=\"322\" y=\"46\" font-size=\"12\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><rect x=\"286\" y=\"60\" width=\"66\" height=\"66\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><path d=\"M286 72 L298 72 L298 60\" fill=\"none\" stroke=\"#a8802a\" stroke-width=\"2\"/><line x1=\"286\" y1=\"60\" x2=\"352\" y2=\"126\" stroke=\"#c9a86a\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text data-t=\"same\" x=\"319\" y=\"142\" font-size=\"13\" fill=\"#2f6b57\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"172\" font-size=\"13\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"196\" font-size=\"13\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "building a square on a given side",
+       "hi": "दी गई भुजा पर वर्ग बनाना"
+      },
+      "s1": {
+       "en": "1. the given side",
+       "hi": "1. दी गई भुजा"
+      },
+      "ab": {
+       "en": "side AB",
+       "hi": "भुजा AB"
+      },
+      "s2": {
+       "en": "2. right angle",
+       "hi": "2. समकोण"
+      },
+      "sq": {
+       "en": "set square",
+       "hi": "गुनिया"
+      },
+      "set": {
+       "en": "at each end",
+       "hi": "हर सिरे पर"
+      },
+      "s3": {
+       "en": "3. join the marks",
+       "hi": "3. निशान जोड़ो"
+      },
+      "same": {
+       "en": "the square",
+       "hi": "वर्ग"
+      },
+      "note": {
+       "en": "a set square gives a right angle",
+       "hi": "गुनिया समकोण देती है"
+      },
+      "terms": {
+       "en": "side, right angle, set square, construction",
+       "hi": "भुजा, समकोण, गुनिया, रचना"
+      }
+     },
+     "caption": {
+      "en": "First the side AB is drawn. Then a right angle is raised at each end with the set square. Then the same length is marked on both uprights and the marks are joined, which closes the square.",
+      "hi": "पहले भुजा AB खींची जाती है। फिर हर सिरे पर गुनिया से समकोण खड़ा किया जाता है। फिर दोनों खड़ी रेखाओं पर वही लंबाई नापकर निशान जोड़ दिए जाते हैं, और वर्ग पूरा हो जाता है।"
+     },
+     "alt": {
+      "en": "Three small drawings in a row: a single side labelled AB, the same side with an upright at one end and a set square on the corner, and a finished square with its diagonal drawn faintly.",
+      "hi": "एक पंक्ति में तीन छोटे चित्र: AB नाम की एक भुजा, वही भुजा एक सिरे पर खड़ी रेखा और कोने पर गुनिया के साथ, और पूरा वर्ग जिसका विकर्ण हल्का खींचा है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch08-right-corner",
+     "before": {
+      "en": "Predict what happens to the fourth corner if the two upright lines are drawn a little off 90 degrees.",
+      "hi": "अंदाज़ा लगाओ कि अगर दोनों खड़ी रेखाएँ 90 अंश से थोड़ा हटकर खींची जाएँ तो चौथे कोने का क्या होगा।"
+     },
+     "after": {
+      "en": "The uprights stayed parallel only while the set square was exact. Off by a little, the two lines leaned together and the last corner closed at the wrong angle, so the shape was no longer a square.",
+      "hi": "खड़ी रेखाएँ तभी समानांतर रहीं जब गुनिया ठीक थी। थोड़ा हटते ही दोनों रेखाएँ एक-दूसरे की ओर झुक गईं और आख़िरी कोना ग़लत कोण पर बंद हुआ, इसलिए आकृति वर्ग नहीं रही।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Draw a rectangle 6 cm by 3 cm. In what order do you draw the parts?",
+      "hi": "6 सेमी × 3 सेमी का आयत खींचो। किस क्रम में भाग खींचोगे?"
+     },
+     "steps": [
+      {
+       "en": "Draw the bottom side 6 cm long.",
+       "hi": "नीचे की भुजा 6 सेमी लंबी खींचो।"
+      },
+      {
+       "en": "At each end raise a right angle with the set square and mark 3 cm up each upright.",
+       "hi": "हर सिरे पर गुनिया से समकोण खड़ा करो और दोनों खड़ी रेखाओं पर 3 सेमी ऊपर निशान लगाओ।"
+      },
+      {
+       "en": "Join the two marks to make the top side, then check that it measures 6 cm and that all four corners are right angles.",
+       "hi": "दोनों निशान जोड़कर ऊपर की भुजा बनाओ, फिर जाँचो कि वह 6 सेमी है और चारों कोने समकोण हैं।"
+      }
+     ],
+     "answer": {
+      "en": "Bottom, two uprights, top, then check",
+      "hi": "नीचे, दो खड़ी रेखाएँ, ऊपर, फिर जाँच"
+     },
+     "faded": {
+      "problem": {
+       "en": "A square is built on a side of 4 cm. How long is each upright line?",
+       "hi": "4 सेमी की भुजा पर वर्ग बनाया जाता है। हर खड़ी रेखा कितनी लंबी है?"
+      },
+      "shown": [
+       {
+        "en": "The side AB is 4 cm.",
+        "hi": "भुजा AB 4 सेमी है।"
+       },
+       {
+        "en": "In a square every side equals AB.",
+        "hi": "वर्ग में हर भुजा AB के बराबर है।"
+       }
+      ],
+      "item": {
+       "id": "t03-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So how long is each upright line?",
+        "hi": "तो हर खड़ी रेखा कितनी लंबी है?"
+       },
+       "options": [
+        {
+         "en": "Any length",
+         "hi": "कोई भी लंबाई"
+        },
+        {
+         "en": "4 cm",
+         "hi": "4 सेमी"
+        },
+        {
+         "en": "8 cm",
+         "hi": "8 सेमी"
+        },
+        {
+         "en": "2 cm",
+         "hi": "2 सेमी"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The square fixes every side.",
+         "hi": "वर्ग हर भुजा तय करता है।"
+        },
+        {
+         "en": "It must equal the given side.",
+         "hi": "उसे दी गई भुजा के बराबर होना चाहिए।"
+        },
+        {
+         "en": "8 cm is double the side.",
+         "hi": "8 सेमी भुजा का दुगना है।"
+        },
+        {
+         "en": "2 cm is half the side.",
+         "hi": "2 सेमी भुजा का आधा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Ask what each instrument is good for: the ruler for lengths, the set square for right angles.",
+      "hi": "सोचो हर यंत्र किस काम का है: पट्टी लंबाई के लिए, गुनिया समकोण के लिए।"
+     },
+     "item": {
+      "id": "t03-g",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which tool makes sure a corner is exactly a right angle?",
+       "hi": "कौन-सा यंत्र कोने को ठीक समकोण बनाता है?"
+      },
+      "options": [
+       {
+        "en": "The pencil",
+        "hi": "पेंसिल"
+       },
+       {
+        "en": "The eraser",
+        "hi": "रबड़"
+       },
+       {
+        "en": "The set square",
+        "hi": "गुनिया"
+       },
+       {
+        "en": "The ruler",
+        "hi": "पट्टी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A pencil only draws.",
+        "hi": "पेंसिल सिर्फ़ खींचती है।"
+       },
+       {
+        "en": "An eraser only removes.",
+        "hi": "रबड़ सिर्फ़ मिटाता है।"
+       },
+       {
+        "en": "The set square carries a right angle in it.",
+        "hi": "गुनिया में समकोण बना होता है।"
+       },
+       {
+        "en": "The ruler measures length, not angles.",
+        "hi": "पट्टी लंबाई नापती है, कोण नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If the four sides are measured equal, the shape is a square, so the corners need no checking.",
+      "hi": "अगर चारों भुजाएँ बराबर नापी गईं तो आकृति वर्ग है, कोने जाँचने की ज़रूरत नहीं।"
+     },
+     "right": {
+      "en": "Equal sides alone can still lean. The corners must also be checked with a set square.",
+      "hi": "सिर्फ़ बराबर भुजाएँ झुकी भी हो सकती हैं। कोने भी गुनिया से जाँचने चाहिए।"
+     },
+     "why": {
+      "en": "A shape with four equal sides can be pushed into a diamond with no right angles at all. The construction only gives a square if the uprights were truly at right angles, so the last step is always to check the corners.",
+      "hi": "चार बराबर भुजाओं वाली आकृति को धकेलकर ऐसा हीरा बनाया जा सकता है जिसमें कोई समकोण न हो। रचना तभी वर्ग देती है जब खड़ी रेखाएँ सचमुच समकोण पर हों, इसलिए आख़िरी कदम कोने जाँचना है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Start with one side, which fixes the size.",
+       "hi": "एक भुजा से शुरू करो, वही नाप तय करती है।"
+      },
+      {
+       "en": "Raise a right angle at each end with the set square.",
+       "hi": "हर सिरे पर गुनिया से समकोण खड़ा करो।"
+      },
+      {
+       "en": "Mark the same length on both uprights and join the marks.",
+       "hi": "दोनों खड़ी रेखाओं पर वही लंबाई नापकर निशान जोड़ो।"
+      },
+      {
+       "en": "Check the finished shape: sides equal and corners right.",
+       "hi": "बनी आकृति जाँचो: भुजाएँ बराबर, कोने समकोण।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The carpenter needs no template: one side fixes the size, a set square fixes the right angles, and the same length on both uprights closes the square. The checking at the end is what proves the four corners came out right.",
+      "hi": "बढ़ई को नक़ल की ज़रूरत नहीं: एक भुजा नाप तय करती है, गुनिया समकोण तय करती है, और दोनों खड़ी रेखाओं पर वही लंबाई वर्ग को बंद कर देती है। आख़िर में जाँचना ही साबित करता है कि चारों कोने सही बने।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which instrument is used to draw a right angle?",
+       "hi": "समकोण खींचने के लिए कौन-सा यंत्र प्रयोग होता है?"
+      },
+      "options": [
+       {
+        "en": "A ruler",
+        "hi": "पट्टी"
+       },
+       {
+        "en": "A compass",
+        "hi": "परकार"
+       },
+       {
+        "en": "A protractor only",
+        "hi": "सिर्फ़ चाँदा"
+       },
+       {
+        "en": "A set square",
+        "hi": "गुनिया"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A ruler gives straight lines of a length.",
+        "hi": "पट्टी लंबाई की सीधी रेखाएँ देती है।"
+       },
+       {
+        "en": "A compass draws circles.",
+        "hi": "परकार वृत्त खींचता है।"
+       },
+       {
+        "en": "A protractor measures angles but the set square draws them easily.",
+        "hi": "चाँदा कोण नापता है, पर गुनिया से कोण खींचना आसान है।"
+       },
+       {
+        "en": "The set square carries a right angle.",
+        "hi": "गुनिया में समकोण होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square is built on a side of 7 cm. What is the total length of its four sides?",
+       "hi": "7 सेमी की भुजा पर वर्ग बनाया गया। चारों भुजाओं की कुल लंबाई?"
+      },
+      "options": [
+       {
+        "en": "28 cm",
+        "hi": "28 सेमी"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "49 cm",
+        "hi": "49 सेमी"
+       },
+       {
+        "en": "21 cm",
+        "hi": "21 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 × 7 = 28.",
+        "hi": "4 × 7 = 28।"
+       },
+       {
+        "en": "14 is two sides.",
+        "hi": "14 दो भुजाएँ हैं।"
+       },
+       {
+        "en": "49 is 7 × 7, an area.",
+        "hi": "49 यानी 7 × 7, क्षेत्रफल।"
+       },
+       {
+        "en": "21 is three sides.",
+        "hi": "21 तीन भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the construction of a square, why are the two upright lines parallel?",
+       "hi": "वर्ग बनाते समय दोनों खड़ी रेखाएँ समानांतर क्यों होती हैं?"
+      },
+      "options": [
+       {
+        "en": "They meet at the top, so the two lines close the shape neatly",
+        "hi": "वे ऊपर मिलती हैं, इसलिए दोनों रेखाएँ आकृति को साफ़ बंद कर देती हैं"
+       },
+       {
+        "en": "Both are drawn at right angles to the same side",
+        "hi": "दोनों एक ही भुजा पर समकोण पर खींची जाती हैं"
+       },
+       {
+        "en": "They are both long, so they reach from one side to the other without a gap",
+        "hi": "दोनों लंबी हैं, इसलिए वे बिना अंतराल के एक भुजा से दूसरी तक पहुँचती हैं"
+       },
+       {
+        "en": "They are drawn with the same pencil, so their thickness comes out the same",
+        "hi": "दोनों एक ही पेंसिल से खींची जाती हैं, इसलिए उनकी मोटाई एक जैसी आती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Parallel lines never meet.",
+        "hi": "समानांतर रेखाएँ कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Two lines at 90 degrees to the same line are parallel.",
+        "hi": "एक ही रेखा पर 90 अंश पर खींची दो रेखाएँ समानांतर होती हैं।"
+       },
+       {
+        "en": "Length does not make lines parallel.",
+        "hi": "लंबाई से रेखाएँ समानांतर नहीं होतीं।"
+       },
+       {
+        "en": "The pencil makes no difference.",
+        "hi": "पेंसिल से कोई फ़र्क़ नहीं पड़ता।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A student draws four equal sides but the last corner is 80 degrees. What went wrong?",
+       "hi": "एक विद्यार्थी चार बराबर भुजाएँ खींचता है पर आख़िरी कोना 80 अंश आता है। कहाँ ग़लती हुई?"
+      },
+      "options": [
+       {
+        "en": "An upright was not exactly at a right angle",
+        "hi": "कोई खड़ी रेखा ठीक समकोण पर नहीं थी"
+       },
+       {
+        "en": "The sides were too short, so the last two could not reach each other",
+        "hi": "भुजाएँ बहुत छोटी थीं, इसलिए आख़िरी दो एक-दूसरे तक नहीं पहुँचीं"
+       },
+       {
+        "en": "The pencil was blunt, so the corner came out rounded instead of sharp",
+        "hi": "पेंसिल कुंद थी, इसलिए कोना नुकीले की जगह गोल आ गया"
+       },
+       {
+        "en": "The paper was too small, so the last side had to be squeezed in",
+        "hi": "काग़ज़ बहुत छोटा था, इसलिए आख़िरी भुजा दबाकर बनानी पड़ी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "An off right angle leans the figure and changes the last corner.",
+        "hi": "ग़लत समकोण आकृति को झुका देता है और आख़िरी कोना बदल जाता है।"
+       },
+       {
+        "en": "Length does not change the corner angle.",
+        "hi": "लंबाई कोने का कोण नहीं बदलती।"
+       },
+       {
+        "en": "A blunt pencil makes lines rough, not the angle wrong by 10 degrees.",
+        "hi": "कुंद पेंसिल रेखा खुरदरी करती है, कोण 10 अंश तक ग़लत नहीं।"
+       },
+       {
+        "en": "Paper size does not change angles.",
+        "hi": "काग़ज़ का नाप कोण नहीं बदलता।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "To draw a rectangle 8 cm by 2 cm, how long is each upright line?",
+       "hi": "8 सेमी × 2 सेमी आयत खींचने के लिए हर खड़ी रेखा कितनी लंबी?"
+      },
+      "options": [
+       {
+        "en": "8 cm",
+        "hi": "8 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       },
+       {
+        "en": "2 cm",
+        "hi": "2 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 cm is the other side.",
+        "hi": "8 सेमी दूसरी भुजा है।"
+       },
+       {
+        "en": "10 cm adds the two sides.",
+        "hi": "10 सेमी दोनों भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "4 cm is half of 8.",
+        "hi": "4 सेमी 8 का आधा है।"
+       },
+       {
+        "en": "The uprights are the shorter sides here.",
+        "hi": "यहाँ खड़ी रेखाएँ छोटी भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the last step of a construction?",
+       "hi": "रचना का आख़िरी कदम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Sharpening the pencil, so that every line comes out the same width",
+        "hi": "पेंसिल तेज़ करना, ताकि हर रेखा एक ही मोटाई की आए"
+       },
+       {
+        "en": "Colouring the shape, so that the finished figure looks like the picture",
+        "hi": "आकृति रंगना, ताकि बनी हुई आकृति चित्र जैसी दिखे"
+       },
+       {
+        "en": "Rubbing out the sides, so that only the last line is left on the paper",
+        "hi": "भुजाएँ मिटाना, ताकि काग़ज़ पर सिर्फ़ आख़िरी रेखा बचे"
+       },
+       {
+        "en": "Checking the sides and corners",
+        "hi": "भुजाओं और कोनों को जाँचना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The pencil is prepared first.",
+        "hi": "पेंसिल पहले तैयार होती है।"
+       },
+       {
+        "en": "Colour does not change the shape.",
+        "hi": "रंग आकृति नहीं बदलता।"
+       },
+       {
+        "en": "The sides are what is being drawn.",
+        "hi": "भुजाएँ तो बनाई जा रही हैं।"
+       },
+       {
+        "en": "A construction is only right if it is checked.",
+        "hi": "रचना तभी सही है जब जाँची जाए।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A rectangle is drawn 10 cm by 10 cm. What is it really?",
+       "hi": "10 सेमी × 10 सेमी का आयत खींचा गया। वह असल में क्या है?"
+      },
+      "options": [
+       {
+        "en": "A rectangle only",
+        "hi": "सिर्फ़ आयत"
+       },
+       {
+        "en": "A triangle",
+        "hi": "त्रिभुज"
+       },
+       {
+        "en": "A circle",
+        "hi": "वृत्त"
+       },
+       {
+        "en": "A square",
+        "hi": "वर्ग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It is a rectangle too, but the equal sides make it a square.",
+        "hi": "वह आयत भी है, पर बराबर भुजाएँ उसे वर्ग बनाती हैं।"
+       },
+       {
+        "en": "It has four sides, not three.",
+        "hi": "उसकी चार भुजाएँ हैं, तीन नहीं।"
+       },
+       {
+        "en": "It has straight sides, not a curve.",
+        "hi": "उसकी भुजाएँ सीधी हैं, घुमावदार नहीं।"
+       },
+       {
+        "en": "All four sides are equal, so it is a square.",
+        "hi": "चारों भुजाएँ बराबर हैं, इसलिए वर्ग।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which side is drawn first when building a square on a given side?",
+       "hi": "दी गई भुजा पर वर्ग बनाते समय पहले कौन-सी भुजा खींची जाती है?"
+      },
+      "options": [
+       {
+        "en": "The given side",
+        "hi": "दी गई भुजा"
+       },
+       {
+        "en": "The top side",
+        "hi": "ऊपर की भुजा"
+       },
+       {
+        "en": "A diagonal",
+        "hi": "विकर्ण"
+       },
+       {
+        "en": "No side, only angles",
+        "hi": "कोई भुजा नहीं, सिर्फ़ कोण"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The given side fixes the size.",
+        "hi": "दी गई भुजा नाप तय करती है।"
+       },
+       {
+        "en": "The top comes last.",
+        "hi": "ऊपर की भुजा आख़िर में आती है।"
+       },
+       {
+        "en": "A diagonal is not needed.",
+        "hi": "विकर्ण की ज़रूरत नहीं।"
+       },
+       {
+        "en": "Sides are needed to close the shape.",
+        "hi": "आकृति बंद करने के लिए भुजाएँ चाहिए।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "An exploration in rectangles",
+    "hi": "आयत में एक खोज"
+   },
+   "short": {
+    "en": "A rectangle exploration",
+    "hi": "आयत की खोज"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.4"
+   ],
+   "why_no_lab": {
+    "en": "This topic is an open puzzle that is solved by trial on paper with a compass, so the reader sets the puzzle out and the child draws the arcs, not a screen.",
+    "hi": "यह टॉपिक एक खुली पहेली है जो काग़ज़ पर परकार से कोशिश करके सुलझती है, इसलिए पाठ पहेली रखता है और बच्चा चाप खींचता है, स्क्रीन नहीं।"
+   },
+   "outcomes": [
+    {
+     "en": "I can find points inside a rectangle that are the same distance from two corners.",
+     "hi": "मैं आयत के भीतर ऐसे बिंदु ढूँढ सकता हूँ जो दो कोनों से बराबर दूरी पर हों।"
+    },
+    {
+     "en": "I can explain why those points lie on one straight line.",
+     "hi": "मैं बता सकता हूँ कि वे बिंदु एक सीधी रेखा पर क्यों आते हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "distance",
+     "hi": "दूरी",
+     "gloss": {
+      "en": "how far one point is from another, measured straight",
+      "hi": "एक बिंदु दूसरे से कितनी दूर है, सीधा नापकर"
+     }
+    },
+    {
+     "en": "arc",
+     "hi": "चाप",
+     "gloss": {
+      "en": "a part of a circle drawn with a compass",
+      "hi": "परकार से खींचा वृत्त का एक भाग"
+     }
+    },
+    {
+     "en": "corner",
+     "hi": "कोना",
+     "gloss": {
+      "en": "a point where two sides of a shape meet",
+      "hi": "जहाँ आकृति की दो भुजाएँ मिलती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.1, where a compass drew circles from a centre",
+      "hi": "टॉपिक 8.1, जहाँ परकार केंद्र से वृत्त खींचता था"
+     },
+     "item": {
+      "id": "t04-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "All points on a circle are what from the centre?",
+       "hi": "वृत्त के सब बिंदु केंद्र से क्या होते हैं?"
+      },
+      "options": [
+       {
+        "en": "All inside",
+        "hi": "सब भीतर"
+       },
+       {
+        "en": "All on one line",
+        "hi": "सब एक रेखा पर"
+       },
+       {
+        "en": "The same distance",
+        "hi": "बराबर दूरी पर"
+       },
+       {
+        "en": "Different distances",
+        "hi": "अलग-अलग दूरी पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The points are on the circle, not inside it.",
+        "hi": "बिंदु वृत्त पर हैं, भीतर नहीं।"
+       },
+       {
+        "en": "A circle is curved, not a line.",
+        "hi": "वृत्त घुमावदार है, रेखा नहीं।"
+       },
+       {
+        "en": "A circle is drawn at one radius, so every point is equally far from the centre.",
+        "hi": "वृत्त एक ही त्रिज्या से बनता है, इसलिए हर बिंदु केंद्र से बराबर दूर है।"
+       },
+       {
+        "en": "One radius fixes the distance for all.",
+        "hi": "एक त्रिज्या सबके लिए दूरी तय कर देती है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Equal distances make a line",
+      "hi": "बराबर दूरी एक रेखा बनाती है"
+     },
+     "plain": {
+      "en": "Every point that is the same distance from two corners lies on one straight line, and that line runs halfway between them.",
+      "hi": "जो भी बिंदु दो कोनों से बराबर दूरी पर है वह एक सीधी रेखा पर आता है, और वह रेखा दोनों के ठीक बीच से जाती है।"
+     },
+     "body": [
+      {
+       "en": "Set the compass to the chosen distance and draw an arc from one corner, then the same arc from the other corner. The two arcs cross at the points that are that distance from both corners.",
+       "hi": "परकार को चुनी हुई दूरी पर खोलो और एक कोने से चाप खींचो, फिर दूसरे कोने से वही चाप। दोनों चाप वहीं मिलते हैं जो बिंदु दोनों कोनों से उतनी ही दूर हैं।"
+      },
+      {
+       "en": "Change the distance and do it again: the new pair of arcs crosses on the same straight line. So the answer is not one spot but a whole line of spots, all at equal distance from the two corners.",
+       "hi": "दूरी बदलकर फिर करो: नए चाप भी उसी सीधी रेखा पर मिलते हैं। इसलिए जवाब एक जगह नहीं, पूरी एक रेखा है, जिसका हर बिंदु दोनों कोनों से बराबर दूर है।"
+      },
+      {
+       "en": "Inside the rectangle you can use only the part of that line that falls within the lawn. Points outside the rectangle are equal in distance too, but the bench cannot stand there.",
+       "hi": "आयत के भीतर उस रेखा का सिर्फ़ वह भाग ले सकते हो जो लॉन के अंदर पड़ता है। बाहर के बिंदु भी बराबर दूरी पर हैं, पर वहाँ बेंच नहीं रखी जा सकती।"
+      }
+     ],
+     "board": {
+      "en": "same distance from two corners | arcs of equal radius | the crossings lie on one line | only the part inside the rectangle counts",
+      "hi": "दो कोनों से बराबर दूरी | बराबर त्रिज्या के चाप | मिलने के बिंदु एक रेखा पर | सिर्फ़ आयत के भीतर का भाग मायने रखता है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two arcs, then a line of answers",
+      "hi": "दो चाप, फिर जवाबों की रेखा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 264\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"264\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"100\" y=\"60\" width=\"160\" height=\"104\" fill=\"#f6f1e4\" stroke=\"#8a6a2a\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"164\" r=\"4\" fill=\"#1f4a3a\"/><circle cx=\"260\" cy=\"164\" r=\"4\" fill=\"#1f4a3a\"/><text data-t=\"A\" x=\"100\" y=\"184\" font-size=\"12\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"B\" x=\"260\" y=\"184\" font-size=\"12\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"700\"></text><path d=\"M 15.3 149.1 A 86.0 86.0 0 0 1 184.7 149.1\" fill=\"none\" stroke=\"#2f6b57\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><path d=\"M 175.3 149.1 A 86.0 86.0 0 0 1 344.7 149.1\" fill=\"none\" stroke=\"#2f6b57\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><line x1=\"180\" y1=\"44\" x2=\"180\" y2=\"208\" stroke=\"#8a3a3a\" stroke-width=\"1.6\"/><circle cx=\"180\" cy=\"132\" r=\"4\" fill=\"#8a3a3a\"/><text data-t=\"line\" x=\"180\" y=\"230\" font-size=\"12\" fill=\"#8a3a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"arcs\" x=\"302\" y=\"44\" font-size=\"12\" fill=\"#2f6b57\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"252\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "points the same distance from A and B",
+       "hi": "A और B से बराबर दूरी पर बिंदु"
+      },
+      "rect": {
+       "en": "the rectangle",
+       "hi": "आयत"
+      },
+      "A": {
+       "en": "corner A",
+       "hi": "कोना A"
+      },
+      "B": {
+       "en": "corner B",
+       "hi": "कोना B"
+      },
+      "line": {
+       "en": "the line of equal distance",
+       "hi": "बराबर दूरी की रेखा"
+      },
+      "arcs": {
+       "en": "equal arcs",
+       "hi": "बराबर चाप"
+      },
+      "terms": {
+       "en": "rectangle, corner, distance, arc",
+       "hi": "आयत, कोना, दूरी, चाप"
+      }
+     },
+     "caption": {
+      "en": "Corner A and corner B are the two taps. The dashed arcs are equal distances drawn from each corner, and where they cross is a spot the same distance from both. Every such crossing lands on the straight line drawn between them, and only the part of that line inside the rectangle is usable.",
+      "hi": "कोना A और कोना B दो नल हैं। बिंदुदार चाप हर कोने से बराबर दूरी पर खींचे गए हैं, और जहाँ वे मिलते हैं वह जगह दोनों से बराबर दूरी पर है। ऐसा हर मिलन उनके बीच खींची सीधी रेखा पर आता है, और उस रेखा का सिर्फ़ आयत के भीतर वाला भाग काम आता है।"
+     },
+     "alt": {
+      "en": "A rectangle with corners A and B at the bottom, two pairs of equal arcs swinging up from them, and a straight vertical line through the points where the arcs cross.",
+      "hi": "एक आयत जिसके नीचे के कोने A और B हैं, उनसे ऊपर की ओर बराबर चापों के दो जोड़े, और चापों के मिलने के बिंदुओं से जाती एक सीधी खड़ी रेखा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rectangle is 8 cm wide. A point is 5 cm from corner A and 5 cm from corner B. Where can it be?",
+      "hi": "एक आयत 8 सेमी चौड़ा है। एक बिंदु कोना A से 5 सेमी और कोना B से 5 सेमी दूर है। वह कहाँ हो सकता है?"
+     },
+     "steps": [
+      {
+       "en": "A and B are 8 cm apart, so the middle between them is 4 cm from each.",
+       "hi": "A और B में 8 सेमी की दूरी है, इसलिए बीच का बिंदु दोनों से 4 सेमी दूर है।"
+      },
+      {
+       "en": "Draw an arc of radius 5 cm from A and the same from B; they cross above the middle and, if the rectangle allows, below it.",
+       "hi": "A से 5 सेमी त्रिज्या का चाप और B से वही खींचो; वे बीच के ऊपर मिलते हैं और, अगर आयत में जगह हो, नीचे भी।"
+      },
+      {
+       "en": "The crossing above the middle is 3 cm above the line AB, because 3, 4 and 5 make a right-angled triangle.",
+       "hi": "बीच के ऊपर वाला मिलन रेखा AB से 3 सेमी ऊपर है, क्योंकि 3, 4 और 5 समकोण त्रिभुज बनाते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "3 cm above the middle of AB",
+      "hi": "AB के बीच से 3 सेमी ऊपर"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same rectangle: a point is 5 cm from A and 5 cm from B. How far is the middle of AB from each corner?",
+       "hi": "वही आयत: एक बिंदु A से 5 सेमी और B से 5 सेमी दूर है। AB का बीच हर कोने से कितनी दूर है?"
+      },
+      "shown": [
+       {
+        "en": "A and B are 8 cm apart.",
+        "hi": "A और B में 8 सेमी की दूरी है।"
+       },
+       {
+        "en": "The middle point splits AB into two equal parts.",
+        "hi": "बीच का बिंदु AB को दो बराबर भागों में बाँटता है।"
+       }
+      ],
+      "item": {
+       "id": "t04-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So how far is the middle from each corner?",
+        "hi": "तो बीच हर कोने से कितनी दूर है?"
+       },
+       "options": [
+        {
+         "en": "8 cm",
+         "hi": "8 सेमी"
+        },
+        {
+         "en": "5 cm",
+         "hi": "5 सेमी"
+        },
+        {
+         "en": "3 cm",
+         "hi": "3 सेमी"
+        },
+        {
+         "en": "4 cm",
+         "hi": "4 सेमी"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "8 cm is the whole side.",
+         "hi": "8 सेमी पूरी भुजा है।"
+        },
+        {
+         "en": "5 cm is the chosen distance, not half the side.",
+         "hi": "5 सेमी चुनी हुई दूरी है, भुजा का आधा नहीं।"
+        },
+        {
+         "en": "3 cm is the height of the crossing, not half the side.",
+         "hi": "3 सेमी मिलन की ऊँचाई है, भुजा का आधा नहीं।"
+        },
+        {
+         "en": "8 ÷ 2 = 4.",
+         "hi": "8 ÷ 2 = 4।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Draw the equal arcs first and see where they cross, instead of guessing a spot.",
+      "hi": "अंदाज़ा लगाने के बजाय पहले बराबर चाप खींचो और देखो वे कहाँ मिलते हैं।"
+     },
+     "item": {
+      "id": "t04-g",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many points inside a rectangle are the same distance from two given corners?",
+       "hi": "आयत के भीतर कितने बिंदु दो दिए हुए कोनों से बराबर दूरी पर होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Every point on a certain line inside it",
+        "hi": "उसके भीतर की एक ख़ास रेखा के सब बिंदु"
+       },
+       {
+        "en": "Exactly one, the point where the two diagonals cross",
+        "hi": "ठीक एक, वह बिंदु जहाँ दोनों विकर्ण काटते हैं"
+       },
+       {
+        "en": "Exactly two, one on each of the two long sides of the rectangle",
+        "hi": "ठीक दो, एक-एक आयत की दोनों लंबी भुजाओं पर"
+       },
+       {
+        "en": "None, because the corners are too far apart for a point to be level with both",
+        "hi": "कोई नहीं, क्योंकि कोने इतने दूर हैं कि कोई बिंदु दोनों के बराबर नहीं हो सकता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Any distance gives a crossing, and all crossings lie on one line.",
+        "hi": "हर दूरी एक मिलन देती है, और सब मिलन एक रेखा पर आते हैं।"
+       },
+       {
+        "en": "One point is only one distance, not every distance.",
+        "hi": "एक बिंदु सिर्फ़ एक दूरी है, हर दूरी नहीं।"
+       },
+       {
+        "en": "Two points fit one distance but not all of them.",
+        "hi": "दो बिंदु एक दूरी के लिए ठीक हैं, सबके लिए नहीं।"
+       },
+       {
+        "en": "Crossings do exist inside the rectangle.",
+        "hi": "आयत के भीतर मिलन होते हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "There is only one point inside the rectangle that is the same distance from both corners.",
+      "hi": "आयत के भीतर सिर्फ़ एक ही बिंदु है जो दोनों कोनों से बराबर दूरी पर है।"
+     },
+     "right": {
+      "en": "Every point on the halfway line is the same distance from both corners, so there are as many as there are points on that line.",
+      "hi": "बीच से जाती रेखा का हर बिंदु दोनों कोनों से बराबर दूरी पर है, इसलिए उतने बिंदु हैं जितने उस रेखा पर हैं।"
+     },
+     "why": {
+      "en": "The two corners are both ends of one side. Walking along the line that crosses that side at its middle keeps the distance to each corner equal the whole way, so the answer is a line, not a dot.",
+      "hi": "दोनों कोने एक ही भुजा के सिरे हैं। जिस रेखा वह भुजा को बीच से काटती है, उस पर चलते रहने पर दोनों कोनों की दूरी बराबर बनी रहती है, इसलिए जवाब रेखा है, बिंदु नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Equal arcs from two corners cross at points equally far from both.",
+       "hi": "दो कोनों से बराबर चाप उन बिंदुओं पर मिलते हैं जो दोनों से बराबर दूर हैं।"
+      },
+      {
+       "en": "Every such crossing lies on one straight line between the corners.",
+       "hi": "ऐसा हर मिलन कोनों के बीच की एक सीधी रेखा पर आता है।"
+      },
+      {
+       "en": "Only the part of the line inside the rectangle can be used.",
+       "hi": "रेखा का सिर्फ़ आयत के भीतर वाला भाग काम आ सकता है।"
+      },
+      {
+       "en": "Trying it with a compass on paper is how the puzzle is settled.",
+       "hi": "काग़ज़ पर परकार से कोशिश करना ही पहेली सुलझाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The bench can stand anywhere on the line that cuts the lawn's front side in half and runs straight back from it, and every point on that line is the same distance from both taps. The same pair of equal arcs answers the question for any two corners, and the arc crossing that is the same distance from all four corners is the centre, where the diagonals meet.",
+      "hi": "बेंच लॉन की सामने की भुजा को आधा काटकर सीधे पीछे जाती रेखा पर कहीं भी रखी जा सकती है, और उस रेखा का हर बिंदु दोनों नलों से बराबर दूरी पर है। बराबर चापों का यही जोड़ा किन्हीं भी दो कोनों के लिए जवाब देता है, और जो मिलन चारों कोनों से बराबर दूरी पर है वही केंद्र है, जहाँ विकर्ण मिलते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does a compass draw at a fixed opening?",
+       "hi": "परकार एक ही खुलाव पर क्या खींचती है?"
+      },
+      "options": [
+       {
+        "en": "An arc of one radius",
+        "hi": "एक ही त्रिज्या का चाप"
+       },
+       {
+        "en": "A straight line",
+        "hi": "सीधी रेखा"
+       },
+       {
+        "en": "A right angle",
+        "hi": "समकोण"
+       },
+       {
+        "en": "A rectangle",
+        "hi": "आयत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The opening is the radius.",
+        "hi": "खुलाव ही त्रिज्या है।"
+       },
+       {
+        "en": "Lines are drawn with a ruler.",
+        "hi": "रेखाएँ पट्टी से खींची जाती हैं।"
+       },
+       {
+        "en": "A set square gives right angles.",
+        "hi": "समकोण गुनिया देती है।"
+       },
+       {
+        "en": "A rectangle needs right angles and sides.",
+        "hi": "आयत के लिए समकोण और भुजाएँ चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Points the same distance from two corners lie where?",
+       "hi": "दो कोनों से बराबर दूरी के बिंदु कहाँ होते हैं?"
+      },
+      "options": [
+       {
+        "en": "At one single point",
+        "hi": "एक ही बिंदु पर"
+       },
+       {
+        "en": "In one corner",
+        "hi": "एक कोने में"
+       },
+       {
+        "en": "On one straight line",
+        "hi": "एक सीधी रेखा पर"
+       },
+       {
+        "en": "On a circle",
+        "hi": "एक वृत्त पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One point is only one distance.",
+        "hi": "एक बिंदु सिर्फ़ एक दूरी है।"
+       },
+       {
+        "en": "A corner is not equidistant from two corners.",
+        "hi": "कोना दो कोनों से बराबर दूरी पर नहीं होता।"
+       },
+       {
+        "en": "All the crossings fall on that line.",
+        "hi": "सारे मिलन उसी रेखा पर आते हैं।"
+       },
+       {
+        "en": "A circle keeps one distance from one point, not two.",
+        "hi": "वृत्त एक बिंदु से एक दूरी रखता है, दो से नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two corners are 10 cm apart. How far is the middle of that side from each corner?",
+       "hi": "दो कोने 10 सेमी दूर हैं। उस भुजा का बीच हर कोने से कितनी दूर?"
+      },
+      "options": [
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "2 cm",
+        "hi": "2 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 cm is double the side.",
+        "hi": "20 सेमी भुजा का दुगना है।"
+       },
+       {
+        "en": "2 cm does not split the side in half.",
+        "hi": "2 सेमी भुजा को आधा नहीं करता।"
+       },
+       {
+        "en": "10 ÷ 2 = 5.",
+        "hi": "10 ÷ 2 = 5।"
+       },
+       {
+        "en": "10 cm is the whole side.",
+        "hi": "10 सेमी पूरी भुजा है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Arcs of 6 cm from A and 6 cm from B cross above the side. What do you know about that crossing point?",
+       "hi": "A से 6 सेमी और B से 6 सेमी के चाप भुजा के ऊपर मिलते हैं। उस मिलन बिंदु के बारे में क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "It is 6 cm from both A and B",
+        "hi": "वह A और B दोनों से 6 सेमी दूर है"
+       },
+       {
+        "en": "It is 6 cm from A only, so the arc from B never reached it",
+        "hi": "वह सिर्फ़ A से 6 सेमी दूर है, इसलिए B का चाप वहाँ तक पहुँचा ही नहीं"
+       },
+       {
+        "en": "It is 3 cm from both, because the arcs were set to 3 cm",
+        "hi": "वह दोनों से 3 सेमी दूर है, क्योंकि चाप 3 सेमी पर खोले गए थे"
+       },
+       {
+        "en": "It is inside the corner A, because both arcs were drawn from that side",
+        "hi": "वह कोने A के भीतर है, क्योंकि दोनों चाप उसी भुजा से खींचे गए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each arc keeps its own radius from its own corner.",
+        "hi": "हर चाप अपने कोने से अपनी त्रिज्या रखता है।"
+       },
+       {
+        "en": "The arc from B also passes through it.",
+        "hi": "B से खींचा चाप भी उससे होकर जाता है।"
+       },
+       {
+        "en": "3 cm would need arcs of radius 3.",
+        "hi": "3 सेमी के लिए 3 त्रिज्या के चाप चाहिए।"
+       },
+       {
+        "en": "The crossing is away from the corners.",
+        "hi": "मिलन कोनों से दूर है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does only part of the equal-distance line count inside a rectangle?",
+       "hi": "आयत के भीतर बराबर दूरी की रेखा का सिर्फ़ कुछ भाग ही क्यों गिना जाता है?"
+      },
+      "options": [
+       {
+        "en": "The rest of the line is curved, so only the straight part is inside",
+        "hi": "रेखा का बाक़ी भाग घुमावदार है, इसलिए सिर्फ़ सीधा हिस्सा भीतर है"
+       },
+       {
+        "en": "The rest is not straight, so it cannot be measured with a ruler",
+        "hi": "बाक़ी सीधा नहीं है, इसलिए उसे पैमाने से नापा नहीं जा सकता"
+       },
+       {
+        "en": "The rest has no distance, because it is not joined to A or B",
+        "hi": "बाक़ी की कोई दूरी नहीं, क्योंकि वह A या B से जुड़ा ही नहीं"
+       },
+       {
+        "en": "The rest of the line lies outside the rectangle",
+        "hi": "रेखा का बाक़ी भाग आयत के बाहर है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The whole line is straight.",
+        "hi": "पूरी रेखा सीधी है।"
+       },
+       {
+        "en": "Straightness does not change along a line.",
+        "hi": "सीधापन रेखा पर नहीं बदलता।"
+       },
+       {
+        "en": "Every point has a distance from the corners.",
+        "hi": "हर बिंदु की कोनों से दूरी होती है।"
+       },
+       {
+        "en": "Points outside the shape cannot be used inside it.",
+        "hi": "आकृति के बाहर के बिंदु भीतर काम नहीं आते।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle is 6 cm wide. Arcs of 5 cm from the two bottom corners cross above the middle. How high above the side is the crossing?",
+       "hi": "आयत 6 सेमी चौड़ा है। दोनों नीचे के कोनों से 5 सेमी के चाप बीच के ऊपर मिलते हैं। मिलन भुजा से कितना ऊपर है?"
+      },
+      "options": [
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "1 cm",
+        "hi": "1 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 is half the side, not the height.",
+        "hi": "3 भुजा का आधा है, ऊँचाई नहीं।"
+       },
+       {
+        "en": "5 is the radius, along the arc, not straight up.",
+        "hi": "5 त्रिज्या है, चाप के साथ, सीधे ऊपर नहीं।"
+       },
+       {
+        "en": "1 cm is too small for a radius of 5.",
+        "hi": "5 की त्रिज्या के लिए 1 सेमी बहुत कम है।"
+       },
+       {
+        "en": "Half the side is 3, and 3, 4, 5 make a right-angled triangle.",
+        "hi": "भुजा का आधा 3 है, और 3, 4, 5 समकोण त्रिभुज बनाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A student marks one point 4 cm from A and 4 cm from B and says that is the only answer. What is the flaw?",
+       "hi": "एक विद्यार्थी A से 4 सेमी और B से 4 सेमी दूर एक बिंदु लगाकर कहता है कि यही अकेला जवाब है। ग़लती क्या है?"
+      },
+      "options": [
+       {
+        "en": "Other distances give other points on the same line",
+        "hi": "दूसरी दूरियाँ उसी रेखा पर दूसरे बिंदु देती हैं"
+       },
+       {
+        "en": "4 cm is not a distance, so the point could be anywhere on the page",
+        "hi": "4 सेमी दूरी नहीं है, इसलिए बिंदु काग़ज़ पर कहीं भी हो सकता है"
+       },
+       {
+        "en": "A and B are the same corner, so every point on the arc is an answer",
+        "hi": "A और B एक ही कोना हैं, इसलिए चाप का हर बिंदु उत्तर होगा"
+       },
+       {
+        "en": "Arcs cannot cross, so only one point can ever be marked from them",
+        "hi": "चाप मिल नहीं सकते, इसलिए उनसे सिर्फ़ एक ही बिंदु बन सकता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each radius gives its own crossing, so the answers form a line.",
+        "hi": "हर त्रिज्या अपना मिलन देती है, इसलिए जवाब एक रेखा बनाते हैं।"
+       },
+       {
+        "en": "Any length can be a distance.",
+        "hi": "कोई भी लंबाई दूरी हो सकती है।"
+       },
+       {
+        "en": "A and B are two different corners.",
+        "hi": "A और B दो अलग कोने हैं।"
+       },
+       {
+        "en": "Arcs cross all the time in constructions.",
+        "hi": "रचना में चाप अकसर मिलते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the first step of this exploration on paper?",
+       "hi": "काग़ज़ पर इस खोज का पहला कदम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Draw a rectangle and name two corners",
+        "hi": "आयत खींचकर दो कोनों के नाम रखना"
+       },
+       {
+        "en": "Draw a circle inside, so that the corners stay where they are",
+        "hi": "भीतर वृत्त खींचना, ताकि कोने अपनी जगह पर बने रहें"
+       },
+       {
+        "en": "Measure the diagonals, so that their crossing point is known first",
+        "hi": "विकर्ण नापना, ताकि उनका काटने वाला बिंदु पहले पता हो"
+       },
+       {
+        "en": "Colour the rectangle, so that the two named corners stand out",
+        "hi": "आयत रंगना, ताकि दोनों नाम वाले कोने अलग दिखें"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The corners come first because the distances are from them.",
+        "hi": "पहले कोने, क्योंकि दूरियाँ उन्हीं से हैं।"
+       },
+       {
+        "en": "The arcs come after the corners are named.",
+        "hi": "चाप कोने तय होने के बाद आते हैं।"
+       },
+       {
+        "en": "Diagonals are a later topic.",
+        "hi": "विकर्ण आगे का टॉपिक है।"
+       },
+       {
+        "en": "Colour changes nothing.",
+        "hi": "रंग कुछ नहीं बदलता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Exploring diagonals of rectangles and squares",
+    "hi": "आयत और वर्ग के विकर्ण"
+   },
+   "short": {
+    "en": "Diagonals",
+    "hi": "विकर्ण"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.5"
+   ],
+   "outcomes": [
+    {
+     "en": "I can say what a diagonal is and draw both diagonals of a rectangle or a square.",
+     "hi": "मैं बता सकता हूँ कि विकर्ण क्या है और आयत या वर्ग के दोनों विकर्ण खींच सकता हूँ।"
+    },
+    {
+     "en": "I can tell what the diagonals of a rectangle share and how a square's diagonals differ.",
+     "hi": "मैं बता सकता हूँ कि आयत के विकर्णों में क्या समान है और वर्ग के विकर्ण किस तरह अलग हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a line joining two corners that are not next to each other",
+      "hi": "दो ऐसे कोनों को जोड़ने वाली रेखा जो पास-पास नहीं हैं"
+     }
+    },
+    {
+     "en": "bisect",
+     "hi": "आधा काटना",
+     "gloss": {
+      "en": "to cut into two equal parts",
+      "hi": "दो बराबर भागों में काटना"
+     }
+    },
+    {
+     "en": "right angle",
+     "hi": "समकोण",
+     "gloss": {
+      "en": "a quarter turn, the corner of a page",
+      "hi": "चौथाई घुमाव, काग़ज़ का कोना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.2, where the corners and sides of these shapes were checked",
+      "hi": "टॉपिक 8.2, जहाँ इन आकृतियों के कोने और भुजाएँ जाँची गई थीं"
+     },
+     "item": {
+      "id": "t05-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many corners does a rectangle have?",
+       "hi": "आयत में कितने कोने होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Three",
+        "hi": "तीन"
+       },
+       {
+        "en": "Six",
+        "hi": "छह"
+       },
+       {
+        "en": "Four",
+        "hi": "चार"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Three corners make a triangle.",
+        "hi": "तीन कोने त्रिभुज बनाते हैं।"
+       },
+       {
+        "en": "Six corners belong to a hexagon.",
+        "hi": "छह कोने षट्भुज के होते हैं।"
+       },
+       {
+        "en": "A rectangle is a four-sided shape, so four corners.",
+        "hi": "आयत चार भुजाओं वाली आकृति है, इसलिए चार कोने।"
+       },
+       {
+        "en": "Two would be a line.",
+        "hi": "दो तो रेखा होती।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two picture frames hang on a wall. One is a long rectangle, one is a square. A helper checks each frame by measuring the two slanting lines from corner to corner.",
+      "hi": "दीवार पर दो तस्वीर के फ़्रेम टँगे हैं। एक लंबा आयत है, एक वर्ग। एक सहायक हर फ़्रेम को कोने से कोने तक जाती दो तिरछी रेखाएँ नापकर जाँचता है।"
+     },
+     "question": {
+      "en": "Why does measuring those two slanting lines tell him whether the frame is truly a rectangle?",
+      "hi": "वे दो तिरछी रेखाएँ नापकर उसे कैसे पता चल जाता है कि फ़्रेम सचमुच आयत है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Corner to far corner",
+      "hi": "कोने से सामने के कोने तक"
+     },
+     "plain": {
+      "en": "A diagonal joins two corners that are not next to each other. A rectangle has two diagonals and they are always equal in length and cut each other exactly in half.",
+      "hi": "विकर्ण उन दो कोनों को जोड़ता है जो पास-पास नहीं हैं। आयत के दो विकर्ण होते हैं और वे हमेशा बराबर लंबाई के होते हैं और एक-दूसरे को ठीक आधा काटते हैं।"
+     },
+     "body": [
+      {
+       "en": "Join the top left corner to the bottom right, then the top right to the bottom left. Those two lines are the diagonals, and each one crosses the whole shape.",
+       "hi": "ऊपर बाएँ कोने को नीचे दाएँ से जोड़ो, फिर ऊपर दाएँ को नीचे बाएँ से। यही दो रेखाएँ विकर्ण हैं, और हर एक पूरी आकृति को पार करती है।"
+      },
+      {
+       "en": "In a rectangle the two diagonals measure the same, whatever the sides are, and they meet at the very middle of the shape, each halving the other. This is why a frame with unequal diagonals has been built out of square.",
+       "hi": "आयत में दोनों विकर्ण बराबर नापते हैं, भुजाएँ कोई भी हों, और वे आकृति के ठीक बीच में मिलते हैं, हर एक दूसरे को आधा काटता है। इसीलिए जिस फ़्रेम के विकर्ण बराबर न हों वह टेढ़ा बना है।"
+      },
+      {
+       "en": "In a square the diagonals are equal too, and because all four sides match they also cross at right angles. In a long rectangle they cross at a slant, so the right angle belongs to the square alone.",
+       "hi": "वर्ग में भी विकर्ण बराबर होते हैं, और चारों भुजाएँ बराबर होने से वे समकोण पर भी मिलते हैं। लंबे आयत में वे तिरछे मिलते हैं, इसलिए समकोण सिर्फ़ वर्ग की बात है।"
+      }
+     ],
+     "board": {
+      "en": "diagonal joins opposite corners | a rectangle has two, equal, halving each other | a square's diagonals also cross at right angles",
+      "hi": "विकर्ण आमने-सामने के कोने जोड़ता है | आयत में दो, बराबर, एक-दूसरे को आधा काटते | वर्ग के विकर्ण समकोण पर भी मिलते हैं"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Equal in both, right angles only in the square",
+      "hi": "दोनों में बराबर, समकोण सिर्फ़ वर्ग में"
+     },
+     "svg": "<svg viewBox=\"0 0 360 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"232\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"26\" y=\"56\" width=\"130\" height=\"80\" fill=\"#f3e7cf\" stroke=\"#8a6a2a\" stroke-width=\"2.5\"/><line x1=\"26\" y1=\"56\" x2=\"156\" y2=\"136\" stroke=\"#2f6b57\" stroke-width=\"2\"/><line x1=\"156\" y1=\"56\" x2=\"26\" y2=\"136\" stroke=\"#2f6b57\" stroke-width=\"2\"/><circle cx=\"91\" cy=\"96\" r=\"3\" fill=\"#8a3a3a\"/><text data-t=\"d1\" x=\"91\" y=\"48\" font-size=\"11\" fill=\"#2f6b57\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"cross\" x=\"91\" y=\"152\" font-size=\"11\" fill=\"#8a3a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"rlab\" x=\"91\" y=\"172\" font-size=\"11\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><rect x=\"212\" y=\"56\" width=\"90\" height=\"90\" fill=\"#e6f0ea\" stroke=\"#2f6b57\" stroke-width=\"2.5\"/><line x1=\"212\" y1=\"56\" x2=\"302\" y2=\"146\" stroke=\"#2f6b57\" stroke-width=\"2\"/><line x1=\"302\" y1=\"56\" x2=\"212\" y2=\"146\" stroke=\"#2f6b57\" stroke-width=\"2\"/><path d=\"M257 96 L268 96 L268 101\" fill=\"none\" stroke=\"#a8802a\" stroke-width=\"1.8\"/><circle cx=\"257\" cy=\"101\" r=\"3\" fill=\"#8a3a3a\"/><text data-t=\"sq\" x=\"257\" y=\"162\" font-size=\"12\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"right\" x=\"300\" y=\"40\" font-size=\"11\" fill=\"#a8802a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"194\" font-size=\"12\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"216\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "diagonals of a rectangle and a square",
+       "hi": "आयत और वर्ग के विकर्ण"
+      },
+      "d1": {
+       "en": "diagonal",
+       "hi": "विकर्ण"
+      },
+      "cross": {
+       "en": "they bisect each other",
+       "hi": "वे एक-दूसरे को आधा काटते हैं"
+      },
+      "rlab": {
+       "en": "the two diagonals are equal",
+       "hi": "दोनों विकर्ण बराबर"
+      },
+      "sq": {
+       "en": "square",
+       "hi": "वर्ग"
+      },
+      "right": {
+       "en": "right angles",
+       "hi": "समकोण"
+      },
+      "note": {
+       "en": "in a square the diagonals cross at right angles",
+       "hi": "वर्ग में विकर्ण समकोण पर मिलते हैं"
+      },
+      "terms": {
+       "en": "diagonal, rectangle, square, right angle",
+       "hi": "विकर्ण, आयत, वर्ग, समकोण"
+      }
+     },
+     "caption": {
+      "en": "In the rectangle the two diagonals are the same length and they cut each other in half at the red point. In the square they are equal as well, and they cross at right angles. So equal diagonals prove a rectangle, while right-angled diagonals need a square.",
+      "hi": "आयत में दोनों विकर्ण एक ही लंबाई के हैं और लाल बिंदु पर एक-दूसरे को आधा काटते हैं। वर्ग में वे बराबर भी हैं और समकोण पर मिलते भी हैं। इसलिए बराबर विकर्ण आयत साबित करते हैं, समकोण पर मिलते विकर्ण वर्ग चाहते हैं।"
+     },
+     "alt": {
+      "en": "A long rectangle with both diagonals drawn crossing at its centre, beside a square with both diagonals and a small square mark where they cross.",
+      "hi": "एक लंबा आयत जिसके दोनों विकर्ण बीच में मिलते हैं, और उसके पास एक वर्ग जिसके दोनों विकर्णों के मिलन पर छोटा समकोण चिह्न है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch08-rect-diagonals",
+     "before": {
+      "en": "Predict whether making a rectangle longer changes the equality of its two diagonals.",
+      "hi": "अंदाज़ा लगाओ कि आयत को लंबा करने से उसके दोनों विकर्णों की बराबरी बदलती है या नहीं।"
+     },
+     "after": {
+      "en": "However far the side was stretched, the two diagonals stayed equal and kept halving each other, and the crossing point stayed in the middle. The right angle between them appeared only when the sides became equal.",
+      "hi": "भुजा जितनी भी खींची गई, दोनों विकर्ण बराबर रहे और एक-दूसरे को आधा काटते रहे, और मिलन बिंदु बीच में ही रहा। उनके बीच समकोण तभी आया जब भुजाएँ बराबर हुईं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rectangle's diagonals cross at a point 5 cm from each corner. How long is each diagonal?",
+      "hi": "आयत के विकर्ण ऐसे बिंदु पर मिलते हैं जो हर कोने से 5 सेमी दूर है। हर विकर्ण कितना लंबा है?"
+     },
+     "steps": [
+      {
+       "en": "The crossing point halves both diagonals, so each half is 5 cm.",
+       "hi": "मिलन बिंदु दोनों विकर्णों को आधा करता है, इसलिए हर आधा 5 सेमी है।"
+      },
+      {
+       "en": "A whole diagonal is two halves: 5 + 5 = 10 cm.",
+       "hi": "पूरा विकर्ण दो आधे हैं: 5 + 5 = 10 सेमी।"
+      },
+      {
+       "en": "Both diagonals are equal, so each measures 10 cm.",
+       "hi": "दोनों विकर्ण बराबर हैं, इसलिए हर एक 10 सेमी है।"
+      }
+     ],
+     "answer": {
+      "en": "10 cm each",
+      "hi": "हर एक 10 सेमी"
+     },
+     "faded": {
+      "problem": {
+       "en": "In a square, the diagonals cross 4 cm from each corner. How long is each diagonal?",
+       "hi": "एक वर्ग में विकर्ण हर कोने से 4 सेमी दूर मिलते हैं। हर विकर्ण कितना लंबा है?"
+      },
+      "shown": [
+       {
+        "en": "The crossing point halves each diagonal.",
+        "hi": "मिलन बिंदु हर विकर्ण को आधा करता है।"
+       },
+       {
+        "en": "Each half is 4 cm.",
+        "hi": "हर आधा 4 सेमी है।"
+       }
+      ],
+      "item": {
+       "id": "t05-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So how long is each whole diagonal?",
+        "hi": "तो हर पूरा विकर्ण कितना लंबा है?"
+       },
+       "options": [
+        {
+         "en": "8 cm",
+         "hi": "8 सेमी"
+        },
+        {
+         "en": "4 cm",
+         "hi": "4 सेमी"
+        },
+        {
+         "en": "16 cm",
+         "hi": "16 सेमी"
+        },
+        {
+         "en": "2 cm",
+         "hi": "2 सेमी"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "4 + 4 = 8.",
+         "hi": "4 + 4 = 8।"
+        },
+        {
+         "en": "4 cm is only half.",
+         "hi": "4 सेमी सिर्फ़ आधा है।"
+        },
+        {
+         "en": "16 cm is four halves.",
+         "hi": "16 सेमी चार आधे हैं।"
+        },
+        {
+         "en": "2 cm is half of a half.",
+         "hi": "2 सेमी आधे का आधा है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Compare the two diagonals with each other before comparing them with the sides.",
+      "hi": "विकर्णों की तुलना भुजाओं से पहले एक-दूसरे से करो।"
+     },
+     "item": {
+      "id": "t05-g",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A frame measures 12 cm one way across and 13 cm the other. What does that tell you?",
+       "hi": "एक फ़्रेम एक ओर से 12 सेमी और दूसरी ओर से 13 सेमी नापता है। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "Nothing can be said",
+        "hi": "कुछ नहीं कहा जा सकता"
+       },
+       {
+        "en": "It is not a rectangle",
+        "hi": "वह आयत नहीं है"
+       },
+       {
+        "en": "It is a square",
+        "hi": "वह वर्ग है"
+       },
+       {
+        "en": "It is a rectangle",
+        "hi": "वह आयत है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Unequal diagonals settle the question.",
+        "hi": "असमान विकर्ण सवाल तय कर देते हैं।"
+       },
+       {
+        "en": "A rectangle's diagonals must be equal, and 12 is not 13.",
+        "hi": "आयत के विकर्ण बराबर होने चाहिए, और 12, 13 नहीं है।"
+       },
+       {
+        "en": "A square's diagonals are equal too.",
+        "hi": "वर्ग के विकर्ण भी बराबर होते हैं।"
+       },
+       {
+        "en": "A rectangle needs equal diagonals.",
+        "hi": "आयत के लिए बराबर विकर्ण चाहिए।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A square's diagonals are longer than a rectangle's diagonals.",
+      "hi": "वर्ग के विकर्ण आयत के विकर्णों से लंबे होते हैं।"
+     },
+     "right": {
+      "en": "Length depends on the size of the shape, not on its name. What differs is the angle at which the diagonals cross.",
+      "hi": "लंबाई आकृति के नाप पर निर्भर है, नाम पर नहीं। फ़र्क़ उस कोण में है जिस पर विकर्ण मिलते हैं।"
+     },
+     "why": {
+      "en": "A small square has short diagonals and a big rectangle has long ones. What is always true is that within one rectangle the two diagonals are equal, and that a square's diagonals cross at right angles while a long rectangle's do not.",
+      "hi": "छोटे वर्ग के विकर्ण छोटे और बड़े आयत के लंबे होते हैं। जो हमेशा सच है वह यह कि एक ही आयत के दोनों विकर्ण बराबर हैं, और वर्ग के विकर्ण समकोण पर मिलते हैं जबकि लंबे आयत के नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A diagonal joins two corners that are not next to each other.",
+       "hi": "विकर्ण दो पास-पास न होने वाले कोनों को जोड़ता है।"
+      },
+      {
+       "en": "A rectangle has two diagonals, equal, cutting each other in half.",
+       "hi": "आयत के दो विकर्ण बराबर होते हैं और एक-दूसरे को आधा काटते हैं।"
+      },
+      {
+       "en": "A square's diagonals are also equal and cross at right angles.",
+       "hi": "वर्ग के विकर्ण भी बराबर हैं और समकोण पर मिलते हैं।"
+      },
+      {
+       "en": "Equal diagonals are how a frame is checked for being a true rectangle.",
+       "hi": "बराबर विकर्णों से ही फ़्रेम आयत होने की जाँच होती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "If the two slanting lines measure the same, the frame has four right angles and is a rectangle; if they differ, it has been pushed out of shape. That is why the helper measures across both ways instead of trusting the sides alone.",
+      "hi": "अगर दोनों तिरछी रेखाएँ बराबर नापें तो फ़्रेम के चारों कोने समकोण हैं और वह आयत है; अगर अलग हों तो वह टेढ़ा हो गया है। इसीलिए सहायक सिर्फ़ भुजाओं पर भरोसा करने के बजाय दोनों ओर से नापता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many diagonals does a rectangle have?",
+       "hi": "आयत में कितने विकर्ण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Three would repeat a corner.",
+        "hi": "तीन में कोई कोना दोहराया जाएगा।"
+       },
+       {
+        "en": "There are two pairs of opposite corners.",
+        "hi": "आमने-सामने के कोनों के दो जोड़े हैं।"
+       },
+       {
+        "en": "Four is the number of sides.",
+        "hi": "चार भुजाएँ हैं।"
+       },
+       {
+        "en": "One leaves a pair unjoined.",
+        "hi": "एक से एक जोड़ा छूट जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is true of the diagonals of every rectangle?",
+       "hi": "हर आयत के विकर्णों के बारे में क्या सच है?"
+      },
+      "options": [
+       {
+        "en": "They never meet",
+        "hi": "वे कभी नहीं मिलते"
+       },
+       {
+        "en": "They are parallel",
+        "hi": "वे समानांतर हैं"
+       },
+       {
+        "en": "They are equal in length",
+        "hi": "वे लंबाई में बराबर हैं"
+       },
+       {
+        "en": "They are unequal",
+        "hi": "वे असमान हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They always cross.",
+        "hi": "वे हमेशा मिलते हैं।"
+       },
+       {
+        "en": "Diagonals cannot be parallel.",
+        "hi": "विकर्ण समानांतर नहीं हो सकते।"
+       },
+       {
+        "en": "Equal diagonals are a property of rectangles.",
+        "hi": "बराबर विकर्ण आयत का गुण है।"
+       },
+       {
+        "en": "Unequal diagonals mean a lean.",
+        "hi": "असमान विकर्ण झुकाव दिखाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square's diagonals meet 6 cm from each corner. How long is each diagonal?",
+       "hi": "वर्ग के विकर्ण हर कोने से 6 सेमी दूर मिलते हैं। हर विकर्ण कितना लंबा?"
+      },
+      "options": [
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 cm is four halves.",
+        "hi": "24 सेमी चार आधे हैं।"
+       },
+       {
+        "en": "3 cm is half of a half.",
+        "hi": "3 सेमी आधे का आधा है।"
+       },
+       {
+        "en": "6 + 6 = 12.",
+        "hi": "6 + 6 = 12।"
+       },
+       {
+        "en": "6 cm is only half.",
+        "hi": "6 सेमी सिर्फ़ आधा है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A square's diagonals cross at what angle?",
+       "hi": "वर्ग के विकर्ण किस कोण पर मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "No angle at all",
+        "hi": "कोई कोण नहीं"
+       },
+       {
+        "en": "A right angle",
+        "hi": "समकोण"
+       },
+       {
+        "en": "An acute angle",
+        "hi": "न्यून कोण"
+       },
+       {
+        "en": "An obtuse angle",
+        "hi": "ओब्ट्यूस कोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Crossing lines always make angles.",
+        "hi": "मिलती रेखाएँ हमेशा कोण बनाती हैं।"
+       },
+       {
+        "en": "Equal sides make the diagonals cross at right angles.",
+        "hi": "बराबर भुजाएँ विकर्णों को समकोण पर मिलाती हैं।"
+       },
+       {
+        "en": "Acute would mean a different shape.",
+        "hi": "न्यून का मतलब दूसरी आकृति।"
+       },
+       {
+        "en": "Obtuse belongs to a long rectangle.",
+        "hi": "ओब्ट्यूस लंबे आयत का होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does it mean that the diagonals bisect each other?",
+       "hi": "विकर्ण एक-दूसरे को आधा काटते हैं, इसका क्या मतलब है?"
+      },
+      "options": [
+       {
+        "en": "They are parallel, so they never meet anywhere inside the rectangle",
+        "hi": "वे समानांतर हैं, इसलिए आयत के भीतर कहीं मिलते ही नहीं"
+       },
+       {
+        "en": "They cut the sides, so each side is split into two unequal pieces",
+        "hi": "वे भुजाएँ काटते हैं, इसलिए हर भुजा दो असमान हिस्सों में बँट जाती है"
+       },
+       {
+        "en": "Each one cuts the other into two equal parts",
+        "hi": "हर एक दूसरे को दो बराबर भागों में काटता है"
+       },
+       {
+        "en": "They are equal in length, so each one is the same as the other",
+        "hi": "वे लंबाई में बराबर हैं, इसलिए हर एक दूसरे जितना लंबा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Diagonals cross, so they are not parallel.",
+        "hi": "विकर्ण मिलते हैं, इसलिए समानांतर नहीं।"
+       },
+       {
+        "en": "They join corners, not sides.",
+        "hi": "वे कोने जोड़ते हैं, भुजाएँ नहीं।"
+       },
+       {
+        "en": "Bisect means cut in half.",
+        "hi": "आधा काटना यानी दो बराबर भाग।"
+       },
+       {
+        "en": "Being equal is a different fact.",
+        "hi": "बराबर होना अलग बात है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a rectangle, one diagonal is 15 cm. What is the other?",
+       "hi": "आयत में एक विकर्ण 15 सेमी है। दूसरा कितना?"
+      },
+      "options": [
+       {
+        "en": "15 cm",
+        "hi": "15 सेमी"
+       },
+       {
+        "en": "30 cm",
+        "hi": "30 सेमी"
+       },
+       {
+        "en": "7.5 cm",
+        "hi": "7.5 सेमी"
+       },
+       {
+        "en": "It cannot be known",
+        "hi": "पता नहीं चल सकता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Diagonals of a rectangle are equal.",
+        "hi": "आयत के विकर्ण बराबर होते हैं।"
+       },
+       {
+        "en": "30 cm is double.",
+        "hi": "30 सेमी दुगना है।"
+       },
+       {
+        "en": "7.5 cm is half.",
+        "hi": "7.5 सेमी आधा है।"
+       },
+       {
+        "en": "The rectangle fixes both diagonals.",
+        "hi": "आयत दोनों विकर्ण तय करता है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A square's diagonal is 20 cm and it is halved at the crossing. How far is the crossing from a corner?",
+       "hi": "वर्ग का विकर्ण 20 सेमी है और मिलन पर आधा होता है। मिलन कोने से कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "40 cm is double.",
+        "hi": "40 सेमी दुगना है।"
+       },
+       {
+        "en": "5 cm is a quarter.",
+        "hi": "5 सेमी चौथाई है।"
+       },
+       {
+        "en": "20 ÷ 2 = 10.",
+        "hi": "20 ÷ 2 = 10।"
+       },
+       {
+        "en": "20 cm is the whole diagonal.",
+        "hi": "20 सेमी पूरा विकर्ण है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which shape has diagonals that cross at right angles?",
+       "hi": "किस आकृति के विकर्ण समकोण पर मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "No shape",
+        "hi": "कोई आकृति नहीं"
+       },
+       {
+        "en": "A square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "A long rectangle",
+        "hi": "लंबा आयत"
+       },
+       {
+        "en": "Any rectangle",
+        "hi": "कोई भी आयत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The square does it.",
+        "hi": "वर्ग ऐसा करता है।"
+       },
+       {
+        "en": "Equal sides give right-angled diagonals.",
+        "hi": "बराबर भुजाएँ समकोण वाले विकर्ण देती हैं।"
+       },
+       {
+        "en": "A long rectangle's diagonals cross at a slant.",
+        "hi": "लंबे आयत के विकर्ण तिरछे मिलते हैं।"
+       },
+       {
+        "en": "Only when the sides are equal.",
+        "hi": "सिर्फ़ तब जब भुजाएँ बराबर हों।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Points equidistant from two given points",
+    "hi": "दो दिए हुए बिंदुओं से बराबर दूरी के बिंदु"
+   },
+   "short": {
+    "en": "Equidistant points",
+    "hi": "बराबर दूरी के बिंदु"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.6"
+   ],
+   "outcomes": [
+    {
+     "en": "I can draw the line on which every point is the same distance from two given points.",
+     "hi": "मैं वह रेखा खींच सकता हूँ जिसका हर बिंदु दो दिए हुए बिंदुओं से बराबर दूरी पर हो।"
+    },
+    {
+     "en": "I can use that line to place a point that is equally far from two places.",
+     "hi": "मैं उस रेखा से ऐसा बिंदु रख सकता हूँ जो दो जगहों से बराबर दूर हो।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "midpoint",
+     "hi": "मध्य बिंदु",
+     "gloss": {
+      "en": "the point exactly halfway between two points",
+      "hi": "दो बिंदुओं के ठीक बीच वाला बिंदु"
+     }
+    },
+    {
+     "en": "perpendicular",
+     "hi": "लंब",
+     "gloss": {
+      "en": "meeting another line at a right angle",
+      "hi": "दूसरी रेखा से समकोण पर मिलना"
+     }
+    },
+    {
+     "en": "perpendicular bisector",
+     "hi": "लंब समद्विभाजक",
+     "gloss": {
+      "en": "the line that cuts a segment in half at a right angle",
+      "hi": "जो रेखा किसी खंड को समकोण पर आधा काटती है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 8.4, where equal arcs found points the same distance from two corners",
+      "hi": "टॉपिक 8.4, जहाँ बराबर चापों ने दो कोनों से बराबर दूरी के बिंदु ढूँढे थे"
+     },
+     "item": {
+      "id": "t06-r",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Where do points the same distance from two corners lie?",
+       "hi": "दो कोनों से बराबर दूरी के बिंदु कहाँ होते हैं?"
+      },
+      "options": [
+       {
+        "en": "At one point",
+        "hi": "एक बिंदु पर"
+       },
+       {
+        "en": "Nowhere",
+        "hi": "कहीं नहीं"
+       },
+       {
+        "en": "On one straight line",
+        "hi": "एक सीधी रेखा पर"
+       },
+       {
+        "en": "On a circle",
+        "hi": "एक वृत्त पर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There are many such points, not one.",
+        "hi": "ऐसे बिंदु एक नहीं, बहुत हैं।"
+       },
+       {
+        "en": "They do exist.",
+        "hi": "वे होते हैं।"
+       },
+       {
+        "en": "The exploration found a line of them.",
+        "hi": "खोज में वे एक रेखा पर मिले।"
+       },
+       {
+        "en": "A circle keeps one distance from one point only.",
+        "hi": "वृत्त एक ही बिंदु से एक दूरी रखता है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two friends live at opposite ends of a lane. They want to meet at a place where each walks exactly the same distance, and they want every such place, not just one.",
+      "hi": "दो दोस्त एक गली के दो सिरों पर रहते हैं। वे ऐसी जगह मिलना चाहते हैं जहाँ दोनों को ठीक बराबर चलना पड़े, और वे ऐसी सारी जगहें चाहते हैं, सिर्फ़ एक नहीं।"
+     },
+     "question": {
+      "en": "Which line on the map holds every meeting place that is equally far from both homes?",
+      "hi": "नक़्शे पर कौन-सी रेखा ऐसी हर मिलने की जगह रखती है जो दोनों घरों से बराबर दूर है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cut the line in half, then stand up straight",
+      "hi": "रेखा को आधा काटो, फिर सीधे खड़े हो जाओ"
+     },
+     "plain": {
+      "en": "Find the midpoint of the two points, then draw the line through it at a right angle. Every point on that line is the same distance from the two given points, and no other point is.",
+      "hi": "दोनों बिंदुओं का मध्य बिंदु ढूँढो, फिर उससे समकोण पर रेखा खींचो। उस रेखा का हर बिंदु दिए हुए दोनों बिंदुओं से बराबर दूरी पर है, और कोई दूसरा बिंदु नहीं।"
+     },
+     "body": [
+      {
+       "en": "The midpoint is exactly halfway, so it is already the same distance from both points. Everything else has to be worked out from there.",
+       "hi": "मध्य बिंदु ठीक बीच में है, इसलिए वह पहले से दोनों बिंदुओं से बराबर दूरी पर है। बाकी सब वहीं से निकालना है।"
+      },
+      {
+       "en": "Raise a line at right angles through the midpoint. Take any point on it and join it to both given points: the two joins are mirror images, so the distances match. Slide the point up or down the line and they still match.",
+       "hi": "मध्य बिंदु से समकोण पर रेखा खड़ी करो। उस पर कोई बिंदु लेकर दोनों दिए हुए बिंदुओं से जोड़ो: दोनों जोड़ एक-दूसरे के प्रतिबिंब हैं, इसलिए दूरियाँ बराबर हैं। बिंदु को रेखा पर ऊपर-नीचे खिसकाओ, वे फिर भी बराबर रहती हैं।"
+      },
+      {
+       "en": "This line is called the perpendicular bisector: perpendicular because it meets at a right angle, bisector because it cuts the segment in half. With a compass, equal arcs from the two points cross on it, which is how it is drawn.",
+       "hi": "इस रेखा को लंब समद्विभाजक कहते हैं: लंब क्योंकि वह समकोण पर मिलती है, समद्विभाजक क्योंकि वह खंड को आधा काटती है। परकार से दोनों बिंदुओं से बराबर चाप इसी पर मिलते हैं, और इसी तरह यह खींची जाती है।"
+      }
+     ],
+     "board": {
+      "en": "midpoint first | a right angle through it | every point on that line is equally far from both | no other point is",
+      "hi": "पहले मध्य बिंदु | उससे समकोण पर रेखा | उस रेखा का हर बिंदु दोनों से बराबर दूर | कोई दूसरा बिंदु नहीं"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The line of equal walking",
+      "hi": "बराबर चलने की रेखा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 254\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"254\" fill=\"#fbf7ef\"/><text data-t=\"head\" x=\"180\" y=\"22\" font-size=\"15\" fill=\"#3a3226\" text-anchor=\"middle\" font-weight=\"700\"></text><line x1=\"60\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#2f6b57\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"150\" r=\"4.5\" fill=\"#1f4a3a\"/><circle cx=\"300\" cy=\"150\" r=\"4.5\" fill=\"#1f4a3a\"/><text data-t=\"A\" x=\"48\" y=\"168\" font-size=\"13\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"700\"></text><text data-t=\"B\" x=\"312\" y=\"168\" font-size=\"13\" fill=\"#1f4a3a\" text-anchor=\"middle\" font-weight=\"700\"></text><circle cx=\"180\" cy=\"150\" r=\"3.5\" fill=\"#8a3a3a\"/><text data-t=\"mid\" x=\"180\" y=\"168\" font-size=\"11\" fill=\"#8a3a3a\" text-anchor=\"middle\" font-weight=\"400\"></text><line x1=\"180\" y1=\"44\" x2=\"180\" y2=\"196\" stroke=\"#a8802a\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><path d=\"M180 138 L192 138 L192 150\" fill=\"none\" stroke=\"#a8802a\" stroke-width=\"1.8\"/><circle cx=\"180\" cy=\"86\" r=\"4\" fill=\"#8a3a3a\"/><circle cx=\"180\" cy=\"118\" r=\"4\" fill=\"#8a3a3a\"/><line x1=\"60\" y1=\"150\" x2=\"180\" y2=\"86\" stroke=\"#2f6b57\" stroke-width=\"1.4\"/><line x1=\"300\" y1=\"150\" x2=\"180\" y2=\"86\" stroke=\"#2f6b57\" stroke-width=\"1.4\"/><text data-t=\"eq\" x=\"100\" y=\"62\" font-size=\"11\" fill=\"#2f6b57\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"perp\" x=\"258\" y=\"42\" font-size=\"11\" fill=\"#a8802a\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"note\" x=\"180\" y=\"216\" font-size=\"12\" fill=\"#6b5d47\" text-anchor=\"middle\" font-weight=\"400\"></text><text data-t=\"terms\" x=\"180\" y=\"238\" font-size=\"12\" fill=\"#8a7a5f\" text-anchor=\"middle\" font-weight=\"400\"></text></svg>",
+     "texts": {
+      "head": {
+       "en": "the line of points equally far from A and B",
+       "hi": "A और B से बराबर दूरी वाले बिंदुओं की रेखा"
+      },
+      "A": {
+       "en": "point A",
+       "hi": "बिंदु A"
+      },
+      "B": {
+       "en": "point B",
+       "hi": "बिंदु B"
+      },
+      "mid": {
+       "en": "midpoint",
+       "hi": "मध्य बिंदु"
+      },
+      "eq": {
+       "en": "equal distances",
+       "hi": "बराबर दूरियाँ"
+      },
+      "perp": {
+       "en": "perpendicular bisector",
+       "hi": "लंब समद्विभाजक"
+      },
+      "note": {
+       "en": "every point on it is the same distance from A and from B",
+       "hi": "उसका हर बिंदु A और B से बराबर दूरी पर है"
+      },
+      "terms": {
+       "en": "point, midpoint, perpendicular, distance",
+       "hi": "बिंदु, मध्य बिंदु, लंब, दूरी"
+      }
+     },
+     "caption": {
+      "en": "A and B are the two homes. The midpoint is exactly halfway, and the dashed line stands at a right angle to AB through that midpoint. The two marked points on it are each the same distance from A as from B, which is why the line itself is every possible meeting place.",
+      "hi": "A और B दोनों घर हैं। मध्य बिंदु ठीक बीच में है, और बिंदुदार रेखा उसी मध्य बिंदु से AB पर समकोण पर खड़ी है। उस पर लगे दोनों बिंदु A से उतनी ही दूर हैं जितने B से, इसीलिए वह पूरी रेखा हर मुमकिन मिलने की जगह है।"
+     },
+     "alt": {
+      "en": "A segment AB with its midpoint marked, a dashed perpendicular line through the midpoint, and two points on that line each joined to A and to B.",
+      "hi": "खंड AB जिसका मध्य बिंदु अंकित है, मध्य बिंदु से जाती बिंदुदार लंब रेखा, और उस रेखा पर दो बिंदु जो A और B दोनों से जुड़े हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c06-mathematics-fegp1-ch08-equidistant",
+     "before": {
+      "en": "Predict where the two points that are equally far from A and B will fall when the distance is made bigger.",
+      "hi": "अंदाज़ा लगाओ कि दूरी बढ़ाने पर A और B से बराबर दूरी वाले दोनों बिंदु कहाँ पड़ेंगे।"
+     },
+     "after": {
+      "en": "Every radius put its two crossings on the same upright line through the middle, so the meeting places were a line, not a pair of spots. The line stayed at right angles to AB however the radius changed.",
+      "hi": "हर त्रिज्या ने अपने दोनों मिलन उसी मध्य से जाती खड़ी रेखा पर रखे, इसलिए मिलने की जगहें एक रेखा थीं, दो टुकड़े नहीं। त्रिज्या बदलने पर भी रेखा AB पर समकोण पर ही रही।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A and B are 10 cm apart. How far is the midpoint from each, and where does the perpendicular bisector cross AB?",
+      "hi": "A और B में 10 सेमी की दूरी है। मध्य बिंदु हर एक से कितनी दूर है, और लंब समद्विभाजक AB को कहाँ काटता है?"
+     },
+     "steps": [
+      {
+       "en": "The midpoint halves AB, so it is 10 ÷ 2 = 5 cm from each point.",
+       "hi": "मध्य बिंदु AB को आधा करता है, इसलिए वह हर बिंदु से 10 ÷ 2 = 5 सेमी दूर है।"
+      },
+      {
+       "en": "The perpendicular bisector passes through that midpoint.",
+       "hi": "लंब समद्विभाजक उसी मध्य बिंदु से जाता है।"
+      },
+      {
+       "en": "So it crosses AB at 5 cm from A and 5 cm from B, at a right angle.",
+       "hi": "इसलिए वह AB को A से 5 सेमी और B से 5 सेमी पर समकोण पर काटता है।"
+      }
+     ],
+     "answer": {
+      "en": "5 cm from each; it crosses at the midpoint",
+      "hi": "हर एक से 5 सेमी; वह मध्य बिंदु पर काटता है"
+     },
+     "faded": {
+      "problem": {
+       "en": "A and B are 14 cm apart. How far is the midpoint from A?",
+       "hi": "A और B में 14 सेमी की दूरी है। मध्य बिंदु A से कितनी दूर है?"
+      },
+      "shown": [
+       {
+        "en": "The midpoint is exactly halfway.",
+        "hi": "मध्य बिंदु ठीक बीच में है।"
+       },
+       {
+        "en": "Half of the segment is one of two equal parts.",
+        "hi": "खंड का आधा दो बराबर भागों में से एक है।"
+       }
+      ],
+      "item": {
+       "id": "t06-wf",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So how far is the midpoint from A?",
+        "hi": "तो मध्य बिंदु A से कितनी दूर है?"
+       },
+       "options": [
+        {
+         "en": "3.5 cm",
+         "hi": "3.5 सेमी"
+        },
+        {
+         "en": "7 cm",
+         "hi": "7 सेमी"
+        },
+        {
+         "en": "14 cm",
+         "hi": "14 सेमी"
+        },
+        {
+         "en": "28 cm",
+         "hi": "28 सेमी"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "3.5 cm is a quarter of the segment.",
+         "hi": "3.5 सेमी खंड का चौथाई है।"
+        },
+        {
+         "en": "14 ÷ 2 = 7.",
+         "hi": "14 ÷ 2 = 7।"
+        },
+        {
+         "en": "14 cm is the whole segment.",
+         "hi": "14 सेमी पूरा खंड है।"
+        },
+        {
+         "en": "28 cm is double the segment.",
+         "hi": "28 सेमी खंड का दुगना है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "hint": {
+      "en": "Two things make this line: the halfway point, and a right angle through it.",
+      "hi": "इस रेखा के लिए दो चीज़ें चाहिए: आधे का बिंदु, और उससे समकोण।"
+     },
+     "item": {
+      "id": "t06-g",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which two facts together describe the perpendicular bisector of AB?",
+       "hi": "AB के लंब समद्विभाजक को कौन-सी दो बातें मिलकर बताती हैं?"
+      },
+      "options": [
+       {
+        "en": "It passes through the midpoint and meets AB at a right angle",
+        "hi": "वह मध्य बिंदु से जाती है और AB से समकोण पर मिलती है"
+       },
+       {
+        "en": "It passes through A and B, so it is the same line as the side AB",
+        "hi": "वह A और B से जाती है, इसलिए वह भुजा AB जैसी ही रेखा है"
+       },
+       {
+        "en": "It is parallel to AB, so it never comes near the middle of the side",
+        "hi": "वह AB के समानांतर है, इसलिए भुजा के बीच के पास कभी नहीं आती"
+       },
+       {
+        "en": "It is as long as AB, so it stops exactly at the two corners of the side",
+        "hi": "वह AB जितनी लंबी है, इसलिए वह भुजा के दोनों कोनों पर ही रुकती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Midpoint and right angle are both needed.",
+        "hi": "मध्य बिंदु और समकोण दोनों चाहिए।"
+       },
+       {
+        "en": "A line through A and B is AB itself.",
+        "hi": "A और B से जाती रेखा तो AB ही है।"
+       },
+       {
+        "en": "A parallel line never meets AB.",
+        "hi": "समानांतर रेखा AB से नहीं मिलती।"
+       },
+       {
+        "en": "Length is not part of the description.",
+        "hi": "लंबाई इस परिभाषा का भाग नहीं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A point on the perpendicular bisector is twice as far from A as from B.",
+      "hi": "लंब समद्विभाजक का बिंदु A से B की तुलना में दुगनी दूरी पर है।"
+     },
+     "right": {
+      "en": "It is the same distance from A as from B, and that distance can be any size.",
+      "hi": "वह A से उतनी ही दूर है जितना B से, और वह दूरी कितनी भी हो सकती है।"
+     },
+     "why": {
+      "en": "The two joins are mirror images of each other, so they must be equal. The distance grows as the point moves away from AB, but it grows for both sides together, so the point stays equally far from A and from B.",
+      "hi": "दोनों जोड़ एक-दूसरे के प्रतिबिंब हैं, इसलिए बराबर ही होंगे। बिंदु AB से दूर जाने पर दूरी बढ़ती है, पर दोनों ओर साथ-साथ बढ़ती है, इसलिए बिंदु A और B से बराबर दूरी पर बना रहता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The midpoint of two points is equally far from both.",
+       "hi": "दो बिंदुओं का मध्य बिंदु दोनों से बराबर दूरी पर है।"
+      },
+      {
+       "en": "The perpendicular bisector passes through the midpoint at a right angle.",
+       "hi": "लंब समद्विभाजक मध्य बिंदु से समकोण पर जाता है।"
+      },
+      {
+       "en": "Every point on it is equally far from the two given points, and no other point is.",
+       "hi": "उसका हर बिंदु दोनों दिए हुए बिंदुओं से बराबर दूर है, और कोई दूसरा नहीं।"
+      },
+      {
+       "en": "Equal arcs from the two points cross on this line, which is how it is drawn.",
+       "hi": "दोनों बिंदुओं से बराबर चाप इसी रेखा पर मिलते हैं, इसी तरह यह खींची जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The meeting place is any point on the line that cuts the lane in half and stands at a right angle to it. Every point on that line is the same walk from both homes, and the two friends can choose whichever one suits them.",
+      "hi": "मिलने की जगह वह रेखा है जो गली को आधा काटती है और उस पर समकोण पर खड़ी है; उसका हर बिंदु दोनों घरों से बराबर चलने की दूरी पर है, और दोनों दोस्त उसमें से कोई भी जगह चुन सकते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the midpoint of two points?",
+       "hi": "दो बिंदुओं का मध्य बिंदु क्या है?"
+      },
+      "options": [
+       {
+        "en": "Either of the two points, because both are already marked",
+        "hi": "दोनों में से कोई एक बिंदु, क्योंकि दोनों पहले से बने हैं"
+       },
+       {
+        "en": "A point far away, because distance is measured from the ends",
+        "hi": "दूर का कोई बिंदु, क्योंकि दूरी सिरों से नापी जाती है"
+       },
+       {
+        "en": "A circle round them, because every point on it is the same distance",
+        "hi": "उनके चारों ओर का वृत्त, क्योंकि उसका हर बिंदु बराबर दूरी पर है"
+       },
+       {
+        "en": "The point exactly halfway between them",
+        "hi": "उनके ठीक बीच वाला बिंदु"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The midpoint is a third point between them.",
+        "hi": "मध्य बिंदु उनके बीच तीसरा बिंदु है।"
+       },
+       {
+        "en": "Distance does not make a midpoint.",
+        "hi": "दूरी से मध्य बिंदु नहीं बनता।"
+       },
+       {
+        "en": "A circle is not a point.",
+        "hi": "वृत्त बिंदु नहीं है।"
+       },
+       {
+        "en": "Halfway is what midpoint means.",
+        "hi": "आधा यानी मध्य बिंदु।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "At what angle does the perpendicular bisector meet the segment?",
+       "hi": "लंब समद्विभाजक खंड से किस कोण पर मिलता है?"
+      },
+      "options": [
+       {
+        "en": "An obtuse angle",
+        "hi": "ओब्ट्यूस कोण"
+       },
+       {
+        "en": "It does not meet it",
+        "hi": "वह उससे मिलता ही नहीं"
+       },
+       {
+        "en": "A right angle",
+        "hi": "समकोण"
+       },
+       {
+        "en": "An acute angle",
+        "hi": "न्यून कोण"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "An obtuse angle would slant it the other way.",
+        "hi": "ओब्ट्यूस कोण दूसरी ओर तिरछा करेगा।"
+       },
+       {
+        "en": "It crosses the segment at its midpoint.",
+        "hi": "वह खंड को उसके मध्य बिंदु पर काटता है।"
+       },
+       {
+        "en": "Perpendicular means a right angle.",
+        "hi": "लंब का मतलब समकोण।"
+       },
+       {
+        "en": "An acute angle would slant it.",
+        "hi": "न्यून कोण उसे तिरछा कर देगा।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A and B are 20 cm apart. How far is the midpoint from B?",
+       "hi": "A और B में 20 सेमी है। मध्य बिंदु B से कितनी दूर?"
+      },
+      "options": [
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "40 cm is double.",
+        "hi": "40 सेमी दुगना है।"
+       },
+       {
+        "en": "5 cm is a quarter.",
+        "hi": "5 सेमी चौथाई है।"
+       },
+       {
+        "en": "20 ÷ 2 = 10.",
+        "hi": "20 ÷ 2 = 10।"
+       },
+       {
+        "en": "20 cm is the whole distance.",
+        "hi": "20 सेमी पूरी दूरी है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A point is 9 cm from A and 9 cm from B. Where is it?",
+       "hi": "एक बिंदु A से 9 सेमी और B से 9 सेमी दूर है। वह कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "On AB but not at the midpoint, so it leans towards one of the corners",
+        "hi": "AB पर, पर मध्य बिंदु पर नहीं, इसलिए वह एक कोने की ओर झुका है"
+       },
+       {
+        "en": "Nowhere near AB, because the two distances are measured from different corners",
+        "hi": "AB के पास भी नहीं, क्योंकि दोनों दूरियाँ अलग-अलग कोनों से नापी गई हैं"
+       },
+       {
+        "en": "On the perpendicular bisector of AB",
+        "hi": "AB के लंब समद्विभाजक पर"
+       },
+       {
+        "en": "At the midpoint, because 9 cm is half of the distance between A and B",
+        "hi": "मध्य बिंदु पर, क्योंकि 9 सेमी, A और B के बीच की दूरी का आधा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A point on AB has unequal distances unless it is the midpoint.",
+        "hi": "AB पर का बिंदु मध्य के अलावा असमान दूरी पर होता है।"
+       },
+       {
+        "en": "It is equal distances from both, which the line describes.",
+        "hi": "वह दोनों से बराबर दूरी पर है, यही रेखा बताती है।"
+       },
+       {
+        "en": "Equal distances put it on that line.",
+        "hi": "बराबर दूरियाँ उसे उसी रेखा पर लाती हैं।"
+       },
+       {
+        "en": "The midpoint is only the case when the distance is half of AB.",
+        "hi": "मध्य बिंदु तभी जब दूरी AB की आधी हो।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does every point on the perpendicular bisector have equal distances to A and B?",
+       "hi": "लंब समद्विभाजक के हर बिंदु की A और B से दूरी बराबर क्यों होती है?"
+      },
+      "options": [
+       {
+        "en": "Because the line is dashed, so the two halves are drawn separately",
+        "hi": "क्योंकि रेखा बिंदुदार है, इसलिए दोनों आधे अलग-अलग बनाए गए हैं"
+       },
+       {
+        "en": "The two joins are mirror images across the line",
+        "hi": "दोनों जोड़ रेखा के दोनों ओर प्रतिबिंब हैं"
+       },
+       {
+        "en": "Because the line is long, so it reaches past both of the corners",
+        "hi": "क्योंकि रेखा लंबी है, इसलिए वह दोनों कोनों से आगे तक जाती है"
+       },
+       {
+        "en": "Because A and B are far apart, so the two distances grow together",
+        "hi": "क्योंकि A और B दूर हैं, इसलिए दोनों दूरियाँ साथ-साथ बढ़ती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "How it is drawn does not change the geometry.",
+        "hi": "खींचने का तरीक़ा ज्यामिति नहीं बदलता।"
+       },
+       {
+        "en": "Mirror images are equal in length.",
+        "hi": "प्रतिबिंब बराबर लंबाई के होते हैं।"
+       },
+       {
+        "en": "Length does not create equal distances.",
+        "hi": "लंबाई से बराबर दूरी नहीं बनती।"
+       },
+       {
+        "en": "The gap between A and B is separate from this.",
+        "hi": "A और B का फ़ासला इससे अलग बात है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A and B are 8 cm apart and a point on the bisector is 5 cm from A. How far is it from B?",
+       "hi": "A और B में 8 सेमी है और समद्विभाजक पर एक बिंदु A से 5 सेमी दूर है। वह B से कितनी दूर?"
+      },
+      "options": [
+       {
+        "en": "13 cm",
+        "hi": "13 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "13 cm adds the two distances.",
+        "hi": "13 सेमी दोनों दूरियाँ जोड़ता है।"
+       },
+       {
+        "en": "Points on the bisector are equally far from both.",
+        "hi": "समद्विभाजक के बिंदु दोनों से बराबर दूर होते हैं।"
+       },
+       {
+        "en": "3 cm is half of 8 minus something, which does not apply.",
+        "hi": "3 सेमी 8 के आधे से घटाकर, जो यहाँ लागू नहीं।"
+       },
+       {
+        "en": "8 cm is the distance between A and B.",
+        "hi": "8 सेमी A और B के बीच की दूरी है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A point is 6 cm from A and 7 cm from B. Is it on the perpendicular bisector?",
+       "hi": "एक बिंदु A से 6 सेमी और B से 7 सेमी दूर है। क्या वह लंब समद्विभाजक पर है?"
+      },
+      "options": [
+       {
+        "en": "No, the distances are not equal",
+        "hi": "नहीं, दूरियाँ बराबर नहीं हैं"
+       },
+       {
+        "en": "Yes, because it is close to both",
+        "hi": "हाँ, क्योंकि वह दोनों के पास है"
+       },
+       {
+        "en": "Yes, if A and B are far apart from each other",
+        "hi": "हाँ, अगर A और B एक-दूसरे से दूर हों"
+       },
+       {
+        "en": "It cannot be decided from the two distances alone",
+        "hi": "सिर्फ़ दो दूरियों से तय नहीं किया जा सकता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "The line needs equal distances, and 6 is not 7.",
+        "hi": "रेखा के लिए बराबर दूरी चाहिए, और 6, 7 नहीं है।"
+       },
+       {
+        "en": "Being close is not being equal.",
+        "hi": "पास होना बराबर होना नहीं।"
+       },
+       {
+        "en": "The gap between A and B does not change this.",
+        "hi": "A और B का फ़ासला इसे नहीं बदलता।"
+       },
+       {
+        "en": "Unequal distances settle it at once.",
+        "hi": "असमान दूरियाँ तुरंत तय कर देती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How is the perpendicular bisector drawn with a compass?",
+       "hi": "परकार से लंब समद्विभाजक कैसे खींचा जाता है?"
+      },
+      "options": [
+       {
+        "en": "A circle round A, so every point on it is the same distance from A",
+        "hi": "A के चारों ओर वृत्त, इसलिए उसका हर बिंदु A से बराबर दूरी पर है"
+       },
+       {
+        "en": "A line from A to B, so the middle of the side is already marked",
+        "hi": "A से B तक रेखा, इसलिए भुजा का बीच पहले से चिह्नित है"
+       },
+       {
+        "en": "Equal arcs from A and from B; join where they cross",
+        "hi": "A और B से बराबर चाप; जहाँ मिलें वहाँ जोड़ो"
+       },
+       {
+        "en": "One arc from A only, because one centre is enough to fix the line",
+        "hi": "सिर्फ़ A से एक चाप, क्योंकि रेखा तय करने के लिए एक केंद्र काफ़ी है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A circle marks one distance from one point.",
+        "hi": "वृत्त एक बिंदु से एक दूरी अंकित करता है।"
+       },
+       {
+        "en": "That line is AB itself.",
+        "hi": "वह रेखा तो AB ही है।"
+       },
+       {
+        "en": "The two crossings of equal arcs both lie on it.",
+        "hi": "बराबर चापों के दोनों मिलन उसी पर होते हैं।"
+       },
+       {
+        "en": "One arc gives one distance only.",
+        "hi": "एक चाप सिर्फ़ एक दूरी देता है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "All points on a circle are at what distance from its centre?",
+     "hi": "वृत्त के सब बिंदु उसके केंद्र से कितनी दूरी पर होते हैं?"
+    },
+    "options": [
+     {
+      "en": "Different distances",
+      "hi": "अलग-अलग दूरी पर"
+     },
+     {
+      "en": "Twice the radius",
+      "hi": "त्रिज्या के दुगने पर"
+     },
+     {
+      "en": "No distance",
+      "hi": "कोई दूरी नहीं"
+     },
+     {
+      "en": "The same distance",
+      "hi": "बराबर दूरी पर"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The compass keeps the same opening.",
+      "hi": "परकार का खुलाव एक ही रहता है।"
+     },
+     {
+      "en": "Twice the radius would be outside the circle.",
+      "hi": "दुगनी त्रिज्या वृत्त के बाहर होगी।"
+     },
+     {
+      "en": "Every point is some distance from the centre.",
+      "hi": "हर बिंदु केंद्र से कुछ दूरी पर है।"
+     },
+     {
+      "en": "One radius fixes the distance for every point.",
+      "hi": "एक त्रिज्या हर बिंदु की दूरी तय करती है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A table top has opposite sides equal. A carpenter finds that its two diagonals are also equal. What has he shown?",
+     "hi": "एक मेज़ की सतह की आमने-सामने भुजाएँ बराबर हैं। बढ़ई को उसके दोनों विकर्ण भी बराबर मिलते हैं। उसने क्या साबित किया?"
+    },
+    "options": [
+     {
+      "en": "Its corners are right angles, so the top is a rectangle",
+      "hi": "उसके कोने समकोण हैं, इसलिए सतह आयत है"
+     },
+     {
+      "en": "The top is a square, because equal diagonals only appear in squares",
+      "hi": "सतह वर्ग है, क्योंकि बराबर विकर्ण सिर्फ़ वर्ग में होते हैं"
+     },
+     {
+      "en": "All four sides are equal, because both diagonals came out the same",
+      "hi": "चारों भुजाएँ बराबर हैं, क्योंकि दोनों विकर्ण एक जैसे निकले"
+     },
+     {
+      "en": "Nothing about the corners, because only lengths were measured here",
+      "hi": "कोनों के बारे में कुछ नहीं, क्योंकि यहाँ सिर्फ़ लंबाइयाँ नापी गईं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Equal opposite sides and equal diagonals make a rectangle.",
+      "hi": "बराबर आमने-सामने भुजाएँ और बराबर विकर्ण मिलकर आयत बनाते हैं।"
+     },
+     {
+      "en": "A square also needs four equal sides, which he did not measure.",
+      "hi": "वर्ग के लिए चार बराबर भुजाएँ भी चाहिए, जो उसने नहीं नापीं।"
+     },
+     {
+      "en": "Only opposite sides are known to be equal.",
+      "hi": "सिर्फ़ आमने-सामने भुजाएँ बराबर पता हैं।"
+     },
+     {
+      "en": "With opposite sides equal, the diagonals do decide the corners.",
+      "hi": "आमने-सामने भुजाएँ बराबर हों तो विकर्ण कोने तय करते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A square is built on a side of 9 cm. How long is each upright line?",
+     "hi": "9 सेमी की भुजा पर वर्ग बनाया गया। हर खड़ी रेखा कितनी लंबी?"
+    },
+    "options": [
+     {
+      "en": "Any length",
+      "hi": "कोई भी लंबाई"
+     },
+     {
+      "en": "9 cm",
+      "hi": "9 सेमी"
+     },
+     {
+      "en": "18 cm",
+      "hi": "18 सेमी"
+     },
+     {
+      "en": "4.5 cm",
+      "hi": "4.5 सेमी"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The square fixes every side.",
+      "hi": "वर्ग हर भुजा तय करता है।"
+     },
+     {
+      "en": "All sides of a square are equal.",
+      "hi": "वर्ग की सारी भुजाएँ बराबर हैं।"
+     },
+     {
+      "en": "18 cm is double the side.",
+      "hi": "18 सेमी भुजा का दुगना है।"
+     },
+     {
+      "en": "4.5 cm is half the side.",
+      "hi": "4.5 सेमी भुजा का आधा है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which instrument gives a right angle in a construction?",
+     "hi": "रचना में कौन-सा यंत्र समकोण देता है?"
+    },
+    "options": [
+     {
+      "en": "A pencil",
+      "hi": "पेंसिल"
+     },
+     {
+      "en": "A compass alone",
+      "hi": "अकेली परकार"
+     },
+     {
+      "en": "A set square",
+      "hi": "गुनिया"
+     },
+     {
+      "en": "A ruler",
+      "hi": "पट्टी"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The pencil only draws.",
+      "hi": "पेंसिल सिर्फ़ खींचती है।"
+     },
+     {
+      "en": "A compass draws arcs.",
+      "hi": "परकार चाप खींचती है।"
+     },
+     {
+      "en": "The set square carries a right angle.",
+      "hi": "गुनिया में समकोण होता है।"
+     },
+     {
+      "en": "The ruler measures length.",
+      "hi": "पट्टी लंबाई नापती है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A and B are 16 cm apart. How far is the midpoint from A?",
+     "hi": "A और B में 16 सेमी है। मध्य बिंदु A से कितनी दूर?"
+    },
+    "options": [
+     {
+      "en": "16 cm",
+      "hi": "16 सेमी"
+     },
+     {
+      "en": "32 cm",
+      "hi": "32 सेमी"
+     },
+     {
+      "en": "4 cm",
+      "hi": "4 सेमी"
+     },
+     {
+      "en": "8 cm",
+      "hi": "8 सेमी"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "16 cm is the whole distance.",
+      "hi": "16 सेमी पूरी दूरी है।"
+     },
+     {
+      "en": "32 cm is double.",
+      "hi": "32 सेमी दुगना है।"
+     },
+     {
+      "en": "4 cm is a quarter.",
+      "hi": "4 सेमी चौथाई है।"
+     },
+     {
+      "en": "16 ÷ 2 = 8.",
+      "hi": "16 ÷ 2 = 8।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A shape has four right angles and sides 7 cm, 4 cm, 7 cm, 4 cm taken in order. What is it?",
+     "hi": "एक आकृति के चार समकोण और भुजाएँ क्रम से 7, 4, 7, 4 सेमी हैं। वह क्या है?"
+    },
+    "options": [
+     {
+      "en": "A square",
+      "hi": "वर्ग"
+     },
+     {
+      "en": "Neither, the sides do not face each other equally",
+      "hi": "दोनों नहीं, आमने-सामने की भुजाएँ बराबर नहीं"
+     },
+     {
+      "en": "A triangle",
+      "hi": "त्रिभुज"
+     },
+     {
+      "en": "A rectangle",
+      "hi": "आयत"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A square needs all four sides equal.",
+      "hi": "वर्ग में चारों भुजाएँ बराबर चाहिए।"
+     },
+     {
+      "en": "The facing sides do match here: 7 with 7 and 4 with 4.",
+      "hi": "यहाँ आमने-सामने की भुजाएँ मिलती हैं: 7 से 7 और 4 से 4।"
+     },
+     {
+      "en": "It has four sides, not three.",
+      "hi": "उसकी चार भुजाएँ हैं, तीन नहीं।"
+     },
+     {
+      "en": "Opposite sides are equal and corners are right angles.",
+      "hi": "आमने-सामने की भुजाएँ बराबर और कोने समकोण।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A flag is a square. What is true where its two diagonals meet?",
+     "hi": "एक झंडा वर्गाकार है। उसके दोनों विकर्ण जहाँ मिलते हैं वहाँ क्या सच है?"
+    },
+    "options": [
+     {
+      "en": "They meet at a right angle",
+      "hi": "वे समकोण पर मिलते हैं"
+     },
+     {
+      "en": "They meet at 45 degrees, the same angle they make with each side",
+      "hi": "वे 45 अंश पर मिलते हैं, यानी हर भुजा से बनने वाला कोण"
+     },
+     {
+      "en": "They do not meet, because a square's diagonals stay parallel",
+      "hi": "वे मिलते ही नहीं, क्योंकि वर्ग के विकर्ण समानांतर रहते हैं"
+     },
+     {
+      "en": "They meet at 60 degrees, the angle of a triangle's corner",
+      "hi": "वे 60 अंश पर मिलते हैं, जो त्रिभुज के कोने का कोण है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Equal sides make a square's diagonals cross at right angles.",
+      "hi": "बराबर भुजाएँ वर्ग के विकर्णों को समकोण पर मिलाती हैं।"
+     },
+     {
+      "en": "45 degrees is the angle each diagonal makes with a side, not with the other.",
+      "hi": "45 अंश हर विकर्ण का भुजा से कोण है, दूसरे विकर्ण से नहीं।"
+     },
+     {
+      "en": "Diagonals of a square always meet at its centre.",
+      "hi": "वर्ग के विकर्ण हमेशा केंद्र पर मिलते हैं।"
+     },
+     {
+      "en": "60 degrees belongs to a triangle's corner, not here.",
+      "hi": "60 अंश त्रिभुज के कोने का है, यहाँ नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A square's diagonals meet 9 cm from each corner. How long is each diagonal?",
+     "hi": "वर्ग के विकर्ण हर कोने से 9 सेमी दूर मिलते हैं। हर विकर्ण कितना लंबा?"
+    },
+    "options": [
+     {
+      "en": "9 cm",
+      "hi": "9 सेमी"
+     },
+     {
+      "en": "36 cm",
+      "hi": "36 सेमी"
+     },
+     {
+      "en": "4.5 cm",
+      "hi": "4.5 सेमी"
+     },
+     {
+      "en": "18 cm",
+      "hi": "18 सेमी"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "9 cm is only half.",
+      "hi": "9 सेमी सिर्फ़ आधा है।"
+     },
+     {
+      "en": "36 cm is four halves.",
+      "hi": "36 सेमी चार आधे हैं।"
+     },
+     {
+      "en": "4.5 cm is half of a half.",
+      "hi": "4.5 सेमी आधे का आधा है।"
+     },
+     {
+      "en": "9 + 9 = 18.",
+      "hi": "9 + 9 = 18।"
+     }
+    ]
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the perpendicular bisector of AB?",
+     "hi": "AB का लंब समद्विभाजक क्या है?"
+    },
+    "options": [
+     {
+      "en": "A circle round AB, so every point on it is equally far from both",
+      "hi": "AB के चारों ओर वृत्त, इसलिए उसका हर बिंदु दोनों से बराबर दूर है"
+     },
+     {
+      "en": "The line through AB's midpoint at a right angle to AB",
+      "hi": "AB के मध्य बिंदु से AB पर समकोण पर जाती रेखा"
+     },
+     {
+      "en": "The line AB itself, because it already joins the two points",
+      "hi": "रेखा AB ख़ुद, क्योंकि वह दोनों बिंदुओं को पहले से जोड़ती है"
+     },
+     {
+      "en": "Any line through A, because A is one of the two given points",
+      "hi": "A से जाती कोई रेखा, क्योंकि A दिए गए दो बिंदुओं में से एक है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A circle is not a line.",
+      "hi": "वृत्त रेखा नहीं है।"
+     },
+     {
+      "en": "Midpoint plus right angle describes it exactly.",
+      "hi": "मध्य बिंदु और समकोण इसे ठीक बताते हैं।"
+     },
+     {
+      "en": "AB joins the two points; the bisector crosses it.",
+      "hi": "AB दोनों बिंदुओं को जोड़ती है; समद्विभाजक उसे काटता है।"
+     },
+     {
+      "en": "A line through A is not equidistant from A and B.",
+      "hi": "A से जाती रेखा A और B से बराबर दूरी पर नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A point is 5 cm from A and 5 cm from B, and A and B are 10 cm apart. What is the point?",
+     "hi": "एक बिंदु A से 5 सेमी और B से 5 सेमी दूर है, और A और B में 10 सेमी है। वह बिंदु क्या है?"
+    },
+    "options": [
+     {
+      "en": "A corner of a square",
+      "hi": "वर्ग का कोना"
+     },
+     {
+      "en": "A point far from AB",
+      "hi": "AB से दूर बिंदु"
+     },
+     {
+      "en": "Point A itself",
+      "hi": "बिंदु A ख़ुद"
+     },
+     {
+      "en": "The midpoint of AB",
+      "hi": "AB का मध्य बिंदु"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No square is described here.",
+      "hi": "यहाँ कोई वर्ग नहीं बताया गया।"
+     },
+     {
+      "en": "Far from AB would be more than 5 cm from each.",
+      "hi": "AB से दूर होने पर हर एक से 5 सेमी से ज़्यादा होता।"
+     },
+     {
+      "en": "A is 0 cm from itself and 10 from B.",
+      "hi": "A अपने से 0 सेमी और B से 10 सेमी दूर है।"
+     },
+     {
+      "en": "Half of 10 is 5, so the point sits on AB halfway.",
+      "hi": "10 का आधा 5 है, इसलिए बिंदु AB पर आधे पर है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rectangle is 11 cm by 3 cm. What is the total length of its four sides?",
+     "hi": "एक आयत 11 सेमी × 3 सेमी है। चारों भुजाओं की कुल लंबाई?"
+    },
+    "options": [
+     {
+      "en": "28 cm",
+      "hi": "28 सेमी"
+     },
+     {
+      "en": "33 cm",
+      "hi": "33 सेमी"
+     },
+     {
+      "en": "14 cm",
+      "hi": "14 सेमी"
+     },
+     {
+      "en": "22 cm",
+      "hi": "22 सेमी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "11 + 3 + 11 + 3 = 28.",
+      "hi": "11 + 3 + 11 + 3 = 28।"
+     },
+     {
+      "en": "33 is 11 × 3, an area.",
+      "hi": "33 यानी 11 × 3, क्षेत्रफल।"
+     },
+     {
+      "en": "14 is only two sides.",
+      "hi": "14 सिर्फ़ दो भुजाएँ हैं।"
+     },
+     {
+      "en": "22 adds the long sides only.",
+      "hi": "22 में सिर्फ़ लंबी भुजाएँ जोड़ी गईं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why must the corners be checked at the end of a construction?",
+     "hi": "रचना के अंत में कोने जाँचने क्यों चाहिए?"
+    },
+    "options": [
+     {
+      "en": "The pencil may be blunt, so a side can come out slightly short",
+      "hi": "पेंसिल कुंद हो सकती है, इसलिए कोई भुजा थोड़ी छोटी आ सकती है"
+     },
+     {
+      "en": "The paper may be small, so the last side may not fit on it",
+      "hi": "काग़ज़ छोटा हो सकता है, इसलिए आख़िरी भुजा उस पर न बैठे"
+     },
+     {
+      "en": "Checking is not needed, because equal sides already fix the shape",
+      "hi": "जाँच की ज़रूरत नहीं, क्योंकि बराबर भुजाएँ आकृति तय कर देती हैं"
+     },
+     {
+      "en": "Equal sides alone can still lean",
+      "hi": "सिर्फ़ बराबर भुजाएँ झुकी हो सकती हैं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A blunt pencil makes lines rough, not corners wrong.",
+      "hi": "कुंद पेंसिल रेखा खुरदरी करती है, कोने ग़लत नहीं।"
+     },
+     {
+      "en": "Paper size does not change angles.",
+      "hi": "काग़ज़ का नाप कोण नहीं बदलता।"
+     },
+     {
+      "en": "A construction is only proved by checking it.",
+      "hi": "रचना जाँचने से ही साबित होती है।"
+     },
+     {
+      "en": "A four-sided shape with equal sides can be pushed into a diamond.",
+      "hi": "बराबर भुजाओं वाली चार भुजाओं की आकृति हीरे में धकेली जा सकती है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Two points are the same distance from A and from B. Where do they both lie?",
+     "hi": "दो बिंदु A और B दोनों से बराबर दूरी पर हैं। वे दोनों कहाँ होते हैं?"
+    },
+    "options": [
+     {
+      "en": "At the same place, because both are the same distance from A",
+      "hi": "एक ही जगह, क्योंकि दोनों A से बराबर दूरी पर हैं"
+     },
+     {
+      "en": "On the perpendicular bisector of AB",
+      "hi": "AB के लंब समद्विभाजक पर"
+     },
+     {
+      "en": "On AB, because the distances are measured along the side AB",
+      "hi": "AB पर, क्योंकि दूरियाँ भुजा AB के साथ नापी जाती हैं"
+     },
+     {
+      "en": "Inside a circle round A, because both are the same distance from it",
+      "hi": "A के चारों ओर वृत्त के भीतर, क्योंकि दोनों उससे बराबर दूरी पर हैं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "They are two different points on the same line.",
+      "hi": "वे उसी रेखा पर दो अलग बिंदु हैं।"
+     },
+     {
+      "en": "Every point equally far from both lies on that line.",
+      "hi": "दोनों से बराबर दूर हर बिंदु उसी रेखा पर है।"
+     },
+     {
+      "en": "A point on AB is equally far only at the midpoint.",
+      "hi": "AB पर का बिंदु मध्य पर ही बराबर दूर होता है।"
+     },
+     {
+      "en": "A circle round A does not fix the distance to B.",
+      "hi": "A के चारों ओर वृत्त B की दूरी तय नहीं करता।"
+     }
+    ]
+   },
+   {
+    "id": "test-c1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A carpenter makes a frame 9 cm by 5 cm. She measures the two diagonals and both come out 10.3 cm.",
+     "hi": "एक बढ़ई 9 सेमी × 5 सेमी का फ़्रेम बनाती है। वे दोनों विकर्ण नापती हैं और दोनों 10.3 सेमी निकलते हैं।"
+    },
+    "parts": [
+     {
+      "id": "test-c1a",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the bottom side is 9 cm, how long is the top side of a true rectangle?",
+       "hi": "अगर नीचे की भुजा 9 सेमी है, तो सच्चे आयत की ऊपर की भुजा कितनी?"
+      },
+      "options": [
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "18 cm",
+        "hi": "18 सेमी"
+       },
+       {
+        "en": "10.3 cm",
+        "hi": "10.3 सेमी"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "5 cm is the other side.",
+        "hi": "5 सेमी दूसरी भुजा है।"
+       },
+       {
+        "en": "18 cm is double.",
+        "hi": "18 सेमी दुगना है।"
+       },
+       {
+        "en": "10.3 cm is the diagonal.",
+        "hi": "10.3 सेमी विकर्ण है।"
+       },
+       {
+        "en": "Opposite sides of a rectangle are equal.",
+        "hi": "आयत की आमने-सामने की भुजाएँ बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "test-c1b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What do the two equal diagonals tell her about the frame?",
+       "hi": "दोनों बराबर विकर्ण फ़्रेम के बारे में क्या बताते हैं?"
+      },
+      "options": [
+       {
+        "en": "Its corners are right angles, so it is a rectangle",
+        "hi": "उसके कोने समकोण हैं, इसलिए वह आयत है"
+       },
+       {
+        "en": "It is a square, because equal diagonals only fit a square frame",
+        "hi": "वह वर्ग है, क्योंकि बराबर विकर्ण सिर्फ़ वर्गाकार फ़्रेम में बैठते हैं"
+       },
+       {
+        "en": "Its sides are all equal, because both diagonals measured the same",
+        "hi": "उसकी सब भुजाएँ बराबर हैं, क्योंकि दोनों विकर्ण एक जैसे नापे गए"
+       },
+       {
+        "en": "Nothing about the corners, because only lengths were measured here",
+        "hi": "कोनों के बारे में कुछ नहीं, क्योंकि यहाँ सिर्फ़ लंबाइयाँ नापी गईं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Equal diagonals are the mark of a rectangle.",
+        "hi": "बराबर विकर्ण आयत की पहचान हैं।"
+       },
+       {
+        "en": "A square also needs four equal sides.",
+        "hi": "वर्ग में चारों भुजाएँ बराबर भी चाहिए।"
+       },
+       {
+        "en": "The sides are 9 and 5, which differ.",
+        "hi": "भुजाएँ 9 और 5 हैं, जो अलग हैं।"
+       },
+       {
+        "en": "The diagonals decide the corners.",
+        "hi": "विकर्ण कोने तय करते हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c2",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A square is built on a side of 6 cm with a ruler and a set square.",
+     "hi": "पट्टी और गुनिया से 6 सेमी की भुजा पर वर्ग बनाया जाता है।"
+    },
+    "parts": [
+     {
+      "id": "test-c2a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How long is each upright line marked in the construction?",
+       "hi": "रचना में खींची गई हर खड़ी रेखा कितनी लंबी है?"
+      },
+      "options": [
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 सेमी"
+       },
+       {
+        "en": "Any length",
+        "hi": "कोई भी लंबाई"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "12 cm is double.",
+        "hi": "12 सेमी दुगना है।"
+       },
+       {
+        "en": "3 cm is half.",
+        "hi": "3 सेमी आधा है।"
+       },
+       {
+        "en": "The given side fixes them.",
+        "hi": "दी गई भुजा उन्हें तय करती है।"
+       },
+       {
+        "en": "Every side of the square equals the given side.",
+        "hi": "वर्ग की हर भुजा दी गई भुजा के बराबर है।"
+       }
+      ]
+     },
+     {
+      "id": "test-c2b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What is the total length of all four sides?",
+       "hi": "चारों भुजाओं की कुल लंबाई कितनी?"
+      },
+      "options": [
+       {
+        "en": "36 cm",
+        "hi": "36 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "18 cm",
+        "hi": "18 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "36 is 6 × 6, an area.",
+        "hi": "36 यानी 6 × 6, क्षेत्रफल।"
+       },
+       {
+        "en": "12 is two sides.",
+        "hi": "12 दो भुजाएँ हैं।"
+       },
+       {
+        "en": "18 is three sides.",
+        "hi": "18 तीन भुजाएँ हैं।"
+       },
+       {
+        "en": "4 × 6 = 24.",
+        "hi": "4 × 6 = 24।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c3",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A and B are 12 cm apart. Arcs of radius 7 cm drawn from A and from B cross at a point P.",
+     "hi": "A और B में 12 सेमी है। A और B से 7 सेमी त्रिज्या के चाप एक बिंदु P पर मिलते हैं।"
+    },
+    "parts": [
+     {
+      "id": "test-c3a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is P from B?",
+       "hi": "P, B से कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 cm is not the arc radius.",
+        "hi": "5 सेमी चाप की त्रिज्या नहीं।"
+       },
+       {
+        "en": "14 cm is double the radius.",
+        "hi": "14 सेमी त्रिज्या का दुगना है।"
+       },
+       {
+        "en": "The arc from B was drawn with radius 7.",
+        "hi": "B से चाप 7 त्रिज्या से खींचा गया।"
+       },
+       {
+        "en": "12 cm is the distance between A and B.",
+        "hi": "12 सेमी A और B के बीच की दूरी है।"
+       }
+      ]
+     },
+     {
+      "id": "test-c3b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What can be said about P?",
+       "hi": "P के बारे में क्या कहा जा सकता है?"
+      },
+      "options": [
+       {
+        "en": "It is the midpoint, because it is the same distance from both",
+        "hi": "वह मध्य बिंदु है, क्योंकि वह दोनों से बराबर दूरी पर है"
+       },
+       {
+        "en": "It is 12 cm from both, because AB is 12 cm long in the drawing",
+        "hi": "वह दोनों से 12 सेमी दूर है, क्योंकि चित्र में AB 12 सेमी लंबी है"
+       },
+       {
+        "en": "It lies on the perpendicular bisector of AB",
+        "hi": "वह AB के लंब समद्विभाजक पर है"
+       },
+       {
+        "en": "It lies on AB, because equal distances keep it on the side",
+        "hi": "वह AB पर है, क्योंकि बराबर दूरियाँ उसे भुजा पर रखती हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The midpoint is 6 cm from each, not 7.",
+        "hi": "मध्य बिंदु हर एक से 6 सेमी दूर है, 7 नहीं।"
+       },
+       {
+        "en": "It is 7 cm from each.",
+        "hi": "वह हर एक से 7 सेमी दूर है।"
+       },
+       {
+        "en": "Equal distances put it on that line.",
+        "hi": "बराबर दूरियाँ उसे उसी रेखा पर लाती हैं।"
+       },
+       {
+        "en": "On AB the distances would differ unless it were the midpoint.",
+        "hi": "AB पर दूरियाँ अलग होतीं, मध्य के अलावा।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-c4",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A rectangular lawn has taps at corners A and B, which are 16 cm apart on the drawing. The gardener wants a bench equally far from both taps.",
+     "hi": "एक आयताकार लॉन के कोने A और B पर नल हैं, जो चित्र में 16 सेमी दूर हैं। माली बेंच ऐसी जगह चाहती है जो दोनों नलों से बराबर दूरी पर हो।"
+    },
+    "parts": [
+     {
+      "id": "test-c4a",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far from A is the midpoint of AB?",
+       "hi": "AB का मध्य बिंदु A से कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "16 cm",
+        "hi": "16 सेमी"
+       },
+       {
+        "en": "32 cm",
+        "hi": "32 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "16 cm is the whole side.",
+        "hi": "16 सेमी पूरी भुजा है।"
+       },
+       {
+        "en": "32 cm is double.",
+        "hi": "32 सेमी दुगना है।"
+       },
+       {
+        "en": "4 cm is a quarter.",
+        "hi": "4 सेमी चौथाई है।"
+       },
+       {
+        "en": "16 ÷ 2 = 8.",
+        "hi": "16 ÷ 2 = 8।"
+       }
+      ]
+     },
+     {
+      "id": "test-c4b",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Where may the bench stand?",
+       "hi": "बेंच कहाँ रखी जा सकती है?"
+      },
+      "options": [
+       {
+        "en": "Only at corner A, because A is one of the two fixed points marked in the lawn and B is the other",
+        "hi": "सिर्फ़ कोना A पर, क्योंकि A लॉन के दो तय बिंदुओं में से एक है और दूसरा B है"
+       },
+       {
+        "en": "Anywhere in the lawn, because every point in the lawn is the same distance from corner A",
+        "hi": "लॉन में कहीं भी, क्योंकि लॉन का हर बिंदु कोना A से उतनी ही दूरी पर है जितनी B से नहीं"
+       },
+       {
+        "en": "Anywhere on the line through the midpoint at a right angle to AB, inside the lawn",
+        "hi": "AB के मध्य बिंदु से AB पर समकोण पर जाती रेखा पर, लॉन के भीतर कहीं भी"
+       },
+       {
+        "en": "Only at the midpoint, because that is the one point level with both corners of the lawn",
+        "hi": "सिर्फ़ मध्य बिंदु पर, क्योंकि वही एक बिंदु लॉन के दोनों कोनों से बराबर दूरी पर है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A is 0 cm from itself and 16 from B.",
+        "hi": "A अपने से 0 और B से 16 सेमी दूर है।"
+       },
+       {
+        "en": "Other points are nearer one tap than the other.",
+        "hi": "बाकी बिंदु एक नल के ज़्यादा पास हैं।"
+       },
+       {
+        "en": "Every point on that line is equally far from both taps.",
+        "hi": "उस रेखा का हर बिंदु दोनों नलों से बराबर दूर है।"
+       },
+       {
+        "en": "The midpoint is only one of many such points.",
+        "hi": "मध्य बिंदु ऐसे कई बिंदुओं में से एक है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Why do equal diagonals show that a frame is a true rectangle?",
+     "hi": "बराबर विकर्ण कैसे बताते हैं कि फ़्रेम सच्चा आयत है?"
+    },
+    "model": {
+     "en": "In a rectangle the two diagonals are always equal, so a frame whose diagonals measure the same has not been pushed out of square and its four corners are right angles. If one diagonal were longer, the frame would be leaning.",
+     "hi": "आयत में दोनों विकर्ण हमेशा बराबर होते हैं, इसलिए जिस फ़्रेम के विकर्ण बराबर नापें वह टेढ़ा नहीं हुआ और उसके चारों कोने समकोण हैं। अगर एक विकर्ण लंबा होता तो फ़्रेम झुका हुआ होता।"
+    },
+    "rubric": [
+     {
+      "en": "Says the diagonals of a rectangle are equal.",
+      "hi": "कहता है कि आयत के विकर्ण बराबर होते हैं।"
+     },
+     {
+      "en": "Links unequal diagonals to a leaning frame or corners that are not right angles.",
+      "hi": "असमान विकर्णों को झुके फ़्रेम या समकोण न होने से जोड़ता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-s2",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 3,
+    "q": {
+     "en": "Describe how to construct a square on a given side of 5 cm.",
+     "hi": "5 सेमी की दी गई भुजा पर वर्ग बनाने का तरीक़ा बताओ।"
+    },
+    "model": {
+     "en": "Draw the side AB of 5 cm with a ruler. At A and at B raise a right angle with the set square. Mark 5 cm up each upright line, join the two marks, and check that the top side is 5 cm and that all four corners are right angles.",
+     "hi": "पट्टी से 5 सेमी की भुजा AB खींचो। A और B पर गुनिया से समकोण खड़ा करो। दोनों खड़ी रेखाओं पर 5 सेमी ऊपर निशान लगाओ, दोनों निशान जोड़ो, और जाँचो कि ऊपर की भुजा 5 सेमी है और चारों कोने समकोण हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Draws the given side and names it.",
+      "hi": "दी गई भुजा खींचता है और उसका नाम देता है।"
+     },
+     {
+      "en": "Raises a right angle at both ends with a set square.",
+      "hi": "दोनों सिरों पर गुनिया से समकोण खड़ा करता है।"
+     },
+     {
+      "en": "Marks the same length on both uprights and joins them, then checks.",
+      "hi": "दोनों खड़ी रेखाओं पर वही लंबाई नापकर जोड़ता है, फिर जाँचता है।"
+     }
+    ]
+   },
+   {
+    "id": "test-s3",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "What is the perpendicular bisector of AB, and how is it drawn with a compass?",
+     "hi": "AB का लंब समद्विभाजक क्या है, और परकार से वह कैसे खींचा जाता है?"
+    },
+    "model": {
+     "en": "It is the line that passes through the midpoint of AB at a right angle, and every point on it is the same distance from A and from B. To draw it, take equal arcs from A and from B; they cross at two points, and the line joining those two crossings is the perpendicular bisector.",
+     "hi": "वह रेखा जो AB के मध्य बिंदु से समकोण पर जाती है, और उसका हर बिंदु A और B से बराबर दूरी पर है। इसे खींचने के लिए A और B से बराबर चाप लो; वे दो बिंदुओं पर मिलते हैं, और उन दोनों मिलन बिंदुओं को जोड़ने वाली रेखा ही लंब समद्विभाजक है।"
+    },
+    "rubric": [
+     {
+      "en": "Defines it as the line through the midpoint at a right angle.",
+      "hi": "इसे मध्य बिंदु से समकोण पर जाती रेखा बताता है।"
+     },
+     {
+      "en": "Says equal arcs from A and B give two crossings that are joined.",
+      "hi": "कहता है कि A और B से बराबर चाप दो मिलन देते हैं जिन्हें जोड़ा जाता है।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "fegp108"
+ }
+}
