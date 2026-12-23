@@ -1,6 +1,5 @@
 import { indiaDate } from '@/lib/time/india';
 import { subjectsOfClass, type Stream, type Subject } from './subjects';
-import { bookSubjects } from '@/lib/contracts/reader-books';
 
 // The family's read of NetCyberAI's syllabus catalog (M1-4, docs/family-app/10 §4.3): for a standalone family, the
 // version of a board, class and subject that is released to everyone for the current academic year, as plain data.
@@ -83,6 +82,5 @@ export async function publishedSubjects(db: FamilyDb, q: { board: string; classL
 // stream's subjects.
 export async function classSubjects(db: FamilyDb, q: { board: string; classLevel: number; stream?: Stream | null; today?: string }): Promise<Subject[]> {
   if (q.classLevel <= 0) return [];
-  // A subject the reader has a book for counts too, so its chapters can be opened (Sanskrit had no tab, 22 Dec 2026).
-  return subjectsOfClass(q.classLevel, [...(await publishedSubjects(db, q)), ...bookSubjects(q.board, q.classLevel)], q.board, q.stream);
+  return subjectsOfClass(q.classLevel, await publishedSubjects(db, q), q.board, q.stream);
 }
