@@ -7,20 +7,39 @@
  "topics": [
   {
    "n": "11.1",
-   "title": "Telling the three voices apart",
+   "title": "कर्तृवाच्य: the doer is प्रधान",
    "labs": [
     "c10-sanskrit-jsab1-ch11-identify"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab111 p84, p85"
   },
   {
    "n": "11.2",
-   "title": "Changing to karma and bhava voice",
+   "title": "कर्मवाच्य: the object is प्रधान",
    "labs": [
-    "c10-sanskrit-jsab1-ch11-karma",
+    "c10-sanskrit-jsab1-ch11-karma"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab111 p84, p85"
+  },
+  {
+   "n": "11.3",
+   "title": "भाववाच्य: when there is no कर्म",
+   "labs": [
     "c10-sanskrit-jsab1-ch11-bhava"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab111 p85"
+  },
+  {
+   "n": "11.4",
+   "title": "Building the passive form from the pair table",
+   "labs": [
+    "c10-sanskrit-jsab1-ch11-forms"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab111 p85, p86"
   }
  ],
  "labs": [
@@ -796,6 +815,248 @@
      "say": {
       "en": "Say the bhava voice of 'सः धावति' and 'ते नृत्यन्ति'.",
       "hi": "'सः धावति' और 'ते नृत्यन्ति' का भाववाच्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch11-forms",
+   "topic": "11.4",
+   "template": "match",
+   "title": {
+    "en": "Kartari and its passive form",
+    "hi": "कर्तरि और उसका कर्मवाच्य रूप"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "f1",
+      "left": {
+       "en": "पठति",
+       "hi": "पठति"
+      },
+      "right": {
+       "en": "पठ्यते",
+       "hi": "पठ्यते"
+      },
+      "why": {
+       "en": "The root keeps its shape and takes the passive ending.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     },
+     {
+      "id": "f2",
+      "left": {
+       "en": "पश्यति",
+       "hi": "पश्यति"
+      },
+      "right": {
+       "en": "दृश्यते",
+       "hi": "दृश्यते"
+      },
+      "why": {
+       "en": "The root is replaced: the page pairs पश्यति with दृश्यते.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     },
+     {
+      "id": "f3",
+      "left": {
+       "en": "पिबति",
+       "hi": "पिबति"
+      },
+      "right": {
+       "en": "पीयते",
+       "hi": "पीयते"
+      },
+      "why": {
+       "en": "The root changes: पिब् is not in पीयते.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     },
+     {
+      "id": "f4",
+      "left": {
+       "en": "गच्छति",
+       "hi": "गच्छति"
+      },
+      "right": {
+       "en": "गम्यते",
+       "hi": "गम्यते"
+      },
+      "why": {
+       "en": "The root is replaced: the page pairs गच्छति with गम्यते.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     },
+     {
+      "id": "f5",
+      "left": {
+       "en": "शृणोति",
+       "hi": "शृणोति"
+      },
+      "right": {
+       "en": "श्रूयते",
+       "hi": "श्रूयते"
+      },
+      "why": {
+       "en": "The root changes: शृणोति is paired with श्रूयते.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     },
+     {
+      "id": "f6",
+      "left": {
+       "en": "रोदिति",
+       "hi": "रोदिति"
+      },
+      "right": {
+       "en": "रुद्यते",
+       "hi": "रुद्यते"
+      },
+      "why": {
+       "en": "The root changes its vowel: रोद् becomes रुद्.",
+       "hi": "पन्ने की तालिका में यही जोड़ा छपा है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:f1",
+     "expect": "matched:f1",
+     "say": {
+      "en": "Match पठति with its passive form.",
+      "hi": "पठति को उसके कर्मवाच्य रूप से मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "पश्यति comes from the root दृश्. Its passive form is built on which root?",
+      "hi": "पश्यति दृश् धातु से बना है। इसका कर्मवाच्य रूप किस धातु से बनेगा?"
+     },
+     "options": [
+      {
+       "id": "drsh",
+       "en": "दृश् (दृश्यते)",
+       "hi": "दृश् (दृश्यते)"
+      },
+      {
+       "id": "pash",
+       "en": "पश् (पश्यते)",
+       "hi": "पश् (पश्यते)"
+      },
+      {
+       "id": "pashy",
+       "en": "पश्य् (पश्य्यते)",
+       "hi": "पश्य् (पश्य्यते)"
+      }
+     ],
+     "answer": "drsh"
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the cards.",
+      "hi": "बाकी कार्ड भी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In कर्मवाच्य and भाववाच्य the root takes य and an आत्मनेपद ending: पठ् + य + ते = पठ्यते. Some active forms hide the root: पश्यति is from दृश्, so दृश्यते; गच्छति is from गम्, so गम्यते. Others change their vowel: पा gives पीयते, श्रु gives श्रूयते, रुद् gives रुद्यते.",
+      "hi": "कर्मवाच्य और भाववाच्य में धातु के साथ य और आत्मनेपद का अंत लगता है: पठ् + य + ते = पठ्यते। कुछ कर्तृवाच्य रूपों में धातु छिपी रहती है: पश्यति दृश् से है, इसलिए दृश्यते; गच्छति गम् से है, इसलिए गम्यते। कुछ का स्वर बदल जाता है: पा से पीयते, श्रु से श्रूयते, रुद् से रुद्यते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The passive of लिखति is…",
+        "hi": "लिखति का कर्मवाच्य रूप है…"
+       },
+       "options": [
+        {
+         "en": "लिख्यते",
+         "hi": "लिख्यते"
+        },
+        {
+         "en": "लिख्यति",
+         "hi": "लिख्यति"
+        },
+        {
+         "en": "लिखते",
+         "hi": "लिखते"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "लिख् + य + ते = लिख्यते.",
+        "hi": "लिख् + य + ते = लिख्यते।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "य is added, but the ending must be the आत्मनेपद -ते, not -ति.",
+         "hi": "य तो लगा, पर अंत आत्मनेपद का -ते होना चाहिए, -ति नहीं।"
+        },
+        {
+         "en": "The ending is -ते, but the passive also needs य.",
+         "hi": "अंत -ते है, पर कर्मवाच्य में य भी चाहिए।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The passive of गच्छति is…",
+        "hi": "गच्छति का कर्मवाच्य रूप है…"
+       },
+       "options": [
+        {
+         "en": "गम्यते",
+         "hi": "गम्यते"
+        },
+        {
+         "en": "गच्छ्यते",
+         "hi": "गच्छ्यते"
+        },
+        {
+         "en": "गच्छते",
+         "hi": "गच्छते"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The root of गच्छति is गम्, so the passive is गम्यते.",
+        "hi": "गच्छति की धातु गम् है, इसलिए कर्मवाच्य गम्यते।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "गच्छ is only the present stem; the passive is built on the root गम्.",
+         "hi": "गच्छ केवल वर्तमान का अंग है; कर्मवाच्य धातु गम् से बनता है।"
+        },
+        {
+         "en": "गच्छते has no य, so it is not a passive form.",
+         "hi": "गच्छते में य नहीं है, इसलिए यह कर्मवाच्य रूप नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try more: खादति → खाद्यते, ददाति → दीयते, करोति → क्रियते. Say each in a sentence: मया पत्रं लिख्यते।",
+      "hi": "और आज़माओ: खादति → खाद्यते, ददाति → दीयते, करोति → क्रियते। हर एक को वाक्य में बोलो: मया पत्रं लिख्यते।"
      }
     }
    ]

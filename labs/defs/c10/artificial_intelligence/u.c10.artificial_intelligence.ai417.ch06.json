@@ -1,0 +1,876 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.ai417.ch06",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Natural Language Processing",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Natural language processing and its applications",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch06-apps"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Chatbots: script-bots and smart-bots",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch06-bots"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Human language and computer language",
+   "labs": [],
+   "why_no_lab": "Syntax, meaning and ambiguity are taught best through worked sentence pairs, not a simulation."
+  },
+  {
+   "n": "4",
+   "title": "Text normalisation",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch06-clean"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Bag of words",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch06-bow"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "TF-IDF",
+   "labs": [
+    "c10-artificial_intelligence-ai417-ch06-df"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-ai417-ch06-apps",
+   "topic": "1",
+   "template": "match",
+   "title": {
+    "en": "Match each NLP application to what it does",
+    "hi": "हर NLP application को उसके काम से मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "sum",
+      "left": {
+       "en": "Automatic summarisation",
+       "hi": "अपने-आप सार बनाना"
+      },
+      "right": {
+       "en": "Turns a long news report into three key lines",
+       "hi": "लंबी ख़बर को तीन मुख्य लाइनों में बदलता है"
+      },
+      "why": {
+       "en": "It keeps the most important sentences.",
+       "hi": "यह सबसे ज़रूरी वाक्य रखता है।"
+      }
+     },
+     {
+      "id": "sent",
+      "left": {
+       "en": "Sentiment analysis",
+       "hi": "भावना पहचानना (sentiment analysis)"
+      },
+      "right": {
+       "en": "Tells whether a product review is happy or upset",
+       "hi": "बताता है कि product review ख़ुश है या नाराज़"
+      },
+      "why": {
+       "en": "It reads the feeling in the text.",
+       "hi": "यह टेक्स्ट में भावना पढ़ता है।"
+      }
+     },
+     {
+      "id": "cls",
+      "left": {
+       "en": "Text classification",
+       "hi": "टेक्स्ट की श्रेणी बताना"
+      },
+      "right": {
+       "en": "Sorts emails into inbox or spam",
+       "hi": "emails को inbox या spam में छाँटता है"
+      },
+      "why": {
+       "en": "Each text gets a category.",
+       "hi": "हर टेक्स्ट को एक श्रेणी मिलती है।"
+      }
+     },
+     {
+      "id": "va",
+      "left": {
+       "en": "Virtual assistant",
+       "hi": "वर्चुअल असिस्टेंट"
+      },
+      "right": {
+       "en": "Hears 'set an alarm for 6' and sets it",
+       "hi": "'6 बजे का alarm लगाओ' सुनकर लगा देता है"
+      },
+      "why": {
+       "en": "It turns speech into an action.",
+       "hi": "यह बोली को काम में बदलता है।"
+      }
+     },
+     {
+      "id": "tr",
+      "left": {
+       "en": "Machine translation",
+       "hi": "मशीन से अनुवाद"
+      },
+      "right": {
+       "en": "Changes an English sign into Hindi",
+       "hi": "अंग्रेज़ी के बोर्ड को हिंदी में बदलता है"
+      },
+      "why": {
+       "en": "It maps meaning across languages.",
+       "hi": "यह मतलब को एक भाषा से दूसरी में ले जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A school app reads 500 feedback comments and reports '70% positive'. Which application is that?",
+      "hi": "स्कूल का app 500 feedback comments पढ़कर बताता है '70% अच्छे'। यह कौन-सा application है?"
+     },
+     "options": [
+      {
+       "id": "sent",
+       "en": "Sentiment analysis",
+       "hi": "भावना पहचानना"
+      },
+      {
+       "id": "tr",
+       "en": "Machine translation",
+       "hi": "मशीन से अनुवाद"
+      },
+      {
+       "id": "cv",
+       "en": "Computer vision",
+       "hi": "मशीन का देखना"
+      }
+     ],
+     "answer": "sent"
+    },
+    {
+     "kind": "do",
+     "target": "left:sent",
+     "expect": "matched:sent",
+     "say": {
+      "en": "Tap 'Sentiment analysis' and then what it does.",
+      "hi": "'Sentiment analysis' दबाओ, फिर वह क्या करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other four and tap Check.",
+      "hi": "बाक़ी चार मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "All five take human language, typed or spoken, and do something useful with it: shorten it, read its feeling, sort it, act on it or translate it. That is natural language processing (NLP), the AI domain for human language.",
+      "hi": "पाँचों इंसानी भाषा लेते हैं, लिखी या बोली, और उससे कुछ काम का करते हैं: छोटा करना, भावना पढ़ना, छाँटना, उस पर काम करना या अनुवाद करना। यही natural language processing (NLP) है, इंसानी भाषा वाला AI domain।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the input of every NLP application?",
+        "hi": "हर NLP application का input क्या है?"
+       },
+       "options": [
+        {
+         "en": "Human language, as text or speech",
+         "hi": "इंसानी भाषा, टेक्स्ट या बोली में"
+        },
+        {
+         "en": "Only images",
+         "hi": "सिर्फ़ तस्वीरें"
+        },
+        {
+         "en": "Only numbers in a table",
+         "hi": "टेबल की सिर्फ़ संख्याएँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "NLP works on words people write or say.",
+        "hi": "NLP लोगों के लिखे या बोले शब्दों पर काम करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Images are the input of computer vision.",
+         "hi": "तस्वीरें computer vision का input हैं।"
+        },
+        {
+         "en": "Tables belong to statistical data.",
+         "hi": "टेबल statistical data की हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Name one more NLP application you used this week, and say which of the five it is closest to.",
+      "hi": "इस हफ़्ते इस्तेमाल किया एक और NLP application बताओ, और बताओ वह पाँचों में किसके सबसे पास है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch06-bots",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Script-bot or smart-bot?",
+    "hi": "Script-bot या smart-bot?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "script",
+      "label": {
+       "en": "Script-bot: fixed script",
+       "hi": "Script-bot: तय script"
+      }
+     },
+     {
+      "id": "smart",
+      "label": {
+       "en": "Smart-bot: learns from data",
+       "hi": "Smart-bot: डेटा से सीखता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "menu",
+      "text": {
+       "en": "Shows buttons: 1 for balance, 2 for help",
+       "hi": "बटन दिखाता है: balance के लिए 1, मदद के लिए 2"
+      },
+      "bin": "script",
+      "why": {
+       "en": "It only follows a fixed menu.",
+       "hi": "यह सिर्फ़ तय menu मानता है।"
+      }
+     },
+     {
+      "id": "pizza",
+      "text": {
+       "en": "Takes pizza orders by fixed questions",
+       "hi": "तय सवालों से pizza का order लेता है"
+      },
+      "bin": "script",
+      "why": {
+       "en": "Same questions every time.",
+       "hi": "हर बार वही सवाल।"
+      }
+     },
+     {
+      "id": "faq",
+      "text": {
+       "en": "Replies only to exact keywords",
+       "hi": "सिर्फ़ ठीक-ठीक keywords पर जवाब देता है"
+      },
+      "bin": "script",
+      "why": {
+       "en": "Anything else gets 'I did not understand'.",
+       "hi": "बाक़ी सब पर 'मैं समझा नहीं'।"
+      }
+     },
+     {
+      "id": "assist",
+      "text": {
+       "en": "A voice assistant that answers new questions",
+       "hi": "नए सवालों के जवाब देने वाला voice assistant"
+      },
+      "bin": "smart",
+      "why": {
+       "en": "It was trained on huge amounts of language.",
+       "hi": "इसे बहुत बड़ी मात्रा की भाषा पर सिखाया गया।"
+      }
+     },
+     {
+      "id": "context",
+      "text": {
+       "en": "Understands 'book it for tomorrow' from context",
+       "hi": "context से 'कल के लिए book करो' समझता है"
+      },
+      "bin": "smart",
+      "why": {
+       "en": "It links words to earlier messages.",
+       "hi": "यह शब्दों को पिछले messages से जोड़ता है।"
+      }
+     },
+     {
+      "id": "improve",
+      "text": {
+       "en": "Gets better as more chats are learnt from",
+       "hi": "ज़्यादा chats से सीखकर बेहतर होता है"
+      },
+      "bin": "smart",
+      "why": {
+       "en": "Learning from data is what makes it smart.",
+       "hi": "डेटा से सीखना ही इसे smart बनाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A railway enquiry bot says 'Type 1 for PNR status, 2 for train timings'. What kind is it?",
+      "hi": "रेलवे enquiry bot कहता है 'PNR status के लिए 1, train timings के लिए 2 टाइप करो'। यह किस तरह का है?"
+     },
+     "options": [
+      {
+       "id": "script",
+       "en": "Script-bot",
+       "hi": "Script-bot (तय script)"
+      },
+      {
+       "id": "smart",
+       "en": "Smart-bot",
+       "hi": "Smart-bot (सीखने वाला)"
+      }
+     ],
+     "answer": "script"
+    },
+    {
+     "kind": "do",
+     "target": "card:menu",
+     "expect": "correct:menu",
+     "say": {
+      "en": "Place the menu card.",
+      "hi": "Menu वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:context",
+     "expect": "correct:context",
+     "say": {
+      "en": "Now place the context card.",
+      "hi": "अब context वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A script-bot follows a script written by people: fixed buttons, fixed questions or exact keywords. It is easy to build but fails on anything outside its script. A smart-bot is trained on large amounts of language data, so it can handle new wording and use context, but it needs much more data and care.",
+      "hi": "Script-bot लोगों का लिखा script मानता है: तय बटन, तय सवाल या ठीक-ठीक keywords। इसे बनाना आसान है पर script से बाहर की हर बात पर अटक जाता है। Smart-bot बहुत सारे भाषा के डेटा पर सिखाया जाता है, इसलिए नए शब्दों और context को संभाल लेता है, पर उसे बहुत ज़्यादा डेटा और सावधानी चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is an advantage of a script-bot?",
+        "hi": "Script-bot का एक फ़ायदा क्या है?"
+       },
+       "options": [
+        {
+         "en": "It is simple to build and predictable",
+         "hi": "बनाना आसान और इसका बर्ताव पहले से पता"
+        },
+        {
+         "en": "It understands any question",
+         "hi": "यह कोई भी सवाल समझता है"
+        },
+        {
+         "en": "It learns from every chat",
+         "hi": "यह हर chat से सीखता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Its fixed script makes it easy and predictable.",
+        "hi": "तय script इसे आसान और पहले से पता बनाती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Only questions in its script.",
+         "hi": "सिर्फ़ उसकी script के सवाल।"
+        },
+        {
+         "en": "That describes a smart-bot.",
+         "hi": "यह smart-bot की बात है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of a bot you have used. Was it a script-bot or a smart-bot? What gave it away?",
+      "hi": "किसी bot के बारे में सोचो जो तुमने इस्तेमाल किया। वह script-bot था या smart-bot? किस बात से पता चला?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch06-clean",
+   "topic": "4",
+   "template": "sequence",
+   "title": {
+    "en": "Put text normalisation in order",
+    "hi": "Text normalisation को क्रम में लगाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "seg",
+      "text": {
+       "en": "Sentence segmentation: split the text into sentences",
+       "hi": "Sentence segmentation: टेक्स्ट को वाक्यों में बाँटो"
+      }
+     },
+     {
+      "id": "tok",
+      "text": {
+       "en": "Tokenisation: split each sentence into words (tokens)",
+       "hi": "Tokenisation: हर वाक्य को शब्दों (tokens) में बाँटो"
+      }
+     },
+     {
+      "id": "stop",
+      "text": {
+       "en": "Remove stop words, special characters and numbers",
+       "hi": "Stop words, ख़ास चिह्न और अंक हटाओ"
+      }
+     },
+     {
+      "id": "case",
+      "text": {
+       "en": "Convert every token to the same case (lower case)",
+       "hi": "हर token को एक जैसे case (lower case) में बदलो"
+      }
+     },
+     {
+      "id": "root",
+      "text": {
+       "en": "Stemming or lemmatisation: reduce words to their root",
+       "hi": "Stemming या lemmatisation: शब्दों को उनकी जड़ तक छोटा करो"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which step comes first when a chatbot cleans a paragraph?",
+      "hi": "Chatbot किसी paragraph को साफ़ करे तो पहला क़दम कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "seg",
+       "en": "Split it into sentences",
+       "hi": "उसे वाक्यों में बाँटना"
+      },
+      {
+       "id": "root",
+       "en": "Find root words",
+       "hi": "जड़ वाले शब्द ढूँढना"
+      },
+      {
+       "id": "stop",
+       "en": "Remove stop words",
+       "hi": "stop words हटाना"
+      }
+     ],
+     "answer": "seg"
+    },
+    {
+     "kind": "do",
+     "target": "item:seg",
+     "expect": "placed:seg",
+     "say": {
+      "en": "Put sentence segmentation first.",
+      "hi": "Sentence segmentation सबसे पहले रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order the other steps and tap Check.",
+      "hi": "बाक़ी क़दम क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each step needs the one before it: you can only split sentences into tokens after you have sentences, and you can only drop stop words or lower-case once you have tokens. Stemming and lemmatisation come last because they work on single, clean words.",
+      "hi": "हर क़दम को पिछला क़दम चाहिए: tokens में तभी बाँट सकते हो जब वाक्य हों, और stop words हटाना या lower case करना tokens मिलने के बाद ही होगा। Stemming और lemmatisation आख़िर में आते हैं क्योंकि वे अकेले, साफ़ शब्दों पर काम करते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are stop words such as 'the' and 'is' removed?",
+        "hi": "'the' और 'is' जैसे stop words क्यों हटाए जाते हैं?"
+       },
+       "options": [
+        {
+         "en": "They appear everywhere and add little meaning",
+         "hi": "हर जगह आते हैं और मतलब कम जोड़ते हैं"
+        },
+        {
+         "en": "They are spelling mistakes",
+         "hi": "वे spelling की ग़लतियाँ हैं"
+        },
+        {
+         "en": "They are numbers",
+         "hi": "वे अंक हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Dropping them keeps the words that carry meaning.",
+        "hi": "उन्हें हटाने से मतलब वाले शब्द बचते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "They are correct words.",
+         "hi": "वे सही शब्द हैं।"
+        },
+        {
+         "en": "They are words, not digits.",
+         "hi": "वे शब्द हैं, अंक नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take the sentence 'The kids were playing in the parks.' and do all five steps in your notebook.",
+      "hi": "वाक्य 'The kids were playing in the parks.' लो और कॉपी में पाँचों क़दम करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch06-bow",
+   "topic": "5",
+   "template": "code",
+   "title": {
+    "en": "Count words into a bag-of-words vector",
+    "hi": "शब्द गिनकर bag-of-words vector बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "vocab = ['riya', 'and', 'dev', 'went', 'home', 'to', 'the', 'park', 'play']",
+     "doc = ['dev', 'went', 'to', 'the', 'park', 'to', 'play']",
+     "vector = []",
+     "total = 0",
+     "for w in vocab:",
+     "    n = doc.count(w)",
+     "    vector.append(n)",
+     "    total = total + n",
+     "print('vector:', vector)",
+     "print('words counted:', total)"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many times will 'to' be counted for this document?",
+      "hi": "इस document में 'to' कितनी बार गिना जाएगा?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "2",
+       "hi": "2 बार"
+      },
+      {
+       "id": "1",
+       "en": "1",
+       "hi": "1 बार"
+      },
+      {
+       "id": "0",
+       "en": "0",
+       "hi": "0 बार"
+      }
+     ],
+     "answer": "2"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to count every vocabulary word.",
+      "hi": "हर vocabulary शब्द गिनने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The vector is [0, 0, 1, 1, 0, 2, 1, 1, 1]: one number per vocabulary word, in vocabulary order. 'to' appears twice, so its place holds 2; 'riya', 'and' and 'home' are not in this document, so they hold 0. The numbers add up to 7, the length of the document. Word order is lost: that is why it is called a bag of words.",
+      "hi": "Vector [0, 0, 1, 1, 0, 2, 1, 1, 1] है: हर vocabulary शब्द की एक संख्या, vocabulary के क्रम में। 'to' दो बार आता है, इसलिए उसकी जगह 2 है; 'riya', 'and' और 'home' इस document में नहीं हैं, इसलिए 0। संख्याएँ जुड़कर 7 होती हैं, जो document की लंबाई है। शब्दों का क्रम खो जाता है: इसीलिए इसे bag of words कहते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If the document were ['riya', 'went', 'home'], what would total be?",
+        "hi": "अगर document ['riya', 'went', 'home'] होता, तो total क्या होता?"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3 शब्द"
+        },
+        {
+         "en": "9",
+         "hi": "9 शब्द"
+        },
+        {
+         "en": "1",
+         "hi": "1 शब्द"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "All three words are in the vocabulary, once each.",
+        "hi": "तीनों शब्द vocabulary में हैं, एक-एक बार।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "9 is the vocabulary size, not the count.",
+         "hi": "9, vocabulary का आकार है, गिनती नहीं।"
+        },
+        {
+         "en": "Each of the three is counted.",
+         "hi": "तीनों गिने जाते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change doc to d1 = ['riya', 'and', 'dev', 'went', 'home'] in your head. Write its vector.",
+      "hi": "मन में doc को d1 = ['riya', 'and', 'dev', 'went', 'home'] करो। उसका vector लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-ai417-ch06-df",
+   "topic": "6",
+   "template": "code",
+   "title": {
+    "en": "Find a word's document frequency",
+    "hi": "किसी शब्द की document frequency निकालो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "trace",
+    "program": [
+     "d1 = ['riya', 'and', 'dev', 'went', 'home']",
+     "d2 = ['riya', 'went', 'to', 'the', 'park']",
+     "d3 = ['dev', 'went', 'to', 'the', 'park', 'to', 'play']",
+     "docs = [d1, d2, d3]",
+     "word = 'park'",
+     "df = 0",
+     "for d in docs:",
+     "    if word in d:",
+     "        df = df + 1",
+     "print(word, 'is in', df, 'of', len(docs), 'documents')"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step",
+     "expect": "stepped",
+     "say": {
+      "en": "Tap Step two or three times and watch the variables box.",
+      "hi": "दो-तीन बार Step दबाओ और variables वाला डिब्बा देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In how many of the three documents does 'park' appear?",
+      "hi": "तीन में से कितने documents में 'park' आता है?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "2",
+       "hi": "2 में"
+      },
+      {
+       "id": "3",
+       "en": "3",
+       "hi": "3 में"
+      },
+      {
+       "id": "1",
+       "en": "1",
+       "hi": "1 में"
+      }
+     ],
+     "answer": "2"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "done",
+     "say": {
+      "en": "Tap Run to check all three documents.",
+      "hi": "तीनों documents जाँचने के लिए Run दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the result.",
+      "hi": "नतीजे वाले सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "'park' is in d2 and d3, so its document frequency is 2. With N = 3 documents, IDF = log(3 ÷ 2) = log(1.5) ≈ 0.176. A word in all three documents, such as 'went', has IDF = log(3 ÷ 3) = log(1) = 0, so its TF-IDF is 0 everywhere: it does not help tell documents apart.",
+      "hi": "'park', d2 और d3 में है, इसलिए उसकी document frequency 2 है। N = 3 documents के साथ, IDF = log(3 ÷ 2) = log(1.5) ≈ 0.176। तीनों documents में आने वाले शब्द, जैसे 'went', का IDF = log(3 ÷ 3) = log(1) = 0 है, इसलिए उसका TF-IDF हर जगह 0 है: वह documents में फ़र्क़ करने में मदद नहीं करता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If word = 'play', what would df be?",
+        "hi": "अगर word = 'play' हो, तो df क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "1",
+         "hi": "1 document में"
+        },
+        {
+         "en": "2",
+         "hi": "2 documents में"
+        },
+        {
+         "en": "0",
+         "hi": "0 documents में"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "'play' is only in d3.",
+        "hi": "'play' सिर्फ़ d3 में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Only d3 has 'play'.",
+         "hi": "सिर्फ़ d3 में 'play' है।"
+        },
+        {
+         "en": "d3 does contain it.",
+         "hi": "d3 में यह है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try word = 'went' in your head. What is df, and what is its IDF?",
+      "hi": "मन में word = 'went' करके देखो। df क्या है, और उसका IDF क्या?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

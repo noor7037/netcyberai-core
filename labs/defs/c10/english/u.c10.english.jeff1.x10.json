@@ -16,8 +16,22 @@
   {
    "n": "10.2",
    "title": "The use of brackets and the two voices in the poem",
+   "labs": [
+    "c10-english-jeff1-x10-dreams"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "10.3",
+   "title": "The slow words and the three selves",
    "labs": [],
-   "why_no_lab": "The two voices are heard best by reading the poem aloud in two voices in class."
+   "why_no_lab": "This topic is a word-and-picture reading: the glosses are on the page and the three daydreams are in the text."
+  },
+  {
+   "n": "10.4",
+   "title": "Answering the book's nine questions on this poem",
+   "labs": [],
+   "why_no_lab": "This topic is about writing answers; a worked model answer teaches it, not a simulation."
   }
  ],
  "labs": [
@@ -251,6 +265,254 @@
      }
     }
    ]
+  },
+  {
+   "id": "c10-english-jeff1-x10-dreams",
+   "topic": "10.2",
+   "template": "sort",
+   "title": {
+    "en": "The nagging voice, or Amanda's dream?",
+    "hi": "डाँटने वाली आवाज़, या अमांडा का सपना?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "voice",
+      "label": {
+       "en": "The nagging voice",
+       "hi": "डाँटने वाली आवाज़"
+      }
+     },
+     {
+      "id": "dream",
+      "label": {
+       "en": "Amanda's dream",
+       "hi": "अमांडा का सपना"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "nails",
+      "text": {
+       "en": "Don't bite your nails, Amanda!",
+       "hi": "नाख़ून मत कुतरो, अमांडा!"
+      },
+      "bin": "voice",
+      "why": {
+       "en": "An order, in the second person.",
+       "hi": "हुक्म, दूसरे व्यक्ति में।"
+      }
+     },
+     {
+      "id": "shoulders",
+      "text": {
+       "en": "Don't hunch your shoulders, Amanda!",
+       "hi": "कंधे मत झुकाओ, अमांडा!"
+      },
+      "bin": "voice",
+      "why": {
+       "en": "Another order about how she sits.",
+       "hi": "बैठने के ढंग पर एक और हुक्म।"
+      }
+     },
+     {
+      "id": "sulking",
+      "text": {
+       "en": "Stop that sulking at once, Amanda!",
+       "hi": "फ़ौरन यह मुँह लटकाना बंद करो, अमांडा!"
+      },
+      "bin": "voice",
+      "why": {
+       "en": "A command, and it blames her mood.",
+       "hi": "हुक्म, और वह उसके मिज़ाज को दोष देता है।"
+      }
+     },
+     {
+      "id": "orphan",
+      "text": {
+       "en": "I am an orphan roaming the street",
+       "hi": "मैं गली में भटकती अनाथ हूँ"
+      },
+      "bin": "dream",
+      "why": {
+       "en": "First person: Amanda imagining herself away.",
+       "hi": "पहला व्यक्ति: अमांडा ख़ुद को दूर सोच रही है।"
+      }
+     },
+     {
+      "id": "dust",
+      "text": {
+       "en": "I pattern soft dust with my hushed bare feet",
+       "hi": "मैं चुपचाप नंगे पैरों से नरम धूल में नक़्श बनाती हूँ"
+      },
+      "bin": "dream",
+      "why": {
+       "en": "A picture of freedom, in her own voice.",
+       "hi": "आज़ादी की तस्वीर, उसकी अपनी आवाज़ में।"
+      }
+     },
+     {
+      "id": "rapunzel",
+      "text": {
+       "en": "I am Rapunzel, I have not a care",
+       "hi": "मैं रॅपन्ज़ेल हूँ, मुझे कोई फ़िक्र नहीं"
+      },
+      "bin": "dream",
+      "why": {
+       "en": "She imagines a tower where nobody nags.",
+       "hi": "वह ऐसा बुर्ज सोचती है जहाँ कोई डाँटता नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Look at the small words. Which ones will you find in Amanda's dreams?",
+      "hi": "छोटे शब्दों को देखो। अमांडा के सपनों में कौन-से शब्द मिलेंगे?"
+     },
+     "options": [
+      {
+       "id": "you",
+       "en": "you and your",
+       "hi": "तुम और तुम्हारा"
+      },
+      {
+       "id": "i",
+       "en": "I and my",
+       "hi": "मैं और मेरा"
+      },
+      {
+       "id": "they",
+       "en": "they and their",
+       "hi": "वे और उनका"
+      }
+     ],
+     "answer": "i"
+    },
+    {
+     "kind": "do",
+     "target": "card:sulking",
+     "expect": "correct:sulking",
+     "say": {
+      "en": "Tap the sulking card and place it in its bin.",
+      "hi": "मुँह लटकाने वाले कार्ड पर टैप करो और उसे उसके डिब्बे में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:orphan",
+     "expect": "correct:orphan",
+     "say": {
+      "en": "Now place the card about the orphan roaming the street.",
+      "hi": "अब गली में भटकती अनाथ वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest of the cards and press Check.",
+      "hi": "बाकी कार्ड भी छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The pronoun gives the speaker away. The orders talk to Amanda: \"Don't bite your nails\", \"Don't hunch your shoulders\". The dreams are in Amanda's own voice, with I and my: she is an orphan roaming free, she is Rapunzel without a care. Each dream is an escape to a place where nobody gives her orders.",
+      "hi": "सर्वनाम बता देता है कि कौन बोल रहा है। हुक्म अमांडा से बात करते हैं: \"नाख़ून मत कुतरो\", \"कंधे मत झुकाओ\"। सपने अमांडा की अपनी आवाज़ में हैं, \"मैं\" और \"मेरा\" के साथ: वह आज़ाद घूमती अनाथ है, वह बेफ़िक्र रॅपन्ज़ेल है। हर सपना ऐसी जगह भागना है जहाँ कोई उसे हुक्म नहीं देता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which line is in Amanda's own voice?",
+        "hi": "कौन-सी पंक्ति अमांडा की अपनी आवाज़ में है?"
+       },
+       "options": [
+        {
+         "en": "Stop that sulking at once, Amanda!",
+         "hi": "फ़ौरन यह मुँह लटकाना बंद करो, अमांडा!"
+        },
+        {
+         "en": "I pattern soft dust with my hushed bare feet",
+         "hi": "मैं चुपचाप नंगे पैरों से नरम धूल में नक़्श बनाती हूँ"
+        },
+        {
+         "en": "Don't hunch your shoulders, Amanda!",
+         "hi": "कंधे मत झुकाओ, अमांडा!"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It uses I and my, so Amanda is the one speaking.",
+        "hi": "इसमें \"मैं\" और \"मेरा\" है, इसलिए अमांडा बोल रही है।"
+       },
+       "wrong": [
+        {
+         "en": "This is an order to Amanda, and it calls her by name.",
+         "hi": "यह अमांडा को दिया हुक्म है, और उसका नाम लेकर पुकारता है।"
+        },
+        "",
+        {
+         "en": "\"Your shoulders\" means someone else is talking to her.",
+         "hi": "\"तुम्हारे कंधे\" का मतलब है कोई और उससे बात कर रहा है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What do Amanda's dreams have in common?",
+        "hi": "अमांडा के सपनों में क्या बात एक जैसी है?"
+       },
+       "options": [
+        {
+         "en": "In each one she is free and nobody nags her",
+         "hi": "हर सपने में वह आज़ाद है और कोई उसे नहीं टोकता"
+        },
+        {
+         "en": "In each one she is with her family",
+         "hi": "हर सपने में वह अपने परिवार के साथ है"
+        },
+        {
+         "en": "In each one she is at school",
+         "hi": "हर सपने में वह स्कूल में है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "An orphan on the street and Rapunzel in her tower both have no one telling them what to do.",
+        "hi": "गली की अनाथ और मीनार की रॅपन्ज़ेल, दोनों को कोई नहीं बताता कि क्या करना है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The dreams take her away from the people giving orders, not towards them.",
+         "hi": "सपने उसे हुक्म देने वालों से दूर ले जाते हैं, उनके पास नहीं।"
+        },
+        {
+         "en": "None of her dreams is set in a school.",
+         "hi": "उसका कोई भी सपना स्कूल में नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one more order a grown-up might give Amanda, and one more dream she might have. Use you for the order and I for the dream.",
+      "hi": "एक और हुक्म लिखो जो कोई बड़ा अमांडा को दे सकता है, और एक और सपना जो वह देख सकती है। हुक्म में \"तुम\" और सपने में \"मैं\" लगाओ।"
+     }
+    }
+   ]
   }
  ],
  "images": [
@@ -304,5 +566,6 @@
    "right": "Hands and back only",
    "avoid": "Face, text"
   }
- ]
+ ],
+ "catalog": "cbse.c10.english.u2.ch15"
 }

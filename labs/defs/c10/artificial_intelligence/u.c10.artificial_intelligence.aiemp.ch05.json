@@ -1,0 +1,1277 @@
+{
+ "chapter_key": "u.c10.artificial_intelligence.aiemp.ch05",
+ "class": 10,
+ "subject_id": "artificial_intelligence",
+ "title": "Green Skills-II",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/417-AI-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Sustainable development",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-sustain"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Problems related to sustainable development",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-problems"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "The Sustainable Development Goals",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-sdgs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Saving electricity and water",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-bulbs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Managing waste: segregation and the 3 Rs",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-waste"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Our role in sustainable development",
+   "labs": [
+    "c10-artificial_intelligence-aiemp-ch05-greenweek"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-sustain",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "Sustainable or not?",
+    "hi": "टिकाऊ (sustainable) या नहीं?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "yes",
+      "label": {
+       "en": "Sustainable",
+       "hi": "टिकाऊ"
+      }
+     },
+     {
+      "id": "no",
+      "label": {
+       "en": "Not sustainable",
+       "hi": "टिकाऊ नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "solar",
+      "text": {
+       "en": "A school puts solar panels on its roof",
+       "hi": "स्कूल अपनी छत पर solar panels लगाता है"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Clean power that does not run out.",
+       "hi": "साफ़ बिजली जो ख़त्म नहीं होती।"
+      }
+     },
+     {
+      "id": "drip",
+      "text": {
+       "en": "A farmer waters crops with drip irrigation",
+       "hi": "किसान drip irrigation से फ़सल सींचता है"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Less water is wasted.",
+       "hi": "कम पानी बर्बाद होता है।"
+      }
+     },
+     {
+      "id": "plant",
+      "text": {
+       "en": "A town plants more trees than it cuts",
+       "hi": "शहर जितने पेड़ काटता है उससे ज़्यादा लगाता है"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Forests are kept for the future.",
+       "hi": "जंगल भविष्य के लिए बचते हैं।"
+      }
+     },
+     {
+      "id": "bag",
+      "text": {
+       "en": "Shoppers carry cloth bags",
+       "hi": "ख़रीदार कपड़े के bags ले जाते हैं"
+      },
+      "bin": "yes",
+      "why": {
+       "en": "Less plastic waste.",
+       "hi": "कम plastic कचरा।"
+      }
+     },
+     {
+      "id": "cut",
+      "text": {
+       "en": "Cutting a whole forest for quick timber",
+       "hi": "जल्दी लकड़ी के लिए पूरा जंगल काटना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "The forest is lost for the future.",
+       "hi": "जंगल भविष्य के लिए ख़त्म।"
+      }
+     },
+     {
+      "id": "dump",
+      "text": {
+       "en": "A factory dumps waste into a river",
+       "hi": "Factory नदी में कचरा डालती है"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Pollutes water for everyone.",
+       "hi": "सबका पानी गंदा करता है।"
+      }
+     },
+     {
+      "id": "tap",
+      "text": {
+       "en": "Leaving taps running while brushing",
+       "hi": "Brush करते समय नल खुला छोड़ना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Wastes clean water.",
+       "hi": "साफ़ पानी बर्बाद।"
+      }
+     },
+     {
+      "id": "burn",
+      "text": {
+       "en": "Burning crop stubble in the fields",
+       "hi": "खेतों में फ़सल के ठूँठ जलाना"
+      },
+      "bin": "no",
+      "why": {
+       "en": "Pollutes the air.",
+       "hi": "हवा गंदी करता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does sustainable development mean using resources so that they last for future generations?",
+      "hi": "क्या टिकाऊ विकास का मतलब है संसाधनों को ऐसे इस्तेमाल करना कि वे आने वाली पीढ़ियों के लिए बचें?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      },
+      {
+       "id": "no",
+       "en": "No",
+       "hi": "नहीं"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "card:drip",
+     "expect": "correct:drip",
+     "say": {
+      "en": "Place the drip-irrigation card.",
+      "hi": "Drip irrigation वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:burn",
+     "expect": "correct:burn",
+     "say": {
+      "en": "Place the stubble-burning card.",
+      "hi": "ठूँठ जलाने वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Sustainable development meets the needs of people today without harming the ability of future generations to meet their needs. Sustainable practices save resources, reduce pollution and keep nature healthy; unsustainable ones use resources up or damage them.",
+      "hi": "टिकाऊ विकास आज के लोगों की ज़रूरतें पूरी करता है, आने वाली पीढ़ियों की अपनी ज़रूरतें पूरी करने की क़ाबिलियत को नुक़सान पहुँचाए बिना। टिकाऊ तरीक़े संसाधन बचाते हैं, प्रदूषण घटाते हैं और प्रकृति को स्वस्थ रखते हैं; ग़ैर-टिकाऊ तरीक़े संसाधन ख़त्म या ख़राब करते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a sustainable practice?",
+        "hi": "टिकाऊ तरीक़ा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Collecting rainwater from roofs",
+         "hi": "छतों से बारिश का पानी इकट्ठा करना"
+        },
+        {
+         "en": "Throwing plastic in drains",
+         "hi": "नालियों में plastic फेंकना"
+        },
+        {
+         "en": "Leaving fans on in empty rooms",
+         "hi": "ख़ाली कमरों में पंखे चालू छोड़ना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Rainwater harvesting saves groundwater for the future.",
+        "hi": "बारिश के पानी का संग्रह भविष्य के लिए भूजल बचाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It blocks drains and pollutes.",
+         "hi": "यह नालियाँ रोकता और प्रदूषण करता है।"
+        },
+        {
+         "en": "Wastes electricity.",
+         "hi": "बिजली बर्बाद।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one unsustainable habit at home and one way to replace it.",
+      "hi": "घर की एक ग़ैर-टिकाऊ आदत ढूँढो और उसे बदलने का एक तरीक़ा।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-problems",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Problems and what helps",
+    "hi": "समस्याएँ और उनके उपाय"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "soil",
+      "left": {
+       "en": "Soil degradation",
+       "hi": "मिट्टी का ख़राब होना"
+      },
+      "right": {
+       "en": "Use compost and rotate crops",
+       "hi": "खाद डालो और फ़सलें बदल-बदलकर बोओ"
+      }
+     },
+     {
+      "id": "water",
+      "left": {
+       "en": "Water scarcity",
+       "hi": "पानी की कमी"
+      },
+      "right": {
+       "en": "Harvest rainwater and fix leaks",
+       "hi": "बारिश का पानी जमा करो और रिसाव ठीक करो"
+      }
+     },
+     {
+      "id": "air",
+      "left": {
+       "en": "Air pollution",
+       "hi": "वायु प्रदूषण"
+      },
+      "right": {
+       "en": "Use public transport and stop burning waste",
+       "hi": "सार्वजनिक वाहन लो और कचरा जलाना बंद करो"
+      }
+     },
+     {
+      "id": "forest",
+      "left": {
+       "en": "Deforestation",
+       "hi": "जंगलों की कटाई"
+      },
+      "right": {
+       "en": "Plant trees and use less paper",
+       "hi": "पेड़ लगाओ और कम काग़ज़ इस्तेमाल करो"
+      }
+     },
+     {
+      "id": "waste",
+      "left": {
+       "en": "Too much waste",
+       "hi": "बहुत ज़्यादा कचरा"
+      },
+      "right": {
+       "en": "Reduce, reuse, recycle",
+       "hi": "कम करो, दोबारा इस्तेमाल करो, recycle करो"
+      }
+     },
+     {
+      "id": "climate",
+      "left": {
+       "en": "Climate change",
+       "hi": "जलवायु परिवर्तन"
+      },
+      "right": {
+       "en": "Save electricity and use clean power",
+       "hi": "बिजली बचाओ और साफ़ ऊर्जा इस्तेमाल करो"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which problem is helped most by collecting rainwater?",
+      "hi": "बारिश का पानी जमा करने से कौन-सी समस्या में सबसे ज़्यादा मदद मिलती है?"
+     },
+     "options": [
+      {
+       "id": "water",
+       "en": "Water scarcity",
+       "hi": "पानी की कमी"
+      },
+      {
+       "id": "air",
+       "en": "Air pollution",
+       "hi": "वायु प्रदूषण"
+      }
+     ],
+     "answer": "water"
+    },
+    {
+     "kind": "do",
+     "target": "left:soil",
+     "expect": "matched:soil",
+     "say": {
+      "en": "Tap Soil degradation, then what helps.",
+      "hi": "मिट्टी का ख़राब होना दबाओ, फिर उसका उपाय।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:forest",
+     "expect": "matched:forest",
+     "say": {
+      "en": "Now match Deforestation.",
+      "hi": "अब जंगलों की कटाई मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Problems that block sustainable development include soil degradation, water scarcity, air and water pollution, deforestation, too much waste and climate change. Each has practical answers that people, businesses and governments can take together.",
+      "hi": "टिकाऊ विकास को रोकने वाली समस्याओं में मिट्टी का ख़राब होना, पानी की कमी, हवा और पानी का प्रदूषण, जंगलों की कटाई, बहुत ज़्यादा कचरा और जलवायु परिवर्तन शामिल हैं। हर एक के व्यावहारिक उपाय हैं जो लोग, businesses और सरकारें मिलकर कर सकते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which action helps reduce air pollution?",
+        "hi": "कौन-सा काम वायु प्रदूषण घटाता है?"
+       },
+       "options": [
+        {
+         "en": "Burning dry leaves",
+         "hi": "सूखे पत्ते जलाना"
+        },
+        {
+         "en": "Car-pooling or taking the bus",
+         "hi": "Car-pool करना या bus लेना"
+        },
+        {
+         "en": "Cutting trees",
+         "hi": "पेड़ काटना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Fewer vehicles on the road mean less smoke.",
+        "hi": "सड़क पर कम गाड़ियाँ यानी कम धुआँ।"
+       },
+       "wrong": [
+        {
+         "en": "That adds smoke.",
+         "hi": "इससे धुआँ बढ़ता है।"
+        },
+        "",
+        {
+         "en": "Trees clean the air.",
+         "hi": "पेड़ हवा साफ़ करते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which of these six problems do you see most in your area? Write one action your class could take.",
+      "hi": "इन छह में से कौन-सी समस्या तुम्हारे इलाक़े में सबसे ज़्यादा है? एक काम लिखो जो तुम्हारी class कर सकती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-sdgs",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Which goal does it support?",
+    "hi": "यह किस लक्ष्य में मदद करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "g2",
+      "left": {
+       "en": "Goal 2: Zero Hunger",
+       "hi": "लक्ष्य 2: भूख ख़त्म"
+      },
+      "right": {
+       "en": "A community kitchen serves meals to families in need",
+       "hi": "सामुदायिक रसोई ज़रूरतमंद परिवारों को खाना देती है"
+      }
+     },
+     {
+      "id": "g4",
+      "left": {
+       "en": "Goal 4: Quality Education",
+       "hi": "लक्ष्य 4: अच्छी शिक्षा"
+      },
+      "right": {
+       "en": "Volunteers teach reading to children after school",
+       "hi": "Volunteers स्कूल के बाद बच्चों को पढ़ना सिखाते हैं"
+      }
+     },
+     {
+      "id": "g6",
+      "left": {
+       "en": "Goal 6: Clean Water and Sanitation",
+       "hi": "लक्ष्य 6: साफ़ पानी और स्वच्छता"
+      },
+      "right": {
+       "en": "A village builds toilets and a clean water tank",
+       "hi": "गाँव शौचालय और साफ़ पानी की टंकी बनाता है"
+      }
+     },
+     {
+      "id": "g7",
+      "left": {
+       "en": "Goal 7: Affordable and Clean Energy",
+       "hi": "लक्ष्य 7: सस्ती और साफ़ ऊर्जा"
+      },
+      "right": {
+       "en": "Solar lamps replace kerosene lamps",
+       "hi": "Kerosene लैंप की जगह सौर लैंप"
+      }
+     },
+     {
+      "id": "g13",
+      "left": {
+       "en": "Goal 13: Climate Action",
+       "hi": "लक्ष्य 13: जलवायु के लिए क़दम"
+      },
+      "right": {
+       "en": "A city plans for floods and cuts pollution",
+       "hi": "शहर बाढ़ की योजना बनाता और प्रदूषण घटाता है"
+      }
+     },
+     {
+      "id": "g15",
+      "left": {
+       "en": "Goal 15: Life on Land",
+       "hi": "लक्ष्य 15: ज़मीन पर जीवन"
+      },
+      "right": {
+       "en": "A forest is protected for birds and animals",
+       "hi": "पक्षियों और जानवरों के लिए जंगल बचाया जाता है"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many Sustainable Development Goals are there?",
+      "hi": "Sustainable Development Goals कितने हैं?"
+     },
+     "options": [
+      {
+       "id": "17",
+       "en": "17",
+       "hi": "17 लक्ष्य"
+      },
+      {
+       "id": "7",
+       "en": "7",
+       "hi": "7 लक्ष्य"
+      },
+      {
+       "id": "100",
+       "en": "100",
+       "hi": "100 लक्ष्य"
+      }
+     ],
+     "answer": "17"
+    },
+    {
+     "kind": "do",
+     "target": "left:g6",
+     "expect": "matched:g6",
+     "say": {
+      "en": "Tap Goal 6, then the action that supports it.",
+      "hi": "लक्ष्य 6 दबाओ, फिर उसकी मदद करने वाला काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:g7",
+     "expect": "matched:g7",
+     "say": {
+      "en": "Now match Goal 7.",
+      "hi": "अब लक्ष्य 7 मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In 2015 the member countries of the United Nations agreed on 17 Sustainable Development Goals (SDGs) to be reached by 2030. They cover poverty, hunger, health, education, equality, water, energy, work, cities, consumption, climate, oceans, land, peace and partnerships. Everyday actions can support them.",
+      "hi": "2015 में संयुक्त राष्ट्र के सदस्य देशों ने 2030 तक पूरे करने के लिए 17 Sustainable Development Goals (SDGs) तय किए। इनमें ग़रीबी, भूख, सेहत, शिक्षा, बराबरी, पानी, ऊर्जा, काम, शहर, खपत, जलवायु, समुद्र, ज़मीन, शांति और साझेदारी शामिल हैं। रोज़ के काम इनमें मदद कर सकते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which goal does recycling plastic and buying only what you need support?",
+        "hi": "Plastic recycle करना और सिर्फ़ ज़रूरत की चीज़ें ख़रीदना किस लक्ष्य में मदद करता है?"
+       },
+       "options": [
+        {
+         "en": "Goal 4: Quality Education",
+         "hi": "लक्ष्य 4: अच्छी शिक्षा"
+        },
+        {
+         "en": "Goal 16: Peace and Justice",
+         "hi": "लक्ष्य 16: शांति और न्याय"
+        },
+        {
+         "en": "Goal 12: Responsible Consumption and Production",
+         "hi": "लक्ष्य 12: ज़िम्मेदार खपत और उत्पादन"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Goal 12 is about using and making things responsibly.",
+        "hi": "लक्ष्य 12 चीज़ों को ज़िम्मेदारी से इस्तेमाल करने और बनाने के बारे में है।"
+       },
+       "wrong": [
+        {
+         "en": "That is about learning.",
+         "hi": "वह पढ़ाई के बारे में है।"
+        },
+        {
+         "en": "Not this.",
+         "hi": "यह नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick one SDG and list two things your school already does for it.",
+      "hi": "एक SDG चुनो और लिखो तुम्हारा स्कूल उसके लिए पहले से कौन-से दो काम करता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-bulbs",
+   "topic": "4",
+   "template": "table",
+   "title": {
+    "en": "How much electricity does a bulb use?",
+    "hi": "एक बल्ब कितनी बिजली लेता है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "spreadsheet",
+    "tables": {
+     "BULBS": {
+      "columns": [
+       "Bulb",
+       "Watts",
+       "Hours"
+      ],
+      "rows": [
+       [
+        "Old",
+        60,
+        5
+       ],
+       [
+        "LED",
+        9,
+        5
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "Sample figures: an old filament bulb (60 watts) and an LED bulb (9 watts) that give about the same brightness, each on for 5 hours a day. Electricity used in watt-hours = watts × hours. Find it for the old bulb with =B2*C2, then for the LED bulb with =B3*C3.",
+     "hi": "नमूना आँकड़े: पुराना filament बल्ब (60 watt) और LED बल्ब (9 watt), जिनकी रोशनी लगभग बराबर है, दोनों रोज़ 5 घंटे जलते हैं। ख़र्च हुई बिजली (watt-hour) = watt × घंटे। पुराने बल्ब के लिए =B2*C2 से निकालो, फिर LED के लिए =B3*C3 से।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which bulb will use less electricity in 5 hours?",
+      "hi": "5 घंटे में कौन-सा बल्ब कम बिजली लेगा?"
+     },
+     "options": [
+      {
+       "id": "led",
+       "en": "The 9-watt LED",
+       "hi": "9 watt वाला LED"
+      },
+      {
+       "id": "old",
+       "en": "The 60-watt old bulb",
+       "hi": "60 watt वाला पुराना बल्ब"
+      },
+      {
+       "id": "same",
+       "en": "Both the same",
+       "hi": "दोनों बराबर"
+      }
+     ],
+     "answer": "led"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Type =B2*C2 and press Calculate for the old bulb.",
+      "hi": "पुराने बल्ब के लिए =B2*C2 लिखो और Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "result",
+     "say": {
+      "en": "Type =B3*C3 and press Calculate for the LED bulb.",
+      "hi": "LED बल्ब के लिए =B3*C3 लिखो और Calculate दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The old bulb uses 60 × 5 = 300 watt-hours a day; the LED uses 9 × 5 = 45 watt-hours. The LED saves 255 watt-hours a day, about 85 percent, for the same brightness. Saving electricity saves money and reduces pollution from power stations.",
+      "hi": "पुराना बल्ब रोज़ 60 × 5 = 300 watt-hour लेता है; LED 9 × 5 = 45 watt-hour। LED रोज़ 255 watt-hour बचाता है, लगभग 85 प्रतिशत, उतनी ही रोशनी के लिए। बिजली बचाने से पैसा बचता है और बिजलीघरों का प्रदूषण घटता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many watt-hours does the LED save each day?",
+        "hi": "LED रोज़ कितने watt-hour बचाता है?"
+       },
+       "options": [
+        {
+         "en": "255",
+         "hi": "255 वाट-घंटा"
+        },
+        {
+         "en": "45",
+         "hi": "45 वाट-घंटा"
+        },
+        {
+         "en": "300",
+         "hi": "300 वाट-घंटा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "300 - 45 = 255.",
+        "hi": "300 - 45 = 255।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is what the LED uses.",
+         "hi": "उतना LED लेता है।"
+        },
+        {
+         "en": "That is what the old bulb uses.",
+         "hi": "उतना पुराना बल्ब लेता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change Hours to 8 for both bulbs and calculate again. How much does the LED save now?",
+      "hi": "दोनों बल्बों के घंटे 8 करो और दोबारा calculate करो। अब LED कितना बचाता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-waste",
+   "topic": "5",
+   "template": "sort",
+   "title": {
+    "en": "Which bin does it go in?",
+    "hi": "यह किस डिब्बे में जाएगा?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "wet",
+      "label": {
+       "en": "Wet waste (green bin)",
+       "hi": "गीला कचरा (हरा डिब्बा)"
+      }
+     },
+     {
+      "id": "dry",
+      "label": {
+       "en": "Dry waste (blue bin)",
+       "hi": "सूखा कचरा (नीला डिब्बा)"
+      }
+     },
+     {
+      "id": "haz",
+      "label": {
+       "en": "Hazardous: keep separate",
+       "hi": "ख़तरनाक: अलग रखो"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "peel",
+      "text": {
+       "en": "Vegetable peels",
+       "hi": "सब्ज़ियों के छिलके"
+      },
+      "bin": "wet",
+      "why": {
+       "en": "They rot and can become compost.",
+       "hi": "ये सड़कर खाद बन सकते हैं।"
+      }
+     },
+     {
+      "id": "tea",
+      "text": {
+       "en": "Used tea leaves",
+       "hi": "इस्तेमाल हुई चायपत्ती"
+      },
+      "bin": "wet",
+      "why": {
+       "en": "Biodegradable.",
+       "hi": "अपने-आप घुलने वाली।"
+      }
+     },
+     {
+      "id": "food",
+      "text": {
+       "en": "Leftover food",
+       "hi": "बचा हुआ खाना"
+      },
+      "bin": "wet",
+      "why": {
+       "en": "Good for compost.",
+       "hi": "खाद के लिए अच्छा।"
+      }
+     },
+     {
+      "id": "paper",
+      "text": {
+       "en": "Old newspapers",
+       "hi": "पुराने अख़बार"
+      },
+      "bin": "dry",
+      "why": {
+       "en": "Paper can be recycled.",
+       "hi": "काग़ज़ recycle हो सकता है।"
+      }
+     },
+     {
+      "id": "bottle",
+      "text": {
+       "en": "A plastic bottle",
+       "hi": "Plastic की बोतल"
+      },
+      "bin": "dry",
+      "why": {
+       "en": "Plastic can be recycled.",
+       "hi": "Plastic recycle हो सकता है।"
+      }
+     },
+     {
+      "id": "can",
+      "text": {
+       "en": "An empty metal can",
+       "hi": "ख़ाली धातु का डिब्बा"
+      },
+      "bin": "dry",
+      "why": {
+       "en": "Metal can be recycled.",
+       "hi": "धातु recycle हो सकती है।"
+      }
+     },
+     {
+      "id": "battery",
+      "text": {
+       "en": "Used batteries",
+       "hi": "पुरानी batteries"
+      },
+      "bin": "haz",
+      "why": {
+       "en": "They contain harmful chemicals.",
+       "hi": "इनमें नुक़सानदेह रसायन होते हैं।"
+      }
+     },
+     {
+      "id": "phone",
+      "text": {
+       "en": "A broken mobile phone (e-waste)",
+       "hi": "टूटा mobile phone (e-waste)"
+      },
+      "bin": "haz",
+      "why": {
+       "en": "E-waste needs special recycling.",
+       "hi": "E-waste को ख़ास recycling चाहिए।"
+      }
+     },
+     {
+      "id": "medicine",
+      "text": {
+       "en": "Expired medicines",
+       "hi": "Expiry वाली दवाइयाँ"
+      },
+      "bin": "haz",
+      "why": {
+       "en": "Return them to a chemist or collection point.",
+       "hi": "इन्हें chemist या collection point पर दो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Do vegetable peels go in the wet or the dry bin?",
+      "hi": "सब्ज़ियों के छिलके गीले डिब्बे में जाते हैं या सूखे में?"
+     },
+     "options": [
+      {
+       "id": "wet",
+       "en": "Wet (green)",
+       "hi": "गीला (हरा)"
+      },
+      {
+       "id": "dry",
+       "en": "Dry (blue)",
+       "hi": "सूखा (नीला)"
+      }
+     ],
+     "answer": "wet"
+    },
+    {
+     "kind": "do",
+     "target": "card:paper",
+     "expect": "correct:paper",
+     "say": {
+      "en": "Place the newspaper card.",
+      "hi": "अख़बार वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:battery",
+     "expect": "correct:battery",
+     "say": {
+      "en": "Place the batteries card.",
+      "hi": "Batteries वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Segregating waste at the source makes the 3 Rs possible. Wet waste (green bin) becomes compost; dry waste (blue bin) such as paper, plastic and metal is recycled; hazardous waste such as batteries, e-waste and medicines is kept separate and given to special collection points.",
+      "hi": "कचरे को वहीं अलग करना जहाँ वह बनता है, 3 Rs को मुमकिन बनाता है। गीला कचरा (हरा डिब्बा) खाद बनता है; सूखा कचरा (नीला डिब्बा) जैसे काग़ज़, plastic और धातु recycle होता है; ख़तरनाक कचरा जैसे batteries, e-waste और दवाइयाँ अलग रखकर ख़ास collection points पर दिया जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "An old laptop is…",
+        "hi": "पुराना laptop है…"
+       },
+       "options": [
+        {
+         "en": "wet waste",
+         "hi": "गीला कचरा"
+        },
+        {
+         "en": "e-waste: give it to an e-waste collector",
+         "hi": "E-waste: e-waste लेने वाले को दो"
+        },
+        {
+         "en": "compost",
+         "hi": "खाद"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Electronic waste has metals and chemicals that need safe recycling.",
+        "hi": "Electronic कचरे में धातुएँ और रसायन होते हैं जिन्हें सुरक्षित recycling चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "It does not rot.",
+         "hi": "यह सड़ता नहीं।"
+        },
+        "",
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "For one day, keep wet and dry waste separate at home. Which bin filled faster?",
+      "hi": "एक दिन घर पर गीला और सूखा कचरा अलग रखो। कौन-सा डिब्बा जल्दी भरा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-artificial_intelligence-aiemp-ch05-greenweek",
+   "topic": "6",
+   "template": "scenario",
+   "title": {
+    "en": "Green week at school",
+    "hi": "स्कूल का green हफ़्ता"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "Leader of the school eco-club",
+     "hi": "स्कूल के eco-club की leader"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "The principal asks your eco-club to plan a green week. First, the canteen uses plastic plates and cups every day.",
+       "hi": "Principal तुम्हारे eco-club से green हफ़्ते की योजना बनाने को कहते हैं। पहले, canteen रोज़ plastic की प्लेटें और कप इस्तेमाल करती है।"
+      },
+      "choices": [
+       {
+        "id": "steel",
+        "text": {
+         "en": "Switch to steel plates and cups that are washed and reused",
+         "hi": "धोकर दोबारा इस्तेमाल होने वाली steel प्लेटें और कप लाओ"
+        },
+        "good": true,
+        "next": "lights",
+        "feedback": {
+         "en": "Reuse cuts waste every single day.",
+         "hi": "दोबारा इस्तेमाल से रोज़ कचरा घटता है।"
+        }
+       },
+       {
+        "id": "more",
+        "text": {
+         "en": "Buy cheaper plastic plates in bulk",
+         "hi": "सस्ती plastic प्लेटें थोक में ख़रीदो"
+        },
+        "good": false,
+        "next": "lights",
+        "feedback": {
+         "en": "More plastic means more waste.",
+         "hi": "ज़्यादा plastic यानी ज़्यादा कचरा।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "lights",
+      "text": {
+       "en": "Classrooms keep fans and bulbs on during the lunch break when nobody is inside.",
+       "hi": "Lunch break में ख़ाली classrooms में पंखे और बल्ब चालू रहते हैं।"
+      },
+      "choices": [
+       {
+        "id": "monitor",
+        "text": {
+         "en": "Make a 'switch-off monitor' in each class",
+         "hi": "हर class में 'switch-off monitor' बनाओ"
+        },
+        "good": true,
+        "next": "water",
+        "feedback": {
+         "en": "Small habits save a lot of electricity over a year.",
+         "hi": "छोटी आदतें साल भर में बहुत बिजली बचाती हैं।"
+        }
+       },
+       {
+        "id": "ignore",
+        "text": {
+         "en": "Leave them on; it is only an hour",
+         "hi": "चालू रहने दो; बस एक घंटा है"
+        },
+        "good": false,
+        "next": "water",
+        "feedback": {
+         "en": "An hour a day in every room adds up.",
+         "hi": "हर कमरे में रोज़ एक घंटा, सब मिलकर बहुत होता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "A tap near the playground leaks all day, and rainwater from the roof runs into the drain.",
+       "hi": "मैदान के पास एक नल दिन भर टपकता है, और छत का बारिश का पानी नाली में बह जाता है।"
+      },
+      "choices": [
+       {
+        "id": "fix",
+        "text": {
+         "en": "Report the leak for repair and propose a rainwater-harvesting pit",
+         "hi": "रिसाव ठीक करवाने को कहो और बारिश का पानी जमा करने का गड्ढा सुझाओ"
+        },
+        "good": true,
+        "next": "end",
+        "feedback": {
+         "en": "Fixing leaks and harvesting rainwater save water for the future. With less plastic, electricity saved and water conserved, your green week supports several SDGs.",
+         "hi": "रिसाव ठीक करना और बारिश का पानी जमा करना भविष्य के लिए पानी बचाते हैं। कम plastic, बचाई बिजली और बचाए पानी के साथ, तुम्हारा green हफ़्ता कई SDGs में मदद करता है।"
+        }
+       },
+       {
+        "id": "skip",
+        "text": {
+         "en": "Ignore it; water is not your job",
+         "hi": "छोड़ दो; पानी तुम्हारा काम नहीं"
+        },
+        "good": false,
+        "next": "end",
+        "feedback": {
+         "en": "Every user of water can help save it.",
+         "hi": "पानी इस्तेमाल करने वाला हर व्यक्ति उसे बचाने में मदद कर सकता है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which of the 3 Rs is switching to washable steel plates?",
+      "hi": "धोकर इस्तेमाल होने वाली steel प्लेटें लाना 3 Rs में से कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "reuse",
+       "en": "Reuse",
+       "hi": "दोबारा इस्तेमाल (reuse)"
+      },
+      {
+       "id": "recycle",
+       "en": "Recycle",
+       "hi": "Recycle करना"
+      }
+     ],
+     "answer": "reuse"
+    },
+    {
+     "kind": "do",
+     "target": "choice:start:steel",
+     "expect": "chose:steel",
+     "say": {
+      "en": "Choose what to do about the canteen plates.",
+      "hi": "Canteen की प्लेटों के बारे में चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "ended:good",
+     "say": {
+      "en": "Make the green choice in each scene and reach the end.",
+      "hi": "हर दृश्य में green चुनाव करो और अंत तक पहुँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Our role in sustainable development is made of everyday choices: reduce and reuse before recycling, switch off what we do not use, save and harvest water, use public transport or cycle, plant trees, and choose local and long-lasting products.",
+      "hi": "टिकाऊ विकास में हमारी भूमिका रोज़ के चुनावों से बनती है: recycle से पहले कम करो और दोबारा इस्तेमाल करो, जो इस्तेमाल न हो वह बंद करो, पानी बचाओ और जमा करो, सार्वजनिक वाहन या cycle लो, पेड़ लगाओ, और स्थानीय और टिकाऊ चीज़ें चुनो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is the best first step to cut waste?",
+        "hi": "कचरा घटाने का सबसे अच्छा पहला क़दम कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Throw it away faster",
+         "hi": "जल्दी फेंक देना"
+        },
+        {
+         "en": "Burn it",
+         "hi": "जला देना"
+        },
+        {
+         "en": "Reduce what we use",
+         "hi": "जो इस्तेमाल करते हैं उसे कम करना"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Waste that is never made needs no recycling.",
+        "hi": "जो कचरा बना ही नहीं, उसे recycling की ज़रूरत नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "That does not cut waste.",
+         "hi": "इससे कचरा नहीं घटता।"
+        },
+        {
+         "en": "That pollutes the air.",
+         "hi": "इससे हवा गंदी होती है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Plan one green change for your own classroom and try it for a week.",
+      "hi": "अपनी class के लिए एक green बदलाव सोचो और एक हफ़्ते आज़माओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

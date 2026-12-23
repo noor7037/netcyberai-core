@@ -7,27 +7,39 @@
  "topics": [
   {
    "n": "9.1",
-   "title": "What an avyaya is",
+   "title": "What an avyaya is: three proofs that it never changes",
    "labs": [
     "c10-sanskrit-jsab1-ch09-sort"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76"
   },
   {
    "n": "9.2",
-   "title": "Common avyayas and their meanings",
+   "title": "The shloka's test: how to decide whether a word is an avyaya",
    "labs": [
-    "c10-sanskrit-jsab1-ch09-meanings"
+    "c10-sanskrit-jsab1-ch09-test"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76"
   },
   {
    "n": "9.3",
+   "title": "Five classes of avyaya and their meanings",
+   "labs": [
+    "c10-sanskrit-jsab1-ch09-meanings"
+   ],
+   "why_no_lab": null,
+   "anchor": "jsab109 p77"
+  },
+  {
+   "n": "9.4",
    "title": "Using avyayas in sentences",
    "labs": [
     "c10-sanskrit-jsab1-ch09-sentences"
    ],
-   "why_no_lab": null
+   "why_no_lab": null,
+   "anchor": "jsab109 p76, p78-79"
   }
  ],
  "labs": [
@@ -844,6 +856,233 @@
      }
     }
    ]
+  },
+  {
+   "id": "c10-sanskrit-jsab1-ch09-test",
+   "topic": "9.2",
+   "template": "sort",
+   "title": {
+    "en": "The shloka's test: does this word change?",
+    "hi": "श्लोक की कसौटी: क्या यह पद बदलता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "av",
+      "label": {
+       "en": "Avyaya: never changes its form",
+       "hi": "अव्यय: हर लिंग, वचन, विभक्ति में एक-सा"
+      }
+     },
+     {
+      "id": "ch",
+      "label": {
+       "en": "Changing word: it takes endings",
+       "hi": "बदलने वाला शब्द: विभक्ति लेता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "ucca",
+      "text": {
+       "en": "उच्चैः",
+       "hi": "उच्चैः"
+      },
+      "bin": "av",
+      "why": {
+       "en": "बालः उच्चैः वदति and पिता बालम् उच्चैः वदति: same word, two cases.",
+       "hi": "बालः उच्चैः वदति और पिता बालम् उच्चैः वदति: एक ही पद, दो विभक्तियाँ।"
+      }
+     },
+     {
+      "id": "api",
+      "text": {
+       "en": "अपि",
+       "hi": "अपि"
+      },
+      "bin": "av",
+      "why": {
+       "en": "बालः अपि धावति and बालिका अपि धावति: same word, two genders.",
+       "hi": "बालः अपि धावति और बालिका अपि धावति: एक ही पद, दो लिंग।"
+      }
+     },
+     {
+      "id": "yada",
+      "text": {
+       "en": "यदा",
+       "hi": "यदा"
+      },
+      "bin": "av",
+      "why": {
+       "en": "यदा ... तदा stays the same whether the doers are singular or plural.",
+       "hi": "यदा ... तदा कर्ता एकवचन हो या बहुवचन, वही रहता है।"
+      }
+     },
+     {
+      "id": "balah",
+      "text": {
+       "en": "बालः",
+       "hi": "बालः"
+      },
+      "bin": "ch",
+      "why": {
+       "en": "बालः, बालम्, बालेन: the ending changes with the case.",
+       "hi": "बालः, बालम्, बालेन: विभक्ति के साथ अंत बदलता है।"
+      }
+     },
+     {
+      "id": "balika",
+      "text": {
+       "en": "बालिका",
+       "hi": "बालिका"
+      },
+      "bin": "ch",
+      "why": {
+       "en": "बालिका, बालिकाम्, बालिकायाः: it takes endings.",
+       "hi": "बालिका, बालिकाम्, बालिकायाः: यह विभक्ति लेता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:balah",
+     "expect": "placed:balah",
+     "say": {
+      "en": "Tap बालः and choose its group.",
+      "hi": "बालः छुओ और उसका समूह चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "बालः उच्चैः वदति। बालिकाः उच्चैः वदन्ति। The doer changes in gender and number. Does उच्चैः change?",
+      "hi": "बालः उच्चैः वदति। बालिकाः उच्चैः वदन्ति। कर्ता का लिंग और वचन बदला। क्या उच्चैः बदला?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, उच्चैः stays the same",
+       "hi": "नहीं, उच्चैः वैसा ही रहा"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, it becomes उच्चाः",
+       "hi": "हाँ, उच्चाः हो गया"
+      },
+      {
+       "id": "plural",
+       "en": "Only in the plural",
+       "hi": "केवल बहुवचन में"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the other words in their groups.",
+      "hi": "बाकी शब्दों को भी उनके समूह में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The shloka gives the test: सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥ A word that stays the same in all three genders, all cases and all numbers is an अव्यय. उच्चैः, अपि and यदा pass the test. बालः and बालिका take endings (बालम्, बालिकाम्), so they are changing words.",
+      "hi": "श्लोक कसौटी देता है: सदृशं त्रिषु लिङ्गेषु सर्वासु च विभक्तिषु। वचनेषु च सर्वेषु यन्न व्येति तदव्ययम्॥ जो शब्द तीनों लिंगों, सब विभक्तियों और सब वचनों में एक-सा रहे, वह अव्यय है। उच्चैः, अपि और यदा इस कसौटी पर खरे हैं। बालः और बालिका विभक्ति लेते हैं (बालम्, बालिकाम्), इसलिए ये बदलने वाले शब्द हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word is an अव्यय?",
+        "hi": "कौन-सा शब्द अव्यय है?"
+       },
+       "options": [
+        {
+         "en": "अपि",
+         "hi": "अपि"
+        },
+        {
+         "en": "बालिका",
+         "hi": "बालिका"
+        },
+        {
+         "en": "बालः",
+         "hi": "बालः"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "अपि is the same with every doer: बालः अपि, बालिका अपि, बालाः अपि.",
+        "hi": "अपि हर कर्ता के साथ एक-सा है: बालः अपि, बालिका अपि, बालाः अपि।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "बालिका changes to बालिकाम्, बालिकायाः: it takes endings.",
+         "hi": "बालिका बदलकर बालिकाम्, बालिकायाः बनता है: यह विभक्ति लेता है।"
+        },
+        {
+         "en": "बालः changes to बालम्, बालेन: it takes endings.",
+         "hi": "बालः बदलकर बालम्, बालेन बनता है: यह विभक्ति लेता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "बालः, बालम्, बालेन. Why is बालः not an अव्यय?",
+        "hi": "बालः, बालम्, बालेन। बालः अव्यय क्यों नहीं है?"
+       },
+       "options": [
+        {
+         "en": "Its ending changes with the case",
+         "hi": "विभक्ति के साथ इसका अंत बदलता है"
+        },
+        {
+         "en": "It is a short word",
+         "hi": "यह छोटा शब्द है"
+        },
+        {
+         "en": "It names a person",
+         "hi": "यह किसी व्यक्ति का नाम बताता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The test is change: a word that takes endings fails it.",
+        "hi": "कसौटी बदलाव की है: जो शब्द विभक्ति लेता है, वह अव्यय नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Length does not matter: अपि is short too, and it is an अव्यय.",
+         "hi": "लंबाई से फर्क नहीं पड़ता: अपि भी छोटा है और अव्यय है।"
+        },
+        {
+         "en": "Meaning is not the test; whether the word changes is.",
+         "hi": "अर्थ कसौटी नहीं है; शब्द बदलता है या नहीं, यही कसौटी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put सदा, अत्र and श्वः into sentences with different doers and check that they never change.",
+      "hi": "सदा, अत्र और श्वः को अलग-अलग कर्ताओं वाले वाक्यों में रखो और देखो कि ये कभी नहीं बदलते।"
+     }
+    }
+   ]
   }
  ],
  "images": [
@@ -897,5 +1136,21 @@
    "right": "Patterns differ in shape, not only colour",
    "avoid": "Text, numbers"
   }
- ]
+ ],
+ "def_change": {
+  "changed": "2026-12-22",
+  "why": "the def had three topics; a Class 10 chapter needs four (check.mjs), and p76 carries a distinct skill - the shloka's test as a decision procedure - that the three did not teach",
+  "added_topics": [
+   "9.2 The shloka's test"
+  ],
+  "added_labs": [
+   "c10-sanskrit-jsab1-ch09-test"
+  ],
+  "kept_labs": [
+   "c10-sanskrit-jsab1-ch09-sort",
+   "c10-sanskrit-jsab1-ch09-meanings",
+   "c10-sanskrit-jsab1-ch09-sentences"
+  ],
+  "note": "9.3 now names five classes (कालवाचक, स्थानवाचक, युग्मानि, समानार्थक, विकीर्ण) as p77 prints them"
+ }
 }

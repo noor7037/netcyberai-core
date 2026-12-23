@@ -1,0 +1,1637 @@
+{
+ "chapter_key": "u.c10.information_technology.it402.ch04",
+ "class": 10,
+ "subject_id": "information_technology",
+ "title": "Web Applications and Security",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Working with accessibility options",
+   "labs": [
+    "c10-information_technology-it402-ch04-access"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Networking fundamentals",
+   "labs": [
+    "c10-information_technology-it402-ch04-nettypes"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Getting online: ISPs, modems and types of connection",
+   "labs": [
+    "c10-information_technology-it402-ch04-connect"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Instant messaging and blogs",
+   "labs": [
+    "c10-information_technology-it402-ch04-chat"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Online transactions and internet security",
+   "labs": [
+    "c10-information_technology-it402-ch04-shopsafe"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Maintaining workplace safety",
+   "labs": [
+    "c10-information_technology-it402-ch04-safety"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Accidents, emergencies and health at the workplace",
+   "labs": [
+    "c10-information_technology-it402-ch04-evacuate"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-information_technology-it402-ch04-access",
+   "topic": "1",
+   "template": "match",
+   "title": {
+    "en": "Accessibility options: who do they help?",
+    "hi": "Accessibility options: ये किसकी मदद करते हैं?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "sticky",
+      "left": {
+       "en": "StickyKeys",
+       "hi": "StickyKeys"
+      },
+      "right": {
+       "en": "Press Ctrl, Alt, Del one at a time instead of together",
+       "hi": "Ctrl, Alt, Del साथ नहीं, एक-एक करके दबाओ"
+      },
+      "why": {
+       "en": "Helps people who cannot hold several keys at once.",
+       "hi": "उनकी मदद जो कई keys एक साथ नहीं दबा पाते।"
+      }
+     },
+     {
+      "id": "filter",
+      "left": {
+       "en": "FilterKeys",
+       "hi": "FilterKeys"
+      },
+      "right": {
+       "en": "Ignores very short or repeated key presses",
+       "hi": "बहुत छोटी या बार-बार की key presses अनदेखी करता है"
+      },
+      "why": {
+       "en": "Helps hands that shake or press a key twice.",
+       "hi": "काँपते हाथों या दो बार key दबने में मदद।"
+      }
+     },
+     {
+      "id": "toggle",
+      "left": {
+       "en": "ToggleKeys",
+       "hi": "ToggleKeys"
+      },
+      "right": {
+       "en": "Plays a sound when Caps Lock or Num Lock is pressed",
+       "hi": "Caps Lock या Num Lock दबाने पर आवाज़ करता है"
+      },
+      "why": {
+       "en": "Useful for people with low vision.",
+       "hi": "कम दिखने वालों के लिए उपयोगी।"
+      }
+     },
+     {
+      "id": "sentry",
+      "left": {
+       "en": "SoundSentry",
+       "hi": "SoundSentry"
+      },
+      "right": {
+       "en": "Flashes the screen instead of a warning sound",
+       "hi": "चेतावनी की आवाज़ की जगह screen चमकाता है"
+      },
+      "why": {
+       "en": "Helps people who cannot hear system sounds.",
+       "hi": "उनकी मदद जो system की आवाज़ें नहीं सुन पाते।"
+      }
+     },
+     {
+      "id": "show",
+      "left": {
+       "en": "ShowSounds",
+       "hi": "ShowSounds"
+      },
+      "right": {
+       "en": "Shows captions for speech and sounds",
+       "hi": "बोली और आवाज़ों के captions दिखाता है"
+      },
+      "why": {
+       "en": "Text in place of sound.",
+       "hi": "आवाज़ की जगह text।"
+      }
+     },
+     {
+      "id": "contrast",
+      "left": {
+       "en": "High Contrast",
+       "hi": "High Contrast"
+      },
+      "right": {
+       "en": "Bold colours that make text easy to read",
+       "hi": "गाढ़े रंग जिनसे text आसानी से पढ़ा जाए"
+      },
+      "why": {
+       "en": "For low vision.",
+       "hi": "कम दिखने वालों के लिए।"
+      }
+     },
+     {
+      "id": "mouse",
+      "left": {
+       "en": "MouseKeys",
+       "hi": "MouseKeys"
+      },
+      "right": {
+       "en": "Moves the pointer with the number keys",
+       "hi": "Number keys से pointer चलाना"
+      },
+      "why": {
+       "en": "For people who cannot use a mouse.",
+       "hi": "उनके लिए जो माउस नहीं चला पाते।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Kabir broke his right wrist and can press only one key at a time. Which option helps him type Ctrl+S?",
+      "hi": "कबीर की दाईं कलाई टूटी है और वह एक बार में एक ही key दबा पाता है। Ctrl+S टाइप करने में कौन-सा option मदद करेगा?"
+     },
+     "options": [
+      {
+       "id": "sticky",
+       "en": "StickyKeys",
+       "hi": "स्टिकी कीज़"
+      },
+      {
+       "id": "toggle",
+       "en": "ToggleKeys",
+       "hi": "टॉगल कीज़"
+      },
+      {
+       "id": "sentry",
+       "en": "SoundSentry",
+       "hi": "साउंड सेंट्री"
+      }
+     ],
+     "answer": "sticky"
+    },
+    {
+     "kind": "do",
+     "target": "left:sticky",
+     "expect": "matched:sticky",
+     "say": {
+      "en": "Tap StickyKeys, then what it does.",
+      "hi": "StickyKeys दबाओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:sentry",
+     "expect": "matched:sentry",
+     "say": {
+      "en": "Now match SoundSentry.",
+      "hi": "अब SoundSentry मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Accessibility options make a computer usable by people with different abilities. Keyboard options (StickyKeys, FilterKeys, ToggleKeys) help with typing; sound options (SoundSentry, ShowSounds) turn sounds into something you can see; display options such as High Contrast help low vision; MouseKeys replaces the mouse. In Windows they are in the Ease of Access settings.",
+      "hi": "Accessibility options कंप्यूटर को अलग-अलग क्षमता वाले लोगों के लिए इस्तेमाल लायक़ बनाते हैं। Keyboard options (StickyKeys, FilterKeys, ToggleKeys) टाइप करने में मदद करते हैं; sound options (SoundSentry, ShowSounds) आवाज़ को दिखने वाली चीज़ में बदलते हैं; High Contrast जैसे display options कम दिखने वालों की मदद करते हैं; MouseKeys माउस की जगह लेता है। Windows में ये Ease of Access सेटिंग्स में हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Meher cannot hear the beep when she makes an error. Which option helps?",
+        "hi": "मेहर ग़लती होने पर beep नहीं सुन पाती। कौन-सा option मदद करेगा?"
+       },
+       "options": [
+        {
+         "en": "SoundSentry",
+         "hi": "साउंड सेंट्री"
+        },
+        {
+         "en": "FilterKeys",
+         "hi": "फ़िल्टर कीज़"
+        },
+        {
+         "en": "MouseKeys",
+         "hi": "माउस कीज़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "SoundSentry shows a visual signal in place of the sound.",
+        "hi": "SoundSentry आवाज़ की जगह दिखने वाला संकेत देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is for key presses.",
+         "hi": "वह key presses के लिए है।"
+        },
+        {
+         "en": "That moves the pointer.",
+         "hi": "वह pointer चलाता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the accessibility or Ease of Access settings on a computer or phone. Which one would help your grandparents most?",
+      "hi": "किसी कंप्यूटर या फ़ोन पर accessibility या Ease of Access सेटिंग्स ढूँढो। तुम्हारे दादा-दादी के लिए कौन-सी सबसे मददगार होगी?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-nettypes",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "PAN, LAN, MAN or WAN?",
+    "hi": "PAN, LAN, MAN या WAN?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "pan",
+      "label": {
+       "en": "PAN: around one person",
+       "hi": "PAN: एक व्यक्ति के आसपास"
+      }
+     },
+     {
+      "id": "lan",
+      "label": {
+       "en": "LAN: one building or campus",
+       "hi": "LAN: एक इमारत या campus"
+      }
+     },
+     {
+      "id": "man",
+      "label": {
+       "en": "MAN: one city",
+       "hi": "MAN: एक शहर"
+      }
+     },
+     {
+      "id": "wan",
+      "label": {
+       "en": "WAN: countries and the world",
+       "hi": "WAN: देश और दुनिया"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bt",
+      "text": {
+       "en": "A phone sending a song to earphones by Bluetooth",
+       "hi": "Bluetooth से फ़ोन का गाना earphones तक"
+      },
+      "bin": "pan",
+      "why": {
+       "en": "Bluetooth covers a few metres around one person.",
+       "hi": "Bluetooth एक व्यक्ति के आसपास कुछ मीटर तक रहता है।"
+      }
+     },
+     {
+      "id": "watch",
+      "text": {
+       "en": "A smartwatch linked to its owner's phone",
+       "hi": "स्मार्टवॉच, अपने मालिक के फ़ोन से जुड़ी"
+      },
+      "bin": "pan",
+      "why": {
+       "en": "Personal devices, very short range.",
+       "hi": "निजी उपकरण, बहुत कम दूरी।"
+      }
+     },
+     {
+      "id": "lab",
+      "text": {
+       "en": "Computers of the school lab sharing one printer",
+       "hi": "स्कूल लैब के कंप्यूटर एक printer शेयर करते"
+      },
+      "bin": "lan",
+      "why": {
+       "en": "One room or building.",
+       "hi": "एक कमरा या इमारत।"
+      }
+     },
+     {
+      "id": "office",
+      "text": {
+       "en": "PCs on three floors of one office",
+       "hi": "एक office की तीन मंज़िलों के PCs"
+      },
+      "bin": "lan",
+      "why": {
+       "en": "Still one building.",
+       "hi": "अब भी एक ही इमारत।"
+      }
+     },
+     {
+      "id": "cable",
+      "text": {
+       "en": "A cable TV network across one city",
+       "hi": "एक शहर भर में cable TV network"
+      },
+      "bin": "man",
+      "why": {
+       "en": "It spreads over a city.",
+       "hi": "यह पूरे शहर में फैला है।"
+      }
+     },
+     {
+      "id": "college",
+      "text": {
+       "en": "Colleges of one city linked together",
+       "hi": "एक शहर के colleges आपस में जुड़े"
+      },
+      "bin": "man",
+      "why": {
+       "en": "City-sized network.",
+       "hi": "शहर जितना बड़ा network।"
+      }
+     },
+     {
+      "id": "bank",
+      "text": {
+       "en": "A bank linking its branches across India",
+       "hi": "भारत भर की अपनी शाखाएँ जोड़ता बैंक"
+      },
+      "bin": "wan",
+      "why": {
+       "en": "Spread across a country.",
+       "hi": "पूरे देश में फैला।"
+      }
+     },
+     {
+      "id": "net",
+      "text": {
+       "en": "The Internet",
+       "hi": "Internet"
+      },
+      "bin": "wan",
+      "why": {
+       "en": "The largest WAN of all.",
+       "hi": "सबसे बड़ा WAN।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The Internet joins networks all over the world. Which type is it?",
+      "hi": "Internet पूरी दुनिया के networks जोड़ता है। यह किस प्रकार का है?"
+     },
+     "options": [
+      {
+       "id": "wan",
+       "en": "WAN",
+       "hi": "WAN (वैन)"
+      },
+      {
+       "id": "lan",
+       "en": "LAN",
+       "hi": "LAN (लैन)"
+      },
+      {
+       "id": "pan",
+       "en": "PAN",
+       "hi": "PAN (पैन)"
+      }
+     ],
+     "answer": "wan"
+    },
+    {
+     "kind": "do",
+     "target": "card:bt",
+     "expect": "correct:bt",
+     "say": {
+      "en": "Place the Bluetooth card.",
+      "hi": "Bluetooth वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:bank",
+     "expect": "correct:bank",
+     "say": {
+      "en": "Place the bank card.",
+      "hi": "बैंक वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Networks are named by the area they cover. A PAN (Personal Area Network) links one person's devices over a few metres. A LAN (Local Area Network) covers a room, building or campus. A MAN (Metropolitan Area Network) covers a city. A WAN (Wide Area Network) covers countries; the Internet is the largest WAN.",
+      "hi": "Networks का नाम उनके फैलाव से रखा जाता है। PAN (Personal Area Network) एक व्यक्ति के उपकरणों को कुछ मीटर में जोड़ता है। LAN (Local Area Network) एक कमरा, इमारत या campus। MAN (Metropolitan Area Network) एक शहर। WAN (Wide Area Network) देशों तक; Internet सबसे बड़ा WAN है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which network is the smallest in area?",
+        "hi": "कौन-सा network सबसे कम दूरी तक फैला है?"
+       },
+       "options": [
+        {
+         "en": "LAN",
+         "hi": "लैन (LAN)"
+        },
+        {
+         "en": "PAN",
+         "hi": "पैन (PAN)"
+        },
+        {
+         "en": "WAN",
+         "hi": "वैन (WAN)"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Personal Area Network: a few metres around one person.",
+        "hi": "Personal Area Network: एक व्यक्ति के आसपास कुछ मीटर।"
+       },
+       "wrong": [
+        {
+         "en": "A LAN covers a building.",
+         "hi": "LAN एक इमारत तक होता है।"
+        },
+        "",
+        {
+         "en": "A WAN is the largest.",
+         "hi": "WAN सबसे बड़ा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which networks did you use today? Name one PAN and one LAN from your day.",
+      "hi": "आज तुमने कौन-से networks इस्तेमाल किए? अपने दिन से एक PAN और एक LAN बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-connect",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Ways to connect to the Internet",
+    "hi": "Internet से जुड़ने के तरीक़े"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "dial",
+      "left": {
+       "en": "Dial-up",
+       "hi": "Dial-up"
+      },
+      "right": {
+       "en": "Uses the phone line; slow, and the phone is busy while online",
+       "hi": "फ़ोन लाइन इस्तेमाल करता है; धीमा, और online रहते फ़ोन व्यस्त"
+      },
+      "why": {
+       "en": "The oldest home connection.",
+       "hi": "घर का सबसे पुराना connection।"
+      }
+     },
+     {
+      "id": "dsl",
+      "left": {
+       "en": "DSL",
+       "hi": "DSL"
+      },
+      "right": {
+       "en": "Uses the phone line, but calls still work while online",
+       "hi": "फ़ोन लाइन से, पर online रहते भी calls चलती हैं"
+      },
+      "why": {
+       "en": "Voice and data share the line on different signals.",
+       "hi": "आवाज़ और data अलग signals पर एक लाइन शेयर करते हैं।"
+      }
+     },
+     {
+      "id": "cable",
+      "left": {
+       "en": "Cable",
+       "hi": "Cable"
+      },
+      "right": {
+       "en": "Comes through the cable TV line",
+       "hi": "Cable TV लाइन से आता है"
+      },
+      "why": {
+       "en": "Uses the same cable as television.",
+       "hi": "Television वाली cable इस्तेमाल करता है।"
+      }
+     },
+     {
+      "id": "sat",
+      "left": {
+       "en": "Satellite",
+       "hi": "Satellite"
+      },
+      "right": {
+       "en": "Through a dish and a satellite; reaches remote places",
+       "hi": "Dish और satellite से; दूर-दराज़ जगहों तक पहुँचता है"
+      },
+      "why": {
+       "en": "No ground cables needed.",
+       "hi": "ज़मीनी cables नहीं चाहिए।"
+      }
+     },
+     {
+      "id": "wifi",
+      "left": {
+       "en": "Wi-Fi",
+       "hi": "Wi-Fi"
+      },
+      "right": {
+       "en": "Wireless link to a nearby router or hotspot",
+       "hi": "पास के router या hotspot से बिना तार का link"
+      },
+      "why": {
+       "en": "Short range wireless LAN.",
+       "hi": "कम दूरी वाला wireless LAN।"
+      }
+     },
+     {
+      "id": "mob",
+      "left": {
+       "en": "3G / 4G / 5G",
+       "hi": "3G / 4G / 5G"
+      },
+      "right": {
+       "en": "Mobile data from phone towers",
+       "hi": "Phone towers से mobile data"
+      },
+      "why": {
+       "en": "Works wherever there is mobile signal.",
+       "hi": "जहाँ mobile signal हो, वहाँ चलता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A village far from cables and towers needs the Internet. Which option reaches it?",
+      "hi": "Cables और towers से दूर एक गाँव को Internet चाहिए। कौन-सा तरीक़ा वहाँ पहुँचेगा?"
+     },
+     "options": [
+      {
+       "id": "sat",
+       "en": "Satellite",
+       "hi": "Satellite (सैटेलाइट)"
+      },
+      {
+       "id": "dial",
+       "en": "Dial-up",
+       "hi": "Dial-up (डायल-अप)"
+      },
+      {
+       "id": "cable",
+       "en": "Cable",
+       "hi": "Cable (केबल)"
+      }
+     ],
+     "answer": "sat"
+    },
+    {
+     "kind": "do",
+     "target": "left:dsl",
+     "expect": "matched:dsl",
+     "say": {
+      "en": "Tap DSL, then its description.",
+      "hi": "DSL दबाओ, फिर उसका विवरण।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:sat",
+     "expect": "matched:sat",
+     "say": {
+      "en": "Now match Satellite.",
+      "hi": "अब Satellite मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An ISP (Internet Service Provider) gives the connection. Wired kinds use the phone line (dial-up, DSL) or the TV cable; wireless kinds use satellites, Wi-Fi routers or mobile towers (3G, 4G, 5G). A modem changes the computer's digital signals into signals the line can carry and back.",
+      "hi": "ISP (Internet Service Provider) connection देता है। तार वाले तरीक़े फ़ोन लाइन (dial-up, DSL) या TV cable इस्तेमाल करते हैं; बिना तार वाले satellite, Wi-Fi router या mobile towers (3G, 4G, 5G)। Modem कंप्यूटर के digital signals को लाइन पर चलने लायक़ signals में बदलता है और वापस भी।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which connection keeps the phone free for calls while online, on the same line?",
+        "hi": "कौन-सा connection उसी लाइन पर online रहते हुए भी फ़ोन calls के लिए ख़ाली रखता है?"
+       },
+       "options": [
+        {
+         "en": "Dial-up",
+         "hi": "Dial-up (डायल-अप)"
+        },
+        {
+         "en": "Satellite",
+         "hi": "सैटेलाइट (Satellite)"
+        },
+        {
+         "en": "DSL",
+         "hi": "डीएसएल (DSL)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "DSL sends data and voice on different signals of the same line.",
+        "hi": "DSL एक ही लाइन पर data और आवाज़ अलग signals पर भेजता है।"
+       },
+       "wrong": [
+        {
+         "en": "Dial-up keeps the line busy.",
+         "hi": "Dial-up लाइन व्यस्त रखता है।"
+        },
+        {
+         "en": "Satellite does not use the phone line.",
+         "hi": "Satellite फ़ोन लाइन इस्तेमाल नहीं करता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask at home: how does your family connect to the Internet, and who is the ISP?",
+      "hi": "घर पर पूछो: परिवार Internet से कैसे जुड़ता है, और ISP कौन है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-chat",
+   "topic": "4",
+   "template": "scenario",
+   "title": {
+    "en": "Group chat manners",
+    "hi": "Group chat के तौर-तरीक़े"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "A member of the class project group chat",
+     "hi": "Class project के group chat का सदस्य"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "Your project group chat has 30 classmates and the teacher. Ravi posts at 11 p.m.: 'WHO HAS NOT SENT THE SLIDES???' What do you do?",
+       "hi": "तुम्हारे project group chat में 30 सहपाठी और टीचर हैं। रवि रात 11 बजे लिखता है: 'WHO HAS NOT SENT THE SLIDES???' तुम क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "calm",
+        "text": {
+         "en": "Reply in the morning, politely, in normal letters",
+         "hi": "सुबह, विनम्रता से, सामान्य अक्षरों में जवाब दो"
+        },
+        "next": "share",
+        "good": true,
+        "feedback": {
+         "en": "Capital letters read like shouting, and late-night messages disturb people. A calm reply in normal hours is better.",
+         "hi": "Capital letters चिल्लाने जैसे लगते हैं, और रात के messages लोगों को परेशान करते हैं। सही समय पर शांत जवाब बेहतर है।"
+        }
+       },
+       {
+        "id": "shout",
+        "text": {
+         "en": "Reply at once: 'NOT ME!!!'",
+         "hi": "तुरंत जवाब दो: 'NOT ME!!!'"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "Now two people are shouting at night.",
+         "hi": "अब दो लोग रात में चिल्ला रहे हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "share",
+      "text": {
+       "en": "Aman asks everyone to post their home address and phone number so he can send invitations. What do you do?",
+       "hi": "अमन सबसे घर का पता और फ़ोन नंबर group में डालने को कहता है ताकि invitation भेज सके। तुम क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "private",
+        "text": {
+         "en": "Do not post it in the group; share it only privately if needed",
+         "hi": "Group में मत डालो; ज़रूरत हो तो सिर्फ़ निजी रूप से दो"
+        },
+        "next": "forward",
+        "good": true,
+        "feedback": {
+         "en": "Personal details in a big group can reach strangers.",
+         "hi": "बड़े group में निजी जानकारी अनजान लोगों तक पहुँच सकती है।"
+        }
+       },
+       {
+        "id": "post",
+        "text": {
+         "en": "Post your address and number in the group",
+         "hi": "पता और नंबर group में डाल दो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "Anyone in the group, and anyone they forward it to, can now see it.",
+         "hi": "Group का हर व्यक्ति, और जिसे वह आगे भेजे, अब इसे देख सकता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "forward",
+      "text": {
+       "en": "Someone forwards a message: 'Send this to 10 groups or your phone will be hacked!' What do you do?",
+       "hi": "कोई एक message आगे भेजता है: 'इसे 10 groups में भेजो वरना तुम्हारा फ़ोन hack हो जाएगा!' तुम क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "ignore",
+        "text": {
+         "en": "Do not forward it, and tell the group it is a hoax",
+         "hi": "आगे मत भेजो, और group को बताओ कि यह झूठा है"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "Chain messages are spam. Stopping them protects everyone's time.",
+         "hi": "Chain messages spam हैं। उन्हें रोकने से सबका समय बचता है।"
+        }
+       },
+       {
+        "id": "fwd",
+        "text": {
+         "en": "Forward it just in case",
+         "hi": "डर के मारे आगे भेज दो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "Forwarding spreads the hoax further.",
+         "hi": "आगे भेजने से झूठ और फैलता है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Why do messages in all capital letters seem rude?",
+      "hi": "सारे capital letters वाले messages बुरे क्यों लगते हैं?"
+     },
+     "options": [
+      {
+       "id": "shout",
+       "en": "They read like shouting",
+       "hi": "वे चिल्लाने जैसे लगते हैं"
+      },
+      {
+       "id": "long",
+       "en": "They are longer",
+       "hi": "वे लंबे होते हैं"
+      },
+      {
+       "id": "slow",
+       "en": "They send slowly",
+       "hi": "वे धीरे जाते हैं"
+      }
+     ],
+     "answer": "shout"
+    },
+    {
+     "kind": "do",
+     "target": "choice:start:calm",
+     "expect": "chose:calm",
+     "say": {
+      "en": "Choose how to answer Ravi.",
+      "hi": "चुनो कि रवि को कैसे जवाब दोगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:share:private",
+     "expect": "chose:private",
+     "say": {
+      "en": "Choose what to do about your address.",
+      "hi": "चुनो कि अपने पते का क्या करोगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:forward:ignore",
+     "expect": "chose:ignore",
+     "say": {
+      "en": "Choose what to do with the chain message.",
+      "hi": "Chain message का क्या करोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Instant messaging is real-time text, voice or video chat over the Internet. Good manners online: be polite, avoid ALL CAPS, message at sensible hours, keep personal details private, do not forward chain messages or rumours, and log out on shared computers.",
+      "hi": "Instant messaging, Internet पर तुरंत होने वाली text, आवाज़ या video बातचीत है। Online अच्छे तौर-तरीक़े: विनम्र रहो, सारे capital letters से बचो, ठीक समय पर message करो, निजी जानकारी निजी रखो, chain messages या अफ़वाहें आगे मत भेजो, और साझा कंप्यूटर पर log out करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is good instant messaging etiquette?",
+        "hi": "Instant messaging का अच्छा तरीक़ा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "Ask before adding someone to a group",
+         "hi": "किसी को group में जोड़ने से पहले पूछो"
+        },
+        {
+         "en": "Forward every message you get",
+         "hi": "हर message आगे भेजो"
+        },
+        {
+         "en": "Share your password with friends",
+         "hi": "दोस्तों को अपना password बताओ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Respecting others' choice and privacy is the heart of etiquette.",
+        "hi": "दूसरों की मर्ज़ी और privacy का सम्मान ही तौर-तरीक़े का मूल है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That spreads spam.",
+         "hi": "इससे spam फैलता है।"
+        },
+        {
+         "en": "Passwords are never shared.",
+         "hi": "Password कभी शेयर नहीं होता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Restart and make a poor choice. What does the feedback say would go wrong?",
+      "hi": "फिर से शुरू करो और ग़लत चुनाव करो। Feedback बताता है कि क्या बिगड़ेगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-shopsafe",
+   "topic": "5",
+   "template": "scenario",
+   "title": {
+    "en": "A safe online purchase",
+    "hi": "सुरक्षित online ख़रीदारी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "home",
+    "role": {
+     "en": "A student buying a geometry box online with a parent",
+     "hi": "माता-पिता के साथ online geometry box ख़रीदता छात्र"
+    },
+    "scenes": [
+     {
+      "id": "site",
+      "text": {
+       "en": "You find the geometry box on two sites. One address starts with https and shows a padlock. The other starts with http and offers it at one-tenth of the price. Which do you use?",
+       "hi": "तुम्हें geometry box दो sites पर मिलता है। एक का पता https से शुरू होता है और ताला दिखाता है। दूसरी http से शुरू होती है और दसवें हिस्से की क़ीमत पर दे रही है। कौन-सी चुनोगे?"
+      },
+      "choices": [
+       {
+        "id": "https",
+        "text": {
+         "en": "The https site with the padlock",
+         "hi": "ताले वाली https site"
+        },
+        "next": "pay",
+        "good": true,
+        "feedback": {
+         "en": "https means the data between you and the site is encrypted.",
+         "hi": "https का मतलब है तुम्हारे और site के बीच data encrypt होता है।"
+        }
+       },
+       {
+        "id": "cheap",
+        "text": {
+         "en": "The very cheap http site",
+         "hi": "बहुत सस्ती http site"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "No encryption, and a price that is too good to be true is a warning sign.",
+         "hi": "कोई encryption नहीं, और बहुत ही अच्छी क़ीमत ख़तरे का संकेत है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "pay",
+      "text": {
+       "en": "At payment, your parent is on a café's free public Wi-Fi. What should you do?",
+       "hi": "Payment के समय तुम्हारे माता-पिता एक café के मुफ़्त public Wi-Fi पर हैं। क्या करना चाहिए?"
+      },
+      "choices": [
+       {
+        "id": "home",
+        "text": {
+         "en": "Wait and pay from home or on mobile data",
+         "hi": "रुको और घर से या mobile data से pay करो"
+        },
+        "next": "otp",
+        "good": true,
+        "feedback": {
+         "en": "Public Wi-Fi can be watched by others; a trusted network is safer for payments.",
+         "hi": "Public Wi-Fi पर दूसरे नज़र रख सकते हैं; payment के लिए भरोसेमंद network ज़्यादा सुरक्षित है।"
+        }
+       },
+       {
+        "id": "cafe",
+        "text": {
+         "en": "Pay on the café Wi-Fi",
+         "hi": "Café के Wi-Fi पर pay करो"
+        },
+        "next": "otp",
+        "feedback": {
+         "en": "Risky. Payments are safer on a private network.",
+         "hi": "जोखिम भरा। Payments निजी network पर ज़्यादा सुरक्षित हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "otp",
+      "text": {
+       "en": "Later a caller says he is from the bank and asks for the OTP that just arrived 'to confirm the order'. What do you do?",
+       "hi": "बाद में एक caller कहता है वह बैंक से है और 'order पक्का करने' के लिए अभी आया OTP माँगता है। तुम क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "refuse",
+        "text": {
+         "en": "Refuse and hang up; never share an OTP, PIN or CVV",
+         "hi": "मना करके फ़ोन रखो; OTP, PIN या CVV कभी मत बताओ"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "Banks never ask for an OTP. This is a fraud call.",
+         "hi": "बैंक कभी OTP नहीं माँगते। यह fraud call है।"
+        }
+       },
+       {
+        "id": "give",
+        "text": {
+         "en": "Read out the OTP",
+         "hi": "OTP पढ़कर बता दो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "The OTP lets the caller take money from the account.",
+         "hi": "OTP से caller account से पैसे निकाल सकता है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does the padlock and https at the start of a web address tell you?",
+      "hi": "वेब पते की शुरुआत में ताला और https क्या बताते हैं?"
+     },
+     "options": [
+      {
+       "id": "enc",
+       "en": "The connection is encrypted",
+       "hi": "Connection encrypt है"
+      },
+      {
+       "id": "cheap",
+       "en": "The site is cheapest",
+       "hi": "Site सबसे सस्ती है"
+      },
+      {
+       "id": "gov",
+       "en": "The site belongs to the government",
+       "hi": "Site सरकार की है"
+      }
+     ],
+     "answer": "enc"
+    },
+    {
+     "kind": "do",
+     "target": "choice:site:https",
+     "expect": "chose:https",
+     "say": {
+      "en": "Choose a site.",
+      "hi": "एक site चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:pay:home",
+     "expect": "chose:home",
+     "say": {
+      "en": "Choose where to pay from.",
+      "hi": "चुनो कहाँ से pay करोगे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:otp:refuse",
+     "expect": "chose:refuse",
+     "say": {
+      "en": "Choose what to do with the caller.",
+      "hi": "Caller के साथ क्या करोगे, चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Online transactions such as shopping, bill payment and ticket booking are quick, but need care: use https sites with a padlock, pay on a trusted network, use strong passwords, check the amount, and never share an OTP, PIN or CVV with anyone. Phishing messages and calls pretend to be a bank or shop to steal these details.",
+      "hi": "Online transactions, जैसे ख़रीदारी, bill भरना और ticket booking, तेज़ हैं, पर सावधानी चाहिए: ताले वाली https sites लो, भरोसेमंद network पर pay करो, मज़बूत passwords रखो, रक़म जाँचो, और OTP, PIN या CVV किसी को मत बताओ। Phishing messages और calls बैंक या दुकान बनकर ये जानकारी चुराते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A message says 'Your account will close today, click this link and enter your PIN'. What is it?",
+        "hi": "एक message कहता है 'तुम्हारा account आज बंद हो जाएगा, यह link दबाओ और PIN डालो'। यह क्या है?"
+       },
+       "options": [
+        {
+         "en": "A normal bank notice",
+         "hi": "बैंक का सामान्य notice"
+        },
+        {
+         "en": "A phishing attempt",
+         "hi": "एक phishing कोशिश"
+        },
+        {
+         "en": "A software update",
+         "hi": "सॉफ़्टवेयर अपडेट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Urgency plus a link plus a secret request is the pattern of phishing.",
+        "hi": "जल्दबाज़ी, link और गुप्त जानकारी की माँग, यही phishing का तरीक़ा है।"
+       },
+       "wrong": [
+        {
+         "en": "Banks never ask for a PIN by message.",
+         "hi": "बैंक message से कभी PIN नहीं माँगते।"
+        },
+        "",
+        {
+         "en": "Updates never ask for a PIN.",
+         "hi": "Updates कभी PIN नहीं माँगते।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Restart and pick the cheap site. What warning did you miss?",
+      "hi": "फिर से शुरू करो और सस्ती site चुनो। कौन-सी चेतावनी छूट गई?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-safety",
+   "topic": "6",
+   "template": "sort",
+   "title": {
+    "en": "Which safety rule is this?",
+    "hi": "यह कौन-सा सुरक्षा नियम है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "fire",
+      "label": {
+       "en": "Fire safety",
+       "hi": "आग से सुरक्षा"
+      }
+     },
+     {
+      "id": "elec",
+      "label": {
+       "en": "Electrical safety",
+       "hi": "बिजली से सुरक्षा"
+      }
+     },
+     {
+      "id": "slip",
+      "label": {
+       "en": "Falls and slips",
+       "hi": "गिरने और फिसलने से बचाव"
+      }
+     },
+     {
+      "id": "ergo",
+      "label": {
+       "en": "Healthy posture",
+       "hi": "सही बैठने का तरीक़ा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "ext",
+      "text": {
+       "en": "Know where the fire extinguisher is",
+       "hi": "पता रखो fire extinguisher कहाँ है"
+      },
+      "bin": "fire",
+      "why": {
+       "en": "Seconds matter in a fire.",
+       "hi": "आग में हर सेकंड क़ीमती है।"
+      }
+     },
+     {
+      "id": "exit",
+      "text": {
+       "en": "Keep emergency exits clear",
+       "hi": "Emergency exits ख़ाली रखो"
+      },
+      "bin": "fire",
+      "why": {
+       "en": "Blocked exits trap people.",
+       "hi": "रुके exits लोगों को फँसा देते हैं।"
+      }
+     },
+     {
+      "id": "plug",
+      "text": {
+       "en": "Do not plug many devices into one socket",
+       "hi": "एक socket में कई उपकरण मत लगाओ"
+      },
+      "bin": "elec",
+      "why": {
+       "en": "Overloading heats the wiring.",
+       "hi": "ज़्यादा load से wiring गर्म होती है।"
+      }
+     },
+     {
+      "id": "wet",
+      "text": {
+       "en": "Never touch switches with wet hands",
+       "hi": "गीले हाथों से switch मत छुओ"
+      },
+      "bin": "elec",
+      "why": {
+       "en": "Water conducts electricity.",
+       "hi": "पानी बिजली का चालक है।"
+      }
+     },
+     {
+      "id": "spill",
+      "text": {
+       "en": "Wipe up spilt water at once",
+       "hi": "गिरा पानी तुरंत पोंछो"
+      },
+      "bin": "slip",
+      "why": {
+       "en": "Wet floors cause slips.",
+       "hi": "गीले फ़र्श से फिसलन होती है।"
+      }
+     },
+     {
+      "id": "wire",
+      "text": {
+       "en": "Do not run cables across walkways",
+       "hi": "रास्ते में cables मत बिछाओ"
+      },
+      "bin": "slip",
+      "why": {
+       "en": "People trip over loose cables.",
+       "hi": "ढीली cables से लोग ठोकर खाते हैं।"
+      }
+     },
+     {
+      "id": "screen",
+      "text": {
+       "en": "Keep the top of the screen at eye level",
+       "hi": "Screen का ऊपरी हिस्सा आँखों की सीध में रखो"
+      },
+      "bin": "ergo",
+      "why": {
+       "en": "This keeps the neck straight.",
+       "hi": "इससे गर्दन सीधी रहती है।"
+      }
+     },
+     {
+      "id": "break",
+      "text": {
+       "en": "Look away from the screen every 20 minutes",
+       "hi": "हर 20 मिनट में screen से नज़र हटाओ"
+      },
+      "bin": "ergo",
+      "why": {
+       "en": "Short breaks reduce eye strain.",
+       "hi": "छोटे विराम से आँखों का तनाव घटता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A frayed computer cable lies under a desk. Which kind of risk is it mainly?",
+      "hi": "डेस्क के नीचे एक घिसी हुई computer cable पड़ी है। यह मुख्य रूप से किस तरह का ख़तरा है?"
+     },
+     "options": [
+      {
+       "id": "elec",
+       "en": "Electrical",
+       "hi": "बिजली का"
+      },
+      {
+       "id": "ergo",
+       "en": "Posture",
+       "hi": "बैठने के तरीक़े का"
+      },
+      {
+       "id": "fire",
+       "en": "None at all",
+       "hi": "कोई ख़तरा नहीं"
+      }
+     ],
+     "answer": "elec"
+    },
+    {
+     "kind": "do",
+     "target": "card:plug",
+     "expect": "correct:plug",
+     "say": {
+      "en": "Place the socket card.",
+      "hi": "Socket वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:screen",
+     "expect": "correct:screen",
+     "say": {
+      "en": "Place the screen card.",
+      "hi": "Screen वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all the cards and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Workplace safety rules fall into a few groups: fire (extinguishers, clear exits, no blocked doors), electrical (no overloading, no wet hands, report damaged cables), falls and slips (dry floors, no loose cables, good lighting) and healthy posture for computer work (screen at eye level, back supported, regular breaks).",
+      "hi": "Workplace के सुरक्षा नियम कुछ समूहों में आते हैं: आग (extinguishers, ख़ाली exits, रुके दरवाज़े नहीं), बिजली (ज़्यादा load नहीं, गीले हाथ नहीं, ख़राब cables की सूचना), गिरना और फिसलना (सूखे फ़र्श, ढीली cables नहीं, अच्छी रोशनी) और कंप्यूटर पर काम के लिए सही बैठना (screen आँखों की सीध में, पीठ को सहारा, नियमित विराम)।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which fire extinguisher must NOT be water-based?",
+        "hi": "कौन-सी आग पर पानी वाला extinguisher नहीं चलाना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Burning paper",
+         "hi": "जलता काग़ज़"
+        },
+        {
+         "en": "Burning wood",
+         "hi": "जलती लकड़ी"
+        },
+        {
+         "en": "A fire in electrical equipment",
+         "hi": "बिजली के उपकरण में लगी आग"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Water conducts electricity; use a CO₂ or dry powder extinguisher on electrical fires.",
+        "hi": "पानी बिजली का चालक है; बिजली की आग पर CO₂ या dry powder extinguisher लो।"
+       },
+       "wrong": [
+        {
+         "en": "Water is fine on paper.",
+         "hi": "काग़ज़ पर पानी ठीक है।"
+        },
+        {
+         "en": "Water is fine on wood.",
+         "hi": "लकड़ी पर पानी ठीक है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Walk around your classroom. Find one possible hazard and the rule that would remove it.",
+      "hi": "अपनी class में घूमो। एक संभावित ख़तरा और उसे हटाने वाला नियम ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch04-evacuate",
+   "topic": "7",
+   "template": "sequence",
+   "title": {
+    "en": "When the fire alarm rings",
+    "hi": "जब fire alarm बजे"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "stop",
+      "text": {
+       "en": "Stop work and stay calm when the alarm sounds.",
+       "hi": "Alarm बजते ही काम रोको और शांत रहो।"
+      }
+     },
+     {
+      "id": "leave",
+      "text": {
+       "en": "Leave belongings and follow the marked exit route.",
+       "hi": "सामान छोड़ो और निशान वाले exit रास्ते पर चलो।"
+      }
+     },
+     {
+      "id": "stairs",
+      "text": {
+       "en": "Use the stairs, never the lift.",
+       "hi": "सीढ़ियाँ लो, lift कभी नहीं।"
+      }
+     },
+     {
+      "id": "assemble",
+      "text": {
+       "en": "Go to the assembly point outside.",
+       "hi": "बाहर assembly point पर जाओ।"
+      }
+     },
+     {
+      "id": "count",
+      "text": {
+       "en": "Report to the person taking the head count.",
+       "hi": "Head count लेने वाले को अपनी हाज़िरी बताओ।"
+      }
+     },
+     {
+      "id": "wait",
+      "text": {
+       "en": "Go back only when told it is safe.",
+       "hi": "तभी लौटो जब बताया जाए कि सब सुरक्षित है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Why should you never use a lift during a fire?",
+      "hi": "आग के समय lift क्यों नहीं लेनी चाहिए?"
+     },
+     "options": [
+      {
+       "id": "stuck",
+       "en": "It can stop or fill with smoke",
+       "hi": "वह रुक सकती है या धुएँ से भर सकती है"
+      },
+      {
+       "id": "slow",
+       "en": "It is too slow on normal days",
+       "hi": "आम दिनों में धीमी होती है"
+      },
+      {
+       "id": "crowd",
+       "en": "Lifts are only for teachers",
+       "hi": "Lifts सिर्फ़ टीचरों के लिए हैं"
+      }
+     ],
+     "answer": "stuck"
+    },
+    {
+     "kind": "do",
+     "target": "item:stairs",
+     "expect": "placed:stairs",
+     "say": {
+      "en": "Place the card about the stairs.",
+      "hi": "सीढ़ियों वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the steps and press Check.",
+      "hi": "सारे स्टेप्स क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An evacuation is a planned, quick exit from a building in an emergency. Stay calm, leave belongings, follow exits, use stairs, gather at the assembly point and report, so that everyone can be counted and no one goes back inside too soon.",
+      "hi": "Evacuation, emergency में इमारत से योजना के साथ जल्दी बाहर निकलना है। शांत रहो, सामान छोड़ो, exits पर चलो, सीढ़ियाँ लो, assembly point पर इकट्ठा होकर हाज़िरी दो, ताकि सबकी गिनती हो सके और कोई जल्दी अंदर न लौटे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is the head count at the assembly point important?",
+        "hi": "Assembly point पर head count क्यों ज़रूरी है?"
+       },
+       "options": [
+        {
+         "en": "It shows at once if anyone is missing",
+         "hi": "इससे तुरंत पता चलता है कि कोई छूटा तो नहीं"
+        },
+        {
+         "en": "It decides who goes home first",
+         "hi": "इससे तय होता है कौन पहले घर जाएगा"
+        },
+        {
+         "en": "It is only a formality",
+         "hi": "यह बस एक रस्म है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A missing person can then be reported to rescuers quickly.",
+        "hi": "छूटे व्यक्ति की सूचना तब बचाव दल को जल्दी दी जा सकती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is not its purpose.",
+         "hi": "यह इसका मक़सद नहीं।"
+        },
+        {
+         "en": "It can save a life.",
+         "hi": "इससे जान बच सकती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the exit route and assembly point for your classroom. Is the route clear today?",
+      "hi": "अपनी class का exit रास्ता और assembly point ढूँढो। क्या आज रास्ता ख़ाली है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

@@ -1,0 +1,1428 @@
+{
+ "chapter_key": "u.c10.information_technology.it402.ch01",
+ "class": 10,
+ "subject_id": "information_technology",
+ "title": "Digital Documentation (Advanced) using LibreOffice Writer",
+ "source": "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/402-IT-X.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Styles and style categories",
+   "labs": [
+    "c10-information_technology-it402-ch01-categories"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Applying, creating, updating and loading styles",
+   "labs": [
+    "c10-information_technology-it402-ch01-newstyle"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Inserting and modifying images",
+   "labs": [
+    "c10-information_technology-it402-ch01-imagetools"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Positioning images and drawing objects: arrange, anchor, align, wrap, group",
+   "labs": [
+    "c10-information_technology-it402-ch01-wrap"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Templates",
+   "labs": [
+    "c10-information_technology-it402-ch01-template"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Table of contents",
+   "labs": [
+    "c10-information_technology-it402-ch01-toc"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Mail merge",
+   "labs": [
+    "c10-information_technology-it402-ch01-recipients"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-information_technology-it402-ch01-categories",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "Which style category?",
+    "hi": "कौन-सी style category?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "page",
+      "label": {
+       "en": "Page style",
+       "hi": "Page style (पेज)"
+      }
+     },
+     {
+      "id": "para",
+      "label": {
+       "en": "Paragraph style",
+       "hi": "Paragraph style (पैराग्राफ़)"
+      }
+     },
+     {
+      "id": "char",
+      "label": {
+       "en": "Character style",
+       "hi": "Character style (अक्षर)"
+      }
+     },
+     {
+      "id": "list",
+      "label": {
+       "en": "List style",
+       "hi": "List style (सूची)"
+      }
+     },
+     {
+      "id": "frame",
+      "label": {
+       "en": "Frame style",
+       "hi": "Frame style (फ़्रेम)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "land",
+      "text": {
+       "en": "Landscape layout with a page border",
+       "hi": "Landscape लेआउट और पेज का बॉर्डर"
+      },
+      "bin": "page",
+      "why": {
+       "en": "Orientation, margins and borders belong to the whole page.",
+       "hi": "Orientation, margin और बॉर्डर पूरे पेज के होते हैं।"
+      }
+     },
+     {
+      "id": "head",
+      "text": {
+       "en": "Same header and margins on every page",
+       "hi": "हर पेज पर एक-सा header और margin"
+      },
+      "bin": "page",
+      "why": {
+       "en": "Headers, footers and margins are set in a page style.",
+       "hi": "Header, footer और margin page style में तय होते हैं।"
+      }
+     },
+     {
+      "id": "space",
+      "text": {
+       "en": "Line spacing and indent of a heading",
+       "hi": "Heading की line spacing और indent"
+      },
+      "bin": "para",
+      "why": {
+       "en": "Spacing and indents act on a whole paragraph.",
+       "hi": "Spacing और indent पूरे पैराग्राफ़ पर लगते हैं।"
+      }
+     },
+     {
+      "id": "align",
+      "text": {
+       "en": "Justified alignment of all body text",
+       "hi": "सारे body text का justified alignment"
+      },
+      "bin": "para",
+      "why": {
+       "en": "Alignment is a paragraph setting.",
+       "hi": "Alignment पैराग्राफ़ की सेटिंग है।"
+      }
+     },
+     {
+      "id": "word",
+      "text": {
+       "en": "One word in bold red inside a sentence",
+       "hi": "वाक्य के अंदर एक शब्द bold और लाल"
+      },
+      "bin": "char",
+      "why": {
+       "en": "Only a few characters change, not the paragraph.",
+       "hi": "सिर्फ़ कुछ अक्षर बदलते हैं, पूरा पैराग्राफ़ नहीं।"
+      }
+     },
+     {
+      "id": "link",
+      "text": {
+       "en": "Colour and underline of a web link",
+       "hi": "Web link का रंग और underline"
+      },
+      "bin": "char",
+      "why": {
+       "en": "A link is a run of characters inside a paragraph.",
+       "hi": "Link पैराग्राफ़ के अंदर अक्षरों का एक हिस्सा है।"
+      }
+     },
+     {
+      "id": "bul",
+      "text": {
+       "en": "Round bullets for a shopping list",
+       "hi": "शॉपिंग लिस्ट के लिए गोल bullets"
+      },
+      "bin": "list",
+      "why": {
+       "en": "Bullets and numbering are list styles.",
+       "hi": "Bullets और numbering list style हैं।"
+      }
+     },
+     {
+      "id": "num",
+      "text": {
+       "en": "Numbering 1, 2, 3 for the steps of a recipe",
+       "hi": "रेसिपी के स्टेप्स के लिए 1, 2, 3 numbering"
+      },
+      "bin": "list",
+      "why": {
+       "en": "Numbered steps use a list style.",
+       "hi": "Numbered स्टेप्स list style से बनते हैं।"
+      }
+     },
+     {
+      "id": "box",
+      "text": {
+       "en": "Border and position of a text box",
+       "hi": "Text box का बॉर्डर और जगह"
+      },
+      "bin": "frame",
+      "why": {
+       "en": "A text box sits in a frame.",
+       "hi": "Text box एक frame में रहता है।"
+      }
+     },
+     {
+      "id": "cap",
+      "text": {
+       "en": "A boxed area that holds a picture and caption",
+       "hi": "चित्र और caption रखने वाला बॉक्स"
+      },
+      "bin": "frame",
+      "why": {
+       "en": "Frames hold pictures, captions and text boxes.",
+       "hi": "Frame में चित्र, caption और text box रहते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A whole page must turn landscape. Which style category changes that?",
+      "hi": "पूरा पेज landscape करना है। कौन-सी style category यह बदलेगी?"
+     },
+     "options": [
+      {
+       "id": "page",
+       "en": "Page style",
+       "hi": "पेज स्टाइल"
+      },
+      {
+       "id": "para",
+       "en": "Paragraph style",
+       "hi": "पैराग्राफ़ स्टाइल"
+      },
+      {
+       "id": "char",
+       "en": "Character style",
+       "hi": "कैरेक्टर स्टाइल"
+      }
+     ],
+     "answer": "page"
+    },
+    {
+     "kind": "do",
+     "target": "card:land",
+     "expect": "correct:land",
+     "say": {
+      "en": "Tap the landscape card, then tap the bin it belongs to.",
+      "hi": "Landscape वाला कार्ड दबाओ, फिर उसका सही बिन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:word",
+     "expect": "correct:word",
+     "say": {
+      "en": "Now place the card about one red word.",
+      "hi": "अब एक लाल शब्द वाला कार्ड सही जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card, then press Check.",
+      "hi": "सारे कार्ड छाँटो, फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Ask what the format covers. The whole page: page style. A whole paragraph: paragraph style. A few letters inside a paragraph: character style. Bullets or numbers: list style. A box holding a picture or text: frame style.",
+      "hi": "पूछो कि फ़ॉर्मेट किस पर लगता है। पूरा पेज: page style। पूरा पैराग्राफ़: paragraph style। पैराग्राफ़ के अंदर कुछ अक्षर: character style। Bullets या numbers: list style। चित्र या text रखने वाला बॉक्स: frame style।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You want only the word 'Warning' to look bold red everywhere. Which style?",
+        "hi": "तुम चाहते हो कि हर जगह सिर्फ़ 'Warning' शब्द bold लाल दिखे। कौन-सी style?"
+       },
+       "options": [
+        {
+         "en": "Character style",
+         "hi": "कैरेक्टर स्टाइल"
+        },
+        {
+         "en": "Page style",
+         "hi": "पेज स्टाइल"
+        },
+        {
+         "en": "List style",
+         "hi": "लिस्ट स्टाइल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A word is a run of characters, so a character style fits.",
+        "hi": "एक शब्द अक्षरों का हिस्सा है, इसलिए character style सही है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Page style changes whole pages, not one word.",
+         "hi": "Page style पूरे पेज बदलती है, एक शब्द नहीं।"
+        },
+        {
+         "en": "List style is for bullets and numbers.",
+         "hi": "List style bullets और numbers के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make your own card in your head: 'double line spacing for quotes'. Which bin would it go in, and why?",
+      "hi": "मन में एक कार्ड बनाओ: 'quotes के लिए double line spacing'। वह किस बिन में जाएगा, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-newstyle",
+   "topic": "2",
+   "template": "sequence",
+   "title": {
+    "en": "Make a style from your own formatting",
+    "hi": "अपनी formatting से नई style बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "fmt",
+      "text": {
+       "en": "Format one heading the way you like: font, size, colour, spacing.",
+       "hi": "एक heading को अपनी पसंद से फ़ॉर्मेट करो: font, size, रंग, spacing।"
+      }
+     },
+     {
+      "id": "sel",
+      "text": {
+       "en": "Keep the cursor in that formatted heading.",
+       "hi": "Cursor उसी फ़ॉर्मेट की हुई heading में रखो।"
+      }
+     },
+     {
+      "id": "f11",
+      "text": {
+       "en": "Press F11 to open the Styles window and pick Paragraph Styles.",
+       "hi": "F11 दबाकर Styles window खोलो और Paragraph Styles चुनो।"
+      }
+     },
+     {
+      "id": "new",
+      "text": {
+       "en": "Open Styles actions and choose New Style from Selection.",
+       "hi": "Styles actions खोलो और New Style from Selection चुनो।"
+      }
+     },
+     {
+      "id": "name",
+      "text": {
+       "en": "Type a name such as Club Heading and press OK.",
+       "hi": "Club Heading जैसा नाम लिखो और OK दबाओ।"
+      }
+     },
+     {
+      "id": "apply",
+      "text": {
+       "en": "Apply Club Heading to the other headings with a double-click.",
+       "hi": "बाकी headings पर double-click से Club Heading लगाओ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you can save a style from selection, what must already be there?",
+      "hi": "Selection से style बनाने से पहले क्या पहले से होना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "fmt",
+       "en": "Text formatted the way you want",
+       "hi": "तुम्हारी पसंद से फ़ॉर्मेट किया text"
+      },
+      {
+       "id": "toc",
+       "en": "A table of contents",
+       "hi": "एक table of contents"
+      },
+      {
+       "id": "tpl",
+       "en": "A saved template",
+       "hi": "एक सेव किया template"
+      }
+     ],
+     "answer": "fmt"
+    },
+    {
+     "kind": "do",
+     "target": "item:new",
+     "expect": "placed:new",
+     "say": {
+      "en": "Place the card 'New Style from Selection' in its slot.",
+      "hi": "'New Style from Selection' वाला कार्ड उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Put all the cards in order and press Check.",
+      "hi": "सारे कार्ड क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "New Style from Selection copies the formatting under the cursor into a new named style. Once it has a name, every heading can wear the same look with one double-click, and changing the style later changes all of them together.",
+      "hi": "New Style from Selection, cursor के नीचे वाली formatting को एक नई नाम वाली style में बदल देता है। नाम मिलने के बाद हर heading पर एक double-click से वही रूप आ जाता है, और बाद में style बदलो तो सारी headings एक साथ बदल जाती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You changed one heading by hand and want the style to copy this new look. Which command?",
+        "hi": "तुमने एक heading हाथ से बदली और चाहते हो कि style यह नया रूप ले ले। कौन-सा command?"
+       },
+       "options": [
+        {
+         "en": "Load Styles",
+         "hi": "लोड स्टाइल्स"
+        },
+        {
+         "en": "Update Selected Style",
+         "hi": "अपडेट सेलेक्टेड स्टाइल"
+        },
+        {
+         "en": "Clear Direct Formatting",
+         "hi": "क्लियर डायरेक्ट फ़ॉर्मेटिंग"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Update Selected Style copies the selection's look into the existing style.",
+        "hi": "Update Selected Style, selection का रूप पहले से बनी style में डाल देता है।"
+       },
+       "wrong": [
+        {
+         "en": "Load Styles brings styles from another file.",
+         "hi": "Load Styles दूसरी फ़ाइल से styles लाता है।"
+        },
+        "",
+        {
+         "en": "That removes your hand formatting instead.",
+         "hi": "यह तो तुम्हारी हाथ की formatting हटा देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of two styles a school magazine would need, and a name for each.",
+      "hi": "सोचो एक स्कूल मैगज़ीन को कौन-सी दो styles चाहिए, और हर एक का नाम क्या रखोगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-imagetools",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Image toolbar: which tool does what?",
+    "hi": "Image toolbar: कौन-सा टूल क्या करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "crop",
+      "left": {
+       "en": "Crop",
+       "hi": "Crop"
+      },
+      "right": {
+       "en": "Cuts away unwanted edges of the picture",
+       "hi": "चित्र के फ़ालतू किनारे काट देता है"
+      },
+      "why": {
+       "en": "Crop hides part of the image without changing its scale.",
+       "hi": "Crop चित्र का हिस्सा छिपाता है, scale नहीं बदलता।"
+      }
+     },
+     {
+      "id": "filter",
+      "left": {
+       "en": "Filter",
+       "hi": "Filter"
+      },
+      "right": {
+       "en": "Adds effects such as Sharpen, Aging or Charcoal Sketch",
+       "hi": "Sharpen, Aging या Charcoal Sketch जैसे इफ़ेक्ट डालता है"
+      },
+      "why": {
+       "en": "Filters change how the picture looks.",
+       "hi": "Filter चित्र का रूप बदलते हैं।"
+      }
+     },
+     {
+      "id": "mode",
+      "left": {
+       "en": "Image Mode",
+       "hi": "Image Mode"
+      },
+      "right": {
+       "en": "Turns the picture to Grayscale, Black/White or Watermark",
+       "hi": "चित्र को Grayscale, Black/White या Watermark बनाता है"
+      },
+      "why": {
+       "en": "Watermark makes a faint picture behind text.",
+       "hi": "Watermark text के पीछे हल्का चित्र बनाता है।"
+      }
+     },
+     {
+      "id": "flip",
+      "left": {
+       "en": "Flip",
+       "hi": "Flip"
+      },
+      "right": {
+       "en": "Shows a mirror image, left-right or up-down",
+       "hi": "चित्र को आईने जैसा उल्टा करता है, दाएँ-बाएँ या ऊपर-नीचे"
+      },
+      "why": {
+       "en": "Flip makes a mirror image.",
+       "hi": "Flip आईने वाली छवि बनाता है।"
+      }
+     },
+     {
+      "id": "rot",
+      "left": {
+       "en": "Rotate",
+       "hi": "Rotate"
+      },
+      "right": {
+       "en": "Turns the picture by 90 degrees",
+       "hi": "चित्र को 90 डिग्री घुमाता है"
+      },
+      "why": {
+       "en": "Rotate turns it, flip mirrors it.",
+       "hi": "Rotate घुमाता है, flip उल्टा करता है।"
+      }
+     },
+     {
+      "id": "tr",
+      "left": {
+       "en": "Transparency",
+       "hi": "Transparency"
+      },
+      "right": {
+       "en": "Lets the background show through the picture",
+       "hi": "चित्र के आर-पार पीछे का हिस्सा दिखने देता है"
+      },
+      "why": {
+       "en": "Higher transparency makes the image fainter.",
+       "hi": "ज़्यादा transparency से चित्र हल्का होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A photo has an ugly edge on the left. Which tool removes it without shrinking the photo?",
+      "hi": "फ़ोटो के बाएँ किनारे पर कुछ बेकार दिख रहा है। फ़ोटो छोटा किए बिना कौन-सा टूल उसे हटाएगा?"
+     },
+     "options": [
+      {
+       "id": "crop",
+       "en": "Crop",
+       "hi": "क्रॉप"
+      },
+      {
+       "id": "rot",
+       "en": "Rotate",
+       "hi": "रोटेट"
+      },
+      {
+       "id": "tr",
+       "en": "Transparency",
+       "hi": "ट्रांसपेरेंसी"
+      }
+     ],
+     "answer": "crop"
+    },
+    {
+     "kind": "do",
+     "target": "left:crop",
+     "expect": "matched:crop",
+     "say": {
+      "en": "Tap Crop, then tap what it does.",
+      "hi": "Crop दबाओ, फिर उसका काम दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:mode",
+     "expect": "matched:mode",
+     "say": {
+      "en": "Now match Image Mode.",
+      "hi": "अब Image Mode मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "When you click a picture in Writer, the Image toolbar appears. Crop trims edges, Filter adds effects, Image Mode turns it grey, black and white or into a faint watermark, Flip mirrors it, Rotate turns it and Transparency fades it.",
+      "hi": "Writer में चित्र पर क्लिक करते ही Image toolbar दिखता है। Crop किनारे काटता है, Filter इफ़ेक्ट डालता है, Image Mode उसे ग्रे, काला-सफ़ेद या हल्का watermark बनाता है, Flip उल्टा करता है, Rotate घुमाता है और Transparency हल्का करता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You want a school logo to sit faintly behind the text of a letter. Which setting?",
+        "hi": "स्कूल का logo चिट्ठी के text के पीछे हल्का दिखाना है। कौन-सी सेटिंग?"
+       },
+       "options": [
+        {
+         "en": "Crop",
+         "hi": "क्रॉप"
+        },
+        {
+         "en": "Flip Horizontally",
+         "hi": "फ़्लिप हॉरिज़ॉन्टली"
+        },
+        {
+         "en": "Image Mode: Watermark",
+         "hi": "इमेज Mode: वॉटरमार्क"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Watermark mode makes the picture pale so text stays readable on top.",
+        "hi": "Watermark मोड चित्र को फीका कर देता है ताकि ऊपर का text पढ़ा जा सके।"
+       },
+       "wrong": [
+        {
+         "en": "Crop only trims the edges.",
+         "hi": "Crop सिर्फ़ किनारे काटता है।"
+        },
+        {
+         "en": "Flip makes a mirror image, not a faint one.",
+         "hi": "Flip उल्टी छवि बनाता है, हल्की नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open any picture in Writer and try Image Mode: Grayscale, then Default to undo it.",
+      "hi": "Writer में कोई भी चित्र लो और Image Mode: Grayscale आज़माओ, फिर Default से वापस करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-wrap",
+   "topic": "4",
+   "template": "match",
+   "title": {
+    "en": "Text wrap: where does the text go?",
+    "hi": "Text wrap: text कहाँ जाता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "none",
+      "left": {
+       "en": "None",
+       "hi": "None"
+      },
+      "right": {
+       "en": "Text stays above and below the picture only",
+       "hi": "Text सिर्फ़ चित्र के ऊपर और नीचे रहता है"
+      },
+      "why": {
+       "en": "No text beside the image.",
+       "hi": "चित्र के बगल में कोई text नहीं।"
+      }
+     },
+     {
+      "id": "bef",
+      "left": {
+       "en": "Before",
+       "hi": "Before"
+      },
+      "right": {
+       "en": "Text flows on the left side of the picture",
+       "hi": "Text चित्र के बाएँ तरफ़ चलता है"
+      },
+      "why": {
+       "en": "Before: text comes before the picture on the line.",
+       "hi": "Before: line में text चित्र से पहले आता है।"
+      }
+     },
+     {
+      "id": "aft",
+      "left": {
+       "en": "After",
+       "hi": "After"
+      },
+      "right": {
+       "en": "Text flows on the right side of the picture",
+       "hi": "Text चित्र के दाएँ तरफ़ चलता है"
+      },
+      "why": {
+       "en": "After: text comes after the picture on the line.",
+       "hi": "After: line में text चित्र के बाद आता है।"
+      }
+     },
+     {
+      "id": "par",
+      "left": {
+       "en": "Parallel",
+       "hi": "Parallel"
+      },
+      "right": {
+       "en": "Text flows on both sides of the picture",
+       "hi": "Text चित्र के दोनों तरफ़ चलता है"
+      },
+      "why": {
+       "en": "Parallel is also called page wrap.",
+       "hi": "Parallel को page wrap भी कहते हैं।"
+      }
+     },
+     {
+      "id": "opt",
+      "left": {
+       "en": "Optimal",
+       "hi": "Optimal"
+      },
+      "right": {
+       "en": "Both sides, but no text in a gap that is too narrow",
+       "hi": "दोनों तरफ़, पर बहुत पतली जगह में text नहीं"
+      },
+      "why": {
+       "en": "Optimal skips a side when the space is under about 2 cm.",
+       "hi": "Optimal वह तरफ़ छोड़ देता है जहाँ जगह लगभग 2 cm से कम हो।"
+      }
+     },
+     {
+      "id": "thr",
+      "left": {
+       "en": "Through",
+       "hi": "Through"
+      },
+      "right": {
+       "en": "Text runs over or behind the picture",
+       "hi": "Text चित्र के ऊपर या पीछे से गुज़रता है"
+      },
+      "why": {
+       "en": "Through ignores the picture; it can sit in the background.",
+       "hi": "Through चित्र को अनदेखा करता है; चित्र background में रह सकता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A narrow photo sits in the middle of a page. You want text on both of its sides. Which wrap?",
+      "hi": "एक पतला फ़ोटो पेज के बीच में है। तुम्हें उसके दोनों तरफ़ text चाहिए। कौन-सा wrap?"
+     },
+     "options": [
+      {
+       "id": "par",
+       "en": "Parallel",
+       "hi": "पैरेलल"
+      },
+      {
+       "id": "none",
+       "en": "None",
+       "hi": "नन"
+      },
+      {
+       "id": "bef",
+       "en": "Before",
+       "hi": "बिफ़ोर"
+      }
+     ],
+     "answer": "par"
+    },
+    {
+     "kind": "do",
+     "target": "left:par",
+     "expect": "matched:par",
+     "say": {
+      "en": "Tap Parallel, then its meaning.",
+      "hi": "Parallel दबाओ, फिर उसका मतलब।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:thr",
+     "expect": "matched:thr",
+     "say": {
+      "en": "Now match Through.",
+      "hi": "अब Through मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Wrap decides where text may flow around a picture. You set it with right-click > Wrap, or in the Wrap tab of the image's Properties. None keeps the sides empty, Before and After use one side, Parallel and Optimal use both, and Through lets text run across the picture.",
+      "hi": "Wrap तय करता है कि text चित्र के चारों ओर कहाँ चलेगा। इसे right-click > Wrap से, या image के Properties के Wrap tab में सेट करते हैं। None में दोनों तरफ़ ख़ाली रहते हैं, Before और After एक तरफ़ इस्तेमाल करते हैं, Parallel और Optimal दोनों तरफ़, और Through में text चित्र के ऊपर से गुज़रता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A watermark picture must stay behind the words. Which wrap fits?",
+        "hi": "Watermark वाला चित्र शब्दों के पीछे रहना चाहिए। कौन-सा wrap सही है?"
+       },
+       "options": [
+        {
+         "en": "Through, with the picture in the background",
+         "hi": "Through, चित्र background में"
+        },
+        {
+         "en": "None",
+         "hi": "नन"
+        },
+        {
+         "en": "Parallel",
+         "hi": "पैरेलल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Through lets text run over the image; In Background sends the image behind it.",
+        "hi": "Through में text चित्र के ऊपर से चलता है; In Background चित्र को पीछे भेज देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "None pushes text above and below the picture.",
+         "hi": "None, text को चित्र के ऊपर-नीचे धकेल देता है।"
+        },
+        {
+         "en": "Parallel puts text beside it, not over it.",
+         "hi": "Parallel, text को बगल में रखता है, ऊपर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put a small picture in a paragraph and try each wrap. Watch which side the words move to.",
+      "hi": "किसी पैराग्राफ़ में छोटा चित्र लगाओ और हर wrap आज़माओ। देखो शब्द किस तरफ़ जाते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-template",
+   "topic": "5",
+   "template": "sequence",
+   "title": {
+    "en": "Save a template, then use it",
+    "hi": "Template सेव करो, फिर इस्तेमाल करो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "design",
+      "text": {
+       "en": "Design the document once: styles, page layout, logo, fixed text.",
+       "hi": "Document एक बार डिज़ाइन करो: styles, page layout, logo, तय text।"
+      }
+     },
+     {
+      "id": "save",
+      "text": {
+       "en": "Choose File > Templates > Save as Template.",
+       "hi": "File > Templates > Save as Template चुनो।"
+      }
+     },
+     {
+      "id": "cat",
+      "text": {
+       "en": "Give it a name, pick a category such as My Templates, and Save.",
+       "hi": "नाम दो, My Templates जैसी category चुनो, और Save करो।"
+      }
+     },
+     {
+      "id": "mgr",
+      "text": {
+       "en": "Later, open the Template Manager with Ctrl+Shift+N.",
+       "hi": "बाद में Ctrl+Shift+N से Template Manager खोलो।"
+      }
+     },
+     {
+      "id": "open",
+      "text": {
+       "en": "Double-click the template: a new untitled document opens.",
+       "hi": "Template पर double-click करो: नया untitled document खुलता है।"
+      }
+     },
+     {
+      "id": "fill",
+      "text": {
+       "en": "Fill in this copy and save it as a normal .odt file.",
+       "hi": "इस कॉपी में लिखो और इसे सामान्य .odt फ़ाइल की तरह सेव करो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You open a template and type in it. What happens to the template itself?",
+      "hi": "तुम template खोलकर उसमें लिखते हो। Template का क्या होता है?"
+     },
+     "options": [
+      {
+       "id": "same",
+       "en": "It stays unchanged; you work on a new copy",
+       "hi": "वह वैसा ही रहता है; तुम नई कॉपी पर काम करते हो"
+      },
+      {
+       "id": "over",
+       "en": "It gets overwritten",
+       "hi": "वह बदल जाता है"
+      },
+      {
+       "id": "del",
+       "en": "It is deleted",
+       "hi": "वह delete हो जाता है"
+      }
+     ],
+     "answer": "same"
+    },
+    {
+     "kind": "do",
+     "target": "item:save",
+     "expect": "placed:save",
+     "say": {
+      "en": "Place 'Save as Template' in its slot.",
+      "hi": "'Save as Template' वाला कार्ड उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the cards and press Check.",
+      "hi": "सारे कार्ड क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A template (.ott in Writer) is a model document. Opening it gives you an untitled copy, so the model stays clean for next time. That is why letterheads, certificates and report covers are kept as templates.",
+      "hi": "Template (Writer में .ott) एक मॉडल document है। उसे खोलने पर untitled कॉपी मिलती है, इसलिए मॉडल अगली बार के लिए साफ़ रहता है। इसीलिए letterhead, सर्टिफ़िकेट और रिपोर्ट कवर template में रखे जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which file extension does a Writer template have?",
+        "hi": "Writer template की फ़ाइल का extension क्या होता है?"
+       },
+       "options": [
+        {
+         "en": ".odt",
+         "hi": ".odt वाला"
+        },
+        {
+         "en": ".ott",
+         "hi": ".ott वाला"
+        },
+        {
+         "en": ".ods",
+         "hi": ".ods वाला"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Writer templates end in .ott; documents end in .odt.",
+        "hi": "Writer template .ott पर ख़त्म होते हैं; documents .odt पर।"
+       },
+       "wrong": [
+        {
+         "en": ".odt is a normal Writer document.",
+         "hi": ".odt सामान्य Writer document है।"
+        },
+        "",
+        {
+         "en": ".ods is a Calc spreadsheet.",
+         "hi": ".ods, Calc की spreadsheet है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which documents in your school are made again and again? Each one could be a template.",
+      "hi": "तुम्हारे स्कूल में कौन-से document बार-बार बनते हैं? हर एक template बन सकता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-toc",
+   "topic": "6",
+   "template": "sequence",
+   "title": {
+    "en": "Build a table of contents",
+    "hi": "Table of contents बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "h",
+      "text": {
+       "en": "Apply Heading 1 to chapter titles and Heading 2 to sub-titles.",
+       "hi": "अध्याय के titles पर Heading 1 और sub-titles पर Heading 2 लगाओ।"
+      }
+     },
+     {
+      "id": "cur",
+      "text": {
+       "en": "Put the cursor where the contents should appear.",
+       "hi": "Cursor वहाँ रखो जहाँ contents चाहिए।"
+      }
+     },
+     {
+      "id": "ins",
+      "text": {
+       "en": "Choose Insert > Table of Contents and Index > Table of Contents, Index or Bibliography.",
+       "hi": "Insert > Table of Contents and Index > Table of Contents, Index or Bibliography चुनो।"
+      }
+     },
+     {
+      "id": "type",
+      "text": {
+       "en": "On the Type tab set the title and how many heading levels to show.",
+       "hi": "Type tab पर title और कितने heading levels दिखें यह सेट करो।"
+      }
+     },
+     {
+      "id": "ok",
+      "text": {
+       "en": "Press OK: entries and page numbers appear.",
+       "hi": "OK दबाओ: entries और page numbers दिख जाते हैं।"
+      }
+     },
+     {
+      "id": "upd",
+      "text": {
+       "en": "After editing, right-click the contents and choose Update Index.",
+       "hi": "बदलाव के बाद contents पर right-click करके Update Index चुनो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How does Writer know which lines go into the table of contents?",
+      "hi": "Writer को कैसे पता चलता है कि कौन-सी lines table of contents में जाएँगी?"
+     },
+     "options": [
+      {
+       "id": "head",
+       "en": "From the heading styles used",
+       "hi": "इस्तेमाल हुई heading styles से"
+      },
+      {
+       "id": "bold",
+       "en": "From every bold line",
+       "hi": "हर bold line से"
+      },
+      {
+       "id": "big",
+       "en": "From the biggest font",
+       "hi": "सबसे बड़े font से"
+      }
+     ],
+     "answer": "head"
+    },
+    {
+     "kind": "do",
+     "target": "item:h",
+     "expect": "placed:h",
+     "say": {
+      "en": "Place the card about heading styles in its slot.",
+      "hi": "Heading styles वाला कार्ड उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the cards and press Check.",
+      "hi": "सारे कार्ड क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Writer collects the lines that use heading styles (their outline levels) and lists them with page numbers. Text that only looks big and bold is not picked up. When pages move, Update Index refreshes the numbers.",
+      "hi": "Writer उन lines को इकट्ठा करता है जिन पर heading styles (उनके outline levels) लगी हैं, और page numbers के साथ लिस्ट बनाता है। जो text सिर्फ़ बड़ा और bold दिखता है, वह नहीं आता। पेज खिसकें तो Update Index से numbers ठीक हो जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You added two pages, so the numbers in the contents are wrong. What do you do?",
+        "hi": "तुमने दो पेज जोड़े, अब contents के numbers ग़लत हैं। क्या करोगे?"
+       },
+       "options": [
+        {
+         "en": "Type the new numbers by hand",
+         "hi": "नए numbers हाथ से लिखो"
+        },
+        {
+         "en": "Delete it and give up",
+         "hi": "उसे delete करके छोड़ दो"
+        },
+        {
+         "en": "Right-click the contents > Update Index",
+         "hi": "Contents पर right-click > Update Index"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Update Index (or Tools > Update > Update All) rebuilds the entries.",
+        "hi": "Update Index (या Tools > Update > Update All) entries दोबारा बना देता है।"
+       },
+       "wrong": [
+        {
+         "en": "Hand changes are lost at the next update, and the contents may be protected.",
+         "hi": "हाथ से किए बदलाव अगले update पर मिट जाते हैं, और contents protected भी हो सकता है।"
+        },
+        {
+         "en": "No need: one update fixes every number.",
+         "hi": "ज़रूरत नहीं: एक update सारे numbers ठीक कर देता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ctrl+click an entry in a table of contents. Where does it take you?",
+      "hi": "Table of contents की किसी entry पर Ctrl+click करो। वह तुम्हें कहाँ ले जाती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-information_technology-it402-ch01-recipients",
+   "topic": "7",
+   "template": "table",
+   "title": {
+    "en": "A mail merge address list",
+    "hi": "Mail merge की address list"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "sort-filter",
+    "tables": {
+     "PARENTS": {
+      "columns": [
+       "ParentName",
+       "Student",
+       "City",
+       "FeeDue"
+      ],
+      "rows": [
+       [
+        "Mrs Rao",
+        "Riya",
+        "Pune",
+        1200
+       ],
+       [
+        "Mr Khan",
+        "Kabir",
+        "Nagpur",
+        0
+       ],
+       [
+        "Mrs Das",
+        "Diya",
+        "Pune",
+        800
+       ],
+       [
+        "Mr Iyer",
+        "Ishaan",
+        "Nashik",
+        1500
+       ],
+       [
+        "Ms Gill",
+        "Meher",
+        "Pune",
+        0
+       ],
+       [
+        "Mr Ali",
+        "Aman",
+        "Nagpur",
+        600
+       ],
+       [
+        "Mrs Sen",
+        "Tara",
+        "Nashik",
+        0
+       ],
+       [
+        "Mr Roy",
+        "Ravi",
+        "Pune",
+        2000
+       ]
+      ]
+     }
+    },
+    "task": {
+     "en": "This sample table is the data source for a fee reminder letter. Mail merge makes one letter for each row that is left after you filter. Keep only parents with FeeDue greater than 0.",
+     "hi": "यह नमूना तालिका फ़ीस याद दिलाने वाली चिट्ठी का data source है। Mail merge हर बची हुई row के लिए एक चिट्ठी बनाता है। सिर्फ़ वे माता-पिता रखो जिनका FeeDue 0 से ज़्यादा है।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "There are 8 rows. Three parents owe nothing. How many reminder letters should mail merge make?",
+      "hi": "8 rows हैं। तीन माता-पिता का कुछ बाक़ी नहीं है। Mail merge कितनी चिट्ठियाँ बनाए?"
+     },
+     "options": [
+      {
+       "id": "five",
+       "en": "5 letters",
+       "hi": "5 चिट्ठियाँ"
+      },
+      {
+       "id": "eight",
+       "en": "8 letters",
+       "hi": "8 चिट्ठियाँ"
+      },
+      {
+       "id": "one",
+       "en": "1 letter",
+       "hi": "1 चिट्ठी"
+      }
+     ],
+     "answer": "five"
+    },
+    {
+     "kind": "do",
+     "target": "filter",
+     "expect": "result",
+     "say": {
+      "en": "Use the filter: FeeDue is greater than 0, then press Apply.",
+      "hi": "फ़िल्टर लगाओ: FeeDue, 0 से बड़ा, फिर Apply दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "column:FeeDue",
+     "expect": "result",
+     "say": {
+      "en": "Tap the FeeDue heading to sort the letters by amount.",
+      "hi": "रक़म के हिसाब से छाँटने के लिए FeeDue heading दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In mail merge, the main document holds the fixed words and fields such as <ParentName> and <FeeDue>. The data source is a table like this one. Every row that passes the filter becomes one finished letter with its own name and amount.",
+      "hi": "Mail merge में main document में तय शब्द और <ParentName>, <FeeDue> जैसे fields होते हैं। Data source ऐसी ही एक तालिका होती है। फ़िल्टर से बची हर row एक पूरी चिट्ठी बनती है, अपने नाम और रक़म के साथ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In mail merge, one row of the data source becomes…",
+        "hi": "Mail merge में data source की एक row बनती है…"
+       },
+       "options": [
+        {
+         "en": "one personalised copy of the letter",
+         "hi": "चिट्ठी की एक personalised कॉपी"
+        },
+        {
+         "en": "one field in the letter",
+         "hi": "चिट्ठी का एक field"
+        },
+        {
+         "en": "the whole main document",
+         "hi": "पूरा main document"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Each record (row) fills the fields once, so it makes one copy.",
+        "hi": "हर record (row) fields को एक बार भरता है, इसलिए एक कॉपी बनती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A field is a column, such as City.",
+         "hi": "Field एक column होता है, जैसे City।"
+        },
+        {
+         "en": "The main document is shared by all copies.",
+         "hi": "Main document सारी कॉपियों में एक ही होता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the filter to City = Pune. How many letters would go to Pune?",
+      "hi": "फ़िल्टर बदलकर City = Pune करो। Pune में कितनी चिट्ठियाँ जाएँगी?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

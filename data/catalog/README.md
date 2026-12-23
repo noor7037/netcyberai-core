@@ -25,9 +25,9 @@ title_hi,source_url,source_page,checked_on,status`. Every line is `in_review`; e
 | IX | mathematics | 6 | 15 | 88 | https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf | 4 (course structure: units and chapters), 4–12 ("Key Concepts" column: topics) |
 | IX | science | 4 | 12 | 78 | https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf | 4 (course structure: units), 4–18 (chapter headings and their "Key Concepts": topics) |
 | X | mathematics | 7 | 15 | 34 | https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf | 3 (course structure: units), 3–7 (chapters and their numbered items: topics) |
-| X | science | 5 | 12 | 0 | https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf | 4–6 (unit headings; chapter names printed as "Name:") |
+| X | science | 5 | 15 | 0 | https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf | 4–6 (unit and chapter headings; the three chapters of Unit III are named from the NCERT textbook, see below) |
 
-276 lines in all. All four documents are linked from https://cbseacademic.nic.in/curriculum_2027.html ("Curriculum for
+279 lines in all. All four documents are linked from https://cbseacademic.nic.in/curriculum_2027.html ("Curriculum for
 the Academic Year 2026-27", Secondary Curriculum Part 1, Class IX and Class X → Main Subjects).
 
 ### How the lines were taken from the documents
@@ -61,7 +61,7 @@ the Academic Year 2026-27", Secondary Curriculum Part 1, Class IX and Class X �
   names both pages (`4-5`).
 - **Hindi titles (`title_hi`).** CBSE's 2026-27 curriculum page links no Hindi version of these four documents (its
   Hindi PDFs are the Hindi language syllabi; checked again on 2026-10-21, see "Hindi titles and Class X Science topics:
-  checked again"). Since 2026-10-22, 130 of the 276 lines carry the Hindi name of the same chapter or section from
+  checked again"). Since 2026-10-22, 133 of the 279 lines carry the Hindi name of the same chapter or section from
   NCERT's Hindi edition of the textbook, copied as printed; the other lines have none and the app shows the English
   title. Nothing was translated. See
   ["Hindi titles from NCERT's Hindi editions"](#hindi-titles-from-ncerts-hindi-editions-classes-ixxii) below.
@@ -84,8 +84,8 @@ The proof sheets for the founder's approval (CBSE's course structure page beside
 | What | What was tried | What was found |
 |---|---|---|
 | **Classes VI, VII and VIII, Mathematics and Science** | https://cbseacademic.nic.in/curriculum_2027.html (the 2026-27 curriculum page), https://cbseacademic.nic.in/ (home page links), https://cbseacademic.nic.in/curriculum_archive.html, and the 2026-27 Secondary introduction https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Curriculum_SecP1_2026-27.pdf; a web search for a CBSE 2026-27 middle-stage curriculum | CBSE publishes curriculum documents for classes IX–XII only. For classes III–VIII the 2026-27 page links only the Computational Thinking and AI framework (`CTAI_Pri_2026-27.pdf`). No CBSE 2026-27 document lists Mathematics or Science chapters for classes VI–VIII, so this file has no lines for them. They are in a separate file taken from NCERT's textbooks, the founder's chosen source: [`ncert-2026-27-classes-6-8-maths-science.csv`](#ncert-2026-27-classes-6-8-maths-sciencecsv) below. |
-| **X Science, Unit III "Natural Phenomena"** (page 5–6) | Read the unit's text | The unit prints five paragraphs (reflection, refraction, lenses, the eye, the prism) with no chapter names. The unit line is in the file; it has no chapter lines. |
-| **X Science, Unit IV "Effects of Current"**, first paragraph and the boxed "Motor, Electromagnetic Induction, Electric Generator" (page 6) | Read the unit's text | No chapter name is printed for these; only "Magnetic effects of current:" is named and is the unit's one chapter line. |
+| **X Science, Unit III "Natural Phenomena"** (page 5–6) | Read the unit's text | The unit prints its content as paragraphs (reflection, refraction, lenses, the eye, the prism) with no chapter names. Three chapter lines were added on 2026-12-22 for the chapters this content is taught from, named from the NCERT textbook's own chapter titles: `u3.ch01` Light – Reflection and Refraction (reflection and refraction paragraphs, page 5), `u3.ch02` The Human Eye and the Colourful World (the eye, the prism, dispersion, scattering, page 6). The names are the textbook's, not the curriculum document's; the content each row stands for is the document's, on the page cited. |
+| **X Science, Unit IV "Effects of Current"**, first paragraph and the boxed "Motor, Electromagnetic Induction, Electric Generator" (page 6) | Read the unit's text | "Magnetic effects of current:" is printed as a named chapter and is `u4.ch01`. The paragraph before it (current, potential difference, Ohm's law, resistance, series and parallel, heating effect, power) is printed without a name; it was added on 2026-12-22 as `u4.ch02` Electricity, named from the NCERT textbook's chapter title. Position 2 follows the file's no-renumbering rule: the printed order puts this paragraph first, so if the supervisor prefers print order, `u4.ch01` becomes Electricity and `u4.ch02` Magnetic effects, and `reader/content/c10/science/book.json`'s "12" must follow. |
 | **IX Mathematics and Science "at Advanced Level"** (`MathsAd_SecP1_2026-27.pdf`, `ScienceAd_SecP1_2026-27.pdf`) | Seen on the 2026-27 page | Separate optional subjects; not in this file. |
 
 ### How the supervisor checks a line
@@ -97,7 +97,7 @@ The proof sheets for the founder's approval (CBSE's course structure page beside
 3. Check the parent: a topic's `parent_key` is the chapter it is printed under; a chapter's is its unit.
 4. Check the order: `position` counts from 1 under the same parent, in printed order.
 5. A quick mechanical check used while drafting: every word of three or more letters in each `title_en` appears in
-   the text of its cited page (extracted with `pdftotext -raw`); all 276 lines pass.
+   the text of its cited page (extracted with `pdftotext -raw`); all 279 lines pass.
 
 ## ncert-2026-27-classes-6-8-maths-science.csv
 

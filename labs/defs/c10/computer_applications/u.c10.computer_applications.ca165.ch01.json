@@ -1,0 +1,1938 @@
+{
+ "chapter_key": "u.c10.computer_applications.ca165.ch01",
+ "class": 10,
+ "subject_id": "computer_applications",
+ "title": "Networking",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Computer_Applications_SecP1X_2026-27.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Computer networks: client-server, peer-to-peer, PAN, LAN, MAN, WAN",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-areas"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Network topologies and transmission media",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-topology"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Network devices: NIC, modem, hub, switch, repeater, router, gateway",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-devices"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Internet, WWW, URL, domain names and IP addresses",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-ipbits"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Internet protocols: TCP/IP, HTTP, HTTPS, FTP, SMTP, POP3, Telnet, SSH, SFTP, SCP",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-protocols"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "Services on the Internet: search, email, chat, video conferencing, blogs, newsgroups",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-email"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7",
+   "title": "Web services: e-learning, e-banking, e-shopping, e-reservation, e-governance, e-groups, social networking",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-eservices"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "8",
+   "title": "Mobile technologies: SMS, MMS, 3G, 4G, 5G",
+   "labs": [
+    "c10-computer_applications-ca165-ch01-mobilegen"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c10-computer_applications-ca165-ch01-areas",
+   "topic": "1",
+   "template": "sort",
+   "title": {
+    "en": "PAN, LAN, MAN or WAN?",
+    "hi": "PAN, LAN, MAN या WAN?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "pan",
+      "label": {
+       "en": "PAN: around one person",
+       "hi": "PAN: एक व्यक्ति के आसपास"
+      }
+     },
+     {
+      "id": "lan",
+      "label": {
+       "en": "LAN: a building or campus",
+       "hi": "LAN: एक इमारत या कैंपस"
+      }
+     },
+     {
+      "id": "man",
+      "label": {
+       "en": "MAN: one city",
+       "hi": "MAN: एक शहर"
+      }
+     },
+     {
+      "id": "wan",
+      "label": {
+       "en": "WAN: countries, the world",
+       "hi": "WAN: देश और दुनिया"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "ear",
+      "text": {
+       "en": "Phone playing songs on wireless earbuds",
+       "hi": "फ़ोन से wireless earbuds पर गाने"
+      },
+      "bin": "pan",
+      "why": {
+       "en": "Bluetooth reaches only a few metres around one person.",
+       "hi": "Bluetooth एक व्यक्ति के आसपास कुछ ही मीटर तक जाता है।"
+      }
+     },
+     {
+      "id": "watch",
+      "text": {
+       "en": "A fitness band synced with its owner's phone",
+       "hi": "मालिक के फ़ोन से जुड़ा fitness band"
+      },
+      "bin": "pan",
+      "why": {
+       "en": "One person's devices, very close together.",
+       "hi": "एक ही व्यक्ति के उपकरण, बिल्कुल पास-पास।"
+      }
+     },
+     {
+      "id": "lab",
+      "text": {
+       "en": "40 computers of the school computer lab",
+       "hi": "स्कूल की कंप्यूटर लैब के 40 कंप्यूटर"
+      },
+      "bin": "lan",
+      "why": {
+       "en": "One room or building is a local area.",
+       "hi": "एक कमरा या इमारत local area है।"
+      }
+     },
+     {
+      "id": "campus",
+      "text": {
+       "en": "Hostel, library and labs of one college campus",
+       "hi": "एक कॉलेज कैंपस के हॉस्टल, लाइब्रेरी और लैब"
+      },
+      "bin": "lan",
+      "why": {
+       "en": "A campus is still local: one owner, a small area.",
+       "hi": "कैंपस भी local है: एक मालिक, छोटा इलाक़ा।"
+      }
+     },
+     {
+      "id": "cable",
+      "text": {
+       "en": "A cable TV network across one city",
+       "hi": "पूरे शहर में फैला cable TV network"
+      },
+      "bin": "man",
+      "why": {
+       "en": "A Metropolitan Area Network spreads over a city.",
+       "hi": "Metropolitan Area Network एक शहर में फैला होता है।"
+      }
+     },
+     {
+      "id": "metro",
+      "text": {
+       "en": "Ticket counters of all metro stations of a city",
+       "hi": "एक शहर के सारे मेट्रो स्टेशनों के टिकट काउंटर"
+      },
+      "bin": "man",
+      "why": {
+       "en": "Linked across one city.",
+       "hi": "एक शहर भर में जुड़े।"
+      }
+     },
+     {
+      "id": "bank",
+      "text": {
+       "en": "A bank linking its branches across India",
+       "hi": "पूरे भारत की अपनी शाखाएँ जोड़ता बैंक"
+      },
+      "bin": "wan",
+      "why": {
+       "en": "It spans a whole country.",
+       "hi": "यह पूरे देश में फैला है।"
+      }
+     },
+     {
+      "id": "net",
+      "text": {
+       "en": "The Internet",
+       "hi": "इंटरनेट"
+      },
+      "bin": "wan",
+      "why": {
+       "en": "The Internet is the largest WAN of all.",
+       "hi": "इंटरनेट सबसे बड़ा WAN है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A bank joins its branches in Delhi, Chennai and Guwahati. Which type of network is that?",
+      "hi": "एक बैंक दिल्ली, चेन्नई और गुवाहाटी की शाखाएँ जोड़ता है। यह किस तरह का network है?"
+     },
+     "options": [
+      {
+       "id": "wan",
+       "en": "WAN",
+       "hi": "WAN (वैन)"
+      },
+      {
+       "id": "lan",
+       "en": "LAN",
+       "hi": "LAN (लैन)"
+      },
+      {
+       "id": "man",
+       "en": "MAN",
+       "hi": "MAN (मैन)"
+      }
+     ],
+     "answer": "wan"
+    },
+    {
+     "kind": "do",
+     "target": "card:ear",
+     "expect": "correct:ear",
+     "say": {
+      "en": "Place the earbuds card.",
+      "hi": "Earbuds वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:cable",
+     "expect": "correct:cable",
+     "say": {
+      "en": "Place the cable TV card.",
+      "hi": "Cable TV वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Networks are named by the area they cover. PAN (Personal Area Network): a few metres around one person. LAN (Local Area Network): a room, building or campus, usually owned by one school or office. MAN (Metropolitan Area Network): a city. WAN (Wide Area Network): countries and continents; the Internet is the biggest WAN.",
+      "hi": "Network का नाम इस बात से पड़ता है कि वह कितने इलाक़े में फैला है। PAN (Personal Area Network): एक व्यक्ति के आसपास कुछ मीटर। LAN (Local Area Network): एक कमरा, इमारत या कैंपस, अक्सर एक ही स्कूल या दफ़्तर का। MAN (Metropolitan Area Network): एक शहर। WAN (Wide Area Network): देश और महाद्वीप; इंटरनेट सबसे बड़ा WAN है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which network covers the smallest area?",
+        "hi": "कौन-सा network सबसे छोटे इलाक़े में होता है?"
+       },
+       "options": [
+        {
+         "en": "PAN",
+         "hi": "PAN (पैन)"
+        },
+        {
+         "en": "LAN",
+         "hi": "LAN (लैन)"
+        },
+        {
+         "en": "MAN",
+         "hi": "MAN (मैन)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A PAN links one person's devices within a few metres.",
+        "hi": "PAN एक व्यक्ति के उपकरणों को कुछ मीटर में जोड़ता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A LAN covers a building or campus.",
+         "hi": "LAN एक इमारत या कैंपस तक होता है।"
+        },
+        {
+         "en": "A MAN covers a city.",
+         "hi": "MAN एक शहर तक होता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Your school's computer lab is mostly a…",
+        "hi": "तुम्हारे स्कूल की कंप्यूटर लैब ज़्यादातर क्या होती है?"
+       },
+       "options": [
+        {
+         "en": "WAN",
+         "hi": "WAN (वैन)"
+        },
+        {
+         "en": "LAN",
+         "hi": "LAN (लैन)"
+        },
+        {
+         "en": "PAN",
+         "hi": "PAN (पैन)"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "One room or building is a local area.",
+        "hi": "एक कमरा या इमारत local area है।"
+       },
+       "wrong": [
+        {
+         "en": "A WAN spans countries.",
+         "hi": "WAN देशों में फैला होता है।"
+        },
+        "",
+        {
+         "en": "A PAN is one person's devices.",
+         "hi": "PAN एक व्यक्ति के उपकरण हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "List the networks you used today. Which were PANs, which were LANs, and which used the WAN called the Internet?",
+      "hi": "आज तुमने कौन-से networks इस्तेमाल किए, लिखो। कौन-से PAN थे, कौन-से LAN, और किनमें इंटरनेट नाम का WAN लगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-topology",
+   "topic": "2",
+   "template": "sort",
+   "title": {
+    "en": "Which topology is it?",
+    "hi": "यह कौन-सी topology है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "bus",
+      "label": {
+       "en": "Bus",
+       "hi": "बस (Bus)"
+      }
+     },
+     {
+      "id": "star",
+      "label": {
+       "en": "Star",
+       "hi": "स्टार (Star)"
+      }
+     },
+     {
+      "id": "ring",
+      "label": {
+       "en": "Ring",
+       "hi": "रिंग (Ring)"
+      }
+     },
+     {
+      "id": "mesh",
+      "label": {
+       "en": "Mesh",
+       "hi": "मेश (Mesh)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bb",
+      "text": {
+       "en": "All computers hang on one backbone cable",
+       "hi": "सारे कंप्यूटर एक backbone cable पर लगे"
+      },
+      "bin": "bus",
+      "why": {
+       "en": "That single shared cable is the bus.",
+       "hi": "वही एक साझा cable bus है।"
+      }
+     },
+     {
+      "id": "term",
+      "text": {
+       "en": "A terminator sits at each end of the cable",
+       "hi": "Cable के दोनों सिरों पर terminator लगा"
+      },
+      "bin": "bus",
+      "why": {
+       "en": "Terminators stop signals bouncing back along the bus.",
+       "hi": "Terminator signal को bus में वापस लौटने से रोकते हैं।"
+      }
+     },
+     {
+      "id": "hub",
+      "text": {
+       "en": "Every computer has its own cable to a central switch",
+       "hi": "हर कंप्यूटर की अपनी cable बीच के switch तक"
+      },
+      "bin": "star",
+      "why": {
+       "en": "The switch or hub is the centre of the star.",
+       "hi": "Switch या hub स्टार का केंद्र है।"
+      }
+     },
+     {
+      "id": "fault",
+      "text": {
+       "en": "One cable breaks: only that computer goes offline",
+       "hi": "एक cable टूटी: सिर्फ़ वही कंप्यूटर बंद"
+      },
+      "bin": "star",
+      "why": {
+       "en": "Each link is separate, so one fault stays local.",
+       "hi": "हर link अलग है, इसलिए एक ख़राबी वहीं रहती है।"
+      }
+     },
+     {
+      "id": "loop",
+      "text": {
+       "en": "Each computer joins two neighbours in a closed loop",
+       "hi": "हर कंप्यूटर दो पड़ोसियों से, एक बंद घेरे में"
+      },
+      "bin": "ring",
+      "why": {
+       "en": "A closed loop is a ring.",
+       "hi": "बंद घेरा ही ring है।"
+      }
+     },
+     {
+      "id": "token",
+      "text": {
+       "en": "Data goes round one way, node to node",
+       "hi": "Data एक ही दिशा में, एक node से अगले तक घूमता है"
+      },
+      "bin": "ring",
+      "why": {
+       "en": "In a ring each node passes the data on.",
+       "hi": "Ring में हर node data आगे बढ़ाता है।"
+      }
+     },
+     {
+      "id": "every",
+      "text": {
+       "en": "Every computer is wired to every other computer",
+       "hi": "हर कंप्यूटर हर दूसरे कंप्यूटर से जुड़ा"
+      },
+      "bin": "mesh",
+      "why": {
+       "en": "That is a full mesh.",
+       "hi": "यही full mesh है।"
+      }
+     },
+     {
+      "id": "many",
+      "text": {
+       "en": "Many routes: one broken link does not cut anyone off",
+       "hi": "कई रास्ते: एक link टूटे तो कोई अलग नहीं होता"
+      },
+      "bin": "mesh",
+      "why": {
+       "en": "Extra routes make a mesh the most reliable.",
+       "hi": "ज़्यादा रास्तों से mesh सबसे भरोसेमंद है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In which topology does one broken main cable stop the whole network?",
+      "hi": "किस topology में मुख्य cable टूटने से पूरा network रुक जाता है?"
+     },
+     "options": [
+      {
+       "id": "bus",
+       "en": "Bus",
+       "hi": "बस (Bus)"
+      },
+      {
+       "id": "star",
+       "en": "Star",
+       "hi": "स्टार (Star)"
+      },
+      {
+       "id": "mesh",
+       "en": "Mesh",
+       "hi": "मेश (Mesh)"
+      }
+     ],
+     "answer": "bus"
+    },
+    {
+     "kind": "do",
+     "target": "card:bb",
+     "expect": "correct:bb",
+     "say": {
+      "en": "Place the backbone card.",
+      "hi": "Backbone वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:fault",
+     "expect": "correct:fault",
+     "say": {
+      "en": "Place the card about one broken cable.",
+      "hi": "एक cable टूटने वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and press Check.",
+      "hi": "बाकी छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Topology is the layout of a network. Bus: one backbone cable, cheap, but a break in it stops everything. Star: every node has its own cable to a central hub or switch; easy to add nodes and find faults, but if the centre fails all stop. Ring: a closed loop, data passes node to node. Mesh: every node linked to every other; most reliable and most costly. Tree: stars joined in a hierarchy.",
+      "hi": "Topology, network की बनावट है। Bus: एक backbone cable, सस्ता, पर उसके टूटने से सब रुक जाता है। Star: हर node की अपनी cable बीच के hub या switch तक; नया node जोड़ना और ख़राबी ढूँढना आसान, पर केंद्र ख़राब हो तो सब रुकते हैं। Ring: बंद घेरा, data एक node से अगले तक जाता है। Mesh: हर node हर दूसरे से जुड़ा; सबसे भरोसेमंद और सबसे महँगा। Tree: कई star एक श्रेणी (hierarchy) में जुड़े।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Most school labs use a central switch with a cable to each PC. Which topology is that?",
+        "hi": "ज़्यादातर स्कूल लैब में बीच का switch और हर PC तक cable होती है। यह कौन-सी topology है?"
+       },
+       "options": [
+        {
+         "en": "Bus",
+         "hi": "बस (Bus)"
+        },
+        {
+         "en": "Ring",
+         "hi": "रिंग (Ring)"
+        },
+        {
+         "en": "Star",
+         "hi": "स्टार (Star)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A central device with separate links is a star.",
+        "hi": "अलग-अलग links वाला केंद्रीय उपकरण star है।"
+       },
+       "wrong": [
+        {
+         "en": "A bus has one shared cable, not a centre.",
+         "hi": "Bus में एक साझा cable होती है, केंद्र नहीं।"
+        },
+        {
+         "en": "A ring is a loop with no centre.",
+         "hi": "Ring बिना केंद्र का घेरा है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "How many cables does a full mesh of 4 computers need?",
+        "hi": "4 कंप्यूटरों के full mesh में कितनी cables लगेंगी?"
+       },
+       "options": [
+        "6",
+        "4",
+        "12"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "n(n − 1) ÷ 2 = 4 × 3 ÷ 2 = 6.",
+        "hi": "n(n − 1) ÷ 2 = 4 × 3 ÷ 2 = 6।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "4 would be a ring.",
+         "hi": "4 तो ring बनेगी।"
+        },
+        {
+         "en": "12 counts every cable twice.",
+         "hi": "12 में हर cable दो बार गिनी गई।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at your school lab or home Wi-Fi. Which topology does it look like, and what would happen if the central box switched off?",
+      "hi": "अपनी स्कूल लैब या घर के Wi-Fi को देखो। वह किस topology जैसा है, और बीच वाला डिब्बा बंद हो तो क्या होगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-devices",
+   "topic": "3",
+   "template": "scenario",
+   "title": {
+    "en": "Set up the school network",
+    "hi": "स्कूल का network बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "school",
+    "role": {
+     "en": "The student helper in the computer lab",
+     "hi": "कंप्यूटर लैब में मदद करने वाला छात्र"
+    },
+    "scenes": [
+     {
+      "id": "line",
+      "text": {
+       "en": "The Internet provider's broadband line has reached the school office. The computers cannot use the line's signal directly. Which device goes first on the line?",
+       "hi": "इंटरनेट देने वाली कंपनी की broadband लाइन स्कूल ऑफ़िस तक आ गई है। कंप्यूटर लाइन का signal सीधे इस्तेमाल नहीं कर सकते। लाइन पर सबसे पहले कौन-सा उपकरण लगेगा?"
+      },
+      "choices": [
+       {
+        "id": "modem",
+        "text": {
+         "en": "A modem",
+         "hi": "Modem (मॉडम)"
+        },
+        "next": "lab",
+        "good": true,
+        "feedback": {
+         "en": "A modem modulates and demodulates: it turns the computer's digital data into the line's signal and back.",
+         "hi": "Modem modulate और demodulate करता है: कंप्यूटर के digital data को लाइन के signal में और वापस बदलता है।"
+        }
+       },
+       {
+        "id": "hub0",
+        "text": {
+         "en": "A hub",
+         "hi": "Hub (हब)"
+        },
+        "next": "lab",
+        "feedback": {
+         "en": "A hub only joins computers inside a LAN; it cannot talk to the provider's line. The line needs a modem.",
+         "hi": "Hub सिर्फ़ LAN के अंदर कंप्यूटर जोड़ता है; वह कंपनी की लाइन से बात नहीं कर सकता। लाइन पर modem चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "lab",
+      "text": {
+       "en": "Now 30 lab computers must be joined so that each message goes only to the computer it is meant for. What do you use?",
+       "hi": "अब लैब के 30 कंप्यूटर ऐसे जोड़ने हैं कि हर message सिर्फ़ उसी कंप्यूटर तक जाए जिसके लिए है। क्या लगाओगे?"
+      },
+      "choices": [
+       {
+        "id": "switch",
+        "text": {
+         "en": "A switch",
+         "hi": "Switch (स्विच)"
+        },
+        "next": "join",
+        "good": true,
+        "feedback": {
+         "en": "A switch learns each computer's MAC address and sends data only to the right port.",
+         "hi": "Switch हर कंप्यूटर का MAC address सीख लेता है और data सिर्फ़ सही port पर भेजता है।"
+        }
+       },
+       {
+        "id": "hub",
+        "text": {
+         "en": "A hub",
+         "hi": "Hub (हब)"
+        },
+        "next": "join",
+        "feedback": {
+         "en": "It works, but a hub copies every message to all 30 computers. That wastes speed and lets others see the data.",
+         "hi": "चलेगा, पर hub हर message सारे 30 कंप्यूटरों को भेजता है। इससे speed घटती है और दूसरे भी data देख सकते हैं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "join",
+      "text": {
+       "en": "The lab LAN must now reach the Internet, a different network. Which device chooses the path for data between the two networks?",
+       "hi": "अब लैब के LAN को इंटरनेट तक पहुँचना है, जो दूसरा network है। दोनों networks के बीच data का रास्ता कौन-सा उपकरण चुनता है?"
+      },
+      "choices": [
+       {
+        "id": "router",
+        "text": {
+         "en": "A router",
+         "hi": "Router (राउटर)"
+        },
+        "next": "gate",
+        "good": true,
+        "feedback": {
+         "en": "A router joins different networks and forwards each packet by its IP address along the best path.",
+         "hi": "Router अलग-अलग networks जोड़ता है और हर packet को उसके IP address से सबसे अच्छे रास्ते पर भेजता है।"
+        }
+       },
+       {
+        "id": "rep",
+        "text": {
+         "en": "A repeater",
+         "hi": "Repeater (रिपीटर)"
+        },
+        "next": "gate",
+        "feedback": {
+         "en": "A repeater only boosts a weak signal on the same network. Joining two networks needs a router.",
+         "hi": "Repeater सिर्फ़ उसी network में कमज़ोर signal को बढ़ाता है। दो networks जोड़ने के लिए router चाहिए।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "gate",
+      "text": {
+       "en": "The district office uses an old system that follows different communication rules (protocols). What lets the school network exchange data with it?",
+       "hi": "ज़िला ऑफ़िस का पुराना system अलग नियमों (protocols) से चलता है। स्कूल का network उससे data कैसे बदलेगा?"
+      },
+      "choices": [
+       {
+        "id": "gateway",
+        "text": {
+         "en": "A gateway",
+         "hi": "Gateway (गेटवे)"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "A gateway joins networks that use different protocols and translates between them.",
+         "hi": "Gateway अलग protocols वाले networks जोड़ता है और उनके बीच अनुवाद करता है।"
+        }
+       },
+       {
+        "id": "switch2",
+        "text": {
+         "en": "Another switch",
+         "hi": "एक और switch"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "A switch works inside one LAN with the same rules. Different protocols need a gateway.",
+         "hi": "Switch एक ही LAN में, एक ही नियमों से काम करता है। अलग protocols के लिए gateway चाहिए।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which device turns digital data into a signal a phone or cable line can carry?",
+      "hi": "कौन-सा उपकरण digital data को फ़ोन या cable लाइन के signal में बदलता है?"
+     },
+     "options": [
+      {
+       "id": "modem",
+       "en": "Modem",
+       "hi": "Modem (मॉडम)"
+      },
+      {
+       "id": "switch",
+       "en": "Switch",
+       "hi": "Switch (स्विच)"
+      },
+      {
+       "id": "hub",
+       "en": "Hub",
+       "hi": "Hub (हब)"
+      }
+     ],
+     "answer": "modem"
+    },
+    {
+     "kind": "do",
+     "target": "choice:line:modem",
+     "expect": "chose:modem",
+     "say": {
+      "en": "Choose the device for the provider's line.",
+      "hi": "कंपनी की लाइन के लिए उपकरण चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:lab:switch",
+     "expect": "chose:switch",
+     "say": {
+      "en": "Choose how to join the 30 computers.",
+      "hi": "30 कंप्यूटर जोड़ने का तरीक़ा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:join:router",
+     "expect": "chose:router",
+     "say": {
+      "en": "Choose the device between the LAN and the Internet.",
+      "hi": "LAN और इंटरनेट के बीच का उपकरण चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "choice:gate:gateway",
+     "expect": "chose:gateway",
+     "say": {
+      "en": "Choose what links to the different system.",
+      "hi": "दूसरे system से जोड़ने वाला चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Modem: changes digital data to the line's signal and back. Hub: joins computers and copies data to all of them. Switch: joins computers and sends data only to the right one (by MAC address). Repeater: boosts a weak signal. Router: joins different networks and picks the path (by IP address). Gateway: joins networks that use different protocols. Each computer needs a NIC (network card) to connect at all.",
+      "hi": "Modem: digital data को लाइन के signal में और वापस बदलता है। Hub: कंप्यूटर जोड़ता है और data सबको भेजता है। Switch: कंप्यूटर जोड़ता है और data सिर्फ़ सही कंप्यूटर को भेजता है (MAC address से)। Repeater: कमज़ोर signal बढ़ाता है। Router: अलग networks जोड़ता है और रास्ता चुनता है (IP address से)। Gateway: अलग protocols वाले networks जोड़ता है। हर कंप्यूटर को जुड़ने के लिए NIC (network card) चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which device sends a message only to the computer it is meant for?",
+        "hi": "कौन-सा उपकरण message सिर्फ़ उसी कंप्यूटर को भेजता है जिसके लिए वह है?"
+       },
+       "options": [
+        {
+         "en": "Hub",
+         "hi": "Hub (हब)"
+        },
+        {
+         "en": "Switch",
+         "hi": "Switch (स्विच)"
+        },
+        {
+         "en": "Repeater",
+         "hi": "Repeater (रिपीटर)"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A switch reads the MAC address and uses only the right port.",
+        "hi": "Switch MAC address पढ़कर सिर्फ़ सही port इस्तेमाल करता है।"
+       },
+       "wrong": [
+        {
+         "en": "A hub sends it to every port.",
+         "hi": "Hub उसे हर port पर भेजता है।"
+        },
+        "",
+        {
+         "en": "A repeater only boosts signals.",
+         "hi": "Repeater सिर्फ़ signal बढ़ाता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at the Wi-Fi box at home or school. Many such boxes are a modem, router, switch and Wi-Fi access point in one. Which jobs can you spot on its lights or ports?",
+      "hi": "घर या स्कूल के Wi-Fi डिब्बे को देखो। ऐसे कई डिब्बे एक साथ modem, router, switch और Wi-Fi access point होते हैं। उसकी lights या ports पर कौन-से काम पहचान पाते हो?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-ipbits",
+   "topic": "4",
+   "template": "logic",
+   "title": {
+    "en": "An IP address number in binary: build 192",
+    "hi": "IP address की एक संख्या binary में: 192 बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "binary",
+    "value": 192
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Each of the four numbers in an IPv4 address (like 192.168.1.10) is stored in 8 bits. What is the largest number 8 bits can hold?",
+      "hi": "IPv4 address (जैसे 192.168.1.10) की चारों संख्याएँ 8-8 bits में रखी जाती हैं। 8 bits में सबसे बड़ी संख्या कौन-सी आ सकती है?"
+     },
+     "options": [
+      {
+       "id": "b255",
+       "en": "255",
+       "hi": "255 (आठों bits 1)"
+      },
+      {
+       "id": "b256",
+       "en": "256",
+       "hi": "256 वाली संख्या"
+      },
+      {
+       "id": "b999",
+       "en": "999",
+       "hi": "999 वाली संख्या"
+      }
+     ],
+     "answer": "b255"
+    },
+    {
+     "kind": "do",
+     "target": "bit:7",
+     "expect": "toggled",
+     "say": {
+      "en": "192 is bigger than 128. Switch on the 128 bit.",
+      "hi": "192, 128 से बड़ा है। 128 वाला bit चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bit:6",
+     "expect": "toggled",
+     "say": {
+      "en": "You need 64 more. Switch on the 64 bit.",
+      "hi": "64 और चाहिए। 64 वाला bit चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "128 + 64 = 192. Press Check.",
+      "hi": "128 + 64 = 192। \"जाँचो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An IPv4 address is 32 bits, written as four numbers separated by dots. Each number (an octet) is 8 bits, so it can be 0 to 255. 192 = 128 + 64, so its 8 bits are 11000000. Since 300 needs 9 bits, 192.168.1.300 is not a valid address. 32 bits give about 4.3 billion addresses, which is why the 128-bit IPv6 was made.",
+      "hi": "IPv4 address 32 bits का होता है, जो बिंदुओं से अलग चार संख्याओं में लिखा जाता है। हर संख्या (octet) 8 bits की है, इसलिए 0 से 255 तक हो सकती है। 192 = 128 + 64, इसलिए इसके 8 bits 11000000 हैं। 300 के लिए 9 bits चाहिए, इसलिए 192.168.1.300 सही address नहीं है। 32 bits से लगभग 4.3 अरब addresses बनते हैं, इसीलिए 128 bits वाला IPv6 बनाया गया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is 11000000 in decimal?",
+        "hi": "11000000 दशमलव में कितना है?"
+       },
+       "options": [
+        "128",
+        "11",
+        "192"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "128 + 64 = 192.",
+        "hi": "128 + 64 = 192।"
+       },
+       "wrong": [
+        {
+         "en": "Only the 128 bit is counted; the 64 bit is on too.",
+         "hi": "सिर्फ़ 128 वाला bit गिना; 64 वाला भी चालू है।"
+        },
+        {
+         "en": "Binary is not read like decimal.",
+         "hi": "Binary को दशमलव की तरह नहीं पढ़ते।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Which is a valid IPv4 address?",
+        "hi": "कौन-सा IPv4 address सही है?"
+       },
+       "options": [
+        "10.0.0.255",
+        "10.0.0.256",
+        "10.0.0"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Four numbers, each from 0 to 255.",
+        "hi": "चार संख्याएँ, हर एक 0 से 255 तक।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "256 needs 9 bits; the limit is 255.",
+         "hi": "256 के लिए 9 bits चाहिए; सीमा 255 है।"
+        },
+        {
+         "en": "An IPv4 address has four numbers.",
+         "hi": "IPv4 address में चार संख्याएँ होती हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and build 168, the second number of 192.168.1.10. Which bits are on? (Hint: 128 + 32 + 8.)",
+      "hi": "फिर से शुरू करो और 192.168.1.10 की दूसरी संख्या 168 बनाओ। कौन-से bits चालू हैं? (संकेत: 128 + 32 + 8।)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-protocols",
+   "topic": "5",
+   "template": "match",
+   "title": {
+    "en": "Which protocol does the job?",
+    "hi": "कौन-सा protocol यह काम करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "http",
+      "left": {
+       "en": "HTTP",
+       "hi": "HTTP"
+      },
+      "right": {
+       "en": "Brings web pages from a web server to the browser",
+       "hi": "Web server से browser तक web pages लाता है"
+      },
+      "why": {
+       "en": "HyperText Transfer Protocol.",
+       "hi": "HyperText Transfer Protocol।"
+      }
+     },
+     {
+      "id": "https",
+      "left": {
+       "en": "HTTPS",
+       "hi": "HTTPS"
+      },
+      "right": {
+       "en": "The same, but encrypted: shows a padlock",
+       "hi": "वही काम, पर encrypted: ताला दिखता है"
+      },
+      "why": {
+       "en": "S stands for Secure (TLS encryption).",
+       "hi": "S का मतलब Secure (TLS encryption)।"
+      }
+     },
+     {
+      "id": "ftp",
+      "left": {
+       "en": "FTP",
+       "hi": "FTP"
+      },
+      "right": {
+       "en": "Uploads and downloads files between computers",
+       "hi": "कंप्यूटरों के बीच फ़ाइलें upload और download करता है"
+      },
+      "why": {
+       "en": "File Transfer Protocol.",
+       "hi": "File Transfer Protocol।"
+      }
+     },
+     {
+      "id": "smtp",
+      "left": {
+       "en": "SMTP",
+       "hi": "SMTP"
+      },
+      "right": {
+       "en": "Sends email out to mail servers",
+       "hi": "Email को mail servers तक भेजता है"
+      },
+      "why": {
+       "en": "Simple Mail Transfer Protocol: the sending side.",
+       "hi": "Simple Mail Transfer Protocol: भेजने वाला हिस्सा।"
+      }
+     },
+     {
+      "id": "pop",
+      "left": {
+       "en": "POP3",
+       "hi": "POP3"
+      },
+      "right": {
+       "en": "Downloads email from the mail server to your device",
+       "hi": "Mail server से email तुम्हारे उपकरण पर उतारता है"
+      },
+      "why": {
+       "en": "Post Office Protocol version 3: the receiving side.",
+       "hi": "Post Office Protocol version 3: पाने वाला हिस्सा।"
+      }
+     },
+     {
+      "id": "tcp",
+      "left": {
+       "en": "TCP/IP",
+       "hi": "TCP/IP"
+      },
+      "right": {
+       "en": "Splits data into packets, addresses and delivers them",
+       "hi": "Data को packets में बाँटकर, पता लगाकर पहुँचाता है"
+      },
+      "why": {
+       "en": "The basic protocol suite of the Internet.",
+       "hi": "इंटरनेट का बुनियादी protocol समूह।"
+      }
+     },
+     {
+      "id": "ssh",
+      "left": {
+       "en": "SSH",
+       "hi": "SSH"
+      },
+      "right": {
+       "en": "Secure, encrypted login to a remote computer",
+       "hi": "दूर के कंप्यूटर पर सुरक्षित, encrypted login"
+      },
+      "why": {
+       "en": "Secure Shell; Telnet did this without encryption.",
+       "hi": "Secure Shell; Telnet यही काम बिना encryption करता था।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You open a bank's website and see a padlock beside the address. Which protocol is in use?",
+      "hi": "तुम बैंक की website खोलते हो और address के पास ताला दिखता है। कौन-सा protocol चल रहा है?"
+     },
+     "options": [
+      {
+       "id": "https",
+       "en": "HTTPS",
+       "hi": "HTTPS वाला"
+      },
+      {
+       "id": "ftp",
+       "en": "FTP",
+       "hi": "FTP वाला"
+      },
+      {
+       "id": "smtp",
+       "en": "SMTP",
+       "hi": "SMTP वाला"
+      }
+     ],
+     "answer": "https"
+    },
+    {
+     "kind": "do",
+     "target": "left:smtp",
+     "expect": "matched:smtp",
+     "say": {
+      "en": "Tap SMTP, then its job.",
+      "hi": "SMTP दबाओ, फिर उसका काम।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:pop",
+     "expect": "matched:pop",
+     "say": {
+      "en": "Now match POP3.",
+      "hi": "अब POP3 मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A protocol is a set of rules that computers follow to communicate. TCP/IP carries all Internet data in packets. HTTP and HTTPS fetch web pages (HTTPS encrypts them). FTP moves files. SMTP sends email; POP3 (or IMAP) receives it. Telnet and SSH log in to a remote computer; SSH, SFTP and SCP are the encrypted, safe versions.",
+      "hi": "Protocol नियमों का एक सेट है जिससे कंप्यूटर आपस में बात करते हैं। TCP/IP इंटरनेट का सारा data packets में ले जाता है। HTTP और HTTPS web pages लाते हैं (HTTPS उन्हें encrypt करता है)। FTP फ़ाइलें भेजता है। SMTP email भेजता है; POP3 (या IMAP) उसे पाता है। Telnet और SSH दूर के कंप्यूटर पर login करते हैं; SSH, SFTP और SCP encrypted, सुरक्षित तरीक़े हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which protocol receives email from the server onto your phone?",
+        "hi": "कौन-सा protocol server से email तुम्हारे फ़ोन पर लाता है?"
+       },
+       "options": [
+        {
+         "en": "SMTP",
+         "hi": "SMTP वाला"
+        },
+        {
+         "en": "POP3",
+         "hi": "POP3 वाला"
+        },
+        {
+         "en": "FTP",
+         "hi": "FTP वाला"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "SMTP sends, POP3 receives.",
+        "hi": "SMTP भेजता है, POP3 पाता है।"
+       },
+       "wrong": [
+        {
+         "en": "SMTP sends mail; it does not receive it.",
+         "hi": "SMTP mail भेजता है; पाता नहीं।"
+        },
+        "",
+        {
+         "en": "FTP moves files, not mailboxes.",
+         "hi": "FTP फ़ाइलें भेजता है, mailbox नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open any website and look at the start of its address. Does it begin with https? What does the padlock promise, and what does it not promise?",
+      "hi": "कोई भी website खोलो और उसके address की शुरुआत देखो। क्या वह https से शुरू होता है? ताला क्या भरोसा देता है, और क्या नहीं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-email",
+   "topic": "6",
+   "template": "sequence",
+   "title": {
+    "en": "The journey of an email",
+    "hi": "एक email का सफ़र"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "write",
+      "text": {
+       "en": "Diya writes the email in her mail app and presses Send",
+       "hi": "दिया अपने mail app में email लिखती है और Send दबाती है"
+      }
+     },
+     {
+      "id": "smtp1",
+      "text": {
+       "en": "SMTP carries it to Diya's mail server",
+       "hi": "SMTP उसे दिया के mail server तक ले जाता है"
+      }
+     },
+     {
+      "id": "smtp2",
+      "text": {
+       "en": "Diya's server sends it by SMTP to Aman's mail server",
+       "hi": "दिया का server उसे SMTP से अमन के mail server तक भेजता है"
+      }
+     },
+     {
+      "id": "box",
+      "text": {
+       "en": "It waits in Aman's mailbox on that server",
+       "hi": "वह उस server पर अमन के mailbox में रुकता है"
+      }
+     },
+     {
+      "id": "pop",
+      "text": {
+       "en": "Aman's phone downloads it with POP3 (or IMAP)",
+       "hi": "अमन का फ़ोन उसे POP3 (या IMAP) से उतारता है"
+      }
+     },
+     {
+      "id": "read",
+      "text": {
+       "en": "Aman reads it and can reply",
+       "hi": "अमन उसे पढ़ता है और जवाब दे सकता है"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Aman's phone is switched off when Diya sends the email. What happens to the email?",
+      "hi": "जब दिया email भेजती है, अमन का फ़ोन बंद है। Email का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "waits",
+       "en": "It waits on Aman's mail server",
+       "hi": "वह अमन के mail server पर रुका रहता है"
+      },
+      {
+       "id": "lost",
+       "en": "It is lost",
+       "hi": "वह खो जाता है"
+      },
+      {
+       "id": "back",
+       "en": "It returns to Diya at once",
+       "hi": "वह तुरंत दिया को लौट आता है"
+      }
+     ],
+     "answer": "waits"
+    },
+    {
+     "kind": "do",
+     "target": "item:write",
+     "expect": "placed:write",
+     "say": {
+      "en": "Place the first step.",
+      "hi": "पहला स्टेप रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:box",
+     "expect": "placed:box",
+     "say": {
+      "en": "Place the step where the email waits.",
+      "hi": "वह स्टेप रखो जहाँ email रुकता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Order all the steps and press Check.",
+      "hi": "सारे स्टेप क्रम में लगाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Email is store-and-forward: SMTP pushes the message from the sender's app to her server and on to the receiver's server, where it is stored in the mailbox. The receiver's app later pulls it down with POP3 or IMAP. That is why email works even when the receiver is offline. An email address has a user name, the @ sign and a domain name.",
+      "hi": "Email 'रखो और आगे भेजो' तरीक़े से चलता है: SMTP message को भेजने वाले के app से उसके server तक और फिर पाने वाले के server तक धकेलता है, जहाँ वह mailbox में रखा जाता है। बाद में पाने वाले का app उसे POP3 या IMAP से नीचे खींचता है। इसीलिए पाने वाला offline हो तब भी email काम करता है। Email address में user name, @ निशान और domain name होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In aman.k@example.com, which part is the domain name?",
+        "hi": "aman.k@example.com में domain name कौन-सा हिस्सा है?"
+       },
+       "options": [
+        {
+         "en": "aman.k",
+         "hi": "aman.k वाला हिस्सा"
+        },
+        {
+         "en": "@",
+         "hi": "@ निशान"
+        },
+        {
+         "en": "example.com",
+         "hi": "example.com वाला हिस्सा"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "After the @ comes the domain, the mail server's name.",
+        "hi": "@ के बाद domain आता है, mail server का नाम।"
+       },
+       "wrong": [
+        {
+         "en": "That is the user name.",
+         "hi": "वह user name है।"
+        },
+        {
+         "en": "@ only separates the two parts.",
+         "hi": "@ सिर्फ़ दोनों हिस्सों को अलग करता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and put SMTP after POP3. Read the order aloud: why can that not work?",
+      "hi": "फिर से शुरू करो और POP3 के बाद SMTP रखो। क्रम ज़ोर से पढ़ो: यह क्यों नहीं चल सकता?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-eservices",
+   "topic": "7",
+   "template": "sort",
+   "title": {
+    "en": "Which web service is it?",
+    "hi": "यह कौन-सी web service है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "learn",
+      "label": {
+       "en": "E-learning",
+       "hi": "ई-लर्निंग"
+      }
+     },
+     {
+      "id": "bank",
+      "label": {
+       "en": "E-banking",
+       "hi": "ई-बैंकिंग"
+      }
+     },
+     {
+      "id": "shop",
+      "label": {
+       "en": "E-shopping",
+       "hi": "ई-शॉपिंग"
+      }
+     },
+     {
+      "id": "resv",
+      "label": {
+       "en": "E-reservation",
+       "hi": "ई-रिज़र्वेशन"
+      }
+     },
+     {
+      "id": "gov",
+      "label": {
+       "en": "E-governance",
+       "hi": "ई-गवर्नेंस"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "course",
+      "text": {
+       "en": "Joining a free online course with videos and quizzes",
+       "hi": "वीडियो और क्विज़ वाले मुफ़्त online course में जुड़ना"
+      },
+      "bin": "learn",
+      "why": {
+       "en": "Learning over the Internet is e-learning.",
+       "hi": "इंटरनेट से पढ़ाई ई-लर्निंग है।"
+      }
+     },
+     {
+      "id": "class",
+      "text": {
+       "en": "Attending a live class from home",
+       "hi": "घर से live class में बैठना"
+      },
+      "bin": "learn",
+      "why": {
+       "en": "A virtual classroom is e-learning.",
+       "hi": "Virtual classroom ई-लर्निंग है।"
+      }
+     },
+     {
+      "id": "upi",
+      "text": {
+       "en": "Sending fees through the bank's app",
+       "hi": "बैंक के app से फ़ीस भेजना"
+      },
+      "bin": "bank",
+      "why": {
+       "en": "Money moved through a bank online is e-banking.",
+       "hi": "बैंक से online पैसे भेजना ई-बैंकिंग है।"
+      }
+     },
+     {
+      "id": "stmt",
+      "text": {
+       "en": "Checking an account statement online",
+       "hi": "Account statement online देखना"
+      },
+      "bin": "bank",
+      "why": {
+       "en": "Account services online are e-banking.",
+       "hi": "Account की सेवाएँ online ई-बैंकिंग हैं।"
+      }
+     },
+     {
+      "id": "buy",
+      "text": {
+       "en": "Ordering a geometry box from an online store",
+       "hi": "Online store से geometry box मँगाना"
+      },
+      "bin": "shop",
+      "why": {
+       "en": "Buying goods online is e-shopping.",
+       "hi": "Online सामान ख़रीदना ई-शॉपिंग है।"
+      }
+     },
+     {
+      "id": "cart",
+      "text": {
+       "en": "Comparing prices and reviews before buying",
+       "hi": "ख़रीदने से पहले दाम और reviews मिलाना"
+      },
+      "bin": "shop",
+      "why": {
+       "en": "Part of shopping online.",
+       "hi": "Online ख़रीदारी का हिस्सा।"
+      }
+     },
+     {
+      "id": "train",
+      "text": {
+       "en": "Booking a train seat for the holidays",
+       "hi": "छुट्टियों के लिए ट्रेन की सीट बुक करना"
+      },
+      "bin": "resv",
+      "why": {
+       "en": "Reserving a seat or room online is e-reservation.",
+       "hi": "Online सीट या कमरा बुक करना ई-रिज़र्वेशन है।"
+      }
+     },
+     {
+      "id": "movie",
+      "text": {
+       "en": "Booking cinema tickets",
+       "hi": "सिनेमा के टिकट बुक करना"
+      },
+      "bin": "resv",
+      "why": {
+       "en": "A reservation made online.",
+       "hi": "Online किया गया रिज़र्वेशन।"
+      }
+     },
+     {
+      "id": "cert",
+      "text": {
+       "en": "Downloading a marksheet from DigiLocker",
+       "hi": "DigiLocker से marksheet डाउनलोड करना"
+      },
+      "bin": "gov",
+      "why": {
+       "en": "A government service online is e-governance.",
+       "hi": "Online सरकारी सेवा ई-गवर्नेंस है।"
+      }
+     },
+     {
+      "id": "tax",
+      "text": {
+       "en": "Filing an income tax return online",
+       "hi": "Income tax return online भरना"
+      },
+      "bin": "gov",
+      "why": {
+       "en": "Government work done online.",
+       "hi": "Online किया गया सरकारी काम।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Downloading your Class 10 marksheet from a government site is…",
+      "hi": "सरकारी site से अपनी Class 10 की marksheet डाउनलोड करना क्या है?"
+     },
+     "options": [
+      {
+       "id": "gov",
+       "en": "E-governance",
+       "hi": "ई-गवर्नेंस"
+      },
+      {
+       "id": "shop",
+       "en": "E-shopping",
+       "hi": "ई-शॉपिंग"
+      },
+      {
+       "id": "learn",
+       "en": "E-learning",
+       "hi": "ई-लर्निंग"
+      }
+     ],
+     "answer": "gov"
+    },
+    {
+     "kind": "do",
+     "target": "card:upi",
+     "expect": "correct:upi",
+     "say": {
+      "en": "Place the fees card.",
+      "hi": "फ़ीस वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:train",
+     "expect": "correct:train",
+     "say": {
+      "en": "Place the train card.",
+      "hi": "ट्रेन वाला कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort every card and press Check.",
+      "hi": "सारे कार्ड छाँटो और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Web services are everyday jobs done over the Internet: e-learning (courses and classes), e-banking (accounts and payments), e-shopping (buying goods), e-reservation (booking seats, rooms and tickets) and e-governance (government services such as certificates, taxes and applications). They save time and travel but need care: use official sites and apps and never share an OTP or PIN.",
+      "hi": "Web services वे रोज़ के काम हैं जो इंटरनेट से होते हैं: ई-लर्निंग (courses और classes), ई-बैंकिंग (accounts और payments), ई-शॉपिंग (सामान ख़रीदना), ई-रिज़र्वेशन (सीट, कमरे और टिकट बुक करना) और ई-गवर्नेंस (सरकारी सेवाएँ, जैसे प्रमाण-पत्र, टैक्स और आवेदन)। ये समय और आना-जाना बचाते हैं, पर सावधानी चाहिए: सरकारी या असली sites और apps ही लो और OTP या PIN कभी मत बताओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Booking a hotel room for a school trip is…",
+        "hi": "स्कूल ट्रिप के लिए होटल का कमरा बुक करना क्या है?"
+       },
+       "options": [
+        {
+         "en": "E-reservation",
+         "hi": "ई-रिज़र्वेशन"
+        },
+        {
+         "en": "E-banking",
+         "hi": "ई-बैंकिंग"
+        },
+        {
+         "en": "E-learning",
+         "hi": "ई-लर्निंग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Booking seats, rooms and tickets is e-reservation.",
+        "hi": "सीट, कमरे और टिकट बुक करना ई-रिज़र्वेशन है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Paying is part of it, but the service is a booking.",
+         "hi": "पैसे देना इसका हिस्सा है, पर सेवा बुकिंग की है।"
+        },
+        {
+         "en": "No learning is involved.",
+         "hi": "इसमें पढ़ाई नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask an adult at home which web services the family used this month. Sort them into the five groups.",
+      "hi": "घर के किसी बड़े से पूछो कि परिवार ने इस महीने कौन-सी web services इस्तेमाल कीं। उन्हें पाँच समूहों में छाँटो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-computer_applications-ca165-ch01-mobilegen",
+   "topic": "8",
+   "template": "match",
+   "title": {
+    "en": "Mobile generations and what they brought",
+    "hi": "मोबाइल की पीढ़ियाँ और उनकी देन"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "g1",
+      "left": {
+       "en": "1G (1980s)",
+       "hi": "1G (1980 का दशक)"
+      },
+      "right": {
+       "en": "Analogue voice calls only",
+       "hi": "सिर्फ़ analogue आवाज़ वाली calls"
+      },
+      "why": {
+       "en": "The first mobile phones.",
+       "hi": "पहले मोबाइल फ़ोन।"
+      }
+     },
+     {
+      "id": "g2",
+      "left": {
+       "en": "2G (1990s)",
+       "hi": "2G (1990 का दशक)"
+      },
+      "right": {
+       "en": "Digital voice and SMS text messages",
+       "hi": "Digital आवाज़ और SMS text messages"
+      },
+      "why": {
+       "en": "GSM phones; SMS began here.",
+       "hi": "GSM फ़ोन; SMS यहीं से शुरू हुआ।"
+      }
+     },
+     {
+      "id": "g3",
+      "left": {
+       "en": "3G (2000s)",
+       "hi": "3G (2000 का दशक)"
+      },
+      "right": {
+       "en": "Mobile Internet and video calls",
+       "hi": "मोबाइल इंटरनेट और video calls"
+      },
+      "why": {
+       "en": "Browsing on the phone became practical.",
+       "hi": "फ़ोन पर browsing काम लायक़ हुई।"
+      }
+     },
+     {
+      "id": "g4",
+      "left": {
+       "en": "4G (2010s)",
+       "hi": "4G (2010 का दशक)"
+      },
+      "right": {
+       "en": "Fast all-IP data: HD video streaming",
+       "hi": "तेज़, पूरा IP data: HD video streaming"
+      },
+      "why": {
+       "en": "LTE networks; voice also goes as data (VoLTE).",
+       "hi": "LTE networks; आवाज़ भी data बनकर जाती है (VoLTE)।"
+      }
+     },
+     {
+      "id": "g5",
+      "left": {
+       "en": "5G (India from 2022)",
+       "hi": "5G (भारत में 2022 से)"
+      },
+      "right": {
+       "en": "Very high speed, very low delay, many devices",
+       "hi": "बहुत तेज़ speed, बहुत कम देरी, बहुत सारे उपकरण"
+      },
+      "why": {
+       "en": "Suits smart cities, connected machines and remote work.",
+       "hi": "Smart cities, जुड़ी मशीनों और दूर से काम के लिए।"
+      }
+     },
+     {
+      "id": "mms",
+      "left": {
+       "en": "MMS",
+       "hi": "MMS"
+      },
+      "right": {
+       "en": "A message carrying pictures, audio or video",
+       "hi": "चित्र, आवाज़ या वीडियो वाला message"
+      },
+      "why": {
+       "en": "Multimedia Messaging Service.",
+       "hi": "Multimedia Messaging Service।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which generation first made video calls and mobile Internet practical?",
+      "hi": "किस पीढ़ी ने पहली बार video calls और मोबाइल इंटरनेट को काम लायक़ बनाया?"
+     },
+     "options": [
+      {
+       "id": "g3",
+       "en": "3G",
+       "hi": "3G पीढ़ी"
+      },
+      {
+       "id": "g2",
+       "en": "2G",
+       "hi": "2G पीढ़ी"
+      },
+      {
+       "id": "g1",
+       "en": "1G",
+       "hi": "1G पीढ़ी"
+      }
+     ],
+     "answer": "g3"
+    },
+    {
+     "kind": "do",
+     "target": "left:g2",
+     "expect": "matched:g2",
+     "say": {
+      "en": "Tap 2G, then what it brought.",
+      "hi": "2G दबाओ, फिर उसकी देन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:g5",
+     "expect": "matched:g5",
+     "say": {
+      "en": "Now match 5G.",
+      "hi": "अब 5G मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी मिलाओ और Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each generation (G) of mobile technology added something: 1G analogue voice, 2G digital voice and SMS, 3G mobile Internet and video calls, 4G fast all-IP data for HD video, 5G very high speed with very low delay for many connected devices. SMS (Short Message Service) sends short text, up to 160 characters in one message; MMS (Multimedia Messaging Service) adds pictures, sound and video.",
+      "hi": "मोबाइल तकनीक की हर पीढ़ी (G) ने कुछ नया जोड़ा: 1G analogue आवाज़, 2G digital आवाज़ और SMS, 3G मोबाइल इंटरनेट और video calls, 4G HD video के लिए तेज़, पूरा IP data, 5G बहुत सारे जुड़े उपकरणों के लिए बहुत तेज़ speed और बहुत कम देरी। SMS (Short Message Service) छोटा text भेजता है, एक message में 160 अक्षर तक; MMS (Multimedia Messaging Service) उसमें चित्र, आवाज़ और वीडियो जोड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Tara sends her grandmother a photo of her science model by message, without an Internet app. What is that?",
+        "hi": "तारा बिना इंटरनेट app के, message से अपनी दादी को science model की फ़ोटो भेजती है। यह क्या है?"
+       },
+       "options": [
+        "SMS",
+        "MMS",
+        "1G"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Pictures, sound or video by message is MMS.",
+        "hi": "Message से चित्र, आवाज़ या वीडियो MMS है।"
+       },
+       "wrong": [
+        {
+         "en": "SMS carries only text.",
+         "hi": "SMS में सिर्फ़ text जाता है।"
+        },
+        "",
+        {
+         "en": "1G had no messages at all.",
+         "hi": "1G में message थे ही नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at the top of a mobile phone screen. Which network symbol (4G, 5G, LTE) does it show? Find out which generation your family's phones support.",
+      "hi": "मोबाइल फ़ोन की screen के ऊपर देखो। कौन-सा network निशान (4G, 5G, LTE) दिखता है? पता करो परिवार के फ़ोन कौन-सी पीढ़ी चलाते हैं।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
