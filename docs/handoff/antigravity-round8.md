@@ -6,7 +6,7 @@ growth kit's prices and demo names match the site, and the buyer-question resear
 fails CI, and both PRs change how the product is described without a decision. Fix both **on their own branches**
 (merge the latest `main` in; no rebase, no force-push). Rules from rounds 3–7 still bind.
 
-## Positioning (one line, used everywhere; founder's brand, not a new category)
+## Positioning (approved by the founder, 23 Dec; one line, used everywhere)
 
 > SchoolingRoot is a truly AI-powered schooling ecosystem: school management (ERP), TeacherRoot for teachers,
 > and TopperRoot with Focus Lock for students and parents.
