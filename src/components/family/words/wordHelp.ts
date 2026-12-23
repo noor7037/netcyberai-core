@@ -4,11 +4,11 @@ import { isLangCode, type LangCode } from './languages';
 // came from. One answer per (text, context, language) is kept for the visit, so a second look is free.
 
 export type WordHelp = { meaning: string | null; translation: string | null; lang: LangCode };
-export type WordHelpError = 'not_signed_in' | 'off' | 'daily_limit' | 'bad_request' | 'failed';
+export type WordHelpError = 'not_signed_in' | 'off' | 'daily_limit' | 'bad_request' | 'choose_child' | 'failed';
 export type WordHelpResult = { ok: true; help: WordHelp } | { ok: false; error: WordHelpError };
 
 const kept = new Map<string, WordHelp>();
-const ERRORS: readonly string[] = ['not_signed_in', 'off', 'daily_limit', 'bad_request', 'failed'];
+const ERRORS: readonly string[] = ['not_signed_in', 'off', 'daily_limit', 'bad_request', 'choose_child', 'failed'];
 
 export async function fetchWordHelp(text: string, context: string, to: LangCode, signal?: AbortSignal): Promise<WordHelpResult> {
   const key = `${to}\u0000${text}\u0000${context}`;

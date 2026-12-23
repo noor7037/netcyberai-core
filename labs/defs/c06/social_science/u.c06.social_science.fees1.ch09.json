@@ -2,7 +2,10 @@
  "chapter_key": "u.c06.social_science.fees1.ch09",
  "class": 6,
  "subject_id": "social_science",
- "title": "Family and Community",
+ "title": {
+  "en": "Family and Community",
+  "hi": "परिवार और समुदाय"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/fees109.pdf",
  "topics": [
   {
@@ -92,18 +95,6 @@
       }
      },
      {
-      "id": "n3",
-      "text": {
-       "en": "A mother and her two children",
-       "hi": "एक माँ और उसके दो बच्चे"
-      },
-      "bin": "nuclear",
-      "why": {
-       "en": "A parent living with children is also a small, nuclear household.",
-       "hi": "बच्चों के साथ रहने वाले माता या पिता भी छोटा, एकल परिवार हैं।"
-      }
-     },
-     {
       "id": "j1",
       "text": {
        "en": "Grandparents, parents, uncle, aunt and cousins in one house",
@@ -126,18 +117,6 @@
        "en": "Living and eating together across generations makes it joint.",
        "hi": "पीढ़ियों का साथ रहना और खाना इसे संयुक्त बनाता है।"
       }
-     },
-     {
-      "id": "j3",
-      "text": {
-       "en": "Brothers with their families under one roof",
-       "hi": "एक छत के नीचे भाई अपने परिवारों के साथ"
-      },
-      "bin": "joint",
-      "why": {
-       "en": "More than one couple and their children live together.",
-       "hi": "एक से ज़्यादा दंपती और उनके बच्चे साथ रहते हैं।"
-      }
      }
     ]
    },
@@ -145,93 +124,206 @@
     {
      "kind": "predict",
      "say": {
-      "en": "In which kind of family do grandparents, uncles and cousins usually live together?",
-      "hi": "किस तरह के परिवार में दादा-दादी, चाचा और चचेरे भाई-बहन आम तौर पर साथ रहते हैं?"
+      "en": "Every family has a mother, a father and their children. Is that true of every family you know?",
+      "hi": "हर परिवार में माँ, पिता और उनके बच्चे होते हैं। क्या यह हर परिवार के लिए सच है जिसे तुम जानते हो?"
      },
      "options": [
       {
-       "id": "joint",
-       "en": "A joint family",
-       "hi": "संयुक्त परिवार"
+       "id": "no",
+       "en": "No, families differ",
+       "hi": "नहीं, परिवार अलग-अलग होते हैं"
       },
       {
-       "id": "nuclear",
-       "en": "A nuclear family",
-       "hi": "एकल परिवार"
+       "id": "yes",
+       "en": "Yes, every family",
+       "hi": "हाँ, हर परिवार"
       }
      ],
-     "answer": "joint"
+     "answer": "no"
     },
     {
      "kind": "do",
      "target": "card:n1",
-     "expect": "correct:n1",
+     "expect": "tapped:card:n1",
      "say": {
-      "en": "Place 'Parents and their children only' in its group.",
-      "hi": "'केवल माता-पिता और उनके बच्चे' को उसके समूह में रखो।"
+      "en": "Tap the card: Parents and their children only",
+      "hi": "कार्ड छुओ: केवल माता-पिता और उनके बच्चे"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:nuclear",
+     "expect": "placed:n1",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:n2",
+     "expect": "tapped:card:n2",
+     "say": {
+      "en": "Tap the card: A couple with two children in a flat",
+      "hi": "कार्ड छुओ: फ़्लैट में दो बच्चों वाला दंपती"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:nuclear",
+     "expect": "placed:n2",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
      }
     },
     {
      "kind": "do",
      "target": "card:j1",
-     "expect": "correct:j1",
+     "expect": "tapped:card:j1",
      "say": {
-      "en": "Now place the card with grandparents, uncle and cousins.",
-      "hi": "अब दादा-दादी, चाचा और चचेरे भाई-बहन वाला कार्ड रखो।"
+      "en": "Tap the card: Grandparents, parents, uncle, aunt and cousins in one house",
+      "hi": "कार्ड छुओ: एक घर में दादा-दादी, माता-पिता, चाचा-चाची और चचेरे भाई-बहन"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:joint",
+     "expect": "placed:j1",
      "say": {
-      "en": "Sort the rest and press check.",
-      "hi": "बाक़ी छाँटो और जाँचो पर टैप करो।"
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:j2",
+     "expect": "tapped:card:j2",
+     "say": {
+      "en": "Tap the card: Three generations sharing one kitchen",
+      "hi": "कार्ड छुओ: एक रसोई साझा करती तीन पीढ़ियाँ"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:joint",
+     "expect": "placed:j2",
+     "say": {
+      "en": "Now tap its group.",
+      "hi": "अब इसका समूह छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Families come in different forms. A nuclear family is small: parents and children. A joint family is larger and includes several relatives, often from three generations. Neither is better. What matters is that members care for each other. Families also change over time with work, migration and housing.",
-      "hi": "परिवार अलग-अलग रूप के होते हैं। एकल परिवार छोटा होता है: माता-पिता और बच्चे। संयुक्त परिवार बड़ा होता है, जिसमें कई रिश्तेदार, अक्सर तीन पीढ़ियाँ, साथ रहते हैं। कोई एक बेहतर नहीं है। ज़रूरी यह है कि सदस्य एक-दूसरे की परवाह करें। काम, पलायन और घर के कारण परिवार समय के साथ बदलते भी हैं।"
-     }
+      "en": "A family is people who live together and care for one another. Two common shapes are the nuclear family and the joint family.",
+      "hi": "परिवार वे लोग हैं जो साथ रहते हैं और एक-दूसरे का ध्यान रखते हैं। दो आम रूप हैं एकल परिवार और संयुक्त परिवार।"
+     },
+     "points": [
+      {
+       "en": "Nuclear: parents and their children, and sometimes one parent with children.",
+       "hi": "एकल: माता-पिता और उनके बच्चे, और कभी-कभी एक माता या पिता बच्चों के साथ।"
+      },
+      {
+       "en": "Joint: several relatives of more than one generation sharing a home.",
+       "hi": "संयुक्त: एक से ज़्यादा पीढ़ियों के कई रिश्तेदार एक घर साझा करते हैं।"
+      },
+      {
+       "en": "Both are families. Neither shape is better than the other.",
+       "hi": "दोनों परिवार हैं। कोई रूप दूसरे से अच्छा नहीं है।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch09-91-q1",
        "q": {
-        "en": "Which statement is true?",
-        "hi": "कौन-सा कथन सही है?"
+        "en": "Which of these is a joint family?",
+        "hi": "इनमें से कौन संयुक्त परिवार है?"
        },
        "options": [
         {
-         "en": "Both kinds of family can care for their members well",
-         "hi": "दोनों तरह के परिवार अपने सदस्यों की अच्छी देखभाल कर सकते हैं"
+         "en": "Grandparents, parents and children in one house",
+         "hi": "एक घर में दादा-दादी, माता-पिता और बच्चे"
         },
         {
-         "en": "Only joint families are real families",
-         "hi": "केवल संयुक्त परिवार ही असली परिवार हैं"
+         "en": "A mother and her two children in a flat",
+         "hi": "फ़्लैट में एक माँ और उसके दो बच्चे"
         },
         {
-         "en": "A family must always have a grandparent",
-         "hi": "परिवार में दादा-दादी में से कोई होना ही चाहिए"
+         "en": "A person living alone",
+         "hi": "अकेले रहने वाला एक व्यक्ति"
+        },
+        {
+         "en": "Two friends sharing a room",
+         "hi": "एक कमरा साझा करते दो मित्र"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The kind of family does not decide whether people love and help each other.",
-        "hi": "परिवार का प्रकार यह तय नहीं करता कि लोग एक-दूसरे को प्यार और मदद देते हैं या नहीं।"
+        "en": "Right. More than one generation shares the home, so it is joint.",
+        "hi": "सही। एक से ज़्यादा पीढ़ियाँ घर साझा करती हैं, इसलिए यह संयुक्त है।"
        },
        "wrong": [
         "",
         {
-         "en": "Every family is a real family, whatever its size.",
-         "hi": "हर परिवार असली परिवार है, उसका आकार कुछ भी हो।"
+         "en": "That is a small nuclear household.",
+         "hi": "यह छोटा एकल परिवार है।"
         },
         {
-         "en": "Many families have no grandparent living with them and are still complete.",
-         "hi": "कई परिवारों में दादा-दादी साथ नहीं रहते, फिर भी वे पूरे परिवार हैं।"
+         "en": "A family needs at least one adult caring for a child or another adult.",
+         "hi": "परिवार में कम से कम एक बड़ा होता है जो बच्चे या किसी बड़े का ध्यान रखता है।"
+        },
+        {
+         "en": "Sharing a room does not make people a family.",
+         "hi": "कमरा साझा करने से लोग परिवार नहीं बन जाते।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch09-91-q2",
+       "q": {
+        "en": "A family moves to a new city and the grandparents stay behind in the village. What has changed?",
+        "hi": "एक परिवार नए शहर में चला जाता है और दादा-दादी गाँव में रह जाते हैं। क्या बदल गया?"
+       },
+       "options": [
+        {
+         "en": "They are no longer a family",
+         "hi": "वे अब परिवार नहीं हैं"
+        },
+        {
+         "en": "The household is smaller, but they are still a family",
+         "hi": "घर छोटा हो गया, पर वे अब भी परिवार हैं"
+        },
+        {
+         "en": "The grandparents are no longer related to them",
+         "hi": "दादा-दादी अब उनके रिश्तेदार नहीं हैं"
+        },
+        {
+         "en": "They now have the same home",
+         "hi": "अब उनका घर एक ही है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Living apart changes the household, not the relationship.",
+        "hi": "सही। अलग रहने से घर बदलता है, रिश्ता नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "They remain a family that lives in two places.",
+         "hi": "वे दो जगह रहने वाला परिवार ही हैं।"
+        },
+        "",
+        {
+         "en": "Living apart does not end a relationship.",
+         "hi": "अलग रहने से रिश्ता ख़त्म नहीं होता।"
+        },
+        {
+         "en": "The two homes are in different places.",
+         "hi": "दोनों घर अलग जगह हैं।"
         }
        ]
       }
@@ -240,8 +332,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "How many households in your street are nuclear and how many joint? Ask politely and do not note private details.",
-      "hi": "तुम्हारी गली में कितने परिवार एकल हैं और कितने संयुक्त? विनम्रता से पूछो और निजी बातें मत लिखो।"
+      "en": "Ask an elder how many people lived in their home when they were your age, and who they were.",
+      "hi": "किसी बड़े से पूछो कि जब वे तुम्हारी उम्र के थे तब उनके घर में कितने लोग रहते थे और कौन-कौन।"
      }
     }
    ]
@@ -257,100 +349,342 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "family-tree"
+    "mode": "family-tree",
+    "title": {
+     "en": "One family, three generations",
+     "hi": "एक परिवार, तीन पीढ़ियाँ"
+    },
+    "intro": {
+     "en": "Join each person to the one they belong with. A parent goes above a child.",
+     "hi": "हर व्यक्ति को उससे जोड़ो जिसके साथ वह है। माता-पिता बच्चे के ऊपर आते हैं।"
+    },
+    "nodes": [
+     {
+      "id": "dada",
+      "label": {
+       "en": "Grandfather",
+       "hi": "दादाजी"
+      }
+     },
+     {
+      "id": "dadi",
+      "label": {
+       "en": "Grandmother",
+       "hi": "दादीजी"
+      }
+     },
+     {
+      "id": "pita",
+      "label": {
+       "en": "Father",
+       "hi": "पिताजी"
+      }
+     },
+     {
+      "id": "mata",
+      "label": {
+       "en": "Mother",
+       "hi": "माँ"
+      }
+     },
+     {
+      "id": "chacha",
+      "label": {
+       "en": "Uncle",
+       "hi": "चाचाजी"
+      }
+     },
+     {
+      "id": "main",
+      "label": {
+       "en": "You",
+       "hi": "तुम"
+      }
+     },
+     {
+      "id": "behen",
+      "label": {
+       "en": "Sister",
+       "hi": "बहन"
+      }
+     }
+    ],
+    "links": [
+     [
+      "dada",
+      "dadi",
+      {
+       "en": "Husband and wife",
+       "hi": "पति और पत्नी"
+      },
+      "couple"
+     ],
+     [
+      "dada",
+      "pita",
+      {
+       "en": "Father and son",
+       "hi": "पिता और बेटा"
+      }
+     ],
+     [
+      "dada",
+      "chacha",
+      {
+       "en": "Father and son",
+       "hi": "पिता और बेटा"
+      }
+     ],
+     [
+      "pita",
+      "chacha",
+      {
+       "en": "Brothers",
+       "hi": "भाई"
+      },
+      "sibling"
+     ],
+     [
+      "pita",
+      "mata",
+      {
+       "en": "Husband and wife",
+       "hi": "पति और पत्नी"
+      },
+      "couple"
+     ],
+     [
+      "pita",
+      "main",
+      {
+       "en": "Father and child",
+       "hi": "पिता और बच्चा"
+      }
+     ],
+     [
+      "mata",
+      "main",
+      {
+       "en": "Mother and child",
+       "hi": "माँ और बच्चा"
+      }
+     ],
+     [
+      "main",
+      "behen",
+      {
+       "en": "Brother and sister",
+       "hi": "भाई और बहन"
+      },
+      "sibling"
+     ]
+    ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Tap Dadaji and Dadiji, then press 'Link them'. They are a married couple.",
-      "hi": "दादाजी और दादीजी पर टैप करो, फिर 'इन्हें जोड़ो' दबाओ। वे विवाहित जोड़ा हैं।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Whose child is Papa: Dadaji's or Chacha's?",
-      "hi": "पापा किसके बच्चे हैं: दादाजी के या चाचा के?"
+      "en": "In this family the grandfather and grandmother are at the top. Who should be on the row below them?",
+      "hi": "इस परिवार में दादाजी और दादीजी सबसे ऊपर हैं। उनके नीचे की पंक्ति में कौन होगा?"
      },
      "options": [
       {
-       "id": "dada",
-       "en": "Dadaji's",
-       "hi": "दादाजी के"
+       "id": "all",
+       "en": "Everyone else",
+       "hi": "बाक़ी सब"
       },
       {
-       "id": "chacha",
-       "en": "Chacha's",
-       "hi": "चाचा के"
+       "id": "kids",
+       "en": "Their children",
+       "hi": "उनके बच्चे"
       }
      ],
-     "answer": "dada"
+     "answer": "kids"
     },
     {
      "kind": "do",
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Now link Dadaji and Papa: they are father and son.",
-      "hi": "अब दादाजी और पापा को जोड़ो: वे पिता और पुत्र हैं।"
+      "en": "Tap Grandfather and Grandmother, then join them.",
+      "hi": "दादाजी और दादीजी को छुओ, फिर जोड़ो।"
      }
     },
     {
      "kind": "do",
      "target": "link",
-     "expect": "complete",
+     "expect": "linked",
      "say": {
-      "en": "Link the rest of the family until the whole tree is built.",
-      "hi": "बाक़ी परिवार को जोड़ते जाओ जब तक पूरा वंश-वृक्ष न बन जाए।"
+      "en": "Tap Grandfather and Father, then join them.",
+      "hi": "दादाजी और पिताजी को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap Grandfather and Uncle, then join them.",
+      "hi": "दादाजी और चाचाजी को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap Father and Uncle, then join them.",
+      "hi": "पिताजी और चाचाजी को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap Father and Mother, then join them.",
+      "hi": "पिताजी और माँ को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap Father and You, then join them.",
+      "hi": "पिताजी और तुम को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap Mother and You, then join them.",
+      "hi": "माँ और तुम को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap You and Sister, then join them.",
+      "hi": "तुम और बहन को छुओ, फिर जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A family tree shows who is related to whom. Parents are placed above their children and brothers and sisters are placed side by side. Papa's father is Dadaji, and Papa's brother is Chacha. Chacha's child is my cousin. A tree helps us see the roles and bonds that tie a family together.",
-      "hi": "वंश-वृक्ष दिखाता है कि कौन किसका रिश्तेदार है। माता-पिता बच्चों के ऊपर और भाई-बहन साथ-साथ रखे जाते हैं। पापा के पिता दादाजी हैं और पापा के भाई चाचा हैं। चाचा की संतान मेरी चचेरी बहन या भाई है। वृक्ष से हम परिवार को जोड़ने वाले रिश्ते और भूमिकाएँ समझते हैं।"
-     }
+      "en": "A family tree puts the older generation above the younger one, and people of the same generation side by side.",
+      "hi": "वंशवृक्ष में बड़ी पीढ़ी ऊपर और छोटी नीचे आती है, और एक ही पीढ़ी के लोग साथ-साथ।"
+     },
+     "points": [
+      {
+       "en": "Your father and his brother are of one generation.",
+       "hi": "तुम्हारे पिता और उनके भाई एक ही पीढ़ी के हैं।"
+      },
+      {
+       "en": "You and your sister are of the next generation.",
+       "hi": "तुम और तुम्हारी बहन अगली पीढ़ी के हो।"
+      },
+      {
+       "en": "The tree shows how people are related, not who matters more.",
+       "hi": "वृक्ष दिखाता है कि लोग कैसे जुड़े हैं, यह नहीं कि कौन ज़्यादा ज़रूरी है।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch09-92-q1",
        "q": {
-        "en": "Chacha's child is my…",
-        "hi": "चाचा की संतान मेरी…"
+        "en": "Your father and your uncle are in the same row of the tree. Why?",
+        "hi": "तुम्हारे पिता और चाचाजी वृक्ष की एक ही पंक्ति में हैं। क्यों?"
        },
        "options": [
         {
-         "en": "cousin",
-         "hi": "चचेरी बहन या भाई"
+         "en": "They are the same age",
+         "hi": "उनकी उम्र एक है"
         },
         {
-         "en": "brother",
-         "hi": "सगा भाई"
+         "en": "They live in the same house",
+         "hi": "वे एक ही घर में रहते हैं"
         },
         {
-         "en": "grandfather",
-         "hi": "दादा"
+         "en": "They are brothers, of the same generation",
+         "hi": "वे भाई हैं, एक ही पीढ़ी के"
+        },
+        {
+         "en": "They work together",
+         "hi": "वे साथ काम करते हैं"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Your father's brother's child is your cousin.",
-        "hi": "तुम्हारे पिता के भाई की संतान तुम्हारी चचेरी बहन या भाई है।"
+        "en": "Right. The row is the generation, not the address.",
+        "hi": "सही। पंक्ति पीढ़ी है, पता नहीं।"
        },
        "wrong": [
-        "",
         {
-         "en": "A brother has the same parents as you. Chacha's child has different parents.",
-         "hi": "सगे भाई के माता-पिता तुम्हारे ही होते हैं। चाचा की संतान के माता-पिता अलग हैं।"
+         "en": "Brothers can be of different ages.",
+         "hi": "भाइयों की उम्र अलग हो सकती है।"
         },
         {
-         "en": "A grandfather is two generations above you, not the same age as you.",
-         "hi": "दादा तुमसे दो पीढ़ी ऊपर हैं, तुम्हारी उम्र के नहीं।"
+         "en": "Where they live does not change the generation.",
+         "hi": "कहाँ रहते हैं इससे पीढ़ी नहीं बदलती।"
+        },
+        "",
+        {
+         "en": "Working together does not change the generation.",
+         "hi": "साथ काम करने से पीढ़ी नहीं बदलती।"
         }
+       ]
+      },
+      {
+       "id": "c06-ss-ch09-92-q2",
+       "q": {
+        "en": "You and your sister are side by side. What does that mean in the tree?",
+        "hi": "तुम और तुम्हारी बहन साथ-साथ हो। वृक्ष में इसका क्या अर्थ है?"
+       },
+       "options": [
+        {
+         "en": "You are the same person",
+         "hi": "तुम एक ही व्यक्ति हो"
+        },
+        {
+         "en": "You are the parents",
+         "hi": "तुम माता-पिता हो"
+        },
+        {
+         "en": "You are the grandparents",
+         "hi": "तुम दादा-दादी हो"
+        },
+        {
+         "en": "You are the same generation",
+         "hi": "तुम एक ही पीढ़ी के हो"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right. Side by side means one generation.",
+        "hi": "सही। साथ-साथ का अर्थ एक पीढ़ी है।"
+       },
+       "wrong": [
+        {
+         "en": "Two people are not one person.",
+         "hi": "दो लोग एक व्यक्ति नहीं होते।"
+        },
+        {
+         "en": "Your parents are on the row above.",
+         "hi": "तुम्हारे माता-पिता ऊपर की पंक्ति में हैं।"
+        },
+        {
+         "en": "The grandparents are at the top.",
+         "hi": "दादा-दादी सबसे ऊपर हैं।"
+        },
+        ""
        ]
       }
      ]
@@ -358,8 +692,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Draw your own family tree on paper with at least seven members, from grandparents to you.",
-      "hi": "काग़ज़ पर कम से कम सात सदस्यों वाला अपना वंश-वृक्ष बनाओ, दादा-दादी से लेकर तुम तक।"
+      "en": "Draw your own family tree with the people who live with you, and add the two relatives you meet most often.",
+      "hi": "अपने घर में रहने वाले लोगों का वंशवृक्ष बनाओ, और वे दो रिश्तेदार जोड़ो जिनसे तुम सबसे ज़्यादा मिलते हो।"
      }
     }
    ]
@@ -468,86 +802,154 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:start:help",
-     "expect": "chose:help",
-     "say": {
-      "en": "Choose what you will do when guests are about to arrive.",
-      "hi": "चुनो कि मेहमानों के आने से पहले तुम क्या करोगे।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Who should share the work at home?",
-      "hi": "घर का काम किन्हें बाँटना चाहिए?"
+      "en": "Who does the work in a home?",
+      "hi": "घर का काम कौन करता है?"
      },
      "options": [
       {
        "id": "all",
-       "en": "Everyone, according to age and ability",
-       "hi": "सब, उम्र और क्षमता के अनुसार"
+       "en": "Everyone who lives there",
+       "hi": "वहाँ रहने वाला हर कोई"
       },
       {
-       "id": "one",
-       "en": "Only one person",
-       "hi": "केवल एक व्यक्ति"
+       "id": "mother",
+       "en": "Only the mother",
+       "hi": "सिर्फ़ माँ"
       }
      ],
      "answer": "all"
     },
     {
      "kind": "do",
+     "target": "choice:start:help",
+     "expect": "chose:help",
+     "say": {
+      "en": "Guests are coming. What do you do?",
+      "hi": "मेहमान आ रहे हैं। तुम क्या करोगे?"
+     }
+    },
+    {
+     "kind": "do",
      "target": "choice:later:rota",
      "expect": "chose:rota",
      "say": {
-      "en": "Choose how to answer your sister's upset.",
-      "hi": "बहन की नाराज़गी का जवाब कैसे दोगे, चुनो।"
+      "en": "The guests have gone. What now?",
+      "hi": "मेहमान जा चुके हैं। अब क्या?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every member of a family has roles and responsibilities. Adults earn, cook and care for the children and elders. Children study, help at home and respect elders. Sharing work fairly and talking openly make a family strong. Decisions are usually taken after hearing everyone, with elders guiding.",
-      "hi": "परिवार के हर सदस्य की भूमिकाएँ और ज़िम्मेदारियाँ होती हैं। बड़े कमाते हैं, खाना बनाते हैं और बच्चों व बुज़ुर्गों की देखभाल करते हैं। बच्चे पढ़ते हैं, घर में मदद करते हैं और बड़ों का आदर करते हैं। काम को न्यायपूर्ण ढंग से बाँटना और खुलकर बात करना परिवार को मज़बूत बनाता है। निर्णय आम तौर पर सबकी सुनकर लिए जाते हैं, जिसमें बड़े मार्गदर्शन करते हैं।"
-     }
+      "en": "Work in a family is shared. Asking what you can do, and planning turns, is how a family keeps the work fair.",
+      "hi": "परिवार में काम बाँटा जाता है। पूछना कि तुम क्या कर सकते हो, और बारी की योजना बनाना, इसी से काम न्यायपूर्ण रहता है।"
+     },
+     "points": [
+      {
+       "en": "Every member can help, whatever their age.",
+       "hi": "हर सदस्य मदद कर सकता है, चाहे उम्र कोई भी हो।"
+      },
+      {
+       "en": "A plan made together is fairer than one person deciding for everyone.",
+       "hi": "साथ बनाई योजना एक व्यक्ति के फ़ैसले से ज़्यादा न्यायपूर्ण होती है।"
+      },
+      {
+       "en": "Pushing work onto one person is not sharing.",
+       "hi": "काम किसी एक पर थोपना बाँटना नहीं है।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch09-93-q1",
        "q": {
-        "en": "Why should children help at home?",
-        "hi": "बच्चों को घर में मदद क्यों करनी चाहिए?"
+        "en": "Guests are coming and everyone is busy. What is the fair thing to do?",
+        "hi": "मेहमान आ रहे हैं और सब व्यस्त हैं। न्यायपूर्ण क्या है?"
        },
        "options": [
         {
-         "en": "Because work is a shared responsibility in a family",
-         "hi": "क्योंकि परिवार में काम साझा ज़िम्मेदारी है"
+         "en": "Ask what you can do and do it",
+         "hi": "पूछो कि क्या कर सकते हो और करो"
         },
         {
-         "en": "Because they must obey without thinking",
-         "hi": "क्योंकि उन्हें बिना सोचे मानना है"
+         "en": "Wait until someone asks you",
+         "hi": "जब कोई कहे तब करना"
         },
         {
-         "en": "Because play is wrong",
-         "hi": "क्योंकि खेलना ग़लत है"
+         "en": "Go out so you are not given work",
+         "hi": "बाहर चले जाओ ताकि काम न मिले"
+        },
+        {
+         "en": "Tell a younger child to do it",
+         "hi": "छोटे बच्चे से कहो कि वह करे"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Helping teaches us care and responsibility, and it eases the load on others.",
-        "hi": "मदद करने से देखभाल और ज़िम्मेदारी सीखते हैं, और दूसरों का बोझ हल्का होता है।"
+        "en": "Right. Offering help shares the work.",
+        "hi": "सही। मदद पूछने से काम बँटता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Respect does not mean blind obedience. We help because we care.",
-         "hi": "आदर का मतलब अंधा पालन नहीं है। हम परवाह करने के कारण मदद करते हैं।"
+         "en": "Waiting leaves the work on others.",
+         "hi": "इंतज़ार करने से काम दूसरों पर रहता है।"
         },
         {
-         "en": "Play is healthy. The point is to make room for both play and help.",
-         "hi": "खेलना अच्छा है। बात यह है कि खेल और मदद दोनों के लिए समय निकले।"
+         "en": "Leaving makes the work fall on fewer hands.",
+         "hi": "चले जाने से काम कम हाथों पर आता है।"
+        },
+        {
+         "en": "Work should not be pushed onto the youngest.",
+         "hi": "काम सबसे छोटे पर नहीं थोपना चाहिए।"
+        }
+       ]
+      },
+      {
+       "id": "c06-ss-ch09-93-q2",
+       "q": {
+        "en": "The same person has done the dishes every night for a month. What is the fair fix?",
+        "hi": "एक ही व्यक्ति महीने भर हर रात बर्तन कर रहा है। न्यायपूर्ण हल क्या है?"
+       },
+       "options": [
+        {
+         "en": "Say nothing, it is working",
+         "hi": "कुछ मत कहो, चल रहा है"
+        },
+        {
+         "en": "Make a rota so the work takes turns",
+         "hi": "बारी की सूची बनाओ ताकि काम बदलता रहे"
+        },
+        {
+         "en": "Stop doing the dishes",
+         "hi": "बर्तन करना बंद कर दो"
+        },
+        {
+         "en": "Give the work to a guest",
+         "hi": "काम मेहमान को दो"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Turns keep the work shared over time.",
+        "hi": "सही। बारी से काम समय के साथ बँटा रहता है।"
+       },
+       "wrong": [
+        {
+         "en": "Saying nothing leaves it unfair.",
+         "hi": "कुछ न कहने से अन्याय बना रहता है।"
+        },
+        "",
+        {
+         "en": "Stopping makes the home worse for everyone.",
+         "hi": "बंद करने से सबके लिए मुश्किल बढ़ती है।"
+        },
+        {
+         "en": "A guest does not take on the household's work.",
+         "hi": "मेहमान घर का काम नहीं उठाता।"
         }
        ]
       }
@@ -556,8 +958,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Play again and pick different choices. How does the family feel in each ending?",
-      "hi": "फिर खेलो और अलग विकल्प चुनो। हर अंत में परिवार कैसा महसूस करता है?"
+      "en": "List the work done in your home in one day. Put a tick beside each job that more than one person can do.",
+      "hi": "एक दिन में अपने घर में होने वाला काम लिखो। हर उस काम के आगे निशान लगाओ जो एक से ज़्यादा लोग कर सकते हैं।"
      }
     }
    ]
@@ -573,100 +975,304 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "mode": "web"
+    "mode": "web",
+    "title": {
+     "en": "Who helps a family",
+     "hi": "परिवार की मदद कौन करता है"
+    },
+    "intro": {
+     "en": "Join the family in the middle to each person or group it turns to.",
+     "hi": "बीच में बैठे परिवार को हर उस व्यक्ति या समूह से जोड़ो जिसके पास वह जाता है।"
+    },
+    "nodes": [
+     {
+      "id": "family",
+      "label": {
+       "en": "The family",
+       "hi": "परिवार"
+      }
+     },
+     {
+      "id": "padosi",
+      "label": {
+       "en": "Neighbours",
+       "hi": "पड़ोसी"
+      }
+     },
+     {
+      "id": "school",
+      "label": {
+       "en": "School",
+       "hi": "स्कूल"
+      }
+     },
+     {
+      "id": "health",
+      "label": {
+       "en": "Health centre",
+       "hi": "स्वास्थ्य केंद्र"
+      }
+     },
+     {
+      "id": "panchayat",
+      "label": {
+       "en": "Panchayat",
+       "hi": "पंचायत"
+      }
+     },
+     {
+      "id": "dukan",
+      "label": {
+       "en": "Shop",
+       "hi": "दुकान"
+      }
+     },
+     {
+      "id": "mandir",
+      "label": {
+       "en": "Place of worship",
+       "hi": "पूजा स्थल"
+      }
+     }
+    ],
+    "links": [
+     [
+      "family",
+      "padosi",
+      {
+       "en": "Borrowing and lending, watching each other's homes",
+       "hi": "उधार देना-लेना, एक-दूसरे के घर का ध्यान"
+      }
+     ],
+     [
+      "family",
+      "school",
+      {
+       "en": "Children learn here",
+       "hi": "बच्चे यहाँ सीखते हैं"
+      }
+     ],
+     [
+      "family",
+      "health",
+      {
+       "en": "Care in illness, and vaccines",
+       "hi": "बीमारी में इलाज, और टीके"
+      }
+     ],
+     [
+      "family",
+      "panchayat",
+      {
+       "en": "Settling disputes and village work",
+       "hi": "झगड़े सुलझाना और गाँव का काम"
+      }
+     ],
+     [
+      "family",
+      "dukan",
+      {
+       "en": "Buying what the home needs",
+       "hi": "घर की ज़रूरत का सामान ख़रीदना"
+      }
+     ],
+     [
+      "family",
+      "mandir",
+      {
+       "en": "Prayer and festivals",
+       "hi": "प्रार्थना और त्योहार"
+      }
+     ]
+    ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Tap 'Farmer' and 'Shopkeeper', then press 'Link them'. See how food reaches us.",
-      "hi": "'किसान' और 'दुकानदार' पर टैप करो, फिर 'इन्हें जोड़ो' दबाओ। देखो कि भोजन हम तक कैसे पहुँचता है।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which helper keeps our streets clean?",
-      "hi": "हमारी गलियाँ साफ़ कौन रखता है?"
+      "en": "Does a family meet its needs on its own?",
+      "hi": "क्या परिवार अपनी ज़रूरतें अकेले पूरी करता है?"
      },
      "options": [
       {
-       "id": "sweeper",
-       "en": "The sanitation worker",
-       "hi": "सफ़ाई कर्मचारी"
+       "id": "alone",
+       "en": "Yes, on its own",
+       "hi": "हाँ, अकेले"
       },
       {
-       "id": "teacher",
-       "en": "The teacher",
-       "hi": "शिक्षक"
+       "id": "others",
+       "en": "No, it depends on others too",
+       "hi": "नहीं, दूसरों पर भी निर्भर है"
       }
      ],
-     "answer": "sweeper"
+     "answer": "others"
     },
     {
      "kind": "do",
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Link our family with the helper who keeps the streets clean.",
-      "hi": "हमारे परिवार को उस सहायक से जोड़ो जो गलियाँ साफ़ रखता है।"
+      "en": "Tap the family, tap Neighbours, then join them.",
+      "hi": "परिवार को छुओ, पड़ोसी को छुओ, फिर जोड़ो।"
      }
     },
     {
      "kind": "do",
      "target": "link",
-     "expect": "complete",
+     "expect": "linked",
      "say": {
-      "en": "Keep linking until every helper is connected.",
-      "hi": "जोड़ते रहो जब तक हर सहायक जुड़ न जाए।"
+      "en": "Tap the family, tap School, then join them.",
+      "hi": "परिवार को छुओ, स्कूल को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap the family, tap Health centre, then join them.",
+      "hi": "परिवार को छुओ, स्वास्थ्य केंद्र को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap the family, tap Panchayat, then join them.",
+      "hi": "परिवार को छुओ, पंचायत को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap the family, tap Shop, then join them.",
+      "hi": "परिवार को छुओ, दुकान को छुओ, फिर जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "link",
+     "expect": "linked",
+     "say": {
+      "en": "Tap the family, tap Place of worship, then join them.",
+      "hi": "परिवार को छुओ, पूजा स्थल को छुओ, फिर जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "No family lives alone. Farmers, shopkeepers, teachers, doctors, drivers, sanitation workers and electricians all do work that families depend on. Together they form a community. In turn, families do their share by working, paying for services and looking after their neighbourhood.",
-      "hi": "कोई परिवार अकेला नहीं रहता। किसान, दुकानदार, शिक्षक, डॉक्टर, चालक, सफ़ाई कर्मचारी और बिजली मिस्त्री वह काम करते हैं जिन पर परिवार निर्भर हैं। ये सब मिलकर समुदाय बनाते हैं। बदले में परिवार भी काम करके, सेवाओं का मूल्य चुकाकर और अपने मोहल्ले की देखभाल करके अपना हिस्सा निभाते हैं।"
-     }
+      "en": "A family lives inside a community. Neighbours, the school, the health centre, the panchayat, the shop and the place of worship all meet needs the family cannot meet alone.",
+      "hi": "परिवार एक समुदाय के भीतर रहता है। पड़ोसी, स्कूल, स्वास्थ्य केंद्र, पंचायत, दुकान और पूजा स्थल वे ज़रूरतें पूरी करते हैं जो परिवार अकेले पूरी नहीं कर सकता।"
+     },
+     "points": [
+      {
+       "en": "The community is not outside the family; the family is part of it.",
+       "hi": "समुदाय परिवार से बाहर नहीं; परिवार उसका हिस्सा है।"
+      },
+      {
+       "en": "Different groups do different work, and they depend on each other.",
+       "hi": "अलग-अलग समूह अलग काम करते हैं, और वे एक-दूसरे पर निर्भर हैं।"
+      },
+      {
+       "en": "A family also gives to the community, not only takes.",
+       "hi": "परिवार समुदाय से लेता ही नहीं, देता भी है।"
+      }
+     ]
     },
     {
      "kind": "check",
      "items": [
       {
+       "id": "c06-ss-ch09-94-q1",
        "q": {
-        "en": "Why do we depend on a community?",
-        "hi": "हम समुदाय पर निर्भर क्यों हैं?"
+        "en": "A child is ill. Which part of the community is meant for this?",
+        "hi": "एक बच्चा बीमार है। समुदाय का कौन-सा हिस्सा इसके लिए है?"
        },
        "options": [
         {
-         "en": "One family cannot make everything it needs",
-         "hi": "एक परिवार अपनी ज़रूरत की हर चीज़ नहीं बना सकता"
+         "en": "The shop",
+         "hi": "दुकान"
         },
         {
-         "en": "Because we cannot talk to anyone",
-         "hi": "क्योंकि हम किसी से बात नहीं कर सकते"
+         "en": "The panchayat",
+         "hi": "पंचायत"
         },
         {
-         "en": "Because only the government works",
-         "hi": "क्योंकि केवल सरकार काम करती है"
+         "en": "The health centre",
+         "hi": "स्वास्थ्य केंद्र"
+        },
+        {
+         "en": "The place of worship",
+         "hi": "पूजा स्थल"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Different people have different skills, so we share work and services.",
-        "hi": "अलग-अलग लोगों के कौशल अलग हैं, इसलिए हम काम और सेवाएँ बाँटते हैं।"
+        "en": "Right. Care in illness is the health centre's work.",
+        "hi": "सही। बीमारी में देखभाल स्वास्थ्य केंद्र का काम है।"
        },
        "wrong": [
-        "",
         {
-         "en": "People in a community can talk to each other and work together.",
-         "hi": "समुदाय के लोग आपस में बात कर सकते हैं और मिलकर काम कर सकते हैं।"
+         "en": "A shop sells goods, it does not treat illness.",
+         "hi": "दुकान सामान बेचती है, इलाज नहीं करती।"
         },
         {
-         "en": "Many people besides the government work: farmers, shopkeepers and teachers.",
-         "hi": "सरकार के अलावा भी बहुत लोग काम करते हैं: किसान, दुकानदार और शिक्षक।"
+         "en": "The panchayat settles disputes and does village work.",
+         "hi": "पंचायत झगड़े सुलझाती है और गाँव का काम करती है।"
+        },
+        "",
+        {
+         "en": "A place of worship is for prayer and festivals.",
+         "hi": "पूजा स्थल प्रार्थना और त्योहार के लिए है।"
         }
+       ]
+      },
+      {
+       "id": "c06-ss-ch09-94-q2",
+       "q": {
+        "en": "Two neighbours disagree about a boundary. Who usually helps settle it?",
+        "hi": "दो पड़ोसी सीमा पर असहमत हैं। आम तौर पर कौन सुलझाने में मदद करता है?"
+       },
+       "options": [
+        {
+         "en": "The school",
+         "hi": "स्कूल"
+        },
+        {
+         "en": "The health centre",
+         "hi": "स्वास्थ्य केंद्र"
+        },
+        {
+         "en": "The shop",
+         "hi": "दुकान"
+        },
+        {
+         "en": "The panchayat",
+         "hi": "पंचायत"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right. The panchayat is there to settle such disputes.",
+        "hi": "सही। ऐसे झगड़े सुलझाने के लिए पंचायत है।"
+       },
+       "wrong": [
+        {
+         "en": "A school teaches children.",
+         "hi": "स्कूल बच्चों को पढ़ाता है।"
+        },
+        {
+         "en": "A health centre looks after illness.",
+         "hi": "स्वास्थ्य केंद्र बीमारी देखता है।"
+        },
+        {
+         "en": "A shop sells goods.",
+         "hi": "दुकान सामान बेचती है।"
+        },
+        ""
        ]
       }
      ]
@@ -674,8 +1280,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make a list of five people who help your family each week. Say thank you to one of them.",
-      "hi": "पाँच ऐसे लोगों की सूची बनाओ जो हर हफ़्ते तुम्हारे परिवार की मदद करते हैं। उनमें से एक को धन्यवाद कहो।"
+      "en": "Name three people outside your family who helped your home this month, and one thing your family did for someone outside it.",
+      "hi": "इस महीने तुम्हारे घर की मदद करने वाले तीन लोग बताओ जो परिवार से बाहर के हैं, और एक काम जो तुम्हारे परिवार ने बाहर किसी के लिए किया।"
      }
     }
    ]

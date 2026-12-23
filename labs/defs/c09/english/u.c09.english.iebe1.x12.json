@@ -16,8 +16,10 @@
   {
    "n": "x12.2",
    "title": "Vocabulary in Context: feelings and music",
-   "labs": [],
-   "why_no_lab": "The feelings and the metaphors are covered in the lab above."
+   "labs": [
+    "c09-english-iebe1-x12-feelings"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "x12.3",
@@ -229,6 +231,273 @@
      "say": {
       "en": "Complete your own metaphor: 'Music is a ______'. What does it do for you?",
       "hi": "अपना रूपक पूरा करो: 'Music is a ______'। वह तुम्हारे लिए क्या करता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-english-iebe1-x12-feelings",
+   "topic": "x12.2",
+   "template": "sort",
+   "title": {
+    "en": "Feeling words and music words",
+    "hi": "भाव के शब्द और संगीत के शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "feeling",
+      "label": {
+       "en": "A feeling",
+       "hi": "एक भाव"
+      }
+     },
+     {
+      "id": "music",
+      "label": {
+       "en": "A part of music",
+       "hi": "संगीत का हिस्सा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "solace",
+      "text": {
+       "en": "solace",
+       "hi": "solace: सुकून"
+      },
+      "bin": "feeling",
+      "why": {
+       "en": "Solace is the comfort you feel in a sad time.",
+       "hi": "Solace वह सुकून है जो दुख के समय महसूस हो।"
+      }
+     },
+     {
+      "id": "gloom",
+      "text": {
+       "en": "gloom",
+       "hi": "gloom: उदासी"
+      },
+      "bin": "feeling",
+      "why": {
+       "en": "Gloom is a heavy, sad feeling.",
+       "hi": "Gloom भारी, उदास भाव है।"
+      }
+     },
+     {
+      "id": "delight",
+      "text": {
+       "en": "delight",
+       "hi": "delight: बड़ी ख़ुशी"
+      },
+      "bin": "feeling",
+      "why": {
+       "en": "Delight is great happiness.",
+       "hi": "Delight बड़ी ख़ुशी है।"
+      }
+     },
+     {
+      "id": "loneliness",
+      "text": {
+       "en": "loneliness",
+       "hi": "loneliness: अकेलापन"
+      },
+      "bin": "feeling",
+      "why": {
+       "en": "Loneliness is feeling alone and without company.",
+       "hi": "Loneliness अकेले और बिना साथ के होने का भाव है।"
+      }
+     },
+     {
+      "id": "melody",
+      "text": {
+       "en": "melody",
+       "hi": "melody: धुन"
+      },
+      "bin": "music",
+      "why": {
+       "en": "A melody is a line of notes that makes a tune.",
+       "hi": "Melody सुरों की वह कतार है जो धुन बनाती है।"
+      }
+     },
+     {
+      "id": "rhythm",
+      "text": {
+       "en": "rhythm",
+       "hi": "rhythm: लय"
+      },
+      "bin": "music",
+      "why": {
+       "en": "Rhythm is the regular beat in music.",
+       "hi": "Rhythm संगीत की नियमित ताल है।"
+      }
+     },
+     {
+      "id": "chorus",
+      "text": {
+       "en": "chorus",
+       "hi": "chorus: टेक / कोरस"
+      },
+      "bin": "music",
+      "why": {
+       "en": "A chorus is the part of a song that comes back again and again.",
+       "hi": "Chorus गीत का वह हिस्सा है जो बार-बार लौटता है।"
+      }
+     },
+     {
+      "id": "harmony",
+      "text": {
+       "en": "harmony",
+       "hi": "harmony: सुरों का मेल"
+      },
+      "bin": "music",
+      "why": {
+       "en": "Harmony is notes sounding well together.",
+       "hi": "Harmony सुरों का साथ में अच्छा लगना है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:solace",
+     "expect": "placed:solace",
+     "say": {
+      "en": "Tap the card that says solace.",
+      "hi": "solace वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Solace is what music gives the poet when she feels low. Is it a feeling or a part of music?",
+      "hi": "जब कवि उदास होती है तो संगीत उसे solace देता है। यह भाव है या संगीत का हिस्सा?"
+     },
+     "options": [
+      {
+       "id": "feeling",
+       "en": "a feeling",
+       "hi": "एक भाव"
+      },
+      {
+       "id": "music",
+       "en": "a part of music",
+       "hi": "संगीत का हिस्सा"
+      }
+     ],
+     "answer": "feeling"
+    },
+    {
+     "kind": "do",
+     "target": "bin:feeling",
+     "expect": "correct:solace",
+     "say": {
+      "en": "Drop solace into the feeling group.",
+      "hi": "solace को भाव वाले समूह में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी कार्ड भी लगाओ, फिर जाँचो पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem joins two sets of words. Music words, like melody, rhythm and chorus, name what we hear. Feeling words, like solace, gloom and delight, name what happens inside us. A metaphor such as music as a friend works by joining the two: what we hear changes how we feel.",
+      "hi": "कविता दो तरह के शब्दों को जोड़ती है। संगीत के शब्द, जैसे melody, rhythm और chorus, बताते हैं कि हम क्या सुनते हैं। भाव के शब्द, जैसे solace, gloom और delight, बताते हैं कि हमारे अंदर क्या होता है। संगीत को दोस्त कहने जैसा रूपक दोनों को जोड़कर काम करता है: जो हम सुनते हैं, वह हमारा भाव बदल देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word names the regular beat in music?",
+        "hi": "संगीत की नियमित ताल का शब्द कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "gloom",
+         "hi": "ग्लूम (gloom)"
+        },
+        {
+         "en": "rhythm",
+         "hi": "रिदम (rhythm)"
+        },
+        {
+         "en": "solace",
+         "hi": "सोलेस (solace)"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Gloom is a sad feeling.",
+         "hi": "Gloom उदास भाव है।"
+        },
+        "",
+        {
+         "en": "Solace is comfort, a feeling.",
+         "hi": "Solace सुकून है, एक भाव।"
+        }
+       ],
+       "why": {
+        "en": "Rhythm is the regular beat of music.",
+        "hi": "Rhythm संगीत की नियमित ताल है।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"Her favourite song lifted her ___.\" Which feeling word does the song chase away?",
+        "hi": "\"Her favourite song lifted her ___.\" गीत कौन-सा भाव दूर भगाता है?"
+       },
+       "options": [
+        {
+         "en": "melody",
+         "hi": "मेलडी (melody)"
+        },
+        {
+         "en": "chorus",
+         "hi": "कोरस (chorus)"
+        },
+        {
+         "en": "gloom",
+         "hi": "ग्लूम (gloom)"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "A melody is part of the song itself.",
+         "hi": "Melody तो गीत का ही हिस्सा है।"
+        },
+        {
+         "en": "A chorus is part of the song.",
+         "hi": "Chorus गीत का हिस्सा है।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Gloom is the sad feeling that music can lift.",
+        "hi": "Gloom वह उदासी है जिसे संगीत हटा सकता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick a song you like. Name one music word for it (melody, rhythm, chorus) and one feeling word for what it does to you.",
+      "hi": "अपना कोई पसंदीदा गीत चुनो। उसके लिए संगीत का एक शब्द (melody, rhythm, chorus) और एक भाव का शब्द बताओ कि वह तुम्हारे साथ क्या करता है।"
      }
     }
    ]

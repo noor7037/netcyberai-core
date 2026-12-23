@@ -1,0 +1,4484 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh1.ch01",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh1",
+ "number": 1,
+ "title": {
+  "en": "Orienting Yourself: The Use of Coordinates",
+  "hi": "अपनी जगह पहचानना: निर्देशांकों का उपयोग"
+ },
+ "big_idea": {
+  "en": "A place is named by a pair of numbers, a plan keeps every length in proportion, two axes cross at an origin, and the slant between two points is the root of their squared differences.",
+  "hi": "जगह का नाम संख्याओं की जोड़ी से बनता है, प्लान हर लंबाई का अनुपात रखता है, दो अक्ष मूल बिंदु पर मिलते हैं, और दो बिंदुओं के बीच तिरछी रेखा उनके वर्गित अंतरों का मूल है।"
+ },
+ "outcomes": [
+  {
+   "en": "Name a place by a pair of numbers.",
+   "hi": "जगह का नाम संख्याओं की जोड़ी से रखना।"
+  },
+  {
+   "en": "Read a plan with its scale.",
+   "hi": "प्लान को उसके पैमाने से पढ़ना।"
+  },
+  {
+   "en": "Say which quadrant or axis a pair lies on.",
+   "hi": "बताना कि जोड़ी किस चतुर्थांश या अक्ष पर है।"
+  },
+  {
+   "en": "Find the distance between two points.",
+   "hi": "दो बिंदुओं के बीच की दूरी निकालना।"
+  }
+ ],
+ "minutes": 120,
+ "hook": {
+  "scene": {
+   "en": "A town names every house by two numbers: how far along the main road and how far up a lane.",
+   "hi": "क़स्बा हर घर का नाम दो संख्याओं से रखता है: मुख्य सड़क पर कितना दूर और गली में कितना ऊपर।"
+  },
+  "question": {
+   "en": "What else in your day is named by a pair of numbers?",
+   "hi": "आपके दिन में और क्या संख्याओं की जोड़ी से नाम पाता है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Describing where things are",
+    "hi": "चीज़ों की जगह बताना"
+   },
+   "short": {
+    "en": "A description in words grows with the town. Two numbers in a fixed order name one spot however big the town gets.",
+    "hi": "शब्दों का ब्यौरा क़स्बे के साथ बढ़ता है। तय क्रम में दो संख्याएँ कितने भी बड़े क़स्बे में एक जगह बता देती हैं।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say why two numbers name one spot.",
+     "hi": "बताना कि दो संख्याएँ एक जगह क्यों बताती हैं।"
+    },
+    {
+     "en": "Write the pair for a spot, along first.",
+     "hi": "किसी जगह की जोड़ी लिखना, पहले नीचे।"
+    }
+   ],
+   "ncert": [
+    "1.1"
+   ],
+   "terms": [
+    {
+     "en": "position",
+     "hi": "स्थिति",
+     "gloss": {
+      "en": "where a thing sits",
+      "hi": "चीज़ कहाँ बैठती है"
+     }
+    },
+    {
+     "en": "grid",
+     "hi": "जाली",
+     "gloss": {
+      "en": "crossing lines that help you point",
+      "hi": "काटती रेखाएँ जो इशारा करने में मदद करें"
+     }
+    },
+    {
+     "en": "pair",
+     "hi": "जोड़ी",
+     "gloss": {
+      "en": "two numbers taken together",
+      "hi": "दो संख्याएँ साथ ली गईं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which number is bigger: 7 or 3?",
+       "hi": "कौन-सी संख्या बड़ी है: 7 या 3?"
+      },
+      "options": [
+       {
+        "en": "0 units",
+        "hi": "0 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "3 units",
+        "hi": "3 इकाई"
+       },
+       {
+        "en": "1 units",
+        "hi": "1 इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Zero is smaller than both.",
+        "hi": "शून्य दोनों से छोटा है।"
+       },
+       {
+        "en": "Right: seven is further along the line.",
+        "hi": "सही: सात रेखा पर आगे है।"
+       },
+       {
+        "en": "Three is smaller than seven.",
+        "hi": "तीन सात से छोटा है।"
+       },
+       {
+        "en": "One is smaller than both.",
+        "hi": "एक दोनों से छोटा है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-r"
+     },
+     "from": {
+      "en": "Class 6 number line",
+      "hi": "Class 6 की संख्या-रेखा"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A courier reaches a new town with a parcel marked \"the third house past the well, on the lane behind the school\". He finds it.",
+      "hi": "एक क़ासिद नए क़स्बे में पार्सल लेकर पहुँचता है जिस पर लिखा है \"कुएँ से तीसरा घर, स्कूल के पीछे की गली में\"। वह उसे ढूँढ लेता है। पता का काम क्या कर रहा था?"
+     },
+     "question": {
+      "en": "What was doing the work of an address?",
+      "hi": "एक क़ासिद नए क़स्बे में पार्सल लेकर पहुँचता है जिस पर लिखा है \"कुएँ से तीसरा घर, स्कूल के पीछे की गली में\"। वह उसे ढूँढ लेता है। पता का काम क्या कर रहा था?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two numbers beat a description",
+      "hi": "दो संख्याएँ ब्यौरे से बेहतर हैं"
+     },
+     "plain": {
+      "en": "A description in words works until the town grows. Two numbers work at any size, because they count along two fixed directions: one along the bottom and one up the side.",
+      "hi": "शब्दों में ब्यौरा तब तक चलता है जब तक क़स्बा बढ़ न जाए। दो संख्याएँ किसी भी आकार में चलती हैं, क्योंकि वे दो तय दिशाओं में गिनती हैं: एक नीचे की ओर और एक किनारे पर ऊपर।"
+     },
+     "body": [
+      {
+       "en": "Choose a starting corner and two directions, and the same pair of numbers means the same spot to everyone.",
+       "hi": "एक शुरुआती कोना और दो दिशाएँ चुन लो, और संख्याओं की वही जोड़ी सबके लिए वही जगह बताती है।"
+      },
+      {
+       "en": "The first number counts along the bottom, the second counts up the side.",
+       "hi": "पहली संख्या नीचे की ओर गिनती है, दूसरी किनारे पर ऊपर।"
+      },
+      {
+       "en": "Write the pair in brackets and in that order: along first, up second.",
+       "hi": "जोड़ी को कोष्ठक में और उसी क्रम में लिखो: पहले नीचे, फिर ऊपर।"
+      },
+      {
+       "en": "Swapping the two numbers names a different spot.",
+       "hi": "दोनों संख्याएँ बदल देना दूसरी जगह बता देता है।"
+      }
+     ],
+     "board": {
+      "en": "Two numbers, in a fixed order, name one spot exactly.",
+      "hi": "दो संख्याएँ, तय क्रम में, एक जगह ठीक बता देती हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two numbers name one spot",
+      "hi": "दो संख्याएँ एक जगह बताती हैं"
+     },
+     "svg": "<svg viewBox=\"0 0 360 276\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"260\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"30\" y1=\"50\" x2=\"30\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"50.0\" x2=\"330\" y2=\"50.0\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"50\" x2=\"80\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"78.3\" x2=\"330\" y2=\"78.3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"106.6\" x2=\"330\" y2=\"106.6\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"180\" y1=\"50\" x2=\"180\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"134.9\" x2=\"330\" y2=\"134.9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"163.2\" x2=\"330\" y2=\"163.2\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"280\" y1=\"50\" x2=\"280\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"191.5\" x2=\"330\" y2=\"191.5\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"30\" y1=\"219.8\" x2=\"330\" y2=\"219.8\" stroke=\"#E7E1D6\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"163\" r=\"7\" fill=\"#E8702A\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><text data-t=\"a\" x=\"80\" y=\"150\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><circle cx=\"230\" cy=\"78\" r=\"7\" fill=\"#0F766E\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><text data-t=\"b\" x=\"230\" y=\"66\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><circle cx=\"280\" cy=\"191\" r=\"7\" fill=\"#6D28D9\" stroke=\"#FFFDF9\" stroke-width=\"2\"/><text data-t=\"c\" x=\"280\" y=\"178\" font-size=\"12\" font-weight=\"700\" fill=\"#6D28D9\" text-anchor=\"middle\"></text><text data-t=\"x\" x=\"180\" y=\"244\" font-size=\"12\" font-weight=\"#1C1B1A\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"y\" x=\"180\" y=\"262\" font-size=\"12\" font-weight=\"#1C1B1A\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"q\" x=\"180\" y=\"44\" font-size=\"12\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Describing where a thing is",
+       "hi": "किसी चीज़ की जगह बताना"
+      },
+      "a": {
+       "en": "the well",
+       "hi": "कुआँ"
+      },
+      "b": {
+       "en": "the school",
+       "hi": "स्कूल"
+      },
+      "c": {
+       "en": "the market",
+       "hi": "बाज़ार"
+      },
+      "x": {
+       "en": "along the bottom: 1 to 6",
+       "hi": "नीचे की ओर: 1 से 6"
+      },
+      "y": {
+       "en": "up the side: 1 to 6",
+       "hi": "किनारे पर ऊपर: 1 से 6"
+      },
+      "q": {
+       "en": "two numbers fix one spot: position, grid, pair",
+       "hi": "दो संख्याएँ एक जगह तय करती हैं: स्थान, जाली, जोड़ी"
+      }
+     },
+     "caption": {
+      "en": "A grid with a well, a school and a market marked on it, and notes naming the two directions.",
+      "hi": "एक जाली जिस पर कुआँ, स्कूल और बाज़ार लगे हैं, और दो दिशाओं के नाम।"
+     },
+     "alt": {
+      "en": "A pale grid with three landmarks, a well low on the left, a school high on the right and a market lower right, a note that two numbers fix one spot, and two notes naming the directions along the bottom and up the side.",
+      "hi": "हल्की जाली पर तीन जगहें, बाईं ओर नीचे कुआँ, दाईं ओर ऊपर स्कूल और दाईं ओर नीचे बाज़ार, ऊपर बात कि दो संख्याएँ एक जगह तय करती हैं, और नीचे दो दिशाओं के नाम।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A well sits 1 step along and 4 steps up. Write its pair.",
+      "hi": "कुआँ नीचे की ओर 1 कदम और ऊपर 4 कदम पर है। उसकी जोड़ी लिखो।"
+     },
+     "steps": [
+      {
+       "en": "The first number counts along the bottom: 1.",
+       "hi": "पहली संख्या नीचे की ओर गिनती है: 1।"
+      },
+      {
+       "en": "The second counts up the side: 4.",
+       "hi": "दूसरी किनारे पर ऊपर गिनती है: 4।"
+      },
+      {
+       "en": "The pair is (1, 4).",
+       "hi": "जोड़ी (1, 4) है।"
+      }
+     ],
+     "answer": {
+      "en": "The well is at (1, 4).",
+      "hi": "कुआँ (1, 4) पर है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A school sits 5 steps along and 2 steps up. Write its pair.",
+       "hi": "स्कूल नीचे की ओर 5 कदम और ऊपर 2 कदम पर है। उसकी जोड़ी लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Count along the bottom first.",
+        "hi": "पहले नीचे की ओर गिनो।"
+       },
+       {
+        "en": "Then count up the side.",
+        "hi": "फिर किनारे पर ऊपर गिनो।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A school is 5 along and 2 up. Which pair names it?",
+        "hi": "स्कूल नीचे 5 और ऊपर 2 पर है। कौन-सी जोड़ी उसे बताती है?"
+       },
+       "options": [
+        {
+         "en": "(2, 5)",
+         "hi": "(2, 5)"
+        },
+        {
+         "en": "(5, 5)",
+         "hi": "(5, 5)"
+        },
+        {
+         "en": "(2, 2)",
+         "hi": "(2, 2)"
+        },
+        {
+         "en": "(5, 2)",
+         "hi": "(5, 2)"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That swaps the two counts.",
+         "hi": "यह दोनों गिनतियाँ बदल देता है।"
+        },
+        {
+         "en": "That repeats the first count.",
+         "hi": "यह पहली गिनती दोहराता है।"
+        },
+        {
+         "en": "That repeats the second count.",
+         "hi": "यह दूसरी गिनती दोहराता है।"
+        },
+        {
+         "en": "Right: along first, then up.",
+         "hi": "सही: पहले नीचे, फिर ऊपर।"
+        }
+       ],
+       "comp": false,
+       "id": "t01-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A market is 6 along and 3 up. Which pair names it?",
+       "hi": "बाज़ार नीचे 6 और ऊपर 3 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(6, 3)",
+        "hi": "(6, 3)"
+       },
+       {
+        "en": "(3, 6)",
+        "hi": "(3, 6)"
+       },
+       {
+        "en": "(6, 6)",
+        "hi": "(6, 6)"
+       },
+       {
+        "en": "(3, 3)",
+        "hi": "(3, 3)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: along first, up second.",
+        "hi": "सही: पहले नीचे, फिर ऊपर।"
+       },
+       {
+        "en": "The order is reversed here.",
+        "hi": "यहाँ क्रम उलटा है।"
+       },
+       {
+        "en": "Both counts are the same here.",
+        "hi": "यहाँ दोनों गिनतियाँ एक हैं।"
+       },
+       {
+        "en": "Both counts are the same here.",
+        "hi": "यहाँ दोनों गिनतियाँ एक हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-g"
+     },
+     "hint": {
+      "en": "Write the along count first.",
+      "hi": "पहले नीचे की गिनती लिखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any two numbers name a spot, so the order does not matter.",
+      "hi": "कोई भी दो संख्याएँ जगह बता देती हैं, इसलिए क्रम से फ़र्क़ नहीं पड़ता।"
+     },
+     "right": {
+      "en": "The order matters: (5, 2) and (2, 5) are different spots.",
+      "hi": "क्रम मायने रखता है: (5, 2) और (2, 5) अलग जगहें हैं।"
+     },
+     "why": {
+      "en": "Along and up are two different directions, so swapping them walks a different way from the same corner.",
+      "hi": "नीचे और ऊपर दो अलग दिशाएँ हैं, इसलिए बदलने पर उसी कोने से दूसरा रास्ता बनता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Two numbers fix one spot when the corner and directions are agreed.",
+       "hi": "कोना और दिशाएँ तय हों तो दो संख्याएँ एक जगह तय करती हैं।"
+      },
+      {
+       "en": "The first counts along, the second counts up.",
+       "hi": "पहली नीचे गिनती है, दूसरी ऊपर।"
+      },
+      {
+       "en": "Order matters: (5, 2) is not (2, 5).",
+       "hi": "क्रम मायने रखता है: (5, 2), (2, 5) नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The parcel was found because the description worked as a pair of counts: three houses along, then behind the school. Two numbers would have said it shorter and surer.",
+      "hi": "पार्सल इसलिए मिला क्योंकि ब्यौरा गिनती की जोड़ी की तरह काम कर रहा था: तीन घर नीचे, फिर स्कूल के पीछे। दो संख्याएँ यह छोटा और पक्का कह देतीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A door is 2 along and 5 up. Which pair names it?",
+       "hi": "दरवाज़ा नीचे 2 और ऊपर 5 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(2, 2)",
+        "hi": "(2, 2)"
+       },
+       {
+        "en": "(5, 5)",
+        "hi": "(5, 5)"
+       },
+       {
+        "en": "(2, 5)",
+        "hi": "(2, 5)"
+       },
+       {
+        "en": "(5, 2)",
+        "hi": "(5, 2)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That repeats the along count.",
+        "hi": "यह नीचे की गिनती दोहराता है।"
+       },
+       {
+        "en": "That repeats the up count.",
+        "hi": "यह ऊपर की गिनती दोहराता है।"
+       },
+       {
+        "en": "Right: along first, then up.",
+        "hi": "सही: पहले नीचे, फिर ऊपर।"
+       },
+       {
+        "en": "That swaps the counts.",
+        "hi": "यह गिनतियाँ बदल देता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair names the spot 4 along and 1 up?",
+       "hi": "कौन-सी जोड़ी नीचे 4 और ऊपर 1 वाली जगह बताती है?"
+      },
+      "options": [
+       {
+        "en": "(1, 4)",
+        "hi": "(1, 4)"
+       },
+       {
+        "en": "(4, 4)",
+        "hi": "(4, 4)"
+       },
+       {
+        "en": "(1, 1)",
+        "hi": "(1, 1)"
+       },
+       {
+        "en": "(4, 1)",
+        "hi": "(4, 1)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one along and four up.",
+        "hi": "वह एक नीचे और चार ऊपर है।"
+       },
+       {
+        "en": "That repeats four twice.",
+        "hi": "वह चार को दो बार कहता है।"
+       },
+       {
+        "en": "That repeats one twice.",
+        "hi": "वह एक को दो बार कहता है।"
+       },
+       {
+        "en": "Right: four along, one up.",
+        "hi": "सही: चार नीचे, एक ऊपर।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bench is 3 along and 6 up. Which pair names it?",
+       "hi": "बेंच नीचे 3 और ऊपर 6 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(6, 6)",
+        "hi": "(6, 6)"
+       },
+       {
+        "en": "(3, 6)",
+        "hi": "(3, 6)"
+       },
+       {
+        "en": "(6, 3)",
+        "hi": "(6, 3)"
+       },
+       {
+        "en": "(3, 3)",
+        "hi": "(3, 3)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That repeats six twice.",
+        "hi": "वह छह को दो बार कहता है।"
+       },
+       {
+        "en": "Right: three along, six up.",
+        "hi": "सही: तीन नीचे, छह ऊपर।"
+       },
+       {
+        "en": "That is six along and three up.",
+        "hi": "वह छह नीचे और तीन ऊपर है।"
+       },
+       {
+        "en": "That repeats three twice.",
+        "hi": "वह तीन को दो बार कहता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the first number of a pair count?",
+       "hi": "जोड़ी की पहली संख्या क्या गिनती है?"
+      },
+      "options": [
+       {
+        "en": "Steps back home now",
+        "hi": "घर लौटते कदम"
+       },
+       {
+        "en": "Steps round a bend",
+        "hi": "कोने के पास कदम"
+       },
+       {
+        "en": "Steps along a base",
+        "hi": "नीचे की ओर कदम"
+       },
+       {
+        "en": "Steps up the sides",
+        "hi": "किनारे पर ऊपर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Going home is not part of the pair.",
+        "hi": "घर लौटना जोड़ी का हिस्सा नहीं।"
+       },
+       {
+        "en": "A corner is where counting starts, not what it counts.",
+        "hi": "कोना शुरुआत है, गिनती नहीं।"
+       },
+       {
+        "en": "Right: along the bottom comes first.",
+        "hi": "सही: पहले नीचे की ओर।"
+       },
+       {
+        "en": "The second number counts up the side.",
+        "hi": "दूसरी संख्या किनारे पर ऊपर गिनती है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A tap is 6 along and 4 up. Which pair names it?",
+       "hi": "नल नीचे 6 और ऊपर 4 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(6, 4)",
+        "hi": "(6, 4)"
+       },
+       {
+        "en": "(4, 6)",
+        "hi": "(4, 6)"
+       },
+       {
+        "en": "(6, 6)",
+        "hi": "(6, 6)"
+       },
+       {
+        "en": "(4, 4)",
+        "hi": "(4, 4)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: six along, four up.",
+        "hi": "सही: छह नीचे, चार ऊपर।"
+       },
+       {
+        "en": "That is four along and six up.",
+        "hi": "वह चार नीचे और छह ऊपर है।"
+       },
+       {
+        "en": "That repeats six twice.",
+        "hi": "वह छह को दो बार कहता है।"
+       },
+       {
+        "en": "That repeats four twice.",
+        "hi": "वह चार को दो बार कहता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A lamp is 1 along and 3 up. Which pair names it?",
+       "hi": "दीया नीचे 1 और ऊपर 3 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(1, 1)",
+        "hi": "(1, 1)"
+       },
+       {
+        "en": "(3, 3)",
+        "hi": "(3, 3)"
+       },
+       {
+        "en": "(1, 3)",
+        "hi": "(1, 3)"
+       },
+       {
+        "en": "(3, 1)",
+        "hi": "(3, 1)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That repeats one twice.",
+        "hi": "वह एक को दो बार कहता है।"
+       },
+       {
+        "en": "That repeats three twice.",
+        "hi": "वह तीन को दो बार कहता है।"
+       },
+       {
+        "en": "Right: one along, three up.",
+        "hi": "सही: एक नीचे, तीन ऊपर।"
+       },
+       {
+        "en": "That is three along and one up.",
+        "hi": "वह तीन नीचे और एक ऊपर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does a grown town need a pair of numbers?",
+       "hi": "बढ़े क़स्बे को संख्याओं की जोड़ी क्यों चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Word directions grow long",
+        "hi": "पते लंबे हो जाते हैं ही"
+       },
+       {
+        "en": "Numbers cost less to write",
+        "hi": "संख्याएँ सस्ती होती हैं"
+       },
+       {
+        "en": "The town has fewer homes",
+        "hi": "क़स्बे में घर घट जाते"
+       },
+       {
+        "en": "People forget the well",
+        "hi": "लोग कुआँ भूल जाते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a long description grows with the town, a pair does not.",
+        "hi": "सही: लंबा ब्यौरा क़स्बे के साथ बढ़ता है, जोड़ी नहीं।"
+       },
+       {
+        "en": "Cost is not the reason.",
+        "hi": "क़ीमत वजह नहीं है।"
+       },
+       {
+        "en": "A town grows more houses, not fewer.",
+        "hi": "क़स्बे में घर बढ़ते हैं, घटते नहीं।"
+       },
+       {
+        "en": "The well is still there to count from.",
+        "hi": "कुआँ गिनती के लिए वहीं है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A shop is 4 along and 5 up. Which pair names it?",
+       "hi": "दुकान नीचे 4 और ऊपर 5 पर है। कौन-सी जोड़ी उसे बताती है?"
+      },
+      "options": [
+       {
+        "en": "(5, 4)",
+        "hi": "(5, 4)"
+       },
+       {
+        "en": "(4, 4)",
+        "hi": "(4, 4)"
+       },
+       {
+        "en": "(5, 5)",
+        "hi": "(5, 5)"
+       },
+       {
+        "en": "(4, 5)",
+        "hi": "(4, 5)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is five along and four up.",
+        "hi": "वह पाँच नीचे और चार ऊपर है।"
+       },
+       {
+        "en": "That repeats four twice.",
+        "hi": "वह चार को दो बार कहता है।"
+       },
+       {
+        "en": "That repeats five twice.",
+        "hi": "वह पाँच को दो बार कहता है।"
+       },
+       {
+        "en": "Right: four along, five up.",
+        "hi": "सही: चार नीचे, पाँच ऊपर।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c8"
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "A first look at why two numbers name a place; the grid diagram and the next two topics carry it, and the labs start once the axes exist.",
+    "hi": "यह पहली नज़र है कि दो संख्याएँ जगह क्यों बताती हैं; जाली का चित्र और अगले दो टॉपिक इसे उठाते हैं, और लैब अक्ष बनने के बाद शुरू होती हैं।"
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "A room drawn to scale",
+    "hi": "पैमाने पर बना कमरा"
+   },
+   "short": {
+    "en": "A plan shrinks every length by one factor and writes the scale down, so any length on the page reads back to the room.",
+    "hi": "प्लान हर लंबाई एक ही गुणक से छोटा करता है और पैमाना लिख देता है, इसलिए पन्ने की हर लंबाई कमरे में वापस पढ़ी जाती है।"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Read a length off a plan using its scale.",
+     "hi": "पैमाने से प्लान की लंबाई पढ़ना।"
+    },
+    {
+     "en": "Say why one scale must serve every length.",
+     "hi": "बताना कि एक ही पैमाना हर लंबाई पर क्यों चाहिए।"
+    }
+   ],
+   "ncert": [
+    "1.2"
+   ],
+   "terms": [
+    {
+     "en": "scale",
+     "hi": "पैमाना",
+     "gloss": {
+      "en": "how much of the real thing one unit stands for",
+      "hi": "एक इकाई असली में कितनी है"
+     }
+    },
+    {
+     "en": "plan",
+     "hi": "प्लान",
+     "gloss": {
+      "en": "a drawing of a room seen from above",
+      "hi": "ऊपर से देखकर बनाया कमरे का चित्र"
+     }
+    },
+    {
+     "en": "proportion",
+     "hi": "अनुपात",
+     "gloss": {
+      "en": "every length shrunk by the same factor",
+      "hi": "हर लंबाई एक ही गुणक से छोटी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A square has side 3. What is its perimeter?",
+       "hi": "वर्ग की भुजा 3 है। उसका परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "3 units",
+        "hi": "3 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "9 units",
+        "hi": "9 इकाई"
+       },
+       {
+        "en": "18 units",
+        "hi": "18 इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Three is one side.",
+        "hi": "तीन एक भुजा है।"
+       },
+       {
+        "en": "Right: four sides of three make twelve.",
+        "hi": "सही: तीन की चार भुजाएँ बारह बनाती हैं।"
+       },
+       {
+        "en": "Nine is the area, not the perimeter.",
+        "hi": "नौ क्षेत्रफल है, परिमाप नहीं।"
+       },
+       {
+        "en": "That doubles the perimeter.",
+        "hi": "वह परिमाप का दोगुना है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-r"
+     },
+     "from": {
+      "en": "Class 6 perimeter",
+      "hi": "Class 6 का परिमाप"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter draws a room on one page of a notebook: a bed, a door, a window. The real room is four metres by five.",
+      "hi": "एक बढ़ई कॉपी के एक पन्ने पर कमरा बनाता है: पलंग, दरवाज़ा, खिड़की। असली कमरा चार मीटर × पाँच मीटर है। एक पन्ना उसे कैसे उठा लेता है?"
+     },
+     "question": {
+      "en": "How can a page hold it?",
+      "hi": "एक बढ़ई कॉपी के एक पन्ने पर कमरा बनाता है: पलंग, दरवाज़ा, खिड़की। असली कमरा चार मीटर × पाँच मीटर है। एक पन्ना उसे कैसे उठा लेता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Shrink every length by one factor",
+      "hi": "हर लंबाई एक ही गुणक से छोटी"
+     },
+     "plain": {
+      "en": "A plan shrinks every length by the same factor, so the shape stays and only the size changes. Write the scale down, and any length on the page can be read back to the room.",
+      "hi": "प्लान हर लंबाई को एक ही गुणक से छोटा करता है, इसलिए आकृति वही रहती है और सिर्फ़ नाप बदलती है। पैमाना लिख लो, और पन्ने की कोई भी लंबाई कमरे में वापस पढ़ी जा सकती है।"
+     },
+     "body": [
+      {
+       "en": "If one square stands for one metre, a bed three squares long is three metres.",
+       "hi": "अगर एक ख़ाना एक मीटर है, तो तीन ख़ाने लंबा पलंग तीन मीटर का है।"
+      },
+      {
+       "en": "Shrinking one length and not another turns a rectangle into a wrong shape.",
+       "hi": "एक लंबाई छोटी और दूसरी नहीं करने से आयत ग़लत आकृति बन जाता है।"
+      },
+      {
+       "en": "Two plans of the same room may use different scales; each must state its own.",
+       "hi": "एक ही कमरे के दो प्लान अलग पैमाने ले सकते हैं; हर एक अपना पैमाना बताए।"
+      },
+      {
+       "en": "With the scale known, a length on the page multiplies back to the room.",
+       "hi": "पैमाना पता हो तो पन्ने की लंबाई गुणा करके कमरे की लंबाई बनती है।"
+      }
+     ],
+     "board": {
+      "en": "One scale, applied to every length, keeps the shape true.",
+      "hi": "एक पैमाना, हर लंबाई पर, आकृति सही रखता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A plan of one room",
+      "hi": "एक कमरे का प्लान"
+     },
+     "svg": "<svg viewBox=\"0 0 360 288\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"272\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"40\" y1=\"50\" x2=\"40\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"50.0\" x2=\"304\" y2=\"50.0\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"50\" x2=\"84\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"79.3\" x2=\"304\" y2=\"79.3\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"50\" x2=\"128\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"108.6\" x2=\"304\" y2=\"108.6\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"50\" x2=\"172\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"137.9\" x2=\"304\" y2=\"137.9\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"216\" y1=\"50\" x2=\"216\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"167.2\" x2=\"304\" y2=\"167.2\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"50\" x2=\"260\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"196.5\" x2=\"304\" y2=\"196.5\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"304\" y1=\"50\" x2=\"304\" y2=\"226\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"225.8\" x2=\"304\" y2=\"225.8\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"50\" width=\"176\" height=\"88\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"bed\" x=\"128\" y=\"98\" font-size=\"13\" font-weight=\"700\" fill=\"#0369A1\" text-anchor=\"middle\"></text><rect x=\"216\" y=\"138\" width=\"88\" height=\"88\" rx=\"1.6\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"door\" x=\"260\" y=\"186\" font-size=\"13\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"scale\" x=\"172\" y=\"246\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><text data-t=\"plan\" x=\"172\" y=\"266\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "A room drawn to scale",
+       "hi": "पैमाने पर बना कमरा"
+      },
+      "bed": {
+       "en": "bed",
+       "hi": "पलंग"
+      },
+      "door": {
+       "en": "door",
+       "hi": "दरवाज़ा"
+      },
+      "scale": {
+       "en": "scale: 1 square is 1 metre",
+       "hi": "पैमाना: एक ख़ाना एक मीटर"
+      },
+      "plan": {
+       "en": "a plan keeps every length in proportion",
+       "hi": "प्लान हर लंबाई का अनुपात रखता है"
+      }
+     },
+     "caption": {
+      "en": "A grid drawing of a room with a bed and a door, and the scale written under it.",
+      "hi": "कमरे का जाली पर चित्र जिसमें पलंग और दरवाज़ा है, नीचे पैमाना लिखा है।"
+     },
+     "alt": {
+      "en": "A grid of squares forming a room, a pale blue bed four squares by three in the top left, a green door two by three at the right, a note that one square is one metre, and a note that a plan keeps every length in proportion.",
+      "hi": "ख़ानों की जाली से बना कमरा, ऊपर बाईं ओर चार गुणा तीन ख़ानों का हल्का नीला पलंग, दाईं ओर दो गुणा तीन का हरा दरवाज़ा, नीचे बात कि एक ख़ाना एक मीटर है, और बात कि प्लान हर लंबाई का अनुपात रखता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch01-room-scale",
+     "before": {
+      "en": "Match each length on the plan to the real length it stands for.",
+      "hi": "प्लान की हर लंबाई को उसकी असली लंबाई से मिलाओ।"
+     },
+     "after": {
+      "en": "Each square stood for one metre, so the counts matched one to one.",
+      "hi": "हर ख़ाना एक मीटर था, इसलिए गिनतियाँ एक-एक करके मिलीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A plan uses one square for two metres. A wall is five squares long. How long is the wall?",
+      "hi": "प्लान में एक ख़ाना दो मीटर का है। दीवार पाँच ख़ाने लंबी है। दीवार कितनी लंबी है?"
+     },
+     "steps": [
+      {
+       "en": "Each square is two metres.",
+       "hi": "हर ख़ाना दो मीटर है।"
+      },
+      {
+       "en": "Five squares is five times two.",
+       "hi": "पाँच ख़ाने पाँच गुणा दो हैं।"
+      },
+      {
+       "en": "Five times two is ten metres.",
+       "hi": "पाँच गुणा दो दस मीटर।"
+      }
+     ],
+     "answer": {
+      "en": "The wall is ten metres long.",
+      "hi": "दीवार दस मीटर लंबी है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A plan uses one square for three metres. A wall is four squares long. How long is it?",
+       "hi": "प्लान में एक ख़ाना तीन मीटर का है। दीवार चार ख़ाने लंबी है। वह कितनी लंबी है?"
+      },
+      "shown": [
+       {
+        "en": "Multiply the squares by the scale.",
+        "hi": "ख़ानों की संख्या को पैमाने से गुणा करो।"
+       },
+       {
+        "en": "Four times three.",
+        "hi": "चार गुणा तीन।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "One square stands for 3 metres. How long is 4 squares?",
+        "hi": "एक ख़ाना 3 मीटर का है। 4 ख़ाने कितने लंबे हैं?"
+       },
+       "options": [
+        {
+         "en": "12 metres",
+         "hi": "12 मीटर"
+        },
+        {
+         "en": "7 metres",
+         "hi": "7 मीटर"
+        },
+        {
+         "en": "9 metres",
+         "hi": "9 मीटर"
+        },
+        {
+         "en": "15 metres",
+         "hi": "15 मीटर"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: four times three is twelve.",
+         "hi": "सही: चार गुणा तीन बारह।"
+        },
+        {
+         "en": "That adds three and four.",
+         "hi": "यह तीन और चार जोड़ता है।"
+        },
+        {
+         "en": "That is three squares.",
+         "hi": "वह तीन ख़ाने हैं।"
+        },
+        {
+         "en": "That is five squares.",
+         "hi": "वह पाँच ख़ाने हैं।"
+        }
+       ],
+       "comp": false,
+       "id": "t02-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 2 metres. How long is 6 squares?",
+       "hi": "एक ख़ाना 2 मीटर का है। 6 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "10 metres",
+        "hi": "10 मीटर"
+       },
+       {
+        "en": "14 metres",
+        "hi": "14 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is five squares.",
+        "hi": "वह पाँच ख़ाने हैं।"
+       },
+       {
+        "en": "That is seven squares.",
+        "hi": "वह सात ख़ाने हैं।"
+       },
+       {
+        "en": "Right: six times two is twelve.",
+        "hi": "सही: छह गुणा दो बारह।"
+       },
+       {
+        "en": "That adds two and six.",
+        "hi": "यह दो और छह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-g"
+     },
+     "hint": {
+      "en": "Multiply the number of squares by the scale.",
+      "hi": "ख़ानों की संख्या को पैमाने से गुणा करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A plan can shrink the length and the width by different amounts.",
+      "hi": "प्लान लंबाई और चौड़ाई को अलग-अलग छोटा कर सकता है।"
+     },
+     "right": {
+      "en": "One scale shrinks every length by the same factor, or the shape is wrong.",
+      "hi": "एक पैमाना हर लंबाई एक ही गुणक से छोटा करता है, वरना आकृति ग़लत हो जाती है।"
+     },
+     "why": {
+      "en": "A rectangle shrunk twice as much one way becomes a different shape, so a plan would lie about the room.",
+      "hi": "आयत एक ओर से दोगुना छोटा हो तो आकृति बदल जाती है, और प्लान कमरे के बारे में झूठ कहता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A plan shrinks every length by one factor.",
+       "hi": "प्लान हर लंबाई एक ही गुणक से छोटा करता है।"
+      },
+      {
+       "en": "The scale is written on the plan.",
+       "hi": "पैमाना प्लान पर लिखा जाता है।"
+      },
+      {
+       "en": "Multiply a page length by the scale to get the real length.",
+       "hi": "पन्ने की लंबाई पैमाने से गुणा करो, असली लंबाई मिलेगी।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The page holds the room because every length was shrunk by the same factor and the scale was written down: four squares at one metre each is four metres.",
+      "hi": "पन्ना कमरे को इसलिए उठा लेता है क्योंकि हर लंबाई एक ही गुणक से छोटी हुई और पैमाना लिखा गया: एक-एक मीटर के चार ख़ाने चार मीटर हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 2 metres. How long is 5 squares?",
+       "hi": "एक ख़ाना 2 मीटर का है। 5 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "10 metres",
+        "hi": "10 मीटर"
+       },
+       {
+        "en": "7 metres",
+        "hi": "7 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is six squares.",
+        "hi": "वह छह ख़ाने हैं।"
+       },
+       {
+        "en": "Right: five times two is ten.",
+        "hi": "सही: पाँच गुणा दो दस।"
+       },
+       {
+        "en": "That adds two and five.",
+        "hi": "यह दो और पाँच जोड़ता है।"
+       },
+       {
+        "en": "That is four squares.",
+        "hi": "वह चार ख़ाने हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 1 metre. How long is 7 squares?",
+       "hi": "एक ख़ाना 1 मीटर का है। 7 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       },
+       {
+        "en": "6 metres",
+        "hi": "6 मीटर"
+       },
+       {
+        "en": "14 metres",
+        "hi": "14 मीटर"
+       },
+       {
+        "en": "7 metres",
+        "hi": "7 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one square more.",
+        "hi": "वह एक ख़ाना ज़्यादा है।"
+       },
+       {
+        "en": "That is one square less.",
+        "hi": "वह एक ख़ाना कम है।"
+       },
+       {
+        "en": "That doubles the squares.",
+        "hi": "वह ख़ानों को दोगुना करता है।"
+       },
+       {
+        "en": "Right: one metre for each square.",
+        "hi": "सही: हर ख़ाने के लिए एक मीटर।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 4 metres. How long is 3 squares?",
+       "hi": "एक ख़ाना 4 मीटर का है। 3 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "7 metres",
+        "hi": "7 मीटर"
+       },
+       {
+        "en": "16 metres",
+        "hi": "16 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds four and three.",
+        "hi": "यह चार और तीन जोड़ता है।"
+       },
+       {
+        "en": "That is four squares.",
+        "hi": "वह चार ख़ाने हैं।"
+       },
+       {
+        "en": "That is two squares.",
+        "hi": "वह दो ख़ाने हैं।"
+       },
+       {
+        "en": "Right: three times four is twelve.",
+        "hi": "सही: तीन गुणा चार बारह।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the scale of a plan tell you?",
+       "hi": "प्लान का पैमाना क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "The plan is that old by now",
+        "hi": "प्लान उतना पुराना होता है"
+       },
+       {
+        "en": "Somebody drew it by hand",
+        "hi": "किसी ने हाथ से बनाया"
+       },
+       {
+        "en": "One unit stands for that much",
+        "hi": "एक इकाई उतनी दर्शाती है"
+       },
+       {
+        "en": "The room is that heavy in all",
+        "hi": "कमरा उतना भारी होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Age is not a scale.",
+        "hi": "उम्र पैमाना नहीं है।"
+       },
+       {
+        "en": "The drawer is not a scale.",
+        "hi": "बनाने वाला पैमाना नहीं है।"
+       },
+       {
+        "en": "Right: it turns a page length into a real length.",
+        "hi": "सही: वह पन्ने की लंबाई असली लंबाई बनाता है।"
+       },
+       {
+        "en": "Weight is not on a plan.",
+        "hi": "वज़न प्लान पर नहीं होता।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 3 metres. How long is 5 squares?",
+       "hi": "एक ख़ाना 3 मीटर का है। 5 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "15 metres",
+        "hi": "15 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "18 metres",
+        "hi": "18 मीटर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: five times three is fifteen.",
+        "hi": "सही: पाँच गुणा तीन पंद्रह।"
+       },
+       {
+        "en": "That adds three and five.",
+        "hi": "यह तीन और पाँच जोड़ता है।"
+       },
+       {
+        "en": "That is four squares.",
+        "hi": "वह चार ख़ाने हैं।"
+       },
+       {
+        "en": "That is six squares.",
+        "hi": "वह छह ख़ाने हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 2 metres. How long is 9 squares?",
+       "hi": "एक ख़ाना 2 मीटर का है। 9 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "20 metres",
+        "hi": "20 मीटर"
+       },
+       {
+        "en": "18 metres",
+        "hi": "18 मीटर"
+       },
+       {
+        "en": "11 metres",
+        "hi": "11 मीटर"
+       },
+       {
+        "en": "16 metres",
+        "hi": "16 मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is ten squares.",
+        "hi": "वह दस ख़ाने हैं।"
+       },
+       {
+        "en": "Right: nine times two is eighteen.",
+        "hi": "सही: नौ गुणा दो अठारह।"
+       },
+       {
+        "en": "That adds two and nine.",
+        "hi": "यह दो और नौ जोड़ता है।"
+       },
+       {
+        "en": "That is eight squares.",
+        "hi": "वह आठ ख़ाने हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why must every length on a plan use one scale?",
+       "hi": "प्लान की हर लंबाई एक पैमाने पर क्यों हो?"
+      },
+      "options": [
+       {
+        "en": "The ink runs out quickly",
+        "hi": "स्याही जल्दी ख़त्म होती"
+       },
+       {
+        "en": "The room gets too cold",
+        "hi": "कमरा ठंडा हो जाता है"
+       },
+       {
+        "en": "The shape comes out wrong",
+        "hi": "आकृति ग़लत बन जाती है"
+       },
+       {
+        "en": "The page gets far too small",
+        "hi": "पन्ना बहुत छोटा पड़ता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Ink has no part in it.",
+        "hi": "स्याही का इसमें कोई हिस्सा नहीं।"
+       },
+       {
+        "en": "Temperature has no part in it.",
+        "hi": "तापमान का कोई हिस्सा नहीं।"
+       },
+       {
+        "en": "Right: two scales bend the shape.",
+        "hi": "सही: दो पैमाने आकृति मोड़ देते हैं।"
+       },
+       {
+        "en": "Page size is not the reason.",
+        "hi": "पन्ने का नाप वजह नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One square stands for 5 metres. How long is 2 squares?",
+       "hi": "एक ख़ाना 5 मीटर का है। 2 ख़ाने कितने लंबे हैं?"
+      },
+      "options": [
+       {
+        "en": "7 metres",
+        "hi": "7 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "15 metres",
+        "hi": "15 मीटर"
+       },
+       {
+        "en": "10 metres",
+        "hi": "10 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds five and two.",
+        "hi": "यह पाँच और दो जोड़ता है।"
+       },
+       {
+        "en": "That is more than two squares.",
+        "hi": "वह दो से ज़्यादा ख़ाने हैं।"
+       },
+       {
+        "en": "That is three squares.",
+        "hi": "वह तीन ख़ाने हैं।"
+       },
+       {
+        "en": "Right: two times five is ten.",
+        "hi": "सही: दो गुणा पाँच दस।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Two axes, four quadrants",
+    "hi": "दो अक्ष, चार चतुर्थांश"
+   },
+   "short": {
+    "en": "A flat x axis and a standing y axis cross at the origin O; a pair (x, y) names a point, and the axes cut the plane into four quadrants numbered anticlockwise from the top right.",
+    "hi": "सपाट x अक्ष और खड़ा y अक्ष मूल बिंदु O पर मिलते हैं; जोड़ी (x, y) बिंदु का नाम है, और अक्ष तल को चार चतुर्थांशों में काटते हैं जो ऊपर दाएँ से विपरीत दिशा में गिने जाते हैं।"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Name the quadrant or axis a pair sits on.",
+     "hi": "बताना कि जोड़ी किस चतुर्थांश या अक्ष पर है।"
+    },
+    {
+     "en": "Read which coordinate moves along which axis.",
+     "hi": "पढ़ना कि कौन निर्देशांक किस अक्ष पर चलता है।"
+    }
+   ],
+   "ncert": [
+    "1.3"
+   ],
+   "terms": [
+    {
+     "en": "axis",
+     "hi": "अक्ष",
+     "gloss": {
+      "en": "a straight line a coordinate is measured along",
+      "hi": "सीधी रेखा जिस पर निर्देशांक नापा जाता है"
+     }
+    },
+    {
+     "en": "origin",
+     "hi": "मूल बिंदु",
+     "gloss": {
+      "en": "the crossing point where both coordinates are zero",
+      "hi": "मिलने का बिंदु जहाँ दोनों निर्देशांक शून्य हैं"
+     }
+    },
+    {
+     "en": "quadrant",
+     "hi": "चतुर्थांश",
+     "gloss": {
+      "en": "one of the four regions the axes cut out",
+      "hi": "अक्षों से बने चार भागों में से एक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A point has pair (0, 0). Where does it sit?",
+       "hi": "बिंदु की जोड़ी (0, 0) है। वह कहाँ बैठता है?"
+      },
+      "options": [
+       {
+        "en": "It sits nowhere at all",
+        "hi": "यह कहीं भी नहीं"
+       },
+       {
+        "en": "It sits at the origin",
+        "hi": "यह मूल बिंदु पर"
+       },
+       {
+        "en": "It sits on the x axis",
+        "hi": "यह x अक्ष पर है"
+       },
+       {
+        "en": "It sits on the y axis",
+        "hi": "यह y अक्ष पर है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every pair sits somewhere on the plane.",
+        "hi": "हर जोड़ी तल पर कहीं बैठती है।"
+       },
+       {
+        "en": "Right: both coordinates are zero, so it is the origin.",
+        "hi": "सही: दोनों निर्देशांक शून्य, इसलिए वह मूल बिंदु है।"
+       },
+       {
+        "en": "That needs a zero second coordinate only.",
+        "hi": "उसके लिए सिर्फ़ दूसरा निर्देशांक शून्य चाहिए।"
+       },
+       {
+        "en": "That needs a zero first coordinate only.",
+        "hi": "उसके लिए सिर्फ़ पहला निर्देशांक शून्य चाहिए।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-r"
+     },
+     "from": {
+      "en": "Chapter 1, first steps",
+      "hi": "अध्याय 1, पहले कदम"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A chessboard already uses letters and numbers to name a square: e4, h8. A sheet of graph paper uses two numbers the same way.",
+      "hi": "शतरंज के बोर्ड पर ख़ाने का नाम अक्षर और अंक से बनता है: e4, h8। ग्राफ़ पेपर दो संख्याओं से वही काम करता है। जिन दो रेखाओं पर नापते हैं, उनके नाम क्या हैं?"
+     },
+     "question": {
+      "en": "What names the two lines you measure along?",
+      "hi": "शतरंज के बोर्ड पर ख़ाने का नाम अक्षर और अंक से बनता है: e4, h8। ग्राफ़ पेपर दो संख्याओं से वही काम करता है। जिन दो रेखाओं पर नापते हैं, उनके नाम क्या हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The x axis, the y axis and the origin",
+      "hi": "x अक्ष, y अक्ष और मूल बिंदु"
+     },
+     "plain": {
+      "en": "One flat line is the x axis and one standing line is the y axis. They cross at the origin, written O. A pair (x, y) says how far along each axis the point sits, and the axes cut the plane into four quadrants.",
+      "hi": "एक सपाट रेखा x अक्ष है और एक खड़ी रेखा y अक्ष है। वे मूल बिंदु पर मिलती हैं, जिसे O लिखते हैं। जोड़ी (x, y) बताती है कि बिंदु हर अक्ष पर कितना दूर बैठता है, और अक्ष तल को चार चतुर्थांशों में काटते हैं।"
+     },
+     "body": [
+      {
+       "en": "The first number counts along the x axis, to the right for positive.",
+       "hi": "पहली संख्या x अक्ष पर गिनती है, धनात्मक में दाएँ।"
+      },
+      {
+       "en": "The second number counts along the y axis, up for positive.",
+       "hi": "दूसरी संख्या y अक्ष पर गिनती है, धनात्मक में ऊपर।"
+      },
+      {
+       "en": "A point on an axis has one coordinate zero, so it belongs to no quadrant.",
+       "hi": "अक्ष पर बैठे बिंदु का एक निर्देशांक शून्य है, इसलिए वह किसी चतुर्थांश का नहीं।"
+      },
+      {
+       "en": "The quadrants are numbered from the top right, going anticlockwise.",
+       "hi": "चतुर्थांश ऊपर दाएँ से गिने जाते हैं, विपरीत दिशा में घूमते हुए।"
+      }
+     ],
+     "board": {
+      "en": "Two axes crossing at one origin name every point on the plane by a pair of numbers.",
+      "hi": "एक मूल बिंदु पर मिलते दो अक्ष तल के हर बिंदु का नाम संख्याओं की जोड़ी से रखते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two axes and four quadrants",
+      "hi": "दो अक्ष और चार चतुर्थांश"
+     },
+     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"284\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"60\" y1=\"160\" x2=\"300\" y2=\"160\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"mid\"/><line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"272\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-dasharray=\"mid\"/><line x1=\"210\" y1=\"156\" x2=\"210\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"188\" x2=\"184\" y2=\"188\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"156\" x2=\"150\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"132\" x2=\"184\" y2=\"132\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"156\" x2=\"240\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"216\" x2=\"184\" y2=\"216\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"156\" x2=\"120\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"104\" x2=\"184\" y2=\"104\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"270\" y1=\"156\" x2=\"270\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"244\" x2=\"184\" y2=\"244\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"156\" x2=\"90\" y2=\"164\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"76\" x2=\"184\" y2=\"76\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text data-t=\"x\" x=\"292\" y=\"150\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"y\" x=\"198\" y=\"54\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><circle cx=\"270\" cy=\"104\" r=\"5\" fill=\"#E8702A\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><text data-t=\"p\" x=\"270\" y=\"88\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><text data-t=\"o\" x=\"168\" y=\"178\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"q1\" x=\"240\" y=\"84\" font-size=\"15\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"q2\" x=\"120\" y=\"84\" font-size=\"15\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"q3\" x=\"120\" y=\"232\" font-size=\"15\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"q4\" x=\"240\" y=\"232\" font-size=\"15\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"ax\" x=\"180\" y=\"280\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Two axes cross at the origin",
+       "hi": "दो अक्ष मूल बिंदु पर मिलते हैं"
+      },
+      "x": {
+       "en": "x",
+       "hi": "x अक्ष"
+      },
+      "y": {
+       "en": "y",
+       "hi": "y"
+      },
+      "p": {
+       "en": "(3, 2)",
+       "hi": "(3, 2)"
+      },
+      "o": {
+       "en": "O",
+       "hi": "O"
+      },
+      "q1": {
+       "en": "I",
+       "hi": "I"
+      },
+      "q2": {
+       "en": "II",
+       "hi": "II"
+      },
+      "q3": {
+       "en": "III",
+       "hi": "III"
+      },
+      "q4": {
+       "en": "IV",
+       "hi": "IV"
+      },
+      "ax": {
+       "en": "x axis flat, y axis up, four quadrants",
+       "hi": "x अक्ष सपाट चलता है, y अक्ष खड़ा रहता है, चार चतुर्थांश"
+      }
+     },
+     "caption": {
+      "en": "A horizontal x axis and a vertical y axis crossing at O, numbered ticks, the four quadrants marked, and the point (3, 2) plotted in the first quadrant.",
+      "hi": "क्षैतिज x अक्ष और ऊर्ध्व y अक्ष O पर मिलते हैं, अंकित निशान, चारों चतुर्थांश अंकित, और प्रथम चतुर्थांश में बिंदु (3, 2) लगा है।"
+     },
+     "alt": {
+      "en": "A flat axis with a standing axis across it, both marked with ticks and arrowless ends, O where they cross, I in the top right, II top left, III bottom left, IV bottom right, an orange dot labelled (3, 2) three ticks right and two up from O, and a note naming which axis runs flat.",
+      "hi": "सपाट अक्ष जिसके आर-पार खड़ा अक्ष है, दोनों पर निशान, मिलने की जगह O, ऊपर दाएँ I, ऊपर बाएँ II, नीचे बाएँ III, नीचे दाएँ IV, O से तीन निशान दाएँ और दो ऊपर नारंगी बिंदु (3, 2), और नीचे बात कि कौन-सा अक्ष सपाट चलता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch01-plot-points",
+     "before": {
+      "en": "Plot each pair on the grid and read back its quadrant.",
+      "hi": "हर जोड़ी को जाली पर लगाओ और उसका चतुर्थांश पढ़ो।"
+     },
+     "after": {
+      "en": "Moving right and up took you to the first quadrant, left and up to the second.",
+      "hi": "दाएँ और ऊपर जाने पर पहला चतुर्थांश मिला, बाएँ और ऊपर जाने पर दूसरा।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch01-quadrant-sort",
+     "before": {
+      "en": "Sort each pair into the quadrant it belongs to.",
+      "hi": "हर जोड़ी को उसके चतुर्थांश में छाँटो।"
+     },
+     "after": {
+      "en": "The signs of the two numbers decided the quadrant every time.",
+      "hi": "दोनों संख्याओं के चिह्नों ने हर बार चतुर्थांश तय किया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Where does the pair (4, 1) sit?",
+      "hi": "जोड़ी (4, 1) कहाँ बैठती है?"
+     },
+     "steps": [
+      {
+       "en": "The first number is 4, so move 4 right.",
+       "hi": "पहली संख्या 4 है, इसलिए 4 दाएँ चलो।"
+      },
+      {
+       "en": "The second is 1, so move 1 up.",
+       "hi": "दूसरी 1 है, इसलिए 1 ऊपर चलो।"
+      },
+      {
+       "en": "Right and up is the first quadrant.",
+       "hi": "दाएँ और ऊपर पहला चतुर्थांश है।"
+      }
+     ],
+     "answer": {
+      "en": "The pair (4, 1) sits in the first quadrant.",
+      "hi": "जोड़ी (4, 1) पहले चतुर्थांश में बैठती है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Where does the pair (-2, 3) sit?",
+       "hi": "जोड़ी (-2, 3) कहाँ बैठती है?"
+      },
+      "shown": [
+       {
+        "en": "Move 2 left and 3 up.",
+        "hi": "2 बाएँ और 3 ऊपर चलो।"
+       },
+       {
+        "en": "Left and up is the second quadrant.",
+        "hi": "बाएँ और ऊपर दूसरा चतुर्थांश है।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which of these pairs belongs in the second quadrant?",
+        "hi": "इनमें से कौन-सी जोड़ी दूसरे चतुर्थांश की है?"
+       },
+       "options": [
+        {
+         "en": "(-2, +3)",
+         "hi": "(-2, +3)"
+        },
+        {
+         "en": "(+2, +3)",
+         "hi": "(+2, +3)"
+        },
+        {
+         "en": "(-2, -3)",
+         "hi": "(-2, -3)"
+        },
+        {
+         "en": "(+2, -3)",
+         "hi": "(+2, -3)"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: left and up is the second quadrant.",
+         "hi": "सही: बाएँ और ऊपर दूसरा चतुर्थांश।"
+        },
+        {
+         "en": "That is right and up.",
+         "hi": "वह दाएँ और ऊपर है।"
+        },
+        {
+         "en": "That is left and down.",
+         "hi": "वह बाएँ और नीचे है।"
+        },
+        {
+         "en": "That is right and down.",
+         "hi": "वह दाएँ और नीचे है।"
+        }
+       ],
+       "comp": false,
+       "id": "t03-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these pairs belongs in the fourth quadrant?",
+       "hi": "इनमें से कौन-सी जोड़ी चौथे चतुर्थांश की है?"
+      },
+      "options": [
+       {
+        "en": "(-3, +1)",
+        "hi": "(-3, +1)"
+       },
+       {
+        "en": "(+3, -1)",
+        "hi": "(+3, -1)"
+       },
+       {
+        "en": "(-3, -1)",
+        "hi": "(-3, -1)"
+       },
+       {
+        "en": "(+3, +1)",
+        "hi": "(+3, +1)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is left and down.",
+        "hi": "वह बाएँ और नीचे है।"
+       },
+       {
+        "en": "Right: right and down is the fourth quadrant.",
+        "hi": "सही: दाएँ और नीचे चौथा चतुर्थांश।"
+       },
+       {
+        "en": "That is right and up.",
+        "hi": "वह दाएँ और ऊपर है।"
+       },
+       {
+        "en": "That is left and up.",
+        "hi": "वह बाएँ और ऊपर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-g"
+     },
+     "hint": {
+      "en": "Sign of the first number picks right or left, sign of the second picks up or down.",
+      "hi": "पहली संख्या का चिह्न दाएँ या बाएँ चुनता है, दूसरी का चिह्न ऊपर या नीचे।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The x axis stands up and the y axis runs flat.",
+      "hi": "x अक्ष खड़ा रहता है और y अक्ष सपाट चलता है।"
+     },
+     "right": {
+      "en": "The x axis runs flat and the y axis stands up.",
+      "hi": "x अक्ष सपाट चलता है और y अक्ष खड़ा रहता है।"
+     },
+     "why": {
+      "en": "The order of the two numbers matters: the first counts along x, the second along y.",
+      "hi": "दोनों संख्याओं का क्रम मायने रखता है: पहली x पर गिनती है, दूसरी y पर।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A point is named by its two coordinates in order.",
+       "hi": "बिंदु का नाम उसके दो निर्देशांक क्रम से रखते हैं।"
+      },
+      {
+       "en": "The origin is where both axes cross, written O.",
+       "hi": "मूल बिंदु वह है जहाँ दोनों अक्ष मिलते हैं, उसे O लिखते हैं।"
+      },
+      {
+       "en": "The quadrants are numbered anticlockwise from the top right.",
+       "hi": "चतुर्थांश ऊपर दाएँ से विपरीत दिशा में गिने जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Two axes crossing at one origin turn every place on the sheet into a pair of numbers, and the four quadrants are just the regions those axes cut out.",
+      "hi": "एक मूल बिंदु पर मिलते दो अक्ष पन्ने की हर जगह को संख्याओं की जोड़ी बना देते हैं, और चार चतुर्थांश वही भाग हैं जो ये अक्ष काटते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair sits in the first quadrant?",
+       "hi": "कौन-सी जोड़ी पहले चतुर्थांश में बैठती है?"
+      },
+      "options": [
+       {
+        "en": "(-2, +5)",
+        "hi": "(-2, +5)"
+       },
+       {
+        "en": "(+2, -5)",
+        "hi": "(+2, -5)"
+       },
+       {
+        "en": "(-2, -5)",
+        "hi": "(-2, -5)"
+       },
+       {
+        "en": "(+2, +5)",
+        "hi": "(+2, +5)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is left and up.",
+        "hi": "वह बाएँ और ऊपर है।"
+       },
+       {
+        "en": "That is left and down.",
+        "hi": "वह बाएँ और नीचे है।"
+       },
+       {
+        "en": "That is right and down.",
+        "hi": "वह दाएँ और नीचे है।"
+       },
+       {
+        "en": "Right: right and up is the first quadrant.",
+        "hi": "सही: दाएँ और ऊपर पहला चतुर्थांश।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair sits in the third quadrant?",
+       "hi": "कौन-सी जोड़ी तीसरे चतुर्थांश में बैठती है?"
+      },
+      "options": [
+       {
+        "en": "(-4, -2)",
+        "hi": "(-4, -2)"
+       },
+       {
+        "en": "(+4, -2)",
+        "hi": "(+4, -2)"
+       },
+       {
+        "en": "(-4, +2)",
+        "hi": "(-4, +2)"
+       },
+       {
+        "en": "(+4, +2)",
+        "hi": "(+4, +2)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: left and down is the third quadrant.",
+        "hi": "सही: बाएँ और नीचे तीसरा चतुर्थांश।"
+       },
+       {
+        "en": "That is right and up.",
+        "hi": "वह दाएँ और ऊपर है।"
+       },
+       {
+        "en": "That is left and up.",
+        "hi": "वह बाएँ और ऊपर है।"
+       },
+       {
+        "en": "That is right and down.",
+        "hi": "वह दाएँ और नीचे है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Where does the point (0, 6) lie?",
+       "hi": "बिंदु (0, 6) कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "It sits at the origin",
+        "hi": "यह मूल बिंदु पर"
+       },
+       {
+        "en": "It lies in quadrant one",
+        "hi": "यह पहले चतुर्थांश"
+       },
+       {
+        "en": "It lies on the y axis",
+        "hi": "यह y अक्ष पर है"
+       },
+       {
+        "en": "It lies on the x axis",
+        "hi": "यह x अक्ष पर है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That needs both zero.",
+        "hi": "उसके लिए दोनों शून्य चाहिए।"
+       },
+       {
+        "en": "An axis point is in no quadrant.",
+        "hi": "अक्ष का बिंदु किसी चतुर्थांश में नहीं।"
+       },
+       {
+        "en": "Right: the first coordinate is zero, so it sits on y.",
+        "hi": "सही: पहला निर्देशांक शून्य, इसलिए वह y पर है।"
+       },
+       {
+        "en": "That needs the second coordinate zero.",
+        "hi": "उसके लिए दूसरा निर्देशांक शून्य चाहिए।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the first coordinate of a pair measure?",
+       "hi": "जोड़ी का पहला निर्देशांक क्या नापता है?"
+      },
+      "options": [
+       {
+        "en": "Distance measured along y",
+        "hi": "y अक्ष पर नापी दूरी"
+       },
+       {
+        "en": "Distance from the top edge",
+        "hi": "ऊपरी किनारे से दूरी"
+       },
+       {
+        "en": "Distance around the point",
+        "hi": "बिंदु के चारों ओर दूरी"
+       },
+       {
+        "en": "Distance measured along x",
+        "hi": "x अक्ष पर नापी दूरी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The second number counts along y.",
+        "hi": "दूसरी संख्या y पर गिनती है।"
+       },
+       {
+        "en": "There is no top edge here.",
+        "hi": "यहाँ कोई ऊपरी किनारा नहीं।"
+       },
+       {
+        "en": "A pair is not a circle.",
+        "hi": "जोड़ी वृत्त नहीं है।"
+       },
+       {
+        "en": "Right: the first number counts along x.",
+        "hi": "सही: पहली संख्या x पर गिनती है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Where does the point (-3, 0) lie?",
+       "hi": "बिंदु (-3, 0) कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "It lies in quadrant two",
+        "hi": "यह दूसरे चतुर्थांश"
+       },
+       {
+        "en": "It lies on the x axis",
+        "hi": "यह x अक्ष पर है"
+       },
+       {
+        "en": "It lies on the y axis",
+        "hi": "यह y अक्ष पर है"
+       },
+       {
+        "en": "It sits at the origin",
+        "hi": "यह मूल बिंदु पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An axis point is in no quadrant.",
+        "hi": "अक्ष का बिंदु किसी चतुर्थांश में नहीं।"
+       },
+       {
+        "en": "Right: the second coordinate is zero, so it sits on x.",
+        "hi": "सही: दूसरा निर्देशांक शून्य, इसलिए वह x पर है।"
+       },
+       {
+        "en": "That needs the first coordinate zero.",
+        "hi": "उसके लिए पहला निर्देशांक शून्य चाहिए।"
+       },
+       {
+        "en": "That needs both zero.",
+        "hi": "उसके लिए दोनों शून्य चाहिए।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair sits in the fourth quadrant?",
+       "hi": "कौन-सी जोड़ी चौथे चतुर्थांश में बैठती है?"
+      },
+      "options": [
+       {
+        "en": "(+7, +3)",
+        "hi": "(+7, +3)"
+       },
+       {
+        "en": "(-7, +3)",
+        "hi": "(-7, +3)"
+       },
+       {
+        "en": "(+7, -3)",
+        "hi": "(+7, -3)"
+       },
+       {
+        "en": "(-7, -3)",
+        "hi": "(-7, -3)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is left and up.",
+        "hi": "वह बाएँ और ऊपर है।"
+       },
+       {
+        "en": "That is left and down.",
+        "hi": "वह बाएँ और नीचे है।"
+       },
+       {
+        "en": "Right: right and down is the fourth quadrant.",
+        "hi": "सही: दाएँ और नीचे चौथा चतुर्थांश।"
+       },
+       {
+        "en": "That is right and up.",
+        "hi": "वह दाएँ और ऊपर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does a point on an axis belong to no quadrant?",
+       "hi": "अक्ष पर बैठा बिंदु किसी चतुर्थांश का क्यों नहीं?"
+      },
+      "options": [
+       {
+        "en": "A coordinate is zero there",
+        "hi": "वहाँ एक निर्देशांक शून्य है"
+       },
+       {
+        "en": "Both coordinates are equal",
+        "hi": "वहाँ दोनों निर्देशांक बराबर"
+       },
+       {
+        "en": "The point is too far out",
+        "hi": "बिंदु बहुत दूर बैठता है"
+       },
+       {
+        "en": "The axes do not reach it",
+        "hi": "अक्ष वहाँ तक पहुँचते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a quadrant needs both coordinates non-zero.",
+        "hi": "सही: चतुर्थांश के लिए दोनों निर्देशांक शून्य-रहित चाहिए।"
+       },
+       {
+        "en": "Equal coordinates do sit in a quadrant.",
+        "hi": "बराबर निर्देशांक चतुर्थांश में बैठते हैं।"
+       },
+       {
+        "en": "Distance has no part in it.",
+        "hi": "दूरी का इसमें कोई हिस्सा नहीं।"
+       },
+       {
+        "en": "The axes run through every axis point.",
+        "hi": "अक्ष हर अक्ष-बिंदु से गुज़रते हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair sits in the second quadrant?",
+       "hi": "कौन-सी जोड़ी दूसरे चतुर्थांश में बैठती है?"
+      },
+      "options": [
+       {
+        "en": "(-5, -4)",
+        "hi": "(-5, -4)"
+       },
+       {
+        "en": "(+5, -4)",
+        "hi": "(+5, -4)"
+       },
+       {
+        "en": "(-5, +4)",
+        "hi": "(-5, +4)"
+       },
+       {
+        "en": "(+5, +4)",
+        "hi": "(+5, +4)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is left and down.",
+        "hi": "वह बाएँ और नीचे है।"
+       },
+       {
+        "en": "That is right and down.",
+        "hi": "वह दाएँ और नीचे है।"
+       },
+       {
+        "en": "Right: left and up is the second quadrant.",
+        "hi": "सही: बाएँ और ऊपर दूसरा चतुर्थांश।"
+       },
+       {
+        "en": "That is right and up.",
+        "hi": "वह दाएँ और ऊपर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "How far apart two points are",
+    "hi": "दो बिंदु कितने दूर हैं"
+   },
+   "short": {
+    "en": "The across and up differences are the legs of a right triangle, so the distance between the points is the square root of the sum of their squares.",
+    "hi": "आड़ा और सीधा अंतर समकोण त्रिभुज की भुजाएँ हैं, इसलिए बिंदुओं के बीच की दूरी उनके वर्गों के योग का वर्गमूल है।"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Find the distance between two points on a grid.",
+     "hi": "जाली पर दो बिंदुओं के बीच की दूरी निकालना।"
+    },
+    {
+     "en": "Say why the order of the points does not matter.",
+     "hi": "बताना कि बिंदुओं का क्रम क्यों नहीं बदलता।"
+    }
+   ],
+   "ncert": [
+    "1.4"
+   ],
+   "terms": [
+    {
+     "en": "distance",
+     "hi": "दूरी",
+     "gloss": {
+      "en": "the length of the straight slant between two points",
+      "hi": "दो बिंदुओं के बीच सीधी तिरछी रेखा की लंबाई"
+     }
+    },
+    {
+     "en": "difference",
+     "hi": "अंतर",
+     "gloss": {
+      "en": "how far apart two coordinates are",
+      "hi": "दो निर्देशांक कितने अलग हैं"
+     }
+    },
+    {
+     "en": "square root",
+     "hi": "वर्गमूल",
+     "gloss": {
+      "en": "the number that was squared to reach this one",
+      "hi": "जिस संख्या का वर्ग करने पर यह मिली"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A right triangle has legs 3 and 4. How long is the hypotenuse?",
+       "hi": "समकोण त्रिभुज की भुजाएँ 3 और 4 हैं। कर्ण कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "25 units",
+        "hi": "25 इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: nine plus sixteen is twenty-five, and its root is five.",
+        "hi": "सही: नौ और सोलह पच्चीस, जिसका मूल पाँच है।"
+       },
+       {
+        "en": "That adds the legs.",
+        "hi": "यह भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "That multiplies the legs.",
+        "hi": "यह भुजाएँ गुणा करता है।"
+       },
+       {
+        "en": "That is the square, not the root.",
+        "hi": "वह वर्ग है, मूल नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-r"
+     },
+     "from": {
+      "en": "Class 8 Pythagoras",
+      "hi": "Class 8 का पाइथागोरस"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A kite string runs from your hand to a point in the sky. You can measure how far across and how far up the kite is, but not the string.",
+      "hi": "पतंग की डोर आपके हाथ से आकाश के एक बिंदु तक जाती है। आप नाप सकते हैं कि पतंग कितनी दूर आड़ी और कितनी ऊपर है, पर डोर नहीं। डोर की लंबाई कैसे मिलेगी?"
+     },
+     "question": {
+      "en": "How do you get the string length?",
+      "hi": "पतंग की डोर आपके हाथ से आकाश के एक बिंदु तक जाती है। आप नाप सकते हैं कि पतंग कितनी दूर आड़ी और कितनी ऊपर है, पर डोर नहीं। डोर की लंबाई कैसे मिलेगी?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Take the square root of the two squares",
+      "hi": "दोनों वर्गों का योग, फिर वर्गमूल"
+     },
+     "plain": {
+      "en": "The across distance and the up distance are the legs of a right triangle, and the slant between the points is its hypotenuse. Square both differences, add them, and take the square root.",
+      "hi": "आड़ी दूरी और ऊपर की दूरी समकोण त्रिभुज की भुजाएँ हैं, और बिंदुओं के बीच की तिरछी रेखा कर्ण है। दोनों अंतरों का वर्ग करो, जोड़ो, और वर्गमूल लो।"
+     },
+     "body": [
+      {
+       "en": "The across leg is the difference of the x coordinates.",
+       "hi": "आड़ा पैर x निर्देशांकों का अंतर है।"
+      },
+      {
+       "en": "The up leg is the difference of the y coordinates.",
+       "hi": "सीधा पैर y निर्देशांकों का अंतर है।"
+      },
+      {
+       "en": "The order of the two points does not change the distance.",
+       "hi": "दोनों बिंदुओं का क्रम दूरी नहीं बदलता।"
+      },
+      {
+       "en": "A negative difference is squared, so its sign stops mattering.",
+       "hi": "ऋणात्मक अंतर का वर्ग होता है, इसलिए उसका चिह्न नहीं रहता।"
+      }
+     ],
+     "board": {
+      "en": "Distance between two points is the hypotenuse of the triangle their differences make.",
+      "hi": "दो बिंदुओं की दूरी उनके अंतरों से बने त्रिभुज का कर्ण है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two points and the slant between them",
+      "hi": "दो बिंदु और उनके बीच की तिरछी रेखा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"284\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"56\" y1=\"60\" x2=\"56\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"232\" x2=\"240\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"102\" y1=\"60\" x2=\"102\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"186\" x2=\"240\" y2=\"186\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"148\" y1=\"60\" x2=\"148\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"140\" x2=\"240\" y2=\"140\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"194\" y1=\"60\" x2=\"194\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"94\" x2=\"240\" y2=\"94\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"240\" y1=\"60\" x2=\"240\" y2=\"232\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"48\" x2=\"240\" y2=\"48\" stroke=\"#E7E1D6\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"232\" x2=\"240\" y2=\"232\" stroke=\"#1C1B1A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"56\" y1=\"232\" x2=\"56\" y2=\"60\" stroke=\"#1C1B1A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"102\" y1=\"186\" x2=\"240\" y2=\"186\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 3\"/><line x1=\"240\" y1=\"186\" x2=\"240\" y2=\"48\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 3\"/><line x1=\"102\" y1=\"186\" x2=\"240\" y2=\"48\" stroke=\"#E8702A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"102\" cy=\"186\" r=\"4.5\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><circle cx=\"240\" cy=\"48\" r=\"4.5\" fill=\"#E8702A\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"a\" x=\"88\" y=\"202\" font-size=\"13\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"b\" x=\"254\" y=\"42\" font-size=\"13\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><text data-t=\"dx\" x=\"171.0\" y=\"203\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"dy\" x=\"255\" y=\"117.0\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"d\" x=\"145.0\" y=\"105.0\" font-size=\"13\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"268\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "The distance is the hypotenuse",
+       "hi": "दूरी कर्ण है"
+      },
+      "a": {
+       "en": "A",
+       "hi": "A"
+      },
+      "b": {
+       "en": "B",
+       "hi": "B"
+      },
+      "dx": {
+       "en": "3",
+       "hi": "3"
+      },
+      "dy": {
+       "en": "3",
+       "hi": "3"
+      },
+      "d": {
+       "en": "d",
+       "hi": "d"
+      },
+      "note": {
+       "en": "each difference is squared, then the square root",
+       "hi": "हर अंतर का वर्ग, फिर वर्गमूल"
+      }
+     },
+     "caption": {
+      "en": "A grid with point A one square right and one up, point B four squares right and four up, a dashed path three across and three up from A, and a solid slant from A to B labelled d.",
+      "hi": "जाली पर बिंदु A एक ख़ाना दाएँ और एक ऊपर, बिंदु B चार ख़ाने दाएँ और चार ऊपर, A से तीन आड़ा और तीन सीधा टूटा रास्ता, और A से B तक ठोस तिरछी रेखा जिस पर d लिखा है।"
+     },
+     "alt": {
+      "en": "A grid with two axes, an orange slant from A at one right and one up to B at four right and four up, dashed teal legs of three across and three up meeting at a right angle, the legs marked 3 and 3, the slant marked d, and a note that you count across, count up, then take the slant.",
+      "hi": "जाली पर दो अक्ष, A से B तक नारंगी तिरछी रेखा, तीन आड़ा और तीन सीधा हरे टूटे पैर समकोण पर मिलते हैं, पैरों पर 3 और 3, तिरछी पर d, और नीचे बात कि आड़ा गिनो, सीधा गिनो, फिर तिरछी लो।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch01-distance",
+     "before": {
+      "en": "Plot two points, build the right triangle, and measure the slant.",
+      "hi": "दो बिंदु लगाओ, समकोण त्रिभुज बनाओ, और तिरछी रेखा नापो।"
+     },
+     "after": {
+      "en": "The slant always came out longer than either leg and shorter than their sum.",
+      "hi": "तिरछी रेखा हर बार किसी भी पैर से लंबी और उनके योग से छोटी निकली।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "How far is (1, 2) from (4, 6)?",
+      "hi": "(1, 2) से (4, 6) कितनी दूर है?"
+     },
+     "steps": [
+      {
+       "en": "The x difference is 3 and the y difference is 4.",
+       "hi": "x का अंतर 3 और y का अंतर 4 है।"
+      },
+      {
+       "en": "Three squared is 9 and four squared is 16.",
+       "hi": "तीन का वर्ग 9 और चार का वर्ग 16।"
+      },
+      {
+       "en": "Nine plus sixteen is 25, and its root is 5.",
+       "hi": "नौ और सोलह पच्चीस, और उसका मूल 5।"
+      }
+     ],
+     "answer": {
+      "en": "The distance is 5.",
+      "hi": "दूरी 5 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "How far apart are the points (0, 0) and (6, 8)?",
+       "hi": "बिंदु (0, 0) और (6, 8) कितने दूर हैं?"
+      },
+      "shown": [
+       {
+        "en": "The differences are 6 and 8.",
+        "hi": "अंतर 6 और 8 हैं।"
+       },
+       {
+        "en": "Thirty-six plus sixty-four is one hundred.",
+        "hi": "छत्तीस और चौंसठ मिलकर सौ।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How far apart are (0, 0) and (6, 8)?",
+        "hi": "(0, 0) और (6, 8) कितने दूर हैं?"
+       },
+       "options": [
+        {
+         "en": "14 units",
+         "hi": "14 इकाई"
+        },
+        {
+         "en": "48 units",
+         "hi": "48 इकाई"
+        },
+        {
+         "en": "7 units",
+         "hi": "7 इकाई"
+        },
+        {
+         "en": "10 units",
+         "hi": "10 इकाई"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That adds the differences.",
+         "hi": "यह अंतर जोड़ता है।"
+        },
+        {
+         "en": "That multiplies them.",
+         "hi": "यह उन्हें गुणा करता है।"
+        },
+        {
+         "en": "That is the difference of the differences.",
+         "hi": "वह अंतरों का अंतर है।"
+        },
+        {
+         "en": "Right: thirty-six plus sixty-four is a hundred, and its root is ten.",
+         "hi": "सही: छत्तीस और चौंसठ सौ, और उसका मूल दस।"
+        }
+       ],
+       "comp": false,
+       "id": "t04-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far apart are (0, 0) and (3, 4)?",
+       "hi": "(0, 0) और (3, 4) कितने दूर हैं?"
+      },
+      "options": [
+       {
+        "en": "25 units",
+        "hi": "25 इकाई"
+       },
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the square, not the root.",
+        "hi": "वह वर्ग है, मूल नहीं।"
+       },
+       {
+        "en": "Right: nine plus sixteen is twenty-five, and its root is five.",
+        "hi": "सही: नौ और सोलह पच्चीस, और उसका मूल पाँच।"
+       },
+       {
+        "en": "That adds the legs.",
+        "hi": "यह भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "That multiplies the legs.",
+        "hi": "यह भुजाएँ गुणा करता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-g"
+     },
+     "hint": {
+      "en": "Square each difference, add the squares, then take the root.",
+      "hi": "हर अंतर का वर्ग करो, जोड़ो, फिर मूल लो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The distance between two points is the sum of their differences.",
+      "hi": "दो बिंदुओं की दूरी उनके अंतरों का योग है।"
+     },
+     "right": {
+      "en": "The distance is the square root of the sum of the squared differences.",
+      "hi": "दूरी अंतरों के वर्गों के योग का वर्गमूल है।"
+     },
+     "why": {
+      "en": "Adding the differences gives a path along the grid, which is longer than the slant.",
+      "hi": "अंतर जोड़ने से जाली पर रास्ता मिलता है, जो तिरछी रेखा से लंबा है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The distance is the root of the summed squares.",
+       "hi": "दूरी वर्गों के योग का मूल है।"
+      },
+      {
+       "en": "The differences may be negative, but their squares are not.",
+       "hi": "अंतर ऋणात्मक हो सकते हैं, उनके वर्ग नहीं।"
+      },
+      {
+       "en": "The slant is always shorter than the path along the grid.",
+       "hi": "तिरछी रेखा जाली के रास्ते से हमेशा छोटी है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Count across, count up, square both, add, and take the root: the slant between the points is the hypotenuse of the triangle their differences make.",
+      "hi": "आड़ा गिनो, सीधा गिनो, दोनों का वर्ग करो, जोड़ो, मूल लो: बिंदुओं के बीच की तिरछी रेखा उनके अंतरों से बने त्रिभुज का कर्ण है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Every place in the town has a name made of two numbers, and the straight way between any two of them is the root of the squares of their differences.",
+      "hi": "क़स्बे की हर जगह का नाम दो संख्याओं से बनता है, और किन्हीं दो के बीच सीधा रास्ता उनके अंतरों के वर्गों का मूल है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is (0, 0) from (3, 4)?",
+       "hi": "(0, 0) से (3, 4) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "25 units",
+        "hi": "25 इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: nine plus sixteen is twenty-five, and its root is five.",
+        "hi": "सही: नौ और सोलह पच्चीस, और उसका मूल पाँच।"
+       },
+       {
+        "en": "That adds the legs.",
+        "hi": "यह भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "That multiplies the legs.",
+        "hi": "यह भुजाएँ गुणा करता है।"
+       },
+       {
+        "en": "That is the square, not the root.",
+        "hi": "वह वर्ग है, मूल नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is the point (6, 8) from the origin?",
+       "hi": "मूल बिंदु से बिंदु (6, 8) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "48 units",
+        "hi": "48 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "10 units",
+        "hi": "10 इकाई"
+       },
+       {
+        "en": "14 units",
+        "hi": "14 इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies them.",
+        "hi": "यह उन्हें गुणा करता है।"
+       },
+       {
+        "en": "That is the difference of the differences.",
+        "hi": "वह अंतरों का अंतर है।"
+       },
+       {
+        "en": "Right: thirty-six plus sixty-four is a hundred, and its root is ten.",
+        "hi": "सही: छत्तीस और चौंसठ सौ, और उसका मूल दस।"
+       },
+       {
+        "en": "That adds the differences.",
+        "hi": "यह अंतर जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is (0, 0) from (5, 12)?",
+       "hi": "(0, 0) से (5, 12) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "13 units",
+        "hi": "13 इकाई"
+       },
+       {
+        "en": "17 units",
+        "hi": "17 इकाई"
+       },
+       {
+        "en": "60 units",
+        "hi": "60 इकाई"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the difference of the differences.",
+        "hi": "वह अंतरों का अंतर है।"
+       },
+       {
+        "en": "Right: twenty-five plus a hundred and forty-four is a hundred and sixty-nine, root thirteen.",
+        "hi": "सही: पच्चीस और एक सौ चवालीस मिलकर एक सौ उनहत्तर, मूल तेरह।"
+       },
+       {
+        "en": "That adds the differences.",
+        "hi": "यह अंतर जोड़ता है।"
+       },
+       {
+        "en": "That multiplies them.",
+        "hi": "यह उन्हें गुणा करता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do you do with the two differences before the root?",
+       "hi": "मूल लेने से पहले दोनों अंतरों का क्या करते हैं?"
+      },
+      "options": [
+       {
+        "en": "Add them and double it",
+        "hi": "जोड़कर उसे दोगुना करें"
+       },
+       {
+        "en": "Multiply them together",
+        "hi": "दोनों को गुणा कर देते"
+       },
+       {
+        "en": "Subtract the smaller one",
+        "hi": "छोटे वाले को घटा देते"
+       },
+       {
+        "en": "Square each and add them",
+        "hi": "हर एक का वर्ग कर जोड़ो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Doubling gives twice the path.",
+        "hi": "दोगुना करने से रास्ता दुगना मिलता।"
+       },
+       {
+        "en": "A product is not a sum of squares.",
+        "hi": "गुणनफल वर्गों का योग नहीं।"
+       },
+       {
+        "en": "Subtracting loses the leg.",
+        "hi": "घटाने से एक पैर खो जाता।"
+       },
+       {
+        "en": "Right: the squares are the two legs squared.",
+        "hi": "सही: वर्ग दोनों पैरों के वर्ग हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is (1, 1) from (4, 5)?",
+       "hi": "(1, 1) से (4, 5) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "25 units",
+        "hi": "25 इकाई"
+       },
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds the legs.",
+        "hi": "यह भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "That multiplies the legs.",
+        "hi": "यह भुजाएँ गुणा करता है।"
+       },
+       {
+        "en": "That is the square, not the root.",
+        "hi": "वह वर्ग है, मूल नहीं।"
+       },
+       {
+        "en": "Right: nine plus sixteen is twenty-five, and its root is five.",
+        "hi": "सही: नौ और सोलह पच्चीस, और उसका मूल पाँच।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is (2, 3) from (2, 7)?",
+       "hi": "(2, 3) से (2, 7) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "10 units",
+        "hi": "10 इकाई"
+       },
+       {
+        "en": "16 units",
+        "hi": "16 इकाई"
+       },
+       {
+        "en": "4 units",
+        "hi": "4 इकाई"
+       },
+       {
+        "en": "6 units",
+        "hi": "6 इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the differences.",
+        "hi": "यह अंतर जोड़ता है।"
+       },
+       {
+        "en": "That squares the difference and stops.",
+        "hi": "वह अंतर का वर्ग करके रुक जाता है।"
+       },
+       {
+        "en": "Right: the x difference is zero, so the distance is the y difference, four.",
+        "hi": "सही: x का अंतर शून्य, इसलिए दूरी y का अंतर, चार।"
+       },
+       {
+        "en": "That adds the two y values.",
+        "hi": "यह दोनों y जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does the order of the two points not change the distance?",
+       "hi": "दोनों बिंदुओं का क्रम दूरी क्यों नहीं बदलता?"
+      },
+      "options": [
+       {
+        "en": "Squares drop the signs",
+        "hi": "वर्ग चिह्न मिटा देते"
+       },
+       {
+        "en": "The sum keeps its sign",
+        "hi": "योग अपना चिह्न रखता"
+       },
+       {
+        "en": "The axes are fixed here",
+        "hi": "अक्ष यहाँ स्थिर रहते"
+       },
+       {
+        "en": "The points never move",
+        "hi": "बिंदु कभी नहीं हिलते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a squared difference is positive either way.",
+        "hi": "सही: अंतर का वर्ग दोनों ओर धनात्मक है।"
+       },
+       {
+        "en": "The sum would flip sign.",
+        "hi": "योग का चिह्न बदल जाता।"
+       },
+       {
+        "en": "The axes have no part in it.",
+        "hi": "अक्षों का इसमें हिस्सा नहीं।"
+       },
+       {
+        "en": "The points are given, not moving.",
+        "hi": "बिंदु दिए हैं, हिलते नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How far is (0, 0) from (1, 1)?",
+       "hi": "(0, 0) से (1, 1) कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "√8",
+        "hi": "√8"
+       },
+       {
+        "en": "√2",
+        "hi": "√2"
+       },
+       {
+        "en": "√4",
+        "hi": "√4"
+       },
+       {
+        "en": "√1",
+        "hi": "√1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That doubles the sum.",
+        "hi": "वह योग दोगुना करता है।"
+       },
+       {
+        "en": "Right: one plus one is two, and the root stays under the sign.",
+        "hi": "सही: एक और एक दो, मूल चिह्न के नीचे रहता है।"
+       },
+       {
+        "en": "That root comes out a whole number.",
+        "hi": "वह मूल पूर्ण संख्या बनता है।"
+       },
+       {
+        "en": "That forgets the second square.",
+        "hi": "वह दूसरा वर्ग भूलता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A pair (3, 5) means three steps along x and five along y. Which pair means three along y and five along x?",
+     "hi": "जोड़ी (3, 5) का अर्थ है x पर तीन कदम और y पर पाँच। कौन-सी जोड़ी y पर तीन और x पर पाँच कहती है?"
+    },
+    "options": [
+     {
+      "en": "(-3, 5)",
+      "hi": "(-3, 5)"
+     },
+     {
+      "en": "(3, -5)",
+      "hi": "(3, -5)"
+     },
+     {
+      "en": "(5, 3)",
+      "hi": "(5, 3)"
+     },
+     {
+      "en": "(3, 5)",
+      "hi": "(3, 5)"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "A minus sign is not asked for.",
+      "hi": "ऋण चिह्न नहीं माँगा गया।"
+     },
+     {
+      "en": "A minus sign is not asked for.",
+      "hi": "ऋण चिह्न नहीं माँगा गया।"
+     },
+     {
+      "en": "Right: the first number always counts along x.",
+      "hi": "सही: पहली संख्या हमेशा x पर गिनती है।"
+     },
+     {
+      "en": "That is the pair given.",
+      "hi": "वह दी हुई जोड़ी है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which of these pairs belongs in the third quadrant?",
+     "hi": "इनमें से कौन-सी जोड़ी तीसरे चतुर्थांश की है?"
+    },
+    "options": [
+     {
+      "en": "(+2, -4)",
+      "hi": "(+2, -4)"
+     },
+     {
+      "en": "(-2, +4)",
+      "hi": "(-2, +4)"
+     },
+     {
+      "en": "(+2, +4)",
+      "hi": "(+2, +4)"
+     },
+     {
+      "en": "(-2, -4)",
+      "hi": "(-2, -4)"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is right and down.",
+      "hi": "वह दाएँ और नीचे है।"
+     },
+     {
+      "en": "That is left and up.",
+      "hi": "वह बाएँ और ऊपर है।"
+     },
+     {
+      "en": "That is right and up.",
+      "hi": "वह दाएँ और ऊपर है।"
+     },
+     {
+      "en": "Right: left and down is the third quadrant.",
+      "hi": "सही: बाएँ और नीचे तीसरा चतुर्थांश।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "One square on a plan stands for 4 metres. How long is a wall of 6 squares?",
+     "hi": "प्लान का एक ख़ाना 4 मीटर का है। 6 ख़ानों की दीवार कितनी लंबी है?"
+    },
+    "options": [
+     {
+      "en": "28 metres",
+      "hi": "28 मीटर"
+     },
+     {
+      "en": "24 metres",
+      "hi": "24 मीटर"
+     },
+     {
+      "en": "10 metres",
+      "hi": "10 मीटर"
+     },
+     {
+      "en": "18 metres",
+      "hi": "18 मीटर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is seven squares.",
+      "hi": "वह सात ख़ाने हैं।"
+     },
+     {
+      "en": "Right: six times four is twenty-four.",
+      "hi": "सही: छह गुणा चार चौबीस।"
+     },
+     {
+      "en": "That adds four and six.",
+      "hi": "यह चार और छह जोड़ता है।"
+     },
+     {
+      "en": "That is four and a half squares.",
+      "hi": "वह साढ़े चार ख़ाने हैं।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How far is (0, 0) from (9, 12)?",
+     "hi": "(0, 0) से (9, 12) कितनी दूर है?"
+    },
+    "options": [
+     {
+      "en": "15 units",
+      "hi": "15 इकाई"
+     },
+     {
+      "en": "21 units",
+      "hi": "21 इकाई"
+     },
+     {
+      "en": "13 units",
+      "hi": "13 इकाई"
+     },
+     {
+      "en": "25 units",
+      "hi": "25 इकाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: eighty-one plus a hundred and forty-four is two hundred and twenty-five, root fifteen.",
+      "hi": "सही: इक्यासी और एक सौ चवालीस मिलकर दो सौ पच्चीस, मूल पंद्रह।"
+     },
+     {
+      "en": "That adds the differences.",
+      "hi": "यह अंतर जोड़ता है।"
+     },
+     {
+      "en": "That is the difference of the differences.",
+      "hi": "वह अंतरों का अंतर है।"
+     },
+     {
+      "en": "That squares the sum and stops.",
+      "hi": "वह योग का वर्ग करके रुक जाता है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How far is (0, 0) from (8, 6)?",
+     "hi": "(0, 0) से (8, 6) कितनी दूर है?"
+    },
+    "options": [
+     {
+      "en": "12 units",
+      "hi": "12 इकाई"
+     },
+     {
+      "en": "10 units",
+      "hi": "10 इकाई"
+     },
+     {
+      "en": "14 units",
+      "hi": "14 इकाई"
+     },
+     {
+      "en": "7 units",
+      "hi": "7 इकाई"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That multiplies them.",
+      "hi": "यह उन्हें गुणा करता है।"
+     },
+     {
+      "en": "Right: sixty-four plus thirty-six is a hundred, and its root is ten.",
+      "hi": "सही: चौंसठ और छत्तीस सौ, और उसका मूल दस।"
+     },
+     {
+      "en": "That adds the differences.",
+      "hi": "यह अंतर जोड़ता है।"
+     },
+     {
+      "en": "That is the difference of the differences.",
+      "hi": "वह अंतरों का अंतर है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "One square on a plan stands for 3 metres. How long is a wall of 7 squares?",
+     "hi": "प्लान का एक ख़ाना 3 मीटर का है। 7 ख़ानों की दीवार कितनी लंबी है?"
+    },
+    "options": [
+     {
+      "en": "10 metres",
+      "hi": "10 मीटर"
+     },
+     {
+      "en": "18 metres",
+      "hi": "18 मीटर"
+     },
+     {
+      "en": "24 metres",
+      "hi": "24 मीटर"
+     },
+     {
+      "en": "21 metres",
+      "hi": "21 मीटर"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That adds three and seven.",
+      "hi": "यह तीन और सात जोड़ता है।"
+     },
+     {
+      "en": "That is six squares.",
+      "hi": "वह छह ख़ाने हैं।"
+     },
+     {
+      "en": "That is eight squares.",
+      "hi": "वह आठ ख़ाने हैं।"
+     },
+     {
+      "en": "Right: seven times three is twenty-one.",
+      "hi": "सही: सात गुणा तीन इक्कीस।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How far apart are (1, 1) and (4, 5)?",
+     "hi": "(1, 1) और (4, 5) कितने दूर हैं?"
+    },
+    "options": [
+     {
+      "en": "5 units",
+      "hi": "5 इकाई"
+     },
+     {
+      "en": "7 units",
+      "hi": "7 इकाई"
+     },
+     {
+      "en": "12 units",
+      "hi": "12 इकाई"
+     },
+     {
+      "en": "25 units",
+      "hi": "25 इकाई"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: nine plus sixteen is twenty-five, and its root is five.",
+      "hi": "सही: नौ और सोलह पच्चीस, और उसका मूल पाँच।"
+     },
+     {
+      "en": "That adds the legs.",
+      "hi": "यह भुजाएँ जोड़ता है।"
+     },
+     {
+      "en": "That multiplies the legs.",
+      "hi": "यह भुजाएँ गुणा करता है।"
+     },
+     {
+      "en": "That is the square, not the root.",
+      "hi": "वह वर्ग है, मूल नहीं।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q7"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "The x axis runs flat and the y axis stands up.",
+     "hi": "x अक्ष सपाट चलता है और y अक्ष खड़ा रहता है।"
+    },
+    "reason": {
+     "en": "A pair names a point by counting along each axis in turn.",
+     "hi": "जोड़ी हर अक्ष पर बारी-बारी गिनकर बिंदु का नाम रखती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: two axes and a pair name every place on the sheet.",
+      "hi": "सही: दो अक्ष और एक जोड़ी पन्ने की हर जगह का नाम रखते हैं।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "A point with one coordinate zero lies on an axis.",
+     "hi": "जिस बिंदु का एक निर्देशांक शून्य है, वह अक्ष पर है।"
+    },
+    "reason": {
+     "en": "Such a point belongs to no quadrant.",
+     "hi": "वह बिंदु किसी चतुर्थांश का नहीं है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: a quadrant needs both coordinates away from zero.",
+      "hi": "सही: चतुर्थांश के लिए दोनों निर्देशांक शून्य से हटे चाहिए।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The distance between two points uses the squares of the differences.",
+     "hi": "दो बिंदुओं की दूरी अंतरों के वर्गों पर टिकी है।"
+    },
+    "reason": {
+     "en": "The order of the two points does not change the distance.",
+     "hi": "दोनों बिंदुओं का क्रम दूरी नहीं बदलता।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: a square wipes out the sign of the difference.",
+      "hi": "सही: वर्ग अंतर का चिह्न मिटा देता है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "A plan keeps every length in proportion.",
+     "hi": "प्लान हर लंबाई का अनुपात रखता है।"
+    },
+    "reason": {
+     "en": "A plan can be read with a ruler and turned back into the room.",
+     "hi": "प्लान को पैमाने से पढ़कर कमरे में बदला जा सकता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: one factor for every length is what makes reading back possible.",
+      "hi": "सही: हर लंबाई के लिए एक ही गुणक पढ़ना संभव बनाता है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school draws a plan of its ground on a grid where one square stands for 2 metres. A classroom is drawn 4 squares by 3, and a corridor 7 squares long.",
+     "hi": "स्कूल अपने मैदान का प्लान ऐसी जाली पर बनाता है जिसमें एक ख़ाना 2 मीटर का है। एक कमरा 4 गुणा 3 ख़ानों का बनाया गया, और गलियारा 7 ख़ाने लंबा।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How long is the classroom in metres?",
+       "hi": "कमरा कितने मीटर लंबा है?"
+      },
+      "options": [
+       {
+        "en": "6 metres",
+        "hi": "6 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "8 metres",
+        "hi": "8 मीटर"
+       },
+       {
+        "en": "4 metres",
+        "hi": "4 मीटर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is three squares.",
+        "hi": "वह तीन ख़ाने हैं।"
+       },
+       {
+        "en": "That is six squares.",
+        "hi": "वह छह ख़ाने हैं।"
+       },
+       {
+        "en": "Right: four squares at two metres each.",
+        "hi": "सही: चार ख़ाने, हर एक दो मीटर।"
+       },
+       {
+        "en": "That is the count of squares.",
+        "hi": "वह ख़ानों की गिनती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How long is the corridor in metres?",
+       "hi": "गलियारा कितने मीटर लंबा है?"
+      },
+      "options": [
+       {
+        "en": "7 metres",
+        "hi": "7 मीटर"
+       },
+       {
+        "en": "9 metres",
+        "hi": "9 मीटर"
+       },
+       {
+        "en": "12 metres",
+        "hi": "12 मीटर"
+       },
+       {
+        "en": "14 metres",
+        "hi": "14 मीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the count of squares.",
+        "hi": "वह ख़ानों की गिनती है।"
+       },
+       {
+        "en": "That adds two to seven.",
+        "hi": "यह सात में दो जोड़ता है।"
+       },
+       {
+        "en": "That is six squares.",
+        "hi": "वह छह ख़ाने हैं।"
+       },
+       {
+        "en": "Right: seven squares at two metres each.",
+        "hi": "सही: सात ख़ाने, हर एक दो मीटर।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the classroom floor area in square metres?",
+       "hi": "कमरे के फ़र्श का क्षेत्रफल कितने वर्ग मीटर है?"
+      },
+      "options": [
+       {
+        "en": "24 square metres",
+        "hi": "24 वर्ग मीटर"
+       },
+       {
+        "en": "48 square metres",
+        "hi": "48 वर्ग मीटर"
+       },
+       {
+        "en": "12 square metres",
+        "hi": "12 वर्ग मीटर"
+       },
+       {
+        "en": "96 square metres",
+        "hi": "96 वर्ग मीटर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the perimeter, not the area.",
+        "hi": "वह परिमाप है, क्षेत्रफल नहीं।"
+       },
+       {
+        "en": "Right: eight metres by six metres is forty-eight.",
+        "hi": "सही: आठ मीटर गुणा छह मीटर अड़तालीस है।"
+       },
+       {
+        "en": "That is the number of squares.",
+        "hi": "वह ख़ानों की संख्या है।"
+       },
+       {
+        "en": "That doubles each side, which doubles the area to ninety-six, but the plan is not doubled.",
+        "hi": "वह हर भुजा दोगुनी कर देता है, जिससे क्षेत्रफल छियानवे हो जाता है, पर प्लान दोगुना नहीं है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the plan were redrawn at one square for four metres, how many squares long would the corridor be?",
+       "hi": "यदि प्लान एक ख़ाना चार मीटर पर बने, तो गलियारा कितने ख़ानों का होगा?"
+      },
+      "options": [
+       {
+        "en": "14 squares",
+        "hi": "14 ख़ाने"
+       },
+       {
+        "en": "2 squares",
+        "hi": "2 ख़ाने"
+       },
+       {
+        "en": "4 squares",
+        "hi": "4 ख़ाने"
+       },
+       {
+        "en": "7 squares",
+        "hi": "7 ख़ाने"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the metres of the corridor.",
+        "hi": "वह गलियारे के मीटर हैं।"
+       },
+       {
+        "en": "That is two squares, too few.",
+        "hi": "वह दो ख़ाने, बहुत कम।"
+       },
+       {
+        "en": "Right: fourteen metres at four metres a square is three and a half, so four squares are needed to hold it.",
+        "hi": "सही: चौदह मीटर, हर ख़ाना चार मीटर, तो साढ़े तीन ख़ाने, यानी चार।"
+       },
+       {
+        "en": "That is the old count of squares.",
+        "hi": "वह पुरानी ख़ानों की गिनती है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A gardener marks two beds on a grid: bed A at (1, 2) and bed B at (4, 6), one square being one metre.",
+     "hi": "माली जाली पर दो क्यारियाँ लगाता है: क्यारी A (1, 2) पर और क्यारी B (4, 6) पर, एक ख़ाना एक मीटर।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How far apart are the two beds along x?",
+       "hi": "दोनों क्यारियाँ x पर कितनी दूर हैं?"
+      },
+      "options": [
+       {
+        "en": "3 units",
+        "hi": "3 इकाई"
+       },
+       {
+        "en": "4 units",
+        "hi": "4 इकाई"
+       },
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "6 units",
+        "hi": "6 इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: four take away one is three.",
+        "hi": "सही: चार में से एक घटाओ, तीन।"
+       },
+       {
+        "en": "That is the y difference.",
+        "hi": "वह y का अंतर है।"
+       },
+       {
+        "en": "That is the distance itself.",
+        "hi": "वह दूरी ही है।"
+       },
+       {
+        "en": "That adds the two x values.",
+        "hi": "यह दोनों x जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How far apart are they along y?",
+       "hi": "वे y पर कितनी दूर हैं?"
+      },
+      "options": [
+       {
+        "en": "6 units",
+        "hi": "6 इकाई"
+       },
+       {
+        "en": "8 units",
+        "hi": "8 इकाई"
+       },
+       {
+        "en": "4 units",
+        "hi": "4 इकाई"
+       },
+       {
+        "en": "3 units",
+        "hi": "3 इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the two y values.",
+        "hi": "यह दोनों y जोड़ता है।"
+       },
+       {
+        "en": "That doubles the difference.",
+        "hi": "वह अंतर का दोगुना है।"
+       },
+       {
+        "en": "Right: six take away two is four.",
+        "hi": "सही: छह में से दो घटाओ, चार।"
+       },
+       {
+        "en": "That is the x difference.",
+        "hi": "वह x का अंतर है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the straight distance between them?",
+       "hi": "उनके बीच सीधी दूरी कितनी है?"
+      },
+      "options": [
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "25 units",
+        "hi": "25 इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: nine plus sixteen is twenty-five, root five.",
+        "hi": "सही: नौ और सोलह पच्चीस, मूल पाँच।"
+       },
+       {
+        "en": "That adds the differences.",
+        "hi": "यह अंतर जोड़ता है।"
+       },
+       {
+        "en": "That multiplies them.",
+        "hi": "यह उन्हें गुणा करता है।"
+       },
+       {
+        "en": "That is the square, not the root.",
+        "hi": "वह वर्ग है, मूल नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which quadrant holds bed B?",
+       "hi": "क्यारी B किस चतुर्थांश में है?"
+      },
+      "options": [
+       {
+        "en": "(-4, +6)",
+        "hi": "(-4, +6)"
+       },
+       {
+        "en": "(-4, -6)",
+        "hi": "(-4, -6)"
+       },
+       {
+        "en": "(+4, -6)",
+        "hi": "(+4, -6)"
+       },
+       {
+        "en": "(+4, +6)",
+        "hi": "(+4, +6)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That needs a negative x.",
+        "hi": "उसके लिए x ऋणात्मक चाहिए।"
+       },
+       {
+        "en": "That needs both negative.",
+        "hi": "उसके लिए दोनों ऋणात्मक चाहिए।"
+       },
+       {
+        "en": "That needs a negative y.",
+        "hi": "उसके लिए y ऋणात्मक चाहिए।"
+       },
+       {
+        "en": "Right: both coordinates are positive.",
+        "hi": "सही: दोनों निर्देशांक धनात्मक हैं।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A town names each house by a pair of numbers: the street count along one road and the house count up a lane. A new lane is opened and the numbers are given out again.",
+     "hi": "एक क़स्बा हर घर का नाम संख्याओं की जोड़ी से रखता है: एक सड़क पर गिनती और गली में घर की गिनती। नई गली खुलने पर संख्याएँ फिर बाँटी जाती हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the first number of a house pair count?",
+       "hi": "घर की जोड़ी का पहला अंक क्या गिनता है?"
+      },
+      "options": [
+       {
+        "en": "People in one house",
+        "hi": "घर के लोग ही"
+       },
+       {
+        "en": "Steps along the road",
+        "hi": "सड़क पर कदम"
+       },
+       {
+        "en": "Steps up the long lane",
+        "hi": "गली में कदम"
+       },
+       {
+        "en": "Houses in this town",
+        "hi": "क़स्बे के घर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "People are not on the grid.",
+        "hi": "लोग जाली पर नहीं हैं।"
+       },
+       {
+        "en": "Right: the first number counts along the first line.",
+        "hi": "सही: पहला अंक पहली रेखा पर गिनता है।"
+       },
+       {
+        "en": "That is the second number.",
+        "hi": "वह दूसरा अंक है।"
+       },
+       {
+        "en": "That is not a pair count.",
+        "hi": "वह जोड़ी की गिनती नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Two houses at (3, 4) and (3, 9) are how far apart along the lane?",
+       "hi": "(3, 4) और (3, 9) पर बने दो घर गली में कितनी दूर हैं?"
+      },
+      "options": [
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "6 units",
+        "hi": "6 इकाई"
+       },
+       {
+        "en": "9 units",
+        "hi": "9 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: nine take away four is five.",
+        "hi": "सही: नौ में से चार घटाओ, पाँच।"
+       },
+       {
+        "en": "That adds the two lane counts.",
+        "hi": "यह दोनों गली-गिनतियाँ जोड़ता है।"
+       },
+       {
+        "en": "That is the larger count itself.",
+        "hi": "वह बड़ी गिनती है।"
+       },
+       {
+        "en": "That adds three to nine.",
+        "hi": "यह नौ में तीन जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why does a pair still work after the lane is renumbered?",
+       "hi": "गली के नए नंबरों के बाद भी जोड़ी क्यों चलती है?"
+      },
+      "options": [
+       {
+        "en": "The numbers stay quite small",
+        "hi": "संख्याएँ छोटी ही रहतीं"
+       },
+       {
+        "en": "The road stays flat all day",
+        "hi": "सड़क सपाट ही रहती है"
+       },
+       {
+        "en": "A pair is a rule, not a list",
+        "hi": "जोड़ी नियम, सूची नहीं"
+       },
+       {
+        "en": "The houses never move at all",
+        "hi": "घर कभी नहीं हिलते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Size is not the reason.",
+        "hi": "नाप वजह नहीं।"
+       },
+       {
+        "en": "Flatness is not the reason.",
+        "hi": "सपाटपन वजह नहीं।"
+       },
+       {
+        "en": "Right: the rule builds the name again for any house.",
+        "hi": "सही: नियम किसी भी घर का नाम फिर बना देता है।"
+       },
+       {
+        "en": "Houses are fixed, numbers are not.",
+        "hi": "घर स्थिर हैं, संख्याएँ नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A house sits at (0, 6). Where is it?",
+       "hi": "एक घर (0, 6) पर है। वह कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "It sits in quadrant one",
+        "hi": "यह पहले चतुर्थांश"
+       },
+       {
+        "en": "It sits on the lane axis",
+        "hi": "यह गली के अक्ष पर"
+       },
+       {
+        "en": "It sits on the road axis",
+        "hi": "यह सड़क अक्ष पर"
+       },
+       {
+        "en": "It sits at the origin",
+        "hi": "यह मूल बिंदु पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "An axis house is in no quadrant.",
+        "hi": "अक्ष का घर किसी चतुर्थांश में नहीं।"
+       },
+       {
+        "en": "Right: the road count is zero, so it sits on the lane line.",
+        "hi": "सही: सड़क की गिनती शून्य, इसलिए वह गली की रेखा पर है।"
+       },
+       {
+        "en": "That needs the lane count zero.",
+        "hi": "उसके लिए गली की गिनती शून्य चाहिए।"
+       },
+       {
+        "en": "That needs both zero.",
+        "hi": "उसके लिए दोनों शून्य चाहिए।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A kite flies with the hand at the origin of a grid where one square is one metre, and the kite at (5, 12).",
+     "hi": "पतंग ऐसी जाली पर उड़ती है जिसमें एक ख़ाना एक मीटर है, हाथ मूल बिंदु पर और पतंग (5, 12) पर।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How far across is the kite from the hand?",
+       "hi": "पतंग हाथ से कितनी आड़ी दूर है?"
+      },
+      "options": [
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       },
+       {
+        "en": "13 units",
+        "hi": "13 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the up distance.",
+        "hi": "वह ऊपर की दूरी है।"
+       },
+       {
+        "en": "That is the string length.",
+        "hi": "वह डोर की लंबाई है।"
+       },
+       {
+        "en": "That is the difference of the two.",
+        "hi": "वह दोनों का अंतर है।"
+       },
+       {
+        "en": "Right: the x coordinate is five.",
+        "hi": "सही: x निर्देशांक पाँच है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How far up is the kite?",
+       "hi": "पतंग कितनी ऊपर है?"
+      },
+      "options": [
+       {
+        "en": "5 units",
+        "hi": "5 इकाई"
+       },
+       {
+        "en": "13 units",
+        "hi": "13 इकाई"
+       },
+       {
+        "en": "17 units",
+        "hi": "17 इकाई"
+       },
+       {
+        "en": "12 units",
+        "hi": "12 इकाई"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the across distance.",
+        "hi": "वह आड़ी दूरी है।"
+       },
+       {
+        "en": "That is the string length.",
+        "hi": "वह डोर की लंबाई है।"
+       },
+       {
+        "en": "That adds the two coordinates.",
+        "hi": "यह दोनों निर्देशांक जोड़ता है।"
+       },
+       {
+        "en": "Right: the y coordinate is twelve.",
+        "hi": "सही: y निर्देशांक बारह है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How long is the string?",
+       "hi": "डोर कितनी लंबी है?"
+      },
+      "options": [
+       {
+        "en": "60 units",
+        "hi": "60 इकाई"
+       },
+       {
+        "en": "7 units",
+        "hi": "7 इकाई"
+       },
+       {
+        "en": "13 units",
+        "hi": "13 इकाई"
+       },
+       {
+        "en": "17 units",
+        "hi": "17 इकाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That multiplies them.",
+        "hi": "यह उन्हें गुणा करता है।"
+       },
+       {
+        "en": "That is their difference.",
+        "hi": "वह उनका अंतर है।"
+       },
+       {
+        "en": "Right: twenty-five plus a hundred and forty-four is a hundred and sixty-nine, root thirteen.",
+        "hi": "सही: पच्चीस और एक सौ चवालीस मिलकर एक सौ उनहत्तर, मूल तेरह।"
+       },
+       {
+        "en": "That adds the two distances.",
+        "hi": "यह दोनों दूरियाँ जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In which quadrant is the kite?",
+       "hi": "पतंग किस चतुर्थांश में है?"
+      },
+      "options": [
+       {
+        "en": "(+5, +12)",
+        "hi": "(+5, +12)"
+       },
+       {
+        "en": "(-5, +12)",
+        "hi": "(-5, +12)"
+       },
+       {
+        "en": "(-5, -12)",
+        "hi": "(-5, -12)"
+       },
+       {
+        "en": "(+5, -12)",
+        "hi": "(+5, -12)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: both coordinates are positive.",
+        "hi": "सही: दोनों निर्देशांक धनात्मक हैं।"
+       },
+       {
+        "en": "That needs a negative x.",
+        "hi": "उसके लिए x ऋणात्मक चाहिए।"
+       },
+       {
+        "en": "That needs both negative.",
+        "hi": "उसके लिए दोनों ऋणात्मक चाहिए।"
+       },
+       {
+        "en": "That needs a negative y.",
+        "hi": "उसके लिए y ऋणात्मक चाहिए।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A plan uses one square for two metres. A wall is nine squares long. Find the real length of the wall and say what the scale did to it.",
+     "hi": "प्लान में एक ख़ाना दो मीटर का है। दीवार नौ ख़ाने लंबी है। दीवार की असली लंबाई निकालो और बताओ पैमाने ने उसके साथ क्या किया।"
+    },
+    "model": {
+     "en": "Nine squares at two metres each give eighteen metres, so the scale shrank the real wall to a ninth of its squares' worth.",
+     "hi": "नौ ख़ाने, हर एक दो मीटर, अठारह मीटर, यानी पैमाने ने असली दीवार को छोटा करके ख़ानों में बाँटा।"
+    },
+    "rubric": [
+     {
+      "en": "Multiplies the square count by the scale.",
+      "hi": "ख़ानों की गिनती को पैमाने से गुणा करता है।"
+     },
+     {
+      "en": "States the real length with its unit.",
+      "hi": "असली लंबाई इकाई के साथ लिखता है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Name the quadrant or axis on which each of (2, -5), (-3, 0) and (-4, -1) lies.",
+     "hi": "बताओ (2, -5), (-3, 0) और (-4, -1) किस चतुर्थांश या अक्ष पर हैं।"
+    },
+    "model": {
+     "en": "(2, -5) is in the fourth quadrant, (-3, 0) is on the x axis, and (-4, -1) is in the third quadrant.",
+     "hi": "(2, -5) चौथे चतुर्थांश में, (-3, 0) x अक्ष पर, और (-4, -1) तीसरे चतुर्थांश में।"
+    },
+    "rubric": [
+     {
+      "en": "Reads the signs of both coordinates.",
+      "hi": "दोनों निर्देशांकों के चिह्न पढ़ता है।"
+     },
+     {
+      "en": "Spots the zero coordinate and names the axis.",
+      "hi": "शून्य निर्देशांक पहचानकर अक्ष बताता है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Find the distance between (2, 3) and (5, 7), showing each step.",
+     "hi": "(2, 3) और (5, 7) के बीच की दूरी निकालो, हर कदम दिखाते हुए।"
+    },
+    "model": {
+     "en": "The differences are 3 and 4, their squares are 9 and 16, the sum is 25, and the distance is 5.",
+     "hi": "अंतर 3 और 4 हैं, उनके वर्ग 9 और 16, योग 25, और दूरी 5 है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes both differences with the right sign or magnitude.",
+      "hi": "दोनों अंतर सही चिह्न या मान के साथ लिखता है।"
+     },
+     {
+      "en": "Squares, adds and takes the root in order.",
+      "hi": "वर्ग, योग और मूल क्रम से करता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A plan uses one square for five metres. A hall is six squares long and four squares wide. Find its real length, real width and real area.",
+     "hi": "प्लान में एक ख़ाना पाँच मीटर का है। हॉल छह ख़ाने लंबा और चार ख़ाने चौड़ा है। उसकी असली लंबाई, चौड़ाई और क्षेत्रफल निकालो।"
+    },
+    "model": {
+     "en": "The length is 30 metres, the width is 20 metres, and the area is 600 square metres.",
+     "hi": "लंबाई 30 मीटर, चौड़ाई 20 मीटर, और क्षेत्रफल 600 वर्ग मीटर है।"
+    },
+    "rubric": [
+     {
+      "en": "Multiplies both counts by the scale.",
+      "hi": "दोनों गिनतियों को पैमाने से गुणा करता है।"
+     },
+     {
+      "en": "Multiplies the real sides for the area.",
+      "hi": "क्षेत्रफल के लिए असली भुजाएँ गुणा करता है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "marks": 5,
+    "q": {
+     "en": "A school wants to place a water tank at the point (6, 8) on a grid where one square is one metre, with the tap at the origin. Find the length of pipe needed, explain why the two differences are squared before they are added, and say what happens to the answer if the tank is moved to (-6, -8).",
+     "hi": "एक स्कूल पानी की टंकी (6, 8) पर लगाना चाहता है, जहाँ एक ख़ाना एक मीटर है और नल मूल बिंदु पर है। ज़रूरी पाइप की लंबाई निकालो, बताओ कि दोनों अंतरों का वर्ग जोड़ने से पहले क्यों किया जाता है, और कहो कि टंकी (-6, -8) पर जाने से उत्तर पर क्या असर होगा।"
+    },
+    "model": {
+     "en": "The differences are 6 and 8, their squares are 36 and 64, the sum is 100, so the pipe is 10 metres. The squares are taken because distance does not care about direction, and squaring removes the sign of each difference before they are added; without it a negative difference would cancel part of a positive one. Moving the tank to (-6, -8) changes both signs, and because each difference is squared the distance stays 10 metres, though the point is now in the third quadrant.",
+     "hi": "अंतर 6 और 8 हैं, वर्ग 36 और 64, योग 100, इसलिए पाइप 10 मीटर। वर्ग इसलिए लेते हैं कि दूरी दिशा नहीं देखती, और वर्ग करने से हर अंतर का चिह्न हट जाता है; बिना उसके ऋणात्मक अंतर धनात्मक का कुछ हिस्सा काट देता। टंकी (-6, -8) पर जाने से दोनों चिह्न बदलते हैं, और हर अंतर का वर्ग होने से दूरी 10 मीटर ही रहती है, पर बिंदु अब तीसरे चतुर्थांश में है।"
+    },
+    "rubric": [
+     {
+      "en": "Uses the two differences 6 and 8 and squares them.",
+      "hi": "दोनों अंतर 6 और 8 लेकर उनका वर्ग करता है।"
+     },
+     {
+      "en": "Takes the root and gives the length with its unit.",
+      "hi": "मूल लेकर लंबाई इकाई के साथ देता है।"
+     },
+     {
+      "en": "Explains that squaring removes the sign of each difference.",
+      "hi": "बताता है कि वर्ग हर अंतर का चिह्न हटाता है।"
+     },
+     {
+      "en": "Shows that the moved point gives the same distance.",
+      "hi": "दिखाता है कि हिला हुआ बिंदु वही दूरी देता है।"
+     },
+     {
+      "en": "Names the quadrant of the moved point.",
+      "hi": "हिले हुए बिंदु का चतुर्थांश बताता है।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh101"
+ }
+}

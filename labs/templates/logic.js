@@ -29,12 +29,12 @@
       idea: T2('Like two switches side by side (in parallel): either one lights the bulb.', 'जैसे दो स्विच अगल-बगल (समांतर क्रम में): कोई भी एक बल्ब जला देता है।') },
     NOT: { f: (a) => 1 - a, n: 1, col: '#FF7A1A', ink: '#1E293B', name: T2('NOT gate', 'NOT गेट'), expr: 'A′',
       rule: T2('The output is the opposite of the input: 0 becomes 1 and 1 becomes 0.', 'आउटपुट इनपुट का उल्टा होता है: 0 से 1 और 1 से 0।'),
-      idea: T2('It is an inverter: it turns a signal upside down. It has only one input.', 'यह इनवर्टर है: संकेत को उलट देता है। इसमें केवल एक इनपुट होता है।') },
+      idea: T2('It is an inverter: it turns a signal upside down. It has only one input.', 'यह इनवर्टर है: संकेत को उलट देता है। इसमें सिर्फ़ एक इनपुट होता है।') },
     NAND: { f: (a, b) => 1 - (a & b), n: 2, col: '#8B3DFF', ink: '#FFFFFF', name: T2('NAND gate', 'NAND गेट'), expr: '(A · B)′',
-      rule: T2('NOT AND: the output is 0 only when both inputs are 1.', 'NOT AND: आउटपुट केवल तब 0 होता है जब दोनों इनपुट 1 हों।'),
-      idea: T2('NAND is a "universal gate": every other gate can be built from NAND gates alone.', 'NAND "सार्वत्रिक गेट" है: केवल NAND गेटों से बाकी सब गेट बनाए जा सकते हैं।') },
+      rule: T2('NOT AND: the output is 0 only when both inputs are 1.', 'NOT AND: आउटपुट सिर्फ़ तब 0 होता है जब दोनों इनपुट 1 हों।'),
+      idea: T2('NAND is a "universal gate": every other gate can be built from NAND gates alone.', 'NAND "सार्वत्रिक गेट" है: सिर्फ़ NAND गेटों से बाकी सब गेट बनाए जा सकते हैं।') },
     NOR: { f: (a, b) => 1 - (a | b), n: 2, col: '#14B8A6', ink: '#1E293B', name: T2('NOR gate', 'NOR गेट'), expr: '(A + B)′',
-      rule: T2('NOT OR: the output is 1 only when both inputs are 0.', 'NOT OR: आउटपुट केवल तब 1 होता है जब दोनों इनपुट 0 हों।'),
+      rule: T2('NOT OR: the output is 1 only when both inputs are 0.', 'NOT OR: आउटपुट सिर्फ़ तब 1 होता है जब दोनों इनपुट 0 हों।'),
       idea: T2('NOR is also a universal gate.', 'NOR भी सार्वत्रिक गेट है।') },
     XOR: { f: (a, b) => a ^ b, n: 2, col: '#FF6B57', ink: '#1E293B', name: T2('XOR gate', 'XOR गेट'), expr: 'A ⊕ B',
       rule: T2('The output is 1 when the two inputs are DIFFERENT.', 'दोनों इनपुट अलग-अलग हों, तब आउटपुट 1 होता है।'),
@@ -503,7 +503,7 @@
       else if (k === 'gate:AND') ctl.say(`AND: ${a[0]} · ${b[0]} = ${a[0] & b[0]}. ${api.t(G.AND.rule)}`);
     };
     ctl = Core(root, api, { view, act });
-    ctl.say(api.t(T2('Flip the switches and watch the sum and the carry.', 'स्विच पलटो और योग तथा हासिल देखो।')));
+    ctl.say(api.t(T2('Flip the switches and watch the sum and the carry.', 'स्विच पलटो और योग और हासिल देखो।')));
     return ctl;
   }
 

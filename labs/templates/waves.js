@@ -114,15 +114,15 @@
     { id: 'radio', lo: 0, hi: 3e9, c: '#F97316', n: T('Radio waves', 'रेडियो तरंगें'), lam: T('longer than 0.1 m', '0.1 m से लंबी'), src: T('Charges moving up and down in an antenna', 'ऐंटेना में ऊपर-नीचे चलते आवेश'), use: T('Radio, TV broadcasts and mobile phones', 'रेडियो, टीवी प्रसारण और मोबाइल फ़ोन') },
     { id: 'micro', lo: 3e9, hi: 3e11, c: '#EAB308', n: T('Microwaves', 'सूक्ष्म तरंगें'), lam: T('0.1 m to 1 mm', '0.1 m से 1 mm'), src: T('Special vacuum tubes (klystron, magnetron)', 'विशेष निर्वात नलिकाएँ (क्लाइस्ट्रॉन, मैग्नेट्रॉन)'), use: T('Radar, microwave ovens, satellite links', 'रडार, माइक्रोवेव ओवन, उपग्रह संचार') },
     { id: 'ir', lo: 3e11, hi: C / 700e-9, c: '#DC2626', n: T('Infrared', 'अवरक्त'), lam: T('1 mm to 700 nm', '1 mm से 700 nm'), src: T('Hot bodies and vibrating molecules', 'गर्म वस्तुएँ और कंपन करते अणु'), use: T('TV remotes, warmth from the Sun, night-vision cameras', 'टीवी रिमोट, सूर्य की गर्माहट, रात में देखने वाले कैमरे') },
-    { id: 'visible', lo: C / 700e-9, hi: C / 400e-9, c: '#22C55E', n: T('Visible light', 'दृश्य प्रकाश'), lam: T('700 nm to 400 nm', '700 nm से 400 nm'), src: T('The Sun, bulbs and other glowing hot things', 'सूर्य, बल्ब और दूसरी चमकती गर्म चीज़ें'), use: T('Seeing: the only band our eyes can detect', 'देखना: केवल इसी पट्टी को हमारी आँखें पहचानती हैं') },
+    { id: 'visible', lo: C / 700e-9, hi: C / 400e-9, c: '#22C55E', n: T('Visible light', 'दृश्य प्रकाश'), lam: T('700 nm to 400 nm', '700 nm से 400 nm'), src: T('The Sun, bulbs and other glowing hot things', 'सूर्य, बल्ब और दूसरी चमकती गर्म चीज़ें'), use: T('Seeing: the only band our eyes can detect', 'देखना: सिर्फ़ इसी पट्टी को हमारी आँखें पहचानती हैं') },
     { id: 'uv', lo: C / 400e-9, hi: 3e17, c: '#8B3DFF', n: T('Ultraviolet', 'पराबैंगनी'), lam: T('400 nm to 1 nm', '400 nm से 1 nm'), src: T('The Sun and special lamps', 'सूर्य और विशेष लैंप'), use: T('Killing germs in water; the ozone layer stops most of it', 'पानी के कीटाणु मारना; ओज़ोन परत इसका अधिकांश भाग रोक लेती है') },
     { id: 'xray', lo: 3e17, hi: 3e20, c: '#2563EB', n: T('X-rays', 'एक्स-किरणें'), lam: T('1 nm to 0.001 nm', '1 nm से 0.001 nm'), src: T('Fast electrons hitting a metal target', 'धातु के लक्ष्य से टकराते तेज़ इलेक्ट्रॉन'), use: T('Seeing bones in hospitals', 'अस्पताल में हड्डियाँ देखना') },
-    { id: 'gamma', lo: 3e20, hi: Infinity, c: '#0F766E', n: T('Gamma rays', 'गामा किरणें'), lam: T('shorter than 0.001 nm', '0.001 nm से छोटी'), src: T('Radioactive nuclei', 'रेडियोधर्मी नाभिक'), use: T('Treating cancer; keeping food fresh longer', 'कैंसर का इलाज; भोजन को अधिक समय तक ताज़ा रखना') },
+    { id: 'gamma', lo: 3e20, hi: Infinity, c: '#0F766E', n: T('Gamma rays', 'गामा किरणें'), lam: T('shorter than 0.001 nm', '0.001 nm से छोटी'), src: T('Radioactive nuclei', 'रेडियोधर्मी नाभिक'), use: T('Treating cancer; keeping food fresh longer', 'कैंसर का इलाज; खाने को ज़्यादा समय तक ताज़ा रखना') },
   ];
   const SND = [
     { id: 'infrasound', lo: 0, hi: 20, c: '#8B3DFF', n: T('Infrasound', 'अवश्रव्य ध्वनि'), lam: T('below 20 Hz', '20 Hz से कम'), src: T('Earthquakes, elephants, whales, rhinos', 'भूकंप, हाथी, व्हेल, गैंडे'), use: T('Too low for us to hear', 'इतनी नीची कि हम सुन नहीं सकते') },
     { id: 'audible', lo: 20, hi: 20000, c: '#22C55E', n: T('Audible sound', 'श्रव्य ध्वनि'), lam: T('20 Hz to 20 kHz', '20 Hz से 20 kHz'), src: T('Voices, music, bells, drums', 'आवाज़ें, संगीत, घंटियाँ, ढोल'), use: T('The range a human ear can hear', 'मनुष्य का कान इतनी ही ध्वनि सुन सकता है') },
-    { id: 'ultrasound', lo: 20000, hi: Infinity, c: '#2563EB', n: T('Ultrasound', 'पराश्रव्य ध्वनि'), lam: T('above 20 kHz', '20 kHz से अधिक'), src: T('Bats, dolphins, porpoises; special machines', 'चमगादड़, डॉल्फ़िन, पॉरपॉइज़; विशेष मशीनें'), use: T('SONAR, cleaning, and ultrasound scans of the body (1–10 MHz)', 'सोनार, सफ़ाई, और शरीर का अल्ट्रासाउंड स्कैन (1–10 MHz)') },
+    { id: 'ultrasound', lo: 20000, hi: Infinity, c: '#2563EB', n: T('Ultrasound', 'पराश्रव्य ध्वनि'), lam: T('above 20 kHz', '20 kHz से ज़्यादा'), src: T('Bats, dolphins, porpoises; special machines', 'चमगादड़, डॉल्फ़िन, पॉरपॉइज़; विशेष मशीनें'), use: T('SONAR, cleaning, and ultrasound scans of the body (1–10 MHz)', 'सोनार, सफ़ाई, और शरीर का अल्ट्रासाउंड स्कैन (1–10 MHz)') },
   ];
   const bandOf = (list, f) => list.find((b) => f >= b.lo && f < b.hi) || list[list.length - 1];
 
@@ -371,7 +371,7 @@
       echo: T('Clap and watch the sound travel, bounce back and return. An echo is heard only if it comes back at least 0.1 s after the clap.', 'ताली बजाओ और ध्वनि को जाते, टकराकर लौटते देखो। प्रतिध्वनि तभी सुनाई देती है जब वह ताली के कम से कम 0.1 s बाद लौटे।'),
       spring: T('Press “Pull and let go”. Change the mass or the spring and see how the time for one oscillation changes.', '“खींचकर छोड़ो” दबाओ। द्रव्यमान या स्प्रिंग बदलो और देखो एक दोलन का समय कैसे बदलता है।'),
       pendulum: T('Press “Pull and let go” and time one full swing. Change the length, or take the pendulum to the Moon.', '“खींचकर छोड़ो” दबाओ और एक पूरे झूले का समय देखो। लंबाई बदलो, या लोलक को चंद्रमा पर ले जाओ।'),
-      shm: T('Press Start. The red dot goes round the circle at a steady speed; its shadow on the line moves back and forth in simple harmonic motion.', 'शुरू करो दबाओ। लाल बिंदु वृत्त पर एक जैसी चाल से घूमता है; रेखा पर उसकी छाया आगे-पीछे सरल आवर्त गति करती है।'),
+      shm: T('Press Start. The red dot goes round the circle at a steady speed; its shadow on the line moves back and forth in simple harmonic motion.', 'शुरू करो दबाओ। लाल बिंदु वृत्त पर एक जैसी चाल से घूमता है; रेखा पर उसकी छाया आगे-पीछे आवर्त गति करती है।'),
       interference: T('Switch on the light. Waves from the two slits overlap: where crest meets crest you get a bright fringe, where crest meets trough a dark one.', 'प्रकाश चालू करो। दोनों झिरियों से निकली तरंगें मिलती हैं: जहाँ शृंग से शृंग मिले वहाँ चमकीली फ्रिंज, जहाँ शृंग से गर्त मिले वहाँ काली।'),
       diffraction: T('Switch on the light. The light spreads out after passing the narrow slit. Make the slit narrower and watch the bright central band get wider.', 'प्रकाश चालू करो। पतली झिरी से निकलकर प्रकाश फैल जाता है। झिरी और पतली करो और देखो बीच की चमकीली पट्टी चौड़ी होती है।'),
       spectrum: T('Slide the frequency. As the frequency goes up, the wavelength gets shorter, because the speed stays the same.', 'आवृत्ति खिसकाओ। आवृत्ति बढ़ने पर तरंगदैर्ध्य छोटी होती जाती है, क्योंकि चाल वही रहती है।'),
@@ -442,7 +442,7 @@
         r = tile(W.length, `${num(P.length)} m`) + tile(W.f1, `${sig(f1, 3)} Hz`) + tile(T('Speaker', 'स्पीकर'), S.on ? `${P.frequency} Hz` : t(T('off', 'बंद')), S.resOn) + tile(W.wl, `${sig(vAir / P.frequency, 3)} m`) + tile(T('Harmonic', 'संनादी'), S.resOn ? (pipeType === 'open' ? `${n}f₁` : `${2 * n - 1}f₁`) : '–', S.resOn);
         f = pipeType === 'open'
           ? fline('fₙ = n v / 2L', `f₁ = ${vAir} / (2 × ${num(P.length)}) = ${sig(f1, 3)} Hz; ${t(T('then 2f₁, 3f₁, 4f₁ … (all harmonics)', 'फिर 2f₁, 3f₁, 4f₁ … (सभी संनादी)'))}`)
-          : fline('fₙ = (2n − 1) v / 4L', `f₁ = ${vAir} / (4 × ${num(P.length)}) = ${sig(f1, 3)} Hz; ${t(T('then 3f₁, 5f₁ … (odd harmonics only)', 'फिर 3f₁, 5f₁ … (केवल विषम संनादी)'))}`);
+          : fline('fₙ = (2n − 1) v / 4L', `f₁ = ${vAir} / (4 × ${num(P.length)}) = ${sig(f1, 3)} Hz; ${t(T('then 3f₁, 5f₁ … (odd harmonics only)', 'फिर 3f₁, 5f₁ … (सिर्फ़ विषम संनादी)'))}`);
         f += fline('v', `${vAir} m/s (${t(MED.air.at)})`);
       } else if (mode === 'echo') {
         const v = med().v, te = echoT(), dmin = v * 0.1 / 2;
@@ -1154,10 +1154,10 @@
       if (E.te >= 0.1) {
         api.emit('echo');
         api.record(t(T(`Heard an echo after ${sig(E.te, 3)} s`, `${sig(E.te, 3)} s बाद प्रतिध्वनि सुनी`)));
-        live(T(`Echo! The sound went ${P.distance} m and came back in ${sig(E.te, 3)} s. That is more than 0.1 s, so you hear it as a separate sound.`, `प्रतिध्वनि! ध्वनि ${P.distance} m गई और ${sig(E.te, 3)} s में लौट आई। यह 0.1 s से अधिक है, इसलिए यह अलग ध्वनि के रूप में सुनाई देती है।`), 'ok');
+        live(T(`Echo! The sound went ${P.distance} m and came back in ${sig(E.te, 3)} s. That is more than 0.1 s, so you hear it as a separate sound.`, `प्रतिध्वनि! ध्वनि ${P.distance} m गई और ${sig(E.te, 3)} s में लौट आई। यह 0.1 s से ज़्यादा है, इसलिए यह अलग ध्वनि के रूप में सुनाई देती है।`), 'ok');
       } else {
         api.record(t(T('The reflection came back too soon to be an echo', 'परावर्तित ध्वनि प्रतिध्वनि बनने के लिए बहुत जल्दी लौटी')));
-        live(T(`The sound came back in only ${sig(E.te, 3)} s. That is less than 0.1 s, so it mixes with the clap and you hear no separate echo. Move further away.`, `ध्वनि केवल ${sig(E.te, 3)} s में लौट आई। यह 0.1 s से कम है, इसलिए यह ताली में मिल जाती है और अलग प्रतिध्वनि नहीं सुनाई देती। और दूर जाओ।`), 'warn');
+        live(T(`The sound came back in only ${sig(E.te, 3)} s. That is less than 0.1 s, so it mixes with the clap and you hear no separate echo. Move further away.`, `ध्वनि सिर्फ़ ${sig(E.te, 3)} s में लौट आई। यह 0.1 s से कम है, इसलिए यह ताली में मिल जाती है और अलग प्रतिध्वनि नहीं सुनाई देती। और दूर जाओ।`), 'warn');
       }
     }
     function startEcho() {
@@ -1173,7 +1173,7 @@
       if (mode === 'echo') { startEcho(); return; }
       S.on = !S.on;
       if (mode === 'vibrate') {
-        if (S.on) { vibStart(false); if (medium !== 'vacuum') toneSet(P.frequency, SAFE * P.amplitude / 10, true); api.emit('vibrating'); api.record(t(T(`Made the fork vibrate at ${P.frequency} Hz`, `काँटे को ${P.frequency} Hz पर कंपित किया`))); live(medium === 'vacuum' ? T('The fork vibrates, but there are no particles to pass the vibration on. No sound reaches the ear.', 'काँटा कंपन करता है, पर कंपन आगे पहुँचाने के लिए कोई कण नहीं हैं। कान तक कोई ध्वनि नहीं पहुँचती।') : T('The vibrating prongs push and pull the particles next to them. The disturbance moves on to the ear; the particles only move back and forth.', 'कंपन करती भुजाएँ पास के कणों को धकेलती और खींचती हैं। विक्षोभ कान तक जाता है; कण केवल आगे-पीछे होते हैं।')); }
+        if (S.on) { vibStart(false); if (medium !== 'vacuum') toneSet(P.frequency, SAFE * P.amplitude / 10, true); api.emit('vibrating'); api.record(t(T(`Made the fork vibrate at ${P.frequency} Hz`, `काँटे को ${P.frequency} Hz पर कंपित किया`))); live(medium === 'vacuum' ? T('The fork vibrates, but there are no particles to pass the vibration on. No sound reaches the ear.', 'काँटा कंपन करता है, पर कंपन आगे पहुँचाने के लिए कोई कण नहीं हैं। कान तक कोई ध्वनि नहीं पहुँचती।') : T('The vibrating prongs push and pull the particles next to them. The disturbance moves on to the ear; the particles only move back and forth.', 'कंपन करती भुजाएँ पास के कणों को धकेलती और खींचती हैं। विक्षोभ कान तक जाता है; कण सिर्फ़ आगे-पीछे होते हैं।')); }
         else { vibStop(); toneOff(); }
       } else if (mode === 'string' || mode === 'pipe') {
         if (S.on) { toneSet(P.frequency, 0.015, true); api.emit('vibrating'); api.record(t(T(`Switched on at ${P.frequency} Hz`, `${P.frequency} Hz पर चालू किया`))); live(mode === 'string' ? T('The vibrator shakes one end. Change its frequency slowly and look for a big, steady pattern.', 'कंपित्र एक सिरे को हिलाता है। उसकी आवृत्ति धीरे-धीरे बदलो और बड़ा, स्थिर पैटर्न खोजो।') : T('The speaker pushes the air at the open end. Change the frequency slowly until the air column shakes hard.', 'स्पीकर खुले सिरे पर हवा को धकेलता है। आवृत्ति धीरे-धीरे बदलो जब तक वायु-स्तंभ ज़ोर से न काँपे।')); }
@@ -1264,7 +1264,7 @@
         const after = pipeF(1);
         if (after !== before) api.emit(after > before ? 'pitch:high' : 'pitch:low');
         api.record(t(pipeType === 'open' ? T('Opened both ends of the pipe', 'नली के दोनों सिरे खोले') : T('Closed one end of the pipe', 'नली का एक सिरा बंद किया')));
-        live(pipeType === 'open' ? T(`Open at both ends: the lowest note is f₁ = v/2L = ${sig(after, 3)} Hz, an octave higher than the closed pipe.`, `दोनों सिरे खुले: सबसे नीचा स्वर f₁ = v/2L = ${sig(after, 3)} Hz, बंद नली से एक सप्तक ऊँचा।`) : T(`Closed at one end: the lowest note is f₁ = v/4L = ${sig(after, 3)} Hz, and only odd harmonics are possible.`, `एक सिरा बंद: सबसे नीचा स्वर f₁ = v/4L = ${sig(after, 3)} Hz, और केवल विषम संनादी संभव हैं।`));
+        live(pipeType === 'open' ? T(`Open at both ends: the lowest note is f₁ = v/2L = ${sig(after, 3)} Hz, an octave higher than the closed pipe.`, `दोनों सिरे खुले: सबसे नीचा स्वर f₁ = v/2L = ${sig(after, 3)} Hz, बंद नली से एक सप्तक ऊँचा।`) : T(`Closed at one end: the lowest note is f₁ = v/4L = ${sig(after, 3)} Hz, and only odd harmonics are possible.`, `एक सिरा बंद: सबसे नीचा स्वर f₁ = v/4L = ${sig(after, 3)} Hz, और सिर्फ़ विषम संनादी संभव हैं।`));
         S.resOn = false; checkResonance();
       } else if (key.startsWith('planet:')) {
         planet = key.slice(7); S.run = null; S.on = false; S.cycles = 0; S.measured = null;
@@ -1349,7 +1349,7 @@
       }
       if (mode === 'spectrum' && view === 'sound' && k === 'frequency') api.emit(v > v0 ? 'pitch:high' : 'pitch:low');
       if (usesCanvas && S.on) lightResult();
-      if (mode === 'echo') { const te = echoT(); live(te >= 0.1 ? T(`At ${P.distance} m the echo returns after ${sig(te, 3)} s. Clap to hear it.`, `${P.distance} m पर प्रतिध्वनि ${sig(te, 3)} s बाद लौटती है। सुनने के लिए ताली बजाओ।`) : T(`At ${P.distance} m the sound returns after only ${sig(te, 3)} s: less than 0.1 s.`, `${P.distance} m पर ध्वनि केवल ${sig(te, 3)} s में लौटती है: 0.1 s से कम।`), te >= 0.1 ? '' : 'warn'); }
+      if (mode === 'echo') { const te = echoT(); live(te >= 0.1 ? T(`At ${P.distance} m the echo returns after ${sig(te, 3)} s. Clap to hear it.`, `${P.distance} m पर प्रतिध्वनि ${sig(te, 3)} s बाद लौटती है। सुनने के लिए ताली बजाओ।`) : T(`At ${P.distance} m the sound returns after only ${sig(te, 3)} s: less than 0.1 s.`, `${P.distance} m पर ध्वनि सिर्फ़ ${sig(te, 3)} s में लौटती है: 0.1 s से कम।`), te >= 0.1 ? '' : 'warn'); }
     }
 
     // ----- start -----

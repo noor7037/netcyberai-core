@@ -142,19 +142,6 @@
       },
       "choices": [
        {
-        "id": "backbone",
-        "text": {
-         "en": "Whether it has a backbone",
-         "hi": "उसमें रीढ़ की हड्डी है या नहीं"
-        },
-        "next": "next",
-        "feedback": {
-         "en": "Yes. The peacock and lizard have a backbone; the earthworm and butterfly do not. It is clear and fixed.",
-         "hi": "हाँ। मोर और छिपकली में रीढ़ है; केंचुए और तितली में नहीं। यह साफ़ और स्थिर लक्षण है।"
-        },
-        "good": true
-       },
-       {
         "id": "colour",
         "text": {
          "en": "Whether it is colourful",
@@ -166,6 +153,19 @@
          "hi": "रंग एक ही प्रकार में भी बदलता है और राय का विषय है। यह असली संबंध नहीं दिखाता।"
         },
         "good": false
+       },
+       {
+        "id": "backbone",
+        "text": {
+         "en": "Whether it has a backbone",
+         "hi": "उसमें रीढ़ की हड्डी है या नहीं"
+        },
+        "next": "next",
+        "feedback": {
+         "en": "Yes. The peacock and lizard have a backbone; the earthworm and butterfly do not. It is clear and fixed.",
+         "hi": "हाँ। मोर और छिपकली में रीढ़ है; केंचुए और तितली में नहीं। यह साफ़ और स्थिर लक्षण है।"
+        },
+        "good": true
        }
       ]
      },
@@ -252,17 +252,17 @@
       {
        "id": "fixed",
        "en": "One that is clear, fixed and shared by a group",
-       "hi": "जो साफ़, स्थिर और समूह में साझा हो"
+       "hi": "जो साफ़, स्थिर और पूरे समूह में साझा हो"
       },
       {
        "id": "pretty",
-       "en": "One that looks pretty",
-       "hi": "जो सुंदर दिखे"
+       "en": "One that looks bright and pretty to us all day",
+       "hi": "जो हमें बहुत चमकीला और बहुत सुंदर लगता हो"
       },
       {
        "id": "where",
-       "en": "Where we happened to see it",
-       "hi": "जहाँ हमने उसे देखा"
+       "en": "One that we saw in one place on one day",
+       "hi": "जो हमने एक ही जगह और एक ही दिन देखा था"
       }
      ],
      "answer": "fixed"
@@ -293,25 +293,28 @@
        },
        "options": [
         {
+         "en": "It can fly in the dark and rest by day",
+         "hi": "वह अंधेरे में उड़ सकता है और दिन में आराम करता है"
+        },
+        {
+         "en": "It is active at night and sleeps by day",
+         "hi": "वह रात में सक्रिय होता है और दिन में सोता है"
+        },
+        {
+         "en": "It lives in dark caves and flies at night",
+         "hi": "वह अंधेरी गुफाओं में रहता है और उड़ता है"
+        },
+        {
          "en": "It feeds its young on milk and has fur",
          "hi": "वह बच्चों को दूध पिलाता है और उसके बाल होते हैं"
-        },
-        {
-         "en": "It can fly",
-         "hi": "वह उड़ सकता है"
-        },
-        {
-         "en": "It is active at night",
-         "hi": "वह रात में सक्रिय होता है"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Milk glands and hair are features of all mammals.",
         "hi": "दूध ग्रंथियाँ और बाल सभी स्तनधारियों के लक्षण हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "Flying is shared with birds and insects; it does not show the bat's true group.",
          "hi": "उड़ना पक्षियों और कीटों में भी है; यह चमगादड़ का असली समूह नहीं दिखाता।"
@@ -319,7 +322,12 @@
         {
          "en": "Many birds, like owls, are active at night too.",
          "hi": "उल्लू जैसे कई पक्षी भी रात में सक्रिय होते हैं।"
-        }
+        },
+        {
+         "en": "Many birds and insects also live in caves or fly at night, so where it lives does not show its group.",
+         "hi": "कई पक्षी और कीट भी गुफाओं में रहते हैं या रात में उड़ते हैं, इसलिए रहने की जगह से उसका समूह पता नहीं चलता।"
+        },
+        ""
        ]
       }
      ]
@@ -358,19 +366,6 @@
       },
       "choices": [
        {
-        "id": "fungi",
-        "text": {
-         "en": "Fungi",
-         "hi": "कवक"
-        },
-        "next": "amoeba",
-        "feedback": {
-         "en": "Yes. Fungi are heterotrophs with chitin walls that absorb food, often as decomposers.",
-         "hi": "हाँ। कवक काइटिन भित्ति वाले विषमपोषी हैं जो भोजन सोखते हैं, अक्सर अपघटक के रूप में।"
-        },
-        "good": true
-       },
-       {
         "id": "plantae",
         "text": {
          "en": "Plantae",
@@ -382,6 +377,19 @@
          "hi": "पौधे पर्णहरित से अपना भोजन बनाते हैं और उनकी भित्ति सेल्युलोज़ की होती है; मशरूम ऐसा नहीं करता।"
         },
         "good": false
+       },
+       {
+        "id": "fungi",
+        "text": {
+         "en": "Fungi",
+         "hi": "कवक"
+        },
+        "next": "amoeba",
+        "feedback": {
+         "en": "Yes. Fungi are heterotrophs with chitin walls that absorb food, often as decomposers.",
+         "hi": "हाँ। कवक काइटिन भित्ति वाले विषमपोषी हैं जो भोजन सोखते हैं, अक्सर अपघटक के रूप में।"
+        },
+        "good": true
        }
       ]
      },
@@ -428,19 +436,6 @@
       },
       "choices": [
        {
-        "id": "monera2",
-        "text": {
-         "en": "Monera",
-         "hi": "मोनेरा"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Correct. Bacteria and cyanobacteria are prokaryotes, placed in Monera.",
-         "hi": "सही। जीवाणु और सायनोबैक्टीरिया प्रोकैरियोट हैं, जिन्हें मोनेरा में रखा जाता है।"
-        },
-        "good": true
-       },
-       {
         "id": "animalia",
         "text": {
          "en": "Animalia",
@@ -452,6 +447,19 @@
          "hi": "जंतु बहुकोशिकीय यूकैरियोट हैं; जीवाणु अकेली प्रोकैरियोटिक कोशिकाएँ हैं।"
         },
         "good": false
+       },
+       {
+        "id": "monera2",
+        "text": {
+         "en": "Monera",
+         "hi": "मोनेरा"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Correct. Bacteria and cyanobacteria are prokaryotes, placed in Monera.",
+         "hi": "सही। जीवाणु और सायनोबैक्टीरिया प्रोकैरियोट हैं, जिन्हें मोनेरा में रखा जाता है।"
+        },
+        "good": true
        }
       ]
      }
@@ -466,14 +474,14 @@
      },
      "options": [
       {
-       "id": "four",
-       "en": "Cell type, cell wall, number of cells, mode of nutrition",
-       "hi": "कोशिका का प्रकार, कोशिका भित्ति, कोशिकाओं की संख्या, पोषण की विधि"
+       "id": "size",
+       "en": "Size, colour, smell, taste and habitat",
+       "hi": "आकार, रंग, गंध, स्वाद और उसका आवास"
       },
       {
-       "id": "size",
-       "en": "Size, colour, smell and habitat",
-       "hi": "आकार, रंग, गंध और आवास"
+       "id": "four",
+       "en": "Cell type, cell wall, cell number, nutrition",
+       "hi": "कोशिका का प्रकार, भित्ति, संख्या, पोषण"
       }
      ],
      "answer": "four"
@@ -504,25 +512,28 @@
        },
        "options": [
         {
-         "en": "Fungi",
-         "hi": "कवक"
+         "en": "Protista group",
+         "hi": "प्रोटिस्टा समूह"
         },
         {
-         "en": "Protista",
-         "hi": "प्रोटिस्टा"
+         "en": "Monera and archaea",
+         "hi": "मोनेरा का समूह"
         },
         {
-         "en": "Monera",
-         "hi": "मोनेरा"
+         "en": "Plantae and algae",
+         "hi": "प्लांटी और शैवाल"
+        },
+        {
+         "en": "Fungi and moulds",
+         "hi": "कवक और फफूंदें"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Yeast is a single-celled fungus.",
         "hi": "यीस्ट एक एककोशिकीय कवक है।"
        },
        "wrong": [
-        "",
         {
          "en": "Protists have no wall or a cellulose wall; yeast's chitin wall places it with the fungi.",
          "hi": "प्रोटिस्टों में भित्ति नहीं या सेल्युलोज़ भित्ति होती है; यीस्ट की काइटिन भित्ति उसे कवकों में रखती है।"
@@ -530,7 +541,12 @@
         {
          "en": "Yeast has a true nucleus, so it is not a prokaryote.",
          "hi": "यीस्ट में सच्चा केंद्रक है, इसलिए वह प्रोकैरियोट नहीं है।"
-        }
+        },
+        {
+         "en": "Plants and algae make their own food and have cellulose walls; yeast cannot make food and its wall is chitin.",
+         "hi": "पौधे और शैवाल अपना भोजन बनाते हैं और उनकी भित्ति सेलुलोस की होती है; यीस्ट भोजन नहीं बना सकता और उसकी भित्ति काइटिन की है।"
+        },
+        ""
        ]
       }
      ]
@@ -590,8 +606,8 @@
       },
       {
        "id": "yes",
-       "en": "Yes, a big round one",
-       "hi": "हाँ, एक बड़ा गोल"
+       "en": "Yes, a big round nucleus sits inside it",
+       "hi": "हाँ, अंदर एक बड़ा और गोल केंद्रक होता है"
       }
      ],
      "answer": "no"
@@ -640,25 +656,24 @@
        },
        "options": [
         {
-         "en": "Turning milk into curd",
-         "hi": "दूध को दही बनाना"
+         "en": "Makes chlorophyll",
+         "hi": "पर्णहरित बनाना"
         },
         {
-         "en": "Making chlorophyll for plants",
-         "hi": "पौधों के लिए पर्णहरित बनाना"
+         "en": "Makes bones stronger",
+         "hi": "हड्डी मज़बूत करना"
         },
         {
-         "en": "Making bones stronger",
-         "hi": "हड्डियाँ मज़बूत करना"
+         "en": "Turns milk into curd",
+         "hi": "दूध से दही बनाना"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Lactobacillus changes milk sugar into an acid that sets the curd.",
         "hi": "लैक्टोबैसिलस दूध की शर्करा को अम्ल में बदलता है जिससे दही जमता है।"
        },
        "wrong": [
-        "",
         {
          "en": "Plants make their own chlorophyll.",
          "hi": "पौधे अपना पर्णहरित ख़ुद बनाते हैं।"
@@ -666,7 +681,8 @@
         {
          "en": "Bones get their strength from calcium in food, not from bacteria.",
          "hi": "हड्डियों को मज़बूती भोजन के कैल्शियम से मिलती है, जीवाणुओं से नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -729,19 +745,19 @@
      },
      "options": [
       {
-       "id": "vacuole",
-       "en": "A contractile vacuole pumps out the extra water",
-       "hi": "संकुचनशील रिक्तिका अतिरिक्त पानी बाहर पंप करती है"
+       "id": "wall",
+       "en": "A thick cell wall holds the water inside it",
+       "hi": "मोटी कोशिका भित्ति पानी को अंदर थामे रखती है"
       },
       {
-       "id": "wall",
-       "en": "A thick cell wall holds it",
-       "hi": "मोटी कोशिका भित्ति उसे थामती है"
+       "id": "vacuole",
+       "en": "A contractile vacuole pumps the water out",
+       "hi": "संकुचनशील रिक्तिका पानी बाहर पंप करती है"
       },
       {
        "id": "nothing",
-       "en": "It does nothing and bursts",
-       "hi": "वह कुछ नहीं करता और फट जाता है"
+       "en": "It does nothing and the cell just bursts",
+       "hi": "वह कुछ नहीं करता और कोशिका फट जाती है"
       }
      ],
      "answer": "vacuole"
@@ -790,25 +806,24 @@
        },
        "options": [
         {
-         "en": "It has a true nucleus inside a membrane",
-         "hi": "उसमें झिल्ली से घिरा सच्चा केंद्रक है"
+         "en": "Many cells all over its body",
+         "hi": "उसमें बहुत सी कोशिकाएँ हैं"
         },
         {
-         "en": "It has many cells",
-         "hi": "उसमें कई कोशिकाएँ हैं"
+         "en": "Makes its own food from sunlight",
+         "hi": "वह प्रकाश से अपना भोजन बनाता है"
         },
         {
-         "en": "It makes its own food",
-         "hi": "वह अपना भोजन बनाता है"
+         "en": "A true nucleus inside a membrane",
+         "hi": "झिल्ली से घिरा सच्चा केंद्रक है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Both are single cells, but Amoeba is a eukaryote and a bacterium is a prokaryote.",
         "hi": "दोनों एककोशिकीय हैं, पर अमीबा यूकैरियोट है और जीवाणु प्रोकैरियोट।"
        },
        "wrong": [
-        "",
         {
          "en": "Amoeba is a single cell, like a bacterium.",
          "hi": "अमीबा एक ही कोशिका है, जीवाणु की तरह।"
@@ -816,7 +831,8 @@
         {
          "en": "Amoeba catches food; it cannot photosynthesise.",
          "hi": "अमीबा भोजन पकड़ता है; प्रकाश-संश्लेषण नहीं कर सकता।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -862,18 +878,18 @@
      "options": [
       {
        "id": "absorb",
-       "en": "Its threads absorb food from the bread",
+       "en": "Its threads absorb food from bread",
        "hi": "उसके धागे ब्रेड से भोजन सोखते हैं"
       },
       {
        "id": "sun",
-       "en": "From sunlight",
-       "hi": "धूप से"
+       "en": "It gets food from sunlight and air",
+       "hi": "वह धूप और हवा से भोजन पाता है"
       },
       {
        "id": "eat",
-       "en": "It swallows bread crumbs",
-       "hi": "वह ब्रेड के टुकड़े निगलता है"
+       "en": "It swallows the bread crumbs up whole",
+       "hi": "वह ब्रेड के टुकड़े पूरे निगल जाता है"
       }
      ],
      "answer": "absorb"
@@ -913,29 +929,29 @@
        },
        "options": [
         {
-         "en": "They have no chlorophyll and their walls are made of chitin",
-         "hi": "उनमें पर्णहरित नहीं है और उनकी भित्ति काइटिन की है"
-        },
-        {
          "en": "They move from place to place",
          "hi": "वे एक जगह से दूसरी जगह चलते हैं"
         },
         {
-         "en": "They are always single-celled",
+         "en": "No chlorophyll, chitin cell walls",
+         "hi": "पर्णहरित नहीं, भित्ति काइटिन की"
+        },
+        {
+         "en": "They are always single-celled ones",
          "hi": "वे हमेशा एककोशिकीय होते हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Plants make food and have cellulose walls; fungi absorb food and have chitin walls.",
         "hi": "पौधे भोजन बनाते हैं और उनकी भित्ति सेल्युलोज़ की होती है; कवक भोजन सोखते हैं और उनकी भित्ति काइटिन की।"
        },
        "wrong": [
-        "",
         {
          "en": "Fungi do not move about.",
          "hi": "कवक इधर-उधर नहीं चलते।"
         },
+        "",
         {
          "en": "Most fungi, like mushrooms and moulds, are many-celled.",
          "hi": "मशरूम और फफूँद जैसे अधिकतर कवक बहुकोशिकीय हैं।"
@@ -976,19 +992,19 @@
      },
      "options": [
       {
-       "id": "maize",
-       "en": "Maize",
-       "hi": "मक्का"
-      },
-      {
        "id": "mango",
-       "en": "Mango",
-       "hi": "आम"
+       "en": "Mango plant",
+       "hi": "आम का पौधा"
       },
       {
        "id": "both",
-       "en": "Both",
-       "hi": "दोनों"
+       "en": "Both plants",
+       "hi": "दोनों पौधे"
+      },
+      {
+       "id": "maize",
+       "en": "Maize plant",
+       "hi": "मक्का पौधा"
       }
      ],
      "answer": "maize"
@@ -1046,25 +1062,28 @@
        },
        "options": [
         {
-         "en": "Two cotyledons",
-         "hi": "दो बीजपत्र"
-        },
-        {
-         "en": "One cotyledon",
+         "en": "One cotyledon in the seed",
          "hi": "एक बीजपत्र"
         },
         {
-         "en": "No seed at all",
+         "en": "No seed at all in the plant",
          "hi": "कोई बीज नहीं"
+        },
+        {
+         "en": "Three cotyledons in it",
+         "hi": "तीन बीजपत्र"
+        },
+        {
+         "en": "Two cotyledons in the seed",
+         "hi": "दो बीजपत्र"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Net venation is a dicot feature, and dicots have two cotyledons.",
         "hi": "जालिकावत शिराविन्यास द्विबीजपत्री का लक्षण है, और उनमें दो बीजपत्र होते हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "One cotyledon goes with parallel veins, as in maize.",
          "hi": "एक बीजपत्र समानांतर शिराओं के साथ होता है, जैसे मक्का में।"
@@ -1072,7 +1091,12 @@
         {
          "en": "Net veins are a feature of dicot flowering plants, which make seeds.",
          "hi": "जालीदार शिराएँ द्विबीजपत्री फूल वाले पौधों का लक्षण हैं, जो बीज बनाते हैं।"
-        }
+        },
+        {
+         "en": "Flowering plants have seeds with one or two cotyledons; three is not one of the groups.",
+         "hi": "फूल वाले पौधों के बीज में एक या दो बीजपत्र होते हैं; तीन बीजपत्र वाला कोई समूह नहीं है।"
+        },
+        ""
        ]
       }
      ]
@@ -1111,19 +1135,6 @@
       },
       "choices": [
        {
-        "id": "same",
-        "text": {
-         "en": "So that everyone in the world means exactly the same plant",
-         "hi": "ताकि दुनिया में हर कोई ठीक उसी पौधे को समझे"
-        },
-        "next": "parts",
-        "feedback": {
-         "en": "Yes. One agreed name avoids confusion between languages and regions.",
-         "hi": "हाँ। एक सहमत नाम भाषाओं और क्षेत्रों के बीच भ्रम से बचाता है।"
-        },
-        "good": true
-       },
-       {
         "id": "fancy",
         "text": {
          "en": "To make it sound important",
@@ -1135,6 +1146,19 @@
          "hi": "उद्देश्य स्पष्टता है, भव्य लगना नहीं।"
         },
         "good": false
+       },
+       {
+        "id": "same",
+        "text": {
+         "en": "So that everyone in the world means exactly the same plant",
+         "hi": "ताकि दुनिया में हर कोई ठीक उसी पौधे को समझे"
+        },
+        "next": "parts",
+        "feedback": {
+         "en": "Yes. One agreed name avoids confusion between languages and regions.",
+         "hi": "हाँ। एक सहमत नाम भाषाओं और क्षेत्रों के बीच भ्रम से बचाता है।"
+        },
+        "good": true
        }
       ]
      },
@@ -1220,18 +1244,18 @@
      "options": [
       {
        "id": "two",
-       "en": "Two: genus and species",
-       "hi": "दो: वंश और जाति"
+       "en": "Genus and species",
+       "hi": "वंश और जाति"
       },
       {
        "id": "one",
-       "en": "One",
-       "hi": "एक"
+       "en": "One name alone",
+       "hi": "केवल एक नाम"
       },
       {
        "id": "three",
-       "en": "Three",
-       "hi": "तीन"
+       "en": "Three names in all",
+       "hi": "कुल तीन नाम"
       }
      ],
      "answer": "two"
@@ -1262,25 +1286,28 @@
        },
        "options": [
         {
-         "en": "Kingdom",
-         "hi": "जगत"
+         "en": "Genus name",
+         "hi": "वंश का नाम"
         },
         {
-         "en": "Genus",
-         "hi": "वंश"
+         "en": "Species name",
+         "hi": "जाति का नाम"
         },
         {
-         "en": "Species",
-         "hi": "जाति"
+         "en": "Family group",
+         "hi": "कुल का नाम"
+        },
+        {
+         "en": "Kingdom name",
+         "hi": "जगत का नाम"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "The higher the level, the bigger and more varied the group.",
         "hi": "स्तर जितना ऊँचा, समूह उतना बड़ा और विविध।"
        },
        "wrong": [
-        "",
         {
          "en": "A genus is a small group of closely related species.",
          "hi": "वंश निकट संबंधी जातियों का छोटा समूह है।"
@@ -1288,7 +1315,12 @@
         {
          "en": "A species is a single kind of organism.",
          "hi": "जाति जीव का एक ही प्रकार है।"
-        }
+        },
+        {
+         "en": "A family is smaller than an order, a class and a kingdom, so it holds fewer kinds.",
+         "hi": "कुल गण, वर्ग और जगत से छोटा होता है, इसलिए उसमें कम प्रकार के जीव होते हैं।"
+        },
+        ""
        ]
       }
      ]
@@ -1327,19 +1359,6 @@
       },
       "choices": [
        {
-        "id": "habitat",
-        "text": {
-         "en": "Many species lose their habitat and may die out",
-         "hi": "कई जातियों का आवास छिनता है और वे विलुप्त हो सकती हैं"
-        },
-        "next": "hunt",
-        "feedback": {
-         "en": "Yes. Habitat loss is the main threat to biodiversity in hotspots.",
-         "hi": "हाँ। हॉटस्पॉट में जैव विविधता के लिए सबसे बड़ा ख़तरा आवास का नष्ट होना है।"
-        },
-        "good": true
-       },
-       {
         "id": "fine",
         "text": {
          "en": "No risk, because trees are still being planted",
@@ -1351,6 +1370,19 @@
          "hi": "एक ही पेड़ का बागान हज़ारों जातियों वाले जंगल की जगह नहीं ले सकता।"
         },
         "good": false
+       },
+       {
+        "id": "habitat",
+        "text": {
+         "en": "Many species lose their habitat and may die out",
+         "hi": "कई जातियों का आवास छिनता है और वे विलुप्त हो सकती हैं"
+        },
+        "next": "hunt",
+        "feedback": {
+         "en": "Yes. Habitat loss is the main threat to biodiversity in hotspots.",
+         "hi": "हाँ। हॉटस्पॉट में जैव विविधता के लिए सबसे बड़ा ख़तरा आवास का नष्ट होना है।"
+        },
+        "good": true
        }
       ]
      },
@@ -1361,19 +1393,6 @@
        "hi": "कुछ लोग दुर्लभ मेंढक और ऑर्किड बेचने के लिए पकड़ते हैं। समिति को क्या करना चाहिए?"
       },
       "choices": [
-       {
-        "id": "protect",
-        "text": {
-         "en": "Report it to the forest department and help guard the area",
-         "hi": "वन विभाग को सूचना दे और क्षेत्र की रखवाली में मदद करे"
-        },
-        "next": "local",
-        "feedback": {
-         "en": "Right. Illegal collection pushes rare species towards extinction; local guarding helps a lot.",
-         "hi": "सही। अवैध संग्रह दुर्लभ जातियों को विलुप्ति की ओर धकेलता है; स्थानीय रखवाली बहुत मदद करती है।"
-        },
-        "good": true
-       },
        {
         "id": "ignore",
         "text": {
@@ -1386,6 +1405,19 @@
          "hi": "स्थानिक जातियाँ केवल यहीं रह सकती हैं; एक बार गईं तो हमेशा के लिए गईं।"
         },
         "good": false
+       },
+       {
+        "id": "protect",
+        "text": {
+         "en": "Report it to the forest department and help guard the area",
+         "hi": "वन विभाग को सूचना दे और क्षेत्र की रखवाली में मदद करे"
+        },
+        "next": "local",
+        "feedback": {
+         "en": "Right. Illegal collection pushes rare species towards extinction; local guarding helps a lot.",
+         "hi": "सही। अवैध संग्रह दुर्लभ जातियों को विलुप्ति की ओर धकेलता है; स्थानीय रखवाली बहुत मदद करती है।"
+        },
+        "good": true
        }
       ]
      },
@@ -1435,19 +1467,19 @@
      },
      "options": [
       {
-       "id": "rich",
-       "en": "It is very rich in species found nowhere else and is under threat",
-       "hi": "वह कहीं और न मिलने वाली जातियों से बहुत समृद्ध है और ख़तरे में है"
+       "id": "hot",
+       "en": "Very hot and dry for most of the year",
+       "hi": "साल के अधिकतर समय बहुत गर्म और सूखा"
       },
       {
-       "id": "hot",
-       "en": "It is very hot",
-       "hi": "वह बहुत गर्म है"
+       "id": "rich",
+       "en": "Rich in species found nowhere else",
+       "hi": "कहीं और न मिलने वाली जातियों से भरी"
       },
       {
        "id": "big",
-       "en": "It is very large",
-       "hi": "वह बहुत बड़ा है"
+       "en": "Very large, with many big rivers",
+       "hi": "बहुत बड़ा है और उसमें कई नदियाँ हैं"
       }
      ],
      "answer": "rich"
@@ -1478,25 +1510,24 @@
        },
        "options": [
         {
-         "en": "The Western Ghats",
-         "hi": "पश्चिमी घाट"
-        },
-        {
-         "en": "The Thar desert",
+         "en": "The Thar desert sand",
          "hi": "थार मरुस्थल"
         },
         {
-         "en": "The Deccan plateau",
+         "en": "The Deccan plateau rock",
          "hi": "दक्कन का पठार"
+        },
+        {
+         "en": "The Western Ghats hills",
+         "hi": "पश्चिमी घाट"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The Western Ghats are home to many endemic frogs, plants and fish.",
         "hi": "पश्चिमी घाट में कई स्थानिक मेंढक, पौधे और मछलियाँ रहती हैं।"
        },
        "wrong": [
-        "",
         {
          "en": "The Thar has unique life, but it is not one of the global hotspots.",
          "hi": "थार में अनोखा जीवन है, पर यह वैश्विक हॉटस्पॉट में नहीं है।"
@@ -1504,7 +1535,8 @@
         {
          "en": "The Deccan plateau is not listed as a global hotspot.",
          "hi": "दक्कन का पठार वैश्विक हॉटस्पॉट में नहीं गिना जाता।"
-        }
+        },
+        ""
        ]
       }
      ]

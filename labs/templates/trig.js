@@ -90,7 +90,7 @@
   };
   const ND = T2('not defined', 'परिभाषित नहीं');
   const TIP = {
-    ratios: T2('Drag the top corner or use the slider. A ratio compares two sides, and it depends only on the angle.', 'ऊपर वाला कोना खींचो या स्लाइडर चलाओ। अनुपात दो भुजाओं की तुलना है और वह केवल कोण पर निर्भर करता है।'),
+    ratios: T2('Drag the top corner or use the slider. A ratio compares two sides, and it depends only on the angle.', 'ऊपर वाला कोना खींचो या स्लाइडर चलाओ। अनुपात दो भुजाओं की तुलना है और वह सिर्फ़ कोण पर निर्भर करता है।'),
     'unit-circle': T2('Drag the point round the circle. Its height is sin θ and its sideways distance is cos θ.', 'बिंदु को वृत्त पर घुमाओ। उसकी ऊँचाई sin θ और क्षैतिज दूरी cos θ है।'),
     identities: T2('Switch on more ratios to unlock more identities. Both sides match at every angle.', 'और अनुपात चालू करो तो और सर्वसमिकाएँ खुलेंगी। हर कोण पर दोनों पक्ष बराबर रहते हैं।'),
     graphs: T2('Press play: the point on the circle draws the wave as it turns.', 'चलाओ दबाओ: वृत्त का बिंदु घूमते हुए तरंग बनाता है।'),
@@ -640,7 +640,7 @@
     function unitPanel() {
       const a = S.a, v = vals(a);
       const qd = quadrant(a);
-      const qtxt = qd === 0 ? T2('on an axis', 'अक्ष पर') : [null, T2('quadrant I: all ratios are positive', 'पहला पाद: सभी अनुपात धनात्मक'), T2('quadrant II: only sin and cosec are positive', 'दूसरा पाद: केवल sin और cosec धनात्मक'), T2('quadrant III: only tan and cot are positive', 'तीसरा पाद: केवल tan और cot धनात्मक'), T2('quadrant IV: only cos and sec are positive', 'चौथा पाद: केवल cos और sec धनात्मक')][qd];
+      const qtxt = qd === 0 ? T2('on an axis', 'अक्ष पर') : [null, T2('quadrant I: all ratios are positive', 'पहला पाद: सभी अनुपात धनात्मक'), T2('quadrant II: only sin and cosec are positive', 'दूसरा पाद: सिर्फ़ sin और cosec धनात्मक'), T2('quadrant III: only tan and cot are positive', 'तीसरा पाद: सिर्फ़ tan और cot धनात्मक'), T2('quadrant IV: only cos and sec are positive', 'चौथा पाद: सिर्फ़ cos और sec धनात्मक')][qd];
       const info = `<div class="tg-box"><p><b>θ = ${Math.round(a)}°</b> = ${esc(radText(Math.round(a)))}; ${tt(qtxt)}</p>
           <p>P = (cos θ, sin θ) = (<b>${fmt(v.cos)}</b>, <b>${fmt(v.sin)}</b>)</p>
           <p>sin²θ + cos²θ = ${fmt(sq(v.sin), 3)} + ${fmt(sq(v.cos), 3)} = <b>${fmt(sq(v.sin) + sq(v.cos), 3)}</b></p></div>`;
@@ -664,7 +664,7 @@
     const PROP = {
       sin: [T2('360°', '360°'), T2('−1 to 1', '−1 से 1')], cos: [T2('360°', '360°'), T2('−1 to 1', '−1 से 1')],
       tan: [T2('180°', '180°'), T2('every number', 'हर संख्या')], cot: [T2('180°', '180°'), T2('every number', 'हर संख्या')],
-      sec: [T2('360°', '360°'), T2('1 or more, or −1 or less', '1 या अधिक, या −1 या कम')], cosec: [T2('360°', '360°'), T2('1 or more, or −1 or less', '1 या अधिक, या −1 या कम')],
+      sec: [T2('360°', '360°'), T2('1 or more, or −1 or less', '1 या ज़्यादा, या −1 या कम')], cosec: [T2('360°', '360°'), T2('1 or more, or −1 or less', '1 या ज़्यादा, या −1 या कम')],
     };
     function graphPanel() {
       const a = S.a, v = vals(a);

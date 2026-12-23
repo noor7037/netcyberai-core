@@ -44,6 +44,19 @@ for (const file of files) {
   // Founder (12 Nov 2026): nothing in a chapter points outside the app: no web address in any text, picture or credit
   // (the SVG namespace is the only address allowed). A photo's credit names the author, site and licence as words.
   { const outside = JSON.stringify(ch).replace(/http:\/\/www\.w3\.org\/[0-9]{4}\/(svg|xlink)/g, '').match(/https?:\/\/[^\s"'<>]+|\bwww\.[a-z0-9-]+\.[a-z]/i); if (outside) bad(`a web address "${outside[0].slice(0, 60)}" in the chapter: nothing may link outside the app`); }
+  // A delivery once shipped options and explanations that read only "en" and "hi" (Classes 5, 6 and 8, Dec 2026), and
+  // every other rule passed them. A child-facing text that is a language code, a to-do marker or filler text fails.
+  {
+    const FILLER = /^\s*(en|hi|todo|tbd|fixme|xxx+|lorem ipsum.*|placeholder|\[object object\])\s*$/i;
+    const found = [];
+    const scan = (v, at) => {
+      if (Array.isArray(v)) v.forEach((x, i) => scan(x, `${at}[${i}]`));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) scan(x, at ? `${at}.${k}` : k);
+      else if (typeof v === 'string' && /\.(en|hi)$/.test(at) && FILLER.test(v)) found.push(at);
+    };
+    scan(ch, '');
+    if (found.length) bad(`${found.length} text(s) are filler, not words a child can read (first: ${found[0]})`);
+  }
   if (ch.class === 1 || ch.class === 2) {
     const issues = [...P];
     const bad = (m) => issues.push(m);
@@ -282,7 +295,8 @@ for (const file of files) {
   const assetDir = path.join(ROOT, 'labs', 'assets', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '');
   const labFile = LABS_OVERRIDE || path.join(ROOT, 'labs', 'defs', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '', `${ch.chapter_key}.json`);
   let labIds = new Set();
-  try { labIds = new Set(JSON.parse(fs.readFileSync(labFile, 'utf8')).labs.map((l) => l.id)); } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
+  let defTopicCount = null;
+  try { const def = JSON.parse(fs.readFileSync(labFile, 'utf8')); labIds = new Set(def.labs.map((l) => l.id)); defTopicCount = Array.isArray(def.topics) ? def.topics.length : null; } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
   const ids = new Set();
   const answers = [];
   const usedImages = new Set();
@@ -291,12 +305,15 @@ for (const file of files) {
   // Hindi label may be the English term alone ("half (1/2)") and the BARE_EN rule does not apply.
   const D1 = ch.class >= 4 && ch.class <= 8;
   const latinLabel = (hi) => D1 && hi.trim().split(/\s+/).length <= 4;
+  // In an English chapter an answer option can be the English text itself (a sentence, a tense, a word), which a
+  // Hindi translation would give away, so an option whose Hindi repeats its English exactly is allowed there.
+  const englishOption = (x, where) => ch.subject_id === 'english' && /\.options\[\d+\]$/.test(where) && x.hi.trim() === x.en.trim();
   const T = (x, where, opt) => {
     if (x == null) { if (!opt) bad(`${where}: missing text`); return; }
     if (typeof x !== 'object' || typeof x.en !== 'string' || typeof x.hi !== 'string') return bad(`${where}: must be {en, hi}`);
     if (!x.en.trim()) bad(`${where}: empty English`);
     if (!x.hi.trim()) bad(`${where}: empty Hindi`);
-    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en)) && !latinLabel(x.hi)) bad(`${where}: Hindi has no Devanagari`);
+    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en)) && !latinLabel(x.hi) && !englishOption(x, where)) bad(`${where}: Hindi has no Devanagari`);
   };
   const TA = (a, where, min = 1) => { if (!Array.isArray(a) || a.length < min) return bad(`${where}: needs at least ${min}`); a.forEach((x, i) => T(x, `${where}[${i}]`)); };
   const img = (name, where) => {
@@ -351,7 +368,9 @@ for (const file of files) {
   if (path.basename(file) !== `${ch.chapter_key}.json`) bad(`file name must be ${ch.chapter_key}.json`);
   T(ch.title, 'title'); T(ch.big_idea, 'big_idea'); TA(ch.outcomes, 'outcomes', 3);
   const topics = Array.isArray(ch.topics) ? ch.topics : [];
-  if (topics.length < 4 || topics.length > 10) bad(`topics: ${topics.length} (want 4–10)`);
+  // A chapter whose def has fewer than 4 or more than 10 topics (a short Class 6 poem, a long geometry chapter) may
+  // match its def one for one instead of the 4-10 range.
+  if ((topics.length < 4 || topics.length > 10) && topics.length !== defTopicCount) bad(`topics: ${topics.length} (want 4–10, or the ${defTopicCount ?? '?'} topics of its def)`);
   const topicIds = new Set(topics.map((t) => t.id));
   if (!ch.hook) bad('chapter hook missing'); else {
     T(ch.hook.scene, 'hook.scene'); T(ch.hook.question, 'hook.question');

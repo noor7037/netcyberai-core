@@ -126,7 +126,7 @@ export function VaultList({ w, list, lang, today }: { w: Words; list: VaultChild
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-col">
                               <h3 className="text-base font-bold text-slate">{c.firstName}</h3>
-                              <p className="text-sm text-slate">{fill(w['fam.vault.counts'], { turns: v.turns, files: v.files })}</p>
+                              <p className="text-sm text-slate">{v.removed ? date(v.lastAt) : fill(w['fam.vault.counts'], { turns: v.turns, files: v.files })}</p>
                             </div>
                             {asking !== v.conversationId && (
                               <button type="button" data-vault-clear onClick={() => setAsking(v.conversationId)} className="fam-press min-h-[44px] rounded-2xl bg-white px-4 text-sm font-bold text-slate ring-1 ring-slate/20 hover:bg-off-white">
@@ -147,7 +147,13 @@ export function VaultList({ w, list, lang, today }: { w: Words; list: VaultChild
                               </div>
                             </div>
                           )}
-                          {v.questions.length > 0 ? (
+                          {v.removed && (
+                            <div className="flex flex-col gap-2" data-vault-removed>
+                              {v.summary && <p className="whitespace-pre-wrap break-words text-sm text-slate">{v.summary}</p>}
+                              <p className="text-sm font-semibold text-slate">{w['fam.vault.removed']}</p>
+                            </div>
+                          )}
+                          {v.removed ? null : v.questions.length > 0 ? (
                             <ul className="flex flex-col divide-y divide-slate/10">
                               {v.questions.map((q, i) => (
                                 <li key={i} className="flex flex-col gap-0.5 py-2">

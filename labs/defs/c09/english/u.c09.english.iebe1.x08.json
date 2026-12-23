@@ -16,8 +16,10 @@
   {
    "n": "x08.2",
    "title": "Vocabulary in Context: sensory words",
-   "labs": [],
-   "why_no_lab": "The senses of smell, sound and sight are met in the lab above."
+   "labs": [
+    "c09-english-iebe1-x08-senses"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "x08.3",
@@ -173,6 +175,297 @@
      "say": {
       "en": "Think of a smell or a song that reminds you of someone you love. Which of the faces on the map would you choose for it?",
       "hi": "कोई ऐसी महक या गीत सोचो जो तुम्हें अपने किसी प्रियजन की याद दिलाए। नक्शे का कौन-सा चेहरा तुम उसके लिए चुनोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-english-iebe1-x08-senses",
+   "topic": "x08.2",
+   "template": "sort",
+   "title": {
+    "en": "Words of smell, sound and sight",
+    "hi": "महक, आवाज़ और नज़र के शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "smell",
+      "label": {
+       "en": "We smell it",
+       "hi": "यह महक है"
+      }
+     },
+     {
+      "id": "sound",
+      "label": {
+       "en": "We hear it",
+       "hi": "यह सुनाई देता है"
+      }
+     },
+     {
+      "id": "sight",
+      "label": {
+       "en": "We see it",
+       "hi": "यह दिखता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "fragrance",
+      "text": {
+       "en": "fragrance",
+       "hi": "fragrance: ख़ुशबू"
+      },
+      "bin": "smell",
+      "why": {
+       "en": "A fragrance is a sweet smell, like flowers.",
+       "hi": "Fragrance मीठी महक है, फूलों जैसी।"
+      }
+     },
+     {
+      "id": "scent",
+      "text": {
+       "en": "scent",
+       "hi": "scent: महक"
+      },
+      "bin": "smell",
+      "why": {
+       "en": "A scent is a smell that tells you something is near.",
+       "hi": "Scent वह महक है जो बताए कि कुछ पास है।"
+      }
+     },
+     {
+      "id": "whiff",
+      "text": {
+       "en": "whiff",
+       "hi": "whiff: हल्की-सी महक"
+      },
+      "bin": "smell",
+      "why": {
+       "en": "A whiff is a short, faint smell.",
+       "hi": "Whiff छोटी, हल्की-सी महक है।"
+      }
+     },
+     {
+      "id": "lullaby",
+      "text": {
+       "en": "lullaby",
+       "hi": "lullaby: लोरी"
+      },
+      "bin": "sound",
+      "why": {
+       "en": "A lullaby is a soft song to help a baby sleep.",
+       "hi": "Lullaby बच्चे को सुलाने वाला धीमा गीत है।"
+      }
+     },
+     {
+      "id": "hum",
+      "text": {
+       "en": "hum",
+       "hi": "hum: गुनगुनाना"
+      },
+      "bin": "sound",
+      "why": {
+       "en": "To hum is to make a tune with closed lips.",
+       "hi": "Hum का मतलब है बंद होंठों से धुन निकालना।"
+      }
+     },
+     {
+      "id": "murmur",
+      "text": {
+       "en": "murmur",
+       "hi": "murmur: धीमी बुदबुदाहट"
+      },
+      "bin": "sound",
+      "why": {
+       "en": "A murmur is a low, soft sound of voices or water.",
+       "hi": "Murmur आवाज़ों या पानी की धीमी, नरम आवाज़ है।"
+      }
+     },
+     {
+      "id": "gaze",
+      "text": {
+       "en": "gaze",
+       "hi": "gaze: टकटकी"
+      },
+      "bin": "sight",
+      "why": {
+       "en": "A gaze is a long, steady look.",
+       "hi": "Gaze लंबी, टिकी हुई नज़र है।"
+      }
+     },
+     {
+      "id": "gleam",
+      "text": {
+       "en": "gleam",
+       "hi": "gleam: हल्की चमक"
+      },
+      "bin": "sight",
+      "why": {
+       "en": "A gleam is a soft shine we see.",
+       "hi": "Gleam हल्की चमक है जो दिखती है।"
+      }
+     },
+     {
+      "id": "glimpse",
+      "text": {
+       "en": "glimpse",
+       "hi": "glimpse: झलक"
+      },
+      "bin": "sight",
+      "why": {
+       "en": "A glimpse is a quick look at something.",
+       "hi": "Glimpse किसी चीज़ की तेज़ झलक है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:lullaby",
+     "expect": "placed:lullaby",
+     "say": {
+      "en": "Tap the card that says lullaby.",
+      "hi": "lullaby वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A lullaby is sung over a cradle. Which sense does it belong to?",
+      "hi": "Lullaby पालने के पास गाई जाती है। यह किस इंद्रिय का शब्द है?"
+     },
+     "options": [
+      {
+       "id": "sound",
+       "en": "hearing",
+       "hi": "सुनना"
+      },
+      {
+       "id": "smell",
+       "en": "smell",
+       "hi": "सूँघना"
+      },
+      {
+       "id": "sight",
+       "en": "sight",
+       "hi": "देखना"
+      }
+     ],
+     "answer": "sound"
+    },
+    {
+     "kind": "do",
+     "target": "bin:sound",
+     "expect": "correct:lullaby",
+     "say": {
+      "en": "Drop lullaby into the group for what we hear.",
+      "hi": "lullaby को सुनाई देने वाले समूह में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest, then tap Check.",
+      "hi": "बाक़ी कार्ड भी लगाओ, फिर जाँचो पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each sense has its own words. Fragrance, scent and whiff reach the nose. Lullaby, hum and murmur reach the ear. Gaze, gleam and glimpse reach the eye. A poem about someone we cannot see can still bring them close through the other senses.",
+      "hi": "हर इंद्रिय के अपने शब्द होते हैं। Fragrance, scent और whiff नाक तक पहुँचते हैं। Lullaby, hum और murmur कान तक। Gaze, gleam और glimpse आँख तक। जिसे हम देख नहीं सकते, उसके बारे में कविता भी दूसरी इंद्रियों से उसे पास ला सकती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word is a long, steady look?",
+        "hi": "कौन-सा शब्द लंबी, टिकी हुई नज़र है?"
+       },
+       "options": [
+        {
+         "en": "gaze",
+         "hi": "गेज़ (gaze)"
+        },
+        {
+         "en": "whiff",
+         "hi": "व्हिफ़ (whiff)"
+        },
+        {
+         "en": "hum",
+         "hi": "हम (hum)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A whiff is a faint smell.",
+         "hi": "Whiff हल्की महक है।"
+        },
+        {
+         "en": "A hum is a sound.",
+         "hi": "Hum आवाज़ है।"
+        }
+       ],
+       "why": {
+        "en": "A gaze is a long, steady look.",
+        "hi": "Gaze लंबी, टिकी हुई नज़र है।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"A ___ of jasmine came through the window.\" Which word fits?",
+        "hi": "\"A ___ of jasmine came through the window.\" कौन-सा शब्द बैठता है?"
+       },
+       "options": [
+        {
+         "en": "glimpse",
+         "hi": "ग्लिम्प्स (glimpse)"
+        },
+        {
+         "en": "murmur",
+         "hi": "मर्मर (murmur)"
+        },
+        {
+         "en": "whiff",
+         "hi": "व्हिफ़ (whiff)"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "A glimpse is seen, not smelt.",
+         "hi": "Glimpse दिखती है, सूँघी नहीं जाती।"
+        },
+        {
+         "en": "A murmur is heard, not smelt.",
+         "hi": "Murmur सुनाई देता है, सूँघा नहीं जाता।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "A whiff is a faint smell that drifts in.",
+        "hi": "Whiff हल्की महक है जो बहकर आती है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of someone you love. Name one smell, one sound and one sight that bring them to your mind.",
+      "hi": "किसी अपने के बारे में सोचो। एक महक, एक आवाज़ और एक नज़ारा बताओ जो उनकी याद दिलाए।"
      }
     }
    ]

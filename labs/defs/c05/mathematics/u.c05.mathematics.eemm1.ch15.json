@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch15",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Data Through Pictures",
+ "title": {"en": "Data Through Pictures", "hi": "चित्रों से आँकड़े"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm115.pdf",
  "topics": [
   {
    "n": "15.1",
-   "title": "Collecting data by asking: the child TV reporter",
+   "title": {"en": "Collecting data by asking: the child TV reporter", "hi": "पूछकर आँकड़े इकट्ठा करना: बाल टीवी रिपोर्टर"},
    "labs": [
     "c05-mathematics-eemm1-ch15-tally-fruit"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "15.2",
-   "title": "Pictographs with a scale",
+   "title": {"en": "Pictographs with a scale", "hi": "पैमाने वाले चित्र-ग्राफ़"},
    "labs": [
     "c05-mathematics-eemm1-ch15-pictograph-five",
     "c05-mathematics-eemm1-ch15-scale-match"
@@ -24,7 +24,7 @@
   },
   {
    "n": "15.3",
-   "title": "Reading pictographs: two-wheelers on the road",
+   "title": {"en": "Reading pictographs: two-wheelers on the road", "hi": "चित्र-ग्राफ़ पढ़ना: सड़क पर दोपहिया वाहन"},
    "labs": [
     "c05-mathematics-eemm1-ch15-pictograph-three"
    ],
@@ -32,7 +32,7 @@
   },
   {
    "n": "15.4",
-   "title": "Recording a day with bars",
+   "title": {"en": "Recording a day with bars", "hi": "दिन को दंडों में दर्ज करना"},
    "labs": [
     "c05-mathematics-eemm1-ch15-bar-my-day"
    ],
@@ -43,7 +43,7 @@
   {
    "id": "c05-mathematics-eemm1-ch15-tally-fruit",
    "topic": "15.1",
-   "template": "data",
+   "template": "charts",
    "title": {
     "en": "Collect and tally favourite fruits",
     "hi": "पसंदीदा फल गिनो और टैली बनाओ"
@@ -52,7 +52,6 @@
    "level": "core",
    "config": {
     "chart": "tally",
-    "show": 0,
     "ask": "max",
     "title": {
      "en": "Favourite fruit of 20 children (example data)",
@@ -110,38 +109,11 @@
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap Plot next row to add the tally marks for the first fruit.",
-      "hi": "पहले फल के टैली चिह्न जोड़ने के लिए अगली पंक्ति आलेखित करो पर टैप करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the second fruit.",
-      "hi": "दूसरा फल आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the third fruit.",
-      "hi": "तीसरा फल आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
+     "target": "answer:*",
      "expect": "answered:right",
      "say": {
-      "en": "Look at the tally chart and answer the question.",
-      "hi": "टैली चार्ट देखो और प्रश्न का उत्तर दो।"
+      "en": "Tap the row that has the most.",
+      "hi": "जिस पंक्ति में सबसे ज़्यादा है, उस पर टैप करो।"
      }
     },
     {
@@ -222,7 +194,7 @@
   {
    "id": "c05-mathematics-eemm1-ch15-pictograph-five",
    "topic": "15.2",
-   "template": "data",
+   "template": "charts",
    "title": {
     "en": "One picture for 5 things",
     "hi": "5 चीज़ों के लिए एक चित्र"
@@ -233,7 +205,6 @@
     "chart": "pictograph",
     "icon": "book",
     "unit": 5,
-    "show": 0,
     "ask": "max",
     "title": {
      "en": "Stationery in a school shop (example data)",
@@ -291,38 +262,11 @@
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the first row, notebooks.",
-      "hi": "पहली पंक्ति, कॉपियाँ, आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the second row, pens.",
-      "hi": "दूसरी पंक्ति, पेन, आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the third row, rulers.",
-      "hi": "तीसरी पंक्ति, पैमाने, आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
+     "target": "answer:*",
      "expect": "answered:right",
      "say": {
-      "en": "Use the pictures and the scale to answer the question.",
-      "hi": "चित्र और पैमाने का उपयोग करके प्रश्न का उत्तर दो।"
+      "en": "Tap the row that has the most.",
+      "hi": "जिस पंक्ति में सबसे ज़्यादा है, उस पर टैप करो।"
      }
     },
     {
@@ -412,7 +356,7 @@
   {
    "id": "c05-mathematics-eemm1-ch15-pictograph-three",
    "topic": "15.3",
-   "template": "data",
+   "template": "charts",
    "title": {
     "en": "Two-wheelers passing the school gate",
     "hi": "स्कूल के फाटक से गुज़रे दोपहिया वाहन"
@@ -423,7 +367,6 @@
     "chart": "pictograph",
     "icon": "star",
     "unit": 3,
-    "show": 0,
     "ask": "max",
     "title": {
      "en": "Two-wheelers in one hour (example data)",
@@ -481,38 +424,11 @@
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the first row, Tuesday.",
-      "hi": "पहली पंक्ति, मंगलवार, आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot Thursday.",
-      "hi": "गुरुवार आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot Saturday.",
-      "hi": "शनिवार आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
+     "target": "answer:*",
      "expect": "answered:right",
      "say": {
-      "en": "Read the pictures and answer the question.",
-      "hi": "चित्र पढ़ो और प्रश्न का उत्तर दो।"
+      "en": "Tap the row that has the most.",
+      "hi": "जिस पंक्ति में सबसे ज़्यादा है, उस पर टैप करो।"
      }
     },
     {
@@ -566,7 +482,7 @@
   {
    "id": "c05-mathematics-eemm1-ch15-bar-my-day",
    "topic": "15.4",
-   "template": "data",
+   "template": "charts",
    "title": {
     "en": "My day in hours: a bar graph",
     "hi": "मेरा दिन घंटों में: दंड आलेख"
@@ -575,7 +491,6 @@
    "level": "core",
    "config": {
     "chart": "bar",
-    "show": 2,
     "ask": "max",
     "title": {
      "en": "How a child spends a day (example data)",
@@ -651,38 +566,11 @@
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the next bar.",
-      "hi": "अगला दंड आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot another bar.",
-      "hi": "एक और दंड आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Plot the last bar.",
-      "hi": "आख़िरी दंड आलेखित करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
+     "target": "answer:*",
      "expect": "answered:right",
      "say": {
-      "en": "Read the bars and answer the question.",
-      "hi": "दंड पढ़ो और प्रश्न का उत्तर दो।"
+      "en": "Tap the row that has the most.",
+      "hi": "जिस पंक्ति में सबसे ज़्यादा है, उस पर टैप करो।"
      }
     },
     {
@@ -772,7 +660,7 @@
   {
    "id": "c05-mathematics-eemm1-ch15-scale-match",
    "topic": "15.2",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "What does the picture row stand for?",
     "hi": "चित्र की पंक्ति कितनी चीज़ें दिखाती है?"
@@ -780,7 +668,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -905,11 +792,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {

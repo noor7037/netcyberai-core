@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { topicHref } from '@/lib/family/lesson-link';
 import type { DayPlan } from '@/lib/family/plan';
 import { subjectTheme } from '@/lib/family/subject-theme';
 import { t, type Lang } from '@/lib/i18n';
@@ -6,8 +7,8 @@ import { FamIcon, rise } from './FamIcon';
 import { ProgressRing } from './ui/ProgressRing';
 import { SubjectGlyph } from './ui/SubjectGlyph';
 
-// Today's plan on the child's home, first (M2-2, C276: the learning-first routine). Each item opens its topic in
-// Understand; a tick shows it has a checked answer today. Done means today's answers, never pages opened. No streaks and
+// Today's plan on the child's home, first (M2-2, C276: the learning-first routine). Each item opens its lesson, or its
+// topic in Understand (topicHref); a tick shows it has a checked answer today. Done means today's answers, never pages opened. No streaks and
 // nothing about missed days.
 // F2 on D1 (C230-Q): a D1 card, the day's progress as a ring with its words beside it, and each item in its subject's
 // colour with the subject's mark (the subject's solid accent, W12-E).
@@ -62,7 +63,7 @@ export function PlanCard({ plan, lang, delay = 40 }: { plan: DayPlan; lang: Lang
               return (
                 <li key={i.topicKey}>
                   <Link
-                    href={`/family/understand?kind=${i.isTopic ? 'topic' : 'chapter'}&key=${encodeURIComponent(i.topicKey)}`}
+                    href={topicHref(i.topicKey)}
                     className={`fam-row fam-lift min-h-[56px] ${i.done ? 'bg-emerald/10' : 'bg-off-white hover:bg-slate/5'}`}
                   >
                     <span aria-hidden="true" className={`fam-chip-icon ${theme.chip}`}>

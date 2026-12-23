@@ -7112,6 +7112,36 @@ const QUEUE_BLOCKS = JSON.stringify([
   { type: 'practice', items: [{ id: 'p1', question: 'What is 2/7 + 3/7?', options: ['5/14', '5/7', '6/7', '1/7'], answer: 1, hint: 'The bottom number stays.', why: '2 + 3 = 5.', wrong: ['', '', '', ''] }] },
 ]);
 let queueSeen = null;
+// C649: what children marked wrong: two lessons (one marked by two children) and one tutor answer, opened to read, and
+// the first lesson dealt with. Illustrative words only; the rows are removed after.
+const MARKED_CHAT = 'f0000000-0000-4000-8000-0000000fa649';
+const marksGone = () => db.pg.exec(`delete from family.content_reports; delete from family.tutor_conversations where conversation_id = '${MARKED_CHAT}';`);
+const marksScreen = async (page) => {
+  await marksGone();
+  await db.pg.exec(`
+    insert into family.tutor_conversations (conversation_id, account_id, child_id, subject, title, turn_count, status, updated_at, last_at)
+      select '${MARKED_CHAT}', account_id, child_id, 'science', 'A question', 1, 'open', now(), now() from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.tutor_messages (message_id, conversation_id, account_id, child_id, role, blocks)
+      select '${MARKED_CHAT}', '${MARKED_CHAT}', account_id, child_id, 'tutor', '[{"type":"explanation","title":"How leaves make food","idea":"Green leaves make food from sunlight, water and air.","paragraphs":["Leaves take in carbon dioxide from the air and water from the roots."]}]'::jsonb
+        from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, message_id, lang) select account_id, child_id, '${MARKED_CHAT}', 'en' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch09.t01', 'en' from family.children where child_id in ('f0000000-0000-4000-8000-0000000fc001', 'f0000000-0000-4000-8000-0000000fc002');
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch01.t03', 'hi' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-marked-answer] summary').first().click();
+  await page.locator('[data-marked-answer] [data-queue-block]').first().waitFor({ timeout: 20000 });
+};
+const marksScreenDone = async (page) => {
+  const first = page.locator('[data-marked-lesson]').first();
+  const key = await first.getAttribute('data-marked-lesson');
+  const left = (await page.locator('[data-marked-lesson]').count()) - 1;
+  await first.locator('[data-report-done]').click();
+  await page.waitForFunction((n) => document.querySelectorAll('[data-marked-lesson]').length === n, left, { timeout: 15000 });
+  const { rows } = await db.pg.query(`select count(*)::int as n from family.content_reports where topic_key = $1`, [key]);
+  await marksGone();
+  if (key !== 'u.c10.science.jesc1.ch09.t01' || rows[0].n !== 0) throw new Error(`expected the lesson two children marked on top, then gone: ${key} ${rows[0].n}`);
+};
 const queueScreen = async (page) => {
   await db.pg.query(`delete from content.responses where model = $1`, [QUEUE_TAG]);
   await db.pg.query(
@@ -7547,6 +7577,50 @@ const w16b4Done = async () => {
   `);
 };
 // w16-b4 end
+// tutor-health begin
+// Control → AI → Tutor health: a few days of the tutor's answers, one failed and one cut, checked answers with their
+// first-word times, cost, unanswered topics asked and the paid route against its limit; removed afterwards.
+const TH = { school: 'f6470000-0000-4000-8000-0000000000c1' };
+const thSeed = async (page) => {
+  await db.pg.exec(`
+    insert into control.ai_usage_ledger (day, profile_id, provider_id, model, route_position, outcome, latency_ms, cost_usd, paid) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 1800, 0.12, true),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2600, 0.09, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'upstream_timeout', 20000, null, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'cut_short', 3100, 0.02, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 1, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2200, 0.1, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 9, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2900, 0.11, false);
+    insert into control.ai_qc_results (day, profile_id, ok, problems, first_text_ms, whole_ms) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', true, '{}', 900, 2600),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', false, '{too_short}', 1400, 1800);
+    insert into control.ai_usage (day, profile_id, provider_id, model, requests, failures, cap_refusals) values ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 5, 1, 2);
+    insert into content.topic_asks (board_id, class_level, subject, topic_key, language, day, asks) values
+      ('CBSE', 7, 'science', 'cbse.c7.sci.ch97.t01', 'en', (now() at time zone 'Asia/Kolkata')::date, 6),
+      ('CBSE', 8, 'maths', '*', 'hi', (now() at time zone 'Asia/Kolkata')::date - 3, 4);
+    insert into schools (school_id, name, jurisdiction) values ('${TH.school}', 'Harness Health School', 'IN-HR');
+    insert into control.ai_paid_customers (kind, customer_id, set_by) select 'school', '${TH.school}', user_id from users where role = 'super_admin' limit 1;
+    insert into control.settings (key, value) values ('ai.paid_limit_usd_per_month', '5'::jsonb) on conflict (key) do update set value = excluded.value;
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-health-window="7"]').waitFor({ timeout: 20000 });
+  const rows = await page.locator('[data-health-day]').count();
+  const unmet = await page.locator('[data-health-unmet-row]').count();
+  if (rows !== 30 || unmet < 3 || (await page.locator('[data-health-paid-line]').count()) !== 1) throw new Error(`Tutor health: ${rows} days, ${unmet} topics`);
+};
+const thDone = async () => {
+  await db.pg.exec(`
+    delete from control.ai_paid_customers where customer_id = '${TH.school}';
+    delete from schools where school_id = '${TH.school}';
+    delete from control.settings where key = 'ai.paid_limit_usd_per_month';
+    delete from content.topic_asks where topic_key in ('cbse.c7.sci.ch97.t01') or (topic_key = '*' and subject = 'maths');
+    set session_replication_role = replica;
+    delete from control.ai_usage_ledger where model = 'harness-health';
+    delete from control.ai_qc_results where profile_id = 'family.resolver';
+    delete from control.ai_usage where model = 'harness-health';
+    set session_replication_role = origin;
+  `);
+};
+// tutor-health end
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
@@ -8008,6 +8082,7 @@ const SCREENS = [
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
   ['founder', 'control-ai-lab', '/control/ai/lab'],
+  ['founder', 'control-ai-health', '/control/ai/health', thSeed, thDone],
   ['founder', 'control-ai-lab-run', '/control/ai/lab', labRunOpen, labDone],
   // g4 end
   // m1-4 begin
@@ -8037,6 +8112,7 @@ const SCREENS = [
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
   ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
+  ['founder', 'control-content-reports', '/control/content/reports', marksScreen, marksScreenDone],
   // m2-12 end
   // am-3 begin
   // AI answer-sheet marking (C347, C348): a paper's four steps, one script beside its pages, approving, the exam's

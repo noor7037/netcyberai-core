@@ -1,0 +1,5030 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh2.ch13",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh2",
+ "number": 13,
+ "title": {
+  "en": "Two Variables, One Line",
+  "hi": "दो चर, एक रेखा"
+ },
+ "big_idea": {
+  "en": "An equation in two variables has a whole line of solutions; its slope and intercept describe that line, and two lines meet where both equations are true.",
+  "hi": "दो चरों वाले समीकरण के हलों की पूरी रेखा होती है; उसकी ढाल और अंतःखंड उस रेखा को बताते हैं, और दो रेखाएँ वहाँ मिलती हैं जहाँ दोनों समीकरण सही हों।"
+ },
+ "outcomes": [
+  {
+   "en": "Write situations as linear equations in two variables in the form ax + by + c = 0.",
+   "hi": "स्थितियों को ax + by + c = 0 रूप में दो चरों वाले रैखिक समीकरणों में लिखना।"
+  },
+  {
+   "en": "Find and check solutions, and plot them as a straight line.",
+   "hi": "हल निकालना और जाँचना, और उन्हें सीधी रेखा की तरह प्लॉट करना।"
+  },
+  {
+   "en": "Find the slope from two points and read slope and intercept from y = mx + c.",
+   "hi": "दो बिंदुओं से ढाल निकालना और y = mx + c से ढाल और अंतःखंड पढ़ना।"
+  },
+  {
+   "en": "Solve a pair of linear equations and tell when it has one, no or infinitely many solutions.",
+   "hi": "रैखिक समीकरणों का युग्म हल करना और बताना कि उसके एक, शून्य या अनगिनत हल कब होते हैं।"
+  }
+ ],
+ "minutes": 70,
+ "hook": {
+  "scene": {
+   "en": "At a school stall, 2 samosas and 1 juice cost ₹50, while 1 samosa and 2 juices cost ₹55. Nobody wrote down the separate prices.",
+   "hi": "स्कूल के एक स्टॉल पर 2 समोसे और 1 जूस ₹50 के हैं, जबकि 1 समोसा और 2 जूस ₹55 के। किसी ने अलग-अलग दाम नहीं लिखे।"
+  },
+  "question": {
+   "en": "How can two bills reveal the price of each item?",
+   "hi": "दो बिल हर चीज़ का दाम कैसे बता सकते हैं?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Linear equations in two variables",
+    "hi": "दो चरों वाले रैखिक समीकरण"
+   },
+   "short": {
+    "en": "A linear equation in two variables links x and y with only first powers, and can always be written as ax + by + c = 0 with a and b not both zero.",
+    "hi": "दो चरों वाला रैखिक समीकरण x और y को सिर्फ़ पहली घात में जोड़ता है, और इसे हमेशा ax + by + c = 0 लिखा जा सकता है, जिसमें a और b दोनों शून्य न हों।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "13.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a situation as a linear equation in two variables.",
+     "hi": "किसी स्थिति को दो चरों वाले रैखिक समीकरण में लिखना।"
+    },
+    {
+     "en": "Put an equation in the standard form ax + by + c = 0 and read a, b and c.",
+     "hi": "समीकरण को मानक रूप ax + by + c = 0 में लाना और a, b, c पढ़ना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "linear equation",
+     "hi": "रैखिक समीकरण",
+     "gloss": {
+      "en": "an equation whose graph is a straight line",
+      "hi": "ऐसा समीकरण जिसका ग्राफ़ सीधी रेखा हो"
+     }
+    },
+    {
+     "en": "variable",
+     "hi": "चर",
+     "gloss": {
+      "en": "a letter like x or y that can take many values",
+      "hi": "x या y जैसा अक्षर जो कई मान ले सके"
+     }
+    },
+    {
+     "en": "standard form",
+     "hi": "मानक रूप",
+     "gloss": {
+      "en": "ax + by + c = 0",
+      "hi": "ax + by + c = 0"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q001",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Solve 3x − 7 = 11.",
+       "hi": "3x − 7 = 11 हल करो।"
+      },
+      "options": [
+       {
+        "en": "x = 6",
+        "hi": "x = 6"
+       },
+       {
+        "en": "x = 4/3",
+        "hi": "x = 4/3"
+       },
+       {
+        "en": "x = 18",
+        "hi": "x = 18"
+       },
+       {
+        "en": "x = 54",
+        "hi": "x = 54"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 3x = 18.",
+        "hi": "सही: 3x = 18।"
+       },
+       {
+        "en": "That subtracts 7 instead of adding it.",
+        "hi": "यह 7 जोड़ने के बजाय घटाता है।"
+       },
+       {
+        "en": "That forgets to divide by 3.",
+        "hi": "यह 3 से भाग देना भूल गया।"
+       },
+       {
+        "en": "That multiplies by 3.",
+        "hi": "यह 3 से गुणा करता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8: linear equations in one variable",
+      "hi": "Class 8: एक चर वाले रैखिक समीकरण"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Aman has exactly ₹30 to spend at the stationery shop. Pens cost ₹5 and pencils cost ₹2.",
+      "hi": "अमन के पास स्टेशनरी की दुकान पर ख़र्च करने के लिए ठीक ₹30 हैं। पेन ₹5 का और पेंसिल ₹2 की है।"
+     },
+     "question": {
+      "en": "How can one equation hold every way he could spend all ₹30?",
+      "hi": "एक समीकरण उसके पूरे ₹30 ख़र्च करने के हर तरीक़े को कैसे पकड़े?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two unknowns, first powers only",
+      "hi": "दो अनजान, सिर्फ़ पहली घात"
+     },
+     "plain": {
+      "en": "If Aman buys x pens and y pencils, the cost is 5x + 2y. Spending exactly ₹30 gives 5x + 2y = 30, an equation in two variables, x and y.",
+      "hi": "अगर अमन x पेन और y पेंसिल ख़रीदे, तो दाम 5x + 2y है। ठीक ₹30 ख़र्च करने से 5x + 2y = 30 मिलता है, दो चरों x और y वाला समीकरण।"
+     },
+     "body": [
+      {
+       "en": "It is linear because x and y appear only to the first power: no x², no xy, no 1/x.",
+       "hi": "यह रैखिक है क्योंकि x और y सिर्फ़ पहली घात में आते हैं: न x², न xy, न 1/x।"
+      },
+      {
+       "en": "Every such equation can be written as ax + by + c = 0, the standard form, with a and b not both zero. Here 5x + 2y − 30 = 0, so a = 5, b = 2, c = −30.",
+       "hi": "ऐसा हर समीकरण ax + by + c = 0 लिखा जा सकता है, जो मानक रूप है, जिसमें a और b दोनों शून्य न हों। यहाँ 5x + 2y − 30 = 0, इसलिए a = 5, b = 2, c = −30।"
+      },
+      {
+       "en": "Move every term to one side, keeping the signs right. y = 3x − 5 becomes 3x − y − 5 = 0, so a = 3, b = −1, c = −5.",
+       "hi": "हर पद को एक तरफ़ ले जाओ, चिह्न सही रखते हुए। y = 3x − 5 बनता है 3x − y − 5 = 0, इसलिए a = 3, b = −1, c = −5।"
+      },
+      {
+       "en": "Even x = 3 is one: 1·x + 0·y − 3 = 0. Here b = 0, but a is not.",
+       "hi": "x = 3 भी एक है: 1·x + 0·y − 3 = 0। यहाँ b = 0 है, पर a नहीं।"
+      }
+     ],
+     "board": {
+      "en": "An equation which can be put in the form ax + by + c = 0, where a, b and c are real numbers and a and b are not both zero, is a linear equation in two variables.",
+      "hi": "जो समीकरण ax + by + c = 0 के रूप में रखा जा सके, जहाँ a, b और c वास्तविक संख्याएँ हैं और a और b दोनों शून्य नहीं हैं, वह दो चरों वाला रैखिक समीकरण है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a situation to ax + by + c = 0",
+      "hi": "स्थिति से ax + by + c = 0 तक"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 409\"><style>.f1a{animation:f1d 1.2s linear infinite}@keyframes f1d{to{stroke-dashoffset:-14}}.f1p{animation:f1pu 2.4s ease-in-out infinite}@keyframes f1pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"409\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><defs><marker id=\"f1m\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#1C1B1A\"/></marker></defs><rect x=\"12\" y=\"40\" width=\"336\" height=\"58\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\"/><text data-t=\"s1\" x=\"180\" y=\"64\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"s2\" x=\"180\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><line x1=\"180\" y1=\"100\" x2=\"180\" y2=\"116\" stroke=\"#1C1B1A\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\" class=\"f1a\" marker-end=\"url(#f1m)\"/><rect x=\"80\" y=\"120\" width=\"200\" height=\"38\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"180\" y=\"145\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1C1B1A\">5x + 2y = 30</text><line x1=\"180\" y1=\"160\" x2=\"180\" y2=\"176\" stroke=\"#1C1B1A\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\" class=\"f1a\" marker-end=\"url(#f1m)\"/><rect x=\"70\" y=\"180\" width=\"220\" height=\"38\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\" class=\"f1p\"/><text x=\"180\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1C1B1A\">5x + 2y − 30 = 0</text><text x=\"80\" y=\"242\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">a = 5</text><text x=\"180\" y=\"242\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369A1\">b = 2</text><text x=\"280\" y=\"242\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">c = −30</text><text data-t=\"s3\" x=\"180\" y=\"266\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"s4\" x=\"180\" y=\"288\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><rect x=\"8\" y=\"304\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"324\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"345\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"366\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"387\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "From a situation to ax + by + c = 0",
+       "hi": "स्थिति से ax + by + c = 0 तक"
+      },
+      "s1": {
+       "en": "x pens at ₹5 and y pencils at ₹2",
+       "hi": "x पेन ₹5 के और y पेंसिल ₹2 की"
+      },
+      "s2": {
+       "en": "cost ₹30 in all",
+       "hi": "कुल ₹30 की"
+      },
+      "s3": {
+       "en": "ax + by + c = 0, a and b not both 0",
+       "hi": "ax + by + c = 0, a और b दोनों 0 नहीं"
+      },
+      "s4": {
+       "en": "x and y appear only to the power 1",
+       "hi": "x और y सिर्फ़ घात 1 में आते हैं"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "linear equation: its graph is a straight line",
+       "hi": "रैखिक समीकरण: जिसका ग्राफ़ सीधी रेखा हो"
+      },
+      "k1": {
+       "en": "variable: a letter that can take many values",
+       "hi": "चर: अक्षर जो कई मान ले सकता है"
+      },
+      "k2": {
+       "en": "standard form: ax + by + c = 0",
+       "hi": "मानक रूप: ax + by + c = 0"
+      }
+     },
+     "caption": {
+      "en": "Three boxes joined by arrows: the shopping situation, the equation 5x + 2y = 30, and the standard form 5x + 2y − 30 = 0 with a = 5, b = 2 and c = −30 read off below.",
+      "hi": "तीरों से जुड़े तीन बॉक्स: ख़रीदारी की स्थिति, समीकरण 5x + 2y = 30, और मानक रूप 5x + 2y − 30 = 0, नीचे a = 5, b = 2 और c = −30 पढ़े हुए।"
+     },
+     "alt": {
+      "en": "A situation turned into a linear equation and its standard form, the two rules for \"linear\", and a key-terms box.",
+      "hi": "एक स्थिति जो रैखिक समीकरण और उसके मानक रूप में बदली, \"रैखिक\" के दो नियम, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "c carries the sign it has once everything is on the left.",
+       "hi": "सब कुछ बाईं तरफ़ लाने पर c का जो चिह्न हो, वही रहता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-equations",
+     "before": {
+      "en": "Match each situation with its equation. Predict first: pens at ₹5, pencils at ₹2, ₹30 in all — which equation fits?",
+      "hi": "हर स्थिति को उसके समीकरण से मिलाओ। पहले अंदाज़ा लगाओ: ₹5 के पेन, ₹2 की पेंसिल, कुल ₹30 — कौन-सा समीकरण फ़िट है?"
+     },
+     "after": {
+      "en": "Each situation became ax + by = something; moving it across gave the standard form ax + by + c = 0.",
+      "hi": "हर स्थिति ax + by = कुछ बनी; उसे दूसरी तरफ़ ले जाने पर मानक रूप ax + by + c = 0 मिला।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Apples cost ₹120 a kg and bananas ₹40 a kg. Riya spends ₹400 on x kg of apples and y kg of bananas. Write the equation in standard form and give a, b, c.",
+      "hi": "सेब ₹120 प्रति kg और केले ₹40 प्रति kg हैं। रिया x kg सेब और y kg केले पर ₹400 ख़र्च करती है। समीकरण मानक रूप में लिखो और a, b, c बताओ।"
+     },
+     "steps": [
+      {
+       "en": "Cost of apples 120x, cost of bananas 40y.",
+       "hi": "सेब का दाम 120x, केलों का दाम 40y।"
+      },
+      {
+       "en": "120x + 40y = 400.",
+       "hi": "120x + 40y = 400।"
+      },
+      {
+       "en": "Standard form: 120x + 40y − 400 = 0, so a = 120, b = 40, c = −400.",
+       "hi": "मानक रूप: 120x + 40y − 400 = 0, इसलिए a = 120, b = 40, c = −400।"
+      }
+     ],
+     "answer": {
+      "en": "120x + 40y − 400 = 0 with a = 120, b = 40, c = −400.",
+      "hi": "120x + 40y − 400 = 0, जिसमें a = 120, b = 40, c = −400।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write y = 3x − 5 in standard form.",
+       "hi": "y = 3x − 5 को मानक रूप में लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Move y to the right: 0 = 3x − y − 5.",
+        "hi": "y को दाईं तरफ़ ले जाओ: 0 = 3x − y − 5।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch13-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What are a, b and c?",
+        "hi": "a, b और c क्या हैं?"
+       },
+       "options": [
+        {
+         "en": "a = 3, b = 1, c = −5",
+         "hi": "a = 3, b = 1, c = −5"
+        },
+        {
+         "en": "a = 3, b = −1, c = −5",
+         "hi": "a = 3, b = −1, c = −5"
+        },
+        {
+         "en": "a = 3, b = −1, c = 5",
+         "hi": "a = 3, b = −1, c = 5"
+        },
+        {
+         "en": "a = 1, b = 3, c = −5",
+         "hi": "a = 1, b = 3, c = −5"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "y moved across, so its sign became minus.",
+         "hi": "y दूसरी तरफ़ गया, इसलिए उसका चिह्न माइनस हुआ।"
+        },
+        {
+         "en": "Right: 3x − y − 5 = 0.",
+         "hi": "सही: 3x − y − 5 = 0।"
+        },
+        {
+         "en": "The −5 keeps its sign.",
+         "hi": "−5 का चिह्न वही रहता है।"
+        },
+        {
+         "en": "That mixes up x and y.",
+         "hi": "यह x और y को मिला देता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which equation is linear in two variables?",
+       "hi": "कौन-सा समीकरण दो चरों में रैखिक है?"
+      },
+      "options": [
+       {
+        "en": "xy = 12",
+        "hi": "xy = 12"
+       },
+       {
+        "en": "x² + y = 4",
+        "hi": "x² + y = 4"
+       },
+       {
+        "en": "2x − 3y = 7",
+        "hi": "2x − 3y = 7"
+       },
+       {
+        "en": "1/x + y = 2",
+        "hi": "1/x + y = 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "x times y is not linear.",
+        "hi": "x गुणा y रैखिक नहीं।"
+       },
+       {
+        "en": "x² is a second power.",
+        "hi": "x² दूसरी घात है।"
+       },
+       {
+        "en": "Right: x and y only to the first power.",
+        "hi": "सही: x और y सिर्फ़ पहली घात में।"
+       },
+       {
+        "en": "1/x is not a first power of x.",
+        "hi": "1/x, x की पहली घात नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Check each term: is it a number, or a number times x or y alone?",
+      "hi": "हर पद जाँचो: क्या यह संख्या है, या संख्या गुणा अकेला x या y?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "x = 3 is not an equation in two variables, because y is missing.",
+      "hi": "x = 3 दो चरों वाला समीकरण नहीं है, क्योंकि y नहीं है।"
+     },
+     "right": {
+      "en": "x = 3 can be read as 1·x + 0·y − 3 = 0, a linear equation in two variables with b = 0.",
+      "hi": "x = 3 को 1·x + 0·y − 3 = 0 पढ़ सकते हैं, b = 0 वाला दो चरों का रैखिक समीकरण।"
+     },
+     "why": {
+      "en": "On a graph of x and y, it is the upright line through x = 3: every point (3, y) fits it.",
+      "hi": "x और y के ग्राफ़ पर यह x = 3 से गुज़रती खड़ी रेखा है: हर बिंदु (3, y) इसमें फ़िट है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Linear: x and y only to the first power.",
+       "hi": "रैखिक: x और y सिर्फ़ पहली घात में।"
+      },
+      {
+       "en": "Standard form: ax + by + c = 0, with a and b not both 0.",
+       "hi": "मानक रूप: ax + by + c = 0, a और b दोनों 0 नहीं।"
+      },
+      {
+       "en": "Move all terms to one side and keep their signs to read a, b, c.",
+       "hi": "a, b, c पढ़ने के लिए सारे पद एक तरफ़ लाओ और चिह्न सँभालो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "5x + 2y = 30 holds every way: any pair (x, y) that makes it true is one way to spend exactly ₹30.",
+      "hi": "5x + 2y = 30 हर तरीक़ा पकड़ता है: जो भी जोड़ी (x, y) इसे सही करे, वह ठीक ₹30 ख़र्च करने का एक तरीक़ा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch13-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write 5x + 2y = 30 in standard form. What is c?",
+       "hi": "5x + 2y = 30 को मानक रूप में लिखो। c क्या है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "−30",
+        "hi": "−30"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Moving 30 across changes its sign.",
+        "hi": "30 को दूसरी तरफ़ ले जाने पर चिह्न बदलता है।"
+       },
+       {
+        "en": "That is a.",
+        "hi": "यह a है।"
+       },
+       {
+        "en": "That is b.",
+        "hi": "यह b है।"
+       },
+       {
+        "en": "Right: 5x + 2y − 30 = 0.",
+        "hi": "सही: 5x + 2y − 30 = 0।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The perimeter of a rectangle with length l and breadth b is 24 cm. Which equation fits?",
+       "hi": "लंबाई l और चौड़ाई b वाले आयत का परिमाप 24 cm है। कौन-सा समीकरण फ़िट है?"
+      },
+      "options": [
+       {
+        "en": "l + b = 12",
+        "hi": "l + b = 12"
+       },
+       {
+        "en": "l + b = 24",
+        "hi": "l + b = 24"
+       },
+       {
+        "en": "lb = 24",
+        "hi": "lb = 24"
+       },
+       {
+        "en": "2l + b = 24",
+        "hi": "2l + b = 24"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2(l + b) = 24.",
+        "hi": "सही: 2(l + b) = 24।"
+       },
+       {
+        "en": "The perimeter is twice l + b.",
+        "hi": "परिमाप l + b का दोगुना है।"
+       },
+       {
+        "en": "That is the area.",
+        "hi": "यह क्षेत्रफल है।"
+       },
+       {
+        "en": "Both sides are doubled.",
+        "hi": "दोनों भुजाएँ दोगुनी होती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write x = 3 as ax + by + c = 0. What is b?",
+       "hi": "x = 3 को ax + by + c = 0 में लिखो। b क्या है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a.",
+        "hi": "यह a है।"
+       },
+       {
+        "en": "Right: 1·x + 0·y − 3 = 0.",
+        "hi": "सही: 1·x + 0·y − 3 = 0।"
+       },
+       {
+        "en": "c is −3; b is the y coefficient.",
+        "hi": "c = −3 है; b, y का गुणांक है।"
+       },
+       {
+        "en": "That is c.",
+        "hi": "यह c है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Riya is 4 years older than Kabir. With Riya's age r and Kabir's age k, which is the standard form?",
+       "hi": "रिया कबीर से 4 साल बड़ी है। रिया की उम्र r और कबीर की k लें, तो मानक रूप कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "r + k − 4 = 0",
+        "hi": "r + k − 4 = 0"
+       },
+       {
+        "en": "k − r − 4 = 0",
+        "hi": "k − r − 4 = 0"
+       },
+       {
+        "en": "r − k − 4 = 0",
+        "hi": "r − k − 4 = 0"
+       },
+       {
+        "en": "4r − k = 0",
+        "hi": "4r − k = 0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That says their ages add to 4.",
+        "hi": "यह कहता है उनकी उम्र का योग 4 है।"
+       },
+       {
+        "en": "That makes Kabir older.",
+        "hi": "यह कबीर को बड़ा बनाता है।"
+       },
+       {
+        "en": "Right: r = k + 4.",
+        "hi": "सही: r = k + 4।"
+       },
+       {
+        "en": "That multiplies instead of adding.",
+        "hi": "यह जोड़ने के बजाय गुणा करता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is NOT a linear equation in two variables?",
+       "hi": "कौन-सा दो चरों वाला रैखिक समीकरण नहीं है?"
+      },
+      "options": [
+       {
+        "en": "x + y = 4",
+        "hi": "x + y = 4"
+       },
+       {
+        "en": "3x = 2y",
+        "hi": "3x = 2y"
+       },
+       {
+        "en": "y = 7",
+        "hi": "y = 7"
+       },
+       {
+        "en": "x² + y = 4",
+        "hi": "x² + y = 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "This is linear.",
+        "hi": "यह रैखिक है।"
+       },
+       {
+        "en": "This is 3x − 2y = 0, linear.",
+        "hi": "यह 3x − 2y = 0 है, रैखिक।"
+       },
+       {
+        "en": "This is 0·x + 1·y − 7 = 0, linear.",
+        "hi": "यह 0·x + 1·y − 7 = 0 है, रैखिक।"
+       },
+       {
+        "en": "Right: x² is a second power.",
+        "hi": "सही: x² दूसरी घात है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q009",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why must a and b not both be zero in ax + by + c = 0?",
+       "hi": "ax + by + c = 0 में a और b दोनों शून्य क्यों नहीं हो सकते?"
+      },
+      "options": [
+       {
+        "en": "Then x and y would vanish and no equation in them is left",
+        "hi": "तब x और y ग़ायब हो जाते और उनमें कोई समीकरण नहीं बचता"
+       },
+       {
+        "en": "Because c must be zero",
+        "hi": "क्योंकि c शून्य होना चाहिए"
+       },
+       {
+        "en": "Because the line would be too steep",
+        "hi": "क्योंकि रेखा बहुत खड़ी हो जाती"
+       },
+       {
+        "en": "There is no reason",
+        "hi": "कोई वजह नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 0x + 0y + c = 0 says nothing about x or y.",
+        "hi": "सही: 0x + 0y + c = 0, x या y के बारे में कुछ नहीं कहता।"
+       },
+       {
+        "en": "c can be any number.",
+        "hi": "c कोई भी संख्या हो सकती है।"
+       },
+       {
+        "en": "Steepness is about a and b being non-zero, not both zero.",
+        "hi": "खड़ापन a और b के मान से है, दोनों शून्य होने से नहीं।"
+       },
+       {
+        "en": "Without x and y it is not an equation in them.",
+        "hi": "x और y के बिना यह उनका समीकरण नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a010",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "x = 3 is a linear equation in two variables.",
+       "hi": "x = 3 दो चरों वाला रैखिक समीकरण है।"
+      },
+      "reason": {
+       "en": "It can be written as 1·x + 0·y − 3 = 0, with a and b not both zero.",
+       "hi": "इसे 1·x + 0·y − 3 = 0 लिखा जा सकता है, जिसमें a और b दोनों शून्य नहीं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and writing it in standard form is the reason.",
+        "hi": "दोनों सही, और मानक रूप में लिखना ही कारण है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a011",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "xy = 6 is a linear equation in two variables.",
+       "hi": "xy = 6 दो चरों वाला रैखिक समीकरण है।"
+      },
+      "reason": {
+       "en": "A linear equation has x and y only to the first power, with no product xy.",
+       "hi": "रैखिक समीकरण में x और y सिर्फ़ पहली घात में होते हैं, xy का गुणनफल नहीं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, xy is not linear; the reason is true.",
+        "hi": "दावा गलत है, xy रैखिक नहीं; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Solutions: what they mean and how they look",
+    "hi": "हल: उनका मतलब और उनका चित्र"
+   },
+   "short": {
+    "en": "A solution is a pair (x, y) that makes the equation true; a linear equation in two variables has infinitely many, and on a graph they fill one straight line.",
+    "hi": "हल ऐसी जोड़ी (x, y) है जो समीकरण को सही करे; दो चरों वाले रैखिक समीकरण के अनगिनत हल होते हैं, और ग्राफ़ पर वे एक सीधी रेखा भरते हैं।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "13.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Check whether a pair is a solution, and find solutions by choosing x.",
+     "hi": "जाँचना कि कोई जोड़ी हल है या नहीं, और x चुनकर हल निकालना।"
+    },
+    {
+     "en": "Plot solutions and see that they lie on one straight line.",
+     "hi": "हल प्लॉट करना और देखना कि वे एक सीधी रेखा पर हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "solution",
+     "hi": "हल",
+     "gloss": {
+      "en": "a pair (x, y) that makes the equation true",
+      "hi": "ऐसी जोड़ी (x, y) जो समीकरण को सही करे"
+     }
+    },
+    {
+     "en": "ordered pair",
+     "hi": "क्रमित युग्म",
+     "gloss": {
+      "en": "(x, y) with x first and y second",
+      "hi": "(x, y), पहले x फिर y"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write 2x = 7 − 3y in standard form. What is b?",
+       "hi": "2x = 7 − 3y को मानक रूप में लिखो। b क्या है?"
+      },
+      "options": [
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "−7",
+        "hi": "−7"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Moving −3y to the left makes it +3y.",
+        "hi": "−3y को बाईं तरफ़ लाने पर +3y बनता है।"
+       },
+       {
+        "en": "Right: 2x + 3y − 7 = 0.",
+        "hi": "सही: 2x + 3y − 7 = 0।"
+       },
+       {
+        "en": "That is a.",
+        "hi": "यह a है।"
+       },
+       {
+        "en": "That is c.",
+        "hi": "यह c है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1: standard form",
+      "hi": "टॉपिक 1: मानक रूप"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Aman tries some ways to spend his ₹30: 0 pens and 15 pencils, 2 pens and 10 pencils, 4 pens and 5 pencils.",
+      "hi": "अमन ₹30 ख़र्च करने के कुछ तरीक़े आज़माता है: 0 पेन और 15 पेंसिल, 2 पेन और 10 पेंसिल, 4 पेन और 5 पेंसिल।"
+     },
+     "question": {
+      "en": "How many ways are there, and what do they look like on a graph?",
+      "hi": "कितने तरीक़े हैं, और ग्राफ़ पर वे कैसे दिखते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Pick x, work out y",
+      "hi": "x चुनो, y निकालो"
+     },
+     "plain": {
+      "en": "A solution of x + 2y = 8 is a pair (x, y) that makes x + 2y equal to 8. (2, 3) works because 2 + 2 × 3 = 8; (3, 3) does not, because 3 + 6 = 9.",
+      "hi": "x + 2y = 8 का हल ऐसी जोड़ी (x, y) है जो x + 2y को 8 के बराबर करे। (2, 3) चलता है क्योंकि 2 + 2 × 3 = 8; (3, 3) नहीं, क्योंकि 3 + 6 = 9।"
+     },
+     "body": [
+      {
+       "en": "To find solutions, choose any x and solve for y: y = (8 − x) ÷ 2. x = 0 gives y = 4; x = 4 gives y = 2; x = 5 gives y = 1.5.",
+       "hi": "हल निकालने के लिए कोई भी x चुनो और y निकालो: y = (8 − x) ÷ 2। x = 0 पर y = 4; x = 4 पर y = 2; x = 5 पर y = 1.5।"
+      },
+      {
+       "en": "Every x gives a y, so there are infinitely many solutions, not one.",
+       "hi": "हर x एक y देता है, इसलिए हल अनगिनत हैं, एक नहीं।"
+      },
+      {
+       "en": "Plot the solutions as points (x, y): they all lie on one straight line. Every point on that line is a solution, and every solution is on the line.",
+       "hi": "हलों को बिंदु (x, y) की तरह प्लॉट करो: वे सब एक सीधी रेखा पर आते हैं। उस रेखा का हर बिंदु हल है, और हर हल रेखा पर है।"
+      },
+      {
+       "en": "Two easy points: put x = 0 to find where the line meets the y-axis, and y = 0 for the x-axis. For 2x + 3y = 12 these are (0, 4) and (6, 0).",
+       "hi": "दो आसान बिंदु: x = 0 रखकर देखो रेखा y-अक्ष से कहाँ मिलती है, और y = 0 रखकर x-अक्ष से। 2x + 3y = 12 के लिए ये (0, 4) और (6, 0) हैं।"
+      }
+     ],
+     "board": {
+      "en": "A linear equation in two variables has infinitely many solutions, and the graph of all of them is a straight line.",
+      "hi": "दो चरों वाले रैखिक समीकरण के अनगिनत हल होते हैं, और उन सबका ग्राफ़ एक सीधी रेखा है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "All the solutions make a line",
+      "hi": "सारे हल मिलकर एक रेखा"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 403\"><style>.f2p{animation:f2pu 2.4s ease-in-out infinite}@keyframes f2pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"403\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"40\" y1=\"220\" x2=\"40\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"76\" y1=\"220\" x2=\"76\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"112\" y1=\"220\" x2=\"112\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"148\" y1=\"220\" x2=\"148\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"184\" y1=\"220\" x2=\"184\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"220\" y1=\"220\" x2=\"220\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"256\" y1=\"220\" x2=\"256\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"292\" y1=\"220\" x2=\"292\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"328\" y1=\"220\" x2=\"328\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"220\" x2=\"328\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"184\" x2=\"328\" y2=\"184\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"148\" x2=\"328\" y2=\"148\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"112\" x2=\"328\" y2=\"112\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"76\" x2=\"328\" y2=\"76\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"40\" x2=\"328\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"40\" y1=\"220\" x2=\"328\" y2=\"220\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"220\" x2=\"40\" y2=\"40\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"112\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"184\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"256\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">6</text><text x=\"328\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">8</text><text x=\"32\" y=\"153\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"32\" y=\"81\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">4</text><line x1=\"40\" y1=\"76\" x2=\"328\" y2=\"220\" stroke=\"#0F766E\" stroke-width=\"3\"/><circle cx=\"40\" cy=\"76.0\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"112\" cy=\"112.0\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"184\" cy=\"148.0\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"256\" cy=\"184.0\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"328\" cy=\"220.0\" r=\"5.5\" fill=\"#0F766E\"/><circle cx=\"148\" cy=\"112\" r=\"6\" fill=\"#B42318\" class=\"f2p\"/><text x=\"158\" y=\"104\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">(3, 3)</text><text x=\"48\" y=\"66\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">(0, 4)</text><text x=\"190\" y=\"138\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">(4, 2)</text><text x=\"324\" y=\"208\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">(8, 0)</text><text x=\"241.6\" y=\"61.6\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\">x + 2y = 8</text><text data-t=\"o1\" x=\"180\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"o2\" x=\"180\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" fill=\"#B42318\"/><rect x=\"8\" y=\"298\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"318\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"339\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k0b\" x=\"36\" y=\"360\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"381\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "All the solutions make a line",
+       "hi": "सारे हल मिलकर एक रेखा"
+      },
+      "o1": {
+       "en": "every point on the line is a solution",
+       "hi": "रेखा का हर बिंदु एक हल है"
+      },
+      "o2": {
+       "en": "(3, 3) is off the line: 3 + 6 = 9, not 8",
+       "hi": "(3, 3) रेखा से बाहर: 3 + 6 = 9, 8 नहीं"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "solution:",
+       "hi": "हल:"
+      },
+      "k0b": {
+       "en": "a pair (x, y) that makes the equation true",
+       "hi": "ऐसी जोड़ी (x, y) जो समीकरण सही करे"
+      },
+      "k1": {
+       "en": "ordered pair: (x, y): x first, then y",
+       "hi": "क्रमित युग्म: (x, y): पहले x, फिर y"
+      }
+     },
+     "caption": {
+      "en": "A grid with the green line x + 2y = 8 from (0, 4) to (8, 0); green dots at (0, 4), (2, 3), (4, 2), (6, 1) and (8, 0) sit on it, and a pulsing red dot at (3, 3) sits just above it.",
+      "hi": "जाली पर हरी रेखा x + 2y = 8, (0, 4) से (8, 0) तक; हरे बिंदु (0, 4), (2, 3), (4, 2), (6, 1) और (8, 0) उस पर हैं, और चमकता लाल बिंदु (3, 3) उसके ठीक ऊपर है।"
+     },
+     "alt": {
+      "en": "Solutions plotted on one line, a non-solution off it, and a key-terms box.",
+      "hi": "एक रेखा पर प्लॉट किए हल, उससे बाहर एक ग़ैर-हल, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "Every step of 2 to the right drops the line by 1.",
+       "hi": "दाईं तरफ़ 2 का हर क़दम रेखा को 1 नीचे लाता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-solutions",
+     "before": {
+      "en": "Put each pair into x + 2y and sort it: solution or not. Predict first: is (3, 3) a solution?",
+      "hi": "हर जोड़ी को x + 2y में रखो और छाँटो: हल है या नहीं। पहले अंदाज़ा लगाओ: क्या (3, 3) हल है?"
+     },
+     "after": {
+      "en": "Pairs that gave 8 were solutions; (3, 3) gave 9 and was not.",
+      "hi": "जो जोड़ियाँ 8 देती थीं वे हल थीं; (3, 3) ने 9 दिया और हल नहीं था।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-solution-line",
+     "before": {
+      "en": "Slide x along the line x + y = 5 and read each point. Predict: if x = 2, what is y?",
+      "hi": "x को रेखा x + y = 5 पर खिसकाओ और हर बिंदु पढ़ो। अंदाज़ा लगाओ: x = 2 हो तो y क्या है?"
+     },
+     "after": {
+      "en": "Every point on the line was a solution; as x went up by 1, y went down by 1.",
+      "hi": "रेखा का हर बिंदु हल था; x 1 बढ़ा तो y 1 घटा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find four solutions of x + 2y = 8 and check whether (3, 3) is one.",
+      "hi": "x + 2y = 8 के चार हल निकालो और जाँचो कि क्या (3, 3) एक हल है।"
+     },
+     "steps": [
+      {
+       "en": "y = (8 − x) ÷ 2. x = 0 gives y = 4; x = 8 gives y = 0.",
+       "hi": "y = (8 − x) ÷ 2। x = 0 पर y = 4; x = 8 पर y = 0।"
+      },
+      {
+       "en": "x = 2 gives y = 3; x = 4 gives y = 2.",
+       "hi": "x = 2 पर y = 3; x = 4 पर y = 2।"
+      },
+      {
+       "en": "For (3, 3): 3 + 2 × 3 = 9, not 8, so it is not a solution.",
+       "hi": "(3, 3) के लिए: 3 + 2 × 3 = 9, 8 नहीं, इसलिए यह हल नहीं।"
+      }
+     ],
+     "answer": {
+      "en": "(0, 4), (8, 0), (2, 3) and (4, 2) are solutions; (3, 3) is not.",
+      "hi": "(0, 4), (8, 0), (2, 3) और (4, 2) हल हैं; (3, 3) नहीं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find where the line 2x + 3y = 12 meets the x-axis.",
+       "hi": "रेखा 2x + 3y = 12, x-अक्ष से कहाँ मिलती है, निकालो।"
+      },
+      "shown": [
+       {
+        "en": "On the x-axis, y = 0, so 2x = 12.",
+        "hi": "x-अक्ष पर y = 0, इसलिए 2x = 12।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch13-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which point is it?",
+        "hi": "कौन-सा बिंदु है?"
+       },
+       "options": [
+        {
+         "en": "(0, 4)",
+         "hi": "(0, 4)"
+        },
+        {
+         "en": "(12, 0)",
+         "hi": "(12, 0)"
+        },
+        {
+         "en": "(6, 0)",
+         "hi": "(6, 0)"
+        },
+        {
+         "en": "(0, 6)",
+         "hi": "(0, 6)"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is where it meets the y-axis.",
+         "hi": "यह y-अक्ष वाला बिंदु है।"
+        },
+        {
+         "en": "That forgets to divide by 2.",
+         "hi": "यह 2 से भाग देना भूल गया।"
+        },
+        {
+         "en": "Right: x = 6 when y = 0.",
+         "hi": "सही: y = 0 पर x = 6।"
+        },
+        {
+         "en": "The x and y are swapped.",
+         "hi": "x और y उलट गए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is (1, 2) a solution of 3x + y = 5?",
+       "hi": "क्या (1, 2), 3x + y = 5 का हल है?"
+      },
+      "options": [
+       {
+        "en": "No, 1 + 2 = 3",
+        "hi": "नहीं, 1 + 2 = 3"
+       },
+       {
+        "en": "No, 3 + 6 = 9",
+        "hi": "नहीं, 3 + 6 = 9"
+       },
+       {
+        "en": "Only if x = 2",
+        "hi": "तभी अगर x = 2"
+       },
+       {
+        "en": "Yes, 3 + 2 = 5",
+        "hi": "हाँ, 3 + 2 = 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the 3 in front of x.",
+        "hi": "यह x के आगे का 3 भूल गया।"
+       },
+       {
+        "en": "That puts y = 2 as 3y.",
+        "hi": "यह y = 2 को 3y की तरह रखता है।"
+       },
+       {
+        "en": "x is given as 1.",
+        "hi": "x = 1 दिया है।"
+       },
+       {
+        "en": "Right: put x = 1 and y = 2.",
+        "hi": "सही: x = 1 और y = 2 रखो।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Put x = 1 and y = 2 into 3x + y and compare with 5.",
+      "hi": "3x + y में x = 1 और y = 2 रखो और 5 से मिलाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "An equation in two variables has exactly one solution, like an equation in one variable.",
+      "hi": "दो चरों वाले समीकरण का ठीक एक हल होता है, एक चर वाले समीकरण की तरह।"
+     },
+     "right": {
+      "en": "It has infinitely many solutions, one for every choice of x.",
+      "hi": "इसके अनगिनत हल होते हैं, x के हर चुनाव पर एक।"
+     },
+     "why": {
+      "en": "2x + 3 = 7 fixes x = 2. But x + 2y = 8 leaves you free to choose x; then y follows, so the pairs never run out.",
+      "hi": "2x + 3 = 7, x = 2 तय करता है। पर x + 2y = 8 में x चुनने की आज़ादी है; फिर y निकलता है, इसलिए जोड़ियाँ कभी ख़त्म नहीं होतीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A solution is an ordered pair (x, y) that makes the equation true.",
+       "hi": "हल एक क्रमित युग्म (x, y) है जो समीकरण सही करे।"
+      },
+      {
+       "en": "There are infinitely many: choose x, then find y.",
+       "hi": "हल अनगिनत हैं: x चुनो, फिर y निकालो।"
+      },
+      {
+       "en": "All solutions lie on one straight line, and every point of it is a solution.",
+       "hi": "सारे हल एक सीधी रेखा पर हैं, और उसका हर बिंदु हल है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "With whole numbers only, x must be even: (0, 15), (2, 10), (4, 5) and (6, 0), so 4 ways. Plotted, they and every other solution of 5x + 2y = 30 lie on one straight line.",
+      "hi": "सिर्फ़ पूर्ण संख्याओं में x सम होना चाहिए: (0, 15), (2, 10), (4, 5) और (6, 0), यानी 4 तरीक़े। प्लॉट करने पर ये और 5x + 2y = 30 के बाक़ी सारे हल एक सीधी रेखा पर आते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch13-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "x + 2y = 8 and x = 4. What is y?",
+       "hi": "x + 2y = 8 और x = 4। y क्या है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2y = 4.",
+        "hi": "सही: 2y = 4।"
+       },
+       {
+        "en": "That forgets to divide by 2.",
+        "hi": "यह 2 से भाग देना भूल गया।"
+       },
+       {
+        "en": "That uses 8 − 2.",
+        "hi": "यह 8 − 2 लेता है।"
+       },
+       {
+        "en": "That adds 8 and 4.",
+        "hi": "यह 8 और 4 जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q016",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many solutions does x + y = 5 have?",
+       "hi": "x + y = 5 के कितने हल हैं?"
+      },
+      "options": [
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "Exactly two",
+        "hi": "ठीक दो"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is for one variable.",
+        "hi": "यह एक चर के लिए है।"
+       },
+       {
+        "en": "Right: every x gives a y.",
+        "hi": "सही: हर x एक y देता है।"
+       },
+       {
+        "en": "There is no limit of two.",
+        "hi": "दो की कोई सीमा नहीं।"
+       },
+       {
+        "en": "(2, 3) is one.",
+        "hi": "(2, 3) एक हल है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which point is on the line x − y = 6?",
+       "hi": "कौन-सा बिंदु रेखा x − y = 6 पर है?"
+      },
+      "options": [
+       {
+        "en": "(5, 1)",
+        "hi": "(5, 1)"
+       },
+       {
+        "en": "(3, 3)",
+        "hi": "(3, 3)"
+       },
+       {
+        "en": "(5, −1)",
+        "hi": "(5, −1)"
+       },
+       {
+        "en": "(−6, 0)",
+        "hi": "(−6, 0)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 − 1 = 4.",
+        "hi": "5 − 1 = 4।"
+       },
+       {
+        "en": "3 − 3 = 0.",
+        "hi": "3 − 3 = 0।"
+       },
+       {
+        "en": "Right: 5 − (−1) = 6.",
+        "hi": "सही: 5 − (−1) = 6।"
+       },
+       {
+        "en": "−6 − 0 = −6.",
+        "hi": "−6 − 0 = −6।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Where does 2x + 3y = 12 meet the y-axis?",
+       "hi": "2x + 3y = 12, y-अक्ष से कहाँ मिलता है?"
+      },
+      "options": [
+       {
+        "en": "(6, 0)",
+        "hi": "(6, 0)"
+       },
+       {
+        "en": "(0, 12)",
+        "hi": "(0, 12)"
+       },
+       {
+        "en": "(0, 6)",
+        "hi": "(0, 6)"
+       },
+       {
+        "en": "(0, 4)",
+        "hi": "(0, 4)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the x-axis point.",
+        "hi": "यह x-अक्ष वाला बिंदु है।"
+       },
+       {
+        "en": "That forgets to divide by 3.",
+        "hi": "यह 3 से भाग देना भूल गया।"
+       },
+       {
+        "en": "That divides by 2.",
+        "hi": "यह 2 से भाग देता है।"
+       },
+       {
+        "en": "Right: x = 0 gives 3y = 12.",
+        "hi": "सही: x = 0 से 3y = 12।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many whole-number ways can Aman spend exactly ₹30 on ₹5 pens and ₹2 pencils?",
+       "hi": "अमन ₹5 के पेन और ₹2 की पेंसिल पर ठीक ₹30 कितने पूर्ण-संख्या तरीक़ों से ख़र्च कर सकता है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: x = 0, 2, 4, 6.",
+        "hi": "सही: x = 0, 2, 4, 6।"
+       },
+       {
+        "en": "Odd x leaves a half pencil.",
+        "hi": "विषम x से आधी पेंसिल बचती है।"
+       },
+       {
+        "en": "x can only be even, from 0 to 6.",
+        "hi": "x सिर्फ़ सम हो सकता है, 0 से 6 तक।"
+       },
+       {
+        "en": "Whole numbers limit the choices.",
+        "hi": "पूर्ण संख्याएँ विकल्प सीमित करती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q020",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A point lies on the graph of 3x + y = 9. What must be true?",
+       "hi": "एक बिंदु 3x + y = 9 के ग्राफ़ पर है। क्या ज़रूर सही है?"
+      },
+      "options": [
+       {
+        "en": "Its x is 3",
+        "hi": "उसका x, 3 है"
+       },
+       {
+        "en": "Its coordinates satisfy 3x + y = 9",
+        "hi": "उसके निर्देशांक 3x + y = 9 मानते हैं"
+       },
+       {
+        "en": "Its y is 9",
+        "hi": "उसका y, 9 है"
+       },
+       {
+        "en": "It is the origin",
+        "hi": "वह मूल बिंदु है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Many points with other x lie on it.",
+        "hi": "दूसरे x वाले बहुत से बिंदु भी उस पर हैं।"
+       },
+       {
+        "en": "Right: on the line means a solution.",
+        "hi": "सही: रेखा पर मतलब हल।"
+       },
+       {
+        "en": "Only (0, 9) has y = 9.",
+        "hi": "सिर्फ़ (0, 9) में y = 9 है।"
+       },
+       {
+        "en": "(0, 0) gives 0, not 9.",
+        "hi": "(0, 0) से 0 आता है, 9 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a021",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "(2, 3) is a solution of x + 2y = 8.",
+       "hi": "(2, 3), x + 2y = 8 का हल है।"
+      },
+      "reason": {
+       "en": "2 + 2 × 3 = 8.",
+       "hi": "2 + 2 × 3 = 8।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and the substitution is the proof.",
+        "hi": "दोनों सही, और मान रखना ही प्रमाण है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a022",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A linear equation in two variables has exactly one solution.",
+       "hi": "दो चरों वाले रैखिक समीकरण का ठीक एक हल होता है।"
+      },
+      "reason": {
+       "en": "The graph of a linear equation in two variables is a straight line.",
+       "hi": "दो चरों वाले रैखिक समीकरण का ग्राफ़ एक सीधी रेखा है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, a whole line of solutions exists; the reason is true.",
+        "hi": "दावा गलत है, हलों की पूरी रेखा है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Understanding slope",
+    "hi": "ढाल को समझना"
+   },
+   "short": {
+    "en": "The slope of a line is rise ÷ run, the change in y for each unit change in x; it is the same between any two points of the line.",
+    "hi": "रेखा की ढाल = ऊँचाई ÷ आड़ा बदलाव, यानी x में हर 1 के बदलाव पर y का बदलाव; यह रेखा के किन्हीं भी दो बिंदुओं के बीच एक ही रहती है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "13.3.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the slope of a line through two points.",
+     "hi": "दो बिंदुओं से गुज़रती रेखा की ढाल निकालना।"
+    },
+    {
+     "en": "Read positive, negative, zero and undefined slopes from a graph.",
+     "hi": "ग्राफ़ से धनात्मक, ऋणात्मक, शून्य और अपरिभाषित ढाल पढ़ना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "slope",
+     "hi": "ढाल",
+     "gloss": {
+      "en": "change in y ÷ change in x",
+      "hi": "y में बदलाव ÷ x में बदलाव"
+     }
+    },
+    {
+     "en": "rise",
+     "hi": "ऊँचाई में बदलाव",
+     "gloss": {
+      "en": "the change in y between two points",
+      "hi": "दो बिंदुओं के बीच y में बदलाव"
+     }
+    },
+    {
+     "en": "run",
+     "hi": "आड़ा बदलाव",
+     "gloss": {
+      "en": "the change in x between two points",
+      "hi": "दो बिंदुओं के बीच x में बदलाव"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which point is on the line x + y = 5?",
+       "hi": "कौन-सा बिंदु रेखा x + y = 5 पर है?"
+      },
+      "options": [
+       {
+        "en": "(2, 5)",
+        "hi": "(2, 5)"
+       },
+       {
+        "en": "(5, 5)",
+        "hi": "(5, 5)"
+       },
+       {
+        "en": "(2, 3)",
+        "hi": "(2, 3)"
+       },
+       {
+        "en": "(1, 3)",
+        "hi": "(1, 3)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 + 5 = 7.",
+        "hi": "2 + 5 = 7।"
+       },
+       {
+        "en": "5 + 5 = 10.",
+        "hi": "5 + 5 = 10।"
+       },
+       {
+        "en": "Right: 2 + 3 = 5.",
+        "hi": "सही: 2 + 3 = 5।"
+       },
+       {
+        "en": "1 + 3 = 4.",
+        "hi": "1 + 3 = 4।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2: solutions on a line",
+      "hi": "टॉपिक 2: रेखा पर हल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tara walks up two ramps at a mall. One rises 1 m over 12 m of floor; the other rises 1 m over 6 m.",
+      "hi": "तारा मॉल में दो रैंप पर चढ़ती है। एक 12 m फ़र्श पर 1 m ऊपर जाता है; दूसरा 6 m पर 1 m।"
+     },
+     "question": {
+      "en": "How can one number say which ramp is steeper, and by how much?",
+      "hi": "एक संख्या कैसे बताए कि कौन-सा रैंप ज़्यादा खड़ा है, और कितना?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Rise over run",
+      "hi": "ऊँचाई ÷ आड़ा बदलाव"
+     },
+     "plain": {
+      "en": "Take two points on a line. The run is how far x changes between them; the rise is how far y changes. Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁).",
+      "hi": "रेखा पर दो बिंदु लो। आड़ा बदलाव बताता है कि उनके बीच x कितना बदला; ऊँचाई बताती है कि y कितना बदला। ढाल = ऊँचाई ÷ आड़ा बदलाव = (y₂ − y₁) ÷ (x₂ − x₁)।"
+     },
+     "body": [
+      {
+       "en": "For P(1, 3) and Q(4, 9): rise 9 − 3 = 6, run 4 − 1 = 3, slope 6 ÷ 3 = 2. y goes up 2 for every 1 step in x.",
+       "hi": "P(1, 3) और Q(4, 9) के लिए: ऊँचाई 9 − 3 = 6, आड़ा बदलाव 4 − 1 = 3, ढाल 6 ÷ 3 = 2। x के हर 1 क़दम पर y 2 ऊपर जाता है।"
+      },
+      {
+       "en": "On a straight line the slope is the same for any two points: the little rise-run triangles are all similar.",
+       "hi": "सीधी रेखा पर ढाल किन्हीं भी दो बिंदुओं के लिए एक ही है: छोटे ऊँचाई-आड़े त्रिभुज सब समरूप हैं।"
+      },
+      {
+       "en": "A bigger slope is steeper. A negative slope goes down from left to right. Slope 0 is a flat, level line.",
+       "hi": "बड़ी ढाल ज़्यादा खड़ी है। ऋणात्मक ढाल बाएँ से दाएँ नीचे जाती है। ढाल 0 सपाट, आड़ी रेखा है।"
+      },
+      {
+       "en": "An upright line has run 0, and dividing by 0 is not allowed, so its slope is undefined.",
+       "hi": "खड़ी रेखा का आड़ा बदलाव 0 है, और 0 से भाग नहीं दे सकते, इसलिए उसकी ढाल अपरिभाषित है।"
+      }
+     ],
+     "board": {
+      "en": "The slope of the line through (x₁, y₁) and (x₂, y₂), x₁ ≠ x₂, is m = (y₂ − y₁)/(x₂ − x₁).",
+      "hi": "(x₁, y₁) और (x₂, y₂), x₁ ≠ x₂, से गुज़रती रेखा की ढाल m = (y₂ − y₁)/(x₂ − x₁) है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Slope is rise over run",
+      "hi": "ढाल = ऊँचाई ÷ आड़ा बदलाव"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 403\"><style>.f3a{animation:f3d 1.2s linear infinite}@keyframes f3d{to{stroke-dashoffset:-14}}</style><rect width=\"360\" height=\"403\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"70\" y1=\"214\" x2=\"70\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"120\" y1=\"214\" x2=\"120\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"170\" y1=\"214\" x2=\"170\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"220\" y1=\"214\" x2=\"220\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"270\" y1=\"214\" x2=\"270\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"320\" y1=\"214\" x2=\"320\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"214\" x2=\"320\" y2=\"214\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"198\" x2=\"320\" y2=\"198\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"182\" x2=\"320\" y2=\"182\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"166\" x2=\"320\" y2=\"166\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"150\" x2=\"320\" y2=\"150\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"134\" x2=\"320\" y2=\"134\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"118\" x2=\"320\" y2=\"118\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"102\" x2=\"320\" y2=\"102\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"86\" x2=\"320\" y2=\"86\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"70\" x2=\"320\" y2=\"70\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"54\" x2=\"320\" y2=\"54\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"38\" x2=\"320\" y2=\"38\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"70\" y1=\"214\" x2=\"320\" y2=\"214\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"214\" x2=\"70\" y2=\"38\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"170\" y=\"229\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"270\" y=\"229\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"62\" y=\"187\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"62\" y=\"155\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"62\" y=\"123\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">6</text><text x=\"62\" y=\"91\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">8</text><text x=\"62\" y=\"59\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">10</text><line x1=\"70\" y1=\"198\" x2=\"320\" y2=\"38\" stroke=\"#6D28D9\" stroke-width=\"3\"/><line x1=\"120\" y1=\"166\" x2=\"270\" y2=\"166\" stroke=\"#0F766E\" stroke-width=\"3.5\" stroke-dasharray=\"6 3\" class=\"f3a\"/><line x1=\"270\" y1=\"166\" x2=\"270\" y2=\"70\" stroke=\"#E8702A\" stroke-width=\"3.5\" stroke-dasharray=\"6 3\" class=\"f3a\"/><circle cx=\"120\" cy=\"166\" r=\"5\" fill=\"#6D28D9\"/><circle cx=\"270\" cy=\"70\" r=\"5\" fill=\"#6D28D9\"/><text x=\"112\" y=\"158\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">P</text><text x=\"262\" y=\"66\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">Q</text><text data-t=\"r1\" x=\"195.0\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"r2\" x=\"278\" y=\"122.0\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\"/><text data-t=\"r3\" x=\"180\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"r4\" x=\"180\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6D28D9\"/><rect x=\"8\" y=\"298\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"318\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"339\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"360\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"381\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Slope is rise over run",
+       "hi": "ढाल = ऊँचाई ÷ आड़ा बदलाव"
+      },
+      "r1": {
+       "en": "run = 3",
+       "hi": "आड़ा बदलाव = 3"
+      },
+      "r2": {
+       "en": "rise = 6",
+       "hi": "ऊँचाई = 6"
+      },
+      "r3": {
+       "en": "slope = rise ÷ run = 6 ÷ 3 = 2",
+       "hi": "ढाल = ऊँचाई ÷ आड़ा बदलाव = 2"
+      },
+      "r4": {
+       "en": "the same for any two points on the line",
+       "hi": "रेखा के किन्हीं भी दो बिंदुओं के लिए यही"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "slope: how much y changes for each 1 of x",
+       "hi": "ढाल: x के हर 1 पर y कितना बदलता है"
+      },
+      "k1": {
+       "en": "rise: the change in y",
+       "hi": "ऊँचाई में बदलाव: y में बदलाव"
+      },
+      "k2": {
+       "en": "run: the change in x",
+       "hi": "आड़ा बदलाव: x में बदलाव"
+      }
+     },
+     "caption": {
+      "en": "A grid with the purple line y = 2x + 1 through P(1, 3) and Q(4, 9), marked P and Q; a green dashed run of 3 goes right from P and an orange dashed rise of 6 goes up to Q.",
+      "hi": "जाली पर बैंगनी रेखा y = 2x + 1, P(1, 3) और Q(4, 9) से होकर; P से दाईं तरफ़ 3 का हरा टूटा आड़ा बदलाव और Q तक 6 की नारंगी टूटी ऊँचाई।"
+     },
+     "alt": {
+      "en": "A rise-run triangle on a line with the slope worked out, and a key-terms box.",
+      "hi": "रेखा पर एक ऊँचाई-आड़ा त्रिभुज, ढाल हल की हुई, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "Any two points on this line give 2.",
+       "hi": "इस रेखा के कोई भी दो बिंदु 2 देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-slope",
+     "before": {
+      "en": "Move x one step and see how much y changes, then set a = 2. Predict first: how much will y rise for each step of 1 in x?",
+      "hi": "x को एक क़दम खिसकाओ और देखो y कितना बदलता है, फिर a = 2 करो। पहले अंदाज़ा लगाओ: x के हर 1 क़दम पर y कितना उठेगा?"
+     },
+     "after": {
+      "en": "Each step of 1 in x changed y by a, the slope; a negative a made the line fall.",
+      "hi": "x के हर 1 क़दम ने y को a जितना बदला, यानी ढाल; ऋणात्मक a से रेखा नीचे गई।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the slope of the line through A(1, 3) and B(4, 9).",
+      "hi": "A(1, 3) और B(4, 9) से गुज़रती रेखा की ढाल निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Rise = 9 − 3 = 6.",
+       "hi": "ऊँचाई = 9 − 3 = 6।"
+      },
+      {
+       "en": "Run = 4 − 1 = 3.",
+       "hi": "आड़ा बदलाव = 4 − 1 = 3।"
+      },
+      {
+       "en": "Slope = 6 ÷ 3 = 2.",
+       "hi": "ढाल = 6 ÷ 3 = 2।"
+      }
+     ],
+     "answer": {
+      "en": "The slope is 2.",
+      "hi": "ढाल 2 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the slope of the line through C(2, 5) and D(6, 3).",
+       "hi": "C(2, 5) और D(6, 3) से गुज़रती रेखा की ढाल निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Rise = 3 − 5 = −2 and run = 6 − 2 = 4.",
+        "hi": "ऊँचाई = 3 − 5 = −2 और आड़ा बदलाव = 6 − 2 = 4।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch13-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the slope?",
+        "hi": "ढाल क्या है?"
+       },
+       "options": [
+        {
+         "en": "½",
+         "hi": "½"
+        },
+        {
+         "en": "−2",
+         "hi": "−2"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "−½",
+         "hi": "−½"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The y value falls, so the slope is negative.",
+         "hi": "y घटता है, इसलिए ढाल ऋणात्मक है।"
+        },
+        {
+         "en": "That forgets to divide by the run.",
+         "hi": "यह आड़े बदलाव से भाग देना भूल गया।"
+        },
+        {
+         "en": "That is the run, not the slope.",
+         "hi": "यह आड़ा बदलाव है, ढाल नहीं।"
+        },
+        {
+         "en": "Right: −2 ÷ 4. The line falls.",
+         "hi": "सही: −2 ÷ 4। रेखा नीचे जाती है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the slope of the line through (0, 0) and (2, 6)?",
+       "hi": "(0, 0) और (2, 6) से गुज़रती रेखा की ढाल?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "⅓",
+        "hi": "⅓"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 6 ÷ 2.",
+        "hi": "सही: 6 ÷ 2।"
+       },
+       {
+        "en": "That is run ÷ rise.",
+        "hi": "यह आड़ा ÷ ऊँचाई है।"
+       },
+       {
+        "en": "That forgets the run.",
+        "hi": "यह आड़ा बदलाव भूल गया।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "यह जोड़ता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Rise first, then run, then divide.",
+      "hi": "पहले ऊँचाई, फिर आड़ा बदलाव, फिर भाग।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Slope is run ÷ rise.",
+      "hi": "ढाल = आड़ा ÷ ऊँचाई।"
+     },
+     "right": {
+      "en": "Slope is rise ÷ run: the change in y over the change in x.",
+      "hi": "ढाल = ऊँचाई ÷ आड़ा बदलाव: y का बदलाव बटा x का बदलाव।"
+     },
+     "why": {
+      "en": "A steeper line rises more for the same run, so rise must be on top. With run on top, a steeper line would give a smaller number.",
+      "hi": "ज़्यादा खड़ी रेखा उसी आड़े बदलाव में ज़्यादा उठती है, इसलिए ऊँचाई ऊपर होनी चाहिए। आड़ा ऊपर हो तो खड़ी रेखा छोटी संख्या देती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁).",
+       "hi": "ढाल = ऊँचाई ÷ आड़ा = (y₂ − y₁) ÷ (x₂ − x₁)।"
+      },
+      {
+       "en": "A straight line has the same slope everywhere.",
+       "hi": "सीधी रेखा की ढाल हर जगह एक है।"
+      },
+      {
+       "en": "Positive rises, negative falls, 0 is flat, upright is undefined.",
+       "hi": "धनात्मक ऊपर, ऋणात्मक नीचे, 0 सपाट, खड़ी अपरिभाषित।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The first ramp has slope 1 ÷ 12 and the second 1 ÷ 6. Since 1 ÷ 6 is twice 1 ÷ 12, the second ramp is twice as steep.",
+      "hi": "पहले रैंप की ढाल 1 ÷ 12 और दूसरे की 1 ÷ 6 है। 1 ÷ 6, 1 ÷ 12 का दोगुना है, इसलिए दूसरा रैंप दोगुना खड़ा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch13-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Slope of the line through (1, 2) and (3, 8)?",
+       "hi": "(1, 2) और (3, 8) से गुज़रती रेखा की ढाल?"
+      },
+      "options": [
+       {
+        "en": "⅓",
+        "hi": "⅓"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is run ÷ rise.",
+        "hi": "यह आड़ा ÷ ऊँचाई है।"
+       },
+       {
+        "en": "Right: 6 ÷ 2.",
+        "hi": "सही: 6 ÷ 2।"
+       },
+       {
+        "en": "That forgets the run.",
+        "hi": "यह आड़ा बदलाव भूल गया।"
+       },
+       {
+        "en": "That is 8 − 3.",
+        "hi": "यह 8 − 3 है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q027",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the slope of a level (horizontal) line?",
+       "hi": "आड़ी (क्षैतिज) रेखा की ढाल क्या है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "Undefined",
+        "hi": "अपरिभाषित"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a 45° line.",
+        "hi": "यह 45° की रेखा है।"
+       },
+       {
+        "en": "That is an upright line.",
+        "hi": "यह खड़ी रेखा है।"
+       },
+       {
+        "en": "Right: the rise is 0.",
+        "hi": "सही: ऊँचाई 0 है।"
+       },
+       {
+        "en": "That falls.",
+        "hi": "यह नीचे जाती है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the slope of x + y = 5?",
+       "hi": "x + y = 5 की ढाल क्या है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The line falls, so the slope is negative.",
+        "hi": "रेखा नीचे जाती है, इसलिए ढाल ऋणात्मक है।"
+       },
+       {
+        "en": "That is where it meets the axes.",
+        "hi": "यह अक्षों से मिलने वाला मान है।"
+       },
+       {
+        "en": "The line is not level.",
+        "hi": "रेखा आड़ी नहीं।"
+       },
+       {
+        "en": "Right: when x goes up 1, y goes down 1.",
+        "hi": "सही: x 1 बढ़े तो y 1 घटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which line is steeper: slope 3 or slope ½?",
+       "hi": "कौन-सी रेखा ज़्यादा खड़ी है: ढाल 3 या ढाल ½?"
+      },
+      "options": [
+       {
+        "en": "Slope 3",
+        "hi": "ढाल 3"
+       },
+       {
+        "en": "Slope ½",
+        "hi": "ढाल ½"
+       },
+       {
+        "en": "They are equally steep",
+        "hi": "बराबर खड़ी"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: it rises 3 for every 1 across.",
+        "hi": "सही: यह हर 1 आड़े पर 3 उठती है।"
+       },
+       {
+        "en": "That rises only half a unit per step.",
+        "hi": "यह हर क़दम पर सिर्फ़ आधी इकाई उठती है।"
+       },
+       {
+        "en": "Different slopes, different steepness.",
+        "hi": "अलग ढाल, अलग खड़ापन।"
+       },
+       {
+        "en": "The slope tells us.",
+        "hi": "ढाल बताती है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A road rises 3 m over 60 m of level distance. What is its slope?",
+       "hi": "एक सड़क 60 m आड़ी दूरी पर 3 m ऊपर उठती है। उसकी ढाल?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       },
+       {
+        "en": "57",
+        "hi": "57"
+       },
+       {
+        "en": "0.5",
+        "hi": "0.5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is run ÷ rise.",
+        "hi": "यह आड़ा ÷ ऊँचाई है।"
+       },
+       {
+        "en": "Right: 3 ÷ 60.",
+        "hi": "सही: 3 ÷ 60।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "यह घटाता है।"
+       },
+       {
+        "en": "That is 3 ÷ 6.",
+        "hi": "यह 3 ÷ 6 है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q031",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is the slope of an upright line undefined?",
+       "hi": "खड़ी रेखा की ढाल अपरिभाषित क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Its rise is 0",
+        "hi": "उसकी ऊँचाई 0 है"
+       },
+       {
+        "en": "It is too long",
+        "hi": "यह बहुत लंबी है"
+       },
+       {
+        "en": "Its run is 0, and we cannot divide by 0",
+        "hi": "उसका आड़ा बदलाव 0 है, और 0 से भाग नहीं दे सकते"
+       },
+       {
+        "en": "Its slope is 1",
+        "hi": "इसकी ढाल 1 है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is a level line.",
+        "hi": "यह आड़ी रेखा है।"
+       },
+       {
+        "en": "Length has nothing to do with slope.",
+        "hi": "लंबाई का ढाल से कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "Right: rise ÷ 0 has no value.",
+        "hi": "सही: ऊँचाई ÷ 0 का कोई मान नहीं।"
+       },
+       {
+        "en": "Slope 1 is a 45° line.",
+        "hi": "ढाल 1, 45° की रेखा है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a032",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The slope of a straight line is the same between any two of its points.",
+       "hi": "सीधी रेखा की ढाल उसके किन्हीं भी दो बिंदुओं के बीच एक ही रहती है।"
+      },
+      "reason": {
+       "en": "The rise-run triangles drawn on a straight line are all similar.",
+       "hi": "सीधी रेखा पर बने ऊँचाई-आड़े त्रिभुज सब समरूप हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and similar triangles keep the same ratio of rise to run.",
+        "hi": "दोनों सही, और समरूप त्रिभुज ऊँचाई-आड़े का अनुपात एक रखते हैं।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a033",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A line that falls from left to right has a positive slope.",
+       "hi": "बाएँ से दाएँ नीचे जाने वाली रेखा की ढाल धनात्मक है।"
+      },
+      "reason": {
+       "en": "Slope = rise ÷ run.",
+       "hi": "ढाल = ऊँचाई ÷ आड़ा बदलाव।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, a falling line has a negative rise and so a negative slope; the reason is true.",
+        "hi": "दावा गलत है, नीचे जाती रेखा की ऊँचाई ऋणात्मक और इसलिए ढाल ऋणात्मक है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "The slope-intercept form",
+    "hi": "ढाल-अंतःखंड रूप"
+   },
+   "short": {
+    "en": "Written as y = mx + c, a line shows its slope m and its y-intercept c at a glance; lines with the same m are parallel.",
+    "hi": "y = mx + c लिखने पर रेखा अपनी ढाल m और अपना y-अंतःखंड c एक नज़र में दिखाती है; एक जैसे m वाली रेखाएँ समांतर होती हैं।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "13.3.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Rewrite a linear equation as y = mx + c and read m and c.",
+     "hi": "रैखिक समीकरण को y = mx + c में लिखना और m और c पढ़ना।"
+    },
+    {
+     "en": "Use m and c to sketch a line and to spot parallel lines.",
+     "hi": "m और c से रेखा का अंदाज़ा बनाना और समांतर रेखाएँ पहचानना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "slope-intercept form",
+     "hi": "ढाल-अंतःखंड रूप",
+     "gloss": {
+      "en": "y = mx + c",
+      "hi": "y = mx + c"
+     }
+    },
+    {
+     "en": "y-intercept",
+     "hi": "y-अंतःखंड",
+     "gloss": {
+      "en": "where the line crosses the y-axis, c",
+      "hi": "जहाँ रेखा y-अक्ष को काटे, c"
+     }
+    },
+    {
+     "en": "parallel",
+     "hi": "समांतर",
+     "gloss": {
+      "en": "same slope, never meeting",
+      "hi": "एक जैसी ढाल, कभी न मिलें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q034",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Slope of the line through (0, 1) and (2, 5)?",
+       "hi": "(0, 1) और (2, 5) से गुज़रती रेखा की ढाल?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "½",
+        "hi": "½"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the run.",
+        "hi": "यह आड़ा भूल गया।"
+       },
+       {
+        "en": "That is run ÷ rise.",
+        "hi": "यह आड़ा ÷ ऊँचाई है।"
+       },
+       {
+        "en": "That is 5 − 2.",
+        "hi": "यह 5 − 2 है।"
+       },
+       {
+        "en": "Right: 4 ÷ 2.",
+        "hi": "सही: 4 ÷ 2।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3: slope",
+      "hi": "टॉपिक 3: ढाल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A taxi charges a fixed ₹50 plus ₹12 for every km. Ishaan wants to see on a graph how the fare grows with distance.",
+      "hi": "एक टैक्सी तय ₹50 और हर km के ₹12 लेती है। इशान ग्राफ़ पर देखना चाहता है कि दूरी के साथ किराया कैसे बढ़ता है।"
+     },
+     "question": {
+      "en": "Where does the fare line start, and how steep is it?",
+      "hi": "किराये की रेखा कहाँ से शुरू होती है, और कितनी खड़ी है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Solve for y",
+      "hi": "y के लिए हल करो"
+     },
+     "plain": {
+      "en": "In y = mx + c, m is the slope and c is the y-intercept: the value of y when x = 0, where the line crosses the y-axis at (0, c).",
+      "hi": "y = mx + c में m ढाल है और c y-अंतःखंड है: x = 0 पर y का मान, जहाँ रेखा y-अक्ष को (0, c) पर काटती है।"
+     },
+     "body": [
+      {
+       "en": "To reach this form, get y alone. 4x − 2y = 6 → −2y = −4x + 6 → y = 2x − 3. So m = 2 and c = −3.",
+       "hi": "इस रूप तक पहुँचने के लिए y को अकेला करो। 4x − 2y = 6 → −2y = −4x + 6 → y = 2x − 3। इसलिए m = 2 और c = −3।"
+      },
+      {
+       "en": "Changing c slides the line up or down without turning it. Changing m turns the line about (0, c).",
+       "hi": "c बदलने से रेखा बिना घूमे ऊपर-नीचे खिसकती है। m बदलने से रेखा (0, c) के चारों ओर घूमती है।"
+      },
+      {
+       "en": "Lines with the same m and different c are parallel: they never meet. y = 2x + 2 and y = 2x − 1 are parallel.",
+       "hi": "एक जैसे m और अलग c वाली रेखाएँ समांतर हैं: वे कभी नहीं मिलतीं। y = 2x + 2 और y = 2x − 1 समांतर हैं।"
+      },
+      {
+       "en": "Sketch fast: mark (0, c), then step 1 right and m up (down if m is negative), and join.",
+       "hi": "जल्दी अंदाज़ा: (0, c) लगाओ, फिर 1 दाएँ और m ऊपर (m ऋणात्मक हो तो नीचे) जाओ, और मिलाओ।"
+      }
+     ],
+     "board": {
+      "en": "The equation y = mx + c represents a line with slope m and y-intercept c.",
+      "hi": "समीकरण y = mx + c ढाल m और y-अंतःखंड c वाली रेखा दिखाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Reading m and c from y = mx + c",
+      "hi": "y = mx + c से m और c पढ़ना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 417\"><style>.f4p{animation:f4pu 2.4s ease-in-out infinite}@keyframes f4pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"417\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"60\" y1=\"220\" x2=\"60\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"100\" y1=\"220\" x2=\"100\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"140\" y1=\"220\" x2=\"140\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"180\" y1=\"220\" x2=\"180\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"220\" y1=\"220\" x2=\"220\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"260\" y1=\"220\" x2=\"260\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"300\" y1=\"220\" x2=\"300\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"220\" x2=\"300\" y2=\"220\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"202\" x2=\"300\" y2=\"202\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"184\" x2=\"300\" y2=\"184\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"166\" x2=\"300\" y2=\"166\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"148\" x2=\"300\" y2=\"148\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"112\" x2=\"300\" y2=\"112\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"94\" x2=\"300\" y2=\"94\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"76\" x2=\"300\" y2=\"76\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"58\" x2=\"300\" y2=\"58\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"148\" x2=\"300\" y2=\"148\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"180\" y1=\"220\" x2=\"180\" y2=\"40\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"100\" y=\"163\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">-2</text><text x=\"260\" y=\"163\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"172\" y=\"225\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">-4</text><text x=\"172\" y=\"189\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">-2</text><text x=\"172\" y=\"117\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"172\" y=\"81\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"172\" y=\"45\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">6</text><line x1=\"60\" y1=\"220\" x2=\"260\" y2=\"40\" stroke=\"#0F766E\" stroke-width=\"3\"/><line x1=\"120.0\" y1=\"220\" x2=\"300\" y2=\"58\" stroke=\"#E8702A\" stroke-width=\"3\"/><line x1=\"60\" y1=\"58\" x2=\"300\" y2=\"166\" stroke=\"#6D28D9\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"112\" r=\"6\" fill=\"#0F766E\" class=\"f4p\"/><circle cx=\"180\" cy=\"166\" r=\"6\" fill=\"#E8702A\" class=\"f4p\"/><text x=\"172\" y=\"104\" text-anchor=\"end\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">(0, 2)</text><text x=\"188\" y=\"182\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">(0, −1)</text><text x=\"72\" y=\"250\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">y = 2x + 2</text><text x=\"180\" y=\"250\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">y = 2x − 1</text><text x=\"290\" y=\"250\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\">y = −x + 2</text><text data-t=\"m1\" x=\"180\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"m2\" x=\"180\" y=\"296\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F766E\"/><rect x=\"8\" y=\"312\" width=\"344\" height=\"93\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"332\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"353\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"374\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"395\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Reading m and c from y = mx + c",
+       "hi": "y = mx + c से m और c पढ़ना"
+      },
+      "m1": {
+       "en": "c is where the line meets the y-axis",
+       "hi": "c वहाँ है जहाँ रेखा y-अक्ष से मिले"
+      },
+      "m2": {
+       "en": "same m: parallel lines; m changes the tilt",
+       "hi": "एक जैसा m: समांतर रेखाएँ; m झुकाव बदले"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "slope-intercept form: y = mx + c",
+       "hi": "ढाल-अंतःखंड रूप: y = mx + c"
+      },
+      "k1": {
+       "en": "y-intercept: the value c where x = 0",
+       "hi": "y-अंतःखंड: x = 0 पर मान c"
+      },
+      "k2": {
+       "en": "parallel: same slope, never meeting",
+       "hi": "समांतर: एक जैसी ढाल, कभी नहीं मिलतीं"
+      }
+     },
+     "caption": {
+      "en": "A grid with three lines: green y = 2x + 2 and orange y = 2x − 1 run parallel, crossing the y-axis at the pulsing points (0, 2) and (0, −1); a purple line y = −x + 2 falls through (0, 2).",
+      "hi": "जाली पर तीन रेखाएँ: हरी y = 2x + 2 और नारंगी y = 2x − 1 समांतर चलती हैं, y-अक्ष को चमकते बिंदुओं (0, 2) और (0, −1) पर काटती हैं; बैंगनी रेखा y = −x + 2, (0, 2) से नीचे जाती है।"
+     },
+     "alt": {
+      "en": "Parallel lines with equal slopes, a falling line, their y-intercepts, and a key-terms box.",
+      "hi": "बराबर ढाल वाली समांतर रेखाएँ, एक नीचे जाती रेखा, उनके y-अंतःखंड, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "The green and purple lines share c = 2 but not m.",
+       "hi": "हरी और बैंगनी रेखाओं का c = 2 एक है पर m नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-intercept",
+     "before": {
+      "en": "Change b, then a, and watch what moves. Predict first: where does y = 2x − 1 cross the y-axis?",
+      "hi": "b बदलो, फिर a, और देखो क्या हिलता है। पहले अंदाज़ा लगाओ: y = 2x − 1, y-अक्ष को कहाँ काटती है?"
+     },
+     "after": {
+      "en": "b slid the line up and down without turning it; a turned it about the point where it crosses the y-axis.",
+      "hi": "b ने रेखा को बिना घुमाए ऊपर-नीचे खिसकाया; a ने उसे y-अक्ष वाले कटान बिंदु के चारों ओर घुमाया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write 4x − 2y = 6 in slope-intercept form and give m and c.",
+      "hi": "4x − 2y = 6 को ढाल-अंतःखंड रूप में लिखो और m और c बताओ।"
+     },
+     "steps": [
+      {
+       "en": "Subtract 4x from both sides: −2y = −4x + 6.",
+       "hi": "दोनों तरफ़ से 4x घटाओ: −2y = −4x + 6।"
+      },
+      {
+       "en": "Divide every term by −2: y = 2x − 3.",
+       "hi": "हर पद को −2 से भाग दो: y = 2x − 3।"
+      },
+      {
+       "en": "So m = 2 and c = −3; the line crosses the y-axis at (0, −3).",
+       "hi": "इसलिए m = 2 और c = −3; रेखा y-अक्ष को (0, −3) पर काटती है।"
+      }
+     ],
+     "answer": {
+      "en": "y = 2x − 3, with m = 2 and c = −3.",
+      "hi": "y = 2x − 3, जिसमें m = 2 और c = −3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write 3x + y = 7 in slope-intercept form.",
+       "hi": "3x + y = 7 को ढाल-अंतःखंड रूप में लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Subtract 3x: y = −3x + 7.",
+        "hi": "3x घटाओ: y = −3x + 7।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch13-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What are m and c?",
+        "hi": "m और c क्या हैं?"
+       },
+       "options": [
+        {
+         "en": "m = −3, c = 7",
+         "hi": "m = −3, c = 7"
+        },
+        {
+         "en": "m = 3, c = 7",
+         "hi": "m = 3, c = 7"
+        },
+        {
+         "en": "m = 7, c = −3",
+         "hi": "m = 7, c = −3"
+        },
+        {
+         "en": "m = −3, c = −7",
+         "hi": "m = −3, c = −7"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: read them straight from y = −3x + 7.",
+         "hi": "सही: y = −3x + 7 से सीधे पढ़ो।"
+        },
+        {
+         "en": "3x moved across, so m is −3.",
+         "hi": "3x दूसरी तरफ़ गया, इसलिए m = −3।"
+        },
+        {
+         "en": "That swaps m and c.",
+         "hi": "यह m और c बदल देता है।"
+        },
+        {
+         "en": "The 7 stays positive.",
+         "hi": "7 धनात्मक रहता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which line is parallel to y = 3x + 1?",
+       "hi": "कौन-सी रेखा y = 3x + 1 के समांतर है?"
+      },
+      "options": [
+       {
+        "en": "y = −3x + 1",
+        "hi": "y = −3x + 1"
+       },
+       {
+        "en": "y = 3x − 4",
+        "hi": "y = 3x − 4"
+       },
+       {
+        "en": "y = x + 3",
+        "hi": "y = x + 3"
+       },
+       {
+        "en": "y = 4x + 1",
+        "hi": "y = 4x + 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Its slope is −3, so it crosses.",
+        "hi": "इसकी ढाल −3 है, इसलिए यह काटती है।"
+       },
+       {
+        "en": "Right: same m = 3, different c.",
+        "hi": "सही: एक जैसा m = 3, अलग c।"
+       },
+       {
+        "en": "Its slope is 1.",
+        "hi": "इसकी ढाल 1 है।"
+       },
+       {
+        "en": "Its slope is 4.",
+        "hi": "इसकी ढाल 4 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Parallel lines share the same m.",
+      "hi": "समांतर रेखाओं का m एक होता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In y = mx + c, c is the slope because it is the number on its own.",
+      "hi": "y = mx + c में c ढाल है क्योंकि वह अकेली संख्या है।"
+     },
+     "right": {
+      "en": "m, the number multiplying x, is the slope; c is the y-intercept.",
+      "hi": "m, जो x से गुणा होती है, ढाल है; c, y-अंतःखंड है।"
+     },
+     "why": {
+      "en": "Put x = 0: y = c, so c is where the line meets the y-axis. Step x up by 1: y goes up by m, so m is the slope.",
+      "hi": "x = 0 रखो: y = c, इसलिए c वहाँ है जहाँ रेखा y-अक्ष से मिले। x को 1 बढ़ाओ: y, m बढ़ता है, इसलिए m ढाल है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "y = mx + c: m is the slope, c the y-intercept.",
+       "hi": "y = mx + c: m ढाल है, c y-अंतःखंड।"
+      },
+      {
+       "en": "Get y alone to reach this form.",
+       "hi": "इस रूप के लिए y को अकेला करो।"
+      },
+      {
+       "en": "Same m, different c: parallel lines.",
+       "hi": "एक जैसा m, अलग c: समांतर रेखाएँ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The fare is y = 12x + 50. The line starts at (0, 50), the fixed charge, and its slope is 12: it climbs ₹12 for every km.",
+      "hi": "किराया y = 12x + 50 है। रेखा (0, 50) से शुरू होती है, जो तय किराया है, और उसकी ढाल 12 है: हर km पर ₹12 चढ़ती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch13-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the y-intercept of y = 5x − 2?",
+       "hi": "y = 5x − 2 का y-अंतःखंड क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "⅖",
+        "hi": "⅖"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the slope.",
+        "hi": "यह ढाल है।"
+       },
+       {
+        "en": "Keep the sign.",
+        "hi": "चिह्न सँभालो।"
+       },
+       {
+        "en": "Right: c = −2.",
+        "hi": "सही: c = −2।"
+       },
+       {
+        "en": "That is where it meets the x-axis.",
+        "hi": "यह x-अक्ष वाला मान है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the slope of 2x + 3y = 12?",
+       "hi": "2x + 3y = 12 की ढाल क्या है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "⅔",
+        "hi": "⅔"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "−⅔",
+        "hi": "−⅔"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a, before solving for y.",
+        "hi": "यह y निकालने से पहले का a है।"
+       },
+       {
+        "en": "The sign is negative.",
+        "hi": "चिह्न ऋणात्मक है।"
+       },
+       {
+        "en": "That is the y-intercept.",
+        "hi": "यह y-अंतःखंड है।"
+       },
+       {
+        "en": "Right: y = −⅔x + 4.",
+        "hi": "सही: y = −⅔x + 4।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A taxi charges y = 12x + 50 rupees for x km. What is the fare for 10 km?",
+       "hi": "टैक्सी x km के लिए y = 12x + 50 रुपये लेती है। 10 km का किराया?"
+      },
+      "options": [
+       {
+        "en": "₹170",
+        "hi": "₹170"
+       },
+       {
+        "en": "₹120",
+        "hi": "₹120"
+       },
+       {
+        "en": "₹620",
+        "hi": "₹620"
+       },
+       {
+        "en": "₹62",
+        "hi": "₹62"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 120 + 50.",
+        "hi": "सही: 120 + 50।"
+       },
+       {
+        "en": "That forgets the fixed ₹50.",
+        "hi": "यह तय ₹50 भूल गया।"
+       },
+       {
+        "en": "That swaps the numbers: 50 × 12 + 20.",
+        "hi": "यह संख्याएँ बदल देता है: 50 × 12 + 20।"
+       },
+       {
+        "en": "That adds 12 and 50.",
+        "hi": "यह 12 और 50 जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which equation has slope −2 and y-intercept 4?",
+       "hi": "किस समीकरण की ढाल −2 और y-अंतःखंड 4 है?"
+      },
+      "options": [
+       {
+        "en": "y = 4x − 2",
+        "hi": "y = 4x − 2"
+       },
+       {
+        "en": "y = −2x + 4",
+        "hi": "y = −2x + 4"
+       },
+       {
+        "en": "y = 2x + 4",
+        "hi": "y = 2x + 4"
+       },
+       {
+        "en": "y = −2x − 4",
+        "hi": "y = −2x − 4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That swaps m and c.",
+        "hi": "यह m और c बदल देता है।"
+       },
+       {
+        "en": "Right: m = −2, c = 4.",
+        "hi": "सही: m = −2, c = 4।"
+       },
+       {
+        "en": "The slope must be negative.",
+        "hi": "ढाल ऋणात्मक होनी चाहिए।"
+       },
+       {
+        "en": "The intercept must be +4.",
+        "hi": "अंतःखंड +4 होना चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q041",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "You change c in y = 2x + c from 1 to 5. What happens to the line?",
+       "hi": "y = 2x + c में c को 1 से 5 करते हो। रेखा का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "It turns steeper",
+        "hi": "और खड़ी हो जाती है"
+       },
+       {
+        "en": "It turns flat",
+        "hi": "सपाट हो जाती है"
+       },
+       {
+        "en": "It slides up by 4 without turning",
+        "hi": "बिना घूमे 4 ऊपर खिसकती है"
+       },
+       {
+        "en": "It flips to fall",
+        "hi": "उलटकर नीचे जाने लगती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only m changes steepness.",
+        "hi": "सिर्फ़ m खड़ापन बदलता है।"
+       },
+       {
+        "en": "The slope stays 2.",
+        "hi": "ढाल 2 ही रहती है।"
+       },
+       {
+        "en": "Right: c moves the line, m keeps its tilt.",
+        "hi": "सही: c रेखा खिसकाता है, m झुकाव रखता है।"
+       },
+       {
+        "en": "That needs a negative m.",
+        "hi": "इसके लिए ऋणात्मक m चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q042",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Are the lines 2x − y = 1 and 4x − 2y = 10 parallel?",
+       "hi": "क्या रेखाएँ 2x − y = 1 और 4x − 2y = 10 समांतर हैं?"
+      },
+      "options": [
+       {
+        "en": "No: the numbers 1 and 10 differ",
+        "hi": "नहीं: संख्याएँ 1 और 10 अलग हैं"
+       },
+       {
+        "en": "No: 4 is not 2",
+        "hi": "नहीं: 4, 2 नहीं"
+       },
+       {
+        "en": "They are the same line",
+        "hi": "वे एक ही रेखा हैं"
+       },
+       {
+        "en": "Yes: both have slope 2 but intercepts −1 and −5",
+        "hi": "हाँ: दोनों की ढाल 2 पर अंतःखंड −1 और −5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Compare slopes, not raw numbers.",
+        "hi": "सीधी संख्याएँ नहीं, ढाल मिलाओ।"
+       },
+       {
+        "en": "4x − 2y gives slope 4 ÷ 2 = 2.",
+        "hi": "4x − 2y से ढाल 4 ÷ 2 = 2 आती है।"
+       },
+       {
+        "en": "Their intercepts differ.",
+        "hi": "उनके अंतःखंड अलग हैं।"
+       },
+       {
+        "en": "Right: y = 2x − 1 and y = 2x − 5.",
+        "hi": "सही: y = 2x − 1 और y = 2x − 5।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a043",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The lines y = 2x + 1 and y = 2x − 3 never meet.",
+       "hi": "रेखाएँ y = 2x + 1 और y = 2x − 3 कभी नहीं मिलतीं।"
+      },
+      "reason": {
+       "en": "They have the same slope and different y-intercepts.",
+       "hi": "उनकी ढाल एक और y-अंतःखंड अलग हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and the reason is exactly what makes lines parallel.",
+        "hi": "दोनों सही, और कारण ही रेखाओं को समांतर बनाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a044",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "In y = 3x + 7, the slope is 7.",
+       "hi": "y = 3x + 7 में ढाल 7 है।"
+      },
+      "reason": {
+       "en": "In y = mx + c, c is where the line crosses the y-axis.",
+       "hi": "y = mx + c में c वह जगह है जहाँ रेखा y-अक्ष को काटे।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, the slope is 3; the reason is true.",
+        "hi": "दावा गलत है, ढाल 3 है; कारण सही है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "A pair of linear equations",
+    "hi": "रैखिक समीकरणों का युग्म"
+   },
+   "short": {
+    "en": "Two linear equations in x and y have a common solution where their lines cross: one point if they cross, none if they are parallel, and infinitely many if they are the same line.",
+    "hi": "x और y में दो रैखिक समीकरणों का साझा हल वहाँ है जहाँ उनकी रेखाएँ काटती हैं: काटें तो एक बिंदु, समांतर हों तो कोई नहीं, और एक ही रेखा हों तो अनगिनत।"
+   },
+   "minutes": 15,
+   "ncert": [
+    "13.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the common solution of two linear equations from their graphs and by adding or substituting.",
+     "hi": "दो रैखिक समीकरणों का साझा हल ग्राफ़ से और जोड़कर या मान रखकर निकालना।"
+    },
+    {
+     "en": "Tell from the slopes whether a pair has one, no or infinitely many solutions.",
+     "hi": "ढाल से बताना कि युग्म के एक, शून्य या अनगिनत हल हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "pair of linear equations",
+     "hi": "रैखिक समीकरणों का युग्म",
+     "gloss": {
+      "en": "two equations in the same x and y",
+      "hi": "एक ही x और y में दो समीकरण"
+     }
+    },
+    {
+     "en": "point of intersection",
+     "hi": "प्रतिच्छेद बिंदु",
+     "gloss": {
+      "en": "where the two lines cross",
+      "hi": "जहाँ दोनों रेखाएँ काटें"
+     }
+    },
+    {
+     "en": "parallel",
+     "hi": "समांतर",
+     "gloss": {
+      "en": "same slope, so the lines never meet",
+      "hi": "एक जैसी ढाल, इसलिए रेखाएँ कभी नहीं मिलतीं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write x + y = 10 in the form y = mx + c.",
+       "hi": "x + y = 10 को y = mx + c रूप में लिखो।"
+      },
+      "options": [
+       {
+        "en": "y = −x + 10",
+        "hi": "y = −x + 10"
+       },
+       {
+        "en": "y = x + 10",
+        "hi": "y = x + 10"
+       },
+       {
+        "en": "y = 10x",
+        "hi": "y = 10x"
+       },
+       {
+        "en": "y = −x − 10",
+        "hi": "y = −x − 10"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: subtract x from both sides.",
+        "hi": "सही: दोनों तरफ़ से x घटाओ।"
+       },
+       {
+        "en": "x moved across, so it becomes −x.",
+        "hi": "x दूसरी तरफ़ गया, इसलिए −x बना।"
+       },
+       {
+        "en": "That multiplies instead.",
+        "hi": "यह गुणा कर देता है।"
+       },
+       {
+        "en": "The 10 stays positive.",
+        "hi": "10 धनात्मक रहता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4: slope-intercept form",
+      "hi": "टॉपिक 4: ढाल-अंतःखंड रूप"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two numbers add up to 10, and one is 2 more than the other. Diya draws a line for each fact on the same graph.",
+      "hi": "दो संख्याओं का योग 10 है, और एक दूसरी से 2 ज़्यादा है। दिया हर बात की एक रेखा एक ही ग्राफ़ पर बनाती है।"
+     },
+     "question": {
+      "en": "Where on the graph are the two numbers?",
+      "hi": "ग्राफ़ पर वे दोनों संख्याएँ कहाँ हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Both lines at once",
+      "hi": "दोनों रेखाएँ एक साथ"
+     },
+     "plain": {
+      "en": "Each equation alone has a whole line of solutions. A pair (x, y) that fits both must lie on both lines, so it is the point where they cross.",
+      "hi": "हर समीकरण के अकेले में हलों की पूरी रेखा होती है। जो जोड़ी (x, y) दोनों में फ़िट हो, वह दोनों रेखाओं पर होगी, इसलिए वह उनका कटान बिंदु है।"
+     },
+     "body": [
+      {
+       "en": "x + y = 10 and x − y = 2 cross at (6, 4). Check: 6 + 4 = 10 and 6 − 4 = 2.",
+       "hi": "x + y = 10 और x − y = 2, (6, 4) पर काटती हैं। जाँच: 6 + 4 = 10 और 6 − 4 = 2।"
+      },
+      {
+       "en": "Without a graph, add the equations: (x + y) + (x − y) = 10 + 2, so 2x = 12, x = 6, and then y = 10 − 6 = 4.",
+       "hi": "ग्राफ़ के बिना, समीकरण जोड़ो: (x + y) + (x − y) = 10 + 2, इसलिए 2x = 12, x = 6, और फिर y = 10 − 6 = 4।"
+      },
+      {
+       "en": "Or substitute: from x + y = 10, y = 10 − x. Put it into x − y = 2: x − (10 − x) = 2, so 2x = 12 again.",
+       "hi": "या मान रखो: x + y = 10 से y = 10 − x। इसे x − y = 2 में रखो: x − (10 − x) = 2, फिर से 2x = 12।"
+      },
+      {
+       "en": "Different slopes: the lines cross once, one solution. Same slope, different c: parallel, no solution. Same line: every point, infinitely many.",
+       "hi": "अलग ढाल: रेखाएँ एक बार काटती हैं, एक हल। एक ढाल, अलग c: समांतर, कोई हल नहीं। एक ही रेखा: हर बिंदु, अनगिनत हल।"
+      }
+     ],
+     "board": {
+      "en": "The solution of a pair of linear equations in two variables is the point of intersection of their graphs; a pair may have a unique solution, no solution or infinitely many solutions.",
+      "hi": "दो चरों वाले रैखिक समीकरणों के युग्म का हल उनके ग्राफ़ों का प्रतिच्छेद बिंदु है; युग्म का एक अकेला हल, कोई हल नहीं, या अनगिनत हल हो सकते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two lines, one meeting point",
+      "hi": "दो रेखाएँ, एक मिलन बिंदु"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 459\"><style>.f5p{animation:f5pu 2.4s ease-in-out infinite}@keyframes f5pu{50%{opacity:.35}}</style><rect width=\"360\" height=\"459\" fill=\"#FFFDF9\"/><text data-t=\"t\" x=\"180\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"60\" y1=\"222\" x2=\"60\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"78\" y1=\"222\" x2=\"78\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"96\" y1=\"222\" x2=\"96\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"114\" y1=\"222\" x2=\"114\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"132\" y1=\"222\" x2=\"132\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"150\" y1=\"222\" x2=\"150\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"168\" y1=\"222\" x2=\"168\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"186\" y1=\"222\" x2=\"186\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"204\" y1=\"222\" x2=\"204\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"222\" y1=\"222\" x2=\"222\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"240\" y1=\"222\" x2=\"240\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"222\" x2=\"240\" y2=\"222\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"204\" x2=\"240\" y2=\"204\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"186\" x2=\"240\" y2=\"186\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"168\" x2=\"240\" y2=\"168\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"132\" x2=\"240\" y2=\"132\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"114\" x2=\"240\" y2=\"114\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"96\" x2=\"240\" y2=\"96\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"78\" x2=\"240\" y2=\"78\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"60\" x2=\"240\" y2=\"60\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"42\" x2=\"240\" y2=\"42\" stroke=\"#E7E1D6\" stroke-width=\"1\"/><line x1=\"60\" y1=\"222\" x2=\"240\" y2=\"222\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"222\" x2=\"60\" y2=\"42\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"96\" y=\"237\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"132\" y=\"237\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"168\" y=\"237\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">6</text><text x=\"204\" y=\"237\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">8</text><text x=\"240\" y=\"237\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\">10</text><text x=\"52\" y=\"191\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">2</text><text x=\"52\" y=\"155\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">4</text><text x=\"52\" y=\"119\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">6</text><text x=\"52\" y=\"83\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">8</text><text x=\"52\" y=\"47\" text-anchor=\"end\" font-size=\"13\" fill=\"#1C1B1A\">10</text><line x1=\"60\" y1=\"42\" x2=\"240\" y2=\"222\" stroke=\"#0F766E\" stroke-width=\"3\"/><line x1=\"96\" y1=\"222\" x2=\"240\" y2=\"78\" stroke=\"#E8702A\" stroke-width=\"3\"/><circle cx=\"168\" cy=\"150\" r=\"7\" fill=\"#B42318\" class=\"f5p\"/><text x=\"178\" y=\"154\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\">(6, 4)</text><text x=\"248\" y=\"206\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#0F766E\">x + y = 10</text><text x=\"248\" y=\"86\" text-anchor=\"start\" font-size=\"13\" font-weight=\"bold\" fill=\"#E8702A\">x − y = 2</text><text data-t=\"q1\" x=\"180\" y=\"250\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#B42318\"/><text data-t=\"q2\" x=\"180\" y=\"272\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"q3\" x=\"180\" y=\"294\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"312\" width=\"344\" height=\"135\" rx=\"10\" fill=\"#F5F3EE\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><text data-t=\"kt\" x=\"20\" y=\"332\" font-size=\"13\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k0\" x=\"20\" y=\"353\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k0b\" x=\"36\" y=\"374\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k1\" x=\"20\" y=\"395\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"20\" y=\"416\" font-size=\"13\" fill=\"#1C1B1A\"/><text data-t=\"k2b\" x=\"36\" y=\"437\" font-size=\"13\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Two lines, one meeting point",
+       "hi": "दो रेखाएँ, एक मिलन बिंदु"
+      },
+      "q1": {
+       "en": "the meeting point fits both equations",
+       "hi": "मिलन बिंदु दोनों समीकरणों में फ़िट"
+      },
+      "q2": {
+       "en": "parallel lines: no common solution",
+       "hi": "समांतर रेखाएँ: कोई साझा हल नहीं"
+      },
+      "q3": {
+       "en": "the same line twice: infinitely many",
+       "hi": "एक ही रेखा दो बार: अनगिनत हल"
+      },
+      "kt": {
+       "en": "Key terms",
+       "hi": "मुख्य शब्द"
+      },
+      "k0": {
+       "en": "pair of linear equations:",
+       "hi": "रैखिक समीकरणों का युग्म:"
+      },
+      "k0b": {
+       "en": "two equations in the same x and y",
+       "hi": "एक ही x और y में दो समीकरण"
+      },
+      "k1": {
+       "en": "point of intersection: where two lines cross",
+       "hi": "प्रतिच्छेद बिंदु: जहाँ दो रेखाएँ काटें"
+      },
+      "k2": {
+       "en": "parallel:",
+       "hi": "समांतर:"
+      },
+      "k2b": {
+       "en": "lines with the same slope that never meet",
+       "hi": "एक जैसी ढाल वाली, कभी न मिलने वाली रेखाएँ"
+      }
+     },
+     "caption": {
+      "en": "A grid with the green line x + y = 10 falling from (0, 10) and the orange line x − y = 2 rising from (2, 0); they cross at the pulsing red point (6, 4).",
+      "hi": "जाली पर हरी रेखा x + y = 10, (0, 10) से नीचे आती है और नारंगी रेखा x − y = 2, (2, 0) से ऊपर जाती है; वे चमकते लाल बिंदु (6, 4) पर काटती हैं।"
+     },
+     "alt": {
+      "en": "Two lines with their point of intersection, the three possible cases, and a key-terms box.",
+      "hi": "दो रेखाएँ और उनका प्रतिच्छेद बिंदु, तीनों संभव केस, और मुख्य शब्दों का बॉक्स।"
+     },
+     "notice": [
+      {
+       "en": "The red point is the only point on both lines.",
+       "hi": "लाल बिंदु अकेला बिंदु है जो दोनों रेखाओं पर है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch13-pair",
+     "before": {
+      "en": "Tap Find the meeting point, then answer. Predict first: two numbers add to 10 and differ by 2 — what are they?",
+      "hi": "मिलन बिंदु ढूँढने वाला बटन दबाओ, फिर उत्तर दो। पहले अंदाज़ा लगाओ: दो संख्याओं का योग 10 और अंतर 2 है — वे क्या हैं?"
+     },
+     "after": {
+      "en": "The lines met at (6, 4): the only pair that fits both equations.",
+      "hi": "रेखाएँ (6, 4) पर मिलीं: अकेली जोड़ी जो दोनों समीकरणों में फ़िट है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve x + y = 10 and x − y = 2.",
+      "hi": "x + y = 10 और x − y = 2 हल करो।"
+     },
+     "steps": [
+      {
+       "en": "Add the equations: 2x = 12, so x = 6.",
+       "hi": "समीकरण जोड़ो: 2x = 12, इसलिए x = 6।"
+      },
+      {
+       "en": "Put x = 6 into x + y = 10: y = 4.",
+       "hi": "x = 6 को x + y = 10 में रखो: y = 4।"
+      },
+      {
+       "en": "Check in the other: 6 − 4 = 2.",
+       "hi": "दूसरे में जाँचो: 6 − 4 = 2।"
+      }
+     ],
+     "answer": {
+      "en": "x = 6, y = 4: the lines meet at (6, 4).",
+      "hi": "x = 6, y = 4: रेखाएँ (6, 4) पर मिलती हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Solve x + y = 7 and x − y = 1.",
+       "hi": "x + y = 7 और x − y = 1 हल करो।"
+      },
+      "shown": [
+       {
+        "en": "Adding: 2x = 8, so x = 4.",
+        "hi": "जोड़ने पर: 2x = 8, इसलिए x = 4।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch13-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the solution?",
+        "hi": "हल क्या है?"
+       },
+       "options": [
+        {
+         "en": "(3, 4)",
+         "hi": "(3, 4)"
+        },
+        {
+         "en": "(4, 3)",
+         "hi": "(4, 3)"
+        },
+        {
+         "en": "(4, 7)",
+         "hi": "(4, 7)"
+        },
+        {
+         "en": "(8, −1)",
+         "hi": "(8, −1)"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That gives x − y = −1.",
+         "hi": "इससे x − y = −1 आता है।"
+        },
+        {
+         "en": "Right: y = 7 − 4 = 3, and 4 − 3 = 1.",
+         "hi": "सही: y = 7 − 4 = 3, और 4 − 3 = 1।"
+        },
+        {
+         "en": "That forgets to find y.",
+         "hi": "यह y निकालना भूल गया।"
+        },
+        {
+         "en": "That uses 2x as x.",
+         "hi": "यह 2x को x मान लेता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch13-q047",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "How many solutions does the pair x + 2y = 4 and x + 2y = 6 have?",
+       "hi": "युग्म x + 2y = 4 और x + 2y = 6 के कितने हल हैं?"
+      },
+      "options": [
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "None: the lines are parallel",
+        "hi": "कोई नहीं: रेखाएँ समांतर हैं"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That needs different slopes.",
+        "hi": "इसके लिए अलग ढाल चाहिए।"
+       },
+       {
+        "en": "That needs the same line.",
+        "hi": "इसके लिए एक ही रेखा चाहिए।"
+       },
+       {
+        "en": "Right: same slope, different intercepts; x + 2y cannot be 4 and 6 at once.",
+        "hi": "सही: एक ढाल, अलग अंतःखंड; x + 2y एक साथ 4 और 6 नहीं हो सकता।"
+       },
+       {
+        "en": "Two lines meet at most once.",
+        "hi": "दो रेखाएँ ज़्यादा-से-ज़्यादा एक बार मिलती हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write both as y = mx + c and compare m and c.",
+      "hi": "दोनों को y = mx + c में लिखो और m और c मिलाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two linear equations always have exactly one common solution.",
+      "hi": "दो रैखिक समीकरणों का हमेशा ठीक एक साझा हल होता है।"
+     },
+     "right": {
+      "en": "They may have one, none or infinitely many, depending on how the lines sit.",
+      "hi": "रेखाएँ कैसे हैं, इस पर निर्भर करके एक, कोई नहीं या अनगिनत हल हो सकते हैं।"
+     },
+     "why": {
+      "en": "Parallel lines never meet, so no pair fits both; and 2x + 4y = 8 is just x + 2y = 4 doubled, the same line, so every point fits both.",
+      "hi": "समांतर रेखाएँ कभी नहीं मिलतीं, इसलिए कोई जोड़ी दोनों में फ़िट नहीं; और 2x + 4y = 8 बस x + 2y = 4 का दोगुना है, एक ही रेखा, इसलिए हर बिंदु दोनों में फ़िट है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The common solution is the point where the lines cross.",
+       "hi": "साझा हल वह बिंदु है जहाँ रेखाएँ काटती हैं।"
+      },
+      {
+       "en": "Add, subtract or substitute to find it without a graph.",
+       "hi": "ग्राफ़ के बिना इसे जोड़कर, घटाकर या मान रखकर निकालो।"
+      },
+      {
+       "en": "Different slopes: one; parallel: none; same line: infinitely many.",
+       "hi": "अलग ढाल: एक; समांतर: कोई नहीं; एक ही रेखा: अनगिनत।"
+      },
+      {
+       "en": "Always check the answer in both equations.",
+       "hi": "उत्तर हमेशा दोनों समीकरणों में जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The facts are x + y = 10 and x − y = 2. Their lines cross at (6, 4), so the numbers are 6 and 4.",
+      "hi": "बातें हैं x + y = 10 और x − y = 2। उनकी रेखाएँ (6, 4) पर काटती हैं, इसलिए संख्याएँ 6 और 4 हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "At the stall, 2s + j = 50 and s + 2j = 55. From the first, j = 50 − 2s; then s + 100 − 4s = 55, so s = 15 and j = 20. A samosa costs ₹15 and a juice ₹20: the single point where the two price lines cross.",
+      "hi": "स्टॉल पर 2s + j = 50 और s + 2j = 55। पहले से j = 50 − 2s; फिर s + 100 − 4s = 55, इसलिए s = 15 और j = 20। समोसा ₹15 का और जूस ₹20 का: वह अकेला बिंदु जहाँ दाम की दोनों रेखाएँ काटती हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch13-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Solve y = 2x and y = x + 3.",
+       "hi": "y = 2x और y = x + 3 हल करो।"
+      },
+      "options": [
+       {
+        "en": "(6, 3)",
+        "hi": "(6, 3)"
+       },
+       {
+        "en": "(1, 2)",
+        "hi": "(1, 2)"
+       },
+       {
+        "en": "(0, 3)",
+        "hi": "(0, 3)"
+       },
+       {
+        "en": "(3, 6)",
+        "hi": "(3, 6)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "x and y are swapped.",
+        "hi": "x और y उलट गए।"
+       },
+       {
+        "en": "That fits only y = 2x.",
+        "hi": "यह सिर्फ़ y = 2x में फ़िट है।"
+       },
+       {
+        "en": "That fits only y = x + 3.",
+        "hi": "यह सिर्फ़ y = x + 3 में फ़िट है।"
+       },
+       {
+        "en": "Right: 2x = x + 3 gives x = 3.",
+        "hi": "सही: 2x = x + 3 से x = 3।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two numbers add to 20 and differ by 4. What are they?",
+       "hi": "दो संख्याओं का योग 20 और अंतर 4 है। वे क्या हैं?"
+      },
+      "options": [
+       {
+        "en": "12 and 8",
+        "hi": "12 और 8"
+       },
+       {
+        "en": "10 and 10",
+        "hi": "10 और 10"
+       },
+       {
+        "en": "16 and 4",
+        "hi": "16 और 4"
+       },
+       {
+        "en": "14 and 6",
+        "hi": "14 और 6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 2x = 24.",
+        "hi": "सही: 2x = 24।"
+       },
+       {
+        "en": "They differ by 0.",
+        "hi": "इनका अंतर 0 है।"
+       },
+       {
+        "en": "They differ by 12.",
+        "hi": "इनका अंतर 12 है।"
+       },
+       {
+        "en": "They differ by 8.",
+        "hi": "इनका अंतर 8 है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q050",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "How many solutions do 2x + 4y = 8 and x + 2y = 4 have?",
+       "hi": "2x + 4y = 8 और x + 2y = 4 के कितने हल हैं?"
+      },
+      "options": [
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They do not just cross; they coincide.",
+        "hi": "वे सिर्फ़ काटती नहीं; एक-दूसरे पर पड़ती हैं।"
+       },
+       {
+        "en": "Right: the first is the second doubled, the same line.",
+        "hi": "सही: पहला दूसरे का दोगुना है, एक ही रेखा।"
+       },
+       {
+        "en": "They are not separate parallel lines.",
+        "hi": "वे अलग समांतर रेखाएँ नहीं।"
+       },
+       {
+        "en": "There is no such case.",
+        "hi": "ऐसा कोई केस नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The lines y = 3x + 1 and y = 3x − 2 are drawn. How many common solutions?",
+       "hi": "रेखाएँ y = 3x + 1 और y = 3x − 2 बनाई गईं। कितने साझा हल?"
+      },
+      "options": [
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They have the same slope, so they do not cross.",
+        "hi": "उनकी ढाल एक है, इसलिए वे नहीं काटतीं।"
+       },
+       {
+        "en": "Different c means different lines.",
+        "hi": "अलग c मतलब अलग रेखाएँ।"
+       },
+       {
+        "en": "Right: same slope, different c, so parallel.",
+        "hi": "सही: एक ढाल, अलग c, इसलिए समांतर।"
+       },
+       {
+        "en": "Lines meet at most once.",
+        "hi": "रेखाएँ ज़्यादा-से-ज़्यादा एक बार मिलती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Does (2, 1) solve both x + y = 3 and x − y = 1?",
+       "hi": "क्या (2, 1) दोनों x + y = 3 और x − y = 1 को हल करता है?"
+      },
+      "options": [
+       {
+        "en": "Only the first",
+        "hi": "सिर्फ़ पहला"
+       },
+       {
+        "en": "Only the second",
+        "hi": "सिर्फ़ दूसरा"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Yes, 3 and 1",
+        "hi": "हाँ, 3 और 1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2 − 1 = 1 fits the second too.",
+        "hi": "2 − 1 = 1 दूसरे में भी फ़िट है।"
+       },
+       {
+        "en": "2 + 1 = 3 fits the first too.",
+        "hi": "2 + 1 = 3 पहले में भी फ़िट है।"
+       },
+       {
+        "en": "It fits both.",
+        "hi": "यह दोनों में फ़िट है।"
+       },
+       {
+        "en": "Right: 2 + 1 = 3 and 2 − 1 = 1.",
+        "hi": "सही: 2 + 1 = 3 और 2 − 1 = 1।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "2 samosas and 1 juice cost ₹50; 1 samosa and 2 juices cost ₹55. What does a samosa cost?",
+       "hi": "2 समोसे और 1 जूस ₹50 के; 1 समोसा और 2 जूस ₹55 के। एक समोसा कितने का?"
+      },
+      "options": [
+       {
+        "en": "₹15",
+        "hi": "₹15"
+       },
+       {
+        "en": "₹20",
+        "hi": "₹20"
+       },
+       {
+        "en": "₹25",
+        "hi": "₹25"
+       },
+       {
+        "en": "₹35",
+        "hi": "₹35"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: s = 15, j = 20 fits both.",
+        "hi": "सही: s = 15, j = 20 दोनों में फ़िट।"
+       },
+       {
+        "en": "That is the juice.",
+        "hi": "यह जूस है।"
+       },
+       {
+        "en": "That is ₹50 ÷ 2, ignoring the juice.",
+        "hi": "यह ₹50 ÷ 2 है, जूस को भूलकर।"
+       },
+       {
+        "en": "That is one samosa and one juice together.",
+        "hi": "यह एक समोसा और एक जूस मिलाकर है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a054",
+      "type": "ar",
+      "bloom": "understand",
+      "assertion": {
+       "en": "The pair x + y = 10 and x − y = 2 has exactly one solution.",
+       "hi": "युग्म x + y = 10 और x − y = 2 का ठीक एक हल है।"
+      },
+      "reason": {
+       "en": "Their slopes, −1 and 1, are different, so the lines cross at exactly one point.",
+       "hi": "उनकी ढाल, −1 और 1, अलग हैं, इसलिए रेखाएँ ठीक एक बिंदु पर काटती हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both true, and different slopes are why there is one meeting point.",
+        "hi": "दोनों सही, और अलग ढाल ही एक मिलन बिंदु की वजह है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false but the reason is true.",
+        "hi": "दावा गलत है पर कारण सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch13-a055",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Every pair of linear equations has exactly one common solution.",
+       "hi": "रैखिक समीकरणों के हर युग्म का ठीक एक साझा हल होता है।"
+      },
+      "reason": {
+       "en": "Two distinct parallel lines never meet.",
+       "hi": "दो अलग समांतर रेखाएँ कभी नहीं मिलतीं।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both statements are true and the reason explains the assertion.",
+        "hi": "दोनों कथन सही हैं और कारण दावे को समझाता है।"
+       },
+       {
+        "en": "Both statements are true but the reason does not explain the assertion.",
+        "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+       },
+       {
+        "en": "The assertion is true but the reason is false.",
+        "hi": "दावा सही है पर कारण गलत है।"
+       },
+       {
+        "en": "The assertion is false, parallel lines have none; the reason is true and is the counterexample.",
+        "hi": "दावा गलत है, समांतर रेखाओं का कोई हल नहीं; कारण सही है और वही प्रति-उदाहरण है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c09-mat-emh2-ch13-c056",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Aman spends exactly ₹30 on x pens at ₹5 each and y pencils at ₹2 each.",
+     "hi": "अमन ₹5 के x पेन और ₹2 की y पेंसिल पर ठीक ₹30 ख़र्च करता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which is the standard form?",
+       "hi": "मानक रूप कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "5x + 2y + 30 = 0",
+        "hi": "5x + 2y + 30 = 0"
+       },
+       {
+        "en": "5x + 2y − 30 = 0",
+        "hi": "5x + 2y − 30 = 0"
+       },
+       {
+        "en": "2x + 5y − 30 = 0",
+        "hi": "2x + 5y − 30 = 0"
+       },
+       {
+        "en": "7xy = 30",
+        "hi": "7xy = 30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Moving 30 across makes it −30.",
+        "hi": "30 दूसरी तरफ़ जाकर −30 बनता है।"
+       },
+       {
+        "en": "Right: everything moved to the left.",
+        "hi": "सही: सब बाईं तरफ़।"
+       },
+       {
+        "en": "That swaps pens and pencils.",
+        "hi": "यह पेन और पेंसिल बदल देता है।"
+       },
+       {
+        "en": "That is not linear.",
+        "hi": "यह रैखिक नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If he buys 2 pens, how many pencils?",
+       "hi": "अगर वह 2 पेन ख़रीदे, तो कितनी पेंसिल?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That uses 2 × 2.",
+        "hi": "यह 2 × 2 लेता है।"
+       },
+       {
+        "en": "That forgets to divide by 2.",
+        "hi": "यह 2 से भाग देना भूल गया।"
+       },
+       {
+        "en": "Right: 10 + 2y = 30.",
+        "hi": "सही: 10 + 2y = 30।"
+       },
+       {
+        "en": "That is for 4 pens.",
+        "hi": "यह 4 पेन के लिए है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many whole-number ways can he spend exactly ₹30?",
+       "hi": "ठीक ₹30 ख़र्च करने के कितने पूर्ण-संख्या तरीक़े हैं?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Odd x leaves half a pencil.",
+        "hi": "विषम x से आधी पेंसिल बचती है।"
+       },
+       {
+        "en": "Only even x from 0 to 6 work.",
+        "hi": "सिर्फ़ 0 से 6 तक के सम x चलते हैं।"
+       },
+       {
+        "en": "That counts pencils.",
+        "hi": "यह पेंसिलें गिनता है।"
+       },
+       {
+        "en": "Right: x = 0, 2, 4, 6.",
+        "hi": "सही: x = 0, 2, 4, 6।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Slope of the line through (2, 1) and (5, 7)?",
+     "hi": "(2, 1) और (5, 7) से गुज़रती रेखा की ढाल?"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "½",
+      "hi": "½"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 6 ÷ 3.",
+      "hi": "सही: 6 ÷ 3।"
+     },
+     {
+      "en": "That is run ÷ rise.",
+      "hi": "यह आड़ा ÷ ऊँचाई है।"
+     },
+     {
+      "en": "That forgets the run.",
+      "hi": "यह आड़ा भूल गया।"
+     },
+     {
+      "en": "That is the run.",
+      "hi": "यह आड़ा बदलाव है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-a058",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "(2, 3) is a solution of x + 2y = 8.",
+     "hi": "(2, 3), x + 2y = 8 का हल है।"
+    },
+    "reason": {
+     "en": "2 + 2 × 3 = 8.",
+     "hi": "2 + 2 × 3 = 8।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and the check is the reason.",
+      "hi": "दोनों सही, और जाँच ही कारण है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-c059",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A taxi fare in rupees is y = 12x + 50 for a ride of x km.",
+     "hi": "x km की सवारी का टैक्सी किराया रुपये में y = 12x + 50 है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the slope 12 mean?",
+       "hi": "ढाल 12 का क्या मतलब है?"
+      },
+      "options": [
+       {
+        "en": "The fixed charge",
+        "hi": "तय किराया"
+       },
+       {
+        "en": "₹12 more for each extra km",
+        "hi": "हर अगले km के ₹12 और"
+       },
+       {
+        "en": "The fare for 1 km",
+        "hi": "1 km का किराया"
+       },
+       {
+        "en": "The distance",
+        "hi": "दूरी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is c = 50.",
+        "hi": "यह c = 50 है।"
+       },
+       {
+        "en": "Right: the rate per km.",
+        "hi": "सही: प्रति km की दर।"
+       },
+       {
+        "en": "1 km costs 12 + 50 = ₹62.",
+        "hi": "1 km के 12 + 50 = ₹62।"
+       },
+       {
+        "en": "The distance is x.",
+        "hi": "दूरी x है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the intercept 50 mean?",
+       "hi": "अंतःखंड 50 का क्या मतलब है?"
+      },
+      "options": [
+       {
+        "en": "The rate per km",
+        "hi": "प्रति km दर"
+       },
+       {
+        "en": "The longest ride",
+        "hi": "सबसे लंबी सवारी"
+       },
+       {
+        "en": "The charge before any km",
+        "hi": "कोई km चलने से पहले का किराया"
+       },
+       {
+        "en": "The fare for 50 km",
+        "hi": "50 km का किराया"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the slope.",
+        "hi": "यह ढाल है।"
+       },
+       {
+        "en": "It is a fare, not a distance.",
+        "hi": "यह किराया है, दूरी नहीं।"
+       },
+       {
+        "en": "Right: y at x = 0.",
+        "hi": "सही: x = 0 पर y।"
+       },
+       {
+        "en": "That would be 12 × 50 + 50.",
+        "hi": "वह 12 × 50 + 50 होता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the fare for 15 km?",
+       "hi": "15 km का किराया?"
+      },
+      "options": [
+       {
+        "en": "₹180",
+        "hi": "₹180"
+       },
+       {
+        "en": "₹77",
+        "hi": "₹77"
+       },
+       {
+        "en": "₹62",
+        "hi": "₹62"
+       },
+       {
+        "en": "₹230",
+        "hi": "₹230"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets ₹50.",
+        "hi": "यह ₹50 भूल गया।"
+       },
+       {
+        "en": "That adds 12, 15 and 50.",
+        "hi": "यह 12, 15 और 50 जोड़ता है।"
+       },
+       {
+        "en": "That is the fare for 1 km.",
+        "hi": "यह 1 km का किराया है।"
+       },
+       {
+        "en": "Right: 180 + 50.",
+        "hi": "सही: 180 + 50।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the y-intercept of 3x + y = 6?",
+     "hi": "3x + y = 6 का y-अंतःखंड क्या है?"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "−3",
+      "hi": "−3"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: y = −3x + 6.",
+      "hi": "सही: y = −3x + 6।"
+     },
+     {
+      "en": "That is a, before solving.",
+      "hi": "यह हल से पहले का a है।"
+     },
+     {
+      "en": "That is the slope.",
+      "hi": "यह ढाल है।"
+     },
+     {
+      "en": "That is where it meets the x-axis.",
+      "hi": "यह x-अक्ष वाला मान है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-s061",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write 2y = 4x − 6 in the form y = mx + c, and state the slope and the y-intercept.",
+     "hi": "2y = 4x − 6 को y = mx + c रूप में लिखो, और ढाल और y-अंतःखंड बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Divide every term by 2: y = 2x − 3. So the slope is m = 2 and the y-intercept is c = −3.",
+     "hi": "हर पद को 2 से भाग दो: y = 2x − 3। इसलिए ढाल m = 2 और y-अंतःखंड c = −3।"
+    },
+    "rubric": [
+     {
+      "en": "y = 2x − 3.",
+      "hi": "y = 2x − 3।"
+     },
+     {
+      "en": "m = 2 and c = −3.",
+      "hi": "m = 2 और c = −3।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-c062",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Diya draws x + y = 10 and x − y = 2 on the same graph.",
+     "hi": "दिया x + y = 10 और x − y = 2 एक ही ग्राफ़ पर बनाती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Where do the lines meet?",
+       "hi": "रेखाएँ कहाँ मिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "(4, 6)",
+        "hi": "(4, 6)"
+       },
+       {
+        "en": "(6, 4)",
+        "hi": "(6, 4)"
+       },
+       {
+        "en": "(5, 5)",
+        "hi": "(5, 5)"
+       },
+       {
+        "en": "(10, 2)",
+        "hi": "(10, 2)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 − 6 = −2.",
+        "hi": "4 − 6 = −2।"
+       },
+       {
+        "en": "Right: 6 + 4 = 10, 6 − 4 = 2.",
+        "hi": "सही: 6 + 4 = 10, 6 − 4 = 2।"
+       },
+       {
+        "en": "5 − 5 = 0.",
+        "hi": "5 − 5 = 0।"
+       },
+       {
+        "en": "That uses the right-hand sides.",
+        "hi": "यह दाईं तरफ़ की संख्याएँ लेता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many common solutions are there?",
+       "hi": "कितने साझा हल हैं?"
+      },
+      "options": [
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       },
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The lines do cross.",
+        "hi": "रेखाएँ काटती हैं।"
+       },
+       {
+        "en": "They are different lines.",
+        "hi": "वे अलग रेखाएँ हैं।"
+       },
+       {
+        "en": "Right: different slopes.",
+        "hi": "सही: अलग ढाल।"
+       },
+       {
+        "en": "Lines meet at most once.",
+        "hi": "रेखाएँ ज़्यादा-से-ज़्यादा एक बार मिलती हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the second equation is changed to x + y = 6, what happens?",
+       "hi": "अगर दूसरा समीकरण x + y = 6 कर दें, तो क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "They meet at (3, 3)",
+        "hi": "वे (3, 3) पर मिलती हैं"
+       },
+       {
+        "en": "They become the same line",
+        "hi": "वे एक ही रेखा बन जाती हैं"
+       },
+       {
+        "en": "Nothing changes",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "The lines become parallel: no solution",
+        "hi": "रेखाएँ समांतर: कोई हल नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "(3, 3) is not on x + y = 10.",
+        "hi": "(3, 3), x + y = 10 पर नहीं।"
+       },
+       {
+        "en": "10 and 6 differ.",
+        "hi": "10 और 6 अलग हैं।"
+       },
+       {
+        "en": "The new line is parallel.",
+        "hi": "नई रेखा समांतर है।"
+       },
+       {
+        "en": "Right: same slope −1, different c.",
+        "hi": "सही: एक ढाल −1, अलग c।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q063",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is NOT a linear equation in two variables?",
+     "hi": "कौन-सा दो चरों वाला रैखिक समीकरण नहीं है?"
+    },
+    "options": [
+     {
+      "en": "xy = 12",
+      "hi": "xy = 12"
+     },
+     {
+      "en": "x − y = 12",
+      "hi": "x − y = 12"
+     },
+     {
+      "en": "y = 12",
+      "hi": "y = 12"
+     },
+     {
+      "en": "3x = 4y + 1",
+      "hi": "3x = 4y + 1"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: x times y.",
+      "hi": "सही: x गुणा y।"
+     },
+     {
+      "en": "This is linear.",
+      "hi": "यह रैखिक है।"
+     },
+     {
+      "en": "This is 0·x + y − 12 = 0.",
+      "hi": "यह 0·x + y − 12 = 0 है।"
+     },
+     {
+      "en": "This is linear.",
+      "hi": "यह रैखिक है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-a064",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "The lines y = 2x + 1 and y = 2x − 3 never meet.",
+     "hi": "रेखाएँ y = 2x + 1 और y = 2x − 3 कभी नहीं मिलतीं।"
+    },
+    "reason": {
+     "en": "They have the same slope and different y-intercepts.",
+     "hi": "उनकी ढाल एक और y-अंतःखंड अलग हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and the reason makes them parallel.",
+      "hi": "दोनों सही, और कारण उन्हें समांतर बनाता है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-s065",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find where the line 3x + 2y = 12 meets each axis, and so give two of its solutions.",
+     "hi": "रेखा 3x + 2y = 12 हर अक्ष से कहाँ मिलती है, निकालो, और इससे उसके दो हल बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "On the x-axis y = 0, so 3x = 12 and x = 4: the point (4, 0). On the y-axis x = 0, so 2y = 12 and y = 6: the point (0, 6). Both are solutions.",
+     "hi": "x-अक्ष पर y = 0, इसलिए 3x = 12 और x = 4: बिंदु (4, 0)। y-अक्ष पर x = 0, इसलिए 2y = 12 और y = 6: बिंदु (0, 6)। दोनों हल हैं।"
+    },
+    "rubric": [
+     {
+      "en": "(4, 0) from y = 0.",
+      "hi": "y = 0 से (4, 0)।"
+     },
+     {
+      "en": "(0, 6) from x = 0.",
+      "hi": "x = 0 से (0, 6)।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-c066",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Two roads climb a hill. Road A rises 3 m over 60 m of level ground. Road B rises 5 m over 50 m.",
+     "hi": "दो सड़कें पहाड़ी पर चढ़ती हैं। सड़क A, 60 m आड़ी ज़मीन पर 3 m उठती है। सड़क B, 50 m पर 5 m।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Slope of road A?",
+       "hi": "सड़क A की ढाल?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "0.05",
+        "hi": "0.05"
+       },
+       {
+        "en": "57",
+        "hi": "57"
+       },
+       {
+        "en": "0.5",
+        "hi": "0.5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is run ÷ rise.",
+        "hi": "यह आड़ा ÷ ऊँचाई है।"
+       },
+       {
+        "en": "Right: 3 ÷ 60.",
+        "hi": "सही: 3 ÷ 60।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "यह घटाता है।"
+       },
+       {
+        "en": "That is 3 ÷ 6.",
+        "hi": "यह 3 ÷ 6 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which road is steeper?",
+       "hi": "कौन-सी सड़क ज़्यादा खड़ी है?"
+      },
+      "options": [
+       {
+        "en": "Road A, as it is longer",
+        "hi": "सड़क A, क्योंकि लंबी है"
+       },
+       {
+        "en": "They are equal",
+        "hi": "बराबर हैं"
+       },
+       {
+        "en": "Road B, slope 0.1",
+        "hi": "सड़क B, ढाल 0.1"
+       },
+       {
+        "en": "Road A, as 60 is more than 50",
+        "hi": "सड़क A, क्योंकि 60, 50 से ज़्यादा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Length does not decide steepness.",
+        "hi": "लंबाई खड़ापन तय नहीं करती।"
+       },
+       {
+        "en": "0.05 and 0.1 differ.",
+        "hi": "0.05 और 0.1 अलग हैं।"
+       },
+       {
+        "en": "Right: 0.1 is more than 0.05.",
+        "hi": "सही: 0.1, 0.05 से ज़्यादा है।"
+       },
+       {
+        "en": "A bigger run makes it gentler.",
+        "hi": "बड़ा आड़ा बदलाव इसे हल्का बनाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A third road has slope 0. What is it like?",
+       "hi": "तीसरी सड़क की ढाल 0 है। वह कैसी है?"
+      },
+      "options": [
+       {
+        "en": "Very steep",
+        "hi": "बहुत खड़ी"
+       },
+       {
+        "en": "Going downhill",
+        "hi": "ढलान पर नीचे"
+       },
+       {
+        "en": "Straight up",
+        "hi": "सीधी ऊपर"
+       },
+       {
+        "en": "Flat",
+        "hi": "सपाट"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a big slope.",
+        "hi": "वह बड़ी ढाल है।"
+       },
+       {
+        "en": "That is a negative slope.",
+        "hi": "वह ऋणात्मक ढाल है।"
+       },
+       {
+        "en": "That is undefined.",
+        "hi": "वह अपरिभाषित है।"
+       },
+       {
+        "en": "Right: no rise.",
+        "hi": "सही: कोई ऊँचाई नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q067",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What is the slope of a horizontal line?",
+     "hi": "क्षैतिज रेखा की ढाल क्या है?"
+    },
+    "options": [
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "Undefined",
+      "hi": "अपरिभाषित"
+     },
+     {
+      "en": "Infinite",
+      "hi": "अनंत"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: no rise.",
+      "hi": "सही: कोई ऊँचाई नहीं।"
+     },
+     {
+      "en": "That is 45°.",
+      "hi": "यह 45° है।"
+     },
+     {
+      "en": "That is upright.",
+      "hi": "यह खड़ी रेखा है।"
+     },
+     {
+      "en": "Level lines do not rise at all.",
+      "hi": "आड़ी रेखाएँ बिल्कुल नहीं उठतीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-s068",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve x + y = 7 and x − y = 1, and check your answer.",
+     "hi": "x + y = 7 और x − y = 1 हल करो, और उत्तर जाँचो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Adding: 2x = 8, so x = 4. Then y = 7 − 4 = 3. Check: 4 + 3 = 7 and 4 − 3 = 1.",
+     "hi": "जोड़ने पर: 2x = 8, इसलिए x = 4। फिर y = 7 − 4 = 3। जाँच: 4 + 3 = 7 और 4 − 3 = 1।"
+    },
+    "rubric": [
+     {
+      "en": "x = 4 and y = 3.",
+      "hi": "x = 4 और y = 3।"
+     },
+     {
+      "en": "Checks both equations.",
+      "hi": "दोनों समीकरणों में जाँचा।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-c069",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "At a stall, 2 samosas and 1 juice cost ₹50, and 1 samosa and 2 juices cost ₹55. Let a samosa cost s and a juice j.",
+     "hi": "एक स्टॉल पर 2 समोसे और 1 जूस ₹50 के, और 1 समोसा और 2 जूस ₹55 के हैं। समोसे का दाम s और जूस का j लो।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which pair of equations fits?",
+       "hi": "कौन-सा समीकरण युग्म फ़िट है?"
+      },
+      "options": [
+       {
+        "en": "s + j = 50 and s + j = 55",
+        "hi": "s + j = 50 और s + j = 55"
+       },
+       {
+        "en": "2s + j = 50 and s + 2j = 55",
+        "hi": "2s + j = 50 और s + 2j = 55"
+       },
+       {
+        "en": "2s + 2j = 105",
+        "hi": "2s + 2j = 105"
+       },
+       {
+        "en": "2s = 50 and 2j = 55",
+        "hi": "2s = 50 और 2j = 55"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The counts are not 1 and 1.",
+        "hi": "गिनती 1 और 1 नहीं।"
+       },
+       {
+        "en": "Right: one equation per bill.",
+        "hi": "सही: हर बिल का एक समीकरण।"
+       },
+       {
+        "en": "That is one equation, not a pair.",
+        "hi": "यह एक समीकरण है, युग्म नहीं।"
+       },
+       {
+        "en": "Each bill has both items.",
+        "hi": "हर बिल में दोनों चीज़ें हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does a juice cost?",
+       "hi": "एक जूस कितने का?"
+      },
+      "options": [
+       {
+        "en": "₹15",
+        "hi": "₹15"
+       },
+       {
+        "en": "₹27.50",
+        "hi": "₹27.50"
+       },
+       {
+        "en": "₹20",
+        "hi": "₹20"
+       },
+       {
+        "en": "₹25",
+        "hi": "₹25"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the samosa.",
+        "hi": "यह समोसा है।"
+       },
+       {
+        "en": "That is ₹55 ÷ 2.",
+        "hi": "यह ₹55 ÷ 2 है।"
+       },
+       {
+        "en": "Right: s = 15, j = 20.",
+        "hi": "सही: s = 15, j = 20।"
+       },
+       {
+        "en": "That is ₹50 ÷ 2.",
+        "hi": "यह ₹50 ÷ 2 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What do 3 samosas and 3 juices cost?",
+       "hi": "3 समोसे और 3 जूस कितने के?"
+      },
+      "options": [
+       {
+        "en": "₹35",
+        "hi": "₹35"
+       },
+       {
+        "en": "₹150",
+        "hi": "₹150"
+       },
+       {
+        "en": "₹165",
+        "hi": "₹165"
+       },
+       {
+        "en": "₹105",
+        "hi": "₹105"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one of each.",
+        "hi": "यह एक-एक का है।"
+       },
+       {
+        "en": "That uses 3 × 50.",
+        "hi": "यह 3 × 50 लेता है।"
+       },
+       {
+        "en": "That uses 3 × 55.",
+        "hi": "यह 3 × 55 लेता है।"
+       },
+       {
+        "en": "Right: adding the bills gives 3s + 3j = 105.",
+        "hi": "सही: दोनों बिल जोड़ने पर 3s + 3j = 105।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q070",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "How many solutions do x + 2y = 4 and 2x + 4y = 8 have?",
+     "hi": "x + 2y = 4 और 2x + 4y = 8 के कितने हल हैं?"
+    },
+    "options": [
+     {
+      "en": "Infinitely many",
+      "hi": "अनगिनत"
+     },
+     {
+      "en": "One",
+      "hi": "एक"
+     },
+     {
+      "en": "None",
+      "hi": "कोई नहीं"
+     },
+     {
+      "en": "Two",
+      "hi": "दो"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: they are the same line.",
+      "hi": "सही: वे एक ही रेखा हैं।"
+     },
+     {
+      "en": "They coincide, not just cross.",
+      "hi": "वे पूरी तरह मिलती हैं, सिर्फ़ काटती नहीं।"
+     },
+     {
+      "en": "They are not separate parallel lines.",
+      "hi": "वे अलग समांतर रेखाएँ नहीं।"
+     },
+     {
+      "en": "No such case.",
+      "hi": "ऐसा कोई केस नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q071",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which line is parallel to y = −2x + 5?",
+     "hi": "कौन-सी रेखा y = −2x + 5 के समांतर है?"
+    },
+    "options": [
+     {
+      "en": "y = 2x + 5",
+      "hi": "y = 2x + 5"
+     },
+     {
+      "en": "y = −2x − 1",
+      "hi": "y = −2x − 1"
+     },
+     {
+      "en": "y = 5x − 2",
+      "hi": "y = 5x − 2"
+     },
+     {
+      "en": "y = −x + 5",
+      "hi": "y = −x + 5"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Slope 2 is different.",
+      "hi": "ढाल 2 अलग है।"
+     },
+     {
+      "en": "Right: same slope −2.",
+      "hi": "सही: एक ढाल −2।"
+     },
+     {
+      "en": "Slope 5 is different.",
+      "hi": "ढाल 5 अलग है।"
+     },
+     {
+      "en": "Slope −1 is different.",
+      "hi": "ढाल −1 अलग है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-a072",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "x = 3 is a linear equation in two variables.",
+     "hi": "x = 3 दो चरों वाला रैखिक समीकरण है।"
+    },
+    "reason": {
+     "en": "It can be written 1·x + 0·y − 3 = 0, with a and b not both zero.",
+     "hi": "इसे 1·x + 0·y − 3 = 0 लिखा जा सकता है, a और b दोनों शून्य नहीं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both true, and the standard form is the reason.",
+      "hi": "दोनों सही, और मानक रूप ही कारण है।"
+     },
+     {
+      "en": "Both statements are true but the reason does not explain the assertion.",
+      "hi": "दोनों कथन सही हैं पर कारण दावे को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true but the reason is false.",
+      "hi": "दावा सही है पर कारण गलत है।"
+     },
+     {
+      "en": "The assertion is false but the reason is true.",
+      "hi": "दावा गलत है पर कारण सही है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-q073",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A candle's length was measured: after 0, 1, 2 and 3 hours it was 20, 17, 14 and 11 cm. Which equation fits the table, with x hours and y cm?",
+     "hi": "एक मोमबत्ती की लंबाई नापी गई: 0, 1, 2 और 3 घंटे बाद वह 20, 17, 14 और 11 cm थी। x घंटे और y cm लेकर कौन-सा समीकरण टेबल में फ़िट है?"
+    },
+    "options": [
+     {
+      "en": "y = 3x + 20",
+      "hi": "y = 3x + 20"
+     },
+     {
+      "en": "y = 20x − 3",
+      "hi": "y = 20x − 3"
+     },
+     {
+      "en": "y = −3x + 20",
+      "hi": "y = −3x + 20"
+     },
+     {
+      "en": "y = −3x + 11",
+      "hi": "y = −3x + 11"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The candle gets shorter, so the slope is negative.",
+      "hi": "मोमबत्ती छोटी होती है, इसलिए ढाल ऋणात्मक है।"
+     },
+     {
+      "en": "That swaps slope and intercept.",
+      "hi": "यह ढाल और अंतःखंड बदल देता है।"
+     },
+     {
+      "en": "Right: it starts at 20 and loses 3 each hour.",
+      "hi": "सही: यह 20 से शुरू होती है और हर घंटे 3 घटती है।"
+     },
+     {
+      "en": "11 is the length at 3 hours, not at 0.",
+      "hi": "11, 3 घंटे पर की लंबाई है, 0 पर नहीं।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "c09-mat-emh2-ch13-s074",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Check whether (3, −2) is a solution of 2x − 3y = 12.",
+     "hi": "जाँचो कि क्या (3, −2), 2x − 3y = 12 का हल है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Put x = 3 and y = −2: 2 × 3 − 3 × (−2) = 6 + 6 = 12. The left side equals 12, so (3, −2) is a solution.",
+     "hi": "x = 3 और y = −2 रखो: 2 × 3 − 3 × (−2) = 6 + 6 = 12। बायाँ हिस्सा 12 के बराबर है, इसलिए (3, −2) हल है।"
+    },
+    "rubric": [
+     {
+      "en": "Substitutes to get 6 + 6 = 12.",
+      "hi": "मान रखकर 6 + 6 = 12 पाया।"
+     },
+     {
+      "en": "Concludes it is a solution.",
+      "hi": "निष्कर्ष: यह हल है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch13-l075",
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "2 notebooks and 1 pen cost ₹50; 1 notebook and 2 pens cost ₹40. Write the two equations with notebook price n and pen price p. Write each as p = mn + c, explain from the slopes why there is exactly one solution, then solve and check.",
+     "hi": "2 कॉपियाँ और 1 पेन ₹50 के; 1 कॉपी और 2 पेन ₹40 के। कॉपी का दाम n और पेन का p लेकर दोनों समीकरण लिखो। हर एक को p = mn + c रूप में लिखो, ढालों से समझाओ कि ठीक एक हल क्यों है, फिर हल करो और जाँचो।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "2n + p = 50 and n + 2p = 40. As p = mn + c: p = −2n + 50 (slope −2, intercept 50) and p = −½n + 20 (slope −½, intercept 20). The slopes differ, so the lines cross at exactly one point. From the first, p = 50 − 2n; then n + 2(50 − 2n) = 40, so n + 100 − 4n = 40, −3n = −60 and n = 20, p = 10. Check: 40 + 10 = 50 and 20 + 20 = 40. A notebook costs ₹20 and a pen ₹10.",
+     "hi": "2n + p = 50 और n + 2p = 40। p = mn + c रूप में: p = −2n + 50 (ढाल −2, अंतःखंड 50) और p = −½n + 20 (ढाल −½, अंतःखंड 20)। ढाल अलग हैं, इसलिए रेखाएँ ठीक एक बिंदु पर काटती हैं। पहले से p = 50 − 2n; फिर n + 2(50 − 2n) = 40, इसलिए n + 100 − 4n = 40, −3n = −60 और n = 20, p = 10। जाँच: 40 + 10 = 50 और 20 + 20 = 40। कॉपी ₹20 की और पेन ₹10 का।"
+    },
+    "rubric": [
+     {
+      "en": "Both equations: 2n + p = 50 and n + 2p = 40.",
+      "hi": "दोनों समीकरण: 2n + p = 50 और n + 2p = 40।"
+     },
+     {
+      "en": "Slope-intercept forms with slopes −2 and −½.",
+      "hi": "ढाल −2 और −½ वाले ढाल-अंतःखंड रूप।"
+     },
+     {
+      "en": "Different slopes, so exactly one solution.",
+      "hi": "अलग ढाल, इसलिए ठीक एक हल।"
+     },
+     {
+      "en": "Solves to n = 20 and p = 10.",
+      "hi": "हल करके n = 20 और p = 10।"
+     },
+     {
+      "en": "Checks both bills.",
+      "hi": "दोनों बिल जाँचे।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh205"
+ }
+}

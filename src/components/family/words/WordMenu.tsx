@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Words } from '@/lib/family/fill';
 import { LANGS, type LangCode } from './languages';
+import { ChooseChildNote } from '../ChooseChildNote';
 import { sayWord } from './sayWord';
 import { readWordSettings, WORD_DEFAULTS, type WordSettings } from './settings';
 import { fetchWordHelp, saveLang, savedLang, type WordHelp, type WordHelpError } from './wordHelp';
@@ -84,6 +85,7 @@ export function WordMenu({ tap, w, onClose }: { tap: Tap; w: Words; onClose: () 
 
   const answer = (field: 'meaning' | 'translation') => {
     if (look.status === 'loading') return <p className="text-sm text-slate/80">{w['fam.word.loading']}</p>;
+    if (look.status === 'error' && look.error === 'choose_child') return <ChooseChildNote w={w} />;
     if (look.status === 'error') return <p className="text-sm text-slate/80">{w[`fam.word.err.${look.error === 'bad_request' ? 'failed' : look.error}`]}</p>;
     if (look.status === 'done') {
       const text = look.help[field];

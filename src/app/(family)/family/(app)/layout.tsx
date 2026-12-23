@@ -9,6 +9,7 @@ import { NoVoiceNotice } from '@/components/family/english/NoVoiceNotice';
 import { OfflineSync } from '@/components/family/offline/OfflineSync';
 import { familyBanner, offMessage, readFamilySwitches, shellTooOld, shellVersion, switchOn } from '@/lib/family/flags';
 import { tutorParts } from '@/lib/family/tutor-parts';
+import { isPrePrimary } from '@/lib/family/children';
 import { visibleTabs } from '@/lib/family/modules';
 import { familyPageRead, requireFamilyPage } from '@/lib/family/server';
 import { loadChildSettings } from '@/lib/family/child-settings';
@@ -51,7 +52,7 @@ export default async function FamilyAppLayout({ children }: { children: React.Re
     );
   }
   const banner = familyBanner(switches);
-  const tabs = visibleTabs((flag) => switchOn(switches, flag));
+  const tabs = visibleTabs((flag) => switchOn(switches, flag), { prePrimary: page.child ? isPrePrimary(page.child.classLevel) : false });
   return (
     <>
       {banner && (
@@ -70,7 +71,7 @@ export default async function FamilyAppLayout({ children }: { children: React.Re
         <TutorSwitches board={tutorParts(switches).board} childName={page.child?.firstName ?? null} phoneHear={switchOn(switches, 'phone_hear')}>{children}</TutorSwitches>
       </div>
       <NoVoiceNotice inApp={shellVersion(headers().get('user-agent')) !== null} words={{ app: t(lang, 'fam.voice.needsApp'), browser: t(lang, 'fam.voice.noBrowserVoice'), close: t(lang, 'fam.voice.close') }} />
-      <FamilyTabs tabs={tabs} navLabel={t(lang, 'fam.tab.nav')} labels={{ home: t(lang, 'fam.tab.home'), study: t(lang, 'fam.tab.study'), english: t(lang, 'fam.tab.english'), tech: t(lang, 'fam.tab.tech'), draw: t(lang, 'fam.tab.draw'), future: t(lang, 'fam.tab.future') }} />
+      <FamilyTabs tabs={tabs} navLabel={t(lang, 'fam.tab.nav')} labels={{ home: t(lang, 'fam.tab.home'), study: t(lang, 'fam.tab.study'), ask: t(lang, 'fam.tab.ask') }} />
     </>
   );
 }

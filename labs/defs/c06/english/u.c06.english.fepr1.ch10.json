@@ -32,20 +32,26 @@
   {
    "n": "10.4",
    "title": "Words hidden inside words (badminton, basketball)",
-   "labs": [],
-   "why_no_lab": "A letter-puzzle best done on paper"
+   "labs": [
+    "c06-english-fepr1-ch10-hidden-words"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "10.5",
    "title": "Listening to a sports announcement; saying please, thank you and sorry",
-   "labs": [],
-   "why_no_lab": "Needs audio and role play with a partner"
+   "labs": [
+    "c06-english-fepr1-ch10-magic-words"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "10.6",
    "title": "Indian sportspersons: Deepika Kumari and Neeraj Chopra",
-   "labs": [],
-   "why_no_lab": "A reading and research topic"
+   "labs": [
+    "c06-english-fepr1-ch10-sportspersons"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -321,15 +327,6 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:b1",
-     "expect": "built:b1",
-     "say": {
-      "en": "Tap the tiles in order to build the first sentence, then press Check.",
-      "hi": "पहला वाक्य बनाने के लिए टाइलें क्रम में दबाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
       "en": "In the sentence, which action happened first: practising or the match?",
@@ -351,20 +348,38 @@
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "item:b1",
+     "expect": "built:b1",
      "say": {
-      "en": "Build the next sentence and press Check.",
-      "hi": "अगला वाक्य बनाओ और जाँचो दबाओ।"
+      "en": "Build sentence 1 with had plus the third form.",
+      "hi": "वाक्य 1 had और क्रिया के तीसरे रूप से बनाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "done",
+     "target": "item:b2",
+     "expect": "built:b2",
      "say": {
-      "en": "Finish all four sentences.",
-      "hi": "चारों वाक्य पूरे करो।"
+      "en": "Build sentence 2 with had plus the third form.",
+      "hi": "वाक्य 2 had और क्रिया के तीसरे रूप से बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:b3",
+     "expect": "built:b3",
+     "say": {
+      "en": "Build sentence 3 with had plus the third form.",
+      "hi": "वाक्य 3 had और क्रिया के तीसरे रूप से बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:b4",
+     "expect": "built:b4",
+     "say": {
+      "en": "Build sentence 4 with had plus the third form.",
+      "hi": "वाक्य 4 had और क्रिया के तीसरे रूप से बनाओ।"
      }
     },
     {
@@ -493,15 +508,6 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "part:hello",
-     "expect": "placed:hello",
-     "say": {
-      "en": "Tap Dear Diary and place it in the Greeting place.",
-      "hi": "Dear Diary को दबाओ और संबोधन की जगह रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
       "en": "A diary entry is written in the first person. Which word will you see often?",
@@ -531,8 +537,17 @@
      "target": "part:date",
      "expect": "placed:date",
      "say": {
-      "en": "Place the date and time at the top.",
-      "hi": "दिनांक और समय सबसे ऊपर रखो।"
+      "en": "The diary opens with the date. Place it.",
+      "hi": "डायरी तारीख़ से शुरू होती है। उसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:hello",
+     "expect": "placed:hello",
+     "say": {
+      "en": "Then the greeting: 'Dear Diary'.",
+      "hi": "फिर अभिवादन: 'Dear Diary'।"
      }
     },
     {
@@ -540,24 +555,44 @@
      "target": "part:b1",
      "expect": "placed:b1",
      "say": {
-      "en": "Place the body paragraphs in the order they happened.",
-      "hi": "अनुच्छेद उसी क्रम में रखो जिसमें बातें हुईं।"
+      "en": "The first line of what happened.",
+      "hi": "जो हुआ उसकी पहली पंक्ति।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "part:b2",
+     "expect": "placed:b2",
      "say": {
-      "en": "Place the rest, then press Check.",
-      "hi": "बाकी रखो, फिर जाँचो दबाओ।"
+      "en": "The second line.",
+      "hi": "दूसरी पंक्ति।"
      }
     },
     {
-     "kind": "explain",
+     "kind": "do",
+     "target": "part:b3",
+     "expect": "placed:b3",
      "say": {
-      "en": "A diary entry is private. It has the date and time, a greeting such as Dear Diary, the day's events with your feelings in order, and your name. We write in the first person, using I, and in the past tense for what has happened.",
-      "hi": "डायरी निजी होती है। उसमें दिनांक और समय, Dear Diary जैसा संबोधन, दिन की घटनाएँ और भावनाएँ क्रम से, और तुम्हारा नाम होता है। हम प्रथम पुरुष में, I का प्रयोग करके, और जो हो चुका है उसे भूतकाल में लिखते हैं।"
+      "en": "The third line.",
+      "hi": "तीसरी पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:b4",
+     "expect": "placed:b4",
+     "say": {
+      "en": "The last line of the entry.",
+      "hi": "प्रविष्टि की आख़िरी पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:name",
+     "expect": "placed:name",
+     "say": {
+      "en": "Sign it with your name.",
+      "hi": "अपने नाम से हस्ताक्षर करो।"
      }
     },
     {
@@ -602,10 +637,771 @@
      ]
     },
     {
+     "kind": "explain",
+     "say": {
+      "en": "A diary entry is private. It has the date and time, a greeting such as Dear Diary, the day's events with your feelings in order, and your name. We write in the first person, using I, and in the past tense for what has happened.",
+      "hi": "डायरी निजी होती है। उसमें दिनांक और समय, Dear Diary जैसा संबोधन, दिन की घटनाएँ और भावनाएँ क्रम से, और तुम्हारा नाम होता है। हम प्रथम पुरुष में, I का प्रयोग करके, और जो हो चुका है उसे भूतकाल में लिखते हैं।"
+     }
+    },
+    {
      "kind": "explore",
      "say": {
       "en": "Write your own diary page about a game you played this week. Say what you felt.",
       "hi": "इस सप्ताह खेले किसी खेल के बारे में अपनी डायरी का पन्ना लिखो। बताओ तुमने क्या महसूस किया।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch10-sportspersons",
+   "topic": "10.6",
+   "template": "sort",
+   "title": {
+    "en": "Which sportsperson does each fact belong to?",
+    "hi": "हर बात किस खिलाड़ी की है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "deepika",
+      "label": {
+       "en": "Deepika Kumari",
+       "hi": "दीपिका कुमारी"
+      }
+     },
+     {
+      "id": "neeraj",
+      "label": {
+       "en": "Neeraj Chopra",
+       "hi": "नीरज चोपड़ा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "jharkhand",
+      "text": {
+       "en": "Archer from Jharkhand",
+       "hi": "झारखंड की तीरंदाज़"
+      },
+      "bin": "deepika",
+      "why": {
+       "en": "The book's sketch of Deepika Kumari begins with Jharkhand.",
+       "hi": "किताब में दीपिका कुमारी का ब्यौरा झारखंड से शुरू होता है।"
+      }
+     },
+     {
+      "id": "mangoes",
+      "text": {
+       "en": "Practised by aiming at mangoes with stones",
+       "hi": "आमों पर पत्थर मारकर अभ्यास किया"
+      },
+      "bin": "deepika",
+      "why": {
+       "en": "Her sketch says she practised archery while aiming for mangoes with stones.",
+       "hi": "उनके ब्यौरे में है कि उन्होंने आमों पर पत्थर मारकर तीरंदाज़ी का अभ्यास किया।"
+      }
+     },
+     {
+      "id": "tata",
+      "text": {
+       "en": "Joined the Tata Archery Academy",
+       "hi": "टाटा तीरंदाज़ी अकादमी में गईं"
+      },
+      "bin": "deepika",
+      "why": {
+       "en": "Her sketch lists the Tata Archery Academy.",
+       "hi": "उनके ब्यौरे में टाटा तीरंदाज़ी अकादमी लिखी है।"
+      }
+     },
+     {
+      "id": "khandra",
+      "text": {
+       "en": "From Khandra village in Haryana",
+       "hi": "हरियाणा के खंडरा गाँव से"
+      },
+      "bin": "neeraj",
+      "why": {
+       "en": "The sketch of Neeraj Chopra begins with Khandra village in Haryana.",
+       "hi": "नीरज चोपड़ा का ब्यौरा हरियाणा के खंडरा गाँव से शुरू होता है।"
+      }
+     },
+     {
+      "id": "javelin",
+      "text": {
+       "en": "First Asian athlete to win an Olympic gold in javelin",
+       "hi": "भाला फेंक में ओलंपिक स्वर्ण जीतने वाला पहला एशियाई"
+      },
+      "bin": "neeraj",
+      "why": {
+       "en": "His sketch says he was the first Asian athlete to win an Olympic gold medal in javelin throw.",
+       "hi": "उनके ब्यौरे में है कि वे भाला फेंक में ओलंपिक स्वर्ण जीतने वाले पहले एशियाई खिलाड़ी थे।"
+      }
+     },
+     {
+      "id": "paris",
+      "text": {
+       "en": "Won silver in javelin at the 2024 Paris Olympics",
+       "hi": "2024 पेरिस ओलंपिक में भाला फेंक में रजत"
+      },
+      "bin": "neeraj",
+      "why": {
+       "en": "His sketch lists the silver medal at the 2024 Paris Olympics.",
+       "hi": "उनके ब्यौरे में 2024 पेरिस ओलंपिक का रजत पदक लिखा है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: one of these two is an archer and one is a javelin thrower. Which is the archer?",
+      "hi": "छाँटने से पहले: इन दोनों में एक तीरंदाज़ है और एक भाला फेंक खिलाड़ी। तीरंदाज़ कौन है?"
+     },
+     "options": [
+      {
+       "id": "deepika",
+       "en": "Deepika Kumari",
+       "hi": "दीपिका कुमारी"
+      },
+      {
+       "id": "neeraj",
+       "en": "Neeraj Chopra",
+       "hi": "नीरज चोपड़ा"
+      }
+     ],
+     "answer": "deepika"
+    },
+    {
+     "kind": "do",
+     "target": "card:jharkhand",
+     "expect": "placed:jharkhand",
+     "then": "bin:deepika",
+     "say": {
+      "en": "Archer from Jharkhand. Which sportsperson?",
+      "hi": "झारखंड की तीरंदाज़। कौन-सी खिलाड़ी?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:javelin",
+     "expect": "placed:javelin",
+     "then": "bin:neeraj",
+     "say": {
+      "en": "First Asian to win an Olympic gold in javelin. Which sportsperson?",
+      "hi": "भाला फेंक में ओलंपिक स्वर्ण जीतने वाला पहला एशियाई। कौन?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Now place the rest of the facts, then press Check.",
+      "hi": "अब बाक़ी बातें रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which fact belongs to Deepika Kumari?",
+        "hi": "कौन-सी बात दीपिका कुमारी की है?"
+       },
+       "options": [
+        {
+         "en": "She practised with homemade bamboo bows and arrows",
+         "hi": "उन्होंने घर के बने बाँस के धनुष-बाण से अभ्यास किया"
+        },
+        {
+         "en": "He won silver at the 2024 Paris Olympics",
+         "hi": "उन्होंने 2024 पेरिस ओलंपिक में रजत जीता"
+        },
+        {
+         "en": "His family works in agriculture",
+         "hi": "उनका परिवार खेती करता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Her sketch lists the homemade bamboo bows and arrows.",
+        "hi": "उनके ब्यौरे में घर के बने बाँस के धनुष-बाण लिखे हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The 2024 Paris silver is Neeraj Chopra's.",
+         "hi": "2024 पेरिस का रजत नीरज चोपड़ा का है।"
+        },
+        {
+         "en": "Agriculture is Neeraj Chopra's family.",
+         "hi": "खेती नीरज चोपड़ा के परिवार की है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What do both sketches show about how they reached the top?",
+        "hi": "दोनों ब्यौरे क्या दिखाते हैं कि वे शिखर तक कैसे पहुँचे?"
+       },
+       "options": [
+        {
+         "en": "Both worked hard for years from ordinary families",
+         "hi": "दोनों साधारण परिवारों से थे और सालों मेहनत की"
+        },
+        {
+         "en": "Both were born in cities",
+         "hi": "दोनों शहरों में पैदा हुए"
+        },
+        {
+         "en": "Both started at the Olympics",
+         "hi": "दोनों ने ओलंपिक से शुरुआत की"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Her father drove an auto-rickshaw and his family farmed; both practised for years.",
+        "hi": "उनके पिता ऑटो चलाते थे और इनका परिवार खेती करता था; दोनों ने सालों अभ्यास किया।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Jharkhand and Khandra village are not cities.",
+         "hi": "झारखंड और खंडरा गाँव शहर नहीं हैं।"
+        },
+        {
+         "en": "Both practised long before any Olympics.",
+         "hi": "दोनों ने ओलंपिक से बहुत पहले अभ्यास शुरू किया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The sketches give the same kinds of facts for both: where they are from, what their family did, how they practised, and what they won. Deepika Kumari is the archer from Jharkhand who practised with stones at mangoes and joined the Tata Archery Academy; Neeraj Chopra is the javelin thrower from Khandra village in Haryana, the first Asian athlete to win an Olympic gold in javelin, with silver at Paris in 2024.",
+      "hi": "दोनों ब्यौरे एक ही तरह की बातें देते हैं: वे कहाँ से हैं, परिवार क्या करता था, अभ्यास कैसे किया, और क्या जीता। दीपिका कुमारी झारखंड की तीरंदाज़ हैं जिन्होंने आमों पर पत्थर मारकर अभ्यास किया और टाटा तीरंदाज़ी अकादमी में गईं; नीरज चोपड़ा हरियाणा के खंडरा गाँव के भाला फेंक खिलाड़ी हैं, भाला फेंक में ओलंपिक स्वर्ण जीतने वाले पहले एशियाई, और 2024 पेरिस में रजत।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick one sportsperson from the list your teacher shows and write three facts about them in the same four shapes: place, family, practice, win.",
+      "hi": "शिक्षक की दिखाई सूची से एक खिलाड़ी चुनो और उनके बारे में उन्हीं चार ढाँचों में तीन बातें लिखो: जगह, परिवार, अभ्यास, जीत।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch10-magic-words",
+   "topic": "10.5",
+   "template": "sort",
+   "title": {
+    "en": "Please, thank you or sorry?",
+    "hi": "please, thank you या sorry?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "please",
+      "label": {
+       "en": "Request: please",
+       "hi": "विनती: please"
+      }
+     },
+     {
+      "id": "sorry",
+      "label": {
+       "en": "Sorry",
+       "hi": "माफ़ी: sorry"
+      }
+     },
+     {
+      "id": "thanks",
+      "label": {
+       "en": "Thank you",
+       "hi": "धन्यवाद: thank you"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "vani",
+      "text": {
+       "en": "Vani wants her friends to take her in their team",
+       "hi": "वाणी चाहती है कि साथी उसे अपनी टीम में लें"
+      },
+      "bin": "please",
+      "why": {
+       "en": "She is asking for something, so she says please.",
+       "hi": "वह कुछ माँग रही है, इसलिए please कहेगी।"
+      }
+     },
+     {
+      "id": "somiwon",
+      "text": {
+       "en": "Somiwon asks Hitesh to help clean the cupboard",
+       "hi": "सोमीवोन हितेश से अलमारी साफ़ करने में मदद माँगती है"
+      },
+      "bin": "please",
+      "why": {
+       "en": "Asking for help is a request.",
+       "hi": "मदद माँगना विनती है।"
+      }
+     },
+     {
+      "id": "sumit",
+      "text": {
+       "en": "Sumit spilled water on Nupur's desk",
+       "hi": "सुमित ने नूपुर की मेज़ पर पानी गिरा दिया"
+      },
+      "bin": "sorry",
+      "why": {
+       "en": "That was a mistake, so he says sorry.",
+       "hi": "वह ग़लती थी, इसलिए sorry कहेगा।"
+      }
+     },
+     {
+      "id": "kriti",
+      "text": {
+       "en": "Kriti spoke rudely to Nupur",
+       "hi": "कृति ने नूपुर से रूखाई से बात की"
+      },
+      "bin": "sorry",
+      "why": {
+       "en": "For rude behaviour the book gives I am very sorry for the way I behaved.",
+       "hi": "रूखे व्यवहार के लिए किताब देती है: I am very sorry for the way I behaved."
+      }
+     },
+     {
+      "id": "mohan",
+      "text": {
+       "en": "Mohan thanks Hitesh for helping him practise",
+       "hi": "मोहन हितेश को अभ्यास में मदद के लिए धन्यवाद देता है"
+      },
+      "bin": "thanks",
+      "why": {
+       "en": "He is grateful, so he says thank you.",
+       "hi": "वह आभारी है, इसलिए thank you कहेगा।"
+      }
+     },
+     {
+      "id": "meher",
+      "text": {
+       "en": "Meher is grateful Simran helped her catch up",
+       "hi": "मेहर आभारी है कि सिमरन ने पढ़ाई में मदद की"
+      },
+      "bin": "thanks",
+      "why": {
+       "en": "Gratitude is thanked, not apologised for.",
+       "hi": "आभार के लिए धन्यवाद कहते हैं, माफ़ी नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: if you spilled water on a friend's desk, which of the three words do you need?",
+      "hi": "छाँटने से पहले: अगर तुमने साथी की मेज़ पर पानी गिरा दिया, तो तीन में से कौन-सा शब्द चाहिए?"
+     },
+     "options": [
+      {
+       "id": "sorry",
+       "en": "sorry",
+       "hi": "sorry (माफ़ी)"
+      },
+      {
+       "id": "please",
+       "en": "please",
+       "hi": "please (विनती)"
+      },
+      {
+       "id": "thanks",
+       "en": "thank you",
+       "hi": "thank you (धन्यवाद)"
+      }
+     ],
+     "answer": "sorry"
+    },
+    {
+     "kind": "do",
+     "target": "card:vani",
+     "expect": "placed:vani",
+     "then": "bin:please",
+     "say": {
+      "en": "Vani asks to be taken into the team. Which of the three?",
+      "hi": "वाणी टीम में लेने की विनती करती है। तीन में से कौन-सा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:sumit",
+     "expect": "placed:sumit",
+     "then": "bin:sorry",
+     "say": {
+      "en": "Sumit spilled the water. Which of the three?",
+      "hi": "सुमित ने पानी गिराया। तीन में से कौन-सा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Now place the rest, then press Check.",
+      "hi": "अब बाक़ी रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which phrase does the book give for being grateful?",
+        "hi": "आभार के लिए किताब कौन-सा वाक्य देती है?"
+       },
+       "options": [
+        {
+         "en": "Thank you. It means so much to me that you ...",
+         "hi": "Thank you (धन्यवाद) — It means so much to me that you ..."
+        },
+        {
+         "en": "I apologise. I was out of line.",
+         "hi": "I apologise (माफ़ी) — I was out of line."
+        },
+        {
+         "en": "Could you please ...",
+         "hi": "Could you please (विनती) ..."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Gratitude is thanked with thank you.",
+        "hi": "आभार thank you से जताया जाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "I apologise is for rude behaviour.",
+         "hi": "I apologise रूखे व्यवहार के लिए है।"
+        },
+        {
+         "en": "Could you please is a request.",
+         "hi": "Could you please विनती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Kriti spoke rudely to Nupur. Which phrase fits her?",
+        "hi": "कृति ने नूपुर से रूखाई से बात की। उसके लिए कौन-सा वाक्य ठीक है?"
+       },
+       "options": [
+        {
+         "en": "I am very sorry for the way I behaved",
+         "hi": "I am very sorry (माफ़ी) for the way I behaved"
+        },
+        {
+         "en": "Thank you. It means so much to me",
+         "hi": "Thank you (धन्यवाद) — It means so much to me"
+        },
+        {
+         "en": "Kindly help me, please",
+         "hi": "Kindly help me, please (मेरी मदद करो, कृपया)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The book gives that line for rude behaviour.",
+        "hi": "किताब रूखे व्यवहार के लिए यही पंक्ति देती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Thanks answers kindness, not rudeness.",
+         "hi": "धन्यवाद भलाई का जवाब है, रूखाई का नहीं।"
+        },
+        {
+         "en": "That line asks for help.",
+         "hi": "वह पंक्ति मदद माँगती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The three words do three different jobs: please asks for something, sorry answers a mistake or rude behaviour, and thank you answers kindness. The book gives a different sentence for each, and the sentence has to match the situation, not just the word.",
+      "hi": "तीन शब्द तीन अलग काम करते हैं: please कुछ माँगता है, sorry ग़लती या रूखे व्यवहार का जवाब है, और thank you भलाई का जवाब। किताब हर एक के लिए अलग वाक्य देती है, और वाक्य स्थिति से मेल खाना चाहिए, सिर्फ़ शब्द से नहीं।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "With a partner, act one situation from the book and answer it with the full sentence, not just the word.",
+      "hi": "साथी के साथ किताब की एक स्थिति का अभिनय करो और उसका जवाब पूरे वाक्य में दो, सिर्फ़ शब्द में नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch10-hidden-words",
+   "topic": "10.4",
+   "template": "sort",
+   "title": {
+    "en": "Which long word hides this one?",
+    "hi": "यह छोटा शब्द किस लंबे शब्द में छिपा है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "badminton",
+      "label": {
+       "en": "BADMINTON",
+       "hi": "BADMINTON (बैडमिंटन)"
+      }
+     },
+     {
+      "id": "phenomenon",
+      "label": {
+       "en": "PHENOMENON",
+       "hi": "PHENOMENON (फिनॉमिनन)"
+      }
+     },
+     {
+      "id": "basketball",
+      "label": {
+       "en": "BASKETBALL",
+       "hi": "BASKETBALL (बास्केटबॉल)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "bad",
+      "text": {
+       "en": "BAD (letters 1-3)",
+       "hi": "BAD (अक्षर 1-3)"
+      },
+      "bin": "badminton",
+      "why": {
+       "en": "B-A-D are the first three letters of BADMINTON, in order.",
+       "hi": "B-A-D बैडमिंटन के पहले तीन अक्षर हैं, उसी क्रम में।"
+      }
+     },
+     {
+      "id": "ton",
+      "text": {
+       "en": "TON (letters 7-9)",
+       "hi": "TON (अक्षर 7-9)"
+      },
+      "bin": "badminton",
+      "why": {
+       "en": "T-O-N are letters 6 to 8 of BADMINTON.",
+       "hi": "T-O-N बैडमिंटन के अक्षर 6 से 8 हैं।"
+      }
+     },
+     {
+      "id": "men",
+      "text": {
+       "en": "MEN (letters 6-8)",
+       "hi": "MEN (अक्षर 6-8)"
+      },
+      "bin": "phenomenon",
+      "why": {
+       "en": "M-E-N are letters 6 to 8 of PHENOMENON.",
+       "hi": "M-E-N फिनॉमिनन के अक्षर 6 से 8 हैं।"
+      }
+     },
+     {
+      "id": "omen",
+      "text": {
+       "en": "OMEN (letters 5-8)",
+       "hi": "OMEN (अक्षर 5-8)"
+      },
+      "bin": "phenomenon",
+      "why": {
+       "en": "N-O-N are letters 8 to 10 of PHENOMENON.",
+       "hi": "N-O-N फिनॉमिनन के अक्षर 8 से 10 हैं।"
+      }
+     },
+     {
+      "id": "basket",
+      "text": {
+       "en": "BASKET (letters 1-6)",
+       "hi": "BASKET (अक्षर 1-6)"
+      },
+      "bin": "basketball",
+      "why": {
+       "en": "B-A-S-K-E-T are the first six letters of BASKETBALL.",
+       "hi": "B-A-S-K-E-T बास्केटबॉल के पहले छह अक्षर हैं।"
+      }
+     },
+     {
+      "id": "all",
+      "text": {
+       "en": "ALL (letters 8-10)",
+       "hi": "ALL (अक्षर 8-10)"
+      },
+      "bin": "basketball",
+      "why": {
+       "en": "A-L-L are letters 8 to 10 of BASKETBALL.",
+       "hi": "A-L-L बास्केटबॉल के अक्षर 8 से 10 हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: the rule is consecutive letters, without changing their order. Could ON be made from BADMINTON?",
+      "hi": "छाँटने से पहले: नियम है लगातार अक्षर, क्रम बदले बिना। क्या BADMINTON से ON बन सकता है?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes: O and N are its last two letters",
+       "hi": "हाँ: O और N उसके आख़िरी दो अक्षर हैं"
+      },
+      {
+       "id": "no",
+       "en": "No: ON is not in it",
+       "hi": "नहीं: इसमें ON नहीं है"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "card:bad",
+     "expect": "placed:bad",
+     "then": "bin:badminton",
+     "say": {
+      "en": "BAD is the first three letters of BADMINTON. Which long word?",
+      "hi": "BAD बैडमिंटन के पहले तीन अक्षर हैं। कौन-सा लंबा शब्द?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:basket",
+     "expect": "placed:basket",
+     "then": "bin:basketball",
+     "say": {
+      "en": "BASKET is the first six letters of one of them. Which?",
+      "hi": "BASKET किसी एक के पहले छह अक्षर हैं। किसके?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the rest by their letter numbers, then press Check.",
+      "hi": "बाक़ी को अक्षर-संख्या से रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pair of letters are the last two of PHENOMENON?",
+        "hi": "PHENOMENON के आख़िरी दो अक्षर कौन-से हैं?"
+       },
+       "options": [
+        {
+         "en": "O and N",
+         "hi": "O और N"
+        },
+        {
+         "en": "E and N",
+         "hi": "E और N"
+        },
+        {
+         "en": "M and E",
+         "hi": "M और E"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "PHENOMENON ends with O-N.",
+        "hi": "PHENOMENON का अंत O-N से होता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "E and N are letters 7 and 8.",
+         "hi": "E और N अक्षर 7 और 8 हैं।"
+        },
+        {
+         "en": "M and E are letters 6 and 7.",
+         "hi": "M और E अक्षर 6 और 7 हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why must the letters stay in their order?",
+        "hi": "अक्षरों का क्रम क्यों नहीं बदलना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Because the puzzle is about a run of letters inside the word, not a jumble",
+         "hi": "क्योंकि पहेली शब्द के अंदर लगातार अक्षरों की है, बिखरे अक्षरों की नहीं"
+        },
+        {
+         "en": "Because English has no other rule",
+         "hi": "क्योंकि अंग्रेज़ी में कोई और नियम नहीं"
+        },
+        {
+         "en": "Because long words are easier",
+         "hi": "क्योंकि लंबे शब्द आसान होते हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The book's rule is consecutive letters without changing the order.",
+        "hi": "किताब का नियम है लगातार अक्षर, क्रम बदले बिना।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The rule comes from the puzzle, not from English.",
+         "hi": "नियम पहेली का है, अंग्रेज़ी का नहीं।"
+        },
+        {
+         "en": "Length has nothing to do with it.",
+         "hi": "लंबाई से कोई संबंध नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each small word is a run of letters taken from the long word in the same order: BAD and TON from BADMINTON, MEN and NON from PHENOMENON, BASKET and ALL from BASKETBALL. Change the order and it is a different puzzle - jumbled letters can make words that the long word does not contain in a row.",
+      "hi": "हर छोटा शब्द लंबे शब्द से उसी क्रम में लिए गए लगातार अक्षरों की कड़ी है: BADMINTON से BAD और TON, PHENOMENON से MEN और NON, BASKETBALL से BASKET और ALL। क्रम बदला तो पहेली बदल जाती है - बिखरे अक्षर ऐसे शब्द बना सकते हैं जो लंबे शब्द में एक साथ नहीं हैं।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take your own long word and write four small words hidden inside it by consecutive letters, then swap with a partner.",
+      "hi": "अपना एक लंबा शब्द लो और उसमें लगातार अक्षरों से छिपे चार छोटे शब्द लिखो, फिर साथी से बदलो।"
      }
     }
    ]

@@ -60,6 +60,7 @@ export default async function ContentPage({ searchParams }: { searchParams?: Rec
   ];
   const tools = [
     { id: 'responses', href: '/control/content/responses', attr: { 'data-content-queue-link': '' }, title: t(lang, 'control.queue.title'), line: t(lang, 'control.queue.linkHow') },
+    { id: 'reports', href: '/control/content/reports', attr: { 'data-reports-link': '' }, title: t(lang, 'control.reports.title'), line: t(lang, 'control.reports.purpose') },
     { id: 'studio', href: '/control/content/studio', attr: { 'data-studio-link': '' }, title: t(lang, 'control.content.studioLink'), line: t(lang, 'control.studio.purpose') },
     { id: 'coverage', href: '/control/content/coverage', attr: { 'data-coverage-link': '' }, title: t(lang, 'control.coverage.link'), line: t(lang, 'control.coverage.purpose') },
     { id: 'hubs', href: '/control/content/hubs', attr: { 'data-hubs-link': '' }, title: t(lang, 'control.content.hubsLink'), line: t(lang, 'control.hubs.purpose') },

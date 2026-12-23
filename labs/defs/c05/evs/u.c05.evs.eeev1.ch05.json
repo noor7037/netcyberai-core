@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.evs.eeev1.ch05",
  "class": 5,
  "subject_id": "evs",
- "title": "Our Vibrant Country",
+ "title": {"en": "Our Vibrant Country", "hi": "हमारा जीवंत देश"},
  "source": "https://ncert.nic.in/textbook/pdf/eeev105.pdf",
  "topics": [
   {
    "n": "5.1",
-   "title": "Symbols of the national flag",
+   "title": {"en": "Symbols of the national flag", "hi": "राष्ट्रीय ध्वज के प्रतीक"},
    "labs": [
     "c5-evs-eeev1-ch05-flag"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "5.2",
-   "title": "Republic Day, Independence Day and the Constitution",
+   "title": {"en": "Republic Day, Independence Day and the Constitution", "hi": "गणतंत्र दिवस, स्वतंत्रता दिवस और संविधान"},
    "labs": [
     "c5-evs-eeev1-ch05-days"
    ],
@@ -23,7 +23,7 @@
   },
   {
    "n": "5.3",
-   "title": "Rivers and mountain ranges of the National Anthem",
+   "title": {"en": "Rivers and mountain ranges of the National Anthem", "hi": "राष्ट्रगान की नदियाँ और पर्वत श्रृंखलाएँ"},
    "labs": [
     "c5-evs-eeev1-ch05-anthem"
    ],
@@ -31,29 +31,33 @@
   },
   {
    "n": "5.4",
-   "title": "National symbols and the emblem",
+   "title": {"en": "National symbols and the emblem", "hi": "राष्ट्रीय प्रतीक और राजचिह्न"},
    "labs": [
-    "c5-evs-eeev1-ch05-symbols"
+    "c5-evs-eeev1-ch05-emblem"
    ],
    "why_no_lab": null
   },
   {
    "n": "5.5",
-   "title": "Finding India in currency notes",
-   "labs": [],
-   "why_no_lab": "Reading a real currency note in your hand, with a magnifier and held to the light, teaches this better than any screen."
+   "title": {"en": "Finding India in currency notes", "hi": "नोटों में भारत ढूँढना"},
+   "labs": [
+    "c5-evs-eeev1-ch05-note"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.6",
-   "title": "Languages and headgear: diversity everywhere",
-   "labs": [],
-   "why_no_lab": "Languages and headgear are best learnt from classmates and elders; the class table and the dupatta activity do this."
+   "title": {"en": "Languages and headgear: diversity everywhere", "hi": "भाषाएँ और पगड़ियाँ: हर तरफ़ विविधता"},
+   "labs": [
+    "c5-evs-eeev1-ch05-headgear"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.7",
-   "title": "Dances and music of India",
+   "title": {"en": "Dances and music of India", "hi": "भारत के नाच और संगीत"},
    "labs": [
-    "c5-evs-eeev1-ch05-dances"
+    "c5-evs-eeev1-ch05-music"
    ],
    "why_no_lab": null
   }
@@ -62,136 +66,83 @@
   {
    "id": "c5-evs-eeev1-ch05-flag",
    "topic": "5.1",
-   "template": "match",
+   "template": "flagfold",
    "title": {
-    "en": "What our flag says",
-    "hi": "हमारा झंडा क्या कहता है"
+    "en": "Raise the flag, band by band",
+    "hi": "झंडा उठाओ, पट्टी-पट्टी"
    },
-   "minutes": 4,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "saffron",
-      "left": {
-       "en": "Saffron band at the top",
-       "hi": "ऊपर की केसरिया पट्टी"
-      },
-      "right": {
-       "en": "Strength and courage",
-       "hi": "शक्ति और साहस"
-      },
-      "why": {
-       "en": "The saffron colour stands for strength and courage.",
-       "hi": "केसरिया रंग शक्ति और साहस को दर्शाता है।"
-      }
-     },
-     {
-      "id": "white",
-      "left": {
-       "en": "White band in the middle",
-       "hi": "बीच की सफ़ेद पट्टी"
-      },
-      "right": {
-       "en": "Peace and truth",
-       "hi": "शांति और सच्चाई"
-      },
-      "why": {
-       "en": "The white band stands for peace and truth.",
-       "hi": "सफ़ेद पट्टी शांति और सच्चाई को दर्शाती है।"
-      }
-     },
-     {
-      "id": "chakra",
-      "left": {
-       "en": "Blue Ashoka Chakra",
-       "hi": "नीला अशोक चक्र"
-      },
-      "right": {
-       "en": "Duty (dharma)",
-       "hi": "कर्तव्य (धर्म)"
-      },
-      "why": {
-       "en": "The wheel in the centre of the white band reminds us of duty.",
-       "hi": "सफ़ेद पट्टी के बीच का चक्र हमें कर्तव्य की याद दिलाता है।"
-      }
-     },
-     {
-      "id": "green",
-      "left": {
-       "en": "Green band at the bottom",
-       "hi": "नीचे की हरी पट्टी"
-      },
-      "right": {
-       "en": "Growth and prosperity",
-       "hi": "विकास और समृद्धि"
-      },
-      "why": {
-       "en": "The green band stands for growth and prosperity.",
-       "hi": "हरी पट्टी विकास और समृद्धि को दर्शाती है।"
-      }
-     }
-    ]
+    "hoist": true
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:saffron",
-     "expect": "matched:saffron",
-     "say": {
-      "en": "Tap the saffron band, then tap what it stands for.",
-      "hi": "केसरिया पट्टी छुओ, फिर वह छुओ जिसका वह प्रतीक है।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which colour is the Ashoka Chakra in the middle of our flag?",
-      "hi": "हमारे झंडे के बीच का अशोक चक्र किस रंग का है?"
+      "en": "Before you touch a band, think: which band goes at the top of our flag?",
+      "hi": "पट्टी छूने से पहले सोचो: हमारे झंडे में सबसे ऊपर कौन सी पट्टी है?"
      },
      "options": [
       {
-       "id": "blue",
-       "en": "Blue",
-       "hi": "नीला"
+       "id": "saffron",
+       "en": "Saffron, the orange one",
+       "hi": "केसरिया, नारंगी वाली"
       },
       {
-       "id": "red",
-       "en": "Red",
-       "hi": "लाल"
+       "id": "white",
+       "en": "White, the middle one",
+       "hi": "सफ़ेद, बीच वाली"
       },
       {
-       "id": "black",
-       "en": "Black",
-       "hi": "काला"
+       "id": "green",
+       "en": "Green, the lowest one",
+       "hi": "हरा, सबसे नीचे वाली"
       }
      ],
-     "answer": "blue"
+     "answer": "saffron"
     },
     {
      "kind": "do",
-     "target": "left:chakra",
-     "expect": "matched:chakra",
+     "target": "strip:saffron",
+     "expect": "placed:saffron",
      "say": {
-      "en": "Match the Ashoka Chakra.",
-      "hi": "अशोक चक्र को जोड़ो।"
+      "en": "Put the saffron band at the top.",
+      "hi": "केसरिया पट्टी सबसे ऊपर रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "left:green",
-     "expect": "all-matched",
+     "target": "strip:white",
+     "expect": "placed:white",
      "say": {
-      "en": "Match the rest of the flag.",
-      "hi": "झंडे का बाक़ी हिस्सा जोड़ो।"
+      "en": "Now the white band, in the middle.",
+      "hi": "अब सफ़ेद पट्टी, बीच में।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "strip:green",
+     "expect": "placed:green",
+     "say": {
+      "en": "And the green band at the bottom.",
+      "hi": "और हरी पट्टी सबसे नीचे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chakra",
+     "expect": "chakra-in",
+     "say": {
+      "en": "Something is still missing in the white band. Find it and put it in the middle.",
+      "hi": "सफ़ेद पट्टी में कुछ अधूरा है। उसे ढूँढो और बीच में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Our national flag is a tricolour. Saffron stands for strength and courage, white for peace and truth, and green for growth and prosperity. The blue Ashoka Chakra in the middle stands for duty, or dharma. On Republic Day, the flag is unfurled in schools across the country, and we sing the National Anthem together.",
-      "hi": "हमारा राष्ट्रीय ध्वज तिरंगा है। केसरिया शक्ति और साहस का, सफ़ेद शांति और सच्चाई का और हरा विकास और समृद्धि का प्रतीक है। बीच का नीला अशोक चक्र कर्तव्य, यानी धर्म को दर्शाता है। गणतंत्र दिवस पर देश भर के स्कूलों में झंडा फहराया जाता है और हम साथ मिलकर राष्ट्रगान गाते हैं।"
+      "en": "Saffron, white and green, with the navy blue Ashoka Chakra in the middle of the white: that is the whole flag. The chakra has 24 spokes, and it is drawn, never printed on both sides of cloth the same way.",
+      "hi": "केसरिया, सफ़ेद और हरा, और सफ़ेद के बीच में नीला अशोक चक्र: पूरा झंडा यही है। चक्र में 24 तीलियाँ हैं।"
      }
     },
     {
@@ -199,8 +150,8 @@
      "items": [
       {
        "q": {
-        "en": "Which colour is at the top of the flag?",
-        "hi": "झंडे में सबसे ऊपर कौन-सा रंग है?"
+        "en": "Which band of our flag is in the middle?",
+        "hi": "हमारे झंडे की बीच वाली पट्टी कौन सी है?"
        },
        "options": [
         {
@@ -208,64 +159,80 @@
          "hi": "केसरिया"
         },
         {
+         "en": "White",
+         "hi": "सफ़ेद"
+        },
+        {
          "en": "Green",
          "hi": "हरा"
         },
         {
-         "en": "White",
-         "hi": "सफ़ेद"
+         "en": "Blue",
+         "hi": "नीला"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The saffron band is at the top, the white in the middle and the green at the bottom.",
-        "hi": "केसरिया पट्टी ऊपर, सफ़ेद बीच में और हरी नीचे होती है।"
+        "en": "White sits between saffron above and green below, and the chakra is drawn on it.",
+        "hi": "सफ़ेद पट्टी ऊपर केसरिया और नीचे हरे के बीच है, उसी पर चक्र बना है।"
        },
        "wrong": [
+        {
+         "en": "Saffron is the top band, not the middle one.",
+         "hi": "केसरिया सबसे ऊपर है, बीच में नहीं।"
+        },
         "",
         {
-         "en": "Green is at the bottom of the flag.",
-         "hi": "हरा रंग झंडे में सबसे नीचे है।"
+         "en": "Green is the lowest band.",
+         "hi": "हरा सबसे नीचे है।"
         },
         {
-         "en": "White is the middle band, between saffron and green.",
-         "hi": "सफ़ेद बीच की पट्टी है, केसरिया और हरे के बीच।"
+         "en": "Blue is the colour of the chakra, not of a band.",
+         "hi": "नीला चक्र का रंग है, किसी पट्टी का नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "What does the white band stand for?",
-        "hi": "सफ़ेद पट्टी किसका प्रतीक है?"
+        "en": "What sits in the middle of the white band?",
+        "hi": "सफ़ेद पट्टी के बीच क्या है?"
        },
        "options": [
         {
-         "en": "Peace and truth",
-         "hi": "शांति और सच्चाई"
+         "en": "A wheel with 24 spokes",
+         "hi": "24 तीलियों वाला चक्र"
         },
         {
-         "en": "Strength and courage",
-         "hi": "शक्ति और साहस"
+         "en": "A star",
+         "hi": "एक तारा"
         },
         {
-         "en": "Growth and prosperity",
-         "hi": "विकास और समृद्धि"
+         "en": "A lion",
+         "hi": "एक शेर"
+        },
+        {
+         "en": "Nothing at all",
+         "hi": "कुछ नहीं"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "White stands for peace and truth.",
-        "hi": "सफ़ेद रंग शांति और सच्चाई का प्रतीक है।"
+        "en": "The Ashoka Chakra, a wheel with 24 spokes, is in the middle of the white band.",
+        "hi": "सफ़ेद पट्टी के बीच अशोक चक्र है, जिसमें 24 तीलियाँ हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Strength and courage are shown by saffron.",
-         "hi": "शक्ति और साहस को केसरिया रंग दर्शाता है।"
+         "en": "Our flag has no star.",
+         "hi": "हमारे झंडे पर तारा नहीं है।"
         },
         {
-         "en": "Growth and prosperity are shown by green.",
-         "hi": "विकास और समृद्धि को हरा रंग दर्शाता है।"
+         "en": "The lion is on the emblem, not on the flag.",
+         "hi": "शेर राजचिह्न पर है, झंडे पर नहीं।"
+        },
+        {
+         "en": "A plain white band would leave the flag unfinished.",
+         "hi": "सादी सफ़ेद पट्टी से झंडा अधूरा रहता।"
         }
        ]
       }
@@ -274,8 +241,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Draw the flag and colour it in the right order. Then design a flag for your class using colours that mean something to you.",
-      "hi": "झंडा बनाओ और सही क्रम में रंग भरो। फिर अपनी कक्षा के लिए एक झंडा बनाओ जिसके रंगों का तुम्हारे लिए कोई मतलब हो।"
+      "en": "Find a flag near you, at school or on a building, and check the order of the bands from top to bottom without saying it out loud.",
+      "hi": "अपने आसपास, स्कूल या किसी इमारत पर झंडा देखो और ऊपर से नीचे पट्टियों का क्रम चुपचाप जाँचो।"
      }
     }
    ]
@@ -283,136 +250,81 @@
   {
    "id": "c5-evs-eeev1-ch05-days",
    "topic": "5.2",
-   "template": "match",
+   "template": "republicday",
    "title": {
-    "en": "Why we celebrate these days",
-    "hi": "हम ये दिन क्यों मनाते हैं"
+    "en": "Two days on one wall",
+    "hi": "एक दीवार पर दो दिन"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "aug",
-      "left": {
-       "en": "15 August 1947",
-       "hi": "15 अगस्त 1947"
-      },
-      "right": {
-       "en": "India became independent",
-       "hi": "भारत आज़ाद हुआ"
-      },
-      "why": {
-       "en": "On this day we became free to take our own decisions, and we remember the brave people who struggled for it.",
-       "hi": "इस दिन हम अपने फ़ैसले ख़ुद लेने के लिए आज़ाद हुए और हम उन बहादुरों को याद करते हैं जिन्होंने इसके लिए संघर्ष किया।"
-      }
-     },
-     {
-      "id": "jan",
-      "left": {
-       "en": "26 January 1950",
-       "hi": "26 जनवरी 1950"
-      },
-      "right": {
-       "en": "We began following the Constitution",
-       "hi": "हमने संविधान का पालन शुरू किया"
-      },
-      "why": {
-       "en": "This is why 26 January is our Republic Day.",
-       "hi": "इसीलिए 26 जनवरी हमारा गणतंत्र दिवस है।"
-      }
-     },
-     {
-      "id": "const",
-      "left": {
-       "en": "The Constitution",
-       "hi": "संविधान"
-      },
-      "right": {
-       "en": "The special book of rules for our country",
-       "hi": "हमारे देश के नियमों की ख़ास किताब"
-      },
-      "why": {
-       "en": "A country needs rules to run smoothly and to keep everyone safe and happy.",
-       "hi": "देश को सुचारु रूप से चलाने और सबको सुरक्षित व ख़ुश रखने के लिए नियम चाहिए।"
-      }
-     },
-     {
-      "id": "parade",
-      "left": {
-       "en": "Republic Day parade in New Delhi",
-       "hi": "नई दिल्ली की गणतंत्र दिवस परेड"
-      },
-      "right": {
-       "en": "State tableaux, defence forces and cultural shows",
-       "hi": "राज्यों की झाँकियाँ, रक्षा बल और सांस्कृतिक कार्यक्रम"
-      },
-      "why": {
-       "en": "The parade shows the country's strength and its variety of cultures.",
-       "hi": "परेड देश की शक्ति और संस्कृतियों की विविधता दिखाती है।"
-      }
-     }
+    "years": [
+     1947,
+     1950
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:aug",
-     "expect": "matched:aug",
-     "say": {
-      "en": "Match 15 August 1947 with what happened.",
-      "hi": "15 अगस्त 1947 को उस घटना से जोड़ो जो उस दिन हुई।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "What would happen if a country had no rules?",
-      "hi": "अगर किसी देश में कोई नियम न हों तो क्या होगा?"
+      "en": "Two plates hang on the wall, one for each day. Which day came first?",
+      "hi": "दीवार पर दो पट्टिकाएँ हैं, हर दिन के लिए एक। पहले कौन सा दिन आया?"
      },
      "options": [
       {
-       "id": "mess",
-       "en": "People could not live safely and smoothly",
-       "hi": "लोग सुरक्षित और सुचारु रूप से नहीं रह पाएँगे"
+       "id": "1947",
+       "en": "1947, independence",
+       "hi": "1947, आज़ादी"
       },
       {
-       "id": "fun",
-       "en": "Everything would run better",
-       "hi": "सब कुछ बेहतर चलेगा"
-      },
-      {
-       "id": "same",
-       "en": "Nothing would change",
-       "hi": "कुछ नहीं बदलेगा"
+       "id": "1950",
+       "en": "1950, the Constitution",
+       "hi": "1950, संविधान"
       }
      ],
-     "answer": "mess"
+     "answer": "1947"
     },
     {
      "kind": "do",
-     "target": "left:jan",
-     "expect": "matched:jan",
+     "target": "plate:flag",
+     "expect": "picked:flag",
      "say": {
-      "en": "Match 26 January 1950.",
-      "hi": "26 जनवरी 1950 को जोड़ो।"
+      "en": "Pick up the plate with the flag.",
+      "hi": "झंडे वाली पट्टिका उठाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:parade",
-     "expect": "all-matched",
+     "target": "hook:1947",
+     "expect": "hung:flag",
      "say": {
-      "en": "Match the rest.",
-      "hi": "बाक़ी जोड़ो।"
+      "en": "Hang it on the year India became independent.",
+      "hi": "उस साल पर टाँगो जब भारत आज़ाद हुआ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "plate:book",
+     "expect": "picked:book",
+     "say": {
+      "en": "Now pick up the plate with the book.",
+      "hi": "अब किताब वाली पट्टिका उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "hook:1950",
+     "expect": "hung:book",
+     "say": {
+      "en": "Hang it on the year the Constitution came into force.",
+      "hi": "उस साल पर टाँगो जब संविधान लागू हुआ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "India became free on 15 August 1947, and we celebrate Independence Day. But a free country also needs rules. So we made a plan and a set of rules called the Constitution, and began following it on 26 January 1950. That is why we celebrate Republic Day every year, with a parade in New Delhi and events in schools.",
-      "hi": "भारत 15 अगस्त 1947 को आज़ाद हुआ और हम स्वतंत्रता दिवस मनाते हैं। लेकिन आज़ाद देश को नियम भी चाहिए। इसलिए हमने एक योजना और नियमों की किताब बनाई, जिसे संविधान कहते हैं, और 26 जनवरी 1950 से उसका पालन शुरू किया। इसीलिए हम हर साल गणतंत्र दिवस मनाते हैं, जिसमें नई दिल्ली में परेड और स्कूलों में कार्यक्रम होते हैं।"
+      "en": "15 August 1947 is Independence Day: we became free. 26 January 1950 is Republic Day: the Constitution came into force and we began to rule ourselves. The flag belongs to the first day, the book to the second.",
+      "hi": "15 अगस्त 1947 स्वतंत्रता दिवस है: हम आज़ाद हुए। 26 जनवरी 1950 गणतंत्र दिवस है: संविधान लागू हुआ और हमने खुद पर राज करना शुरू किया। झंडा पहले दिन का, किताब दूसरे दिन की।"
      }
     },
     {
@@ -420,73 +332,89 @@
      "items": [
       {
        "q": {
-        "en": "Which day is Republic Day?",
-        "hi": "गणतंत्र दिवस कौन-सा दिन है?"
+        "en": "What happened on 26 January 1950?",
+        "hi": "26 जनवरी 1950 को क्या हुआ?"
        },
        "options": [
         {
-         "en": "15 August",
-         "hi": "15 अगस्त"
+         "en": "The Constitution came into force",
+         "hi": "संविधान लागू हुआ"
         },
         {
-         "en": "26 January",
-         "hi": "26 जनवरी"
+         "en": "India became independent",
+         "hi": "भारत आज़ाद हुआ"
         },
         {
-         "en": "2 October",
-         "hi": "2 अक्टूबर"
+         "en": "The flag was designed",
+         "hi": "झंडा बना"
+        },
+        {
+         "en": "The anthem was written",
+         "hi": "राष्ट्रगान लिखा गया"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "We celebrate Republic Day on 26 January, as the Constitution came into use in 1950.",
-        "hi": "हम गणतंत्र दिवस 26 जनवरी को मनाते हैं, क्योंकि 1950 में संविधान लागू हुआ।"
+        "en": "On that day the Constitution came into force and India became a republic.",
+        "hi": "उस दिन संविधान लागू हुआ और भारत गणराज्य बना।"
        },
        "wrong": [
-        {
-         "en": "15 August is Independence Day, when India became free in 1947.",
-         "hi": "15 अगस्त स्वतंत्रता दिवस है, जब 1947 में भारत आज़ाद हुआ।"
-        },
         "",
         {
-         "en": "2 October is a different day, not Republic Day.",
-         "hi": "2 अक्टूबर एक अलग दिन है, गणतंत्र दिवस नहीं।"
+         "en": "Independence came on 15 August 1947, earlier.",
+         "hi": "आज़ादी 15 अगस्त 1947 को, उससे पहले मिली।"
+        },
+        {
+         "en": "The flag was adopted in 1947, before this day.",
+         "hi": "झंडा 1947 में अपनाया गया, इस दिन से पहले।"
+        },
+        {
+         "en": "The anthem was written earlier still.",
+         "hi": "राष्ट्रगान उससे भी पहले लिखा गया।"
         }
        ]
       },
       {
        "q": {
-        "en": "What is the Constitution?",
-        "hi": "संविधान क्या है?"
+        "en": "Why do we celebrate Republic Day in January?",
+        "hi": "हम गणतंत्र दिवस जनवरी में क्यों मनाते हैं?"
        },
        "options": [
         {
-         "en": "A special book of rules for the country",
-         "hi": "देश के नियमों की ख़ास किताब"
+         "en": "Because the Constitution came into force in January",
+         "hi": "क्योंकि संविधान जनवरी में लागू हुआ"
         },
         {
-         "en": "A flag",
-         "hi": "एक झंडा"
+         "en": "Because it is cold then",
+         "hi": "क्योंकि तब ठंड होती है"
         },
         {
-         "en": "A river",
-         "hi": "एक नदी"
+         "en": "Because the flag was raised then",
+         "hi": "क्योंकि तब झंडा फहराया गया"
+        },
+        {
+         "en": "Because school reopens then",
+         "hi": "क्योंकि तब स्कूल खुलता है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Constitution is the plan and the rules by which our country is run.",
-        "hi": "संविधान वह योजना और नियम हैं जिनसे हमारा देश चलता है।"
+        "en": "26 January 1950 is the day the Constitution came into force, so the day is about the Constitution.",
+        "hi": "26 जनवरी 1950 को संविधान लागू हुआ, इसलिए वह दिन संविधान का है।"
        },
        "wrong": [
         "",
         {
-         "en": "The flag is a symbol, not the book of rules.",
-         "hi": "झंडा प्रतीक है, नियमों की किताब नहीं।"
+         "en": "Weather is not the reason a national day is chosen.",
+         "hi": "राष्ट्रीय दिवस मौसम से तय नहीं होता।"
         },
         {
-         "en": "A river is part of nature, not a set of rules.",
-         "hi": "नदी प्रकृति का हिस्सा है, नियमों का समूह नहीं।"
+         "en": "The flag is raised on both days.",
+         "hi": "दोनों दिन झंडा फहराया जाता है।"
+        },
+        {
+         "en": "School calendars follow the day, not the other way round.",
+         "hi": "स्कूल का कैलेंडर दिन के हिसाब से चलता है, उलटा नहीं।"
         }
        ]
       }
@@ -495,8 +423,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write five rules your school follows. Why is each one useful? Suggest one new rule.",
-      "hi": "अपने स्कूल के पाँच नियम लिखो। हर एक क्यों उपयोगी है? एक नया नियम सुझाओ।"
+      "en": "Ask at home which of the two days is celebrated with a parade in your town, and who goes to see it.",
+      "hi": "घर पर पूछो कि इन दो दिनों में से किस दिन तुम्हारे शहर में परेड होती है और उसे देखने कौन जाता है।"
      }
     }
    ]
@@ -504,88 +432,481 @@
   {
    "id": "c5-evs-eeev1-ch05-anthem",
    "topic": "5.3",
-   "template": "map",
+   "template": "anthemmap",
    "title": {
-    "en": "Rivers and mountains of the anthem",
-    "hi": "राष्ट्रगान की नदियाँ और पर्वत"
+    "en": "The map in the anthem",
+    "hi": "राष्ट्रगान का नक्शा"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "chips": [
+     "ganga",
+     "yamuna",
+     "godavari",
+     "krishna",
+     "kaveri",
+     "himalaya",
+     "vindhya"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The anthem calls on rivers. Where does a river end its journey?",
+      "hi": "राष्ट्रगान नदियों को पुकारता है। नदी अपनी यात्रा कहाँ खत्म करती है?"
+     },
+     "options": [
+      {
+       "id": "sea",
+       "en": "In the sea",
+       "hi": "समुद्र में"
+      },
+      {
+       "id": "hill",
+       "en": "On a hill top",
+       "hi": "पहाड़ी की चोटी पर"
+      },
+      {
+       "id": "desert",
+       "en": "In the desert",
+       "hi": "रेगिस्तान में"
+      }
+     ],
+     "answer": "sea"
+    },
+    {
+     "kind": "do",
+     "target": "chip:ganga",
+     "expect": "picked:ganga",
+     "say": {
+      "en": "Pick the name Ganga from below the map.",
+      "hi": "नक्शे के नीचे से गंगा का नाम चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "map:ganga",
+     "expect": "placed:ganga",
+     "say": {
+      "en": "Now tap the long river that runs east across the north.",
+      "hi": "अब वह लंबी नदी दबाओ जो उत्तर में पूरब की ओर बहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "chip:himalaya",
+     "expect": "picked:himalaya",
+     "say": {
+      "en": "Pick the Himalaya.",
+      "hi": "हिमालय चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "map:himalaya",
+     "expect": "placed:himalaya",
+     "say": {
+      "en": "Tap the band of high peaks along the top.",
+      "hi": "ऊपर की ऊँची चोटियों की कतार दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The anthem names the Ganga, Yamuna, Godavari, Krishna and Kaveri, the Vindhya and the Himalaya, and the waves of the sea. A river is drawn as a line that reaches the edge of the land; a range is a band of peaks.",
+      "hi": "राष्ट्रगान गंगा, यमुना, गोदावरी, कृष्णा और कावेरी, विंध्य और हिमालय, और समुद्र की लहरों का नाम लेता है। नदी वह रेखा है जो ज़मीन के किनारे तक पहुँचती है; पर्वत चोटियों की कतार है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A line on the map runs from the hills down to the edge of the land. What is it?",
+        "hi": "नक्शे पर एक रेखा पहाड़ों से नीचे ज़मीन के किनारे तक जाती है। वह क्या है?"
+       },
+       "options": [
+        {
+         "en": "A river",
+         "hi": "एक नदी"
+        },
+        {
+         "en": "A mountain range",
+         "hi": "पर्वत की कतार"
+        },
+        {
+         "en": "A road",
+         "hi": "एक सड़क"
+        },
+        {
+         "en": "A state border",
+         "hi": "राज्य की सीमा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A river starts in the hills and runs down to the sea, so it reaches the edge of the land.",
+        "hi": "नदी पहाड़ों से निकलकर समुद्र तक जाती है, इसलिए वह ज़मीन के किनारे तक पहुँचती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A range is a band of peaks, not a single line to the sea.",
+         "hi": "पर्वत चोटियों की कतार है, समुद्र तक जाने वाली रेखा नहीं।"
+        },
+        {
+         "en": "Roads are not what the anthem names.",
+         "hi": "राष्ट्रगान सड़कों का नाम नहीं लेता।"
+        },
+        {
+         "en": "Borders are drawn by people; the anthem names land and water.",
+         "hi": "सीमाएँ लोग खींचते हैं; राष्ट्रगान ज़मीन और पानी का नाम लेता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which of these does the anthem call the waves of?",
+        "hi": "राष्ट्रगान किसकी लहरों को पुकारता है?"
+       },
+       "options": [
+        {
+         "en": "The sea",
+         "hi": "समुद्र"
+        },
+        {
+         "en": "A lake",
+         "hi": "झील"
+        },
+        {
+         "en": "A river",
+         "hi": "नदी"
+        },
+        {
+         "en": "A well",
+         "hi": "कुआँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The anthem ends by calling on the waves of the Indian Ocean.",
+        "hi": "राष्ट्रगान के अंत में हिंद महासागर की लहरों को पुकारा जाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A lake is not in the anthem.",
+         "hi": "झील राष्ट्रगान में नहीं है।"
+        },
+        {
+         "en": "Rivers are named, but not for their waves.",
+         "hi": "नदियों के नाम हैं, पर लहरों के लिए नहीं।"
+        },
+        {
+         "en": "A well is far too small for the anthem.",
+         "hi": "कुआँ राष्ट्रगान के लिए बहुत छोटा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the anthem slowly and stop at every name of a river or a mountain you can find in it.",
+      "hi": "राष्ट्रगान धीरे-धीरे गाओ और हर उस नाम पर रुको जो नदी या पहाड़ का है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch05-emblem",
+   "topic": "5.4",
+   "template": "emblemstack",
+   "title": {
+    "en": "Building the emblem",
+    "hi": "राजचिह्न बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "parts": [
+     "motto",
+     "lotus",
+     "abacus",
+     "lions",
+     "tiger",
+     "peacock"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The emblem is built like a tower. Which part sits at the very bottom?",
+      "hi": "राजचिह्न मीनार की तरह बनता है। सबसे नीचे कौन सा हिस्सा है?"
+     },
+     "options": [
+      {
+       "id": "motto",
+       "en": "The motto",
+       "hi": "आदर्श वाक्य"
+      },
+      {
+       "id": "lions",
+       "en": "The lions",
+       "hi": "शेर"
+      },
+      {
+       "id": "abacus",
+       "en": "The abacus",
+       "hi": "अबेकस"
+      }
+     ],
+     "answer": "motto"
+    },
+    {
+     "kind": "do",
+     "target": "part:motto",
+     "expect": "placed:motto",
+     "say": {
+      "en": "Start at the bottom: put the motto in place.",
+      "hi": "नीचे से शुरू करो: आदर्श वाक्य लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:lotus",
+     "expect": "placed:lotus",
+     "say": {
+      "en": "Above the motto goes the lotus base.",
+      "hi": "वाक्य के ऊपर कमल का आधार लगता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:abacus",
+     "expect": "placed:abacus",
+     "say": {
+      "en": "Next the abacus, with the chakra in the middle.",
+      "hi": "अब अबेकस, बीच में चक्र।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:lions",
+     "expect": "placed:lions",
+     "say": {
+      "en": "And on top, the three lions.",
+      "hi": "और सबसे ऊपर तीन शेर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:tiger",
+     "expect": "tagged:tiger",
+     "say": {
+      "en": "The tiger is a national symbol too. Tap it to see what kind.",
+      "hi": "बाघ भी राष्ट्रीय प्रतीक है। दबाओ और देखो कौन सा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The State Emblem is the Lion Capital of Ashoka at Sarnath. Only the heads of the lions show, the abacus carries the chakra with a bull and a horse, and the motto Satyameva Jayate sits below. The tiger is our national animal and the peacock our national bird, but neither is drawn on the emblem.",
+      "hi": "राजचिह्न सारनाथ की अशोक की सिंह-मुद्रा है। शेरों के सिर दिखते हैं, अबेकस पर चक्र और बैल-घोड़ा है, और नीचे सत्यमेव जयते लिखा है। बाघ राष्ट्रीय पशु और मोर राष्ट्रीय पक्षी है, पर दोनों राजचिह्न पर नहीं हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which animal is our national animal?",
+        "hi": "हमारा राष्ट्रीय पशु कौन है?"
+       },
+       "options": [
+        {
+         "en": "The tiger",
+         "hi": "बाघ"
+        },
+        {
+         "en": "The lion",
+         "hi": "शेर"
+        },
+        {
+         "en": "The elephant",
+         "hi": "हाथी"
+        },
+        {
+         "en": "The horse",
+         "hi": "घोड़ा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The tiger is the national animal. The lion is on the emblem, but the national animal is the tiger.",
+        "hi": "राष्ट्रीय पशु बाघ है। शेर राजचिह्न पर है, पर राष्ट्रीय पशु बाघ है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Lions are on the emblem, but the national animal is the tiger.",
+         "hi": "शेर राजचिह्न पर हैं, पर राष्ट्रीय पशु बाघ है।"
+        },
+        {
+         "en": "The elephant is not our national animal.",
+         "hi": "हाथी हमारा राष्ट्रीय पशु नहीं है।"
+        },
+        {
+         "en": "The horse is drawn on the abacus, nothing more.",
+         "hi": "घोड़ा अबेकस पर बना है, बस इतना।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the emblem sit on, at the very bottom above the motto?",
+        "hi": "आदर्श वाक्य के ऊपर, सबसे नीचे क्या है?"
+       },
+       "options": [
+        {
+         "en": "A lotus base",
+         "hi": "कमल का आधार"
+        },
+        {
+         "en": "A stone wall",
+         "hi": "पत्थर की दीवार"
+        },
+        {
+         "en": "A wheel",
+         "hi": "एक पहिया"
+        },
+        {
+         "en": "A book",
+         "hi": "एक किताब"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The Lion Capital stands on an inverted lotus, so the lotus is the base.",
+        "hi": "सिंह-मुद्रा उलटे कमल पर खड़ी है, इसलिए कमल आधार है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The emblem is carved stone, not standing on a wall.",
+         "hi": "राजचिह्न पत्थर पर खुदा है, दीवार पर नहीं।"
+        },
+        {
+         "en": "The wheel is on the abacus, above the base.",
+         "hi": "पहिया अबेकस पर है, आधार के ऊपर।"
+        },
+        {
+         "en": "A book is on the Republic Day plate, not on the emblem.",
+         "hi": "किताब गणतंत्र दिवस की पट्टिका पर है, राजचिह्न पर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at a coin or a note at home and find the small emblem printed on it.",
+      "hi": "घर पर कोई सिक्का या नोट देखो और उस पर छपा छोटा राजचिह्न ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch05-note",
+   "topic": "5.5",
+   "template": "notelens",
+   "title": {
+    "en": "Reading a rupee note",
+    "hi": "नोट को पढ़ो"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "base": "india",
-    "layers": [
-     "rivers",
-     "mountains"
-    ],
-    "places": [
-     "himalaya",
-     "vindhya",
-     "ganga",
-     "yamuna"
+    "spots": [
+     "portrait",
+     "emblem",
+     "numeral",
+     "panel",
+     "thread"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "place:himalaya",
-     "expect": "located:himalaya",
-     "say": {
-      "en": "Tap the Himalaya, the great mountains in the north.",
-      "hi": "उत्तर के विशाल पर्वत हिमालय को छुओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which is further north: the Himalaya or the Vindhya hills?",
-      "hi": "कौन ज़्यादा उत्तर में है: हिमालय या विंध्य पहाड़ियाँ?"
+      "en": "A note carries the value in more than one way. Which of these tells you the value at a glance?",
+      "hi": "नोट पर मूल्य एक से ज़्यादा तरीक़ों से लिखा होता है। इनमें से कौन तुरंत मूल्य बताता है?"
      },
      "options": [
       {
-       "id": "him",
-       "en": "The Himalaya",
-       "hi": "हिमालय"
+       "id": "numeral",
+       "en": "The big number in the corner",
+       "hi": "कोने का बड़ा अंक"
       },
       {
-       "id": "vin",
-       "en": "The Vindhya hills",
-       "hi": "विंध्य पहाड़ियाँ"
+       "id": "portrait",
+       "en": "The portrait",
+       "hi": "तस्वीर"
+      },
+      {
+       "id": "thread",
+       "en": "The thread",
+       "hi": "धागा"
       }
      ],
-     "answer": "him"
+     "answer": "numeral"
     },
     {
      "kind": "do",
-     "target": "place:vindhya",
-     "expect": "located:vindhya",
+     "target": "spot:portrait",
+     "expect": "found:portrait",
      "say": {
-      "en": "Now tap the Vindhya hills in central India.",
-      "hi": "अब मध्य भारत की विंध्य पहाड़ियाँ छुओ।"
+      "en": "Slide the lens to the portrait. Who is it?",
+      "hi": "लेंस तस्वीर पर ले जाओ। यह कौन है?"
      }
     },
     {
      "kind": "do",
-     "target": "place:ganga",
-     "expect": "located:ganga",
+     "target": "spot:numeral",
+     "expect": "found:numeral",
      "say": {
-      "en": "Tap the Ganga river.",
-      "hi": "गंगा नदी छुओ।"
+      "en": "Now find the number that tells the value.",
+      "hi": "अब वह अंक ढूँढो जो मूल्य बताता है।"
      }
     },
     {
      "kind": "do",
-     "target": "place:yamuna",
-     "expect": "located:yamuna",
+     "target": "spot:panel",
+     "expect": "found:panel",
      "say": {
-      "en": "Tap the Yamuna river, which flows near Delhi.",
-      "hi": "यमुना नदी छुओ, जो दिल्ली के पास बहती है।"
+      "en": "Find the panel along the side where the value is written in many languages.",
+      "hi": "किनारे की वह पट्टी ढूँढो जहाँ मूल्य कई भाषाओं में लिखा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spot:thread",
+     "expect": "found:thread",
+     "say": {
+      "en": "Last, find the thread that is inside the paper.",
+      "hi": "आखिर में वह धागा ढूँढो जो कागज़ के अंदर है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Our National Anthem names some of the mountains and rivers of India: the Vindhya, the Himalaya, the Yamuna and the Ganga. The Himalaya lie in the far north. The Vindhya are hills in central India. The Ganga and Yamuna begin in the Himalaya and flow across the northern plains.",
-      "hi": "हमारा राष्ट्रगान भारत के कुछ पर्वतों और नदियों के नाम लेता है: विंध्य, हिमाचल (हिमालय), यमुना और गंगा। हिमालय सुदूर उत्तर में है। विंध्य मध्य भारत की पहाड़ियाँ हैं। गंगा और यमुना हिमालय से निकलकर उत्तर के मैदानों में बहती हैं।"
+      "en": "Every note carries the portrait of Mahatma Gandhi, the emblem, the value as a number and in words, a panel of languages, and a security thread inside the paper. That is why a note is hard to copy.",
+      "hi": "हर नोट पर महात्मा गांधी की तस्वीर, राजचिह्न, अंकों और शब्दों में मूल्य, भाषाओं की पट्टी और कागज़ के अंदर सुरक्षा धागा होता है। इसीलिए नोट की नकल करना मुश्किल है।"
      }
     },
     {
@@ -593,73 +914,89 @@
      "items": [
       {
        "q": {
-        "en": "Which river flows near Delhi?",
-        "hi": "कौन-सी नदी दिल्ली के पास बहती है?"
+        "en": "Why does a note have a panel with many languages?",
+        "hi": "नोट पर कई भाषाओं की पट्टी क्यों होती है?"
        },
        "options": [
         {
-         "en": "Yamuna",
-         "hi": "यमुना"
+         "en": "So people across India can read the value",
+         "hi": "ताकि पूरे भारत के लोग मूल्य पढ़ सकें"
         },
         {
-         "en": "Godavari",
-         "hi": "गोदावरी"
+         "en": "To make the note heavier",
+         "hi": "ताकि नोट भारी लगे"
         },
         {
-         "en": "Kaveri",
-         "hi": "कावेरी"
+         "en": "To hide the number",
+         "hi": "ताकि अंक छिप जाए"
+        },
+        {
+         "en": "Because paper is cheap",
+         "hi": "क्योंकि कागज़ सस्ता है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Yamuna flows past Delhi and joins the Ganga.",
-        "hi": "यमुना दिल्ली के पास से बहती है और गंगा में मिलती है।"
+        "en": "India has many languages, so the value is printed in many of them on one note.",
+        "hi": "भारत में कई भाषाएँ हैं, इसलिए एक नोट पर मूल्य कई भाषाओं में छपता है।"
        },
        "wrong": [
         "",
         {
-         "en": "The Godavari is in southern India.",
-         "hi": "गोदावरी दक्षिण भारत में है।"
+         "en": "Weight is not why anything is printed on a note.",
+         "hi": "नोट पर छपाई का कारण वज़न नहीं है।"
         },
         {
-         "en": "The Kaveri is in the far south.",
-         "hi": "कावेरी सुदूर दक्षिण में है।"
+         "en": "The number is printed large, not hidden.",
+         "hi": "अंक बड़ा छपा होता है, छिपता नहीं।"
+        },
+        {
+         "en": "The panel is there for readers, not for cost.",
+         "hi": "पट्टी पढ़ने वालों के लिए है, लागत के लिए नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "Which of these is a mountain range?",
-        "hi": "इनमें से कौन-सी पर्वत शृंखला है?"
+        "en": "Where is the security thread on a note?",
+        "hi": "नोट पर सुरक्षा धागा कहाँ होता है?"
        },
        "options": [
         {
-         "en": "Himalaya",
-         "hi": "हिमालय"
+         "en": "Inside the paper",
+         "hi": "कागज़ के अंदर"
         },
         {
-         "en": "Ganga",
-         "hi": "गंगा"
+         "en": "Printed on the corner",
+         "hi": "कोने पर छपा"
         },
         {
-         "en": "Yamuna",
-         "hi": "यमुना"
+         "en": "On the portrait",
+         "hi": "तस्वीर पर"
+        },
+        {
+         "en": "Under the number",
+         "hi": "अंक के नीचे"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Himalaya is a mountain range. The Ganga and Yamuna are rivers.",
-        "hi": "हिमालय पर्वत शृंखला है। गंगा और यमुना नदियाँ हैं।"
+        "en": "The thread is woven into the paper, which is why it shows when you hold the note to the light.",
+        "hi": "धागा कागज़ में बुना होता है, इसलिए नोट को रोशनी में रखने पर वह दिखता है।"
        },
        "wrong": [
         "",
         {
-         "en": "The Ganga is a river that begins in the Himalaya.",
-         "hi": "गंगा नदी है जो हिमालय से निकलती है।"
+         "en": "A printed mark could be copied; a thread inside cannot.",
+         "hi": "छपा निशान नकल हो सकता है; अंदर का धागा नहीं।"
         },
         {
-         "en": "The Yamuna is a river, not a mountain.",
-         "hi": "यमुना नदी है, पर्वत नहीं।"
+         "en": "The portrait is a drawing, not the thread.",
+         "hi": "तस्वीर एक चित्र है, धागा नहीं।"
+        },
+        {
+         "en": "The thread runs the full height of the note.",
+         "hi": "धागा नोट की पूरी ऊँचाई तक जाता है।"
         }
        ]
       }
@@ -668,175 +1005,92 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Read the National Anthem with your teacher and underline the rivers and mountains. Find each on the map.",
-      "hi": "अपने शिक्षक के साथ राष्ट्रगान पढ़ो और नदियों व पर्वतों के नाम रेखांकित करो। हर एक को नक़्शे पर खोजो।"
+      "en": "Take a real note at home, hold it up to a window, and find the thread and the hidden picture inside it.",
+      "hi": "घर पर असली नोट लो, खिड़की के सामने पकड़ो और उसमें धागा और छिपी तस्वीर ढूँढो।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch05-symbols",
-   "topic": "5.4",
-   "template": "match",
+   "id": "c5-evs-eeev1-ch05-headgear",
+   "topic": "5.6",
+   "template": "headgearrack",
    "title": {
-    "en": "Symbols that speak",
-    "hi": "बोलते प्रतीक"
+    "en": "The headgear rack",
+    "hi": "टोपियों की खूँटी"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "animal",
-      "left": {
-       "en": "National animal",
-       "hi": "राष्ट्रीय पशु"
-      },
-      "right": {
-       "en": "Tiger",
-       "hi": "बाघ"
-      },
-      "why": {
-       "en": "The tiger, orange with black stripes, stands for strength and courage.",
-       "hi": "नारंगी रंग और काली धारियों वाला बाघ शक्ति और साहस का प्रतीक है।"
-      }
-     },
-     {
-      "id": "bird",
-      "left": {
-       "en": "National bird",
-       "hi": "राष्ट्रीय पक्षी"
-      },
-      "right": {
-       "en": "Peacock",
-       "hi": "मोर"
-      },
-      "why": {
-       "en": "The peacock has a crown, bright green and blue feathers and dances when it rains.",
-       "hi": "मोर के सिर पर कलगी होती है, उसके पंख हरे-नीले होते हैं और वह बारिश में नाचता है।"
-      }
-     },
-     {
-      "id": "flower",
-      "left": {
-       "en": "National flower",
-       "hi": "राष्ट्रीय पुष्प"
-      },
-      "right": {
-       "en": "Lotus",
-       "hi": "कमल"
-      },
-      "why": {
-       "en": "The lotus grows in water and stays clean and beautiful.",
-       "hi": "कमल पानी में उगता है और साफ़ और सुंदर बना रहता है।"
-      }
-     },
-     {
-      "id": "tree",
-      "left": {
-       "en": "National tree",
-       "hi": "राष्ट्रीय वृक्ष"
-      },
-      "right": {
-       "en": "Banyan",
-       "hi": "बरगद"
-      },
-      "why": {
-       "en": "The banyan spreads wide and lives for hundreds of years.",
-       "hi": "बरगद दूर तक फैलता है और सैकड़ों साल जीता है।"
-      }
-     },
-     {
-      "id": "emblem",
-      "left": {
-       "en": "National emblem",
-       "hi": "राष्ट्रीय प्रतीक"
-      },
-      "right": {
-       "en": "Three lions on a platform, with the Ashoka Chakra below",
-       "hi": "चबूतरे पर तीन सिंह, नीचे अशोक चक्र"
-      },
-      "why": {
-       "en": "The emblem stands for strength, courage and confidence.",
-       "hi": "राष्ट्रीय प्रतीक शक्ति, साहस और आत्मविश्वास का प्रतीक है।"
-      }
-     },
-     {
-      "id": "lion",
-      "left": {
-       "en": "Wild lions of India",
-       "hi": "भारत के जंगली सिंह"
-      },
-      "right": {
-       "en": "Found only in the Gir forests of Gujarat",
-       "hi": "केवल गुजरात के गिर के जंगलों में मिलते हैं"
-      },
-      "why": {
-       "en": "Lions were nearly lost, but careful protection has increased their number.",
-       "hi": "सिंह लगभग ख़त्म होने की कगार पर थे, पर सावधानी से सुरक्षा करने पर उनकी संख्या बढ़ी है।"
-      }
-     }
+    "hats": [
+     "turban",
+     "bamboo",
+     "karakul",
+     "pheta"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:animal",
-     "expect": "matched:animal",
-     "say": {
-      "en": "Match the national animal.",
-      "hi": "राष्ट्रीय पशु को जोड़ो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which bird dances in the rain with a long colourful tail?",
-      "hi": "कौन-सा पक्षी लंबी रंग-बिरंगी पूँछ के साथ बारिश में नाचता है?"
+      "en": "These four headgears come from four different parts of India. Do they all look the same?",
+      "hi": "ये चार टोपियाँ भारत के चार अलग हिस्सों से हैं। क्या ये एक जैसी दिखती हैं?"
      },
      "options": [
       {
-       "id": "peacock",
-       "en": "The peacock",
-       "hi": "मोर"
+       "id": "no",
+       "en": "No, each one is different",
+       "hi": "नहीं, हर एक अलग है"
       },
       {
-       "id": "crow",
-       "en": "The crow",
-       "hi": "कौआ"
-      },
-      {
-       "id": "sparrow",
-       "en": "The sparrow",
-       "hi": "गौरैया"
+       "id": "yes",
+       "en": "Yes, they are the same",
+       "hi": "हाँ, सब एक जैसी हैं"
       }
      ],
-     "answer": "peacock"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "left:bird",
-     "expect": "matched:bird",
+     "target": "hat:turban",
+     "expect": "worn:turban",
      "say": {
-      "en": "Match the national bird.",
-      "hi": "राष्ट्रीय पक्षी को जोड़ो।"
+      "en": "Try the wrapped turban on the child.",
+      "hi": "बच्चे को लिपटी पगड़ी पहनाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:lion",
-     "expect": "all-matched",
+     "target": "hat:bamboo",
+     "expect": "worn:bamboo",
      "say": {
-      "en": "Match the other symbols.",
-      "hi": "बाक़ी प्रतीक जोड़ो।"
+      "en": "Now the bamboo hat.",
+      "hi": "अब बाँस की टोपी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "hat:karakul",
+     "expect": "worn:karakul",
+     "say": {
+      "en": "Try the woollen cap.",
+      "hi": "ऊनी टोपी पहनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "hat:pheta",
+     "expect": "worn:pheta",
+     "say": {
+      "en": "And the flat white pheta.",
+      "hi": "और चपटी सफ़ेद फेटा।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "National symbols remind us of who we are and what makes us proud. The tiger is our national animal, the peacock our national bird, the lotus our national flower and the banyan our national tree. The emblem of three lions stands on a platform with the Ashoka Chakra below. States, and even schools, can choose symbols of their own.",
-      "hi": "राष्ट्रीय प्रतीक हमें याद दिलाते हैं कि हम कौन हैं और किस बात पर गर्व करते हैं। बाघ हमारा राष्ट्रीय पशु, मोर राष्ट्रीय पक्षी, कमल राष्ट्रीय पुष्प और बरगद राष्ट्रीय वृक्ष है। तीन सिंहों वाला राष्ट्रीय प्रतीक चबूतरे पर खड़ा है और उसके नीचे अशोक चक्र है। राज्य और स्कूल भी अपने प्रतीक चुन सकते हैं।"
+      "en": "A turban in Punjab, a bamboo hat in the north east, a woollen cap in Kashmir, a pheta in Maharashtra. The headgear changes from place to place, and so does the way people greet each other. One country, many ways of living.",
+      "hi": "पंजाब में पगड़ी, पूर्वोत्तर में बाँस की टोपी, कश्मीर में ऊनी टोपी, महाराष्ट्र में फेटा। जगह बदलती है तो टोपी बदलती है, और अभिवादन भी। एक देश, जीने के कई तरीक़े।"
      }
     },
     {
@@ -844,73 +1098,89 @@
      "items": [
       {
        "q": {
-        "en": "What is India's national bird?",
-        "hi": "भारत का राष्ट्रीय पक्षी कौन-सा है?"
+        "en": "Why do people in different parts of India wear different headgear?",
+        "hi": "भारत के अलग-अलग हिस्सों में लोग अलग टोपियाँ क्यों पहनते हैं?"
        },
        "options": [
         {
-         "en": "Peacock",
-         "hi": "मोर"
+         "en": "Because weather, work and custom differ from place to place",
+         "hi": "क्योंकि मौसम, काम और रीति जगह-जगह अलग हैं"
         },
         {
-         "en": "Eagle",
-         "hi": "बाज़"
+         "en": "Because one cap is against the law",
+         "hi": "क्योंकि एक टोपी कानून के खिलाफ़ है"
         },
         {
-         "en": "Parrot",
-         "hi": "तोता"
+         "en": "Because cloth is not available everywhere",
+         "hi": "क्योंकि कपड़ा हर जगह नहीं मिलता"
+        },
+        {
+         "en": "Because they must look different in photos",
+         "hi": "क्योंकि तस्वीरों में अलग दिखना ज़रूरी है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The peacock is the national bird.",
-        "hi": "मोर राष्ट्रीय पक्षी है।"
+        "en": "Cold, sun, rain and local custom all shape what people wear on their heads.",
+        "hi": "ठंड, धूप, बारिश और स्थानीय रीति तय करते हैं कि लोग सिर पर क्या पहनें।"
        },
        "wrong": [
         "",
         {
-         "en": "The eagle is a bird of prey, but it is not our national bird.",
-         "hi": "बाज़ शिकारी पक्षी है, पर वह हमारा राष्ट्रीय पक्षी नहीं है।"
+         "en": "No headgear is banned in India.",
+         "hi": "भारत में कोई टोपी मना नहीं है।"
         },
         {
-         "en": "The parrot is a common bird, but it is not the national bird.",
-         "hi": "तोता आम पक्षी है, पर राष्ट्रीय पक्षी नहीं।"
+         "en": "Cloth is available across the country.",
+         "hi": "कपड़ा पूरे देश में मिलता है।"
+        },
+        {
+         "en": "Photographs have nothing to do with it.",
+         "hi": "तस्वीरों से इसका कोई लेना-देना नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "Where can you see wild lions in India?",
-        "hi": "भारत में जंगली सिंह कहाँ देख सकते हैं?"
+        "en": "A woollen cap belongs with which kind of place?",
+        "hi": "ऊनी टोपी कैसी जगह की है?"
        },
        "options": [
         {
-         "en": "In the Gir forests of Gujarat",
-         "hi": "गुजरात के गिर के जंगलों में"
+         "en": "A cold place",
+         "hi": "ठंडी जगह"
         },
         {
-         "en": "In every forest in India",
-         "hi": "भारत के हर जंगल में"
+         "en": "A hot desert",
+         "hi": "गरम रेगिस्तान"
         },
         {
-         "en": "In the Thar desert",
-         "hi": "थार रेगिस्तान में"
+         "en": "A wet coast",
+         "hi": "गीला किनारा"
+        },
+        {
+         "en": "A windy plain",
+         "hi": "हवादार मैदान"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Wild lions live only in the Gir forests of Gujarat.",
-        "hi": "जंगली सिंह केवल गुजरात के गिर के जंगलों में रहते हैं।"
+        "en": "Wool keeps heat in, so a woollen cap is worn where it is cold, as in Kashmir.",
+        "hi": "ऊन गरमी बचाती है, इसलिए ऊनी टोपी ठंडी जगह पहनी जाती है, जैसे कश्मीर में।"
        },
        "wrong": [
         "",
         {
-         "en": "Lions live only in Gir, not in every forest.",
-         "hi": "सिंह केवल गिर में रहते हैं, हर जंगल में नहीं।"
+         "en": "In a desert a cap keeps the sun off, not the cold in.",
+         "hi": "रेगिस्तान में टोपी धूप से बचाती है, ठंड से नहीं।"
         },
         {
-         "en": "The Thar desert does not have wild lions.",
-         "hi": "थार रेगिस्तान में जंगली सिंह नहीं हैं।"
+         "en": "On a wet coast cloth is chosen for rain.",
+         "hi": "गीले किनारे पर कपड़ा बारिश के हिसाब से चुना जाता है।"
+        },
+        {
+         "en": "A plain is not the reason for wool.",
+         "hi": "मैदान होना ऊन का कारण नहीं है।"
         }
        ]
       }
@@ -919,175 +1189,97 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Find your state's animal, bird, tree and flower. Draw a symbol for your school and write why you chose it.",
-      "hi": "अपने राज्य का पशु, पक्षी, वृक्ष और पुष्प खोजो। अपने स्कूल के लिए एक प्रतीक बनाओ और लिखो कि तुमने उसे क्यों चुना।"
+      "en": "Ask someone at home which headgear their grandparents wore, and in which part of the country.",
+      "hi": "घर पर किसी से पूछो कि उनके दादा-दादी कौन सी टोपी पहनते थे और देश के किस हिस्से में।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch05-dances",
+   "id": "c5-evs-eeev1-ch05-music",
    "topic": "5.7",
-   "template": "match",
+   "template": "musicroom",
    "title": {
-    "en": "Dances from many states",
-    "hi": "कई राज्यों के नृत्य"
+    "en": "The music room",
+    "hi": "संगीत का कमरा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "bhangra",
-      "left": {
-       "en": "Bhangra",
-       "hi": "भांगड़ा"
-      },
-      "right": {
-       "en": "Punjab",
-       "hi": "पंजाब"
-      },
-      "why": {
-       "en": "Bhangra, with the dhol, is a lively dance of Punjab.",
-       "hi": "ढोल के साथ भांगड़ा पंजाब का जोशीला नृत्य है।"
-      }
-     },
-     {
-      "id": "garba",
-      "left": {
-       "en": "Garba",
-       "hi": "गरबा"
-      },
-      "right": {
-       "en": "Gujarat",
-       "hi": "गुजरात"
-      },
-      "why": {
-       "en": "Garba is danced in circles during Navratri in Gujarat.",
-       "hi": "गरबा गुजरात में नवरात्रि में गोल घेरे में किया जाता है।"
-      }
-     },
-     {
-      "id": "bihu",
-      "left": {
-       "en": "Bihu",
-       "hi": "बिहू"
-      },
-      "right": {
-       "en": "Assam",
-       "hi": "असम"
-      },
-      "why": {
-       "en": "Bihu is the dance of the Assamese new year and harvest festivals.",
-       "hi": "बिहू असम के नववर्ष और फ़सल उत्सवों का नृत्य है।"
-      }
-     },
-     {
-      "id": "kathakali",
-      "left": {
-       "en": "Kathakali",
-       "hi": "कथकली"
-      },
-      "right": {
-       "en": "Kerala",
-       "hi": "केरल"
-      },
-      "why": {
-       "en": "Kathakali tells stories with bright face paint and costumes in Kerala.",
-       "hi": "कथकली में केरल के कलाकार रंगीन चेहरे की सज्जा और वेशभूषा के साथ कहानियाँ सुनाते हैं।"
-      }
-     },
-     {
-      "id": "bharat",
-      "left": {
-       "en": "Bharatanatyam",
-       "hi": "भरतनाट्यम"
-      },
-      "right": {
-       "en": "Tamil Nadu",
-       "hi": "तमिलनाडु"
-      },
-      "why": {
-       "en": "Bharatanatyam is a classical dance from Tamil Nadu.",
-       "hi": "भरतनाट्यम तमिलनाडु का शास्त्रीय नृत्य है।"
-      }
-     },
-     {
-      "id": "odissi",
-      "left": {
-       "en": "Odissi",
-       "hi": "ओडिसी"
-      },
-      "right": {
-       "en": "Odisha",
-       "hi": "ओडिशा"
-      },
-      "why": {
-       "en": "Odissi is a classical dance of Odisha.",
-       "hi": "ओडिसी ओडिशा का शास्त्रीय नृत्य है।"
-      }
-     }
+    "instruments": [
+     "drum",
+     "flute",
+     "sitar",
+     "pot"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:bhangra",
-     "expect": "matched:bhangra",
-     "say": {
-      "en": "Match Bhangra with its state.",
-      "hi": "भांगड़ा को उसके राज्य से जोड़ो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Different parts of India have different dances. Why?",
-      "hi": "भारत के अलग-अलग भागों के नृत्य अलग हैं। ऐसा क्यों?"
+      "en": "Each instrument makes its sound in a different way. Which one makes sound by a stretched skin being hit?",
+      "hi": "हर वाद्य आवाज़ अलग तरीक़े से बनाता है। कौन सा खींची हुई चमड़ी पर चोट से बजता है?"
      },
      "options": [
       {
-       "id": "cult",
-       "en": "Each place has its own culture, music and traditions",
-       "hi": "हर जगह की अपनी संस्कृति, संगीत और परंपराएँ हैं"
+       "id": "drum",
+       "en": "The drum",
+       "hi": "ढोल"
       },
       {
-       "id": "same",
-       "en": "All places copy one place",
-       "hi": "सब जगहें एक जगह की नक़ल करती हैं"
+       "id": "flute",
+       "en": "The flute",
+       "hi": "बाँसुरी"
       },
       {
-       "id": "none",
-       "en": "There is no reason",
-       "hi": "कोई कारण नहीं"
+       "id": "sitar",
+       "en": "The sitar",
+       "hi": "सितार"
       }
      ],
-     "answer": "cult"
+     "answer": "drum"
     },
     {
      "kind": "do",
-     "target": "left:garba",
-     "expect": "matched:garba",
+     "target": "play:drum",
+     "expect": "played:drum",
      "say": {
-      "en": "Match Garba with its state.",
-      "hi": "गरबा को उसके राज्य से जोड़ो।"
+      "en": "Tap the drum and watch what moves.",
+      "hi": "ढोल दबाओ और देखो क्या हिलता है।"
      }
     },
     {
      "kind": "do",
-     "target": "left:odissi",
-     "expect": "all-matched",
+     "target": "play:flute",
+     "expect": "played:flute",
      "say": {
-      "en": "Match the other dances.",
-      "hi": "बाक़ी नृत्य जोड़ो।"
+      "en": "Now the flute. What makes its sound?",
+      "hi": "अब बाँसुरी। इसकी आवाज़ कैसे बनती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play:sitar",
+     "expect": "played:sitar",
+     "say": {
+      "en": "Play the sitar and watch the strings.",
+      "hi": "सितार बजाओ और तारों को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play:pot",
+     "expect": "played:pot",
+     "say": {
+      "en": "And the clay pot from the south.",
+      "hi": "और दक्षिण का मिट्टी का घटम।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "India has many dance forms, each born in a different state: Bhangra in Punjab, Garba in Gujarat, Bihu in Assam, Kathakali in Kerala, Bharatanatyam in Tamil Nadu and Odissi in Odisha. People dance to celebrate, to pray and to share stories. This variety in dance, language, food and clothes is the beauty of our country.",
-      "hi": "भारत में कई नृत्य हैं और हर एक अलग राज्य से आया है: पंजाब का भांगड़ा, गुजरात का गरबा, असम का बिहू, केरल का कथकली, तमिलनाडु का भरतनाट्यम और ओडिशा का ओडिसी। लोग उत्सव मनाने, प्रार्थना करने और कहानियाँ सुनाने के लिए नाचते हैं। नृत्य, भाषा, खाने और कपड़ों की यह विविधता हमारे देश की सुंदरता है।"
+      "en": "A drum sounds when its skin is struck, a flute when air moves through it, a sitar when its strings are plucked, a pot when it is tapped. Different instruments belong with different dances and different music across India.",
+      "hi": "ढोल तब बजता है जब चमड़ी पर चोट पड़ती है, बाँसुरी तब जब हवा बहती है, सितार तब जब तार छेड़े जाते हैं, घटम तब जब उस पर हाथ पड़ता है। भारत में अलग-अलग नाच और संगीत अलग-अलग वाद्यों के साथ चलते हैं।"
      }
     },
     {
@@ -1095,73 +1287,89 @@
      "items": [
       {
        "q": {
-        "en": "Which dance is from Gujarat?",
-        "hi": "कौन-सा नृत्य गुजरात का है?"
+        "en": "How does a flute make its sound?",
+        "hi": "बाँसुरी आवाज़ कैसे बनाती है?"
        },
        "options": [
         {
-         "en": "Garba",
-         "hi": "गरबा"
+         "en": "Air moving through it",
+         "hi": "उसमें से बहती हवा"
         },
         {
-         "en": "Kathakali",
-         "hi": "कथकली"
+         "en": "A skin being hit",
+         "hi": "चमड़ी पर चोट"
         },
         {
-         "en": "Bihu",
-         "hi": "बिहू"
+         "en": "A string being plucked",
+         "hi": "तार छेड़ना"
+        },
+        {
+         "en": "Two sticks striking",
+         "hi": "दो डंडियों की चोट"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Garba is the dance of Gujarat.",
-        "hi": "गरबा गुजरात का नृत्य है।"
+        "en": "A flute is a tube of air: blow across the hole and the air inside vibrates.",
+        "hi": "बाँसुरी हवा की नली है: छेद पर फूँको और अंदर की हवा काँपती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Kathakali is from Kerala.",
-         "hi": "कथकली केरल का है।"
+         "en": "A skin belongs to a drum.",
+         "hi": "चमड़ी ढोल की होती है।"
         },
         {
-         "en": "Bihu is from Assam.",
-         "hi": "बिहू असम का है।"
+         "en": "Strings belong to the sitar.",
+         "hi": "तार सितार के होते हैं।"
+        },
+        {
+         "en": "Sticks belong to other drums, not the flute.",
+         "hi": "डंडियाँ दूसरे ढोलों की होती हैं, बाँसुरी की नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "What does the variety of dances, languages and food show?",
-        "hi": "नृत्य, भाषा और खाने की विविधता क्या दिखाती है?"
+        "en": "The clay pot called the ghatam is played mostly with which music?",
+        "hi": "घटम नाम का मिट्टी का बर्तन मुख्यतः किस संगीत में बजता है?"
        },
        "options": [
         {
-         "en": "India is rich in many cultures",
-         "hi": "भारत कई संस्कृतियों से समृद्ध है"
+         "en": "Carnatic music of the south",
+         "hi": "दक्षिण का कर्नाटक संगीत"
         },
         {
-         "en": "People do not get along",
-         "hi": "लोग आपस में नहीं मिलते"
+         "en": "Nothing, it is only for water",
+         "hi": "कुछ नहीं, वह सिर्फ़ पानी के लिए है"
         },
         {
-         "en": "Only one way is right",
-         "hi": "केवल एक ही तरीक़ा सही है"
+         "en": "Band music",
+         "hi": "बैंड संगीत"
+        },
+        {
+         "en": "Church music",
+         "hi": "चर्च संगीत"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Many cultures living together make a country stronger, like many trees in a forest.",
-        "hi": "कई संस्कृतियाँ साथ रहकर देश को मज़बूत बनाती हैं, जैसे जंगल में कई पेड़।"
+        "en": "The ghatam is a percussion instrument of Carnatic music in southern India.",
+        "hi": "घटम दक्षिण भारत के कर्नाटक संगीत का ताल वाद्य है।"
        },
        "wrong": [
         "",
         {
-         "en": "The chapter says diversity brings people together and makes us stronger.",
-         "hi": "अध्याय कहता है कि विविधता लोगों को जोड़ती है और हमें मज़बूत बनाती है।"
+         "en": "It is made for music, though it looks like a water pot.",
+         "hi": "यह संगीत के लिए बना है, पानी के बर्तन जैसा दिखता है।"
         },
         {
-         "en": "No single way is the only right one. Every tradition has its place.",
-         "hi": "कोई एक तरीक़ा ही सही नहीं है। हर परंपरा की अपनी जगह है।"
+         "en": "Bands use other drums.",
+         "hi": "बैंड दूसरे ढोल बजाते हैं।"
+        },
+        {
+         "en": "Church music is not where the ghatam belongs.",
+         "hi": "घटम चर्च संगीत का वाद्य नहीं है।"
         }
        ]
       }
@@ -1170,8 +1378,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask your classmates which languages and dances they know. Try learning one new word in another Indian language.",
-      "hi": "अपने सहपाठियों से पूछो कि वे कौन-सी भाषाएँ और नृत्य जानते हैं। किसी और भारतीय भाषा का एक नया शब्द सीखो।"
+      "en": "Listen for one rhythm near you today, a drum, a bell or a knock, and tap it out with your fingers.",
+      "hi": "आज अपने आसपास एक ताल सुनो, ढोल, घंटी या खटखट, और उसे उँगलियों से बजाओ।"
      }
     }
    ]
@@ -1183,60 +1391,70 @@
    "kind": "SCN",
    "topic": "5.1",
    "use": "Opens the chapter",
-   "shows": "A school ground on Republic Day morning with the tricolour being unfurled and children in rows, seen from behind",
-   "view": "16:9, golden morning light",
-   "right": "Flag order is saffron, white, green from top, with the blue chakra in the centre",
-   "avoid": "Faces in focus, school names"
+   "shows": "Children raising the national flag in a school yard at morning assembly, the tricolour against a pale sky",
+   "view": "16:9, morning light",
+   "right": "The three bands in the right order and the chakra in the white",
+   "avoid": "Visible school names, faces in focus"
   },
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "5.1",
-   "use": "Flag",
-   "shows": "The Indian national flag on a pole, in two views: flat and gently waving",
-   "view": "PNG with transparency",
-   "right": "Exact proportions and a 24-spoke chakra",
-   "avoid": "Wrong shade of blue or saffron"
+   "topic": "5.2",
+   "use": "Shows the two days",
+   "shows": "Two wall plates side by side: one with the tricolour, one with a closed book, each with its year",
+   "view": "1:1, flat drawing",
+   "right": "1947 with the flag, 1950 with the book",
+   "avoid": "Any other year"
   },
   {
    "n": 3,
-   "kind": "OBJ",
-   "topic": "5.4",
-   "use": "National symbols",
-   "shows": "A tiger, a peacock, a lotus flower and a banyan tree as separate cut-outs",
-   "view": "PNG with transparency, each 1500 px",
-   "right": "Tiger has black stripes on orange; peacock shows green-blue plumage",
-   "avoid": "Cartoon style, captive animals in cages"
+   "kind": "MAP",
+   "topic": "5.3",
+   "use": "Shows the anthem map",
+   "shows": "A simple outline of India with the Himalaya along the top, the Vindhya across the middle and five rivers running to the sea",
+   "view": "1:1, flat drawing",
+   "right": "Rivers as lines that reach the sea, ranges as bands of peaks",
+   "avoid": "Political borders, state names"
   },
   {
    "n": 4,
-   "kind": "3DM",
+   "kind": "OBJ",
    "topic": "5.4",
-   "use": "Emblem",
-   "shows": "The national emblem lion capital from four angles: front, left, right and top",
-   "view": "PNG with transparency, same size",
-   "right": "Three lions visible, wheel below; the fourth lion hidden at the back",
-   "avoid": "Any text or motto on the picture"
+   "use": "Shows the emblem",
+   "shows": "The Lion Capital stacked: the motto, the lotus base, the abacus with the chakra, and three lion heads",
+   "view": "1:1, flat drawing",
+   "right": "Only the heads of the lions, a bull and a horse on the abacus",
+   "avoid": "The tiger or the peacock inside the emblem"
   },
   {
    "n": 5,
-   "kind": "SCN",
-   "topic": "5.7",
-   "use": "Dance forms",
-   "shows": "Six dancers or dance moments from Punjab, Gujarat, Assam, Kerala, Tamil Nadu and Odisha, shot from a stage distance",
-   "view": "16:9 each",
-   "right": "Costumes and instruments match each state",
-   "avoid": "Real named performers"
+   "kind": "OBJ",
+   "topic": "5.5",
+   "use": "Shows a note under a lens",
+   "shows": "A rupee note with a round lens over one corner, and a list of the five things a note carries",
+   "view": "16:9, flat drawing",
+   "right": "The lens shows the same drawing, only larger",
+   "avoid": "Any real note serial number"
   },
   {
    "n": 6,
-   "kind": "MAP",
-   "topic": "5.3",
-   "use": "Anthem map base",
-   "shows": "Relief map of India showing the Himalaya, the Vindhya hills and the Ganga plains with no names",
-   "view": "16:9, top view",
-   "right": "Himalaya high in the north; plains south of them",
-   "avoid": "State borders, labels"
+   "kind": "SCN",
+   "topic": "5.6",
+   "use": "Shows diversity of dress",
+   "shows": "Four children in a row, each in headgear from a different part of India, all smiling",
+   "view": "16:9, warm light",
+   "right": "Four clearly different headgears",
+   "avoid": "Labelling the children by state in the picture"
+  },
+  {
+   "n": 7,
+   "kind": "SCN",
+   "topic": "5.7",
+   "use": "Shows instruments and dance",
+   "shows": "A drum, a flute, a sitar and a clay pot on a floor, with a dancer in the corner",
+   "view": "16:9, indoor light",
+   "right": "Each instrument drawn so it can be told apart",
+   "avoid": "Brand names on instruments"
   }
  ]
 }

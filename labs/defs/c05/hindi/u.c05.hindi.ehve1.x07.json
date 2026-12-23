@@ -1,459 +1,516 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.x07",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "होली आई, होली आई",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
+ "chapter_key": "u.c05.hindi.ehve1.x07",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "होली आई, होली आई",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve104.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "The poem: what Holi brings to fields and lanes",
+    "hi": "कविता: होली खेतों और गलियों में क्या लाती है"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x07-poem"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "The poem's words",
+    "hi": "कविता के शब्द"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x07-words"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "Say the poem in your own words, and read it with feeling",
+    "hi": "कविता अपने शब्दों में कहो और भाव से पढ़ो"
+   },
+   "labs": [],
+   "why_no_lab": {
+    "en": "This topic is spoken and written work: the child says what Holi brings in their own words and reads the poem aloud with the rhythm of its refrain, so there is nothing to press.",
+    "hi": "यह टॉपिक बोलने और लिखने का काम है: बच्चा अपने शब्दों में कहता है कि होली क्या लाती है और कविता को उसकी टेक के साथ भाव से पढ़ता है, इसलिए दबाने के लिए कुछ नहीं है।"
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-x07-poem",
+   "topic": "1",
+   "template": "phagun",
+   "title": {
+    "en": "What Holi brought",
+    "hi": "होली क्या लाई"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "things": [
+     {
+      "id": "sona",
+      "label": {
+       "en": "gold",
+       "hi": "सोना"
+      },
+      "place": "field",
+      "art": "wheat"
+     },
+     {
+      "id": "sarson",
+      "label": {
+       "en": "mustard",
+       "hi": "सरसों फूली"
+      },
+      "place": "field",
+      "art": "mustard"
+     },
+     {
+      "id": "gehun",
+      "label": {
+       "en": "wheat",
+       "hi": "गेहूँ लहका"
+      },
+      "place": "field",
+      "art": "gehun"
+     },
+     {
+      "id": "amrai",
+      "label": {
+       "en": "the mango grove",
+       "hi": "अमराई"
+      },
+      "place": "grove",
+      "art": "mango"
+     },
+     {
+      "id": "koyal",
+      "label": {
+       "en": "the koel calling",
+       "hi": "कोयल कुहकी"
+      },
+      "place": "grove",
+      "art": "koel"
+     },
+     {
+      "id": "bhaura",
+      "label": {
+       "en": "bees humming",
+       "hi": "गूँजे भौंरे"
+      },
+      "place": "grove",
+      "art": "bee"
+     },
+     {
+      "id": "tesu",
+      "label": {
+       "en": "the tesu flowering",
+       "hi": "टेसू फूला"
+      },
+      "place": "grove",
+      "art": "tesu"
+     },
+     {
+      "id": "manjira",
+      "label": {
+       "en": "manjiras ringing",
+       "hi": "मंजीरे खनके"
+      },
+      "place": "lane",
+      "art": "manjira"
+     },
+     {
+      "id": "dholak",
+      "label": {
+       "en": "the dholak beating",
+       "hi": "ढोलक ठनकी"
+      },
+      "place": "lane",
+      "art": "dholak"
+     },
+     {
+      "id": "holika",
+      "label": {
+       "en": "the holika fire",
+       "hi": "होलिका जली"
+      },
+      "place": "lane",
+      "art": "fire"
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "1",
-      "title": "Poem: what Holi brings to fields and lanes",
-      "labs": [
-        "c05-hindi-ehve1-x07-spring"
-      ],
-      "why_no_lab": null
+     "kind": "predict",
+     "say": {
+      "en": "The poem says the fields have brought gold. What is the gold?",
+      "hi": "कविता कहती है खेतों ने सोना लाया। सोना क्या है?"
+     },
+     "options": [
+      {
+       "id": "field",
+       "en": "The ripe wheat and mustard",
+       "hi": "पकी गेहूँ और सरसों"
+      },
+      {
+       "id": "coin",
+       "en": "Coins",
+       "hi": "सिक्के"
+      }
+     ],
+     "answer": "field"
     },
     {
-      "n": "2",
-      "title": "Words of the poem",
-      "labs": [
-        "c05-hindi-ehve1-x07-words"
-      ],
-      "why_no_lab": null
-    }
-  ],
-  "labs": [
+     "kind": "do",
+     "target": "thing:sona",
+     "expect": "carried:right",
+     "say": {
+      "en": "Carry the gold of the fields to the fields.",
+      "hi": "खेतों का सोना खेतों तक पहुँचाओ।"
+     }
+    },
     {
-      "id": "c05-hindi-ehve1-x07-spring",
-      "topic": "1",
-      "template": "sort",
-      "title": {
-        "en": "Where Holi shows itself",
-        "hi": "होली कहाँ-कहाँ दिखती है"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "wild",
-            "label": {
-              "en": "Fields and forest",
-              "hi": "खेत और जंगल"
-            }
-          },
-          {
-            "id": "lane",
-            "label": {
-              "en": "Courtyards and lanes",
-              "hi": "आँगन और गलियाँ"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "mustard",
-            "text": {
-              "en": "Mustard in flower",
-              "hi": "सरसों का फूलना"
-            },
-            "bin": "wild",
-            "why": {
-              "en": "Yellow mustard flowers cover the fields in spring.",
-              "hi": "वसंत में खेतों में पीली सरसों फूलती है।"
-            }
-          },
-          {
-            "id": "wheat",
-            "text": {
-              "en": "Wheat swaying",
-              "hi": "गेहूँ का लहलहाना"
-            },
-            "bin": "wild",
-            "why": {
-              "en": "Wheat stalks sway in the fields.",
-              "hi": "खेतों में गेहूँ की बालियाँ लहराती हैं।"
-            }
-          },
-          {
-            "id": "koel",
-            "text": {
-              "en": "Koel calling",
-              "hi": "कोयल का कुहकना"
-            },
-            "bin": "wild",
-            "why": {
-              "en": "The koel sings in the trees of the grove and forest.",
-              "hi": "कोयल बाग और जंगल के पेड़ों पर कूकती है।"
-            }
-          },
-          {
-            "id": "tesu",
-            "text": {
-              "en": "Flame-of-the-forest flowers",
-              "hi": "जंगल में टेसू का खिलना"
-            },
-            "bin": "wild",
-            "why": {
-              "en": "Red tesu flowers bloom in the forest.",
-              "hi": "जंगल में लाल टेसू के फूल खिलते हैं।"
-            }
-          },
-          {
-            "id": "dhol",
-            "text": {
-              "en": "Dholak beating",
-              "hi": "ढोलक का बजना"
-            },
-            "bin": "lane",
-            "why": {
-              "en": "The dholak plays in the lanes and courtyards.",
-              "hi": "ढोलक गलियों और आँगनों में बजती है।"
-            }
-          },
-          {
-            "id": "manji",
-            "text": {
-              "en": "Small cymbals ringing",
-              "hi": "मंजीरों का खनकना"
-            },
-            "bin": "lane",
-            "why": {
-              "en": "Manjeeras ring in the courtyards.",
-              "hi": "मंजीरे आँगन में खनकते हैं।"
-            }
-          },
-          {
-            "id": "phag",
-            "text": {
-              "en": "Singing Phag songs",
-              "hi": "फागें गाना"
-            },
-            "bin": "lane",
-            "why": {
-              "en": "Phag songs are sung lane after lane.",
-              "hi": "गली-गली में फागें गाई जाती हैं।"
-            }
-          },
-          {
-            "id": "holika",
-            "text": {
-              "en": "Holika burning at crossroads",
-              "hi": "चौराहे पर होलिका जलना"
-            },
-            "bin": "lane",
-            "why": {
-              "en": "The Holika fire is lit where people gather.",
-              "hi": "होलिका वहाँ जलती है जहाँ लोग इकट्ठे होते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
+     "kind": "do",
+     "target": "thing:sarson",
+     "expect": "carried:right",
+     "say": {
+      "en": "Now the mustard in flower.",
+      "hi": "अब खिली सरसों।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:koyal",
+     "expect": "carried:right",
+     "say": {
+      "en": "The koel calls. Where does it belong?",
+      "hi": "कोयल बोलती है। वह कहाँ की है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:tesu",
+     "expect": "carried:right",
+     "say": {
+      "en": "Now the tesu in flower.",
+      "hi": "अब खिला टेसू।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:manjira",
+     "expect": "carried:right",
+     "say": {
+      "en": "The manjiras ring. Which place?",
+      "hi": "मंजीरे खनके। कौन-सी जगह?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:holika",
+     "expect": "carried:right",
+     "say": {
+      "en": "And the holika fire at the crossing.",
+      "hi": "और चौराहे पर जली होलिका।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these does the poem put in the grove, not in the fields?",
+        "hi": "कविता इनमें से किसे बाग़-जंगल में रखती है, खेतों में नहीं?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "card:mustard",
-          "expect": "placed:mustard",
-          "say": {
-            "en": "Tap the mustard card and put it where it belongs.",
-            "hi": "सरसों का कार्ड चुनो और उसकी सही जगह पर रखो।"
-          }
+         "en": "The tesu tree",
+         "hi": "टेसू का पेड़"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "Where will you hear the dholak?",
-            "hi": "ढोलक कहाँ सुनाई देगी?"
-          },
-          "options": [
-            {
-              "id": "lane",
-              "en": "In courtyards and lanes",
-              "hi": "आँगन और गलियों में"
-            },
-            {
-              "id": "field",
-              "en": "Deep in the forest",
-              "hi": "घने जंगल में"
-            }
-          ],
-          "answer": "lane"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Sort all the cards and press Check.",
-            "hi": "सारे कार्ड छाँटो और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The poem shows Holi coming in two ways: the land dresses up (mustard, wheat, koel, tesu) and people celebrate (drums, songs, fire). Spring and festival arrive together.",
-            "hi": "कविता में होली दो रूपों में आती है: धरती सजती है (सरसों, गेहूँ, कोयल, टेसू) और लोग उत्सव मनाते हैं (ढोलक, गीत, होलिका)। वसंत और त्योहार साथ-साथ आते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which of these is a sign of spring in nature?",
-                "hi": "इनमें से प्रकृति में वसंत का संकेत कौन-सा है?"
-              },
-              "options": [
-                {
-                  "en": "Mustard flowering",
-                  "hi": "सरसों का फूलना"
-                },
-                {
-                  "en": "Dholak beating",
-                  "hi": "ढोलक बजना"
-                },
-                {
-                  "en": "Singing Phag",
-                  "hi": "फागें गाना"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Mustard flowering in the field is nature itself dressing up.",
-                "hi": "खेत में सरसों का फूलना प्रकृति का अपना सजना है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The dholak is played by people.",
-                  "hi": "ढोलक लोग बजाते हैं।"
-                },
-                {
-                  "en": "Phag songs are sung by people.",
-                  "hi": "फागें लोग गाते हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Say two lines of your own about spring near your home.",
-            "hi": "अपने घर के आसपास वसंत पर अपनी दो पंक्तियाँ बोलो।"
-          }
+         "en": "The mustard",
+         "hi": "सरसों"
         }
-      ]
-    },
-    {
-      "id": "c05-hindi-ehve1-x07-words",
-      "topic": "2",
-      "template": "reader",
-      "title": {
-        "en": "Holi poem words",
-        "hi": "होली की कविता के शब्द"
-      },
-      "minutes": 4,
-      "level": "core",
-      "config": {
-        "mode": "vocab",
-        "lang": "hi",
-        "passage": {
-          "title": {
-            "en": "Spring and Holi",
-            "hi": "वसंत और होली"
-          },
-          "lines": [
-            "होली आते ही खेतों में सरसों फूल उठी।",
-            "आम की अमराई महक उठी और जंगल में टेसू खिल गया।",
-            "आँगनों में ढोलक के साथ मंजीरे बजने लगे।",
-            "गली-गली में लोग फागें गाने लगे।"
-          ]
-        },
-        "words": [
-          {
-            "w": "अमराई",
-            "meaning": {
-              "en": "a grove of mango trees",
-              "hi": "आम के पेड़ों का बाग"
-            }
-          },
-          {
-            "w": "टेसू",
-            "meaning": {
-              "en": "a tree with bright red-orange flowers",
-              "hi": "चटक लाल-नारंगी फूलों वाला पेड़"
-            }
-          },
-          {
-            "w": "मंजीरे",
-            "meaning": {
-              "en": "small brass cymbals played with songs",
-              "hi": "गीत के साथ बजने वाली छोटी पीतल की झाँझें"
-            }
-          },
-          {
-            "w": "फागें",
-            "meaning": {
-              "en": "folk songs sung at Holi",
-              "hi": "होली पर गाए जाने वाले लोकगीत"
-            }
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 0,
+       "why": {
+        "en": "सरसों फूली and गेहूँ लहका are in the fields; टेसू flowers in the forest.",
+        "hi": "सरसों फूली और गेहूँ लहका खेतों में हैं; टेसू जंगल में खिलता है।"
+       },
+       "wrong": [
+        "",
         {
-          "kind": "do",
-          "target": "play",
-          "expect": "played",
-          "say": {
-            "en": "Press Play to hear the lines.",
-            "hi": "पंक्तियाँ सुनने के लिए चलाओ दबाओ।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "word:अमराई",
-          "expect": "found:अमराई",
-          "say": {
-            "en": "Tap अमराई to learn its meaning.",
-            "hi": "अमराई पर टैप करके उसका अर्थ जानो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "What is फाग?",
-            "hi": "फाग क्या है?"
-          },
-          "options": [
-            {
-              "id": "song",
-              "en": "A Holi song",
-              "hi": "होली का लोकगीत"
-            },
-            {
-              "id": "tree",
-              "en": "A mango tree",
-              "hi": "आम का पेड़"
-            }
-          ],
-          "answer": "song"
-        },
-        {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Answer the word question.",
-            "hi": "शब्द वाले प्रश्न का उत्तर दो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Many poem words belong to village life. अमराई is a mango grove, टेसू is a bright flower of the forest, मंजीरे are small brass cymbals and फागें are Holi folk songs. They help you see the festival.",
-            "hi": "कविता के कई शब्द गाँव के जीवन से आते हैं। अमराई आम का बाग है, टेसू जंगल का चटक फूल है, मंजीरे छोटी पीतल की झाँझें हैं और फागें होली के लोकगीत हैं। इनसे त्योहार आँखों के सामने आ जाता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "What are मंजीरे?",
-                "hi": "मंजीरे क्या हैं?"
-              },
-              "options": [
-                {
-                  "en": "Small brass cymbals",
-                  "hi": "छोटी पीतल की झाँझें"
-                },
-                {
-                  "en": "Mango groves",
-                  "hi": "आम के बाग"
-                },
-                {
-                  "en": "Holi songs",
-                  "hi": "होली के गीत"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Manjeeras are small brass cymbals played with songs.",
-                "hi": "मंजीरे गीतों के साथ बजने वाली छोटी पीतल की झाँझें हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "That is अमराई.",
-                  "hi": "वह अमराई है।"
-                },
-                {
-                  "en": "Those are फागें.",
-                  "hi": "वे फागें हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Find one more word from a folk song at home and ask its meaning.",
-            "hi": "घर में किसी लोकगीत का एक और शब्द ढूँढो और उसका अर्थ पूछो।"
-          }
+         "en": "Mustard is a field crop, named with the wheat.",
+         "hi": "सरसों खेत की फ़सल है, गेहूँ के साथ गिनाई गई है।"
         }
-      ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem moves from the fields to the grove to the lane. Each place brings its own thing, and the refrain comes back after every two lines to say it again: Holi has come.",
+      "hi": "कविता खेतों से बाग़-जंगल और फिर गली तक चलती है। हर जगह अपनी चीज़ लाती है, और हर दो पंक्तियों के बाद टेक फिर आती है: होली आई।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Carry the rest in any order and watch where each one settles.",
+      "hi": "बाक़ी चीज़ें किसी भी क्रम में पहुँचाओ और देखो कौन कहाँ बैठती है।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-x07-words",
+   "topic": "2",
+   "template": "chhaan",
+   "title": {
+    "en": "Find the word on the board",
+    "hi": "तख़्ती पर शब्द ढूँढ़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "lines": [
+     {
+      "id": "l1",
+      "text": "खेतों में लाई है सोना",
+      "ask": {
+       "en": "Which word tells you the fields turned gold?",
+       "hi": "कौन-सा शब्द बताता है कि खेत सोने जैसे हो गए?"
+      },
+      "answer": 4,
+      "why": {
+       "en": "सोना is the gold the poem says has come to the fields.",
+       "hi": "सोना वही सुनहरापन है जो कविता कहती है खेतों में आया।"
+      }
+     },
+     {
+      "id": "l2",
+      "text": "कोयल कुहकी गूँजे भौंरे",
+      "ask": {
+       "en": "Which word is the bird?",
+       "hi": "कौन-सा शब्द पक्षी है?"
+      },
+      "answer": 0,
+      "why": {
+       "en": "कोयल is the bird that calls; भौंरा is the bee that hums.",
+       "hi": "कोयल वह पक्षी है जो बोलती है; भौंरा वह कीट है जो गूँजता है।"
+      }
+     },
+     {
+      "id": "l3",
+      "text": "फूल गया टेसू जंगल में",
+      "ask": {
+       "en": "Which word names the tree in flower?",
+       "hi": "कौन-सा शब्द खिलते पेड़ का नाम है?"
+      },
+      "answer": 2,
+      "why": {
+       "en": "टेसू is the tree that flowers red in the forest.",
+       "hi": "टेसू वह पेड़ है जो जंगल में लाल फूलों से खिल जाता है।"
+      }
+     },
+     {
+      "id": "l4",
+      "text": "जली होलिका चौराहों पर",
+      "ask": {
+       "en": "Which word is the fire?",
+       "hi": "कौन-सा शब्द आग है?"
+      },
+      "answer": 1,
+      "why": {
+       "en": "होलिका is the fire burnt at the crossings.",
+       "hi": "होलिका वह आग है जो चौराहों पर जलाई जाती है।"
+      }
+     },
+     {
+      "id": "l5",
+      "text": "बालक बूढ़े सब उछाह में",
+      "ask": {
+       "en": "Which word means everyone, the young and the old?",
+       "hi": "कौन-सा शब्द बताता है कि सब, छोटे और बड़े?"
+      },
+      "answer": 0,
+      "why": {
+       "en": "बालक means the children, and the line puts them with the old.",
+       "hi": "बालक का मतलब बच्चे हैं, और पंक्ति उन्हें बूढ़ों के साथ रखती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the poem: a mustard field in spring",
-      "shows": "A flowering yellow mustard field beside a wheat field, mango trees behind",
-      "view": "Wide 16:9, morning light",
-      "right": "Mustard yellow and wheat green clearly different",
-      "avoid": "People"
+     "kind": "predict",
+     "say": {
+      "en": "In 'खेतों में लाई है सोना', which word is the thing Holi brought?",
+      "hi": "‘खेतों में लाई है सोना’ में होली क्या लाई, वह कौन-सा शब्द है?"
+     },
+     "options": [
+      {
+       "id": "sona",
+       "en": "सोना",
+       "hi": "सोना"
+      },
+      {
+       "id": "khet",
+       "en": "खेतों",
+       "hi": "खेतों"
+      }
+     ],
+     "answer": "sona"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort cards: dholak and manjeera",
-      "shows": "A dholak drum and a pair of brass manjeera cymbals",
-      "view": "Front view cut-outs",
-      "right": "Real Indian instruments"
+     "kind": "do",
+     "target": "word:4",
+     "expect": "found:right",
+     "say": {
+      "en": "Tap सोना on the board.",
+      "hi": "तख़्ती पर सोना छुओ।"
+     }
     },
     {
-      "n": 3,
-      "kind": "OBJ",
-      "topic": "2",
-      "use": "Vocab: tesu flowers",
-      "shows": "A branch of tesu (flame of the forest) with red-orange flowers",
-      "view": "Close view, soft background",
-      "right": "Curved flower shape like a parrot's beak"
+     "kind": "do",
+     "target": "word:0",
+     "expect": "found:right",
+     "say": {
+      "en": "Now the line about the koel.",
+      "hi": "अब कोयल वाली पंक्ति।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sort card: Holika bonfire at a crossroad",
-      "shows": "A small bonfire at a village crossroad at dusk, villagers far away",
-      "view": "Wide, safe distance",
-      "right": "Distant figures only, no children near the flame",
-      "avoid": "Children close to the fire"
+     "kind": "do",
+     "target": "word:2",
+     "expect": "found:right",
+     "say": {
+      "en": "Now the line about the tesu.",
+      "hi": "अब टेसू वाली पंक्ति।"
+     }
     },
     {
-      "n": 5,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Vocab: a mango grove",
-      "shows": "Rows of mango trees in bloom",
-      "view": "Wide, low sun",
-      "right": "Real mango blossoms"
+     "kind": "do",
+     "target": "word:1",
+     "expect": "found:right",
+     "say": {
+      "en": "Now the line about the holika fire.",
+      "hi": "अब होलिका वाली पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:0",
+     "expect": "found:right",
+     "say": {
+      "en": "Last line: who is in the joy?",
+      "hi": "आख़िरी पंक्ति: उछाह में कौन है?"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In 'कोयल कुहकी गूँजे भौंरे', which word is a sound, not a bird?",
+        "hi": "‘कोयल कुहकी गूँजे भौंरे’ में कौन-सा शब्द आवाज़ है, पक्षी नहीं?"
+       },
+       "options": [
+        {
+         "en": "गूँजे",
+         "hi": "गूँजे"
+        },
+        {
+         "en": "कोयल",
+         "hi": "कोयल"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "गूँजे is the humming sound the bees make.",
+        "hi": "गूँजे वह गुनगुनाहट है जो भौंरे करते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "कोयल is the bird itself.",
+         "hi": "कोयल ख़ुद पक्षी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every question here is answered by one word already in the line. Reading the whole line is what tells you which word is doing the work.",
+      "hi": "यहाँ हर सवाल का जवाब पंक्ति में पहले से मौजूद एक शब्द है। पूरी पंक्ति पढ़ने से पता चलता है कि काम कौन-सा शब्द कर रहा है।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go back and read each line aloud with the word you found.",
+      "hi": "लौटकर हर पंक्ति उस शब्द के साथ ज़ोर से पढ़ो जो तुमने ढूँढ़ा।"
+     }
     }
-  ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the poem: a mustard field in spring",
+   "shows": "A flowering yellow mustard field beside a wheat field, mango trees behind",
+   "view": "Wide 16:9, morning light",
+   "right": "Mustard yellow and wheat green clearly different",
+   "avoid": "People"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sort cards: dholak and manjeera",
+   "shows": "A dholak drum and a pair of brass manjeera cymbals",
+   "view": "Front view cut-outs",
+   "right": "Real Indian instruments"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "2",
+   "use": "Vocab: tesu flowers",
+   "shows": "A branch of tesu (flame of the forest) with red-orange flowers",
+   "view": "Close view, soft background",
+   "right": "Curved flower shape like a parrot's beak"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Sort card: Holika bonfire at a crossroad",
+   "shows": "A small bonfire at a village crossroad at dusk, villagers far away",
+   "view": "Wide, safe distance",
+   "right": "Distant figures only, no children near the flame",
+   "avoid": "Children close to the fire"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "2",
+   "use": "Vocab: a mango grove",
+   "shows": "Rows of mango trees in bloom",
+   "view": "Wide, low sun",
+   "right": "Real mango blossoms"
+  }
+ ]
 }

@@ -25,10 +25,11 @@ export const PAGE_WORDS = {
   '/control/content/careers': ['control.careers.', 'fam.career.'],
   '/control/content/hubs': ['fam.class.', 'fam.hub.', 'gs.', 'hubs.'],
   '/control/content/responses': ['control.content.', 'control.prepare.', 'control.queue.', 'fam.subject.'],
+  '/control/content/reports': ['control.queue.block.', 'control.reports.', 'fam.subject.'],
   // The studio shows a chapter as the Family reader does, so it picks the reader's words too.
   '/control/content/studio': [
-    'ai.', 'control.studio.', 'fam.ai.', 'fam.block.', 'fam.check.', 'fam.class.', 'fam.ctest.', 'fam.dataSaver.', 'fam.err.', 'fam.followUp.',
-    'fam.homework.', 'fam.label.', 'fam.model.', 'fam.offline.', 'fam.plan.', 'fam.reader.', 'fam.tutor.', 'fam.understand.', 'fam.video.',
+    'ai.', 'control.studio.', 'fam.ai.', 'fam.block.', 'fam.check.', 'fam.choose.', 'fam.class.', 'fam.ctest.', 'fam.dataSaver.', 'fam.err.', 'fam.followUp.',
+    'fam.homework.', 'fam.label.', 'fam.report.', 'fam.model.', 'fam.offline.', 'fam.plan.', 'fam.reader.', 'fam.tutor.', 'fam.understand.', 'fam.video.',
     'fam.voice.', 'fam.voiceOut.', 'fam.chat.', 'fam.subject.', 'fam.tutors.chattingWith', 'fam.tutors.change', 'fam.board.', 'fam.cite.', 'fam.sim.', 'fam.mdl.', 'fam.quiz.',
     'fam.sketch.', 'fam.draw.', 'fam.photo.', 'fam.timeline.', 'fam.word.', 'fam.lab.', 'fam.elab.', 'fam.solve.', 'fam.media.', 'fam.focus.',
   ],

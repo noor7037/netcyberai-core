@@ -228,28 +228,28 @@
     53: T('Iodised salt gives our body iodine.', 'आयोडीन युक्त नमक हमारे शरीर को आयोडीन देता है।'),
   };
 
-  const band = (v) => (v >= 80 ? T('Very high', 'बहुत अधिक') : v >= 60 ? T('High', 'अधिक') : v >= 40 ? T('Medium', 'मध्यम') : v >= 20 ? T('Low', 'कम') : T('Very low', 'बहुत कम'));
+  const band = (v) => (v >= 80 ? T('Very high', 'बहुत ज़्यादा') : v >= 60 ? T('High', 'ज़्यादा') : v >= 40 ? T('Medium', 'मध्यम') : v >= 20 ? T('Low', 'कम') : T('Very low', 'बहुत कम'));
   const TREND = {
     size: { name: T('Atomic size', 'परमाणु का आकार'), get: (e) => e.r, fmt: (v) => v + ' pm', lo: T('small', 'छोटा'), hi: T('large', 'बड़ा'),
       across: T('gets smaller', 'छोटा होता जाता है'), down: T('gets bigger', 'बड़ा होता जाता है'),
       why: T('Across a period, more protons pull the same shell in tighter. Down a group, each element has one more shell.', 'आवर्त में दाएँ जाने पर प्रोटॉन बढ़ते हैं और वही कोश कसकर खिंचता है। समूह में नीचे जाने पर एक कोश और जुड़ जाता है।'),
-      note: T('Size here is the covalent radius. Noble gases are grey: their sizes are measured another way and cannot be compared fairly.', 'यहाँ आकार सहसंयोजक त्रिज्या है। उत्कृष्ट गैसें धूसर हैं: उनका आकार दूसरी विधि से मापा जाता है, इसलिए तुलना ठीक नहीं।') },
-    metallic: { name: T('Metallic character', 'धात्विक गुण'), get: (e) => e.met, fmt: (v) => api0t(band(v)), lo: T('weak', 'कम'), hi: T('strong', 'अधिक'),
+      note: T('Size here is the covalent radius. Noble gases are grey: their sizes are measured another way and cannot be compared fairly.', 'यहाँ आकार सहसंयोजक त्रिज्या है। उत्कृष्ट गैसें भूरे रंग में हैं: उनका आकार दूसरी विधि से मापा जाता है, इसलिए तुलना ठीक नहीं।') },
+    metallic: { name: T('Metallic character', 'धात्विक गुण'), get: (e) => e.met, fmt: (v) => api0t(band(v)), lo: T('weak', 'कम'), hi: T('strong', 'ज़्यादा'),
       across: T('gets weaker', 'घटता जाता है'), down: T('gets stronger', 'बढ़ता जाता है'),
       why: T('Metals lose electrons easily. Atoms on the left have few outer electrons to lose; atoms lower down hold them more loosely.', 'धातुएँ इलेक्ट्रॉन आसानी से त्यागती हैं। बाईं ओर के परमाणुओं में त्यागने को कम इलेक्ट्रॉन होते हैं; नीचे के परमाणु उन्हें ढीला पकड़ते हैं।'),
-      note: T('This is a teaching scale from very low to very high, not a measured number.', 'यह बहुत कम से बहुत अधिक तक की सीखने की पैमाना-रेखा है, मापा हुआ अंक नहीं।') },
-    electronegativity: { name: T('Electronegativity', 'विद्युत ऋणात्मकता'), get: (e) => e.en, fmt: (v) => v.toFixed(2), lo: T('low', 'कम'), hi: T('high', 'अधिक'),
+      note: T('This is a teaching scale from very low to very high, not a measured number.', 'यह बहुत कम से बहुत ज़्यादा तक की सीखने की पैमाना-रेखा है, मापा हुआ अंक नहीं।') },
+    electronegativity: { name: T('Electronegativity', 'विद्युत ऋणात्मकता'), get: (e) => e.en, fmt: (v) => v.toFixed(2), lo: T('low', 'कम'), hi: T('high', 'ज़्यादा'),
       across: T('gets higher', 'बढ़ती जाती है'), down: T('gets lower', 'घटती जाती है'),
-      why: T('A small atom with many protons pulls shared electrons hard. Fluorine is the strongest puller.', 'अधिक प्रोटॉन वाला छोटा परमाणु साझे इलेक्ट्रॉनों को ज़ोर से खींचता है। फ़्लुओरीन सबसे ज़ोर से खींचता है।'),
-      note: T('Pauling scale. Helium, neon and argon have no value, so they are grey.', 'पॉलिंग पैमाना। हीलियम, नियॉन और आर्गन का मान नहीं है, इसलिए वे धूसर हैं।') },
-    ionisation: { name: T('Ionisation energy', 'आयनन ऊर्जा'), get: (e) => e.ie, fmt: (v) => v + ' kJ/mol', lo: T('low', 'कम'), hi: T('high', 'अधिक'),
+      why: T('A small atom with many protons pulls shared electrons hard. Fluorine is the strongest puller.', 'ज़्यादा प्रोटॉन वाला छोटा परमाणु साझे इलेक्ट्रॉनों को ज़ोर से खींचता है। फ़्लुओरीन सबसे ज़ोर से खींचता है।'),
+      note: T('Pauling scale. Helium, neon and argon have no value, so they are grey.', 'पॉलिंग पैमाना। हीलियम, नियॉन और आर्गन का मान नहीं है, इसलिए वे भूरे दिखते हैं।') },
+    ionisation: { name: T('Ionisation energy', 'आयनन ऊर्जा'), get: (e) => e.ie, fmt: (v) => v + ' kJ/mol', lo: T('low', 'कम'), hi: T('high', 'ज़्यादा'),
       across: T('rises (with small dips)', 'बढ़ती है (छोटी गिरावटों के साथ)'), down: T('falls', 'घटती जाती है'),
-      why: T('It is the energy to remove the outermost electron. It is harder in a small atom, easier in a big one.', 'यह सबसे बाहरी इलेक्ट्रॉन निकालने की ऊर्जा है। छोटे परमाणु में यह कठिन है, बड़े में आसान।'),
+      why: T('It is the energy to remove the outermost electron. It is harder in a small atom, easier in a big one.', 'यह सबसे बाहरी इलेक्ट्रॉन निकालने की ऊर्जा है। छोटे परमाणु में यह मुश्किल है, बड़े में आसान।'),
       note: T('First ionisation energy. Small dips: Be to B, and N to O, because of how the electrons are arranged.', 'पहली आयनन ऊर्जा। छोटी गिरावट: Be से B और N से O पर, इलेक्ट्रॉनों की व्यवस्था के कारण।') },
     valency: { name: T('Valency', 'संयोजकता'), get: (e) => e.val, fmt: (v) => String(v), lo: T('0', '0'), hi: T('4', '4'),
       across: T('goes 1, 2, 3, 4, 3, 2, 1, 0', '1, 2, 3, 4, 3, 2, 1, 0 होती है'), down: T('stays the same in a group', 'समूह में वही रहती है'),
       why: T('Valency is how many electrons an atom gains, loses or shares to get a full outer shell.', 'संयोजकता वह संख्या है जितने इलेक्ट्रॉन परमाणु पूरा बाहरी कोश पाने के लिए लेता, देता या साझा करता है।'),
-      note: T('Transition elements show several valencies, so they are grey.', 'संक्रमण तत्व कई संयोजकताएँ दिखाते हैं, इसलिए वे धूसर हैं।') },
+      note: T('Transition elements show several valencies, so they are grey.', 'संक्रमण तत्व कई संयोजकताएँ दिखाते हैं, इसलिए वे भूरे दिखते हैं।') },
   };
   let api0t = (x) => L.tx(x, 'en');
 
@@ -292,8 +292,8 @@
   const GAPS = {
     Sc: { eka: T('eka-boron', 'एका-बोरॉन'), ek: T('eka-B', 'एका-B'), year: 1879, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '44', '44.96'], [T('Oxide', 'ऑक्साइड'), 'Eb₂O₃', 'Sc₂O₃']], sentence: T('He said an unknown metal sits below boron, with mass about 44 and an oxide Eb₂O₃. Scandium was found in 1879, and fits.', 'उसने कहा कि बोरॉन के नीचे एक अज्ञात धातु है, जिसका द्रव्यमान लगभग 44 और ऑक्साइड Eb₂O₃ होगा। 1879 में स्कैंडियम मिला, और वह मेल खाता है।') },
     Ga: { eka: T('eka-aluminium', 'एका-ऐलुमिनियम'), ek: T('eka-Al', 'एका-Al'), year: 1875, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '68', '69.72'], [T('Density (g/cm³)', 'घनत्व (g/cm³)'), '5.9', '5.91'], [T('Oxide', 'ऑक्साइड'), 'Ea₂O₃', 'Ga₂O₃']], sentence: T('He said a metal below aluminium would be dense and melt easily. Gallium was found in 1875, and melts in your hand.', 'उसने कहा कि ऐलुमिनियम के नीचे की धातु भारी होगी और आसानी से पिघलेगी। 1875 में गैलियम मिला, जो हथेली की गर्मी से पिघल जाता है।') },
-    Ge: { eka: T('eka-silicon', 'एका-सिलिकॉन'), ek: T('eka-Si', 'एका-Si'), year: 1886, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '72', '72.63'], [T('Density (g/cm³)', 'घनत्व (g/cm³)'), '5.5', '5.32'], [T('Oxide', 'ऑक्साइड'), 'EsO₂', 'GeO₂']], sentence: T('He described a grey element below silicon with valency 4. Germanium, found in 1886, matched closely.', 'उसने सिलिकॉन के नीचे के एक धूसर तत्व का वर्णन किया, जिसकी संयोजकता 4 है। 1886 में मिला जर्मेनियम लगभग ठीक मेल खाया।') },
-    Tc: { eka: T('eka-manganese', 'एका-मैंगनीज़'), ek: T('eka-Mn', 'एका-Mn'), year: 1937, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '100', '98']], sentence: T('He left a gap below manganese. Technetium, the first element made by people in a laboratory, filled it in 1937.', 'उसने मैंगनीज़ के नीचे जगह खाली छोड़ी। 1937 में टेक्नीशियम ने उसे भरा, जो प्रयोगशाला में मनुष्यों द्वारा बनाया गया पहला तत्व है।') },
+    Ge: { eka: T('eka-silicon', 'एका-सिलिकॉन'), ek: T('eka-Si', 'एका-Si'), year: 1886, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '72', '72.63'], [T('Density (g/cm³)', 'घनत्व (g/cm³)'), '5.5', '5.32'], [T('Oxide', 'ऑक्साइड'), 'EsO₂', 'GeO₂']], sentence: T('He described a grey element below silicon with valency 4. Germanium, found in 1886, matched closely.', 'उसने सिलिकॉन के नीचे के एक भूरे तत्व का वर्णन किया, जिसकी संयोजकता 4 है। 1886 में मिला जर्मेनियम लगभग ठीक मेल खाया।') },
+    Tc: { eka: T('eka-manganese', 'एका-मैंगनीज़'), ek: T('eka-Mn', 'एका-Mn'), year: 1937, rows: [[T('Atomic mass', 'परमाणु द्रव्यमान'), '100', '98']], sentence: T('He left a gap below manganese. Technetium, the first element made by people in a laboratory, filled it in 1937.', 'उसने मैंगनीज़ के नीचे जगह खाली छोड़ी। 1937 में टेक्नीशियम ने उसे भरा, जो प्रयोग कक्ष में मनुष्यों से बनाया गया पहला तत्व है।') },
   };
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
@@ -463,7 +463,7 @@
       const picker = `<div class="pt-chips" role="group" aria-label="${esc(t(T('Triads', 'त्रिक')))}">${TRIADS.map((x, i) => `<button type="button" class="pt-chip" data-key="triad:${i + 1}" aria-pressed="${S.triad === i}">${esc(x.syms.join('–'))}</button>`).join('')}</div>`;
       return `<div class="pt-board" style="padding:10px">${picker}${tilesFor(tr.syms)}<div class="pt-line">${lineSVG(a.mass, b.mass, c.mass, S.k == null ? 1 : S.k)}</div></div>
         <p class="pt-live" style="margin-top:10px">(${a.mass} + ${c.mass}) ÷ 2 = <b>${avg.toFixed(2)}</b> ≈ ${esc(b.sym)} ${b.mass} (${esc(t(T('difference', 'अंतर')))} ${diff.toFixed(2)}). ${esc(t(tr.like))}</p>
-        <p class="pt-fact" style="margin:0 2px 6px">${esc(t(T('But there were only a few triads, and many elements fit none. The idea was good but not enough.', 'पर केवल कुछ ही त्रिक थे और बहुत-से तत्व किसी में नहीं बैठते थे। विचार अच्छा था, पर काफ़ी नहीं।')))}</p>${S.sel ? cardHTML() : ''}`;
+        <p class="pt-fact" style="margin:0 2px 6px">${esc(t(T('But there were only a few triads, and many elements fit none. The idea was good but not enough.', 'पर सिर्फ़ कुछ ही त्रिक थे और बहुत-से तत्व किसी में नहीं बैठते थे। विचार अच्छा था, पर काफ़ी नहीं।')))}</p>${S.sel ? cardHTML() : ''}`;
     }
     function nlView() {
       const sel = S.nsel ? NL[S.nsel - 1] : null;

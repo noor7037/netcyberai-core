@@ -17,7 +17,8 @@ import { diskFiles, type Files } from './tutor-context';
 
 type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
 
-// The subjects family.attempts and family.topic_progress keep (their check constraint).
+// The subjects the coach (docs/51) teaches from the books. A child's checked answers are kept in every subject a book
+// has (C648; WA2 opened the tables' check constraint to all of them).
 export const PROGRESS_SUBJECTS = ['mathematics', 'science'] as const;
 const KEY = /^[a-z0-9][a-z0-9._-]{2,119}$/;
 const TOPIC_ID = /^t\d{2}$/;
@@ -54,7 +55,7 @@ export async function readerChapter(book: Book, chapter: BookChapter, files: Fil
 
 type LibraryChild = { board: string; stateCode: string; classLevel: number; schoolBooks?: readonly string[] };
 
-// The child's book for each subject that keeps progress (mathematics, science).
+// The child's book for each subject the coach teaches.
 export function booksOf(child: LibraryChild, books: readonly Book[] = BOOKS): Book[] {
   return PROGRESS_SUBJECTS.map((subject) => bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject, schoolBooks: child.schoolBooks }, books)).filter((b): b is Book => !!b);
 }
@@ -122,14 +123,14 @@ export function scoreCheck(ch: ReaderChapter, topicId: string, answers: readonly
 export type CheckFor = { accountId: string; childId: string; child: LibraryChild & { language: 'en' | 'hi' }; chapterKey: string; topicId: string; answers: readonly CheckAnswer[]; day: string };
 export type CheckResult = { ok: true; topicKey: string; answered: number; correct: number } | { ok: false; reason: 'not_found' | 'bad_request' };
 
-// A check the child finished in the reader: the chapter must be one of the child's books (the book page's own rule), the
-// subject one that keeps progress. Each scored answer is a checked answer (family.attempts, kind 'check'); the topic's
+// A check the child finished in the reader: the chapter must be one of the child's books (the book page's own rule).
+// Each scored answer is a checked answer (family.attempts, kind 'check'); the topic's
 // returns are noted once with the check's outcome, and its progress is recomputed from the answers.
 export async function recordCheck(db: Db, c: CheckFor, files: Files = diskFiles): Promise<CheckResult> {
   const found = bookChapter(c.chapterKey);
   if (!found) return { ok: false, reason: 'not_found' };
   const mine = bookFor({ board: syllabusBoardOf(c.child), classLevel: c.child.classLevel, subject: found.book.subject, schoolBooks: c.child.schoolBooks });
-  if (!mine || mine.id !== found.book.id || !(PROGRESS_SUBJECTS as readonly string[]).includes(found.book.subject)) return { ok: false, reason: 'not_found' };
+  if (!mine || mine.id !== found.book.id) return { ok: false, reason: 'not_found' };
   const topicKey = readerTopicKey(found.chapter.key, c.topicId);
   const ch = topicKey ? await readerChapter(found.book, found.chapter, files) : null;
   const scored = ch ? scoreCheck(ch, c.topicId, c.answers, c.child.language) : null;

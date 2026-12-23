@@ -81,8 +81,9 @@ beforeAll(async () => {
     insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values
       ('${A}', 'study_core', true, 'parent_tap', 'v1'), ('${A}', 'english_programme', true, 'parent_tap', 'v1'),
       ('${B}', 'study_core', true, 'parent_tap', 'v1'), ('${B}', 'english_programme', true, 'parent_tap', 'v1');
+    -- A board with no book and no catalog yet: the plan is empty (C648), so only the tasks beyond it are listed.
     insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code) values
-      ('${KA}', '${A}', 'Meera', 2, 'CBSE', 'hi', 'hi', 'IN-UP'), ('${KA2}', '${A}', 'Neel', 2, 'CBSE', 'en', 'en', 'IN-UP'), ('${KB}', '${B}', 'Kabir', 2, 'CBSE', 'en', 'en', 'IN-RJ');
+      ('${KA}', '${A}', 'Meera', 2, 'CISCE', 'hi', 'hi', 'IN-UP'), ('${KA2}', '${A}', 'Neel', 2, 'CISCE', 'en', 'en', 'IN-UP'), ('${KB}', '${B}', 'Kabir', 2, 'CISCE', 'en', 'en', 'IN-RJ');
     insert into content.english_versions (version_id, track, version_no, status, audience, import_source, import_ref, approved_by, approved_at, released_at)
       values ('${VERSION}', 'b', 1, 'published', 'everyone', 'repository', 'test', 'f9500000-0000-4000-8000-0000000000f1', now(), now());
     insert into content.english_units (version_id, unit_key, position, title_en, title_hi, can_do_en, can_do_hi, pic) values

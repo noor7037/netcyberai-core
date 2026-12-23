@@ -2,12 +2,18 @@
  "chapter_key": "u.c05.evs.eeev1.ch09",
  "class": 5,
  "subject_id": "evs",
- "title": "Rhythms of Nature",
+ "title": {
+  "en": "Rhythms of Nature",
+  "hi": "प्रकृति की लय"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/eeev109.pdf",
  "topics": [
   {
    "n": "9.1",
-   "title": "Changes around us: in minutes, a day, a year and over years",
+   "title": {
+    "en": "Changes around us: in minutes, a day, a year and over years",
+    "hi": "हमारे आस-पास के बदलाव: मिनटों में, एक दिन में, एक साल में और सालों में"
+   },
    "labs": [
     "c5-evs-eeev1-ch09-changes"
    ],
@@ -15,242 +21,162 @@
   },
   {
    "n": "9.2",
-   "title": "Changes around us in a day: day and night",
+   "title": {
+    "en": "Changes around us in a day: day and night",
+    "hi": "एक दिन में बदलाव: दिन और रात"
+   },
    "labs": [
-    "c5-evs-eeev1-ch09-daynight",
-    "c5-evs-eeev1-ch09-sunpath"
+    "c5-evs-eeev1-ch09-daynight"
    ],
    "why_no_lab": null
   },
   {
    "n": "9.3",
-   "title": "Torch and globe demonstration",
-   "labs": [],
-   "why_no_lab": "The torch and globe demonstration is best done with a real globe and torch, and the day and night lab shows the same idea."
+   "title": {
+    "en": "Torch and globe demonstration",
+    "hi": "टॉर्च और ग्लोब का प्रदर्शन"
+   },
+   "labs": [
+    "c5-evs-eeev1-ch09-torchglobe"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "9.4",
-   "title": "Seasons: the six seasons of India",
+   "title": {
+    "en": "Seasons: the six seasons of India",
+    "hi": "मौसम: भारत के छह मौसम"
+   },
    "labs": [
-    "c5-evs-eeev1-ch09-seasons",
-    "c5-evs-eeev1-ch09-orbit"
+    "c5-evs-eeev1-ch09-seasons"
    ],
    "why_no_lab": null
   },
   {
    "n": "9.5",
-   "title": "Celebrating seasons: crops and festivals",
+   "title": {
+    "en": "Celebrating seasons: crops and festivals",
+    "hi": "मौसम के त्योहार: फ़सलें और त्योहार"
+   },
    "labs": [
-    "c5-evs-eeev1-ch09-festivals"
+    "c5-evs-eeev1-ch09-harvest"
    ],
    "why_no_lab": null
   },
   {
    "n": "9.6",
-   "title": "Seasons' journal and classroom chart",
-   "labs": [],
-   "why_no_lab": "The journal and the wall chart are made by the class from its own observations, in the notebook and on paper."
+   "title": {
+    "en": "Seasons' journal and classroom chart",
+    "hi": "मौसम की डायरी और कक्षा का चार्ट"
+   },
+   "labs": [
+    "c5-evs-eeev1-ch09-journal"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c5-evs-eeev1-ch09-changes",
    "topic": "9.1",
-   "template": "sort",
+   "template": "ch09clocks",
    "title": {
-    "en": "How fast do things change?",
-    "hi": "चीज़ें कितनी जल्दी बदलती हैं?"
+    "en": "How long did it take?",
+    "hi": "कितनी देर लगी?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "pairs": [
      {
-      "id": "fast",
-      "label": {
-       "en": "In seconds or minutes",
-       "hi": "सेकंड या मिनटों में"
-      }
+      "id": "candle",
+      "change": "candle",
+      "tell": "watch"
      },
      {
-      "id": "day",
-      "label": {
-       "en": "Every day",
-       "hi": "हर दिन"
-      }
-     },
-     {
-      "id": "year",
-      "label": {
-       "en": "Every year",
-       "hi": "हर साल"
-      }
-     },
-     {
-      "id": "long",
-      "label": {
-       "en": "Over many years",
-       "hi": "कई सालों में"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "bubble",
-      "text": {
-       "en": "A soap bubble pops",
-       "hi": "साबुन का बुलबुला फूटता है"
-      },
-      "bin": "fast",
-      "why": {
-       "en": "A bubble lasts only a few seconds.",
-       "hi": "बुलबुला बस कुछ सेकंड टिकता है।"
-      }
-     },
-     {
-      "id": "sunset",
-      "text": {
-       "en": "The sky changes colour at sunset",
-       "hi": "सूर्यास्त पर आसमान का रंग बदलता है"
-      },
-      "bin": "fast",
-      "why": {
-       "en": "The colours change in a few minutes.",
-       "hi": "रंग कुछ ही मिनटों में बदल जाते हैं।"
-      }
-     },
-     {
-      "id": "sunrise",
-      "text": {
-       "en": "The Sun rises and sets",
-       "hi": "सूरज उगता और डूबता है"
-      },
-      "bin": "day",
-      "why": {
-       "en": "This happens once every day.",
-       "hi": "यह रोज़ एक बार होता है।"
-      }
-     },
-     {
-      "id": "night",
-      "text": {
-       "en": "Day turns into night",
-       "hi": "दिन रात में बदलता है"
-      },
-      "bin": "day",
-      "why": {
-       "en": "Day and night follow each other every day.",
-       "hi": "दिन और रात हर दिन एक के बाद एक आते हैं।"
-      }
-     },
-     {
-      "id": "leaves",
-      "text": {
-       "en": "Leaves fall and grow back",
-       "hi": "पत्ते झड़ते हैं और फिर उगते हैं"
-      },
-      "bin": "year",
-      "why": {
-       "en": "Many trees drop their leaves in one season and grow new ones the next, every year.",
-       "hi": "कई पेड़ एक मौसम में पत्ते गिराते और अगले में नए उगाते हैं, हर साल।"
-      }
-     },
-     {
-      "id": "bloom",
-      "text": {
-       "en": "A mango tree flowers",
-       "hi": "आम का पेड़ फूलता है"
-      },
-      "bin": "year",
-      "why": {
-       "en": "Flowers bloom, dry up and bloom again in the same season each year.",
-       "hi": "फूल खिलते, सूखते और हर साल उसी मौसम में फिर खिलते हैं।"
-      }
-     },
-     {
-      "id": "tall",
-      "text": {
-       "en": "A child grows taller",
-       "hi": "बच्चा लंबा होता है"
-      },
-      "bin": "long",
-      "why": {
-       "en": "You grow taller slowly, noticing it over years.",
-       "hi": "तुम धीरे-धीरे लंबे होते हो, जो सालों में दिखता है।"
-      }
+      "id": "shadow",
+      "change": "shadow",
+      "tell": "sundial"
      },
      {
       "id": "tree",
-      "text": {
-       "en": "A sapling grows into a big tree",
-       "hi": "पौधा बढ़कर बड़ा पेड़ बनता है"
-      },
-      "bin": "long",
-      "why": {
-       "en": "A tree takes many years to grow big.",
-       "hi": "पेड़ को बड़ा होने में कई साल लगते हैं।"
-      }
+      "change": "tree",
+      "tell": "calendar"
+     },
+     {
+      "id": "step",
+      "change": "step",
+      "tell": "milestone"
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:bubble",
-     "expect": "correct:bubble",
-     "say": {
-      "en": "Sort the soap bubble.",
-      "hi": "साबुन के बुलबुले को छाँटो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which change repeats every single year?",
-      "hi": "कौन-सा बदलाव हर साल दोहराया जाता है?"
+      "en": "A candle burns down while you eat dinner. Roughly how long is that?",
+      "hi": "खाना खाते समय मोमबत्ती जलकर छोटी हो जाती है। यह लगभग कितनी देर है?"
      },
      "options": [
       {
-       "id": "leaf",
-       "en": "Trees losing and regrowing leaves",
-       "hi": "पेड़ों का पत्ते गिराना और फिर उगाना"
+       "id": "minutes",
+       "en": "A few minutes",
+       "hi": "कुछ मिनट"
       },
       {
-       "id": "pop",
-       "en": "A bubble popping",
-       "hi": "बुलबुले का फूटना"
+       "id": "day",
+       "en": "A whole day",
+       "hi": "पूरा दिन"
       },
       {
-       "id": "cry",
-       "en": "A tap dripping",
-       "hi": "नल का टपकना"
+       "id": "year",
+       "en": "A whole year",
+       "hi": "पूरा साल"
       }
      ],
-     "answer": "leaf"
+     "answer": "minutes"
     },
     {
      "kind": "do",
-     "target": "card:sunrise",
-     "expect": "correct:sunrise",
+     "target": "change:candle",
+     "expect": "shown:candle",
      "say": {
-      "en": "Sort the Sun rising and setting.",
-      "hi": "सूरज के उगने और डूबने को छाँटो।"
+      "en": "Tap the candle and watch it burn down.",
+      "hi": "मोमबत्ती दबाओ और उसे जलकर छोटा होते देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:tree",
-     "expect": "sorted",
+     "target": "tell:watch",
+     "expect": "placed:candle",
      "say": {
-      "en": "Sort all the other changes.",
-      "hi": "बाक़ी सारे बदलाव छाँटो।"
+      "en": "Now tap the thing that measures minutes.",
+      "hi": "अब वह चीज़ दबाओ जो मिनट नापती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "change:tree",
+     "expect": "shown:tree",
+     "say": {
+      "en": "Tap the tree and look at its rings.",
+      "hi": "पेड़ दबाओ और उसके छल्ले देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tell:calendar",
+     "expect": "placed:tree",
+     "say": {
+      "en": "Which teller counts a year? Tap it.",
+      "hi": "कौन सा साल गिनता है? उसे दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Changes are happening all the time. Some take seconds or minutes, like a bubble popping or the sky changing colour at sunset. Some repeat every day, like sunrise and sunset. Some repeat every year, like leaves falling and flowers blooming. And some take many years, like a child growing taller or a sapling becoming a tree.",
-      "hi": "बदलाव हर समय होते रहते हैं। कुछ सेकंडों या मिनटों में होते हैं, जैसे बुलबुले का फूटना या सूर्यास्त पर आसमान का रंग बदलना। कुछ रोज़ दोहराए जाते हैं, जैसे सूर्योदय और सूर्यास्त। कुछ हर साल दोहराए जाते हैं, जैसे पत्ते झड़ना और फूल खिलना। और कुछ में कई साल लगते हैं, जैसे बच्चे का बड़ा होना या पौधे का पेड़ बनना।"
+      "en": "A change can be quick or slow. A candle burns down in minutes, a shadow sweeps round in one day, a tree adds one ring in a year, and a stone step wears hollow only over many years. The time-teller has to match the change.",
+      "hi": "बदलाव जल्दी या धीरे हो सकता है। मोमबत्ती मिनटों में छोटी होती है, छाया एक दिन में घूम जाती है, पेड़ एक साल में एक छल्ला जोड़ता है, और पत्थर की सीढ़ी कई सालों में घिसती है। समय बताने वाली चीज़ बदलाव से मेल खानी चाहिए।"
      }
     },
     {
@@ -258,73 +184,45 @@
      "items": [
       {
        "q": {
-        "en": "Which change repeats every day?",
-        "hi": "कौन-सा बदलाव हर दिन दोहराया जाता है?"
+        "en": "Which change takes about one day?",
+        "hi": "कौन सा बदलाव लगभग एक दिन लेता है?"
        },
        "options": [
         {
-         "en": "Sunrise and sunset",
-         "hi": "सूर्योदय और सूर्यास्त"
+         "en": "The shadow of a stick going round",
+         "hi": "छड़ी की छाया का घूमना"
         },
         {
-         "en": "Leaves falling",
-         "hi": "पत्तों का झड़ना"
+         "en": "A candle burning down",
+         "hi": "मोमबत्ती का जलना"
         },
         {
-         "en": "A child growing up",
-         "hi": "बच्चे का बड़ा होना"
+         "en": "A tree adding a ring",
+         "hi": "पेड़ का छल्ला जोड़ना"
+        },
+        {
+         "en": "A step wearing hollow",
+         "hi": "सीढ़ी का घिसना"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Sun appears to rise and set once every day.",
-        "hi": "सूरज रोज़ एक बार उगता और डूबता दिखता है।"
+        "en": "The shadow goes round once as the Earth turns once, and that is a day.",
+        "hi": "पृथ्वी के एक चक्कर में छाया एक बार घूमती है, और वह एक दिन है।"
        },
        "wrong": [
         "",
         {
-         "en": "Leaves fall once a year in their season.",
-         "hi": "पत्ते अपने मौसम में साल में एक बार झड़ते हैं।"
+         "en": "A candle lasts minutes, not a day.",
+         "hi": "मोमबत्ती मिनटों चलती है, दिन नहीं।"
         },
         {
-         "en": "Growing up takes many years.",
-         "hi": "बड़ा होने में कई साल लगते हैं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which change takes many years?",
-        "hi": "किस बदलाव में कई साल लगते हैं?"
-       },
-       "options": [
-        {
-         "en": "A sapling becoming a tree",
-         "hi": "पौधे का पेड़ बनना"
+         "en": "A ring is a year.",
+         "hi": "छल्ला एक साल है।"
         },
         {
-         "en": "A bubble popping",
-         "hi": "बुलबुले का फूटना"
-        },
-        {
-         "en": "The sky at sunset",
-         "hi": "सूर्यास्त का आसमान"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A tree takes years to grow tall and strong.",
-        "hi": "पेड़ को ऊँचा और मज़बूत होने में सालों लगते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A bubble pops in seconds.",
-         "hi": "बुलबुला सेकंडों में फूट जाता है।"
-        },
-        {
-         "en": "The sunset sky changes in minutes.",
-         "hi": "सूर्यास्त का आसमान मिनटों में बदलता है।"
+         "en": "Worn stone takes many years.",
+         "hi": "घिसा पत्थर कई साल लेता है।"
         }
        ]
       }
@@ -333,8 +231,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write one change that you have seen at home, school and in your neighbourhood this year. How long did each take?",
-      "hi": "इस साल घर, स्कूल और पड़ोस में देखे गए एक-एक बदलाव को लिखो। हर एक में कितना समय लगा?"
+      "en": "Match the other two changes. Then say which of the four you could watch finish in one lesson.",
+      "hi": "बाकी दो बदलाव मिलाओ। फिर बताओ कि चारों में से कौन सा तुम एक पाठ में पूरा होते देख सकते हो।"
      }
     }
    ]
@@ -342,60 +240,83 @@
   {
    "id": "c5-evs-eeev1-ch09-daynight",
    "topic": "9.2",
-   "template": "sky",
+   "template": "ch09daynight",
    "title": {
-    "en": "Why do we have day and night?",
-    "hi": "दिन और रात क्यों होते हैं?"
+    "en": "One day, one window",
+    "hi": "एक दिन, एक खिड़की"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "day-night"
+    "start": "dawn"
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Does the Sun go round the Earth each day, or does the Earth spin?",
-      "hi": "क्या सूरज हर दिन पृथ्वी का चक्कर लगाता है, या पृथ्वी घूमती है?"
+      "en": "At dawn the sun is low. Where does it come from?",
+      "hi": "भोर में सूरज नीचा होता है। वह कहाँ से आता है?"
      },
      "options": [
       {
-       "id": "spin",
-       "en": "The Earth spins",
-       "hi": "पृथ्वी घूमती है"
+       "id": "east",
+       "en": "From the east",
+       "hi": "पूरब से"
       },
       {
-       "id": "sun",
-       "en": "The Sun goes round the Earth",
-       "hi": "सूरज पृथ्वी का चक्कर लगाता है"
+       "id": "west",
+       "en": "From the west",
+       "hi": "पश्चिम से"
+      },
+      {
+       "id": "below",
+       "en": "From under the ground",
+       "hi": "ज़मीन के नीचे से"
       }
      ],
-     "answer": "spin"
+     "answer": "east"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "play",
+     "target": "sun",
+     "expect": "time:noon",
      "say": {
-      "en": "Press Play and watch the Earth turn under the Sun's light.",
-      "hi": "\"चलाओ\" दबाओ और सूरज की रोशनी के नीचे पृथ्वी को घूमते देखो।"
+      "en": "Tap the sun to move the day on to noon.",
+      "hi": "सूरज दबाकर दिन को दोपहर तक बढ़ाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "slider",
-     "expect": "moved",
+     "target": "sun",
+     "expect": "time:evening",
      "say": {
-      "en": "Drag the slider to bring India into the light and then into the dark.",
-      "hi": "स्लाइडर खींचकर भारत को रोशनी में लाओ और फिर अँधेरे में।"
+      "en": "Move it on again, to evening.",
+      "hi": "फिर आगे बढ़ाओ, शाम तक।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sun",
+     "expect": "time:night",
+     "say": {
+      "en": "Once more, to night.",
+      "hi": "एक बार और, रात तक।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "lamp",
+     "expect": "lamp:on",
+     "say": {
+      "en": "Now the room is dark. Light the lamp.",
+      "hi": "अब कमरा अंधेरा है। लैंप जलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Sun stays where it is, and it is the Earth that spins like a top, once in about 24 hours. The side facing the Sun has day, and the side turned away has night. As the Earth turns, the Sun seems to rise in the east and set in the west. It is like turning a globe in front of a torch.",
-      "hi": "सूरज अपनी जगह रहता है और पृथ्वी लट्टू की तरह लगभग 24 घंटे में एक बार घूमती है। जो भाग सूरज की ओर होता है वहाँ दिन होता है और जो भाग दूर होता है वहाँ रात। पृथ्वी घूमती है तो सूरज पूर्व में उगता और पश्चिम में डूबता लगता है। यह टॉर्च के सामने ग्लोब को घुमाने जैसा है।"
+      "en": "The sun seems to travel across the sky from east to west, and the sky, the shadows and the light in a room all follow it. Day is when your side of the Earth faces the sun; night is when it has turned away.",
+      "hi": "सूरज आसमान में पूरब से पश्चिम तक जाता दिखता है, और आसमान, छाया और कमरे की रोशनी सब उसके साथ बदलते हैं। दिन तब होता है जब पृथ्वी का तुम्हारा हिस्सा सूरज की तरफ़ होता है; रात तब जब वह मुड़ जाता है।"
      }
     },
     {
@@ -403,73 +324,45 @@
      "items": [
       {
        "q": {
-        "en": "What makes day and night?",
-        "hi": "दिन और रात किससे होते हैं?"
+        "en": "Why is the shadow of the window bar long at dawn and short at noon?",
+        "hi": "भोर में खिड़की की छड़ की छाया लंबी और दोपहर में छोटी क्यों होती है?"
        },
        "options": [
         {
-         "en": "The Earth spinning",
-         "hi": "पृथ्वी का घूमना"
+         "en": "Because the sun is low at dawn and high at noon",
+         "hi": "क्योंकि भोर में सूरज नीचा और दोपहर में ऊँचा होता है"
         },
         {
-         "en": "The Sun moving round the Earth",
-         "hi": "सूरज का पृथ्वी का चक्कर लगाना"
+         "en": "Because the bar changes size",
+         "hi": "क्योंकि छड़ का आकार बदलता है"
         },
         {
-         "en": "The Moon covering the Sun",
-         "hi": "चाँद का सूरज को ढकना"
+         "en": "Because the room is colder at dawn",
+         "hi": "क्योंकि भोर में कमरा ठंडा होता है"
+        },
+        {
+         "en": "Because shadows are shorter in the morning",
+         "hi": "क्योंकि सुबह छाया छोटी होती है"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The Earth spins, so each place turns towards the Sun and then away from it.",
-        "hi": "पृथ्वी घूमती है, इसलिए हर जगह बारी-बारी से सूरज की ओर और फिर दूर होती है।"
+        "en": "A low sun throws a long shadow; a high sun throws a short one.",
+        "hi": "नीचा सूरज लंबी छाया डालता है; ऊँचा सूरज छोटी।"
        },
        "wrong": [
         "",
         {
-         "en": "The Sun only seems to move. It is the Earth that turns.",
-         "hi": "सूरज बस चलता दिखता है। असल में पृथ्वी घूमती है।"
+         "en": "The bar stays the same size.",
+         "hi": "छड़ का आकार वही रहता है।"
         },
         {
-         "en": "The Moon covering the Sun happens rarely and is an eclipse, not the daily night.",
-         "hi": "चाँद का सूरज को ढकना कभी-कभी होता है और वह ग्रहण है, रोज़ की रात नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "In which direction does the Sun seem to rise?",
-        "hi": "सूरज किस दिशा में उगता दिखता है?"
-       },
-       "options": [
-        {
-         "en": "East",
-         "hi": "पूर्व"
+         "en": "Cold does not change a shadow's length.",
+         "hi": "ठंड से छाया की लंबाई नहीं बदलती।"
         },
         {
-         "en": "West",
-         "hi": "पश्चिम"
-        },
-        {
-         "en": "North",
-         "hi": "उत्तर"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The Sun seems to rise in the east and set in the west.",
-        "hi": "सूरज पूर्व में उगता और पश्चिम में डूबता दिखता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The Sun seems to set in the west.",
-         "hi": "सूरज पश्चिम में डूबता दिखता है।"
-        },
-        {
-         "en": "The Sun does not rise in the north.",
-         "hi": "सूरज उत्तर में नहीं उगता।"
+         "en": "Morning shadows are the long ones.",
+         "hi": "सुबह की छाया लंबी होती है।"
         }
        ]
       }
@@ -478,114 +371,92 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Do the torch and globe activity at home with an adult. Turn the globe slowly and find when India is in the light.",
-      "hi": "किसी बड़े के साथ घर पर टॉर्च और ग्लोब वाला प्रयोग करो। ग्लोब धीरे घुमाओ और देखो कि भारत कब रोशनी में है।"
+      "en": "Go all the way round the day again and watch the lamp: it is only needed at night. Then say what the room would look like at noon if the window faced west.",
+      "hi": "दिन का पूरा चक्कर फिर लगाओ और लैंप देखो: वह सिर्फ़ रात में चाहिए। फिर बताओ, अगर खिड़की पश्चिम की तरफ़ होती तो दोपहर में कमरा कैसा दिखता।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch09-sunpath",
-   "topic": "9.2",
-   "template": "sequence",
+   "id": "c5-evs-eeev1-ch09-torchglobe",
+   "topic": "9.3",
+   "template": "ch09torchglobe",
    "title": {
-    "en": "The Sun's path through a day",
-    "hi": "दिन भर सूरज का सफ़र"
+    "en": "Torch and globe",
+    "hi": "टॉर्च और ग्लोब"
    },
-   "minutes": 4,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "rise",
-      "text": {
-       "en": "Sunrise: the Sun appears in the east",
-       "hi": "सूर्योदय: सूरज पूर्व में दिखता है"
-      }
-     },
-     {
-      "id": "morning",
-      "text": {
-       "en": "Morning: the Sun climbs higher and shadows get shorter",
-       "hi": "सुबह: सूरज ऊपर चढ़ता है और परछाइयाँ छोटी होती हैं"
-      }
-     },
-     {
-      "id": "noon",
-      "text": {
-       "en": "Noon: the Sun is highest and shadows are shortest",
-       "hi": "दोपहर: सूरज सबसे ऊपर होता है और परछाइयाँ सबसे छोटी"
-      }
-     },
-     {
-      "id": "set",
-      "text": {
-       "en": "Sunset: the Sun goes down in the west",
-       "hi": "सूर्यास्त: सूरज पश्चिम में डूब जाता है"
-      }
-     },
-     {
-      "id": "night",
-      "text": {
-       "en": "Night: our side of the Earth faces away from the Sun",
-       "hi": "रात: पृथ्वी का हमारा भाग सूरज से दूर होता है"
-      }
-     }
-    ]
+    "spins": 4
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:rise",
-     "expect": "placed:rise",
-     "say": {
-      "en": "Place the first event of the day.",
-      "hi": "दिन की पहली घटना रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "At noon, will your shadow be long or short?",
-      "hi": "दोपहर में तुम्हारी परछाईं लंबी होगी या छोटी?"
+      "en": "The torch lights one half of the globe. What is the other half?",
+      "hi": "टॉर्च ग्लोब का एक आधा हिस्सा रोशन करती है। दूसरा आधा क्या है?"
      },
      "options": [
       {
-       "id": "short",
-       "en": "Short",
-       "hi": "छोटी"
+       "id": "night",
+       "en": "The night side",
+       "hi": "रात वाला हिस्सा"
       },
       {
-       "id": "long",
-       "en": "Long",
-       "hi": "लंबी"
+       "id": "day",
+       "en": "Also day",
+       "hi": "वह भी दिन"
+      },
+      {
+       "id": "nothing",
+       "en": "Nothing at all",
+       "hi": "कुछ भी नहीं"
       }
      ],
-     "answer": "short"
+     "answer": "night"
     },
     {
      "kind": "do",
-     "target": "item:noon",
-     "expect": "placed:noon",
+     "target": "spin",
+     "expect": "spun:1",
      "say": {
-      "en": "Place noon.",
-      "hi": "दोपहर रखो।"
+      "en": "Turn the globe once.",
+      "hi": "ग्लोब को एक बार घुमाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "spin",
+     "expect": "spun:2",
      "say": {
-      "en": "Put the rest in order, then press Check.",
-      "hi": "बाक़ी क्रम में लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Turn it again and watch the town marker.",
+      "hi": "फिर घुमाओ और कस्बे का निशान देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "torch",
+     "expect": "torch:off",
+     "say": {
+      "en": "Switch the torch off.",
+      "hi": "टॉर्च बंद करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "torch",
+     "expect": "torch:on",
+     "say": {
+      "en": "Switch it on again.",
+      "hi": "उसे फिर जलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "As the Earth turns, the Sun seems to travel across the sky. It rises in the east, climbs until noon and goes down in the west. Shadows are long in the morning and evening, and shortest at noon. After sunset it is night until the Earth turns our side to the Sun again.",
-      "hi": "पृथ्वी घूमती है तो सूरज आसमान में चलता दिखता है। वह पूर्व में उगता है, दोपहर तक चढ़ता है और पश्चिम में डूब जाता है। परछाइयाँ सुबह और शाम को लंबी और दोपहर को सबसे छोटी होती हैं। सूर्यास्त के बाद रात रहती है जब तक पृथ्वी हमारे भाग को फिर सूरज की ओर न कर दे।"
+      "en": "A torch and a globe show day and night in one picture. The lit half is in daylight; the half turned away is in the dark. As the globe turns, a town is carried from the light into the dark and back again, and that is one day.",
+      "hi": "टॉर्च और ग्लोब एक ही तस्वीर में दिन और रात दिखाते हैं। जगमग आधा हिस्सा दिन में है; दूसरा आधा अंधेरे में। ग्लोब घूमने पर कस्बा रोशनी से अंधेरे में और वापस आता है, और यही एक दिन है।"
      }
     },
     {
@@ -593,37 +464,45 @@
      "items": [
       {
        "q": {
-        "en": "When is your shadow the shortest?",
-        "hi": "तुम्हारी परछाईं कब सबसे छोटी होती है?"
+        "en": "With the torch off, what happens to the town on the globe?",
+        "hi": "टॉर्च बंद होने पर ग्लोब के कस्बे का क्या होता है?"
        },
        "options": [
         {
-         "en": "At noon",
-         "hi": "दोपहर में"
+         "en": "It is in the dark, so it is night there",
+         "hi": "वह अंधेरे में है, इसलिए वहाँ रात है"
         },
         {
-         "en": "At sunrise",
-         "hi": "सूर्योदय पर"
+         "en": "It stays in daylight",
+         "hi": "वह दिन में ही रहता है"
         },
         {
-         "en": "At sunset",
-         "hi": "सूर्यास्त पर"
+         "en": "It moves to the other side",
+         "hi": "वह दूसरी तरफ़ चला जाता है"
+        },
+        {
+         "en": "Nothing can be said",
+         "hi": "कुछ नहीं कहा जा सकता"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "At noon the Sun is highest, so shadows are shortest.",
-        "hi": "दोपहर में सूरज सबसे ऊपर होता है, इसलिए परछाइयाँ सबसे छोटी होती हैं।"
+        "en": "No light reaches the globe, so no part of it is in daylight.",
+        "hi": "ग्लोब तक रोशनी नहीं पहुँचती, इसलिए उसका कोई हिस्सा दिन में नहीं है।"
        },
        "wrong": [
         "",
         {
-         "en": "At sunrise the Sun is low, so shadows are long.",
-         "hi": "सूर्योदय पर सूरज नीचे होता है, इसलिए परछाइयाँ लंबी होती हैं।"
+         "en": "Without light there is no day.",
+         "hi": "रोशनी बिना दिन नहीं।"
         },
         {
-         "en": "At sunset the Sun is low again, so shadows are long.",
-         "hi": "सूर्यास्त पर सूरज फिर नीचे होता है, इसलिए परछाइयाँ लंबी होती हैं।"
+         "en": "Switching off the torch does not move the town.",
+         "hi": "टॉर्च बंद करने से कस्बा नहीं हिलता।"
+        },
+        {
+         "en": "The globe shows it plainly.",
+         "hi": "ग्लोब यह साफ़ दिखा देता है।"
         }
        ]
       }
@@ -632,8 +511,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Measure your shadow with a ruler or your feet at three times of the day. When was it longest?",
-      "hi": "दिन में तीन समय अपनी परछाईं फुटपट्टी या पैरों से नापो। सबसे लंबी कब थी?"
+      "en": "Turn the globe all the way round and count how many times the town goes from light to dark. Then say why the sun seems to rise in the east.",
+      "hi": "ग्लोब को पूरा घुमाओ और गिनो कि कस्बा कितनी बार रोशनी से अंधेरे में जाता है। फिर बताओ सूरज पूरब में क्यों उगता दिखता है।"
      }
     }
    ]
@@ -641,113 +520,81 @@
   {
    "id": "c5-evs-eeev1-ch09-seasons",
    "topic": "9.4",
-   "template": "sequence",
+   "template": "ch09seasons",
    "title": {
-    "en": "The six seasons of India",
-    "hi": "भारत की छह ऋतुएँ"
+    "en": "One tree, six seasons",
+    "hi": "एक पेड़, छह मौसम"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "cyclic": true,
-    "items": [
-     {
-      "id": "vasanta",
-      "text": {
-       "en": "Vasanta (spring): flowers bloom",
-       "hi": "वसंत: फूल खिलते हैं"
-      }
-     },
-     {
-      "id": "grishma",
-      "text": {
-       "en": "Grishma (summer): the weather turns hot",
-       "hi": "ग्रीष्म: मौसम गर्म हो जाता है"
-      }
-     },
-     {
-      "id": "varsha",
-      "text": {
-       "en": "Varsha (monsoon): the rains come",
-       "hi": "वर्षा: बारिश आती है"
-      }
-     },
-     {
-      "id": "sharad",
-      "text": {
-       "en": "Sharad (autumn): the air turns pleasant and dry",
-       "hi": "शरद: हवा सुहावनी और सूखी हो जाती है"
-      }
-     },
-     {
-      "id": "hemant",
-      "text": {
-       "en": "Hemant (pre-winter): it begins to get cool",
-       "hi": "हेमंत: ठंड शुरू होने लगती है"
-      }
-     },
-     {
-      "id": "shishir",
-      "text": {
-       "en": "Shishir (winter): the coldest time of the year",
-       "hi": "शिशिर: साल का सबसे ठंडा समय"
-      }
-     }
+    "seasons": [
+     "vasant",
+     "grishma",
+     "varsha",
+     "sharad",
+     "hemant",
+     "shishir"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:varsha",
-     "expect": "placed:varsha",
-     "say": {
-      "en": "Place the rainy season.",
-      "hi": "वर्षा ऋतु रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "After the rains, does the weather in most places get warmer or cooler?",
-      "hi": "बारिश के बाद ज़्यादातर जगहों पर मौसम गर्म होता है या ठंडा?"
+      "en": "In which season does the rain come to most of India?",
+      "hi": "भारत के ज़्यादातर हिस्से में बारिश किस मौसम में आती है?"
      },
      "options": [
       {
-       "id": "cool",
-       "en": "Cooler",
-       "hi": "ठंडा"
+       "id": "varsha",
+       "en": "The monsoon",
+       "hi": "बरसात"
       },
       {
-       "id": "hot",
-       "en": "Hotter",
-       "hi": "और गर्म"
+       "id": "shishir",
+       "en": "Winter",
+       "hi": "सर्दी"
+      },
+      {
+       "id": "grishma",
+       "en": "Summer",
+       "hi": "गर्मी"
       }
      ],
-     "answer": "cool"
+     "answer": "varsha"
     },
     {
      "kind": "do",
-     "target": "item:hemant",
-     "expect": "placed:hemant",
+     "target": "season:vasant",
+     "expect": "shown:vasant",
      "say": {
-      "en": "Place the pre-winter season.",
-      "hi": "हेमंत ऋतु रखो।"
+      "en": "Tap the blossom sprig: the tree flowers.",
+      "hi": "फूल की टहनी दबाओ: पेड़ में फूल आते हैं।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "season:varsha",
+     "expect": "shown:varsha",
      "say": {
-      "en": "Put all six seasons in order. They form a circle, so any starting point works. Press Check.",
-      "hi": "छहों ऋतुएँ क्रम में लगाओ। वे गोले में चलती हैं, इसलिए कहीं से भी शुरू कर सकते हो। \"जाँचो\" दबाओ।"
+      "en": "Now tap the rain cloud.",
+      "hi": "अब बादल दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "season:shishir",
+     "expect": "shown:shishir",
+     "say": {
+      "en": "And the snowflake: the tree stands bare.",
+      "hi": "और बर्फ़ का टुकड़ा: पेड़ खाली खड़ा है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Nature changes slowly through the year, and the changes repeat every year. This repeating pattern is what we call seasons. In India, we speak of six: Vasanta, Grishma, Varsha, Sharad, Hemant and Shishir. Seasons are not the same everywhere. Winter in Kerala is different from winter in Kashmir, and monsoon in Assam is different from Rajasthan.",
-      "hi": "प्रकृति पूरे साल धीरे-धीरे बदलती है और ये बदलाव हर साल दोहराए जाते हैं। इस दोहराते क्रम को ऋतुएँ कहते हैं। भारत में हम छह ऋतुओं की बात करते हैं: वसंत, ग्रीष्म, वर्षा, शरद, हेमंत और शिशिर। हर जगह ऋतुएँ एक जैसी नहीं होतीं। केरल की सर्दी कश्मीर की सर्दी से अलग है और असम की वर्षा राजस्थान की वर्षा से।"
+      "en": "India's year is often counted in six seasons: spring, summer, the monsoon, autumn, pre-winter and winter. Each one changes the tree, the ground and the sky, and each one tells farmers what to sow.",
+      "hi": "भारत का साल अक्सर छह मौसमों में गिना जाता है: वसंत, ग्रीष्म, वर्षा, शरद, हेमंत और शिशिर। हर मौसम पेड़, ज़मीन और आसमान बदलता है, और हर एक किसान को बताता है कि क्या बोना है।"
      }
     },
     {
@@ -755,73 +602,45 @@
      "items": [
       {
        "q": {
-        "en": "How many seasons do we speak of in India?",
-        "hi": "भारत में हम कितनी ऋतुओं की बात करते हैं?"
+        "en": "Which season comes right after summer in the Indian year?",
+        "hi": "भारतीय साल में गर्मी के ठीक बाद कौन सा मौसम आता है?"
        },
        "options": [
         {
-         "en": "Six",
-         "hi": "छह"
+         "en": "The monsoon",
+         "hi": "बरसात"
         },
         {
-         "en": "Two",
-         "hi": "दो"
+         "en": "Winter",
+         "hi": "सर्दी"
         },
         {
-         "en": "Twelve",
-         "hi": "बारह"
+         "en": "Spring",
+         "hi": "वसंत"
+        },
+        {
+         "en": "Pre-winter",
+         "hi": "हेमंत"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "India has six seasons: Vasanta, Grishma, Varsha, Sharad, Hemant and Shishir.",
-        "hi": "भारत में छह ऋतुएँ हैं: वसंत, ग्रीष्म, वर्षा, शरद, हेमंत और शिशिर।"
+        "en": "The rains follow the heat, which is why the monsoon comes after summer.",
+        "hi": "गर्मी के बाद बारिश आती है, इसलिए वर्षा ग्रीष्म के बाद आती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Two is too few for the changes we see through the year.",
-         "hi": "साल भर के बदलावों के लिए दो बहुत कम हैं।"
+         "en": "Winter comes much later in the year.",
+         "hi": "सर्दी साल में बहुत बाद में आती है।"
         },
         {
-         "en": "Twelve is the number of months, not seasons.",
-         "hi": "बारह महीनों की संख्या है, ऋतुओं की नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do the seasons come back every year?",
-        "hi": "ऋतुएँ हर साल लौटकर क्यों आती हैं?"
-       },
-       "options": [
-        {
-         "en": "The changes in nature follow a repeating pattern",
-         "hi": "प्रकृति के बदलाव एक दोहराते क्रम में चलते हैं"
+         "en": "Spring is the first season, not the one after summer.",
+         "hi": "वसंत पहला मौसम है, गर्मी के बाद वाला नहीं।"
         },
         {
-         "en": "Because people ask them to",
-         "hi": "क्योंकि लोग उन्हें बुलाते हैं"
-        },
-        {
-         "en": "Because of the school calendar",
-         "hi": "स्कूल के कैलेंडर के कारण"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Seasons are a natural rhythm that repeats each year.",
-        "hi": "ऋतुएँ प्रकृति की ऐसी लय हैं जो हर साल दोहराई जाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "People cannot make seasons come or go.",
-         "hi": "लोग ऋतुओं को न बुला सकते हैं, न भगा सकते हैं।"
-        },
-        {
-         "en": "The school calendar only follows the seasons. It does not cause them.",
-         "hi": "स्कूल का कैलेंडर ऋतुओं का पालन करता है, उन्हें बनाता नहीं।"
+         "en": "Pre-winter follows autumn.",
+         "hi": "हेमंत शरद के बाद आता है।"
         }
        ]
       }
@@ -830,290 +649,99 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Find out what the six seasons are called in your own language and region, and what people eat and wear in each.",
-      "hi": "अपनी भाषा और अपने क्षेत्र में छह ऋतुओं के नाम पूछो और यह भी कि हर ऋतु में लोग क्या खाते-पहनते हैं।"
+      "en": "See all six seasons and watch what happens to the ground under the tree in each one.",
+      "hi": "छहों मौसम देखो और देखो कि हर मौसम में पेड़ के नीचे की ज़मीन का क्या होता है।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch09-festivals",
+   "id": "c5-evs-eeev1-ch09-harvest",
    "topic": "9.5",
-   "template": "match",
+   "template": "ch09harvest",
    "title": {
-    "en": "Festivals and seasons",
-    "hi": "त्योहार और ऋतुएँ"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "holi",
-      "left": {
-       "en": "Holi",
-       "hi": "होली"
-      },
-      "right": {
-       "en": "Spring, when flowers bloom",
-       "hi": "वसंत, जब फूल खिलते हैं"
-      },
-      "why": {
-       "en": "Holi comes with the colours of spring flowers.",
-       "hi": "होली वसंत के फूलों के रंगों के साथ आती है।"
-      }
-     },
-     {
-      "id": "pongal",
-      "left": {
-       "en": "Pongal and Makar Sankranti",
-       "hi": "पोंगल और मकर संक्रांति"
-      },
-      "right": {
-       "en": "Winter, a harvest festival",
-       "hi": "सर्दी, फ़सल कटने का त्योहार"
-      },
-      "why": {
-       "en": "These festivals thank nature for the winter harvest.",
-       "hi": "ये त्योहार सर्दी की फ़सल के लिए प्रकृति को धन्यवाद देते हैं।"
-      }
-     },
-     {
-      "id": "diwali",
-      "left": {
-       "en": "Diwali",
-       "hi": "दिवाली"
-      },
-      "right": {
-       "en": "Autumn, after the crops are harvested",
-       "hi": "शरद, फ़सल कटने के बाद"
-      },
-      "why": {
-       "en": "Diwali comes in autumn when harvests are in.",
-       "hi": "दिवाली शरद में आती है, जब फ़सलें कट चुकी होती हैं।"
-      }
-     },
-     {
-      "id": "baisakhi",
-      "left": {
-       "en": "Baisakhi, Gudi Padwa, Vishu and Rongali Bihu",
-       "hi": "बैसाखी, गुड़ी पड़वा, विशु और रोंगाली बिहू"
-      },
-      "right": {
-       "en": "New year and harvest festivals",
-       "hi": "नववर्ष और फ़सल के त्योहार"
-      },
-      "why": {
-       "en": "These festivals mark the new year in different parts of India and also the harvest.",
-       "hi": "ये त्योहार भारत के अलग-अलग भागों में नववर्ष और फ़सल कटने को मनाते हैं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:holi",
-     "expect": "matched:holi",
-     "say": {
-      "en": "Match Holi with its season.",
-      "hi": "होली को उसकी ऋतु से जोड़ो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Why are so many festivals tied to the seasons?",
-      "hi": "इतने सारे त्योहार ऋतुओं से क्यों जुड़े हैं?"
-     },
-     "options": [
-      {
-       "id": "farm",
-       "en": "Farming and nature follow the seasons",
-       "hi": "खेती और प्रकृति ऋतुओं के अनुसार चलती है"
-      },
-      {
-       "id": "none",
-       "en": "They are not tied to seasons",
-       "hi": "वे ऋतुओं से नहीं जुड़े"
-      },
-      {
-       "id": "rand",
-       "en": "They are picked at random",
-       "hi": "वे यूँ ही चुन लिए गए"
-      }
-     ],
-     "answer": "farm"
-    },
-    {
-     "kind": "do",
-     "target": "left:diwali",
-     "expect": "matched:diwali",
-     "say": {
-      "en": "Match Diwali.",
-      "hi": "दिवाली को जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:baisakhi",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the other festivals.",
-      "hi": "बाक़ी त्योहार जोड़ो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Many of our festivals are linked to the seasons. Holi welcomes spring, Pongal and Makar Sankranti celebrate the winter harvest, Diwali comes in autumn after crops are in, and Baisakhi and other new year festivals mark the start of the year. Seasons decide which crops farmers grow, and what people eat, wear and celebrate.",
-      "hi": "हमारे कई त्योहार ऋतुओं से जुड़े हैं। होली वसंत का स्वागत करती है, पोंगल और मकर संक्रांति सर्दी की फ़सल का उत्सव हैं, दिवाली फ़सल कटने के बाद शरद में आती है, और बैसाखी जैसे नववर्ष के त्योहार साल की शुरुआत मनाते हैं। ऋतुएँ तय करती हैं कि किसान कौन-सी फ़सल उगाएँ और लोग क्या खाएँ, पहनें और मनाएँ।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which festival welcomes spring?",
-        "hi": "कौन-सा त्योहार वसंत का स्वागत करता है?"
-       },
-       "options": [
-        {
-         "en": "Holi",
-         "hi": "होली"
-        },
-        {
-         "en": "Diwali",
-         "hi": "दिवाली"
-        },
-        {
-         "en": "Pongal",
-         "hi": "पोंगल"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Holi comes when flowers bloom, in spring.",
-        "hi": "होली वसंत में आती है, जब फूल खिलते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Diwali comes in autumn.",
-         "hi": "दिवाली शरद में आती है।"
-        },
-        {
-         "en": "Pongal is a winter harvest festival.",
-         "hi": "पोंगल सर्दी का फ़सल उत्सव है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do farmers grow different crops in different seasons?",
-        "hi": "किसान अलग-अलग मौसम में अलग फ़सलें क्यों उगाते हैं?"
-       },
-       "options": [
-        {
-         "en": "Some crops grow best in cold, some in heat and some need rain",
-         "hi": "कुछ फ़सलें ठंड में, कुछ गर्मी में और कुछ बारिश में अच्छी उगती हैं"
-        },
-        {
-         "en": "All crops grow the same way",
-         "hi": "सारी फ़सलें एक जैसे उगती हैं"
-        },
-        {
-         "en": "Crops grow only in the dark",
-         "hi": "फ़सलें सिर्फ़ अँधेरे में उगती हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Each crop needs a particular temperature and amount of water.",
-        "hi": "हर फ़सल को ख़ास तापमान और पानी की मात्रा चाहिए।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Crops differ. Some need more water than others.",
-         "hi": "फ़सलें अलग होती हैं। कुछ को दूसरों से ज़्यादा पानी चाहिए।"
-        },
-        {
-         "en": "Plants need sunlight to grow.",
-         "hi": "पौधों को बढ़ने के लिए धूप चाहिए।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "List a summer crop and a winter crop of your region, with the help of your teacher and an elder.",
-      "hi": "अपने शिक्षक और किसी बुज़ुर्ग की मदद से अपने क्षेत्र की एक गर्मी की और एक सर्दी की फ़सल लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch09-orbit",
-   "topic": "9.4",
-   "template": "sky",
-   "title": {
-    "en": "A year goes round",
-    "hi": "साल का एक चक्कर"
+    "en": "Two fields, six crops",
+    "hi": "दो खेत, छह फ़सलें"
    },
    "minutes": 6,
-   "level": "stretch",
+   "level": "core",
    "config": {
-    "mode": "seasons"
+    "crops": [
+     "rice",
+     "maize",
+     "cotton",
+     "wheat",
+     "mustard",
+     "gram"
+    ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "The Earth goes once round the Sun in a year. Will the same seasons come back next year?",
-      "hi": "पृथ्वी एक साल में सूरज का एक चक्कर लगाती है। क्या अगले साल वही ऋतुएँ फिर आएँगी?"
+      "en": "Rice is sown in India when the rain has come. Which field is that?",
+      "hi": "भारत में धान तब बोया जाता है जब बारिश आ चुकी हो। वह कौन सा खेत है?"
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, every year",
-       "hi": "हाँ, हर साल"
+       "id": "wet",
+       "en": "The dark, wet field",
+       "hi": "गीला, गहरा खेत"
       },
       {
-       "id": "no",
-       "en": "No, never again",
-       "hi": "नहीं, कभी नहीं"
+       "id": "dry",
+       "en": "The dry, pale field",
+       "hi": "सूखा, हल्का खेत"
+      },
+      {
+       "id": "any",
+       "en": "Either one",
+       "hi": "कोई भी"
       }
      ],
-     "answer": "yes"
+     "answer": "wet"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "play",
+     "target": "crop:rice",
+     "expect": "lifted:rice",
      "say": {
-      "en": "Press Play and watch the Earth travel round the Sun through the year.",
-      "hi": "\"चलाओ\" दबाओ और पृथ्वी को साल भर सूरज के चारों ओर चलते देखो।"
+      "en": "Lift the rice plant.",
+      "hi": "धान का पौधा उठाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "slider",
-     "expect": "moved",
+     "target": "field:kharif",
+     "expect": "sown:kharif",
      "say": {
-      "en": "Drag the slider to move to a different month.",
-      "hi": "स्लाइडर खींचकर दूसरे महीने पर जाओ।"
+      "en": "Sow it in the field the rain has soaked.",
+      "hi": "उसे उस खेत में बोओ जिसे बरसात ने गीला किया है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "crop:wheat",
+     "expect": "lifted:wheat",
+     "say": {
+      "en": "Now lift the wheat.",
+      "hi": "अब गेहूँ उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "field:rabi",
+     "expect": "sown:rabi",
+     "say": {
+      "en": "Sow it in the dry winter field.",
+      "hi": "उसे सूखे सर्दी वाले खेत में बोओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Earth travels once round the Sun in a year, and the year brings back the same seasons in the same order. This is why the weather warms, turns hot, then rainy, then cooler and cold, and the cycle repeats. In India we count six seasons, and every place has its own local rhythm.",
-      "hi": "पृथ्वी एक साल में सूरज का एक चक्कर लगाती है और साल वही ऋतुएँ उसी क्रम में वापस लाता है। इसीलिए मौसम गर्म होता है, फिर बारिश आती है, फिर ठंडा और सर्द होता है, और चक्र दोहराता है। भारत में हम छह ऋतुएँ गिनते हैं और हर जगह की अपनी स्थानीय लय होती है।"
+      "en": "Farmers sow by the season. Rice, maize and cotton are sown with the monsoon rains and harvested later in the year; wheat, mustard and gram are sown in the cooler winter and ripen by spring. The harvest is celebrated with festivals in both seasons.",
+      "hi": "किसान मौसम के हिसाब से बोते हैं। धान, मक्का और कपास बरसात के साथ बोए जाते हैं और साल में बाद में काटे जाते हैं; गेहूँ, सरसों और चना ठंडी सर्दी में बोए जाते हैं और बसंत तक पकते हैं। दोनों मौसमों की फ़सल त्योहारों से मनाई जाती है।"
      }
     },
     {
@@ -1121,37 +749,45 @@
      "items": [
       {
        "q": {
-        "en": "How long does the Earth take to go once round the Sun?",
-        "hi": "पृथ्वी को सूरज का एक चक्कर लगाने में कितना समय लगता है?"
+        "en": "Which crop belongs with the monsoon field?",
+        "hi": "कौन सी फ़सल बरसात वाले खेत की है?"
        },
        "options": [
         {
-         "en": "One year",
-         "hi": "एक साल"
+         "en": "Rice",
+         "hi": "धान"
         },
         {
-         "en": "One day",
-         "hi": "एक दिन"
+         "en": "Wheat",
+         "hi": "गेहूँ"
         },
         {
-         "en": "One hour",
-         "hi": "एक घंटा"
+         "en": "Mustard",
+         "hi": "सरसों"
+        },
+        {
+         "en": "Gram",
+         "hi": "चना"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "One round of the Sun takes one year.",
-        "hi": "सूरज का एक चक्कर एक साल में पूरा होता है।"
+        "en": "Rice needs the rain-soaked field of the monsoon.",
+        "hi": "धान को बरसात से भीगा खेत चाहिए।"
        },
        "wrong": [
         "",
         {
-         "en": "One day is the time the Earth takes to spin once on its own.",
-         "hi": "एक दिन वह समय है जिसमें पृथ्वी अपनी धुरी पर एक बार घूमती है।"
+         "en": "Wheat is sown in the winter.",
+         "hi": "गेहूँ सर्दी में बोया जाता है।"
         },
         {
-         "en": "An hour is much too short for such a long journey.",
-         "hi": "इतनी लंबी यात्रा के लिए एक घंटा बहुत कम है।"
+         "en": "Mustard is a winter crop.",
+         "hi": "सरसों सर्दी की फ़सल है।"
+        },
+        {
+         "en": "Gram is a winter crop.",
+         "hi": "चना सर्दी की फ़सल है।"
         }
        ]
       }
@@ -1160,8 +796,148 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Switch on the tilt and orbit options if you can, and watch how the Earth's position changes through the year.",
-      "hi": "अगर हो सके तो झुकाव और कक्षा के विकल्प चालू करो और देखो कि साल भर पृथ्वी की स्थिति कैसे बदलती है।"
+      "en": "Sow every crop, then say which two fields you would need if you were a farmer with one small piece of land.",
+      "hi": "सारी फ़सलें बोओ, फिर बताओ कि अगर तुम्हारे पास ज़मीन का एक छोटा टुकड़ा होता तो तुम्हें कौन से दो खेत चाहिए होते।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch09-journal",
+   "topic": "9.6",
+   "template": "ch09journal",
+   "title": {
+    "en": "The seasons journal",
+    "hi": "मौसम की डायरी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "days": 5
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A class keeps a weather record for a week. What should it write down each day?",
+      "hi": "एक कक्षा हफ़्ते भर मौसम का हिसाब रखती है। हर दिन क्या लिखना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "sky",
+       "en": "What the sky did: sun, cloud or rain",
+       "hi": "आसमान ने क्या किया: धूप, बादल या बारिश"
+      },
+      {
+       "id": "price",
+       "en": "The price of vegetables",
+       "hi": "सब्ज़ियों का दाम"
+      },
+      {
+       "id": "names",
+       "en": "The names of the class",
+       "hi": "कक्षा के नाम"
+      }
+     ],
+     "answer": "sky"
+    },
+    {
+     "kind": "do",
+     "target": "day:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Pick day 1 on the chart.",
+      "hi": "चार्ट पर दिन 1 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sky:sun",
+     "expect": "recorded:1",
+     "say": {
+      "en": "Record a sunny sky for day 1.",
+      "hi": "दिन 1 के लिए धूप दर्ज करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "day:2",
+     "expect": "picked:2",
+     "say": {
+      "en": "Pick day 2.",
+      "hi": "दिन 2 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sky:rain",
+     "expect": "recorded:2",
+     "say": {
+      "en": "Record rain for day 2.",
+      "hi": "दिन 2 के लिए बारिश दर्ज करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A journal turns one day's look at the sky into a record you can compare. After a month the class can see how many days were sunny, how many were cloudy and when the rain came, and that is how the seasons are noticed.",
+      "hi": "डायरी आसमान को एक दिन देखने को ऐसे हिसाब में बदल देती है जिसे तुलना किया जा सके। महीने बाद कक्षा देख सकती है कि कितने दिन धूप थी, कितने बादल, और बारिश कब आई, और इसी से मौसम पहचाने जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does the class keep the record on a chart as well as in the notebook?",
+        "hi": "कक्षा हिसाब चार्ट पर और नोटबुक में दोनों जगह क्यों रखती है?"
+       },
+       "options": [
+        {
+         "en": "The chart shows the pattern at a glance",
+         "hi": "चार्ट से ढर्रा एक नज़र में दिखता है"
+        },
+        {
+         "en": "The notebook is not allowed",
+         "hi": "नोटबुक की इजाज़त नहीं है"
+        },
+        {
+         "en": "Charts are easier to draw than words",
+         "hi": "चार्ट शब्दों से आसान बनते हैं"
+        },
+        {
+         "en": "The chart is for the teacher only",
+         "hi": "चार्ट सिर्फ़ शिक्षक के लिए है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A filled chart shows a run of sunny days or a week of rain in one look.",
+        "hi": "भरा चार्ट एक नज़र में धूप के दिनों की कतार या बारिश का हफ़्ता दिखा देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The notebook is the main record.",
+         "hi": "नोटबुक मुख्य हिसाब है।"
+        },
+        {
+         "en": "Words are often easier; the chart is for the pattern.",
+         "hi": "शब्द अक्सर आसान होते हैं; चार्ट ढर्रे के लिए है।"
+        },
+        {
+         "en": "The chart is for the whole class.",
+         "hi": "चार्ट पूरी कक्षा के लिए है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Fill all five days, then look along the bars: which day had the most rain? Start again and record a different week.",
+      "hi": "पाँचों दिन भरो, फिर स्तंभों को देखो: किस दिन सबसे ज़्यादा बारिश थी? फिर शुरू करके कोई दूसरा हफ़्ता दर्ज करो।"
      }
     }
    ]
@@ -1173,60 +949,60 @@
    "kind": "SCN",
    "topic": "9.1",
    "use": "Opens the chapter",
-   "shows": "Two friends meeting after a year in a school garden, seen from behind, with a young tree behind them",
-   "view": "16:9, soft light",
-   "right": "Mood of change and growth",
-   "avoid": "Faces in focus"
+   "shows": "A classroom window at different hours of the day, with a shadow stick on the sill",
+   "view": "16:9, morning light",
+   "right": "Shadow at two clearly different lengths",
+   "avoid": "Clock faces with wrong times"
   },
   {
    "n": 2,
-   "kind": "SEQ",
+   "kind": "SCN",
    "topic": "9.2",
-   "use": "Torch and globe",
-   "shows": "Four frames: a torch lighting a globe, globe turned a quarter, half, three-quarter",
-   "view": "Same table, same camera, dark room",
-   "right": "Lit side moves round the globe; the dark side is clearly dark",
-   "avoid": "Visible hands holding the globe"
+   "use": "Shows day and night",
+   "shows": "The same street in the morning and at night, with lamps lit in the second",
+   "view": "two frames, same view",
+   "right": "Same viewpoint so only the light changes",
+   "avoid": "Different streets in the two frames"
   },
   {
    "n": 3,
-   "kind": "SEQ",
-   "topic": "9.2",
-   "use": "Sunrise to night",
-   "shows": "Five frames of the same Indian rooftop view: sunrise, mid-morning, noon, sunset, night",
-   "view": "Same camera, five frames",
-   "right": "Shadow of a fixed pole changes length through the day",
-   "avoid": "Different locations"
+   "kind": "OBJ",
+   "topic": "9.3",
+   "use": "Shows the torch and globe",
+   "shows": "A torch and a globe on a table in a dark room, one half of the globe lit",
+   "view": "1:1, dark room",
+   "right": "A clean terminator line on the globe",
+   "avoid": "Flashlight glare hiding the line"
   },
   {
    "n": 4,
-   "kind": "SEQ",
+   "kind": "SCN",
    "topic": "9.4",
-   "use": "Six seasons",
-   "shows": "The same neem or mango tree in six frames, one for each Indian season",
-   "view": "Same spot and camera, six frames",
-   "right": "Spring blossoms, summer dry heat, monsoon green and wet, autumn clear sky, pre-winter mist, winter bare or cold",
-   "avoid": "Snow where it does not occur"
+   "use": "Shows the seasons",
+   "shows": "The same tree photographed in flower, in monsoon green and bare in winter",
+   "view": "three frames, same tree",
+   "right": "The same tree and the same spot",
+   "avoid": "Different trees in the three frames"
   },
   {
    "n": 5,
    "kind": "SCN",
    "topic": "9.5",
-   "use": "Festival and season",
-   "shows": "Four festival scenes: Holi colours, a Pongal pot, Diwali diyas, Baisakhi fields",
-   "view": "16:9 each",
-   "right": "Each festival is clearly tied to its season",
-   "avoid": "Faces in focus, brand names"
+   "use": "Shows harvest",
+   "shows": "A field of ripe wheat being cut, with bundles standing behind",
+   "view": "16:9, winter sun",
+   "right": "Ripe crop and cut bundles together",
+   "avoid": "Faces in focus, brand names on tools"
   },
   {
    "n": 6,
    "kind": "OBJ",
-   "topic": "9.2",
-   "use": "Globe",
-   "shows": "A desk globe with the Indian Ocean side facing front, as a cut-out in four views",
-   "view": "PNG with transparency",
-   "right": "Blue seas with brown and green land; correct India outline",
-   "avoid": "Wrong borders, country names"
+   "topic": "9.6",
+   "use": "Shows a weather chart",
+   "shows": "A class wall chart with five columns of sun, cloud and rain marks and a notebook page beside it",
+   "view": "1:1, flat",
+   "right": "Marks that match the notebook lines",
+   "avoid": "Marks that contradict the notebook"
   }
  ]
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import type { CallWhere as CallPlace } from '@/lib/family/call-context';
 import { audioEndMessage, audioMessage, base64ToBytes, bytesToBase64, fromPcm16, liveSocketUrl, parseLiveFrame, setupMessage, toPcm16, type LiveEvent } from '@/lib/family/realtime-frames';
 
 // The call's realtime leg (W16-A4, built in W19-B as B2): a live two-way voice straight between the phone and the
@@ -19,10 +20,11 @@ import { audioEndMessage, audioMessage, base64ToBytes, bytesToBase64, fromPcm16,
 export type RealtimeGrant = { provider: string; token: string; expiresAt: number; url: string; model: string; grantSeconds: number; left: number };
 export type RealtimeLeg = { available: true; grant: RealtimeGrant } | { available: false; reason: 'not_switched_on' | 'not_built' | 'voice_cap' | 'failed' };
 
-export async function openRealtimeLeg(): Promise<RealtimeLeg> {
+// `where`: the chapter or topic the child has open, as ids (the server checks it is theirs and reads the lesson itself).
+export async function openRealtimeLeg(where: CallPlace | null = null): Promise<RealtimeLeg> {
   let res: Response;
   try {
-    res = await fetch('/api/family/voice/call/token', { method: 'POST', credentials: 'same-origin', cache: 'no-store' });
+    res = await fetch('/api/family/voice/call/token', { method: 'POST', credentials: 'same-origin', cache: 'no-store', ...(where ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ where }) } : {}) });
   } catch {
     return { available: false, reason: 'failed' };
   }

@@ -3,7 +3,7 @@
  "class": 8,
  "subject_id": "english",
  "title": "A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
- "source": "https://ncert.nic.in/textbook.php?hepr1=0-5",
+ "source": "https://ncert.nic.in/textbook/pdf/hepr102.pdf",
  "topics": [
   {
    "n": "4.1",
@@ -38,8 +38,10 @@
   {
    "n": "4.5",
    "title": "Subject-verb agreement",
-   "labs": [],
-   "why_no_lab": "Covered by the corrections in the tutor's drill; a template cannot add more than that exercise."
+   "labs": [
+    "c08-english-hepr1-ch04-agreement"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.6",
@@ -590,6 +592,192 @@
      "say": {
       "en": "Make one sentence each for practice and practise.",
       "hi": "practice और practise से एक-एक वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-english-hepr1-ch04-agreement",
+   "topic": "4.5",
+   "template": "grammar",
+   "title": {
+    "en": "Subject and verb must agree",
+    "hi": "कर्ता और क्रिया का मेल"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "fix",
+    "lang": "en",
+    "items": [
+     {
+      "id": "m1",
+      "sentence": "The soldiers marches",
+      "answer": [
+       "The soldiers march"
+      ],
+      "rule": {
+       "en": "A plural subject takes a plural verb: soldiers march, not soldiers marches.",
+       "hi": "बहुवचन कर्ता बहुवचन क्रिया लेता है: soldiers march, soldiers marches नहीं।"
+      },
+      "task": {
+       "en": "Fix the verb.",
+       "hi": "क्रिया ठीक करो।"
+      }
+     },
+     {
+      "id": "m2",
+      "sentence": "Major Sharma and his men holds",
+      "answer": [
+       "Major Sharma and his men hold"
+      ],
+      "rule": {
+       "en": "Two subjects joined by 'and' make a plural subject, so the verb is 'hold'.",
+       "hi": "'and' से जुड़े दो कर्ता बहुवचन बनते हैं, इसलिए क्रिया 'hold' होगी।"
+      },
+      "task": {
+       "en": "Fix the verb.",
+       "hi": "क्रिया ठीक करो।"
+      }
+     },
+     {
+      "id": "m3",
+      "sentence": "Each of the soldiers carry",
+      "answer": [
+       "Each of the soldiers carries"
+      ],
+      "rule": {
+       "en": "'Each of' takes a singular verb, whatever follows it: each of the soldiers carries.",
+       "hi": "'Each of' एकवचन क्रिया लेता है, आगे कुछ भी हो: each of the soldiers carries।"
+      },
+      "task": {
+       "en": "Fix the verb.",
+       "hi": "क्रिया ठीक करो।"
+      }
+     },
+     {
+      "id": "m4",
+      "sentence": "The news of the battle were",
+      "answer": [
+       "The news of the battle was"
+      ],
+      "rule": {
+       "en": "'News' is singular even though it ends in -s: the news was.",
+       "hi": "'News' -s पर ख़त्म होने पर भी एकवचन है: the news was।"
+      },
+      "task": {
+       "en": "Fix the verb.",
+       "hi": "क्रिया ठीक करो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "One of these sentences has the verb in agreement with its subject. Which one?",
+      "hi": "इनमें से एक वाक्य में क्रिया कर्ता से मेल खाती है। कौन-सा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The troop moves at dawn.",
+       "hi": "सेना भोर में चलती है। (पहला: The troop moves at dawn.)"
+      },
+      {
+       "id": "b",
+       "en": "The troop move at dawn.",
+       "hi": "सेना भोर में चलती है। (दूसरा: The troop move at dawn.)"
+      },
+      {
+       "id": "c",
+       "en": "The troops moves at dawn.",
+       "hi": "सेनाएँ भोर में चलती हैं। (तीसरा: The troops moves at dawn.)"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Fix the first sentence and press Answer.",
+      "hi": "पहला वाक्य ठीक करो और उत्तर दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Now the second: two subjects joined by 'and'.",
+      "hi": "अब दूसरा: 'and' से जुड़े दो कर्ता।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "done",
+     "say": {
+      "en": "Finish the last two sentences.",
+      "hi": "आख़िरी दो वाक्य पूरे करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The verb agrees with its subject, not with the nearest noun. 'Each of the soldiers' is singular because 'each' is; 'the news' is singular even though it ends in -s; two subjects joined by 'and' are plural.",
+      "hi": "क्रिया अपने कर्ता से मेल खाती है, पास की संज्ञा से नहीं। 'Each of the soldiers' एकवचन है क्योंकि 'each' है; 'the news' -s पर ख़त्म होने पर भी एकवचन है; 'and' से जुड़े दो कर्ता बहुवचन हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence is correct?",
+        "hi": "कौन-सा वाक्य सही है?"
+       },
+       "options": [
+        {
+         "en": "The troop moves at dawn.",
+         "hi": "पहला: The troop moves at dawn."
+        },
+        {
+         "en": "The troop move at dawn.",
+         "hi": "दूसरा: The troop move at dawn."
+        },
+        {
+         "en": "The troops moves at dawn.",
+         "hi": "तीसरा: The troops moves at dawn."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "'Troop' is singular, so the verb takes -s: moves.",
+        "hi": "'Troop' एकवचन है, इसलिए क्रिया -s लेती है: moves।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A singular subject needs the -s form.",
+         "hi": "एकवचन कर्ता को -s वाला रूप चाहिए।"
+        },
+        {
+         "en": "'Troops' is plural, so the verb must be 'move'.",
+         "hi": "'Troops' बहुवचन है, इसलिए क्रिया 'move' होगी।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find three sentences in the chapter where a collective noun is the subject, and say whether its verb is singular or plural.",
+      "hi": "अध्याय में तीन वाक्य ढूँढो जिनमें सामूहिक संज्ञा कर्ता हो, और बताओ कि उसकी क्रिया एकवचन है या बहुवचन।"
      }
     }
    ]

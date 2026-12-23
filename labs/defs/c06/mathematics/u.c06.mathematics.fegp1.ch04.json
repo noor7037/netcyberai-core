@@ -40,8 +40,9 @@
   {
    "n": "4.5",
    "title": "Artistic and aesthetic considerations",
-   "labs": [],
-   "why_no_lab": "Judging how clear and attractive a chart is comes from comparing real infographic photos in the reader, not from a lab."
+   "labs": [
+    "c06-mathematics-fegp1-ch04-chart-honesty"
+   ]
   }
  ],
  "labs": [
@@ -132,11 +133,6 @@
      },
      "options": [
       {
-       "id": "9",
-       "en": "9",
-       "hi": "संख्या 9"
-      },
-      {
        "id": "5",
        "en": "5",
        "hi": "संख्या 5"
@@ -145,18 +141,14 @@
        "id": "14",
        "en": "14",
        "hi": "संख्या 14"
+      },
+      {
+       "id": "9",
+       "en": "9",
+       "hi": "संख्या 9"
       }
      ],
      "answer": "9"
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Which fruit got the most votes? Choose it.",
-      "hi": "किस फल को सबसे ज़्यादा वोट मिले? उसे चुनो।"
-     }
     },
     {
      "kind": "do",
@@ -183,25 +175,25 @@
         "hi": "कुल कितने बच्चों ने वोट दिया?"
        },
        "options": [
-        "29",
         "9",
-        "5"
+        "5",
+        "29"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "9 + 6 + 7 + 4 + 3 = 29.",
         "hi": "9 + 6 + 7 + 4 + 3 = 29।"
        },
        "wrong": [
-        "",
         {
          "en": "9 is only the mango votes; add every fruit.",
-         "hi": "9 तो केवल आम के वोट हैं; हर फल के वोट जोड़ो।"
+         "hi": "9 तो सिर्फ़ आम के वोट हैं; हर फल के वोट जोड़ो।"
         },
         {
          "en": "5 is the number of fruits, not the number of children.",
          "hi": "5 फलों की संख्या है, बच्चों की नहीं।"
-        }
+        },
+        ""
        ]
       },
       {
@@ -211,25 +203,24 @@
        },
        "options": [
         {
-         "en": "To count quickly by fives",
-         "hi": "पाँच-पाँच करके जल्दी गिनने के लिए"
-        },
-        {
          "en": "Because there are 5 fruits",
          "hi": "क्योंकि फल 5 हैं"
         },
         {
          "en": "To make the chart look nice",
          "hi": "चार्ट को सुंदर बनाने के लिए"
+        },
+        {
+         "en": "To count quickly by fives",
+         "hi": "पाँच-पाँच करके जल्दी गिनने के लिए"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Bundles of five let you count 5, 10, 15 … instead of one mark at a time.",
         "hi": "पाँच के गट्ठर से तुम एक-एक की जगह 5, 10, 15 … गिन सकते हो।"
        },
        "wrong": [
-        "",
         {
          "en": "Groups of five are used for any survey, whatever the number of choices.",
          "hi": "पाँच के समूह हर सर्वे में बनते हैं, चाहे विकल्प कितने भी हों।"
@@ -237,7 +228,8 @@
         {
          "en": "The groups are for fast, correct counting, not for looks.",
          "hi": "समूह जल्दी और सही गिनती के लिए हैं, सुंदरता के लिए नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -340,15 +332,6 @@
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Which way of coming to school is used by the fewest children? Choose it.",
-      "hi": "स्कूल आने का कौन-सा तरीका सबसे कम बच्चे अपनाते हैं? उसे चुनो।"
-     }
-    },
-    {
-     "kind": "do",
      "target": "chart:bar",
      "expect": "plotted",
      "say": {
@@ -372,24 +355,24 @@
         "hi": "साइकिल के आगे 5 चेहरे हैं। कितने बच्चे साइकिल से आते हैं?"
        },
        "options": [
+        "10",
         "25",
-        "5",
-        "10"
+        "5"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "5 faces × 5 children each = 25.",
         "hi": "5 चेहरे × हर चेहरे के 5 बच्चे = 25।"
        },
        "wrong": [
+        {
+         "en": "10 would be 2 faces, the car row.",
+         "hi": "10 के लिए 2 चेहरे होते, जो कार की पंक्ति है।"
+        },
         "",
         {
          "en": "5 counts the faces; each face is 5 children.",
          "hi": "5 तो चेहरों की गिनती है; हर चेहरा 5 बच्चों का है।"
-        },
-        {
-         "en": "10 would be 2 faces, the car row.",
-         "hi": "10 के लिए 2 चेहरे होते, जो कार की पंक्ति है।"
         }
        ]
       },
@@ -399,24 +382,24 @@
         "hi": "30 बच्चों को दिखाने के लिए कितने चेहरे होंगे?"
        },
        "options": [
+        "3",
         "6",
-        "30",
-        "3"
+        "30"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "30 ÷ 5 = 6 faces.",
         "hi": "30 ÷ 5 = 6 चेहरे।"
        },
        "wrong": [
+        {
+         "en": "3 faces are only 15 children.",
+         "hi": "3 चेहरे सिर्फ़ 15 बच्चे हैं।"
+        },
         "",
         {
          "en": "30 faces would mean 150 children, since each face is 5.",
          "hi": "30 चेहरे यानी 150 बच्चे, क्योंकि हर चेहरा 5 का है।"
-        },
-        {
-         "en": "3 faces are only 15 children.",
-         "hi": "3 चेहरे केवल 15 बच्चे हैं।"
         }
        ]
       }
@@ -505,6 +488,11 @@
      },
      "options": [
       {
+       "id": "first",
+       "en": "Look at the first bar",
+       "hi": "पहला दंड देखो"
+      },
+      {
        "id": "tall",
        "en": "Find the tallest bar",
        "hi": "सबसे ऊँचा दंड ढूँढो"
@@ -513,29 +501,15 @@
        "id": "wide",
        "en": "Find the widest bar",
        "hi": "सबसे चौड़ा दंड ढूँढो"
-      },
-      {
-       "id": "first",
-       "en": "Look at the first bar",
-       "hi": "पहला दंड देखो"
       }
      ],
      "answer": "tall"
     },
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose the day with the most books borrowed.",
-      "hi": "वह दिन चुनो जब सबसे ज़्यादा किताबें ली गईं।"
-     }
-    },
-    {
      "kind": "explain",
      "say": {
-      "en": "In a bar graph every bar has the same width; only the height shows the number. Friday’s bar reaches 21, the tallest, so Friday had the most books. Wednesday’s bar is the shortest, 9.",
-      "hi": "दंड आलेख में हर दंड की चौड़ाई बराबर होती है; केवल ऊँचाई संख्या दिखाती है। शुक्रवार का दंड 21 तक जाता है, सबसे ऊँचा, इसलिए शुक्रवार को सबसे ज़्यादा किताबें ली गईं। बुधवार का दंड सबसे छोटा है, 9।"
+      "en": "In a bar graph every bar has the same width; only the height shows the number. The Friday bar reaches 21, the tallest, so Friday had the most books. The Wednesday bar is the shortest, 9.",
+      "hi": "दंड आलेख में हर दंड की चौड़ाई बराबर होती है; सिर्फ़ ऊँचाई संख्या दिखाती है। शुक्रवार का दंड 21 तक जाता है, सबसे ऊँचा, इसलिए शुक्रवार को सबसे ज़्यादा किताबें ली गईं। बुधवार का दंड सबसे छोटा है, 9।"
      }
     },
     {
@@ -564,7 +538,7 @@
         },
         {
          "en": "18 is Tuesday alone, not how many more.",
-         "hi": "18 केवल मंगलवार की गिनती है, कितनी ज़्यादा नहीं।"
+         "hi": "18 सिर्फ़ मंगलवार की गिनती है, कितनी ज़्यादा नहीं।"
         }
        ]
       }
@@ -631,7 +605,7 @@
     "show": 2,
     "title": {
      "en": "Saplings planted by each class",
-     "hi": "हर कक्षा द्वारा लगाए गए पौधे"
+     "hi": "हर कक्षा से लगाए गए पौधे"
     }
    },
    "steps": [
@@ -652,14 +626,14 @@
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, a bigger scale is needed",
-       "hi": "नहीं, बड़ा पैमाना चाहिए"
-      },
-      {
        "id": "yes",
        "en": "Yes, it fits easily",
        "hi": "हाँ, आसानी से समा जाएगा"
+      },
+      {
+       "id": "no",
+       "en": "No, a bigger scale is needed",
+       "hi": "नहीं, बड़ा पैमाना चाहिए"
       }
      ],
      "answer": "no"
@@ -686,7 +660,7 @@
      "kind": "explain",
      "say": {
       "en": "With big numbers we choose a scale, such as 1 unit for 30 saplings. Then 150 needs only 5 units and 30 needs 1. A good scale makes every bar fit and keeps the numbers easy to read on the axis.",
-      "hi": "बड़ी संख्याओं के लिए हम पैमाना चुनते हैं, जैसे 1 इकाई = 30 पौधे। तब 150 के लिए केवल 5 इकाइयाँ और 30 के लिए 1 इकाई चाहिए। अच्छा पैमाना हर दंड को समा देता है और अक्ष पर संख्याएँ पढ़ना आसान रखता है।"
+      "hi": "बड़ी संख्याओं के लिए हम पैमाना चुनते हैं, जैसे 1 इकाई = 30 पौधे। तब 150 के लिए सिर्फ़ 5 इकाइयाँ और 30 के लिए 1 इकाई चाहिए। अच्छा पैमाना हर दंड को समा देता है और अक्ष पर संख्याएँ पढ़ना आसान रखता है।"
      }
     },
     {
@@ -699,32 +673,32 @@
        },
        "options": [
         {
+         "en": "120 units",
+         "hi": "120 इकाई"
+        },
+        {
          "en": "4 units",
          "hi": "4 इकाई"
         },
         {
          "en": "12 units",
          "hi": "12 इकाई"
-        },
-        {
-         "en": "120 units",
-         "hi": "120 इकाई"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "120 ÷ 30 = 4.",
         "hi": "120 ÷ 30 = 4।"
        },
        "wrong": [
+        {
+         "en": "120 units is no scale at all; it would not fit.",
+         "hi": "120 इकाई का मतलब कोई पैमाना नहीं; वह समा नहीं पाएगा।"
+        },
         "",
         {
          "en": "12 units would be the scale 1 unit = 10.",
          "hi": "12 इकाई तब होती जब पैमाना 1 इकाई = 10 हो।"
-        },
-        {
-         "en": "120 units is no scale at all; it would not fit.",
-         "hi": "120 इकाई का मतलब कोई पैमाना नहीं; वह समा नहीं पाएगा।"
         }
        ]
       }
@@ -735,6 +709,166 @@
      "say": {
       "en": "Explore on your own. Drag a bar higher. Which class would then have planted the most?",
       "hi": "अब ख़ुद आज़माओ। किसी दंड को ऊपर खींचो। तब सबसे ज़्यादा पौधे किस कक्षा ने लगाए होते?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-mathematics-fegp1-ch04-chart-honesty",
+   "topic": "4.5",
+   "template": "chartjudge",
+   "minutes": 6,
+   "level": "mid",
+   "title": {
+    "en": "Is the chart telling the truth?",
+    "hi": "क्या चार्ट सच बता रहा है?"
+   },
+   "config": {
+    "values": [
+     4,
+     5,
+     6
+    ],
+    "labels": [
+     "a",
+     "b",
+     "c"
+    ],
+    "broken": "b"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Two charts show the same three numbers: 4, 5 and 6. In one of them the middle bar looks about twice the first. Can both charts be honest?",
+      "hi": "दो चार्ट वही तीन संख्याएँ दिखाते हैं: ४, ५ और ६। एक में बीच का डंडा पहले से लगभग दोगुना दिखता है। क्या दोनों चार्ट ईमानदार हो सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "both",
+       "en": "Both are wrong",
+       "hi": "दोनों ग़लत हैं"
+      },
+      {
+       "id": "no",
+       "en": "No, one of them is exaggerating",
+       "hi": "नहीं, उनमें से एक बढ़ा-चढ़ाकर दिखा रहा है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, both can be honest",
+       "hi": "हाँ, दोनों ईमानदार हो सकते हैं"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "pick:b",
+     "expect": "wrong",
+     "say": {
+      "en": "Tap chart B and read why it is not honest.",
+      "hi": "चार्ट B दबाओ और पढ़ो कि वह ईमानदार क्यों नहीं है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:a",
+     "expect": "right",
+     "say": {
+      "en": "Now tap chart A, the one whose scale starts at zero.",
+      "hi": "अब चार्ट A दबाओ, जिसका पैमाना शून्य से शुरू होता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Both charts use the same three numbers. Chart B starts its scale at 3 instead of 0, so the bottom of every bar is cut off and a difference of 1 looks like a doubling. A bar graph is honest when its scale starts at 0 and the bars keep equal widths and equal gaps: then the height of a bar is the number it stands for.",
+      "hi": "दोनों चार्ट वही तीन संख्याएँ लेते हैं। चार्ट B का पैमाना 0 के बजाय 3 से शुरू होता है, इसलिए हर डंडे का निचला हिस्सा कट जाता है और 1 का अंतर दोगुना दिखता है। डंडा-चार्ट तभी ईमानदार है जब पैमाना 0 से शुरू हो और डंडों की चौड़ाई और बीच की दूरी बराबर हो: तब डंडे की ऊँचाई वही संख्या होती है जिसे वह दिखाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What must a bar graph's scale start at so the bars can be compared?",
+        "hi": "डंडा-चार्ट का पैमाना कहाँ से शुरू होना चाहिए ताकि डंडों की तुलना हो सके?"
+       },
+       "options": [
+        {
+         "en": "The smallest value",
+         "hi": "सबसे छोटा मान"
+        },
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "Zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "From zero, bar height is proportional to the number, so the picture cannot exaggerate.",
+        "hi": "शून्य से शुरू होने पर डंडे की ऊँचाई संख्या के अनुपात में होती है, इसलिए चित्र बढ़ा-चढ़ाकर नहीं दिखा सकता।"
+       },
+       "wrong": [
+        {
+         "en": "Starting at the smallest value is what makes chart B exaggerate.",
+         "hi": "सबसे छोटे मान से शुरू करना ही चार्ट B को बढ़ा-चढ़ाकर दिखाने देता है।"
+        },
+        {
+         "en": "Starting at 1 hides the true size of every bar.",
+         "hi": "1 से शुरू करने पर हर डंडे का असली आकार छिप जाता है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "A chart with equal bars but unequal gaps between them. What is wrong?",
+        "hi": "बराबर डंडे पर उनके बीच अलग-अलग दूरी वाला चार्ट। क्या ग़लत है?"
+       },
+       "options": [
+        {
+         "en": "Nothing, gaps do not matter",
+         "hi": "कुछ नहीं, दूरियों से फ़र्क़ नहीं पड़ता"
+        },
+        {
+         "en": "The bars should be unequal instead",
+         "hi": "डंडे बराबर नहीं होने चाहिए थे"
+        },
+        {
+         "en": "The spacing suggests a pattern that is not in the data",
+         "hi": "दूरियाँ ऐसा पैटर्न दिखाती हैं जो आँकड़ों में नहीं है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Equal gaps keep the eye from reading a pattern the numbers do not have.",
+        "hi": "बराबर दूरियाँ आँख को ऐसा पैटर्न पढ़ने से रोकती हैं जो संख्याओं में नहीं है।"
+       },
+       "wrong": [
+        {
+         "en": "Unequal gaps change what the chart appears to say.",
+         "hi": "अलग-अलग दूरियाँ चार्ट का अर्थ बदल देती हैं।"
+        },
+        {
+         "en": "Bar height is the value; the gaps are what went wrong here.",
+         "hi": "डंडे की ऊँचाई मान है; यहाँ दूरियाँ ग़लत थीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap again and look at the two scales side by side. Then find one chart in a newspaper or a book and check where its scale starts.",
+      "hi": "दोबारा दबाकर दोनों पैमाने साथ-साथ देखो। फिर किसी अख़बार या किताब में एक चार्ट ढूँढो और देखो उसका पैमाना कहाँ से शुरू होता है।"
      }
     }
    ]

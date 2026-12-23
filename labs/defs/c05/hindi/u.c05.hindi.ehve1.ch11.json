@@ -3,11 +3,14 @@
   "class": 5,
   "subject_id": "hindi",
   "title": "हमारे ये कलामंदिर",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
+  "source": "https://ncert.nic.in/textbook/pdf/ehve111.pdf",
   "topics": [
     {
       "n": "1",
-      "title": "Nisha's trip to Ajanta and Ellora",
+      "title": {
+        "en": "A trip to the caves",
+        "hi": "गुफाओं की यात्रा"
+      },
       "labs": [
         "c05-hindi-ehve1-ch11-trip"
       ],
@@ -15,7 +18,10 @@
     },
     {
       "n": "2",
-      "title": "Ajanta and Ellora compared",
+      "title": {
+        "en": "Two hills, two kinds of art",
+        "hi": "दो पहाड़ियाँ, दो तरह की कला"
+      },
       "labs": [
         "c05-hindi-ehve1-ch11-compare"
       ],
@@ -23,7 +29,10 @@
     },
     {
       "n": "3",
-      "title": "Language: words made of two words",
+      "title": {
+        "en": "Two words make one word",
+        "hi": "दो शब्द मिलकर एक शब्द"
+      },
       "labs": [
         "c05-hindi-ehve1-ch11-compound"
       ],
@@ -31,9 +40,12 @@
     },
     {
       "n": "4",
-      "title": "Language: meanings of lesson words",
+      "title": {
+        "en": "The words of the caves",
+        "hi": "गुफाओं के शब्द"
+      },
       "labs": [
-        "c05-hindi-ehve1-ch11-meanings"
+        "c05-hindi-ehve1-ch11-words"
       ],
       "why_no_lab": null
     }
@@ -42,103 +54,101 @@
     {
       "id": "c05-hindi-ehve1-ch11-trip",
       "topic": "1",
-      "template": "sequence",
+      "template": "bhasha",
       "title": {
-        "en": "Nisha's journey",
-        "hi": "निशा की यात्रा"
+        "en": "The trip in order",
+        "hi": "सफ़र क्रम से"
       },
       "minutes": 6,
       "level": "core",
       "config": {
+        "mode": "order",
+        "task": {
+          "en": "Tap the step that comes next",
+          "hi": "अगला कदम टैप करो"
+        },
         "items": [
           {
-            "id": "a",
+            "id": "plan",
             "text": {
-              "en": "Nisha and her aunt plan a trip in the Dussehra holidays",
-              "hi": "दशहरे की छुट्टियों में निशा और मौसी ने यात्रा की योजना बनाई"
+              "en": "Nisha and her mausi plan the trip in the Dussehra holidays",
+              "hi": "निशा और उसकी मौसी दशहरे की छुट्टियों में यात्रा की योजना बनाती हैं"
             }
           },
           {
-            "id": "b",
+            "id": "train",
             "text": {
-              "en": "They go by train and rest at night in a station guest house",
-              "hi": "वे रेल से गए और रात स्टेशन के विश्रामगृह में रुके"
+              "en": "They travel by train through the night",
+              "hi": "वे रात भर रेल में चलती हैं"
             }
           },
           {
-            "id": "c",
+            "id": "rest",
             "text": {
-              "en": "Next morning they take a bus to Ajanta",
-              "hi": "अगली सुबह वे बस से अजंता की ओर चले"
+              "en": "They rest at the station guest house",
+              "hi": "वे स्टेशन के विश्रामगृह में आराम करती हैं"
             }
           },
           {
-            "id": "d",
+            "id": "bus",
             "text": {
-              "en": "In the caves they see wall paintings",
-              "hi": "गुफाओं में उन्होंने दीवारों पर बने चित्र देखे"
+              "en": "In the morning a bus carries them up the hill",
+              "hi": "सुबह बस उन्हें पहाड़ी पर ले जाती है"
             }
           },
           {
-            "id": "e",
+            "id": "paint",
             "text": {
-              "en": "On the next day they go to Ellora",
-              "hi": "अगले दिन वे बस से एलोरा गए"
+              "en": "Inside, they look at the paintings on the walls",
+              "hi": "अंदर वे दीवारों के चित्र देखती हैं"
             }
           },
           {
-            "id": "f",
+            "id": "ellora",
             "text": {
-              "en": "There they see temples cut out of the hills",
-              "hi": "वहाँ पहाड़ों को काटकर बने मंदिर और मूर्तियाँ देखीं"
+              "en": "The next day they go on to Ellora",
+              "hi": "अगले दिन वे एलोरा जाती हैं"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "item:a",
-          "expect": "placed:a",
-          "say": {
-            "en": "Tap the card where the trip begins and put it first.",
-            "hi": "वह कार्ड चुनो जहाँ यात्रा शुरू होती है और पहले स्थान पर रखो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Which place do they visit first?",
-            "hi": "वे पहले कौन-सी जगह देखते हैं?"
+            "en": "Which comes first in a trip: the plan or the caves?",
+            "hi": "सफ़र में पहले क्या आता है: योजना या गुफाएँ?"
           },
           "options": [
             {
-              "id": "ajanta",
-              "en": "Ajanta",
-              "hi": "अजंता"
+              "id": "plan",
+              "en": "The plan",
+              "hi": "योजना"
             },
             {
-              "id": "ellora",
-              "en": "Ellora",
-              "hi": "एलोरा"
+              "id": "caves",
+              "en": "The caves",
+              "hi": "गुफाएँ"
             }
           ],
-          "answer": "ajanta"
+          "answer": "plan"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "ordered",
+          "target": "card:plan",
+          "expect": "placed:plan",
           "say": {
-            "en": "Arrange all six parts of the trip and press Check.",
-            "hi": "यात्रा के छहों भाग क्रम में लगाओ और जाँचो दबाओ।"
+            "en": "Tap the step that comes first.",
+            "hi": "जो कदम पहले आता है उसे टैप करो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "card:train",
+          "expect": "placed:train",
           "say": {
-            "en": "Nisha reads about Ajanta and Ellora in books, then sees them for herself. The caves are art temples (कलामंदिर) cut from rock, with paintings and statues made long ago. Seeing a place with your own eyes tells much more than a book.",
-            "hi": "निशा अजंता और एलोरा के बारे में किताबों में पढ़ती है, फिर उन्हें खुद देखती है। ये गुफाएँ चट्टानों को काटकर बने कलामंदिर हैं, जिनमें बहुत पहले बने चित्र और मूर्तियाँ हैं। किसी जगह को अपनी आँखों से देखना किताब से कहीं ज़्यादा सिखाता है।"
+            "en": "Now the journey.",
+            "hi": "अब सफ़र।"
           }
         },
         {
@@ -146,47 +156,46 @@
           "items": [
             {
               "q": {
-                "en": "When did the trip happen?",
-                "hi": "यह यात्रा कब हुई?"
+                "en": "Which step comes just before the caves?",
+                "hi": "गुफाओं से ठीक पहले कौन-सा कदम आता है?"
               },
               "options": [
                 {
-                  "en": "In the Dussehra holidays",
-                  "hi": "दशहरे की छुट्टियों में"
+                  "en": "The bus up the hill",
+                  "hi": "पहाड़ी पर बस"
                 },
                 {
-                  "en": "In summer",
-                  "hi": "गरमी की छुट्टियों में"
-                },
-                {
-                  "en": "At Diwali",
-                  "hi": "दीपावली पर"
+                  "en": "The night train",
+                  "hi": "रात की रेल"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "Nisha's aunt had promised the trip for the Dussehra holidays.",
-                "hi": "मौसी ने दशहरे की छुट्टियों में यात्रा का वादा किया था।"
+                "en": "The bus takes them up to the caves.",
+                "hi": "बस उन्हें गुफाओं तक ले जाती है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "The lesson does not say summer.",
-                  "hi": "पाठ में गरमी की छुट्टी नहीं बताई गई।"
-                },
-                {
-                  "en": "It was Dussehra, not Diwali.",
-                  "hi": "वह दशहरा था, दीपावली नहीं।"
+                  "en": "The train comes much earlier in the trip.",
+                  "hi": "रेल सफ़र में बहुत पहले आती है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "The map fills in the order of the piece: plan, train, a night rest, the bus, the paintings, then Ellora.",
+            "hi": "नक्शा पाठ के क्रम से भरता है: योजना, रेल, रात का आराम, बस, चित्र, फिर एलोरा।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Plan a one-day visit to an old place near you. What would you carry and what would you look for?",
-            "hi": "अपने पास की किसी पुरानी जगह की एक दिन की यात्रा सोचो। क्या ले जाओगे और क्या देखोगे?"
+            "en": "Now place the rest of the cards yourself and watch the road fill to the last stop.",
+            "hi": "अब बाक़ी कार्ड ख़ुद लगाओ और सड़क को आख़िरी पड़ाव तक भरते देखो।"
           }
         }
       ]
@@ -194,7 +203,7 @@
     {
       "id": "c05-hindi-ehve1-ch11-compare",
       "topic": "2",
-      "template": "sort",
+      "template": "sort-desk",
       "title": {
         "en": "Ajanta or Ellora?",
         "hi": "अजंता या एलोरा?"
@@ -202,16 +211,25 @@
       "minutes": 6,
       "level": "core",
       "config": {
+        "mode": "sort",
+        "title": {
+          "en": "Which hill does each card belong to?",
+          "hi": "हर कार्ड किस पहाड़ी का है?"
+        },
+        "prompt": {
+          "en": "File each card on the hill it belongs to",
+          "hi": "हर कार्ड उसी पहाड़ी पर रखो जिसका वह है"
+        },
         "bins": [
           {
-            "id": "aj",
+            "id": "ajanta",
             "label": {
               "en": "Ajanta",
               "hi": "अजंता"
             }
           },
           {
-            "id": "el",
+            "id": "ellora",
             "label": {
               "en": "Ellora",
               "hi": "एलोरा"
@@ -222,116 +240,107 @@
           {
             "id": "row",
             "text": {
-              "en": "Twenty-nine caves in a row on a hill",
-              "hi": "पहाड़ी पर एक कतार में उनतीस गुफाएँ"
+              "en": "29 caves in a row on the hill",
+              "hi": "पहाड़ी पर कतार में 29 गुफाएँ"
             },
-            "bin": "aj",
+            "bin": "ajanta",
             "why": {
-              "en": "Ajanta's caves stand in a line on the hill.",
-              "hi": "अजंता की गुफाएँ पहाड़ी पर एक पंक्ति में हैं।"
+              "en": "Ajanta's 29 caves stand in one row.",
+              "hi": "अजंता की 29 गुफाएँ एक कतार में हैं।"
             }
           },
           {
             "id": "paint",
             "text": {
-              "en": "Beautiful wall paintings inside",
-              "hi": "अंदर दीवारों पर सुंदर चित्र"
+              "en": "Wall paintings still bright today",
+              "hi": "दीवारों के चित्र जो आज भी चमकीले हैं"
             },
-            "bin": "aj",
+            "bin": "ajanta",
             "why": {
-              "en": "Ajanta is famous for its wall paintings.",
-              "hi": "अजंता अपने दीवारी चित्रों के लिए प्रसिद्ध है।"
+              "en": "Ajanta is famous for its paintings.",
+              "hi": "अजंता अपने चित्रों के लिए प्रसिद्ध है।"
             }
           },
           {
             "id": "colour",
             "text": {
-              "en": "Colours still bright after two thousand years",
-              "hi": "दो हज़ार साल बाद भी चमकते रंग"
+              "en": "Colours made from leaves, flowers and stone",
+              "hi": "पत्तों, फूलों और पत्थर से बने रंग"
             },
-            "bin": "aj",
+            "bin": "ajanta",
             "why": {
-              "en": "The colours of Ajanta have not faded.",
-              "hi": "अजंता के रंग फीके नहीं पड़े।"
+              "en": "The painters used colours from plants and stone.",
+              "hi": "चित्रकारों ने पौधों और पत्थर के रंग इस्तेमाल किए।"
             }
           },
           {
-            "id": "leaf",
+            "id": "buddhist",
             "text": {
-              "en": "Colours made from leaves, flowers and herbs",
-              "hi": "पत्तों, फूलों और जड़ी-बूटियों से बने रंग"
+              "en": "All its caves are Buddhist",
+              "hi": "इसकी सारी गुफाएँ बौद्ध हैं"
             },
-            "bin": "aj",
+            "bin": "ajanta",
             "why": {
-              "en": "The lesson says these paintings used natural colours.",
-              "hi": "पाठ के अनुसार इन चित्रों में प्राकृतिक रंग थे।"
+              "en": "Every cave at Ajanta is Buddhist.",
+              "hi": "अजंता की हर गुफा बौद्ध है।"
             }
           },
           {
-            "id": "tem",
+            "id": "three",
             "text": {
-              "en": "About thirty temples cut from hills",
-              "hi": "पहाड़ों को काटकर बने लगभग तीस मंदिर"
+              "en": "Caves of three faiths side by side",
+              "hi": "तीन धर्मों की गुफाएँ साथ-साथ"
             },
-            "bin": "el",
+            "bin": "ellora",
             "why": {
-              "en": "Ellora has temples carved out of hills.",
-              "hi": "एलोरा में पहाड़ों को काटकर बने मंदिर हैं।"
+              "en": "Buddhist, Hindu and Jain caves stand together at Ellora.",
+              "hi": "एलोरा में बौद्ध, हिंदू और जैन गुफाएँ साथ हैं।"
             }
           },
           {
-            "id": "rel",
+            "id": "kailasa",
             "text": {
-              "en": "Statues of Buddhist, Hindu and Jain faiths",
-              "hi": "बौद्ध, हिंदू और जैन धर्म की मूर्तियाँ"
+              "en": "A temple cut down from the top of one rock",
+              "hi": "एक चट्टान के ऊपर से काटा गया मंदिर"
             },
-            "bin": "el",
+            "bin": "ellora",
             "why": {
-              "en": "Ellora has statues from three faiths.",
-              "hi": "एलोरा में तीन धर्मों की मूर्तियाँ हैं।"
+              "en": "The Kailasa temple was carved downwards from the top.",
+              "hi": "कैलास मंदिर ऊपर से नीचे तराशा गया।"
             }
           },
           {
-            "id": "rock",
+            "id": "later",
             "text": {
-              "en": "Big buildings carved from huge rocks",
-              "hi": "विशाल शिलाओं को तराशकर बनी इमारतें"
+              "en": "Cut later, about 1,300 years ago",
+              "hi": "बाद में कटी, क़रीब 1,300 साल पहले"
             },
-            "bin": "el",
+            "bin": "ellora",
             "why": {
-              "en": "Ellora's buildings were carved from huge rocks.",
-              "hi": "एलोरा की इमारतें विशाल शिलाओं से तराशी गई हैं।"
+              "en": "Ellora is the newer of the two hills.",
+              "hi": "एलोरा दोनों में नया है।"
             }
           },
           {
-            "id": "near",
+            "id": "thirty",
             "text": {
-              "en": "About forty km from Sambhajinagar",
-              "hi": "संभाजीनगर से लगभग चालीस किलोमीटर"
+              "en": "34 famous caves",
+              "hi": "34 प्रसिद्ध गुफाएँ"
             },
-            "bin": "el",
+            "bin": "ellora",
             "why": {
-              "en": "Ellora is about 40 km away; Ajanta is about 100 km.",
-              "hi": "एलोरा लगभग चालीस किलोमीटर दूर है; अजंता लगभग सौ।"
+              "en": "Ellora has 34 famous caves.",
+              "hi": "एलोरा में 34 प्रसिद्ध गुफाएँ हैं।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "card:row",
-          "expect": "placed:row",
-          "say": {
-            "en": "Tap the 'caves in a row' card and put it in its group.",
-            "hi": "'कतार में गुफाएँ' वाला कार्ड चुनकर उसके समूह में रखो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Which place is famous for wall paintings?",
-            "hi": "दीवारी चित्रों के लिए कौन-सा स्थान प्रसिद्ध है?"
+            "en": "A card says \"all Buddhist\". Which hill is it?",
+            "hi": "एक कार्ड कहता है \"सब बौद्ध\"। वह किस पहाड़ी का है?"
           },
           "options": [
             {
@@ -349,18 +358,20 @@
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "sorted",
+          "target": "bin:ajanta",
+          "expect": "filed:row",
           "say": {
-            "en": "Sort all the cards and press Check.",
-            "hi": "सारे कार्ड छाँटो और जाँचो दबाओ।"
+            "en": "File the card about the 29 caves.",
+            "hi": "29 गुफाओं वाला कार्ड रखो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "bin:ellora",
+          "expect": "filed:kailasa",
           "say": {
-            "en": "Ajanta shines with paintings in natural colours on cave walls; Ellora is known for temples and statues carved out of hills, of three faiths. Both show the skill of old Indian artists.",
-            "hi": "अजंता गुफाओं की दीवारों पर प्राकृतिक रंगों के चित्रों से चमकता है; एलोरा पहाड़ों को काटकर बने मंदिरों और तीन धर्मों की मूर्तियों के लिए जाना जाता है। दोनों पुराने भारतीय कलाकारों का कौशल दिखाते हैं।"
+            "en": "Now the temple cut from one rock.",
+            "hi": "अब एक चट्टान से कटा मंदिर।"
           }
         },
         {
@@ -368,47 +379,46 @@
           "items": [
             {
               "q": {
-                "en": "Which is true of Ellora?",
-                "hi": "एलोरा के बारे में कौन-सी बात सही है?"
+                "en": "Which hill has caves of three faiths?",
+                "hi": "किस पहाड़ी में तीन धर्मों की गुफाएँ हैं?"
               },
               "options": [
                 {
-                  "en": "Its temples were cut from the hills",
-                  "hi": "इसके मंदिर पहाड़ों को काटकर बने हैं"
+                  "en": "Ellora",
+                  "hi": "एलोरा"
                 },
                 {
-                  "en": "It is famous for 29 caves in a row",
-                  "hi": "यह कतार में उनतीस गुफाओं के लिए प्रसिद्ध है"
-                },
-                {
-                  "en": "Its paintings use leaf colours",
-                  "hi": "इसके चित्रों में पत्तों के रंग हैं"
+                  "en": "Ajanta",
+                  "hi": "अजंता"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "Ellora's temples and statues were carved out of the rock.",
-                "hi": "एलोरा के मंदिर और मूर्तियाँ चट्टान को काटकर बने हैं।"
+                "en": "Buddhist, Hindu and Jain caves are all at Ellora.",
+                "hi": "बौद्ध, हिंदू और जैन गुफाएँ सब एलोरा में हैं।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "That describes Ajanta.",
-                  "hi": "यह अजंता का वर्णन है।"
-                },
-                {
-                  "en": "That also describes Ajanta's paintings.",
-                  "hi": "यह अजंता के चित्रों की बात है।"
+                  "en": "Ajanta's caves are all Buddhist.",
+                  "hi": "अजंता की सारी गुफाएँ बौद्ध हैं।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Ajanta gives painted rooms; Ellora gives temples cut from the rock and three faiths in one hill.",
+            "hi": "अजंता रंगे कमरे देता है; एलोरा चट्टान से कटे मंदिर और एक पहाड़ी में तीन धर्म देता है।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Imagine making paint from leaves. Which leaf or flower would you try?",
-            "hi": "सोचो कि पत्तों से रंग बना रहे हो। कौन-सा पत्ता या फूल चुनोगे?"
+            "en": "Try a card in the other tray and read why it is refused.",
+            "hi": "कोई कार्ड दूसरी ट्रे में डालो और देखो वह क्यों नहीं रुकता।"
           }
         }
       ]
@@ -418,8 +428,8 @@
       "topic": "3",
       "template": "words",
       "title": {
-        "en": "Two words become one",
-        "hi": "दो शब्द मिलकर एक"
+        "en": "Join two words",
+        "hi": "दो शब्द जोड़ो"
       },
       "minutes": 5,
       "level": "core",
@@ -427,28 +437,6 @@
         "mode": "compound",
         "lang": "hi",
         "words": [
-          {
-            "w": "विश्रामगृह",
-            "parts": [
-              "विश्राम",
-              "गृह"
-            ],
-            "meaning": {
-              "en": "a house to rest in",
-              "hi": "आराम करने का घर"
-            }
-          },
-          {
-            "w": "पाठशाला",
-            "parts": [
-              "पाठ",
-              "शाला"
-            ],
-            "meaning": {
-              "en": "a place where lessons are taught",
-              "hi": "जहाँ पाठ पढ़ाए जाएँ"
-            }
-          },
           {
             "w": "चित्रशाला",
             "parts": [
@@ -458,6 +446,17 @@
             "meaning": {
               "en": "a hall of pictures",
               "hi": "चित्रों का कक्ष"
+            }
+          },
+          {
+            "w": "विश्रामगृह",
+            "parts": [
+              "विश्राम",
+              "गृह"
+            ],
+            "meaning": {
+              "en": "a house to rest in",
+              "hi": "आराम का घर"
             }
           },
           {
@@ -476,47 +475,40 @@
       "steps": [
         {
           "kind": "do",
-          "target": "part:विश्राम",
-          "expect": "part:विश्राम",
+          "target": "part:चित्र",
+          "expect": "part:चित्र",
           "say": {
-            "en": "Tap the piece विश्राम.",
-            "hi": "विश्राम वाला टुकड़ा चुनो।"
+            "en": "Tap the piece चित्र.",
+            "hi": "चित्र वाला हिस्सा टैप करो।"
           }
         },
         {
           "kind": "predict",
           "say": {
-            "en": "What will विश्राम + गृह make?",
-            "hi": "विश्राम + गृह से क्या बनेगा?"
+            "en": "What will चित्र + शाला make?",
+            "hi": "चित्र + शाला मिलकर क्या बनाएँगे?"
           },
           "options": [
             {
-              "id": "house",
-              "en": "A house to rest in",
-              "hi": "आराम का घर"
+              "id": "hall",
+              "en": "A hall of pictures",
+              "hi": "चित्रों का कक्ष"
             },
             {
-              "id": "book",
-              "en": "A book",
-              "hi": "पुस्तक"
+              "id": "house",
+              "en": "A rest house",
+              "hi": "आराम का घर"
             }
           ],
-          "answer": "house"
+          "answer": "hall"
         },
         {
           "kind": "do",
-          "target": "part:गृह",
-          "expect": "joined:विश्रामगृह",
+          "target": "part:शाला",
+          "expect": "joined:चित्रशाला",
           "say": {
-            "en": "Now tap गृह to join the two pieces.",
-            "hi": "अब गृह पर टैप करके दोनों टुकड़े जोड़ो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Hindi often joins two words to make one new word: विश्राम (rest) + गृह (house) = विश्रामगृह. Knowing the two parts, you can guess the meaning of a long word.",
-            "hi": "हिंदी में दो शब्द मिलकर नया शब्द बनाते हैं: विश्राम (आराम) + गृह (घर) = विश्रामगृह। दोनों भाग जानने पर बड़े शब्द का अर्थ अनुमान से समझ आ जाता है।"
+            "en": "Now tap शाला and join the two pieces.",
+            "hi": "अब शाला टैप करो और दोनों हिस्से जोड़ो।"
           }
         },
         {
@@ -524,185 +516,211 @@
           "items": [
             {
               "q": {
-                "en": "What is a पाठशाला?",
-                "hi": "पाठशाला क्या है?"
+                "en": "Which two words join to make शिलाखंड?",
+                "hi": "कौन-से दो शब्द जुड़कर शिलाखंड बनाते हैं?"
               },
               "options": [
                 {
-                  "en": "A place where lessons are taught",
-                  "hi": "जहाँ पाठ पढ़ाए जाते हैं"
+                  "en": "शिला and खंड",
+                  "hi": "शिला और खंड"
                 },
                 {
-                  "en": "A resting place",
-                  "hi": "आराम करने की जगह"
-                },
-                {
-                  "en": "A temple",
-                  "hi": "मंदिर"
+                  "en": "चित्र and शाला",
+                  "hi": "चित्र और शाला"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "पाठ (lesson) + शाला (hall) = a school.",
-                "hi": "पाठ + शाला = विद्यालय।"
+                "en": "शिला is rock and खंड is a piece.",
+                "hi": "शिला चट्टान है और खंड टुकड़ा।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "A resting place is a विश्रामगृह.",
-                  "hi": "आराम की जगह विश्रामगृह है।"
-                },
-                {
-                  "en": "A temple is a मंदिर.",
-                  "hi": "मंदिर अलग शब्द है।"
+                  "en": "चित्र + शाला makes चित्रशाला.",
+                  "hi": "चित्र + शाला मिलकर चित्रशाला बनाते हैं।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Two words joined keep both meanings, so the long word explains itself: चित्र + शाला, विश्राम + गृह, शिला + खंड.",
+            "hi": "दो शब्द जुड़कर दोनों अर्थ रखते हैं, इसलिए लंबा शब्द ख़ुद समझ आ जाता है: चित्र + शाला, विश्राम + गृह, शिला + खंड।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Find two more words made of two words in this chapter or your home.",
-            "hi": "इस पाठ या अपने घर से दो और ऐसे शब्द ढूँढो जो दो शब्दों से बने हों।"
+            "en": "Join the other two words and say the meaning of each before you tap.",
+            "hi": "बाक़ी दो शब्द जोड़ो और टैप करने से पहले हर एक का अर्थ बोलो।"
           }
         }
       ]
     },
     {
-      "id": "c05-hindi-ehve1-ch11-meanings",
+      "id": "c05-hindi-ehve1-ch11-words",
       "topic": "4",
-      "template": "match",
+      "template": "bhasha",
       "title": {
-        "en": "Lesson words",
-        "hi": "पाठ के शब्द"
+        "en": "A word and its meaning",
+        "hi": "शब्द और उसका अर्थ"
       },
       "minutes": 5,
       "level": "core",
       "config": {
-        "style": "cards",
+        "mode": "pairs",
+        "task": {
+          "en": "Tap a word, then its meaning",
+          "hi": "पहले शब्द टैप करो, फिर उसका अर्थ"
+        },
         "pairs": [
           {
             "id": "shila",
-            "left": {
-              "en": "Shilakhand",
-              "hi": "शिलाखंड"
+            "a": {
+              "word": "शिलाखंड",
+              "text": {
+                "en": "a big piece of rock",
+                "hi": "चट्टान का बड़ा टुकड़ा"
+              }
             },
-            "right": {
-              "en": "A big piece of rock",
-              "hi": "चट्टान का बड़ा टुकड़ा"
+            "b": {
+              "word": "शिलाखंड",
+              "text": {
+                "en": "चट्टान का बड़ा टुकड़ा",
+                "hi": "चट्टान का बड़ा टुकड़ा"
+              }
             },
             "why": {
-              "en": "शिला is rock and खंड is a piece.",
-              "hi": "शिला का अर्थ चट्टान और खंड का अर्थ टुकड़ा है।"
+              "en": "शिला is rock, खंड is a piece.",
+              "hi": "शिला चट्टान है, खंड टुकड़ा।"
             }
           },
           {
             "id": "kund",
-            "left": {
-              "en": "Kund",
-              "hi": "कुंड"
+            "a": {
+              "word": "कुंड",
+              "text": {
+                "en": "a pool of water",
+                "hi": "पानी का गड्ढा"
+              }
             },
-            "right": {
-              "en": "A pool holding water",
-              "hi": "पानी भरा हुआ छोटा जलाशय"
-            },
-            "why": {
-              "en": "A kund is a built pool of water.",
-              "hi": "कुंड बना हुआ जल से भरा गड्ढा है।"
-            }
-          },
-          {
-            "id": "manoram",
-            "left": {
-              "en": "Manoram",
-              "hi": "मनोरम"
-            },
-            "right": {
-              "en": "Beautiful, pleasing to the mind",
-              "hi": "मन को भाने वाला सुंदर"
+            "b": {
+              "word": "कुंड",
+              "text": {
+                "en": "पानी का गड्ढा",
+                "hi": "पानी का गड्ढा"
+              }
             },
             "why": {
-              "en": "A manoram view pleases the heart.",
-              "hi": "मनोरम दृश्य मन को अच्छा लगता है।"
+              "en": "A kund is built to hold water.",
+              "hi": "कुंड पानी भरने के लिए बनाया जाता है।"
             }
           },
           {
             "id": "sajeev",
-            "left": {
-              "en": "Sajeev",
-              "hi": "सजीव"
+            "a": {
+              "word": "सजीव",
+              "text": {
+                "en": "as if alive",
+                "hi": "जैसे जीवित"
+              }
             },
-            "right": {
-              "en": "Lifelike, as if it were alive",
-              "hi": "ऐसा जैसे जीता-जागता हो"
+            "b": {
+              "word": "सजीव",
+              "text": {
+                "en": "जैसे जीवित",
+                "hi": "जैसे जीवित"
+              }
             },
             "why": {
-              "en": "A sajeev picture seems to breathe.",
-              "hi": "सजीव चित्र साँस लेता-सा लगता है।"
+              "en": "The painted deer looks about to move.",
+              "hi": "चित्रित हिरण हिलने को तैयार लगता है।"
+            }
+          },
+          {
+            "id": "manoram",
+            "a": {
+              "word": "मनोरम",
+              "text": {
+                "en": "pleasing to the mind",
+                "hi": "मन को भाने वाला"
+              }
+            },
+            "b": {
+              "word": "मनोरम",
+              "text": {
+                "en": "मन को भाने वाला",
+                "hi": "मन को भाने वाला"
+              }
+            },
+            "why": {
+              "en": "The view holds the mind.",
+              "hi": "दृश्य मन को बाँध लेता है।"
             }
           },
           {
             "id": "tarashna",
-            "left": {
-              "en": "Tarashna",
-              "hi": "तराशना"
+            "a": {
+              "word": "तराशना",
+              "text": {
+                "en": "to cut stone into a shape",
+                "hi": "पत्थर काटकर रूप देना"
+              }
             },
-            "right": {
-              "en": "To cut and shape stone",
-              "hi": "पत्थर को काटकर रूप देना"
+            "b": {
+              "word": "तराशना",
+              "text": {
+                "en": "पत्थर काटकर रूप देना",
+                "hi": "पत्थर काटकर रूप देना"
+              }
             },
             "why": {
-              "en": "Sculptors tarash a rock to shape a statue.",
-              "hi": "मूर्तिकार चट्टान को तराशकर मूर्ति बनाते हैं।"
+              "en": "Workers tarash the rock into a temple.",
+              "hi": "कारीगर चट्टान को तराशकर मंदिर बनाते हैं।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "left:shila",
-          "expect": "matched:shila",
-          "say": {
-            "en": "Tap शिलाखंड, then tap its meaning.",
-            "hi": "शिलाखंड पर टैप करो, फिर उसका अर्थ चुनो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "What does सजीव mean?",
-            "hi": "'सजीव' का क्या अर्थ है?"
+            "en": "Which word means a pool of water?",
+            "hi": "कौन-सा शब्द पानी के गड्ढे को कहता है?"
           },
           "options": [
             {
-              "id": "lifelike",
-              "en": "Lifelike",
-              "hi": "जीता-जागता सा"
+              "id": "kund",
+              "en": "कुंड",
+              "hi": "कुंड"
             },
             {
-              "id": "old",
-              "en": "Very old",
-              "hi": "बहुत पुराना"
+              "id": "shila",
+              "en": "शिलाखंड",
+              "hi": "शिलाखंड"
             }
           ],
-          "answer": "lifelike"
+          "answer": "kund"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
+          "target": "r:kund",
+          "expect": "matched:kund",
           "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
+            "en": "Join the word कुंड to its meaning.",
+            "hi": "कुंड को उसके अर्थ से जोड़ो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "r:sajeev",
+          "expect": "matched:sajeev",
           "say": {
-            "en": "New words open the lesson: शिलाखंड is a rock piece, मनोरम a pleasing view, सजीव a lifelike picture and तराशना the sculptor's work. The paintings were so सजीव that they looked ready to speak.",
-            "hi": "नए शब्द पाठ को खोलते हैं: शिलाखंड चट्टान का टुकड़ा है, मनोरम सुंदर दृश्य, सजीव जीता-जागता चित्र और तराशना मूर्तिकार का काम। अजंता के चित्र इतने सजीव थे कि बोल पड़ने जैसे लगते थे।"
+            "en": "Now join सजीव.",
+            "hi": "अब सजीव जोड़ो।"
           }
         },
         {
@@ -710,111 +728,50 @@
           "items": [
             {
               "q": {
-                "en": "Which word fits 'a ____ view of the hills'?",
-                "hi": "'पहाड़ों का ____ दृश्य' में कौन-सा शब्द ठीक है?"
+                "en": "What does मनोरम mean?",
+                "hi": "मनोरम का अर्थ क्या है?"
               },
               "options": [
                 {
-                  "en": "तराशना",
-                  "hi": "तराशना"
+                  "en": "Pleasing to the mind",
+                  "hi": "मन को भाने वाला"
                 },
                 {
-                  "en": "मनोरम",
-                  "hi": "मनोरम"
-                },
-                {
-                  "en": "शिलाखंड",
-                  "hi": "शिलाखंड"
+                  "en": "A piece of rock",
+                  "hi": "चट्टान का टुकड़ा"
                 }
               ],
-              "answer": 1,
+              "answer": 0,
               "why": {
-                "en": "मनोरम describes a lovely view.",
-                "hi": "मनोरम सुंदर दृश्य का वर्णन करता है।"
+                "en": "A manoram view holds the mind.",
+                "hi": "मनोरम दृश्य मन को बाँधता है।"
               },
               "wrong": [
-                {
-                  "en": "तराशना is a verb about shaping stone.",
-                  "hi": "तराशना पत्थर को आकार देने की क्रिया है।"
-                },
                 "",
                 {
-                  "en": "शिलाखंड is a piece of rock.",
-                  "hi": "शिलाखंड चट्टान का टुकड़ा है।"
+                  "en": "A piece of rock is a शिलाखंड.",
+                  "hi": "चट्टान का टुकड़ा शिलाखंड है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Each word was explained by the thing beside it in the cave: the deer, the water, the fallen rock, the view.",
+            "hi": "हर शब्द उसके पास की चीज़ से समझ आया: हिरण, पानी, गिरी चट्टान, दृश्य।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Make one sentence with each of two new words.",
-            "hi": "दो नए शब्दों से एक-एक वाक्य बनाओ।"
+            "en": "Join the last three pairs and say each meaning aloud.",
+            "hi": "बाक़ी तीन जोड़े जोड़ो और हर अर्थ ज़ोर से बोलो।"
           }
         }
       ]
     }
   ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the chapter: Ajanta-style horseshoe cave cliff",
-      "shows": "A horseshoe-shaped rocky gorge with a row of cave openings and a small river below",
-      "view": "Wide 16:9, morning light",
-      "right": "Real Deccan basalt cliff, no visitors' faces",
-      "avoid": "Faces, signboards"
-    },
-    {
-      "n": 2,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Compare: a cave interior with painted walls",
-      "shows": "A cave interior with soft painted figures on a pillared wall, lit gently",
-      "view": "Mid shot, no flash look",
-      "right": "Colours soft and natural, painting is original (no copy of a known panel)",
-      "avoid": "Copy of a famous panel"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Compare: a rock-cut temple at Ellora",
-      "shows": "A large temple carved out of one rock with a courtyard around it",
-      "view": "Wide, even light",
-      "right": "Carved from the hill, no joins",
-      "avoid": "Crowds"
-    },
-    {
-      "n": 4,
-      "kind": "MAP",
-      "topic": "1",
-      "use": "Context: Maharashtra relief base showing the two sites",
-      "shows": "A plain relief base with two soft dots near the middle",
-      "view": "Top-down",
-      "right": "No labels",
-      "avoid": "Names"
-    },
-    {
-      "n": 5,
-      "kind": "OBJ",
-      "topic": "3",
-      "use": "Compound lab: a rest house sign-free front",
-      "shows": "A small guest house front with a veranda",
-      "view": "Front view",
-      "right": "Indian railway-station style guest house",
-      "avoid": "Signboards"
-    },
-    {
-      "n": 6,
-      "kind": "MAC",
-      "topic": "4",
-      "use": "Meaning lab: natural colours from leaves and flowers",
-      "shows": "Small bowls of pigment next to leaves and flower petals",
-      "view": "Top-down square",
-      "right": "Bright natural pigments"
-    }
-  ]
+  "images": []
 }

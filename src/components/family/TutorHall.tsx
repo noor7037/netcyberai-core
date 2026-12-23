@@ -18,7 +18,7 @@ const TINT: Record<LessonTint, { card: string }> = {
 
 export const TUTOR_HALL_KEYS = ['fam.tutors.title', 'fam.tutors.lead', 'fam.tutors.platform', 'fam.tutors.fromSchool', 'fam.tutors.chat', 'fam.tutors.call', 'fam.tutors.chatWith', 'fam.tutors.callWith', 'fam.tutors.allSubjects', 'fam.tutors.lang.en', 'fam.tutors.lang.hi', 'fam.tutors.lang.both', 'fam.tutors.none'] as const;
 
-export const chatHref = (t: Pick<TutorCard, 'key' | 'subject'>) => `/family/study?${t.subject ? `subject=${encodeURIComponent(t.subject)}&` : ''}tutor=${encodeURIComponent(t.key)}`;
+export const chatHref = (t: Pick<TutorCard, 'key' | 'subject'>) => `/family/ask?${t.subject ? `subject=${encodeURIComponent(t.subject)}&` : ''}tutor=${encodeURIComponent(t.key)}`;
 export const callHref = (t: Pick<TutorCard, 'key' | 'subject'>) => `/family/call?tutor=${encodeURIComponent(t.key)}${t.subject ? `&subject=${encodeURIComponent(t.subject)}` : ''}`;
 
 function Card({ tutor, w, call }: { tutor: TutorCard; w: Words; call: boolean }) {

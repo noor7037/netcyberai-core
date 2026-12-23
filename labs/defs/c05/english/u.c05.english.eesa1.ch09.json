@@ -32,8 +32,10 @@
   {
    "n": "9.4",
    "title": "Let us Listen: making questions with the WH family",
-   "labs": [],
-   "why_no_lab": "Group question-making is an oral class activity that works when books are closed."
+   "labs": [
+    "c05-english-eesa1-ch09-wh"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "9.5",
@@ -914,6 +916,261 @@
      "say": {
       "en": "Say five more -tion words aloud, like mention and ration. Clap each one and count its beats.",
       "hi": "पाँच और -tion वाले शब्द, जैसे mention और ration, ज़ोर से बोलो। हर एक पर ताली बजाकर बीट गिनो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-english-eesa1-ch09-wh",
+   "topic": "9.4",
+   "template": "match",
+   "title": {
+    "en": "The WH family",
+    "hi": "WH परिवार"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "who",
+      "left": {
+       "en": "Who",
+       "hi": "Who"
+      },
+      "right": {
+       "en": "asks about a person",
+       "hi": "किसी इंसान के बारे में पूछता है"
+      },
+      "why": {
+       "en": "Who asks about a person: Who digs the garden? The gardener.",
+       "hi": "Who इंसान के बारे में पूछता है: Who digs the garden? The gardener."
+      }
+     },
+     {
+      "id": "where",
+      "left": {
+       "en": "Where",
+       "hi": "Where"
+      },
+      "right": {
+       "en": "asks about a place",
+       "hi": "किसी जगह के बारे में पूछता है"
+      },
+      "why": {
+       "en": "Where asks about a place: Where does the watchman walk? In the lane.",
+       "hi": "Where जगह के बारे में पूछता है: Where does the watchman walk? In the lane."
+      }
+     },
+     {
+      "id": "when",
+      "left": {
+       "en": "When",
+       "hi": "When"
+      },
+      "right": {
+       "en": "asks about a time",
+       "hi": "समय के बारे में पूछता है"
+      },
+      "why": {
+       "en": "When asks about a time: When does he walk? At night.",
+       "hi": "When समय के बारे में पूछता है: When does he walk? At night."
+      }
+     },
+     {
+      "id": "why",
+      "left": {
+       "en": "Why",
+       "hi": "Why"
+      },
+      "right": {
+       "en": "asks for a reason",
+       "hi": "वजह पूछता है"
+      },
+      "why": {
+       "en": "Why asks for a reason, and the answer often has because.",
+       "hi": "Why वजह पूछता है, और जवाब में अक्सर because आता है।"
+      }
+     },
+     {
+      "id": "what",
+      "left": {
+       "en": "What",
+       "hi": "What"
+      },
+      "right": {
+       "en": "asks about a thing or an action",
+       "hi": "किसी चीज़ या काम के बारे में पूछता है"
+      },
+      "why": {
+       "en": "What asks about a thing: What does the hawker sell? Bangles.",
+       "hi": "What चीज़ के बारे में पूछता है: What does the hawker sell? Bangles."
+      }
+     },
+     {
+      "id": "how",
+      "left": {
+       "en": "How",
+       "hi": "How"
+      },
+      "right": {
+       "en": "asks about the way something is done",
+       "hi": "काम किस तरह होता है, ये पूछता है"
+      },
+      "why": {
+       "en": "How asks about the way: How does he dig? With a spade.",
+       "hi": "How तरीक़ा पूछता है: How does he dig? With a spade."
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:who",
+     "expect": "matched:who",
+     "say": {
+      "en": "Tap 'Who'. Then tap what it asks about.",
+      "hi": "'Who' पर टैप करो। फिर टैप करो कि वो किसके बारे में पूछता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The answer is 'at night'. Which question word asked for it?",
+      "hi": "जवाब है 'at night'। किस question word ने ये पूछा होगा?"
+     },
+     "options": [
+      {
+       "id": "when",
+       "en": "When",
+       "hi": "शब्द: When"
+      },
+      {
+       "id": "where",
+       "en": "Where",
+       "hi": "शब्द: Where"
+      }
+     ],
+     "answer": "when"
+    },
+    {
+     "kind": "do",
+     "target": "left:when",
+     "expect": "matched:when",
+     "say": {
+      "en": "Match 'When'.",
+      "hi": "'When' को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:why",
+     "expect": "matched:why",
+     "say": {
+      "en": "Match 'Why'.",
+      "hi": "'Why' को मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest, then tap Check.",
+      "hi": "बाक़ी जोड़ियाँ मिलाओ, फिर Check पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Question words are called the WH family because most begin with wh: who, what, where, when, why. How is part of the family too. Each one asks for a different kind of answer, so pick the word that fits the answer you want.",
+      "hi": "question words को WH family कहते हैं क्योंकि ज़्यादातर wh से शुरू होते हैं: who, what, where, when, why। How भी इसी परिवार में है। हर शब्द अलग तरह का जवाब माँगता है, इसलिए वो शब्द चुनो जो तुम्हारे चाहे जवाब से मेल खाए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The answer is 'in the garden'. Which word starts the question?",
+        "hi": "जवाब है 'in the garden'। सवाल किस शब्द से शुरू होगा?"
+       },
+       "options": [
+        {
+         "en": "Where",
+         "hi": "शब्द: Where"
+        },
+        {
+         "en": "Who",
+         "hi": "शब्द: Who"
+        },
+        {
+         "en": "When",
+         "hi": "शब्द: When"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Who asks about a person, not a place.",
+         "hi": "Who इंसान के बारे में पूछता है, जगह के बारे में नहीं।"
+        },
+        {
+         "en": "When asks about a time, not a place.",
+         "hi": "When समय पूछता है, जगह नहीं।"
+        }
+       ],
+       "why": {
+        "en": "In the garden is a place, so the question starts with Where.",
+        "hi": "in the garden एक जगह है, इसलिए सवाल Where से शुरू होगा।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which question asks for a reason?",
+        "hi": "कौन-सा सवाल वजह पूछता है?"
+       },
+       "options": [
+        {
+         "en": "What is in the box?",
+         "hi": "वाक्य: What is in the box?"
+        },
+        {
+         "en": "Why is the lane dark?",
+         "hi": "वाक्य: Why is the lane dark?"
+        },
+        {
+         "en": "Who is at the gate?",
+         "hi": "वाक्य: Who is at the gate?"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "What asks about a thing.",
+         "hi": "What किसी चीज़ के बारे में पूछता है।"
+        },
+        "",
+        {
+         "en": "Who asks about a person.",
+         "hi": "Who इंसान के बारे में पूछता है।"
+        }
+       ],
+       "why": {
+        "en": "Why always asks for a reason.",
+        "hi": "Why हमेशा वजह पूछता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Look at a picture in your book. Ask one question with each WH word about it, and answer it aloud.",
+      "hi": "अपनी किताब की कोई तस्वीर देखो। हर WH शब्द से उसके बारे में एक सवाल पूछो, और ज़ोर से जवाब दो।"
      }
     }
    ]

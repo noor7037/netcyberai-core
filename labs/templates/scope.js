@@ -57,18 +57,18 @@
     'epidermal-cell': [T2('Epidermal cell', 'बाह्यत्वचा कोशिका'), T2('Wavy-edged cells fitted together like a jigsaw.', 'टेढ़े-मेढ़े किनारों वाली कोशिकाएँ, पहेली की तरह जुड़ी हुई।'), T2('Together they form a protective skin over the leaf.', 'ये मिलकर पत्ती पर सुरक्षा की त्वचा बनाती हैं।')],
     'guard-cell': [T2('Guard cell', 'रक्षक कोशिका'), T2('Two bean-shaped green cells facing each other.', 'आमने-सामने दो सेम के आकार की हरी कोशिकाएँ।'), T2('They open and close the pore by changing shape.', 'ये अपना आकार बदलकर छिद्र को खोलती और बंद करती हैं।')],
     stoma: [T2('Stoma (pore)', 'रंध्र (छिद्र)'), T2('The small gap between two guard cells.', 'दो रक्षक कोशिकाओं के बीच का छोटा अंतराल।'), T2('Air, carbon dioxide and water vapour pass through it.', 'इससे हवा, कार्बन डाइऑक्साइड और जलवाष्प आते-जाते हैं।')],
-    chloroplast: [T2('Chloroplast', 'हरितलवक'), T2('Tiny green ovals.', 'छोटे हरे अंडाकार।'), T2('It holds chlorophyll and makes food using sunlight.', 'इसमें क्लोरोफ़िल होता है; यह धूप से भोजन बनाता है।')],
+    chloroplast: [T2('Chloroplast', 'हरितलवक'), T2('Tiny green ovals.', 'छोटे हरे अंडाकार।'), T2('It holds chlorophyll and makes food using sunlight.', 'इसमें क्लोरोफ़िल होता है; यह धूप से खाना बनाता है।')],
     rbc: [T2('Red blood cell', 'लाल रुधिर कणिका'), T2('Small round pink discs, paler in the middle, with no nucleus.', 'छोटी गोल गुलाबी तश्तरियाँ, बीच में हल्की, बिना केंद्रक की।'), T2('It carries oxygen using haemoglobin.', 'यह हीमोग्लोबिन की मदद से ऑक्सीजन ले जाती है।')],
     wbc: [T2('White blood cell', 'श्वेत रुधिर कणिका'), T2('A bigger cell with a dark, lobed core. There are only a few.', 'बड़ी कोशिका जिसका केंद्र गहरा और खंडित है। ये बहुत कम होती हैं।'), T2('It fights germs and keeps us safe from infection.', 'यह रोगाणुओं से लड़ती है और संक्रमण से बचाती है।')],
     platelet: [T2('Platelet', 'बिंबाणु (प्लेटलेट)'), T2('Tiny purple bits, much smaller than red cells.', 'छोटे बैंगनी टुकड़े, लाल कणिकाओं से बहुत छोटे।'), T2('It helps blood to clot when we get a cut.', 'चोट लगने पर यह रक्त को जमाने में मदद करता है।')],
-    pseudopodium: [T2('Pseudopodium', 'पादाभ (कूटपाद)'), T2('A finger-like bulge that keeps changing shape.', 'उँगली जैसा उभार जो आकार बदलता रहता है।'), T2('It helps the Amoeba move and catch food.', 'यह अमीबा को चलने और भोजन पकड़ने में मदद करता है।')],
+    pseudopodium: [T2('Pseudopodium', 'पादाभ (कूटपाद)'), T2('A finger-like bulge that keeps changing shape.', 'उँगली जैसा उभार जो आकार बदलता रहता है।'), T2('It helps the Amoeba move and catch food.', 'यह अमीबा को चलने और खाना पकड़ने में मदद करता है।')],
     'contractile-vacuole': [T2('Contractile vacuole', 'संकुचनशील रिक्तिका'), T2('A clear round bubble that slowly fills and then bursts out.', 'साफ़ गोल बुलबुला जो धीरे-धीरे भरता है और फिर खाली हो जाता है।'), T2('It pumps extra water out of the cell.', 'यह कोशिका से फ़ालतू पानी बाहर निकालती है।')],
-    'food-vacuole': [T2('Food vacuole', 'खाद्य रिक्तिका'), T2('A small bubble with food inside.', 'भीतर भोजन वाला छोटा बुलबुला।'), T2('Food is digested inside it.', 'भोजन इसी के भीतर पचता है।')],
-    cilia: [T2('Cilia', 'पक्ष्माभ (सिलिया)'), T2('Tiny hairs all around the edge, beating together.', 'किनारे पर चारों ओर महीन बाल, जो साथ-साथ हिलते हैं।'), T2('They sweep the cell along and push food to its mouth.', 'ये कोशिका को आगे बढ़ाते हैं और भोजन को मुख की ओर धकेलते हैं।')],
-    'oral-groove': [T2('Oral groove', 'मुख खाँच'), T2('A slanting groove on one side of the body.', 'शरीर के एक ओर तिरछी खाँच।'), T2('Food is swept into the cell through this groove.', 'भोजन इसी खाँच से कोशिका में पहुँचता है।')],
+    'food-vacuole': [T2('Food vacuole', 'खाद्य रिक्तिका'), T2('A small bubble with food inside.', 'भीतर खाना वाला छोटा बुलबुला।'), T2('Food is digested inside it.', 'खाना इसी के भीतर पचता है।')],
+    cilia: [T2('Cilia', 'पक्ष्माभ (सिलिया)'), T2('Tiny hairs all around the edge, beating together.', 'किनारे पर चारों ओर महीन बाल, जो साथ-साथ हिलते हैं।'), T2('They sweep the cell along and push food to its mouth.', 'ये कोशिका को आगे बढ़ाते हैं और खाना को मुख की ओर धकेलते हैं।')],
+    'oral-groove': [T2('Oral groove', 'मुख खाँच'), T2('A slanting groove on one side of the body.', 'शरीर के एक ओर तिरछी खाँच।'), T2('Food is swept into the cell through this groove.', 'खाना इसी खाँच से कोशिका में पहुँचता है।')],
     macronucleus: [T2('Macronucleus', 'बृहत् केंद्रक'), T2('The large bean-shaped core in the middle.', 'बीच में बड़ा सेम के आकार का केंद्र।'), T2('It controls the daily work of the cell.', 'यह कोशिका के रोज़ के कामों को नियंत्रित करता है।')],
     bud: [T2('Bud', 'मुकुल (कली)'), T2('A small round bump growing out of a bigger cell.', 'बड़ी कोशिका से निकलता छोटा गोल उभार।'), T2('It grows into a new yeast cell. This is budding.', 'यह बढ़कर नई यीस्ट कोशिका बनता है। इसे मुकुलन कहते हैं।')],
-    hypha: [T2('Hypha', 'कवकतंतु (हाइफ़ा)'), T2('A thin tube that branches into a web. It has no cross walls.', 'पतली नली जो जाल की तरह शाखाएँ बनाती है। इसमें आड़ी दीवारें नहीं होतीं।'), T2('It spreads over the bread and absorbs food.', 'यह डबलरोटी पर फैलकर भोजन सोखता है।')],
+    hypha: [T2('Hypha', 'कवकतंतु (हाइफ़ा)'), T2('A thin tube that branches into a web. It has no cross walls.', 'पतली नली जो जाल की तरह शाखाएँ बनाती है। इसमें आड़ी दीवारें नहीं होतीं।'), T2('It spreads over the bread and absorbs food.', 'यह डबलरोटी पर फैलकर खाना सोखता है।')],
     sporangiophore: [T2('Sporangiophore', 'बीजाणुधानीधर'), T2('A stalk that stands up from the web.', 'जाल से ऊपर उठा हुआ डंठल।'), T2('It holds the spore case high so spores can fly away.', 'यह बीजाणुधानी को ऊँचा रखता है ताकि बीजाणु उड़ सकें।')],
     sporangium: [T2('Sporangium', 'बीजाणुधानी'), T2('A dark round ball on top of a stalk.', 'डंठल के ऊपर गहरी गोल गेंद।'), T2('It is the case full of spores.', 'यह बीजाणुओं से भरा डिब्बा है।')],
     spores: [T2('Spores', 'बीजाणु'), T2('Tiny dark oval grains scattered near a broken case.', 'टूटी बीजाणुधानी के पास बिखरे छोटे गहरे अंडाकार दाने।'), T2('Each spore can grow into a new mould.', 'हर बीजाणु से नई फफूँद उग सकती है।')],
@@ -82,13 +82,13 @@
     telophase: [T2('Telophase cell', 'अंत्यावस्था की कोशिका'), T2('Two new groups at the two ends and a new wall forming between them.', 'दोनों सिरों पर दो नए समूह और बीच में बनती नई दीवार।'), T2('Two new nuclei form and the cell splits into two cells.', 'दो नए केंद्रक बनते हैं और कोशिका दो कोशिकाओं में बँट जाती है।')],
     vessel: [T2('Xylem vessel', 'जाइलम वाहिका'), T2('A long empty tube with red rings or spirals on its wall.', 'लंबी खाली नली जिसकी दीवार पर लाल छल्ले या सर्पिल हैं।'), T2('It carries water and minerals up from the roots.', 'यह जड़ों से पानी और खनिज ऊपर ले जाती है।')],
     lignin: [T2('Lignin thickening', 'लिग्निन मोटाई'), T2('The hard red spiral band inside the vessel wall.', 'वाहिका की दीवार के भीतर कठोर लाल सर्पिल पट्टी।'), T2('Hard lignin makes the tube strong so it does not collapse.', 'कठोर लिग्निन नली को मज़बूत रखता है ताकि वह पिचके नहीं।')],
-    parenchyma: [T2('Parenchyma cell', 'मृदूतक कोशिका'), T2('A thin-walled brick-shaped cell with a nucleus.', 'पतली दीवार वाली ईंट जैसी कोशिका, जिसमें केंद्रक है।'), T2('It stores food and fills the space between other cells.', 'यह भोजन जमा करती है और दूसरी कोशिकाओं के बीच जगह भरती है।')],
+    parenchyma: [T2('Parenchyma cell', 'मृदूतक कोशिका'), T2('A thin-walled brick-shaped cell with a nucleus.', 'पतली दीवार वाली ईंट जैसी कोशिका, जिसमें केंद्रक है।'), T2('It stores food and fills the space between other cells.', 'यह खाना जमा करती है और दूसरी कोशिकाओं के बीच जगह भरती है।')],
     fibre: [T2('Fibre', 'तंतु (रेशा)'), T2('A very narrow cell with thick red walls.', 'बहुत पतली कोशिका जिसकी दीवारें मोटी और लाल हैं।'), T2('It makes the stem strong and stiff.', 'यह तने को मज़बूत और कड़ा बनाता है।')],
     'skeletal-fibre': [T2('Skeletal muscle fibre', 'कंकाल पेशी तंतु'), T2('A long, thick, striped cell with many nuclei.', 'लंबी, मोटी, धारीदार कोशिका जिसमें कई केंद्रक हैं।'), T2('It pulls on bones when we choose to move.', 'हम जब चाहें तब यह हड्डियों को खींचकर हिलाता है।')],
     striations: [T2('Striations', 'धारियाँ'), T2('Dark and light bands repeating across the fibre.', 'तंतु पर बार-बार आती गहरी और हल्की पट्टियाँ।'), T2('They show the repeating units that slide to make the muscle shorten.', 'ये दोहराई जाने वाली इकाइयाँ हैं जो फिसलकर पेशी को छोटा करती हैं।')],
     'cardiac-fibre': [T2('Cardiac muscle fibre', 'हृदय पेशी तंतु'), T2('A short striped cell that branches, with one central nucleus.', 'छोटी धारीदार कोशिका जो शाखित है, बीच में एक केंद्रक।'), T2('It beats the heart again and again without tiring.', 'यह बिना थके हृदय को बार-बार धड़काती है।')],
     'intercalated-disc': [T2('Intercalated disc', 'अंतर्विष्ट पट्टिका'), T2('A dark cross-line where two heart cells join.', 'गहरी आड़ी रेखा जहाँ हृदय की दो कोशिकाएँ जुड़ती हैं।'), T2('It passes the signal quickly so the heart beats together.', 'यह संकेत तेज़ी से पहुँचाती है ताकि हृदय साथ-साथ धड़के।')],
-    'smooth-fibre': [T2('Smooth muscle fibre', 'चिकनी पेशी तंतु'), T2('A long cell pointed at both ends, with no stripes and one central nucleus.', 'दोनों सिरों पर नुकीली लंबी कोशिका, बिना धारियों के, बीच में एक केंद्रक।'), T2('It works on its own, for example to move food along the gut.', 'यह अपने आप काम करती है, जैसे आँत में भोजन आगे खिसकाना।')],
+    'smooth-fibre': [T2('Smooth muscle fibre', 'चिकनी पेशी तंतु'), T2('A long cell pointed at both ends, with no stripes and one central nucleus.', 'दोनों सिरों पर नुकीली लंबी कोशिका, बिना धारियों के, बीच में एक केंद्रक।'), T2('It works on its own, for example to move food along the gut.', 'यह अपने आप काम करती है, जैसे आँत में खाना आगे खिसकाना।')],
     'cell-body': [T2('Cell body (cyton)', 'कोशिका काय (साइटॉन)'), T2('The large star-shaped part with a big pale nucleus.', 'बड़ा तारे जैसा भाग जिसमें बड़ा हल्का केंद्रक है।'), T2('It makes what the neuron needs and decides its work.', 'यह न्यूरॉन की ज़रूरत की चीज़ें बनाती है और उसका काम तय करती है।')],
     dendrite: [T2('Dendrite', 'द्रुमिका (डेंड्राइट)'), T2('Short branching threads coming from the cell body.', 'कोशिका काय से निकले छोटे शाखित धागे।'), T2('It receives the message from the next neuron.', 'यह अगले न्यूरॉन से संदेश ग्रहण करती है।')],
     axon: [T2('Axon', 'ऐक्सॉन'), T2('One long thin fibre leaving the cell body.', 'कोशिका काय से निकला एक लंबा पतला तंतु।'), T2('It carries the message away to other cells.', 'यह संदेश को दूसरी कोशिकाओं तक ले जाता है।')],
@@ -97,8 +97,8 @@
     bacillus: [T2('Bacillus (rod)', 'दंडाणु (छड़ आकार)'), T2('A short stick-shaped bacterium.', 'छोटी छड़ जैसा जीवाणु।'), T2('Rod bacteria such as Lactobacillus turn milk into curd.', 'लैक्टोबैसिलस जैसे छड़ जीवाणु दूध को दही बनाते हैं।')],
     coccus: [T2('Coccus (ball)', 'गोलाणु (गोल)'), T2('A tiny round bacterium, often in pairs or chains.', 'छोटा गोल जीवाणु, अक्सर जोड़ों या लड़ियों में।'), T2('Round bacteria can live alone, in pairs, in chains or in clusters.', 'गोल जीवाणु अकेले, जोड़ों, लड़ियों या गुच्छों में रह सकते हैं।')],
     spirillum: [T2('Spirillum (spiral)', 'सर्पिलाणु (सर्पिल)'), T2('A bacterium twisted like a spring.', 'स्प्रिंग की तरह मुड़ा जीवाणु।'), T2('Spiral bacteria have a twisted body and some cause disease.', 'सर्पिल जीवाणुओं का शरीर मुड़ा होता है और कुछ रोग फैलाते हैं।')],
-    pyrenoid: [T2('Pyrenoid', 'पाइरेनॉइड'), T2('Small round dots along the green ribbon.', 'हरी पट्टी पर छोटे गोल बिंदु।'), T2('It makes and stores starch, the food of the alga.', 'यह स्टार्च बनाता और जमा करता है, जो शैवाल का भोजन है।')],
-    ribbon: [T2('Spiral chloroplast', 'सर्पिल हरितलवक'), T2('A green ribbon twisting like a spring along the cell.', 'कोशिका में स्प्रिंग की तरह घूमती हरी पट्टी।'), T2('It makes food by photosynthesis.', 'यह प्रकाश-संश्लेषण से भोजन बनाता है।')],
+    pyrenoid: [T2('Pyrenoid', 'पाइरेनॉइड'), T2('Small round dots along the green ribbon.', 'हरी पट्टी पर छोटे गोल बिंदु।'), T2('It makes and stores starch, the food of the alga.', 'यह स्टार्च बनाता और जमा करता है, जो शैवाल का खाना है।')],
+    ribbon: [T2('Spiral chloroplast', 'सर्पिल हरितलवक'), T2('A green ribbon twisting like a spring along the cell.', 'कोशिका में स्प्रिंग की तरह घूमती हरी पट्टी।'), T2('It makes food by photosynthesis.', 'यह प्रकाश-संश्लेषण से खाना बनाता है।')],
   };
 
   // A slide lists its parts as [id, lowest lens (0 = 4x, 1 = 10x, 2 = 40x) at which the part can be told apart, optional look override].
@@ -258,7 +258,7 @@
     name: T2('Stomata', 'रंध्र'), kind: T2('Leaf surface', 'पत्ती की सतह'),
     parts: [['stoma', 1], ['guard-cell', 1], ['epidermal-cell', 1], ['chloroplast', 2]],
     count: T2('stomata', 'रंध्र'), core: ['stoma', 'guard-cell', 'chloroplast'],
-    real: T2('One pore is about 0.02 mm long. A leaf can have over 100 pores in every square millimetre.', 'एक रंध्र लगभग 0.02 मिमी लंबा होता है। पत्ती के हर वर्ग मिलीमीटर में 100 से अधिक रंध्र हो सकते हैं।'),
+    real: T2('One pore is about 0.02 mm long. A leaf can have over 100 pores in every square millimetre.', 'एक रंध्र लगभग 0.02 मिमी लंबा होता है। पत्ती के हर वर्ग मिलीमीटर में 100 से ज़्यादा रंध्र हो सकते हैं।'),
     fact: T2('Stomata are the tiny doors of a leaf. When the guard cells are full of water they bend apart and the pore opens; when they lose water the pore closes. Some pores here are open and some are closed.', 'रंध्र पत्ती के छोटे दरवाज़े हैं। जब रक्षक कोशिकाएँ पानी से भरती हैं तो मुड़कर अलग होती हैं और छिद्र खुलता है; पानी घटने पर छिद्र बंद हो जाता है। यहाँ कुछ रंध्र खुले हैं और कुछ बंद।'),
     draw(E) { epiderm(E, 44, 0.3, 7, { cell: '#E9F1DC', wall: '#A8B58A', nuc: '#C4CDA8', nuc2: '#8F9B72', countStomata: true, open: (s) => (s.q < 0.28 ? s.q * 0.5 : 0.5 + 0.5 * s.o) }); },
   });
@@ -270,7 +270,7 @@
     parts: [['rbc', 0], ['wbc', 1], ['nucleus', 2, T2('The dark purple core of a white cell, in 2 to 5 lobes. Red cells have none.', 'श्वेत कणिका का गहरा बैंगनी केंद्र, 2 से 5 खंडों में। लाल कणिकाओं में नहीं होता।')], ['platelet', 2]],
     count: T2('red blood cells', 'लाल रुधिर कणिकाएँ'), core: ['rbc', 'wbc', 'platelet'],
     real: T2('A red blood cell is about 0.007 mm wide. White cells are about twice as big.', 'लाल रुधिर कणिका लगभग 0.007 मिमी चौड़ी होती है। श्वेत कणिकाएँ लगभग दुगनी बड़ी होती हैं।'),
-    note: T2('Blood cells are tiny, so this slide is shown with a stronger objective, like the 100x oil lens in a lab. White cells are really much rarer than shown.', 'रक्त कोशिकाएँ बहुत छोटी हैं, इसलिए यह स्लाइड अधिक क्षमता वाले ऑब्जेक्टिव से दिखाई गई है, जैसे प्रयोगशाला का 100x ऑयल लेंस। असल में श्वेत कणिकाएँ दिखाए से बहुत कम होती हैं।'),
+    note: T2('Blood cells are tiny, so this slide is shown with a stronger objective, like the 100x oil lens in a lab. White cells are really much rarer than shown.', 'रक्त कोशिकाएँ बहुत छोटी हैं, इसलिए यह स्लाइड ज़्यादा क्षमता वाले ऑब्जेक्टिव से दिखाई गई है, जैसे प्रयोग कक्ष का 100x ऑयल लेंस। असल में श्वेत कणिकाएँ दिखाए से बहुत कम होती हैं।'),
     fact: T2('Red cells are round discs thinner in the middle and have no nucleus. White cells are bigger and have a nucleus; without a stain you can hardly see it. Platelets are tiny pieces that help blood to clot.', 'लाल कणिकाएँ बीच में पतली गोल तश्तरियाँ होती हैं और उनमें केंद्रक नहीं होता। श्वेत कणिकाएँ बड़ी होती हैं और उनमें केंद्रक होता है; रंग के बिना वह मुश्किल से दिखता है। बिंबाणु छोटे टुकड़े हैं जो रक्त जमाने में मदद करते हैं।'),
     draw(E) {
       const { c } = E, T = 100;
@@ -351,7 +351,7 @@
     parts: [['cilia', 2], ['oral-groove', 2], ['macronucleus', 2], ['contractile-vacuole', 2], ['food-vacuole', 2]],
     count: T2('Paramecia', 'पैरामीशियम'), core: ['cilia', 'macronucleus', 'contractile-vacuole'],
     real: T2('A Paramecium is about 0.2 mm long, shaped like a slipper.', 'पैरामीशियम लगभग 0.2 मिमी लंबा और चप्पल के आकार का होता है।'),
-    fact: T2('Paramecium is a slipper-shaped single cell covered with cilia. Beating together, the cilia make it swim and sweep food into the oral groove. A stain stops it at once.', 'पैरामीशियम चप्पल के आकार की एककोशिकीय जीव है जो पक्ष्माभों से ढकी है। पक्ष्माभ साथ-साथ चलकर इसे तैराते हैं और भोजन को मुख खाँच में पहुँचाते हैं। रंग डालते ही यह रुक जाता है।'),
+    fact: T2('Paramecium is a slipper-shaped single cell covered with cilia. Beating together, the cilia make it swim and sweep food into the oral groove. A stain stops it at once.', 'पैरामीशियम चप्पल के आकार की एककोशिकीय जीव है जो पक्ष्माभों से ढकी है। पक्ष्माभ साथ-साथ चलकर इसे तैराते हैं और खाना को मुख खाँच में पहुँचाते हैं। रंग डालते ही यह रुक जाता है।'),
     draw(E) {
       const { c, t } = E, T = 1500, Ln = 215, Wd = 56;
       const hw = (u) => (Wd / 2) * (Math.pow(u, 0.75) * Math.pow(1 - u, 0.55)) / 0.413;
@@ -402,9 +402,9 @@
     parts: [['cell-wall', 1], ['bud', 1], ['nucleus', 2, T2('A small dot beside the big vacuole. It is easier to see after a stain.', 'बड़ी रिक्तिका के पास छोटा बिंदु। रंग के बाद आसानी से दिखता है।')], ['vacuole', 2]],
     count: T2('yeast cells', 'यीस्ट कोशिकाएँ'), core: ['cell-wall', 'bud', 'vacuole'],
     real: T2('A yeast cell is about 0.006 mm wide, smaller than a cheek cell.', 'यीस्ट की कोशिका लगभग 0.006 मिमी चौड़ी होती है, गाल की कोशिका से छोटी।'),
-    note: T2('Yeast cells are tiny, so the picture uses a stronger objective than the 40x lens, like the oil lens in a lab.', 'यीस्ट कोशिकाएँ बहुत छोटी हैं, इसलिए चित्र 40x लेंस से अधिक क्षमता वाले ऑब्जेक्टिव से दिखाया गया है, जैसे प्रयोगशाला का ऑयल लेंस।'),
-    fact: T2('Yeast is a fungus made of one oval cell. A new cell grows out as a small bud and then breaks off. This is budding. Living yeast removes methylene blue, so only the dead cells stay blue.', 'यीस्ट एक अंडाकार कोशिका वाला कवक है। नई कोशिका छोटी कली के रूप में निकलती है और फिर अलग हो जाती है। इसे मुकुलन कहते हैं। जीवित यीस्ट मेथिलीन ब्लू का रंग हटा देता है, इसलिए केवल मृत कोशिकाएँ नीली रहती हैं।'),
-    sx: { 'methylene-blue': T2('Living yeast cells remove the blue colour, so most cells stay pale. Only the dead cells stay blue.', 'जीवित यीस्ट कोशिकाएँ नीला रंग हटा देती हैं, इसलिए अधिकतर कोशिकाएँ हल्की रहती हैं। केवल मृत कोशिकाएँ नीली रहती हैं।') },
+    note: T2('Yeast cells are tiny, so the picture uses a stronger objective than the 40x lens, like the oil lens in a lab.', 'यीस्ट कोशिकाएँ बहुत छोटी हैं, इसलिए चित्र 40x लेंस से ज़्यादा क्षमता वाले ऑब्जेक्टिव से दिखाया गया है, जैसे प्रयोग कक्ष का ऑयल लेंस।'),
+    fact: T2('Yeast is a fungus made of one oval cell. A new cell grows out as a small bud and then breaks off. This is budding. Living yeast removes methylene blue, so only the dead cells stay blue.', 'यीस्ट एक अंडाकार कोशिका वाला कवक है। नई कोशिका छोटी कली के रूप में निकलती है और फिर अलग हो जाती है। इसे मुकुलन कहते हैं। जीवित यीस्ट मेथिलीन ब्लू का रंग हटा देता है, इसलिए सिर्फ़ मृत कोशिकाएँ नीली रहती हैं।'),
+    sx: { 'methylene-blue': T2('Living yeast cells remove the blue colour, so most cells stay pale. Only the dead cells stay blue.', 'जीवित यीस्ट कोशिकाएँ नीला रंग हटा देती हैं, इसलिए अधिकतर कोशिकाएँ हल्की रहती हैं। सिर्फ़ मृत कोशिकाएँ नीली रहती हैं।') },
     draw(E) {
       const { c } = E, T = 70, mb = E.stainNow === 'methylene-blue' || E.stainPrev === 'methylene-blue';
       E.tiles(T, 8, (i, j, R, ox, oy) => {
@@ -437,7 +437,7 @@
     parts: [['hypha', 0], ['sporangiophore', 0], ['sporangium', 0], ['spores', 2]],
     count: T2('spore cases (sporangia)', 'बीजाणुधानियाँ'), core: ['hypha', 'sporangium', 'spores'],
     real: T2('A spore case is about 0.15 mm wide. A hypha is thinner than a hair, about 0.01 mm.', 'बीजाणुधानी लगभग 0.15 मिमी चौड़ी होती है। कवकतंतु बाल से भी पतला, लगभग 0.01 मिमी होता है।'),
-    fact: T2('A mould is a fungus. Its body is a web of fine threads called hyphae that spread over food and absorb it. Upright stalks carry round spore cases. When a case breaks, thousands of spores float away.', 'फफूँद एक कवक है। इसका शरीर कवकतंतुओं (हाइफ़ा) के महीन धागों का जाल है जो भोजन पर फैलकर उसे सोखता है। सीधे डंठल गोल बीजाणुधानी उठाते हैं। टूटने पर हज़ारों बीजाणु हवा में उड़ जाते हैं।'),
+    fact: T2('A mould is a fungus. Its body is a web of fine threads called hyphae that spread over food and absorb it. Upright stalks carry round spore cases. When a case breaks, thousands of spores float away.', 'फफूँद एक कवक है। इसका शरीर कवकतंतुओं (हाइफ़ा) के महीन धागों का जाल है जो खाना पर फैलकर उसे सोखता है। सीधे डंठल गोल बीजाणुधानी उठाते हैं। टूटने पर हज़ारों बीजाणु हवा में उड़ जाते हैं।'),
     draw(E) {
       const { c } = E, T = 700;
       const cH = E.col('cyto', '#CDD3BD'), cI = E.col('cyto', '#EEF0E2'), cNu = E.col('nuc', '#A9B393'), lw = E.w(10, 1.3);
@@ -478,7 +478,7 @@
   // ---------------------------------------------------------------- 10. pollen grains (spiny and smooth types, some with a pollen tube)
   slide('pollen', {
     s: 0.5, bg: '#FAF6E8', ext: { x: 1100, y: 800 }, tint: '#F0D36A',
-    name: T2('Pollen grains', 'परागकण'), kind: T2('Flower', 'पुष्प'),
+    name: T2('Pollen grains', 'परागकण'), kind: T2('Flower', 'फूल'),
     parts: [['pollen-grain', 0], ['exine', 2], ['germ-pore', 2], ['pollen-tube', 1]],
     count: T2('pollen grains', 'परागकण'), core: ['pollen-grain', 'exine', 'pollen-tube'],
     real: T2('Pollen grains are about 0.03 to 0.05 mm wide. Each plant species has its own shape.', 'परागकण लगभग 0.03 से 0.05 मिमी चौड़े होते हैं। हर पौधे की प्रजाति का अपना आकार होता है।'),
@@ -526,7 +526,7 @@
     parts: [['cell-wall', 1], ['nucleus', 2, T2('A round nucleus with a smooth edge and a dot inside. The cell is not dividing.', 'चिकने किनारे और भीतर बिंदु वाला गोल केंद्रक। कोशिका विभाजित नहीं हो रही।')], ['prophase', 2], ['metaphase', 2], ['anaphase', 2], ['telophase', 2]],
     count: T2('cells', 'कोशिकाएँ'), core: ['nucleus', 'metaphase', 'anaphase'],
     real: T2('A root tip cell is about 0.02 mm across. An onion cell has 16 chromosomes.', 'जड़ के सिरे की कोशिका लगभग 0.02 मिमी की होती है। प्याज़ की कोशिका में 16 गुणसूत्र होते हैं।'),
-    note: T2('Root tip cells are small, so the picture uses a stronger objective than the 40x lens. Here about 1 cell in 5 is dividing.', 'जड़ के सिरे की कोशिकाएँ छोटी हैं, इसलिए चित्र 40x लेंस से अधिक क्षमता वाले ऑब्जेक्टिव से दिखाया गया है। यहाँ लगभग हर 5 में से 1 कोशिका विभाजित हो रही है।'),
+    note: T2('Root tip cells are small, so the picture uses a stronger objective than the 40x lens. Here about 1 cell in 5 is dividing.', 'जड़ के सिरे की कोशिकाएँ छोटी हैं, इसलिए चित्र 40x लेंस से ज़्यादा क्षमता वाले ऑब्जेक्टिव से दिखाया गया है। यहाँ लगभग हर 5 में से 1 कोशिका विभाजित हो रही है।'),
     fact: T2('The tip of a root keeps growing because its cells keep dividing. Dividing goes through four stages: prophase, metaphase, anaphase and telophase. Safranin colours the chromosomes red so you can count them.', 'जड़ का सिरा बढ़ता रहता है क्योंकि उसकी कोशिकाएँ बार-बार विभाजित होती हैं। विभाजन के चार चरण हैं: पूर्वावस्था, मध्यावस्था, पश्चावस्था और अंत्यावस्था। सैफ़्रेनिन गुणसूत्रों को लाल रंगता है ताकि उन्हें गिना जा सके।'),
     draw(E) {
       const { c } = E, CW = 20, CH = 28;
@@ -738,8 +738,8 @@
     name: T2('Bacteria (curd smear)', 'जीवाणु (दही का स्मीयर)'), kind: T2('Microbes', 'सूक्ष्मजीव'),
     parts: [['bacillus', 1], ['coccus', 1], ['spirillum', 1]],
     count: T2('rod-shaped bacteria', 'छड़ के आकार के जीवाणु'), core: ['bacillus', 'coccus', 'spirillum'],
-    real: T2('A bacterium is only about 0.001 to 0.005 mm long, a thousand times smaller than a millimetre.', 'जीवाणु केवल लगभग 0.001 से 0.005 मिमी लंबा होता है, एक मिलीमीटर का हज़ारवाँ भाग।'),
-    note: T2('Bacteria are so small that a real lab uses the 100x oil lens. This slide shows the field that lens gives, so the 40x button here stands for that strong lens.', 'जीवाणु इतने छोटे हैं कि असली प्रयोगशाला में 100x ऑयल लेंस लगता है। यह स्लाइड उसी लेंस का दृश्य दिखाती है, इसलिए यहाँ 40x बटन उस शक्तिशाली लेंस के लिए है।'),
+    real: T2('A bacterium is only about 0.001 to 0.005 mm long, a thousand times smaller than a millimetre.', 'जीवाणु सिर्फ़ लगभग 0.001 से 0.005 मिमी लंबा होता है, एक मिलीमीटर का हज़ारवाँ भाग।'),
+    note: T2('Bacteria are so small that a real lab uses the 100x oil lens. This slide shows the field that lens gives, so the 40x button here stands for that strong lens.', 'जीवाणु इतने छोटे हैं कि असली प्रयोग कक्ष में 100x ऑयल लेंस लगता है। यह स्लाइड उसी लेंस का दृश्य दिखाती है, इसलिए यहाँ 40x बटन उस शक्तिशाली लेंस के लिए है।'),
     fact: T2('Bacteria are single cells with no nucleus. They come in three shapes: rods, balls and spirals. Unstained, they are nearly invisible and jiggle in the water. A stain fixes them and makes them stand out.', 'जीवाणु बिना केंद्रक वाली एककोशिकीय जीव हैं। इनके तीन आकार होते हैं: छड़, गोले और सर्पिल। बिना रंग के ये लगभग दिखते नहीं और पानी में काँपते रहते हैं। रंग इन्हें स्थिर करके उभार देता है।'),
     draw(E) {
       const { c, t } = E, T = 24;
@@ -767,7 +767,7 @@
     parts: [['ribbon', 1], ['pyrenoid', 2], ['nucleus', 2, T2('A round, pale disc in the middle of the cell, held by thin strands.', 'कोशिका के बीच में पतले धागों से टिका गोल, हल्का चकत्ता।')], ['cell-wall', 1], ['vacuole', 2]],
     count: T2('cells', 'कोशिकाएँ'), core: ['ribbon', 'pyrenoid', 'nucleus'],
     real: T2('A Spirogyra cell is about 0.035 mm wide and 0.1 mm long. Cells join end to end in a thread.', 'स्पाइरोगायरा की कोशिका लगभग 0.035 मिमी चौड़ी और 0.1 मिमी लंबी होती है। कोशिकाएँ सिरे से सिरा जुड़कर धागा बनाती हैं।'),
-    fact: T2('Spirogyra grows as green slimy threads in ponds. Each cell has a green chloroplast twisted like a spring. Iodine turns the starch around the pyrenoids blue-black, which shows that the alga makes food by photosynthesis.', 'स्पाइरोगायरा तालाबों में हरे चिपचिपे धागों के रूप में उगती है। हर कोशिका में स्प्रिंग की तरह मुड़ा हरा हरितलवक होता है। आयोडीन पाइरेनॉइड के चारों ओर के स्टार्च को नीला-काला कर देता है, जिससे पता चलता है कि शैवाल प्रकाश-संश्लेषण से भोजन बनाती है।'),
+    fact: T2('Spirogyra grows as green slimy threads in ponds. Each cell has a green chloroplast twisted like a spring. Iodine turns the starch around the pyrenoids blue-black, which shows that the alga makes food by photosynthesis.', 'स्पाइरोगायरा तालाबों में हरे चिपचिपे धागों के रूप में उगती है। हर कोशिका में स्प्रिंग की तरह मुड़ा हरा हरितलवक होता है। आयोडीन पाइरेनॉइड के चारों ओर के स्टार्च को नीला-काला कर देता है, जिससे पता चलता है कि शैवाल प्रकाश-संश्लेषण से खाना बनाती है।'),
     sx: { iodine: T2('Iodine turns the starch around the pyrenoids blue-black. The nucleus turns yellow-brown.', 'आयोडीन पाइरेनॉइड के चारों ओर के स्टार्च को नीला-काला करता है। केंद्रक पीला-भूरा हो जाता है।') },
     draw(E) {
       const { c } = E, T = 520;
@@ -827,7 +827,7 @@
     across: T2('across', 'चौड़ा'), eyepiece: T2('lens × 10 eyepiece', 'लेंस × 10 नेत्रिका'),
     focusTitle: T2('Focus the picture', 'चित्र को साफ़ करो'),
     f1: T2('Turn the coarse knob until shapes appear.', 'आकृतियाँ दिखने तक मोटा नॉब घुमाओ।'), f2: T2('Turn the fine knob until the picture is sharp.', 'चित्र साफ़ होने तक बारीक नॉब घुमाओ।'),
-    f3: T2('Change to a stronger lens.', 'अधिक क्षमता वाला लेंस चुनो।'), f4: T2('Focus again with the fine knob.', 'बारीक नॉब से फिर साफ़ करो।'),
+    f3: T2('Change to a stronger lens.', 'ज़्यादा क्षमता वाला लेंस चुनो।'), f4: T2('Focus again with the fine knob.', 'बारीक नॉब से फिर साफ़ करो।'),
     findTitle: T2('Find the part', 'भाग पहचानो'), arrowQ: T2('What is the part the arrow points to?', 'तीर जिस भाग की ओर है, वह क्या है?'),
     score: T2('Right', 'सही'), next: T2('Next question', 'अगला प्रश्न'), needView: T2('Make the arrow appear first: choose the {l} lens, make it sharp and keep the part in the circle.', 'पहले तीर दिखाओ: {l} लेंस चुनो, चित्र साफ़ करो और भाग को गोले में रखो।'),
     countTitle: T2('Count', 'गिनती'), countQ: T2('Count the {n} you can see in the circle.', 'गोले में जितनी {n} दिख रही हैं, गिनो।'), countHint: T2('Count each one once. Slide the specimen if you need to, but do not move it while you check.', 'हर एक को एक बार गिनो। ज़रूरत हो तो नमूना खिसकाओ, पर जाँचते समय मत हिलाओ।'),
@@ -848,7 +848,7 @@
     freshLive: T2('A fresh sample: the living animals swim and move again.', 'ताज़ा नमूना: जीवित जंतु फिर तैरते और हिलते हैं।'),
     right: T2('Right! It is the {n}.', 'सही! यह {n} है।'), wrong: T2('Not this one. Hint: {h}', 'यह नहीं। संकेत: {h}'), thatIs: T2('{n}: {h}', '{n}: {h}'),
     cRight: T2('Right! There are {n}.', 'सही! कुल {n} हैं।'), cWrong: T2('Not quite. I counted {n}. Look at the numbers on the picture and count again.', 'बिलकुल नहीं। मैंने {n} गिनी। चित्र पर लगी संख्याएँ देखकर फिर गिनो।'),
-    cMany: T2('There are too many to count here. Use a stronger lens or move the slide to a thinner part.', 'यहाँ गिनने के लिए बहुत ज़्यादा हैं। अधिक क्षमता वाला लेंस लगाओ या स्लाइड के कम भरे भाग पर जाओ।'),
+    cMany: T2('There are too many to count here. Use a stronger lens or move the slide to a thinner part.', 'यहाँ गिनने के लिए बहुत ज़्यादा हैं। ज़्यादा क्षमता वाला लेंस लगाओ या स्लाइड के कम भरे भाग पर जाओ।'),
     cNone: T2('Nothing to count in the circle. Slide the specimen.', 'गोले में गिनने को कुछ नहीं है। नमूना खिसकाओ।'),
     dNone: T2('Draw first. Use the paper below.', 'पहले चित्र बनाओ। नीचे के काग़ज़ पर बनाओ।'), dMiss: T2('Good drawing. Still to label: {n}. Find each part, then tap its name.', 'अच्छा चित्र। नाम देना बाकी है: {n}। हर भाग ढूँढो और उसका नाम दबाओ।'),
     dRight: T2('Well done! You drew it and labelled every important part.', 'शाबाश! तुमने चित्र बनाया और हर ज़रूरी भाग को नाम दिया।'),

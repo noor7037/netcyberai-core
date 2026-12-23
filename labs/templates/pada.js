@@ -184,7 +184,7 @@
   const CASES = {
     'प्रथमा': { c: '#1D4ED8', t: '#fff', d: T2('case 1: the doer', 'प्रथमा: कर्ता, काम करने वाला') },
     'द्वितीया': { c: '#7C3AED', t: '#fff', d: T2('case 2: the object, what the action is done to', 'द्वितीया: कर्म, जिस पर काम होता है') },
-    'तृतीया': { c: '#0F766E', t: '#fff', d: T2('case 3: by, with (the means)', 'तृतीया: से, के द्वारा (साधन)') },
+    'तृतीया': { c: '#0F766E', t: '#fff', d: T2('case 3: by, with (the means)', 'तृतीया: से, के से (साधन)') },
     'चतुर्थी': { c: '#EA580C', t: '#1E293B', d: T2('case 4: to, for (the receiver)', 'चतुर्थी: को, के लिए (पाने वाला)') },
     'पञ्चमी': { c: '#E11D48', t: '#fff', d: T2('case 5: from (moving away)', 'पञ्चमी: से (अलग होना)') },
     'षष्ठी': { c: '#0891B2', t: '#fff', d: T2('case 6: of (belonging)', 'षष्ठी: का, की, के (संबंध)') },
@@ -566,7 +566,7 @@
     demo: {
       mode: 'vibhakti', task: T2('Name the job of each word', 'हर शब्द का काम पहचानो'),
       items: [
-        { id: 's1', words: ['बालकः', 'विद्यालयं', 'गच्छति'], tags: ['प्रथमा', 'द्वितीया', 'क्रिया'], gloss: T2('The boy goes to school.', 'बालक विद्यालय जाता है।') },
+        { id: 's1', words: ['बालकः', 'विद्यालयं', 'गच्छति'], tags: ['प्रथमा', 'द्वितीया', 'क्रिया'], gloss: T2('The boy goes to school.', 'बालक स्कूल जाता है।') },
         { id: 's2', words: ['माता', 'बालिकायै', 'फलं', 'ददाति'], tags: ['प्रथमा', 'चतुर्थी', 'द्वितीया', 'क्रिया'], gloss: T2('The mother gives a fruit to the girl.', 'माँ बालिका को फल देती है।') },
       ],
     },

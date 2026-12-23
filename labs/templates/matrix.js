@@ -896,7 +896,7 @@
       if (!allowed(key)) return;
       const v = S[which].slice(), L = lim[which];
       v[i] += d;
-      if (Math.abs(v[i]) > L) { setMsg(W(`The picture only goes up to ${L}.`, `चित्र केवल ${L} तक जाता है।`), ''); return; }
+      if (Math.abs(v[i]) > L) { setMsg(W(`The picture only goes up to ${L}.`, `चित्र सिर्फ़ ${L} तक जाता है।`), ''); return; }
       if (mode === 'line-3d' && which === 'v' && isZeroV(v)) { setMsg(W('A line needs a direction: b cannot be zero.', 'रेखा को दिशा चाहिए: b शून्य नहीं हो सकता।'), ''); return; }
       S[which] = v; afterVec();
     }

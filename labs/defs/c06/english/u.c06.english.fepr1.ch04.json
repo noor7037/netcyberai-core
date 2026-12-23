@@ -32,8 +32,10 @@
   {
    "n": "4.4",
    "title": "Neither...nor and either...or",
-   "labs": [],
-   "why_no_lab": "Needs sentence writing about two real friends; the Let us write task in the book does it best"
+   "labs": [
+    "c06-english-fepr1-ch04-pairs"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.5",
@@ -149,11 +151,56 @@
     },
     {
      "kind": "do",
+     "target": "item:e2",
+     "expect": "placed:e2",
+     "say": {
+      "en": "Tap the card that comes next in the story.",
+      "hi": "कहानी में अगला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:e3",
+     "expect": "placed:e3",
+     "say": {
+      "en": "Tap the card that comes next in the story.",
+      "hi": "कहानी में अगला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:e4",
+     "expect": "placed:e4",
+     "say": {
+      "en": "Tap the card that comes next in the story.",
+      "hi": "कहानी में अगला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "item:e5",
      "expect": "placed:e5",
      "say": {
-      "en": "Place the card that tells when both friends stopped eating.",
-      "hi": "वह कार्ड रखो जिसमें दोनों दोस्त खाना छोड़ देते हैं।"
+      "en": "Tap the card that comes next in the story.",
+      "hi": "कहानी में अगला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:e6",
+     "expect": "placed:e6",
+     "say": {
+      "en": "Tap the card that comes next in the story.",
+      "hi": "कहानी में अगला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:e7",
+     "expect": "placed:e7",
+     "say": {
+      "en": "Tap the last card in the story.",
+      "hi": "कहानी का आख़िरी कार्ड दबाओ।"
      }
     },
     {
@@ -243,7 +290,7 @@
         },
         {
          "en": "The story has only one elephant.",
-         "hi": "कहानी में केवल एक हाथी है।"
+         "hi": "कहानी में सिर्फ़़ एक हाथी है।"
         }
        ]
       }
@@ -424,18 +471,54 @@
     },
     {
      "kind": "do",
+     "target": "left:touched",
+     "expect": "matched:touched",
+     "say": {
+      "en": "Match touched with its opposite.",
+      "hi": "touched को उसके विपरीत शब्द से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:happy",
+     "expect": "matched:happy",
+     "say": {
+      "en": "Match happy with its opposite.",
+      "hi": "happy को उसके विपरीत शब्द से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:connect",
+     "expect": "matched:connect",
+     "say": {
+      "en": "Match connect with its opposite.",
+      "hi": "connect को उसके विपरीत शब्द से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:correct",
+     "expect": "matched:correct",
+     "say": {
+      "en": "Match correct with its opposite.",
+      "hi": "correct को उसके विपरीत शब्द से मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "left:use",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest of the words.",
-      "hi": "बाकी शब्द मिलाओ।"
+      "en": "Last pair: match use with its opposite.",
+      "hi": "आख़िरी जोड़ी: use को उसके विपरीत शब्द से मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
       "en": "Some words get their opposites when we add letters at the front. We add un- to kind, dis- to appear and in- to correct. These first parts are called prefixes. Watch out: each word takes only one of them.",
-      "hi": "कुछ शब्दों के आगे अक्षर जोड़ने से उनके विपरीत शब्द बनते हैं। kind में un-, appear में dis- और correct में in- जोड़ते हैं। शुरू के इन भागों को उपसर्ग (prefix) कहते हैं। ध्यान रखो: हर शब्द के साथ केवल एक ही लगता है।"
+      "hi": "कुछ शब्दों के आगे अक्षर जोड़ने से उनके विपरीत शब्द बनते हैं। kind में un-, appear में dis- और correct में in- जोड़ते हैं। शुरू के इन भागों को उपसर्ग (prefix) कहते हैं। ध्यान रखो: हर शब्द के साथ सिर्फ़़ एक ही लगता है।"
      }
     },
     {
@@ -697,11 +780,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort the other cards, then press Check.",
-      "hi": "बाकी कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Sort the other cards into their groups.",
+      "hi": "बाकी कार्डों को उनके समूहों में छाँटो।"
      }
     },
     {
@@ -748,6 +831,204 @@
      "say": {
       "en": "Say three sentences about yesterday: one with a simple past verb, one with was or were plus -ing, and one with had.",
       "hi": "कल के बारे में तीन वाक्य बोलो: एक सामान्य भूतकाल में, एक was या were और -ing के साथ, और एक had के साथ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch04-pairs",
+   "topic": "4.4",
+   "template": "sort",
+   "title": {
+    "en": "Neither...nor or either...or?",
+    "hi": "Neither...nor या either...or?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "nn",
+      "label": {
+       "en": "neither ... nor",
+       "hi": "neither ... nor (न ... न)"
+      }
+     },
+     {
+      "id": "eo",
+      "label": {
+       "en": "either ... or",
+       "hi": "either ... or (या ... या)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "___ the farmer ___ the mahout was angry.",
+       "hi": "___ the farmer ___ the mahout was angry."
+      },
+      "bin": "nn",
+      "why": {
+       "en": "Not the farmer and not the mahout: neither goes with nor.",
+       "hi": "न किसान, न महावत: neither के साथ nor आता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "___ the mahout ___ the farmer will feed them.",
+       "hi": "___ the mahout ___ the farmer will feed them."
+      },
+      "bin": "eo",
+      "why": {
+       "en": "One of the two will do it, without saying which: either goes with or.",
+       "hi": "दोनों में से कोई एक खिलाएगा, कौन, यह नहीं कहा: either के साथ or आता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "The elephant ate ___ hay ___ grass that day.",
+       "hi": "The elephant ate ___ hay ___ grass that day."
+      },
+      "bin": "nn",
+      "why": {
+       "en": "It ate none of the two, so the sentence says not this and not that.",
+       "hi": "उसने दोनों में से कुछ नहीं खाया, इसलिए वाक्य कहता है न यह, न वह।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "You can have ___ tea ___ milk.",
+       "hi": "You can have ___ tea ___ milk."
+      },
+      "bin": "eo",
+      "why": {
+       "en": "You get one of the two, so it is a choice.",
+       "hi": "दोनों में से एक मिलेगा, इसलिए यह चुनाव है।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "___ the dog ___ the cat came home.",
+       "hi": "___ the dog ___ the cat came home."
+      },
+      "bin": "nn",
+      "why": {
+       "en": "Nobody came, so it is not the dog and not the cat.",
+       "hi": "कोई नहीं आया, यानी न कुत्ता, न बिल्ली।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "We will meet ___ on Monday ___ on Tuesday.",
+       "hi": "We will meet ___ on Monday ___ on Tuesday."
+      },
+      "bin": "eo",
+      "why": {
+       "en": "The meeting is on one of the two days.",
+       "hi": "मिलना दोनों में से किसी एक दिन होगा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the first card, then tap the pair that fits it.",
+      "hi": "पहला कार्ड छुओ, फिर वह जोड़ी छुओ जो उसमें बैठती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Can neither ever go with or?",
+      "hi": "क्या neither कभी or के साथ आ सकता है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, neither goes with nor",
+       "hi": "नहीं, neither के साथ nor आता है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, either way is fine",
+       "hi": "हाँ, दोनों तरह ठीक है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:b",
+     "expect": "correct:b",
+     "say": {
+      "en": "Place the card about who will feed them.",
+      "hi": "कौन खिलाएगा, उस वाले कार्ड को रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Neither...nor says not the first and not the second. Either...or says one of the two. The pair stays together: neither with nor, either with or.",
+      "hi": "Neither...nor कहता है न पहला, न दूसरा। Either...or कहता है दोनों में से एक। जोड़ी साथ रहती है: neither के साथ nor, either के साथ or।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence is correct?",
+        "hi": "कौन-सा वाक्य सही है?"
+       },
+       "options": [
+        "Neither Ravi nor Sita was late.",
+        "Neither Ravi or Sita was late.",
+        "Either Ravi nor Sita was late."
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Neither is paired with nor, so the sentence is correct.",
+        "hi": "Neither के साथ nor है, इसलिए वाक्य सही है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Neither cannot be paired with or.",
+         "hi": "Neither के साथ or नहीं आता।"
+        },
+        {
+         "en": "Either cannot be paired with nor.",
+         "hi": "Either के साथ nor नहीं आता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say two sentences about your lunch today, one with neither...nor and one with either...or.",
+      "hi": "आज के खाने पर दो वाक्य बोलो, एक neither...nor से और एक either...or से।"
      }
     }
    ]

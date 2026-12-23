@@ -250,7 +250,7 @@
   ].forEach(([id, en, hi, lon, lat]) => {
     const of = STATES.filter((s) => s[7] === id && s[0] !== 'CH');
     const join = (a, w) => (a.length > 1 ? a.slice(0, -1).join(', ') + w + a[a.length - 1] : a[0]);
-    const info = id === 'chandigarh' ? T2('Capital of Punjab and Haryana; the city is itself a union territory.', 'पंजाब और हरियाणा की राजधानी; यह शहर स्वयं एक केंद्र-शासित प्रदेश है।')
+    const info = id === 'chandigarh' ? T2('Capital of Punjab and Haryana; the city is itself a union territory.', 'पंजाब और हरियाणा की राजधानी; यह शहर खुद एक केंद्र-शासित प्रदेश है।')
       : id === 'new-delhi' ? T2('The capital of India.', 'भारत की राजधानी।')
       : id === 'srinagar' ? T2('The summer capital of Jammu and Kashmir; Jammu is the winter capital.', 'जम्मू और कश्मीर की ग्रीष्मकालीन राजधानी; जम्मू शीतकालीन राजधानी है।')
       : T2('Capital of ' + join(of.map((s) => s[2]), ' and '), join(of.map((s) => s[3]), ' और ') + ' की राजधानी');
@@ -324,19 +324,19 @@
     ['ghaghara', 'Ghaghara', 'घाघरा', 1080, [[81.3, 30.4], [81.6, 29.6], [81.3, 28.9], [81.25, 28.35], [81.6, 27.6], [82.2, 26.8], [83.2, 26.3], [84.0, 25.95], [84.7, 25.78]], 'Rises in Tibet (as the Karnali), flows through Nepal and joins the Ganga in Bihar.', 'तिब्बत से (करनाली के रूप में) निकलकर नेपाल से होकर बिहार में गंगा से मिलती है।'],
     ['gandak', 'Gandak', 'गंडक', 630, [[84.0, 28.7], [83.9, 27.9], [83.95, 27.4], [84.4, 27.0], [84.8, 26.4], [85.2, 25.7]], 'Comes down from Nepal and joins the Ganga at Hajipur, opposite Patna.', 'नेपाल से उतरकर पटना के सामने हाजीपुर में गंगा से मिलती है।'],
     ['kosi', 'Kosi', 'कोसी', 720, [[86.9, 27.9], [87.1, 27.0], [86.92, 26.53], [86.85, 25.9], [87.25, 25.42]], 'Called the "Sorrow of Bihar" because of its floods; it comes down from Nepal.', 'बाढ़ के कारण "बिहार का शोक" कहलाती है; नेपाल से उतरती है।'],
-    ['luni', 'Luni', 'लूनी', 495, [[74.6, 26.45], [73.8, 26.1], [73.0, 25.9], [72.25, 25.83], [71.7, 25.2], [71.3, 24.5]], 'The river of the Thar desert; it ends in the Rann of Kutch, not in the sea.', 'थार मरुस्थल की नदी; यह समुद्र में नहीं, कच्छ के रण में समाप्त होती है।'],
+    ['luni', 'Luni', 'लूनी', 495, [[74.6, 26.45], [73.8, 26.1], [73.0, 25.9], [72.25, 25.83], [71.7, 25.2], [71.3, 24.5]], 'The river of the Thar desert; it ends in the Rann of Kutch, not in the sea.', 'थार मरुस्थल की नदी; यह समुद्र में नहीं, कच्छ के रण में ख़त्म होती है।'],
     ['mahi', 'Mahi', 'माही', 580, [[75.0, 22.75], [74.7, 23.3], [74.4, 23.55], [73.8, 23.3], [73.4, 22.8], [73.0, 22.4], [72.6, 22.25]], 'Rises in Madhya Pradesh and crosses the Tropic of Cancer twice before reaching the Gulf of Khambhat.', 'मध्य प्रदेश से निकलती है और खंभात की खाड़ी पहुँचने से पहले दो बार कर्क रेखा पार करती है।'],
     ['sabarmati', 'Sabarmati', 'साबरमती', 371, [[73.4, 24.6], [73.05, 23.9], [72.58, 23.03], [72.4, 22.6], [72.3, 22.25]], 'Flows past Ahmedabad, where Gandhiji\'s Sabarmati Ashram stands.', 'अहमदाबाद से होकर बहती है, जहाँ गांधीजी का साबरमती आश्रम है।'],
     ['tungabhadra', 'Tungabhadra', 'तुंगभद्रा', 531, [[75.68, 14.0], [75.9, 14.6], [76.33, 15.27], [76.46, 15.33], [77.3, 15.85], [78.25, 15.95]], 'Formed by the Tunga and the Bhadra; the ruins of Hampi lie on its bank; joins the Krishna.', 'तुंगा और भद्रा के मिलने से बनती है; हम्पी के खंडहर इसके किनारे हैं; कृष्णा से मिलती है।'],
     ['damodar', 'Damodar', 'दामोदर', 592, [[84.6, 23.6], [85.4, 23.75], [86.2, 23.65], [86.8, 23.7], [87.32, 23.5], [87.9, 23.0], [88.1, 22.25]], 'Once called the "Sorrow of Bengal" for its floods; the Damodar Valley Corporation built dams on it and its tributaries.', 'बाढ़ के कारण कभी "बंगाल का शोक" कहलाती थी; दामोदर घाटी निगम ने इस पर और इसकी सहायक नदियों पर बाँध बनाए।'],
     ['teesta', 'Teesta', 'तीस्ता', 414, [[88.5, 27.95], [88.45, 27.3], [88.45, 27.0], [88.7, 26.5], [89.2, 26.1], [89.6, 25.5]], 'Rises in Sikkim and flows through West Bengal into Bangladesh to join the Brahmaputra.', 'सिक्किम से निकलकर पश्चिम बंगाल से बांग्लादेश में जाकर ब्रह्मपुत्र से मिलती है।'],
     ['nile', 'Nile', 'नील', 6650, [[33.2, 0.43], [32.4, 2.4], [31.6, 4.85], [31.65, 9.5], [32.5, 15.6], [33.9, 18.5], [31.5, 21.9], [32.9, 24.1], [32.6, 25.7], [31.25, 30.05], [31.0, 31.5]], 'The longest river in the world, about 6,650 km. It flows north through Egypt to the Mediterranean Sea.', 'दुनिया की सबसे लंबी नदी, लगभग 6,650 किमी। मिस्र से होकर उत्तर में भूमध्य सागर तक बहती है।', 'w'],
-    ['amazon', 'Amazon', 'अमेज़न', 6400, [[-74.5, -8.5], [-73.25, -3.75], [-70, -4.2], [-65, -3.5], [-60, -3.1], [-54.7, -2.4], [-51, -1], [-50, -0.2]], 'Carries more water than any other river; it flows east through the largest rainforest on Earth to the Atlantic Ocean.', 'किसी भी नदी से अधिक पानी ले जाती है; पृथ्वी के सबसे बड़े वर्षावन से होकर पूर्व में अटलांटिक महासागर तक बहती है।', 'w'],
+    ['amazon', 'Amazon', 'अमेज़न', 6400, [[-74.5, -8.5], [-73.25, -3.75], [-70, -4.2], [-65, -3.5], [-60, -3.1], [-54.7, -2.4], [-51, -1], [-50, -0.2]], 'Carries more water than any other river; it flows east through the largest rainforest on Earth to the Atlantic Ocean.', 'किसी भी नदी से ज़्यादा पानी ले जाती है; पृथ्वी के सबसे बड़े वर्षावन से होकर पूर्व में अटलांटिक महासागर तक बहती है।', 'w'],
     ['mississippi', 'Mississippi', 'मिसिसिपी', 3730, [[-95.2, 47.2], [-93.3, 44.95], [-91.2, 41.5], [-90.2, 38.6], [-90.05, 35.15], [-91.1, 32.3], [-90.1, 29.95], [-89.25, 29.15]], 'The main river of the USA; it ends in the Gulf of Mexico.', 'अमेरिका की मुख्य नदी; मैक्सिको की खाड़ी में मिलती है।', 'w'],
     ['yangtze', 'Yangtze', 'यांग्त्सी', 6300, [[91.0, 33.5], [96.5, 32.8], [99.3, 28.5], [104.6, 28.8], [106.55, 29.56], [111.3, 30.7], [114.3, 30.6], [118.8, 32.05], [121.8, 31.4]], 'The longest river in Asia, about 6,300 km; it reaches the sea at Shanghai.', 'एशिया की सबसे लंबी नदी, लगभग 6,300 किमी; शंघाई में समुद्र से मिलती है।', 'w'],
     ['huang-he', 'Huang He', 'ह्वांग हो', 5464, [[96.0, 35.0], [100.5, 36.0], [103.8, 36.05], [106.5, 39.5], [108.0, 40.8], [110.0, 40.6], [110.5, 38.5], [110.4, 34.6], [113.6, 34.9], [117, 36.7], [119.2, 37.75]], 'The "Yellow River" of China, named after the yellow silt it carries.', 'चीन की "पीली नदी", जो अपने साथ बहाई पीली गाद के कारण इस नाम से जानी जाती है।', 'w'],
     ['mekong', 'Mekong', 'मेकांग', 4350, [[94.5, 33.0], [98.5, 29.0], [99.5, 25.0], [100.1, 21.0], [102.6, 17.95], [105.8, 15.1], [104.9, 11.55], [106.6, 9.7]], 'Flows from Tibet through Laos, Cambodia and Vietnam to the South China Sea.', 'तिब्बत से लाओस, कंबोडिया और वियतनाम होकर दक्षिण चीन सागर तक बहती है।', 'w'],
-    ['danube', 'Danube', 'डेन्यूब', 2850, [[8.2, 48.0], [12.0, 48.9], [16.4, 48.2], [19.05, 47.5], [20.45, 44.8], [24.0, 43.7], [27.5, 44.1], [29.6, 45.2]], 'Flows through ten countries, more than any other river, to the Black Sea.', 'किसी भी अन्य नदी से अधिक, दस देशों से होकर काला सागर तक बहती है।', 'w'],
+    ['danube', 'Danube', 'डेन्यूब', 2850, [[8.2, 48.0], [12.0, 48.9], [16.4, 48.2], [19.05, 47.5], [20.45, 44.8], [24.0, 43.7], [27.5, 44.1], [29.6, 45.2]], 'Flows through ten countries, more than any other river, to the Black Sea.', 'किसी भी अन्य नदी से ज़्यादा, दस देशों से होकर काला सागर तक बहती है।', 'w'],
     ['volga', 'Volga', 'वोल्गा', 3530, [[33.0, 57.2], [37.5, 57.5], [44.0, 56.3], [49.1, 55.8], [50.1, 53.2], [46.0, 51.5], [44.5, 48.7], [48.05, 46.35], [48.5, 45.9]], 'The longest river in Europe, about 3,530 km; it ends in the Caspian Sea.', 'यूरोप की सबसे लंबी नदी, लगभग 3,530 किमी; कैस्पियन सागर में मिलती है।', 'w'],
     ['congo', 'Congo', 'कांगो', 4700, [[27.0, -11.5], [26.0, -6.0], [25.5, -2.0], [25.2, 0.5], [22.0, 1.8], [18.3, 0.05], [16.0, -2.5], [15.3, -4.3], [12.3, -6.0]], 'Crosses the Equator twice on its way to the Atlantic Ocean.', 'अटलांटिक महासागर तक जाते हुए दो बार भूमध्य रेखा पार करती है।', 'w'],
     ['niger', 'Niger', 'नाइजर', 4180, [[-10.6, 9.2], [-8.0, 12.6], [-5.0, 14.5], [-3.0, 16.8], [0.0, 16.2], [2.1, 13.5], [4.5, 11.0], [6.75, 7.8], [6.2, 4.3]], 'The main river of West Africa; it flows in a great arc past Timbuktu.', 'पश्चिमी अफ़्रीका की मुख्य नदी; टिम्बकटू से होकर एक बड़े चाप में बहती है।', 'w'],
@@ -417,12 +417,12 @@
   line('monsoon-arabian-north', 'South-west monsoon over Gujarat', 'गुजरात पर दक्षिण-पश्चिम मानसून', 'wind', [[64.5, 16.5], [68.0, 19.5], [71.5, 22.5], [74.5, 25.5]], T2('Part of the Arabian Sea branch moves north over Gujarat and along the Aravalli, which gives Rajasthan little rain.', 'अरब सागर शाखा का कुछ भाग गुजरात के ऊपर और अरावली के साथ उत्तर की ओर बढ़ता है, इसलिए राजस्थान में कम वर्षा होती है।'), { season: 'sw', hide: true });
   line('monsoon-bay', 'South-west monsoon: Bay of Bengal branch', 'दक्षिण-पश्चिम मानसून: बंगाल की खाड़ी शाखा', 'wind', [[83.5, 8.0], [87.5, 13.5], [90.0, 19.5], [90.8, 24.4], [88.5, 26.0], [84.0, 27.0], [79.5, 28.8], [76.5, 30.3]], T2('This branch reaches the North-East first, then turns west along the Himalaya and brings rain to the Ganga plains.', 'यह शाखा पहले पूर्वोत्तर पहुँचती है, फिर हिमालय के साथ पश्चिम की ओर मुड़कर गंगा के मैदान में वर्षा लाती है।'), { season: 'sw' });
   line('monsoon-retreat', 'North-east winds (October–December)', 'उत्तर-पूर्वी हवाएँ (अक्टूबर–दिसंबर)', 'wind', [[90.5, 20.5], [87.0, 17.0], [83.5, 13.8], [80.6, 11.6]], T2('In the retreating monsoon season the winds blow from the north-east; they pick up moisture over the Bay of Bengal and give rain to the Tamil Nadu coast.', 'लौटते मानसून के मौसम में हवाएँ उत्तर-पूर्व से चलती हैं; बंगाल की खाड़ी से नमी लेकर तमिलनाडु तट पर वर्षा करती हैं।'), { season: 'ne' });
-  pt('mawsynram', 'Mawsynram', 'मासिनराम', 91.58, 25.3, 'climate', T2('One of the wettest places on Earth, on the southern edge of the Khasi hills.', 'खासी पहाड़ियों के दक्षिणी किनारे पर, पृथ्वी के सबसे अधिक वर्षा वाले स्थानों में से एक।'));
-  pt('phalodi', 'Phalodi', 'फलोदी', 72.36, 27.13, 'climate', T2('India\'s highest recorded temperature, 51.0 °C, was measured here in May 2016.', 'भारत का अब तक का सबसे अधिक तापमान, 51.0 °C, मई 2016 में यहाँ मापा गया।'));
+  pt('mawsynram', 'Mawsynram', 'मासिनराम', 91.58, 25.3, 'climate', T2('One of the wettest places on Earth, on the southern edge of the Khasi hills.', 'खासी पहाड़ियों के दक्षिणी किनारे पर, पृथ्वी के सबसे ज़्यादा वर्षा वाले स्थानों में से एक।'));
+  pt('phalodi', 'Phalodi', 'फलोदी', 72.36, 27.13, 'climate', T2('India\'s highest recorded temperature, 51.0 °C, was measured here in May 2016.', 'भारत का अब तक का सबसे ज़्यादा तापमान, 51.0 °C, मई 2016 में यहाँ मापा गया।'));
   pt('dras', 'Dras', 'द्रास', 75.76, 34.43, 'climate', T2('One of the coldest places in India where people live all year.', 'भारत के सबसे ठंडे स्थानों में से एक जहाँ लोग साल भर रहते हैं।'));
 
   // Rainfall zones (annual rainfall; drawn in this order, later on top)
-  area('rain-mid', '100–200 cm of rain a year', 'वर्ष में 100–200 सेमी वर्षा', 'rain', [82.5, 23.0], [INDIA], T2('Moderate to high rain: the eastern plains, the east of the peninsula and the Himalayan foothills.', 'मध्यम से अधिक वर्षा: पूर्वी मैदान, प्रायद्वीप का पूर्वी भाग और हिमालय की तलहटी।'), { col: '#4ADE80' });
+  area('rain-mid', '100–200 cm of rain a year', 'वर्ष में 100–200 सेमी वर्षा', 'rain', [82.5, 23.0], [INDIA], T2('Moderate to high rain: the eastern plains, the east of the peninsula and the Himalayan foothills.', 'मध्यम से ज़्यादा वर्षा: पूर्वी मैदान, प्रायद्वीप का पूर्वी भाग और हिमालय की तलहटी।'), { col: '#4ADE80' });
   area('rain-low', '50–100 cm of rain a year', 'वर्ष में 50–100 सेमी वर्षा', 'rain', [76.0, 27.0], [
     [[73.9, 30.4], [74.6, 31.9], [75.6, 32.2], [77.0, 30.6], [78.0, 29.5], [79.0, 28.0], [79.5, 26.5], [78.5, 24.5], [76.5, 23.0], [74.5, 22.3], [72.8, 21.5], [71.0, 20.9], [69.5, 21.8], [68.8, 23.2], [69.9, 24.3], [71.5, 24.6], [72.5, 25.2], [73.0, 27.0], [73.5, 29.0]],
     [[74.5, 19.8], [76.5, 19.8], [77.5, 18.0], [78.5, 16.5], [79.5, 15.0], [79.6, 13.6], [78.6, 12.6], [77.5, 13.0], [76.5, 14.0], [75.6, 15.0], [74.9, 16.5], [74.4, 18.0]],
@@ -432,11 +432,11 @@
     [[68.0, 23.5], [69.5, 25.0], [69.0, 27.5], [71.0, 29.5], [73.8, 30.3], [73.6, 28.5], [72.6, 26.5], [72.0, 25.3], [71.0, 24.3], [70.0, 23.6]],
     [[74.5, 36.8], [77.5, 36.0], [80.3, 35.8], [80.3, 34.0], [79.3, 32.6], [77.5, 32.9], [75.8, 34.2], [74.5, 35.2]],
   ], T2('Very low rain: western Rajasthan, Kutch and Ladakh.', 'बहुत कम वर्षा: पश्चिमी राजस्थान, कच्छ और लद्दाख।'), { col: '#FB923C' });
-  area('rain-high', 'Over 200 cm of rain a year', 'वर्ष में 200 सेमी से अधिक वर्षा', 'rain', [92.5, 26.0], [
+  area('rain-high', 'Over 200 cm of rain a year', 'वर्ष में 200 सेमी से ज़्यादा वर्षा', 'rain', [92.5, 26.0], [
     [[72.9, 20.3], [73.7, 20.0], [73.9, 17.0], [74.6, 14.5], [75.8, 11.8], [77.2, 9.0], [77.3, 8.3], [76.9, 8.4], [76.2, 10.0], [75.3, 12.3], [74.4, 14.5], [73.8, 15.8], [73.1, 17.5], [72.8, 19.0]],
     [[88.1, 26.6], [88.8, 27.2], [92.0, 27.0], [94.5, 28.5], [97.2, 28.2], [96.5, 27.0], [95.0, 25.5], [94.0, 23.8], [93.3, 22.0], [92.4, 22.6], [91.2, 23.1], [90.0, 25.0], [89.8, 25.9], [88.6, 26.2]],
     [[92.2, 13.9], [93.4, 13.9], [94.2, 6.5], [93.4, 6.5]],
-  ], T2('Very heavy rain: the west coast and Western Ghats, the North-East and the Andaman and Nicobar Islands.', 'बहुत भारी वर्षा: पश्चिमी तट और पश्चिमी घाट, पूर्वोत्तर तथा अंडमान और निकोबार द्वीपसमूह।'), { col: '#2563EB' });
+  ], T2('Very heavy rain: the west coast and Western Ghats, the North-East and the Andaman and Nicobar Islands.', 'बहुत भारी वर्षा: पश्चिमी तट और पश्चिमी घाट, पूर्वोत्तर और अंडमान और निकोबार द्वीपसमूह।'), { col: '#2563EB' });
 
   // Soils (simplified from the main soil groups; drawn in this order)
   const WGHATS = F['western-ghats'].line;
@@ -457,10 +457,10 @@
     [[73.8, 30.5], [75.0, 32.2], [77.0, 30.8], [78.3, 30.0], [80.0, 28.8], [83.0, 27.4], [84.5, 27.3], [86.0, 26.6], [88.0, 26.5], [88.5, 26.8], [89.8, 26.2], [89.0, 24.0], [88.8, 22.0], [87.5, 21.7], [87.0, 22.5], [87.5, 23.4], [86.5, 24.3], [85.0, 24.7], [83.5, 24.9], [82.0, 25.0], [80.5, 25.3], [79.0, 25.8], [77.5, 26.0], [75.8, 26.0], [74.3, 25.8], [73.5, 26.8], [73.8, 28.3], [73.9, 29.6]],
     [[89.9, 25.9], [90.0, 26.6], [92.0, 26.9], [94.0, 27.4], [95.8, 27.9], [95.6, 27.3], [94.0, 26.4], [92.5, 26.0], [91.0, 25.9]],
     [[71.8, 21.7], [72.6, 21.0], [73.2, 21.5], [73.4, 23.0], [72.8, 24.2], [71.6, 23.7], [71.4, 22.5]],
-  ], T2('Laid down by rivers; very fertile. It covers the northern plains, the river deltas and the coasts.', 'नदियों द्वारा बिछाई गई; बहुत उपजाऊ। उत्तरी मैदान, नदी डेल्टा और तटों पर फैली है।'), { col: '#E9C46A', bands: [{ line: INDIA.slice(COAST0 + 1, COAST0 + 37), w: 0.7 }] });
+  ], T2('Laid down by rivers; very fertile. It covers the northern plains, the river deltas and the coasts.', 'नदियों से बिछाई गई; बहुत उपजाऊ। उत्तरी मैदान, नदी डेल्टा और तटों पर फैली है।'), { col: '#E9C46A', bands: [{ line: INDIA.slice(COAST0 + 1, COAST0 + 37), w: 0.7 }] });
 
   // Natural vegetation (simplified; drawn in this order)
-  area('veg-deciduous', 'Tropical deciduous forest', 'उष्णकटिबंधीय पर्णपाती वन', 'veg', [81.5, 22.5], [[[72.5, 21.0], [76, 24.5], [78, 27], [80, 28.8], [84.5, 27.3], [88, 26.6], [89.9, 26.2], [89.0, 22.0], [87.5, 21.5], [85, 19], [80, 15], [80, 10], [77.5, 8], [76.5, 9], [74.5, 14], [73.5, 17]]], T2('The monsoon forests, the most widespread in India; the trees shed their leaves in the dry season. Teak and sal grow here.', 'मानसूनी वन, भारत में सबसे अधिक फैले; पेड़ सूखे मौसम में पत्ते गिरा देते हैं। सागौन और साल यहाँ उगते हैं।'), { col: '#86C26B' });
+  area('veg-deciduous', 'Tropical deciduous forest', 'उष्णकटिबंधीय पर्णपाती वन', 'veg', [81.5, 22.5], [[[72.5, 21.0], [76, 24.5], [78, 27], [80, 28.8], [84.5, 27.3], [88, 26.6], [89.9, 26.2], [89.0, 22.0], [87.5, 21.5], [85, 19], [80, 15], [80, 10], [77.5, 8], [76.5, 9], [74.5, 14], [73.5, 17]]], T2('The monsoon forests, the most widespread in India; the trees shed their leaves in the dry season. Teak and sal grow here.', 'मानसूनी वन, भारत में सबसे ज़्यादा फैले; पेड़ सूखे मौसम में पत्ते गिरा देते हैं। सागौन और साल यहाँ उगते हैं।'), { col: '#86C26B' });
   area('veg-thorn', 'Thorn forest and scrub', 'कँटीले वन और झाड़ियाँ', 'veg', [72.5, 25.8], [
     [[68.0, 23.5], [69.5, 25.0], [69.0, 27.5], [71.0, 29.5], [73.9, 30.6], [75.5, 30.0], [76.4, 28.5], [75.6, 26.5], [74.5, 24.6], [73.4, 23.5], [72.3, 22.2], [70.5, 21.0], [69.3, 21.9], [68.8, 23.0]],
     [[75.0, 18.5], [76.8, 18.5], [77.8, 16.3], [77.6, 14.5], [76.5, 14.0], [75.6, 15.2], [75.0, 16.8]],
@@ -468,7 +468,7 @@
   area('veg-evergreen', 'Tropical evergreen forest', 'उष्णकटिबंधीय सदाबहार वन', 'veg', [93.5, 26.6], [
     [[89.6, 26.3], [92.0, 26.8], [95.5, 27.6], [96.5, 27.2], [95.2, 26.0], [94.5, 24.6], [93.4, 22.4], [92.4, 22.7], [92.0, 24.4], [91.0, 25.3], [90.0, 25.4]],
     [[92.2, 13.9], [93.4, 13.9], [94.2, 6.5], [93.4, 6.5]],
-  ], T2('Dense, tall forests where rain is over 200 cm: the Western Ghats, the North-East and the Andaman Islands. Ebony and rosewood grow here.', 'जहाँ वर्षा 200 सेमी से अधिक है, वहाँ के घने, ऊँचे वन: पश्चिमी घाट, पूर्वोत्तर और अंडमान द्वीप। आबनूस और शीशम यहाँ उगते हैं।'), { col: '#15803D', bands: [{ line: WGHATS.slice(1), w: 0.5 }] });
+  ], T2('Dense, tall forests where rain is over 200 cm: the Western Ghats, the North-East and the Andaman Islands. Ebony and rosewood grow here.', 'जहाँ वर्षा 200 सेमी से ज़्यादा है, वहाँ के घने, ऊँचे वन: पश्चिमी घाट, पूर्वोत्तर और अंडमान द्वीप। आबनूस और शीशम यहाँ उगते हैं।'), { col: '#15803D', bands: [{ line: WGHATS.slice(1), w: 0.5 }] });
   area('veg-montane', 'Montane (mountain) forest', 'पर्वतीय वन', 'veg', [78.8, 31.4], [
     [[73.2, 33.2], [74.8, 34.6], [76.6, 33.4], [78.6, 31.8], [80.2, 30.6], [81.0, 29.8], [80.1, 28.9], [78.3, 29.9], [77.3, 30.6], [75.8, 32.1], [74.6, 32.6]],
     [[87.9, 27.0], [88.1, 28.0], [89.0, 27.9], [88.8, 26.95]],
@@ -484,7 +484,7 @@
 
   // Crops: the main growing states (ISO codes)
   const CROPS = {
-    rice: { n: T2('Rice', 'चावल'), col: '#F2C14E', st: ['WB', 'UP', 'PB', 'OR', 'AP', 'TG', 'TN', 'CT', 'BR', 'AS'], f: T2('A kharif crop that needs high heat and over 100 cm of rain (or irrigation).', 'खरीफ़ फ़सल, जिसे तेज़ गर्मी और 100 सेमी से अधिक वर्षा (या सिंचाई) चाहिए।') },
+    rice: { n: T2('Rice', 'चावल'), col: '#F2C14E', st: ['WB', 'UP', 'PB', 'OR', 'AP', 'TG', 'TN', 'CT', 'BR', 'AS'], f: T2('A kharif crop that needs high heat and over 100 cm of rain (or irrigation).', 'खरीफ़ फ़सल, जिसे तेज़ गर्मी और 100 सेमी से ज़्यादा वर्षा (या सिंचाई) चाहिए।') },
     wheat: { n: T2('Wheat', 'गेहूँ'), col: '#C9A227', st: ['UP', 'MP', 'PB', 'HR', 'RJ', 'BR', 'GJ'], f: T2('A rabi crop sown in winter; it needs a cool growing season and bright sun at ripening.', 'सर्दियों में बोई जाने वाली रबी फ़सल; बढ़ते समय ठंडक और पकते समय तेज़ धूप चाहिए।') },
     cotton: { n: T2('Cotton', 'कपास'), col: '#93C5FD', st: ['GJ', 'MH', 'TG', 'RJ', 'KA', 'MP', 'HR', 'PB', 'AP'], f: T2('Grows best on the black soil of the Deccan; it needs 210 frost-free days.', 'दक्कन की काली मिट्टी में सबसे अच्छी उगती है; इसे 210 पाला-रहित दिन चाहिए।') },
     sugarcane: { n: T2('Sugarcane', 'गन्ना'), col: '#7BC67E', st: ['UP', 'MH', 'KA', 'TN', 'BR', 'GJ', 'HR', 'PB', 'AP'], f: T2('A tropical and subtropical crop that needs a hot, humid climate and plenty of water.', 'उष्ण और उपोष्ण फ़सल, जिसे गर्म, नम जलवायु और भरपूर पानी चाहिए।') },
@@ -492,11 +492,11 @@
     coffee: { n: T2('Coffee', 'कॉफ़ी'), col: '#8B5E3C', st: ['KA', 'KL', 'TN'], f: T2('Grown in the hills of the Western Ghats, mostly in Karnataka.', 'पश्चिमी घाट की पहाड़ियों में, अधिकतर कर्नाटक में उगाई जाती है।') },
     jute: { n: T2('Jute', 'जूट'), col: '#D4A373', st: ['WB', 'BR', 'AS', 'OR', 'ML'], f: T2('The "golden fibre"; it grows on the flood plains of the Ganga–Brahmaputra delta.', '"सुनहरा रेशा"; गंगा–ब्रह्मपुत्र डेल्टा के बाढ़ के मैदानों में उगता है।') },
     millets: { n: T2('Millets (jowar, bajra, ragi)', 'मोटे अनाज (ज्वार, बाजरा, रागी)'), col: '#E9A23B', st: ['RJ', 'MH', 'KA', 'UP', 'GJ', 'MP', 'HR'], f: T2('Hardy, nutritious grains that grow with little rain.', 'मज़बूत, पौष्टिक अनाज जो कम वर्षा में भी उगते हैं।') },
-    maize: { n: T2('Maize', 'मक्का'), col: '#FACC15', st: ['KA', 'MP', 'MH', 'RJ', 'BR', 'UP', 'AP', 'TG'], f: T2('Used both as food and as animal feed; grows on old alluvial soil.', 'भोजन और पशु-चारे दोनों के काम आती है; पुरानी जलोढ़ मिट्टी में उगती है।') },
+    maize: { n: T2('Maize', 'मक्का'), col: '#FACC15', st: ['KA', 'MP', 'MH', 'RJ', 'BR', 'UP', 'AP', 'TG'], f: T2('Used both as food and as animal feed; grows on old alluvial soil.', 'खाना और पशु-चारे दोनों के काम आती है; पुरानी जलोढ़ मिट्टी में उगती है।') },
     pulses: { n: T2('Pulses', 'दालें'), col: '#F97316', st: ['MP', 'MH', 'RJ', 'UP', 'KA', 'AP'], f: T2('India is the largest producer of pulses; they add nitrogen to the soil.', 'भारत दालों का सबसे बड़ा उत्पादक है; ये मिट्टी में नाइट्रोजन बढ़ाती हैं।') },
-    groundnut: { n: T2('Groundnut', 'मूँगफली'), col: '#C08457', st: ['GJ', 'RJ', 'TN', 'AP', 'KA'], f: T2('An oilseed and a kharif crop; Gujarat grows the most.', 'तिलहन और खरीफ़ फ़सल; गुजरात सबसे अधिक उगाता है।') },
+    groundnut: { n: T2('Groundnut', 'मूँगफली'), col: '#C08457', st: ['GJ', 'RJ', 'TN', 'AP', 'KA'], f: T2('An oilseed and a kharif crop; Gujarat grows the most.', 'तिलहन और खरीफ़ फ़सल; गुजरात सबसे ज़्यादा उगाता है।') },
     mustard: { n: T2('Mustard', 'सरसों'), col: '#EAB308', st: ['RJ', 'HR', 'MP', 'UP'], f: T2('An oilseed and a rabi crop of the north-west.', 'उत्तर-पश्चिम की तिलहन और रबी फ़सल।') },
-    rubber: { n: T2('Rubber', 'रबड़'), col: '#065F46', st: ['KL', 'TN', 'KA', 'TR', 'AN'], f: T2('Needs a hot, wet climate with over 200 cm of rain; Kerala grows the most.', 'गर्म, नम जलवायु और 200 सेमी से अधिक वर्षा चाहिए; केरल सबसे अधिक उगाता है।') },
+    rubber: { n: T2('Rubber', 'रबड़'), col: '#065F46', st: ['KL', 'TN', 'KA', 'TR', 'AN'], f: T2('Needs a hot, wet climate with over 200 cm of rain; Kerala grows the most.', 'गर्म, नम जलवायु और 200 सेमी से ज़्यादा वर्षा चाहिए; केरल सबसे ज़्यादा उगाता है।') },
   };
   // Minerals: [id, English, Hindi, lon, lat]
   const MINERALS = {
@@ -518,9 +518,9 @@
   const IND_T = { steel: { n: T2('Iron and steel', 'लोहा और इस्पात'), col: '#475569' }, textile: { n: T2('Cotton textiles', 'सूती वस्त्र'), col: '#3B82F6' }, jute: { n: T2('Jute mills', 'जूट मिलें'), col: '#B7791F' }, it: { n: T2('Software (IT)', 'सॉफ़्टवेयर (आईटी)'), col: '#8B3DFF' }, refinery: { n: T2('Oil refining', 'तेल शोधन'), col: '#0F172A' }, auto: { n: T2('Motor vehicles', 'मोटर वाहन'), col: '#E11D48' } };
   const INDUSTRIES = [
     ['jamshedpur', 'steel', null, 'TISCO, India\'s first big steel plant, started here in 1907.', 'भारत का पहला बड़ा इस्पात कारख़ाना, टिस्को, यहाँ 1907 में शुरू हुआ।'],
-    ['bhilai', 'steel', ['Bhilai', 'भिलाई', 81.38, 21.21], 'A steel plant set up with help from the Soviet Union.', 'सोवियत संघ की सहायता से बना इस्पात कारख़ाना।'],
-    ['rourkela', 'steel', ['Rourkela', 'राउरकेला', 84.85, 22.25], 'A steel plant set up with help from Germany.', 'जर्मनी की सहायता से बना इस्पात कारख़ाना।'],
-    ['durgapur', 'steel', ['Durgapur', 'दुर्गापुर', 87.32, 23.55], 'A steel plant set up with help from the United Kingdom.', 'ब्रिटेन की सहायता से बना इस्पात कारख़ाना।'],
+    ['bhilai', 'steel', ['Bhilai', 'भिलाई', 81.38, 21.21], 'A steel plant set up with help from the Soviet Union.', 'सोवियत संघ की मदद से बना इस्पात कारख़ाना।'],
+    ['rourkela', 'steel', ['Rourkela', 'राउरकेला', 84.85, 22.25], 'A steel plant set up with help from Germany.', 'जर्मनी की मदद से बना इस्पात कारख़ाना।'],
+    ['durgapur', 'steel', ['Durgapur', 'दुर्गापुर', 87.32, 23.55], 'A steel plant set up with help from the United Kingdom.', 'ब्रिटेन की मदद से बना इस्पात कारख़ाना।'],
     ['bokaro', 'steel', ['Bokaro Steel City', 'बोकारो स्टील सिटी', 86.15, 23.67], 'A steel plant near the coal of the Damodar valley.', 'दामोदर घाटी के कोयले के पास इस्पात कारख़ाना।'],
     ['visakhapatnam', 'steel', null, 'The first steel plant built at a port, so it can import and export easily.', 'बंदरगाह पर बना पहला इस्पात कारख़ाना, ताकि आयात-निर्यात आसान रहे।'],
     ['bhadravati', 'steel', ['Bhadravati', 'भद्रावती', 75.7, 13.84], 'A steel plant in Karnataka using charcoal at first.', 'कर्नाटक का इस्पात कारख़ाना, जो पहले लकड़ी के कोयले से चलता था।'],
@@ -658,7 +658,7 @@
     ] },
     gupta: { n: T2('The Gupta age', 'गुप्त काल'), s: [
       ['pataliputra', null],
-      ['prayag-pillar', 'Prayag (Allahabad) pillar', 'प्रयाग (इलाहाबाद) स्तंभ', 81.88, 25.43, 'Harishena\'s praise of Samudragupta is carved on this pillar.', 'इस स्तंभ पर हरिषेण द्वारा समुद्रगुप्त की प्रशंसा खुदी है।'],
+      ['prayag-pillar', 'Prayag (Allahabad) pillar', 'प्रयाग (इलाहाबाद) स्तंभ', 81.88, 25.43, 'Harishena\'s praise of Samudragupta is carved on this pillar.', 'इस स्तंभ पर हरिषेण से समुद्रगुप्त की प्रशंसा खुदी है।'],
       ['mehrauli-pillar', 'Iron pillar, Mehrauli', 'लौह स्तंभ, महरौली', 77.185, 28.525, 'An iron pillar about 1,600 years old that has hardly rusted.', 'लगभग 1,600 वर्ष पुराना लौह स्तंभ, जिसमें मुश्किल से जंग लगा है।'],
       ['nalanda', 'Nalanda', 'नालंदा', 85.44, 25.13, 'A great Buddhist university founded in the Gupta age.', 'गुप्त काल में स्थापित एक महान बौद्ध विश्वविद्यालय।'],
       ['ajanta', 'Ajanta caves', 'अजंता की गुफाएँ', 75.7, 20.55, 'Rock-cut caves with famous wall paintings; many date from about the 5th century.', 'प्रसिद्ध भित्तिचित्रों वाली चट्टानों को काटकर बनी गुफाएँ; कई लगभग 5वीं सदी की हैं।'],
@@ -668,14 +668,14 @@
       ['kanchipuram', 'Kanchipuram', 'कांचीपुरम', 79.7, 12.83, 'The capital of the Pallavas; a city of temples.', 'पल्लवों की राजधानी; मंदिरों का नगर।'],
       ['mamallapuram', 'Mamallapuram', 'मामल्लपुरम', 80.2, 12.62, 'Pallava rock-cut temples and the Shore Temple by the sea.', 'पल्लवों के चट्टान को काटकर बने मंदिर और समुद्र किनारे का तट मंदिर।'],
       ['thanjavur', 'Thanjavur', 'तंजावुर', 79.13, 10.78, 'Rajaraja Chola built the great Brihadeeswara temple here.', 'राजराज चोल ने यहाँ विशाल बृहदेश्वर मंदिर बनवाया।'],
-      ['gangaikonda-cholapuram', 'Gangaikonda Cholapuram', 'गंगैकोंडचोलपुरम', 79.45, 11.21, 'The new capital built by Rajendra Chola.', 'राजेंद्र चोल द्वारा बनाई गई नई राजधानी।'],
+      ['gangaikonda-cholapuram', 'Gangaikonda Cholapuram', 'गंगैकोंडचोलपुरम', 79.45, 11.21, 'The new capital built by Rajendra Chola.', 'राजेंद्र चोल से बनाई गई नई राजधानी।'],
       ['uraiyur', 'Uraiyur', 'उरैयूर', 78.68, 10.83, 'The early capital of the Cholas, near Tiruchirappalli.', 'तिरुचिरापल्ली के पास, चोलों की आरंभिक राजधानी।'],
       ['nagapattinam', 'Nagapattinam', 'नागपट्टिनम', 79.84, 10.77, 'A busy Chola port for trade with South-East Asia.', 'दक्षिण-पूर्व एशिया से व्यापार का चोलों का व्यस्त बंदरगाह।'],
       ['madurai', null],
     ] },
     'delhi-sultanate': { n: T2('The Delhi Sultanate', 'दिल्ली सल्तनत'), s: [
       ['qutb-minar', 'Qutb Minar', 'क़ुतुब मीनार', 77.185, 28.524, 'Begun by Qutbuddin Aibak and completed by Iltutmish.', 'क़ुतुबुद्दीन ऐबक ने शुरू की और इल्तुतमिश ने पूरी की।'],
-      ['tughlaqabad', 'Tughlaqabad', 'तुग़लक़ाबाद', 77.26, 28.51, 'A fort city built by Ghiyasuddin Tughlaq.', 'ग़ियासुद्दीन तुग़लक़ द्वारा बनाया गया किला-नगर।'],
+      ['tughlaqabad', 'Tughlaqabad', 'तुग़लक़ाबाद', 77.26, 28.51, 'A fort city built by Ghiyasuddin Tughlaq.', 'ग़ियासुद्दीन तुग़लक़ से बनाया गया किला-नगर।'],
       ['daulatabad', 'Daulatabad', 'दौलताबाद', 75.21, 19.94, 'Muhammad bin Tughlaq moved his capital here from Delhi in 1327.', 'मुहम्मद बिन तुग़लक़ ने 1327 में अपनी राजधानी दिल्ली से यहाँ बदली।'],
       ['jaunpur', 'Jaunpur', 'जौनपुर', 82.68, 25.75, 'A city founded in the time of Firuz Shah Tughlaq.', 'फ़िरोज़ शाह तुग़लक़ के समय बसाया गया नगर।'],
     ] },
@@ -1032,13 +1032,13 @@
   };
   const DIRS = [T2('north', 'उत्तर'), T2('north-east', 'उत्तर-पूर्व'), T2('east', 'पूर्व'), T2('south-east', 'दक्षिण-पूर्व'), T2('south', 'दक्षिण'), T2('south-west', 'दक्षिण-पश्चिम'), T2('west', 'पश्चिम'), T2('north-west', 'उत्तर-पश्चिम')];
   const ASKQ = {
-    north: [T2('Which place is further north?', 'कौन-सा स्थान अधिक उत्तर में है?'), T2('Which place is furthest north?', 'कौन-सा स्थान सबसे अधिक उत्तर में है?')],
-    south: [T2('Which place is further south?', 'कौन-सा स्थान अधिक दक्षिण में है?'), T2('Which place is furthest south?', 'कौन-सा स्थान सबसे अधिक दक्षिण में है?')],
-    east: [T2('Which place is further east?', 'कौन-सा स्थान अधिक पूर्व में है?'), T2('Which place is furthest east?', 'कौन-सा स्थान सबसे अधिक पूर्व में है?')],
-    west: [T2('Which place is further west?', 'कौन-सा स्थान अधिक पश्चिम में है?'), T2('Which place is furthest west?', 'कौन-सा स्थान सबसे अधिक पश्चिम में है?')],
+    north: [T2('Which place is further north?', 'कौन-सा स्थान ज़्यादा उत्तर में है?'), T2('Which place is furthest north?', 'कौन-सा स्थान सबसे ज़्यादा उत्तर में है?')],
+    south: [T2('Which place is further south?', 'कौन-सा स्थान ज़्यादा दक्षिण में है?'), T2('Which place is furthest south?', 'कौन-सा स्थान सबसे ज़्यादा दक्षिण में है?')],
+    east: [T2('Which place is further east?', 'कौन-सा स्थान ज़्यादा पूर्व में है?'), T2('Which place is furthest east?', 'कौन-सा स्थान सबसे ज़्यादा पूर्व में है?')],
+    west: [T2('Which place is further west?', 'कौन-सा स्थान ज़्यादा पश्चिम में है?'), T2('Which place is furthest west?', 'कौन-सा स्थान सबसे ज़्यादा पश्चिम में है?')],
     noon: [T2('Where does the Sun reach its highest point (noon) first?', 'सूर्य सबसे पहले कहाँ सबसे ऊँचा (दोपहर) होता है?'), T2('Where does the Sun reach its highest point (noon) first?', 'सूर्य सबसे पहले कहाँ सबसे ऊँचा (दोपहर) होता है?')],
-    higher: [T2('Which peak is higher?', 'कौन-सी चोटी अधिक ऊँची है?'), T2('Which peak is the highest?', 'कौन-सी चोटी सबसे ऊँची है?')],
-    longer: [T2('Which river is longer?', 'कौन-सी नदी अधिक लंबी है?'), T2('Which river is the longest?', 'कौन-सी नदी सबसे लंबी है?')],
+    higher: [T2('Which peak is higher?', 'कौन-सी चोटी ज़्यादा ऊँची है?'), T2('Which peak is the highest?', 'कौन-सी चोटी सबसे ऊँची है?')],
+    longer: [T2('Which river is longer?', 'कौन-सी नदी ज़्यादा लंबी है?'), T2('Which river is the longest?', 'कौन-सी नदी सबसे लंबी है?')],
   };
   const num = (v) => Math.round(v).toLocaleString('en-IN');
   function dms(v, pos, neg, lang) {
@@ -1052,6 +1052,10 @@
 
   const CSS = `
 .mpx { container-type: inline-size; display: grid; gap: 12px; min-width: 0; color: var(--ink); font-family: var(--font-body); }
+/* At phone width the map takes what the ask line does not, and its box has a definite height, so the SVG's max-height
+   resolves against the stage rather than against nothing. Without this the map is width-driven and grows taller as the
+   screen gets wider - it fitted at 420 and overflowed at 440 (18 Dec 2026). */
+
 .mpx-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 16px; background: linear-gradient(100deg, #1D4ED8, #8B3DFF); color: #fff; box-shadow: 0 6px 18px rgba(29,78,216,.25); min-height: 52px; }
 .mpx-ask[hidden] { display: none; }
 .mpx-ask b { font: 800 1.15rem/1.2 var(--font-display); }
@@ -1060,9 +1064,15 @@
 .mpx-ask .mpx-score { font-weight: 700; background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
 .mpx-body { display: grid; gap: 12px; min-width: 0; }
 @container (min-width: 780px) { .mpx:not(.mpx-wide) .mpx-body { grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr); align-items: start; } .mpx.mpx-wide .mpx-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.mpx-stage { position: relative; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #A8DCF3, #86C9EA); box-shadow: inset 0 0 0 1px rgba(6,18,51,.12), 0 8px 24px rgba(6,18,51,.12); }
+.mpx-stage { position: relative; height: 100%; min-height: 0; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #A8DCF3, #86C9EA); box-shadow: inset 0 0 0 1px rgba(6,18,51,.12), 0 8px 24px rgba(6,18,51,.12); }
 .mpx-svg { touch-action: manipulation; }
-.mpx-svg { display: block; width: 100%; height: auto; max-height: 76vh; user-select: none; -webkit-user-select: none; cursor: grab; }
+/* The map is width-driven by aspect-ratio, so a wider screen drew a TALLER map and it overflowed the stage: at 420 it
+   fitted, at 440 it did not - the fit got worse as the screen got wider. max-height in vh capped it against the viewport
+   rather than the stage, which is what let that happen. Cap it against the stage instead, which now has a definite
+   height, so the box shrinks to fit and the SVG letterboxes rather than cropping (18 Dec 2026). */
+.mpx-svg { display: block; width: 100%; height: 100%; max-height: 100%; user-select: none; -webkit-user-select: none; cursor: grab; }
+/* The map fills the stage box and letterboxes its own drawing (preserveAspectRatio meet), so the whole map is always
+   visible whatever the stage's shape. The SVG's own aspect-ratio stays as a hint but never drives the height. */
 .mpx-svg.mpx-pinmode { cursor: crosshair; }
 .mpx-svg:focus-visible { outline: 3px solid #FFD23F; outline-offset: -3px; }
 .mpx-svg text { font-family: var(--font-body); }
@@ -1124,7 +1134,7 @@ button.mpx-key:hover { border-color: var(--royal); }
 .mpx-hit { cursor: pointer; }
 .mpx-hit:focus { outline: none; }
 .mpx-hit:focus-visible .mpx-ring, .mpx-hit:hover .mpx-ring { stroke: #FFD23F; stroke-opacity: 1; }
-.mpx-ring { fill: transparent; stroke: transparent; }
+.mpx-ring { fill: transparent; stroke: transparent; pointer-events: none; }
 .mpx-sel .mpx-ring { stroke: #FFD23F; stroke-opacity: 1; }
 .mpx-flow { animation: mpx-flow 1.6s linear infinite; }
 .mpx-wind { animation: mpx-flow 1.1s linear infinite; }
@@ -1156,6 +1166,40 @@ button.mpx-key:hover { border-color: var(--royal); }
 @keyframes mpx-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mpx-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @media (prefers-reduced-motion: reduce) { .mpx-flow, .mpx-wind, .mpx-pulse, .mpx-drop, .mpx-fade, .mpx-chip.mpx-bad { animation: none; } .mpx-chip { transition: none; } }
+/* Fit the map to the column it is given, at every width. The map is width-driven through its own aspect-ratio, so a
+   wider screen drew a TALLER map: it fitted at 420 and overflowed at 440, and on a wide window it ran 791px inside a
+   700px player. The player clips and never scrolls, so everything past the fold was simply gone. Every row here has a
+   flex basis of 0, which is what makes the stage's height definite: with basis auto the stage was as tall as its own
+   content, so max-height:100% resolved against nothing and the oversized box survived. The SVG then takes the stage's
+   height and derives its width from the map's aspect ratio, so it shrinks to fit instead of stretching. */
+.mpx { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.mpx-ask { flex: 0 0 auto; }
+.mpx-ask:empty { display: none; }
+.mpx-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.mpx-body > div:not(.mpx-side) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.mpx-stage { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+.mpx-body > .mpx-side { flex: 0 1 auto; min-height: 0; max-height: 26%; overflow-y: auto; overscroll-behavior: contain; }
+.mpx-note { flex: 0 0 auto; }
+/* At phone width the question band is 66px of a 334px column and the map pays for it, so it goes compact: same words,
+   one line tighter, no band of empty padding. (18 Dec 2026) */
+/* Wide windows do not hand the lab a fixed height - the reader lets the page scroll there - so the fit chain has
+   nothing definite to divide up and the stage would collapse to 0. There the map goes back to its natural width-driven
+   size and the page scrolls, which is the behaviour a desktop reader expects. */
+@media (min-width: 761px) {
+  .mpx { height: auto; }
+  .mpx-body { flex: 0 0 auto; }
+  .mpx-body > div:not(.mpx-side) { flex: 0 0 auto; }
+  .mpx-stage { flex: 0 0 auto; }
+  .mpx-body > .mpx-side { max-height: none; overflow: visible; }
+  .mpx-svg { width: 100%; height: auto; }
+}
+@media (max-width: 560px) {
+  .mpx-ask { padding: 6px 10px; min-height: 0; gap: 4px 8px; }
+  .mpx-ask b { font-size: 1rem; }
+  .mpx-ask .mpx-sub { font-size: .82rem; margin-top: 0; }
+  .mpx-ask .mpx-score { padding: 2px 9px; font-size: .9rem; }
+}
+.mpx-svg { display: block; position: relative; inset: auto; height: 100%; width: auto; max-width: 100%; max-height: 100%; margin: 0 auto; }
 `;
 
   // ---------------------------------------------------------------- symbols (drawn at x, y with radius r in map units)
@@ -1218,6 +1262,11 @@ button.mpx-key:hover { border-color: var(--royal); }
     const uid = 'mpx' + (++UID);
     const wide = MW / MH > 1.5;
     const atOf = (f) => (!india && f.atW ? f.atW : f.at);
+    // A line feature's tap band: 16 px on a full-size map, but the whole of India can be only 190 px wide on a phone,
+    // where the Ganga's plain packs a dozen rivers a few px apart. A 16 px band then covers its neighbours along their
+    // whole length and the last one painted owns the lot, so the band is capped at about a fortieth of the map's own
+    // width: 8 px at 370, the full 16 px from about 350 px of map up (18 Dec 2026).
+    const bandW = () => Math.max(7, Math.min(16, S.pxW / 24));
     const S = { z: 1, cx: MW / 2, cy: MH / 2, sel: null, pin: null, cursor: null, pxW: 600 };
     let stops = [], ro = null, drag = null, justPanned = false, zoomStop = null;
 
@@ -1242,7 +1291,7 @@ button.mpx-key:hover { border-color: var(--royal); }
         <div>
           <div class="mpx-stage">
             <svg class="mpx-svg ${task === 'locate' ? 'mpx-pinmode' : ''}" viewBox="0 0 ${f1(MW)} ${f1(MH)}" style="aspect-ratio:${f1(MW)}/${f1(MH)}" ${task === 'locate' ? `data-key="pin" tabindex="0" role="application" aria-label="${esc(t(T2('Map. Tap where the place is to drop a pin, or move the pin with the arrow keys and press Enter.', 'मानचित्र। पिन लगाने के लिए उस जगह पर टैप करो, या तीर वाली कुंजियों से पिन हिलाकर Enter दबाओ।')))}"` : `role="group" aria-label="${esc(t(T2('Map', 'मानचित्र')))}"`}></svg>
-            <svg class="mpx-north" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(255,255,255,.92)"/><path d="M20 5l6 15h-12z" fill="#DC2626"/><path d="M20 35l6-15h-12z" fill="#1E293B"/><text x="20" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif">${esc(t(T2('N', 'उ')))}</text></svg>
+            <svg class="mpx-north" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(255,255,255,.92)"/><path d="M20 5l6 15h-12z" fill="#DC2626"/><path d="M20 35l6-15h-12z" fill="#1E293B"/><text x="20" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="sans-serif">${esc(t(T2('N', 'उ')))}</text></svg>
             <div class="mpx-zoom" data-key="zoom" role="group" aria-label="${esc(t(T2('Zoom', 'ज़ूम')))}">
               <button type="button" data-z="in" aria-label="${esc(t(T2('Zoom in', 'पास से देखो')))}">+</button>
               <button type="button" data-z="out" aria-label="${esc(t(T2('Zoom out', 'दूर से देखो')))}">−</button>
@@ -1250,7 +1299,7 @@ button.mpx-key:hover { border-color: var(--royal); }
             </div>
             <div class="mpx-scale" aria-hidden="true"><span></span><i></i></div>
           </div>
-          <p class="mpx-note">${esc(t(india ? T2('A simplified map, not to scale in detail. The external boundaries of India are shown as officially depicted by the Government of India.', 'एक सरल मानचित्र, बारीकी में पैमाने पर नहीं। भारत की बाहरी सीमाएँ भारत सरकार द्वारा आधिकारिक रूप से दर्शाए अनुसार दिखाई गई हैं।') : T2('A simplified map of coastlines; country borders are not drawn except India\'s.', 'तटरेखाओं का एक सरल मानचित्र; भारत के सिवा देशों की सीमाएँ नहीं दिखाई गई हैं।')))}</p>
+          <p class="mpx-note">${esc(t(india ? T2('A simplified map, not to scale in detail. The external boundaries of India are shown as officially depicted by the Government of India.', 'एक आसान मानचित्र, बारीकी में पैमाने पर नहीं। भारत की बाहरी सीमाएँ भारत सरकार से आधिकारिक रूप से दर्शाए अनुसार दिखाई गई हैं।') : T2('A simplified map of coastlines; country borders are not drawn except India\'s.', 'तटरेखाओं का एक आसान मानचित्र; भारत के सिवा देशों की सीमाएँ नहीं दिखाई गई हैं।')))}</p>
         </div>
         <div class="mpx-side">
           <div class="mpx-card"><h4>${esc(t(T2('Layers', 'परतें')))}</h4><div class="mpx-layers" role="group" aria-label="${esc(t(T2('Map layers', 'मानचित्र की परतें')))}"></div></div>
@@ -1294,6 +1343,62 @@ button.mpx-key:hover { border-color: var(--royal); }
     const hiddenGeom = () => false;
     const taskSet = new Set(LOC ? LOC.q : places);
     const shownName = (id) => !(hideNames.has(id) && !(LOC && LOC.done.has(id)) && !(LAB && LAB.done.has(id)));
+    // The middle of a line or area feature's own box, in map units: the point its control is measured at.
+    function bboxMid(f) {
+      const pts = f.g === 'line' ? f.line : f.polys ? [].concat.apply([], f.polys) : [];
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const q of pts) { const p = P(q); if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+      return x0 === Infinity ? null : [(x0 + x1) / 2, (y0 + y1) / 2];
+    }
+    // A marker's tap disc is invisible, so a disc lying over a neighbour's middle silently owns it: the child taps
+    // Assam's name and Guwahati answers. Cap every disc just short of the nearest other disc's centre, so no disc can
+    // ever reach a neighbour's middle, and let the rings stay decoration (pointer-events: none). A crowded pair gets
+    // two smaller targets instead of one that steals the other (18 Dec 2026).
+    // A label task pins every named place, and two named places can be a few pixels apart - Assam and its own capital
+    // Guwahati are 6 px apart on a 190 px map, with the Brahmaputra's pin in the same cluster. One pin's 20 px disc then
+    // sat over another pin's middle, so a child tapping Assam got Guwahati. Shrinking the discs to fit leaves targets too
+    // small to press, so instead each pin's disc keeps its full size and is cut along the line halfway to its nearest
+    // neighbouring pin: a tap goes to the pin it is nearest, which is what the child meant, and every pin still owns
+    // its own middle (18 Dec 2026).
+    function clipPinDiscs() {
+      const discs = [...svg.querySelectorAll('g[data-key] circle.mpx-disc[data-pin]')];
+      if (discs.length < 2) return;
+      const at = discs.map((c) => [+c.getAttribute('cx'), +c.getAttribute('cy'), +c.getAttribute('r')]);
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      svg.insertBefore(defs, svg.firstChild);
+      discs.forEach((c, i) => {
+        let best = -1, bd = Infinity;
+        for (let j = 0; j < at.length; j++) {
+          if (j === i) continue;
+          const d = Math.hypot(at[j][0] - at[i][0], at[j][1] - at[i][1]);
+          if (d < bd) { bd = d; best = j; }
+        }
+        if (best < 0 || bd >= at[i][2] * 2) return;
+        const mx = (at[i][0] + at[best][0]) / 2, my = (at[i][1] + at[best][1]) / 2;
+        const deg = (Math.atan2(at[best][1] - at[i][1], at[best][0] - at[i][0]) * 180) / Math.PI;
+        const id = `${uid}-pc${i}`;
+        const cp = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+        cp.setAttribute('id', id);
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', -4000); rect.setAttribute('y', -4000);
+        rect.setAttribute('width', 4000); rect.setAttribute('height', 8000);
+        rect.setAttribute('transform', `translate(${f1(mx)} ${f1(my)}) rotate(${f1(deg)})`);
+        cp.appendChild(rect);
+        defs.appendChild(cp);
+        c.setAttribute('clip-path', `url(#${id})`);
+      });
+    }
+    function capDiscs() {
+      const discs = [...svg.querySelectorAll('g[data-key] circle.mpx-disc')];
+      const placed = [];
+      discs.forEach((c) => {
+        const x = +c.getAttribute('cx'), y = +c.getAttribute('cy'), r = +c.getAttribute('r');
+        let d = Infinity;
+        for (const q of placed) { const dd = Math.hypot(q[0] - x, q[1] - y); if (dd < d) d = dd; }
+        if (d < r) c.setAttribute('r', String(Math.max(0.5, d * 0.9)));
+        placed.push([x, y]);
+      });
+    }
     function hitAttrs(f, extra, forTask) {
       if (!forTask && !interactive(f.id)) return 'pointer-events="none"';
       const nm = (task === 'label' && !LAB.done.has(f.id)) ? t(T2('Pin ', 'पिन ')) + (places.indexOf(f.id) + 1) : t(f.n);
@@ -1346,6 +1451,10 @@ button.mpx-key:hover { border-color: var(--royal); }
       items.forEach(([l, id]) => { (byLayer[l] = byLayer[l] || []).push(id); });
       const has = (l) => !!byLayer[l];
       const drawn = new Set();
+      const inLayer = new Set(items.map((x) => x[1]));
+      // A line or area named in the def's places but not in a switched-on layer is drawn here, before the layer
+      // features, not with the points at the end: painted last its 16 px band lay along the whole northern fan of
+      // rivers and every tap on the Ganga, the Brahmaputra or the Indus named the Himalaya instead (18 Dec 2026).
       // area layers clipped to India
       const AREA_ORDER = ['rainfall', 'soils', 'forests'];
       AREA_ORDER.forEach((l) => {
@@ -1415,19 +1524,16 @@ button.mpx-key:hover { border-color: var(--royal); }
       });
       // rivers
       const lineOK = (id) => !hiddenGeom(id);
-      if (has('rivers')) {
-        const rv = byLayer.rivers.filter(lineOK);
-        rv.forEach((id) => drawn.add(id));
-        const wv = india ? 2.3 : 1.7;
-        out.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${rv.map((id) => { const f = F[id], d = dSmooth(f.line); return `<g ${hitAttrs(f)}><path d="${d}" stroke="transparent" stroke-width="16" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#EAF6FD" stroke-width="${wv + 2.4}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#1E88E5" stroke-width="${wv}" vector-effect="non-scaling-stroke"/><path d="${d}" class="mpx-flow" stroke="#90CAF9" stroke-opacity=".8" stroke-width="${wv * 0.45}" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/></g>`; }).join('')}</g>`);
-        rv.forEach((id) => { const f = F[id]; const q = P(f.line[Math.floor(f.line.length * 0.45)]); lab(f, q[0], q[1], { size: 10.5, prio: 2, cls: 'mpx-river', dx: 5, dy: -4 }); });
-      }
-      if (has('railways')) {
-        const rl = byLayer.railways.filter((id) => F[id].k === 'rail' && lineOK(id));
-        rl.forEach((id) => drawn.add(id));
-        out.push(`<g fill="none" stroke-linejoin="round">${rl.map((id) => { const f = F[id], d = dLine(f.line, false); return `<g ${hitAttrs(f)}><path d="${d}" stroke="transparent" stroke-width="16" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#1F2937" stroke-width="4" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></g>`; }).join('')}</g>`);
-        rl.forEach((id) => { const f = F[id]; const q = P(f.line[Math.floor(f.line.length / 2)]); lab(f, q[0], q[1], { size: 9.5, prio: 0.8, cls: 'mpx-rail', dx: 6, dy: 10 }); });
-      }
+      // The tap band along a line feature is 16 px on a full-size map, but the whole of India can be only 190 px wide on
+      // a phone, where the Ganga's plain packs a dozen rivers a few px apart: a 16 px band then covers its neighbours
+      // along their whole length and the last one painted owns the lot. The band is therefore capped at about a
+      // fortieth of the map's own width, which is 8 px at 370 and the full 16 px from about 350 px of map up (18 Dec 2026).
+      // Wide soft features first, thin precise ones last: a 13 px range band and a 16 px wind band used to be painted
+      // over the 16 px river bands, so on a squashed 370 px map the Himalaya's band sat along the whole northern fan of
+      // rivers and every tap on the Ganga, the Brahmaputra or the Indus named the range instead (18 Dec 2026). Order is
+      // now range, wind, rail, river, so where two bands cross the thinner feature wins and the wide one keeps
+      // everything else it covers.
+      const layerStart = out.length;
       if (has('mountains')) {
         const rg = byLayer.mountains.filter((id) => F[id].k === 'range' && lineOK(id));
         rg.forEach((id) => {
@@ -1442,7 +1548,7 @@ button.mpx-key:hover { border-color: var(--royal); }
             while (tpos <= len) { const x = q[i - 1][0] + dx * tpos / len, y = q[i - 1][1] + dy * tpos / len; tri += `M${f1(x - r)} ${f1(y + r * 0.6)}L${f1(x)} ${f1(y - r)}L${f1(x + r)} ${f1(y + r * 0.6)}Z`; tpos += sp; }
             acc = (acc + len) % sp;
           }
-          out.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#A16207" stroke-opacity=".28" stroke-width="13" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#7C2D12" stroke-opacity=".75" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="${tri}" fill="#92400E" stroke="#FDE68A" stroke-width=".7" vector-effect="non-scaling-stroke"/></g>`);
+          out.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#A16207" stroke-opacity=".28" stroke-width="${f1(bandW() * 0.8)}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#7C2D12" stroke-opacity=".75" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="${tri}" fill="#92400E" stroke="#FDE68A" stroke-width=".7" vector-effect="non-scaling-stroke"/></g>`);
           const m = q[Math.floor(q.length / 2)];
           lab(f, m[0], m[1], { size: 10.5, prio: 2.2, cls: 'mpx-range', dx: 0, dy: 15, anchor: 'middle' });
         });
@@ -1453,9 +1559,29 @@ button.mpx-key:hover { border-color: var(--royal); }
           drawn.add(id);
           const f = F[id], d = dSmooth(f.line), sw = f.season === 'sw';
           const c = sw ? '#0284C7' : '#D97706';
-          out.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round"><path d="${d}" stroke="${c}" stroke-opacity=".18" stroke-width="16" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="${c}" stroke-width="3.4" class="mpx-wind" stroke-dasharray="10 6" marker-end="url(#${uid}-arw-${sw ? 'sw' : 'ne'})" vector-effect="non-scaling-stroke"/></g>`);
+          out.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round"><path d="${d}" stroke="${c}" stroke-opacity=".18" stroke-width="${f1(bandW())}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="${c}" stroke-width="3.4" class="mpx-wind" stroke-dasharray="10 6" marker-end="url(#${uid}-arw-${sw ? 'sw' : 'ne'})" vector-effect="non-scaling-stroke"/></g>`);
           if (!f.hide) { const q = P(f.line[1]); lab(f, q[0], q[1], { size: 10, prio: 1.5, cls: sw ? 'mpx-wsw' : 'mpx-wne', dx: 6, dy: 14 }); }
         });
+      }
+      if (has('railways')) {
+        const rl = byLayer.railways.filter((id) => F[id].k === 'rail' && lineOK(id));
+        rl.forEach((id) => drawn.add(id));
+        out.push(`<g fill="none" stroke-linejoin="round">${rl.map((id) => { const f = F[id], d = dLine(f.line, false); const mid = bboxMid(f); return `<g ${hitAttrs(f)}>${mid ? `<circle class="mpx-disc" cx="${f1(mid[0])}" cy="${f1(mid[1])}" r="${f1(14 * s)}" fill="transparent"/>` : ''}<path d="${d}" stroke="transparent" stroke-width="${f1(bandW())}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#1F2937" stroke-width="4" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></g>`; }).join('')}</g>`);
+        rl.forEach((id) => { const f = F[id]; const q = P(f.line[Math.floor(f.line.length / 2)]); lab(f, q[0], q[1], { size: 9.5, prio: 0.8, cls: 'mpx-rail', dx: 6, dy: 10 }); });
+      }
+      if (has('rivers')) {
+        // A river the def names is painted after the layer's unnamed rivers, so the ones the lab asks about are not
+        // buried under context rivers that happen to be drawn later (18 Dec 2026).
+        const namedRiver = new Set(places);
+        // Rivers named by the def paint last; among the rest the shorter ones paint first so that a trunk (the Indus,
+        // the Ganga) wins over its own tributaries where they meet it, instead of the tributary's stroke taking the
+        // confluence and the tap naming the wrong river (18 Dec 2026).
+        const plen = (id) => { const L = F[id].line || []; let t = 0; for (let i = 1; i < L.length; i++) t += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); return t; };
+        const rv = byLayer.rivers.filter(lineOK).sort((a, b) => ((namedRiver.has(a) ? 1 : 0) - (namedRiver.has(b) ? 1 : 0)) || (plen(a) - plen(b)));
+        rv.forEach((id) => drawn.add(id));
+        const wv = india ? 2.3 : 1.7;
+        out.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${rv.map((id) => { const f = F[id], d = dSmooth(f.line); const mid = bboxMid(f); return `<g ${hitAttrs(f)}>${mid ? `<circle class="mpx-disc" cx="${f1(mid[0])}" cy="${f1(mid[1])}" r="${f1(14 * s)}" fill="transparent"/>` : ''}<path d="${d}" stroke="transparent" stroke-width="${f1(bandW())}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#EAF6FD" stroke-width="${wv + 2.4}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#1E88E5" stroke-width="${wv}" vector-effect="non-scaling-stroke"/><path d="${d}" class="mpx-flow" stroke="#90CAF9" stroke-opacity=".8" stroke-width="${wv * 0.45}" stroke-dasharray="2 10" vector-effect="non-scaling-stroke"/></g>`; }).join('')}</g>`);
+        rv.forEach((id) => { const f = F[id]; const q = P(f.line[Math.floor(f.line.length * 0.45)]); lab(f, q[0], q[1], { size: 10.5, prio: 2, cls: 'mpx-river', dx: 5, dy: -4 }); });
       }
       // points
       const R = 7.2 * s * (small ? 0.92 : 1);
@@ -1464,7 +1590,7 @@ button.mpx-key:hover { border-color: var(--royal); }
         opts = opts || {};
         const [x0, y0] = P(atOf(f));
         const x = x0 + (opts.ox || 0) * s, y = y0 + (opts.oy || 0) * s;
-        pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(R * 1.9)}" stroke-width="${f1(2.5 * s)}"/>${symbol(kind, x, y, R * (opts.k || 1), col)}<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(18 * s)}" fill="transparent"/></g>`);
+        pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(R * 1.9)}" stroke-width="${f1(2.5 * s)}"/>${symbol(kind, x, y, R * (opts.k || 1), col)}<circle class="mpx-disc" cx="${f1(x)}" cy="${f1(y)}" r="${f1(18 * s)}" fill="transparent"/></g>`);
         if (!opts.noLabel) lab(f, x, y, Object.assign({ dx: R / s + 4, dy: 4 }, opts.lab || {}));
       };
       // states: names at their centre, capitals as stars
@@ -1477,7 +1603,7 @@ button.mpx-key:hover { border-color: var(--royal); }
           if (f.g === 'state') {
             const pxPerDeg = K / s;
             const tiny = f.short && (pxPerDeg * (f.bb[2] - f.bb[0]) < 70);
-            if (interactive(id)) pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(12 * s)}" stroke-width="${f1(2.5 * s)}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(16 * s)}" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2.2 * s)}" fill="#7C2D12" fill-opacity=".55"/></g>`);
+            if (interactive(id)) pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(12 * s)}" stroke-width="${f1(2.5 * s)}"/><circle class="mpx-disc" cx="${f1(x)}" cy="${f1(y)}" r="${f1(16 * s)}" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2.2 * s)}" fill="#7C2D12" fill-opacity=".55"/></g>`);
             if (base.state !== id) lab(f, x, y, { text: tiny ? f.short : t(f.n), size: tiny ? 9.5 : (f.code === 'AN' || f.code === 'DH' ? 9.5 : 11), prio: 3, cls: 'mpx-state', anchor: 'middle', dx: 0, dy: f.code === 'AN' ? 0 : -6 });
           } else point(f, 'capital', null, { lab: { size: 10, prio: 1.2 } });
         });
@@ -1510,7 +1636,21 @@ button.mpx-key:hover { border-color: var(--royal); }
         });
       });
       // extra places (no task) and task places
-      if (!task) places.forEach((id) => { if (!drawn.has(id)) drawPlace(F[id], point, pointsOut, lab, s); });
+      // Named places win over the layer's unnamed features where their bands cross, because the lab is about the named
+      // ones; and within the named places a range is painted before a river, so the thinner band still wins where they
+      // run together (18 Dec 2026).
+      if (!task) {
+        // These are painted into the map BEFORE the layer features, not after: a place named by the def that is not in a
+        // switched-on layer (ch03's Himalaya, with only rivers and no mountains layer) was otherwise the last thing drawn
+        // and took every tap along the rivers running inside its band (18 Dec 2026).
+        const p0 = pointsOut.length, o0 = out.length;
+        const extra = places.filter((id) => !inLayer.has(id) && F[id].g === 'line' || (!task && !inLayer.has(id) && F[id].g === 'area'));
+        extra.filter((id) => F[id].k === 'range').forEach((id) => drawPlace(F[id], point, pointsOut, lab, s));
+        extra.filter((id) => F[id].k !== 'range').forEach((id) => drawPlace(F[id], point, pointsOut, lab, s));
+        places.forEach((id) => { const f = F[id]; if (!inLayer.has(id) && f.g !== 'line' && f.g !== 'area') drawPlace(f, point, pointsOut, lab, s); });
+        const early = pointsOut.splice(p0).join('') + out.splice(o0).join('');
+        if (early) out.splice(layerStart, 0, early);
+      }
       out.push(pointsOut.join(''));
       // seas
       if (india) ['arabian-sea', 'bay-of-bengal', 'indian-ocean'].forEach((id) => { const f = F[id]; if (inExt(f.at, ext, 0) && !(task && hideNames.has(id) && !shownName(id))) { const [x, y] = P(f.at); if (!task || !places.includes(id)) labels.push({ x, y, text: t(f.n), size: 12.5, prio: 2.5, anchor: 'middle', dx: 0, dy: 0, cls: 'mpx-sea' }); } });
@@ -1523,6 +1663,8 @@ button.mpx-key:hover { border-color: var(--royal); }
       // keyboard cursor
       if (LOC && S.cursor && LOC.phase === 'ask') { const [x, y] = S.cursor; out.push(`<g pointer-events="none"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(14 * s)}" fill="none" stroke="#1D4ED8" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M${f1(x - 20 * s)} ${f1(y)}H${f1(x - 6 * s)}M${f1(x + 6 * s)} ${f1(y)}H${f1(x + 20 * s)}M${f1(x)} ${f1(y - 20 * s)}V${f1(y - 6 * s)}M${f1(x)} ${f1(y + 6 * s)}V${f1(y + 20 * s)}" stroke="#1D4ED8" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`); }
       svg.innerHTML = out.join('');
+      clipPinDiscs();
+      capDiscs();
       scaleBar(v, s);
       zoomButtons();
     }
@@ -1533,11 +1675,16 @@ button.mpx-key:hover { border-color: var(--royal); }
       if (f.g === 'line') {
         const d = f.k === 'river' || f.k === 'range' || f.k === 'wind' ? dSmooth(f.line) : f.k === 'parallel' ? `M${f1(-MW)} ${f1(P([0, f.lat])[1])}H${f1(MW * 2)}` : f.k === 'meridian' ? `M${f1(P([f.lon, 0])[0])} ${f1(-MH)}V${f1(MH * 2)}` : dLine(f.line, false);
         const col = f.k === 'river' ? '#1E88E5' : f.k === 'range' ? '#92400E' : f.k === 'rail' ? '#1F2937' : '#DC2626';
-        pointsOut.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round"><path d="${d}" stroke="transparent" stroke-width="16" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="${col}" stroke-width="3" vector-effect="non-scaling-stroke"/></g>`);
+        // A river or a range is a line: its 16 px stroke is the only thing to hit, and the middle of its box is usually
+        // off that line, so the control had no middle to press at all. One disc at the feature's own middle gives the
+        // control the centre its box says it has (18 Dec 2026).
+        const mid = bboxMid(f);
+        const disc = mid ? `<circle class="mpx-disc" cx="${f1(mid[0])}" cy="${f1(mid[1])}" r="${f1(14 * s)}" fill="transparent"/>` : '';
+        pointsOut.push(`<g ${hitAttrs(f)} fill="none" stroke-linecap="round">${disc}<path d="${d}" stroke="transparent" stroke-width="${f1(bandW())}" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="${col}" stroke-width="3" vector-effect="non-scaling-stroke"/></g>`);
       } else if (f.g === 'area') {
         pointsOut.push(`<g ${hitAttrs(f)}>${f.polys.map((p) => `<path d="${dLine(p, true)}" fill="${f.col || '#C9A66B'}" fill-opacity=".5" stroke="#8A6A35" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('')}</g>`);
       } else if (f.g === 'state') {
-        pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(12 * s)}" stroke-width="${f1(2.5 * s)}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(16 * s)}" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 * s)}" fill="#7C2D12"/></g>`);
+        pointsOut.push(`<g ${hitAttrs(f)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(12 * s)}" stroke-width="${f1(2.5 * s)}"/><circle class="mpx-disc" cx="${f1(x)}" cy="${f1(y)}" r="${f1(16 * s)}" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 * s)}" fill="#7C2D12"/></g>`);
       }
       lab(f, x, y, { size: 11, prio: 2.4, anchor: 'middle', dx: 0, dy: -8 });
     }
@@ -1572,11 +1719,32 @@ button.mpx-key:hover { border-color: var(--royal); }
         }
       }
       if (LAB) {
+        // Three named places can sit in one small cluster - Assam, its capital Guwahati and the Brahmaputra all fall
+        // within about 15 px on a 190 px map. Full-size teardrops there overlap, and the last one painted covers the
+        // others' middles, so a child tapping Assam got the river. A crowded pin is therefore stacked one step above its
+        // neighbour, with a thin leader line back down to the place itself: the pins stop overlapping, each keeps its
+        // own full-size tap disc, and no pin has moved off its place (18 Dec 2026).
+        const step = pr * 2.2;
+        const lift = {};
+        const seen = [];
+        places.forEach((id) => {
+          const q = P(atOf(F[id]));
+          let lv = 0;
+          seen.forEach((o) => { if (Math.hypot(o[0] - q[0], o[1] - q[1]) < step) lv = Math.max(lv, o[2] + 1); });
+          lift[id] = lv * step;
+          seen.push([q[0], q[1], lv]);
+        });
         places.forEach((id, i) => {
-          const f = F[id], [x, y] = P(atOf(f));
+          const f = F[id], [x, y0] = P(atOf(f));
+          const y = y0 - lift[id];
           const done = LAB.done.has(id);
           const sel = LAB.pinSel === id;
-          o.push(`<g ${hitAttrs(f, '', true)}>${geom(f, done ? '#16A34A' : '#8B3DFF', 4)}<circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 1.6)}" stroke-width="${f1(3 * s)}" ${sel ? 'stroke="#FFD23F"' : ''}/><path d="${pinPath(x, y, pr)}" fill="${done ? '#16A34A' : sel ? '#F59E0B' : '#8B3DFF'}" stroke="#fff" stroke-width="${f1(2 * s)}"/><text x="${f1(x)}" y="${f1(y - pr * 1.9 + 4 * s)}" text-anchor="middle" font-size="${f1(11 * s)}" font-weight="800" fill="#fff">${done ? '✓' : i + 1}</text><circle cx="${f1(x)}" cy="${f1(y - pr * 1.5)}" r="${f1(20 * s)}" fill="transparent"/></g>`);
+          const lead = lift[id] ? `<path d="M${f1(x)} ${f1(y0)}V${f1(y)}" stroke="#8B3DFF" stroke-width="${f1(2 * s)}" stroke-dasharray="${f1(3 * s)} ${f1(3 * s)}" vector-effect="non-scaling-stroke"/>` : '';
+          // The river's own course is scenery here, and it is drawn OUTSIDE the pin's control group: in a label task the
+          // thing to press is the numbered pin, while a 16 px stroke laid over half the map both stole the neighbouring
+          // pins' middles and stretched this pin's box across the whole river, so its centre landed on bare map.
+          if (f.g === 'line' || f.g === 'area') o.push(`<g pointer-events="none">${geom(f, done ? '#16A34A' : '#8B3DFF', 4)}</g>`);
+          o.push(`<g ${hitAttrs(f, '', true)}>${lead}<circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 1.6)}" stroke-width="${f1(3 * s)}" ${sel ? 'stroke="#FFD23F"' : ''}/><path d="${pinPath(x, y, pr)}" fill="${done ? '#16A34A' : sel ? '#F59E0B' : '#8B3DFF'}" stroke="#fff" stroke-width="${f1(2 * s)}"/><text x="${f1(x)}" y="${f1(y - pr * 1.9 + 4 * s)}" text-anchor="middle" font-size="${f1(11 * s)}" font-weight="800" fill="#fff">${done ? '✓' : i + 1}</text><circle class="mpx-disc" cx="${f1(x)}" cy="${f1(y - pr * 1.5)}" r="${f1(20 * s)}" fill="transparent" data-pin="1"/></g>`);
           if (done) labels.push({ x, y: y - pr * 1.9, text: t(f.n), size: 12, prio: 5, anchor: 'start', dx: 15, dy: 4, cls: 'mpx-ans' });
         });
       }
@@ -1600,13 +1768,23 @@ button.mpx-key:hover { border-color: var(--royal); }
           if (CMP && CMP.pick) col = id === winner ? '#16A34A' : id === CMP.pick ? '#E11D48' : '#94A3B8';
           if (RT) col = inPath ? '#1D4ED8' : isStart ? '#16A34A' : isEnd ? '#0B2545' : '#8B3DFF';
           const flag = isStart || isEnd ? `<path d="M${f1(x)} ${f1(y - pr * 2.6)}v${f1(-pr * 1.6)}l${f1(pr * 1.2)} ${f1(pr * 0.45)}l${f1(-pr * 1.2)} ${f1(pr * 0.45)}" fill="${isStart ? '#22C55E' : '#0B2545'}" stroke="#fff" stroke-width="${f1(1.2 * s)}"/>` : '';
-          o.push(`<g ${hitAttrs(f, '', true)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 1.6)}" stroke-width="${f1(3 * s)}"/>${flag}<path d="${pinPath(x, y, pr)}" fill="${col}" stroke="#fff" stroke-width="${f1(2 * s)}"/><circle cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 0.42)}" fill="#fff"/><circle cx="${f1(x)}" cy="${f1(y - pr * 1.5)}" r="${f1(20 * s)}" fill="transparent"/></g>`);
+          o.push(`<g ${hitAttrs(f, '', true)}><circle class="mpx-ring" cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 1.6)}" stroke-width="${f1(3 * s)}"/>${flag}<path d="${pinPath(x, y, pr)}" fill="${col}" stroke="#fff" stroke-width="${f1(2 * s)}"/><circle cx="${f1(x)}" cy="${f1(y - pr * 1.9)}" r="${f1(pr * 0.42)}" fill="#fff"/><circle class="mpx-disc" cx="${f1(x)}" cy="${f1(y - pr * 1.5)}" r="${f1(20 * s)}" fill="transparent" data-pin="1"/></g>`);
           labels.push({ x, y: y - pr * 1.9, text: t(f.n), size: 12, prio: 5, anchor: 'start', dx: 15, dy: 4, cls: 'mpx-ans' });
         });
       }
       return o.join('');
     }
 
+    // At phone width the caption belongs with the controls, not in the map's column: standing between the map and the
+    // controls strip it cost 39px of a 334px stage, a quarter of the map's width. It moves into the strip (which already
+    // scrolls) on a narrow stage and back out on a wide one, so nothing is lost either way. (18 Dec 2026)
+    function placeNote() {
+      const mpx = root.querySelector('.mpx'), side = root.querySelector('.mpx-side'), note = root.querySelector('.mpx-note');
+      if (!mpx || !side || !note) return;
+      const narrow = mpx.clientWidth <= 560;
+      if (narrow && note.parentElement !== side) side.insertBefore(note, side.firstChild);
+      else if (!narrow && note.parentElement === side) { const b = root.querySelector('.mpx-body > div:not(.mpx-side)'); if (b) b.appendChild(note); }
+    }
     function placeLabels(list, v, s, small) {
       list.sort((a, b) => b.prio - a.prio);
       const boxes = [];
@@ -1614,7 +1792,9 @@ button.mpx-key:hover { border-color: var(--royal); }
       const scale = small ? 0.95 : 1;
       const hit = (b) => boxes.some((o) => b[0] < o[0] + o[2] && b[0] + b[2] > o[0] && b[1] < o[1] + o[3] && b[1] + b[3] > o[1]);
       list.forEach((L) => {
-        const size = L.size * scale;
+        // size is in CSS pixels and is converted to map units by * s below, so this is a real rendered-pixel floor:
+        // a label smaller than 11px is not readable on a phone whatever the map's scale (18 Dec 2026).
+        const size = Math.max(11, L.size * scale);
         const text = String(L.text);
         const w = text.length * size * (/[\u0900-\u097F]/.test(text) ? 0.5 : 0.56) * s, h = size * 1.15 * s;
         // the asked position first, then to the left, above and below (side labels only)
@@ -1768,8 +1948,8 @@ button.mpx-key:hover { border-color: var(--royal); }
       const head = CMP.ask === 'higher' ? T2('Height', 'ऊँचाई') : CMP.ask === 'longer' ? T2('Length', 'लंबाई') : CMP.ask === 'north' || CMP.ask === 'south' ? T2('Latitude', 'अक्षांश') : T2('Longitude', 'देशांतर');
       const rows = places.slice().sort((a, b) => cmpVal(F[b], CMP.ask) - cmpVal(F[a], CMP.ask)).map((id) => `<tr class="${id === winner ? 'mpx-win' : ''}"><td>${esc(t(F[id].n))}</td><td>${esc(fmt(F[id]))}</td></tr>`).join('');
       let why = '';
-      if (CMP.ask === 'north' || CMP.ask === 'south') why = T2('A greater latitude north of the Equator means further north.', 'भूमध्य रेखा के उत्तर में अधिक अक्षांश का मतलब है अधिक उत्तर।');
-      else if (CMP.ask === 'east' || CMP.ask === 'west') why = T2('A greater longitude east of Greenwich means further east.', 'ग्रीनविच के पूर्व में अधिक देशांतर का मतलब है अधिक पूर्व।');
+      if (CMP.ask === 'north' || CMP.ask === 'south') why = T2('A greater latitude north of the Equator means further north.', 'भूमध्य रेखा के उत्तर में ज़्यादा अक्षांश का मतलब है ज़्यादा उत्तर।');
+      else if (CMP.ask === 'east' || CMP.ask === 'west') why = T2('A greater longitude east of Greenwich means further east.', 'ग्रीनविच के पूर्व में ज़्यादा देशांतर का मतलब है ज़्यादा पूर्व।');
       else if (CMP.ask === 'noon') { const o = places.map((id) => F[id].at[0]).sort((a, b) => b - a); why = T2(`The Earth turns from west to east, so places further east see noon first. Noon comes ${mins((o[0] - o[o.length - 1]) * 4, 'en')} earlier at the eastern place than at the western one (4 minutes for each degree of longitude).`, `पृथ्वी पश्चिम से पूर्व की ओर घूमती है, इसलिए अधिक पूर्व के स्थानों पर दोपहर पहले होती है। पूर्वी स्थान पर दोपहर पश्चिमी स्थान से ${mins((o[0] - o[o.length - 1]) * 4, 'hi')} पहले होती है (देशांतर के हर अंश पर 4 मिनट)।`); }
       return `<h3>${esc(t(CMP.pick === winner ? T2('Right!', 'सही!') : T2('Let us check', 'आओ जाँचें')))}</h3><table><tr><th>${esc(t(T2('Place', 'स्थान')))}</th><th>${esc(t(head))}</th></tr>${rows}</table>${why ? `<p>${esc(t(why))}</p>` : ''}`;
     }
@@ -1988,7 +2168,10 @@ button.mpx-key:hover { border-color: var(--royal); }
     svg.addEventListener('pointerup', onUp);
     svg.addEventListener('pointercancel', onUp);
 
-    const measure = () => { S.pxW = Math.max(200, svg.getBoundingClientRect().width || root.clientWidth || 600); };
+    // The floor here used to be 200, which was harmless while the map could never be narrower than that. Once the fit
+    // could shrink the map, a 148px map still reported 200px, so s (map units per screen pixel) came out 5 instead of
+    // 6.75 and every label was drawn at 8.1px instead of 11px. The floor only needs to keep the arithmetic sane.
+    const measure = () => { placeNote(); S.pxW = Math.max(80, svg.getBoundingClientRect().width || root.clientWidth || 600); };
     measure();
     // label, compare and route start zoomed to their places (locate does not: that would give the answer away)
     if (task && task !== 'locate' && places.length) {

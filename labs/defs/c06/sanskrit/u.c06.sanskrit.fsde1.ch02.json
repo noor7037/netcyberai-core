@@ -1,658 +1,637 @@
 {
-  "chapter_key": "u.c06.sanskrit.fsde1.ch02",
-  "class": 6,
-  "subject_id": "sanskrit",
-  "title": "संयुक्त-व्यञ्जनानि",
-  "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
-  "topics": [
+ "chapter_key": "u.c06.sanskrit.fsde1.ch02",
+ "class": 6,
+ "subject_id": "sanskrit",
+ "title": {
+  "en": "संयुक्त-व्यञ्जनानि — Conjunct consonants",
+  "hi": "संयुक्त-व्यञ्जनानि — जुड़े हुए व्यञ्जन"
+ },
+ "source": "https://ncert.nic.in/textbook.php?fsde1=0-16",
+ "topics": [
+  {
+   "n": "2.1",
+   "title": {
+    "en": "How conjunct consonants are formed",
+    "hi": "संयुक्त व्यञ्जन कैसे बनते हैं"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch02-join"
+   ]
+  },
+  {
+   "n": "2.2",
+   "title": {
+    "en": "Reading words with conjuncts",
+    "hi": "संयुक्ताक्षर वाले शब्द पढ़ना"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch02-build"
+   ]
+  },
+  {
+   "n": "2.3",
+   "title": {
+    "en": "Splitting words into letters (वर्ण-वियोग)",
+    "hi": "शब्दों को वर्णों में तोड़ना (वर्ण-वियोग)"
+   },
+   "labs": [
+    "c06-sanskrit-fsde1-ch02-split"
+   ]
+  },
+  {
+   "n": "2.4",
+   "title": {
+    "en": "Project: the letters of the conjuncts in the lessons",
+    "hi": "परियोजना: पाठों के संयुक्ताक्षरों के वर्ण"
+   },
+   "labs": [],
+   "why_no_lab": {
+    "en": "The project is a chart the child writes by hand from the lessons in the book, so a screen lab would replace the handwork the project is for.",
+    "hi": "यह परियोजना बच्चे के हाथ से किताब के पाठों से बनाई जाने वाली तालिका है, इसलिए स्क्रीन-लैब उसी हाथ के काम को छीन लेगी।"
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "c06-sanskrit-fsde1-ch02-join",
+   "topic": "2.1",
+   "template": "conjunct",
+   "title": {
+    "en": "Which letters make the conjunct?",
+    "hi": "संयुक्ताक्षर किन अक्षरों से बना?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "join",
+    "items": [
+     {
+      "a": "क",
+      "b": "ष"
+     },
+     {
+      "a": "त",
+      "b": "र"
+     },
+     {
+      "a": "ज",
+      "b": "ञ"
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "2.1",
-      "title": "How conjunct consonants are formed",
-      "labs": [
-        "c06-sanskrit-fsde1-ch02-join"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2.2",
-      "title": "Reading words with conjuncts",
-      "labs": [
-        "c06-sanskrit-fsde1-ch02-build"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2.3",
-      "title": "Splitting words into letters (वर्ण-वियोग)",
-      "labs": [
-        "c06-sanskrit-fsde1-ch02-split"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2.4",
-      "title": "Project: letters of conjuncts from the lessons",
-      "labs": [],
-      "why_no_lab": "The project is a paper chart the child makes from the book; a lab cannot replace the handwork."
-    }
-  ],
-  "labs": [
-    {
-      "id": "c06-sanskrit-fsde1-ch02-join",
-      "topic": "2.1",
-      "template": "match",
-      "title": {
-        "en": "Which letters make the conjunct?",
-        "hi": "संयुक्ताक्षर किन अक्षरों से बना?"
+     "kind": "predict",
+     "say": {
+      "en": "क and ष come together. Which of the two loses its vowel?",
+      "hi": "क और ष साथ आते हैं। दोनों में से कौन अपना स्वर छोड़ता है?"
+     },
+     "options": [
+      {
+       "id": "2",
+       "en": "Both",
+       "hi": "दोनों"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "ksh",
-            "left": {
-              "en": "क्ष",
-              "hi": "क्ष"
-            },
-            "right": {
-              "en": "क् + ष्",
-              "hi": "क् + ष्"
-            },
-            "why": {
-              "en": "क्ष is made by joining क् and ष्, as in कक्षा.",
-              "hi": "क्ष, क् और ष् के मेल से बना है, जैसे कक्षा में।"
-            }
-          },
-          {
-            "id": "tra",
-            "left": {
-              "en": "त्र",
-              "hi": "त्र"
-            },
-            "right": {
-              "en": "त् + र्",
-              "hi": "त् + र्"
-            },
-            "why": {
-              "en": "त्र is made by joining त् and र्, as in पत्रम्.",
-              "hi": "त्र, त् और र् से बना है, जैसे पत्रम् में।"
-            }
-          },
-          {
-            "id": "gya",
-            "left": {
-              "en": "ज्ञ",
-              "hi": "ज्ञ"
-            },
-            "right": {
-              "en": "ज् + ञ्",
-              "hi": "ज् + ञ्"
-            },
-            "why": {
-              "en": "ज्ञ is made by joining ज् and ञ्, as in ज्ञानम्.",
-              "hi": "ज्ञ, ज् और ञ् से बना है, जैसे ज्ञानम् में।"
-            }
-          },
-          {
-            "id": "dya",
-            "left": {
-              "en": "द्य",
-              "hi": "द्य"
-            },
-            "right": {
-              "en": "द् + य्",
-              "hi": "द् + य्"
-            },
-            "why": {
-              "en": "द्य is made by joining द् and य्, as in विद्या.",
-              "hi": "द्य, द् और य् से बना है, जैसे विद्या में।"
-            }
-          },
-          {
-            "id": "dma",
-            "left": {
-              "en": "द्म",
-              "hi": "द्म"
-            },
-            "right": {
-              "en": "द् + म्",
-              "hi": "द् + म्"
-            },
-            "why": {
-              "en": "द्म is made by joining द् and म्, as in पद्मम्.",
-              "hi": "द्म, द् और म् से बना है, जैसे पद्मम् में।"
-            }
-          }
-        ]
+      {
+       "id": "0",
+       "en": "क",
+       "hi": "क"
       },
-      "steps": [
+      {
+       "id": "1",
+       "en": "ष",
+       "hi": "ष"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "join:0",
+     "expect": "joined",
+     "say": {
+      "en": "Join क and ष.",
+      "hi": "क और ष जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join:1",
+     "expect": "joined",
+     "say": {
+      "en": "Join त and र.",
+      "hi": "त और र जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "When two consonants meet with nothing between them, the first one drops its vowel. A small virama sits under it, and the two are written as a single letter: क् + ष = क्ष, त् + र = त्र. The second consonant keeps everything it had.",
+      "hi": "जब दो व्यञ्जन बीच में कुछ न रखते हुए मिलते हैं, तब पहला अपना स्वर छोड़ देता है। उसके नीचे छोटा हलंत लगता है, और दोनों एक ही अक्षर लिखे जाते हैं: क् + ष = क्ष, त् + र = त्र। दूसरा व्यञ्जन अपना सब कुछ रखता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join:2",
+     "expect": "joined",
+     "say": {
+      "en": "Now join ज and ञ, the conjunct in ज्ञान.",
+      "hi": "अब ज और ञ जोड़ो, जो ज्ञान में है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "क्ष is made from which two letters?",
+        "hi": "क्ष किन दो अक्षरों से बनता है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "left:ksh",
-          "expect": "matched:ksh",
-          "say": {
-            "en": "Tap क्ष, then tap the card that goes with it.",
-            "hi": "क्ष छुओ, फिर उसके साथ जाने वाला कार्ड छुओ।"
-          }
+         "en": "क and स",
+         "hi": "क और स"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "In क्ष (क् + ष् + अ), with which consonant does the vowel अ sit?",
-            "hi": "क्ष (क् + ष् + अ) में स्वर अ किस व्यञ्जन के साथ बैठता है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "The last one, ष्",
-              "hi": "आख़िरी, ष् के साथ"
-            },
-            {
-              "id": "b",
-              "en": "The first one, क्",
-              "hi": "पहले, क् के साथ"
-            },
-            {
-              "id": "c",
-              "en": "In the middle",
-              "hi": "बीच में"
-            }
-          ],
-          "answer": "a"
+         "en": "क and श",
+         "hi": "क और श"
         },
         {
-          "kind": "do",
-          "target": "left:dma",
-          "expect": "all-matched",
-          "say": {
-            "en": "Now match all the rest of the cards.",
-            "hi": "अब बाकी सारे कार्ड भी मिलाओ।"
-          }
+         "en": "क and ष",
+         "hi": "क और ष"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "Two or more consonants without a vowel between them join to make a संयुक्त-व्यञ्जन. The vowel comes only after the last one. A conjunct is not a new letter; it is a special way of writing joined consonants.",
-            "hi": "दो या अधिक व्यञ्जन बिना स्वर के मिलकर संयुक्त-व्यञ्जन बनाते हैं। स्वर केवल आख़िरी व्यञ्जन के बाद आता है। संयुक्ताक्षर कोई नया अक्षर नहीं, जुड़े हुए व्यञ्जनों को लिखने का विशेष ढंग है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "ज्ञ is made from:",
-                "hi": "ज्ञ बना है:"
-              },
-              "options": [
-                "ज् + ञ्",
-                "ज् + ज्",
-                "ग् + य्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "ज् + ञ् + अ = ज्ञ.",
-                "hi": "ज् + ञ् + अ = ज्ञ।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Two ज् would make ज्ज, not ज्ञ.",
-                  "hi": "दो ज् से ज्ज बनेगा, ज्ञ नहीं।"
-                },
-                {
-                  "en": "ग् + य् makes ग्य.",
-                  "hi": "ग् + य् से ग्य बनता है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Is a conjunct consonant a new letter?",
-                "hi": "क्या संयुक्त-व्यञ्जन कोई नया अक्षर है?"
-              },
-              "options": [
-                {
-                  "en": "No, it is a special way of writing joined consonants",
-                  "hi": "नहीं, यह जुड़े व्यञ्जनों को लिखने का विशेष ढंग है"
-                },
-                {
-                  "en": "Yes, a brand new letter",
-                  "hi": "हाँ, बिलकुल नया अक्षर"
-                },
-                {
-                  "en": "Yes, a new vowel",
-                  "hi": "हाँ, नया स्वर"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "It only changes how known consonants are written together.",
-                "hi": "इसमें जाने-पहचाने व्यञ्जन ही साथ लिखे जाते हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The alphabet has no new letter here; the old ones are joined.",
-                  "hi": "यहाँ वर्णमाला में कोई नया अक्षर नहीं जुड़ता; पुराने ही जुड़ते हैं।"
-                },
-                {
-                  "en": "Vowels do not join this way; consonants do.",
-                  "hi": "स्वर ऐसे नहीं जुड़ते; व्यञ्जन जुड़ते हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Find one more word with a conjunct in your book and split it.",
-            "hi": "किताब में संयुक्ताक्षर वाला एक और शब्द ढूँढो और उसे तोड़ो।"
-          }
+         "en": "ख and ष",
+         "hi": "ख और ष"
         }
-      ]
-    },
-    {
-      "id": "c06-sanskrit-fsde1-ch02-build",
-      "topic": "2.2",
-      "template": "words",
-      "title": {
-        "en": "Build words with conjuncts",
-        "hi": "संयुक्ताक्षर वाले शब्द बनाओ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "phonics",
-        "lang": "sa",
-        "words": [
-          {
-            "w": "कक्षा",
-            "meaning": {
-              "en": "classroom",
-              "hi": "कक्षा"
-            }
-          },
-          {
-            "w": "पत्रम्",
-            "meaning": {
-              "en": "a letter or leaf",
-              "hi": "पत्र या पत्ता"
-            }
-          },
-          {
-            "w": "विद्या",
-            "meaning": {
-              "en": "knowledge",
-              "hi": "विद्या"
-            }
-          },
-          {
-            "w": "ज्ञानम्",
-            "meaning": {
-              "en": "knowledge",
-              "hi": "ज्ञान"
-            }
-          },
-          {
-            "w": "शब्दः",
-            "meaning": {
-              "en": "a word",
-              "hi": "शब्द"
-            }
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
         {
-          "kind": "do",
-          "target": "listen",
-          "expect": "listen",
-          "say": {
-            "en": "Tap Listen and hear the word.",
-            "hi": "सुनो दबाकर शब्द सुनो।"
-          }
+         "en": "स would give क्स.",
+         "hi": "स से क्स बनता।"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "The word कक्षा has two units: क and one conjunct. Which is the conjunct?",
-            "hi": "कक्षा में दो इकाइयाँ हैं: क और एक संयुक्ताक्षर। संयुक्ताक्षर कौन-सा है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "क्षा",
-              "hi": "क्षा"
-            },
-            {
-              "id": "b",
-              "en": "का",
-              "hi": "का"
-            },
-            {
-              "id": "c",
-              "en": "क",
-              "hi": "क"
-            }
-          ],
-          "answer": "a"
+         "en": "श would give क्श.",
+         "hi": "श से क्श बनता।"
         },
+        "",
         {
-          "kind": "do",
-          "target": "pick:क",
-          "expect": "pick:क",
-          "say": {
-            "en": "Tap the first unit, क.",
-            "hi": "पहली इकाई क छुओ।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "tiles",
-          "expect": "word:कक्षा",
-          "say": {
-            "en": "Tap the next unit to finish कक्षा.",
-            "hi": "अगली इकाई छूकर कक्षा पूरा करो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "A conjunct such as क्षा, त्र or ज्ञा stays together as one block when we write and read. So पत्रम् is three blocks: प, त्र, म्.",
-            "hi": "क्षा, त्र या ज्ञा जैसा संयुक्ताक्षर लिखते और पढ़ते समय एक ही खंड रहता है। इसलिए पत्रम् के तीन खंड हैं: प, त्र, म्।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which block in पत्रम् is the conjunct?",
-                "hi": "पत्रम् में संयुक्ताक्षर वाला खंड कौन-सा है?"
-              },
-              "options": [
-                "त्र",
-                "प",
-                "म्"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "त्र is त् + र् joined.",
-                "hi": "त्र, त् + र् का मेल है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "प is a single consonant.",
-                  "hi": "प अकेला व्यञ्जन है।"
-                },
-                {
-                  "en": "म् is a single consonant with a halant.",
-                  "hi": "म् हलन्त वाला अकेला व्यञ्जन है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "ज्ञानम् begins with which block?",
-                "hi": "ज्ञानम् किस खंड से शुरू होता है?"
-              },
-              "options": [
-                "ज्ञा",
-                "ग्या",
-                "न्या"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "ज्ञा is ज् + ञ् + आ.",
-                "hi": "ज्ञा, ज् + ञ् + आ है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "ग्या would have ग् and य्.",
-                  "hi": "ग्या में ग् और य् होते हैं।"
-                },
-                {
-                  "en": "न्या would have न् and य्.",
-                  "hi": "न्या में न् और य् होते हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Build the other words too. Which one has a conjunct with a visarga?",
-            "hi": "बाकी शब्द भी बनाओ। किस में संयुक्ताक्षर के साथ विसर्ग है?"
-          }
+         "en": "ख would give ख्ष, which is not a letter.",
+         "hi": "ख से ख्ष बनता, जो अक्षर नहीं है।"
         }
-      ]
-    },
-    {
-      "id": "c06-sanskrit-fsde1-ch02-split",
-      "topic": "2.3",
-      "template": "sequence",
-      "title": {
-        "en": "Break क्रीडा into letters",
-        "hi": "क्रीडा को वर्णों में तोड़ो"
+       ]
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "k",
-            "text": {
-              "en": "क्",
-              "hi": "क्"
-            }
-          },
-          {
-            "id": "r",
-            "text": {
-              "en": "र्",
-              "hi": "र्"
-            }
-          },
-          {
-            "id": "ii",
-            "text": {
-              "en": "ई",
-              "hi": "ई"
-            }
-          },
-          {
-            "id": "d",
-            "text": {
-              "en": "ड्",
-              "hi": "ड्"
-            }
-          },
-          {
-            "id": "aa",
-            "text": {
-              "en": "आ",
-              "hi": "आ"
-            }
-          }
-        ]
-      },
-      "steps": [
+      {
+       "q": {
+        "en": "In त्र, which letter carries the virama?",
+        "hi": "त्र में हलंत किस अक्षर पर है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "item:k",
-          "expect": "placed:k",
-          "say": {
-            "en": "Tap the card that comes FIRST, then tap place 1.",
-            "hi": "जो कार्ड सबसे पहले आता है उसे छुओ, फिर स्थान 1 छुओ।"
-          }
+         "en": "Both",
+         "hi": "दोनों"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "क्र is a conjunct. Which two letters make it?",
-            "hi": "क्र संयुक्ताक्षर है। यह किन दो अक्षरों से बना है?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "क् + र्",
-              "hi": "क् + र्"
-            },
-            {
-              "id": "b",
-              "en": "क् + ल्",
-              "hi": "क् + ल्"
-            },
-            {
-              "id": "c",
-              "en": "ग् + र्",
-              "hi": "ग् + र्"
-            }
-          ],
-          "answer": "a"
+         "en": "Neither",
+         "hi": "कोई नहीं"
         },
         {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Fill all the places in order, then press Check.",
-            "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
-          }
+         "en": "त",
+         "hi": "त"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "Splitting a word into its letters is called वर्ण-वियोग. We say each sound in order: क्रीडा = क् + र् + ई + ड् + आ. A conjunct breaks into two consonants.",
-            "hi": "शब्द को उसके वर्णों में तोड़ना वर्ण-वियोग कहलाता है। हर ध्वनि क्रम से बोलते हैं: क्रीडा = क् + र् + ई + ड् + आ। संयुक्ताक्षर दो व्यञ्जनों में टूटता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "In क्रीडा, which letter comes just after क् + र्?",
-                "hi": "क्रीडा में क् + र् के ठीक बाद कौन-सा वर्ण आता है?"
-              },
-              "options": [
-                "ई",
-                "ड्",
-                "आ"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "The vowel ई follows क् + र्.",
-                "hi": "क् + र् के बाद स्वर ई आता है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "ड् comes after ई.",
-                  "hi": "ड् तो ई के बाद आता है।"
-                },
-                {
-                  "en": "आ is the last letter.",
-                  "hi": "आ आख़िरी वर्ण है।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "How many letters does क्रीडा have when split?",
-                "hi": "तोड़ने पर क्रीडा में कितने वर्ण हैं?"
-              },
-              "options": [
-                "5",
-                "3",
-                "4"
-              ],
-              "answer": 0,
-              "why": {
-                "en": "क्, र्, ई, ड्, आ are five.",
-                "hi": "क्, र्, ई, ड्, आ पाँच हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Three counts only the blocks, not each letter.",
-                  "hi": "तीन में केवल खंड गिने, हर वर्ण नहीं।"
-                },
-                {
-                  "en": "Four misses one letter of the conjunct.",
-                  "hi": "चार में संयुक्ताक्षर का एक वर्ण छूट गया।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Split your own name into letters. Say each one aloud.",
-            "hi": "अपने नाम को वर्णों में तोड़ो। हर एक ज़ोर से बोलो।"
-          }
+         "en": "र",
+         "hi": "र"
         }
-      ]
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right. The first letter gives up its vowel.",
+        "hi": "सही। पहला अक्षर अपना स्वर छोड़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "Only one letter loses its vowel, not both.",
+         "hi": "एक ही अक्षर अपना स्वर छोड़ता है, दोनों नहीं।"
+        },
+        {
+         "en": "One of them must.",
+         "hi": "उनमें से एक को तो अपना स्वर छोड़ना ही होगा।"
+        },
+        "",
+        {
+         "en": "र keeps its vowel, so the virama is not on र.",
+         "hi": "र अपना स्वर रखता है, इसलिए विराम र पर नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Join each pair again after clearing the rows, and say the two letters aloud before you tap.",
+      "hi": "कतारें साफ़ करके हर जोड़ी फिर जोड़ो, और दबाने से पहले दोनों अक्षर बोलो।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch02-build",
+   "topic": "2.2",
+   "template": "conjunct",
+   "title": {
+    "en": "Find the conjunct inside the word",
+    "hi": "शब्द के अंदर संयुक्ताक्षर ढूँढो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "find",
+    "words": [
+     "क्रीडा",
+     "विद्या",
+     "पुस्तकम्"
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "2.1",
-      "use": "Opens the chapter",
-      "shows": "Two plain wooden blocks joined with a rope knot on a school desk, a third pair separate beside them",
-      "view": "Close-up, soft daylight",
-      "right": "Joined pair looks like one unit",
-      "avoid": "Text"
+     "kind": "predict",
+     "say": {
+      "en": "क्रीडा means play. How many conjuncts does it hold?",
+      "hi": "क्रीडा का मतलब खेल है। इसमें कितने संयुक्ताक्षर हैं?"
+     },
+     "options": [
+      {
+       "id": "0",
+       "en": "One",
+       "hi": "एक"
+      },
+      {
+       "id": "1",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "2",
+       "en": "None",
+       "hi": "कोई नहीं"
+      }
+     ],
+     "answer": "0"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "2.2",
-      "use": "Word pictures",
-      "shows": "Separate cut-outs: classroom bench, lotus, a letter in an envelope, a cricket bat, a lamp",
-      "view": "Front view, one file per object",
-      "right": "Real, familiar Indian objects",
-      "avoid": "Text and logos"
+     "kind": "do",
+     "target": "part:0:0",
+     "expect": "found",
+     "say": {
+      "en": "Tap the ringed letter in क्रीडा and read the two letters inside it.",
+      "hi": "क्रीडा के घेरे अक्षर को दबाओ और उसके अंदर के दो अक्षर पढ़ो।"
+     }
     },
     {
-      "n": 3,
-      "kind": "SEQ",
-      "topic": "2.3",
-      "use": "Building a word",
-      "shows": "Wooden letter tiles slowly joined to spell a word, five frames",
-      "view": "Same camera, same light, from above",
-      "right": "Tiles do not show any readable letter other than needed",
-      "avoid": "Changing angle"
+     "kind": "do",
+     "target": "part:1:0",
+     "expect": "found",
+     "say": {
+      "en": "Now विद्या. Find its conjunct.",
+      "hi": "अब विद्या। उसका संयुक्ताक्षर ढूँढो।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "2.3",
-      "use": "Sports ground",
-      "shows": "Children playing in a school playground, seen from far away",
-      "view": "Wide 16:9, back view",
-      "right": "Safe play, Indian school ground",
-      "avoid": "Faces"
+     "kind": "explain",
+     "say": {
+      "en": "A word is read by finding its conjuncts first. In क्रीडा the क्र hides क् and र, in विद्या the द्य hides द् and य, and in पुस्तकम् the स्त hides स् and त. Read the conjunct as one letter, then the rest of the word.",
+      "hi": "शब्द पढ़ने के लिए पहले उसके संयुक्ताक्षर ढूँढे जाते हैं। क्रीडा में क्र के अंदर क् और र हैं, विद्या में द्य के अंदर द् और य, और पुस्तकम् में स्त के अंदर स् और त। संयुक्ताक्षर को एक अक्षर की तरह पढ़ो, फिर बाकी शब्द।"
+     }
     },
     {
-      "n": 5,
-      "kind": "DIA",
-      "topic": "2.1",
-      "use": "Blank letter chain",
-      "shows": "A blank row of linked circles to show a word broken into letters",
-      "view": "Flat, white background",
-      "right": "Clean even circles",
-      "avoid": "Words"
+     "kind": "do",
+     "target": "part:2:0",
+     "expect": "found",
+     "say": {
+      "en": "Last, पुस्तकम्.",
+      "hi": "आख़िर में, पुस्तकम्।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which two letters are hidden in the स्त of पुस्तकम्?",
+        "hi": "पुस्तकम् के स्त में कौन-से दो अक्षर छिपे हैं?"
+       },
+       "options": [
+        {
+         "en": "स and त",
+         "hi": "स और त"
+        },
+        {
+         "en": "श and त",
+         "hi": "श और त"
+        },
+        {
+         "en": "स and थ",
+         "hi": "स और थ"
+        },
+        {
+         "en": "ष and त",
+         "hi": "ष और त"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "श would give श्त.",
+         "hi": "श से श्त बनता।"
+        },
+        {
+         "en": "थ would give स्थ, a different conjunct.",
+         "hi": "थ से स्थ बनता, जो दूसरा संयुक्ताक्षर है।"
+        },
+        {
+         "en": "ष would give ष्ट.",
+         "hi": "ष से ष्ट बनता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "How many conjuncts does विद्या hold?",
+        "hi": "विद्या में कितने संयुक्ताक्षर हैं?"
+       },
+       "options": [
+        {
+         "en": "Three",
+         "hi": "तीन"
+        },
+        {
+         "en": "None",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "One",
+         "hi": "एक"
+        },
+        {
+         "en": "Two",
+         "hi": "दो"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right, द्य.",
+        "hi": "सही, द्य।"
+       },
+       "wrong": [
+        {
+         "en": "The other letters stand alone.",
+         "hi": "बाकी अक्षर अकेले हैं।"
+        },
+        {
+         "en": "There is only one cluster.",
+         "hi": "यहाँ सिर्फ़ एक जोड़ है।"
+        },
+        "",
+        {
+         "en": "द्य is a conjunct.",
+         "hi": "द्य संयुक्ताक्षर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Read each word aloud without splitting it, then split it again and see whether you said the same thing.",
+      "hi": "हर शब्द को बिना तोड़े ज़ोर से पढ़ो, फिर तोड़कर देखो कि तुमने वही बोला या नहीं।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c06-sanskrit-fsde1-ch02-split",
+   "topic": "2.3",
+   "template": "conjunct",
+   "title": {
+    "en": "Break क्रीडा into letters",
+    "hi": "क्रीडा को वर्णों में तोड़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "varna",
+    "words": [
+     "क्रीडा"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many letters does क्रीडा hold when it is written out?",
+      "hi": "क्रीडा को लिखकर तोड़ें तो उसमें कितने वर्ण हैं?"
+     },
+     "options": [
+      {
+       "id": "1",
+       "en": "Three",
+       "hi": "तीन"
+      },
+      {
+       "id": "2",
+       "en": "Five",
+       "hi": "पाँच"
+      },
+      {
+       "id": "0",
+       "en": "Four",
+       "hi": "चार"
+      }
+     ],
+     "answer": "0"
+    },
+    {
+     "kind": "do",
+     "target": "break",
+     "expect": "split",
+     "say": {
+      "en": "Break the word and count the boxes.",
+      "hi": "शब्द तोड़ो और खाने गिनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "वर्ण-वियोग means splitting a word into the letters it is written with. क्रीडा gives क्र, the ई sign, ड and the आ sign: four letters. क्र is one letter made of two consonants, the ई sign stands for ई, ड carries the built-in अ, and the आ sign stands for आ.",
+      "hi": "वर्ण-वियोग का मतलब है शब्द को उन वर्णों में तोड़ना जिनसे वह लिखा गया है। क्रीडा से क्र, ई का चिह्न, ड और आ का चिह्न मिलते हैं: चार वर्ण। क्र दो व्यञ्जनों से बना एक वर्ण है, ई का चिह्न ई के लिए है, ड के साथ सहज अ है, और आ का चिह्न आ के लिए है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How many letters does क्रीडा hold?",
+        "hi": "क्रीडा में कितने वर्ण हैं?"
+       },
+       "options": [
+        {
+         "en": "Four",
+         "hi": "चार"
+        },
+        {
+         "en": "Three",
+         "hi": "तीन"
+        },
+        {
+         "en": "Five",
+         "hi": "पाँच"
+        },
+        {
+         "en": "Six",
+         "hi": "छह"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right: क्र, the ई sign, ड, the आ sign.",
+        "hi": "सही: क्र, ई का चिह्न, ड, आ का चिह्न।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The क्र is one letter, not two.",
+         "hi": "क्र एक वर्ण है, दो नहीं।"
+        },
+        {
+         "en": "There is no fifth box.",
+         "hi": "पाँचवाँ खाना नहीं है।"
+        },
+        {
+         "en": "Count the boxes again.",
+         "hi": "खाने फिर गिनो।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which letter of क्रीडा carries the ई sign?",
+        "hi": "क्रीडा का कौन-सा वर्ण ई का चिह्न लेकर आता है?"
+       },
+       "options": [
+        {
+         "en": "क्र",
+         "hi": "क्र"
+        },
+        {
+         "en": "ड",
+         "hi": "ड"
+        },
+        {
+         "en": "None",
+         "hi": "कोई नहीं"
+        },
+        {
+         "en": "the आ sign",
+         "hi": "आ का चिह्न"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. The sign belongs to the letter before it.",
+        "hi": "सही। चिह्न अपने पहले वाले अक्षर का है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "ड carries the inherent अ.",
+         "hi": "ड के साथ सहज अ है।"
+        },
+        {
+         "en": "The sign is written after क्र.",
+         "hi": "चिह्न क्र के बाद लिखा है।"
+        },
+        {
+         "en": "The आ sign is a sign, not the letter that carries the ई sign.",
+         "hi": "आ का चिह्न ख़ुद चिह्न है, ई का चिह्न लेने वाला अक्षर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the word letter by letter, then say it as one word.",
+      "hi": "शब्द को वर्ण-वर्ण बोलो, फिर एक शब्द की तरह बोलो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "2.1",
+   "use": "Opens the chapter",
+   "shows": "A slate with a hand writing क्ष in chalk, the two parts क् and ष faintly visible in the dust beside it",
+   "view": "Top-down, morning light",
+   "right": "The conjunct is a real Devanagari ligature",
+   "avoid": "Latin letters or brands"
+  },
+  {
+   "n": 2,
+   "kind": "DIA",
+   "topic": "2.1",
+   "use": "What a virama does",
+   "shows": "क with a virama under it, then the same letter beside ष, then the single letter क्ष",
+   "view": "Flat diagram, three frames left to right",
+   "right": "The virama position is correct",
+   "avoid": "Handwriting that hides the virama"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "2.2",
+   "use": "Word cards",
+   "shows": "Four word cards in Devanagari, one per file: क्रीडा, विद्या, पुस्तकम्, बुद्धिः",
+   "view": "Front, one card per file",
+   "right": "Every conjunct printed exactly",
+   "avoid": "Extra marks or a stylised font"
+  },
+  {
+   "n": 4,
+   "kind": "SEQ",
+   "topic": "2.3",
+   "use": "A word breaking apart",
+   "shows": "क्रीडा on one line, then the same word in four separate boxes: क्र, the ई sign, ड, the आ sign",
+   "view": "Same camera, same light, from above",
+   "right": "The four boxes hold exactly the four letters",
+   "avoid": "Losing a sign between the frames"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "2.4",
+   "use": "The project",
+   "shows": "A child's hand-made chart on chart paper, columns headed by conjuncts and rows of words from the lessons",
+   "view": "Slightly above, warm indoor light",
+   "right": "A real classroom chart, slightly imperfect",
+   "avoid": "Printed or digital look"
+  }
+ ]
 }

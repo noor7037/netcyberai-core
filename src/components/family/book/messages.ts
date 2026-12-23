@@ -4,7 +4,7 @@
 
 export type FromReader = {
   source: 'nca-reader';
-  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome' | 'checked';
+  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome' | 'checked' | 'wrong';
   hidden?: unknown; // 'chrome': the reader's bars stepped aside while reading down (or came back)
   id?: unknown;
   lang?: unknown;
@@ -97,4 +97,10 @@ export function cleanChecked(m: Pick<FromReader, 'chapter' | 'topic' | 'answers'
     .filter((a): a is { id: string; choice: number } => !!a && typeof a.id === 'string' && /^[A-Za-z0-9_-]{1,60}(#\d{1,2})?$/.test(a.id) && Number.isInteger(a.choice) && a.choice >= 0 && a.choice < 10)
     .map((a) => ({ id: a.id, choice: a.choice }));
   return answers.length > 0 ? { chapterKey: m.chapter, topicId: m.topic, answers } : null;
+}
+
+// 'wrong' (C649): the child marked the lesson they are on. The shape only; the server decides whether it is theirs.
+export function cleanWrong(m: Pick<FromReader, 'chapter' | 'topic'>): { chapterKey: string; topicId: string } | null {
+  if (typeof m.chapter !== 'string' || !/^[a-z0-9][a-z0-9._-]{2,119}$/.test(m.chapter)) return null;
+  return typeof m.topic === 'string' && /^t\d{2}$/.test(m.topic) ? { chapterKey: m.chapter, topicId: m.topic } : null;
 }

@@ -4,6 +4,14 @@ import { NextRequest } from 'next/server';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { calc, checkBlock, completeResponse, parseBlockLine, plain, allowedSource, type Block } from '@/lib/family/blocks';
 
+// These tests drive the path for a class with no NCERT book on disk, where the syllabus comes from the database only.
+// Class 9 now has its books in reader/content, so they are hidden here to keep that path covered.
+vi.mock('@/lib/contracts/reader-books', async (original) => {
+  const m = await original<typeof import('@/lib/contracts/reader-books')>();
+  const BOOKS = m.BOOKS.filter((b) => b.classLevel !== 9);
+  return { ...m, BOOKS, bookFor: (q: Parameters<typeof m.bookFor>[0], books: readonly import('@/lib/contracts/reader-books').Book[] = BOOKS) => m.bookFor(q, books) };
+});
+
 // M1-5 (C251): Understand. The blocks are data checked against their shapes (script in every field is taken out,
 // arithmetic is recomputed, links come from the allowlist); answers never reach the phone; a topic's complete response
 // is kept in the shared library and served from it next time; a typed question is never kept; the request carries no
@@ -354,8 +362,8 @@ describe('a typed question’s subject, decided on the server', () => {
     const otherHi = await ask('Ramayana kisne likhi?', otherJar, 'mathematics');
     expect(otherHi).toEqual([{ t: 'refused', reason: 'other_subject', message: expect.stringMatching(/^यह सवाल आपकी कक्षा के किसी विषय \(.+\) का नहीं है।/) }]);
     expect((otherHi[0] as { message: string }).message).toContain(hi['fam.subject.mathematics']);
-    // Before a free subject is claimed, every subject of the class is open (C264: Class 9's school subjects).
-    expect(ai.calls.at(-1)!.system).toContain('may be answered only in: mathematics or science or social_science or english or hindi.');
+    // Before a free subject is claimed, every subject of the class is open (C264: Class 9's school subjects, and Sanskrit, whose book is written).
+    expect(ai.calls.at(-1)!.system).toContain('may be answered only in: mathematics or science or social_science or english or hindi or sanskrit.');
     expect(await freeSubject(OTHER_CHILD)).toBeNull();
     ai.lines = answer('science');
     const ev = await ask('Barf paani par kyon tairti hai?', otherJar, 'mathematics');

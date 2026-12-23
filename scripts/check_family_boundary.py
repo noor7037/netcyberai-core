@@ -141,12 +141,14 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/app/(admin)/control/content/careers/page.tsx": {"@/lib/family/careers/catalog", "@/lib/family/careers/labels"},
     "src/app/api/control/content/careers/route.ts": {"@/lib/family/careers/catalog", "@/lib/family/careers/importer"},
     # The push job (M3-8b, C339) is registered with the others; it runs inside each account's own family session.
-    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready"},
+    "src/lib/jobs/handlers.ts": {"@/lib/family/push", "@/lib/family/parent-report", "@/lib/family/quiz", "@/lib/family/quiz-served", "@/lib/family/certificate-ready", "@/lib/family/chat-retention"},
     # W16-B4: the gateway meters and caps a child's text turns by the family's cap numbers; Control's Family settings write them.
     "src/lib/ai/platform.ts": {"@/lib/family/tutor-meter"},
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},
     # The school's view of the tutor (W16-B3) names a chapter and a topic from the showcase chapters' titles (data only).
     "src/lib/parent-ai/doubts.ts": {"@/lib/family/chapters"},
+    # C649: Control names a lesson a child marked wrong from the book list (titles only, no family table).
+    "src/lib/control/content-reports.ts": {"@/lib/family/lessons"},
     # The content studio (S3, C376): chapters are the family's one block schema, checked by the family's own checker, and
     # the reviewer's preview is the family's own reader (the same component, with its place-keeping off).
     "src/lib/content/chapter-studio.ts": {"@/lib/family/blocks", "@/lib/family/chapters"},
@@ -158,6 +160,10 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/lib/ai/lab/tutor-v17.ts": {"@/lib/family/question-language", "@/lib/family/languages"},
     # Tutor prompt v20 (C530 records it) names the answer's language with the tutor's own detector (a pure function).
     "src/lib/ai/prompts/family.resolver/v20.ts": {"@/lib/family/question-language"},
+    # Tutor prompt v22: the intent classifier reads a sum with the tutor's own detector, and the Lab's v21 and v22 set reads a
+    # question's language the same way as the v17 set (pure functions: no data, no SQL).
+    "src/lib/ai/teaching/intent.ts": {"@/lib/family/maths-solve"},
+    "src/lib/ai/lab/tutor-v22.ts": {"@/lib/family/question-language"},
     "src/app/(admin)/control/content/studio/page.tsx": {
         "@/components/family/reader/ChapterReader",
         "@/lib/family/chapter-test-shape",
@@ -186,6 +192,9 @@ OUTSIDE_MAY_NAME_FAMILY_TABLE = {
     # Control's door to the people (C230-V) returns parents' emails and children's names: only its one reader, which
     # audits every read, may call it.
     "src/lib/control/family-people.ts": {"control_accounts"},
+    # C649: what children marked wrong. No name, account or question, but a tutor's answer is read here: only its one
+    # reader, which audits every read, may call these two.
+    "src/lib/control/content-reports.ts": {"control_content_reports", "control_close_content_report"},
 }
 
 # C230-D's school parent home moved out of the family area to /parent (M1-2, C248): nothing is exempt any more.

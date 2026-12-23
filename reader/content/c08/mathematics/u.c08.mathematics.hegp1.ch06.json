@@ -1,0 +1,4319 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp1.ch06",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp1",
+ "number": 6,
+ "title": {
+  "en": "We Distribute, Yet Things Multiply",
+  "hi": "बाँटते हैं, फिर भी गुणा बढ़ता है"
+ },
+ "big_idea": {
+  "en": "Multiplication spreads over addition. That single property, used once, gives a(b + c) = ab + ac, and used twice it gives (a + b)(c + d) = ac + ad + bc + bd, which is why a product of two sums has four parts and not two. The same property produces the three identities: (a + b)² keeps two strips of ab, (a − b)² keeps them with a minus, and (a + b)(a − b) loses them because the strips are opposites. It also turns awkward arithmetic into easy arithmetic, since a number like 99 or 102 is a round number with a little added or taken away. Most mistakes in this work are one of three kinds: a term that never got multiplied, a middle term that disappeared, or unlike terms added together, and one small number put into both sides finds all three. Finally, a pattern can be counted in more than one way, and each way gives an expression; they look different and must be equal, which is where algebra starts to prove things instead of checking them.",
+  "hi": "गुणा जोड़ पर फैलता है। यही एक गुण एक बार लगाने पर a(b + c) = ab + ac देता है, और दो बार लगाने पर (a + b)(c + d) = ac + ad + bc + bd, इसीलिए दो योगों के गुणनफल में चार हिस्से होते हैं, दो नहीं। यही गुण तीन सर्वसमिकाएँ बनाता है: (a + b)² में ab की दो पट्टियाँ रहती हैं, (a − b)² में वे ऋण के साथ रहती हैं, और (a + b)(a − b) में वे कट जाती हैं क्योंकि पट्टियाँ विपरीत हैं। यह बेढब अंकगणित को आसान भी बना देता है, क्योंकि 99 या 102 जैसी संख्या गोल संख्या में थोड़ा जोड़ या घटाकर बनती है। इस काम की ज़्यादातर ग़लतियाँ तीन तरह की होती हैं: कोई पद गुणा ही न हुआ, बीच का पद ग़ायब हो गया, या असमान पद जोड़ दिए गए, और दोनों पक्षों में एक छोटी संख्या रखने से तीनों पकड़ में आती हैं। अंत में, किसी पैटर्न को एक से ज़्यादा तरह से गिना जा सकता है, और हर तरीक़ा एक व्यंजक देता है; वे दिखने में अलग हैं और बराबर होने ही चाहिए, और यहीं से बीजगणित जाँचने के बजाय साबित करने लगता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Multiply two sums with four products and combine the like terms.",
+   "hi": "दो योगों का गुणा चार गुणनफलों से करना और समान पद जोड़ना।"
+  },
+  {
+   "en": "Use the three identities to expand and to multiply in your head.",
+   "hi": "तीन सर्वसमिकाओं से खोलना और दिमाग़ में गुणा करना।"
+  },
+  {
+   "en": "Catch an algebraic mistake with one small number and mend it.",
+   "hi": "एक छोटी संख्या से बीजगणित की ग़लती पकड़ना और सुधारना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A shopkeeper bills 6 bags at ₹99 each and says 594 before touching paper. In the same week a mason orders tiles for a square courtyard of side x + 4 metres and writes x² + 16, and the foreman stops the order because two strips of tiles are missing from it.",
+   "hi": "एक दुकानदार ₹99 के 6 थैले बिल करता है और काग़ज़ छूने से पहले 594 कह देता है। उसी हफ़्ते एक राजमिस्त्री भुजा x + 4 मीटर वाले वर्गाकार आँगन के लिए टाइल मँगाता है और x² + 16 लिखता है, और फ़ोरमैन ऑर्डर रोक देता है क्योंकि उसमें टाइलों की दो पट्टियाँ छूटी हुई हैं।"
+  },
+  "question": {
+   "en": "Why does one person's multiplication get shorter and the other's get smaller than the truth?",
+   "hi": "एक की गुणा छोटी क्यों हो जाती है और दूसरे की सच्चाई से कम क्यों पड़ती है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "Some properties of multiplication: how a product changes, (a + b)(c + d) and fast multiplication",
+    "hi": "गुणा के कुछ गुण: गुणनफल कैसे बदलता है, (a + b)(c + d) और तेज़ गुणा"
+   },
+   "short": {
+    "en": "Multiplying two sums means every part of one meets every part of the other, which is the distributive property used twice: (a + b)(c + d) = ac + ad + bc + bd. Like terms then combine. The same property lets you multiply in your head: 99 × 6 is 600 − 6, because 99 is 100 − 1.",
+    "hi": "दो योगों का गुणा करने पर एक का हर हिस्सा दूसरे के हर हिस्से से मिलता है, यानी बंटन गुण दो बार: (a + b)(c + d) = ac + ad + bc + bd। फिर समान पद जुड़ जाते हैं। इसी गुण से दिमाग़ में गुणा हो जाता है: 99 × 6 = 600 − 6, क्योंकि 99 यानी 100 − 1।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Multiply two sums by giving every part of one to every part of the other.",
+     "hi": "दो योगों का गुणा करना, एक का हर हिस्सा दूसरे के हर हिस्से से गुणा करके।"
+    },
+    {
+     "en": "Combine like terms to finish a product.",
+     "hi": "समान पद जोड़कर गुणनफल पूरा करना।"
+    },
+    {
+     "en": "Use a round number to multiply two-digit numbers in your head.",
+     "hi": "गोल संख्या से दो अंकों का गुणा दिमाग़ में करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "distributive property",
+     "hi": "बंटन गुण",
+     "gloss": {
+      "en": "multiplying a sum by giving the multiplier to each part",
+      "hi": "योग को गुणा करने पर गुणक हर हिस्से को देना"
+     }
+    },
+    {
+     "en": "like terms",
+     "hi": "समान पद",
+     "gloss": {
+      "en": "terms with the same letter part, which can be added",
+      "hi": "एक ही अक्षर वाले पद, जो जोड़े जा सकते हैं"
+     }
+    },
+    {
+     "en": "product",
+     "hi": "गुणनफल",
+     "gloss": {
+      "en": "the answer to a multiplication",
+      "hi": "गुणा का उत्तर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c06-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: which test decides whether a number divides by 11?",
+       "hi": "पिछला अध्याय: कोई संख्या 11 से बँटती है या नहीं, यह कौन-सी जाँच तय करती है?"
+      },
+      "options": [
+       {
+        "en": "the last-digit test for 5",
+        "hi": "5 के आख़िरी अंक की जाँच"
+       },
+       {
+        "en": "the plus-minus test",
+        "hi": "जोड़-घटाव की जाँच"
+       },
+       {
+        "en": "the last-two-digits test",
+        "hi": "आख़िरी दो अंकों की जाँच"
+       },
+       {
+        "en": "the digit-sum test for 9",
+        "hi": "9 के अंक-जोड़ की जाँच"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The last digit settles 2, 5 and 10.",
+        "hi": "आख़िरी अंक 2, 5 और 10 तय करता है।"
+       },
+       {
+        "en": "Right: add and subtract alternate digits.",
+        "hi": "सही: बारी-बारी अंक जोड़ो और घटाओ।"
+       },
+       {
+        "en": "Two digits settle 4.",
+        "hi": "दो अंक 4 तय करते हैं।"
+       },
+       {
+        "en": "A digit sum settles 3 and 9.",
+        "hi": "अंक-जोड़ 3 और 9 तय करता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.6 The plus-minus test for 11",
+      "hi": "5.6 11 की जोड़-घटाव जाँच"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper has to bill 6 bags at ₹99 each. Before reaching for paper he says 594. Asked how, he says he charged 6 bags at ₹100 and gave back ₹6.",
+      "hi": "एक दुकानदार को ₹99 के 6 थैले बिल करने हैं। काग़ज़ उठाने से पहले वह 594 कह देता है। पूछने पर वह कहता है कि उसने ₹100 के 6 थैले गिने और ₹6 लौटा दिए।"
+     },
+     "question": {
+      "en": "Why is 99 × 6 the same as 600 − 6, and does the same trick work when both numbers are awkward?",
+      "hi": "99 × 6, 600 − 6 के बराबर क्यों है, और क्या यही तरकीब तब भी चलती है जब दोनों संख्याएँ बेढब हों?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Give each part to each part",
+      "hi": "हर हिस्सा हर हिस्से को"
+     },
+     "plain": {
+      "en": "In my own sentence: when two sums are multiplied, every part of the first must meet every part of the second, and only then can like terms be added up.",
+      "hi": "मेरे अपने वाक्य में: दो योगों का गुणा करने पर पहले का हर हिस्सा दूसरे के हर हिस्से से मिलना चाहिए, और तभी समान पद जोड़े जा सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "The distributive property says a(b + c) = ab + ac. Used twice it gives (a + b)(c + d) = ac + ad + bc + bd.",
+       "hi": "बंटन गुण कहता है a(b + c) = ab + ac। दो बार लगाने पर (a + b)(c + d) = ac + ad + bc + bd।"
+      },
+      {
+       "en": "With numbers: 23 × 14 = (20 + 3)(10 + 4) = 200 + 80 + 30 + 12 = 322.",
+       "hi": "संख्याओं से: 23 × 14 = (20 + 3)(10 + 4) = 200 + 80 + 30 + 12 = 322।"
+      },
+      {
+       "en": "With letters: (x + 3)(x + 2) = x² + 2x + 3x + 6, and 2x and 3x are like terms, so the answer is x² + 5x + 6.",
+       "hi": "अक्षरों से: (x + 3)(x + 2) = x² + 2x + 3x + 6, और 2x और 3x समान पद हैं, इसलिए उत्तर x² + 5x + 6 है।"
+      },
+      {
+       "en": "A product changes in a readable way: double one factor and the product doubles, halve it and the product halves, because one row of the area model is repeated or removed.",
+       "hi": "गुणनफल पढ़े जाने वाले ढंग से बदलता है: एक गुणनखंड दोगुना करो तो गुणनफल दोगुना, आधा करो तो आधा, क्योंकि क्षेत्रफल मॉडल की एक पंक्ति दोहराई या हटाई जाती है।"
+      },
+      {
+       "en": "The same property turns a hard product into an easy one: 99 × 6 = (100 − 1) × 6 = 600 − 6, and 102 × 15 = (100 + 2) × 15 = 1500 + 30.",
+       "hi": "यही गुण मुश्किल गुणा को आसान बना देता है: 99 × 6 = (100 − 1) × 6 = 600 − 6, और 102 × 15 = (100 + 2) × 15 = 1500 + 30।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "An area model for (x + 3)(x + 2)",
+      "hi": "(x + 3)(x + 2) का क्षेत्रफल मॉडल"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"44\" width=\"120\" height=\"90\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"a1\" x=\"100\" y=\"84\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"a2\" x=\"100\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"160\" y=\"44\" width=\"100\" height=\"90\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"b1\" x=\"210\" y=\"84\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"b2\" x=\"210\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"134\" width=\"120\" height=\"56\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"c1\" x=\"100\" y=\"158\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"c2\" x=\"100\" y=\"178\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><rect x=\"160\" y=\"134\" width=\"100\" height=\"56\" rx=\"3\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1\"/><text data-t=\"d1\" x=\"210\" y=\"158\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"d2\" x=\"210\" y=\"178\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"top\" x=\"180\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"sum\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"law\" x=\"180\" y=\"238\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a garden x + 3 by x + 2",
+       "hi": "बगीचा x + 3 गुणा x + 2"
+      },
+      "a1": {
+       "en": "x²",
+       "hi": "x²"
+      },
+      "a2": {
+       "en": "x times x",
+       "hi": "x गुणा x"
+      },
+      "b1": {
+       "en": "2x",
+       "hi": "2x"
+      },
+      "b2": {
+       "en": "x times 2",
+       "hi": "x गुणा 2"
+      },
+      "c1": {
+       "en": "3x",
+       "hi": "3x"
+      },
+      "c2": {
+       "en": "3 times x",
+       "hi": "3 गुणा x"
+      },
+      "d1": {
+       "en": "6",
+       "hi": "6"
+      },
+      "d2": {
+       "en": "3 times 2",
+       "hi": "3 गुणा 2"
+      },
+      "top": {
+       "en": "x + 3 across, x + 2 down",
+       "hi": "ऊपर x + 3, नीचे x + 2"
+      },
+      "sum": {
+       "en": "the product: like terms add up",
+       "hi": "गुणनफल: समान पद जुड़ते हैं"
+      },
+      "law": {
+       "en": "the distributive property does the work",
+       "hi": "बंटन गुण यह काम करता है"
+      }
+     },
+     "caption": {
+      "en": "A garden (x + 3) m long and (x + 2) m wide splits into four boxes: x², 2x, 3x and 6. The two middle boxes are like terms, so the area is x² + 5x + 6.",
+      "hi": "(x + 3) मीटर लंबा और (x + 2) मीटर चौड़ा बगीचा चार डिब्बों में बँटता है: x², 2x, 3x और 6। बीच के दो डिब्बे समान पद हैं, इसलिए क्षेत्रफल x² + 5x + 6 है।"
+     },
+     "alt": {
+      "en": "A rectangle split into four smaller rectangles labelled x², 2x, 3x and 6, with the total written underneath.",
+      "hi": "एक आयत चार छोटे आयतों में बँटा, जिन पर x², 2x, 3x और 6 लिखा है, और नीचे कुल योग।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-grow",
+     "before": {
+      "en": "Tap the four boxes of the (x + 3)(x + 2) garden, add the like terms and type the area.",
+      "hi": "(x + 3)(x + 2) बगीचे के चारों डिब्बों को दबाओ, समान पद जोड़ो और क्षेत्रफल लिखो।"
+     },
+     "after": {
+      "en": "The four boxes gave x² + 2x + 3x + 6, and adding the like terms gave x² + 5x + 6. With x = 4 the rectangle is 7 by 6 and its area is 42, and the expression gives 16 + 20 + 6 = 42, so the two always agree.",
+      "hi": "चारों डिब्बों से x² + 2x + 3x + 6 मिला, और समान पद जोड़ने पर x² + 5x + 6। x = 4 पर आयत 7 गुणा 6 है और क्षेत्रफल 42, और व्यंजक 16 + 20 + 6 = 42 देता है, यानी दोनों हमेशा मिलते हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-fast",
+     "before": {
+      "en": "Match each awkward product with its quick way: 99 × 6, 102 × 15, 25 × 48, 998 × 7, 21 × 19 and 45 × 11.",
+      "hi": "हर बेढब गुणा को उसके तेज़ तरीक़े से मिलाओ: 99 × 6, 102 × 15, 25 × 48, 998 × 7, 21 × 19 और 45 × 11।"
+     },
+     "after": {
+      "en": "Every pair split one number into a round number plus or minus a little. 998 × 7 became 7000 − 14, and 21 × 19 became 400 − 1.",
+      "hi": "हर जोड़े में एक संख्या गोल संख्या जमा या घटा थोड़ा बनाई गई। 998 × 7 से 7000 − 14 बना, और 21 × 19 से 400 − 1।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Work out 23 × 14 without a calculator.",
+      "hi": "23 × 14 बिना कैलकुलेटर निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Split both: 23 is 20 + 3 and 14 is 10 + 4.",
+       "hi": "दोनों तोड़ो: 23 यानी 20 + 3 और 14 यानी 10 + 4।"
+      },
+      {
+       "en": "Give each part to each part: 20 × 10 = 200, 20 × 4 = 80, 3 × 10 = 30, 3 × 4 = 12.",
+       "hi": "हर हिस्सा हर हिस्से को: 20 × 10 = 200, 20 × 4 = 80, 3 × 10 = 30, 3 × 4 = 12।"
+      },
+      {
+       "en": "Add the four: 200 + 80 + 30 + 12 = 322.",
+       "hi": "चारों जोड़ो: 200 + 80 + 30 + 12 = 322।"
+      }
+     ],
+     "answer": {
+      "en": "23 × 14 = 322.",
+      "hi": "23 × 14 = 322।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the shopkeeper's sum, done the quick way.",
+       "hi": "अब दुकानदार का जोड़, तेज़ तरीक़े से।"
+      },
+      "shown": [
+       {
+        "en": "102 × 15 = 1500 + 30",
+        "hi": "102 × 15 = 1500 + 30"
+       },
+       {
+        "en": "102 × 15 = 1500 − 30",
+        "hi": "102 × 15 = 1500 − 30"
+       },
+       {
+        "en": "102 × 15 = 1000 + 15",
+        "hi": "102 × 15 = 1000 + 15"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c06-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which line works out 102 × 15 correctly?",
+        "hi": "कौन-सी पंक्ति 102 × 15 सही निकालती है?"
+       },
+       "options": [
+        {
+         "en": "1500 + 2 = 1502, adding the two",
+         "hi": "1500 + 2 = 1502, दो जोड़कर"
+        },
+        {
+         "en": "1500 + 30 = 1530",
+         "hi": "1500 + 30 = 1530"
+        },
+        {
+         "en": "1500 − 30 = 1470, subtracting the 2",
+         "hi": "1500 − 30 = 1470, 2 घटाकर"
+        },
+        {
+         "en": "1000 + 15 = 1015, adding one 15",
+         "hi": "1000 + 15 = 1015, एक 15 जोड़कर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The extra part is 2 × 15, not 2.",
+         "hi": "अतिरिक्त हिस्सा 2 × 15 है, 2 नहीं।"
+        },
+        {
+         "en": "Right: 102 is 100 + 2, so add two fifteens.",
+         "hi": "सही: 102 यानी 100 + 2, इसलिए दो बार 15 जोड़ो।"
+        },
+        {
+         "en": "The 2 is added, not taken away.",
+         "hi": "2 जोड़ना है, घटाना नहीं।"
+        },
+        {
+         "en": "Two hundreds need two fifteens, not one.",
+         "hi": "दो सैकड़े पर दो बार 15 चाहिए, एक नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c06-t01-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Expand (x + 5)(x + 2).",
+       "hi": "(x + 5)(x + 2) खोलो।"
+      },
+      "options": [
+       {
+        "en": "x² + 10, adding the numbers",
+        "hi": "x² + 10, संख्याएँ जोड़कर"
+       },
+       {
+        "en": "x² + 7x + 10",
+        "hi": "x² + 7x + 10"
+       },
+       {
+        "en": "x² + 10x + 7",
+        "hi": "x² + 10x + 7"
+       },
+       {
+        "en": "x² + 7x + 7, adding 5 + 2",
+        "hi": "x² + 7x + 7, 5 + 2 जोड़कर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The two x terms are missing.",
+        "hi": "दोनों x पद छूट गए।"
+       },
+       {
+        "en": "Right: x² + 2x + 5x + 10.",
+        "hi": "सही: x² + 2x + 5x + 10।"
+       },
+       {
+        "en": "The 7 belongs to x and the 10 stands alone.",
+        "hi": "7, x के साथ है और 10 अकेला।"
+       },
+       {
+        "en": "The constant is 5 × 2 = 10.",
+        "hi": "अचर 5 × 2 = 10 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Four products, then add the two that carry an x.",
+      "hi": "चार गुणनफल, फिर दोनों x वाले जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "(a + b)(c + d) is just ac + bd.",
+      "hi": "(a + b)(c + d) यानी सिर्फ़ ac + bd।"
+     },
+     "right": {
+      "en": "It is ac + ad + bc + bd: four products, not two.",
+      "hi": "यह ac + ad + bc + bd है: चार गुणनफल, दो नहीं।"
+     },
+     "why": {
+      "en": "With a = b = c = d = 1 the left side is 4 and ac + bd is 2, so the short version is already wrong at the smallest numbers. The two products ad and bc are the mixed pairs, and they are the ones people leave out.",
+      "hi": "a = b = c = d = 1 पर बायाँ पक्ष 4 है और ac + bd सिर्फ़ 2, यानी छोटा रूप सबसे छोटी संख्याओं पर ही ग़लत है। ad और bc मिले-जुले जोड़े हैं, और यही छूटते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "(a + b)(c + d) = ac + ad + bc + bd.",
+       "hi": "(a + b)(c + d) = ac + ad + bc + bd।"
+      },
+      {
+       "en": "Only like terms combine: 2x + 3x = 5x, but 2x + 3 stays as it is.",
+       "hi": "सिर्फ़ समान पद जुड़ते हैं: 2x + 3x = 5x, पर 2x + 3 वैसा ही रहता है।"
+      },
+      {
+       "en": "A round number turns a hard product into two easy ones.",
+       "hi": "गोल संख्या मुश्किल गुणा को दो आसान गुणनफलों में बदल देती है।"
+      },
+      {
+       "en": "Doubling one factor doubles the product.",
+       "hi": "एक गुणनखंड दोगुना करने पर गुणनफल दोगुना होता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why is 99 × 6 the same as 600 − 6, and does the trick work when both numbers are awkward?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: 99 × 6, 600 − 6 के बराबर क्यों है, और क्या दोनों संख्याएँ बेढब हों तब भी तरकीब चलती है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c06-t01-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (x + 4)(x + 1)?",
+       "hi": "(x + 4)(x + 1) क्या है?"
+      },
+      "options": [
+       {
+        "en": "x² + 4, multiplying the numbers",
+        "hi": "x² + 4, संख्याएँ गुणा करके"
+       },
+       {
+        "en": "x² + 5x + 4",
+        "hi": "x² + 5x + 4"
+       },
+       {
+        "en": "x² + 4x + 5",
+        "hi": "x² + 4x + 5"
+       },
+       {
+        "en": "x² + 5x + 5",
+        "hi": "x² + 5x + 5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The two x terms are missing.",
+        "hi": "दोनों x पद छूट गए।"
+       },
+       {
+        "en": "Right: x² + x + 4x + 4.",
+        "hi": "सही: x² + x + 4x + 4।"
+       },
+       {
+        "en": "The 4 and the 5 have swapped places.",
+        "hi": "4 और 5 की जगह बदल गई।"
+       },
+       {
+        "en": "The constant is 4 × 1 = 4.",
+        "hi": "अचर 4 × 1 = 4 है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 98 × 5?",
+       "hi": "98 × 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "510, adding two fives",
+        "hi": "510, दो 5 जोड़कर"
+       },
+       {
+        "en": "490",
+        "hi": "490"
+       },
+       {
+        "en": "500, taking 100 × 5",
+        "hi": "500, 100 × 5 लेकर"
+       },
+       {
+        "en": "485, taking off three fives",
+        "hi": "485, तीन 5 हटाकर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 2 is taken away, not added.",
+        "hi": "2 घटाना है, जोड़ना नहीं।"
+       },
+       {
+        "en": "Right: 500 − 10.",
+        "hi": "सही: 500 − 10।"
+       },
+       {
+        "en": "That ignores the 2.",
+        "hi": "उसमें 2 छूट गया।"
+       },
+       {
+        "en": "98 is two below 100, not three.",
+        "hi": "98, 100 से दो नीचे है, तीन नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair are like terms?",
+       "hi": "कौन-सा जोड़ा समान पद है?"
+      },
+      "options": [
+       {
+        "en": "3x² and 7x, different powers",
+        "hi": "3x² और 7x, अलग घातें"
+       },
+       {
+        "en": "3x and 7x",
+        "hi": "3x और 7x"
+       },
+       {
+        "en": "3x and 7y, different letters",
+        "hi": "3x और 7y, अलग अक्षर"
+       },
+       {
+        "en": "3x and 7, one with x",
+        "hi": "3x और 7, एक में x है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A square and a first power differ.",
+        "hi": "वर्ग और पहली घात अलग हैं।"
+       },
+       {
+        "en": "Right: the same letter part.",
+        "hi": "सही: अक्षर भाग एक ही।"
+       },
+       {
+        "en": "Different letters do not combine.",
+        "hi": "अलग अक्षर नहीं जुड़ते।"
+       },
+       {
+        "en": "A number alone is not an x term.",
+        "hi": "अकेली संख्या x पद नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "One factor is doubled. What happens to the product?",
+       "hi": "एक गुणनखंड दोगुना किया। गुणनफल का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "it grows by exactly two",
+        "hi": "वह ठीक दो से बढ़ता है"
+       },
+       {
+        "en": "it doubles",
+        "hi": "वह दोगुना होता है"
+       },
+       {
+        "en": "it stays the same",
+        "hi": "वह जैसा था वैसा ही रहता है"
+       },
+       {
+        "en": "it becomes four times as large",
+        "hi": "वह चार गुना हो जाता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It grows in proportion, not by two.",
+        "hi": "वह अनुपात में बढ़ता है, दो से नहीं।"
+       },
+       {
+        "en": "Right: one more row of the same size.",
+        "hi": "सही: उतनी ही एक पंक्ति और।"
+       },
+       {
+        "en": "Only a factor of 1 leaves it unchanged.",
+        "hi": "सिर्फ़ 1 का गुणनखंड उसे वैसा रखता है।"
+       },
+       {
+        "en": "Four times needs both factors doubled.",
+        "hi": "चार गुना के लिए दोनों गुणनखंड दोगुने चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 45 × 11?",
+       "hi": "45 × 11 कितना है?"
+      },
+      "options": [
+       {
+        "en": "505, rounding up wrongly",
+        "hi": "505, ग़लत गोलाई से"
+       },
+       {
+        "en": "495",
+        "hi": "495"
+       },
+       {
+        "en": "450, adding only ten",
+        "hi": "450, सिर्फ़ दस जोड़कर"
+       },
+       {
+        "en": "455, adding one five",
+        "hi": "455, एक 5 जोड़कर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Nothing rounds here.",
+        "hi": "यहाँ कोई गोलाई नहीं।"
+       },
+       {
+        "en": "Right: 450 + 45.",
+        "hi": "सही: 450 + 45।"
+       },
+       {
+        "en": "Eleven is ten plus one.",
+        "hi": "ग्यारह यानी दस जमा एक।"
+       },
+       {
+        "en": "The extra part is 1 × 45.",
+        "hi": "अतिरिक्त हिस्सा 1 × 45 है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (2x)(3x)?",
+       "hi": "(2x)(3x) क्या है?"
+      },
+      "options": [
+       {
+        "en": "6x³, multiplying the powers",
+        "hi": "6x³, घातें गुणा करके"
+       },
+       {
+        "en": "6x²",
+        "hi": "6x²"
+       },
+       {
+        "en": "6x, adding the powers",
+        "hi": "6x, घातें जोड़कर"
+       },
+       {
+        "en": "5x², adding the numbers",
+        "hi": "5x², संख्याएँ जोड़कर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Powers add when terms multiply.",
+        "hi": "गुणा में घातें जुड़ती हैं।"
+       },
+       {
+        "en": "Right: 2 × 3 and x × x.",
+        "hi": "सही: 2 × 3 और x × x।"
+       },
+       {
+        "en": "x times x gives x², not x.",
+        "hi": "x गुणा x से x² मिलता है, x नहीं।"
+       },
+       {
+        "en": "The numbers multiply, not add.",
+        "hi": "संख्याएँ गुणा होती हैं, जुड़ती नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c7",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which product needs four separate multiplications?",
+       "hi": "किस गुणनफल में चार अलग गुणा चाहिए?"
+      },
+      "options": [
+       {
+        "en": "2x · 6, two single terms",
+        "hi": "2x · 6, दो अकेले पद"
+       },
+       {
+        "en": "(x + 2)(x + 6)",
+        "hi": "(x + 2)(x + 6)"
+       },
+       {
+        "en": "3(x + 6), one term outside",
+        "hi": "3(x + 6), बाहर एक पद"
+       },
+       {
+        "en": "x(x + 6), one letter outside",
+        "hi": "x(x + 6), बाहर एक अक्षर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Single terms give one product.",
+        "hi": "अकेले पद एक गुणनफल देते हैं।"
+       },
+       {
+        "en": "Right: two sums give four products.",
+        "hi": "सही: दो योग चार गुणनफल देते हैं।"
+       },
+       {
+        "en": "One term outside gives two products.",
+        "hi": "बाहर एक पद हो तो दो गुणनफल।"
+       },
+       {
+        "en": "One letter outside gives two products.",
+        "hi": "बाहर एक अक्षर हो तो दो गुणनफल।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t01-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A number is multiplied by 5 and then the factor 5 is halved. What is the new product?",
+       "hi": "किसी संख्या को 5 से गुणा किया और फिर गुणनखंड 5 आधा किया। नया गुणनफल क्या है?"
+      },
+      "options": [
+       {
+        "en": "five less than before",
+        "hi": "पहले से पाँच कम होता है"
+       },
+       {
+        "en": "half the old product",
+        "hi": "पुराने गुणनफल का आधा"
+       },
+       {
+        "en": "twice the old product",
+        "hi": "पुराने गुणनफल का दोगुना"
+       },
+       {
+        "en": "it stays the same as before",
+        "hi": "वह पहले जैसा ही रहता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Products scale, they do not shift.",
+        "hi": "गुणनफल अनुपात में बदलता है, घटता-बढ़ता नहीं।"
+       },
+       {
+        "en": "Right: halving a factor halves the product.",
+        "hi": "सही: गुणनखंड आधा तो गुणनफल आधा।"
+       },
+       {
+        "en": "Doubling a factor doubles it.",
+        "hi": "गुणनखंड दोगुना तो गुणनफल दोगुना।"
+       },
+       {
+        "en": "Only a factor of 1 keeps it the same.",
+        "hi": "सिर्फ़ 1 का गुणनखंड वही रखता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "Special cases of the distributive property: (a + b)², (a − b)² and (a + b)(a − b)",
+    "hi": "बंटन गुण के विशेष रूप: (a + b)², (a − b)² और (a + b)(a − b)"
+   },
+   "short": {
+    "en": "Three products come up so often that they are worth knowing by name. (a + b)² = a² + 2ab + b² keeps two middle strips; (a − b)² = a² − 2ab + b² keeps two strips with a minus; (a + b)(a − b) = a² − b² loses them because +ab and −ab cancel. Each one turns an awkward multiplication into an easy one.",
+    "hi": "तीन गुणनफल इतने बार आते हैं कि उन्हें नाम से याद रखना चाहिए। (a + b)² = a² + 2ab + b² में दो बीच की पट्टियाँ रहती हैं; (a − b)² = a² − 2ab + b² में दो पट्टियाँ ऋण के साथ; (a + b)(a − b) = a² − b² में वे कट जाती हैं क्योंकि +ab और −ab कटते हैं। हर एक बेढब गुणा को आसान बना देती है।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Expand (a + b)² and (a − b)² with the middle term included.",
+     "hi": "(a + b)² और (a − b)² को बीच के पद के साथ खोलना।"
+    },
+    {
+     "en": "Expand (a + b)(a − b) and say why the middle terms vanish.",
+     "hi": "(a + b)(a − b) खोलना और बताना कि बीच के पद क्यों कटते हैं।"
+    },
+    {
+     "en": "Choose the identity that makes a given product easy.",
+     "hi": "किसी गुणनफल को आसान बनाने वाली सर्वसमिका चुनना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "identity",
+     "hi": "सर्वसमिका",
+     "gloss": {
+      "en": "an equation true for every value of the letters",
+      "hi": "हर मान पर सच रहने वाला समीकरण"
+     }
+    },
+    {
+     "en": "middle term",
+     "hi": "बीच का पद",
+     "gloss": {
+      "en": "the term carrying both letters once, as 2ab",
+      "hi": "दोनों अक्षर एक-एक बार लेने वाला पद, जैसे 2ab"
+     }
+    },
+    {
+     "en": "expand",
+     "hi": "खोलना",
+     "gloss": {
+      "en": "write a product as a sum of terms",
+      "hi": "गुणनफल को पदों के जोड़ के रूप में लिखना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c06-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what is (x + 4)(x + 1)?",
+       "hi": "पिछला विषय: (x + 4)(x + 1) क्या है?"
+      },
+      "options": [
+       {
+        "en": "x² + 4, dropping the x terms",
+        "hi": "x² + 4, x पद छोड़कर"
+       },
+       {
+        "en": "x² + 5x + 4",
+        "hi": "x² + 5x + 4"
+       },
+       {
+        "en": "x² + 4x + 5",
+        "hi": "x² + 4x + 5"
+       },
+       {
+        "en": "x² + 5x + 5",
+        "hi": "x² + 5x + 5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both x terms are needed.",
+        "hi": "दोनों x पद चाहिए।"
+       },
+       {
+        "en": "Right: four products, then add the x terms.",
+        "hi": "सही: चार गुणनफल, फिर x पद जोड़ो।"
+       },
+       {
+        "en": "The 4 and the 5 have swapped.",
+        "hi": "4 और 5 बदल गए।"
+       },
+       {
+        "en": "The constant is 4 × 1.",
+        "hi": "अचर 4 × 1 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.1 How a product changes",
+      "hi": "6.1 गुणनफल कैसे बदलता है"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A mason is asked for the area of a square courtyard of side x + 4 metres. He writes x² + 16 and starts to order tiles. The foreman stops him: the courtyard also has two strips of 4 metres by x metres that the order has forgotten.",
+      "hi": "एक राजमिस्त्री से भुजा x + 4 मीटर वाले वर्गाकार आँगन का क्षेत्रफल पूछा जाता है। वह x² + 16 लिखकर टाइल मँगाने लगता है। फ़ोरमैन उसे रोकता है: आँगन में 4 मीटर गुणा x मीटर की दो पट्टियाँ भी हैं जो ऑर्डर से छूट गईं।"
+     },
+     "question": {
+      "en": "How much tile does the courtyard really need, and why does the same method lose a whole term when one side is a difference?",
+      "hi": "आँगन में सच में कितनी टाइल लगेगी, और एक भुजा अंतर होने पर यही तरीक़ा एक पूरा पद क्यों खो देता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two strips, or none",
+      "hi": "दो पट्टियाँ, या कोई नहीं"
+     },
+     "plain": {
+      "en": "In my own sentence: squaring a sum keeps two strips of ab because both strips are added, and multiplying a sum by a difference loses them because one strip is added and the other taken away.",
+      "hi": "मेरे अपने वाक्य में: योग का वर्ग करने पर ab की दो पट्टियाँ रहती हैं क्योंकि दोनों जुड़ती हैं, और योग को अंतर से गुणा करने पर वे कट जाती हैं क्योंकि एक जुड़ती है और दूसरी घटती है।"
+     },
+     "body": [
+      {
+       "en": "(a + b)² means (a + b)(a + b). Four products: a² + ab + ab + b², and the two ab are like terms, so a² + 2ab + b².",
+       "hi": "(a + b)² यानी (a + b)(a + b)। चार गुणनफल: a² + ab + ab + b², और दोनों ab समान पद हैं, इसलिए a² + 2ab + b²।"
+      },
+      {
+       "en": "(a − b)² gives a² − ab − ab + b², so a² − 2ab + b². The strips are there, both with a minus.",
+       "hi": "(a − b)² से a² − ab − ab + b² मिलता है, यानी a² − 2ab + b²। पट्टियाँ हैं, दोनों ऋण के साथ।"
+      },
+      {
+       "en": "(a + b)(a − b) gives a² − ab + ab − b². The two middle terms are opposites and cancel, leaving a² − b².",
+       "hi": "(a + b)(a − b) से a² − ab + ab − b² मिलता है। बीच के दो पद विपरीत हैं और कट जाते हैं, a² − b² बचता है।"
+      },
+      {
+       "en": "Numbers show the size of the error: 51² is not 2500 + 1 but 2500 + 100 + 1 = 2601, and 52 × 48 is not 2500 − 4 wrongly, it is exactly 2500 − 4 = 2496.",
+       "hi": "संख्याएँ ग़लती का आकार दिखाती हैं: 51², 2500 + 1 नहीं बल्कि 2500 + 100 + 1 = 2601 है, और 52 × 48 ठीक 2500 − 4 = 2496 है।"
+      },
+      {
+       "en": "The identities are shortcuts, not new rules: each one is the distributive property applied to particular numbers, which is why they hold for every value of a and b.",
+       "hi": "ये सर्वसमिकाएँ शॉर्टकट हैं, नए नियम नहीं: हर एक बंटन गुण है ख़ास संख्याओं पर लगाया गया, इसीलिए वे a और b के हर मान पर सच हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "(a + b)² as a square of four parts",
+      "hi": "(a + b)² चार हिस्सों का वर्ग"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"50\" y=\"44\" width=\"130\" height=\"96\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"s1\" x=\"115\" y=\"96\" font-size=\"14\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"180\" y=\"44\" width=\"130\" height=\"48\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s2\" x=\"245\" y=\"72\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"180\" y=\"92\" width=\"130\" height=\"48\" rx=\"3\" fill=\"#F7F3E8\" stroke=\"#C9BFA8\" stroke-width=\"1\"/><text data-t=\"s3\" x=\"245\" y=\"120\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"50\" y=\"140\" width=\"130\" height=\"40\" rx=\"3\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1\"/><text data-t=\"s4\" x=\"115\" y=\"165\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"top\" x=\"115\" y=\"40\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"sq\" x=\"180\" y=\"204\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"diff\" x=\"180\" y=\"228\" font-size=\"13\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a square courtyard, side a + b",
+       "hi": "वर्गाकार आँगन, भुजा a + b"
+      },
+      "s1": {
+       "en": "a²",
+       "hi": "a²"
+      },
+      "s2": {
+       "en": "ab",
+       "hi": "ab"
+      },
+      "s3": {
+       "en": "ab",
+       "hi": "ab"
+      },
+      "s4": {
+       "en": "b²",
+       "hi": "b²"
+      },
+      "top": {
+       "en": "a + b across and down",
+       "hi": "ऊपर और नीचे a + b"
+      },
+      "sq": {
+       "en": "identity: (a + b)² = a² + 2ab + b²",
+       "hi": "सर्वसमिका: (a + b)² = a² + 2ab + b²"
+      },
+      "diff": {
+       "en": "expand: the middle terms cancel",
+       "hi": "खोलो: बीच के पद कटते हैं"
+      }
+     },
+     "caption": {
+      "en": "A square of side a + b splits into a², two strips of ab and b². The two strips are the 2ab that (a + b)² is easy to forget, and in (a + b)(a − b) they have opposite signs and cancel.",
+      "hi": "भुजा a + b का वर्ग a², ab की दो पट्टियों और b² में बँटता है। यही दो पट्टियाँ वे 2ab हैं जो (a + b)² में छूट जाते हैं, और (a + b)(a − b) में इनके चिह्न उलटे होने से कट जाते हैं।"
+     },
+     "alt": {
+      "en": "A square divided into a large a by a square, two ab strips and a small b by b square, with the identity written below.",
+      "hi": "एक वर्ग जिसमें बड़ा a गुणा a वर्ग, ab की दो पट्टियाँ और छोटा b गुणा b वर्ग है, नीचे सर्वसमिका लिखी है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-square",
+     "before": {
+      "en": "Tap the four boxes of the (x + 4)² courtyard, add the like terms and type the area.",
+      "hi": "(x + 4)² आँगन के चारों डिब्बों को दबाओ, समान पद जोड़ो और क्षेत्रफल लिखो।"
+     },
+     "after": {
+      "en": "The boxes gave x² + 4x + 4x + 16, so the area is x² + 8x + 16. With x = 6 the courtyard is 10 by 10, which is 100, and 36 + 48 + 16 is also 100.",
+      "hi": "डिब्बों से x² + 4x + 4x + 16 मिला, इसलिए क्षेत्रफल x² + 8x + 16 है। x = 6 पर आँगन 10 गुणा 10 यानी 100 है, और 36 + 48 + 16 भी 100 है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-difference",
+     "before": {
+      "en": "Now one side is a difference: tap the boxes of (x + 5)(x − 5) and type the product.",
+      "hi": "अब एक भुजा अंतर है: (x + 5)(x − 5) के डिब्बों को दबाओ और गुणनफल लिखो।"
+     },
+     "after": {
+      "en": "The box of +5x and the box of −5x cancelled, leaving x² − 25. At x = 5 one factor is zero and the product is 0, which is exactly what x² − 25 gives.",
+      "hi": "+5x का डिब्बा और −5x का डिब्बा कट गए, x² − 25 बचा। x = 5 पर एक गुणनखंड शून्य है और गुणनफल 0, जो x² − 25 भी देता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-shortcuts",
+     "before": {
+      "en": "Match each square and product with the identity that makes it easy: 61², 39², 62 × 58, 105² and 98².",
+      "hi": "हर वर्ग और गुणनफल को उस सर्वसमिका से मिलाओ जो उसे आसान बनाती है: 61², 39², 62 × 58, 105² और 98²।"
+     },
+     "after": {
+      "en": "A round number nearby decided every case: (60 + 1)² for 61², (40 − 1)² for 39², and 60² − 2² for 62 × 58.",
+      "hi": "हर हालत में पास की गोल संख्या ने फ़ैसला किया: 61² के लिए (60 + 1)², 39² के लिए (40 − 1)², और 62 × 58 के लिए 60² − 2²।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Work out 51² using an identity.",
+      "hi": "सर्वसमिका से 51² निकालो।"
+     },
+     "steps": [
+      {
+       "en": "51 is 50 + 1, so use (a + b)² with a = 50 and b = 1.",
+       "hi": "51 यानी 50 + 1, इसलिए (a + b)² लो जहाँ a = 50 और b = 1।"
+      },
+      {
+       "en": "(50 + 1)² = 50² + 2 × 50 × 1 + 1² = 2500 + 100 + 1.",
+       "hi": "(50 + 1)² = 50² + 2 × 50 × 1 + 1² = 2500 + 100 + 1।"
+      },
+      {
+       "en": "So 51² = 2601.",
+       "hi": "इसलिए 51² = 2601।"
+      }
+     ],
+     "answer": {
+      "en": "51² = 2601.",
+      "hi": "51² = 2601।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a product where the two numbers sit either side of 60.",
+       "hi": "अब वह गुणनफल जहाँ दोनों संख्याएँ 60 के दोनों ओर हैं।"
+      },
+      "shown": [
+       {
+        "en": "60² − 2² = 3596",
+        "hi": "60² − 2² = 3596"
+       },
+       {
+        "en": "60² + 2² = 3604",
+        "hi": "60² + 2² = 3604"
+       },
+       {
+        "en": "60² − 2 = 3598",
+        "hi": "60² − 2 = 3598"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c06-t02-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which identity works out 62 × 58?",
+        "hi": "62 × 58 कौन-सी सर्वसमिका से निकलेगा?"
+       },
+       "options": [
+        {
+         "en": "60 × 4 = 240, taking the four apart",
+         "hi": "60 × 4 = 240, चार अलग करके"
+        },
+        {
+         "en": "60² − 2² = 3596",
+         "hi": "60² − 2² = 3596"
+        },
+        {
+         "en": "60² + 2² = 3604, adding the squares",
+         "hi": "60² + 2² = 3604, वर्ग जोड़कर"
+        },
+        {
+         "en": "60² − 2 = 3598, taking off two",
+         "hi": "60² − 2 = 3598, दो घटाकर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The two numbers differ by four, not by a factor.",
+         "hi": "दोनों संख्याओं का अंतर चार है, गुणनखंड नहीं।"
+        },
+        {
+         "en": "Right: (a + b)(a − b) with a = 60, b = 2.",
+         "hi": "सही: (a + b)(a − b) जहाँ a = 60, b = 2।"
+        },
+        {
+         "en": "The middle terms cancel; the squares are subtracted.",
+         "hi": "बीच के पद कटते हैं; वर्ग घटते हैं।"
+        },
+        {
+         "en": "It is b squared that is taken away.",
+         "hi": "b का वर्ग घटता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c06-t02-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Expand (x − 3)².",
+       "hi": "(x − 3)² खोलो।"
+      },
+      "options": [
+       {
+        "en": "x² + 6x + 9, flipping the sign",
+        "hi": "x² + 6x + 9, चिह्न पलटकर"
+       },
+       {
+        "en": "x² − 6x + 9",
+        "hi": "x² − 6x + 9"
+       },
+       {
+        "en": "x² − 9, squaring each part",
+        "hi": "x² − 9, हर हिस्से का वर्ग"
+       },
+       {
+        "en": "x² − 6x − 9",
+        "hi": "x² − 6x − 9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only the middle term takes the minus.",
+        "hi": "ऋण सिर्फ़ बीच के पद पर है।"
+       },
+       {
+        "en": "Right: a² − 2ab + b² with a = x, b = 3.",
+        "hi": "सही: a² − 2ab + b² जहाँ a = x, b = 3।"
+       },
+       {
+        "en": "The two strips are missing.",
+        "hi": "दो पट्टियाँ छूट गईं।"
+       },
+       {
+        "en": "Minus three squared is plus nine.",
+        "hi": "ऋण तीन का वर्ग धन नौ है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write it as (x − 3)(x − 3) and give every part to every part.",
+      "hi": "(x − 3)(x − 3) लिखो और हर हिस्सा हर हिस्से को दो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "(a − b)² is a² − b².",
+      "hi": "(a − b)² यानी a² − b²।"
+     },
+     "right": {
+      "en": "It is a² − 2ab + b²; only (a + b)(a − b) gives a² − b².",
+      "hi": "यह a² − 2ab + b² है; सिर्फ़ (a + b)(a − b) से a² − b² मिलता है।"
+     },
+     "why": {
+      "en": "With a = 3 and b = 1 the left side is 2² = 4 and a² − b² is 8, so the two are not the same. The square of a difference keeps both strips, and both are negative; the product of a sum and a difference is the only one where they cancel.",
+      "hi": "a = 3 और b = 1 पर बायाँ पक्ष 2² = 4 है और a² − b² = 8, यानी दोनों एक नहीं। अंतर के वर्ग में दोनों पट्टियाँ रहती हैं, और दोनों ऋण; सिर्फ़ योग और अंतर के गुणनफल में वे कटती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "(a + b)² = a² + 2ab + b².",
+       "hi": "(a + b)² = a² + 2ab + b²।"
+      },
+      {
+       "en": "(a − b)² = a² − 2ab + b².",
+       "hi": "(a − b)² = a² − 2ab + b²।"
+      },
+      {
+       "en": "(a + b)(a − b) = a² − b², and only here do the middle terms cancel.",
+       "hi": "(a + b)(a − b) = a² − b², और सिर्फ़ यहीं बीच के पद कटते हैं।"
+      },
+      {
+       "en": "Choose the identity from the numbers: a round number nearby decides.",
+       "hi": "सर्वसमिका संख्याओं से चुनो: पास की गोल संख्या फ़ैसला करती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how much tile does the courtyard need, and why does a difference lose a whole term?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: आँगन में कितनी टाइल लगेगी, और अंतर में एक पूरा पद क्यों कट जाता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c06-t02-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (x + 5)²?",
+       "hi": "(x + 5)² क्या है?"
+      },
+      "options": [
+       {
+        "en": "x² + 5x + 25, one strip only",
+        "hi": "x² + 5x + 25, एक पट्टी"
+       },
+       {
+        "en": "x² + 10x + 10",
+        "hi": "x² + 10x + 10"
+       },
+       {
+        "en": "x² + 10x + 25",
+        "hi": "x² + 10x + 25"
+       },
+       {
+        "en": "x² + 25, squaring both parts",
+        "hi": "x² + 25, दोनों का वर्ग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The middle term is 2 × 5 × x.",
+        "hi": "बीच का पद 2 × 5 × x है।"
+       },
+       {
+        "en": "Five squared is 25, not 10.",
+        "hi": "पाँच का वर्ग 25 है, 10 नहीं।"
+       },
+       {
+        "en": "Right: a² + 2ab + b².",
+        "hi": "सही: a² + 2ab + b²।"
+       },
+       {
+        "en": "The two strips are missing.",
+        "hi": "दो पट्टियाँ छूट गईं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 49 × 51?",
+       "hi": "49 × 51 कितना है?"
+      },
+      "options": [
+       {
+        "en": "2400, taking off a hundred",
+        "hi": "2400, सौ घटाकर"
+       },
+       {
+        "en": "2601, adding a hundred",
+        "hi": "2601, सौ जोड़कर"
+       },
+       {
+        "en": "2499",
+        "hi": "2499"
+       },
+       {
+        "en": "2500, ignoring the difference",
+        "hi": "2500, अंतर छोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only 1² is taken away.",
+        "hi": "सिर्फ़ 1² घटता है।"
+       },
+       {
+        "en": "The squares are subtracted here.",
+        "hi": "यहाँ वर्ग घटते हैं।"
+       },
+       {
+        "en": "Right: 50² − 1².",
+        "hi": "सही: 50² − 1²।"
+       },
+       {
+        "en": "The one has to come off.",
+        "hi": "एक घटाना है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which product gives a difference of two squares?",
+       "hi": "कौन-सा गुणनफल दो वर्गों का अंतर देता है?"
+      },
+      "options": [
+       {
+        "en": "(x − 7)(x − 7), both differences",
+        "hi": "(x − 7)(x − 7), दोनों अंतर"
+       },
+       {
+        "en": "(7x)(x − 7), one factor alone",
+        "hi": "(7x)(x − 7), एक गुणनखंड अकेला"
+       },
+       {
+        "en": "(x + 7)(x − 7)",
+        "hi": "(x + 7)(x − 7)"
+       },
+       {
+        "en": "(x + 7)(x + 7), both sums",
+        "hi": "(x + 7)(x + 7), दोनों योग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two differences keep them too.",
+        "hi": "दो अंतर भी रखते हैं।"
+       },
+       {
+        "en": "There is no second 7x to cancel.",
+        "hi": "काटने के लिए दूसरा 7x नहीं है।"
+       },
+       {
+        "en": "Right: +7x and −7x cancel.",
+        "hi": "सही: +7x और −7x कट जाते हैं।"
+       },
+       {
+        "en": "Two sums keep the strips.",
+        "hi": "दो योग पट्टियाँ रखते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the middle term vanish in (a + b)(a − b)?",
+       "hi": "(a + b)(a − b) में बीच का पद क्यों कट जाता है?"
+      },
+      "options": [
+       {
+        "en": "there are no middle terms",
+        "hi": "बीच के पद होते ही नहीं"
+       },
+       {
+        "en": "the b² cancels out the ab",
+        "hi": "b², ab को काट देता है"
+       },
+       {
+        "en": "one is +ab, the other −ab",
+        "hi": "एक +ab है, दूसरा −ab"
+       },
+       {
+        "en": "both middle terms are zero",
+        "hi": "दोनों बीच के पद शून्य हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two of them appear before cancelling.",
+        "hi": "कटने से पहले दो आते हैं।"
+       },
+       {
+        "en": "b² cancels nothing here.",
+        "hi": "b² यहाँ कुछ नहीं काटता।"
+       },
+       {
+        "en": "Right: opposites add to zero.",
+        "hi": "सही: विपरीत मिलकर शून्य देते हैं।"
+       },
+       {
+        "en": "Each is ab, not zero.",
+        "hi": "हर एक ab है, शून्य नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 105²?",
+       "hi": "105² कितना है?"
+      },
+      "options": [
+       {
+        "en": "11000, dropping the last digit",
+        "hi": "11000, आख़िरी अंक छोड़कर"
+       },
+       {
+        "en": "11500, rounding the strips",
+        "hi": "11500, पट्टियाँ गोल करके"
+       },
+       {
+        "en": "11025",
+        "hi": "11025"
+       },
+       {
+        "en": "10025, adding only the square",
+        "hi": "10025, सिर्फ़ वर्ग जोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Five squared is 25.",
+        "hi": "पाँच का वर्ग 25 है।"
+       },
+       {
+        "en": "The strips are 2 × 100 × 5.",
+        "hi": "पट्टियाँ 2 × 100 × 5 हैं।"
+       },
+       {
+        "en": "Right: 10000 + 1000 + 25.",
+        "hi": "सही: 10000 + 1000 + 25।"
+       },
+       {
+        "en": "The two strips are missing.",
+        "hi": "दो पट्टियाँ छूट गईं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which identity suits 39² best?",
+       "hi": "39² के लिए कौन-सी सर्वसमिका सबसे अच्छी है?"
+      },
+      "options": [
+       {
+        "en": "40² − 1, taking off one",
+        "hi": "40² − 1, एक घटाकर"
+       },
+       {
+        "en": "(30 + 9)², splitting the digits",
+        "hi": "(30 + 9)², अंक तोड़कर"
+       },
+       {
+        "en": "(40 − 1)²",
+        "hi": "(40 − 1)²"
+       },
+       {
+        "en": "(40 + 1)², adding one",
+        "hi": "(40 + 1)², एक जोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The square of the difference is 1, and the strips are needed.",
+        "hi": "अंतर का वर्ग 1 है, और पट्टियाँ चाहिए।"
+       },
+       {
+        "en": "Thirty is not a round number for this work.",
+        "hi": "यहाँ तीस गोल संख्या नहीं है।"
+       },
+       {
+        "en": "Right: a round number just above.",
+        "hi": "सही: ठीक ऊपर की गोल संख्या।"
+       },
+       {
+        "en": "That is 41 squared, not 39.",
+        "hi": "वह 41 का वर्ग है, 39 का नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (a + b)(a − b) when a = 10 and b = 3?",
+       "hi": "a = 10 और b = 3 पर (a + b)(a − b) क्या है?"
+      },
+      "options": [
+       {
+        "en": "100, dropping b",
+        "hi": "100, b छोड़कर"
+       },
+       {
+        "en": "70, taking the strips",
+        "hi": "70, पट्टियाँ लेकर"
+       },
+       {
+        "en": "91",
+        "hi": "91"
+       },
+       {
+        "en": "109, adding the squares",
+        "hi": "109, वर्ग जोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 9 has to come off.",
+        "hi": "9 घटाना है।"
+       },
+       {
+        "en": "Nothing cancels to leave 70.",
+        "hi": "कटकर 70 नहीं बचता।"
+       },
+       {
+        "en": "Right: 13 × 7 = 91.",
+        "hi": "सही: 13 × 7 = 91।"
+       },
+       {
+        "en": "The squares are subtracted.",
+        "hi": "वर्ग घटते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t02-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A pupil writes (x + 2)² = x² + 4. What is missing?",
+       "hi": "एक विद्यार्थी (x + 2)² = x² + 4 लिखता है। क्या छूटा?"
+      },
+      "options": [
+       {
+        "en": "nothing, the answer is right",
+        "hi": "कुछ नहीं, उत्तर सही है"
+       },
+       {
+        "en": "a minus sign on the 4 alone",
+        "hi": "4 पर ऋण चिह्न होना चाहिए"
+       },
+       {
+        "en": "the 4x from the two strips",
+        "hi": "दो पट्टियों से 4x"
+       },
+       {
+        "en": "a factor of 2 on the x² term",
+        "hi": "x² पर 2 का गुणनखंड"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "With x = 1 the two sides give 9 and 5.",
+        "hi": "x = 1 पर दोनों पक्ष 9 और 5 देते हैं।"
+       },
+       {
+        "en": "The constant stays positive.",
+        "hi": "अचर धन ही रहता है।"
+       },
+       {
+        "en": "Right: 2 × x × 2 = 4x.",
+        "hi": "सही: 2 × x × 2 = 4x।"
+       },
+       {
+        "en": "x² keeps its coefficient 1.",
+        "hi": "x² का गुणांक 1 ही रहता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "Mind the mistake, mend the mistake",
+    "hi": "ग़लती देखो, ग़लती सुधारो"
+   },
+   "short": {
+    "en": "Most algebra mistakes are one of a few kinds: a term that never got multiplied, a middle term that disappeared, or unlike terms added together. The fastest way to catch one is substitution: put a small number into both sides and see whether they still agree.",
+    "hi": "बीजगणित की ज़्यादातर ग़लतियाँ कुछ ही तरह की होती हैं: कोई पद गुणा ही नहीं हुआ, बीच का पद ग़ायब हो गया, या असमान पद जोड़ दिए गए। पकड़ने का सबसे तेज़ तरीक़ा प्रतिस्थापन है: दोनों पक्षों में छोटी संख्या रखो और देखो कि वे अब भी मिलते हैं या नहीं।"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the kind of mistake in a wrong statement.",
+     "hi": "ग़लत कथन में ग़लती का प्रकार बताना।"
+    },
+    {
+     "en": "Use a small number to prove a statement wrong.",
+     "hi": "छोटी संख्या से कथन को ग़लत साबित करना।"
+    },
+    {
+     "en": "Mend a wrong statement into a right one.",
+     "hi": "ग़लत कथन को सही करके लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "substitution",
+     "hi": "प्रतिस्थापन",
+     "gloss": {
+      "en": "putting a number in place of a letter",
+      "hi": "अक्षर की जगह संख्या रखना"
+     }
+    },
+    {
+     "en": "counterexample",
+     "hi": "विपरीत उदाहरण",
+     "gloss": {
+      "en": "one case where a statement fails",
+      "hi": "एक ऐसी हालत जहाँ कथन ग़लत हो"
+     }
+    },
+    {
+     "en": "unlike terms",
+     "hi": "असमान पद",
+     "gloss": {
+      "en": "terms with different letter parts, which cannot be added",
+      "hi": "अलग अक्षर भाग वाले पद, जो जोड़े नहीं जा सकते"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c06-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what is (a + b)(a − b)?",
+       "hi": "पिछला विषय: (a + b)(a − b) क्या है?"
+      },
+      "options": [
+       {
+        "en": "a² − 2ab + b²",
+        "hi": "a² − 2ab + b²"
+       },
+       {
+        "en": "a² + 2ab + b²",
+        "hi": "a² + 2ab + b²"
+       },
+       {
+        "en": "a² − b²",
+        "hi": "a² − b²"
+       },
+       {
+        "en": "a² + b², adding the squares",
+        "hi": "a² + b², वर्ग जोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is (a − b)².",
+        "hi": "वह (a − b)² है।"
+       },
+       {
+        "en": "That is (a + b)².",
+        "hi": "वह (a + b)² है।"
+       },
+       {
+        "en": "Right: the middle terms cancel.",
+        "hi": "सही: बीच के पद कट जाते हैं।"
+       },
+       {
+        "en": "The minus stays.",
+        "hi": "ऋण बना रहता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.2 The three identities",
+      "hi": "6.2 तीन सर्वसमिकाएँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A pupil hands in 4y + 3y² = 7y³ and is sure it is right, because 4 + 3 is 7 and y times y² is y³. The teacher does not say the rule again; she asks the pupil to put y = 2 into both sides.",
+      "hi": "एक विद्यार्थी 4y + 3y² = 7y³ लिखकर देता है और निश्चित है कि यह सही है, क्योंकि 4 + 3 = 7 और y गुणा y² = y³। शिक्षिका नियम दोहराती नहीं; वह विद्यार्थी से कहती है कि दोनों पक्षों में y = 2 रखो।"
+     },
+     "question": {
+      "en": "What does putting y = 2 into both sides show, and which kinds of mistake does that test catch?",
+      "hi": "दोनों पक्षों में y = 2 रखने से क्या दिखता है, और यह जाँच किस तरह की ग़लतियाँ पकड़ती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Put a number in",
+      "hi": "संख्या रखो"
+     },
+     "plain": {
+      "en": "In my own sentence: if a statement is true for every value of the letter, it must also be true for one small number, so a single failing number is enough to show it is wrong.",
+      "hi": "मेरे अपने वाक्य में: अगर कोई कथन अक्षर के हर मान पर सच है, तो एक छोटी संख्या पर भी सच होना चाहिए, इसलिए एक ग़लत संख्या ही उसे ग़लत साबित करने के लिए काफ़ी है।"
+     },
+     "body": [
+      {
+       "en": "Putting y = 2 into 4y + 3y² gives 8 + 12 = 20, and 7y³ gives 56. One number has settled it.",
+       "hi": "4y + 3y² में y = 2 रखने पर 8 + 12 = 20 मिलता है, और 7y³ से 56। एक संख्या ने फ़ैसला कर दिया।"
+      },
+      {
+       "en": "The mistake was adding unlike terms: 4y counts y once and 3y² counts y twice, so they cannot be added into one term.",
+       "hi": "ग़लती असमान पद जोड़ने की थी: 4y में y एक बार है और 3y² में दो बार, इसलिए इन्हें एक पद में नहीं जोड़ा जा सकता।"
+      },
+      {
+       "en": "The other common mistakes are a term that never got multiplied, as in 3(x + 4) = 3x + 4, and a middle term that vanished, as in (a + b)² = a² + b².",
+       "hi": "दूसरी आम ग़लतियाँ हैं कोई पद गुणा ही न होना, जैसे 3(x + 4) = 3x + 4, और बीच का पद ग़ायब हो जाना, जैसे (a + b)² = a² + b²।"
+      },
+      {
+       "en": "Substitution proves a statement wrong but never proves one right: passing a hundred values is not a proof, while failing one value is a complete disproof.",
+       "hi": "प्रतिस्थापन कथन को ग़लत साबित करता है, सही नहीं: सौ मान पास होना प्रमाण नहीं, पर एक मान फ़ेल होना पूरा खंडन है।"
+      },
+      {
+       "en": "Mending means writing what the mistake was trying to say: 4y + 3y² stays as it is, and 3(x + 4) becomes 3x + 12.",
+       "hi": "सुधारना यानी वह लिखना जो ग़लती कहना चाह रही थी: 4y + 3y² वैसा ही रहता है, और 3(x + 4) से 3x + 12 बनता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two cards sorted: right and wrong",
+      "hi": "दो कार्ड छाँटे: सही और ग़लत"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"10\" y=\"34\" width=\"160\" height=\"30\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"h1\" x=\"90\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"190\" y=\"34\" width=\"160\" height=\"30\" rx=\"3\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1\"/><text data-t=\"h2\" x=\"270\" y=\"54\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><rect x=\"10\" y=\"72\" width=\"160\" height=\"46\" rx=\"3\" fill=\"#F4F8FD\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"k1\" x=\"90\" y=\"92\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"k2\" x=\"90\" y=\"110\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"190\" y=\"72\" width=\"160\" height=\"46\" rx=\"3\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1\"/><text data-t=\"b1\" x=\"270\" y=\"92\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"b2\" x=\"270\" y=\"110\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><rect x=\"10\" y=\"126\" width=\"160\" height=\"46\" rx=\"3\" fill=\"#F4F8FD\" stroke=\"#5B6B8C\" stroke-width=\"1\"/><text data-t=\"k3\" x=\"90\" y=\"146\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"k4\" x=\"90\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"190\" y=\"126\" width=\"160\" height=\"46\" rx=\"3\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1\"/><text data-t=\"b3\" x=\"270\" y=\"146\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"b4\" x=\"270\" y=\"164\" font-size=\"12\" font-weight=\"700\" fill=\"#8C8271\" text-anchor=\"middle\"></text><text data-t=\"test\" x=\"180\" y=\"196\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"222\" font-size=\"12\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "sorting statements by testing them",
+       "hi": "कथनों को जाँचकर छाँटना"
+      },
+      "h1": {
+       "en": "correct",
+       "hi": "सही"
+      },
+      "h2": {
+       "en": "mistake",
+       "hi": "ग़लती"
+      },
+      "k1": {
+       "en": "(x+2)(x+3)=x²+5x+6",
+       "hi": "(x+2)(x+3)=x²+5x+6"
+      },
+      "k2": {
+       "en": "one counterexample",
+       "hi": "एक विपरीत उदाहरण"
+      },
+      "b1": {
+       "en": "(a + b)² = a² + b²",
+       "hi": "(a + b)² = a² + b²"
+      },
+      "b2": {
+       "en": "2ab strips are missing",
+       "hi": "2ab पट्टियाँ छूटीं"
+      },
+      "k3": {
+       "en": "−(p − q) = −p + q",
+       "hi": "−(p − q) = −p + q"
+      },
+      "k4": {
+       "en": "minus reaches both",
+       "hi": "ऋण दोनों पर"
+      },
+      "b3": {
+       "en": "4y + 3y² = 7y³",
+       "hi": "4y + 3y² = 7y³"
+      },
+      "b4": {
+       "en": "terms do not match",
+       "hi": "पद मेल नहीं"
+      },
+      "test": {
+       "en": "substitution finds the mistake",
+       "hi": "प्रतिस्थापन ग़लती पकड़ता है"
+      },
+      "rule": {
+       "en": "unlike terms cannot be added",
+       "hi": "असमान पद जोड़े नहीं जा सकते"
+      }
+     },
+     "caption": {
+      "en": "Two correct statements and two mistakes, each with the reason beside it. Putting a = 1 and b = 1 into the first mistake gives 4 against 2, so the substitution alone proves it wrong.",
+      "hi": "दो सही कथन और दो ग़लतियाँ, हर एक के साथ कारण। पहली ग़लती में a = 1 और b = 1 रखने पर 4 के सामने 2 आता है, यानी अकेला प्रतिस्थापन ही उसे ग़लत साबित कर देता है।"
+     },
+     "alt": {
+      "en": "Four cards in two columns headed correct and mistake, with a reason under each and a rule at the bottom.",
+      "hi": "दो स्तंभों में चार कार्ड, ऊपर सही और ग़लती, हर एक के नीचे कारण और नीचे नियम।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-mistake",
+     "before": {
+      "en": "Sort each card into Correct or Mistake, putting a small number into it first.",
+      "hi": "हर कार्ड को सही या ग़लती में छाँटो, पहले उसमें छोटी संख्या रखकर।"
+     },
+     "after": {
+      "en": "Every card that went into Mistake failed at the first small number tried: (a + b)² = a² + b² failed at 1 and 1, 3(x + 4) = 3x + 4 failed at 1, and 5 − 2(x + 1) = 3x + 3 failed at 0.",
+      "hi": "ग़लती वाले हर कार्ड ने पहली छोटी संख्या पर ही मुँह खोल दिया: (a + b)² = a² + b², 1 और 1 पर; 3(x + 4) = 3x + 4, 1 पर; और 5 − 2(x + 1) = 3x + 3, 0 पर।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Test (a − b)² = a² − b² with a = 3 and b = 1 and mend it.",
+      "hi": "(a − b)² = a² − b² को a = 3, b = 1 से जाँचो और सुधारो।"
+     },
+     "steps": [
+      {
+       "en": "Left side: (3 − 1)² = 2² = 4.",
+       "hi": "बायाँ पक्ष: (3 − 1)² = 2² = 4।"
+      },
+      {
+       "en": "Right side: 3² − 1² = 9 − 1 = 8.",
+       "hi": "दायाँ पक्ष: 3² − 1² = 9 − 1 = 8।"
+      },
+      {
+       "en": "4 is not 8, so the statement is wrong. The true form keeps the strips: a² − 2ab + b², which gives 9 − 6 + 1 = 4.",
+       "hi": "4, 8 नहीं है, इसलिए कथन ग़लत है। सही रूप पट्टियाँ रखता है: a² − 2ab + b², जो 9 − 6 + 1 = 4 देता है।"
+      }
+     ],
+     "answer": {
+      "en": "It is wrong, and the right form is a² − 2ab + b².",
+      "hi": "यह ग़लत है, और सही रूप a² − 2ab + b² है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the same test on a statement that is right.",
+       "hi": "अब वही जाँच एक सही कथन पर।"
+      },
+      "shown": [
+       {
+        "en": "both sides give 4",
+        "hi": "दोनों पक्ष 4 देते हैं"
+       },
+       {
+        "en": "the left side is larger",
+        "hi": "बायाँ पक्ष बड़ा है"
+       },
+       {
+        "en": "the two sides differ by 2",
+        "hi": "दोनों पक्षों में 2 का अंतर है"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c06-t03-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What does y = 2 give for (m + 1)(m − 1) = m² − 1?",
+        "hi": "(m + 1)(m − 1) = m² − 1 के लिए y = 2 रखने पर क्या मिलता है?"
+       },
+       "options": [
+        {
+         "en": "the two sides differ by 2",
+         "hi": "दोनों पक्षों में 2 का अंतर है"
+        },
+        {
+         "en": "the right side gives 4",
+         "hi": "दायाँ पक्ष 4 देकर ग़लत है"
+        },
+        {
+         "en": "both sides give 3",
+         "hi": "दोनों पक्ष 3 देते हैं"
+        },
+        {
+         "en": "the left side gives 3 and the right 1",
+         "hi": "बायाँ पक्ष 3 और दायाँ 1 देता है"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The sides agree here.",
+         "hi": "यहाँ दोनों पक्ष मिलते हैं।"
+        },
+        {
+         "en": "m² is 4, and the 1 comes off.",
+         "hi": "m² = 4 है, और 1 घटता है।"
+        },
+        {
+         "en": "Right: 3 × 1 = 3 and 4 − 1 = 3.",
+         "hi": "सही: 3 × 1 = 3 और 4 − 1 = 3।"
+        },
+        {
+         "en": "m = 2 gives m² − 1 = 3.",
+         "hi": "m = 2 पर m² − 1 = 3।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c06-t03-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement is wrong?",
+       "hi": "कौन-सा कथन ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "−(p − q) = −p + q",
+        "hi": "−(p − q) = −p + q"
+       },
+       {
+        "en": "(m + 1)(m − 1) = m² − 1",
+        "hi": "(m + 1)(m − 1) = m² − 1"
+       },
+       {
+        "en": "3(x + 4) = 3x + 4",
+        "hi": "3(x + 4) = 3x + 4"
+       },
+       {
+        "en": "3(x + 4) = 3x + 12",
+        "hi": "3(x + 4) = 3x + 12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The minus reaches both terms.",
+        "hi": "ऋण दोनों पदों तक पहुँचता है।"
+       },
+       {
+        "en": "The strips cancel here.",
+        "hi": "यहाँ पट्टियाँ कट जाती हैं।"
+       },
+       {
+        "en": "Right: the 3 never reached the 4.",
+        "hi": "सही: 3, 4 तक पहुँचा ही नहीं।"
+       },
+       {
+        "en": "Both terms are multiplied.",
+        "hi": "दोनों पद गुणा हुए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Put x = 1 into each side of every option.",
+      "hi": "हर विकल्प के दोनों पक्षों में x = 1 रखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Passing a test with several numbers proves a statement right.",
+      "hi": "कई संख्याओं से जाँच पास होना कथन को सही साबित कर देता है।"
+     },
+     "right": {
+      "en": "Numbers can only show a statement wrong; proving it right needs the algebra.",
+      "hi": "संख्याएँ सिर्फ़ ग़लत दिखा सकती हैं; सही साबित करने के लिए बीजगणित चाहिए।"
+     },
+     "why": {
+      "en": "x² + x + 41 is prime for x = 0, 1, 2 and on to 39, and fails at 40. Thirty-nine passes and no proof; one failure and the claim is dead. The identity (a + b)² = a² + 2ab + b² is true because the four products always appear, not because it worked for the numbers someone tried.",
+      "hi": "x² + x + 41, x = 0, 1, 2 से 39 तक अभाज्य है, और 40 पर फ़ेल। उनतालीस पास और कोई प्रमाण नहीं; एक फ़ेल और दावा ख़त्म। सर्वसमिका (a + b)² = a² + 2ab + b² इसलिए सच है कि चारों गुणनफल हमेशा आते हैं, इसलिए नहीं कि किसी ने जो संख्याएँ आज़माईं उन पर चली।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Substitution with one small number can prove a statement wrong.",
+       "hi": "एक छोटी संख्या का प्रतिस्थापन कथन को ग़लत साबित कर सकता है।"
+      },
+      {
+       "en": "No number of passes proves a statement right.",
+       "hi": "कितने भी पास होना कथन को सही साबित नहीं करता।"
+      },
+      {
+       "en": "Unlike terms cannot be added into one term.",
+       "hi": "असमान पद एक पद में नहीं जोड़े जा सकते।"
+      },
+      {
+       "en": "Most mistakes are a lost multiplication, a lost middle term, or added unlike terms.",
+       "hi": "ज़्यादातर ग़लतियाँ छूटा गुणा, छूटा बीच का पद, या जुड़े असमान पद हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: what does y = 2 show about 4y + 3y² = 7y³, and which mistakes does substitution catch?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: y = 2, 4y + 3y² = 7y³ के बारे में क्या दिखाता है, और प्रतिस्थापन कौन-सी ग़लतियाँ पकड़ता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c06-t03-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which number shows 2a × 3a = 6a is wrong?",
+       "hi": "कौन-सी संख्या दिखाती है कि 2a × 3a = 6a ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "a = 1, where both sides agree",
+        "hi": "a = 1, जहाँ दोनों पक्ष मिलते हैं"
+       },
+       {
+        "en": "no number, the statement is right",
+        "hi": "कोई संख्या नहीं, कथन सही है"
+       },
+       {
+        "en": "a = 2",
+        "hi": "a = 2"
+       },
+       {
+        "en": "a = 0, where both sides are 0",
+        "hi": "a = 0, जहाँ दोनों पक्ष 0 हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One hides it too.",
+        "hi": "एक भी छिपा देता है।"
+       },
+       {
+        "en": "The statement is wrong, so some number shows it.",
+        "hi": "कथन ग़लत है, इसलिए कोई संख्या उसे दिखाएगी।"
+       },
+       {
+        "en": "Right: 12 against 12 is close, but a = 2 gives 4 × 6 = 24 against 12.",
+        "hi": "सही: a = 2 पर 4 × 6 = 24 के सामने 12।"
+       },
+       {
+        "en": "Zero hides the error.",
+        "hi": "शून्य ग़लती छिपा देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement is correct?",
+       "hi": "कौन-सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "4y + 3y² = 7y³, adding the terms",
+        "hi": "4y + 3y² = 7y³, पद जोड़कर"
+       },
+       {
+        "en": "−(p − q) = −p − q, both negative",
+        "hi": "−(p − q) = −p − q, दोनों ऋण"
+       },
+       {
+        "en": "(m + 1)(m − 1) = m² − 1",
+        "hi": "(m + 1)(m − 1) = m² − 1"
+       },
+       {
+        "en": "(a + b)² = a² + b², dropping the strips",
+        "hi": "(a + b)² = a² + b², पट्टियाँ छोड़कर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Unlike terms cannot be added.",
+        "hi": "असमान पद नहीं जुड़ते।"
+       },
+       {
+        "en": "The second term turns positive.",
+        "hi": "दूसरा पद धन हो जाता है।"
+       },
+       {
+        "en": "Right: the strips cancel.",
+        "hi": "सही: पट्टियाँ कट जाती हैं।"
+       },
+       {
+        "en": "The 2ab is missing.",
+        "hi": "2ab छूट गया।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What kind of mistake is 5 − 2(x + 1) = 3x + 3?",
+       "hi": "5 − 2(x + 1) = 3x + 3 किस तरह की ग़लती है?"
+      },
+      "options": [
+       {
+        "en": "unlike terms were added up",
+        "hi": "असमान पद आपस में जोड़ दिए गए"
+       },
+       {
+        "en": "nothing is wrong with it at all",
+        "hi": "इसमें कुछ भी ग़लत नहीं है"
+       },
+       {
+        "en": "the 2 missed the x",
+        "hi": "2 ने x को गुणा नहीं किया"
+       },
+       {
+        "en": "a middle term vanished away",
+        "hi": "बीच का पद पूरा ग़ायब हो गया"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No unlike terms were added here.",
+        "hi": "यहाँ असमान पद नहीं जुड़े।"
+       },
+       {
+        "en": "At x = 0 the sides give 3 and 3, and at x = 1 they give 1 and 6.",
+        "hi": "x = 0 पर पक्ष 3 और 3 हैं, और x = 1 पर 1 और 6।"
+       },
+       {
+        "en": "Right: 5 − 2 was done before the 2 reached the bracket.",
+        "hi": "सही: 2 कोष्ठक तक पहुँचने से पहले 5 − 2 कर दिया गया।"
+       },
+       {
+        "en": "No square is involved.",
+        "hi": "यहाँ कोई वर्ग नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a single failing number do to a statement?",
+       "hi": "एक ग़लत संख्या कथन के साथ क्या करती है?"
+      },
+      "options": [
+       {
+        "en": "proves it right for others",
+        "hi": "बाक़ी के लिए सही साबित करती है"
+       },
+       {
+        "en": "changes nothing at all",
+        "hi": "कुछ नहीं बदलती, वैसा ही रहता है"
+       },
+       {
+        "en": "proves it wrong",
+        "hi": "उसे ग़लत साबित कर देती है"
+       },
+       {
+        "en": "suggests it may be wrong",
+        "hi": "सिर्फ़ संकेत देती है कि वह ग़लत हो सकता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It says nothing about other values.",
+        "hi": "बाक़ी मानों के बारे में कुछ नहीं कहती।"
+       },
+       {
+        "en": "It kills the statement.",
+        "hi": "वह कथन को ख़त्म कर देती है।"
+       },
+       {
+        "en": "Right: one counterexample is enough.",
+        "hi": "सही: एक विपरीत उदाहरण काफ़ी है।"
+       },
+       {
+        "en": "It settles it, not merely hints.",
+        "hi": "वह फ़ैसला कर देती है, संकेत नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mended form of 3(x + 4)?",
+       "hi": "3(x + 4) का सुधरा रूप क्या है?"
+      },
+      "options": [
+       {
+        "en": "3x + 4, as written",
+        "hi": "3x + 4, जैसा लिखा है"
+       },
+       {
+        "en": "x + 12, dropping the 3",
+        "hi": "x + 12, 3 छोड़कर"
+       },
+       {
+        "en": "7x, adding everything",
+        "hi": "7x, सब जोड़कर"
+       },
+       {
+        "en": "3x + 12",
+        "hi": "3x + 12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 4 was never multiplied.",
+        "hi": "4 गुणा ही नहीं हुआ।"
+       },
+       {
+        "en": "The 3 multiplies the x too.",
+        "hi": "3, x को भी गुणा करता है।"
+       },
+       {
+        "en": "Nothing adds here.",
+        "hi": "यहाँ कुछ जुड़ता नहीं।"
+       },
+       {
+        "en": "Right: the 3 reaches both terms.",
+        "hi": "सही: 3 दोनों पदों तक पहुँचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which test is best for catching a lost middle term?",
+       "hi": "छूटे बीच के पद को पकड़ने की सबसे अच्छी जाँच कौन-सी है?"
+      },
+      "options": [
+       {
+        "en": "put in 0 and 0",
+        "hi": "0 और 0 रखो"
+       },
+       {
+        "en": "count the letters",
+        "hi": "अक्षर गिनो"
+       },
+       {
+        "en": "look at the signs only",
+        "hi": "सिर्फ़ चिह्न देखो"
+       },
+       {
+        "en": "put in 1 and 1",
+        "hi": "1 और 1 रखो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Zero hides the strips.",
+        "hi": "शून्य पट्टियाँ छिपा देता है।"
+       },
+       {
+        "en": "Counting letters says nothing about value.",
+        "hi": "अक्षर गिनने से मान का पता नहीं।"
+       },
+       {
+        "en": "Signs alone do not settle the size.",
+        "hi": "सिर्फ़ चिह्न आकार तय नहीं करते।"
+       },
+       {
+        "en": "Right: with 1 and 1 the strips show up at once.",
+        "hi": "सही: 1 और 1 पर पट्टियाँ तुरंत दिखती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pupil says 2a + 3a = 5a². What is the mended form?",
+       "hi": "एक विद्यार्थी कहता है 2a + 3a = 5a²। सुधरा रूप क्या है?"
+      },
+      "options": [
+       {
+        "en": "5a², as written",
+        "hi": "5a², जैसा लिखा है"
+       },
+       {
+        "en": "6a, multiplying instead",
+        "hi": "6a, गुणा करके"
+       },
+       {
+        "en": "a, subtracting instead",
+        "hi": "a, घटाकर"
+       },
+       {
+        "en": "5a",
+        "hi": "5a"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Adding does not raise the power.",
+        "hi": "जोड़ने से घात नहीं बढ़ती।"
+       },
+       {
+        "en": "These terms are added, not multiplied.",
+        "hi": "ये पद जुड़ते हैं, गुणा नहीं होते।"
+       },
+       {
+        "en": "Nothing is subtracted here.",
+        "hi": "यहाँ कुछ घटता नहीं।"
+       },
+       {
+        "en": "Right: like terms add without changing the power.",
+        "hi": "सही: समान पद घात बदले बिना जुड़ते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t03-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is one failing number a complete disproof?",
+       "hi": "एक ग़लत संख्या पूरा खंडन क्यों है?"
+      },
+      "options": [
+       {
+        "en": "it shows the letters are all wrong",
+        "hi": "वह दिखाती है कि अक्षर ग़लत हैं"
+       },
+       {
+        "en": "it makes the statement look smaller",
+        "hi": "वह कथन को छोटा कर देती है"
+       },
+       {
+        "en": "it proves the opposite statement",
+        "hi": "वह उलटा कथन साबित कर देती है"
+       },
+       {
+        "en": "it breaks the every-value claim",
+        "hi": "हर-मान दावा टूट जाता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The letters are fine; the claim is not.",
+        "hi": "अक्षर ठीक हैं; दावा नहीं।"
+       },
+       {
+        "en": "Size has nothing to do with it.",
+        "hi": "आकार से कोई लेना नहीं।"
+       },
+       {
+        "en": "It kills the claim without proving its opposite.",
+        "hi": "वह दावा मारती है, उलटा साबित नहीं करती।"
+       },
+       {
+        "en": "Right: a claim about every value dies at one.",
+        "hi": "सही: हर मान का दावा एक पर मर जाता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "This way or that way: counting a pattern in different ways gives the same expression",
+    "hi": "इस तरह या उस तरह: पैटर्न को अलग-अलग तरह से गिनने पर वही व्यंजक मिलता है"
+   },
+   "short": {
+    "en": "A pattern can be counted in more than one way, and each way gives an expression. They look different and must be equal, because both count the same tiles. Counting the border of an n by n bed as four sides plus four corners gives 4n + 4; counting the whole square and taking the bed away gives (n + 2)² − n², and expanding it gives 4n + 4 as well.",
+    "hi": "किसी पैटर्न को एक से ज़्यादा तरह से गिना जा सकता है, और हर तरीक़ा एक व्यंजक देता है। वे दिखने में अलग हैं और बराबर होने ही चाहिए, क्योंकि दोनों वही टाइलें गिनते हैं। n गुणा n हार की किनारी को चार भुजाएँ और चार कोने गिनकर 4n + 4 मिलता है; पूरा वर्ग लेकर हार घटाने पर (n + 2)² − n² मिलता है, और उसे खोलने पर भी 4n + 4 आता है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Count one pattern two ways and get two expressions.",
+     "hi": "एक पैटर्न को दो तरह से गिनकर दो व्यंजक निकालना।"
+    },
+    {
+     "en": "Show that two expressions are equal by expanding or testing.",
+     "hi": "खोलकर या जाँचकर दिखाना कि दो व्यंजक बराबर हैं।"
+    },
+    {
+     "en": "Use an expression to find the count for a large figure.",
+     "hi": "बड़ी आकृति की गिनती के लिए व्यंजक का उपयोग करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "expression",
+     "hi": "व्यंजक",
+     "gloss": {
+      "en": "letters and numbers joined by operations, with no equals sign",
+      "hi": "क्रियाओं से जुड़े अक्षर और संख्याएँ, बिना बराबर के चिह्न"
+     }
+    },
+    {
+     "en": "equivalent expressions",
+     "hi": "तुल्य व्यंजक",
+     "gloss": {
+      "en": "expressions that give the same value for every number",
+      "hi": "वे व्यंजक जो हर संख्या पर वही मान दें"
+     }
+    },
+    {
+     "en": "generalise",
+     "hi": "व्यापक रूप देना",
+     "gloss": {
+      "en": "write one rule that covers every figure in the pattern",
+      "hi": "एक ऐसा नियम लिखना जो पैटर्न की हर आकृति पर लागू हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c06-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: which number proves 4y + 3y² = 7y³ wrong?",
+       "hi": "पिछला विषय: कौन-सी संख्या 4y + 3y² = 7y³ को ग़लत साबित करती है?"
+      },
+      "options": [
+       {
+        "en": "y = 0, where both are 0",
+        "hi": "y = 0, जहाँ दोनों 0 हैं"
+       },
+       {
+        "en": "y = 1, where both are 7",
+        "hi": "y = 1, जहाँ दोनों 7 हैं"
+       },
+       {
+        "en": "no number, the statement is right",
+        "hi": "कोई संख्या नहीं, कथन सही है"
+       },
+       {
+        "en": "y = 2",
+        "hi": "y = 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Zero hides the error.",
+        "hi": "शून्य ग़लती छिपा देता है।"
+       },
+       {
+        "en": "One hides it too.",
+        "hi": "एक भी छिपा देता है।"
+       },
+       {
+        "en": "The statement is wrong.",
+        "hi": "कथन ग़लत है।"
+       },
+       {
+        "en": "Right: 20 against 56.",
+        "hi": "सही: 20 के सामने 56।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.3 Mind the mistake",
+      "hi": "6.3 ग़लती देखो"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "For the school rangoli, a girl lays a square of n by n white tiles and rings it with one line of red tiles. For the 4 by 4 square she counts 20 red tiles one way, and her brother counts 20 a different way. Neither of them counted the same groups.",
+      "hi": "स्कूल की रंगोली के लिए एक लड़की n गुणा n सफ़ेद टाइलों का वर्ग बिछाकर उसके चारों ओर लाल टाइलों की एक कतार लगाती है। 4 गुणा 4 वर्ग के लिए वह एक तरह से 20 लाल टाइलें गिनती है, और उसका भाई दूसरे तरीक़े से 20। दोनों ने एक जैसे समूह नहीं गिने।"
+     },
+     "question": {
+      "en": "How can two different ways of counting give the same number, and how would you write the count for any size of square?",
+      "hi": "गिनने के दो अलग तरीक़े एक ही संख्या कैसे दे सकते हैं, और किसी भी आकार के वर्ग के लिए गिनती कैसे लिखोगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One pattern, two counts",
+      "hi": "एक पैटर्न, दो गिनतियाँ"
+     },
+     "plain": {
+      "en": "In my own sentence: if two expressions both count the same tiles, they must be equal, and algebra shows they are by turning one into the other.",
+      "hi": "मेरे अपने वाक्य में: अगर दो व्यंजक वही टाइलें गिनते हैं, तो वे बराबर होने ही चाहिए, और बीजगणित एक को दूसरे में बदलकर यह दिखा देता है।"
+     },
+     "body": [
+      {
+       "en": "Way 1: four sides of n tiles, and the four corners are counted separately, so 4n + 4.",
+       "hi": "तरीक़ा 1: n टाइलों की चार भुजाएँ, और चारों कोने अलग, इसलिए 4n + 4।"
+      },
+      {
+       "en": "Way 2: the whole square is (n + 2) by (n + 2), and the n by n bed comes out of it, so (n + 2)² − n².",
+       "hi": "तरीक़ा 2: पूरा वर्ग (n + 2) गुणा (n + 2) है, और उसमें से n गुणा n हार निकलता है, इसलिए (n + 2)² − n²।"
+      },
+      {
+       "en": "Expanding way 2 gives n² + 4n + 4 − n², and the n² terms cancel, leaving 4n + 4. The two counts were the same all along.",
+       "hi": "तरीक़ा 2 खोलने पर n² + 4n + 4 − n² मिलता है, और n² कट जाते हैं, 4n + 4 बचता है। दोनों गिनतियाँ शुरू से एक ही थीं।"
+      },
+      {
+       "en": "The expression is worth more than any single count: with n = 40 the border is 4 × 40 + 4 = 164, found without drawing anything.",
+       "hi": "व्यंजक किसी एक गिनती से ज़्यादा काम का है: n = 40 पर किनारी 4 × 40 + 4 = 164, बिना कुछ बनाए।"
+      },
+      {
+       "en": "Testing one value checks the work but does not prove it; expanding one expression into the other proves it for every n.",
+       "hi": "एक मान जाँचना काम जाँचता है, साबित नहीं करता; एक व्यंजक को दूसरे में खोलना हर n के लिए साबित करता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A border of tiles round a growing bed",
+      "hi": "बढ़ते हार के चारों ओर टाइलों की किनारी"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"40\" width=\"64\" height=\"64\" rx=\"1.4\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"56\" width=\"32\" height=\"32\" rx=\"1.4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n2\" x=\"56\" y=\"122\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"c2\" x=\"56\" y=\"140\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"130\" y=\"40\" width=\"88\" height=\"88\" rx=\"1.4\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1.2\"/><rect x=\"148\" y=\"58\" width=\"52\" height=\"52\" rx=\"1.4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n3\" x=\"174\" y=\"144\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"c3\" x=\"174\" y=\"162\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><rect x=\"248\" y=\"40\" width=\"100\" height=\"100\" rx=\"1.4\" fill=\"#FBEDEA\" stroke=\"#B5533C\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"58\" width=\"64\" height=\"64\" rx=\"1.4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><text data-t=\"n4\" x=\"298\" y=\"156\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"c4\" x=\"298\" y=\"174\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"w1\" x=\"180\" y=\"196\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"w2\" x=\"180\" y=\"220\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"same\" x=\"180\" y=\"242\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "beds of 2, 3 and 4 tiles",
+       "hi": "2, 3 और 4 टाइलों के हार"
+      },
+      "n2": {
+       "en": "2 by 2 bed",
+       "hi": "2 गुणा 2 हार"
+      },
+      "c2": {
+       "en": "border 12",
+       "hi": "किनारी 12"
+      },
+      "n3": {
+       "en": "3 by 3 bed",
+       "hi": "3 गुणा 3 हार"
+      },
+      "c3": {
+       "en": "border 16",
+       "hi": "किनारी 16"
+      },
+      "n4": {
+       "en": "4 by 4 bed",
+       "hi": "4 गुणा 4 हार"
+      },
+      "c4": {
+       "en": "border 20",
+       "hi": "किनारी 20"
+      },
+      "w1": {
+       "en": "way 1: 4n + 4, generalise it",
+       "hi": "तरीक़ा 1: 4n + 4, व्यापक रूप"
+      },
+      "w2": {
+       "en": "way 2: (n + 2)² − n²",
+       "hi": "तरीक़ा 2: (n + 2)² − n²"
+      },
+      "same": {
+       "en": "equivalent expressions, one count",
+       "hi": "तुल्य व्यंजक, एक गिनती"
+      }
+     },
+     "caption": {
+      "en": "A bed of n by n blue tiles with a red border: 12 tiles for n = 2, 16 for n = 3, 20 for n = 4. Four sides of n tiles plus four corners gives 4n + 4, and the whole (n + 2) by (n + 2) square minus the bed gives the same.",
+      "hi": "n गुणा n नीली टाइलों का हार जिसके चारों ओर लाल किनारी है: n = 2 पर 12 टाइल, n = 3 पर 16, n = 4 पर 20। n टाइलों की चार भुजाएँ और चार कोने मिलकर 4n + 4 देते हैं, और पूरा (n + 2) गुणा (n + 2) वर्ग में से हार घटाने पर भी वही मिलता है।"
+     },
+     "alt": {
+      "en": "Three squares with blue centres and red borders, labelled with their bed size and border count, and the two expressions written below.",
+      "hi": "तीन वर्ग, नीले बीच और लाल किनारी के साथ, हार का आकार और किनारी की गिनती लिखी, और नीचे दोनों व्यंजक।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch06-border",
+     "before": {
+      "en": "Look at how the border grows from 12 to 16 to 20, then type the border for n = 10 and check it.",
+      "hi": "किनारी को 12 से 16 से 20 तक बढ़ते देखो, फिर n = 10 की किनारी लिखो और जाँचो।"
+     },
+     "after": {
+      "en": "Each step added 4 tiles, so the border for n = 10 is 44, and 4 × 10 + 4 gives the same. (10 + 2)² − 10² gives 144 − 100 = 44 as well.",
+      "hi": "हर कदम पर 4 टाइलें बढ़ीं, इसलिए n = 10 की किनारी 44 है, और 4 × 10 + 4 भी वही देता है। (10 + 2)² − 10² से 144 − 100 = 44 भी मिलता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the number of border tiles for n = 6, two ways.",
+      "hi": "n = 6 के लिए किनारी की टाइलें दो तरीक़ों से निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Way 1: 4n + 4 = 4 × 6 + 4 = 28.",
+       "hi": "तरीक़ा 1: 4n + 4 = 4 × 6 + 4 = 28।"
+      },
+      {
+       "en": "Way 2: (6 + 2)² − 6² = 64 − 36 = 28.",
+       "hi": "तरीक़ा 2: (6 + 2)² − 6² = 64 − 36 = 28।"
+      },
+      {
+       "en": "Both give 28, which is why the two expressions must be equal.",
+       "hi": "दोनों 28 देते हैं, इसीलिए दोनों व्यंजक बराबर होने ही चाहिए।"
+      }
+     ],
+     "answer": {
+      "en": "28 border tiles, by either way.",
+      "hi": "किसी भी तरीक़े से 28 किनारी टाइलें।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the same figure with a double border, two tiles wide.",
+       "hi": "अब वही आकृति दोहरी किनारी के साथ, दो टाइल चौड़ी।"
+      },
+      "shown": [
+       {
+        "en": "(n + 4)² − n² = 8n + 16",
+        "hi": "(n + 4)² − n² = 8n + 16"
+       },
+       {
+        "en": "8n + 4, doubling only the sides",
+        "hi": "8n + 4, सिर्फ़ भुजाएँ दोगुनी"
+       },
+       {
+        "en": "4n + 16, keeping the corners once",
+        "hi": "4n + 16, कोने एक बार"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c06-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A double border two tiles wide adds which expression?",
+        "hi": "दो टाइल चौड़ी दोहरी किनारी कौन-सा व्यंजक जोड़ती है?"
+       },
+       "options": [
+        {
+         "en": "8n + 4, doubling the sides only",
+         "hi": "8n + 4, सिर्फ़ भुजाएँ दोगुनी"
+        },
+        {
+         "en": "4n + 16, counting the corners once",
+         "hi": "4n + 16, कोने एक बार"
+        },
+        {
+         "en": "16n, multiplying everything",
+         "hi": "16n, सब गुणा करके"
+        },
+        {
+         "en": "8n + 16",
+         "hi": "8n + 16"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The corners grow with the border.",
+         "hi": "कोने किनारी के साथ बढ़ते हैं।"
+        },
+        {
+         "en": "The sides double as well.",
+         "hi": "भुजाएँ भी दोगुनी होती हैं।"
+        },
+        {
+         "en": "Nothing multiplies to 16n.",
+         "hi": "कुछ भी 16n नहीं बनता।"
+        },
+        {
+         "en": "Right: (n + 4)² − n².",
+         "hi": "सही: (n + 4)² − n²।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c06-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many tiles does a border of width one have for n = 9?",
+       "hi": "एक टाइल चौड़ी किनारी में n = 9 के लिए कितनी टाइलें हैं?"
+      },
+      "options": [
+       {
+        "en": "36, taking only the sides",
+        "hi": "36, सिर्फ़ भुजाएँ लेकर"
+       },
+       {
+        "en": "44, adding two corners twice",
+        "hi": "44, दो कोने दो बार"
+       },
+       {
+        "en": "81, squaring the bed",
+        "hi": "81, हार का वर्ग"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The four corners are missing.",
+        "hi": "चारों कोने छूट गए।"
+       },
+       {
+        "en": "Each corner counts once.",
+        "hi": "हर कोना एक बार गिनता है।"
+       },
+       {
+        "en": "81 is the bed, not the border.",
+        "hi": "81 हार है, किनारी नहीं।"
+       },
+       {
+        "en": "Right: 4 × 9 + 4.",
+        "hi": "सही: 4 × 9 + 4।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Four sides of n, then the four corners on their own.",
+      "hi": "n की चार भुजाएँ, फिर अलग से चारों कोने।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two different expressions for one pattern mean one of the counts is wrong.",
+      "hi": "एक पैटर्न के दो अलग व्यंजक मतलब एक गिनती ग़लत है।"
+     },
+     "right": {
+      "en": "Both can be right: they count the same tiles in different groups, so the expressions are equal.",
+      "hi": "दोनों सही हो सकते हैं: वे वही टाइलें अलग समूहों में गिनते हैं, इसलिए व्यंजक बराबर हैं।"
+     },
+     "why": {
+      "en": "4n + 4 and (n + 2)² − n² look nothing alike, yet at n = 5 both give 24. Algebra shows why: expanding the second gives n² + 4n + 4 − n², and the squares cancel. A difference in form is not a difference in value.",
+      "hi": "4n + 4 और (n + 2)² − n² दिखने में अलग हैं, फिर भी n = 5 पर दोनों 24 देते हैं। बीजगणित कारण बताता है: दूसरा खोलने पर n² + 4n + 4 − n² मिलता है, और वर्ग कट जाते हैं। रूप का अंतर मान का अंतर नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One pattern counted two ways gives two equal expressions.",
+       "hi": "एक पैटर्न दो तरह गिनने पर दो बराबर व्यंजक मिलते हैं।"
+      },
+      {
+       "en": "4n + 4 and (n + 2)² − n² are the same expression in different clothes.",
+       "hi": "4n + 4 और (n + 2)² − n² एक ही व्यंजक के दो रूप हैं।"
+      },
+      {
+       "en": "Expanding proves two expressions equal; one test value only checks.",
+       "hi": "खोलना बराबरी साबित करता है; एक मान सिर्फ़ जाँचता है।"
+      },
+      {
+       "en": "An expression answers the question for every size at once.",
+       "hi": "व्यंजक हर आकार का जवाब एक साथ देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can two ways of counting give the same number, and how do you write the count for any square?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: गिनने के दो तरीक़े एक ही संख्या कैसे देते हैं, और किसी भी वर्ग के लिए गिनती कैसे लिखोगे?"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Close the chapter: the shopkeeper's 99 × 6 and the mason's x² + 16 are the same property used two ways. The shopkeeper split 99 into 100 − 1 and kept every part, so his answer was short and right. The mason dropped the two strips of the courtyard, so his answer was short and wrong. Distributing every part to every part is the whole rule, and one small number put into both sides catches the day it is not done.",
+      "hi": "अध्याय बंद करो: दुकानदार का 99 × 6 और राजमिस्त्री का x² + 16 एक ही गुण के दो इस्तेमाल हैं। दुकानदार ने 99 को 100 − 1 में तोड़ा और हर हिस्सा रखा, इसलिए उसका जवाब छोटा और सही था। राजमिस्त्री ने आँगन की दो पट्टियाँ छोड़ दीं, इसलिए उसका जवाब छोटा और ग़लत था। हर हिस्से को हर हिस्से से बाँटना ही पूरा नियम है, और दोनों पक्षों में एक छोटी संख्या रखना उस दिन पकड़ लेता है जब ऐसा नहीं हुआ।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c06-t04-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the border for n = 7?",
+       "hi": "n = 7 के लिए किनारी कितनी है?"
+      },
+      "options": [
+       {
+        "en": "28, taking the sides only",
+        "hi": "28, सिर्फ़ भुजाएँ लेकर"
+       },
+       {
+        "en": "35, multiplying by five",
+        "hi": "35, पाँच से गुणा करके"
+       },
+       {
+        "en": "49, squaring the bed",
+        "hi": "49, हार का वर्ग"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The four corners are missing.",
+        "hi": "चारों कोने छूटे।"
+       },
+       {
+        "en": "Nothing gives five sides.",
+        "hi": "पाँच भुजाएँ नहीं होतीं।"
+       },
+       {
+        "en": "49 is the bed itself.",
+        "hi": "49 हार ख़ुद है।"
+       },
+       {
+        "en": "Right: 4 × 7 + 4.",
+        "hi": "सही: 4 × 7 + 4।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which expression equals 4n + 4?",
+       "hi": "कौन-सा व्यंजक 4n + 4 के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "(n + 1)² − n², a one-tile ring",
+        "hi": "(n + 1)² − n², एक टाइल का छल्ला"
+       },
+       {
+        "en": "4(n + 4), four times the sum",
+        "hi": "4(n + 4), योग का चार गुना"
+       },
+       {
+        "en": "n² + 4, adding four tiles",
+        "hi": "n² + 4, चार टाइल जोड़कर"
+       },
+       {
+        "en": "(n + 2)² − n²",
+        "hi": "(n + 2)² − n²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That gives 2n + 1.",
+        "hi": "उससे 2n + 1 मिलता है।"
+       },
+       {
+        "en": "That gives 4n + 16.",
+        "hi": "उससे 4n + 16 मिलता है।"
+       },
+       {
+        "en": "The bed's area is not the border.",
+        "hi": "हार का क्षेत्रफल किनारी नहीं।"
+       },
+       {
+        "en": "Right: it expands to 4n + 4.",
+        "hi": "सही: खोलने पर 4n + 4 मिलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does an expression for a pattern do that a count cannot?",
+       "hi": "पैटर्न का व्यंजक गिनती से ज़्यादा क्या करता है?"
+      },
+      "options": [
+       {
+        "en": "gives a smaller number than before",
+        "hi": "पहले से छोटी संख्या ही देता है"
+       },
+       {
+        "en": "removes the need for tiles",
+        "hi": "टाइलों की ज़रूरत हटा देता है ही"
+       },
+       {
+        "en": "proves the picture is drawn right",
+        "hi": "चित्र सही बना है यह साबित करता है"
+       },
+       {
+        "en": "answers every size at once",
+        "hi": "हर आकार का जवाब एक साथ देता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It gives the same numbers, for any n.",
+        "hi": "वह वही संख्याएँ देता है, किसी भी n के लिए।"
+       },
+       {
+        "en": "The tiles are still there.",
+        "hi": "टाइलें तो रहती हैं।"
+       },
+       {
+        "en": "It answers about counts, not drawings.",
+        "hi": "वह गिनती का जवाब देता है, चित्र का नहीं।"
+       },
+       {
+        "en": "Right: one rule covers every n.",
+        "hi": "सही: एक नियम हर n पर लागू।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "At n = 3 the two expressions both give 16. What does that show?",
+       "hi": "n = 3 पर दोनों व्यंजक 16 देते हैं। यह क्या दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "they are equal for every n",
+        "hi": "वे हर n पर बराबर रहते हैं"
+       },
+       {
+        "en": "one of them must be wrong",
+        "hi": "उनमें से एक ज़रूर ग़लत है"
+       },
+       {
+        "en": "n must have been 3 all along",
+        "hi": "n को 3 ही होना ज़रूरी है"
+       },
+       {
+        "en": "they agree at that value",
+        "hi": "उस मान पर वे मिलते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Equality for every n needs the algebra.",
+        "hi": "हर n पर बराबरी के लिए बीजगणित चाहिए।"
+       },
+       {
+        "en": "Both are right.",
+        "hi": "दोनों सही हैं।"
+       },
+       {
+        "en": "Nothing forces n to be 3.",
+        "hi": "n का 3 होना ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right: one value checks, it does not prove.",
+        "hi": "सही: एक मान जाँचता है, साबित नहीं करता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A one-tile border round an n by n bed, counted as the whole square minus the bed, is which expression?",
+       "hi": "n गुणा n हार के चारों ओर एक टाइल की किनारी, पूरा वर्ग में से हार घटाकर, कौन-सा व्यंजक है?"
+      },
+      "options": [
+       {
+        "en": "(n + 1)² − n², a one-step ring",
+        "hi": "(n + 1)² − n², एक कदम का छल्ला"
+       },
+       {
+        "en": "n² − (n − 2)², taking it inside",
+        "hi": "n² − (n − 2)², अंदर से लेकर"
+       },
+       {
+        "en": "(n + 2)² + n², adding both",
+        "hi": "(n + 2)² + n², दोनों जोड़कर"
+       },
+       {
+        "en": "(n + 2)² − n²",
+        "hi": "(n + 2)² − n²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One step each side means two in all.",
+        "hi": "हर ओर एक, यानी कुल दो।"
+       },
+       {
+        "en": "The bed is inside the square.",
+        "hi": "हार वर्ग के अंदर है।"
+       },
+       {
+        "en": "Adding would count the bed twice.",
+        "hi": "जोड़ने से हार दो बार गिना जाएगा।"
+       },
+       {
+        "en": "Right: the border adds one tile on each side.",
+        "hi": "सही: किनारी हर ओर एक टाइल जोड़ती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How does the border change when n goes up by 1?",
+       "hi": "n एक बढ़ने पर किनारी कैसे बदलती है?"
+      },
+      "options": [
+       {
+        "en": "it grows by 1",
+        "hi": "वह 1 बढ़ती है"
+       },
+       {
+        "en": "it doubles each time",
+        "hi": "वह दोगुनी होती है"
+       },
+       {
+        "en": "it stays the same",
+        "hi": "वह वही रहती है"
+       },
+       {
+        "en": "it grows by 4",
+        "hi": "वह 4 बढ़ती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One more tile on each side is four.",
+        "hi": "हर ओर एक टाइल, यानी चार।"
+       },
+       {
+        "en": "The border grows steadily, not by doubling.",
+        "hi": "किनारी एक-समान बढ़ती है, दोगुनी नहीं।"
+       },
+       {
+        "en": "It grows with every step.",
+        "hi": "वह हर कदम पर बढ़ती है।"
+       },
+       {
+        "en": "Right: 4n + 4 goes to 4n + 8.",
+        "hi": "सही: 4n + 4 से 4n + 8।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pair are equivalent expressions?",
+       "hi": "कौन-सा जोड़ा तुल्य व्यंजक है?"
+      },
+      "options": [
+       {
+        "en": "3n + 3 and 3n + 1, one term short",
+        "hi": "3n + 3 और 3n + 1, एक पद कम"
+       },
+       {
+        "en": "3n + 3 and 6n, doubling",
+        "hi": "3n + 3 और 6n, दोगुना"
+       },
+       {
+        "en": "3n + 3 and n + 3, one n short",
+        "hi": "3n + 3 और n + 3, एक n कम"
+       },
+       {
+        "en": "3n + 3 and 3(n + 1)",
+        "hi": "3n + 3 और 3(n + 1)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 1 never got the 3.",
+        "hi": "1 को 3 नहीं मिला।"
+       },
+       {
+        "en": "That doubles n without reason.",
+        "hi": "वह n को बिना कारण दोगुना करता है।"
+       },
+       {
+        "en": "Two of the three n are missing.",
+        "hi": "तीन में से दो n छूट गए।"
+       },
+       {
+        "en": "Right: the 3 multiplies both terms.",
+        "hi": "सही: 3 दोनों पदों से गुणा होता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c06-t04-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A border one tile wide needs 100 tiles. What is n?",
+       "hi": "एक टाइल चौड़ी किनारी में 100 टाइलें लगीं। n क्या है?"
+      },
+      "options": [
+       {
+        "en": "25, taking a quarter",
+        "hi": "25, चौथाई लेकर"
+       },
+       {
+        "en": "20, taking off four",
+        "hi": "20, चार घटाकर"
+       },
+       {
+        "en": "96, taking off four",
+        "hi": "96, चार घटाकर"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The four corners come off first.",
+        "hi": "पहले चार कोने घटते हैं।"
+       },
+       {
+        "en": "The corners are added, not taken off.",
+        "hi": "कोने जुड़ते हैं, घटते नहीं।"
+       },
+       {
+        "en": "That leaves the sides, not n.",
+        "hi": "उससे भुजाएँ बचती हैं, n नहीं।"
+       },
+       {
+        "en": "Right: 4n + 4 = 100, so n = 24.",
+        "hi": "सही: 4n + 4 = 100, इसलिए n = 24।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h1c06-test-q01",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (x + 6)(x + 2)?",
+     "hi": "(x + 6)(x + 2) क्या है?"
+    },
+    "options": [
+     {
+      "en": "x² + 12x + 8",
+      "hi": "x² + 12x + 8"
+     },
+     {
+      "en": "x² + 8x + 8, 6 + 2",
+      "hi": "x² + 8x + 8, 6 + 2"
+     },
+     {
+      "en": "x² + 12, dropping the x terms",
+      "hi": "x² + 12, x पद छोड़कर"
+     },
+     {
+      "en": "x² + 8x + 12",
+      "hi": "x² + 8x + 12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The 12 and the 8 have swapped.",
+      "hi": "12 और 8 बदल गए।"
+     },
+     {
+      "en": "The constant is 6 × 2 = 12.",
+      "hi": "अचर 6 × 2 = 12 है।"
+     },
+     {
+      "en": "Both x terms are needed.",
+      "hi": "दोनों x पद चाहिए।"
+     },
+     {
+      "en": "Right: x² + 2x + 6x + 12.",
+      "hi": "सही: x² + 2x + 6x + 12।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 99 × 7?",
+     "hi": "99 × 7 कितना है?"
+    },
+    "options": [
+     {
+      "en": "693",
+      "hi": "693"
+     },
+     {
+      "en": "700, taking 100 × 7",
+      "hi": "700, 100 × 7 लेकर"
+     },
+     {
+      "en": "686, taking off two sevens",
+      "hi": "686, दो 7 हटाकर"
+     },
+     {
+      "en": "707, adding a seven",
+      "hi": "707, एक 7 जोड़कर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 700 − 7.",
+      "hi": "सही: 700 − 7।"
+     },
+     {
+      "en": "The 1 has to come off.",
+      "hi": "1 घटाना है।"
+     },
+     {
+      "en": "99 is one below 100, not two.",
+      "hi": "99, 100 से एक नीचे है, दो नहीं।"
+     },
+     {
+      "en": "The 1 is taken away, not added.",
+      "hi": "1 घटाना है, जोड़ना नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q03",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (x + 7)²?",
+     "hi": "(x + 7)² क्या है?"
+    },
+    "options": [
+     {
+      "en": "x² + 14x + 49",
+      "hi": "x² + 14x + 49"
+     },
+     {
+      "en": "x² + 49, squaring both parts",
+      "hi": "x² + 49, दोनों का वर्ग"
+     },
+     {
+      "en": "x² + 7x + 49, one strip",
+      "hi": "x² + 7x + 49, एक पट्टी"
+     },
+     {
+      "en": "x² + 14x + 14",
+      "hi": "x² + 14x + 14"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: a² + 2ab + b².",
+      "hi": "सही: a² + 2ab + b²।"
+     },
+     {
+      "en": "The two strips are missing.",
+      "hi": "दो पट्टियाँ छूट गईं।"
+     },
+     {
+      "en": "The middle term is 2 × 7 × x.",
+      "hi": "बीच का पद 2 × 7 × x है।"
+     },
+     {
+      "en": "Seven squared is 49.",
+      "hi": "सात का वर्ग 49 है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q04",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 41 × 39?",
+     "hi": "41 × 39 कितना है?"
+    },
+    "options": [
+     {
+      "en": "1599",
+      "hi": "1599"
+     },
+     {
+      "en": "1600, ignoring the difference",
+      "hi": "1600, अंतर छोड़कर"
+     },
+     {
+      "en": "1580, taking off twenty",
+      "hi": "1580, बीस घटाकर"
+     },
+     {
+      "en": "1681, squaring the larger",
+      "hi": "1681, बड़ी संख्या का वर्ग"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 40² − 1².",
+      "hi": "सही: 40² − 1²।"
+     },
+     {
+      "en": "The one has to come off.",
+      "hi": "एक घटाना है।"
+     },
+     {
+      "en": "Only 1² is taken away.",
+      "hi": "सिर्फ़ 1² घटता है।"
+     },
+     {
+      "en": "That is 41², a square not a product.",
+      "hi": "वह 41² है, वर्ग, गुणनफल नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q05",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which statement is wrong?",
+     "hi": "कौन-सा कथन ग़लत है?"
+    },
+    "options": [
+     {
+      "en": "(a + b)² = a² + b²",
+      "hi": "(a + b)² = a² + b²"
+     },
+     {
+      "en": "(a + b)(a − b) = a² − b²",
+      "hi": "(a + b)(a − b) = a² − b²"
+     },
+     {
+      "en": "(x + 2)(x + 3) = x² + 5x + 6",
+      "hi": "(x + 2)(x + 3) = x² + 5x + 6"
+     },
+     {
+      "en": "−(p − q) = −p + q, both flipped",
+      "hi": "−(p − q) = −p + q, दोनों पलटे"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the strips 2ab are missing.",
+      "hi": "सही: 2ab पट्टियाँ छूट गईं।"
+     },
+     {
+      "en": "The strips cancel there.",
+      "hi": "वहाँ पट्टियाँ कट जाती हैं।"
+     },
+     {
+      "en": "Four products, correctly added.",
+      "hi": "चार गुणनफल, सही जोड़े।"
+     },
+     {
+      "en": "The minus reaches both terms.",
+      "hi": "ऋण दोनों पदों तक पहुँचता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q06",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (3x)(4x)?",
+     "hi": "(3x)(4x) क्या है?"
+    },
+    "options": [
+     {
+      "en": "12x²",
+      "hi": "12x²"
+     },
+     {
+      "en": "12x, adding the powers",
+      "hi": "12x, घातें जोड़कर"
+     },
+     {
+      "en": "7x², adding the numbers",
+      "hi": "7x², संख्याएँ जोड़कर"
+     },
+     {
+      "en": "12x³, multiplying the powers",
+      "hi": "12x³, घातें गुणा करके"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 3 × 4 and x × x.",
+      "hi": "सही: 3 × 4 और x × x।"
+     },
+     {
+      "en": "x times x gives x².",
+      "hi": "x गुणा x से x² मिलता है।"
+     },
+     {
+      "en": "The numbers multiply.",
+      "hi": "संख्याएँ गुणा होती हैं।"
+     },
+     {
+      "en": "Powers add when terms multiply.",
+      "hi": "गुणा में घातें जुड़ती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q07",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which identity suits 98 × 102 best?",
+     "hi": "98 × 102 के लिए कौन-सी सर्वसमिका सबसे अच्छी है?"
+    },
+    "options": [
+     {
+      "en": "(100 + 2)(100 − 2)",
+      "hi": "(100 + 2)(100 − 2)"
+     },
+     {
+      "en": "(98 + 2)², squaring the sum",
+      "hi": "(98 + 2)², योग का वर्ग"
+     },
+     {
+      "en": "(100 + 98)², adding the two",
+      "hi": "(100 + 98)², दोनों जोड़कर"
+     },
+     {
+      "en": "(100 − 2)², squaring the small",
+      "hi": "(100 − 2)², छोटी का वर्ग"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 100² − 2².",
+      "hi": "सही: 100² − 2²।"
+     },
+     {
+      "en": "That is 100², not the product.",
+      "hi": "वह 100² है, गुणनफल नहीं।"
+     },
+     {
+      "en": "That squares the wrong number.",
+      "hi": "वह ग़लत संख्या का वर्ग है।"
+     },
+     {
+      "en": "That is 98² alone.",
+      "hi": "वह अकेला 98² है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q08",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A border of 4n + 4 tiles is needed. How many for n = 12?",
+     "hi": "4n + 4 टाइलों की किनारी चाहिए। n = 12 पर कितनी?"
+    },
+    "options": [
+     {
+      "en": "52",
+      "hi": "52"
+     },
+     {
+      "en": "48, taking the sides only",
+      "hi": "48, सिर्फ़ भुजाएँ लेकर"
+     },
+     {
+      "en": "56, adding two corners twice",
+      "hi": "56, दो कोने दो बार"
+     },
+     {
+      "en": "144, squaring the bed",
+      "hi": "144, हार का वर्ग"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 48 + 4.",
+      "hi": "सही: 48 + 4।"
+     },
+     {
+      "en": "The four corners are missing.",
+      "hi": "चारों कोने छूटे।"
+     },
+     {
+      "en": "Each corner counts once.",
+      "hi": "हर कोना एक बार।"
+     },
+     {
+      "en": "144 is the bed.",
+      "hi": "144 हार है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q09",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which pair are equivalent expressions?",
+     "hi": "कौन-सा जोड़ा तुल्य व्यंजक है?"
+    },
+    "options": [
+     {
+      "en": "4n + 4 and (n + 2)² − n²",
+      "hi": "4n + 4 और (n + 2)² − n²"
+     },
+     {
+      "en": "4n + 4 and (n + 1)² − n², a one-step ring",
+      "hi": "4n + 4 और (n + 1)² − n², एक कदम का छल्ला"
+     },
+     {
+      "en": "4n + 4 and 4(n + 4), four times the sum",
+      "hi": "4n + 4 और 4(n + 4), योग का चार गुना"
+     },
+     {
+      "en": "4n + 4 and n² + 4, four tiles added",
+      "hi": "4n + 4 और n² + 4, चार टाइल जोड़कर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it expands to 4n + 4.",
+      "hi": "सही: खोलने पर 4n + 4।"
+     },
+     {
+      "en": "That gives 2n + 1.",
+      "hi": "उससे 2n + 1 मिलता है।"
+     },
+     {
+      "en": "That gives 4n + 16.",
+      "hi": "उससे 4n + 16 मिलता है।"
+     },
+     {
+      "en": "The bed's area is not the border.",
+      "hi": "हार का क्षेत्रफल किनारी नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q10",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (x − 4)²?",
+     "hi": "(x − 4)² क्या है?"
+    },
+    "options": [
+     {
+      "en": "x² − 8x + 16",
+      "hi": "x² − 8x + 16"
+     },
+     {
+      "en": "x² − 16, squaring each part",
+      "hi": "x² − 16, हर हिस्से का वर्ग"
+     },
+     {
+      "en": "x² − 8x − 16",
+      "hi": "x² − 8x − 16"
+     },
+     {
+      "en": "x² + 8x + 16, flipping the sign",
+      "hi": "x² + 8x + 16, चिह्न पलटकर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: a² − 2ab + b².",
+      "hi": "सही: a² − 2ab + b²।"
+     },
+     {
+      "en": "The two strips are missing.",
+      "hi": "दो पट्टियाँ छूट गईं।"
+     },
+     {
+      "en": "Minus four squared is plus sixteen.",
+      "hi": "ऋण चार का वर्ग धन सोलह है।"
+     },
+     {
+      "en": "Only the middle term takes the minus.",
+      "hi": "ऋण सिर्फ़ बीच के पद पर।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q11",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which product needs the identity a² − b²?",
+     "hi": "किस गुणनफल में a² − b² की सर्वसमिका चाहिए?"
+    },
+    "options": [
+     {
+      "en": "73 × 67",
+      "hi": "73 × 67"
+     },
+     {
+      "en": "73 × 73, a square",
+      "hi": "73 × 73, एक वर्ग"
+     },
+     {
+      "en": "67 × 67, a square",
+      "hi": "67 × 67, एक वर्ग"
+     },
+     {
+      "en": "73 + 67, a sum",
+      "hi": "73 + 67, एक जोड़"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 70² − 3².",
+      "hi": "सही: 70² − 3²।"
+     },
+     {
+      "en": "A square needs (a + b)².",
+      "hi": "वर्ग में (a + b)² चाहिए।"
+     },
+     {
+      "en": "A square needs (a − b)².",
+      "hi": "वर्ग में (a − b)² चाहिए।"
+     },
+     {
+      "en": "There is no product to expand.",
+      "hi": "यहाँ खोलने के लिए गुणनफल नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 25 × 24?",
+     "hi": "25 × 24 कितना है?"
+    },
+    "options": [
+     {
+      "en": "600",
+      "hi": "600"
+     },
+     {
+      "en": "500, taking 25 × 20",
+      "hi": "500, 25 × 20 लेकर"
+     },
+     {
+      "en": "625, squaring 25",
+      "hi": "625, 25 का वर्ग"
+     },
+     {
+      "en": "650, rounding up",
+      "hi": "650, गोल करके"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 100 × 6, since 25 × 4 = 100.",
+      "hi": "सही: 100 × 6, क्योंकि 25 × 4 = 100।"
+     },
+     {
+      "en": "The four is left out.",
+      "hi": "चार छूट गया।"
+     },
+     {
+      "en": "That is 25², a different product.",
+      "hi": "वह 25² है, दूसरा गुणनफल।"
+     },
+     {
+      "en": "Nothing rounds here.",
+      "hi": "यहाँ कोई गोलाई नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q13",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why can substitution show a statement is wrong but never right?",
+     "hi": "प्रतिस्थापन कथन को ग़लत क्यों दिखा सकता है, सही कभी नहीं?"
+    },
+    "options": [
+     {
+      "en": "one failure kills the claim",
+      "hi": "एक फ़ेल दावा मार देता है"
+     },
+     {
+      "en": "numbers are too small to test",
+      "hi": "संख्याएँ जाँच के लिए छोटी हैं"
+     },
+     {
+      "en": "letters change value each time",
+      "hi": "अक्षर हर बार मान बदलते हैं"
+     },
+     {
+      "en": "substitution is only a guess",
+      "hi": "प्रतिस्थापन सिर्फ़ अनुमान है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: passing many values proves nothing.",
+      "hi": "सही: कई मान पास होना कुछ साबित नहीं करता।"
+     },
+     {
+      "en": "Size is not the obstacle.",
+      "hi": "आकार रुकावट नहीं।"
+     },
+     {
+      "en": "A letter keeps one value in one test.",
+      "hi": "एक जाँच में अक्षर का एक ही मान।"
+     },
+     {
+      "en": "It is exact, not a guess.",
+      "hi": "वह अनुमान नहीं, ठीक गणना है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q14",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (x + 2)(x − 2) when x = 10?",
+     "hi": "x = 10 पर (x + 2)(x − 2) क्या है?"
+    },
+    "options": [
+     {
+      "en": "96",
+      "hi": "96"
+     },
+     {
+      "en": "104, adding the squares",
+      "hi": "104, वर्ग जोड़कर"
+     },
+     {
+      "en": "100, dropping the 4",
+      "hi": "100, 4 छोड़कर"
+     },
+     {
+      "en": "80, taking the strips",
+      "hi": "80, पट्टियाँ लेकर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 12 × 8.",
+      "hi": "सही: 12 × 8।"
+     },
+     {
+      "en": "The squares are subtracted.",
+      "hi": "वर्ग घटते हैं।"
+     },
+     {
+      "en": "The 4 has to come off.",
+      "hi": "4 घटाना है।"
+     },
+     {
+      "en": "Nothing cancels to 80.",
+      "hi": "कटकर 80 नहीं बचता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q15",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A pupil writes 5(x + 3) = 5x + 3. What is missing?",
+     "hi": "एक विद्यार्थी 5(x + 3) = 5x + 3 लिखता है। क्या छूटा?"
+    },
+    "options": [
+     {
+      "en": "the 5 never reached the 3",
+      "hi": "5, 3 तक पहुँचा ही नहीं"
+     },
+     {
+      "en": "a minus sign on the 3 alone",
+      "hi": "3 पर ऋण चिह्न लगाना था"
+     },
+     {
+      "en": "a square sitting on the x",
+      "hi": "x पर वर्ग लगाना चाहिए था"
+     },
+     {
+      "en": "nothing, the line is right",
+      "hi": "कुछ नहीं, पंक्ति सही है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it should be 5x + 15.",
+      "hi": "सही: 5x + 15 होना चाहिए।"
+     },
+     {
+      "en": "Nothing is subtracted here.",
+      "hi": "यहाँ कुछ घटता नहीं।"
+     },
+     {
+      "en": "No square appears in this product.",
+      "hi": "इस गुणनफल में वर्ग नहीं।"
+     },
+     {
+      "en": "At x = 1 the sides give 20 and 8.",
+      "hi": "x = 1 पर पक्ष 20 और 8 हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-q16",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which product is the same as 60² − 4?",
+     "hi": "कौन-सा गुणनफल 60² − 4 के बराबर है?"
+    },
+    "options": [
+     {
+      "en": "62 × 58",
+      "hi": "62 × 58"
+     },
+     {
+      "en": "64 × 56, four apart",
+      "hi": "64 × 56, चार का अंतर"
+     },
+     {
+      "en": "60 × 4, taking the four",
+      "hi": "60 × 4, चार लेकर"
+     },
+     {
+      "en": "62 + 58, adding the two",
+      "hi": "62 + 58, दोनों जोड़कर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: (60 + 2)(60 − 2).",
+      "hi": "सही: (60 + 2)(60 − 2)।"
+     },
+     {
+      "en": "Those are four either side, so 60² − 16.",
+      "hi": "वे चार-चार दूर हैं, इसलिए 60² − 16।"
+     },
+     {
+      "en": "That is not a difference of squares.",
+      "hi": "वह वर्गों का अंतर नहीं।"
+     },
+     {
+      "en": "A sum is not a product.",
+      "hi": "जोड़ गुणनफल नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A gardener has a square bed of n by n tiles and rings it with one line of red tiles. For n = 3 she counts 16 red tiles by going round the sides, and her son counts 25 − 9.",
+     "hi": "एक माली के पास n गुणा n टाइलों का वर्गाकार हार है और वह उसके चारों ओर लाल टाइलों की एक कतार लगाता है। n = 3 पर वह भुजाओं के चारों ओर घूमकर 16 लाल टाइलें गिनता है, और उसका बेटा 25 − 9 गिनता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the mother's count give as an expression?",
+       "hi": "माँ की गिनती व्यंजक के रूप में क्या देती है?"
+      },
+      "options": [
+       {
+        "en": "4n + 4",
+        "hi": "4n + 4"
+       },
+       {
+        "en": "4n, the four sides alone",
+        "hi": "4n, सिर्फ़ चार भुजाएँ"
+       },
+       {
+        "en": "n + 4, one side and corners",
+        "hi": "n + 4, एक भुजा और कोने"
+       },
+       {
+        "en": "4n − 4, corners taken off",
+        "hi": "4n − 4, कोने घटाकर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: four sides and four corners.",
+        "hi": "सही: चार भुजाएँ और चार कोने।"
+       },
+       {
+        "en": "The corners are not counted.",
+        "hi": "कोने गिने ही नहीं गए।"
+       },
+       {
+        "en": "All four sides are counted.",
+        "hi": "चारों भुजाएँ गिनी गईं।"
+       },
+       {
+        "en": "The corners are added, not taken off.",
+        "hi": "कोने जुड़ते हैं, घटते नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does the son's count give as an expression?",
+       "hi": "बेटे की गिनती व्यंजक के रूप में क्या देती है?"
+      },
+      "options": [
+       {
+        "en": "(n + 2)² − n²",
+        "hi": "(n + 2)² − n²"
+       },
+       {
+        "en": "(n + 1)² − n², a one-step ring",
+        "hi": "(n + 1)² − n², एक कदम का छल्ला"
+       },
+       {
+        "en": "n² − (n − 2)², taking it inside",
+        "hi": "n² − (n − 2)², अंदर से लेकर"
+       },
+       {
+        "en": "(n + 2)² + n², adding both",
+        "hi": "(n + 2)² + n², दोनों जोड़कर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the border adds one tile on each side.",
+        "hi": "सही: किनारी हर ओर एक टाइल जोड़ती है।"
+       },
+       {
+        "en": "One tile each side means two in all.",
+        "hi": "हर ओर एक, यानी कुल दो।"
+       },
+       {
+        "en": "The bed is inside the square.",
+        "hi": "हार वर्ग के अंदर है।"
+       },
+       {
+        "en": "Adding would count the bed twice.",
+        "hi": "जोड़ने से हार दो बार गिना जाएगा।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Do the two counts always agree?",
+       "hi": "क्या दोनों गिनतियाँ हमेशा मिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "yes, both expand to 4n + 4",
+        "hi": "हाँ, दोनों 4n + 4 बनते हैं"
+       },
+       {
+        "en": "no, they agree only at n = 3",
+        "hi": "नहीं, वे सिर्फ़ n = 3 पर मिलती हैं"
+       },
+       {
+        "en": "no, the son's is always larger",
+        "hi": "नहीं, बेटे की हमेशा बड़ी है"
+       },
+       {
+        "en": "yes, but only for even n",
+        "hi": "हाँ, पर सिर्फ़ सम n पर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: n² + 4n + 4 − n² leaves 4n + 4.",
+        "hi": "सही: n² + 4n + 4 − n² से 4n + 4 बचता है।"
+       },
+       {
+        "en": "One value agreeing is a check, not the rule.",
+        "hi": "एक मान मिलना जाँच है, नियम नहीं।"
+       },
+       {
+        "en": "Both count the same tiles.",
+        "hi": "दोनों वही टाइलें गिनते हैं।"
+       },
+       {
+        "en": "Nothing here depends on parity.",
+        "hi": "यहाँ कुछ सम-विषम पर निर्भर नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A pupil's notebook has three lines: (x + 3)² = x² + 9, 4a + 5a² = 9a³, and (x + 5)(x − 5) = x² − 25.",
+     "hi": "एक विद्यार्थी की कॉपी में तीन पंक्तियाँ हैं: (x + 3)² = x² + 9, 4a + 5a² = 9a³, और (x + 5)(x − 5) = x² − 25।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which line is right?",
+       "hi": "कौन-सी पंक्ति सही है?"
+      },
+      "options": [
+       {
+        "en": "(x + 5)(x − 5) = x² − 25",
+        "hi": "(x + 5)(x − 5) = x² − 25"
+       },
+       {
+        "en": "(x + 3)² = x² + 9, the square",
+        "hi": "(x + 3)² = x² + 9, वर्ग"
+       },
+       {
+        "en": "4a + 5a² = 9a³, the sum",
+        "hi": "4a + 5a² = 9a³, जोड़"
+       },
+       {
+        "en": "all three of them are right",
+        "hi": "तीनों सही हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the strips cancel here.",
+        "hi": "सही: यहाँ पट्टियाँ कट जाती हैं।"
+       },
+       {
+        "en": "The 6x from the strips is missing.",
+        "hi": "पट्टियों का 6x छूट गया।"
+       },
+       {
+        "en": "Unlike terms cannot be added.",
+        "hi": "असमान पद नहीं जुड़ते।"
+       },
+       {
+        "en": "Two of the three fail a test.",
+        "hi": "तीन में से दो जाँच में फ़ेल हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What kind of mistake is 4a + 5a² = 9a³?",
+       "hi": "4a + 5a² = 9a³ किस तरह की ग़लती है?"
+      },
+      "options": [
+       {
+        "en": "unlike terms added",
+        "hi": "असमान पद जोड़े गए"
+       },
+       {
+        "en": "a term never multiplied",
+        "hi": "कोई पद गुणा नहीं हुआ"
+       },
+       {
+        "en": "a middle term vanished",
+        "hi": "बीच का पद ग़ायब हुआ"
+       },
+       {
+        "en": "no mistake at all",
+        "hi": "कोई ग़लती नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a and a² cannot be added.",
+        "hi": "सही: a और a² नहीं जुड़ सकते।"
+       },
+       {
+        "en": "Nothing needed multiplying here.",
+        "hi": "यहाँ कुछ गुणा नहीं करना था।"
+       },
+       {
+        "en": "No square of a sum appears.",
+        "hi": "यहाँ योग का वर्ग नहीं।"
+       },
+       {
+        "en": "At a = 2 the sides give 28 and 72.",
+        "hi": "a = 2 पर पक्ष 28 और 72 हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the mended form of the first line?",
+       "hi": "पहली पंक्ति का सुधरा रूप क्या है?"
+      },
+      "options": [
+       {
+        "en": "x² + 6x + 9",
+        "hi": "x² + 6x + 9"
+       },
+       {
+        "en": "x² + 9, as written",
+        "hi": "x² + 9, जैसा लिखा है"
+       },
+       {
+        "en": "x² + 3x + 9",
+        "hi": "x² + 3x + 9"
+       },
+       {
+        "en": "x² + 6x + 6",
+        "hi": "x² + 6x + 6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a² + 2ab + b².",
+        "hi": "सही: a² + 2ab + b²।"
+       },
+       {
+        "en": "The strips are missing.",
+        "hi": "पट्टियाँ छूट गईं।"
+       },
+       {
+        "en": "The middle term is 2 × 3 × x.",
+        "hi": "बीच का पद 2 × 3 × x है।"
+       },
+       {
+        "en": "Three squared is 9.",
+        "hi": "तीन का वर्ग 9 है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Explain, with the identity, why (a + b)² is not a² + b², using a = 2 and b = 3.",
+     "hi": "सर्वसमिका से समझाओ कि (a + b)², a² + b² क्यों नहीं है, a = 2 और b = 3 लेकर।"
+    },
+    "model": {
+     "en": "(2 + 3)² is 25, and 2² + 3² is 13, so the short form is already wrong at the first small numbers. The missing part is the two strips: (a + b)(a + b) gives a² + ab + ab + b², so (a + b)² = a² + 2ab + b². With a = 2 and b = 3 that is 4 + 12 + 9 = 25, which agrees. The strips are there whenever a and b are both positive, and they are exactly what the wrong line leaves out.",
+     "hi": "(2 + 3)² = 25 है, और 2² + 3² = 13, यानी छोटा रूप पहली छोटी संख्याओं पर ही ग़लत है। छूटा हिस्सा दो पट्टियाँ हैं: (a + b)(a + b) से a² + ab + ab + b² मिलता है, इसलिए (a + b)² = a² + 2ab + b²। a = 2 और b = 3 पर वह 4 + 12 + 9 = 25 है, जो मिलता है। जब a और b दोनों धन हों तब पट्टियाँ होती हैं, और ग़लत पंक्ति ठीक उन्हीं को छोड़ देती है।"
+    },
+    "rubric": [
+     {
+      "en": "Works out 25 against 13 with the given numbers.",
+      "hi": "दी संख्याओं से 25 के सामने 13 निकाला।"
+     },
+     {
+      "en": "Writes a² + 2ab + b² and says the two strips are the missing part.",
+      "hi": "a² + 2ab + b² लिखा और कहा कि दो पट्टियाँ ही छूटा हिस्सा हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c06-test-s2",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 3,
+    "q": {
+     "en": "A pattern of square beds with a one-tile border gives 8, 12, 16 border tiles for n = 1, 2, 3. Write the expression, count the border for n = 20, and say why the expression is better than counting the picture.",
+     "hi": "एक टाइल चौड़ी किनारी वाले वर्गाकार हारों का पैटर्न n = 1, 2, 3 पर 8, 12, 16 किनारी टाइलें देता है। व्यंजक लिखो, n = 20 की किनारी गिनो, और बताओ कि व्यंजक चित्र गिनने से बेहतर क्यों है।"
+    },
+    "model": {
+     "en": "Each step adds 4, and for n = 1 the count is 8, so the expression is 4n + 4. For n = 20 that is 4 × 20 + 4 = 84 border tiles. Counting from a picture would mean drawing a 22 by 22 square and picking out 84 tiles one at a time, and one slip ruins it. The expression gives the answer for every size at once, and it can be checked against a second count: (n + 2)² − n² expands to n² + 4n + 4 − n², which is 4n + 4 again.",
+     "hi": "हर कदम पर 4 बढ़ता है, और n = 1 पर गिनती 8 है, इसलिए व्यंजक 4n + 4 है। n = 20 पर वह 4 × 20 + 4 = 84 किनारी टाइलें हैं। चित्र से गिनने का मतलब 22 गुणा 22 वर्ग बनाकर 84 टाइलें एक-एक करके छाँटना, और एक फिसलन सब बिगाड़ देती है। व्यंजक हर आकार का जवाब एक साथ देता है, और दूसरी गिनती से जाँचा जा सकता है: (n + 2)² − n² खोलने पर n² + 4n + 4 − n² मिलता है, यानी फिर 4n + 4।"
+    },
+    "rubric": [
+     {
+      "en": "Finds the constant difference 4 and writes 4n + 4.",
+      "hi": "4 का अंतर निकाला और 4n + 4 लिखा।"
+     },
+     {
+      "en": "Puts n = 20 in and gets 84.",
+      "hi": "n = 20 रखकर 84 निकाला।"
+     },
+     {
+      "en": "Says the expression covers every size and checks it against a second count.",
+      "hi": "कहा कि व्यंजक हर आकार पर लागू है और दूसरी गिनती से जाँचा।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp106"
+ },
+ "minutes": 53
+}

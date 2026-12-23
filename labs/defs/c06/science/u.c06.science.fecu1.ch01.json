@@ -2,90 +2,123 @@
  "chapter_key": "u.c06.science.fecu1.ch01",
  "class": 6,
  "subject_id": "science",
- "title": "The Wonderful World of Science",
+ "title": {
+  "en": "The Wonderful World of Science",
+  "hi": "विज्ञान की अद्भुत दुनिया"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/fecu101.pdf",
  "topics": [
   {
    "n": "what",
-   "title": "What is science: a way of thinking, observing and doing to understand the world",
-   "labs": [],
-   "why_no_lab": "An opening idea best felt through the photo journey (mountains, ocean, sky) and the reader, not through a task."
+   "title": {
+    "en": "What science is: a way of thinking, observing and doing to understand the world",
+    "hi": "विज्ञान क्या है: दुनिया को समझने के लिए देखना, सोचना और करना"
+   },
+   "labs": [
+    "c06-science-fecu1-ch01-wonder"
+   ]
   },
   {
    "n": "journey",
-   "title": "What this book will explore: living world, food, water, materials, the sky",
-   "labs": [],
-   "why_no_lab": "A map of the year ahead; each later chapter has its own labs."
+   "title": {
+    "en": "What this book will explore: the living world, food, water, materials and the sky",
+    "hi": "यह किताब क्या-क्या देखेगी: जीव-जगत, खाना, पानी, चीज़ें और आकाश"
+   },
+   "labs": [
+    "c06-science-fecu1-ch01-journey"
+   ]
   },
   {
    "n": "sm",
-   "title": "The scientific method: observe, ask, guess, test, analyse",
+   "title": {
+    "en": "The scientific method: notice, ask, guess, test, look",
+    "hi": "वैज्ञानिक तरीका: देखो, पूछो, अनुमान लगाओ, जाँचो, नतीजा देखो"
+   },
    "labs": [
     "c06-science-fecu1-ch01-method"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "everyday",
-   "title": "Everyone can work like a scientist (cook, mechanic, electrician)",
+   "title": {
+    "en": "Everyone can work like a scientist: a cook, a mechanic, an electrician",
+    "hi": "हर कोई वैज्ञानिक की तरह काम कर सकता है: रसोइया, मिस्त्री, बिजली वाला"
+   },
    "labs": [
     "c06-science-fecu1-ch01-tyre"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "together",
-   "title": "Asking \"why?\" and working together with friends",
-   "labs": [],
-   "why_no_lab": "A habit to build through the child's own questions and talk, not a single experiment."
+   "title": {
+    "en": "Asking why, and finding the answer with friends",
+    "hi": "क्यों पूछना, और दोस्तों के साथ जवाब ढूँढना"
+   },
+   "labs": [
+    "c06-science-fecu1-ch01-together"
+   ]
   }
  ],
  "labs": [
   {
-   "id": "c06-science-fecu1-ch01-method",
-   "topic": "sm",
-   "template": "sequence",
+   "id": "c06-science-fecu1-ch01-wonder",
+   "topic": "what",
+   "template": "scenewalk",
    "title": {
-    "en": "Steps of the scientific method",
-    "hi": "वैज्ञानिक विधि के चरण"
+    "en": "Four places that make you ask why",
+    "hi": "चार जगहें जो क्यों पूछवाती हैं"
    },
    "minutes": 4,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "wonder",
+    "frame": {
+     "en": "Four places that make a scientist ask why",
+     "hi": "चार जगहें जो वैज्ञानिक से क्यों पूछवाती हैं"
+    },
+    "stops": [
      {
-      "id": "observe",
-      "text": {
-       "en": "Observe: my pen has stopped writing",
-       "hi": "अवलोकन: मेरा पेन लिखना बंद कर चुका है"
+      "id": "mountain",
+      "label": {
+       "en": "Mountain",
+       "hi": "पहाड़"
+      },
+      "note": {
+       "en": "Why is the top white and the bottom green?",
+       "hi": "चोटी सफ़ेद और नीचे हरा क्यों है?"
       }
      },
      {
-      "id": "question",
-      "text": {
-       "en": "Ask a question: why did it stop?",
-       "hi": "प्रश्न पूछो: यह क्यों रुका?"
+      "id": "sea",
+      "label": {
+       "en": "Sea",
+       "hi": "समुद्र"
+      },
+      "note": {
+       "en": "Why is the sea water salty?",
+       "hi": "समुद्र का पानी खारा क्यों है?"
       }
      },
      {
-      "id": "guess",
-      "text": {
-       "en": "Make a guess: maybe the ink is finished",
-       "hi": "अनुमान लगाओ: शायद स्याही ख़त्म हो गई"
+      "id": "sky",
+      "label": {
+       "en": "Night sky",
+       "hi": "रात का आकाश"
+      },
+      "note": {
+       "en": "Why do the stars move all night?",
+       "hi": "तारे पूरी रात आगे क्यों बढ़ते हैं?"
       }
      },
      {
-      "id": "test",
-      "text": {
-       "en": "Test the guess: open the pen and look at the refill",
-       "hi": "अनुमान को जाँचो: पेन खोलकर रिफ़िल देखो"
-      }
-     },
-     {
-      "id": "analyse",
-      "text": {
-       "en": "Look at the result: is the refill empty or not?",
-       "hi": "नतीजा देखो: रिफ़िल खाली है या नहीं?"
+      "id": "kitchen",
+      "label": {
+       "en": "Kitchen",
+       "hi": "रसोई"
+      },
+      "note": {
+       "en": "Why does dough grow bigger?",
+       "hi": "आटा बड़ा क्यों हो जाता है?"
       }
      }
     ]
@@ -94,60 +127,69 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Riya's pen stopped writing. Which step should come first?",
-      "hi": "रिया का पेन लिखना बंद कर गया। सबसे पहले कौन-सा चरण आना चाहिए?"
+      "en": "Meera looks at a mountain with snow on the top. What does she do first?",
+      "hi": "मीरा बर्फ़ वाली चोटी देखती है। वह सबसे पहले क्या करती है?"
      },
      "options": [
       {
-       "id": "obs",
-       "en": "Notice the problem carefully",
-       "hi": "समस्या को ध्यान से देखना"
+       "id": "shrug",
+       "en": "She decides it is not for her",
+       "hi": "वह तय करती है कि यह उसके लिए नहीं है"
       },
       {
-       "id": "test",
-       "en": "Test a guess",
-       "hi": "अनुमान को जाँचना"
+       "id": "ask",
+       "en": "She asks why the top is white",
+       "hi": "वह पूछती है कि चोटी सफ़ेद क्यों है"
       },
       {
-       "id": "end",
-       "en": "Decide the answer",
-       "hi": "उत्तर तय करना"
+       "id": "photo",
+       "en": "She takes a photo and walks on",
+       "hi": "वह फ़ोटो लेकर आगे बढ़ जाती है"
       }
      ],
-     "answer": "obs"
+     "answer": "ask"
     },
     {
      "kind": "do",
-     "target": "item:observe",
-     "expect": "placed:observe",
+     "target": "stop:mountain",
+     "expect": "at:mountain",
      "say": {
-      "en": "Tap the card \"Observe\" and put it in place 1.",
-      "hi": "\"अवलोकन\" वाला कार्ड छुओ और उसे स्थान 1 पर रखो।"
+      "en": "Touch the mountain and read the question a scientist asks there.",
+      "hi": "पहाड़ को छुओ और पढ़ो कि वहाँ वैज्ञानिक कौन-सा सवाल पूछता है।"
      }
     },
     {
      "kind": "do",
-     "target": "item:question",
-     "expect": "placed:question",
+     "target": "stop:sea",
+     "expect": "at:sea",
      "say": {
-      "en": "Now put \"Ask a question\" in place 2.",
-      "hi": "अब \"प्रश्न पूछो\" को स्थान 2 पर रखो।"
+      "en": "Now touch the sea.",
+      "hi": "अब समुद्र को छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "stop:sky",
+     "expect": "at:sky",
      "say": {
-      "en": "Put the other three cards in order, then press Check.",
-      "hi": "बाक़ी तीन कार्ड क्रम से लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Now touch the night sky.",
+      "hi": "अब रात के आकाश को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:kitchen",
+     "expect": "at:kitchen",
+     "say": {
+      "en": "Now touch the kitchen and read the last question.",
+      "hi": "अब रसोई को छुओ और आख़िरी सवाल पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Science starts when we notice something and wonder why. We make a guess, test it and look at what we find. If the refill is not empty, we make a new guess, like \"the ink has dried\", and test again.",
-      "hi": "विज्ञान तब शुरू होता है जब हम कुछ देखते हैं और सोचते हैं कि ऐसा क्यों हुआ। हम अनुमान लगाते हैं, उसे जाँचते हैं और देखते हैं कि क्या मिला। अगर रिफ़िल खाली नहीं है, तो हम नया अनुमान लगाते हैं, जैसे \"स्याही सूख गई\", और फिर जाँचते हैं।"
+      "en": "Science starts with something you can see and a question about it. A mountain with a white top, salty sea water, stars that move, dough that grows: each one is a question. Looking closely, asking why, and then finding out is what science is.",
+      "hi": "विज्ञान किसी दिखने वाली चीज़ और उसके बारे में एक सवाल से शुरू होता है। सफ़ेद चोटी वाला पहाड़, खारा समुद्री पानी, चलते तारे, फूलता आटा: हर एक एक सवाल है। ध्यान से देखना, क्यों पूछना और फिर पता लगाना, यही विज्ञान है।"
      }
     },
     {
@@ -155,46 +197,534 @@
      "items": [
       {
        "q": {
-        "en": "The refill is full of ink. What should Riya do now?",
-        "hi": "रिफ़िल स्याही से भरी है। अब रिया को क्या करना चाहिए?"
+        "en": "Which of these is a question a scientist would ask?",
+        "hi": "इनमें से कौन-सा सवाल वैज्ञानिक पूछेगा?"
        },
        "options": [
         {
-         "en": "Make a new guess and test it",
-         "hi": "नया अनुमान लगाकर उसे जाँचे"
+         "en": "Which colour do I like best?",
+         "hi": "मुझे कौन-सा रंग सबसे अच्छा लगता है?"
+        },
+        {
+         "en": "Who will win the match?",
+         "hi": "मैच कौन जीतेगा?"
+        },
+        {
+         "en": "What is my friend's name?",
+         "hi": "मेरे दोस्त का नाम क्या है?"
+        },
+        {
+         "en": "Why does ice melt faster in the sun?",
+         "hi": "बर्फ़ धूप में जल्दी क्यों पिघलती है?"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "A scientist asks about something in the world that can be seen and tested. Melting ice can be watched and measured.",
+        "hi": "वैज्ञानिक दुनिया की ऐसी चीज़ के बारे में पूछता है जिसे देखा और जाँचा जा सके। पिघलती बर्फ़ को देखा और नापा जा सकता है।"
+       },
+       "wrong": [
+        {
+         "en": "Liking a colour is a choice, not something to test.",
+         "hi": "रंग पसंद करना एक चुनाव है, जाँचने की चीज़ नहीं।"
+        },
+        {
+         "en": "Nobody can test the future in a match.",
+         "hi": "मैच का नतीजा कोई जाँच नहीं सकता।"
+        },
+        {
+         "en": "A name is not something you find out by testing.",
+         "hi": "नाम जाँच से नहीं पता चलता।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Ravi sees the lid of a boiling pot jump up and down. What does a scientist do first?",
+        "hi": "रवि देखता है कि उबलती हाँडी का ढक्कन ऊपर-नीचे उछलता है। वैज्ञानिक सबसे पहले क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Turn the gas higher",
+         "hi": "गैस तेज़ कर देना"
+        },
+        {
+         "en": "Take the lid off at once",
+         "hi": "तुरंत ढक्कन उतार देना"
+        },
+        {
+         "en": "Notice it and ask why the lid moves",
+         "hi": "उसे देखना और पूछना कि ढक्कन क्यों हिलता है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Noticing and asking comes first. The question is what makes a scientist look for the reason.",
+        "hi": "पहले देखना और पूछना आता है। सवाल ही वैज्ञानिक को कारण ढूँढने पर लगाता है।"
+       },
+       "wrong": [
+        {
+         "en": "More heat changes the pot but does not answer why the lid jumps.",
+         "hi": "गैस तेज़ करने से हाँडी बदलती है, पर ढक्कन क्यों उछलता है यह नहीं पता चलता।"
+        },
+        {
+         "en": "Taking the lid off stops the thing you wanted to watch.",
+         "hi": "ढक्कन उतारने से वही चीज़ रुक जाती है जिसे देखना था।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Touch all four places again in any order. Then look around your own room and name one thing you would like to ask why about.",
+      "hi": "चारों जगहों को फिर छुओ, किसी भी क्रम में। फिर अपने कमरे में देखो और एक चीज़ बताओ जिसके बारे में तुम क्यों पूछना चाहोगे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-science-fecu1-ch01-journey",
+   "topic": "journey",
+   "template": "scenewalk",
+   "title": {
+    "en": "Five stops this book will take you to",
+    "hi": "इस किताब में पाँच पड़ाव"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "mode": "path",
+    "frame": {
+     "en": "The road this book travels",
+     "hi": "यह किताब जिस रास्ते चलेगी"
+    },
+    "stops": [
+     {
+      "id": "living",
+      "label": {
+       "en": "Living world",
+       "hi": "जीव-जगत"
+      },
+      "note": {
+       "en": "Plants, animals, and the places they live in.",
+       "hi": "पौधे, जानवर और उनके रहने की जगहें।"
+      }
+     },
+     {
+      "id": "food",
+      "label": {
+       "en": "Food",
+       "hi": "खाना"
+      },
+      "note": {
+       "en": "What we eat, and how it keeps us well.",
+       "hi": "हम क्या खाते हैं, और वह हमें सेहतमंद कैसे रखता है।"
+      }
+     },
+     {
+      "id": "water",
+      "label": {
+       "en": "Water",
+       "hi": "पानी"
+      },
+      "note": {
+       "en": "Ice, water and steam, and the weather.",
+       "hi": "बर्फ़, पानी और भाप, और मौसम।"
+      }
+     },
+     {
+      "id": "materials",
+      "label": {
+       "en": "Materials",
+       "hi": "चीज़ें"
+      },
+      "note": {
+       "en": "What things around us are made of.",
+       "hi": "हमारे आस-पास की चीज़ें किससे बनी हैं।"
+      }
+     },
+     {
+      "id": "sky",
+      "label": {
+       "en": "Sky",
+       "hi": "आकाश"
+      },
+      "note": {
+       "en": "The Sun, the Moon and the stars.",
+       "hi": "सूरज, चाँद और तारे।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "This book has a road with five big stops. How many stops?",
+      "hi": "इस किताब में पाँच बड़े पड़ावों वाला रास्ता है। कितने पड़ाव?"
+     },
+     "options": [
+      {
+       "id": "two",
+       "en": "Two",
+       "hi": "दो"
+      },
+      {
+       "id": "five",
+       "en": "Five",
+       "hi": "पाँच"
+      },
+      {
+       "id": "twenty",
+       "en": "Twenty",
+       "hi": "बीस"
+      }
+     ],
+     "answer": "five"
+    },
+    {
+     "kind": "do",
+     "target": "stop:living",
+     "expect": "at:living",
+     "say": {
+      "en": "Touch stop 1 and read what it holds.",
+      "hi": "पड़ाव १ छुओ और पढ़ो कि वहाँ क्या है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:food",
+     "expect": "at:food",
+     "say": {
+      "en": "Now stop 2, the one about food.",
+      "hi": "अब पड़ाव २ छुओ, खाने वाला।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:water",
+     "expect": "at:water",
+     "say": {
+      "en": "Now stop 3, the one about water.",
+      "hi": "अब पड़ाव ३ छुओ, पानी वाला।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:materials",
+     "expect": "at:materials",
+     "say": {
+      "en": "Now stop 4, the one about materials.",
+      "hi": "अब पड़ाव ४ छुओ, सामान वाला।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stop:sky",
+     "expect": "at:sky",
+     "say": {
+      "en": "Now touch the last stop, the sky.",
+      "hi": "अब आख़िरी पड़ाव, आकाश, छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The book travels one road with five stops: the living world, food, water, materials and the sky. Each stop is a few chapters, and every chapter has something to look at, something to try and something to ask.",
+      "hi": "किताब एक रास्ते पर पाँच पड़ावों से चलती है: जीव-जगत, खाना, पानी, चीज़ें और आकाश। हर पड़ाव पर कुछ अध्याय हैं, और हर अध्याय में देखने को कुछ, करने को कुछ और पूछने को कुछ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which stop is about ice, water and steam?",
+        "hi": "कौन-सा पड़ाव बर्फ़, पानी और भाप के बारे में है?"
+       },
+       "options": [
+        {
+         "en": "Water",
+         "hi": "पानी"
+        },
+        {
+         "en": "Sky",
+         "hi": "आकाश"
+        },
+        {
+         "en": "Materials",
+         "hi": "चीज़ें"
+        },
+        {
+         "en": "Food",
+         "hi": "खाना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Ice, water and steam are the three forms of water, so they belong to the water stop.",
+        "hi": "बर्फ़, पानी और भाप पानी के तीन रूप हैं, इसलिए वे पानी के पड़ाव में आते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The sky stop is about the Sun, Moon and stars.",
+         "hi": "आकाश का पड़ाव सूरज, चाँद और तारों का है।"
+        },
+        {
+         "en": "Materials are the things we make and use.",
+         "hi": "चीज़ें वे हैं जो हम बनाते और इस्तेमाल करते हैं।"
+        },
+        {
+         "en": "Food is about what we eat.",
+         "hi": "खाना इस बारे में है कि हम क्या खाते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does the book start with the living world?",
+        "hi": "किताब जीव-जगत से क्यों शुरू होती है?"
+       },
+       "options": [
+        {
+         "en": "Because plants and animals are all around us and easiest to watch",
+         "hi": "क्योंकि पौधे और जानवर हमारे आस-पास हैं और उन्हें देखना सबसे आसान है"
+        },
+        {
+         "en": "Because the sky is not interesting",
+         "hi": "क्योंकि आकाश दिलचस्प नहीं है"
+        },
+        {
+         "en": "Because materials are too hard",
+         "hi": "क्योंकि चीज़ें बहुत मुश्किल हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The nearest living things are a good place to begin watching, asking and testing.",
+        "hi": "सबसे पास के जीव-जंतु देखने, पूछने और जाँचने की अच्छी शुरुआत हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The sky has its own stop later in the book.",
+         "hi": "आकाश का अपना पड़ाव किताब में आगे आता है।"
+        },
+        {
+         "en": "Materials come later because they need the measuring ideas first.",
+         "hi": "चीज़ें बाद में आती हैं क्योंकि पहले नापने के तरीके चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Touch every stop and read them in order. Which stop do you want to open first, and why?",
+      "hi": "सारे पड़ाव छुओ और क्रम से पढ़ो। तुम पहले कौन-सा पड़ाव खोलना चाहोगे, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-science-fecu1-ch01-method",
+   "topic": "sm",
+   "template": "scienceloop",
+   "title": {
+    "en": "Walk the ring of the scientific method",
+    "hi": "वैज्ञानिक तरीके के चक्र पर चलो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "cycle",
+    "frame": {
+     "en": "The pen has stopped writing",
+     "hi": "पेन लिखना बंद हो गया"
+    },
+    "start": "notice",
+    "nodes": [
+     {
+      "id": "notice",
+      "label": {
+       "en": "Notice",
+       "hi": "देखो"
+      },
+      "note": {
+       "en": "The pen leaves no line on the page.",
+       "hi": "पेन से पन्ने पर लकीर नहीं बनती।"
+      }
+     },
+     {
+      "id": "ask",
+      "label": {
+       "en": "Ask why",
+       "hi": "क्यों पूछो"
+      },
+      "note": {
+       "en": "Why did it stop: ink finished, or dried?",
+       "hi": "क्यों रुका: स्याही ख़त्म, या सूख गई?"
+      }
+     },
+     {
+      "id": "guess",
+      "label": {
+       "en": "Guess",
+       "hi": "अनुमान"
+      },
+      "note": {
+       "en": "Maybe the refill is empty.",
+       "hi": "शायद रिफ़िल खाली है।"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "Test",
+       "hi": "जाँचो"
+      },
+      "note": {
+       "en": "Open the pen and look at the refill.",
+       "hi": "पेन खोलकर रिफ़िल देखो।"
+      }
+     },
+     {
+      "id": "look",
+      "label": {
+       "en": "Look at it",
+       "hi": "नतीजा देखो"
+      },
+      "note": {
+       "en": "Full? The guess was wrong. Ask again.",
+       "hi": "भरी है? अनुमान ग़लत था। फिर पूछो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Riya's pen stops writing. Which step comes first?",
+      "hi": "रिया का पेन लिखना बंद हो जाता है। सबसे पहले कौन-सा कदम आता है?"
+     },
+     "options": [
+      {
+       "id": "test",
+       "en": "Test a guess",
+       "hi": "अनुमान जाँचो"
+      },
+      {
+       "id": "decide",
+       "en": "Decide the answer",
+       "hi": "जवाब तय करो"
+      },
+      {
+       "id": "notice",
+       "en": "Notice what happened",
+       "hi": "देखो क्या हुआ"
+      }
+     ],
+     "answer": "notice"
+    },
+    {
+     "kind": "do",
+     "target": "node:ask",
+     "expect": "at:ask",
+     "say": {
+      "en": "The pen is already noticed. Walk one step round the ring and ask why.",
+      "hi": "पेन देख लिया गया है। चक्र पर एक कदम बढ़ो और पूछो क्यों।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "node:guess",
+     "expect": "at:guess",
+     "say": {
+      "en": "Next step: make a guess.",
+      "hi": "अगला कदम: अनुमान लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "node:test",
+     "expect": "at:test",
+     "say": {
+      "en": "Now test the guess.",
+      "hi": "अब अनुमान जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "node:look",
+     "expect": "at:look",
+     "say": {
+      "en": "Look at what the test showed.",
+      "hi": "देखो कि जाँच में क्या मिला।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The ring goes: notice, ask, guess, test, look. If the refill is empty the guess was right and the pen needs ink. If the refill is full the guess was wrong, and the ring starts again with a new question, like why the ink has dried.",
+      "hi": "चक्र है: देखो, पूछो, अनुमान, जाँचो, नतीजा देखो। अगर रिफ़िल खाली है तो अनुमान सही था और पेन में स्याही डालनी है। अगर रिफ़िल भरी है तो अनुमान ग़लत था, और चक्र नए सवाल से फिर शुरू होता है, जैसे स्याही सूख क्यों गई।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The refill is full of ink. What does Riya do now?",
+        "hi": "रिफ़िल स्याही से भरी है। अब रिया क्या करेगी?"
+       },
+       "options": [
+        {
+         "en": "Stop asking questions",
+         "hi": "सवाल पूछना छोड़ दे"
         },
         {
          "en": "Say the ink is finished anyway",
          "hi": "फिर भी कहे कि स्याही ख़त्म है"
         },
         {
-         "en": "Stop asking questions",
-         "hi": "प्रश्न पूछना छोड़ दे"
+         "en": "Make a new guess and test that",
+         "hi": "नया अनुमान लगाए और उसे जाँचे"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "When a test shows a guess is wrong, we make a new guess and test that one. This is how science works.",
-        "hi": "जब जाँच से पता चले कि अनुमान ग़लत है, तो हम नया अनुमान लगाकर उसे जाँचते हैं। विज्ञान ऐसे ही काम करता है।"
+        "en": "A test that shows the guess is wrong is useful: it sends you back round the ring with a better guess.",
+        "hi": "जाँच से अनुमान ग़लत निकले तो वह भी काम की बात है: इससे तुम बेहतर अनुमान के साथ चक्र पर लौटते हो।"
        },
        "wrong": [
-        "",
         {
-         "en": "The test showed the refill is full, so this guess is wrong. We must go by what we find.",
-         "hi": "जाँच से पता चला कि रिफ़िल भरी है, इसलिए यह अनुमान ग़लत है। हमें वही मानना चाहिए जो जाँच में मिला।"
+         "en": "Asking again is the heart of science.",
+         "hi": "दोबारा पूछना विज्ञान का दिल है।"
         },
         {
-         "en": "A wrong guess is not the end. A scientist asks again and tries another idea.",
-         "hi": "ग़लत अनुमान अंत नहीं है। वैज्ञानिक फिर पूछता है और दूसरा विचार आज़माता है।"
-        }
+         "en": "The test showed ink, so this does not match what you saw.",
+         "hi": "जाँच में स्याही दिखी, इसलिए यह तुमने जो देखा उससे नहीं मिलता।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "Which step is \"testing a guess\"?",
-        "hi": "कौन-सा चरण \"अनुमान को जाँचना\" है?"
+        "en": "Which step is the test?",
+        "hi": "कौन-सा कदम जाँच है?"
        },
        "options": [
+        {
+         "en": "Seeing that the pen does not write",
+         "hi": "देखना कि पेन नहीं लिखता"
+        },
         {
          "en": "Wondering why the pen stopped",
          "hi": "सोचना कि पेन क्यों रुका"
@@ -202,27 +732,23 @@
         {
          "en": "Opening the pen to look at the refill",
          "hi": "पेन खोलकर रिफ़िल देखना"
-        },
-        {
-         "en": "Seeing that the pen does not write",
-         "hi": "देखना कि पेन नहीं लिखता"
         }
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
-        "en": "Opening the pen checks whether the guess \"the ink is finished\" is true.",
-        "hi": "पेन खोलने से पता चलता है कि \"स्याही ख़त्म है\" वाला अनुमान सही है या नहीं।"
+        "en": "Opening the pen is what checks the guess about the ink.",
+        "hi": "पेन खोलना ही स्याही वाले अनुमान को जाँचता है।"
        },
        "wrong": [
         {
-         "en": "Wondering why is asking a question, which comes before the guess.",
-         "hi": "क्यों, यह सोचना प्रश्न पूछना है, जो अनुमान से पहले आता है।"
+         "en": "Seeing that it does not write is the first notice.",
+         "hi": "यह देखना कि पेन नहीं लिखता, पहला अवलोकन है।"
         },
-        "",
         {
-         "en": "Seeing that it does not write is the first observation, not a test.",
-         "hi": "यह देखना कि पेन नहीं लिखता, पहला अवलोकन है, जाँच नहीं।"
-        }
+         "en": "Wondering why is asking the question.",
+         "hi": "क्यों सोचना सवाल पूछना है।"
+        },
+        ""
        ]
       }
      ]
@@ -230,8 +756,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and order the steps once more. Then think of a problem at home, like a fan that does not turn. What would you observe, guess and test?",
-      "hi": "\"फिर से शुरू\" दबाओ और चरणों को दोबारा क्रम में लगाओ। फिर घर की कोई समस्या सोचो, जैसे पंखा न चलना। तुम क्या देखोगे, क्या अनुमान लगाओगे और कैसे जाँचोगे?"
+      "en": "Press Start again and walk the ring in a different example: a fan that will not turn. What would you notice, ask, guess and test?",
+      "hi": "फिर से शुरू दबाओ और दूसरे उदाहरण पर चक्र चलो: पंखा जो नहीं चलता। तुम क्या देखोगे, क्या पूछोगे, क्या अनुमान लगाओगे और कैसे जाँचोगे?"
      }
     }
    ]
@@ -239,166 +765,111 @@
   {
    "id": "c06-science-fecu1-ch01-tyre",
    "topic": "everyday",
-   "template": "scenario",
+   "template": "probetest",
    "title": {
-    "en": "Like a scientist: the flat tyre",
-    "hi": "वैज्ञानिक की तरह: पंक्चर टायर"
+    "en": "Like a scientist at the cycle shop",
+    "hi": "साइकिल की दुकान पर वैज्ञानिक की तरह"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "setting": "road",
-    "role": {
-     "en": "Helper at a cycle repair shop",
-     "hi": "साइकिल की दुकान पर सहायक"
+    "mode": "single",
+    "bench": "tyre",
+    "problem": {
+     "en": "Aman's back tyre is flat. Why?",
+     "hi": "अमन का पिछला टायर पिचका है। क्यों?"
     },
-    "scenes": [
+    "guesses": [
      {
-      "id": "start",
-      "text": {
-       "en": "Aman brings his cycle. The back tyre is flat. The mechanic, Bhaiya, asks you to help find out why. What will you do first?",
-       "hi": "अमन अपनी साइकिल लाता है। पिछला टायर पिचका हुआ है। मिस्त्री भैया तुमसे पूछते हैं कि इसका कारण ढूँढने में मदद करो। तुम पहले क्या करोगे?"
-      },
-      "choices": [
-       {
-        "id": "look",
-        "text": {
-         "en": "Look closely at the tyre and ask: where is the air leaking from?",
-         "hi": "टायर को ध्यान से देखो और पूछो: हवा कहाँ से निकल रही है?"
-        },
-        "next": "guess",
-        "good": true,
-        "feedback": {
-         "en": "Good. You observed and asked a clear question. That is how a scientist starts.",
-         "hi": "बढ़िया। तुमने ध्यान से देखा और साफ़ प्रश्न पूछा। वैज्ञानिक ऐसे ही शुरू करता है।"
-        }
-       },
-       {
-        "id": "newtube",
-        "text": {
-         "en": "Put in a new tube at once without looking",
-         "hi": "बिना देखे तुरंत नई ट्यूब डाल दो"
-        },
-        "next": "guess",
-        "good": false,
-        "feedback": {
-         "en": "A new tube may also go flat if a thorn is still in the tyre. First find the cause.",
-         "hi": "अगर टायर में काँटा अब भी है, तो नई ट्यूब भी पिचक सकती है। पहले कारण ढूँढो।"
-        }
-       }
-      ]
+      "id": "thorn",
+      "label": {
+       "en": "A thorn made a hole",
+       "hi": "काँटे ने छेद किया"
+      }
      },
      {
-      "id": "guess",
-      "text": {
-       "en": "You see a tiny thorn in the tyre. What is your guess?",
-       "hi": "तुम्हें टायर में एक छोटा काँटा दिखता है। तुम्हारा अनुमान क्या है?"
-      },
-      "choices": [
-       {
-        "id": "thorn",
-        "text": {
-         "en": "The thorn made a hole in the tube",
-         "hi": "काँटे ने ट्यूब में छेद कर दिया"
-        },
-        "next": "test",
-        "good": true,
-        "feedback": {
-         "en": "A good guess, based on what you saw. Now test it.",
-         "hi": "अच्छा अनुमान, जो तुमने देखा उस पर आधारित। अब इसे जाँचो।"
-        }
-       },
-       {
-        "id": "luck",
-        "text": {
-         "en": "The tyre is just unlucky",
-         "hi": "टायर की बस क़िस्मत ख़राब है"
-        },
-        "next": "test",
-        "good": false,
-        "feedback": {
-         "en": "Luck cannot be tested. A scientific guess is one we can check.",
-         "hi": "क़िस्मत को जाँचा नहीं जा सकता। वैज्ञानिक अनुमान वह है जिसे हम परख सकें।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "test",
-      "text": {
-       "en": "How will you test your guess?",
-       "hi": "तुम अपने अनुमान को कैसे जाँचोगे?"
-      },
-      "choices": [
-       {
-        "id": "water",
-        "text": {
-         "en": "Pump a little air in the tube and dip it in a tub of water to look for bubbles",
-         "hi": "ट्यूब में थोड़ी हवा भरकर उसे पानी के टब में डुबाओ और बुलबुले देखो"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Bubbles rise from one spot, just under the thorn. Your guess was right, and the hole can be patched.",
-         "hi": "एक ही जगह से बुलबुले उठते हैं, ठीक काँटे के नीचे। तुम्हारा अनुमान सही था, और छेद पर पैच लगाया जा सकता है।"
-        }
-       },
-       {
-        "id": "ask",
-        "text": {
-         "en": "Ask a friend to guess for you",
-         "hi": "किसी दोस्त से अनुमान लगवाओ"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Friends help, but a guess is still only a guess until we test it.",
-         "hi": "दोस्त मदद करते हैं, पर अनुमान तब तक अनुमान ही है जब तक हम उसे जाँच न लें।"
-        }
-       }
-      ]
+      "id": "valve",
+      "label": {
+       "en": "The valve is loose",
+       "hi": "वाल्व ढीला है"
+      }
      }
-    ]
+    ],
+    "tests": [
+     {
+      "id": "water",
+      "label": {
+       "en": "Dip the tube in water",
+       "hi": "ट्यूब पानी में डुबाओ"
+      },
+      "tool": "tub"
+     },
+     {
+      "id": "press",
+      "label": {
+       "en": "Press the tyre by hand",
+       "hi": "हाथ से टायर दबाओ"
+      },
+      "tool": "hand"
+     }
+    ],
+    "answerGuess": "thorn",
+    "answerTest": "water",
+    "hole": 0.62,
+    "result": {
+     "en": "Bubbles rise from one spot, just under the thorn. The guess was right.",
+     "hi": "एक ही जगह से बुलबुले उठते हैं, ठीक काँटे के नीचे। अनुमान सही था।"
+    }
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Aman's tyre is flat. What does a person who thinks like a scientist do first?",
-      "hi": "अमन का टायर पिचका है। वैज्ञानिक की तरह सोचने वाला व्यक्ति पहले क्या करता है?"
+      "en": "Aman brings his cycle with a flat tyre. What does the repair helper do first?",
+      "hi": "अमन पिचके टायर वाली साइकिल लाता है। मरम्मत करने वाला पहले क्या करता है?"
      },
      "options": [
       {
-       "id": "look",
-       "en": "Looks carefully and asks a question",
-       "hi": "ध्यान से देखता है और प्रश्न पूछता है"
-      },
-      {
-       "id": "change",
-       "en": "Changes the tube without looking",
-       "hi": "बिना देखे ट्यूब बदल देता है"
-      },
-      {
        "id": "wait",
-       "en": "Waits for the tyre to fill by itself",
-       "hi": "टायर के अपने-आप भरने का इंतज़ार करता है"
+       "en": "Wait for the tyre to fill by itself",
+       "hi": "टायर के अपने-आप भरने का इंतज़ार करे"
+      },
+      {
+       "id": "look",
+       "en": "Look closely and ask where the air leaks",
+       "hi": "ध्यान से देखे और पूछे कि हवा कहाँ से निकलती है"
+      },
+      {
+       "id": "new",
+       "en": "Put in a new tube at once",
+       "hi": "तुरंत नई ट्यूब डाल दे"
       }
      ],
      "answer": "look"
     },
     {
      "kind": "do",
-     "target": "choice:start:look",
-     "expect": "chose:look",
+     "target": "guess:thorn",
+     "expect": "picked:guess:thorn",
      "say": {
-      "en": "Tap the choice: look closely and ask where the air is leaking.",
-      "hi": "यह चुनाव छुओ: ध्यान से देखो और पूछो कि हवा कहाँ से निकल रही है।"
+      "en": "There is a small thorn in the tyre. Pick the guess that fits what you saw.",
+      "hi": "टायर में एक छोटा काँटा है। वह अनुमान चुनो जो तुमने जो देखा उससे मिलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "test:water",
+     "expect": "ran:water",
+     "say": {
+      "en": "Now pick the test that can settle it: dip the tube in water.",
+      "hi": "अब वह जाँच चुनो जो इसे तय कर सके: ट्यूब पानी में डुबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The repair person works like a scientist. She observes the tyre, asks where the air leaks, guesses that a thorn made a hole, and tests it with water. Bubbles show the hole.",
-      "hi": "मिस्त्री वैज्ञानिक की तरह काम करते हैं। वे टायर को देखते हैं, पूछते हैं कि हवा कहाँ से निकलती है, अनुमान लगाते हैं कि काँटे ने छेद किया, और पानी से इसे जाँचते हैं। बुलबुले छेद दिखा देते हैं।"
+      "en": "Air inside the tube pushes out through the hole, so bubbles rise from that one spot. Pressing the tyre only tells you it is soft, which you already knew. A cook tasting the dough, an electrician testing a switch and a mechanic dipping the tube all work the same way: guess, then a test that can show the answer.",
+      "hi": "ट्यूब के अंदर की हवा छेद से बाहर निकलती है, इसलिए उसी एक जगह से बुलबुले उठते हैं। टायर दबाने से सिर्फ इतना पता चलता है कि वह नरम है, जो तुम पहले ही जानते थे। रसोइया आटा चखता है, बिजली वाला स्विच जाँचता है और मिस्त्री ट्यूब डुबोता है: सब एक ही तरह काम करते हैं, पहले अनुमान, फिर ऐसी जाँच जो जवाब दिखा सके।"
      }
     },
     {
@@ -406,74 +877,74 @@
      "items": [
       {
        "q": {
-        "en": "Why do bubbles come out when the tube is dipped in water?",
-        "hi": "ट्यूब को पानी में डुबाने पर बुलबुले क्यों निकलते हैं?"
+        "en": "Why do bubbles come out only at one spot?",
+        "hi": "बुलबुले एक ही जगह से क्यों निकलते हैं?"
        },
        "options": [
         {
-         "en": "Air escapes through the hole",
-         "hi": "छेद से हवा बाहर निकलती है"
+         "en": "Because the water is cold there",
+         "hi": "क्योंकि वहाँ पानी ठंडा है"
         },
         {
-         "en": "Water makes air inside the tube",
-         "hi": "पानी ट्यूब के अंदर हवा बनाता है"
+         "en": "Because the air escapes through the hole",
+         "hi": "क्योंकि हवा छेद से बाहर निकलती है"
         },
         {
-         "en": "Rubber always gives bubbles",
-         "hi": "रबर से हमेशा बुलबुले निकलते हैं"
+         "en": "Because rubber always makes bubbles",
+         "hi": "क्योंकि रबर से हमेशा बुलबुले बनते हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The air inside pushes out through the hole, and we see it as bubbles in the water.",
-        "hi": "अंदर की हवा छेद से बाहर निकलती है, और पानी में हमें वह बुलबुलों के रूप में दिखती है।"
+        "en": "Air leaves the tube at the hole, and the water shows it as bubbles.",
+        "hi": "हवा छेद से बाहर निकलती है, और पानी उसे बुलबुलों के रूप में दिखा देता है।"
        },
        "wrong": [
+        {
+         "en": "Cold water does not make air appear.",
+         "hi": "ठंडे पानी से हवा नहीं बनती।"
+        },
         "",
         {
-         "en": "Water does not make air. The air was already inside the tube.",
-         "hi": "पानी हवा नहीं बनाता। हवा तो पहले से ट्यूब में थी।"
-        },
-        {
-         "en": "A tube without a hole gives no bubbles. Bubbles come only where there is a hole.",
-         "hi": "बिना छेद की ट्यूब से बुलबुले नहीं निकलते। बुलबुले वहीं से निकलते हैं जहाँ छेद है।"
+         "en": "A tube with no hole gives no bubbles.",
+         "hi": "बिना छेद की ट्यूब से बुलबुले नहीं निकलते।"
         }
        ]
       },
       {
        "q": {
-        "en": "Who else works like a scientist?",
-        "hi": "और कौन वैज्ञानिक की तरह काम करता है?"
+        "en": "Which test really settles why the tyre went flat?",
+        "hi": "कौन-सी जाँच सच में तय करती है कि टायर क्यों पिचका?"
        },
        "options": [
         {
-         "en": "An electrician checking whether the bulb or the switch is faulty",
-         "hi": "बिजली मिस्त्री जो जाँचता है कि बल्ब ख़राब है या स्विच"
+         "en": "Pressing the tyre with a hand",
+         "hi": "हाथ से टायर दबाना"
         },
         {
-         "en": "Only people in a laboratory",
-         "hi": "केवल प्रयोगशाला के लोग"
+         "en": "Riding the cycle again",
+         "hi": "साइकिल फिर चलाना"
         },
         {
-         "en": "Nobody outside school",
-         "hi": "स्कूल के बाहर कोई नहीं"
+         "en": "Dipping the pumped tube in water",
+         "hi": "हवा भरी ट्यूब को पानी में डुबाना"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Anyone who observes, guesses and tests is working like a scientist, at home, in a shop or on a farm.",
-        "hi": "जो भी देखता है, अनुमान लगाता है और जाँचता है, वह वैज्ञानिक की तरह काम कर रहा है, चाहे घर हो, दुकान हो या खेत।"
+        "en": "The water test shows exactly where the air escapes, so it settles the question.",
+        "hi": "पानी वाली जाँच ठीक वह जगह दिखा देती है जहाँ से हवा निकलती है, इसलिए वह सवाल तय कर देती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Scientists work in labs, but the scientific method is used everywhere in daily life.",
-         "hi": "वैज्ञानिक प्रयोगशाला में काम करते हैं, पर वैज्ञानिक विधि रोज़ के जीवन में हर जगह काम आती है।"
+         "en": "Pressing shows the tyre is soft, which you already knew.",
+         "hi": "दबाने से पता चलता है कि टायर नरम है, जो तुम पहले ही जानते थे।"
         },
         {
-         "en": "A cook, a farmer and a mechanic all test their guesses. Science is everywhere.",
-         "hi": "रसोइया, किसान और मिस्त्री, सब अपने अनुमान जाँचते हैं। विज्ञान हर जगह है।"
-        }
+         "en": "Riding makes it flatter without showing why.",
+         "hi": "चलाने से वह और पिचक जाता है, कारण नहीं दिखता।"
+        },
+        ""
        ]
       }
      ]
@@ -481,8 +952,203 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Press Next and finish the story. Then play again and try the other choices. What happens if you do not find the cause first?",
-      "hi": "\"आगे\" दबाओ और कहानी पूरी करो। फिर से खेलो और दूसरे चुनाव आज़माओ। अगर पहले कारण नहीं ढूँढा तो क्या होता है?"
+      "en": "Press Start again and try the other test, then the other guess. Which test tells you nothing new, and why?",
+      "hi": "फिर से शुरू दबाओ और दूसरी जाँच, फिर दूसरा अनुमान आज़माओ। कौन-सी जाँच कुछ नया नहीं बताती, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-science-fecu1-ch01-together",
+   "topic": "together",
+   "template": "probetest",
+   "title": {
+    "en": "Two friends, one test",
+    "hi": "दो दोस्त, एक जाँच"
+   },
+   "minutes": 4,
+   "level": "core",
+   "config": {
+    "mode": "rival",
+    "bench": "ice",
+    "problem": {
+     "en": "Does ice melt faster in the sun or in the shade?",
+     "hi": "बर्फ़ धूप में जल्दी पिघलती है या छाया में?"
+    },
+    "guesses": [
+     {
+      "id": "sun",
+      "label": {
+       "en": "In the sun it melts faster",
+       "hi": "धूप में जल्दी पिघलती है"
+      }
+     },
+     {
+      "id": "shade",
+      "label": {
+       "en": "In the shade it melts faster",
+       "hi": "छाया में जल्दी पिघलती है"
+      }
+     }
+    ],
+    "tests": [
+     {
+      "id": "twobowls",
+      "label": {
+       "en": "Two bowls, one in each place",
+       "hi": "दो कटोरे, एक-एक जगह"
+      },
+      "tool": "bowl"
+     },
+     {
+      "id": "onebowl",
+      "label": {
+       "en": "One bowl, and each friend says what they think",
+       "hi": "एक कटोरा, और दोनों अपनी बात कहें"
+      },
+      "tool": "hand"
+     }
+    ],
+    "answerGuess": "sun",
+    "answerTest": "twobowls",
+    "result": {
+     "en": "The bowl in the sun is water first. Both friends see the same thing.",
+     "hi": "धूप वाले कटोरे में बर्फ़ पहले पानी बन जाती है। दोनों दोस्त एक ही चीज़ देखते हैं।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Neha says the sun melts ice faster, Sameer says the shade does. What settles it?",
+      "hi": "नेहा कहती है धूप में बर्फ़ जल्दी पिघलती है, समीर कहता है छाया में। इसे क्या तय करेगा?"
+     },
+     "options": [
+      {
+       "id": "loud",
+       "en": "Whichever friend speaks louder",
+       "hi": "जो दोस्त ज़ोर से बोले"
+      },
+      {
+       "id": "test",
+       "en": "A test both friends can watch",
+       "hi": "ऐसी जाँच जो दोनों देख सकें"
+      },
+      {
+       "id": "older",
+       "en": "Whichever friend is older",
+       "hi": "जो दोस्त बड़ा हो"
+      }
+     ],
+     "answer": "test"
+    },
+    {
+     "kind": "do",
+     "target": "guess:sun",
+     "expect": "picked:guess:sun",
+     "say": {
+      "en": "Pick the guess you think is right.",
+      "hi": "जो अनुमान तुम्हें सही लगता है उसे चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "test:twobowls",
+     "expect": "ran:twobowls",
+     "say": {
+      "en": "Now pick the fair test: two bowls, one in the sun and one in the shade, looked at together.",
+      "hi": "अब सही जाँच चुनो: दो कटोरे, एक धूप में और एक छाया में, दोनों साथ देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A test both friends watch gives the same answer to both. Two bowls in the same kind of bowl, with the same amount of ice, one in the sun and one in the shade, is a fair test. Asking why, and testing together, is how friends settle a question without a quarrel.",
+      "hi": "जो जाँच दोनों देखते हैं, वह दोनों को एक ही जवाब देती है। एक जैसे दो कटोरे, बराबर बर्फ़, एक धूप में और एक छाया में, यह सही जाँच है। क्यों पूछना और साथ मिलकर जाँचना, इसी से दोस्त बिना झगड़े सवाल तय करते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why are two bowls used instead of one?",
+        "hi": "एक के बजाय दो कटोरे क्यों लिए जाते हैं?"
+       },
+       "options": [
+        {
+         "en": "Because one bowl is too small",
+         "hi": "क्योंकि एक कटोरा बहुत छोटा है"
+        },
+        {
+         "en": "So the two places can be compared at the same time",
+         "hi": "ताकि दोनों जगहों की तुलना एक ही समय पर हो सके"
+        },
+        {
+         "en": "Because two bowls look better",
+         "hi": "क्योंकि दो कटोरे अच्छे दिखते हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Comparing two bowls that are alike, with one thing changed, is what makes the test fair.",
+        "hi": "एक जैसे दो कटोरे लेकर सिर्फ एक चीज़ बदलना ही जाँच को सही बनाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Size is not the reason here.",
+         "hi": "यहाँ बात आकार की नहीं है।"
+        },
+        "",
+        {
+         "en": "How a bowl looks does not answer the question.",
+         "hi": "कटोरा कैसा दिखता है, इससे सवाल का जवाब नहीं मिलता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Sameer's guess turns out wrong. What should he do?",
+        "hi": "समीर का अनुमान ग़लत निकलता है। उसे क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Stop taking part",
+         "hi": "हिस्सा लेना छोड़ दे"
+        },
+        {
+         "en": "Say the test was wrong",
+         "hi": "कहे कि जाँच ग़लत थी"
+        },
+        {
+         "en": "Accept what the test showed and say so",
+         "hi": "जाँच में जो दिखा उसे माने और कहे"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A scientist goes by what the test shows, even when it is not what they guessed.",
+        "hi": "वैज्ञानिक वही मानता है जो जाँच दिखाती है, चाहे वह उसके अनुमान के ख़िलाफ़ हो।"
+       },
+       "wrong": [
+        {
+         "en": "Leaving does not answer the question.",
+         "hi": "चले जाने से सवाल का जवाब नहीं मिलता।"
+        },
+        {
+         "en": "The test was fair, so there is nothing wrong with it.",
+         "hi": "जाँच सही थी, इसलिए उसमें कोई गड़बड़ नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and pick the other test. Why does one bowl alone not settle it, even if both friends agree?",
+      "hi": "फिर से शुरू दबाओ और दूसरी जाँच चुनो। एक कटोरा अकेला क्यों तय नहीं करता, चाहे दोनों दोस्त एक बात मानें?"
      }
     }
    ]

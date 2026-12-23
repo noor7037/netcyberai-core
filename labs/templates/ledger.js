@@ -58,9 +58,9 @@
     depreciation: T2('Charge depreciation year by year and watch the book value fall.', 'साल-दर-साल मूल्यह्रास लगाओ और पुस्तक मूल्य घटते देखो।'),
     'final-accounts': T2('Tap a balance and say where it goes: trading, profit and loss, or balance sheet.', 'कोई शेष चुनो और बताओ वह कहाँ जाएगा: व्यापार, लाभ-हानि या तुलन पत्र।'),
     partnership: T2('Share out the profit step by step, as the partnership deed says.', 'साझेदारी विलेख के अनुसार लाभ को एक-एक क़दम बाँटो।'),
-    shares: T2('Collect the money stage by stage and see the journal and the balance sheet.', 'एक-एक चरण में राशि लो और रोज़नामचा तथा तुलन पत्र देखो।'),
+    shares: T2('Collect the money stage by stage and see the journal and the balance sheet.', 'एक-एक चरण में राशि लो और रोज़नामचा और तुलन पत्र देखो।'),
     ratios: T2('Pick a ratio, work it out, and see what it says about the business.', 'कोई अनुपात चुनो, उसे निकालो और देखो वह व्यापार के बारे में क्या बताता है।'),
-    'cash-flow': T2('Tap a transaction and choose its activity: operating, investing or financing.', 'लेन-देन चुनो और उसकी गतिविधि बताओ: प्रचालन, निवेश या वित्तीयन।'),
+    'cash-flow': T2('Tap a transaction and choose its activity: operating, investing or financing.', 'लेन-देन चुनो और उसका काम बताओ: प्रचालन, निवेश या वित्तीयन।'),
   };
 
   // ---------------------------------------------------------------- the chart of accounts
@@ -213,10 +213,10 @@
   // book: where the item is already recorded ('cb' cash book only, 'pb' pass book only); eff: what it did to the bank
   // balance in that book. Pass book balance = cash book balance + (pb ? eff : −eff) × amount.
   const BRS = {
-    'cheque-issued': { book: 'cb', eff: -1, n: T2('Cheque issued, not yet presented', 'जारी चेक, अभी भुगतान हेतु प्रस्तुत नहीं') },
+    'cheque-issued': { book: 'cb', eff: -1, n: T2('Cheque issued, not yet presented', 'जारी चेक, अभी भुगतान के लिए पेश नहीं') },
     'cheque-deposited': { book: 'cb', eff: 1, n: T2('Cheque deposited, not yet credited', 'जमा किया चेक, अभी खाते में नहीं आया') },
     'bank-charges': { book: 'pb', eff: -1, n: T2('Bank charges', 'बैंक प्रभार') },
-    'interest-credited': { book: 'pb', eff: 1, n: T2('Interest credited by the bank', 'बैंक द्वारा जमा किया ब्याज') },
+    'interest-credited': { book: 'pb', eff: 1, n: T2('Interest credited by the bank', 'बैंक से जमा किया ब्याज') },
     'direct-deposit': { book: 'pb', eff: 1, n: T2('Paid straight into the bank by a customer', 'ग्राहक ने सीधे बैंक में जमा किया') },
     'direct-payment': { book: 'pb', eff: -1, n: T2('Paid by the bank on standing instructions', 'स्थायी निर्देश पर बैंक ने भुगतान किया') },
     'cheque-dishonoured': { book: 'pb', eff: -1, n: T2('Deposited cheque dishonoured', 'जमा किया चेक अस्वीकृत (अनादृत)') },
@@ -287,8 +287,8 @@
   // ---------------------------------------------------------------- shares (Companies Act 2013)
   function stagesOf(n) {
     const S = [{ id: 'application', n: T2('Application', 'आवेदन'), acc: T2('Share Application', 'अंश आवेदन') }, { id: 'allotment', n: T2('Allotment', 'आबंटन'), acc: T2('Share Allotment', 'अंश आबंटन') }];
-    if (n === 3) S.push({ id: 'call', n: T2('First and final call', 'प्रथम एवं अंतिम याचना'), acc: T2('Share First and Final Call', 'अंश प्रथम एवं अंतिम याचना') });
-    if (n === 4) S.push({ id: 'first-call', n: T2('First call', 'प्रथम याचना'), acc: T2('Share First Call', 'अंश प्रथम याचना') }, { id: 'final-call', n: T2('Second and final call', 'द्वितीय एवं अंतिम याचना'), acc: T2('Share Second and Final Call', 'अंश द्वितीय एवं अंतिम याचना') });
+    if (n === 3) S.push({ id: 'call', n: T2('First and final call', 'प्रथम और अंतिम याचना'), acc: T2('Share First and Final Call', 'अंश प्रथम और अंतिम याचना') });
+    if (n === 4) S.push({ id: 'first-call', n: T2('First call', 'प्रथम याचना'), acc: T2('Share First Call', 'अंश प्रथम याचना') }, { id: 'final-call', n: T2('Second and final call', 'द्वितीय और अंतिम याचना'), acc: T2('Share Second and Final Call', 'अंश द्वितीय और अंतिम याचना') });
     return S;
   }
 
@@ -312,20 +312,20 @@
   const avgInv = (f) => (f.openingInventory != null ? (f.openingInventory + f.inventory) / 2 : f.inventory);
   const RAT = {
     current: { n: T2('Current ratio', 'चालू अनुपात'), need: ['currentAssets', 'currentLiabilities'], u: ':1', num: (f) => f.currentAssets, den: (f) => f.currentLiabilities, nn: FIG.currentAssets, dn: FIG.currentLiabilities, ideal: 2,
-      say: (r) => (r >= 2 ? T2('At least 2 : 1: current assets cover current liabilities twice over, which is usually treated as safe.', 'कम से कम 2 : 1: चालू परिसंपत्तियाँ चालू देयताओं को दो बार चुका सकती हैं, जिसे प्रायः सुरक्षित माना जाता है।') : T2('Below 2 : 1: there is less cushion to pay short-term debts on time.', '2 : 1 से कम: अल्पकालीन देनदारियाँ समय पर चुकाने का सहारा कम है।')),
+      say: (r) => (r >= 2 ? T2('At least 2 : 1: current assets cover current liabilities twice over, which is usually treated as safe.', 'कम से कम 2 : 1: चालू परिसंपत्तियाँ चालू देयताओं को दो बार चुका सकती हैं, जिसे आम तौर पर सुरक्षित माना जाता है।') : T2('Below 2 : 1: there is less cushion to pay short-term debts on time.', '2 : 1 से कम: अल्पकालीन देनदारियाँ समय पर चुकाने का सहारा कम है।')),
       bad: (f) => [f.currentLiabilities / f.currentAssets] },
     quick: { n: T2('Quick (liquid) ratio', 'तरल अनुपात'), need: ['currentAssets', 'currentLiabilities', 'inventory'], u: ':1', num: (f) => f.currentAssets - f.inventory - (f.prepaid || 0), den: (f) => f.currentLiabilities,
       nn: T2('Quick assets (current assets − inventory − prepaid expenses)', 'तरल परिसंपत्तियाँ (चालू परिसंपत्तियाँ − मालसूची − पूर्वदत्त व्यय)'), dn: FIG.currentLiabilities, ideal: 1,
       say: (r) => (r >= 1 ? T2('At least 1 : 1: the business can pay its current liabilities without selling its stock.', 'कम से कम 1 : 1: व्यापार स्टॉक बेचे बिना चालू देयताएँ चुका सकता है।') : T2('Below 1 : 1: it would need to sell stock to pay its current liabilities.', '1 : 1 से कम: चालू देयताएँ चुकाने के लिए स्टॉक बेचना पड़ेगा।')),
       bad: (f) => [f.currentAssets / f.currentLiabilities, f.currentLiabilities / (f.currentAssets - f.inventory - (f.prepaid || 0))] },
     'debt-equity': { n: T2('Debt–equity ratio', 'ऋण-समता अनुपात'), need: ['debt', 'equity'], u: ':1', num: (f) => f.debt, den: (f) => f.equity, nn: FIG.debt, dn: FIG.equity, ideal: 2, low: true,
-      say: (r) => (r <= 2 ? T2('Up to 2 : 1 is generally treated as safe: lenders are well covered by the owners’ funds.', '2 : 1 तक प्रायः सुरक्षित माना जाता है: ऋणदाता स्वामियों की निधि से सुरक्षित हैं।') : T2('Above 2 : 1: the business depends heavily on borrowed money.', '2 : 1 से अधिक: व्यापार उधार के पैसे पर बहुत निर्भर है।')),
+      say: (r) => (r <= 2 ? T2('Up to 2 : 1 is generally treated as safe: lenders are well covered by the owners’ funds.', '2 : 1 तक आम तौर पर सुरक्षित माना जाता है: ऋणदाता स्वामियों की निधि से सुरक्षित हैं।') : T2('Above 2 : 1: the business depends heavily on borrowed money.', '2 : 1 से ज़्यादा: व्यापार उधार के पैसे पर बहुत निर्भर है।')),
       bad: (f) => [f.equity / f.debt, f.debt / (f.debt + f.equity)] },
     proprietary: { n: T2('Proprietary ratio', 'स्वामित्व अनुपात'), need: ['equity', 'totalAssets'], u: ':1', num: (f) => f.equity, den: (f) => f.totalAssets, nn: FIG.equity, dn: FIG.totalAssets,
       say: (r) => T2(`The owners have provided ${Math.round(r * 100)}% of the assets; the rest comes from outsiders.`, `परिसंपत्तियों का ${Math.round(r * 100)}% स्वामियों ने दिया है; बाक़ी बाहरी लोगों से आया है।`),
       bad: (f) => [f.totalAssets / f.equity] },
     'inventory-turnover': { n: T2('Inventory turnover ratio', 'मालसूची आवर्त अनुपात'), need: ['cogs', 'inventory'], u: 'times', num: (f) => f.cogs, den: avgInv, nn: FIG.cogs, dn: T2('Average inventory', 'औसत मालसूची'),
-      say: (r) => T2(`The stock is sold and replaced about ${r.toFixed(1)} times a year. Higher usually means goods move fast.`, `स्टॉक साल में लगभग ${r.toFixed(1)} बार बिकता और भरता है। अधिक होने का अर्थ प्रायः माल जल्दी बिकना है।`),
+      say: (r) => T2(`The stock is sold and replaced about ${r.toFixed(1)} times a year. Higher usually means goods move fast.`, `स्टॉक साल में लगभग ${r.toFixed(1)} बार बिकता और भरता है। ज़्यादा होने का अर्थ आम तौर पर माल जल्दी बिकना है।`),
       bad: (f) => [avgInv(f) / f.cogs, f.openingInventory != null ? f.cogs / f.inventory : f.revenue ? f.revenue / f.inventory : NaN] },
     'receivables-turnover': { n: T2('Trade receivables turnover ratio', 'व्यापारिक प्राप्य आवर्त अनुपात'), need: ['receivables'], u: 'times', num: (f) => (f.creditRevenue != null ? f.creditRevenue : f.revenue), den: (f) => f.receivables,
       nn: FIG.creditRevenue, dn: FIG.receivables,
@@ -348,8 +348,8 @@
 
   // ---------------------------------------------------------------- cash flow (AS 3, non-financial company)
   const CF = {
-    operating: T2('Operating activity', 'प्रचालन गतिविधि'), investing: T2('Investing activity', 'निवेश गतिविधि'),
-    financing: T2('Financing activity', 'वित्तीयन गतिविधि'), none: T2('No cash flow', 'कोई रोकड़ प्रवाह नहीं'),
+    operating: T2('Operating activity', 'प्रचालन का काम'), investing: T2('Investing activity', 'निवेश का काम'),
+    financing: T2('Financing activity', 'वित्तीयन का काम'), none: T2('No cash flow', 'कोई रोकड़ प्रवाह नहीं'),
   };
   const CF_WHY = {
     operating: T2('the day-to-day trade: buying, selling and paying the running expenses', 'रोज़ का व्यापार: ख़रीदना, बेचना और चालू ख़र्च चुकाना'),
@@ -1382,7 +1382,7 @@
           S.closed = true; mark('close');
           const res = BR.result();
           const flip = start - sum(tx.map((x) => brsSign(x.kind, from) * x.p));
-          ask(T2(`What is the ${tr(BOOKN[other])} balance?`, `${tr(BOOKN[other])} का शेष क्या है?`), numOpts(res, [flip, start + sum(tx.map((x) => x.p))]), () => H(T2('Start from one book, then add or subtract only the items the other book does not have yet.', 'एक पुस्तक से शुरू करो, फिर केवल वे मदें जोड़ो या घटाओ जो दूसरी पुस्तक में अभी नहीं हैं।')));
+          ask(T2(`What is the ${tr(BOOKN[other])} balance?`, `${tr(BOOKN[other])} का शेष क्या है?`), numOpts(res, [flip, start + sum(tx.map((x) => x.p))]), () => H(T2('Start from one book, then add or subtract only the items the other book does not have yet.', 'एक पुस्तक से शुरू करो, फिर सिर्फ़ वे मदें जोड़ो या घटाओ जो दूसरी पुस्तक में अभी नहीं हैं।')));
           say('good', () => `<p><b>${H(T2('Reconciled!', 'समाधान हो गया!'))}</b> ${H(BR.balTxt(res, other))}: <b>${inr(Math.abs(res))}</b>. ${H(T2('The two books now explain each other.', 'अब दोनों पुस्तकें एक-दूसरे से मेल खाती हैं।'))}</p>`);
           later(500, () => { api.emit('balanced'); api.emit('tallied'); api.celebrate(); });
         }
@@ -1403,7 +1403,7 @@
         const s = DP.s;
         const basis = s.method === 'wdv' ? T2(`${cfg.rate}% a year on the book value`, `पुस्तक मूल्य पर ${cfg.rate}% वार्षिक`) : cfg.life ? T2(`(cost − scrap ${inr(s.scrap)}) ÷ ${cfg.life} years`, `(लागत − अवशेष ${inr(s.scrap)}) ÷ ${cfg.life} वर्ष`) : T2(`${cfg.rate}% a year on the cost`, `लागत पर ${cfg.rate}% वार्षिक`);
         return `<h4 class="lg-h">${H(T2('The asset', 'परिसंपत्ति'))}</h4><div class="lg-card"><h5>${H(nm(s.asset))}</h5><div class="lg-kv">${tx.map((x) => `<span>${esc(fmtD(x.date, lang(), true))} · ${H(x.text)}</span><b>${inr(x.p)}</b>`).join('')}<span><b style="text-align:left">${H(T2('Cost', 'लागत'))}</b></span><b>${inr(s.cost)}</b></div><p class="lg-muted">${H(T2('Installation and carriage are added to the cost.', 'स्थापना और ढुलाई लागत में जोड़े जाते हैं।'))}</p></div>
-          <div class="lg-card"><h5>${H(DP.mname(s.method))}</h5><p class="lg-muted" style="margin:0">${H(basis)}</p><p class="lg-muted">${H(T2('Books close on 31 March. The first year counts only the months the asset was used.', 'खाते 31 मार्च को बंद होते हैं। पहले साल में केवल उपयोग वाले महीने गिने जाते हैं।'))}</p></div>`;
+          <div class="lg-card"><h5>${H(DP.mname(s.method))}</h5><p class="lg-muted" style="margin:0">${H(basis)}</p><p class="lg-muted">${H(T2('Books close on 31 March. The first year counts only the months the asset was used.', 'खाते 31 मार्च को बंद होते हैं। पहले साल में सिर्फ़ उपयोग वाले महीने गिने जाते हैं।'))}</p></div>`;
       },
       chart() {
         const s = DP.s, o = DP.o, n = s.rows.length;
@@ -1483,7 +1483,7 @@
         } else if (key === 'method') {
           if (!DP.o) { toast(T2('Comparison needs a rate (not a life in years).', 'तुलना के लिए दर चाहिए (वर्षों में आयु नहीं)।')); return; }
           S.compare = !S.compare; mark('cmp');
-          if (S.compare) { say('info', () => `<p>${H(DP.o.method === 'wdv' ? T2('The dashed line shows WDV at the same rate: a big charge early, smaller later, and it never reaches zero.', 'बिंदुदार रेखा उसी दर पर WDV दिखाती है: शुरू में अधिक, बाद में कम, और यह कभी शून्य नहीं होता।') : T2('The dashed line shows SLM at the same rate: the same charge every full year, falling in a straight line.', 'बिंदुदार रेखा उसी दर पर SLM दिखाती है: हर पूरे वर्ष समान राशि, सीधी रेखा में गिरावट।'))}</p>`); api.emit('compared'); }
+          if (S.compare) { say('info', () => `<p>${H(DP.o.method === 'wdv' ? T2('The dashed line shows WDV at the same rate: a big charge early, smaller later, and it never reaches zero.', 'बिंदुदार रेखा उसी दर पर WDV दिखाती है: शुरू में ज़्यादा, बाद में कम, और यह कभी शून्य नहीं होता।') : T2('The dashed line shows SLM at the same rate: the same charge every full year, falling in a straight line.', 'बिंदुदार रेखा उसी दर पर SLM दिखाती है: हर पूरे वर्ष समान राशि, सीधी रेखा में गिरावट।'))}</p>`); api.emit('compared'); }
         }
         render();
       },
@@ -1726,7 +1726,7 @@
         if (S.closed) {
           const t = SH.totals();
           const full = S.step === SH.st.length;
-          bs = `<div class="lg-paper ${nw('close')}" style="margin-top:12px"><h5>${H(T2('Balance sheet (extract)', 'तुलन पत्र (अंश)'))}</h5><table class="lg-tb"><tbody><tr><td colspan="2"><b>${H(T2('I. Equity and liabilities', 'I. समता एवं देयताएँ'))}</b></td></tr><tr><td class="ind">${H(T2('1. Shareholders’ funds: (a) Share capital', '1. अंशधारकों की निधियाँ: (क) अंश पूँजी'))} <small>(${H(full ? T2('subscribed and fully paid', 'अभिदत्त एवं पूर्णतः प्रदत्त') : T2('called-up and paid-up', 'याचित एवं प्रदत्त'))})</small></td><td class="n">${amt(t.cap)}</td></tr>${t.prem ? `<tr><td class="ind">${H(T2('(b) Reserves and surplus: securities premium', '(ख) संचय एवं आधिक्य: प्रतिभूति प्रीमियम'))}</td><td class="n">${amt(t.prem)}</td></tr>` : ''}<tr class="tot"><td>${H(T2('Total', 'योग'))}</td><td class="n">${amt(t.cap + t.prem)}</td></tr><tr><td colspan="2"><b>${H(T2('II. Assets', 'II. परिसंपत्तियाँ'))}</b></td></tr><tr><td class="ind">${H(T2('Current assets: cash and cash equivalents (bank)', 'चालू परिसंपत्तियाँ: रोकड़ एवं रोकड़ तुल्य (बैंक)'))}</td><td class="n">${amt(t.bank)}</td></tr><tr class="tot"><td>${H(T2('Total', 'योग'))}</td><td class="n">${amt(t.bank)}</td></tr></tbody></table></div>`;
+          bs = `<div class="lg-paper ${nw('close')}" style="margin-top:12px"><h5>${H(T2('Balance sheet (extract)', 'तुलन पत्र (अंश)'))}</h5><table class="lg-tb"><tbody><tr><td colspan="2"><b>${H(T2('I. Equity and liabilities', 'I. समता और देयताएँ'))}</b></td></tr><tr><td class="ind">${H(T2('1. Shareholders’ funds: (a) Share capital', '1. अंशधारकों की निधियाँ: (क) अंश पूँजी'))} <small>(${H(full ? T2('subscribed and fully paid', 'अभिदत्त और पूर्णतः प्रदत्त') : T2('called-up and paid-up', 'याचित और प्रदत्त'))})</small></td><td class="n">${amt(t.cap)}</td></tr>${t.prem ? `<tr><td class="ind">${H(T2('(b) Reserves and surplus: securities premium', '(ख) संचय और आधिक्य: प्रतिभूति प्रीमियम'))}</td><td class="n">${amt(t.prem)}</td></tr>` : ''}<tr class="tot"><td>${H(T2('Total', 'योग'))}</td><td class="n">${amt(t.cap + t.prem)}</td></tr><tr><td colspan="2"><b>${H(T2('II. Assets', 'II. परिसंपत्तियाँ'))}</b></td></tr><tr><td class="ind">${H(T2('Current assets: cash and cash equivalents (bank)', 'चालू परिसंपत्तियाँ: रोकड़ और रोकड़ तुल्य (बैंक)'))}</td><td class="n">${amt(t.bank)}</td></tr><tr class="tot"><td>${H(T2('Total', 'योग'))}</td><td class="n">${amt(t.bank)}</td></tr></tbody></table></div>`;
         }
         return `${SH.bars()}${jr}${bs}`;
       },
@@ -1745,7 +1745,7 @@
           if (!S.step) { toast(T2('Collect some money first.', 'पहले कुछ राशि लो।')); return; }
           S.closed = true; mark('close');
           const t = SH.totals();
-          ask(T2('How much share capital does the balance sheet show?', 'तुलन पत्र में अंश पूँजी कितनी दिखती है?'), numOpts(t.cap, [t.cap + t.prem, SH.app * SH.c[0] + (t.cap - SH.n * SH.c[0]), SH.n * SH.face]), () => H(T2('Share capital counts only the face value called so far; the premium is shown separately under reserves and surplus.', 'अंश पूँजी में केवल अब तक माँगा गया अंकित मूल्य गिना जाता है; प्रीमियम संचय एवं आधिक्य में अलग दिखता है।')));
+          ask(T2('How much share capital does the balance sheet show?', 'तुलन पत्र में अंश पूँजी कितनी दिखती है?'), numOpts(t.cap, [t.cap + t.prem, SH.app * SH.c[0] + (t.cap - SH.n * SH.c[0]), SH.n * SH.face]), () => H(T2('Share capital counts only the face value called so far; the premium is shown separately under reserves and surplus.', 'अंश पूँजी में सिर्फ़ अब तक माँगा गया अंकित मूल्य गिना जाता है; प्रीमियम संचय और आधिक्य में अलग दिखता है।')));
           say('good', () => `<p><b>${H(T2('It tallies!', 'मिल गया!'))}</b> ${H(T2(`Bank ${inr(t.bank)} = share capital ${inr(t.cap)} + securities premium ${inr(t.prem)}.`, `बैंक ${inr(t.bank)} = अंश पूँजी ${inr(t.cap)} + प्रतिभूति प्रीमियम ${inr(t.prem)}।`))}</p>`);
           later(450, () => { api.emit('tallied'); if (S.step === SH.st.length) api.celebrate(); });
         }
@@ -1837,13 +1837,13 @@
         const bw = nr ? 56 : 70, xs = (i) => (nr ? 14 + i * 76 : 40 + i * 118);
         let bars = vals.map(([k, a, b, v], i) => { const top = k === 'open' ? y(b) : y(Math.max(a, b)), h = k === 'open' ? y(mn < 0 ? 0 : mn) - y(b) : Math.abs(y(a) - y(b)); const col = k === 'open' ? '#64748B' : v >= 0 ? '#14B8A6' : '#FF6B57'; return `<rect x="${xs(i)}" y="${top}" width="${bw}" height="${Math.max(2, h)}" rx="6" fill="${col}"/><text x="${xs(i) + bw / 2}" y="${top - 6}" text-anchor="middle" style="font:800 12px var(--font-display);fill:#1E293B">${k === 'open' ? '' : v >= 0 ? '+' : '−'}${esc(amt(Math.abs(k === 'open' ? b : v)).replace(/\.\d+$/, ''))}</text><text x="${xs(i) + bw / 2}" y="236" text-anchor="middle" style="font:700 11.5px var(--font-body);fill:#334155">${esc(tr(lab[k]))}</text>`; }).join('');
         bars += `<rect x="${xs(4)}" y="${y(close)}" width="${bw}" height="${Math.max(2, y(mn < 0 ? 0 : mn) - y(close))}" rx="6" fill="#1E3A8A" class="${S.closed ? 'lg-grow' : ''}" opacity="${S.closed ? 1 : 0.25}"/><text x="${xs(4) + bw / 2}" y="${y(close) - 6}" text-anchor="middle" style="font:800 12px var(--font-display);fill:#1E293B">${S.closed ? esc(amt(close).replace(/\.\d+$/, '')) : '?'}</text><text x="${xs(4) + bw / 2}" y="236" text-anchor="middle" style="font:700 11.5px var(--font-body);fill:#334155">${esc(tr(lab.close))}</text>`;
-        const stmt = S.closed ? `<div class="lg-paper ${nw('close')}" style="margin-top:12px"><h5>${H(T2('Cash flow statement (summary)', 'रोकड़ प्रवाह विवरण (सारांश)'))}</h5><table class="lg-tb"><tbody>${['operating', 'investing', 'financing'].map((c) => `<tr><td>${H(T2(`Net cash from ${c} activities`, `${tr(CF[c]).replace(' गतिविधि', '')} गतिविधियों से शुद्ध रोकड़`))}</td><td class="n">${s[c] < 0 ? '(' + amt(-s[c]) + ')' : amt(s[c])}</td></tr>`).join('')}<tr class="tot"><td>${H(T2('Net increase (decrease) in cash', 'रोकड़ में शुद्ध वृद्धि (कमी)'))}</td><td class="n">${close - open < 0 ? '(' + amt(open - close) + ')' : amt(close - open)}</td></tr><tr><td>${H(T2('Add: cash at the beginning', 'जोड़ें: आरंभ में रोकड़'))}</td><td class="n">${amt(open)}</td></tr><tr class="tot"><td>${H(T2('Cash at the end', 'अंत में रोकड़'))}</td><td class="n">${amt(close)}</td></tr></tbody></table></div>` : '';
+        const stmt = S.closed ? `<div class="lg-paper ${nw('close')}" style="margin-top:12px"><h5>${H(T2('Cash flow statement (summary)', 'रोकड़ प्रवाह विवरण (सारांश)'))}</h5><table class="lg-tb"><tbody>${['operating', 'investing', 'financing'].map((c) => `<tr><td>${H(T2(`Net cash from ${c} activities`, `${tr(CF[c]).replace(' का काम', '')} के कामों से शुद्ध रोकड़`))}</td><td class="n">${s[c] < 0 ? '(' + amt(-s[c]) + ')' : amt(s[c])}</td></tr>`).join('')}<tr class="tot"><td>${H(T2('Net increase (decrease) in cash', 'रोकड़ में शुद्ध वृद्धि (कमी)'))}</td><td class="n">${close - open < 0 ? '(' + amt(open - close) + ')' : amt(close - open)}</td></tr><tr><td>${H(T2('Add: cash at the beginning', 'जोड़ें: शुरू में रोकड़'))}</td><td class="n">${amt(open)}</td></tr><tr class="tot"><td>${H(T2('Cash at the end', 'अंत में रोकड़'))}</td><td class="n">${amt(close)}</td></tr></tbody></table></div>` : '';
         return `<div class="lg-bk">${bucket('operating')}${bucket('investing')}${bucket('financing')}</div>${none.length ? `<div class="lg-mini" data-b="none" style="margin-top:10px;--c:#94A3B8"><h6><i></i>${H(CF.none)}</h6>${none.map((x) => `<div class="lg-mi ghost"><span>${H(x.text)}</span><b>${amt(x.p)}</b></div>`).join('')}</div>` : '<div data-b="none"></div>'}<svg class="lg-chart" style="margin-top:12px" viewBox="0 0 ${W} 250" role="img" aria-label="${esc(tr(T2('From opening cash to closing cash', 'प्रारंभिक रोकड़ से अंतिम रोकड़ तक')))}"><line x1="30" x2="${W - 20}" y1="${y(0)}" y2="${y(0)}" stroke="#1E3A8A" stroke-width="1.5"/>${bars}</svg>${stmt}`;
       },
       bar: () => btn('post', T2('Show me', 'मुझे दिखाओ'), 'go', tx.every((x) => S.place[x.id]), ICO.eye) + btn('balance', T2('Find the closing cash', 'अंतिम रोकड़ निकालो'), 'bal', !tx.every((x) => S.place[x.id]) || S.closed, ICO.bal),
       why(x) {
         const k = cfOf[x.id];
-        if (k.c === 'none') return k.why === 'swap' ? T2('Cash only moves between cash in hand and the bank; both are cash, so nothing flows in or out.', 'रोकड़ केवल हाथ और बैंक के बीच चलती है; दोनों रोकड़ ही हैं, इसलिए कुछ अंदर या बाहर नहीं जाता।') : T2('No cash moves at all here (it is on credit or only a book entry), so it is not in the cash flow statement.', 'यहाँ कोई रोकड़ नहीं चलती (उधार है या केवल लेखा प्रविष्टि), इसलिए यह रोकड़ प्रवाह विवरण में नहीं आता।');
+        if (k.c === 'none') return k.why === 'swap' ? T2('Cash only moves between cash in hand and the bank; both are cash, so nothing flows in or out.', 'रोकड़ सिर्फ़ हाथ और बैंक के बीच चलती है; दोनों रोकड़ ही हैं, इसलिए कुछ अंदर या बाहर नहीं जाता।') : T2('No cash moves at all here (it is on credit or only a book entry), so it is not in the cash flow statement.', 'यहाँ कोई रोकड़ नहीं चलती (उधार है या सिर्फ़ लेखा प्रविष्टि), इसलिए यह रोकड़ प्रवाह विवरण में नहीं आता।');
         return T2(`Cash ${k.inflow > 0 ? 'comes in' : 'goes out'} for ${tr(nm(k.other)).toLowerCase()}: that is ${CF_WHY[k.c].en}, so it is a${k.c === 'operating' ? 'n' : ''} ${CF[k.c].en.toLowerCase()}.`, `${tr(nm(k.other))} के लिए रोकड़ ${k.inflow > 0 ? 'आती' : 'जाती'} है: यह ${CF_WHY[k.c].hi} है, इसलिए यह ${CF[k.c].hi} है।`);
       },
       put(x, demo) {
@@ -1859,7 +1859,7 @@
           if (S.place[id]) { toast(T2('Already classified.', 'पहले ही वर्गीकृत है।')); return; }
           S.sel = id; S.msg = null;
           const x = byId[id];
-          ask(T2('Which activity is this?', 'यह कौन-सी गतिविधि है?'), ['operating', 'investing', 'financing', 'none'].map((c) => ({ l: CF[c], right: c === cfOf[id].c })), () => H(CFV.why(x)),
+          ask(T2('Which activity is this?', 'यह कौन-सा काम है?'), ['operating', 'investing', 'financing', 'none'].map((c) => ({ l: CF[c], right: c === cfOf[id].c })), () => H(CFV.why(x)),
             { hint: T2('Ask: does cash really move? Is it daily trade, long-term assets, or owners and lenders?', 'सोचो: क्या सच में रोकड़ चलती है? क्या यह रोज़ का व्यापार है, दीर्घकालीन परिसंपत्ति, या स्वामी और ऋणदाता?'), onRight: () => { CFV.put(x, false); } });
           api.emit('selected:' + id);
         } else if (key === 'post') {
@@ -1871,7 +1871,7 @@
           if (S.closed) { toast(T2('Already found.', 'पहले ही निकाला जा चुका है।')); return; }
           S.closed = true;
           const s = CFV.sums(), open = P(cfg.opening || 0), close = open + s.operating + s.investing + s.financing;
-          ask(T2('How much net cash came from operating activities?', 'प्रचालन गतिविधियों से कितनी शुद्ध रोकड़ आई?'), numOpts(s.operating, [s.operating + s.investing, close, -s.operating]), () => H(T2('Add the operating inflows and subtract the operating outflows.', 'प्रचालन के अंतर्वाह जोड़ो और बहिर्वाह घटाओ।')));
+          ask(T2('How much net cash came from operating activities?', 'प्रचालन के कामों से कितनी शुद्ध रोकड़ आई?'), numOpts(s.operating, [s.operating + s.investing, close, -s.operating]), () => H(T2('Add the operating inflows and subtract the operating outflows.', 'प्रचालन के अंतर्वाह जोड़ो और बहिर्वाह घटाओ।')));
           say('good', () => `<p><b>${H(T2('It tallies!', 'मिल गया!'))}</b> ${H(T2(`Opening cash ${inr(open)} + net flow ${inr(close - open)} = closing cash ${inr(close)}, the same as the cash and bank balances.`, `प्रारंभिक रोकड़ ${inr(open)} + शुद्ध प्रवाह ${inr(close - open)} = अंतिम रोकड़ ${inr(close)}, जो रोकड़ और बैंक शेष के बराबर है।`))}</p>`);
           later(500, () => { api.emit('tallied'); api.celebrate(); });
         }

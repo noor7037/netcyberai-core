@@ -49,12 +49,15 @@ type Props = {
   checking: boolean;
   onRemove: (file: ComposerFile) => void;
   fileError: string | null;
+  // Two children on the phone and none chosen: the attach was refused with 409, so the line carries a link home (its words).
+  fileHome?: string | null;
   voice: { secondsLeft: number } | null;
   // W16-B5: "Call <tutor>": the same composer, a second way in. Opens the call on this subject, keeping the chat.
   call?: { href: string; label: string } | null;
   historyOpen: boolean;
   historyFor: string;
-  onHistory: () => void;
+  // Absent on Ask (C651), where the answers are the screen and nothing is under them.
+  onHistory: (() => void) | null;
   // W9-A (C406): the chat is full; nothing can be typed, attached or said until a new chat is started.
   locked?: boolean;
   // Shown above the field, inside the pinned composer (the full chat's message and its action).
@@ -239,6 +242,11 @@ export function Composer(p: Props) {
           <p role={line.alert ? 'alert' : 'status'} data-tutor-notice={line.alert ? 'alert' : 'status'} className="fam-acc-in mx-1 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate shadow-sm ring-1 ring-slate/10">
             {voice.state === 'recording' && <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-coral-deep motion-reduce:animate-none" />}
             {line.text}
+            {line.text === p.fileError && p.fileHome && (
+              <Link href="/family" data-choose-child-link className="fam-press inline-flex min-h-[44px] items-center font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
+                {p.fileHome}
+              </Link>
+            )}
           </p>
         )}
         <div className="flex items-end gap-2">
@@ -429,20 +437,22 @@ export function Composer(p: Props) {
               )}
             </div>
           </div>
-          <button
-            type="button"
-            data-tutor-history
-            aria-label={w['fam.tutor.tabConversation']}
-            aria-expanded={p.historyOpen}
-            aria-controls={p.historyFor}
-            onClick={p.onHistory}
-            className={`fam-surface fam-press flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl ${p.historyOpen ? 'bg-ink text-white' : 'bg-white text-ink'}`}
-          >
-            <svg aria-hidden="true" className="h-6 w-6" {...ICON}>
-              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-              <path d="M12 8v4l2.5 1.5" />
-            </svg>
-          </button>
+          {p.onHistory && (
+            <button
+              type="button"
+              data-tutor-history
+              aria-label={w['fam.tutor.tabConversation']}
+              aria-expanded={p.historyOpen}
+              aria-controls={p.historyFor}
+              onClick={p.onHistory}
+              className={`fam-surface fam-press flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl ${p.historyOpen ? 'bg-ink text-white' : 'bg-white text-ink'}`}
+            >
+              <svg aria-hidden="true" className="h-6 w-6" {...ICON}>
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+                <path d="M12 8v4l2.5 1.5" />
+              </svg>
+            </button>
+          )}
         </div>
       </form>
     </div>

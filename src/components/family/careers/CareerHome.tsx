@@ -37,7 +37,7 @@ export async function CareerHome({ search, stream }: { search: { q?: string | st
   const hub = HUB_PRESENTATION.careers;
   const [home, future, entries, crosses] = await familyPageRead(page, async (db) => {
     const loaded = await loadCareerHome(db, { q: s, field: field || undefined, level: level || undefined, stream }, today);
-    const exams = await loadFutureCards(db, 'careers', child.classLevel, child.stateCode ?? null, today);
+    const exams = await loadFutureCards(db, 'careers', child.classLevel, child.stateCode || null, today);
     const old = await loadHubEntries(db, 'careers', child.classLevel, null);
     const cross = stream ? await loadStreamCrosses(db, stream, today) : [];
     return [loaded, exams, old, cross] as const;
@@ -116,7 +116,7 @@ export async function CareerHome({ search, stream }: { search: { q?: string | st
         {(q || future.main.length > 0 || future.planAhead.length > 0) && (
           <section data-exams-strip>
             <h2 className="mb-2 text-sm font-extrabold text-ink">{t(lang, 'fam.career.examsStrip')}</h2>
-            <FutureHub cards={future.main} planAhead={future.planAhead} lang={lang} classLevel={child.classLevel} stateCode={child.stateCode ?? null} q={q} path={hub.path} />
+            <FutureHub cards={future.main} planAhead={future.planAhead} lang={lang} classLevel={child.classLevel} stateCode={child.stateCode || null} q={q} path={hub.path} />
           </section>
         )}
         {entries.length > 0 && (
