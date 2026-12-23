@@ -32,16 +32,16 @@ All copy below reflects the live product status (**pre-launch**) and pricing pub
 - **Contact Email:** `contact@schoolingroot.com`
 - **Location / Headquarters:** `Gurugram / Palwal, Haryana, India`
 - **Suggested Categories:** `School Management Software`, `School ERP Software`, `Parent-Teacher Communication Software`, `Fee Management Software`
-- **One-line Tagline (58 chars):** `Pre-launch AI-powered school ERP with WhatsApp for parents`
+- **One-line Tagline (109 chars):** `Pre-launch AI-powered schooling ecosystem: school management (ERP), TeacherRoot & TopperRoot with Focus Lock.`
 
-- **Short Description (232 chars):**
+- **Short Description (233 chars):**
   ```text
-  SchoolingRoot (pre-launch) by NetCyberAI is a connected school management ecosystem built in India. It combines school administration, TeacherRoot for teachers, TopperRoot & Focus Lock for students, and bilingual WhatsApp updates for parents.
+  SchoolingRoot (pre-launch) by NetCyberAI is a truly AI-powered schooling ecosystem: school management software (ERP), TeacherRoot for teachers, TopperRoot with Focus Lock for students and parents, and updates for parents on WhatsApp.
   ```
 
 - **Long Description:**
   ```text
-  SchoolingRoot is a pre-launch school management and family learning ecosystem built by NetCyberAI in India (Gurugram / Palwal, Haryana).
+  SchoolingRoot is a pre-launch, truly AI-powered schooling ecosystem built by NetCyberAI in India (Gurugram / Palwal, Haryana): school management software (ERP), TeacherRoot for teachers, and TopperRoot with Focus Lock for students and parents.
 
   What SchoolingRoot brings into one system:
   - School Administration & Principal Dashboard: Student records, CSV import, attendance, fees & UPI receipts directly to the school's bank account, admissions tracking, staff payroll, exam marks, report cards, and UDISE+ / APAAR compliance exports.
