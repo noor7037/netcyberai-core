@@ -7,32 +7,69 @@
  "topics": [
   {
    "n": "2.1",
-   "title": "Introduction: position, path length, displacement and frame of reference",
-   "labs": [],
-   "why_no_lab": "The reader's map of a walk from home to school shows path length and displacement more clearly than a simulation; the labs start with velocity."
+   "title": "Position, path length and displacement",
+   "labs": [
+    "c11-physics-keph1-ch02-walk-origin"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.1.2",
+   "title": "Average velocity, average speed and x–t graphs",
+   "labs": [
+    "c11-physics-keph1-ch02-market-trip",
+    "c11-physics-keph1-ch02-pit-walk"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.2",
-   "title": "Instantaneous velocity and speed",
+   "title": "Instantaneous velocity",
    "labs": [
-    "c11-physics-keph1-ch02-xt-slope"
+    "c11-physics-keph1-ch02-chord-tangent"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.3",
-   "title": "Acceleration",
+   "title": "Acceleration and its sign",
    "labs": [
-    "c11-physics-keph1-ch02-braking-vt"
+    "c11-physics-keph1-ch02-signs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.3.2",
+   "title": "The v–t graph: slope and area",
+   "labs": [
+    "c11-physics-keph1-ch02-strips",
+    "c11-physics-keph1-ch02-signed-area"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.4",
-   "title": "Kinematic equations for uniformly accelerated motion",
+   "title": "The equations of motion",
+   "labs": [
+    "c11-physics-keph1-ch02-pick-equation"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4.2",
+   "title": "Falling and throwing up",
    "labs": [
     "c11-physics-keph1-ch02-throw-up",
-    "c11-physics-keph1-ch02-heavy-light-fall"
+    "c11-physics-keph1-ch02-strobe"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4.3",
+   "title": "Stopping distance and reaction time",
+   "labs": [
+    "c11-physics-keph1-ch02-stopping",
+    "c11-physics-keph1-ch02-reflex"
    ],
    "why_no_lab": null
   },
@@ -47,70 +84,88 @@
  ],
  "labs": [
   {
-   "id": "c11-physics-keph1-ch02-xt-slope",
-   "topic": "2.2",
-   "template": "motion",
+   "id": "c11-physics-keph1-ch02-walk-origin",
+   "topic": "2.1",
+   "template": "linemotion",
    "title": {
-    "en": "Instantaneous velocity from a position–time graph",
-    "hi": "स्थिति–समय ग्राफ़ से तात्क्षणिक वेग"
+    "en": "Path length, displacement and the origin",
+    "hi": "पथ-लंबाई, विस्थापन और मूल बिंदु"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "1d",
-    "vehicle": "car",
-    "u": 0,
-    "a": 2
+    "mode": "walk",
+    "min": -6,
+    "max": 10,
+    "second": 5
    },
    "steps": [
     {
      "kind": "do",
-     "target": "graph",
-     "expect": "graph:dt",
+     "target": "forward",
+     "expect": "stepped",
      "say": {
-      "en": "Tap the distance–time tab so the graph shows position against time.",
-      "hi": "दूरी–समय टैब पर टैप करो ताकि ग्राफ़ समय के साथ स्थिति दिखाए।"
+      "en": "Tap + 1 m to take the first step.",
+      "hi": "पहला क़दम लेने के लिए + 1 m पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The car starts from rest at a traffic light and speeds up steadily. What shape will its position–time graph have?",
-      "hi": "कार ट्रैफ़िक लाइट पर विराम से चलकर लगातार तेज़ होती है। उसके स्थिति–समय ग्राफ़ का आकार कैसा होगा?"
+      "en": "You walk 3 m forward and then 3 m back. What will the two readings be?",
+      "hi": "तुम 3 m आगे और फिर 3 m पीछे चलते हो। दोनों माप क्या होंगे?"
      },
      "options": [
       {
-       "id": "line",
-       "en": "A straight sloping line",
-       "hi": "एक सीधी तिरछी रेखा"
+       "id": "a",
+       "en": "Both 0",
+       "hi": "दोनों 0"
       },
       {
-       "id": "steeper",
-       "en": "A curve that gets steeper",
-       "hi": "एक वक्र जो लगातार ढलवाँ होता जाता है"
+       "id": "b",
+       "en": "Both 6 m",
+       "hi": "दोनों 6 m"
       },
       {
-       "id": "flatter",
-       "en": "A curve that gets flatter",
-       "hi": "एक वक्र जो लगातार सपाट होता जाता है"
+       "id": "c",
+       "en": "Path length 6 m, displacement 0",
+       "hi": "पथ-लंबाई 6 m, विस्थापन 0"
       }
      ],
-     "answer": "steeper"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "stopped",
+     "target": "step:*",
+     "expect": "returned",
      "say": {
-      "en": "Press Play and watch the graph draw itself as the car moves.",
-      "hi": "चलाओ दबाओ और कार के चलने के साथ ग्राफ़ बनते देखो।"
+      "en": "Walk a few steps with the + and − buttons, then come back to the house.",
+      "hi": "+ और − बटन से कुछ क़दम चलो, फिर घर पर लौट आओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:*",
+     "expect": "stepped",
+     "say": {
+      "en": "Take one more step to either side and watch the green arrow.",
+      "hi": "किसी भी तरफ़ एक और क़दम लो और हरा तीर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "origin:second",
+     "expect": "origin:second",
+     "say": {
+      "en": "Now tap \"Origin: tree\". Which readings change?",
+      "hi": "अब \"मूल बिंदु: पेड़\" पर टैप करो। कौन से माप बदले?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The slope of the position–time graph at any instant is the instantaneous velocity, v = dx/dt. The car gets faster, so the slope keeps increasing and the curve bends upward. Average velocity over a stretch is the slope of the straight line joining its two ends.",
-      "hi": "स्थिति–समय ग्राफ़ का किसी क्षण पर ढाल ही तात्क्षणिक वेग है, v = dx/dt। कार तेज़ होती जाती है, इसलिए ढाल बढ़ता जाता है और वक्र ऊपर की ओर मुड़ता है। किसी हिस्से का औसत वेग उसके दोनों सिरों को जोड़ने वाली सीधी रेखा का ढाल है।"
+      "en": "Every step added 1 m to the path length. The displacement went back to 0 at the house. When the origin moved to the tree, 5 m was taken away from every position, so the position changed, and the displacement did not.",
+      "hi": "हर क़दम पर पथ-लंबाई में 1 m जुड़ा। घर लौटने पर विस्थापन 0 हो गया। मूल बिंदु पेड़ पर गया तो हर स्थिति में से 5 m घट गए। इसलिए स्थिति बदली, विस्थापन नहीं।"
      }
     },
     {
@@ -118,73 +173,28 @@
      "items": [
       {
        "q": {
-        "en": "On a position–time graph, the instantaneous velocity at a moment is:",
-        "hi": "स्थिति–समय ग्राफ़ पर किसी क्षण का तात्क्षणिक वेग है:"
+        "en": "The tree is at x = 5 m from the house. With the tree as origin, the house is at",
+        "hi": "पेड़ घर से x = 5 m पर है। पेड़ को मूल बिंदु मानें तो घर कहाँ है?"
        },
        "options": [
-        {
-         "en": "The slope of the tangent at that point",
-         "hi": "उस बिंदु पर स्पर्श रेखा का ढाल"
-        },
-        {
-         "en": "The height of the graph at that point",
-         "hi": "उस बिंदु पर ग्राफ़ की ऊँचाई"
-        },
-        {
-         "en": "The area under the graph up to that point",
-         "hi": "उस बिंदु तक ग्राफ़ के नीचे का क्षेत्रफल"
-        }
+        "−5 m",
+        "+5 m",
+        "0"
        ],
        "answer": 0,
        "why": {
-        "en": "Velocity is the rate of change of position, dx/dt, which is the slope of the tangent.",
-        "hi": "वेग स्थिति के बदलने की दर dx/dt है, जो स्पर्श रेखा का ढाल है।"
+        "en": "0 − 5 = −5 m: the house is on the negative side of the tree.",
+        "hi": "0 − 5 = −5 m: घर पेड़ की ऋणात्मक तरफ़ है।"
        },
        "wrong": [
         "",
         {
-         "en": "The height is the position x itself, not how fast x is changing.",
-         "hi": "ऊँचाई तो स्थिति x है, यह नहीं कि x कितनी तेज़ी से बदल रही है।"
+         "en": "The distance is 5 m, but the side has changed.",
+         "hi": "दूरी 5 m ही है, पर तरफ़ बदल गई।"
         },
         {
-         "en": "Area under a position–time graph has no simple meaning; area under a velocity–time graph gives displacement.",
-         "hi": "स्थिति–समय ग्राफ़ के नीचे के क्षेत्रफल का कोई सरल अर्थ नहीं; वेग–समय ग्राफ़ के नीचे का क्षेत्रफल विस्थापन देता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A position–time graph is a straight sloping line. The object has:",
-        "hi": "एक स्थिति–समय ग्राफ़ सीधी तिरछी रेखा है। वस्तु का:"
-       },
-       "options": [
-        {
-         "en": "Constant velocity",
-         "hi": "वेग स्थिर है"
-        },
-        {
-         "en": "Constant acceleration, not zero",
-         "hi": "त्वरण स्थिर है, शून्य नहीं"
-        },
-        {
-         "en": "Zero velocity",
-         "hi": "वेग शून्य है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A straight line has the same slope everywhere, so the velocity never changes.",
-        "hi": "सीधी रेखा का ढाल हर जगह एक-सा होता है, इसलिए वेग नहीं बदलता।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Steady speeding up makes the line curve, as you just saw; a straight line means no change in velocity.",
-         "hi": "लगातार तेज़ होने पर रेखा मुड़ती है, जैसा तुमने अभी देखा; सीधी रेखा का अर्थ है वेग में कोई बदलाव नहीं।"
-        },
-        {
-         "en": "Zero velocity gives a flat, horizontal line, not a sloping one.",
-         "hi": "शून्य वेग पर रेखा क्षैतिज और सपाट होती है, तिरछी नहीं।"
+         "en": "Only the origin itself is at 0, and that is now the tree.",
+         "hi": "0 पर सिर्फ़ मूल बिंदु होता है, और अब वह पेड़ है।"
         }
        ]
       }
@@ -193,77 +203,84 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Set a = 0 and u = 10 m/s and play again: the curve becomes a straight line. Then drag the car yourself, fast and slow, and watch the slope.",
-      "hi": "a = 0 और u = 10 m/s करके फिर चलाओ: वक्र सीधी रेखा बन जाता है। फिर कार को ख़ुद तेज़ और धीरे खींचकर ढाल देखो।"
+      "en": "Can you make the path length 12 m and the displacement −2 m?",
+      "hi": "क्या तुम पथ-लंबाई 12 m और विस्थापन −2 m बना सकते हो?"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch02-braking-vt",
-   "topic": "2.3",
-   "template": "motion",
+   "id": "c11-physics-keph1-ch02-market-trip",
+   "topic": "2.1.2",
+   "template": "linemotion",
    "title": {
-    "en": "An auto brakes: the velocity–time graph",
-    "hi": "ऑटो ब्रेक लगाता है: वेग–समय ग्राफ़"
+    "en": "To the market and back",
+    "hi": "बाज़ार जाना और लौटना"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "1d",
-    "vehicle": "auto",
-    "u": 20,
-    "a": -4
+    "mode": "trip",
+    "legs": [
+     {
+      "v": 5,
+      "t": 30
+     },
+     {
+      "v": -7.5,
+      "t": 20
+     }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "graph",
-     "expect": "graph:vt",
+     "target": "slider:time",
+     "expect": "leg:1",
      "say": {
-      "en": "Tap the velocity–time tab.",
-      "hi": "वेग–समय टैब पर टैप करो।"
+      "en": "Slide the time to 30 min. He is at the market.",
+      "hi": "समय को 30 min तक खिसकाओ। वह बाज़ार पहुँच गया।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The auto moves at 20 m/s and the driver brakes with an acceleration of −4 m/s². How long does it take to stop?",
-      "hi": "ऑटो 20 m/s से चल रहा है और चालक −4 m/s² के त्वरण से ब्रेक लगाता है। उसे रुकने में कितना समय लगेगा?"
+      "en": "He walks back faster, at 7.5 km/h. What is his average velocity when he reaches home?",
+      "hi": "वह ज़्यादा तेज़, 7.5 km/h से लौटता है। घर पहुँचने पर उसका औसत वेग कितना होगा?"
      },
      "options": [
       {
-       "id": "4",
-       "en": "4 s",
-       "hi": "4 सेकंड"
+       "id": "a",
+       "en": "6 km/h",
+       "hi": "6 किमी/घंटा (km/h)"
       },
       {
-       "id": "5",
-       "en": "5 s",
-       "hi": "5 सेकंड"
+       "id": "b",
+       "en": "zero",
+       "hi": "शून्य"
       },
       {
-       "id": "80",
-       "en": "80 s",
-       "hi": "80 सेकंड"
+       "id": "c",
+       "en": "6.25 km/h",
+       "hi": "6.25 किमी/घंटा (km/h)"
       }
      ],
-     "answer": "5"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "stopped",
+     "target": "slider:time",
+     "expect": "leg:2",
      "say": {
-      "en": "Press Play and watch the velocity fall to zero.",
-      "hi": "चलाओ दबाओ और वेग को शून्य तक गिरते देखो।"
+      "en": "Slide the time to 50 min and watch the dashed line.",
+      "hi": "समय को 50 min तक खिसकाओ और टूटी लाइन देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Acceleration is the rate of change of velocity, a = dv/dt. Here v drops by 4 m/s every second, so it reaches zero after 20 ÷ 4 = 5 s, and the v–t graph is a straight line sloping down. The area under the v–t graph is the displacement: ½ × 20 × 5 = 50 m.",
-      "hi": "त्वरण वेग के बदलने की दर है, a = dv/dt। यहाँ v हर सेकंड 4 m/s घटता है, इसलिए 20 ÷ 4 = 5 s में शून्य हो जाता है, और v–t ग्राफ़ नीचे झुकती सीधी रेखा है। v–t ग्राफ़ के नीचे का क्षेत्रफल विस्थापन है: ½ × 20 × 5 = 50 m।"
+      "en": "The dashed line joins the start to the present place. Its slope is the average velocity. When he is home the line is flat, so average velocity is 0. The average speed is 5 km in 5/6 h, which is 6 km/h.",
+      "hi": "टूटी लाइन शुरुआत को अभी की जगह से जोड़ती है। इसकी ढाल औसत वेग है। घर पहुँचने पर लाइन सपाट है, इसलिए औसत वेग 0 है। औसत चाल 5/6 h में 5 km, यानी 6 km/h है।"
      }
     },
     {
@@ -271,73 +288,158 @@
      "items": [
       {
        "q": {
-        "en": "What does the area under a velocity–time graph give?",
-        "hi": "वेग–समय ग्राफ़ के नीचे का क्षेत्रफल क्या देता है?"
+        "en": "Why is the average speed 6 km/h and not 6.25 km/h, the middle of 5 and 7.5?",
+        "hi": "औसत चाल 6 km/h क्यों है, 5 और 7.5 के बीच की 6.25 km/h क्यों नहीं?"
        },
        "options": [
         {
-         "en": "Displacement",
-         "hi": "विस्थापन"
+         "en": "He walked farther at 5 km/h",
+         "hi": "वह 5 km/h पर ज़्यादा दूर चला"
         },
         {
-         "en": "Acceleration",
-         "hi": "त्वरण"
+         "en": "The velocity was negative on the way back",
+         "hi": "लौटते समय वेग ऋणात्मक था"
         },
         {
-         "en": "Time taken",
-         "hi": "लगा समय"
+         "en": "He spent more time at 5 km/h",
+         "hi": "वह 5 km/h पर ज़्यादा देर चला"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Each thin strip has area v × Δt, which is the small displacement in that time; adding the strips gives the total displacement.",
-        "hi": "हर पतली पट्टी का क्षेत्रफल v × Δt है, जो उस समय का छोटा विस्थापन है; सारी पट्टियाँ जोड़ने पर कुल विस्थापन मिलता है।"
+        "en": "30 min at 5 km/h and only 20 min at 7.5 km/h.",
+        "hi": "5 km/h पर 30 min और 7.5 km/h पर सिर्फ़ 20 min।"
        },
        "wrong": [
-        "",
         {
-         "en": "Acceleration is the slope of the v–t graph, not the area under it.",
-         "hi": "त्वरण v–t ग्राफ़ का ढाल है, उसके नीचे का क्षेत्रफल नहीं।"
+         "en": "Both ways are 2.5 km.",
+         "hi": "दोनों तरफ़ 2.5 km ही है।"
         },
         {
-         "en": "Time is read along the horizontal axis; the area multiplies velocity by time.",
-         "hi": "समय क्षैतिज अक्ष पर पढ़ा जाता है; क्षेत्रफल वेग को समय से गुणा करता है।"
-        }
+         "en": "Speed has no sign.",
+         "hi": "चाल का कोई चिह्न नहीं होता।"
+        },
+        ""
        ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the time at which the average velocity is 1.88 km/h. Is there another time with the same average speed?",
+      "hi": "वह समय ढूँढो जब औसत वेग 1.88 km/h है। क्या किसी और समय पर भी औसत चाल इतनी ही है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-pit-walk",
+   "topic": "2.1.2",
+   "template": "linemotion",
+   "title": {
+    "en": "Five steps on, three steps back",
+    "hi": "पाँच क़दम आगे, तीन क़दम पीछे"
+   },
+   "minutes": 5,
+   "level": "stretch",
+   "config": {
+    "mode": "walk",
+    "min": -2,
+    "max": 16,
+    "goal": 13,
+    "pattern": [
+     5,
+     -3
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "repeat",
+     "expect": "repeated",
+     "say": {
+      "en": "Press the pattern button once: 5 steps on, 3 steps back.",
+      "hi": "पैटर्न बटन एक बार दबाओ: 5 क़दम आगे, 3 क़दम पीछे।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The dashed line on the graph is the pit at 13 m. When will he fall in?",
+      "hi": "ग्राफ़ की टूटी लाइन 13 m वाला गड्ढा है। वह कब गिरेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "after 37 s",
+       "hi": "37 s बाद"
       },
       {
+       "id": "b",
+       "en": "after 52 s",
+       "hi": "52 s बाद"
+      },
+      {
+       "id": "c",
+       "en": "after 40 s",
+       "hi": "40 s बाद"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "repeat",
+     "expect": "goal",
+     "say": {
+      "en": "Keep pressing the pattern button until the graph touches the dashed line.",
+      "hi": "पैटर्न बटन दबाते रहो, जब तक ग्राफ़ टूटी लाइन को न छू ले।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Four rounds take 32 s and bring him to 8 m. In the fifth round the 5 steps forward take him from 8 m to 13 m, so he falls at 32 + 5 = 37 s, before he can step back.",
+      "hi": "चार चक्कर में 32 s लगते हैं और वह 8 m पर पहुँचता है। पाँचवें चक्कर में आगे के 5 क़दम उसे 8 m से 13 m पर ले जाते हैं। इसलिए वह 32 + 5 = 37 s पर, पीछे हटने से पहले ही गिर जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
        "q": {
-        "en": "The auto still moves forward, but its acceleration is negative. This means it is:",
-        "hi": "ऑटो अब भी आगे चल रहा है, पर उसका त्वरण ऋणात्मक है। इसका अर्थ है कि वह:"
+        "en": "If the pit were 11 m away, he would fall in after",
+        "hi": "गड्ढा 11 m दूर होता तो वह गिरता"
        },
        "options": [
         {
-         "en": "Slowing down",
-         "hi": "धीमा हो रहा है"
+         "en": "44 s",
+         "hi": "44 s बाद"
         },
         {
-         "en": "Moving backwards",
-         "hi": "पीछे चल रहा है"
+         "en": "29 s",
+         "hi": "29 s बाद"
         },
         {
-         "en": "Standing still",
-         "hi": "रुका हुआ है"
+         "en": "35 s",
+         "hi": "35 s बाद"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Velocity is positive and acceleration is negative, so they point opposite ways and the speed falls.",
-        "hi": "वेग धनात्मक और त्वरण ऋणात्मक है, यानी दोनों उलटी दिशा में हैं, इसलिए चाल घटती है।"
+        "en": "Three rounds (24 s) bring him to 6 m, and 5 steps more to 11 m.",
+        "hi": "तीन चक्कर (24 s) में वह 6 m पर, और 5 क़दम में 11 m पर।"
        },
        "wrong": [
+        {
+         "en": "This uses the average of 2 m in 8 s to the very end.",
+         "hi": "इसमें आख़िर तक 8 s में 2 m वाला औसत लिया।"
+        },
         "",
         {
-         "en": "The sign of acceleration tells how velocity changes, not which way the auto moves; v is still positive.",
-         "hi": "त्वरण का चिह्न बताता है कि वेग कैसे बदल रहा है, ऑटो किस ओर चल रहा है यह नहीं; v अभी भी धनात्मक है।"
-        },
-        {
-         "en": "It is moving until the very end; a standing auto has v = 0 and the graph would sit on the time axis.",
-         "hi": "वह अंत तक चल रहा है; रुके ऑटो का v = 0 होता है और ग्राफ़ समय-अक्ष पर रहता।"
+         "en": "At 32 s he would already have passed 11 m once.",
+         "hi": "32 s से पहले ही वह एक बार 11 m पर पहुँच चुका होता।"
         }
        ]
       }
@@ -346,21 +448,641 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Look at the acceleration–time tab: what shape is it? Then try a = −2 m/s² and see how far the auto goes before stopping.",
-      "hi": "त्वरण–समय टैब देखो: उसका आकार कैसा है? फिर a = −2 m/s² करके देखो कि रुकने से पहले ऑटो कितनी दूर जाता है।"
+      "en": "Start again and walk by hand. How few seconds do you need to reach the pit if you may take one step back only?",
+      "hi": "फिर से शुरू करके ख़ुद चलो। अगर सिर्फ़ एक क़दम पीछे लेना हो, तो गड्ढे तक कम से कम कितने सेकंड लगेंगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-chord-tangent",
+   "topic": "2.2",
+   "template": "slopearea",
+   "title": {
+    "en": "From average to instant",
+    "hi": "औसत से एक पल तक"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "slope",
+    "curve": "cubic",
+    "at": 4
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "smaller",
+     "expect": "smaller",
+     "say": {
+      "en": "Press \"Smaller Δt\" once. The two orange points come closer to t = 4 s.",
+      "hi": "\"Δt छोटा करो\" एक बार दबाओ। दोनों नारंगी बिंदु t = 4 s के पास आ जाते हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The slope went from 3.92 to 3.86. If Δt keeps getting smaller, the slope will",
+      "hi": "ढाल 3.92 से 3.86 हुई। Δt और छोटा करते जाएँ तो ढाल"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "settle near 3.84",
+       "hi": "3.84 के पास टिक जाएगी"
+      },
+      {
+       "id": "b",
+       "en": "fall to 0",
+       "hi": "गिरकर 0 हो जाएगी"
+      },
+      {
+       "id": "c",
+       "en": "keep falling for ever",
+       "hi": "हमेशा गिरती रहेगी"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "smaller",
+     "expect": "tiny",
+     "say": {
+      "en": "Keep pressing until Δt is 0.1 s. Look at the curve inside the magnifier.",
+      "hi": "Δt के 0.1 s होने तक दबाते रहो। गोल शीशे के अंदर वक्र को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tangent",
+     "expect": "tangent",
+     "say": {
+      "en": "Now press \"Limit Δt → 0\".",
+      "hi": "अब \"सीमा Δt → 0\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Δx and Δt both became tiny, but their ratio did not. It settled at 3.84 m/s. This limit is the instantaneous velocity at 4 s, and the line is the tangent. The formula v = 0.24 t² gives the same: 0.24 × 16 = 3.84.",
+      "hi": "Δx और Δt दोनों बहुत छोटे हो गए, पर उनका अनुपात नहीं। वह 3.84 m/s पर टिक गया। यही सीमा 4 s पर तात्क्षणिक वेग है, और यह लाइन स्पर्श रेखा है। सूत्र v = 0.24 t² से भी यही आता है: 0.24 × 16 = 3.84।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why did the curve look straight in the magnifier?",
+        "hi": "गोल शीशे में वक्र सीधा क्यों दिखा?"
+       },
+       "options": [
+        {
+         "en": "The motion became uniform at 4 s",
+         "hi": "4 s पर गति एकसमान हो गई"
+        },
+        {
+         "en": "In a very short time the velocity hardly changes",
+         "hi": "बहुत छोटे समय में वेग लगभग नहीं बदलता"
+        },
+        {
+         "en": "Δx became 0",
+         "hi": "Δx, 0 हो गया"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "So the average over that time is almost the instantaneous value.",
+        "hi": "इसलिए उतने समय का औसत लगभग उसी पल का मान है।"
+       },
+       "wrong": [
+        {
+         "en": "The velocity goes on changing; we only looked at a tiny part.",
+         "hi": "वेग बदलता रहता है; हमने बस छोटा सा हिस्सा देखा।"
+        },
+        "",
+        {
+         "en": "Then the points would lie on one another and no line could be drawn.",
+         "hi": "तब दोनों बिंदु एक ही जगह होते और लाइन बन ही नहीं पाती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Slide t to 2 s and find the velocity. The formula says 0.24 × 4 = 0.96 m/s.",
+      "hi": "t को 2 s पर ले जाओ और वेग निकालो। सूत्र कहता है 0.24 × 4 = 0.96 m/s।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-signs",
+   "topic": "2.3",
+   "template": "linemotion",
+   "title": {
+    "en": "Signs of v and a",
+    "hi": "v और a के चिह्न"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "run",
+    "v0": 4,
+    "a": 2
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "ran:faster",
+     "say": {
+      "en": "Both v₀ and a are positive. Press Run and watch the green strip.",
+      "hi": "v₀ और a दोनों धनात्मक हैं। चलाओ और हरी पट्टी देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "a:-2",
+     "say": {
+      "en": "Now set the acceleration to −2 m/s².",
+      "hi": "अब त्वरण −2 m/s² करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "v₀ = +4 and a = −2. What will the object do in 5 s?",
+      "hi": "v₀ = +4 और a = −2। 5 s में चीज़ क्या करेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Slow down and stay at rest",
+       "hi": "धीमी होकर रुकी रहेगी"
+      },
+      {
+       "id": "b",
+       "en": "Go backward from the start",
+       "hi": "शुरू से ही पीछे जाएगी"
+      },
+      {
+       "id": "c",
+       "en": "Slow down, stop for an instant, then speed up backward",
+       "hi": "धीमी होगी, एक पल रुकेगी, फिर पीछे की तरफ़ तेज़ होगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "ran:turned",
+     "say": {
+      "en": "Press Run. Find the instant when the strip changes from red to green.",
+      "hi": "चलाओ। वह पल ढूँढो जब पट्टी लाल से हरी होती है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The acceleration was −2 m/s² from start to finish. For the first 2 s v was +, opposite to a, so the object slowed. At 2 s v was 0. After that v was −, the same sign as a, so it sped up. The x–t curve is a cap ∩ all through.",
+      "hi": "त्वरण शुरू से आख़िर तक −2 m/s² था। पहले 2 s में v, + था, a के उल्टा, इसलिए चीज़ धीमी हुई। 2 s पर v, 0 था। उसके बाद v, − हुआ, a जैसा ही, इसलिए वह तेज़ हुई। x–t वक्र पूरे समय टोपी ∩ जैसा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "v₀ = −6 m/s and a = +1 m/s². During 5 s the object",
+        "hi": "v₀ = −6 m/s और a = +1 m/s²। 5 s में चीज़"
+       },
+       "options": [
+        {
+         "en": "moves backward and slows down",
+         "hi": "पीछे जाती है और धीमी होती है"
+        },
+        {
+         "en": "moves backward and speeds up",
+         "hi": "पीछे जाती है और तेज़ होती है"
+        },
+        {
+         "en": "moves forward all the time",
+         "hi": "पूरे समय आगे जाती है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The signs are opposite, and v reaches only −1 m/s.",
+        "hi": "चिह्न उल्टे हैं, और v सिर्फ़ −1 m/s तक पहुँचता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That needs a negative a.",
+         "hi": "उसके लिए a ऋणात्मक चाहिए।"
+        },
+        {
+         "en": "v stays negative for 6 s.",
+         "hi": "v, 6 s तक ऋणात्मक रहता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a pair of values for which the object ends exactly where it began after 5 s.",
+      "hi": "ऐसे दो मान ढूँढो जिनसे चीज़ 5 s बाद ठीक वहीं पहुँचे जहाँ से चली थी।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-strips",
+   "topic": "2.3.2",
+   "template": "slopearea",
+   "title": {
+    "en": "Adding thin strips",
+    "hi": "पतली पट्टियाँ जोड़ना"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "area",
+    "curve": "squarev",
+    "to": 5
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "more",
+     "expect": "more",
+     "say": {
+      "en": "Press \"More strips\" once and read the sum.",
+      "hi": "\"ज़्यादा पट्टियाँ\" एक बार दबाओ और जोड़ पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If the strips are made thinner and thinner, the sum will",
+      "hi": "पट्टियाँ और पतली करते जाएँ तो जोड़"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "come closer to one value",
+       "hi": "एक मान के पास आता जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "grow without end",
+       "hi": "बिना रुके बढ़ता जाएगा"
+      },
+      {
+       "id": "c",
+       "en": "become 0, because each strip is so thin",
+       "hi": "0 हो जाएगा, क्योंकि हर पट्टी बहुत पतली है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "more",
+     "expect": "fine",
+     "say": {
+      "en": "Keep pressing until there are 32 strips or more.",
+      "hi": "32 या उससे ज़्यादा पट्टियाँ होने तक दबाते रहो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "exact",
+     "expect": "exact",
+     "say": {
+      "en": "Now press the button \"Exact area\".",
+      "hi": "अब \"सही क्षेत्रफल\" बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each strip is v × Δt, a small displacement. There are more strips, but each is thinner, so the sum settles. The exact value is ∫ 0.6 t² dt = 0.2 t³ = 25 m at 5 s.",
+      "hi": "हर पट्टी v × Δt है, यानी छोटा विस्थापन। पट्टियाँ ज़्यादा हैं, पर हर एक पतली है, इसलिए जोड़ टिक जाता है। ठीक मान ∫ 0.6 t² dt = 0.2 t³ है, जो 5 s पर 25 m है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "For the same graph, the displacement from 0 to 10 s would be",
+        "hi": "इसी ग्राफ़ में 0 से 10 s तक विस्थापन होता"
+       },
+       "options": [
+        "50 m",
+        "200 m",
+        "60 m"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "0.2 × 10³ = 200 m.",
+        "hi": "0.2 × 10³ = 200 m।"
+       },
+       "wrong": [
+        {
+         "en": "Twice the time does not give twice the area when v is growing.",
+         "hi": "v बढ़ रहा हो तो दोगुने समय में दोगुना क्षेत्रफल नहीं होता।"
+        },
+        "",
+        {
+         "en": "This is the velocity at 10 s, 0.6 × 100.",
+         "hi": "यह 10 s पर वेग है, 0.6 × 100।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Move t to 3 s and check that 0.2 × 27 = 5.4 m.",
+      "hi": "t को 3 s पर ले जाओ और जाँचो कि 0.2 × 27 = 5.4 m आता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-signed-area",
+   "topic": "2.3.2",
+   "template": "slopearea",
+   "title": {
+    "en": "Area that comes back",
+    "hi": "लौटता हुआ क्षेत्रफल"
+   },
+   "minutes": 5,
+   "level": "stretch",
+   "config": {
+    "mode": "area",
+    "curve": "turn",
+    "to": 1
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "exact",
+     "expect": "exact",
+     "say": {
+      "en": "Press \"Exact area\". The green area up to 1 s is the displacement.",
+      "hi": "\"सही क्षेत्रफल\" दबाओ। 1 s तक का हरा क्षेत्रफल ही विस्थापन है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:t",
+     "expect": "t:2",
+     "say": {
+      "en": "Slide t to 2 s. The line has just reached the axis.",
+      "hi": "t को 2 s पर ले जाओ। लाइन अभी अक्ष तक पहुँची है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "From 2 s to 4 s the graph is below the axis. The displacement at 4 s will be",
+      "hi": "2 s से 4 s तक ग्राफ़ अक्ष के नीचे है। 4 s पर विस्थापन होगा"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "40 m",
+       "hi": "40 मीटर (m)"
+      },
+      {
+       "id": "b",
+       "en": "20 m",
+       "hi": "20 मीटर (m)"
+      },
+      {
+       "id": "c",
+       "en": "zero",
+       "hi": "शून्य"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "slider:t",
+     "expect": "returned",
+     "say": {
+      "en": "Slide t to 4 s and watch the two areas.",
+      "hi": "t को 4 s पर ले जाओ और दोनों क्षेत्रफल देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Up to 2 s the area is +20 m: the ball rises. From 2 s to 4 s it is −20 m: the ball comes down. The displacement is 0, and the path length is 40 m.",
+      "hi": "2 s तक क्षेत्रफल +20 m है: गेंद चढ़ती है। 2 s से 4 s तक −20 m है: गेंद उतरती है। विस्थापन 0 है और पथ-लंबाई 40 m।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At t = 3 s the displacement is",
+        "hi": "t = 3 s पर विस्थापन है"
+       },
+       "options": [
+        "15 m",
+        "25 m",
+        "−10 m"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "+20 m and then −½ × 1 × 10 = −5 m.",
+        "hi": "+20 m और फिर −½ × 1 × 10 = −5 m।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "This is the path length.",
+         "hi": "यह पथ-लंबाई है।"
+        },
+        {
+         "en": "This is the velocity at 3 s, in m/s.",
+         "hi": "−10 तो 3 s पर वेग है, m/s में।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "At which other time is the displacement 15 m? Use the slider.",
+      "hi": "और किस समय पर विस्थापन 15 m है? स्लाइडर से ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-pick-equation",
+   "topic": "2.4",
+   "template": "eqpick",
+   "title": {
+    "en": "Which equation?",
+    "hi": "कौन सा समीकरण?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "family": "motion",
+    "problems": [
+     "scooter",
+     "train",
+     "highway",
+     "ball"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "unused:*",
+     "expect": "unused:right",
+     "say": {
+      "en": "Read the first problem. Tap the letter that is neither given nor asked.",
+      "hi": "पहला सवाल पढ़ो। उस अक्षर पर टैप करो जो न दिया है, न पूछा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "eq:*",
+     "expect": "solved:scooter",
+     "say": {
+      "en": "Tap the equation that does not have that letter.",
+      "hi": "उस समीकरण पर टैप करो जिसमें वह अक्षर नहीं है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In a problem v₀, v and x are given and a is asked. Which letter is unused?",
+      "hi": "एक सवाल में v₀, v और x दिए हैं और a पूछा है। कौन सा अक्षर बचा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "x, the displacement",
+       "hi": "x, यानी विस्थापन"
+      },
+      {
+       "id": "b",
+       "en": "t, the time",
+       "hi": "t, यानी समय"
+      },
+      {
+       "id": "c",
+       "en": "v, the final velocity",
+       "hi": "v, यानी आख़िरी वेग"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "problem:highway",
+     "expect": "opened:highway",
+     "say": {
+      "en": "Open the braking car problem.",
+      "hi": "ब्रेक लगाती कार वाला सवाल खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "unused:t",
+     "expect": "unused:right",
+     "say": {
+      "en": "Tap the unused letter.",
+      "hi": "बचे हुए अक्षर पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "eq:noT",
+     "expect": "solved:highway",
+     "say": {
+      "en": "Now choose the equation without t.",
+      "hi": "अब बिना t वाला समीकरण चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every problem has five letters: three are given, one is asked and one is unused. Each equation leaves out one letter. So the unused letter names the equation.",
+      "hi": "हर सवाल में पाँच अक्षर हैं: तीन दिए, एक पूछा, एक बचा। हर समीकरण में एक अक्षर नहीं होता। इसलिए बचा हुआ अक्षर ही समीकरण बता देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A cyclist starts from rest and covers 50 m in 10 s. You need a. Which equation?",
+        "hi": "साइकिल वाला रुकी हालत से 10 s में 50 m चलता है। a चाहिए। कौन सा समीकरण?"
+       },
+       "options": [
+        "v² = v₀² + 2ax",
+        "v = v₀ + at",
+        "x = v₀t + ½at²"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "v is unused. a = 2 × 50 ÷ 100 = 1 m/s².",
+        "hi": "v बचा है। a = 2 × 50 ÷ 100 = 1 m/s²।"
+       },
+       "wrong": [
+        {
+         "en": "v is not known.",
+         "hi": "v पता नहीं है।"
+        },
+        {
+         "en": "v is not known.",
+         "hi": "v पता नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Solve the other two problems. Work them out on paper first.",
+      "hi": "बाक़ी दो सवाल हल करो। पहले काग़ज़ पर करो।"
      }
     }
    ]
   },
   {
    "id": "c11-physics-keph1-ch02-throw-up",
-   "topic": "2.4",
+   "topic": "2.4.2",
    "template": "motion",
    "title": {
-    "en": "A ball thrown up from a roof",
-    "hi": "छत से ऊपर फेंकी गई गेंद"
+    "en": "A ball thrown up from a wall",
+    "hi": "दीवार के ऊपर से फेंकी गेंद"
    },
-   "minutes": 7,
+   "minutes": 6,
    "level": "core",
    "config": {
     "mode": "free-fall",
@@ -371,53 +1093,53 @@
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "Meena throws a ball straight up at 10 m/s from a 20 m high roof. At the highest point, what is its acceleration?",
-      "hi": "मीना 20 m ऊँची छत से गेंद को 10 m/s से सीधा ऊपर फेंकती है। सबसे ऊँचे बिंदु पर उसका त्वरण क्या है?"
-     },
-     "options": [
-      {
-       "id": "zero",
-       "en": "Zero, because it stops",
-       "hi": "शून्य, क्योंकि वह रुक जाती है"
-      },
-      {
-       "id": "down",
-       "en": "9.8 m/s² downward",
-       "hi": "9.8 m/s² नीचे की ओर"
-      },
-      {
-       "id": "up",
-       "en": "9.8 m/s² upward",
-       "hi": "9.8 m/s² ऊपर की ओर"
-      }
-     ],
-     "answer": "down"
-    },
-    {
      "kind": "do",
      "target": "play",
      "expect": "max-height",
      "say": {
-      "en": "Press Play and watch the ball rise and slow down.",
-      "hi": "चलाओ दबाओ और गेंद को ऊपर जाते और धीमा होते देखो।"
+      "en": "The ball is thrown up at 10 m/s from 20 m. Start, and watch until it reaches the top.",
+      "hi": "गेंद 20 m की ऊँचाई से 10 m/s से ऊपर फेंकी जाती है। शुरू करो और सबसे ऊपर पहुँचने तक देखो।"
      }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What is the acceleration at the highest point?",
+      "hi": "सबसे ऊँचे बिंदु पर त्वरण कितना है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "9.8 m/s², downward",
+       "hi": "9.8 m/s², नीचे की तरफ़"
+      },
+      {
+       "id": "b",
+       "en": "0, because v = 0",
+       "hi": "0, क्योंकि v = 0 है"
+      },
+      {
+       "id": "c",
+       "en": "9.8 m/s², upward",
+       "hi": "9.8 m/s², ऊपर की तरफ़"
+      }
+     ],
+     "answer": "a"
     },
     {
      "kind": "do",
      "target": "graph",
      "expect": "graph:vt",
      "say": {
-      "en": "Tap the velocity–time tab and watch the line until the ball lands.",
-      "hi": "वेग–समय टैब पर टैप करो और गेंद गिरने तक रेखा देखो।"
+      "en": "Open the v–t graph and look at the place where it crosses zero.",
+      "hi": "v–t ग्राफ़ खोलो और देखो कि वह शून्य को कहाँ पार करता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Gravity pulls down the whole time, so a = −9.8 m/s² from start to finish, even at the top where v = 0 for an instant. The v–t graph is one straight line crossing zero. Using v = u + at, the ball takes 10 ÷ 9.8 ≈ 1.02 s to reach the top, and v² = u² + 2as gives a rise of 10² ÷ (2 × 9.8) ≈ 5.1 m.",
-      "hi": "गुरुत्व पूरे समय नीचे खींचता है, इसलिए शुरू से अंत तक a = −9.8 m/s² रहता है, सबसे ऊपर भी जहाँ एक पल के लिए v = 0 होता है। v–t ग्राफ़ शून्य को पार करती एक ही सीधी रेखा है। v = u + at से गेंद 10 ÷ 9.8 ≈ 1.02 s में ऊपर पहुँचती है, और v² = u² + 2as से वह 10² ÷ (2 × 9.8) ≈ 5.1 m ऊपर उठती है।"
+      "en": "The v–t graph is one straight line. Its slope is −9.8 m/s² before the top, at the top and after it. The velocity passes through 0 after 10 ÷ 9.8 = 1.02 s, 5.1 m above the start.",
+      "hi": "v–t ग्राफ़ एक ही सीधी लाइन है। सबसे ऊपर से पहले, वहाँ, और उसके बाद भी ढाल −9.8 m/s² है। वेग 10 ÷ 9.8 = 1.02 s बाद, शुरुआत से 5.1 m ऊपर, 0 से गुज़रता है।"
      }
     },
     {
@@ -425,55 +1147,28 @@
      "items": [
       {
        "q": {
-        "en": "How high above the roof does the ball rise?",
-        "hi": "गेंद छत से कितनी ऊपर तक जाती है?"
+        "en": "If the ball were thrown at 20 m/s, it would rise above the start by",
+        "hi": "गेंद 20 m/s से फेंकी जाती तो शुरुआत से इतना ऊपर जाती"
        },
        "options": [
-        "About 5.1 m",
-        "10 m",
-        "About 1 m"
+        "10.2 m",
+        "20.4 m",
+        "40.8 m"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "At the top v = 0, so 0 = u² − 2gh gives h = u² ÷ 2g = 100 ÷ 19.6 ≈ 5.1 m.",
-        "hi": "सबसे ऊपर v = 0, इसलिए 0 = u² − 2gh से h = u² ÷ 2g = 100 ÷ 19.6 ≈ 5.1 m।"
+        "en": "Height is v₀²/2g, so double speed gives four times 5.1 m.",
+        "hi": "ऊँचाई v₀²/2g है, इसलिए दोगुनी चाल पर 5.1 m का चार गुना।"
        },
        "wrong": [
+        {
+         "en": "Height depends on the square of the speed.",
+         "hi": "ऊँचाई चाल के वर्ग पर निर्भर है।"
+        },
         "",
         {
-         "en": "10 m would need the ball to keep 10 m/s for a whole second, but it slows down all the way up.",
-         "hi": "10 m के लिए गेंद को पूरे एक सेकंड 10 m/s बनाए रखना होता, पर वह ऊपर जाते हुए लगातार धीमी होती है।"
-        },
-        {
-         "en": "About 1 is the time to the top in seconds, not the height in metres.",
-         "hi": "लगभग 1 तो ऊपर पहुँचने का समय सेकंड में है, ऊँचाई मीटर में नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which equation finds the height reached without knowing the time?",
-        "hi": "समय जाने बिना पहुँची ऊँचाई कौन-सा समीकरण देता है?"
-       },
-       "options": [
-        "v² = u² + 2as",
-        "v = u + at",
-        "x = v × t"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "v² = u² + 2as links velocities and displacement directly, with no t in it.",
-        "hi": "v² = u² + 2as वेग और विस्थापन को सीधे जोड़ता है, इसमें t नहीं है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "v = u + at gives the time to the top, but it has no displacement in it.",
-         "hi": "v = u + at से ऊपर पहुँचने का समय मिलता है, पर इसमें विस्थापन नहीं है।"
-        },
-        {
-         "en": "x = vt works only when velocity is constant, and here it keeps changing.",
-         "hi": "x = vt केवल स्थिर वेग पर काम करता है, और यहाँ वेग लगातार बदलता है।"
+         "en": "The 2 in 2g was left out.",
+         "hi": "2g का 2 छूट गया।"
         }
        ]
       }
@@ -482,69 +1177,83 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make u negative to throw the ball downward, or drag the ball to change the roof height. Does the landing speed depend on whether you throw up or down at the same speed?",
-      "hi": "u ऋणात्मक करके गेंद नीचे फेंको, या छत की ऊँचाई बदलने के लिए गेंद खींचो। एक ही चाल से ऊपर या नीचे फेंकने पर क्या ज़मीन से टकराने की चाल बदलती है?"
+      "en": "Change the starting speed and see how the time to the top changes.",
+      "hi": "शुरू की चाल बदलो और देखो कि ऊपर पहुँचने का समय कैसे बदलता है।"
      }
     }
    ]
   },
   {
-   "id": "c11-physics-keph1-ch02-heavy-light-fall",
-   "topic": "2.4",
-   "template": "motion",
+   "id": "c11-physics-keph1-ch02-strobe",
+   "topic": "2.4.2",
+   "template": "linemotion",
    "title": {
-    "en": "Do heavy things fall faster?",
-    "hi": "क्या भारी चीज़ें जल्दी गिरती हैं?"
+    "en": "Gaps of 1, 3, 5, 7",
+    "hi": "1, 3, 5, 7 की दूरियाँ"
    },
    "minutes": 5,
-   "level": "core",
+   "level": "stretch",
    "config": {
-    "mode": "free-fall",
-    "vehicle": "ball",
-    "pair": true,
-    "h": 45,
-    "u": 0
+    "mode": "strobe"
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "flash",
+     "expect": "flashed:2",
+     "say": {
+      "en": "Press \"Next flash\" two times and read the gaps.",
+      "hi": "\"अगला फ़्लैश\" दो बार दबाओ और दूरियाँ पढ़ो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "A heavy ball and a light ball are dropped together from 45 m, with no air resistance. Which lands first?",
-      "hi": "एक भारी और एक हल्की गेंद 45 m से एक साथ गिराई जाती हैं, हवा का प्रतिरोध नहीं है। पहले कौन गिरेगी?"
+      "en": "The gaps so far are 1 and 3 units. The next one will be",
+      "hi": "अब तक की दूरियाँ 1 और 3 यूनिट हैं। अगली होगी"
      },
      "options": [
       {
-       "id": "heavy",
-       "en": "The heavy ball",
-       "hi": "भारी गेंद"
+       "id": "a",
+       "en": "9 units",
+       "hi": "9 यूनिट"
       },
       {
-       "id": "light",
-       "en": "The light ball",
-       "hi": "हल्की गेंद"
+       "id": "b",
+       "en": "6 units",
+       "hi": "6 यूनिट"
       },
       {
-       "id": "same",
-       "en": "Both together",
-       "hi": "दोनों साथ-साथ"
+       "id": "c",
+       "en": "5 units",
+       "hi": "5 यूनिट"
       }
      ],
-     "answer": "same"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "landed",
+     "target": "flash",
+     "expect": "flashed:4",
      "say": {
-      "en": "Press Play and watch both balls fall.",
-      "hi": "चलाओ दबाओ और दोनों गेंदों को गिरते देखो।"
+      "en": "Press two more times.",
+      "hi": "दो बार और दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:tau",
+     "expect": "tau:0.1",
+     "say": {
+      "en": "Now make the time between flashes 0.1 s.",
+      "hi": "अब दो फ़्लैश के बीच का समय 0.1 s करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Without air, every body falls with the same acceleration g, whatever its mass. From rest, h = ½gt², so t = √(2h ÷ g) = √(90 ÷ 9.8) ≈ 3.0 s for both. In real air, a feather drifts down slowly only because air pushes back on it.",
-      "hi": "हवा न हो तो हर वस्तु एक ही त्वरण g से गिरती है, उसका द्रव्यमान कुछ भी हो। विराम से h = ½gt², इसलिए दोनों के लिए t = √(2h ÷ g) = √(90 ÷ 9.8) ≈ 3.0 s। असली हवा में पंख धीरे इसलिए गिरता है क्योंकि हवा उसे पीछे धकेलती है।"
+      "en": "Total distance is ½g(nτ)², so the totals are 1, 4, 9, 16 units and the gaps are 1, 3, 5, 7. The unit is ½gτ². With a shorter τ the unit is smaller, and the ratio is the same.",
+      "hi": "कुल दूरी ½g(nτ)² है, इसलिए कुल 1, 4, 9, 16 यूनिट और बीच की दूरियाँ 1, 3, 5, 7 हैं। यूनिट ½gτ² है। τ छोटा हो तो यूनिट छोटी होती है, पर अनुपात वही रहता है।"
      }
     },
     {
@@ -552,28 +1261,37 @@
      "items": [
       {
        "q": {
-        "en": "If the balls were dropped from 4 times the height (180 m), the fall time would be:",
-        "hi": "अगर गेंदें 4 गुना ऊँचाई (180 m) से गिराई जाएँ, तो गिरने का समय होगा:"
+        "en": "The gap between the 5th and 6th flashes after release is",
+        "hi": "छोड़ने के बाद 5वें और 6ठे फ़्लैश के बीच की दूरी है"
        },
        "options": [
-        "About 6 s",
-        "About 12 s",
-        "About 3 s"
+        {
+         "en": "11 units",
+         "hi": "11 यूनिट"
+        },
+        {
+         "en": "36 units",
+         "hi": "36 यूनिट"
+        },
+        {
+         "en": "9 units",
+         "hi": "9 यूनिट"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "t = √(2h ÷ g), so 4 times the height gives √4 = 2 times the time: about 6 s.",
-        "hi": "t = √(2h ÷ g), इसलिए 4 गुना ऊँचाई पर समय √4 = 2 गुना, यानी लगभग 6 s।"
+        "en": "36 − 25 = 11.",
+        "hi": "36 − 25 = 11।"
        },
        "wrong": [
         "",
         {
-         "en": "That assumes time grows in step with height, but distance grows with t², so time grows only with √h.",
-         "hi": "इसमें माना गया कि समय ऊँचाई के साथ उसी अनुपात में बढ़ता है, पर दूरी t² के साथ बढ़ती है, इसलिए समय केवल √h के साथ बढ़ता है।"
+         "en": "This is the total after 6 intervals.",
+         "hi": "यह 6 अंतराल के बाद की कुल दूरी है।"
         },
         {
-         "en": "A greater height always takes longer to fall, because the ball starts from rest each time.",
-         "hi": "ज़्यादा ऊँचाई से गिरने में हमेशा ज़्यादा समय लगता है, क्योंकि गेंद हर बार विराम से शुरू होती है।"
+         "en": "This is the gap before it, 25 − 16.",
+         "hi": "यह उससे पहले वाली दूरी है, 25 − 16।"
         }
        ]
       }
@@ -582,8 +1300,248 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Drag the ball to other heights and play again. Can you find the height that takes exactly 2 s?",
-      "hi": "गेंद को दूसरी ऊँचाइयों पर खींचकर फिर चलाओ। क्या तुम वह ऊँचाई खोज सकते हो जिससे गिरने में ठीक 2 s लगें?"
+      "en": "Set τ to 0.3 s. After how many flashes has the ball fallen more than 5 m?",
+      "hi": "τ को 0.3 s करो। कितने फ़्लैश बाद गेंद 5 m से ज़्यादा गिर चुकी है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-stopping",
+   "topic": "2.4.3",
+   "template": "linemotion",
+   "title": {
+    "en": "Will the car stop in time?",
+    "hi": "क्या कार समय पर रुकेगी?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "stop",
+    "v": 10,
+    "a": 5,
+    "tr": 0.8
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "drive",
+     "expect": "stopped",
+     "say": {
+      "en": "Press the orange button. The car is at 10 m/s, which is 36 km/h.",
+      "hi": "नारंगी बटन दबाओ। कार 10 m/s, यानी 36 km/h पर है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The braking part was 10 m. At 20 m/s it will be",
+      "hi": "ब्रेक वाला हिस्सा 10 m था। 20 m/s पर वह होगा"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "20 m",
+       "hi": "20 मीटर (m)"
+      },
+      {
+       "id": "b",
+       "en": "40 m",
+       "hi": "40 मीटर (m)"
+      },
+      {
+       "id": "c",
+       "en": "30 m",
+       "hi": "30 मीटर (m)"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:v",
+     "expect": "v:20",
+     "say": {
+      "en": "Set the speed to 20 m/s.",
+      "hi": "चाल 20 m/s करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drive",
+     "expect": "stopped",
+     "say": {
+      "en": "Press the orange button again and compare the two rows of the table.",
+      "hi": "नारंगी बटन फिर दबाओ और टेबल की दोनों पंक्तियाँ मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:tr",
+     "expect": "tr:1.6",
+     "say": {
+      "en": "Now the driver is looking at a phone. Set the reaction time to 1.6 s.",
+      "hi": "अब ड्राइवर फ़ोन देख रहा है। प्रतिक्रिया काल 1.6 s करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drive",
+     "expect": "stopped",
+     "say": {
+      "en": "Drive once more.",
+      "hi": "एक बार और चलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Reaction part = v₀t_r: 8 m, 16 m, and 32 m with the phone. Braking part = v₀²/2a: 10 m, then 40 m, and the phone does not change it. The totals are 18 m, 56 m and 72 m.",
+      "hi": "प्रतिक्रिया वाला हिस्सा = v₀t_r: 8 m, 16 m, और फ़ोन के साथ 32 m। ब्रेक वाला हिस्सा = v₀²/2a: 10 m, फिर 40 m, और फ़ोन से यह नहीं बदलता। कुल 18 m, 56 m और 72 m।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "At 30 m/s with a = 5 m/s² the braking part is",
+        "hi": "30 m/s और a = 5 m/s² पर ब्रेक वाला हिस्सा है"
+       },
+       "options": [
+        "60 m",
+        "30 m",
+        "90 m"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "900 ÷ 10 = 90, nine times the value at 10 m/s.",
+        "hi": "900 ÷ 10 = 90, यानी 10 m/s वाले का नौ गुना।"
+       },
+       "wrong": [
+        {
+         "en": "Three times the speed gives 3² times the distance. 60 is only 6 times.",
+         "hi": "तीन गुना चाल पर दूरी 3² गुना होती है। 60 तो 6 गुना ही है।"
+        },
+        {
+         "en": "This takes distance as proportional to speed.",
+         "hi": "इसमें दूरी को चाल के समानुपाती माना।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Wet road: set a to 2 m/s². Find a speed at which the car still stops within 30 m.",
+      "hi": "गीली सड़क: a को 2 m/s² करो। ऐसी चाल ढूँढो जिस पर कार फिर भी 30 m में रुक जाए।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-physics-keph1-ch02-reflex",
+   "topic": "2.4.3",
+   "template": "reflex",
+   "title": {
+    "en": "Catch the stick",
+    "hi": "स्केल पकड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "tries": 5
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "hand",
+     "expect": "caught",
+     "say": {
+      "en": "Press once to get ready. When the stick drops, press again as fast as you can.",
+      "hi": "तैयार होने के लिए एक बार दबाओ। स्केल गिरे तो जितनी जल्दी हो सके फिर दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If the stick falls four times as far, the reaction time was",
+      "hi": "स्केल चार गुना ज़्यादा गिरे, तो प्रतिक्रिया काल था"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "twice as long",
+       "hi": "दोगुना"
+      },
+      {
+       "id": "b",
+       "en": "four times as long",
+       "hi": "चार गुना"
+      },
+      {
+       "id": "c",
+       "en": "sixteen times as long",
+       "hi": "सोलह गुना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "hand",
+     "expect": "caught:3",
+     "say": {
+      "en": "Catch it until you have three readings.",
+      "hi": "तीन माप होने तक पकड़ते रहो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The stick falls freely, so d = ½gt² and t = √(2d/g). Because of the square root, four times the fall is only twice the time. The mean of three catches is more trustworthy than one.",
+      "hi": "स्केल मुक्त गिरता है, इसलिए d = ½gt² और t = √(2d/g)। वर्गमूल की वजह से चार गुना गिरावट यानी सिर्फ़ दोगुना समय। एक बार से ज़्यादा भरोसा तीन बार के औसत पर है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The stick falls 20 cm for one player. With g = 10 m/s², the reaction time is",
+        "hi": "एक खिलाड़ी के लिए स्केल 20 cm गिरता है। g = 10 m/s² हो, तो प्रतिक्रिया काल है"
+       },
+       "options": [
+        "0.04 s",
+        "0.2 s",
+        "2 s"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "√(2 × 0.2 ÷ 10) = √0.04.",
+        "hi": "√(2 × 0.2 ÷ 10) = √0.04।"
+       },
+       "wrong": [
+        {
+         "en": "The square root was not taken.",
+         "hi": "वर्गमूल नहीं लिया।"
+        },
+        "",
+        {
+         "en": "20 cm was not changed to 0.2 m.",
+         "hi": "20 cm को 0.2 m में नहीं बदला।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try with your other hand, or while a friend talks to you. Does your mean change?",
+      "hi": "दूसरे हाथ से करो, या जब दोस्त बात कर रहा हो तब करो। क्या औसत बदलता है?"
      }
     }
    ]
@@ -593,8 +1551,8 @@
    "topic": "2.5",
    "template": "motion",
    "title": {
-    "en": "Two trains: relative velocity",
-    "hi": "दो रेलगाड़ियाँ: आपेक्षिक वेग"
+    "en": "The next train from your window",
+    "hi": "खिड़की से दिखती दूसरी ट्रेन"
    },
    "minutes": 6,
    "level": "core",
@@ -607,53 +1565,53 @@
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "Train A runs at 15 m/s and train B at 20 m/s on the next track, in the same direction. To a passenger in A, how fast does B seem to move?",
-      "hi": "रेलगाड़ी A 15 m/s से और पास की पटरी पर रेलगाड़ी B 20 m/s से, एक ही दिशा में चल रही है। A के यात्री को B कितनी तेज़ चलती दिखेगी?"
-     },
-     "options": [
-      {
-       "id": "5",
-       "en": "5 m/s forward",
-       "hi": "5 m/s आगे की ओर"
-      },
-      {
-       "id": "35",
-       "en": "35 m/s forward",
-       "hi": "35 m/s आगे की ओर"
-      },
-      {
-       "id": "20",
-       "en": "20 m/s forward",
-       "hi": "20 m/s आगे की ओर"
-      }
-     ],
-     "answer": "5"
-    },
-    {
      "kind": "do",
      "target": "play",
      "expect": "stopped",
      "say": {
-      "en": "Press Play. Watch the lower road: it shows what a passenger in A sees.",
-      "hi": "चलाओ दबाओ। नीचे की सड़क देखो: वह दिखाती है कि A का यात्री क्या देखता है।"
+      "en": "A moves at 15 m/s and B at 20 m/s. Start, and watch the lower road: it is the view from A.",
+      "hi": "A, 15 m/s से और B, 20 m/s से चलती है। चलाओ और नीचे की सड़क देखो: वह A से दिखता नज़ारा है।"
      }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What is the velocity of B as seen from A?",
+      "hi": "A से देखने पर B का वेग कितना है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "5 m/s",
+       "hi": "5 मीटर/सेकंड (m/s)"
+      },
+      {
+       "id": "b",
+       "en": "35 m/s",
+       "hi": "35 मीटर/सेकंड (m/s)"
+      },
+      {
+       "id": "c",
+       "en": "20 m/s",
+       "hi": "20 मीटर/सेकंड (m/s)"
+      }
+     ],
+     "answer": "a"
     },
     {
      "kind": "do",
      "target": "graph",
      "expect": "graph:vt",
      "say": {
-      "en": "Tap the velocity–time tab and find the line for B seen from A.",
-      "hi": "वेग–समय टैब पर टैप करो और A से देखे गए B के वेग की रेखा खोजो।"
+      "en": "Open the v–t graph and find the line for the relative velocity.",
+      "hi": "v–t ग्राफ़ खोलो और आपेक्षिक वेग वाली लाइन ढूँढो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The velocity of B relative to A is v_BA = v_B − v_A = 20 − 15 = 5 m/s. So from A, B creeps ahead slowly, and the gap grows by 5 m every second. If B moved towards A, the velocities would add instead.",
-      "hi": "A के सापेक्ष B का वेग v_BA = v_B − v_A = 20 − 15 = 5 m/s है। इसलिए A से देखने पर B धीरे-धीरे आगे निकलती है, और बीच की दूरी हर सेकंड 5 m बढ़ती है। अगर B, A की ओर आती, तो वेग जुड़ जाते।"
+      "en": "Seen from A, B moves at v_B − v_A = 20 − 15 = 5 m/s. The passenger in A feels at rest, so all the difference is given to B.",
+      "hi": "A से देखने पर B का वेग v_B − v_A = 20 − 15 = 5 m/s है। A का यात्री ख़ुद को रुका हुआ मानता है, इसलिए पूरा अंतर B के हिस्से में आता है।"
      }
     },
     {
@@ -661,29 +1619,56 @@
      "items": [
       {
        "q": {
-        "en": "Now B comes towards A at 20 m/s while A moves at 15 m/s. What is the speed of B seen from A?",
-        "hi": "अब B, 20 m/s से A की ओर आ रही है और A 15 m/s से चल रही है। A से B की चाल कितनी दिखेगी?"
+        "en": "Now B goes the other way, at −20 m/s. Seen from A its velocity is",
+        "hi": "अब B उल्टी तरफ़, −20 m/s से जाती है। A से देखने पर उसका वेग है"
        },
        "options": [
-        "35 m/s",
-        "5 m/s",
-        "20 m/s"
+        "−5 m/s",
+        "−35 m/s",
+        "−20 m/s"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Taking A's direction as positive, v_B = −20 m/s, so v_BA = −20 − 15 = −35 m/s: 35 m/s towards A.",
-        "hi": "A की दिशा धनात्मक लें तो v_B = −20 m/s, इसलिए v_BA = −20 − 15 = −35 m/s, यानी A की ओर 35 m/s।"
+        "en": "−20 − 15 = −35: seven times as fast as before, and backward.",
+        "hi": "−20 − 15 = −35: पहले से सात गुना तेज़, और पीछे की तरफ़।"
        },
        "wrong": [
+        {
+         "en": "The minus sign of B was put on the old answer. Subtract 15 from −20.",
+         "hi": "पुराने जवाब पर ही ऋण चिह्न लगा दिया। −20 में से 15 घटाओ।"
+        },
         "",
         {
-         "en": "Subtracting the plain speeds forgets that B now moves the opposite way, so its velocity is negative.",
-         "hi": "केवल चालें घटाने में भूल है कि B अब उलटी दिशा में है, इसलिए उसका वेग ऋणात्मक है।"
+         "en": "This is relative to the ground.",
+         "hi": "यह ज़मीन के सापेक्ष है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "For which velocity does B seem at rest from A?",
+        "hi": "B का वेग कितना हो कि A से वह रुकी हुई लगे?"
+       },
+       "options": [
+        "0 m/s",
+        "−15 m/s",
+        "15 m/s"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "15 − 15 = 0.",
+        "hi": "15 − 15 = 0।"
+       },
+       "wrong": [
+        {
+         "en": "Then B seems to go back at 15 m/s.",
+         "hi": "तब B, 15 m/s से पीछे जाती लगेगी।"
         },
         {
-         "en": "20 m/s is B's velocity seen from the ground, not from moving train A.",
-         "hi": "20 m/s ज़मीन से देखा गया B का वेग है, चलती रेलगाड़ी A से नहीं।"
-        }
+         "en": "Then it seems to go at −30 m/s.",
+         "hi": "तब वह −30 m/s से जाती लगेगी।"
+        },
+        ""
        ]
       }
      ]
@@ -691,8 +1676,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make the two speeds equal and play: what does a passenger in A see? Then give B a negative speed.",
-      "hi": "दोनों चालें बराबर करके चलाओ: A के यात्री को क्या दिखता है? फिर B को ऋणात्मक चाल दो।"
+      "en": "Set the speed of B to −20 m/s and start again. See how fast it rushes past.",
+      "hi": "B की चाल −20 m/s करो और फिर चलाओ। देखो वह कितनी तेज़ी से निकल जाती है।"
      }
     }
    ]
@@ -712,7 +1697,7 @@
   {
    "n": 2,
    "kind": "SCN",
-   "topic": "2.3",
+   "topic": "2.4.3",
    "use": "Braking: negative acceleration",
    "shows": "An auto-rickshaw slowing at a red traffic signal on a city road, brake lights not needed",
    "view": "Side view at road level, the auto sharp, background softly blurred",
@@ -722,7 +1707,7 @@
   {
    "n": 3,
    "kind": "SEQ",
-   "topic": "2.4",
+   "topic": "2.4.2",
    "use": "Throw-up lab and the reader: rising, stopping, falling",
    "shows": "Five frames of the same ball thrown straight up beside a tall house wall: rising, near the top, at the top, falling, near the ground",
    "view": "Same fixed camera and light in every frame, wall as a scale",
@@ -732,7 +1717,7 @@
   {
    "n": 4,
    "kind": "SEQ",
-   "topic": "2.4",
+   "topic": "2.4.2",
    "use": "Heavy and light fall together",
    "shows": "Three frames of a steel ball and a wooden ball of the same size released together from a balcony railing, side by side at every frame",
    "view": "Fixed side view, plain wall, even light",
