@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { readPackedSync } from './packed-files';
 import path from 'node:path';
 import type { Book, BookChapter } from './books';
 
@@ -63,7 +64,7 @@ function chapterFile(book: Book, chapter: BookChapter): ChapterFile | null {
   const name = `${book.folder}/${chapter.key}.json`;
   if (!files.has(name)) {
     try {
-      files.set(name, JSON.parse(readFileSync(path.join(root(), 'content', name), 'utf8')) as ChapterFile);
+      files.set(name, JSON.parse(readPackedSync(path.join(root(), 'content', name)).toString('utf8')) as ChapterFile);
     } catch {
       return null;
     }
