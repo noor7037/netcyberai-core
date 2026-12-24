@@ -38,7 +38,7 @@
     return { targets: ['switch:*', ...s.map((i) => 'switch:' + i), 'reset'], events: [...s.map((i) => 'on:' + i), ...s.map((i) => 'off:' + i), ...r.map((i) => 'result:' + i), 'result:none', 'tapped:reset'] };
   };
 
-  const css = `.rb { display: grid; gap: 12px; max-width: 560px; margin: 0 auto; }
+  const css = `.rb { display: flex; flex-direction: column; gap: 12px; max-width: 560px; margin: 0 auto; }
 .rb > * { flex: 0 0 auto; }
 .rb-rule { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 15px; background: var(--surface); }
 .rb-sw { display: grid; gap: 8px; }
