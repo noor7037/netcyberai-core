@@ -6,18 +6,36 @@
  "source": "https://ncert.nic.in/textbook/pdf/kest101.pdf",
  "topics": [
   {
-   "n": "1",
-   "title": "Why economics? Consumers, producers, service holders; scarcity and choice",
+   "n": "1.1",
+   "title": "Economic activities and the people in them",
    "labs": [
-    "c11-economics-kest1-ch01-scarcity"
+    "c11-economics-kest1-ch01-roles"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": "Scarcity and choice",
+   "labs": [
+    "c11-economics-kest1-ch01-land"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": "Consumption, production, distribution and the meaning of economics",
+   "labs": [
+    "c11-economics-kest1-ch01-three-parts"
    ],
    "why_no_lab": null
   },
   {
    "n": "2",
-   "title": "Statistics in economics",
-   "labs": [],
-   "why_no_lab": "A short idea best read with examples; the scarcity and stages labs show it in action."
+   "title": "Why economics needs statistics",
+   "labs": [
+    "c11-economics-kest1-ch01-to-policy"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3",
@@ -28,134 +46,220 @@
    "why_no_lab": null
   },
   {
-   "n": "4",
-   "title": "What statistics does",
+   "n": "4.1",
+   "title": "Statistics makes facts exact and short",
    "labs": [
-    "c11-economics-kest1-ch01-stages"
+    "c11-economics-kest1-ch01-condense"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.2",
+   "title": "Relationships, prediction and policy",
+   "labs": [
+    "c11-economics-kest1-ch01-claim"
    ],
    "why_no_lab": null
   },
   {
    "n": "5",
-   "title": "Conclusion",
-   "labs": [],
-   "why_no_lab": "A summary best read."
+   "title": "Statistics is no substitute for common sense",
+   "labs": [
+    "c11-economics-kest1-ch01-river"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-economics-kest1-ch01-scarcity",
-   "topic": "1",
-   "template": "money",
+   "id": "c11-economics-kest1-ch01-roles",
+   "topic": "1.1",
+   "template": "sort",
    "title": {
-    "en": "₹500 and too many wants",
-    "hi": "₹500 और बहुत सारी इच्छाएँ"
+    "en": "Which role is it?",
+    "hi": "कौन सी भूमिका है?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "mode": "budget",
-    "budget": 500,
-    "items": [
+    "bins": [
      {
-      "name": {
-       "en": "Notebooks",
-       "hi": "कॉपियाँ"
-      },
-      "price": 60
+      "id": "con",
+      "label": {
+       "en": "Consumer",
+       "hi": "उपभोक्ता"
+      }
      },
      {
-      "name": {
-       "en": "Geometry box",
-       "hi": "ज्यामिति बॉक्स"
-      },
-      "price": 120
+      "id": "pro",
+      "label": {
+       "en": "Producer",
+       "hi": "उत्पादक"
+      }
      },
      {
-      "name": {
-       "en": "Cricket ball",
-       "hi": "क्रिकेट गेंद"
-      },
-      "price": 150
+      "id": "job",
+      "label": {
+       "en": "Employee",
+       "hi": "कर्मचारी"
+      }
      },
      {
-      "name": {
-       "en": "Movie ticket",
-       "hi": "फ़िल्म का टिकट"
+      "id": "not",
+      "label": {
+       "en": "Not economic",
+       "hi": "आर्थिक नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "bin": "con",
+      "text": {
+       "en": "Nisha buys a school bag",
+       "hi": "निशा बस्ता ख़रीदती है"
       },
-      "price": 200
+      "why": {
+       "en": "She pays to use the bag herself.",
+       "hi": "वह अपने इस्तेमाल के लिए पैसे देती है।"
+      }
      },
      {
-      "name": {
-       "en": "Story book",
-       "hi": "कहानी की किताब"
+      "id": "b",
+      "bin": "pro",
+      "text": {
+       "en": "A potter makes pots to sell",
+       "hi": "कुम्हार बेचने को घड़े बनाता है"
       },
-      "price": 180
+      "why": {
+       "en": "He makes goods for sale.",
+       "hi": "वह बिक्री के लिए चीज़ बनाता है।"
+      }
+     },
+     {
+      "id": "c",
+      "bin": "job",
+      "text": {
+       "en": "A nurse works for a monthly salary",
+       "hi": "नर्स मासिक वेतन पर काम करती है"
+      },
+      "why": {
+       "en": "She works for another and is paid.",
+       "hi": "वह दूसरे के लिए काम करके वेतन पाती है।"
+      }
+     },
+     {
+      "id": "d",
+      "bin": "not",
+      "text": {
+       "en": "A father cooks for his family",
+       "hi": "पिता घरवालों के लिए खाना बनाते हैं"
+      },
+      "why": {
+       "en": "There is no money gain.",
+       "hi": "पैसे का फ़ायदा नहीं है।"
+      }
+     },
+     {
+      "id": "e",
+      "bin": "pro",
+      "text": {
+       "en": "A driver runs his own auto for fares",
+       "hi": "चालक किराए पर अपना ऑटो चलाता है"
+      },
+      "why": {
+       "en": "He provides a service for payment.",
+       "hi": "वह पैसे के बदले सेवा देता है।"
+      }
+     },
+     {
+      "id": "f",
+      "bin": "con",
+      "text": {
+       "en": "A family pays for a bus ride",
+       "hi": "परिवार बस का किराया देता है"
+      },
+      "why": {
+       "en": "They buy a service for their own use.",
+       "hi": "वे अपने लिए सेवा ख़रीदते हैं।"
+      }
+     },
+     {
+      "id": "g",
+      "bin": "not",
+      "text": {
+       "en": "A girl plants a tree for shade",
+       "hi": "लड़की छाया के लिए पेड़ लगाती है"
+      },
+      "why": {
+       "en": "No money is gained.",
+       "hi": "कोई पैसा नहीं मिलता।"
+      }
+     },
+     {
+      "id": "h",
+      "bin": "job",
+      "text": {
+       "en": "A man loads trucks for a daily wage",
+       "hi": "आदमी दिहाड़ी पर ट्रक भरता है"
+      },
+      "why": {
+       "en": "He works for someone and receives a wage.",
+       "hi": "वह किसी के लिए काम करके मज़दूरी पाता है।"
+      }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:0",
-     "expect": "picked:0",
-     "say": {
-      "en": "You have ₹500 for the month. Tap \"Notebooks\" to buy them.",
-      "hi": "तुम्हारे पास महीने के लिए ₹500 हैं। \"कॉपियाँ\" पर टैप करके उन्हें ख़रीदो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "item:1",
-     "expect": "picked:1",
-     "say": {
-      "en": "Tap \"Geometry box\" too.",
-      "hi": "\"ज्यामिति बॉक्स\" पर भी टैप करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "item:2",
-     "expect": "picked:2",
-     "say": {
-      "en": "Now tap \"Cricket ball\".",
-      "hi": "अब \"क्रिकेट गेंद\" पर टैप करो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "You have spent ₹330. Can you also buy the story book for ₹180?",
-      "hi": "तुमने ₹330 ख़र्च कर दिए। क्या तुम ₹180 की कहानी की किताब भी ख़रीद सकते हो?"
+      "en": "A father cooks dinner for his own family. Which group will it go in?",
+      "hi": "पिता अपने घर के लिए रात का खाना बनाते हैं। यह किस समूह में जाएगा?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, it would go over ₹500",
-       "hi": "नहीं, यह ₹500 से ज़्यादा हो जाएगा"
+       "id": "a",
+       "en": "Producer",
+       "hi": "उत्पादक"
       },
       {
-       "id": "yes",
-       "en": "Yes, there is enough",
-       "hi": "हाँ, काफ़ी पैसे हैं"
+       "id": "b",
+       "en": "Employee",
+       "hi": "कर्मचारी"
+      },
+      {
+       "id": "c",
+       "en": "Not economic",
+       "hi": "आर्थिक नहीं"
       }
      ],
-     "answer": "no"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "item:4",
-     "expect": "over-budget",
+     "target": "card:a",
+     "expect": "correct:a",
      "say": {
-      "en": "Tap \"Story book\" and see what happens.",
-      "hi": "\"कहानी की किताब\" पर टैप करो और देखो क्या होता है।"
+      "en": "Tap the card about Nisha's school bag, then tap \"Consumer\".",
+      "hi": "निशा के बस्ते वाले कार्ड पर टैप करो, फिर \"उपभोक्ता\" पर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:d",
+     "expect": "correct:d",
+     "say": {
+      "en": "Tap the card about the father cooking. Is money gained? Then tap its group.",
+      "hi": "खाना बनाते पिता वाले कार्ड पर टैप करो। क्या पैसे का फ़ायदा है? फिर सही समूह पर टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Your wants are many, but your money is limited. This is scarcity, the basic problem of economics. Because of scarcity you must choose: give up the cricket ball to get the story book, or the other way round. What you give up is the cost of your choice. Consumers, producers and workers all face such choices, and economics studies how they make them.",
-      "hi": "तुम्हारी इच्छाएँ बहुत हैं, पर पैसे सीमित हैं। यही दुर्लभता है, अर्थशास्त्र की मूल समस्या। दुर्लभता के कारण तुम्हें चुनना पड़ता है: कहानी की किताब के लिए क्रिकेट गेंद छोड़ो, या इसका उल्टा। जो तुम छोड़ते हो वह तुम्हारे चुनाव की लागत है। उपभोक्ता, उत्पादक और श्रमिक सबके सामने ऐसे चुनाव होते हैं, और अर्थशास्त्र अध्ययन करता है कि वे ये चुनाव कैसे करते हैं।"
+      "en": "A role comes from the action. Buying for use makes a consumer, making or serving for money makes a producer, working for pay makes an employee. Work with no money gain is not an economic activity.",
+      "hi": "भूमिका काम से तय होती है। इस्तेमाल के लिए ख़रीदो तो उपभोक्ता, पैसे के लिए बनाओ या सेवा दो तो उत्पादक, वेतन पर काम करो तो कर्मचारी। पैसे के फ़ायदे के बिना काम आर्थिक क्रिया नहीं।"
      }
     },
     {
@@ -163,73 +267,37 @@
      "items": [
       {
        "q": {
-        "en": "What is scarcity?",
-        "hi": "दुर्लभता क्या है?"
+        "en": "A potter sells a pot. In this deal he is a",
+        "hi": "कुम्हार घड़ा बेचता है। इस सौदे में वह है"
        },
        "options": [
         {
-         "en": "Wants are more than the resources to satisfy them",
-         "hi": "इच्छाएँ उन्हें पूरा करने वाले साधनों से ज़्यादा हैं"
+         "en": "producer and seller",
+         "hi": "उत्पादक और विक्रेता"
         },
         {
-         "en": "Having no wants at all",
-         "hi": "कोई इच्छा न होना"
-        },
-        {
-         "en": "Shops running out of goods",
-         "hi": "दुकानों में सामान ख़त्म होना"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Limited money, time and resources cannot meet unlimited wants, so we must choose.",
-        "hi": "सीमित पैसा, समय और साधन असीमित इच्छाएँ पूरी नहीं कर सकते, इसलिए चुनना पड़ता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Scarcity is about having many wants, not none.",
-         "hi": "दुर्लभता बहुत इच्छाओं के बारे में है, शून्य इच्छा के बारे में नहीं।"
-        },
-        {
-         "en": "Even with full shops, your limited money creates scarcity.",
-         "hi": "भरी दुकानों में भी तुम्हारे सीमित पैसे से दुर्लभता होती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A farmer decides whether to grow wheat or mustard on her land. In economics she is acting as a…",
-        "hi": "एक किसान तय करती है कि अपनी ज़मीन पर गेहूँ उगाए या सरसों। अर्थशास्त्र में वह किस रूप में काम कर रही है…"
-       },
-       "options": [
-        {
-         "en": "Producer",
-         "hi": "उत्पादक"
-        },
-        {
-         "en": "Consumer",
+         "en": "consumer",
          "hi": "उपभोक्ता"
         },
         {
-         "en": "Service holder",
-         "hi": "सेवाधारी"
+         "en": "employee",
+         "hi": "कर्मचारी"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "She produces goods to sell, so she is a producer making a choice.",
-        "hi": "वह बेचने के लिए वस्तुएँ बनाती है, इसलिए वह चुनाव करती उत्पादक है।"
+        "en": "He made the pot and sells it for profit.",
+        "hi": "उसने घड़ा बनाया और मुनाफ़े पर बेचता है।"
        },
        "wrong": [
         "",
         {
-         "en": "A consumer buys goods to use; she is growing them.",
-         "hi": "उपभोक्ता उपयोग के लिए ख़रीदता है; वह उगा रही है।"
+         "en": "He is receiving money, not buying.",
+         "hi": "वह पैसे ले रहा है, ख़रीद नहीं रहा।"
         },
         {
-         "en": "A service holder works for someone else for a wage or salary.",
-         "hi": "सेवाधारी किसी और के लिए वेतन या मज़दूरी पर काम करता है।"
+         "en": "No one pays him a wage here.",
+         "hi": "यहाँ कोई उसे वेतन नहीं देता।"
         }
        ]
       }
@@ -238,8 +306,470 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Start again and make a different set of choices. Which item would you give up first, and why?",
-      "hi": "फिर से शुरू करो और अलग चुनाव करो। तुम सबसे पहले कौन-सी चीज़ छोड़ोगे, और क्यों?"
+      "en": "Sort the other cards, and then name one card of your own family for each group.",
+      "hi": "बाक़ी कार्ड भी छाँटो, फिर अपने घर से हर समूह का एक उदाहरण सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch01-land",
+   "topic": "1.2",
+   "template": "allocate",
+   "title": {
+    "en": "Six acres, two crops",
+    "hi": "छह एकड़, दो फ़सलें"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "resource": {
+     "en": "Land",
+     "hi": "ज़मीन"
+    },
+    "unit": {
+     "en": "acres",
+     "hi": "एकड़"
+    },
+    "total": 6,
+    "uses": [
+     {
+      "id": "wheat",
+      "name": {
+       "en": "Wheat",
+       "hi": "गेहूँ"
+      },
+      "output": {
+       "en": "quintals",
+       "hi": "क्विंटल"
+      },
+      "yields": [
+       0,
+       20,
+       40,
+       60,
+       80,
+       100,
+       120
+      ],
+      "start": 6
+     },
+     {
+      "id": "cotton",
+      "name": {
+       "en": "Cotton",
+       "hi": "कपास"
+      },
+      "output": {
+       "en": "quintals",
+       "hi": "क्विंटल"
+      },
+      "yields": [
+       0,
+       8,
+       16,
+       24,
+       32,
+       40,
+       48
+      ],
+      "start": 0
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "plus:cotton",
+     "expect": "nofree",
+     "say": {
+      "en": "All 6 acres grow wheat. Tap + on cotton and see what happens.",
+      "hi": "सारे 6 एकड़ में गेहूँ है। कपास के + पर टैप करके देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You take 1 acre away from wheat and give it to cotton. What happens to wheat output?",
+      "hi": "गेहूँ से 1 एकड़ लेकर कपास को दो। गेहूँ की पैदावार का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It stays at 120 quintals",
+       "hi": "120 क्विंटल ही रहेगी"
+      },
+      {
+       "id": "b",
+       "en": "It falls by 20 quintals",
+       "hi": "20 क्विंटल घटेगी"
+      },
+      {
+       "id": "c",
+       "en": "It falls by 8 quintals",
+       "hi": "8 क्विंटल घटेगी"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "minus:wheat",
+     "expect": "freed",
+     "say": {
+      "en": "Tap − on wheat to free one acre.",
+      "hi": "गेहूँ के − पर टैप करके एक एकड़ खाली करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "plus:cotton",
+     "expect": "traded",
+     "say": {
+      "en": "Now tap + on cotton.",
+      "hi": "अब कपास के + पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Land is limited and has alternative uses. To get 8 quintals of cotton the farmer gave up 20 quintals of wheat. That is the choice scarcity forces. These are sample yields, not real farm data.",
+      "hi": "ज़मीन सीमित है और उसके वैकल्पिक उपयोग हैं। 8 क्विंटल कपास पाने के लिए किसान ने 20 क्विंटल गेहूँ छोड़ा। दुर्लभता यही चुनाव कराती है। ये पैदावार के नमूना अंक हैं, असली खेत के आँकड़े नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why could the farmer not get more cotton without losing wheat?",
+        "hi": "किसान गेहूँ घटाए बिना कपास क्यों नहीं बढ़ा सका?"
+       },
+       "options": [
+        {
+         "en": "Cotton cannot grow on land",
+         "hi": "कपास ज़मीन पर नहीं उगती"
+        },
+        {
+         "en": "Wants had ended",
+         "hi": "चाहतें ख़त्म हो गई थीं"
+        },
+        {
+         "en": "All the land was already in use",
+         "hi": "सारी ज़मीन पहले से लगी थी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "With nothing free, one use can grow only by taking from the other.",
+        "hi": "कुछ खाली न हो तो एक काम दूसरे से लेकर ही बढ़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "Cotton did grow once land was free.",
+         "hi": "ज़मीन खाली होते ही कपास उगी।"
+        },
+        {
+         "en": "Wants were the reason to try for more.",
+         "hi": "चाहत ही तो ज़्यादा पाने की वजह थी।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try other splits. Which split would you choose, and what would you be giving up?",
+      "hi": "और बँटवारे आज़माओ। तुम कौन सा चुनोगे, और क्या छोड़ोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch01-three-parts",
+   "topic": "1.3",
+   "template": "incomeshare",
+   "title": {
+    "en": "Who gets the dairy's income?",
+    "hi": "डेयरी की आय किसे मिलती है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "sales": 1000,
+    "inputs": 250,
+    "wages": 400,
+    "rent": 150,
+    "interest": 50,
+    "step": 50
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Sales stay at ₹1,000 and wages rise by ₹50. What happens to profit?",
+      "hi": "बिक्री ₹1,000 ही रहे और मज़दूरी ₹50 बढ़े। लाभ का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It rises by ₹50",
+       "hi": "₹50 बढ़ेगा"
+      },
+      {
+       "id": "b",
+       "en": "It stays at ₹150",
+       "hi": "₹150 ही रहेगा"
+      },
+      {
+       "id": "c",
+       "en": "It falls by ₹50",
+       "hi": "₹50 घटेगा"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "up:wages",
+     "expect": "changed",
+     "say": {
+      "en": "Tap + beside Wages once.",
+      "hi": "\"मज़दूरी\" के आगे + एक बार दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "up:sales",
+     "expect": "changed",
+     "say": {
+      "en": "Now tap + beside Sales once.",
+      "hi": "अब \"बिक्री\" के आगे + एक बार दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The dairy makes income by selling milk, after taking out what it bought from others. That income is shared as wages, rent, interest and profit. A bigger wage share leaves less profit unless the income grows. These are sample amounts.",
+      "hi": "डेयरी दूध बेचकर, और दूसरों से ख़रीदे सामान को घटाकर, आय बनाती है। वही आय मज़दूरी, लगान, ब्याज और लाभ में बँटती है। आय न बढ़े तो मज़दूरी का बड़ा हिस्सा लाभ घटाता है। ये नमूना रक़म हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Profit is which of these?",
+        "hi": "लाभ क्या है?"
+       },
+       "options": [
+        {
+         "en": "What is left of the income after wages, rent and interest",
+         "hi": "मज़दूरी, लगान, ब्याज के बाद बची आय"
+        },
+        {
+         "en": "The total value of sales",
+         "hi": "बिक्री की पूरी रक़म"
+        },
+        {
+         "en": "Sales minus bought inputs",
+         "hi": "बिक्री में से ख़रीदा सामान घटाकर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Profit is the share that remains.",
+        "hi": "लाभ बचा हुआ हिस्सा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Inputs and the other shares still have to be paid from sales.",
+         "hi": "बिक्री से सामान और बाक़ी हिस्से अभी चुकाने हैं।"
+        },
+        {
+         "en": "That is the whole income made, before it is shared.",
+         "hi": "यह बँटने से पहले की पूरी आय है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Raise the rent or the price of inputs. When does the dairy make a loss?",
+      "hi": "किराया या सामान का दाम बढ़ाओ। डेयरी को घाटा कब होता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch01-to-policy",
+   "topic": "2",
+   "template": "causepolicy",
+   "title": {
+    "en": "Survey first, then act",
+    "hi": "पहले सर्वे, फिर क़दम"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "what": {
+     "en": "Days absent",
+     "hi": "ग़ैरहाज़िरी के दिन"
+    },
+    "batch": 10,
+    "causes": [
+     {
+      "id": "harvest",
+      "name": {
+       "en": "Helping with the harvest",
+       "hi": "कटाई में हाथ बँटाना"
+      },
+      "policy": {
+       "en": "Move holidays to harvest time",
+       "hi": "छुट्टियाँ कटाई के समय रखना"
+      },
+      "count": 18
+     },
+     {
+      "id": "bus",
+      "name": {
+       "en": "The bus comes late",
+       "hi": "बस देर से आती है"
+      },
+      "policy": {
+       "en": "Run an earlier bus",
+       "hi": "बस पहले चलवाना"
+      },
+      "count": 12
+     },
+     {
+      "id": "ill",
+      "name": {
+       "en": "Illness",
+       "hi": "बीमारी"
+      },
+      "policy": {
+       "en": "Hold a health camp",
+       "hi": "सेहत शिविर लगाना"
+      },
+      "count": 6
+     },
+     {
+      "id": "fn",
+      "name": {
+       "en": "Family functions",
+       "hi": "घर के कार्यक्रम"
+      },
+      "policy": {
+       "en": "Write to parents",
+       "hi": "अभिभावकों को चिट्ठी लिखना"
+      },
+      "count": 4
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A school wants fewer absences. What should it do first?",
+      "hi": "स्कूल ग़ैरहाज़िरी घटाना चाहता है। सबसे पहले क्या करे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Start the policy that sounds best",
+       "hi": "जो नीति सबसे अच्छी लगे उसे शुरू करे"
+      },
+      {
+       "id": "b",
+       "en": "Collect data on why children are absent",
+       "hi": "बच्चे क्यों नहीं आते, इसके आँकड़े जमा करे"
+      },
+      {
+       "id": "c",
+       "en": "Punish the absent children",
+       "hi": "न आने वालों को सज़ा दे"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "survey",
+     "expect": "collected",
+     "say": {
+      "en": "Keep tapping \"Read 10 more records\" until all 40 are read.",
+      "hi": "\"10 और रिकॉर्ड पढ़ो\" तब तक दबाओ जब तक 40 पूरे न हों।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "policy:harvest",
+     "expect": "best",
+     "say": {
+      "en": "Harvest work is the largest cause. Tap the policy that answers it.",
+      "hi": "सबसे बड़ी वजह कटाई का काम है। उसकी नीति पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The data showed the causes, and the policy aimed at the largest one removed 18 of 40 absences. It cannot remove absences with other causes. The school and its numbers are invented.",
+      "hi": "आँकड़ों ने वजहें दिखाईं, और सबसे बड़ी वजह पर बनी नीति ने 40 में से 18 ग़ैरहाज़िरी घटाईं। दूसरी वजह वाली ग़ैरहाज़िरी वह नहीं हटा सकती। स्कूल और संख्याएँ काल्पनिक हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "After one year the school should",
+        "hi": "एक साल बाद स्कूल को"
+       },
+       "options": [
+        {
+         "en": "assume the policy worked",
+         "hi": "मान लेना चाहिए कि नीति चली"
+        },
+        {
+         "en": "stop keeping records",
+         "hi": "रिकॉर्ड रखना बंद करना चाहिए"
+        },
+        {
+         "en": "collect data again and compare",
+         "hi": "फिर आँकड़े लेकर मिलाना चाहिए"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Before and after figures are how a policy is evaluated.",
+        "hi": "पहले और बाद के आँकड़ों से नीति परखी जाती है।"
+       },
+       "wrong": [
+        {
+         "en": "Only new data can show the effect.",
+         "hi": "असर नए आँकड़े ही दिखा सकते हैं।"
+        },
+        {
+         "en": "Without records the effect cannot be judged.",
+         "hi": "रिकॉर्ड के बिना असर आँका नहीं जा सकता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the other three policies and compare what each leaves.",
+      "hi": "बाक़ी तीन नीतियाँ आज़माओ और देखो हर एक के बाद कितना बचता है।"
      }
     }
    ]
@@ -247,89 +777,126 @@
   {
    "id": "c11-economics-kest1-ch01-data-kinds",
    "topic": "3",
-   "template": "scenario",
+   "template": "sort",
    "title": {
-    "en": "Numbers or qualities?",
-    "hi": "अंक या गुण?"
+    "en": "Numbers or attributes?",
+    "hi": "संख्या या गुण?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "setting": "school survey",
-    "role": {
-     "en": "Student collecting class data",
-     "hi": "कक्षा के आँकड़े इकट्ठा करता विद्यार्थी"
-    },
-    "scenes": [
+    "bins": [
      {
-      "id": "height",
-      "text": {
-       "en": "You note each classmate's height in centimetres. Is this quantitative or qualitative data?",
-       "hi": "तुम हर सहपाठी की लंबाई सेंटीमीटर में लिखते हो। यह मात्रात्मक आँकड़े हैं या गुणात्मक?"
-      },
-      "choices": [
-       {
-        "id": "h-quant",
-        "text": {
-         "en": "Quantitative",
-         "hi": "मात्रात्मक"
-        },
-        "next": "lang",
-        "feedback": {
-         "en": "Yes. Height is measured in numbers.",
-         "hi": "हाँ। लंबाई अंकों में मापी जाती है।"
-        },
-        "good": true
-       },
-       {
-        "id": "h-qual",
-        "text": {
-         "en": "Qualitative",
-         "hi": "गुणात्मक"
-        },
-        "next": "lang",
-        "feedback": {
-         "en": "Height is a number on a scale, so it is quantitative.",
-         "hi": "लंबाई पैमाने पर एक अंक है, इसलिए यह मात्रात्मक है।"
-        },
-        "good": false
-       }
-      ]
+      "id": "n",
+      "label": {
+       "en": "Quantitative",
+       "hi": "मात्रात्मक"
+      }
      },
      {
-      "id": "lang",
+      "id": "q",
+      "label": {
+       "en": "Qualitative",
+       "hi": "गुणात्मक"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "bin": "n",
       "text": {
-       "en": "Next you note each classmate's mother tongue: Hindi, Tamil, Bangla and so on. What kind of data is this?",
-       "hi": "फिर तुम हर सहपाठी की मातृभाषा लिखते हो: हिंदी, तमिल, बांग्ला आदि। ये किस तरह के आँकड़े हैं?"
+       "en": "Height in cm",
+       "hi": "लंबाई cm में"
       },
-      "choices": [
-       {
-        "id": "l-qual",
-        "text": {
-         "en": "Qualitative",
-         "hi": "गुणात्मक"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Right. A language is a quality or category, not a number.",
-         "hi": "सही। भाषा एक गुण या श्रेणी है, अंक नहीं।"
-        },
-        "good": true
-       },
-       {
-        "id": "l-quant",
-        "text": {
-         "en": "Quantitative",
-         "hi": "मात्रात्मक"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "You cannot measure a language in numbers; you can only count how many speak each.",
-         "hi": "भाषा को अंकों में नहीं मापा जा सकता; केवल गिना जा सकता है कि हर एक को कितने बोलते हैं।"
-        },
-        "good": false
-       }
-      ]
+      "why": {
+       "en": "It is measured on a scale.",
+       "hi": "यह पैमाने पर नापी जाती है।"
+      }
+     },
+     {
+      "id": "b",
+      "bin": "q",
+      "text": {
+       "en": "Mother tongue",
+       "hi": "मातृभाषा"
+      },
+      "why": {
+       "en": "It names a quality.",
+       "hi": "यह एक गुण का नाम है।"
+      }
+     },
+     {
+      "id": "c",
+      "bin": "n",
+      "text": {
+       "en": "Price of one kg of onions",
+       "hi": "एक kg प्याज़ का दाम"
+      },
+      "why": {
+       "en": "It is measured in rupees.",
+       "hi": "यह रुपयों में नापा जाता है।"
+      }
+     },
+     {
+      "id": "d",
+      "bin": "q",
+      "text": {
+       "en": "How beautiful a rangoli looks",
+       "hi": "रंगोली कितनी सुंदर है"
+      },
+      "why": {
+       "en": "Beauty is described, not measured in units.",
+       "hi": "सुंदरता बताई जाती है, इकाई में नापी नहीं।"
+      }
+     },
+     {
+      "id": "e",
+      "bin": "n",
+      "text": {
+       "en": "Marks in a test",
+       "hi": "टेस्ट के मार्क्स"
+      },
+      "why": {
+       "en": "Marks are numbers.",
+       "hi": "मार्क्स संख्या हैं।"
+      }
+     },
+     {
+      "id": "f",
+      "bin": "q",
+      "text": {
+       "en": "Unskilled, skilled or highly skilled",
+       "hi": "अकुशल, कुशल या अति कुशल"
+      },
+      "why": {
+       "en": "These are degrees of an attribute.",
+       "hi": "ये एक गुण के दर्जे हैं।"
+      }
+     },
+     {
+      "id": "g",
+      "bin": "n",
+      "text": {
+       "en": "Rice grown, in million tonnes",
+       "hi": "चावल की पैदावार, मिलियन टन में"
+      },
+      "why": {
+       "en": "It is measured in units of weight.",
+       "hi": "यह वज़न की इकाई में नापी जाती है।"
+      }
+     },
+     {
+      "id": "h",
+      "bin": "q",
+      "text": {
+       "en": "Ability to sing",
+       "hi": "गाने का हुनर"
+      },
+      "why": {
+       "en": "It is a quality of a person.",
+       "hi": "यह व्यक्ति का गुण है।"
+      }
      }
     ]
    },
@@ -337,42 +904,46 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which of these is qualitative data?",
-      "hi": "इनमें से कौन-से गुणात्मक आँकड़े हैं?"
+      "en": "\"Unskilled, skilled, highly skilled\" is which kind of data?",
+      "hi": "\"अकुशल, कुशल, अति कुशल\" किस तरह के आँकड़े हैं?"
      },
      "options": [
       {
-       "id": "colour",
-       "en": "Favourite colour of each student",
-       "hi": "हर विद्यार्थी का पसंदीदा रंग"
+       "id": "a",
+       "en": "Qualitative",
+       "hi": "गुणात्मक"
       },
       {
-       "id": "marks",
-       "en": "Marks in a test",
-       "hi": "परीक्षा के अंक"
-      },
-      {
-       "id": "age",
-       "en": "Age in years",
-       "hi": "उम्र सालों में"
+       "id": "b",
+       "en": "Quantitative",
+       "hi": "मात्रात्मक"
       }
      ],
-     "answer": "colour"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "choice:height:h-quant",
-     "expect": "chose:h-quant",
+     "target": "card:a",
+     "expect": "correct:a",
      "say": {
-      "en": "Tap the kind of data that heights are: \"Quantitative\".",
-      "hi": "लंबाई किस तरह के आँकड़े हैं, उस पर टैप करो: \"मात्रात्मक\"।"
+      "en": "Tap the card about height, then tap \"Quantitative\".",
+      "hi": "लंबाई वाले कार्ड पर टैप करो, फिर \"मात्रात्मक\" पर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b",
+     "expect": "correct:b",
+     "say": {
+      "en": "Tap \"Mother tongue\", then tap the group for an attribute.",
+      "hi": "\"मातृभाषा\" पर टैप करो, फिर गुण वाले समूह पर।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Statistics deals with data. Quantitative data are measured in numbers, such as income, marks or height. Qualitative data describe qualities, such as gender, language or religion, that cannot be measured but can be counted. In the plural sense, statistics means data; in the singular sense, it means the methods of collecting, organising, presenting, analysing and interpreting data.",
-      "hi": "सांख्यिकी आँकड़ों से जुड़ी है। मात्रात्मक आँकड़े अंकों में मापे जाते हैं, जैसे आय, अंक या लंबाई। गुणात्मक आँकड़े गुणों का वर्णन करते हैं, जैसे लिंग, भाषा या धर्म, जिन्हें मापा नहीं जा सकता पर गिना जा सकता है। बहुवचन अर्थ में सांख्यिकी का मतलब आँकड़े है; एकवचन अर्थ में इसका मतलब आँकड़ों को इकट्ठा करने, व्यवस्थित करने, प्रस्तुत करने, विश्लेषण करने और व्याख्या करने की विधियाँ है।"
+      "en": "Quantitative data are measured in numbers. Qualitative data describe an attribute, even when we grade it in degrees.",
+      "hi": "मात्रात्मक आँकड़े संख्या में नपते हैं। गुणात्मक आँकड़े गुण बताते हैं, चाहे हम उसके दर्जे बना दें।"
      }
     },
     {
@@ -380,73 +951,37 @@
      "items": [
       {
        "q": {
-        "en": "\"Statistics of rainfall in Kerala last year\" uses the word in which sense?",
-        "hi": "\"पिछले साल केरल में वर्षा की सांख्यिकी\" में शब्द किस अर्थ में है?"
+        "en": "Which is qualitative?",
+        "hi": "गुणात्मक कौन है?"
        },
        "options": [
         {
-         "en": "Plural: the data themselves",
-         "hi": "बहुवचन: स्वयं आँकड़े"
+         "en": "Gender",
+         "hi": "लिंग"
         },
         {
-         "en": "Singular: the method",
-         "hi": "एकवचन: विधि"
+         "en": "Age in years",
+         "hi": "उम्र साल में"
         },
         {
-         "en": "Neither",
-         "hi": "किसी में नहीं"
+         "en": "Family income",
+         "hi": "घर की आय"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Here \"statistics\" means the figures of rainfall, that is, the data.",
-        "hi": "यहाँ \"सांख्यिकी\" का अर्थ वर्षा के आँकड़े हैं।"
+        "en": "Gender describes a person and is not measured.",
+        "hi": "लिंग व्यक्ति को बताता है, नपता नहीं।"
        },
        "wrong": [
         "",
         {
-         "en": "The singular sense is the subject or method, such as \"Statistics is a useful subject\".",
-         "hi": "एकवचन अर्थ विषय या विधि है, जैसे \"सांख्यिकी एक उपयोगी विषय है\"।"
+         "en": "Age is measured in years.",
+         "hi": "उम्र सालों में नपती है।"
         },
         {
-         "en": "It is clearly about data, the plural sense.",
-         "hi": "यह साफ़ तौर पर आँकड़ों के बारे में है, यानी बहुवचन अर्थ।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which is quantitative data?",
-        "hi": "इनमें से कौन-से मात्रात्मक आँकड़े हैं?"
-       },
-       "options": [
-        {
-         "en": "Monthly income of families",
-         "hi": "परिवारों की मासिक आय"
-        },
-        {
-         "en": "Religion of families",
-         "hi": "परिवारों का धर्म"
-        },
-        {
-         "en": "The state each family comes from",
-         "hi": "हर परिवार किस राज्य से है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Income is measured in rupees, a number.",
-        "hi": "आय रुपयों में, यानी अंक में, मापी जाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Religion is a quality, not a measurement.",
-         "hi": "धर्म एक गुण है, माप नहीं।"
-        },
-        {
-         "en": "A state is a category, so it is qualitative.",
-         "hi": "राज्य एक श्रेणी है, इसलिए यह गुणात्मक है।"
+         "en": "Income is measured in rupees.",
+         "hi": "आय रुपयों में नपती है।"
         }
        ]
       }
@@ -455,176 +990,110 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try the mother-tongue scene. Then list two more quantitative and two more qualitative facts about your class.",
-      "hi": "मातृभाषा वाला दृश्य आज़माओ। फिर अपनी कक्षा के बारे में दो और मात्रात्मक और दो और गुणात्मक तथ्य लिखो।"
+      "en": "Sort the other cards. Then think of two data of each kind from your home.",
+      "hi": "बाक़ी कार्ड छाँटो। फिर अपने घर से दोनों तरह के दो-दो आँकड़े सोचो।"
      }
     }
    ]
   },
   {
-   "id": "c11-economics-kest1-ch01-stages",
-   "topic": "4",
-   "template": "scenario",
+   "id": "c11-economics-kest1-ch01-condense",
+   "topic": "4.1",
+   "template": "data",
    "title": {
-    "en": "What does statistics do?",
-    "hi": "सांख्यिकी क्या करती है?"
+    "en": "Six families, one figure",
+    "hi": "छह परिवार, एक संख्या"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "market",
-    "role": {
-     "en": "Student studying milk prices",
-     "hi": "दूध की क़ीमतों का अध्ययन करता विद्यार्थी"
-    },
-    "scenes": [
+    "chart": "bar",
+    "data": [
      {
-      "id": "first",
-      "text": {
-       "en": "You want to know how milk prices changed in your town this year. What is your first step?",
-       "hi": "तुम जानना चाहते हो कि इस साल तुम्हारे शहर में दूध की क़ीमतें कैसे बदलीं। तुम्हारा पहला कदम क्या है?"
+      "label": {
+       "en": "Family A",
+       "hi": "परिवार A"
       },
-      "choices": [
-       {
-        "id": "collect",
-        "text": {
-         "en": "Collect data: note the price each month from dairies",
-         "hi": "आँकड़े इकट्ठा करो: डेयरियों से हर महीने का दाम लिखो"
-        },
-        "next": "next",
-        "feedback": {
-         "en": "Right. Every study starts with collecting data.",
-         "hi": "सही। हर अध्ययन आँकड़े इकट्ठा करने से शुरू होता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "graph",
-        "text": {
-         "en": "Draw a graph first",
-         "hi": "पहले ग्राफ़ बनाओ"
-        },
-        "next": "next",
-        "feedback": {
-         "en": "You cannot draw a graph before you have data.",
-         "hi": "आँकड़े होने से पहले ग्राफ़ नहीं बन सकता।"
-        },
-        "good": false
-       }
-      ]
+      "value": 4200
      },
      {
-      "id": "next",
-      "text": {
-       "en": "You have 60 price notes on scraps of paper. What next?",
-       "hi": "तुम्हारे पास कागज़ के टुकड़ों पर दाम की 60 टिप्पणियाँ हैं। आगे क्या?"
+      "label": {
+       "en": "Family B",
+       "hi": "परिवार B"
       },
-      "choices": [
-       {
-        "id": "organise",
-        "text": {
-         "en": "Organise them into a table by month",
-         "hi": "उन्हें महीने के अनुसार तालिका में व्यवस्थित करो"
-        },
-        "next": "last",
-        "feedback": {
-         "en": "Yes. Organising raw data into a table makes it easy to read.",
-         "hi": "हाँ। कच्चे आँकड़ों को तालिका में रखने से पढ़ना आसान होता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "guess",
-        "text": {
-         "en": "Guess the answer",
-         "hi": "उत्तर का अनुमान लगाओ"
-        },
-        "next": "last",
-        "feedback": {
-         "en": "A guess would waste the data you collected.",
-         "hi": "अनुमान से इकट्ठा किए आँकड़े बेकार जाएँगे।"
-        },
-        "good": false
-       }
-      ]
+      "value": 5100
      },
      {
-      "id": "last",
-      "text": {
-       "en": "You draw a line graph and find the average price rose by ₹4. What are these last steps called?",
-       "hi": "तुम रेखा ग्राफ़ बनाते हो और पाते हो कि औसत दाम ₹4 बढ़ा। इन आख़िरी कदमों को क्या कहते हैं?"
+      "label": {
+       "en": "Family C",
+       "hi": "परिवार C"
       },
-      "choices": [
-       {
-        "id": "analyse",
-        "text": {
-         "en": "Presentation, analysis and interpretation",
-         "hi": "प्रस्तुतीकरण, विश्लेषण और व्याख्या"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Correct. You presented the data, analysed it with an average and interpreted what it means.",
-         "hi": "सही। तुमने आँकड़े प्रस्तुत किए, औसत से विश्लेषण किया और उसका अर्थ समझाया।"
-        },
-        "good": true
-       },
-       {
-        "id": "collect2",
-        "text": {
-         "en": "Collection only",
-         "hi": "केवल संग्रह"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Collection came first; these are the later stages.",
-         "hi": "संग्रह पहले हुआ; ये बाद के चरण हैं।"
-        },
-        "good": false
-       }
-      ]
+      "value": 3800
+     },
+     {
+      "label": {
+       "en": "Family D",
+       "hi": "परिवार D"
+      },
+      "value": 6400
+     },
+     {
+      "label": {
+       "en": "Family E",
+       "hi": "परिवार E"
+      },
+      "value": 4700
+     },
+     {
+      "label": {
+       "en": "Family F",
+       "hi": "परिवार F"
+      },
+      "value": 5800
      }
-    ]
+    ],
+    "ask": "mean"
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "Which comes first in a statistical study?",
-      "hi": "सांख्यिकीय अध्ययन में सबसे पहले क्या आता है?"
+      "en": "Six families spend between ₹3,800 and ₹6,400 a month on food. Where will the average lie?",
+      "hi": "छह परिवार खाने पर महीने में ₹3,800 से ₹6,400 ख़र्च करते हैं। औसत कहाँ होगा?"
      },
      "options": [
       {
-       "id": "collect",
-       "en": "Collection of data",
-       "hi": "आँकड़ों का संग्रह"
+       "id": "a",
+       "en": "Above ₹6,400",
+       "hi": "₹6,400 से ऊपर"
       },
       {
-       "id": "interpret",
-       "en": "Interpretation",
-       "hi": "व्याख्या"
+       "id": "b",
+       "en": "Between these two values",
+       "hi": "इन दोनों के बीच"
       },
       {
-       "id": "present",
-       "en": "Presentation in graphs",
-       "hi": "ग्राफ़ में प्रस्तुतीकरण"
+       "id": "c",
+       "en": "At the total of all six",
+       "hi": "छहों के जोड़ पर"
       }
      ],
-     "answer": "collect"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "choice:first:collect",
-     "expect": "chose:collect",
+     "target": "answer",
+     "expect": "answered:right",
      "say": {
-      "en": "Tap your first step: \"Collect data\".",
-      "hi": "अपना पहला कदम टैप करो: \"आँकड़े इकट्ठा करो\"।"
+      "en": "Add the six amounts, divide by 6, type the answer and press Check.",
+      "hi": "छहों रक़म जोड़ो, 6 से भाग दो, जवाब लिखकर \"जाँचो\" दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Statistics works in stages: collection of data, organisation, presentation in tables and graphs, analysis with tools such as averages, and interpretation of what the results mean. It helps economists state facts precisely, condense large data into a few numbers, find relations between things, and help governments make policy. Statistics is a tool, though: it cannot replace careful thinking.",
-      "hi": "सांख्यिकी चरणों में काम करती है: आँकड़ों का संग्रह, व्यवस्थापन, तालिकाओं और ग्राफ़ में प्रस्तुतीकरण, औसत जैसे साधनों से विश्लेषण, और नतीजों के अर्थ की व्याख्या। यह अर्थशास्त्रियों को तथ्य सटीक रूप से बताने, बड़े आँकड़ों को कुछ अंकों में समेटने, चीज़ों के बीच संबंध खोजने और सरकार को नीति बनाने में मदद करती है। पर सांख्यिकी एक साधन है: यह सोच-समझ की जगह नहीं ले सकती।"
+      "en": "The six amounts add to ₹30,000, and 30,000 ÷ 6 = ₹5,000. One figure now stands for six, though no family spent exactly ₹5,000. These are sample amounts.",
+      "hi": "छहों रक़म का जोड़ ₹30,000 है, और 30,000 ÷ 6 = ₹5,000। अब एक संख्या छह की जगह लेती है, हालाँकि किसी ने ठीक ₹5,000 ख़र्च नहीं किए। ये नमूना रक़म हैं।"
      }
     },
     {
@@ -632,37 +1101,199 @@
      "items": [
       {
        "q": {
-        "en": "\"The average family in the village earns ₹9,000 a month\" is an example of statistics doing what?",
-        "hi": "\"गाँव का औसत परिवार ₹9,000 प्रति माह कमाता है\" सांख्यिकी के किस काम का उदाहरण है?"
+        "en": "What did the average hide?",
+        "hi": "औसत ने क्या छिपाया?"
        },
        "options": [
         {
-         "en": "Condensing many numbers into one summary figure",
-         "hi": "बहुत सारे अंकों को एक सार अंक में समेटना"
+         "en": "The number of families",
+         "hi": "परिवारों की गिनती"
         },
         {
-         "en": "Collecting raw data",
-         "hi": "कच्चे आँकड़े इकट्ठा करना"
+         "en": "The unit, rupees",
+         "hi": "इकाई, रुपये"
         },
         {
-         "en": "Drawing a map",
-         "hi": "नक़्शा बनाना"
+         "en": "How different the families' spendings were",
+         "hi": "परिवारों के ख़र्च का आपसी फ़र्क़"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The range from ₹3,800 to ₹6,400 cannot be read from ₹5,000.",
+        "hi": "₹5,000 से ₹3,800 से ₹6,400 तक का फ़ैलाव नहीं दिखता।"
+       },
+       "wrong": [
+        {
+         "en": "The number was needed to work it out.",
+         "hi": "उसे निकालने में गिनती लगी थी।"
+        },
+        {
+         "en": "The average is also in rupees.",
+         "hi": "औसत भी रुपयों में है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change one family's spending and watch how the average moves.",
+      "hi": "किसी एक परिवार का ख़र्च बदलकर देखो औसत कैसे खिसकता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch01-claim",
+   "topic": "4.2",
+   "template": "claimtest",
+   "title": {
+    "en": "Higher price, fewer glasses?",
+    "hi": "दाम ज़्यादा, गिलास कम?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "x": {
+     "en": "Price (₹)",
+     "hi": "दाम (₹)"
+    },
+    "y": {
+     "en": "Glasses sold",
+     "hi": "बिके गिलास"
+    },
+    "claim": "falls",
+    "claimText": {
+     "en": "When the price goes up, fewer glasses are sold.",
+     "hi": "दाम बढ़ता है तो कम गिलास बिकते हैं।"
+    },
+    "rows": [
+     [
+      10,
+      60
+     ],
+     [
+      12,
+      48
+     ],
+     [
+      15,
+      52
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Prices were ₹10, ₹12 and ₹15; sales were 60, 48 and 52 glasses. Does the data support the claim every time?",
+      "hi": "दाम ₹10, ₹12, ₹15 थे; बिक्री 60, 48, 52 गिलास। क्या डेटा हर बार दावे का साथ देता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, one pair goes the other way",
+       "hi": "नहीं, एक जोड़ी उल्टी है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, every time",
+       "hi": "हाँ, हर बार"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pair:0",
+     "expect": "picked",
+     "say": {
+      "en": "Tap the first pair, ₹10 → ₹12.",
+      "hi": "पहली जोड़ी ₹10 → ₹12 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:down",
+     "expect": "judged:right",
+     "say": {
+      "en": "Glasses went from 60 to 48. Tap \"went down\".",
+      "hi": "गिलास 60 से 48 हुए। \"घटा\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pair:1",
+     "expect": "picked",
+     "say": {
+      "en": "Now tap the second pair, ₹12 → ₹15.",
+      "hi": "अब दूसरी जोड़ी ₹12 → ₹15 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:up",
+     "expect": "judged:right",
+     "say": {
+      "en": "Glasses went from 48 to 52. Say what happened.",
+      "hi": "गिलास 48 से 52 हुए। बताओ क्या हुआ: \"बढ़ा\"।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "verdict:fails",
+     "expect": "verdict:right",
+     "say": {
+      "en": "Tap your verdict: the data does not support the claim every time.",
+      "hi": "फ़ैसला चुनो: डेटा हर बार साथ नहीं देता।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A claimed relationship is tested against data. One pair moved the other way, so another factor, such as a hot day, may matter too. These are sample figures.",
+      "hi": "दावे वाले संबंध को आँकड़ों से परखते हैं। एक जोड़ी उल्टी चली, इसलिए गर्म दिन जैसा कोई और कारक भी मायने रख सकता है। ये नमूना आँकड़े हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What should she do next?",
+        "hi": "उसे आगे क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Collect more data and note other factors",
+         "hi": "और आँकड़े ले और दूसरे कारक भी नोट करे"
+        },
+        {
+         "en": "Delete the odd day",
+         "hi": "अलग वाला दिन मिटा दे"
+        },
+        {
+         "en": "Say the claim is proved",
+         "hi": "कहे कि दावा साबित हो गया"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "An average sums up the incomes of all families in one number.",
-        "hi": "औसत सभी परिवारों की आय को एक अंक में समेटता है।"
+        "en": "More observations and other factors give a fairer test.",
+        "hi": "ज़्यादा आँकड़े और दूसरे कारक जाँच को पक्का करते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "The average comes after the data are collected.",
-         "hi": "औसत आँकड़े इकट्ठा होने के बाद आता है।"
+         "en": "Removing data to fit a claim is dishonest.",
+         "hi": "दावे से मेल के लिए आँकड़े हटाना बेईमानी है।"
         },
         {
-         "en": "A map is not involved here.",
-         "hi": "यहाँ नक़्शे की बात नहीं है।"
+         "en": "One pair went against it.",
+         "hi": "एक जोड़ी उसके ख़िलाफ़ गई।"
         }
        ]
       }
@@ -671,8 +1302,171 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Play all three stages of the milk study. Then plan a small study of your own, such as the price of tomatoes.",
-      "hi": "दूध अध्ययन के तीनों चरण खेलो। फिर अपना एक छोटा अध्ययन सोचो, जैसे टमाटर का दाम।"
+      "en": "Tap the pairs again and look at the line graph. Where does it turn?",
+      "hi": "जोड़ियाँ फिर टैप करो और ग्राफ़ देखो। लाइन कहाँ मुड़ती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-economics-kest1-ch01-river",
+   "topic": "5",
+   "template": "avgtrap",
+   "title": {
+    "en": "The family and the river",
+    "hi": "परिवार और नदी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "people": [
+     {
+      "name": {
+       "en": "Father",
+       "hi": "पिता"
+      },
+      "h": 170
+     },
+     {
+      "name": {
+       "en": "Mother",
+       "hi": "माँ"
+      },
+      "h": 160
+     },
+     {
+      "name": {
+       "en": "Elder child",
+       "hi": "बड़ा बच्चा"
+      },
+      "h": 120
+     },
+     {
+      "name": {
+       "en": "Younger child",
+       "hi": "छोटा बच्चा"
+      },
+      "h": 100
+     }
+    ],
+    "depths": [
+     40,
+     90,
+     130,
+     150,
+     60
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "average:height",
+     "expect": "avg:height",
+     "say": {
+      "en": "Tap \"Average height\".",
+      "hi": "\"औसत लंबाई\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "average:depth",
+     "expect": "avg:depth",
+     "say": {
+      "en": "Tap \"Average depth\".",
+      "hi": "\"औसत गहराई\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The average height is 137.5 cm and the average depth 94 cm. Will everyone stay above water?",
+      "hi": "औसत लंबाई 137.5 cm और औसत गहराई 94 cm है। क्या सबका सिर पानी के ऊपर रहेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, the deep part may be over some heads",
+       "hi": "नहीं, गहरी जगह कुछ सिरों से ऊपर हो सकती है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, the averages show it",
+       "hi": "हाँ, औसत यही बताते हैं"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "walk",
+     "expect": "crossed",
+     "say": {
+      "en": "Tap \"Walk one step\" again and again until the far side.",
+      "hi": "पार पहुँचने तक \"एक क़दम चलो\" बार-बार दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "say:unsafe",
+     "expect": "verdict:right",
+     "say": {
+      "en": "Choose what the averages could really show.",
+      "hi": "चुनो कि औसत असल में क्या बता सकते थे।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Both averages were correct, yet the children went under where the depth was 130 and 150 cm. A question about each person needs each value, not an average. In real life never cross water by calculation; ask an adult who knows it.",
+      "hi": "दोनों औसत सही थे, फिर भी 130 और 150 cm वाली जगहों पर बच्चे डूबे। हर इंसान वाले सवाल को हर मान चाहिए, औसत नहीं। असल में पानी कभी हिसाब से पार मत करो; जानकार बड़े से पूछो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which figure mattered most here?",
+        "hi": "यहाँ कौन सी संख्या सबसे अहम थी?"
+       },
+       "options": [
+        {
+         "en": "The average depth",
+         "hi": "औसत गहराई"
+        },
+        {
+         "en": "The average height",
+         "hi": "औसत लंबाई"
+        },
+        {
+         "en": "The deepest point",
+         "hi": "सबसे गहरी जगह"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Safety depends on the worst point and the shortest person.",
+        "hi": "सुरक्षा सबसे बुरी जगह और सबसे छोटे इंसान पर टिकी है।"
+       },
+       "wrong": [
+        {
+         "en": "It was below every child's height and still misled.",
+         "hi": "यह हर बच्चे से कम थी, फिर भी धोखा हुआ।"
+        },
+        {
+         "en": "No person had the average height.",
+         "hi": "किसी की लंबाई औसत वाली नहीं थी।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and watch each head at each step.",
+      "hi": "फिर से शुरू करो और हर क़दम पर हर सिर देखो।"
      }
     }
    ]
@@ -682,7 +1476,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "1",
+   "topic": "1.1",
    "use": "Hook of the chapter: choices in a market",
    "shows": "A busy Indian weekly market with stalls of vegetables, cloth and toys, a shopper's hand holding a small purse",
    "view": "Eye level, warm afternoon light, 16:9",
@@ -692,7 +1486,7 @@
   {
    "n": 2,
    "kind": "OBJ",
-   "topic": "1",
+   "topic": "1.1",
    "use": "Money for the budget lab",
    "shows": "Separate cut-outs of current Indian ₹100, ₹200 and ₹500 notes and ₹10 and ₹20 coins",
    "view": "Flat front view, transparent background",
@@ -702,7 +1496,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "4",
+   "topic": "3",
    "use": "Collecting data",
    "shows": "A student's hand writing prices in a notebook at a dairy counter with steel milk cans",
    "view": "Close over-the-shoulder view, 4:3",
@@ -712,7 +1506,7 @@
   {
    "n": 4,
    "kind": "DIA",
-   "topic": "4",
+   "topic": "3",
    "use": "Base for the stages of statistics",
    "shows": "Five plain rounded boxes in a row joined by soft arrows, in five different calm colours",
    "view": "Flat, 16:9, white background",
