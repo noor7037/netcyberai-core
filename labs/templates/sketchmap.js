@@ -73,6 +73,7 @@
   }
 
   const css = `
+.sketchmap > * { flex: 0 0 auto; }
 .sketchmap { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
 .sketchmap svg { flex: 0 0 auto; aspect-ratio: 360 / 250; max-height: none; width: 100%; height: auto; max-width: 620px; align-self: center; border: 1.5px solid #E7E1D6; border-radius: 12px; background: #FFFDF9; }
 .sketchmap-ask { font-weight: 700; font-size: 17px; margin: 0; }

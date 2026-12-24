@@ -39,6 +39,7 @@
   }
 
   const css = `
+.claytablet > * { flex: 0 0 auto; }
 .claytablet { display: flex; flex-direction: column; gap: 12px; padding: 12px; align-items: stretch; }
 .claytablet p { margin: 0; }
 .claytablet-ask { font-weight: 700; font-size: 17px; }

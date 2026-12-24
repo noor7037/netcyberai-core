@@ -29,6 +29,7 @@
   }
 
   const css = `
+.sexagesimal > * { flex: 0 0 auto; }
 .sexagesimal { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
 .sexagesimal p { margin: 0; }
 .sexagesimal-ask { font-weight: 700; font-size: 17px; }

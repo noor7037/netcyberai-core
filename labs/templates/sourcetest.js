@@ -42,35 +42,58 @@
   }
 
   const css = `
+.sourcetest > * { flex: 0 0 auto; }
 .sourcetest { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .sourcetest p { margin: 0; }
-.sourcetest-h { font-weight: 800; font-size: 15px; }
-.sourcetest-list { display: flex; flex-direction: column; gap: 8px; }
-.sourcetest button { min-height: 52px; text-align: left; border-radius: 12px; border: 2px solid #E7E1D6; background: #FFFDF9; color: #1C1B1A; padding: 8px 12px; cursor: pointer; font-size: 15px; font-weight: 700; }
-.sourcetest button small { display: block; font-weight: 500; font-size: 13px; margin-top: 2px; }
+.sourcetest svg { width: 100%; max-width: 440px; height: auto; align-self: center; }
+.sourcetest-claims { display: flex; flex-direction: column; gap: 6px; }
+.sourcetest button { min-height: 44px; text-align: left; border-radius: 12px; border: 2px solid #E7E1D6; background: #FFFDF9; color: #1C1B1A; padding: 6px 10px; cursor: pointer; font-size: 14px; font-weight: 700; }
 .sourcetest button[aria-pressed="true"] { border-color: #6D28D9; background: #EFE9FB; }
-.sourcetest button[data-key="reset"] { text-align: center; min-height: 44px; }
+.sourcetest-key { margin: 0; padding: 0; list-style: none; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
 .sourcetest-note { padding: 10px 12px; border-radius: 12px; font-weight: 700; color: #1C1B1A; background: #FBE6E3; }
 .sourcetest-note.support { background: #E4F3EA; }
 .sourcetest-note.belief { background: #FBF1D3; }
 .sourcetest-small { font-size: 13px; }
 `;
 
+  // each kind of source is drawn as the thing it is
+  const ART = {
+    record: '<path d="M-22 -26h44a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4h-44a4 4 0 0 1-4-4v-44a4 4 0 0 1 4-4z" fill="#FBF1D3" stroke="#C2410C" stroke-width="2.5"/><path d="M-26 -10h52M-26 8h52M6 -26v52" stroke="#C2410C" stroke-width="1.5"/><g fill="#C2410C"><circle cx="-16" cy="-18" r="3"/><circle cx="-6" cy="-18" r="3"/><circle cx="-16" cy="-1" r="3"/><path d="M12 -20l9 3l-9 3zM12 -3l9 3l-9 3zM12 14l9 3l-9 3z"/></g>',
+    find: '<path d="M-12 -24h24l-4 8c16 8 18 30 4 42h-24c-14-12-12-34 4-42z" fill="#E4F3EA" stroke="#0F766E" stroke-width="2.5"/><path d="M-20 2l10-6l8 8l10-8l12 6" fill="none" stroke="#0F766E" stroke-width="2"/>',
+    story: '<path d="M-20 -26h36q8 0 8 8v36q0 8 8 8h-40q-8 0-8-8v-36q0-8-4-8z" fill="#EFE9FB" stroke="#6D28D9" stroke-width="2.5"/><path d="M-10 -14h22M-10 -4h18M-10 6h22M-10 16h16" stroke="#6D28D9" stroke-width="2"/>',
+  };
+
   function mount(root, c, api) {
     const t = (en, hi) => api.t({ en, hi });
     let claim = c.claims[0], desk = new Set();
-    const btn = (key, on, html) => `<button type="button" data-key="${key}" aria-pressed="${on}">${html}</button>`;
     const verdict = () => judge(claim, c.sources.filter((s) => desk.has(s.id)));
+    const letter = (x) => String.fromCharCode(65 + c.sources.indexOf(x));
+    function svg(v) {
+      // the beam tips further towards the claim the stronger the support
+      const tilt = { none: 0, belief: 6, support: 13 }[v], dy = Math.sin(tilt * Math.PI / 180) * 110;
+      const pan = (x, y, col) => `<path d="M${x} ${y}l-46 52M${x} ${y}l46 52" stroke="${col}" stroke-width="2" fill="none"/><path d="M${x - 52} ${y + 52}h104q-8 20-52 20t-52-20z" fill="#E7E1D6" stroke="${col}" stroke-width="2"/>`;
+      const onDesk = c.sources.filter((s) => desk.has(s.id));
+      const weights = onDesk.map((s, i) => `<g transform="translate(${250 - 34 + (i % 3) * 34} ${94 + dy - Math.floor(i / 3) * 30}) scale(.62)">${ART[s.type]}</g>`).join('');
+      const shelf = c.sources.map((s, i) => {
+        const n = c.sources.length, x = 360 / n * (i + 0.5), on = desk.has(s.id);
+        return `<g data-key="source:${s.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(letter(s) + '. ' + api.t(s.text))}" style="cursor:pointer"><rect x="${x - 34}" y="196" width="68" height="86" rx="10" fill="${on ? '#EFE9FB' : '#FFFDF9'}" stroke="${on ? '#6D28D9' : '#E7E1D6'}" stroke-width="2.5"/><g transform="translate(${x} 232)" opacity="${on ? 0.35 : 1}">${ART[s.type]}</g><text x="${x}" y="276" text-anchor="middle" font-size="14" font-weight="800" fill="#1C1B1A">${letter(s)}</text></g>`;
+      }).join('');
+      return `<svg viewBox="0 0 360 290"><path d="M180 34v130M140 170h80" stroke="#1C1B1A" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M70 ${40 - dy}L290 ${40 + dy}" stroke="#1C1B1A" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="40" r="7" fill="#E8702A"/>
+        ${pan(70, 40 - dy, '#1C1B1A')}${pan(290, 40 + dy, '#1C1B1A')}
+        <g transform="translate(70 ${82 - dy})"><path d="M-26 -16h52v26h-52z" fill="#FBF1D3" stroke="#C2410C" stroke-width="2"/><text y="3" text-anchor="middle" font-size="12" font-weight="800" fill="#1C1B1A">${esc(t('claim', 'दावा'))}</text></g>
+        <g transform="translate(40 0)">${weights}</g>${shelf}</svg>`;
+    }
     function draw(focus) {
       const v = verdict();
-      root.innerHTML = `<div class="sourcetest"><p class="sourcetest-h">${esc(t('1. Choose a claim', '1. एक दावा चुनो'))}</p>
-        <div class="sourcetest-list">${c.claims.map((x) => btn('claim:' + x.id, x === claim, esc(api.t(x.text)))).join('')}</div>
-        <p class="sourcetest-h">${esc(t('2. Put evidence on the desk', '2. मेज़ पर सबूत रखो'))}</p>
-        <div class="sourcetest-list">${c.sources.map((x) => btn('source:' + x.id, desk.has(x.id), `${esc(api.t(x.text))}<small>${esc(api.t(TYPES[x.type]))}${desk.has(x.id) ? ` · ${esc(x.about.includes(claim.id) ? t('speaks about this claim', 'इस दावे पर कुछ कहता है') : t('says nothing about this claim', 'इस दावे पर कुछ नहीं कहता'))}` : ''}</small>`)).join('')}</div>
+      root.innerHTML = `<div class="sourcetest">
+        <div class="sourcetest-claims">${c.claims.map((x) => `<button type="button" data-key="claim:${x.id}" aria-pressed="${x === claim}">${esc(api.t(x.text))}</button>`).join('')}</div>
+        ${svg(v)}
         <p class="sourcetest-note ${v}" aria-live="polite">${esc(api.t(VERDICT[v]))}</p>
-        <div class="sourcetest-list">${btn('reset', false, esc(t('Start again', 'फिर से शुरू करो')))}</div>
+        <ul class="sourcetest-key">${c.sources.map((x) => `<li><b>${letter(x)}</b> ${esc(api.t(x.text))} <i>(${esc(api.t(TYPES[x.type]))})</i>${desk.has(x.id) ? `: ${esc(x.about.includes(claim.id) ? t('speaks about this claim', 'इस दावे पर कुछ कहता है') : t('says nothing about this claim', 'इस दावे पर कुछ नहीं कहता'))}` : ''}</li>`).join('')}</ul>
+        <button type="button" data-key="reset">${esc(t('Start again', 'फिर से शुरू करो'))}</button>
         <p class="sourcetest-small">${esc(t('Rule: a story alone shows a belief. A record or a find can support that something happened.', 'नियम: अकेली कहानी सिर्फ़ मान्यता दिखाती है। हिसाब या खोज किसी बात के होने का साथ दे सकते हैं।'))}</p></div>`;
-      if (focus) { const el = root.querySelector(`[data-key="${focus}"]`); if (el) el.focus(); }
+      if (focus) { const el = root.querySelector(`[data-key="${focus}"]`); if (el && el.focus) el.focus(); }
     }
     function onClick(ev) {
       const b = ev.target.closest('[data-key]');
@@ -85,9 +108,11 @@
       api.record(`tested the claim ${claim.id} with evidence: ${verdict()}`);
       api.emit(`verdict:${claim.id}:${verdict()}`);
     }
+    const onKey = (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('g[data-key]')) { ev.preventDefault(); onClick(ev); } };
     root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
     draw();
-    return { destroy() { root.removeEventListener('click', onClick); root.innerHTML = ''; } };
+    return { destroy() { root.removeEventListener('click', onClick); root.removeEventListener('keydown', onKey); root.innerHTML = ''; } };
   }
 
   const demo = {

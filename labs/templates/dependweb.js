@@ -43,37 +43,74 @@
   }
 
   const css = `
+.dependweb > * { flex: 0 0 auto; }
 .dependweb { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .dependweb p { margin: 0; }
 .dependweb-ask { font-weight: 700; font-size: 16px; }
-.dependweb-list { display: flex; flex-direction: column; gap: 8px; }
-.dependweb button { min-height: 56px; text-align: left; border-radius: 12px; border: 2px solid #0F766E; background: #E4F3EA; color: #1C1B1A; padding: 8px 12px; cursor: pointer; font-size: 15px; font-weight: 700; }
-.dependweb button small { display: block; font-weight: 500; font-size: 13px; margin-top: 2px; }
-.dependweb button[data-state="stopped"] { border-color: #B42318; background: #FBE6E3; border-style: dashed; }
-.dependweb button[data-state="off"] { border-color: #1C1B1A; background: #E7E1D6; }
-.dependweb button[data-key="reset"] { text-align: center; min-height: 44px; background: #FFFDF9; }
+.dependweb svg { width: 100%; max-width: 460px; height: auto; align-self: center; }
+.dependweb-node { cursor: pointer; }
+.dependweb-name { font-size: 13px; font-weight: 700; line-height: 1.25; text-align: center; color: #1C1B1A; }
+.dependweb button { min-height: 44px; border-radius: 12px; border: 2px solid #E7E1D6; background: #FFFDF9; color: #1C1B1A; font-weight: 700; cursor: pointer; }
+.dependweb-flow { animation: dependweb-f 1s linear infinite; }
+@keyframes dependweb-f { to { stroke-dashoffset: -26; } }
+.dependweb-spin { animation: dependweb-s 3s linear infinite; }
+@keyframes dependweb-s { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dependweb-flow, .dependweb-spin { animation: none; } }
 .dependweb-note { padding: 10px 12px; border-radius: 12px; background: #E3EEF9; color: #1C1B1A; font-weight: 600; }
 .dependweb-small { font-size: 13px; }
 `;
 
+  // rows by depth: a box sits one row below the deepest box it needs (rings stop counting when they close)
+  function layout(nodes) {
+    const depth = (id, seen) => { const x = nodes.find((n) => n.id === id), d = x.needs.filter((k) => !seen.has(k)).map((k) => depth(k, new Set(seen).add(k))); return d.length ? 1 + Math.max(...d) : 0; };
+    const rows = [];
+    nodes.forEach((x) => { const d = depth(x.id, new Set([x.id])); (rows[d] = rows[d] || []).push(x); });
+    const at = {}; let y = 6;
+    rows.filter(Boolean).forEach((row) => {
+      for (let i = 0; i < row.length; i += 2) {
+        const pair = row.slice(i, i + 2);
+        pair.forEach((x, k) => { at[x.id] = { x: pair.length === 1 ? 90 : 6 + k * 180, y, w: pair.length === 1 ? 180 : 168, h: 88 }; });
+        y += 110;
+      }
+    });
+    return { at, h: y - 18 };
+  }
+  const gear = (cx, cy, on, col) => `<g transform="translate(${cx} ${cy})"><g class="${on ? 'dependweb-spin' : ''}"><circle r="9" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="4 3"/><circle r="6" fill="${col}"/></g></g>`;
+
   function mount(root, c, api) {
     const t = (en, hi) => api.t({ en, hi });
     let off = new Set(), last = null;
-    const name = (id) => api.t(c.nodes.find((x) => x.id === id).label);
+    const { at, h } = layout(c.nodes);
+    function svg(up) {
+      const lines = c.nodes.flatMap((x) => x.needs.map((d) => {
+        const a = at[d], b = at[x.id], ax = a.x + a.w / 2, bx = b.x + b.w / 2, down = b.y > a.y, side = b.y === a.y;
+        const x1 = side ? (bx > ax ? a.x + a.w : a.x) : ax, y1 = side ? a.y + 52 : down ? a.y + a.h : a.y;
+        const x2 = side ? (bx > ax ? b.x : b.x + b.w) : bx + (down ? 0 : 40), y2 = side ? b.y + 52 : down ? b.y : b.y + b.h;
+        const flows = up.has(d) && up.has(x.id), col = flows ? '#0F766E' : '#B42318', ang = Math.atan2(y2 - y1, x2 - x1), head = (s2) => `${x2 - 9 * Math.cos(ang + s2)} ${y2 - 9 * Math.sin(ang + s2)}`;
+        return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="3" fill="none" class="${flows ? 'dependweb-flow' : ''}" stroke-dasharray="${flows ? '7 6' : '2 5'}"/><path d="M${head(0.5)}L${x2} ${y2}L${head(-0.5)}" stroke="${col}" stroke-width="3" fill="none"/>`;
+      })).join('');
+      const boxes = c.nodes.map((x) => {
+        const b = at[x.id], state = off.has(x.id) ? 'off' : up.has(x.id) ? 'on' : 'stopped';
+        const fill = state === 'on' ? '#E4F3EA' : state === 'off' ? '#E7E1D6' : '#FBE6E3', col = state === 'on' ? '#0F766E' : state === 'off' ? '#1C1B1A' : '#B42318';
+        const word = state === 'off' ? t('switched off', 'बंद किया') : state === 'on' ? t('working', 'चल रहा') : t('stopped', 'रुक गया');
+        return `<g data-key="node:${x.id}" data-state="${state}" role="button" tabindex="0" aria-pressed="${off.has(x.id)}" aria-label="${esc(api.t(x.label) + ': ' + word)}" class="dependweb-node">
+          <path d="M${b.x} ${b.y + 22}l${b.w / 2} -20l${b.w / 2} 20v${b.h - 22}h-${b.w}z" fill="${fill}" stroke="${col}" stroke-width="2.5" stroke-dasharray="${state === 'stopped' ? '6 4' : 'none'}"/>
+          ${gear(b.x + 22, b.y + b.h - 18, state === 'on', col)}
+          <text x="${b.x + b.w / 2 + 16}" y="${b.y + b.h - 13}" text-anchor="middle" font-size="12" fill="${col}" font-weight="800">${esc(word)}</text>
+          <foreignObject x="${b.x + 6}" y="${b.y + 21}" width="${b.w - 12}" height="46"><div xmlns="http://www.w3.org/1999/xhtml" class="dependweb-name">${esc(api.t(x.label))}</div></foreignObject></g>`;
+      }).join('');
+      return `<svg viewBox="0 0 360 ${h}">${lines}${boxes}</svg>`;
+    }
     function draw(focus) {
       const up = working(c.nodes, off);
       const stopped = c.nodes.filter((x) => !up.has(x.id) && !off.has(x.id));
-      const msg = !off.size ? t('Everything is working. Switch one box off and watch what stops.', 'सब चल रहा है। कोई एक डिब्बा बंद करो और देखो क्या रुकता है।')
-        : (stopped.length ? `${t('Also stopped', 'ये भी रुक गए')}: ${stopped.map((x) => api.t(x.label)).join(', ')}` : t('Only that box stopped. Nothing else depends on it.', 'सिर्फ़ वही डिब्बा रुका। कोई और उस पर निर्भर नहीं है।'));
+      const msg = !off.size ? t('All working. Tap one workshop to close it.', 'सब चल रहा है। एक जगह दबाकर बंद करो।')
+        : (stopped.length ? `${t('Also stopped', 'ये भी रुक गए')}: ${stopped.map((x) => api.t(x.label)).join(', ')}` : t('Only that one stopped.', 'सिर्फ़ वही रुका।'));
       root.innerHTML = `<div class="dependweb"><p class="dependweb-ask">${esc(c.say ? api.t(c.say) : t('What stops if one part is missing?', 'एक हिस्सा न रहे तो क्या-क्या रुकेगा?'))}</p>
-        <div class="dependweb-list">${c.nodes.map((x) => {
-    const state = off.has(x.id) ? 'off' : up.has(x.id) ? 'on' : 'stopped';
-    const word = state === 'off' ? t('switched off', 'बंद किया') : state === 'on' ? t('working', 'चल रहा') : t('stopped', 'रुक गया');
-    return `<button type="button" data-key="node:${x.id}" data-state="${state}" aria-pressed="${off.has(x.id)}">${esc(api.t(x.label))}: ${esc(word)}<small>${x.needs.length ? `${esc(t('needs', 'इसे चाहिए'))}: ${esc(x.needs.map(name).join(', '))}` : esc(t('needs nothing else in this model', 'इस मॉडल में और कुछ नहीं चाहिए'))}</small></button>`;
-  }).join('')}<button type="button" data-key="reset">${esc(t('Start again', 'फिर से शुरू करो'))}</button></div>
-        <p class="dependweb-note" aria-live="polite">${esc(msg)}</p>
-        <p class="dependweb-small">${esc(t('Rule: a box works only if it is on and everything it needs is working. This is a simple model of the chapter.', 'नियम: डिब्बा तभी चलता है जब वह चालू हो और उसे जो चाहिए वह सब चल रहा हो। यह चैप्टर का सीधा-सादा मॉडल है।'))}</p></div>`;
-      if (focus) { const el = root.querySelector(`[data-key="${focus}"]`); if (el) el.focus(); }
+        ${svg(up)}<p class="dependweb-note" aria-live="polite">${esc(msg)}</p>
+        <button type="button" data-key="reset">${esc(t('Start again', 'फिर से शुरू करो'))}</button>
+        <p class="dependweb-small">${esc(t('Arrows show what is needed. A part works only if it is on and everything it needs is working. A simple model.', 'तीर बताते हैं किसे क्या चाहिए। हिस्सा तभी चलता है जब चालू हो और उसकी हर ज़रूरत चल रही हो। सीधा-सादा मॉडल।'))}</p></div>`;
+      if (focus) { const el = root.querySelector(`[data-key="${focus}"]`); if (el && el.focus) el.focus(); }
     }
     function onClick(ev) {
       const b = ev.target.closest('[data-key]');
@@ -89,9 +126,11 @@
       const goal = working(c.nodes, off).has(c.goal);
       if (goal !== last) { api.emit(goal ? 'goal:working' : 'goal:stopped'); last = goal; }
     }
+    const onKey = (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('g[data-key]')) { ev.preventDefault(); onClick(ev); } };
     root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKey);
     draw();
-    return { destroy() { root.removeEventListener('click', onClick); root.innerHTML = ''; } };
+    return { destroy() { root.removeEventListener('click', onClick); root.removeEventListener('keydown', onKey); root.innerHTML = ''; } };
   }
 
   const demo = { goal: 'bread', nodes: [
