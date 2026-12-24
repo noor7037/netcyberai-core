@@ -10,6 +10,7 @@
   const keys = (c) => ({ targets: [...(c.gaps || []).map((_, i) => 'gap:' + i), 'gap:*', 'see:*', 'stop'], events: ['started', 'reported', 'reported:all', 'stopped'] });
   const css = `
 .fm { display: flex; flex-direction: column; gap: 8px; padding: 8px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.fm > * { flex: 0 0 auto; }
 .fm button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-weight: 700; cursor: pointer; }
 .fm button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }
 .fm svg { width: 100%; max-height: 110px; background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 16px; }

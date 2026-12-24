@@ -1062,167 +1062,119 @@
    "topic": "1.8",
    "template": "scenario",
    "title": {
-    "en": "Whom would you ask, and what happens next?",
-    "hi": "किससे पूछोगे, और फिर क्या होगा?"
+    "en": "Being a good friend",
+    "hi": "एक अच्छा दोस्त होना"
    },
-   "minutes": 8,
+   "minutes": 7,
    "level": "core",
    "config": {
     "setting": "school",
     "role": {
-     "en": "the student help desk volunteer",
-     "hi": "स्कूल के मदद डेस्क के साथी"
+     "en": "a friend who listens",
+     "hi": "ध्यान से सुनने वाला दोस्त"
     },
     "scenes": [
      {
       "id": "start",
       "text": {
-       "en": "A classmate says she has felt very low and has hardly slept for some weeks. She asks what to do.",
-       "hi": "एक सहपाठी कहती है कि कुछ हफ़्तों से वह बहुत उदास है और मुश्किल से सो पाती है। वह पूछती है कि क्या करे।"
+       "en": "A classmate says she has been feeling low lately and wants to talk.",
+       "hi": "एक सहपाठी कहती है कि आजकल उसका मन उदास रहता है और वह बात करना चाहती है।"
       },
       "choices": [
        {
-        "id": "counsel",
+        "id": "listen",
         "text": {
-         "en": "Go with her to the school counsellor",
-         "hi": "उसके साथ स्कूल काउंसलर के पास जाओ"
+         "en": "Sit with her and listen without judging",
+         "hi": "उसके साथ बैठो और बिना राय बनाए सुनो"
         },
-        "next": "counsel",
+        "next": "tell",
         "good": true,
         "feedback": {
-         "en": "A trained adult can listen and decide what help fits.",
-         "hi": "प्रशिक्षित बड़े सुनकर तय कर सकते हैं कि कौन सी मदद ठीक है।"
+         "en": "Listening shows that you care. You do not have to fix anything.",
+         "hi": "सुनने से फ़िक्र दिखती है। तुम्हें कुछ ठीक करना ज़रूरी नहीं।"
         }
        },
        {
-        "id": "label",
+        "id": "brush",
         "text": {
-         "en": "Tell her which disorder you think she has",
-         "hi": "उसे बताओ कि तुम्हें कौन सी बीमारी लगती है"
+         "en": "Tell her everyone feels that way and change the topic",
+         "hi": "कहो कि सबको ऐसा लगता है और बात बदल दो"
         },
-        "next": "label",
+        "next": "again",
         "good": false,
         "feedback": {
-         "en": "Only a trained professional can diagnose. A label from a friend can frighten or mislead.",
-         "hi": "निदान सिर्फ़ प्रशिक्षित विशेषज्ञ करता है। दोस्त का लगाया नाम डरा या भटका सकता है।"
-        }
-       },
-       {
-        "id": "wait",
-        "text": {
-         "en": "Say it will pass and keep it between you two",
-         "hi": "कहो कि अपने-आप ठीक हो जाएगा और बात छिपा लो"
-        },
-        "next": "wait",
-        "good": false,
-        "feedback": {
-         "en": "Waiting alone can make it harder.",
-         "hi": "अकेले रुकना मुश्किल बढ़ा सकता है।"
+         "en": "She may feel that nobody wants to hear her.",
+         "hi": "उसे लग सकता है कि कोई सुनना नहीं चाहता।"
         }
        }
       ]
      },
      {
-      "id": "label",
+      "id": "again",
       "text": {
-       "en": "She looks worried and stops talking. What now?",
-       "hi": "वह घबरा जाती है और चुप हो जाती है। अब क्या?"
+       "en": "The next day she is quiet and sits alone.",
+       "hi": "अगले दिन वह चुप है और अकेली बैठी है।"
       },
       "choices": [
        {
-        "id": "sorry",
+        "id": "back",
         "text": {
-         "en": "Say you are not sure, and offer to go to the counsellor together",
-         "hi": "कहो कि तुम पक्का नहीं कह सकते, और साथ काउंसलर के पास चलने को पूछो"
+         "en": "Go back and say you are ready to listen now",
+         "hi": "वापस जाओ और कहो कि अब तुम सुनने को तैयार हो"
         },
-        "next": "counsel",
+        "next": "tell",
         "good": true,
         "feedback": {
-         "en": "Honesty rebuilds trust and gets her to the right person.",
-         "hi": "सच बोलना भरोसा लौटाता है और उसे सही इंसान तक पहुँचाता है।"
+         "en": "It is never too late to listen properly.",
+         "hi": "ठीक से सुनने के लिए कभी देर नहीं होती।"
         }
        },
        {
-        "id": "insist",
+        "id": "leave",
         "text": {
-         "en": "Insist that you are right",
-         "hi": "ज़िद करो कि तुम सही हो"
+         "en": "Leave her alone and say nothing",
+         "hi": "उसे अकेला छोड़ दो और कुछ मत कहो"
         },
-        "next": "wait",
+        "next": "end",
         "good": false,
         "feedback": {
-         "en": "Pushing a guess does not help her.",
-         "hi": "अंदाज़े पर अड़ना उसकी मदद नहीं करता।"
+         "en": "She is still without support. A trusted adult can help.",
+         "hi": "वह अब भी बिना सहारे के है। कोई भरोसेमंद बड़ा मदद कर सकता है।"
         }
        }
       ]
      },
      {
-      "id": "wait",
+      "id": "tell",
       "text": {
-       "en": "A week later she is still not sleeping. What now?",
-       "hi": "एक हफ़्ते बाद भी उसे नींद नहीं आती। अब क्या?"
+       "en": "After talking she says, \"Please do not tell anyone.\" You are still worried.",
+       "hi": "बात करने के बाद वह कहती है, \"प्लीज़ किसी को मत बताना।\" तुम्हें अब भी फ़िक्र है।"
       },
       "choices": [
        {
-        "id": "tell",
+        "id": "adult",
         "text": {
-         "en": "Tell her you care, and ask a trusted adult for help",
-         "hi": "कहो कि तुम्हें फ़िक्र है, और किसी भरोसेमंद बड़े से मदद माँगो"
-        },
-        "next": "counsel",
-        "good": true,
-        "feedback": {
-         "en": "Getting an adult is caring for a friend, not betraying her.",
-         "hi": "बड़े को बताना दोस्त की फ़िक्र है, धोखा नहीं।"
-        }
-       },
-       {
-        "id": "more",
-        "text": {
-         "en": "Wait one more month",
-         "hi": "एक महीना और रुको"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "A long delay keeps her without support.",
-         "hi": "लंबी देरी उसे बिना सहारे के रखती है।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "counsel",
-      "text": {
-       "en": "The counsellor listens and thinks a medical check is also needed, perhaps medicine. Who can prescribe medicine?",
-       "hi": "काउंसलर सुनकर कहते हैं कि डॉक्टरी जाँच भी चाहिए, शायद दवा भी। दवा कौन लिख सकता है?"
-      },
-      "choices": [
-       {
-        "id": "psy",
-        "text": {
-         "en": "A psychiatrist",
-         "hi": "साइकियाट्रिस्ट"
+         "en": "Say you care, and go with her to a trusted adult",
+         "hi": "कहो कि तुम्हें फ़िक्र है, और उसके साथ किसी भरोसेमंद बड़े के पास चलो"
         },
         "next": "end",
         "good": true,
         "feedback": {
-         "en": "A psychiatrist has a medical degree and can prescribe. A clinical psychologist can work alongside.",
-         "hi": "साइकियाट्रिस्ट के पास डॉक्टरी डिग्री है और वह दवा लिख सकता है। क्लिनिकल मनोवैज्ञानिक साथ में काम कर सकता है।"
+         "en": "A teacher, a parent or the school counsellor can take it from there. Getting help is not breaking friendship.",
+         "hi": "टीचर, माता-पिता या स्कूल काउंसलर आगे संभाल सकते हैं। मदद लेना दोस्ती तोड़ना नहीं।"
         }
        },
        {
-        "id": "clin",
+        "id": "secret",
         "text": {
-         "en": "A clinical psychologist",
-         "hi": "क्लिनिकल मनोवैज्ञानिक"
+         "en": "Promise to keep it a secret and handle it yourself",
+         "hi": "राज़ रखने का वादा करो और ख़ुद संभालो"
         },
         "next": "end",
         "good": false,
         "feedback": {
-         "en": "A clinical psychologist treats disorders but cannot prescribe medicine.",
-         "hi": "क्लिनिकल मनोवैज्ञानिक इलाज करता है पर दवा नहीं लिख सकता।"
+         "en": "This is too much for one friend to carry alone.",
+         "hi": "यह एक दोस्त के अकेले उठाने के लिए बहुत भारी है।"
         }
        }
       ]
@@ -1233,37 +1185,37 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Who is the best first person to take her to?",
-      "hi": "उसे सबसे पहले किसके पास ले जाना ठीक है?"
+      "en": "What helps first when a friend wants to talk?",
+      "hi": "दोस्त बात करना चाहे तो सबसे पहले क्या मदद करता है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "The school counsellor",
-       "hi": "स्कूल काउंसलर"
+       "en": "Listening without judging",
+       "hi": "बिना राय बनाए सुनना"
       },
       {
        "id": "b",
-       "en": "A friend who has read a psychology chapter",
-       "hi": "मनोविज्ञान का चैप्टर पढ़ा हुआ दोस्त"
+       "en": "Guessing what is wrong with her",
+       "hi": "अंदाज़ा लगाना कि उसे क्या हुआ है"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "choice:start:counsel",
-     "expect": "chose:counsel",
+     "target": "choice:start:listen",
+     "expect": "chose:listen",
      "say": {
-      "en": "Choose the first step.",
-      "hi": "पहला कदम चुनो।"
+      "en": "Choose what you would do.",
+      "hi": "चुनो कि तुम क्या करोगे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A counsellor helps with daily-life and emotional problems and can refer onwards. Now tap \"Next\" and finish the story.",
-      "hi": "काउंसलर रोज़ की और भावनात्मक समस्याओं में मदद करता है और आगे भेज सकता है। अब \"आगे\" दबाकर कहानी पूरी करो।"
+      "en": "A friend listens and does not put a name on what someone feels. Now tap \"Next\" and finish the story.",
+      "hi": "दोस्त सुनता है और किसी के एहसास पर कोई नाम नहीं लगाता। अब \"आगे\" दबाकर कहानी पूरी करो।"
      }
     },
     {
@@ -1271,37 +1223,37 @@
      "items": [
       {
        "q": {
-        "en": "Who can prescribe medicine?",
-        "hi": "दवा कौन लिख सकता है?"
+        "en": "Your friend is still struggling. What should you do?",
+        "hi": "दोस्त अब भी परेशान है। तुम्हें क्या करना चाहिए?"
        },
        "options": [
         {
-         "en": "Psychiatrist",
-         "hi": "साइकियाट्रिस्ट"
+         "en": "Tell a trusted adult",
+         "hi": "किसी भरोसेमंद बड़े को बताओ"
         },
         {
-         "en": "Counselling psychologist",
-         "hi": "काउंसलिंग मनोवैज्ञानिक"
+         "en": "Decide yourself what the problem is",
+         "hi": "ख़ुद तय करो कि दिक़्क़त क्या है"
         },
         {
-         "en": "Clinical psychologist",
-         "hi": "क्लिनिकल मनोवैज्ञानिक"
+         "en": "Keep the secret whatever happens",
+         "hi": "चाहे जो हो, राज़ रखो"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A psychiatrist is a medical doctor.",
-        "hi": "साइकियाट्रिस्ट डॉक्टर होता है।"
+        "en": "An adult or counsellor can give the right help.",
+        "hi": "बड़े या काउंसलर सही मदद दे सकते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "They have no medical degree.",
-         "hi": "उनके पास डॉक्टरी डिग्री नहीं।"
+         "en": "Only a trained professional can do that.",
+         "hi": "यह सिर्फ़ प्रशिक्षित विशेषज्ञ कर सकता है।"
         },
         {
-         "en": "They treat, but do not prescribe.",
-         "hi": "वे इलाज करते हैं, दवा नहीं लिखते।"
+         "en": "You cannot carry it alone.",
+         "hi": "तुम अकेले इसे नहीं उठा सकते।"
         }
        ]
       }
@@ -1310,8 +1262,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Play again with a different first choice and see where it leads.",
-      "hi": "पहली पसंद बदलकर दोबारा खेलो और देखो कहानी कहाँ जाती है।"
+      "en": "Play again and see how each choice changes the story.",
+      "hi": "दोबारा खेलो और देखो हर पसंद कहानी कैसे बदलती है।"
      }
     }
    ]

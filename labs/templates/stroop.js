@@ -10,6 +10,7 @@
   const keys = () => ({ targets: ['ink:*', 'again'], events: ['started:match', 'started:clash', 'done:match', 'done:clash'] });
   const css = `
 .stp { display: flex; flex-direction: column; gap: 8px; padding: 8px; color: var(--ink); font-family: var(--font-body, sans-serif); text-align: center; }
+.stp > * { flex: 0 0 auto; }
 .stp-card { background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 16px; min-height: 86px; display: grid; place-items: center; font-weight: 800; color: #1C1B1A; padding: 6px 10px; }
 .stp-word { font-size: 40px; }
 .stp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }

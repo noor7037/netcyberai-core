@@ -19,6 +19,7 @@
   const keys = () => ({ targets: ['opt:*', 'know:*', 'next'], events: ['guessed', 'judged', 'next', 'done'] });
   const css = `
 .hs { display: flex; flex-direction: column; gap: 10px; padding: 8px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.hs > * { flex: 0 0 auto; }
 .hs button { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .hs-card { background: #FFFDF9; color: #1C1B1A; border: 2px solid #E7E1D6; border-radius: 16px; padding: 12px; font-weight: 700; margin: 0; }
 .hs-card.told { border-color: #6D28D9; } .hs-card.guess { border-color: #0369A1; }

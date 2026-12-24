@@ -15,6 +15,7 @@
   const keys = (c) => ({ targets: ['rs:*', 'rs:show', 'rs:done', 'rs:next'], events: ['shown', 'hidden', ...(c.rounds || []).map((r) => 'recalled:' + r.id), 'recalled:all'] });
   const css = `
 .rs { display: flex; flex-direction: column; gap: 8px; padding: 8px; color: var(--ink); font-family: var(--font-body, sans-serif); text-align: center; }
+.rs > * { flex: 0 0 auto; }
 .rs button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
 .rs .rs-go { background: #0F766E; border-color: #0F766E; color: #fff; padding: 6px 16px; align-self: center; }
 .rs-box { background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 16px; min-height: 58px; display: grid; place-items: center; font-size: 26px; font-weight: 800; letter-spacing: 3px; color: #1C1B1A; padding: 4px; overflow-wrap: anywhere; }

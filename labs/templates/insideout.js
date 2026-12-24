@@ -21,6 +21,7 @@
   const keys = (c) => ({ targets: ['show', 'opt:*', 'way:*', 'next'], events: ['shown', 'answered', 'told', 'told:all', 'next'] });
   const css = `
 .io { display: flex; flex-direction: column; gap: 10px; padding: 8px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.io > * { flex: 0 0 auto; }
 .io button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .io .io-go { background: #0F766E; border-color: #0F766E; color: #fff; align-self: center; }
 .io-q { margin: 0; font-size: 19px; font-weight: 800; text-align: center; }
