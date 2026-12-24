@@ -7,122 +7,1124 @@
  "topics": [
   {
    "n": "2.1",
-   "title": "The breads of the bazaar (बाज़ार की रोटियाँ)",
+   "title": "Krishna Sobti and the pen portrait",
    "labs": [
-    "c11-hindi-khar1-ch02-breads"
+    "c11-hindi-khar1-ch02-c2-real"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.2",
-   "title": "Learning a craft (हुनर सीखना)",
+   "title": "Meeting the nanbai",
    "labs": [
-    "c11-hindi-khar1-ch02-craft"
+    "c11-hindi-khar1-ch02-c2-talk"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.3",
-   "title": "Words of the baker (शब्द)",
+   "title": "Learning a craft",
    "labs": [
-    "c11-hindi-khar1-ch02-words"
+    "c11-hindi-khar1-ch02-c2-craft"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.4",
-   "title": "The writer: Krishna Sobti and the sketch (रेखाचित्र)",
-   "labs": [],
-   "why_no_lab": "The idea of a word-sketch is best seen by reading it aloud together."
+   "title": "The royal story and its gaps",
+   "labs": [
+    "c11-hindi-khar1-ch02-c2-mood"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.5",
+   "title": "A Delhi voice",
+   "labs": [
+    "c11-hindi-khar1-ch02-c2-idioms"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.6",
+   "title": "A craft and changing times",
+   "labs": [
+    "c11-hindi-khar1-ch02-c2-breads"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-hindi-khar1-ch02-breads",
+   "id": "c11-hindi-khar1-ch02-c2-real",
    "topic": "2.1",
+   "template": "textproof",
+   "title": {
+    "en": "An invented story?",
+    "hi": "गढ़ी हुई कहानी?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "claim": {
+     "en": "This piece is an invented story.",
+     "hi": "यह पाठ गढ़ी हुई कहानी है।"
+    },
+    "cards": [
+     {
+      "id": "talk",
+      "text": {
+       "en": "The talk reads like a lively story",
+       "hi": "बातचीत कहानी जैसी रोचक है"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "It reads like a story, but style is not proof.",
+       "hi": "पढ़ने में कहानी जैसा है, पर शैली सबूत नहीं।"
+      }
+     },
+     {
+      "id": "meet",
+      "text": {
+       "en": "The writer reports her own meeting with him",
+       "hi": "लेखिका अपनी ही मुलाक़ात बताती हैं"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "A real meeting, not an invented one.",
+       "hi": "असली मुलाक़ात, गढ़ी हुई नहीं।"
+      }
+     },
+     {
+      "id": "book",
+      "text": {
+       "en": "It comes from a book of memoirs and portraits",
+       "hi": "यह संस्मरण और शब्दचित्रों की किताब से है"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "The collection tells the form.",
+       "hi": "संग्रह से विधा पता चलती है।"
+      }
+     },
+     {
+      "id": "roti",
+      "text": {
+       "en": "Roti is made from flour",
+       "hi": "रोटी आटे से बनती है"
+      },
+      "side": "none",
+      "why": {
+       "en": "True, but it says nothing about the form.",
+       "hi": "सच है, पर विधा से जुड़ा नहीं।"
+      }
+     },
+     {
+      "id": "scene",
+      "text": {
+       "en": "The writer sets the scene with detail",
+       "hi": "लेखिका ब्योरे से दृश्य बाँधती हैं"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "Stories do this, but so do portraits.",
+       "hi": "कहानी ऐसा करती है, शब्दचित्र भी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:talk",
+     "expect": "added:talk",
+     "say": {
+      "en": "Put the first fact on the scale.",
+      "hi": "पहला तथ्य तराज़ू पर रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With only the two story-like facts, what happens?",
+      "hi": "सिर्फ़ कहानी जैसी दो बातें हों तो?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The claim stands",
+       "hi": "दावा टिकेगा"
+      },
+      {
+       "id": "b",
+       "en": "The claim falls",
+       "hi": "दावा गिरेगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:scene",
+     "expect": "verdict:stands",
+     "say": {
+      "en": "Add the scene fact.",
+      "hi": "दृश्य वाली बात जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "verdict:falls",
+     "say": {
+      "en": "Add facts until the claim falls.",
+      "hi": "दावा गिरने तक तथ्य जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Lively style alone made it look like fiction. The real meeting and the source outweigh it.",
+      "hi": "रोचक शैली अकेली इसे कहानी जैसा दिखाती थी। असली मुलाक़ात और स्रोत भारी पड़ते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What shows the form best?",
+        "hi": "विधा सबसे अच्छी तरह किससे पता चलती है?"
+       },
+       "options": [
+        {
+         "en": "The number of pages",
+         "hi": "पन्नों की गिनती"
+        },
+        {
+         "en": "A real person observed and recorded",
+         "hi": "देखा और दर्ज किया गया असली इंसान"
+        },
+        {
+         "en": "The presence of food",
+         "hi": "खाने का होना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Core of a portrait.",
+        "hi": "शब्दचित्र का मूल।"
+       },
+       "wrong": [
+        {
+         "en": "Length decides nothing.",
+         "hi": "लंबाई से तय नहीं।"
+        },
+        "",
+        {
+         "en": "Subject is not form.",
+         "hi": "विषय विधा नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Remove one card and see if the verdict changes.",
+      "hi": "एक कार्ड हटाकर देखो कि फ़ैसला बदलता है या नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch02-c2-talk",
+   "topic": "2.2",
+   "template": "scenario",
+   "title": {
+    "en": "At the nanbai’s shop",
+    "hi": "नानबाई की दुकान पर"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "setting": "market",
+    "role": {
+     "en": "A visitor with a notebook",
+     "hi": "कॉपी लिए एक आगंतुक"
+    },
+    "scenes": [
+     {
+      "id": "door",
+      "text": {
+       "en": "Miyan looks up from his charpai and asks what you want.",
+       "hi": "मियाँ चारपाई से नज़र उठाकर पूछते हैं कि क्या चाहिए।"
+      },
+      "choices": [
+       {
+        "id": "craft",
+        "text": {
+         "en": "Ask respectfully where he learnt the craft",
+         "hi": "आदर से पूछो कि हुनर कहाँ से सीखा"
+        },
+        "next": "learn",
+        "feedback": {
+         "en": "This is what the writer asks. He warms to it.",
+         "hi": "लेखिका यही पूछती हैं। वे खुलते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "price",
+        "text": {
+         "en": "Ask only for the price of roti",
+         "hi": "बस रोटी का दाम पूछो"
+        },
+        "next": "buy",
+        "feedback": {
+         "en": "A customer’s question gets a customer’s answer.",
+         "hi": "ग्राहक के सवाल पर ग्राहक वाला जवाब।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "buy",
+      "text": {
+       "en": "He names a price and turns back to his bidi.",
+       "hi": "वे दाम बताकर फिर बीड़ी में लग जाते हैं।"
+      },
+      "choices": [
+       {
+        "id": "again",
+        "text": {
+         "en": "Now ask about the craft",
+         "hi": "अब हुनर के बारे में पूछो"
+        },
+        "next": "learn",
+        "feedback": {
+         "en": "Interest in the work brings him back.",
+         "hi": "काम में दिलचस्पी उन्हें वापस लाती है।"
+        },
+        "good": true
+       },
+       {
+        "id": "leave",
+        "text": {
+         "en": "Take the roti and leave",
+         "hi": "रोटी लेकर चल दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "You ate, but you never met the man.",
+         "hi": "रोटी खा ली, आदमी से मिले ही नहीं।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "learn",
+      "text": {
+       "en": "He speaks of his father and grandfather and then of a Badshah.",
+       "hi": "वे वालिद और दादा की बात करते हैं, फिर एक बादशाह की।"
+      },
+      "choices": [
+       {
+        "id": "dish",
+        "text": {
+         "en": "Ask what his family cooked, kindly",
+         "hi": "नरमी से पूछो कि ख़ानदान ने क्या पकाया"
+        },
+        "next": "open",
+        "feedback": {
+         "en": "He keeps the dish secret but keeps talking.",
+         "hi": "पकवान राज़ रखते हैं पर बात जारी रहती है।"
+        },
+        "good": true
+       },
+       {
+        "id": "proof",
+        "text": {
+         "en": "Demand the Badshah’s name and year",
+         "hi": "बादशाह का नाम और साल माँगो"
+        },
+        "next": "shut",
+        "feedback": {
+         "en": "He grows curt and irritated, as in the text.",
+         "hi": "पाठ की तरह वे रूखे और खीझे हो जाते हैं।"
+        },
+        "good": false
+       }
+      ]
+     },
+     {
+      "id": "open",
+      "text": {
+       "en": "He names his breads one by one and sighs about the old days.",
+       "hi": "वे एक-एक रोटी गिनाते हैं और पुराने ज़माने पर आह भरते हैं।"
+      },
+      "choices": [
+       {
+        "id": "note",
+        "text": {
+         "en": "Note the names and thank him",
+         "hi": "नाम लिखो और शुक्रिया कहो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "You have the material for a pen portrait.",
+         "hi": "तुम्हारे पास शब्दचित्र का सामान है।"
+        },
+        "good": true
+       },
+       {
+        "id": "hurry",
+        "text": {
+         "en": "Say you must hurry",
+         "hi": "कहो कि जल्दी है"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The richest part of the talk is missed.",
+         "hi": "बातचीत का सबसे भरा हिस्सा छूट जाता है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "shut",
+      "text": {
+       "en": "\"अब आप जाइए,\" his face seems to say.",
+       "hi": "उनका चेहरा जैसे कहता है, अब जाइए।"
+      },
+      "choices": [
+       {
+        "id": "sorry",
+        "text": {
+         "en": "Change to a gentler question",
+         "hi": "कोई नरम सवाल पूछो"
+        },
+        "next": "open",
+        "feedback": {
+         "en": "Tact can reopen a talk.",
+         "hi": "सलीक़े से बात फिर खुल सकती है।"
+        },
+        "good": true
+       },
+       {
+        "id": "push",
+        "text": {
+         "en": "Ask for proof again",
+         "hi": "फिर सबूत माँगो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The talk ends.",
+         "hi": "बातचीत ख़त्म।"
+        },
+        "good": false
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:door:craft",
+     "expect": "chose:craft",
+     "say": {
+      "en": "Ask about the craft.",
+      "hi": "हुनर के बारे में पूछो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which question will irritate him?",
+      "hi": "कौन-सा सवाल उन्हें खिझाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Demanding the Badshah’s name",
+       "hi": "बादशाह का नाम माँगना"
+      },
+      {
+       "id": "b",
+       "en": "Asking about his father",
+       "hi": "वालिद के बारे में पूछना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Press \"Next\" after each choice. The way you ask changes what he is willing to tell.",
+      "hi": "हर चुनाव के बाद \"आगे\" दबाओ। पूछने का ढंग तय करता है कि वे कितना बताएँगे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What made him curt in the text?",
+        "hi": "पाठ में वे रूखे क्यों हुए?"
+       },
+       "options": [
+        {
+         "en": "Pressing for which Badshah",
+         "hi": "कौन-से बादशाह, यह कुरेदना"
+        },
+        {
+         "en": "Asking about his father",
+         "hi": "वालिद के बारे में पूछना"
+        },
+        {
+         "en": "Praising his roti",
+         "hi": "रोटी की तारीफ़ करना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Details were wanted.",
+        "hi": "ब्योरे माँगे गए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "He answers that gladly.",
+         "hi": "वह ख़ुशी से बताते हैं।"
+        },
+        {
+         "en": "No praise annoys him.",
+         "hi": "तारीफ़ से चिढ़ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Play again and take the other road.",
+      "hi": "फिर से खेलो और दूसरा रास्ता लो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch02-c2-craft",
+   "topic": "2.3",
+   "template": "textproof",
+   "title": {
+    "en": "Is advice enough?",
+    "hi": "क्या नसीहत काफ़ी है?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "claim": {
+     "en": "Advice alone is enough to learn a craft.",
+     "hi": "हुनर सीखने के लिए बस नसीहत काफ़ी है।"
+    },
+    "cards": [
+     {
+      "id": "ustad",
+      "text": {
+       "en": "A teacher’s word helps a learner",
+       "hi": "उस्ताद की बात सीखने वाले के काम आती है"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "Guidance helps, but is it enough alone?",
+       "hi": "राह मदद करती है, पर क्या अकेली काफ़ी है?"
+      }
+     },
+     {
+      "id": "said",
+      "text": {
+       "en": "An ustad says \"alif\" and the child repeats",
+       "hi": "उस्ताद \"अलिफ़\" कहता है और बच्चा दोहराता है"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "Telling starts the learning.",
+       "hi": "बताने से शुरुआत होती है।"
+      }
+     },
+     {
+      "id": "wash",
+      "text": {
+       "en": "Miyan first washed pots and built the oven",
+       "hi": "मियाँ ने पहले बरतन धोए और भट्ठी बनाई"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "The work itself taught him.",
+       "hi": "काम ने ही सिखाया।"
+      }
+     },
+     {
+      "id": "work",
+      "text": {
+       "en": "He says skill comes from work, not advice",
+       "hi": "वे कहते हैं, काम करने से आता है, नसीहतों से नहीं"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "His direct answer.",
+       "hi": "उनका सीधा जवाब।"
+      }
+     },
+     {
+      "id": "bidi",
+      "text": {
+       "en": "Miyan smokes a bidi",
+       "hi": "मियाँ बीड़ी पीते हैं"
+      },
+      "side": "none",
+      "why": {
+       "en": "A detail of the portrait, not of learning.",
+       "hi": "चित्र का ब्योरा है, सीखने का नहीं।"
+      }
+     },
+     {
+      "id": "class",
+      "text": {
+       "en": "Skipping three classes leaves a gap",
+       "hi": "तीन जमातें छोड़ने से कमी रह जाती है"
+      },
+      "side": "against",
+      "weight": 1,
+      "why": {
+       "en": "Steps cannot be skipped.",
+       "hi": "क़दम छोड़े नहीं जाते।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:ustad",
+     "expect": "added:ustad",
+     "say": {
+      "en": "Put the teacher’s word on the scale.",
+      "hi": "उस्ताद वाली बात रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With just the two \"telling\" facts, what happens?",
+      "hi": "सिर्फ़ \"बताने\" वाली दो बातें हों तो?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The claim stands",
+       "hi": "दावा टिकेगा"
+      },
+      {
+       "id": "b",
+       "en": "The claim falls",
+       "hi": "दावा गिरेगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:said",
+     "expect": "verdict:stands",
+     "say": {
+      "en": "Add the alif fact.",
+      "hi": "अलिफ़ वाली बात जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "verdict:falls",
+     "say": {
+      "en": "Now weigh the work Miyan did.",
+      "hi": "अब मियाँ का किया काम तौलो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Telling has a place, but the work outweighs it. The claim \"alone is enough\" cannot stand.",
+      "hi": "बताने की जगह है, पर काम भारी पड़ता है। \"अकेली काफ़ी\" वाला दावा नहीं टिकता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word in the claim makes it weak?",
+        "hi": "दावे का कौन-सा शब्द उसे कमज़ोर करता है?"
+       },
+       "options": [
+        {
+         "en": "\"learn\"",
+         "hi": "\"सीखने\""
+        },
+        {
+         "en": "\"craft\"",
+         "hi": "\"हुनर\""
+        },
+        {
+         "en": "\"alone\"",
+         "hi": "\"बस\""
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Practice is also needed.",
+        "hi": "अभ्यास भी चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "Learning is the topic.",
+         "hi": "सीखना तो विषय है।"
+        },
+        {
+         "en": "That is the subject.",
+         "hi": "वह विषय है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change the claim in your head to \"advice helps\". Which cards support it now?",
+      "hi": "मन में दावा बदलो: \"नसीहत मदद करती है\"। अब कौन-से कार्ड साथ देते हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch02-c2-mood",
+   "topic": "2.4",
+   "template": "reader",
+   "title": {
+    "en": "Miyan’s moods",
+    "hi": "मियाँ के भाव"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "emotion-map",
+    "lang": "hi",
+    "passage": {
+     "title": {
+      "en": "As the questions go on",
+      "hi": "सवाल चलते गए"
+     },
+     "lines": [
+      "कारीगर अपने ख़ानदानी हुनर का ज़िक्र सीना तानकर करता है।",
+      "अचानक पूछा गया कि वह अख़बार से तो नहीं, और वह चौंककर देखता है।",
+      "बादशाह का नाम बार-बार पूछा जाता है तो वह तमतमा उठता है।",
+      "बेटे-बेटियों की बात सोचते ही उसके चेहरे पर कोई दबी फ़िक्र उभरती है।",
+      "बीते ज़माने को याद करके वह उदास होकर आह भरता है।"
+     ]
+    },
+    "emotions": [
+     "pride",
+     "surprise",
+     "anger",
+     "worry",
+     "sadness"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Pick the feeling of line 1.",
+      "hi": "पहली पंक्ति का भाव चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will the line about the Badshah’s name show?",
+      "hi": "बादशाह के नाम वाली पंक्ति में क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Anger",
+       "hi": "ग़ुस्सा"
+      },
+      {
+       "id": "b",
+       "en": "Joy",
+       "hi": "ख़ुशी"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "map-done",
+     "say": {
+      "en": "Give the feeling of every line.",
+      "hi": "हर पंक्ति का भाव बताओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The curve dips as the questions move from skill to proof and then to loss.",
+      "hi": "सवाल हुनर से सबूत और फिर खोने की ओर बढ़ते हैं तो रेखा नीचे जाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which clue shows anger?",
+        "hi": "ग़ुस्सा किस शब्द से पता चला?"
+       },
+       "options": [
+        {
+         "en": "सीना तानकर",
+         "hi": "सीना तानकर"
+        },
+        {
+         "en": "तमतमा उठता है",
+         "hi": "तमतमा उठता है"
+        },
+        {
+         "en": "आह भरता है",
+         "hi": "आह भरता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A flushed, angry face.",
+        "hi": "लाल, ग़ुस्से वाला चेहरा।"
+       },
+       "wrong": [
+        {
+         "en": "That shows pride.",
+         "hi": "वह गर्व है।"
+        },
+        "",
+        {
+         "en": "That shows sorrow.",
+         "hi": "वह उदासी है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say each line aloud with its feeling.",
+      "hi": "हर पंक्ति को उसके भाव से बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch02-c2-idioms",
+   "topic": "2.5",
+   "template": "muhavara",
+   "title": {
+    "en": "Idioms from the shop",
+    "hi": "दुकान के मुहावरे"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "idioms": [
+     {
+      "id": "baal",
+      "words": "बाल की खाल निकालना",
+      "literal": {
+       "en": "to take the skin off a hair",
+       "hi": "बाल की खाल उतारना"
+      },
+      "meaning": {
+       "en": "to nitpick",
+       "hi": "बेवजह बारीकी निकालना"
+      },
+      "fits": {
+       "en": "He argued for an hour over one comma.",
+       "hi": "वह एक अल्पविराम पर घंटा भर उलझा रहा।"
+      },
+      "notFits": [
+       {
+        "en": "The barber cut his hair short.",
+        "hi": "नाई ने बाल छोटे काटे।"
+       },
+       {
+        "en": "She peeled a mango neatly.",
+        "hi": "उसने आम सफ़ाई से छीला।"
+       }
+      ],
+      "why": {
+       "en": "It is about tiny points, not hair.",
+       "hi": "बात बारीकियों की है, बाल की नहीं।"
+      }
+     },
+     {
+      "id": "khilli",
+      "words": "खिल्ली उड़ाना",
+      "literal": {
+       "en": "to make a laugh fly",
+       "hi": "हँसी को उड़ाना"
+      },
+      "meaning": {
+       "en": "to mock someone",
+       "hi": "किसी का मज़ाक़ उड़ाना"
+      },
+      "fits": {
+       "en": "They laughed at his old cycle to shame him.",
+       "hi": "उन्होंने उसकी पुरानी साइकिल का मज़ाक़ उड़ाया।"
+      },
+      "notFits": [
+       {
+        "en": "The boys flew kites all evening.",
+        "hi": "लड़के शाम भर पतंग उड़ाते रहे।"
+       },
+       {
+        "en": "The flowers bloomed in the garden.",
+        "hi": "बाग़ में फूल खिले।"
+       }
+      ],
+      "why": {
+       "en": "It is mockery, not flying.",
+       "hi": "बात मज़ाक़ की है, उड़ने की नहीं।"
+      }
+     },
+     {
+      "id": "chakkar",
+      "words": "दिमाग़ में चक्कर काटना",
+      "literal": {
+       "en": "to go round inside the head",
+       "hi": "दिमाग़ के अंदर घूमना"
+      },
+      "meaning": {
+       "en": "a thought keeps coming back",
+       "hi": "कोई बात बार-बार सूझना"
+      },
+      "fits": {
+       "en": "The exam question kept returning to her mind all night.",
+       "hi": "परीक्षा का सवाल रात भर उसके दिमाग़ में घूमता रहा।"
+      },
+      "notFits": [
+       {
+        "en": "He felt giddy on the swing.",
+        "hi": "झूले पर उसे चक्कर आया।"
+       },
+       {
+        "en": "The bus went round the park.",
+        "hi": "बस पार्क का चक्कर लगाकर गई।"
+       }
+      ],
+      "why": {
+       "en": "It is a repeating thought, not dizziness.",
+       "hi": "बात बार-बार सूझने की है, चक्कर आने की नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "reveal",
+     "expect": "revealed",
+     "say": {
+      "en": "Tap to see the real meaning.",
+      "hi": "असली मतलब देखने को दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does बाल की खाल निकालना mean?",
+      "hi": "\"बाल की खाल निकालना\" क्या है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "To nitpick",
+       "hi": "बेवजह बारीकी निकालना"
+      },
+      {
+       "id": "b",
+       "en": "To cut hair",
+       "hi": "बाल काटना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:fit",
+     "expect": "picked:right",
+     "say": {
+      "en": "Choose the sentence that fits.",
+      "hi": "सही वाक्य चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "idiom:khilli",
+     "expect": "idiom:khilli",
+     "say": {
+      "en": "Now choose खिल्ली उड़ाना.",
+      "hi": "अब \"खिल्ली उड़ाना\" चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The words paint one picture, the idiom means something else.",
+      "hi": "शब्द एक तस्वीर बनाते हैं, मुहावरे का मतलब कुछ और है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is an idiom?",
+        "hi": "इनमें मुहावरा कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "खिल्ली उड़ाना",
+         "hi": "खिल्ली उड़ाना"
+        },
+        {
+         "en": "पतंग उड़ाना",
+         "hi": "पतंग उड़ाना"
+        },
+        {
+         "en": "आटा गूँधना",
+         "hi": "आटा गूँधना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Its meaning is mockery.",
+        "hi": "इसका मतलब मज़ाक़ है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Only flying a kite here.",
+         "hi": "यहाँ बस पतंग की बात है।"
+        },
+        {
+         "en": "A plain action.",
+         "hi": "सीधा काम।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make your own sentence for each idiom.",
+      "hi": "हर मुहावरे से अपना वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch02-c2-breads",
+   "topic": "2.6",
    "template": "match",
    "title": {
-    "en": "The breads of the bazaar",
-    "hi": "बाज़ार की रोटियाँ"
+    "en": "Words of the shop",
+    "hi": "दुकान के शब्द"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
     "style": "cards",
     "pairs": [
      {
-      "id": "bakar",
-      "left": {
-       "en": "बाकरखानी",
-       "hi": "बाकरखानी"
-      },
-      "right": {
-       "en": "A crisp, layered bread eaten with tea",
-       "hi": "चाय के साथ खाई जाने वाली कुरकुरी परतदार रोटी"
-      },
-      "why": {
-       "en": "It is dry and flaky.",
-       "hi": "यह सूखी और परतदार होती है।"
-      }
-     },
-     {
-      "id": "shir",
-      "left": {
-       "en": "शीरमाल",
-       "hi": "शीरमाल"
-      },
-      "right": {
-       "en": "A soft, lightly sweet bread with milk",
-       "hi": "दूध से बनी नरम, हल्की मीठी रोटी"
-      },
-      "why": {
-       "en": "Its dough is kneaded with milk.",
-       "hi": "इसका आटा दूध से गूँधा जाता है।"
-      }
-     },
-     {
-      "id": "taf",
-      "left": {
-       "en": "ताफ़तान",
-       "hi": "ताफ़तान"
-      },
-      "right": {
-       "en": "A thin, soft, leavened bread baked in the oven",
-       "hi": "तंदूर में सिकी पतली, नरम, ख़मीरी रोटी"
-      },
-      "why": {
-       "en": "It is a fine, soft bread.",
-       "hi": "यह महीन और नरम होती है।"
-      }
-     },
-     {
-      "id": "rumali",
-      "left": {
-       "en": "रूमाली",
-       "hi": "रूमाली"
-      },
-      "right": {
-       "en": "A very thin bread, as soft as a handkerchief",
-       "hi": "रूमाल जैसी बहुत पतली और नरम रोटी"
-      },
-      "why": {
-       "en": "The name means handkerchief.",
-       "hi": "नाम का अर्थ है रूमाल।"
-      }
-     },
-     {
-      "id": "nan",
+      "id": "nanbai",
       "left": {
        "en": "नानबाई",
        "hi": "नानबाई"
       },
       "right": {
-       "en": "The baker who makes breads",
-       "hi": "रोटियाँ बनाने वाला कारीगर"
+       "en": "baker of many breads",
+       "hi": "तरह-तरह की रोटी वाला"
+      }
+     },
+     {
+      "id": "walid",
+      "left": {
+       "en": "वालिद",
+       "hi": "वालिद"
       },
-      "why": {
-       "en": "Miyan Nasiruddin is one.",
-       "hi": "मियाँ नसीरुद्दीन एक नानबाई हैं।"
+      "right": {
+       "en": "father",
+       "hi": "पिता"
+      }
+     },
+     {
+      "id": "nasihat",
+      "left": {
+       "en": "नसीहत",
+       "hi": "नसीहत"
+      },
+      "right": {
+       "en": "advice",
+       "hi": "सीख"
+      }
+     },
+     {
+      "id": "akhbar",
+      "left": {
+       "en": "अख़बारनवीस",
+       "hi": "अख़बारनवीस"
+      },
+      "right": {
+       "en": "journalist",
+       "hi": "पत्रकार"
+      }
+     },
+     {
+      "id": "tunki",
+      "left": {
+       "en": "तुनकी",
+       "hi": "तुनकी"
+      },
+      "right": {
+       "en": "very thin roti",
+       "hi": "बहुत महीन रोटी"
       }
      }
     ]
@@ -130,56 +1132,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:bakar",
-     "expect": "matched:bakar",
+     "target": "left:nanbai",
+     "expect": "tapped:left:nanbai",
      "say": {
-      "en": "Match बाकरखानी with its description.",
-      "hi": "बाकरखानी को उसके वर्णन से मिलाओ।"
+      "en": "Tap the word नानबाई.",
+      "hi": "\"नानबाई\" शब्द दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which bread is named after a handkerchief?",
-      "hi": "कौन-सी रोटी का नाम रूमाल पर है?"
+      "en": "What is वालिद?",
+      "hi": "\"वालिद\" कौन है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "रूमाली",
-       "hi": "रूमाली"
+       "en": "Father",
+       "hi": "पिता"
       },
       {
        "id": "b",
-       "en": "शीरमाल",
-       "hi": "शीरमाल"
+       "en": "Teacher of a school",
+       "hi": "स्कूल के मास्टर"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:rumali",
-     "expect": "matched:rumali",
+     "target": "right:nanbai",
+     "expect": "matched:nanbai",
      "say": {
-      "en": "Match रूमाली with its description.",
-      "hi": "रूमाली को उसके वर्णन से मिलाओ।"
+      "en": "Tap its meaning.",
+      "hi": "उसका अर्थ दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "left:*",
      "expect": "all-matched",
      "say": {
-      "en": "Finish the pairs and tap Check.",
-      "hi": "जोड़ियाँ पूरी करो और जाँचो पर टैप करो।"
+      "en": "Match all the words.",
+      "hi": "सारे शब्द मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Miyan Nasiruddin knows many breads, and each has its own flour, shape and baking. The names are part of the baker's skill and the old food culture of Delhi.",
-      "hi": "मियाँ नसीरुद्दीन कई रोटियाँ जानते हैं और हर एक का अपना आटा, आकार और सेंकने का ढंग है। ये नाम कारीगर के हुनर और दिल्ली की पुरानी खान-पान संस्कृति का हिस्सा हैं।"
+      "en": "Many words here come from Urdu and the trade itself. They give the piece its place.",
+      "hi": "यहाँ कई शब्द उर्दू और इस पेशे से आए हैं। इन्हीं से पाठ की जगह बनती है।"
      }
     },
     {
@@ -187,38 +1189,38 @@
      "items": [
       {
        "q": {
-        "en": "Who is a नानबाई?",
-        "hi": "नानबाई कौन है?"
+        "en": "\"नसीहत\" means?",
+        "hi": "\"नसीहत\" का अर्थ?"
        },
        "options": [
         {
-         "en": "A baker of breads",
-         "hi": "रोटियाँ बनाने वाला कारीगर"
+         "en": "Payment",
+         "hi": "मज़दूरी"
         },
         {
-         "en": "A tailor",
-         "hi": "दर्ज़ी"
+         "en": "Oven",
+         "hi": "भट्ठी"
         },
         {
-         "en": "A potter",
-         "hi": "कुम्हार"
+         "en": "Advice",
+         "hi": "सीख"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "नान (bread) + बाई/वाला: one who makes bread.",
-        "hi": "नान (रोटी) बनाने वाला।"
+        "en": "What an elder tells.",
+        "hi": "बड़े की बात।"
        },
        "wrong": [
-        "",
         {
-         "en": "A tailor sews clothes.",
-         "hi": "दर्ज़ी कपड़े सिलता है।"
+         "en": "That is wages.",
+         "hi": "वह पगार है।"
         },
         {
-         "en": "A potter shapes clay.",
-         "hi": "कुम्हार मिट्टी गढ़ता है।"
-        }
+         "en": "Different word.",
+         "hi": "दूसरा शब्द।"
+        },
+        ""
        ]
       }
      ]
@@ -226,339 +1228,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask a grandparent about the breads and sweets they ate as a child.",
-      "hi": "दादा-दादी से पूछो कि बचपन में वे कौन-सी रोटियाँ और मिठाइयाँ खाते थे।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-hindi-khar1-ch02-craft",
-   "topic": "2.2",
-   "template": "sequence",
-   "title": {
-    "en": "How a craft is learned",
-    "hi": "हुनर कैसे सीखा जाता है"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "items": [
-     {
-      "id": "wash",
-      "text": {
-       "en": "The beginner washes the utensils and does the small chores",
-       "hi": "नौसिखिया बर्तन धोता और छोटे-छोटे काम करता है"
-      }
-     },
-     {
-      "id": "fire",
-      "text": {
-       "en": "He then learns to light and tend the oven fire",
-       "hi": "फिर वह भट्ठी सुलगाना और आग सँभालना सीखता है"
-      }
-     },
-     {
-      "id": "knead",
-      "text": {
-       "en": "Next he kneads the dough under the master's eye",
-       "hi": "उसके बाद वह उस्ताद की देखरेख में आटा गूँधता है"
-      }
-     },
-     {
-      "id": "bake",
-      "text": {
-       "en": "Slowly he is allowed to shape and bake the breads",
-       "hi": "धीरे-धीरे उसे रोटी बनाने और सेंकने की छूट मिलती है"
-      }
-     },
-     {
-      "id": "master",
-      "text": {
-       "en": "After years of practice he becomes a master baker himself",
-       "hi": "वर्षों के अभ्यास के बाद वह स्वयं उस्ताद नानबाई बनता है"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "item:wash",
-     "expect": "placed:wash",
-     "say": {
-      "en": "Place the first thing a beginner learns.",
-      "hi": "नौसिखिया सबसे पहले जो सीखता है, उसे रखो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "What do you think is the main thing needed to learn a craft?",
-      "hi": "तुम्हें क्या लगता है हुनर सीखने के लिए सबसे ज़रूरी क्या है?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "en": "Patience and practice",
-       "hi": "धैर्य और अभ्यास"
-      },
-      {
-       "id": "b",
-       "en": "A quick book",
-       "hi": "कोई जल्दी वाली किताब"
-      }
-     ],
-     "answer": "a"
-    },
-    {
-     "kind": "do",
-     "target": "item:master",
-     "expect": "placed:master",
-     "say": {
-      "en": "Place the last step.",
-      "hi": "अंतिम चरण रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Put all the steps in order and tap Check.",
-      "hi": "सारे चरण क्रम में लगाओ और जाँचो पर टैप करो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A craft is learned the long way: small chores, then the fire, then the dough, then the baking. Miyan's family had passed such learning from father to son for generations.",
-      "hi": "हुनर लंबे रास्ते से सीखा जाता है: छोटे काम, फिर आग, फिर आटा, फिर सिकाई। मियाँ के परिवार में ऐसी तालीम पीढ़ियों से पिता से बेटे को मिलती रही।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why does the beginner begin with small chores?",
-        "hi": "नौसिखिया छोटे कामों से शुरू क्यों करता है?"
-       },
-       "options": [
-        {
-         "en": "To learn the craft step by step with patience",
-         "hi": "धैर्य के साथ क़दम-क़दम पर हुनर सीखने के लिए"
-        },
-        {
-         "en": "Because the master is lazy",
-         "hi": "क्योंकि उस्ताद आलसी है"
-        },
-        {
-         "en": "Because chores are fun",
-         "hi": "क्योंकि छोटे काम मज़ेदार हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Every big skill is built on small, careful steps.",
-        "hi": "हर बड़ा हुनर छोटे, सावधान क़दमों पर बनता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A good master teaches with a plan.",
-         "hi": "अच्छा उस्ताद योजना से सिखाता है।"
-        },
-        {
-         "en": "The purpose is learning, not fun.",
-         "hi": "उद्देश्य सीखना है, मज़ा नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Pick a craft or sport you love and write its first three learning steps.",
-      "hi": "कोई हुनर या खेल चुनो जो तुम्हें पसंद है और उसे सीखने के पहले तीन चरण लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-hindi-khar1-ch02-words",
-   "topic": "2.3",
-   "template": "reader",
-   "title": {
-    "en": "Words of the baker",
-    "hi": "नानबाई के शब्द"
-   },
-   "minutes": 4,
-   "level": "core",
-   "config": {
-    "mode": "vocab",
-    "lang": "hi",
-    "passage": {
-     "title": {
-      "en": "A baker of old Delhi",
-      "hi": "पुरानी दिल्ली का नानबाई"
-     },
-     "lines": [
-      "मियाँ नसीरुद्दीन अपने हुनर पर गर्व करने वाले उस्ताद कारीगर हैं।",
-      "उनकी भट्ठी हर सुबह रोटियों की सुगंध से महक उठती है।",
-      "वे कहते हैं कि सच्ची तालीम किताब से नहीं, मेहनत से आती है।",
-      "उनके पुरखे भी इसी पेशे में नाम कमा चुके थे।"
-     ]
-    },
-    "words": [
-     {
-      "w": "हुनर",
-      "meaning": {
-       "en": "skill, craft",
-       "hi": "कला या कौशल"
-      }
-     },
-     {
-      "w": "उस्ताद",
-      "meaning": {
-       "en": "a master; a teacher of a craft",
-       "hi": "गुरु; किसी कला का कुशल शिक्षक"
-      }
-     },
-     {
-      "w": "तालीम",
-      "meaning": {
-       "en": "teaching, training",
-       "hi": "शिक्षा, प्रशिक्षण"
-      }
-     },
-     {
-      "w": "पुरखे",
-      "meaning": {
-       "en": "ancestors",
-       "hi": "पूर्वज"
-      }
-     },
-     {
-      "w": "पेशे",
-      "meaning": {
-       "en": "a profession, a trade",
-       "hi": "व्यवसाय, काम"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "played",
-     "say": {
-      "en": "Press play and listen.",
-      "hi": "चलाओ दबाकर सुनो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Which word means skill?",
-      "hi": "कौशल के लिए कौन-सा शब्द है?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "en": "हुनर",
-       "hi": "हुनर"
-      },
-      {
-       "id": "b",
-       "en": "पुरखे",
-       "hi": "पुरखे"
-      }
-     ],
-     "answer": "a"
-    },
-    {
-     "kind": "do",
-     "target": "word:हुनर",
-     "expect": "found:हुनर",
-     "say": {
-      "en": "Find the word for skill.",
-      "hi": "कौशल वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:उस्ताद",
-     "expect": "found:उस्ताद",
-     "say": {
-      "en": "Find the word for master.",
-      "hi": "गुरु वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:तालीम",
-     "expect": "found:तालीम",
-     "say": {
-      "en": "Find the word for training.",
-      "hi": "प्रशिक्षण वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "हुनर, उस्ताद and तालीम are Urdu words that Hindi uses every day. Together they tell how skill, teacher and training make a master craftsman.",
-      "hi": "हुनर, उस्ताद और तालीम उर्दू के शब्द हैं जो हिंदी में रोज़ प्रयोग होते हैं। तीनों मिलकर बताते हैं कि कौशल, गुरु और प्रशिक्षण एक कुशल कारीगर बनाते हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "What is तालीम?",
-        "hi": "तालीम क्या है?"
-       },
-       "options": [
-        {
-         "en": "Teaching and training",
-         "hi": "शिक्षा और प्रशिक्षण"
-        },
-        {
-         "en": "A kind of bread",
-         "hi": "एक रोटी"
-        },
-        {
-         "en": "A festival",
-         "hi": "त्योहार"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "तालीम is learning from a teacher through practice.",
-        "hi": "तालीम गुरु से अभ्यास द्वारा सीखना है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "It is not a food but a process.",
-         "hi": "यह खाने की चीज़ नहीं, प्रक्रिया है।"
-        },
-        {
-         "en": "It happens every day, not once a year.",
-         "hi": "यह रोज़ होती है, साल में एक बार नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Use हुनर and उस्ताद in one sentence.",
-      "hi": "हुनर और उस्ताद से एक वाक्य बनाओ।"
+      "en": "Use two of these words in your own sentences.",
+      "hi": "इनमें से दो शब्दों से वाक्य बनाओ।"
      }
     }
    ]
