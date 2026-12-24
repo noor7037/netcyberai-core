@@ -64,6 +64,7 @@
   const css = `
 .cb-wrap { display: flex; flex-direction: column; gap: 14px; padding: 12px; color: var(--ink, #1C1B1A); }
 .cb-rule { margin: 0; padding: 10px 12px; border-radius: 12px; background: #E3EEF9; color: #1C1B1A; font-weight: 600; line-height: 1.5; }
+.cb-wrap > * { flex: 0 0 auto; }
 .cb-ctl { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cb-ctl legend { font-weight: 800; padding: 0 0 6px; }
 .cb-opts { display: flex; flex-wrap: wrap; gap: 8px; }

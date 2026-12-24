@@ -17,7 +17,7 @@
    "n": "1.1",
    "title": "Old biotechnology: fermentation",
    "labs": [
-    "c11-biotechnology-kebt1-ch01-curd-bench"
+    "c11-biotechnology-kebt1-ch01-ferment-curve"
    ],
    "why_no_lab": null
   },
@@ -33,7 +33,7 @@
    "n": "1.1c",
    "title": "Recombinant DNA technology",
    "labs": [
-    "c11-biotechnology-kebt1-ch01-rdna-bench"
+    "c11-biotechnology-kebt1-ch01-cut-join"
    ],
    "why_no_lab": null
   },
@@ -319,227 +319,103 @@
    ]
   },
   {
-   "id": "c11-biotechnology-kebt1-ch01-curd-bench",
+   "id": "c11-biotechnology-kebt1-ch01-ferment-curve",
    "topic": "1.1",
-   "template": "chainbench",
+   "template": "growthcurve",
    "title": {
-    "en": "Make the milk set",
-    "hi": "दूध को जमाओ"
+    "en": "Grow yeast in a fermenter",
+    "hi": "फ़र्मेंटर में यीस्ट बढ़ाओ"
    },
    "minutes": 7,
    "level": "core",
    "config": {
     "rule": {
-     "en": "Curd sets only if living curd bacteria are in the milk, the milk is warm enough for them to work, and they get time to make enough lactic acid.",
-     "hi": "दही तभी जमता है जब दूध में जीवित दही वाले बैक्टीरिया हों, दूध उनके काम लायक़ गुनगुना हो, और उन्हें काफ़ी लैक्टिक एसिड बनाने का समय मिले।"
+     "en": "While food is left and it is warm, every microbe doubles each hour; in the cold, every two hours; very high heat kills. Each new one uses 1 unit of food. This is a simple model.",
+     "hi": "जब तक खाना बाक़ी है और गुनगुना है, हर सूक्ष्मजीव हर घंटे दुगना होता है; ठंड में हर दो घंटे; बहुत तेज़ गरमी मार देती है। हर नया सूक्ष्मजीव खाने की 1 इकाई लेता है। यह एक आसान मॉडल है।"
     },
-    "controls": [
-     {
-      "id": "starter",
-      "label": {
-       "en": "What goes in",
-       "hi": "क्या डालें"
-      },
-      "start": "curd",
-      "options": [
-       {
-        "id": "curd",
-        "label": {
-         "en": "A spoon of curd",
-         "hi": "एक चम्मच दही"
-        }
-       },
-       {
-        "id": "none",
-        "label": {
-         "en": "Nothing",
-         "hi": "कुछ नहीं"
-        }
-       }
-      ]
-     },
-     {
-      "id": "temp",
-      "label": {
-       "en": "Milk",
-       "hi": "दूध"
-      },
-      "start": "warm",
-      "options": [
-       {
-        "id": "cold",
-        "label": {
-         "en": "Fridge cold",
-         "hi": "फ़्रिज जैसा ठंडा"
-        }
-       },
-       {
-        "id": "warm",
-        "label": {
-         "en": "Warm",
-         "hi": "गुनगुना"
-        }
-       },
-       {
-        "id": "hot",
-        "label": {
-         "en": "Boiling hot",
-         "hi": "खौलता हुआ"
-        }
-       }
-      ]
-     },
-     {
-      "id": "time",
-      "label": {
-       "en": "Waiting time",
-       "hi": "इंतज़ार"
-      },
-      "start": "short",
-      "options": [
-       {
-        "id": "short",
-        "label": {
-         "en": "30 minutes",
-         "hi": "30 मिनट"
-        }
-       },
-       {
-        "id": "night",
-        "label": {
-         "en": "Overnight",
-         "hi": "पूरी रात"
-        }
-       }
-      ]
-     }
+    "microbe": {
+     "en": "yeast",
+     "hi": "यीस्ट"
+    },
+    "food": {
+     "en": "food left",
+     "hi": "बचा खाना"
+    },
+    "foods": [
+     7,
+     15,
+     31,
+     63
     ],
-    "stages": [
-     {
-      "id": "alive",
-      "label": {
-       "en": "Living bacteria in the milk",
-       "hi": "दूध में जीवित बैक्टीरिया"
-      },
-      "when": [
-       {
-        "starter": "curd",
-        "temp": "warm"
-       },
-       {
-        "starter": "curd",
-        "temp": "cold"
-       }
-      ],
-      "ok": {
-       "en": "Living bacteria are in the milk.",
-       "hi": "दूध में जीवित बैक्टीरिया पहुँच गए।"
-      },
-      "stop": {
-       "en": "No living curd bacteria are there: either none were added, or boiling heat killed them.",
-       "hi": "जीवित बैक्टीरिया नहीं हैं: या तो डाले नहीं, या खौलती गरमी ने मार दिए।"
-      }
-     },
-     {
-      "id": "acid",
-      "label": {
-       "en": "Bacteria make lactic acid",
-       "hi": "बैक्टीरिया लैक्टिक एसिड बनाते हैं"
-      },
-      "when": [
-       {
-        "temp": "warm"
-       }
-      ],
-      "ok": {
-       "en": "The bacteria are busy making lactic acid.",
-       "hi": "बैक्टीरिया लैक्टिक एसिड बना रहे हैं।"
-      },
-      "stop": {
-       "en": "In the cold the bacteria work very slowly, so hardly any acid forms.",
-       "hi": "ठंड में बैक्टीरिया बहुत धीरे काम करते हैं, इसलिए एसिड लगभग नहीं बनता।"
-      }
-     },
-     {
-      "id": "set",
-      "label": {
-       "en": "Casein clumps: curd sets",
-       "hi": "केसीन जमता है: दही बन गया"
-      },
-      "when": [
-       {
-        "time": "night"
-       }
-      ],
-      "ok": {
-       "en": "Enough acid formed, the casein coagulated and the curd set.",
-       "hi": "काफ़ी एसिड बना, केसीन जम गया और दही बन गया।"
-      },
-      "stop": {
-       "en": "There is not yet enough acid, so the milk is still runny.",
-       "hi": "अभी काफ़ी एसिड नहीं बना, इसलिए दूध पतला ही है।"
-      }
-     }
-    ]
+    "start": 1
    },
    "steps": [
     {
      "kind": "do",
-     "target": "run",
-     "expect": "reach:2",
+     "target": "hour",
+     "expect": "count:8",
      "say": {
-      "en": "Press Run with a spoon of curd, warm milk and 30 minutes.",
-      "hi": "एक चम्मच दही, गुनगुना दूध और 30 मिनट पर \"चलाओ\" दबाओ।"
+      "en": "Drag the time slider to 3 hours.",
+      "hi": "समय वाला स्लाइडर 3 घंटे तक खिसकाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What if you only wait overnight instead?",
-      "hi": "अगर बस पूरी रात इंतज़ार करो तो?"
+      "en": "The yeast doubled three times to 8. There are 15 units of food. How many will there be at 8 hours?",
+      "hi": "यीस्ट तीन बार दुगना होकर 8 हुआ। खाना 15 इकाई है। 8 घंटे पर कितना होगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "The curd sets",
-       "hi": "दही जम जाएगा"
+       "en": "16, because the food runs out",
+       "hi": "16, क्योंकि खाना ख़त्म हो जाएगा"
       },
       {
        "id": "b",
-       "en": "It stays as thin milk",
-       "hi": "दूध पतला ही रहेगा"
+       "en": "256, because it keeps doubling",
+       "hi": "256, क्योंकि दुगना होता रहेगा"
       },
       {
        "id": "c",
-       "en": "The bacteria die from waiting",
-       "hi": "इंतज़ार से बैक्टीरिया मर जाएँगे"
+       "en": "8, because it stops at 3 hours",
+       "hi": "8, क्योंकि 3 घंटे पर रुक जाएगा"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "opt:time:night",
-     "expect": "set:time:night",
+     "target": "hour",
+     "expect": "level",
      "say": {
-      "en": "Choose \"Overnight\".",
-      "hi": "\"पूरी रात\" चुनो।"
+      "en": "Drag the time to 8 hours and see the curve.",
+      "hi": "समय 8 घंटे तक खिसकाओ और ग्राफ़ देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "run",
-     "expect": "reach:3",
+     "target": "food",
+     "expect": "count:64",
      "say": {
-      "en": "Press Run again.",
-      "hi": "फिर \"चलाओ\" दबाओ।"
+      "en": "Now put in the most food: 63.",
+      "hi": "अब सबसे ज़्यादा खाना डालो: 63।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "lid",
+     "expect": "lid:open",
+     "say": {
+      "en": "Tap the lid to open it.",
+      "hi": "ढक्कन पर टैप करके खोलो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each step needs the one before it. Bacteria must be alive, warm enough to work, and have time to make the acid that clots casein.",
-      "hi": "हर स्टेप को पिछले स्टेप की ज़रूरत है। बैक्टीरिया ज़िंदा हों, काम लायक़ गरमी हो, और केसीन जमाने वाला एसिड बनाने का समय मिले।"
+      "en": "Numbers rise by doubling and level off when the food is used. With the lid open, unwanted microbes share the food, so you get fewer of yours. That is why fermenters are kept sterile.",
+      "hi": "गिनती दुगनी होकर बढ़ती है और खाना ख़त्म होने पर थम जाती है। ढक्कन खुलने पर अनचाहे सूक्ष्मजीव खाना बाँट लेते हैं, इसलिए तुम्हारे कम बनते हैं। इसीलिए फ़र्मेंटर को स्टेराइल रखते हैं।"
      }
     },
     {
@@ -547,37 +423,37 @@
      "items": [
       {
        "q": {
-        "en": "A spoon of curd is stirred into boiling milk and left overnight. What happens?",
-        "hi": "खौलते दूध में एक चम्मच दही मिलाकर रात भर रखा। क्या होगा?"
+        "en": "A fermenter has 31 units of food and starts with 1 warm yeast cell, lid closed. What is the highest number it can reach?",
+        "hi": "फ़र्मेंटर में 31 इकाई खाना है और 1 गुनगुना यीस्ट, ढक्कन बंद। ज़्यादा से ज़्यादा कितने होंगे?"
        },
        "options": [
         {
-         "en": "It sets faster because it is hotter",
-         "hi": "ज़्यादा गरम है तो जल्दी जमेगा"
+         "en": "31 cells",
+         "hi": "31 कोशिकाएँ"
         },
         {
-         "en": "The heat kills the bacteria, so no curd sets",
-         "hi": "गरमी बैक्टीरिया मार देती है, इसलिए दही नहीं जमेगा"
+         "en": "32 cells",
+         "hi": "32 कोशिकाएँ"
         },
         {
-         "en": "It sets the same, since time is enough",
-         "hi": "वैसा ही जमेगा, क्योंकि समय काफ़ी है"
+         "en": "62 cells",
+         "hi": "62 कोशिकाएँ"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "No living bacteria, no lactic acid.",
-        "hi": "बैक्टीरिया नहीं तो लैक्टिक एसिड नहीं।"
+        "en": "1 to start with and 31 new ones.",
+        "hi": "शुरू का 1 और 31 नए।"
        },
        "wrong": [
         {
-         "en": "Very high heat kills living cells; warmth is enough.",
-         "hi": "बहुत तेज़ गरमी जीवित कोशिकाएँ मार देती है; गुनगुना काफ़ी है।"
+         "en": "The first cell is still there too.",
+         "hi": "पहली कोशिका भी तो है।"
         },
         "",
         {
-         "en": "Time helps only living bacteria.",
-         "hi": "समय सिर्फ़ जीवित बैक्टीरिया की मदद करता है।"
+         "en": "Each new cell uses a whole unit of food.",
+         "hi": "हर नई कोशिका खाने की पूरी इकाई लेती है।"
         }
        ]
       }
@@ -586,8 +462,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try no starter, fridge-cold milk and boiling milk. Read why the chain stops each time.",
-      "hi": "बिना जामन, फ़्रिज जैसा ठंडा दूध और खौलता दूध आज़माओ। हर बार पढ़ो कि कड़ी क्यों रुकी।"
+      "en": "Tap the heater to cool it, then heat it very high. Watch what the curve does.",
+      "hi": "हीटर पर टैप करके ठंडा करो, फिर बहुत गरम करो। देखो ग्राफ़ का क्या होता है।"
      }
     }
    ]
@@ -809,258 +685,174 @@
    ]
   },
   {
-   "id": "c11-biotechnology-kebt1-ch01-rdna-bench",
+   "id": "c11-biotechnology-kebt1-ch01-cut-join",
    "topic": "1.1c",
-   "template": "chainbench",
+   "template": "cutjoin",
    "title": {
-    "en": "Make bacteria produce insulin",
-    "hi": "बैक्टीरिया से इंसुलिन बनवाओ"
+    "en": "Cut the insulin gene and join it",
+    "hi": "इंसुलिन का जीन काटो और जोड़ो"
    },
    "minutes": 8,
    "level": "core",
    "config": {
     "rule": {
-     "en": "Large amounts of insulin need the insulin gene joined into a vector, the vector inside a host cell, and the host cells multiplied.",
-     "hi": "ज़्यादा इंसुलिन के लिए इंसुलिन का जीन वेक्टर में जुड़ा हो, वेक्टर होस्ट कोशिका के अंदर हो, और होस्ट कोशिकाएँ बढ़ाई जाएँ।"
+     "en": "A cutting enzyme cuts only at its own marks. Two pieces join only if their cut ends have the same shape.",
+     "hi": "काटने वाला एंज़ाइम सिर्फ़ अपने निशान पर काटता है। दो टुकड़े तभी जुड़ते हैं जब उनके कटे सिरों का आकार एक जैसा हो।"
     },
-    "controls": [
-     {
-      "id": "gene",
-      "label": {
-       "en": "Gene",
-       "hi": "जीन"
-      },
-      "start": "ins",
-      "options": [
-       {
-        "id": "ins",
-        "label": {
-         "en": "Insulin gene",
-         "hi": "इंसुलिन का जीन"
-        }
-       },
-       {
-        "id": "none",
-        "label": {
-         "en": "No gene taken out",
-         "hi": "कोई जीन नहीं निकाला"
-        }
-       }
-      ]
-     },
-     {
-      "id": "carrier",
-      "label": {
-       "en": "Carrier",
-       "hi": "वाहक"
-      },
-      "start": "bare",
-      "options": [
-       {
-        "id": "vec",
-        "label": {
-         "en": "Join into a vector",
-         "hi": "वेक्टर में जोड़ो"
-        }
-       },
-       {
-        "id": "bare",
-        "label": {
-         "en": "No vector",
-         "hi": "वेक्टर नहीं"
-        }
-       }
-      ]
-     },
-     {
-      "id": "host",
-      "label": {
-       "en": "Host",
-       "hi": "होस्ट"
-      },
-      "start": "ecoli",
-      "options": [
-       {
-        "id": "ecoli",
-        "label": {
-         "en": "Put into E. coli",
-         "hi": "E. coli में डालो"
-        }
-       },
-       {
-        "id": "tube",
-        "label": {
-         "en": "Keep in a tube",
-         "hi": "ट्यूब में ही रखो"
-        }
-       }
-      ]
-     },
-     {
-      "id": "grow",
-      "label": {
-       "en": "Growth",
-       "hi": "बढ़ाना"
-      },
-      "start": "few",
-      "options": [
-       {
-        "id": "few",
-        "label": {
-         "en": "Keep a few cells",
-         "hi": "थोड़ी कोशिकाएँ रखो"
-        }
-       },
-       {
-        "id": "tank",
-        "label": {
-         "en": "Multiply in a fermenter",
-         "hi": "फ़र्मेंटर में बढ़ाओ"
-        }
-       }
-      ]
+    "strand": {
+     "en": "Human DNA with the insulin gene",
+     "hi": "इंसुलिन के जीन वाला इंसानी DNA"
+    },
+    "gene": {
+     "from": 38,
+     "to": 66,
+     "label": {
+      "en": "insulin gene",
+      "hi": "इंसुलिन का जीन"
      }
-    ],
-    "stages": [
+    },
+    "ring": {
+     "en": "vector",
+     "hi": "वेक्टर"
+    },
+    "host": {
+     "en": "E. coli",
+     "hi": "बैक्टीरिया E. coli"
+    },
+    "product": {
+     "en": "insulin",
+     "hi": "इंसुलिन"
+    },
+    "cutters": [
      {
-      "id": "rec",
+      "id": "one",
       "label": {
-       "en": "Recombinant vector is made",
-       "hi": "रिकॉम्बिनेंट वेक्टर बना"
+       "en": "Cutter 1",
+       "hi": "कटर 1"
       },
-      "when": [
-       {
-        "gene": "ins",
-        "carrier": "vec"
-       }
-      ],
-      "ok": {
-       "en": "The gene is now joined into a vector.",
-       "hi": "जीन अब वेक्टर में जुड़ गया है।"
-      },
-      "stop": {
-       "en": "There is no recombinant vector: you need both the gene and a carrier to join it into.",
-       "hi": "रिकॉम्बिनेंट वेक्टर नहीं बना: जीन और उसे जोड़ने वाला वाहक, दोनों चाहिए।"
-      }
+      "end": "step",
+      "sites": [
+       28,
+       76
+      ]
      },
      {
-      "id": "in",
+      "id": "two",
       "label": {
-       "en": "Host cell receives the gene",
-       "hi": "होस्ट कोशिका को जीन मिला"
+       "en": "Cutter 2",
+       "hi": "कटर 2"
       },
-      "when": [
-       {
-        "host": "ecoli"
-       }
-      ],
-      "ok": {
-       "en": "The bacterium now carries the human gene.",
-       "hi": "बैक्टीरिया के पास अब इंसान का जीन है।"
-      },
-      "stop": {
-       "en": "A gene in a tube is read by no one. It needs a living host cell.",
-       "hi": "ट्यूब में पड़े जीन को कोई नहीं पढ़ता। उसे जीवित होस्ट कोशिका चाहिए।"
-      }
-     },
-     {
-      "id": "much",
-      "label": {
-       "en": "Insulin in large amounts",
-       "hi": "ढेर सारा इंसुलिन"
-      },
-      "when": [
-       {
-        "grow": "tank"
-       }
-      ],
-      "ok": {
-       "en": "Millions of cells carry the gene and make insulin.",
-       "hi": "लाखों कोशिकाएँ जीन रखती हैं और इंसुलिन बनाती हैं।"
-      },
-      "stop": {
-       "en": "A few cells make only a tiny amount.",
-       "hi": "थोड़ी कोशिकाएँ बहुत कम इंसुलिन बनाती हैं।"
-      }
+      "end": "slant",
+      "sites": [
+       14,
+       52
+      ]
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "run",
-     "expect": "reach:0",
+     "target": "tool:two",
+     "expect": "tool:two",
      "say": {
-      "en": "Press Run without a vector.",
-      "hi": "वेक्टर के बिना \"चलाओ\" दबाओ।"
+      "en": "Tap Cutter 2.",
+      "hi": "कटर 2 को दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "ring",
+     "expect": "cut:ring:two",
+     "say": {
+      "en": "Tap the ring (the vector) to cut it.",
+      "hi": "काटने के लिए रिंग (वेक्टर) दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "You now join the gene into a vector but keep only a few cells. What do you get?",
-      "hi": "अब जीन वेक्टर में जोड़ो, पर कोशिकाएँ थोड़ी रखो। क्या मिलेगा?"
+      "en": "Now cut the DNA strand with Cutter 1. Will the gene join into this ring?",
+      "hi": "अब DNA की लड़ी को कटर 1 से काटो। क्या जीन इस रिंग में जुड़ेगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Plenty of insulin at once",
-       "hi": "तुरंत ढेर सारा इंसुलिन"
+       "en": "Yes, any cut DNA joins",
+       "hi": "हाँ, कोई भी कटा DNA जुड़ जाता है"
       },
       {
        "id": "b",
-       "en": "No host can take a human gene",
-       "hi": "कोई होस्ट इंसान का जीन नहीं ले सकता"
+       "en": "Yes, but only half of it",
+       "hi": "हाँ, पर सिर्फ़ आधा"
       },
       {
        "id": "c",
-       "en": "The cells have the gene but make only a little",
-       "hi": "कोशिकाओं में जीन होगा पर उत्पाद थोड़ा"
+       "en": "No, the end shapes differ",
+       "hi": "नहीं, सिरों का आकार अलग है"
       }
      ],
      "answer": "c"
     },
     {
      "kind": "do",
-     "target": "opt:carrier:vec",
-     "expect": "set:carrier:vec",
+     "target": "tool:one",
+     "expect": "tool:one",
      "say": {
-      "en": "Choose \"Join into a vector\".",
-      "hi": "\"वेक्टर में जोड़ो\" चुनो।"
+      "en": "Try it: tap Cutter 1.",
+      "hi": "आज़माओ: कटर 1 दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "run",
-     "expect": "reach:2",
+     "target": "strand",
+     "expect": "cut:strand:one",
      "say": {
-      "en": "Press Run again.",
-      "hi": "फिर \"चलाओ\" दबाओ।"
+      "en": "Tap the DNA strand.",
+      "hi": "DNA की लड़ी दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "opt:grow:tank",
-     "expect": "set:grow:tank",
+     "target": "join",
+     "expect": "join:mismatch",
      "say": {
-      "en": "Now choose \"Multiply in a fermenter\".",
-      "hi": "अब \"फ़र्मेंटर में बढ़ाओ\" चुनो।"
+      "en": "Tap Join.",
+      "hi": "\"जोड़ो\" दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "run",
-     "expect": "reach:3",
+     "target": "ring",
+     "expect": "cut:ring:one",
      "say": {
-      "en": "Press Run once more.",
-      "hi": "एक बार और \"चलाओ\" दबाओ।"
+      "en": "Cut the ring again, now with Cutter 1.",
+      "hi": "रिंग को अब कटर 1 से दोबारा काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join",
+     "expect": "join:ok",
+     "say": {
+      "en": "Tap Join.",
+      "hi": "\"जोड़ो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "host",
+     "expect": "protein",
+     "say": {
+      "en": "Tap the bacterium to give it the ring.",
+      "hi": "रिंग देने के लिए बैक्टीरिया को दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each step depends on the one before. Multiplying the hosts is what turns one gene into a large supply of the protein.",
-      "hi": "हर स्टेप पिछले पर टिका है। होस्ट बढ़ाने से ही एक जीन से बहुत सारा प्रोटीन मिलता है।"
+      "en": "The same cutter leaves matching ends on the gene and the vector, so they join into recombinant DNA. The host then reads the gene and makes the protein.",
+      "hi": "एक ही कटर जीन और वेक्टर पर मेल खाते सिरे छोड़ता है, इसलिए वे जुड़कर रिकॉम्बिनेंट DNA बनाते हैं। फिर होस्ट जीन पढ़कर प्रोटीन बनाता है।"
      }
     },
     {
@@ -1068,37 +860,37 @@
      "items": [
       {
        "q": {
-        "en": "The gene is in a vector but never enters a cell. What is made?",
-        "hi": "जीन वेक्टर में है पर किसी कोशिका में नहीं गया। क्या बनेगा?"
+        "en": "A cutter also has a mark inside the wanted gene. What happens if it is used on both DNAs?",
+        "hi": "एक कटर का निशान चाहे हुए जीन के अंदर भी है। दोनों DNA पर उसे चलाने से क्या होगा?"
        },
        "options": [
         {
-         "en": "No insulin",
-         "hi": "कोई इंसुलिन नहीं"
+         "en": "Only part of the gene joins, so no working protein",
+         "hi": "जीन का सिर्फ़ हिस्सा जुड़ेगा, काम का प्रोटीन नहीं"
         },
         {
-         "en": "A little insulin from the vector itself",
-         "hi": "वेक्टर से थोड़ा इंसुलिन"
+         "en": "The whole gene joins as usual",
+         "hi": "पूरा जीन हमेशा की तरह जुड़ेगा"
         },
         {
-         "en": "The same amount as in a fermenter",
-         "hi": "फ़र्मेंटर जितना"
+         "en": "Nothing joins, since the ends differ",
+         "hi": "कुछ नहीं जुड़ेगा, क्योंकि सिरे अलग हैं"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Only a living host reads the gene.",
-        "hi": "जीवित होस्ट ही जीन पढ़ता है।"
+        "en": "The gene is cut in two.",
+        "hi": "जीन दो टुकड़े हो जाता है।"
        },
        "wrong": [
         "",
         {
-         "en": "A vector is only a carrier.",
-         "hi": "वेक्टर सिर्फ़ वाहक है।"
+         "en": "A cutter cuts at every mark it has.",
+         "hi": "कटर अपने हर निशान पर काटता है।"
         },
         {
-         "en": "No cells means no factory.",
-         "hi": "कोशिका नहीं तो फ़ैक्ट्री नहीं।"
+         "en": "One cutter gives matching ends.",
+         "hi": "एक ही कटर मेल खाते सिरे देता है।"
         }
        ]
       }
@@ -1107,8 +899,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Break one condition at a time and find which stage stops.",
-      "hi": "एक-एक हालत बिगाड़ो और देखो कौन सा स्टेप रुकता है।"
+      "en": "Start again, use Cutter 2 on both and see why the protein is missing.",
+      "hi": "फिर से शुरू करो, दोनों पर कटर 2 चलाओ और देखो प्रोटीन क्यों नहीं बना।"
      }
     }
    ]
