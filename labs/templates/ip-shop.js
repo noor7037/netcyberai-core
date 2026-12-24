@@ -18,6 +18,7 @@
     return { targets: [...ids.flatMap((i) => ['scan:' + i, 'ask:' + i]), 'scan:*', 'ask:*', 'save', 'off', 'again'], events: [...ids.flatMap((i) => ['scanned:' + i, 'answered:' + i]), 'saved', 'lost', 'nothing'] };
   }
   const css = `
+.ipshop > * { flex: 0 0 auto; }
 .ipshop { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .ipshop button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .ipshop button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }

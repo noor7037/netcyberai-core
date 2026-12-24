@@ -24,6 +24,7 @@
     return { targets: [...c.cases.map((x) => 'case:' + x.id), 'case:*', ...c.options.map((x) => 'pick:' + x.id), 'pick:*', 'again'], events: [...c.cases.flatMap((x) => ['opened:' + x.id, 'fits:' + x.id, 'fails:' + x.id])] };
   }
   const css = `
+.ippick > * { flex: 0 0 auto; }
 .ippick { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .ippick button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .ippick button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }

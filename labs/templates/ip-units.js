@@ -21,6 +21,7 @@
     return { targets: [...c.tasks.map((_, i) => 'task:' + i), 'task:*', 'by:mul:1024', 'by:mul:1000', 'by:mul:8', 'by:div:1024', 'by:div:8', 'by:*', 'again'], events: [...c.tasks.map((_, i) => 'picked:' + i), ...c.tasks.map((_, i) => 'reached:' + i), 'stepped', 'wrong'] };
   }
   const css = `
+.ipunits > * { flex: 0 0 auto; }
 .ipunits { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .ipunits button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .ipunits button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }

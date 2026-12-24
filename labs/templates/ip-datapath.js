@@ -36,6 +36,7 @@
     return { targets: [...Object.keys(NODES).map((n) => 'node:' + n), 'node:*', 'up:a', 'up:b', 'down:a', 'down:b', 'op:add', 'op:subtract', 'op:multiply', 'again'], events: [...Object.keys(NODES).map((n) => 'at:' + n), 'changed', 'wrong', 'done'] };
   }
   const css = `
+.ipdatapath > * { flex: 0 0 auto; }
 .ipdatapath { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .ipdatapath button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .ipdatapath button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }
