@@ -7,203 +7,265 @@
  "topics": [
   {
    "n": "2.1",
-   "title": "Where to live and who is a true friend (Chanakya's sayings)",
+   "title": "Where not to settle",
    "labs": [
-    "c11-sanskrit-khsk1-ch02-place"
+    "c11-sanskrit-khsk1-ch02-vaas"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.2",
-   "title": "The six faults a person should give up",
+   "title": "Who is a true friend?",
    "labs": [
-    "c11-sanskrit-khsk1-ch02-faults"
+    "c11-sanskrit-khsk1-ch02-bandhu"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.3",
-   "title": "Sayings on speech, silence and good company",
-   "labs": [],
-   "why_no_lab": "These are learnt best by reciting, discussing and a short story; there is nothing to build or sort."
+   "title": "Strengths, and the company you keep",
+   "labs": [
+    "c11-sanskrit-khsk1-ch02-sangati"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4",
+   "title": "Living high and giving away",
+   "labs": [
+    "c11-sanskrit-khsk1-ch02-tyaga"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.5",
+   "title": "Six faults and six joys",
+   "labs": [
+    "c11-sanskrit-khsk1-ch02-dosha"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.6",
+   "title": "The grammar of the verses",
+   "labs": [
+    "c11-sanskrit-khsk1-ch02-sandhi"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-sanskrit-khsk1-ch02-place",
+   "id": "c11-sanskrit-khsk1-ch02-vaas",
    "topic": "2.1",
-   "template": "sort",
+   "template": "shlokadrishya",
    "title": {
-    "en": "A good place to live?",
-    "hi": "रहने के लिए अच्छा स्थान?"
+    "en": "Would you settle here?",
+    "hi": "क्या यहाँ बसोगे?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "good",
-      "label": {
-       "en": "Good place to live",
-       "hi": "रहने के लिए अच्छा स्थान"
-      }
-     },
-     {
-      "id": "bad",
-      "label": {
-       "en": "Not a good place",
-       "hi": "रहने के लिए अच्छा स्थान नहीं"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "g1",
-      "text": {
-       "en": "People respect you here",
-       "hi": "यहाँ लोग तुम्हारा सम्मान करते हैं"
-      },
-      "bin": "good",
-      "why": {
-       "en": "Chanakya says: where there is respect, a person can live with a calm mind.",
-       "hi": "चाणक्य कहते हैं: जहाँ सम्मान हो, वहाँ मन शांत रहता है।"
-      }
-     },
-     {
-      "id": "g2",
-      "text": {
-       "en": "Honest work is easy to find",
-       "hi": "यहाँ ईमानदारी का काम आसानी से मिलता है"
-      },
-      "bin": "good",
-      "why": {
-       "en": "A place with a livelihood lets a family earn and live in peace.",
-       "hi": "जहाँ रोज़ी-रोटी मिले, वहाँ परिवार शांति से रह सकता है।"
-      }
-     },
-     {
-      "id": "g3",
-      "text": {
-       "en": "Relatives and friends live nearby",
-       "hi": "रिश्तेदार और मित्र पास रहते हैं"
-      },
-      "bin": "good",
-      "why": {
-       "en": "Near family and friends, help is close in good times and bad.",
-       "hi": "परिवार और मित्र पास हों तो सुख-दुःख में सहायता पास रहती है।"
-      }
-     },
-     {
-      "id": "g4",
-      "text": {
-       "en": "A good school and teachers are close by",
-       "hi": "अच्छा विद्यालय और शिक्षक पास हैं"
-      },
-      "bin": "good",
-      "why": {
-       "en": "A place with learning helps the whole family grow wiser.",
-       "hi": "जहाँ शिक्षा हो, वहाँ पूरा परिवार समझदार बनता है।"
-      }
-     },
-     {
-      "id": "b1",
-      "text": {
-       "en": "Nobody respects you here",
-       "hi": "यहाँ कोई तुम्हारा सम्मान नहीं करता"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Without respect, a person's spirit is slowly crushed.",
-       "hi": "सम्मान न मिले तो इंसान का मन धीरे-धीरे टूट जाता है।"
-      }
-     },
-     {
-      "id": "b2",
-      "text": {
-       "en": "There is no way to earn a living",
-       "hi": "कमाई का कोई साधन नहीं है"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Without a livelihood a family cannot even eat properly.",
-       "hi": "रोज़ी न हो तो परिवार भरपेट खा भी नहीं सकता।"
-      }
-     },
-     {
-      "id": "b3",
-      "text": {
-       "en": "No relative or friend lives anywhere near",
-       "hi": "कोई रिश्तेदार या मित्र आसपास नहीं रहता"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Alone in trouble, there is no one to turn to.",
-       "hi": "संकट में अकेले रह जाएँ तो किसी से सहायता नहीं मिलती।"
-      }
-     },
-     {
-      "id": "b4",
-      "text": {
-       "en": "There is no way to learn anything",
-       "hi": "कुछ सीखने का कोई साधन नहीं है"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Chanakya warns against a place with no source of learning.",
-       "hi": "चाणक्य ऐसे स्थान से बचने को कहते हैं जहाँ सीखने का कोई साधन न हो।"
-      }
-     }
-    ]
+    "scene": "vaas"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:g1",
-     "expect": "placed:g1",
+     "target": "spot:bandhu",
+     "expect": "count:1",
      "say": {
-      "en": "Tap the first card, then tap the group where it belongs.",
-      "hi": "पहला कार्ड छुओ, फिर वह समूह छुओ जिसमें वह आता है।"
+      "en": "The village is empty. Tap the home to bring in relatives.",
+      "hi": "गाँव ख़ाली है। रिश्तेदार लाने के लिए घर वाला हिस्सा दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Imagine a village with a market for your goods but no school and no one you know. Would Chanakya call it a good place to settle?",
-      "hi": "सोचो कि किसी गाँव में तुम्हारा सामान बिकने का बाज़ार है, पर कोई विद्यालय नहीं और कोई परिचित नहीं। क्या चाणक्य उसे बसने के लिए अच्छा स्थान कहेंगे?"
+      "en": "With only relatives there, does the verse forbid settling?",
+      "hi": "सिर्फ़ रिश्तेदार हों तो क्या श्लोक बसने को मना करता है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Not fully: some needs are missing",
-       "hi": "पूरी तरह नहीं: कुछ ज़रूरतें अधूरी हैं"
+       "en": "Yes, all four are needed",
+       "hi": "हाँ, चारों चाहिए"
       },
       {
        "id": "b",
-       "en": "Yes, one good thing is enough",
-       "hi": "हाँ, एक अच्छी बात ही काफ़ी है"
+       "en": "No, one of the four is present",
+       "hi": "नहीं, चार में से एक मौजूद है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "spot:vritti",
+     "expect": "count:2",
+     "say": {
+      "en": "Now open the market for work.",
+      "hi": "अब काम के लिए बाज़ार खोलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spot:vidya",
+     "expect": "count:3",
+     "say": {
+      "en": "Bring learning to the village.",
+      "hi": "गाँव में पढ़ाई लाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spot:samman",
+     "expect": "count:4",
+     "say": {
+      "en": "Add respect.",
+      "hi": "आदर भी जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "With none present the family waits outside: न वासं तत्र कारयेत्. Each thing you add makes the place more of a home.",
+      "hi": "कुछ न हो तो परिवार बाहर रुकता है: न वासं तत्र कारयेत्। हर जुड़ी चीज़ जगह को घर के क़रीब लाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "तत्र वासं न कारयेत् applies when:",
+        "hi": "तत्र वासं न कारयेत् कब लागू होता है:"
+       },
+       "options": [
+        {
+         "en": "none of the four is found",
+         "hi": "चारों में से कुछ न मिले"
+        },
+        {
+         "en": "any one of the four is missing",
+         "hi": "चारों में से कोई एक न हो"
+        },
+        {
+         "en": "only respect is missing",
+         "hi": "सिर्फ़ आदर न मिले"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Each is joined with न.",
+        "hi": "हर एक के साथ न लगा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The verse says न ... न ... न च: nothing at all.",
+         "hi": "श्लोक न ... न ... न च कहता है: कुछ भी नहीं।"
+        },
+        {
+         "en": "Respect is one of four.",
+         "hi": "आदर चार में से एक है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the places off one by one and say in Sanskrit what is now missing.",
+      "hi": "हिस्सों को एक-एक करके हटाओ और संस्कृत में बताओ कि अब क्या नहीं है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch02-bandhu",
+   "topic": "2.2",
+   "template": "shlokadrishya",
+   "title": {
+    "en": "Find the बान्धव",
+    "hi": "बान्धव को पहचानो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "scene": "bandhu"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "occ:atur",
+     "expect": "seen:atur",
+     "say": {
+      "en": "At the feast both are with you. Now look at a day of illness.",
+      "hi": "दावत में दोनों साथ हैं। अब बीमारी का दिन देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Who will be there on a famine day, if he is truly yours?",
+      "hi": "जो सचमुच अपना है, क्या वह अकाल के दिन रहेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, he stays then too",
+       "hi": "हाँ, तब भी रहेगा"
       },
       {
-       "id": "c",
-       "en": "Yes, because markets are everything",
-       "hi": "हाँ, क्योंकि बाज़ार ही सब कुछ है"
+       "id": "b",
+       "en": "No, friendship is for good days",
+       "hi": "नहीं, दोस्ती अच्छे दिनों की है"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "occ:durbhiksha",
+     "expect": "seen:durbhiksha",
      "say": {
-      "en": "Place all the other cards, then press Check.",
-      "hi": "बाकी सब कार्ड रखो, फिर जाँचो दबाओ।"
+      "en": "Choose the day of famine.",
+      "hi": "अकाल का दिन चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "occ:vyasana",
+     "expect": "seen:vyasana",
+     "say": {
+      "en": "Now the day of trouble.",
+      "hi": "अब विपत्ति का दिन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "occ:shmashan",
+     "expect": "seen:shmashan",
+     "say": {
+      "en": "And the cremation ground.",
+      "hi": "और श्मशान।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:b",
+     "expect": "right",
+     "say": {
+      "en": "You have seen the evidence. Choose who is बान्धव.",
+      "hi": "तुमने प्रमाण देख लिए। चुनो कि बान्धव कौन है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Chanakya lists four things that make a place fit to live: respect, a way to earn, relatives and friends, and a source of learning. If even one is missing, he advises thinking again before settling there. The same four are useful when you choose a school or a neighbourhood.",
-      "hi": "चाणक्य चार बातें गिनाते हैं जिनसे कोई स्थान रहने योग्य बनता है: सम्मान, कमाई का साधन, रिश्तेदार और मित्र, और सीखने का साधन। इनमें एक भी कम हो तो बसने से पहले फिर सोचने की सलाह देते हैं। विद्यालय या मोहल्ला चुनते समय भी ये चारों काम आती हैं।"
+      "en": "क came on some days only. ख stayed on every hard day, so यः तिष्ठति स बान्धवः names ख.",
+      "hi": "क कुछ ही दिनों में आया। ख हर मुश्किल दिन टिका, इसलिए यः तिष्ठति स बान्धवः ख के लिए है।"
      }
     },
     {
@@ -211,37 +273,37 @@
      "items": [
       {
        "q": {
-        "en": "Which one is NOT among the four things Chanakya lists?",
-        "hi": "चाणक्य की गिनाई चार बातों में कौन-सी नहीं है?"
+        "en": "Which day is no test of friendship in this verse?",
+        "hi": "इस श्लोक में कौन-सा दिन मित्रता की परख नहीं है?"
        },
        "options": [
         {
-         "en": "A source of learning",
-         "hi": "सीखने का साधन"
+         "en": "श्मशाने",
+         "hi": "श्मशाने"
         },
         {
-         "en": "A big shopping mall",
-         "hi": "बड़ा शॉपिंग मॉल"
+         "en": "उत्सवे",
+         "hi": "उत्सवे"
         },
         {
-         "en": "Respect from people",
-         "hi": "लोगों का सम्मान"
+         "en": "दुर्भिक्षे",
+         "hi": "दुर्भिक्षे"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "The four are respect, livelihood, relatives and friends, and learning. A mall is not one of them.",
-        "hi": "चार बातें हैं: सम्मान, रोज़ी, रिश्तेदार-मित्र और शिक्षा। मॉल उनमें नहीं है।"
+        "en": "It is not in the list.",
+        "hi": "यह सूची में नहीं।"
        },
        "wrong": [
         {
-         "en": "Learning is one of the four.",
-         "hi": "शिक्षा चारों में से एक है।"
+         "en": "It is named.",
+         "hi": "इसका नाम है।"
         },
         "",
         {
-         "en": "Respect is one of the four.",
-         "hi": "सम्मान चारों में से एक है।"
+         "en": "It is named.",
+         "hi": "इसका नाम है।"
         }
        ]
       }
@@ -250,166 +312,549 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of your own neighbourhood. Which of the four does it have most of? Which is least?",
-      "hi": "अपने मोहल्ले के बारे में सोचो। इन चारों में से सबसे अधिक क्या मिलता है? सबसे कम क्या?"
+      "en": "Visit the other days and say each one in सप्तमी.",
+      "hi": "बाक़ी दिन देखो और हर एक को सप्तमी में बोलो।"
      }
     }
    ]
   },
   {
-   "id": "c11-sanskrit-khsk1-ch02-faults",
-   "topic": "2.2",
-   "template": "match",
+   "id": "c11-sanskrit-khsk1-ch02-sangati",
+   "topic": "2.3",
+   "template": "shlokadrishya",
    "title": {
-    "en": "Six faults to give up",
-    "hi": "छोड़ने योग्य छह दोष"
+    "en": "Move it into good company",
+    "hi": "अच्छी संगति में ले जाओ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "nidra",
-      "left": {
-       "en": "निद्रा",
-       "hi": "निद्रा"
+    "scene": "sangati"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "near:other",
+     "expect": "plain:glass",
+     "say": {
+      "en": "Start with the stone. Move the glass next to it.",
+      "hi": "पत्थर से शुरू करो। काँच को उसके पास ले जाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will happen beside gold?",
+      "hi": "सोने के पास क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The gold turns dull",
+       "hi": "सोना फीका पड़ेगा"
       },
-      "right": {
-       "en": "too much sleep",
-       "hi": "अत्यधिक नींद"
-      },
-      "why": {
-       "en": "Sleeping long hours wastes the day.",
-       "hi": "बहुत देर तक सोना दिन बरबाद करता है।"
+      {
+       "id": "b",
+       "en": "The glass takes a green shine",
+       "hi": "काँच में हरी चमक आएगी"
       }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "near:good",
+     "expect": "shine:glass",
+     "say": {
+      "en": "Now move it next to the gold.",
+      "hi": "अब उसे सोने के पास ले जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "obj:learner",
+     "expect": "picked:learner",
+     "say": {
+      "en": "Change the glass for a learner.",
+      "hi": "काँच की जगह सीखने वाले को लो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "near:good",
+     "expect": "shine:learner",
+     "say": {
+      "en": "Move the learner next to the good person.",
+      "hi": "सीखने वाले को सज्जन के पास ले जाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The second half of verse 4 repeats the first with people: तथा सत्सन्निधानेन.",
+      "hi": "श्लोक 4 का दूसरा हिस्सा वही बात लोगों पर कहता है: तथा सत्सन्निधानेन।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In the simile, काञ्चन stands for:",
+        "hi": "उपमा में काञ्चन किसकी जगह है:"
+       },
+       "options": [
+        {
+         "en": "the fool",
+         "hi": "मूर्ख की"
+        },
+        {
+         "en": "the skill gained",
+         "hi": "मिली निपुणता की"
+        },
+        {
+         "en": "good people",
+         "hi": "सज्जनों की"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Gold and the good both give shine.",
+        "hi": "सोना और सज्जन दोनों चमक देते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "The fool is the glass.",
+         "hi": "मूर्ख काँच है।"
+        },
+        {
+         "en": "Skill matches the shine.",
+         "hi": "निपुणता चमक के बराबर है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Move the learner to the other side and say the line in your own words.",
+      "hi": "सीखने वाले को दूसरी तरफ़ ले जाओ और पंक्ति अपने शब्दों में कहो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch02-tyaga",
+   "topic": "2.4",
+   "template": "shlokadrishya",
+   "title": {
+    "en": "Keep it or give it?",
+    "hi": "रखो या दो?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "scene": "tyaga"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "act:keep",
+     "expect": "chose:keep",
+     "say": {
+      "en": "The wealth will surely end. First choose to keep it all.",
+      "hi": "यह धन ज़रूर ख़त्म होगा। पहले सब रख लेना चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "After three years, what will the keeper have?",
+      "hi": "तीन साल बाद रखने वाले के पास क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Nothing in place of the coins",
+       "hi": "सिक्कों के बदले कुछ नहीं"
+      },
+      {
+       "id": "b",
+       "en": "All the coins, safe",
+       "hi": "सारे सिक्के, सुरक्षित"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "year:1",
+     "say": {
+      "en": "Let a year pass.",
+      "hi": "एक साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "year:2",
+     "say": {
+      "en": "One more.",
+      "hi": "एक और।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "end:keep",
+     "say": {
+      "en": "And the third.",
+      "hi": "और तीसरा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "act:give",
+     "expect": "chose:give",
+     "say": {
+      "en": "Start again and give for others.",
+      "hi": "फिर से शुरू करो और दूसरों के लिए दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "year:1",
+     "say": {
+      "en": "Let a year pass.",
+      "hi": "एक साल बीतने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "year:2",
+     "say": {
+      "en": "Another year.",
+      "hi": "एक और साल।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time:next",
+     "expect": "end:give",
+     "say": {
+      "en": "The third year.",
+      "hi": "तीसरा साल।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The coins were going to end. Given for others, they became a well, shade and a lesson: सन्निमित्तं वरं त्यागः.",
+      "hi": "सिक्के तो जाने ही थे। दूसरों के लिए दिए तो कुआँ, छाँव और पढ़ाई बन गए: सन्निमित्तं वरं त्यागः।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "सन्निमित्तं वरं त्यागः means:",
+        "hi": "सन्निमित्तं वरं त्यागः का अर्थ है:"
+       },
+       "options": [
+        {
+         "en": "giving for a good cause is better",
+         "hi": "अच्छे काम के लिए त्याग बेहतर है"
+        },
+        {
+         "en": "a boon comes from a good man",
+         "hi": "भले आदमी से वरदान मिलता है"
+        },
+        {
+         "en": "the best man gives up his home",
+         "hi": "श्रेष्ठ आदमी घर छोड़ता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "वरम् is “better”.",
+        "hi": "वरम् यानी बेहतर।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "वरम् is not “boon” here.",
+         "hi": "यहाँ वरम् वरदान नहीं।"
+        },
+        {
+         "en": "No home is mentioned.",
+         "hi": "घर की बात नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of one thing you have that will not last, and who could use it now.",
+      "hi": "अपनी ऐसी एक चीज़ सोचो जो टिकेगी नहीं, और जिसके वह अभी काम आ सकती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch02-dosha",
+   "topic": "2.5",
+   "template": "shlokadrishya",
+   "title": {
+    "en": "Drop the loads and climb",
+    "hi": "बोझ छोड़ो और चढ़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "scene": "dosha"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "drop:nidra",
+     "expect": "dropped:1",
+     "say": {
+      "en": "Six loads hold the climber down. Give up निद्रा.",
+      "hi": "छह बोझ चढ़ने वाले को रोक रहे हैं। निद्रा छोड़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With one load gone, has the climber reached भूति?",
+      "hi": "एक बोझ छोड़ने पर क्या वह भूति तक पहुँचा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, one is enough",
+       "hi": "हाँ, एक काफ़ी है"
+      },
+      {
+       "id": "b",
+       "en": "No, five still hold him",
+       "hi": "नहीं, पाँच अब भी रोक रहे हैं"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "drop:bhaya",
+     "expect": "dropped:2",
+     "say": {
+      "en": "Give up fear.",
+      "hi": "डर छोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drop:krodha",
+     "expect": "dropped:3",
+     "say": {
+      "en": "Now anger.",
+      "hi": "अब ग़ुस्सा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drop:*",
+     "expect": "dropped:4",
+     "say": {
+      "en": "Give up one more.",
+      "hi": "एक और छोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drop:*",
+     "expect": "dropped:5",
+     "say": {
+      "en": "And one more.",
+      "hi": "और एक।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "drop:*",
+     "expect": "top",
+     "say": {
+      "en": "Drop the last one.",
+      "hi": "आख़िरी भी छोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "भूतिम् इच्छता: the person who wants to reach the flag is the one who has work to do on all six.",
+      "hi": "भूतिम् इच्छता: जिसे झंडे तक पहुँचना है, काम उसी को करना है, छहों पर।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Who must give up the six faults, by verse 7?",
+        "hi": "श्लोक 7 के हिसाब से छह दोष किसे छोड़ने हैं?"
+       },
+       "options": [
+        {
+         "en": "only a king",
+         "hi": "सिर्फ़ राजा"
+        },
+        {
+         "en": "one who wants well-being",
+         "hi": "जो कल्याण चाहता है"
+        },
+        {
+         "en": "only a student",
+         "hi": "सिर्फ़ विद्यार्थी"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "भूतिम् इच्छता.",
+        "hi": "भूतिम् इच्छता।"
+       },
+       "wrong": [
+        {
+         "en": "पुरुषेण is any person.",
+         "hi": "पुरुषेण कोई भी व्यक्ति है।"
+        },
+        "",
+        {
+         "en": "No student is named.",
+         "hi": "विद्यार्थी का नाम नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pick the one fault you meet most and plan one step against it.",
+      "hi": "जो दोष तुम्हें सबसे ज़्यादा घेरता है, उसके ख़िलाफ़ एक क़दम तय करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sanskrit-khsk1-ch02-sandhi",
+   "topic": "2.6",
+   "template": "sandhisutra",
+   "title": {
+    "en": "Which rule joins them?",
+    "hi": "कौन-सा नियम जोड़ेगा?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "a": "यः",
+      "b": "तिष्ठति"
      },
      {
-      "id": "tandra",
-      "left": {
-       "en": "तन्द्रा",
-       "hi": "तन्द्रा"
-      },
-      "right": {
-       "en": "drowsiness, a half-awake dullness",
-       "hi": "ऊँघना, आधी-जगी सुस्ती"
-      },
-      "why": {
-       "en": "Even when awake, a drowsy mind does not work well.",
-       "hi": "जागते हुए भी ऊँघता मन ठीक से काम नहीं करता।"
-      }
+      "a": "च",
+      "b": "एव"
      },
      {
-      "id": "bhaya",
-      "left": {
-       "en": "भयम्",
-       "hi": "भयम्"
-      },
-      "right": {
-       "en": "fear",
-       "hi": "डर"
-      },
-      "why": {
-       "en": "Fear stops us from trying.",
-       "hi": "डर हमें कोशिश करने से रोकता है।"
-      }
-     },
-     {
-      "id": "krodha",
-      "left": {
-       "en": "क्रोधः",
-       "hi": "क्रोधः"
-      },
-      "right": {
-       "en": "anger",
-       "hi": "गुस्सा"
-      },
-      "why": {
-       "en": "Angry words and acts are often regretted.",
-       "hi": "गुस्से में कहे और किए काम पर अक्सर पछतावा होता है।"
-      }
-     },
-     {
-      "id": "alasya",
-      "left": {
-       "en": "आलस्यम्",
-       "hi": "आलस्यम्"
-      },
-      "right": {
-       "en": "laziness",
-       "hi": "आलस"
-      },
-      "why": {
-       "en": "A lazy person puts off useful work.",
-       "hi": "आलसी आदमी ज़रूरी काम टालता रहता है।"
-      }
-     },
-     {
-      "id": "dirgha",
-      "left": {
-       "en": "दीर्घसूत्रता",
-       "hi": "दीर्घसूत्रता"
-      },
-      "right": {
-       "en": "delaying everything, slowness in doing",
-       "hi": "हर काम को लटकाना, काम में देरी"
-      },
-      "why": {
-       "en": "The word means a 'long thread': work drags on and on.",
-       "hi": "इसका अर्थ है 'लंबा धागा': काम खिंचता ही जाता है।"
-      }
+      "a": "वृत्तिः",
+      "b": "न"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:nidra",
-     "expect": "matched:nidra",
+     "target": "rule:visargaS",
+     "expect": "joined:1",
      "say": {
-      "en": "Pick the first word in the list and match it with its meaning.",
-      "hi": "सूची का पहला शब्द चुनो और उसे उसके अर्थ से मिलाओ।"
+      "en": "यः ends in a visarga and त follows. Choose विसर्ग → स्.",
+      "hi": "यः के अंत में विसर्ग है और आगे त। विसर्ग → स् चुनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Chanakya's advice is meant for a person who wants to grow. Which of these six faults do you think is most visible in a student who always says 'I will do it tomorrow'?",
-      "hi": "चाणक्य की सलाह उस व्यक्ति के लिए है जो आगे बढ़ना चाहता है। जो विद्यार्थी हमेशा कहता है 'कल कर लूँगा', उसमें इन छह दोषों में कौन-सा सबसे अधिक दिखता है?"
+      "en": "च + एव will give:",
+      "hi": "च + एव से बनेगा:"
      },
      "options": [
       {
-       "id": "dirgha",
-       "en": "दीर्घसूत्रता (delaying)",
-       "hi": "दीर्घसूत्रता (काम लटकाना)"
+       "id": "a",
+       "en": "चेव",
+       "hi": "चेव"
       },
       {
-       "id": "bhaya",
-       "en": "भयम् (fear)",
-       "hi": "भयम् (डर)"
+       "id": "b",
+       "en": "चैव",
+       "hi": "चैव"
       },
       {
-       "id": "krodha",
-       "en": "क्रोधः (anger)",
-       "hi": "क्रोधः (गुस्सा)"
+       "id": "c",
+       "en": "चाव",
+       "hi": "चाव"
       }
      ],
-     "answer": "dirgha"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "left:tandra",
-     "expect": "all-matched",
+     "target": "next",
+     "expect": "moved",
      "say": {
-      "en": "Now match all the other pairs.",
-      "hi": "अब बाकी सब जोड़ियाँ मिलाओ।"
+      "en": "Go to the next pair.",
+      "hi": "अगली जोड़ी पर जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:*",
+     "expect": "joined:2",
+     "say": {
+      "en": "Pick the rule for अ + ए.",
+      "hi": "अ + ए का नियम चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "moved",
+     "say": {
+      "en": "Next pair.",
+      "hi": "अगली जोड़ी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rule:*",
+     "expect": "joined:3",
+     "say": {
+      "en": "A visarga after इ, then न. Choose the rule.",
+      "hi": "इ के बाद विसर्ग, फिर न। नियम चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "These six are the habits that hold a person back: निद्रा, तन्द्रा, भयम्, क्रोधः, आलस्यम् and दीर्घसूत्रता. The first two are about the body's dullness, the next two about strong feelings, and the last two about not acting on time. Naming a fault is the first step to leaving it.",
-      "hi": "ये छह वे आदतें हैं जो इंसान को पीछे रखती हैं: निद्रा, तन्द्रा, भयम्, क्रोधः, आलस्यम् और दीर्घसूत्रता। पहले दो शरीर की सुस्ती के हैं, अगले दो तेज़ भावनाओं के, और अंतिम दो समय पर काम न करने के। दोष को नाम देना उसे छोड़ने का पहला कदम है।"
+      "en": "The bench worked from the two sounds at each joint and nothing else.",
+      "hi": "हर जोड़ पर सिर्फ़ दो ध्वनियों से नियम तय हुआ।"
      }
     },
     {
@@ -417,74 +862,38 @@
      "items": [
       {
        "q": {
-        "en": "A boy keeps pressing the snooze button every morning. Which fault is it?",
-        "hi": "एक लड़का रोज़ सुबह अलार्म बंद करके फिर सो जाता है। यह कौन-सा दोष है?"
+        "en": "वृत्तिः + न = ?",
+        "hi": "वृत्तिः + न = ?"
        },
        "options": [
         {
-         "en": "भयम्",
-         "hi": "भयम्"
+         "en": "वृत्तिस्न",
+         "hi": "वृत्तिस्न"
         },
         {
-         "en": "निद्रा",
-         "hi": "निद्रा"
+         "en": "वृत्तिन्न",
+         "hi": "वृत्तिन्न"
         },
         {
-         "en": "क्रोधः",
-         "hi": "क्रोधः"
+         "en": "वृत्तिर्न",
+         "hi": "वृत्तिर्न"
         }
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
-        "en": "Too much sleep is निद्रा.",
-        "hi": "ज़रूरत से ज़्यादा नींद निद्रा है।"
+        "en": "Visarga → र्.",
+        "hi": "विसर्ग → र्।"
        },
        "wrong": [
         {
-         "en": "भयम् is fear; the boy is not scared, only sleepy.",
-         "hi": "भयम् डर है; लड़का डरा हुआ नहीं, केवल नींद में है।"
-        },
-        "",
-        {
-         "en": "क्रोधः is anger, which does not fit here.",
-         "hi": "क्रोधः गुस्सा है, जो यहाँ ठीक नहीं बैठता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which word means 'delaying work for a long time'?",
-        "hi": "'काम को बहुत देर तक टालना' किस शब्द का अर्थ है?"
-       },
-       "options": [
-        {
-         "en": "दीर्घसूत्रता",
-         "hi": "दीर्घसूत्रता"
+         "en": "स् needs त or थ.",
+         "hi": "स् के लिए त या थ चाहिए।"
         },
         {
-         "en": "तन्द्रा",
-         "hi": "तन्द्रा"
+         "en": "The visarga does not become न्.",
+         "hi": "विसर्ग न् नहीं बनता।"
         },
-        {
-         "en": "भयम्",
-         "hi": "भयम्"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "दीर्घ means long, सूत्र means thread: the work is stretched like a long thread.",
-        "hi": "दीर्घ यानी लंबा, सूत्र यानी धागा: काम लंबे धागे की तरह खिंचता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "तन्द्रा is drowsiness, a dull sleepy state, not delay.",
-         "hi": "तन्द्रा ऊँघना है, यानी सुस्त नींद, देरी नहीं।"
-        },
-        {
-         "en": "भयम् is fear.",
-         "hi": "भयम् डर है।"
-        }
+        ""
        ]
       }
      ]
@@ -492,8 +901,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Choose the one fault you want to reduce this week. Write one small step you will take, in your own words.",
-      "hi": "इस सप्ताह जिस एक दोष को कम करना चाहते हो, उसे चुनो। उसके लिए अपने शब्दों में एक छोटा कदम लिखो।"
+      "en": "Split मूर्खो याति and कश्चिद् वासम् on your own.",
+      "hi": "मूर्खो याति और कश्चिद् वासम् ख़ुद खोलो।"
      }
     }
    ]
@@ -523,7 +932,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "2.2",
+   "topic": "2.5",
    "use": "Laziness and sleep",
    "shows": "A boy asleep under a blanket in the morning sun while a schoolbag and a clock stand beside the bed",
    "view": "Three-quarter overhead, bright window light",
@@ -533,7 +942,7 @@
   {
    "n": 4,
    "kind": "OBJ",
-   "topic": "2.2",
+   "topic": "2.5",
    "use": "Delaying: the long thread",
    "shows": "A long red thread unrolling from a spool across a table, tangled in a few loops",
    "view": "Top-down view, soft light, transparent background if cut out",
@@ -543,7 +952,7 @@
   {
    "n": 5,
    "kind": "SEQ",
-   "topic": "2.2",
+   "topic": "2.5",
    "use": "Anger cooling down: a glass of cloudy water settling",
    "shows": "Four frames of the same glass: water stirred with mud, then 1 minute, 5 minutes, 30 minutes later, clearing",
    "view": "Same camera, same light, side view",
@@ -553,7 +962,7 @@
   {
    "n": 6,
    "kind": "SCN",
-   "topic": "2.3",
+   "topic": "2.2",
    "use": "A true friend in trouble",
    "shows": "Two village friends, one helping the other carry a heavy load up a muddy path in the rain",
    "view": "Side view, shot from the back, dusk",
