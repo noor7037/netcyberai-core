@@ -1,0 +1,1958 @@
+{
+ "chapter_key": "u.c11.biotechnology.kebt1.ch01",
+ "class": 11,
+ "subject_id": "biotechnology",
+ "title": "Introduction to Biotechnology",
+ "source": "https://ncert.nic.in/textbook/pdf/kebt1ps.pdf",
+ "topics": [
+  {
+   "n": "1.0",
+   "title": "What is biotechnology?",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-colours"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.1",
+   "title": "Old biotechnology: fermentation",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-ferment-curve"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.1b",
+   "title": "Discoveries behind modern biotechnology",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-discovery-line"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.1c",
+   "title": "Recombinant DNA technology",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-cut-join"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.1",
+   "title": "Biotechnology in medicine and health",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-gene-bench"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.2",
+   "title": "Better crops through genes",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-crop-bench"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.2b",
+   "title": "Plants as factories, and biofuels",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-fuel-bench"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.3",
+   "title": "Food processing and a cleaner environment",
+   "labs": [
+    "c11-biotechnology-kebt1-ch01-clean-bench"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3",
+   "title": "Biotechnology in India",
+   "labs": [],
+   "why_no_lab": "This topic is dates, institutions and achievements; there is no quantity or process to change, so the diagram and worked example teach it better."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c11-biotechnology-kebt1-ch01-colours",
+   "topic": "1.0",
+   "template": "sort",
+   "title": {
+    "en": "Which colour of biotechnology?",
+    "hi": "किस रंग की बायोटेक्नोलॉजी?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "blue",
+      "label": {
+       "en": "Blue: water life",
+       "hi": "ब्लू: पानी के जीव"
+      }
+     },
+     {
+      "id": "green",
+      "label": {
+       "en": "Green: plants",
+       "hi": "ग्रीन: पौधे"
+      }
+     },
+     {
+      "id": "red",
+      "label": {
+       "en": "Red: medicine",
+       "hi": "रेड: दवा"
+      }
+     },
+     {
+      "id": "white",
+      "label": {
+       "en": "White: industry",
+       "hi": "व्हाइट: इंडस्ट्री"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "insulin",
+      "text": {
+       "en": "Insulin for patients",
+       "hi": "मरीज़ों के लिए इंसुलिन"
+      },
+      "bin": "red",
+      "why": {
+       "en": "Insulin is a medical product.",
+       "hi": "इंसुलिन दवा वाला उत्पाद है।"
+      }
+     },
+     {
+      "id": "vaccine",
+      "text": {
+       "en": "A new vaccine",
+       "hi": "एक नई वैक्सीन"
+      },
+      "bin": "red",
+      "why": {
+       "en": "Vaccines are pharmaceutical products.",
+       "hi": "वैक्सीन दवा उत्पाद है।"
+      }
+     },
+     {
+      "id": "rice",
+      "text": {
+       "en": "Rice with better nutrition",
+       "hi": "बेहतर पोषण वाला चावल"
+      },
+      "bin": "green",
+      "why": {
+       "en": "Better food plants are green biotechnology.",
+       "hi": "बेहतर खाद्य पौधे ग्रीन बायोटेक्नोलॉजी हैं।"
+      }
+     },
+     {
+      "id": "gmplant",
+      "text": {
+       "en": "A transgenic crop",
+       "hi": "ट्रांसजेनिक फ़सल"
+      },
+      "bin": "green",
+      "why": {
+       "en": "Transgenic plants with improved traits are green.",
+       "hi": "बेहतर गुणों वाले ट्रांसजेनिक पौधे ग्रीन में आते हैं।"
+      }
+     },
+     {
+      "id": "enzyme",
+      "text": {
+       "en": "Enzyme catalyst in a factory",
+       "hi": "फ़ैक्ट्री में एंज़ाइम उत्प्रेरक"
+      },
+      "bin": "white",
+      "why": {
+       "en": "Industrial processes belong to white.",
+       "hi": "इंडस्ट्री की प्रक्रियाएँ व्हाइट में आती हैं।"
+      }
+     },
+     {
+      "id": "chem",
+      "text": {
+       "en": "Cleaner way to make a chemical",
+       "hi": "केमिकल बनाने का साफ़ तरीक़ा"
+      },
+      "bin": "white",
+      "why": {
+       "en": "Eco-friendly chemical production is white.",
+       "hi": "पर्यावरण के अनुकूल केमिकल उत्पादन व्हाइट है।"
+      }
+     },
+     {
+      "id": "seafood",
+      "text": {
+       "en": "More seafood from the sea",
+       "hi": "समुद्र से ज़्यादा सीफ़ूड"
+      },
+      "bin": "blue",
+      "why": {
+       "en": "Marine organisms are blue.",
+       "hi": "समुद्री जीव ब्लू में आते हैं।"
+      }
+     },
+     {
+      "id": "water",
+      "text": {
+       "en": "Control harmful water organisms",
+       "hi": "पानी के ख़तरनाक जीवों पर काबू"
+      },
+      "bin": "blue",
+      "why": {
+       "en": "Regulating water-borne organisms is blue.",
+       "hi": "पानी वाले जीवों पर काबू ब्लू में आता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:insulin",
+     "expect": "correct:insulin",
+     "say": {
+      "en": "Tap the insulin card, then tap the basket where it belongs.",
+      "hi": "इंसुलिन वाला कार्ड दबाओ, फिर उसकी सही टोकरी।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where will \"a new vaccine\" go?",
+      "hi": "\"एक नई वैक्सीन\" किस टोकरी में जाएगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "White",
+       "hi": "व्हाइट"
+      },
+      {
+       "id": "b",
+       "en": "Red",
+       "hi": "रेड"
+      },
+      {
+       "id": "c",
+       "en": "Blue",
+       "hi": "ब्लू"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place every other card in its basket.",
+      "hi": "बाक़ी हर कार्ड को उसकी टोकरी में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each colour names an area of use. Red is medicine, green is plants and environment, white is industry and blue is water life.",
+      "hi": "हर रंग इस्तेमाल के एक क्षेत्र का नाम है। रेड दवा, ग्रीन पौधे और पर्यावरण, व्हाइट इंडस्ट्री और ब्लू पानी के जीव।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A factory uses an enzyme as a catalyst. Which colour?",
+        "hi": "फ़ैक्ट्री एंज़ाइम को उत्प्रेरक बनाती है। कौन सा रंग?"
+       },
+       "options": [
+        {
+         "en": "Red",
+         "hi": "रेड"
+        },
+        {
+         "en": "Blue",
+         "hi": "ब्लू"
+        },
+        {
+         "en": "White",
+         "hi": "व्हाइट"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Industry processes are white biotechnology.",
+        "hi": "इंडस्ट्री की प्रक्रियाएँ व्हाइट बायोटेक्नोलॉजी हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Red is medicine; this factory is improving a process.",
+         "hi": "रेड दवा है; यहाँ इंडस्ट्री की प्रक्रिया सुधर रही है।"
+        },
+        {
+         "en": "No water life is mentioned.",
+         "hi": "पानी के जीव की कोई बात नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and think of one example of your own for each basket.",
+      "hi": "फिर से शुरू करो और हर टोकरी के लिए अपना एक उदाहरण सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-ferment-curve",
+   "topic": "1.1",
+   "template": "growthcurve",
+   "title": {
+    "en": "Grow yeast in a fermenter",
+    "hi": "फ़र्मेंटर में यीस्ट बढ़ाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "While food is left and it is warm, every microbe doubles each hour; in the cold, every two hours; very high heat kills. Each new one uses 1 unit of food. This is a simple model.",
+     "hi": "जब तक खाना बाक़ी है और गुनगुना है, हर सूक्ष्मजीव हर घंटे दुगना होता है; ठंड में हर दो घंटे; बहुत तेज़ गरमी मार देती है। हर नया सूक्ष्मजीव खाने की 1 इकाई लेता है। यह एक आसान मॉडल है।"
+    },
+    "microbe": {
+     "en": "yeast",
+     "hi": "यीस्ट"
+    },
+    "food": {
+     "en": "food left",
+     "hi": "बचा खाना"
+    },
+    "foods": [
+     7,
+     15,
+     31,
+     63
+    ],
+    "start": 1
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "hour",
+     "expect": "count:8",
+     "say": {
+      "en": "Drag the time slider to 3 hours.",
+      "hi": "समय वाला स्लाइडर 3 घंटे तक खिसकाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The yeast doubled three times to 8. There are 15 units of food. How many will there be at 8 hours?",
+      "hi": "यीस्ट तीन बार दुगना होकर 8 हुआ। खाना 15 इकाई है। 8 घंटे पर कितना होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "16, because the food runs out",
+       "hi": "16, क्योंकि खाना ख़त्म हो जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "256, because it keeps doubling",
+       "hi": "256, क्योंकि दुगना होता रहेगा"
+      },
+      {
+       "id": "c",
+       "en": "8, because it stops at 3 hours",
+       "hi": "8, क्योंकि 3 घंटे पर रुक जाएगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "hour",
+     "expect": "level",
+     "say": {
+      "en": "Drag the time to 8 hours and see the curve.",
+      "hi": "समय 8 घंटे तक खिसकाओ और ग्राफ़ देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "food",
+     "expect": "count:64",
+     "say": {
+      "en": "Now put in the most food: 63.",
+      "hi": "अब सबसे ज़्यादा खाना डालो: 63।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "lid",
+     "expect": "lid:open",
+     "say": {
+      "en": "Tap the lid to open it.",
+      "hi": "ढक्कन पर टैप करके खोलो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Numbers rise by doubling and level off when the food is used. With the lid open, unwanted microbes share the food, so you get fewer of yours. That is why fermenters are kept sterile.",
+      "hi": "गिनती दुगनी होकर बढ़ती है और खाना ख़त्म होने पर थम जाती है। ढक्कन खुलने पर अनचाहे सूक्ष्मजीव खाना बाँट लेते हैं, इसलिए तुम्हारे कम बनते हैं। इसीलिए फ़र्मेंटर को स्टेराइल रखते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A fermenter has 31 units of food and starts with 1 warm yeast cell, lid closed. What is the highest number it can reach?",
+        "hi": "फ़र्मेंटर में 31 इकाई खाना है और 1 गुनगुना यीस्ट, ढक्कन बंद। ज़्यादा से ज़्यादा कितने होंगे?"
+       },
+       "options": [
+        {
+         "en": "31 cells",
+         "hi": "31 कोशिकाएँ"
+        },
+        {
+         "en": "32 cells",
+         "hi": "32 कोशिकाएँ"
+        },
+        {
+         "en": "62 cells",
+         "hi": "62 कोशिकाएँ"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "1 to start with and 31 new ones.",
+        "hi": "शुरू का 1 और 31 नए।"
+       },
+       "wrong": [
+        {
+         "en": "The first cell is still there too.",
+         "hi": "पहली कोशिका भी तो है।"
+        },
+        "",
+        {
+         "en": "Each new cell uses a whole unit of food.",
+         "hi": "हर नई कोशिका खाने की पूरी इकाई लेती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the heater to cool it, then heat it very high. Watch what the curve does.",
+      "hi": "हीटर पर टैप करके ठंडा करो, फिर बहुत गरम करो। देखो ग्राफ़ का क्या होता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-discovery-line",
+   "topic": "1.1b",
+   "template": "timeline",
+   "title": {
+    "en": "Line up the discoveries",
+    "hi": "खोजों को क्रम में लगाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "range": [
+     1550,
+     1960
+    ],
+    "task": "order",
+    "events": [
+     {
+      "id": "scope",
+      "year": 1590,
+      "label": {
+       "en": "Compound microscope",
+       "hi": "कंपाउंड माइक्रोस्कोप"
+      },
+      "detail": {
+       "en": "Janssen made one that magnified about 3× to 9×.",
+       "hi": "जानसेन ने लगभग 3× से 9× वाला बनाया।"
+      }
+     },
+     {
+      "id": "cork",
+      "year": 1665,
+      "label": {
+       "en": "Hooke names cells",
+       "hi": "हुक ने कोशिका का नाम दिया"
+      },
+      "detail": {
+       "en": "He saw small chambers in cork.",
+       "hi": "उन्होंने कॉर्क में छोटे खाने देखे।"
+      }
+     },
+     {
+      "id": "nuc",
+      "year": 1869,
+      "label": {
+       "en": "Nuclein is isolated",
+       "hi": "न्यूक्लिन अलग किया गया"
+      },
+      "detail": {
+       "en": "Miescher took it from white blood cell nuclei.",
+       "hi": "मीशर ने इसे श्वेत रक्त कोशिकाओं के केंद्रक से निकाला।"
+      }
+     },
+     {
+      "id": "chr",
+      "year": 1882,
+      "label": {
+       "en": "Flemming sees chromosomes",
+       "hi": "फ़्लेमिंग ने गुणसूत्र देखे"
+      },
+      "detail": {
+       "en": "Thread-like bodies shared between daughter cells.",
+       "hi": "धागे जैसी रचनाएँ, जो नई कोशिकाओं में बँटती हैं।"
+      }
+     },
+     {
+      "id": "helix",
+      "year": 1953,
+      "label": {
+       "en": "Double helix proposed",
+       "hi": "दोहरी कुंडली सुझाई गई"
+      },
+      "detail": {
+       "en": "Watson and Crick described DNA's shape.",
+       "hi": "वॉटसन और क्रिक ने DNA का आकार बताया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which came first: cork cells or nuclein?",
+      "hi": "पहले क्या आया: कॉर्क की कोशिकाएँ या न्यूक्लिन?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Cork cells",
+       "hi": "कॉर्क की कोशिकाएँ"
+      },
+      {
+       "id": "b",
+       "en": "Nuclein",
+       "hi": "न्यूक्लिन"
+      },
+      {
+       "id": "c",
+       "en": "Both in the same year",
+       "hi": "दोनों एक ही साल"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "event:scope",
+     "expect": "placed:scope",
+     "say": {
+      "en": "Tap the card for the earliest tool: the compound microscope.",
+      "hi": "सबसे पुराने औज़ार का कार्ड दबाओ: कंपाउंड माइक्रोस्कोप।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:cork",
+     "expect": "placed:cork",
+     "say": {
+      "en": "Next, tap the card about cells in cork.",
+      "hi": "अब कॉर्क की कोशिकाओं वाला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:nuc",
+     "expect": "placed:nuc",
+     "say": {
+      "en": "Now tap the nuclein card.",
+      "hi": "अब न्यूक्लिन वाला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:chr",
+     "expect": "placed:chr",
+     "say": {
+      "en": "Tap the chromosome card.",
+      "hi": "गुणसूत्र वाला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:helix",
+     "expect": "placed:helix",
+     "say": {
+      "en": "Finish with the double helix card.",
+      "hi": "आख़िर में दोहरी कुंडली वाला कार्ड दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "ordered",
+     "say": {
+      "en": "Press the answer button to check the order.",
+      "hi": "क्रम जाँचने के लिए जवाब वाला बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Seeing came first, with the microscope and cork cells. Then chemistry of the nucleus and chromosomes. The shape of DNA came in 1953.",
+      "hi": "पहले देखना आया: सूक्ष्मदर्शी और कॉर्क की कोशिकाएँ। फिर केंद्रक की केमिस्ट्री और गुणसूत्र। DNA का आकार 1953 में पता चला।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How long after 1869 was the double helix proposed?",
+        "hi": "1869 के कितने साल बाद दोहरी कुंडली सुझाई गई?"
+       },
+       "options": [
+        {
+         "en": "71 years",
+         "hi": "71 साल"
+        },
+        {
+         "en": "84 years",
+         "hi": "84 साल"
+        },
+        {
+         "en": "63 years",
+         "hi": "63 साल"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "1953 − 1869 = 84 years.",
+        "hi": "1953 − 1869 = 84 साल।"
+       },
+       "wrong": [
+        {
+         "en": "That is from 1882 to 1953.",
+         "hi": "वह 1882 से 1953 तक है।"
+        },
+        "",
+        {
+         "en": "That is not the difference of these two years.",
+         "hi": "यह इन दो सालों का अंतर नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and cover the dates: can you still order them?",
+      "hi": "फिर से शुरू करो और साल ढककर देखो: क्या अब भी क्रम लगा पाते हो?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-cut-join",
+   "topic": "1.1c",
+   "template": "cutjoin",
+   "title": {
+    "en": "Cut the insulin gene and join it",
+    "hi": "इंसुलिन का जीन काटो और जोड़ो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "A cutting enzyme cuts only at its own marks. Two pieces join only if their cut ends have the same shape.",
+     "hi": "काटने वाला एंज़ाइम सिर्फ़ अपने निशान पर काटता है। दो टुकड़े तभी जुड़ते हैं जब उनके कटे सिरों का आकार एक जैसा हो।"
+    },
+    "strand": {
+     "en": "Human DNA with the insulin gene",
+     "hi": "इंसुलिन के जीन वाला इंसानी DNA"
+    },
+    "gene": {
+     "from": 38,
+     "to": 66,
+     "label": {
+      "en": "insulin gene",
+      "hi": "इंसुलिन का जीन"
+     }
+    },
+    "ring": {
+     "en": "vector",
+     "hi": "वेक्टर"
+    },
+    "host": {
+     "en": "E. coli",
+     "hi": "बैक्टीरिया E. coli"
+    },
+    "product": {
+     "en": "insulin",
+     "hi": "इंसुलिन"
+    },
+    "cutters": [
+     {
+      "id": "one",
+      "label": {
+       "en": "Cutter 1",
+       "hi": "कटर 1"
+      },
+      "end": "step",
+      "sites": [
+       28,
+       76
+      ]
+     },
+     {
+      "id": "two",
+      "label": {
+       "en": "Cutter 2",
+       "hi": "कटर 2"
+      },
+      "end": "slant",
+      "sites": [
+       14,
+       52
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "tool:two",
+     "expect": "tool:two",
+     "say": {
+      "en": "Tap Cutter 2.",
+      "hi": "कटर 2 को दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "ring",
+     "expect": "cut:ring:two",
+     "say": {
+      "en": "Tap the ring (the vector) to cut it.",
+      "hi": "काटने के लिए रिंग (वेक्टर) दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now cut the DNA strand with Cutter 1. Will the gene join into this ring?",
+      "hi": "अब DNA की लड़ी को कटर 1 से काटो। क्या जीन इस रिंग में जुड़ेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, any cut DNA joins",
+       "hi": "हाँ, कोई भी कटा DNA जुड़ जाता है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, but only half of it",
+       "hi": "हाँ, पर सिर्फ़ आधा"
+      },
+      {
+       "id": "c",
+       "en": "No, the end shapes differ",
+       "hi": "नहीं, सिरों का आकार अलग है"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "tool:one",
+     "expect": "tool:one",
+     "say": {
+      "en": "Try it: tap Cutter 1.",
+      "hi": "आज़माओ: कटर 1 दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "strand",
+     "expect": "cut:strand:one",
+     "say": {
+      "en": "Tap the DNA strand.",
+      "hi": "DNA की लड़ी दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join",
+     "expect": "join:mismatch",
+     "say": {
+      "en": "Tap Join.",
+      "hi": "\"जोड़ो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "ring",
+     "expect": "cut:ring:one",
+     "say": {
+      "en": "Cut the ring again, now with Cutter 1.",
+      "hi": "रिंग को अब कटर 1 से दोबारा काटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join",
+     "expect": "join:ok",
+     "say": {
+      "en": "Tap Join.",
+      "hi": "\"जोड़ो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "host",
+     "expect": "protein",
+     "say": {
+      "en": "Tap the bacterium to give it the ring.",
+      "hi": "रिंग देने के लिए बैक्टीरिया को दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The same cutter leaves matching ends on the gene and the vector, so they join into recombinant DNA. The host then reads the gene and makes the protein.",
+      "hi": "एक ही कटर जीन और वेक्टर पर मेल खाते सिरे छोड़ता है, इसलिए वे जुड़कर रिकॉम्बिनेंट DNA बनाते हैं। फिर होस्ट जीन पढ़कर प्रोटीन बनाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A cutter also has a mark inside the wanted gene. What happens if it is used on both DNAs?",
+        "hi": "एक कटर का निशान चाहे हुए जीन के अंदर भी है। दोनों DNA पर उसे चलाने से क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "Only part of the gene joins, so no working protein",
+         "hi": "जीन का सिर्फ़ हिस्सा जुड़ेगा, काम का प्रोटीन नहीं"
+        },
+        {
+         "en": "The whole gene joins as usual",
+         "hi": "पूरा जीन हमेशा की तरह जुड़ेगा"
+        },
+        {
+         "en": "Nothing joins, since the ends differ",
+         "hi": "कुछ नहीं जुड़ेगा, क्योंकि सिरे अलग हैं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The gene is cut in two.",
+        "hi": "जीन दो टुकड़े हो जाता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A cutter cuts at every mark it has.",
+         "hi": "कटर अपने हर निशान पर काटता है।"
+        },
+        {
+         "en": "One cutter gives matching ends.",
+         "hi": "एक ही कटर मेल खाते सिरे देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again, use Cutter 2 on both and see why the protein is missing.",
+      "hi": "फिर से शुरू करो, दोनों पर कटर 2 चलाओ और देखो प्रोटीन क्यों नहीं बना।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-gene-bench",
+   "topic": "1.2.1",
+   "template": "chainbench",
+   "title": {
+    "en": "Can the body make the enzyme?",
+    "hi": "क्या शरीर एंज़ाइम बना पाएगा?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "Gene therapy helps only when a working copy of the gene is delivered into the patient's own cells.",
+     "hi": "जीन थेरेपी तभी मदद करती है जब जीन की सही कॉपी मरीज़ की अपनी कोशिकाओं में पहुँचे।"
+    },
+    "controls": [
+     {
+      "id": "send",
+      "label": {
+       "en": "What do you do?",
+       "hi": "क्या करोगे?"
+      },
+      "start": "test",
+      "options": [
+       {
+        "id": "good",
+        "label": {
+         "en": "Deliver a working ADA gene",
+         "hi": "सही ADA जीन पहुँचाओ"
+        }
+       },
+       {
+        "id": "bad",
+        "label": {
+         "en": "Deliver the faulty gene",
+         "hi": "ख़राब जीन पहुँचाओ"
+        }
+       },
+       {
+        "id": "test",
+        "label": {
+         "en": "Only run a genetic test",
+         "hi": "सिर्फ़ जेनेटिक टेस्ट करो"
+        }
+       }
+      ]
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "Where does it go?",
+       "hi": "कहाँ?"
+      },
+      "start": "patient",
+      "options": [
+       {
+        "id": "patient",
+        "label": {
+         "en": "Patient's cells",
+         "hi": "मरीज़ की कोशिकाएँ"
+        }
+       },
+       {
+        "id": "tank",
+        "label": {
+         "en": "Bacteria in a tank",
+         "hi": "टंकी के बैक्टीरिया"
+        }
+       }
+      ]
+     }
+    ],
+    "stages": [
+     {
+      "id": "enter",
+      "label": {
+       "en": "A gene enters the patient's cells",
+       "hi": "जीन मरीज़ की कोशिकाओं में पहुँचा"
+      },
+      "when": [
+       {
+        "send": "good",
+        "where": "patient"
+       },
+       {
+        "send": "bad",
+        "where": "patient"
+       }
+      ],
+      "ok": {
+       "en": "A gene is now inside the patient's cells.",
+       "hi": "जीन अब मरीज़ की कोशिकाओं के अंदर है।"
+      },
+      "stop": {
+       "en": "Nothing has been added to the patient's cells.",
+       "hi": "मरीज़ की कोशिकाओं में कुछ नहीं जोड़ा गया।"
+      }
+     },
+     {
+      "id": "make",
+      "label": {
+       "en": "The cells make the missing enzyme",
+       "hi": "कोशिकाएँ छूटा एंज़ाइम बनाती हैं"
+      },
+      "when": [
+       {
+        "send": "good"
+       }
+      ],
+      "ok": {
+       "en": "The working gene does the job of the faulty one, so the enzyme is made.",
+       "hi": "सही जीन ख़राब वाले का काम करता है, इसलिए एंज़ाइम बनता है।"
+      },
+      "stop": {
+       "en": "The faulty gene cannot build a working enzyme.",
+       "hi": "ख़राब जीन से काम करने वाला एंज़ाइम नहीं बनता।"
+      }
+     }
+    ],
+    "notes": [
+     {
+      "when": {
+       "send": "test"
+      },
+      "text": {
+       "en": "A test finds the fault but gives nothing to the cells.",
+       "hi": "टेस्ट गड़बड़ी पता करता है, पर कोशिकाओं को कुछ देता नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:0",
+     "say": {
+      "en": "Run it with only a genetic test.",
+      "hi": "सिर्फ़ जेनेटिक टेस्ट के साथ \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What if a working gene goes into the patient's cells?",
+      "hi": "अगर सही जीन मरीज़ की कोशिकाओं में जाए तो?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The test result changes the gene",
+       "hi": "टेस्ट का रिज़ल्ट जीन बदल देगा"
+      },
+      {
+       "id": "b",
+       "en": "The gene stays in the tank",
+       "hi": "जीन टंकी में ही रहेगा"
+      },
+      {
+       "id": "c",
+       "en": "The cells can make the enzyme",
+       "hi": "कोशिकाएँ एंज़ाइम बना पाएँगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "opt:send:good",
+     "expect": "set:send:good",
+     "say": {
+      "en": "Choose the working gene.",
+      "hi": "सही जीन चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:2",
+     "say": {
+      "en": "Press Run again.",
+      "hi": "फिर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A test only informs. Therapy delivers a working gene into the patient's cells, which then make the enzyme themselves.",
+      "hi": "टेस्ट सिर्फ़ जानकारी देता है। थेरेपी सही जीन मरीज़ की कोशिकाओं में पहुँचाती है, फिर वे ख़ुद एंज़ाइम बनाती हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A working gene is put into bacteria in a tank, not into the patient. What is this?",
+        "hi": "सही जीन मरीज़ में नहीं, टंकी के बैक्टीरिया में डाला गया। यह क्या है?"
+       },
+       "options": [
+        {
+         "en": "Making a protein in a host, not gene therapy",
+         "hi": "होस्ट में प्रोटीन बनाना, जीन थेरेपी नहीं"
+        },
+        {
+         "en": "Gene therapy, because a gene moved",
+         "hi": "जीन थेरेपी, क्योंकि जीन हिला"
+        },
+        {
+         "en": "Genetic testing of the patient",
+         "hi": "मरीज़ की जेनेटिक टेस्टिंग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The patient's cells are unchanged.",
+        "hi": "मरीज़ की कोशिकाएँ वैसी ही रहती हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Therapy puts the gene into the patient.",
+         "hi": "थेरेपी जीन को मरीज़ में डालती है।"
+        },
+        {
+         "en": "Nothing is being checked.",
+         "hi": "कुछ जाँचा नहीं जा रहा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the faulty gene and the tank, and read why each stops.",
+      "hi": "ख़राब जीन और टंकी आज़माओ, और पढ़ो कि हर बार क्यों रुका।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-crop-bench",
+   "topic": "1.2.2",
+   "template": "chainbench",
+   "title": {
+    "en": "Protect the crop",
+    "hi": "फ़सल को बचाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "A transgenic crop is protected only when its added gene fits the problem. A herbicide-tolerant crop also needs the herbicide to be sprayed.",
+     "hi": "ट्रांसजेनिक फ़सल तभी बचती है जब जोड़ा गया जीन उस समस्या के लिए हो। खरपतवारनाशक सहने वाली फ़सल को छिड़काव भी चाहिए।"
+    },
+    "controls": [
+     {
+      "id": "gene",
+      "label": {
+       "en": "Gene added to the crop",
+       "hi": "फ़सल में जोड़ा जीन"
+      },
+      "start": "none",
+      "options": [
+       {
+        "id": "none",
+        "label": {
+         "en": "No added gene",
+         "hi": "कोई जीन नहीं"
+        }
+       },
+       {
+        "id": "bt",
+        "label": {
+         "en": "Bt toxin gene",
+         "hi": "Bt टॉक्सिन जीन"
+        }
+       },
+       {
+        "id": "coat",
+        "label": {
+         "en": "Virus coat protein gene",
+         "hi": "वायरस कोट प्रोटीन जीन"
+        }
+       },
+       {
+        "id": "gly",
+        "label": {
+         "en": "Glyphosate tolerance",
+         "hi": "glyphosate सहने का गुण"
+        }
+       }
+      ]
+     },
+     {
+      "id": "problem",
+      "label": {
+       "en": "Problem in the field",
+       "hi": "खेत की समस्या"
+      },
+      "start": "worm",
+      "options": [
+       {
+        "id": "worm",
+        "label": {
+         "en": "Bollworm larvae",
+         "hi": "बॉलवर्म के लार्वा"
+        }
+       },
+       {
+        "id": "virus",
+        "label": {
+         "en": "A virus",
+         "hi": "एक वायरस"
+        }
+       },
+       {
+        "id": "weed",
+        "label": {
+         "en": "Weeds",
+         "hi": "खरपतवार"
+        }
+       }
+      ]
+     },
+     {
+      "id": "spray",
+      "label": {
+       "en": "Glyphosate spray",
+       "hi": "glyphosate छिड़काव"
+      },
+      "start": "no",
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No spray",
+         "hi": "छिड़काव नहीं"
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Spray",
+         "hi": "छिड़को"
+        }
+       }
+      ]
+     }
+    ],
+    "stages": [
+     {
+      "id": "fit",
+      "label": {
+       "en": "The added gene fits the problem",
+       "hi": "जीन समस्या से मेल खाता है"
+      },
+      "when": [
+       {
+        "gene": "bt",
+        "problem": "worm"
+       },
+       {
+        "gene": "coat",
+        "problem": "virus"
+       },
+       {
+        "gene": "gly",
+        "problem": "weed"
+       }
+      ],
+      "ok": {
+       "en": "The gene is aimed at exactly this problem.",
+       "hi": "जीन ठीक इसी समस्या के लिए है।"
+      },
+      "stop": {
+       "en": "This crop has no gene against this problem.",
+       "hi": "इस फ़सल में इस समस्या के ख़िलाफ़ कोई जीन नहीं।"
+      }
+     },
+     {
+      "id": "done",
+      "label": {
+       "en": "The problem is stopped",
+       "hi": "समस्या रुक गई"
+      },
+      "when": [
+       {
+        "gene": "bt"
+       },
+       {
+        "gene": "coat"
+       },
+       {
+        "gene": "gly",
+        "spray": "yes"
+       }
+      ],
+      "ok": {
+       "en": "The crop is protected.",
+       "hi": "फ़सल सुरक्षित है।"
+      },
+      "stop": {
+       "en": "The crop could stand the herbicide, but nothing was sprayed, so the weeds are still there.",
+       "hi": "फ़सल खरपतवारनाशक सह लेती, पर छिड़का ही नहीं, इसलिए खरपतवार वहीं हैं।"
+      }
+     }
+    ],
+    "notes": [
+     {
+      "when": {
+       "gene": "none",
+       "spray": "yes"
+      },
+      "text": {
+       "en": "Sprayed glyphosate would harm this ordinary crop along with the weeds.",
+       "hi": "छिड़का glyphosate खरपतवार के साथ इस आम फ़सल को भी नुकसान करेगा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "opt:gene:gly",
+     "expect": "set:gene:gly",
+     "say": {
+      "en": "Choose \"Glyphosate tolerance\".",
+      "hi": "\"glyphosate सहने का गुण\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:problem:weed",
+     "expect": "set:problem:weed",
+     "say": {
+      "en": "Choose \"Weeds\".",
+      "hi": "\"खरपतवार\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:1",
+     "say": {
+      "en": "Press Run without spraying.",
+      "hi": "बिना छिड़काव \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now spray glyphosate on this crop. What happens?",
+      "hi": "अब इस फ़सल पर glyphosate छिड़को। क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The crop dies with the weeds",
+       "hi": "फ़सल भी खरपतवार के साथ मरेगी"
+      },
+      {
+       "id": "b",
+       "en": "Weeds die and the crop survives",
+       "hi": "खरपतवार मरेंगे और फ़सल बचेगी"
+      },
+      {
+       "id": "c",
+       "en": "Nothing dies because of the gene",
+       "hi": "जीन की वजह से कुछ नहीं मरेगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "opt:spray:yes",
+     "expect": "set:spray:yes",
+     "say": {
+      "en": "Choose \"Spray\".",
+      "hi": "\"छिड़को\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:2",
+     "say": {
+      "en": "Press Run again.",
+      "hi": "फिर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Tolerance does not kill weeds by itself. It lets the farmer spray glyphosate, which removes weeds while the crop survives.",
+      "hi": "सहने का गुण अपने-आप खरपतवार नहीं मारता। उससे किसान glyphosate छिड़क सकता है, जिससे खरपतवार हटते हैं और फ़सल बचती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Bt cotton faces a virus. What happens?",
+        "hi": "Bt कपास पर वायरस का हमला हो तो?"
+       },
+       "options": [
+        {
+         "en": "The Bt toxin kills the virus",
+         "hi": "Bt टॉक्सिन वायरस को मारता है"
+        },
+        {
+         "en": "Any GM crop resists everything",
+         "hi": "हर GM फ़सल हर चीज़ से बचती है"
+        },
+        {
+         "en": "The Bt gene does not protect against it",
+         "hi": "Bt जीन इससे नहीं बचाता"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Bt toxin acts on certain insect larvae.",
+        "hi": "Bt टॉक्सिन कुछ कीट-लार्वा पर असर करता है।"
+       },
+       "wrong": [
+        {
+         "en": "The toxin is an insect poison, not an antiviral.",
+         "hi": "टॉक्सिन कीटों के लिए है, वायरस के लिए नहीं।"
+        },
+        {
+         "en": "Each added gene gives one particular trait.",
+         "hi": "हर जोड़ा जीन एक ख़ास गुण देता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the gene that fits each of the three problems.",
+      "hi": "तीनों समस्याओं के लिए सही जीन ढूँढो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-fuel-bench",
+   "topic": "1.2.2b",
+   "template": "chainbench",
+   "title": {
+    "en": "Make a biofuel",
+    "hi": "बायोफ़्यूल बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "Sugar or starch becomes ethanol by fermentation, which needs living microbes. Oils and fats become biodiesel by trans-esterification.",
+     "hi": "चीनी या स्टार्च किण्वन से एथेनॉल बनता है, जिसके लिए जीवित सूक्ष्मजीव चाहिए। तेल और चर्बी trans-esterification से बायोडीज़ल बनते हैं।"
+    },
+    "controls": [
+     {
+      "id": "raw",
+      "label": {
+       "en": "Raw material",
+       "hi": "कच्चा माल"
+      },
+      "start": "oil",
+      "options": [
+       {
+        "id": "sugar",
+        "label": {
+         "en": "Sweet sorghum juice",
+         "hi": "स्वीट सॉरघम का रस"
+        }
+       },
+       {
+        "id": "oil",
+        "label": {
+         "en": "Vegetable oil",
+         "hi": "वनस्पति तेल"
+        }
+       }
+      ]
+     },
+     {
+      "id": "proc",
+      "label": {
+       "en": "Process",
+       "hi": "प्रक्रिया"
+      },
+      "start": "ferm",
+      "options": [
+       {
+        "id": "ferm",
+        "label": {
+         "en": "Fermentation",
+         "hi": "किण्वन"
+        }
+       },
+       {
+        "id": "trans",
+        "label": {
+         "en": "Trans-esterification",
+         "hi": "ट्रांस-एस्टरीफ़िकेशन"
+        }
+       }
+      ]
+     },
+     {
+      "id": "mic",
+      "label": {
+       "en": "Microbes",
+       "hi": "सूक्ष्मजीव"
+      },
+      "start": "yes",
+      "options": [
+       {
+        "id": "yes",
+        "label": {
+         "en": "Living microbes added",
+         "hi": "जीवित सूक्ष्मजीव डाले"
+        }
+       },
+       {
+        "id": "no",
+        "label": {
+         "en": "None",
+         "hi": "कोई नहीं"
+        }
+       }
+      ]
+     }
+    ],
+    "stages": [
+     {
+      "id": "match",
+      "label": {
+       "en": "Process suits the material",
+       "hi": "प्रक्रिया कच्चे माल के लिए सही"
+      },
+      "when": [
+       {
+        "raw": "sugar",
+        "proc": "ferm"
+       },
+       {
+        "raw": "oil",
+        "proc": "trans"
+       }
+      ],
+      "ok": {
+       "en": "The material and process fit.",
+       "hi": "कच्चा माल और प्रक्रिया मेल खाते हैं।"
+      },
+      "stop": {
+       "en": "This material is not turned into fuel by this process here.",
+       "hi": "इस कच्चे माल से इस प्रक्रिया से यहाँ ईंधन नहीं बनता।"
+      }
+     },
+     {
+      "id": "fuel",
+      "label": {
+       "en": "Liquid biofuel comes out",
+       "hi": "तरल बायोफ़्यूल बना"
+      },
+      "when": [
+       {
+        "raw": "oil"
+       },
+       {
+        "mic": "yes"
+       }
+      ],
+      "ok": {
+       "en": "You have a liquid biofuel: ethanol from juice, or biodiesel from oil.",
+       "hi": "तरल बायोफ़्यूल मिल गया: रस से एथेनॉल, या तेल से बायोडीज़ल।"
+      },
+      "stop": {
+       "en": "Fermentation is done by microbes. Without them the juice does not become ethanol.",
+       "hi": "किण्वन सूक्ष्मजीव करते हैं। उनके बिना रस से एथेनॉल नहीं बनता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:0",
+     "say": {
+      "en": "Press Run with vegetable oil and fermentation.",
+      "hi": "वनस्पति तेल और किण्वन पर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which process turns vegetable oil into fuel?",
+      "hi": "वनस्पति तेल से ईंधन किस प्रक्रिया से बनता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Fermentation by yeast",
+       "hi": "यीस्ट से किण्वन"
+      },
+      {
+       "id": "b",
+       "en": "Trans-esterification",
+       "hi": "ट्रांस-एस्टरीफ़िकेशन"
+      },
+      {
+       "id": "c",
+       "en": "Plant tissue culture",
+       "hi": "पादप ऊतक संवर्धन"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "opt:proc:trans",
+     "expect": "set:proc:trans",
+     "say": {
+      "en": "Choose \"Trans-esterification\".",
+      "hi": "\"trans-esterification\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:2",
+     "say": {
+      "en": "Press Run again.",
+      "hi": "फिर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Oil and fats need trans-esterification to give biodiesel. Sugar and starch need microbes to ferment them into ethanol.",
+      "hi": "तेल और चर्बी से बायोडीज़ल के लिए trans-esterification चाहिए। चीनी-स्टार्च से एथेनॉल के लिए सूक्ष्मजीवों का किण्वन चाहिए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Sorghum juice is kept with no microbes. Is ethanol formed by fermentation?",
+        "hi": "सॉरघम का रस बिना सूक्ष्मजीव रखा गया। क्या किण्वन से एथेनॉल बनेगा?"
+       },
+       "options": [
+        {
+         "en": "Yes: sugar turns into ethanol by itself",
+         "hi": "हाँ: चीनी अपने-आप एथेनॉल बन जाती है"
+        },
+        {
+         "en": "Yes: it becomes biodiesel",
+         "hi": "हाँ: बायोडीज़ल बन जाएगा"
+        },
+        {
+         "en": "No: fermentation needs microbes",
+         "hi": "नहीं: किण्वन को सूक्ष्मजीव चाहिए"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Fermentation is a microbial process.",
+        "hi": "किण्वन सूक्ष्मजीवों की क्रिया है।"
+       },
+       "wrong": [
+        {
+         "en": "Something must do the converting.",
+         "hi": "बदलने वाला कोई चाहिए।"
+        },
+        {
+         "en": "Biodiesel comes from oils and fats.",
+         "hi": "बायोडीज़ल तेल-चर्बी से बनता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Switch the juice to fermentation and remove the microbes to see where it stops.",
+      "hi": "रस पर किण्वन लगाओ, सूक्ष्मजीव हटाओ और देखो कहाँ रुकता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch01-clean-bench",
+   "topic": "1.2.3",
+   "template": "chainbench",
+   "title": {
+    "en": "Clean the pollution",
+    "hi": "प्रदूषण साफ़ करो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "A helper acts only on the pollutant it is suited to. Some helpers only report it; others break it down or take it out.",
+     "hi": "हर सहायक अपने लायक़ प्रदूषक पर ही काम करता है। कुछ सिर्फ़ ख़बर देते हैं; कुछ उसे तोड़ते या निकालते हैं।"
+    },
+    "controls": [
+     {
+      "id": "poll",
+      "label": {
+       "en": "Pollutant",
+       "hi": "प्रदूषक"
+      },
+      "start": "mercury",
+      "options": [
+       {
+        "id": "mercury",
+        "label": {
+         "en": "Mercury",
+         "hi": "पारा"
+        }
+       },
+       {
+        "id": "pcb",
+        "label": {
+         "en": "PCB",
+         "hi": "पीसीबी (PCB)"
+        }
+       },
+       {
+        "id": "lead",
+        "label": {
+         "en": "Lead",
+         "hi": "लेड"
+        }
+       }
+      ]
+     },
+     {
+      "id": "helper",
+      "label": {
+       "en": "Helper",
+       "hi": "सहायक"
+      },
+      "start": "lux",
+      "options": [
+       {
+        "id": "lux",
+        "label": {
+         "en": "E. coli with lux gene",
+         "hi": "lux जीन वाला E. coli"
+        }
+       },
+       {
+        "id": "bph",
+        "label": {
+         "en": "E. coli with biphenyl dioxygenase",
+         "hi": "biphenyl dioxygenase वाला E. coli"
+        }
+       },
+       {
+        "id": "sun",
+        "label": {
+         "en": "Sunflower or Brassica",
+         "hi": "सूरजमुखी या Brassica"
+        }
+       }
+      ]
+     }
+    ],
+    "stages": [
+     {
+      "id": "see",
+      "label": {
+       "en": "The helper responds to it",
+       "hi": "सहायक उस पर असर दिखाता है"
+      },
+      "when": [
+       {
+        "poll": "mercury",
+        "helper": "lux"
+       },
+       {
+        "poll": "pcb",
+        "helper": "bph"
+       },
+       {
+        "poll": "mercury",
+        "helper": "sun"
+       },
+       {
+        "poll": "lead",
+        "helper": "sun"
+       }
+      ],
+      "ok": {
+       "en": "This helper is suited to this pollutant.",
+       "hi": "यह सहायक इस प्रदूषक के लिए है।"
+      },
+      "stop": {
+       "en": "This helper is not suited to this pollutant.",
+       "hi": "यह सहायक इस प्रदूषक के लिए नहीं है।"
+      }
+     },
+     {
+      "id": "gone",
+      "label": {
+       "en": "Pollutant is broken down or taken out",
+       "hi": "प्रदूषक टूटा या निकला"
+      },
+      "when": [
+       {
+        "helper": "bph"
+       },
+       {
+        "helper": "sun"
+       }
+      ],
+      "ok": {
+       "en": "The pollutant has been removed from the surroundings: broken down, or stored in the plant.",
+       "hi": "प्रदूषक माहौल से हट गया: टूट गया, या पौधे में जमा हो गया।"
+      },
+      "stop": {
+       "en": "It only signals that mercury is there. The mercury is still in the water.",
+       "hi": "यह सिर्फ़ बताता है कि पारा है। पारा पानी में ही है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:1",
+     "say": {
+      "en": "Press Run with mercury and the lux bacterium.",
+      "hi": "पारा और lux वाले बैक्टीरिया पर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now try sunflower on mercury. What happens?",
+      "hi": "अब पारे पर सूरजमुखी आज़माओ। क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It takes the mercury into the plant",
+       "hi": "पारा पौधे में चला जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "It only glows to report mercury",
+       "hi": "यह सिर्फ़ चमककर पारा बताएगा"
+      },
+      {
+       "id": "c",
+       "en": "It turns mercury into lead",
+       "hi": "पारे को लेड बना देगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "opt:helper:sun",
+     "expect": "set:helper:sun",
+     "say": {
+      "en": "Choose \"Sunflower or Brassica\".",
+      "hi": "\"सूरजमुखी या Brassica\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "reach:2",
+     "say": {
+      "en": "Press Run again.",
+      "hi": "फिर \"चलाओ\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A biosensor tells you the pollutant is there. Hyper-accumulator plants take heavy metals up, and a bacterium with the right enzyme gene breaks PCBs down.",
+      "hi": "बायोसेंसर बताता है कि प्रदूषक है। हाइपर-एक्युमुलेटर पौधे भारी धातुएँ सोखते हैं, और सही एंज़ाइम जीन वाला बैक्टीरिया PCB तोड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A farmer wants to remove lead from soil. Which helper fits?",
+        "hi": "किसान मिट्टी से लेड हटाना चाहता है। कौन सा सहायक ठीक है?"
+       },
+       "options": [
+        {
+         "en": "A lux biosensor",
+         "hi": "lux बायोसेंसर"
+        },
+        {
+         "en": "A hyper-accumulator plant",
+         "hi": "हाइपर-एक्युमुलेटर पौधा"
+        },
+        {
+         "en": "The PCB-degrading bacterium",
+         "hi": "PCB तोड़ने वाला बैक्टीरिया"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It takes the metal up into its cells.",
+        "hi": "वह धातु को अपनी कोशिकाओं में सोख लेता है।"
+       },
+       "wrong": [
+        {
+         "en": "It was for detecting mercury, and removes nothing.",
+         "hi": "वह पारा पकड़ने के लिए है और कुछ हटाता नहीं।"
+        },
+        "",
+        {
+         "en": "Its enzyme acts on PCBs, not metals.",
+         "hi": "उसका एंज़ाइम PCB पर काम करता है, धातु पर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try all nine pairs and notice which only report.",
+      "hi": "नौ के नौ जोड़े आज़माओ और देखो कौन सिर्फ़ ख़बर देता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
