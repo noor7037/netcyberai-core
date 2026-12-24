@@ -26,6 +26,7 @@
   const keys = (c) => ({ targets: ['survey', ...(c.causes || []).map((x) => 'policy:' + x.id), 'reset'], events: ['surveyed', 'collected', ...(c.causes || []).map((x) => 'tried:' + x.id), 'best'] });
   const css = `
 .causx { display: flex; flex-direction: column; gap: 8px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.causx > * { flex: 0 0 auto; }
 .causx button { min-height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
 .causx button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }
 .causx-h { margin: 0; font-weight: 800; }

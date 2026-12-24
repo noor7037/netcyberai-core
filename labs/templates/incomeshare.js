@@ -20,6 +20,7 @@
   const keys = () => ({ targets: [...F.flatMap((k) => ['up:' + k, 'down:' + k]), 'reset'], events: ['changed', 'loss'] });
   const css = `
 .incx { display: flex; flex-direction: column; gap: 8px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.incx > * { flex: 0 0 auto; }
 .incx button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
 .incx .incx-reset { font-size: 15px; padding: 0 16px; align-self: flex-start; }
 .incx-row { display: grid; grid-template-columns: 1fr 44px 74px 44px; gap: 6px; align-items: center; font-weight: 700; }

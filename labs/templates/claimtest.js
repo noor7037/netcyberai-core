@@ -25,6 +25,7 @@
   }
   const css = `
 .clmx { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.clmx > * { flex: 0 0 auto; }
 .clmx button { min-height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .clmx button[aria-pressed="true"] { border-color: #0369A1; background: #E3EEF9; color: #1C1B1A; }
 .clmx-h { margin: 0; font-weight: 800; font-size: 17px; }

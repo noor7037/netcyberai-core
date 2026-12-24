@@ -20,6 +20,7 @@
   const keys = () => ({ targets: ['average:height', 'average:depth', 'walk', 'say:safe', 'say:unsafe', 'reset'], events: ['avg:height', 'avg:depth', 'stepped', 'crossed', 'verdict:right', 'verdict:wrong'] });
   const css = `
 .avgx { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.avgx > * { flex: 0 0 auto; }
 .avgx button { min-height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .avgx-row { display: flex; flex-wrap: wrap; gap: 8px; } .avgx-row button { flex: 1 1 130px; }
 .avgx svg { flex: none; width: 100%; height: 270px; background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 16px; }

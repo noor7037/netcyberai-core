@@ -36,6 +36,7 @@
   }
   const css = `
 .alcx { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.alcx > * { flex: 0 0 auto; }
 .alcx button { min-height: 48px; min-width: 48px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
 .alcx .alcx-reset { font-size: 15px; padding: 0 16px; align-self: flex-start; }
 .alcx-h { margin: 0; font-weight: 800; font-size: 17px; }
