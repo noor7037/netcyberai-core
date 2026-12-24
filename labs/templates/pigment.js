@@ -24,6 +24,7 @@
   }
   const css = `
 .pgm { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.pgm > * { flex: 0 0 auto; }
 .pgm svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 18px; }
 .pgm-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .pgm button { min-height: 44px; padding: 6px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }

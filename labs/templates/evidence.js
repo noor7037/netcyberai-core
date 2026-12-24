@@ -29,6 +29,7 @@
   }
   const css = `
 .evd { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.evd > * { flex: 0 0 auto; }
 .evd h4 { margin: 0; font-size: 15px; }
 .evd-finds { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: 16px; background: #EDE3D3; }
 .evd button { min-height: 44px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }

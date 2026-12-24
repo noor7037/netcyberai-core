@@ -34,6 +34,7 @@
   }
   const css = `
 .ovp { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.ovp > * { flex: 0 0 auto; }
 .ovp svg { display: block; width: 100%; border-radius: 16px; }
 .ovp-fig { margin: 0 auto; width: 100%; max-width: 360px; font-weight: 700; text-align: center; }
 .ovp-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }

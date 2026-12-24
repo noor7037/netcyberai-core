@@ -46,6 +46,7 @@
   }
   const css = `
 .rkp { display: flex; flex-direction: column; gap: 8px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.rkp > * { flex: 0 0 auto; }
 .rkp svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; border-radius: 16px; }
 .rkp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rkp-row b { min-width: 100%; font-size: 14px; }

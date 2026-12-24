@@ -19,6 +19,7 @@
   }
   const css = `
 .prp { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.prp > * { flex: 0 0 auto; }
 .prp svg { display: block; width: 100%; max-width: 460px; margin: 0 auto; border-radius: 16px; }
 .prp-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; font-weight: 700; }
 .prp button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
