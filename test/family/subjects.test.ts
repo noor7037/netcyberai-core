@@ -22,7 +22,9 @@ describe('the subjects of a class', () => {
     expect(stageSubjects(9, 'CBSE')).toEqual(stageSubjects(9));
     expect(stageSubjects(9, 'ST-UP')).toEqual(stageSubjects(9));
     expect(stageSubjects(8, 'CISCE')).toEqual(stageSubjects(8));
-    expect(stageSubjects(11, 'CISCE')).toEqual(stageSubjects(11));
+    // ISC keeps the twelve subjects its catalog file holds.
+    expect(stageSubjects(11, 'CISCE')).toHaveLength(12);
+    expect(stageSubjects(11, 'CISCE').every((s) => stageSubjects(11).includes(s))).toBe(true);
     expect(subjectsOfClass(10, ['physics', 'sanskrit'], 'CISCE')).toEqual([...icse, 'sanskrit']);
   });
 
