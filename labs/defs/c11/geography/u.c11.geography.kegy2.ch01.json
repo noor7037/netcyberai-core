@@ -7,116 +7,242 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Geography as the study of where things are and why",
+   "title": "What does geography study?",
    "labs": [
-    "c11-geography-kegy2-ch01-where"
+    "c11-geography-kegy2-ch01-compare-places"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "Physical and human geography",
+   "title": "Three questions: what, where, why",
    "labs": [
-    "c11-geography-kegy2-ch01-physical-human"
+    "c11-geography-kegy2-ch01-pumps"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Branches of geography",
+   "title": "Nature and human beings",
    "labs": [
-    "c11-geography-kegy2-ch01-branches"
+    "c11-geography-kegy2-ch01-flood"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Systematic and regional approaches",
+   "title": "Geography joins subjects together",
    "labs": [
-    "c11-geography-kegy2-ch01-approaches"
+    "c11-geography-kegy2-ch01-travel"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Tools of modern geography (maps, GPS, remote sensing)",
-   "labs": [],
-   "why_no_lab": "Taught best by real photos of maps and satellite pictures and by the reader; no interactive step adds to seeing them."
+   "title": "Two approaches: systematic and regional",
+   "labs": [
+    "c11-geography-kegy2-ch01-two-ways"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "Branches of geography and its tools",
+   "labs": [
+    "c11-geography-kegy2-ch01-families"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "Physical geography and why it matters",
+   "labs": [
+    "c11-geography-kegy2-ch01-forest"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-geography-kegy2-ch01-where",
+   "id": "c11-geography-kegy2-ch01-compare-places",
    "topic": "1.1",
-   "template": "globe",
+   "template": "crossread",
    "title": {
-    "en": "Where on Earth is it?",
-    "hi": "पृथ्वी पर यह कहाँ है?"
+    "en": "How different are two places?",
+    "hi": "दो जगहें कितनी अलग हैं?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "mode": "grid",
-    "place": "delhi"
+    "mode": "compare",
+    "rows": [
+     {
+      "id": "delta",
+      "label": {
+       "en": "Bengal delta",
+       "hi": "बंगाल डेल्टा"
+      }
+     },
+     {
+      "id": "kerala",
+      "label": {
+       "en": "Kerala coast",
+       "hi": "केरल तट"
+      }
+     },
+     {
+      "id": "raj",
+      "label": {
+       "en": "West Rajasthan",
+       "hi": "पश्चिमी राजस्थान"
+      }
+     }
+    ],
+    "cols": [
+     {
+      "id": "land",
+      "label": {
+       "en": "Land",
+       "hi": "ज़मीन"
+      }
+     },
+     {
+      "id": "crop",
+      "label": {
+       "en": "Main crop",
+       "hi": "मुख्य फ़सल"
+      }
+     },
+     {
+      "id": "lang",
+      "label": {
+       "en": "Language",
+       "hi": "भाषा"
+      }
+     }
+    ],
+    "cells": {
+     "delta": {
+      "land": {
+       "en": "low flat plain",
+       "hi": "नीचा सपाट मैदान"
+      },
+      "crop": {
+       "en": "rice",
+       "hi": "धान"
+      },
+      "lang": {
+       "en": "Bengali",
+       "hi": "बांग्ला"
+      }
+     },
+     "kerala": {
+      "land": {
+       "en": "low flat plain",
+       "hi": "नीचा सपाट मैदान"
+      },
+      "crop": {
+       "en": "rice",
+       "hi": "धान"
+      },
+      "lang": {
+       "en": "Malayalam",
+       "hi": "मलयालम"
+      }
+     },
+     "raj": {
+      "land": {
+       "en": "sandy desert",
+       "hi": "रेतीला मरुस्थल"
+      },
+      "crop": {
+       "en": "bajra",
+       "hi": "बाजरा"
+      },
+      "lang": {
+       "en": "Rajasthani",
+       "hi": "राजस्थानी"
+      }
+     }
+    },
+    "unit": {
+     "name": {
+      "en": "Differences",
+      "hi": "फ़र्क़"
+     },
+     "note": {
+      "en": "Land is a physical feature; crop and language come from people.",
+      "hi": "ज़मीन भौतिक बनावट है; फ़सल और भाषा लोगों से आती हैं।"
+     }
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "place:delhi",
-     "expect": "located",
+     "target": "row:delta",
+     "expect": "toggled:row:delta",
      "say": {
-      "en": "Tap Delhi on the globe and read its latitude and longitude.",
-      "hi": "ग्लोब पर दिल्ली पर टैप करो और उसका अक्षांश-देशांतर पढ़ो।"
+      "en": "Tap Bengal delta.",
+      "hi": "\"बंगाल डेल्टा\" पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "row:kerala",
+     "expect": "toggled:row:kerala",
+     "say": {
+      "en": "Now tap Kerala coast.",
+      "hi": "अब \"केरल तट\" पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Kanyakumari is the southern tip of India. Compared with Delhi, will its latitude number be larger or smaller?",
-      "hi": "कन्याकुमारी भारत का दक्षिणी छोर है। दिल्ली की तुलना में उसका अक्षांश का अंक बड़ा होगा या छोटा?"
+      "en": "Of land, main crop and language, how many will differ between these two?",
+      "hi": "ज़मीन, मुख्य फ़सल और भाषा में से कितनी इन दोनों में अलग होंगी?"
      },
      "options": [
       {
-       "id": "smaller",
-       "en": "Smaller, because it is closer to the equator",
-       "hi": "छोटा, क्योंकि यह भूमध्य रेखा के ज़्यादा पास है"
+       "id": "a",
+       "en": "0 features",
+       "hi": "एक भी नहीं"
       },
       {
-       "id": "larger",
-       "en": "Larger, because it is further south",
-       "hi": "बड़ा, क्योंकि यह और दक्षिण में है"
+       "id": "b",
+       "en": "1 feature",
+       "hi": "1 बनावट"
       },
       {
-       "id": "same",
-       "en": "The same as Delhi",
-       "hi": "दिल्ली जितना ही"
+       "id": "c",
+       "en": "3 features",
+       "hi": "3 बनावटें"
       }
      ],
-     "answer": "smaller"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "place:kanyakumari",
-     "expect": "located",
+     "target": "col:land",
+     "expect": "result:compared",
      "say": {
-      "en": "Now tap Kanyakumari and compare the two latitudes.",
-      "hi": "अब कन्याकुमारी पर टैप करो और दोनों अक्षांशों की तुलना करो।"
+      "en": "Tap Land and read the count.",
+      "hi": "\"ज़मीन\" पर टैप करो और गिनती पढ़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "place:quito",
-     "expect": "located",
+     "target": "col:lang",
+     "expect": "toggled:col:lang",
      "say": {
-      "en": "Tap Quito in South America. It lies almost on the equator.",
-      "hi": "दक्षिण अमेरिका में क्विटो पर टैप करो। यह लगभग भूमध्य रेखा पर है।"
+      "en": "Add Language. Watch the count.",
+      "hi": "\"भाषा\" जोड़ो। गिनती देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every place has an address on the globe: its latitude and longitude. Geography begins with the question \"where?\". Latitude counts degrees north or south of the equator, so Kanyakumari, being nearer the equator, has a smaller number than Delhi.",
-      "hi": "पृथ्वी पर हर जगह का एक पता होता है: उसका अक्षांश और देशांतर। भूगोल की शुरुआत \"कहाँ?\" से होती है। अक्षांश भूमध्य रेखा से उत्तर या दक्षिण की डिग्री गिनता है, इसलिए भूमध्य रेखा के पास होने से कन्याकुमारी का अंक दिल्ली से छोटा है।"
+      "en": "Two far-off places can share a land form and a crop and still differ in language. Areal differentiation is found feature by feature.",
+      "hi": "दो दूर की जगहों की ज़मीन और फ़सल एक जैसी हो सकती है, फिर भी भाषा अलग। क्षेत्रीय भिन्नता बनावट-दर-बनावट देखी जाती है।"
      }
     },
     {
@@ -124,74 +250,30 @@
      "items": [
       {
        "q": {
-        "en": "Which pair of numbers tells exactly where a place is?",
-        "hi": "कौन-सी जोड़ी बताती है कि कोई जगह ठीक कहाँ है?"
+        "en": "Which of the three features is physical?",
+        "hi": "तीनों में से भौतिक बनावट कौन सी है?"
        },
        "options": [
         {
-         "en": "Latitude and longitude",
-         "hi": "अक्षांश और देशांतर"
+         "en": "Main crop",
+         "hi": "मुख्य फ़सल"
         },
         {
-         "en": "Height and weight",
-         "hi": "ऊँचाई और वज़न"
-        },
-        {
-         "en": "Day and night",
-         "hi": "दिन और रात"
+         "en": "Land",
+         "hi": "ज़मीन"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Latitude gives the north-south position and longitude the east-west position. Together they fix one point.",
-        "hi": "अक्षांश उत्तर-दक्षिण की स्थिति और देशांतर पूर्व-पश्चिम की स्थिति बताता है। दोनों मिलकर एक बिंदु तय करते हैं।"
+        "en": "Nature made the plain or desert.",
+        "hi": "मैदान या मरुस्थल प्रकृति ने बनाया।"
        },
        "wrong": [
-        "",
         {
-         "en": "Height is how tall something is above the ground; it does not fix a position on the surface.",
-         "hi": "ऊँचाई बताती है कि कोई चीज़ ज़मीन से कितनी ऊपर है; इससे सतह पर जगह तय नहीं होती।"
+         "en": "A crop grows from soil, but people choose and sow it.",
+         "hi": "फ़सल मिट्टी में उगती है, पर उसे लोग चुनकर बोते हैं।"
         },
-        {
-         "en": "Day and night describe time, not the place.",
-         "hi": "दिन और रात समय बताते हैं, जगह नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is Quito's latitude close to zero?",
-        "hi": "क्विटो का अक्षांश शून्य के पास क्यों है?"
-       },
-       "options": [
-        {
-         "en": "It lies near the equator",
-         "hi": "यह भूमध्य रेखा के पास है"
-        },
-        {
-         "en": "It lies near the North Pole",
-         "hi": "यह उत्तरी ध्रुव के पास है"
-        },
-        {
-         "en": "It lies near Greenwich",
-         "hi": "यह ग्रीनविच के पास है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The equator is 0 degrees latitude, and Quito is almost on it.",
-        "hi": "भूमध्य रेखा 0 डिग्री अक्षांश है और क्विटो लगभग उसी पर है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Near the North Pole the latitude would be close to 90 degrees, not zero.",
-         "hi": "उत्तरी ध्रुव के पास अक्षांश 90 डिग्री के क़रीब होता, शून्य के नहीं।"
-        },
-        {
-         "en": "Greenwich is the starting line for longitude, not for latitude.",
-         "hi": "ग्रीनविच देशांतर की शुरुआती रेखा है, अक्षांश की नहीं।"
-        }
+        ""
        ]
       }
      ]
@@ -199,191 +281,739 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Slide the latitude and longitude controls and find your own state. Then ask: what is there, why there, and how did it get there?",
-      "hi": "अक्षांश और देशांतर के नियंत्रक खिसकाओ और अपना राज्य खोजो। फिर पूछो: वहाँ क्या है, वहीं क्यों है और वहाँ कैसे पहुँचा?"
+      "en": "Switch places off and on. Which pair differs in all three?",
+      "hi": "जगहें बदलकर देखो। कौन सी जोड़ी तीनों में अलग है?"
      }
     }
    ]
   },
   {
-   "id": "c11-geography-kegy2-ch01-physical-human",
+   "id": "c11-geography-kegy2-ch01-pumps",
    "topic": "1.2",
-   "template": "sort",
+   "template": "whatif",
    "title": {
-    "en": "Physical or human geography?",
-    "hi": "भौतिक या मानव भूगोल?"
+    "en": "Why are the pumps there?",
+    "hi": "पंप वहीं क्यों हैं?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
+    "kind": "reach",
+    "rule": {
+     "en": "A hand pump gives water only if its pipe is at least as long as the water is deep. Depths are from a sketch, not a real village.",
+     "hi": "हैंड पंप तभी पानी देता है जब पाइप कम से कम पानी की गहराई जितना लंबा हो। गहराइयाँ स्केच की हैं, किसी असली गाँव की नहीं।"
+    },
+    "set": {
+     "en": "Pipe length you can afford",
+     "hi": "जितना लंबा पाइप लगा सकते हो"
+    },
+    "unit": {
+     "en": "m",
+     "hi": "मीटर"
+    },
+    "lengths": [
+     5,
+     15,
+     30
+    ],
+    "sites": [
      {
-      "id": "phys",
+      "id": "near",
       "label": {
-       "en": "Physical geography",
-       "hi": "भौतिक भूगोल"
+       "en": "By the stream",
+       "hi": "नाले के पास"
+      },
+      "need": 5
+     },
+     {
+      "id": "mid",
+      "label": {
+       "en": "Middle fields",
+       "hi": "बीच के खेत"
+      },
+      "need": 15
+     },
+     {
+      "id": "high",
+      "label": {
+       "en": "High ground",
+       "hi": "ऊँची ज़मीन"
+      },
+      "need": 30
+     }
+    ],
+    "yes": {
+     "en": "water comes",
+     "hi": "पानी आता है"
+    },
+    "no": {
+     "en": "dry",
+     "hi": "सूखा"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:5",
+     "expect": "result:some",
+     "say": {
+      "en": "Choose the 5 m pipe and see which spot gets water.",
+      "hi": "5 m वाला पाइप चुनो और देखो किस जगह पानी आता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With a 15 m pipe, how many of the three spots will give water?",
+      "hi": "15 m पाइप से तीन में से कितनी जगहों पर पानी आएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "2 spots",
+       "hi": "2 जगह"
+      },
+      {
+       "id": "b",
+       "en": "1 spot",
+       "hi": "1 जगह"
+      },
+      {
+       "id": "c",
+       "en": "3 spots",
+       "hi": "3 जगह"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "set:15",
+     "expect": "picked:set:15",
+     "say": {
+      "en": "Now choose 15 m.",
+      "hi": "अब 15 m चुनो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "What: pumps. Where: mostly by the stream. Why: the water there is close to the surface, so even a short pipe reaches it.",
+      "hi": "क्या: पंप। कहाँ: ज़्यादातर नाले के पास। क्यों: वहाँ पानी सतह के पास है, इसलिए छोटा पाइप भी पहुँच जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence answers \"why\"?",
+        "hi": "\"क्यों\" का जवाब कौन सा वाक्य है?"
+       },
+       "options": [
+        {
+         "en": "Most pumps are by the stream",
+         "hi": "ज़्यादातर पंप नाले के पास हैं"
+        },
+        {
+         "en": "The water is nearer the surface by the stream",
+         "hi": "नाले के पास पानी सतह के ज़्यादा पास है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It gives a cause for the pattern.",
+        "hi": "यह पैटर्न की वजह बताता है।"
+       },
+       "wrong": [
+        {
+         "en": "This says where; it gives no cause.",
+         "hi": "यह \"कहाँ\" बताता है; वजह नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 30 m. What changes, and what would it cost a family?",
+      "hi": "30 m आज़माओ। क्या बदलता है, और परिवार पर इसका ख़र्च क्या होगा?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch01-flood",
+   "topic": "1.3",
+   "template": "scenario",
+   "title": {
+    "en": "A village that floods",
+    "hi": "बाढ़ वाला गाँव"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "setting": "village",
+    "role": {
+     "en": "Planner for a river village",
+     "hi": "नदी किनारे के गाँव का योजनाकार"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "The river floods the village every monsoon. What will you try first?",
+       "hi": "हर मानसून में नदी गाँव में भर आती है। पहले क्या करोगे?"
+      },
+      "choices": [
+       {
+        "id": "raise",
+        "text": {
+         "en": "Build the houses on raised platforms",
+         "hi": "घर ऊँचे चबूतरों पर बनाओ"
+        },
+        "next": "house",
+        "good": true,
+        "feedback": {
+         "en": "This is adaptation: the river is left as it is and people change how they build.",
+         "hi": "यह अनुकूलन है: नदी वैसी ही रहती है और लोग अपने घर बनाने का ढंग बदलते हैं।"
+        }
+       },
+       {
+        "id": "bank",
+        "text": {
+         "en": "Build an earth bank along the river",
+         "hi": "नदी के किनारे मिट्टी का तटबंध बनाओ"
+        },
+        "next": "bank",
+        "good": true,
+        "feedback": {
+         "en": "This is modification: the path of flood water is changed to suit people.",
+         "hi": "यह रूपांतरण है: बाढ़ के पानी का रास्ता लोगों के हिसाब से बदला गया।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "house",
+      "text": {
+       "en": "The houses stay dry, but the fields still go under water. What next?",
+       "hi": "घर सूखे रहते हैं, पर खेत अब भी डूबते हैं। अब क्या?"
+      },
+      "choices": [
+       {
+        "id": "crop",
+        "text": {
+         "en": "Grow a kind of crop that can stand in water",
+         "hi": "ऐसी फ़सल लगाओ जो पानी में टिक सके"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "Adaptation again: farming is changed to suit the flood.",
+         "hi": "फिर अनुकूलन: खेती बाढ़ के हिसाब से बदली गई।"
+        }
+       },
+       {
+        "id": "drain",
+        "text": {
+         "en": "Dig a channel to drain the fields",
+         "hi": "खेतों का पानी निकालने के लिए नाली खोदो"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "Modification: the flow of water on the land is changed. Check where that water will go next.",
+         "hi": "रूपांतरण: ज़मीन पर पानी का बहाव बदला गया। जाँचो कि वह पानी आगे कहाँ जाएगा।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "bank",
+      "text": {
+       "en": "Ordinary floods stay out. But fresh river silt no longer spreads on the fields, and a very high flood could break the bank. What next?",
+       "hi": "आम बाढ़ अब बाहर रहती है। पर नदी की नई गाद खेतों पर नहीं फैलती, और बहुत ऊँची बाढ़ तटबंध तोड़ सकती है। अब क्या?"
+      },
+      "choices": [
+       {
+        "id": "care",
+        "text": {
+         "en": "Check the bank often and add manure to the fields",
+         "hi": "तटबंध जाँचते रहो और खेतों में खाद डालो"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "A change to nature needs looking after, because it has other effects.",
+         "hi": "प्रकृति में किया बदलाव देखभाल माँगता है, क्योंकि उसके और असर होते हैं।"
+        }
+       },
+       {
+        "id": "forget",
+        "text": {
+         "en": "Build new houses just below the bank and stop checking it",
+         "hi": "तटबंध के ठीक नीचे नए घर बनाओ और जाँचना बंद करो"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "If the bank breaks, these houses are hit first. Technology has not ended the link with nature.",
+         "hi": "तटबंध टूटा तो सबसे पहले यही घर डूबेंगे। तकनीक ने प्रकृति से रिश्ता ख़त्म नहीं किया।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:start:bank",
+     "expect": "chose:bank",
+     "say": {
+      "en": "Choose the earth bank and read what it does.",
+      "hi": "\"तटबंध\" वाला रास्ता चुनो और पढ़ो कि वह क्या करता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The bank stops ordinary floods. What else may change on the fields?",
+      "hi": "तटबंध आम बाढ़ रोकता है। खेतों पर और क्या बदल सकता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "They get more river silt than before",
+       "hi": "उन्हें पहले से ज़्यादा गाद मिलेगी"
+      },
+      {
+       "id": "b",
+       "en": "Nothing else changes at all",
+       "hi": "और कुछ भी नहीं बदलेगा"
+      },
+      {
+       "id": "c",
+       "en": "They get less fresh silt",
+       "hi": "उन्हें नई गाद कम मिलेगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Press Next and make the second choice. Adaptation changes what people do; modification changes the land or water, and it brings further effects.",
+      "hi": "Next दबाओ और दूसरा फ़ैसला लो। अनुकूलन लोगों का ढंग बदलता है; रूपांतरण ज़मीन या पानी को, और उसके आगे भी असर होते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Raising houses on platforms is",
+        "hi": "घर चबूतरों पर बनाना है"
+       },
+       "options": [
+        {
+         "en": "modification of the river",
+         "hi": "नदी का रूपांतरण"
+        },
+        {
+         "en": "adaptation",
+         "hi": "अनुकूलन"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "People changed their building, not the river.",
+        "hi": "लोगों ने इमारत बदली, नदी नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "The flow of the river is not changed by a platform.",
+         "hi": "चबूतरे से नदी का बहाव नहीं बदलता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and take the other path. Compare the two endings.",
+      "hi": "फिर से शुरू करो और दूसरा रास्ता लो। दोनों अंत की तुलना करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch01-travel",
+   "topic": "1.4",
+   "template": "whatif",
+   "title": {
+    "en": "Turn distance into time",
+    "hi": "दूरी को समय में बदलो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "divide",
+    "rule": {
+     "en": "Time = distance ÷ speed. The speeds here are round figures chosen for this lab.",
+     "hi": "समय = दूरी ÷ चाल। यहाँ की चालें इस लैब के लिए चुने गए गोल आँकड़े हैं।"
+    },
+    "amount": {
+     "label": {
+      "en": "Distance",
+      "hi": "दूरी"
+     },
+     "unit": {
+      "en": "km",
+      "hi": "किमी"
+     },
+     "options": [
+      1500,
+      150
+     ]
+    },
+    "rates": [
+     {
+      "id": "walk",
+      "label": {
+       "en": "Walk",
+       "hi": "पैदल"
+      },
+      "value": 5
+     },
+     {
+      "id": "bus",
+      "label": {
+       "en": "Bus",
+       "hi": "बस"
+      },
+      "value": 50
+     },
+     {
+      "id": "train",
+      "label": {
+       "en": "Fast train",
+       "hi": "तेज़ ट्रेन"
+      },
+      "value": 90
+     },
+     {
+      "id": "plane",
+      "label": {
+       "en": "Plane",
+       "hi": "जहाज़"
+      },
+      "value": 750
+     }
+    ],
+    "result": {
+     "label": {
+      "en": "Time taken",
+      "hi": "लगने वाला समय"
+     },
+     "unit": {
+      "en": "hours",
+      "hi": "घंटे"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "rate:plane",
+     "expect": "picked:rate:plane",
+     "say": {
+      "en": "Choose Plane for the 1500 km trip.",
+      "hi": "1500 km के सफ़र के लिए \"जहाज़\" चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "About how long will the fast train take for the same 1500 km?",
+      "hi": "उन्हीं 1500 km में तेज़ ट्रेन को क़रीब कितना समय लगेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "About 2 hours",
+       "hi": "क़रीब 2 घंटे"
+      },
+      {
+       "id": "b",
+       "en": "About 17 hours",
+       "hi": "क़रीब 17 घंटे"
+      },
+      {
+       "id": "c",
+       "en": "About 30 hours",
+       "hi": "क़रीब 30 घंटे"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "rate:train",
+     "expect": "picked:rate:train",
+     "say": {
+      "en": "Choose Fast train.",
+      "hi": "\"तेज़ ट्रेन\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amount:150",
+     "expect": "picked:amount:150",
+     "say": {
+      "en": "Now make the distance 150 km.",
+      "hi": "अब दूरी 150 km करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The kilometres can be told as hours, and the answer depends on the speed of travel.",
+      "hi": "किलोमीटर को घंटों में कहा जा सकता है, और जवाब सफ़र की चाल पर टिका है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A place 300 km away is reached by a bus at 50 km/h in",
+        "hi": "300 km दूर जगह 50 km/h की बस से कितने समय में पहुँचेंगे?"
+       },
+       "options": [
+        {
+         "en": "50 hours",
+         "hi": "50 घंटे"
+        },
+        {
+         "en": "6 hours",
+         "hi": "6 घंटे"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "300 ÷ 50 = 6.",
+        "hi": "300 ÷ 50 = 6।"
+       },
+       "wrong": [
+        {
+         "en": "This takes the speed as the time.",
+         "hi": "इसमें चाल को ही समय मान लिया।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which place is \"one hour away\" from you by walking and by bus?",
+      "hi": "तुमसे पैदल और बस से \"एक घंटा दूर\" कौन सी जगह है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch01-two-ways",
+   "topic": "1.5",
+   "template": "crossread",
+   "title": {
+    "en": "Make your own study",
+    "hi": "अपनी पढ़ाई ख़ुद बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "approach",
+    "rows": [
+     {
+      "id": "thar",
+      "label": {
+       "en": "West Rajasthan",
+       "hi": "पश्चिमी राजस्थान"
       }
      },
      {
-      "id": "hum",
+      "id": "kerala",
       "label": {
-       "en": "Human geography",
-       "hi": "मानव भूगोल"
+       "en": "Kerala",
+       "hi": "केरल"
+      }
+     },
+     {
+      "id": "ladakh",
+      "label": {
+       "en": "Ladakh",
+       "hi": "लद्दाख"
       }
      }
     ],
-    "cards": [
+    "cols": [
      {
-      "id": "mount",
-      "bin": "phys",
-      "text": {
-       "en": "Mountains and plateaus",
-       "hi": "पर्वत और पठार"
-      },
-      "why": {
-       "en": "Landforms are natural features of the Earth's surface, studied in physical geography.",
-       "hi": "स्थलरूप पृथ्वी की सतह की प्राकृतिक बनावटें हैं, इनका अध्ययन भौतिक भूगोल में होता है।"
+      "id": "rain",
+      "label": {
+       "en": "Rain",
+       "hi": "वर्षा"
       }
      },
      {
-      "id": "climate",
-      "bin": "phys",
-      "text": {
-       "en": "Climate and rainfall",
-       "hi": "जलवायु और वर्षा"
-      },
-      "why": {
-       "en": "Climate is a natural system of the atmosphere, so it belongs to physical geography.",
-       "hi": "जलवायु वायुमंडल की प्राकृतिक व्यवस्था है, इसलिए यह भौतिक भूगोल में आती है।"
-      }
-     },
-     {
-      "id": "soil",
-      "bin": "phys",
-      "text": {
-       "en": "Soils and natural vegetation",
-       "hi": "मृदा और प्राकृतिक वनस्पति"
-      },
-      "why": {
-       "en": "Soil and wild plant life are natural, studied in physical geography.",
-       "hi": "मृदा और जंगली वनस्पति प्राकृतिक हैं, इनका अध्ययन भौतिक भूगोल में होता है।"
-      }
-     },
-     {
-      "id": "ocean",
-      "bin": "phys",
-      "text": {
-       "en": "Oceans and ocean currents",
-       "hi": "महासागर और महासागरीय धाराएँ"
-      },
-      "why": {
-       "en": "Water bodies and their movements are part of the natural environment.",
-       "hi": "जलराशियाँ और उनकी गतियाँ प्राकृतिक पर्यावरण का भाग हैं।"
-      }
-     },
-     {
-      "id": "pop",
-      "bin": "hum",
-      "text": {
-       "en": "Growth of population",
-       "hi": "जनसंख्या की वृद्धि"
-      },
-      "why": {
-       "en": "People and their numbers are the subject of human geography.",
-       "hi": "लोग और उनकी संख्या मानव भूगोल का विषय हैं।"
-      }
-     },
-     {
-      "id": "city",
-      "bin": "hum",
-      "text": {
-       "en": "Growth of cities and settlements",
-       "hi": "नगरों और बस्तियों का विकास"
-      },
-      "why": {
-       "en": "Settlements are made by people, so they belong to human geography.",
-       "hi": "बस्तियाँ लोगों ने बनाई हैं, इसलिए वे मानव भूगोल में आती हैं।"
-      }
-     },
-     {
-      "id": "trade",
-      "bin": "hum",
-      "text": {
-       "en": "Trade and transport routes",
-       "hi": "व्यापार और परिवहन के मार्ग"
-      },
-      "why": {
-       "en": "Trade and transport are human activities, studied in human geography.",
-       "hi": "व्यापार और परिवहन मानवीय गतिविधियाँ हैं, इनका अध्ययन मानव भूगोल में होता है।"
+      "id": "plant",
+      "label": {
+       "en": "Wild plants",
+       "hi": "जंगली पौधे"
       }
      },
      {
       "id": "farm",
-      "bin": "hum",
-      "text": {
-       "en": "How farmers use land for crops",
-       "hi": "किसान ज़मीन का फ़सलों के लिए उपयोग कैसे करते हैं"
-      },
-      "why": {
-       "en": "How people use land is a human activity, studied in human geography.",
-       "hi": "लोग ज़मीन का उपयोग कैसे करते हैं, यह मानवीय गतिविधि है और मानव भूगोल का विषय है।"
+      "label": {
+       "en": "Farming",
+       "hi": "खेती"
       }
      }
-    ]
+    ],
+    "cells": {
+     "thar": {
+      "rain": {
+       "en": "very little",
+       "hi": "बहुत कम"
+      },
+      "plant": {
+       "en": "thorny bushes",
+       "hi": "काँटेदार झाड़ियाँ"
+      },
+      "farm": {
+       "en": "bajra, herding",
+       "hi": "बाजरा, पशुपालन"
+      }
+     },
+     "kerala": {
+      "rain": {
+       "en": "very heavy",
+       "hi": "बहुत भारी"
+      },
+      "plant": {
+       "en": "thick forest",
+       "hi": "घने जंगल"
+      },
+      "farm": {
+       "en": "rice, coconut",
+       "hi": "धान, नारियल"
+      }
+     },
+     "ladakh": {
+      "rain": {
+       "en": "very little, cold",
+       "hi": "बहुत कम, ठंड"
+      },
+      "plant": {
+       "en": "sparse grass",
+       "hi": "विरल घास"
+      },
+      "farm": {
+       "en": "barley, herding",
+       "hi": "जौ, पशुपालन"
+      }
+     }
+    },
+    "down": {
+     "name": {
+      "en": "Systematic approach",
+      "hi": "क्रमबद्ध उपागम"
+     },
+     "note": {
+      "en": "One theme is followed through every place.",
+      "hi": "एक विषय को हर जगह देखा गया।"
+     }
+    },
+    "across": {
+     "name": {
+      "en": "Regional approach",
+      "hi": "प्रादेशिक उपागम"
+     },
+     "note": {
+      "en": "Several themes of one place are read together.",
+      "hi": "एक जगह के कई विषय साथ पढ़े गए।"
+     }
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:mount",
-     "expect": "correct:mount",
+     "target": "col:rain",
+     "expect": "toggled:col:rain",
      "say": {
-      "en": "Tap the card \"Mountains and plateaus\", then tap the group where it belongs.",
-      "hi": "कार्ड \"पर्वत और पठार\" पर टैप करो, फिर उस समूह पर टैप करो जहाँ वह आता है।"
+      "en": "Switch on the theme Rain.",
+      "hi": "\"वर्षा\" विषय चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "row:*",
+     "expect": "result:systematic",
+     "say": {
+      "en": "Now switch on all three places.",
+      "hi": "अब तीनों जगहें चालू करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Next card: \"Growth of population\". Which group do you think it belongs to?",
-      "hi": "अगला कार्ड: \"जनसंख्या की वृद्धि\"। तुम्हें क्या लगता है, यह किस समूह में आएगा?"
+      "en": "Keep only one place but add a second theme. Which approach will it be?",
+      "hi": "सिर्फ़ एक जगह रखो और दूसरा विषय जोड़ो। कौन सा उपागम बनेगा?"
      },
      "options": [
       {
-       "id": "phys",
-       "en": "Physical geography",
-       "hi": "भौतिक भूगोल"
+       "id": "a",
+       "en": "Regional",
+       "hi": "प्रादेशिक"
       },
       {
-       "id": "hum",
-       "en": "Human geography",
-       "hi": "मानव भूगोल"
+       "id": "b",
+       "en": "Systematic",
+       "hi": "क्रमबद्ध"
       }
      ],
-     "answer": "hum"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "card:pop",
-     "expect": "correct:pop",
+     "target": "col:farm",
+     "expect": "toggled:col:farm",
      "say": {
-      "en": "Now sort the card \"Growth of population\".",
-      "hi": "अब कार्ड \"जनसंख्या की वृद्धि\" को छाँटो।"
+      "en": "Add the theme Farming.",
+      "hi": "\"खेती\" विषय जोड़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "row:*",
+     "expect": "result:regional",
      "say": {
-      "en": "Sort all the other cards, then press Check.",
-      "hi": "बाकी सब कार्ड छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Switch off two places, so only one is left.",
+      "hi": "दो जगहें बंद करो, ताकि एक ही बचे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Geography studies the natural world and the human world, and how they connect. Physical geography studies natural features such as landforms, climate, soil, water and life. Human geography studies people and what they do: where they live, how they farm, trade and travel. Many topics, such as farming, need both.",
-      "hi": "भूगोल प्राकृतिक संसार और मानव संसार का, और उनके आपसी संबंध का अध्ययन करता है। भौतिक भूगोल प्राकृतिक बनावटों, जैसे स्थलरूप, जलवायु, मृदा, जल और जीवन का अध्ययन करता है। मानव भूगोल लोगों और उनके कामों का अध्ययन करता है: वे कहाँ रहते हैं, कैसे खेती, व्यापार और यात्रा करते हैं। खेती जैसे कई विषयों में दोनों की ज़रूरत पड़ती है।"
+      "en": "One theme over all places is systematic. Several themes of one place is regional.",
+      "hi": "एक विषय सब जगहों पर हो तो क्रमबद्ध। एक जगह के कई विषय हों तो प्रादेशिक।"
      }
     },
     {
@@ -391,38 +1021,30 @@
      "items": [
       {
        "q": {
-        "en": "A study of why the Thar is a desert belongs mainly to which branch?",
-        "hi": "थार मरुस्थल क्यों है, इसका अध्ययन मुख्यतः किस शाखा का है?"
+        "en": "Rain, plants and farming of Ladakh alone is",
+        "hi": "सिर्फ़ लद्दाख की वर्षा, पौधे और खेती पढ़ना है"
        },
        "options": [
         {
-         "en": "Physical geography",
-         "hi": "भौतिक भूगोल"
+         "en": "the systematic approach",
+         "hi": "क्रमबद्ध उपागम"
         },
         {
-         "en": "Human geography",
-         "hi": "मानव भूगोल"
-        },
-        {
-         "en": "Neither",
-         "hi": "किसी का नहीं"
+         "en": "the regional approach",
+         "hi": "प्रादेशिक उपागम"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A desert is a natural environment shaped by climate, so its causes belong mainly to physical geography.",
-        "hi": "मरुस्थल जलवायु से बना प्राकृतिक पर्यावरण है, इसलिए इसके कारण मुख्यतः भौतिक भूगोल के हैं।"
+        "en": "One place, many themes.",
+        "hi": "एक जगह, कई विषय।"
        },
        "wrong": [
-        "",
         {
-         "en": "Human geography studies people's activities; people did not create the desert's dry climate.",
-         "hi": "मानव भूगोल लोगों की गतिविधियों का अध्ययन करता है; मरुस्थल का सूखा मौसम लोगों ने नहीं बनाया।"
+         "en": "That keeps one theme and takes every place.",
+         "hi": "उसमें विषय एक रहता है और सारी जगहें होती हैं।"
         },
-        {
-         "en": "Geography covers it; it is a place and a natural process.",
-         "hi": "भूगोल इसे ज़रूर पढ़ता है; यह एक स्थान और एक प्राकृतिक प्रक्रिया है।"
-        }
+        ""
        ]
       }
      ]
@@ -430,325 +1052,141 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick your own town. List three things there that are natural and three that people made. Which group is longer?",
-      "hi": "अपना शहर चुनो। वहाँ की तीन प्राकृतिक चीज़ें और तीन मानव-निर्मित चीज़ें सोचो। कौन-सी सूची लंबी है?"
+      "en": "Can you make a choice that is neither? Why does the rule not fit it?",
+      "hi": "क्या तुम ऐसा चुनाव बना सकते हो जो दोनों में न आए? नियम उस पर क्यों नहीं बैठता?"
      }
     }
    ]
   },
   {
-   "id": "c11-geography-kegy2-ch01-branches",
-   "topic": "1.3",
-   "template": "match",
-   "title": {
-    "en": "Branches of geography",
-    "hi": "भूगोल की शाखाएँ"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "style": "lines",
-    "pairs": [
-     {
-      "id": "geomorph",
-      "left": {
-       "en": "Geomorphology",
-       "hi": "भू-आकृति विज्ञान"
-      },
-      "right": {
-       "en": "Studies the shape of the land and how it changes",
-       "hi": "भूमि के आकार और उसके बदलाव का अध्ययन"
-      },
-      "why": {
-       "en": "Geomorphology is the study of landforms and how they form and change.",
-       "hi": "भू-आकृति विज्ञान में स्थलरूपों के बनने और बदलने का अध्ययन होता है।"
-      }
-     },
-     {
-      "id": "climato",
-      "left": {
-       "en": "Climatology",
-       "hi": "जलवायु विज्ञान"
-      },
-      "right": {
-       "en": "Studies weather patterns over many years",
-       "hi": "बहुत वर्षों के मौसम के ढर्रे का अध्ययन"
-      },
-      "why": {
-       "en": "Climatology studies the weather and climate of places over long periods.",
-       "hi": "जलवायु विज्ञान लंबे समय में स्थानों के मौसम और जलवायु का अध्ययन करता है।"
-      }
-     },
-     {
-      "id": "hydro",
-      "left": {
-       "en": "Hydrology",
-       "hi": "जल विज्ञान"
-      },
-      "right": {
-       "en": "Studies water on land, rivers and lakes",
-       "hi": "भूमि पर जल, नदियों और झीलों का अध्ययन"
-      },
-      "why": {
-       "en": "Hydrology deals with the movement and distribution of water on and under the land.",
-       "hi": "जल विज्ञान भूमि के ऊपर और नीचे पानी की गति और बँटवारे को पढ़ता है।"
-      }
-     },
-     {
-      "id": "pop",
-      "left": {
-       "en": "Population geography",
-       "hi": "जनसंख्या भूगोल"
-      },
-      "right": {
-       "en": "Studies how many people live where, and why",
-       "hi": "कितने लोग कहाँ रहते हैं और क्यों, इसका अध्ययन"
-      },
-      "why": {
-       "en": "Population geography studies the number, spread and movement of people.",
-       "hi": "जनसंख्या भूगोल लोगों की संख्या, बँटवारे और आवागमन का अध्ययन करता है।"
-      }
-     },
-     {
-      "id": "settle",
-      "left": {
-       "en": "Settlement geography",
-       "hi": "बस्ती भूगोल"
-      },
-      "right": {
-       "en": "Studies villages and cities and how they grow",
-       "hi": "गाँवों और नगरों तथा उनके बढ़ने का अध्ययन"
-      },
-      "why": {
-       "en": "Settlement geography looks at where and how villages and towns develop.",
-       "hi": "बस्ती भूगोल देखता है कि गाँव और नगर कहाँ और कैसे विकसित होते हैं।"
-      }
-     },
-     {
-      "id": "econ",
-      "left": {
-       "en": "Economic geography",
-       "hi": "आर्थिक भूगोल"
-      },
-      "right": {
-       "en": "Studies farming, industry and trade",
-       "hi": "खेती, उद्योग और व्यापार का अध्ययन"
-      },
-      "why": {
-       "en": "Economic geography studies how people earn a living from the land and resources.",
-       "hi": "आर्थिक भूगोल देखता है कि लोग भूमि और संसाधनों से आजीविका कैसे कमाते हैं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:geomorph",
-     "expect": "matched:geomorph",
-     "say": {
-      "en": "Match \"Geomorphology\" with its meaning.",
-      "hi": "\"भू-आकृति विज्ञान\" को उसके सही अर्थ से मिलाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "What goes with \"Population geography\"?",
-      "hi": "\"जनसंख्या भूगोल\" के साथ क्या जुड़ेगा?"
-     },
-     "options": [
-      {
-       "id": "geomorph",
-       "en": "Studies the shape of the land and how it changes",
-       "hi": "भूमि के आकार और उसके बदलाव का अध्ययन"
-      },
-      {
-       "id": "pop",
-       "en": "Studies how many people live where, and why",
-       "hi": "कितने लोग कहाँ रहते हैं और क्यों, इसका अध्ययन"
-      },
-      {
-       "id": "climato",
-       "en": "Studies weather patterns over many years",
-       "hi": "बहुत वर्षों के मौसम के ढर्रे का अध्ययन"
-      }
-     ],
-     "answer": "pop"
-    },
-    {
-     "kind": "do",
-     "target": "left:pop",
-     "expect": "matched:pop",
-     "say": {
-      "en": "Now match \"Population geography\".",
-      "hi": "अब \"जनसंख्या भूगोल\" को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match all the remaining pairs, then press Check.",
-      "hi": "बाकी सब जोड़ियाँ मिलाओ, फिर \"जाँचो\" दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Geography has many branches because the Earth has many parts. Some branches study nature (landforms, climate, water). Others study people (population, settlements, economy). Each branch asks the same basic questions of its own subject: what, where, why there, and how it changes.",
-      "hi": "भूगोल की कई शाखाएँ हैं क्योंकि पृथ्वी के कई भाग हैं। कुछ शाखाएँ प्रकृति (स्थलरूप, जलवायु, जल) का अध्ययन करती हैं। कुछ लोगों (जनसंख्या, बस्तियाँ, अर्थव्यवस्था) का। हर शाखा अपने विषय से वही बुनियादी प्रश्न पूछती है: क्या, कहाँ, वहीं क्यों और कैसे बदलता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A student studies why the monsoon brings rain to Kerala first. Which branch fits best?",
-        "hi": "एक विद्यार्थी पढ़ रहा है कि मानसून केरल में सबसे पहले वर्षा क्यों लाता है। कौन-सी शाखा सबसे उपयुक्त है?"
-       },
-       "options": [
-        {
-         "en": "Climatology",
-         "hi": "जलवायु विज्ञान"
-        },
-        {
-         "en": "Settlement geography",
-         "hi": "बस्ती भूगोल"
-        },
-        {
-         "en": "Economic geography",
-         "hi": "आर्थिक भूगोल"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Rain and monsoon winds are weather and climate, the subject of climatology.",
-        "hi": "वर्षा और मानसूनी पवनें मौसम और जलवायु हैं, जो जलवायु विज्ञान का विषय है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Settlement geography studies villages and cities, not winds and rain.",
-         "hi": "बस्ती भूगोल गाँव-नगरों को पढ़ता है, पवनों और वर्षा को नहीं।"
-        },
-        {
-         "en": "Economic geography studies earning a living; the cause of the rain is a natural question.",
-         "hi": "आर्थिक भूगोल आजीविका का अध्ययन करता है; वर्षा का कारण प्राकृतिक प्रश्न है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Choose a news story about floods, a new road or a city's growth. Which branch would study it, and which two branches might need to work together?",
-      "hi": "बाढ़, नई सड़क या किसी शहर के बढ़ने की कोई ख़बर चुनो। इसका अध्ययन कौन-सी शाखा करेगी, और कौन-सी दो शाखाएँ मिलकर काम कर सकती हैं?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-geography-kegy2-ch01-approaches",
-   "topic": "1.4",
+   "id": "c11-geography-kegy2-ch01-families",
+   "topic": "1.6",
    "template": "sort",
    "title": {
-    "en": "Systematic or regional approach?",
-    "hi": "क्रमबद्ध या प्रादेशिक उपागम?"
+    "en": "Which family of branches?",
+    "hi": "शाखाओं का कौन सा परिवार?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
     "bins": [
      {
-      "id": "sys",
+      "id": "ph",
       "label": {
-       "en": "Systematic approach",
-       "hi": "क्रमबद्ध उपागम"
+       "en": "Physical geography",
+       "hi": "भौतिक भूगोल"
       }
      },
      {
-      "id": "reg",
+      "id": "hu",
       "label": {
-       "en": "Regional approach",
-       "hi": "प्रादेशिक उपागम"
+       "en": "Human geography",
+       "hi": "मानव भूगोल"
+      }
+     },
+     {
+      "id": "bi",
+      "label": {
+       "en": "Biogeography",
+       "hi": "जैव भूगोल"
       }
      }
     ],
     "cards": [
      {
-      "id": "s1",
-      "bin": "sys",
+      "id": "gm",
+      "bin": "ph",
       "text": {
-       "en": "Study of rivers across the whole world",
-       "hi": "पूरे विश्व की नदियों का अध्ययन"
+       "en": "Geomorphology",
+       "hi": "भू-आकृति विज्ञान"
       },
       "why": {
-       "en": "One feature (rivers) is studied everywhere: this is the systematic approach.",
-       "hi": "एक ही तत्त्व (नदियाँ) हर जगह का पढ़ा जा रहा है: यह क्रमबद्ध उपागम है।"
+       "en": "It studies landforms.",
+       "hi": "यह स्थलरूप पढ़ता है।"
       }
      },
      {
-      "id": "s2",
-      "bin": "sys",
+      "id": "pop",
+      "bin": "hu",
       "text": {
-       "en": "Study of soils in every part of India",
-       "hi": "भारत के हर भाग की मृदा का अध्ययन"
+       "en": "Population geography",
+       "hi": "जनसंख्या भूगोल"
       },
       "why": {
-       "en": "A single theme, soil, is followed everywhere.",
-       "hi": "एक ही विषय, मृदा, हर जगह देखा जा रहा है।"
+       "en": "It studies people.",
+       "hi": "यह लोग पढ़ता है।"
       }
      },
      {
-      "id": "s3",
-      "bin": "sys",
+      "id": "zoo",
+      "bin": "bi",
       "text": {
-       "en": "Study of population growth in all countries",
-       "hi": "सब देशों में जनसंख्या वृद्धि का अध्ययन"
+       "en": "Zoo geography",
+       "hi": "जंतु भूगोल"
       },
       "why": {
-       "en": "One theme is studied over many areas.",
-       "hi": "एक विषय को कई क्षेत्रों में पढ़ा जा रहा है।"
+       "en": "It studies animals and habitats.",
+       "hi": "यह जानवर और आवास पढ़ता है।"
       }
      },
      {
-      "id": "r1",
-      "bin": "reg",
+      "id": "cl",
+      "bin": "ph",
       "text": {
-       "en": "Everything about the Thar Desert: climate, people, farming",
-       "hi": "थार मरुस्थल की हर बात: जलवायु, लोग, खेती"
+       "en": "Climatology",
+       "hi": "जलवायु विज्ञान"
       },
       "why": {
-       "en": "One region is studied with all its features together: regional approach.",
-       "hi": "एक प्रदेश को उसके सब तत्त्वों के साथ एक साथ पढ़ा जा रहा है: प्रादेशिक उपागम।"
+       "en": "It studies the atmosphere.",
+       "hi": "यह वायुमंडल पढ़ता है।"
       }
      },
      {
-      "id": "r2",
-      "bin": "reg",
+      "id": "eco",
+      "bin": "hu",
       "text": {
-       "en": "Everything about the Ganga plain",
-       "hi": "गंगा के मैदान की हर बात"
+       "en": "Economic geography",
+       "hi": "आर्थिक भूगोल"
       },
       "why": {
-       "en": "All the features of one area are studied together.",
-       "hi": "एक क्षेत्र के सब तत्त्व मिलाकर पढ़े जा रहे हैं।"
+       "en": "It studies economic activities.",
+       "hi": "यह आर्थिक काम पढ़ता है।"
       }
      },
      {
-      "id": "r3",
-      "bin": "reg",
+      "id": "plant",
+      "bin": "bi",
       "text": {
-       "en": "Life, land and weather of Kerala",
-       "hi": "केरल का जीवन, भूमि और मौसम"
+       "en": "Plant geography",
+       "hi": "पादप भूगोल"
       },
       "why": {
-       "en": "The region Kerala is described as a whole.",
-       "hi": "केरल प्रदेश को पूरे रूप में बताया जा रहा है।"
+       "en": "It studies natural vegetation.",
+       "hi": "यह प्राकृतिक वनस्पति पढ़ता है।"
+      }
+     },
+     {
+      "id": "hy",
+      "bin": "ph",
+      "text": {
+       "en": "Hydrology",
+       "hi": "जल विज्ञान"
+      },
+      "why": {
+       "en": "It studies water.",
+       "hi": "यह पानी पढ़ता है।"
+      }
+     },
+     {
+      "id": "pol",
+      "bin": "hu",
+      "text": {
+       "en": "Political geography",
+       "hi": "राजनीतिक भूगोल"
+      },
+      "why": {
+       "en": "It studies boundaries and political behaviour.",
+       "hi": "यह सीमाएँ और राजनीतिक बर्ताव पढ़ता है।"
       }
      }
     ]
@@ -756,56 +1194,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:s1",
-     "expect": "correct:s1",
+     "target": "card:gm",
+     "expect": "correct:gm",
      "say": {
-      "en": "Tap the card \"Study of rivers across the whole world\", then tap the group where it belongs.",
-      "hi": "कार्ड \"पूरे विश्व की नदियों का अध्ययन\" पर टैप करो, फिर उस समूह पर टैप करो जहाँ वह आता है।"
+      "en": "Tap Geomorphology, then the Physical geography box.",
+      "hi": "\"भू-आकृति विज्ञान\" पर टैप करो, फिर \"भौतिक भूगोल\" वाले डिब्बे पर।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Next card: \"Everything about the Thar Desert: climate, people, farming\". Which group do you think it belongs to?",
-      "hi": "अगला कार्ड: \"थार मरुस्थल की हर बात: जलवायु, लोग, खेती\"। तुम्हें क्या लगता है, यह किस समूह में आएगा?"
+      "en": "Environmental geography, about pollution and conservation, goes in which family?",
+      "hi": "प्रदूषण और संरक्षण वाला पर्यावरण भूगोल किस परिवार में जाएगा?"
      },
      "options": [
       {
-       "id": "sys",
-       "en": "Systematic approach",
-       "hi": "क्रमबद्ध उपागम"
+       "id": "a",
+       "en": "Physical geography",
+       "hi": "भौतिक भूगोल"
       },
       {
-       "id": "reg",
-       "en": "Regional approach",
-       "hi": "प्रादेशिक उपागम"
+       "id": "b",
+       "en": "Human geography",
+       "hi": "मानव भूगोल"
+      },
+      {
+       "id": "c",
+       "en": "Biogeography",
+       "hi": "जैव भूगोल"
       }
      ],
-     "answer": "reg"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "card:r1",
-     "expect": "correct:r1",
+     "target": "card:zoo",
+     "expect": "correct:zoo",
      "say": {
-      "en": "Now sort the card \"Everything about the Thar Desert: climate, people, farming\".",
-      "hi": "अब कार्ड \"थार मरुस्थल की हर बात: जलवायु, लोग, खेती\" को छाँटो।"
+      "en": "Place Zoo geography.",
+      "hi": "\"जंतु भूगोल\" रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort all the other cards, then press Check.",
-      "hi": "बाकी सब कार्ड छाँटो, फिर \"जाँचो\" दबाओ।"
+      "en": "Place the rest, then press Check.",
+      "hi": "बाक़ी रखो, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "There are two ways to organise geography. In the systematic approach you pick one theme, like rivers or soils, and study it across the world. In the regional approach you pick one place and study everything about it together. Both give a full picture, like going through a book chapter by chapter or place by place.",
-      "hi": "भूगोल को दो तरह से सजाया जा सकता है। क्रमबद्ध उपागम में एक विषय, जैसे नदियाँ या मृदा, चुनकर उसे पूरे विश्व में पढ़ते हैं। प्रादेशिक उपागम में एक स्थान चुनकर उसकी सब बातें एक साथ पढ़ते हैं। दोनों से पूरी तस्वीर बनती है, जैसे किसी किताब को अध्याय-दर-अध्याय या जगह-दर-जगह पढ़ना।"
+      "en": "Physical branches study nature's land, air, water and soil. Human branches study people. Biogeography studies living things and habitats, where the two meet.",
+      "hi": "भौतिक शाखाएँ ज़मीन, हवा, पानी और मिट्टी पढ़ती हैं। मानव शाखाएँ लोगों को। जैव भूगोल जीवों और आवास को, जहाँ दोनों मिलते हैं।"
      }
     },
     {
@@ -813,37 +1256,29 @@
      "items": [
       {
        "q": {
-        "en": "\"Everything about Rajasthan\" is an example of which approach?",
-        "hi": "\"राजस्थान की हर बात\" किस उपागम का उदाहरण है?"
+        "en": "Settlement geography belongs to",
+        "hi": "बस्ती भूगोल किसमें आता है?"
        },
        "options": [
         {
-         "en": "Regional",
-         "hi": "प्रादेशिक"
+         "en": "human geography",
+         "hi": "मानव भूगोल"
         },
         {
-         "en": "Systematic",
-         "hi": "क्रमबद्ध"
-        },
-        {
-         "en": "Neither",
-         "hi": "कोई नहीं"
+         "en": "physical geography",
+         "hi": "भौतिक भूगोल"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "One region is studied with all its features, which is the regional approach.",
-        "hi": "एक प्रदेश को उसके सब तत्त्वों के साथ पढ़ना प्रादेशिक उपागम है।"
+        "en": "Settlements are made by people.",
+        "hi": "बस्तियाँ लोग बनाते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "A systematic study would follow one theme, such as rainfall, over many regions.",
-         "hi": "क्रमबद्ध अध्ययन एक विषय, जैसे वर्षा, को कई प्रदेशों में देखता।"
-        },
-        {
-         "en": "It is clearly one of the two ways geography is organised.",
-         "hi": "यह भूगोल को सजाने के दो तरीक़ों में से एक है।"
+         "en": "Landforms hold settlements, but the study is of people.",
+         "hi": "बस्तियाँ स्थलरूप पर होती हैं, पर पढ़ाई लोगों की है।"
         }
        ]
       }
@@ -852,8 +1287,167 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Choose a topic like \"wheat\". Write one systematic question and one regional question about it.",
-      "hi": "\"गेहूँ\" जैसा कोई विषय चुनो। उस पर एक क्रमबद्ध प्रश्न और एक प्रादेशिक प्रश्न लिखो।"
+      "en": "Name one question each for a climatologist, a population geographer and a zoo geographer.",
+      "hi": "जलवायु, जनसंख्या और जंतु भूगोल वाले के लिए एक-एक सवाल बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-geography-kegy2-ch01-forest",
+   "topic": "1.7",
+   "template": "whatif",
+   "title": {
+    "en": "How much can we take?",
+    "hi": "हम कितना ले सकते हैं?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "kind": "stock",
+    "rule": {
+     "en": "A simple model: each year the forest = last year + 5 units that grow back − what people take, and it cannot pass 100.",
+     "hi": "एक आसान मॉडल: हर साल जंगल = पिछले साल का + 5 यूनिट जो फिर उगती हैं − जो लोग लेते हैं, और 100 से ऊपर नहीं।"
+    },
+    "stock": {
+     "en": "forest",
+     "hi": "जंगल"
+    },
+    "start": 100,
+    "renew": 5,
+    "years": 10,
+    "uses": [
+     {
+      "id": "u3",
+      "label": {
+       "en": "Take 3",
+       "hi": "3 लो"
+      },
+      "value": 3
+     },
+     {
+      "id": "u5",
+      "label": {
+       "en": "Take 5",
+       "hi": "5 लो"
+      },
+      "value": 5
+     },
+     {
+      "id": "u8",
+      "label": {
+       "en": "Take 8",
+       "hi": "8 लो"
+      },
+      "value": 8
+     },
+     {
+      "id": "u12",
+      "label": {
+       "en": "Take 12",
+       "hi": "12 लो"
+      },
+      "value": 12
+     }
+    ],
+    "steady": {
+     "en": "you take no more than grows back, so the forest stays. That is sustainable use.",
+     "hi": "तुम उतने से ज़्यादा नहीं लेते जितना फिर उगता है, इसलिए जंगल बना रहता है। यही सतत इस्तेमाल है।"
+    },
+    "falls": {
+     "en": "you take more than grows back, so the forest shrinks year after year.",
+     "hi": "तुम फिर उगने से ज़्यादा लेते हो, इसलिए जंगल साल-दर-साल घटता है।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "use:u12",
+     "expect": "result:falls",
+     "say": {
+      "en": "Take 12 units a year and watch ten years.",
+      "hi": "हर साल 12 यूनिट लो और दस साल देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "5 units grow back each year. What happens if you take 5?",
+      "hi": "हर साल 5 यूनिट फिर उगती हैं। 5 लो तो क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It falls to 50 in ten years",
+       "hi": "दस साल में 50 रह जाएगा"
+      },
+      {
+       "id": "b",
+       "en": "It grows past 100",
+       "hi": "100 से ऊपर चला जाएगा"
+      },
+      {
+       "id": "c",
+       "en": "The forest stays at 100",
+       "hi": "जंगल 100 पर बना रहेगा"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "use:u5",
+     "expect": "result:steady",
+     "say": {
+      "en": "Take 5 and check your guess.",
+      "hi": "5 लो और अपना अंदाज़ा जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Use stays sustainable while it is no bigger than renewal. Understanding how fast nature renews is part of physical geography.",
+      "hi": "इस्तेमाल तभी तक टिकाऊ है जब तक वह फिर भरने की रफ़्तार से बड़ा नहीं। प्रकृति कितनी जल्दी भरती है, यह समझना भौतिक भूगोल का हिस्सा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "After 10 years of taking 8 a year, 100 becomes",
+        "hi": "हर साल 8 लेने पर 10 साल बाद 100 कितना रह जाता है?"
+       },
+       "options": [
+        {
+         "en": "20 units",
+         "hi": "20 यूनिट"
+        },
+        {
+         "en": "70 units",
+         "hi": "70 यूनिट"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Each year loses 8 − 5 = 3, so 10 years lose 30.",
+        "hi": "हर साल 8 − 5 = 3 घटता है, यानी 10 साल में 30।"
+       },
+       "wrong": [
+        {
+         "en": "This forgets the 5 that grow back each year.",
+         "hi": "इसमें हर साल फिर उगने वाली 5 यूनिट भूल गए।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the largest take that keeps the forest whole.",
+      "hi": "वह सबसे बड़ी मात्रा ढूँढो जिससे जंगल पूरा बना रहे।"
      }
     }
    ]
@@ -883,7 +1477,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "1.2",
+   "topic": "1.6",
    "use": "Physical vs human geography sort",
    "shows": "Left half: a natural mountain landscape; right half: a busy Indian city street from above",
    "view": "Split frame, same light and sky",
@@ -893,7 +1487,7 @@
   {
    "n": 4,
    "kind": "OBJ",
-   "topic": "1.3",
+   "topic": "1.6",
    "use": "Branches match lab",
    "shows": "A hand-held GPS navigation device showing a plain map screen, cut-out",
    "view": "Front view, transparent background",
@@ -903,7 +1497,7 @@
   {
    "n": 5,
    "kind": "SEQ",
-   "topic": "1.4",
+   "topic": "1.5",
    "use": "Systematic vs regional approach",
    "shows": "Three frames of the same Indian landscape: one with rivers highlighted, one with roads highlighted, one the whole region",
    "view": "Same camera angle and light in all three",
@@ -913,7 +1507,7 @@
   {
    "n": 6,
    "kind": "DIA",
-   "topic": "1.5",
+   "topic": "1.6",
    "use": "Tools of geography reader",
    "shows": "A clean outline of an old paper map beside a modern satellite image of the same Indian town",
    "view": "Top view, equal size, white background",
