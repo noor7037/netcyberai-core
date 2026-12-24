@@ -6,259 +6,322 @@
  "source": "https://ncert.nic.in/textbook/pdf/kesy103.pdf",
  "topics": [
   {
-   "n": "3.0",
-   "title": "Introduction: social institutions",
-   "labs": [
-    "c11-sociology-kesy1-ch03-institutions"
-   ],
-   "why_no_lab": null
-  },
-  {
    "n": "3.1",
-   "title": "Family, marriage and kinship",
+   "title": "What a social institution is",
    "labs": [
-    "c11-sociology-kesy1-ch03-kinship",
-    "c11-sociology-kesy1-ch03-marriage-forms"
+    "c11-sociology-kesy1-ch03-rules-around"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.2",
-   "title": "Work and economic life",
+   "title": "Family and kinship",
    "labs": [
-    "c11-sociology-kesy1-ch03-work-ages"
+    "c11-sociology-kesy1-ch03-where-to-live"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.3",
-   "title": "Politics",
-   "labs": [],
-   "why_no_lab": "The overview lab names politics as the rule-making institution; power and the state return in the social order chapter labs."
-  },
-  {
-   "n": "3.4",
-   "title": "Religion",
+   "title": "Marriage: forms and rules of choosing",
    "labs": [
-    "c11-sociology-kesy1-ch03-sacred"
+    "c11-sociology-kesy1-ch03-match-rules"
    ],
    "why_no_lab": null
   },
   {
-   "n": "3.5",
-   "title": "Education",
+   "n": "3.4",
+   "title": "Work and economic life",
    "labs": [],
-   "why_no_lab": "Best taught by classroom photographs and the reader's discussion questions rather than a click activity."
+   "why_no_lab": "The shift of work from home to factory is shown in the moving diagram and practised through worked cases."
+  },
+  {
+   "n": "3.5",
+   "title": "Politics: power and authority",
+   "labs": [
+    "c11-sociology-kesy1-ch03-who-obeys"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.6",
+   "title": "Religion as a social institution",
+   "labs": [],
+   "why_no_lab": "Beliefs are sensitive; the topic is practised through cases and the lamp diagram rather than a choosing game."
+  },
+  {
+   "n": "3.7",
+   "title": "Education: passing on and sorting",
+   "labs": [
+    "c11-sociology-kesy1-ch03-school-paths"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-sociology-kesy1-ch03-kinship",
+   "id": "c11-sociology-kesy1-ch03-rules-around",
    "topic": "3.1",
-   "template": "society",
+   "template": "scene-rules",
    "title": {
-    "en": "Kinship: a family tree",
-    "hi": "नातेदारी: एक वंश-वृक्ष"
+    "en": "Who decides Meena's next step?",
+    "hi": "मीना का अगला क़दम कौन तय करता है?"
    },
-   "minutes": 7,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "family-tree",
-    "title": {
-     "en": "Who is who in the family?",
-     "hi": "परिवार में कौन क्या लगता है?"
+    "case": {
+     "en": "Meena wants to join Class 11.",
+     "hi": "मीना क्लास 11 में दाख़िला चाहती है।"
     },
-    "intro": {
-     "en": "Link people who are related. Parents go above their children.",
-     "hi": "जो लोग संबंधी हैं उन्हें जोड़ो। माता-पिता अपने बच्चों के ऊपर रहते हैं।"
+    "note": {
+     "en": "A simple model, not a real family or law.",
+     "hi": "आसान मॉडल, असली घर या क़ानून नहीं।"
     },
-    "nodes": [
+    "rule": {
+     "en": "She reaches school when the state opens the door and her family agrees.",
+     "hi": "राज्य दरवाज़ा खोले और परिवार राज़ी हो तो वह स्कूल पहुँचती है।"
+    },
+    "h": 210,
+    "switches": [
      {
-      "id": "dada",
+      "id": "state",
       "label": {
-       "en": "Dada (grandfather)",
-       "hi": "दादा"
+       "en": "State gives free books",
+       "hi": "राज्य मुफ़्त किताबें दे"
       }
      },
      {
-      "id": "dadi",
+      "id": "family",
       "label": {
-       "en": "Dadi (grandmother)",
-       "hi": "दादी"
+       "en": "Family agrees",
+       "hi": "परिवार राज़ी"
       }
      },
      {
-      "id": "papa",
+      "id": "chores",
       "label": {
-       "en": "Papa",
-       "hi": "पापा"
-      }
-     },
-     {
-      "id": "mummy",
-      "label": {
-       "en": "Mummy",
-       "hi": "मम्मी"
-      }
-     },
-     {
-      "id": "chacha",
-      "label": {
-       "en": "Chacha (Papa's brother)",
-       "hi": "चाचा (पापा के भाई)"
-      }
-     },
-     {
-      "id": "you",
-      "label": {
-       "en": "You",
-       "hi": "तुम"
-      }
-     },
-     {
-      "id": "sister",
-      "label": {
-       "en": "Your sister",
-       "hi": "तुम्हारी बहन"
-      }
-     },
-     {
-      "id": "cousin",
-      "label": {
-       "en": "Your cousin",
-       "hi": "तुम्हारा चचेरा भाई या बहन"
+       "en": "Crop-season chores",
+       "hi": "फ़सल के काम"
       }
      }
     ],
-    "links": [
-     [
-      "dada",
-      "dadi",
-      {
-       "en": "Husband and wife, your grandparents",
-       "hi": "पति-पत्नी, तुम्हारे दादा-दादी"
+    "layers": [
+     {
+      "kind": "house",
+      "x": 24,
+      "y": 110,
+      "w": 70,
+      "h": 60,
+      "c": "deep"
+     },
+     {
+      "kind": "box",
+      "x": 260,
+      "y": 90,
+      "w": 80,
+      "h": 80,
+      "c": "teal"
+     },
+     {
+      "kind": "label",
+      "x": 300,
+      "y": 190,
+      "text": {
+       "en": "school",
+       "hi": "स्कूल"
       },
-      "couple"
-     ],
-     [
-      "dada",
-      "papa",
-      {
-       "en": "Dada is Papa's father",
-       "hi": "दादा पापा के पिता हैं"
-      }
-     ],
-     [
-      "dada",
-      "chacha",
-      {
-       "en": "Dada is Chacha's father too",
-       "hi": "दादा चाचा के भी पिता हैं"
-      }
-     ],
-     [
-      "papa",
-      "mummy",
-      {
-       "en": "Your parents are husband and wife",
-       "hi": "तुम्हारे माता-पिता पति-पत्नी हैं"
+      "c": "teal"
+     },
+     {
+      "kind": "label",
+      "x": 60,
+      "y": 190,
+      "text": {
+       "en": "home",
+       "hi": "घर"
       },
-      "couple"
-     ],
-     [
-      "papa",
-      "you",
-      {
-       "en": "Papa is your father",
-       "hi": "पापा तुम्हारे पिता हैं"
-      }
-     ],
-     [
-      "you",
-      "sister",
-      {
-       "en": "You and your sister share the same parents",
-       "hi": "तुम और तुम्हारी बहन के माता-पिता एक ही हैं"
+      "c": "deep"
+     },
+     {
+      "kind": "box",
+      "x": 236,
+      "y": 92,
+      "w": 8,
+      "h": 78,
+      "c": "blush",
+      "unless": [
+       "state"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 160,
+      "c": "plum",
+      "to": {
+       "x": 300,
+       "y": 130
       },
-      "sibling"
-     ],
-     [
-      "chacha",
-      "cousin",
-      {
-       "en": "Chacha is the cousin's father",
-       "hi": "चाचा चचेरे भाई-बहन के पिता हैं"
+      "toWhen": [
+       "state",
+       "family"
+      ],
+      "unless": [
+       "chores"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 160,
+      "c": "plum",
+      "when": [
+       "chores"
+      ],
+      "text": {
+       "en": "held back",
+       "hi": "रुकी"
       }
-     ],
-     [
-      "you",
-      "cousin",
-      {
-       "en": "Chacha's child is your cousin",
-       "hi": "चाचा की संतान तुम्हारी चचेरी बहन या भाई है"
+     }
+    ],
+    "readouts": [
+     {
+      "id": "held",
+      "when": [
+       "state",
+       "family",
+       "chores"
+      ],
+      "say": {
+       "en": "Door open and family agrees, but chores still keep her home.",
+       "hi": "दरवाज़ा खुला, परिवार राज़ी, पर काम उसे घर रोकता है।"
+      }
+     },
+     {
+      "id": "school",
+      "when": [
+       "state",
+       "family"
+      ],
+      "say": {
+       "en": "Meena reaches school.",
+       "hi": "मीना स्कूल पहुँचती है।"
+      }
+     },
+     {
+      "id": "nofamily",
+      "when": [
+       "state"
+      ],
+      "say": {
+       "en": "The state helps, but the family has not agreed.",
+       "hi": "राज्य मदद करता है, पर परिवार राज़ी नहीं।"
+      }
+     },
+     {
+      "id": "nostate",
+      "when": [
+       "family"
+      ],
+      "say": {
+       "en": "The family agrees, but costs still bar her.",
+       "hi": "परिवार राज़ी, पर ख़र्च रोक रहा है।"
+      }
+     },
+     {
+      "id": "none",
+      "say": {
+       "en": "Turn on what each institution does.",
+       "hi": "हर संस्था का काम चालू करो।"
+      }
+     }
+    ],
+    "missions": [
+     {
+      "id": "m1",
+      "ask": {
+       "en": "Get Meena to school.",
+       "hi": "मीना को स्कूल पहुँचाओ।"
       },
-      "cousin"
-     ]
+      "reach": "school",
+      "after": {
+       "en": "Two institutions had to act together.",
+       "hi": "दो संस्थाओं को साथ चलना पड़ा।"
+      }
+     },
+     {
+      "id": "m2",
+      "ask": {
+       "en": "Now show a case where she is still held back.",
+       "hi": "अब ऐसा हाल दिखाओ जहाँ वह फिर भी रुकी रहे।"
+      },
+      "reach": "held",
+      "after": {
+       "en": "Household duties limit her even with the door open.",
+       "hi": "दरवाज़ा खुला हो तब भी घर के काम रोकते हैं।"
+      }
+     }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "link",
-     "expect": "linked",
+     "target": "switch:state",
+     "expect": "shown:nofamily",
      "say": {
-      "en": "Tap \"Dada (grandfather)\" and \"Papa\", then press Link.",
-      "hi": "\"दादा\" और \"पापा\" छुओ, फिर जोड़ो दबाओ।"
+      "en": "Tap \"State gives free books\".",
+      "hi": "\"राज्य मुफ़्त किताबें दे\" टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Papa's brother's child is your…",
-      "hi": "पापा के भाई की संतान तुम्हारी… है"
+      "en": "The state now pays for books. Will she surely reach school?",
+      "hi": "राज्य किताबें दे रहा है। क्या वह पक्का स्कूल पहुँचेगी?"
      },
      "options": [
       {
-       "id": "cousin",
-       "en": "cousin",
-       "hi": "चचेरी बहन या भाई"
+       "id": "a",
+       "en": "Yes, free books settle everything",
+       "hi": "हाँ, मुफ़्त किताबें सब हल कर देती हैं"
       },
       {
-       "id": "brother",
-       "en": "brother",
-       "hi": "सगा भाई"
+       "id": "b",
+       "en": "No, the family and other duties also matter",
+       "hi": "नहीं, परिवार और बाक़ी ज़िम्मेदारियाँ भी मायने रखती हैं"
       },
       {
-       "id": "uncle",
-       "en": "uncle",
-       "hi": "चाचा"
+       "id": "c",
+       "en": "Yes, the family has no say",
+       "hi": "हाँ, परिवार की कोई राय नहीं होती"
       }
      ],
-     "answer": "cousin"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "link",
-     "expect": "linked",
+     "target": "switch:family",
+     "expect": "shown:school",
      "say": {
-      "en": "Tap \"Papa\" and \"You\", then press Link.",
-      "hi": "\"पापा\" और \"तुम\" छुओ, फिर जोड़ो दबाओ।"
+      "en": "Tap \"Family agrees\".",
+      "hi": "\"परिवार राज़ी\" टैप करो।"
      }
     },
     {
      "kind": "do",
-     "target": "link",
-     "expect": "complete",
+     "target": "switch:chores",
+     "expect": "shown:held",
      "say": {
-      "en": "Finish the tree by linking the rest.",
-      "hi": "बाक़ी लोगों को जोड़कर वृक्ष पूरा करो।"
+      "en": "Tap \"Crop-season chores\".",
+      "hi": "\"फ़सल के काम\" टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Kinship is the web of relatives we are born into or gain by marriage. Relatives by blood come from a common ancestor, like grandfather and father. Relatives by marriage come through a husband or wife. A family tree shows who stands in which generation.",
-      "hi": "नातेदारी रिश्तेदारों का वह जाल है जिसमें हम जन्म लेते हैं या विवाह से जुड़ते हैं। रक्त-संबंधी एक साझे पूर्वज से आते हैं, जैसे दादा और पिता। विवाह के संबंधी पति या पत्नी के ज़रिए जुड़ते हैं। वंश-वृक्ष दिखाता है कि कौन किस पीढ़ी में है।"
+      "en": "State, family and work each shape her path; no single institution decides alone.",
+      "hi": "राज्य, परिवार और काम, तीनों रास्ता गढ़ते हैं; कोई एक अकेले तय नहीं करता।"
      }
     },
     {
@@ -266,74 +329,46 @@
      "items": [
       {
        "q": {
-        "en": "Dada's wife is your…",
-        "hi": "दादा की पत्नी तुम्हारी… हैं"
+        "en": "What kept her from school even with free books and agreement?",
+        "hi": "मुफ़्त किताबें और हामी के बाद भी उसे क्या रोक रहा था?"
        },
        "options": [
         {
-         "en": "Dadi, father's mother",
-         "hi": "दादी, पिता की माँ"
+         "en": "a lack of interest",
+         "hi": "रुचि की कमी"
         },
         {
-         "en": "Nani, mother's mother",
-         "hi": "नानी, माँ की माँ"
+         "en": "a locked school gate",
+         "hi": "स्कूल का बंद फाटक"
         },
         {
-         "en": "Bua, father's sister",
-         "hi": "बुआ, पिता की बहन"
+         "en": "a rule against study",
+         "hi": "पढ़ाई के ख़िलाफ़ नियम"
+        },
+        {
+         "en": "household work in the crop season",
+         "hi": "फ़सल के मौसम का घर का काम"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "Your father's mother is Dadi.",
-        "hi": "पिता की माँ दादी होती हैं।"
+        "en": "A duty still held her.",
+        "hi": "एक ज़िम्मेदारी ने रोका।"
        },
        "wrong": [
-        "",
         {
-         "en": "Nani is the mother of your mother, not of your father.",
-         "hi": "नानी तुम्हारी माँ की माँ हैं, पिता की नहीं।"
+         "en": "She wants to study.",
+         "hi": "वह पढ़ना चाहती है।"
         },
         {
-         "en": "Bua is a sister of your father, one generation up.",
-         "hi": "बुआ तुम्हारे पिता की बहन हैं, एक पीढ़ी ऊपर।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which pair are in the same generation?",
-        "hi": "कौन-सी जोड़ी एक ही पीढ़ी की है?"
-       },
-       "options": [
-        {
-         "en": "You and your cousin",
-         "hi": "तुम और तुम्हारा चचेरा भाई या बहन"
+         "en": "The door was open.",
+         "hi": "दरवाज़ा खुला था।"
         },
         {
-         "en": "You and Papa",
-         "hi": "तुम और पापा"
+         "en": "No such rule was added.",
+         "hi": "ऐसा नियम नहीं जोड़ा।"
         },
-        {
-         "en": "You and Dada",
-         "hi": "तुम और दादा"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Cousins are children of two brothers or sisters, so they are the same generation.",
-        "hi": "चचेरे भाई-बहन दो भाइयों या बहनों की संतान हैं, इसलिए एक ही पीढ़ी के हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Papa is one generation above you.",
-         "hi": "पापा तुमसे एक पीढ़ी ऊपर हैं।"
-        },
-        {
-         "en": "Dada is two generations above you.",
-         "hi": "दादा तुमसे दो पीढ़ी ऊपर हैं।"
-        }
+        ""
        ]
       }
      ]
@@ -341,97 +376,265 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Draw the family tree of a friend or neighbour. Do you see the same pattern or a different one?",
-      "hi": "अपने किसी दोस्त या पड़ोसी का वंश-वृक्ष बनाओ। क्या वही ढाँचा दिखता है या अलग?"
+      "en": "Change one switch at a time and see which institution does what.",
+      "hi": "एक-एक स्विच बदलकर देखो कौन सी संस्था क्या करती है।"
      }
     }
    ]
   },
   {
-   "id": "c11-sociology-kesy1-ch03-marriage-forms",
-   "topic": "3.1",
-   "template": "match",
+   "id": "c11-sociology-kesy1-ch03-where-to-live",
+   "topic": "3.2",
+   "template": "scene-rules",
    "title": {
-    "en": "Forms of marriage",
-    "hi": "विवाह के रूप"
+    "en": "Where does the new couple live?",
+    "hi": "नया जोड़ा कहाँ रहता है?"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "pairs": [
+    "case": {
+     "en": "Kiran and Devi have just married.",
+     "hi": "किरण और देवी की अभी शादी हुई है।"
+    },
+    "note": {
+     "en": "A made-up couple; customs differ widely.",
+     "hi": "गढ़ा हुआ जोड़ा; रिवाज बहुत अलग होते हैं।"
+    },
+    "rule": {
+     "en": "Residence rules point to one parents' home; a far job can lead to a separate household.",
+     "hi": "रहने का नियम एक माता-पिता के घर की ओर; दूर की नौकरी से अलग घर बन सकता है।"
+    },
+    "h": 220,
+    "switches": [
      {
-      "id": "mono",
-      "left": {
-       "en": "Monogamy",
-       "hi": "एकविवाह"
+      "id": "patri",
+      "label": {
+       "en": "Patrilocal rule",
+       "hi": "पितृस्थानिक नियम"
       },
-      "right": {
-       "en": "A person has only one spouse at a time",
-       "hi": "एक समय में व्यक्ति का एक ही जीवनसाथी होता है"
+      "group": "r"
+     },
+     {
+      "id": "matri",
+      "label": {
+       "en": "Matrilocal rule",
+       "hi": "मातृस्थानिक नियम"
       },
-      "why": {
-       "en": "Mono means one.",
-       "hi": "मोनो का अर्थ है एक।"
+      "group": "r"
+     },
+     {
+      "id": "job",
+      "label": {
+       "en": "Job in a far city",
+       "hi": "दूर शहर में नौकरी"
+      }
+     }
+    ],
+    "layers": [
+     {
+      "kind": "house",
+      "x": 24,
+      "y": 90,
+      "w": 76,
+      "h": 64,
+      "c": "deep"
+     },
+     {
+      "kind": "house",
+      "x": 260,
+      "y": 90,
+      "w": 76,
+      "h": 64,
+      "c": "teal"
+     },
+     {
+      "kind": "label",
+      "x": 62,
+      "y": 170,
+      "text": {
+       "en": "his parents",
+       "hi": "पति के माता-पिता"
+      },
+      "c": "deep"
+     },
+     {
+      "kind": "label",
+      "x": 298,
+      "y": 170,
+      "text": {
+       "en": "her parents",
+       "hi": "पत्नी के माता-पिता"
+      },
+      "c": "teal"
+     },
+     {
+      "kind": "house",
+      "x": 146,
+      "y": 24,
+      "w": 68,
+      "h": 54,
+      "c": "plum",
+      "when": [
+       "job"
+      ]
+     },
+     {
+      "kind": "label",
+      "x": 180,
+      "y": 98,
+      "text": {
+       "en": "own home",
+       "hi": "अपना घर"
+      },
+      "c": "plum",
+      "when": [
+       "job"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 168,
+      "y": 170,
+      "c": "sky",
+      "to": {
+       "x": 90,
+       "y": 150
+      },
+      "toWhen": [
+       "patri"
+      ],
+      "unless": [
+       "job",
+       "matri"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 194,
+      "y": 170,
+      "c": "blush",
+      "to": {
+       "x": 112,
+       "y": 150
+      },
+      "toWhen": [
+       "patri"
+      ],
+      "unless": [
+       "job",
+       "matri"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 168,
+      "y": 170,
+      "c": "sky",
+      "when": [
+       "matri"
+      ],
+      "unless": [
+       "job",
+       "patri"
+      ],
+      "to": {
+       "x": 250,
+       "y": 150
+      },
+      "toWhen": [
+       "matri"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 194,
+      "y": 170,
+      "c": "blush",
+      "when": [
+       "matri"
+      ],
+      "unless": [
+       "job",
+       "patri"
+      ],
+      "to": {
+       "x": 272,
+       "y": 150
+      },
+      "toWhen": [
+       "matri"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 168,
+      "y": 66,
+      "c": "sky",
+      "when": [
+       "job"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 194,
+      "y": 66,
+      "c": "blush",
+      "when": [
+       "job"
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "own",
+      "when": [
+       "job"
+      ],
+      "say": {
+       "en": "The far job leads to a household of their own.",
+       "hi": "दूर की नौकरी से उनका अपना घर बनता है।"
       }
      },
      {
-      "id": "polygyny",
-      "left": {
-       "en": "Polygyny",
-       "hi": "बहुपत्नी विवाह"
-      },
-      "right": {
-       "en": "One man married to more than one woman at the same time",
-       "hi": "एक पुरुष का एक ही समय कई स्त्रियों से विवाह"
-      },
-      "why": {
-       "en": "Gyny refers to women.",
-       "hi": "गाइनी का संबंध स्त्रियों से है।"
+      "id": "patri",
+      "when": [
+       "patri"
+      ],
+      "say": {
+       "en": "They live with his parents.",
+       "hi": "वे पति के माता-पिता के साथ रहते हैं।"
       }
      },
      {
-      "id": "polyandry",
-      "left": {
-       "en": "Polyandry",
-       "hi": "बहुपति विवाह"
-      },
-      "right": {
-       "en": "One woman married to more than one man at the same time",
-       "hi": "एक स्त्री का एक ही समय कई पुरुषों से विवाह"
-      },
-      "why": {
-       "en": "Andry refers to men.",
-       "hi": "एंड्री का संबंध पुरुषों से है।"
+      "id": "matri",
+      "when": [
+       "matri"
+      ],
+      "say": {
+       "en": "They live with her parents.",
+       "hi": "वे पत्नी के माता-पिता के साथ रहते हैं।"
       }
      },
      {
-      "id": "endogamy",
-      "left": {
-       "en": "Endogamy",
-       "hi": "अंतर्विवाह"
-      },
-      "right": {
-       "en": "Marrying within a group such as a caste or community",
-       "hi": "अपने ही समूह, जैसे जाति या समुदाय, में विवाह"
-      },
-      "why": {
-       "en": "Endo means within.",
-       "hi": "एंडो का अर्थ है भीतर।"
+      "id": "none",
+      "say": {
+       "en": "Choose a residence rule.",
+       "hi": "रहने का नियम चुनो।"
       }
-     },
+     }
+    ],
+    "missions": [
      {
-      "id": "exogamy",
-      "left": {
-       "en": "Exogamy",
-       "hi": "बहिर्विवाह"
+      "id": "m1",
+      "ask": {
+       "en": "Let the couple live with her parents.",
+       "hi": "जोड़े को पत्नी के माता-पिता के साथ रखो।"
       },
-      "right": {
-       "en": "Marrying outside a group such as one's own gotra or village",
-       "hi": "अपने गोत्र या गाँव जैसे समूह के बाहर विवाह"
-      },
-      "why": {
-       "en": "Exo means outside.",
-       "hi": "एक्सो का अर्थ है बाहर।"
+      "reach": "matri",
+      "after": {
+       "en": "That is matrilocal residence.",
+       "hi": "यह मातृस्थानिक निवास है।"
       }
      }
     ]
@@ -439,61 +642,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:mono",
-     "expect": "matched:mono",
+     "target": "switch:patri",
+     "expect": "shown:patri",
      "say": {
-      "en": "Tap \"Monogamy\" on the left, then its partner on the right.",
-      "hi": "बाईं ओर \"एकविवाह\" छुओ, फिर दाईं ओर उसका जोड़ीदार छुओ।"
+      "en": "Tap \"Patrilocal rule\".",
+      "hi": "\"पितृस्थानिक नियम\" टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which of these matches polyandry?",
-      "hi": "इनमें से कौन बहुपति विवाह से मेल खाता है?"
+      "en": "Switch to the matrilocal rule. Where will they live?",
+      "hi": "मातृस्थानिक नियम चुनो। वे कहाँ रहेंगे?"
      },
      "options": [
       {
-       "id": "polyandry",
-       "en": "One woman married to more than one man at the same time",
-       "hi": "एक स्त्री का एक ही समय कई पुरुषों से विवाह"
+       "id": "a",
+       "en": "With his parents",
+       "hi": "पति के माता-पिता के साथ"
       },
       {
-       "id": "mono",
-       "en": "A person has only one spouse at a time",
-       "hi": "एक समय में व्यक्ति का एक ही जीवनसाथी होता है"
+       "id": "b",
+       "en": "With her parents",
+       "hi": "पत्नी के माता-पिता के साथ"
       },
       {
-       "id": "polygyny",
-       "en": "One man married to more than one woman at the same time",
-       "hi": "एक पुरुष का एक ही समय कई स्त्रियों से विवाह"
+       "id": "c",
+       "en": "Always in a new house",
+       "hi": "हमेशा नए घर में"
       }
      ],
-     "answer": "polyandry"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "left:polyandry",
-     "expect": "matched:polyandry",
+     "target": "switch:matri",
+     "expect": "shown:matri",
      "say": {
-      "en": "Now match \"Polyandry\".",
-      "hi": "अब \"बहुपति विवाह\" का जोड़ा बनाओ।"
+      "en": "Tap \"Matrilocal rule\".",
+      "hi": "\"मातृस्थानिक नियम\" टैप करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "switch:job",
+     "expect": "shown:own",
      "say": {
-      "en": "Match the rest of the cards.",
-      "hi": "बाक़ी सारे कार्ड जोड़ो।"
+      "en": "Tap \"Job in a far city\".",
+      "hi": "\"दूर शहर में नौकरी\" टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Societies arrange marriage in different ways. Monogamy, one spouse, is most common. Polygyny and polyandry mean more than one wife or husband. Endogamy means marrying inside a group, exogamy outside it. Rules about whom one may marry shape families and kinship.",
-      "hi": "समाज विवाह को अलग-अलग ढंग से तय करते हैं। एकविवाह, यानी एक जीवनसाथी, सबसे आम है। बहुपत्नी और बहुपति विवाह में एक से ज़्यादा पत्नी या पति होते हैं। अंतर्विवाह समूह के भीतर, बहिर्विवाह समूह के बाहर होता है। किससे विवाह हो सकता है, यह नियम परिवार और नातेदारी को ढालते हैं।"
+      "en": "The residence rule placed them with one set of parents until work moved them. Family forms answer to both custom and economy.",
+      "hi": "नियम ने उन्हें एक माता-पिता के साथ रखा, जब तक काम ने हटा नहीं दिया। परिवार रिवाज और अर्थव्यवस्था दोनों से बनता है।"
      }
     },
     {
@@ -501,44 +704,301 @@
      "items": [
       {
        "q": {
-        "en": "A man has two wives at the same time. This is…",
-        "hi": "एक पुरुष की एक ही समय दो पत्नियाँ हैं। यह है…"
+        "en": "Under the matrilocal rule without a far job, the couple lives with",
+        "hi": "दूर की नौकरी न हो तो मातृस्थानिक नियम में जोड़ा रहता है"
        },
        "options": [
         {
-         "en": "monogamy",
-         "hi": "एकविवाह"
+         "en": "the husband's parents",
+         "hi": "पति के माता-पिता के साथ"
         },
         {
-         "en": "polygyny",
-         "hi": "बहुपत्नी विवाह"
+         "en": "neither family ever",
+         "hi": "किसी परिवार के साथ नहीं"
         },
         {
-         "en": "polyandry",
-         "hi": "बहुपति विवाह"
+         "en": "a hostel",
+         "hi": "हॉस्टल में"
+        },
+        {
+         "en": "the wife's parents",
+         "hi": "पत्नी के माता-पिता के साथ"
         }
        ],
-       "answer": 1,
+       "answer": 3,
        "why": {
-        "en": "More than one wife for one man is polygyny.",
-        "hi": "एक पुरुष की एक से अधिक पत्नियाँ बहुपत्नी विवाह है।"
+        "en": "That is matrilocal.",
+        "hi": "यही मातृस्थानिक है।"
        },
        "wrong": [
         {
-         "en": "Monogamy means only one spouse.",
-         "hi": "एकविवाह में सिर्फ़ एक जीवनसाथी होता है।"
+         "en": "Patrilocal.",
+         "hi": "पितृस्थानिक।"
         },
-        "",
         {
-         "en": "Polyandry is one woman with several husbands.",
-         "hi": "बहुपति विवाह में एक स्त्री के कई पति होते हैं।"
-        }
+         "en": "Not without a reason to move.",
+         "hi": "बिना वजह अलग नहीं।"
+        },
+        {
+         "en": "Not a residence rule.",
+         "hi": "यह निवास का नियम नहीं।"
+        },
+        ""
        ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the far job under both rules.",
+      "hi": "दोनों नियमों में दूर की नौकरी आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-sociology-kesy1-ch03-match-rules",
+   "topic": "3.3",
+   "template": "scene-rules",
+   "title": {
+    "en": "Does custom accept this match?",
+    "hi": "क्या रिवाज यह रिश्ता मानता है?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "case": {
+     "en": "A community follows both a group rule and a village rule.",
+     "hi": "एक समुदाय समूह वाला और गाँव वाला, दोनों नियम मानता है।"
+    },
+    "note": {
+     "en": "Custom only, not law: the law lets adults choose. Same colour means same group.",
+     "hi": "यह बस रिवाज है, क़ानून नहीं: क़ानून वयस्कों को चुनने देता है। एक रंग मतलब एक समूह।"
+    },
+    "rule": {
+     "en": "Accepted by custom only when the group matches and the village differs.",
+     "hi": "रिवाज तभी मानता है जब समूह एक हो और गाँव अलग।"
+    },
+    "h": 200,
+    "switches": [
+     {
+      "id": "same",
+      "label": {
+       "en": "Partner from same group",
+       "hi": "साथी उसी समूह का"
+      }
+     },
+     {
+      "id": "far",
+      "label": {
+       "en": "Partner from another village",
+       "hi": "साथी दूसरे गाँव का"
+      }
+     }
+    ],
+    "layers": [
+     {
+      "kind": "ring",
+      "x": 90,
+      "y": 100,
+      "r": 78,
+      "h": 74,
+      "c": "teal"
+     },
+     {
+      "kind": "label",
+      "x": 90,
+      "y": 190,
+      "text": {
+       "en": "her village",
+       "hi": "उसका गाँव"
+      },
+      "c": "teal"
+     },
+     {
+      "kind": "ring",
+      "x": 270,
+      "y": 100,
+      "r": 78,
+      "h": 74,
+      "c": "sky"
+     },
+     {
+      "kind": "label",
+      "x": 270,
+      "y": 190,
+      "text": {
+       "en": "other village",
+       "hi": "दूसरा गाँव"
+      },
+      "c": "sky"
+     },
+     {
+      "kind": "person",
+      "x": 90,
+      "y": 90,
+      "c": "plum",
+      "text": {
+       "en": "Asha",
+       "hi": "आशा"
+      }
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 124,
+      "c": "deep",
+      "to": {
+       "x": 270,
+       "y": 124
+      },
+      "toWhen": [
+       "far"
+      ],
+      "unless": [
+       "same"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 124,
+      "c": "plum",
+      "to": {
+       "x": 270,
+       "y": 124
+      },
+      "toWhen": [
+       "far"
+      ],
+      "when": [
+       "same"
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "yes",
+      "when": [
+       "same",
+       "far"
+      ],
+      "say": {
+       "en": "Custom accepts: same group, another village.",
+       "hi": "रिवाज मानता है: वही समूह, दूसरा गाँव।"
+      }
+     },
+     {
+      "id": "village",
+      "when": [
+       "same"
+      ],
+      "say": {
+       "en": "Custom objects: same village (exogamy rule).",
+       "hi": "रिवाज ऐतराज़ करता है: वही गाँव (बहिर्विवाह नियम)।"
+      }
+     },
+     {
+      "id": "group",
+      "when": [
+       "far"
+      ],
+      "say": {
+       "en": "Custom objects: another group (endogamy rule).",
+       "hi": "रिवाज ऐतराज़ करता है: दूसरा समूह (अंतर्विवाह नियम)।"
+      }
+     },
+     {
+      "id": "none",
+      "say": {
+       "en": "Choose the partner's group and village.",
+       "hi": "साथी का समूह और गाँव चुनो।"
+      }
+     }
+    ],
+    "missions": [
+     {
+      "id": "m1",
+      "ask": {
+       "en": "Find the match that custom accepts.",
+       "hi": "वह रिश्ता ढूँढो जिसे रिवाज मानता है।"
+      },
+      "reach": "yes",
+      "after": {
+       "en": "Both rules had to be met.",
+       "hi": "दोनों नियम पूरे करने पड़े।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "switch:same",
+     "expect": "shown:village",
+     "say": {
+      "en": "Tap \"Partner from same group\".",
+      "hi": "\"साथी उसी समूह का\" टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Same group, but same village. Will custom accept?",
+      "hi": "वही समूह, पर वही गाँव। क्या रिवाज मानेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, the same group is enough",
+       "hi": "हाँ, वही समूह काफ़ी है"
       },
       {
+       "id": "b",
+       "en": "No, the village exogamy rule objects",
+       "hi": "नहीं, ग्राम बहिर्विवाह का नियम ऐतराज़ करता है"
+      },
+      {
+       "id": "c",
+       "en": "Yes, villages never matter",
+       "hi": "हाँ, गाँव कभी मायने नहीं रखता"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "switch:far",
+     "expect": "shown:yes",
+     "say": {
+      "en": "Tap \"Partner from another village\".",
+      "hi": "\"साथी दूसरे गाँव का\" टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "switch:same",
+     "expect": "shown:group",
+     "say": {
+      "en": "Turn off \"same group\".",
+      "hi": "\"वही समूह\" बंद करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Two different rules act on two different units: group and village. Law, not custom, decides whether adults may marry.",
+      "hi": "दो अलग नियम दो इकाइयों पर चलते हैं: समूह और गाँव। वयस्क विवाह कर सकते हैं या नहीं, यह क़ानून तय करता है, रिवाज नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
        "q": {
-        "en": "A rule says you must marry outside your own village. This is…",
-        "hi": "एक नियम कहता है कि अपने गाँव के बाहर विवाह करना है। यह है…"
+        "en": "Marrying within the same group is which rule?",
+        "hi": "उसी समूह के अंदर विवाह कौन सा नियम है?"
        },
        "options": [
         {
@@ -546,29 +1006,37 @@
          "hi": "बहिर्विवाह"
         },
         {
-         "en": "endogamy",
-         "hi": "अंतर्विवाह"
+         "en": "polygyny",
+         "hi": "बहुपत्नी विवाह"
         },
         {
          "en": "monogamy",
          "hi": "एकविवाह"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Marrying outside a named group is exogamy.",
-        "hi": "किसी नामित समूह के बाहर विवाह बहिर्विवाह है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Endogamy is marrying inside a group.",
-         "hi": "अंतर्विवाह समूह के भीतर विवाह है।"
         },
         {
-         "en": "Monogamy is about the number of spouses, not the group.",
-         "hi": "एकविवाह जीवनसाथियों की संख्या की बात है, समूह की नहीं।"
+         "en": "endogamy",
+         "hi": "अंतर्विवाह"
         }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Within.",
+        "hi": "अंदर।"
+       },
+       "wrong": [
+        {
+         "en": "Outside.",
+         "hi": "बाहर।"
+        },
+        {
+         "en": "Number of wives.",
+         "hi": "पत्नियों की गिनती।"
+        },
+        {
+         "en": "Number of spouses.",
+         "hi": "जीवनसाथियों की गिनती।"
+        },
+        ""
        ]
       }
      ]
@@ -576,50 +1044,225 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Marriage customs and songs differ across India. Ask an elder about one custom in your family and what it tells about the rules of marriage.",
-      "hi": "भारत में विवाह की रीतियाँ और गीत अलग-अलग हैं। किसी बड़े से अपने परिवार की एक रीति पूछो और देखो वह विवाह के नियमों के बारे में क्या बताती है।"
+      "en": "Try all four combinations.",
+      "hi": "चारों जोड़ आज़माओ।"
      }
     }
    ]
   },
   {
-   "id": "c11-sociology-kesy1-ch03-work-ages",
-   "topic": "3.2",
-   "template": "sequence",
+   "id": "c11-sociology-kesy1-ch03-who-obeys",
+   "topic": "3.5",
+   "template": "scene-rules",
    "title": {
-    "en": "How work has changed",
-    "hi": "काम का बदलता रूप"
+    "en": "Power or authority?",
+    "hi": "सत्ता या प्राधिकार?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "items": [
+    "case": {
+     "en": "A group is told: \"Stop the game now.\"",
+     "hi": "एक समूह से कहा जाता है, \"खेल अभी रोको।\""
+    },
+    "note": {
+     "en": "A simple model of why people comply.",
+     "hi": "लोग क्यों मानते हैं, इसका आसान मॉडल।"
+    },
+    "rule": {
+     "en": "If people accept the order as right, it is authority. If they obey only from fear, it is power without authority.",
+     "hi": "लोग आदेश को सही मानें तो प्राधिकार; बस डर से मानें तो प्राधिकार के बिना सत्ता।"
+    },
+    "h": 200,
+    "switches": [
      {
-      "id": "hunt",
-      "text": {
-       "en": "Hunting and gathering: food from forests and rivers",
-       "hi": "शिकार और संग्रह: जंगल और नदियों से भोजन"
+      "id": "rule",
+      "label": {
+       "en": "A rule people accept",
+       "hi": "लोगों का माना नियम"
       }
      },
      {
-      "id": "farm",
+      "id": "threat",
+      "label": {
+       "en": "A threat of harm",
+       "hi": "नुक़सान की धमकी"
+      }
+     }
+    ],
+    "layers": [
+     {
+      "kind": "person",
+      "x": 50,
+      "y": 90,
+      "c": "ink",
       "text": {
-       "en": "Settled farming and herding: villages and crafts grow",
-       "hi": "बसी खेती और पशुपालन: गाँव और दस्तकारी बढ़ती है"
+       "en": "speaker",
+       "hi": "कहने वाला"
       }
      },
      {
-      "id": "factory",
+      "kind": "person",
+      "x": 200,
+      "y": 90,
+      "c": "sky",
+      "to": {
+       "x": 200,
+       "y": 120
+      },
+      "toWhen": [
+       "rule"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 250,
+      "y": 90,
+      "c": "teal",
+      "to": {
+       "x": 250,
+       "y": 120
+      },
+      "toWhen": [
+       "rule"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 300,
+      "y": 90,
+      "c": "plum",
+      "to": {
+       "x": 300,
+       "y": 120
+      },
+      "toWhen": [
+       "rule"
+      ]
+     },
+     {
+      "kind": "box",
+      "x": 90,
+      "y": 60,
+      "w": 56,
+      "h": 40,
+      "c": "teal",
+      "when": [
+       "rule"
+      ]
+     },
+     {
+      "kind": "label",
+      "x": 118,
+      "y": 84,
       "text": {
-       "en": "Factory work: machines and wages draw workers to towns",
-       "hi": "कारख़ाने का काम: मशीनें और मज़दूरी मज़दूरों को शहर लाती हैं"
+       "en": "rule",
+       "hi": "नियम"
+      },
+      "c": "teal",
+      "when": [
+       "rule"
+      ]
+     },
+     {
+      "kind": "link",
+      "x": 80,
+      "y": 96,
+      "x2": 180,
+      "y2": 96,
+      "c": "blush",
+      "when": [
+       "threat"
+      ]
+     },
+     {
+      "kind": "label",
+      "x": 130,
+      "y": 130,
+      "text": {
+       "en": "threat",
+       "hi": "धमकी"
+      },
+      "c": "blush",
+      "when": [
+       "threat"
+      ]
+     },
+     {
+      "kind": "ring",
+      "x": 250,
+      "y": 110,
+      "r": 85,
+      "h": 60,
+      "c": "teal",
+      "when": [
+       "rule"
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "mix",
+      "when": [
+       "rule",
+       "threat"
+      ],
+      "say": {
+       "en": "They accept the rule, but the threat adds fear.",
+       "hi": "वे नियम मानते हैं, पर धमकी डर भी जोड़ती है।"
       }
      },
      {
-      "id": "service",
-      "text": {
-       "en": "Service and information work: banks, schools, software",
-       "hi": "सेवा और सूचना का काम: बैंक, स्कूल, सॉफ़्टवेयर"
+      "id": "auth",
+      "when": [
+       "rule"
+      ],
+      "say": {
+       "en": "Authority: they accept it as right.",
+       "hi": "प्राधिकार: वे इसे सही मानते हैं।"
+      }
+     },
+     {
+      "id": "power",
+      "when": [
+       "threat"
+      ],
+      "say": {
+       "en": "Power without authority: they obey from fear.",
+       "hi": "बिना प्राधिकार की सत्ता: वे डर से मानते हैं।"
+      }
+     },
+     {
+      "id": "none",
+      "say": {
+       "en": "Give the speaker a reason to be obeyed.",
+       "hi": "कहने वाले को मनवाने की वजह दो।"
+      }
+     }
+    ],
+    "missions": [
+     {
+      "id": "m1",
+      "ask": {
+       "en": "Show obedience that is not authority.",
+       "hi": "ऐसा आज्ञापालन दिखाओ जो प्राधिकार नहीं।"
+      },
+      "reach": "power",
+      "after": {
+       "en": "Fear is not legitimacy.",
+       "hi": "डर वैधता नहीं है।"
+      }
+     },
+     {
+      "id": "m2",
+      "ask": {
+       "en": "Now show authority.",
+       "hi": "अब प्राधिकार दिखाओ।"
+      },
+      "reach": "auth",
+      "after": {
+       "en": "Acceptance made the difference.",
+       "hi": "स्वीकार ने फ़र्क़ किया।"
       }
      }
     ]
@@ -627,61 +1270,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:hunt",
-     "expect": "placed:hunt",
+     "target": "switch:threat",
+     "expect": "shown:power",
      "say": {
-      "en": "Put \"Hunting and gathering: food from forests and rivers\" in place 1.",
-      "hi": "\"शिकार और संग्रह: जंगल और नदियों से भोजन\" को स्थान 1 पर रखो।"
+      "en": "Tap \"A threat of harm\".",
+      "hi": "\"नुक़सान की धमकी\" टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which kind of work came last in this story?",
-      "hi": "इस कहानी में किस तरह का काम सबसे बाद में आया?"
+      "en": "Everyone stops out of fear. Is this authority?",
+      "hi": "सब डर से रुक जाते हैं। क्या यह प्राधिकार है?"
      },
      "options": [
       {
-       "id": "service",
-       "en": "Service and information work",
-       "hi": "सेवा और सूचना का काम"
+       "id": "a",
+       "en": "Yes, obeying is enough",
+       "hi": "हाँ, मान लेना काफ़ी है"
       },
       {
-       "id": "hunt",
-       "en": "Hunting and gathering",
-       "hi": "शिकार और संग्रह"
+       "id": "b",
+       "en": "Yes, fear makes it just",
+       "hi": "हाँ, डर इसे उचित बनाता है"
       },
       {
-       "id": "farm",
-       "en": "Farming",
-       "hi": "खेती"
+       "id": "c",
+       "en": "No, they do not accept it as right",
+       "hi": "नहीं, वे इसे सही नहीं मानते"
       }
      ],
-     "answer": "service"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "item:farm",
-     "expect": "placed:farm",
+     "target": "switch:threat",
+     "expect": "switched:threat",
      "say": {
-      "en": "Put \"Settled farming and herding: villages and crafts grow\" in place 2.",
-      "hi": "\"बसी खेती और पशुपालन: गाँव और दस्तकारी बढ़ती है\" को स्थान 2 पर रखो।"
+      "en": "Turn the threat off.",
+      "hi": "धमकी बंद करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "switch:rule",
+     "expect": "shown:auth",
      "say": {
-      "en": "Arrange the rest, then press Check.",
-      "hi": "बाक़ी को क्रम में लगाओ, फिर जाँचो दबाओ।"
+      "en": "Tap \"A rule people accept\".",
+      "hi": "\"लोगों का माना नियम\" टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "People first found food by hunting and gathering. Farming allowed villages and crafts. Factories brought machine work and wages. Today many people do service work such as teaching, banking and software. Each change reorganised the division of labour.",
-      "hi": "लोग पहले शिकार और संग्रह से भोजन जुटाते थे। खेती से गाँव और दस्तकारी बढ़ी। कारख़ानों ने मशीन का काम और मज़दूरी दी। आज बहुत से लोग सेवा का काम करते हैं, जैसे पढ़ाना, बैंकिंग और सॉफ़्टवेयर। हर बदलाव ने श्रम-विभाजन को नया रूप दिया।"
+      "en": "Both cases get obedience, but only the accepted one is authority.",
+      "hi": "दोनों में आज्ञापालन है, पर प्राधिकार बस माने गए में है।"
      }
     },
     {
@@ -689,73 +1332,45 @@
      "items": [
       {
        "q": {
-        "en": "What drew many workers to towns during industrialisation?",
-        "hi": "औद्योगीकरण के दौरान कई मज़दूर शहरों की ओर क्यों खिंचे?"
+        "en": "What turns power into authority?",
+        "hi": "सत्ता को प्राधिकार क्या बनाता है?"
        },
        "options": [
         {
-         "en": "Wage work in factories",
-         "hi": "कारख़ानों में मज़दूरी का काम"
+         "en": "a louder voice",
+         "hi": "तेज़ आवाज़"
         },
         {
-         "en": "Free land in towns",
-         "hi": "शहरों में मुफ़्त ज़मीन"
+         "en": "acceptance as right and just",
+         "hi": "सही और उचित मानना"
         },
         {
-         "en": "Fewer people in towns",
-         "hi": "शहरों में कम लोग"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Factories offered paid jobs that villages could not.",
-        "hi": "कारख़ाने वेतन वाले काम देते थे जो गाँव नहीं दे सकते थे।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Town land was costly and crowded, not free.",
-         "hi": "शहर की ज़मीन महँगी और भीड़ भरी थी, मुफ़्त नहीं।"
+         "en": "more money alone",
+         "hi": "बस ज़्यादा पैसा"
         },
         {
-         "en": "Towns became more crowded, not emptier.",
-         "hi": "शहर और भीड़ भरे हुए, खाली नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A bank clerk does…",
-        "hi": "बैंक क्लर्क करता है…"
-       },
-       "options": [
-        {
-         "en": "hunting and gathering",
-         "hi": "शिकार और संग्रह"
-        },
-        {
-         "en": "service work",
-         "hi": "सेवा का काम"
-        },
-        {
-         "en": "farming",
-         "hi": "खेती"
+         "en": "a bigger body",
+         "hi": "बड़ा शरीर"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "A bank sells a service, not a made good or a crop.",
-        "hi": "बैंक सेवा देता है, कोई बना माल या फ़सल नहीं।"
+        "en": "Legitimacy.",
+        "hi": "वैधता।"
        },
        "wrong": [
         {
-         "en": "Hunting is a very old way of getting food.",
-         "hi": "शिकार भोजन जुटाने का बहुत पुराना तरीक़ा है।"
+         "en": "Not legitimacy.",
+         "hi": "वैधता नहीं।"
         },
         "",
         {
-         "en": "Farming grows crops; a bank does not.",
-         "hi": "खेती फ़सल उगाती है; बैंक नहीं।"
+         "en": "Not the test.",
+         "hi": "कसौटी नहीं।"
+        },
+        {
+         "en": "That is force.",
+         "hi": "वह बल है।"
         }
        ]
       }
@@ -764,425 +1379,248 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask a grandparent what work people in your area did when they were young. How many of those jobs still exist?",
-      "hi": "किसी दादा-दादी से पूछो कि उनके बचपन में तुम्हारे इलाक़े में लोग क्या काम करते थे। उनमें से कितने काम आज भी हैं?"
+      "en": "Try both switches together.",
+      "hi": "दोनों स्विच साथ आज़माओ।"
      }
     }
    ]
   },
   {
-   "id": "c11-sociology-kesy1-ch03-institutions",
-   "topic": "3.0",
-   "template": "society",
+   "id": "c11-sociology-kesy1-ch03-school-paths",
+   "topic": "3.7",
+   "template": "scene-rules",
    "title": {
-    "en": "Five social institutions",
-    "hi": "पाँच सामाजिक संस्थाएँ"
+    "en": "Which school, for how long?",
+    "hi": "कौन सा स्कूल, कब तक?"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "institutions",
-    "title": {
-     "en": "What does each institution do?",
-     "hi": "हर संस्था क्या काम करती है?"
+    "case": {
+     "en": "Two children start Class 1 in the same town. Follow Meena.",
+     "hi": "एक ही क़स्बे में दो बच्चे क्लास 1 शुरू करते हैं। मीना को देखो।"
     },
-    "intro": {
-     "en": "Link each institution to its main job.",
-     "hi": "हर संस्था को उसके मुख्य काम से जोड़ो।"
+    "note": {
+     "en": "A simple model; real families and schools differ widely.",
+     "hi": "आसान मॉडल; असली घर और स्कूल बहुत अलग होते हैं।"
     },
-    "columns": [
+    "rule": {
+     "en": "Family money and crop-season work shape which school and whether she stays. Support can change that.",
+     "hi": "परिवार का पैसा और फ़सल का काम तय करते हैं कौन सा स्कूल और वह टिके या नहीं। मदद इसे बदल सकती है।"
+    },
+    "h": 220,
+    "switches": [
      {
-      "en": "Institution",
-      "hi": "संस्था"
-     },
-     {
-      "en": "Its main job",
-      "hi": "उसका मुख्य काम"
-     }
-    ],
-    "nodes": [
-     {
-      "id": "fam",
+      "id": "money",
       "label": {
-       "en": "Family",
-       "hi": "परिवार"
+       "en": "Family can pay fees",
+       "hi": "परिवार फ़ीस दे सके"
       }
      },
      {
-      "id": "eco",
+      "id": "work",
       "label": {
-       "en": "Economy",
-       "hi": "अर्थव्यवस्था"
+       "en": "Home work in crop season",
+       "hi": "फ़सल में घर का काम"
       }
      },
      {
-      "id": "pol",
+      "id": "help",
       "label": {
-       "en": "Politics",
-       "hi": "राजनीति"
-      }
-     },
-     {
-      "id": "rel",
-      "label": {
-       "en": "Religion",
-       "hi": "धर्म"
-      }
-     },
-     {
-      "id": "edu",
-      "label": {
-       "en": "Education",
-       "hi": "शिक्षा"
-      }
-     },
-     {
-      "id": "r1",
-      "label": {
-       "en": "Raising children and first care",
-       "hi": "बच्चों का पालन और पहली देखभाल"
-      }
-     },
-     {
-      "id": "r2",
-      "label": {
-       "en": "Producing and sharing goods",
-       "hi": "वस्तुएँ बनाना और बाँटना"
-      }
-     },
-     {
-      "id": "r3",
-      "label": {
-       "en": "Making rules for everyone",
-       "hi": "सबके लिए नियम बनाना"
-      }
-     },
-     {
-      "id": "r4",
-      "label": {
-       "en": "Beliefs and rituals about the sacred",
-       "hi": "पवित्र से जुड़ी आस्था और अनुष्ठान"
-      }
-     },
-     {
-      "id": "r5",
-      "label": {
-       "en": "Passing on knowledge and skills",
-       "hi": "ज्ञान और कौशल आगे देना"
+       "en": "Scholarship and help",
+       "hi": "छात्रवृत्ति और मदद"
       }
      }
     ],
-    "links": [
-     [
-      "fam",
-      "r1",
-      {
-       "en": "The family is the child's first home of care",
-       "hi": "परिवार बच्चे का देखभाल का पहला घर है"
-      }
-     ],
-     [
-      "eco",
-      "r2",
-      {
-       "en": "Farms, factories and shops make and sell things",
-       "hi": "खेत, कारख़ाने और दुकानें चीज़ें बनाते-बेचते हैं"
-      }
-     ],
-     [
-      "pol",
-      "r3",
-      {
-       "en": "Governments and courts set and enforce rules",
-       "hi": "सरकार और अदालतें नियम बनाती और लागू करती हैं"
-      }
-     ],
-     [
-      "rel",
-      "r4",
-      {
-       "en": "Religion gives meaning, prayer and ritual",
-       "hi": "धर्म अर्थ, प्रार्थना और अनुष्ठान देता है"
-      }
-     ],
-     [
-      "edu",
-      "r5",
-      {
-       "en": "Schools teach what a society wants to hand on",
-       "hi": "स्कूल वह सिखाते हैं जो समाज आगे देना चाहता है"
-      }
-     ]
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Tap \"Family\" and \"Raising children and first care\", then press Link.",
-      "hi": "\"परिवार\" और \"बच्चों का पालन और पहली देखभाल\" छुओ, फिर जोड़ो दबाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Which institution makes and enforces rules for the whole country?",
-      "hi": "कौन-सी संस्था पूरे देश के लिए नियम बनाती और लागू करती है?"
-     },
-     "options": [
-      {
-       "id": "pol",
-       "en": "Politics",
-       "hi": "राजनीति"
-      },
-      {
-       "id": "fam",
-       "en": "Family",
-       "hi": "परिवार"
-      },
-      {
-       "id": "rel",
-       "en": "Religion",
-       "hi": "धर्म"
-      }
-     ],
-     "answer": "pol"
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Tap \"Politics\" and \"Making rules for everyone\", then press Link.",
-      "hi": "\"राजनीति\" और \"सबके लिए नियम बनाना\" छुओ, फिर जोड़ो दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "complete",
-     "say": {
-      "en": "Link the other three institutions.",
-      "hi": "बाक़ी तीन संस्थाओं को जोड़ो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A social institution is an organised, lasting way in which a society meets a need shared by many people. Family raises children, the economy provides goods, politics makes rules, religion gives beliefs and rituals, and education passes on knowledge. They depend on one another.",
-      "hi": "सामाजिक संस्था वह संगठित और टिकाऊ तरीक़ा है जिससे समाज बहुत से लोगों की साझी ज़रूरत पूरी करता है। परिवार बच्चों को पालता है, अर्थव्यवस्था वस्तुएँ देती है, राजनीति नियम बनाती है, धर्म आस्था और अनुष्ठान देता है और शिक्षा ज्ञान आगे देती है। ये एक-दूसरे पर निर्भर हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why are institutions called social?",
-        "hi": "संस्थाओं को सामाजिक क्यों कहते हैं?"
-       },
-       "options": [
-        {
-         "en": "They are lasting ways of meeting needs shared by many",
-         "hi": "वे बहुतों की साझी ज़रूरतें पूरी करने के टिकाऊ तरीक़े हैं"
-        },
-        {
-         "en": "They are buildings only",
-         "hi": "वे सिर्फ़ इमारतें हैं"
-        },
-        {
-         "en": "They belong to one family",
-         "hi": "वे एक परिवार की हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "An institution is a pattern of life, not just a place.",
-        "hi": "संस्था जीवन का एक ढर्रा है, सिर्फ़ जगह नहीं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A school is a building, but the institution is the whole system of teaching.",
-         "hi": "स्कूल एक इमारत है, पर संस्था पढ़ाने की पूरी व्यवस्था है।"
-        },
-        {
-         "en": "Institutions serve whole societies, not one family.",
-         "hi": "संस्थाएँ पूरे समाज की सेवा करती हैं, एक परिवार की नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A child learns letters and numbers in school. Which institution is at work?",
-        "hi": "बच्चा स्कूल में अक्षर और गिनती सीखता है। कौन-सी संस्था काम कर रही है?"
-       },
-       "options": [
-        {
-         "en": "Economy",
-         "hi": "अर्थव्यवस्था"
-        },
-        {
-         "en": "Education",
-         "hi": "शिक्षा"
-        },
-        {
-         "en": "Politics",
-         "hi": "राजनीति"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Teaching knowledge and skills is the work of education.",
-        "hi": "ज्ञान और कौशल सिखाना शिक्षा का काम है।"
-       },
-       "wrong": [
-        {
-         "en": "The economy produces and shares goods; it does not mainly teach.",
-         "hi": "अर्थव्यवस्था वस्तुएँ बनाती और बाँटती है; वह मुख्यतः पढ़ाती नहीं।"
-        },
-        "",
-        {
-         "en": "Politics makes rules; it is not the main teacher here.",
-         "hi": "राजनीति नियम बनाती है; यहाँ वह मुख्य शिक्षक नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Pick one thing you did today. Which institutions were involved in it?",
-      "hi": "आज की कोई एक बात चुनो जो तुमने की। उसमें कौन-सी संस्थाएँ शामिल थीं?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-sociology-kesy1-ch03-sacred",
-   "topic": "3.4",
-   "template": "sort",
-   "title": {
-    "en": "Sacred and ordinary",
-    "hi": "पवित्र और साधारण"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "bins": [
+    "layers": [
      {
-      "id": "sacred",
-      "label": {
-       "en": "Sacred (set apart)",
-       "hi": "पवित्र (अलग माना गया)"
+      "kind": "box",
+      "x": 250,
+      "y": 20,
+      "w": 90,
+      "h": 68,
+      "c": "teal"
+     },
+     {
+      "kind": "label",
+      "x": 295,
+      "y": 104,
+      "text": {
+       "en": "well-resourced",
+       "hi": "साधन वाला"
+      },
+      "c": "teal"
+     },
+     {
+      "kind": "box",
+      "x": 250,
+      "y": 130,
+      "w": 90,
+      "h": 50,
+      "c": "deep"
+     },
+     {
+      "kind": "label",
+      "x": 295,
+      "y": 196,
+      "text": {
+       "en": "poorer school",
+       "hi": "कम साधन"
+      },
+      "c": "deep"
+     },
+     {
+      "kind": "house",
+      "x": 24,
+      "y": 110,
+      "w": 70,
+      "h": 56,
+      "c": "plum"
+     },
+     {
+      "kind": "label",
+      "x": 60,
+      "y": 186,
+      "text": {
+       "en": "home",
+       "hi": "घर"
+      },
+      "c": "plum"
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 150,
+      "c": "plum",
+      "to": {
+       "x": 230,
+       "y": 70
+      },
+      "toWhen": [
+       "money"
+      ],
+      "unless": [
+       "work",
+       "help"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 150,
+      "c": "plum",
+      "to": {
+       "x": 230,
+       "y": 70
+      },
+      "toWhen": [
+       "help"
+      ],
+      "when": [
+       "help"
+      ],
+      "unless": [
+       "work"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 150,
+      "c": "plum",
+      "to": {
+       "x": 60,
+       "y": 100
+      },
+      "toWhen": [
+       "work"
+      ],
+      "when": [
+       "work"
+      ],
+      "unless": [
+       "help"
+      ]
+     },
+     {
+      "kind": "person",
+      "x": 130,
+      "y": 150,
+      "c": "plum",
+      "when": [
+       "work",
+       "help"
+      ],
+      "to": {
+       "x": 230,
+       "y": 150
+      },
+      "toWhen": [
+       "work"
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "stay",
+      "when": [
+       "work",
+       "help"
+      ],
+      "say": {
+       "en": "Help keeps her in a school despite the work.",
+       "hi": "काम के बावजूद मदद उसे स्कूल में रखती है।"
       }
      },
      {
-      "id": "ordinary",
-      "label": {
-       "en": "Ordinary (everyday)",
-       "hi": "साधारण (रोज़मर्रा का)"
+      "id": "absent",
+      "when": [
+       "work"
+      ],
+      "say": {
+       "en": "Crop-season work keeps her home.",
+       "hi": "फ़सल का काम उसे घर रोकता है।"
+      }
+     },
+     {
+      "id": "well",
+      "when": [
+       "help"
+      ],
+      "say": {
+       "en": "Support opens the well-resourced school.",
+       "hi": "मदद साधन वाले स्कूल का दरवाज़ा खोलती है।"
+      }
+     },
+     {
+      "id": "paid",
+      "when": [
+       "money"
+      ],
+      "say": {
+       "en": "Money opens the well-resourced school.",
+       "hi": "पैसा साधन वाला स्कूल खोलता है।"
+      }
+     },
+     {
+      "id": "none",
+      "say": {
+       "en": "She can reach only the poorer school.",
+       "hi": "वह बस कम साधन वाले स्कूल तक पहुँच सकती है।"
       }
      }
     ],
-    "cards": [
+    "missions": [
      {
-      "id": "book",
-      "text": {
-       "en": "A holy book wrapped and bowed to",
-       "hi": "पवित्र ग्रंथ, जिसे लपेटकर रखते और नमन करते हैं"
+      "id": "m1",
+      "ask": {
+       "en": "Keep her in school despite the crop-season work.",
+       "hi": "फ़सल के काम के बावजूद उसे स्कूल में रखो।"
       },
-      "bin": "sacred",
-      "why": {
-       "en": "Believers treat it with awe and special care.",
-       "hi": "श्रद्धालु इसे आदर और विशेष सावधानी से रखते हैं।"
-      }
-     },
-     {
-      "id": "hall",
-      "text": {
-       "en": "A prayer hall where shoes are taken off",
-       "hi": "प्रार्थना-स्थल जहाँ जूते उतारे जाते हैं"
-      },
-      "bin": "sacred",
-      "why": {
-       "en": "Special rules mark it as set apart.",
-       "hi": "विशेष नियम इसे अलग स्थान बनाते हैं।"
-      }
-     },
-     {
-      "id": "prayer",
-      "text": {
-       "en": "A festival prayer said with the family",
-       "hi": "परिवार के साथ त्योहार की प्रार्थना"
-      },
-      "bin": "sacred",
-      "why": {
-       "en": "A ritual shared by believers.",
-       "hi": "आस्थावानों का साझा अनुष्ठान।"
-      }
-     },
-     {
-      "id": "river",
-      "text": {
-       "en": "A river where people take a holy dip",
-       "hi": "नदी, जहाँ लोग पवित्र स्नान करते हैं"
-      },
-      "bin": "sacred",
-      "why": {
-       "en": "For believers the river is holy, not just water.",
-       "hi": "आस्थावानों के लिए नदी पवित्र है, सिर्फ़ पानी नहीं।"
-      }
-     },
-     {
-      "id": "market",
-      "text": {
-       "en": "A vegetable market",
-       "hi": "सब्ज़ी मंडी"
-      },
-      "bin": "ordinary",
-      "why": {
-       "en": "It is for daily buying and selling.",
-       "hi": "यह रोज़ की ख़रीद-बिक्री की जगह है।"
-      }
-     },
-     {
-      "id": "bus",
-      "text": {
-       "en": "A school bus",
-       "hi": "स्कूल बस"
-      },
-      "bin": "ordinary",
-      "why": {
-       "en": "It is for travel and has no special rituals.",
-       "hi": "यह सफ़र के लिए है, कोई विशेष अनुष्ठान नहीं।"
-      }
-     },
-     {
-      "id": "notebook",
-      "text": {
-       "en": "A notebook used for sums",
-       "hi": "गणित की कॉपी"
-      },
-      "bin": "ordinary",
-      "why": {
-       "en": "An everyday tool.",
-       "hi": "रोज़ का औज़ार।"
-      }
-     },
-     {
-      "id": "ground",
-      "text": {
-       "en": "A cricket ground on a Sunday",
-       "hi": "रविवार का क्रिकेट मैदान"
-      },
-      "bin": "ordinary",
-      "why": {
-       "en": "A place for play, with no sacred rules.",
-       "hi": "खेल की जगह, कोई पवित्र नियम नहीं।"
+      "reach": "stay",
+      "after": {
+       "en": "Support acted against the pressure of work.",
+       "hi": "मदद ने काम के दबाव को घटाया।"
       }
      }
     ]
@@ -1190,65 +1628,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:book",
-     "expect": "placed:book",
+     "target": "switch:work",
+     "expect": "shown:absent",
      "say": {
-      "en": "Tap the card \"A holy book wrapped and bowed to\", then tap the group where it belongs.",
-      "hi": "कार्ड \"पवित्र ग्रंथ, जिसे लपेटकर रखते और नमन करते हैं\" छुओ, फिर वह समूह छुओ जिसमें यह आता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:market",
-     "expect": "placed:market",
-     "say": {
-      "en": "Tap the card \"A vegetable market\", then tap the group where it belongs.",
-      "hi": "कार्ड \"सब्ज़ी मंडी\" छुओ, फिर वह समूह छुओ जिसमें यह आता है।"
+      "en": "Tap \"Home work in crop season\".",
+      "hi": "\"फ़सल में घर का काम\" टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Before you place the next card, think: where does \"A river where people take a holy dip\" belong?",
-      "hi": "अगला कार्ड रखने से पहले सोचो: \"नदी, जहाँ लोग पवित्र स्नान करते हैं\" किस समूह में आता है?"
+      "en": "The school is open to all. Will she attend during the harvest?",
+      "hi": "स्कूल सबके लिए खुला है। क्या कटाई में वह आएगी?"
      },
      "options": [
       {
-       "id": "sacred",
-       "en": "Sacred (set apart)",
-       "hi": "पवित्र (अलग माना गया)"
+       "id": "a",
+       "en": "Maybe not, household work can keep her away",
+       "hi": "शायद नहीं, घर का काम उसे रोक सकता है"
       },
       {
-       "id": "ordinary",
-       "en": "Ordinary (everyday)",
-       "hi": "साधारण (रोज़मर्रा का)"
+       "id": "b",
+       "en": "Yes, an open school settles it",
+       "hi": "हाँ, खुला स्कूल सब हल कर देता है"
+      },
+      {
+       "id": "c",
+       "en": "Yes, work never affects school",
+       "hi": "हाँ, काम का स्कूल पर कभी असर नहीं"
       }
      ],
-     "answer": "sacred"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "card:river",
-     "expect": "placed:river",
+     "target": "switch:help",
+     "expect": "shown:stay",
      "say": {
-      "en": "Now place \"A river where people take a holy dip\" and see if you were right.",
-      "hi": "अब \"नदी, जहाँ लोग पवित्र स्नान करते हैं\" रखो और देखो तुम सही थे या नहीं।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Place all the other cards, then press Check.",
-      "hi": "बाक़ी सारे कार्ड रखो, फिर जाँचो दबाओ।"
+      "en": "Tap \"Scholarship and help\".",
+      "hi": "\"छात्रवृत्ति और मदद\" टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Religion sorts the world into sacred things, which are set apart and treated with awe, and ordinary things of daily life. What counts as sacred depends on the beliefs of a group. A river that is holy to some may be ordinary water to others. Shared rituals bind believers together.",
-      "hi": "धर्म दुनिया को पवित्र चीज़ों में बाँटता है, जिन्हें अलग रखकर आदर से देखा जाता है, और रोज़मर्रा की साधारण चीज़ों में। क्या पवित्र है, यह समूह की आस्था पर निर्भर है। जो नदी कुछ के लिए पवित्र है, वह दूसरों के लिए सिर्फ़ पानी हो सकती है। साझे अनुष्ठान आस्थावानों को जोड़ते हैं।"
+      "en": "An open door is not the same as an equal chance; support can change what happens.",
+      "hi": "खुला दरवाज़ा और बराबर मौक़ा एक बात नहीं; मदद नतीजा बदल सकती है।"
      }
     },
     {
@@ -1256,74 +1681,46 @@
      "items": [
       {
        "q": {
-        "en": "What makes something sacred in a religion?",
-        "hi": "किसी धर्म में कोई चीज़ पवित्र कैसे बनती है?"
+        "en": "What kept her from attending before help arrived?",
+        "hi": "मदद से पहले उसे स्कूल से क्या रोक रहा था?"
        },
        "options": [
         {
-         "en": "People set it apart and treat it with awe",
-         "hi": "लोग उसे अलग रखकर आदर से बरतते हैं"
+         "en": "she disliked study",
+         "hi": "उसे पढ़ाई नापसंद थी"
         },
         {
-         "en": "It is very costly",
-         "hi": "वह बहुत महँगी है"
+         "en": "the school was closed",
+         "hi": "स्कूल बंद था"
         },
         {
-         "en": "It is very old",
-         "hi": "वह बहुत पुरानी है"
+         "en": "there was no teacher",
+         "hi": "शिक्षक नहीं था"
+        },
+        {
+         "en": "household work in the crop season",
+         "hi": "फ़सल के मौसम में घर का काम"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "It is the group's belief and behaviour that make it sacred.",
-        "hi": "समूह की आस्था और व्यवहार उसे पवित्र बनाते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Many cheap things are sacred and many costly things are not.",
-         "hi": "कई सस्ती चीज़ें पवित्र हैं और कई महँगी नहीं।"
-        },
-        {
-         "en": "Age alone does not make a thing sacred.",
-         "hi": "सिर्फ़ पुरानापन किसी चीज़ को पवित्र नहीं बनाता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do religions have shared rituals?",
-        "hi": "धर्मों में साझे अनुष्ठान क्यों होते हैं?"
-       },
-       "options": [
-        {
-         "en": "To stop people from learning",
-         "hi": "लोगों को सीखने से रोकने के लिए"
-        },
-        {
-         "en": "To bind believers together through common practice",
-         "hi": "साझे अभ्यास से आस्थावानों को जोड़ने के लिए"
-        },
-        {
-         "en": "To fill the markets",
-         "hi": "बाज़ार भरने के लिए"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Doing things together strengthens a feeling of belonging.",
-        "hi": "साथ मिलकर करने से अपनेपन की भावना मज़बूत होती है।"
+        "en": "That was on.",
+        "hi": "वही चालू था।"
        },
        "wrong": [
         {
-         "en": "Rituals have nothing to do with stopping learning.",
-         "hi": "अनुष्ठानों का सीखने से रोकने से कोई संबंध नहीं।"
+         "en": "Not shown.",
+         "hi": "नहीं दिखा।"
         },
-        "",
         {
-         "en": "Markets are not the purpose of rituals.",
-         "hi": "अनुष्ठानों का उद्देश्य बाज़ार नहीं है।"
-        }
+         "en": "It was open.",
+         "hi": "वह खुला था।"
+        },
+        {
+         "en": "Not shown.",
+         "hi": "नहीं दिखा।"
+        },
+        ""
        ]
       }
      ]
@@ -1331,8 +1728,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Many faiths share India. Name one festival of a friend's faith and what the people do to mark it as special.",
-      "hi": "भारत में कई आस्थाएँ साथ रहती हैं। किसी मित्र की आस्था का एक त्योहार बताओ और यह कि लोग उसे विशेष कैसे बनाते हैं।"
+      "en": "Switch money on and off and compare.",
+      "hi": "पैसा चालू-बंद करके तुलना करो।"
      }
     }
    ]
@@ -1342,7 +1739,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "3.1",
+   "topic": "3.2",
    "use": "Joint family",
    "shows": "A courtyard in the morning where three generations do small chores together: sweeping, shelling peas, reading the paper",
    "view": "Eye level, wide, soft morning light",
@@ -1352,7 +1749,7 @@
   {
    "n": 2,
    "kind": "SCN",
-   "topic": "3.1",
+   "topic": "3.3",
    "use": "Marriage rituals",
    "shows": "A decorated empty wedding mandap with marigold garlands and rangoli before the ceremony",
    "view": "Eye level, wide, warm light",
@@ -1362,7 +1759,7 @@
   {
    "n": 3,
    "kind": "DIA",
-   "topic": "3.1",
+   "topic": "3.2",
    "use": "Family tree base",
    "shows": "A clean tree frame with four rows of empty round nodes joined by plain lines, no text",
    "view": "Straight on, white background",
@@ -1372,7 +1769,7 @@
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "3.2",
+   "topic": "3.4",
    "use": "Craft work",
    "shows": "A handloom weaver's hands passing a shuttle across threads in a village home",
    "view": "Close-up, three-quarter, window light",
@@ -1382,7 +1779,7 @@
   {
    "n": 5,
    "kind": "SCN",
-   "topic": "3.2",
+   "topic": "3.4",
    "use": "Service work",
    "shows": "A modern office desk with headset, monitor and notebook at a call centre seen from behind",
    "view": "Eye level, soft indoor light",
@@ -1392,7 +1789,7 @@
   {
    "n": 6,
    "kind": "SCN",
-   "topic": "3.4",
+   "topic": "3.6",
    "use": "Many faiths in India",
    "shows": "Four equal-sized exteriors set side by side: a temple tower, a mosque dome, a church spire, a gurdwara gate",
    "view": "Eye level, clear sky, matching light",
@@ -1402,7 +1799,7 @@
   {
    "n": 7,
    "kind": "SCN",
-   "topic": "3.5",
+   "topic": "3.7",
    "use": "Education",
    "shows": "An empty Indian classroom with rows of desks, a blackboard with no writing and sunlight through the windows",
    "view": "Eye level, wide, morning light",
