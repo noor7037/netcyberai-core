@@ -90,7 +90,7 @@
 
   const css = `
 .ww{display:grid;gap:10px;color:var(--ink);font-family:var(--font-body,system-ui,sans-serif);min-width:0;height:100%;max-height:100%;overflow-y:auto;overflow-x:hidden;align-content:start;padding:2px}
-.ww *{box-sizing:border-box}.ww h4{margin:4px 0 0;font-size:.95rem;color:var(--ink-2)}.ww-row{display:flex;flex-wrap:wrap;gap:8px}
+.ww>*{flex:0 0 auto}.ww *{box-sizing:border-box}.ww h4{margin:4px 0 0;font-size:.95rem;color:var(--ink-2)}.ww-row{display:flex;flex-wrap:wrap;gap:8px}
 .ww button{min-height:44px;max-width:100%;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 .98rem/1.3 var(--font-body,inherit);text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .ww button[aria-pressed="true"]{border-color:#C2410C;background:#FBF1D3;color:#1C1B1A}
 .ww-out{border:2px solid #E7E1D6;border-radius:14px;background:#FFFDF9;color:#1C1B1A;padding:10px 12px;line-height:1.45;overflow-wrap:anywhere}
