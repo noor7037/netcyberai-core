@@ -2,7 +2,8 @@ import { redirect } from 'next/navigation';
 import { TechCourse } from '@/components/family/tech/TechCourse';
 import { courseCatalog } from '@/lib/family/tech/catalog';
 import { readProgress } from '@/lib/family/tech/progress';
-import { courseClassOf, readTechSettings, visibleCatalog } from '@/lib/family/tech/settings';
+import { courseView } from '@/lib/family/tech/course';
+import { courseClassOf, isCourseClass, readTechSettings, visibleCatalog } from '@/lib/family/tech/settings';
 import { langForChild, isTechLang } from '@/lib/family/tech/text';
 import { readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
@@ -26,5 +27,7 @@ export default async function FamilyTechPage({ searchParams }: { searchParams: {
   const lang = isTechLang(searchParams.lang) ? searchParams.lang : langForChild(child.style);
   // C557: the parent's choices: the class the course is shown for, and the topic areas switched off (hidden, kept).
   const courseClass = courseClassOf(ready.settings, child.classLevel);
-  return <TechCourse catalog={visibleCatalog(courseCatalog(), ready.settings)} progress={ready.progress} classLevel={courseClass} parentChose={ready.settings.courseClass != null || ready.settings.strandsOff.length > 0} initialLang={lang} view={Number.isInteger(view) ? view : null} childId={child.childId} name={child.firstName} />;
+  const shown = searchParams.view && isCourseClass(view) ? view : courseClass;
+  const chose = ready.settings.courseClass != null || ready.settings.strandsOff.length > 0;
+  return <TechCourse key={shown} view={courseView(visibleCatalog(courseCatalog(), ready.settings), shown, ready.progress)} own={courseClass} progress={ready.progress} parentChose={chose} initialLang={lang} childId={child.childId} name={child.firstName} />;
 }

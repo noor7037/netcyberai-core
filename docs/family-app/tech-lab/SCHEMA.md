@@ -21,3 +21,9 @@ Lesson JSON:
 }
 Rules: Hinglish (Roman script) is the default voice; English + Hindi (Devanagari) also filled for titles, captions, body, prompts, explanations. All content REAL, accurate and complete — no placeholders, no "lorem", no TODOs. Every question has answer + explanation. Cybersecurity = defensive only.
 Labs: prototypes/<L>/<lab-id>.html, self-contained, offline, SVG/Canvas/CSS 3D transforms (+ optional three.js only if vendored MIT and lazy), 60fps on budget Android, mobile-first 360x780 + landscape, no eval, reads a lesson JSON via ?lesson= or inline.
+
+## Around the lesson files (C661)
+
+- `content/tech/syllabus.json` (`topperroot-syllabus/1`): the class each lesson is taught in and its order, each class's question (`theme`), `goal` and `project`, the `starter` pack, and the labs' names. Every lesson appears once, in a class its own `classes` allow, after the lessons in its `prereq`.
+- `content/tech/around/class-NN.json`: `{ "<lesson id>": { "village": {en, hinglish, hi}, "city": {en, hinglish, hi} } }`. One or two short sentences each, always both, no child's name. They are read aloud with the lesson.
+- A parent chooses among eight topics (`src/lib/family/tech/areas.ts`); each is a group of the strands in `meta.json`.

@@ -10,13 +10,13 @@ It cannot judge accuracy or teaching quality by itself: a lesson marked "meets" 
 - **restructure**: more than three gaps and pictures still to draw.
 
 Lessons: **304** in 50 units. Meets: 266. Minor: 38. Restructure: 0.
-Pictures drawn: 1072 of 1115 See steps (the rest show an honest stand-in: a lab card, code, or the step's key idea).
+Pictures drawn: 1073 of 1116 See steps (the rest show an honest stand-in: a lab card, code, or the step's key idea).
 Lessons with a lesson-specific opening: 304; prediction: 304; teach-back: 304; narration tied to a part: 203; a lab: 304.
 File problems (unknown picture kinds, incomplete languages, broken diagram references): 0.
 
 | Level | Lessons | Meets | Minor | Restructure | Pictures drawn |
 | --- | --- | --- | --- | --- | --- |
-| Level 1 | 87 | 87 | 0 | 0 | 331 / 331 |
+| Level 1 | 87 | 87 | 0 | 0 | 332 / 332 |
 | Level 2 | 87 | 49 | 38 | 0 | 239 / 282 |
 | Level 3 | 130 | 130 | 0 | 0 | 502 / 502 |
 
@@ -27,7 +27,7 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L1.computer-body.01 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 4 (2) | — |
 | L1.computer-body.02 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 5 (3) | — |
 | L1.computer-body.03 | Meet the Computer's Body | meets | yes | yes | yes | 6 / 6 | yes | 3 | 5 (2) | — |
-| L1.computer-body.04 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
+| L1.computer-body.04 | Meet the Computer's Body | meets | yes | yes | yes | 6 / 6 | yes | 3 | 6 (4) | — |
 | L1.computer-body.05 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 5 (3) | — |
 | L1.computer-body.06 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
 | L1.computer-body.07 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
