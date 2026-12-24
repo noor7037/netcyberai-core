@@ -7,24 +7,50 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "Introduction and the role of business",
-   "labs": [],
-   "why_no_lab": "Why business matters to a country is best met through the chapter's real stories and the reader; the labs that follow practise the ideas."
-  },
-  {
-   "n": "1.2",
-   "title": "Concept of business; business, profession and employment",
+   "title": "Trade and banking in ancient India",
    "labs": [
-    "c11-business_studies-kebs1-ch01-bpe"
+    "c11-business_studies-kebs1-ch01-hundi"
    ],
    "why_no_lab": null
   },
   {
-   "n": "1.3",
-   "title": "Classification of business: industry, commerce, trade and auxiliaries",
+   "n": "1.1.1",
+   "title": "Trade centres, exports and India’s share of the world economy",
    "labs": [
-    "c11-business_studies-kebs1-ch01-industry",
-    "c11-business_studies-kebs1-ch01-aux"
+    "c11-business_studies-kebs1-ch01-balance"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2",
+   "title": "What is business?",
+   "labs": [
+    "c11-business_studies-kebs1-ch01-isbusiness"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.2.3",
+   "title": "Business, profession and employment",
+   "labs": [
+    "c11-business_studies-kebs1-ch01-earn"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3.1",
+   "title": "Industry: primary, secondary, tertiary",
+   "labs": [
+    "c11-business_studies-kebs1-ch01-canechain",
+    "c11-business_studies-kebs1-ch01-industry"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.3.2",
+   "title": "Commerce: trade and auxiliaries to trade",
+   "labs": [
+    "c11-business_studies-kebs1-ch01-teaward"
    ],
    "why_no_lab": null
   },
@@ -32,15 +58,7 @@
    "n": "1.4",
    "title": "Objectives of business",
    "labs": [
-    "c11-business_studies-kebs1-ch01-profit-price"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "1.5",
-   "title": "Classification of objectives of business",
-   "labs": [
-    "c11-business_studies-kebs1-ch01-objectives"
+    "c11-business_studies-kebs1-ch01-bakery"
    ],
    "why_no_lab": null
   },
@@ -48,162 +66,190 @@
    "n": "1.6",
    "title": "Business risk: nature and causes",
    "labs": [
-    "c11-business_studies-kebs1-ch01-risk-causes",
-    "c11-business_studies-kebs1-ch01-risk-types"
+    "c11-business_studies-kebs1-ch01-umbrella"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.7",
-   "title": "Starting a business",
+   "title": "Starting a business: the basic factors",
    "labs": [
-    "c11-business_studies-kebs1-ch01-start"
+    "c11-business_studies-kebs1-ch01-stall"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-business_studies-kebs1-ch01-bpe",
-   "topic": "1.2",
-   "template": "sort",
+   "id": "c11-business_studies-kebs1-ch01-hundi",
+   "topic": "1.1",
+   "template": "decision",
    "title": {
-    "en": "Business, profession or employment?",
-    "hi": "व्यवसाय, पेशा या रोज़गार?"
+    "en": "Coins or Hundi?",
+    "hi": "सिक्के या हुंडी?"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
+    "levers": [
      {
-      "id": "biz",
+      "id": "how",
       "label": {
-       "en": "Business",
-       "hi": "व्यवसाय"
-      }
+       "en": "How will you send ₹10,000?",
+       "hi": "₹10,000 कैसे भेजोगे?"
+      },
+      "options": [
+       {
+        "id": "coins",
+        "label": {
+         "en": "Carry the coins",
+         "hi": "सिक्के साथ ले जाओ"
+        },
+        "set": {
+         "coins": 1,
+         "bearer": 0,
+         "fee": 0
+        }
+       },
+       {
+        "id": "sah",
+        "label": {
+         "en": "Sah-jog hundi (named person)",
+         "hi": "साह-जोग हुंडी (तय व्यक्ति)"
+        },
+        "set": {
+         "coins": 0,
+         "bearer": 0,
+         "fee": 100
+        }
+       },
+       {
+        "id": "dekhan",
+        "label": {
+         "en": "Dekhan-har hundi (bearer)",
+         "hi": "देखन-हार हुंडी (लाने वाले को)"
+        },
+        "set": {
+         "coins": 0,
+         "bearer": 1,
+         "fee": 100
+        }
+       }
+      ]
      },
      {
-      "id": "prof",
+      "id": "road",
       "label": {
-       "en": "Profession",
-       "hi": "पेशा"
-      }
-     },
-     {
-      "id": "emp",
-      "label": {
-       "en": "Employment",
-       "hi": "रोज़गार"
-      }
+       "en": "The journey",
+       "hi": "सफ़र"
+      },
+      "options": [
+       {
+        "id": "safe",
+        "label": {
+         "en": "Safe road",
+         "hi": "रास्ता सुरक्षित"
+        },
+        "set": {
+         "rob": 0
+        }
+       },
+       {
+        "id": "robbed",
+        "label": {
+         "en": "Robbers take everything you carry",
+         "hi": "लुटेरे सब ले लेते हैं"
+        },
+        "set": {
+         "rob": 1
+        }
+       }
+      ],
+      "world": true
      }
     ],
-    "cards": [
+    "lines": [
      {
-      "id": "sweet",
-      "text": {
-       "en": "Runs a sweet shop and keeps the profit left",
-       "hi": "मिठाई की दुकान चलाता है, बचा लाभ रखता है"
+      "id": "sent",
+      "label": {
+       "en": "Money you send",
+       "hi": "भेजी जाने वाली रक़म"
       },
-      "bin": "biz",
-      "why": {
-       "en": "The owner sells goods to earn profit and keeps whatever is left after costs.",
-       "hi": "मालिक माल बेचकर लाभ कमाता है और लागत के बाद जो बचे वह रखता है।"
+      "how": {
+       "en": "Always ₹10,000",
+       "hi": "हमेशा ₹10,000"
+      },
+      "f": "10000",
+      "unit": "rs",
+      "hide": true
+     },
+     {
+      "id": "lost",
+      "label": {
+       "en": "Money lost to robbers",
+       "hi": "लुटेरों को गया पैसा"
+      },
+      "how": {
+       "en": "Robbed coins are gone. A robbed bearer hundi can be cashed by the robber. A named-person hundi cannot.",
+       "hi": "लुटे सिक्के गए। लुटी देखन-हार हुंडी लुटेरा भुना सकता है। तय व्यक्ति वाली नहीं।"
+      },
+      "f": "rob * sent * max(coins, bearer)",
+      "unit": "rs"
+     },
+     {
+      "id": "fee",
+      "label": {
+       "en": "Banker’s charge",
+       "hi": "बैंकर का शुल्क"
+      },
+      "how": {
+       "en": "Practice charge ₹100 for a hundi, none for carrying coins",
+       "hi": "अभ्यास शुल्क: हुंडी ₹100, सिक्के ले जाने पर कुछ नहीं"
+      },
+      "f": "fee",
+      "unit": "rs"
+     },
+     {
+      "id": "arrives",
+      "label": {
+       "en": "Money that reaches the supplier",
+       "hi": "सप्लायर तक पहुँचा पैसा"
+      },
+      "how": {
+       "en": "₹10,000 minus what the robber gets",
+       "hi": "₹10,000 घटा लुटेरे का हिस्सा"
+      },
+      "f": "sent - lost",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "gone",
+      "when": "lost > 0",
+      "tone": "bad",
+      "text": {
+       "en": "The robber got the money.",
+       "hi": "लुटेरे को पैसा मिल गया।"
       }
      },
      {
-      "id": "doc",
+      "id": "safehundi",
+      "when": "rob == 1",
+      "tone": "good",
       "text": {
-       "en": "A doctor treats patients with a medical degree",
-       "hi": "डॉक्टर चिकित्सा की डिग्री से इलाज करता है"
-      },
-      "bin": "prof",
-      "why": {
-       "en": "A profession needs special training and a qualification, and the doctor earns a fee.",
-       "hi": "पेशे के लिए विशेष प्रशिक्षण और योग्यता चाहिए, और डॉक्टर शुल्क कमाता है।"
+       "en": "The paper was taken, but the robber cannot collect it.",
+       "hi": "काग़ज़ गया, पर लुटेरा पैसा नहीं निकाल सकता।"
       }
      },
      {
-      "id": "clerk",
+      "id": "ok",
+      "when": "lost == 0",
+      "tone": "note",
       "text": {
-       "en": "A bank clerk gets a fixed salary every month",
-       "hi": "बैंक क्लर्क को हर महीने तय वेतन मिलता है"
-      },
-      "bin": "emp",
-      "why": {
-       "en": "A fixed monthly salary from one employer is the sign of employment.",
-       "hi": "एक नियोक्ता से हर महीने तय वेतन रोज़गार की पहचान है।"
-      }
-     },
-     {
-      "id": "updown",
-      "text": {
-       "en": "Earnings go up and down and may turn into a loss",
-       "hi": "कमाई घटती-बढ़ती है, हानि भी हो सकती है"
-      },
-      "bin": "biz",
-      "why": {
-       "en": "Business profit is uncertain; the owner can even lose money.",
-       "hi": "व्यवसाय का लाभ अनिश्चित होता है; मालिक को हानि भी हो सकती है।"
-      }
-     },
-     {
-      "id": "law",
-      "text": {
-       "en": "A lawyer follows the code of her professional body",
-       "hi": "वकील अपने पेशेवर संगठन की आचार-संहिता मानती है"
-      },
-      "bin": "prof",
-      "why": {
-       "en": "Professionals follow a code of conduct set by their professional body.",
-       "hi": "पेशेवर लोग अपने संगठन की बनाई आचार-संहिता मानते हैं।"
-      }
-     },
-     {
-      "id": "contract",
-      "text": {
-       "en": "Works for an employer under a contract of service",
-       "hi": "नियोक्ता के लिए सेवा-अनुबंध पर काम करता है"
-      },
-      "bin": "emp",
-      "why": {
-       "en": "An employee works under a contract of service and carries little risk.",
-       "hi": "कर्मचारी सेवा-अनुबंध पर काम करता है और उस पर जोखिम कम होता है।"
-      }
-     },
-     {
-      "id": "repair",
-      "text": {
-       "en": "Opens a mobile-repair shop with his own savings",
-       "hi": "अपनी बचत से मोबाइल मरम्मत की दुकान खोलता है"
-      },
-      "bin": "biz",
-      "why": {
-       "en": "Anyone can start a business with their own money and take its risk.",
-       "hi": "कोई भी अपने पैसे से व्यवसाय शुरू करके उसका जोखिम उठा सकता है।"
-      }
-     },
-     {
-      "id": "ca",
-      "text": {
-       "en": "A chartered accountant charges a fee for advice",
-       "hi": "चार्टर्ड अकाउंटेंट सलाह के बदले शुल्क लेता है"
-      },
-      "bin": "prof",
-      "why": {
-       "en": "Professionals earn fees for their trained skill.",
-       "hi": "पेशेवर अपने प्रशिक्षित कौशल के बदले शुल्क कमाते हैं।"
-      }
-     },
-     {
-      "id": "worker",
-      "text": {
-       "en": "A factory worker gets wages from the owner",
-       "hi": "कारख़ाने के कर्मचारी को मालिक से मज़दूरी मिलती है"
-      },
-      "bin": "emp",
-      "why": {
-       "en": "Wages or salary from an employer, with little risk, mean employment.",
-       "hi": "नियोक्ता से वेतन या मज़दूरी और कम जोखिम का मतलब रोज़गार है।"
+       "en": "The money arrived. Now try the robbed road.",
+       "hi": "पैसा पहुँच गया। अब लुटेरों वाला रास्ता आज़माओ।"
       }
      }
     ]
@@ -211,61 +257,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:sweet",
-     "expect": "placed:sweet",
+     "target": "pick:how:coins",
+     "expect": "picked:how:coins",
      "say": {
-      "en": "Tap the card \"Runs a sweet shop and keeps the profit left\", then tap the group where it belongs.",
-      "hi": "\"मिठाई की दुकान चलाता है, बचा लाभ रखता है\" वाला कार्ड दबाओ, फिर उस समूह को दबाओ जहाँ यह आता है।"
+      "en": "Choose \"Carry the coins\".",
+      "hi": "\"सिक्के साथ ले जाओ\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:road:robbed",
+     "expect": "picked:road:robbed",
+     "say": {
+      "en": "Now choose the robbed road.",
+      "hi": "अब लुटेरों वाला रास्ता चुनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which of the three has an income that is not fixed and can even become a loss?",
-      "hi": "तीनों में किसकी आमदनी तय नहीं होती और हानि में भी बदल सकती है?"
+      "en": "How much will reach the supplier?",
+      "hi": "सप्लायर तक कितना पहुँचेगा?"
      },
      "options": [
       {
-       "id": "biz",
-       "en": "Business",
-       "hi": "व्यवसाय"
+       "id": "a",
+       "en": "All ₹10,000",
+       "hi": "पूरे ₹10,000"
       },
       {
-       "id": "prof",
-       "en": "Profession",
-       "hi": "पेशा"
+       "id": "b",
+       "en": "Half",
+       "hi": "आधा"
       },
       {
-       "id": "emp",
-       "en": "Employment",
-       "hi": "रोज़गार"
+       "id": "c",
+       "en": "Nothing",
+       "hi": "कुछ नहीं"
       }
      ],
-     "answer": "biz"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "card:doc",
-     "expect": "placed:doc",
+     "target": "run",
+     "expect": "ran",
      "say": {
-      "en": "Now place the card \"A doctor treats patients with a medical degree\".",
-      "hi": "अब \"डॉक्टर चिकित्सा की डिग्री से इलाज करता है\" वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest of the cards, then press Check.",
-      "hi": "बाक़ी कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Press \"Run it\".",
+      "hi": "\"चलाकर देखो\" दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Business is the regular buying, selling or making of goods and services to earn profit, and the owner takes the risk. A profession needs special training and a fee-based practice under a code of conduct. Employment means working for someone else for a fixed salary with little risk.",
-      "hi": "व्यवसाय में माल और सेवाओं को बार-बार बनाया, ख़रीदा या बेचा जाता है ताकि लाभ हो, और जोखिम मालिक उठाता है। पेशे के लिए विशेष प्रशिक्षण चाहिए, शुल्क मिलता है और आचार-संहिता मानी जाती है। रोज़गार में दूसरे के लिए काम करके तय वेतन मिलता है और जोखिम कम होता है।"
+      "en": "Coins belong to whoever holds them. Once robbed, the money is gone. That is the risk a Hundi was made to avoid.",
+      "hi": "सिक्के जिसके पास हों उसी के होते हैं। लुटे तो पैसा गया। हुंडी इसी जोखिम से बचने को बनी थी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:how:sah",
+     "expect": "picked:how:sah",
+     "say": {
+      "en": "Switch to the Sah-jog hundi.",
+      "hi": "अब साह-जोग हुंडी चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run the same robbed road again.",
+      "hi": "उसी लुटेरों वाले रास्ते पर दोबारा चलाओ।"
      }
     },
     {
@@ -273,73 +337,37 @@
      "items": [
       {
        "q": {
-        "en": "Meena gets a fixed salary of ₹30,000 on the 1st of every month. What is her work?",
-        "hi": "मीना को हर महीने की 1 तारीख़ को ₹30,000 तय वेतन मिलता है। उसका काम क्या है?"
+        "en": "Why did the Sah-jog hundi keep the money safe?",
+        "hi": "साह-जोग हुंडी से पैसा सुरक्षित क्यों रहा?"
        },
        "options": [
         {
-         "en": "Business",
-         "hi": "व्यवसाय"
+         "en": "Only the named person can collect it",
+         "hi": "सिर्फ़ तय व्यक्ति वसूल कर सकता है"
         },
         {
-         "en": "Profession",
-         "hi": "पेशा"
+         "en": "Robbers cannot take paper",
+         "hi": "लुटेरे काग़ज़ नहीं ले सकते"
         },
         {
-         "en": "Employment",
-         "hi": "रोज़गार"
-        }
-       ],
-       "answer": 2,
-       "why": {
-        "en": "A fixed salary from one employer is employment.",
-        "hi": "एक नियोक्ता से तय वेतन रोज़गार है।"
-       },
-       "wrong": [
-        {
-         "en": "A business owner's income is not fixed; it changes with sales and costs.",
-         "hi": "व्यवसायी की आमदनी तय नहीं होती; वह बिक्री और लागत के साथ बदलती है।"
-        },
-        {
-         "en": "A professional earns fees from clients and needs a special qualification; Meena has a monthly salary.",
-         "hi": "पेशेवर ग्राहकों से शुल्क कमाता है और उसे विशेष योग्यता चाहिए; मीना को मासिक वेतन मिलता है।"
-        },
-        ""
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is business riskier than employment?",
-        "hi": "व्यवसाय रोज़गार से ज़्यादा जोखिम भरा क्यों है?"
-       },
-       "options": [
-        {
-         "en": "Its profit is not fixed and a loss is possible",
-         "hi": "इसका लाभ तय नहीं होता और हानि हो सकती है"
-        },
-        {
-         "en": "Business owners work fewer hours",
-         "hi": "व्यवसायी कम घंटे काम करते हैं"
-        },
-        {
-         "en": "The government pays owners a salary",
-         "hi": "सरकार मालिकों को वेतन देती है"
+         "en": "It had no money value",
+         "hi": "इसकी कोई क़ीमत नहीं थी"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The owner is paid only from what is left after costs, so the income is uncertain.",
-        "hi": "मालिक को लागत के बाद जो बचता है वही मिलता है, इसलिए आमदनी अनिश्चित है।"
+        "en": "It is payable to a specific respectable person.",
+        "hi": "यह तय इज़्ज़तदार व्यक्ति को देय है।"
        },
        "wrong": [
         "",
         {
-         "en": "Hours do not decide risk; many owners work longer than employees.",
-         "hi": "घंटे जोखिम तय नहीं करते; कई मालिक कर्मचारियों से ज़्यादा काम करते हैं।"
+         "en": "They took it; they just cannot use it.",
+         "hi": "काग़ज़ ले गए, बस इस्तेमाल नहीं कर सकते।"
         },
         {
-         "en": "The government does not pay owners; they live on their own profit.",
-         "hi": "सरकार मालिकों को वेतन नहीं देती; वे अपने लाभ पर चलते हैं।"
+         "en": "It stands for money, paid to the right person.",
+         "hi": "यह पैसे का आदेश है, सही व्यक्ति को।"
         }
        ]
       }
@@ -348,15 +376,2764 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of five grown-ups you know. Which run a business, which follow a profession and which are employees? Ask one of them what is the hardest part of the work.",
-      "hi": "अपने जान-पहचान के पाँच बड़ों के बारे में सोचो। कौन व्यवसाय चलाता है, कौन पेशा करता है और कौन कर्मचारी है? किसी एक से पूछो कि काम का सबसे कठिन हिस्सा क्या है।"
+      "en": "Try the Dekhan-har hundi on both roads and compare the table.",
+      "hi": "देखन-हार हुंडी दोनों रास्तों पर आज़माओ और टेबल में तुलना करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-balance",
+   "topic": "1.1.1",
+   "template": "decision",
+   "title": {
+    "en": "Run a port’s trade",
+    "hi": "बंदरगाह का व्यापार चलाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "sell",
+      "label": {
+       "en": "What does your port export? (100 bales)",
+       "hi": "तुम्हारा बंदरगाह क्या निर्यात करता है? (100 गाँठें)"
+      },
+      "options": [
+       {
+        "id": "cloth",
+        "label": {
+         "en": "Woven cloth, ₹300 a bale",
+         "hi": "बुना कपड़ा, ₹300 की गाँठ"
+        },
+        "set": {
+         "sprice": 300
+        }
+       },
+       {
+        "id": "raw",
+        "label": {
+         "en": "Raw cotton, ₹100 a bale",
+         "hi": "कच्ची कपास, ₹100 की गाँठ"
+        },
+        "set": {
+         "sprice": 100
+        }
+       }
+      ]
+     },
+     {
+      "id": "buy",
+      "label": {
+       "en": "What does it import?",
+       "hi": "क्या आयात करता है?"
+      },
+      "options": [
+       {
+        "id": "silk",
+        "label": {
+         "en": "Silk and horses, ₹15,000",
+         "hi": "रेशम और घोड़े, ₹15,000"
+        },
+        "set": {
+         "imports": 15000
+        }
+       },
+       {
+        "id": "finished",
+        "label": {
+         "en": "Finished cloth back, ₹25,000",
+         "hi": "तैयार कपड़ा वापस, ₹25,000"
+        },
+        "set": {
+         "imports": 25000
+        }
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "id": "exports",
+      "label": {
+       "en": "Exports",
+       "hi": "निर्यात"
+      },
+      "how": {
+       "en": "100 bales × price of a bale",
+       "hi": "100 गाँठें × एक गाँठ का दाम"
+      },
+      "f": "100 * sprice",
+      "unit": "rs"
+     },
+     {
+      "id": "imp",
+      "label": {
+       "en": "Imports",
+       "hi": "आयात"
+      },
+      "how": {
+       "en": "the amount you chose to buy",
+       "hi": "जितना तुमने ख़रीदना चुना"
+      },
+      "f": "imports",
+      "unit": "rs"
+     },
+     {
+      "id": "balance",
+      "label": {
+       "en": "Balance of trade",
+       "hi": "व्यापार संतुलन"
+      },
+      "how": {
+       "en": "exports − imports",
+       "hi": "निर्यात − आयात"
+      },
+      "f": "exports - imp",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "fav",
+      "when": "balance > 0",
+      "tone": "good",
+      "text": {
+       "en": "Favourable: more money comes in than goes out.",
+       "hi": "अनुकूल: जाने से ज़्यादा पैसा आता है।"
+      }
+     },
+     {
+      "id": "unfav",
+      "when": "balance < 0",
+      "tone": "bad",
+      "text": {
+       "en": "Unfavourable: money is flowing out of your port.",
+       "hi": "प्रतिकूल: पैसा बंदरगाह से बाहर जा रहा है।"
+      }
+     },
+     {
+      "id": "even",
+      "when": "balance == 0",
+      "tone": "note",
+      "text": {
+       "en": "Balanced: exports just pay for imports.",
+       "hi": "बराबर: निर्यात से आयात की क़ीमत निकलती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:sell:cloth",
+     "expect": "picked:sell:cloth",
+     "say": {
+      "en": "Export woven cloth.",
+      "hi": "बुना कपड़ा निर्यात करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:buy:silk",
+     "expect": "picked:buy:silk",
+     "say": {
+      "en": "Import silk and horses.",
+      "hi": "रेशम और घोड़े आयात करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Exports ₹30,000 and imports ₹15,000 leave ₹15,000 over. Old India often had such a surplus, and it became capital.",
+      "hi": "निर्यात ₹30,000 और आयात ₹15,000 से ₹15,000 बचे। पुराने भारत में अक्सर ऐसा अधिशेष होता था, जो पूँजी बनता था।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now sell raw cotton and buy finished cloth. The balance will be...",
+      "hi": "अब कच्ची कपास बेचो और तैयार कपड़ा ख़रीदो। संतुलन होगा..."
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "More favourable",
+       "hi": "और अनुकूल"
+      },
+      {
+       "id": "b",
+       "en": "Unfavourable",
+       "hi": "प्रतिकूल"
+      },
+      {
+       "id": "c",
+       "en": "Unchanged",
+       "hi": "वैसा ही"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "pick:sell:raw",
+     "expect": "picked:sell:raw",
+     "say": {
+      "en": "Choose raw cotton.",
+      "hi": "कच्ची कपास चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:buy:finished",
+     "expect": "picked:buy:finished",
+     "say": {
+      "en": "Choose finished cloth.",
+      "hi": "तैयार कपड़ा चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it again.",
+      "hi": "दोबारा चलाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Exports ₹10,000 and imports ₹25,000 give a balance of...",
+        "hi": "निर्यात ₹10,000 और आयात ₹25,000 का संतुलन..."
+       },
+       "options": [
+        "₹15,000",
+        "₹35,000",
+        "−₹15,000"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "10,000 − 25,000 = −15,000.",
+        "hi": "10,000 − 25,000 = −15,000।"
+       },
+       "wrong": [
+        {
+         "en": "Imports are larger, so the result is negative.",
+         "hi": "आयात बड़ा है, जवाब ऋणात्मक है।"
+        },
+        {
+         "en": "Do not add them.",
+         "hi": "इन्हें जोड़ना नहीं है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the other two mixes. Which one keeps money at home?",
+      "hi": "बाक़ी दो मेल भी आज़माओ। किसमें पैसा घर में रहता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-isbusiness",
+   "topic": "1.2",
+   "template": "decision",
+   "title": {
+    "en": "Radha’s pickle: business or not?",
+    "hi": "राधा का अचार: व्यवसाय या नहीं?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "who",
+      "label": {
+       "en": "Who gets the pickle?",
+       "hi": "अचार किसे मिलता है?"
+      },
+      "options": [
+       {
+        "id": "family",
+        "label": {
+         "en": "Her own family, free",
+         "hi": "अपना परिवार, मुफ़्त"
+        },
+        "set": {
+         "sale": 0
+        }
+       },
+       {
+        "id": "buyers",
+        "label": {
+         "en": "Buyers who pay",
+         "hi": "पैसे देने वाले ग्राहक"
+        },
+        "set": {
+         "sale": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "often",
+      "label": {
+       "en": "How often?",
+       "hi": "कितनी बार?"
+      },
+      "options": [
+       {
+        "id": "once",
+        "label": {
+         "en": "Once",
+         "hi": "एक बार"
+        },
+        "set": {
+         "regular": 0
+        }
+       },
+       {
+        "id": "weekly",
+        "label": {
+         "en": "Every week",
+         "hi": "हर हफ़्ते"
+        },
+        "set": {
+         "regular": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "market",
+      "label": {
+       "en": "How many of the 20 jars are wanted?",
+       "hi": "20 जार में से कितने माँगे जाते हैं?"
+      },
+      "options": [
+       {
+        "id": "all",
+        "label": {
+         "en": "All 20",
+         "hi": "सारे 20"
+        },
+        "set": {
+         "wanted": 20
+        }
+       },
+       {
+        "id": "few",
+        "label": {
+         "en": "Only 8",
+         "hi": "सिर्फ़ 8"
+        },
+        "set": {
+         "wanted": 8
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "sold",
+      "label": {
+       "en": "Jars sold",
+       "hi": "बिके जार"
+      },
+      "how": {
+       "en": "jars wanted, but none if they are given to family",
+       "hi": "जितने माँगे गए, परिवार को देने पर कोई नहीं"
+      },
+      "f": "wanted * sale"
+     },
+     {
+      "id": "receipts",
+      "label": {
+       "en": "Money received",
+       "hi": "मिला पैसा"
+      },
+      "how": {
+       "en": "jars sold × ₹80",
+       "hi": "बिके जार × ₹80"
+      },
+      "f": "sold * 80",
+      "unit": "rs"
+     },
+     {
+      "id": "spent",
+      "label": {
+       "en": "Money spent on 20 jars",
+       "hi": "20 जार पर ख़र्च"
+      },
+      "how": {
+       "en": "20 jars × ₹50",
+       "hi": "20 जार × ₹50"
+      },
+      "f": "1000",
+      "unit": "rs"
+     },
+     {
+      "id": "surplus",
+      "label": {
+       "en": "Money left over",
+       "hi": "बचा पैसा"
+      },
+      "how": {
+       "en": "received − spent",
+       "hi": "मिला − ख़र्च"
+      },
+      "f": "receipts - spent",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "love",
+      "when": "sale == 0",
+      "tone": "note",
+      "text": {
+       "en": "Not an economic activity: the pickle is made out of love, not to earn.",
+       "hi": "आर्थिक क्रिया नहीं: अचार प्यार से बना, कमाने के लिए नहीं।"
+      }
+     },
+     {
+      "id": "one",
+      "when": "regular == 0",
+      "tone": "note",
+      "text": {
+       "en": "Economic, but one transaction is not business.",
+       "hi": "आर्थिक तो है, पर एक लेन-देन व्यवसाय नहीं।"
+      }
+     },
+     {
+      "id": "loss",
+      "when": "surplus < 0",
+      "tone": "bad",
+      "text": {
+       "en": "It is business, but this week brought a loss. Returns are uncertain.",
+       "hi": "यह व्यवसाय है, पर इस हफ़्ते घाटा हुआ। आमदनी अनिश्चित है।"
+      }
+     },
+     {
+      "id": "gain",
+      "when": "surplus >= 0",
+      "tone": "good",
+      "text": {
+       "en": "Business: sold for value, regularly, for profit.",
+       "hi": "व्यवसाय: क़ीमत पर, नियमित, लाभ के लिए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:who:family",
+     "expect": "picked:who:family",
+     "say": {
+      "en": "Give the pickle to the family.",
+      "hi": "अचार परिवार को दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:often:weekly",
+     "expect": "picked:often:weekly",
+     "say": {
+      "en": "Every week.",
+      "hi": "हर हफ़्ते।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:market:all",
+     "expect": "picked:market:all",
+     "say": {
+      "en": "All 20 wanted.",
+      "hi": "सारे 20 माँगे गए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "No money comes in, because nothing is sold. It is not business even though she makes it every week.",
+      "hi": "कोई पैसा नहीं आता, क्योंकि कुछ बिकता नहीं। हर हफ़्ते बनाने पर भी यह व्यवसाय नहीं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now sell to buyers every week, but only 8 jars are wanted. It is...",
+      "hi": "अब हर हफ़्ते ग्राहकों को बेचो, पर सिर्फ़ 8 जार माँगे जाएँ। यह होगा..."
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Still business, with a loss",
+       "hi": "फिर भी व्यवसाय, घाटे के साथ"
+      },
+      {
+       "id": "b",
+       "en": "Not business, because of the loss",
+       "hi": "घाटे की वजह से व्यवसाय नहीं"
+      },
+      {
+       "id": "c",
+       "en": "Non-economic activity",
+       "hi": "ग़ैर-आर्थिक क्रिया"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:who:buyers",
+     "expect": "picked:who:buyers",
+     "say": {
+      "en": "Choose paying buyers.",
+      "hi": "पैसे देने वाले ग्राहक चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:market:few",
+     "expect": "picked:market:few",
+     "say": {
+      "en": "Choose only 8 wanted.",
+      "hi": "सिर्फ़ 8 माँगे जाने वाला चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which made the pickle a business?",
+        "hi": "अचार व्यवसाय किससे बना?"
+       },
+       "options": [
+        {
+         "en": "Making 20 jars",
+         "hi": "20 जार बनाना"
+        },
+        {
+         "en": "Selling regularly for value, aiming at profit",
+         "hi": "लाभ के इरादे से क़ीमत पर नियमित बेचना"
+        },
+        {
+         "en": "Making a loss",
+         "hi": "घाटा होना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "That is the test from the characteristics.",
+        "hi": "विशेषताओं वाली यही कसौटी है।"
+       },
+       "wrong": [
+        {
+         "en": "Making alone is not business.",
+         "hi": "सिर्फ़ बनाना व्यवसाय नहीं।"
+        },
+        "",
+        {
+         "en": "Loss does not create or remove business.",
+         "hi": "घाटा व्यवसाय बनाता या मिटाता नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sell once to buyers, then every week. See how the verdict changes.",
+      "hi": "ग्राहकों को एक बार बेचो, फिर हर हफ़्ते। देखो नतीजा कैसे बदलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-earn",
+   "topic": "1.2.3",
+   "template": "decision",
+   "title": {
+    "en": "Dr. Meena’s three paths",
+    "hi": "डॉ. मीना के तीन रास्ते"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "path",
+      "label": {
+       "en": "Which path does she take?",
+       "hi": "वे कौन सा रास्ता चुनती हैं?"
+      },
+      "options": [
+       {
+        "id": "shop",
+        "label": {
+         "en": "Open a medicine shop",
+         "hi": "दवा की दुकान खोलें"
+        },
+        "set": {
+         "shop": 1,
+         "clinic": 0,
+         "job": 0
+        }
+       },
+       {
+        "id": "clinic",
+        "label": {
+         "en": "Run her own clinic",
+         "hi": "अपना क्लिनिक चलाएँ"
+        },
+        "set": {
+         "shop": 0,
+         "clinic": 1,
+         "job": 0
+        }
+       },
+       {
+        "id": "job",
+        "label": {
+         "en": "Join a hospital on salary",
+         "hi": "वेतन पर अस्पताल में नौकरी"
+        },
+        "set": {
+         "shop": 0,
+         "clinic": 0,
+         "job": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "month",
+      "label": {
+       "en": "What kind of month is it?",
+       "hi": "महीना कैसा है?"
+      },
+      "options": [
+       {
+        "id": "busy",
+        "label": {
+         "en": "Busy",
+         "hi": "भीड़ वाला"
+        },
+        "set": {
+         "sales": 400000,
+         "patients": 250
+        }
+       },
+       {
+        "id": "quiet",
+        "label": {
+         "en": "Quiet",
+         "hi": "सुस्त"
+        },
+        "set": {
+         "sales": 50000,
+         "patients": 80
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "capital",
+      "label": {
+       "en": "Money she puts in to start",
+       "hi": "शुरू में लगाया पैसा"
+      },
+      "how": {
+       "en": "Shop ₹3,00,000; clinic ₹50,000; job nothing",
+       "hi": "दुकान ₹3,00,000; क्लिनिक ₹50,000; नौकरी कुछ नहीं"
+      },
+      "f": "shop*300000 + clinic*50000",
+      "unit": "rs"
+     },
+     {
+      "id": "income",
+      "label": {
+       "en": "What she earns this month",
+       "hi": "इस महीने की कमाई"
+      },
+      "how": {
+       "en": "Shop: 20% of sales minus ₹15,000 rent. Clinic: ₹400 a patient minus ₹10,000 rent. Job: ₹60,000 salary.",
+       "hi": "दुकान: बिक्री का 20% घटा ₹15,000 किराया। क्लिनिक: हर मरीज़ ₹400 घटा ₹10,000 किराया। नौकरी: ₹60,000 वेतन।"
+      },
+      "f": "shop*(sales*0.2 - 15000) + clinic*(patients*400 - 10000) + job*60000",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "loss",
+      "when": "income < 0",
+      "tone": "bad",
+      "text": {
+       "en": "A loss. Business profit is uncertain and can turn negative.",
+       "hi": "घाटा। व्यवसाय का लाभ अनिश्चित है और घाटे में बदल सकता है।"
+      }
+     },
+     {
+      "id": "salary",
+      "when": "job == 1",
+      "tone": "note",
+      "text": {
+       "en": "Employment: fixed pay, no capital of her own, little risk.",
+       "hi": "रोज़गार: तय वेतन, अपनी पूँजी नहीं, कम जोखिम।"
+      }
+     },
+     {
+      "id": "prof",
+      "when": "clinic == 1",
+      "tone": "good",
+      "text": {
+       "en": "Profession: a fee for expert service, moving with the patients.",
+       "hi": "पेशा: विशेषज्ञ सेवा की फ़ीस, मरीज़ों के साथ घटती-बढ़ती।"
+      }
+     },
+     {
+      "id": "biz",
+      "when": "shop == 1",
+      "tone": "good",
+      "text": {
+       "en": "Business: a profit, which was good this month.",
+       "hi": "व्यवसाय: इस महीने अच्छा लाभ हुआ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:path:shop",
+     "expect": "picked:path:shop",
+     "say": {
+      "en": "Choose the medicine shop.",
+      "hi": "दवा की दुकान चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:month:quiet",
+     "expect": "picked:month:quiet",
+     "say": {
+      "en": "Choose a quiet month.",
+      "hi": "सुस्त महीना चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What will the month show?",
+      "hi": "महीने में क्या दिखेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A loss",
+       "hi": "घाटा"
+      },
+      {
+       "id": "b",
+       "en": "The same ₹60,000 as a job",
+       "hi": "नौकरी जैसे ₹60,000"
+      },
+      {
+       "id": "c",
+       "en": "A profit of ₹3 lakh",
+       "hi": "₹3 लाख का लाभ"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The shop earns 20% of ₹50,000, which is less than its rent: a loss. The capital stays at risk.",
+      "hi": "दुकान ₹50,000 का 20% कमाती है, जो किराए से कम है: घाटा। पूँजी दाँव पर रहती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:path:job",
+     "expect": "picked:path:job",
+     "say": {
+      "en": "Now choose the hospital job.",
+      "hi": "अब अस्पताल की नौकरी चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run the same quiet month.",
+      "hi": "वही सुस्त महीना चलाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which path had a fixed reward?",
+        "hi": "किस रास्ते में कमाई तय थी?"
+       },
+       "options": [
+        {
+         "en": "The medicine shop",
+         "hi": "दवा की दुकान"
+        },
+        {
+         "en": "The hospital job",
+         "hi": "अस्पताल की नौकरी"
+        },
+        {
+         "en": "The clinic",
+         "hi": "क्लिनिक"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A salary does not move with the month.",
+        "hi": "वेतन महीने के साथ नहीं बदलता।"
+       },
+       "wrong": [
+        {
+         "en": "Profit moved with sales.",
+         "hi": "लाभ बिक्री के साथ बदला।"
+        },
+        "",
+        {
+         "en": "Fees moved with patients.",
+         "hi": "फ़ीस मरीज़ों के साथ बदली।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Run all three paths in both months and compare the table.",
+      "hi": "तीनों रास्ते दोनों महीनों में चलाओ और टेबल में तुलना करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-canechain",
+   "topic": "1.3.1",
+   "template": "decision",
+   "title": {
+    "en": "How far will you take the sugarcane?",
+    "hi": "गन्ने को कहाँ तक ले जाओगे?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "stage",
+      "label": {
+       "en": "What does your firm do?",
+       "hi": "तुम्हारी फ़र्म क्या करती है?"
+      },
+      "options": [
+       {
+        "id": "grow",
+        "label": {
+         "en": "Only grow cane",
+         "hi": "सिर्फ़ गन्ना उगाओ"
+        },
+        "set": {
+         "make": 0,
+         "carry": 0
+        }
+       },
+       {
+        "id": "sugar",
+        "label": {
+         "en": "Grow it and make sugar",
+         "hi": "उगाओ और चीनी बनाओ"
+        },
+        "set": {
+         "make": 1,
+         "carry": 0
+        }
+       },
+       {
+        "id": "all",
+        "label": {
+         "en": "Grow, make sugar, run own trucks",
+         "hi": "उगाओ, चीनी बनाओ, अपने ट्रक चलाओ"
+        },
+        "set": {
+         "make": 1,
+         "carry": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "crop",
+      "label": {
+       "en": "The harvest",
+       "hi": "फ़सल"
+      },
+      "options": [
+       {
+        "id": "good",
+        "label": {
+         "en": "Good: 100 tonnes",
+         "hi": "अच्छी: 100 टन"
+        },
+        "set": {
+         "tonnes": 100
+        }
+       },
+       {
+        "id": "poor",
+        "label": {
+         "en": "Poor: 30 tonnes",
+         "hi": "ख़राब: 30 टन"
+        },
+        "set": {
+         "tonnes": 30
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "sales",
+      "label": {
+       "en": "Money received",
+       "hi": "मिला पैसा"
+      },
+      "how": {
+       "en": "Cane sells at ₹3,000 a tonne. Sugar from a tonne of cane sells at ₹5,000; delivered by your own truck, ₹5,500.",
+       "hi": "गन्ना ₹3,000 प्रति टन। एक टन गन्ने की चीनी ₹5,000 में; अपने ट्रक से पहुँचाने पर ₹5,500।"
+      },
+      "f": "tonnes * (3000 + make*2000 + carry*500)",
+      "unit": "rs"
+     },
+     {
+      "id": "costs",
+      "label": {
+       "en": "Money spent",
+       "hi": "ख़र्च"
+      },
+      "how": {
+       "en": "Growing ₹1,500 a tonne. Sugar unit: ₹1,00,000 fixed plus ₹300 a tonne. Trucks: ₹20,000 fixed plus ₹100 a tonne.",
+       "hi": "उगाना ₹1,500 प्रति टन। चीनी इकाई: ₹1,00,000 तय और ₹300 प्रति टन। ट्रक: ₹20,000 तय और ₹100 प्रति टन।"
+      },
+      "f": "tonnes*1500 + make*(100000 + tonnes*300) + carry*(20000 + tonnes*100)",
+      "unit": "rs"
+     },
+     {
+      "id": "profit",
+      "label": {
+       "en": "Profit or loss",
+       "hi": "लाभ या घाटा"
+      },
+      "how": {
+       "en": "received − spent",
+       "hi": "मिला − ख़र्च"
+      },
+      "f": "sales - costs",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "loss",
+      "when": "profit < 0",
+      "tone": "bad",
+      "text": {
+       "en": "A loss: the factory and truck costs stay even when the harvest is small.",
+       "hi": "घाटा: फ़सल छोटी हो तो भी कारख़ाने और ट्रक के ख़र्च रहते हैं।"
+      }
+     },
+     {
+      "id": "prim",
+      "when": "make == 0",
+      "tone": "note",
+      "text": {
+       "en": "You are in a primary, extractive industry: taking from the land.",
+       "hi": "तुम प्राथमिक, निष्कर्षण उद्योग में हो: ज़मीन से पैदावार।"
+      }
+     },
+     {
+      "id": "sec",
+      "when": "carry == 0",
+      "tone": "good",
+      "text": {
+       "en": "Now you are also in a secondary, processing industry.",
+       "hi": "अब तुम द्वितीयक, प्रक्रिया वाले उद्योग में भी हो।"
+      }
+     },
+     {
+      "id": "ter",
+      "when": "carry == 1",
+      "tone": "good",
+      "text": {
+       "en": "Primary, secondary and a tertiary transport service together.",
+       "hi": "प्राथमिक, द्वितीयक और तृतीयक परिवहन सेवा तीनों साथ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:stage:all",
+     "expect": "picked:stage:all",
+     "say": {
+      "en": "Choose all three stages.",
+      "hi": "तीनों स्टेप वाला विकल्प चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:crop:good",
+     "expect": "picked:crop:good",
+     "say": {
+      "en": "Choose a good harvest.",
+      "hi": "अच्छी फ़सल चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "With 100 tonnes you receive ₹5,50,000 and spend ₹3,10,000, so you keep ₹2,40,000. Each stage added value.",
+      "hi": "100 टन पर ₹5,50,000 मिलते हैं और ₹3,10,000 ख़र्च होते हैं, ₹2,40,000 बचते हैं। हर स्टेप ने क़ीमत जोड़ी।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Keep all three stages but the harvest is poor. You will...",
+      "hi": "तीनों स्टेप रखो पर फ़सल ख़राब हो। होगा..."
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Earn the same",
+       "hi": "वही कमाई"
+      },
+      {
+       "id": "b",
+       "en": "Earn a little less only",
+       "hi": "बस थोड़ी कम कमाई"
+      },
+      {
+       "id": "c",
+       "en": "Make a loss",
+       "hi": "घाटा"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "pick:crop:poor",
+     "expect": "picked:crop:poor",
+     "say": {
+      "en": "Choose the poor harvest.",
+      "hi": "ख़राब फ़सल चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it again.",
+      "hi": "दोबारा चलाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which industry is making sugar from cane?",
+        "hi": "गन्ने से चीनी बनाना कौन सा उद्योग है?"
+       },
+       "options": [
+        {
+         "en": "Secondary, processing",
+         "hi": "द्वितीयक, प्रक्रिया वाला"
+        },
+        {
+         "en": "Primary, genetic",
+         "hi": "प्राथमिक, जननिक"
+        },
+        {
+         "en": "Tertiary",
+         "hi": "तृतीयक"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Material already extracted goes through stages.",
+        "hi": "निकला हुआ कच्चा माल कई स्टेप से गुज़रता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Genetic means breeding.",
+         "hi": "जननिक मतलब प्रजनन।"
+        },
+        {
+         "en": "Tertiary gives services.",
+         "hi": "तृतीयक सेवा देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "With a poor harvest, which of the three choices loses least? Try them.",
+      "hi": "ख़राब फ़सल में तीनों में सबसे कम नुक़सान किसमें है? आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-teaward",
+   "topic": "1.3.2",
+   "template": "decision",
+   "title": {
+    "en": "Get the tea to Jaipur",
+    "hi": "चाय जयपुर पहुँचाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "bank",
+      "label": {
+       "en": "Money to buy tea",
+       "hi": "चाय ख़रीदने का पैसा"
+      },
+      "options": [
+       {
+        "id": "own",
+        "label": {
+         "en": "Own money: 40 packets",
+         "hi": "अपना पैसा: 40 पैकेट"
+        },
+        "set": {
+         "loan": 0
+        }
+       },
+       {
+        "id": "loan",
+        "label": {
+         "en": "Bank loan: 100 packets",
+         "hi": "बैंक कर्ज़: 100 पैकेट"
+        },
+        "set": {
+         "loan": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "move",
+      "label": {
+       "en": "Transport",
+       "hi": "परिवहन"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No truck",
+         "hi": "ट्रक नहीं"
+        },
+        "set": {
+         "truck": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Hire a truck",
+         "hi": "ट्रक लो"
+        },
+        "set": {
+         "truck": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "store",
+      "label": {
+       "en": "Warehouse",
+       "hi": "गोदाम"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No storage",
+         "hi": "भंडारण नहीं"
+        },
+        "set": {
+         "house": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Rent a warehouse",
+         "hi": "गोदाम किराए पर"
+        },
+        "set": {
+         "house": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "ads",
+      "label": {
+       "en": "Advertising",
+       "hi": "विज्ञापन"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No advertising",
+         "hi": "विज्ञापन नहीं"
+        },
+        "set": {
+         "ad": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Advertise",
+         "hi": "विज्ञापन करो"
+        },
+        "set": {
+         "ad": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "cover",
+      "label": {
+       "en": "Insurance",
+       "hi": "बीमा"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No insurance",
+         "hi": "बीमा नहीं"
+        },
+        "set": {
+         "ins": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Insure the stock",
+         "hi": "माल का बीमा"
+        },
+        "set": {
+         "ins": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "event",
+      "label": {
+       "en": "In the night",
+       "hi": "रात में"
+      },
+      "options": [
+       {
+        "id": "calm",
+        "label": {
+         "en": "All safe",
+         "hi": "सब सुरक्षित"
+        },
+        "set": {
+         "fire": 0
+        }
+       },
+       {
+        "id": "fire",
+        "label": {
+         "en": "Fire in the store",
+         "hi": "गोदाम में आग"
+        },
+        "set": {
+         "fire": 1
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "stock",
+      "label": {
+       "en": "Packets bought",
+       "hi": "ख़रीदे पैकेट"
+      },
+      "how": {
+       "en": "40 with own money, 100 with a loan",
+       "hi": "अपने पैसे से 40, कर्ज़ से 100"
+      },
+      "f": "40 + 60*loan"
+     },
+     {
+      "id": "sold",
+      "label": {
+       "en": "Packets sold",
+       "hi": "बिके पैकेट"
+      },
+      "how": {
+       "en": "Without a truck none arrive. Without a warehouse only half can be sold. Buyers want 40, or 100 with advertising. Fire destroys all.",
+       "hi": "ट्रक न हो तो कुछ नहीं पहुँचता। गोदाम न हो तो आधे ही बिक पाते हैं। ग्राहक 40 चाहते हैं, विज्ञापन से 100। आग सब जला देती है।"
+      },
+      "f": "min(stock*truck*(0.5 + 0.5*house), 40 + 60*ad) * (1 - fire)"
+     },
+     {
+      "id": "revenue",
+      "label": {
+       "en": "Sales money",
+       "hi": "बिक्री का पैसा"
+      },
+      "how": {
+       "en": "₹100 a packet",
+       "hi": "₹100 प्रति पैकेट"
+      },
+      "f": "sold*100",
+      "unit": "rs"
+     },
+     {
+      "id": "payout",
+      "label": {
+       "en": "Insurance pays",
+       "hi": "बीमा देता है"
+      },
+      "how": {
+       "en": "the cost of the burnt stock, if insured",
+       "hi": "बीमा हो तो जले माल की लागत"
+      },
+      "f": "fire*ins*stock*60",
+      "unit": "rs"
+     },
+     {
+      "id": "costs",
+      "label": {
+       "en": "All costs",
+       "hi": "कुल ख़र्च"
+      },
+      "how": {
+       "en": "tea ₹60 a packet; truck ₹800; warehouse ₹500; ads ₹600; insurance ₹300; loan interest ₹400",
+       "hi": "चाय ₹60 प्रति पैकेट; ट्रक ₹800; गोदाम ₹500; विज्ञापन ₹600; बीमा ₹300; कर्ज़ ब्याज ₹400"
+      },
+      "f": "stock*60 + truck*800 + house*500 + ad*600 + ins*300 + loan*400",
+      "unit": "rs"
+     },
+     {
+      "id": "profit",
+      "label": {
+       "en": "Profit or loss",
+       "hi": "लाभ या घाटा"
+      },
+      "how": {
+       "en": "sales + insurance − costs",
+       "hi": "बिक्री + बीमा − ख़र्च"
+      },
+      "f": "revenue + payout - costs",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "stuck",
+      "when": "truck == 0",
+      "tone": "bad",
+      "text": {
+       "en": "Nothing reaches Jaipur: the hindrance of place is still there.",
+       "hi": "जयपुर कुछ नहीं पहुँचा: स्थान की रुकावट बनी हुई है।"
+      }
+     },
+     {
+      "id": "burnt",
+      "when": "fire == 1",
+      "tone": "bad",
+      "text": {
+       "en": "The fire stopped the sale. Only insurance softens the loss.",
+       "hi": "आग से बिक्री रुक गई। सिर्फ़ बीमा नुक़सान हल्का करता है।"
+      }
+     },
+     {
+      "id": "loss",
+      "when": "profit < 0",
+      "tone": "bad",
+      "text": {
+       "en": "A loss: a hindrance is still in the way.",
+       "hi": "घाटा: कोई रुकावट अभी बाक़ी है।"
+      }
+     },
+     {
+      "id": "gain",
+      "when": "profit >= 0",
+      "tone": "good",
+      "text": {
+       "en": "Profit: the helpers cleared the way.",
+       "hi": "लाभ: मददगारों ने रास्ता साफ़ किया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:bank:loan",
+     "expect": "picked:bank:loan",
+     "say": {
+      "en": "Take the bank loan.",
+      "hi": "बैंक से कर्ज़ लो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:move:yes",
+     "expect": "picked:move:yes",
+     "say": {
+      "en": "Hire the truck.",
+      "hi": "ट्रक लो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:store:yes",
+     "expect": "picked:store:yes",
+     "say": {
+      "en": "Rent the warehouse.",
+      "hi": "गोदाम किराए पर लो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:ads:yes",
+     "expect": "picked:ads:yes",
+     "say": {
+      "en": "Advertise.",
+      "hi": "विज्ञापन करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:cover:yes",
+     "expect": "picked:cover:yes",
+     "say": {
+      "en": "Insure the stock.",
+      "hi": "माल का बीमा करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:event:calm",
+     "expect": "picked:event:calm",
+     "say": {
+      "en": "Choose a calm night.",
+      "hi": "सुरक्षित रात चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With every helper on, what happens?",
+      "hi": "हर मददगार चालू हो तो क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A loss",
+       "hi": "घाटा"
+      },
+      {
+       "id": "b",
+       "en": "A profit",
+       "hi": "लाभ"
+      },
+      {
+       "id": "c",
+       "en": "Nothing is sold",
+       "hi": "कुछ नहीं बिकता"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "All 100 packets sell. ₹10,000 comes in and ₹8,600 goes out: ₹1,400 profit. Each helper had a price, and each removed one hindrance.",
+      "hi": "सारे 100 पैकेट बिकते हैं। ₹10,000 आते हैं और ₹8,600 जाते हैं: ₹1,400 लाभ। हर मददगार की क़ीमत थी और हर एक ने एक रुकावट हटाई।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which helper removes the hindrance of place?",
+        "hi": "स्थान की रुकावट कौन हटाता है?"
+       },
+       "options": [
+        {
+         "en": "The warehouse",
+         "hi": "गोदाम"
+        },
+        {
+         "en": "The bank loan",
+         "hi": "बैंक कर्ज़"
+        },
+        {
+         "en": "The truck",
+         "hi": "ट्रक"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Transport moves goods to where they are wanted.",
+        "hi": "परिवहन सामान को माँग की जगह पहुँचाता है।"
+       },
+       "wrong": [
+        {
+         "en": "It removes the hindrance of time.",
+         "hi": "यह समय की रुकावट हटाता है।"
+        },
+        {
+         "en": "It removes the hindrance of finance.",
+         "hi": "यह वित्त की रुकावट हटाता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now switch off one helper at a time, then try a fire with and without insurance.",
+      "hi": "अब एक-एक करके मददगार बंद करो, फिर बीमा के साथ और बिना आग आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-bakery",
+   "topic": "1.4",
+   "template": "decision",
+   "title": {
+    "en": "Run a bakery with many aims",
+    "hi": "कई लक्ष्यों वाली बेकरी चलाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "price",
+      "label": {
+       "en": "Price of a loaf",
+       "hi": "एक ब्रेड का दाम"
+      },
+      "options": [
+       {
+        "id": "low",
+        "label": {
+         "en": "₹30",
+         "hi": "₹30"
+        },
+        "set": {
+         "price": 30,
+         "base": 700
+        }
+       },
+       {
+        "id": "mid",
+        "label": {
+         "en": "₹40",
+         "hi": "₹40"
+        },
+        "set": {
+         "price": 40,
+         "base": 500
+        }
+       },
+       {
+        "id": "high",
+        "label": {
+         "en": "₹50",
+         "hi": "₹50"
+        },
+        "set": {
+         "price": 50,
+         "base": 250
+        }
+       }
+      ]
+     },
+     {
+      "id": "oven",
+      "label": {
+       "en": "New oven and recipes",
+       "hi": "नया ओवन और रेसिपी"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "Keep the old way",
+         "hi": "पुराना तरीक़ा"
+        },
+        "set": {
+         "oven": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Innovate (₹3,000)",
+         "hi": "नया करो (₹3,000)"
+        },
+        "set": {
+         "oven": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "town",
+      "label": {
+       "en": "Town school’s snack fund",
+       "hi": "क़स्बे के स्कूल का नाश्ता फ़ंड"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "Give nothing",
+         "hi": "कुछ नहीं"
+        },
+        "set": {
+         "give": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Give ₹1,000",
+         "hi": "₹1,000 दो"
+        },
+        "set": {
+         "give": 1
+        }
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "id": "buyers",
+      "label": {
+       "en": "Loaves sold in a month",
+       "hi": "महीने में बिकी ब्रेड"
+      },
+      "how": {
+       "en": "700 at ₹30, 500 at ₹40, 250 at ₹50; +150 with the new oven, +50 with the fund",
+       "hi": "₹30 पर 700, ₹40 पर 500, ₹50 पर 250; नए ओवन से +150, फ़ंड से +50"
+      },
+      "f": "base + 150*oven + 50*give"
+     },
+     {
+      "id": "output",
+      "label": {
+       "en": "Value of output",
+       "hi": "उत्पादन का मूल्य"
+      },
+      "how": {
+       "en": "loaves × price",
+       "hi": "ब्रेड × दाम"
+      },
+      "f": "buyers*price",
+      "unit": "rs"
+     },
+     {
+      "id": "input",
+      "label": {
+       "en": "Value of inputs",
+       "hi": "आदान का मूल्य"
+      },
+      "how": {
+       "en": "₹20 a loaf, ₹4,000 rent, plus oven and fund",
+       "hi": "₹20 प्रति ब्रेड, ₹4,000 किराया, साथ में ओवन और फ़ंड"
+      },
+      "f": "buyers*20 + 4000 + oven*3000 + give*1000",
+      "unit": "rs"
+     },
+     {
+      "id": "profit",
+      "label": {
+       "en": "Profit",
+       "hi": "लाभ"
+      },
+      "how": {
+       "en": "output − input",
+       "hi": "उत्पादन − आदान"
+      },
+      "f": "output - input",
+      "unit": "rs",
+      "main": true
+     },
+     {
+      "id": "roc",
+      "label": {
+       "en": "Profitability",
+       "hi": "लाभप्रदता"
+      },
+      "how": {
+       "en": "profit ÷ ₹50,000 capital × 100",
+       "hi": "लाभ ÷ ₹50,000 पूँजी × 100"
+      },
+      "f": "profit/50000*100",
+      "unit": "pct"
+     },
+     {
+      "id": "prod",
+      "label": {
+       "en": "Productivity",
+       "hi": "उत्पादकता"
+      },
+      "how": {
+       "en": "output ÷ input",
+       "hi": "उत्पादन ÷ आदान"
+      },
+      "f": "output/input",
+      "unit": "x"
+     },
+     {
+      "id": "share",
+      "label": {
+       "en": "Market standing: share of the town",
+       "hi": "बाज़ार में स्थिति: क़स्बे का हिस्सा"
+      },
+      "how": {
+       "en": "loaves ÷ 1,500 bought in the town × 100",
+       "hi": "ब्रेड ÷ क़स्बे की 1,500 × 100"
+      },
+      "f": "buyers/1500*100",
+      "unit": "pct"
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "balance",
+      "when": "(profit >= 6000) * (share >= 45)",
+      "tone": "good",
+      "text": {
+       "en": "Profit and market standing are both strong.",
+       "hi": "लाभ और बाज़ार में स्थिति दोनों मज़बूत।"
+      }
+     },
+     {
+      "id": "profit",
+      "when": "profit >= 6000",
+      "tone": "note",
+      "text": {
+       "en": "Good profit, but a smaller place in the market.",
+       "hi": "लाभ अच्छा, पर बाज़ार में जगह छोटी।"
+      }
+     },
+     {
+      "id": "name",
+      "when": "share >= 45",
+      "tone": "note",
+      "text": {
+       "en": "Many customers, but thin profit.",
+       "hi": "ग्राहक बहुत, पर लाभ पतला।"
+      }
+     },
+     {
+      "id": "weak",
+      "when": "profit < 6000",
+      "tone": "bad",
+      "text": {
+       "en": "Neither profit nor standing is strong.",
+       "hi": "न लाभ मज़बूत, न स्थिति।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:price:mid",
+     "expect": "picked:price:mid",
+     "say": {
+      "en": "Price the loaf at ₹40.",
+      "hi": "ब्रेड ₹40 की रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:oven:no",
+     "expect": "picked:oven:no",
+     "say": {
+      "en": "Keep the old oven.",
+      "hi": "पुराना ओवन रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:town:no",
+     "expect": "picked:town:no",
+     "say": {
+      "en": "Give nothing to the fund.",
+      "hi": "फ़ंड में कुछ न दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now add the new oven and the fund. Profit stays ₹6,000. What changes?",
+      "hi": "अब नया ओवन और फ़ंड जोड़ो। लाभ ₹6,000 ही रहता है। क्या बदलेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Customer share rises",
+       "hi": "ग्राहकों का हिस्सा बढ़ेगा"
+      },
+      {
+       "id": "b",
+       "en": "Nothing at all",
+       "hi": "कुछ भी नहीं"
+      },
+      {
+       "id": "c",
+       "en": "Profit becomes negative",
+       "hi": "लाभ घाटे में"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:oven:yes",
+     "expect": "picked:oven:yes",
+     "say": {
+      "en": "Choose Innovate.",
+      "hi": "\"नया करो\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:town:yes",
+     "expect": "picked:town:yes",
+     "say": {
+      "en": "Choose Give ₹1,000.",
+      "hi": "\"₹1,000 दो\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it again.",
+      "hi": "दोबारा चलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Profit is still ₹6,000 but share rises from 33.33% to 46.67%. The same profit can leave very different strength in the market.",
+      "hi": "लाभ वही ₹6,000 पर हिस्सा 33.33% से 46.67% हो जाता है। एक ही लाभ में बाज़ार की ताक़त बहुत अलग हो सकती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Productivity of output ₹28,000 and input ₹22,000 is about...",
+        "hi": "उत्पादन ₹28,000 और आदान ₹22,000 की उत्पादकता लगभग..."
+       },
+       "options": [
+        "6,000",
+        "1.27",
+        "0.79"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "28,000 ÷ 22,000 = 1.27.",
+        "hi": "28,000 ÷ 22,000 = 1.27।"
+       },
+       "wrong": [
+        {
+         "en": "That is profit, a difference.",
+         "hi": "यह लाभ है, अंतर।"
+        },
+        "",
+        {
+         "en": "This divides input by output.",
+         "hi": "यह आदान को उत्पादन से भाग देना है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try ₹50 and ₹30. Is there one choice that wins every objective?",
+      "hi": "₹50 और ₹30 आज़माओ। क्या कोई चुनाव हर उद्देश्य में जीतता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-umbrella",
+   "topic": "1.6",
+   "template": "decision",
+   "title": {
+    "en": "Sana’s umbrella season",
+    "hi": "सना का छाता सीज़न"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "stock",
+      "label": {
+       "en": "How many umbrellas? (₹120 each)",
+       "hi": "कितने छाते? (₹120 का एक)"
+      },
+      "options": [
+       {
+        "id": "small",
+        "label": {
+         "en": "100",
+         "hi": "100"
+        },
+        "set": {
+         "n": 100
+        }
+       },
+       {
+        "id": "large",
+        "label": {
+         "en": "300",
+         "hi": "300"
+        },
+        "set": {
+         "n": 300
+        }
+       }
+      ]
+     },
+     {
+      "id": "cover",
+      "label": {
+       "en": "Fire insurance",
+       "hi": "आग का बीमा"
+      },
+      "options": [
+       {
+        "id": "no",
+        "label": {
+         "en": "No",
+         "hi": "नहीं"
+        },
+        "set": {
+         "ins": 0
+        }
+       },
+       {
+        "id": "yes",
+        "label": {
+         "en": "Yes, ₹10 a piece",
+         "hi": "हाँ, ₹10 प्रति नग"
+        },
+        "set": {
+         "ins": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "rain",
+      "label": {
+       "en": "The monsoon",
+       "hi": "मानसून"
+      },
+      "options": [
+       {
+        "id": "good",
+        "label": {
+         "en": "Good: 300 wanted",
+         "hi": "अच्छा: 300 की माँग"
+        },
+        "set": {
+         "demand": 300
+        }
+       },
+       {
+        "id": "weak",
+        "label": {
+         "en": "Weak: 80 wanted",
+         "hi": "कमज़ोर: 80 की माँग"
+        },
+        "set": {
+         "demand": 80
+        }
+       }
+      ],
+      "world": true
+     },
+     {
+      "id": "fire",
+      "label": {
+       "en": "In the night",
+       "hi": "रात में"
+      },
+      "options": [
+       {
+        "id": "calm",
+        "label": {
+         "en": "All safe",
+         "hi": "सब सुरक्षित"
+        },
+        "set": {
+         "burn": 0
+        }
+       },
+       {
+        "id": "fire",
+        "label": {
+         "en": "Short circuit, fire",
+         "hi": "शॉर्ट सर्किट, आग"
+        },
+        "set": {
+         "burn": 1
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "sold",
+      "label": {
+       "en": "Umbrellas sold",
+       "hi": "बिके छाते"
+      },
+      "how": {
+       "en": "the smaller of stock and demand; none if burnt",
+       "hi": "माल और माँग में से कम; जल गया तो कोई नहीं"
+      },
+      "f": "min(n, demand)*(1 - burn)"
+     },
+     {
+      "id": "revenue",
+      "label": {
+       "en": "Sales money",
+       "hi": "बिक्री"
+      },
+      "how": {
+       "en": "₹200 an umbrella",
+       "hi": "₹200 प्रति छाता"
+      },
+      "f": "sold*200",
+      "unit": "rs"
+     },
+     {
+      "id": "cost",
+      "label": {
+       "en": "Stock cost",
+       "hi": "माल की लागत"
+      },
+      "how": {
+       "en": "₹120 an umbrella",
+       "hi": "₹120 प्रति छाता"
+      },
+      "f": "n*120",
+      "unit": "rs"
+     },
+     {
+      "id": "premium",
+      "label": {
+       "en": "Insurance premium",
+       "hi": "बीमा प्रीमियम"
+      },
+      "how": {
+       "en": "₹10 an umbrella, only if insured",
+       "hi": "₹10 प्रति छाता, बीमा हो तो"
+      },
+      "f": "ins*n*10",
+      "unit": "rs"
+     },
+     {
+      "id": "payout",
+      "label": {
+       "en": "Insurance pays",
+       "hi": "बीमा देता है"
+      },
+      "how": {
+       "en": "the cost of burnt stock if insured; nothing for a weak season",
+       "hi": "बीमा हो तो जले माल की लागत; कमज़ोर सीज़न का कुछ नहीं"
+      },
+      "f": "burn*ins*n*120",
+      "unit": "rs"
+     },
+     {
+      "id": "profit",
+      "label": {
+       "en": "Profit or loss",
+       "hi": "लाभ या घाटा"
+      },
+      "how": {
+       "en": "sales + payout − stock cost − premium",
+       "hi": "बिक्री + भरपाई − लागत − प्रीमियम"
+      },
+      "f": "revenue + payout - cost - premium",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "pure",
+      "when": "(burn == 1) * (ins == 0)",
+      "tone": "bad",
+      "text": {
+       "en": "Fire, a pure risk, took the whole stock: loss only, no gain.",
+       "hi": "आग, शुद्ध जोखिम, सारा माल ले गई: सिर्फ़ हानि।"
+      }
+     },
+     {
+      "id": "insured",
+      "when": "burn == 1",
+      "tone": "note",
+      "text": {
+       "en": "Fire is a pure risk and insurance cut the loss.",
+       "hi": "आग शुद्ध जोखिम है और बीमे ने नुक़सान घटाया।"
+      }
+     },
+     {
+      "id": "spec",
+      "when": "profit < 0",
+      "tone": "bad",
+      "text": {
+       "en": "A weak season, a speculative risk, gave a loss. Insurance does not cover it.",
+       "hi": "कमज़ोर सीज़न, सट्टा जोखिम, से घाटा। बीमा इसे नहीं ढकता।"
+      }
+     },
+     {
+      "id": "gain",
+      "when": "profit >= 0",
+      "tone": "good",
+      "text": {
+       "en": "The season went your way. The same speculative risk gave a gain.",
+       "hi": "सीज़न साथ रहा। उसी सट्टा जोखिम ने लाभ दिया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:stock:large",
+     "expect": "picked:stock:large",
+     "say": {
+      "en": "Stock 300 umbrellas.",
+      "hi": "300 छाते भरो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:cover:yes",
+     "expect": "picked:cover:yes",
+     "say": {
+      "en": "Insure them.",
+      "hi": "उनका बीमा करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:rain:weak",
+     "expect": "picked:rain:weak",
+     "say": {
+      "en": "Choose a weak monsoon.",
+      "hi": "कमज़ोर मानसून चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:fire:calm",
+     "expect": "picked:fire:calm",
+     "say": {
+      "en": "Choose all safe.",
+      "hi": "\"सब सुरक्षित\" चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A weak season with no fire. What does insurance pay?",
+      "hi": "कमज़ोर सीज़न, आग नहीं। बीमा क्या देगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The unsold stock",
+       "hi": "बिना बिका माल"
+      },
+      {
+       "id": "b",
+       "en": "The full profit",
+       "hi": "पूरा लाभ"
+      },
+      {
+       "id": "c",
+       "en": "Nothing",
+       "hi": "कुछ नहीं"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "₹16,000 comes in, ₹36,000 went into stock and ₹3,000 into premium: a loss of ₹23,000. Demand changing is speculative risk, and no fire policy covers it.",
+      "hi": "₹16,000 आए, ₹36,000 माल में और ₹3,000 प्रीमियम में गए: ₹23,000 घाटा। माँग का बदलना सट्टा जोखिम है, आग की पॉलिसी इसे नहीं ढकती।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:fire:fire",
+     "expect": "picked:fire:fire",
+     "say": {
+      "en": "Now choose the fire.",
+      "hi": "अब आग चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a pure risk?",
+        "hi": "शुद्ध जोखिम कौन सा है?"
+       },
+       "options": [
+        {
+         "en": "The fire",
+         "hi": "आग"
+        },
+        {
+         "en": "The monsoon demand",
+         "hi": "मानसून की माँग"
+        },
+        {
+         "en": "The price of umbrellas going up or down",
+         "hi": "छातों का दाम घटना-बढ़ना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It can only bring loss or none.",
+        "hi": "इससे हानि या कुछ नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It can bring gain or loss.",
+         "hi": "लाभ या हानि।"
+        },
+        {
+         "en": "Price changes can bring gain or loss.",
+         "hi": "दाम बदलने से लाभ या हानि।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try 100 umbrellas with a weak season. Which size loses less?",
+      "hi": "कमज़ोर सीज़न में 100 छाते आज़माओ। किस आकार में कम नुक़सान?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-business_studies-kebs1-ch01-stall",
+   "topic": "1.7",
+   "template": "decision",
+   "title": {
+    "en": "Where, and how big?",
+    "hi": "कहाँ, और कितना बड़ा?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "levers": [
+     {
+      "id": "size",
+      "label": {
+       "en": "Size of your food stall",
+       "hi": "खाने के ठेले का आकार"
+      },
+      "options": [
+       {
+        "id": "small",
+        "label": {
+         "en": "Small: ₹1,00,000, 40 plates a day",
+         "hi": "छोटा: ₹1,00,000, रोज़ 40 प्लेट"
+        },
+        "set": {
+         "capital": 100000,
+         "cap": 40,
+         "fixed": 8000
+        }
+       },
+       {
+        "id": "large",
+        "label": {
+         "en": "Large: ₹4,00,000, 120 plates a day",
+         "hi": "बड़ा: ₹4,00,000, रोज़ 120 प्लेट"
+        },
+        "set": {
+         "capital": 400000,
+         "cap": 120,
+         "fixed": 30000
+        }
+       }
+      ]
+     },
+     {
+      "id": "place",
+      "label": {
+       "en": "Location",
+       "hi": "जगह"
+      },
+      "options": [
+       {
+        "id": "main",
+        "label": {
+         "en": "Main market: 100 buyers, rent ₹25,000",
+         "hi": "मुख्य बाज़ार: 100 ग्राहक, किराया ₹25,000"
+        },
+        "set": {
+         "near": 100,
+         "rent": 25000
+        }
+       },
+       {
+        "id": "lane",
+        "label": {
+         "en": "Side lane: 45 buyers, rent ₹6,000",
+         "hi": "गली: 45 ग्राहक, किराया ₹6,000"
+        },
+        "set": {
+         "near": 45,
+         "rent": 6000
+        }
+       }
+      ]
+     },
+     {
+      "id": "demand",
+      "label": {
+       "en": "Demand that month",
+       "hi": "महीने की माँग"
+      },
+      "options": [
+       {
+        "id": "strong",
+        "label": {
+         "en": "Strong: all come",
+         "hi": "तेज़: सब आते हैं"
+        },
+        "set": {
+         "d": 1
+        }
+       },
+       {
+        "id": "weak",
+        "label": {
+         "en": "Weak: half come",
+         "hi": "कमज़ोर: आधे आते हैं"
+        },
+        "set": {
+         "d": 0.5
+        }
+       }
+      ],
+      "world": true
+     }
+    ],
+    "lines": [
+     {
+      "id": "plates",
+      "label": {
+       "en": "Plates sold a day",
+       "hi": "रोज़ बिकी प्लेट"
+      },
+      "how": {
+       "en": "buyers who come, but never more than the stall can cook",
+       "hi": "जितने ग्राहक आएँ, पर पकाने की क्षमता से ज़्यादा नहीं"
+      },
+      "f": "min(near*d, cap)"
+     },
+     {
+      "id": "margin",
+      "label": {
+       "en": "Money from plates in a month",
+       "hi": "महीने की प्लेटों से पैसा"
+      },
+      "how": {
+       "en": "plates × 30 days × ₹40 left on each",
+       "hi": "प्लेट × 30 दिन × हर प्लेट पर ₹40"
+      },
+      "f": "plates*30*40",
+      "unit": "rs"
+     },
+     {
+      "id": "interest",
+      "label": {
+       "en": "Loan interest a month",
+       "hi": "महीने का कर्ज़ ब्याज"
+      },
+      "how": {
+       "en": "1% of what you borrow above ₹1,00,000 savings",
+       "hi": "₹1,00,000 बचत से ऊपर के कर्ज़ का 1%"
+      },
+      "f": "max(0, capital - 100000)*0.01",
+      "unit": "rs"
+     },
+     {
+      "id": "profit",
+      "label": {
+       "en": "Profit or loss a month",
+       "hi": "महीने का लाभ या घाटा"
+      },
+      "how": {
+       "en": "money from plates − rent − fixed costs − interest",
+       "hi": "प्लेटों का पैसा − किराया − तय ख़र्च − ब्याज"
+      },
+      "f": "margin - rent - fixed - interest",
+      "unit": "rs",
+      "main": true
+     }
+    ],
+    "verdicts": [
+     {
+      "id": "loss",
+      "when": "profit < 0",
+      "tone": "bad",
+      "text": {
+       "en": "A loss. The big fixed costs stay when demand is weak.",
+       "hi": "घाटा। माँग कमज़ोर हो तो भी बड़े तय ख़र्च रहते हैं।"
+      }
+     },
+     {
+      "id": "big",
+      "when": "profit >= 40000",
+      "tone": "good",
+      "text": {
+       "en": "A large profit, with a large loan and rent behind it.",
+       "hi": "बड़ा लाभ, पीछे बड़ा कर्ज़ और किराया।"
+      }
+     },
+     {
+      "id": "some",
+      "when": "profit >= 0",
+      "tone": "note",
+      "text": {
+       "en": "A modest profit.",
+       "hi": "मामूली लाभ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:size:large",
+     "expect": "picked:size:large",
+     "say": {
+      "en": "Choose the large stall.",
+      "hi": "बड़ा ठेला चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:place:main",
+     "expect": "picked:place:main",
+     "say": {
+      "en": "Choose the main market.",
+      "hi": "मुख्य बाज़ार चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:demand:strong",
+     "expect": "picked:demand:strong",
+     "say": {
+      "en": "Choose strong demand.",
+      "hi": "तेज़ माँग चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "100 buyers give ₹1,20,000 a month. After rent, fixed costs and ₹3,000 interest, ₹62,000 is left.",
+      "hi": "100 ग्राहकों से महीने के ₹1,20,000 आते हैं। किराया, तय ख़र्च और ₹3,000 ब्याज के बाद ₹62,000 बचते हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Same large stall and market, but weak demand. The result?",
+      "hi": "वही बड़ा ठेला और बाज़ार, पर कमज़ोर माँग। नतीजा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The same ₹62,000",
+       "hi": "वही ₹62,000"
+      },
+      {
+       "id": "b",
+       "en": "Only a tiny profit",
+       "hi": "बहुत छोटा लाभ"
+      },
+      {
+       "id": "c",
+       "en": "A big profit",
+       "hi": "बड़ा लाभ"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "pick:demand:weak",
+     "expect": "picked:demand:weak",
+     "say": {
+      "en": "Choose weak demand.",
+      "hi": "कमज़ोर माँग चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाकर देखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which should be decided with the size?",
+        "hi": "आकार के साथ क्या तय करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Only tax planning",
+         "hi": "सिर्फ़ टैक्स योजना"
+        },
+        {
+         "en": "Nothing, because size decides profit alone",
+         "hi": "कुछ नहीं, लाभ सिर्फ़ आकार से तय है"
+        },
+        {
+         "en": "Location and finance",
+         "hi": "जगह और पूँजी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Rent, buyers and loan interest change the result.",
+        "hi": "किराया, ग्राहक और ब्याज नतीजा बदलते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Tax matters, but rent, buyers and loan interest change this result.",
+         "hi": "टैक्स ज़रूरी है, पर यहाँ किराया, ग्राहक और ब्याज नतीजा बदलते हैं।"
+        },
+        {
+         "en": "The same large stall did very differently with other choices.",
+         "hi": "वही बड़ा ठेला दूसरे चुनावों में अलग नतीजा देता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the large stall in the side lane, weak demand. Then the small stall.",
+      "hi": "गली में बड़ा ठेला, कमज़ोर माँग आज़माओ। फिर छोटा ठेला।"
      }
     }
    ]
   },
   {
    "id": "c11-business_studies-kebs1-ch01-industry",
-   "topic": "1.3",
+   "topic": "1.3.1",
    "template": "sort",
    "title": {
     "en": "Which kind of industry?",
@@ -687,1327 +3464,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-aux",
-   "topic": "1.3",
-   "template": "match",
-   "title": {
-    "en": "Who removes which hindrance?",
-    "hi": "कौन-सी रुकावट कौन हटाता है?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "pairs": [
-     {
-      "id": "trade",
-      "left": {
-       "en": "Trade (buying and selling)",
-       "hi": "व्यापार (ख़रीद-बिक्री)"
-      },
-      "right": {
-       "en": "Removes the hindrance of persons",
-       "hi": "व्यक्तियों की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Trade brings goods from producers to the people who want them.",
-       "hi": "व्यापार माल को उत्पादकों से उन लोगों तक लाता है जिन्हें उसकी ज़रूरत है।"
-      }
-     },
-     {
-      "id": "transport",
-      "left": {
-       "en": "Transport",
-       "hi": "परिवहन"
-      },
-      "right": {
-       "en": "Removes the hindrance of place",
-       "hi": "स्थान की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Transport carries goods from where they are made to where they are needed.",
-       "hi": "परिवहन माल को बनने की जगह से ज़रूरत की जगह तक पहुँचाता है।"
-      }
-     },
-     {
-      "id": "warehouse",
-      "left": {
-       "en": "Warehousing",
-       "hi": "भंडारण"
-      },
-      "right": {
-       "en": "Removes the hindrance of time",
-       "hi": "समय की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Stored goods can be sold when people need them, not only when they are made.",
-       "hi": "भंडारित माल तब बेचा जा सकता है जब लोगों को चाहिए, केवल तब नहीं जब वह बनता है।"
-      }
-     },
-     {
-      "id": "bank",
-      "left": {
-       "en": "Banking",
-       "hi": "बैंकिंग"
-      },
-      "right": {
-       "en": "Removes the hindrance of finance",
-       "hi": "वित्त की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Banks give the money that producers and traders need.",
-       "hi": "बैंक वह पैसा देते हैं जो उत्पादकों और व्यापारियों को चाहिए।"
-      }
-     },
-     {
-      "id": "insure",
-      "left": {
-       "en": "Insurance",
-       "hi": "बीमा"
-      },
-      "right": {
-       "en": "Removes the hindrance of risk",
-       "hi": "जोखिम की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Insurance covers loss from fire, theft or accident.",
-       "hi": "बीमा आग, चोरी या दुर्घटना से हुई हानि की भरपाई करता है।"
-      }
-     },
-     {
-      "id": "advert",
-      "left": {
-       "en": "Advertising",
-       "hi": "विज्ञापन"
-      },
-      "right": {
-       "en": "Removes the hindrance of knowledge",
-       "hi": "जानकारी की रुकावट हटाता है"
-      },
-      "why": {
-       "en": "Advertising tells buyers what is on sale, at what price and quality.",
-       "hi": "विज्ञापन ख़रीदारों को बताता है कि क्या बिक रहा है, किस दाम और गुणवत्ता का।"
-      }
-     }
-    ],
-    "style": "cards"
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:trade",
-     "expect": "matched:trade",
-     "say": {
-      "en": "Tap \"Trade (buying and selling)\" on the left, then tap its partner on the right.",
-      "hi": "बाईं ओर \"व्यापार (ख़रीद-बिक्री)\" दबाओ, फिर दाईं ओर उसका जोड़ीदार दबाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Tea grows in Assam, but people in Kerala drink it. Which hindrance must be removed?",
-      "hi": "चाय असम में उगती है, पर केरल के लोग उसे पीते हैं। कौन-सी रुकावट हटानी होगी?"
-     },
-     "options": [
-      {
-       "id": "place",
-       "en": "Place",
-       "hi": "स्थान"
-      },
-      {
-       "id": "time",
-       "en": "Time",
-       "hi": "समय"
-      },
-      {
-       "id": "risk",
-       "en": "Risk",
-       "hi": "जोखिम"
-      }
-     ],
-     "answer": "place"
-    },
-    {
-     "kind": "do",
-     "target": "left:transport",
-     "expect": "matched:transport",
-     "say": {
-      "en": "Now match \"Transport\".",
-      "hi": "अब \"परिवहन\" की जोड़ी बनाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the other cards, then press Check.",
-      "hi": "बाक़ी कार्डों की जोड़ियाँ बनाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Commerce means trade plus the auxiliaries to trade. Trade connects producers with buyers. Transport, warehousing, banking, insurance and advertising remove the hindrances of place, time, finance, risk and knowledge, so that goods flow smoothly from maker to user.",
-      "hi": "वाणिज्य का अर्थ है व्यापार और व्यापार के सहायक। व्यापार उत्पादकों को ख़रीदारों से जोड़ता है। परिवहन, भंडारण, बैंकिंग, बीमा और विज्ञापन क्रमशः स्थान, समय, वित्त, जोखिम और जानकारी की रुकावटें हटाते हैं, ताकि माल बनाने वाले से उपयोग करने वाले तक आसानी से पहुँचे।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A shopkeeper stores rice bought at harvest and sells it all year. Which auxiliary helps?",
-        "hi": "एक दुकानदार कटाई के समय चावल ख़रीदकर रखता है और साल भर बेचता है। कौन-सा सहायक काम आता है?"
-       },
-       "options": [
-        {
-         "en": "Warehousing",
-         "hi": "भंडारण"
-        },
-        {
-         "en": "Advertising",
-         "hi": "विज्ञापन"
-        },
-        {
-         "en": "Insurance",
-         "hi": "बीमा"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Storage removes the hindrance of time: goods made once can be sold later.",
-        "hi": "भंडारण समय की रुकावट हटाता है: एक बार बना माल बाद में बेचा जा सकता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Advertising gives information about goods; it does not keep them.",
-         "hi": "विज्ञापन माल की जानकारी देता है; माल सँभालकर नहीं रखता।"
-        },
-        {
-         "en": "Insurance pays for loss, but it does not store the rice.",
-         "hi": "बीमा हानि की भरपाई करता है, पर चावल का भंडारण नहीं करता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which two together make up commerce?",
-        "hi": "वाणिज्य किन दो से मिलकर बनता है?"
-       },
-       "options": [
-        {
-         "en": "Trade and auxiliaries to trade",
-         "hi": "व्यापार और व्यापार के सहायक"
-        },
-        {
-         "en": "Industry and employment",
-         "hi": "उद्योग और रोज़गार"
-        },
-        {
-         "en": "Profit and loss",
-         "hi": "लाभ और हानि"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Commerce is buying and selling (trade) together with the services that help it.",
-        "hi": "वाणिज्य ख़रीद-बिक्री (व्यापार) और उसकी सहायक सेवाओं का योग है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Industry makes goods and employment is a job; neither is a part of commerce.",
-         "hi": "उद्योग माल बनाता है और रोज़गार नौकरी है; दोनों वाणिज्य के भाग नहीं हैं।"
-        },
-        {
-         "en": "Profit and loss are results of business, not its activities.",
-         "hi": "लाभ और हानि व्यवसाय के परिणाम हैं, उसकी गतिविधियाँ नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Follow a bar of soap from the factory to your bathroom. List every auxiliary that helped on the way.",
-      "hi": "साबुन की एक टिकिया को कारख़ाने से अपने बाथरूम तक जाते हुए सोचो। रास्ते में किन-किन सहायकों ने मदद की, सूची बनाओ।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-profit-price",
-   "topic": "1.4",
-   "template": "business",
-   "title": {
-    "en": "Profit and the right price",
-    "hi": "लाभ और सही दाम"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "pricing",
-    "business": {
-     "type": "tea"
-    },
-    "params": {
-     "price": 6
-    }
-   },
-   "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A tea seller makes a cup for ₹4. If he sells it at ₹6, he earns a little on each cup. Will that be enough to cover the monthly rent and wages of ₹4,500?",
-      "hi": "चाय बेचने वाले की एक कप बनाने की लागत ₹4 है। ₹6 में बेचने पर हर कप पर थोड़ी कमाई होती है। क्या इससे ₹4,500 के मासिक किराए और मज़दूरी का ख़र्च निकल जाएगा?"
-     },
-     "options": [
-      {
-       "id": "yes",
-       "en": "Yes, any profit per cup is enough",
-       "hi": "हाँ, हर कप पर कोई भी लाभ काफ़ी है"
-      },
-      {
-       "id": "no",
-       "en": "No, he will still make a loss",
-       "hi": "नहीं, फिर भी हानि होगी"
-      }
-     ],
-     "answer": "no"
-    },
-    {
-     "kind": "do",
-     "target": "slider:price",
-     "expect": "moved:price",
-     "say": {
-      "en": "Slide the price up a little and watch the profit and the number of buyers.",
-      "hi": "दाम को थोड़ा बढ़ाओ और लाभ तथा ख़रीदारों की संख्या देखो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "At ₹6 many people buy, but each cup earns only ₹2, so the shop loses money after paying its fixed costs. As the price rises, each cup earns more but fewer people buy. The profit is greatest near ₹14 (about ₹5,500 a month). At very high prices almost nobody buys, so profit falls again.",
-      "hi": "₹6 पर बहुत लोग ख़रीदते हैं, पर हर कप पर केवल ₹2 बचते हैं, इसलिए स्थायी ख़र्च चुकाने के बाद दुकान को हानि होती है। दाम बढ़ने पर हर कप पर ज़्यादा बचता है पर ख़रीदार घटते हैं। लाभ ₹14 के आसपास सबसे ज़्यादा (लगभग ₹5,500 मासिक) होता है। बहुत ऊँचे दाम पर लगभग कोई नहीं ख़रीदता, इसलिए लाभ फिर गिर जाता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why does the profit not keep rising as the price goes up and up?",
-        "hi": "दाम बढ़ाते जाने पर लाभ बढ़ता ही क्यों नहीं जाता?"
-       },
-       "options": [
-        {
-         "en": "Fewer and fewer people buy at a high price",
-         "hi": "ऊँचे दाम पर ख़रीदार घटते जाते हैं"
-        },
-        {
-         "en": "The cost of making a cup also rises",
-         "hi": "कप बनाने की लागत भी बढ़ती है"
-        },
-        {
-         "en": "Profit is always fixed by the government",
-         "hi": "लाभ हमेशा सरकार तय करती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A higher price earns more per cup, but buyers leave, so total profit peaks and then falls.",
-        "hi": "ऊँचा दाम हर कप पर ज़्यादा कमाता है, पर ख़रीदार छूटते हैं, इसलिए कुल लाभ चरम पर पहुँचकर फिर गिरता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The cost of one cup stayed at ₹4; only the price changed.",
-         "hi": "एक कप की लागत ₹4 ही रही; केवल दाम बदला।"
-        },
-        {
-         "en": "The government does not fix a tea stall's profit.",
-         "hi": "सरकार चाय की दुकान का लाभ तय नहीं करती।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "At ₹6 the shop loses money. What does this teach about profit?",
-        "hi": "₹6 पर दुकान को हानि होती है। यह लाभ के बारे में क्या सिखाता है?"
-       },
-       "options": [
-        {
-         "en": "Profit is what is left after ALL costs, including fixed ones",
-         "hi": "लाभ वह है जो सारी लागत, स्थायी लागत समेत, के बाद बचे"
-        },
-        {
-         "en": "A selling price above cost always gives profit",
-         "hi": "लागत से ऊपर का दाम हमेशा लाभ देता है"
-        },
-        {
-         "en": "Only the cost of making matters",
-         "hi": "केवल बनाने की लागत मायने रखती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Profit = income − all costs. Rent and wages are paid whatever is sold.",
-        "hi": "लाभ = आमदनी − सारी लागत। किराया और मज़दूरी बिक्री हो या न हो, देनी ही है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "₹6 is above the ₹4 cost, yet there is a loss, because fixed costs are still to be paid.",
-         "hi": "₹6, ₹4 की लागत से ऊपर है, फिर भी हानि है, क्योंकि स्थायी ख़र्च अभी चुकाने हैं।"
-        },
-        {
-         "en": "Fixed costs like rent also count; ignoring them hides the loss.",
-         "hi": "किराए जैसी स्थायी लागत भी गिनी जाती है; उसे छोड़ने से हानि छिप जाती है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Slide the price to about ₹14 and tap Fix this price. Then try a very high price and a very low price. Where is the profit biggest, and why?",
-      "hi": "दाम को लगभग ₹14 पर ले जाओ और 'यही दाम पक्का करो' दबाओ। फिर बहुत ऊँचा और बहुत नीचा दाम आज़माओ। लाभ कहाँ सबसे ज़्यादा है और क्यों?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-objectives",
-   "topic": "1.5",
-   "template": "match",
-   "title": {
-    "en": "Which objective is it?",
-    "hi": "यह कौन-सा उद्देश्य है?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "pairs": [
-     {
-      "id": "market",
-      "left": {
-       "en": "Market standing",
-       "hi": "बाज़ार में स्थान"
-      },
-      "right": {
-       "en": "Keeping a good name and a strong share among customers",
-       "hi": "ग्राहकों के बीच अच्छी साख और मज़बूत हिस्सेदारी बनाए रखना"
-      },
-      "why": {
-       "en": "A strong market standing keeps a business ahead of its rivals.",
-       "hi": "मज़बूत बाज़ार स्थान व्यवसाय को प्रतिस्पर्धियों से आगे रखता है।"
-      }
-     },
-     {
-      "id": "innovate",
-      "left": {
-       "en": "Innovation",
-       "hi": "नवाचार"
-      },
-      "right": {
-       "en": "Bringing new products and better ways of working",
-       "hi": "नए उत्पाद और काम के बेहतर तरीक़े लाना"
-      },
-      "why": {
-       "en": "Without new ideas a business is left behind in a competitive world.",
-       "hi": "नए विचारों के बिना व्यवसाय प्रतिस्पर्धी दुनिया में पीछे रह जाता है।"
-      }
-     },
-     {
-      "id": "product",
-      "left": {
-       "en": "Productivity",
-       "hi": "उत्पादकता"
-      },
-      "right": {
-       "en": "Getting more output from the same inputs",
-       "hi": "उतने ही साधनों से ज़्यादा उत्पादन पाना"
-      },
-      "why": {
-       "en": "Productivity compares the value of output with the value of inputs.",
-       "hi": "उत्पादकता उत्पादन के मूल्य की तुलना लगाए साधनों के मूल्य से करती है।"
-      }
-     },
-     {
-      "id": "resource",
-      "left": {
-       "en": "Physical and financial resources",
-       "hi": "भौतिक और वित्तीय संसाधन"
-      },
-      "right": {
-       "en": "Having enough machines, buildings and funds",
-       "hi": "पर्याप्त मशीनें, इमारतें और धन जुटाना"
-      },
-      "why": {
-       "en": "Every business needs plants, machines and money to produce and supply.",
-       "hi": "हर व्यवसाय को उत्पादन और आपूर्ति के लिए संयंत्र, मशीनें और धन चाहिए।"
-      }
-     },
-     {
-      "id": "profit",
-      "left": {
-       "en": "Earning profit",
-       "hi": "लाभ कमाना"
-      },
-      "right": {
-       "en": "Earning a reasonable return on the money invested",
-       "hi": "लगाई पूँजी पर उचित प्रतिफल कमाना"
-      },
-      "why": {
-       "en": "Profit is a leading objective, but not the only one.",
-       "hi": "लाभ मुख्य उद्देश्य है, पर अकेला नहीं।"
-      }
-     },
-     {
-      "id": "public",
-      "left": {
-       "en": "Public responsibility",
-       "hi": "सार्वजनिक दायित्व"
-      },
-      "right": {
-       "en": "Doing business in a way that is good for society",
-       "hi": "समाज के हित में व्यवसाय करना"
-      },
-      "why": {
-       "en": "A business is part of society and must meet its needs too.",
-       "hi": "व्यवसाय समाज का हिस्सा है और उसे समाज की ज़रूरतों का भी ध्यान रखना होता है।"
-      }
-     }
-    ],
-    "style": "cards"
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:market",
-     "expect": "matched:market",
-     "say": {
-      "en": "Tap \"Market standing\" on the left, then tap its partner on the right.",
-      "hi": "बाईं ओर \"बाज़ार में स्थान\" दबाओ, फिर दाईं ओर उसका जोड़ीदार दबाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Can a business last for a long time if it cares only about profit?",
-      "hi": "क्या केवल लाभ की चिंता करने वाला व्यवसाय लंबे समय तक चल सकता है?"
-     },
-     "options": [
-      {
-       "id": "yes",
-       "en": "Yes, profit is the only thing it needs",
-       "hi": "हाँ, उसे केवल लाभ चाहिए"
-      },
-      {
-       "id": "no",
-       "en": "No, it also needs customers, new ideas and society's trust",
-       "hi": "नहीं, उसे ग्राहक, नए विचार और समाज का भरोसा भी चाहिए"
-      }
-     ],
-     "answer": "no"
-    },
-    {
-     "kind": "do",
-     "target": "left:innovate",
-     "expect": "matched:innovate",
-     "say": {
-      "en": "Now match \"Innovation\".",
-      "hi": "अब \"नवाचार\" की जोड़ी बनाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the other cards, then press Check.",
-      "hi": "बाक़ी कार्डों की जोड़ियाँ बनाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Profit is the leading objective of business, because it pays the owner, funds growth and shows that the business is useful. But a business also needs objectives in other areas: market standing, innovation, productivity, resources and public responsibility. With many balanced objectives it survives and grows for a long time.",
-      "hi": "लाभ व्यवसाय का मुख्य उद्देश्य है, क्योंकि उससे मालिक की कमाई होती है, विस्तार के लिए धन मिलता है और पता चलता है कि व्यवसाय उपयोगी है। पर व्यवसाय को दूसरे क्षेत्रों में भी उद्देश्य चाहिए: बाज़ार में स्थान, नवाचार, उत्पादकता, संसाधन और सार्वजनिक दायित्व। संतुलित अनेक उद्देश्यों से वह लंबे समय तक टिकता और बढ़ता है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A bakery wants to bake 600 loaves a day with the same oven and staff, instead of 500. Which objective is this?",
-        "hi": "एक बेकरी उसी ओवन और स्टाफ़ से 500 के बजाय रोज़ 600 डबलरोटी बनाना चाहती है। यह कौन-सा उद्देश्य है?"
-       },
-       "options": [
-        {
-         "en": "Productivity",
-         "hi": "उत्पादकता"
-        },
-        {
-         "en": "Public responsibility",
-         "hi": "सार्वजनिक दायित्व"
-        },
-        {
-         "en": "Innovation",
-         "hi": "नवाचार"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "More output from the same inputs is productivity.",
-        "hi": "उन्हीं साधनों से ज़्यादा उत्पादन उत्पादकता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Public responsibility is about benefiting society, not about output per input.",
-         "hi": "सार्वजनिक दायित्व समाज के हित की बात है, साधन-प्रति-उत्पादन की नहीं।"
-        },
-        {
-         "en": "Innovation means new products or methods; here nothing new is introduced.",
-         "hi": "नवाचार का अर्थ नए उत्पाद या तरीक़े हैं; यहाँ कुछ नया नहीं लाया गया।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is too much stress on profit alone dangerous?",
-        "hi": "केवल लाभ पर बहुत ज़ोर देना ख़तरनाक क्यों है?"
-       },
-       "options": [
-        {
-         "en": "Managers may ignore new ideas, workers and society",
-         "hi": "प्रबंधक नए विचारों, कर्मचारियों और समाज की अनदेखी कर सकते हैं"
-        },
-        {
-         "en": "Profit is illegal",
-         "hi": "लाभ ग़ैरक़ानूनी है"
-        },
-        {
-         "en": "Profit makes goods costly for ever",
-         "hi": "लाभ से माल हमेशा महँगा रहता है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A business that chases only profit may neglect innovation and its duties to society and then suffer later.",
-        "hi": "केवल लाभ के पीछे भागने वाला व्यवसाय नवाचार और समाज के प्रति कर्तव्य भूल सकता है और बाद में नुक़सान उठाता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Earning a fair profit is legal and necessary.",
-         "hi": "उचित लाभ कमाना क़ानूनी और ज़रूरी है।"
-        },
-        {
-         "en": "Profit does not by itself keep prices high; competition and costs also matter.",
-         "hi": "लाभ अपने आप दाम ऊँचे नहीं रखता; प्रतिस्पर्धा और लागत भी मायने रखती हैं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Pick a shop you like. Which of the six objectives do you think it follows best, and which does it seem to forget?",
-      "hi": "अपनी पसंद की कोई दुकान चुनो। तुम्हें लगता है कि वह इन छह उद्देश्यों में से किसे सबसे अच्छी तरह निभाती है और किसे भूल जाती है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-risk-causes",
-   "topic": "1.6",
-   "template": "sort",
-   "title": {
-    "en": "What causes business risk?",
-    "hi": "व्यावसायिक जोखिम के कारण क्या हैं?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "bins": [
-     {
-      "id": "nat",
-      "label": {
-       "en": "Natural causes",
-       "hi": "प्राकृतिक कारण"
-      }
-     },
-     {
-      "id": "hum",
-      "label": {
-       "en": "Human causes",
-       "hi": "मानवीय कारण"
-      }
-     },
-     {
-      "id": "eco",
-      "label": {
-       "en": "Economic causes",
-       "hi": "आर्थिक कारण"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "flood",
-      "text": {
-       "en": "A flood damages a shop's stock",
-       "hi": "बाढ़ से दुकान का माल ख़राब होना"
-      },
-      "bin": "nat",
-      "why": {
-       "en": "People can do little about floods, earthquakes or heavy rain: a natural cause.",
-       "hi": "बाढ़, भूकंप या भारी वर्षा पर लोगों का बस कम चलता है: यह प्राकृतिक कारण है।"
-      }
-     },
-     {
-      "id": "quake",
-      "text": {
-       "en": "An earthquake stops work in a factory",
-       "hi": "भूकंप से कारख़ाने का काम रुकना"
-      },
-      "bin": "nat",
-      "why": {
-       "en": "Earthquakes are natural calamities outside human control.",
-       "hi": "भूकंप प्राकृतिक आपदा है जो इंसान के बस में नहीं।"
-      }
-     },
-     {
-      "id": "theft",
-      "text": {
-       "en": "An employee is dishonest and steals cash",
-       "hi": "कर्मचारी बेईमानी करके नक़द चुराता है"
-      },
-      "bin": "hum",
-      "why": {
-       "en": "Dishonesty or carelessness of people is a human cause.",
-       "hi": "लोगों की बेईमानी या लापरवाही मानवीय कारण है।"
-      }
-     },
-     {
-      "id": "strike",
-      "text": {
-       "en": "A workers' strike stops production",
-       "hi": "कर्मचारियों की हड़ताल से उत्पादन रुकना"
-      },
-      "bin": "hum",
-      "why": {
-       "en": "Strikes and riots are human causes of risk.",
-       "hi": "हड़ताल और दंगे जोखिम के मानवीय कारण हैं।"
-      }
-     },
-     {
-      "id": "power",
-      "text": {
-       "en": "Work stops because of a power failure",
-       "hi": "बिजली गुल होने से काम रुकना"
-      },
-      "bin": "hum",
-      "why": {
-       "en": "The book lists stoppage of work due to power failure among human causes.",
-       "hi": "पुस्तक में बिजली गुल होने से काम रुकने को मानवीय कारणों में गिना गया है।"
-      }
-     },
-     {
-      "id": "demand",
-      "text": {
-       "en": "Customers suddenly stop buying a product",
-       "hi": "ग्राहकों का अचानक उत्पाद ख़रीदना बंद करना"
-      },
-      "bin": "eco",
-      "why": {
-       "en": "A fall in demand is an economic uncertainty.",
-       "hi": "माँग गिरना आर्थिक अनिश्चितता है।"
-      }
-     },
-     {
-      "id": "rival",
-      "text": {
-       "en": "A new competitor opens next door",
-       "hi": "बग़ल में नया प्रतिस्पर्धी खुल जाना"
-      },
-      "bin": "eco",
-      "why": {
-       "en": "Competition is an economic cause of risk.",
-       "hi": "प्रतिस्पर्धा जोखिम का आर्थिक कारण है।"
-      }
-     },
-     {
-      "id": "dues",
-      "text": {
-       "en": "A customer does not pay what he owes",
-       "hi": "ग्राहक का बकाया न चुकाना"
-      },
-      "bin": "eco",
-      "why": {
-       "en": "Trouble in collecting dues from customers is an economic cause.",
-       "hi": "ग्राहकों से बकाया वसूलने में कठिनाई आर्थिक कारण है।"
-      }
-     },
-     {
-      "id": "tech",
-      "text": {
-       "en": "New technology makes the old machine useless",
-       "hi": "नई तकनीक से पुरानी मशीन बेकार होना"
-      },
-      "bin": "eco",
-      "why": {
-       "en": "A change of technology or method of production is an economic cause.",
-       "hi": "तकनीक या उत्पादन विधि में बदलाव आर्थिक कारण है।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:flood",
-     "expect": "placed:flood",
-     "say": {
-      "en": "Tap the card \"A flood damages a shop's stock\", then tap the group where it belongs.",
-      "hi": "\"बाढ़ से दुकान का माल ख़राब होना\" वाला कार्ड दबाओ, फिर उस समूह को दबाओ जहाँ यह आता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A tailor's cloth gets soaked when the monsoon floods the market. Which kind of cause is this?",
-      "hi": "मानसून की बाढ़ से बाज़ार में भरा पानी दर्ज़ी का कपड़ा भिगो देता है। यह किस प्रकार का कारण है?"
-     },
-     "options": [
-      {
-       "id": "nat",
-       "en": "Natural",
-       "hi": "प्राकृतिक"
-      },
-      {
-       "id": "hum",
-       "en": "Human",
-       "hi": "मानवीय"
-      },
-      {
-       "id": "eco",
-       "en": "Economic",
-       "hi": "आर्थिक"
-      }
-     ],
-     "answer": "nat"
-    },
-    {
-     "kind": "do",
-     "target": "card:quake",
-     "expect": "placed:quake",
-     "say": {
-      "en": "Now place the card \"An earthquake stops work in a factory\".",
-      "hi": "अब \"भूकंप से कारख़ाने का काम रुकना\" वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest of the cards, then press Check.",
-      "hi": "बाक़ी कार्ड छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Business risk is the chance of low profit or loss because the future is uncertain. Its causes are natural (floods, earthquakes), human (dishonesty, strikes, careless work) and economic (changes in demand, competition, technology, unpaid dues). Risk can be reduced but never removed.",
-      "hi": "व्यावसायिक जोखिम का अर्थ है कम लाभ या हानि की संभावना, क्योंकि भविष्य अनिश्चित है। इसके कारण प्राकृतिक (बाढ़, भूकंप), मानवीय (बेईमानी, हड़ताल, लापरवाही) और आर्थिक (माँग में बदलाव, प्रतिस्पर्धा, तकनीक, बकाया) होते हैं। जोखिम घटाया जा सकता है, पर पूरी तरह हटाया नहीं जा सकता।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A new mobile-repair shop opens next to yours. What kind of cause of risk is it?",
-        "hi": "आपकी दुकान के बग़ल में मोबाइल मरम्मत की नई दुकान खुलती है। यह जोखिम का कैसा कारण है?"
-       },
-       "options": [
-        {
-         "en": "Natural",
-         "hi": "प्राकृतिक"
-        },
-        {
-         "en": "Economic",
-         "hi": "आर्थिक"
-        },
-        {
-         "en": "Human",
-         "hi": "मानवीय"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Competition changes demand and prices, so it is an economic cause.",
-        "hi": "प्रतिस्पर्धा माँग और दाम बदलती है, इसलिए यह आर्थिक कारण है।"
-       },
-       "wrong": [
-        {
-         "en": "Nature has played no part here.",
-         "hi": "इसमें प्रकृति की कोई भूमिका नहीं है।"
-        },
-        "",
-        {
-         "en": "No dishonesty, strike or carelessness is involved; the cause is market competition.",
-         "hi": "इसमें बेईमानी, हड़ताल या लापरवाही नहीं है; कारण बाज़ार की प्रतिस्पर्धा है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Can a business remove risk completely?",
-        "hi": "क्या कोई व्यवसाय जोखिम को पूरी तरह हटा सकता है?"
-       },
-       "options": [
-        {
-         "en": "Yes, with enough money",
-         "hi": "हाँ, पर्याप्त धन हो तो"
-        },
-        {
-         "en": "No, it can only be reduced",
-         "hi": "नहीं, इसे केवल घटाया जा सकता है"
-        },
-        {
-         "en": "Yes, by never selling anything",
-         "hi": "हाँ, कुछ भी न बेचकर"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Risk comes from an uncertain future, so it can be reduced (for example by insurance) but not removed.",
-        "hi": "जोखिम अनिश्चित भविष्य से आता है, इसलिए इसे घटाया (जैसे बीमा से) जा सकता है, हटाया नहीं।"
-       },
-       "wrong": [
-        {
-         "en": "Even rich businesses face floods, competition and changing demand.",
-         "hi": "अमीर व्यवसाय भी बाढ़, प्रतिस्पर्धा और बदलती माँग का सामना करते हैं।"
-        },
-        "",
-        {
-         "en": "A business that sells nothing earns nothing; that is not removing risk, it is giving up business.",
-         "hi": "जो कुछ बेचता ही नहीं वह कमाता भी नहीं; यह जोखिम हटाना नहीं, व्यवसाय छोड़ना है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Pick a business near you, a vegetable cart or a tailor. Write one natural, one human and one economic cause that could hurt it.",
-      "hi": "अपने पास का कोई व्यवसाय चुनो, जैसे सब्ज़ी का ठेला या दर्ज़ी। उसे नुक़सान पहुँचा सकने वाला एक प्राकृतिक, एक मानवीय और एक आर्थिक कारण लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-risk-types",
-   "topic": "1.6",
-   "template": "sort",
-   "title": {
-    "en": "Pure or speculative risk?",
-    "hi": "शुद्ध या सट्टा जोखिम?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "bins": [
-     {
-      "id": "pure",
-      "label": {
-       "en": "Pure risk: loss or no loss",
-       "hi": "शुद्ध जोखिम: हानि या हानि नहीं"
-      }
-     },
-     {
-      "id": "spec",
-      "label": {
-       "en": "Speculative risk: gain or loss",
-       "hi": "सट्टा जोखिम: लाभ या हानि"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "fire",
-      "text": {
-       "en": "The shop may catch fire",
-       "hi": "दुकान में आग लग सकती है"
-      },
-      "bin": "pure",
-      "why": {
-       "en": "Fire can only cause a loss or no loss; there is no chance of gain.",
-       "hi": "आग से केवल हानि हो सकती है या कुछ नहीं; लाभ की संभावना नहीं।"
-      }
-     },
-     {
-      "id": "theft",
-      "text": {
-       "en": "Goods may be stolen from the godown",
-       "hi": "गोदाम से माल चोरी हो सकता है"
-      },
-      "bin": "pure",
-      "why": {
-       "en": "Theft means loss or no loss, never a gain.",
-       "hi": "चोरी का अर्थ हानि या कुछ नहीं, कभी लाभ नहीं।"
-      }
-     },
-     {
-      "id": "strike",
-      "text": {
-       "en": "Workers may go on strike",
-       "hi": "कर्मचारी हड़ताल पर जा सकते हैं"
-      },
-      "bin": "pure",
-      "why": {
-       "en": "A strike can only cause loss or none; it brings no gain.",
-       "hi": "हड़ताल से हानि हो सकती है या नहीं; लाभ नहीं।"
-      }
-     },
-     {
-      "id": "fashion",
-      "text": {
-       "en": "Fashion may change and shirts may sell more or less",
-       "hi": "फ़ैशन बदलने से कमीज़ें ज़्यादा या कम बिक सकती हैं"
-      },
-      "bin": "spec",
-      "why": {
-       "en": "Changing taste can bring a gain or a loss.",
-       "hi": "बदलती पसंद से लाभ भी हो सकता है और हानि भी।"
-      }
-     },
-     {
-      "id": "price",
-      "text": {
-       "en": "The market price of wheat may rise or fall",
-       "hi": "गेहूँ का बाज़ार भाव बढ़ या घट सकता है"
-      },
-      "bin": "spec",
-      "why": {
-       "en": "Price changes may give a gain or a loss to the trader.",
-       "hi": "भाव बदलने से व्यापारी को लाभ या हानि हो सकती है।"
-      }
-     },
-     {
-      "id": "demand",
-      "text": {
-       "en": "Demand for sweets may go up or down at Diwali",
-       "hi": "दिवाली पर मिठाई की माँग बढ़ या घट सकती है"
-      },
-      "bin": "spec",
-      "why": {
-       "en": "Changes in demand can mean more profit or less.",
-       "hi": "माँग में बदलाव का अर्थ ज़्यादा या कम लाभ हो सकता है।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:fire",
-     "expect": "placed:fire",
-     "say": {
-      "en": "Tap the card \"The shop may catch fire\", then tap the group where it belongs.",
-      "hi": "\"दुकान में आग लग सकती है\" वाला कार्ड दबाओ, फिर उस समूह को दबाओ जहाँ यह आता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Which kind of risk has a chance of gain as well as loss?",
-      "hi": "किस जोखिम में हानि के साथ लाभ की भी संभावना होती है?"
-     },
-     "options": [
-      {
-       "id": "pure",
-       "en": "Pure risk",
-       "hi": "शुद्ध जोखिम"
-      },
-      {
-       "id": "spec",
-       "en": "Speculative risk",
-       "hi": "सट्टा जोखिम"
-      }
-     ],
-     "answer": "spec"
-    },
-    {
-     "kind": "do",
-     "target": "card:theft",
-     "expect": "placed:theft",
-     "say": {
-      "en": "Now place the card \"Goods may be stolen from the godown\".",
-      "hi": "अब \"गोदाम से माल चोरी हो सकता है\" वाला कार्ड रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest of the cards, then press Check.",
-      "hi": "बाक़ी कार्ड छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Pure risks, like fire, theft or a strike, can only cause a loss or no loss. Speculative risks, from changes in demand, prices or fashion, can give a gain or a loss. 'No risk, no gain': profit is the reward for taking risk.",
-      "hi": "आग, चोरी या हड़ताल जैसे शुद्ध जोखिमों से केवल हानि हो सकती है या कुछ नहीं। माँग, भाव या फ़ैशन के बदलाव से बने सट्टा जोखिमों में लाभ या हानि दोनों हो सकती है। 'जोखिम नहीं, तो लाभ नहीं': लाभ जोखिम उठाने का पुरस्कार है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Why is profit called the reward for taking risk?",
-        "hi": "लाभ को जोखिम उठाने का पुरस्कार क्यों कहते हैं?"
-       },
-       "options": [
-        {
-         "en": "A business with more risk has the chance of higher profit",
-         "hi": "ज़्यादा जोखिम वाले व्यवसाय में ज़्यादा लाभ की संभावना होती है"
-        },
-        {
-         "en": "Risk always gives profit",
-         "hi": "जोखिम से हमेशा लाभ होता है"
-        },
-        {
-         "en": "Profit is paid by insurance firms",
-         "hi": "लाभ बीमा कंपनियाँ देती हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Entrepreneurs accept uncertainty in the hope of a larger profit.",
-        "hi": "उद्यमी बड़े लाभ की आशा में अनिश्चितता स्वीकार करते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Taking a risk can also end in a loss; profit is not guaranteed.",
-         "hi": "जोखिम उठाने का अंत हानि में भी हो सकता है; लाभ पक्का नहीं है।"
-        },
-        {
-         "en": "Insurance pays for losses, not profit.",
-         "hi": "बीमा हानि की भरपाई करता है, लाभ नहीं देता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A trader stores onions hoping the price will rise. What kind of risk is this?",
-        "hi": "एक व्यापारी भाव बढ़ने की आशा में प्याज़ जमा करता है। यह कैसा जोखिम है?"
-       },
-       "options": [
-        {
-         "en": "Pure",
-         "hi": "शुद्ध"
-        },
-        {
-         "en": "Speculative",
-         "hi": "सट्टा"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "The price may go up (gain) or down (loss), so it is speculative.",
-        "hi": "भाव बढ़ सकता है (लाभ) या घट सकता है (हानि), इसलिए यह सट्टा जोखिम है।"
-       },
-       "wrong": [
-        {
-         "en": "A pure risk has no chance of gain, but here a gain is possible.",
-         "hi": "शुद्ध जोखिम में लाभ की संभावना नहीं होती, पर यहाँ लाभ संभव है।"
-        },
-        ""
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Which kind of risk can insurance cover? Think why a company would insure a shop against fire but not against a fall in demand.",
-      "hi": "बीमा किस प्रकार के जोखिम को सँभाल सकता है? सोचो कि कोई कंपनी दुकान का आग से बीमा क्यों करेगी पर माँग गिरने से क्यों नहीं।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-business_studies-kebs1-ch01-start",
-   "topic": "1.7",
-   "template": "business",
-   "title": {
-    "en": "Starting a business with the money you have",
-    "hi": "अपने पैसे से व्यवसाय शुरू करना"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "planning",
-    "business": {
-     "type": "tea"
-    },
-    "params": {
-     "budget": 80000
-    }
-   },
-   "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "You have ₹80,000. Four ways to start are shown: a roadside stall, a small shop, a branded shop and a big mall shop. Which do you think will earn the most on every rupee you put in?",
-      "hi": "तुम्हारे पास ₹80,000 हैं। शुरू करने के चार तरीक़े दिखाए गए हैं: सड़क किनारे ठेला, छोटी दुकान, ब्रांडेड दुकान और मॉल की बड़ी दुकान। तुम्हारे अनुसार हर रुपये पर सबसे ज़्यादा कमाई किसमें होगी?"
-     },
-     "options": [
-      {
-       "id": "stall",
-       "en": "Roadside stall",
-       "hi": "सड़क किनारे ठेला"
-      },
-      {
-       "id": "shop",
-       "en": "Small rented shop",
-       "hi": "छोटी किराए की दुकान"
-      },
-      {
-       "id": "mall",
-       "en": "Big shop in a mall",
-       "hi": "मॉल की बड़ी दुकान"
-      }
-     ],
-     "answer": "shop"
-    },
-    {
-     "kind": "do",
-     "target": "choice:shop",
-     "expect": "answered:right",
-     "say": {
-      "en": "Choose the plan that earns the most on each rupee among the plans you can afford.",
-      "hi": "वह योजना चुनो जो तुम्हारे बजट की योजनाओं में हर रुपये पर सबसे ज़्यादा कमाए।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "slider:budget",
-     "expect": "moved:budget",
-     "say": {
-      "en": "Slide the money you have to see which plans you could afford.",
-      "hi": "अपना पैसा घटाओ-बढ़ाओ और देखो कि कौन-सी योजनाएँ तुम्हारे बजट में आती हैं।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A plan must fit your money: the branded shop (₹1,00,000) and the mall shop (₹1,50,000) cost more than ₹80,000. Of the two you can afford, the stall earns 40% a year and the small shop 45%, so the small shop earns more on each rupee. The size of the capital you have is one of the first things to check before you start.",
-      "hi": "योजना तुम्हारे पैसे में बैठनी चाहिए: ब्रांडेड दुकान (₹1,00,000) और मॉल की दुकान (₹1,50,000) की लागत ₹80,000 से ज़्यादा है। जो दो तुम उठा सकते हो, उनमें ठेला साल में 40% और छोटी दुकान 45% कमाती है, इसलिए छोटी दुकान हर रुपये पर ज़्यादा कमाती है। व्यवसाय शुरू करने से पहले अपनी पूँजी का आकार जाँचना सबसे पहले की बातों में है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "With ₹80,000, why can you not choose the mall shop?",
-        "hi": "₹80,000 में तुम मॉल की दुकान क्यों नहीं चुन सकते?"
-       },
-       "options": [
-        {
-         "en": "It costs ₹1,50,000, more than the money you have",
-         "hi": "उसकी लागत ₹1,50,000 है, जो तुम्हारे पैसे से ज़्यादा है"
-        },
-        {
-         "en": "Malls are not allowed to sell tea",
-         "hi": "मॉल में चाय बेचना मना है"
-        },
-        {
-         "en": "It earns the least in the world",
-         "hi": "वह दुनिया में सबसे कम कमाती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A plan you cannot pay for is not a real choice, however good it looks.",
-        "hi": "जिस योजना का ख़र्च तुम उठा नहीं सकते वह असली विकल्प नहीं, चाहे कितनी अच्छी दिखे।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "No such rule exists; the issue is money, not permission.",
-         "hi": "ऐसा कोई नियम नहीं है; समस्या पैसे की है, अनुमति की नहीं।"
-        },
-        {
-         "en": "We cannot say it earns the least; the point is that it costs more than the budget.",
-         "hi": "यह नहीं कह सकते कि वह सबसे कम कमाती है; बात यह है कि वह बजट से महँगी है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which factor does this lab show you must check before starting a business?",
-        "hi": "यह प्रयोग दिखाता है कि व्यवसाय शुरू करने से पहले कौन-सी बात जाँचनी चाहिए?"
-       },
-       "options": [
-        {
-         "en": "The amount of capital available",
-         "hi": "उपलब्ध पूँजी की मात्रा"
-        },
-        {
-         "en": "The colour of the signboard",
-         "hi": "साइनबोर्ड का रंग"
-        },
-        {
-         "en": "The name of the owner's school",
-         "hi": "मालिक के स्कूल का नाम"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Capital decides which kinds and sizes of business are possible.",
-        "hi": "पूँजी तय करती है कि कौन-से प्रकार और आकार का व्यवसाय संभव है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The signboard colour does not decide whether a business can start.",
-         "hi": "साइनबोर्ड का रंग तय नहीं करता कि व्यवसाय शुरू हो सकता है या नहीं।"
-        },
-        {
-         "en": "The owner's school has nothing to do with the plan's cost or return.",
-         "hi": "मालिक के स्कूल का योजना की लागत या प्रतिफल से कोई संबंध नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Set the money to ₹1,50,000 and choose again. Which plan earns the most per rupee now? Does the 'best' plan change when your money changes?",
-      "hi": "पैसा ₹1,50,000 कर दो और फिर चुनो। अब हर रुपये पर कौन-सी योजना सबसे ज़्यादा कमाती है? क्या पैसा बदलने पर 'सबसे अच्छी' योजना बदल जाती है?"
-     }
-    }
-   ]
   }
  ],
  "images": [
@@ -2024,7 +3480,7 @@
   {
    "n": 2,
    "kind": "SCN",
-   "topic": "1.3",
+   "topic": "1.3.1",
    "use": "Industry kinds",
    "shows": "Three-frame set: a farmer harvesting wheat, a flour mill making atta, and a kirana shop selling packets",
    "view": "Same style, 3 separate 16:9 images",
@@ -2034,7 +3490,7 @@
   {
    "n": 3,
    "kind": "SEQ",
-   "topic": "1.3",
+   "topic": "1.3.2",
    "use": "Goods travelling from maker to user",
    "shows": "A bag of rice: paddy field, truck, warehouse, shop shelf, kitchen",
    "view": "5 frames, same style and light",
@@ -2044,7 +3500,7 @@
   {
    "n": 4,
    "kind": "OBJ",
-   "topic": "1.2",
+   "topic": "1.2.3",
    "use": "Business, profession, employment cards",
    "shows": "Three cut-outs: a shopkeeper's counter, a doctor's stethoscope on a desk, an office ID-card lanyard with desk",
    "view": "Front view, transparent background",
@@ -2064,7 +3520,7 @@
   {
    "n": 6,
    "kind": "DIA",
-   "topic": "1.3",
+   "topic": "1.3.2",
    "use": "Chart of business activities",
    "shows": "Blank branching chart frame: Industry (primary, secondary, tertiary) and Commerce (trade, auxiliaries)",
    "view": "Clean frame, white background, no words",
