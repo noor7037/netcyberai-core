@@ -212,7 +212,7 @@
     eligible: {
       intro: t('A citizen wants to take part in an election.', 'एक नागरिक चुनाव में हिस्सा लेना चाहता है।'),
       levers: {
-        age: L(t('Age', 'उम्र'), { a17: t('17', '17'), a19: t('19', '19'), a26: t('26', '26') }),
+        age: L(t('Age', 'उम्र'), { a17: t('17 years', '17 साल'), a19: t('19 years', '19 साल'), a26: t('26 years', '26 साल') }),
         school: L(t('Schooling', 'पढ़ाई'), { none: t('never went to school', 'कभी स्कूल नहीं गया'), college: t('a college degree', 'कॉलेज की डिग्री') }),
         jail: L(t('Past sentence', 'पुरानी सज़ा'), { no: t('none', 'कोई नहीं'), two: t('imprisoned for 2 years for an offence', 'किसी अपराध में 2 साल क़ैद') }),
       },
