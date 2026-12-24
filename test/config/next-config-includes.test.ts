@@ -18,6 +18,24 @@ describe('the files bundled with each route', () => {
   it('gives the voice route the book chapters and the Tech Lab lessons', () => {
     const cfg = createRequire(__filename)('../../next.config.js') as { experimental: { outputFileTracingIncludes: Record<string, string[]> } };
     const speak = cfg.experimental.outputFileTracingIncludes['/api/family/voice/speak'];
-    expect(speak).toEqual(expect.arrayContaining(['./reader/content/**', './reader/reader.js', './content/tech/lessons/**']));
+    expect(speak).toEqual(expect.arrayContaining(['./packed/reader/content/**', './reader/reader.js', './content/tech/lessons/**']));
+  });
+
+  // C660: Class 10 took the plain reader data past 190 MB and main stopped deploying (the Hobby plan's 12 functions).
+  it('ships the reader and lab data only packed, and packs it before every build', () => {
+    const cfg = createRequire(__filename)('../../next.config.js') as {
+      experimental: { outputFileTracingIncludes: Record<string, string[]>; outputFileTracingExcludes: Record<string, string[]> };
+    };
+    const lists = Object.values(cfg.experimental.outputFileTracingIncludes).flat();
+    expect(lists.filter((g) => /^\.\/(reader\/content|labs\/defs)\//.test(g))).toEqual([]);
+    expect(lists.filter((g) => /^\.\/labs\/\*\.[^/]*json/.test(g))).toEqual([]);
+    expect(lists).toEqual(expect.arrayContaining(['./packed/reader/content/**', './packed/labs/defs/**', './packed/labs/index.json.gz']));
+    // An exclude matches anywhere in a path: none may reach the packed folder.
+    for (const g of cfg.experimental.outputFileTracingExcludes['**/*']) expect(g.startsWith('./packed/')).toBe(false);
+    expect(cfg.experimental.outputFileTracingExcludes['**/*']).toEqual(
+      expect.arrayContaining(['./reader/content/**/*.json', './labs/*.json', './labs/defs/**/*.json']),
+    );
+    const pkg = JSON.parse(readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8')) as { scripts: Record<string, string> };
+    expect(pkg.scripts.build).toMatch(/^node scripts\/pack_content\.mjs && next build$/);
   });
 });
