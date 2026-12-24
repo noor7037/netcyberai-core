@@ -7,183 +7,170 @@
  "topics": [
   {
    "n": "2.1",
-   "title": "Introduction: why rights matter in everyday life",
-   "labs": [],
-   "why_no_lab": "A real story of a person whose rights were denied is best met in the reader and the opening photo."
+   "title": "Why rights need the Constitution",
+   "labs": [
+    "c11-political_science-keps2-ch02-where-written"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.2",
-   "title": "The importance of rights",
-   "labs": [],
-   "why_no_lab": "Why rights matter is argued best through the chapter's real cases and class discussion."
+   "title": "Right to Equality",
+   "labs": [
+    "c11-political_science-keps2-ch02-two-rules"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.3",
-   "title": "Fundamental rights in the Indian Constitution",
+   "title": "Right to Freedom and the rights of the accused",
    "labs": [
-    "c11-political_science-keps2-ch02-sort-rights"
+    "c11-political_science-keps2-ch02-police-check"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.4",
-   "title": "Right to equality",
+   "title": "Right against Exploitation",
    "labs": [
-    "c11-political_science-keps2-ch02-match-articles"
+    "c11-political_science-keps2-ch02-job-test"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.5",
-   "title": "Right to freedom, arrest and preventive detention",
+   "title": "Religion, culture and minorities",
    "labs": [
-    "c11-political_science-keps2-ch02-scenario-arrest"
+    "c11-political_science-keps2-ch02-protected-act"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.6",
-   "title": "Right against exploitation",
+   "title": "Right to Constitutional Remedies and the NHRC",
    "labs": [
-    "c11-political_science-keps2-ch02-match-articles"
+    "c11-political_science-keps2-ch02-pick-writ"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.7",
-   "title": "Right to freedom of religion",
+   "title": "Directive Principles and Fundamental Duties",
    "labs": [
-    "c11-political_science-keps2-ch02-sort-rights"
+    "c11-political_science-keps2-ch02-right-or-directive"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.8",
-   "title": "Cultural and educational rights",
+   "title": "Rights and Directives: partners and conflicts",
    "labs": [
-    "c11-political_science-keps2-ch02-sort-rights"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "2.9",
-   "title": "Right to constitutional remedies and writs",
-   "labs": [
-    "c11-political_science-keps2-ch02-match-writs",
-    "c11-political_science-keps2-ch02-scenario-arrest"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "2.10",
-   "title": "Directive Principles of State Policy",
-   "labs": [
-    "c11-political_science-keps2-ch02-sort-dpsp"
-   ],
-   "why_no_lab": null
-  },
-  {
-   "n": "2.11",
-   "title": "Relationship between fundamental rights and directive principles",
-   "labs": [
-    "c11-political_science-keps2-ch02-sort-dpsp"
+    "c11-political_science-keps2-ch02-land-law"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-political_science-keps2-ch02-sort-rights",
-   "topic": "2.3",
-   "template": "govern",
+   "id": "c11-political_science-keps2-ch02-where-written",
+   "topic": "2.1",
+   "template": "statecraft",
    "title": {
-    "en": "Which fundamental right is it?",
-    "hi": "यह कौन-सा मौलिक अधिकार है?"
+    "en": "Where is the right written?",
+    "hi": "अधिकार कहाँ लिखा है?"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "mode": "rights",
-    "options": {
-     "cards": [
-      "r-speech",
-      "r-arrest",
-      "r-merit",
-      "r-well",
-      "r-child",
-      "r-festival",
-      "r-script",
-      "r-court"
-     ]
-    }
+    "model": "rights",
+    "levers": [
+     "listed"
+    ],
+    "events": [
+     "violate",
+     "repeal"
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:r-speech",
-     "expect": "picked:r-speech",
+     "target": "run:violate",
+     "expect": "ran:violate",
      "say": {
-      "en": "Tap the card about Priya speaking in a school debate.",
-      "hi": "प्रिया के स्कूल की बहस में बोलने वाला कार्ड छुओ।"
+      "en": "Nothing is written yet. See what a worker can do.",
+      "hi": "अभी कुछ लिखा नहीं। देखो मज़दूर क्या कर सकता है।"
      }
     },
     {
      "kind": "do",
-     "target": "stage:freedom",
-     "expect": "placed",
+     "target": "pick:listed:law",
+     "expect": "picked:listed:law",
      "say": {
-      "en": "Now tap the right it shows: Right to Freedom.",
-      "hi": "अब वह अधिकार छुओ जो इसमें दिखता है: स्वतंत्रता का अधिकार।"
+      "en": "Now write it in an ordinary law.",
+      "hi": "अब इसे साधारण क़ानून में लिखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:repeal",
+     "expect": "ran:repeal",
+     "say": {
+      "en": "Let a later majority try to drop it.",
+      "hi": "बाद के बहुमत को हटाने दो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A factory cannot employ a child of ten. Which right protects the child?",
-      "hi": "कोई कारख़ाना दस साल के बच्चे को काम पर नहीं रख सकता। कौन-सा अधिकार बच्चे की रक्षा करता है?"
+      "en": "If it is a Fundamental Right, can ordinary law remove it?",
+      "hi": "मौलिक अधिकार हो तो क्या साधारण क़ानून इसे हटा सकता है?"
      },
      "options": [
       {
-       "id": "exp",
-       "en": "Right against Exploitation",
-       "hi": "शोषण के विरुद्ध अधिकार"
+       "id": "a",
+       "en": "No, an amendment is needed",
+       "hi": "नहीं, संशोधन चाहिए"
       },
       {
-       "id": "eq",
-       "en": "Right to Equality",
-       "hi": "समता का अधिकार"
-      },
-      {
-       "id": "rel",
-       "en": "Freedom of Religion",
-       "hi": "धार्मिक स्वतंत्रता का अधिकार"
+       "id": "b",
+       "en": "Yes, at once",
+       "hi": "हाँ, तुरंत"
       }
      ],
-     "answer": "exp"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "card:r-child",
-     "expect": "picked:r-child",
+     "target": "pick:listed:fr",
+     "expect": "picked:listed:fr",
      "say": {
-      "en": "Tap the card about the factory and the child.",
-      "hi": "कारख़ाने और बच्चे वाला कार्ड छुओ।"
+      "en": "Make it a Fundamental Right.",
+      "hi": "इसे मौलिक अधिकार बनाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "stage:exploitation",
-     "expect": "placed",
+     "target": "run:repeal",
+     "expect": "ran:repeal",
      "say": {
-      "en": "Place it under Against Exploitation.",
-      "hi": "इसे शोषण के विरुद्ध अधिकार में रखो।"
+      "en": "Try to drop it again.",
+      "hi": "फिर हटाने की कोशिश करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:violate",
+     "expect": "ran:violate",
+     "say": {
+      "en": "Now a contractor breaks it.",
+      "hi": "अब ठेकेदार इसे तोड़े।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Constitution gives six groups of fundamental rights in Part III. Equality, freedom, protection from exploitation, freedom of religion, cultural and educational rights, and the right to go to court if a right is denied. Each group protects a different part of a person's life, and the courts guard them.",
-      "hi": "संविधान के भाग III में मौलिक अधिकारों के छह समूह हैं: समता, स्वतंत्रता, शोषण से सुरक्षा, धार्मिक स्वतंत्रता, संस्कृति और शिक्षा संबंधी अधिकार, और अधिकार छीने जाने पर अदालत जाने का अधिकार। हर समूह जीवन के अलग हिस्से को बचाता है, और अदालतें इनकी रक्षा करती हैं।"
+      "en": "Where a right is written decides how strong its protection is and where you can go for a remedy.",
+      "hi": "अधिकार कहाँ लिखा है, इससे तय होता है कि सुरक्षा कितनी पक्की है और उपचार कहाँ मिलेगा।"
      }
     },
     {
@@ -191,73 +178,37 @@
      "items": [
       {
        "q": {
-        "en": "Which right lets a community run its own school and keep its own script?",
-        "hi": "कौन-सा अधिकार किसी समुदाय को अपना स्कूल चलाने और अपनी लिपि बचाने देता है?"
+        "en": "Which needs an amendment to change?",
+        "hi": "बदलने के लिए संशोधन किसमें चाहिए?"
        },
        "options": [
         {
-         "en": "Cultural and Educational Rights",
-         "hi": "संस्कृति और शिक्षा संबंधी अधिकार"
+         "en": "A Fundamental Right",
+         "hi": "मौलिक अधिकार"
         },
         {
-         "en": "Right to Equality",
-         "hi": "समता का अधिकार"
+         "en": "A right given by an ordinary law",
+         "hi": "साधारण क़ानून का दिया अधिकार"
         },
         {
-         "en": "Right against Exploitation",
-         "hi": "शोषण के विरुद्ध अधिकार"
+         "en": "An office rule of a company",
+         "hi": "कंपनी का दफ़्तरी नियम"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Articles 29 and 30 protect the language, script and culture of every section, and let minorities set up their own schools.",
-        "hi": "अनुच्छेद 29 और 30 हर वर्ग की भाषा, लिपि और संस्कृति की रक्षा करते हैं और अल्पसंख्यकों को अपने स्कूल खोलने देते हैं।"
+        "en": "It is guaranteed by the Constitution.",
+        "hi": "इसकी गारंटी संविधान देता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Equality is about equal treatment before the law, not about keeping a culture or running a school.",
-         "hi": "समता का अर्थ क़ानून के सामने बराबरी है, संस्कृति बचाना या स्कूल चलाना नहीं।"
+         "en": "Ordinary law-making can change it.",
+         "hi": "साधारण तरीक़े से बदल सकता है।"
         },
         {
-         "en": "Exploitation covers forced labour and child labour, which have nothing to do with schools of a community.",
-         "hi": "शोषण में बेगार और बाल मज़दूरी आती है, जिसका समुदाय के स्कूल से संबंध नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A citizen's right is denied. Which right lets her go straight to the Supreme Court?",
-        "hi": "एक नागरिक का अधिकार छीना गया है। कौन-सा अधिकार उसे सीधे सर्वोच्च न्यायालय जाने देता है?"
-       },
-       "options": [
-        {
-         "en": "Right to Freedom of Religion",
-         "hi": "धार्मिक स्वतंत्रता का अधिकार"
-        },
-        {
-         "en": "Right to Constitutional Remedies",
-         "hi": "संवैधानिक उपचारों का अधिकार"
-        },
-        {
-         "en": "Right to Equality",
-         "hi": "समता का अधिकार"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Article 32 is the right to go to court to get any other fundamental right enforced. Without it, other rights would be only promises.",
-        "hi": "अनुच्छेद 32 बाक़ी मौलिक अधिकारों को लागू करवाने के लिए अदालत जाने का अधिकार है। इसके बिना अन्य अधिकार केवल वादे रह जाते।"
-       },
-       "wrong": [
-        {
-         "en": "Religion protects faith and worship. It does not by itself give a route to the court.",
-         "hi": "धर्म की स्वतंत्रता आस्था और पूजा की रक्षा करती है। वह खुद अदालत का रास्ता नहीं देती।"
-        },
-        "",
-        {
-         "en": "Equality protects against unfair treatment, but the right to approach the court for any right is a separate right.",
-         "hi": "समता अनुचित व्यवहार से बचाती है, पर किसी भी अधिकार के लिए अदालत जाने का अधिकार अलग है।"
+         "en": "The company can change it.",
+         "hi": "कंपनी बदल सकती है।"
         }
        ]
       }
@@ -266,190 +217,113 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Sort the remaining cards. For each, say which article of the Constitution might protect it.",
-      "hi": "बाक़ी कार्ड छाँटो। हर एक के लिए सोचो कि संविधान का कौन-सा अनुच्छेद उसकी रक्षा कर सकता है।"
+      "en": "Which of the three would you choose for a right to clean water, and why?",
+      "hi": "साफ़ पानी के अधिकार के लिए तीनों में से क्या चुनोगे, और क्यों?"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch02-match-articles",
-   "topic": "2.4",
-   "template": "match",
+   "id": "c11-political_science-keps2-ch02-two-rules",
+   "topic": "2.2",
+   "template": "statecraft",
    "title": {
-    "en": "Articles that protect you",
-    "hi": "आपकी रक्षा करने वाले अनुच्छेद"
+    "en": "Two rules for a town",
+    "hi": "शहर के दो नियम"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
-     {
-      "id": "art14",
-      "left": {
-       "en": "Article 14",
-       "hi": "अनुच्छेद 14"
-      },
-      "right": {
-       "en": "Everyone is equal before the law and gets equal protection of the law",
-       "hi": "क़ानून के सामने सब बराबर हैं और सबको क़ानून की बराबर सुरक्षा मिलती है"
-      },
-      "why": {
-       "en": "No one, however rich or powerful, is above the law.",
-       "hi": "कोई कितना भी अमीर या ताक़तवर हो, क़ानून से ऊपर नहीं है।"
-      }
-     },
-     {
-      "id": "art15",
-      "left": {
-       "en": "Article 15",
-       "hi": "अनुच्छेद 15"
-      },
-      "right": {
-       "en": "No discrimination on grounds of religion, race, caste, sex or place of birth",
-       "hi": "धर्म, मूलवंश, जाति, लिंग या जन्मस्थान के आधार पर भेदभाव नहीं"
-      },
-      "why": {
-       "en": "It also opens shops, wells, roads and hotels to everyone.",
-       "hi": "यह दुकानों, कुओं, सड़कों और होटलों को सबके लिए खोलता है।"
-      }
-     },
-     {
-      "id": "art17",
-      "left": {
-       "en": "Article 17",
-       "hi": "अनुच्छेद 17"
-      },
-      "right": {
-       "en": "Untouchability is abolished; practising it is a punishable offence",
-       "hi": "अस्पृश्यता समाप्त; इसे मानना दंडनीय अपराध है"
-      },
-      "why": {
-       "en": "It ends a social practice that treated some people as impure.",
-       "hi": "यह उस सामाजिक प्रथा को समाप्त करता है जिसमें कुछ लोगों को अपवित्र माना जाता था।"
-      }
-     },
-     {
-      "id": "art21a",
-      "left": {
-       "en": "Article 21A",
-       "hi": "अनुच्छेद 21क"
-      },
-      "right": {
-       "en": "Free and compulsory education for children aged 6 to 14",
-       "hi": "6 से 14 वर्ष के बच्चों को मुफ़्त और अनिवार्य शिक्षा"
-      },
-      "why": {
-       "en": "Added by the 86th Amendment in 2002.",
-       "hi": "इसे 2002 में 86वें संशोधन से जोड़ा गया।"
-      }
-     },
-     {
-      "id": "art23",
-      "left": {
-       "en": "Article 23",
-       "hi": "अनुच्छेद 23"
-      },
-      "right": {
-       "en": "Trafficking in human beings and forced labour (begar) are banned",
-       "hi": "मनुष्यों का व्यापार और बेगार (ज़बरदस्ती काम) प्रतिबंधित"
-      },
-      "why": {
-       "en": "No person can be bought, sold or made to work without pay.",
-       "hi": "किसी को ख़रीदा-बेचा नहीं जा सकता, न बिना मज़दूरी काम कराया जा सकता है।"
-      }
-     },
-     {
-      "id": "art24",
-      "left": {
-       "en": "Article 24",
-       "hi": "अनुच्छेद 24"
-      },
-      "right": {
-       "en": "No child below 14 may work in a factory, mine or other hazardous job",
-       "hi": "14 वर्ष से छोटा बच्चा कारख़ाने, खान या ख़तरनाक काम में नहीं लग सकता"
-      },
-      "why": {
-       "en": "It protects childhood and health.",
-       "hi": "यह बचपन और स्वास्थ्य की रक्षा करता है।"
-      }
-     },
-     {
-      "id": "art32",
-      "left": {
-       "en": "Article 32",
-       "hi": "अनुच्छेद 32"
-      },
-      "right": {
-       "en": "A citizen can go straight to the Supreme Court if a fundamental right is denied",
-       "hi": "मौलिक अधिकार छीने जाने पर नागरिक सीधे सर्वोच्च न्यायालय जा सकता है"
-      },
-      "why": {
-       "en": "It makes every other fundamental right enforceable.",
-       "hi": "यह बाक़ी हर मौलिक अधिकार को लागू करवाने योग्य बनाता है।"
-      }
-     }
+    "model": "equality",
+    "levers": [
+     "shops",
+     "jobs"
+    ],
+    "events": [
+     "tea",
+     "post"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:art17",
-     "expect": "matched:art17",
+     "target": "run:tea",
+     "expect": "ran:tea",
      "say": {
-      "en": "Tap \"Article 17\", then the line that says what it does.",
-      "hi": "\"अनुच्छेद 17\" छुओ, फिर वह पंक्ति जो बताती है कि वह क्या करता है।"
+      "en": "With the owner choosing, ask for tea.",
+      "hi": "मालिक की मर्ज़ी वाले नियम में चाय माँगो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:shops:all",
+     "expect": "picked:shops:all",
+     "say": {
+      "en": "Forbid turning anyone away for caste, religion or sex.",
+      "hi": "जाति, धर्म या लिंग पर लौटाना मना करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:tea",
+     "expect": "ran:tea",
+     "say": {
+      "en": "Ask for tea again.",
+      "hi": "फिर चाय माँगो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:post",
+     "expect": "ran:post",
+     "say": {
+      "en": "Now fill the posts with one test only.",
+      "hi": "अब बस एक परीक्षा से पद भरो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which article protects a child of twelve from working in a factory?",
-      "hi": "कौन-सा अनुच्छेद बारह साल के बच्चे को कारख़ाने में काम करने से बचाता है?"
+      "en": "If some posts are reserved for backward classes, what does the Constitution say?",
+      "hi": "कुछ पद पिछड़े वर्गों के लिए रखे जाएँ, तो संविधान क्या कहता है?"
      },
      "options": [
       {
-       "id": "a24",
-       "en": "Article 24",
-       "hi": "अनुच्छेद 24"
+       "id": "a",
+       "en": "It is allowed and does not break equality",
+       "hi": "इजाज़त है और बराबरी नहीं टूटती"
       },
       {
-       "id": "a14",
-       "en": "Article 14",
-       "hi": "अनुच्छेद 14"
-      },
-      {
-       "id": "a32",
-       "en": "Article 32",
-       "hi": "अनुच्छेद 32"
+       "id": "b",
+       "en": "It is always forbidden",
+       "hi": "यह हमेशा मना है"
       }
      ],
-     "answer": "a24"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:art24",
-     "expect": "matched:art24",
+     "target": "pick:jobs:special",
+     "expect": "picked:jobs:special",
      "say": {
-      "en": "Now match \"Article 24\".",
-      "hi": "अब \"अनुच्छेद 24\" मिलाओ।"
+      "en": "Add reservation for backward classes.",
+      "hi": "पिछड़े वर्गों के लिए आरक्षण जोड़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "run:post",
+     "expect": "ran:post",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाकर जाँचो छुओ।"
+      "en": "Fill the posts again.",
+      "hi": "पद फिर भरो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each article is a promise from the Constitution. Articles 14 to 18 give equality, 23 and 24 stop exploitation, 21A gives schooling and 32 lets you go to court. A right matters only if you know it and can use it.",
-      "hi": "हर अनुच्छेद संविधान का एक वादा है। अनुच्छेद 14 से 18 समता देते हैं, 23 और 24 शोषण रोकते हैं, 21क स्कूली शिक्षा देता है और 32 अदालत जाने देता है। अधिकार तभी काम का है जब आप उसे जानें और इस्तेमाल कर सकें।"
+      "en": "Equality forbids exclusion and also allows special measures. How far they should go is still debated.",
+      "hi": "बराबरी बाहर करने को रोकती है और विशेष उपाय भी होने देती है। वे कहाँ तक जाएँ, इस पर बहस आज भी है।"
      }
     },
     {
@@ -457,72 +331,36 @@
      "items": [
       {
        "q": {
-        "en": "A shop refuses to serve a customer because of her caste. Which article is broken?",
-        "hi": "एक दुकान जाति के कारण एक ग्राहक को सामान नहीं देती। कौन-सा अनुच्छेद टूटा?"
+        "en": "Which article says reservation in posts does not break equality?",
+        "hi": "किस अनुच्छेद के अनुसार पद-आरक्षण से बराबरी नहीं टूटती?"
        },
        "options": [
         {
-         "en": "Article 15",
-         "hi": "अनुच्छेद 15"
+         "en": "Article 21",
+         "hi": "अनुच्छेद 21"
         },
         {
-         "en": "Article 21A",
-         "hi": "अनुच्छेद 21क"
+         "en": "Article 300A",
+         "hi": "अनुच्छेद 300A"
         },
         {
-         "en": "Article 24",
-         "hi": "अनुच्छेद 24"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Article 15 forbids discrimination on grounds such as caste and opens public places to all.",
-        "hi": "अनुच्छेद 15 जाति जैसे आधारों पर भेदभाव रोकता है और सार्वजनिक स्थान सबके लिए खोलता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "21A is about free schooling for children, not about shop service.",
-         "hi": "21क बच्चों की मुफ़्त शिक्षा के बारे में है, दुकान की सेवा के बारे में नहीं।"
-        },
-        {
-         "en": "Article 24 is about child labour, which is not the issue here.",
-         "hi": "अनुच्छेद 24 बाल मज़दूरी के बारे में है, जो यहाँ मुद्दा नहीं है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which article makes the other fundamental rights enforceable?",
-        "hi": "कौन-सा अनुच्छेद बाक़ी मौलिक अधिकारों को लागू करवाने योग्य बनाता है?"
-       },
-       "options": [
-        {
-         "en": "Article 17",
-         "hi": "अनुच्छेद 17"
-        },
-        {
-         "en": "Article 23",
-         "hi": "अनुच्छेद 23"
-        },
-        {
-         "en": "Article 32",
-         "hi": "अनुच्छेद 32"
+         "en": "Article 16(4)",
+         "hi": "अनुच्छेद 16(4)"
         }
        ],
        "answer": 2,
        "why": {
-        "en": "Article 32 lets a person go to the Supreme Court when any fundamental right is denied.",
-        "hi": "अनुच्छेद 32 किसी भी मौलिक अधिकार के छिनने पर सर्वोच्च न्यायालय जाने देता है।"
+        "en": "It is named for this.",
+        "hi": "इसी के लिए यह बताया गया है।"
        },
        "wrong": [
         {
-         "en": "Article 17 only ends untouchability.",
-         "hi": "अनुच्छेद 17 केवल अस्पृश्यता समाप्त करता है।"
+         "en": "That is life and liberty.",
+         "hi": "वह जीवन और आज़ादी है।"
         },
         {
-         "en": "Article 23 bans trafficking and forced labour; it does not give a route to court for all rights.",
-         "hi": "अनुच्छेद 23 मनुष्य-व्यापार और बेगार रोकता है; यह सब अधिकारों के लिए अदालत का रास्ता नहीं देता।"
+         "en": "That is the legal right to property.",
+         "hi": "वह संपत्ति का क़ानूनी अधिकार है।"
         },
         ""
        ]
@@ -532,176 +370,132 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask an elder if they remember a time when these rights were not followed. What changed?",
-      "hi": "किसी बड़े से पूछो कि क्या उन्हें याद है जब ये अधिकार नहीं माने जाते थे। क्या बदला?"
+      "en": "Give one reason for and one question about reservation.",
+      "hi": "आरक्षण के पक्ष में एक वजह और उस पर एक सवाल बताओ।"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch02-scenario-arrest",
-   "topic": "2.5",
-   "template": "scenario",
+   "id": "c11-political_science-keps2-ch02-police-check",
+   "topic": "2.3",
+   "template": "statecraft",
    "title": {
-    "en": "Your neighbour is held by police",
-    "hi": "पड़ोसी को पुलिस ने रोक रखा है"
+    "en": "Is this arrest allowed?",
+    "hi": "क्या यह गिरफ़्तारी ठीक है?"
    },
-   "minutes": 7,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "setting": "police station",
-    "role": {
-     "en": "A concerned neighbour",
-     "hi": "एक चिंतित पड़ोसी"
-    },
-    "scenes": [
-     {
-      "id": "arrest",
-      "text": {
-       "en": "Late at night police take your neighbour Salim away. They do not tell his family why. By next evening he has still not been shown to any magistrate.",
-       "hi": "देर रात पुलिस आपके पड़ोसी सलीम को ले जाती है। परिवार को कारण नहीं बताया जाता। अगली शाम तक भी उसे किसी मजिस्ट्रेट के सामने पेश नहीं किया गया।"
-      },
-      "choices": [
-       {
-        "id": "wait-quiet",
-        "text": {
-         "en": "Wait quietly; the police must know best",
-         "hi": "चुपचाप इंतज़ार करो; पुलिस को ही पता होगा"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "A person arrested has the right to be told the reasons and to be produced before a magistrate within 24 hours (Article 22). Staying silent lets a possible wrong continue.",
-         "hi": "गिरफ़्तार व्यक्ति को कारण जानने और 24 घंटे में मजिस्ट्रेट के सामने पेश होने का अधिकार है (अनुच्छेद 22)। चुप रहने से संभावित अन्याय चलता रहता है।"
-        },
-        "good": false
-       },
-       {
-        "id": "cite-rule",
-        "text": {
-         "en": "Calmly ask the police for the reason and remind them of the 24-hour rule",
-         "hi": "शांति से पुलिस से कारण पूछो और 24 घंटे का नियम याद दिलाओ"
-        },
-        "next": "court",
-        "feedback": {
-         "en": "Good. Asking politely and knowing the rule is the first step. A person arrested must be told the grounds and produced before a magistrate within 24 hours.",
-         "hi": "अच्छा। विनम्रता से पूछना और नियम जानना पहला क़दम है। गिरफ़्तार व्यक्ति को आधार बताना और 24 घंटे में मजिस्ट्रेट के सामने पेश करना ज़रूरी है।"
-        },
-        "good": true
-       },
-       {
-        "id": "shout",
-        "text": {
-         "en": "Shout at the officers and block the gate",
-         "hi": "अफ़सरों पर चिल्लाओ और फाटक रोको"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Anger does not protect a right and may bring trouble on you. The Constitution gives a lawful remedy instead.",
-         "hi": "ग़ुस्सा अधिकार की रक्षा नहीं करता और आप पर मुसीबत ला सकता है। संविधान एक वैध उपाय देता है।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "court",
-      "text": {
-       "en": "The police still refuse to say anything. A lawyer tells the family that Salim may be held unlawfully. Where can they turn?",
-       "hi": "पुलिस फिर भी कुछ नहीं बताती। वकील परिवार को कहता है कि सलीम को ग़ैरक़ानूनी ढंग से रखा गया हो सकता है। वे कहाँ जाएँ?"
-      },
-      "choices": [
-       {
-        "id": "leader-only",
-        "text": {
-         "en": "Only a local leader can help",
-         "hi": "केवल कोई स्थानीय नेता मदद कर सकता है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "A right does not depend on a leader's favour. The Constitution lets citizens go to the courts themselves.",
-         "hi": "अधिकार किसी नेता की कृपा पर निर्भर नहीं है। संविधान नागरिकों को स्वयं अदालत जाने देता है।"
-        },
-        "good": false
-       },
-       {
-        "id": "habeas",
-        "text": {
-         "en": "File a habeas corpus petition in the High Court or the Supreme Court",
-         "hi": "उच्च न्यायालय या सर्वोच्च न्यायालय में बंदी प्रत्यक्षीकरण याचिका दायर करो"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Right. Under the Right to Constitutional Remedies the court can order the police to produce Salim and explain why he is held. If the detention is unlawful he is freed.",
-         "hi": "सही। संवैधानिक उपचारों के अधिकार के तहत अदालत पुलिस को सलीम को पेश करने और कारण बताने का आदेश दे सकती है। हिरासत ग़ैरक़ानूनी हो तो वह रिहा होता है।"
-        },
-        "good": true
-       },
-       {
-        "id": "give-up",
-        "text": {
-         "en": "Give up; courts are only for the rich",
-         "hi": "छोड़ दो; अदालतें केवल अमीरों के लिए हैं"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Courts are open to every citizen, and a person who cannot afford a lawyer can get free legal aid.",
-         "hi": "अदालतें हर नागरिक के लिए खुली हैं, और वकील का ख़र्च न उठा सकने वाले को मुफ़्त क़ानूनी सहायता मिल सकती है।"
-        },
-        "good": false
-       }
-      ]
-     }
+    "model": "liberty",
+    "levers": [
+     "kind",
+     "grounds",
+     "lawyer",
+     "magistrate"
+    ],
+    "events": [
+     "check"
     ]
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "What is the first thing a person arrested has a right to know?",
-      "hi": "गिरफ़्तार व्यक्ति को सबसे पहले क्या जानने का अधिकार है?"
-     },
-     "options": [
-      {
-       "id": "why",
-       "en": "Why he is being arrested",
-       "hi": "उसे क्यों गिरफ़्तार किया जा रहा है"
-      },
-      {
-       "id": "who",
-       "en": "Which officer will get a medal",
-       "hi": "किस अफ़सर को पदक मिलेगा"
-      },
-      {
-       "id": "how",
-       "en": "How long the court will take",
-       "hi": "अदालत कितना समय लेगी"
-      }
-     ],
-     "answer": "why"
-    },
-    {
      "kind": "do",
-     "target": "choice:arrest:cite-rule",
-     "expect": "chose:cite-rule",
+     "target": "run:check",
+     "expect": "ran:check",
      "say": {
-      "en": "Choose to ask calmly and remind the police of the rule.",
-      "hi": "शांति से पूछने और पुलिस को नियम याद दिलाने वाला विकल्प चुनो।"
+      "en": "Test the starting settings.",
+      "hi": "शुरू वाली सेटिंग को परखो।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:court:habeas",
-     "expect": "ended:good",
+     "target": "pick:grounds:yes",
+     "expect": "picked:grounds:yes",
      "say": {
-      "en": "Choose the lawful remedy for the family.",
-      "hi": "परिवार के लिए वैध उपाय चुनो।"
+      "en": "Make the police tell him the grounds.",
+      "hi": "पुलिस से वजह बताने को कहो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:lawyer:yes",
+     "expect": "picked:lawyer:yes",
+     "say": {
+      "en": "Let him have his lawyer.",
+      "hi": "उसे वकील रखने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test again. What is still missing?",
+      "hi": "फिर परखो। अब क्या गायब है?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What happens with the magistrate within 24 hours?",
+      "hi": "24 घंटे में मजिस्ट्रेट के सामने ले जाने पर क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "All three safeguards are met",
+       "hi": "तीनों सुरक्षाएँ पूरी"
+      },
+      {
+       "id": "b",
+       "en": "He is guilty",
+       "hi": "वह दोषी है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:magistrate:yes",
+     "expect": "picked:magistrate:yes",
+     "say": {
+      "en": "Take him to a magistrate within 24 hours.",
+      "hi": "उसे 24 घंटे में मजिस्ट्रेट के पास ले जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test once more.",
+      "hi": "एक बार और परखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:kind:preventive",
+     "expect": "picked:kind:preventive",
+     "say": {
+      "en": "Now switch to preventive detention.",
+      "hi": "अब निवारक नज़रबंदी चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test it. How is it different?",
+      "hi": "परखो। यह कैसे अलग है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Article 22 gives an arrested person the right to know the reasons, to meet a lawyer and to be produced before a magistrate within 24 hours. If these are denied, Article 32 or 226 lets a person ask the court for a writ such as habeas corpus. That is how the Constitution protects freedom.",
-      "hi": "अनुच्छेद 22 गिरफ़्तार व्यक्ति को कारण जानने, वकील से मिलने और 24 घंटे के भीतर मजिस्ट्रेट के सामने पेश होने का अधिकार देता है। इनके न मिलने पर अनुच्छेद 32 या 226 से बंदी प्रत्यक्षीकरण जैसी रिट के लिए अदालत जाया जा सकता है। इस तरह संविधान स्वतंत्रता की रक्षा करता है।"
+      "en": "Ordinary arrest has three safeguards. Preventive detention is an exception with a three-month limit and a board review, and people argue about it.",
+      "hi": "आम गिरफ़्तारी में तीन सुरक्षाएँ हैं। निवारक नज़रबंदी अपवाद है, तीन महीने की सीमा और बोर्ड की जाँच के साथ, और उस पर बहस होती है।"
      }
     },
     {
@@ -709,73 +503,37 @@
      "items": [
       {
        "q": {
-        "en": "Within how many hours must an arrested person be produced before a magistrate?",
-        "hi": "गिरफ़्तार व्यक्ति को कितने घंटे में मजिस्ट्रेट के सामने पेश करना होता है?"
+        "en": "A woman is arrested, told why, allowed a lawyer and produced after 20 hours.",
+        "hi": "एक महिला गिरफ़्तार हुई, वजह बताई, वकील मिला और 20 घंटे में पेश हुई।"
        },
        "options": [
         {
-         "en": "24 hours",
-         "hi": "24 घंटे"
+         "en": "The magistrate step is missed",
+         "hi": "मजिस्ट्रेट वाला क़दम छूटा"
         },
         {
-         "en": "7 days",
-         "hi": "7 दिन"
+         "en": "The safeguards are met",
+         "hi": "सुरक्षाएँ पूरी हुईं"
         },
         {
-         "en": "One month",
-         "hi": "एक महीना"
+         "en": "She is proven guilty",
+         "hi": "वह दोषी साबित हुई"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The rule is 24 hours, not counting the travel time to the court.",
-        "hi": "नियम 24 घंटे का है, अदालत तक जाने का समय छोड़कर।"
+        "en": "20 hours is within 24.",
+        "hi": "20 घंटे 24 के भीतर हैं।"
        },
        "wrong": [
+        {
+         "en": "She was produced in time.",
+         "hi": "वह समय पर पेश हुई।"
+        },
         "",
         {
-         "en": "A week is far too long; the person could be held unlawfully all that time.",
-         "hi": "एक सप्ताह बहुत लंबा है; इतने समय तक व्यक्ति ग़ैरक़ानूनी ढंग से बंद रह सकता है।"
-        },
-        {
-         "en": "A month would let the police keep anyone without a court's check.",
-         "hi": "एक महीने में पुलिस बिना अदालत की जाँच के किसी को भी रोक सकती है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What does a writ of habeas corpus do?",
-        "hi": "बंदी प्रत्यक्षीकरण रिट क्या करती है?"
-       },
-       "options": [
-        {
-         "en": "Orders that a detained person be brought before the court",
-         "hi": "हिरासत में रखे व्यक्ति को अदालत में पेश करने का आदेश देती है"
-        },
-        {
-         "en": "Removes a judge from office",
-         "hi": "न्यायाधीश को पद से हटाती है"
-        },
-        {
-         "en": "Makes a new law",
-         "hi": "नया क़ानून बनाती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The court examines whether the detention is lawful and frees the person if it is not.",
-        "hi": "अदालत देखती है कि हिरासत वैध है या नहीं, और नहीं हो तो व्यक्ति को छोड़ देती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Removing judges is done through a different process in Parliament.",
-         "hi": "न्यायाधीशों को हटाने की प्रक्रिया संसद में अलग है।"
-        },
-        {
-         "en": "Courts do not make laws; Parliament does.",
-         "hi": "अदालतें क़ानून नहीं बनातीं; संसद बनाती है।"
+         "en": "Arrest is not proof of guilt.",
+         "hi": "गिरफ़्तारी दोष का सबूत नहीं।"
         }
        ]
       }
@@ -784,160 +542,123 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Replay and pick the other choices. What does each one lead to, and which right did it forget?",
-      "hi": "फिर खेलो और दूसरे विकल्प चुनो। हर एक कहाँ ले जाता है, और उसमें कौन-सा अधिकार भूल गया?"
+      "en": "Why is a magistrate better than the police as the checker?",
+      "hi": "जाँचने वाला पुलिस के बजाय मजिस्ट्रेट हो, यह बेहतर क्यों?"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch02-match-writs",
-   "topic": "2.9",
-   "template": "match",
+   "id": "c11-political_science-keps2-ch02-job-test",
+   "topic": "2.4",
+   "template": "statecraft",
    "title": {
-    "en": "Five writs of the court",
-    "hi": "अदालत की पाँच रिटें"
+    "en": "Is this job exploitation?",
+    "hi": "क्या यह काम शोषण है?"
    },
-   "minutes": 6,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "habeas",
-      "left": {
-       "en": "Habeas corpus",
-       "hi": "बंदी प्रत्यक्षीकरण"
-      },
-      "right": {
-       "en": "Bring the detained person before the court so it can check the arrest",
-       "hi": "हिरासत में रखे व्यक्ति को अदालत में लाओ ताकि गिरफ़्तारी की जाँच हो"
-      },
-      "why": {
-       "en": "It protects personal liberty.",
-       "hi": "यह व्यक्तिगत स्वतंत्रता की रक्षा करती है।"
-      }
-     },
-     {
-      "id": "mandamus",
-      "left": {
-       "en": "Mandamus",
-       "hi": "परमादेश"
-      },
-      "right": {
-       "en": "Orders an official or body to do the duty it has failed to do",
-       "hi": "किसी अधिकारी या संस्था को वह कर्तव्य निभाने का आदेश जो उसने नहीं निभाया"
-      },
-      "why": {
-       "en": "It makes public officials do their job.",
-       "hi": "यह सरकारी अधिकारियों से उनका काम करवाती है।"
-      }
-     },
-     {
-      "id": "prohibition",
-      "left": {
-       "en": "Prohibition",
-       "hi": "प्रतिषेध"
-      },
-      "right": {
-       "en": "A higher court tells a lower court to stop a case beyond its power",
-       "hi": "उच्च अदालत निचली अदालत को उसकी शक्ति से बाहर का मामला रोकने को कहती है"
-      },
-      "why": {
-       "en": "It stops a court from going beyond its limits.",
-       "hi": "यह अदालत को अपनी सीमा लाँघने से रोकती है।"
-      }
-     },
-     {
-      "id": "certiorari",
-      "left": {
-       "en": "Certiorari",
-       "hi": "उत्प्रेषण"
-      },
-      "right": {
-       "en": "A higher court cancels a wrong order of a lower court or authority",
-       "hi": "उच्च अदालत निचली अदालत या प्राधिकारी के ग़लत आदेश को रद्द करती है"
-      },
-      "why": {
-       "en": "It corrects a decision already made.",
-       "hi": "यह हो चुके फ़ैसले को सुधारती है।"
-      }
-     },
-     {
-      "id": "quowarranto",
-      "left": {
-       "en": "Quo warranto",
-       "hi": "अधिकार-पृच्छा"
-      },
-      "right": {
-       "en": "Asks a person holding a public office: by what right do you hold it?",
-       "hi": "सार्वजनिक पद पर बैठे व्यक्ति से पूछती है: किस अधिकार से यह पद सँभाला है?"
-      },
-      "why": {
-       "en": "It removes people who hold office without being entitled to it.",
-       "hi": "यह उन्हें हटाती है जो बिना पात्रता के पद पर हैं।"
-      }
-     }
+    "model": "work",
+    "levers": [
+     "will",
+     "pay",
+     "age",
+     "place"
+    ],
+    "events": [
+     "check"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:habeas",
-     "expect": "matched:habeas",
+     "target": "run:check",
+     "expect": "ran:check",
      "say": {
-      "en": "Tap \"Habeas corpus\" and match what it does.",
-      "hi": "\"बंदी प्रत्यक्षीकरण\" छुओ और उसका काम मिलाओ।"
+      "en": "Test the starting job.",
+      "hi": "शुरू वाले काम को परखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:will:free",
+     "expect": "picked:will:free",
+     "say": {
+      "en": "Let the worker choose the job.",
+      "hi": "मज़दूर को काम ख़ुद चुनने दो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A clerk refuses to issue a ration card he must by law issue. Which writ orders him to do his duty?",
-      "hi": "एक क्लर्क वह राशन कार्ड नहीं बना रहा जो उसे क़ानून से बनाना है। कौन-सी रिट उसे कर्तव्य निभाने का आदेश देती है?"
+      "en": "The worker chose it, but a 12-year-old works in a mine. Allowed?",
+      "hi": "काम ख़ुद चुना, पर 12 साल का बच्चा खदान में है। इजाज़त?"
      },
      "options": [
       {
-       "id": "mand",
-       "en": "Mandamus",
-       "hi": "परमादेश"
+       "id": "a",
+       "en": "No, never",
+       "hi": "नहीं, कभी नहीं"
       },
       {
-       "id": "quo",
-       "en": "Quo warranto",
-       "hi": "अधिकार-पृच्छा"
-      },
-      {
-       "id": "hab",
-       "en": "Habeas corpus",
-       "hi": "बंदी प्रत्यक्षीकरण"
+       "id": "b",
+       "en": "Yes, he chose it",
+       "hi": "हाँ, उसने चुना"
       }
      ],
-     "answer": "mand"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:mandamus",
-     "expect": "matched:mandamus",
+     "target": "run:check",
+     "expect": "ran:check",
      "say": {
-      "en": "Match \"Mandamus\".",
-      "hi": "\"परमादेश\" मिलाओ।"
+      "en": "Test it.",
+      "hi": "परखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "pick:age:a25",
+     "expect": "picked:age:a25",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाकर जाँचो छुओ।"
+      "en": "Make the worker 25.",
+      "hi": "मज़दूर को 25 साल का करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test again. The pay is still low.",
+      "hi": "फिर परखो। पैसा अब भी कम है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:pay:min",
+     "expect": "picked:pay:min",
+     "say": {
+      "en": "Pay the minimum wage or more.",
+      "hi": "न्यूनतम मज़दूरी या ज़्यादा दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test once more.",
+      "hi": "एक बार और परखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Under Articles 32 and 226 the Supreme Court and the High Courts can issue five kinds of writ. Each is a special order for a different kind of wrong: unlawful detention, a duty not done, a court going beyond its power, a wrong order, or a person wrongly holding office.",
-      "hi": "अनुच्छेद 32 और 226 के तहत सर्वोच्च न्यायालय और उच्च न्यायालय पाँच प्रकार की रिटें जारी कर सकते हैं। हर रिट अलग तरह के अन्याय के लिए विशेष आदेश है: ग़ैरक़ानूनी हिरासत, न निभाया गया कर्तव्य, अदालत का शक्ति से बाहर जाना, ग़लत आदेश, या अपात्र का पद पर होना।"
+      "en": "Force, pay below the minimum wage and young children in dangerous jobs each break this right.",
+      "hi": "ज़बरदस्ती, न्यूनतम से कम पैसा और ख़तरनाक काम में छोटा बच्चा, हर एक यह अधिकार तोड़ता है।"
      }
     },
     {
@@ -945,73 +666,392 @@
      "items": [
       {
        "q": {
-        "en": "Which writ asks \"By what authority do you hold this office?\"",
-        "hi": "कौन-सी रिट पूछती है \"किस अधिकार से आप यह पद धारण करते हैं?\""
+        "en": "A willing adult works in a factory for half the minimum wage.",
+        "hi": "एक राज़ी वयस्क कारख़ाने में आधी न्यूनतम मज़दूरी पर काम करता है।"
        },
        "options": [
         {
-         "en": "Quo warranto",
-         "hi": "अधिकार-पृच्छा"
+         "en": "It can be treated as forced labour",
+         "hi": "इसे बेगार माना जा सकता है"
         },
         {
-         "en": "Prohibition",
-         "hi": "प्रतिषेध"
+         "en": "It is fine, since he agreed",
+         "hi": "ठीक है, वह राज़ी था"
+        },
+        {
+         "en": "It breaks only the right to religion",
+         "hi": "बस धर्म का अधिकार टूटा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The court accepted this for underpayment.",
+        "hi": "कोर्ट ने कम भुगतान को ऐसा माना।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Agreement does not remove the right.",
+         "hi": "राज़ी होना अधिकार नहीं हटाता।"
+        },
+        {
+         "en": "Religion plays no part.",
+         "hi": "धर्म का लेना-देना नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a job setting that breaks nothing, then change just one thing so that it does.",
+      "hi": "ऐसा काम बनाओ जो कुछ न तोड़े, फिर बस एक चीज़ बदलकर तोड़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch02-protected-act",
+   "topic": "2.5",
+   "template": "statecraft",
+   "title": {
+    "en": "Is it protected?",
+    "hi": "क्या इसे संरक्षण है?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "faith",
+    "levers": [
+     "act"
+    ],
+    "events": [
+     "check"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "First: explaining your faith to others.",
+      "hi": "पहले: दूसरों को अपना धर्म समझाना।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What about forcing someone to convert?",
+      "hi": "ज़बरदस्ती धर्म बदलवाने का क्या?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Not protected",
+       "hi": "संरक्षण नहीं"
+      },
+      {
+       "id": "b",
+       "en": "Protected, it is religion",
+       "hi": "संरक्षण है, यह धर्म है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:act:force",
+     "expect": "picked:act:force",
+     "say": {
+      "en": "Choose forced conversion.",
+      "hi": "ज़बरदस्ती धर्म-परिवर्तन चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test it.",
+      "hi": "परखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:act:school",
+     "expect": "picked:act:school",
+     "say": {
+      "en": "A minority opens its own school.",
+      "hi": "अल्पसंख्यक अपना स्कूल खोलता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test it.",
+      "hi": "परखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:act:aid",
+     "expect": "picked:act:aid",
+     "say": {
+      "en": "The government refuses it aid for that reason.",
+      "hi": "सरकार इसी वजह से उसे मदद नहीं देती।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:check",
+     "expect": "ran:check",
+     "say": {
+      "en": "Test it.",
+      "hi": "परखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Faith is free within public order, morality and health, and minorities may run their own institutions without losing aid for that reason.",
+      "hi": "आस्था सार्वजनिक व्यवस्था, नैतिकता और स्वास्थ्य की सीमा में आज़ाद है, और अल्पसंख्यक अपने संस्थान चला सकते हैं, इस वजह से मदद नहीं रुकती।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why can a government ban human sacrifice?",
+        "hi": "सरकार नरबलि पर रोक क्यों लगा सकती है?"
+       },
+       "options": [
+        {
+         "en": "Because the government has its own religion",
+         "hi": "क्योंकि सरकार का अपना धर्म है"
+        },
+        {
+         "en": "Because only minorities have rights",
+         "hi": "क्योंकि बस अल्पसंख्यक के अधिकार हैं"
+        },
+        {
+         "en": "Freedom of religion has limits of order, morality and health",
+         "hi": "धर्म की आज़ादी की सीमा व्यवस्था, नैतिकता और स्वास्थ्य है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A harmful practice falls outside the freedom.",
+        "hi": "हानिकारक प्रथा आज़ादी के बाहर है।"
+       },
+       "wrong": [
+        {
+         "en": "India has no official religion.",
+         "hi": "भारत का कोई राजकीय धर्म नहीं।"
+        },
+        {
+         "en": "Everyone has freedom of religion.",
+         "hi": "धर्म की आज़ादी सबको है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Think of an act you are unsure about. Which limit would decide it?",
+      "hi": "ऐसा काम सोचो जिस पर शक हो। कौन सी सीमा तय करेगी?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch02-pick-writ",
+   "topic": "2.6",
+   "template": "match",
+   "title": {
+    "en": "Pick the writ",
+    "hi": "रिट चुनो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "hc",
+      "left": {
+       "en": "Police hold a man and do not produce him",
+       "hi": "पुलिस ने आदमी पकड़ा और पेश नहीं किया"
+      },
+      "right": {
+       "en": "Habeas corpus",
+       "hi": "बंदी प्रत्यक्षीकरण"
+      },
+      "why": {
+       "en": "Bring the person before the court.",
+       "hi": "व्यक्ति को कोर्ट में लाओ।"
+      }
+     },
+     {
+      "id": "md",
+      "left": {
+       "en": "An officer refuses a legal duty",
+       "hi": "अधिकारी क़ानूनी कर्तव्य से मना करता है"
+      },
+      "right": {
+       "en": "Mandamus",
+       "hi": "परमादेश"
+      },
+      "why": {
+       "en": "The court orders the duty to be done.",
+       "hi": "कोर्ट कर्तव्य करने का आदेश देता है।"
+      }
+     },
+     {
+      "id": "ph",
+      "left": {
+       "en": "A lower court goes beyond its jurisdiction",
+       "hi": "निचली अदालत अधिकार-क्षेत्र से बाहर गई"
+      },
+      "right": {
+       "en": "Prohibition",
+       "hi": "प्रतिषेध"
+      },
+      "why": {
+       "en": "The higher court stops it.",
+       "hi": "ऊँची अदालत रोकती है।"
+      }
+     },
+     {
+      "id": "qw",
+      "left": {
+       "en": "Someone holds an office with no right to it",
+       "hi": "कोई बिना हक़ पद पर है"
+      },
+      "right": {
+       "en": "Quo warranto",
+       "hi": "अधिकार-पृच्छा"
+      },
+      "why": {
+       "en": "By what right do you hold this?",
+       "hi": "किस हक़ से यह पद?"
+      }
+     },
+     {
+      "id": "ct",
+      "left": {
+       "en": "A pending case should move to a higher authority",
+       "hi": "लंबित मामला ऊपर जाना चाहिए"
+      },
+      "right": {
+       "en": "Certiorari",
+       "hi": "उत्प्रेषण"
+      },
+      "why": {
+       "en": "The matter is transferred.",
+       "hi": "मामला भेजा जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:hc",
+     "expect": "matched:hc",
+     "say": {
+      "en": "Tap the detained-man situation, then its writ.",
+      "hi": "पकड़े गए आदमी वाली हालत छुओ, फिर उसकी रिट।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "An officer will not do his duty. Which writ orders him?",
+      "hi": "अधिकारी कर्तव्य नहीं करता। कौन सी रिट आदेश देती है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Mandamus",
+       "hi": "परमादेश"
+      },
+      {
+       "id": "b",
+       "en": "Prohibition",
+       "hi": "प्रतिषेध"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "left:md",
+     "expect": "matched:md",
+     "say": {
+      "en": "Now match the officer.",
+      "hi": "अब अधिकारी वाली जोड़ी मिलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest.",
+      "hi": "बाक़ी मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Ask what is wrong: a person held, a duty undone, a court overreaching, a post without right, or a case needing transfer.",
+      "hi": "पूछो कि ग़लती क्या है: पकड़ा गया इंसान, छूटा कर्तव्य, हद से बाहर अदालत, बिना हक़ पद, या मामला भेजना।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A man sits as chairman though he lacks the required qualification. Which writ?",
+        "hi": "एक आदमी ज़रूरी योग्यता के बिना अध्यक्ष बना बैठा है। कौन सी रिट?"
+       },
+       "options": [
+        {
+         "en": "Habeas corpus",
+         "hi": "बंदी प्रत्यक्षीकरण"
+        },
+        {
+         "en": "Quo warranto",
+         "hi": "अधिकार-पृच्छा"
         },
         {
          "en": "Mandamus",
          "hi": "परमादेश"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Quo warranto questions the right of a person to hold a public office.",
-        "hi": "अधिकार-पृच्छा किसी व्यक्ति के पद पर बने रहने के अधिकार पर प्रश्न उठाती है।"
+        "en": "It asks by what right he holds the office.",
+        "hi": "वह पूछती है किस हक़ से पद है।"
        },
        "wrong": [
+        {
+         "en": "Nobody is detained.",
+         "hi": "कोई बंदी नहीं।"
+        },
         "",
         {
-         "en": "Prohibition stops a lower court from going beyond its power.",
-         "hi": "प्रतिषेध निचली अदालत को शक्ति से बाहर जाने से रोकता है।"
-        },
-        {
-         "en": "Mandamus orders an official to carry out a duty; it does not question the post itself.",
-         "hi": "परमादेश अधिकारी को कर्तव्य निभाने का आदेश देता है; वह पद पर प्रश्न नहीं उठाता।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Who can issue these writs to protect fundamental rights?",
-        "hi": "मौलिक अधिकारों की रक्षा के लिए ये रिटें कौन जारी कर सकता है?"
-       },
-       "options": [
-        {
-         "en": "The Supreme Court and the High Courts",
-         "hi": "सर्वोच्च न्यायालय और उच्च न्यायालय"
-        },
-        {
-         "en": "Only the police",
-         "hi": "केवल पुलिस"
-        },
-        {
-         "en": "The Election Commission",
-         "hi": "निर्वाचन आयोग"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Articles 32 and 226 give these powers to the Supreme Court and the High Courts.",
-        "hi": "अनुच्छेद 32 और 226 ये शक्तियाँ सर्वोच्च न्यायालय और उच्च न्यायालयों को देते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The police enforce laws; they cannot order courts or officials with a writ.",
-         "hi": "पुलिस क़ानून लागू करती है; वह रिट से अदालतों या अधिकारियों को आदेश नहीं दे सकती।"
-        },
-        {
-         "en": "The Election Commission runs elections and has no power to issue writs.",
-         "hi": "निर्वाचन आयोग चुनाव कराता है; रिट जारी करने की शक्ति उसके पास नहीं है।"
+         "en": "No duty is being refused.",
+         "hi": "कोई कर्तव्य नहीं टाला।"
         }
        ]
       }
@@ -1020,21 +1060,21 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a local problem, such as a road never repaired. Which writ might fit, and why?",
-      "hi": "कोई स्थानीय समस्या सोचो, जैसे सड़क जो कभी ठीक नहीं हुई। कौन-सी रिट ठीक बैठेगी, और क्यों?"
+      "en": "Invent a case for each of the five writs.",
+      "hi": "पाँचों रिट के लिए एक-एक मामला सोचो।"
      }
     }
    ]
   },
   {
-   "id": "c11-political_science-keps2-ch02-sort-dpsp",
-   "topic": "2.10",
+   "id": "c11-political_science-keps2-ch02-right-or-directive",
+   "topic": "2.7",
    "template": "sort",
    "title": {
-    "en": "Right or Directive Principle?",
-    "hi": "अधिकार या नीति-निदेशक तत्व?"
+    "en": "Right, directive or duty?",
+    "hi": "अधिकार, निर्देश या कर्तव्य?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "bins": [
@@ -1049,129 +1089,88 @@
       "id": "dp",
       "label": {
        "en": "Directive Principle",
-       "hi": "नीति-निदेशक तत्व"
+       "hi": "निदेशक तत्व"
+      }
+     },
+     {
+      "id": "du",
+      "label": {
+       "en": "Fundamental Duty",
+       "hi": "मूल कर्तव्य"
       }
      }
     ],
     "cards": [
      {
-      "id": "untouch",
-      "text": {
-       "en": "Untouchability is abolished",
-       "hi": "अस्पृश्यता समाप्त है"
-      },
-      "bin": "fr",
-      "why": {
-       "en": "Article 17 is a fundamental right; a person can go to court if it is broken.",
-       "hi": "अनुच्छेद 17 मौलिक अधिकार है; टूटे तो व्यक्ति अदालत जा सकता है।"
-      }
-     },
-     {
       "id": "speech",
-      "text": {
-       "en": "Freedom of speech and expression",
-       "hi": "बोलने और अभिव्यक्ति की स्वतंत्रता"
-      },
       "bin": "fr",
+      "text": {
+       "en": "Freedom of speech",
+       "hi": "बोलने की आज़ादी"
+      },
       "why": {
-       "en": "Article 19 is a fundamental right and courts protect it.",
-       "hi": "अनुच्छेद 19 मौलिक अधिकार है और अदालतें इसकी रक्षा करती हैं।"
+       "en": "It can be enforced in court.",
+       "hi": "यह कोर्ट में लागू होती है।"
       }
      },
      {
-      "id": "life",
-      "text": {
-       "en": "Right to life and personal liberty",
-       "hi": "जीवन और दैहिक स्वतंत्रता का अधिकार"
-      },
+      "id": "untouch",
       "bin": "fr",
+      "text": {
+       "en": "No untouchability",
+       "hi": "छुआछूत नहीं"
+      },
       "why": {
-       "en": "Article 21 is a fundamental right.",
-       "hi": "अनुच्छेद 21 मौलिक अधिकार है।"
+       "en": "It is abolished under equality.",
+       "hi": "समानता के तहत ख़त्म।"
       }
      },
      {
-      "id": "remedy",
-      "text": {
-       "en": "Going to the Supreme Court when a right is denied",
-       "hi": "अधिकार छिनने पर सर्वोच्च न्यायालय जाना"
-      },
-      "bin": "fr",
-      "why": {
-       "en": "Article 32 is itself a fundamental right.",
-       "hi": "अनुच्छेद 32 स्वयं एक मौलिक अधिकार है।"
-      }
-     },
-     {
-      "id": "equalpay",
-      "text": {
-       "en": "Equal pay for equal work for men and women",
-       "hi": "स्त्री-पुरुष को समान काम का समान वेतन"
-      },
+      "id": "pay",
       "bin": "dp",
+      "text": {
+       "en": "Equal pay for equal work",
+       "hi": "बराबर काम, बराबर वेतन"
+      },
       "why": {
-       "en": "This is a Directive Principle; the government should work toward it, but a court cannot order it as a right.",
-       "hi": "यह नीति-निदेशक तत्व है; सरकार को इसकी ओर बढ़ना है, पर अदालत इसे अधिकार की तरह लागू नहीं करवाती।"
+       "en": "A directive, not enforceable by itself.",
+       "hi": "निदेशक तत्व, ख़ुद से लागू नहीं।"
       }
      },
      {
-      "id": "panchayat",
-      "text": {
-       "en": "The State should organise village panchayats",
-       "hi": "राज्य ग्राम पंचायतों का गठन करे"
-      },
+      "id": "panch",
       "bin": "dp",
+      "text": {
+       "en": "Promote village panchayats",
+       "hi": "गाँव की पंचायत बढ़ाना"
+      },
       "why": {
-       "en": "Article 40 is a Directive Principle, a guide for governments.",
-       "hi": "अनुच्छेद 40 नीति-निदेशक तत्व है, सरकारों के लिए मार्गदर्शन।"
+       "en": "A policy directive.",
+       "hi": "नीति वाला निर्देश।"
       }
      },
      {
-      "id": "environment",
+      "id": "env",
+      "bin": "du",
       "text": {
-       "en": "The State protects forests and wildlife",
-       "hi": "राज्य वन और वन्य जीवों की रक्षा करे"
+       "en": "Citizens protect the environment",
+       "hi": "नागरिक पर्यावरण बचाएँ"
       },
-      "bin": "dp",
       "why": {
-       "en": "A goal set for the State, not a right a person can enforce in court on its own.",
-       "hi": "यह राज्य के लिए लक्ष्य है, कोई ऐसा अधिकार नहीं जिसे व्यक्ति अकेले अदालत से लागू करवाए।"
+       "en": "A duty added in 1976.",
+       "hi": "1976 में जोड़ा कर्तव्य।"
       }
      },
      {
-      "id": "legalaid",
+      "id": "harm",
+      "bin": "du",
       "text": {
-       "en": "Free legal aid for the poor",
-       "hi": "ग़रीबों को मुफ़्त क़ानूनी सहायता"
+       "en": "Citizens promote harmony",
+       "hi": "नागरिक सद्भाव बढ़ाएँ"
       },
-      "bin": "dp",
       "why": {
-       "en": "Article 39A is a Directive Principle that guides the government's laws and schemes.",
-       "hi": "अनुच्छेद 39क नीति-निदेशक तत्व है जो सरकार के क़ानूनों और योजनाओं का मार्गदर्शन करता है।"
-      }
-     },
-     {
-      "id": "separate",
-      "text": {
-       "en": "Courts to be kept separate from the executive",
-       "hi": "न्यायपालिका को कार्यपालिका से अलग रखा जाए"
-      },
-      "bin": "dp",
-      "why": {
-       "en": "Article 50 is a Directive Principle.",
-       "hi": "अनुच्छेद 50 नीति-निदेशक तत्व है।"
-      }
-     },
-     {
-      "id": "religion",
-      "text": {
-       "en": "Freedom to follow and practise any religion",
-       "hi": "किसी भी धर्म को मानने और पालन करने की स्वतंत्रता"
-      },
-      "bin": "fr",
-      "why": {
-       "en": "Articles 25 to 28 are fundamental rights.",
-       "hi": "अनुच्छेद 25 से 28 मौलिक अधिकार हैं।"
+       "en": "A duty of citizens.",
+       "hi": "नागरिकों का कर्तव्य।"
       }
      }
     ]
@@ -1179,56 +1178,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:untouch",
-     "expect": "placed:untouch",
+     "target": "card:speech",
+     "expect": "correct:speech",
      "say": {
-      "en": "Tap the card about untouchability, then pick its group.",
-      "hi": "अस्पृश्यता वाला कार्ड छुओ, फिर उसका समूह चुनो।"
+      "en": "Tap the speech card, then its box.",
+      "hi": "बोलने वाला कार्ड छुओ, फिर डिब्बा।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The government has not yet made laws for equal pay for equal work. Can you demand it in court as a fundamental right?",
-      "hi": "सरकार ने समान काम के समान वेतन पर अभी क़ानून नहीं बनाए। क्या आप इसे मौलिक अधिकार की तरह अदालत में माँग सकते हैं?"
+      "en": "Can a court order equal pay just because it is a directive?",
+      "hi": "निर्देश होने भर से क्या कोर्ट बराबर वेतन का आदेश देता है?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, it is a Directive Principle",
-       "hi": "नहीं, यह नीति-निदेशक तत्व है"
+       "id": "a",
+       "en": "No",
+       "hi": "नहीं"
       },
       {
-       "id": "yes",
-       "en": "Yes, like any fundamental right",
-       "hi": "हाँ, किसी भी मौलिक अधिकार की तरह"
+       "id": "b",
+       "en": "Yes",
+       "hi": "हाँ"
       }
      ],
-     "answer": "no"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "card:equalpay",
-     "expect": "placed:equalpay",
+     "target": "card:pay",
+     "expect": "correct:pay",
      "say": {
-      "en": "Place the equal pay card.",
-      "hi": "समान वेतन वाला कार्ड रखो।"
+      "en": "Now place equal pay.",
+      "hi": "अब बराबर वेतन रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Place the rest and tap Check.",
-      "hi": "बाक़ी रखकर जाँचो छुओ।"
+      "en": "Sort all the cards that are left. Read the reason after each one.",
+      "hi": "बचे सारे कार्ड छाँटो। हर कार्ड के बाद कारण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Fundamental Rights can be enforced by the courts. Directive Principles are goals the Constitution sets for governments, such as a fair economy and care for the poor. The two work together: rights protect the individual now, and directives guide the State towards a better society.",
-      "hi": "मौलिक अधिकारों को अदालतें लागू करवाती हैं। नीति-निदेशक तत्व संविधान द्वारा सरकारों को दिए लक्ष्य हैं, जैसे न्यायपूर्ण अर्थव्यवस्था और ग़रीबों की देखभाल। दोनों साथ चलते हैं: अधिकार आज व्यक्ति की रक्षा करते हैं और निदेशक तत्व राज्य को बेहतर समाज की ओर ले जाते हैं।"
+      "en": "Rights are enforceable, directives guide the government, and duties are for citizens.",
+      "hi": "अधिकार लागू होते हैं, निर्देश सरकार को रास्ता दिखाते हैं, और कर्तव्य नागरिकों के हैं।"
      }
     },
     {
@@ -1236,73 +1235,37 @@
      "items": [
       {
        "q": {
-        "en": "What is the main difference between a fundamental right and a directive principle?",
-        "hi": "मौलिक अधिकार और नीति-निदेशक तत्व में मुख्य अंतर क्या है?"
+        "en": "Which can a court enforce?",
+        "hi": "कोर्ट किसे लागू करा सकता है?"
        },
        "options": [
         {
-         "en": "Courts enforce fundamental rights; directive principles guide governments",
-         "hi": "मौलिक अधिकार अदालतें लागू करवाती हैं; निदेशक तत्व सरकारों का मार्गदर्शन करते हैं"
+         "en": "A Fundamental Right",
+         "hi": "मौलिक अधिकार"
         },
         {
-         "en": "Directive principles are older",
-         "hi": "निदेशक तत्व अधिक पुराने हैं"
+         "en": "A Directive Principle",
+         "hi": "निदेशक तत्व"
         },
         {
-         "en": "Fundamental rights are only for the poor",
-         "hi": "मौलिक अधिकार केवल ग़रीबों के लिए हैं"
+         "en": "Any Fundamental Duty",
+         "hi": "कोई भी मूल कर्तव्य"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "A person can go to court for a fundamental right; a directive principle is a guide for the State's policies.",
-        "hi": "मौलिक अधिकार के लिए व्यक्ति अदालत जा सकता है; निदेशक तत्व राज्य की नीतियों के लिए मार्गदर्शक है।"
+        "en": "It is justiciable.",
+        "hi": "वह कोर्ट से लागू होता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Age is not the difference; both came with the Constitution.",
-         "hi": "अंतर उम्र का नहीं है; दोनों संविधान के साथ आए।"
+         "en": "It is non-justiciable.",
+         "hi": "वह लागू नहीं कराया जा सकता।"
         },
         {
-         "en": "Fundamental rights belong to every person; they are not only for the poor.",
-         "hi": "मौलिक अधिकार हर व्यक्ति के हैं; केवल ग़रीबों के नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why does the Constitution include Directive Principles at all?",
-        "hi": "संविधान में नीति-निदेशक तत्व क्यों रखे गए हैं?"
-       },
-       "options": [
-        {
-         "en": "To set goals such as social and economic justice for governments",
-         "hi": "सरकारों के लिए सामाजिक-आर्थिक न्याय जैसे लक्ष्य तय करने के लिए"
-        },
-        {
-         "en": "To replace the courts",
-         "hi": "अदालतों की जगह लेने के लिए"
-        },
-        {
-         "en": "To reduce the rights of citizens",
-         "hi": "नागरिकों के अधिकार घटाने के लिए"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "They remind every government of the aim of a fair society, which policies and laws should follow.",
-        "hi": "वे हर सरकार को न्यायपूर्ण समाज के उद्देश्य की याद दिलाते हैं, जिस पर नीतियाँ और क़ानून चलें।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Courts stay; directives do not replace them.",
-         "hi": "अदालतें बनी रहती हैं; निदेशक तत्व उनकी जगह नहीं लेते।"
-        },
-        {
-         "en": "Directives are meant to widen well-being, not to cut rights.",
-         "hi": "निदेशक तत्वों का उद्देश्य कल्याण बढ़ाना है, अधिकार घटाना नहीं।"
+         "en": "The Constitution does not provide enforcement.",
+         "hi": "संविधान लागू कराने का तरीक़ा नहीं देता।"
         }
        ]
       }
@@ -1311,8 +1274,161 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick one directive principle. What is one thing your State or village could do to move towards it?",
-      "hi": "कोई एक निदेशक तत्व चुनो। उसकी ओर बढ़ने के लिए तुम्हारा राज्य या गाँव कौन-सी एक चीज़ कर सकता है?"
+      "en": "Which directive would you most like to see acted on?",
+      "hi": "कौन सा निर्देश सबसे पहले लागू होता देखना चाहोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-political_science-keps2-ch02-land-law",
+   "topic": "2.8",
+   "template": "statecraft",
+   "title": {
+    "en": "The land law test",
+    "hi": "ज़मीन के क़ानून की परीक्षा"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "model": "balance",
+    "levers": [
+     "property",
+     "limit"
+    ],
+    "events": [
+     "land",
+     "core"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "run:land",
+     "expect": "ran:land",
+     "say": {
+      "en": "Property is a Fundamental Right. Pass the land law.",
+      "hi": "संपत्ति मौलिक अधिकार है। ज़मीन का क़ानून पास करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:property:legal",
+     "expect": "picked:property:legal",
+     "say": {
+      "en": "Make property a legal right under Article 300A.",
+      "hi": "संपत्ति को अनुच्छेद 300A का क़ानूनी अधिकार बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:land",
+     "expect": "ran:land",
+     "say": {
+      "en": "Pass the land law again.",
+      "hi": "क़ानून फिर पास करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If Parliament may change any part, what protects the Constitution's core?",
+      "hi": "संसद कोई भी हिस्सा बदल सके, तो बुनियाद को कौन बचाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Nothing does",
+       "hi": "कुछ नहीं"
+      },
+      {
+       "id": "b",
+       "en": "The police",
+       "hi": "पुलिस"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run:core",
+     "expect": "ran:core",
+     "say": {
+      "en": "Let a majority remove a basic feature.",
+      "hi": "बहुमत को बुनियादी विशेषता हटाने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:limit:basic",
+     "expect": "picked:limit:basic",
+     "say": {
+      "en": "Add the rule that basic features cannot be changed.",
+      "hi": "बुनियादी विशेषताएँ न बदलने का नियम जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run:core",
+     "expect": "ran:core",
+     "say": {
+      "en": "Try the amendment again.",
+      "hi": "संशोधन फिर आज़माओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Property stopped being a Fundamental Right in 1978, and the basic-features idea limits what any majority can change.",
+      "hi": "1978 में संपत्ति मौलिक अधिकार नहीं रही, और बुनियादी विशेषताओं का विचार किसी भी बहुमत पर सीमा लगाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What limits Parliament's power to amend?",
+        "hi": "संसद की संशोधन शक्ति पर सीमा क्या है?"
+       },
+       "options": [
+        {
+         "en": "The Directive Principles",
+         "hi": "निदेशक तत्व"
+        },
+        {
+         "en": "Nothing at all",
+         "hi": "कुछ भी नहीं"
+        },
+        {
+         "en": "Basic features of the Constitution",
+         "hi": "संविधान की बुनियादी विशेषताएँ"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Kesavananda Bharati held this.",
+        "hi": "केशवानंद भारती में यही कहा गया।"
+       },
+       "wrong": [
+        {
+         "en": "They guide; they do not limit amendment.",
+         "hi": "वे दिशा देते हैं; संशोधन पर सीमा नहीं।"
+        },
+        {
+         "en": "There is a limit.",
+         "hi": "सीमा है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which setting would a landless worker prefer, and which a landlord? Why?",
+      "hi": "भूमिहीन मज़दूर कौन सी सेटिंग चाहेगा और ज़मींदार कौन सी? क्यों?"
      }
     }
    ]
@@ -1332,7 +1448,7 @@
   {
    "n": 2,
    "kind": "SCN",
-   "topic": "2.4",
+   "topic": "2.2",
    "use": "Shows equality in daily life",
    "shows": "People of different ages and dress drawing water from the same village well or hand pump, taking turns",
    "view": "Wide, 16:9",
@@ -1342,7 +1458,7 @@
   {
    "n": 3,
    "kind": "SCN",
-   "topic": "2.6",
+   "topic": "2.2",
    "use": "Shows protection from exploitation",
    "shows": "A boy and a girl in uniform going through a school gate, with a closed small workshop shutter across the lane",
    "view": "Wide, 16:9, morning",
@@ -1352,7 +1468,7 @@
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "2.7",
+   "topic": "2.5",
    "use": "Shows freedom of religion and living together",
    "shows": "A street at dusk with a temple, a mosque, a church and a gurdwara close together, lamps lit, people walking by",
    "view": "Wide, 16:9",
@@ -1362,7 +1478,7 @@
   {
    "n": 5,
    "kind": "DIA",
-   "topic": "2.3",
+   "topic": "2.1",
    "use": "Base for the rights sorting lab",
    "shows": "A circle divided into six equal coloured segments around a small centre, each segment empty",
    "view": "Square, white background",
@@ -1372,7 +1488,7 @@
   {
    "n": 6,
    "kind": "OBJ",
-   "topic": "2.9",
+   "topic": "2.2",
    "use": "Cut-out for the remedies topic",
    "shows": "A wooden judge's gavel on its block next to a rolled blank paper tied with a ribbon",
    "view": "Three-quarter view, transparent background",
@@ -1382,7 +1498,7 @@
   {
    "n": 7,
    "kind": "SCN",
-   "topic": "2.10",
+   "topic": "2.5",
    "use": "Shows the State working toward a goal",
    "shows": "A mid-day meal being served in a government school, children seated in a row, a cook with a ladle",
    "view": "Wide, 16:9",

@@ -1,6 +1,6 @@
 // Template: Statecraft bench. The child sets the rules of a group, a court petition or an argument, then tries an event on
 // them. Every result is worked out by a short rule that is printed on the same screen ("How this model decides"), and the
-// screen says it is a simplified model. Config: { model: 'colony'|'making'|'charter'|'reason',
+// screen says it is a simplified model. Config: { model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason',
 //   levers: [ids of that model's levers], events: [1-4 ids of its events] }. A lever left out keeps its first option.
 (function () {
   const { esc } = window.NCA_LIB;
@@ -79,6 +79,114 @@
         } },
       },
       rules: [t('A seizure is stopped only when other bodies can refuse: separate courts and an independent commission.', 'हथियाना तभी रुकता है जब दूसरी संस्थाएँ मना कर सकें: अलग अदालत और स्वतंत्र आयोग।'), t('A written right blocks a majority, unless a simple vote can remove the right itself.', 'लिखा अधिकार बहुमत को रोकता है, जब तक साधारण वोट अधिकार ही न हटा सके।'), t('A constitution that never changes may break. One that changes too easily gives no security.', 'जो संविधान कभी न बदले वह टूट सकता है। जो बहुत आसानी से बदले वह सुरक्षा नहीं देता।'), t('A written social goal enables and asks the government to act.', 'लिखा सामाजिक लक्ष्य सरकार को शक्ति देता और काम करने को कहता है।')],
+    },
+    // what difference it makes where a right is written
+    rights: {
+      intro: t('Workers must get at least the minimum wage. Decide where this is written.', 'मज़दूरों को कम से कम न्यूनतम मज़दूरी मिले। तय करो कि यह कहाँ लिखा हो।'),
+      levers: { listed: L(t('Written', 'लिखा है'), { no: t('nowhere', 'कहीं नहीं'), law: t('in an ordinary law', 'साधारण क़ानून में'), fr: t('as a Fundamental Right', 'मौलिक अधिकार के रूप में') }) },
+      events: {
+        violate: { n: t('A contractor pays less', 'ठेकेदार कम पैसे देता है'), run(s) {
+          if (s.listed === 'no') return res('bad', 'The workers have no written claim to point to.', 'मज़दूरों के पास दिखाने को कोई लिखा दावा नहीं।');
+          if (s.listed === 'law') return res('mid', 'They can use the ordinary law and its courts.', 'वे साधारण क़ानून और उसकी अदालतों का सहारा ले सकते हैं।');
+          return res('good', 'They can go straight to a High Court or the Supreme Court to get the right restored.', 'वे अधिकार वापस पाने के लिए सीधे उच्च न्यायालय या सर्वोच्च न्यायालय जा सकते हैं।');
+        } },
+        repeal: { n: t('A later majority wants to drop it', 'बाद का बहुमत इसे हटाना चाहता है'), run(s) {
+          if (s.listed === 'no') return res('bad', 'There is nothing to drop. Nobody was protected.', 'हटाने को कुछ है ही नहीं। कोई सुरक्षित था ही नहीं।');
+          if (s.listed === 'law') return res('mid', 'Gone by the ordinary law-making process.', 'साधारण क़ानून बनाने की प्रक्रिया से ख़त्म।');
+          return res('good', 'Not by an ordinary law. It needs an amendment of the Constitution.', 'साधारण क़ानून से नहीं। इसके लिए संविधान में संशोधन चाहिए।');
+        } },
+      },
+      rules: [t('An ordinary legal right is protected by ordinary law and can be changed by ordinary law-making.', 'साधारण क़ानूनी अधिकार साधारण क़ानून से बचता है और साधारण तरीक़े से बदल सकता है।'), t('A Fundamental Right is guaranteed by the Constitution; changing it needs an amendment.', 'मौलिक अधिकार की गारंटी संविधान देता है; उसे बदलने के लिए संशोधन चाहिए।'), t('A Fundamental Right can be enforced through the High Courts and the Supreme Court.', 'मौलिक अधिकार उच्च न्यायालयों और सर्वोच्च न्यायालय से लागू कराया जा सकता है।')],
+    },
+    equality: {
+      intro: t('Make two rules for a town, then see who is left out.', 'शहर के दो नियम बनाओ, फिर देखो कौन बाहर रह जाता है।'),
+      levers: {
+        shops: L(t('At shops and wells', 'दुकान और कुएँ पर'), { any: t('the owner chooses whom to serve', 'मालिक चुने किसे दे'), all: t('no one is turned away for caste, religion or sex', 'जाति, धर्म या लिंग के कारण कोई न लौटाया जाए') }),
+        jobs: L(t('For public jobs', 'सरकारी नौकरी में'), { same: t('one test, nothing else', 'बस एक परीक्षा'), special: t('one test, plus reservation for backward classes', 'एक परीक्षा और पिछड़े वर्गों के लिए आरक्षण') }),
+      },
+      events: {
+        tea: { n: t('A Dalit man asks for tea', 'एक दलित आदमी चाय माँगता है'), run(s) {
+          if (s.shops === 'any') return res('bad', 'He gets a separate earthen cup. The rule lets caste decide.', 'उसे अलग मिट्टी का कुल्हड़ मिलता है। नियम जाति को तय करने देता है।');
+          return res('good', 'Serving him differently breaks the rule, and he can challenge it.', 'उससे अलग बरताव नियम तोड़ता है, और वह इसे चुनौती दे सकता है।');
+        } },
+        post: { n: t('Fill 100 posts', '100 पद भरो'), run(s) {
+          if (s.jobs === 'same') return res('mid', 'Everyone sits the same test. Groups with poor schooling in the past get fewer posts.', 'सब एक परीक्षा देते हैं। जिन समूहों को पहले पढ़ाई कम मिली, उन्हें कम पद मिलते हैं।');
+          return res('good', 'Some posts are kept for backward classes that are not adequately represented. Article 16(4) says this does not break equality. People still debate how far it should go.', 'कुछ पद उन पिछड़े वर्गों के लिए रहते हैं जिनका प्रतिनिधित्व पूरा नहीं। अनुच्छेद 16(4) कहता है कि इससे बराबरी नहीं टूटती। यह कहाँ तक हो, इस पर बहस आज भी है।');
+        } },
+      },
+      rules: [t('No discrimination in access to public places only on religion, race, caste, sex or place of birth.', 'सार्वजनिक जगहों पर सिर्फ़ धर्म, नस्ल, जाति, लिंग या जन्म स्थान के आधार पर भेदभाव नहीं।'), t('Equality of opportunity allows special measures; Article 16(4) names reservation for backward classes not adequately represented.', 'अवसर की समानता विशेष उपायों की इजाज़त देती है; अनुच्छेद 16(4) में कम प्रतिनिधित्व वाले पिछड़े वर्गों के लिए आरक्षण का नाम है।')],
+    },
+    liberty: {
+      intro: t('Police have taken a person. Set what happens next.', 'पुलिस ने एक आदमी को पकड़ा है। तय करो कि आगे क्या होता है।'),
+      levers: {
+        kind: L(t('Type of holding', 'किस तरह पकड़ा'), { offence: t('arrest for a reported offence', 'बताए गए अपराध पर गिरफ़्तारी'), preventive: t('preventive detention', 'निवारक नज़रबंदी') }),
+        grounds: L(t('Grounds of arrest', 'गिरफ़्तारी की वजह'), { no: t('not told', 'नहीं बताई'), yes: t('told', 'बताई') }),
+        lawyer: L(t('Lawyer of his choice', 'अपनी पसंद का वकील'), { no: t('refused', 'नहीं मिलने दिया'), yes: t('allowed', 'मिलने दिया') }),
+        magistrate: L(t('Before a magistrate', 'मजिस्ट्रेट के सामने'), { no: t('after a week', 'हफ़्ते बाद'), yes: t('within 24 hours', '24 घंटे के भीतर') }),
+      },
+      events: {
+        check: { n: t('Is this holding allowed?', 'क्या यह पकड़ना ठीक है?'), run(s) {
+          if (s.kind === 'preventive') return res('mid', 'Allowed without the usual steps, but only for three months. Then an advisory board must review it. Many people want stronger safeguards.', 'आम क़दमों के बिना इजाज़त है, पर बस तीन महीने। फिर सलाहकार बोर्ड जाँच करता है। बहुत लोग और सुरक्षा चाहते हैं।');
+          const missing = ['grounds', 'lawyer', 'magistrate'].filter((k) => s[k] !== 'yes').length;
+          if (missing) return res('bad', `Not allowed. ${missing} of the 3 safeguards are missing.`, `इजाज़त नहीं। 3 में से ${missing} सुरक्षाएँ गायब हैं।`);
+          return res('good', 'All three safeguards are there. The magistrate now decides if the arrest is justified.', 'तीनों सुरक्षाएँ हैं। अब मजिस्ट्रेट तय करेगा कि गिरफ़्तारी जायज़ है या नहीं।');
+        } },
+      },
+      rules: [t('An arrested person must be told the grounds, may use a lawyer of choice, and must be taken to the nearest magistrate within 24 hours.', 'गिरफ़्तार आदमी को वजह बताई जाए, वह पसंद का वकील रख सके, और 24 घंटे में पास के मजिस्ट्रेट के सामने ले जाया जाए।'), t('Preventive detention is an exception: up to three months, then review by an advisory board.', 'निवारक नज़रबंदी अपवाद है: तीन महीने तक, फिर सलाहकार बोर्ड की जाँच।')],
+    },
+    work: {
+      intro: t('Set the terms of a job, then test it against the right against exploitation.', 'काम की शर्तें तय करो, फिर शोषण के विरुद्ध अधिकार पर परखो।'),
+      levers: {
+        will: L(t('The worker', 'मज़दूर'), { forced: t('is forced to work', 'से ज़बरदस्ती काम'), free: t('chose the job', 'ने काम ख़ुद चुना') }),
+        pay: L(t('Pay', 'पैसे'), { below: t('below the minimum wage', 'न्यूनतम मज़दूरी से कम'), min: t('minimum wage or more', 'न्यूनतम मज़दूरी या ज़्यादा') }),
+        age: L(t('Age', 'उम्र'), { a12: t('12 years', '12 साल'), a25: t('25 years', '25 साल') }),
+        place: L(t('Place', 'जगह'), { mine: t('a mine or factory', 'खदान या कारख़ाना'), office: t('a safe office', 'सुरक्षित दफ़्तर') }),
+      },
+      events: {
+        check: { n: t('Test this job', 'इस काम को परखो'), run(s) {
+          if (s.age === 'a12' && s.place === 'mine') return res('bad', 'Violation: a child below 14 in a dangerous job.', 'उल्लंघन: 14 से कम उम्र का बच्चा ख़तरनाक काम में।');
+          if (s.will === 'forced') return res('bad', 'Violation: forced labour (begar) is prohibited.', 'उल्लंघन: ज़बरदस्ती का काम (बेगार) मना है।');
+          if (s.pay === 'below') return res('bad', 'Violation: the Supreme Court accepted that paying less than the minimum wage is like forced labour.', 'उल्लंघन: सर्वोच्च न्यायालय ने माना कि न्यूनतम मज़दूरी से कम देना बेगार जैसा है।');
+          if (s.age === 'a12') return res('mid', 'This right speaks of dangerous jobs. A child also has the right to education.', 'यह अधिकार ख़तरनाक कामों की बात करता है। बच्चे को शिक्षा का अधिकार भी है।');
+          return res('good', 'No violation of this right.', 'इस अधिकार का कोई उल्लंघन नहीं।');
+        } },
+      },
+      rules: [t('Forced labour (begar) and buying and selling people are prohibited.', 'बेगार और इंसानों की ख़रीद-बिक्री मना है।'), t('Children below 14 may not be employed in dangerous jobs such as factories and mines.', '14 साल से कम के बच्चों से कारख़ानों और खदानों जैसे ख़तरनाक काम नहीं कराए जा सकते।'), t('Pay below the minimum wage was accepted by the Supreme Court as forced labour.', 'न्यूनतम मज़दूरी से कम को सर्वोच्च न्यायालय ने बेगार माना।')],
+    },
+    faith: {
+      intro: t('Choose an act done in the name of religion or community, then see if the Constitution protects it.', 'धर्म या समुदाय के नाम पर कोई काम चुनो, फिर देखो कि संविधान उसे बचाता है या नहीं।'),
+      levers: { act: L(t('The act', 'काम'), { preach: t('explaining your faith to others', 'दूसरों को अपना धर्म समझाना'), force: t('forcing someone to convert', 'किसी का ज़बरदस्ती धर्म बदलवाना'), harm: t('a harmful practice like human sacrifice', 'नरबलि जैसी हानिकारक प्रथा'), none: t('following no religion', 'कोई धर्म न मानना'), school: t('a minority opening its own school', 'अल्पसंख्यक का अपना स्कूल खोलना'), aid: t('refusing aid to a school only because a minority runs it', 'सिर्फ़ अल्पसंख्यक के चलाने से स्कूल को मदद न देना') }) },
+      events: {
+        check: { n: t('Is it protected?', 'क्या इसे संरक्षण है?'), run(s) {
+          return {
+            preach: res('good', 'Yes: you may profess, follow and propagate a religion, within public order, morality and health.', 'हाँ: धर्म मानना, उस पर चलना और उसका प्रचार करना आज़ाद है, सार्वजनिक व्यवस्था, नैतिकता और स्वास्थ्य की सीमा में।'),
+            force: res('bad', 'No. The Constitution gives no right to force a conversion.', 'नहीं। संविधान ज़बरदस्ती धर्म बदलवाने का अधिकार नहीं देता।'),
+            harm: res('bad', 'No. The government can ban it to root out a social evil.', 'नहीं। सामाजिक बुराई मिटाने के लिए सरकार इस पर रोक लगा सकती है।'),
+            none: res('good', 'Yes. Freedom of conscience includes choosing no religion.', 'हाँ। अंतरात्मा की आज़ादी में कोई धर्म न चुनना भी शामिल है।'),
+            school: res('good', 'Yes. Religious and linguistic minorities may set up their own educational institutions.', 'हाँ। धार्मिक और भाषाई अल्पसंख्यक अपने शिक्षण संस्थान खोल सकते हैं।'),
+            aid: res('bad', 'The government may not do this: in giving aid it must not discriminate on that ground.', 'सरकार ऐसा नहीं कर सकती: मदद देते समय इस आधार पर भेदभाव नहीं हो सकता।'),
+          }[s.act];
+        } },
+      },
+      rules: [t('Freedom of religion is limited by public order, morality and health.', 'धर्म की आज़ादी की सीमा सार्वजनिक व्यवस्था, नैतिकता और स्वास्थ्य है।'), t('Minorities may conserve their language, script and culture and run institutions; aid may not be refused for that reason.', 'अल्पसंख्यक अपनी भाषा, लिपि और संस्कृति बचा सकते हैं और संस्थान चला सकते हैं; इस वजह से मदद नहीं रोकी जा सकती।')],
+    },
+    balance: {
+      intro: t('A government wants to take land from large owners and give it to tillers.', 'सरकार बड़े मालिकों से ज़मीन लेकर जोतने वालों को देना चाहती है।'),
+      levers: {
+        property: L(t('Property is', 'संपत्ति है'), { fr: t('a Fundamental Right', 'मौलिक अधिकार'), legal: t('a legal right (Article 300A)', 'क़ानूनी अधिकार (अनुच्छेद 300A)') }),
+        limit: L(t('Parliament may amend', 'संसद बदल सकती है'), { any: t('any part at all', 'कोई भी हिस्सा'), basic: t('any part except basic features', 'बुनियादी ढाँचे को छोड़कर कोई भी हिस्सा') }),
+      },
+      events: {
+        land: { n: t('Pass the land law', 'ज़मीन का क़ानून पास करो'), run(s) {
+          if (s.property === 'fr') return res('mid', 'Owners go to court saying a Fundamental Right is violated. A long legal battle follows.', 'मालिक अदालत जाते हैं कि मौलिक अधिकार टूटा है। लंबी क़ानूनी लड़ाई चलती है।');
+          return res('good', 'Owners keep a legal right, but property can be taken by authority of law.', 'मालिकों का क़ानूनी अधिकार रहता है, पर क़ानून के अधिकार से संपत्ति ली जा सकती है।');
+        } },
+        core: { n: t('A majority amends away a basic feature', 'बहुमत संशोधन से बुनियादी विशेषता हटाता है'), run(s) {
+          if (s.limit === 'any') return res('bad', 'The amendment stands. Nothing in the Constitution is safe from a large enough majority.', 'संशोधन टिक जाता है। बड़े बहुमत से संविधान में कुछ भी सुरक्षित नहीं।');
+          return res('good', 'The court can strike it down: basic features cannot be changed by Parliament.', 'अदालत इसे रद्द कर सकती है: संसद बुनियादी विशेषताएँ नहीं बदल सकती।');
+        } },
+      },
+      rules: [t('While property was a Fundamental Right, limiting it for a Directive Principle led to long court disputes.', 'जब संपत्ति मौलिक अधिकार थी, तो नीति निदेशक तत्व के लिए उस पर सीमा से लंबे मुक़दमे चले।'), t('The 44th amendment (1978) made property a legal right under Article 300A.', '44वें संशोधन (1978) ने संपत्ति को अनुच्छेद 300A के तहत क़ानूनी अधिकार बनाया।'), t('Kesavananda Bharati: Parliament cannot change the basic features of the Constitution.', 'केशवानंद भारती: संसद संविधान की बुनियादी विशेषताएँ नहीं बदल सकती।')],
     },
     // an argument in an assembly: who can accept it?
     reason: {
@@ -167,7 +275,7 @@
       id: 'statecraft', colour: '#0F766E', tier: 'mid', name: t('Statecraft bench', 'संविधान बेंच'),
       about: t('Set the rules of a group or a constitution, try an event on them and see the result a stated rule works out.', 'किसी समूह या संविधान के नियम तय करो, घटना आज़माओ और लिखे नियम से निकला नतीजा देखो।'),
       subjects: 'political science 11–12, social science 6–10 (civics)',
-      config: "{ model: 'colony'|'making'|'charter'|'reason', levers: [lever ids of the model], events: [event ids of the model] }",
+      config: "{ model: 'colony'|'making'|'charter'|'rights'|'equality'|'liberty'|'work'|'faith'|'balance'|'reason', levers: [lever ids of the model], events: [event ids of the model] }",
       targets: ['pick:<lever>:<option>', 'run:<event>'], events: ['picked:<lever>:<option>', 'ran:<event>', 'good:<event>', 'mid:<event>', 'bad:<event>'],
       notes: 'A simplified teaching model; its rules are printed on screen.',
     },
