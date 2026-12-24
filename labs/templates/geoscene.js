@@ -9,13 +9,14 @@
 //   'drift'    continents as plain shapes, not real outlines, from one land mass to today (3 or 4 stages).
 //   'india'    India as a marker moving north from the southern hemisphere to Asia (3 or 4 stages).
 //   'fit'      two facing coasts closing: matching rock belts line up (3 stages).
+//   'probe'    a slice of the earth drawn to scale: how far down rock, mine, deepest drill and the centre are (4 stages).
 //   'crack'    water freezing in a rock crack, night after night (model: the rock splits on the 8th night).
 //   'slope'    loose material on a slope (model: it holds up to 35 degrees; water takes 10 away, roots add 5).
 (function () {
   const { esc } = window.NCA_LIB;
   const t2 = (en, hi) => ({ en, hi });
   const isBi = (x) => !!x && typeof x.en === 'string' && typeof x.hi === 'string' && !!x.en.trim() && !!x.hi.trim();
-  const STAGED = { collapse: [4, 4], sink: [3, 3], history: [5, 5], drift: [3, 4], india: [3, 4], fit: [3, 3] };
+  const STAGED = { collapse: [4, 4], sink: [3, 3], history: [5, 5], drift: [3, 4], india: [3, 4], fit: [3, 3], probe: [4, 4] };
   const SCENES = ['expand', 'light', 'crack', 'slope', ...Object.keys(STAGED)];
   const GAL = [['A', 214, 92], ['B', 122, 134], ['C', 206, 160], ['D', 132, 80]];
   const HOME = [176, 116];
@@ -167,6 +168,14 @@
         g += TX(180, 228, W('a sketch, not real coastlines', 'स्केच है, असली तट नहीं'));
         return [g, null];
       },
+      probe() {
+        const km = [0, 4, 12, 6378][S.v];
+        const R0 = 190, cy = 222, cx = 180, d = (km / 6378) * R0;
+        let g = `<rect width="360" height="230" fill="#E3EEF9"/>` + P(`M${cx - R0} ${cy}A${R0} ${R0} 0 0 1 ${cx + R0} ${cy}Z`, '#C2410C', 3, '#FBF1D3');
+        g += P(`M${cx - 104} ${cy}A104 104 0 0 1 ${cx + 104} ${cy}`, '#6D28D9', 1.5) + TX(cx, cy - 10, W('centre', 'केंद्र')) + C(cx, cy - 1, 4, '#B42318');
+        g += `<g class="gs-mv">${P(`M${cx} ${cy - R0 - 14}V${cy - R0 + Math.max(d, 1.5)}`, '#B42318', 4)}</g>` + TX(cx + 10, cy - R0 - 8, W('drill', 'ड्रिल'), 'start');
+        return [g, `${W('depth reached', 'पहुँची गहराई')}: ${km} ${W('km', 'किमी')} ${W('of', '/')} 6378 ${W('km', 'किमी')}`];
+      },
       crack() {
         const n = nights(), split = n >= 8, w = 8 + Math.min(n, 8) * 2.5;
         const ice = S.water && S.v > 0;
@@ -203,7 +212,7 @@
       q('.gs-ctl span').textContent = `${api.t(c.control)}: ${valueText()}`;
       const tg = c.scene === 'crack' ? [['water', t2('Water in the crack', 'दरार में पानी')]] : c.scene === 'slope' ? [['water', t2('Heavy rain', 'भारी वर्षा')], ['plants', t2('Plant roots', 'पौधों की जड़ें')]] : [];
       q('.gs-row').innerHTML = tg.map(([k, l]) => `<button type="button" data-key="toggle:${k}" aria-pressed="${S[k]}">${T(l)}</button>`).join('');
-      q('.gs-out').innerHTML = c.stages ? T(c.stages[S.v].note) : out;
+      q('.gs-out').innerHTML = c.stages ? (out ? out + '. ' : '') + T(c.stages[S.v].note) : out;
       if (focus && focus !== 'slider:v') { const el = q(`[data-key="${focus}"]`); if (el) el.focus(); }
     }
     function report() {
@@ -242,7 +251,7 @@
       id: 'geoscene', colour: '#C2410C', tier: 'light', name: t2('Geography scene', 'भूगोल का दृश्य'),
       about: t2('Move a slider or tap a drawing and watch the Earth scene change by a stated rule.', 'स्लाइडर खिसकाओ या चित्र पर टैप करो और लिखे नियम से दृश्य को बदलते देखो।'),
       subjects: 'geography 11, science 8–10 (universe, Earth history, drift, weathering, mass movement)',
-      config: "{ scene:'expand'|'light'|'collapse'|'sink'|'history'|'drift'|'india'|'fit'|'crack'|'slope', rule, control, stages? }",
+      config: "{ scene:'expand'|'light'|'collapse'|'sink'|'history'|'drift'|'india'|'fit'|'probe'|'crack'|'slope', rule, control, stages? }",
       targets: ['slider:v', 'toggle:water', 'toggle:plants', 'galaxy:<A-D>'], events: ['stage:<id>', 'measured:<id>', 'stretched:<n>', 'years:<n>', 'split', 'held', 'slide', 'holds'],
       notes: 'Drawings are schematic. crack and slope are simple models with the numbers stated in the file header and in the lab rule.',
     },
