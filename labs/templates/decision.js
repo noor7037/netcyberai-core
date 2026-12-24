@@ -5,7 +5,11 @@
 // Config:
 //   { vars?: { name: number }, levers: [1-6 { id, label, world?: true, options: [2-4 { id, label, set: { name: number } }] }],
 //     lines: [1-10 { id, label, how, f: formula, unit?: 'rs'|'pct'|'x'|'', hide?: true, main?: true }],
-//     verdicts: [1-8 { id, when: formula, tone: 'good'|'bad'|'note', text }] }
+//     verdicts: [1-8 { id, when: formula, tone: 'good'|'bad'|'note', text }],
+//     scene?: [1-5 { id, icon, f: formula, per?: number, label }] }
+// A scene is the picture at the top: each row draws one small icon for every `per` of its formula (at most 20), and
+// redraws as soon as a choice is made. Icons: person crate coin shop bag doc truck factory flame share. An option may
+// carry the same `icon` name, which is drawn on its button.
 // Formulas: numbers, names, + - * / ( ), < > <= >= == (1 when true), min(a,b) max(a,b). Later lines may use earlier ids.
 (function () {
   const { esc } = window.NCA_LIB;
@@ -47,6 +51,30 @@
   }
   const combos = (c) => c.levers.reduce((all, lv) => all.flatMap((p) => lv.options.map((o) => Object.assign({}, p, { [lv.id]: o.id }))), [{}]);
 
+  // small drawings in a 16 x 18 box
+  const ICON = {
+    person: '<circle cx="8" cy="4" r="3.5" fill="#F2C9A0" stroke="#1C1B1A"/><path d="M2 18L3 11Q8 6 13 11L14 18Z" fill="#0F766E" stroke="#1C1B1A"/>',
+    crate: '<rect x="2" y="5" width="12" height="12" fill="#D9A05B" stroke="#1C1B1A"/><path d="M2 5L14 17M14 5L2 17" stroke="#1C1B1A"/>',
+    coin: '<circle cx="8" cy="11" r="7" fill="#F4C430" stroke="#1C1B1A"/><path d="M5 9h6M5 12h5" stroke="#1C1B1A"/>',
+    shop: '<rect x="2" y="9" width="12" height="9" fill="#FFFDF9" stroke="#1C1B1A"/><path d="M0 9L3 3h10l3 6Z" fill="#E8702A" stroke="#1C1B1A"/><rect x="6" y="12" width="4" height="6" fill="#FBF1D3" stroke="#1C1B1A"/>',
+    bag: '<path d="M3 18Q0 10 6 7h4Q16 10 13 18Z" fill="#D9A05B" stroke="#1C1B1A"/><path d="M5 6h6" stroke="#1C1B1A" stroke-width="2"/>',
+    doc: '<path d="M3 3h7l3 3v12H3Z" fill="#FFFDF9" stroke="#6D28D9" stroke-width="1.4"/><path d="M5 9h6M5 12h6M5 15h4" stroke="#6D28D9"/>',
+    truck: '<rect x="0" y="6" width="10" height="8" fill="#E3EEF9" stroke="#0369A1"/><path d="M10 9h4l2 3v2h-6Z" fill="#FBF1D3" stroke="#C2410C"/><circle cx="4" cy="16" r="2"/><circle cx="12" cy="16" r="2"/>',
+    factory: '<path d="M1 18V9l4-3v3l4-3v3h3V2h3v16Z" fill="#EFE9FB" stroke="#6D28D9"/>',
+    flame: '<path d="M8 18Q1 15 4 8q1 3 3 3Q5 5 10 1q-1 5 3 7 3 8-5 10Z" fill="#E8702A" stroke="#B42318"/>',
+    share: '<path d="M2 3h12v10q0 4-6 5-6-1-6-5Z" fill="#E4F3EA" stroke="#0F766E" stroke-width="1.4"/><path d="M5 10l2 2 4-5" fill="none" stroke="#0F766E" stroke-width="1.6"/>',
+  };
+  const icon = (k, x, y, cls) => `<g transform="translate(${x} ${y})"><g${cls ? ` class="${cls}"` : ''}>${ICON[k]}</g></g>`;
+
+  // the scene numbers for any set of picks, complete or not: a number not chosen yet counts as 0
+  function peek(c, picks) {
+    const s = {};
+    for (const lv of c.levers) { for (const k of Object.keys(lv.options[0].set)) s[k] = 0; const o = lv.options.find((x) => x.id === picks[lv.id]); if (o) Object.assign(s, o.set); }
+    Object.assign(s, c.vars);
+    for (const l of c.lines) { const v = compile(l.f).run(s); s[l.id] = Number.isFinite(v) ? v : 0; }
+    return s;
+  }
+
   const bi = (x) => x && (typeof x === 'string' || (x.en && x.hi));
   const okId = (x) => /^[A-Za-z_]\w*$/.test(x || '');
   function validate(c) {
@@ -76,6 +104,11 @@
       if (!okId(v.id) || !bi(v.text) || !['good', 'bad', 'note'].includes(v.tone)) E.push(`verdict ${v.id}: needs id, text and a tone`);
       try { for (const n of compile(v.when).names) if (!known.has(n)) E.push(`verdict ${v.id}: unknown name ${n}`); } catch (e) { E.push(e.message); }
     }
+    for (const r of c.scene || []) {
+      if (!okId(r.id) || !bi(r.label) || !ICON[r.icon]) E.push(`scene ${r.id}: needs id, label and a known icon`);
+      try { for (const n of compile(r.f).names) if (!known.has(n)) E.push(`scene ${r.id}: unknown name ${n}`); } catch (e) { E.push(e.message); }
+    }
+    for (const lv of c.levers) for (const o of lv.options) if (o.icon && !ICON[o.icon]) E.push(`lever ${lv.id}: unknown icon ${o.icon}`);
     if (E.length) return E;
     for (const p of combos(c)) {
       const r = solve(c, p);
@@ -95,6 +128,13 @@
 
   const css = `
 .dcn{display:flex;flex-direction:column;gap:12px;padding:12px;color:var(--ink,#1C1B1A)}
+.dcn>*{flex:0 0 auto}
+.dcn-stage{display:block;width:100%;height:auto;background:#FFFDF9;border:1.5px solid #E7E1D6;border-radius:14px}
+.dcn-stage text{font-size:13px;font-weight:700;fill:#1C1B1A}
+.dcn-pop{animation:dcn-pop .5s ease-out}
+@keyframes dcn-pop{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.dcn-pop{animation:none}}
+.dcn button svg{width:22px;height:24px;vertical-align:middle;margin-right:6px}
 .dcn-lv{border:1.5px solid var(--line,#E7E1D6);border-radius:14px;padding:10px;background:var(--surface,#FFFDF9)}
 .dcn-lv.world{border-style:dashed;border-color:#6D28D9}
 .dcn-lv h4{margin:0 0 8px;font-size:15px}
@@ -136,11 +176,21 @@
       return u === 'rs' ? `${m}₹${s}` : u === 'pct' ? `${m}${s}%` : u === 'x' ? `${m}${s} ×` : m + s;
     };
     const label = (lv) => T(lv.options.find((o) => o.id === picks[lv.id]).label);
+    const stage = () => {
+      if (!c.scene) return '';
+      const s = peek(c, picks), rows = c.scene.map((r, i) => {
+        const v = Math.max(0, compile(r.f).run(s) || 0), n = Math.min(20, Math.round(v / (r.per || 1))), y = i * 48;
+        return `<text x="10" y="${y + 19}">${T(r.label)}: ${num(Math.round(v * 100) / 100, '')}</text><path d="M10 ${y + 47}H350" stroke="#E7E1D6" fill="none"/>${Array.from({ length: n }, (_, k) => icon(r.icon, 10 + k * 17, y + 25, 'dcn-pop')).join('')}`;
+      });
+      return `<svg class="dcn-stage" viewBox="0 0 360 ${c.scene.length * 48 + 4}" role="img" aria-label="${c.scene.map((r) => T(r.label) + ' ' + Math.round(Math.max(0, compile(r.f).run(s) || 0))).join(', ')}">${rows.join('')}</svg>`;
+    };
+    const pic = (o) => (o.icon ? `<svg viewBox="-1 -1 18 21" aria-hidden="true">${ICON[o.icon]}</svg>` : '');
     function draw() {
       const ready = c.levers.every((l) => picks[l.id]);
       root.innerHTML = `<div class="dcn">
-        <details class="dcn-rules" open><summary>${t('Rules of this game (practice numbers)', 'इस खेल के नियम (अभ्यास वाली संख्याएँ)')}</summary><ul>${c.lines.map((l) => `<li><b>${T(l.label)}:</b> ${T(l.how)}</li>`).join('')}</ul></details>
-        ${c.levers.map((lv) => `<div class="dcn-lv ${lv.world ? 'world' : ''}" data-key="lever:${esc(lv.id)}" role="group" aria-label="${T(lv.label)}"><h4>${lv.world ? `<small>${t('What happens', 'क्या होता है')}</small>` : ''}${T(lv.label)}</h4><div class="dcn-row">${lv.options.map((o) => `<button type="button" data-key="pick:${esc(lv.id)}:${esc(o.id)}" aria-pressed="${picks[lv.id] === o.id}">${T(o.label)}</button>`).join('')}</div></div>`).join('')}
+        ${stage()}
+        <details class="dcn-rules" ${c.scene ? '' : 'open'}><summary>${t('Rules of this game (practice numbers)', 'इस खेल के नियम (अभ्यास वाली संख्याएँ)')}</summary><ul>${c.lines.map((l) => `<li><b>${T(l.label)}:</b> ${T(l.how)}</li>`).join('')}</ul></details>
+        ${c.levers.map((lv) => `<div class="dcn-lv ${lv.world ? 'world' : ''}" data-key="lever:${esc(lv.id)}" role="group" aria-label="${T(lv.label)}"><h4>${lv.world ? `<small>${t('What happens', 'क्या होता है')}</small>` : ''}${T(lv.label)}</h4><div class="dcn-row">${lv.options.map((o) => `<button type="button" data-key="pick:${esc(lv.id)}:${esc(o.id)}" aria-pressed="${picks[lv.id] === o.id}">${pic(o)}${T(o.label)}</button>`).join('')}</div></div>`).join('')}
         <div class="dcn-row"><button type="button" class="dcn-run" data-key="run" aria-disabled="${!ready}">${t('Run it', 'चलाकर देखो')}</button><button type="button" class="dcn-reset" data-key="reset">${t('Start again', 'फिर से शुरू')}</button></div>
         <div class="dcn-out" aria-live="polite">${result ? c.lines.filter((l) => !l.hide).map((l) => { const v = result.s[l.id]; return `<div class="dcn-line ${l === main ? 'main' : ''} ${v < 0 ? 'neg' : ''}"><span>${T(l.label)}</span><b>${num(v, l.unit)}</b><span class="dcn-bar" aria-hidden="true"><i style="width:${top[l.id] ? (Math.abs(v) / top[l.id]) * 100 : 0}%"></i></span></div>`; }).join('') + `<p class="dcn-v ${result.verdict.tone}">${T(result.verdict.text)}</p>` : `<p class="dcn-v">${ready ? t('Ready. Press Run it.', 'तैयार। "चलाकर देखो" दबाओ।') : t('Make one choice on every card.', 'हर कार्ड पर एक चुनाव करो।')}</p>`}</div>
         ${history.length > 1 ? `<table class="dcn-hist"><caption>${t('Your runs side by side', 'तुम्हारे रन साथ-साथ')}</caption><tr><th>${t('Choices', 'चुनाव')}</th><th>${T(main.label)}</th></tr>${history.map((h) => `<tr><td>${c.levers.map((lv) => T(lv.options.find((o) => o.id === h.p[lv.id]).label)).join(' · ')}</td><td>${num(h.v, main.unit)}</td></tr>`).join('')}</table>` : ''}
@@ -183,13 +233,14 @@
         { id: 'sold', label: t2('Cups sold', 'बिके कप'), how: t2('buyers at that price, half on a hot day', 'उस दाम पर ग्राहक, गर्म दिन में आधे'), f: 'buyers * k' },
         { id: 'profit', label: t2('Profit', 'लाभ'), how: t2('cups sold × (price − ₹20 cost)', 'बिके कप × (दाम − ₹20 लागत)'), f: 'sold * (price - cost)', unit: 'rs', main: true },
       ],
+      scene: [{ id: 'cups', icon: 'bag', f: 'buyers * k', per: 5, label: t2('Cups sold (one picture is 5)', 'बिके कप (एक चित्र = 5)') }],
       verdicts: [{ id: 'big', when: 'profit >= 500', tone: 'good', text: t2('A good day.', 'अच्छा दिन।') }, { id: 'small', when: 'profit < 500', tone: 'note', text: t2('A thin day.', 'हल्का दिन।') }],
     },
     meta: {
       id: 'decision', colour: '#C2410C', tier: 'medium', name: t2('Decision desk', 'फ़ैसले की मेज़'),
       about: t2('Make choices, meet what happens, and read the money and other results worked out from stated rules; past runs stay side by side.', 'चुनाव करो, जो होता है उसका सामना करो, और बताए गए नियमों से निकले पैसे और बाक़ी नतीजे पढ़ो; पिछले रन साथ दिखते हैं।'),
       subjects: 'business studies 11–12, economics 9–12, accountancy, social science 6–10 (any decision with numbers)',
-      config: "{ vars?: {name: number}, levers: [1-6 { id, label, world?, options: [2-4 { id, label, set: {name: number} }] }], lines: [1-10 { id, label, how, f: formula, unit?: 'rs'|'pct'|'x', hide?, main? }], verdicts: [1-8 { id, when: formula, tone: 'good'|'bad'|'note', text }] }. Formulas: + - * / ( ) < > <= >= == min(a,b) max(a,b).",
+      config: "{ vars?: {name: number}, levers: [1-6 { id, label, world?, options: [2-4 { id, label, set: {name: number} }] }], lines: [1-10 { id, label, how, f: formula, unit?: 'rs'|'pct'|'x', hide?, main? }], verdicts: [1-8 { id, when: formula, tone: 'good'|'bad'|'note', text }], scene?: [1-5 { id, icon, f, per?, label }] }. Formulas: + - * / ( ) < > <= >= == min(a,b) max(a,b).",
       targets: ['lever:<id>', 'pick:<lever>:<option>', 'run', 'reset'],
       events: ['picked:<lever>:*', 'ran', 'verdict:<id>', 'reset'],
       notes: 'Every combination is checked: finite numbers and at least one true verdict. The first true verdict shows.',
