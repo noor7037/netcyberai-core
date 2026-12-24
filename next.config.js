@@ -69,19 +69,21 @@ const nextConfig = {
         './reader/index.html',
         './reader/reader.js',
         './reader/reader.css',
-        './reader/content/**',
-        './labs/*.{html,js,css,json}',
+        // C660: the data files ship packed (packed/, scripts/pack_content.mjs); the plain ones are left out below.
+        './packed/reader/content/**',
+        './labs/*.{html,js,css}',
+        './packed/labs/*.json.gz',
         './labs/templates/**',
-        './labs/defs/**',
+        './packed/labs/defs/**',
         './labs/assets/**',
       ],
       // W23-C: the tutor's answer reads the chapter reader's content and the lab definitions on the server (where the
       // window was opened, and the labs it may show: src/lib/family/tutor-context.ts), by a computed path.
-      '/api/family/understand': ['./reader/content/**', './labs/index.json', './labs/defs/**'],
+      '/api/family/understand': ['./packed/reader/content/**', './packed/labs/index.json.gz', './packed/labs/defs/**'],
       // The library link (docs/50 §1a): a finished topic check is scored from the chapter file, read by a computed path.
       // A route that later runs the coach's pack (src/lib/family/coach/pack.ts reads every chapter of the child's books)
       // needs the same line.
-      '/api/family/book/check': ['./reader/content/**/*.json'],
+      '/api/family/book/check': ['./packed/reader/content/**'],
       // Tech Lab lessons and the lab pages are read from disk (content/tech), not imported.
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],
@@ -89,10 +91,17 @@ const nextConfig = {
       '/family/parent/tech/**/*': ['./content/tech/**'],
       // C654: the server voice reads a book line only when it is in the published chapter or the reader's own lines. One
       // key per route: a second key for the same route would replace the first.
-      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/around/**', './content/tech/meta.json', './content/tech/syllabus.json', './reader/content/**', './reader/reader.js'],
+      '/api/family/voice/speak': ['./content/tech/lessons/**', './content/tech/around/**', './content/tech/meta.json', './content/tech/syllabus.json', './packed/reader/content/**', './reader/reader.js'],
       // The live tutor call (C656): the open chapter's text for its brief, and the book search its tool asks for.
-      '/api/family/voice/call/token': ['./reader/content/**/search.json'],
-      '/api/family/voice/call/tool': ['./reader/content/**/search.json'],
+      '/api/family/voice/call/token': ['./packed/reader/content/**/search.json.gz'],
+      '/api/family/voice/call/tool': ['./packed/reader/content/**/search.json.gz'],
+    },
+    // C660: no route carries the plain reader or lab data, only its packed copy (about a fifth of the size). With the
+    // plain files, Class 10's chapters took the reader's data past 190 MB, and the routes that carry it no longer fitted
+    // the Hobby plan's 12 server functions, so main stopped deploying. src/lib/family/packed-files.ts reads either form.
+    // Next matches these anywhere in a path, which is why the packed copies sit in their own folder.
+    outputFileTracingExcludes: {
+      '**/*': ['./reader/content/**/*.json', './labs/*.json', './labs/defs/**/*.json'],
     },
   },
   // PDF.js's worker (AI marking's upload screen, C350) is a file the build copies into /_next/static/media. It is
