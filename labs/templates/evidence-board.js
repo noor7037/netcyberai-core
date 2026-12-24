@@ -37,6 +37,7 @@
     },
     css: `
 .ev-wrap { display: flex; flex-direction: column; gap: 8px; padding: 8px; color: #1C1B1A; background: #FFFDF9; border-radius: 14px; }
+.ev-wrap > * { flex: 0 0 auto; }
 .ev-claim { border: 2px solid #E8702A; background: #FBF1D3; border-radius: 12px; padding: 8px 10px; font-weight: 700; }
 .ev-note { font-size: .85em; color: #4B5563; }
 .ev-bar { border: 2px solid; border-radius: 10px; padding: 6px 8px; }

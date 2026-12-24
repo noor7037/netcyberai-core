@@ -42,6 +42,7 @@
     },
     css: `
 .od-wrap { display: flex; flex-direction: column; gap: 8px; padding: 8px; color: #1C1B1A; background: #FFFDF9; border-radius: 14px; }
+.od-wrap > * { flex: 0 0 auto; }
 .od-case { border: 2px solid #E8702A; background: #FBF1D3; border-radius: 12px; padding: 8px 10px; font-weight: 700; }
 .od-small { font-size: .86em; color: #4B5563; line-height: 1.4; }
 .od-conds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
