@@ -11,6 +11,7 @@
   const ID = /^[A-Za-z0-9_-]{1,32}$/;
   const css = `
 .xr{font-family:var(--font-body,system-ui,sans-serif);color:var(--ink);width:100%;display:flex;flex-direction:column;gap:10px}
+.xr > *{flex:0 0 auto}
 .xr *{box-sizing:border-box}
 .xr-grid{display:grid;gap:4px;width:100%}
 .xr-h,.xr-c{border-radius:10px;border:1.5px solid #E7E1D6;padding:6px 4px;min-width:0;overflow-wrap:break-word;text-align:center;font-size:.82rem;line-height:1.25}

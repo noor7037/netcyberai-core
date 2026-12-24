@@ -13,6 +13,7 @@
   const ID = /^[A-Za-z0-9_-]{1,32}$/;
   const css = `
 .wf{font-family:var(--font-body,system-ui,sans-serif);color:var(--ink);width:100%;display:flex;flex-direction:column;gap:10px}
+.wf > *{flex:0 0 auto}
 .wf *{box-sizing:border-box}
 .wf p{margin:0;line-height:1.4}
 .wf-rule{font-size:.88rem;background:#FBF1D3;color:#1C1B1A;border-radius:10px;padding:8px 10px}
