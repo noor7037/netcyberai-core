@@ -69,7 +69,7 @@
     return { targets: [...v.flatMap((x) => ['up:' + x, 'down:' + x]), 'up:*', 'down:*', 'power:*', 'clear'], events: ['changed', 'matched'] };
   }
   const css = `
-.dimx { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.dimx { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); } .dimx > * { flex: 0 0 auto; }
 .dimx-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .dimx button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .dimx button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }

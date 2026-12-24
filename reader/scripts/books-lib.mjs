@@ -47,14 +47,24 @@ export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = 
   const chapterDefs = [];
   let offset = 0;
   for (const code of bookCodes(meta)) {
-    const pick = (kind) => defsAll.filter((f) => new RegExp(`^u\\.${folder.cls}\\.${folder.subject}\\.${code}\\.${kind}\\d\\d\\.json$`).test(f)).sort();
-    const numbered = pick('ch');
-    const nums = numbered.map((f) => +f.match(/\.ch(\d\d)\.json$/)[1]);
-    const shift = nums.length && Math.min(...nums) > offset ? 0 : offset; // a part whose files already number on (Class 9 Maths iemh2.ch09) keeps its numbers
+    const mine = defsAll.filter((f) => f.startsWith(`u.${folder.cls}.${folder.subject}.${code}.`)).sort();
+    const readOnly = mine.filter((f) => /\.x\d\d\.json$/.test(f));
+    // Some books restart their numbering in each section (Hornbill's reading and writing chapters: ch01.s1 … ch06.s1, then
+    // ch01.s2 …). Each section follows the one before it, numbered on, as a later part does; '' is a book with none.
+    const sectionOf = (f) => (f.match(/\.ch\d\d(?:\.s(\d+))?\.json$/) || [])[1] ?? '';
+    const numberedAll = mine.filter((f) => /\.ch\d\d(\.s\d+)?\.json$/.test(f));
+    for (const section of [...new Set(numberedAll.map(sectionOf))].sort((x, y) => x - y)) {
+      const numbered = numberedAll.filter((f) => sectionOf(f) === section);
+      const nums = numbered.map((f) => +f.match(/\.ch(\d\d)/)[1]);
+      const shift = Math.min(...nums) > offset ? 0 : offset; // a part whose files already number on (Class 9 Maths iemh2.ch09) keeps its numbers
+      let end = offset;
+      numbered.forEach((f, i) => { const n = shift + nums[i]; numberOf.set(f, n); end = Math.max(end, n); });
+      chapterDefs.push(...numbered);
+      offset = end;
+    }
     let last = offset;
-    numbered.forEach((f, i) => { const n = shift + nums[i]; numberOf.set(f, n); last = Math.max(last, n); });
-    for (const f of pick('x')) numberOf.set(f, ++last);
-    chapterDefs.push(...numbered, ...pick('x'));
+    for (const f of readOnly) numberOf.set(f, ++last);
+    chapterDefs.push(...readOnly);
     offset = last;
   }
   // A book whose book.json says "list": "built" shows only chapters that have a reader file (used for the youngest

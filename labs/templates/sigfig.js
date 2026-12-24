@@ -59,7 +59,7 @@
     return { targets: ['slider:l', 'slider:b', 'slider:*', 'largest', 'smallest'], events: ['moved', 'largest', 'smallest'] };
   }
   const css = `
-.sfg { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.sfg { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); } .sfg > * { flex: 0 0 auto; }
 .sfg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
 .sfg button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .sfg button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }

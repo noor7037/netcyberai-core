@@ -33,7 +33,7 @@
   }
   const keys = (c) => { const I = LIB[c.quantity].items.map((x) => x[0]); return { targets: ['slider:power', 'in', 'out', 'object:*', ...I.map((i) => 'object:' + i)], events: ['moved', ...I.map((i) => 'at:' + i), 'compared'] }; };
   const css = `
-.pwt { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.pwt { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); } .pwt > * { flex: 0 0 auto; }
 .pwt svg { width: 100%; max-width: 560px; margin: 0 auto; display: block; background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 18px; }
 .pwt-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pwt button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
