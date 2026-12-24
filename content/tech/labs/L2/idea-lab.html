@@ -129,7 +129,7 @@ function win(text){
 let stage;
 function open(id){
   mode=id;won=false;const m=MODES[id];stage=el('div','box');say.className='say';say.textContent='';
-  app.replaceChildren(el('h1','',T(m.title)),el('p','goal',T(goal&&id===start?goal:m.goal)),stage,say);
+  app.replaceChildren(...(embed&&goal?[]:[el('h1','',T(m.title)),el('p','goal',T(goal&&id===start?goal:m.goal))]),stage,say);
   if(!embed)app.append(btn('',T(W.all),menu));
   PLAY[m.kind](m);
 }
