@@ -218,76 +218,60 @@
     {
      "type": "diagram",
      "title": {
-      "en": "The block diagram",
-      "hi": "ब्लॉक diagram"
+      "en": "Inside an opened computer",
+      "hi": "खुले कंप्यूटर के अंदर"
      },
-     "svg": "<svg viewBox=\"0 0 360 340\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t1f{stroke-dasharray:6 6;animation:t1f 1.2s linear infinite}@keyframes t1f{to{stroke-dashoffset:-24}}</style><rect x=\"100\" y=\"6\" width=\"160\" height=\"40\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"sec\" x=\"180\" y=\"31\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"100\" y=\"72\" width=\"160\" height=\"40\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"mem\" x=\"180\" y=\"97\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"86\" y=\"138\" width=\"188\" height=\"130\" rx=\"14\" fill=\"#FFFDF9\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"t1d0\"/><text data-t=\"cpu\" x=\"180\" y=\"158\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"100\" y=\"166\" width=\"160\" height=\"34\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"cu\" x=\"180\" y=\"188\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"100\" y=\"204\" width=\"160\" height=\"34\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"alu\" x=\"180\" y=\"226\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"reg\" x=\"180\" y=\"258\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"6\" y=\"170\" width=\"72\" height=\"64\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"in\" x=\"42\" y=\"198\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"in2\" x=\"42\" y=\"217\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"282\" y=\"170\" width=\"72\" height=\"64\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"out\" x=\"318\" y=\"198\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"out2\" x=\"318\" y=\"217\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M78 200L98 200\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M91.0 196.2L98 200L91.0 203.8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M262 200L280 200\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M273.0 196.2L280 200L273.0 203.8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 114L180 136\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M183.8 129.0L180 136L176.2 129.0\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 48L180 70\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M183.8 63.0L180 70L176.2 63.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"ex1\" x=\"180\" y=\"300\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ex2\" x=\"180\" y=\"322\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 372\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t1f{stroke-dasharray:7 6;animation:t1f 1s linear infinite}@keyframes t1f{to{stroke-dashoffset:-26}}</style><text data-t=\"in\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"34\" width=\"112\" height=\"40\" rx=\"5\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"25.4\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"36.8\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"48.2\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"59.6\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"71\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"82.4\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"93.8\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"105.2\" y=\"40\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"25.4\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"36.8\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"48.2\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"59.6\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"71\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"82.4\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"93.8\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"105.2\" y=\"51\" width=\"9\" height=\"8\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"63\" width=\"66\" height=\"7\" rx=\"1\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"kb\" x=\"64\" y=\"92\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"248\" y=\"28\" width=\"100\" height=\"56\" rx=\"5\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"254\" y=\"34\" width=\"88\" height=\"44\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M286 84h24l6 12h-36z\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"mon\" x=\"298\" y=\"112\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"124\" width=\"344\" height=\"216\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"board\" x=\"180\" y=\"328\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#0F766E\"/><path d=\"M44 154v6M44 226v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 154v6M60 226v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M76 154v6M76 226v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92 154v6M92 226v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M108 154v6M108 226v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"160\" width=\"76\" height=\"66\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"76\" y=\"186\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CPU</text><rect x=\"46\" y=\"194\" width=\"28\" height=\"24\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"78\" y=\"194\" width=\"28\" height=\"24\" rx=\"3\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text x=\"60\" y=\"211\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">ALU</text><text x=\"92\" y=\"211\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CU</text><text data-t=\"reg\" x=\"76\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"178\" y=\"150\" width=\"120\" height=\"30\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"186\" y=\"156\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"214\" y=\"156\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"242\" y=\"156\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"270\" y=\"156\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M186 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195.6 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M205.2 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M214.8 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M224.4 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M234 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M243.6 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M253.2 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M262.8 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M272.4 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M282 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M291.6 174v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"ram\" x=\"238\" y=\"200\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><circle cx=\"236\" cy=\"266\" r=\"40\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"236\" cy=\"266\" r=\"28\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"236\" cy=\"266\" r=\"6\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M272 298L246 272\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"disk\" x=\"314\" y=\"262\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"disk2\" x=\"314\" y=\"280\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M120 184L176 166\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M112 234L196 266\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M64 98V124\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><path d=\"M298 124V118\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t1f\"/><text data-t=\"b\" x=\"180\" y=\"362\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "sec": {
-       "en": "Secondary storage",
-       "hi": "सेकेंडरी स्टोरेज"
+      "in": {
+       "en": "A computer, opened up",
+       "hi": "कंप्यूटर, खोलकर"
       },
-      "mem": {
-       "en": "Primary memory",
-       "hi": "प्राइमरी मेमोरी"
+      "kb": {
+       "en": "Input device",
+       "hi": "Input डिवाइस"
       },
-      "cpu": {
-       "en": "CPU",
-       "hi": "CPU"
+      "mon": {
+       "en": "Output device",
+       "hi": "Output डिवाइस"
       },
-      "cu": {
-       "en": "Control unit (CU)",
-       "hi": "कंट्रोल यूनिट (CU)"
-      },
-      "alu": {
-       "en": "Arithmetic Logic Unit",
-       "hi": "अरिथमेटिक लॉजिक यूनिट"
+      "board": {
+       "en": "Motherboard",
+       "hi": "मदरबोर्ड"
       },
       "reg": {
-       "en": "Registers: tiny stores",
-       "hi": "Register: छोटी जगहें"
+       "en": "Registers",
+       "hi": "रजिस्टर"
       },
-      "in": {
-       "en": "Input",
-       "hi": "इनपुट"
+      "ram": {
+       "en": "RAM: primary",
+       "hi": "RAM: प्राइमरी"
       },
-      "in2": {
-       "en": "device",
-       "hi": "डिवाइस"
+      "disk": {
+       "en": "Hard disk",
+       "hi": "हार्ड डिस्क"
       },
-      "out": {
-       "en": "Output",
-       "hi": "आउटपुट"
+      "disk2": {
+       "en": "secondary",
+       "hi": "सेकेंडरी"
       },
-      "out2": {
-       "en": "device",
-       "hi": "डिवाइस"
-      },
-      "ex1": {
-       "en": "Input device: keyboard, mouse, scanner",
-       "hi": "Input डिवाइस: कीबोर्ड, माउस, स्कैनर"
-      },
-      "ex2": {
-       "en": "Output device: monitor, printer, speaker",
-       "hi": "Output डिवाइस: मॉनिटर, प्रिंटर, स्पीकर"
+      "b": {
+       "en": "CPU = Control unit + Arithmetic Logic Unit",
+       "hi": "CPU = कंट्रोल यूनिट (CU) + ALU"
       }
      },
      "caption": {
-      "en": "Data moves in, through the CPU and memory, and out.",
-      "hi": "डेटा अंदर आता है, CPU और मेमोरी से होकर बाहर जाता है।"
+      "en": "The CPU, RAM and disk inside, with input and output outside.",
+      "hi": "अंदर CPU, RAM और डिस्क; बाहर input और output।"
      },
      "alt": {
-      "en": "Block diagram: input device, CPU with control unit, ALU and registers, output device, primary memory and secondary storage joined by arrows.",
-      "hi": "Block diagram: input डिवाइस, कंट्रोल यूनिट, ALU और रजिस्टर वाला CPU, output डिवाइस, primary memory और secondary storage, तीरों से जुड़े हुए।"
+      "en": "A keyboard and monitor above a circuit board carrying the CPU chip with ALU and control unit, a RAM stick and a hard disk, joined by moving lines.",
+      "hi": "कीबोर्ड और मॉनिटर के नीचे board पर ALU और control unit वाला CPU चिप, RAM stick और हार्ड डिस्क, चलती लकीरों से जुड़े।"
      },
      "notice": [
       {
-       "en": "Follow the moving dashes from left to right.",
-       "hi": "चलती लकीरों को बाएँ से दाएँ देखो।"
-      },
-      {
-       "en": "The CPU talks to primary memory, not straight to secondary storage.",
-       "hi": "CPU सीधे secondary storage से नहीं, primary memory से बात करता है।"
+       "en": "Dashes move from the keyboard into the board and between CPU, RAM and disk.",
+       "hi": "लकीरें कीबोर्ड से board में और CPU, RAM, डिस्क के बीच चलती हैं।"
       }
      ]
     },
@@ -1231,15 +1215,11 @@
     {
      "type": "diagram",
      "title": {
-      "en": "Smaller switches, more of them",
-      "hi": "छोटे स्विच, ज़्यादा स्विच"
+      "en": "Valve, transistor, chip",
+      "hi": "Valve, ट्रांज़िस्टर, चिप"
      },
-     "svg": "<svg viewBox=\"0 0 360 274\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t2b{animation:t2g 5s infinite}.t2b1{animation-delay:.5s}.t2b2{animation-delay:1s}.t2b3{animation-delay:1.5s}.t2b4{animation-delay:2s}@keyframes t2g{0%,10%{opacity:.25}20%,100%{opacity:1}}</style><text data-t=\"h\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"20\" y=\"36\" width=\"140\" height=\"46\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"tube\" x=\"90\" y=\"64\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"200\" y=\"36\" width=\"140\" height=\"46\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"tr\" x=\"270\" y=\"64\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M162 59L198 59\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M191.0 55.2L198 59L191.0 62.8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M258 84L130 104\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M137.5 106.7L130 104L136.3 99.1\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"108\" width=\"158\" height=\"40\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"ic\" x=\"93\" y=\"133\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"196\" y=\"108\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"mp\" x=\"271\" y=\"133\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M174 128L194 128\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M187.0 124.2L194 128L187.0 131.8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"moore\" x=\"180\" y=\"176\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"46\" y=\"245\" width=\"36\" height=\"3\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2b t2b0\"/><text x=\"64\" y=\"239\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"104\" y=\"242\" width=\"36\" height=\"6\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2b t2b1\"/><text x=\"122\" y=\"236\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2</text><rect x=\"162\" y=\"236\" width=\"36\" height=\"12\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2b t2b2\"/><text x=\"180\" y=\"230\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">4</text><rect x=\"220\" y=\"224\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2b t2b3\"/><text x=\"238\" y=\"218\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">8</text><rect x=\"278\" y=\"200\" width=\"36\" height=\"48\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2b t2b4\"/><text x=\"296\" y=\"194\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">16</text><text data-t=\"yr\" x=\"180\" y=\"266\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 306\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t2h{animation:t2h 1s ease-in-out infinite alternate}@keyframes t2h{to{stroke-width:6}}.t2d{animation:t2d 5s infinite}.t2d1{animation-delay:.6s}.t2d2{animation-delay:1.2s}.t2d3{animation-delay:1.8s}.t2d4{animation-delay:2.4s}@keyframes t2d{0%{opacity:0}10%,100%{opacity:1}}</style><path d=\"M28 130V60a34 34 0 0 1 68 0v70z\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 130V84M76 130V84\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 84q14 -26 28 0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t2h\"/><rect x=\"34\" y=\"130\" width=\"56\" height=\"22\" rx=\"3\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M42 152v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M55 152v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M68 152v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M81 152v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"tube\" x=\"62\" y=\"186\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M154 112V84a26 26 0 0 1 52 0v28z\" fill=\"#3A3836\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M164 112v40M180 112v40M196 112v40\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"tr\" x=\"180\" y=\"186\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mpl\" x=\"180\" y=\"24\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M268 70v6M268 136v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M285 70v6M285 136v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M302 70v6M302 136v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M319 70v6M319 136v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M336 70v6M336 136v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"262\" y=\"76\" width=\"80\" height=\"60\" rx=\"3\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"284\" y=\"90\" width=\"36\" height=\"32\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"288\" y=\"94\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"94\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"308\" y=\"94\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"288\" y=\"103\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"103\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"308\" y=\"103\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"288\" y=\"112\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"298\" y=\"112\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"308\" y=\"112\" width=\"7\" height=\"6\" rx=\"1\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"ic\" x=\"302\" y=\"186\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M108 106h28M128 99l8 7l-8 7\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220 106h28M240 99l8 7l-8 7\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"moore\" x=\"180\" y=\"222\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"22\" y=\"234\" width=\"52\" height=\"46\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><rect x=\"26\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d0\"/><rect x=\"88\" y=\"234\" width=\"52\" height=\"46\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><rect x=\"92\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d1\"/><rect x=\"103.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d1\"/><rect x=\"154\" y=\"234\" width=\"52\" height=\"46\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><rect x=\"158\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d2\"/><rect x=\"169.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d2\"/><rect x=\"181\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d2\"/><rect x=\"192.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d2\"/><rect x=\"220\" y=\"234\" width=\"52\" height=\"46\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><rect x=\"224\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"235.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"247\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"258.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"224\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"235.5\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"247\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"258.5\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d3\"/><rect x=\"286\" y=\"234\" width=\"52\" height=\"46\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><rect x=\"290\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"301.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"313\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"324.5\" y=\"238\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"290\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"301.5\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"313\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"324.5\" y=\"248\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"290\" y=\"258\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"301.5\" y=\"258\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"313\" y=\"258\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"324.5\" y=\"258\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"290\" y=\"268\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"301.5\" y=\"268\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"313\" y=\"268\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><rect x=\"324.5\" y=\"268\" width=\"8\" height=\"7\" rx=\"1\" fill=\"#6D28D9\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t2d t2d4\"/><text data-t=\"yr\" x=\"180\" y=\"300\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "h": {
-       "en": "How the switch changed",
-       "hi": "स्विच कैसे बदला"
-      },
       "tube": {
        "en": "Vacuum tube",
        "hi": "वैक्यूम ट्यूब"
@@ -1252,31 +1232,31 @@
        "en": "Integrated circuit",
        "hi": "IC चिप"
       },
-      "mp": {
-       "en": "Microprocessor",
-       "hi": "माइक्रोप्रोसेसर"
-      },
       "moore": {
        "en": "Moore’s Law: doubles again and again",
        "hi": "Moore’s Law: बार-बार दोगुना"
       },
       "yr": {
-       "en": "Each bar is about 2 years later",
-       "hi": "हर डंडा लगभग 2 साल बाद"
+       "en": "Each box is about 2 years later",
+       "hi": "हर डिब्बा लगभग 2 साल बाद"
+      },
+      "mpl": {
+       "en": "Microprocessor: a whole CPU on one chip",
+       "hi": "Microprocessor: एक चिप पर पूरा CPU"
       }
      },
      "caption": {
-      "en": "From tubes to a CPU on a chip, with the count on a chip doubling.",
-      "hi": "tube से चिप पर CPU तक, और चिप पर गिनती दोगुनी होती हुई।"
+      "en": "A glowing valve, a small transistor and a chip; a Microprocessor is a whole CPU on such a chip.",
+      "hi": "चमकता valve, छोटा transistor और चिप; Microprocessor ऐसे ही चिप पर पूरा CPU है।"
      },
      "alt": {
-      "en": "Vacuum tube to transistor to integrated circuit to microprocessor, above bars 1, 2, 4, 8 and 16 that double.",
-      "hi": "vacuum tube से transistor, IC और microprocessor तक, नीचे 1, 2, 4, 8, 16 के दोगुने होते डंडे।"
+      "en": "A glass vacuum tube with a glowing filament, a three-legged transistor, an integrated circuit, and boxes holding 1, 2, 4, 8 and 16 parts.",
+      "hi": "चमकते तार वाली काँच की vacuum tube, तीन टाँगों वाला transistor, integrated circuit, और 1, 2, 4, 8, 16 पुर्ज़ों वाले डिब्बे।"
      },
      "notice": [
       {
-       "en": "After 4 steps the count is 16 times the start.",
-       "hi": "4 स्टेप के बाद गिनती शुरुआत की 16 गुना है।"
+       "en": "The count in the box doubles at every step.",
+       "hi": "हर स्टेप पर डिब्बे की गिनती दोगुनी होती है।"
       }
      ]
     },
@@ -2140,21 +2120,21 @@
      "type": "diagram",
      "title": {
       "en": "Where data waits for the CPU",
-      "hi": "डेटा CPU का इंतज़ार कहाँ करता है"
+      "hi": "CPU के लिए डेटा कहाँ रुकता है"
      },
-     "svg": "<svg viewBox=\"0 0 360 330\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t3f{stroke-dasharray:6 6;animation:t3f 1.2s linear infinite}@keyframes t3f{to{stroke-dashoffset:-24}}</style><rect x=\"130\" y=\"8\" width=\"100\" height=\"36\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"cpu\" x=\"180\" y=\"31\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M180 46L180 62\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t3f\"/><path d=\"M183.8 55.0L180 62L176.2 55.0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"100\" y=\"64\" width=\"160\" height=\"44\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"cache\" x=\"180\" y=\"82\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"c2\" x=\"180\" y=\"101\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M180 110L180 126\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t3f\"/><path d=\"M183.8 119.0L180 126L176.2 119.0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"70\" y=\"128\" width=\"220\" height=\"48\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"ram\" x=\"180\" y=\"148\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ram2\" x=\"180\" y=\"167\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"296\" y=\"128\" width=\"58\" height=\"48\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"rom\" x=\"325\" y=\"148\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"rom2\" x=\"325\" y=\"167\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M180 178L180 196\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t3f\"/><path d=\"M183.8 189.0L180 196L176.2 189.0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"198\" width=\"300\" height=\"48\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"sec\" x=\"180\" y=\"218\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"sec2\" x=\"180\" y=\"237\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"fast\" x=\"6\" y=\"270\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><text data-t=\"big\" x=\"354\" y=\"270\" font-size=\"13\" font-weight=\"600\" text-anchor=\"end\" fill=\"#1C1B1A\"/><path d=\"M20 290L340 290\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M333.0 286.2L340 290L333.0 293.8\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"vol\" x=\"180\" y=\"314\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 344\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t3d{animation:t3d 3s linear infinite}.t3d1{animation-delay:1s}.t3d2{animation-delay:2s}@keyframes t3d{0%{transform:translateY(0)}100%{transform:translateY(-132px)}}</style><path d=\"M26 16v6M26 96v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 16v6M46 96v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 16v6M66 96v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 16v6M86 96v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M106 16v6M106 96v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"22\" width=\"92\" height=\"74\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"66\" y=\"46\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CPU</text><rect x=\"34\" y=\"58\" width=\"64\" height=\"26\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"38\" y=\"63\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"63\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"78\" y=\"63\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"reg\" x=\"240\" y=\"50\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M108 68H170\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 114v6M42 156v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M54 114v6M54 156v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 114v6M66 156v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M78 114v6M78 156v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 114v6M90 156v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"120\" width=\"60\" height=\"36\" rx=\"3\" fill=\"#FBE6E3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"cache\" x=\"240\" y=\"134\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"cache2\" x=\"240\" y=\"152\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"6\" y=\"182\" width=\"120\" height=\"30\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"188\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"42\" y=\"188\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"188\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"98\" y=\"188\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M14 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23.6 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33.2 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42.8 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52.4 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M62 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71.6 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M81.2 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90.8 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.39999999999999 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M119.6 206v6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"ram\" x=\"240\" y=\"192\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ram2\" x=\"240\" y=\"210\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><circle cx=\"66\" cy=\"278\" r=\"44\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"66\" cy=\"278\" r=\"29.92\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"66\" cy=\"278\" r=\"16.72\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M74.0 278.0L110.0 278.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71.7 283.7L97.1 309.1\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66.0 286.0L66.0 322.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60.3 283.7L34.9 309.1\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M58.0 278.0L22.0 278.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60.3 272.3L34.9 246.9\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66.0 270.0L66.0 234.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M71.7 272.3L97.1 246.9\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"66\" cy=\"278\" r=\"8\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"sec\" x=\"240\" y=\"272\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"sec2\" x=\"240\" y=\"290\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M66 236V218M66 180V166M66 116V108\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"66\" cy=\"232\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t3d t3d0\"/><circle cx=\"66\" cy=\"232\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t3d t3d1\"/><circle cx=\"66\" cy=\"232\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t3d t3d2\"/><text data-t=\"rom\" x=\"180\" y=\"336\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "cpu": {
-       "en": "CPU",
-       "hi": "CPU"
+      "reg": {
+       "en": "Registers: inside CPU",
+       "hi": "रजिस्टर: CPU के अंदर"
       },
       "cache": {
-       "en": "Cache",
-       "hi": "कैश (cache)"
+       "en": "Cache: very fast",
+       "hi": "Cache: बहुत तेज़"
       },
-      "c2": {
-       "en": "very fast, very small",
-       "hi": "बहुत तेज़, बहुत छोटी"
+      "cache2": {
+       "en": "small and volatile",
+       "hi": "छोटी, volatile"
       },
       "ram": {
        "en": "RAM: main memory",
@@ -2162,49 +2142,33 @@
       },
       "ram2": {
        "en": "volatile",
-       "hi": "बिजली जाते ही मिटने वाली (volatile)"
-      },
-      "rom": {
-       "en": "ROM",
-       "hi": "ROM"
-      },
-      "rom2": {
-       "en": "boot",
-       "hi": "बूट (boot)"
+       "hi": "volatile: मिट जाती है"
       },
       "sec": {
        "en": "Secondary memory",
        "hi": "सेकेंडरी memory"
       },
       "sec2": {
-       "en": "HDD, SSD, pen drive: keeps data",
-       "hi": "HDD, SSD, pen drive: डेटा बचाती है"
+       "en": "keeps data",
+       "hi": "डेटा बचाती है"
       },
-      "fast": {
-       "en": "Faster, costlier",
-       "hi": "तेज़, महँगी"
-      },
-      "big": {
-       "en": "Bigger, cheaper",
-       "hi": "बड़ी, सस्ती"
-      },
-      "vol": {
-       "en": "Volatile: cache and RAM. Not volatile: ROM, disk.",
-       "hi": "Volatile: cache, RAM. Non-volatile: ROM, डिस्क।"
+      "rom": {
+       "en": "ROM, another chip, keeps the start-up code",
+       "hi": "ROM, एक और चिप, boot code रखती है"
       }
      },
      "caption": {
-      "en": "Data climbs from permanent storage to RAM and cache before the CPU uses it.",
-      "hi": "डेटा storage से RAM और cache तक चढ़ता है, तब CPU उसे इस्तेमाल करता है।"
+      "en": "Data climbs from the disk to RAM, to cache, to the CPU.",
+      "hi": "डेटा डिस्क से RAM, cache और फिर CPU तक चढ़ता है।"
      },
      "alt": {
-      "en": "A ladder from secondary memory through RAM and cache to the CPU, with ROM beside RAM.",
-      "hi": "secondary memory से RAM और cache होकर CPU तक की सीढ़ी, RAM के बगल में ROM।"
+      "en": "A CPU chip with registers, a small cache chip, a RAM stick and a disk platter, with dots moving upward.",
+      "hi": "रजिस्टर वाला CPU चिप, छोटा cache चिप, RAM stick और डिस्क; बिंदु ऊपर चढ़ते हुए।"
      },
      "notice": [
       {
-       "en": "The higher a box, the nearer the CPU: faster but smaller.",
-       "hi": "जो डिब्बा ऊपर है वह CPU के पास है: तेज़ पर छोटा।"
+       "en": "The orange dots travel from the disk up to the CPU.",
+       "hi": "नारंगी बिंदु डिस्क से CPU तक जाते हैं।"
       }
      ]
     },
@@ -2976,64 +2940,48 @@
     {
      "type": "diagram",
      "title": {
-      "en": "The system bus",
-      "hi": "सिस्टम bus"
+      "en": "Bits travelling on the buses",
+      "hi": "बस पर चलते बिट"
      },
-     "svg": "<svg viewBox=\"0 0 360 308\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t4f{stroke-dasharray:6 6;animation:t4f 1.2s linear infinite}@keyframes t4f{to{stroke-dashoffset:-24}}</style><rect x=\"6\" y=\"60\" width=\"80\" height=\"160\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"cpu\" x=\"46\" y=\"145\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"186\" y=\"80\" width=\"70\" height=\"120\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"mc\" x=\"221\" y=\"136\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mc2\" x=\"221\" y=\"155\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"272\" y=\"60\" width=\"82\" height=\"160\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"mem\" x=\"313\" y=\"145\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"abus\" x=\"136\" y=\"76\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M88 92L182 92\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t4f\"/><path d=\"M175.0 88.2L182 92L175.0 95.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"cbus\" x=\"136\" y=\"134\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M88 150L182 150\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t4f\"/><path d=\"M175.0 146.2L182 150L175.0 153.8\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"dbus\" x=\"136\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M92 208L180 208\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t4f\"/><path d=\"M100 202L90 208L100 214\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172 202L182 208L172 214\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M256 140L272 140\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t4f\"/><path d=\"M265.0 136.2L272 140L265.0 143.8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"sys\" x=\"180\" y=\"250\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"dir\" x=\"180\" y=\"274\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mcn\" x=\"180\" y=\"296\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 320\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t4a{animation:t4m 3s linear infinite}.t4c{animation:t4m 3s linear .5s infinite}.t4d{animation:t4m 3s linear 1s infinite}@keyframes t4m{0%{transform:translateX(0)}60%,100%{transform:translateX(172px)}}.t4h{animation:t4h 3s infinite}@keyframes t4h{0%,55%{stroke-width:1.5}70%,100%{stroke-width:5}}</style><path d=\"M14 70v6M14 206v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 70v6M29 206v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 70v6M44 206v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M59 70v6M59 206v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M74 70v6M74 206v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"76\" width=\"72\" height=\"130\" rx=\"3\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"44\" y=\"146\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CPU</text><rect x=\"264\" y=\"60\" width=\"88\" height=\"176\" rx=\"6\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"272\" y=\"68\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"85\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">12</text><rect x=\"272\" y=\"95\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"112\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">7</text><rect x=\"272\" y=\"122\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"139\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">45</text><rect x=\"272\" y=\"149\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"166\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">9</text><rect x=\"272\" y=\"176\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"193\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">90</text><rect x=\"272\" y=\"203\" width=\"72\" height=\"23\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"308\" y=\"220\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">28</text><rect x=\"272\" y=\"149\" width=\"72\" height=\"23\" rx=\"3\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"t4h\"/><path d=\"M80 88H264\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 95H264\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 102H264\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 146H264\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 153H264\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 192H264\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 199H264\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80 206H264\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"abus\" x=\"172\" y=\"76\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"cbus\" x=\"172\" y=\"136\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"dbus\" x=\"172\" y=\"182\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><circle cx=\"86\" cy=\"88\" r=\"4\" fill=\"#0369A1\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4a\"/><circle cx=\"86\" cy=\"95\" r=\"4\" fill=\"#0369A1\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4a\"/><circle cx=\"86\" cy=\"102\" r=\"4\" fill=\"#0369A1\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4a\"/><circle cx=\"86\" cy=\"146\" r=\"4\" fill=\"#6D28D9\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4c\"/><circle cx=\"86\" cy=\"153\" r=\"4\" fill=\"#6D28D9\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4c\"/><circle cx=\"86\" cy=\"192\" r=\"4\" fill=\"#C2410C\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4d\"/><circle cx=\"86\" cy=\"199\" r=\"4\" fill=\"#C2410C\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4d\"/><circle cx=\"86\" cy=\"206\" r=\"4\" fill=\"#C2410C\" stroke=\"none\" stroke-width=\"1.5\" class=\"t4d\"/><text data-t=\"mem\" x=\"308\" y=\"256\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"sys\" x=\"180\" y=\"282\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mcn\" x=\"180\" y=\"306\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "cpu": {
-       "en": "CPU",
-       "hi": "CPU"
+      "abus": {
+       "en": "Address bus: 3",
+       "hi": "Address बस: 3"
       },
-      "mc": {
-       "en": "Memory",
-       "hi": "मेमोरी"
+      "cbus": {
+       "en": "Control bus: WRITE",
+       "hi": "Control बस: WRITE"
       },
-      "mc2": {
-       "en": "controller",
-       "hi": "कंट्रोलर"
+      "dbus": {
+       "en": "Data bus: 9",
+       "hi": "Data बस: 9"
       },
       "mem": {
        "en": "Memory",
        "hi": "मेमोरी"
       },
-      "abus": {
-       "en": "Address bus",
-       "hi": "एड्रेस बस"
-      },
-      "cbus": {
-       "en": "Control bus",
-       "hi": "कंट्रोल बस"
-      },
-      "dbus": {
-       "en": "Data bus",
-       "hi": "डेटा बस"
-      },
       "sys": {
-       "en": "All three together: System bus",
-       "hi": "तीनों मिलकर: System bus"
+       "en": "Three buses = System bus",
+       "hi": "तीन बस = System bus"
       },
       "mcn": {
-       "en": "Memory controller manages memory traffic",
-       "hi": "मेमोरी कंट्रोलर आना-जाना संभालता है"
-      },
-      "dir": {
-       "en": "One arrow: one way. Two heads: both ways.",
-       "hi": "एक तीर: एक दिशा। दो तीर-सिरे: दोनों।"
+       "en": "A Memory controller manages this traffic.",
+       "hi": "Memory controller यह आना-जाना संभालता है।"
       }
      },
      "caption": {
-      "en": "Address and control go out from the CPU; data travels both ways.",
-      "hi": "पता और कंट्रोल CPU से जाते हैं; डेटा दोनों तरफ़ चलता है।"
+      "en": "A write: the address, the signal, then the value travel to memory.",
+      "hi": "एक write: पता, सिग्नल, फिर मान मेमोरी तक जाते हैं।"
      },
      "alt": {
-      "en": "CPU joined through a memory controller to memory by address, control and data buses.",
-      "hi": "CPU, memory controller से होकर, address, control और data बस से मेमोरी से जुड़ा।"
+      "en": "A CPU chip joined to numbered memory boxes by address, control and data wires, with dots travelling along them; box 3 holds 9.",
+      "hi": "CPU चिप address, control और data तारों से मेमोरी के खानों से जुड़ा, तारों पर बिंदु चलते हुए; खाना 3 में 9।"
      },
      "notice": [
       {
-       "en": "The data line has an arrow head at both ends.",
-       "hi": "data लाइन के दोनों सिरों पर तीर है।"
+       "en": "Watch the order: address, then control, then data. In a read the data dots would come back.",
+       "hi": "क्रम देखो: पता, फिर सिग्नल, फिर डेटा। read में डेटा के बिंदु लौटते।"
       }
      ]
     },
@@ -3808,7 +3756,7 @@
       "en": "Reading a processor",
       "hi": "प्रोसेसर को पढ़ो"
      },
-     "svg": "<svg viewBox=\"0 0 360 330\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t5c{animation:t5g 2s ease-in-out infinite}.t5c1{animation-delay:.3s}.t5c2{animation-delay:.6s}.t5c3{animation-delay:.9s}@keyframes t5g{50%{opacity:.45}}</style><text data-t=\"mp\" x=\"180\" y=\"22\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"70\" y=\"34\" width=\"220\" height=\"160\" rx=\"16\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><rect x=\"90\" y=\"48\" width=\"80\" height=\"52\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t5c t5c0\"/><text data-t=\"core\" x=\"130\" y=\"80\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"190\" y=\"48\" width=\"80\" height=\"52\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t5c t5c1\"/><text data-t=\"core\" x=\"230\" y=\"80\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"90\" y=\"112\" width=\"80\" height=\"52\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t5c t5c2\"/><text data-t=\"core\" x=\"130\" y=\"144\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"190\" y=\"112\" width=\"80\" height=\"52\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t5c t5c3\"/><text data-t=\"core\" x=\"230\" y=\"144\" font-size=\"14\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ram\" x=\"180\" y=\"188\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"214\" width=\"168\" height=\"46\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"ws\" x=\"92\" y=\"233\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ws2\" x=\"92\" y=\"252\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"184\" y=\"214\" width=\"168\" height=\"46\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"cs\" x=\"268\" y=\"233\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"cs2\" x=\"268\" y=\"252\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"268\" width=\"168\" height=\"46\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text data-t=\"ms\" x=\"92\" y=\"287\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ms2\" x=\"92\" y=\"306\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"184\" y=\"268\" width=\"168\" height=\"46\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"qc\" x=\"268\" y=\"287\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"qc2\" x=\"268\" y=\"306\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 318\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t5r{animation:t5r 1.6s linear infinite}.t5r1{animation-duration:2.1s}.t5r2{animation-duration:2.6s}.t5r3{animation-duration:1.9s}@keyframes t5r{to{transform:translateX(46px)}}.t5w{stroke-dasharray:8 4;animation:t5w 1s linear infinite}@keyframes t5w{to{stroke-dashoffset:-24}}</style><text data-t=\"mp\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M96 30v12M96 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M113 30v12M113 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M130 30v12M130 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M147 30v12M147 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M164 30v12M164 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M181 30v12M181 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M198 30v12M198 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M215 30v12M215 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M232 30v12M232 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M249 30v12M249 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M266 30v12M266 196v12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 52h12M276 52h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 69h12M276 69h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 86h12M276 86h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 103h12M276 103h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 120h12M276 120h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 137h12M276 137h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 154h12M276 154h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 171h12M276 171h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 188h12M276 188h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"84\" y=\"42\" width=\"192\" height=\"154\" rx=\"8\" fill=\"#3A3836\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"54\" width=\"74\" height=\"60\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"core\" x=\"137\" y=\"76\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M110 98h54\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"114\" cy=\"98\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t5r t5r0\"/><rect x=\"186\" y=\"54\" width=\"74\" height=\"60\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"core\" x=\"223\" y=\"76\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M196 98h54\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"98\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t5r t5r1\"/><rect x=\"100\" y=\"122\" width=\"74\" height=\"60\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"core\" x=\"137\" y=\"144\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M110 166h54\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"114\" cy=\"166\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t5r t5r2\"/><rect x=\"186\" y=\"122\" width=\"74\" height=\"60\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"core\" x=\"223\" y=\"144\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M196 166h54\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"200\" cy=\"166\" r=\"5\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"t5r t5r3\"/><text data-t=\"ws\" x=\"90\" y=\"232\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"34\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"40\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"48\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"54\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"62\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"68\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"76\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"82\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"90\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"96\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"104\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"110\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"118\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"124\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"132\" y=\"240\" width=\"12\" height=\"18\" rx=\"2\" fill=\"#FFFDF9\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text x=\"138\" y=\"254\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><text data-t=\"cs\" x=\"270\" y=\"232\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M212 258h14v-16h14v16h14v-16h14v16h14v-16h14v16h14\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t5w\"/><text data-t=\"ms\" x=\"90\" y=\"284\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"qc\" x=\"270\" y=\"284\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"note\" x=\"180\" y=\"310\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
       "mp": {
        "en": "Microprocessor: one chip",
@@ -3816,57 +3764,41 @@
       },
       "core": {
        "en": "Core",
-       "hi": "कोर (core)"
-      },
-      "ram": {
-       "en": "Quad core: 4 cores",
-       "hi": "क्वाड core: 4 core"
+       "hi": "कोर"
       },
       "ws": {
-       "en": "Word size",
-       "hi": "वर्ड size"
-      },
-      "ws2": {
-       "en": "bits at a time",
-       "hi": "एक बार के बिट"
+       "en": "Word size: bits at once",
+       "hi": "Word size: एक बार"
       },
       "cs": {
-       "en": "Clock speed",
-       "hi": "क्लॉक speed"
-      },
-      "cs2": {
-       "en": "pulses per second, GHz",
-       "hi": "हर सेकंड के pulse, GHz"
+       "en": "Clock speed: pulses",
+       "hi": "क्लॉक speed: pulse"
       },
       "ms": {
-       "en": "Memory size",
-       "hi": "मेमोरी size"
-      },
-      "ms2": {
-       "en": "usable RAM",
-       "hi": "इस्तेमाल लायक़ RAM"
+       "en": "Memory size: max RAM",
+       "hi": "मेमोरी size: RAM"
       },
       "qc": {
-       "en": "Cores",
-       "hi": "कोर (cores)"
+       "en": "Cores: 2, 4 or 8",
+       "hi": "Core: 2, 4 या 8"
       },
-      "qc2": {
-       "en": "dual 2, quad 4, octa 8",
-       "hi": "2, 4 या 8 इकाइयाँ"
+      "note": {
+       "en": "This one is quad core: 4 cores",
+       "hi": "यह quad core है: 4 core"
       }
      },
      "caption": {
-      "en": "Four numbers that describe a processor.",
-      "hi": "प्रोसेसर बताने वाली चार बातें।"
+      "en": "A chip with four cores, each working at once.",
+      "hi": "चार core वाला चिप, हर एक साथ काम करता हुआ।"
      },
      "alt": {
-      "en": "A chip with four cores lighting in turn, and four boxes: word size, clock speed, memory size and cores.",
-      "hi": "चार core वाला चिप, और चार डिब्बे: word size, clock speed, memory size और cores।"
+      "en": "A square chip with pins and four cores, a row of eight bits for word size and a square wave for the clock.",
+      "hi": "पिन वाला चौकोर चिप, चार core, word size के लिए आठ बिट और clock के लिए चौकोर तरंग।"
      },
      "notice": [
       {
-       "en": "The four green squares are cores working side by side.",
-       "hi": "चार हरे खाने साथ-साथ काम करते core हैं।"
+       "en": "A dot runs in each core: four jobs at the same time.",
+       "hi": "हर core में बिंदु दौड़ता है: एक साथ चार काम।"
       }
      ]
     },
@@ -3898,64 +3830,64 @@
     {
      "type": "diagram",
      "title": {
-      "en": "What sits on the chip",
-      "hi": "चिप पर क्या है"
+      "en": "A small computer in a washing machine",
+      "hi": "washing machine में छोटा कंप्यूटर"
      },
-     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t5m{animation:t5mm 3s infinite}@keyframes t5mm{50%{stroke-width:4}}</style><text data-t=\"mp\" x=\"70\" y=\"20\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"32\" width=\"124\" height=\"196\" rx=\"14\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"110\" width=\"92\" height=\"44\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text data-t=\"cpu\" x=\"70\" y=\"137\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mc\" x=\"248\" y=\"20\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"144\" y=\"32\" width=\"208\" height=\"196\" rx=\"14\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t5m\"/><rect x=\"154\" y=\"42\" width=\"90\" height=\"36\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"clk\" x=\"199\" y=\"65\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"154\" y=\"86\" width=\"90\" height=\"44\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"cpu\" x=\"199\" y=\"113\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"254\" y=\"86\" width=\"90\" height=\"44\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><text data-t=\"mem\" x=\"299\" y=\"113\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 146H340\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"bus\" x=\"248\" y=\"166\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"154\" y=\"176\" width=\"190\" height=\"40\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"io\" x=\"249\" y=\"201\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"a\" x=\"70\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"b\" x=\"248\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"c\" x=\"180\" y=\"280\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 340\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t5s{transform-origin:82px 138px;animation:t5s 3s linear infinite}@keyframes t5s{to{transform:rotate(360deg)}}</style><text data-t=\"wm\" x=\"82\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"14\" y=\"32\" width=\"136\" height=\"176\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"42\" width=\"116\" height=\"26\" rx=\"4\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"122\" cy=\"55\" r=\"7\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"82\" cy=\"138\" r=\"52\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"3\"/><circle cx=\"82\" cy=\"138\" r=\"40\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><g class=\"t5s\"><path d=\"M82 138q-30 -8 -20 -30q18 6 20 30\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 138q30 8 20 30q-18 -6 -20 -30\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M82 138q10 -30 30 -18q-6 18 -30 18\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M44 55H32M44 55L190 44\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"32\" width=\"162\" height=\"196\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"mc\" x=\"271\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M208 42v6M208 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220.5 42v6M220.5 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M233 42v6M233 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M245.5 42v6M245.5 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M258 42v6M258 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"202\" y=\"48\" width=\"62\" height=\"34\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"233\" y=\"71\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CPU</text><path d=\"M284 42v6M284 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M296.5 42v6M296.5 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M309 42v6M309 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M321.5 42v6M321.5 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M334 42v6M334 82v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"278\" y=\"48\" width=\"62\" height=\"34\" rx=\"3\" fill=\"#EFE9FB\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"ram\" x=\"309\" y=\"70\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M208 110v6M208 146v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M239.5 110v6M239.5 146v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M271 110v6M271 146v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M302.5 110v6M302.5 146v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M334 110v6M334 146v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"202\" y=\"116\" width=\"138\" height=\"30\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"clk\" x=\"271\" y=\"136\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"202\" y=\"176\" width=\"138\" height=\"36\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"215\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"231\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"247\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"263\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"279\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"295\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"311\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><circle cx=\"327\" cy=\"202\" r=\"4\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"io\" x=\"271\" y=\"190\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"mp\" x=\"90\" y=\"248\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M66 262v6M66 308v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M78 262v6M78 308v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M90 262v6M90 308v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M102 262v6M102 308v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M114 262v6M114 308v6\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"60\" y=\"268\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"90\" y=\"294\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">CPU</text><text data-t=\"a\" x=\"90\" y=\"334\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"b\" x=\"262\" y=\"266\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"c\" x=\"262\" y=\"290\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"d\" x=\"262\" y=\"314\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "mp": {
-       "en": "Microprocessor",
-       "hi": "माइक्रोप्रोसेसर"
+      "wm": {
+       "en": "Washing machine",
+       "hi": "वॉशिंग मशीन"
       },
       "mc": {
        "en": "Microcontroller",
        "hi": "माइक्रोकंट्रोलर"
       },
-      "cpu": {
-       "en": "CPU",
-       "hi": "CPU"
-      },
-      "clk": {
-       "en": "Clock",
-       "hi": "क्लॉक (clock)"
-      },
-      "mem": {
+      "ram": {
        "en": "RAM, ROM",
        "hi": "RAM, ROM"
       },
-      "bus": {
-       "en": "Bus system",
-       "hi": "बस system"
+      "clk": {
+       "en": "Clock",
+       "hi": "क्लॉक"
       },
       "io": {
-       "en": "Input / output ports",
-       "hi": "इनपुट/आउटपुट port"
+       "en": "I/O ports",
+       "hi": "I/O पोर्ट"
+      },
+      "mp": {
+       "en": "Microprocessor",
+       "hi": "माइक्रोप्रोसेसर"
       },
       "a": {
-       "en": "CPU only",
+       "en": "the CPU only",
        "hi": "सिर्फ़ CPU"
       },
       "b": {
-       "en": "Everything on one chip",
-       "hi": "सब एक चिप पर"
+       "en": "The microcontroller:",
+       "hi": "माइक्रोकंट्रोलर:"
       },
       "c": {
-       "en": "Used for one job inside a device",
-       "hi": "डिवाइस के अंदर एक काम के लिए"
+       "en": "all on one chip,",
+       "hi": "सब एक चिप पर,"
+      },
+      "d": {
+       "en": "for one fixed job",
+       "hi": "एक तय काम के लिए"
       }
      },
      "caption": {
-      "en": "A microprocessor chip next to a microcontroller chip.",
-      "hi": "microprocessor चिप और microcontroller चिप अगल-बगल।"
+      "en": "The microcontroller inside the machine runs the wash.",
+      "hi": "मशीन के अंदर का microcontroller धुलाई चलाता है।"
      },
      "alt": {
-      "en": "Left: a chip holding only the CPU. Right: a chip holding clock, CPU, memory, bus and input/output ports.",
-      "hi": "बाएँ: सिर्फ़ CPU वाला चिप। दाएँ: clock, CPU, मेमोरी, बस और input/output port वाला चिप।"
+      "en": "A washing machine with a spinning drum, its control chip shown enlarged with CPU, memory, clock and ports, beside a microprocessor that holds only a CPU.",
+      "hi": "घूमते drum वाली washing machine, उसका चिप बड़ा करके: CPU, मेमोरी, clock, port; साथ में सिर्फ़ CPU वाला microprocessor।"
      },
      "notice": [
       {
-       "en": "The microcontroller needs few outside parts.",
-       "hi": "microcontroller को बाहर के कम हिस्से चाहिए।"
+       "en": "The drum turns because the chip tells the motor to.",
+       "hi": "drum इसलिए घूमता है क्योंकि चिप motor को कहता है।"
       }
      ]
     },
@@ -4847,56 +4779,64 @@
     {
      "type": "diagram",
      "title": {
-      "en": "Delete is not the same as erase",
-      "hi": "Delete का मतलब मिटना नहीं"
+      "en": "Delete, recover, overwrite",
+      "hi": "मिटाना, लौटाना, ऊपर लिखना"
      },
-     "svg": "<svg viewBox=\"0 0 360 270\" xmlns=\"http://www.w3.org/2000/svg\"><text data-t=\"l\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"20\" y=\"40\" width=\"76\" height=\"48\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text x=\"58\" y=\"70\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0110</text><rect x=\"104\" y=\"40\" width=\"76\" height=\"48\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/><text x=\"142\" y=\"70\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0110</text><rect x=\"188\" y=\"40\" width=\"76\" height=\"48\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text x=\"226\" y=\"70\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0110</text><rect x=\"272\" y=\"40\" width=\"76\" height=\"48\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text x=\"310\" y=\"70\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0110</text><text data-t=\"free\" x=\"142\" y=\"108\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/><path d=\"M142 140L142 116\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M138.2 123.0L142 116L145.8 123.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"x\" x=\"180\" y=\"162\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"10\" y=\"180\" width=\"165\" height=\"56\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text data-t=\"rec\" x=\"92.5\" y=\"204\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"rec2\" x=\"92.5\" y=\"223\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"185\" y=\"180\" width=\"165\" height=\"56\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><text data-t=\"ow\" x=\"267.5\" y=\"204\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ow2\" x=\"267.5\" y=\"223\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"r\" x=\"180\" y=\"260\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 330\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t6a{transform-origin:196px 232px;animation:t6a 4s ease-in-out infinite alternate}@keyframes t6a{to{transform:rotate(-14deg)}}.t6b{animation:t6b 2s infinite}@keyframes t6b{50%{stroke-width:4}}</style><text data-t=\"l\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><circle cx=\"100\" cy=\"128\" r=\"90\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"128\" r=\"61.2\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"128\" r=\"34.2\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M108.0 128.0L190.0 128.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M105.7 133.7L163.6 191.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.0 136.0L100.0 218.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94.3 133.7L36.4 191.6\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M92.0 128.0L10.0 128.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M94.3 122.3L36.4 64.4\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100.0 120.0L100.0 38.0\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M105.7 122.3L163.6 64.4\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"128\" r=\"8\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M190.0 128.0A90 90 0 0 1 163.6 191.6L143.8 171.8A62 62 0 0 0 162.0 128.0Z\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M163.6 191.6A90 90 0 0 1 100.0 218.0L100.0 190.0A62 62 0 0 0 143.8 171.8Z\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.0 128.0A90 90 0 0 1 36.4 64.4L56.2 84.2A62 62 0 0 0 38.0 128.0Z\" fill=\"#FBE6E3\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t6b\"/><path d=\"M100.0 66.0A62 62 0 0 1 143.8 84.2L124.0 104.0A34 34 0 0 0 100.0 94.0Z\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"128\" r=\"8\" fill=\"#FFFDF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M196 232L128 60\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t6a\"/><circle cx=\"196\" cy=\"232\" r=\"12\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"40\" width=\"146\" height=\"122\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"fl\" x=\"279\" y=\"62\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"f1\" x=\"279\" y=\"90\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"f2\" x=\"279\" y=\"118\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#B42318\"/><path d=\"M230 114h98\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"f3\" x=\"279\" y=\"146\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"218\" y=\"180\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#FBE6E3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"k1\" x=\"240\" y=\"192\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><rect x=\"218\" y=\"204\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"k2\" x=\"240\" y=\"216\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><text data-t=\"x\" x=\"180\" y=\"264\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"rec\" x=\"180\" y=\"290\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ow\" x=\"180\" y=\"316\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
       "l": {
-       "en": "Blocks on a disk",
-       "hi": "डिस्क के ब्लॉक"
+       "en": "A disk platter and its sectors",
+       "hi": "डिस्क platter और उसके sector"
       },
-      "free": {
-       "en": "Marked free",
+      "fl": {
+       "en": "File list",
+       "hi": "फ़ाइल लिस्ट"
+      },
+      "f1": {
+       "en": "marks",
+       "hi": "अंक"
+      },
+      "f2": {
+       "en": "photo",
+       "hi": "फ़ोटो"
+      },
+      "f3": {
+       "en": "letter",
+       "hi": "चिट्ठी"
+      },
+      "k1": {
+       "en": "marked free",
        "hi": "free मार्क"
       },
+      "k2": {
+       "en": "in use",
+       "hi": "भरा"
+      },
       "x": {
-       "en": "The bits are still there",
-       "hi": "बिट अभी वहीं हैं"
+       "en": "Deleted, but the bits are still there",
+       "hi": "delete हुआ, पर बिट वहीं हैं"
       },
       "rec": {
-       "en": "Data recovery",
-       "hi": "डेटा रिकवरी"
-      },
-      "rec2": {
-       "en": "reads them back",
-       "hi": "वापस पढ़ता है"
+       "en": "Data recovery reads them back",
+       "hi": "Data recovery उन्हें वापस पढ़ती है"
       },
       "ow": {
-       "en": "Overwrite or shred",
-       "hi": "नया लिखो या shred"
-      },
-      "ow2": {
-       "en": "old bits are gone",
-       "hi": "पुराने बिट गए"
-      },
-      "r": {
-       "en": "Recovery works only before overwriting",
-       "hi": "रिकवरी सिर्फ़ overwrite से पहले"
+       "en": "A new file written there destroys them",
+       "hi": "वहाँ नई फ़ाइल लिखी तो बिट गए"
       }
      },
      "caption": {
-      "en": "A deleted block still holds its bits.",
-      "hi": "delete हुए ब्लॉक में बिट अब भी हैं।"
+      "en": "The deleted photo leaves the list, not the disk.",
+      "hi": "delete हुई फ़ोटो लिस्ट से जाती है, डिस्क से नहीं।"
      },
      "alt": {
-      "en": "Four disk blocks, one marked free but still holding bits; recovery reads them, overwriting removes them.",
-      "hi": "चार ब्लॉक, एक free मार्क पर बिट अब भी; recovery उन्हें पढ़ती है, overwrite मिटाता है।"
+      "en": "A round disk divided into sectors, one marked free, with a moving read arm and a file list where photo is struck out.",
+      "hi": "sector में बँटी गोल डिस्क, एक sector free, चलती arm, और फ़ाइल लिस्ट में photo कटी हुई।"
      },
      "notice": [
       {
-       "en": "The red block shows \"free\", yet its digits are unchanged.",
-       "hi": "लाल ब्लॉक \"free\" है, पर उसके अंक बदले नहीं।"
+       "en": "The arm sweeps to the free sector: its bits can still be read.",
+       "hi": "arm free sector तक जाती है: बिट अब भी पढ़े जा सकते हैं।"
       }
      ]
     },
@@ -7481,72 +7421,48 @@
     {
      "type": "diagram",
      "title": {
-      "en": "How you talk to the OS",
-      "hi": "OS से बात करने के तरीक़े"
+      "en": "User interface: five screens",
+      "hi": "User interface: पाँच screen"
      },
-     "svg": "<svg viewBox=\"0 0 360 340\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t9u{animation:t9g 5s infinite}.t9u1{animation-delay:1s}.t9u2{animation-delay:2s}.t9u3{animation-delay:3s}.t9u4{animation-delay:4s}@keyframes t9g{0%,15%{stroke-width:4}20%,100%{stroke-width:1.5}}</style><text data-t=\"ui\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"36\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\" class=\"t9u t9u0\"/><text data-t=\"cmd\" x=\"83\" y=\"61\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"c\" x=\"262\" y=\"61\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 56L184 56\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M177.0 52.2L184 56L177.0 59.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"86\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"t9u t9u1\"/><text data-t=\"gui\" x=\"83\" y=\"111\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"g\" x=\"262\" y=\"111\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 106L184 106\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M177.0 102.2L184 106L177.0 109.8\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"136\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"t9u t9u2\"/><text data-t=\"tch\" x=\"83\" y=\"161\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"t\" x=\"262\" y=\"161\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 156L184 156\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M177.0 152.2L184 156L177.0 159.8\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"186\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\" class=\"t9u t9u3\"/><text data-t=\"voc\" x=\"83\" y=\"211\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"v\" x=\"262\" y=\"211\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 206L184 206\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M177.0 202.2L184 206L177.0 209.8\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"236\" width=\"150\" height=\"40\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\" class=\"t9u t9u4\"/><text data-t=\"ges\" x=\"83\" y=\"261\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"s\" x=\"262\" y=\"261\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M160 256L184 256\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M177.0 252.2L184 256L177.0 259.8\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"60\" y=\"292\" width=\"240\" height=\"40\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"os\" x=\"180\" y=\"317\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "svg": "<svg viewBox=\"0 0 360 428\" xmlns=\"http://www.w3.org/2000/svg\"><style>.t9k{animation:t9k 1s steps(1) infinite}@keyframes t9k{50%{opacity:0}}.t9m{animation:t9m 2.5s ease-in-out infinite alternate}@keyframes t9m{to{transform:translate(42px,-24px)}}.t9t{animation:t9t 1.5s infinite}@keyframes t9t{50%{stroke-width:1;opacity:.3}}.t9v{animation:t9v 1.2s infinite}.t9v1{animation-delay:.2s}.t9v2{animation-delay:.4s}@keyframes t9v{50%{opacity:.15}}.t9g{transform-origin:180px 328px;animation:t9g .6s ease-in-out infinite alternate}@keyframes t9g{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}</style><rect x=\"10\" y=\"12\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"20\" y=\"44\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"#E4F3EA\">C:\\&gt;</text><path d=\"M58 40h30M94 40h44\" fill=\"none\" stroke=\"#E4F3EA\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"68\" font-size=\"13\" font-weight=\"700\" text-anchor=\"start\" fill=\"#E4F3EA\">C:\\&gt;</text><rect x=\"54\" y=\"58\" width=\"8\" height=\"13\" rx=\"1\" fill=\"#E4F3EA\" stroke=\"#E4F3EA\" stroke-width=\"1.5\" class=\"t9k\"/><text data-t=\"cmd\" x=\"90\" y=\"120\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"190\" y=\"12\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"24\" width=\"30\" height=\"22\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"54\" width=\"30\" height=\"22\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"250\" y=\"30\" width=\"88\" height=\"60\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"250\" y=\"30\" width=\"88\" height=\"14\" rx=\"3\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><g class=\"t9m\"><path d=\"M222 60l0 22l6 -6l5 10l5 -3l-5 -9h8z\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text data-t=\"gui\" x=\"270\" y=\"120\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"56\" y=\"136\" width=\"68\" height=\"112\" rx=\"12\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"146\" width=\"56\" height=\"92\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"154\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"154\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"180\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"180\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#FBE6E3\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"68\" y=\"206\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"206\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#E7E1D6\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><circle cx=\"78\" cy=\"190\" r=\"10\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"t9t\"/><text data-t=\"tch\" x=\"90\" y=\"268\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"236\" y=\"136\" width=\"68\" height=\"112\" rx=\"12\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"242\" y=\"146\" width=\"56\" height=\"92\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"262\" y=\"166\" width=\"16\" height=\"34\" rx=\"8\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><path d=\"M254 192a16 16 0 0 0 32 0M270 208v12M260 220h20\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M310 170q10 20 0 40\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t9v t9v0\"/><path d=\"M320 164q10 20 0 52\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t9v t9v1\"/><path d=\"M330 158q10 20 0 64\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"t9v t9v2\"/><text data-t=\"voc\" x=\"270\" y=\"268\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><g class=\"t9g\"><rect x=\"146\" y=\"290\" width=\"68\" height=\"76\" rx=\"12\" fill=\"#1C1B1A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"152\" y=\"300\" width=\"56\" height=\"56\" rx=\"3\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/></g><path d=\"M132 306q-14 22 0 44M118 298q-20 30 0 60M228 306q14 22 0 44M242 298q20 30 0 60\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text data-t=\"ges\" x=\"180\" y=\"390\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"ui\" x=\"180\" y=\"416\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
      "texts": {
-      "ui": {
-       "en": "User interface",
-       "hi": "यूज़र interface"
-      },
       "cmd": {
-       "en": "Command-based",
-       "hi": "कमांड"
+       "en": "Command-based: type",
+       "hi": "Command: टाइप"
       },
       "gui": {
-       "en": "Graphical (GUI)",
-       "hi": "ग्राफ़िकल (GUI)"
+       "en": "Graphical: click",
+       "hi": "ग्राफ़िकल: click"
       },
       "tch": {
-       "en": "Touch-based",
-       "hi": "छूकर (touch)"
+       "en": "Touch: tap",
+       "hi": "Touch: छूओ"
       },
       "voc": {
-       "en": "Voice-based",
-       "hi": "आवाज़ (voice)"
+       "en": "Voice: speak",
+       "hi": "Voice: बोलो"
       },
       "ges": {
-       "en": "Gesture-based",
-       "hi": "इशारा (gesture)"
+       "en": "Gesture: shake or wave",
+       "hi": "Gesture: हिलाओ"
       },
-      "c": {
-       "en": "type commands",
-       "hi": "command टाइप करो"
-      },
-      "g": {
-       "en": "click icons",
-       "hi": "icon पर click"
-      },
-      "t": {
-       "en": "tap the screen",
-       "hi": "स्क्रीन छुओ"
-      },
-      "v": {
-       "en": "speak",
-       "hi": "बोलो"
-      },
-      "s": {
-       "en": "wave, tilt",
-       "hi": "हिलाओ, झुकाओ"
-      },
-      "os": {
-       "en": "Operating system",
-       "hi": "ऑपरेटिंग सिस्टम"
+      "ui": {
+       "en": "Each is a User interface",
+       "hi": "हर एक एक User interface है"
       }
      },
      "caption": {
-      "en": "Five ways to give the OS a command.",
-      "hi": "OS को command देने के पाँच तरीक़े।"
+      "en": "Five screens, five ways to give the Operating system a command.",
+      "hi": "पाँच screen, Operating system को command देने के पाँच तरीक़े।"
      },
      "alt": {
-      "en": "Five labelled interface boxes each with the action it uses, above the operating system.",
-      "hi": "पाँच interface डिब्बे अपने काम के साथ, नीचे operating system।"
+      "en": "A black command screen, a desktop with icons, window and pointer, a phone being tapped, a phone with a microphone, and a phone being shaken.",
+      "hi": "काली command स्क्रीन, icon-window-pointer वाला desktop, tap होता फ़ोन, microphone वाला फ़ोन, और हिलता फ़ोन।"
      },
      "notice": [
       {
-       "en": "Each lights in turn.",
-       "hi": "एक-एक करके जलते हैं।"
+       "en": "Watch the blinking cursor, the moving pointer, the tap, the sound and the shake.",
+       "hi": "झपकता cursor, चलता pointer, tap, आवाज़ और हिलना देखो।"
       }
      ]
     },

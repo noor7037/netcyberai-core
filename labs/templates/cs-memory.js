@@ -8,6 +8,7 @@
   const t2 = (en, hi) => ({ en, hi });
   const CSS = `
 .csmem { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.csmem > * { flex: 0 0 auto; }
 .csmem button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .csmem button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }
 .csmem button:disabled { opacity: .45; }
