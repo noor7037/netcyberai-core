@@ -39,6 +39,7 @@
     },
     css: `
 .ct-wrap { display: flex; flex-direction: column; gap: 10px; }
+.ct-wrap > * { flex: 0 0 auto; }
 .ct-claim { padding: 12px 14px; border-radius: 14px; border: 2px solid #6D28D9; background: #EFE9FB; color: #1C1B1A; font: 800 16px/1.45 var(--font-display, system-ui); }
 .ct-claim small { display: block; font-size: 13px; color: #6D28D9; }
 .ct-rule { font: 600 13px/1.45 var(--font-body, system-ui); color: #4A4642; }
