@@ -1,0 +1,168 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.make-and-share.02",
+ "level": 2,
+ "classes": [6,7,8],
+ "unit": "make-and-share",
+ "title": {"en":"Make a short video people watch to the end","hinglish":"Aisa chhota video jo log poora dekhein","hi":"ऐसा छोटा वीडियो जो लोग पूरा देखें"},
+ "minutes": 11,
+ "xp": 40,
+ "prereq": ["L2.make-and-share.01"],
+ "topics": ["sw.design"],
+ "outcomes": [
+  {"en":"Say one message in one line before you begin.","hinglish":"Shuru karne se pehle ek line mein ek baat bol sakte ho.","hi":"शुरू करने से पहले एक लाइन में एक बात बोल सकते हो।"},
+  {"en":"Plan the shots on paper with a storyboard.","hinglish":"Storyboard se kaagaz par shots plan kar sakte ho.","hi":"स्टोरीबोर्ड से काग़ज़ पर शॉट प्लान कर सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, the school asks your class for a video: \"Close the tap.\" Last year's video was four minutes long and nobody finished it.","hinglish":"{{name}}, school ne tumhari class se video maanga: \"Nal band karo.\" Pichhle saal ka video chaar minute ka tha aur kisi ne poora nahi dekha.","hi":"{{name}}, स्कूल ने तुम्हारी क्लास से वीडियो माँगा: \"नल बंद करो।\" पिछले साल का वीडियो चार मिनट का था और किसी ने पूरा नहीं देखा।"},
+  "question": {"en":"How do you say it in 40 seconds so that people remember it?","hinglish":"40 second mein aise kaise kahein ki log yaad rakhein?","hi":"40 सेकंड में ऐसे कैसे कहें कि लोग याद रखें?"}
+ },
+ "predict": {
+  "prompt": {"en":"What should the very first shot be?","hinglish":"Sabse pehla shot kya ho?","hi":"सबसे पहला शॉट क्या हो?"},
+  "options": [
+   {"en":"The name of the school and all the students","hinglish":"School aur saare students ka naam","hi":"स्कूल और सारे छात्रों का नाम"},
+   {"en":"One drop falling, close up, with its sound","hinglish":"Ek girti boond, paas se, awaaz ke saath","hi":"एक गिरती बूँद, पास से, आवाज़ के साथ"},
+   {"en":"A teacher saying hello","hinglish":"Teacher ka namaste","hi":"शिक्षक का नमस्ते"}
+  ],
+  "answer": 1,
+  "explain": {"en":"People decide in the first few seconds whether to stay. Names can come at the end.","hinglish":"Log pehle kuch second mein tay kar lete hain ki dekhna hai ya nahi. Naam ant mein aa sakte hain.","hi":"लोग पहले कुछ सेकंड में तय कर लेते हैं कि देखना है या नहीं। नाम अंत में आ सकते हैं।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell your video as a story to someone, in four sentences. Then ask them what it was about.","hinglish":"Apna video kisi ko chaar line ki kahani mein sunao. Phir poochho yeh kis baare mein tha.","hi":"अपना वीडियो किसी को चार लाइन की कहानी में सुनाओ। फिर पूछो यह किस बारे में था।"},
+  "checklist": [
+   {"en":"They could repeat my one message.","hinglish":"Woh meri ek baat dohra paaye.","hi":"वे मेरी एक बात दोहरा पाए।"},
+   {"en":"My first shot made them curious.","hinglish":"Pehle shot se unhe jaanne ka man hua.","hi":"पहले शॉट से उन्हें जानने का मन हुआ।"},
+   {"en":"I ended with one thing they can do.","hinglish":"Ant mein ek kaam bataya jo woh kar sakein.","hi":"अंत में एक काम बताया जो वे कर सकें।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Storyboard","en":"Small drawings that show each shot in order","hinglish":"Chhote chitra jo har shot ko order mein dikhayein","hi":"छोटे चित्र जो हर शॉट को क्रम में दिखाएँ"},
+  {"term":"Shot","en":"One piece of video, from start to stop","hinglish":"Video ka ek tukda, start se stop tak","hi":"वीडियो का एक टुकड़ा, स्टार्ट से स्टॉप तक"},
+  {"term":"Caption","en":"Words on the screen that repeat what is said","hinglish":"Screen par likhe shabd jo boli baat dohrayein","hi":"स्क्रीन पर लिखे शब्द जो बोली बात दोहराएँ"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Four boxes on paper: your storyboard.","hinglish":"Kaagaz par chaar box: tumhara storyboard.","hi":"काग़ज़ पर चार बॉक्स: तुम्हारा स्टोरीबोर्ड।"},
+   "visual": "diagram",
+   "narration": {"en":"Draw first, shoot later. Stick figures are fine.","hinglish":"Pehle banao, baad mein shoot karo. Teeli wale aadmi bhi chalenge.","hi":"पहले बनाओ, बाद में शूट करो। तीली वाले आदमी भी चलेंगे।"},
+   "diagram": {
+    "parts": [
+     {"id":"s1","icon":"💧","label":{"en":"1. Hook","hinglish":"1. Dhyaan kheencho","hi":"1. ध्यान खींचो"}},
+     {"id":"s2","icon":"🪣","label":{"en":"2. The problem","hinglish":"2. Problem","hi":"2. समस्या"}},
+     {"id":"s3","icon":"✋","label":{"en":"3. The answer","hinglish":"3. Jawab","hi":"3. जवाब"}},
+     {"id":"s4","icon":"📢","label":{"en":"4. What you can do","hinglish":"4. Tum kya karo","hi":"4. तुम क्या करो"}}
+    ],
+    "rows": [["s1","s2"],["s3","s4"]]
+   },
+   "beats": [
+    {"narration":{"en":"Box one: a drop, very close. Tap, tap, tap.","hinglish":"Pehla box: ek boond, bilkul paas. Tap, tap, tap.","hi":"पहला बॉक्स: एक बूँद, बिल्कुल पास। टप, टप, टप।"},"focus":"s1"},
+    {"narration":{"en":"Box two: the same tap, and a bucket already full.","hinglish":"Doosra box: wahi nal, aur bhari hui balti.","hi":"दूसरा बॉक्स: वही नल, और भरी हुई बाल्टी।"},"focus":"s2"},
+    {"narration":{"en":"Box three: a hand turns the tap. Silence.","hinglish":"Teesra box: haath nal band karta hai. Shaanti.","hi":"तीसरा बॉक्स: हाथ नल बंद करता है। शांति।"},"focus":"s3"},
+    {"narration":{"en":"Box four: one line on the screen. \"See a drip? Close it.\"","hinglish":"Chautha box: screen par ek line. \"Nal tapke? Band karo.\"","hi":"चौथा बॉक्स: स्क्रीन पर एक लाइन। \"नल टपके? बंद करो।\""},"focus":"s4"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Three small things that make a phone video better.","hinglish":"Teen chhoti baatein jo phone ke video ko behtar banati hain.","hi":"तीन छोटी बातें जो फ़ोन के वीडियो को बेहतर बनाती हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"No costly camera needed.","hinglish":"Mehnge camere ki zaroorat nahi.","hi":"महँगे कैमरे की ज़रूरत नहीं।"},
+   "diagram": {
+    "parts": [
+     {"id":"light","icon":"☀️","label":{"en":"Light on the face","hinglish":"Roshni chehre par","hi":"रोशनी चेहरे पर"}},
+     {"id":"still","icon":"🧱","label":{"en":"Hold it still","hinglish":"Phone sthir rakho","hi":"फ़ोन स्थिर रखो"}},
+     {"id":"cap","icon":"💬","label":{"en":"Add captions","hinglish":"Caption lagao","hi":"कैप्शन लगाओ"}}
+    ],
+    "rows": [["light","still","cap"]]
+   },
+   "beats": [
+    {"narration":{"en":"Stand facing the window, not with your back to it.","hinglish":"Khidki ki taraf munh karke khade ho, peeth karke nahi.","hi":"खिड़की की तरफ़ मुँह करके खड़े हो, पीठ करके नहीं।"},"focus":"light"},
+    {"narration":{"en":"Rest the phone against a brick or a stack of books.","hinglish":"Phone ko eent ya kitaabon se tikao.","hi":"फ़ोन को ईंट या किताबों से टिकाओ।"},"focus":"still"},
+    {"narration":{"en":"Many people watch without sound, and some cannot hear. Captions include them all.","hinglish":"Bahut log bina awaaz ke dekhte hain, kuch sun nahi sakte. Caption sabko saath leta hai.","hi":"बहुत लोग बिना आवाज़ के देखते हैं, कुछ सुन नहीं सकते। कैप्शन सबको साथ लेता है।"},"focus":"cap"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"video"},
+  "goal": {"en":"Put the four shots of the \"close the tap\" video in an order that keeps people watching.","hinglish":"\"Nal band karo\" video ke chaar shots aise lagao ki log dekhte rahein.","hi":"\"नल बंद करो\" वीडियो के चार शॉट ऐसे लगाओ कि लोग देखते रहें।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"One video, one message","hinglish":"Ek video, ek baat","hi":"एक वीडियो, एक बात"},
+   "body": {"en":"Before anything else, finish this line: \"After watching, people will ____.\" If you need the word \"and\", you have two videos. For a poster it is the same: one big picture, one line that can be read from the other side of the corridor, and one thing to do.","hinglish":"Sabse pehle yeh line poori karo: \"Dekhne ke baad log ____.\" Agar \"aur\" lagana pade, to yeh do video hain. Poster mein bhi yahi: ek badi picture, ek line jo corridor ke doosri taraf se padhi ja sake, aur ek kaam.","hi":"सबसे पहले यह लाइन पूरी करो: \"देखने के बाद लोग ____।\" अगर \"और\" लगाना पड़े, तो ये दो वीडियो हैं। पोस्टर में भी यही: एक बड़ी तस्वीर, एक लाइन जो गलियारे के दूसरी तरफ़ से पढ़ी जा सके, और एक काम।"},
+   "analogy": {"en":"A good video is like a good joke. If you explain too much, it stops working.","hinglish":"Achha video achhe chutkule jaisa hai. Zyada samjhaya to maza khatam.","hi":"अच्छा वीडियो अच्छे चुटकुले जैसा है। ज़्यादा समझाया तो मज़ा ख़त्म।"}
+  },
+  {
+   "heading": {"en":"Show it to one person before everyone","hinglish":"Sabko dikhane se pehle ek ko dikhao","hi":"सबको दिखाने से पहले एक को दिखाओ"},
+   "body": {"en":"Show it to someone who knows nothing about it. Say nothing. Watch their face. Where they look away, cut. Then ask, \"What was it about?\" If the answer is not your message, change the video, not the person. And ask everyone in the video before you share it.","hinglish":"Aise insaan ko dikhao jise kuch pata na ho. Kuch mat bolo. Chehra dekho. Jahan nazar hate, wahan kaato. Phir poochho, \"Yeh kis baare mein tha?\" Jawab tumhari baat na ho, to video badlo, insaan nahi. Aur share karne se pehle video mein dikhne wale har insaan se poochho.","hi":"ऐसे इंसान को दिखाओ जिसे कुछ पता न हो। कुछ मत बोलो। चेहरा देखो। जहाँ नज़र हटे, वहाँ काटो। फिर पूछो, \"यह किस बारे में था?\" जवाब तुम्हारी बात न हो, तो वीडियो बदलो, इंसान नहीं। और शेयर करने से पहले वीडियो में दिखने वाले हर इंसान से पूछो।"},
+   "realExample": {"en":"Film makers draw storyboards too, because changing a drawing is free and shooting again is not.","hinglish":"Film banane wale bhi storyboard banate hain, kyunki chitra badalna muft hai, dobara shoot karna nahi.","hi":"फ़िल्म बनाने वाले भी स्टोरीबोर्ड बनाते हैं, क्योंकि चित्र बदलना मुफ़्त है, दोबारा शूट करना नहीं।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Draw a four-box storyboard for one message your school needs. You do not need a phone. Show it to one person and ask what it says.","hinglish":"Apne school ke liye zaroori ek baat ka chaar box ka storyboard banao. Phone ki zaroorat nahi. Ek insaan ko dikhao aur poochho kya samjhe.","hi":"अपने स्कूल के लिए ज़रूरी एक बात का चार बॉक्स का स्टोरीबोर्ड बनाओ। फ़ोन की ज़रूरत नहीं। एक इंसान को दिखाओ और पूछो क्या समझे।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"What is a storyboard for?","hinglish":"Storyboard kis kaam aata hai?","hi":"स्टोरीबोर्ड किस काम आता है?"},
+    "options": [
+     {"en":"To colour the video","hinglish":"Video mein rang bharne ke","hi":"वीडियो में रंग भरने के"},
+     {"en":"To store old videos","hinglish":"Purane video rakhne ke","hi":"पुराने वीडियो रखने के"},
+     {"en":"To plan the shots before filming","hinglish":"Shoot se pehle shots plan karne ke","hi":"शूट से पहले शॉट प्लान करने के"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Changing a drawing takes one minute.","hinglish":"Chitra badalne mein ek minute lagta hai.","hi":"चित्र बदलने में एक मिनट लगता है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which message is ready for a 40-second video?","hinglish":"40 second ke video ke liye kaun si baat taiyaar hai?","hi":"40 सेकंड के वीडियो के लिए कौन सी बात तैयार है?"},
+    "options": [
+     {"en":"Wear a helmet on every ride","hinglish":"Har baar helmet pehno","hi":"हर बार हेलमेट पहनो"},
+     {"en":"Helmets, seat belts, signals and parking","hinglish":"Helmet, seat belt, signal aur parking","hi":"हेलमेट, सीट बेल्ट, सिग्नल और पार्किंग"},
+     {"en":"Everything about roads","hinglish":"Sadak ke baare mein sab kuch","hi":"सड़क के बारे में सब कुछ"}
+    ],
+    "answer": 0,
+    "explain": {"en":"One video, one message.","hinglish":"Ek video, ek baat.","hi":"एक वीडियो, एक बात।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {"en":"Why add captions? Choose all.","hinglish":"Caption kyun lagayein? Sab chuno.","hi":"कैप्शन क्यों लगाएँ? सब चुनो।"},
+    "options": [
+     {"en":"Some people cannot hear","hinglish":"Kuch log sun nahi sakte","hi":"कुछ लोग सुन नहीं सकते"},
+     {"en":"To hide a bad picture","hinglish":"Kharaab picture chhupane ke liye","hi":"ख़राब तस्वीर छिपाने के लिए"},
+     {"en":"Many watch with the sound off","hinglish":"Bahut log awaaz band karke dekhte hain","hi":"बहुत लोग आवाज़ बंद करके देखते हैं"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"Captions bring in people you would have lost.","hinglish":"Caption un logon ko jodta hai jo chhoot jaate.","hi":"कैप्शन उन लोगों को जोड़ता है जो छूट जाते।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"Your tester says, \"It was about a bucket.\" Your message was \"close the tap\". What now?","hinglish":"Dekhne wala kehta hai, \"Yeh balti ke baare mein tha.\" Tumhari baat thi \"nal band karo\". Ab?","hi":"देखने वाला कहता है, \"यह बाल्टी के बारे में था।\" तुम्हारी बात थी \"नल बंद करो\"। अब?"},
+    "options": [
+     {"en":"Explain it to them again","hinglish":"Unhe phir se samjhao","hi":"उन्हें फिर से समझाओ"},
+     {"en":"Change the video: show the hand and the tap longer","hinglish":"Video badlo: haath aur nal zyada der dikhao","hi":"वीडियो बदलो: हाथ और नल ज़्यादा देर दिखाओ"},
+     {"en":"Find a smarter tester","hinglish":"Koi hoshiyaar dhoondho","hi":"कोई होशियार ढूँढो"}
+    ],
+    "answer": 1,
+    "explain": {"en":"You will not be there to explain when others watch it.","hinglish":"Jab doosre dekhenge, tab samjhane tum wahan nahi hoge.","hi":"जब दूसरे देखेंगे, तब समझाने तुम वहाँ नहीं होगे।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"video"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [{"title":"W3C Web Accessibility Initiative: Captions and subtitles","url":"https://www.w3.org/WAI/media/av/captions/","licence":"fact reference"},{"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}]
+}

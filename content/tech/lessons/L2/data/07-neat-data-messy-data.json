@@ -1,0 +1,169 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.data.07",
+ "level": 2,
+ "classes": [7,8],
+ "unit": "data",
+ "title": {"en":"Neat data, messy data","hinglish":"Saaf data, bikhra data","hi":"साफ़ डेटा, बिखरा डेटा"},
+ "minutes": 11,
+ "xp": 45,
+ "prereq": ["L2.data.02"],
+ "topics": ["data.tables","ds.collect"],
+ "outcomes": [
+  {"en":"Tell structured data from unstructured data.","hinglish":"Structured aur unstructured data mein fark bata sakte ho.","hi":"संरचित (structured) और असंरचित (unstructured) डेटा में फ़र्क़ बता सकते हो।"},
+  {"en":"Find values that cannot be right, and fix them honestly.","hinglish":"Aisi values pakad sakte ho jo sahi ho hi nahi sakti, aur imaandaari se theek kar sakte ho.","hi":"ऐसे मान पकड़ सकते हो जो सही हो ही नहीं सकते, और ईमानदारी से ठीक कर सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, five of you wrote down your heights. The average comes out as 114 cm, but nobody in the group is that short!","hinglish":"{{name}}, tum paanch doston ne apni height likhi. Average 114 cm aaya, par itna chhota tum mein koi hai hi nahi!","hi":"{{name}}, तुम पाँच दोस्तों ने अपनी लंबाई लिखी। औसत 114 cm आया, पर इतना छोटा तुममें कोई है ही नहीं!"},
+  "question": {"en":"The sum is right. So what went wrong?","hinglish":"Hisaab sahi hai. To gadbad kahan hui?","hi":"हिसाब सही है। तो गड़बड़ कहाँ हुई?"}
+ },
+ "predict": {
+  "prompt": {"en":"The five numbers are 142, 138, 1.45, 151 and 139. What is the problem?","hinglish":"Paanch number hain: 142, 138, 1.45, 151 aur 139. Problem kya hai?","hi":"पाँच नंबर हैं: 142, 138, 1.45, 151 और 139। समस्या क्या है?"},
+  "options": [
+   {"en":"One friend is very short","hinglish":"Ek dost bahut chhota hai","hi":"एक दोस्त बहुत छोटा है"},
+   {"en":"1.45 is in metres, the others are in centimetres","hinglish":"1.45 metre mein hai, baaki centimetre mein","hi":"1.45 मीटर में है, बाक़ी सेंटीमीटर में"},
+   {"en":"The computer cannot read a dot","hinglish":"Computer dot nahi padh sakta","hi":"कंप्यूटर बिंदु नहीं पढ़ सकता"}
+  ],
+  "answer": 1,
+  "explain": {"en":"1.45 m is 145 cm. The computer does not know this. It adds 1.45 and pulls the average down.","hinglish":"1.45 m matlab 145 cm. Computer ko yeh pata nahi. Woh 1.45 jod deta hai aur average gir jaata hai.","hi":"1.45 m मतलब 145 cm। कंप्यूटर को यह पता नहीं। वह 1.45 जोड़ देता है और औसत गिर जाता है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Tell someone why cleaning data is not the same as changing data to get the answer you like.","hinglish":"Kisi ko batao ki data saaf karna aur manchaha jawab paane ke liye data badalna alag kyun hai.","hi":"किसी को बताओ कि डेटा साफ़ करना और मनचाहा जवाब पाने के लिए डेटा बदलना अलग क्यों है।"},
+  "checklist": [
+   {"en":"Cleaning fixes what cannot be true.","hinglish":"Saaf karna matlab jo sach ho hi nahi sakta use theek karna.","hi":"साफ़ करना मतलब जो सच हो ही नहीं सकता उसे ठीक करना।"},
+   {"en":"I ask the person or measure again; I do not make up a value.","hinglish":"Us insaan se poochhte ya phir naapte hain; man se value nahi banate.","hi":"उस इंसान से पूछते या फिर नापते हैं; मन से मान नहीं बनाते।"},
+   {"en":"I write down what I changed.","hinglish":"Jo badla, use likhkar rakhte hain.","hi":"जो बदला, उसे लिखकर रखते हैं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Structured data","en":"Data that sits in rows and columns","hinglish":"Data jo rows aur columns mein baitha ho","hi":"डेटा जो पंक्तियों और कॉलम में बैठा हो"},
+  {"term":"Unstructured data","en":"Data with no fixed shape: messages, photos, voice notes","hinglish":"Data jiska tay dhaancha nahi: message, photo, voice note","hi":"डेटा जिसका तय ढाँचा नहीं: मैसेज, फ़ोटो, वॉइस नोट"},
+  {"term":"Outlier","en":"A value far away from all the others; it may be a mistake or it may be true","hinglish":"Baaki sabse bahut door ki value; galti bhi ho sakti hai, sach bhi","hi":"बाक़ी सबसे बहुत दूर का मान; ग़लती भी हो सकती है, सच भी"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Same news, two shapes.","hinglish":"Khabar wahi, shape do.","hi":"ख़बर वही, रूप दो।"},
+   "visual": "diagram",
+   "narration": {"en":"One can be counted at once. The other has to be read first.","hinglish":"Ek ko turant gin sakte ho. Doosre ko pehle padhna padta hai.","hi":"एक को तुरंत गिन सकते हो। दूसरे को पहले पढ़ना पड़ता है।"},
+   "diagram": {
+    "parts": [
+     {"id":"msg","icon":"💬","label":{"en":"\"Bus late again, 20 min!!\"","hinglish":"\"Bus phir late, 20 min!!\"","hi":"\"बस फिर लेट, 20 मिनट!!\""}},
+     {"id":"read","icon":"🧐","label":{"en":"Someone reads it","hinglish":"Koi padhta hai","hi":"कोई पढ़ता है"}},
+     {"id":"row","icon":"📋","label":{"en":"Bus 3 | Late | 20","hinglish":"Bus 3 | Late | 20","hi":"बस 3 | लेट | 20"}},
+     {"id":"ans","icon":"📊","label":{"en":"Average delay","hinglish":"Average deri","hi":"औसत देरी"}}
+    ],
+    "rows": [["msg","read"],["row","ans"]]
+   },
+   "beats": [
+    {"narration":{"en":"A message is unstructured. It can say anything, in any order.","hinglish":"Message unstructured hai. Usmein kuch bhi, kisi bhi order mein ho sakta hai.","hi":"मैसेज असंरचित है। उसमें कुछ भी, किसी भी क्रम में हो सकता है।"},"focus":"msg"},
+    {"narration":{"en":"A person, or an AI, pulls out the facts.","hinglish":"Insaan, ya AI, usmein se baatein nikaalta hai.","hi":"इंसान, या AI, उसमें से बातें निकालता है।"},"focus":"read"},
+    {"narration":{"en":"Now it is structured: each fact has its own column.","hinglish":"Ab structured hai: har baat ka apna column.","hi":"अब संरचित है: हर बात का अपना कॉलम।"},"focus":"row"},
+    {"narration":{"en":"And now the average takes one second.","hinglish":"Aur ab average ek second mein.","hi":"और अब औसत एक सेकंड में।"},"focus":"ans"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Four checks for every table.","hinglish":"Har table ke liye chaar jaanch.","hi":"हर तालिका के लिए चार जाँच।"},
+   "visual": "diagram",
+   "narration": {"en":"Do these before you draw any chart.","hinglish":"Chart banane se pehle yeh karo.","hi":"चार्ट बनाने से पहले यह करो।"},
+   "diagram": {
+    "parts": [
+     {"id":"pos","icon":"🤨","label":{"en":"Is it possible?","hinglish":"Kya yeh mumkin hai?","hi":"क्या यह मुमकिन है?"}},
+     {"id":"unit","icon":"📏","label":{"en":"Same unit?","hinglish":"Ek hi unit?","hi":"एक ही इकाई?"}},
+     {"id":"dup","icon":"👯","label":{"en":"Written twice?","hinglish":"Do baar to nahi?","hi":"दो बार तो नहीं?"}},
+     {"id":"fit","icon":"🧩","label":{"en":"Answers the heading?","hinglish":"Heading ka jawab hai?","hi":"शीर्षक का जवाब है?"}}
+    ],
+    "rows": [["pos","unit"],["dup","fit"]]
+   },
+   "beats": [
+    {"narration":{"en":"Age 112 in Class 7? Not possible.","hinglish":"Class 7 mein umar 112? Mumkin nahi.","hi":"कक्षा 7 में उम्र 112? मुमकिन नहीं।"},"focus":"pos"},
+    {"narration":{"en":"1.45 among 142 and 138? A different unit.","hinglish":"142 aur 138 ke beech 1.45? Unit alag hai.","hi":"142 और 138 के बीच 1.45? इकाई अलग है।"},"focus":"unit"},
+    {"narration":{"en":"Roll number 4 twice? Somebody was counted two times.","hinglish":"Roll number 4 do baar? Koi do baar gina gaya.","hi":"रोल नंबर 4 दो बार? कोई दो बार गिना गया।"},"focus":"dup"},
+    {"narration":{"en":"\"How do you come?\" and the answer is \"Yes\"? It does not fit.","hinglish":"\"Kaise aate ho?\" aur jawab \"Haan\"? Fit nahi.","hi":"\"कैसे आते हो?\" और जवाब \"हाँ\"? फ़िट नहीं।"},"focus":"fit"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"clean"},
+  "goal": {"en":"Find the four boxes that cannot be right in a class form.","hinglish":"Class ke form mein chaar aise box dhoondho jo sahi ho hi nahi sakte.","hi":"क्लास के फ़ॉर्म में चार ऐसे ख़ाने ढूँढो जो सही हो ही नहीं सकते।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Strange is not always wrong","hinglish":"Ajeeb hamesha galat nahi hota","hi":"अजीब हमेशा ग़लत नहीं होता"},
+   "body": {"en":"180 cm in Class 7 is unusual, but it can be true. 1800 cm cannot. If a value is strange but possible, go and check it. Do not delete it just because it spoils your chart. Sometimes the strange value is the most important news in the table.","hinglish":"Class 7 mein 180 cm kam dikhta hai, par sach ho sakta hai. 1800 cm nahi. Value ajeeb par mumkin ho to jaakar check karo. Sirf isliye mat hatao ki chart bigad raha hai. Kabhi-kabhi wahi ajeeb value table ki sabse zaroori khabar hoti hai.","hi":"कक्षा 7 में 180 cm कम दिखता है, पर सच हो सकता है। 1800 cm नहीं। मान अजीब पर मुमकिन हो तो जाकर जाँचो। सिर्फ़ इसलिए मत हटाओ कि चार्ट बिगड़ रहा है। कभी-कभी वही अजीब मान तालिका की सबसे ज़रूरी ख़बर होता है।"},
+   "analogy": {"en":"Cleaning data is like picking stones out of dal. You remove the stones, not the grains you do not like.","hinglish":"Data saaf karna daal se kankar chunne jaisa hai. Kankar hatate ho, napasand daane nahi.","hi":"डेटा साफ़ करना दाल से कंकड़ चुनने जैसा है। कंकड़ हटाते हो, नापसंद दाने नहीं।"}
+  },
+  {
+   "heading": {"en":"Stop the mess before it starts","hinglish":"Gadbad shuru hone se pehle roko","hi":"गड़बड़ शुरू होने से पहले रोको"},
+   "body": {"en":"A good form makes mistakes hard. Write the unit in the heading: \"Height (cm)\". Give choices to tick in place of a blank. Ask one thing in each column. Try the form on two friends before giving it to forty.","hinglish":"Achha form galti mushkil bana deta hai. Heading mein unit likho: \"Height (cm)\". Khaali jagah ki jagah tick karne ke option do. Har column mein ek hi baat poochho. Chaalis ko dene se pehle do doston par try karo.","hi":"अच्छा फ़ॉर्म ग़लती मुश्किल बना देता है। शीर्षक में इकाई लिखो: \"लंबाई (cm)\"। ख़ाली जगह की जगह टिक करने के विकल्प दो। हर कॉलम में एक ही बात पूछो। चालीस को देने से पहले दो दोस्तों पर आज़माओ।"},
+   "realExample": {"en":"Online forms refuse a phone number with nine digits. That is a cleaning rule working before the mess.","hinglish":"Online form nau digit ka phone number nahi leta. Yeh gadbad se pehle hi safaai ka rule hai.","hi":"ऑनलाइन फ़ॉर्म नौ अंक का फ़ोन नंबर नहीं लेता। यह गड़बड़ से पहले ही सफ़ाई का नियम है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Collect one table from ten people, such as bedtime and wake-up time, with no names. Run the four checks. How many boxes needed fixing?","hinglish":"Das logon se ek table banao, jaise sone aur uthne ka time, bina naam ke. Chaaron jaanch karo. Kitne box theek karne pade?","hi":"दस लोगों से एक तालिका बनाओ, जैसे सोने और उठने का समय, बिना नाम के। चारों जाँच करो। कितने ख़ाने ठीक करने पड़े?"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "multi",
+    "prompt": {"en":"Which are unstructured data? Choose all.","hinglish":"Kaun sa data unstructured hai? Sab chuno.","hi":"कौन सा डेटा असंरचित है? सब चुनो।"},
+    "options": [
+     {"en":"A voice note","hinglish":"Voice note","hi":"वॉइस नोट"},
+     {"en":"The attendance register","hinglish":"Attendance register","hi":"उपस्थिति रजिस्टर"},
+     {"en":"Photos of the school trip","hinglish":"School trip ki photos","hi":"स्कूल ट्रिप की फ़ोटो"},
+     {"en":"A cricket scorecard","hinglish":"Cricket ka scorecard","hi":"क्रिकेट का स्कोरकार्ड"}
+    ],
+    "answer": [0,2],
+    "explain": {"en":"A register and a scorecard already have rows and columns.","hinglish":"Register aur scorecard mein pehle se rows aur columns hain.","hi":"रजिस्टर और स्कोरकार्ड में पहले से पंक्तियाँ और कॉलम हैं।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"A child left \"height\" empty. What is honest?","hinglish":"Ek bachche ne \"height\" khaali chhodi. Imaandaar tareeka kya hai?","hi":"एक बच्चे ने \"लंबाई\" ख़ाली छोड़ी। ईमानदार तरीक़ा क्या है?"},
+    "options": [
+     {"en":"Write the class average there","hinglish":"Wahan class ka average likh do","hi":"वहाँ क्लास का औसत लिख दो"},
+     {"en":"Write 0","hinglish":"0 likh do","hi":"0 लिख दो"},
+     {"en":"Ask, or leave it empty and say so","hinglish":"Poochho, ya khaali chhodo aur bata do","hi":"पूछो, या ख़ाली छोड़ो और बता दो"}
+    ],
+    "answer": 2,
+    "explain": {"en":"Zero is a value, and a wrong one. Empty is honest.","hinglish":"Zero bhi ek value hai, aur galat hai. Khaali chhodna imaandaar hai.","hi":"ज़ीरो भी एक मान है, और ग़लत है। ख़ाली छोड़ना ईमानदार है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {"en":"The column wants centimetres. A child wrote 1.52 m. What number goes in the box?","hinglish":"Column centimetre maangta hai. Bachche ne 1.52 m likha. Box mein kaun sa number aayega?","hi":"कॉलम सेंटीमीटर माँगता है। बच्चे ने 1.52 m लिखा। ख़ाने में कौन सा नंबर आएगा?"},
+    "answer": ["152","152 cm"],
+    "explain": {"en":"1 metre is 100 centimetres, so 1.52 m = 152 cm.","hinglish":"1 metre = 100 centimetre, to 1.52 m = 152 cm.","hi":"1 मीटर = 100 सेंटीमीटर, तो 1.52 m = 152 cm।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"On one day 0 of 40 children came to school. What should you do with that row?","hinglish":"Ek din 40 mein se 0 bachche school aaye. Us row ka kya karoge?","hi":"एक दिन 40 में से 0 बच्चे स्कूल आए। उस पंक्ति का क्या करोगे?"},
+    "options": [
+     {"en":"Find out: it may have been a holiday","hinglish":"Pata karo: shayad chhutti thi","hi":"पता करो: शायद छुट्टी थी"},
+     {"en":"Delete it, zero is always wrong","hinglish":"Hata do, zero hamesha galat hota hai","hi":"हटा दो, ज़ीरो हमेशा ग़लत होता है"},
+     {"en":"Change it to 40","hinglish":"Use 40 kar do","hi":"उसे 40 कर दो"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Strange but possible. A holiday explains it, and then it should not count in the average.","hinglish":"Ajeeb par mumkin. Chhutti ho to samajh aata hai, aur tab average mein nahi ginna chahiye.","hi":"अजीब पर मुमकिन। छुट्टी हो तो समझ आता है, और तब औसत में नहीं गिनना चाहिए।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"clean"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 7 AI (collecting and organising structured data)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

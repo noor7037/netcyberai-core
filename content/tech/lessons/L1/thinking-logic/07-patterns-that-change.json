@@ -1,0 +1,154 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.thinking-logic.07",
+ "level": 1,
+ "classes": [4,5],
+ "unit": "thinking-logic",
+ "title": {"en":"Find the rule in a pattern","hinglish":"Pattern ka rule dhoondho","hi":"पैटर्न का नियम ढूँढो"},
+ "minutes": 8,
+ "xp": 30,
+ "prereq": ["L1.thinking-logic.01"],
+ "topics": ["prog.patterns"],
+ "outcomes": [
+  {"en":"Find what changes and what stays the same in a pattern.","hinglish":"Pattern mein kya badalta hai aur kya wahi rehta hai, dhoondh sakte ho.","hi":"पैटर्न में क्या बदलता है और क्या वही रहता है, ढूँढ सकते हो।"},
+  {"en":"Use the rule to say what comes next.","hinglish":"Rule se bata sakte ho aage kya aayega.","hi":"नियम से बता सकते हो आगे क्या आएगा।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, you are making a paper chain for Diwali: one red, two yellow, three red, four yellow.","hinglish":"{{name}}, tum Diwali ke liye kaagaz ki ladi bana rahe ho: ek laal, do peele, teen laal, chaar peele.","hi":"{{name}}, तुम दिवाली के लिए काग़ज़ की लड़ी बना रहे हो: एक लाल, दो पीले, तीन लाल, चार पीले।"},
+  "question": {"en":"How many come next, and in which colour?","hinglish":"Aage kitne aayenge, aur kis rang ke?","hi":"आगे कितने आएँगे, और किस रंग के?"}
+ },
+ "predict": {
+  "prompt": {"en":"1, 2, 4, 7, … What comes next?","hinglish":"1, 2, 4, 7, … Aage kya aayega?","hi":"1, 2, 4, 7, … आगे क्या आएगा?"},
+  "options": [{"en":"8","hinglish":"8","hi":"8"},{"en":"11","hinglish":"11","hi":"11"},{"en":"14","hinglish":"14","hi":"14"}],
+  "answer": 1,
+  "explain": {"en":"Look at the jumps, not the numbers: +1, +2, +3. The jump grows by one, so now it is +4, and 7 + 4 = 11.","hinglish":"Numbers nahi, chhalaang dekho: +1, +2, +3. Chhalaang ek-ek badhti hai, to ab +4, aur 7 + 4 = 11.","hi":"नंबर नहीं, छलाँग देखो: +1, +2, +3। छलाँग एक-एक बढ़ती है, तो अब +4, और 7 + 4 = 11।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Make a pattern with spoons and bowls. Ask someone at home to find your rule.","hinglish":"Chammach aur katori se pattern banao. Ghar mein kisi se rule dhoondhne ko kaho.","hi":"चम्मच और कटोरी से पैटर्न बनाओ। घर में किसी से नियम ढूँढने को कहो।"},
+  "checklist": [
+   {"en":"My pattern has a rule I can say in one line.","hinglish":"Mere pattern ka rule ek line mein bol sakte hain.","hi":"मेरे पैटर्न का नियम एक लाइन में बोल सकते हैं।"},
+   {"en":"I can say what changes each time.","hinglish":"Bata sakte hain har baar kya badalta hai.","hi":"बता सकते हैं हर बार क्या बदलता है।"},
+   {"en":"I checked the rule on every step, not just one.","hinglish":"Rule har step par check kiya, sirf ek par nahi.","hi":"नियम हर कदम पर जाँचा, सिर्फ़ एक पर नहीं।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Pattern","en":"Something that follows a rule again and again","hinglish":"Jo ek rule par baar-baar chale","hi":"जो एक नियम पर बार-बार चले"},
+  {"term":"Rule","en":"What you do each time to get the next one","hinglish":"Agla paane ke liye har baar jo karte ho","hi":"अगला पाने के लिए हर बार जो करते हो"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Look at the jump between two numbers.","hinglish":"Do numbers ke beech ki chhalaang dekho.","hi":"दो नंबरों के बीच की छलाँग देखो।"},
+   "visual": "diagram",
+   "narration": {"en":"The secret is in the gaps.","hinglish":"Raaz beech ki jagah mein hai.","hi":"राज़ बीच की जगह में है।"},
+   "diagram": {
+    "parts": [
+     {"id":"a","icon":"1️⃣","label":{"en":"1, then +1","hinglish":"1, phir +1","hi":"1, फिर +1"}},
+     {"id":"b","icon":"2️⃣","label":{"en":"2, then +2","hinglish":"2, phir +2","hi":"2, फिर +2"}},
+     {"id":"c","icon":"4️⃣","label":{"en":"4, then +3","hinglish":"4, phir +3","hi":"4, फिर +3"}},
+     {"id":"d","icon":"7️⃣","label":{"en":"7, then +?","hinglish":"7, phir +?","hi":"7, फिर +?"}}
+    ],
+    "rows": [["a","b"],["c","d"]]
+   },
+   "beats": [
+    {"narration":{"en":"From 1 to 2 is a jump of one.","hinglish":"1 se 2 tak ek ki chhalaang.","hi":"1 से 2 तक एक की छलाँग।"},"focus":"a"},
+    {"narration":{"en":"From 2 to 4 is a jump of two.","hinglish":"2 se 4 tak do ki chhalaang.","hi":"2 से 4 तक दो की छलाँग।"},"focus":"b"},
+    {"narration":{"en":"From 4 to 7 is a jump of three. The jump grows!","hinglish":"4 se 7 tak teen ki chhalaang. Chhalaang badh rahi hai!","hi":"4 से 7 तक तीन की छलाँग। छलाँग बढ़ रही है!"},"focus":"c"},
+    {"narration":{"en":"So the next jump is four, and we land on 11.","hinglish":"To agli chhalaang chaar ki, aur hum 11 par pahunche.","hi":"तो अगली छलाँग चार की, और हम 11 पर पहुँचे।"},"focus":"d"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Two things can change at once.","hinglish":"Do cheezein ek saath badal sakti hain.","hi":"दो चीज़ें एक साथ बदल सकती हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"Watch one thing at a time. First the colour, then the count.","hinglish":"Ek baar mein ek cheez dekho. Pehle rang, phir ginti.","hi":"एक बार में एक चीज़ देखो। पहले रंग, फिर गिनती।"},
+   "diagram": {
+    "parts": [
+     {"id":"one","icon":"🔴","label":{"en":"1 red","hinglish":"1 laal","hi":"1 लाल"}},
+     {"id":"two","icon":"🟡","label":{"en":"2 yellow","hinglish":"2 peele","hi":"2 पीले"}},
+     {"id":"three","icon":"🔴","label":{"en":"3 red","hinglish":"3 laal","hi":"3 लाल"}},
+     {"id":"four","icon":"🟡","label":{"en":"4 yellow","hinglish":"4 peele","hi":"4 पीले"}},
+     {"id":"next","icon":"❓","label":{"en":"5 red","hinglish":"5 laal","hi":"5 लाल"}}
+    ],
+    "rows": [["one","two"],["three","four"],["next"]]
+   },
+   "beats": [
+    {"narration":{"en":"The colour changes: red, yellow, red, yellow.","hinglish":"Rang badalta hai: laal, peela, laal, peela.","hi":"रंग बदलता है: लाल, पीला, लाल, पीला।"},"focus":"two"},
+    {"narration":{"en":"The count grows by one: 1, 2, 3, 4.","hinglish":"Ginti ek-ek badhti hai: 1, 2, 3, 4.","hi":"गिनती एक-एक बढ़ती है: 1, 2, 3, 4।"},"focus":"three"},
+    {"narration":{"en":"Put both rules together: five, and red.","hinglish":"Dono rule milao: paanch, aur laal.","hi":"दोनों नियम मिलाओ: पाँच, और लाल।"},"focus":"next"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"pattern"},
+  "goal": {"en":"Find the rule in five patterns, from easy to tricky.","hinglish":"Paanch pattern ka rule dhoondho, aasaan se mushkil tak.","hi":"पाँच पैटर्न का नियम ढूँढो, आसान से मुश्किल तक।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"Three questions that open any pattern","hinglish":"Teen sawaal jo har pattern khol dein","hi":"तीन सवाल जो हर पैटर्न खोल दें"},
+   "body": {"en":"Ask: What stays the same? What changes? By how much? Say the rule aloud. Then test it on every step you can see. If it fails even once, it is not the rule yet.","hinglish":"Poochho: Kya wahi rehta hai? Kya badalta hai? Kitna badalta hai? Rule zor se bolo. Phir har dikhne wale step par check karo. Ek baar bhi fail hua, to woh sahi rule nahi.","hi":"पूछो: क्या वही रहता है? क्या बदलता है? कितना बदलता है? नियम ज़ोर से बोलो। फिर हर दिखने वाले कदम पर जाँचो। एक बार भी फ़ेल हुआ, तो वह सही नियम नहीं।"},
+   "analogy": {"en":"It is like learning a dholak beat. You listen until you know when the next dha comes.","hinglish":"Yeh dholak ki taal seekhne jaisa hai. Sunte rehte ho, jab tak pata na chale ki agla \"dha\" kab aayega.","hi":"यह ढोलक की ताल सीखने जैसा है। सुनते रहते हो, जब तक पता न चले कि अगला \"धा\" कब आएगा।"}
+  },
+  {
+   "heading": {"en":"Why computers love patterns","hinglish":"Computer ko pattern kyun pasand hain","hi":"कंप्यूटर को पैटर्न क्यों पसंद हैं"},
+   "body": {"en":"If you know the rule, you do not need to write a thousand numbers. You write the rule once and the computer makes the rest. That is what a loop does. And an AI looks for patterns that nobody told it.","hinglish":"Rule pata ho to hazaar number likhne nahi padte. Rule ek baar likho, baaki computer bana deta hai. Loop yahi karta hai. Aur AI aise pattern dhoondhta hai jo kisi ne use bataye nahi.","hi":"नियम पता हो तो हज़ार नंबर लिखने नहीं पड़ते। नियम एक बार लिखो, बाक़ी कंप्यूटर बना देता है। लूप यही करता है। और AI ऐसे पैटर्न ढूँढता है जो किसी ने उसे बताए नहीं।"},
+   "realExample": {"en":"The days of the week are a pattern of 7. If today is Monday, it is Monday again after 7, 14 and 21 days.","hinglish":"Hafte ke din 7 ka pattern hain. Aaj Somvaar hai, to 7, 14 aur 21 din baad phir Somvaar.","hi":"हफ़्ते के दिन 7 का पैटर्न हैं। आज सोमवार है, तो 7, 14 और 21 दिन बाद फिर सोमवार।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Find three patterns today: on a cloth, on a floor, and in a song or clap. Draw one and write its rule.","hinglish":"Aaj teen pattern dhoondho: kapde par, farsh par, aur gaane ya taali mein. Ek ka chitra banao aur rule likho.","hi":"आज तीन पैटर्न ढूँढो: कपड़े पर, फ़र्श पर, और गाने या ताली में। एक का चित्र बनाओ और नियम लिखो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"5, 10, 15, 20, …","hinglish":"5, 10, 15, 20, …","hi":"5, 10, 15, 20, …"},
+    "options": [{"en":"21","hinglish":"21","hi":"21"},{"en":"30","hinglish":"30","hi":"30"},{"en":"25","hinglish":"25","hi":"25"}],
+    "answer": 2,
+    "explain": {"en":"Add 5 each time.","hinglish":"Har baar 5 jodo.","hi":"हर बार 5 जोड़ो।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "short",
+    "prompt": {"en":"40, 36, 32, 28, … Type the next number.","hinglish":"40, 36, 32, 28, … Agla number likho.","hi":"40, 36, 32, 28, … अगला नंबर लिखो।"},
+    "answer": ["24"],
+    "explain": {"en":"Take away 4 each time: 28 − 4 = 24.","hinglish":"Har baar 4 ghatao: 28 − 4 = 24.","hi":"हर बार 4 घटाओ: 28 − 4 = 24।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "match",
+    "prompt": {"en":"Match each pattern to its rule.","hinglish":"Har pattern ko uske rule se milao.","hi":"हर पैटर्न को उसके नियम से मिलाओ।"},
+    "options": {
+     "left": [{"en":"3, 6, 9, 12","hinglish":"3, 6, 9, 12","hi":"3, 6, 9, 12"},{"en":"2, 4, 8, 16","hinglish":"2, 4, 8, 16","hi":"2, 4, 8, 16"},{"en":"9, 8, 7, 6","hinglish":"9, 8, 7, 6","hi":"9, 8, 7, 6"}],
+     "right": [{"en":"make it double","hinglish":"double karo","hi":"दुगुना करो"},{"en":"take away 1","hinglish":"1 ghatao","hi":"1 घटाओ"},{"en":"add 3","hinglish":"3 jodo","hi":"3 जोड़ो"}]
+    },
+    "answer": [[0,2],[1,0],[2,1]],
+    "explain": {"en":"2, 4, 8, 16 is not \"add 2\": check every step.","hinglish":"2, 4, 8, 16 \"2 jodo\" nahi hai: har step check karo.","hi":"2, 4, 8, 16 \"2 जोड़ो\" नहीं है: हर कदम जाँचो।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"A lamp blinks: 1 time, 3 times, 5 times, 7 times. Next?","hinglish":"Ek lamp chamakta hai: 1 baar, 3 baar, 5 baar, 7 baar. Aage?","hi":"एक लैंप चमकता है: 1 बार, 3 बार, 5 बार, 7 बार। आगे?"},
+    "options": [{"en":"9 times","hinglish":"9 baar","hi":"9 बार"},{"en":"8 times","hinglish":"8 baar","hi":"8 बार"},{"en":"14 times","hinglish":"14 baar","hi":"14 बार"}],
+    "answer": 0,
+    "explain": {"en":"Two more each time: these are the odd numbers.","hinglish":"Har baar do zyada: yeh odd number hain.","hi":"हर बार दो ज़्यादा: ये विषम (odd) नंबर हैं।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"pattern"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Classes 3 to 8 (pattern recognition)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

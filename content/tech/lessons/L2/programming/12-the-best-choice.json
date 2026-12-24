@@ -1,0 +1,165 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.programming.12",
+ "level": 2,
+ "classes": [8],
+ "unit": "programming",
+ "title": {"en":"The best choice: pack the bag","hinglish":"Sabse achhi choice: bag pack karo","hi":"सबसे अच्छा चुनाव: बैग पैक करो"},
+ "minutes": 12,
+ "xp": 50,
+ "prereq": ["L2.programming.08"],
+ "topics": ["prog.algo-search","prog.complexity"],
+ "outcomes": [
+  {"en":"Find the limit and the goal in a \"best choice\" problem.","hinglish":"\"Sabse achha chuno\" wali problem mein limit aur goal pehchaan sakte ho.","hi":"\"सबसे अच्छा चुनो\" वाली समस्या में सीमा और लक्ष्य पहचान सकते हो।"},
+  {"en":"Compare trying everything with a quick rule.","hinglish":"Sab kuch try karne aur jaldi wale rule mein fark bata sakte ho.","hi":"सब कुछ आज़माने और जल्दी वाले नियम में फ़र्क़ बता सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, tomorrow is the class trek. The bag may weigh only 10 kg, and everything looks important.","hinglish":"{{name}}, kal class ka trek hai. Bag sirf 10 kg ka ho sakta hai, aur sab kuch zaroori lagta hai.","hi":"{{name}}, कल क्लास का ट्रेक है। बैग सिर्फ़ 10 किलो का हो सकता है, और सब कुछ ज़रूरी लगता है।"},
+  "question": {"en":"How do you know that your bag is the best one possible?","hinglish":"Kaise pata chale ki tumhara bag sabse achha hai?","hi":"कैसे पता चले कि तुम्हारा बैग सबसे अच्छा है?"}
+ },
+ "predict": {
+  "prompt": {"en":"What is a good first rule for choosing?","hinglish":"Chunne ka achha pehla rule kya hai?","hi":"चुनने का अच्छा पहला नियम क्या है?"},
+  "options": [
+   {"en":"Take what gives the most use for each kilo","hinglish":"Har kilo par sabse zyada fayda jo de","hi":"हर किलो पर सबसे ज़्यादा फ़ायदा जो दे"},
+   {"en":"Take the heaviest things first","hinglish":"Sabse bhaari cheez pehle","hi":"सबसे भारी चीज़ पहले"},
+   {"en":"Take everything you love","hinglish":"Jo pasand ho sab le lo","hi":"जो पसंद हो सब ले लो"}
+  ],
+  "answer": 0,
+  "explain": {"en":"First aid gives 7 points for 1 kg. Books give 3 points for 4 kg. Use per kilo is a fair way to compare them.","hinglish":"First aid 1 kg mein 7 fayda deta hai. Kitaabein 4 kg mein 3. Har kilo ka fayda dekhna sahi tulna hai.","hi":"फ़र्स्ट एड 1 किलो में 7 फ़ायदा देता है। किताबें 4 किलो में 3। हर किलो का फ़ायदा देखना सही तुलना है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain to someone why a full bag is not always the best bag.","hinglish":"Kisi ko samjhao ki bhara hua bag hamesha sabse achha kyun nahi.","hi":"किसी को समझाओ कि भरा हुआ बैग हमेशा सबसे अच्छा क्यों नहीं।"},
+  "checklist": [
+   {"en":"I said what the limit is.","hinglish":"Bataya limit kya hai.","hi":"बताया सीमा क्या है।"},
+   {"en":"I said what I want the most of.","hinglish":"Bataya kya sabse zyada chahiye.","hi":"बताया क्या सबसे ज़्यादा चाहिए।"},
+   {"en":"I compared at least two bags.","hinglish":"Kam se kam do bag compare kiye.","hi":"कम से कम दो बैग की तुलना की।"}
+  ]
+ },
+ "vocab": [
+  {"term":"Optimisation","en":"Finding the best choice within limits","hinglish":"Limit ke andar sabse achhi choice dhoondhna","hi":"सीमा के अंदर सबसे अच्छा चुनाव ढूँढना"},
+  {"term":"Constraint","en":"A limit you may not cross","hinglish":"Limit jise paar nahi kar sakte","hi":"सीमा जिसे पार नहीं कर सकते"},
+  {"term":"Greedy rule","en":"Always taking what looks best right now","hinglish":"Hamesha wahi lena jo abhi sabse achha lage","hi":"हमेशा वही लेना जो अभी सबसे अच्छा लगे"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Every best-choice problem has two parts.","hinglish":"Har aisi problem ke do hisse hain.","hi":"हर ऐसी समस्या के दो हिस्से हैं।"},
+   "visual": "diagram",
+   "narration": {"en":"Find these two and the problem becomes clear.","hinglish":"Yeh do dhoondh lo to problem saaf ho jaati hai.","hi":"ये दो ढूँढ लो तो समस्या साफ़ हो जाती है।"},
+   "diagram": {
+    "parts": [
+     {"id":"lim","icon":"🎒","label":{"en":"Limit: 10 kg","hinglish":"Limit: 10 kg","hi":"सीमा: 10 kg"}},
+     {"id":"goal","icon":"⭐","label":{"en":"Goal: most use","hinglish":"Goal: sabse zyada fayda","hi":"लक्ष्य: सबसे ज़्यादा फ़ायदा"}},
+     {"id":"try","icon":"🔁","label":{"en":"Try and compare","hinglish":"Try karo, compare karo","hi":"आज़माओ, तुलना करो"}}
+    ],
+    "rows": [["lim","goal"],["try"]]
+   },
+   "beats": [
+    {"narration":{"en":"The limit is the rule you may not break: 10 kg.","hinglish":"Limit woh rule hai jo tod nahi sakte: 10 kg.","hi":"सीमा वह नियम है जो तोड़ नहीं सकते: 10 किलो।"},"focus":"lim"},
+    {"narration":{"en":"The goal is what you want as much of as possible.","hinglish":"Goal woh hai jo zyada se zyada chahiye.","hi":"लक्ष्य वह है जो ज़्यादा से ज़्यादा चाहिए।"},"focus":"goal"},
+    {"narration":{"en":"Then compare bags that keep the limit, and hold on to the best so far.","hinglish":"Phir limit ke andar wale bag compare karo, aur ab tak ka sabse achha yaad rakho.","hi":"फिर सीमा के अंदर वाले बैग की तुलना करो, और अब तक का सबसे अच्छा याद रखो।"},"focus":"try"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Two ways to search.","hinglish":"Dhoondhne ke do tareeke.","hi":"ढूँढने के दो तरीक़े।"},
+   "visual": "diagram",
+   "narration": {"en":"One is sure but slow. The other is quick but may miss.","hinglish":"Ek pakka par dheema. Doosra tez par chook sakta hai.","hi":"एक पक्का पर धीमा। दूसरा तेज़ पर चूक सकता है।"},
+   "diagram": {
+    "parts": [
+     {"id":"all","icon":"🐢","label":{"en":"Try every bag","hinglish":"Har bag try karo","hi":"हर बैग आज़माओ"}},
+     {"id":"sure","icon":"✅","label":{"en":"Surely the best","hinglish":"Pakka sabse achha","hi":"पक्का सबसे अच्छा"}},
+     {"id":"grd","icon":"🐇","label":{"en":"Best per kilo first","hinglish":"Pehle har kilo ka best","hi":"पहले हर किलो का बेस्ट"}},
+     {"id":"good","icon":"👍","label":{"en":"Usually good","hinglish":"Aksar achha","hi":"अक्सर अच्छा"}}
+    ],
+    "rows": [["all","sure"],["grd","good"]]
+   },
+   "beats": [
+    {"narration":{"en":"8 things make 256 different bags. A computer checks them in a blink.","hinglish":"8 cheezon se 256 alag bag bante hain. Computer palak jhapakte check kar leta hai.","hi":"8 चीज़ों से 256 अलग बैग बनते हैं। कंप्यूटर पलक झपकते जाँच लेता है।"},"focus":"all"},
+    {"narration":{"en":"But 30 things make more than 100 crore bags. Now even a computer slows down.","hinglish":"Par 30 cheezon se 100 crore se zyada bag. Ab computer bhi dheema pad jaata hai.","hi":"पर 30 चीज़ों से 100 करोड़ से ज़्यादा बैग। अब कंप्यूटर भी धीमा पड़ जाता है।"},"focus":"sure"},
+    {"narration":{"en":"The quick rule takes the best use per kilo, one at a time.","hinglish":"Tez rule har kilo ka sabse achha fayda ek-ek karke leta hai.","hi":"तेज़ नियम हर किलो का सबसे अच्छा फ़ायदा एक-एक करके लेता है।"},"focus":"grd"},
+    {"narration":{"en":"It is quick, and often right, but you have to check.","hinglish":"Tez hai, aur aksar sahi, par check karna padta hai.","hi":"तेज़ है, और अक्सर सही, पर जाँचना पड़ता है।"},"focus":"good"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"pack"},
+  "goal": {"en":"Choose things for the trek so that no other 10 kg bag can beat yours.","hinglish":"Trek ke liye aisi cheezein chuno ki 10 kg ka koi aur bag tumhare bag ko hara na sake.","hi":"ट्रेक के लिए ऐसी चीज़ें चुनो कि 10 किलो का कोई और बैग तुम्हारे बैग को हरा न सके।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"When the quick rule fails","hinglish":"Jab tez rule fail hota hai","hi":"जब तेज़ नियम फ़ेल होता है"},
+   "body": {"en":"You must pay ₹6 with coins of ₹1, ₹3 and ₹4, using as few coins as possible. The greedy rule takes the biggest first: 4 + 1 + 1, three coins. But 3 + 3 is only two. So a quick rule needs a test before you trust it.","hinglish":"₹6 dene hain, ₹1, ₹3 aur ₹4 ke sikkon se, kam se kam sikke. Greedy rule sabse bada pehle leta hai: 4 + 1 + 1, teen sikke. Par 3 + 3 mein sirf do. Isliye tez rule par bharosa karne se pehle test karo.","hi":"₹6 देने हैं, ₹1, ₹3 और ₹4 के सिक्कों से, कम से कम सिक्के। Greedy नियम सबसे बड़ा पहले लेता है: 4 + 1 + 1, तीन सिक्के। पर 3 + 3 में सिर्फ़ दो। इसलिए तेज़ नियम पर भरोसा करने से पहले जाँचो।"},
+   "analogy": {"en":"At a buffet, filling the plate with the first dish you see is greedy. Walk once around, then choose.","hinglish":"Shaadi ki daawat mein pehla khaana dekhkar plate bhar lena greedy hai. Ek chakkar lagao, phir chuno.","hi":"शादी की दावत में पहला खाना देखकर प्लेट भर लेना greedy है। एक चक्कर लगाओ, फिर चुनो।"},
+   "limit": {"en":"Real Indian coins are ₹1, ₹2, ₹5, ₹10 and ₹20. With these, taking the biggest first does give the fewest coins.","hinglish":"Asli sikke ₹1, ₹2, ₹5, ₹10 aur ₹20 ke hain. Inmein sabse bada pehle lena sach mein sabse kam sikke deta hai.","hi":"असली सिक्के ₹1, ₹2, ₹5, ₹10 और ₹20 के हैं। इनमें सबसे बड़ा पहले लेना सच में सबसे कम सिक्के देता है।"}
+  },
+  {
+   "heading": {"en":"The same puzzle is everywhere","hinglish":"Yahi paheli har jagah hai","hi":"यही पहेली हर जगह है"},
+   "body": {"en":"A delivery van has limited space. A school day has limited periods. A farmer has limited water. A phone has limited battery. In each one something is limited and you want the most from it. Programs for this decide which parcels go in which van every morning.","hinglish":"Delivery van mein jagah kam hai. School ke din mein period kam. Kisaan ke paas paani kam. Phone mein battery kam. Har jagah kuch limited hai aur usse sabse zyada chahiye. Aise program roz subah tay karte hain ki kaun sa parcel kis van mein jaayega.","hi":"डिलीवरी वैन में जगह कम है। स्कूल के दिन में पीरियड कम। किसान के पास पानी कम। फ़ोन में बैटरी कम। हर जगह कुछ सीमित है और उससे सबसे ज़्यादा चाहिए। ऐसे प्रोग्राम रोज़ सुबह तय करते हैं कि कौन सा पार्सल किस वैन में जाएगा।"},
+   "realExample": {"en":"You have 60 minutes before an exam and five chapters. Which ones give the most marks for each minute? That is this lesson.","hinglish":"Exam se pehle 60 minute hain aur paanch chapter. Har minute mein sabse zyada marks kaun dega? Yahi yeh lesson hai.","hi":"परीक्षा से पहले 60 मिनट हैं और पाँच चैप्टर। हर मिनट में सबसे ज़्यादा मार्क्स कौन देगा? यही यह पाठ है।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Plan a birthday with ₹500. Write eight things with their price and how happy they make people (1 to 10). Find the best list. Then ask someone to beat it.","hinglish":"₹500 mein birthday plan karo. Aath cheezein likho, daam aur khushi (1 se 10) ke saath. Sabse achhi list banao. Phir kisi se use harane ko kaho.","hi":"₹500 में जन्मदिन प्लान करो। आठ चीज़ें लिखो, दाम और ख़ुशी (1 से 10) के साथ। सबसे अच्छी सूची बनाओ। फिर किसी से उसे हराने को कहो।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {"en":"\"Study as much as you can before 9 pm.\" What is the limit?","hinglish":"\"Raat 9 baje se pehle jitna ho sake padho.\" Limit kya hai?","hi":"\"रात 9 बजे से पहले जितना हो सके पढ़ो।\" सीमा क्या है?"},
+    "options": [{"en":"The time, 9 pm","hinglish":"Time, 9 baje","hi":"समय, 9 बजे"},{"en":"The studying","hinglish":"Padhai","hi":"पढ़ाई"},{"en":"The book","hinglish":"Kitaab","hi":"किताब"}],
+    "answer": 0,
+    "explain": {"en":"Time is the limit, studying is the goal.","hinglish":"Time limit hai, padhai goal hai.","hi":"समय सीमा है, पढ़ाई लक्ष्य है।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "short",
+    "prompt": {"en":"You choose any of 3 things, take it or leave it. How many different bags can you make, counting the empty one?","hinglish":"3 cheezein hain, har ek lo ya chhodo. Khaali bag ginkar kitne alag bag ban sakte hain?","hi":"3 चीज़ें हैं, हर एक लो या छोड़ो। ख़ाली बैग गिनकर कितने अलग बैग बन सकते हैं?"},
+    "answer": ["8","eight","aath","आठ"],
+    "explain": {"en":"Two choices for each: 2 × 2 × 2 = 8.","hinglish":"Har ek ke do choice: 2 × 2 × 2 = 8.","hi":"हर एक के दो विकल्प: 2 × 2 × 2 = 8।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {"en":"Which gives the most use for each kilo?","hinglish":"Har kilo par sabse zyada fayda kaun deta hai?","hi":"हर किलो पर सबसे ज़्यादा फ़ायदा कौन देता है?"},
+    "options": [
+     {"en":"Blanket: 4 kg, use 6","hinglish":"Kambal: 4 kg, fayda 6","hi":"कंबल: 4 kg, फ़ायदा 6"},
+     {"en":"Water: 3 kg, use 9","hinglish":"Paani: 3 kg, fayda 9","hi":"पानी: 3 kg, फ़ायदा 9"},
+     {"en":"Torch: 1 kg, use 5","hinglish":"Torch: 1 kg, fayda 5","hi":"टॉर्च: 1 kg, फ़ायदा 5"}
+    ],
+    "answer": 2,
+    "explain": {"en":"6 ÷ 4 = 1.5, 9 ÷ 3 = 3, 5 ÷ 1 = 5.","hinglish":"6 ÷ 4 = 1.5, 9 ÷ 3 = 3, 5 ÷ 1 = 5.","hi":"6 ÷ 4 = 1.5, 9 ÷ 3 = 3, 5 ÷ 1 = 5।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "match",
+    "prompt": {"en":"Match the method to what it is like.","hinglish":"Tareeke ko uski khaasiyat se milao.","hi":"तरीक़े को उसकी ख़ासियत से मिलाओ।"},
+    "options": {
+     "left": [{"en":"Try every choice","hinglish":"Har choice try karo","hi":"हर विकल्प आज़माओ"},{"en":"Greedy rule","hinglish":"Greedy rule","hi":"Greedy नियम"}],
+     "right": [
+      {"en":"Quick, but it can miss the best","hinglish":"Tez, par sabse achha chook sakta hai","hi":"तेज़, पर सबसे अच्छा चूक सकता है"},
+      {"en":"Sure, but slow when there are many things","hinglish":"Pakka, par cheezein zyada hon to dheema","hi":"पक्का, पर चीज़ें ज़्यादा हों तो धीमा"}
+     ]
+    },
+    "answer": [[0,1],[1,0]],
+    "explain": {"en":"Programmers choose by how many things there are and how sure they must be.","hinglish":"Programmer dekhte hain ki cheezein kitni hain aur kitna pakka hona zaroori hai.","hi":"प्रोग्रामर देखते हैं कि चीज़ें कितनी हैं और कितना पक्का होना ज़रूरी है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"pack"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 8 (optimisation problems)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}

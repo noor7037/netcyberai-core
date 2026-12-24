@@ -16,7 +16,7 @@ const all = () => courseCatalog().units.flatMap((unit) => unit.lessons.map((row)
 describe('every lesson file', () => {
   it('names only picture kinds that have a renderer or an honest stand-in, and is complete in three languages', () => {
     const lessons = all();
-    expect(lessons.length).toBe(304);
+    expect(lessons.length).toBe(325);
     const problems = lessons.flatMap((lesson) => lessonProblems(lesson));
     expect(problems).toEqual([]);
   });

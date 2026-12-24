@@ -1,0 +1,171 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.13",
+ "level": 2,
+ "classes": [8],
+ "unit": "ai-ml-intuition",
+ "title": {"en":"An AI project, from start to finish","hinglish":"Ek AI project, shuru se ant tak","hi":"एक AI प्रोजेक्ट, शुरू से अंत तक"},
+ "minutes": 13,
+ "xp": 50,
+ "prereq": ["L2.ai-ml-intuition.11"],
+ "topics": ["ai.ml-supervised","ai.evaluation"],
+ "outcomes": [
+  {"en":"Name the stages: define the problem, collect data, test the tool, reflect and improve.","hinglish":"Stages bata sakte ho: problem tay karo, data lo, tool test karo, socho aur sudharo.","hi":"चरण बता सकते हो: समस्या तय करो, डेटा लो, टूल जाँचो, सोचो और सुधारो।"},
+  {"en":"Explain why test photos must be kept separate.","hinglish":"Samjha sakte ho ki test photos alag kyun rakhni chahiye.","hi":"समझा सकते हो कि जाँच की फ़ोटो अलग क्यों रखनी चाहिए।"},
+  {"en":"Plan a small project that needs no code.","hinglish":"Bina code ka chhota project plan kar sakte ho.","hi":"बिना कोड का छोटा प्रोजेक्ट प्लान कर सकते हो।"}
+ ],
+ "hook": {
+  "text": {"en":"{{name}}, in your school wet and dry waste keep getting mixed. Someone says, \"Let a phone camera tell us which bin.\"","hinglish":"{{name}}, tumhare school mein geela aur sookha kachra mil jaata hai. Koi kehta hai, \"Phone ka camera bata de kaun sa dibba.\"","hi":"{{name}}, तुम्हारे स्कूल में गीला और सूखा कचरा मिल जाता है। कोई कहता है, \"फ़ोन का कैमरा बता दे कौन सा डिब्बा।\""},
+  "question": {"en":"Where do you begin, and how will you know it really works?","hinglish":"Shuru kahan se karoge, aur kaise jaanoge ki yeh sach mein kaam karta hai?","hi":"शुरू कहाँ से करोगे, और कैसे जानोगे कि यह सच में काम करता है?"}
+ },
+ "predict": {
+  "prompt": {"en":"You teach the tool with 100 photos. Then you test it on the same 100 photos and it gets all of them right. Is it good?","hinglish":"100 photo se tool ko sikhaya. Phir usi 100 photo par test kiya aur sab sahi. Kya yeh achha hai?","hi":"100 फ़ोटो से टूल को सिखाया। फिर उसी 100 फ़ोटो पर जाँचा और सब सही। क्या यह अच्छा है?"},
+  "options": [
+   {"en":"Yes, 100 out of 100","hinglish":"Haan, 100 mein 100","hi":"हाँ, 100 में 100"},
+   {"en":"No, 100 is a bad number","hinglish":"Nahi, 100 kharaab number hai","hi":"नहीं, 100 ख़राब नंबर है"},
+   {"en":"We cannot say: it has seen these photos before","hinglish":"Keh nahi sakte: yeh photo woh pehle dekh chuka hai","hi":"कह नहीं सकते: ये फ़ोटो वह पहले देख चुका है"}
+  ],
+  "answer": 2,
+  "explain": {"en":"It may only remember them. It is like an exam with the same questions as your homework. Only new photos show real learning.","hinglish":"Ho sakta hai use sirf yaad ho. Jaise exam mein homework ke hi sawaal aa jaayein. Asli seekh nayi photo par dikhti hai.","hi":"हो सकता है उसे सिर्फ़ याद हो। जैसे परीक्षा में होमवर्क के ही सवाल आ जाएँ। असली सीख नई फ़ोटो पर दिखती है।"}
+ },
+ "teachBack": {
+  "prompt": {"en":"Explain the stages to someone using your own project idea.","hinglish":"Apne project idea se kisi ko saare stage samjhao.","hi":"अपने प्रोजेक्ट आइडिया से किसी को सारे चरण समझाओ।"},
+  "checklist": [
+   {"en":"I said the problem in one line, with who and what.","hinglish":"Problem ek line mein bataayi: kaun aur kya.","hi":"समस्या एक लाइन में बताई: कौन और क्या।"},
+   {"en":"I kept some data only for testing.","hinglish":"Kuch data sirf test ke liye rakha.","hi":"कुछ डेटा सिर्फ़ जाँच के लिए रखा।"},
+   {"en":"I looked at the mistakes and said what I would change.","hinglish":"Galtiyan dekhi aur bataya kya badlenge.","hi":"ग़लतियाँ देखीं और बताया क्या बदलेंगे।"}
+  ]
+ },
+ "vocab": [
+  {"term":"AI project cycle","en":"The stages of an AI project, which you go round more than once","hinglish":"AI project ke stage, jin par ek se zyada baar ghoomte hain","hi":"AI प्रोजेक्ट के चरण, जिन पर एक से ज़्यादा बार घूमते हैं"},
+  {"term":"Test data","en":"Examples kept aside, never shown while teaching","hinglish":"Alag rakhe examples, jo sikhate samay kabhi nahi dikhaye","hi":"अलग रखे उदाहरण, जो सिखाते समय कभी नहीं दिखाए"},
+  {"term":"No-code tool","en":"A tool where you teach an AI with examples and clicks, not by writing code","hinglish":"Aisa tool jismein code likhe bina examples aur click se AI ko sikhate ho","hi":"ऐसा टूल जिसमें कोड लिखे बिना उदाहरण और क्लिक से AI को सिखाते हो"}
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {"en":"Four stages, and then round again.","hinglish":"Chaar stage, aur phir se ghoomo.","hi":"चार चरण, और फिर से घूमो।"},
+   "visual": "diagram",
+   "narration": {"en":"This is the AI project cycle in your CBSE book.","hinglish":"Yahi CBSE ki kitaab wala AI project cycle hai.","hi":"यही CBSE की किताब वाला AI प्रोजेक्ट साइकिल है।"},
+   "diagram": {
+    "parts": [
+     {"id":"def","icon":"🎯","label":{"en":"Define the problem","hinglish":"Problem tay karo","hi":"समस्या तय करो"}},
+     {"id":"col","icon":"📷","label":{"en":"Collect data","hinglish":"Data lo","hi":"डेटा लो"}},
+     {"id":"tst","icon":"🔍","label":{"en":"Test the AI tool","hinglish":"AI tool test karo","hi":"AI टूल जाँचो"}},
+     {"id":"ref","icon":"🔁","label":{"en":"Reflect and improve","hinglish":"Socho aur sudharo","hi":"सोचो और सुधारो"}}
+    ],
+    "rows": [["def","col"],["tst","ref"]],
+    "links": [{"from":"ref","to":"def","label":{"en":"start again, better","hinglish":"phir se, behtar","hi":"फिर से, बेहतर"}}]
+   },
+   "beats": [
+    {"narration":{"en":"\"Children in Classes 1 to 5 put peels in the dry bin at lunch.\" Clear and small.","hinglish":"\"Class 1 se 5 ke bachche lunch mein chhilke sookhe dibbe mein daalte hain.\" Saaf aur chhota.","hi":"\"कक्षा 1 से 5 के बच्चे लंच में छिलके सूखे डिब्बे में डालते हैं।\" साफ़ और छोटा।"},"focus":"def"},
+    {"narration":{"en":"Photos of real peels, wrappers and paper, in real light.","hinglish":"Asli chhilke, wrapper aur kaagaz ki photo, asli roshni mein.","hi":"असली छिलके, रैपर और काग़ज़ की फ़ोटो, असली रोशनी में।"},"focus":"col"},
+    {"narration":{"en":"Try it on photos it has never seen, and count the right ones.","hinglish":"Aisi photo par chalao jo usne dekhi nahi, aur sahi wali gino.","hi":"ऐसी फ़ोटो पर चलाओ जो उसने देखी नहीं, और सही वाली गिनो।"},"focus":"tst"},
+    {"narration":{"en":"It thinks a banana peel on newspaper is paper. So we need more photos like that.","hinglish":"Akhbaar par rakhe kele ke chhilke ko kaagaz samajhta hai. To waisi aur photo chahiye.","hi":"अख़बार पर रखे केले के छिलके को काग़ज़ समझता है। तो वैसी और फ़ोटो चाहिए।"},"focus":"ref"}
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {"en":"Split your photos before you teach.","hinglish":"Sikhane se pehle photo baant lo.","hi":"सिखाने से पहले फ़ोटो बाँट लो।"},
+   "visual": "diagram",
+   "narration": {"en":"The test photos stay in a closed envelope until the end.","hinglish":"Test wali photo ant tak band lifaafe mein.","hi":"जाँच वाली फ़ोटो अंत तक बंद लिफ़ाफ़े में।"},
+   "diagram": {
+    "parts": [
+     {"id":"all","icon":"🗂️","label":{"en":"100 photos","hinglish":"100 photo","hi":"100 फ़ोटो"}},
+     {"id":"tr","icon":"🧠","label":{"en":"80 to teach","hinglish":"80 sikhane ko","hi":"80 सिखाने को"}},
+     {"id":"te","icon":"✉️","label":{"en":"20 to test","hinglish":"20 test ko","hi":"20 जाँच को"}},
+     {"id":"sc","icon":"📊","label":{"en":"16 of 20 right","hinglish":"20 mein 16 sahi","hi":"20 में 16 सही"}}
+    ],
+    "rows": [["all"],["tr","te"],["sc"]]
+   },
+   "beats": [
+    {"narration":{"en":"These teach it. Mix every kind: wet, dry, bright, dark.","hinglish":"Inse seekhta hai. Har tarah milao: geela, sookha, tez roshni, kam roshni.","hi":"इनसे सीखता है। हर तरह मिलाओ: गीला, सूखा, तेज़ रोशनी, कम रोशनी।"},"focus":"tr"},
+    {"narration":{"en":"These are the exam. No peeking.","hinglish":"Yeh exam hai. Jhaankna mana.","hi":"यह परीक्षा है। झाँकना मना।"},"focus":"te"},
+    {"narration":{"en":"16 out of 20 is 80%. Now look closely at the 4 it got wrong.","hinglish":"20 mein 16 matlab 80%. Ab un 4 ko dhyaan se dekho jo galat hue.","hi":"20 में 16 मतलब 80%। अब उन 4 को ध्यान से देखो जो ग़लत हुए।"},"focus":"sc"}
+   ]
+  }
+ ],
+ "play": {
+  "lab": "idea-lab",
+  "config": {"mode":"project"},
+  "goal": {"en":"Put the six steps of the waste-sorting project in the right order.","hinglish":"Kachra-chhaantne wale project ke chhah step sahi order mein lagao.","hi":"कचरा-छाँटने वाले प्रोजेक्ट के छह कदम सही क्रम में लगाओ।"}
+ },
+ "understand": [
+  {
+   "heading": {"en":"First ask: do we need AI at all?","hinglish":"Pehle poochho: AI chahiye bhi?","hi":"पहले पूछो: AI चाहिए भी?"},
+   "body": {"en":"Two coloured bins with big pictures may solve most of this problem in one day, with no phone. Use AI when the answer depends on seeing, hearing or reading messy real things, and when a simple rule has failed. Saying \"we do not need AI here\" is a good result, not a failed project.","hinglish":"Badi picture wale do rang ke dibbe shayad ek din mein hi problem kaafi kam kar dein, bina phone ke. AI tab lagao jab jawab uljhi hui asli cheezon ko dekhne, sunne ya padhne par ho, aur simple rule fail ho chuka ho. \"Yahan AI nahi chahiye\" kehna achha nateeja hai, fail project nahi.","hi":"बड़ी तस्वीर वाले दो रंग के डिब्बे शायद एक दिन में ही समस्या काफ़ी कम कर दें, बिना फ़ोन के। AI तब लगाओ जब जवाब उलझी हुई असली चीज़ों को देखने, सुनने या पढ़ने पर हो, और सरल नियम फ़ेल हो चुका हो। \"यहाँ AI नहीं चाहिए\" कहना अच्छा नतीजा है, फ़ेल प्रोजेक्ट नहीं।"},
+   "analogy": {"en":"You do not call a crane to lift a school bag.","hinglish":"School bag uthane ke liye crane nahi bulate.","hi":"स्कूल बैग उठाने के लिए क्रेन नहीं बुलाते।"}
+  },
+  {
+   "heading": {"en":"Doing it with no code","hinglish":"Bina code ke karna","hi":"बिना कोड के करना"},
+   "body": {"en":"Tools such as Teachable Machine let you do all this in a browser: make two groups, add photos to each, press Train, then hold up something new. Use it with a teacher or parent. Take photos of things, not of faces. Write your result honestly: \"It was right 16 times out of 20, and it fails in poor light.\"","hinglish":"Teachable Machine jaise tool mein yeh sab browser mein ho jaata hai: do group banao, har ek mein photo daalo, Train dabao, phir koi nayi cheez dikhao. Teacher ya parent ke saath karo. Cheezon ki photo lo, chehron ki nahi. Nateeja imaandaari se likho: \"20 mein 16 baar sahi, aur kam roshni mein fail.\"","hi":"Teachable Machine जैसे टूल में यह सब ब्राउज़र में हो जाता है: दो ग्रुप बनाओ, हर एक में फ़ोटो डालो, Train दबाओ, फिर कोई नई चीज़ दिखाओ। शिक्षक या माता-पिता के साथ करो। चीज़ों की फ़ोटो लो, चेहरों की नहीं। नतीजा ईमानदारी से लिखो: \"20 में 16 बार सही, और कम रोशनी में फ़ेल।\""},
+   "realExample": {"en":"No computer? Play it on paper: one friend is the \"AI\", sees 10 labelled leaves, then must name 5 new ones.","hinglish":"Computer nahi hai? Kaagaz par khelo: ek dost \"AI\" bane, naam likhe 10 patte dekhe, phir 5 naye pehchaane.","hi":"कंप्यूटर नहीं है? काग़ज़ पर खेलो: एक दोस्त \"AI\" बने, नाम लिखे 10 पत्ते देखे, फिर 5 नए पहचाने।"}
+  }
+ ],
+ "try": {
+  "mission": {"en":"Plan your own project on one page: the problem in one line, which data and from where, how you will test it, and what could go wrong.","hinglish":"Ek page par apna project plan karo: ek line ki problem, kaun sa data aur kahan se, test kaise karoge, aur kya gadbad ho sakti hai.","hi":"एक पेज पर अपना प्रोजेक्ट प्लान करो: एक लाइन की समस्या, कौन सा डेटा और कहाँ से, जाँच कैसे करोगे, और क्या गड़बड़ हो सकती है।"},
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {"en":"Put the AI project cycle in order.","hinglish":"AI project cycle ko order mein lagao.","hi":"AI प्रोजेक्ट साइकिल को क्रम में लगाओ।"},
+    "options": [
+     {"en":"Test the AI tool","hinglish":"AI tool test karo","hi":"AI टूल जाँचो"},
+     {"en":"Collect data","hinglish":"Data lo","hi":"डेटा लो"},
+     {"en":"Reflect and improve","hinglish":"Socho aur sudharo","hi":"सोचो और सुधारो"},
+     {"en":"Define the problem","hinglish":"Problem tay karo","hi":"समस्या तय करो"}
+    ],
+    "answer": [3,1,0,2],
+    "explain": {"en":"Then you go round again, a little better each time.","hinglish":"Phir dobara ghoomo, har baar thoda behtar.","hi":"फिर दोबारा घूमो, हर बार थोड़ा बेहतर।"},
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {"en":"Which is the best problem statement?","hinglish":"Sabse achhi problem line kaun si hai?","hi":"सबसे अच्छी समस्या लाइन कौन सी है?"},
+    "options": [
+     {"en":"Use AI for waste","hinglish":"Kachre ke liye AI lagao","hi":"कचरे के लिए AI लगाओ"},
+     {"en":"At lunch, small children put peels in the dry bin","hinglish":"Lunch mein chhote bachche chhilke sookhe dibbe mein daalte hain","hi":"लंच में छोटे बच्चे छिलके सूखे डिब्बे में डालते हैं"},
+     {"en":"Waste is bad","hinglish":"Kachra kharaab hai","hi":"कचरा ख़राब है"}
+    ],
+    "answer": 1,
+    "explain": {"en":"It says who, when and what goes wrong.","hinglish":"Ismein kaun, kab aur kya gadbad, sab hai.","hi":"इसमें कौन, कब और क्या गड़बड़, सब है।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {"en":"The tool is right 18 times out of 20 new photos. What per cent is that?","hinglish":"Tool 20 nayi photo mein se 18 par sahi hai. Kitne per cent?","hi":"टूल 20 नई फ़ोटो में से 18 पर सही है। कितने प्रतिशत?"},
+    "answer": ["90","90%","90 %","90 percent","90 per cent"],
+    "explain": {"en":"18 ÷ 20 = 0.9, which is 90%.","hinglish":"18 ÷ 20 = 0.9, yaani 90%.","hi":"18 ÷ 20 = 0.9, यानी 90%।"},
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {"en":"It fails mostly on photos taken in the evening. What is the best fix?","hinglish":"Zyaadatar shaam ki photo par fail hota hai. Sabse achha sudhaar?","hi":"ज़्यादातर शाम की फ़ोटो पर फ़ेल होता है। सबसे अच्छा सुधार?"},
+    "options": [
+     {"en":"Add evening photos and teach it again","hinglish":"Shaam ki photo jodo aur phir sikhao","hi":"शाम की फ़ोटो जोड़ो और फिर सिखाओ"},
+     {"en":"Remove evening photos from the test","hinglish":"Test se shaam ki photo hata do","hi":"जाँच से शाम की फ़ोटो हटा दो"},
+     {"en":"Say it works and stop","hinglish":"Keh do chalta hai, aur bas","hi":"कह दो चलता है, और बस"}
+    ],
+    "answer": 0,
+    "explain": {"en":"Removing them only hides the problem.","hinglish":"Hataane se problem sirf chhupti hai.","hi":"हटाने से समस्या सिर्फ़ छिपती है।"},
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "lab-check",
+    "prompt": {"en":"Finish the activity in the lab.","hinglish":"Lab ki activity poori karo.","hi":"लैब की गतिविधि पूरी करो।"},
+    "answer": {"lab":"idea-lab","event":"mission:complete","mode":"project"},
+    "explain": {"en":"Do it once with your own hands and the idea stays with you.","hinglish":"Ek baar khud karke dekho, baat yaad reh jaati hai.","hi":"एक बार ख़ुद करके देखो, बात याद रह जाती है।"},
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {"title":"CBSE: Computational Thinking and AI curriculum, Class 8 AI (AI project lifecycle)","url":"https://cbseacademic.nic.in/ct-ai.html","licence":"fact reference"},
+  {"title":"Google: Teachable Machine","url":"https://teachablemachine.withgoogle.com/","licence":"fact reference"},
+  {"title":"NetCyberAI Tech & AI Lab: original lesson text","url":"","licence":"own work, CC BY 4.0"}
+ ]
+}
