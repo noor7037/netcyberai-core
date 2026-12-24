@@ -41,43 +41,71 @@
     return { targets: [...c.organisms.map((o) => 'org:' + o), 'org:*', 'clear'], events: [...c.organisms.map((o) => 'picked:' + o), ...RANKS.map((r) => 'met:' + r[0]), 'cleared'] };
   }
   const css = `
+.lin > * { flex: 0 0 auto; }
 .lin { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .lin-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .lin button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .lin button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; }
-.lin-grid { display: flex; flex-direction: column; gap: 4px; }
-.lin-line { display: grid; grid-template-columns: 84px 1fr 1fr; gap: 4px; align-items: stretch; font-size: 14px; }
-.lin-line > * { border-radius: 10px; padding: 6px 4px; text-align: center; background: #FFFDF9; border: 1.5px solid #E7E1D6; color: #1C1B1A; overflow-wrap: anywhere; }
-.lin-line > b { background: #F4EFE7; font-size: 13px; }
-.lin-line .same { background: #E4F3EA; border-color: #0F766E; } .lin-line .diff { background: #FBE6E3; border-color: #B42318; }
-.lin-line .first { outline: 3px solid #E8702A; }
-.lin-ladder { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
-.lin-ladder button { display: block; }
+.lin svg { width: 100%; max-width: 420px; align-self: center; height: auto; background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 18px; }
+.lin svg text { font: 700 13px var(--font-body, sans-serif); fill: #1C1B1A; }
+.lin svg .rung { cursor: pointer; }
+.lin svg .rung:focus-visible .plank { stroke: #E8702A; stroke-width: 4; }
+.lin-climber { transition: transform .9s ease-in-out; }
+.lin-bridge { stroke-dasharray: 320; animation: lin-grow .7s ease-out .8s both; }
+@keyframes lin-grow { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .lin-climber { transition: none; } .lin-bridge { animation: none; } }
 .lin-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--sunk); font-weight: 600; min-height: 44px; text-align: center; }`;
+  // y of the rung for rank i (0 = species, at the foot of the ladder)
+  const Y = (i) => 326 - i * 45;
+  const rail = (x) => `<path d="M${x} 24V350" stroke="#C2410C" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  const plank = (x1, x2, y, f, st) => `<rect class="plank" x="${x1}" y="${y - 14}" width="${x2 - x1}" height="30" rx="8" fill="${f}" stroke="${st}" stroke-width="2"/>`;
+  const txt = (x, y, s, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor || 'middle'}">${s}</text>`;
+  // A small drawn climber: head, body, arms holding the rung above, legs.
+  const climber = (x, i, colour) => `<g class="lin-climber" style="transform: translate(${x}px, ${Y(i)}px)"><circle cx="0" cy="-30" r="8" fill="#FBF1D3" stroke="${colour}" stroke-width="3"/><path d="M0 -22V-4M0 -18L-9 -27M0 -18L9 -27M0 -4L-7 12M0 -4L7 12" stroke="${colour}" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
+  const names = (j) => esc(j);
   function mount(root, c, api) {
     const t = (en, hi) => esc(api.t({ en, hi })), T = (x) => esc(api.t(x));
-    const S = { pick: [], rank: 0 };
+    const S = { pick: [], rank: 0, at: [0, 0] };
     let dead = false;
     const btn = (key, html, on) => `<button type="button" data-key="${key}" aria-pressed="${!!on}">${html}</button>`;
     function meetView() {
       const [a, b] = S.pick, m = b ? meet(a, b) : -1;
-      const cell = (id, i) => (id ? `<span class="${b ? (ORG[a].r[i] === ORG[b].r[i] ? 'same' : 'diff') + (i === m ? ' first' : '') : ''}">${esc(ORG[id].r[i])}</span>` : '<span>…</span>');
-      const note = !b ? t('Pick two organisms to compare their ladders.', 'दो जीव चुनो और उनकी सीढ़ियाँ मिलाओ।')
-        : m < 0 ? t('They share no category up to kingdom: one is a plant and one an animal.', 'जगत तक कोई श्रेणी साझा नहीं: एक पौधा है और एक जंतु।')
-          : t('Lowest category they share:', 'सबसे नीची साझा श्रेणी:') + ' ' + T(RANKS[m][1]) + ' (' + esc(ORG[a].r[m]) + ')';
+      const note = !b ? t('Pick two organisms. Each climbs its own ladder from species.', 'दो जीव चुनो। हर एक जाति से अपनी सीढ़ी चढ़ता है।')
+        : m < 0 ? t('The two ladders never join, even at kingdom: one is a plant and one an animal.', 'दोनों सीढ़ियाँ जगत पर भी नहीं मिलतीं: एक पौधा है और एक जंतु।')
+          : t('The ladders join first at:', 'सीढ़ियाँ पहली बार यहाँ मिलती हैं:') + ' ' + T(RANKS[m][1]) + ' (' + names(ORG[a].r[m]) + ')';
+      const ladder = (id, x) => [1, 2].map((k) => rail(x + (k === 1 ? -50 : 50))).join('') + txt(x, 374, id ? T(ORG[id].n) : (x < 180 ? '1' : '2'));
+      let rungs = '';
+      for (let i = 0; i < 7; i++) {
+        const shared = b && m >= 0 && i >= m;
+        if (shared) rungs += `<g>${i === m ? '<path class="lin-bridge" d="M26 ' + (Y(i) + 1) + 'H334" stroke="#0F766E" stroke-width="34" stroke-linecap="butt" fill="none"/>' : ''}${plank(26, 334, Y(i), '#E4F3EA', '#0F766E')}${txt(180, Y(i) + 6, names(ORG[a].r[i]))}</g>`;
+        else rungs += [[a, 70], [b, 290]].map(([id, x]) => plank(x - 48, x + 48, Y(i), id && b ? '#FBE6E3' : '#FFFDF9', id && b ? '#B42318' : '#E7E1D6') + (id ? `<text x="${x}" y="${Y(i) + 6}" text-anchor="middle" style="font-size:${names(ORG[id].r[i]).length > 14 ? 11 : 13}px">${names(ORG[id].r[i])}</text>` : '')).join('');
+      }
+      // rank names sit between the two ladders, above each pair of rungs
+      const ranks = RANKS.map((r, i) => txt(180, Y(i) + 6, i === 5 ? T(r[1]).split(' / ')[0] : T(r[1]))).join('');
+      const top = b ? (m < 0 ? 6 : m) : 0;
       return `<div class="lin-row" role="group" aria-label="${t('Organisms', 'जीव')}">${c.organisms.map((o) => btn('org:' + o, T(ORG[o].n), S.pick.includes(o))).join('')}<button type="button" data-key="clear">${t('Clear', 'साफ़ करो')}</button></div>
-        <div class="lin-grid"><div class="lin-line"><b>${t('Category', 'श्रेणी')}</b><span><strong>${a ? T(ORG[a].n) : '1'}</strong></span><span><strong>${b ? T(ORG[b].n) : '2'}</strong></span></div>
-        ${[6, 5, 4, 3, 2, 1, 0].map((i) => `<div class="lin-line"><b>${T(RANKS[i][1])}</b>${cell(a, i)}${cell(b, i)}</div>`).join('')}</div>
+        <svg viewBox="0 0 360 386" role="img" aria-label="${note}">${ladder(a, 70)}${ladder(b, 290)}${rungs}${b && m >= 0 ? RANKS.map((r, i) => (i < m ? txt(180, Y(i) + 6, T(r[1])) : txt(180, Y(i) - 18, T(r[1])))).join('') : ranks}${a ? climber(11, b ? top : 0, '#0369A1') : ''}${b ? climber(349, top, '#6D28D9') : ''}</svg>
         <p class="lin-note" aria-live="polite">${note}</p>`;
     }
     function climbView() {
-      const f = ORG[c.focus], i = S.rank, group = c.organisms.filter((o) => ORG[o].r[i] === f.r[i]);
-      return `<p class="lin-note">${t('Start:', 'शुरू:')} ${T(f.n)} (${esc(f.r[0])})</p>
-        <div class="lin-ladder" role="group" aria-label="${t('Ladder', 'सीढ़ी')}">${RANKS.map((r, j) => `<button type="button" data-key="rank:${r[0]}" aria-pressed="${j === i}" style="width:${52 + j * 8}%">${T(r[1])}: ${esc(f.r[j])}</button>`).join('')}</div>
-        <div class="lin-row" aria-live="polite">${c.organisms.map((o) => `<span style="padding:6px 10px;border-radius:12px;font-weight:700;color:#1C1B1A;border:2px solid ${group.includes(o) ? '#0F766E' : '#E7E1D6'};background:${group.includes(o) ? '#E4F3EA' : '#FFFDF9'};opacity:${group.includes(o) ? 1 : 0.55}">${group.includes(o) ? '✓ ' : ''}${T(ORG[o].n)}</span>`).join('')}</div>
-        <p class="lin-note">${t('Organisms from this set inside the taxon:', 'इस सेट के जीव इस वर्गक में:')} ${group.length} / ${c.organisms.length}</p>`;
+      const f = ORG[c.focus], i = S.rank, group = c.organisms.filter((o) => ORG[o].r[i] === f.r[i]), out = c.organisms.filter((o) => !group.includes(o));
+      const rungs = RANKS.map((r, j) => `<g class="rung" data-key="rank:${r[0]}" role="button" tabindex="0" aria-pressed="${j === i}" aria-label="${T(r[1])}: ${names(f.r[j])}"><rect x="30" y="${Y(j) - 22}" width="156" height="44" fill="transparent"/>${plank(34, 184, Y(j), j === i ? '#E4F3EA' : '#FBF1D3', j === i ? '#0F766E' : '#C2410C')}${txt(109, Y(j) - 1, T(r[1]))}${txt(109, Y(j) + 13, names(f.r[j]))}</g>`).join('');
+      // the taxon at this rung: a ring that holds every organism of the set sharing it, and grows as the child climbs
+      const h = 44 + group.length * 30, chips = group.map((o, k) => txt(285, 62 + k * 30, T(ORG[o].n))).join(''), rest = out.map((o, k) => `<g opacity=".55">${txt(285, h + 58 + k * 22, T(ORG[o].n))}</g>`).join('');
+      return `<p class="lin-note">${t('Tap a rung to climb', 'चढ़ने के लिए पायदान पर टैप करो')}: ${T(f.n)}</p>
+        <svg viewBox="0 0 360 386" role="group" aria-label="${t('Ladder', 'सीढ़ी')}">${rail(32)}${rail(186)}${rungs}${climber(16, i, '#0369A1')}
+        <rect x="222" y="34" width="126" height="${h}" rx="24" fill="#E4F3EA" stroke="#0F766E" stroke-width="3"/>${chips}${rest}
+        <path d="M188 ${Y(i)}C204 ${Y(i)} 206 52 222 52" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="6 5"/></svg>
+        <p class="lin-note" aria-live="polite">${t('Inside the ring at this rung:', 'इस पायदान पर घेरे के अंदर:')} ${group.length} / ${c.organisms.length}</p>`;
     }
-    const draw = () => { root.innerHTML = `<div class="lin">${c.mode === 'meet' ? meetView() : climbView()}</div>`; };
+    // The climbers are drawn at the foot first and then moved, so that the climb is seen.
+    const draw = () => {
+      root.innerHTML = `<div class="lin">${c.mode === 'meet' ? meetView() : climbView()}</div>`;
+      const movers = [...root.querySelectorAll('.lin-climber')], now = movers.map((g) => g.style.transform);
+      movers.forEach((g, k) => { if (S.at[k] != null) g.style.transform = g.style.transform.replace(/, [\d.]+px\)/, `, ${Y(S.at[k])}px)`); });
+      S.at = now.map((tr) => Math.round((326 - parseFloat(tr.split(',')[1])) / 45));
+      if (movers.length) { void root.offsetWidth; movers.forEach((g, k) => { g.style.transform = now[k]; }); }
+    };
     function act(k) {
       const [a, v] = k.split(':'), out = [];
       if (a === 'org') {
@@ -91,9 +119,10 @@
       draw(); out.forEach((e) => api.emit(e));
       const f = root.querySelector(`[data-key="${k}"]`); if (f) f.focus({ preventScroll: true });
     }
-    const click = (ev) => { const b = ev.target.closest('button[data-key]'); if (!b || dead) return; if (!api.allowed(b.dataset.key)) { api.nudge(b.dataset.key); return; } act(b.dataset.key); };
-    root.addEventListener('click', click); draw();
-    return { destroy() { dead = true; root.removeEventListener('click', click); root.innerHTML = ''; } };
+    const click = (ev) => { const b = ev.target.closest('[data-key]'); if (!b || dead) return; const k = b.getAttribute('data-key'); if (!api.allowed(k)) { api.nudge(k); return; } act(k); };
+    const press = (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('g[data-key]')) { ev.preventDefault(); click(ev); } };
+    root.addEventListener('click', click); root.addEventListener('keydown', press); draw();
+    return { destroy() { dead = true; root.removeEventListener('click', click); root.removeEventListener('keydown', press); root.innerHTML = ''; } };
   }
   NCA_T.register({
     id: 'lineage', css, validate, keys, mount, demo: { mode: 'meet', organisms: ['lion', 'tiger', 'cat', 'dog', 'human', 'housefly'] },

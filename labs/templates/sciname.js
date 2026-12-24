@@ -20,6 +20,7 @@
   }
   const keys = (c) => ({ targets: [...c.names.map((n) => 'name:' + n), 'word:genus', 'word:epithet', 'cap:1', 'cap:2', 'write:print', 'write:hand', 'italic', 'under:separate', 'under:joined', 'check', 'clear'], events: [...c.names.map((n) => 'picked:' + n), 'placed:genus', 'placed:epithet', 'capped', 'wrote:print', 'wrote:hand', 'styled', 'right:print', 'right:hand', 'wrong', 'cleared'] });
   const css = `
+.scn > * { flex: 0 0 auto; }
 .scn { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .scn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 .scn button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }

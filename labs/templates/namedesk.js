@@ -22,6 +22,7 @@
   }
   const keys = (c) => ({ targets: [...c.cases.map((x) => 'case:' + x), 'identify', 'code:icbn', 'code:iczn', 'name:own', 'name:taken', 'name:local', 'submit'], events: [...c.cases.map((x) => 'picked:' + x), 'identified', 'code:icbn', 'code:iczn', 'name:own', 'name:taken', 'name:local', 'accepted', 'refused:unidentified', 'refused:code', 'refused:used', 'refused:local', 'refused:empty'] });
   const css = `
+.nmd > * { flex: 0 0 auto; }
 .nmd { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .nmd-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .nmd button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }

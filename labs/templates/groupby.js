@@ -34,6 +34,7 @@
   const kindsWith = (c, ch) => [...new Set(c.organisms.filter((o) => ORG[o].f.includes(ch)).map((o) => ORG[o].kind))];
   const keys = (c) => ({ targets: c.characters.map((x) => 'char:' + x), events: [...c.characters.map((x) => 'grouped:' + x), 'one-kind', 'mixed', 'tried:all'] });
   const css = `
+.grb > * { flex: 0 0 auto; }
 .grb { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .grb-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .grb button { min-height: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
