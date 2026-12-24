@@ -1,0 +1,6663 @@
+{
+ "chapter_key": "u.c11.computer_science.kecs1.ch02",
+ "class": 11,
+ "subject_id": "computer_science",
+ "book": "kecs1",
+ "number": 2,
+ "title": {
+  "en": "Encoding Schemes and Number System",
+  "hi": "Encoding scheme और number system"
+ },
+ "big_idea": {
+  "en": "Everything typed into a computer becomes a number, and that number is held in bits. Standards fix which number means which character, and number bases let us write the same value in different ways.",
+  "hi": "कंप्यूटर में टाइप की हर चीज़ संख्या बनती है, और वह संख्या bit में रहती है। standard तय करते हैं कि कौन सी संख्या कौन सा अक्षर है, और आधार एक ही मान को अलग तरह से लिखने देते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Explain ASCII, ISCII and Unicode",
+   "hi": "ASCII, ISCII और Unicode समझा पाओगे"
+  },
+  {
+   "en": "Work with binary, octal, decimal and hexadecimal numbers",
+   "hi": "binary, octal, decimal और hexadecimal संख्याओं से काम कर पाओगे"
+  },
+  {
+   "en": "Convert whole numbers and fractions between the four bases",
+   "hi": "पूरी संख्या और भिन्न को चारों आधारों में बदल पाओगे"
+  }
+ ],
+ "minutes": 98,
+ "hook": {
+  "scene": {
+   "en": "Sameer presses one key, and a letter appears. Inside the computer only 0s and 1s exist.",
+   "hi": "समीर एक बटन दबाता है और अक्षर दिखता है। कंप्यूटर के अंदर सिर्फ़ 0 और 1 होते हैं।"
+  },
+  "question": {
+   "en": "How does a key become 0s and 1s, and how do people read them?",
+   "hi": "बटन 0 और 1 कैसे बनता है, और लोग उन्हें कैसे पढ़ते हैं?"
+  },
+  "answered_in": "t07"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Encoding and ASCII",
+    "hi": "Encoding और ASCII"
+   },
+   "short": {
+    "en": "ASCII",
+    "hi": "ASCII कोड"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Say what encoding is and why a standard is needed",
+     "hi": "बता पाओगे कि encoding क्या है और standard क्यों चाहिए"
+    },
+    {
+     "en": "Turn a word into ASCII codes and bits",
+     "hi": "किसी शब्द को ASCII code और bit में बदल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.1",
+    "2.1.1"
+   ],
+   "terms": [
+    {
+     "en": "Encoding",
+     "hi": "एन्कोडिंग",
+     "gloss": {
+      "en": "turning data into an equivalent code",
+      "hi": "डेटा को उसके बराबर code में बदलना"
+     }
+    },
+    {
+     "en": "ASCII",
+     "hi": "आस्की (ASCII)",
+     "gloss": {
+      "en": "a 7-bit code for English characters",
+      "hi": "अंग्रेज़ी के अक्षरों का 7-bit code"
+     }
+    },
+    {
+     "en": "Code value",
+     "hi": "code मान",
+     "gloss": {
+      "en": "the number given to a character",
+      "hi": "किसी अक्षर को दी गई संख्या"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Chapter 1: bits and bytes",
+      "hi": "पाठ 1: bit और byte"
+     },
+     "item": {
+      "id": "t01-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A computer understands which language directly?",
+       "hi": "कंप्यूटर सीधे कौन सी भाषा समझता है?"
+      },
+      "options": [
+       {
+        "en": "English words",
+        "hi": "अंग्रेज़ी के शब्द"
+       },
+       {
+        "en": "Decimal digits 0 to 9",
+        "hi": "decimal अंक 0 से 9"
+       },
+       {
+        "en": "Binary: 0s and 1s",
+        "hi": "Binary: 0 और 1"
+       },
+       {
+        "en": "Python directly",
+        "hi": "सीधे Python"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Words must be turned into bits first.",
+        "hi": "शब्दों को पहले bit में बदलना पड़ता है।"
+       },
+       {
+        "en": "Those are for people.",
+        "hi": "वे लोगों के लिए हैं।"
+       },
+       {
+        "en": "Its parts have two states.",
+        "hi": "उसके पुर्ज़ों की दो अवस्थाएँ होती हैं।"
+       },
+       {
+        "en": "Python needs a translator.",
+        "hi": "Python को translator चाहिए।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Zoya types the letter A. On the screen an A appears. Inside, there is nothing shaped like an A, only switches that are on or off.",
+      "hi": "ज़ोया अक्षर A टाइप करती है। स्क्रीन पर A दिखता है। अंदर A के आकार का कुछ नहीं है, बस चालू या बंद स्विच हैं।"
+     },
+     "question": {
+      "en": "How does a pattern of switches come to mean \"A\"?",
+      "hi": "स्विचों का pattern \"A\" का मतलब कैसे बन जाता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A code for every key",
+      "hi": "हर बटन का एक code"
+     },
+     "plain": {
+      "en": "Encoding means turning data into an equivalent code. Each key is mapped to a number, and the number is stored in binary.",
+      "hi": "Encoding का मतलब है डेटा को उसके बराबर code में बदलना। हर बटन एक संख्या से जुड़ा है, और वह संख्या binary में रखी जाती है।"
+     },
+     "body": [
+      {
+       "en": "Pressing A gives the code value 65, which is 1000001 in binary.",
+       "hi": "A दबाने पर code मान 65 मिलता है, जो binary में 1000001 है।"
+      },
+      {
+       "en": "The same key gives the same code on every make of keyboard, because everyone follows a standard.",
+       "hi": "हर कंपनी के कीबोर्ड पर वही बटन वही code देता है, क्योंकि सब एक standard मानते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a key to bits",
+      "hi": "बटन से bit तक"
+     },
+     "svg": "<svg viewBox=\"0 0 360 270\" xmlns=\"http://www.w3.org/2000/svg\"><style>.f1{stroke-dasharray:7 6;animation:f1 1s linear infinite}@keyframes f1{to{stroke-dashoffset:-26}}.a0{animation:a 4s 0.00s infinite}.a1{animation:a 4s 0.25s infinite}.a2{animation:a 4s 0.50s infinite}.a3{animation:a 4s 0.75s infinite}.a4{animation:a 4s 1.00s infinite}.a5{animation:a 4s 1.25s infinite}.a6{animation:a 4s 1.50s infinite}@keyframes a{0%{opacity:0}8%,100%{opacity:1}}.key{animation:kp 4s infinite}@keyframes kp{0%,6%{stroke-width:5}12%,100%{stroke-width:1.5}}</style><rect x=\"20\" y=\"24\" width=\"92\" height=\"92\" rx=\"12\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"30\" width=\"72\" height=\"72\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"key\"/><text x=\"66\" y=\"80\" font-size=\"42\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">A</text><text data-t=\"k\" x=\"66\" y=\"138\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M116 70H204\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"f1\"/><path d=\"M198 62l10 8l-10 8\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"214\" y=\"34\" width=\"126\" height=\"74\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text x=\"277\" y=\"82\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">65</text><text data-t=\"cv\" x=\"277\" y=\"138\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M277 146V168H180V184\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"f1\"/><rect x=\"96\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"a a0\"/><text x=\"106.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"120\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a a1\"/><text x=\"130.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"144\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a a2\"/><text x=\"154.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"168\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a a3\"/><text x=\"178.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"192\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a a4\"/><text x=\"202.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"216\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\" class=\"a a5\"/><text x=\"226.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"240\" y=\"190\" width=\"21\" height=\"28\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\" class=\"a a6\"/><text x=\"250.5\" y=\"210\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><text data-t=\"en\" x=\"180\" y=\"242\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"asc\" x=\"180\" y=\"264\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "k": {
+       "en": "key A",
+       "hi": "बटन A"
+      },
+      "cv": {
+       "en": "Code value",
+       "hi": "Code मान"
+      },
+      "en": {
+       "en": "Encoding: character to code",
+       "hi": "Encoding: अक्षर से code"
+      },
+      "asc": {
+       "en": "ASCII uses 7 bits",
+       "hi": "ASCII 7 bit लेता है"
+      }
+     },
+     "caption": {
+      "en": "Press A, get 65, store 1000001.",
+      "hi": "A दबाओ, 65 मिलता है, 1000001 रखा जाता है।"
+     },
+     "alt": {
+      "en": "A keyboard key A, an arrow to the number 65, and seven boxes holding 1000001.",
+      "hi": "कीबोर्ड का A बटन, तीर से संख्या 65, और 1000001 वाले सात खाने।"
+     },
+     "notice": [
+      {
+       "en": "The seven bits light up one after another.",
+       "hi": "सातों bit एक-एक करके जलते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-ascii",
+     "before": {
+      "en": "Before pressing small a, guess: will its code be bigger or smaller than capital A?",
+      "hi": "छोटा a दबाने से पहले सोचो: उसका code बड़े A से बड़ा होगा या छोटा?"
+     },
+     "after": {
+      "en": "Each key lit its own seven bulbs. Small a, 97, is 32 more than A, 65.",
+      "hi": "हर बटन ने अपने सात बल्ब जलाए। छोटा a, 97, बड़े A के 65 से 32 ज़्यादा है।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "ASCII",
+      "hi": "ASCII"
+     },
+     "plain": {
+      "en": "In the early 1960s computers could not talk to each other, because each stood for keys in its own way. ASCII was made to standardise the characters.",
+      "hi": "1960 के दशक की शुरुआत में कंप्यूटर आपस में बात नहीं कर पाते थे, क्योंकि हर एक बटनों को अपने ढंग से लिखता था। अक्षरों को एक-सा करने के लिए ASCII बना।"
+     },
+     "body": [
+      {
+       "en": "ASCII first used 7 bits, so it has 2⁷ = 128 different codes.",
+       "hi": "ASCII ने शुरू में 7 bit लिए, इसलिए इसमें 2⁷ = 128 अलग code हैं।"
+      },
+      {
+       "en": "Capital A is 65, small a is 97 and space is 32. The capitals and small letters run in order.",
+       "hi": "बड़ा A 65, छोटा a 97 और space 32 है। बड़े और छोटे अक्षर क्रम से चलते हैं।"
+      },
+      {
+       "en": "It covers only the English character set.",
+       "hi": "यह सिर्फ़ अंग्रेज़ी के अक्षर समेटता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Write the word DATA in ASCII and in 7-bit binary.",
+      "hi": "शब्द DATA को ASCII और 7-bit binary में लिखो।"
+     },
+     "steps": [
+      {
+       "en": "D is 68, A is 65, T is 84.",
+       "hi": "D 68, A 65, T 84 है।"
+      },
+      {
+       "en": "In 7 bits: D = 1000100, A = 1000001, T = 1010100.",
+       "hi": "7 bit में: D = 1000100, A = 1000001, T = 1010100।"
+      }
+     ],
+     "answer": {
+      "en": "DATA = 68 65 84 65 = 1000100 1000001 1010100 1000001.",
+      "hi": "DATA = 68 65 84 65 = 1000100 1000001 1010100 1000001।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write the codes for the word BAD.",
+       "hi": "शब्द BAD के code लिखो।"
+      },
+      "shown": [
+       {
+        "en": "B is 66, A is 65, D is 68.",
+        "hi": "B 66, A 65, D 68 है।"
+       }
+      ],
+      "item": {
+       "id": "t01-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So BAD is stored as",
+        "hi": "तो BAD रखा जाता है"
+       },
+       "options": [
+        {
+         "en": "66 65 68",
+         "hi": "66 65 68"
+        },
+        {
+         "en": "65 66 68",
+         "hi": "65 66 68"
+        },
+        {
+         "en": "98 97 100",
+         "hi": "98 97 100"
+        },
+        {
+         "en": "2 1 4",
+         "hi": "2 1 4"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "One code per letter, in order.",
+         "hi": "हर अक्षर का एक code, क्रम से।"
+        },
+        {
+         "en": "That is ABD: the order matters.",
+         "hi": "यह ABD है: क्रम मायने रखता है।"
+        },
+        {
+         "en": "Those are the small letters.",
+         "hi": "ये छोटे अक्षरों के code हैं।"
+        },
+        {
+         "en": "These are places in the alphabet, not ASCII codes.",
+         "hi": "ये वर्णमाला में जगह हैं, ASCII code नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t01-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "ASCII of C is 67. What is it in 7-bit binary?",
+       "hi": "C का ASCII 67 है। 7-bit binary में यह क्या है?"
+      },
+      "options": [
+       {
+        "en": "1100001",
+        "hi": "1100001"
+       },
+       {
+        "en": "1000001",
+        "hi": "1000001"
+       },
+       {
+        "en": "0100011",
+        "hi": "0100011"
+       },
+       {
+        "en": "1000011",
+        "hi": "1000011"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 97, small a.",
+        "hi": "यह 97 है, छोटा a।"
+       },
+       {
+        "en": "That is 65, A.",
+        "hi": "यह 65 है, A।"
+       },
+       {
+        "en": "That is 35, the sign #.",
+        "hi": "यह 35 है, # का निशान।"
+       },
+       {
+        "en": "64 + 2 + 1 = 67.",
+        "hi": "64 + 2 + 1 = 67।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Break 67 into 64 and what is left.",
+      "hi": "67 को 64 और बाक़ी में तोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"A and a are the same letter, so they have the same code.\"",
+      "hi": "\"A और a एक ही अक्षर है, तो code भी एक है।\""
+     },
+     "right": {
+      "en": "They have different codes: 65 and 97.",
+      "hi": "इनके code अलग हैं: 65 और 97।"
+     },
+     "why": {
+      "en": "The computer compares numbers, so \"Ram\" and \"ram\" are different texts to it.",
+      "hi": "कंप्यूटर संख्याएँ मिलाता है, इसलिए उसके लिए \"Ram\" और \"ram\" अलग टेक्स्ट हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Encoding turns characters into codes, stored in binary.",
+       "hi": "Encoding अक्षरों को code में बदलता है, जो binary में रखे जाते हैं।"
+      },
+      {
+       "en": "ASCII: 7 bits, 128 codes, English only.",
+       "hi": "ASCII: 7 bit, 128 code, सिर्फ़ अंग्रेज़ी।"
+      },
+      {
+       "en": "A = 65, a = 97, space = 32.",
+       "hi": "A = 65, a = 97, space = 32।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The key sends a standard number, 65, and the switches hold that number in binary. Everyone agrees that 65 means A.",
+      "hi": "बटन एक तय संख्या 65 भेजता है, और स्विच वही संख्या binary में रखते हैं। सब मानते हैं कि 65 यानी A।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t01-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Encoding is",
+       "hi": "Encoding है"
+      },
+      "options": [
+       {
+        "en": "deleting data safely",
+        "hi": "डेटा को सुरक्षित मिटाना"
+       },
+       {
+        "en": "turning data into an equivalent code",
+        "hi": "डेटा को बराबर code में बदलना"
+       },
+       {
+        "en": "copying data to a disk",
+        "hi": "डेटा को डिस्क पर कॉपी करना"
+       },
+       {
+        "en": "running a program",
+        "hi": "प्रोग्राम चलाना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is shredding.",
+        "hi": "वह shred करना है।"
+       },
+       {
+        "en": "That is the definition.",
+        "hi": "यही परिभाषा है।"
+       },
+       {
+        "en": "That is storing.",
+        "hi": "वह रखना है।"
+       },
+       {
+        "en": "That is execution.",
+        "hi": "वह execution है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The ASCII code of capital A is",
+       "hi": "बड़े A का ASCII code है"
+      },
+      "options": [
+       {
+        "en": "97",
+        "hi": "97"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "65",
+        "hi": "65"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is small a.",
+        "hi": "वह छोटा a है।"
+       },
+       {
+        "en": "That is space.",
+        "hi": "वह space है।"
+       },
+       {
+        "en": "A is 65.",
+        "hi": "A 65 है।"
+       },
+       {
+        "en": "That is the sign @.",
+        "hi": "वह @ का निशान है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why was a standard like ASCII needed?",
+       "hi": "ASCII जैसा standard क्यों चाहिए था?"
+      },
+      "options": [
+       {
+        "en": "Different computers stood for the same key in different ways",
+        "hi": "अलग कंप्यूटर एक ही बटन को अलग ढंग से लिखते थे"
+       },
+       {
+        "en": "Keyboards had no letters",
+        "hi": "कीबोर्ड पर अक्षर नहीं थे"
+       },
+       {
+        "en": "Binary had not been invented",
+        "hi": "binary बनी ही नहीं थी"
+       },
+       {
+        "en": "Disks were too small",
+        "hi": "डिस्क बहुत छोटी थीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "So they could not exchange text.",
+        "hi": "इसलिए वे टेक्स्ट नहीं बाँट पाते थे।"
+       },
+       {
+        "en": "They had letters.",
+        "hi": "अक्षर थे।"
+       },
+       {
+        "en": "Computers already used binary.",
+        "hi": "कंप्यूटर पहले से binary लेते थे।"
+       },
+       {
+        "en": "The problem was communication.",
+        "hi": "दिक़्क़त बात करने की थी।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many different codes can 7 bits make?",
+       "hi": "7 bit से कितने अलग code बनते हैं?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "127",
+        "hi": "127"
+       },
+       {
+        "en": "256",
+        "hi": "256"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two states multiply, they do not add to 14.",
+        "hi": "दो अवस्थाएँ गुणा होती हैं, 14 नहीं।"
+       },
+       {
+        "en": "127 is the largest number; with 0 there are 128.",
+        "hi": "127 सबसे बड़ी संख्या है; 0 मिलाकर 128।"
+       },
+       {
+        "en": "That needs 8 bits.",
+        "hi": "उसके लिए 8 bit चाहिए।"
+       },
+       {
+        "en": "2⁷ = 128.",
+        "hi": "2⁷ = 128।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which word is stored as 67 65 84? (A = 65)",
+       "hi": "कौन सा शब्द 67 65 84 के रूप में रखा है? (A = 65)"
+      },
+      "options": [
+       {
+        "en": "BAT",
+        "hi": "BAT"
+       },
+       {
+        "en": "CAT",
+        "hi": "CAT"
+       },
+       {
+        "en": "ACT",
+        "hi": "ACT"
+       },
+       {
+        "en": "CAR",
+        "hi": "CAR"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "B is 66.",
+        "hi": "B 66 है।"
+       },
+       {
+        "en": "C = 67, A = 65, T = 84.",
+        "hi": "C = 67, A = 65, T = 84।"
+       },
+       {
+        "en": "The order is 67 first.",
+        "hi": "क्रम में 67 पहले है।"
+       },
+       {
+        "en": "R is 82.",
+        "hi": "R 82 है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If A is 65, the code of E is",
+       "hi": "A का code 65 है, तो E का"
+      },
+      "options": [
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "101",
+        "hi": "101"
+       },
+       {
+        "en": "69",
+        "hi": "69"
+       },
+       {
+        "en": "68",
+        "hi": "68"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is F.",
+        "hi": "वह F है।"
+       },
+       {
+        "en": "That is small e.",
+        "hi": "वह छोटा e है।"
+       },
+       {
+        "en": "Letters run in order: 65, 66, 67, 68, 69.",
+        "hi": "अक्षर क्रम से: 65, 66, 67, 68, 69।"
+       },
+       {
+        "en": "That is D.",
+        "hi": "वह D है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A program says \"apple\" comes after \"Zebra\" when sorting by code. Why?",
+       "hi": "एक प्रोग्राम code से छाँटने पर \"apple\" को \"Zebra\" के बाद रखता है। क्यों?"
+      },
+      "options": [
+       {
+        "en": "Small letters have bigger codes than all capitals",
+        "hi": "छोटे अक्षरों के code सब बड़े अक्षरों से बड़े हैं"
+       },
+       {
+        "en": "The program cannot read a",
+        "hi": "प्रोग्राम a नहीं पढ़ पाता"
+       },
+       {
+        "en": "Z is the first letter in ASCII",
+        "hi": "ASCII में Z पहला अक्षर है"
+       },
+       {
+        "en": "Longer words always go last",
+        "hi": "लंबे शब्द हमेशा आख़िर में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "a is 97 while Z is 90.",
+        "hi": "a 97 है और Z 90।"
+       },
+       {
+        "en": "It can.",
+        "hi": "पढ़ पाता है।"
+       },
+       {
+        "en": "A comes before Z.",
+        "hi": "A, Z से पहले है।"
+       },
+       {
+        "en": "Order is decided letter by letter.",
+        "hi": "क्रम अक्षर-अक्षर से तय होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t01-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Can 7-bit ASCII store a Hindi letter?",
+       "hi": "क्या 7-bit ASCII हिंदी अक्षर रख सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes: every letter has some code below 128",
+        "hi": "हाँ: हर अक्षर का 128 से नीचे code है"
+       },
+       {
+        "en": "Yes: if the keyboard has Hindi keys",
+        "hi": "हाँ: अगर कीबोर्ड पर हिंदी बटन हों"
+       },
+       {
+        "en": "No: computers cannot show Hindi at all",
+        "hi": "नहीं: कंप्यूटर हिंदी दिखा ही नहीं सकते"
+       },
+       {
+        "en": "No: its codes cover the English character set only",
+        "hi": "नहीं: उसके code सिर्फ़ अंग्रेज़ी अक्षरों के हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All 128 are taken by English and controls.",
+        "hi": "128 code अंग्रेज़ी और control में लगे हैं।"
+       },
+       {
+        "en": "The keys do not add codes to ASCII.",
+        "hi": "बटन ASCII में code नहीं बढ़ाते।"
+       },
+       {
+        "en": "They can, with other encodings.",
+        "hi": "दूसरी encoding से दिखा सकते हैं।"
+       },
+       {
+        "en": "Other schemes were needed for Indian languages.",
+        "hi": "भारतीय भाषाओं को दूसरी स्कीम चाहिए।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "ISCII and Unicode",
+    "hi": "ISCII और Unicode"
+   },
+   "short": {
+    "en": "Unicode",
+    "hi": "Unicode कोड"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Say what ISCII added to ASCII",
+     "hi": "बता पाओगे कि ISCII ने ASCII में क्या जोड़ा"
+    },
+    {
+     "en": "Say why Unicode gives one number to every character",
+     "hi": "बता पाओगे कि Unicode हर अक्षर को एक ही संख्या क्यों देता है"
+    }
+   ],
+   "ncert": [
+    "2.1.2",
+    "2.1.3"
+   ],
+   "terms": [
+    {
+     "en": "ISCII",
+     "hi": "इस्की (ISCII)",
+     "gloss": {
+      "en": "an 8-bit code for Indian scripts",
+      "hi": "भारतीय लिपियों का 8-bit code"
+     }
+    },
+    {
+     "en": "Unicode",
+     "hi": "यूनिकोड",
+     "gloss": {
+      "en": "one number for every character of every written language",
+      "hi": "हर लिखित भाषा के हर अक्षर को एक संख्या"
+     }
+    },
+    {
+     "en": "UTF",
+     "hi": "यूटीएफ़ (UTF)",
+     "gloss": {
+      "en": "a way of storing Unicode numbers, such as UTF-8 or UTF-32",
+      "hi": "Unicode संख्याएँ रखने का तरीक़ा, जैसे UTF-8 या UTF-32"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 1: ASCII",
+      "hi": "टॉपिक 1: ASCII"
+     },
+     "item": {
+      "id": "t02-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "ASCII can encode the characters of",
+       "hi": "ASCII किस भाषा के अक्षर encode करता है"
+      },
+      "options": [
+       {
+        "en": "Hindi",
+        "hi": "हिंदी"
+       },
+       {
+        "en": "English",
+        "hi": "अंग्रेज़ी"
+       },
+       {
+        "en": "every language",
+        "hi": "हर भाषा"
+       },
+       {
+        "en": "only numbers",
+        "hi": "सिर्फ़ संख्याएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Hindi letters are not in it.",
+        "hi": "उसमें हिंदी अक्षर नहीं।"
+       },
+       {
+        "en": "Only that character set.",
+        "hi": "सिर्फ़ उसी के।"
+       },
+       {
+        "en": "That is the aim of Unicode.",
+        "hi": "वह Unicode का काम है।"
+       },
+       {
+        "en": "It has letters and signs too.",
+        "hi": "उसमें अक्षर और निशान भी हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Harpreet gets a message typed in Hindi on another computer. On her screen it is a row of meaningless signs.",
+      "hi": "हरप्रीत को दूसरे कंप्यूटर पर हिंदी में लिखा संदेश मिलता है। उसकी स्क्रीन पर बेमतलब निशानों की लाइन दिखती है।"
+     },
+     "question": {
+      "en": "The bits arrived correctly. So what went wrong?",
+      "hi": "bit तो सही पहुँचे। फिर गड़बड़ कहाँ हुई?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "ISCII for Indian scripts",
+      "hi": "भारतीय लिपियों के लिए ISCII"
+     },
+     "plain": {
+      "en": "ISCII was developed in India in the mid 1980s so that Indian languages could be used on computers.",
+      "hi": "1980 के दशक के बीच में भारत में ISCII बना ताकि कंप्यूटर पर भारतीय भाषाएँ चल सकें।"
+     },
+     "body": [
+      {
+       "en": "It is an 8-bit code, so it has 2⁸ = 256 codes.",
+       "hi": "यह 8-bit code है, इसलिए 2⁸ = 256 code हैं।"
+      },
+      {
+       "en": "It keeps all 128 ASCII codes and uses the other 128 for Indian characters. The aksharas sit in the upper region, 160 to 255.",
+       "hi": "इसमें ASCII के सारे 128 code वैसे ही हैं, बाक़ी 128 भारतीय अक्षरों के लिए। अक्षर ऊपरी हिस्से, 160 से 255, में हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same letter on every screen",
+      "hi": "हर screen पर वही अक्षर"
+     },
+     "svg": "<svg viewBox=\"0 0 360 290\" xmlns=\"http://www.w3.org/2000/svg\"><style>.f1{stroke-dasharray:7 6;animation:f1 1s linear infinite}@keyframes f1{to{stroke-dashoffset:-26}}.r{animation:r 3s infinite}@keyframes r{0%,35%{opacity:0}55%,100%{opacity:1}}</style><rect x=\"8\" y=\"30\" width=\"116\" height=\"84\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"c1\" x=\"66\" y=\"88\" font-size=\"44\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"236\" y=\"30\" width=\"116\" height=\"84\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text data-t=\"c2\" x=\"294\" y=\"88\" font-size=\"44\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\" class=\"r\"/><path d=\"M46 114h40l8 12H38zM274 114h40l8 12h-56z\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"132\" y=\"44\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><text x=\"180\" y=\"68\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0905</text><path d=\"M126 96C150 112 210 112 234 96\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"f1\"/><text data-t=\"u\" x=\"180\" y=\"24\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"a\" x=\"66\" y=\"148\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"b\" x=\"294\" y=\"148\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"i\" x=\"180\" y=\"164\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"w\" x=\"180\" y=\"188\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"s1\" x=\"40\" y=\"212\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><text data-t=\"s2\" x=\"40\" y=\"242\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><text data-t=\"s3\" x=\"40\" y=\"272\" font-size=\"13\" font-weight=\"600\" text-anchor=\"start\" fill=\"#1C1B1A\"/><rect x=\"206\" y=\"200\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect x=\"238\" y=\"200\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"g\"/><rect x=\"206\" y=\"230\" width=\"62\" height=\"18\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"260\" width=\"126\" height=\"18\" rx=\"3\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/></svg>",
+     "texts": {
+      "c1": {
+       "en": "अ",
+       "hi": "अ"
+      },
+      "c2": {
+       "en": "अ",
+       "hi": "अ"
+      },
+      "i": {
+       "en": "ISCII: 8 bits",
+       "hi": "ISCII: 8 bit का code"
+      },
+      "u": {
+       "en": "Unicode number in hex",
+       "hi": "Unicode संख्या, hex में"
+      },
+      "a": {
+       "en": "sender",
+       "hi": "भेजने वाला"
+      },
+      "b": {
+       "en": "receiver",
+       "hi": "पाने वाला"
+      },
+      "w": {
+       "en": "UTF: how much room one letter takes",
+       "hi": "UTF: एक अक्षर कितनी जगह लेता है"
+      },
+      "s1": {
+       "en": "UTF-8, अ: 3 bytes",
+       "hi": "UTF-8, अ: 3 byte"
+      },
+      "s2": {
+       "en": "UTF-16, अ: 2 bytes",
+       "hi": "UTF-16, अ: 2 byte"
+      },
+      "s3": {
+       "en": "UTF-32: 4 bytes",
+       "hi": "UTF-32: 4 byte लेता है"
+      }
+     },
+     "caption": {
+      "en": "Both computers use Unicode, so 0905 shows as अ on both.",
+      "hi": "दोनों कंप्यूटर Unicode लेते हैं, इसलिए 0905 दोनों पर अ दिखता है।"
+     },
+     "alt": {
+      "en": "Two monitors showing the letter अ with the number 0905 travelling between them, and bars for the bytes used by UTF-8, UTF-16 and UTF-32.",
+      "hi": "अ दिखाते दो मॉनिटर, बीच में 0905, और UTF-8, UTF-16, UTF-32 के byte की पट्टियाँ।"
+     },
+     "notice": [
+      {
+       "en": "The dashes carry the number across; the picture of the letter is made at the other end.",
+       "hi": "लकीरें संख्या ले जाती हैं; अक्षर की शक्ल दूसरी तरफ़ बनती है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-unicode",
+     "before": {
+      "en": "Guess how many bits the letter अ needs: 7, 8 or more?",
+      "hi": "अंदाज़ा लगाओ अक्षर अ को कितने bit चाहिए: 7, 8 या ज़्यादा?"
+     },
+     "after": {
+      "en": "अ is 2309, far beyond the 128 codes of ASCII or the 256 of an 8-bit code.",
+      "hi": "अ 2309 है, ASCII के 128 या 8-bit के 256 code से बहुत आगे।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Unicode: one number for every character",
+      "hi": "Unicode: हर अक्षर की एक संख्या"
+     },
+     "plain": {
+      "en": "There were many schemes that did not understand each other. Unicode gives every character of every written language its own number, on every device, system and program.",
+      "hi": "कई स्कीम थीं जो एक-दूसरे को नहीं समझती थीं। Unicode हर भाषा के हर अक्षर को अपनी एक संख्या देता है, हर डिवाइस, system और प्रोग्राम पर।"
+     },
+     "body": [
+      {
+       "en": "It contains ASCII: the English characters keep the same values.",
+       "hi": "इसमें ASCII शामिल है: अंग्रेज़ी अक्षरों के मान वही हैं।"
+      },
+      {
+       "en": "Unicode values are often written in hexadecimal: अ is 0905 and क is 0915.",
+       "hi": "Unicode मान अक्सर hexadecimal में लिखते हैं: अ 0905 है और क 0915।"
+      },
+      {
+       "en": "Common ways of storing them are UTF-8, UTF-16 and UTF-32. UTF-32 always takes more space for a character.",
+       "hi": "इन्हें रखने के आम तरीक़े UTF-8, UTF-16 और UTF-32 हैं। UTF-32 हर अक्षर पर ज़्यादा जगह लेता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "क has the Unicode value 0915 in hexadecimal. Write it in binary with 16 bits.",
+      "hi": "क का Unicode मान hexadecimal में 0915 है। इसे 16 bit binary में लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Write each hex digit as 4 bits: 0 = 0000, 9 = 1001.",
+       "hi": "हर hex अंक को 4 bit में लिखो: 0 = 0000, 9 = 1001।"
+      },
+      {
+       "en": "1 = 0001, 5 = 0101.",
+       "hi": "1 = 0001, 5 = 0101।"
+      }
+     ],
+     "answer": {
+      "en": "0915 = 0000 1001 0001 0101.",
+      "hi": "0915 = 0000 1001 0001 0101।"
+     },
+     "faded": {
+      "problem": {
+       "en": "अ is 0905. Write its last two hex digits in bits.",
+       "hi": "अ 0905 है। आख़िरी दो hex अंक bit में लिखो।"
+      },
+      "shown": [
+       {
+        "en": "The first two digits, 09, give 0000 1001.",
+        "hi": "पहले दो अंक 09 से 0000 1001 बनता है।"
+       }
+      ],
+      "item": {
+       "id": "t02-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The last two digits, 05, give",
+        "hi": "आख़िरी दो अंक 05 से बनता है"
+       },
+       "options": [
+        {
+         "en": "0000 1001",
+         "hi": "0000 1001"
+        },
+        {
+         "en": "0101 0000",
+         "hi": "0101 0000"
+        },
+        {
+         "en": "0000 0101",
+         "hi": "0000 0101"
+        },
+        {
+         "en": "0000 0011",
+         "hi": "0000 0011"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is 09.",
+         "hi": "यह 09 है।"
+        },
+        {
+         "en": "That is 50, the digits swapped.",
+         "hi": "यह 50 है, अंक उलटे।"
+        },
+        {
+         "en": "0 = 0000 and 5 = 0101.",
+         "hi": "0 = 0000 और 5 = 0101।"
+        },
+        {
+         "en": "That is 03.",
+         "hi": "यह 03 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t02-s3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does UTF-32 use more space than UTF-8 for English text?",
+       "hi": "अंग्रेज़ी टेक्स्ट के लिए UTF-32, UTF-8 से ज़्यादा जगह क्यों लेता है?"
+      },
+      "options": [
+       {
+        "en": "UTF-32 uses 4 bytes for every character",
+        "hi": "UTF-32 हर अक्षर पर 4 byte लेता है"
+       },
+       {
+        "en": "UTF-32 has more letters",
+        "hi": "UTF-32 में ज़्यादा अक्षर हैं"
+       },
+       {
+        "en": "UTF-32 stores pictures",
+        "hi": "UTF-32 तस्वीर रखता है"
+       },
+       {
+        "en": "UTF-8 drops some letters",
+        "hi": "UTF-8 कुछ अक्षर छोड़ देता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "UTF-8 needs only 1 byte for an English letter.",
+        "hi": "UTF-8 को अंग्रेज़ी अक्षर पर सिर्फ़ 1 byte चाहिए।"
+       },
+       {
+        "en": "All UTF forms cover the same Unicode characters.",
+        "hi": "सब UTF वही Unicode अक्षर रखते हैं।"
+       },
+       {
+        "en": "It stores numbers.",
+        "hi": "वह संख्याएँ रखता है।"
+       },
+       {
+        "en": "It can write every Unicode character.",
+        "hi": "वह हर Unicode अक्षर लिख सकता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think about the bytes used per character.",
+      "hi": "हर अक्षर पर कितने byte लगते हैं, सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"Unicode is just a font.\"",
+      "hi": "\"Unicode बस एक font है।\""
+     },
+     "right": {
+      "en": "Unicode gives numbers to characters. A font draws their shapes.",
+      "hi": "Unicode अक्षरों को संख्या देता है। font उनकी शक्ल बनाता है।"
+     },
+     "why": {
+      "en": "The same number can be drawn by many fonts.",
+      "hi": "एक ही संख्या कई font से बन सकती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "ISCII: 8-bit, keeps ASCII and adds Indian characters.",
+       "hi": "ISCII: 8-bit, ASCII रखकर भारतीय अक्षर जोड़ता है।"
+      },
+      {
+       "en": "Unicode: one number for every character of every language.",
+       "hi": "Unicode: हर भाषा के हर अक्षर की एक संख्या।"
+      },
+      {
+       "en": "UTF-8, UTF-16, UTF-32 are ways to store those numbers.",
+       "hi": "UTF-8, UTF-16, UTF-32 उन्हें रखने के तरीक़े हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The two computers read the same bits with different codes. With Unicode on both sides, each number means the same letter.",
+      "hi": "दोनों कंप्यूटरों ने वही bit अलग code से पढ़े। दोनों तरफ़ Unicode हो तो हर संख्या का मतलब वही अक्षर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t02-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "ISCII is a code of",
+       "hi": "ISCII कितने bit का code है"
+      },
+      "options": [
+       {
+        "en": "7 bits",
+        "hi": "7 bit के"
+       },
+       {
+        "en": "32 bits",
+        "hi": "32 bit के"
+       },
+       {
+        "en": "4 bits",
+        "hi": "4 bit के"
+       },
+       {
+        "en": "8 bits",
+        "hi": "8 bit के"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That was ASCII.",
+        "hi": "वह ASCII था।"
+       },
+       {
+        "en": "That is UTF-32.",
+        "hi": "वह UTF-32 है।"
+       },
+       {
+        "en": "Far too few.",
+        "hi": "बहुत कम।"
+       },
+       {
+        "en": "So 256 codes.",
+        "hi": "यानी 256 code।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "ISCII was developed in",
+       "hi": "ISCII कहाँ बना"
+      },
+      "options": [
+       {
+        "en": "the United States",
+        "hi": "अमेरिका"
+       },
+       {
+        "en": "India",
+        "hi": "भारत"
+       },
+       {
+        "en": "Japan",
+        "hi": "जापान"
+       },
+       {
+        "en": "England",
+        "hi": "इंग्लैंड"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It was made for Indian languages in India.",
+        "hi": "यह भारत में भारतीय भाषाओं के लिए बना।"
+       },
+       {
+        "en": "In the mid 1980s.",
+        "hi": "1980 के दशक के बीच में।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Unicode was developed to",
+       "hi": "Unicode किसलिए बना"
+      },
+      "options": [
+       {
+        "en": "replace binary with hexadecimal",
+        "hi": "binary की जगह hexadecimal लाने के लिए"
+       },
+       {
+        "en": "make keyboards cheaper",
+        "hi": "कीबोर्ड सस्ता करने के लिए"
+       },
+       {
+        "en": "include the characters of every written language",
+        "hi": "हर लिखित भाषा के अक्षर शामिल करने के लिए"
+       },
+       {
+        "en": "encrypt messages",
+        "hi": "संदेश छिपाने के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Hex is only a way to write it.",
+        "hi": "hex बस लिखने का तरीक़ा है।"
+       },
+       {
+        "en": "It is about codes.",
+        "hi": "यह code की बात है।"
+       },
+       {
+        "en": "One number each.",
+        "hi": "हर एक की एक संख्या।"
+       },
+       {
+        "en": "Encoding is not secrecy.",
+        "hi": "encoding गोपनीयता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The first codes of Unicode match",
+       "hi": "Unicode के पहले code किससे मिलते हैं"
+      },
+      "options": [
+       {
+        "en": "ASCII",
+        "hi": "ASCII से"
+       },
+       {
+        "en": "Morse code",
+        "hi": "मोर्स कोड"
+       },
+       {
+        "en": "the Devanagari order",
+        "hi": "देवनागरी क्रम"
+       },
+       {
+        "en": "page numbers",
+        "hi": "पेज नंबर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "So English text reads the same.",
+        "hi": "इसलिए अंग्रेज़ी टेक्स्ट वैसा ही पढ़ा जाता है।"
+       },
+       {
+        "en": "Unrelated.",
+        "hi": "उससे संबंध नहीं।"
+       },
+       {
+        "en": "Devanagari starts at 0900.",
+        "hi": "देवनागरी 0900 से शुरू है।"
+       },
+       {
+        "en": "Unrelated.",
+        "hi": "संबंध नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "क is 0915. The next letter ख, listed right after it, is",
+       "hi": "क 0915 है। ठीक बाद का अक्षर ख है"
+      },
+      "options": [
+       {
+        "en": "0925",
+        "hi": "0925"
+       },
+       {
+        "en": "1015",
+        "hi": "1015"
+       },
+       {
+        "en": "0914",
+        "hi": "0914"
+       },
+       {
+        "en": "0916",
+        "hi": "0916"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is ten steps of hex further.",
+        "hi": "यह काफ़ी आगे है।"
+       },
+       {
+        "en": "The first digits change only after many letters.",
+        "hi": "पहले अंक बहुत अक्षरों के बाद बदलते हैं।"
+       },
+       {
+        "en": "That comes before क.",
+        "hi": "यह क से पहले है।"
+       },
+       {
+        "en": "Devanagari letters are numbered in order.",
+        "hi": "देवनागरी अक्षर क्रम से गिने हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A text of 10 English letters in UTF-32 takes",
+       "hi": "10 अंग्रेज़ी अक्षर UTF-32 में लेंगे"
+      },
+      "options": [
+       {
+        "en": "10 bytes",
+        "hi": "10 byte जगह"
+       },
+       {
+        "en": "40 bytes",
+        "hi": "40 byte जगह"
+       },
+       {
+        "en": "20 bytes",
+        "hi": "20 byte जगह"
+       },
+       {
+        "en": "320 bytes",
+        "hi": "320 byte जगह"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is UTF-8.",
+        "hi": "वह UTF-8 है।"
+       },
+       {
+        "en": "10 × 4 = 40.",
+        "hi": "10 × 4 = 40।"
+       },
+       {
+        "en": "That is 2 bytes each.",
+        "hi": "यह 2 byte प्रति अक्षर है।"
+       },
+       {
+        "en": "320 is the number of bits.",
+        "hi": "320 bit की गिनती है।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A file typed with one scheme shows strange signs when opened with another. The reason is",
+       "hi": "एक स्कीम में लिखी फ़ाइल दूसरी से खोलने पर अजीब निशान दिखाती है। कारण"
+      },
+      "options": [
+       {
+        "en": "the bits changed on the way",
+        "hi": "रास्ते में bit बदल गए"
+       },
+       {
+        "en": "the screen is too small",
+        "hi": "screen छोटी है"
+       },
+       {
+        "en": "the same numbers stand for different characters in the two schemes",
+        "hi": "दोनों स्कीम में वही संख्या अलग अक्षर है"
+       },
+       {
+        "en": "the RAM is full",
+        "hi": "RAM भर गई है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The bits can be perfect.",
+        "hi": "bit सही भी हो सकते हैं।"
+       },
+       {
+        "en": "Size does not change letters.",
+        "hi": "साइज़ से अक्षर नहीं बदलते।"
+       },
+       {
+        "en": "So the bytes are read wrongly.",
+        "hi": "इसलिए byte ग़लत पढ़े जाते हैं।"
+       },
+       {
+        "en": "That would not rename letters.",
+        "hi": "उससे अक्षर नहीं बदलते।"
+       }
+      ]
+     },
+     {
+      "id": "t02-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which is best for a website in Hindi, Tamil and English together?",
+       "hi": "हिंदी, तमिल और अंग्रेज़ी वाली website के लिए सबसे अच्छा क्या है?"
+      },
+      "options": [
+       {
+        "en": "Unicode",
+        "hi": "यूनिकोड"
+       },
+       {
+        "en": "7-bit ASCII",
+        "hi": "सिर्फ़ 7-bit ASCII"
+       },
+       {
+        "en": "A different code for each paragraph",
+        "hi": "हर पैरा के लिए अलग code"
+       },
+       {
+        "en": "Octal numbers",
+        "hi": "octal संख्याएँ"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "One scheme holds all three scripts.",
+        "hi": "एक ही स्कीम में तीनों लिपियाँ।"
+       },
+       {
+        "en": "English only.",
+        "hi": "सिर्फ़ अंग्रेज़ी।"
+       },
+       {
+        "en": "Readers would see garbled text.",
+        "hi": "पढ़ने वालों को गड़बड़ टेक्स्ट दिखेगा।"
+       },
+       {
+        "en": "A number system is not an encoding scheme.",
+        "hi": "number system कोई encoding स्कीम नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Number systems and place value",
+    "hi": "Number system और स्थानीय मान"
+   },
+   "short": {
+    "en": "Bases",
+    "hi": "आधार"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Name the base and symbols of the four number systems",
+     "hi": "चारों number system का आधार और निशान बता पाओगे"
+    },
+    {
+     "en": "Work out a positional value",
+     "hi": "स्थानीय मान निकाल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.2",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5"
+   ],
+   "terms": [
+    {
+     "en": "Base",
+     "hi": "आधार (base)",
+     "gloss": {
+      "en": "how many different symbols a number system has",
+      "hi": "किसी प्रणाली में अलग निशानों की गिनती"
+     }
+    },
+    {
+     "en": "Binary",
+     "hi": "बाइनरी",
+     "gloss": {
+      "en": "base 2, digits 0 and 1",
+      "hi": "आधार 2, अंक 0 और 1"
+     }
+    },
+    {
+     "en": "Octal",
+     "hi": "ऑक्टल",
+     "gloss": {
+      "en": "base 8, digits 0 to 7",
+      "hi": "आधार 8, अंक 0 से 7"
+     }
+    },
+    {
+     "en": "Hexadecimal",
+     "hi": "हेक्साडेसिमल",
+     "gloss": {
+      "en": "base 16, digits 0 to 9 and A to F",
+      "hi": "आधार 16, अंक 0 से 9 और A से F"
+     }
+    },
+    {
+     "en": "Positional value",
+     "hi": "स्थानीय मान",
+     "gloss": {
+      "en": "the base raised to the position of a digit",
+      "hi": "आधार की घात, अंक की जगह के हिसाब से"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Chapter 1: units of memory",
+      "hi": "पाठ 1: मेमोरी की इकाइयाँ"
+     },
+     "item": {
+      "id": "t03-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "1 byte is how many bits?",
+       "hi": "1 byte कितने bit का है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "1024",
+        "hi": "1024"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a nibble.",
+        "hi": "वह nibble है।"
+       },
+       {
+        "en": "That is 2 bytes.",
+        "hi": "वह 2 byte है।"
+       },
+       {
+        "en": "That relates to KB.",
+        "hi": "वह KB वाली बात है।"
+       },
+       {
+        "en": "By definition.",
+        "hi": "परिभाषा से।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A memory address is 1100000011110001. Copying sixteen 0s and 1s by hand, Kabir gets one wrong. His friend writes the same address as C0F1.",
+      "hi": "एक मेमोरी address है 1100000011110001। सोलह 0-1 हाथ से उतारते हुए कबीर एक ग़लत कर देता है। उसकी दोस्त वही address C0F1 लिखती है।"
+     },
+     "question": {
+      "en": "How can four symbols say the same as sixteen?",
+      "hi": "चार निशान सोलह के बराबर कैसे कह सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four systems",
+      "hi": "चार प्रणालियाँ"
+     },
+     "plain": {
+      "en": "A number system is a way of writing numbers. Its base, or radix, is the count of symbols it uses.",
+      "hi": "Number system संख्या लिखने का तरीक़ा है। उसका आधार (base या radix) उसके निशानों की गिनती है।"
+     },
+     "body": [
+      {
+       "en": "Decimal: base 10, digits 0 to 9. Binary: base 2, digits 0 and 1, the ON and OFF of a transistor.",
+       "hi": "Decimal: आधार 10, अंक 0 से 9। Binary: आधार 2, अंक 0 और 1, transistor का ON और OFF।"
+      },
+      {
+       "en": "Octal: base 8, digits 0 to 7. Hexadecimal: base 16, symbols 0 to 9 then A to F, where A is 10 and F is 15.",
+       "hi": "Octal: आधार 8, अंक 0 से 7। Hexadecimal: आधार 16, निशान 0 से 9 फिर A से F, जहाँ A 10 और F 15 है।"
+      },
+      {
+       "en": "The base is written as a small number after the bracket, for example (70)₈ and (70)₁₀.",
+       "hi": "आधार bracket के बाद छोटे अंक में लिखते हैं, जैसे (70)₈ और (70)₁₀।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Weights of each place",
+      "hi": "हर जगह का भार"
+     },
+     "svg": "<svg viewBox=\"0 0 360 280\" xmlns=\"http://www.w3.org/2000/svg\"><style>.w{animation:w 4s infinite}.w1{animation-delay:.5s}.w3{animation-delay:1.5s}.w2{animation:none;opacity:.35}@keyframes w{10%{transform:translateY(-10px)}20%,100%{transform:translateY(0)}}</style><text data-t=\"t\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><path d=\"M20 130l8 -76h48l8 76z\" fill=\"#EFE9FB\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w w0\"/><circle cx=\"52\" cy=\"48\" r=\"7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"52\" y=\"122\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">8</text><text x=\"52\" y=\"150\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2³</text><text x=\"52\" y=\"182\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><path d=\"M106 130l8 -50h48l8 50z\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w w1\"/><circle cx=\"138\" cy=\"74\" r=\"7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"138\" y=\"122\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">4</text><text x=\"138\" y=\"150\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2²</text><text x=\"138\" y=\"182\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><path d=\"M192 130l8 -34h48l8 34z\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w w2\"/><circle cx=\"224\" cy=\"90\" r=\"7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"224\" y=\"122\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2</text><text x=\"224\" y=\"150\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2¹</text><text x=\"224\" y=\"182\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#B42318\">0</text><path d=\"M278 130l8 -22h48l8 22z\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w w3\"/><circle cx=\"310\" cy=\"102\" r=\"7\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><text x=\"310\" y=\"122\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><text x=\"310\" y=\"150\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2⁰</text><text x=\"310\" y=\"182\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><path d=\"M10 132H350\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"180\" y=\"214\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">8 + 4 + 0 + 1 = 13</text><text data-t=\"b\" x=\"180\" y=\"242\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"h\" x=\"180\" y=\"268\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Positional value: each place has a weight",
+       "hi": "स्थानीय मान: हर जगह का भार"
+      },
+      "b": {
+       "en": "Binary has Base 2, so weights double",
+       "hi": "Binary का Base 2 है, भार दोगुने होते हैं"
+      },
+      "h": {
+       "en": "Octal: base 8. Hexadecimal: base 16.",
+       "hi": "Octal: base 8. Hexadecimal: base 16. निशान गिनो।"
+      }
+     },
+     "caption": {
+      "en": "The binary number 1101 weighed: take the weight where the digit is 1.",
+      "hi": "binary 1101 का तौल: जहाँ अंक 1 है वहाँ का भार लो।"
+     },
+     "alt": {
+      "en": "Four weights of 8, 4, 2 and 1 above the digits 1, 1, 0, 1, adding to 13.",
+      "hi": "1, 1, 0, 1 अंकों के ऊपर 8, 4, 2, 1 के बाट, जोड़ 13।"
+     },
+     "notice": [
+      {
+       "en": "The weights lift one by one; the one above 0 is not counted.",
+       "hi": "बाट एक-एक करके उठते हैं; 0 वाला नहीं गिना जाता।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-weights",
+     "before": {
+      "en": "Which bulbs must be on to show 13? Decide before you tap.",
+      "hi": "13 दिखाने के लिए कौन से बल्ब जलेंगे? छूने से पहले तय करो।"
+     },
+     "after": {
+      "en": "Each bulb was worth double the one to its right, and the number was the sum of the lit ones.",
+      "hi": "हर बल्ब अपने दाएँ वाले से दोगुना था, और संख्या जलते बल्बों का जोड़ थी।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Position decides value",
+      "hi": "जगह से मान तय होता है"
+     },
+     "plain": {
+      "en": "In a positional system a symbol is worth the symbol times the base raised to its position.",
+      "hi": "स्थानीय प्रणाली में निशान का मान = निशान × आधार की घात (उसकी जगह)।"
+     },
+     "body": [
+      {
+       "en": "Positions count 0, 1, 2 from the right of the whole part, and -1, -2 after the point.",
+       "hi": "पूरे भाग में दाएँ से 0, 1, 2 और point के बाद -1, -2 गिनते हैं।"
+      },
+      {
+       "en": "In 237, the 2 is worth 2 × 10², the 3 is 3 × 10¹ and the 7 is 7 × 10⁰.",
+       "hi": "237 में 2 का मान 2 × 10², 3 का 3 × 10¹ और 7 का 7 × 10⁰ है।"
+      },
+      {
+       "en": "Octal and hexadecimal are used to write long binary numbers compactly, such as addresses and web colours: red is FF0000.",
+       "hi": "लंबी binary संख्या को छोटा लिखने के लिए octal और hexadecimal लेते हैं, जैसे address और web के रंग: लाल FF0000 है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the decimal value of 237.25 written by positions.",
+      "hi": "237.25 को स्थानीय मान से लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Whole part: 2 × 100 + 3 × 10 + 7 × 1.",
+       "hi": "पूरा भाग: 2 × 100 + 3 × 10 + 7 × 1।"
+      },
+      {
+       "en": "Fraction: 2 × 10⁻¹ + 5 × 10⁻².",
+       "hi": "भिन्न: 2 × 10⁻¹ + 5 × 10⁻²।"
+      }
+     ],
+     "answer": {
+      "en": "200 + 30 + 7 + 0.2 + 0.05 = 237.25.",
+      "hi": "200 + 30 + 7 + 0.2 + 0.05 = 237.25।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Write 45.6 by positions.",
+       "hi": "45.6 को स्थानीय मान से लिखो।"
+      },
+      "shown": [
+       {
+        "en": "Whole part: 4 × 10 + 5 × 1.",
+        "hi": "पूरा भाग: 4 × 10 + 5 × 1।"
+       }
+      ],
+      "item": {
+       "id": "t03-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The fraction part is",
+        "hi": "भिन्न वाला भाग है"
+       },
+       "options": [
+        {
+         "en": "6 × 10⁰",
+         "hi": "6 × 10⁰"
+        },
+        {
+         "en": "6 × 10⁻¹",
+         "hi": "6 × 10⁻¹"
+        },
+        {
+         "en": "6 × 10¹",
+         "hi": "6 × 10¹"
+        },
+        {
+         "en": "6 × 10⁻²",
+         "hi": "6 × 10⁻²"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Position 0 is the ones place.",
+         "hi": "जगह 0 इकाई की है।"
+        },
+        {
+         "en": "The first place after the point is -1.",
+         "hi": "point के बाद पहली जगह -1 है।"
+        },
+        {
+         "en": "That is sixty.",
+         "hi": "यह साठ है।"
+        },
+        {
+         "en": "That is the second place.",
+         "hi": "यह दूसरी जगह है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t03-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the positional value of the digit 5 in (500)₈?",
+       "hi": "(500)₈ में अंक 5 का स्थानीय मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "5 × 10² = 500",
+        "hi": "5 × 10² = 500"
+       },
+       {
+        "en": "5 × 8³ = 2560",
+        "hi": "5 × 8³ = 2560"
+       },
+       {
+        "en": "5 × 8² = 320",
+        "hi": "5 × 8² = 320"
+       },
+       {
+        "en": "5 × 8 = 40",
+        "hi": "5 × 8 = 40"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The base is 8, not 10.",
+        "hi": "आधार 8 है, 10 नहीं।"
+       },
+       {
+        "en": "Count positions from 0.",
+        "hi": "जगह 0 से गिनो।"
+       },
+       {
+        "en": "It sits in position 2 of base 8.",
+        "hi": "वह base 8 की जगह 2 पर है।"
+       },
+       {
+        "en": "That is position 1.",
+        "hi": "वह जगह 1 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Which position, counting from 0?",
+      "hi": "0 से गिनकर कौन सी जगह?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"Octal has the digits 0 to 8.\"",
+      "hi": "\"Octal में 0 से 8 तक अंक होते हैं।\""
+     },
+     "right": {
+      "en": "Octal has eight digits, 0 to 7.",
+      "hi": "Octal में आठ अंक हैं, 0 से 7।"
+     },
+     "why": {
+      "en": "A base never has a single digit equal to itself: 8 is written (10)₈.",
+      "hi": "किसी आधार में ख़ुद आधार का कोई एक अंक नहीं होता: 8 को (10)₈ लिखते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Base = number of symbols: 2, 8, 10, 16.",
+       "hi": "आधार = निशानों की गिनती: 2, 8, 10, 16।"
+      },
+      {
+       "en": "Value = digit × base^position.",
+       "hi": "मान = अंक × आधार की घात।"
+      },
+      {
+       "en": "Hexadecimal A to F stand for 10 to 15.",
+       "hi": "Hexadecimal में A से F यानी 10 से 15।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Each hex symbol stands for four bits, so sixteen bits shrink to four symbols: 1100 0000 1111 0001 is C0F1.",
+      "hi": "हर hex निशान चार bit के बराबर है, इसलिए सोलह bit चार निशान बन जाते हैं: 1100 0000 1111 0001 = C0F1।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t03-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The base of the hexadecimal system is",
+       "hi": "hexadecimal प्रणाली का आधार है"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "It has 16 symbols.",
+        "hi": "इसमें 16 निशान हैं।"
+       },
+       {
+        "en": "Hexa alone is six, but hexadecimal is sixteen.",
+        "hi": "hexadecimal का मतलब सोलह है।"
+       },
+       {
+        "en": "That is decimal.",
+        "hi": "वह decimal है।"
+       },
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In hexadecimal, C stands for",
+       "hi": "hexadecimal में C का मतलब"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "C is not its place in the alphabet here.",
+        "hi": "यहाँ वर्णमाला की जगह नहीं।"
+       },
+       {
+        "en": "That is D.",
+        "hi": "वह D है।"
+       },
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       },
+       {
+        "en": "A = 10, B = 11, C = 12.",
+        "hi": "A = 10, B = 11, C = 12।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is not a valid binary number?",
+       "hi": "कौन सी सही binary संख्या नहीं है?"
+      },
+      "options": [
+       {
+        "en": "1001",
+        "hi": "1001"
+       },
+       {
+        "en": "1021",
+        "hi": "1021"
+       },
+       {
+        "en": "0110",
+        "hi": "0110"
+       },
+       {
+        "en": "1111",
+        "hi": "1111"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only 0 and 1.",
+        "hi": "सिर्फ़ 0 और 1।"
+       },
+       {
+        "en": "2 is not a binary digit.",
+        "hi": "2 binary अंक नहीं।"
+       },
+       {
+        "en": "Only 0 and 1.",
+        "hi": "सिर्फ़ 0 और 1।"
+       },
+       {
+        "en": "Only 0 and 1.",
+        "hi": "सिर्फ़ 0 और 1।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do people use hexadecimal for memory addresses?",
+       "hi": "मेमोरी address के लिए hexadecimal क्यों?"
+      },
+      "options": [
+       {
+        "en": "The memory works in base 16 itself",
+        "hi": "मेमोरी ख़ुद base 16 में चलती है"
+       },
+       {
+        "en": "Decimal cannot write large numbers",
+        "hi": "decimal बड़ी संख्या नहीं लिख सकता"
+       },
+       {
+        "en": "It writes long binary numbers in a short form",
+        "hi": "वह लंबी binary संख्या को छोटा लिखता है"
+       },
+       {
+        "en": "It makes memory faster",
+        "hi": "इससे मेमोरी तेज़ होती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Inside it is still binary.",
+        "hi": "अंदर अब भी binary है।"
+       },
+       {
+        "en": "It can.",
+        "hi": "लिख सकता है।"
+       },
+       {
+        "en": "One hex symbol is 4 bits.",
+        "hi": "एक hex निशान 4 bit है।"
+       },
+       {
+        "en": "It is only a way of writing.",
+        "hi": "बस लिखने का तरीक़ा है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The positional value of the leftmost 1 in (1000)₂ is",
+       "hi": "(1000)₂ में बाएँ वाले 1 का स्थानीय मान"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "2³ = 8.",
+        "hi": "2³ = 8।"
+       },
+       {
+        "en": "That reads it as decimal.",
+        "hi": "यह decimal की तरह पढ़ना है।"
+       },
+       {
+        "en": "2⁴ would be position 4.",
+        "hi": "2⁴ जगह 4 होती।"
+       },
+       {
+        "en": "2 × 3 is not a power.",
+        "hi": "2 × 3 घात नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(10)₈ in decimal is",
+       "hi": "(10)₈ decimal में है"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That reads base 8 as base 10.",
+        "hi": "यह base 8 को base 10 पढ़ना है।"
+       },
+       {
+        "en": "That is binary 10.",
+        "hi": "वह binary 10 है।"
+       },
+       {
+        "en": "That is hex 10.",
+        "hi": "वह hex 10 है।"
+       },
+       {
+        "en": "1 × 8 + 0.",
+        "hi": "1 × 8 + 0।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "The colour code (FF, FF, 00) has red and green full and no blue. It is",
+       "hi": "रंग code (FF, FF, 00) में लाल और हरा पूरा, नीला शून्य है। यह है"
+      },
+      "options": [
+       {
+        "en": "white",
+        "hi": "सफ़ेद"
+       },
+       {
+        "en": "yellow",
+        "hi": "पीला"
+       },
+       {
+        "en": "black",
+        "hi": "काला"
+       },
+       {
+        "en": "grey",
+        "hi": "धूसर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "White needs FF for blue also.",
+        "hi": "सफ़ेद के लिए नीला भी FF चाहिए।"
+       },
+       {
+        "en": "Red with green light gives yellow.",
+        "hi": "लाल और हरी रोशनी से पीला बनता है।"
+       },
+       {
+        "en": "Black is 00, 00, 00.",
+        "hi": "काला 00, 00, 00 है।"
+       },
+       {
+        "en": "Grey is 80, 80, 80.",
+        "hi": "धूसर 80, 80, 80 है।"
+       }
+      ]
+     },
+     {
+      "id": "t03-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which number is the largest in value?",
+       "hi": "किस संख्या का मान सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "(100)₁₀",
+        "hi": "(100)₁₀"
+       },
+       {
+        "en": "(100)₈",
+        "hi": "(100)₈"
+       },
+       {
+        "en": "(100)₁₆",
+        "hi": "(100)₁₆"
+       },
+       {
+        "en": "(100)₂",
+        "hi": "(100)₂"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is 100.",
+        "hi": "यह 100 है।"
+       },
+       {
+        "en": "It is 64.",
+        "hi": "यह 64 है।"
+       },
+       {
+        "en": "It is 256.",
+        "hi": "यह 256 है।"
+       },
+       {
+        "en": "It is 4.",
+        "hi": "यह 4 है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Decimal to other bases",
+    "hi": "Decimal से दूसरे आधार में"
+   },
+   "short": {
+    "en": "Divide",
+    "hi": "भाग"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Convert a decimal number to binary, octal and hexadecimal by repeated division",
+     "hi": "बार-बार भाग देकर decimal को binary, octal और hexadecimal में बदल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.3",
+    "2.3.1"
+   ],
+   "terms": [
+    {
+     "en": "Remainder",
+     "hi": "शेष",
+     "gloss": {
+      "en": "what is left after a division",
+      "hi": "भाग के बाद जो बचे"
+     }
+    },
+    {
+     "en": "Quotient",
+     "hi": "भागफल",
+     "gloss": {
+      "en": "the result of a division",
+      "hi": "भाग का नतीजा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3: place value",
+      "hi": "टॉपिक 3: स्थानीय मान"
+     },
+     "item": {
+      "id": "t04-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The base of binary is",
+       "hi": "binary का आधार है"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Two digits.",
+        "hi": "दो अंक।"
+       },
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       },
+       {
+        "en": "A base of 1 gives no place value.",
+        "hi": "आधार 1 से स्थानीय मान नहीं बनता।"
+       },
+       {
+        "en": "That is hexadecimal.",
+        "hi": "वह hexadecimal है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Divya knows the code of A is 65. The computer stores 1000001.",
+      "hi": "दिव्या जानती है कि A का code 65 है। कंप्यूटर 1000001 रखता है।"
+     },
+     "question": {
+      "en": "How would you get 1000001 from 65 with only a pencil?",
+      "hi": "सिर्फ़ पेंसिल से 65 से 1000001 कैसे निकालोगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Divide, keep the remainder",
+      "hi": "भाग दो, शेष रखो"
+     },
+     "plain": {
+      "en": "To move a decimal number to base b, divide by b again and again and collect the remainders.",
+      "hi": "decimal संख्या को आधार b में लाने के लिए b से बार-बार भाग दो और शेष जमा करो।"
+     },
+     "body": [
+      {
+       "en": "Divide the number by the base and note the remainder.",
+       "hi": "संख्या को आधार से भाग दो और शेष लिखो।"
+      },
+      {
+       "en": "Divide the quotient again, until the quotient is 0.",
+       "hi": "भागफल को फिर भाग दो, जब तक भागफल 0 न हो।"
+      },
+      {
+       "en": "Write the remainders from bottom to top: the last remainder is the leftmost digit.",
+       "hi": "शेष नीचे से ऊपर लिखो: आख़िरी शेष सबसे बाएँ का अंक है।"
+      },
+      {
+       "en": "For hexadecimal, a remainder of 10 to 15 is written A to F.",
+       "hi": "hexadecimal में 10 से 15 शेष को A से F लिखते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Halving a heap of 13",
+      "hi": "13 की ढेरी आधी-आधी"
+     },
+     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\"><style>.f1{stroke-dasharray:7 6;animation:f1 1s linear infinite}@keyframes f1{to{stroke-dashoffset:-26}}.h0{animation:h 5s 0.00s infinite}.h1{animation:h 5s 1.00s infinite}.h2{animation:h 5s 2.00s infinite}.h3{animation:h 5s 3.00s infinite}@keyframes h{0%{opacity:0}8%,100%{opacity:1}}</style><text data-t=\"t\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><g class=\"h h0\"><circle cx=\"20\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"20\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M20 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"37\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M37 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"54\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"54\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M54 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"71\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"71\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M71 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"88\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"88\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M88 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"105\" cy=\"44\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"105\" cy=\"61\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M105 50v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"152\" cy=\"52\" r=\"7\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"222\" y=\"58\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">13 ÷ 2 = 6</text><text x=\"320\" y=\"58\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#C2410C\">1</text></g><g class=\"h h1\"><circle cx=\"20\" cy=\"96\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"20\" cy=\"113\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M20 102v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"96\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"37\" cy=\"113\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M37 102v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"54\" cy=\"96\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"54\" cy=\"113\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M54 102v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"152\" cy=\"104\" r=\"7\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"222\" y=\"110\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">6 ÷ 2 = 3</text><text x=\"320\" y=\"110\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#C2410C\">0</text></g><g class=\"h h2\"><circle cx=\"20\" cy=\"148\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><circle cx=\"20\" cy=\"165\" r=\"6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\"/><path d=\"M20 154v5\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"152\" cy=\"156\" r=\"7\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"222\" y=\"162\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">3 ÷ 2 = 1</text><text x=\"320\" y=\"162\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#C2410C\">1</text></g><g class=\"h h3\"><circle cx=\"152\" cy=\"208\" r=\"7\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"222\" y=\"214\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1 ÷ 2 = 0</text><text x=\"320\" y=\"214\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#C2410C\">1</text></g><path d=\"M344 214V46m-6 9l6 -9l6 9\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"f1\"/><text data-t=\"q\" x=\"62\" y=\"258\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"r\" x=\"290\" y=\"258\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"a\" x=\"180\" y=\"288\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Pair them up; the odd one is the remainder",
+       "hi": "जोड़े बनाओ; अकेला बचे वह शेष"
+      },
+      "q": {
+       "en": "pairs = Quotient",
+       "hi": "जोड़े = Quotient"
+      },
+      "r": {
+       "en": "left over: Remainder",
+       "hi": "बचा: Remainder"
+      },
+      "a": {
+       "en": "Read upwards: 13 = 1101 in binary",
+       "hi": "नीचे से पढ़ो: 13 = binary 1101"
+      }
+     },
+     "caption": {
+      "en": "Each division by 2 makes pairs and leaves 0 or 1 over.",
+      "hi": "2 से हर भाग जोड़े बनाता है और 0 या 1 बचाता है।"
+     },
+     "alt": {
+      "en": "Rows of dots paired up for 13, 6, 3 and 1, with the left-over dot giving each binary digit, read from bottom to top.",
+      "hi": "13, 6, 3, 1 के बिंदु जोड़ों में; बचा बिंदु हर binary अंक देता है, नीचे से ऊपर पढ़ो।"
+     },
+     "notice": [
+      {
+       "en": "The pairs of one row become the dots of the next row.",
+       "hi": "एक पंक्ति के जोड़े अगली पंक्ति के बिंदु बनते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-ladder",
+     "before": {
+      "en": "Guess: will 45 need more digits in base 2 or in base 16?",
+      "hi": "अंदाज़ा: 45 को base 2 में ज़्यादा अंक लगेंगे या base 16 में?"
+     },
+     "after": {
+      "en": "The ladder ran until the quotient was 0, and the remainders read upwards gave the number.",
+      "hi": "सीढ़ी भागफल 0 होने तक चली, और नीचे से पढ़े शेष से संख्या बनी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Convert (122)₁₀ to hexadecimal.",
+      "hi": "(122)₁₀ को hexadecimal में बदलो।"
+     },
+     "steps": [
+      {
+       "en": "122 ÷ 16 = 7, remainder 10, written A.",
+       "hi": "122 ÷ 16 = 7, शेष 10, इसे A लिखते हैं।"
+      },
+      {
+       "en": "7 ÷ 16 = 0, remainder 7.",
+       "hi": "7 ÷ 16 = 0, शेष 7।"
+      },
+      {
+       "en": "Read from bottom to top.",
+       "hi": "नीचे से ऊपर पढ़ो।"
+      }
+     ],
+     "answer": {
+      "en": "(122)₁₀ = (7A)₁₆.",
+      "hi": "(122)₁₀ = (7A)₁₆।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Convert (100)₁₀ to octal.",
+       "hi": "(100)₁₀ को octal में बदलो।"
+      },
+      "shown": [
+       {
+        "en": "100 ÷ 8 = 12 remainder 4. 12 ÷ 8 = 1 remainder 4.",
+        "hi": "100 ÷ 8 = 12 शेष 4। 12 ÷ 8 = 1 शेष 4।"
+       }
+      ],
+      "item": {
+       "id": "t04-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "1 ÷ 8 = 0 remainder 1. So the answer is",
+        "hi": "1 ÷ 8 = 0 शेष 1। तो जवाब है"
+       },
+       "options": [
+        {
+         "en": "(441)₈",
+         "hi": "(441)₈"
+        },
+        {
+         "en": "(124)₈",
+         "hi": "(124)₈"
+        },
+        {
+         "en": "(64)₈",
+         "hi": "(64)₈"
+        },
+        {
+         "en": "(144)₈",
+         "hi": "(144)₈"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That reads them from top to bottom.",
+         "hi": "यह ऊपर से पढ़ना है।"
+        },
+        {
+         "en": "The quotient 12 is not a digit.",
+         "hi": "भागफल 12 अंक नहीं।"
+        },
+        {
+         "en": "64 is the hexadecimal form.",
+         "hi": "64 तो hexadecimal रूप है।"
+        },
+        {
+         "en": "Read the remainders upwards: 1, 4, 4.",
+         "hi": "शेष नीचे से पढ़ो: 1, 4, 4।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t04-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (45)₁₀ in binary?",
+       "hi": "(45)₁₀ binary में क्या है?"
+      },
+      "options": [
+       {
+        "en": "101111",
+        "hi": "101111"
+       },
+       {
+        "en": "101101",
+        "hi": "101101"
+       },
+       {
+        "en": "110101",
+        "hi": "110101"
+       },
+       {
+        "en": "100101",
+        "hi": "100101"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 47.",
+        "hi": "यह 47 है।"
+       },
+       {
+        "en": "32 + 8 + 4 + 1 = 45.",
+        "hi": "32 + 8 + 4 + 1 = 45।"
+       },
+       {
+        "en": "That is 53.",
+        "hi": "यह 53 है।"
+       },
+       {
+        "en": "That is 37.",
+        "hi": "यह 37 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Divide by 2 and read upwards.",
+      "hi": "2 से भाग दो और नीचे से पढ़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"Write the remainders in the order you get them.\"",
+      "hi": "\"शेष उसी क्रम में लिखो जिसमें मिले।\""
+     },
+     "right": {
+      "en": "Write them in reverse: bottom to top.",
+      "hi": "उलटे क्रम में लिखो: नीचे से ऊपर।"
+     },
+     "why": {
+      "en": "The first remainder is the ones digit, the rightmost.",
+      "hi": "पहला शेष इकाई का अंक है, सबसे दाएँ।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Divide by the base until the quotient is 0.",
+       "hi": "भागफल 0 होने तक आधार से भाग दो।"
+      },
+      {
+       "en": "Read remainders from bottom to top.",
+       "hi": "शेष नीचे से ऊपर पढ़ो।"
+      },
+      {
+       "en": "10 to 15 become A to F.",
+       "hi": "10 से 15, A से F बनते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Divide 65 by 2 again and again, and read the remainders upwards: 1000001.",
+      "hi": "65 को 2 से बार-बार भाग दो, और शेष नीचे से पढ़ो: 1000001।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t04-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In repeated division we stop when the",
+       "hi": "बार-बार भाग में हम तब रुकते हैं जब"
+      },
+      "options": [
+       {
+        "en": "remainder is 0",
+        "hi": "शेष 0 हो"
+       },
+       {
+        "en": "quotient is 1",
+        "hi": "भागफल 1 हो"
+       },
+       {
+        "en": "quotient is 0",
+        "hi": "भागफल 0 हो"
+       },
+       {
+        "en": "number is even",
+        "hi": "संख्या सम हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A remainder of 0 can come in the middle.",
+        "hi": "शेष 0 बीच में भी आता है।"
+       },
+       {
+        "en": "The 1 must still be divided.",
+        "hi": "1 को भी भाग देना है।"
+       },
+       {
+        "en": "Nothing is left to divide.",
+        "hi": "भाग देने को कुछ नहीं बचता।"
+       },
+       {
+        "en": "Evenness does not decide.",
+        "hi": "सम होने से तय नहीं होता।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(10)₁₀ in binary is",
+       "hi": "(10)₁₀ binary में है"
+      },
+      "options": [
+       {
+        "en": "1010",
+        "hi": "1010"
+       },
+       {
+        "en": "0101",
+        "hi": "0101"
+       },
+       {
+        "en": "1001",
+        "hi": "1001"
+       },
+       {
+        "en": "1100",
+        "hi": "1100"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 + 2 = 10.",
+        "hi": "8 + 2 = 10।"
+       },
+       {
+        "en": "That is 5: the order is reversed.",
+        "hi": "यह 5 है: क्रम उलटा।"
+       },
+       {
+        "en": "That is 9.",
+        "hi": "यह 9 है।"
+       },
+       {
+        "en": "That is 12.",
+        "hi": "यह 12 है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(65)₁₀ in octal is",
+       "hi": "(65)₁₀ octal में है"
+      },
+      "options": [
+       {
+        "en": "81",
+        "hi": "81"
+       },
+       {
+        "en": "110",
+        "hi": "110"
+       },
+       {
+        "en": "41",
+        "hi": "41"
+       },
+       {
+        "en": "101",
+        "hi": "101"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 is not an octal digit.",
+        "hi": "8 octal अंक नहीं।"
+       },
+       {
+        "en": "That is 72.",
+        "hi": "यह 72 है।"
+       },
+       {
+        "en": "That is hex.",
+        "hi": "यह hex है।"
+       },
+       {
+        "en": "64 + 1 = 65.",
+        "hi": "64 + 1 = 65।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(200)₁₀ in hexadecimal is",
+       "hi": "(200)₁₀ hexadecimal में है"
+      },
+      "options": [
+       {
+        "en": "8C",
+        "hi": "8C"
+       },
+       {
+        "en": "C8",
+        "hi": "C8"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       },
+       {
+        "en": "D0",
+        "hi": "D0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 140: order reversed.",
+        "hi": "यह 140 है: क्रम उलटा।"
+       },
+       {
+        "en": "12 × 16 + 8 = 200.",
+        "hi": "12 × 16 + 8 = 200।"
+       },
+       {
+        "en": "That writes 12 as two digits.",
+        "hi": "यह 12 को दो अंकों में लिखना है।"
+       },
+       {
+        "en": "That is 208.",
+        "hi": "यह 208 है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do hex remainders 10 to 15 get letters?",
+       "hi": "hex में 10 से 15 शेष को अक्षर क्यों?"
+      },
+      "options": [
+       {
+        "en": "Numbers above 9 do not exist",
+        "hi": "9 से ऊपर संख्या नहीं होती"
+       },
+       {
+        "en": "Letters are stored faster",
+        "hi": "अक्षर तेज़ी से रखे जाते हैं"
+       },
+       {
+        "en": "Each position must hold one symbol",
+        "hi": "हर जगह पर एक ही निशान होना चाहिए"
+       },
+       {
+        "en": "ASCII needs them",
+        "hi": "ASCII को चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They do.",
+        "hi": "होती है।"
+       },
+       {
+        "en": "Speed is not the reason.",
+        "hi": "वजह रफ़्तार नहीं।"
+       },
+       {
+        "en": "Writing 10 would take two places.",
+        "hi": "10 लिखने में दो जगह लगतीं।"
+       },
+       {
+        "en": "This is about number bases.",
+        "hi": "यह आधार की बात है।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A student gets 100110 for 25. What went wrong?",
+       "hi": "एक छात्र को 25 का 100110 मिलता है। क्या ग़लत हुआ?"
+      },
+      "options": [
+       {
+        "en": "The answer is 38, so the division has a slip: 25 is 11001",
+        "hi": "यह 38 है, भाग में चूक है: 25 = 11001"
+       },
+       {
+        "en": "Nothing: it is correct",
+        "hi": "कुछ नहीं: सही है"
+       },
+       {
+        "en": "He should have divided by 10",
+        "hi": "उसे 10 से भाग देना था"
+       },
+       {
+        "en": "Binary cannot hold odd numbers",
+        "hi": "binary में विषम संख्या नहीं होती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "32 + 4 + 2 = 38.",
+        "hi": "32 + 4 + 2 = 38।"
+       },
+       {
+        "en": "Check by adding weights: 38.",
+        "hi": "भार जोड़कर देखो: 38।"
+       },
+       {
+        "en": "For binary divide by 2.",
+        "hi": "binary के लिए 2 से।"
+       },
+       {
+        "en": "It can: the last digit is 1.",
+        "hi": "होती है: आख़िरी अंक 1।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(58)₁₀ in binary is",
+       "hi": "(58)₁₀ binary में है"
+      },
+      "options": [
+       {
+        "en": "010111",
+        "hi": "010111"
+       },
+       {
+        "en": "111100",
+        "hi": "111100"
+       },
+       {
+        "en": "110010",
+        "hi": "110010"
+       },
+       {
+        "en": "111010",
+        "hi": "111010"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Read upwards, not downwards.",
+        "hi": "नीचे से ऊपर पढ़ो।"
+       },
+       {
+        "en": "That is 60.",
+        "hi": "यह 60 है।"
+       },
+       {
+        "en": "That is 50.",
+        "hi": "यह 50 है।"
+       },
+       {
+        "en": "32 + 16 + 8 + 2 = 58.",
+        "hi": "32 + 16 + 8 + 2 = 58।"
+       }
+      ]
+     },
+     {
+      "id": "t04-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which base gives the shortest way to write 255?",
+       "hi": "255 को सबसे छोटा किस आधार में लिखते हैं?"
+      },
+      "options": [
+       {
+        "en": "Octal: 377",
+        "hi": "Octal में 377"
+       },
+       {
+        "en": "Hexadecimal: FF",
+        "hi": "Hexadecimal में FF"
+       },
+       {
+        "en": "Decimal: 255",
+        "hi": "Decimal में 255"
+       },
+       {
+        "en": "Binary: 11111111",
+        "hi": "Binary में 11111111"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Three symbols.",
+        "hi": "तीन निशान।"
+       },
+       {
+        "en": "Two symbols only.",
+        "hi": "सिर्फ़ दो निशान।"
+       },
+       {
+        "en": "Three symbols.",
+        "hi": "तीन निशान।"
+       },
+       {
+        "en": "Eight symbols.",
+        "hi": "आठ निशान।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Other bases to decimal",
+    "hi": "दूसरे आधार से decimal में"
+   },
+   "short": {
+    "en": "Add weights",
+    "hi": "भार जोड़ो"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Convert binary, octal and hexadecimal numbers to decimal",
+     "hi": "binary, octal और hexadecimal संख्या को decimal में बदल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.3.2"
+   ],
+   "terms": [
+    {
+     "en": "Position number",
+     "hi": "स्थान संख्या",
+     "gloss": {
+      "en": "the count of a digit’s place, starting at 0",
+      "hi": "अंक की जगह की गिनती, 0 से शुरू"
+     }
+    },
+    {
+     "en": "Positional value",
+     "hi": "स्थानीय मान",
+     "gloss": {
+      "en": "base raised to the position number",
+      "hi": "आधार की घात, स्थान संख्या के बराबर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 4: division",
+      "hi": "टॉपिक 4: भाग"
+     },
+     "item": {
+      "id": "t05-s1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(5)₁₀ in binary is",
+       "hi": "(5)₁₀ binary में है"
+      },
+      "options": [
+       {
+        "en": "110",
+        "hi": "110"
+       },
+       {
+        "en": "011",
+        "hi": "011"
+       },
+       {
+        "en": "101",
+        "hi": "101"
+       },
+       {
+        "en": "111",
+        "hi": "111"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 6.",
+        "hi": "यह 6 है।"
+       },
+       {
+        "en": "That is 3.",
+        "hi": "यह 3 है।"
+       },
+       {
+        "en": "4 + 1.",
+        "hi": "4 + 1।"
+       },
+       {
+        "en": "That is 7.",
+        "hi": "यह 7 है।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A network card shows a value 3A5 in hexadecimal. Imran wants to know it in everyday numbers.",
+      "hi": "एक network card पर hexadecimal में 3A5 दिखता है। इमरान इसे रोज़ की संख्या में जानना चाहता है।"
+     },
+     "question": {
+      "en": "How much is 3A5?",
+      "hi": "3A5 कितना है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply and add",
+      "hi": "गुणा करो और जोड़ो"
+     },
+     "plain": {
+      "en": "Give each digit its position number, find the positional value, multiply and add.",
+      "hi": "हर अंक को स्थान संख्या दो, स्थानीय मान निकालो, गुणा करो और जोड़ो।"
+     },
+     "body": [
+      {
+       "en": "Step 1: number the positions from the right, starting at 0.",
+       "hi": "Step 1: दाएँ से 0 से शुरू करके जगहें गिनो।"
+      },
+      {
+       "en": "Step 2: the positional value is the base raised to that position.",
+       "hi": "Step 2: स्थानीय मान आधार की वही घात है।"
+      },
+      {
+       "en": "Step 3: multiply each digit by its positional value. Use 10 to 15 for A to F.",
+       "hi": "Step 3: हर अंक को उसके स्थानीय मान से गुणा करो। A से F के लिए 10 से 15 लो।"
+      },
+      {
+       "en": "Step 4: add the results.",
+       "hi": "Step 4: सब जोड़ दो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three wheels of a meter",
+      "hi": "meter के तीन पहिए"
+     },
+     "svg": "<svg viewBox=\"0 0 360 290\" xmlns=\"http://www.w3.org/2000/svg\"><style>.f1{stroke-dasharray:7 6;animation:f1 1s linear infinite}@keyframes f1{to{stroke-dashoffset:-26}}.n0{animation:n 5s 0.00s infinite}.n1{animation:n 5s 1.00s infinite}.n2{animation:n 5s 2.00s infinite}@keyframes n{0%{opacity:0}8%,100%{opacity:1}}</style><text data-t=\"t\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><circle cx=\"62\" cy=\"92\" r=\"48\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"3\"/><circle cx=\"62\" cy=\"92\" r=\"34\" fill=\"#E3EEF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"62\" y=\"104\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">3</text><g class=\"n n0\"><path d=\"M62 44v-10m-6 0h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"164\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">× 256</text><text x=\"62\" y=\"204\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\">768</text></g><circle cx=\"180\" cy=\"92\" r=\"48\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"92\" r=\"34\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"180\" y=\"104\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">A</text><g class=\"n n1\"><path d=\"M180 44v-10m-6 0h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"180\" y=\"164\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">× 16</text><text x=\"180\" y=\"204\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\">160</text></g><circle cx=\"298\" cy=\"92\" r=\"48\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"3\"/><circle cx=\"298\" cy=\"92\" r=\"34\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"298\" y=\"104\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">5</text><g class=\"n n2\"><path d=\"M298 44v-10m-6 0h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"298\" y=\"164\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">× 1</text><text x=\"298\" y=\"204\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0F766E\">5</text></g><path d=\"M62 214V232H298V214M180 214V252\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"f1\"/><text x=\"180\" y=\"278\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">933</text><text data-t=\"d\" x=\"62\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"a\" x=\"298\" y=\"250\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "t": {
+       "en": "Positional value: Position number decides",
+       "hi": "स्थानीय मान: स्थान संख्या तय करती है"
+      },
+      "d": {
+       "en": "A means 10",
+       "hi": "A यानी 10"
+      },
+      "a": {
+       "en": "add them",
+       "hi": "सब जोड़ो"
+      }
+     },
+     "caption": {
+      "en": "(3A5)₁₆ = 3 × 256 + 10 × 16 + 5 = 933.",
+      "hi": "(3A5)₁₆ = 3 × 256 + 10 × 16 + 5 = 933।"
+     },
+     "alt": {
+      "en": "Three dials showing 3, A and 5, each multiplied by 256, 16 and 1 and added to 933.",
+      "hi": "3, A, 5 वाले तीन dial, 256, 16, 1 से गुणा होकर 933 में जुड़ते।"
+     },
+     "notice": [
+      {
+       "en": "Each wheel is worth sixteen of the wheel to its right.",
+       "hi": "हर पहिया अपने दाएँ वाले के सोलह के बराबर है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-decode",
+     "before": {
+      "en": "Guess the decimal value of hex 1F before you light it.",
+      "hi": "hex 1F का decimal मान जलाने से पहले अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "With the bulbs in groups of 4, each group is one hex digit, and adding the weights gives the decimal value.",
+      "hi": "4 के समूह में हर समूह एक hex अंक है, और भार जोड़ने से decimal मान मिलता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Convert (257)₈ to decimal.",
+      "hi": "(257)₈ को decimal में बदलो।"
+     },
+     "steps": [
+      {
+       "en": "Positions of 2, 5, 7 are 2, 1, 0.",
+       "hi": "2, 5, 7 की जगहें 2, 1, 0 हैं।"
+      },
+      {
+       "en": "Positional values: 64, 8, 1.",
+       "hi": "स्थानीय मान: 64, 8, 1।"
+      },
+      {
+       "en": "2 × 64 + 5 × 8 + 7 × 1 = 128 + 40 + 7.",
+       "hi": "2 × 64 + 5 × 8 + 7 × 1 = 128 + 40 + 7।"
+      }
+     ],
+     "answer": {
+      "en": "(257)₈ = 175.",
+      "hi": "(257)₈ = 175।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Convert (1101)₂ to decimal.",
+       "hi": "(1101)₂ को decimal में बदलो।"
+      },
+      "shown": [
+       {
+        "en": "Positional values are 8, 4, 2, 1.",
+        "hi": "स्थानीय मान 8, 4, 2, 1 हैं।"
+       }
+      ],
+      "item": {
+       "id": "t05-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The sum is",
+        "hi": "जोड़ है"
+       },
+       "options": [
+        {
+         "en": "13",
+         "hi": "13"
+        },
+        {
+         "en": "11",
+         "hi": "11"
+        },
+        {
+         "en": "15",
+         "hi": "15"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "8 + 4 + 0 + 1.",
+         "hi": "8 + 4 + 0 + 1।"
+        },
+        {
+         "en": "That is 1011.",
+         "hi": "यह 1011 है।"
+        },
+        {
+         "en": "That would be 1111.",
+         "hi": "वह 1111 होता।"
+        },
+        {
+         "en": "Counting the 1s is not the value.",
+         "hi": "1 गिनना मान नहीं है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t05-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (2D)₁₆ in decimal?",
+       "hi": "(2D)₁₆ decimal में क्या है?"
+      },
+      "options": [
+       {
+        "en": "213",
+        "hi": "213"
+       },
+       {
+        "en": "33",
+        "hi": "33"
+       },
+       {
+        "en": "210",
+        "hi": "210"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "D is 13 in one place, not two digits.",
+        "hi": "D एक जगह पर 13 है।"
+       },
+       {
+        "en": "D is 13, not 1.",
+        "hi": "D 13 है।"
+       },
+       {
+        "en": "The base is 16, and 2 is in position 1.",
+        "hi": "आधार 16 है और 2 जगह 1 पर है।"
+       },
+       {
+        "en": "2 × 16 + 13.",
+        "hi": "2 × 16 + 13।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "What is D as a number?",
+      "hi": "D कितना होता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"The leftmost digit is at position 1.\"",
+      "hi": "\"सबसे बाएँ का अंक जगह 1 पर है।\""
+     },
+     "right": {
+      "en": "Positions start at 0 on the right.",
+      "hi": "जगहें दाएँ से 0 से शुरू होती हैं।"
+     },
+     "why": {
+      "en": "In 3A5 the 3 is at position 2, worth 16² = 256.",
+      "hi": "3A5 में 3 जगह 2 पर है, भार 16² = 256।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Digit × base^position, then add.",
+       "hi": "अंक × आधार की घात, फिर जोड़ो।"
+      },
+      {
+       "en": "A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.",
+       "hi": "A = 10, B = 11, C = 12, D = 13, E = 14, F = 15।"
+      },
+      {
+       "en": "Positions start at 0.",
+       "hi": "जगहें 0 से शुरू।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "3 × 256 + 10 × 16 + 5 × 1 = 933.",
+      "hi": "3 × 256 + 10 × 16 + 5 × 1 = 933।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t05-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The position number of the rightmost whole digit is",
+       "hi": "पूरे भाग के सबसे दाएँ अंक की स्थान संख्या"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "-1",
+        "hi": "-1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the next place.",
+        "hi": "वह अगली जगह है।"
+       },
+       {
+        "en": "Counting starts at 0.",
+        "hi": "गिनती 0 से।"
+       },
+       {
+        "en": "That is not a position here.",
+        "hi": "यह जगह नहीं।"
+       },
+       {
+        "en": "That is after the point.",
+        "hi": "वह point के बाद है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(1010)₂ in decimal is",
+       "hi": "(1010)₂ decimal में है"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "1010",
+        "hi": "1010"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 0101.",
+        "hi": "यह 0101 है।"
+       },
+       {
+        "en": "That is 1100.",
+        "hi": "यह 1100 है।"
+       },
+       {
+        "en": "8 + 2.",
+        "hi": "8 + 2।"
+       },
+       {
+        "en": "It is not decimal.",
+        "hi": "यह decimal नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(55)₈ in decimal is",
+       "hi": "(55)₈ decimal में है"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "85",
+        "hi": "85"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "5 × 8 + 5.",
+        "hi": "5 × 8 + 5।"
+       },
+       {
+        "en": "Base 8 is not base 10.",
+        "hi": "base 8, base 10 नहीं।"
+       },
+       {
+        "en": "The ones digit 5 must be added.",
+        "hi": "इकाई का 5 जोड़ो।"
+       },
+       {
+        "en": "That uses base 16.",
+        "hi": "यह base 16 से है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(1F)₁₆ in decimal is",
+       "hi": "(1F)₁₆ decimal में है"
+      },
+      "options": [
+       {
+        "en": "115",
+        "hi": "115"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "F is 15 in one place.",
+        "hi": "F एक जगह पर 15 है।"
+       },
+       {
+        "en": "F was left out.",
+        "hi": "F छूट गया।"
+       },
+       {
+        "en": "The base is 16, not 10.",
+        "hi": "आधार 16 है।"
+       },
+       {
+        "en": "16 + 15.",
+        "hi": "16 + 15।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(144)₈ is",
+       "hi": "(144)₈ है"
+      },
+      "options": [
+       {
+        "en": "144",
+        "hi": "144"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "324",
+        "hi": "324"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That ignores the base.",
+        "hi": "आधार भूल गए।"
+       },
+       {
+        "en": "64 + 32 + 4.",
+        "hi": "64 + 32 + 4।"
+       },
+       {
+        "en": "That is (144)₁₆.",
+        "hi": "वह (144)₁₆ है।"
+       },
+       {
+        "en": "The last 4 was left out.",
+        "hi": "आख़िरी 4 छूट गया।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the positional value of the third digit from the right in base 16?",
+       "hi": "base 16 में दाएँ से तीसरे अंक का स्थानीय मान?"
+      },
+      "options": [
+       {
+        "en": "4096",
+        "hi": "4096"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "256",
+        "hi": "256"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is position 3.",
+        "hi": "वह जगह 3 है।"
+       },
+       {
+        "en": "16 × 3 is not a power.",
+        "hi": "16 × 3 घात नहीं।"
+       },
+       {
+        "en": "Position 2: 16².",
+        "hi": "जगह 2: 16²।"
+       },
+       {
+        "en": "That is position 1.",
+        "hi": "वह जगह 1 है।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which two are equal?",
+       "hi": "कौन से दो बराबर हैं?"
+      },
+      "options": [
+       {
+        "en": "(11)₁₆ and (21)₈",
+        "hi": "(11)₁₆ और (21)₈"
+       },
+       {
+        "en": "(11)₁₆ and (11)₈",
+        "hi": "(11)₁₆ और (11)₈"
+       },
+       {
+        "en": "(10)₂ and (10)₁₀",
+        "hi": "(10)₂ और (10)₁₀"
+       },
+       {
+        "en": "(F)₁₆ and (16)₁₀",
+        "hi": "(F)₁₆ और (16)₁₀"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both are 17.",
+        "hi": "दोनों 17।"
+       },
+       {
+        "en": "17 and 9.",
+        "hi": "17 और 9।"
+       },
+       {
+        "en": "2 and 10.",
+        "hi": "2 और 10।"
+       },
+       {
+        "en": "15 and 16.",
+        "hi": "15 और 16।"
+       }
+      ]
+     },
+     {
+      "id": "t05-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "A student reads (12)₈ as twelve. Is that right?",
+       "hi": "एक छात्र (12)₈ को बारह पढ़ता है। क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: digits mean the same in all bases",
+        "hi": "हाँ: अंक हर आधार में एक ही मतलब रखते हैं"
+       },
+       {
+        "en": "No: it is 96",
+        "hi": "नहीं: यह 96 है"
+       },
+       {
+        "en": "No: (12)₈ is not a valid number",
+        "hi": "नहीं: (12)₈ सही संख्या नहीं"
+       },
+       {
+        "en": "No: it is 1 × 8 + 2 = 10",
+        "hi": "नहीं: यह 1 × 8 + 2 = 10 है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Places do not.",
+        "hi": "जगहों का भार बदलता है।"
+       },
+       {
+        "en": "Digits are added, not multiplied together.",
+        "hi": "अंक जोड़ते हैं।"
+       },
+       {
+        "en": "Both digits are below 8.",
+        "hi": "दोनों अंक 8 से कम हैं।"
+       },
+       {
+        "en": "The base changes the value.",
+        "hi": "आधार से मान बदलता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Binary, octal and hexadecimal",
+    "hi": "Binary, octal और hexadecimal"
+   },
+   "short": {
+    "en": "Grouping",
+    "hi": "समूह"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Convert between binary and octal or hexadecimal by grouping bits",
+     "hi": "bit के समूह बनाकर binary और octal या hexadecimal में बदल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.3.3"
+   ],
+   "terms": [
+    {
+     "en": "Grouping",
+     "hi": "समूह बनाना",
+     "gloss": {
+      "en": "splitting bits into sets of 3 or 4 from the right",
+      "hi": "दाएँ से bit को 3 या 4 के सेट में बाँटना"
+     }
+    },
+    {
+     "en": "Leading zero",
+     "hi": "आगे का 0",
+     "gloss": {
+      "en": "a 0 added on the left to complete a group",
+      "hi": "समूह पूरा करने को बाएँ जोड़ा 0"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3: bases",
+      "hi": "टॉपिक 3: आधार"
+     },
+     "item": {
+      "id": "t06-s1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many bits can write every octal digit 0 to 7?",
+       "hi": "octal के हर अंक 0 से 7 को कितने bit में लिख सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives 16 patterns.",
+        "hi": "उससे 16 pattern।"
+       },
+       {
+        "en": "2³ = 8 patterns.",
+        "hi": "2³ = 8 pattern।"
+       },
+       {
+        "en": "Only 4 patterns.",
+        "hi": "सिर्फ़ 4 pattern।"
+       },
+       {
+        "en": "Far more than needed.",
+        "hi": "ज़रूरत से बहुत ज़्यादा।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Farida has to write (10101100)₂ in hexadecimal. Her friend does it in three seconds, without dividing.",
+      "hi": "फ़रीदा को (10101100)₂ hexadecimal में लिखना है। उसकी दोस्त बिना भाग दिए तीन सेकंड में लिख देती है।"
+     },
+     "question": {
+      "en": "What is her shortcut?",
+      "hi": "उसका छोटा रास्ता क्या है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Three bits, one octal digit",
+      "hi": "तीन bit, एक octal अंक"
+     },
+     "plain": {
+      "en": "Since 8 = 2³, one octal digit is exactly three bits.",
+      "hi": "8 = 2³, इसलिए एक octal अंक ठीक तीन bit है।"
+     },
+     "body": [
+      {
+       "en": "Binary to octal: group the bits in threes from the right and write each group as a digit.",
+       "hi": "Binary से octal: दाएँ से तीन-तीन के समूह बनाओ और हर समूह का अंक लिखो।"
+      },
+      {
+       "en": "If the last group on the left is short, add 0s in front of it.",
+       "hi": "अगर बाएँ का आख़िरी समूह छोटा है, तो आगे 0 जोड़ो।"
+      },
+      {
+       "en": "Octal to binary: replace each digit with its 3 bits.",
+       "hi": "Octal से binary: हर अंक की जगह उसके 3 bit लिखो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Scissors cut the bit strip",
+      "hi": "bit की पट्टी काटना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\"><style>.cut{animation:cut 2s infinite}@keyframes cut{50%{transform:translateY(5px)}}.g0{animation:g 5s 0.00s infinite}.g1{animation:g 5s 1.00s infinite}@keyframes g{0%{opacity:0}8%,100%{opacity:1}}.k0{animation:k 5s 0.00s infinite}.k1{animation:k 5s 0.60s infinite}.k2{animation:k 5s 1.20s infinite}@keyframes k{0%{opacity:0}8%,100%{opacity:1}}</style><text data-t=\"t\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"12\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"30\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"54\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"72\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"96\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"114\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"138\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"156\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"180\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"198\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"222\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"240\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"264\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"282\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"306\" y=\"36\" width=\"36\" height=\"40\" rx=\"4\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><text x=\"324\" y=\"63\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><path d=\"M177 30v54\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"cut\"/><circle cx=\"171\" cy=\"94\" r=\"6\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" class=\"cut\"/><circle cx=\"183\" cy=\"94\" r=\"6\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" class=\"cut\"/><text data-t=\"h\" x=\"180\" y=\"126\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><g class=\"g g0\"><path d=\"M14 134h158m-79 0v18\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"93\" y=\"176\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">A</text></g><g class=\"g g1\"><path d=\"M188 134h158m-79 0v18\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"267\" y=\"176\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">C</text></g><text data-t=\"o\" x=\"180\" y=\"214\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"12\" y=\"228\" width=\"78\" height=\"30\" rx=\"4\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\" class=\"k k0\"/><text x=\"51\" y=\"249\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">10</text><text x=\"51\" y=\"286\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">2</text><rect x=\"96\" y=\"228\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"k k1\"/><text x=\"156\" y=\"249\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">101</text><text x=\"156\" y=\"286\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">5</text><rect x=\"222\" y=\"228\" width=\"120\" height=\"30\" rx=\"4\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.5\" class=\"k k2\"/><text x=\"282\" y=\"249\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">100</text><text x=\"282\" y=\"286\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">4</text></svg>",
+     "texts": {
+      "t": {
+       "en": "Grouping: cut from the right",
+       "hi": "Grouping: दाएँ से काटो"
+      },
+      "h": {
+       "en": "fours give hex: AC",
+       "hi": "चार-चार से hex: AC"
+      },
+      "o": {
+       "en": "threes give octal: 254 (add a Leading zero)",
+       "hi": "तीन-तीन से octal: 254 (आगे 0 जोड़ो)"
+      }
+     },
+     "caption": {
+      "en": "The same eight bits read as AC in hex and 254 in octal.",
+      "hi": "वही आठ bit hex में AC और octal में 254 पढ़े जाते हैं।"
+     },
+     "alt": {
+      "en": "A strip of bits 10101100 cut into two groups of four reading A and C, and into groups of three reading 2, 5, 4.",
+      "hi": "10101100 की पट्टी चार-चार में कटकर A, C और तीन-तीन में 2, 5, 4।"
+     },
+     "notice": [
+      {
+       "en": "The scissors cut in the middle for hexadecimal.",
+       "hi": "hexadecimal के लिए बीच से काटते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-groups",
+     "before": {
+      "en": "If four bulbs make one hex digit, what will eight bulbs make?",
+      "hi": "अगर चार बल्ब एक hex अंक बनाते हैं, तो आठ क्या बनाएँगे?"
+     },
+     "after": {
+      "en": "The same bulbs read as hex in groups of 4 and as octal in groups of 3. Nothing was divided.",
+      "hi": "वही बल्ब 4 के समूह में hex और 3 के समूह में octal पढ़े गए। कुछ भाग नहीं देना पड़ा।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four bits, one hex digit",
+      "hi": "चार bit, एक hex अंक"
+     },
+     "plain": {
+      "en": "Since 16 = 2⁴, one hex digit is exactly four bits.",
+      "hi": "16 = 2⁴, इसलिए एक hex अंक ठीक चार bit है।"
+     },
+     "body": [
+      {
+       "en": "Binary to hexadecimal: group in fours from the right.",
+       "hi": "Binary से hexadecimal: दाएँ से चार-चार के समूह।"
+      },
+      {
+       "en": "Hexadecimal to binary: replace each symbol with its 4 bits, for example D with 1101.",
+       "hi": "Hexadecimal से binary: हर निशान की जगह 4 bit, जैसे D की जगह 1101।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Convert (10101100)₂ to octal.",
+      "hi": "(10101100)₂ को octal में बदलो।"
+     },
+     "steps": [
+      {
+       "en": "Group in threes from the right: 10, 101, 100.",
+       "hi": "दाएँ से तीन: 10, 101, 100।"
+      },
+      {
+       "en": "Add a 0 in front: 010 101 100.",
+       "hi": "आगे 0 जोड़ो: 010 101 100।"
+      },
+      {
+       "en": "Read each group: 2, 5, 4.",
+       "hi": "हर समूह पढ़ो: 2, 5, 4।"
+      }
+     ],
+     "answer": {
+      "en": "(254)₈.",
+      "hi": "(254)₈।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Convert (0110101100)₂ to hexadecimal.",
+       "hi": "(0110101100)₂ को hexadecimal में बदलो।"
+      },
+      "shown": [
+       {
+        "en": "Groups of four from the right, with 0s added: 0001 1010 1100.",
+        "hi": "दाएँ से चार, 0 जोड़कर: 0001 1010 1100।"
+       }
+      ],
+      "item": {
+       "id": "t06-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the number is",
+        "hi": "तो संख्या है"
+       },
+       "options": [
+        {
+         "en": "6B0",
+         "hi": "6B0"
+        },
+        {
+         "en": "1CA",
+         "hi": "1CA"
+        },
+        {
+         "en": "1AC",
+         "hi": "1AC"
+        },
+        {
+         "en": "654",
+         "hi": "654"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That grouped from the left.",
+         "hi": "यह बाएँ से समूह बनाना है।"
+        },
+        {
+         "en": "The order of groups was swapped.",
+         "hi": "समूह का क्रम उलटा।"
+        },
+        {
+         "en": "0001 = 1, 1010 = A, 1100 = C.",
+         "hi": "0001 = 1, 1010 = A, 1100 = C।"
+        },
+        {
+         "en": "That is the octal form.",
+         "hi": "यह octal रूप है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t06-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (705)₈ in binary?",
+       "hi": "(705)₈ binary में क्या है?"
+      },
+      "options": [
+       {
+        "en": "111000101",
+        "hi": "111000101"
+       },
+       {
+        "en": "11101",
+        "hi": "11101"
+       },
+       {
+        "en": "111000110",
+        "hi": "111000110"
+       },
+       {
+        "en": "101000111",
+        "hi": "101000111"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "7 = 111, 0 = 000, 5 = 101.",
+        "hi": "7 = 111, 0 = 000, 5 = 101।"
+       },
+       {
+        "en": "The 0 digit still needs 3 bits.",
+        "hi": "0 अंक को भी 3 bit चाहिए।"
+       },
+       {
+        "en": "5 is 101, not 110.",
+        "hi": "5 = 101 है।"
+       },
+       {
+        "en": "The digits were written in reverse.",
+        "hi": "अंक उलटे लिखे।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write 3 bits for every digit, even 0.",
+      "hi": "हर अंक के लिए 3 bit लिखो, 0 के भी।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"Make the groups from the left.\"",
+      "hi": "\"समूह बाएँ से बनाओ।\""
+     },
+     "right": {
+      "en": "For whole numbers, group from the right and add 0s on the left.",
+      "hi": "पूरी संख्या में दाएँ से समूह बनाओ, बाएँ 0 जोड़ो।"
+     },
+     "why": {
+      "en": "Zeros on the left do not change the value; zeros on the right would.",
+      "hi": "बाएँ के 0 से मान नहीं बदलता; दाएँ जोड़ने से बदल जाता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Octal digit = 3 bits; hex digit = 4 bits.",
+       "hi": "Octal अंक = 3 bit; hex अंक = 4 bit।"
+      },
+      {
+       "en": "Group from the right; pad with 0 on the left.",
+       "hi": "दाएँ से समूह; बाएँ 0 भरो।"
+      },
+      {
+       "en": "Going back, write every digit with all its bits.",
+       "hi": "वापस जाते समय हर अंक के पूरे bit लिखो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Cut the bits into fours: 1010 1100 is A and C, so AC.",
+      "hi": "bit को चार-चार में काटो: 1010 1100 यानी A और C, AC।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t06-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "One hexadecimal digit equals how many bits?",
+       "hi": "एक hexadecimal अंक कितने bit के बराबर?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       },
+       {
+        "en": "16 is the number of symbols.",
+        "hi": "16 निशानों की गिनती है।"
+       },
+       {
+        "en": "That is a byte.",
+        "hi": "वह byte है।"
+       },
+       {
+        "en": "2⁴ = 16.",
+        "hi": "2⁴ = 16।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(D)₁₆ in binary is",
+       "hi": "(D)₁₆ binary में है"
+      },
+      "options": [
+       {
+        "en": "1011",
+        "hi": "1011"
+       },
+       {
+        "en": "1101",
+        "hi": "1101"
+       },
+       {
+        "en": "1110",
+        "hi": "1110"
+       },
+       {
+        "en": "0100",
+        "hi": "0100"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       },
+       {
+        "en": "8 + 4 + 1 = 13.",
+        "hi": "8 + 4 + 1 = 13।"
+       },
+       {
+        "en": "That is E.",
+        "hi": "वह E है।"
+       },
+       {
+        "en": "That is 4.",
+        "hi": "वह 4 है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(110110)₂ in octal is",
+       "hi": "(110110)₂ octal में है"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "66",
+        "hi": "66"
+       },
+       {
+        "en": "33",
+        "hi": "33"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the hex value.",
+        "hi": "वह hex मान है।"
+       },
+       {
+        "en": "That is the decimal value.",
+        "hi": "वह decimal मान है।"
+       },
+       {
+        "en": "110 110.",
+        "hi": "110 110।"
+       },
+       {
+        "en": "110 is 6, not 3.",
+        "hi": "110 = 6 है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(110110)₂ in hexadecimal is",
+       "hi": "(110110)₂ hexadecimal में है"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "D8",
+        "hi": "D8"
+       },
+       {
+        "en": "66",
+        "hi": "66"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "0011 0110.",
+        "hi": "0011 0110।"
+       },
+       {
+        "en": "That grouped from the left.",
+        "hi": "यह बाएँ से समूह है।"
+       },
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       },
+       {
+        "en": "The groups are swapped.",
+        "hi": "समूह उलटे।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(52)₈ in binary is",
+       "hi": "(52)₈ binary में है"
+      },
+      "options": [
+       {
+        "en": "10110",
+        "hi": "10110"
+       },
+       {
+        "en": "01010010",
+        "hi": "01010010"
+       },
+       {
+        "en": "110100",
+        "hi": "110100"
+       },
+       {
+        "en": "101010",
+        "hi": "101010"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 2 must be written as 010.",
+        "hi": "2 को 010 लिखो।"
+       },
+       {
+        "en": "That used 4 bits for each.",
+        "hi": "यह 4 bit लेना है।"
+       },
+       {
+        "en": "That is (64)₈.",
+        "hi": "वह (64)₈ है।"
+       },
+       {
+        "en": "101 010.",
+        "hi": "101 010।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is no division needed between binary and hex?",
+       "hi": "binary और hex के बीच भाग क्यों नहीं देना पड़ता?"
+      },
+      "options": [
+       {
+        "en": "Computers cannot divide",
+        "hi": "कंप्यूटर भाग नहीं दे सकते"
+       },
+       {
+        "en": "16 is a power of 2, so each hex digit matches 4 bits exactly",
+        "hi": "16, 2 की घात है, हर hex अंक ठीक 4 bit"
+       },
+       {
+        "en": "Hex and binary have the same symbols",
+        "hi": "hex और binary के निशान एक हैं"
+       },
+       {
+        "en": "Division works only in decimal",
+        "hi": "भाग सिर्फ़ decimal में होता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They can.",
+        "hi": "दे सकते हैं।"
+       },
+       {
+        "en": "So groups translate directly.",
+        "hi": "इसलिए समूह सीधे बदलते हैं।"
+       },
+       {
+        "en": "Binary has two, hex sixteen.",
+        "hi": "binary में दो, hex में सोलह।"
+       },
+       {
+        "en": "It works in any base.",
+        "hi": "किसी भी आधार में होता है।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A student turns (A3)₁₆ into 101011. What was missed?",
+       "hi": "एक छात्र (A3)₁₆ को 101011 लिखता है। क्या छूटा?"
+      },
+      "options": [
+       {
+        "en": "A must be written with three bits",
+        "hi": "A को तीन bit में लिखना था"
+       },
+       {
+        "en": "The digits must be reversed",
+        "hi": "अंक उलटने थे"
+       },
+       {
+        "en": "3 must be written with four bits: 0011",
+        "hi": "3 को चार bit में लिखना था: 0011"
+       },
+       {
+        "en": "Nothing was missed",
+        "hi": "कुछ नहीं छूटा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A needs four: 1010.",
+        "hi": "A को चार चाहिए: 1010।"
+       },
+       {
+        "en": "Order stays the same.",
+        "hi": "क्रम वही रहता है।"
+       },
+       {
+        "en": "The answer is 10100011.",
+        "hi": "सही 10100011 है।"
+       },
+       {
+        "en": "The bits are too few.",
+        "hi": "bit कम हैं।"
+       }
+      ]
+     },
+     {
+      "id": "t06-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which way is quickest to change octal to hexadecimal?",
+       "hi": "octal से hexadecimal में सबसे जल्दी कैसे बदलें?"
+      },
+      "options": [
+       {
+        "en": "Go through binary: 3 bits per digit, then regroup in 4s",
+        "hi": "binary से होकर: हर अंक के 3 bit, फिर 4-4 के समूह"
+       },
+       {
+        "en": "Replace each octal digit by the same hex digit",
+        "hi": "हर octal अंक की जगह वही hex अंक"
+       },
+       {
+        "en": "Multiply the number by 2",
+        "hi": "संख्या को 2 से गुणा"
+       },
+       {
+        "en": "Add 8 to each digit",
+        "hi": "हर अंक में 8 जोड़ो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Both steps are only grouping.",
+        "hi": "दोनों कदम बस समूह बनाना है।"
+       },
+       {
+        "en": "The values would change.",
+        "hi": "मान बदल जाएगा।"
+       },
+       {
+        "en": "That changes the number.",
+        "hi": "इससे संख्या बदल जाती है।"
+       },
+       {
+        "en": "No such rule.",
+        "hi": "ऐसा कोई नियम नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t07",
+   "title": {
+    "en": "Numbers with a fraction part",
+    "hi": "भिन्न वाली संख्याएँ"
+   },
+   "short": {
+    "en": "Fractions",
+    "hi": "भिन्न"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Convert a decimal fraction by repeated multiplication",
+     "hi": "बार-बार गुणा करके decimal भिन्न को बदल पाओगे"
+    },
+    {
+     "en": "Convert a fraction in another base to decimal",
+     "hi": "दूसरे आधार की भिन्न को decimal में बदल पाओगे"
+    }
+   ],
+   "ncert": [
+    "2.3.4"
+   ],
+   "terms": [
+    {
+     "en": "Fraction part",
+     "hi": "भिन्न वाला भाग",
+     "gloss": {
+      "en": "the digits after the point",
+      "hi": "point के बाद के अंक"
+     }
+    },
+    {
+     "en": "Integer part",
+     "hi": "पूरा भाग",
+     "gloss": {
+      "en": "the digits before the point",
+      "hi": "point से पहले के अंक"
+     }
+    },
+    {
+     "en": "Repeating fraction",
+     "hi": "दोहराने वाली भिन्न",
+     "gloss": {
+      "en": "a fraction whose digits keep coming back",
+      "hi": "जिसके अंक बार-बार लौटते रहें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "from": {
+      "en": "Topic 3: positions",
+      "hi": "टॉपिक 3: जगहें"
+     },
+     "item": {
+      "id": "t07-s1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The first position after the point is",
+       "hi": "point के बाद पहली जगह है"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "-1",
+        "hi": "-1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the last whole digit.",
+        "hi": "वह पूरे भाग का आख़िरी अंक है।"
+       },
+       {
+        "en": "That is left of the point.",
+        "hi": "वह point के बाईं तरफ़ है।"
+       },
+       {
+        "en": "Not a position.",
+        "hi": "जगह नहीं।"
+       },
+       {
+        "en": "Positions go -1, -2, and so on.",
+        "hi": "जगहें -1, -2 ... होती हैं।"
+       }
+      ]
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Lakshmi divides 13 by 2 to get bits. Now she has 0.375, which is smaller than 1. Dividing seems to give nothing.",
+      "hi": "लक्ष्मी 13 को 2 से भाग देकर bit निकालती है। अब उसके पास 0.375 है, जो 1 से छोटा है। भाग देने से कुछ नहीं निकलता दिखता।"
+     },
+     "question": {
+      "en": "What do we do to a fraction instead?",
+      "hi": "भिन्न के साथ इसकी जगह क्या करें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply, keep the whole part",
+      "hi": "गुणा करो, पूरा भाग रखो"
+     },
+     "plain": {
+      "en": "For the fraction part, multiply by the base again and again.",
+      "hi": "भिन्न वाले भाग को आधार से बार-बार गुणा करो।"
+     },
+     "body": [
+      {
+       "en": "Note the integer part of each result, and continue with the fraction that is left.",
+       "hi": "हर नतीजे का पूरा भाग लिखो और बची भिन्न के साथ आगे बढ़ो।"
+      },
+      {
+       "en": "Stop when the fraction becomes 0.",
+       "hi": "भिन्न 0 होते ही रुको।"
+      },
+      {
+       "en": "Read the integer parts from top to bottom, unlike the remainders.",
+       "hi": "पूरे भाग ऊपर से नीचे पढ़ो, शेष के उलट।"
+      },
+      {
+       "en": "If it never becomes 0, stop after some steps, or when the same value repeats.",
+       "hi": "अगर कभी 0 न हो, तो कुछ क़दम के बाद या वही मान दोहराने पर रुको।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Cutting a ruler in halves",
+      "hi": "पैमाने को आधा-आधा काटना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\"><style>.dot{animation:dot 2s infinite}@keyframes dot{50%{r:10px}}.z{animation:z 5s infinite}.z1{animation-delay:.8s}.z2{animation-delay:1.6s}@keyframes z{0%{opacity:0}10%,100%{opacity:1}}</style><text data-t=\"t\" x=\"180\" y=\"20\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><rect x=\"20\" y=\"40\" width=\"320\" height=\"34\" rx=\"3\" fill=\"#FBF1D3\" stroke=\"#C2410C\" stroke-width=\"1.5\"/><path d=\"M20 40v20\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 40v8\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 40v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M140 40v8\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M180 40v20\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220 40v8\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M260 40v14\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M300 40v8\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M340 40v20\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"94\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><text x=\"340\" y=\"94\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><circle cx=\"140\" cy=\"57\" r=\"7\" fill=\"#E8702A\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"dot\"/><text x=\"140\" y=\"34\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0.375</text><rect x=\"20\" y=\"112\" width=\"320\" height=\"26\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><path d=\"M180 112v26\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"112\" width=\"160\" height=\"26\" rx=\"3\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" class=\"z z0\"/><text x=\"100\" y=\"131\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">0</text><rect x=\"20\" y=\"160\" width=\"320\" height=\"26\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><path d=\"M180 160v26\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"100\" y=\"160\" width=\"80\" height=\"26\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"z z1\"/><text x=\"140\" y=\"179\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><rect x=\"20\" y=\"208\" width=\"320\" height=\"26\" rx=\"3\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><path d=\"M180 208v26\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"140\" y=\"208\" width=\"40\" height=\"26\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\" class=\"z z2\"/><text x=\"160\" y=\"227\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\">1</text><text data-t=\"h1\" x=\"180\" y=\"258\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"h2\" x=\"180\" y=\"278\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/><text data-t=\"r\" x=\"180\" y=\"297\" font-size=\"13\" font-weight=\"600\" text-anchor=\"middle\" fill=\"#1C1B1A\"/></svg>",
+     "texts": {
+      "r": {
+       "en": "Some never end: a Repeating fraction",
+       "hi": "कुछ ख़त्म नहीं होतीं: Repeating fraction"
+      },
+      "t": {
+       "en": "The Fraction part of 0.375",
+       "hi": "0.375 का Fraction part"
+      },
+      "h1": {
+       "en": "0.375 = 0.011 in binary",
+       "hi": "binary में 0.375 = 0.011"
+      },
+      "h2": {
+       "en": "left half is 0, right half is 1; Integer part is 0",
+       "hi": "बायाँ आधा 0, दायाँ 1; Integer part 0"
+      }
+     },
+     "caption": {
+      "en": "Halve the range three times: left, right, right gives 0.011.",
+      "hi": "तीन बार आधा करो: बाएँ, दाएँ, दाएँ से 0.011।"
+     },
+     "alt": {
+      "en": "A ruler from 0 to 1 with a dot at 0.375, and three bars halving the range, labelled 0, 1, 1.",
+      "hi": "0 से 1 का पैमाना, 0.375 पर बिंदु, और तीन पट्टियाँ आधी होती हुईं, 0, 1, 1।"
+     },
+     "notice": [
+      {
+       "en": "Each bar is half of the one chosen above it.",
+       "hi": "हर पट्टी ऊपर चुनी पट्टी की आधी है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c11-computer_science-kecs1-ch02-fraction",
+     "before": {
+      "en": "Guess: will 0.375 end quickly in base 2?",
+      "hi": "अंदाज़ा: क्या 0.375 base 2 में जल्दी ख़त्म होगा?"
+     },
+     "after": {
+      "en": "The fraction reached 0 after three steps, and the whole parts read downwards gave 0.011.",
+      "hi": "तीन क़दम में भिन्न 0 हो गई, और पूरे भाग ऊपर से नीचे पढ़ने पर 0.011 मिला।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Back to decimal, and grouping",
+      "hi": "वापस decimal, और समूह"
+     },
+     "plain": {
+      "en": "For a number with a point in another base, add digit times positional value, with negative powers after the point.",
+      "hi": "दूसरे आधार की point वाली संख्या में अंक × स्थानीय मान जोड़ो, point के बाद ऋणात्मक घात।"
+     },
+     "body": [
+      {
+       "en": "(101.01)₂ = 4 + 0 + 1 + 0 + 0.25 = 5.25.",
+       "hi": "(101.01)₂ = 4 + 0 + 1 + 0 + 0.25 = 5.25।"
+      },
+      {
+       "en": "To group bits of a fraction, start at the point: the integer part goes left, the fraction part goes right, with 0s added at the far ends.",
+       "hi": "भिन्न के bit का समूह point से शुरू करो: पूरा भाग बाईं ओर, भिन्न दाईं ओर, और सिरों पर 0 जोड़ो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Convert (0.25)₁₀ to binary.",
+      "hi": "(0.25)₁₀ को binary में बदलो।"
+     },
+     "steps": [
+      {
+       "en": "0.25 × 2 = 0.50: integer part 0.",
+       "hi": "0.25 × 2 = 0.50: पूरा भाग 0।"
+      },
+      {
+       "en": "0.50 × 2 = 1.00: integer part 1.",
+       "hi": "0.50 × 2 = 1.00: पूरा भाग 1।"
+      },
+      {
+       "en": "The fraction is now 0, so stop.",
+       "hi": "भिन्न अब 0 है, रुको।"
+      }
+     ],
+     "answer": {
+      "en": "(0.25)₁₀ = (0.01)₂.",
+      "hi": "(0.25)₁₀ = (0.01)₂।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Convert (0.5)₁₀ to hexadecimal.",
+       "hi": "(0.5)₁₀ को hexadecimal में बदलो।"
+      },
+      "shown": [
+       {
+        "en": "0.5 × 16 = 8.0.",
+        "hi": "0.5 × 16 = 8.0।"
+       }
+      ],
+      "item": {
+       "id": "t07-s2",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the answer is",
+        "hi": "तो जवाब है"
+       },
+       "options": [
+        {
+         "en": "0.5",
+         "hi": "0.5"
+        },
+        {
+         "en": "0.8",
+         "hi": "0.8"
+        },
+        {
+         "en": "8.0",
+         "hi": "8.0"
+        },
+        {
+         "en": "0.1",
+         "hi": "0.1"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The digit changes with the base.",
+         "hi": "आधार के साथ अंक बदलता है।"
+        },
+        {
+         "en": "The integer part is 8 and nothing is left.",
+         "hi": "पूरा भाग 8 और कुछ नहीं बचा।"
+        },
+        {
+         "en": "The 8 belongs after the point.",
+         "hi": "8 point के बाद लिखते हैं।"
+        },
+        {
+         "en": "0.1 is the binary form.",
+         "hi": "0.1 तो binary रूप है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "t07-s3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (101.01)₂ in decimal?",
+       "hi": "(101.01)₂ decimal में क्या है?"
+      },
+      "options": [
+       {
+        "en": "5.5",
+        "hi": "5.5"
+       },
+       {
+        "en": "5.01",
+        "hi": "5.01"
+       },
+       {
+        "en": "5.25",
+        "hi": "5.25"
+       },
+       {
+        "en": "6.25",
+        "hi": "6.25"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The second place after the point is 0.25.",
+        "hi": "point के बाद दूसरी जगह 0.25 है।"
+       },
+       {
+        "en": "The bits after the point are powers, not decimals.",
+        "hi": "point के बाद के bit घातें हैं, decimal अंक नहीं।"
+       },
+       {
+        "en": "4 + 1 + 0.25.",
+        "hi": "4 + 1 + 0.25।"
+       },
+       {
+        "en": "101 is 5.",
+        "hi": "101 = 5।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Weights after the point are 0.5 and 0.25.",
+      "hi": "point के बाद भार 0.5 और 0.25 हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"Every decimal fraction ends in binary.\"",
+      "hi": "\"हर decimal भिन्न binary में ख़त्म हो जाती है।\""
+     },
+     "right": {
+      "en": "Many go on repeating, such as 0.675.",
+      "hi": "बहुत सी दोहराती रहती हैं, जैसे 0.675।"
+     },
+     "why": {
+      "en": "So a computer may hold only a close value of such a number.",
+      "hi": "इसलिए कंप्यूटर ऐसी संख्या का लगभग मान ही रख पाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Fraction: multiply by the base, keep the integer parts, read downwards.",
+       "hi": "भिन्न: आधार से गुणा, पूरे भाग रखो, ऊपर से नीचे पढ़ो।"
+      },
+      {
+       "en": "After the point the powers are negative.",
+       "hi": "point के बाद घातें ऋणात्मक हैं।"
+      },
+      {
+       "en": "Group bits starting from the point.",
+       "hi": "bit के समूह point से शुरू करो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Multiply by the base instead of dividing, and collect the whole parts from the top: 0.375 is 0.011.",
+      "hi": "भाग की जगह आधार से गुणा करो और ऊपर से पूरे भाग जमा करो: 0.375 = 0.011।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Each key is given a code number, such as 65 for A, by a standard like ASCII or Unicode. The number is held in binary, which people shorten to octal or hexadecimal.",
+      "hi": "हर बटन को ASCII या Unicode जैसा standard एक code संख्या देता है, जैसे A को 65। वह संख्या binary में रहती है, जिसे लोग octal या hexadecimal में छोटा करते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "t07-q1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To convert a decimal fraction to binary we",
+       "hi": "decimal भिन्न को binary में बदलने के लिए हम"
+      },
+      "options": [
+       {
+        "en": "multiply by 2 repeatedly",
+        "hi": "बार-बार 2 से गुणा करते हैं"
+       },
+       {
+        "en": "divide by 2 repeatedly",
+        "hi": "बार-बार 2 से भाग देते हैं"
+       },
+       {
+        "en": "add 2 repeatedly",
+        "hi": "बार-बार 2 जोड़ते हैं"
+       },
+       {
+        "en": "multiply by 10 once",
+        "hi": "एक बार 10 से गुणा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "And keep the integer parts.",
+        "hi": "और पूरे भाग रखते हैं।"
+       },
+       {
+        "en": "That is for whole numbers.",
+        "hi": "वह पूरी संख्या के लिए है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "The base is 2.",
+        "hi": "आधार 2 है।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The integer parts obtained are read",
+       "hi": "मिले पूरे भाग किस तरह पढ़ते हैं"
+      },
+      "options": [
+       {
+        "en": "from bottom to top",
+        "hi": "नीचे से ऊपर"
+       },
+       {
+        "en": "from the largest to smallest",
+        "hi": "बड़े से छोटे"
+       },
+       {
+        "en": "added together",
+        "hi": "जोड़कर"
+       },
+       {
+        "en": "from top to bottom",
+        "hi": "ऊपर से नीचे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is for remainders.",
+        "hi": "वह शेष के लिए है।"
+       },
+       {
+        "en": "Order of finding matters.",
+        "hi": "मिलने का क्रम मायने रखता है।"
+       },
+       {
+        "en": "They are digits, not to be added.",
+        "hi": "वे अंक हैं।"
+       },
+       {
+        "en": "The first one is just after the point.",
+        "hi": "पहला point के ठीक बाद।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(0.5)₁₀ in binary is",
+       "hi": "(0.5)₁₀ binary में है"
+      },
+      "options": [
+       {
+        "en": "0.5",
+        "hi": "0.5"
+       },
+       {
+        "en": "0.1",
+        "hi": "0.1"
+       },
+       {
+        "en": "0.01",
+        "hi": "0.01"
+       },
+       {
+        "en": "1.0",
+        "hi": "1.0"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 is not a binary digit.",
+        "hi": "5 binary अंक नहीं।"
+       },
+       {
+        "en": "0.5 × 2 = 1.0.",
+        "hi": "0.5 × 2 = 1.0।"
+       },
+       {
+        "en": "That is 0.25.",
+        "hi": "वह 0.25 है।"
+       },
+       {
+        "en": "That is one.",
+        "hi": "वह एक है।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(0.375)₁₀ in octal is",
+       "hi": "(0.375)₁₀ octal में है"
+      },
+      "options": [
+       {
+        "en": "0.6",
+        "hi": "0.6"
+       },
+       {
+        "en": "0.011",
+        "hi": "0.011"
+       },
+       {
+        "en": "0.3",
+        "hi": "0.3"
+       },
+       {
+        "en": "0.375",
+        "hi": "0.375"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the hex form.",
+        "hi": "वह hex रूप है।"
+       },
+       {
+        "en": "That is binary.",
+        "hi": "वह binary है।"
+       },
+       {
+        "en": "0.375 × 8 = 3.0.",
+        "hi": "0.375 × 8 = 3.0।"
+       },
+       {
+        "en": "The base changed.",
+        "hi": "आधार बदल गया।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(0.11)₂ in decimal is",
+       "hi": "(0.11)₂ decimal में है"
+      },
+      "options": [
+       {
+        "en": "0.75",
+        "hi": "0.75"
+       },
+       {
+        "en": "0.11",
+        "hi": "0.11"
+       },
+       {
+        "en": "0.3",
+        "hi": "0.3"
+       },
+       {
+        "en": "1.5",
+        "hi": "1.5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "0.5 + 0.25.",
+        "hi": "0.5 + 0.25।"
+       },
+       {
+        "en": "The bits are halves and quarters.",
+        "hi": "bit आधे और चौथाई हैं।"
+       },
+       {
+        "en": "That reads 3 as tenths.",
+        "hi": "यह 3 को दसवाँ पढ़ना है।"
+       },
+       {
+        "en": "The point comes before both bits.",
+        "hi": "point दोनों bit से पहले है।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where do you start making bit groups for 1011.01 in hex?",
+       "hi": "1011.01 के hex समूह कहाँ से बनाते हैं?"
+      },
+      "options": [
+       {
+        "en": "At the far left end",
+        "hi": "सबसे बाएँ सिरे से"
+       },
+       {
+        "en": "At the far right end",
+        "hi": "सबसे दाएँ सिरे से"
+       },
+       {
+        "en": "In the middle of the bits",
+        "hi": "bit के बीच से"
+       },
+       {
+        "en": "At the point: leftwards and rightwards",
+        "hi": "point से: बाईं और दाईं ओर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The point must split the groups.",
+        "hi": "point समूह बाँटता है।"
+       },
+       {
+        "en": "That would cross the point.",
+        "hi": "वह point पार कर जाएगा।"
+       },
+       {
+        "en": "The point, not the middle.",
+        "hi": "बीच नहीं, point।"
+       },
+       {
+        "en": "Pad the ends with 0.",
+        "hi": "सिरों पर 0 भरो।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is 0.675 stopped after a few steps?",
+       "hi": "0.675 को कुछ क़दम बाद क्यों रोक देते हैं?"
+      },
+      "options": [
+       {
+        "en": "It is larger than 1",
+        "hi": "वह 1 से बड़ी है"
+       },
+       {
+        "en": "Its fraction keeps repeating and never becomes 0",
+        "hi": "उसकी भिन्न दोहराती रहती है, 0 नहीं होती"
+       },
+       {
+        "en": "Binary has no point",
+        "hi": "binary में point नहीं होता"
+       },
+       {
+        "en": "The method works only for 0.5",
+        "hi": "तरीक़ा सिर्फ़ 0.5 पर चलता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It is smaller than 1.",
+        "hi": "वह 1 से छोटी है।"
+       },
+       {
+        "en": "So we keep a close value.",
+        "hi": "इसलिए लगभग मान रखते हैं।"
+       },
+       {
+        "en": "It does.",
+        "hi": "होता है।"
+       },
+       {
+        "en": "It works for any fraction.",
+        "hi": "किसी भी भिन्न पर चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "t07-q8",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which gives (0.625)₁₀ in binary?",
+       "hi": "(0.625)₁₀ binary में कौन सा है?"
+      },
+      "options": [
+       {
+        "en": "0.011",
+        "hi": "0.011"
+       },
+       {
+        "en": "0.110",
+        "hi": "0.110"
+       },
+       {
+        "en": "0.101",
+        "hi": "0.101"
+       },
+       {
+        "en": "0.1001",
+        "hi": "0.1001"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 0.375.",
+        "hi": "वह 0.375 है।"
+       },
+       {
+        "en": "That is 0.75.",
+        "hi": "वह 0.75 है।"
+       },
+       {
+        "en": "0.5 + 0.125.",
+        "hi": "0.5 + 0.125।"
+       },
+       {
+        "en": "That is 0.5625.",
+        "hi": "वह 0.5625 है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "test-q1",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Nisha types the word CAT. ASCII code of A is 65.",
+     "hi": "निशा CAT टाइप करती है। A का ASCII code 65 है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The code of C is",
+       "hi": "C का code है"
+      },
+      "options": [
+       {
+        "en": "66",
+        "hi": "66"
+       },
+       {
+        "en": "67",
+        "hi": "67"
+       },
+       {
+        "en": "99",
+        "hi": "99"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is B.",
+        "hi": "वह B है।"
+       },
+       {
+        "en": "Letters run in order.",
+        "hi": "अक्षर क्रम से हैं।"
+       },
+       {
+        "en": "That is small c.",
+        "hi": "वह छोटा c है।"
+       },
+       {
+        "en": "Count upwards from A.",
+        "hi": "A से ऊपर गिनो।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "67 in 7-bit binary is",
+       "hi": "67, 7-bit binary में"
+      },
+      "options": [
+       {
+        "en": "1000001",
+        "hi": "1000001"
+       },
+       {
+        "en": "1100001",
+        "hi": "1100001"
+       },
+       {
+        "en": "1000011",
+        "hi": "1000011"
+       },
+       {
+        "en": "0110111",
+        "hi": "0110111"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 65.",
+        "hi": "वह 65 है।"
+       },
+       {
+        "en": "That is 97.",
+        "hi": "वह 97 है।"
+       },
+       {
+        "en": "64 + 2 + 1.",
+        "hi": "64 + 2 + 1।"
+       },
+       {
+        "en": "That is 55.",
+        "hi": "वह 55 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "67 in hexadecimal is",
+       "hi": "67, hexadecimal में"
+      },
+      "options": [
+       {
+        "en": "43",
+        "hi": "43"
+       },
+       {
+        "en": "67",
+        "hi": "67"
+       },
+       {
+        "en": "103",
+        "hi": "103"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4 × 16 + 3.",
+        "hi": "4 × 16 + 3।"
+       },
+       {
+        "en": "The base differs.",
+        "hi": "आधार अलग है।"
+       },
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       },
+       {
+        "en": "The digits are swapped.",
+        "hi": "अंक उलटे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Encoding of CAT is the step of",
+       "hi": "CAT का encoding है"
+      },
+      "options": [
+       {
+        "en": "printing the word",
+        "hi": "शब्द छापना"
+       },
+       {
+        "en": "deleting the word",
+        "hi": "शब्द मिटाना"
+       },
+       {
+        "en": "choosing a font",
+        "hi": "font चुनना"
+       },
+       {
+        "en": "turning each letter into its code",
+        "hi": "हर अक्षर को उसके code में बदलना"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is output.",
+        "hi": "वह output है।"
+       },
+       {
+        "en": "Not encoding.",
+        "hi": "encoding नहीं।"
+       },
+       {
+        "en": "A font draws shapes.",
+        "hi": "font शक्ल बनाता है।"
+       },
+       {
+        "en": "That is encoding.",
+        "hi": "यही encoding है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q2",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A web designer writes colours as hexadecimal pairs for red, green and blue.",
+     "hi": "एक web designer लाल, हरे, नीले के रंग hexadecimal जोड़ों में लिखता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "FF in decimal is",
+       "hi": "FF decimal में"
+      },
+      "options": [
+       {
+        "en": "256",
+        "hi": "256"
+       },
+       {
+        "en": "255",
+        "hi": "255"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "1515",
+        "hi": "1515"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The largest is 255.",
+        "hi": "सबसे बड़ा 255।"
+       },
+       {
+        "en": "15 × 16 + 15.",
+        "hi": "15 × 16 + 15।"
+       },
+       {
+        "en": "Positions matter.",
+        "hi": "जगह मायने रखती है।"
+       },
+       {
+        "en": "F is one digit.",
+        "hi": "F एक अंक है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Each pair needs how many bits?",
+       "hi": "हर जोड़े को कितने bit?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Two is the number of digits.",
+        "hi": "2 अंकों की गिनती है।"
+       },
+       {
+        "en": "That is two pairs.",
+        "hi": "वह दो जोड़े हैं।"
+       },
+       {
+        "en": "2 hex digits of 4 bits.",
+        "hi": "4-4 bit के 2 अंक।"
+       },
+       {
+        "en": "That is one digit.",
+        "hi": "वह एक अंक है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The number of bits in a full colour code is",
+       "hi": "पूरे रंग code में bit"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "8 for each of three.",
+        "hi": "तीनों के 8-8।"
+       },
+       {
+        "en": "That is one colour only.",
+        "hi": "वह एक रंग है।"
+       },
+       {
+        "en": "Six hex digits × 4 = 24.",
+        "hi": "6 × 4 = 24।"
+       },
+       {
+        "en": "That is the number of colours mixed.",
+        "hi": "3 तो रंगों की गिनती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "(80)₁₆ is",
+       "hi": "(80)₁₆ है"
+      },
+      "options": [
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Hex is not decimal.",
+        "hi": "hex decimal नहीं।"
+       },
+       {
+        "en": "That is (40)₁₆.",
+        "hi": "वह (40)₁₆ है।"
+       },
+       {
+        "en": "The 8 is in position 1.",
+        "hi": "8 जगह 1 पर है।"
+       },
+       {
+        "en": "8 × 16.",
+        "hi": "8 × 16।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q3",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Anil sends a Hindi message. His old program uses 7-bit ASCII; his friend’s phone uses Unicode.",
+     "hi": "अनिल हिंदी संदेश भेजता है। उसका पुराना प्रोग्राम 7-bit ASCII लेता है; दोस्त का फ़ोन Unicode।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Can ASCII hold the Hindi letters?",
+       "hi": "ASCII हिंदी अक्षर रख सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes, in 7 bits",
+        "hi": "हाँ, 7 bit में"
+       },
+       {
+        "en": "No",
+        "hi": "नहीं"
+       },
+       {
+        "en": "Yes, as capital letters",
+        "hi": "हाँ, बड़े अक्षरों में"
+       },
+       {
+        "en": "Only with more RAM",
+        "hi": "सिर्फ़ ज़्यादा RAM से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "There is no code for them.",
+        "hi": "उनका code नहीं।"
+       },
+       {
+        "en": "It covers English only.",
+        "hi": "सिर्फ़ अंग्रेज़ी।"
+       },
+       {
+        "en": "Hindi has no capitals.",
+        "hi": "हिंदी में बड़े अक्षर नहीं।"
+       },
+       {
+        "en": "RAM adds no codes.",
+        "hi": "RAM code नहीं बढ़ाती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which should Anil use?",
+       "hi": "अनिल क्या ले?"
+      },
+      "options": [
+       {
+        "en": "Octal",
+        "hi": "ऑक्टल"
+       },
+       {
+        "en": "A bigger screen",
+        "hi": "बड़ी screen"
+       },
+       {
+        "en": "Unicode",
+        "hi": "यूनिकोड"
+       },
+       {
+        "en": "Another ASCII program",
+        "hi": "दूसरा ASCII प्रोग्राम"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A number system, not a code for letters.",
+        "hi": "number system है।"
+       },
+       {
+        "en": "Not about encoding.",
+        "hi": "encoding की बात नहीं।"
+       },
+       {
+        "en": "It has Devanagari.",
+        "hi": "उसमें देवनागरी है।"
+       },
+       {
+        "en": "Same limit.",
+        "hi": "वही सीमा।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The Unicode value 0905 is written in",
+       "hi": "Unicode मान 0905 लिखा है"
+      },
+      "options": [
+       {
+        "en": "hexadecimal",
+        "hi": "hexadecimal में"
+       },
+       {
+        "en": "octal",
+        "hi": "octal में"
+       },
+       {
+        "en": "binary",
+        "hi": "binary में"
+       },
+       {
+        "en": "Roman numerals",
+        "hi": "रोमन अंक में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Each digit is 4 bits.",
+        "hi": "हर अंक 4 bit।"
+       },
+       {
+        "en": "9 is not an octal digit.",
+        "hi": "9 octal अंक नहीं।"
+       },
+       {
+        "en": "9 and 5 are not bits.",
+        "hi": "9, 5 bit नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q4",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "Octal is used to write binary numbers in a short form.",
+     "hi": "Octal से binary संख्या छोटी लिखी जाती है।"
+    },
+    "reason": {
+     "en": "One octal digit stands for three bits.",
+     "hi": "एक octal अंक तीन bit के बराबर है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Both are true and the reason explains the assertion. Three bits become one symbol, so the number is shorter.",
+      "hi": "दोनों सही हैं और कारण, कथन को समझाता है। तीन bit एक निशान बनते हैं, इसलिए संख्या छोटी होती है।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Three bits become one symbol, so the number is shorter.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। तीन bit एक निशान बनते हैं, इसलिए संख्या छोटी होती है।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Three bits become one symbol, so the number is shorter.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। तीन bit एक निशान बनते हैं, इसलिए संख्या छोटी होती है।"
+     },
+     {
+      "en": "This does not fit here. Both are true and the reason explains the assertion. Three bits become one symbol, so the number is shorter.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं और कारण, कथन को समझाता है। तीन bit एक निशान बनते हैं, इसलिए संख्या छोटी होती है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q5",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "UTF-32 takes more space per character than UTF-8 for English text.",
+     "hi": "अंग्रेज़ी टेक्स्ट में UTF-32 हर अक्षर पर UTF-8 से ज़्यादा जगह लेता है।"
+    },
+    "reason": {
+     "en": "Unicode is a superset of ASCII.",
+     "hi": "Unicode में ASCII शामिल है।"
+    },
+    "answer": 1,
+    "why": [
+     {
+      "en": "This does not fit here. Both are true, but the reason does not explain the assertion. Both are true, but the space is due to the 4 bytes of UTF-32.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं, पर कारण, कथन को नहीं समझाता। दोनों सही, पर जगह UTF-32 के 4 byte से है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion. Both are true, but the space is due to the 4 bytes of UTF-32.",
+      "hi": "दोनों सही हैं, पर कारण, कथन को नहीं समझाता। दोनों सही, पर जगह UTF-32 के 4 byte से है।"
+     },
+     {
+      "en": "This does not fit here. Both are true, but the reason does not explain the assertion. Both are true, but the space is due to the 4 bytes of UTF-32.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं, पर कारण, कथन को नहीं समझाता। दोनों सही, पर जगह UTF-32 के 4 byte से है।"
+     },
+     {
+      "en": "This does not fit here. Both are true, but the reason does not explain the assertion. Both are true, but the space is due to the 4 bytes of UTF-32.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। दोनों सही हैं, पर कारण, कथन को नहीं समझाता। दोनों सही, पर जगह UTF-32 के 4 byte से है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q6",
+    "type": "ar",
+    "bloom": "understand",
+    "assertion": {
+     "en": "The digit 8 is used in the octal system.",
+     "hi": "Octal में अंक 8 होता है।"
+    },
+    "reason": {
+     "en": "The base of the octal system is 8.",
+     "hi": "Octal का आधार 8 है।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. Octal digits are only 0 to 7.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। Octal के अंक सिर्फ़ 0 से 7 हैं।"
+     },
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. Octal digits are only 0 to 7.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। Octal के अंक सिर्फ़ 0 से 7 हैं।"
+     },
+     {
+      "en": "This does not fit here. The assertion is false and the reason is true. Octal digits are only 0 to 7.",
+      "hi": "यह यहाँ ठीक नहीं बैठता। कथन ग़लत है और कारण सही है। Octal के अंक सिर्फ़ 0 से 7 हैं।"
+     },
+     {
+      "en": "The assertion is false and the reason is true. Octal digits are only 0 to 7.",
+      "hi": "कथन ग़लत है और कारण सही है। Octal के अंक सिर्फ़ 0 से 7 हैं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q7",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which is the same as (172)₈?",
+     "hi": "(172)₈ के बराबर क्या है?"
+    },
+    "options": [
+     {
+      "en": "(172)₁₀",
+      "hi": "(172)₁₀"
+     },
+     {
+      "en": "(A7)₁₆",
+      "hi": "(A7)₁₆"
+     },
+     {
+      "en": "(1111100)₂",
+      "hi": "(1111100)₂"
+     },
+     {
+      "en": "(7A)₁₆",
+      "hi": "(7A)₁₆"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Base 8 is not base 10.",
+      "hi": "आधार अलग।"
+     },
+     {
+      "en": "The digits are swapped.",
+      "hi": "अंक उलटे।"
+     },
+     {
+      "en": "That is 124.",
+      "hi": "वह 124 है।"
+     },
+     {
+      "en": "Both are 122.",
+      "hi": "दोनों 122।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q8",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "A table gives: (25)₁₀ = 11001, (26)₁₀ = 11010. What is (27)₁₀?",
+     "hi": "तालिका: (25)₁₀ = 11001, (26)₁₀ = 11010। (27)₁₀ क्या है?"
+    },
+    "options": [
+     {
+      "en": "11012",
+      "hi": "11012"
+     },
+     {
+      "en": "11011",
+      "hi": "11011"
+     },
+     {
+      "en": "11100",
+      "hi": "11100"
+     },
+     {
+      "en": "11001",
+      "hi": "11001"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "2 is not binary.",
+      "hi": "2 binary नहीं।"
+     },
+     {
+      "en": "One more than 11010.",
+      "hi": "11010 से एक ज़्यादा।"
+     },
+     {
+      "en": "That is 28.",
+      "hi": "वह 28 है।"
+     },
+     {
+      "en": "That is 25.",
+      "hi": "वह 25 है।"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "test-q9",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "ASCII stands for a code for",
+     "hi": "ASCII किसका code है"
+    },
+    "options": [
+     {
+      "en": "image compression",
+      "hi": "तस्वीर छोटी करने का"
+     },
+     {
+      "en": "internet addresses",
+      "hi": "internet पते का"
+     },
+     {
+      "en": "information interchange",
+      "hi": "जानकारी के लेन-देन का"
+     },
+     {
+      "en": "program translation",
+      "hi": "प्रोग्राम translate करने का"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "American Standard Code for Information Interchange.",
+      "hi": "American Standard Code for Information Interchange।"
+     },
+     {
+      "en": "That is a compiler.",
+      "hi": "वह compiler है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q10",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The number of symbols in the binary system is",
+     "hi": "binary में निशान कितने"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "16",
+      "hi": "16"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "0 and 1.",
+      "hi": "0 और 1।"
+     },
+     {
+      "en": "That is octal.",
+      "hi": "वह octal।"
+     },
+     {
+      "en": "That is decimal.",
+      "hi": "वह decimal।"
+     },
+     {
+      "en": "That is hex.",
+      "hi": "वह hex।"
+     }
+    ]
+   },
+   {
+    "id": "test-q11",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which system was developed for Indian languages in the 1980s?",
+     "hi": "1980 के दशक में भारतीय भाषाओं के लिए क्या बना?"
+    },
+    "options": [
+     {
+      "en": "ASCII",
+      "hi": "आस्की"
+     },
+     {
+      "en": "UTF-32",
+      "hi": "यूटीएफ़-32"
+     },
+     {
+      "en": "RGB",
+      "hi": "आरजीबी"
+     },
+     {
+      "en": "ISCII",
+      "hi": "इस्की"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "English, from the 1960s.",
+      "hi": "अंग्रेज़ी, 1960 के दशक का।"
+     },
+     {
+      "en": "A Unicode form.",
+      "hi": "Unicode का रूप।"
+     },
+     {
+      "en": "A colour model.",
+      "hi": "रंग का तरीक़ा।"
+     },
+     {
+      "en": "An 8-bit code.",
+      "hi": "8-bit code।"
+     }
+    ]
+   },
+   {
+    "id": "test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "(3A)₁₆ in decimal is",
+     "hi": "(3A)₁₆ decimal में"
+    },
+    "options": [
+     {
+      "en": "40",
+      "hi": "40"
+     },
+     {
+      "en": "58",
+      "hi": "58"
+     },
+     {
+      "en": "310",
+      "hi": "310"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "A is 10, base is 16.",
+      "hi": "A = 10, आधार 16।"
+     },
+     {
+      "en": "3 × 16 + 10.",
+      "hi": "3 × 16 + 10।"
+     },
+     {
+      "en": "A is one digit.",
+      "hi": "A एक अंक।"
+     },
+     {
+      "en": "Adding digits is not enough.",
+      "hi": "अंक जोड़ना काफ़ी नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q13",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Grouping bits in fours converts binary to",
+     "hi": "चार-चार के समूह binary को किसमें बदलते हैं"
+    },
+    "options": [
+     {
+      "en": "octal",
+      "hi": "ऑक्टल"
+     },
+     {
+      "en": "decimal",
+      "hi": "डेसिमल"
+     },
+     {
+      "en": "hexadecimal",
+      "hi": "हेक्साडेसिमल"
+     },
+     {
+      "en": "ASCII",
+      "hi": "आस्की"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That uses threes.",
+      "hi": "वह तीन लेता है।"
+     },
+     {
+      "en": "No simple grouping.",
+      "hi": "सीधा समूह नहीं।"
+     },
+     {
+      "en": "2⁴ = 16.",
+      "hi": "2⁴ = 16।"
+     },
+     {
+      "en": "ASCII is a code.",
+      "hi": "ASCII code है।"
+     }
+    ]
+   },
+   {
+    "id": "test-q14",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Meena’s password box counts characters. Her file of English letters is 12 characters long.",
+     "hi": "Meena के पास अंग्रेज़ी अक्षरों की 12 character की फ़ाइल है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "In 7-bit ASCII it needs how many bits?",
+       "hi": "7-bit ASCII में कितने bit लगेंगे?"
+      },
+      "options": [
+       {
+        "en": "84",
+        "hi": "84"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "19",
+        "hi": "19"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "12 × 7.",
+        "hi": "12 × 7।"
+       },
+       {
+        "en": "That is the number of characters.",
+        "hi": "वह अक्षरों की गिनती है।"
+       },
+       {
+        "en": "That is 8 bits each.",
+        "hi": "वह 8 bit प्रति अक्षर है।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो मत।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In UTF-32 it needs how many bytes?",
+       "hi": "UTF-32 में कितने byte?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "384",
+        "hi": "384"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is UTF-8.",
+        "hi": "वह UTF-8 है।"
+       },
+       {
+        "en": "That is the number of bits.",
+        "hi": "वह bit की गिनती है।"
+       },
+       {
+        "en": "That is 2 bytes each.",
+        "hi": "वह 2 byte प्रति अक्षर है।"
+       },
+       {
+        "en": "12 × 4.",
+        "hi": "12 × 4।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If one character is A (65), its hex code is",
+       "hi": "A (65) का hex code"
+      },
+      "options": [
+       {
+        "en": "65",
+        "hi": "65"
+       },
+       {
+        "en": "41",
+        "hi": "41"
+       },
+       {
+        "en": "101",
+        "hi": "101"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is decimal.",
+        "hi": "वह decimal है।"
+       },
+       {
+        "en": "4 × 16 + 1.",
+        "hi": "4 × 16 + 1।"
+       },
+       {
+        "en": "That is octal.",
+        "hi": "वह octal है।"
+       },
+       {
+        "en": "The digits are swapped.",
+        "hi": "अंक उलटे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The same A in Unicode has the value",
+       "hi": "यही A, Unicode में"
+      },
+      "options": [
+       {
+        "en": "0905",
+        "hi": "0905"
+       },
+       {
+        "en": "0065",
+        "hi": "0065"
+       },
+       {
+        "en": "0041",
+        "hi": "0041"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is अ.",
+        "hi": "वह अ है।"
+       },
+       {
+        "en": "65 is the decimal value.",
+        "hi": "65 decimal मान है।"
+       },
+       {
+        "en": "Unicode keeps the ASCII value.",
+        "hi": "Unicode वही ASCII मान रखता है।"
+       },
+       {
+        "en": "Unrelated.",
+        "hi": "संबंध नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-q15",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The radix of a number system means its",
+     "hi": "number system का radix यानी"
+    },
+    "options": [
+     {
+      "en": "base",
+      "hi": "आधार"
+     },
+     {
+      "en": "largest number",
+      "hi": "सबसे बड़ी संख्या"
+     },
+     {
+      "en": "point",
+      "hi": "दशमलव बिंदु"
+     },
+     {
+      "en": "first digit",
+      "hi": "पहला अंक"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "The count of symbols.",
+      "hi": "निशानों की गिनती।"
+     },
+     {
+      "en": "There is no largest.",
+      "hi": "कोई सबसे बड़ी नहीं।"
+     },
+     {
+      "en": "The point separates the parts.",
+      "hi": "point भाग अलग करता है।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "test-q16",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Why was Unicode needed although ASCII and ISCII existed?",
+     "hi": "ASCII और ISCII होते हुए Unicode क्यों चाहिए था?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Each scheme gave characters its own codes and could not read the others. ASCII covers only English and ISCII only Indian scripts. Unicode gives every character of every written language one number.",
+     "hi": "हर स्कीम के अपने code थे और वे एक-दूसरे को नहीं पढ़ती थीं। ASCII सिर्फ़ अंग्रेज़ी, ISCII सिर्फ़ भारतीय लिपियाँ। Unicode हर भाषा के हर अक्षर को एक संख्या देता है।"
+    },
+    "rubric": [
+     {
+      "en": "Earlier schemes covered limited languages and did not understand each other.",
+      "hi": "पुरानी स्कीम सीमित भाषाओं की थीं और आपस में नहीं समझती थीं।"
+     },
+     {
+      "en": "One unique number for every character everywhere.",
+      "hi": "हर जगह हर अक्षर की एक अनोखी संख्या।"
+     }
+    ]
+   },
+   {
+    "id": "test-q17",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Convert (45)₁₀ to binary, showing the steps.",
+     "hi": "(45)₁₀ को क़दमों के साथ binary में बदलो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "45÷2=22 r1, 22÷2=11 r0, 11÷2=5 r1, 5÷2=2 r1, 2÷2=1 r0, 1÷2=0 r1. Upwards: 101101.",
+     "hi": "45÷2=22 शेष 1, 22÷2=11 शेष 0, 11÷2=5 शेष 1, 5÷2=2 शेष 1, 2÷2=1 शेष 0, 1÷2=0 शेष 1। नीचे से: 101101।"
+    },
+    "rubric": [
+     {
+      "en": "Repeated division by 2 with remainders.",
+      "hi": "2 से बार-बार भाग और शेष।"
+     },
+     {
+      "en": "Remainders read upwards: 101101.",
+      "hi": "शेष नीचे से: 101101।"
+     }
+    ]
+   },
+   {
+    "id": "test-q18",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Convert (101100.11)₂ to decimal.",
+     "hi": "(101100.11)₂ को decimal में बदलो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "32 + 8 + 4 = 44 and 0.5 + 0.25 = 0.75, so 44.75.",
+     "hi": "32 + 8 + 4 = 44 और 0.5 + 0.25 = 0.75, यानी 44.75।"
+    },
+    "rubric": [
+     {
+      "en": "Whole part 44 with positional values.",
+      "hi": "पूरा भाग 44, स्थानीय मान से।"
+     },
+     {
+      "en": "Fraction 0.75 with negative powers, total 44.75.",
+      "hi": "भिन्न 0.75, कुल 44.75।"
+     }
+    ]
+   },
+   {
+    "id": "test-q19",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Why do programmers prefer hexadecimal to binary for memory addresses?",
+     "hi": "programmer मेमोरी address के लिए binary की जगह hexadecimal क्यों लेते हैं?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A 16-bit address needs 16 binary digits but only 4 hex digits, since each hex digit is 4 bits. It is shorter and causes fewer copying mistakes.",
+     "hi": "16-bit address को 16 binary अंक चाहिए पर hex में सिर्फ़ 4, क्योंकि हर hex अंक 4 bit है। छोटा है और उतारने में कम ग़लती।"
+    },
+    "rubric": [
+     {
+      "en": "Each hex digit is four bits.",
+      "hi": "हर hex अंक चार bit।"
+     },
+     {
+      "en": "Shorter, so easier to remember and fewer errors.",
+      "hi": "छोटा, याद रखना आसान, कम ग़लती।"
+     }
+    ]
+   },
+   {
+    "id": "test-q20",
+    "type": "long",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Convert (122)₁₀ to binary, octal and hexadecimal, and show that the three agree.",
+     "hi": "(122)₁₀ को binary, octal और hexadecimal में बदलो, और दिखाओ कि तीनों मेल खाते हैं।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Repeated division gives (1111010)₂, (172)₈ and (7A)₁₆. Grouping 1111010 in threes: 001 111 010 = 172. In fours: 0111 1010 = 7A. Back to decimal: 7 × 16 + 10 = 122.",
+     "hi": "बार-बार भाग से (1111010)₂, (172)₈, (7A)₁₆। तीन के समूह: 001 111 010 = 172। चार के: 0111 1010 = 7A। वापस: 7 × 16 + 10 = 122।"
+    },
+    "rubric": [
+     {
+      "en": "Binary 1111010 by division.",
+      "hi": "भाग से binary 1111010।"
+     },
+     {
+      "en": "Octal 172.",
+      "hi": "Octal 172।"
+     },
+     {
+      "en": "Hexadecimal 7A.",
+      "hi": "Hexadecimal 7A।"
+     },
+     {
+      "en": "Check by grouping bits.",
+      "hi": "bit के समूह से जाँच।"
+     },
+     {
+      "en": "Check back to 122 with positional values.",
+      "hi": "स्थानीय मान से 122 की जाँच।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "kecs102"
+ }
+}
