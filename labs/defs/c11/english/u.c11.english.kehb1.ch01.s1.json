@@ -7,81 +7,195 @@
  "topics": [
   {
    "n": "1.1",
-   "title": "The grandmother and the boy over the years",
+   "title": "The grandmother in the picture",
    "labs": [
-    "c11-english-kehb1-ch01-grandmother-years"
+    "c11-english-kehb1-ch01-portrait-build"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.2",
-   "title": "The feelings of the story",
+   "title": "Three phases of a friendship",
    "labs": [
-    "c11-english-kehb1-ch01-feeling-map"
+    "c11-english-kehb1-ch01-shared-life"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Thinking about language: different ways of walking",
-   "labs": [],
-   "why_no_lab": "A short vocabulary list is better learnt by acting it out with a partner than by a toy."
+   "title": "A woman of quiet strength",
+   "labs": [
+    "c11-english-kehb1-ch01-prove-strength"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.4",
+   "title": "The end, and the sparrows",
+   "labs": [
+    "c11-english-kehb1-ch01-sparrow-test"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5",
+   "title": "Pictures made with words",
+   "labs": [
+    "c11-english-kehb1-ch01-figure-maker"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.6",
+   "title": "Words that walk",
+   "labs": [
+    "c11-english-kehb1-ch01-walker"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.7",
+   "title": "Grammar: the past perfect",
+   "labs": [
+    "c11-english-kehb1-ch01-had-timeline"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.8",
+   "title": "Writing: a pen-portrait",
+   "labs": [
+    "c11-english-kehb1-ch01-pen-portrait"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-english-kehb1-ch01-grandmother-years",
+   "id": "c11-english-kehb1-ch01-portrait-build",
    "topic": "1.1",
-   "template": "sequence",
+   "template": "wordworks",
    "title": {
-    "en": "The grandmother and the boy through the years",
-    "hi": "दादी और बालक: बीते हुए साल"
+    "en": "Build the portrait",
+    "hi": "चित्र बनाओ"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "compose",
+    "slots": [
      {
-      "id": "v1",
-      "text": {
-       "en": "As a child he lives in the village, and she walks him to school.",
-       "hi": "बचपन में वह गाँव में रहता है और दादी उसे स्कूल ले जाती है।"
-      }
+      "id": "open",
+      "label": {
+       "en": "Opening: who, and one quality",
+       "hi": "शुरुआत: कौन, और एक गुण"
+      },
+      "kind": "opening"
      },
      {
-      "id": "v2",
-      "text": {
-       "en": "At the temple school she prays; on the way home she feeds the dogs.",
-       "hi": "मंदिर के स्कूल में वह पूजा करती है; लौटते हुए कुत्तों को रोटी खिलाती है।"
-      }
+      "id": "look",
+      "label": {
+       "en": "A look that proves it",
+       "hi": "गुण दिखाती शक्ल की बात"
+      },
+      "kind": "look"
      },
      {
-      "id": "v3",
+      "id": "habit",
+      "label": {
+       "en": "A habit that proves it",
+       "hi": "गुण साबित करती आदत"
+      },
+      "kind": "habit"
+     }
+    ],
+    "options": [
+     {
+      "id": "o1",
       "text": {
-       "en": "They move to the city, where she spins and feeds the sparrows.",
-       "hi": "वे शहर आते हैं, जहाँ वह चरखा कातती और चिड़ियों को दाना डालती है।"
-      }
+       "en": "His grandmother had a calm beauty.",
+       "hi": "उसकी दादी में शांत ख़ूबसूरती थी।"
+      },
+      "slot": "open",
+      "kind": "opening",
+      "quality": "calm"
      },
      {
-      "id": "v4",
+      "id": "o2",
       "text": {
-       "en": "He goes to university and then abroad, and they grow apart.",
-       "hi": "वह विश्वविद्यालय और फिर विदेश जाता है, और दोनों दूर हो जाते हैं।"
-      }
+       "en": "She was a very nice old lady.",
+       "hi": "वह बहुत अच्छी बूढ़ी औरत थीं।"
+      },
+      "slot": "open",
+      "kind": "tells"
      },
      {
-      "id": "v5",
+      "id": "o3",
       "text": {
-       "en": "When he returns she greets him and sings with a drum.",
-       "hi": "लौटने पर वह उसका स्वागत करती है और ढोलक पर गाती है।"
-      }
+       "en": "His grandfather wore a big turban.",
+       "hi": "उसके दादा बड़ी पगड़ी पहनते थे।"
+      },
+      "slot": "open",
+      "kind": "off"
      },
      {
-      "id": "v6",
+      "id": "k1",
       "text": {
-       "en": "She dies; the sparrows sit silent around her.",
-       "hi": "उसकी मृत्यु हो जाती है; चिड़ियाँ चुपचाप उसके चारों ओर बैठी रहती हैं।"
-      }
+       "en": "Her silver hair lay over a pale face above spotless white.",
+       "hi": "उजले कपड़ों के ऊपर पीले-से चेहरे पर चाँदी से बाल थे।"
+      },
+      "slot": "look",
+      "kind": "look",
+      "quality": "calm"
+     },
+     {
+      "id": "k2",
+      "text": {
+       "en": "She was very beautiful to look at.",
+       "hi": "वह देखने में बहुत ख़ूबसूरत थीं।"
+      },
+      "slot": "look",
+      "kind": "tells"
+     },
+     {
+      "id": "k3",
+      "text": {
+       "en": "She hurried about, scolding everyone.",
+       "hi": "वह सबको डाँटती भागती रहतीं।"
+      },
+      "slot": "look",
+      "kind": "habit",
+      "quality": "strict"
+     },
+     {
+      "id": "h1",
+      "text": {
+       "en": "Her lips kept moving in silent prayer.",
+       "hi": "होंठ चुपचाप प्रार्थना में चलते रहते।"
+      },
+      "slot": "habit",
+      "kind": "habit",
+      "quality": "calm"
+     },
+     {
+      "id": "h2",
+      "text": {
+       "en": "She thumped a drum loudly all evening.",
+       "hi": "पूरी शाम ज़ोर से ढोलक पीटती रहीं।"
+      },
+      "slot": "habit",
+      "kind": "habit",
+      "quality": "joy"
+     },
+     {
+      "id": "h3",
+      "text": {
+       "en": "Her face was full of wrinkles.",
+       "hi": "चेहरा झुर्रियों से भरा था।"
+      },
+      "slot": "habit",
+      "kind": "look",
+      "quality": "age"
      }
     ]
    },
@@ -89,46 +203,37 @@
     {
      "kind": "predict",
      "say": {
-      "en": "Which came first in the boy's life: living with his grandmother in the village or going abroad?",
-      "hi": "बालक के जीवन में पहले क्या आया: गाँव में दादी के साथ रहना या विदेश जाना?"
+      "en": "Predict: will “a very nice old lady” pass as an opening?",
+      "hi": "अंदाज़ा लगाओ: क्या “बहुत अच्छी बूढ़ी औरत” शुरुआत में पास होगी?"
      },
      "options": [
       {
-       "id": "village",
-       "en": "Living in the village",
-       "hi": "गाँव में रहना"
+       "id": "a",
+       "en": "No, it shows nothing exact",
+       "hi": "नहीं, इसमें कुछ सटीक नहीं"
       },
       {
-       "id": "abroad",
-       "en": "Going abroad",
-       "hi": "विदेश जाना"
+       "id": "b",
+       "en": "Yes, it is true",
+       "hi": "हाँ, बात सच है"
       }
      ],
-     "answer": "village"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "item:v1",
-     "expect": "placed:v1",
+     "target": "pick:*",
+     "expect": "draft:ok",
      "say": {
-      "en": "Put the card about the village school in its place. Tap the card, then a numbered slot.",
-      "hi": "गाँव के स्कूल वाला कार्ड उसकी जगह पर रखो। कार्ड पर टैप करो, फिर क्रमांक वाले खाने पर।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Arrange all the cards and press Check.",
-      "hi": "सारे कार्ड लगाओ और जाँचो दबाओ।"
+      "en": "Pick one line for each part until all three get a tick.",
+      "hi": "हर हिस्से के लिए एक लाइन चुनो, जब तक तीनों पर ✓ न आए।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The story follows a boy and his grandmother over many years. In the village they are close: she walks him to school and feeds the dogs. In the city he learns new things and she cannot share them, so they drift apart. After he comes back from abroad she greets him with joy and song, and soon she dies. The sparrows that she fed sit silently around her.",
-      "hi": "कहानी एक बालक और उसकी दादी के कई सालों की है। गाँव में वे पास हैं: दादी उसे स्कूल ले जाती है और कुत्तों को रोटी खिलाती है। शहर में वह नई बातें सीखता है जिन्हें दादी बाँट नहीं पातीं, इसलिए दोनों दूर हो जाते हैं। विदेश से लौटने पर दादी खुशी और गीत से उसका स्वागत करती हैं, और जल्द ही उनकी मृत्यु हो जाती है। जिन चिड़ियों को वे दाना देती थीं, वे चुपचाप उनके पास बैठी रहती हैं।"
+      "en": "A portrait promises one quality and then proves it. A line that only praises, or proves something else, weakens it.",
+      "hi": "चित्र एक गुण का वादा करता है और फिर उसे साबित करता है। सिर्फ़ तारीफ़ करने वाली या कुछ और साबित करने वाली लाइन उसे कमज़ोर करती है।"
      }
     },
     {
@@ -136,74 +241,38 @@
      "items": [
       {
        "q": {
-        "en": "Why did the boy and his grandmother grow apart in the city?",
-        "hi": "शहर में बालक और दादी दूर क्यों हो गए?"
+        "en": "Why does the drum line fail here?",
+        "hi": "ढोलक वाली लाइन यहाँ क्यों नहीं चलती?"
        },
        "options": [
         {
-         "en": "He studied new things she could not share",
-         "hi": "वह ऐसी नई बातें पढ़ता था जिन्हें दादी बाँट नहीं सकती थीं"
+         "en": "It never happened",
+         "hi": "ऐसा हुआ ही नहीं"
         },
         {
-         "en": "She no longer loved him",
-         "hi": "दादी अब उससे प्यार नहीं करती थीं"
+         "en": "It is too short",
+         "hi": "यह बहुत छोटी है"
         },
         {
-         "en": "She went away to another city",
-         "hi": "दादी किसी और शहर चली गईं"
+         "en": "It shows joy, not calm",
+         "hi": "यह शांति नहीं, ख़ुशी दिखाती है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "His new schooling and the English way of life were outside her world, so their old closeness changed.",
-        "hi": "उसकी नई पढ़ाई और अंग्रेज़ी तौर-तरीके दादी की दुनिया से बाहर थे, इसलिए पुरानी नज़दीकी बदल गई।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Her love never stopped; the story shows it clearly at the end.",
-         "hi": "उनका प्यार कभी कम नहीं हुआ; कहानी अंत में यह साफ़ दिखाती है।"
-        },
-        {
-         "en": "She stayed in the same house with him. The distance was in their interests, not in miles.",
-         "hi": "वह उसी घर में उसके साथ रहती थीं। दूरी रुचियों की थी, मीलों की नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What do the silent sparrows at the end show?",
-        "hi": "अंत में चुप बैठी चिड़ियाँ क्या दिखाती हैं?"
-       },
-       "options": [
-        {
-         "en": "They did not like the weather",
-         "hi": "उन्हें मौसम पसंद नहीं था"
-        },
-        {
-         "en": "They felt the loss of the one who fed them",
-         "hi": "उन्हें दाना देने वाली के जाने का दुख हुआ"
-        },
-        {
-         "en": "They were waiting for the boy",
-         "hi": "वे बालक की प्रतीक्षा कर रही थीं"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "The birds' silence shows how much the grandmother meant to them, and it makes the reader feel the loss too.",
-        "hi": "चिड़ियों की चुप्पी दिखाती है कि दादी उनके लिए कितनी प्यारी थीं, और पाठक भी नुकसान महसूस करता है।"
+        "en": "The opening promised calm.",
+        "hi": "शुरुआत ने शांति का वादा किया था।"
        },
        "wrong": [
         {
-         "en": "Weather is not mentioned. The silence is about her death.",
-         "hi": "मौसम का ज़िक्र नहीं है। चुप्पी उनकी मृत्यु के बारे में है।"
+         "en": "It did happen, on the evening he returned.",
+         "hi": "हुआ था, उसके लौटने की शाम।"
         },
-        "",
         {
-         "en": "The boy is not what the sparrows watch. They sit around the grandmother.",
-         "hi": "चिड़ियाँ बालक को नहीं देख रहीं। वे दादी के पास बैठी हैं।"
-        }
+         "en": "Length is not the test.",
+         "hi": "लंबाई कसौटी नहीं है।"
+        },
+        ""
        ]
       }
      ]
@@ -211,94 +280,117 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of an elder at home. What small daily thing do they do that you would miss? Tell a friend.",
-      "hi": "घर के किसी बड़े के बारे में सोचो। वे रोज़ क्या छोटा काम करते हैं जिसकी कमी तुम्हें खलेगी? दोस्त को बताओ।"
+      "en": "Try each wrong line and read the reason.",
+      "hi": "हर ग़लत लाइन लगाकर कारण पढ़ो।"
      }
     }
    ]
   },
   {
-   "id": "c11-english-kehb1-ch01-feeling-map",
+   "id": "c11-english-kehb1-ch01-shared-life",
    "topic": "1.2",
-   "template": "reader",
+   "template": "wordworks",
    "title": {
-    "en": "The story's feeling map",
-    "hi": "कहानी का भावना-मानचित्र"
+    "en": "What they still share",
+    "hi": "अब भी क्या साझा है"
    },
    "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "emotion-map",
-    "lang": "en",
-    "passage": {
-     "title": {
-      "en": "The grandmother and the boy",
-      "hi": "दादी और बालक"
+    "mode": "bond",
+    "phases": [
+     {
+      "en": "Village phase: always together",
+      "hi": "गाँव वाला पड़ाव: हमेशा साथ"
      },
-     "lines": [
-      "In the village the boy and his grandmother walk to school together every morning.",
-      "She sits and prays at the temple school and feeds the village dogs on the way home.",
-      "In the city she has no school to walk him to, and she feels left out of his new world.",
-      "Every afternoon she spins at her wheel and feeds hundreds of sparrows.",
-      "When he goes away for many years, she grows quieter and lonelier.",
-      "On his return she is full of joy and sings with a drum.",
-      "Soon she falls ill and dies, and the sparrows sit silently around her."
-     ]
-    },
-    "emotions": [
-     "love",
-     "calm",
-     "worry",
-     "calm",
-     "sadness",
-     "joy",
-     "sadness"
+     {
+      "en": "City phase: one room, two worlds",
+      "hi": "शहर वाला पड़ाव: एक कमरा, दो दुनिया"
+     },
+     {
+      "en": "University phase: apart",
+      "hi": "यूनिवर्सिटी वाला पड़ाव: अलग"
+     }
+    ],
+    "links": [
+     {
+      "id": "walk",
+      "text": {
+       "en": "walk to school",
+       "hi": "साथ स्कूल जाना"
+      },
+      "lost": 1
+     },
+     {
+      "id": "lessons",
+      "text": {
+       "en": "she follows his lessons",
+       "hi": "वह पढ़ाई समझती हैं"
+      },
+      "lost": 1
+     },
+     {
+      "id": "room",
+      "text": {
+       "en": "one room",
+       "hi": "एक कमरा"
+      },
+      "lost": 2
+     },
+     {
+      "id": "love",
+      "text": {
+       "en": "her love for him",
+       "hi": "उसके लिए दादी का प्यार"
+      },
+      "lost": 0
+     }
     ]
    },
    "steps": [
     {
      "kind": "predict",
      "say": {
-      "en": "How does the grandmother feel when the boy comes home from abroad?",
-      "hi": "जब बालक विदेश से लौटता है तो दादी कैसा महसूस करती हैं?"
+      "en": "Predict: after the move to the city, do they still share a room?",
+      "hi": "अंदाज़ा लगाओ: शहर आने के बाद क्या कमरा साझा रहता है?"
      },
      "options": [
       {
-       "id": "joy",
-       "en": "Joyful",
-       "hi": "खुश"
+       "id": "a",
+       "en": "Yes, for some years",
+       "hi": "हाँ, कुछ साल"
       },
       {
-       "id": "angry",
-       "en": "Angry",
-       "hi": "नाराज़"
+       "id": "b",
+       "en": "No, it goes at once",
+       "hi": "नहीं, तुरंत छूट जाता है"
       }
      ],
-     "answer": "joy"
+     "answer": "a"
     },
     {
      "kind": "do",
-     "target": "line:0",
-     "expect": "line:0",
+     "target": "link:*",
+     "expect": "phase:1",
      "say": {
-      "en": "Tap the first line, then choose the feeling that fits it.",
-      "hi": "पहली पंक्ति पर टैप करो, फिर उसके अनुसार भावना चुनो।"
+      "en": "Switch off exactly what was lost when they moved to the city.",
+      "hi": "बस वही बंद करो जो शहर आने पर छूटा।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "map-done",
+     "target": "link:*",
+     "expect": "phase:2",
      "say": {
-      "en": "Choose a feeling for every line until the map is done.",
-      "hi": "हर पंक्ति के लिए भावना चुनो, जब तक मानचित्र पूरा न हो।"
+      "en": "Now switch off what university took away too.",
+      "hi": "अब यूनिवर्सिटी ने जो और छीना, वह भी बंद करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A feeling map shows how the mood of a story rises and falls. Here it begins warm and close, dips when the boy and his grandmother drift apart, rises with her joy at his return, and falls again at her death. Noticing these changes helps you understand why the ending feels so sad.",
-      "hi": "भावना-मानचित्र दिखाता है कि कहानी का मन कैसे ऊपर-नीचे होता है। यहाँ वह गर्माहट और नज़दीकी से शुरू होता है, दादी और बालक के दूर होने पर गिरता है, लौटने की खुशी में उठता है और मृत्यु पर फिर गिरता है। इन बदलावों को देखने से समझ आता है कि अंत इतना उदास क्यों लगता है।"
+      "en": "The city takes the walk and the lessons; university takes the shared room. Her love is never switched off, and the homecoming shows it.",
+      "hi": "शहर साथ चलना और पढ़ाई छीनता है; यूनिवर्सिटी साझा कमरा। प्यार कभी बंद नहीं होता, घर-वापसी इसे दिखाती है।"
      }
     },
     {
@@ -306,73 +398,37 @@
      "items": [
       {
        "q": {
-        "en": "At which point in the story is the grandmother happiest?",
-        "hi": "कहानी में दादी कब सबसे खुश हैं?"
+        "en": "Which change began the distance?",
+        "hi": "दूरी किस बदलाव से शुरू हुई?"
        },
        "options": [
         {
-         "en": "When she sings on his return",
-         "hi": "जब वह उसके लौटने पर गाती हैं"
+         "en": "The separate room",
+         "hi": "अलग कमरा"
         },
         {
-         "en": "When he leaves for university",
-         "hi": "जब वह विश्वविद्यालय जाता है"
+         "en": "The move to the city",
+         "hi": "शहर आना"
         },
         {
-         "en": "When she falls ill",
-         "hi": "जब वह बीमार पड़ती हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Her singing with the drum shows her joy at having him home.",
-        "hi": "ढोलक के साथ उनका गाना उसके घर लौटने की खुशी दिखाता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "His going away makes her quieter, not happier.",
-         "hi": "उसके जाने से वह शांत हो जाती हैं, खुश नहीं।"
-        },
-        {
-         "en": "Illness is a sad turn in the story.",
-         "hi": "बीमारी कहानी का उदास मोड़ है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is the last line on the feeling map low?",
-        "hi": "भावना-मानचित्र की आख़िरी पंक्ति नीचे क्यों है?"
-       },
-       "options": [
-        {
-         "en": "The sparrows left",
-         "hi": "चिड़ियाँ उड़ गईं"
-        },
-        {
-         "en": "The grandmother dies and everyone is silent",
-         "hi": "दादी की मृत्यु हो जाती है और सब चुप हैं"
-        },
-        {
-         "en": "The boy is angry",
-         "hi": "बालक नाराज़ है"
+         "en": "His going abroad",
+         "hi": "विदेश जाना"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Death and silence bring the story to its saddest point.",
-        "hi": "मृत्यु और चुप्पी कहानी को सबसे उदास मोड़ पर ले आती हैं।"
+        "en": "The shared routine ended then.",
+        "hi": "साझी दिनचर्या तभी ख़त्म हुई।"
        },
        "wrong": [
         {
-         "en": "The birds stay and sit around her, so they did not leave.",
-         "hi": "चिड़ियाँ रुकी रहती हैं और उसके पास बैठी हैं, उड़ी नहीं।"
+         "en": "That came later and completed it.",
+         "hi": "वह बाद में आया और दूरी पूरी की।"
         },
         "",
         {
-         "en": "Anger is not the feeling of the last scene; it is sorrow.",
-         "hi": "आख़िरी दृश्य का भाव क्रोध नहीं, दुख है।"
+         "en": "By then they were already far apart.",
+         "hi": "तब तक दूरी बन चुकी थी।"
         }
        ]
       }
@@ -381,8 +437,955 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Draw your own feeling curve for a day at school. Where does it rise? Where does it fall?",
-      "hi": "स्कूल के एक दिन का अपना भावना-वक्र बनाओ। वह कहाँ ऊपर जाता है? कहाँ नीचे?"
+      "en": "Switch off her love and read what the bench says.",
+      "hi": "प्यार बंद करके पढ़ो कि क्या लिखा आता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-prove-strength",
+   "topic": "1.3",
+   "template": "wordworks",
+   "title": {
+    "en": "Prove the quality",
+    "hi": "गुण साबित करो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "evidence",
+    "claims": [
+     {
+      "id": "calm",
+      "text": {
+       "en": "She had great self-control.",
+       "hi": "उनमें गज़ब का संयम था।"
+      }
+     },
+     {
+      "id": "kind",
+      "text": {
+       "en": "She was kind to living things.",
+       "hi": "वह जीवों पर दया करती थीं।"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "At the station she showed no emotion.",
+       "hi": "स्टेशन पर भावना नहीं दिखाई।"
+      },
+      "proves": [
+       "calm"
+      ],
+      "why": {
+       "en": "Staying composed shows control, not care for animals.",
+       "hi": "शांत रहना संयम है, जीवों की देखभाल नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "She accepted a lonely room without complaint.",
+       "hi": "अकेलापन बिना शिकायत माना।"
+      },
+      "proves": [
+       "calm"
+      ],
+      "why": {
+       "en": "Bearing loneliness shows control, not kindness to creatures.",
+       "hi": "अकेलापन सहना संयम है, दया नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "She carried chapattis for the village dogs.",
+       "hi": "गाँव के कुत्तों के लिए रोटियाँ ले जातीं।"
+      },
+      "proves": [
+       "kind"
+      ],
+      "why": {
+       "en": "Feeding dogs shows care, not control of feeling.",
+       "hi": "कुत्तों को खिलाना दया है, संयम नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "She broke bread for the sparrows daily.",
+       "hi": "रोज़ चिड़ियों के लिए रोटी तोड़तीं।"
+      },
+      "proves": [
+       "kind"
+      ],
+      "why": {
+       "en": "Feeding birds shows care, not control of feeling.",
+       "hi": "चिड़ियों को खिलाना दया है, संयम नहीं।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "She had a wrinkled face.",
+       "hi": "चेहरा झुर्रियों भरा था।"
+      },
+      "proves": [],
+      "why": {
+       "en": "A look shows age, not a quality.",
+       "hi": "शक्ल उम्र दिखाती है, गुण नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: does feeding sparrows prove self-control?",
+      "hi": "अंदाज़ा लगाओ: क्या चिड़ियों को खिलाना संयम साबित करता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it proves kindness",
+       "hi": "नहीं, दया साबित करता है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, any good act does",
+       "hi": "हाँ, हर अच्छा काम करता है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "strong:calm",
+     "say": {
+      "en": "Pin two proofs that show self-control, and nothing else.",
+      "hi": "संयम दिखाने वाले दो सबूत लगाओ, और कुछ नहीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "strong:kind",
+     "say": {
+      "en": "Now tap the claim about kindness and pin its two proofs.",
+      "hi": "अब दया वाले दावे पर टैप करो और उसके दो सबूत लगाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A good answer gives a claim and then proof of that very claim. A true fact that proves something else does not help.",
+      "hi": "अच्छा जवाब दावा करता है, फिर उसी दावे का सबूत देता है। कोई सच्ची बात जो कुछ और साबित करे, काम नहीं आती।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which proves self-control?",
+        "hi": "संयम क्या साबित करता है?"
+       },
+       "options": [
+        {
+         "en": "Calm at the farewell",
+         "hi": "विदाई में शांत रहना"
+        },
+        {
+         "en": "Feeding the dogs",
+         "hi": "कुत्तों को खिलाना"
+        },
+        {
+         "en": "Wrinkles",
+         "hi": "झुर्रियाँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "She held her feelings in.",
+        "hi": "उन्होंने भावनाएँ थामीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That shows kindness.",
+         "hi": "वह दया दिखाता है।"
+        },
+        {
+         "en": "They show age.",
+         "hi": "वे उम्र दिखाती हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pin a wrong card and read why it does not fit.",
+      "hi": "ग़लत कार्ड लगाकर पढ़ो कि वह क्यों फ़िट नहीं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-sparrow-test",
+   "topic": "1.4",
+   "template": "wordworks",
+   "title": {
+    "en": "Test two explanations",
+    "hi": "दो वजहें परखो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "evidence",
+    "claims": [
+     {
+      "id": "full",
+      "text": {
+       "en": "The sparrows were simply not hungry.",
+       "hi": "चिड़ियों को बस भूख नहीं थी।"
+      }
+     },
+     {
+      "id": "grief",
+      "text": {
+       "en": "The sparrows were mourning her.",
+       "hi": "चिड़ियाँ उनके लिए शोक कर रही थीं।"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "They sat around her without chirping.",
+       "hi": "बिना चहचहाए आसपास बैठीं।"
+      },
+      "proves": [
+       "grief"
+      ],
+      "why": {
+       "en": "Silence does not show a full stomach.",
+       "hi": "चुप्पी से पेट भरा होना साबित नहीं होता।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "They flew off quietly only when the body left.",
+       "hi": "शव जाने पर ही चुपचाप उड़ीं।"
+      },
+      "proves": [
+       "grief"
+      ],
+      "why": {
+       "en": "Waiting for her body has nothing to do with hunger.",
+       "hi": "शव के जाने तक रुकने का भूख से लेना-देना नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "They took no notice of the bread.",
+       "hi": "रोटी की तरफ़ देखा तक नहीं।"
+      },
+      "proves": [
+       "grief",
+       "full"
+      ],
+      "why": {
+       "en": "Refusing bread alone fits both ideas.",
+       "hi": "अकेले रोटी ठुकराना दोनों बातों पर बैठता है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "The sweeper cleared the crumbs next morning.",
+       "hi": "अगली सुबह झाड़ू वाले ने टुकड़े साफ़ किए।"
+      },
+      "proves": [],
+      "why": {
+       "en": "This happened after they had gone and explains nothing.",
+       "hi": "यह उनके जाने के बाद हुआ, कुछ नहीं समझाता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: which idea can collect two proofs?",
+      "hi": "अंदाज़ा लगाओ: किस बात को दो सबूत मिलेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Mourning",
+       "hi": "शोक"
+      },
+      {
+       "id": "b",
+       "en": "Not hungry",
+       "hi": "भूख न होना"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "strong:grief",
+     "say": {
+      "en": "Try both claims. Then pin two proofs on the one that can be proved.",
+      "hi": "दोनों दावे आज़माओ। फिर जो साबित हो सके, उस पर दो सबूत लगाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The refused bread alone could mean many things. Their silence and waiting settle it: they were mourning.",
+      "hi": "अकेले रोटी ठुकराने के कई मतलब हो सकते हैं। चुप्पी और इंतज़ार बात तय करते हैं: वे शोक में थीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is “not hungry” weak?",
+        "hi": "“भूख नहीं थी” कमज़ोर क्यों है?"
+       },
+       "options": [
+        {
+         "en": "Bread was never thrown",
+         "hi": "रोटी डाली ही नहीं गई"
+        },
+        {
+         "en": "Sparrows never eat bread",
+         "hi": "चिड़ियाँ रोटी खाती ही नहीं"
+        },
+        {
+         "en": "It cannot explain their silence",
+         "hi": "यह चुप्पी नहीं समझाता"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A full bird still chirps.",
+        "hi": "पेट भरा पक्षी भी चहकता है।"
+       },
+       "wrong": [
+        {
+         "en": "The mother threw it.",
+         "hi": "माँ ने डाली थी।"
+        },
+        {
+         "en": "They ate hers every day.",
+         "hi": "रोज़ उनकी रोटी खाती थीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Pin only the bread card on each claim. What happens?",
+      "hi": "हर दावे पर सिर्फ़ रोटी वाला कार्ड लगाओ। क्या होता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-figure-maker",
+   "topic": "1.5",
+   "template": "wordworks",
+   "title": {
+    "en": "Make each figure of speech",
+    "hi": "हर अलंकार ख़ुद बनाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "figure",
+    "things": [
+     {
+      "id": "face",
+      "w": "Her face"
+     },
+     {
+      "id": "house",
+      "w": "The house"
+     },
+     {
+      "id": "drum",
+      "w": "The old drum"
+     }
+    ],
+    "images": [
+     {
+      "id": "map",
+      "w": "an old map"
+     },
+     {
+      "id": "nest",
+      "w": "a nest"
+     },
+     {
+      "id": "cloud",
+      "w": "a rain cloud"
+     }
+    ],
+    "acts": [
+     {
+      "id": "groan",
+      "w": "groaned"
+     },
+     {
+      "id": "wait",
+      "w": "waited for her"
+     },
+     {
+      "id": "sigh",
+      "w": "sighed"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: if you change “was like” to “was”, what changes?",
+      "hi": "अंदाज़ा लगाओ: “was like” को “was” करने पर क्या बदलता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Simile becomes metaphor",
+       "hi": "उपमा रूपक बन जाती है"
+      },
+      {
+       "id": "b",
+       "en": "Metaphor becomes simile",
+       "hi": "रूपक उपमा बन जाता है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "all-three",
+     "say": {
+      "en": "Make one simile, one metaphor and one personification.",
+      "hi": "एक उपमा, एक रूपक और एक मानवीकरण बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The joining words decide the figure: “like” gives a simile, plain “was” a metaphor, and a human action gives personification.",
+      "hi": "जोड़ने वाले शब्द अलंकार तय करते हैं: “like” से उपमा, सीधे “was” से रूपक, और इंसानी काम से मानवीकरण।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which figure is “The house waited for her.”?",
+        "hi": "“The house waited for her.” कौन-सा अलंकार है?"
+       },
+       "options": [
+        {
+         "en": "Metaphor",
+         "hi": "रूपक"
+        },
+        {
+         "en": "Personification",
+         "hi": "मानवीकरण"
+        },
+        {
+         "en": "Simile",
+         "hi": "उपमा"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A house cannot wait; a person can.",
+        "hi": "घर इंतज़ार नहीं कर सकता; इंसान कर सकता है।"
+       },
+       "wrong": [
+        {
+         "en": "The house is not called another thing.",
+         "hi": "घर को कोई और चीज़ नहीं कहा गया।"
+        },
+        "",
+        {
+         "en": "There is no like or as.",
+         "hi": "like या as नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Which of your sentences gives the clearest picture?",
+      "hi": "तुम्हारे किस वाक्य से सबसे साफ़ तस्वीर बनती है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-walker",
+   "topic": "1.6",
+   "template": "wordworks",
+   "title": {
+    "en": "Change the walker, find the verb",
+    "hi": "चलने वाला बदलो, क्रिया पाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "verb"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: a fresh man with a hurt leg is showing off. Which verb wins?",
+      "hi": "अंदाज़ा लगाओ: पैर दुखता आदमी ताज़ा है और अकड़ में है। कौन-सी क्रिया?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "hobble",
+       "hi": "hobble (लंगड़ाकर चलना)"
+      },
+      {
+       "id": "b",
+       "en": "swagger",
+       "hi": "swagger (अकड़कर चलना)"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "dial:*",
+     "expect": "walk:trudge",
+     "say": {
+      "en": "Set up a porter at the end of a long shift so that the verb is trudge.",
+      "hi": "लंबी ड्यूटी के बाद का क़ुली बनाओ ताकि क्रिया trudge आए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "dial:*",
+     "expect": "walk:hobble",
+     "say": {
+      "en": "Now make the grandmother’s kind of walk: hobble.",
+      "hi": "अब दादी जैसी चाल बनाओ: hobble।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The verb follows from the body and the mood. One word then tells the reader all of it.",
+      "hi": "क्रिया शरीर और मन से तय होती है। फिर एक शब्द पाठक को सब बता देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A half-asleep child goes to brush his teeth. He…",
+        "hi": "आधी नींद में बच्चा ब्रश करने जाता है। वह…"
+       },
+       "options": [
+        "shuffles",
+        "strides",
+        "swaggers"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Sleepy feet drag.",
+        "hi": "नींद में पैर घिसटते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Stride needs energy.",
+         "hi": "stride में जोश चाहिए।"
+        },
+        {
+         "en": "Swagger is showing off.",
+         "hi": "swagger अकड़ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try every setting and say a sentence with each verb.",
+      "hi": "हर सेटिंग आज़माओ और हर क्रिया से वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-had-timeline",
+   "topic": "1.7",
+   "template": "wordworks",
+   "title": {
+    "en": "Move “had” along the time line",
+    "hi": "“had” को समय-रेखा पर चलाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "tense",
+    "story": "a",
+    "a": {
+     "s": "she",
+     "past": "gathered the women",
+     "part": "gathered the women",
+     "hi": "औरतों को बुलाना"
+    },
+    "b": {
+     "s": "the singing",
+     "past": "began",
+     "part": "begun",
+     "hi": "गाना शुरू होना"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: which action gets “had”?",
+      "hi": "अंदाज़ा लगाओ: “had” किस काम पर लगेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The one that happened first",
+       "hi": "जो पहले हुआ"
+      },
+      {
+       "id": "b",
+       "en": "The one written first",
+       "hi": "जो पहले लिखा गया"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "*",
+     "expect": "made:a:before",
+     "say": {
+      "en": "Choose what happened first as in the story, then “before”.",
+      "hi": "कहानी वाला पहला काम चुनो, फिर “before”।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "join:*",
+     "expect": "made:a:when",
+     "say": {
+      "en": "Keep the order and change the word to “when”. Where is had now?",
+      "hi": "क्रम वही रखो, शब्द “when” करो। अब had कहाँ है?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "With “when”, the earlier action is written second, yet it still takes had. Time decides, not the place in the sentence.",
+      "hi": "“when” के साथ पहले वाला काम बाद में लिखा है, फिर भी had उसी पर है। वक़्त तय करता है, वाक्य में जगह नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Choose the right one.",
+        "hi": "सही वाक्य चुनो।"
+       },
+       "options": [
+        {
+         "en": "We ate before he had came.",
+         "hi": "वाक्य: We ate before he had came."
+        },
+        {
+         "en": "We have eaten before he came.",
+         "hi": "वाक्य: We have eaten before he came."
+        },
+        {
+         "en": "We had eaten before he came.",
+         "hi": "वाक्य: We had eaten before he came."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Eating was earlier, so it takes had.",
+        "hi": "खाना पहले हुआ, इसलिए had।"
+       },
+       "wrong": [
+        {
+         "en": "Had is on the later action, and needs “come”.",
+         "hi": "had बाद वाले काम पर है, और “come” चाहिए।"
+        },
+        {
+         "en": "Have links to now, not to a past moment.",
+         "hi": "have अभी से जोड़ता है, बीते पल से नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Swap the order and read what changes.",
+      "hi": "क्रम पलटो और देखो क्या बदलता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-english-kehb1-ch01-pen-portrait",
+   "topic": "1.8",
+   "template": "wordworks",
+   "title": {
+    "en": "Draft a pen-portrait",
+    "hi": "शब्द-चित्र का ड्राफ़्ट बनाओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "compose",
+    "slots": [
+     {
+      "id": "open",
+      "label": {
+       "en": "Opening: who, and one quality",
+       "hi": "शुरुआत: कौन, और एक गुण"
+      },
+      "kind": "opening"
+     },
+     {
+      "id": "moment",
+      "label": {
+       "en": "One moment that proves it",
+       "hi": "गुण साबित करता एक पल"
+      },
+      "kind": "moment"
+     },
+     {
+      "id": "close",
+      "label": {
+       "en": "Closing: what it means to you",
+       "hi": "अंत: तुम्हारे लिए मतलब"
+      },
+      "kind": "closing"
+     }
+    ],
+    "options": [
+     {
+      "id": "o1",
+      "text": {
+       "en": "My grandfather is the most patient man I know.",
+       "hi": "मेरे दादा सबसे धीरज वाले इंसान हैं।"
+      },
+      "slot": "open",
+      "kind": "opening",
+      "quality": "patient"
+     },
+     {
+      "id": "o2",
+      "text": {
+       "en": "My uncle is the bravest man I know.",
+       "hi": "मेरे चाचा सबसे बहादुर इंसान हैं।"
+      },
+      "slot": "open",
+      "kind": "opening",
+      "quality": "brave"
+     },
+     {
+      "id": "o3",
+      "text": {
+       "en": "My grandfather is very good.",
+       "hi": "मेरे दादा बहुत अच्छे हैं।"
+      },
+      "slot": "open",
+      "kind": "tells"
+     },
+     {
+      "id": "m1",
+      "text": {
+       "en": "He spent an hour untangling my kite string.",
+       "hi": "उन्होंने एक घंटा लगाकर मेरी पतंग की डोर सुलझाई।"
+      },
+      "slot": "moment",
+      "kind": "moment",
+      "quality": "patient"
+     },
+     {
+      "id": "m2",
+      "text": {
+       "en": "He pulled a calf out of a flooded ditch.",
+       "hi": "उन्होंने बाढ़ के गड्ढे से बछड़ा निकाला।"
+      },
+      "slot": "moment",
+      "kind": "moment",
+      "quality": "brave"
+     },
+     {
+      "id": "m3",
+      "text": {
+       "en": "He is patient and brave in many ways.",
+       "hi": "वह कई तरह से धीरज वाले और बहादुर हैं।"
+      },
+      "slot": "moment",
+      "kind": "tells"
+     },
+     {
+      "id": "c1",
+      "text": {
+       "en": "When I want to give up, I think of that kite.",
+       "hi": "हार मानने का मन हो तो वह पतंग याद आती है।"
+      },
+      "slot": "close",
+      "kind": "closing",
+      "quality": "patient"
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "When I am scared, I think of that ditch.",
+       "hi": "डर लगे तो वह गड्ढा याद आता है।"
+      },
+      "slot": "close",
+      "kind": "closing",
+      "quality": "brave"
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "He was born in a small town.",
+       "hi": "वह एक छोटे क़स्बे में पैदा हुए थे।"
+      },
+      "slot": "close",
+      "kind": "off"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Predict: can the calf story prove patience?",
+      "hi": "अंदाज़ा लगाओ: क्या बछड़े वाली घटना धीरज साबित कर सकती है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it shows bravery",
+       "hi": "नहीं, वह बहादुरी दिखाती है"
+      },
+      {
+       "id": "b",
+       "en": "Yes, any good story can",
+       "hi": "हाँ, कोई भी अच्छी घटना कर सकती है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:*",
+     "expect": "draft:ok",
+     "say": {
+      "en": "Choose an opening, then a moment and a closing that prove the same quality.",
+      "hi": "एक शुरुआत चुनो, फिर उसी गुण वाला पल और अंत।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "One quality runs from the first line to the last. Change the opening and the proof has to change with it.",
+      "hi": "पहली से आख़िरी लाइन तक एक ही गुण चलता है। शुरुआत बदलो तो सबूत भी बदलना पड़ता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What must the middle moment do?",
+        "hi": "बीच वाला पल क्या करे?"
+       },
+       "options": [
+        {
+         "en": "Add a second quality",
+         "hi": "दूसरा गुण जोड़े"
+        },
+        {
+         "en": "Prove the quality in the opening",
+         "hi": "शुरुआत वाला गुण साबित करे"
+        },
+        {
+         "en": "Repeat the opening",
+         "hi": "शुरुआत दोहराए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Evidence follows the claim.",
+        "hi": "दावे के बाद उसका सबूत।"
+       },
+       "wrong": [
+        {
+         "en": "That splits a short portrait.",
+         "hi": "छोटा चित्र बँट जाता है।"
+        },
+        "",
+        {
+         "en": "Repeating proves nothing.",
+         "hi": "दोहराने से कुछ साबित नहीं होता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build the other portrait too, then write your own in a notebook.",
+      "hi": "दूसरा चित्र भी बनाओ, फिर कॉपी में अपना लिखो।"
      }
     }
    ]
