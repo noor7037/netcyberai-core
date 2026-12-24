@@ -111,6 +111,7 @@
 
   const css = `
 .rpy { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.rpy > * { flex: 0 0 auto; }
 .rpy-h { margin: 0; font-size: 14px; font-weight: 800; }
 .rpy-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .rpy button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 800; cursor: pointer; }

@@ -112,6 +112,7 @@
 
   const css = `
 .sds { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
+.sds > * { flex: 0 0 auto; }
 .sds-count { font-weight: 800; font-size: 14px; }
 .sds-bench { background: #FFFDF9; border: 1.5px solid #E7E1D6; border-radius: 18px; padding: 14px 10px; color: #1C1B1A; text-align: center; }
 .sds-pair { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
