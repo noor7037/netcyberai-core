@@ -117,7 +117,7 @@ describe('what the founder reads', () => {
   });
 
   it('the day filters keep today and drop other days', async () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10); // the filter reads India's date, which is a day ahead of UTC until 05:30
     expect((await get(`?from=${today}&to=${today}&schoolId=${B}`)).body.rows).toHaveLength(2);
     expect((await get('?to=2000-01-01')).body.rows).toEqual([]);
     expect((await get('?from=2999-01-01')).body.rows).toEqual([]);
