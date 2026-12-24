@@ -188,6 +188,66 @@
       },
       rules: [t('While property was a Fundamental Right, limiting it for a Directive Principle led to long court disputes.', 'जब संपत्ति मौलिक अधिकार थी, तो नीति निदेशक तत्व के लिए उस पर सीमा से लंबे मुक़दमे चले।'), t('The 44th amendment (1978) made property a legal right under Article 300A.', '44वें संशोधन (1978) ने संपत्ति को अनुच्छेद 300A के तहत क़ानूनी अधिकार बनाया।'), t('Kesavananda Bharati: Parliament cannot change the basic features of the Constitution.', 'केशवानंद भारती: संसद संविधान की बुनियादी विशेषताएँ नहीं बदल सकती।')],
     },
+    // what a choice of election system does to a legislature and a voter
+    system: {
+      intro: t('Choose how your country will elect its legislature.', 'तय करो कि तुम्हारा देश विधायिका कैसे चुनेगा।'),
+      levers: { method: L(t('Method', 'तरीक़ा'), { fptp: t('one winner per constituency (FPTP)', 'हर निर्वाचन क्षेत्र से एक विजेता (FPTP)'), pr: t('seats in proportion to votes (PR)', 'वोट के अनुपात में सीटें (PR)') }) },
+      events: {
+        work: { n: t('A voter needs help with a local problem', 'मतदाता को स्थानीय समस्या में मदद चाहिए'), run(s) {
+          if (s.method === 'fptp') return res('good', 'She knows her one representative and can hold that person to account.', 'वह अपने एक प्रतिनिधि को जानती है और उससे जवाब माँग सकती है।');
+          return res('mid', 'Several members from party lists represent the area; no single one is clearly hers.', 'इलाक़े के कई सदस्य पार्टी सूची से आते हैं; कोई एक साफ़ तौर पर उसका नहीं।');
+        } },
+        govern: { n: t('Form a government', 'सरकार बनाओ'), run(s) {
+          if (s.method === 'fptp') return res('good', 'The largest party often gets extra seats, so a majority government is easier to form.', 'सबसे बड़े दल को अक्सर ज़्यादा सीटें मिलती हैं, इसलिए बहुमत की सरकार आसान होती है।');
+          return res('mid', 'No single party may have a majority; parties may need to form a coalition.', 'हो सकता है किसी एक दल को बहुमत न मिले; दलों को गठबंधन करना पड़े।');
+        } },
+        small: { n: t('A small party gets 10% of votes everywhere', 'छोटे दल को हर जगह 10% वोट मिलते हैं'), run(s) {
+          if (s.method === 'fptp') return res('bad', 'It may win no seat at all, since it is first nowhere.', 'हो सकता है उसे एक भी सीट न मिले, क्योंकि वह कहीं आगे नहीं।');
+          return res('good', 'It gets about one tenth of the seats.', 'उसे लगभग दसवाँ हिस्सा सीटें मिलती हैं।');
+        } },
+      },
+      rules: [t('FPTP: the candidate with the most votes wins, even without a majority.', 'FPTP: सबसे ज़्यादा वोट वाला जीतता है, बहुमत न हो तब भी।'), t('PR: each party gets seats in the same proportion as its votes.', 'PR: हर दल को उसके वोट के अनुपात में सीटें।')],
+    },
+    // who may vote and who may stand
+    eligible: {
+      intro: t('A citizen wants to take part in an election.', 'एक नागरिक चुनाव में हिस्सा लेना चाहता है।'),
+      levers: {
+        age: L(t('Age', 'उम्र'), { a17: t('17', '17'), a19: t('19', '19'), a26: t('26', '26') }),
+        school: L(t('Schooling', 'पढ़ाई'), { none: t('never went to school', 'कभी स्कूल नहीं गया'), college: t('a college degree', 'कॉलेज की डिग्री') }),
+        jail: L(t('Past sentence', 'पुरानी सज़ा'), { no: t('none', 'कोई नहीं'), two: t('imprisoned for 2 years for an offence', 'किसी अपराध में 2 साल क़ैद') }),
+      },
+      events: {
+        vote: { n: t('Can this person vote?', 'क्या यह वोट दे सकता है?'), run(s) {
+          if (s.age === 'a17') return res('bad', 'Not yet: the voting age is 18.', 'अभी नहीं: वोट की उम्र 18 है।');
+          return res('good', 'Yes. Schooling and income make no difference.', 'हाँ। पढ़ाई और आमदनी से फ़र्क़ नहीं पड़ता।');
+        } },
+        stand: { n: t('Can this person stand for the Lok Sabha?', 'क्या यह लोक सभा चुनाव लड़ सकता है?'), run(s) {
+          if (s.age !== 'a26') return res('bad', 'No: a candidate must be at least 25.', 'नहीं: उम्मीदवार कम से कम 25 का हो।');
+          if (s.jail === 'two') return res('bad', 'No: imprisonment of two or more years for an offence disqualifies.', 'नहीं: अपराध में दो या ज़्यादा साल की क़ैद से अयोग्यता।');
+          return res('good', 'Yes. There is no rule about schooling, income, class or gender.', 'हाँ। पढ़ाई, आमदनी, वर्ग या लिंग पर कोई नियम नहीं।');
+        } },
+      },
+      rules: [t('Every citizen aged 18 or more can vote (since the 1989 amendment; before that 21).', '18 या ज़्यादा का हर नागरिक वोट दे सकता है (1989 के संशोधन से; पहले 21)।'), t('For the Lok Sabha or an Assembly a candidate must be at least 25.', 'लोक सभा या विधान सभा के लिए उम्मीदवार कम से कम 25 का हो।'), t('A legal rule disqualifies a person imprisoned for two or more years for an offence. This model leaves out the other legal restrictions.', 'दो या ज़्यादा साल की क़ैद वाला अयोग्य होता है। यह मॉडल बाक़ी क़ानूनी पाबंदियाँ छोड़ देता है।')],
+    },
+    // how an election commission is protected
+    commission: {
+      intro: t('Design the protection of an election commission, then test it.', 'निर्वाचन आयोग की सुरक्षा तय करो, फिर परखो।'),
+      levers: {
+        remove: L(t('The Chief Election Commissioner is removed', 'मुख्य निर्वाचन आयुक्त हटाया जाता है'), { gov: t('whenever the government likes', 'सरकार जब चाहे'), houses: t('only if both Houses recommend it by special majority', 'तभी जब दोनों सदन विशेष बहुमत से कहें') }),
+        control: L(t('During elections, officers report to', 'चुनाव के समय अधिकारी किसके अधीन'), { gov: t('the ruling government', 'सत्ताधारी सरकार'), ec: t('the Election Commission', 'निर्वाचन आयोग') }),
+      },
+      events: {
+        refuse: { n: t('The CEC refuses to favour the ruling party', 'मुख्य आयुक्त सत्ताधारी दल का पक्ष लेने से मना करता है'), run(s) {
+          if (s.remove === 'gov') return res('bad', 'He can be removed at once, so the next one may give in.', 'उसे तुरंत हटाया जा सकता है, तो अगला झुक सकता है।');
+          return res('good', 'He stays: removing him needs both Houses by special majority.', 'वह बना रहता है: हटाने को दोनों सदनों का विशेष बहुमत चाहिए।');
+        } },
+        officer: { n: t('An officer helps one side', 'एक अधिकारी एक पक्ष की मदद करता है'), run(s) {
+          if (s.control === 'gov') return res('bad', 'The government that gains may protect him.', 'जिस सरकार का फ़ायदा है वही उसे बचा सकती है।');
+          return res('good', 'The Commission can transfer him or act against him.', 'आयोग उसका तबादला कर सकता है या कार्रवाई कर सकता है।');
+        } },
+      },
+      rules: [t('The Chief Election Commissioner can be removed by the President only on a special-majority recommendation of both Houses.', 'मुख्य निर्वाचन आयुक्त को राष्ट्रपति बस दोनों सदनों की विशेष बहुमत वाली सिफ़ारिश पर हटा सकता है।'), t('Officers on election duty are under the Commission, which can transfer them or act against them.', 'चुनाव ड्यूटी पर अधिकारी आयोग के अधीन होते हैं, जो उनका तबादला या कार्रवाई कर सकता है।')],
+    },
     // an argument in an assembly: who can accept it?
     reason: {
       intro: t('You want the assembly to protect land. Choose the reason you give.', 'तुम चाहते हो कि सभा ज़मीन की रक्षा करे। वह वजह चुनो जो तुम दोगे।'),
@@ -204,6 +264,114 @@
       rules: [t('In this model a member accepts a reason only if it also protects that member.', 'इस मॉडल में सदस्य वजह तभी मानता है जब वह उसे भी बचाती हो।'), t('Public reason speaks to everyone, not only to the speaker or the speaker\'s group.', 'सार्वजनिक विवेक सबसे बात करता है, सिर्फ़ बोलने वाले या उसके समूह से नहीं।')],
     },
   };
+
+  // small drawn objects, 40 × 40, one for each choice; the scene and the choice tiles both use them
+  const K = '#1C1B1A', OR = '#E8702A', TE = '#0F766E', PL = '#6D28D9', RE = '#B42318', SK = '#0369A1', PA = '#FFFDF9', GO = '#FBF1D3';
+  const P = (d, f, st, w) => `<path d="${d}" fill="${f || 'none'}" stroke="${st || K}" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const R = (x, y, w, h, f, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r == null ? 3 : r}" fill="${f}" stroke="${K}" stroke-width="1.6"/>`;
+  const O = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="1.6"/>`;
+  const man = (x, y, f, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})">${O(0, -9, 4.5, f)}${P('M-7 8q0-12 7-12t7 12z', f)}</g>`;
+  const doc = (mark) => R(8, 4, 24, 32, PA) + P('M13 12h14M13 18h14M13 24h8') + (mark || '');
+  const lock = (f) => P('M14 20v-6a6 6 0 0 1 12 0v6', 'none', K, 3) + R(10, 19, 20, 16, f);
+  const coin = (x, y, r) => O(x, y, r || 8, '#F2C14E') + P(`M${x - 3} ${y}h6`);
+  const house = (f) => P('M5 18L20 6l15 12z', f) + R(9, 18, 22, 18, PA) + R(17, 26, 7, 10, f, 0);
+  const temple = P('M4 14L20 4l16 10z', GO) + P('M9 16v16M16 16v16M24 16v16M31 16v16', 'none', K, 3) + R(4, 32, 32, 5, GO);
+  const ICON = {
+    secret: R(8, 14, 24, 20, '#D8D2C6') + P('M8 16l12 10 12-10') + lock(K).replace('<', '<g transform="translate(14 -2) scale(.5)"><') + '</g>',
+    public: P('M6 17v8h6l16 9V8L12 17z', OR) + P('M32 14q5 7 0 14'),
+    nothing: `<circle cx="20" cy="20" r="14" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="4 4"/>`,
+    some: coin(13, 26) + man(29, 24, '#C9C3B6'),
+    all: coin(10, 30, 6) + coin(20, 30, 6) + coin(30, 30, 6) + man(10, 14, OR, 0.8) + man(20, 14, TE, 0.8) + man(30, 14, PL, 0.8),
+    nobody: `<g opacity=".35">${man(20, 24, '#C9C3B6', 1.6)}</g>` + P('M8 34L32 8', 'none', RE, 3),
+    crown: man(20, 28, PL, 1.4) + P('M11 12l4 4 5-8 5 8 4-4v10H11z', '#F2C14E'),
+    group: man(8, 26, OR) + man(32, 26, PL) + man(20, 24, TE, 1.3),
+    army: man(20, 27, '#7A7560', 1.4) + P('M10 16q10-16 20 0z', '#5E6B3B'),
+    shut: R(10, 4, 20, 32, '#B9855A') + O(26, 21, 2, K),
+    open: R(10, 4, 20, 32, GO) + P('M10 4l13 6v32l-13-6z', '#B9855A'),
+    bolt: P('M23 3L9 23h9l-2 14 15-21h-9z', '#F2C14E'),
+    march: P('M30 6v30') + P('M30 7l-13 5 13 5', OR) + man(9, 30, TE, 0.9) + man(20, 31, PL, 0.9),
+    split: R(3, 20, 10, 16, SK) + R(15, 12, 10, 24, TE) + R(27, 20, 10, 16, PL),
+    gov: temple + man(20, 26, RE, 0.7),
+    shield: P('M20 4l14 5v10q0 12-14 18Q6 31 6 19V9z', '#E4F3EA', TE, 2.5) + P('M13 20l5 5 9-10', 'none', TE, 3),
+    blank: R(8, 4, 24, 32, PA),
+    guard: doc(P('M28 20l9 3v7q0 6-9 9-9-3-9-9v-7z', '#E4F3EA', TE)),
+    feather: P('M8 34L30 8q8 8-4 18-7 6-15 3z', GO) + P('M8 34l14-15'),
+    wall: [0, 1, 2].map((i) => R(4, 9 + i * 9, 15, 9, OR, 1) + R(21, 9 + i * 9, 15, 9, OR, 1)).join(''),
+    padlock: lock(RE),
+    lawbook: R(8, 6, 25, 29, SK) + P('M13 6v29', 'none', PA) + P('M17 15h11M17 21h11', 'none', PA),
+    star: doc(P('M27 22l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z', '#F2C14E')),
+    school: house(SK) + P('M20 6V1l8 2-8 2'),
+    choosy: house(OR) + P('M4 36L36 8', 'none', RE, 4),
+    door: house(TE) + man(3, 28, OR, 0.8) + man(37, 28, PL, 0.8),
+    exam: doc(P('M20 29l3 3 6-7', 'none', TE, 3)),
+    ladder: P('M13 36V6M27 36V6M13 12h14M13 20h14M13 28h14', 'none', OR, 3) + man(34, 28, TE, 0.8),
+    fir: doc(P('M26 30h10M31 25v10', 'none', RE, 3)),
+    cage: man(20, 25, OR, 1.3) + P('M8 6v30M16 6v30M24 6v30M32 6v30M5 6h30M5 36h30', 'none', K, 1.6),
+    mute: man(20, 28, OR, 1.4) + P('M26 6h10M31 3v0', 'none', RE, 3) + P('M27 3l8 8M35 3l-8 8', 'none', RE, 3),
+    told: man(12, 28, OR, 1.2) + P('M21 6h17v13H27l-6 6z', PA),
+    alone: man(20, 26, OR, 1.6),
+    lawyer: man(12, 28, OR, 1.2) + man(30, 27, K, 1.3) + R(24, 28, 12, 8, '#B9855A'),
+    week: R(6, 8, 28, 28, PA) + P('M6 16h28') + `<text x="20" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="${RE}">7+</text>`,
+    day: O(20, 20, 15, PA) + P('M20 11v9l7 4', 'none', TE, 3),
+    chain: O(12, 24, 7, 'none') + O(22, 20, 7, 'none') + O(30, 14, 7, 'none'),
+    free: man(16, 26, TE, 1.5) + P('M26 20h10M32 15l5 5-5 5', 'none', TE, 3),
+    onecoin: coin(20, 24, 7) + P('M8 34h24'),
+    coins: coin(13, 28) + coin(27, 28) + coin(20, 17),
+    child: man(20, 28, OR, 1),
+    adult: man(20, 25, TE, 1.9),
+    factory: P('M5 36V18l10 6v-6l10 6V8h9v28z', '#C9C3B6') + P('M29 8q-2-5 4-6'),
+    desk: R(6, 22, 28, 4, '#B9855A') + P('M10 26v10M30 26v10') + R(13, 9, 14, 11, SK),
+    talk: man(8, 30, TE, 0.9) + man(32, 30, OR, 0.9) + P('M8 3h24v11H22l-5 5v-5H8z', PA),
+    force: man(26, 28, OR, 1.2) + P('M2 18h14l-3-4M16 18l-3 4', 'none', RE, 4),
+    fire: P('M20 4q12 12 8 24-3 8-8 8t-9-8q-3-9 6-14 0 6 4 6 4-6-1-16z', RE),
+    noaid: coin(12, 14, 8) + house(SK).replace('<path', '<path transform="translate(8 6) scale(.8)"') + P('M4 36L36 8', 'none', RE, 4),
+    land: P('M3 30L15 18h22L25 30z', '#9CBF6A') + house(OR).replace(/<(path|rect)/g, '<$1 transform="translate(12 -1) scale(.55)"'),
+    deed: doc(O(27, 30, 6, OR)),
+    openbook: P('M4 8q9-4 16 2 7-6 16-2v24q-9-4-16 2-7-6-16-2z', PA) + P('M20 10v24'),
+    pillar: R(9, 8, 22, 5, '#C9C3B6') + R(14, 13, 12, 18, '#C9C3B6', 0) + R(9, 31, 22, 5, '#C9C3B6') + P('M20 16v12', 'none', K, 1),
+    onewin: [0, 1, 2].map((i) => R(5 + i * 11, 26 - (i === 1 ? 14 : 0), 9, 10 + (i === 1 ? 14 : 0), i === 1 ? '#F2C14E' : '#C9C3B6')).join(''),
+    seats: [TE, TE, TE, OR, OR, PL, TE, OR, PL].map((f, i) => O(9 + (i % 3) * 11, 9 + Math.floor(i / 3) * 11, 4.5, f)).join(''),
+    age17: `<text x="20" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="${K}">17</text>`,
+    age19: `<text x="20" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="${K}">19</text>`,
+    age26: `<text x="20" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="${K}">26</text>`,
+    noschool: man(20, 26, OR, 1.6),
+    degree: man(20, 29, SK, 1.4) + P('M7 9l13-5 13 5-13 5z', K),
+    me: man(20, 26, PL, 1.6) + P('M27 9h9', 'none', PL, 3),
+    owners: man(10, 26, PL, 1.2) + man(30, 26, PL, 1.2) + P('M5 35h30', 'none', PL, 3),
+  };
+  const ART = {
+    known: { secret: 'secret', public: 'public' }, penalty: { none: 'nothing', some: 'some', all: 'all' }, decider: { nobody: 'nobody', one: 'crown', elected: 'group' },
+    writer: { army: 'army', ruler: 'crown', assembly: 'group' }, debate: { closed: 'shut', open: 'open' }, movement: { sudden: 'bolt', movement: 'march' },
+    power: { one: 'crown', split: 'split' }, elections: { gov: 'gov', indep: 'shield' }, rights: { none: 'blank', written: 'guard' }, amend: { easy: 'feather', harder: 'wall', never: 'padlock' }, duty: { none: 'blank', written: 'school' },
+    listed: { no: 'blank', law: 'lawbook', fr: 'star' }, shops: { any: 'choosy', all: 'door' }, jobs: { same: 'exam', special: 'ladder' },
+    kind: { offence: 'fir', preventive: 'cage' }, grounds: { no: 'mute', yes: 'told' }, lawyer: { no: 'alone', yes: 'lawyer' }, magistrate: { no: 'week', yes: 'day' },
+    will: { forced: 'chain', free: 'free' }, pay: { below: 'onecoin', min: 'coins' }, age: { a12: 'child', a25: 'adult', a17: 'age17', a19: 'age19', a26: 'age26' }, place: { mine: 'factory', office: 'desk' },
+    act: { preach: 'talk', force: 'force', harm: 'fire', none: 'alone', school: 'school', aid: 'noaid' },
+    property: { fr: 'star', legal: 'deed' }, limit: { any: 'openbook', basic: 'pillar' }, method: { fptp: 'onewin', pr: 'seats' },
+    school: { none: 'noschool', college: 'degree' }, jail: { no: 'free', two: 'cage' }, remove: { gov: 'gov', houses: 'shield' }, control: { gov: 'gov', ec: 'shield' },
+    argument: { me: 'me', group: 'owners', all: 'group' },
+  };
+  const icon = (l, o) => ICON[(ART[l] || {})[o]] || ICON.nothing;
+  // the scene: the chosen objects stand between the trouble (left) and the people (right); an event travels as far as they let it
+  const FACE = { good: ['M-3 -8q3 3 6 0', TE], mid: ['M-3 -7h6', '#C99A2E'], bad: ['M-3 -6q3 -3 6 0', RE] };
+  function person(x, y, grade, fill) {
+    const [mouth, tint] = FACE[grade] || ['M-3 -8q3 2 6 0', '#8A8578'];
+    return `<g transform="translate(${x} ${y})${grade === 'bad' ? ' rotate(16)' : ''}">${P('M-9 22q0-22 9-22t9 22z', fill || tint)}${O(0, -9, 9, GO)}${P(mouth)}${O(-3, -11, 0.8, K)}${O(3, -11, 0.8, K)}</g>`;
+  }
+  function scene(c, M, S, r, T) {
+    const n = c.levers.length, w = 232 / n, size = Math.min(52, w - 6);
+    let h = `<rect x="0" y="0" width="360" height="150" rx="14" fill="#E3EEF9"/><rect x="0" y="112" width="360" height="38" fill="#E8D9B5"/>`;
+    c.levers.forEach((l, i) => {
+      const opts = Object.keys(M.levers[l].opts), next = opts[(opts.indexOf(S[l]) + 1) % opts.length], x = 44 + w * i + w / 2;
+      h += `<g class="stc-thing" data-key="pick:${l}:${next}" role="button" tabindex="0" aria-label="${T(M.levers[l].n)}: ${T(M.levers[l].opts[S[l]])}">${R(x - size / 2, 114 - size, size, size, PA, 10)}<g transform="translate(${x - size / 2 + 3} ${117 - size}) scale(${(size - 6) / 40})">${icon(l, S[l])}</g>${R(x - size / 2 + 4, 114, size - 8, 10, '#B9855A', 2)}<text x="${x}" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="${K}">${i + 1}</text></g>`;
+    });
+    if (M.members) h += M.members.map((m, i) => person(288 + (i % 3) * 27, 46 + Math.floor(i / 3) * 46, r ? (i < r.people ? 'good' : 'bad') : null)).join('');
+    else h += [0, 1, 2].map((i) => person(292 + i * 25, 90, r && r.grade)).join('');
+    const stop = !r ? 20 : r.grade === 'good' ? 34 : r.grade === 'mid' ? 160 : 270;
+    h += `<g class="${r ? 'stc-go' : ''}" transform="translate(${stop} 30)" style="--from:${14 - stop}px">${P('M-14-10H6v-7L22 0 6 17v-7h-20z', r && r.grade === 'good' ? '#C9C3B6' : RE)}<text x="-3" y="5" text-anchor="middle" font-size="13" font-weight="900" fill="${PA}">!</text></g>`;
+    if (r && r.grade === 'good') h += P('M62 14v34', 'none', TE, 6);
+    return `<svg class="stc-scene" viewBox="0 0 360 150" role="group" aria-label="${T(t('The scene: tap an object to change it', 'दृश्य: किसी चीज़ को बदलने के लिए उस पर टैप करो'))}">${h}</svg>`;
+  }
 
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   function validate(c) {
@@ -226,7 +394,11 @@
   }
   const css = `
 .stc { display: flex; flex-direction: column; gap: 10px; padding: 10px; color: var(--ink); font-family: var(--font-body, sans-serif); }
-.stc p { margin: 0; } .stc-h { font-weight: 700; font-size: 16px; }
+.stc > * { flex: 0 0 auto; }
+.stc p { margin: 0; }
+.stc-scene { display: block; width: 100%; height: auto; } .stc-thing { cursor: pointer; }
+.stc-go { animation: stc-go 1.1s ease-out both; } @keyframes stc-go { from { translate: var(--from) 0; } to { translate: 0 0; } }
+.stc button svg { width: 34px; height: 34px; flex: 0 0 34px; } .stc .stc-row button { display: flex; align-items: center; gap: 6px; } .stc-h { font-weight: 700; font-size: 16px; }
 .stc-lever { display: flex; flex-direction: column; gap: 6px; } .stc-lever > span { font-weight: 800; font-size: 14px; }
 .stc-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .stc button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; }
@@ -237,7 +409,7 @@
 .stc-meter { height: 14px; border-radius: 8px; border: 1.5px solid #E7E1D6; background: #FFFDF9; margin-top: 8px; overflow: hidden; } .stc-meter i { display: block; height: 100%; background: #0F766E; transition: width .5s; }
 .stc-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .stc-people div { border-radius: 10px; border: 1.5px solid #E7E1D6; background: #FFFDF9; color: #1C1B1A; text-align: center; font-size: 13px; font-weight: 700; padding: 6px 2px; } .stc-people .yes { border-color: #0F766E; background: #E4F3EA; }
 .stc details { font-size: 14px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; } .stc summary { font-weight: 800; cursor: pointer; min-height: 28px; } .stc li { margin: 4px 0; }
-@media (prefers-reduced-motion: reduce) { .stc * { transition: none !important; } }`;
+@media (prefers-reduced-motion: reduce) { .stc * { transition: none !important; animation: none !important; } }`;
 
   function mount(root, c, api) {
     const M = MODELS[c.model], T = (x) => esc(api.t(x));
@@ -246,7 +418,8 @@
     function draw() {
       const r = ran ? M.events[ran].run(S) : null;
       root.innerHTML = `<div class="stc"><p class="stc-h">${T(M.intro)}</p>
-        ${c.levers.map((l) => `<div class="stc-lever" role="group" aria-label="${T(M.levers[l].n)}"><span>${T(M.levers[l].n)}</span><div class="stc-row">${Object.entries(M.levers[l].opts).map(([o, n]) => `<button type="button" data-key="pick:${l}:${o}" aria-pressed="${S[l] === o}">${T(n)}</button>`).join('')}</div></div>`).join('')}
+        ${scene(c, M, S, r, T)}
+        ${c.levers.map((l) => `<div class="stc-lever" role="group" aria-label="${T(M.levers[l].n)}"><span>${c.levers.indexOf(l) + 1}. ${T(M.levers[l].n)}</span><div class="stc-row">${Object.entries(M.levers[l].opts).map(([o, n]) => `<button type="button" data-key="pick:${l}:${o}" aria-pressed="${S[l] === o}"><svg viewBox="0 0 40 40" aria-hidden="true">${icon(l, o)}</svg><span>${T(n)}</span></button>`).join('')}</div></div>`).join('')}
         <div class="stc-row">${c.events.map((x) => `<button type="button" class="stc-run" data-key="run:${x}">▶ ${T(M.events[x].n)}</button>`).join('')}</div>
         <div class="stc-out ${r ? r.grade : ''}" aria-live="polite">${r ? `${r.grade === 'good' ? '✓' : r.grade === 'mid' ? '!' : '✗'} ${T(r.text)}` : T(t('Choose, then press an event.', 'चुनो, फिर कोई घटना दबाओ।'))}${r && r.meter != null ? `<div class="stc-meter" aria-hidden="true"><i style="width:${(r.meter / M.max) * 100}%"></i></div>` : ''}</div>
         ${M.members ? `<div class="stc-people">${M.members.map((m, i) => `<div class="${r && i < r.people ? 'yes' : ''}">${r ? (i < r.people ? '✓ ' : '✗ ') : ''}${T(m)}</div>`).join('')}</div>` : ''}
@@ -254,8 +427,8 @@
     }
     const click = (ev) => {
       const sum = ev.target.closest('summary'); if (sum) { open = !sum.parentElement.open; return; }
-      const b = ev.target.closest('button[data-key]'); if (!b) return;
-      const k = b.dataset.key;
+      const b = ev.target.closest('[data-key]'); if (!b) return;
+      const k = b.getAttribute('data-key');
       if (!api.allowed(k)) { api.nudge(k); return; }
       const [a, l, o] = k.split(':'), ev2 = [];
       if (a === 'pick') { S[l] = o; ran = null; ev2.push(`picked:${l}:${o}`, 'picked'); }
@@ -265,8 +438,9 @@
       if (a === 'run') { const x = root.querySelector('.stc-out'); if (x && x.scrollIntoView) x.scrollIntoView({ block: 'nearest' }); }
       ev2.forEach((e) => api.emit(e));
     };
-    root.addEventListener('click', click); draw();
-    return { destroy() { root.removeEventListener('click', click); root.innerHTML = ''; } };
+    const press = (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('g[data-key]')) { ev.preventDefault(); click(ev); } };
+    root.addEventListener('click', click); root.addEventListener('keydown', press); draw();
+    return { destroy() { root.removeEventListener('click', click); root.removeEventListener('keydown', press); root.innerHTML = ''; } };
   }
   NCA_T.register({
     id: 'statecraft', css, validate, keys, mount,
