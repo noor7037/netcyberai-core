@@ -6,94 +6,94 @@
  "source": "https://ncert.nic.in/textbook/pdf/kech101.pdf",
  "topics": [
   {
-   "n": "1.1",
-   "title": "Importance of chemistry",
-   "labs": [],
-   "why_no_lab": "Best taught by the reader with photos of chemistry in medicine, farming and industry; there is nothing to do or measure."
-  },
-  {
    "n": "1.2",
-   "title": "Nature of matter: states, pure substances and mixtures",
+   "title": "Chemistry and the nature of matter",
    "labs": [
-    "c11-chemistry-kech1-ch01-classify-matter"
+    "c11-chemistry-kech1-ch01-sort-particles"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.3",
-   "title": "Properties of matter and their measurement: SI units, mass, volume, density, temperature",
+   "title": "Measuring matter and changing units",
    "labs": [
     "c11-chemistry-kech1-ch01-temperature-scales",
-    "c11-chemistry-kech1-ch01-si-units"
+    "c11-chemistry-kech1-ch01-unit-chain"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.4",
-   "title": "Uncertainty in measurement: scientific notation, significant figures, dimensional analysis",
+   "title": "Uncertainty in measurement",
    "labs": [
-    "c11-chemistry-kech1-ch01-sig-figs"
+    "c11-chemistry-kech1-ch01-count-digits",
+    "c11-chemistry-kech1-ch01-round-product"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.5",
-   "title": "Laws of chemical combination",
+   "title": "Laws of chemical combination and Dalton’s theory",
    "labs": [
-    "c11-chemistry-kech1-ch01-conservation-mass",
-    "c11-chemistry-kech1-ch01-multiple-proportions"
+    "c11-chemistry-kech1-ch01-fixed-ratio",
+    "c11-chemistry-kech1-ch01-gas-volumes"
    ],
    "why_no_lab": null
   },
   {
-   "n": "1.6",
-   "title": "Dalton's atomic theory",
-   "labs": [],
-   "why_no_lab": "A short history of an idea; the reader and a portrait timeline teach it better than a hands-on lab."
-  },
-  {
    "n": "1.7",
-   "title": "Atomic and molecular masses, average atomic mass",
+   "title": "Atomic and molecular masses",
    "labs": [
-    "c11-chemistry-kech1-ch01-average-mass"
+    "c11-chemistry-kech1-ch01-isotope-average"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.8",
-   "title": "Mole concept and molar masses",
+   "title": "The mole and molar mass",
    "labs": [
-    "c11-chemistry-kech1-ch01-molar-mass"
+    "c11-chemistry-kech1-ch01-weigh-a-mole"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.9",
-   "title": "Percentage composition, empirical and molecular formula",
+   "title": "Percentage composition and formulas",
    "labs": [
-    "c11-chemistry-kech1-ch01-percent-glucose"
+    "c11-chemistry-kech1-ch01-find-the-formula"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.10",
-   "title": "Stoichiometry: limiting reagent and reactions in solutions",
+   "title": "Stoichiometry and the limiting reagent",
    "labs": [
-    "c11-chemistry-kech1-ch01-stoichiometry-steps"
+    "c11-chemistry-kech1-ch01-gram-to-gram",
+    "c11-chemistry-kech1-ch01-which-runs-out"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.10.2",
+   "title": "Reactions in solutions",
+   "labs": [
+    "c11-chemistry-kech1-ch01-weigh-solution",
+    "c11-chemistry-kech1-ch01-fill-the-flask",
+    "c11-chemistry-kech1-ch01-dilute-stock"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-chemistry-kech1-ch01-classify-matter",
+   "id": "c11-chemistry-kech1-ch01-sort-particles",
    "topic": "1.2",
    "template": "sort",
    "title": {
-    "en": "Element, compound or mixture?",
-    "hi": "तत्व, यौगिक या मिश्रण?"
+    "en": "What are its particles?",
+    "hi": "इसके कण कैसे हैं?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "bins": [
@@ -131,144 +131,96 @@
       "id": "copper",
       "text": {
        "en": "Copper wire",
-       "hi": "ताँबे का तार"
+       "hi": "कॉपर का तार"
       },
       "bin": "element",
       "why": {
-       "en": "Only copper atoms, one kind of atom.",
-       "hi": "केवल ताँबे के परमाणु, एक ही प्रकार के।"
+       "en": "Single copper atoms, all of one kind.",
+       "hi": "अकेले कॉपर परमाणु, सब एक तरह के।"
       }
      },
      {
-      "id": "oxygen",
+      "id": "ozone",
       "text": {
-       "en": "Oxygen gas in a cylinder",
-       "hi": "सिलिंडर में ऑक्सीजन गैस"
+       "en": "Ozone gas, O3",
+       "hi": "ओज़ोन गैस, O3"
       },
       "bin": "element",
       "why": {
-       "en": "O2 molecules are made of one kind of atom only.",
-       "hi": "O2 अणु केवल एक प्रकार के परमाणु से बने हैं।"
-      }
-     },
-     {
-      "id": "diamond",
-      "text": {
-       "en": "Diamond (pure carbon)",
-       "hi": "हीरा (शुद्ध कार्बन)"
-      },
-      "bin": "element",
-      "why": {
-       "en": "Diamond is only carbon atoms joined together.",
-       "hi": "हीरे में केवल कार्बन परमाणु जुड़े हैं।"
+       "en": "Each molecule has three atoms, yet all are oxygen.",
+       "hi": "हर अणु में तीन परमाणु हैं, पर सब ऑक्सीजन के।"
       }
      },
      {
       "id": "water",
       "text": {
-       "en": "Pure water",
-       "hi": "शुद्ध पानी"
+       "en": "Distilled water",
+       "hi": "आसुत पानी"
       },
       "bin": "compound",
       "why": {
-       "en": "H2O: hydrogen and oxygen joined in a fixed ratio by mass.",
-       "hi": "H2O: हाइड्रोजन और ऑक्सीजन द्रव्यमान के निश्चित अनुपात में जुड़े हैं।"
+       "en": "Every particle is H2O: two kinds of atom in a fixed ratio.",
+       "hi": "हर कण H2O है: दो तरह के परमाणु, निश्चित अनुपात में।"
       }
      },
      {
-      "id": "salt",
+      "id": "glucose",
       "text": {
-       "en": "Common salt (sodium chloride)",
-       "hi": "साधारण नमक (सोडियम क्लोराइड)"
+       "en": "Glucose powder",
+       "hi": "ग्लूकोज़ पाउडर"
       },
       "bin": "compound",
       "why": {
-       "en": "Sodium and chlorine joined; its properties are new.",
-       "hi": "सोडियम और क्लोरीन जुड़े हैं; इसके गुण बिल्कुल नए हैं।"
-      }
-     },
-     {
-      "id": "sugar",
-      "text": {
-       "en": "Sugar crystals",
-       "hi": "चीनी के क्रिस्टल"
-      },
-      "bin": "compound",
-      "why": {
-       "en": "Sucrose: carbon, hydrogen and oxygen in a fixed ratio.",
-       "hi": "सुक्रोज़: कार्बन, हाइड्रोजन और ऑक्सीजन निश्चित अनुपात में।"
-      }
-     },
-     {
-      "id": "sharbat",
-      "text": {
-       "en": "Sugar dissolved in water",
-       "hi": "पानी में घुली चीनी"
-      },
-      "bin": "homo",
-      "why": {
-       "en": "Same everywhere; you cannot see two parts.",
-       "hi": "हर जगह एक जैसा; दो भाग दिखाई नहीं देते।"
-      }
-     },
-     {
-      "id": "air",
-      "text": {
-       "en": "Clean air in a room",
-       "hi": "कमरे की साफ़ हवा"
-      },
-      "bin": "homo",
-      "why": {
-       "en": "Gases mix evenly, and their amounts can vary.",
-       "hi": "गैसें बराबर मिलती हैं, और उनकी मात्रा बदल सकती है।"
+       "en": "Every molecule is C6H12O6. Physical methods cannot split it.",
+       "hi": "हर अणु C6H12O6 है। भौतिक तरीक़े इसे नहीं तोड़ सकते।"
       }
      },
      {
       "id": "brass",
       "text": {
-       "en": "A brass diya (copper and zinc)",
-       "hi": "पीतल का दीया (ताँबा और जस्ता)"
+       "en": "Brass tap",
+       "hi": "पीतल का नल"
       },
       "bin": "homo",
       "why": {
-       "en": "An alloy: the metals are mixed evenly all through.",
-       "hi": "मिश्रधातु: धातुएँ पूरी तरह बराबर मिली हैं।"
+       "en": "Copper and zinc atoms spread evenly, in a ratio the maker chooses.",
+       "hi": "कॉपर और ज़िंक के परमाणु बराबर फैले हैं, और अनुपात बनाने वाला चुनता है।"
       }
      },
      {
-      "id": "sandwater",
+      "id": "air",
       "text": {
-       "en": "Sand stirred in water",
-       "hi": "पानी में हिलाई गई रेत"
+       "en": "Clean, dry air",
+       "hi": "साफ़, सूखी हवा"
       },
-      "bin": "hetero",
+      "bin": "homo",
       "why": {
-       "en": "You can see the sand grains; they settle.",
-       "hi": "रेत के कण दिखते हैं; वे नीचे बैठ जाते हैं।"
+       "en": "Several gases, evenly mixed.",
+       "hi": "कई गैसें, बराबर मिली हुई।"
       }
      },
      {
-      "id": "poha",
+      "id": "dal",
       "text": {
-       "en": "Poha mixed with peanuts",
-       "hi": "मूँगफली मिला पोहा"
+       "en": "Dal with grit",
+       "hi": "कंकड़ वाली दाल"
       },
       "bin": "hetero",
       "why": {
-       "en": "The parts stay separate and can be picked out.",
-       "hi": "भाग अलग रहते हैं और चुनकर निकाले जा सकते हैं।"
+       "en": "You can see and pick out the parts.",
+       "hi": "हिस्से दिखते हैं और हाथ से चुन सकते हैं।"
       }
      },
      {
-      "id": "fes",
+      "id": "namkeen",
       "text": {
-       "en": "Iron filings with sulphur powder",
-       "hi": "गंधक के चूर्ण में लोहे का बुरादा"
+       "en": "Salt mixed with sugar",
+       "hi": "नमक और चीनी का मिश्रण"
       },
       "bin": "hetero",
       "why": {
-       "en": "A magnet can pull the iron out: no new substance.",
-       "hi": "चुंबक लोहा खींच लेता है: कोई नया पदार्थ नहीं बना।"
+       "en": "Grains of salt and grains of sugar lie side by side; a pinch from each spot differs.",
+       "hi": "नमक और चीनी के दाने अलग-अलग पड़े हैं; हर जगह की चुटकी अलग होगी।"
       }
      }
     ]
@@ -279,8 +231,42 @@
      "target": "card:copper",
      "expect": "correct:copper",
      "say": {
-      "en": "Tap the copper wire card, then tap the group it belongs to.",
-      "hi": "ताँबे के तार वाला कार्ड छुओ, फिर उसका समूह छुओ।"
+      "en": "Tap Copper wire, then tap its group.",
+      "hi": "कॉपर के तार पर टैप करो, फिर उसके ग्रुप पर।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Ozone has molecules of three atoms, all oxygen. It is",
+      "hi": "ओज़ोन के अणु में तीन परमाणु हैं, तीनों ऑक्सीजन के। यह है"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "a compound",
+       "hi": "यौगिक"
+      },
+      {
+       "id": "b",
+       "en": "a mixture",
+       "hi": "मिश्रण"
+      },
+      {
+       "id": "c",
+       "en": "an element",
+       "hi": "तत्व"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "card:ozone",
+     "expect": "correct:ozone",
+     "say": {
+      "en": "Now place Ozone.",
+      "hi": "अब ओज़ोन को रखो।"
      }
     },
     {
@@ -288,58 +274,33 @@
      "target": "card:water",
      "expect": "correct:water",
      "say": {
-      "en": "Now sort pure water.",
-      "hi": "अब शुद्ध पानी को छाँटो।"
+      "en": "Place Distilled water.",
+      "hi": "आसुत पानी को रखो।"
      }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A brass diya is made by melting copper and zinc together. Where does brass go?",
-      "hi": "पीतल का दीया ताँबे और जस्ते को साथ पिघलाकर बनता है। पीतल कहाँ जाएगा?"
-     },
-     "options": [
-      {
-       "id": "homo",
-       "en": "Homogeneous mixture",
-       "hi": "समांगी मिश्रण"
-      },
-      {
-       "id": "compound",
-       "en": "Compound",
-       "hi": "यौगिक"
-      },
-      {
-       "id": "element",
-       "en": "Element",
-       "hi": "तत्व"
-      }
-     ],
-     "answer": "homo"
     },
     {
      "kind": "do",
      "target": "card:brass",
      "expect": "correct:brass",
      "say": {
-      "en": "Sort the brass diya and see if you were right.",
-      "hi": "पीतल के दीये को छाँटो और देखो तुम सही थे या नहीं।"
+      "en": "Place the Brass tap. Can the ratio of copper to zinc be changed?",
+      "hi": "पीतल के नल को रखो। क्या कॉपर और ज़िंक का अनुपात बदला जा सकता है?"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort all the other cards, then tap Check.",
-      "hi": "बाकी सारे कार्ड छाँटो, फिर 'जाँचो' छुओ।"
+      "en": "Place the other four cards.",
+      "hi": "बाक़ी चार कार्ड रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "An element has one kind of atom. A compound has two or more elements joined in a fixed ratio, with new properties. A mixture keeps the properties of its parts and its ratio can change. If it looks the same everywhere it is homogeneous; if you can see the parts it is heterogeneous.",
-      "hi": "तत्व में एक ही प्रकार के परमाणु होते हैं। यौगिक में दो या अधिक तत्व निश्चित अनुपात में जुड़कर नए गुण बनाते हैं। मिश्रण में भाग अपने गुण बनाए रखते हैं और अनुपात बदल सकता है। जो हर जगह एक जैसा दिखे वह समांगी है; जिसके भाग दिखें वह विषमांगी है।"
+      "en": "First question: are all particles alike? No means mixture. Yes means pure. Second question for a pure substance: how many kinds of atom? One means element, more than one means compound. For a mixture, ask if it is the same everywhere.",
+      "hi": "पहला सवाल: क्या सारे कण एक जैसे हैं? नहीं, तो मिश्रण। हाँ, तो शुद्ध। शुद्ध पदार्थ के लिए दूसरा सवाल: कितनी तरह के परमाणु? एक, तो तत्व; एक से ज़्यादा, तो यौगिक। मिश्रण के लिए पूछो कि क्या वह हर जगह एक जैसा है।"
      }
     },
     {
@@ -347,73 +308,37 @@
      "items": [
       {
        "q": {
-        "en": "Why is water a compound and not a mixture of hydrogen and oxygen?",
-        "hi": "पानी हाइड्रोजन और ऑक्सीजन का मिश्रण क्यों नहीं, यौगिक क्यों है?"
+        "en": "Which fact proves that brass is not a compound?",
+        "hi": "कौन सी बात बताती है कि पीतल यौगिक नहीं है?"
        },
        "options": [
         {
-         "en": "Its elements are joined in a fixed ratio and it has new properties",
-         "hi": "इसके तत्व निश्चित अनुपात में जुड़े हैं और इसके गुण नए हैं"
+         "en": "Its copper to zinc ratio can vary",
+         "hi": "उसमें कॉपर और ज़िंक का अनुपात बदल सकता है"
         },
         {
-         "en": "It is a liquid",
-         "hi": "यह एक द्रव है"
+         "en": "It is a solid",
+         "hi": "वह ठोस है"
         },
         {
-         "en": "It looks the same everywhere",
-         "hi": "यह हर जगह एक जैसा दिखता है"
+         "en": "It contains two elements",
+         "hi": "उसमें दो तत्व हैं"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Water always has hydrogen and oxygen in the same mass ratio, and it puts out fire while hydrogen burns: new properties.",
-        "hi": "पानी में हाइड्रोजन और ऑक्सीजन हमेशा द्रव्यमान के एक ही अनुपात में होते हैं, और पानी आग बुझाता है जबकि हाइड्रोजन जलती है: नए गुण।"
+        "en": "A compound has one fixed ratio.",
+        "hi": "यौगिक का एक ही निश्चित अनुपात होता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Being a liquid says nothing; petrol is a liquid mixture.",
-         "hi": "द्रव होना कुछ नहीं बताता; पेट्रोल भी द्रवों का मिश्रण है।"
+         "en": "Many compounds are solids too.",
+         "hi": "कई यौगिक भी ठोस हैं।"
         },
         {
-         "en": "Homogeneous mixtures like sugar water also look the same everywhere.",
-         "hi": "चीनी का घोल जैसे समांगी मिश्रण भी हर जगह एक जैसे दिखते हैं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Air is a mixture. Which fact shows it?",
-        "hi": "हवा एक मिश्रण है। यह कौन-सी बात दिखाती है?"
-       },
-       "options": [
-        {
-         "en": "It is invisible",
-         "hi": "यह दिखाई नहीं देती"
-        },
-        {
-         "en": "The share of each gas can change from place to place",
-         "hi": "हर गैस का हिस्सा जगह-जगह बदल सकता है"
-        },
-        {
-         "en": "It contains oxygen",
-         "hi": "इसमें ऑक्सीजन है"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "A compound has a fixed composition; air near a busy road has more carbon dioxide than air in a forest.",
-        "hi": "यौगिक की संरचना निश्चित होती है; व्यस्त सड़क के पास की हवा में जंगल की हवा से अधिक कार्बन डाइऑक्साइड होती है।"
-       },
-       "wrong": [
-        {
-         "en": "Many compounds, like carbon dioxide, are also invisible.",
-         "hi": "कार्बन डाइऑक्साइड जैसे कई यौगिक भी दिखाई नहीं देते।"
-        },
-        "",
-        {
-         "en": "Water contains oxygen too, and water is a compound.",
-         "hi": "पानी में भी ऑक्सीजन है, और पानी यौगिक है।"
+         "en": "A compound also contains two or more elements.",
+         "hi": "यौगिक में भी दो या ज़्यादा तत्व होते हैं।"
         }
        ]
       }
@@ -422,8 +347,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap any sorted card to read why it is there. Think of three things in your kitchen and decide where each would go.",
-      "hi": "किसी भी छँटे कार्ड को छूकर पढ़ो कि वह वहाँ क्यों है। अपनी रसोई की तीन चीज़ें सोचो और तय करो कि हर एक कहाँ जाएगी।"
+      "en": "Think of three things in your kitchen and ask the two questions about each.",
+      "hi": "अपनी रसोई की तीन चीज़ें सोचो और हर एक पर दोनों सवाल पूछो।"
      }
     }
    ]
@@ -433,8 +358,8 @@
    "topic": "1.3",
    "template": "heat",
    "title": {
-    "en": "Celsius, Fahrenheit and kelvin",
-    "hi": "सेल्सियस, फ़ारेनहाइट और केल्विन"
+    "en": "One hotness, three numbers",
+    "hi": "एक ताप, तीन संख्याएँ"
    },
    "minutes": 5,
    "level": "core",
@@ -447,42 +372,42 @@
      "target": "thermometer",
      "expect": "reading",
      "say": {
-      "en": "Tap the thermometer to read the water. Look at all three scales.",
-      "hi": "पानी का तापमान पढ़ने के लिए थर्मामीटर छुओ। तीनों पैमाने देखो।"
+      "en": "Tap Read and note all three scales.",
+      "hi": "पढ़ो दबाओ और तीनों स्केल देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Water boils at 100 °C. What will the kelvin scale show then?",
-      "hi": "पानी 100 °C पर उबलता है। तब केल्विन पैमाना क्या दिखाएगा?"
+      "en": "When the water boils at 100 °C, the kelvin scale will show about",
+      "hi": "जब पानी 100 °C पर उबलेगा, केल्विन स्केल लगभग दिखाएगा"
      },
      "options": [
       {
-       "id": "k373",
-       "en": "About 373 K",
-       "hi": "लगभग 373 K"
-      },
-      {
-       "id": "k100",
+       "id": "a",
        "en": "100 K",
-       "hi": "100 केल्विन"
+       "hi": "100 K पर"
       },
       {
-       "id": "k212",
+       "id": "b",
+       "en": "373 K",
+       "hi": "373 K पर"
+      },
+      {
+       "id": "c",
        "en": "212 K",
-       "hi": "212 केल्विन"
+       "hi": "212 K पर"
       }
      ],
-     "answer": "k373"
+     "answer": "b"
     },
     {
      "kind": "do",
      "target": "heat",
      "expect": "heated",
      "say": {
-      "en": "Tap Heat to warm the water.",
-      "hi": "पानी गर्म करने के लिए 'गर्म करो' छुओ।"
+      "en": "Tap Heat.",
+      "hi": "गर्म करो दबाओ।"
      }
     },
     {
@@ -490,15 +415,15 @@
      "target": "thermometer",
      "expect": "reading",
      "say": {
-      "en": "Wait a little, then read the thermometer again.",
-      "hi": "थोड़ा रुको, फिर थर्मामीटर दोबारा पढ़ो।"
+      "en": "Wait until the water is much hotter, then tap Read again.",
+      "hi": "पानी को काफ़ी गर्म होने दो, फिर दोबारा पढ़ो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "All three scales measure the same hotness. K = °C + 273.15, so 25 °C is 298.15 K and 100 °C is 373.15 K. °F = 1.8 × °C + 32, so water boils at 212 °F. The SI unit of temperature is the kelvin, and the kelvin scale never goes below zero.",
-      "hi": "तीनों पैमाने एक ही गर्माहट नापते हैं। K = °C + 273.15, इसलिए 25 °C = 298.15 K और 100 °C = 373.15 K। °F = 1.8 × °C + 32, इसलिए पानी 212 °F पर उबलता है। तापमान की SI इकाई केल्विन है, और केल्विन पैमाना कभी शून्य से नीचे नहीं जाता।"
+      "en": "All three numbers went up together, because they describe one hotness. K = °C + 273.15, so the gap between those two never changes. °F = (9/5) × °C + 32, so the Fahrenheit number climbs faster.",
+      "hi": "तीनों संख्याएँ साथ बढ़ीं, क्योंकि तीनों एक ही ताप बताती हैं। K = °C + 273.15, इसलिए इन दोनों का फ़र्क़ कभी नहीं बदलता। °F = (9/5) × °C + 32, इसलिए फ़ारेनहाइट की संख्या ज़्यादा तेज़ी से बढ़ती है।"
      }
     },
     {
@@ -506,64 +431,55 @@
      "items": [
       {
        "q": {
-        "en": "A fever of 38 °C is how many kelvin?",
-        "hi": "38 °C का बुख़ार कितने केल्विन है?"
+        "en": "A body temperature of 38 °C is",
+        "hi": "शरीर का 38 °C ताप है"
        },
        "options": [
-        "311.15 K",
         "235.15 K",
-        "100.4 K"
+        "100.4 K",
+        "311.15 K"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Add 273.15: 38 + 273.15 = 311.15 K.",
-        "hi": "273.15 जोड़ो: 38 + 273.15 = 311.15 K।"
+        "en": "38 + 273.15 = 311.15.",
+        "hi": "38 + 273.15 = 311.15।"
        },
        "wrong": [
-        "",
         {
-         "en": "That takes 38 away from 273.15. To go from °C to K you add 273.15, so kelvin is the bigger number.",
-         "hi": "यह 273.15 में से 38 घटाता है। °C से K में 273.15 जोड़ा जाता है, इसलिए केल्विन संख्या बड़ी होती है।"
+         "en": "The 38 was subtracted from 273.15.",
+         "hi": "273.15 में से 38 घटा दिया।"
         },
         {
-         "en": "100.4 is the Fahrenheit value (1.8 × 38 + 32), not kelvin.",
-         "hi": "100.4 फ़ारेनहाइट मान है (1.8 × 38 + 32), केल्विन नहीं।"
-        }
+         "en": "100.4 is the Fahrenheit number.",
+         "hi": "100.4 फ़ारेनहाइट वाली संख्या है।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "Why do scientists prefer kelvin in gas calculations?",
-        "hi": "गैस की गणनाओं में वैज्ञानिक केल्विन क्यों पसंद करते हैं?"
+        "en": "The water warms by 10 °C. In kelvin the rise is",
+        "hi": "पानी 10 °C गर्म हुआ। केल्विन में यह बढ़त है"
        },
        "options": [
-        {
-         "en": "It is the newest scale",
-         "hi": "यह सबसे नया पैमाना है"
-        },
-        {
-         "en": "It starts at absolute zero, so it is never negative",
-         "hi": "यह परम शून्य से शुरू होता है, इसलिए कभी ऋणात्मक नहीं होता"
-        },
-        {
-         "en": "Its degrees are smaller",
-         "hi": "इसके डिग्री छोटे होते हैं"
-        }
+        "10 K",
+        "283.15 K",
+        "18 K"
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "Formulas like PV = nRT need a temperature that is zero only when particles stop; kelvin gives that.",
-        "hi": "PV = nRT जैसे सूत्रों को ऐसा तापमान चाहिए जो तभी शून्य हो जब कण रुक जाएँ; केल्विन यही देता है।"
+        "en": "The steps are equal in size, so a rise is the same number.",
+        "hi": "दोनों के स्टेप बराबर हैं, इसलिए बढ़त की संख्या वही है।"
        },
        "wrong": [
-        {
-         "en": "Its age does not matter; it is chosen for its zero point.",
-         "hi": "उम्र से फ़र्क नहीं पड़ता; इसे इसके शून्य बिंदु के कारण चुना जाता है।"
-        },
         "",
         {
-         "en": "One kelvin step is the same size as one Celsius degree.",
-         "hi": "एक केल्विन का अंतर एक सेल्सियस डिग्री के बराबर ही होता है।"
+         "en": "The 273.15 is for changing a reading, not a rise.",
+         "hi": "273.15 ताप बदलने के लिए है, बढ़त के लिए नहीं।"
+        },
+        {
+         "en": "A rise of 10 °C is 18 °F.",
+         "hi": "10 °C की बढ़त 18 °F होती है।"
         }
        ]
       }
@@ -572,190 +488,115 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Use the quick buttons for ice water, room and body temperature. Read each one and check: does K – °C always come to 273.15?",
-      "hi": "बर्फ़ के पानी, कमरे और शरीर के तापमान वाले बटन आज़माओ। हर बार पढ़ो और जाँचो: क्या K – °C हमेशा 273.15 आता है?"
+      "en": "Add ice and read again. Does K minus °C still come to 273.15?",
+      "hi": "बर्फ़ डालकर फिर पढ़ो। क्या K में से °C घटाने पर अब भी 273.15 आता है?"
      }
     }
    ]
   },
   {
-   "id": "c11-chemistry-kech1-ch01-si-units",
+   "id": "c11-chemistry-kech1-ch01-unit-chain",
    "topic": "1.3",
-   "template": "match",
+   "template": "factorchain",
    "title": {
-    "en": "The seven SI base units",
-    "hi": "सात SI मूल इकाइयाँ"
+    "en": "Cancel the unit you do not want",
+    "hi": "जो मात्रक नहीं चाहिए उसे काटो"
    },
-   "minutes": 4,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "length",
-      "left": {
-       "en": "Length",
-       "hi": "लंबाई"
-      },
-      "right": {
-       "en": "metre (m)",
-       "hi": "मीटर (m)"
-      },
-      "why": {
-       "en": "A school ruler is 0.3 m long.",
-       "hi": "स्कूल का पैमाना 0.3 m लंबा होता है।"
-      }
-     },
-     {
-      "id": "mass",
-      "left": {
-       "en": "Mass",
-       "hi": "द्रव्यमान"
-      },
-      "right": {
-       "en": "kilogram (kg)",
-       "hi": "किलोग्राम (kg)"
-      },
-      "why": {
-       "en": "A bag of atta is weighed in kilograms.",
-       "hi": "आटे की थैली किलोग्राम में तौली जाती है।"
-      }
-     },
-     {
-      "id": "time",
-      "left": {
-       "en": "Time",
-       "hi": "समय"
-      },
-      "right": {
-       "en": "second (s)",
-       "hi": "सेकंड (s)"
-      },
-      "why": {
-       "en": "One heartbeat takes about one second.",
-       "hi": "एक धड़कन में लगभग एक सेकंड लगता है।"
-      }
-     },
-     {
-      "id": "temp",
-      "left": {
-       "en": "Temperature",
-       "hi": "ताप"
-      },
-      "right": {
-       "en": "kelvin (K)",
-       "hi": "केल्विन (K)"
-      },
-      "why": {
-       "en": "Room temperature is about 298 K.",
-       "hi": "कमरे का ताप लगभग 298 K होता है।"
-      }
-     },
-     {
-      "id": "amount",
-      "left": {
-       "en": "Amount of substance",
-       "hi": "पदार्थ की मात्रा"
-      },
-      "right": {
-       "en": "mole (mol)",
-       "hi": "मोल (mol)"
-      },
-      "why": {
-       "en": "Chemists count particles in moles.",
-       "hi": "रसायनज्ञ कणों को मोल में गिनते हैं।"
-      }
-     },
-     {
-      "id": "current",
-      "left": {
-       "en": "Electric current",
-       "hi": "विद्युत धारा"
-      },
-      "right": {
-       "en": "ampere (A)",
-       "hi": "ऐम्पियर (A)"
-      },
-      "why": {
-       "en": "A ceiling fan draws less than 1 A.",
-       "hi": "छत का पंखा 1 A से कम धारा लेता है।"
-      }
-     },
-     {
-      "id": "light",
-      "left": {
-       "en": "Luminous intensity",
-       "hi": "ज्योति तीव्रता"
-      },
-      "right": {
-       "en": "candela (cd)",
-       "hi": "कैन्डेला (cd)"
-      },
-      "why": {
-       "en": "It measures how bright a light source looks.",
-       "hi": "यह बताता है कि प्रकाश स्रोत कितना चमकीला दिखता है।"
-      }
-     }
+    "problems": [
+     "inch",
+     "days",
+     "milk",
+     "density"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:length",
-     "expect": "matched:length",
+     "target": "use:*",
+     "expect": "solved:inch",
      "say": {
-      "en": "Tap Length, then tap its SI unit.",
-      "hi": "'लंबाई' छुओ, फिर उसकी SI इकाई छुओ।"
+      "en": "Turn 3 in into cm. Pick the factor that has inch below the line. Use Undo if the inch does not cancel.",
+      "hi": "3 इंच को cm में बदलो। वह गुणक चुनो जिसमें इंच लाइन के नीचे है। इंच न कटे तो पिछला गुणक हटाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "problem:milk",
+     "expect": "picked:milk",
+     "say": {
+      "en": "Tap 2 L of milk.",
+      "hi": "2 L दूध वाला सवाल चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "use:lcm:up",
+     "expect": "added",
+     "say": {
+      "en": "Change L into cm³ first: use 1000 cm³ over 1 L.",
+      "hi": "पहले L को cm³ में बदलो: 1 L के ऊपर 1000 cm³ वाला गुणक लगाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which unit is the SI unit for amount of substance?",
-      "hi": "पदार्थ की मात्रा की SI इकाई कौन-सी है?"
+      "en": "How many times must the factor 1 m over 100 cm be used now?",
+      "hi": "अब 100 cm के ऊपर 1 m वाला गुणक कितनी बार लगेगा?"
      },
      "options": [
       {
-       "id": "mol",
-       "en": "mole",
-       "hi": "मोल"
+       "id": "a",
+       "en": "once",
+       "hi": "1 बार"
       },
       {
-       "id": "kg",
-       "en": "kilogram",
-       "hi": "किलोग्राम"
+       "id": "b",
+       "en": "3 times",
+       "hi": "3 बार"
       },
       {
-       "id": "L",
-       "en": "litre",
-       "hi": "लीटर"
+       "id": "c",
+       "en": "twice",
+       "hi": "2 बार"
       }
      ],
-     "answer": "mol"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "left:amount",
-     "expect": "matched:amount",
+     "target": "use:mcm:*",
+     "expect": "solved:milk",
      "say": {
-      "en": "Now match Amount of substance.",
-      "hi": "अब 'पदार्थ की मात्रा' मिलाओ।"
+      "en": "Keep adding the metre factor until only m³ is left.",
+      "hi": "मीटर वाला गुणक लगाते जाओ, जब तक सिर्फ़ m³ न बचे।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "problem:density",
+     "expect": "picked:density",
      "say": {
-      "en": "Match all the others, then tap Check.",
-      "hi": "बाकी सब मिलाओ, फिर 'जाँचो' छुओ।"
+      "en": "Now tap Density of water.",
+      "hi": "अब पानी का घनत्व चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "use:*",
+     "expect": "solved:density",
+     "say": {
+      "en": "Get from g cm⁻³ to kg m⁻³. The cm is below the line this time.",
+      "hi": "g cm⁻³ से kg m⁻³ तक जाओ। इस बार cm लाइन के नीचे है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "SI has seven base quantities, each with one unit. All other units are built from them: volume in m³, density in kg m⁻³, speed in m s⁻¹. The litre is allowed but it is not a base unit: 1 L = 1 dm³ = 1000 cm³.",
-      "hi": "SI में सात मूल राशियाँ हैं, हर एक की एक इकाई। बाकी सब इकाइयाँ इन्हीं से बनती हैं: आयतन m³ में, घनत्व kg m⁻³ में, चाल m s⁻¹ में। लीटर चलता है पर यह मूल इकाई नहीं है: 1 L = 1 dm³ = 1000 cm³।"
+      "en": "Each factor equals 1, so the amount never changed. Units with a power need the factor that many times: cm³ needed three. For density the centimetre was below, so its factor was turned the other way, and 1 g cm⁻³ became 1000 kg m⁻³.",
+      "hi": "हर गुणक 1 के बराबर है, इसलिए मात्रा कभी नहीं बदली। जिस मात्रक पर घात है, उसमें गुणक उतनी बार लगता है: cm³ में तीन बार। घनत्व में cm नीचे था, इसलिए उसका गुणक उल्टा लगा, और 1 g cm⁻³ बना 1000 kg m⁻³।"
      }
     },
     {
@@ -763,29 +604,38 @@
      "items": [
       {
        "q": {
-        "en": "The SI unit of density is…",
-        "hi": "घनत्व की SI इकाई है…"
+        "en": "You multiply 3 in by (1 in ÷ 2.54 cm). What do you get?",
+        "hi": "3 इंच को (1 इंच ÷ 2.54 cm) से गुणा करो तो क्या मिलेगा?"
        },
        "options": [
-        "kg m⁻³",
-        "g",
-        "m³ kg⁻¹"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Density is mass divided by volume: kilogram per cubic metre.",
-        "hi": "घनत्व = द्रव्यमान ÷ आयतन: किलोग्राम प्रति घन मीटर।"
-       },
-       "wrong": [
-        "",
         {
-         "en": "Gram is a unit of mass alone, and it is not even the SI base unit.",
-         "hi": "ग्राम केवल द्रव्यमान की इकाई है, और SI मूल इकाई भी नहीं है।"
+         "en": "the length in cm",
+         "hi": "cm में लंबाई"
         },
         {
-         "en": "This is volume divided by mass, the upside-down of density.",
-         "hi": "यह आयतन ÷ द्रव्यमान है, घनत्व का उलटा।"
+         "en": "the same length in inches",
+         "hi": "वही लंबाई इंच में"
+        },
+        {
+         "en": "a value in in²/cm, so the factor is upside down",
+         "hi": "in²/cm में मान, यानी गुणक उल्टा है"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The inch is above both times, so it cannot cancel.",
+        "hi": "इंच दोनों बार ऊपर है, इसलिए कट नहीं सकता।"
+       },
+       "wrong": [
+        {
+         "en": "The cm is below the line here.",
+         "hi": "यहाँ cm लाइन के नीचे है।"
+        },
+        {
+         "en": "A cm is left too, so it is not a length in inches.",
+         "hi": "एक cm भी बचा है, इसलिए यह इंच में लंबाई नहीं है।"
+        },
+        ""
        ]
       }
      ]
@@ -793,1250 +643,116 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Tap a matched pair to read its example again. Which of the seven units have you used today?",
-      "hi": "किसी मिली जोड़ी को छूकर उदाहरण फिर पढ़ो। आज तुमने सात में से कौन-सी इकाइयाँ इस्तेमाल कीं?"
+      "en": "Solve 2 days in seconds. Then put one factor in upside down and see what the units tell you.",
+      "hi": "2 दिन को सेकंड में बदलो। फिर एक गुणक उल्टा लगाकर देखो मात्रक क्या बताते हैं।"
      }
     }
    ]
   },
   {
-   "id": "c11-chemistry-kech1-ch01-sig-figs",
+   "id": "c11-chemistry-kech1-ch01-count-digits",
    "topic": "1.4",
-   "template": "sort",
+   "template": "sigfig",
    "title": {
-    "en": "Count the significant figures",
-    "hi": "सार्थक अंक गिनो"
+    "en": "Which digits count?",
+    "hi": "कौन से अंक गिने जाते हैं?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "one",
-      "label": {
-       "en": "1 significant figure",
-       "hi": "1 सार्थक अंक"
-      }
-     },
-     {
-      "id": "two",
-      "label": {
-       "en": "2 significant figures",
-       "hi": "2 सार्थक अंक"
-      }
-     },
-     {
-      "id": "three",
-      "label": {
-       "en": "3 significant figures",
-       "hi": "3 सार्थक अंक"
-      }
-     },
-     {
-      "id": "four",
-      "label": {
-       "en": "4 significant figures",
-       "hi": "4 सार्थक अंक"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "n0025",
-      "text": {
-       "en": "0.0025 g",
-       "hi": "0.0025 g"
-      },
-      "bin": "two",
-      "why": {
-       "en": "Zeros before the first non-zero digit only mark the place: 2 and 5 count.",
-       "hi": "पहले अशून्य अंक से पहले के शून्य केवल स्थान बताते हैं: केवल 2 और 5 गिने जाते हैं।"
-      }
-     },
-     {
-      "id": "n285",
-      "text": {
-       "en": "285 cm",
-       "hi": "285 cm"
-      },
-      "bin": "three",
-      "why": {
-       "en": "Every non-zero digit is significant.",
-       "hi": "हर अशून्य अंक सार्थक होता है।"
-      }
-     },
-     {
-      "id": "n2005",
-      "text": {
-       "en": "2.005 L",
-       "hi": "2.005 L"
-      },
-      "bin": "four",
-      "why": {
-       "en": "Zeros between non-zero digits count.",
-       "hi": "अशून्य अंकों के बीच के शून्य गिने जाते हैं।"
-      }
-     },
-     {
-      "id": "n0200",
-      "text": {
-       "en": "0.200 g",
-       "hi": "0.200 g"
-      },
-      "bin": "three",
-      "why": {
-       "en": "Zeros at the end after a decimal point count: 2, 0, 0.",
-       "hi": "दशमलव के बाद अंत के शून्य गिने जाते हैं: 2, 0, 0।"
-      }
-     },
-     {
-      "id": "n100",
-      "text": {
-       "en": "100 (no decimal point)",
-       "hi": "100 (बिना दशमलव)"
-      },
-      "bin": "one",
-      "why": {
-       "en": "Ending zeros with no decimal point are not significant.",
-       "hi": "बिना दशमलव के अंत के शून्य सार्थक नहीं होते।"
-      }
-     },
-     {
-      "id": "n401",
-      "text": {
-       "en": "4.01 m",
-       "hi": "4.01 m"
-      },
-      "bin": "three",
-      "why": {
-       "en": "The zero sits between 4 and 1, so it counts.",
-       "hi": "शून्य 4 और 1 के बीच है, इसलिए गिना जाता है।"
-      }
-     },
-     {
-      "id": "n20e3",
-      "text": {
-       "en": "2.0 × 10³ kg",
-       "hi": "2.0 × 10³ kg"
-      },
-      "bin": "two",
-      "why": {
-       "en": "In scientific notation count the digits before ×: 2 and 0.",
-       "hi": "वैज्ञानिक संकेतन में × से पहले के अंक गिनो: 2 और 0।"
-      }
-     },
-     {
-      "id": "n6022",
-      "text": {
-       "en": "6.022 × 10²³",
-       "hi": "6.022 × 10²³"
-      },
-      "bin": "four",
-      "why": {
-       "en": "Four digits before the power of ten.",
-       "hi": "दस की घात से पहले चार अंक।"
-      }
-     },
-     {
-      "id": "n003",
-      "text": {
-       "en": "0.03 s",
-       "hi": "0.03 s"
-      },
-      "bin": "one",
-      "why": {
-       "en": "Only the 3 counts; the zeros show the place.",
-       "hi": "केवल 3 गिना जाता है; शून्य स्थान बताते हैं।"
-      }
-     },
-     {
-      "id": "n1050",
-      "text": {
-       "en": "10.50 cm",
-       "hi": "10.50 cm"
-      },
-      "bin": "four",
-      "why": {
-       "en": "The last zero after the decimal shows the measurement was that exact.",
-       "hi": "दशमलव के बाद का अंतिम शून्य बताता है कि माप उतना सटीक था।"
-      }
-     },
-     {
-      "id": "n12",
-      "text": {
-       "en": "1.2 kg",
-       "hi": "1.2 kg"
-      },
-      "bin": "two",
-      "why": {
-       "en": "Two non-zero digits.",
-       "hi": "दो अशून्य अंक।"
-      }
-     }
+    "mode": "count",
+    "numbers": [
+     "0.0052",
+     "2.005",
+     "126000",
+     "500.0"
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:n285",
-     "expect": "correct:n285",
-     "say": {
-      "en": "Tap the card 285 cm, then tap its group.",
-      "hi": "'285 cm' वाला कार्ड छुओ, फिर उसका समूह छुओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "How many significant figures does 0.200 g have?",
-      "hi": "0.200 g में कितने सार्थक अंक हैं?"
+      "en": "How many significant figures does 0.0052 have?",
+      "hi": "0.0052 में कितने सार्थक अंक हैं?"
      },
      "options": [
       {
-       "id": "one",
-       "en": "1",
-       "hi": "1 अंक"
-      },
-      {
-       "id": "three",
-       "en": "3",
-       "hi": "3 अंक"
-      },
-      {
-       "id": "four",
-       "en": "4",
+       "id": "a",
+       "en": "4 figures",
        "hi": "4 अंक"
-      }
-     ],
-     "answer": "three"
-    },
-    {
-     "kind": "do",
-     "target": "card:n0200",
-     "expect": "correct:n0200",
-     "say": {
-      "en": "Sort 0.200 g.",
-      "hi": "0.200 g को छाँटो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:n0025",
-     "expect": "correct:n0025",
-     "say": {
-      "en": "Now sort 0.0025 g. Watch the zeros in front.",
-      "hi": "अब 0.0025 g को छाँटो। आगे के शून्यों पर ध्यान दो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then tap Check.",
-      "hi": "बाकी कार्ड छाँटो, फिर 'जाँचो' छुओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Significant figures are the digits you are sure of plus one last uncertain digit. Non-zero digits always count. Zeros in the middle count. Zeros in front never count. Zeros at the end count only if there is a decimal point. Writing 0.200 g says the balance read to a thousandth of a gram.",
-      "hi": "सार्थक अंक वे अंक हैं जिन पर हमें भरोसा है, और एक अंतिम अनिश्चित अंक। अशून्य अंक हमेशा गिने जाते हैं। बीच के शून्य गिने जाते हैं। आगे के शून्य कभी नहीं गिने जाते। अंत के शून्य तभी गिने जाते हैं जब दशमलव हो। 0.200 g लिखने का अर्थ है कि तराज़ू ने ग्राम के हज़ारवें भाग तक पढ़ा।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "How many significant figures in 0.0050?",
-        "hi": "0.0050 में कितने सार्थक अंक हैं?"
-       },
-       "options": [
-        "2",
-        "4",
-        "1"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The front zeros do not count; 5 and the ending zero after the decimal do.",
-        "hi": "आगे के शून्य नहीं गिने जाते; 5 और दशमलव के बाद का अंतिम शून्य गिने जाते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The zeros in front only show where the decimal point is.",
-         "hi": "आगे के शून्य केवल दशमलव का स्थान दिखाते हैं।"
-        },
-        {
-         "en": "The ending zero after a decimal point is significant, so it is more than 1.",
-         "hi": "दशमलव के बाद अंत का शून्य सार्थक है, इसलिए 1 से अधिक हैं।"
-        }
-       ]
       },
       {
-       "q": {
-        "en": "2.5 × 3.14 on a calculator gives 7.85. How should you report it?",
-        "hi": "कैलकुलेटर पर 2.5 × 3.14 = 7.85 आता है। उत्तर कैसे लिखोगे?"
-       },
-       "options": [
-        "7.85",
-        "7.9",
-        "8"
-       ],
-       "answer": 1,
-       "why": {
-        "en": "In multiplying, keep as many significant figures as the least precise number: 2.5 has two, so 7.9.",
-        "hi": "गुणा में उतने ही सार्थक अंक रखो जितने सबसे कम सटीक संख्या में हैं: 2.5 में दो हैं, इसलिए 7.9।"
-       },
-       "wrong": [
-        {
-         "en": "That keeps three figures, more than 2.5 can support.",
-         "hi": "इसमें तीन अंक हैं, जितना 2.5 सहारा नहीं दे सकता।"
-        },
-        "",
-        {
-         "en": "That keeps only one figure and throws away real information.",
-         "hi": "इसमें केवल एक अंक है, सही जानकारी भी फेंक दी गई।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Read the why of each card. Then pick any price tag or a medicine label at home and count its significant figures.",
-      "hi": "हर कार्ड का कारण पढ़ो। फिर घर पर किसी दाम की पर्ची या दवा के लेबल के अंकों में सार्थक अंक गिनो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-conservation-mass",
-   "topic": "1.5",
-   "template": "beaker",
-   "title": {
-    "en": "Mass is never lost",
-    "hi": "द्रव्यमान कभी नष्ट नहीं होता"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "items": [
-     "bacl2",
-     "na2so4",
-     "agno3",
-     "saltsol"
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "pick:bacl2",
-     "expect": "pick:bacl2",
-     "say": {
-      "en": "Pick up the barium chloride solution.",
-      "hi": "बेरियम क्लोराइड विलयन उठाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "beaker",
-     "expect": "add:bacl2",
-     "say": {
-      "en": "Pour it into the beaker.",
-      "hi": "इसे बीकर में डालो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "You will add sodium sulphate. A white solid will form. Compared with the two liquids before mixing, the total mass after will be…",
-      "hi": "अब तुम सोडियम सल्फेट डालोगे। एक सफ़ेद ठोस बनेगा। मिलाने से पहले के दोनों द्रवों की तुलना में बाद में कुल द्रव्यमान होगा…"
-     },
-     "options": [
-      {
-       "id": "same",
-       "en": "the same",
-       "hi": "उतना ही"
-      },
-      {
-       "id": "more",
-       "en": "more, because a solid formed",
-       "hi": "अधिक, क्योंकि ठोस बना"
-      },
-      {
-       "id": "less",
-       "en": "less",
-       "hi": "कम"
-      }
-     ],
-     "answer": "same"
-    },
-    {
-     "kind": "do",
-     "target": "pick:na2so4",
-     "expect": "pick:na2so4",
-     "say": {
-      "en": "Pick up the sodium sulphate solution.",
-      "hi": "सोडियम सल्फेट विलयन उठाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "beaker",
-     "expect": "reacted",
-     "say": {
-      "en": "Pour it in and read the equation that appears.",
-      "hi": "इसे डालो और जो समीकरण दिखे उसे पढ़ो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "White barium sulphate formed. Count the atoms in the equation: there is the same number of Ba, Cl, Na, S and O atoms on both sides. Atoms are only rearranged, never made or destroyed, so the total mass stays the same. This is Lavoisier's law of conservation of mass.",
-      "hi": "सफ़ेद बेरियम सल्फेट बना। समीकरण में परमाणु गिनो: दोनों ओर Ba, Cl, Na, S और O के परमाणु बराबर हैं। परमाणु केवल नए ढंग से जुड़ते हैं, न बनते हैं न नष्ट होते हैं, इसलिए कुल द्रव्यमान वही रहता है। यह लावोज़िए का द्रव्यमान संरक्षण का नियम है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A candle burns and gets lighter. Does this break the law of conservation of mass?",
-        "hi": "मोमबत्ती जलकर हल्की हो जाती है। क्या इससे द्रव्यमान संरक्षण का नियम टूटता है?"
-       },
-       "options": [
-        {
-         "en": "No: gases that escape into the air carry the missing mass",
-         "hi": "नहीं: हवा में निकलने वाली गैसें गायब द्रव्यमान ले जाती हैं"
-        },
-        {
-         "en": "Yes: mass is destroyed by fire",
-         "hi": "हाँ: आग से द्रव्यमान नष्ट होता है"
-        },
-        {
-         "en": "Yes: light has a lot of mass",
-         "hi": "हाँ: प्रकाश का बहुत द्रव्यमान होता है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Wax and oxygen become carbon dioxide and water vapour; in a closed box the total mass would not change.",
-        "hi": "मोम और ऑक्सीजन कार्बन डाइऑक्साइड और भाप बनते हैं; बंद डिब्बे में कुल द्रव्यमान नहीं बदलता।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Fire only rearranges atoms; the products leave as invisible gases.",
-         "hi": "आग केवल परमाणुओं को नए ढंग से जोड़ती है; उत्पाद अदृश्य गैसें बनकर निकलते हैं।"
-        },
-        {
-         "en": "The energy given out as light has no measurable mass in a chemistry lab.",
-         "hi": "प्रकाश के रूप में निकली ऊर्जा का रसायन प्रयोगशाला में नापने योग्य द्रव्यमान नहीं होता।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Clean the beaker. Mix silver nitrate with salt solution and check the atom count in the new equation.",
-      "hi": "बीकर साफ़ करो। सिल्वर नाइट्रेट में नमक का विलयन मिलाओ और नए समीकरण में परमाणु गिनो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-multiple-proportions",
-   "topic": "1.5",
-   "template": "data",
-   "title": {
-    "en": "Five oxides of nitrogen",
-    "hi": "नाइट्रोजन के पाँच ऑक्साइड"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "chart": "bar",
-    "show": 1,
-    "ask": "max",
-    "title": {
-     "en": "Mass of oxygen that joins 28 g of nitrogen",
-     "hi": "28 g नाइट्रोजन से जुड़ने वाली ऑक्सीजन का द्रव्यमान"
-    },
-    "xlabel": {
-     "en": "Oxide",
-     "hi": "ऑक्साइड"
-    },
-    "ylabel": {
-     "en": "Oxygen (g)",
-     "hi": "ऑक्सीजन (g)"
-    },
-    "data": [
-     {
-      "label": "N2O",
-      "value": 16
-     },
-     {
-      "label": "NO",
-      "value": 32
-     },
-     {
-      "label": "N2O3",
-      "value": 48
-     },
-     {
-      "label": "NO2",
-      "value": 64
-     },
-     {
-      "label": "N2O5",
-      "value": 80
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap Add row to plot the next oxide, NO.",
-      "hi": "अगला ऑक्साइड NO दिखाने के लिए 'पंक्ति जोड़ो' छुओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "N2O3 is next. How much oxygen joins the same 28 g of nitrogen?",
-      "hi": "अगला N2O3 है। उसी 28 g नाइट्रोजन से कितनी ऑक्सीजन जुड़ेगी?"
-     },
-     "options": [
-      {
-       "id": "g48",
-       "en": "48 g",
-       "hi": "48 ग्राम"
-      },
-      {
-       "id": "g40",
-       "en": "40 g",
-       "hi": "40 ग्राम"
-      },
-      {
-       "id": "g24",
-       "en": "24 g",
-       "hi": "24 ग्राम"
-      }
-     ],
-     "answer": "g48"
-    },
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap Add row again to check.",
-      "hi": "जाँचने के लिए फिर 'पंक्ति जोड़ो' छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Plot all five, then pick the oxide with the most oxygen.",
-      "hi": "पाँचों दिखाओ, फिर सबसे अधिक ऑक्सीजन वाला ऑक्साइड चुनो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "For the same 28 g of nitrogen, oxygen comes in 16, 32, 48, 64 and 80 g: a ratio of 1 : 2 : 3 : 4 : 5. These are small whole numbers, as Dalton's law of multiple proportions says. It happens because atoms join only as whole atoms, never as fractions of an atom.",
-      "hi": "उसी 28 g नाइट्रोजन के साथ ऑक्सीजन 16, 32, 48, 64 और 80 g आती है: अनुपात 1 : 2 : 3 : 4 : 5। ये छोटी पूर्ण संख्याएँ हैं, जैसा डाल्टन का गुणित अनुपात का नियम कहता है। ऐसा इसलिए होता है क्योंकि परमाणु पूरे-पूरे ही जुड़ते हैं, कभी परमाणु का भाग नहीं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "12 g of carbon joins 16 g of oxygen in CO and 32 g in CO2. The ratio is…",
-        "hi": "12 g कार्बन CO में 16 g और CO2 में 32 g ऑक्सीजन से जुड़ता है। अनुपात है…"
-       },
-       "options": [
-        "1 : 2",
-        "16 : 12",
-        "3 : 4"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Compare the oxygen masses for the same carbon: 16 : 32 = 1 : 2.",
-        "hi": "उसी कार्बन के लिए ऑक्सीजन की तुलना करो: 16 : 32 = 1 : 2।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "That compares oxygen with carbon in one compound, not oxygen between two compounds.",
-         "hi": "यह एक यौगिक में ऑक्सीजन और कार्बन की तुलना है, दो यौगिकों की ऑक्सीजन की नहीं।"
-        },
-        {
-         "en": "3 : 4 is carbon to oxygen by mass in CO, a different question.",
-         "hi": "3 : 4 तो CO में कार्बन और ऑक्सीजन का द्रव्यमान अनुपात है, अलग प्रश्न।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Every sample of pure water has hydrogen and oxygen in the mass ratio 1 : 8. Which law is this?",
-        "hi": "शुद्ध पानी के हर नमूने में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात 1 : 8 है। यह कौन-सा नियम है?"
-       },
-       "options": [
-        {
-         "en": "Multiple proportions",
-         "hi": "गुणित अनुपात"
-        },
-        {
-         "en": "Definite proportions",
-         "hi": "निश्चित अनुपात"
-        },
-        {
-         "en": "Gay-Lussac's law of gaseous volumes",
-         "hi": "गे-लुसैक का गैसीय आयतन नियम"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Proust's law: a compound always has the same elements in the same mass ratio, wherever it comes from.",
-        "hi": "प्राउस्ट का नियम: यौगिक में हमेशा वही तत्व द्रव्यमान के उसी अनुपात में होते हैं, चाहे वह कहीं से आए।"
-       },
-       "wrong": [
-        {
-         "en": "That law compares two different compounds of the same elements.",
-         "hi": "वह नियम एक ही तत्वों के दो अलग यौगिकों की तुलना करता है।"
-        },
-        "",
-        {
-         "en": "That law is about volumes of reacting gases, not masses in one compound.",
-         "hi": "वह नियम अभिक्रिया करती गैसों के आयतन के बारे में है, एक यौगिक के द्रव्यमानों के बारे में नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Drag a bar to a wrong height, like 50 g. Why can no real oxide of nitrogen sit there for 28 g of nitrogen?",
-      "hi": "किसी बार को ग़लत ऊँचाई, जैसे 50 g, पर खींचो। 28 g नाइट्रोजन के लिए कोई असली ऑक्साइड वहाँ क्यों नहीं हो सकता?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-average-mass",
-   "topic": "1.7",
-   "template": "atom",
-   "title": {
-    "en": "Why chlorine weighs 35.5 u",
-    "hi": "क्लोरीन का द्रव्यमान 35.5 u क्यों"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "mode": "isotopes",
-    "target": "Cl",
-    "show": [
-     "mass",
-     "charge"
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "add:neutron",
-     "expect": "neutral",
-     "say": {
-      "en": "This is chlorine-35. Tap + under Neutrons once.",
-      "hi": "यह क्लोरीन-35 है। 'न्यूट्रॉन' के नीचे + एक बार दबाओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Chlorine-36 is not stable. Add one more neutron. What will you get?",
-      "hi": "क्लोरीन-36 स्थायी नहीं है। एक और न्यूट्रॉन जोड़ो। क्या मिलेगा?"
-     },
-     "options": [
-      {
-       "id": "cl37",
-       "en": "Chlorine-37, a real stable isotope",
-       "hi": "क्लोरीन-37, एक असली स्थायी समस्थानिक"
-      },
-      {
-       "id": "ar",
-       "en": "A new element, argon",
-       "hi": "एक नया तत्व, आर्गन"
-      },
-      {
-       "id": "ion",
-       "en": "A chloride ion",
-       "hi": "क्लोराइड आयन"
-      }
-     ],
-     "answer": "cl37"
-    },
-    {
-     "kind": "do",
-     "target": "add:neutron",
-     "expect": "isotope:Cl-37",
-     "say": {
-      "en": "Tap + under Neutrons again.",
-      "hi": "'न्यूट्रॉन' के नीचे फिर + दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Both isotopes have 17 protons, so both are chlorine. About 76 of every 100 chlorine atoms are Cl-35 and 24 are Cl-37. The average atomic mass is (35 × 75.76 + 37 × 24.24) ÷ 100, about 35.5 u. That is why the periodic table shows 35.45, not a whole number.",
-      "hi": "दोनों समस्थानिकों में 17 प्रोटॉन हैं, इसलिए दोनों क्लोरीन हैं। हर 100 क्लोरीन परमाणुओं में लगभग 76 Cl-35 और 24 Cl-37 होते हैं। औसत परमाणु द्रव्यमान = (35 × 75.76 + 37 × 24.24) ÷ 100, लगभग 35.5 u। इसीलिए आवर्त सारणी में 35.45 लिखा है, पूर्ण संख्या नहीं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Adding a neutron did not change the element. Why?",
-        "hi": "न्यूट्रॉन जोड़ने से तत्व नहीं बदला। क्यों?"
-       },
-       "options": [
-        {
-         "en": "The element is fixed by the number of protons",
-         "hi": "तत्व प्रोटॉनों की संख्या से तय होता है"
-        },
-        {
-         "en": "Neutrons have no mass",
-         "hi": "न्यूट्रॉन का द्रव्यमान नहीं होता"
-        },
-        {
-         "en": "The electrons changed instead",
-         "hi": "इसके बजाय इलेक्ट्रॉन बदल गए"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Atomic number Z = number of protons decides the element; neutrons change only the mass number.",
-        "hi": "परमाणु संख्या Z = प्रोटॉनों की संख्या तत्व तय करती है; न्यूट्रॉन केवल द्रव्यमान संख्या बदलते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A neutron has about the same mass as a proton; that is why the mass number rose by 1.",
-         "hi": "न्यूट्रॉन का द्रव्यमान लगभग प्रोटॉन जितना होता है; इसीलिए द्रव्यमान संख्या 1 बढ़ी।"
-        },
-        {
-         "en": "The atom stayed neutral with 17 electrons; nothing changed there.",
-         "hi": "परमाणु 17 इलेक्ट्रॉनों के साथ उदासीन रहा; वहाँ कुछ नहीं बदला।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "If chlorine were half Cl-35 and half Cl-37, its average mass would be…",
-        "hi": "अगर क्लोरीन आधा Cl-35 और आधा Cl-37 होता, तो औसत द्रव्यमान होता…"
-       },
-       "options": [
-        "35.5 u",
-        "36 u",
-        "72 u"
-       ],
-       "answer": 1,
-       "why": {
-        "en": "With equal shares the average is just halfway: (35 + 37) ÷ 2 = 36 u.",
-        "hi": "बराबर हिस्से में औसत ठीक बीच में होगा: (35 + 37) ÷ 2 = 36 u।"
-       },
-       "wrong": [
-        {
-         "en": "35.5 u comes from the real shares, where Cl-35 is about three times as common.",
-         "hi": "35.5 u असली हिस्सों से आता है, जहाँ Cl-35 लगभग तीन गुना अधिक है।"
-        },
-        "",
-        {
-         "en": "72 is the sum, not the average.",
-         "hi": "72 योग है, औसत नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Remove neutrons to go back to Cl-35 and read the share bars again. Which isotope pulls the average more, and why?",
-      "hi": "न्यूट्रॉन हटाकर Cl-35 पर लौटो और हिस्सों की पट्टियाँ फिर पढ़ो। कौन-सा समस्थानिक औसत को अधिक खींचता है, और क्यों?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-molar-mass",
-   "topic": "1.8",
-   "template": "match",
-   "title": {
-    "en": "One mole of each",
-    "hi": "हर एक का एक मोल"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "water",
-      "left": {
-       "en": "1 mol of water, H2O",
-       "hi": "1 मोल पानी, H2O"
-      },
-      "right": {
-       "en": "18 g",
-       "hi": "18 g"
-      },
-      "why": {
-       "en": "2 × 1 + 16 = 18 g: about one big spoonful of water.",
-       "hi": "2 × 1 + 16 = 18 g: लगभग एक बड़ा चम्मच पानी।"
-      }
-     },
-     {
-      "id": "co2",
-      "left": {
-       "en": "1 mol of carbon dioxide, CO2",
-       "hi": "1 मोल कार्बन डाइऑक्साइड, CO2"
-      },
-      "right": {
-       "en": "44 g",
-       "hi": "44 g"
-      },
-      "why": {
-       "en": "12 + 2 × 16 = 44 g.",
-       "hi": "12 + 2 × 16 = 44 g।"
-      }
-     },
-     {
-      "id": "nacl",
-      "left": {
-       "en": "1 mol of common salt, NaCl",
-       "hi": "1 मोल नमक, NaCl"
-      },
-      "right": {
-       "en": "58.5 g",
-       "hi": "58.5 g"
-      },
-      "why": {
-       "en": "23 + 35.5 = 58.5 g.",
-       "hi": "23 + 35.5 = 58.5 g।"
-      }
-     },
-     {
-      "id": "glucose",
-      "left": {
-       "en": "1 mol of glucose, C6H12O6",
-       "hi": "1 मोल ग्लूकोज़, C6H12O6"
-      },
-      "right": {
-       "en": "180 g",
-       "hi": "180 g"
-      },
-      "why": {
-       "en": "6 × 12 + 12 × 1 + 6 × 16 = 180 g.",
-       "hi": "6 × 12 + 12 × 1 + 6 × 16 = 180 g।"
-      }
-     },
-     {
-      "id": "ch4",
-      "left": {
-       "en": "1 mol of methane, CH4",
-       "hi": "1 मोल मेथेन, CH4"
-      },
-      "right": {
-       "en": "16 g",
-       "hi": "16 g"
-      },
-      "why": {
-       "en": "12 + 4 × 1 = 16 g: the main gas in CNG.",
-       "hi": "12 + 4 × 1 = 16 g: CNG की मुख्य गैस।"
-      }
-     },
-     {
-      "id": "o2",
-      "left": {
-       "en": "1 mol of oxygen gas, O2",
-       "hi": "1 मोल ऑक्सीजन गैस, O2"
-      },
-      "right": {
-       "en": "32 g",
-       "hi": "32 g"
-      },
-      "why": {
-       "en": "2 × 16 = 32 g, because oxygen gas is made of O2 molecules.",
-       "hi": "2 × 16 = 32 g, क्योंकि ऑक्सीजन गैस O2 अणुओं से बनी है।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:water",
-     "expect": "matched:water",
-     "say": {
-      "en": "Tap 1 mol of water, then tap its mass.",
-      "hi": "'1 मोल पानी' छुओ, फिर उसका द्रव्यमान छुओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Oxygen atoms weigh 16 u each. What is the mass of 1 mol of O2 gas?",
-      "hi": "ऑक्सीजन के एक परमाणु का द्रव्यमान 16 u है। 1 मोल O2 गैस का द्रव्यमान कितना है?"
-     },
-     "options": [
-      {
-       "id": "g32",
-       "en": "32 g",
-       "hi": "32 ग्राम"
-      },
-      {
-       "id": "g16",
-       "en": "16 g",
-       "hi": "16 ग्राम"
-      },
-      {
-       "id": "g8",
-       "en": "8 g",
-       "hi": "8 ग्राम"
-      }
-     ],
-     "answer": "g32"
-    },
-    {
-     "kind": "do",
-     "target": "left:o2",
-     "expect": "matched:o2",
-     "say": {
-      "en": "Match oxygen gas and see.",
-      "hi": "ऑक्सीजन गैस मिलाकर देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then tap Check.",
-      "hi": "बाकी मिलाओ, फिर 'जाँचो' छुओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "One mole is 6.022 × 10²³ particles, the Avogadro number. The mass of one mole in grams equals the molecular mass in u, so you only add up atomic masses. One mole of anything has the same number of particles, but different masses, because the particles weigh different amounts.",
-      "hi": "एक मोल = 6.022 × 10²³ कण, यह आवोगाद्रो संख्या है। एक मोल का ग्राम में द्रव्यमान, u में आण्विक द्रव्यमान के बराबर होता है, इसलिए बस परमाणु द्रव्यमान जोड़ो। हर पदार्थ के एक मोल में कण बराबर होते हैं, पर द्रव्यमान अलग, क्योंकि कणों का भार अलग है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "How many molecules are in 36 g of water?",
-        "hi": "36 g पानी में कितने अणु हैं?"
-       },
-       "options": [
-        "6.022 × 10²³",
-        "2 × 6.022 × 10²³",
-        "36 × 6.022 × 10²³"
-       ],
-       "answer": 1,
-       "why": {
-        "en": "36 g ÷ 18 g mol⁻¹ = 2 mol, and each mole has 6.022 × 10²³ molecules.",
-        "hi": "36 g ÷ 18 g mol⁻¹ = 2 मोल, और हर मोल में 6.022 × 10²³ अणु हैं।"
-       },
-       "wrong": [
-        {
-         "en": "That is only one mole, which is 18 g of water.",
-         "hi": "यह केवल एक मोल है, जो 18 g पानी है।"
-        },
-        "",
-        {
-         "en": "You must first divide the mass by the molar mass, not multiply by grams.",
-         "hi": "पहले द्रव्यमान को मोलर द्रव्यमान से भाग देना है, ग्राम से गुणा नहीं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Work out the molar mass of something at home: baking soda NaHCO3 (Na 23, H 1, C 12, O 16). Then check: is it 84 g?",
-      "hi": "घर की किसी चीज़ का मोलर द्रव्यमान निकालो: खाने का सोडा NaHCO3 (Na 23, H 1, C 12, O 16)। फिर जाँचो: क्या यह 84 g है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-percent-glucose",
-   "topic": "1.9",
-   "template": "data",
-   "title": {
-    "en": "What glucose is made of",
-    "hi": "ग्लूकोज़ किससे बना है"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "chart": "pie",
-    "show": 0,
-    "ask": "max",
-    "title": {
-     "en": "Mass of each element in 180 g (1 mol) of glucose",
-     "hi": "180 g (1 मोल) ग्लूकोज़ में हर तत्व का द्रव्यमान"
-    },
-    "data": [
-     {
-      "label": {
-       "en": "Carbon",
-       "hi": "कार्बन"
-      },
-      "value": 72
-     },
-     {
-      "label": {
-       "en": "Hydrogen",
-       "hi": "हाइड्रोजन"
-      },
-      "value": 12
-     },
-     {
-      "label": {
-       "en": "Oxygen",
-       "hi": "ऑक्सीजन"
-      },
-      "value": 96
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
-     "say": {
-      "en": "Tap Add row to put carbon on the pie: 6 × 12 = 72 g.",
-      "hi": "पाई में कार्बन जोड़ने के लिए 'पंक्ति जोड़ो' छुओ: 6 × 12 = 72 g।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Glucose, C6H12O6, has 12 hydrogen atoms but only 6 oxygen atoms. Which element has the biggest share of the mass?",
-      "hi": "ग्लूकोज़ C6H12O6 में 12 हाइड्रोजन परमाणु हैं पर केवल 6 ऑक्सीजन। द्रव्यमान में सबसे बड़ा हिस्सा किसका है?"
-     },
-     "options": [
-      {
-       "id": "o",
-       "en": "Oxygen",
-       "hi": "ऑक्सीजन"
-      },
-      {
-       "id": "h",
-       "en": "Hydrogen",
-       "hi": "हाइड्रोजन"
+       "id": "b",
+       "en": "5 figures",
+       "hi": "5 अंक"
       },
       {
        "id": "c",
-       "en": "Carbon",
-       "hi": "कार्बन"
+       "en": "2 figures",
+       "hi": "2 अंक"
       }
      ],
-     "answer": "o"
+     "answer": "c"
     },
     {
      "kind": "do",
-     "target": "add-row",
-     "expect": "plotted",
+     "target": "digit:*",
+     "expect": "marked:right",
      "say": {
-      "en": "Add hydrogen: 12 × 1 = 12 g.",
-      "hi": "हाइड्रोजन जोड़ो: 12 × 1 = 12 g।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Add oxygen too, then pick the biggest slice.",
-      "hi": "ऑक्सीजन भी जोड़ो, फिर सबसे बड़ा भाग चुनो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Oxygen is 96 of 180 g, about 53.3%. Carbon is 72 of 180, 40.0%, and hydrogen 12 of 180, about 6.7%. Many atoms do not mean much mass: hydrogen atoms are very light. Mass per cent = mass of the element in one mole ÷ molar mass × 100. The simplest whole-number ratio of atoms, CH2O, is the empirical formula.",
-      "hi": "180 g में से 96 g ऑक्सीजन है, लगभग 53.3%। कार्बन 72 g है, 40.0%, और हाइड्रोजन 12 g, लगभग 6.7%। अधिक परमाणु का अर्थ अधिक द्रव्यमान नहीं: हाइड्रोजन परमाणु बहुत हल्के हैं। द्रव्यमान प्रतिशत = एक मोल में तत्व का द्रव्यमान ÷ मोलर द्रव्यमान × 100। परमाणुओं का सबसे सरल पूर्ण अनुपात CH2O मूलानुपाती सूत्र है।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "The empirical formula of glucose C6H12O6 is…",
-        "hi": "ग्लूकोज़ C6H12O6 का मूलानुपाती सूत्र है…"
-       },
-       "options": [
-        "CH2O",
-        "C6H12O6",
-        "CHO"
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Divide 6 : 12 : 6 by 6 to get 1 : 2 : 1.",
-        "hi": "6 : 12 : 6 को 6 से भाग दो: 1 : 2 : 1।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "That is the molecular formula, six times the empirical one.",
-         "hi": "यह आण्विक सूत्र है, मूलानुपाती का छह गुना।"
-        },
-        {
-         "en": "1 : 1 : 1 loses the fact that there are twice as many H atoms.",
-         "hi": "1 : 1 : 1 में यह बात खो जाती है कि H परमाणु दोगुने हैं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Switch the numbers in your head for water, H2O: hydrogen 2 g and oxygen 16 g in 18 g. What per cent is hydrogen?",
-      "hi": "मन में पानी H2O के लिए सोचो: 18 g में 2 g हाइड्रोजन और 16 g ऑक्सीजन। हाइड्रोजन कितना प्रतिशत है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-chemistry-kech1-ch01-stoichiometry-steps",
-   "topic": "1.10",
-   "template": "sequence",
-   "title": {
-    "en": "Steps of a mole calculation",
-    "hi": "मोल गणना के चरण"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "items": [
-     {
-      "id": "balance",
-      "text": {
-       "en": "Write the balanced equation: CH4 + 2O2 → CO2 + 2H2O",
-       "hi": "संतुलित समीकरण लिखो: CH4 + 2O2 → CO2 + 2H2O"
-      }
-     },
-     {
-      "id": "moles",
-      "text": {
-       "en": "Change the given mass to moles: 16 g CH4 ÷ 16 g/mol = 1 mol",
-       "hi": "दिए द्रव्यमान को मोल में बदलो: 16 g CH4 ÷ 16 g/mol = 1 मोल"
-      }
-     },
-     {
-      "id": "ratio",
-      "text": {
-       "en": "Use the mole ratio: 1 mol CH4 gives 2 mol H2O",
-       "hi": "मोल अनुपात लगाओ: 1 मोल CH4 से 2 मोल H2O"
-      }
-     },
-     {
-      "id": "mass",
-      "text": {
-       "en": "Change moles back to mass: 2 mol × 18 g/mol = 36 g water",
-       "hi": "मोल को फिर द्रव्यमान में बदलो: 2 मोल × 18 g/mol = 36 g पानी"
-      }
-     },
-     {
-      "id": "checkans",
-      "text": {
-       "en": "Check the units and the significant figures",
-       "hi": "इकाइयाँ और सार्थक अंक जाँचो"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "item:balance",
-     "expect": "placed:balance",
-     "say": {
-      "en": "Tap the card that must come first, then tap place 1.",
-      "hi": "जो कार्ड सबसे पहले आए उसे छुओ, फिर स्थान 1 छुओ।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "After the equation, what must you do before using the mole ratio?",
-      "hi": "समीकरण के बाद, मोल अनुपात लगाने से पहले क्या करना ज़रूरी है?"
-     },
-     "options": [
-      {
-       "id": "moles",
-       "en": "Change grams into moles",
-       "hi": "ग्राम को मोल में बदलना"
-      },
-      {
-       "id": "mass",
-       "en": "Multiply by the molar mass of water",
-       "hi": "पानी के मोलर द्रव्यमान से गुणा करना"
-      },
-      {
-       "id": "units",
-       "en": "Check the units",
-       "hi": "इकाइयाँ जाँचना"
-      }
-     ],
-     "answer": "moles"
-    },
-    {
-     "kind": "do",
-     "target": "item:moles",
-     "expect": "placed:moles",
-     "say": {
-      "en": "Place that card next.",
-      "hi": "वह कार्ड अगले स्थान पर रखो।"
+      "en": "Tap each significant digit of 0.0052.",
+      "hi": "0.0052 के हर सार्थक अंक पर टैप करो।"
      }
     },
     {
      "kind": "do",
      "target": "check",
-     "expect": "ordered",
+     "expect": "count:right",
      "say": {
-      "en": "Place the other cards, then tap Check.",
-      "hi": "बाकी कार्ड रखो, फिर 'जाँचो' छुओ।"
+      "en": "Press Check and read the reasons.",
+      "hi": "जाँचो दबाओ और वजह पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "number:2",
+     "expect": "number:2",
+     "say": {
+      "en": "Choose 126000.",
+      "hi": "126000 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "digit:*",
+     "expect": "marked:right",
+     "say": {
+      "en": "Mark its significant digits. There is no decimal point.",
+      "hi": "इसके सार्थक अंक चुनो। इसमें दशमलव नहीं है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "number:3",
+     "expect": "number:3",
+     "say": {
+      "en": "Choose 500.0.",
+      "hi": "500.0 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "digit:*",
+     "expect": "marked:right",
+     "say": {
+      "en": "Mark its significant digits. Now there is a decimal point.",
+      "hi": "इसके सार्थक अंक चुनो। अब दशमलव है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A balanced equation counts molecules and moles, never grams. So you go mass → moles → mole ratio → moles → mass. Burning 16 g of methane (CNG) makes 36 g of water vapour. If one reactant runs out first, it is the limiting reagent and it decides how much product forms.",
-      "hi": "संतुलित समीकरण अणु और मोल गिनता है, ग्राम नहीं। इसलिए रास्ता है: द्रव्यमान → मोल → मोल अनुपात → मोल → द्रव्यमान। 16 g मेथेन (CNG) जलने से 36 g भाप बनती है। जो अभिकर्मक पहले खत्म हो जाए वह सीमांत अभिकर्मक है और वही तय करता है कि कितना उत्पाद बनेगा।"
+      "en": "Front zeros only place the point. End zeros count when a decimal point is written, so 500.0 has four figures, and 126000 has three. If all six digits of 126000 had been measured, we would write 1.26000 × 10⁵.",
+      "hi": "आगे के शून्य सिर्फ़ जगह बताते हैं। आख़िर के शून्य तब गिने जाते हैं जब दशमलव लिखा हो, इसलिए 500.0 में चार अंक हैं और 126000 में तीन। अगर 126000 के छहों अंक नापे गए होते, तो हम 1.26000 × 10⁵ लिखते।"
      }
     },
     {
@@ -2044,67 +760,28 @@
      "items": [
       {
        "q": {
-        "en": "2 mol of H2 and 2 mol of O2 react: 2H2 + O2 → 2H2O. Which is the limiting reagent?",
-        "hi": "2 मोल H2 और 2 मोल O2 अभिक्रिया करते हैं: 2H2 + O2 → 2H2O। सीमांत अभिकर्मक कौन है?"
+        "en": "Which mass was read on the finest balance?",
+        "hi": "कौन सा द्रव्यमान सबसे बारीक तुला पर पढ़ा गया?"
        },
        "options": [
-        "H2",
-        "O2",
-        {
-         "en": "Neither",
-         "hi": "कोई नहीं"
-        }
+        "9.4000 g",
+        "9.4 g",
+        "9.40 g"
        ],
        "answer": 0,
        "why": {
-        "en": "2 mol H2 needs only 1 mol O2. H2 runs out first; 1 mol O2 is left over.",
-        "hi": "2 मोल H2 को केवल 1 मोल O2 चाहिए। H2 पहले खत्म होती है; 1 मोल O2 बच जाती है।"
+        "en": "The last digit is in the fourth decimal place.",
+        "hi": "आख़िरी अंक दशमलव के चौथे स्थान पर है।"
        },
        "wrong": [
         "",
         {
-         "en": "There is more O2 than needed, so it is in excess, not limiting.",
-         "hi": "O2 ज़रूरत से अधिक है, इसलिए वह आधिक्य में है, सीमांत नहीं।"
+         "en": "The balance was sure only to about 0.1 g.",
+         "hi": "तुला लगभग 0.1 g तक ही पक्की थी।"
         },
         {
-         "en": "Equal moles do not mean equal need; the equation asks for twice as much H2.",
-         "hi": "बराबर मोल का अर्थ बराबर ज़रूरत नहीं; समीकरण H2 दोगुनी माँगता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Molarity of a solution is…",
-        "hi": "विलयन की मोलरता है…"
-       },
-       "options": [
-        {
-         "en": "moles of solute per litre of solution",
-         "hi": "प्रति लीटर विलयन में विलेय के मोल"
-        },
-        {
-         "en": "grams of solute per litre",
-         "hi": "प्रति लीटर विलेय के ग्राम"
-        },
-        {
-         "en": "moles of solute per kg of solvent",
-         "hi": "प्रति kg विलायक में विलेय के मोल"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "M = moles of solute ÷ volume of solution in litres.",
-        "hi": "M = विलेय के मोल ÷ विलयन का आयतन (लीटर में)।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "That is a mass concentration, not molarity.",
-         "hi": "यह द्रव्यमान सांद्रता है, मोलरता नहीं।"
-        },
-        {
-         "en": "That is molality, which uses the mass of the solvent.",
-         "hi": "यह मोललता है, जिसमें विलायक का द्रव्यमान लिया जाता है।"
+         "en": "This is sure to about 0.01 g.",
+         "hi": "यह लगभग 0.01 g तक पक्का है।"
         }
        ]
       }
@@ -2113,8 +790,1579 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Shuffle with Start again and try to order the cards without looking at the numbers. Then solve: how many grams of CO2 does 16 g of methane make?",
-      "hi": "'फिर से' दबाकर बिना संख्याएँ देखे क्रम लगाओ। फिर हल करो: 16 g मेथेन से कितने ग्राम CO2 बनेगी?"
+      "en": "Try 2.005. Why do its zeros count when those of 0.0052 do not?",
+      "hi": "2.005 करके देखो। इसके शून्य गिने जाते हैं, पर 0.0052 के नहीं। क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-round-product",
+   "topic": "1.4",
+   "template": "sigfig",
+   "title": {
+    "en": "Cut the calculator down to size",
+    "hi": "कैलकुलेटर का जवाब सही जगह काटो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "round",
+    "a": "2.5",
+    "op": "×",
+    "b": "1.25",
+    "ua": "cm",
+    "ub": "cm",
+    "unit": "cm²"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "2.5 has two significant figures and 1.25 has three. The area may keep",
+      "hi": "2.5 में दो सार्थक अंक हैं और 1.25 में तीन। क्षेत्रफल में रहेंगे"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "3 figures",
+       "hi": "3 अंक"
+      },
+      {
+       "id": "b",
+       "en": "2 figures",
+       "hi": "2 अंक"
+      },
+      {
+       "id": "c",
+       "en": "4 figures",
+       "hi": "4 अंक"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "keep:less",
+     "expect": "cut:right",
+     "say": {
+      "en": "Press Keep fewer until only the supported digits are left.",
+      "hi": "कम अंक रखो दबाते जाओ, जब तक सिर्फ़ भरोसे वाले अंक न बचें।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "round:right",
+     "say": {
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "2.5 × 1.25 = 3.125 on paper. The 2.5 has only two significant figures, so the area has two: 3.1 cm². The dropped part begins with 2, which is less than 5, so the 1 stays.",
+      "hi": "काग़ज़ पर 2.5 × 1.25 = 3.125। 2.5 में दो ही सार्थक अंक हैं, इसलिए क्षेत्रफल में भी दो: 3.1 cm²। हटने वाला हिस्सा 2 से शुरू है, जो 5 से कम है, इसलिए 1 वही रहा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "If the first side were 2.50 cm, the area would be",
+        "hi": "पहली भुजा 2.50 cm होती, तो क्षेत्रफल होता"
+       },
+       "options": [
+        "3.1 cm²",
+        "3.125 cm²",
+        "3.12 cm²"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Three figures now. 3.125 ends in a lone 5 after an even 2, so the 2 stays.",
+        "hi": "अब तीन अंक। 3.125 में सम अंक 2 के बाद अकेला 5 है, इसलिए 2 वही रहा।"
+       },
+       "wrong": [
+        {
+         "en": "2.50 has three figures, so one more digit is allowed.",
+         "hi": "2.50 में तीन अंक हैं, इसलिए एक अंक और रख सकते हैं।"
+        },
+        {
+         "en": "Neither side has four figures.",
+         "hi": "किसी भुजा में चार अंक नहीं हैं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Move the cut both ways. At which place does the last digit change as it rounds?",
+      "hi": "लाइन दोनों तरफ़ खिसकाओ। किस जगह राउंड होने से आख़िरी अंक बदलता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-fixed-ratio",
+   "topic": "1.5",
+   "template": "reactionbench",
+   "title": {
+    "en": "Does extra oxygen change water?",
+    "hi": "ज़्यादा ऑक्सीजन से पानी बदलेगा?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "mass",
+    "reactions": [
+     "water",
+     "peroxide"
+    ],
+    "a": {
+     "start": 2,
+     "step": 1,
+     "max": 6
+    },
+    "b": {
+     "start": 8,
+     "step": 8,
+     "max": 64
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "amount:b:*",
+     "expect": "set:b:16",
+     "say": {
+      "en": "Keep 2 g of hydrogen. Set the oxygen to 16 g with +.",
+      "hi": "हाइड्रोजन 2 g ही रखो। + से ऑक्सीजन 16 g करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run the reaction. Read the ratio and the total mass.",
+      "hi": "अभिक्रिया चलाओ। अनुपात और कुल द्रव्यमान पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now take 24 g of oxygen with the same 2 g of hydrogen. What will happen?",
+      "hi": "अब उसी 2 g हाइड्रोजन के साथ 24 g ऑक्सीजन लो। क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "8 g of oxygen is left over",
+       "hi": "8 g ऑक्सीजन बच जाएगी"
+      },
+      {
+       "id": "b",
+       "en": "Water with more oxygen forms",
+       "hi": "ज़्यादा ऑक्सीजन वाला पानी बनेगा"
+      },
+      {
+       "id": "c",
+       "en": "26 g of water forms",
+       "hi": "26 g पानी बनेगा"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "amount:b:*",
+     "expect": "set:b:24",
+     "say": {
+      "en": "Set the oxygen to 24 g.",
+      "hi": "ऑक्सीजन 24 g करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:left-b",
+     "say": {
+      "en": "Run it and look at the oxygen jar.",
+      "hi": "चलाओ और ऑक्सीजन का जार देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "reaction:peroxide",
+     "expect": "picked:peroxide",
+     "say": {
+      "en": "Now choose the other compound, hydrogen peroxide.",
+      "hi": "अब दूसरा यौगिक, हाइड्रोजन परॉक्साइड चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amount:b:*",
+     "expect": "set:b:32",
+     "say": {
+      "en": "With 2 g of hydrogen, set the oxygen to 32 g.",
+      "hi": "2 g हाइड्रोजन के साथ ऑक्सीजन 32 g करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run it and compare the ratio with that of water.",
+      "hi": "चलाओ और अनुपात की तुलना पानी से करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Water always took 1 g of hydrogen to 8 g of oxygen, however much oxygen was offered: definite proportions. The peroxide took 1 to 16. For the same hydrogen, 8 and 16 are in the ratio 1 : 2: multiple proportions. The total mass never changed. The bench imagines that each reaction goes to the end.",
+      "hi": "ऑक्सीजन कितनी भी दी, पानी ने हर 1 g हाइड्रोजन पर 8 g ही ली: स्थिर अनुपात। परॉक्साइड ने 1 पर 16 ली। उसी हाइड्रोजन के लिए 8 और 16 का अनुपात 1 : 2 है: गुणित अनुपात। कुल द्रव्यमान कभी नहीं बदला। बेंच मानकर चलती है कि हर अभिक्रिया पूरी होती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "4 g of hydrogen is burnt with 40 g of oxygen. How much water forms?",
+        "hi": "4 g हाइड्रोजन को 40 g ऑक्सीजन में जलाया। कितना पानी बनेगा?"
+       },
+       "options": [
+        "44 g",
+        "36 g",
+        "45 g"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "4 g needs 32 g of oxygen; 8 g is left.",
+        "hi": "4 g को 32 g ऑक्सीजन चाहिए; 8 g बच जाती है।"
+       },
+       "wrong": [
+        {
+         "en": "This adds the oxygen that was left over.",
+         "hi": "इसमें बची हुई ऑक्सीजन भी जोड़ दी।"
+        },
+        "",
+        {
+         "en": "This uses all 40 g of oxygen, which needs 5 g of hydrogen.",
+         "hi": "इसमें पूरी 40 g ऑक्सीजन लगाई, जिसके लिए 5 g हाइड्रोजन चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Go back to water and give extra hydrogen. What is left now?",
+      "hi": "पानी पर लौटो और हाइड्रोजन ज़्यादा दो। अब क्या बचता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-gas-volumes",
+   "topic": "1.5",
+   "template": "reactionbench",
+   "title": {
+    "en": "Boxes of gas",
+    "hi": "गैस के डिब्बे"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "volume",
+    "reactions": [
+     "water",
+     "hcl",
+     "ammonia"
+    ],
+    "a": {
+     "start": 50,
+     "step": 50,
+     "max": 200
+    },
+    "b": {
+     "start": 50,
+     "step": 50,
+     "max": 200
+    },
+    "box": 50
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "amount:a:*",
+     "expect": "set:a:100",
+     "say": {
+      "en": "Set hydrogen to 100 mL, two boxes. Keep 50 mL of oxygen.",
+      "hi": "हाइड्रोजन 100 mL यानी दो डिब्बे करो। ऑक्सीजन 50 mL ही रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How much water vapour will form?",
+      "hi": "कितनी जलवाष्प बनेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "150 mL",
+       "hi": "150 mL होगी"
+      },
+      {
+       "id": "b",
+       "en": "50 mL",
+       "hi": "50 mL होगी"
+      },
+      {
+       "id": "c",
+       "en": "100 mL",
+       "hi": "100 mL होगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run the reaction and count the boxes.",
+      "hi": "अभिक्रिया चलाओ और डिब्बे गिनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "reaction:hcl",
+     "expect": "picked:hcl",
+     "say": {
+      "en": "Choose HCl: 50 mL of hydrogen and 50 mL of chlorine.",
+      "hi": "HCl चुनो: 50 mL हाइड्रोजन और 50 mL क्लोरीन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run it. Did the volume shrink this time?",
+      "hi": "चलाओ। क्या इस बार आयतन घटा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "reaction:ammonia",
+     "expect": "picked:ammonia",
+     "say": {
+      "en": "Choose NH₃.",
+      "hi": "NH₃ चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amount:b:*",
+     "expect": "set:b:150",
+     "say": {
+      "en": "For 50 mL of nitrogen, set the hydrogen so that nothing is left over. Read the equation.",
+      "hi": "50 mL नाइट्रोजन के लिए हाइड्रोजन इतनी करो कि कुछ न बचे। समीकरण पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run it.",
+      "hi": "चलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The volumes were 2 : 1 : 2, then 1 : 1 : 2, then 1 : 3 : 2. These are the numbers in the balanced equations. It works because every 50 mL box holds the same number of molecules, whatever the gas. That is Avogadro’s law.",
+      "hi": "आयतन 2 : 1 : 2, फिर 1 : 1 : 2, फिर 1 : 3 : 2 निकले। यही संतुलित समीकरणों की संख्याएँ हैं। ऐसा इसलिए है कि 50 mL के हर डिब्बे में अणु बराबर हैं, गैस कोई भी हो। यही आवोगाद्रो का नियम है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "100 mL of nitrogen reacts completely with hydrogen. The ammonia formed is",
+        "hi": "100 mL नाइट्रोजन हाइड्रोजन से पूरी तरह मिलती है। बनी अमोनिया है"
+       },
+       "options": [
+        "200 mL",
+        "400 mL",
+        "100 mL"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "N₂ : NH₃ is 1 : 2.",
+        "hi": "N₂ : NH₃ = 1 : 2।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "This adds 100 mL and 300 mL.",
+         "hi": "इसमें 100 mL और 300 mL जोड़ दिए।"
+        },
+        {
+         "en": "Each N₂ gives two NH₃.",
+         "hi": "हर N₂ से दो NH₃ बनते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Give extra nitrogen to ammonia. Does the volume of ammonia grow?",
+      "hi": "अमोनिया में नाइट्रोजन ज़्यादा दो। क्या अमोनिया का आयतन बढ़ता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-isotope-average",
+   "topic": "1.7",
+   "template": "isotopemix",
+   "title": {
+    "en": "Mix two kinds of chlorine",
+    "hi": "दो तरह की क्लोरीन मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "element": "Cl",
+    "start": 50
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "share:100",
+     "expect": "share:100",
+     "say": {
+      "en": "Press 100% ³⁵Cl. Read the average.",
+      "hi": "100% ³⁵Cl दबाओ। औसत पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "share:0",
+     "expect": "share:0",
+     "say": {
+      "en": "Now press 0% ³⁵Cl. Every atom is ³⁷Cl.",
+      "hi": "अब 0% ³⁵Cl दबाओ। हर परमाणु ³⁷Cl है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The table says about 35.45 u. What share of ³⁵Cl will give that?",
+      "hi": "सारणी में लगभग 35.45 u है। ³⁵Cl का कितना हिस्सा यह देगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "about 50%",
+       "hi": "लगभग 50%"
+      },
+      {
+       "id": "b",
+       "en": "about 75%",
+       "hi": "लगभग 75%"
+      },
+      {
+       "id": "c",
+       "en": "about 25%",
+       "hi": "लगभग 25%"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "slider:share",
+     "expect": "matched",
+     "say": {
+      "en": "Move the slider until the pointer meets the green mark.",
+      "hi": "स्लाइडर खिसकाओ, जब तक तीर हरे निशान से न मिल जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "natural",
+     "expect": "natural",
+     "say": {
+      "en": "Press Natural mix and read the exact shares.",
+      "hi": "प्रकृति वाला मिश्रण दबाओ और सही हिस्से पढ़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The average is each mass times its share, added up: 34.9689 × 0.7577 + 36.9659 × 0.2423 = 35.45 u. With half and half it would be 35.97 u. Nature has about three light atoms for each heavy one, so the average sits nearer to 35.",
+      "hi": "औसत यानी हर द्रव्यमान × उसका हिस्सा, फिर जोड़: 34.9689 × 0.7577 + 36.9659 × 0.2423 = 35.45 u। आधे-आधे होते तो 35.97 u आता। प्रकृति में हर भारी परमाणु पर लगभग तीन हल्के हैं, इसलिए औसत 35 के पास है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A sample has 90% ³⁵Cl. Its average atomic mass will be",
+        "hi": "एक नमूने में 90% ³⁵Cl है। उसका औसत परमाणु द्रव्यमान होगा"
+       },
+       "options": [
+        {
+         "en": "closer to 37",
+         "hi": "37 के पास"
+        },
+        {
+         "en": "still 35.45 u",
+         "hi": "वही 35.45 u"
+        },
+        {
+         "en": "closer to 35 than the natural value",
+         "hi": "प्राकृतिक मान से भी ज़्यादा 35 के पास"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "More light atoms pull the average down, to about 35.17 u.",
+        "hi": "हल्के परमाणु बढ़ने से औसत घटकर लगभग 35.17 u हो जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "That needs more heavy atoms.",
+         "hi": "उसके लिए भारी परमाणु ज़्यादा चाहिए।"
+        },
+        {
+         "en": "That is for the natural mix only.",
+         "hi": "यह सिर्फ़ प्राकृतिक मिश्रण के लिए है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the share that gives exactly 36.0 u. Is it half?",
+      "hi": "वह हिस्सा ढूँढो जिससे ठीक 36.0 u आए। क्या वह आधा है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-weigh-a-mole",
+   "topic": "1.8",
+   "template": "molebench",
+   "title": {
+    "en": "Weigh out one mole",
+    "hi": "एक मोल तौलो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "substances": [
+     "water",
+     "iron",
+     "salt",
+     "lithium",
+     "sodium",
+     "gold"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pan:*",
+     "expect": "mole:1",
+     "say": {
+      "en": "Water has a molar mass of 18 g mol⁻¹. Add grams until the box is exactly full.",
+      "hi": "पानी का मोलर द्रव्यमान 18 g mol⁻¹ है। ग्राम बढ़ाओ, जब तक डिब्बा ठीक पूरा न भर जाए।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many particles will one mole of iron, 56 g, have?",
+      "hi": "एक मोल आयरन, 56 g में कितने कण होंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "the same as one mole of water",
+       "hi": "पानी के एक मोल जितने"
+      },
+      {
+       "id": "b",
+       "en": "about three times as many",
+       "hi": "लगभग तीन गुना"
+      },
+      {
+       "id": "c",
+       "en": "about one third",
+       "hi": "लगभग एक तिहाई"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "substance:iron",
+     "expect": "picked:iron",
+     "say": {
+      "en": "Choose iron.",
+      "hi": "आयरन चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pan:*",
+     "expect": "mole:1",
+     "say": {
+      "en": "Weigh 56 g of iron. Compare the count with that of water.",
+      "hi": "56 g आयरन तौलो। गिनती की तुलना पानी से करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "substance:salt",
+     "expect": "picked:salt",
+     "say": {
+      "en": "Choose common salt, 58.5 g mol⁻¹.",
+      "hi": "नमक चुनो, 58.5 g mol⁻¹।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pan:*",
+     "expect": "mole:1",
+     "say": {
+      "en": "Make exactly one mole of formula units. You will need the 0.5 g step.",
+      "hi": "ठीक एक मोल सूत्र इकाइयाँ बनाओ। 0.5 g वाला बटन लगेगा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "18 g, 56 g and 58.5 g all filled one box, because each box is one mole. The balance reads grams; dividing by the molar mass turns grams into a count. A mole of salt has two moles of ions, since each NaCl gives one Na⁺ and one Cl⁻.",
+      "hi": "18 g, 56 g और 58.5 g, तीनों ने एक-एक डिब्बा भरा, क्योंकि हर डिब्बा एक मोल है। तराज़ू ग्राम पढ़ता है; मोलर द्रव्यमान से भाग देने पर ग्राम गिनती बन जाते हैं। एक मोल नमक में दो मोल आयन हैं, क्योंकि हर NaCl में एक Na⁺ और एक Cl⁻ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "28 g of iron contains",
+        "hi": "28 g आयरन में हैं"
+       },
+       "options": [
+        {
+         "en": "6.022 × 10²³ atoms",
+         "hi": "6.022 × 10²³ परमाणु"
+        },
+        {
+         "en": "3.011 × 10²³ atoms",
+         "hi": "3.011 × 10²³ परमाणु"
+        },
+        {
+         "en": "1.204 × 10²⁴ atoms",
+         "hi": "1.204 × 10²⁴ परमाणु"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "28 ÷ 56 = 0.5 mol.",
+        "hi": "28 ÷ 56 = 0.5 mol।"
+       },
+       "wrong": [
+        {
+         "en": "That needs 56 g.",
+         "hi": "उसके लिए 56 g चाहिए।"
+        },
+        "",
+        {
+         "en": "That is 2 mol.",
+         "hi": "यह 2 mol है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put 1 g each of lithium, sodium and gold on the pan, one after another. Which gives the most atoms?",
+      "hi": "लिथियम, सोडियम और सोना, तीनों को बारी-बारी 1 g रखो। सबसे ज़्यादा परमाणु किसमें हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-find-the-formula",
+   "topic": "1.9",
+   "template": "formulafinder",
+   "title": {
+    "en": "From per cent to formula",
+    "hi": "प्रतिशत से सूत्र तक"
+   },
+   "minutes": 9,
+   "level": "core",
+   "config": {
+    "samples": [
+     "ironoxide",
+     "chloride",
+     "glucose",
+     "aceticacid"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "moles:*",
+     "expect": "moles:all",
+     "say": {
+      "en": "Take 100 g of the oxide of iron. Divide each mass by its atomic mass.",
+      "hi": "आयरन के ऑक्साइड के 100 g लो। हर द्रव्यमान को परमाणु द्रव्यमान से भाग दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "by:*",
+     "expect": "divided",
+     "say": {
+      "en": "Now divide both by the smaller number of moles.",
+      "hi": "अब दोनों को मोल की छोटी संख्या से भाग दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The ratio Fe : O is 1 : 1.5. The next step is to",
+      "hi": "Fe : O का अनुपात 1 : 1.5 है। अगला स्टेप है"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "round 1.5 up to 2",
+       "hi": "1.5 को 2 कर देना"
+      },
+      {
+       "id": "b",
+       "en": "round 1.5 down to 1",
+       "hi": "1.5 को 1 कर देना"
+      },
+      {
+       "id": "c",
+       "en": "multiply both by 2",
+       "hi": "दोनों को 2 से गुणा करना"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "times:*",
+     "expect": "empirical",
+     "say": {
+      "en": "Use + to make both whole numbers.",
+      "hi": "+ दबाकर दोनों को पूर्ण संख्या बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sample:chloride",
+     "expect": "picked:chloride",
+     "say": {
+      "en": "Choose the chlorine compound.",
+      "hi": "क्लोरीन का यौगिक चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "moles:*",
+     "expect": "moles:all",
+     "say": {
+      "en": "Find the moles of C, H and Cl.",
+      "hi": "C, H और Cl के मोल निकालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "by:*",
+     "expect": "empirical",
+     "say": {
+      "en": "Divide by the smallest.",
+      "hi": "सबसे छोटे से भाग दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "units:*",
+     "expect": "molecular",
+     "say": {
+      "en": "Its molar mass is 98.96. Add empirical units until the mass matches.",
+      "hi": "इसका मोलर द्रव्यमान 98.96 है। मूलानुपाती इकाइयाँ जोड़ो, जब तक द्रव्यमान बराबर न हो जाए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Moles count atoms, so the ratio of moles is the ratio of atoms. For the oxide 1 : 1.5 becomes 2 : 3. For the chlorine compound the ratio 1 : 2 : 1 gives CH₂Cl, of mass 49.48, and two such units make 98.96, so the molecule is C₂H₄Cl₂.",
+      "hi": "मोल परमाणु गिनते हैं, इसलिए मोल का अनुपात ही परमाणुओं का अनुपात है। ऑक्साइड में 1 : 1.5 बना 2 : 3। क्लोरीन वाले यौगिक में 1 : 2 : 1 से CH₂Cl मिला, द्रव्यमान 49.48; ऐसी दो इकाइयों का 98.96, इसलिए अणु C₂H₄Cl₂ है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The per cent values of a compound are known, but not its molar mass. We can find",
+        "hi": "यौगिक के प्रतिशत पता हैं, मोलर द्रव्यमान नहीं। हम निकाल सकते हैं"
+       },
+       "options": [
+        {
+         "en": "only the empirical formula",
+         "hi": "सिर्फ़ मूलानुपाती सूत्र"
+        },
+        {
+         "en": "only the molecular formula",
+         "hi": "सिर्फ़ आण्विक सूत्र"
+        },
+        {
+         "en": "both formulas",
+         "hi": "दोनों सूत्र"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The number of units n needs the molar mass.",
+        "hi": "इकाइयों की संख्या n के लिए मोलर द्रव्यमान चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That needs the molar mass as well.",
+         "hi": "उसके लिए मोलर द्रव्यमान भी चाहिए।"
+        },
+        {
+         "en": "CH₂O could be glucose or acetic acid.",
+         "hi": "CH₂O ग्लूकोज़ भी हो सकता है और ऐसीटिक अम्ल भी।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Work out the sweet white solid and the acid in vinegar. At which step do they part?",
+      "hi": "मीठे सफ़ेद ठोस और सिरके के अम्ल का सूत्र निकालो। दोनों किस स्टेप पर अलग होते हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-gram-to-gram",
+   "topic": "1.10",
+   "template": "factorchain",
+   "title": {
+    "en": "Grams of fuel to grams of gas",
+    "hi": "ईंधन के ग्राम से गैस के ग्राम"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "problems": [
+     "methaneco2",
+     "methanewater",
+     "chlorine"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "use:*",
+     "expect": "added",
+     "say": {
+      "en": "Start with 8 g of CH₄. Turn grams into moles: put 16 g of CH₄ below the line.",
+      "hi": "8 g CH₄ से शुरू करो। ग्राम को मोल में बदलो: 16 g CH₄ को लाइन के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "How many grams of CO₂ will 8 g of methane give?",
+      "hi": "8 g मेथेन से कितने ग्राम CO₂ बनेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "8 g",
+       "hi": "8 g बनेगी"
+      },
+      {
+       "id": "b",
+       "en": "22 g",
+       "hi": "22 g बनेगी"
+      },
+      {
+       "id": "c",
+       "en": "44 g",
+       "hi": "44 g बनेगी"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "use:*",
+     "expect": "solved:methaneco2",
+     "say": {
+      "en": "Finish the chain: moles of CH₄ to moles of CO₂, then to grams. Undo any factor that does not cancel.",
+      "hi": "चेन पूरी करो: CH₄ के मोल से CO₂ के मोल, फिर ग्राम। जो गुणक न कटे, उसे हटाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "problem:methanewater",
+     "expect": "picked:methanewater",
+     "say": {
+      "en": "Now find the water formed.",
+      "hi": "अब बना हुआ पानी निकालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "use:*",
+     "expect": "solved:methanewater",
+     "say": {
+      "en": "Build the chain. Watch the 2 in the equation.",
+      "hi": "चेन बनाओ। समीकरण के 2 पर ध्यान दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each chain had three links: grams to moles, moles to moles, moles to grams. The equation gave the middle link: 1 mol of CH₄ gives 1 mol of CO₂ but 2 mol of H₂O. The grams never appeared in the equation itself.",
+      "hi": "हर चेन में तीन कड़ियाँ थीं: ग्राम से मोल, मोल से मोल, मोल से ग्राम। बीच की कड़ी समीकरण ने दी: 1 mol CH₄ से 1 mol CO₂ बनती है, पर 2 mol H₂O। समीकरण में ग्राम कहीं थे ही नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which factor uses the balanced equation?",
+        "hi": "किस गुणक में संतुलित समीकरण लगा?"
+       },
+       "options": [
+        "1 mol CH₄ ÷ 16 g CH₄",
+        "18 g H₂O ÷ 1 mol H₂O",
+        "2 mol H₂O ÷ 1 mol CH₄"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "It joins two different substances.",
+        "hi": "यह दो अलग पदार्थों को जोड़ता है।"
+       },
+       "wrong": [
+        {
+         "en": "That is the molar mass of methane.",
+         "hi": "यह मेथेन का मोलर द्रव्यमान है।"
+        },
+        {
+         "en": "That is the molar mass of water.",
+         "hi": "यह पानी का मोलर द्रव्यमान है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the chlorine problem. Which factor makes the answer larger than the 5 g you began with?",
+      "hi": "क्लोरीन वाला सवाल करो। किस गुणक से जवाब शुरू के 5 g से बड़ा हो जाता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-which-runs-out",
+   "topic": "1.10",
+   "template": "reactionbench",
+   "title": {
+    "en": "Which gas runs out first?",
+    "hi": "कौन सी गैस पहले ख़त्म होगी?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "mode": "moles",
+    "reactions": [
+     "ammonia",
+     "water",
+     "methane"
+    ],
+    "a": {
+     "start": 2,
+     "step": 1,
+     "max": 6
+    },
+    "b": {
+     "start": 3,
+     "step": 1,
+     "max": 9
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You have 2 mol of N₂ and 3 mol of H₂. Ammonia needs 3 H₂ for each N₂. Which runs out?",
+      "hi": "तुम्हारे पास 2 mol N₂ और 3 mol H₂ है। हर N₂ को 3 H₂ चाहिए। पहले क्या ख़त्म होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "hydrogen",
+       "hi": "हाइड्रोजन"
+      },
+      {
+       "id": "b",
+       "en": "nitrogen",
+       "hi": "नाइट्रोजन"
+      },
+      {
+       "id": "c",
+       "en": "both together",
+       "hi": "दोनों साथ"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:left-a",
+     "say": {
+      "en": "Run it. See what is left.",
+      "hi": "चलाओ। देखो क्या बचा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amount:b:*",
+     "expect": "set:b:6",
+     "say": {
+      "en": "Give just enough hydrogen for 2 mol of N₂.",
+      "hi": "2 mol N₂ के लिए ठीक उतनी हाइड्रोजन दो जितनी चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:exact",
+     "say": {
+      "en": "Run it. Nothing should be left.",
+      "hi": "चलाओ। कुछ नहीं बचना चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "reaction:water",
+     "expect": "picked:water",
+     "say": {
+      "en": "Choose water: 2 mol of H₂ and 3 mol of O₂.",
+      "hi": "पानी चुनो: 2 mol H₂ और 3 mol O₂।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "guess:*",
+     "expect": "changed",
+     "say": {
+      "en": "Which one is limiting? Tap your answer.",
+      "hi": "सीमांत कौन है? अपना जवाब चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "ran:left-b",
+     "say": {
+      "en": "Run it and check your guess.",
+      "hi": "चलाओ और अपना अंदाज़ा जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Divide moles by coefficient. First run: 2 ÷ 1 = 2 for N₂ and 3 ÷ 3 = 1 for H₂, so H₂ was limiting and gave 2 mol of NH₃. For water: 2 ÷ 2 = 1 for H₂ and 3 ÷ 1 = 3 for O₂, so H₂ again. In a real plant the ammonia reaction stops before it is complete; the bench shows the most that could form.",
+      "hi": "मोल को गुणांक से भाग दो। पहली बार: N₂ का 2 ÷ 1 = 2 और H₂ का 3 ÷ 3 = 1, इसलिए H₂ सीमांत थी और 2 mol NH₃ बनी। पानी में: H₂ का 2 ÷ 2 = 1 और O₂ का 3 ÷ 1 = 3, इसलिए फिर H₂। असली कारख़ाने में अमोनिया वाली अभिक्रिया पूरी होने से पहले रुक जाती है; बेंच दिखाती है कि ज़्यादा से ज़्यादा कितना बन सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "4 mol of N₂ and 9 mol of H₂ are mixed. The most NH₃ that can form is",
+        "hi": "4 mol N₂ और 9 mol H₂ मिलाए। ज़्यादा से ज़्यादा NH₃ बनेगी"
+       },
+       "options": [
+        "8 mol",
+        "6 mol",
+        "13 mol"
+       ],
+       "answer": 1,
+       "why": {
+        "en": "9 ÷ 3 = 3 is less than 4, so H₂ limits: 3 × 2 = 6.",
+        "hi": "9 ÷ 3 = 3, जो 4 से कम है, इसलिए H₂ सीमांत: 3 × 2 = 6।"
+       },
+       "wrong": [
+        {
+         "en": "This uses all the N₂, which needs 12 mol of H₂.",
+         "hi": "इसमें सारी N₂ लगाई, जिसे 12 mol H₂ चाहिए।"
+        },
+        "",
+        {
+         "en": "The moles were added.",
+         "hi": "मोल जोड़ दिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Choose methane. Find amounts that leave nothing over, and then make methane the limiting one.",
+      "hi": "मेथेन चुनो। ऐसी मात्रा ढूँढो कि कुछ न बचे, फिर मेथेन को सीमांत बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-weigh-solution",
+   "topic": "1.10.2",
+   "template": "solutionbench",
+   "title": {
+    "en": "Per cent, mole fraction, molality",
+    "hi": "प्रतिशत, मोल-अंश, मोललता"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "beaker",
+    "solutes": [
+     "naoh",
+     "urea",
+     "glucose"
+    ],
+    "solute": {
+     "start": 5,
+     "step": 5,
+     "max": 60
+    },
+    "water": {
+     "start": 75,
+     "step": 25,
+     "max": 500
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "25 g of solute in 75 g of water. The mass per cent is",
+      "hi": "75 g पानी में 25 g विलेय। द्रव्यमान प्रतिशत है"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "25%",
+       "hi": "25% है"
+      },
+      {
+       "id": "b",
+       "en": "33%",
+       "hi": "33% है"
+      },
+      {
+       "id": "c",
+       "en": "75%",
+       "hi": "75% है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "set:solute:*",
+     "expect": "percent:25",
+     "say": {
+      "en": "Raise the NaOH to 25 g and leave 75 g of water.",
+      "hi": "NaOH को 25 g करो और पानी 75 g ही रहने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:solute:*",
+     "expect": "changed",
+     "say": {
+      "en": "Now bring the NaOH down to 20 g, which is 0.5 mol.",
+      "hi": "अब NaOH को घटाकर 20 g करो, यानी 0.5 mol।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:*",
+     "expect": "molal:2",
+     "say": {
+      "en": "Keep 20 g of NaOH. Change the water until the molality is exactly 2 m.",
+      "hi": "NaOH 20 g रखो। पानी बदलो, जब तक मोललता ठीक 2 m न हो जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "solute:urea",
+     "expect": "picked:urea",
+     "say": {
+      "en": "Change the solute to urea. Which numbers move?",
+      "hi": "विलेय को यूरिया करो। कौन सी संख्याएँ बदलीं?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "25 g in 100 g of solution is 25%. For molality only the water counts: 0.5 mol ÷ 0.250 kg = 2 m. When you changed to urea, the grams and the per cent stayed, but urea has a different molar mass, so the moles, the mole fraction and the molality moved.",
+      "hi": "100 g विलयन में 25 g यानी 25%। मोललता में सिर्फ़ पानी गिनते हैं: 0.5 mol ÷ 0.250 kg = 2 m। यूरिया लेने पर ग्राम और प्रतिशत वही रहे, पर उसका मोलर द्रव्यमान अलग है, इसलिए मोल, मोल-अंश और मोललता बदल गए।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Equal grams of glucose (180) and urea (60) are each dissolved in 1 kg of water. Compared with glucose, the molality of urea is",
+        "hi": "ग्लूकोज़ (180) और यूरिया (60) के बराबर ग्राम 1-1 kg पानी में घोले। ग्लूकोज़ की तुलना में यूरिया की मोललता है"
+       },
+       "options": [
+        {
+         "en": "the same",
+         "hi": "बराबर"
+        },
+        {
+         "en": "3 times",
+         "hi": "3 गुना"
+        },
+        {
+         "en": "one third",
+         "hi": "एक तिहाई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A third of the molar mass gives three times the moles.",
+        "hi": "मोलर द्रव्यमान एक तिहाई, तो मोल तीन गुना।"
+       },
+       "wrong": [
+        {
+         "en": "Only the per cent is the same.",
+         "hi": "सिर्फ़ प्रतिशत बराबर है।"
+        },
+        "",
+        {
+         "en": "The ratio is turned upside down.",
+         "hi": "अनुपात उल्टा हो गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Choose glucose. Find a mixture that is exactly 1 m.",
+      "hi": "ग्लूकोज़ चुनो। ऐसा मिश्रण ढूँढो जो ठीक 1 m हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-fill-the-flask",
+   "topic": "1.10.2",
+   "template": "solutionbench",
+   "title": {
+    "en": "Same solute, bigger flask",
+    "hi": "वही विलेय, बड़ा फ़्लास्क"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "flask",
+    "solutes": [
+     "naoh",
+     "nacl",
+     "glucose"
+    ],
+    "solute": {
+     "start": 2,
+     "step": 2,
+     "max": 40
+    },
+    "flasks": [
+     250,
+     500,
+     1000
+    ],
+    "warm": true
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:solute:*",
+     "expect": "molar:0.4",
+     "say": {
+      "en": "Make 0.4 M NaOH in the 250 mL flask. You need 0.1 mol.",
+      "hi": "250 mL फ़्लास्क में 0.4 M NaOH बनाओ। 0.1 mol चाहिए।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now the same 4 g goes into the 500 mL flask. The molarity will be",
+      "hi": "अब वही 4 g, 500 mL वाले फ़्लास्क में जाएगा। मोलरता होगी"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "0.4 M",
+       "hi": "0.4 M होगी"
+      },
+      {
+       "id": "b",
+       "en": "0.8 M",
+       "hi": "0.8 M होगी"
+      },
+      {
+       "id": "c",
+       "en": "0.2 M",
+       "hi": "0.2 M होगी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "set:flask:500",
+     "expect": "molar:0.2",
+     "say": {
+      "en": "Choose the 500 mL flask.",
+      "hi": "500 mL वाला फ़्लास्क चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "warm",
+     "expect": "warmed",
+     "say": {
+      "en": "Warm it to 80 °C and watch the level in the neck.",
+      "hi": "इसे 80 °C तक गर्म करो और गर्दन में द्रव का स्तर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "warm",
+     "expect": "cooled",
+     "say": {
+      "en": "Cool it to 25 °C again.",
+      "hi": "इसे फिर 25 °C तक ठंडा करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "4 g ÷ 40 = 0.1 mol every time. In 0.250 L it is 0.4 M and in 0.500 L it is 0.2 M. On warming, the liquid swelled, so each litre held slightly fewer moles. This is why flasks carry a temperature on their label.",
+      "hi": "हर बार 4 g ÷ 40 = 0.1 mol। 0.250 L में 0.4 M और 0.500 L में 0.2 M। गर्म करने पर द्रव फैला, इसलिए हर लीटर में मोल थोड़े कम हो गए। इसीलिए फ़्लास्क पर ताप लिखा होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How much NaOH is needed for 1 L of 0.5 M?",
+        "hi": "1 L, 0.5 M के लिए कितना NaOH चाहिए?"
+       },
+       "options": [
+        "20 g",
+        "80 g",
+        "5 g"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "0.5 mol × 40.",
+        "hi": "0.5 mol × 40।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "40 was divided by 0.5.",
+         "hi": "40 को 0.5 से भाग दे दिया।"
+        },
+        {
+         "en": "That is 0.5 mol in place of a quarter: it gives 0.125 M.",
+         "hi": "इससे सिर्फ़ 0.125 M बनेगा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take 18 g of glucose in 1000 mL. Is it stronger or weaker than 4 g of NaOH in the same flask?",
+      "hi": "1000 mL में 18 g ग्लूकोज़ लो। उसी फ़्लास्क में 4 g NaOH से यह ज़्यादा सांद्र है या कम?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-chemistry-kech1-ch01-dilute-stock",
+   "topic": "1.10.2",
+   "template": "solutionbench",
+   "title": {
+    "en": "Weak acid from strong stock?",
+    "hi": "गाढ़े स्टॉक से हल्का विलयन"
+   },
+   "minutes": 6,
+   "level": "stretch",
+   "config": {
+    "mode": "dilute",
+    "stock": 2,
+    "take": {
+     "start": 20,
+     "step": 20,
+     "max": 100
+    },
+    "flasks": [
+     250,
+     500,
+     1000
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "You need 1000 mL of 0.2 M from a 2 M stock. Take",
+      "hi": "2 M स्टॉक से 1000 mL, 0.2 M चाहिए। स्टॉक लो"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "200 mL",
+       "hi": "200 mL लेंगे"
+      },
+      {
+       "id": "b",
+       "en": "100 mL",
+       "hi": "100 mL लेंगे"
+      },
+      {
+       "id": "c",
+       "en": "10 mL",
+       "hi": "10 mL लेंगे"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "set:*",
+     "expect": "molar:0.2",
+     "say": {
+      "en": "Set the stock and the flask so that the molarity is exactly 0.2 M.",
+      "hi": "स्टॉक और फ़्लास्क ऐसे चुनो कि मोलरता ठीक 0.2 M हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "set:flask:500",
+     "expect": "flask:500",
+     "say": {
+      "en": "Now use the 500 mL flask with the same stock.",
+      "hi": "अब उसी स्टॉक के साथ 500 mL वाला फ़्लास्क लो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "100 mL of 2 M has 0.2 mol. In 1000 mL this is 0.2 M and in 500 mL it is 0.4 M. The water brought no solute, so M₁V₁ = M₂V₂: 2 × 100 = 0.2 × 1000.",
+      "hi": "100 mL, 2 M में 0.2 mol है। 1000 mL में यह 0.2 M और 500 mL में 0.4 M। पानी के साथ विलेय नहीं आया, इसलिए M₁V₁ = M₂V₂: 2 × 100 = 0.2 × 1000।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What volume of 2 M stock makes 500 mL of 0.16 M?",
+        "hi": "2 M स्टॉक का कितना आयतन 500 mL, 0.16 M बनाएगा?"
+       },
+       "options": [
+        "80 mL",
+        "160 mL",
+        "40 mL"
+       ],
+       "answer": 2,
+       "why": {
+        "en": "0.16 × 500 ÷ 2 = 40.",
+        "hi": "0.16 × 500 ÷ 2 = 40।"
+       },
+       "wrong": [
+        {
+         "en": "The division by 2 was left out.",
+         "hi": "2 से भाग देना छूट गया।"
+        },
+        {
+         "en": "It was multiplied by 2.",
+         "hi": "2 से गुणा कर दिया।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find two different settings that give exactly 0.16 M.",
+      "hi": "दो अलग सेटिंग ढूँढो जिनसे ठीक 0.16 M मिले।"
      }
     }
    ]
@@ -2124,7 +2372,7 @@
   {
    "n": 1,
    "kind": "SCN",
-   "topic": "1.1",
+   "topic": "1.2",
    "use": "Hook of the chapter",
    "shows": "An Indian pharmacy counter, a fertiliser sack in a farm shed and a water purifier in a kitchen, as three separate photos",
    "view": "Eye level, each subject large and sharp, natural light",
