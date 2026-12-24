@@ -31,6 +31,7 @@
   }
   const keys = (c) => ({ targets: ['reaction:*', 'amount:*', 'amount:a:*', 'amount:b:*', 'run', ...(c.mode === 'moles' ? ['guess:a', 'guess:b', 'guess:none', 'guess:*'] : [])], events: ['changed', 'set:*', 'ran', 'ran:left-a', 'ran:left-b', 'ran:exact', ...c.reactions.map((r) => 'picked:' + r), ...(c.mode === 'moles' ? ['guess:right', 'guess:wrong'] : [])] });
   const css = `
+.rxb > * { flex: 0 0 auto; }
 .rxb { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .rxb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .rxb button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }

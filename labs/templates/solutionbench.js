@@ -25,6 +25,7 @@
   }
   const keys = (c) => ({ targets: ['set:*', ...(c.mode === 'dilute' ? ['set:take:*'] : ['solute:*', 'set:solute:*']), ...(c.mode === 'beaker' ? ['set:water:*'] : ['set:flask:*']), ...(c.warm ? ['warm'] : [])], events: ['changed', ...(c.mode === 'beaker' ? ['percent:*', 'molal:*'] : ['molar:*', 'flask:*']), ...(c.solutes || []).map((s) => 'picked:' + s), ...(c.warm ? ['warmed', 'cooled'] : [])] });
   const css = `
+.solb > * { flex: 0 0 auto; }
 .solb { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .solb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .solb button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .solb button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; } .solb-st { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; justify-content: space-between; border: 1.5px solid var(--line); border-radius: 14px; padding: 6px 8px; background: var(--surface); font-weight: 700; } .solb-st b { min-width: 74px; text-align: center; font-size: 18px; }

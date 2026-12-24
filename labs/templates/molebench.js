@@ -23,6 +23,7 @@
   }
   const keys = (c) => ({ targets: ['substance:*', 'pan:*', ...STEP.flatMap((s) => ['pan:+' + s, 'pan:-' + s]), 'pan:empty'], events: ['weighed', 'emptied', ...MARK.map((m) => 'mole:' + m), ...c.substances.map((s) => 'picked:' + s)] });
   const css = `
+.molb > * { flex: 0 0 auto; }
 .molb { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .molb-row { display: flex; flex-wrap: wrap; gap: 8px; } .molb button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .molb button[aria-pressed="true"] { border-color: #0F766E; background: #E4F3EA; color: #1C1B1A; } .molb-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .molb-g button { padding: 0 4px; }

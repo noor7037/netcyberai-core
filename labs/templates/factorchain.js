@@ -36,6 +36,7 @@
   }
   const keys = (c) => ({ targets: ['problem:*', 'use:*', ...[...new Set(c.problems.flatMap((p) => PROB[p].f))].flatMap((f) => [`use:${f}:up`, `use:${f}:down`]), 'use:undo'], events: ['added', 'removed', ...c.problems.flatMap((p) => ['picked:' + p, 'solved:' + p])] });
   const css = `
+.fchn > * { flex: 0 0 auto; }
 .fchn { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .fchn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .fchn button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }

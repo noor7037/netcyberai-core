@@ -21,6 +21,7 @@
   }
   const keys = () => ({ targets: ['slider:share', 'share:*', 'share:0', 'share:50', 'share:100', 'natural'], events: ['moved', 'share:0', 'share:50', 'share:100', 'matched', 'natural'] });
   const css = `
+.isom > * { flex: 0 0 auto; }
 .isom { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .isom-pad { background: #FFFDF9; color: #1C1B1A; border: 1.5px solid #E7E1D6; border-radius: 18px; padding: 12px; } .isom svg { width: 100%; max-width: 440px; display: block; margin: 0 auto; }
 .isom-row { display: flex; flex-wrap: wrap; gap: 8px; } .isom button { min-height: 44px; min-width: 44px; flex: 1; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; cursor: pointer; }
