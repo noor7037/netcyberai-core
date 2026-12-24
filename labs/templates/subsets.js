@@ -16,7 +16,7 @@
   }
   const keys = (c) => ({ targets: ['bench', ...c.members.map((_, i) => 'member:' + i), 'member:*', 'keep', 'clear'], events: ['toggled', 'kept', 'repeat', ...Array.from({ length: c.members.length + 1 }, (_, i) => 'size:' + i), 'all'] });
   const css = `
-.sbs > * { flex: none; }
+.sbs > * { flex: 0 0 auto; }
 .sbs { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .sbs-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .sbs button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 14px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }

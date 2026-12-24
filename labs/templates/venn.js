@@ -95,7 +95,7 @@
     return { targets: [...T, ...c.laws.map((_, i) => 'law:' + i), 'law:*'], events: ['shaded', ...c.laws.flatMap((p, i) => ['picked:' + i, 'left:' + i, (same(evaluate(p[0], c.sets), evaluate(p[1], c.sets)) ? 'same:' : 'differ:') + i])] };
   }
   const css = `
-.vnb > * { flex: none; }
+.vnb > * { flex: 0 0 auto; }
 .vnb { display: flex; flex-direction: column; gap: 10px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .vnb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .vnb button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }

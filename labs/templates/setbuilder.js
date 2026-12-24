@@ -75,7 +75,7 @@
     return { targets: ['unpack:0', 'unpack:1', 'unpack:*', 'say:equal', 'say:not', 'say:*', ...c.pairs.map((_, i) => 'pair:' + i), 'pair:*'], events: ['unpacked', 'unpacked:both', 'verdict:right', 'verdict:wrong', ...c.pairs.map((_, i) => 'picked:' + i)] };
   }
   const css = `
-.stm > * { flex: none; }
+.stm > * { flex: 0 0 auto; }
 .stm { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .stm-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .stm button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }

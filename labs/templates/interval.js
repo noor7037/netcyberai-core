@@ -41,7 +41,7 @@
   const br = (v) => `${v.loIn ? '[' : '('}${v.lo === null ? '−∞' : mi(v.lo)}, ${v.hi === null ? '∞' : mi(v.hi)}${v.hiIn ? ']' : ')'}`;
   const ru = (v) => (v.lo === null && v.hi === null ? '{x : x ∈ R}' : v.lo === null ? `{x : x ∈ R, x ${v.hiIn ? '≤' : '<'} ${mi(v.hi)}}` : v.hi === null ? `{x : x ∈ R, x ${v.loIn ? '≥' : '>'} ${mi(v.lo)}}` : `{x : x ∈ R, ${mi(v.lo)} ${v.loIn ? '≤' : '<'} x ${v.hiIn ? '≤' : '<'} ${mi(v.hi)}}`);
   const css = `
-.ivl > * { flex: none; }
+.ivl > * { flex: 0 0 auto; }
 .ivl { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); }
 .ivl-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .ivl button { min-height: 44px; min-width: 44px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 10px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
