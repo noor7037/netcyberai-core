@@ -72,6 +72,7 @@
 
   const css = `
 .hbx { display: flex; flex-direction: column; gap: 12px; padding: 12px; color: var(--ink); font-family: var(--font-body, sans-serif); max-height: 100%; overflow-y: auto; overflow-x: hidden; }
+.hbx > * { flex: 0 0 auto; }
 .hbx * { box-sizing: border-box; }
 .hbx-c { border: 1.5px solid var(--line); border-radius: 16px; padding: 10px; background: var(--surface); }
 .hbx-c h3 { margin: 0 0 8px; font-size: 16px; }
