@@ -39,6 +39,7 @@
   };
 
   const css = `.rb { display: grid; gap: 12px; max-width: 560px; margin: 0 auto; }
+.rb > * { flex: 0 0 auto; }
 .rb-rule { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 15px; background: var(--surface); }
 .rb-sw { display: grid; gap: 8px; }
 .rb button { min-height: 48px; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; padding: 8px 12px; }
