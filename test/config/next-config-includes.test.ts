@@ -18,6 +18,8 @@ describe('the files bundled with each route', () => {
   it('gives the voice route the book chapters and the Tech Lab lessons', () => {
     const cfg = createRequire(__filename)('../../next.config.js') as { experimental: { outputFileTracingIncludes: Record<string, string[]> } };
     const speak = cfg.experimental.outputFileTracingIncludes['/api/family/voice/speak'];
+    // C666: the parent's connected assistant reads chapters too; without this line it works here and fails when deployed.
+    expect(cfg.experimental.outputFileTracingIncludes['/api/family/mcp']).toEqual(['./packed/reader/content/**']);
     expect(speak).toEqual(expect.arrayContaining(['./packed/reader/content/**', './reader/reader.js', './content/tech/lessons/**']));
   });
 

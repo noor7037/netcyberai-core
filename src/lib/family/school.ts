@@ -42,6 +42,7 @@ import {
   ReportCardUnavailableError,
   readSchoolSyllabus,
   readSchoolBooks,
+  readExamDates,
   readSchoolTutors,
   readSchoolToday,
   readSchoolWeek,
@@ -259,6 +260,16 @@ export async function schoolBooksFor(claims: Claims, links: readonly FamilySchoo
   if (!m) return [];
   try {
     return await readSchoolBooks(claims, m.linkId, m.studentId);
+  } catch (e) {
+    if (e instanceof SchoolLinkGoneError) return [];
+    throw e;
+  }
+}
+
+// C666: the days of the matched child's coming papers; empty when the school closed the link.
+export async function examDatesFor(claims: Claims, link: { linkId: string; studentId: string }, today: string): Promise<{ subject: string; date: string }[]> {
+  try {
+    return await readExamDates(claims, link.linkId, link.studentId, today);
   } catch (e) {
     if (e instanceof SchoolLinkGoneError) return [];
     throw e;
