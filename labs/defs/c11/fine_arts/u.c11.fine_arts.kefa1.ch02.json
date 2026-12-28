@@ -1,0 +1,1831 @@
+{
+ "chapter_key": "u.c11.fine_arts.kefa1.ch02",
+ "class": 11,
+ "subject_id": "fine_arts",
+ "title": "Arts of the Indus Valley",
+ "source": "https://ncert.nic.in/textbook/pdf/kefa1ps.pdf",
+ "topics": [
+  {
+   "n": "2.1",
+   "title": "Planned cities and their arts",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-drains"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.2",
+   "title": "Two figures in stone",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-priest"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.3",
+   "title": "Metal from a wax shape",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-cast"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4",
+   "title": "Fired clay: mother, men and toys",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-clay"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.5",
+   "title": "Seals: animals, signs and copper tablets",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-seal"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.6",
+   "title": "Pots for every use",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-wheel"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.7",
+   "title": "Beads, ornaments, dress and craft",
+   "labs": [
+    "c11-fine_arts-kefa1-ch02-dress"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c11-fine_arts-kefa1-ch02-drains",
+   "topic": "2.1",
+   "template": "drainplan",
+   "title": {
+    "en": "Lay the drains",
+    "hi": "नालियाँ बिछाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "houses": [
+     "a1",
+     "c1",
+     "a2"
+    ],
+    "outlet": "b3",
+    "budget": 5
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "seg:a2-b2",
+     "expect": "laid:a2-b2",
+     "say": {
+      "en": "Lay one piece from house 3 towards the middle.",
+      "hi": "घर 3 से बीच की तरफ़ एक टुकड़ा बिछाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pour",
+     "expect": "stuck",
+     "say": {
+      "en": "Pour water now and see.",
+      "hi": "अभी पानी डालो और देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Why does the water stay?",
+      "hi": "पानी क्यों रुका रहा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "The houses are too small",
+       "hi": "घर बहुत छोटे हैं"
+      },
+      {
+       "id": "b",
+       "en": "The path to the outlet is broken",
+       "hi": "निकास तक रास्ता टूटा है"
+      },
+      {
+       "id": "c",
+       "en": "The drain piece is too wide",
+       "hi": "नाली का टुकड़ा बहुत चौड़ा है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "seg:b2-b3",
+     "expect": "laid:b2-b3",
+     "say": {
+      "en": "Join the middle to the outlet.",
+      "hi": "बीच को निकास से जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "seg:b1-b2",
+     "expect": "laid:b1-b2",
+     "say": {
+      "en": "Bring a drain up the middle.",
+      "hi": "बीच से ऊपर की तरफ़ नाली लाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "seg:a1-b1",
+     "expect": "laid:a1-b1",
+     "say": {
+      "en": "Join house 1.",
+      "hi": "घर 1 जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "seg:b1-c1",
+     "expect": "laid:b1-c1",
+     "say": {
+      "en": "Join house 2.",
+      "hi": "घर 2 जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pour",
+     "expect": "planned",
+     "say": {
+      "en": "Pour water again.",
+      "hi": "फिर पानी डालो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "All three houses share the middle drain, so five pieces are enough.",
+      "hi": "तीनों घर बीच की नाली बाँटते हैं, इसलिए पाँच टुकड़े काफ़ी हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does a shared drain show?",
+        "hi": "साझी नाली क्या दिखाती है?"
+       },
+       "options": [
+        {
+         "en": "Each house planned alone",
+         "hi": "हर घर ने अकेले सोचा"
+        },
+        {
+         "en": "No house used any water",
+         "hi": "कोई घर पानी नहीं लगाता था"
+        },
+        {
+         "en": "Houses were planned together",
+         "hi": "घरों की योजना साथ बनी"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Sharing needs a common plan.",
+        "hi": "बाँटने के लिए साझी योजना चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "Separate plans would not share.",
+         "hi": "अलग योजनाएँ नाली नहीं बाँटतीं।"
+        },
+        {
+         "en": "Drains exist to carry water.",
+         "hi": "नाली पानी के लिए है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and find a different set of five pieces.",
+      "hi": "फिर से शुरू करो और पाँच टुकड़ों का दूसरा रास्ता खोजो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-priest",
+   "topic": "2.2",
+   "template": "figurebuild",
+   "title": {
+    "en": "Rebuild the bearded man",
+    "hi": "दाढ़ी वाला आदमी बनाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "base": [
+     {
+      "d": "M24 262q6 -80 50 -94h72q44 14 50 94z",
+      "fill": "sand"
+     },
+     {
+      "d": "M80 80q0 -48 30 -48t30 48q0 44 -30 62q-30 -18 -30 -62z",
+      "fill": "paper"
+     },
+     {
+      "d": "M88 112q6 34 22 36q16 -2 22 -36q-22 14 -44 0z",
+      "fill": "stone"
+     },
+     {
+      "d": "M98 112q12 -6 24 0",
+      "line": "ink",
+      "w": 3
+     },
+     {
+      "d": "M110 86v18h-6h12",
+      "line": "ink",
+      "w": 2
+     }
+    ],
+    "parts": [
+     {
+      "id": "band",
+      "name": {
+       "en": "Head",
+       "hi": "सिर"
+      },
+      "at": [
+       86,
+       60
+      ],
+      "options": [
+       {
+        "id": "bare",
+        "name": {
+         "en": "bare",
+         "hi": "ख़ाली"
+        },
+        "shapes": []
+       },
+       {
+        "id": "fillet",
+        "name": {
+         "en": "plain woven band",
+         "hi": "सादी बुनी पट्टी"
+        },
+        "shapes": [
+         {
+          "d": "M82 62q28 -10 56 0",
+          "line": "deep",
+          "w": 7
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "eyes",
+      "name": {
+       "en": "Eyes",
+       "hi": "आँखें"
+      },
+      "at": [
+       128,
+       80
+      ],
+      "options": [
+       {
+        "id": "round",
+        "name": {
+         "en": "wide open",
+         "hi": "पूरी खुली"
+        },
+        "shapes": [
+         {
+          "d": "M90 80a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M116 80a7 7 0 1 0 14 0a7 7 0 1 0 -14 0",
+          "fill": "ink"
+         }
+        ]
+       },
+       {
+        "id": "half",
+        "name": {
+         "en": "long, half-closed",
+         "hi": "लंबी, आधी बंद"
+        },
+        "shapes": [
+         {
+          "d": "M86 80q10 -5 20 0M114 80q10 -5 20 0",
+          "line": "ink",
+          "w": 4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "shawl",
+      "name": {
+       "en": "Shawl",
+       "hi": "शॉल"
+      },
+      "at": [
+       140,
+       200
+      ],
+      "options": [
+       {
+        "id": "none",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "right",
+        "name": {
+         "en": "over his right shoulder",
+         "hi": "उसके दाएँ कंधे पर"
+        },
+        "shapes": [
+         {
+          "d": "M74 168L40 200L120 262H170Z",
+          "fill": "stone"
+         }
+        ]
+       },
+       {
+        "id": "left",
+        "name": {
+         "en": "over his left shoulder",
+         "hi": "उसके बाएँ कंधे पर"
+        },
+        "shapes": [
+         {
+          "d": "M146 168L180 200L100 262H50Z",
+          "fill": "stone"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "design",
+      "name": {
+       "en": "Design",
+       "hi": "डिज़ाइन"
+      },
+      "at": [
+       96,
+       230
+      ],
+      "options": [
+       {
+        "id": "plain",
+        "name": {
+         "en": "plain",
+         "hi": "सादा"
+        },
+        "shapes": []
+       },
+       {
+        "id": "stripes",
+        "name": {
+         "en": "stripes",
+         "hi": "धारियाँ"
+        },
+        "shapes": [
+         {
+          "d": "M70 215l40 34M92 200l40 34M116 186l40 34",
+          "line": "paper",
+          "w": 4
+         }
+        ]
+       },
+       {
+        "id": "trefoil",
+        "name": {
+         "en": "trefoil",
+         "hi": "तिपतिया"
+        },
+        "shapes": [
+         {
+          "d": "M88 236a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M96 236a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M92 230a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M118 214a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M126 214a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M122 208a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M142 192a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M150 192a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M146 186a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+          "fill": "paper"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "id": "man",
+      "name": {
+       "en": "the soapstone bearded man",
+       "hi": "सोपस्टोन वाला दाढ़ी वाला आदमी"
+      },
+      "need": {
+       "band": "fillet",
+       "eyes": "half",
+       "shawl": "left",
+       "design": "trefoil"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:band",
+     "expect": "set:band:fillet",
+     "say": {
+      "en": "Tap 1 to give him the head band.",
+      "hi": "1 टैप करके सिर पर पट्टी लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:eyes",
+     "expect": "set:eyes:half",
+     "say": {
+      "en": "Tap 2 for the eyes.",
+      "hi": "आँखों के लिए 2 टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which shoulder does his shawl cover?",
+      "hi": "उसका शॉल किस कंधे को ढकता है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "His left shoulder",
+       "hi": "उसका बायाँ कंधा"
+      },
+      {
+       "id": "b",
+       "en": "His right shoulder",
+       "hi": "उसका दायाँ कंधा"
+      },
+      {
+       "id": "c",
+       "en": "Both shoulders",
+       "hi": "दोनों कंधे"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "part:shawl",
+     "expect": "set:shawl:left",
+     "say": {
+      "en": "Tap 3 until the shawl is on his left, on your right.",
+      "hi": "3 तब तक टैप करो जब तक शॉल उसके बाएँ (तुम्हारे दाएँ) कंधे पर न आए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:design",
+     "expect": "set:design:trefoil",
+     "say": {
+      "en": "Tap 4 until it shows trefoils.",
+      "hi": "4 तब तक टैप करो जब तक तिपतिया न आए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:man",
+     "say": {
+      "en": "Compare.",
+      "hi": "मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "These are the features you can point to. \"Priest\" is what some read from them.",
+      "hi": "ये वे ख़ासियतें हैं जिन पर उँगली रख सकते हो। \"पुजारी\" इनसे निकाला मतलब है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which part is interpretation?",
+        "hi": "कौन-सी बात अनुमान है?"
+       },
+       "options": [
+        {
+         "en": "That he has a beard",
+         "hi": "कि उसकी दाढ़ी है"
+        },
+        {
+         "en": "That he was a priest",
+         "hi": "कि वह पुजारी था"
+        },
+        {
+         "en": "That the shawl has trefoils",
+         "hi": "कि शॉल पर तिपतिया है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "No record says who he was.",
+        "hi": "किसी रिकॉर्ड में नहीं कि वह कौन था।"
+       },
+       "wrong": [
+        {
+         "en": "This is visible.",
+         "hi": "यह दिखता है।"
+        },
+        "",
+        {
+         "en": "This is visible.",
+         "hi": "यह दिखता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Describe him to a friend without looking.",
+      "hi": "बिना देखे किसी दोस्त को उसका वर्णन सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-cast",
+   "topic": "2.3",
+   "template": "lostwax",
+   "title": {
+    "en": "Cast a bull",
+    "hi": "बैल ढालो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "figure": "bull"
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "step:wax",
+     "expect": "done:wax",
+     "say": {
+      "en": "Shape the bull in wax.",
+      "hi": "मोम से बैल बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:clay",
+     "expect": "done:clay",
+     "say": {
+      "en": "Coat it with clay.",
+      "hi": "उस पर मिट्टी चढ़ाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where must the wax go before metal comes in?",
+      "hi": "धातु आने से पहले मोम कहाँ जाना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Out through a small hole",
+       "hi": "छोटे छेद से बाहर"
+      },
+      {
+       "id": "b",
+       "en": "Into the molten metal",
+       "hi": "पिघली धातु में"
+      },
+      {
+       "id": "c",
+       "en": "Nowhere, it stays as the core",
+       "hi": "कहीं नहीं, अंदर रहता है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "step:hole",
+     "expect": "done:hole",
+     "say": {
+      "en": "Make the small hole.",
+      "hi": "छोटा छेद करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:heat",
+     "expect": "done:heat",
+     "say": {
+      "en": "Heat the mould.",
+      "hi": "साँचा गरम करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:pour",
+     "expect": "done:pour",
+     "say": {
+      "en": "Pour molten metal.",
+      "hi": "पिघली धातु डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:cool",
+     "expect": "done:cool",
+     "say": {
+      "en": "Let it cool.",
+      "hi": "ठंडा होने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "step:break",
+     "expect": "statue",
+     "say": {
+      "en": "Break off the clay.",
+      "hi": "मिट्टी तोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The wax set the shape, the clay held it, and the metal took its place.",
+      "hi": "मोम ने आकार तय किया, मिट्टी ने थामा और धातु ने उसकी जगह ली।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What is the hollow clay called?",
+        "hi": "खोखली मिट्टी को क्या कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "A kiln",
+         "hi": "भट्ठी"
+        },
+        {
+         "en": "A mould",
+         "hi": "साँचा"
+        },
+        {
+         "en": "A seal",
+         "hi": "मुहर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It gives the metal its shape.",
+        "hi": "वह धातु को आकार देता है।"
+       },
+       "wrong": [
+        {
+         "en": "A kiln heats.",
+         "hi": "भट्ठी गरम करती है।"
+        },
+        "",
+        {
+         "en": "A seal makes impressions.",
+         "hi": "मुहर छाप बनाती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take new wax and heat it before the clay goes on. Watch what is lost.",
+      "hi": "नया मोम लो और मिट्टी से पहले गरम करो। देखो क्या बिगड़ता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-clay",
+   "topic": "2.4",
+   "template": "figurebuild",
+   "title": {
+    "en": "Shape two clay figures",
+    "hi": "दो मिट्टी की आकृतियाँ गढ़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "base": [
+     {
+      "d": "M80 150h60l-6 50l8 62h-22l-10 -48l-10 48H78l8 -62z",
+      "fill": "clay"
+     },
+     {
+      "d": "M92 104a18 18 0 1 0 36 0a18 18 0 1 0 -36 0",
+      "fill": "clay"
+     },
+     {
+      "d": "M100 102a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M114 102a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
+      "fill": "ink"
+     },
+     {
+      "d": "M103 113h14",
+      "line": "ink"
+     }
+    ],
+    "parts": [
+     {
+      "id": "head",
+      "name": {
+       "en": "Head",
+       "hi": "सिर"
+      },
+      "at": [
+       86,
+       70
+      ],
+      "options": [
+       {
+        "id": "plain",
+        "name": {
+         "en": "plain",
+         "hi": "सादा"
+        },
+        "shapes": []
+       },
+       {
+        "id": "fan",
+        "name": {
+         "en": "fan head-dress with cups",
+         "hi": "कटोरी वाला पंखे का मुकुट"
+        },
+        "shapes": [
+         {
+          "d": "M68 66q42 -26 84 0l-22 26H90z",
+          "fill": "clay"
+         },
+         {
+          "d": "M58 84a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M138 84a12 12 0 1 0 24 0a12 12 0 1 0 -24 0",
+          "fill": "clay"
+         }
+        ]
+       },
+       {
+        "id": "coil",
+        "name": {
+         "en": "coiled hair and beard",
+         "hi": "कुंडलदार बाल और दाढ़ी"
+        },
+        "shapes": [
+         {
+          "d": "M90 96q4 -22 20 -20q18 -2 20 20q-8 -10 -20 -8q-12 -2 -20 8z",
+          "fill": "dark"
+         },
+         {
+          "d": "M96 114q14 30 28 0z",
+          "fill": "dark"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "arms",
+      "name": {
+       "en": "Arms",
+       "hi": "हाथ"
+      },
+      "at": [
+       134,
+       176
+      ],
+      "options": [
+       {
+        "id": "hip",
+        "name": {
+         "en": "one hand on the hip",
+         "hi": "एक हाथ कमर पर"
+        },
+        "shapes": [
+         {
+          "d": "M82 130L60 164L84 186M138 130L156 196",
+          "line": "clay",
+          "w": 11
+         }
+        ]
+       },
+       {
+        "id": "straight",
+        "name": {
+         "en": "parallel to the sides",
+         "hi": "शरीर के समानांतर"
+        },
+        "shapes": [
+         {
+          "d": "M80 130L76 206M140 130L144 206",
+          "line": "clay",
+          "w": 11
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "neck",
+      "name": {
+       "en": "Neck",
+       "hi": "गला"
+      },
+      "at": [
+       96,
+       134
+      ],
+      "options": [
+       {
+        "id": "bare",
+        "name": {
+         "en": "bare",
+         "hi": "ख़ाली"
+        },
+        "shapes": []
+       },
+       {
+        "id": "beads",
+        "name": {
+         "en": "hanging necklaces",
+         "hi": "लटकते हार"
+        },
+        "shapes": [
+         {
+          "d": "M94 124q16 26 32 0M90 126q20 46 40 0",
+          "line": "paper",
+          "w": 4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "waist",
+      "name": {
+       "en": "Waist",
+       "hi": "कमर"
+      },
+      "at": [
+       96,
+       196
+      ],
+      "options": [
+       {
+        "id": "bare",
+        "name": {
+         "en": "bare",
+         "hi": "ख़ाली"
+        },
+        "shapes": []
+       },
+       {
+        "id": "girdle",
+        "name": {
+         "en": "girdle and loin cloth",
+         "hi": "करधनी और लंगोट"
+        },
+        "shapes": [
+         {
+          "d": "M82 190h56",
+          "line": "paper",
+          "w": 7
+         },
+         {
+          "d": "M100 192l10 30l10 -30z",
+          "fill": "paper"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "id": "male",
+      "name": {
+       "en": "a bearded male figure",
+       "hi": "दाढ़ी वाले आदमी की आकृति"
+      },
+      "need": {
+       "head": "coil",
+       "arms": "straight",
+       "neck": "bare",
+       "waist": "bare"
+      }
+     },
+     {
+      "id": "mother",
+      "name": {
+       "en": "a mother goddess figure",
+       "hi": "मातृदेवी की आकृति"
+      },
+      "need": {
+       "head": "fan",
+       "neck": "beads",
+       "waist": "girdle"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:head",
+     "expect": "set:head:coil",
+     "say": {
+      "en": "Tap 1 until you see coiled hair and a beard.",
+      "hi": "1 तब तक टैप करो जब तक कुंडलदार बाल और दाढ़ी न दिखें।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:arms",
+     "expect": "set:arms:straight",
+     "say": {
+      "en": "Tap 2 to set the arms.",
+      "hi": "हाथ ठीक करने के लिए 2 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:male",
+     "say": {
+      "en": "Compare.",
+      "hi": "मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "For the mother goddess, what must be added at the neck?",
+      "hi": "मातृदेवी के लिए गले पर क्या जोड़ना होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A trefoil shawl",
+       "hi": "तिपतिया शॉल"
+      },
+      {
+       "id": "b",
+       "en": "A cord and bell",
+       "hi": "रस्सी और घंटी"
+      },
+      {
+       "id": "c",
+       "en": "Hanging necklaces",
+       "hi": "लटकते हार"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "part:head",
+     "expect": "set:head:fan",
+     "say": {
+      "en": "Tap 1 until the fan head-dress appears.",
+      "hi": "1 तब तक टैप करो जब तक पंखे वाला मुकुट न आए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:neck",
+     "expect": "set:neck:beads",
+     "say": {
+      "en": "Tap 3 for necklaces.",
+      "hi": "हार के लिए 3 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:waist",
+     "expect": "set:waist:girdle",
+     "say": {
+      "en": "Tap 4 for the girdle.",
+      "hi": "करधनी के लिए 4 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:mother",
+     "say": {
+      "en": "Compare again.",
+      "hi": "फिर मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The same clay body becomes two figures through head-dress, beard, arms and ornaments.",
+      "hi": "मुकुट, दाढ़ी, हाथ और गहनों से एक ही मिट्टी का शरीर दो आकृतियाँ बन जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which figure has the cups on its head-dress?",
+        "hi": "किसके मुकुट पर कटोरियाँ हैं?"
+       },
+       "options": [
+        {
+         "en": "Mother goddess",
+         "hi": "मातृदेवी"
+        },
+        {
+         "en": "Bearded male",
+         "hi": "दाढ़ी वाला आदमी"
+        },
+        {
+         "en": "Dancing Girl",
+         "hi": "नाचती लड़की"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "As described.",
+        "hi": "यही बताया है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "He has coiled hair.",
+         "hi": "उसके बाल कुंडलदार हैं।"
+        },
+        {
+         "en": "Her hair is in a bun.",
+         "hi": "उसके बाल जूड़े में हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change one feature of her and compare: which part is named as different?",
+      "hi": "उसकी एक ख़ासियत बदलकर मिलाओ: कौन-सा हिस्सा अलग बताया जाता है?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-seal",
+   "topic": "2.5",
+   "template": "sealpress",
+   "title": {
+    "en": "Carve and press",
+    "hi": "उकेरो और दबाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "goals": [
+     {
+      "animal": "bull",
+      "faces": "right"
+     },
+     {
+      "animal": "elephant",
+      "faces": "left"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:bull",
+     "expect": "picked:bull",
+     "say": {
+      "en": "Carve the bull. It faces right in the stone.",
+      "hi": "बैल उकेरो। पत्थर में वह दाईं ओर देखता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which way will the impression face?",
+      "hi": "छाप किधर देखेगी?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Right",
+       "hi": "दाईं ओर"
+      },
+      {
+       "id": "b",
+       "en": "Upward",
+       "hi": "ऊपर की ओर"
+      },
+      {
+       "id": "c",
+       "en": "Left",
+       "hi": "बाईं ओर"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "press",
+     "expect": "pressed",
+     "say": {
+      "en": "Press it on clay.",
+      "hi": "मिट्टी पर दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "turn",
+     "expect": "turned",
+     "say": {
+      "en": "We need a bull facing right. Turn the carving round.",
+      "hi": "दाईं ओर देखता बैल चाहिए। उकेरी आकृति पलटो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "press",
+     "expect": "goal:1",
+     "say": {
+      "en": "Press again.",
+      "hi": "फिर दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:elephant",
+     "expect": "picked:elephant",
+     "say": {
+      "en": "Now carve the elephant.",
+      "hi": "अब हाथी उकेरो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "turn",
+     "expect": "turned",
+     "say": {
+      "en": "Turn it so that its print faces left.",
+      "hi": "उसे पलटो ताकि छाप बाईं ओर देखे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "press",
+     "expect": "goal:2",
+     "say": {
+      "en": "Press it.",
+      "hi": "दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every impression is the mirror of its carving, so a carver works backwards.",
+      "hi": "हर छाप उकेरी आकृति का दर्पण होती है, इसलिए कारीगर उलटा सोचकर काटता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The raised picture on the clay comes from",
+        "hi": "मिट्टी पर उभरी तस्वीर कहाँ से आती है?"
+       },
+       "options": [
+        {
+         "en": "The cuts in the seal",
+         "hi": "मुहर के कटे हिस्सों से"
+        },
+        {
+         "en": "Paint on the seal",
+         "hi": "मुहर के रंग से"
+        },
+        {
+         "en": "Heat from the hand",
+         "hi": "हाथ की गरमी से"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Clay fills the cuts and comes out raised.",
+        "hi": "मिट्टी कटावों में भरकर उभरती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No paint is used here.",
+         "hi": "यहाँ रंग नहीं।"
+        },
+        {
+         "en": "Heat does not draw.",
+         "hi": "गरमी तस्वीर नहीं बनाती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Carve the goat and choose which way its print should face.",
+      "hi": "बकरी उकेरो और तय करो कि छाप किधर देखे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-wheel",
+   "topic": "2.6",
+   "template": "potwheel",
+   "title": {
+    "en": "Throw a pot",
+    "hi": "बर्तन गढ़ो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "goals": [
+     "jar",
+     "bowl",
+     "strainer"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "narrower:neck",
+     "expect": "changed",
+     "say": {
+      "en": "Pinch the neck: tap − beside neck.",
+      "hi": "गर्दन दबाओ: गर्दन के पास − टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "wider:belly",
+     "expect": "changed",
+     "say": {
+      "en": "Swell the belly with +.",
+      "hi": "+ से पेट फुलाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:jar",
+     "say": {
+      "en": "Ask what it is.",
+      "hi": "पूछो यह क्या बना।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What turns this jar towards a bowl?",
+      "hi": "यह घड़ा कटोरे की तरफ़ कैसे जाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A thinner neck",
+       "hi": "और पतली गर्दन"
+      },
+      {
+       "id": "b",
+       "en": "A rim as wide as the belly",
+       "hi": "पेट जितना चौड़ा मुँह"
+      },
+      {
+       "id": "c",
+       "en": "A narrower foot",
+       "hi": "और पतला तला"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "wider:rim",
+     "expect": "changed",
+     "say": {
+      "en": "Widen the rim.",
+      "hi": "मुँह चौड़ा करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:bowl",
+     "say": {
+      "en": "Check again.",
+      "hi": "फिर जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "holes",
+     "expect": "changed",
+     "say": {
+      "en": "Punch holes.",
+      "hi": "छेद करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:strainer",
+     "say": {
+      "en": "What is it now?",
+      "hi": "अब क्या बना?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Width at each height and the holes decide what the pot can do.",
+      "hi": "हर ऊँचाई की चौड़ाई और छेद तय करते हैं कि बर्तन क्या कर सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pot lets liquid pass through?",
+        "hi": "किस बर्तन से तरल निकल जाता है?"
+       },
+       "options": [
+        {
+         "en": "The storing jar",
+         "hi": "रखने का घड़ा"
+        },
+        {
+         "en": "The open bowl",
+         "hi": "खुला कटोरा"
+        },
+        {
+         "en": "The perforated one",
+         "hi": "छेददार"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Holes let it pass.",
+        "hi": "छेद निकलने देते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "It keeps things in.",
+         "hi": "वह चीज़ थामता है।"
+        },
+        {
+         "en": "It holds, though open.",
+         "hi": "खुला है, पर थामता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Close the holes and make a miniature pot.",
+      "hi": "छेद बंद करो और नन्हा बर्तन बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-fine_arts-kefa1-ch02-dress",
+   "topic": "2.7",
+   "template": "figurebuild",
+   "title": {
+    "en": "Who wore what?",
+    "hi": "किसने क्या पहना?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "base": [
+     {
+      "d": "M84 118h52l16 70h-14l-10 -44l6 58l8 60h-18l-14 -54l-14 54H78l8 -60l6 -58l-10 44H68z",
+      "fill": "sand"
+     },
+     {
+      "d": "M90 82a20 20 0 1 0 40 0a20 20 0 1 0 -40 0",
+      "fill": "sand"
+     },
+     {
+      "d": "M101 80a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M115 80a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+      "fill": "ink"
+     },
+     {
+      "d": "M102 92q8 6 16 0",
+      "line": "ink"
+     }
+    ],
+    "parts": [
+     {
+      "id": "neck",
+      "name": {
+       "en": "Necklace",
+       "hi": "हार"
+      },
+      "at": [
+       96,
+       120
+      ],
+      "options": [
+       {
+        "id": "off",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "on",
+        "name": {
+         "en": "worn",
+         "hi": "पहना"
+        },
+        "shapes": [
+         {
+          "d": "M94 108q16 22 32 0",
+          "line": "deep",
+          "w": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "arms",
+      "name": {
+       "en": "Armlets",
+       "hi": "बाजूबंद"
+      },
+      "at": [
+       146,
+       148
+      ],
+      "options": [
+       {
+        "id": "off",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "on",
+        "name": {
+         "en": "worn",
+         "hi": "पहना"
+        },
+        "shapes": [
+         {
+          "d": "M76 148l16 6M128 154l16 -6",
+          "line": "saffron",
+          "w": 7
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ears",
+      "name": {
+       "en": "Earrings",
+       "hi": "बालियाँ"
+      },
+      "at": [
+       88,
+       90
+      ],
+      "options": [
+       {
+        "id": "off",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "on",
+        "name": {
+         "en": "worn",
+         "hi": "पहना"
+        },
+        "shapes": [
+         {
+          "d": "M84 92a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M126 92a5 5 0 1 0 10 0a5 5 0 1 0 -10 0",
+          "fill": "saffron"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "waist",
+      "name": {
+       "en": "Girdle",
+       "hi": "करधनी"
+      },
+      "at": [
+       130,
+       188
+      ],
+      "options": [
+       {
+        "id": "off",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "on",
+        "name": {
+         "en": "worn",
+         "hi": "पहना"
+        },
+        "shapes": [
+         {
+          "d": "M90 188h40",
+          "line": "teal",
+          "w": 8
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ankles",
+      "name": {
+       "en": "Anklets",
+       "hi": "पायल"
+      },
+      "at": [
+       126,
+       248
+      ],
+      "options": [
+       {
+        "id": "off",
+        "name": {
+         "en": "none",
+         "hi": "नहीं"
+        },
+        "shapes": []
+       },
+       {
+        "id": "on",
+        "name": {
+         "en": "worn",
+         "hi": "पहना"
+        },
+        "shapes": [
+         {
+          "d": "M80 248h18M122 248h18",
+          "line": "plum",
+          "w": 7
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "id": "shared",
+      "name": {
+       "en": "ornaments recorded for both men and women",
+       "hi": "आदमी-औरत दोनों के बताए गहने"
+      },
+      "need": {
+       "neck": "on",
+       "arms": "on",
+       "ears": "off",
+       "waist": "off",
+       "ankles": "off"
+      }
+     },
+     {
+      "id": "women",
+      "name": {
+       "en": "all the ornaments recorded for women",
+       "hi": "औरतों के बताए सारे गहने"
+      },
+      "need": {
+       "neck": "on",
+       "arms": "on",
+       "ears": "on",
+       "waist": "on",
+       "ankles": "on"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:neck",
+     "expect": "set:neck:on",
+     "say": {
+      "en": "Tap 1 to add a necklace.",
+      "hi": "हार के लिए 1 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:arms",
+     "expect": "set:arms:on",
+     "say": {
+      "en": "Tap 2 for armlets.",
+      "hi": "बाजूबंद के लिए 2 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:shared",
+     "say": {
+      "en": "Compare.",
+      "hi": "मिलाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which of these did only women wear?",
+      "hi": "इनमें से सिर्फ़ औरतें क्या पहनती थीं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Armlet",
+       "hi": "बाजूबंद"
+      },
+      {
+       "id": "b",
+       "en": "Necklace",
+       "hi": "हार"
+      },
+      {
+       "id": "c",
+       "en": "Girdle",
+       "hi": "करधनी"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "part:ears",
+     "expect": "set:ears:on",
+     "say": {
+      "en": "Add earrings with 3.",
+      "hi": "3 से बालियाँ जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:waist",
+     "expect": "set:waist:on",
+     "say": {
+      "en": "Add the girdle with 4.",
+      "hi": "4 से करधनी जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "part:ankles",
+     "expect": "set:ankles:on",
+     "say": {
+      "en": "Add anklets with 5.",
+      "hi": "5 से पायल जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "goal:women",
+     "say": {
+      "en": "Compare again.",
+      "hi": "फिर मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Necklaces and armlets are shared; earrings, girdle and anklets are recorded for women.",
+      "hi": "हार-बाजूबंद साझे हैं; बाली, करधनी, पायल औरतों के बताए हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which did both wear?",
+        "hi": "दोनों क्या पहनते थे?"
+       },
+       "options": [
+        {
+         "en": "Finger rings",
+         "hi": "अंगूठी"
+        },
+        {
+         "en": "Anklets",
+         "hi": "पायल"
+        },
+        {
+         "en": "Earrings",
+         "hi": "बालियाँ"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Commonly worn by both.",
+        "hi": "दोनों पहनते थे।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Recorded for women.",
+         "hi": "औरतों के बताए हैं।"
+        },
+        {
+         "en": "Recorded for women.",
+         "hi": "औरतों के बताए हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take one ornament off and compare. What does the figure say?",
+      "hi": "एक गहना हटाकर मिलाओ। क्या कहता है?"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
