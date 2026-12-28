@@ -2560,6 +2560,61 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "flashmotion", "colour": "#E8702A", "tier": "medium",
+      "name": { "en": "Two lights", "hi": "दो बत्तियाँ" }, "about": { "en": "Change the gap between two blinking dots and report whether you see movement.", "hi": "दो टिमटिमाते बिंदुओं के बीच का अंतर बदलो और बताओ कि चाल दिखी या नहीं।" },
+      "subjects": "psychology 11–12 (Gestalt, apparent motion, introspection)",
+      "config": "{ gaps: [2-4 ms values, 100-1500] }",
+      "targets": ["gap:*", "see:*", "stop"], "events": ["started", "reported", "reported:all", "stopped"],
+      "notes": "What is seen differs between people and screens, so no report is marked. Dots are small; starts only on a tap." },
+
+    { "id": "hindsight", "colour": "#C2410C", "tier": "light",
+      "name": { "en": "Guess first", "hi": "पहले अंदाज़ा" }, "about": { "en": "Guess some findings blind, hear others first, and compare how sure you felt.", "hi": "कुछ खोजों का अंदाज़ा लगाओ, कुछ पहले सुनो, और अपना भरोसा मिलाओ।" },
+      "subjects": "psychology, social science (common sense against evidence, hindsight)",
+      "config": "{ cards: [{ id, mode: 'guess'|'told', q, options: [2], answer, fact }] (2-8) }",
+      "targets": ["opt:*", "know:*", "next"], "events": ["guessed", "judged", "next", "done"],
+      "notes": "The lab author supplies the findings; they must be true to the source. The summary says a few cards do not prove hindsight bias." },
+
+    { "id": "insideout", "colour": "#6D28D9", "tier": "light",
+      "name": { "en": "Inside and outside", "hi": "अंदर और बाहर" }, "about": { "en": "Solve a problem, see what an observer could record, then report what went on inside.", "hi": "सवाल हल करो, देखो बाहर से क्या दर्ज होता है, फिर बताओ अंदर क्या चला।" },
+      "subjects": "psychology 11–12 (behaviour and mental processes, introspection, thinking)",
+      "config": "{ problems: [{ id, q, options: [2-4], answer }] (1-4), ways: [{ id, label }] (2-4) }",
+      "targets": ["show", "opt:*", "way:*", "next"], "events": ["shown", "answered", "told", "told:all", "next"],
+      "notes": "Records real response time. The child’s report is stored as told; nothing is scored about the person." },
+
+    { "id": "recallspan", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Digit recall", "hi": "अंक याद करो" }, "about": { "en": "Remember a row of digits, then try the same length in groups.", "hi": "अंकों की लाइन याद करो, फिर उतने ही अंक समूहों में आज़माओ।" },
+      "subjects": "psychology 11–12 (short-term memory, chunking, study habits)",
+      "config": "{ rounds: [{ id, len: 4-12, group: 0|2|3|4 }] (1-6), ms? }",
+      "targets": ["rs:*"], "events": ["shown", "hidden", "recalled:<id>", "recalled:all"],
+      "notes": "New random digits each time. Reports only digits in the right place; no norms and no judgement of the child." },
+
+    { "id": "scatterlab", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Scatter graph", "hi": "बिखराव ग्राफ़" }, "about": { "en": "Add points and see the correlation change.", "hi": "बिंदु जोड़ो और सहसंबंध बदलता देखो।" },
+      "subjects": "psychology 11–12, economics, statistics",
+      "config": "{ x, y, sets: [{ id, label, pts }] (1-3) }",
+      "targets": ["set:*", "plot"], "events": ["shown", "added", "r:positive", "r:negative", "r:zero", "r:weak"],
+      "notes": "r is Pearson’s coefficient of the points shown. Example numbers are made up for practice." },
+
+    { "id": "smokeroom", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Waiting room", "hi": "इंतज़ार का कमरा" }, "about": { "en": "Change who is in the room and see who reports the smoke.", "hi": "कमरे के लोग बदलो और देखो धुएँ की ख़बर कौन देता है।" },
+      "subjects": "psychology 11–12 (experiment, social influence)",
+      "config": "{ source, conditions: [{ id, label, others, idle, percent }] }",
+      "targets": ["c:*", "smoke"], "events": ["picked", "ran", "ran:all"],
+      "notes": "Percentages come from the config and must match a published study." },
+
+    { "id": "stroop", "colour": "#0369A1", "tier": "medium",
+      "name": { "en": "Word and ink", "hi": "शब्द और स्याही" }, "about": { "en": "Time yourself naming ink colours when the word agrees and when it clashes.", "hi": "शब्द से मेल और टकराव में स्याही का रंग पहचानने का अपना समय नापो।" },
+      "subjects": "psychology 11–12 (experiment, attention, reaction time)",
+      "config": "{ trials: 6-20 }",
+      "targets": ["ink:*", "again"], "events": ["started:match", "started:clash", "done:match", "done:clash"],
+      "notes": "Times are measured in the browser. Compares only the child’s own two rounds; no norms, no score about the person." },
+
+    { "id": "tworooms", "colour": "#0369A1", "tier": "medium",
+      "name": { "en": "Two rooms", "hi": "दो कमरे" }, "about": { "en": "Set up two rooms and see whether the test is fair.", "hi": "दो कमरे सजाओ और देखो कि टेस्ट निष्पक्ष है या नहीं।" },
+      "subjects": "psychology 11–12, science fair tests",
+      "config": "{ factors: [{ id, icon, label, a, b }] (3-4), iv, outcome }",
+      "targets": ["f:*", "test"], "events": ["changed", "tested", "tested:fair", "tested:mixed", "tested:same"],
+      "notes": "Judges the design only; it invents no result numbers." }
   ]
 }

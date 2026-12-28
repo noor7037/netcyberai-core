@@ -7,52 +7,61 @@
  "topics": [
   {
    "n": "2.1",
-   "title": "Goals of psychological enquiry",
+   "title": "What psychological enquiry aims for",
    "labs": [
-    "c11-psychology-kepy1-ch02-goals"
+    "c11-psychology-kepy1-ch02-predict"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.2",
-   "title": "Steps in scientific research",
+   "title": "Steps of research, and two ways of seeing",
    "labs": [
-    "c11-psychology-kepy1-ch02-steps"
+    "c11-psychology-kepy1-ch02-order"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.3",
-   "title": "Nature of psychological data and variables",
+   "title": "Data and variables",
    "labs": [
-    "c11-psychology-kepy1-ch02-variables"
+    "c11-psychology-kepy1-ch02-rooms"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.4",
-   "title": "Methods: observation, experiment, correlation, survey, tests, case study",
+   "title": "Observation and experiment",
    "labs": [
-    "c11-psychology-kepy1-ch02-methods",
-    "c11-psychology-kepy1-ch02-survey"
+    "c11-psychology-kepy1-ch02-smoke"
    ],
    "why_no_lab": null
   },
   {
    "n": "2.5",
-   "title": "Analysis of data: quantitative and qualitative",
-   "labs": [],
-   "why_no_lab": "Reading numbers against words is best handled with worked examples in the reader."
+   "title": "Correlation and surveys",
+   "labs": [
+    "c11-psychology-kepy1-ch02-scatter"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.6",
-   "title": "Limitations of psychological enquiry",
-   "labs": [],
-   "why_no_lab": "Best discussed with examples in the reader; there is nothing to operate."
+   "title": "Psychological tests and case studies",
+   "labs": [
+    "c11-psychology-kepy1-ch02-retest"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.7",
-   "title": "Ethical issues in psychological research",
+   "title": "Analysing data, and the limits of enquiry",
+   "labs": [],
+   "why_no_lab": "Comparing numbers with words, and the limits of measurement, are learnt best from worked examples."
+  },
+  {
+   "n": "2.8",
+   "title": "Ethics: protecting the people you study",
    "labs": [
     "c11-psychology-kepy1-ch02-ethics"
    ],
@@ -61,346 +70,145 @@
  ],
  "labs": [
   {
-   "id": "c11-psychology-kepy1-ch02-goals",
+   "id": "c11-psychology-kepy1-ch02-predict",
    "topic": "2.1",
-   "template": "match",
+   "template": "scatterlab",
    "title": {
-    "en": "Four goals of psychological enquiry",
-    "hi": "मनोवैज्ञानिक अन्वेषण के लक्ष्य"
+    "en": "Can study hours predict marks?",
+    "hi": "क्या पढ़ाई के घंटों से अंक का अनुमान लगता है?"
    },
-   "minutes": 6,
+   "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "x": {
+     "en": "Hours of study",
+     "hi": "पढ़ाई के घंटे"
+    },
+    "y": {
+     "en": "Marks",
+     "hi": "अंक"
+    },
+    "sets": [
      {
-      "id": "desc",
-      "left": {
-       "en": "Description",
-       "hi": "वर्णन"
+      "id": "a",
+      "label": {
+       "en": "Class A",
+       "hi": "कक्षा A"
       },
-      "right": {
-       "en": "Noting what study habits of Class 11 students are really like",
-       "hi": "यह नोट करना कि कक्षा 11 के विद्यार्थियों की पढ़ाई की आदतें असल में कैसी हैं"
-      },
-      "why": {
-       "en": "Description records what is there, without explaining it yet.",
-       "hi": "वर्णन जो है उसे दर्ज करता है, अभी उसकी व्याख्या नहीं करता।"
-      }
+      "pts": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        7,
+        6
+       ],
+       [
+        8,
+        8
+       ],
+       [
+        9,
+        9
+       ]
+      ]
      },
      {
-      "id": "pred",
-      "left": {
-       "en": "Prediction",
-       "hi": "पूर्वानुमान"
+      "id": "b",
+      "label": {
+       "en": "Class B",
+       "hi": "कक्षा B"
       },
-      "right": {
-       "en": "Saying that students who revise daily will probably score higher",
-       "hi": "यह कहना कि रोज़ दोहराने वाले विद्यार्थी शायद ज़्यादा अंक लाएँगे"
-      },
-      "why": {
-       "en": "Prediction says what is likely to happen, using a known link.",
-       "hi": "पूर्वानुमान किसी जाने हुए संबंध से बताता है कि आगे क्या होने की संभावना है।"
-      }
-     },
-     {
-      "id": "expl",
-      "left": {
-       "en": "Explanation",
-       "hi": "व्याख्या"
-      },
-      "right": {
-       "en": "Finding out why daily revision leads to better marks",
-       "hi": "यह खोजना कि रोज़ दोहराने से अंक बेहतर क्यों आते हैं"
-      },
-      "why": {
-       "en": "Explanation asks why: what causes the behaviour.",
-       "hi": "व्याख्या पूछती है कि क्यों: व्यवहार का कारण क्या है।"
-      }
-     },
-     {
-      "id": "ctrl",
-      "left": {
-       "en": "Control",
-       "hi": "नियंत्रण"
-      },
-      "right": {
-       "en": "Changing the conditions, such as adding a quiet hour, to improve study habits",
-       "hi": "स्थितियाँ बदलना, जैसे एक शांत घंटा जोड़ना, ताकि पढ़ाई की आदतें सुधरें"
-      },
-      "why": {
-       "en": "Control means changing or guiding behaviour once its causes are known.",
-       "hi": "नियंत्रण का अर्थ है कारण जानने के बाद व्यवहार को बदलना या दिशा देना।"
-      }
-     },
-     {
-      "id": "appl",
-      "left": {
-       "en": "Application",
-       "hi": "अनुप्रयोग"
-      },
-      "right": {
-       "en": "Using the findings to run a study-skills programme in a school",
-       "hi": "निष्कर्षों से स्कूल में पढ़ाई-कौशल का कार्यक्रम चलाना"
-      },
-      "why": {
-       "en": "Application puts what we learned to use in real life.",
-       "hi": "अनुप्रयोग सीखी हुई बात को असली जीवन में काम में लाता है।"
-      }
+      "pts": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        8,
+        3
+       ],
+       [
+        9,
+        6
+       ]
+      ]
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:desc",
-     "expect": "matched:desc",
+     "target": "set:a",
+     "expect": "shown:a",
      "say": {
-      "en": "Tap \"Description\" on the left, then tap its partner on the right.",
-      "hi": "बाईं ओर \"वर्णन\" दबाओ, फिर दाईं ओर उसका जोड़ीदार दबाओ।"
+      "en": "Tap \"Class A\". Look at how the dots lie.",
+      "hi": "\"कक्षा A\" दबाओ। बिंदु कैसे पड़े हैं, देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A teacher says, \"Students who sleep early usually score better.\" Which goal is she using?",
-      "hi": "एक शिक्षिका कहती हैं, \"जल्दी सोने वाले विद्यार्थी आमतौर पर बेहतर अंक लाते हैं।\" वे कौन-सा लक्ष्य अपना रही हैं?"
+      "en": "In which class will hours help you predict marks better?",
+      "hi": "किस कक्षा में घंटों से अंक का अनुमान बेहतर लगेगा?"
      },
      "options": [
-      {
-       "id": "p",
-       "en": "Prediction",
-       "hi": "पूर्वानुमान"
-      },
-      {
-       "id": "d",
-       "en": "Description",
-       "hi": "वर्णन"
-      },
-      {
-       "id": "c",
-       "en": "Control",
-       "hi": "नियंत्रण"
-      }
-     ],
-     "answer": "p"
-    },
-    {
-     "kind": "do",
-     "target": "left:ctrl",
-     "expect": "matched:ctrl",
-     "say": {
-      "en": "Now match \"Control\".",
-      "hi": "अब \"नियंत्रण\" को जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match every pair, then press Check.",
-      "hi": "सब जोड़ियाँ मिलाओ, फिर \"जाँचो\" दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Each goal builds on the one before. First we describe, then we predict, then we explain why, and then we use that knowledge to guide behaviour and help people.",
-      "hi": "हर लक्ष्य पिछले पर टिका है। पहले हम वर्णन करते हैं, फिर पूर्वानुमान, फिर कारण समझाते हैं, और फिर उस ज्ञान से व्यवहार को दिशा देकर लोगों की मदद करते हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "A researcher records how many hours Class 11 students spend on games each day. Which goal is this?",
-        "hi": "एक शोधकर्ता दर्ज करता है कि कक्षा 11 के विद्यार्थी रोज़ कितने घंटे खेलते हैं। यह कौन-सा लक्ष्य है?"
-       },
-       "options": [
-        {
-         "en": "Description",
-         "hi": "वर्णन"
-        },
-        {
-         "en": "Prediction",
-         "hi": "पूर्वानुमान"
-        },
-        {
-         "en": "Control",
-         "hi": "नियंत्रण"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "She is only noting what is there.",
-        "hi": "वह केवल यह दर्ज कर रही है कि क्या है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Nothing is being forecast about the future.",
-         "hi": "भविष्य के बारे में कुछ भी पहले से नहीं कहा जा रहा।"
-        },
-        {
-         "en": "Nothing is being changed, only recorded.",
-         "hi": "कुछ बदला नहीं जा रहा, केवल दर्ज किया जा रहा है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Finding out why some students feel more anxious before exams is the goal of…",
-        "hi": "यह खोजना कि कुछ विद्यार्थी परीक्षा से पहले ज़्यादा चिंतित क्यों होते हैं, किस लक्ष्य का काम है?"
-       },
-       "options": [
-        {
-         "en": "Description",
-         "hi": "वर्णन"
-        },
-        {
-         "en": "Explanation",
-         "hi": "व्याख्या"
-        },
-        {
-         "en": "Application",
-         "hi": "अनुप्रयोग"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "\"Why\" questions look for causes, which is explanation.",
-        "hi": "\"क्यों\" वाले प्रश्न कारण खोजते हैं, यही व्याख्या है।"
-       },
-       "wrong": [
-        {
-         "en": "Describing would only list who feels anxious, not why.",
-         "hi": "वर्णन केवल यह बताएगा कि कौन चिंतित है, क्यों नहीं।"
-        },
-        "",
-        {
-         "en": "Application comes later, when the cause is used to help.",
-         "hi": "अनुप्रयोग बाद में आता है, जब कारण का उपयोग मदद के लिए होता है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Think of a habit of your own, such as how long you study. Say one thing you could describe, one you could predict and one you could try to change.",
-      "hi": "अपनी किसी आदत के बारे में सोचो, जैसे तुम कितनी देर पढ़ते हो। एक बात बताओ जिसका वर्णन हो सके, एक जिसका पूर्वानुमान हो सके और एक जिसे तुम बदलने की कोशिश कर सको।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c11-psychology-kepy1-ch02-steps",
-   "topic": "2.2",
-   "template": "sequence",
-   "title": {
-    "en": "Steps of a scientific enquiry",
-    "hi": "वैज्ञानिक अन्वेषण के चरण"
-   },
-   "minutes": 6,
-   "level": "core",
-   "config": {
-    "items": [
-     {
-      "id": "ask",
-      "text": {
-       "en": "Notice something puzzling and ask a question",
-       "hi": "कोई उलझन भरी बात देखो और प्रश्न पूछो"
-      }
-     },
-     {
-      "id": "hyp",
-      "text": {
-       "en": "Turn the question into a testable guess (hypothesis)",
-       "hi": "प्रश्न को जाँचने योग्य अनुमान (परिकल्पना) बनाओ"
-      }
-     },
-     {
-      "id": "plan",
-      "text": {
-       "en": "Choose a method and plan how to collect data",
-       "hi": "विधि चुनो और डेटा जुटाने की योजना बनाओ"
-      }
-     },
-     {
-      "id": "coll",
-      "text": {
-       "en": "Collect the data carefully",
-       "hi": "डेटा ध्यान से जुटाओ"
-      }
-     },
-     {
-      "id": "conc",
-      "text": {
-       "en": "Analyse the data and draw a conclusion",
-       "hi": "डेटा का विश्लेषण करो और निष्कर्ष निकालो"
-      }
-     },
-     {
-      "id": "rev",
-      "text": {
-       "en": "Share the findings and revise the idea if needed",
-       "hi": "निष्कर्ष बताओ और ज़रूरत हो तो विचार में सुधार करो"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "item:ask",
-     "expect": "placed:ask",
-     "say": {
-      "en": "Tap the card \"Notice something puzzling and ask a question\" and then the place where it belongs.",
-      "hi": "कार्ड \"कोई उलझन भरी बात देखो और प्रश्न पूछो\" दबाओ, फिर वह जगह दबाओ जहाँ यह आता है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A researcher has a guess about students and sleep. When should she collect the data?",
-      "hi": "एक शोधकर्ता को विद्यार्थियों और नींद के बारे में एक अनुमान है। उसे डेटा कब जुटाना चाहिए?"
-     },
-     "options": [
-      {
-       "id": "b",
-       "en": "Before making a plan",
-       "hi": "योजना बनाने से पहले"
-      },
       {
        "id": "a",
-       "en": "After the guess is made and the plan is ready",
-       "hi": "अनुमान बनने और योजना तैयार होने के बाद"
+       "en": "Class B",
+       "hi": "कक्षा B"
       },
       {
-       "id": "c",
-       "en": "After the conclusion",
-       "hi": "निष्कर्ष के बाद"
+       "id": "b",
+       "en": "Class A",
+       "hi": "कक्षा A"
       }
      ],
-     "answer": "a"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "set:b",
+     "expect": "shown:b",
      "say": {
-      "en": "Put all the cards in order, then press Check.",
-      "hi": "सब कार्ड क्रम में लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Now tap \"Class B\".",
+      "hi": "अब \"कक्षा B\" दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Research moves in order: a clear question, a testable guess, a plan, data, conclusions, and then revision. If the data do not support the guess, the guess is changed, not the data.",
-      "hi": "शोध एक क्रम में चलता है: साफ़ प्रश्न, जाँचने योग्य अनुमान, योजना, डेटा, निष्कर्ष और फिर सुधार। अगर डेटा अनुमान का साथ न दें तो अनुमान बदला जाता है, डेटा नहीं।"
+      "en": "When dots lie close to a rising line, knowing the hours tells you a lot. When they scatter, it tells you little. These are made-up classes for practice.",
+      "hi": "जब बिंदु चढ़ती रेखा के पास हों तो घंटे बहुत कुछ बताते हैं; बिखरे हों तो कम। ये अभ्यास के लिए बनाई गई कक्षाएँ हैं।"
      }
     },
     {
@@ -408,74 +216,38 @@
      "items": [
       {
        "q": {
-        "en": "What is a hypothesis?",
-        "hi": "परिकल्पना क्या है?"
+        "en": "A prediction from a clear pattern is…",
+        "hi": "साफ़ पैटर्न से किया अनुमान…"
        },
        "options": [
         {
-         "en": "A testable guess about how two things are related",
-         "hi": "दो बातों के संबंध के बारे में जाँचने योग्य अनुमान"
+         "en": "certain for every child",
+         "hi": "हर बच्चे पर पक्का"
         },
         {
-         "en": "A final proof that cannot change",
-         "hi": "एक अंतिम प्रमाण जो बदल नहीं सकता"
+         "en": "proof of the cause",
+         "hi": "कारण का सबूत"
         },
         {
-         "en": "A list of people who took part",
-         "hi": "भाग लेने वाले लोगों की सूची"
+         "en": "likely, within a margin of error",
+         "hi": "कुछ चूक के साथ संभावित"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "It is a guess that data can support or reject.",
-        "hi": "यह ऐसा अनुमान है जिसे डेटा सही या ग़लत ठहरा सकते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A hypothesis is a starting guess, and the data may show it wrong.",
-         "hi": "परिकल्पना शुरुआती अनुमान है, डेटा उसे ग़लत भी दिखा सकते हैं।"
-        },
-        {
-         "en": "That list is the sample, not the hypothesis.",
-         "hi": "वह सूची प्रतिदर्श है, परिकल्पना नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "The data do not support the researcher's guess. What does a good scientist do?",
-        "hi": "डेटा शोधकर्ता के अनुमान का साथ नहीं देते। अच्छा वैज्ञानिक क्या करता है?"
-       },
-       "options": [
-        {
-         "en": "Change the numbers",
-         "hi": "आँकड़े बदल देता है"
-        },
-        {
-         "en": "Revise the guess and test again",
-         "hi": "अनुमान सुधारता है और फिर जाँचता है"
-        },
-        {
-         "en": "Hide the result",
-         "hi": "परिणाम छिपा लेता है"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Science follows the evidence, so the idea is revised.",
-        "hi": "विज्ञान प्रमाण के पीछे चलता है, इसलिए विचार सुधारा जाता है।"
+        "en": "Error always remains.",
+        "hi": "चूक हमेशा रहती है।"
        },
        "wrong": [
         {
-         "en": "Changing numbers is cheating and makes the study worthless.",
-         "hi": "आँकड़े बदलना धोखा है और इससे अध्ययन बेकार हो जाता है।"
+         "en": "No pattern is that exact.",
+         "hi": "कोई पैटर्न इतना सटीक नहीं।"
         },
-        "",
         {
-         "en": "Hiding results stops others from learning from them.",
-         "hi": "परिणाम छिपाने से दूसरे उनसे सीख नहीं पाते।"
-        }
+         "en": "A link is not a cause.",
+         "hi": "कड़ी कारण नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -483,129 +255,75 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick a small question from your day, such as whether music helps you study. Say your guess in one sentence.",
-      "hi": "अपने दिन का कोई छोटा प्रश्न चुनो, जैसे क्या संगीत से पढ़ाई में मदद मिलती है। अपना अनुमान एक वाक्य में कहो।"
+      "en": "Tap the graph to add points and watch r.",
+      "hi": "ग्राफ़ पर टैप करके बिंदु जोड़ो और r देखो।"
      }
     }
    ]
   },
   {
-   "id": "c11-psychology-kepy1-ch02-variables",
-   "topic": "2.3",
-   "template": "sort",
+   "id": "c11-psychology-kepy1-ch02-order",
+   "topic": "2.2",
+   "template": "timeline",
    "title": {
-    "en": "Variables in an experiment",
-    "hi": "प्रयोग में चर"
+    "en": "Order the research steps",
+    "hi": "शोध के क़दम क्रम में लगाओ"
    },
-   "minutes": 6,
+   "minutes": 4,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "iv",
-      "label": {
-       "en": "Independent variable (changed)",
-       "hi": "स्वतंत्र चर (बदला जाता है)"
-      }
-     },
-     {
-      "id": "dv",
-      "label": {
-       "en": "Dependent variable (measured)",
-       "hi": "आश्रित चर (मापा जाता है)"
-      }
-     },
-     {
-      "id": "ct",
-      "label": {
-       "en": "Kept the same (controlled)",
-       "hi": "स्थिर रखा गया (नियंत्रित)"
-      }
-     }
+    "range": [
+     1,
+     4
     ],
-    "cards": [
+    "task": "order",
+    "events": [
      {
-      "id": "music",
-      "text": {
-       "en": "Music playing or not while studying",
-       "hi": "पढ़ते समय संगीत चलना या न चलना"
+      "id": "s1",
+      "year": 1,
+      "label": {
+       "en": "Conceptualise the problem and state a hypothesis",
+       "hi": "समस्या तय करो, परिकल्पना रखो"
       },
-      "bin": "iv",
-      "why": {
-       "en": "The researcher decides this, so it is the independent variable.",
-       "hi": "इसे शोधकर्ता तय करता है, इसलिए यह स्वतंत्र चर है।"
+      "detail": {
+       "en": "Narrow the topic first.",
+       "hi": "पहले विषय सीमित करो।"
       }
      },
      {
-      "id": "words",
-      "text": {
-       "en": "Number of words recalled",
-       "hi": "याद किए गए शब्दों की संख्या"
+      "id": "s2",
+      "year": 2,
+      "label": {
+       "en": "Collect data",
+       "hi": "डेटा जुटाओ"
       },
-      "bin": "dv",
-      "why": {
-       "en": "This is what we measure to see the effect, the dependent variable.",
-       "hi": "असर देखने के लिए इसे मापा जाता है, यह आश्रित चर है।"
+      "detail": {
+       "en": "Participants, method, tools, procedure.",
+       "hi": "भाग लेने वाले, विधि, औज़ार, प्रक्रिया।"
       }
      },
      {
-      "id": "list",
-      "text": {
-       "en": "The same word list for everyone",
-       "hi": "सबके लिए एक ही शब्द-सूची"
+      "id": "s3",
+      "year": 3,
+      "label": {
+       "en": "Draw conclusions",
+       "hi": "नतीजा निकालो"
       },
-      "bin": "ct",
-      "why": {
-       "en": "If lists differed, we could not tell what caused the change.",
-       "hi": "सूचियाँ अलग होतीं तो हम बदलाव का कारण नहीं जान पाते।"
+      "detail": {
+       "en": "Use graphs and statistics.",
+       "hi": "ग्राफ़ और सांख्यिकी लगाओ।"
       }
      },
      {
-      "id": "time",
-      "text": {
-       "en": "Same time of day for all",
-       "hi": "सबके लिए दिन का एक ही समय"
+      "id": "s4",
+      "year": 4,
+      "label": {
+       "en": "Revise the conclusions",
+       "hi": "नतीजे सुधारो"
       },
-      "bin": "ct",
-      "why": {
-       "en": "Time of day could affect memory, so it is kept equal.",
-       "hi": "दिन का समय याददाश्त पर असर डाल सकता है, इसलिए बराबर रखा जाता है।"
-      }
-     },
-     {
-      "id": "prac",
-      "text": {
-       "en": "Minutes of practice given",
-       "hi": "अभ्यास के दिए गए मिनट"
-      },
-      "bin": "iv",
-      "why": {
-       "en": "The researcher sets the practice time, so it is changed on purpose.",
-       "hi": "अभ्यास का समय शोधकर्ता तय करता है, यानी जानबूझकर बदला जाता है।"
-      }
-     },
-     {
-      "id": "score",
-      "text": {
-       "en": "Score in the throwing game",
-       "hi": "फेंकने वाले खेल में अंक"
-      },
-      "bin": "dv",
-      "why": {
-       "en": "The score is measured to see if practice made a difference.",
-       "hi": "अंक इसलिए मापे जाते हैं कि देखें अभ्यास से फ़र्क़ पड़ा या नहीं।"
-      }
-     },
-     {
-      "id": "ball",
-      "text": {
-       "en": "Same ball and same distance",
-       "hi": "वही गेंद और वही दूरी"
-      },
-      "bin": "ct",
-      "why": {
-       "en": "Equal equipment keeps the test fair.",
-       "hi": "बराबर साधन जाँच को निष्पक्ष रखते हैं।"
+      "detail": {
+       "en": "Keep or change the hypothesis.",
+       "hi": "परिकल्पना रखो या बदलो।"
       }
      }
     ]
@@ -613,61 +331,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:music",
-     "expect": "placed:music",
+     "target": "event:s1",
+     "expect": "placed:s1",
      "say": {
-      "en": "Tap the card \"Music playing or not while studying\" and then the group where you think it belongs.",
-      "hi": "कार्ड \"पढ़ते समय संगीत चलना या न चलना\" दबाओ, फिर वह समूह दबाओ जहाँ तुम्हें लगता है कि यह आता है।"
+      "en": "Tap the step a study begins with.",
+      "hi": "अध्ययन जिस क़दम से शुरू होता है, उसे दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Two small studies are mixed below: music and word recall, and practice and a throwing game. In the music study, which is the dependent variable?",
-      "hi": "नीचे दो छोटे अध्ययन मिले हैं: संगीत और शब्द-स्मरण, तथा अभ्यास और फेंकने का खेल। संगीत वाले अध्ययन में आश्रित चर कौन-सा है?"
+      "en": "What comes right after stating the hypothesis?",
+      "hi": "परिकल्पना के ठीक बाद क्या?"
      },
      "options": [
       {
-       "id": "m",
-       "en": "Music on or off",
-       "hi": "संगीत चलना या न चलना"
+       "id": "a",
+       "en": "Revising conclusions",
+       "hi": "नतीजे सुधारना"
       },
       {
-       "id": "w",
-       "en": "Words recalled",
-       "hi": "याद किए शब्द"
-      },
-      {
-       "id": "l",
-       "en": "The word list",
-       "hi": "शब्द-सूची"
+       "id": "b",
+       "en": "Collecting data",
+       "hi": "डेटा जुटाना"
       }
      ],
-     "answer": "w"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "card:score",
-     "expect": "placed:score",
+     "target": "event:s2",
+     "expect": "placed:s2",
      "say": {
-      "en": "Now place the card \"Score in the throwing game\".",
-      "hi": "अब कार्ड \"फेंकने वाले खेल में अंक\" रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Place all the cards, then press Check.",
-      "hi": "सब कार्ड रखो, फिर \"जाँचो\" दबाओ।"
+      "en": "Place that step.",
+      "hi": "वह क़दम रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The independent variable is what the researcher changes. The dependent variable is what is measured. Everything else that could matter is kept the same, so any difference can be credited to the variable that was changed.",
-      "hi": "स्वतंत्र चर वह है जिसे शोधकर्ता बदलता है। आश्रित चर वह है जिसे मापा जाता है। बाक़ी हर बात जो असर डाल सकती है, एक-सी रखी जाती है, ताकि किसी भी अंतर का श्रेय बदले गए चर को दिया जा सके।"
+      "en": "Data come before conclusions, and revising leads to the next round.",
+      "hi": "नतीजों से पहले डेटा आता है, और सुधार अगला चक्र शुरू करता है।"
      }
     },
     {
@@ -675,73 +379,37 @@
      "items": [
       {
        "q": {
-        "en": "In \"Does more sleep improve quiz scores?\" which is the independent variable?",
-        "hi": "\"क्या ज़्यादा नींद से क्विज़ के अंक सुधरते हैं?\" में स्वतंत्र चर कौन-सा है?"
+        "en": "Which step uses a pie chart?",
+        "hi": "पाई चार्ट किस क़दम में?"
        },
        "options": [
         {
-         "en": "Quiz scores",
-         "hi": "क्विज़ के अंक"
+         "en": "Conceptualising",
+         "hi": "समस्या तय करना"
         },
         {
-         "en": "Hours of sleep",
-         "hi": "नींद के घंटे"
+         "en": "Drawing conclusions",
+         "hi": "नतीजा निकालना"
         },
         {
-         "en": "The quiz paper",
-         "hi": "क्विज़ का पर्चा"
+         "en": "Collecting data",
+         "hi": "डेटा जुटाना"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Sleep is what the researcher varies; scores are measured afterwards.",
-        "hi": "नींद वह है जिसे शोधकर्ता बदलता है; अंक बाद में मापे जाते हैं।"
+        "en": "Graphs show what data mean.",
+        "hi": "ग्राफ़ डेटा का मतलब दिखाते हैं।"
        },
        "wrong": [
         {
-         "en": "Scores are measured, so they are the dependent variable.",
-         "hi": "अंक मापे जाते हैं, इसलिए वे आश्रित चर हैं।"
+         "en": "No data yet.",
+         "hi": "अभी डेटा नहीं।"
         },
         "",
         {
-         "en": "The paper should be the same for all, so it is controlled.",
-         "hi": "पर्चा सबके लिए एक-सा होना चाहिए, इसलिए यह नियंत्रित है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do researchers keep other conditions the same?",
-        "hi": "शोधकर्ता बाक़ी स्थितियाँ एक-सी क्यों रखते हैं?"
-       },
-       "options": [
-        {
-         "en": "To make the study look neat",
-         "hi": "ताकि अध्ययन सजा-सँवरा दिखे"
-        },
-        {
-         "en": "So the change can be credited to one cause",
-         "hi": "ताकि बदलाव का श्रेय एक कारण को दिया जा सके"
-        },
-        {
-         "en": "To save time",
-         "hi": "समय बचाने के लिए"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "With equal conditions, a difference can only come from the changed variable.",
-        "hi": "स्थितियाँ बराबर हों तो अंतर केवल बदले गए चर से आ सकता है।"
-       },
-       "wrong": [
-        {
-         "en": "Looks do not matter; fairness does.",
-         "hi": "दिखावट नहीं, निष्पक्षता मायने रखती है।"
-        },
-        "",
-        {
-         "en": "It often takes more time, but it makes results trustworthy.",
-         "hi": "इसमें अक्सर ज़्यादा समय लगता है, पर नतीजे भरोसेमंद बनते हैं।"
+         "en": "The chart comes after.",
+         "hi": "चार्ट बाद में।"
         }
        ]
       }
@@ -750,98 +418,91 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make your own: choose something you could change (like study time) and something you could measure (like a quiz score). Name two things you would keep equal.",
-      "hi": "अपना बनाओ: कुछ ऐसा चुनो जिसे तुम बदल सको (जैसे पढ़ने का समय) और कुछ जिसे माप सको (जैसे क्विज़ का अंक)। दो ऐसी बातें बताओ जिन्हें तुम बराबर रखोगे।"
+      "en": "Place the rest.",
+      "hi": "बाक़ी रखो।"
      }
     }
    ]
   },
   {
-   "id": "c11-psychology-kepy1-ch02-methods",
-   "topic": "2.4",
-   "template": "match",
+   "id": "c11-psychology-kepy1-ch02-rooms",
+   "topic": "2.3",
+   "template": "tworooms",
    "title": {
-    "en": "Choosing the right method",
-    "hi": "सही विधि का चुनाव"
+    "en": "Is your test fair?",
+    "hi": "क्या तुम्हारा टेस्ट निष्पक्ष है?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "iv": "noise",
+    "outcome": {
+     "en": "words remembered",
+     "hi": "याद रहे शब्द"
+    },
+    "factors": [
      {
-      "id": "obs",
-      "left": {
-       "en": "Watching toddlers share toys in a park without interfering",
-       "hi": "बिना दख़ल दिए पार्क में खिलौने बाँटते नन्हे बच्चों को देखना"
+      "id": "noise",
+      "icon": "noise",
+      "label": {
+       "en": "Noise",
+       "hi": "शोर"
       },
-      "right": {
-       "en": "Naturalistic observation",
-       "hi": "प्राकृतिक अवलोकन"
+      "a": {
+       "en": "quiet",
+       "hi": "शांति"
       },
-      "why": {
-       "en": "Behaviour is watched as it happens in its natural place.",
-       "hi": "व्यवहार को उसकी स्वाभाविक जगह पर होते हुए देखा जाता है।"
+      "b": {
+       "en": "loud",
+       "hi": "तेज़"
       }
      },
      {
-      "id": "exp",
-      "left": {
-       "en": "Changing the noise level to see its effect on puzzle scores",
-       "hi": "पहेली के अंकों पर असर देखने के लिए शोर का स्तर बदलना"
+      "id": "light",
+      "icon": "light",
+      "label": {
+       "en": "Lamp",
+       "hi": "बत्ती"
       },
-      "right": {
-       "en": "Experiment",
-       "hi": "प्रयोग"
+      "a": {
+       "en": "bright",
+       "hi": "तेज़"
       },
-      "why": {
-       "en": "Only an experiment changes one thing on purpose and measures the effect.",
-       "hi": "केवल प्रयोग में एक बात को जानबूझकर बदलकर असर मापा जाता है।"
+      "b": {
+       "en": "dim",
+       "hi": "धीमी"
       }
      },
      {
-      "id": "sur",
-      "left": {
-       "en": "Asking 200 students their views on a welfare scheme",
-       "hi": "200 विद्यार्थियों से एक कल्याण योजना पर राय पूछना"
+      "id": "sleep",
+      "icon": "sleep",
+      "label": {
+       "en": "Sleep",
+       "hi": "नींद"
       },
-      "right": {
-       "en": "Survey",
-       "hi": "सर्वेक्षण"
+      "a": {
+       "en": "8 hours",
+       "hi": "8 घंटे"
       },
-      "why": {
-       "en": "A survey gathers opinions from many people with a questionnaire.",
-       "hi": "सर्वेक्षण प्रश्नावली से कई लोगों की राय जुटाता है।"
+      "b": {
+       "en": "4 hours",
+       "hi": "4 घंटे"
       }
      },
      {
-      "id": "cas",
-      "left": {
-       "en": "Studying one gifted child's life in depth",
-       "hi": "एक प्रतिभाशाली बच्चे के जीवन का गहराई से अध्ययन"
+      "id": "phone",
+      "icon": "phone",
+      "label": {
+       "en": "Phone",
+       "hi": "फ़ोन"
       },
-      "right": {
-       "en": "Case study",
-       "hi": "व्यक्ति-अध्ययन"
+      "a": {
+       "en": "off",
+       "hi": "बंद"
       },
-      "why": {
-       "en": "A case study looks closely at one person or one group.",
-       "hi": "व्यक्ति-अध्ययन एक व्यक्ति या एक समूह को पास से देखता है।"
-      }
-     },
-     {
-      "id": "tes",
-      "left": {
-       "en": "Measuring reasoning ability with a standard set of questions",
-       "hi": "मानक प्रश्नों से तर्क-क्षमता मापना"
-      },
-      "right": {
-       "en": "Psychological test",
-       "hi": "मनोवैज्ञानिक परीक्षण"
-      },
-      "why": {
-       "en": "Tests use fixed, standard tasks so scores can be compared.",
-       "hi": "परीक्षण में तय, मानक कार्य होते हैं ताकि अंकों की तुलना हो सके।"
+      "b": {
+       "en": "on",
+       "hi": "चालू"
       }
      }
     ]
@@ -849,61 +510,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:exp",
-     "expect": "matched:exp",
+     "target": "f:noise",
+     "expect": "changed",
      "say": {
-      "en": "Tap \"Changing the noise level to see its effect on puzzle scores\" on the left, then tap its partner on the right.",
-      "hi": "बाईं ओर \"पहेली के अंकों पर असर देखने के लिए शोर का स्तर बदलना\" दबाओ, फिर दाईं ओर उसका जोड़ीदार दबाओ।"
+      "en": "In room B, tap \"Noise\".",
+      "hi": "कमरा B में \"शोर\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "f:sleep",
+     "expect": "changed",
+     "say": {
+      "en": "Now also tap \"Sleep\" in room B.",
+      "hi": "अब कमरा B में \"नींद\" भी दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which method lets a researcher change one thing on purpose and see what happens?",
-      "hi": "कौन-सी विधि शोधकर्ता को एक बात जानबूझकर बदलकर परिणाम देखने देती है?"
+      "en": "Noise and sleep now both differ. What will the test tell you?",
+      "hi": "अब शोर और नींद दोनों अलग हैं। टेस्ट क्या बताएगा?"
      },
      "options": [
       {
-       "id": "e",
-       "en": "Experiment",
-       "hi": "प्रयोग"
+       "id": "a",
+       "en": "It shows the effect of noise",
+       "hi": "शोर का असर दिखेगा"
       },
       {
-       "id": "o",
-       "en": "Observation",
-       "hi": "अवलोकन"
-      },
-      {
-       "id": "c",
-       "en": "Case study",
-       "hi": "व्यक्ति-अध्ययन"
+       "id": "b",
+       "en": "I cannot tell which one mattered",
+       "hi": "पता नहीं चलेगा कि किसका असर था"
       }
      ],
-     "answer": "e"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "left:cas",
-     "expect": "matched:cas",
+     "target": "test",
+     "expect": "tested",
      "say": {
-      "en": "Now match \"Studying one gifted child's life in depth\".",
-      "hi": "अब \"एक प्रतिभाशाली बच्चे के जीवन का गहराई से अध्ययन\" को जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match every pair, then press Check.",
-      "hi": "सब जोड़ियाँ मिलाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Run the test.",
+      "hi": "टेस्ट चलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Each method suits a different question. Observation shows natural behaviour, experiments show cause and effect, surveys reach many opinions, tests give comparable scores and case studies give depth about one person.",
-      "hi": "हर विधि अलग प्रश्न के लिए ठीक है। अवलोकन स्वाभाविक व्यवहार दिखाता है, प्रयोग कारण और प्रभाव, सर्वेक्षण कई लोगों की राय, परीक्षण तुलना योग्य अंक और व्यक्ति-अध्ययन एक व्यक्ति की गहराई।"
+      "en": "Two differences are tangled. Only the factor under study should differ; hold the rest the same.",
+      "hi": "दो फ़र्क़ आपस में उलझ गए। सिर्फ़ परखी जा रही चीज़ अलग हो; बाक़ी एक सी रखो।"
      }
     },
     {
@@ -911,73 +567,37 @@
      "items": [
       {
        "q": {
-        "en": "A researcher wants to know how many Class 11 students prefer online classes. The best method is a…",
-        "hi": "एक शोधकर्ता जानना चाहता है कि कक्षा 11 के कितने विद्यार्थी ऑनलाइन कक्षाएँ पसंद करते हैं। सबसे अच्छी विधि है…"
+        "en": "In this study, sleep is…",
+        "hi": "इस अध्ययन में नींद है…"
        },
        "options": [
         {
-         "en": "Case study",
-         "hi": "व्यक्ति-अध्ययन"
+         "en": "an extraneous variable to control",
+         "hi": "काबू रखने वाला बाहरी चर"
         },
         {
-         "en": "Survey",
-         "hi": "सर्वेक्षण"
+         "en": "the independent variable",
+         "hi": "स्वतंत्र चर"
         },
         {
-         "en": "Experiment",
-         "hi": "प्रयोग"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "Many opinions are best gathered with a questionnaire.",
-        "hi": "कई लोगों की राय प्रश्नावली से सबसे अच्छी जुटती है।"
-       },
-       "wrong": [
-        {
-         "en": "A case study would tell about one student only.",
-         "hi": "व्यक्ति-अध्ययन केवल एक विद्यार्थी के बारे में बताएगा।"
-        },
-        "",
-        {
-         "en": "Nothing needs to be changed here, only asked.",
-         "hi": "यहाँ कुछ बदलना नहीं है, केवल पूछना है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why is an experiment good for finding causes?",
-        "hi": "कारण खोजने के लिए प्रयोग अच्छा क्यों है?"
-       },
-       "options": [
-        {
-         "en": "The researcher controls what changes",
-         "hi": "शोधकर्ता तय करता है कि क्या बदलेगा"
-        },
-        {
-         "en": "It needs no planning",
-         "hi": "इसमें योजना नहीं लगती"
-        },
-        {
-         "en": "It uses only opinions",
-         "hi": "इसमें केवल राय ली जाती है"
+         "en": "the dependent variable",
+         "hi": "आश्रित चर"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Because only one thing is changed, a difference points to that cause.",
-        "hi": "क्योंकि केवल एक बात बदली जाती है, अंतर उसी कारण की ओर इशारा करता है।"
+        "en": "It can change recall.",
+        "hi": "वह याद बदल सकती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Experiments need careful planning.",
-         "hi": "प्रयोग में सावधान योजना चाहिए।"
+         "en": "Noise is what we study.",
+         "hi": "हम शोर का असर पढ़ रहे हैं।"
         },
         {
-         "en": "Opinions are the work of surveys, not experiments.",
-         "hi": "राय लेना सर्वेक्षण का काम है, प्रयोग का नहीं।"
+         "en": "Recall is measured.",
+         "hi": "नापी याद जाती है।"
         }
        ]
       }
@@ -986,70 +606,113 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Pick any question about school life and say which method you would use and why.",
-      "hi": "स्कूल-जीवन का कोई प्रश्न चुनो और बताओ कि तुम कौन-सी विधि अपनाओगे और क्यों।"
+      "en": "Set room B so that the test is fair.",
+      "hi": "कमरा B ऐसे सजाओ कि टेस्ट निष्पक्ष हो।"
      }
     }
    ]
   },
   {
-   "id": "c11-psychology-kepy1-ch02-survey",
+   "id": "c11-psychology-kepy1-ch02-smoke",
    "topic": "2.4",
-   "template": "mind",
+   "template": "smokeroom",
    "title": {
-    "en": "Survey: does wording change answers?",
-    "hi": "सर्वेक्षण: क्या शब्द उत्तर बदल देते हैं?"
+    "en": "The waiting room",
+    "hi": "इंतज़ार का कमरा"
    },
-   "minutes": 7,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "experiment": "survey",
-    "trials": 3
+    "source": {
+     "en": "(Latane and Darley, 1970)",
+     "hi": "(लताने और डार्ली, 1970)"
+    },
+    "conditions": [
+     {
+      "id": "alone",
+      "label": {
+       "en": "Alone",
+       "hi": "अकेले"
+      },
+      "others": 0,
+      "idle": false,
+      "percent": 75
+     },
+     {
+      "id": "three",
+      "label": {
+       "en": "Three students",
+       "hi": "तीन विद्यार्थी"
+      },
+      "others": 2,
+      "idle": false,
+      "percent": 38
+     },
+     {
+      "id": "idle",
+      "label": {
+       "en": "Two who do nothing",
+       "hi": "दो जो कुछ न करें"
+      },
+      "others": 2,
+      "idle": true,
+      "percent": 10
+     }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "trial",
+     "target": "smoke",
+     "expect": "ran:alone",
      "say": {
-      "en": "Press Start, then answer the first question by choosing from agree to disagree.",
-      "hi": "\"शुरू करो\" दबाओ, फिर पहले प्रश्न का उत्तर सहमत से असहमत के बीच चुनकर दो।"
+      "en": "The student is alone. Let the smoke in.",
+      "hi": "विद्यार्थी अकेला है। धुआँ आने दो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Each idea will be asked twice, once plainly and once in a pushy way. Will your answers match?",
-      "hi": "हर विचार दो बार पूछा जाएगा, एक बार सीधे और एक बार दबाव डालकर। क्या तुम्हारे उत्तर मिलेंगे?"
+      "en": "With two people who do nothing, will more or fewer report?",
+      "hi": "कुछ न करने वाले दो लोगों के साथ ख़बर देने वाले ज़्यादा होंगे या कम?"
      },
      "options": [
       {
-       "id": "same",
-       "en": "I will answer the same way",
-       "hi": "मैं एक जैसा उत्तर दूँगा"
+       "id": "a",
+       "en": "Far more",
+       "hi": "बहुत ज़्यादा"
       },
       {
-       "id": "diff",
-       "en": "The pushy wording may change me",
-       "hi": "दबाव वाले शब्द मुझे बदल सकते हैं"
+       "id": "b",
+       "en": "Far fewer",
+       "hi": "बहुत कम"
       }
      ],
-     "answer": "diff"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "result",
+     "target": "c:idle",
+     "expect": "picked",
      "say": {
-      "en": "Answer all the questions to see your result.",
-      "hi": "सब प्रश्नों के उत्तर दो और अपना परिणाम देखो।"
+      "en": "Choose \"Two who do nothing\".",
+      "hi": "\"दो जो कुछ न करें\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "smoke",
+     "expect": "ran:idle",
+     "say": {
+      "en": "Let the smoke in again.",
+      "hi": "फिर धुआँ आने दो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The same idea can get different answers when the question pushes you toward one side. Good surveys use neutral wording, so the answers show what people think and not what the question wanted. This is a demonstration, not a test of you.",
-      "hi": "जब प्रश्न किसी एक ओर धकेलता है तो एक ही विचार पर अलग उत्तर आ सकते हैं। अच्छे सर्वेक्षण निष्पक्ष शब्द रखते हैं, ताकि उत्तर लोगों की सोच दिखाएँ, प्रश्न की इच्छा नहीं। यह प्रदर्शन है, तुम्हारी परीक्षा नहीं।"
+      "en": "The room and smoke were alike; only the company changed. Alone, 75 in 100 reported; with two idle people, 10 in 100.",
+      "hi": "कमरा और धुआँ एक जैसे थे; सिर्फ़ साथ बदला। अकेले 100 में 75 ने ख़बर दी; दो निष्क्रिय लोगों के साथ 10 ने।"
      }
     },
     {
@@ -1057,73 +720,234 @@
      "items": [
       {
        "q": {
-        "en": "Which question is better for a survey?",
-        "hi": "सर्वेक्षण के लिए कौन-सा प्रश्न बेहतर है?"
+        "en": "Why is \"alone\" the control condition?",
+        "hi": "\"अकेले\" नियंत्रण स्थिति क्यों है?"
        },
        "options": [
         {
-         "en": "Everyone knows homework is useless, don't you agree?",
-         "hi": "सब जानते हैं होमवर्क बेकार है, है ना?"
+         "en": "It had the most smoke",
+         "hi": "वहाँ सबसे ज़्यादा धुआँ था"
         },
         {
-         "en": "How useful is homework for you?",
-         "hi": "होमवर्क आपके लिए कितना उपयोगी है?"
+         "en": "It was done last",
+         "hi": "वह आख़िर में हुआ"
         },
         {
-         "en": "Homework is great, right?",
-         "hi": "होमवर्क शानदार है, सही?"
+         "en": "Other people, the manipulated variable, are absent",
+         "hi": "बदला गया चर, दूसरे लोग, वहाँ नहीं"
         }
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
-        "en": "It does not push the person toward any answer.",
-        "hi": "यह व्यक्ति को किसी उत्तर की ओर नहीं धकेलता।"
+        "en": "It is the comparison.",
+        "hi": "वही तुलना का आधार है।"
        },
        "wrong": [
         {
-         "en": "It tells the person what to think.",
-         "hi": "यह व्यक्ति को बताता है कि क्या सोचना है।"
+         "en": "Smoke was the same.",
+         "hi": "धुआँ बराबर था।"
         },
-        "",
         {
-         "en": "It also leads toward one answer.",
-         "hi": "यह भी एक ही उत्तर की ओर ले जाता है।"
-        }
+         "en": "Order does not define it.",
+         "hi": "क्रम से तय नहीं होता।"
+        },
+        ""
        ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try the third condition too.",
+      "hi": "तीसरी स्थिति भी आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-psychology-kepy1-ch02-scatter",
+   "topic": "2.5",
+   "template": "scatterlab",
+   "title": {
+    "en": "Make r move",
+    "hi": "r को हिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "x": {
+     "en": "Hours of TV",
+     "hi": "टीवी के घंटे"
+    },
+    "y": {
+     "en": "Hours of sleep",
+     "hi": "नींद के घंटे"
+    },
+    "sets": [
+     {
+      "id": "down",
+      "label": {
+       "en": "Group 1",
+       "hi": "समूह 1"
+      },
+      "pts": [
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        8,
+        4
+       ],
+       [
+        9,
+        3
+       ]
+      ]
+     },
+     {
+      "id": "none",
+      "label": {
+       "en": "Group 2",
+       "hi": "समूह 2"
+      },
+      "pts": [
+       [
+        1,
+        5
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        9,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:down",
+     "expect": "shown:down",
+     "say": {
+      "en": "Tap \"Group 1\".",
+      "hi": "\"समूह 1\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The dots fall from left to right. What sign will r have?",
+      "hi": "बिंदु बाएँ से दाएँ गिर रहे हैं। r का निशान क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Positive",
+       "hi": "धन"
       },
       {
+       "id": "b",
+       "en": "Negative",
+       "hi": "ऋण"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "set:none",
+     "expect": "shown:none",
+     "say": {
+      "en": "Now tap \"Group 2\".",
+      "hi": "अब \"समूह 2\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "plot",
+     "expect": "added",
+     "say": {
+      "en": "Tap the graph far up on the right to add a point.",
+      "hi": "दाईं ओर ऊपर टैप करके बिंदु जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "One point far from the rest can move r. The sign shows direction and the size shows strength. Made-up data.",
+      "hi": "बाक़ी से दूर एक बिंदु भी r को खिसका सकता है। निशान दिशा बताता है, आकार ताक़त। डेटा बनाया गया है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
        "q": {
-        "en": "A leading question mainly harms a survey because…",
-        "hi": "दबाव वाला प्रश्न सर्वेक्षण को मुख्यतः इसलिए बिगाड़ता है क्योंकि…"
+        "en": "r = -.85 shows…",
+        "hi": "r = -.85 बताता है…"
        },
        "options": [
         {
-         "en": "It makes the form longer",
-         "hi": "यह फ़ॉर्म लंबा कर देता है"
+         "en": "a weak link, as it is below zero",
+         "hi": "शून्य से नीचे, तो कमज़ोर"
         },
         {
-         "en": "It changes answers, so results are not true",
-         "hi": "यह उत्तर बदल देता है, इसलिए नतीजे सच्चे नहीं रहते"
+         "en": "a strong link in opposite directions",
+         "hi": "उल्टी दिशा की मज़बूत कड़ी"
         },
         {
-         "en": "People enjoy it too much",
-         "hi": "लोगों को यह बहुत पसंद आता है"
+         "en": "that TV causes less sleep",
+         "hi": "कि टीवी से नींद घटती है"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Answers then show the wording, not people's real views.",
-        "hi": "तब उत्तर शब्दों का असर दिखाते हैं, लोगों की असली राय नहीं।"
+        "en": "Near -1.",
+        "hi": "-1 के पास।"
        },
        "wrong": [
         {
-         "en": "Length is not the main problem.",
-         "hi": "लंबाई मुख्य समस्या नहीं है।"
+         "en": "The sign is not strength.",
+         "hi": "निशान ताक़त नहीं।"
         },
         "",
         {
-         "en": "Enjoyment is not the issue; accuracy is.",
-         "hi": "मज़ा मुद्दा नहीं है; सटीकता मुद्दा है।"
+         "en": "Cause is not shown.",
+         "hi": "कारण नहीं दिखता।"
         }
        ]
       }
@@ -1132,131 +956,358 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Run it once more and watch which topics changed your answer. Then make one pushy question of your own and rewrite it fairly.",
-      "hi": "इसे एक बार और चलाओ और देखो किन विषयों पर तुम्हारा उत्तर बदला। फिर एक दबाव वाला प्रश्न खुद बनाओ और उसे निष्पक्ष ढंग से दोबारा लिखो।"
+      "en": "Add points until r is near zero.",
+      "hi": "बिंदु जोड़ो जब तक r शून्य के पास न आए।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-psychology-kepy1-ch02-retest",
+   "topic": "2.6",
+   "template": "scatterlab",
+   "title": {
+    "en": "Which test is reliable?",
+    "hi": "कौन सा टेस्ट विश्वसनीय है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "x": {
+     "en": "First score",
+     "hi": "पहली बार के अंक"
+    },
+    "y": {
+     "en": "Second score",
+     "hi": "दूसरी बार के अंक"
+    },
+    "sets": [
+     {
+      "id": "p",
+      "label": {
+       "en": "Test P",
+       "hi": "टेस्ट P"
+      },
+      "pts": [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        3.5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        6.5
+       ],
+       [
+        8,
+        8
+       ],
+       [
+        9,
+        9
+       ]
+      ]
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "Test Q",
+       "hi": "टेस्ट Q"
+      },
+      "pts": [
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        8,
+        6
+       ],
+       [
+        9,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "set:q",
+     "expect": "shown:q",
+     "say": {
+      "en": "Tap \"Test Q\".",
+      "hi": "\"टेस्ट Q\" दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A student scored low the first time on Test Q. Can you guess her second score?",
+      "hi": "टेस्ट Q में पहली बार कम अंक आए। दूसरी बार के अंक बता सकते हो?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, it must be low",
+       "hi": "हाँ, कम ही होंगे"
+      },
+      {
+       "id": "b",
+       "en": "Hardly, the scores jump about",
+       "hi": "मुश्किल, अंक इधर-उधर हैं"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "set:p",
+     "expect": "shown:p",
+     "say": {
+      "en": "Now tap \"Test P\".",
+      "hi": "अब \"टेस्ट P\" दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "On Test P the two scores stay together, so it is reliable. Reliability alone does not show what it measures. Made-up scores.",
+      "hi": "टेस्ट P में दोनों अंक साथ रहते हैं, इसलिए वह विश्वसनीय है। यह नहीं बताता कि वह क्या नापता है। अंक बनाए गए हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Test-retest reliability is found by…",
+        "hi": "टेस्ट-रीटेस्ट विश्वसनीयता निकलती है…"
+       },
+       "options": [
+        {
+         "en": "correlating the two sets of scores",
+         "hi": "दोनों बार के अंकों का सहसंबंध निकालकर"
+        },
+        {
+         "en": "adding the two scores",
+         "hi": "दोनों अंक जोड़कर"
+        },
+        {
+         "en": "comparing odd and even items",
+         "hi": "विषम-सम सवाल मिलाकर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Same people, two times.",
+        "hi": "वही लोग, दो बार।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A total shows no steadiness.",
+         "hi": "जोड़ से स्थिरता नहीं दिखती।"
+        },
+        {
+         "en": "That is split-half.",
+         "hi": "वह स्प्लिट-हाफ़ है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Add a point and see what happens to r.",
+      "hi": "बिंदु जोड़ो और r देखो।"
      }
     }
    ]
   },
   {
    "id": "c11-psychology-kepy1-ch02-ethics",
-   "topic": "2.7",
+   "topic": "2.8",
    "template": "scenario",
    "title": {
-    "en": "Be a fair researcher",
-    "hi": "एक निष्पक्ष शोधकर्ता बनो"
+    "en": "Run a fair and kind study",
+    "hi": "निष्पक्ष और भला अध्ययन चलाओ"
    },
    "minutes": 7,
    "level": "core",
    "config": {
     "setting": "school",
     "role": {
-     "en": "A student researcher",
-     "hi": "एक विद्यार्थी शोधकर्ता"
+     "en": "a student researcher",
+     "hi": "विद्यार्थी शोधकर्ता"
     },
     "scenes": [
      {
       "id": "start",
       "text": {
-       "en": "You want to study how stressed Class 11 students feel before exams, using a questionnaire. What do you do first?",
-       "hi": "तुम प्रश्नावली से जानना चाहते हो कि कक्षा 11 के विद्यार्थी परीक्षा से पहले कितना तनाव महसूस करते हैं। सबसे पहले क्या करोगे?"
+       "en": "You want to study how students handle exam stress. How do you invite them?",
+       "hi": "तुम परीक्षा के तनाव से निपटने पर अध्ययन करना चाहते हो। बुलाओगे कैसे?"
       },
       "choices": [
        {
-        "id": "consent",
+        "id": "ask",
         "text": {
-         "en": "Take permission from the school and each student, and explain the study",
-         "hi": "स्कूल और हर विद्यार्थी से अनुमति लो और अध्ययन समझाओ"
+         "en": "Explain the study and let each one choose",
+         "hi": "अध्ययन समझाओ और हर एक को चुनने दो"
         },
-        "next": "form",
+        "next": "middle",
+        "good": true,
         "feedback": {
-         "en": "Good. Informed consent means people know what the study is and agree freely.",
-         "hi": "बहुत अच्छा। सूचित सहमति का अर्थ है कि लोग जानते हैं अध्ययन क्या है और अपनी मर्ज़ी से हाँ कहते हैं।"
-        },
-        "good": true
-       },
-       {
-        "id": "secret",
-        "text": {
-         "en": "Hand out the forms without saying why",
-         "hi": "बिना कारण बताए फ़ॉर्म बाँट दो"
-        },
-        "next": "uneasy",
-        "feedback": {
-         "en": "People cannot agree freely to something they do not understand.",
-         "hi": "जो बात लोग समझते ही नहीं, उसके लिए वे अपनी मर्ज़ी से हाँ नहीं कह सकते।"
-        },
-        "good": false
-       }
-      ]
-     },
-     {
-      "id": "uneasy",
-      "text": {
-       "en": "A student feels uneasy and asks what the form is for.",
-       "hi": "एक विद्यार्थी असहज है और पूछती है कि यह फ़ॉर्म किसलिए है।"
-      },
-      "choices": [
-       {
-        "id": "explain",
-        "text": {
-         "en": "Stop, explain the purpose, and let her choose whether to join",
-         "hi": "रुको, उद्देश्य समझाओ और उसे चुनने दो कि भाग ले या नहीं"
-        },
-        "next": "form",
-        "feedback": {
-         "en": "Right. Taking part must always be the person's own choice.",
-         "hi": "सही। भाग लेना हमेशा व्यक्ति की अपनी पसंद होनी चाहिए।"
-        },
-        "good": true
+         "en": "That is informed consent and voluntary participation.",
+         "hi": "यही सूचित सहमति और स्वैच्छिक भागीदारी है।"
+        }
        },
        {
         "id": "force",
         "text": {
-         "en": "Tell her everyone has to fill it",
-         "hi": "उससे कहो कि सबको भरना ही है"
+         "en": "Say everyone must fill the form",
+         "hi": "कहो सबको फ़ॉर्म भरना है"
         },
-        "next": "end",
+        "next": "angry",
+        "good": false,
         "feedback": {
-         "en": "Forcing someone breaks the freedom to say no or to leave.",
-         "hi": "किसी पर दबाव डालना मना करने या छोड़ने की आज़ादी तोड़ता है।"
-        },
-        "good": false
+         "en": "Pressure removes free choice.",
+         "hi": "दबाव से चुनाव की आज़ादी जाती है।"
+        }
        }
       ]
      },
      {
-      "id": "form",
+      "id": "angry",
       "text": {
-       "en": "The students agree. The form has a box for the name. What do you do with the answers?",
-       "hi": "विद्यार्थी राज़ी हैं। फ़ॉर्म में नाम का एक खाना है। उत्तरों का क्या करोगे?"
+       "en": "Some fill it with jokes and some are upset.",
+       "hi": "कुछ मज़ाक में भरते हैं, कुछ नाराज़ हैं।"
       },
       "choices": [
        {
-        "id": "private",
+        "id": "redo",
         "text": {
-         "en": "Remove names, keep answers private and report only group results",
-         "hi": "नाम हटाओ, उत्तर गोपनीय रखो और केवल समूह के नतीजे बताओ"
+         "en": "Start again, this time asking for consent",
+         "hi": "दोबारा, इस बार सहमति लेकर"
         },
-        "next": "end",
+        "next": "middle",
+        "good": true,
         "feedback": {
-         "en": "Confidentiality protects people. No one is embarrassed by their answers.",
-         "hi": "गोपनीयता लोगों की रक्षा करती है। किसी को अपने उत्तरों से शर्मिंदा नहीं होना पड़ता।"
-        },
-        "good": true
+         "en": "Better. People answer honestly when they choose to.",
+         "hi": "बेहतर। अपनी मर्ज़ी से लोग सच्चे जवाब देते हैं।"
+        }
        },
        {
-        "id": "share",
+        "id": "keep",
         "text": {
-         "en": "Share each student's name and score with teachers",
-         "hi": "हर विद्यार्थी का नाम और अंक शिक्षकों को बताओ"
+         "en": "Keep the forms and carry on",
+         "hi": "फ़ॉर्म रखकर आगे बढ़ो"
         },
         "next": "end",
+        "good": false,
         "feedback": {
-         "en": "This can hurt students and breaks the promise of privacy.",
-         "hi": "इससे विद्यार्थियों को चोट पहुँच सकती है और गोपनीयता का वादा टूटता है।"
+         "en": "The data are forced and unreliable.",
+         "hi": "डेटा ज़बरदस्ती का और बेभरोसा है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "middle",
+      "text": {
+       "en": "Halfway through, one student says he wants to stop.",
+       "hi": "बीच में एक विद्यार्थी कहता है कि वह रुकना चाहता है।"
+      },
+      "choices": [
+       {
+        "id": "stop",
+        "text": {
+         "en": "Thank him and let him stop",
+         "hi": "धन्यवाद दो और रुकने दो"
         },
-        "good": false
+        "next": "last",
+        "good": true,
+        "feedback": {
+         "en": "Withdrawing without penalty is his right.",
+         "hi": "बिना सज़ा हटना उसका हक़ है।"
+        }
+       },
+       {
+        "id": "push",
+        "text": {
+         "en": "Ask him to finish for your project’s sake",
+         "hi": "कहो प्रोजेक्ट के लिए पूरा कर दो"
+        },
+        "next": "last",
+        "good": false,
+        "feedback": {
+         "en": "That is pressure, even if kindly meant.",
+         "hi": "नरमी से कहा हो, तब भी यह दबाव है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "last",
+      "text": {
+       "en": "The study is over. You have the sheets.",
+       "hi": "अध्ययन पूरा हुआ। शीट तुम्हारे पास हैं।"
+      },
+      "choices": [
+       {
+        "id": "good",
+        "text": {
+         "en": "Debrief, use code numbers and share the overall result",
+         "hi": "डीब्रीफ़ करो, कोड नंबर रखो, कुल नतीजा बताओ"
+        },
+        "next": "end",
+        "good": true,
+        "feedback": {
+         "en": "People leave informed, and their privacy is safe.",
+         "hi": "लोग जानकारी लेकर लौटते हैं और निजता बची रहती है।"
+        }
+       },
+       {
+        "id": "show",
+        "text": {
+         "en": "Show friends who wrote what",
+         "hi": "दोस्तों को दिखाओ किसने क्या लिखा"
+        },
+        "next": "end",
+        "good": false,
+        "feedback": {
+         "en": "This breaks confidentiality.",
+         "hi": "इससे गोपनीयता टूटती है।"
+        }
        }
       ]
      }
@@ -1264,53 +1315,39 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:start:consent",
-     "expect": "chose:consent",
-     "say": {
-      "en": "Choose the first step you think a fair researcher takes.",
-      "hi": "वह पहला क़दम चुनो जो तुम्हारे विचार से निष्पक्ष शोधकर्ता उठाता है।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Before you start a study, what must participants be given?",
-      "hi": "अध्ययन शुरू करने से पहले भाग लेने वालों को क्या मिलना चाहिए?"
+      "en": "What must come before collecting any answer?",
+      "hi": "कोई भी जवाब लेने से पहले क्या ज़रूरी है?"
      },
      "options": [
       {
-       "id": "info",
-       "en": "Clear information and a free choice",
-       "hi": "साफ़ जानकारी और चुनने की आज़ादी"
+       "id": "a",
+       "en": "Debriefing",
+       "hi": "डीब्रीफ़िंग"
       },
       {
-       "id": "gift",
-       "en": "Only a gift",
-       "hi": "केवल उपहार"
-      },
-      {
-       "id": "nothing",
-       "en": "Nothing, they will see later",
-       "hi": "कुछ नहीं, बाद में देख लेंगे"
+       "id": "b",
+       "en": "Informed consent",
+       "hi": "सूचित सहमति"
       }
      ],
-     "answer": "info"
+     "answer": "b"
     },
     {
      "kind": "do",
-     "target": "choice:form:private",
-     "expect": "ended:good",
+     "target": "choice:start:ask",
+     "expect": "chose:ask",
      "say": {
-      "en": "Now decide what to do with the answers.",
-      "hi": "अब तय करो कि उत्तरों का क्या करना है।"
+      "en": "Choose how to invite them.",
+      "hi": "बुलाने का तरीक़ा चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Ethical research respects people. Participants should know about the study and agree freely, may leave at any time, are not harmed, and their answers stay private.",
-      "hi": "नैतिक शोध लोगों का सम्मान करता है। भाग लेने वालों को अध्ययन की जानकारी हो और वे अपनी मर्ज़ी से हाँ कहें, कभी भी छोड़ सकें, उन्हें हानि न पहुँचे और उनके उत्तर गोपनीय रहें।"
+      "en": "Consent comes first. Tap \"Next\" and finish the study.",
+      "hi": "सहमति पहले आती है। \"आगे\" दबाकर अध्ययन पूरा करो।"
      }
     },
     {
@@ -1318,74 +1355,38 @@
      "items": [
       {
        "q": {
-        "en": "What does informed consent mean?",
-        "hi": "सूचित सहमति का क्या अर्थ है?"
+        "en": "A participant wants to leave. You…",
+        "hi": "भागीदार जाना चाहे तो तुम…"
        },
        "options": [
         {
-         "en": "People know what the study is and agree freely",
-         "hi": "लोग अध्ययन को जानते हैं और अपनी मर्ज़ी से हाँ कहते हैं"
+         "en": "deduct marks",
+         "hi": "अंक काटो"
         },
         {
-         "en": "The teacher signs for everyone",
-         "hi": "शिक्षक सबके लिए हस्ताक्षर करता है"
+         "en": "insist once more",
+         "hi": "एक बार और ज़ोर दो"
         },
         {
-         "en": "People are paid",
-         "hi": "लोगों को पैसे दिए जाते हैं"
+         "en": "let them go without penalty",
+         "hi": "बिना सज़ा जाने दो"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Knowing and freely agreeing are both needed.",
-        "hi": "जानना और अपनी मर्ज़ी से हाँ कहना, दोनों ज़रूरी हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Someone else's signature does not replace each person's own choice.",
-         "hi": "किसी और के हस्ताक्षर हर व्यक्ति की अपनी पसंद की जगह नहीं ले सकते।"
-        },
-        {
-         "en": "Payment is not the same as understanding and agreeing.",
-         "hi": "भुगतान समझने और हाँ कहने के बराबर नहीं है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A participant wants to stop halfway. A fair researcher should…",
-        "hi": "एक प्रतिभागी बीच में रुकना चाहता है। निष्पक्ष शोधकर्ता को…"
-       },
-       "options": [
-        {
-         "en": "Insist that he finishes",
-         "hi": "ज़ोर देना चाहिए कि वह पूरा करे"
-        },
-        {
-         "en": "Let him stop without blame",
-         "hi": "उसे बिना दोष दिए रुकने देना चाहिए"
-        },
-        {
-         "en": "Hide his answers so far",
-         "hi": "अब तक के उसके उत्तर छिपा लेने चाहिए"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "People have the right to withdraw at any time.",
-        "hi": "लोगों को किसी भी समय हटने का अधिकार है।"
+        "en": "It is their right.",
+        "hi": "यह उनका हक़ है।"
        },
        "wrong": [
         {
-         "en": "Pressure takes away the freedom to withdraw.",
-         "hi": "दबाव हटने की आज़ादी छीन लेता है।"
+         "en": "That punishes a right.",
+         "hi": "यह हक़ की सज़ा है।"
         },
-        "",
         {
-         "en": "Hiding is not the point; respect and privacy are.",
-         "hi": "छिपाना मुद्दा नहीं; सम्मान और गोपनीयता मुद्दा हैं।"
-        }
+         "en": "That is pressure.",
+         "hi": "यह दबाव है।"
+        },
+        ""
        ]
       }
      ]
@@ -1393,8 +1394,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Go back and pick the wrong choices to see what each one teaches. Which one worries you most, and why?",
-      "hi": "वापस जाकर ग़लत विकल्प चुनो और देखो हर एक से क्या सीख मिलती है। कौन-सा तुम्हें सबसे ज़्यादा चिंतित करता है, और क्यों?"
+      "en": "Play again with other choices.",
+      "hi": "दूसरी पसंद से दोबारा खेलो।"
      }
     }
    ]
@@ -1444,7 +1445,7 @@
   {
    "n": 5,
    "kind": "SCN",
-   "topic": "2.7",
+   "topic": "2.8",
    "use": "Ethics",
    "shows": "Two chairs and a table in a quiet room with a consent form on a clipboard and a pen",
    "view": "16:9, soft window light",
