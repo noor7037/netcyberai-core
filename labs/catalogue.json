@@ -2560,6 +2560,19 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "continuity", "colour": "#0369A1", "tier": "core",
+      "name": { "en": "Continuity check", "hi": "शॉट जोड़ो" }, "about": { "en": "Change the new shot until it joins the earlier one, by a stated rule.", "hi": "नया शॉट तब तक बदलो जब तक वह तय नियम से पुराने में न जुड़ जाए।" },
+      "subjects": "english, hindi, media studies",
+      "config": "{ scene: 'field'|'seller', task: {en,hi}, earlier: {prop: option}, start: {prop: option} }",
+      "targets": ["pick:*", "reset"], "events": ["picked:*", "matched", "mismatch", "reset"],
+      "notes": "The result comes from the rule, never from the config. In the seller scene the camera position can hide the face." },
+
+    { "id": "textproof", "colour": "#0F766E", "tier": "core",
+      "name": { "en": "Proof scale", "hi": "सबूत की तराज़ू" }, "about": { "en": "Put facts on the scale and see whether a claim stands, by a stated rule.", "hi": "तथ्य तराज़ू पर रखो और तय नियम से देखो कि दावा टिकता है या नहीं।" },
+      "subjects": "english, hindi, history, political science, sociology, business studies",
+      "config": "{ claim: {en,hi}, cards: [{ id, text: {en,hi}, side: 'for'|'against'|'none', weight?: 1|2, why: {en,hi} }] (4-8) }",
+      "targets": ["card:*", "reset"], "events": ["added:*", "removed:*", "verdict:stands", "verdict:falls", "verdict:open", "weighed", "reset"],
+      "notes": "The beam tilts towards the heavier side. The verdict comes from the rule, never from the config. Facts that are off the claim weigh nothing." }
   ]
 }

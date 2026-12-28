@@ -7,81 +7,145 @@
  "topics": [
   {
    "n": "3.1",
-   "title": "Making of the film (फ़िल्म बनने के चरण)",
+   "title": "Satyajit Ray and a film memoir",
    "labs": [
-    "c11-hindi-khar1-ch03-film"
+    "c11-hindi-khar1-ch03-c3-why"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.2",
-   "title": "Words of film-making (फ़िल्म के शब्द)",
+   "title": "Finding Apu and Durga",
    "labs": [
-    "c11-hindi-khar1-ch03-words"
+    "c11-hindi-khar1-ch03-c3-cast"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.3",
-   "title": "Roles in a film team (टोली के काम)",
+   "title": "The kash field and continuity",
    "labs": [
-    "c11-hindi-khar1-ch03-roles"
+    "c11-hindi-khar1-ch03-c3-field"
    ],
    "why_no_lab": null
   },
   {
    "n": "3.4",
-   "title": "Cinema as art and labour (कला और परिश्रम)",
-   "labs": [],
-   "why_no_lab": "A discussion of cinema as art is better had after watching a short clip in class."
+   "title": "Two doubles on screen",
+   "labs": [
+    "c11-hindi-khar1-ch03-c3-seller"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.5",
+   "title": "Rain, a dog and the village",
+   "labs": [
+    "c11-hindi-khar1-ch03-c3-mood"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3.6",
+   "title": "Sound, a snake and the art of film",
+   "labs": [
+    "c11-hindi-khar1-ch03-c3-words"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c11-hindi-khar1-ch03-film",
+   "id": "c11-hindi-khar1-ch03-c3-why",
    "topic": "3.1",
-   "template": "sequence",
+   "template": "textproof",
    "title": {
-    "en": "Making a film, step by step",
-    "hi": "फ़िल्म बनने के चरण"
+    "en": "Only money?",
+    "hi": "क्या बस पैसा?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "idea",
-      "text": {
-       "en": "Satyajit Ray decides to make a film from a Bengali novel about a village boy, Apu",
-       "hi": "सत्यजित राय एक बंगाली उपन्यास पर, गाँव के लड़के अपू की फ़िल्म बनाने का निश्चय करते हैं"
-      }
-     },
-     {
-      "id": "cast",
-      "text": {
-       "en": "The team looks for a boy to play Apu and for other actors",
-       "hi": "टीम अपू की भूमिका के लिए बालक और दूसरे कलाकार खोजती है"
-      }
-     },
-     {
-      "id": "shoot",
-      "text": {
-       "en": "Shooting begins in a village with a first-time film crew",
-       "hi": "पहली बार फ़िल्म बनाने वाली टोली के साथ गाँव में फ़िल्मांकन शुरू होता है"
-      }
-     },
+    "claim": {
+     "en": "Lack of money was the only reason the shooting took so long.",
+     "hi": "शूटिंग के लंबा खिंचने की अकेली वजह पैसे की कमी थी।"
+    },
+    "cards": [
      {
       "id": "money",
       "text": {
-       "en": "The money runs out and the shooting stops many times",
-       "hi": "पैसे ख़त्म हो जाते हैं और काम कई बार रुक जाता है"
+       "en": "Money ran out and had to be gathered again",
+       "hi": "पैसे ख़त्म होते और फिर जुटाने पड़ते"
+      },
+      "side": "for",
+      "weight": 2,
+      "why": {
+       "en": "A real and large cause.",
+       "hi": "असली और बड़ी वजह।"
       }
      },
      {
-      "id": "help",
+      "id": "pause",
       "text": {
-       "en": "Help finally comes and the film is completed after about two and a half years",
-       "hi": "अंत में सहायता मिलती है और लगभग ढाई साल बाद फ़िल्म पूरी होती है"
+       "en": "With no money, the monsoon shots were put off",
+       "hi": "पैसे न होने से बरसात के शॉट टले"
+      },
+      "side": "for",
+      "weight": 1,
+      "why": {
+       "en": "Money again.",
+       "hi": "फिर पैसा।"
+      }
+     },
+     {
+      "id": "job",
+      "text": {
+       "en": "Ray shot only in time free from his job",
+       "hi": "राय नौकरी से फ़ुरसत में ही शूटिंग करते थे"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "Time was also short.",
+       "hi": "वक़्त भी कम था।"
+      }
+     },
+     {
+      "id": "flower",
+      "text": {
+       "en": "The kash flowers were eaten and needed a new season",
+       "hi": "कास चर लिए गए और नया मौसम चाहिए था"
+      },
+      "side": "against",
+      "weight": 2,
+      "why": {
+       "en": "Nature caused a year’s wait.",
+       "hi": "कुदरत से साल भर रुकना पड़ा।"
+      }
+     },
+     {
+      "id": "boy",
+      "text": {
+       "en": "Finding a boy for Apu took many tries",
+       "hi": "अपू का लड़का ढूँढने में कई कोशिशें लगीं"
+      },
+      "side": "against",
+      "weight": 1,
+      "why": {
+       "en": "Casting slowed the start.",
+       "hi": "चुनाव से शुरुआत धीमी हुई।"
+      }
+     },
+     {
+      "id": "born",
+      "text": {
+       "en": "Ray was born in Calcutta",
+       "hi": "राय का जन्म कलकत्ता में हुआ"
+      },
+      "side": "none",
+      "why": {
+       "en": "True, but not a cause of delay.",
+       "hi": "सच है, पर देरी की वजह नहीं।"
       }
      }
     ]
@@ -89,56 +153,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:idea",
-     "expect": "placed:idea",
+     "target": "card:money",
+     "expect": "added:money",
      "say": {
-      "en": "Place the first step.",
-      "hi": "पहला चरण रखो।"
+      "en": "Put the money fact on the scale.",
+      "hi": "पैसे वाला तथ्य तराज़ू पर रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What do you think was the biggest problem for the team?",
-      "hi": "तुम्हें क्या लगता है टोली की सबसे बड़ी समस्या क्या थी?"
+      "en": "With only the two money facts, what happens?",
+      "hi": "सिर्फ़ पैसे वाली दो बातें हों तो?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Shortage of money",
-       "hi": "पैसों की कमी"
+       "en": "The claim stands",
+       "hi": "दावा टिकेगा"
       },
       {
        "id": "b",
-       "en": "Too many viewers",
-       "hi": "बहुत अधिक दर्शक"
+       "en": "The claim falls",
+       "hi": "दावा गिरेगा"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "item:money",
-     "expect": "placed:money",
+     "target": "card:pause",
+     "expect": "verdict:stands",
      "say": {
-      "en": "Place the card about running out of money.",
-      "hi": "पैसे ख़त्म होने वाला कार्ड रखो।"
+      "en": "Add the second money fact.",
+      "hi": "पैसे वाली दूसरी बात जोड़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:*",
+     "expect": "verdict:falls",
      "say": {
-      "en": "Put all the cards in order and tap Check.",
-      "hi": "सारे कार्ड क्रम में लगाओ और जाँचो पर टैप करो।"
+      "en": "Now weigh the other causes.",
+      "hi": "अब दूसरी वजहें भी तौलो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The film was made slowly because the team had little money and little experience. What carried them through was love for the story and the willingness to learn on the job.",
-      "hi": "फ़िल्म धीरे-धीरे बनी क्योंकि टोली के पास पैसा और अनुभव कम था। उन्हें उस कहानी के प्रति प्रेम और काम करते-करते सीखने की इच्छा ने पार लगाया।"
+      "en": "One side looks right until the rest of the evidence is weighed. \"Only\" is a heavy word to prove.",
+      "hi": "बाक़ी सबूत तौलने तक एक पक्ष सही लगता है। \"अकेली\" साबित करना भारी बात है।"
      }
     },
     {
@@ -146,73 +210,37 @@
      "items": [
       {
        "q": {
-        "en": "Why did the film take two and a half years?",
-        "hi": "फ़िल्म बनने में ढाई साल क्यों लगे?"
+        "en": "Which claim is safer?",
+        "hi": "कौन-सा दावा ज़्यादा मज़बूत है?"
        },
        "options": [
         {
-         "en": "Money and experience were short",
-         "hi": "पैसे और अनुभव की कमी थी"
+         "en": "Money was the only reason",
+         "hi": "पैसा अकेली वजह था"
         },
         {
-         "en": "There was no story",
-         "hi": "कोई कहानी नहीं थी"
+         "en": "Money was one big reason",
+         "hi": "पैसा एक बड़ी वजह था"
         },
         {
-         "en": "Nobody wanted to act",
-         "hi": "कोई अभिनय नहीं करना चाहता था"
+         "en": "Money played no part",
+         "hi": "पैसे का कोई हाथ नहीं था"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The team often had to stop and wait for money.",
-        "hi": "पैसों के लिए टोली को अक्सर रुकना और प्रतीक्षा करना पड़ा।"
+        "en": "It allows other causes.",
+        "hi": "दूसरी वजहों की जगह है।"
        },
        "wrong": [
+        {
+         "en": "Other facts break it.",
+         "hi": "बाक़ी तथ्य इसे तोड़ते हैं।"
+        },
         "",
         {
-         "en": "They loved the story from the start.",
-         "hi": "उन्हें कहानी शुरू से पसंद थी।"
-        },
-        {
-         "en": "Actors were found, but work stopped for funds.",
-         "hi": "कलाकार मिले, पर पैसे के कारण काम रुका।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What helped them finish the film?",
-        "hi": "फ़िल्म पूरी करने में उनकी क्या सहायता हुई?"
-       },
-       "options": [
-        {
-         "en": "Outside help and their own determination",
-         "hi": "बाहर की सहायता और उनकी अपनी दृढ़ता"
-        },
-        {
-         "en": "A lucky charm",
-         "hi": "कोई शुभ वस्तु"
-        },
-        {
-         "en": "Rain",
-         "hi": "बारिश"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Help came late, but their determination kept the work alive.",
-        "hi": "सहायता देर से मिली, पर दृढ़ता ने काम जीवित रखा।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "No luck charm is mentioned.",
-         "hi": "किसी शुभ वस्तु का वर्णन नहीं।"
-        },
-        {
-         "en": "Rain was often a trouble, not a help.",
-         "hi": "बारिश अक्सर परेशानी थी, मदद नहीं।"
+         "en": "The text says it did.",
+         "hi": "पाठ कहता है था।"
         }
        ]
       }
@@ -221,137 +249,620 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a project you started. What stopped it, and what helped you finish?",
-      "hi": "अपनी किसी शुरू की हुई योजना को याद करो। उसे क्या रोकता था और पूरा करने में क्या काम आया?"
+      "en": "Rewrite the claim so all the cards agree with it.",
+      "hi": "दावा ऐसा लिखो कि सारे कार्ड उसके साथ हों।"
      }
     }
    ]
   },
   {
-   "id": "c11-hindi-khar1-ch03-words",
+   "id": "c11-hindi-khar1-ch03-c3-cast",
    "topic": "3.2",
-   "template": "reader",
+   "template": "scenario",
    "title": {
-    "en": "The film-maker's words",
-    "hi": "फ़िल्मकार के शब्द"
+    "en": "Find your Apu",
+    "hi": "अपना अपू ढूँढो"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "vocab",
+    "setting": "market",
+    "role": {
+     "en": "A first-time director",
+     "hi": "पहली बार के निर्देशक"
+    },
+    "scenes": [
+     {
+      "id": "start",
+      "text": {
+       "en": "You need a six-year-old boy. Where do you begin?",
+       "hi": "छह साल का लड़का चाहिए। शुरुआत कहाँ से करोगे?"
+      },
+      "choices": [
+       {
+        "id": "advert",
+        "text": {
+         "en": "Put an advertisement in a newspaper",
+         "hi": "अख़बार में इश्तहार दो"
+        },
+        "next": "many",
+        "feedback": {
+         "en": "This is Ray’s first step.",
+         "hi": "राय का पहला क़दम यही था।"
+        },
+        "good": true
+       },
+       {
+        "id": "friend",
+        "text": {
+         "en": "Take a friend’s son who is willing",
+         "hi": "दोस्त के राज़ी बेटे को ले लो"
+        },
+        "next": "stiff",
+        "feedback": {
+         "en": "Quick, but being willing is not the same as suiting the part.",
+         "hi": "तेज़ है, पर राज़ी होना जँचना नहीं है।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "many",
+      "text": {
+       "en": "Many children come. One has powder on the neck and looks nervous.",
+       "hi": "बहुत बच्चे आते हैं। एक की गर्दन पर पाउडर है और वह घबराया है।"
+      },
+      "choices": [
+       {
+        "id": "ask",
+        "text": {
+         "en": "Ask the parent gently about the haircut",
+         "hi": "नरमी से बाल कटवाने के बारे में पूछो"
+        },
+        "next": "search",
+        "feedback": {
+         "en": "The truth comes out: a girl came for the boy’s part.",
+         "hi": "सच निकल आता है: लड़के की भूमिका के लिए लड़की आई थी।"
+        },
+        "good": true
+       },
+       {
+        "id": "take",
+        "text": {
+         "en": "Take the child without asking",
+         "hi": "बिना पूछे बच्चे को रख लो"
+        },
+        "next": "stiff",
+        "feedback": {
+         "en": "You never learn who the child is.",
+         "hi": "बच्चा कौन है, पता ही नहीं चलता।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "search",
+      "text": {
+       "en": "No one from the interviews fits.",
+       "hi": "इंटरव्यू में कोई नहीं जँचा।"
+      },
+      "choices": [
+       {
+        "id": "look",
+        "text": {
+         "en": "Keep looking around your own neighbourhood",
+         "hi": "अपने मोहल्ले में भी नज़र रखो"
+        },
+        "next": "found",
+        "feedback": {
+         "en": "Good eyes at home can find what notices miss.",
+         "hi": "घर की पैनी नज़र वह ढूँढ लेती है जो इश्तहार से छूट जाए।"
+        },
+        "good": true
+       },
+       {
+        "id": "settle",
+        "text": {
+         "en": "Settle for the least bad boy",
+         "hi": "जो सबसे कम ख़राब हो उसे ले लो"
+        },
+        "next": "stiff",
+        "feedback": {
+         "en": "Haste weakens every scene he is in.",
+         "hi": "जल्दबाज़ी उसके हर सीन को कमज़ोर करेगी।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "found",
+      "text": {
+       "en": "A boy on the next roof catches your eye.",
+       "hi": "पड़ोस की छत पर एक लड़का दिखता है।"
+      },
+      "choices": [
+       {
+        "id": "meet",
+        "text": {
+         "en": "Meet him and his family politely",
+         "hi": "उससे और घरवालों से आदर से मिलो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "You have found your Apu.",
+         "hi": "तुम्हें अपना अपू मिल गया।"
+        },
+        "good": true
+       },
+       {
+        "id": "call",
+        "text": {
+         "en": "Call to him from the roof and start shooting",
+         "hi": "छत से पुकारकर शूटिंग शुरू कर दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "No family consent and no trial: a poor start.",
+         "hi": "न घरवालों की हामी, न परख: कमज़ोर शुरुआत।"
+        }
+       }
+      ]
+     },
+     {
+      "id": "stiff",
+      "text": {
+       "en": "On the first day the boy stands stiff and cannot act the part.",
+       "hi": "पहले दिन लड़का अकड़ा खड़ा है, भूमिका निभा नहीं पाता।"
+      },
+      "choices": [
+       {
+        "id": "again",
+        "text": {
+         "en": "Start the search again with an advertisement",
+         "hi": "इश्तहार देकर खोज फिर शुरू करो"
+        },
+        "next": "many",
+        "feedback": {
+         "en": "Better to lose a day than the whole film.",
+         "hi": "पूरी फ़िल्म से अच्छा है एक दिन गँवाना।"
+        },
+        "good": true
+       },
+       {
+        "id": "push",
+        "text": {
+         "en": "Keep him and shout directions",
+         "hi": "उसे रखो और चिल्लाकर समझाओ"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The film suffers and so does the child.",
+         "hi": "फ़िल्म भी बिगड़ती है और बच्चा भी दुखी होता है।"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "choice:start:advert",
+     "expect": "chose:advert",
+     "say": {
+      "en": "Put an advertisement.",
+      "hi": "इश्तहार दो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which way led Ray to his Apu at last?",
+      "hi": "आख़िर किस रास्ते से राय को अपू मिला?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Looking close to home",
+       "hi": "घर के पास देखना"
+      },
+      {
+       "id": "b",
+       "en": "Waiting at the interviews",
+       "hi": "इंटरव्यू में इंतज़ार"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Press \"Next\" after each choice. A notice widens the search, but watching closely finds the fit.",
+      "hi": "हर चुनाव के बाद \"आगे\" दबाओ। इश्तहार खोज बड़ी करता है, पर पैनी नज़र सही बच्चा पाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which was Ray’s final way of finding Apu?",
+        "hi": "राय को अपू आख़िर कैसे मिला?"
+       },
+       "options": [
+        {
+         "en": "His wife saw a boy on a roof",
+         "hi": "पत्नी ने छत पर लड़का देखा"
+        },
+        {
+         "en": "A friend sent his son",
+         "hi": "दोस्त ने बेटा भेजा"
+        },
+        {
+         "en": "The newspaper chose him",
+         "hi": "अख़बार ने चुना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The text tells it.",
+        "hi": "पाठ में है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Not told.",
+         "hi": "नहीं बताया।"
+        },
+        {
+         "en": "It only printed the notice.",
+         "hi": "उसने बस सूचना छापी।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Play again and take the hurried road.",
+      "hi": "फिर खेलो और जल्दबाज़ी वाला रास्ता लो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch03-c3-field",
+   "topic": "3.3",
+   "template": "continuity",
+   "title": {
+    "en": "Mend the field scene",
+    "hi": "मैदान वाला सीन जोड़ो"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "scene": "field",
+    "task": {
+     "en": "Half the scene was shot with flowers. Now they are gone. Set the new shot right.",
+     "hi": "आधा सीन फूलों के साथ लिया गया था। अब फूल नहीं हैं। नया शॉट ठीक करो।"
+    },
+    "earlier": {
+     "flowers": "full",
+     "smoke": "black",
+     "side": "left"
+    },
+    "start": {
+     "flowers": "eaten",
+     "smoke": "white",
+     "side": "right"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:smoke-black",
+     "expect": "picked:smoke-black",
+     "say": {
+      "en": "Give the engine black smoke.",
+      "hi": "इंजन से काला धुआँ निकालो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If only the smoke and direction are right, will the shots join?",
+      "hi": "सिर्फ़ धुआँ और दिशा ठीक हो तो शॉट जुड़ेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, the missing flowers will show",
+       "hi": "नहीं, गायब फूल दिखेंगे"
+      },
+      {
+       "id": "b",
+       "en": "Yes, smoke is enough",
+       "hi": "हाँ, धुआँ काफ़ी है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:side-left",
+     "expect": "picked:side-left",
+     "say": {
+      "en": "Bring the train from the left.",
+      "hi": "रेलगाड़ी बाईं ओर से लाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:*",
+     "expect": "matched",
+     "say": {
+      "en": "Wait for the flowers to bloom again, then check all three.",
+      "hi": "फूल फिर खिलने का इंतज़ार करो और तीनों जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every visible thing must match. That is why Ray waited for the next autumn.",
+      "hi": "दिखने वाली हर चीज़ मिलनी चाहिए। इसी से राय ने अगली शरद का इंतज़ार किया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which one change could you not make at once?",
+        "hi": "कौन-सा बदलाव तुरंत नहीं हो सकता था?"
+       },
+       "options": [
+        {
+         "en": "Black smoke from coal",
+         "hi": "कोयले से काला धुआँ"
+        },
+        {
+         "en": "Train from the same side",
+         "hi": "रेलगाड़ी उसी ओर से"
+        },
+        {
+         "en": "Flowers back in bloom",
+         "hi": "फूल फिर खिले हुए"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Only a new season brings them.",
+        "hi": "नया मौसम ही लाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Coal is at hand.",
+         "hi": "कोयला मिल जाता है।"
+        },
+        {
+         "en": "The time-table helps.",
+         "hi": "टाइम-टेबल से पता है।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Change one thing and watch the verdict.",
+      "hi": "एक चीज़ बदलो और फ़ैसला देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch03-c3-seller",
+   "topic": "3.4",
+   "template": "continuity",
+   "title": {
+    "en": "Hide the new face",
+    "hi": "नया चेहरा छिपाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "scene": "seller",
+    "task": {
+     "en": "Srinivas has a new actor with a new face. Make the shots join.",
+     "hi": "श्रीनिवास के लिए नया कलाकार है और चेहरा अलग है। शॉट जोड़ो।"
+    },
+    "earlier": {
+     "build": "heavy",
+     "face": "old"
+    },
+    "start": {
+     "build": "thin",
+     "face": "new",
+     "camera": "front"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "pick:camera-back",
+     "expect": "picked:camera-back",
+     "say": {
+      "en": "Move the camera behind him.",
+      "hi": "कैमरा उसके पीछे ले जाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "With the camera behind a thin new man, will the shots join?",
+      "hi": "पीछे से दुबला नया आदमी दिखे तो शॉट जुड़ेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, the thin body will show",
+       "hi": "नहीं, दुबलापन दिखेगा"
+      },
+      {
+       "id": "b",
+       "en": "Yes, the face is hidden",
+       "hi": "हाँ, चेहरा छिपा है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "pick:build-heavy",
+     "expect": "matched",
+     "say": {
+      "en": "Choose a man of the same build.",
+      "hi": "वैसी ही कद-काठी वाला आदमी लो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The camera angle removes the face from the picture, but the body still shows. Ray needed both ideas.",
+      "hi": "कैमरे की दिशा चेहरा हटा देती है, पर कद फिर भी दिखता है। राय को दोनों बातें चाहिए थीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What still shows from behind?",
+        "hi": "पीछे से क्या अब भी दिखता है?"
+       },
+       "options": [
+        {
+         "en": "The shape of his moustache",
+         "hi": "मूँछ की बनावट"
+        },
+        {
+         "en": "The build of the man",
+         "hi": "आदमी की कद-काठी"
+        },
+        {
+         "en": "The colour of his eyes",
+         "hi": "आँखों का रंग"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Seen from any side.",
+        "hi": "हर ओर से दिखती है।"
+       },
+       "wrong": [
+        {
+         "en": "Hidden.",
+         "hi": "छिपी है।"
+        },
+        "",
+        {
+         "en": "Hidden.",
+         "hi": "छिपा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Turn the camera to the front again and see what breaks.",
+      "hi": "कैमरा फिर सामने लाओ और देखो क्या बिगड़ता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-hindi-khar1-ch03-c3-mood",
+   "topic": "3.5",
+   "template": "reader",
+   "title": {
+    "en": "A director’s feelings",
+    "hi": "निर्देशक के भाव"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "mode": "emotion-map",
     "lang": "hi",
     "passage": {
      "title": {
-      "en": "A film in a village",
-      "hi": "गाँव में एक फ़िल्म"
+      "en": "On the day of shooting",
+      "hi": "शूटिंग के दिन"
      },
      "lines": [
-      "निर्देशक ने कहानी के लिए गाँव में फ़िल्मांकन का निश्चय किया।",
-      "कैमरा लेकर पूरी टोली सुबह-सवेरे कांस के खेतों में पहुँची।",
-      "पटकथा के अनुसार हर दृश्य की पहले से तैयारी हुई।",
-      "पैसों की कमी से बीच-बीच में काम रुकता रहा, पर अंत में सफलता मिली।"
+      "पैसे ख़त्म हो गए और वह हिसाब लगाता रह गया कि आगे क्या होगा।",
+      "कई दिन साफ़ आसमान देखकर भी वह रोज़ कैमरा लेकर बैठता रहा।",
+      "अचानक काले बादल घिरे और वह खिल उठा।",
+      "कुत्ते ने दौड़ने से बार-बार मना कर दिया और वह झल्ला गया।",
+      "खिड़की से उतरता साँप देखकर साथी की बोलती बंद हो गई।"
      ]
     },
-    "words": [
-     {
-      "w": "निर्देशक",
-      "meaning": {
-       "en": "the director, who guides the film-making",
-       "hi": "फ़िल्म को दिशा देने वाला व्यक्ति"
-      }
-     },
-     {
-      "w": "फ़िल्मांकन",
-      "meaning": {
-       "en": "the act of shooting a film",
-       "hi": "फ़िल्म की शूटिंग करना"
-      }
-     },
-     {
-      "w": "पटकथा",
-      "meaning": {
-       "en": "the screenplay, the story written scene by scene",
-       "hi": "दृश्य-दर-दृश्य लिखी कहानी"
-      }
-     },
-     {
-      "w": "कांस",
-      "meaning": {
-       "en": "a tall wild grass with white flowers in autumn",
-       "hi": "शरद ऋतु में सफ़ेद फूलों वाली ऊँची जंगली घास"
-      }
-     },
-     {
-      "w": "टोली",
-      "meaning": {
-       "en": "a team or group",
-       "hi": "दल"
-      }
-     }
+    "emotions": [
+     "worry",
+     "hope",
+     "joy",
+     "anger",
+     "fear"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "play",
-     "expect": "played",
+     "target": "answer",
+     "expect": "answered:right",
      "say": {
-      "en": "Press play and listen.",
-      "hi": "चलाओ दबाकर सुनो।"
+      "en": "Pick the feeling of line 1.",
+      "hi": "पहली पंक्ति का भाव चुनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who guides the whole film?",
-      "hi": "पूरी फ़िल्म को दिशा कौन देता है?"
+      "en": "What will the line about black clouds show?",
+      "hi": "काले बादलों वाली पंक्ति में क्या होगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "The director",
-       "hi": "निर्देशक"
+       "en": "Joy",
+       "hi": "ख़ुशी"
       },
       {
        "id": "b",
-       "en": "The audience",
-       "hi": "दर्शक"
+       "en": "Fear",
+       "hi": "डर"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "word:निर्देशक",
-     "expect": "found:निर्देशक",
+     "target": "answer",
+     "expect": "map-done",
      "say": {
-      "en": "Find the word for the director.",
-      "hi": "निर्देशक वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:पटकथा",
-     "expect": "found:पटकथा",
-     "say": {
-      "en": "Find the word for the screenplay.",
-      "hi": "पटकथा वाला शब्द ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "word:कांस",
-     "expect": "found:कांस",
-     "say": {
-      "en": "Find the word for the wild grass.",
-      "hi": "जंगली घास वाला शब्द ढूँढो।"
+      "en": "Give the feeling of every line.",
+      "hi": "हर पंक्ति का भाव बताओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "निर्देशक, पटकथा and फ़िल्मांकन are the film-maker's own words. कांस is a flower of the Bengal fields that gives the film its unforgettable pictures.",
-      "hi": "निर्देशक, पटकथा और फ़िल्मांकन फ़िल्मकार के अपने शब्द हैं। कांस बंगाल के खेतों का फूल है जो फ़िल्म को अविस्मरणीय चित्र देता है।"
+      "en": "The same work brings worry, hope and joy in turn.",
+      "hi": "एक ही काम बारी-बारी से चिंता, उम्मीद और ख़ुशी देता है।"
      }
     },
     {
@@ -359,37 +870,37 @@
      "items": [
       {
        "q": {
-        "en": "What is a पटकथा?",
-        "hi": "पटकथा क्या है?"
+        "en": "Which word shows joy?",
+        "hi": "ख़ुशी किस शब्द से पता चली?"
        },
        "options": [
         {
-         "en": "A story written scene by scene for a film",
-         "hi": "फ़िल्म के लिए दृश्य-दर-दृश्य लिखी कहानी"
+         "en": "खिल उठा",
+         "hi": "खिल उठा"
         },
         {
-         "en": "A camera",
-         "hi": "कैमरा"
+         "en": "झल्ला गया",
+         "hi": "झल्ला गया"
         },
         {
-         "en": "A school lesson",
-         "hi": "पाठ"
+         "en": "बोलती बंद",
+         "hi": "बोलती बंद"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "It is the written plan of what each scene will show.",
-        "hi": "यह लिखी हुई योजना है कि हर दृश्य में क्या दिखेगा।"
+        "en": "A face opening like a flower.",
+        "hi": "चेहरा फूल-सा खिलना।"
        },
        "wrong": [
         "",
         {
-         "en": "A camera is a tool; the पटकथा is a written plan.",
-         "hi": "कैमरा औज़ार है; पटकथा लिखित योजना है।"
+         "en": "That is irritation.",
+         "hi": "वह खीझ है।"
         },
         {
-         "en": "It is for the film team, not a lesson.",
-         "hi": "यह फ़िल्म-टोली के लिए है, पाठ नहीं।"
+         "en": "That is fright.",
+         "hi": "वह डर है।"
         }
        ]
       }
@@ -398,98 +909,78 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write a three-scene पटकथा of a school day.",
-      "hi": "विद्यालय के एक दिन की तीन दृश्यों वाली पटकथा लिखो।"
+      "en": "Say each line with its feeling.",
+      "hi": "हर पंक्ति को उसके भाव से बोलो।"
      }
     }
    ]
   },
   {
-   "id": "c11-hindi-khar1-ch03-roles",
-   "topic": "3.3",
+   "id": "c11-hindi-khar1-ch03-c3-words",
+   "topic": "3.6",
    "template": "match",
    "title": {
-    "en": "Who does what in a film",
-    "hi": "फ़िल्म में कौन क्या करता है"
+    "en": "Words of film",
+    "hi": "फ़िल्म के शब्द"
    },
-   "minutes": 4,
+   "minutes": 7,
    "level": "core",
    "config": {
     "style": "cards",
     "pairs": [
      {
-      "id": "dir",
+      "id": "shooting",
+      "left": {
+       "en": "शूटिंग",
+       "hi": "शूटिंग"
+      },
+      "right": {
+       "en": "filming scenes with a camera",
+       "hi": "कैमरे से दृश्य लेना"
+      }
+     },
+     {
+      "id": "editing",
+      "left": {
+       "en": "संपादन",
+       "hi": "संपादन"
+      },
+      "right": {
+       "en": "cutting and joining shots",
+       "hi": "शॉट काटना और जोड़ना"
+      }
+     },
+     {
+      "id": "continuity",
+      "left": {
+       "en": "कंटिन्यूइटी",
+       "hi": "कंटिन्यूइटी"
+      },
+      "right": {
+       "en": "sameness from shot to shot",
+       "hi": "शॉट से शॉट तक एकरूपता"
+      }
+     },
+     {
+      "id": "sthagit",
+      "left": {
+       "en": "स्थगित",
+       "hi": "स्थगित"
+      },
+      "right": {
+       "en": "put off for later",
+       "hi": "बाद के लिए टालना"
+      }
+     },
+     {
+      "id": "director",
       "left": {
        "en": "निर्देशक",
        "hi": "निर्देशक"
       },
       "right": {
-       "en": "Guides the whole film",
-       "hi": "पूरी फ़िल्म को दिशा देता है"
-      },
-      "why": {
-       "en": "Ray was the director.",
-       "hi": "राय निर्देशक थे।"
-      }
-     },
-     {
-      "id": "cam",
-      "left": {
-       "en": "कैमरामैन",
-       "hi": "कैमरामैन"
-      },
-      "right": {
-       "en": "Films the scenes with the camera",
-       "hi": "कैमरे से दृश्य उतारता है"
-      },
-      "why": {
-       "en": "He decides how each scene looks.",
-       "hi": "वह तय करता है कि दृश्य कैसा दिखे।"
-      }
-     },
-     {
-      "id": "act",
-      "left": {
-       "en": "कलाकार",
-       "hi": "कलाकार"
-      },
-      "right": {
-       "en": "Acts the part of a character",
-       "hi": "पात्र की भूमिका निभाता है"
-      },
-      "why": {
-       "en": "Apu was played by a child.",
-       "hi": "अपू की भूमिका एक बालक ने निभाई।"
-      }
-     },
-     {
-      "id": "art",
-      "left": {
-       "en": "कला निर्देशक",
-       "hi": "कला निर्देशक"
-      },
-      "right": {
-       "en": "Designs sets and the look of places",
-       "hi": "स्थानों की सजावट और रूप बनाता है"
-      },
-      "why": {
-       "en": "He builds the world of the film.",
-       "hi": "वह फ़िल्म की दुनिया बनाता है।"
-      }
-     },
-     {
-      "id": "prod",
-      "left": {
-       "en": "निर्माता",
-       "hi": "निर्माता"
-      },
-      "right": {
-       "en": "Arranges the money for the film",
-       "hi": "फ़िल्म के लिए पैसे जुटाता है"
-      },
-      "why": {
-       "en": "Money was the team's big problem.",
-       "hi": "पैसे की कमी टोली की बड़ी समस्या थी।"
+       "en": "guides how the film is made",
+       "hi": "फ़िल्म कैसे बने, यह तय करता है"
       }
      }
     ]
@@ -497,56 +988,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:dir",
-     "expect": "matched:dir",
+     "target": "left:continuity",
+     "expect": "tapped:left:continuity",
      "say": {
-      "en": "Match the director with his job.",
-      "hi": "निर्देशक को उसके काम से मिलाओ।"
+      "en": "Tap कंटिन्यूइटी.",
+      "hi": "\"कंटिन्यूइटी\" शब्द दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who arranges the money?",
-      "hi": "पैसे का इंतज़ाम कौन करता है?"
+      "en": "What does स्थगित mean?",
+      "hi": "\"स्थगित\" का मतलब?"
      },
      "options": [
       {
        "id": "a",
-       "en": "निर्माता",
-       "hi": "निर्माता"
+       "en": "Put off",
+       "hi": "टाल दिया गया"
       },
       {
        "id": "b",
-       "en": "कलाकार",
-       "hi": "कलाकार"
+       "en": "Finished",
+       "hi": "पूरा हो गया"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:prod",
-     "expect": "matched:prod",
+     "target": "right:continuity",
+     "expect": "matched:continuity",
      "say": {
-      "en": "Match the producer with his job.",
-      "hi": "निर्माता को उसके काम से मिलाओ।"
+      "en": "Tap its meaning.",
+      "hi": "उसका अर्थ दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "left:*",
      "expect": "all-matched",
      "say": {
-      "en": "Finish the pairs and tap Check.",
-      "hi": "जोड़ियाँ पूरी करो और जाँचो पर टैप करो।"
+      "en": "Match all the words.",
+      "hi": "सारे शब्द मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A film is a team job. The director guides, the cameraman films, actors act, the art director builds the world and the producer finds money. If one part fails, the whole film suffers.",
-      "hi": "फ़िल्म टोली का काम है। निर्देशक दिशा देता है, कैमरामैन दृश्य उतारता है, कलाकार अभिनय करते हैं, कला निर्देशक दुनिया बनाता है और निर्माता पैसा जुटाता है। एक भी कड़ी कमज़ोर हो तो पूरी फ़िल्म को नुकसान होता है।"
+      "en": "The trade has its own words; some are English, some Hindi.",
+      "hi": "इस काम के अपने शब्द हैं; कुछ अंग्रेज़ी के, कुछ हिंदी के।"
      }
     },
     {
@@ -554,38 +1045,38 @@
      "items": [
       {
        "q": {
-        "en": "Who decides how a scene looks through the lens?",
-        "hi": "लेंस से दृश्य कैसा दिखे, यह कौन तय करता है?"
+        "en": "\"Editing\" in Hindi?",
+        "hi": "\"एडिटिंग\" को हिंदी में क्या कहेंगे?"
        },
        "options": [
         {
-         "en": "The cameraman",
-         "hi": "कैमरामैन"
+         "en": "निर्देशन",
+         "hi": "निर्देशन"
         },
         {
-         "en": "The producer",
-         "hi": "निर्माता"
+         "en": "प्रकाशन",
+         "hi": "प्रकाशन"
         },
         {
-         "en": "The audience",
-         "hi": "दर्शक"
+         "en": "संपादन",
+         "hi": "संपादन"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "The cameraman chooses the angle, light and frame.",
-        "hi": "कैमरामैन कोण, रोशनी और फ़्रेम चुनता है।"
+        "en": "Cutting and joining.",
+        "hi": "काटना-जोड़ना।"
        },
        "wrong": [
-        "",
         {
-         "en": "The producer deals with money.",
-         "hi": "निर्माता पैसे का काम देखता है।"
+         "en": "That is directing.",
+         "hi": "वह निर्देशन है।"
         },
         {
-         "en": "The audience sees the final film.",
-         "hi": "दर्शक अंतिम फ़िल्म देखते हैं।"
-        }
+         "en": "That is publishing.",
+         "hi": "वह छापना है।"
+        },
+        ""
        ]
       }
      ]
@@ -593,8 +1084,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make a mini film plan of a school event with a name for each job.",
-      "hi": "विद्यालय के किसी कार्यक्रम की छोटी फ़िल्म-योजना बनाओ और हर काम के लिए नाम तय करो।"
+      "en": "Write two sentences using two of these words.",
+      "hi": "इनमें से दो शब्दों से दो वाक्य लिखो।"
      }
     }
    ]
