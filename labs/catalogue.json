@@ -2560,6 +2560,61 @@
       "subjects": "physics 9–12, chemistry 9–12 (measurement), maths 6–9 (rounding)",
       "config": "{ mode: 'count', numbers: ['0.002308' ×1–8] } | { mode: 'round', a: '4.237', op: '×'|'÷'|'+'|'−', b: '2.51', ua?, ub?, unit? } | { mode: 'error', l, dl, b, db, unit? }",
       "targets": ["digit:*", "number:<i>", "check", "keep:less", "keep:more", "slider:<l|b>", "largest", "smallest"], "events": ["marked", "marked:right", "count:right", "count:wrong", "number:<i>", "cut", "cut:right", "round:right", "round:wrong", "moved", "largest", "smallest"],
-      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." }
+      "notes": "Exact whole-number arithmetic; a lone 5 rounds to the even digit; trailing zeros of a whole number are not significant (NCERT Class 11). marked:right fires when exactly the right digits are chosen." },
+    { "id": "bacfilter", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "The filter experiment", "hi": "फ़िल्टर वाला प्रयोग" }, "about": { "en": "Filter a sick plant's sap and test what still causes disease.", "hi": "बीमार पौधे का रस छानो और परखो कि रोग अब भी क्या फैलाता है।" },
+      "subjects": "biology 11 (viruses), science 8–9 (micro-organisms)",
+      "config": "{ dish: true|false }",
+      "targets": ["sap:sick", "sap:healthy", "filter:none", "filter:proof", "onto:leaf", "onto:dish", "clear"], "events": ["sap:<s>", "filter:<f>", "result:mosaic|healthy|colonies|clean", "cleared"],
+      "notes": "A schematic of the classic experiment." },
+
+    { "id": "celltest", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Kingdom test bench", "hi": "जगत जाँच बेंच" }, "about": { "en": "Test a cell for its nucleus, wall, body and food, then decide its kingdom.", "hi": "कोशिका का केंद्रक, भित्ति, शरीर और पोषण जाँचो, फिर उसका जगत तय करो।" },
+      "subjects": "biology 11 (biological classification), science 9",
+      "config": "{ specimens: [id ×1–5] } ids: bacterium, nostoc, amoeba, euglena, diatom, yeast, mushroom, moss, cheek",
+      "targets": ["spec:<id>", "test:nucleus", "test:wall", "test:body", "test:food", "declare:<kingdom>"], "events": ["picked:<id>", "tested:<t>", "right", "right:<id>", "wrong", "early"],
+      "notes": "Cell drawings are schematic cross-sections." },
+
+    { "id": "groupby", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Group by a character", "hi": "लक्षण से समूह" }, "about": { "en": "Pick a character, watch organisms split, and test whether it gathers close relatives.", "hi": "एक लक्षण चुनो, जीवों को बँटते देखो, और परखो कि क्या वह क़रीबी रिश्तेदारों को जोड़ता है।" },
+      "subjects": "biology 11 (classification, animal kingdom), science 6–9",
+      "config": "{ organisms: [id ×4–9], characters: [id ×2–6] } organisms: lion, human, bat, pigeon, sparrow, fish, frog, housefly, mango; characters: hair, ears, milk, fly, backbone, food, feathers",
+      "targets": ["char:<id>"], "events": ["grouped:<id>", "one-kind", "mixed", "tried:all"],
+      "notes": "Group membership and kinds come from the fixed feature table." },
+
+    { "id": "lineage", "colour": "#C2410C", "tier": "medium",
+      "name": { "en": "Classification ladder", "hi": "वर्गीकरण सीढ़ी" }, "about": { "en": "Compare two organisms rank by rank, or climb one ladder and watch the group grow.", "hi": "दो जीवों की श्रेणियाँ मिलाओ, या एक सीढ़ी चढ़कर समूह को बढ़ते देखो।" },
+      "subjects": "biology 11 (taxonomic categories), science 9",
+      "config": "{ mode: 'meet', organisms: [id ×2–8] } | { mode: 'climb', focus: id, organisms: [id ×2–8] } ids: human, gorilla, lion, tiger, leopard, cat, dog, housefly, potato, brinjal, datura, sweetpotato, mango, wheat",
+      "targets": ["org:<id>", "clear", "rank:<rank>"], "events": ["picked:<id>", "met:<rank>", "cleared", "rung:<rank>", "climbed"],
+      "notes": "Lineages follow the NCERT Class 11 table; the shared rank is computed." },
+
+    { "id": "namedesk", "colour": "#0369A1", "tier": "medium",
+      "name": { "en": "Name registry desk", "hi": "नाम पंजीकरण डेस्क" }, "about": { "en": "Identify an organism, pick a code and a name, and see whether the naming rules accept it.", "hi": "जीव पहचानो, कोड और नाम चुनो, और देखो कि नाम के नियम उसे मानते हैं या नहीं।" },
+      "subjects": "biology 11, science 9 (identification, nomenclature)",
+      "config": "{ cases: [id ×1–4] } ids: tiger, brinjal, mango, housefly",
+      "targets": ["case:<id>", "identify", "code:icbn", "code:iczn", "name:own", "name:taken", "name:local", "submit"], "events": ["picked:<id>", "identified", "code:<c>", "name:<n>", "accepted", "refused:<why>"],
+      "notes": "Real names only; no invented scientific names." },
+
+    { "id": "ploidy", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Life cycle and chromosome sets", "hi": "जीवन चक्र और गुणसूत्र सेट" }, "about": { "en": "Move a life cycle on stage by stage and watch n, n+n and 2n change.", "hi": "जीवन चक्र को चरण-दर-चरण चलाओ और n, n+n, 2n बदलते देखो।" },
+      "subjects": "biology 11 (fungi, plant kingdom), biology 12 (reproduction)",
+      "config": "{ cycles: [id ×1–4] } ids: mould, mushroom, haplontic, diplontic, moss, fern",
+      "targets": ["cycle:<id>", "next"], "events": ["picked:<id>", "at:<stage>", "round"],
+      "notes": "Schematic cycles; cells stand for the whole stage." },
+
+    { "id": "sciname", "colour": "#6D28D9", "tier": "medium",
+      "name": { "en": "Scientific name builder", "hi": "वैज्ञानिक नाम बनाओ" }, "about": { "en": "Order the two words, set the capital letters, then italicise or underline: the binomial rules check the name.", "hi": "दो शब्द क्रम में रखो, कैपिटल अक्षर तय करो, इटैलिक या लाइन लगाओ: द्विपद नियम नाम जाँचते हैं।" },
+      "subjects": "biology 11, science 6–9 (binomial nomenclature)",
+      "config": "{ names: [id ×1–6] } ids: mango, human, lion, tiger, potato, brinjal, wheat, housefly",
+      "targets": ["name:<id>", "word:genus", "word:epithet", "cap:1", "cap:2", "write:print", "write:hand", "italic", "under:separate", "under:joined", "check", "clear"], "events": ["picked:<id>", "placed:genus", "placed:epithet", "capped", "wrote:print", "wrote:hand", "styled", "right:print", "right:hand", "wrong", "cleared"],
+      "notes": "Only library names, so no invented scientific name can appear." },
+
+    { "id": "speciescount", "colour": "#0F766E", "tier": "medium",
+      "name": { "en": "Survey plot", "hi": "सर्वे प्लॉट" }, "about": { "en": "Survey bigger and bigger plots, identify each kind, and graph kinds found against area.", "hi": "छोटे से बड़े प्लॉट का सर्वे करो, हर प्रकार पहचानो और क्षेत्रफल के साथ ग्राफ़ बनाओ।" },
+      "subjects": "biology 11–12 (biodiversity, ecology sampling), science 6, evs",
+      "config": "{ site: 'garden'|'pond' }",
+      "targets": ["size:1", "size:2", "size:3", "organism:*", "record"], "events": ["size:<n>", "found", "allfound:<n>", "recorded:<n>", "graphed"],
+      "notes": "A model site: counts come from the organisms drawn inside the plot." }
   ]
 }
