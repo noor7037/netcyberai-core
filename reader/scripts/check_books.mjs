@@ -52,7 +52,7 @@ for (const f of folders) {
   const prefix = `u.${f.cls}.${f.subject}.${code}.ch`;
   const codes = bookCodes(meta).join('|');
   for (const file of chapterFiles) {
-    if (!new RegExp(`^u\\.${f.cls}\\.${f.subject}\\.(${codes})\\.(ch|x)\\d\\d\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
+    if (!new RegExp(`^u\\.${f.cls}\\.${f.subject}\\.(${codes})\\.(ch\\d\\d(\\.s\\d+)?|x\\d\\d)\\.json$`).test(file)) { bad(`${where}/${file}: not a chapter of ${meta.id} (expected ${prefix}NN.json)`); continue; }
     const key = file.replace(/\.json$/, '');
     const defFile = path.join(ROOT, 'labs/defs', f.cls, f.subject, file);
     let labIds = null;
