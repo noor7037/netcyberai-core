@@ -1,0 +1,896 @@
+{
+ "chapter_key": "u.c11.biotechnology.kebt1.ch02",
+ "class": 11,
+ "subject_id": "biotechnology",
+ "title": "Cellular Organelles",
+ "source": "https://ncert.nic.in/textbook/pdf/kebt1ps.pdf",
+ "topics": [
+  {
+   "n": "2.1",
+   "title": "The plasma membrane",
+   "labs": [],
+   "why_no_lab": "The model is a structure to see and name; the moving diagram and the next topic's transport lab cover what can be changed."
+  },
+  {
+   "n": "2.1b",
+   "title": "How things cross the membrane",
+   "labs": [
+    "c11-biotechnology-kebt1-ch02-gates"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.2",
+   "title": "The cell wall",
+   "labs": [
+    "c11-biotechnology-kebt1-ch02-salt"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.3",
+   "title": "The endomembrane system",
+   "labs": [
+    "c11-biotechnology-kebt1-ch02-route"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.4",
+   "title": "Mitochondria, plastids and ribosomes",
+   "labs": [
+    "c11-biotechnology-kebt1-ch02-spin"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.7",
+   "title": "Microbodies, skeleton and movement",
+   "labs": [
+    "c11-biotechnology-kebt1-ch02-movers"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2.11",
+   "title": "Nucleus and chromosomes",
+   "labs": [],
+   "why_no_lab": "This topic is structure and packing; the two drawings show the parts and the step by step winding."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c11-biotechnology-kebt1-ch02-gates",
+   "topic": "2.1b",
+   "template": "membranecross",
+   "title": {
+    "en": "Get it across",
+    "hi": "इसे पार कराओ"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "By itself, a particle moves only from the crowded side to the less crowded side. Ions and glucose need a protein. Going the other way needs a pump and ATP.",
+     "hi": "कण अपने आप सिर्फ़ भीड़ वाली तरफ़ से कम भीड़ की तरफ़ जाता है। आयन और ग्लूकोज़ को प्रोटीन चाहिए। उलटी तरफ़ जाने के लिए पंप और ATP चाहिए।"
+    },
+    "molecules": [
+     {
+      "id": "o2",
+      "label": {
+       "en": "Oxygen",
+       "hi": "ऑक्सीजन"
+      },
+      "mark": "O₂",
+      "needs": "lipid",
+      "more": "out",
+      "goal": "in"
+     },
+     {
+      "id": "glu",
+      "label": {
+       "en": "Glucose",
+       "hi": "ग्लूकोज़"
+      },
+      "mark": "G",
+      "needs": "protein",
+      "more": "out",
+      "goal": "in"
+     },
+     {
+      "id": "na",
+      "label": {
+       "en": "Na+ ion",
+       "hi": "Na+ आयन"
+      },
+      "mark": "Na⁺",
+      "needs": "protein",
+      "more": "out",
+      "goal": "out"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "mol:glu",
+     "expect": "mol:glu",
+     "say": {
+      "en": "Tap Glucose.",
+      "hi": "ग्लूकोज़ दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Glucose is crowded outside and must come in. Will it cross the bare lipid layer?",
+      "hi": "ग्लूकोज़ बाहर ज़्यादा है और अंदर आना है। क्या वह सीधे लिपिड परत पार करेगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Yes, anything goes downhill through lipid",
+       "hi": "हाँ, ढलान पर सब लिपिड से निकलते हैं"
+      },
+      {
+       "id": "b",
+       "en": "No, it needs a protein",
+       "hi": "नहीं, उसे प्रोटीन चाहिए"
+      },
+      {
+       "id": "c",
+       "en": "Yes, but only with ATP",
+       "hi": "हाँ, पर सिर्फ़ ATP से"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "door:lipid",
+     "expect": "blocked",
+     "say": {
+      "en": "Try the lipid layer.",
+      "hi": "लिपिड परत आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "door:carrier",
+     "expect": "facilitated",
+     "say": {
+      "en": "Now try the carrier protein.",
+      "hi": "अब वाहक प्रोटीन आज़माओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "mol:na",
+     "expect": "mol:na",
+     "say": {
+      "en": "Tap Na+. It must go out, where there is already more.",
+      "hi": "Na+ दबाओ। इसे बाहर जाना है, जहाँ पहले से ज़्यादा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "door:pump",
+     "expect": "noatp",
+     "say": {
+      "en": "Tap the pump.",
+      "hi": "पंप दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "atp",
+     "expect": "atp:on",
+     "say": {
+      "en": "Switch ATP on.",
+      "hi": "ATP चालू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "door:pump",
+     "expect": "active",
+     "say": {
+      "en": "Tap the pump again.",
+      "hi": "पंप फिर दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Glucose went downhill through a protein, free of cost. Na+ went uphill, so the pump had to spend ATP.",
+      "hi": "ग्लूकोज़ प्रोटीन से ढलान पर गया, बिना ख़र्च। Na+ चढ़ाई पर गया, इसलिए पंप को ATP लगाना पड़ा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A particle is more crowded inside and leaves through a channel. Is ATP needed?",
+        "hi": "एक कण अंदर ज़्यादा है और चैनल से बाहर जाता है। क्या ATP चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Yes, because it leaves the cell",
+         "hi": "हाँ, क्योंकि वह कोशिका छोड़ रहा है"
+        },
+        {
+         "en": "Yes, because it uses a protein",
+         "hi": "हाँ, क्योंकि प्रोटीन लगा है"
+        },
+        {
+         "en": "No, it is moving downhill",
+         "hi": "नहीं, वह ढलान पर जा रहा है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Crowded to less crowded is free.",
+        "hi": "ज़्यादा से कम की तरफ़ मुफ़्त है।"
+       },
+       "wrong": [
+        {
+         "en": "Direction relative to crowding matters, not in or out.",
+         "hi": "भीड़ के हिसाब से दिशा मायने रखती है, अंदर-बाहर नहीं।"
+        },
+        {
+         "en": "A protein alone does not cost ATP.",
+         "hi": "सिर्फ़ प्रोटीन होने से ATP नहीं लगता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Send oxygen through each of the three ways and read why each result happens.",
+      "hi": "ऑक्सीजन को तीनों रास्तों से भेजो और हर नतीजे की वजह पढ़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch02-salt",
+   "topic": "2.2",
+   "template": "osmocell",
+   "title": {
+    "en": "Will the cell burst?",
+    "hi": "क्या कोशिका फटेगी?"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "Water moves toward the side with more salt. A cell wall pushes back and stops a swelling cell from bursting.",
+     "hi": "पानी ज़्यादा नमक वाली तरफ़ जाता है। कोशिका भित्ति वापस दबाकर फूलती कोशिका को फटने से रोकती है।"
+    },
+    "inside": 2
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "salt",
+     "expect": "state:burst",
+     "say": {
+      "en": "With no wall, drag the salt outside to 0.",
+      "hi": "भित्ति के बिना बाहर का नमक 0 पर लाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now put a wall on, keeping pure water outside. What happens?",
+      "hi": "अब भित्ति लगाओ, बाहर शुद्ध पानी ही रहे। क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "It still bursts, a wall changes nothing",
+       "hi": "फिर भी फटेगी, भित्ति से कुछ नहीं होता"
+      },
+      {
+       "id": "b",
+       "en": "The cell stays firm and whole",
+       "hi": "कोशिका तनी और साबुत रहेगी"
+      },
+      {
+       "id": "c",
+       "en": "No water enters through a wall",
+       "hi": "भित्ति से पानी अंदर ही नहीं आएगा"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "wall",
+     "expect": "state:firm",
+     "say": {
+      "en": "Tap the wall button.",
+      "hi": "भित्ति वाला बटन दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "salt",
+     "expect": "state:shrunk",
+     "say": {
+      "en": "Now drag the salt outside to 4.",
+      "hi": "अब बाहर का नमक 4 पर लाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In pure water, water entered. Without a wall the cell burst; with one it became firm. In salty water the water left and the cell shrank, pulling away from the wall.",
+      "hi": "शुद्ध पानी में पानी अंदर गया। बिना भित्ति कोशिका फटी; भित्ति के साथ तनी। नमकीन पानी में पानी बाहर गया और कोशिका सिकुड़कर भित्ति से हट गई।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A bacterium whose wall is weakened by a drug sits in fresh water. What is likely?",
+        "hi": "दवा से कमज़ोर भित्ति वाला बैक्टीरिया मीठे पानी में है। क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "It loses water and shrinks",
+         "hi": "पानी खोकर सिकुड़ेगा"
+        },
+        {
+         "en": "It stays exactly as before",
+         "hi": "वैसा ही रहेगा"
+        },
+        {
+         "en": "It takes in water and bursts",
+         "hi": "पानी भरकर फट जाएगा"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Nothing strong is left to push back.",
+        "hi": "वापस दबाने को कुछ मज़बूत नहीं बचा।"
+       },
+       "wrong": [
+        {
+         "en": "Fresh water has less salt than the cell, so water enters.",
+         "hi": "मीठे पानी में नमक कम है, पानी अंदर जाता है।"
+        },
+        {
+         "en": "The wall was what held it against the water.",
+         "hi": "भित्ति ही उसे पानी से बचाती थी।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find the salt level where the cell keeps its size. Why is it that one?",
+      "hi": "वह नमक स्तर ढूँढो जहाँ आकार नहीं बदलता। वही क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch02-route",
+   "topic": "2.3",
+   "template": "proteinroute",
+   "title": {
+    "en": "Send the protein",
+    "hi": "प्रोटीन भेजो"
+   },
+   "minutes": 8,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "Proteins made on free ribosomes are released in the cytoplasm and can go to the nucleus or mitochondria. Proteins made on rough ER enter the ER and travel through the Golgi to lysosomes or out of the cell.",
+     "hi": "मुक्त राइबोसोम के प्रोटीन साइटोप्लाज़्म में निकलते हैं और केंद्रक या माइटोकॉन्ड्रिया जा सकते हैं। खुरदरी ER पर बने प्रोटीन ER में जाते हैं और गॉल्जी से होकर लाइसोसोम या कोशिका के बाहर पहुँचते हैं।"
+    },
+    "cargo": {
+     "en": "the protein",
+     "hi": "प्रोटीन"
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "rib:free",
+     "expect": "rib:free",
+     "say": {
+      "en": "Tap the free ribosome.",
+      "hi": "मुक्त राइबोसोम दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "goal:outside",
+     "expect": "goal:outside",
+     "say": {
+      "en": "Choose \"out of the cell\".",
+      "hi": "\"कोशिका के बाहर\" चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Will a protein from a free ribosome leave the cell this way?",
+      "hi": "क्या मुक्त राइबोसोम का प्रोटीन इस रास्ते से बाहर जाएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "No, it does not enter the ER route",
+       "hi": "नहीं, वह ER वाले रास्ते में नहीं जाता"
+      },
+      {
+       "id": "b",
+       "en": "Yes, all proteins go through the Golgi",
+       "hi": "हाँ, सारे प्रोटीन गॉल्जी से जाते हैं"
+      },
+      {
+       "id": "c",
+       "en": "Yes, but it goes slowly",
+       "hi": "हाँ, पर धीरे-धीरे"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "send",
+     "expect": "lost:outside",
+     "say": {
+      "en": "Tap Send.",
+      "hi": "\"भेजो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "rib:bound",
+     "expect": "rib:bound",
+     "say": {
+      "en": "Now tap a ribosome on the rough ER.",
+      "hi": "अब खुरदरी ER वाला राइबोसोम दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "send",
+     "expect": "arrived:outside",
+     "say": {
+      "en": "Send it again.",
+      "hi": "फिर भेजो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Only a protein that enters the rough ER can ride vesicles through the Golgi and leave the cell.",
+      "hi": "जो प्रोटीन खुरदरी ER में जाता है, वही पुटिकाओं से गॉल्जी होकर कोशिका से बाहर जा सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A lysosomal enzyme is being made. Where is its ribosome?",
+        "hi": "लाइसोसोम का एंज़ाइम बन रहा है। उसका राइबोसोम कहाँ है?"
+       },
+       "options": [
+        {
+         "en": "free in the cytoplasm",
+         "hi": "साइटोप्लाज़्म में मुक्त"
+        },
+        {
+         "en": "on the rough ER",
+         "hi": "खुरदरी ER पर"
+        },
+        {
+         "en": "inside the lysosome",
+         "hi": "लाइसोसोम के अंदर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It reaches lysosomes through ER and Golgi.",
+        "hi": "वह ER और गॉल्जी से लाइसोसोम पहुँचता है।"
+       },
+       "wrong": [
+        {
+         "en": "Those proteins do not enter the ER route.",
+         "hi": "वे प्रोटीन ER रास्ते में नहीं जाते।"
+        },
+        "",
+        {
+         "en": "Lysosomes have no ribosomes.",
+         "hi": "लाइसोसोम में राइबोसोम नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try each destination with each ribosome.",
+      "hi": "हर मंज़िल को दोनों राइबोसोम से आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch02-spin",
+   "topic": "2.4",
+   "template": "spindown",
+   "title": {
+    "en": "Spin the ribosomes",
+    "hi": "राइबोसोम घुमाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "rule": {
+     "en": "In a spinning tube, a particle with a bigger S value sinks faster. S is a speed of sinking, so parts do not add up.",
+     "hi": "घूमती ट्यूब में बड़े S वाला कण तेज़ बैठता है। S बैठने की रफ़्तार है, इसलिए हिस्से सीधे नहीं जुड़ते।"
+    },
+    "kinds": [
+     {
+      "id": "pro",
+      "label": {
+       "en": "bacterium",
+       "hi": "बैक्टीरिया"
+      },
+      "whole": 70,
+      "large": 50,
+      "small": 30
+     },
+     {
+      "id": "euk",
+      "label": {
+       "en": "human cell",
+       "hi": "इंसानी कोशिका"
+      },
+      "whole": 80,
+      "large": 60,
+      "small": 40
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "time",
+     "expect": "time:4",
+     "say": {
+      "en": "Drag the spinning time to 4.",
+      "hi": "घुमाने का समय 4 तक खिसकाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now split the 70S ribosome. What parts will you see?",
+      "hi": "अब 70S राइबोसोम को अलग करो। कौन से हिस्से दिखेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "40S and 30S, since they must add to 70",
+       "hi": "40S और 30S, क्योंकि जोड़ 70 हो"
+      },
+      {
+       "id": "b",
+       "en": "35S and 35S, two equal halves",
+       "hi": "35S और 35S, दो बराबर आधे"
+      },
+      {
+       "id": "c",
+       "en": "50S and 30S",
+       "hi": "50S और 30S"
+      }
+     ],
+     "answer": "c"
+    },
+    {
+     "kind": "do",
+     "target": "split",
+     "expect": "split",
+     "say": {
+      "en": "Tap the split switch.",
+      "hi": "अलग करने वाला स्विच दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "time",
+     "expect": "time:6",
+     "say": {
+      "en": "Spin them to 6.",
+      "hi": "6 तक घुमाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "kind",
+     "expect": "kind:euk",
+     "say": {
+      "en": "Change to the human cell.",
+      "hi": "इंसानी कोशिका पर बदलो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The parts are 50S and 30S, although they give 70S together. The larger part sinks faster than the smaller.",
+      "hi": "हिस्से 50S और 30S हैं, हालाँकि जुड़कर 70S बनते हैं। बड़ा हिस्सा छोटे से तेज़ बैठता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A 80S ribosome is split into 60S and 40S. Why is the total not 100S?",
+        "hi": "80S राइबोसोम 60S और 40S में बँटता है। कुल 100S क्यों नहीं?"
+       },
+       "options": [
+        {
+         "en": "S measures sinking speed, which also depends on shape",
+         "hi": "S बैठने की रफ़्तार है, जो आकार पर भी निर्भर है"
+        },
+        {
+         "en": "Some mass is lost when the parts join",
+         "hi": "जुड़ने पर कुछ द्रव्यमान खो जाता है"
+        },
+        {
+         "en": "The two parts are the same piece counted twice",
+         "hi": "दोनों एक ही टुकड़ा दो बार गिना है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "So it does not simply add.",
+        "hi": "इसलिए सीधे नहीं जुड़ता।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Joining does not destroy that much matter.",
+         "hi": "जुड़ने से इतना पदार्थ नहीं मिटता।"
+        },
+        {
+         "en": "They are two different subunits.",
+         "hi": "वे दो अलग उप-इकाइयाँ हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Compare which part leads in each cell.",
+      "hi": "हर कोशिका में देखो कौन सा हिस्सा आगे रहता है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11-biotechnology-kebt1-ch02-movers",
+   "topic": "2.7",
+   "template": "sort",
+   "title": {
+    "en": "Cilia or flagella?",
+    "hi": "सिलिया या फ़्लैजेला?"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "ci",
+      "label": {
+       "en": "Cilia",
+       "hi": "सिलिया"
+      }
+     },
+     {
+      "id": "fl",
+      "label": {
+       "en": "Flagella",
+       "hi": "फ़्लैजेला"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "many",
+      "text": {
+       "en": "Numerous on one cell",
+       "hi": "एक कोशिका पर बहुत सारे"
+      },
+      "bin": "ci",
+      "why": {
+       "en": "Cilia are many.",
+       "hi": "सिलिया बहुत होते हैं।"
+      }
+     },
+     {
+      "id": "whip",
+      "text": {
+       "en": "Whip-like, wavy beat",
+       "hi": "चाबुक जैसी लहरदार चाल"
+      },
+      "bin": "fl",
+      "why": {
+       "en": "Flagella undulate.",
+       "hi": "फ़्लैजेला लहराते हैं।"
+      }
+     },
+     {
+      "id": "para",
+      "text": {
+       "en": "Cover the whole body of Paramecium",
+       "hi": "Paramecium का पूरा शरीर ढकते हैं"
+      },
+      "bin": "ci",
+      "why": {
+       "en": "Thousands of cilia cover it.",
+       "hi": "हज़ारों सिलिया ढकते हैं।"
+      }
+     },
+     {
+      "id": "sperm",
+      "text": {
+       "en": "Single tail of a sperm",
+       "hi": "शुक्राणु की अकेली पूँछ"
+      },
+      "bin": "fl",
+      "why": {
+       "en": "A mammalian sperm has one flagellum.",
+       "hi": "स्तनधारी शुक्राणु में एक फ़्लैजेलम है।"
+      }
+     },
+     {
+      "id": "sweep",
+      "text": {
+       "en": "Sweeping stroke, moving together",
+       "hi": "झाड़ने जैसी चाल, साथ-साथ"
+      },
+      "bin": "ci",
+      "why": {
+       "en": "Cilia beat in coordination.",
+       "hi": "सिलिया तालमेल से चलते हैं।"
+      }
+     },
+     {
+      "id": "long",
+      "text": {
+       "en": "Up to 150 µm long",
+       "hi": "150 µm तक लंबे"
+      },
+      "bin": "fl",
+      "why": {
+       "en": "Flagella are longer.",
+       "hi": "फ़्लैजेला लंबे होते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:many",
+     "expect": "correct:many",
+     "say": {
+      "en": "Tap the first card, then its basket.",
+      "hi": "पहला कार्ड दबाओ, फिर उसकी टोकरी।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Where does \"up to 5-10 µm\" belong?",
+      "hi": "\"5-10 µm तक\" किसमें आएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Flagella",
+       "hi": "फ़्लैजेला"
+      },
+      {
+       "id": "b",
+       "en": "Cilia",
+       "hi": "सिलिया"
+      },
+      {
+       "id": "c",
+       "en": "Both, they are the same length",
+       "hi": "दोनों, लंबाई बराबर है"
+      }
+     ],
+     "answer": "b"
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place every other card.",
+      "hi": "बाक़ी सब कार्ड रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Cilia are short, many and beat in a sweeping rhythm; flagella are long, one or two, and wave. Both share the 9+2 core.",
+      "hi": "सिलिया छोटे, बहुत और झाड़ने वाली लय के; फ़्लैजेला लंबे, एक-दो और लहराते। दोनों का केंद्र 9+2 है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which feature do cilia and flagella share?",
+        "hi": "सिलिया और फ़्लैजेला में क्या एक जैसा है?"
+       },
+       "options": [
+        {
+         "en": "the same length",
+         "hi": "एक जैसी लंबाई"
+        },
+        {
+         "en": "the same number per cell",
+         "hi": "कोशिका पर एक जितनी गिनती"
+        },
+        {
+         "en": "a 9+2 core of microtubules",
+         "hi": "माइक्रोट्यूब्यूल का 9+2 केंद्र"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Their fundamental structure is the same.",
+        "hi": "मूल बनावट एक है।"
+       },
+       "wrong": [
+        {
+         "en": "Flagella are much longer.",
+         "hi": "फ़्लैजेला बहुत लंबे हैं।"
+        },
+        {
+         "en": "Cilia are many; flagella one or two.",
+         "hi": "सिलिया बहुत; फ़्लैजेला एक-दो।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and say the reason for each card aloud.",
+      "hi": "फिर से शुरू करो और हर कार्ड की वजह बोलकर बताओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}
