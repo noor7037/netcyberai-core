@@ -17,6 +17,7 @@ export default async function ImprovementPage() {
   return (
     <ModulePage
       moduleId="exams"
+      help="run-an-improvement-group"
       title={t(lang, 'imp.title')}
       purpose={t(lang, 'imp.purpose')}
       more={

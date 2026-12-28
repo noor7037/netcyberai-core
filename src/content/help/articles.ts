@@ -1383,6 +1383,34 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['exam', 'exams', 'marks', 'marks entry', 'enter marks', 'paper', 'absent', 'exempt', 'result', 'class result', 'grade', 'percent', 'pariksha', 'ank', 'परीक्षा', 'अंक', 'पेपर', 'परिणाम', 'अनुपस्थित'],
   },
   // p6-9b end
+  // c668 begin
+  {
+    slug: 'run-an-improvement-group',
+    category: 'daily',
+    audience: 'office_and_teachers',
+    title: { en: 'Run an improvement group for a month', hi: 'एक महीने का सुधार समूह चलाएँ' },
+    summary: {
+      en: 'Choose children who need help, give them a first test on this month’s chapters, and a second one after a month. The page shows how far each child has come from their own first test.',
+      hi: 'जिन बच्चों को मदद चाहिए उन्हें चुनें, इस महीने के चैप्टर का पहला टेस्ट दें और एक महीने बाद दूसरा। पेज दिखाता है कि हर बच्चा अपने पहले टेस्ट से कितना आगे बढ़ा।',
+    },
+    steps: [
+      { en: 'Office: open Exams, press “Improvement groups”, then “Start a group”.', hi: 'ऑफ़िस: परीक्षाएँ खोलें, “सुधार समूह” दबाएँ, फिर “समूह शुरू करें”।' },
+      { en: 'Choose the class, the subject, this month’s chapters and the children. Write the improvement you agreed, in points, and press “Start the group”.', hi: 'क्लास, विषय, इस महीने के चैप्टर और बच्चे चुनें। तय सुधार अंकों में लिखें और “समूह शुरू करें” दबाएँ।' },
+      { en: 'Press “Print in English” or “Print in Hindi”. Print one paper for each child and give the test in class.', hi: '“अंग्रेज़ी में प्रिंट करें” या “हिंदी में प्रिंट करें” दबाएँ। हर बच्चे के लिए एक पेपर प्रिंट करें और क्लास में टेस्ट दें।' },
+      { en: 'Press “Enter answers” beside a child. Tap the letter the child marked for each question, then “Save answers”. The marks are counted for you.', hi: 'बच्चे के पास “जवाब भरें” दबाएँ। हर सवाल में बच्चे का चुना अक्षर टैप करें, फिर “जवाब सेव करें”। अंक अपने आप गिने जाते हैं।' },
+      { en: 'After a month, open the group again. The second test is ready to print two days before the last day. Give it and enter the answers the same way.', hi: 'एक महीने बाद समूह फिर खोलें। दूसरा टेस्ट आख़िरी दिन से दो दिन पहले प्रिंट के लिए तैयार होता है। उसे दें और जवाब उसी तरह भरें।' },
+      { en: 'Read the result: the average before and after, how many children went up, and whether the agreed points are reached.', hi: 'नतीजा पढ़ें: पहले और बाद का औसत, कितने बच्चे आगे बढ़े, और तय अंक पूरे हुए या नहीं।' },
+    ],
+    tips: [
+      { en: 'The questions and the children cannot be changed after the group starts, so the result stays fair.', hi: 'समूह शुरू होने के बाद सवाल और बच्चे बदले नहीं जा सकते, ताकि नतीजा सही रहे।' },
+      { en: 'The agreed points are judged only when every child still in the class has sat both tests.', hi: 'तय अंकों का फ़ैसला तभी होता है जब क्लास का हर चुना हुआ बच्चा दोनों टेस्ट दे दे।' },
+      { en: 'A teacher sees only the groups of their own classes. Children are never ranked, and families do not see this page.', hi: 'शिक्षक सिर्फ़ अपनी क्लास के समूह देखते हैं। बच्चों की रैंक नहीं बनती, और परिवार यह पेज नहीं देखते।' },
+    ],
+    start: { href: '/app/exams/improvement', label: { en: 'Improvement groups', hi: 'सुधार समूह' } },
+    related: ['enter-exam-marks', 'find-curriculum-gaps'],
+    keywords: ['improvement', 'improvement group', 'weak students', 'first test', 'second test', 'pilot', 'progress', 'remedial', 'सुधार', 'कमज़ोर बच्चे', 'टेस्ट', 'समूह'],
+  },
+  // c668 end
   // p6-9c begin
   {
     slug: 'publish-report-cards',
