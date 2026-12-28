@@ -1,7 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-// Switching a login off, on or deleting it asks for the step-up proof; the proof itself is proven in test/auth/step-up;
-// here it is given.
-vi.mock('@/lib/auth/step-up', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/lib/auth/step-up')>()), requireStepUp: async () => null }));
+// Switching a login off, on or deleting it is one tap after the screen's own question (C667), no step-up;
 import { randomUUID } from 'crypto';
 import { readFileSync } from 'fs';
 import { NextRequest } from 'next/server';
