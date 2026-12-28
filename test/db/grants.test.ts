@@ -113,6 +113,9 @@ const APP_USER: Record<string, string> = {
   fee_status_runs: 'SELECT', // written by the nightly job as the platform role (C163)
   recognition_events: 'DELETE,INSERT,SELECT,UPDATE',
   recovery_plans: 'INSERT,SELECT',
+  improvement_groups: 'INSERT,SELECT',
+  improvement_members: 'INSERT,SELECT',
+  improvement_answers: 'INSERT,SELECT,UPDATE',
   retention_policy: 'DELETE,INSERT,SELECT,UPDATE',
   saved_views: 'DELETE,INSERT,SELECT,UPDATE',
   school_applications: '',

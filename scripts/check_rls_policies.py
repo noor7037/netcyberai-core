@@ -279,6 +279,10 @@ ALLOWED_PERMISSIVE = (
         ("homework_attachments", "homework_attachments_tenant_isolation"),
         # C152: tenant isolation only; narrowed by the RESTRICTIVE staff, teacher_scope and decide_as_self, required below.
         ("recovery_plans", "recovery_plans_tenant_isolation"),
+        # C668: tenant isolation only; narrowed by the RESTRICTIVE staff, office and as_self policies, required below.
+        ("improvement_groups", "improvement_groups_tenant_isolation"),
+        ("improvement_members", "improvement_members_tenant_isolation"),
+        ("improvement_answers", "improvement_answers_tenant_isolation"),
         # C160: tenant isolation only; narrowed by the RESTRICTIVE receipts_finance and receipts_issue_as_self, required below.
         ("receipts", "receipts_tenant_isolation"),
         # C163: tenant isolation only; narrowed by the RESTRICTIVE fee_status_runs_finance, required below. app_user holds SELECT only.
@@ -790,6 +794,15 @@ REQUIRED_RESTRICTIVE = {
     ("recovery_plans", "recovery_plans_staff"),
     ("recovery_plans", "recovery_plans_teacher_scope"),
     ("recovery_plans", "recovery_plans_decide_as_self"),
+    # C668: improvement groups: staff only (a teacher, their own classes); made and stopped by the office; answers entered in one's own name.
+    ("improvement_groups", "improvement_groups_staff"),
+    ("improvement_groups", "improvement_groups_office_insert"),
+    ("improvement_groups", "improvement_groups_office_update"),
+    ("improvement_members", "improvement_members_staff"),
+    ("improvement_members", "improvement_members_office_insert"),
+    ("improvement_answers", "improvement_answers_staff"),
+    ("improvement_answers", "improvement_answers_as_self_insert"),
+    ("improvement_answers", "improvement_answers_as_self_update"),
     # C154: usage is written as oneself and read by leadership or its owner; notes are staff-only, a teacher's own classes, approved as oneself.
     ("ai_usage", "ai_usage_write_as_self"),
     ("ai_usage", "ai_usage_read"),

@@ -154,6 +154,8 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},
     # The school's view of the tutor (W16-B3) names a chapter and a topic from the showcase chapters' titles (data only).
     "src/lib/parent-ai/doubts.ts": {"@/lib/family/chapters"},
+    # C668: an improvement group's two tests are made from the reader's chapter files (questions only: no family table, no child).
+    "src/lib/improvement/groups.ts": {"@/lib/family/reader-library"},
     # C649: Control names a lesson a child marked wrong from the book list (titles only, no family table).
     "src/lib/control/content-reports.ts": {"@/lib/family/lessons"},
     # The content studio (S3, C376): chapters are the family's one block schema, checked by the family's own checker, and

@@ -20,6 +20,8 @@ describe('the files bundled with each route', () => {
     const speak = cfg.experimental.outputFileTracingIncludes['/api/family/voice/speak'];
     // C666: the parent's connected assistant reads chapters too; without this line it works here and fails when deployed.
     expect(cfg.experimental.outputFileTracingIncludes['/api/family/mcp']).toEqual(['./packed/reader/content/**']);
+    // C668: an improvement group's tests are made from the chapters too.
+    expect(cfg.experimental.outputFileTracingIncludes['/api/app/exams/improvement']).toEqual(['./packed/reader/content/**']);
     expect(speak).toEqual(expect.arrayContaining(['./packed/reader/content/**', './reader/reader.js', './content/tech/lessons/**']));
   });
 
